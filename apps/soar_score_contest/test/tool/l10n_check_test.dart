@@ -159,6 +159,21 @@ void main() {
       );
     });
 
+    test('rejects a leaked translation-tool placeholder marker', () {
+      for (final leaked in [
+        'Hola {name}SMART_ARB_PH_1__',
+        'Hola __SMART_ARB_PH_0__ {name}',
+      ]) {
+        final found = errors({
+          '@@locale': 'fr',
+          'hello': leaked,
+          'count': '{n, plural, one{1 pilote} other{{n} pilotes}}',
+          'plain': 'Enregistrer',
+        });
+        expect(found, contains(contains('translation-tool marker')));
+      }
+    });
+
     test('rejects an empty or blank translation', () {
       expect(
         errors({'@@locale': 'fr', 'plain': '  '}),
