@@ -7,5 +7,14 @@ output-class: AppLocalizations
 output-dir: lib/l10n
 nullable-getter: false
 
+# Ollama / Custom Model Configuration
+arb-translate-model-provider: custom
+arb-translate-custom-model: qwen3.8-27b-ista-translate:latest
+arb-translate-custom-model-provider-base-url: http://localhost:11434
+arb-translate-api-key: ollama
+
+# Reduce batch size to prevent response truncation
+arb-translate-batch-size: 2000
+
 # Flutter gen-l10n still emits delegates for the legacy design libraries.
 header: "// ignore_for_file: deprecated_member_use"
