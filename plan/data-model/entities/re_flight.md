@@ -55,7 +55,7 @@
 
 - (`source_round_id`, `source_group`, `sequence`) is unique. A re-flight of a re-flight links to the preceding one and receives the next number; it never replaces it
 - A re-flight never overwrites the original attempt. The original flight, the re-flight, the selected official result, and any superseded result stay distinguishable
-- A re-flight can be created only while the awarded pilots' scores are not locked and the contest is not `Completed`, unless an authorized score-correction workflow permits it
+- A re-flight can be created only while the awarded pilots' scores are not locked and the contest is not `Completed`, unless an authorized score-correction workflow permits it. Locked means the lock hierarchy (score, group, round, contest), not official. Open reviews do not block it
 - **Awarded pilots:** at least one participant has the role `Awarded`
 - **`MoveToGroup`:** the target is an existing group of the scheduled round that has an open spot, and the move must preserve team protection. It involves only the awarded pilots and has no draw fields
 - **`RandomDraw`:**
@@ -73,7 +73,8 @@
   - `RandomDraw` goes `Proposed`, `DrawPending`, `AwaitingResponses`, `ReadyToFly`
   - `ReadyToFly` is the group being finalized and its assignments created
   - `Finalized` closes the outcome. A finalized re-flight is immutable
-  - A re-flight can be cancelled at any point before `Finalized`. Cancellation never removes historical scores or responses. After flights have been scored it requires an authorized correction
+  - A re-flight can be cancelled at any point before `Finalized`. Cancellation never removes historical scores or responses. After flights have been scored it requires an authorized correction. The row is kept as `Cancelled` and ignored everywhere (results, completeness, publication of groups), so cancelling looks like an undo
+  - A re-flight is finalized automatically once all of its flights are scored
 - Offers, responses, and notifications are optional in the first release. They are modelled here so they can be added without changing the structure
 
 ## Lifecycle

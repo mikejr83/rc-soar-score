@@ -126,3 +126,7 @@ When the results are public, a link opens the contest on the public site for the
 ## General information
 
 All participant views support loading, unavailable-network, invalid-link, closed-scoring, rejected-submission, and retry states. A submission must remain visible locally until its server acknowledgement or a clear rejection reason is received, and a submission that is only queued locally must look different from one the server has accepted.
+
+## Re-flights
+
+Re-flight rules and card texts are in [`reflights.md`](../../business-requirements/flight-group-management/reflights.md#participant-self-scoring). The pilot enters re-flight scores as for any round; the entry screen says that it is a re-flight. The overview shows a card once the re-flight is granted ("Re-Flight granted; flying Group X", "Re-Flight granted for Group X", or "Selected for re-flight of Group X."), the original and re-flight groups each have a results button, and the overall results use the same `†` and `‡` indicators and legend as the public site. A provisional round score is labelled preliminary. Participant notices and declining a draw come after the first release.

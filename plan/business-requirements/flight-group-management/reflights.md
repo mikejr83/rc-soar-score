@@ -14,6 +14,21 @@ Each re-flight is a separate flight attempt linked to its source group and credi
 
 The re-flight lifecycle is `Proposed`, `DrawPending`, `AwaitingResponses`, `ReadyToFly`, `Finalized`, or `Cancelled`. Whether the flights have been flown and scored follows from the flights themselves and is not a status. The contest director may cancel a re-flight before it is finalized, but cancellation must not remove historical scores or responses.
 
+A re-flight is finalized automatically once all of its flights are scored; the director does not finalize it by hand. Until then a pending re-flight group acts like any other group of the round: its scores are needed before the round, and the contest, can be completed.
+
+### Cancelling a re-flight
+
+Cancelling looks like an undo. The re-flight group disappears from the scoring page and the matrix, and the original flights return to normal. The re-flight row is kept with the status `Cancelled` and is ignored everywhere: in results, standings, completeness checks and publication of groups. The row stays available to the audit history and to the detail view (see Display of Re-Flight).
+
+### Placement of re-flight groups
+
+A re-flight group is named for its source group and its re-flight number, for example "Group B, Re-Flight 1".
+
+- **Re-fly entire group:** the copy flies right after its source group, and after any earlier re-flights of that group.
+- **Random draw:** the new group is the last group of the round.
+- **Re-flight of a re-flight:** the new group takes the next re-flight number for the source group and flies right after the previous re-flight.
+- **Move to group:** no new group exists. The pilot flies in the chosen group of the round, which appears there as an ordinary flight with no re-flight heading.
+
 ## Re-Flight Scoring
 
 This rule applies to all disciplines. Decision: [#80](https://github.com/mikejr83/rc-soar-score/issues/80).
@@ -30,9 +45,9 @@ A round with a re-flight counts as one round. Its official score is the round's 
 
 ## Data Tracking
 
-The original scores should be tracked as they are entered for pilots not awarded a re-flight. The contest director will indicate that a pilot is awarded a re-flight by selecting this option for the pilot in their flight group scoring page (see [`director-score-entry.md`](../director-score-entry.md) for details on the flight group scoring page).
+The original scores should be tracked as they are entered for pilots not awarded a re-flight. The contest director will indicate that a pilot is awarded a re-flight by selecting this option for the pilot in their flight group scoring page (see [`director-score-entry.md`](../director-score-entry.md) and the [official scoring page](../../ui/contest-administration/official-scoring.md#re-flights) for details).
 
-Awarding a re-flight creates a new attempt and does not mutate the prior score. A re-flight may be created only while the affected score is not locked and the contest is not `Completed`, unless an authorized score-correction workflow explicitly permits it. The prior attempt, re-flight attempt, selected official result, and superseded result must remain distinguishable.
+Awarding a re-flight creates a new attempt and does not mutate the prior score. A re-flight may be created only while the affected score is not locked and the contest is not `Completed`, unless an authorized score-correction workflow explicitly permits it. "Locked" means the lock hierarchy (score, group, round, contest), not an official score: awarding is allowed on an official score that is not locked, and any lock disables awarding until it is released. Score reviews and re-flights are independent of each other; awarding is allowed while a review is open, and a review decision on the original flight still updates the original score. The prior attempt, re-flight attempt, selected official result, and superseded result must remain distinguishable.
 
 ## Re-Flight Types
 
@@ -47,6 +62,17 @@ The contest director can use the same mechanism as described in [`move-pilot.md`
 The application should randomly choose the pilots to fly with the pilot(s) awarded a re-flight. The contest director will be required to enter the group size. This initial value for the group size should be dictated by the contest discipline. The application can determine if the group size is not achievable due to the contest configuration and indicate that the maximum group size will be based off of the contest configuration.
 
 The discipline profile defines the eligible draw pool, exclusions, minimum and default group size, and team constraints. The draw must record the candidate pool, exclusions, selected pilots, randomization seed or equivalent reproducible input, and each participant's response. A draw is not final until the contest director finalizes it. If the requested size cannot be achieved, the application must show the achievable maximum and require the director to confirm the exception.
+
+The draw page follows these rules:
+
+- The group size defaults to the median group size of the round and is capped at what the contest configuration allows. When the size does not meet the discipline's size, the page says so and requires the exception to be confirmed.
+- A re-flight group needs at least 2 pilots.
+- Pilots can be added by searching, up to the group size. Pilots added this way, and the pilot the director selected for the re-flight, are marked as granted the re-flight.
+- Add Random adds one pilot per use, drawn from the pilots not already in the group. It never picks a retired pilot, and when teams are on it never picks a teammate of a pilot already in the group. Each use records its seed. A drawn pilot starts with no choice recorded.
+- Each pilot has exactly one choice: granted the re-flight, accepts, or declines. Every pilot needs a choice before the group can be created.
+- A declined pilot stays listed and in the audit history, does not count toward the group size or the minimum, and is never drawn again.
+- The re-flight is created ready to fly. The earlier statuses matter only once participant notices exist.
+- The reason is prefilled with a default the director can edit, so a director who wants a re-flight can click through with the defaults.
 
 The application will present the draw showing the pilots which will compete in the group. The contest director will announce the draw. This can be sent via notification to the participant's self-scoring interface. The participant should be able to decline participation. The contest director should see this indicated in the application. The contest director should be able to manually indicate that a pilot declines. The draw should continue. The director should then be able to finalize the group.
 
@@ -76,3 +102,35 @@ Notification delivery, acknowledgement, decline, and manual director overrides m
 The self-scoring screens for participants will display if a re-flight has occurred for their round. The screen should show their overall scoring details as the contest discipline details for re-flights. This will typically be the best group score of both flights. The score details will be from their highest scoring flight. The participant should be able to review their original flight score if it was worse or the re-flight scores if it was worse.
 
 Results, in every application and on the public site, show the official score for the round with a re-flight label. The other flight's normalized score is visible only in the detail view, which must show which attempt supplied the official result and identify any pending or cancelled re-flight. The official result follows the rule in Re-Flight Scoring above rather than display order.
+
+### Round score indicators
+
+In the overall and team results, in reports, and on the public and self-scoring screens, a round score that involved a re-flight carries a footer indicator. Each indicator has a legend wherever it appears.
+
+- `†` the score the pilot received as the claimant of a re-flight (the re-flight result).
+- `‡` a pilot who did not claim the re-flight and whose round score improved because the re-flight score was higher and counted. No indicator when the original was higher or equal.
+- `*` a dropped round. A dropped round that is also a claimant's score reads `*†`, with `*` first.
+
+Team results use the same indicators as overall results.
+
+### Flight group view
+
+- **Move to group:** the claimant's row in the original group reads "Re-Flight granted to pilot" instead of the score pieces. The flight in the destination group is shown as an ordinary flight.
+- **Random draw and re-fly entire group, claimant:** the original row also reads "Re-Flight granted to pilot".
+- **Random draw and re-fly entire group, non-claimant:** the original result stays in the original group's table. The flight that is not the pilot's round score is struck through and its row is greyed; both treatments are used together so that state never relies on colour alone.
+- Each flight is normalized in its own group, so a re-flight never changes the other pilots' normalized scores in the original group. A claimant's original score stays as entered (usually zero) and is not excluded from the group maximum.
+- Pending and cancelled re-flights appear in the detail view only, not in the list of groups.
+
+### Participant self-scoring
+
+The pilot enters re-flight scores exactly as for any round; the entry screen only says that it is a re-flight. The pilot's page shows a card once the re-flight is granted (not only when scored):
+
+- Claimant of a move to group: "Re-Flight granted; flying Group X".
+- Claimant of a random draw or whole-group re-flight: "Re-Flight granted for Group X".
+- Pilot selected for the re-flight group: "Selected for re-flight of Group X."
+
+The page shows the original group and the re-flight group, each with its own results button. A claimant and a selected pilot can open the results of either group. A provisional round score following the rule above appears as soon as both flights are entered, labelled preliminary. Participant notices and declining a draw in the self-scoring app follow the first release; until then directors announce draws and record declines on the pilot's behalf.
+
+### Reports
+
+The overall results report uses the round score indicators with a legend. The CSV export outputs a re-flight group like any other group.
