@@ -12,7 +12,7 @@ A re-flight can occur the following ways:
 
 Each re-flight is a separate flight attempt linked to its source group and credited round. It must have a type, incrementing sequence number, status, reason, creating director, and audit history. A re-flight does not overwrite the original attempt.
 
-The re-flight lifecycle is `Proposed`, `DrawPending`, `AwaitingResponses`, `ReadyToFly`, `Flown`, `Scored`, `Finalized`, or `Cancelled`. The contest director may cancel a re-flight before it is finalized, but cancellation must not remove historical scores or responses.
+The re-flight lifecycle is `Proposed`, `DrawPending`, `AwaitingResponses`, `ReadyToFly`, `Finalized`, or `Cancelled`. Whether the flights have been flown and scored follows from the flights themselves and is not a status. The contest director may cancel a re-flight before it is finalized, but cancellation must not remove historical scores or responses.
 
 ## Re-Flight Scoring
 
