@@ -1447,9 +1447,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Required. Kept with the move in the history.';
 
   @override
-  String get matrixMoveReasonRequired => 'Enter a reason.';
-
-  @override
   String get matrixMoveGroupRequired => 'Choose a group to move the pilot to.';
 
   @override

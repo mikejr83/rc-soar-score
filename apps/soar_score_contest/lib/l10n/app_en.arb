@@ -1596,10 +1596,7 @@
   "@matrixMoveReasonHelp": {
     "description": "Help under the reason field in the move dialog."
   },
-  "matrixMoveReasonRequired": "Enter a reason.",
-  "@matrixMoveReasonRequired": {
-    "description": "Error when the move reason is empty."
-  },
+
   "matrixMoveGroupRequired": "Choose a group to move the pilot to.",
   "@matrixMoveGroupRequired": {
     "description": "Error when no group is chosen in the move dialog."

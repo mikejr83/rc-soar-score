@@ -42,7 +42,7 @@ class AssignmentMoveService {
   /// when null), as new assignment [id], and returns the current matrix.
   ///
   /// Idempotent on [id]: repeating a move returns the matrix as it is.
-  /// [reason] is required. [overrideLocks] lets the director move across a
+  /// [reason] is optional. [overrideLocks] lets the director move across a
   /// locked group or a locked score; the reason then records why.
   ///
   /// Throws:
@@ -53,8 +53,8 @@ class AssignmentMoveService {
   ///   retired, the lane is taken, the pilot is already in the group, a
   ///   teammate is in the group, a group or score is locked, or the move
   ///   changes nothing;
-  /// - `ArgumentError` for a blank [reason], a [group] outside the round, or
-  ///   a [lane] that does not fit the contest's lane mode.
+  /// - `ArgumentError` for a [group] outside the round, or a [lane] that does
+  ///   not fit the contest's lane mode.
   Future<CurrentMatrix> move(
     Id contestId,
     Id sourceId, {
@@ -62,7 +62,7 @@ class AssignmentMoveService {
     Id? scheduledRoundId,
     required int group,
     int? lane,
-    required String reason,
+    String? reason,
     bool overrideLocks = false,
     required Id actorId,
     required MutationMetadata metadata,
@@ -74,9 +74,6 @@ class AssignmentMoveService {
         throw AlreadyStoredError(entityType: 'MatrixAssignment', entityId: id);
       }
       return MatrixService(repository).current(contestId);
-    }
-    if (reason.trim().isEmpty) {
-      throw ArgumentError('a reason is required to move a pilot');
     }
     if (contest.adminLock == AdminLock.locked) {
       throw ContestStateError(
@@ -199,7 +196,7 @@ class AssignmentMoveService {
       assignmentType: AssignmentType.moved,
       sourceAssignmentId: source.id,
       actorId: actorId,
-      reason: reason.trim(),
+      reason: reason?.trim(),
       existingScoreHandling: scored
           ? ExistingScoreHandling.reset
           : ExistingScoreHandling.none,

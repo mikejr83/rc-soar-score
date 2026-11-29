@@ -2121,12 +2121,6 @@ abstract class AppLocalizations {
   /// **'Required. Kept with the move in the history.'**
   String get matrixMoveReasonHelp;
 
-  /// Error when the move reason is empty.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a reason.'**
-  String get matrixMoveReasonRequired;
-
   /// Error when no group is chosen in the move dialog.
   ///
   /// In en, this message translates to:

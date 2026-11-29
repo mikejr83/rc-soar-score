@@ -107,7 +107,6 @@ class _MovePilotDialogState extends State<MovePilotDialog> {
     final target = _target;
     final reason = _reason.text.trim();
     if (target == null ||
-        reason.isEmpty ||
         (_hasLanes && _lane == null) ||
         _busy) {
       return;
@@ -124,7 +123,7 @@ class _MovePilotDialogState extends State<MovePilotDialog> {
           scheduledRoundId: target.round.id,
           group: target.group,
           lane: _hasLanes ? _lane : null,
-          reason: reason,
+          reason: reason.isEmpty ? null : reason,
         ),
       );
       if (mounted) {
@@ -303,9 +302,6 @@ class _MovePilotDialogState extends State<MovePilotDialog> {
                   labelText: l10n.matrixMoveReasonLabel,
                   helperText: l10n.matrixMoveReasonHelp,
                   border: const OutlineInputBorder(),
-                  errorText: _submitted && _reason.text.trim().isEmpty
-                      ? l10n.matrixMoveReasonRequired
-                      : null,
                 ),
                 onChanged: (_) => setState(() {}),
               ),
