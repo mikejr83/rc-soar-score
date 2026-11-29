@@ -1,5 +1,4 @@
 import '../models/contest/contest_configuration_revision.dart';
-import '../enums/assignment_type.dart';
 import '../models/id.dart';
 import '../models/matrix/matrix_assignment.dart';
 import '../models/matrix/round.dart';
@@ -11,6 +10,7 @@ import '../repositories/repository.dart';
 import '../scoring/recalculation/f5j_contest_input.dart';
 import '../scoring/standings/team_entry.dart';
 import 'landing_bonus.dart';
+import 'reflight_claims.dart';
 
 /// One scored flight of the current matrix, with the rows it came from.
 ///
@@ -54,6 +54,11 @@ class ScoredSlot {
 ///
 /// Only flights credited to the round they were scheduled in are counted;
 /// a make-up flight credited to another round waits for its own handling.
+///
+/// Every scored flight is passed on, a re-flight and the flight it re-flies
+/// alike, each in its own group. The engine normalizes each group separately
+/// and then chooses the one flight that counts for the pilot's round (see
+/// `selectRoundFlight`); this class does not pick between flights.
 class F5jResultsInput {
   F5jResultsInput._({
     required this.input,
@@ -95,6 +100,7 @@ class F5jResultsInput {
           for (final placeholder in placeholders.values) placeholder.id,
         ]);
     final landing = LandingBonusResolver(repository, revision);
+    final claims = await ReflightClaims.load(repository, contestId);
 
     // Newest submitted attempt of each placeholder that has no official
     // score, in one read.
@@ -121,34 +127,13 @@ class F5jResultsInput {
     var completedRounds = 0;
     for (final round in rounds) {
       final groups = <int, List<F5jFlightEntry>>{};
-      final live = await repository.matrixAssignmentRepository.listLiveForRound(
-        round.id,
+      final live = claims.standing(
+        await repository.matrixAssignmentRepository.listLiveForRound(round.id),
       );
-      // A pilot whose re-flight is scored counts one flight for the round: the
-      // latest scored re-flight (the highest flight sequence; a re-flight of a
-      // re-flight takes the next number). The flights it replaced no longer
-      // count. The documented rule is "the discipline's result-selection
-      // rule"; for F5J this is the latest scored flight (see #752).
-      final counted = <Id, MatrixAssignment>{};
+      // The flights a claimant is awarded a re-flight for do not hold the
+      // round open without a score; they count when they have one.
+      final excused = claims.excusedSources(live);
       for (final assignment in live) {
-        if (assignment.assignmentType != AssignmentType.reflight) continue;
-        final placeholder = placeholders[assignment.id];
-        if (placeholder == null || await scoreOf(placeholder) == null) {
-          continue;
-        }
-        final best = counted[assignment.contestParticipationId];
-        if (best == null || assignment.flightSequence > best.flightSequence) {
-          counted[assignment.contestParticipationId] = assignment;
-        }
-      }
-      for (final assignment in live) {
-        final chosen = counted[assignment.contestParticipationId];
-        if (chosen != null &&
-            (assignment.assignmentType == AssignmentType.original ||
-                assignment.assignmentType == AssignmentType.reflight) &&
-            assignment.id != chosen.id) {
-          continue;
-        }
         if (assignment.creditedRoundId != assignment.scheduledRoundId) continue;
         final participation = byId[assignment.contestParticipationId];
         if (participation == null || !participation.isPilot) continue;
@@ -156,7 +141,7 @@ class F5jResultsInput {
         final placeholder = placeholders[assignment.id];
         final score = placeholder == null ? null : await scoreOf(placeholder);
         if (score == null) {
-          if (!retired) {
+          if (!retired && !excused.contains(assignment.id)) {
             incompleteRounds.add(round.ordinal);
             incompleteGroups.add((round.ordinal, assignment.group));
           }
@@ -180,6 +165,8 @@ class F5jResultsInput {
                 components: components,
                 landingBonus: await landing.bonusOf(components),
                 retired: retired,
+                flightSequence: assignment.flightSequence,
+                claimed: claims.isClaimed(assignment),
               ),
             );
       }

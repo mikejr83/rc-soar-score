@@ -122,6 +122,7 @@ class RoundProgress extends Equatable {
     Iterable<MatrixAssignment> assignments, {
     required Map<Id, ScorePlaceholder> placeholders,
     required Map<Id, ContestParticipation> participations,
+    Set<Id> excused = const {},
   }) {
     var scored = 0;
     var total = 0;
@@ -134,7 +135,7 @@ class RoundProgress extends Equatable {
             round.ordinal,
           ) ??
           false;
-      if (retired && !isScored) continue;
+      if ((retired || excused.contains(assignment.id)) && !isScored) continue;
       total++;
       if (isScored) scored++;
     }

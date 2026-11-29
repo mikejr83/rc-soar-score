@@ -11,6 +11,8 @@ class F5jFlightEntry extends Equatable {
     this.retired = false,
     this.cumulativePenalty = 0,
     this.underReview = false,
+    this.flightSequence = 1,
+    this.claimed = false,
   }) : components = Map.unmodifiable(components);
 
   final String pilotId;
@@ -29,6 +31,15 @@ class F5jFlightEntry extends Equatable {
   /// A review request is open, so the total stays preliminary.
   final bool underReview;
 
+  /// The flight's order within the round, from 1: the original flight is 1
+  /// and a re-flight takes the next number. It tells a pilot's flights of one
+  /// round apart and orders them.
+  final int flightSequence;
+
+  /// The pilot was awarded this re-flight (the claimant), so it replaces the
+  /// flights before it instead of competing with them.
+  final bool claimed;
+
   @override
   List<Object?> get props => [
     pilotId,
@@ -37,6 +48,8 @@ class F5jFlightEntry extends Equatable {
     retired,
     cumulativePenalty,
     underReview,
+    flightSequence,
+    claimed,
   ];
 }
 
@@ -53,6 +66,11 @@ class F5jRoundInput extends Equatable {
   }
 
   final int round;
+
+  /// The groups flown for the round, a re-flight group included. Every group
+  /// is normalized on its own. A pilot may appear in more than one group,
+  /// once per flight (the original and its re-flights); the round then counts
+  /// one of those flights (see `selectRoundFlight`).
   final List<List<F5jFlightEntry>> groups;
 
   @override

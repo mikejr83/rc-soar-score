@@ -225,7 +225,8 @@ class ResultsService {
     final slots = {for (final slot in built.scored) _key(slot): slot};
     return [
       for (final flight in calculation.flights)
-        if (slots[(flight.round, flight.pilotId)] case final slot?)
+        if (slots[(flight.round, flight.pilotId, flight.flightSequence)]
+            case final slot?)
           FlightResult(
             id: _newId(),
             contestId: contestId,
@@ -240,6 +241,7 @@ class ResultsService {
                 : null,
             flightPenaltyPoints: flight.flight.flightPenalty,
             groupScore: flight.group.groupScore,
+            isSelected: flight.selected,
             isPreliminary: built.incompleteGroups.contains((
               flight.round,
               slot.group,
@@ -252,8 +254,11 @@ class ResultsService {
     ];
   }
 
-  (int, String) _key(ScoredSlot slot) =>
-      (slot.round.ordinal, slot.assignment.contestParticipationId.value);
+  (int, String, int) _key(ScoredSlot slot) => (
+    slot.round.ordinal,
+    slot.assignment.contestParticipationId.value,
+    slot.assignment.flightSequence,
+  );
 
   List<ParticipationStanding> _standings(
     Id contestId,

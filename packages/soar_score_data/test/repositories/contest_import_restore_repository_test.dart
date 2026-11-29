@@ -364,6 +364,108 @@ void _tests(Backend backend) {
       }
     });
 
+    test('a restored contest with re-flights recomputes GliderScore\'s '
+        'normalized scores and counts its better flight', () async {
+      final plan = _mapped('draws_reference.json', 21);
+      expect(plan.reflights, isNotEmpty);
+      final done = await restore(plan) as core.CompetitionRestored;
+
+      final flights = await repository.flightResultRepository.listForContest(
+        done.contestId,
+      );
+      final claimants = <core.Id, Set<core.Id>>{};
+      for (final reFlight in await repository.reFlightRepository.listForContest(
+        done.contestId,
+      )) {
+        for (final p
+            in await repository.reFlightParticipantRepository.listForReFlight(
+              reFlight.id,
+            )) {
+          if (p.role == core.ReFlightParticipantRole.awarded) {
+            claimants
+                .putIfAbsent(reFlight.id, () => {})
+                .add(p.contestParticipationId);
+          }
+        }
+      }
+      final byPlaceholder = {
+        for (final p
+            in await repository.scorePlaceholderRepository.listForContest(
+              done.contestId,
+            ))
+          p.id: p,
+      };
+      final assignments = {
+        for (final round in await repository.roundRepository.listForContest(
+          done.contestId,
+        ))
+          for (final a
+              in await repository.matrixAssignmentRepository.listLiveForRound(
+                round.id,
+              ))
+            a.id: a,
+      };
+
+      // Each flight is normalized in its own group, as GliderScore does.
+      final gliderScore = <core.Id, double>{};
+      for (final flight in flights) {
+        final official = (await repository.officialScoreRepository
+            .currentForPlaceholders([
+              flight.scorePlaceholderId,
+            ]))[flight.scorePlaceholderId]!;
+        final attempt = (await repository.scoreAttemptRepository.findById(
+          official.scoreAttemptId,
+        ))!;
+        final expected = (attempt.rawComponents['normalised_score'] as num)
+            .toDouble();
+        gliderScore[flight.id] = expected;
+        expect(
+          flight.groupScore,
+          closeTo(expected, 0.1),
+          reason: 'flight ${flight.id}',
+        );
+      }
+
+      // One flight counts per pilot and round; a pilot who was not awarded a
+      // re-flight keeps the higher score, as GliderScore does.
+      final byPilotRound = <String, List<core.FlightResult>>{};
+      for (final f in flights) {
+        byPilotRound
+            .putIfAbsent(
+              '${f.contestParticipationId}/${f.creditedRoundId}',
+              () => [],
+            )
+            .add(f);
+      }
+      var withReflight = 0;
+      for (final group in byPilotRound.values) {
+        expect(group.where((f) => f.isSelected), hasLength(1));
+        if (group.length < 2) continue;
+        withReflight++;
+        final selected = group.singleWhere((f) => f.isSelected);
+        final later = group.firstWhere(
+          (f) =>
+              assignments[byPlaceholder[f.scorePlaceholderId]!.assignmentId]!
+                  .flightSequence >
+              1,
+        );
+        final claimed =
+            claimants.values.any(
+              (set) => set.contains(selected.contestParticipationId),
+            ) &&
+            identical(selected, later);
+        if (!claimed) {
+          expect(
+            gliderScore[selected.id],
+            group
+                .map((f) => gliderScore[f.id]!)
+                .reduce((a, b) => a > b ? a : b),
+          );
+        }
+      }
+      expect(withReflight, greaterThan(0));
+    });
+
     test('a re-flight member the file contradicts is refused', () async {
       final plan = _mapped('draws_reference.json', 21);
       final r = plan.reflights.single;

@@ -1,6 +1,8 @@
 import '../../errors/scoring_validation_error.dart';
+import '../f5j/f5j_flight_result.dart';
 import '../f5j/f5j_profile.dart';
 import '../group/group_score_calculator.dart';
+import '../group/group_score_entry.dart';
 import '../standings/rank_pilots.dart';
 import '../standings/rank_teams.dart';
 import '../totals/contest_total_calculator.dart';
@@ -11,6 +13,7 @@ import 'calculation_version.dart';
 import 'f5j_contest_input.dart';
 import 'f5j_recalculation.dart';
 import 'recalculation_scope.dart';
+import 'round_flight_selection.dart';
 
 /// Recomputes the F5J results of a contest from its official data.
 ///
@@ -26,6 +29,10 @@ import 'recalculation_scope.dart';
 /// [options] is the resolved profile and core options (for example
 /// `group_score_mode`, `rounding_mode`, `working_time`). [completedRounds] is
 /// the last round whose standing is produced.
+///
+/// A pilot who flew a round more than once (a re-flight) has every flight
+/// normalized in its own group; the flight that counts is chosen afterwards
+/// (`selectRoundFlight`), so totals, drops and teams see one score per round.
 ///
 /// Throws [ScoringValidationError] when an entry's components are invalid.
 F5jRecalculation recalculateF5jContest(
@@ -49,6 +56,8 @@ F5jRecalculation recalculateF5jContest(
 
   final rounds = [...input.rounds]..sort((a, b) => a.round.compareTo(b.round));
   for (final round in rounds) {
+    // Every flight is normalized in its own group, a re-flight group included.
+    final flown = <String, List<_GroupedFlight>>{};
     for (final group in round.groups) {
       final results = [
         for (final entry in group)
@@ -64,27 +73,52 @@ F5jRecalculation recalculateF5jContest(
       ], groupOptions);
       for (var i = 0; i < group.length; i++) {
         final pilotId = group[i].pilotId;
-        final scores = scoresByPilot[pilotId];
-        if (scores == null) {
+        if (!scoresByPilot.containsKey(pilotId)) {
           throw ArgumentError.value(pilotId, 'pilotId', 'is not a pilot');
         }
-        scores.add(
-          RoundScore(
-            round: round.round,
-            groupScore: entries[i].groupScore,
-            rawScore: results[i].rawScore,
-            nonDroppable: results[i].nonDroppable,
-            cumulativePenalty: group[i].cumulativePenalty,
-            underReview: group[i].underReview,
+        flown
+            .putIfAbsent(pilotId, () => [])
+            .add(_GroupedFlight(group[i], results[i], entries[i]));
+      }
+    }
+    // Then one flight counts for each pilot's round (the re-flight rule).
+    for (final MapEntry(key: pilotId, value: pilotFlights) in flown.entries) {
+      final reasons = selectRoundFlight([
+        for (final f in pilotFlights)
+          F5jFlightCandidate(
+            flightSequence: f.entry.flightSequence,
+            groupScore: f.group.groupScore,
+            claimed: f.entry.claimed,
           ),
-        );
+      ]);
+      for (var i = 0; i < pilotFlights.length; i++) {
+        final f = pilotFlights[i];
+        final selected =
+            reasons[i] == F5jSelectionReason.only ||
+            reasons[i] == F5jSelectionReason.claimedReflight ||
+            reasons[i] == F5jSelectionReason.higherScore;
+        if (selected) {
+          scoresByPilot[pilotId]!.add(
+            RoundScore(
+              round: round.round,
+              groupScore: f.group.groupScore,
+              rawScore: f.result.rawScore,
+              nonDroppable: f.result.nonDroppable,
+              cumulativePenalty: f.entry.cumulativePenalty,
+              underReview: f.entry.underReview,
+            ),
+          );
+        }
         if (round.round >= fromRound) {
           flights.add(
             F5jRoundFlight(
               round: round.round,
               pilotId: pilotId,
-              flight: results[i],
-              group: entries[i],
+              flightSequence: f.entry.flightSequence,
+              flight: f.result,
+              group: f.group,
+              selected: selected,
+              selection: reasons[i],
             ),
           );
         }
@@ -132,4 +166,14 @@ F5jRecalculation recalculateF5jContest(
     flights: flights,
     standings: standings,
   );
+}
+
+/// One flight with its own group's normalization, before the round's flight
+/// is chosen.
+class _GroupedFlight {
+  const _GroupedFlight(this.entry, this.result, this.group);
+
+  final F5jFlightEntry entry;
+  final F5jFlightResult result;
+  final GroupScoreEntry group;
 }
