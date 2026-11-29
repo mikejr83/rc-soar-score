@@ -17,6 +17,8 @@ The application will not allow the move if:
 
 When a move is accepted, the source assignment remains in the audit history and the target assignment becomes the current assignment. Any affected derived group scores must be recalculated from their immutable raw score data. The application must not silently move or nullify a score between groups.
 
+A move reason is optional for regular moves. When overriding a lock (a locked group, round, or score), a reason is required and is recorded with the move.
+
 ## Existing Scores
 
 A pilot with an accepted score may be moved as an ordinary assignment change. Moving the pilot resets the score:

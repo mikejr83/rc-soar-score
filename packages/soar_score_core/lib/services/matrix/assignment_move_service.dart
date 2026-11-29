@@ -67,6 +67,12 @@ class AssignmentMoveService {
     required Id actorId,
     required MutationMetadata metadata,
   }) async {
+    if (overrideLocks && (reason == null || reason.trim().isEmpty)) {
+      throw ContestStateError(
+        'override_requires_reason',
+        'a move that overrides a lock requires a reason',
+      );
+    }
     final contest = await _requireContest(contestId);
     final stored = await repository.matrixAssignmentRepository.findById(id);
     if (stored != null) {
@@ -74,6 +80,12 @@ class AssignmentMoveService {
         throw AlreadyStoredError(entityType: 'MatrixAssignment', entityId: id);
       }
       return MatrixService(repository).current(contestId);
+    }
+    if (overrideLocks && (reason == null || reason.trim().isEmpty)) {
+      throw ContestStateError(
+        'override_requires_reason',
+        'a move that overrides a lock requires a reason',
+      );
     }
     if (contest.adminLock == AdminLock.locked) {
       throw ContestStateError(
@@ -196,7 +208,7 @@ class AssignmentMoveService {
       assignmentType: AssignmentType.moved,
       sourceAssignmentId: source.id,
       actorId: actorId,
-      reason: reason?.trim(),
+      reason: reason?.trim() ?? '',
       existingScoreHandling: scored
           ? ExistingScoreHandling.reset
           : ExistingScoreHandling.none,

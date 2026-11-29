@@ -72,6 +72,23 @@ void main() {
       expect(find.text('Ann Lee moved.'), findsOneWidget);
     });
 
+    testWidgets('a move without reason stores null and succeeds', (
+      tester,
+    ) async {
+      final server = moveServer();
+      await pumpMatrixPage(tester, server);
+      await openMove(tester, 'Ann Lee', 1);
+      await tapAndSettle(tester, keyOf('move-group-B'));
+      // Move without entering a reason.
+      await tapAndSettle(tester, keyOf('move-confirm'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(server.moves, hasLength(1));
+      final body = server.moves.single['body'] as Map<String, dynamic>;
+      expect(body['reason'], null);
+      expect(find.text('Ann Lee moved.'), findsOneWidget);
+    });
+
     testWidgets('cancel leaves the matrix as it was', (tester) async {
       final server = moveServer();
       await pumpMatrixPage(tester, server);

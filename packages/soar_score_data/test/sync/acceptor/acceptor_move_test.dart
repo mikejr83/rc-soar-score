@@ -25,12 +25,15 @@ void _tests(Backend backend) {
   });
   tearDown(() => harness.close());
 
-  Map<String, Object?> moveOf(core.MatrixAssignment from) => {
+  Map<String, Object?> moveOf(
+    core.MatrixAssignment from, {
+    String reason = 'Moved to the later round',
+  }) => {
     ...from.toJson(),
     'id': core.Id.create().value,
     'assignment_type': 'Moved',
     'source_assignment_id': from.id.value,
-    'reason': 'Moved to the later round',
+    'reason': reason,
     'created_at': '2026-10-14T16:00:00Z',
   };
 
@@ -74,6 +77,24 @@ void _tests(Backend backend) {
       await receiver.close();
     },
   );
+
+  test('a move with empty reason succeeds', () async {
+    final moved = moveOf(source, reason: '');
+
+    final out = await harness.exchange(
+      scope,
+      mutations: [
+        harness.save('MatrixAssignment', moved, supersedes: source.id.value),
+      ],
+    );
+
+    expect(out.results.single.outcome, core.MutationOutcome.accepted);
+    final stored = await harness.stored(
+      'MatrixAssignment',
+      core.Id.parse(moved['id'].toString()),
+    );
+    expect(stored!['reason'], '');
+  });
 
   test('a second move of the same assignment is a conflict', () async {
     await harness.exchange(

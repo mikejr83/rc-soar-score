@@ -1374,6 +1374,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The pilot\'s score is locked. Unlock the score before moving the pilot.';
 
   @override
+  String get matrixMoveOverrideRequiresReason =>
+      'A move that overrides a lock requires a reason.';
+
+  @override
   String get matrixMoveRound => 'Round';
 
   @override
@@ -1444,7 +1448,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get matrixMoveReasonHelp =>
-      'Required. Kept with the move in the history.';
+      'Optional. Kept with the move in the history.';
 
   @override
   String get matrixMoveGroupRequired => 'Choose a group to move the pilot to.';
@@ -1494,6 +1498,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String matrixMovedLine(int round, String reason) {
     return 'Round $round: $reason';
+  }
+
+  @override
+  String matrixMovedNoReason(int round) {
+    return 'Round $round: moved';
   }
 
   @override

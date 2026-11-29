@@ -109,6 +109,14 @@ class _MovePilotDialogState extends State<MovePilotDialog> {
     if (target == null || (_hasLanes && _lane == null) || _busy) {
       return;
     }
+    if (widget.plan.sourceBlock != null && reason.isEmpty) {
+      setState(() {
+        _submitted = false;
+        _failure = AppLocalizations.of(context)
+            .matrixMoveOverrideRequiresReason;
+      });
+      return;
+    }
     // The reason is not part of the key: after a lost connection the move
     // may have gone through, and a changed reason must not send a new move.
     final key = '${target.round.id.value}/${target.group}/$_lane';
@@ -122,6 +130,7 @@ class _MovePilotDialogState extends State<MovePilotDialog> {
           group: target.group,
           lane: _hasLanes ? _lane : null,
           reason: reason.isEmpty ? null : reason,
+          overrideLocks: widget.plan.sourceBlock != null,
         ),
       );
       if (mounted) {
@@ -241,10 +250,7 @@ class _MovePilotDialogState extends State<MovePilotDialog> {
                       selected:
                           _target?.round.id == group.round.id &&
                           _target?.group == group.group,
-                      enabled:
-                          group.allowed &&
-                          widget.plan.sourceBlock == null &&
-                          !_busy,
+                      enabled: group.allowed && !_busy,
                       onTap: () => setState(() {
                         _target = group;
                         _lane = null;
@@ -335,7 +341,9 @@ class _MovePilotDialogState extends State<MovePilotDialog> {
                     foregroundColor: Theme.of(context).colorScheme.onError,
                   )
                 : null,
-            onPressed: _busy || sourceBlock != null ? null : _submit,
+            onPressed: _busy || sourceBlock == SourceBlockKind.pilotRetired
+                ? null
+                : _submit,
             child: Text(
               _busy
                   ? l10n.matrixMoveWorking

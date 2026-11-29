@@ -2007,6 +2007,12 @@ abstract class AppLocalizations {
   /// **'The pilot\'s score is locked. Unlock the score before moving the pilot.'**
   String get matrixMoveSourceScoreLocked;
 
+  /// Error when overriding a lock without providing a reason.
+  ///
+  /// In en, this message translates to:
+  /// **'A move that overrides a lock requires a reason.'**
+  String get matrixMoveOverrideRequiresReason;
+
   /// Label of the round picker in the move dialog.
   ///
   /// In en, this message translates to:
@@ -2118,7 +2124,7 @@ abstract class AppLocalizations {
   /// Help under the reason field in the move dialog.
   ///
   /// In en, this message translates to:
-  /// **'Required. Kept with the move in the history.'**
+  /// **'Optional. Kept with the move in the history.'**
   String get matrixMoveReasonHelp;
 
   /// Error when no group is chosen in the move dialog.
@@ -2204,6 +2210,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Round {round}: {reason}'**
   String matrixMovedLine(int round, String reason);
+
+  /// One move of the pilot in the pilot panel, with no reason given.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round}: moved'**
+  String matrixMovedNoReason(int round);
 
   /// Why a retired pilot cannot be moved.
   ///
