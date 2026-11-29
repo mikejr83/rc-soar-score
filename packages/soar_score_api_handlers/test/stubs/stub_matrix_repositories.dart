@@ -350,3 +350,13 @@ class StubReFlightParticipantRepository
   dynamic noSuchMethod(Invocation invocation) =>
       throw UnimplementedError('${invocation.memberName} is not stubbed');
 }
+
+/// Re-flights: none, in every handler test that asks.
+class StubReFlightRepository implements ReFlightRepository {
+  @override
+  Future<List<ReFlight>> listForContest(Id contestId) async => const [];
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw UnimplementedError('${invocation.memberName} is not stubbed');
+}

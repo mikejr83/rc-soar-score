@@ -229,7 +229,9 @@ const _budgetContestParticipants = 6;
 // per-round work of the scores and matrix reads); standings with scores
 // 105 / 182. The standings read still repeats each round's reads once per
 // round, as the separate per-round endpoint does (#841 narrows that).
-int _budgetReportFacts(int rounds) => rounds + 38;
+// Re-flights (#752): the scores and matrix reads each read the contest's
+// re-flights once, one statement each (more only with a re-flight), hence +2.
+int _budgetReportFacts(int rounds) => rounds + 40;
 int _budgetReportStandings(int rounds) => rounds * 12 + 20;
 
 /// Creates the contest, its [pilots] and the draw through the API, then

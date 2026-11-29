@@ -5,23 +5,47 @@ import '../group/group_score_entry.dart';
 import '../standings/pilot_ranking.dart';
 import '../standings/team_place.dart';
 import '../totals/contest_total.dart';
+import 'round_flight_selection.dart';
 
-/// One recomputed flight with its group score.
+/// One recomputed flight with its group score and whether it counts.
 class F5jRoundFlight extends Equatable {
   const F5jRoundFlight({
     required this.round,
     required this.pilotId,
+    this.flightSequence = 1,
     required this.flight,
     required this.group,
+    this.selected = true,
+    this.selection = F5jSelectionReason.only,
   });
 
   final int round;
   final String pilotId;
+
+  /// The flight's order within the round: the original is 1, a re-flight
+  /// takes the next number.
+  final int flightSequence;
   final F5jFlightResult flight;
+
+  /// The score in the flight's own group.
   final GroupScoreEntry group;
 
+  /// Whether the flight counts for the pilot's round score and totals.
+  final bool selected;
+
+  /// Why the flight does or does not count.
+  final F5jSelectionReason selection;
+
   @override
-  List<Object?> get props => [round, pilotId, flight, group];
+  List<Object?> get props => [
+    round,
+    pilotId,
+    flightSequence,
+    flight,
+    group,
+    selected,
+    selection,
+  ];
 }
 
 /// The standings as of one completed round.

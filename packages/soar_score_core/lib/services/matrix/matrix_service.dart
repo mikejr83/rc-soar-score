@@ -24,6 +24,7 @@ import 'draw_job.dart';
 import 'draw_optimizer.dart';
 import 'matrix_draw_audit.dart';
 import 'matrix_draw_builder.dart';
+import '../reflight_claims.dart';
 
 /// The flight matrix operations of the API: reading the current matrix and
 /// drawing it.
@@ -96,6 +97,7 @@ class MatrixService {
           ))
         participation.id: participation,
     };
+    final claims = await ReflightClaims.load(repository, contestId);
     final assignments = <MatrixAssignment>[];
     final progress = <RoundProgress>[];
     for (final round in rounds) {
@@ -109,6 +111,7 @@ class MatrixService {
           live,
           placeholders: placeholders,
           participations: participations,
+          excused: claims.excusedSources(live),
         ),
       );
     }
