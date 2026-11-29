@@ -106,9 +106,7 @@ class _MovePilotDialogState extends State<MovePilotDialog> {
     });
     final target = _target;
     final reason = _reason.text.trim();
-    if (target == null ||
-        (_hasLanes && _lane == null) ||
-        _busy) {
+    if (target == null || (_hasLanes && _lane == null) || _busy) {
       return;
     }
     // The reason is not part of the key: after a lost connection the move
