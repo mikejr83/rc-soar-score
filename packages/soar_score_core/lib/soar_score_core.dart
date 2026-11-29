@@ -58,6 +58,7 @@ export 'repositories/delist_request_repository.dart';
 export 'repositories/discipline_profile_repository.dart';
 export 'repositories/finalized_draw.dart';
 export 'repositories/finalized_redraw.dart';
+export 'repositories/finalized_re_flight.dart';
 export 'repositories/flight_result_repository.dart';
 export 'repositories/installation_activation_repository.dart';
 export 'repositories/installation_repository.dart';

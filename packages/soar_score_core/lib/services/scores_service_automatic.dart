@@ -88,6 +88,14 @@ extension AutomaticOfficializationService on ScoresService {
             clock: _clock,
             newId: _newId,
           ).recalculate(contestId);
+          await _finalizeReFlights(
+            contestId,
+            metadata: MutationMetadata(
+              clientMutationId: 'automatic-re-flights/${_newId().value}',
+              authority: Authority.system,
+              clientTime: _clock(),
+            ),
+          );
         }
         return run;
       });

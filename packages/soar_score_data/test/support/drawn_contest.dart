@@ -2,14 +2,17 @@ import 'package:soar_score_core/services/services.dart';
 import 'package:soar_score_core/soar_score_core.dart' as core;
 import 'package:soar_score_data/soar_score_data.dart';
 
-/// Creates, configures and draws an F5J contest of four pilots in [rounds]
-/// rounds of one group, owned by [actor]. [coreOptions] is the `core` part of
+/// Creates, configures and draws an F5J contest of [pilots] pilots (four by
+/// default) in [rounds] rounds of [groupsPerRound] groups (one by default),
+/// owned by [actor]. [coreOptions] is the `core` part of
 /// the configuration.
 Future<core.Id> drawnContest(
   Repository repository,
   core.Id actor, {
   String mutationPrefix = 'setup',
   int rounds = 2,
+  int pilots = 4,
+  int groupsPerRound = 1,
   Map<String, Object?> coreOptions = const {},
   String name = 'Spring Open',
   DateTime? start,
@@ -53,7 +56,7 @@ Future<core.Id> drawnContest(
     createdBy: actor,
     metadata: meta(),
   );
-  for (var i = 0; i < 4; i++) {
+  for (var i = 0; i < pilots; i++) {
     final profile = await ParticipantsService(repository).create(
       actor,
       core.Id.create(),
@@ -78,7 +81,7 @@ Future<core.Id> drawnContest(
     contestId,
     id: core.Id.create(),
     rounds: rounds,
-    groupsPerRound: 1,
+    groupsPerRound: groupsPerRound,
     randomSeed: 7,
     actorId: actor,
     metadata: meta(),

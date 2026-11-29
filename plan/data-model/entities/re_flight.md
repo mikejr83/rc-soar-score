@@ -84,7 +84,14 @@ Proposed -> DrawPending -> AwaitingResponses -> ReadyToFly -> Finalized     (Ran
 any status before Finalized -> Cancelled
 ```
 
-The public projection publishes a re-flight number (`re_flight`) only for `ReadyToFly` and `Finalized`, the statuses in which the director has finalized the group (`group_finalized_at` is set). A `Reflight` assignment attached to an earlier status is legal in the data layer and stays unpublished; so does one for a `Cancelled` or `MoveToGroup` re-flight. Whether the re-flight service should refuse such an assignment is decided with that service.
+The public projection publishes a re-flight number (`re_flight`) only for `ReadyToFly` and `Finalized`, the statuses in which the director has finalized the group (`group_finalized_at` is set). A `Reflight` assignment attached to an earlier status is legal in the data layer and stays unpublished; so does one for a `Cancelled` or `MoveToGroup` re-flight.
+
+The re-flight service (`MoveToGroup` and `ReflyEntireGroup`) creates a re-flight already `ReadyToFly`, in one transaction with its participants, its `Reflight` assignments, their score placeholders and, for a group of its own, the round group. So the service never stores an assignment for an earlier status, and scoring refuses a `Reflight` assignment whose re-flight is `Cancelled` or whose group was not finalized.
+
+- **Finalization:** a `ReadyToFly` re-flight becomes `Finalized` by itself, with an audit event, when every one of its flights has an official score. A pending re-flight acts like any group and needs its scores before the contest can complete.
+- **Cancellation** looks like an undo. The re-flight becomes `Cancelled` and its group, assignments, placeholders and scores are ignored everywhere (results, publication, the scoring page); the original flights count as before. Nothing is deleted. A re-flight cannot be cancelled once finalized, while a later re-flight follows it, or while its group or a score is locked. After a flight has a score it needs an authorized correction.
+- **Locks:** awarding is refused when the claimant's score, the group or the round is locked, or the contest is locked or `Completed`. An official score that is not locked can be re-flown, and an open score review does not matter.
+- **Group numbers:** a re-flight group takes the next number after the round's regular groups and after every earlier re-flight group of the round, cancelled ones included. It is _listed_ right after its source group and after the earlier re-flights of that group; a re-flight of a re-flight keeps the source group of the re-flight it follows.
 
 ## Privacy and Scope
 
