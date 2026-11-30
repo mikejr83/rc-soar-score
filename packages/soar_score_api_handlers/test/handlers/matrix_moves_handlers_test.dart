@@ -10,6 +10,11 @@ const _contestId = matrixTestContestId;
 String _participationId(int n) => matrixTestParticipationId(n);
 String _pad(int n) => n.toString().padLeft(2, '0');
 
+class _SyncedContest implements PromotionIntentPolicy {
+  @override
+  Future<bool> queuesPromotions(Id contestId) async => true;
+}
+
 void main() {
   late HandlerHarness api;
 
@@ -43,6 +48,8 @@ void main() {
     String? roundId,
     String? reason = 'Wrong group',
     bool? overrideLocks,
+    int? expectedScoreRevision,
+    List<String>? cancelPendingScoreWriteIds,
     String? id,
   }) => api.send(
     'POST',
@@ -54,6 +61,8 @@ void main() {
       'scheduled_round_id': ?roundId,
       'reason': ?reason,
       'override_locks': ?overrideLocks,
+      'expected_score_revision': ?expectedScoreRevision,
+      'cancel_pending_score_write_ids': ?cancelPendingScoreWriteIds,
     },
   );
 
@@ -153,6 +162,55 @@ void main() {
       );
     }
 
+    test('confirms an unfinished write before resetting a score', () async {
+      await drawn();
+      final source = await assignmentOf(1);
+      await score(source);
+      final slot = api.repository.scorePlaceholders.stored.firstWhere(
+        (p) => p.assignmentId.value == source['id'],
+      );
+      final attemptId = Id.create();
+      api.repository.scoreAttempts.stored.add(
+        ScoreAttempt(
+          id: attemptId,
+          contestId: slot.contestId,
+          scorePlaceholderId: slot.id,
+          configRevisionId: Id.create(),
+          matrixRevisionId: Id.create(),
+          rawComponents: const {},
+          actorId: _owner,
+          authority: Authority.director,
+          clientMutationId: 'unfinished-score',
+          baseScoreRevision: 2,
+          acceptedAt: DateTime.utc(2026),
+        ),
+      );
+      final refused = await move(
+        source,
+        group: source['group'] as int,
+        expectedScoreRevision: 2,
+      );
+      expect(refused.statusCode, 409);
+      expect((await api.errorOf(refused))['code'], 'score_write_in_progress');
+      final snapshot = await api.json(
+        await api.send(
+          'GET',
+          '/contests/$_contestId/matrix/assignments/${source['id']}/pending-score-writes',
+        ),
+      );
+      expect(snapshot['score_revision'], 2);
+      expect(snapshot['pending_score_write_ids'], [
+        'attempt:${attemptId.value}',
+      ]);
+      final accepted = await move(
+        source,
+        group: source['group'] as int,
+        expectedScoreRevision: 2,
+        cancelPendingScoreWriteIds: ['attempt:${attemptId.value}'],
+      );
+      expect(accepted.statusCode, 201);
+    });
+
     test('resets the score and keeps the old one as history', () async {
       await drawn();
       final source = await assignmentOf(1);
@@ -183,6 +241,80 @@ void main() {
       final response = await move(source, group: source['group'] as int);
 
       expect(response.statusCode, 201, reason: '${await api.json(response)}');
+    });
+
+    test('rejects a reset confirmed against an older score', () async {
+      await drawn();
+      final source = await assignmentOf(1);
+      await score(source);
+
+      final response = await move(
+        source,
+        group: source['group'] as int,
+        expectedScoreRevision: 1,
+      );
+
+      expect(response.statusCode, 409);
+      expect((await api.errorOf(response))['code'], 'stale_revision');
+      expect(api.repository.scorePlaceholders.stored, hasLength(18));
+    });
+
+    test('queues a reset for a synced contest', () async {
+      api = HandlerHarness(_owner, promotionIntents: _SyncedContest());
+      await drawn();
+      final source = await assignmentOf(1);
+      await score(source);
+
+      final response = await move(
+        source,
+        group: source['group'] as int,
+        expectedScoreRevision: 2,
+      );
+
+      expect(response.statusCode, 202);
+      expect((await api.json(response))['queued'], isTrue);
+      expect(api.repository.scorePlaceholders.stored, hasLength(18));
+    });
+
+    test('allows a reset before a pilot retired', () async {
+      await drawn();
+      final source = await assignmentOf(1);
+      await score(source);
+      final retire = await api.send(
+        'PUT',
+        '/contests/$_contestId/participations/${_participationId(1)}',
+        body: {'base_revision': 1, 'retired_at_round': 3},
+      );
+      expect(retire.statusCode, 200);
+
+      final response = await move(
+        source,
+        group: source['group'] as int,
+        expectedScoreRevision: 2,
+      );
+
+      expect(response.statusCode, 201, reason: '${await api.json(response)}');
+    });
+
+    test('refuses a reset in the retirement round', () async {
+      await drawn();
+      final source = await assignmentOf(1);
+      await score(source);
+      final retire = await api.send(
+        'PUT',
+        '/contests/$_contestId/participations/${_participationId(1)}',
+        body: {'base_revision': 1, 'retired_at_round': 1},
+      );
+      expect(retire.statusCode, 200);
+
+      final response = await move(
+        source,
+        group: source['group'] as int,
+        expectedScoreRevision: 2,
+      );
+
+      expect(response.statusCode, 409);
+      expect((await api.errorOf(response))['code'], 'pilot_retired');
     });
   });
 

@@ -31,12 +31,30 @@ MoveAssignmentRequest _$MoveAssignmentRequestFromJson(
         'override_locks',
         (v) => v as bool? ?? false,
       ),
+      expectedScoreRevision: $checkedConvert(
+        'expected_score_revision',
+        (v) => (v as num?)?.toInt(),
+      ),
+      cancelPendingScoreWriteIds: $checkedConvert(
+        'cancel_pending_score_write_ids',
+        (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+      ),
+      recoveryConflictId: $checkedConvert(
+        'recovery_conflict_id',
+        (v) => _$JsonConverterFromJson<String, Id>(
+          v,
+          const IdConverter().fromJson,
+        ),
+      ),
     );
     return val;
   },
   fieldKeyMap: const {
     'scheduledRoundId': 'scheduled_round_id',
     'overrideLocks': 'override_locks',
+    'expectedScoreRevision': 'expected_score_revision',
+    'cancelPendingScoreWriteIds': 'cancel_pending_score_write_ids',
+    'recoveryConflictId': 'recovery_conflict_id',
   },
 );
 
@@ -52,6 +70,12 @@ Map<String, dynamic> _$MoveAssignmentRequestToJson(
   'lane': instance.lane,
   'reason': instance.reason,
   'override_locks': instance.overrideLocks,
+  'expected_score_revision': instance.expectedScoreRevision,
+  'cancel_pending_score_write_ids': instance.cancelPendingScoreWriteIds,
+  'recovery_conflict_id': _$JsonConverterToJson<String, Id>(
+    instance.recoveryConflictId,
+    const IdConverter().toJson,
+  ),
 };
 
 Value? _$JsonConverterFromJson<Json, Value>(

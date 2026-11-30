@@ -12,6 +12,52 @@ class PromotionIntentRepository extends DriftRepository
     implements core.PromotionIntentRepository {
   PromotionIntentRepository(super.db, {super.stores});
 
+  @override
+  Future<void> queueDiscard({
+    required core.Id contestId,
+    required core.Id assignmentId,
+    required core.Id replacementAssignmentId,
+    required int expectedScoreRevision,
+    List<String>? cancelPendingScoreWriteIds,
+    core.Id? recoveryConflictId,
+    required core.MutationMetadata metadata,
+  }) => unitOfWork.run((context) async {
+    final pending = await _mutations.where(
+      "entity_type = 'ScoreDiscard' AND outcome = 'Pending' AND contest_id = ?",
+      [Variable<String>(contestId.value)],
+    );
+    for (final row in pending) {
+      final payload = core.MutationRecord.fromJson(row).payload;
+      final data = (payload['data']! as Map).cast<String, Object?>();
+      if (data['assignment_id'] != assignmentId.value) continue;
+      if (data['expected_score_revision'] == expectedScoreRevision) return;
+      throw core.ContestStateError(
+        'discard_pending',
+        'A discard for this score is already waiting to sync.',
+      );
+    }
+    await context.recordOperation(
+      entityType: 'ScoreDiscard',
+      entityId: replacementAssignmentId,
+      contestId: contestId,
+      payload: core.VersionedPayload(
+        version: 1,
+        data: {
+          'operation': 'discard_score',
+          'operation_version': 1,
+          'assignment_id': assignmentId.value,
+          'replacement_assignment_id': replacementAssignmentId.value,
+          'expected_score_revision': expectedScoreRevision,
+          if (cancelPendingScoreWriteIds != null)
+            'cancel_pending_score_write_ids': cancelPendingScoreWriteIds,
+          if (recoveryConflictId != null)
+            'recovery_conflict_id': recoveryConflictId.value,
+        },
+      ).toJson(),
+      metadata: metadata,
+    );
+  });
+
   late final _mutations = TableMapper(
     db,
     db.mutationRecords,

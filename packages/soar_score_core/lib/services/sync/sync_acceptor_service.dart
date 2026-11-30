@@ -28,6 +28,7 @@ import '../recalculation/recalculation_service.dart';
 import '../results_service.dart';
 import 'mutation_result.dart';
 import 'promotion_operation.dart';
+import 'discard_operation.dart';
 import '../scores_service.dart';
 import 'sync_log.dart';
 import 'sync_entity_catalog.dart';
@@ -94,6 +95,7 @@ class SyncAcceptorService {
       _log,
       _repository,
     ),
+    discard: DiscardOperation(_store, _repository, _log),
   );
   late final ConflictResolver _resolver = ConflictResolver(
     _store,
@@ -103,7 +105,10 @@ class SyncAcceptorService {
   final KeyedLock _locks = KeyedLock();
 
   /// The optional operations this service implements, for `GET /sync/info`.
-  List<String> get capabilities => const [SyncCapabilities.promoteScore];
+  List<String> get capabilities => const [
+    SyncCapabilities.promoteScore,
+    SyncCapabilities.discardScore,
+  ];
 
   /// The service's clock, for `GET /sync/info`.
   DateTime get serverTime => _clock();
@@ -416,7 +421,8 @@ class SyncAcceptorService {
     final lookedUp = <Id>{};
     for (final m in accepted) {
       try {
-        if (m.entityType == promotionReceiptEntityType) {
+        if (m.entityType == promotionReceiptEntityType ||
+            m.entityType == discardReceiptEntityType) {
           final data = VersionedPayload.fromJson(m.payload).data;
           if (data['assignment_id'] case final String id) ids.add(Id.parse(id));
           continue;
@@ -544,7 +550,8 @@ class SyncAcceptorService {
   }
 
   AcceptedChange _change(MutationRecord record) {
-    if (record.entityType == promotionReceiptEntityType) {
+    if (record.entityType == promotionReceiptEntityType ||
+        record.entityType == discardReceiptEntityType) {
       return AcceptedChange(
         sequence: record.sequence!,
         entityType: record.entityType,

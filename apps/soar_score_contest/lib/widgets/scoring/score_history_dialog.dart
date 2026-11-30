@@ -5,6 +5,7 @@ import '../../l10n/app_localizations.dart';
 import '../../services/scoring/pilot_history.dart';
 import '../../services/scoring/score_components_text.dart';
 import '../../services/workspace/next_step/next_step_text.dart';
+import '../../ui_account_provider.dart';
 import '../api_error_text.dart';
 import 'status_chips.dart';
 
@@ -133,6 +134,10 @@ class _EntryTile extends StatelessWidget {
         Icons.history,
         words.scoreHistoryReplaced,
       ),
+      ScoreHistoryOutcome.discarded => (
+        Icons.delete_outline,
+        words.scoreHistoryDiscarded,
+      ),
       ScoreHistoryOutcome.notAdopted => (
         Icons.block,
         words.scoreHistoryNotAdopted,
@@ -195,6 +200,17 @@ class _EntryTile extends StatelessWidget {
             ),
             if (entry.reason != null)
               Text(words.scoreHistoryReason(entry.reason!)),
+            if (entry.discardReason != null)
+              Text(words.scoreHistoryReason(entry.discardReason!)),
+            if (entry.discardedBy != null && entry.discardedAt != null)
+              Text(
+                words.scoreHistoryDiscardedBy(
+                  entry.discardedBy!.value == auditActorIdOf(context)
+                      ? words.activityActorYou
+                      : words.scoreHistoryDirector,
+                  NextStepText.when(entry.discardedAt!, zoneId),
+                ),
+              ),
             if (automatic)
               Text(
                 words.scoreHistoryMadeOfficialBy(words.scoreHistoryAutomatic),

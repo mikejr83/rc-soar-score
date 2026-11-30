@@ -110,6 +110,7 @@ createHandlers(
     repository,
     drawRunner: drawRunner ?? const IsolateDrawRunner(),
     recalculation: recalculation,
+    promotionIntents: promotionIntents,
   );
   addScoreRoutes(
     router,

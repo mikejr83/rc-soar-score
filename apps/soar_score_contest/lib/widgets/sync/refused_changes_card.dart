@@ -50,7 +50,11 @@ class RefusedChangesCard extends StatelessWidget {
                         '${DirectorTime.of(context)(change.madeAt)}',
                         style: theme.textTheme.titleSmall,
                       ),
-                      Text(change.reason),
+                      Text(
+                        change.entityType == 'ScoreDiscard'
+                            ? l10n.scoreDiscardFailed
+                            : change.reason,
+                      ),
                     ],
                   ),
                 ),
@@ -62,7 +66,9 @@ class RefusedChangesCard extends StatelessWidget {
 
   /// What the director knows the change as; other types keep their name.
   static String _name(BuildContext context, String entityType) =>
-      entityType == 'ScorePromotion'
-      ? AppLocalizations.of(context).syncRefusedScorePromotion
-      : entityType;
+      switch (entityType) {
+        'ScorePromotion' => AppLocalizations.of(context).syncRefusedScorePromotion,
+        'ScoreDiscard' => AppLocalizations.of(context).scoreDiscardMenu,
+        _ => entityType,
+      };
 }

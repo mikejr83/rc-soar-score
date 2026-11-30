@@ -13,6 +13,7 @@ import '../../errors/sync_payload_error.dart';
 import '../../models/id.dart';
 import '../../models/sync/conflict_record.dart';
 import '../../models/sync/tombstone.dart';
+import '../../repositories/recorded_score.dart';
 import '../../repositories/sync_acceptor_store.dart';
 import '../../repositories/sync_scope_key.dart';
 import 'exchange_context.dart';
@@ -129,6 +130,19 @@ class ConflictResolver {
     if (conflict.resolution != ConflictResolution.pending ||
         !conflict.requiresAction) {
       return refuse(SyncReasonCode.staleBase);
+    }
+    if (conflict.entityType == discardReceiptEntityType &&
+        choice != ConflictResolutionChoice.keptAccepted) {
+      return refuse(SyncReasonCode.invalidPayload);
+    }
+    if (conflict.reasonCode == SyncReasonCode.staleSource.code &&
+        const {
+          'ScoreAttempt',
+          'OfficialScore',
+          'ScorePlaceholder',
+        }.contains(conflict.entityType) &&
+        choice != ConflictResolutionChoice.keptAccepted) {
+      return refuse(SyncReasonCode.invalidPayload);
     }
     if (choice == ConflictResolutionChoice.merged && merged == null) {
       return refuse(SyncReasonCode.invalidPayload);

@@ -17,6 +17,7 @@ class HandlerHarness {
     RecalculationService? recalculation,
     GliderScoreImportRunner? gliderScoreImport,
     DrawRunner? drawRunner,
+    PromotionIntentPolicy? promotionIntents,
     Set<Id> alsoVisibleOwners = const {},
     StubContestRepository? contests,
   }) : contests = contests ?? StubContestRepository() {
@@ -33,6 +34,7 @@ class HandlerHarness {
       recalculation: recalculation,
       gliderScoreImport: gliderScoreImport,
       drawRunner: drawRunner,
+      promotionIntents: promotionIntents,
     );
   }
 

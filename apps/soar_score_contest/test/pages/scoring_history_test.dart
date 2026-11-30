@@ -1,6 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soar_score_contest/l10n/app_localizations_en.dart';
+import 'package:soar_score_contest/l10n/app_localization_delegates.dart';
+import 'package:soar_score_contest/services/scoring/pilot_history.dart';
+import 'package:soar_score_contest/services/ui_account/ui_account.dart';
+import 'package:soar_score_contest/ui_account_provider.dart';
+import 'package:soar_score_contest/widgets/scoring/score_history_dialog.dart';
+import 'package:soar_score_core/soar_score_core.dart';
 
 import '../support/scoring_test_support.dart';
 
@@ -18,6 +24,80 @@ Future<void> _openHistory(WidgetTester tester, int round, int pilot) async {
 }
 
 void main() {
+  testWidgets(
+    'discard history identifies the current director without an account ID',
+    (tester) async {
+      final director = Id.create();
+      final otherDirector = Id.create();
+      ScoreHistoryEntry entry(Id actor) => ScoreHistoryEntry(
+        attemptId: Id.create(),
+        outcome: ScoreHistoryOutcome.discarded,
+        components: const {},
+        actorId: actor,
+        authority: Authority.director,
+        discardedBy: actor,
+        discardedAt: DateTime.utc(2026, 1, 1),
+      );
+      await tester.pumpWidget(
+        UiAccountInherited(
+          account: FixedUiAccount(director.value),
+          child: MaterialApp(
+            localizationsDelegates: appLocalizationDelegates,
+            supportedLocales: const [Locale('en')],
+            home: ScoreHistoryDialog(
+              title: 'History',
+              landings: const [],
+              zoneId: 'UTC',
+              load: () async => [
+                PilotHistory(
+                  pilot: 'Pilot',
+                  entries: [entry(director), entry(otherDirector)],
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Discarded by You'), findsOneWidget);
+      expect(find.textContaining('Discarded by Director'), findsOneWidget);
+      expect(find.textContaining(director.value), findsNothing);
+      expect(find.textContaining(otherDirector.value), findsNothing);
+    },
+  );
+  testWidgets(
+    'discard asks for confirmation and identifies an official score',
+    (tester) async {
+      final server = ScoringServer();
+      server.seedScore(scoringAssignmentId(1, 1), _first);
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+
+      await tester.tap(_menu(1, 1));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('menu-discard-score')));
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.scoreDiscardOfficial), findsOneWidget);
+      expect(
+        find.text(_l10n.scoreDiscardMessage('Ann Lee', 1, 1)),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.scoreDiscardTitle), findsNothing);
+      expect(find.text('1 of 2 entered · 1 official'), findsOneWidget);
+    },
+  );
+
+  testWidgets('discard is unavailable at and after retirement', (tester) async {
+    final server = ScoringServer();
+    server.matrixServer.retirements[1] = 1;
+    server.seedScore(scoringAssignmentId(1, 1), _first);
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await tester.tap(_menu(1, 1));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('menu-discard-score')), findsNothing);
+  });
+
   testWidgets('shows every revision with its reason, newest first', (
     tester,
   ) async {

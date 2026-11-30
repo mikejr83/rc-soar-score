@@ -386,6 +386,61 @@ void _tests(Backend backend) {
     });
 
     group('the history of a slot', () {
+      test('keeps score history through repeated resets', () async {
+        final original = slots.first;
+        await enter(original);
+        var current = (await repository.matrixAssignmentRepository.findById(
+          original,
+        ))!;
+        final discardedAt = DateTime.utc(2026, 11, 1);
+        final moves = AssignmentMoveService(
+          repository,
+          clock: () => discardedAt,
+        );
+        for (var i = 0; i < 2; i++) {
+          final replacement = core.Id.create();
+          await moves.move(
+            contestId,
+            current.id,
+            id: replacement,
+            group: current.group,
+            lane: current.lane,
+            reason: 'Discarded by the contest director.',
+            actorId: actor,
+            metadata: meta(),
+          );
+          current = (await repository.matrixAssignmentRepository.findById(
+            replacement,
+          ))!;
+          if (i == 0) await enter(current.id, mutation: 'entry-after-reset');
+        }
+        await enter(current.id, mutation: 'entry-after-second-reset');
+
+        final history = (await service.history(contestId, current.id)).entries;
+        expect(history.map((entry) => entry.outcome), [
+          ScoreHistoryOutcome.discarded,
+          ScoreHistoryOutcome.discarded,
+          ScoreHistoryOutcome.current,
+        ]);
+        expect(
+          history.take(2).every((entry) => entry.discardedBy == actor),
+          isTrue,
+        );
+        expect(
+          history.take(2).every((entry) => entry.discardedAt == discardedAt),
+          isTrue,
+        );
+        expect(
+          history.first.discardReason,
+          'Discarded by the contest director.',
+        );
+        expect(history.first.components['time_flown'], 540);
+        expect(
+          ScoreHistoryEntry.fromJson(history.first.toJson()),
+          history.first,
+        );
+      });
+
       test('is empty before any score', () async {
         final history = await service.history(contestId, slots.first);
 

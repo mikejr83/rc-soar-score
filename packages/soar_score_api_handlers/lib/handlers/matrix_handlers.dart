@@ -48,6 +48,7 @@ void addMatrixRoutes(
   Repository repository, {
   DrawRunner drawRunner = const IsolateDrawRunner(),
   RecalculationService? recalculation,
+  PromotionIntentPolicy? promotionIntents,
 }) {
   final jobs = DrawJobs();
   // A draw or redraw (a preview included) is the costliest request a director
@@ -151,6 +152,51 @@ void addMatrixRoutes(
     return jsonResponse(DrawStatusDto.of(status).toJson());
   });
 
+  router.get(
+    '/contests/<id>/matrix/assignments/<assignmentId>/pending-score-writes',
+    (Request request, String id, String assignmentId) async {
+      final contestId = Id.parse(id);
+      await requireContestDirector(request, repository, contestId);
+      return repository.officialScoreRepository.withContestGate(
+        contestId,
+        () async {
+          final assignment = await repository.matrixAssignmentRepository
+              .findById(Id.parse(assignmentId));
+          if (assignment == null || assignment.contestId != contestId) {
+            throw EntityNotFoundError(
+              entityType: 'MatrixAssignment',
+              entityId: Id.parse(assignmentId),
+            );
+          }
+          final placeholder = await repository.scorePlaceholderRepository
+              .findForAssignment(assignment.id);
+          if (placeholder == null) {
+            throw EntityNotFoundError(
+              entityType: 'ScorePlaceholder',
+              entityId: assignment.id,
+            );
+          }
+          final attempts = await repository.scoreAttemptRepository
+              .listForPlaceholder(placeholder.id);
+          final officials = await repository.officialScoreRepository
+              .listForPlaceholder(placeholder.id);
+          final pending = <String>[
+            for (final attempt in attempts)
+              if (attempt.baseScoreRevision >= placeholder.scoreRevision)
+                'attempt:${attempt.id.value}',
+            for (final score in officials)
+              if (score.scoreRevision > placeholder.scoreRevision)
+                'official:${score.id.value}',
+          ]..sort();
+          return jsonResponse({
+            'score_revision': placeholder.scoreRevision,
+            'pending_score_write_ids': pending,
+          });
+        },
+      );
+    },
+  );
+
   router.post('/contests/<id>/matrix/assignments/<assignmentId>/moves', (
     Request request,
     String id,
@@ -161,6 +207,39 @@ void addMatrixRoutes(
     await requireContestDirector(request, repository, contestId);
     final body = await readJsonBody(request, MoveAssignmentRequest.fromJson);
 
+    if (body.expectedScoreRevision != null &&
+        await (promotionIntents ?? const NoPromotionIntents()).queuesPromotions(
+          contestId,
+        )) {
+      await repository.officialScoreRepository.withContestGate(
+        contestId,
+        () async {
+          final sourceId = Id.parse(assignmentId);
+          final slot = await repository.scorePlaceholderRepository
+              .findForAssignment(sourceId);
+          if (slot == null ||
+              slot.contestId != contestId ||
+              slot.scoreRevision != body.expectedScoreRevision ||
+              slot.state == ScorePlaceholderState.notEntered) {
+            throw ContestStateError(
+              'stale_revision',
+              'The score changed. Refresh and discard it again.',
+            );
+          }
+          await repository.promotionIntentRepository.queueDiscard(
+            contestId: contestId,
+            assignmentId: sourceId,
+            replacementAssignmentId: body.id,
+            expectedScoreRevision: body.expectedScoreRevision!,
+            cancelPendingScoreWriteIds: body.cancelPendingScoreWriteIds,
+            recoveryConflictId: body.recoveryConflictId,
+            metadata: writeMetadata(principal),
+          );
+        },
+      );
+      return jsonResponse({'queued': true}, statusCode: 202);
+    }
+
     final matrix = await moves.move(
       contestId,
       Id.parse(assignmentId),
@@ -170,6 +249,8 @@ void addMatrixRoutes(
       lane: body.lane,
       reason: body.reason,
       overrideLocks: body.overrideLocks,
+      expectedScoreRevision: body.expectedScoreRevision,
+      cancelPendingScoreWriteIds: body.cancelPendingScoreWriteIds,
       actorId: principal.accountId,
       metadata: writeMetadata(principal),
     );
@@ -180,6 +261,9 @@ void addMatrixRoutes(
       contestId,
       cause: 'an assignment move',
     );
+    if (body.expectedScoreRevision != null) {
+      return jsonResponse({'queued': false}, statusCode: 201);
+    }
     return jsonResponse(matrix.toJson(), statusCode: 201);
   });
 

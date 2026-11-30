@@ -1,4 +1,5 @@
 import 'package:soar_score_core/soar_score_core.dart' as core;
+import 'package:soar_score_core/services/services.dart';
 import 'package:test/test.dart';
 
 import '../../support/acceptor_harness.dart';
@@ -15,7 +16,10 @@ void _tests(Backend backend) {
   late core.MatrixAssignment source;
 
   setUp(() async {
-    harness = await AcceptorHarness.open(backend);
+    harness = await AcceptorHarness.open(
+      backend,
+      recalculation: RecalculationService.automatic,
+    );
     contestId = await harness.drawContestOnClient();
     scope = core.ContestScopeKey(contestId);
     await harness.uploadAll(contestId);
@@ -102,4 +106,302 @@ void _tests(Backend backend) {
     expect(out.results.single.reasonCode, 'unique_violation');
     expect(out.conflicts.single.requiresAction, isTrue);
   });
+
+  test('a discard intent resets the confirmed score once', () async {
+    await ScoresService(harness.serverRepository).enterOfficialScore(
+      contestId,
+      source.id,
+      clientMutationId: 'score-before-discard',
+      baseScoreRevision: 0,
+      components: const {'time_flown': 540, 'launch_height': 200},
+      actorId: harness.account,
+      metadata: core.MutationMetadata(
+        clientMutationId: 'score-before-discard',
+        authority: core.Authority.director,
+        clientTime: DateTime.utc(2026, 10, 14),
+        actorId: harness.account,
+      ),
+    );
+    final slotBefore = (await harness
+        .serverRepository
+        .scorePlaceholderRepository
+        .findForAssignment(source.id))!;
+    final results = ResultsService(harness.serverRepository);
+    await results.recalculate(contestId);
+    expect(
+      await harness.serverRepository.flightResultRepository.findForPlaceholder(
+        slotBefore.id,
+      ),
+      isNotNull,
+    );
+    final operationId = core.Id.create();
+    final replacementId = core.Id.create();
+    final mutation = SyncMutation(
+      id: core.Id.create(),
+      clientMutationId: 'discard-intent',
+      entityType: core.discardReceiptEntityType,
+      entityId: operationId,
+      authority: core.Authority.director,
+      clientTime: DateTime.utc(2026, 10, 14),
+      payload: core.VersionedPayload(
+        version: 1,
+        data: {
+          'operation': core.SyncCapabilities.discardScore,
+          'operation_version': 1,
+          'assignment_id': source.id.value,
+          'replacement_assignment_id': replacementId.value,
+          'expected_score_revision': 1,
+        },
+      ).toJson(),
+    );
+
+    final first = await harness.exchange(scope, mutations: [mutation]);
+    expect(first.results.single.outcome, core.MutationOutcome.accepted);
+    expect(
+      await harness.serverRepository.flightResultRepository.findForPlaceholder(
+        slotBefore.id,
+      ),
+      isNull,
+    );
+    expect(
+      (await harness.stored(
+        'MatrixAssignment',
+        source.id,
+      ))!['superseded_by_assignment_id'],
+      replacementId.value,
+    );
+    final second = await harness.exchange(scope, mutations: [mutation]);
+    expect(second.results.single.outcome, core.MutationOutcome.accepted);
+    expect(second.results.single.replayed, isTrue);
+    final oldSlot = (await harness.serverRepository.scorePlaceholderRepository
+        .findForAssignment(source.id))!;
+    final lateWrite = await harness.exchange(
+      scope,
+      mutations: [
+        harness.save(
+          'ScorePlaceholder',
+          oldSlot.toJson(),
+          base: oldSlot.revision,
+        ),
+      ],
+    );
+    expect(lateWrite.results.single.outcome, core.MutationOutcome.conflict);
+    expect(lateWrite.conflicts.single.requiresAction, isTrue);
+    expect(
+      lateWrite.results.single.reasonCode,
+      core.SyncReasonCode.staleSource.code,
+    );
+    final conflictId = lateWrite.conflicts.single.id;
+    final unsafe = await harness.service.resolveConflict(
+      accountId: harness.account,
+      conflictId: conflictId,
+      clientMutationId: 'late-score-take-competing',
+      choice: core.ConflictResolutionChoice.tookCompeting,
+    );
+    expect(unsafe.outcome, core.MutationOutcome.rejected);
+    final acknowledged = await harness.service.resolveConflict(
+      accountId: harness.account,
+      conflictId: conflictId,
+      clientMutationId: 'late-score-acknowledge',
+      choice: core.ConflictResolutionChoice.keptAccepted,
+    );
+    expect(acknowledged.outcome, core.MutationOutcome.accepted);
+  });
+
+  test('a stale discard intent leaves the source assignment current', () async {
+    final replacementId = core.Id.create();
+    final mutation = SyncMutation(
+      id: core.Id.create(),
+      clientMutationId: 'discard-stale',
+      entityType: core.discardReceiptEntityType,
+      entityId: core.Id.create(),
+      authority: core.Authority.director,
+      clientTime: DateTime.utc(2026, 10, 14),
+      payload: core.VersionedPayload(
+        version: 1,
+        data: {
+          'operation': core.SyncCapabilities.discardScore,
+          'operation_version': 1,
+          'assignment_id': source.id.value,
+          'replacement_assignment_id': replacementId.value,
+          'expected_score_revision': 1,
+        },
+      ).toJson(),
+    );
+
+    final out = await harness.exchange(scope, mutations: [mutation]);
+
+    expect(out.results.single.outcome, core.MutationOutcome.rejected);
+    expect(out.results.single.reasonCode, core.SyncReasonCode.staleSource.code);
+    expect(
+      (await harness.stored(
+        'MatrixAssignment',
+        source.id,
+      ))!['superseded_by_assignment_id'],
+      isNull,
+    );
+    expect(await harness.stored('MatrixAssignment', replacementId), isNull);
+  });
+
+  test('discard refuses an incomplete synced score correction', () async {
+    final score = await ScoresService(harness.serverRepository)
+        .enterOfficialScore(
+          contestId,
+          source.id,
+          clientMutationId: 'initial-score',
+          baseScoreRevision: 0,
+          components: const {'time_flown': 540, 'launch_height': 200},
+          actorId: harness.account,
+          metadata: core.MutationMetadata(
+            clientMutationId: 'initial-score',
+            authority: core.Authority.director,
+            clientTime: DateTime.utc(2026, 10, 14),
+            actorId: harness.account,
+          ),
+        );
+    final firstAttempt = await harness.serverRepository.scoreAttemptRepository
+        .findById(score.officialScore.scoreAttemptId);
+    final inFlight = core.ScoreAttempt.fromJson({
+      ...firstAttempt!.toJson(),
+      'id': core.Id.create().value,
+      'client_mutation_id': 'unfinished-correction',
+      'base_score_revision': 1,
+    });
+    await harness.serverRepository.scoreAttemptRepository.append(
+      inFlight,
+      metadata: core.MutationMetadata(
+        clientMutationId: 'unfinished-correction',
+        authority: core.Authority.director,
+        clientTime: DateTime.utc(2026, 10, 14),
+        actorId: harness.account,
+      ),
+    );
+    final replacementId = core.Id.create();
+    final mutation = SyncMutation(
+      id: core.Id.create(),
+      clientMutationId: 'discard-during-correction',
+      entityType: core.discardReceiptEntityType,
+      entityId: core.Id.create(),
+      authority: core.Authority.director,
+      clientTime: DateTime.utc(2026, 10, 14),
+      payload: core.VersionedPayload(
+        version: 1,
+        data: {
+          'operation': core.SyncCapabilities.discardScore,
+          'operation_version': 1,
+          'assignment_id': source.id.value,
+          'replacement_assignment_id': replacementId.value,
+          'expected_score_revision': 1,
+        },
+      ).toJson(),
+    );
+
+    final result = await harness.exchange(scope, mutations: [mutation]);
+
+    expect(
+      result.results.single.reasonCode,
+      core.SyncReasonCode.staleSource.code,
+    );
+    expect(await harness.stored('MatrixAssignment', replacementId), isNull);
+    expect(
+      (await harness.stored(
+        'MatrixAssignment',
+        source.id,
+      ))!['superseded_by_assignment_id'],
+      isNull,
+    );
+    final conflict = result.conflicts.single;
+    expect(conflict.requiresAction, isTrue);
+    final staleRetryId = core.Id.create();
+    final staleRetry = SyncMutation(
+      id: core.Id.create(),
+      clientMutationId: 'discard-wrong-cancellation',
+      entityType: core.discardReceiptEntityType,
+      entityId: staleRetryId,
+      authority: core.Authority.director,
+      clientTime: DateTime.utc(2026, 10, 14),
+      payload: core.VersionedPayload(
+        version: 1,
+        data: {
+          'operation': core.SyncCapabilities.discardScore,
+          'operation_version': 1,
+          'assignment_id': source.id.value,
+          'replacement_assignment_id': staleRetryId.value,
+          'expected_score_revision': 1,
+          'recovery_conflict_id': conflict.id.value,
+          'cancel_pending_score_write_ids': [
+            'attempt:${core.Id.create().value}',
+          ],
+        },
+      ).toJson(),
+    );
+    final refused = await harness.exchange(scope, mutations: [staleRetry]);
+    expect(refused.results.single.outcome, core.MutationOutcome.rejected);
+    expect(await harness.stored('MatrixAssignment', staleRetryId), isNull);
+    final retryId = core.Id.create();
+    final retry = SyncMutation(
+      id: core.Id.create(),
+      clientMutationId: 'discard-confirmed-cancellation',
+      entityType: core.discardReceiptEntityType,
+      entityId: retryId,
+      authority: core.Authority.director,
+      clientTime: DateTime.utc(2026, 10, 14),
+      payload: core.VersionedPayload(
+        version: 1,
+        data: {
+          'operation': core.SyncCapabilities.discardScore,
+          'operation_version': 1,
+          'assignment_id': source.id.value,
+          'replacement_assignment_id': retryId.value,
+          'expected_score_revision': 1,
+          'recovery_conflict_id': conflict.id.value,
+          'cancel_pending_score_write_ids': ['attempt:${inFlight.id.value}'],
+        },
+      ).toJson(),
+    );
+    final accepted = await harness.exchange(scope, mutations: [retry]);
+    expect(accepted.results.single.outcome, core.MutationOutcome.accepted);
+    expect(
+      (await harness.stored(
+        'MatrixAssignment',
+        source.id,
+      ))!['superseded_by_assignment_id'],
+      retryId.value,
+    );
+  });
+
+  test(
+    'a reset based on a different score revision leaves the source live',
+    () async {
+      final moved = {
+        ...moveOf(source),
+        'existing_score_handling': 'Reset',
+        'reset_score_revision': 1,
+      };
+
+      final out = await harness.exchange(
+        scope,
+        mutations: [
+          harness.save('MatrixAssignment', moved, supersedes: source.id.value),
+        ],
+      );
+
+      expect(out.results.single.outcome, core.MutationOutcome.conflict);
+      expect(out.results.single.reasonCode, 'stale_base');
+      expect(
+        (await harness.stored(
+          'MatrixAssignment',
+          source.id,
+        ))!['superseded_by_assignment_id'],
+        isNull,
+      );
+      expect(
+        await harness.stored(
+          'MatrixAssignment',
+          core.Id.parse(moved['id']! as String),
+        ),
+        isNull,
+      );
+    },
+  );
 }

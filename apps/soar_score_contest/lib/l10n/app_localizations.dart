@@ -7710,6 +7710,48 @@ abstract class AppLocalizations {
   /// **'Score history'**
   String get scoreHistoryMenu;
 
+  /// Row menu action to clear an entered score.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard score'**
+  String get scoreDiscardMenu;
+
+  /// Title of the discard score confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard score?'**
+  String get scoreDiscardTitle;
+
+  /// Confirmation identifying the score to clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the score for {pilot} in round {round}, group {group}? The flight will show as unscored.'**
+  String scoreDiscardMessage(String pilot, int round, int group);
+
+  /// Additional confirmation when the score is official.
+  ///
+  /// In en, this message translates to:
+  /// **'This score has been marked official.'**
+  String get scoreDiscardOfficial;
+
+  /// Confirmation after discarding a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Score discarded for {pilot}.'**
+  String scoreDiscardDone(String pilot);
+
+  /// Notice when a discard is waiting for synchronization.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard requested for {pilot}. The score will clear when the contest service accepts it.'**
+  String scoreDiscardQueued(String pilot);
+
+  /// Error shown when discarding a score fails.
+  ///
+  /// In en, this message translates to:
+  /// **'The score could not be discarded. Refresh and try again.'**
+  String get scoreDiscardFailed;
+
   /// Row menu action that retires the pilot.
   ///
   /// In en, this message translates to:
@@ -7985,6 +8027,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Replaced'**
   String get scoreHistoryReplaced;
+
+  /// Outcome of a score cleared by the director.
+  ///
+  /// In en, this message translates to:
+  /// **'Discarded'**
+  String get scoreHistoryDiscarded;
+
+  /// Who discarded a score and when.
+  ///
+  /// In en, this message translates to:
+  /// **'Discarded by {actor} · {time}'**
+  String scoreHistoryDiscardedBy(String actor, String time);
 
   /// Outcome chip of an entry the contest did not adopt.
   ///
@@ -13820,6 +13874,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'(blank)'**
   String get participantEditorReviewBlank;
+
+  /// Title when an unfinished score entry prevents a discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfinished score entry'**
+  String get discardRecoveryTitle;
+
+  /// Explain cancelling an unfinished score entry before discarding.
+  ///
+  /// In en, this message translates to:
+  /// **'An unfinished score entry is preventing this score from being discarded. Cancel that entry and discard the score? If the rest of the entry arrives later, it will be recorded as a conflict.'**
+  String get discardRecoveryMessage;
+
+  /// Confirm cancelling an unfinished entry and discarding the score.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel entry and discard'**
+  String get discardRecoveryConfirm;
+
+  /// Confirmation after a discard recovery is queued.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard request queued.'**
+  String get discardRecoveryQueued;
+
+  /// Shown when a discard recovery cannot be queued.
+  ///
+  /// In en, this message translates to:
+  /// **'The discard could not be requested. Refresh and try again.'**
+  String get discardRecoveryFailed;
 
   /// Semantics label of the storage chip naming where a participant lives.
   ///

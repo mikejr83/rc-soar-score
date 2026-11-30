@@ -1286,6 +1286,41 @@ class ApiClient {
     return _decode<CurrentMatrix>(response, uri, CurrentMatrix.fromJson);
   }
 
+  /// Reads unfinished score writes before the director confirms cancellation.
+  Future<({int scoreRevision, List<String> pendingIds})> pendingScoreWrites(
+    Id contestId,
+    Id assignmentId,
+  ) async {
+    final uri = _resolve(
+      '/api/v1/contests/${contestId.value}/matrix/assignments/'
+      '${assignmentId.value}/pending-score-writes',
+    );
+    final response = await _send('GET', uri);
+    return _decode(
+      response,
+      uri,
+      (json) => (
+        scoreRevision: json['score_revision'] as int,
+        pendingIds: (json['pending_score_write_ids'] as List).cast<String>(),
+      ),
+    );
+  }
+
+  /// Discards a score, or queues the request for the sync service to decide.
+  /// Returns true when the request is queued.
+  Future<bool> discardScore(
+    Id contestId,
+    Id assignmentId,
+    MoveAssignmentRequest request,
+  ) async {
+    final uri = _resolve(
+      '/api/v1/contests/${contestId.value}/matrix/assignments/'
+      '${assignmentId.value}/moves',
+    );
+    final response = await _send('POST', uri, body: request.toJson());
+    return _decode<bool>(response, uri, (json) => json['queued'] as bool);
+  }
+
   /// `GET /api/v1/contests/{id}/scores` — every score slot of the contest's
   /// current matrix with its current official score, and the scored and
   /// total count of each round.

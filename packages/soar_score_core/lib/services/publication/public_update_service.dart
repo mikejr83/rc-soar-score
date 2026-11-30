@@ -149,6 +149,7 @@ class PublicUpdateService {
     'ScoreAttempt',
     'OfficialScore',
     promotionReceiptEntityType,
+    discardReceiptEntityType,
   };
 
   /// Entity types that carry a score change (a native score write queues
@@ -160,6 +161,7 @@ class PublicUpdateService {
     'OfficialScore',
     'ScorePlaceholder',
     promotionReceiptEntityType,
+    discardReceiptEntityType,
   };
 
   /// Publishes after a sync exchange accepted changes of [entityTypes], so a

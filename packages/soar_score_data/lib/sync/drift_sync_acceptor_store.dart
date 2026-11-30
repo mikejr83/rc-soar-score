@@ -1,4 +1,4 @@
-import 'package:drift/drift.dart' show Variable;
+import 'package:drift/drift.dart' show SqlDialect, Variable;
 import 'package:soar_score_core/soar_score_core.dart' as core;
 
 import '../database.dart';
@@ -6,6 +6,7 @@ import '../repositories/unique_violation.dart';
 import '../schema/table_group.dart';
 import '../schema/tables/conflict_records_table.dart';
 import 'assignment_markers.dart';
+import 'contest_gate.dart';
 import 'entity_stores.dart';
 import 'scope_sequence.dart';
 import 'sql_placeholders.dart';
@@ -75,6 +76,23 @@ class _DriftSyncAcceptorTransaction implements core.SyncAcceptorTransaction {
   final TableMapper _conflicts;
   final TableMapper _tombstones;
   final TableMapper _cursors;
+
+  @override
+  Future<void> lockContestScores(core.Id contestId) => mapContestBusy(() async {
+    if (_db.executor.dialect != SqlDialect.postgres) return;
+    await _db.customStatement(
+      "SET LOCAL lock_timeout = '$contestGateLockTimeout'",
+    );
+    await _db
+        .customSelect(
+          portableSql(
+            _db,
+            'SELECT pg_advisory_xact_lock(hashtextextended(?, 0))',
+          ),
+          variables: [Variable<String>('contest_scores:${contestId.value}')],
+        )
+        .get();
+  });
 
   // Installations and activations --------------------------------------
 

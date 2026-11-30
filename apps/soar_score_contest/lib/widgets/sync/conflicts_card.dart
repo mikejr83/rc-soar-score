@@ -6,6 +6,9 @@ import '../../services/sync/open_conflict.dart';
 
 String _label(BuildContext context, OpenConflict conflict) {
   final number = conflict.acceptedPayload?['source_pilot_no'];
+  if (conflict.entityType == 'ScoreDiscard') {
+    return AppLocalizations.of(context).scoreDiscardMenu;
+  }
   return conflict.entityType == 'PilotImportLink' && number is int
       ? AppLocalizations.of(context).pilotLinkReviewTitle(number)
       : conflict.entityType;

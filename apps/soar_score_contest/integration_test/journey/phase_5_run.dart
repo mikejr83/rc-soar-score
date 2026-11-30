@@ -129,6 +129,33 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
       await pumpUntilFound(tester, find.textContaining('1 official'));
       await pumpUntilFound(tester, find.text('Lock…'));
 
+      final scoredRow = (await rowOf(tester, scored.single))!;
+      await tapVisible(tester, _key('row-menu-${scoredRow.id.value}'));
+      await tapVisible(tester, _key('menu-discard-score'));
+      await pumpUntilFound(
+        tester,
+        find.text('This score has been marked official.'),
+      );
+      await tapVisible(tester, find.text('Cancel'));
+      expect(find.textContaining('1 official'), findsWidgets);
+
+      await tapVisible(tester, _key('row-menu-${scoredRow.id.value}'));
+      await tapVisible(tester, _key('menu-discard-score'));
+      await tapVisible(tester, _key('confirm-discard-score'));
+      await pumpUntilFound(
+        tester,
+        find.text('Score discarded for ${scored.single}.'),
+      );
+      final cleared = (await rowOf(tester, scored.single))!;
+      expect(cleared.isEntered, isFalse);
+      await openRowHistory(tester, cleared);
+      await pumpUntilFound(
+        tester,
+        find.textContaining('Discarded by the contest director.'),
+      );
+      await closeHistory(tester);
+      await saveFlightOf(tester, data, cleared);
+
       // Back on the workspace the contest is running: no checklist, the next
       // step continues scoring, and the header names where scoring stands.
       await tapRail(tester, 'Workspace');

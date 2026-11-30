@@ -45,7 +45,8 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
 
   @override
   Future<bool> apply(core.ReplicatedChange change) async {
-    if (change.entityType == core.promotionReceiptEntityType) {
+    if (change.entityType == core.promotionReceiptEntityType ||
+        change.entityType == 'ScoreDiscard') {
       return _settleIntent(change);
     }
     if (derivedEntityTypes.contains(change.entityType)) {
@@ -159,7 +160,7 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
       final rows = await _mutations.where(
         'entity_type = ? AND entity_id = ? AND contest_id = ?',
         [
-          Variable<String>(core.promotionReceiptEntityType),
+          Variable<String>(change.entityType),
           Variable<String>(change.entityId.value),
           Variable<String>(contest.contestId.value),
         ],
