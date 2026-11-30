@@ -12,9 +12,9 @@ A re-flight can occur the following ways:
 
 Each re-flight is a separate flight attempt linked to its source group and credited round. It must have a type, incrementing sequence number, status, reason, creating director, and audit history. A re-flight does not overwrite the original attempt.
 
-The re-flight lifecycle is `Proposed`, `DrawPending`, `AwaitingResponses`, `ReadyToFly`, `Finalized`, or `Cancelled`. Whether the flights have been flown and scored follows from the flights themselves and is not a status. The contest director may cancel a re-flight before it is finalized, but cancellation must not remove historical scores or responses.
+The re-flight lifecycle is `Proposed`, `DrawPending`, `AwaitingResponses`, `ReadyToFly`, `Finalized`, or `Cancelled`. Whether the flights have been flown and scored follows from the flights themselves and is not a status. The contest director may cancel a re-flight before it is finalized, but cancellation must not remove historical scores or responses. Once any of its flights has a score, cancelling requires an authorized score-correction. Because a re-flight is finalized automatically when all its flights are scored, a finalized re-flight is immutable; reversing it also goes through the authorized correction workflow. Cancelling an unscored re-flight needs no correction.
 
-A re-flight is finalized automatically once all of its flights are scored; the director does not finalize it by hand. Until then a pending re-flight group acts like any other group of the round: its scores are needed before the round, and the contest, can be completed.
+A re-flight is finalized automatically once all of its flights are scored; the director does not finalize it by hand. Until then a pending re-flight group acts like any other group of the round: its scores are needed before the round and the contest can be completed.
 
 ### Cancelling a re-flight
 
@@ -31,7 +31,7 @@ A re-flight group is named for its source group and its re-flight number, for ex
 
 ## Re-Flight Scoring
 
-This rule applies to all disciplines. Decision: [#80](https://github.com/mikejr83/rc-soar-score/issues/80).
+This rule applies to all disciplines. Decision: [#80](https://github.com/mikejr83/rc-soar-score/issues/80). No discipline overrides the selection rule: the claimant gets the re-flight result and every other pilot gets the higher normalized score. Disciplines differ only in how a raw score is built and in the recommended re-flight group size. Any results calculation that picks the latest flight instead (the F5J stopgap tracked in [#752](https://github.com/mikejr83/rc-soar-score/issues/752)) is superseded by this rule.
 
 When a pilot who did not claim the re-flight has to fly again to complete or fill a re-flight group, or an entire group flies again:
 
@@ -45,7 +45,7 @@ A round with a re-flight counts as one round. Its official score is the round's 
 
 ## Data Tracking
 
-The original scores should be tracked as they are entered for pilots not awarded a re-flight. The contest director will indicate that a pilot is awarded a re-flight by selecting this option for the pilot in their flight group scoring page (see [`director-score-entry.md`](../director-score-entry.md) and the [official scoring page](../../ui/contest-administration/official-scoring.md#re-flights) for details).
+The original scores should be tracked as they are entered for pilots not awarded a re-flight. The contest director will indicate that a pilot is awarded a re-flight by selecting this option for the pilot in their flight group scoring page (see the [official scoring page](../../ui/contest-administration/official-scoring.md#re-flights) for details).
 
 Awarding a re-flight creates a new attempt and does not mutate the prior score. A re-flight may be created only while the affected score is not locked and the contest is not `Completed`, unless an authorized score-correction workflow explicitly permits it. "Locked" means the lock hierarchy (score, group, round, contest), not an official score: awarding is allowed on an official score that is not locked, and any lock disables awarding until it is released. Score reviews and re-flights are independent of each other; awarding is allowed while a review is open, and a review decision on the original flight still updates the original score. The prior attempt, re-flight attempt, selected official result, and superseded result must remain distinguishable.
 
@@ -65,8 +65,8 @@ The discipline profile defines the eligible draw pool, exclusions, minimum and d
 
 The draw page follows these rules:
 
-- The group size defaults to the median group size of the round and is capped at what the contest configuration allows. When the size does not meet the discipline's size, the page says so and requires the exception to be confirmed.
-- A re-flight group needs at least 2 pilots.
+- The group size defaults to the median group size of the round and is capped at what the contest configuration allows. The discipline's recommended re-flight group size (for example 6 in F5J, see the discipline documents) is a guideline, not the default: when the chosen size is below it, the page says so and requires the director to confirm the exception. In the first release the recommended size is read from the discipline requirements and is not a field of the discipline profile.
+- A re-flight group needs at least 2 pilots. The exception path covers every size from the minimum of 2 up to the recommended size. If fewer than 2 pilots can be had (for example everyone else declines or is excluded), the draw cannot produce a group: the director cancels the re-flight and uses another method.
 - Pilots can be added by searching, up to the group size. Pilots added this way, and the pilot the director selected for the re-flight, are marked as granted the re-flight.
 - Add Random adds one pilot per use, drawn from the pilots not already in the group. It never picks a retired pilot, and when teams are on it never picks a teammate of a pilot already in the group. Each use records its seed. A drawn pilot starts with no choice recorded.
 - Each pilot has exactly one choice: granted the re-flight, accepts, or declines. Every pilot needs a choice before the group can be created.
@@ -120,6 +120,7 @@ Team results use the same indicators as overall results.
 - **Random draw and re-fly entire group, non-claimant:** the original result stays in the original group's table. The flight that is not the pilot's round score is struck through and its row is greyed; both treatments are used together so that state never relies on colour alone.
 - Each flight is normalized in its own group, so a re-flight never changes the other pilots' normalized scores in the original group. A claimant's original score stays as entered (usually zero) and is not excluded from the group maximum.
 - Pending and cancelled re-flights appear in the detail view only, not in the list of groups.
+- Whether a pilot claimed the re-flight is public information: the published results carry a claimed flag on the pilot's re-flight entry, which drives the `†`/`‡` distinction. The candidate pool, draw internals and participant responses stay private.
 
 ### Participant self-scoring
 

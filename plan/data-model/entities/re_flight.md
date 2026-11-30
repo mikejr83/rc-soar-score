@@ -60,11 +60,11 @@
 - **`MoveToGroup`:** the target is an existing group of the scheduled round that has an open spot, and the move must preserve team protection. It involves only the awarded pilots and has no draw fields
 - **`RandomDraw`:**
   - The group is made up of the awarded pilots plus pilots drawn at random from the eligible pool.
-  - The discipline profile defines the pool, the exclusions, the minimum and default group size, and the team constraints. Same-team pilots, retired pilots, and the awarded pilots themselves are excluded.
+  - The pool, the exclusions and the team constraints come from the discipline and contest configuration; the recommended group size comes from the discipline requirements. These are not yet fields of the discipline profile (follow-up when the discipline rules are built); until then the service applies the rules in `reflights.md`: default size is the median group size of the round, minimum 2, with the discipline's size as a guideline that needs an exception confirmation when not met. Same-team pilots, retired pilots, and the awarded pilots themselves are excluded.
   - The draw is reproducible from `random_seed`, `algorithm_version`, the candidate list, and the order drawn.
   - If the requested size cannot be achieved, the achievable maximum is shown and the director must confirm the exception.
-  - A drawn pilot may decline. The draw repeats until the group is filled. If it cannot be filled, this re-flight is cancelled and the director moves on to the next method.
-  - A draw is not final until the director finalizes the group.
+  - A drawn pilot may decline. The draw repeats until the group reaches the requested size. A smaller group, down to the minimum of 2, is allowed after the director confirms the exception. If the minimum cannot be reached, this re-flight is cancelled and the director moves on to the next method.
+  - A draw is not final until the director creates the group. If fewer than 2 pilots can be had, no group is created and the re-flight is cancelled.
 - **`ReflyEntireGroup`:** the whole source group flies again as a copy that retains its original membership and scores as history. There is no opt-out and no draw
 - `flown_group` for a regular group is at most the scheduled round's `group_count`. A re-flight group is numbered after the regular groups, and a re-flight group is never available to a late addition. Its RoundGroup row is created when the group is finalized, so it can be locked like any other group
 - The discipline profile defines the group size, the normalization population, and how the result is selected. The selection rule reads each pilot's role in the re-flight. These are not generic contest fields
@@ -73,7 +73,7 @@
   - `RandomDraw` goes `Proposed`, `DrawPending`, `AwaitingResponses`, `ReadyToFly`
   - `ReadyToFly` is the group being finalized and its assignments created
   - `Finalized` closes the outcome. A finalized re-flight is immutable
-  - A re-flight can be cancelled at any point before `Finalized`. Cancellation never removes historical scores or responses. After flights have been scored it requires an authorized correction. The row is kept as `Cancelled` and ignored everywhere (results, completeness, publication of groups), so cancelling looks like an undo
+  - A re-flight can be cancelled at any point before `Finalized`. Cancellation never removes historical scores or responses. Once any of its flights has a score it requires an authorized correction, and a finalized re-flight is immutable The row is kept as `Cancelled` and ignored everywhere (results, completeness, publication of groups), so cancelling looks like an undo
   - A re-flight is finalized automatically once all of its flights are scored
 - Offers, responses, and notifications are optional in the first release. They are modelled here so they can be added without changing the structure
 
@@ -90,6 +90,7 @@ The public projection publishes a re-flight number (`re_flight`) only for `Ready
 ## Privacy and Scope
 
 - Participants' responses, the candidate pool, and the draw internals are private to contest administration
+- Whether a pilot was awarded the re-flight (role `Awarded`) is published as a claimed flag on the pilot's re-flight entry, so results can show `†` and `‡`. Nothing else about the participants is published
 - The resulting re-flight groups and their scores are part of the schedule and results once the re-flight is `ReadyToFly`
 
 ## Audit and Synchronization

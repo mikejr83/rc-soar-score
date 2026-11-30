@@ -38,4 +38,4 @@ Design rule for every re-flight dialog: a director who just wants a re-flight ca
 
 **Re-flight of a re-flight.** The same menus work inside a re-flight group. The new group takes the next re-flight number and is placed after the previous one.
 
-**Scoring page states.** A re-flight group is headed "Group B, Re-Flight 1" with a status and a cancel action. Cancel looks like an undo. A claimant's original row reads "Re-Flight granted to pilot". A non-claimant's flight that does not count is struck through in a greyed row. A claimant's unscored original does not keep the group or round open; a pending re-flight group does.
+**Scoring page states.** A re-flight group is headed "Group B, Re-Flight 1" with its scoring state (not yet flown, in progress, scored; derived from its flights, not a stored status, because a re-flight is created ready to fly) and a cancel action. Cancel looks like an undo. A claimant's original row reads "Re-Flight granted to pilot". A non-claimant's flight that does not count is struck through in a greyed row. A claimant's unscored original does not keep the group or round open; a pending re-flight group does.
