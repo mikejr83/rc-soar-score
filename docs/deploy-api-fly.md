@@ -367,9 +367,44 @@ that raised the schema version therefore needs a Neon restore (point-in-time
 history) as well, and the earlier server only accepts clients of its own
 schema version. Check the release's schema version first.
 
+## Backups and restore
+
+The database is on Neon's free plan, which takes no scheduled backups that we
+can download. What it gives us is a history window: Neon keeps recent changes
+for **6 hours** (capped at 1 GB of changes) and can restore the database to any
+moment inside it. Anything older cannot be recovered from Neon. Check Neon's
+[history window page](https://neon.com/docs/introduction/history-window) for
+the current figure, as it has changed before.
+
+**Restore inside the window.** In the Neon console open Branches, then Restore,
+and pick the time. Time Travel Assist runs queries at that time first, to
+confirm it is the right moment. Restoring replaces the branch's data and
+`DATABASE_URL` stays the same. For a rollback across a schema upgrade, restore
+first and then deploy the earlier tag (see [Rollback](#rollback)).
+
+**Manual backups (our option beyond 6 hours).** Dump with the direct
+connection string, and keep the file somewhere safe:
+
+```sh
+pg_dump --format=custom --no-owner "$DATABASE_URL" -f rcss-$(date +%F).dump
+```
+
+Take one before any release that raises the schema version, and before a
+contest whose results matter. To restore, create a new empty Neon database, run
+`pg_restore --no-owner -d "<new url>" rcss-<date>.dump`, then
+`fly secrets set DATABASE_URL='<new url>' --app rc-soar-score-api`.
+
+**Restore drill.** Not yet done; it is tracked in #1093. Record the date here
+when it has been run.
+
+**Accepted limit.** A loss older than 6 hours with no manual dump cannot be
+recovered. Mike accepted this while the project stays on the free plan (#846,
+2026-11-30). Neon's Launch plan has a 7-day window; revisit it when real
+contest data matters.
+
 ## Moving to another host
 
-Take a `pg_dump` of the Neon database, restore it on the new PostgreSQL, set
+Take a `pg_dump` of the Neon database (see [Backups and restore](#backups-and-restore)), restore it on the new PostgreSQL, set
 `DATABASE_URL` on the new host, run the same image there, and point the `api`
 DNS record at it.
 
