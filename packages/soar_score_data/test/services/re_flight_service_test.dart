@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:soar_score_core/services/services.dart';
 import 'package:soar_score_core/soar_score_core.dart' as core;
 import 'package:soar_score_data/soar_score_data.dart';
@@ -779,6 +781,80 @@ void _tests(Backend backend) {
           'mixed_re_flights',
         );
       });
+
+      // Two connections, as two server instances: the late add starts while
+      // the re-flight holds the contest gate and finishes after it committed.
+      test(
+        'a late add on another connection cannot take a re-flight lane',
+        () async {
+          await draw(coreOptions: {'lane_mode': 'Random'}, prefix: 'race');
+          final taken = (await groupOf(small)).map((a) => a.lane).toSet();
+          final free = [1, 2, 3].firstWhere((l) => !taken.contains(l));
+          final profile = await ParticipantsService(repository).create(
+            actor,
+            core.Id.create(),
+            const ParticipantDetails(firstName: 'Late', lastName: 'Pilot'),
+            metadata: meta(),
+          );
+          final late = await ParticipationsService(repository).add(
+            contestId,
+            actor,
+            id: core.Id.create(),
+            participantProfileId: profile.id,
+            metadata: meta(),
+          );
+          final source = (await groupOf(big)).first;
+          final peer = await inst.reopen();
+          addTearDown(peer.db.close);
+          Future<Object?>? lateAdd;
+
+          await repository.officialScoreRepository.withContestGate(
+            contestId,
+            () async {
+              lateAdd = LateAddService(Repository(peer.db))
+                  .add(
+                    contestId,
+                    id: core.Id.create(),
+                    participationId: late.id,
+                    scheduledRoundId: round.id,
+                    group: small,
+                    lane: free,
+                    reason: 'Arrived late',
+                    actorId: actor,
+                    metadata: meta(),
+                  )
+                  .then<Object?>((_) => null, onError: (Object e) => e);
+              await Future<void>.delayed(const Duration(milliseconds: 500));
+              await service.moveToGroup(
+                contestId,
+                id: core.Id.create(),
+                sourceAssignmentIds: [source.id],
+                targetGroup: small,
+                lanes: {source.id: free},
+                reason: 'Interference',
+                actorId: actor,
+                metadata: meta(),
+              );
+            },
+          );
+
+          final outcome = await lateAdd;
+          expect(outcome, isA<core.ContestStateError>());
+          expect(
+            (outcome as core.ContestStateError).code,
+            anyOf('lane_taken', 'group_full'),
+          );
+          final live = await repository.matrixAssignmentRepository
+              .listLiveForRound(round.id);
+          expect(
+            live.where((a) => a.group == small && a.lane == free),
+            hasLength(1),
+          );
+        },
+        skip: backend == Backend.postgres
+            ? null
+            : 'needs a second connection to the same database',
+      );
 
       test('a cancelled move gives its lane back', () async {
         await draw(coreOptions: {'lane_mode': 'Random'}, prefix: 'lanes');

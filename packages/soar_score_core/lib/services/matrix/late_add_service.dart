@@ -71,6 +71,35 @@ class LateAddService {
     required Id actorId,
     required MutationMetadata metadata,
     bool flownRound = false,
+  }) => repository.officialScoreRepository.withContestGate(
+    contestId,
+    () => _add(
+      contestId,
+      id: id,
+      participationId: participationId,
+      scheduledRoundId: scheduledRoundId,
+      creditedRoundId: creditedRoundId,
+      group: group,
+      lane: lane,
+      reason: reason,
+      actorId: actorId,
+      metadata: metadata,
+      flownRound: flownRound,
+    ),
+  );
+
+  Future<CurrentMatrix> _add(
+    Id contestId, {
+    required Id id,
+    required Id participationId,
+    required Id scheduledRoundId,
+    Id? creditedRoundId,
+    required int group,
+    int? lane,
+    required String reason,
+    required Id actorId,
+    required MutationMetadata metadata,
+    bool flownRound = false,
   }) async {
     final contest = await _requireContest(contestId);
     final stored = await repository.matrixAssignmentRepository.findById(id);
