@@ -14,7 +14,7 @@ Each re-flight is a separate flight attempt linked to its source group and credi
 
 The re-flight lifecycle is `Proposed`, `DrawPending`, `AwaitingResponses`, `ReadyToFly`, `Finalized`, or `Cancelled`. Whether the flights have been flown and scored follows from the flights themselves and is not a status. The contest director may cancel a re-flight before it is finalized, but cancellation must not remove historical scores or responses. Once any of its flights has a score, cancelling requires an authorized score-correction. Because a re-flight is finalized automatically when all its flights are scored, a finalized re-flight is immutable; reversing it also goes through the authorized correction workflow. Cancelling an unscored re-flight needs no correction.
 
-A re-flight is finalized automatically once all of its flights are scored; the director does not finalize it by hand. Until then a pending re-flight group acts like any other group of the round: its scores are needed before the round and the contest can be completed.
+A re-flight is finalized automatically once all of its flights are official (an official score, whether made official by the director, by promotion or automatically under the contest's officialization option); the director does not finalize it by hand. Until then a pending re-flight group acts like any other group of the round: its scores are needed before the round and the contest can be completed.
 
 ### Cancelling a re-flight
 
@@ -59,9 +59,9 @@ The contest director can use the same mechanism as described in [`move-pilot.md`
 
 ### Random Draw Re-flight
 
-The application should randomly choose the pilots to fly with the pilot(s) awarded a re-flight. The contest director will be required to enter the group size. This initial value for the group size should be dictated by the contest discipline. The application can determine if the group size is not achievable due to the contest configuration and indicate that the maximum group size will be based off of the contest configuration.
+The application should randomly choose the pilots to fly with the pilot(s) awarded a re-flight. The contest director will be required to enter the group size. The initial value is the median group size of the round, as set out in the draw page rules below. The application can determine if the group size is not achievable due to the contest configuration and indicate that the maximum group size will be based off of the contest configuration.
 
-The discipline profile defines the eligible draw pool, exclusions, minimum and default group size, and team constraints. The draw must record the candidate pool, exclusions, selected pilots, randomization seed or equivalent reproducible input, and each participant's response. A draw is not final until the contest director finalizes it. If the requested size cannot be achieved, the application must show the achievable maximum and require the director to confirm the exception.
+The eligible draw pool, exclusions and team constraints follow the discipline and the contest configuration; the minimum group size is 2 and the default size is the round's median group size (the discipline's recommended size is a guideline, see the draw page rules). The draw must record the candidate pool, exclusions, selected pilots, randomization seed or equivalent reproducible input, and each participant's response. A draw is not final until the contest director finalizes it. If the requested size cannot be achieved, the application must show the achievable maximum and require the director to confirm the exception.
 
 The draw page follows these rules:
 

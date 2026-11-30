@@ -67,14 +67,14 @@
   - A draw is not final until the director creates the group. If fewer than 2 pilots can be had, no group is created and the re-flight is cancelled.
 - **`ReflyEntireGroup`:** the whole source group flies again as a copy that retains its original membership and scores as history. There is no opt-out and no draw
 - `flown_group` for a regular group is at most the scheduled round's `group_count`. A re-flight group is numbered after the regular groups, and a re-flight group is never available to a late addition. Its RoundGroup row is created when the group is finalized, so it can be locked like any other group
-- The discipline profile defines the group size, the normalization population, and how the result is selected. The selection rule reads each pilot's role in the re-flight. These are not generic contest fields
+- The selection rule is the same for every discipline (`reflights.md`) and reads each pilot's role in the re-flight. The recommended group size and the normalization population come from the discipline requirements, not from the discipline profile yet, and are not generic contest fields
 - **Statuses:** `Flown` and `Scored` are not stored. They follow from the score state of the re-flight's flights
   - `MoveToGroup` and `ReflyEntireGroup` go from `Proposed` straight to `ReadyToFly`
   - `RandomDraw` goes `Proposed`, `DrawPending`, `AwaitingResponses`, `ReadyToFly`
   - `ReadyToFly` is the group being finalized and its assignments created
   - `Finalized` closes the outcome. A finalized re-flight is immutable
-  - A re-flight can be cancelled at any point before `Finalized`. Cancellation never removes historical scores or responses. Once any of its flights has a score it requires an authorized correction, and a finalized re-flight is immutable The row is kept as `Cancelled` and ignored everywhere (results, completeness, publication of groups), so cancelling looks like an undo
-  - A re-flight is finalized automatically once all of its flights are scored
+  - A re-flight can be cancelled at any point before `Finalized`. Cancellation never removes historical scores or responses. Once any of its flights has a score it requires an authorized correction, and a finalized re-flight is immutable. The row is kept as `Cancelled` and ignored everywhere (results, completeness, publication of groups), so cancelling looks like an undo
+  - A re-flight is finalized automatically once all of its flights are official (scored and accepted under the contest's officialization option)
 - Offers, responses, and notifications are optional in the first release. They are modelled here so they can be added without changing the structure
 
 ## Lifecycle
