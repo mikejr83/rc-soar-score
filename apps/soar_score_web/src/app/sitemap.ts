@@ -11,7 +11,7 @@ const paths = [
   "/",
   "/results/contests",
   "/docs",
-  "/docs/competitions",
+  "/docs/getting-started-contests",
   "/docs/contests-and-scores",
   "/docs/participant-scoring",
   "/docs/participant-scoring/disciplines/f5j",

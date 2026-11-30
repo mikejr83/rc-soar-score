@@ -30,7 +30,7 @@ The page will present some basic tips on getting started plus the following navi
 
 ### Competition Help
 
-Route: `/docs/competitions`
+Route: `/docs/getting-started-contests`
 
 This page will contain help and documentation for contest administrators to use the offline and web applications.
 

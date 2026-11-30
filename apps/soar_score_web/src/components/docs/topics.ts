@@ -13,7 +13,7 @@ export type Topic = {
 /** The help topics, in sidebar order. */
 export const helpTopics: Topic[] = [
   {
-    href: "/docs/competitions",
+    href: "/docs/getting-started-contests",
     label: "Contest Director Getting Started",
     description: "Create, configure, draw, score and publish a contest.",
     audience: "Director",

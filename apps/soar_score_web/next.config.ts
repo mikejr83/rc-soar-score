@@ -51,6 +51,11 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       { source: '/help', destination: '/docs', permanent: false },
+      {
+        source: '/docs/competitions',
+        destination: '/docs/getting-started-contests',
+        permanent: true,
+      },
     ];
   },
   // Security headers for every route (#683). X-Frame-Options is the legacy
