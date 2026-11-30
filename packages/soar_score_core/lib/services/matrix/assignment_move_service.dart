@@ -19,6 +19,9 @@ import '../../repositories/stale_revision_error.dart';
 import 'matrix_service.dart';
 import 'matrix_slot_rules.dart';
 
+/// Audit reason recorded when the director clears a score.
+const discardScoreReason = 'Discarded by the contest director.';
+
 /// Moves a pilot to another group, lane or round of the current matrix.
 ///
 /// A move never changes a stored assignment. It adds a `Moved` row that
@@ -105,7 +108,16 @@ class AssignmentMoveService {
     final contest = await _requireContest(contestId);
     final stored = await repository.matrixAssignmentRepository.findById(id);
     if (stored != null) {
-      if (stored.contestId != contestId) {
+      final original = await repository.matrixAssignmentRepository.findById(
+        sourceId,
+      );
+      final targetRoundId = scheduledRoundId ?? original?.scheduledRoundId;
+      if (stored.contestId != contestId ||
+          stored.sourceAssignmentId != sourceId ||
+          stored.group != group ||
+          stored.lane != lane ||
+          stored.scheduledRoundId != targetRoundId ||
+          stored.reason != reason.trim()) {
         throw AlreadyStoredError(entityType: 'MatrixAssignment', entityId: id);
       }
       return MatrixService(repository).current(contestId);

@@ -12,3 +12,11 @@ How a score becomes official, for anyone touching the score model, the score rou
 - **Where else.** Contest app: `services/scoring/` (`ScoringController`) and the Scoring page (see the Page Map). Self-scoring app: preliminary notes per score. Retired pilots: a retired pilot without a score is excused, an existing submission stays eligible.
 
 For contest-app route and UI implementation details, see `contest-app-architecture.md`. For route and source-file lookup across all applications, see `page-map.md`.
+
+## Discard synchronization and recovery
+
+On a synchronized installation, a discard is queued as a server-decided intent. The server checks the assignment and expected score revision under the contest score gate before replacing the assignment. Until acceptance is pulled back, the installation retains the accepted score. Retries use the intent identity, and stale requests leave newer scores intact.
+
+An unfinished legacy score write can prevent the reset. The director can confirm cancellation of the specific unfinished writes identified by the server. The server compares that snapshot again before accepting the reset. Score parts arriving for the discarded assignment become visible conflicts that can be acknowledged while retaining the accepted state.
+
+After acceptance, results are recalculated. Automatic and RoundCompletion publication modes refresh an existing publication even when the discard makes the round incomplete. Manual mode continues to require director publication. Self-scoring selects an unentered live flight within the credited round and remains in that round while another required flight is incomplete.

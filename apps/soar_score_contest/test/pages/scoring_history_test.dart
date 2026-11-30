@@ -3,12 +3,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_contest/l10n/app_localization_delegates.dart';
 import 'package:soar_score_contest/services/scoring/pilot_history.dart';
+import 'package:soar_score_contest/services/sync/refused_change.dart';
+import 'package:soar_score_contest/services/sync/app_sync_state.dart';
 import 'package:soar_score_contest/services/ui_account/ui_account.dart';
 import 'package:soar_score_contest/ui_account_provider.dart';
 import 'package:soar_score_contest/widgets/scoring/score_history_dialog.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../support/scoring_test_support.dart';
+import '../support/fake_app_sync.dart';
 
 const _first = {'time_flown': 540, 'launch_height': 200};
 final _l10n = AppLocalizationsEn();
@@ -24,6 +27,67 @@ Future<void> _openHistory(WidgetTester tester, int round, int pilot) async {
 }
 
 void main() {
+  testWidgets('an old discard refusal does not notify when scoring reopens', (
+    tester,
+  ) async {
+    final sync = FakeAppSync()
+      ..refused = [
+        RefusedChange(
+          entityType: discardReceiptEntityType,
+          entityId: Id.create(),
+          madeAt: DateTime.utc(2026),
+        ),
+      ];
+    await pumpScoringPage(
+      tester,
+      ScoringServer(),
+      round: 1,
+      group: 1,
+      sync: sync,
+    );
+    expect(find.text(_l10n.scoreDiscardFailed), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await pumpScoringPage(
+      tester,
+      ScoringServer(),
+      round: 1,
+      group: 1,
+      sync: sync,
+    );
+    expect(find.text(_l10n.scoreDiscardFailed), findsNothing);
+  });
+
+  testWidgets(
+    'a discard refused while the scoring page is open is reported once',
+    (tester) async {
+      final sync = FakeAppSync();
+      final server = ScoringServer()..queueDiscard = true;
+      server.seedScore(scoringAssignmentId(1, 1), _first);
+      await pumpScoringPage(tester, server, round: 1, group: 1, sync: sync);
+      await tester.tap(_menu(1, 1));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('menu-discard-score')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('confirm-discard-score')));
+      await tester.pumpAndSettle();
+      sync.refused = [
+        RefusedChange(
+          entityType: discardReceiptEntityType,
+          entityId: Id.parse(server.discardRequests.single['id'] as String),
+          madeAt: DateTime.utc(2026),
+          message: 'The score is locked.',
+        ),
+      ];
+      sync.state = const AppSyncState();
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      expect(find.text('The score is locked.'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      await pumpScoringPage(tester, server, round: 1, group: 1, sync: sync);
+      expect(find.text('The score is locked.'), findsNothing);
+    },
+  );
   testWidgets(
     'discard history identifies the current director without an account ID',
     (tester) async {
@@ -35,6 +99,7 @@ void main() {
         components: const {},
         actorId: actor,
         authority: Authority.director,
+        discardReason: discardScoreReason,
         discardedBy: actor,
         discardedAt: DateTime.utc(2026, 1, 1),
       );
@@ -61,6 +126,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('Discarded by You'), findsOneWidget);
       expect(find.textContaining('Discarded by Director'), findsOneWidget);
+      expect(
+        find.text(_l10n.scoreHistoryReason(_l10n.scoreDiscardAuditReason)),
+        findsNWidgets(2),
+      );
       expect(find.textContaining(director.value), findsNothing);
       expect(find.textContaining(otherDirector.value), findsNothing);
     },

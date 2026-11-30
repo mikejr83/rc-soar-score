@@ -5592,11 +5592,13 @@
   "scoreHistoryCurrent": "Current",
   "@scoreHistoryCurrent": {"description": "Outcome chip of the current score history entry."},
   "scoreHistoryReplaced": "Replaced",
+  "@scoreHistoryReplaced": {"description": "Outcome chip of a superseded entry."},
   "scoreHistoryDiscarded": "Discarded",
   "@scoreHistoryDiscarded": {"description": "Outcome of a score cleared by the director."},
+  "scoreDiscardAuditReason": "Discarded by the contest director.",
+  "@scoreDiscardAuditReason": {"description": "The standard recorded reason for discarding a score."},
   "scoreHistoryDiscardedBy": "Discarded by {actor} · {time}",
   "@scoreHistoryDiscardedBy": {"description": "Who discarded a score and when.", "placeholders": {"actor": {"type": "String"}, "time": {"type": "String"}}},
-  "@scoreHistoryReplaced": {"description": "Outcome chip of a superseded entry."},
   "scoreHistoryNotAdopted": "Not adopted",
   "@scoreHistoryNotAdopted": {"description": "Outcome chip of an entry the contest did not adopt."},
   "scoreHistoryPending": "Awaiting decision",
@@ -7544,6 +7546,8 @@
   "@discardRecoveryQueued": {"description": "Confirmation after a discard recovery is queued."},
   "discardRecoveryFailed": "The discard could not be requested. Refresh and try again.",
   "@discardRecoveryFailed": {"description": "Shown when a discard recovery cannot be queued."},
+  "discardedScoreWriteExplanation": "This entry arrived after the score was discarded. Keep the accepted state to preserve the discard. If a score is needed, enter it on the scoring page.",
+  "@discardedScoreWriteExplanation": {"description": "Explain why a late score entry cannot replace a discarded score in conflict review."},
   "participantEditorStorage": "Storage: {storage}",
   "@participantEditorStorage": {"description": "Semantics label of the storage chip naming where a participant lives.", "placeholders": {"storage": {"type": "String"}}}
 }

@@ -208,6 +208,91 @@ void _tests(Backend backend) {
     expect(acknowledged.outcome, core.MutationOutcome.accepted);
   });
 
+  test('a late score for a pilot moved to another group is refused', () async {
+    final sourceSlot = (await harness
+        .serverRepository
+        .scorePlaceholderRepository
+        .findForAssignment(source.id))!;
+    final moved = {
+      ...moveOf(source),
+      'group': source.group == 1 ? 2 : 1,
+      'reason': 'Discarded by the contest director.',
+    };
+    final move = await harness.exchange(
+      scope,
+      mutations: [
+        harness.save('MatrixAssignment', moved, supersedes: source.id.value),
+      ],
+    );
+    expect(move.results.single.outcome, core.MutationOutcome.accepted);
+    final late = await harness.exchange(
+      scope,
+      mutations: [
+        harness.save(
+          'ScorePlaceholder',
+          sourceSlot.toJson(),
+          base: sourceSlot.revision,
+        ),
+      ],
+    );
+    expect(late.results.single.outcome, core.MutationOutcome.rejected);
+    expect(
+      late.results.single.reasonCode,
+      core.SyncReasonCode.staleSource.code,
+    );
+    expect(late.conflicts, isEmpty);
+  });
+
+  test(
+    'same-slot reset identifies a discarded score independently of reason',
+    () async {
+      await ScoresService(harness.serverRepository).enterOfficialScore(
+        contestId,
+        source.id,
+        clientMutationId: 'before-reset',
+        baseScoreRevision: 0,
+        components: const {'time_flown': 540, 'launch_height': 200},
+        actorId: harness.account,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'before-reset',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026),
+          actorId: harness.account,
+        ),
+      );
+      final oldSlot = (await harness.serverRepository.scorePlaceholderRepository
+          .findForAssignment(source.id))!;
+      await AssignmentMoveService(harness.serverRepository).move(
+        contestId,
+        source.id,
+        id: core.Id.create(),
+        group: source.group,
+        lane: source.lane,
+        reason: 'Incorrect entry',
+        expectedScoreRevision: 1,
+        actorId: harness.account,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'reset-with-other-reason',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026),
+          actorId: harness.account,
+        ),
+      );
+      final late = await harness.exchange(
+        scope,
+        mutations: [
+          harness.save(
+            'ScorePlaceholder',
+            oldSlot.toJson(),
+            base: oldSlot.revision,
+          ),
+        ],
+      );
+      expect(late.results.single.outcome, core.MutationOutcome.conflict);
+      expect(late.conflicts.single.requiresAction, isTrue);
+    },
+  );
+
   test('a stale discard intent leaves the source assignment current', () async {
     final replacementId = core.Id.create();
     final mutation = SyncMutation(
@@ -241,6 +326,64 @@ void _tests(Backend backend) {
       isNull,
     );
     expect(await harness.stored('MatrixAssignment', replacementId), isNull);
+  });
+
+  test('discard preserves the contest lock reason', () async {
+    final contest = await harness.server.stores
+        .of('Contest')
+        .findJson(contestId);
+    await harness.server.stores.of('Contest').upsertJson({
+      ...contest!,
+      'admin_lock': 'Locked',
+    });
+    final replacementId = core.Id.create();
+    final mutation = SyncMutation(
+      id: core.Id.create(),
+      clientMutationId: 'discard-locked',
+      entityType: core.discardReceiptEntityType,
+      entityId: replacementId,
+      authority: core.Authority.director,
+      clientTime: DateTime.utc(2026, 10, 14),
+      payload: core.VersionedPayload(
+        version: 1,
+        data: {
+          'operation': core.SyncCapabilities.discardScore,
+          'operation_version': 1,
+          'assignment_id': source.id.value,
+          'replacement_assignment_id': replacementId.value,
+          'expected_score_revision': 1,
+        },
+      ).toJson(),
+    );
+    final result = await harness.exchange(scope, mutations: [mutation]);
+    expect(result.results.single.outcome, core.MutationOutcome.rejected);
+    expect(result.results.single.reasonCode, 'contest_locked');
+  });
+
+  test('malformed cancellation is refused as invalid payload', () async {
+    final replacementId = core.Id.create();
+    final mutation = SyncMutation(
+      id: core.Id.create(),
+      clientMutationId: 'discard-invalid-cancellation',
+      entityType: core.discardReceiptEntityType,
+      entityId: replacementId,
+      authority: core.Authority.director,
+      clientTime: DateTime.utc(2026, 10, 14),
+      payload: core.VersionedPayload(
+        version: 1,
+        data: {
+          'operation': core.SyncCapabilities.discardScore,
+          'operation_version': 1,
+          'assignment_id': source.id.value,
+          'replacement_assignment_id': replacementId.value,
+          'expected_score_revision': 1,
+          'cancel_pending_score_write_ids': [42],
+        },
+      ).toJson(),
+    );
+    final result = await harness.exchange(scope, mutations: [mutation]);
+    expect(result.results.single.outcome, core.MutationOutcome.rejected);
+    expect(result.results.single.reasonCode, 'invalid_payload');
   });
 
   test('discard refuses an incomplete synced score correction', () async {

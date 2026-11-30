@@ -287,7 +287,8 @@ class SyncEngine {
   static bool _isPromotion(MutationRecord m) =>
       m.entityType == promotionReceiptEntityType;
 
-  static bool _isDiscard(MutationRecord m) => m.entityType == 'ScoreDiscard';
+  static bool _isDiscard(MutationRecord m) =>
+      m.entityType == discardReceiptEntityType;
 
   /// Sends [pending] in as many exchanges as the service's limits need, each
   /// one's results stored before the next is sent.

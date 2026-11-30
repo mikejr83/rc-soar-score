@@ -224,7 +224,7 @@ class _ConflictsState extends State<_Conflicts> {
   Future<void> _review(OpenConflict conflict) async {
     if (_reviewing) return;
     _reviewing = true;
-    if (conflict.entityType == 'ScoreDiscard') {
+    if (conflict.entityType == discardReceiptEntityType) {
       await _reviewDiscard(conflict);
       _reviewing = false;
       return;
@@ -275,20 +275,28 @@ class _ConflictsState extends State<_Conflicts> {
   }
 
   Future<void> _reviewDiscard(OpenConflict conflict) async {
+    final words = AppLocalizations.of(context);
     final payload = conflict.acceptedPayload;
     final rawIds = payload?['pending_score_write_ids'];
     final assignment = payload?['assignment_id'];
     final revision = payload?['expected_score_revision'];
     if (widget.scope is! ContestScopeKey ||
         rawIds is! List ||
+        rawIds.isEmpty ||
         rawIds.any((id) => id is! String) ||
         assignment is! String ||
-        revision is! int) {
+        revision is! int ||
+        revision < 1) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(words.discardRecoveryFailed)));
       return;
     }
     final client = apiClientOf(context);
-    if (client == null) return;
-    final words = AppLocalizations.of(context);
+    if (client == null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(words.discardRecoveryFailed)));
+      return;
+    }
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -322,7 +330,7 @@ class _ConflictsState extends State<_Conflicts> {
           id: Id.create(),
           group: source.group,
           lane: source.lane,
-          reason: 'Discarded by the contest director.',
+          reason: discardScoreReason,
           expectedScoreRevision: revision,
           cancelPendingScoreWriteIds: rawIds.cast<String>(),
           recoveryConflictId: conflict.id,

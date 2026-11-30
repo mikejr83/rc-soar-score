@@ -112,6 +112,29 @@ void main() {
       expect(api.repository.scorePlaceholders.stored, hasLength(19));
     });
 
+    test(
+      'a reused move id cannot name another source, target or reason',
+      () async {
+        await drawn();
+        const id = '019c0000-0000-7000-8000-000000000908';
+        final source = await assignmentOf(1);
+        final other = await assignmentOf(2);
+        expect((await move(source, id: id)).statusCode, 201);
+        for (final response in [
+          await move(other, id: id),
+          await move(source, id: id, group: source['group'] as int),
+          await move(source, id: id, reason: 'Another reason'),
+        ]) {
+          expect(
+            response.statusCode,
+            409,
+            reason: '${await api.json(response)}',
+          );
+        }
+        expect(api.repository.scorePlaceholders.stored, hasLength(19));
+      },
+    );
+
     test('can go to another round and stays credited to the first', () async {
       await drawn();
       final source = await assignmentOf(1);
@@ -132,6 +155,23 @@ void main() {
       );
       expect(moved['scheduled_round_id'], later['scheduled_round_id']);
       expect(moved['credited_round_id'], source['credited_round_id']);
+    });
+
+    test('an omitted round cannot replay a move to another round', () async {
+      await drawn();
+      const id = '019c0000-0000-7000-8000-000000000909';
+      final source = await assignmentOf(1);
+      final later = await assignmentOf(1, ordinal: 2);
+      final group = later['group'] == 1 ? 2 : 1;
+      final first = await move(
+        source,
+        id: id,
+        group: group,
+        roundId: later['scheduled_round_id'] as String,
+      );
+      expect(first.statusCode, 201, reason: '${await api.json(first)}');
+      final replay = await move(source, id: id, group: group);
+      expect(replay.statusCode, 409, reason: '${await api.json(replay)}');
     });
 
     test('moving the pilot again moves from the current assignment', () async {

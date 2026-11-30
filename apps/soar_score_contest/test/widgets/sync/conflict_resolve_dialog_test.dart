@@ -77,6 +77,10 @@ void main() {
     );
     expect(find.byKey(const ValueKey('conflict-edit')), findsNothing);
     expect(find.byKey(const ValueKey('conflict-take-competing')), findsNothing);
+    expect(
+      find.textContaining('This entry arrived after the score was discarded.'),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const ValueKey('conflict-keep-accepted')));
     await tester.pumpAndSettle();
     expect(asked.choice, ConflictResolutionChoice.keptAccepted);

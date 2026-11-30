@@ -306,6 +306,39 @@ void _tests(Backend backend) {
       },
     );
 
+    test(
+      'discard republishes an incomplete round except in Manual mode',
+      () async {
+        await useMode(core.PublicUpdateMode.roundCompletion);
+        await publishFirst();
+        for (final slot in round1) {
+          await enter(slot, 500);
+        }
+        final source = (await repository.matrixAssignmentRepository.findById(
+          round1.first.assignmentId,
+        ))!;
+        await AssignmentMoveService(repository).move(
+          contestId,
+          source.id,
+          id: core.Id.create(),
+          group: source.group,
+          lane: source.lane,
+          reason: 'Discarded by the contest director.',
+          expectedScoreRevision: 1,
+          actorId: actor,
+          metadata: metadata('discard'),
+        );
+        await results.recalculate(contestId);
+        final published = await updates.afterSync(
+          contestId,
+          entityTypes: {core.discardReceiptEntityType},
+          exchangeMutationId: 'discard-public',
+        );
+        expect(published, isNotNull);
+        expect(await projections(), hasLength(3));
+      },
+    );
+
     test('a retried entry publishes once', () async {
       await useMode(core.PublicUpdateMode.automatic);
       await publishFirst();

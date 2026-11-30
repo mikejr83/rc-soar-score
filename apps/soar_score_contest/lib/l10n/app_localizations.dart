@@ -8034,6 +8034,12 @@ abstract class AppLocalizations {
   /// **'Discarded'**
   String get scoreHistoryDiscarded;
 
+  /// The standard recorded reason for discarding a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Discarded by the contest director.'**
+  String get scoreDiscardAuditReason;
+
   /// Who discarded a score and when.
   ///
   /// In en, this message translates to:
@@ -13904,6 +13910,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The discard could not be requested. Refresh and try again.'**
   String get discardRecoveryFailed;
+
+  /// Explain why a late score entry cannot replace a discarded score in conflict review.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry arrived after the score was discarded. Keep the accepted state to preserve the discard. If a score is needed, enter it on the scoring page.'**
+  String get discardedScoreWriteExplanation;
 
   /// Semantics label of the storage chip naming where a participant lives.
   ///

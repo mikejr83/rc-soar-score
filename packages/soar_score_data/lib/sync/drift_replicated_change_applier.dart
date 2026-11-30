@@ -46,7 +46,7 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
   @override
   Future<bool> apply(core.ReplicatedChange change) async {
     if (change.entityType == core.promotionReceiptEntityType ||
-        change.entityType == 'ScoreDiscard') {
+        change.entityType == core.discardReceiptEntityType) {
       return _settleIntent(change);
     }
     if (derivedEntityTypes.contains(change.entityType)) {

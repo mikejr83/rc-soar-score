@@ -105,6 +105,28 @@ void main() {
   );
 
   group('a late add', () {
+    test('a moved reflight does not prevent an original assignment', () async {
+      await drawn();
+      await joins(6);
+      final (open, _) = await spots(1);
+      final source = api.repository.matrixAssignments.stored.first;
+      api.repository.matrixAssignments.stored.add(
+        MatrixAssignment.fromJson({
+          ...source.toJson(),
+          'id': Id.create().value,
+          'contest_participation_id': _participationId(6),
+          'scheduled_round_id': await roundId(2),
+          'credited_round_id': await roundId(1),
+          'flight_sequence': 2,
+          'assignment_type': 'Moved',
+          'source_assignment_id': source.id.value,
+          'reason': 'Reflight reset',
+        }),
+      );
+      final response = await lateAdd(group: open);
+      expect(response.statusCode, 201, reason: '${await api.json(response)}');
+    });
+
     test('places the pilot, gives a number and adds a placeholder', () async {
       await drawn();
       await joins(6);

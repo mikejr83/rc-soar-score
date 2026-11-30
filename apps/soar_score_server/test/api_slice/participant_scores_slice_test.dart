@@ -957,6 +957,15 @@ void _tests(SliceBackend backend) {
           actorId: api.director,
           metadata: metadata.forPart('discard'),
         );
+        final (replayStatus, replay) = await submit(1);
+        expect(replayStatus, 200, reason: '$replay');
+        expect((replay['score'] as Map)['components'], _goodScore);
+        expect(
+          (await repository.scorePlaceholderRepository.findForAssignment(
+            replacementId,
+          ))!.scoreRevision,
+          0,
+        );
         final (againStatus, again) = await get('/rounds/1/entry');
         expect(againStatus, 200, reason: '$again');
         expect(again['assignment_id'], replacementId.value);

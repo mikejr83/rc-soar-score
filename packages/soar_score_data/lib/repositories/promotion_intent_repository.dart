@@ -23,21 +23,34 @@ class PromotionIntentRepository extends DriftRepository
     required core.MutationMetadata metadata,
   }) => unitOfWork.run((context) async {
     final pending = await _mutations.where(
-      "entity_type = 'ScoreDiscard' AND outcome = 'Pending' AND contest_id = ?",
-      [Variable<String>(contestId.value)],
+      "entity_type = ? AND outcome = 'Pending' AND contest_id = ?",
+      [Variable<String>(core.discardReceiptEntityType), Variable<String>(contestId.value)],
     );
     for (final row in pending) {
       final payload = core.MutationRecord.fromJson(row).payload;
       final data = (payload['data']! as Map).cast<String, Object?>();
       if (data['assignment_id'] != assignmentId.value) continue;
-      if (data['expected_score_revision'] == expectedScoreRevision) return;
+      final oldCancellation = (data['cancel_pending_score_write_ids'] as List?)
+          ?.cast<String>()
+          .toSet();
+      final newCancellation = cancelPendingScoreWriteIds?.toSet();
+      final sameCancellation = oldCancellation == null
+          ? newCancellation == null
+          : newCancellation != null &&
+                oldCancellation.length == newCancellation.length &&
+                oldCancellation.containsAll(newCancellation);
+      if (data['expected_score_revision'] == expectedScoreRevision &&
+          data['replacement_assignment_id'] == replacementAssignmentId.value &&
+          data['recovery_conflict_id'] == recoveryConflictId?.value &&
+          sameCancellation)
+        return;
       throw core.ContestStateError(
         'discard_pending',
         'A discard for this score is already waiting to sync.',
       );
     }
     await context.recordOperation(
-      entityType: 'ScoreDiscard',
+      entityType: core.discardReceiptEntityType,
       entityId: replacementAssignmentId,
       contestId: contestId,
       payload: core.VersionedPayload(

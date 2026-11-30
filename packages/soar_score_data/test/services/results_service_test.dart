@@ -140,6 +140,156 @@ void _tests(Backend backend) {
       );
     });
 
+    test(
+      'discarding an original removes it and renormalizes the group',
+      () async {
+        await scoreRoundOne();
+        await results.recalculate(contestId);
+        final discarded = firstRound.last;
+        final source = (await repository.matrixAssignmentRepository.findById(
+          discarded.assignmentId,
+        ))!;
+        await AssignmentMoveService(repository).move(
+          contestId,
+          source.id,
+          id: core.Id.create(),
+          group: source.group,
+          lane: source.lane,
+          reason: 'Discarded by the contest director.',
+          expectedScoreRevision: 1,
+          actorId: actor,
+          metadata: core.MutationMetadata(
+            clientMutationId: 'discard-original',
+            authority: core.Authority.director,
+            clientTime: now,
+            actorId: actor,
+          ),
+        );
+
+        final standings = await results.recalculate(contestId);
+        final round = await results.round(contestId, 1);
+        expect(standings.isPreliminary, isTrue);
+        expect(round.flights, hasLength(3));
+        expect(
+          round.flights.map((flight) => flight.participationId),
+          isNot(contains(discarded.participationId)),
+        );
+        final previousRunnerUp = standings.standings.singleWhere(
+          (standing) =>
+              standing.contestParticipationId == firstRound[2].participationId,
+        );
+        expect(previousRunnerUp.overallScore, closeTo(1000, 0.05));
+      },
+    );
+
+    test('discarding a scored reflight restores the original result', () async {
+      await scoreRoundOne();
+      final source = (await repository.matrixAssignmentRepository.findById(
+        firstRound.last.assignmentId,
+      ))!;
+      final config = (await repository.contestConfigurationRevisionRepository
+          .latestForContest(contestId))!;
+      core.MutationMetadata metadata(String id) => core.MutationMetadata(
+        clientMutationId: id,
+        authority: core.Authority.director,
+        clientTime: now,
+        actorId: actor,
+      );
+      final reflight = await repository.reFlightRepository.save(
+        core.ReFlight(
+          id: core.Id.create(),
+          contestId: contestId,
+          creditedRoundId: source.creditedRoundId,
+          sourceRoundId: source.scheduledRoundId,
+          sourceGroup: source.group,
+          type: core.ReFlightType.moveToGroup,
+          sequence: 1,
+          status: core.ReFlightStatus.readyToFly,
+          reason: 'Interference',
+          scheduledRoundId: source.scheduledRoundId,
+          flownGroup: source.group,
+          configRevisionId: config.id,
+          createdBy: actor,
+          createdAt: now,
+          groupFinalizedBy: actor,
+          groupFinalizedAt: now,
+        ),
+        metadata: metadata('reflight-record'),
+      );
+      final flight = core.MatrixAssignment(
+        id: core.Id.create(),
+        contestId: contestId,
+        matrixRevisionId: source.matrixRevisionId,
+        contestParticipationId: source.contestParticipationId,
+        scheduledRoundId: source.scheduledRoundId,
+        creditedRoundId: source.creditedRoundId,
+        group: source.group,
+        flightSequence: 2,
+        assignmentType: core.AssignmentType.reflight,
+        sourceAssignmentId: source.id,
+        reFlightId: reflight.id,
+        actorId: actor,
+        reason: 'Interference',
+        createdAt: now,
+      );
+      await repository.matrixAssignmentRepository.append(
+        flight,
+        metadata: metadata('reflight-assignment'),
+      );
+      await repository.scorePlaceholderRepository.save(
+        core.ScorePlaceholder(
+          id: core.Id.create(),
+          contestId: contestId,
+          contestParticipationId: source.contestParticipationId,
+          assignmentId: flight.id,
+        ),
+        metadata: metadata('reflight-slot'),
+      );
+      await enter(MatrixSlot(flight.id, source.contestParticipationId), 500);
+      await results.recalculate(contestId);
+      final before = await results.round(contestId, 1);
+      expect(
+        before.flights
+            .singleWhere(
+              (f) => f.participationId == source.contestParticipationId,
+            )
+            .result
+            .rawPoints,
+        450,
+      );
+
+      await AssignmentMoveService(repository).move(
+        contestId,
+        flight.id,
+        id: core.Id.create(),
+        group: flight.group,
+        reason: 'Discarded by the contest director.',
+        expectedScoreRevision: 1,
+        actorId: actor,
+        metadata: metadata('discard-reflight'),
+      );
+      final after = await results.recalculate(contestId);
+      final round = await results.round(contestId, 1);
+      expect(round.flights, hasLength(4));
+      expect(
+        round.flights
+            .singleWhere(
+              (f) => f.participationId == source.contestParticipationId,
+            )
+            .result
+            .rawPoints,
+        540,
+      );
+      expect(
+        after.standings
+            .singleWhere(
+              (s) => s.contestParticipationId == source.contestParticipationId,
+            )
+            .overallScore,
+        closeTo(1000, 0.05),
+      );
+    });
+
     test('a round with missing scores is preliminary', () async {
       await enter(firstRound[0], times[0]);
       await enter(firstRound[1], times[1]);

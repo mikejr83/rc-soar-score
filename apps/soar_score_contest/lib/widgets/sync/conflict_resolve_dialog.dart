@@ -182,6 +182,10 @@ class _ConflictResolveDialogState extends State<ConflictResolveDialog> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(conflict.explanation),
+              if (_isDiscardedScoreWrite) ...[
+                const SizedBox(height: 12),
+                Text(l10n.discardedScoreWriteExplanation),
+              ],
               const SizedBox(height: 12),
               if (_editing) ...[
                 Text(

@@ -5415,6 +5415,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scoreHistoryDiscarded => 'Discarded';
 
   @override
+  String get scoreDiscardAuditReason => 'Discarded by the contest director.';
+
+  @override
   String scoreHistoryDiscardedBy(String actor, String time) {
     return 'Discarded by $actor · $time';
   }
@@ -9203,6 +9206,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get discardRecoveryFailed =>
       'The discard could not be requested. Refresh and try again.';
+
+  @override
+  String get discardedScoreWriteExplanation =>
+      'This entry arrived after the score was discarded. Keep the accepted state to preserve the discard. If a score is needed, enter it on the scoring page.';
 
   @override
   String participantEditorStorage(String storage) {

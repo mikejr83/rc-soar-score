@@ -100,10 +100,11 @@ class DiscardOperation {
           revision = data['expected_score_revision']! as int;
           final requestedCancellation = data['cancel_pending_score_write_ids'];
           if (requestedCancellation != null) {
-            cancellation = (requestedCancellation as List).cast<String>();
+            cancellation = List<String>.from(requestedCancellation as List);
           }
-          if (data['recovery_conflict_id'] case final String value) {
-            recoveryConflictId = Id.parse(value);
+          final recovery = data['recovery_conflict_id'];
+          if (recovery != null) {
+            recoveryConflictId = Id.parse(recovery as String);
           }
           if (revision < 1) {
             throw const FormatException('A score must be entered.');
@@ -233,7 +234,7 @@ class DiscardOperation {
             id: replacementId,
             group: source.group,
             lane: source.lane,
-            reason: 'Discarded by the contest director.',
+            reason: discardScoreReason,
             expectedScoreRevision: revision,
             cancelPendingScoreWriteIds: cancellation,
             actorId: ctx.accountId,
@@ -285,8 +286,12 @@ class DiscardOperation {
             'The score changed. Refresh and discard it again.',
           );
         } on ContestStateError catch (error) {
-          return _reject(ctx, m, SyncReasonCode.locked, error.message);
+          return _store.transaction(
+            (tx) => _log.reject(tx, ctx, m, error.code, error.message),
+          );
         } on EntityNotFoundError catch (error) {
+          return _reject(ctx, m, SyncReasonCode.invalidPayload, '$error');
+        } on ArgumentError catch (error) {
           return _reject(ctx, m, SyncReasonCode.invalidPayload, '$error');
         }
       },

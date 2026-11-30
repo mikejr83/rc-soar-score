@@ -165,16 +165,17 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
       final refused = await sync.refusedChanges(ContestScopeKey(contestId));
       final newlyRefused = refused.where(
         (change) =>
-            change.entityType == 'ScoreDiscard' &&
+            change.entityType == discardReceiptEntityType &&
+            _discardIds.containsValue(change.entityId) &&
             _shownDiscardRefusals.add(change.entityId),
-      );
+      ).toList();
       if (newlyRefused.isEmpty || !mounted) return;
       await _controller?.refreshAfterSync();
       if (mounted) {
         final words = AppLocalizations.of(context);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(words.scoreDiscardFailed),
+            content: Text(newlyRefused.first.reason),
             action: SnackBarAction(
               label: words.syncTitle,
               onPressed: () => context.go(contestSyncPath(widget.contestId)),
@@ -443,7 +444,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
           id: operationId,
           group: row.assignment.group,
           lane: row.assignment.lane,
-          reason: 'Discarded by the contest director.',
+          reason: discardScoreReason,
           expectedScoreRevision: row.baseRevision,
         ),
       );
@@ -506,7 +507,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
           id: Id.create(),
           group: row.assignment.group,
           lane: row.assignment.lane,
-          reason: 'Discarded by the contest director.',
+          reason: discardScoreReason,
           expectedScoreRevision: pending.scoreRevision,
           cancelPendingScoreWriteIds: pending.pendingIds,
         ),

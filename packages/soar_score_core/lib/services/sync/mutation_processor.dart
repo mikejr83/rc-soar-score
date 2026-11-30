@@ -318,8 +318,15 @@ class MutationProcessor {
               'MatrixAssignment',
               Id.parse(assignment!['superseded_by_assignment_id'] as String),
             );
-            if (replacement?['reason'] ==
-                'Discarded by the contest director.') {
+            // A same-slot score reset replaces the assignment without moving
+            // the flight. Its reset metadata, rather than free-form reason
+            // text, identifies the operation that cleared this score.
+            if (replacement != null &&
+                replacement['reset_score_revision'] != null &&
+                replacement['scheduled_round_id'] ==
+                    assignment['scheduled_round_id'] &&
+                replacement['group'] == assignment['group'] &&
+                replacement['lane'] == assignment['lane']) {
               return _log.conflict(
                 tx,
                 ctx,

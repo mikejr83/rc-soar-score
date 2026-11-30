@@ -201,7 +201,13 @@ class _EntryTile extends StatelessWidget {
             if (entry.reason != null)
               Text(words.scoreHistoryReason(entry.reason!)),
             if (entry.discardReason != null)
-              Text(words.scoreHistoryReason(entry.discardReason!)),
+              Text(
+                words.scoreHistoryReason(
+                  entry.discardReason == discardScoreReason
+                      ? words.scoreDiscardAuditReason
+                      : entry.discardReason!,
+                ),
+              ),
             if (entry.discardedBy != null && entry.discardedAt != null)
               Text(
                 words.scoreHistoryDiscardedBy(

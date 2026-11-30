@@ -1,3 +1,4 @@
+import 'package:logging/logging.dart';
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 import 'package:soar_score_api/soar_score_api.dart';
@@ -49,6 +50,7 @@ void addMatrixRoutes(
   DrawRunner drawRunner = const IsolateDrawRunner(),
   RecalculationService? recalculation,
   PromotionIntentPolicy? promotionIntents,
+  bool publishingEnabled = false,
 }) {
   final jobs = DrawJobs();
   // A draw or redraw (a preview included) is the costliest request a director
@@ -262,6 +264,21 @@ void addMatrixRoutes(
       cause: 'an assignment move',
     );
     if (body.expectedScoreRevision != null) {
+      if (publishingEnabled) {
+        try {
+          await PublicUpdateService(repository).afterSync(
+            contestId,
+            entityTypes: {discardReceiptEntityType},
+            exchangeMutationId: 'discard-${body.id.value}',
+          );
+        } on Object catch (error, stackTrace) {
+          Logger('Matrix').warning(
+            'Public update after discard failed; the discard is stored',
+            error,
+            stackTrace,
+          );
+        }
+      }
       return jsonResponse({'queued': false}, statusCode: 201);
     }
     return jsonResponse(matrix.toJson(), statusCode: 201);

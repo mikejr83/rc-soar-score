@@ -252,6 +252,9 @@ class PublicUpdateService {
     Set<String> changed,
     Set<Id> assignmentIds,
   ) async {
+    // Removing an already visible score must reach the public projection
+    // even though it makes its round incomplete.
+    if (changed.contains(discardReceiptEntityType)) return true;
     if (changed.difference(_scoreTypes).isNotEmpty) return true;
     final contest = await repository.contestRepository.findById(contestId);
     if (contest?.lifecycleState == LifecycleState.completed) return true;

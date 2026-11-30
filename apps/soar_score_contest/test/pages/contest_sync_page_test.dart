@@ -159,6 +159,23 @@ void main() {
     expect(find.text('Locked.'), findsOneWidget);
   });
 
+  testWidgets('a refused discard shows the service reason', (tester) async {
+    final sync =
+        FakeAppSync(state: _state(const SyncScopeSummary(rejectedChanges: 1)))
+          ..refused = [
+            RefusedChange(
+              entityType: discardReceiptEntityType,
+              entityId: Id.create(),
+              madeAt: DateTime.utc(2026),
+              reasonCode: 'score_locked',
+              message: 'The score is locked.',
+            ),
+          ];
+    await _pump(tester, sync);
+    expect(find.text('The score is locked.'), findsOneWidget);
+    expect(find.text(l10n.scoreDiscardFailed), findsNothing);
+  });
+
   testWidgets('a build without sync says it is not used', (tester) async {
     await _pump(tester, FakeAppSync(available: false));
 
@@ -178,6 +195,22 @@ OpenConflict _conflict() => OpenConflict(
 );
 
 void conflictTests() {
+  testWidgets('a malformed discard conflict reports an error', (tester) async {
+    final conflict = OpenConflict(
+      id: Id.create(),
+      entityType: discardReceiptEntityType,
+      entityId: Id.create(),
+      createdAt: DateTime.utc(2026),
+      acceptedPayload: const {},
+    );
+    final sync = FakeAppSync(
+      state: _state(const SyncScopeSummary(conflicts: 1)),
+    )..conflicts = [conflict];
+    await _pump(tester, sync);
+    await tester.tap(find.byKey(ValueKey('conflict-review-${conflict.id}')));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.discardRecoveryFailed), findsOneWidget);
+  });
   testWidgets('discard recovery asks before cancelling an unfinished entry', (
     tester,
   ) async {
