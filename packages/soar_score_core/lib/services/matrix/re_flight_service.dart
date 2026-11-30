@@ -26,6 +26,7 @@ import '../../repositories/already_stored_error.dart';
 import '../../repositories/finalized_re_flight.dart';
 import '../../repositories/mutation_metadata.dart';
 import '../../repositories/repository.dart';
+import '../results_service.dart';
 import 'matrix_slot_rules.dart';
 
 /// How a group of a round suits a pilot who is moved into it for a
@@ -129,7 +130,7 @@ class ReFlightService {
     bool allowNotIdeal = false,
     required Id actorId,
     required MutationMetadata metadata,
-  }) async {
+  }) => repository.officialScoreRepository.withContestGate(contestId, () async {
     final stored = await _stored(contestId, id);
     if (stored != null) return stored;
     final cleanReason = _requireReason(reason);
@@ -152,6 +153,7 @@ class ReFlightService {
         sources.length) {
       throw ArgumentError('a pilot can be a claimant once');
     }
+    _requireOnePredecessor(sources);
     final round = context.round(first.scheduledRoundId);
     await _requireClaimants(context, round, sources);
 
@@ -201,7 +203,7 @@ class ReFlightService {
       actorId: actorId,
       now: now,
     );
-  }
+  });
 
   /// Awards a re-flight of type `ReflyEntireGroup`, as re-flight [id]: the
   /// pilots flying [group] of round [roundId] fly again in a group of their
@@ -229,7 +231,7 @@ class ReFlightService {
     bool deviationAcknowledged = false,
     required Id actorId,
     required MutationMetadata metadata,
-  }) async {
+  }) => repository.officialScoreRepository.withContestGate(contestId, () async {
     final stored = await _stored(contestId, id);
     if (stored != null) return stored;
     final cleanReason = _requireReason(reason);
@@ -261,6 +263,7 @@ class ReFlightService {
       await _requireSource(context, source.id);
       sources.add(source);
     }
+    _requireOnePredecessor(sources);
     await _requireClaimants(context, round, sources);
 
     final participations = await _participations(contestId);
@@ -282,7 +285,7 @@ class ReFlightService {
       flying.add(_Member(assignment, awarded: claimant, lane: assignment.lane));
     }
 
-    final predecessor = _predecessor(context, inGroup);
+    final predecessor = _predecessor(context, sources);
     final now = _clock();
     final flownGroup = context.nextGroupNumber(round);
     final reFlight = await _newReFlight(
@@ -309,7 +312,7 @@ class ReFlightService {
       actorId: actorId,
       now: now,
     );
-  }
+  });
 
   /// The groups of the round of [sourceAssignmentId] as places to move that
   /// pilot to, in group order: which are open, which are not ideal and which
@@ -360,7 +363,7 @@ class ReFlightService {
     bool authorizedCorrection = false,
     required Id actorId,
     required MutationMetadata metadata,
-  }) async {
+  }) => repository.officialScoreRepository.withContestGate(contestId, () async {
     final cleanReason = _requireReason(reason);
     final context = await _load(contestId);
     final reFlight = context.reFlights.where((r) => r.id == id).firstOrNull;
@@ -382,6 +385,17 @@ class ReFlightService {
         'a later re-flight follows this one; cancel that one first',
       );
     }
+    final flights = await _flights(reFlight);
+    if (flights.any((f) {
+      final follower = context.followers[f.assignment.id];
+      return follower != null && follower.id != id;
+    })) {
+      throw ContestStateError(
+        'has_follow_up',
+        'a later re-flight follows one of these flights; cancel that one '
+            'first',
+      );
+    }
     final round = context.round(reFlight.scheduledRoundId);
     _requireRoundOpen(round);
     final groups = await repository.roundGroupRepository.listForRound(round.id);
@@ -391,7 +405,6 @@ class ReFlightService {
         'group ${reFlight.flownGroup} is locked; unlock it first',
       );
     }
-    final flights = await _flights(reFlight);
     if (flights.any((f) => f.placeholder?.isLocked == true)) {
       throw ContestStateError(
         'score_locked',
@@ -419,7 +432,7 @@ class ReFlightService {
       cancelledAt: now,
       cancelReason: cleanReason,
     );
-    return repository.reFlightRepository.saveWithAudit(
+    final stored = await repository.reFlightRepository.saveWithAudit(
       cancelled,
       metadata: metadata,
       audit: _audit(
@@ -431,7 +444,23 @@ class ReFlightService {
         baseRevision: reFlight.revision,
       ),
     );
-  }
+    // Standings that counted an official score of the cancelled flights are
+    // calculated again, in the same transaction; the scores stay stored.
+    if (flights.any(
+      (f) => f.placeholder?.state == ScorePlaceholderState.official,
+    )) {
+      try {
+        await ResultsService(
+          repository,
+          clock: _clock,
+          newId: _newId,
+        ).recalculate(contestId);
+      } on ContestStateError {
+        // A contest that cannot calculate results (not F5J) has none to fix.
+      }
+    }
+    return stored;
+  });
 
   /// Finalizes the `ReadyToFly` re-flights of [contestId] whose flights all
   /// have an official score, and returns them. The re-flight closes its
@@ -449,6 +478,26 @@ class ReFlightService {
     Id? actorId,
     required MutationMetadata metadata,
   }) async {
+    // Most scores finish no re-flight: look before taking the contest gate.
+    if (!await _hasReadyReFlight(contestId)) return const [];
+    return repository.officialScoreRepository.withContestGate(
+      contestId,
+      () => _finalizeCompleted(contestId, actorId, metadata),
+    );
+  }
+
+  Future<bool> _hasReadyReFlight(Id contestId) async => [
+    for (final reFlight in await repository.reFlightRepository.listForContest(
+      contestId,
+    ))
+      if (reFlight.status == ReFlightStatus.readyToFly) reFlight,
+  ].isNotEmpty;
+
+  Future<List<ReFlight>> _finalizeCompleted(
+    Id contestId,
+    Id? actorId,
+    MutationMetadata metadata,
+  ) async {
     final ready = [
       for (final reFlight in await repository.reFlightRepository.listForContest(
         contestId,
@@ -776,6 +825,19 @@ class ReFlightService {
 
   /// The re-flight [members] of one group fly in, when the group is itself a
   /// re-flight group.
+  /// Refuses claimants whose flights come from different re-flights: a new
+  /// re-flight links one predecessor, and the others could be cancelled
+  /// while this one still follows them.
+  void _requireOnePredecessor(List<MatrixAssignment> sources) {
+    if (sources.map((s) => s.reFlightId).toSet().length > 1) {
+      throw ContestStateError(
+        'mixed_re_flights',
+        'the claimants\' flights come from different re-flights; award them '
+            'separately',
+      );
+    }
+  }
+
   ReFlight? _predecessor(_Context context, List<MatrixAssignment> members) {
     final id = members.first.reFlightId;
     if (id == null) return null;
@@ -910,19 +972,26 @@ class ReFlightService {
             )
           : null,
     );
-    final stored = await repository.reFlightRepository.appendFinalized(
-      finalized,
-      metadata: metadata,
-      audit: _audit(
-        reFlight,
-        event: 'created',
-        reason: reFlight.reason,
+    try {
+      final stored = await repository.reFlightRepository.appendFinalized(
+        finalized,
         metadata: metadata,
-        now: now,
-        baseRevision: null,
-      ),
-    );
-    return stored.reFlight;
+        audit: _audit(
+          reFlight,
+          event: 'created',
+          reason: reFlight.reason,
+          metadata: metadata,
+          now: now,
+          baseRevision: null,
+        ),
+      );
+      return stored.reFlight;
+    } on AlreadyStoredError {
+      // The same request won the race: answer with what it stored.
+      final winner = await _stored(contestId, reFlight.id);
+      if (winner == null) rethrow;
+      return winner;
+    }
   }
 
   Future<List<({MatrixAssignment assignment, ScorePlaceholder? placeholder})>>

@@ -59,22 +59,24 @@ void _tests(Backend backend) {
       ];
     }
 
-    Future<core.ScoreEntryResult?> enter(core.Id assignmentId) =>
-        ScoresService(repository)
-            .enterOfficialScore(
-              contestId,
-              assignmentId,
-              clientMutationId: 'score-${mutations++}',
-              baseScoreRevision: 0,
-              components: {
-                'time_flown': 540,
-                'launch_height': 200,
-                'landing': 'points_50',
-              },
-              actorId: actor,
-              metadata: meta(),
-            )
-            .then<core.ScoreEntryResult?>((r) => r);
+    Future<core.ScoreEntryResult?> enter(
+      core.Id assignmentId, {
+      int timeFlown = 540,
+    }) => ScoresService(repository)
+        .enterOfficialScore(
+          contestId,
+          assignmentId,
+          clientMutationId: 'score-${mutations++}',
+          baseScoreRevision: 0,
+          components: {
+            'time_flown': timeFlown,
+            'launch_height': 200,
+            'landing': 'points_50',
+          },
+          actorId: actor,
+          metadata: meta(),
+        )
+        .then<core.ScoreEntryResult?>((r) => r);
 
     Future<void> expectRefused(Future<Object?> call, String code) async {
       await expectLater(
@@ -677,6 +679,131 @@ void _tests(Backend backend) {
           throwsArgumentError,
         );
       });
+    });
+
+    group('review follow-ups', () {
+      test(
+        'a cancelled re-flight leaves the results and the live flights',
+        () async {
+          final members = await groupOf(big);
+          final claimant = members.first;
+          await enter(claimant.id, timeFlown: 300);
+          await enter(members[1].id);
+          final reFlight = await refly(big, {claimant.contestParticipationId});
+          final flight =
+              (await repository.matrixAssignmentRepository.listLiveForRound(
+                round.id,
+              )).firstWhere(
+                (a) =>
+                    a.reFlightId == reFlight.id &&
+                    a.contestParticipationId == claimant.contestParticipationId,
+              );
+          await enter(flight.id, timeFlown: 590);
+          final results = ResultsService(repository);
+          double total(core.ContestResults r) => r.standings
+              .firstWhere(
+                (s) =>
+                    s.contestParticipationId == claimant.contestParticipationId,
+              )
+              .rawTotal;
+          final withReFlight = total(await results.recalculate(contestId));
+          expect(withReFlight, 1000);
+
+          await service.cancel(
+            contestId,
+            reFlight.id,
+            reason: 'Mistake',
+            authorizedCorrection: true,
+            actorId: actor,
+            metadata: meta(),
+          );
+
+          final after = total(await results.read(contestId));
+          expect(after, lessThan(1000));
+          expect(
+            (await repository.matrixAssignmentRepository.listLiveForRound(
+              round.id,
+            )).where((a) => a.reFlightId == reFlight.id),
+            isEmpty,
+          );
+          // History stays stored.
+          expect(
+            await repository.matrixAssignmentRepository.findById(flight.id),
+            isNotNull,
+          );
+        },
+      );
+
+      test(
+        'a move into an existing group adds no group to the order',
+        () async {
+          final source = (await groupOf(big)).first;
+          await move(source, small);
+
+          final order = ReFlightPlacement.groupOrder(
+            round,
+            await repository.reFlightRepository.listForContest(contestId),
+          );
+
+          expect(order, [1, 2]);
+        },
+      );
+
+      test('claimants from different re-flights are refused', () async {
+        final members = await groupOf(big);
+        await move(members[0], small);
+        await move(members[1], small, allowNotIdeal: true);
+        final flights =
+            (await repository.matrixAssignmentRepository.listLiveForRound(
+              round.id,
+            )).where((a) => a.reFlightId != null).toList();
+
+        await expectRefused(
+          service.moveToGroup(
+            contestId,
+            id: core.Id.create(),
+            sourceAssignmentIds: [for (final f in flights) f.id],
+            targetGroup: big,
+            reason: 'Both again',
+            allowNotIdeal: true,
+            actorId: actor,
+            metadata: meta(),
+          ),
+          'mixed_re_flights',
+        );
+      });
+
+      test(
+        'a re-flight id that is already stored is not stored twice',
+        () async {
+          final source = (await groupOf(big)).first;
+          final first = await move(source, small);
+          final twin = core.FinalizedReFlight(
+            reFlight: first,
+            participants: const [],
+            assignments: const [],
+            placeholders: const [],
+          );
+
+          await expectLater(
+            repository.reFlightRepository.appendFinalized(
+              twin,
+              metadata: meta(),
+              audit: core.AuditEvent(
+                id: core.Id.create(),
+                entityType: 'ReFlight',
+                entityId: first.id,
+                contestId: contestId,
+                action: core.AuditAction.stateTransition,
+                authority: core.Authority.director,
+                serverTimestamp: DateTime.utc(2026, 10, 17, 15),
+              ),
+            ),
+            throwsA(isA<core.AlreadyStoredError>()),
+          );
+          expect(await repository.reFlightRepository.findById(first.id), first);
+        },
+      );
     });
 
     group('finalization', () {

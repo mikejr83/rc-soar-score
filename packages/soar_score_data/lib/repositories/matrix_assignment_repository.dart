@@ -8,6 +8,7 @@ class MatrixAssignmentRepository extends DriftRepository
   MatrixAssignmentRepository(super.db, {super.stores});
 
   late final _store = store<core.MatrixAssignment>('MatrixAssignment');
+  late final _reFlights = store<core.ReFlight>('ReFlight');
 
   @override
   Future<core.MatrixAssignment?> findById(core.Id id) => _store.find(id);
@@ -37,9 +38,18 @@ class MatrixAssignmentRepository extends DriftRepository
       roundId,
       orderBy: 'created_at, id',
     );
+    final cancelled = {
+      for (final reFlight in await _reFlights.whereId(
+        'scheduled_round_id',
+        roundId,
+      ))
+        if (reFlight.isCancelled) reFlight.id,
+    };
     return [
       for (final assignment in scheduled)
-        if (assignment.supersededByAssignmentId == null) assignment,
+        if (assignment.supersededByAssignmentId == null &&
+            !cancelled.contains(assignment.reFlightId))
+          assignment,
     ];
   }
 

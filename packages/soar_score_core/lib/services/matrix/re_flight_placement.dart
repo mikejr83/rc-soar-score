@@ -30,8 +30,11 @@ abstract final class ReFlightPlacement {
     return [
       for (var group = 1; group <= round.groupCount; group++) ...[
         group,
+        // A re-flight that moves a pilot into an existing group adds no group.
         for (final reFlight in flown)
-          if (reFlight.sourceGroup == group) reFlight.flownGroup,
+          if (reFlight.sourceGroup == group &&
+              reFlight.flownGroup > round.groupCount)
+            reFlight.flownGroup,
       ],
     ];
   }

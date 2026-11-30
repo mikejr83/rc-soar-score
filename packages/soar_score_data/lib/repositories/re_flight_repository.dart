@@ -57,6 +57,14 @@ class ReFlightRepository extends DriftRepository
     final reFlight = finalized.reFlight;
     try {
       return await unitOfWork.run((context) async {
+        // Insert only: a stored row with this id is a request that already
+        // won, never something to update.
+        if (await _store.find(reFlight.id) != null) {
+          throw core.AlreadyStoredError(
+            entityType: 'ReFlight',
+            entityId: reFlight.id,
+          );
+        }
         await context.save(reFlight, metadata: metadata);
         final group = finalized.group;
         if (group != null) {
