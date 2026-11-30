@@ -185,6 +185,9 @@
   background: var(--surface);
   overflow: hidden;
 }
+.figureSolid {
+  border-style: solid;
+}
 .figureBox {
   aspect-ratio: 9 / 14;
   max-height: 320px;
@@ -288,4 +291,41 @@
 }
 .trouble .btn {
   margin-top: 16px;
+}
+
+/* Figure: real screenshot (replaces the placeholder once the image exists).
+   The flat trigger button reads as the image; the img is letterboxed so the
+   whole shot is always visible in both the default and the wide box. */
+
+.figureBtn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.figureBtn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.figureImg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 14;
+  max-height: 320px;
+  object-fit: contain;
+}
+.figure--wide .figureImg {
+  aspect-ratio: 16 / 9;
+}
+
+/* YARL lightbox theming. The portal mounts on <body>, so the vars are set on
+   the lightbox root and inherited by its backdrop, close button and caption;
+   values are the kit tokens so both themes match. */
+:global(.yarl__portal) {
+  --yarl__color_backdrop: color-mix(in srgb, var(--night) 82%, transparent);
+  --yarl__color_button: var(--paper);
+  --yarl__color_button_active: var(--white);
+  --yarl__slide_description_color: var(--paper);
 }

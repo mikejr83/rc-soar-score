@@ -1,11 +1,14 @@
-import Link from "next/link";
-import type { Metadata } from "next";
+import Link from 'next/link';
+import type { Metadata } from 'next';
 
-import { Callout, DraftNote, FigurePlaceholder } from "@/components/docs/bits";
-import { contestAppUrl, downloadUrl } from "@/lib/site";
-import { pageMetadata } from "@/lib/page-metadata";
+import { Callout, DraftNote, FigurePlaceholder } from '@/components/docs/bits';
+import { Figure } from '@/components/docs/figure';
+import { contestAppUrl, downloadUrl } from '@/lib/site';
+import { pageMetadata } from '@/lib/page-metadata';
 
-export const metadata: Metadata = pageMetadata("Contest Director Getting Started");
+export const metadata: Metadata = pageMetadata(
+  'Contest Director Getting Started',
+);
 
 /** Contest Director Getting Started (`/docs/getting-started-contests`).
  *  Sources: plan/ui/contest-administration new-contest-wizard.md,
@@ -21,22 +24,22 @@ export default function GettingStartedContestsPage() {
       </p>
       <h1>Contest Director Getting Started</h1>
       <p className="lede">
-        Creating a contest is a seven-step wizard that takes it from its name
-        and dates to a ready-to-configure state. Every change auto-saves as a
-        draft on your account, so leaving the wizard and coming back keeps
-        your work. The contest is created unpublished and becomes usable once
-        the matrix is drawn.
+        Creating a contest is performed through a wizard. This is a guided
+        process that takes it from its name and dates to an almost-ready-to-run
+        state. Every change auto-saves as a draft on your account, so leaving
+        the wizard and coming back keeps your work. The contest is created
+        unpublished and becomes usable once the matrix is drawn.
       </p>
-      <DraftNote />
 
       <h2>The main page</h2>
       <p>
         Sign in to the <a href={contestAppUrl}>contest administration app</a>.
-        The Contests page lists your contests beside a detail pane. On an
-        empty page <strong>Create contest</strong> is the page action; once
-        you have contests it is the rail button. The import buttons bring in
-        an existing contest from a file.
+        The Contests page lists your contests beside a detail pane. On an empty
+        page <strong>Create contest</strong> is the page action; once you have
+        contests it is the rail button. The import buttons bring in an existing
+        contest from a file.
       </p>
+      
       <FigurePlaceholder caption="Contests main page, empty state (main-page.png)" />
 
       <h2>1. Details &amp; copy source</h2>
@@ -46,13 +49,26 @@ export default function GettingStartedContestsPage() {
         country, and the time zone, which defaults from the country.
       </p>
       <p>
-        Optionally start from an earlier contest — your own, or a published
-        one when you are online — in one of four copy modes: don&apos;t copy,
-        copy the configuration only, copy the configuration and all pilots,
-        or copy the configuration and selected pilots, for example for a
-        fly-off.
+        Optionally start from an earlier contest — your own, or a published one
+        when you are online — in one of four copy modes: don&apos;t copy, copy
+        the configuration only, copy the configuration and all pilots, or copy
+        the configuration and selected pilots, for example for a fly-off.
       </p>
-      <FigurePlaceholder caption="Wizard step 1, details and copy source (step-1-details-copy-source.png)" />
+      <Figure
+        src="docs/getting-started-contests/new-contest-wizard-step-1.png"
+        alt="New contest wizard step 1"
+        caption="Wizard step 1, details and copy source"
+      />
+      <Figure
+        src="docs/getting-started-contests/new-contest-wizard-step-1-completed.png"
+        alt="New contest wizard step 1"
+        caption="Wizard step 1, details and copy source"
+      />
+      <Figure
+        src="docs/getting-started-contests/new-contest-wizard-step-1-errors.png"
+        alt="New contest wizard step 1"
+        caption="Wizard step 1, details and copy source"
+      />
 
       <h2>2. Discipline</h2>
       <p>
@@ -76,9 +92,9 @@ export default function GettingStartedContestsPage() {
       </p>
       <ul>
         <li>
-          <strong>Teams.</strong> Group pilots into teams for a team score,
-          and set how many pilots are counted per team. Team protection
-          becomes available in Draw options.
+          <strong>Teams.</strong> Group pilots into teams for a team score, and
+          set how many pilots are counted per team. Team protection becomes
+          available in Draw options.
         </li>
         <li>
           <strong>Contest pilot numbers.</strong> Numbers are assigned at the
@@ -100,18 +116,18 @@ export default function GettingStartedContestsPage() {
 
       <h2>4. Participants</h2>
       <p>
-        Online, search your own pilot directory by name or email, or add
-        someone through the participant editor. Rows edit inline, or select
-        several and edit them in bulk. The <strong>Needs fixing</strong>{" "}
-        filter and the step summary point at what blocks you from continuing,
-        and the contest needs at least one scoring pilot.
+        Online, search your own pilot directory by name or email, or add someone
+        through the participant editor. Rows edit inline, or select several and
+        edit them in bulk. The <strong>Needs fixing</strong> filter and the step
+        summary point at what blocks you from continuing, and the contest needs
+        at least one scoring pilot.
       </p>
       <FigurePlaceholder caption="Wizard step 4, participants (step-4-participants.png)" />
 
       <h2>5. Scoring &amp; publication</h2>
       <p>
-        Review the discipline&apos;s defaults, each row tagged as the default
-        or changed from it, with a reset to get it back: the group score mode,
+        Review the discipline&apos;s defaults, each row tagged as the default or
+        changed from it, with a reset to get it back: the group score mode,
         rounding and precision, and the dropped rounds.
       </p>
       <p>
@@ -136,24 +152,25 @@ export default function GettingStartedContestsPage() {
       <h2>7. Summary &amp; create</h2>
       <p>
         Review every section. Edit links jump back to the step, and problems
-        link to what needs fixing. <strong>Create contest</strong> discards
-        the draft and opens the contest&apos;s configuration page.
+        link to what needs fixing. <strong>Create contest</strong> discards the
+        draft and opens the contest&apos;s configuration page.
       </p>
       <FigurePlaceholder caption="Wizard step 7, summary and create (step-7-summary-create.png)" />
 
       <h2>The Windows application</h2>
       <p>
-        Many flying fields have no usable signal. The Windows application is
-        the same contest app running on your laptop with its own copy of the
-        data, so every step above works with no connection at all.
+        Many flying fields have no usable signal. The Windows application is the
+        same contest app running on your laptop with its own copy of the data,
+        so every step above works with no connection at all.
       </p>
       <FigurePlaceholder caption="Windows application install (windows-install.png)" />
 
       <h3>Install</h3>
       <ol>
         <li>
-          Download the latest zip from the <a href={downloadUrl}>releases page</a>.
-          It is a zip, not an installer, and it is not signed yet.
+          Download the latest zip from the{' '}
+          <a href={downloadUrl}>releases page</a>. It is a zip, not an
+          installer, and it is not signed yet.
         </li>
         <li>Unzip it anywhere except Program Files and run the application.</li>
         <li>
@@ -176,8 +193,8 @@ export default function GettingStartedContestsPage() {
         <li>
           <strong>Local first.</strong> Every change is saved on the laptop
           immediately. With a connection the app synchronises to your account
-          for backup; without one it queues the changes and sends them next
-          time it connects.
+          for backup; without one it queues the changes and sends them next time
+          it connects.
         </li>
         <li>
           <strong>Pilot self-scoring needs the internet.</strong> Pilots enter
@@ -206,7 +223,7 @@ export default function GettingStartedContestsPage() {
         <p>
           <Link href="/docs/advanced-contest-configuration">
             <strong>Advanced contest configuration</strong>
-          </Link>{" "}
+          </Link>{' '}
           is the next read: drawing the matrix, scoring, and publishing.
         </p>
       </Callout>
