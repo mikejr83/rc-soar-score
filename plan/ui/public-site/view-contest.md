@@ -65,6 +65,8 @@ The ranking of individuals in the table is always by their overall score as of t
 | 3     | Dave Johnston | USA     | 2880  | 96%        | 2880      | 900     | 990     | 990     | -       |
 | 3     | Chuck Waters  | USA     | 2798  | 93.3%      | 2798      | 990     | 950     | 858     | -       |
 
+A round score that involved a re-flight carries a footer indicator: `†` for a pilot who claimed the re-flight, `‡` for a pilot who did not claim it and whose round score improved because the re-flight score counted, and `*` for a dropped round (`*†` when a dropped round is also a claimant's score). A legend for each indicator in use appears under the table. See [`reflights.md`](../../business-requirements/flight-group-management/reflights.md#round-score-indicators).
+
 This view will use the same route as the root of the contest view.
 
 ### Team Scores
@@ -93,6 +95,8 @@ An example of the table structure is given below:
 | 2     | 1    | 5,792      | 98.5%      | Mike Gardner  | USA     | 2994  | 2994      | 998     | 998     | 998     | -       |
 |       |      |            |            | Chuck Waters  | USA     | 2798  | 2798      | 990     | 950     | 858     | -       |
 
+Round scores use the same re-flight indicators and legend as the overall results.
+
 This view will use the route `/results/contests/:contestId/teams/results` as its root when the latest contest round is selected or no round has been selected. The route `/results/contests/:contestId/teams/results/rounds/:roundNumber` is used if a round other than the latest is selected.
 
 A user navigating to this route will be redirected to the contest's root route if the contest does not support teams.
@@ -102,6 +106,13 @@ A user navigating to this route will be redirected to the contest's root route i
 The most detailed view is the "Flight Group Scores". This view shows the individual scoring details for a single round. The view still respects the selected round. Instead of a single table, the view shows each group within the round as its own table.
 
 For each group in the round a section is generated. It is headed by the group number and if necessary the re-flight number. The number is the `re_flight` value on the published score entries and matrix assignments: the sequence number of a re-flight that re-flies a group (the whole group again, or a drawn group), absent for an original flight, for a pilot moved into another group, and for a cancelled re-flight.
+
+Re-flight display in this view:
+
+- A pilot moved into another group by a move-to-group re-flight appears in the destination group as an ordinary flight, with no re-flight heading. Their row in the original group reads "Re-Flight granted to pilot" in place of the score pieces.
+- For a random-draw or whole-group re-flight, a claimant's row in the original group also reads "Re-Flight granted to pilot". A non-claimant's original result stays in the original group's table; the flight that is not the pilot's round score is struck through and its row is greyed. The score entries say which flight counts (`selected`) and whether the pilot claimed the re-flight.
+- Re-flight groups appear in the round in the order set out in [`reflights.md`](../../business-requirements/flight-group-management/reflights.md#placement-of-re-flight-groups). Pending and cancelled re-flights do not appear in the list of groups.
+- The detail view of a pilot's round shows both normalized scores, which attempt supplied the round score, and any pending or cancelled re-flight. The published `re_flight` listing for the round supplies the pending and cancelled entries.
 
 A table will appear for the flight group showing the following information as columns:
 

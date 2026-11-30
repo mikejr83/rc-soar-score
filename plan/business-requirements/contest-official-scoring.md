@@ -16,3 +16,7 @@ This document covers administrative score entry. It differs from self-entered sc
 - Time entry accepts the compact forms defined by the UI requirements, including locale-aware decimal separators.
 
 Administrative entry is authoritative over a concurrent participant submission, but the participant submission remains retained as a historical or silent-review record. Derived values are recalculated by the scoring service from immutable raw components.
+
+## Re-flights
+
+A re-flight adds flights to a round and never changes the original scores. The pilot's single round score follows [`reflights.md`](./flight-group-management/reflights.md): the claimant takes the re-flight result, other pilots the higher normalized score. A re-flight group needs its scores before the round and contest can be completed, except that a claimant's unscored original flight does not. A re-flight is finalized automatically when all its flights are official. Awarding is refused for locked scores and completed contests; an official score or an open review does not block it.
