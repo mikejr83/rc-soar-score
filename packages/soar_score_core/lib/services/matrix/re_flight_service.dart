@@ -784,8 +784,6 @@ class ReFlightService {
           group: group,
           lane: lane,
         );
-        // A cancelled re-flight's flight keeps its lane in the database's
-        // lane index, so every row not moved away counts here.
         if (lane != null &&
             (rows.any(
                   (a) => !a.isSuperseded && a.group == group && a.lane == lane,

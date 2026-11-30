@@ -38,13 +38,16 @@ class MatrixAssignmentRepository extends DriftRepository
       roundId,
       orderBy: 'created_at, id',
     );
-    final cancelled = {
-      for (final reFlight in await _reFlights.whereId(
-        'scheduled_round_id',
-        roundId,
-      ))
-        if (reFlight.isCancelled) reFlight.id,
-    };
+    // Only a round with re-flight flights needs the re-flights read.
+    final cancelled = scheduled.any((a) => a.reFlightId != null)
+        ? {
+            for (final reFlight in await _reFlights.whereId(
+              'scheduled_round_id',
+              roundId,
+            ))
+              if (reFlight.isCancelled) reFlight.id,
+          }
+        : const <core.Id>{};
     return [
       for (final assignment in scheduled)
         if (assignment.supersededByAssignmentId == null &&

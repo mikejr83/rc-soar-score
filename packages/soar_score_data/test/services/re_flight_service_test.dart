@@ -30,12 +30,19 @@ void _tests(Backend backend) {
 
     /// A contest of five pilots in two groups: three fly group 1 and two
     /// fly group 2 (the capacity of a group is three).
-    Future<void> draw({int pilots = 5, int groups = 2}) async {
+    Future<void> draw({
+      int pilots = 5,
+      int groups = 2,
+      Map<String, Object?> coreOptions = const {},
+      String prefix = 'setup',
+    }) async {
       contestId = await drawnContest(
         repository,
         actor,
         pilots: pilots,
         groupsPerRound: groups,
+        coreOptions: coreOptions,
+        mutationPrefix: prefix,
       );
       round = (await MatrixService(repository).current(contestId)).rounds
           .firstWhere((r) => r.ordinal == 1);
@@ -770,6 +777,45 @@ void _tests(Backend backend) {
             metadata: meta(),
           ),
           'mixed_re_flights',
+        );
+      });
+
+      test('a cancelled move gives its lane back', () async {
+        await draw(coreOptions: {'lane_mode': 'Random'}, prefix: 'lanes');
+        final target = await groupOf(small);
+        final taken = target.map((a) => a.lane).toSet();
+        final free = [1, 2, 3].firstWhere((l) => !taken.contains(l));
+        final members = await groupOf(big);
+        Future<core.ReFlight> moveInto(core.MatrixAssignment source) =>
+            service.moveToGroup(
+              contestId,
+              id: core.Id.create(),
+              sourceAssignmentIds: [source.id],
+              targetGroup: small,
+              lanes: {source.id: free},
+              reason: 'Interference',
+              actorId: actor,
+              metadata: meta(),
+            );
+
+        final first = await moveInto(members[0]);
+        await expectRefused(moveInto(members[1]), 'lane_taken');
+        await service.cancel(
+          contestId,
+          first.id,
+          reason: 'Mistake',
+          actorId: actor,
+          metadata: meta(),
+        );
+        final second = await moveInto(members[1]);
+
+        expect(second.flownGroup, small);
+        // The cancelled flight stays stored.
+        expect(
+          await repository.reFlightParticipantRepository.listForReFlight(
+            first.id,
+          ),
+          hasLength(1),
         );
       });
 

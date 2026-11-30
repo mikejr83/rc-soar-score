@@ -165,7 +165,7 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       tablesFor(profile, allTables);
 
   /// The schema version this build creates and upgrades to.
-  static const int currentSchemaVersion = 3;
+  static const int currentSchemaVersion = 4;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -183,13 +183,14 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       }
     },
     onUpgrade: (m, from, to) async {
-      if (from < 1 || to != 3 || from >= to) {
+      if (from < 1 || to != 4 || from >= to) {
         throw UnsupportedError(
           'Schema upgrade from $from to $to is not supported.',
         );
       }
       if (from == 1) await _upgradeVersion1To2(m);
-      await _upgradeVersion2To3();
+      if (from <= 2) await _upgradeVersion2To3();
+      await _upgradeVersion3To4();
     },
   );
 
@@ -225,6 +226,22 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
   /// Version 2 to 3 (participant accounts, #545): `accounts.profile_refreshed_at`
   /// and the participant-link indexes. One transaction; both steps are
   /// idempotent.
+  /// Version 3 to 4: the live-lane index no longer covers `Reflight` rows, so
+  /// a cancelled re-flight can give its lanes back while its rows stay. The
+  /// rebuilt index is the one in [customIndexes]; safe to repeat.
+  Future<void> _upgradeVersion3To4() => transaction(() async {
+    final lookup = executor.dialect == SqlDialect.sqlite
+        ? "SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'matrix_assignments'"
+        : "SELECT 1 AS x FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'matrix_assignments'";
+    if ((await customSelect(lookup).get()).isEmpty) return;
+    await customStatement('DROP INDEX IF EXISTS matrix_assignments_live_lane');
+    for (final sql in customIndexes['matrix_assignments']!) {
+      if (sql.contains('matrix_assignments_live_lane')) {
+        await customStatement(sql);
+      }
+    }
+  });
+
   Future<void> _upgradeVersion2To3() async {
     await transaction(() async {
       await _addProfileRefreshedAt();

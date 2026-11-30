@@ -1221,7 +1221,7 @@ void main() {
     test('a different schema version is refused naming both', () async {
       final file = await source.exportNamed(_autumn);
       final json = file.toJson();
-      (json['header'] as Map)['schema_version'] = 4;
+      (json['header'] as Map)['schema_version'] = 5;
       final changed = ExchangeFile.decode(utf8.encode(jsonEncode(json)));
       final preview = await target.importer.preview(
         changed,
@@ -1231,7 +1231,7 @@ void main() {
       expect(refusal.code, 'schema_mismatch');
       expect(
         refusal.message,
-        allOf(contains('4'), contains('${target.db.schemaVersion}')),
+        allOf(contains('5'), contains('${target.db.schemaVersion}')),
       );
     });
 
