@@ -48,6 +48,7 @@ import 'results_service.dart';
 import 'score_correction_audit.dart';
 import 'score_entry_result.dart';
 import 'score_history.dart';
+import 'matrix/re_flight_service.dart';
 
 part 'scores_service_automatic.dart';
 part 'scores_service_bulk.dart';
@@ -309,11 +310,17 @@ class ScoresService {
       moveContest: true,
     );
     final replay = prepared.replay;
-    if (replay != null) return replay;
+    if (replay != null) {
+      // An earlier request may have stored the last score and failed before
+      // it finalized the re-flight.
+      await _finalizeReFlights(contestId, actorId: actorId, metadata: metadata);
+      return replay;
+    }
     final recorded = await repository.officialScoreRepository.recordEntry(
       prepared.entry!,
       metadata: metadata,
     );
+    await _finalizeReFlights(contestId, actorId: actorId, metadata: metadata);
     return ScoreEntryResult(
       officialScore: recorded.officialScore,
       placeholder: recorded.placeholder,
@@ -523,6 +530,40 @@ class ScoresService {
     }
   }
 
+  /// Finalizes the re-flights of [contestId] whose flights are all official
+  /// now. Called after scores become official; a failure is logged and left
+  /// for the next call, since the score it follows is already stored.
+  ///
+  /// [actorId] is the director who made the score official; null for the
+  /// system (an automatic acceptance).
+  Future<void> _finalizeReFlights(
+    Id contestId, {
+    Id? actorId,
+    required MutationMetadata metadata,
+  }) async {
+    try {
+      await ReFlightService(
+        repository,
+        clock: _clock,
+        newId: _newId,
+      ).finalizeCompleted(contestId, actorId: actorId, metadata: metadata);
+    } on Object catch (error) {
+      _logger.warning(
+        'Re-flights of contest ${contestId.value} were not finalized: $error',
+      );
+    }
+  }
+
+  /// [_finalizeReFlights] for the system, with a fresh mutation id.
+  Future<void> _finalizeReFlightsAsSystem(Id contestId) => _finalizeReFlights(
+    contestId,
+    metadata: MutationMetadata(
+      clientMutationId: 'automatic-re-flights/${_newId().value}',
+      authority: Authority.system,
+      clientTime: _clock(),
+    ),
+  );
+
   Future<_Slot> _requireSlot(Id contestId, Id assignmentId) async {
     final assignment = await repository.matrixAssignmentRepository.findById(
       assignmentId,
@@ -538,6 +579,22 @@ class ScoresService {
         'assignment_superseded',
         'this assignment was moved; enter the score on the current one',
       );
+    }
+    final reFlightId = assignment.reFlightId;
+    if (reFlightId != null) {
+      final reFlight = await repository.reFlightRepository.findById(reFlightId);
+      if (reFlight != null && reFlight.isCancelled) {
+        throw ContestStateError(
+          're_flight_cancelled',
+          'this flight belongs to a cancelled re-flight; it takes no score',
+        );
+      }
+      if (reFlight != null && reFlight.groupFinalizedAt == null) {
+        throw ContestStateError(
+          're_flight_not_ready',
+          'the re-flight group is not finalized yet; it takes no score',
+        );
+      }
     }
     final round = await repository.roundRepository.findById(
       assignment.scheduledRoundId,

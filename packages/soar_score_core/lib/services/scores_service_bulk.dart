@@ -192,6 +192,9 @@ extension BulkScoresService on ScoresService {
       }
     }
     final result = [for (final outcome in outcomes) outcome!];
+    if (stored.isNotEmpty || replays.isNotEmpty) {
+      await _finalizeReFlights(contestId, actorId: actorId, metadata: metadata);
+    }
     _logger.info(
       'Bulk score entry in contest ${contestId.value}: ${entries.length} '
       'entries, ${stored.length} stored, ${replays.length} replayed, '

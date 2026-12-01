@@ -1,6 +1,8 @@
 import 'package:soar_score_core/soar_score_core.dart' as core;
 
+import 'audit_event_repository.dart';
 import 'drift_repository.dart';
+import 'unique_violation.dart';
 
 /// Re-flights in the database.
 class ReFlightRepository extends DriftRepository
@@ -8,6 +10,7 @@ class ReFlightRepository extends DriftRepository
   ReFlightRepository(super.db, {super.stores});
 
   late final _store = store<core.ReFlight>('ReFlight');
+  late final _audits = AuditEventRepository(db, stores: stores);
 
   @override
   Future<core.ReFlight?> findById(core.Id id) => _store.find(id);
@@ -44,4 +47,77 @@ class ReFlightRepository extends DriftRepository
         await context.delete(reFlight, metadata: metadata);
         return true;
       });
+
+  @override
+  Future<core.FinalizedReFlight> appendFinalized(
+    core.FinalizedReFlight finalized, {
+    required core.MutationMetadata metadata,
+    required core.AuditEvent audit,
+  }) async {
+    final reFlight = finalized.reFlight;
+    try {
+      return await unitOfWork.run((context) async {
+        // Insert only: a stored row with this id is a request that already
+        // won, never something to update.
+        if (await _store.find(reFlight.id) != null) {
+          throw core.AlreadyStoredError(
+            entityType: 'ReFlight',
+            entityId: reFlight.id,
+          );
+        }
+        await context.save(reFlight, metadata: metadata);
+        final group = finalized.group;
+        if (group != null) {
+          await context.save(group, metadata: metadata.forPart(group.id.value));
+        }
+        for (final assignment in finalized.assignments) {
+          await context.append(
+            assignment,
+            metadata: metadata.forPart(assignment.id.value),
+          );
+        }
+        for (final placeholder in finalized.placeholders) {
+          await context.save(
+            placeholder,
+            metadata: metadata.forPart(placeholder.id.value),
+          );
+        }
+        for (final participant in finalized.participants) {
+          await context.save(
+            participant,
+            metadata: metadata.forPart(participant.id.value),
+          );
+        }
+        await _audits.append(audit);
+        return finalized;
+      });
+    } on Object catch (error) {
+      // A re-flight that lost the race for its source group and sequence is
+      // rolled back by the unique index on them; say so instead of leaking
+      // the database error.
+      if (isUniqueViolation(error) &&
+          await _store.find(reFlight.id) == null &&
+          (await listForSourceGroup(
+            reFlight.sourceRoundId,
+            reFlight.sourceGroup,
+          )).any((r) => r.sequence == reFlight.sequence)) {
+        throw core.ContestStateError(
+          're_flight_conflict',
+          'another re-flight was awarded first; reload and try again',
+        );
+      }
+      rethrow;
+    }
+  }
+
+  @override
+  Future<core.ReFlight> saveWithAudit(
+    core.ReFlight reFlight, {
+    required core.MutationMetadata metadata,
+    required core.AuditEvent audit,
+  }) => unitOfWork.run((context) async {
+    final stored = await context.save(reFlight, metadata: metadata);
+    await _audits.append(audit);
+    return stored;
+  });
 }
