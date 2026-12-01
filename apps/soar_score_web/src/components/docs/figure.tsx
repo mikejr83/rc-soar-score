@@ -35,7 +35,7 @@ export function Figure({
         className={styles.figureBtn}
         onClick={() => setOpen(true)}
       >
-        <img className={styles.figureImg} src={url} alt={alt} />
+        <img className={styles.figureImg} src={url} alt={alt} loading="lazy" />
       </button>
       {caption && <figcaption>{caption}</figcaption>}
       <Lightbox
