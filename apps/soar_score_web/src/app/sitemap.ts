@@ -1,6 +1,6 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from 'next';
 
-import { siteUrl } from "@/lib/site";
+import { siteUrl } from '@/lib/site';
 
 /**
  * The static pages. Individual contests are not listed: results are dynamic
@@ -8,23 +8,24 @@ import { siteUrl } from "@/lib/site";
  * listing page is the entry point (#679).
  */
 const paths = [
-  "/",
-  "/results/contests",
-  "/docs",
-  "/docs/getting-started-contests",
-  "/docs/advanced-configuration",
-  "/docs/contests-and-scores",
-  "/docs/participant-scoring",
-  "/docs/participant-scoring/disciplines/f5j",
-  "/docs/user-accounts",
-  "/support",
-  "/open-source",
-  "/privacy",
-  "/terms",
+  '/',
+  '/results/contests',
+  '/docs',
+  '/docs/getting-started-contests',
+  '/docs/advanced-configuration',
+  '/docs/contest-workspace',
+  '/docs/contests-and-scores',
+  '/docs/participant-scoring',
+  '/docs/participant-scoring/disciplines/f5j',
+  '/docs/user-accounts',
+  '/support',
+  '/open-source',
+  '/privacy',
+  '/terms',
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return paths.map((path) => ({
-    url: path === "/" ? siteUrl : `${siteUrl}${path}`,
+    url: path === '/' ? siteUrl : `${siteUrl}${path}`,
   }));
 }
