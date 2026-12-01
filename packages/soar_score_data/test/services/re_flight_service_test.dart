@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:drift/drift.dart' show QueryExecutor, QueryInterceptor;
 import 'package:soar_score_core/services/services.dart';
 import 'package:soar_score_core/soar_score_core.dart' as core;
 import 'package:soar_score_data/soar_score_data.dart';
@@ -22,6 +23,7 @@ void _tests(Backend backend) {
     late int small;
     final actor = core.Id.create();
     var mutations = 0;
+    final failure = _FailReFlightWrite();
 
     core.MutationMetadata meta() => core.MutationMetadata(
       clientMutationId: 'reflight-${mutations++}',
@@ -152,7 +154,8 @@ void _tests(Backend backend) {
     }
 
     setUp(() async {
-      inst = await Installation.open(backend);
+      failure.armed = false;
+      inst = await Installation.open(backend, interceptor: failure);
       await SystemDataSeeder(inst.db).seed();
       repository = Repository(inst.db);
       service = ReFlightService(repository);
@@ -928,6 +931,129 @@ void _tests(Backend backend) {
       );
     });
 
+    group('finalization recovery', () {
+      Future<(core.ReFlight, List<core.MatrixAssignment>)>
+      readyReFlight() async {
+        final members = await groupOf(big);
+        final reFlight = await refly(big, {members[0].contestParticipationId});
+        final flights =
+            (await repository.matrixAssignmentRepository.listLiveForRound(
+              round.id,
+            )).where((a) => a.reFlightId == reFlight.id).toList();
+        return (reFlight, flights);
+      }
+
+      Future<core.ReFlight> stored(core.ReFlight r) async =>
+          (await repository.reFlightRepository.findById(r.id))!;
+
+      Future<int> finalizedAudits(core.ReFlight r) async =>
+          (await repository.auditEventRepository.listForContest(
+                contestId,
+                action: core.AuditAction.stateTransition,
+              ))
+              .where(
+                (a) => a.entityId == r.id && a.reason!.contains('finalized'),
+              )
+              .length;
+
+      Future<core.ScoreEntryResult?> enterLast(
+        core.Id assignmentId,
+        String clientMutationId,
+      ) => ScoresService(repository)
+          .enterOfficialScore(
+            contestId,
+            assignmentId,
+            clientMutationId: clientMutationId,
+            baseScoreRevision: 0,
+            components: {
+              'time_flown': 540,
+              'launch_height': 200,
+              'landing': 'points_50',
+            },
+            actorId: actor,
+            metadata: core.MutationMetadata(
+              clientMutationId: clientMutationId,
+              authority: core.Authority.director,
+              clientTime: DateTime.utc(2026, 10, 17, 15),
+              actorId: actor,
+            ),
+          )
+          .then<core.ScoreEntryResult?>((r) => r);
+
+      test('repeating the last single entry finalizes the re-flight', () async {
+        final (reFlight, flights) = await readyReFlight();
+        for (final flight in flights.take(flights.length - 1)) {
+          await enter(flight.id);
+        }
+        failure.armed = true;
+        await enterLast(flights.last.id, 'last-entry');
+        expect(failure.armed, isFalse, reason: 'the failure was injected');
+        expect((await stored(reFlight)).status, core.ReFlightStatus.readyToFly);
+        final placeholder = (await repository.scorePlaceholderRepository
+            .findForAssignment(flights.last.id))!;
+        expect(placeholder.state, core.ScorePlaceholderState.official);
+
+        await enterLast(flights.last.id, 'last-entry');
+
+        expect((await stored(reFlight)).status, core.ReFlightStatus.finalized);
+        expect(await finalizedAudits(reFlight), 1);
+        await enterLast(flights.last.id, 'last-entry');
+        expect(await finalizedAudits(reFlight), 1);
+      });
+
+      test('repeating the last bulk entry finalizes the re-flight', () async {
+        final (reFlight, flights) = await readyReFlight();
+        for (final flight in flights.take(flights.length - 1)) {
+          await enter(flight.id);
+        }
+        Future<List<core.BulkScoreOutcome>> bulk() =>
+            ScoresService(repository).enterOfficialScores(
+              contestId,
+              [
+                core.BulkScoreEntry(
+                  assignmentId: flights.last.id,
+                  clientMutationId: 'last-bulk',
+                  baseScoreRevision: 0,
+                  components: const {
+                    'time_flown': 540,
+                    'launch_height': 200,
+                    'landing': 'points_50',
+                  },
+                ),
+              ],
+              actorId: actor,
+              metadata: meta(),
+            );
+        failure.armed = true;
+        expect((await bulk()).single.isSaved, isTrue);
+        expect((await stored(reFlight)).status, core.ReFlightStatus.readyToFly);
+
+        expect((await bulk()).single.isSaved, isTrue);
+
+        expect((await stored(reFlight)).status, core.ReFlightStatus.finalized);
+        expect(await finalizedAudits(reFlight), 1);
+        await bulk();
+        expect(await finalizedAudits(reFlight), 1);
+      });
+
+      test('an automatic run with nothing to accept finalizes it', () async {
+        final (reFlight, flights) = await readyReFlight();
+        for (final flight in flights.take(flights.length - 1)) {
+          await enter(flight.id);
+        }
+        failure.armed = true;
+        await enterLast(flights.last.id, 'last-entry');
+        expect((await stored(reFlight)).status, core.ReFlightStatus.readyToFly);
+
+        final run = await ScoresService(repository)
+            .officializeAndRecalculate(contestId);
+
+        expect(run.changedScores, isFalse);
+        expect((await stored(reFlight)).status, core.ReFlightStatus.finalized);
+        expect(await finalizedAudits(reFlight), 1);
+      });
+    });
+
     group('finalization', () {
       test('happens once every flight has an official score', () async {
         final members = await groupOf(big);
@@ -1043,4 +1169,38 @@ void _tests(Backend backend) {
       },
     );
   });
+}
+
+/// Fails the next write to the `re_flights` table once [armed].
+class _FailReFlightWrite extends QueryInterceptor {
+  bool armed = false;
+
+  void _check(String statement) {
+    if (armed &&
+        RegExp(
+          r'^\s*(INSERT INTO|UPDATE)\s+"?re_flights"?\b',
+          caseSensitive: false,
+        ).hasMatch(statement)) {
+      armed = false;
+      throw StateError('injected re-flight write failure');
+    }
+  }
+
+  @override
+  Future<int> runInsert(QueryExecutor e, String s, List<Object?> a) {
+    _check(s);
+    return super.runInsert(e, s, a);
+  }
+
+  @override
+  Future<int> runUpdate(QueryExecutor e, String s, List<Object?> a) {
+    _check(s);
+    return super.runUpdate(e, s, a);
+  }
+
+  @override
+  Future<void> runCustom(QueryExecutor e, String s, List<Object?> a) {
+    _check(s);
+    return super.runCustom(e, s, a);
+  }
 }

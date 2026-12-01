@@ -88,15 +88,10 @@ extension AutomaticOfficializationService on ScoresService {
             clock: _clock,
             newId: _newId,
           ).recalculate(contestId);
-          await _finalizeReFlights(
-            contestId,
-            metadata: MutationMetadata(
-              clientMutationId: 'automatic-re-flights/${_newId().value}',
-              authority: Authority.system,
-              clientTime: _clock(),
-            ),
-          );
         }
+        // Also with no score newly official: an earlier run may have stopped
+        // after its scores and before the re-flight was finalized.
+        await _finalizeReFlightsAsSystem(contestId);
         return run;
       });
 
@@ -129,7 +124,10 @@ extension AutomaticOfficializationService on ScoresService {
         continue;
       }
       try {
-        if (!await _owesEvaluation(contest.id)) continue;
+        if (!await _owesEvaluation(contest.id)) {
+          await _finalizeReFlightsAsSystem(contest.id);
+          continue;
+        }
         final run = await officializeAndRecalculate(contest.id);
         if (run.changedScores) changed++;
       } on Object catch (error, stackTrace) {

@@ -192,7 +192,7 @@ extension BulkScoresService on ScoresService {
       }
     }
     final result = [for (final outcome in outcomes) outcome!];
-    if (stored.isNotEmpty) {
+    if (stored.isNotEmpty || replays.isNotEmpty) {
       await _finalizeReFlights(contestId, actorId: actorId, metadata: metadata);
     }
     _logger.info(

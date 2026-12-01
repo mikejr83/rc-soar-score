@@ -310,7 +310,12 @@ class ScoresService {
       moveContest: true,
     );
     final replay = prepared.replay;
-    if (replay != null) return replay;
+    if (replay != null) {
+      // An earlier request may have stored the last score and failed before
+      // it finalized the re-flight.
+      await _finalizeReFlights(contestId, actorId: actorId, metadata: metadata);
+      return replay;
+    }
     final recorded = await repository.officialScoreRepository.recordEntry(
       prepared.entry!,
       metadata: metadata,
@@ -548,6 +553,16 @@ class ScoresService {
       );
     }
   }
+
+  /// [_finalizeReFlights] for the system, with a fresh mutation id.
+  Future<void> _finalizeReFlightsAsSystem(Id contestId) => _finalizeReFlights(
+    contestId,
+    metadata: MutationMetadata(
+      clientMutationId: 'automatic-re-flights/${_newId().value}',
+      authority: Authority.system,
+      clientTime: _clock(),
+    ),
+  );
 
   Future<_Slot> _requireSlot(Id contestId, Id assignmentId) async {
     final assignment = await repository.matrixAssignmentRepository.findById(
