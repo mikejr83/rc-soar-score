@@ -163,13 +163,17 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     _checkingDiscardRefusals = true;
     try {
       final refused = await sync.refusedChanges(ContestScopeKey(contestId));
-      final newlyRefused = refused.where(
-        (change) =>
-            change.entityType == discardReceiptEntityType &&
-            _discardIds.containsValue(change.entityId) &&
-            _shownDiscardRefusals.add(change.entityId),
-      ).toList();
+      final newlyRefused = refused
+          .where(
+            (change) =>
+                change.entityType == discardReceiptEntityType &&
+                _discardIds.containsValue(change.entityId) &&
+                _shownDiscardRefusals.add(change.entityId),
+          )
+          .toList();
       if (newlyRefused.isEmpty || !mounted) return;
+      final refusedIds = newlyRefused.map((change) => change.entityId).toSet();
+      _discardIds.removeWhere((_, id) => refusedIds.contains(id));
       await _controller?.refreshAfterSync();
       if (mounted) {
         final words = AppLocalizations.of(context);
@@ -500,11 +504,14 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
         ),
       );
       if (confirmed != true || !mounted) return;
+      final operationId = Id.create();
+      final key = '${row.id.value}/${row.baseRevision}';
+      _discardIds[key] = operationId;
       final queued = await c.client.discardScore(
         c.contestId,
         row.id,
         MoveAssignmentRequest(
-          id: Id.create(),
+          id: operationId,
           group: row.assignment.group,
           lane: row.assignment.lane,
           reason: discardScoreReason,

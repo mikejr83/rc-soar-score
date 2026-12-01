@@ -61,57 +61,74 @@ class _OldDatabase extends SoarScoreDatabase {
 }
 
 void main() {
-  test('failed v4 index creation rolls back the v3 index', () async {
-    final temp = await Directory.systemTemp.createTemp('soar-v4-rollback-');
-    final file = File('${temp.path}/database.sqlite');
-    SoarScoreDatabase? current;
-    try {
-      final old = _OldDatabase(
-        NativeDatabase(file),
-        profile: DatabaseProfile.native,
-        version: 3,
-      );
-      current = old;
-      await old.customSelect('SELECT COUNT(*) FROM matrix_assignments').get();
-      await old.close();
-      current = null;
-      final failing = _FailingMigrationDatabase(NativeDatabase(file));
-      current = failing;
-      await expectLater(
-        failing.customSelect('SELECT 1').get(),
-        throwsStateError,
-      );
-      await failing.close();
-      current = null;
-      final original = _OldDatabase(
-        NativeDatabase(file),
-        profile: DatabaseProfile.native,
-        version: 3,
-      );
-      current = original;
-      final index = await original
-          .customSelect(
-            "SELECT sql FROM sqlite_master WHERE name = 'matrix_assignments_live_participation'",
-          )
-          .getSingle();
-      expect(index.read<String>('sql'), isNot(contains('flight_sequence')));
-      await original.close();
-      current = null;
-      final upgraded = SoarScoreDatabase(
-        NativeDatabase(file),
-        profile: DatabaseProfile.native,
-      );
-      current = upgraded;
-      final updated = await upgraded
-          .customSelect(
-            "SELECT sql FROM sqlite_master WHERE name = 'matrix_assignments_live_participation'",
-          )
-          .getSingle();
-      expect(updated.read<String>('sql'), contains('flight_sequence'));
-    } finally {
-      await current?.close();
-      await temp.delete(recursive: true);
-    }
+  forEachBackend((backend) {
+    test('failed v4 index creation rolls back the v3 index', () async {
+      final temp = await Directory.systemTemp.createTemp('soar-v4-rollback-');
+      final file = File('${temp.path}/database.sqlite');
+      SoarScoreDatabase? current;
+      pg.Connection? admin;
+      String? databaseName;
+      QueryExecutor openExecutor() => backend == Backend.sqlite
+          ? NativeDatabase(file)
+          : postgresConfig!.named(databaseName!).toPgDatabase();
+      final indexSql = backend == Backend.sqlite
+          ? "SELECT sql FROM sqlite_master WHERE name = 'matrix_assignments_live_participation'"
+          : "SELECT indexdef AS sql FROM pg_indexes WHERE schemaname = current_schema() AND indexname = 'matrix_assignments_live_participation'";
+      try {
+        if (backend == Backend.postgres) {
+          databaseName =
+              'soar_v4_rollback_${DateTime.now().microsecondsSinceEpoch}_${Random().nextInt(1 << 24)}';
+          admin = await pg.Connection.open(
+            postgresConfig!.named('postgres').toEndpoint(),
+            settings: postgresConfig!.toSettings(),
+          );
+          await admin.execute('CREATE DATABASE "$databaseName"');
+        }
+        final old = _OldDatabase(
+          openExecutor(),
+          profile: DatabaseProfile.native,
+          version: 3,
+        );
+        current = old;
+        await old.customSelect('SELECT COUNT(*) FROM matrix_assignments').get();
+        await old.close();
+        current = null;
+        final failing = _FailingMigrationDatabase(openExecutor());
+        current = failing;
+        await expectLater(
+          failing.customSelect('SELECT 1').get(),
+          throwsStateError,
+        );
+        await failing.close();
+        current = null;
+        final original = _OldDatabase(
+          openExecutor(),
+          profile: DatabaseProfile.native,
+          version: 3,
+        );
+        current = original;
+        final index = await original.customSelect(indexSql).getSingle();
+        expect(index.read<String>('sql'), isNot(contains('flight_sequence')));
+        await original.close();
+        current = null;
+        final upgraded = SoarScoreDatabase(
+          openExecutor(),
+          profile: DatabaseProfile.native,
+        );
+        current = upgraded;
+        final updated = await upgraded.customSelect(indexSql).getSingle();
+        expect(updated.read<String>('sql'), contains('flight_sequence'));
+      } finally {
+        await current?.close();
+        if (admin != null) {
+          await admin.execute(
+            'DROP DATABASE IF EXISTS "$databaseName" WITH (FORCE)',
+          );
+          await admin.close();
+        }
+        await temp.delete(recursive: true);
+      }
+    });
   });
 
   forEachBackend((backend) {

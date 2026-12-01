@@ -88,6 +88,72 @@ void main() {
       expect(find.text('The score is locked.'), findsNothing);
     },
   );
+  testWidgets('retry after a refusal uses a fresh discard operation', (
+    tester,
+  ) async {
+    final sync = FakeAppSync();
+    final server = ScoringServer()..queueDiscard = true;
+    server.seedScore(scoringAssignmentId(1, 1), _first);
+    await pumpScoringPage(tester, server, round: 1, group: 1, sync: sync);
+    Future<void> discard() async {
+      await tester.tap(_menu(1, 1));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('menu-discard-score')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('confirm-discard-score')));
+      await tester.pumpAndSettle();
+    }
+
+    await discard();
+    final firstId = server.discardRequests.single['id'] as String;
+    sync.refused = [
+      RefusedChange(
+        entityType: discardReceiptEntityType,
+        entityId: Id.parse(firstId),
+        madeAt: DateTime.utc(2026),
+        message: 'The score is locked.',
+      ),
+    ];
+    sync.state = const AppSyncState();
+    await tester.pumpAndSettle();
+    await discard();
+    expect(server.discardRequests.last['id'], isNot(firstId));
+  });
+
+  testWidgets('a refused recovery discard is reported on the scoring page', (
+    tester,
+  ) async {
+    final sync = FakeAppSync();
+    final server = ScoringServer()
+      ..queueDiscard = true
+      ..discardHasPendingWrite = true;
+    server.seedScore(scoringAssignmentId(1, 1), _first);
+    await pumpScoringPage(tester, server, round: 1, group: 1, sync: sync);
+    await tester.tap(_menu(1, 1));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('menu-discard-score')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('confirm-discard-score')));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byKey(const ValueKey('confirm-cancel-pending-score')),
+    );
+    await tester.pumpAndSettle();
+    final recoveryId = server.discardRequests.last['id'] as String;
+    sync.refused = [
+      RefusedChange(
+        entityType: discardReceiptEntityType,
+        entityId: Id.parse(recoveryId),
+        madeAt: DateTime.utc(2026),
+        message: 'The score changed.',
+      ),
+    ];
+    sync.state = const AppSyncState();
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(find.text('The score changed.'), findsOneWidget);
+  });
   testWidgets(
     'discard history identifies the current director without an account ID',
     (tester) async {

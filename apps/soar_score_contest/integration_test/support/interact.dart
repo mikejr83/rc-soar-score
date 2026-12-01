@@ -5,6 +5,7 @@ import 'package:soar_score_contest/pages/home_page.dart';
 import 'package:soar_score_contest/pages/landing_page.dart';
 
 import 'launch_app.dart';
+import 'pump_until_gone.dart';
 
 /// Starts the app and gets to the main page (the contest list): through
 /// Continue offline when the landing page shows, directly when a restored
@@ -37,8 +38,9 @@ Future<void> continueFromLanding(WidgetTester tester) async {
 /// The report viewer's leading button key, platform-appropriate: on web the
 /// viewer is opened in place and shows a close button, on native it shows a
 /// back arrow.
-ValueKey viewerLeadKey() =>
-    kIsWeb ? const ValueKey('viewer-close') : const ValueKey('viewer-back');
+ValueKey<String> viewerLeadKey() => kIsWeb
+    ? const ValueKey<String>('viewer-close')
+    : const ValueKey<String>('viewer-back');
 
 /// Goes back to the main page (the contest list) from wherever the app is:
 /// the report viewer's Back (the viewer sits outside the shell), the
@@ -51,6 +53,7 @@ Future<void> goToMainPage(WidgetTester tester) async {
   final viewerLead = find.byKey(viewerLeadKey());
   while (viewerLead.evaluate().isNotEmpty) {
     await tapVisible(tester, viewerLead);
+    await pumpUntilGone(tester, viewerLead);
   }
   final crumb = find.byKey(const ValueKey('breadcrumb-contests'));
   if (crumb.evaluate().isNotEmpty) {

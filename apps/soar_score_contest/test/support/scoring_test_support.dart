@@ -79,6 +79,7 @@ class ScoringServer {
 
   int entryStatus = 200;
   bool queueDiscard = false;
+  bool discardHasPendingWrite = false;
   final discardRequests = <Map<String, dynamic>>[];
 
   /// Answers a bulk request with this status instead of the entries, like
@@ -723,8 +724,24 @@ class ScoringServer {
         'error': {'code': 'not_calculated', 'message': 'none'},
       }, 400);
     }
+    if (request.method == 'GET' &&
+        path.endsWith('/pending-score-writes') &&
+        discardHasPendingWrite) {
+      return _json({
+        'score_revision': 1,
+        'pending_score_write_ids': ['attempt:pending'],
+      });
+    }
     if (request.method == 'POST' && path.endsWith('/moves') && queueDiscard) {
       discardRequests.add(jsonDecode(request.body) as Map<String, dynamic>);
+      if (discardHasPendingWrite && discardRequests.length == 1) {
+        return _json({
+          'error': {
+            'code': 'score_write_in_progress',
+            'message': 'Score write pending.',
+          },
+        }, 409);
+      }
       return _json({'queued': true}, 202);
     }
     if (request.method == 'POST' && path.endsWith('/scores/official')) {

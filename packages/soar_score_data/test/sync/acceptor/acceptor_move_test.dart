@@ -1,9 +1,68 @@
 import 'package:soar_score_core/soar_score_core.dart' as core;
 import 'package:soar_score_core/services/services.dart';
+import 'package:soar_score_core/services/sync/discard_operation.dart';
+import 'package:soar_score_core/services/sync/exchange_context.dart';
+import 'package:soar_score_core/services/sync/sync_log.dart';
+import 'package:soar_score_data/soar_score_data.dart';
 import 'package:test/test.dart';
 
 import '../../support/acceptor_harness.dart';
 import '../../support/backends.dart';
+
+class _ReceiptFailureStore implements core.SyncAcceptorStore {
+  _ReceiptFailureStore(this.inner);
+  final core.SyncAcceptorStore inner;
+
+  @override
+  Future<T> transaction<T>(
+    Future<T> Function(core.SyncAcceptorTransaction tx) body,
+  ) => inner.transaction((tx) => body(_ReceiptFailureTransaction(tx)));
+}
+
+class _ReceiptFailureTransaction implements core.SyncAcceptorTransaction {
+  _ReceiptFailureTransaction(this.inner);
+  final core.SyncAcceptorTransaction inner;
+
+  @override
+  Future<core.MutationRecord?> findMutation(
+    core.SyncScopeKey scope,
+    String id,
+  ) => inner.findMutation(scope, id);
+  @override
+  Future<List<core.MutationRecord>> decidedMutationsFor(
+    core.SyncScopeKey scope,
+    String type,
+    core.Id id,
+  ) => inner.decidedMutationsFor(scope, type, id);
+  @override
+  Future<core.Installation?> findInstallationForUpdate(core.Id id) =>
+      inner.findInstallationForUpdate(id);
+  @override
+  Future<List<core.InstallationActivation>> listActivations(core.Id id) =>
+      inner.listActivations(id);
+  @override
+  Future<int> highestSequence(core.SyncScopeKey scope) =>
+      inner.highestSequence(scope);
+  @override
+  Future<void> recordMutation(core.MutationRecord record) {
+    if (record.entityType == core.discardReceiptEntityType) {
+      throw StateError('injected receipt failure');
+    }
+    return inner.recordMutation(record);
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _ReceiptFailureRepository extends Repository {
+  _ReceiptFailureRepository(super.database);
+
+  @override
+  late final core.SyncAcceptorStore syncAcceptorStore = _ReceiptFailureStore(
+    super.syncAcceptorStore,
+  );
+}
 
 void main() => forEachBackend(_tests);
 
@@ -206,6 +265,73 @@ void _tests(Backend backend) {
       choice: core.ConflictResolutionChoice.keptAccepted,
     );
     expect(acknowledged.outcome, core.MutationOutcome.accepted);
+  });
+
+  test('a receipt failure rolls back the discard before retry', () async {
+    await ScoresService(harness.serverRepository).enterOfficialScore(
+      contestId,
+      source.id,
+      clientMutationId: 'before-receipt-failure',
+      baseScoreRevision: 0,
+      components: const {'time_flown': 540, 'launch_height': 200},
+      actorId: harness.account,
+      metadata: core.MutationMetadata(
+        clientMutationId: 'before-receipt-failure',
+        authority: core.Authority.director,
+        clientTime: DateTime.utc(2026),
+        actorId: harness.account,
+      ),
+    );
+    final replacement = core.Id.create();
+    final mutation = SyncMutation(
+      id: core.Id.create(),
+      clientMutationId: 'discard-receipt-failure',
+      entityType: core.discardReceiptEntityType,
+      entityId: replacement,
+      authority: core.Authority.director,
+      clientTime: DateTime.utc(2026),
+      payload: core.VersionedPayload(
+        version: 1,
+        data: {
+          'operation': core.SyncCapabilities.discardScore,
+          'operation_version': 1,
+          'assignment_id': source.id.value,
+          'replacement_assignment_id': replacement.value,
+          'expected_score_revision': 1,
+        },
+      ).toJson(),
+    );
+    final failing = _ReceiptFailureRepository(harness.server.db);
+    final operation = DiscardOperation(
+      failing.syncAcceptorStore,
+      failing,
+      SyncLog(),
+    );
+    final context = ExchangeContext(
+      scope: scope,
+      accountId: harness.account,
+      installationId: harness.installationA,
+      clock: () => DateTime.utc(2026),
+      newId: core.Id.create,
+    );
+    await expectLater(operation.decide(context, mutation), throwsStateError);
+    expect(await harness.stored('MatrixAssignment', replacement), isNull);
+    expect(
+      (await harness.stored(
+        'MatrixAssignment',
+        source.id,
+      ))!['superseded_by_assignment_id'],
+      isNull,
+    );
+    final retried = await harness.exchange(scope, mutations: [mutation]);
+    expect(retried.results.single.outcome, core.MutationOutcome.accepted);
+    expect(
+      (await harness.stored(
+        'MatrixAssignment',
+        source.id,
+      ))!['superseded_by_assignment_id'],
+      replacement.value,
+    );
   });
 
   test('a late score for a pilot moved to another group is refused', () async {

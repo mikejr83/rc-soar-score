@@ -32,3 +32,9 @@ changes.
 - The workspace's Recent activity card (`widgets/workspace/activity/`, rules in `services/workspace/activity/`) lists the newest audit events (state transitions and successful publication events; the actor shows as "you" only for the acting account) read once with the workspace facts (`ActivityFacts`); a failed read shows a retry in the card only. View all is disabled until the audit page exists. Configuration, matrix and score-correction events are not written yet.
 - The "Sync" rail entry and the sync item in the status panel appear only in builds that synchronize (native). Screens reach sync through `AppSync` (`services/sync/`), never the sync package. A refused change or open conflict adds a row to the workspace needs-attention list that links to the sync page. The sync page also lists the open conflicts and decides each in a dialog (`widgets/sync/conflict_resolve_dialog.dart`).
 - Opening a contest from the list goes through `ContestOpenAction` / `contestOpenPath`, which picks the page by contest state.
+
+### Discard score and recovery
+
+The scoring row menu offers Discard score for an entered unlocked flight, subject to the pilot's retirement round. Confirmation identifies the flight and warns when the score is official. History follows the replacement assignment chain so the cleared row still exposes earlier entries and the discard actor, time and reason.
+
+On synchronized installations the page queues a server-decided discard and retains the score until acceptance is pulled. A refused request can be retried with a fresh operation identity after its cause is resolved. An unfinished write opens a recovery decision with the server's exact write IDs. The Sync page carries that decision and late-write acknowledgement conflicts; neither recovery nor conflict handling silently restores discarded values.

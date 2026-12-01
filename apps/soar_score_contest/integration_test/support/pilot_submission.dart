@@ -4,6 +4,18 @@ import 'package:http/http.dart' as http;
 
 const String _apiBase = String.fromEnvironment('SOAR_SCORE_API_BASE_URL');
 
+/// Simulates the first persisted part of an unfinished synced score edit.
+Future<void> createUnfinishedScoreWrite(String assignmentId) async {
+  final response = await http.post(
+    Uri.parse(_apiBase).replace(path: '/__e2e/unfinished-score-write'),
+    headers: {'content-type': 'application/json'},
+    body: jsonEncode({'assignment_id': assignmentId}),
+  );
+  if (response.statusCode != 200) {
+    throw StateError('unfinished-score-write failed: ${response.body}');
+  }
+}
+
 Uri _uri(String path) {
   final base = Uri.parse(_apiBase);
   return base.replace(path: '/api/v1$path');

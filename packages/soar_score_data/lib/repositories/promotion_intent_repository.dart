@@ -24,7 +24,10 @@ class PromotionIntentRepository extends DriftRepository
   }) => unitOfWork.run((context) async {
     final pending = await _mutations.where(
       "entity_type = ? AND outcome = 'Pending' AND contest_id = ?",
-      [Variable<String>(core.discardReceiptEntityType), Variable<String>(contestId.value)],
+      [
+        Variable<String>(core.discardReceiptEntityType),
+        Variable<String>(contestId.value),
+      ],
     );
     for (final row in pending) {
       final payload = core.MutationRecord.fromJson(row).payload;
