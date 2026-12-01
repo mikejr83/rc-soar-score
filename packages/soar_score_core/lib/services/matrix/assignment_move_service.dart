@@ -66,6 +66,33 @@ class AssignmentMoveService {
     bool overrideLocks = false,
     required Id actorId,
     required MutationMetadata metadata,
+  }) => repository.officialScoreRepository.withContestGate(
+    contestId,
+    () => _move(
+      contestId,
+      sourceId,
+      id: id,
+      scheduledRoundId: scheduledRoundId,
+      group: group,
+      lane: lane,
+      reason: reason,
+      overrideLocks: overrideLocks,
+      actorId: actorId,
+      metadata: metadata,
+    ),
+  );
+
+  Future<CurrentMatrix> _move(
+    Id contestId,
+    Id sourceId, {
+    required Id id,
+    Id? scheduledRoundId,
+    required int group,
+    int? lane,
+    required String reason,
+    bool overrideLocks = false,
+    required Id actorId,
+    required MutationMetadata metadata,
   }) async {
     final contest = await _requireContest(contestId);
     final stored = await repository.matrixAssignmentRepository.findById(id);

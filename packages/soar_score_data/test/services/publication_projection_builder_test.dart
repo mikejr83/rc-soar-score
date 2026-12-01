@@ -286,7 +286,8 @@ void _tests(Backend backend) {
           for (final a in assignments)
             if (a['group']! as int > 4) a['group']: a['re_flight'],
         },
-        {7: 1, 8: 2, 9: null, 10: null, 11: null, 12: null, 13: null},
+        // The cancelled re-flight's assignment (group 12) is ignored.
+        {7: 1, 8: 2, 9: null, 10: null, 11: null, 13: null},
       );
       expect(
         assignments.where((a) => (a['group']! as int) <= 4),

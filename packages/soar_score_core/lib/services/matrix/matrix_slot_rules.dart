@@ -17,14 +17,31 @@ class MatrixSlotRules {
 
   final Repository repository;
 
-  /// Every assignment ever scheduled in [round], replaced ones included.
-  Future<List<MatrixAssignment>> assignmentsOfRound(Round round) async => [
-    for (final assignment
-        in await repository.matrixAssignmentRepository.listForRevision(
-          round.matrixRevisionId,
-        ))
-      if (assignment.scheduledRoundId == round.id) assignment,
-  ];
+  /// Every assignment ever scheduled in [round], replaced ones included. The
+  /// flights of a cancelled re-flight are left out: it is ignored everywhere,
+  /// and its lanes are free again.
+  Future<List<MatrixAssignment>> assignmentsOfRound(Round round) async {
+    final all = [
+      for (final assignment
+          in await repository.matrixAssignmentRepository.listForRevision(
+            round.matrixRevisionId,
+          ))
+        if (assignment.scheduledRoundId == round.id) assignment,
+    ];
+    // Only a round with re-flight flights needs the re-flights read.
+    if (all.every((a) => a.reFlightId == null)) return all;
+    final cancelled = {
+      for (final reFlight
+          in await repository.reFlightRepository.listForScheduledRound(
+            round.id,
+          ))
+        if (reFlight.isCancelled) reFlight.id,
+    };
+    return [
+      for (final assignment in all)
+        if (!cancelled.contains(assignment.reFlightId)) assignment,
+    ];
+  }
 
   /// The assignments of [rows] that no move has replaced.
   List<MatrixAssignment> live(List<MatrixAssignment> rows) => [
