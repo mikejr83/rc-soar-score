@@ -225,4 +225,48 @@ void _tests(Backend backend) {
       });
     },
   );
+
+  test(
+    'a first upload split before the client finalization has no conflict',
+    () async {
+      await harness.close();
+      harness = await AcceptorHarness.open(backend, recalculates: true);
+      contestId = await harness.drawContestOnClient();
+      scope = core.ContestScopeKey(contestId);
+      final director = core.DirectorScopeKey(harness.account);
+      final directorSent = await harness.outbox(director);
+      final directorOut = await harness.exchange(
+        director,
+        mutations: directorSent,
+      );
+      await harness.acknowledge(directorSent, directorOut.results);
+
+      final reFlight = await reflyOnClient();
+      for (final flight in await flightsOf(
+        harness.clientRepository,
+        reFlight,
+      )) {
+        await officialOnClient(flight);
+      }
+      // The outbox as the client made it: the finalization is its last write.
+      final chronological = [
+        for (final m in await harness.client.syncStore.pendingMutations(scope))
+          AcceptorHarness.toMutation(m),
+      ];
+      final at = chronological.lastIndexWhere(
+        (m) => m.entityType == 'ReFlight',
+      );
+      expect(at, greaterThan(0));
+      final first = chronological.sublist(0, at);
+      final second = chronological.sublist(at);
+
+      final out1 = await harness.exchange(scope, mutations: first);
+      final out2 = await harness.exchange(scope, mutations: second);
+
+      expect([...out1.results, ...out2.results].map((r) => r.outcome).toSet(), {
+        core.MutationOutcome.accepted,
+      });
+      expect(await serverStatus(reFlight), core.ReFlightStatus.finalized);
+    },
+  );
 }

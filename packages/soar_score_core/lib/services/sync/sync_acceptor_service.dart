@@ -183,8 +183,12 @@ class SyncAcceptorService {
       final results = <MutationResult>[];
       if (position == null) {
         results.addAll(await _decideAll(ctx, input));
-        await _finalizeReFlightsAfter(scope, results);
         final firstUpload = _isFirstUpload(scope, input);
+        // A first upload arrives in batches, and the client's own finalization
+        // of a re-flight may come in a later one: finalizing here would leave
+        // it a stale base. The history is finalized by the client; the next
+        // ordinary exchange looks again.
+        if (!firstUpload) await _finalizeReFlightsAfter(scope, results);
         final resultsCurrent = await _recalculateAfter(
           scope,
           results,
@@ -323,7 +327,7 @@ class SyncAcceptorService {
   /// know which of them completed a re-flight, so it looks at the stored
   /// state after the exchange. The automatic officialization finalizes too;
   /// this step is the one that does not depend on it, so it also covers a
-  /// service built without it and the first upload of a contest. Finalizing
+  /// service built without it. It is not run for a first upload. Finalizing
   /// accepts no score and is safe to repeat. A failure is logged only: the
   /// changes are committed and the next exchange looks again.
   Future<void> _finalizeReFlightsAfter(
