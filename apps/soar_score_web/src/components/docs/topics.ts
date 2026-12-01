@@ -19,6 +19,12 @@ export const helpTopics: Topic[] = [
     audience: "Director",
   },
   {
+    href: "/docs/advanced-configuration",
+    label: "Advanced Contest Configuration",
+    description: "Advanced configuration options for contests.",
+    audience: "Director",
+  },
+  {
     href: "/docs/participant-scoring",
     label: "Help Me Enter My Score",
     description: "Open your invitation, find your round and enter a flight.",
