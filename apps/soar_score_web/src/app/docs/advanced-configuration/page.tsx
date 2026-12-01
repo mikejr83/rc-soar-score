@@ -7,6 +7,7 @@ import { Figures } from '@/components/docs/figures';
 
 export const metadata: Metadata = pageMetadata(
   'Advanced Contest Configuration',
+  'Reference documentation on how to perform advanced contest configuration.'
 );
 
 export default function AdvancedConfigurationPage() {

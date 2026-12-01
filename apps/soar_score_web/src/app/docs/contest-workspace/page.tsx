@@ -5,7 +5,10 @@ import { Callout } from '@/components/docs/bits';
 import { Figure } from '@/components/docs/figure';
 import { Figures } from '@/components/docs/figures';
 
-export const metadata: Metadata = pageMetadata('Contest Workspace');
+export const metadata: Metadata = pageMetadata(
+  'Contest Workspace',
+  'Reference documentation on the contest workspace page.',
+);
 
 export default function ContestWorkspacePage() {
   return (
@@ -77,8 +80,6 @@ export default function ContestWorkspacePage() {
         QR code link to the self-scoring site requires an Internet connection.
         This option will be unavailable without an Internet connection.
       </Callout>
-
-      
     </>
   );
 }
