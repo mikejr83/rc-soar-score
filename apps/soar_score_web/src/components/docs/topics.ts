@@ -51,6 +51,30 @@ export const helpTopics: Topic[] = [
     description: 'Get a complete contest overview at a glance.',
     audience: 'Director',
   },
+  {
+    href: '/docs/participants',
+    label: 'Participants',
+    description: 'Manage and review contest participants.',
+    audience: 'Director',
+  },
+  {
+    href: '/docs/matrix',
+    label: 'Contest Matrix',
+    description: 'Draw and review the contest flight matrix.',
+    audience: 'Director',
+  },
+  {
+    href: '/docs/scoring',
+    label: 'Scoring',
+    description: 'Enter and review scores for the contest.',
+    audience: 'Director',
+  },
+  {
+    href: '/docs/reports',
+    label: 'Reports',
+    description: 'Generate and review various contest reports.',
+    audience: 'Director',
+  },
 ];
 
 /** The landing page navigation: actions first, then the help topics. */
