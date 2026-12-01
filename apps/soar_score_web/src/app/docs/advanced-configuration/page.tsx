@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { pageMetadata } from '@/lib/page-metadata';
 import { Metadata } from 'next/dist/lib/metadata/types/metadata-interface';
 
@@ -361,6 +362,17 @@ export default function AdvancedConfigurationPage() {
         alt="The options for public updates, official score acceptance, and score review requests."
         src="docs/advanced-configuration/public-updates.webp"
       />
+
+      <h2>Keep reading</h2>
+      <p>
+        The wizard sets up the basics before you get here, and{' '}
+        <Link href="/docs/getting-started-contests">Contest director getting
+        started</Link> walks through it. For what your settings do to the
+        draw, see <Link href="/docs/matrix">Contest matrix</Link>, for the
+        people your participant options apply to, see{' '}
+        <Link href="/docs/participants">Participants</Link>, and for entering
+        the scores your rules produce, see <Link href="/docs/scoring">Scoring</Link>.
+      </p>
     </>
   );
 }

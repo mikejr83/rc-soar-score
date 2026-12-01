@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { pageMetadata } from '@/lib/page-metadata';
 import { Metadata } from 'next/dist/lib/metadata/types/metadata-interface';
 
@@ -228,6 +229,19 @@ export default function ReportsPage() {
       <FigurePlaceholder
         caption="The overall standings report for a completed contest, with a column for every round"
       />
+
+      <h2>Keep reading</h2>
+      <p>
+        The reports are built from two things you manage on other pages: the{' '}
+        <Link href="/docs/matrix">Contest matrix</Link> for the scoring
+        documents, and the <Link href="/docs/scoring">Scoring</Link> page for
+        the results. How a score becomes official &mdash; and which columns,
+        like team, number and class, appear in them &mdash; is set in <Link
+          href="/docs/advanced-configuration">Advanced contest
+        configuration</Link>, and the QR code on the pilot scoring cards leads
+        to <Link href="/docs/participant-scoring">Help me enter my score</Link>{' '}
+        for the pilot&apos;s side of entering a flight.
+      </p>
     </>
   );
 }

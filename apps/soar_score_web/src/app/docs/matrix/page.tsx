@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { pageMetadata } from '@/lib/page-metadata';
 import { Metadata } from 'next/dist/lib/metadata/types/metadata-interface';
 
@@ -328,6 +329,20 @@ export default function ContestMatrixPage() {
         unchanged. Nothing is recalculated and nothing is lost. Redraw the
         unscored rounds to apply the change; rounds with scores keep their draw.
         The banner also links straight to the configuration page.
+      </p>
+
+      <h2>Keep reading</h2>
+      <p>
+        The settings the draw is built on &mdash; team protection, draw mode,
+        back-to-back flights and lanes &mdash; are set in <Link
+          href="/docs/advanced-configuration">Advanced contest
+        configuration</Link>. For who flies in the matrix, and for adding
+        pilots after the draw, see <Link href="/docs/participants">Participants</Link>;
+        for what a scored round means for a redraw, and for correcting a scored
+        flight instead of moving its pilot, see <Link
+          href="/docs/scoring">Scoring</Link>; and for the printed copy you pin
+        to the field board, see the <Link href="/docs/reports">Reports</Link>{' '}
+        page.
       </p>
     </>
   );

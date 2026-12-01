@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { pageMetadata } from '@/lib/page-metadata';
 import { Metadata } from 'next/dist/lib/metadata/types/metadata-interface';
 
@@ -419,6 +420,19 @@ export default function ParticipantsPage() {
         generated from the reports page, where you can print a set for the
         whole field.
       </Callout>
+
+      <h2>Keep reading</h2>
+      <p>
+        The options that turn the list&apos;s columns on and off are set in{' '}
+        <Link href="/docs/advanced-configuration">Advanced contest
+        configuration</Link>. Role, class and team feed the draw, so see{' '}
+        <Link href="/docs/matrix">Contest matrix</Link> for what happens to them
+        there, and <Link href="/docs/scoring">Scoring</Link> for retiring a
+        pilot who already has scores. The invitations you send take pilots to{' '}
+        <Link href="/docs/participant-scoring">Help me enter my score</Link>, and
+        the printable pilot cards come from the <Link
+          href="/docs/reports">Reports</Link> page.
+      </p>
     </>
   );
 }
