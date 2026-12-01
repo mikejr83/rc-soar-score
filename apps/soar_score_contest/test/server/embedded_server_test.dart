@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soar_score_api/soar_score_api.dart';
+import 'package:soar_score_data/soar_score_data.dart' show SoarScoreDatabase;
 import 'package:soar_score_core/soar_score_core.dart'
     show
         AdminLock,
@@ -52,7 +53,7 @@ void main() {
           name: embeddedServerName,
           displayName: embeddedServerDisplayName,
           version: embeddedServerVersion,
-          schemaRevision: 3,
+          schemaRevision: SoarScoreDatabase.currentSchemaVersion,
         ),
       );
       client.close();
@@ -75,7 +76,7 @@ void main() {
         // Windows build must hold (ticket 018).
         final health = await client.health();
         expect(health.name, embeddedServerName);
-        expect(health.schemaRevision, 3);
+        expect(health.schemaRevision, SoarScoreDatabase.currentSchemaVersion);
         client.close();
       } finally {
         await server.close();
