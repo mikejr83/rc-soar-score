@@ -1,7 +1,7 @@
 import { pageMetadata } from '@/lib/page-metadata';
 import { Metadata } from 'next/dist/lib/metadata/types/metadata-interface';
 
-import { Callout, DraftNote, FigurePlaceholder } from '@/components/docs/bits';
+import { Callout } from '@/components/docs/bits';
 import { Figure } from '@/components/docs/figure';
 import { Figures } from '@/components/docs/figures';
 
@@ -24,7 +24,6 @@ export default function ContestMatrixPage() {
         the draw is, add rounds as the contest grows, redraw the rounds that
         have not been scored yet, and move a pilot where the rules allow it.
       </p>
-      <DraftNote />
 
       <h2>The page</h2>
       <p>
@@ -36,7 +35,7 @@ export default function ContestMatrixPage() {
       <Figure
         caption="A completed flight matrix that shows an average draw."
         alt="A completed flight matrix."
-        src="docs/matrix/matrix-drawn.png"
+        src="docs/matrix/matrix-drawn.webp"
       />
 
       <h2>Drawing the first matrix</h2>
@@ -65,12 +64,12 @@ export default function ContestMatrixPage() {
         caption="The matrix page before any draw has been made."
         figures={[
           {
-            src: 'docs/matrix/matrix-not-drawn.png',
+            src: 'docs/matrix/matrix-not-drawn.webp',
             alt: 'The first-draw form.',
             caption: 'The form before any draw has been made.',
           },
           {
-            src: 'docs/matrix/matrix-not-drawn-prefilled.png',
+            src: 'docs/matrix/matrix-not-drawn-prefilled.webp',
             alt: 'The first-draw form with prefilled values.',
             caption: 'The form with prefilled values.',
           },
@@ -113,7 +112,7 @@ export default function ContestMatrixPage() {
       <Figure
         caption="The confirmation dialog before drawing the first matrix."
         alt="The draw matrix confirmation dialog."
-        src="docs/matrix/draw-matrix-dialog.png"
+        src="docs/matrix/draw-matrix-dialog.webp"
       />
       <p>
         A draw that fails never changes the page and never loses your values. If
@@ -154,7 +153,11 @@ export default function ContestMatrixPage() {
         left while you scroll across. On a tablet at least three rounds are
         visible without scrolling.
       </p>
-      <FigurePlaceholder caption="The drawn matrix grid with round statuses, group sizes and the pinned headings" />
+      <Figure
+        caption="A completed flight matrix that shows an average draw."
+        alt="A completed flight matrix."
+        src="docs/matrix/matrix-drawn.webp"
+      />
 
       <h2>Inspecting the draw</h2>
       <h3>Pilot highlight</h3>
@@ -168,7 +171,11 @@ export default function ContestMatrixPage() {
         the selected pilot never meets. That last list is how you spot gaps in
         the draw. Select the pilot again or press Esc to clear the highlight.
       </p>
-      <FigurePlaceholder caption="A selected pilot highlighted in every round with the opponent panel open" />
+      <Figure
+        caption="A selected pilot shows how many times they fly against other pilots during the contest."
+        alt="The selected pilot viewed in the matrix."
+        src="docs/matrix/selected-pilot.webp"
+      />
       <h3>Find and filter</h3>
       <p>
         The search bar finds a pilot by name or number. It tells you how many
@@ -214,7 +221,11 @@ export default function ContestMatrixPage() {
         seed (copyable, so the same draw can be reproduced) and when the matrix
         was drawn.
       </p>
-      <FigurePlaceholder caption="The fairness summary expanded with the score, key figures and the matchup histogram" />
+      <Figure
+        caption="The fairness summary expanded with the score, key figures and the matchup histogram"
+        alt="The view of the expanded header section on the matrix page."
+        src="docs/matrix/header-expanded.webp"
+      />
 
       <h2>Adding rounds and redrawing</h2>
       <p>
@@ -243,7 +254,6 @@ export default function ContestMatrixPage() {
         an optional reason, kept in the matrix history, and confirm what will be
         drawn and the current matrix revision before they commit.
       </p>
-      <FigurePlaceholder caption="The redraw unscored rounds form showing which rounds will be replaced" />
       <p>
         The actions are available from the first draw until the contest is
         complete. They are also off while the contest is locked, and a redraw is
@@ -285,13 +295,29 @@ export default function ContestMatrixPage() {
         matrix or the contest changed in the meantime the dialog offers to
         reload.
       </p>
-      <FigurePlaceholder caption="The move pilot dialog with groups marked recommended, not ideal, or unavailable" />
+      <Figures
+        caption="The move pilot dialog with groups marked recommended, not ideal, or unavailable"
+        figures={[
+          {
+            src: 'docs/matrix/move-pilot-without-score.webp',
+            alt: 'The move pilot dialog without a score.',
+            caption:
+              'This pilot can be moved as they no score entered for this round.',
+          },
+          {
+            src: 'docs/matrix/move-pilot-with-score.webp',
+            alt: 'The move pilot dialog with a score entered for the pilot.',
+            caption:
+              'This pilot has a score for this round so moving is discouraged.',
+          },
+        ]}
+      />
       <Callout label="Not the correction path">
         Moving a pilot whose flight already has a score discards that score: it
         stays in the history as a reset and no longer counts. The dialog warns
         you and asks for an explicit confirm. The standard way to fix a scored
-        flight is the correction and re-flight workflow on the scoring page
-        &mdash; use a move for seating, not for correcting a flight.
+        flight is to correct it via the scoring page &mdash; use a move for
+        seating, not for correcting a flight.
       </Callout>
 
       <h2>When the configuration changes</h2>
@@ -303,7 +329,6 @@ export default function ContestMatrixPage() {
         unscored rounds to apply the change; rounds with scores keep their draw.
         The banner also links straight to the configuration page.
       </p>
-      <FigurePlaceholder caption="The configuration-changed banner above the grid" />
     </>
   );
 }
