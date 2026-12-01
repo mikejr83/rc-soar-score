@@ -223,6 +223,22 @@ void main() {
     });
   });
 
+  test('move request includes discard recovery fields when supplied', () {
+    final id = Id.parse('019c0000-0000-7000-8000-000000000602');
+    final conflict = Id.parse('019c0000-0000-7000-8000-000000000603');
+    final json = MoveAssignmentRequest(
+      id: id,
+      group: 2,
+      reason: 'Discard',
+      expectedScoreRevision: 3,
+      cancelPendingScoreWriteIds: ['write-1'],
+      recoveryConflictId: conflict,
+    ).toJson();
+    expect(json['expected_score_revision'], 3);
+    expect(json['cancel_pending_score_write_ids'], ['write-1']);
+    expect(json['recovery_conflict_id'], conflict.value);
+  });
+
   test('lateAdd POSTs the request and decodes the matrix', () async {
     final client = clientFor((_) => body(CurrentMatrix().toJson(), 201));
     final newId = Id.parse('019c0000-0000-7000-8000-000000000602');

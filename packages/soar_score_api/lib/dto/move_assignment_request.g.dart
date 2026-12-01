@@ -70,9 +70,9 @@ Map<String, dynamic> _$MoveAssignmentRequestToJson(
   'lane': instance.lane,
   'reason': instance.reason,
   'override_locks': instance.overrideLocks,
-  'expected_score_revision': instance.expectedScoreRevision,
-  'cancel_pending_score_write_ids': instance.cancelPendingScoreWriteIds,
-  'recovery_conflict_id': _$JsonConverterToJson<String, Id>(
+  'expected_score_revision': ?instance.expectedScoreRevision,
+  'cancel_pending_score_write_ids': ?instance.cancelPendingScoreWriteIds,
+  'recovery_conflict_id': ?_$JsonConverterToJson<String, Id>(
     instance.recoveryConflictId,
     const IdConverter().toJson,
   ),
