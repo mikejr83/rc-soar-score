@@ -1,6 +1,7 @@
 import { pageMetadata } from '@/lib/page-metadata';
 import { Metadata } from 'next/dist/lib/metadata/types/metadata-interface';
 
+import { Callout } from '@/components/docs/bits';
 import { Figure } from '@/components/docs/figure';
 import { Figures } from '@/components/docs/figures';
 
@@ -12,7 +13,7 @@ export default function AdvancedConfigurationPage() {
   return (
     <>
       <p className="eyebrow">
-        <b>Director</b> · Guide
+        <b>Director</b> · Reference
       </p>
       <h1>Advanced Contest Configuration</h1>
       <p className="lede">
@@ -208,14 +209,12 @@ export default function AdvancedConfigurationPage() {
         of the final score calculation once the round number specified has been
         completed.
       </p>
-      <p>
-        <em>
-          In the examples shown, the first drop occurs after the sixth round.
-          This means that the drop will show after all scores are entered for
-          the sixth round. In other words, six complete rounds must be flown
-          before the first discard is applied.
-        </em>
-      </p>
+      <Callout label="Important Note">
+        In the examples shown, the first drop occurs after the sixth round. This
+        means that the drop will show after all scores are entered for the sixth
+        round. In other words, six complete rounds must be flown before the
+        first discard is applied.
+      </Callout>
       <p>
         Official disciplines may have specific rules regarding how tie-breaking
         is performed. RC Soar Score will attempt to follow these rules where
@@ -298,12 +297,10 @@ export default function AdvancedConfigurationPage() {
         This section shows the current status of the scoring access for the
         contest, indicating whether scoring is open or restricted.
       </p>
-      <p>
-        <em>
-          This section is currently evolving in how it will display and manage
-          scoring access for the contest.
-        </em>
-      </p>
+      <Callout label="In-Development Feature">
+        This section is currently evolving in how it will display and manage
+        scoring access for the contest.
+      </Callout>
       <Figure
         caption="Scoring access"
         alt="Shows the scoring access status for the contest."
@@ -316,12 +313,10 @@ export default function AdvancedConfigurationPage() {
         not inadvertently made. This helps prevent errors in scoring large
         contests.
       </p>
-      <p>
-        <em>
-          This section is currently evolving in how it will display and manage
-          admin lock settings for the contest.
-        </em>
-      </p>
+      <Callout label="In-Development Feature">
+        This section is currently evolving in how it will display and manage
+        admin lock settings for the contest.
+      </Callout>
       <Figure
         caption="Admin lock section"
         alt="Shows the admin lock settings for the contest."
@@ -356,12 +351,10 @@ export default function AdvancedConfigurationPage() {
         available it will give you the ability to review these requests and take
         appropriate action before finalizing the scores.
       </p>
-      <p>
-        <em>
-          Review requests are an upcoming feature that is currently in
-          development.
-        </em>
-      </p>
+      <Callout label="In-Development Feature">
+        Review requests are an upcoming feature that is currently in
+        development.
+      </Callout>
       <Figure
         caption="Public updates and score review request settings"
         alt="The options for public updates, official score acceptance, and score review requests."
