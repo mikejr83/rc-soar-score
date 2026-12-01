@@ -1,0 +1,228 @@
+import 'package:soar_score_core/services/services.dart';
+import 'package:soar_score_core/soar_score_core.dart' as core;
+import 'package:test/test.dart';
+
+import '../../support/acceptor_harness.dart';
+import '../../support/backends.dart';
+
+void main() => forEachBackend(_tests);
+
+/// Re-flights sync as generic mutations, and the server finalizes a re-flight
+/// when the scores it receives make every flight official.
+void _tests(Backend backend) {
+  late AcceptorHarness harness;
+  late core.Id contestId;
+  late core.ContestScopeKey scope;
+  var counter = 0;
+
+  core.MutationMetadata meta() => core.MutationMetadata(
+    clientMutationId: 'client-${counter++}',
+    authority: core.Authority.director,
+    clientTime: DateTime.utc(2026, 10, 14),
+    actorId: harness.account,
+  );
+
+  Future<core.ReFlight> reflyOnClient() async {
+    final matrix = await MatrixService(harness.clientRepository)
+        .current(contestId);
+    final round = matrix.rounds.firstWhere((r) => r.ordinal == 1);
+    final first = matrix.assignments.firstWhere(
+      (a) => a.scheduledRoundId == round.id,
+    );
+    return ReFlightService(harness.clientRepository).reflyGroup(
+      contestId,
+      id: core.Id.create(),
+      roundId: round.id,
+      group: first.group,
+      awardedParticipationIds: {first.contestParticipationId},
+      reason: 'Re-fly whole group',
+      actorId: harness.account,
+      metadata: meta(),
+    );
+  }
+
+  Future<List<core.MatrixAssignment>> flightsOf(
+    core.Repository repository,
+    core.ReFlight reFlight,
+  ) async {
+    final flights = <core.MatrixAssignment>[];
+    for (final p
+        in await repository.reFlightParticipantRepository.listForReFlight(
+          reFlight.id,
+        )) {
+      final id = p.assignmentId;
+      if (id == null) continue;
+      final a = await repository.matrixAssignmentRepository.findById(id);
+      if (a != null) flights.add(a);
+    }
+    return flights;
+  }
+
+  Future<void> officialOnClient(core.MatrixAssignment flight) =>
+      ScoresService(harness.clientRepository)
+          .enterOfficialScore(
+            contestId,
+            flight.id,
+            clientMutationId: 'score-${counter++}',
+            baseScoreRevision: 0,
+            components: const {
+              'time_flown': 540,
+              'launch_height': 200,
+              'landing': 'points_50',
+            },
+            actorId: harness.account,
+            metadata: meta(),
+          )
+          .then((_) {});
+
+  /// Sends the whole outbox and records the answers on the client.
+  Future<void> syncAll() async {
+    final sent = await harness.outbox(scope);
+    final out = await harness.exchange(scope, mutations: sent);
+    await harness.acknowledge(sent, out.results);
+  }
+
+  Future<core.ReFlightStatus> serverStatus(core.ReFlight reFlight) async {
+    final json = (await harness.stored('ReFlight', reFlight.id))!;
+    return core.ReFlight.fromJson(json).status;
+  }
+
+  setUp(() async {
+    harness = await AcceptorHarness.open(backend, recalculates: true);
+    contestId = await harness.drawContestOnClient();
+    scope = core.ContestScopeKey(contestId);
+    await harness.uploadAll(contestId);
+  });
+
+  tearDown(() => harness.close());
+
+  test('a re-flight made on the client syncs with its rows', () async {
+    final reFlight = await reflyOnClient();
+    final sent = await harness.outbox(scope);
+
+    final out = await harness.exchange(scope, mutations: sent);
+
+    expect(out.results.map((r) => r.outcome).toSet(), {
+      core.MutationOutcome.accepted,
+    });
+    expect(await serverStatus(reFlight), core.ReFlightStatus.readyToFly);
+    final flights = await flightsOf(harness.serverRepository, reFlight);
+    expect(flights, isNotEmpty);
+    expect(
+      flights.every((a) => a.assignmentType == core.AssignmentType.reflight),
+      isTrue,
+    );
+    final participants = await harness
+        .serverRepository
+        .reFlightParticipantRepository
+        .listForReFlight(reFlight.id);
+    expect(participants, isNotEmpty);
+    expect(
+      await harness.serverRepository.scorePlaceholderRepository
+          .findForAssignment(flights.first.id),
+      isNotNull,
+    );
+  });
+
+  test(
+    'the server finalizes a re-flight whose last official score arrives',
+    () async {
+      final reFlight = await reflyOnClient();
+      await syncAll();
+      expect(await serverStatus(reFlight), core.ReFlightStatus.readyToFly);
+
+      for (final flight in await flightsOf(
+        harness.clientRepository,
+        reFlight,
+      )) {
+        await officialOnClient(flight);
+      }
+      // The client finalized its own copy; send everything but that, so the
+      // server has to finalize on its own.
+      final sent = [
+        for (final m in await harness.outbox(scope))
+          if (m.entityType != 'ReFlight') m,
+      ];
+      final out = await harness.exchange(scope, mutations: sent);
+
+      expect(out.results.map((r) => r.outcome).toSet(), {
+        core.MutationOutcome.accepted,
+      });
+      expect(await serverStatus(reFlight), core.ReFlightStatus.finalized);
+      final stored = core.ReFlight.fromJson(
+        (await harness.stored('ReFlight', reFlight.id))!,
+      );
+      expect(stored.finalizedBy, reFlight.createdBy);
+    },
+  );
+
+  test('a re-flight with a flight still to score stays open', () async {
+    final reFlight = await reflyOnClient();
+    await syncAll();
+    final flights = await flightsOf(harness.clientRepository, reFlight);
+    expect(flights.length, greaterThan(1));
+    await officialOnClient(flights.first);
+
+    await harness.exchange(
+      scope,
+      mutations: [
+        for (final m in await harness.outbox(scope))
+          if (m.entityType != 'ReFlight') m,
+      ],
+    );
+
+    expect(await serverStatus(reFlight), core.ReFlightStatus.readyToFly);
+  });
+
+  test(
+    'a re-flight created, flown and finalized offline syncs in one go',
+    () async {
+      final reFlight = await reflyOnClient();
+      for (final flight in await flightsOf(
+        harness.clientRepository,
+        reFlight,
+      )) {
+        await officialOnClient(flight);
+      }
+      expect(
+        (await harness.clientRepository.reFlightRepository.findById(
+          reFlight.id,
+        ))!.status,
+        core.ReFlightStatus.finalized,
+      );
+
+      final sent = await harness.outbox(scope);
+      final out = await harness.exchange(scope, mutations: sent);
+
+      expect(out.results.map((r) => r.outcome).toSet(), {
+        core.MutationOutcome.accepted,
+      });
+      expect(await serverStatus(reFlight), core.ReFlightStatus.finalized);
+      final results = await ResultsService(harness.serverRepository)
+          .read(contestId);
+      expect(results.isStale, isFalse);
+    },
+  );
+
+  test(
+    'an installation that lost the contest cannot land re-flight rows',
+    () async {
+      await reflyOnClient();
+      await harness.register(harness.installationB, 'Tablet');
+      await harness.installations.activate(
+        accountId: harness.account,
+        contestId: contestId,
+        installationId: harness.installationB,
+        kind: core.ActivationKind.replacement,
+      );
+
+      final sent = await harness.outbox(scope);
+      final out = await harness.exchange(scope, mutations: sent);
+
+      expect(sent.map((m) => m.entityType), contains('ReFlight'));
+      expect(out.results.map((r) => r.reasonCode).toSet(), {
+        'inactive_installation',
+      });
+    },
+  );
+}
