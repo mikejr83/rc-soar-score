@@ -324,6 +324,21 @@ class ReFlightService {
     final context = await _load(contestId);
     final source = await _requireSource(context, sourceAssignmentId);
     final round = context.round(source.scheduledRoundId);
+    // The same checks as moveToGroup: a claimant that cannot be awarded a
+    // re-flight has no open target.
+    try {
+      await _requireClaimants(context, round, [source]);
+    } on ContestStateError catch (error) {
+      return [
+        for (var group = 1; group <= round.groupCount; group++)
+          ReFlightMoveTarget(
+            group,
+            ReFlightMoveFit.blocked,
+            error.code,
+            error.message,
+          ),
+      ];
+    }
     final rows = await _rules.assignmentsOfRound(round);
     final live = context.counting(rows);
     final targets = <ReFlightMoveTarget>[];

@@ -466,6 +466,12 @@ void _tests(Backend backend) {
           'score_locked',
         );
         await expectRefused(move(members[0], small), 'score_locked');
+        final targets = await service.moveTargets(contestId, members[0].id);
+        expect(
+          targets.map((t) => t.fit),
+          everyElement(ReFlightMoveFit.blocked),
+        );
+        expect(targets.map((t) => t.code), everyElement('score_locked'));
       });
 
       test('a locked group', () async {
@@ -492,6 +498,12 @@ void _tests(Backend backend) {
           'group_locked',
         );
         await expectRefused(move(members[0], small), 'group_locked');
+        final targets = await service.moveTargets(contestId, members[0].id);
+        expect(
+          targets.map((t) => t.fit),
+          everyElement(ReFlightMoveFit.blocked),
+        );
+        expect(targets.map((t) => t.code), everyElement('group_locked'));
       });
 
       test('a locked round', () async {
