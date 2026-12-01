@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Callout, DraftNote, FigurePlaceholder } from "@/components/docs/bits";
+import { Callout, DraftNote } from "@/components/docs/bits";
+import { Figure } from "@/components/docs/figure";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata("F5J score entry quick reference");
@@ -20,7 +21,11 @@ export default function F5jScoringPage() {
         they turn into points.
       </p>
       <DraftNote />
-      <FigurePlaceholder caption="F5J score entry, default configuration" />
+      <Figure
+        caption="F5J score entry, default configuration"
+        alt="The empty F5J score entry form."
+        src="docs/participant-scoring/f5j/f5j-entry-default.webp"
+      />
 
       <h2>The fields</h2>
       <table>

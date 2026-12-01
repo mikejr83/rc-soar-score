@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Callout, DraftNote, FigurePlaceholder } from "@/components/docs/bits";
+import { Callout, DraftNote } from "@/components/docs/bits";
+import { Figure } from "@/components/docs/figure";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata("Help Me Enter My Score");
@@ -87,7 +88,11 @@ export default function ParticipantScoringPage() {
           group and lane. The first round without a score shows{" "}
           <strong>Enter</strong>; rounds you have scored show{" "}
           <strong>View</strong>.
-          <FigurePlaceholder caption="Pilot overview with round 2 ready to enter" />
+          <Figure
+            caption="Pilot overview with round 2 ready to enter"
+            alt="The pilot overview with round 2 ready to enter."
+            src="docs/participant-scoring/pilot-overview-round-2.webp"
+          />
         </li>
         <li>
           <strong>Enter the time flown</strong> as minutes and seconds, for
@@ -106,7 +111,11 @@ export default function ParticipantScoringPage() {
           landing table, so you choose the distance or the points exactly as the
           director set them up. A late landing has no landing bonus and the
           field is disabled.
-          <FigurePlaceholder caption="F5J score entry with the landing sheet open" />
+          <Figure
+            caption="F5J score entry with the landing sheet open"
+            alt="The F5J score entry form with the landing sheet open."
+            src="docs/participant-scoring/score-entry-landing-sheet.webp"
+          />
         </li>
         <li>
           <strong>Zero-score cases.</strong> <strong>Motor restart</strong> and{" "}
@@ -117,12 +126,16 @@ export default function ParticipantScoringPage() {
           infraction such as flying in the wrong group.
         </li>
         <li>
-          <strong>Submit.</strong> The form becomes read-only and shows who
-          entered the score and when. Below it your group&apos;s scores appear
-          as other pilots enter theirs, marked preliminary until the director
-          makes them official, followed by the three pilots ahead of and behind
-          you overall.
-          <FigurePlaceholder caption="Submitted flight with the group table below" />
+          <strong>Submit.</strong> The form becomes read-only, and the submitted
+          score shows what was entered, the score it earned, and who entered
+          it. <strong>See group results</strong> opens your group&apos;s scores
+          for the round as other pilots enter theirs, marked preliminary until
+          the director makes them official.
+          <Figure
+            caption="A submitted flight: the read-only form, the submitted score with who entered it, and See group results"
+            alt="A submitted flight shown read-only."
+            src="docs/participant-scoring/submitted-group-table.webp"
+          />
         </li>
       </ol>
       <p>

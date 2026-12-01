@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { Metadata } from 'next/dist/lib/metadata/types/metadata-interface';
 
-import { Callout, DraftNote, FigurePlaceholder } from '@/components/docs/bits';
+import { Callout, DraftNote } from '@/components/docs/bits';
+import { Figure } from '@/components/docs/figure';
 import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata: Metadata = pageMetadata(
@@ -41,9 +42,11 @@ export default function ScoringPage() {
         round and group, a status strip beneath it, and the score grid below.
       </p>
 
-      <FigurePlaceholder
+      <Figure
         wide
         caption="The Scoring page for one group of one round: the round and group controls and the group actions on top, the status strip beneath them, and one row per pilot in the grid."
+        alt="The Scoring page for one group of one round."
+        src="docs/scoring/scoring-group.webp"
       />
 
       <p>
@@ -64,8 +67,10 @@ export default function ScoringPage() {
         see at a glance where work remains.
       </p>
 
-      <FigurePlaceholder
+      <Figure
         caption="The round and group pickers open, each showing its completeness, with the group picker also showing how many pilots it holds."
+        alt="The round and group pickers open on the Scoring page."
+        src="docs/scoring/round-group-pickers.webp"
       />
 
       <p>
@@ -84,9 +89,11 @@ export default function ScoringPage() {
         penalties, and the <strong>Save row</strong> and <strong>Revert</strong> buttons.
       </p>
 
-      <FigurePlaceholder
+      <Figure
         wide
         caption="A pilot row selected, with its entry band open: the landing choice, the four toggles, the flight and cumulative penalties, and Save row."
+        alt="A selected pilot row with its entry band open."
+        src="docs/scoring/entry-band.webp"
       />
 
       <h3>Time flown</h3>
@@ -172,8 +179,10 @@ export default function ScoringPage() {
         you which ones it left out and why.
       </p>
 
-      <FigurePlaceholder
+      <Figure
         caption="A row holding a pilot's waiting submission, with the Pilot entry indicator and the Mark official action."
+        alt="Rows holding pilots' submitted entries with the Mark official action."
+        src="docs/scoring/pilot-entry-pending.webp"
       />
 
       <p>
@@ -191,7 +200,11 @@ export default function ScoringPage() {
         of range&quot;.
       </p>
 
-      <FigurePlaceholder caption="Score check open, listing the entries to look at, grouped by pilot." />
+      <Figure
+        caption="Score check open, listing the entries to look at, grouped by pilot."
+        alt="The score check panel listing entries to look at."
+        src="docs/scoring/score-check.webp"
+      />
 
       <h2>Reading the status</h2>
       <p>
