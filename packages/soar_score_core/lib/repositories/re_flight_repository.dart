@@ -2,6 +2,7 @@ import '../models/id.dart';
 import '../models/matrix/re_flight.dart';
 import '../models/sync/audit_event.dart';
 import 'finalized_re_flight.dart';
+import 're_flight_draw_step.dart';
 import 'mutation_metadata.dart';
 
 /// Abstract persistence contract for [ReFlight]s.
@@ -53,6 +54,22 @@ abstract interface class ReFlightRepository {
   /// revision. Returns the re-flight as stored.
   Future<ReFlight> saveWithAudit(
     ReFlight reFlight, {
+    required MutationMetadata metadata,
+    required AuditEvent audit,
+  });
+
+  /// Stores [step] of a random draw and the [audit] event in one transaction:
+  /// the re-flight (inserted, or updated when already stored), its
+  /// participants, and on finalization the assignments, score placeholders
+  /// and round group.
+  ///
+  /// Throws a `StaleRevisionError` when the re-flight or a participant was
+  /// read at an older revision (another director got in first), and a
+  /// `ContestStateError` with the `re_flight_conflict` code when a new
+  /// re-flight lost the race for its source group and sequence. Returns the
+  /// step as stored.
+  Future<ReFlightDrawStep> saveDrawStep(
+    ReFlightDrawStep step, {
     required MutationMetadata metadata,
     required AuditEvent audit,
   });
