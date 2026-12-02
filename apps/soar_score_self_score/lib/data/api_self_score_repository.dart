@@ -784,7 +784,6 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
                   score: ScoreFormat.score(line.score),
                   isYou: line.isYou,
                   tied: line.tied,
-                  indicators: _indicatorRounds(line.roundIndicators),
                 ),
             ],
             // Absent in the first field release, which has no teams.
@@ -801,16 +800,4 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
           ),
         );
       });
-
-  /// The rounds each indicator stands for, in round order.
-  static Map<RoundIndicator, List<int>> _indicatorRounds(
-    List<ParticipantRoundIndicatorDto> dtos,
-  ) {
-    final rounds = <RoundIndicator, List<int>>{};
-    for (final dto in dtos) {
-      final indicator = _indicator(dto.indicator)!;
-      rounds.putIfAbsent(indicator, () => []).add(dto.round);
-    }
-    return rounds;
-  }
 }

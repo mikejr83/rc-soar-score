@@ -1,5 +1,3 @@
-import 'pilot_round.dart';
-
 /// One line of an overall standings table.
 class StandingLine {
   const StandingLine({
@@ -8,7 +6,6 @@ class StandingLine {
     required this.score,
     this.isYou = false,
     this.tied = false,
-    this.indicators = const {},
   });
 
   final String place;
@@ -16,10 +13,6 @@ class StandingLine {
   final String score;
   final bool isYou;
   final bool tied;
-
-  /// The indicators of the round scores counted in [score], with the rounds
-  /// each stands for.
-  final Map<RoundIndicator, List<int>> indicators;
 }
 
 /// The overall results as of a round: the viewer's own place and the tables.

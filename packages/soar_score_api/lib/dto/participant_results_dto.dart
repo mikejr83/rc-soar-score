@@ -138,7 +138,6 @@ class ParticipantStandingDto {
     required this.score,
     required this.isYou,
     this.tied = false,
-    this.roundIndicators = const [],
   });
 
   factory ParticipantStandingDto.fromJson(Map<String, dynamic> json) =>
@@ -151,32 +150,7 @@ class ParticipantStandingDto {
   final bool isYou;
   final bool tied;
 
-  /// The rounds counted in [score] whose round score involved a re-flight,
-  /// with the indicator of each.
-  final List<ParticipantRoundIndicatorDto> roundIndicators;
-
   Map<String, dynamic> toJson() => _$ParticipantStandingDtoToJson(this);
-}
-
-/// The re-flight indicator of one round score of a pilot.
-@JsonSerializable(
-  checked: true,
-  fieldRename: FieldRename.snake,
-  includeIfNull: true,
-)
-class ParticipantRoundIndicatorDto {
-  const ParticipantRoundIndicatorDto({
-    required this.round,
-    required this.indicator,
-  });
-
-  factory ParticipantRoundIndicatorDto.fromJson(Map<String, dynamic> json) =>
-      _$ParticipantRoundIndicatorDtoFromJson(json);
-
-  final int round;
-  final ParticipantRoundIndicator indicator;
-
-  Map<String, dynamic> toJson() => _$ParticipantRoundIndicatorDtoToJson(this);
 }
 
 /// The answer to `GET /api/v1/self-scoring/results?round={n}`: overall

@@ -476,42 +476,6 @@ void _tests(SliceBackend backend) {
         expect((await get(1, '/rounds/1/group-results?flight=3')).$1, 404);
         expect((await get(1, '/rounds/2/group-results?flight=2')).$1, 404);
       });
-
-      test('the overall results carry the indicators of the rounds', () async {
-        // Round 2 is scored so the standings have a round to count.
-        for (var n = 1; n <= _pilots; n++) {
-          await official(2, n, 500);
-        }
-        final (status, overall) = await get(1, '/results');
-        expect(status, 200, reason: '$overall');
-        final lines = (overall['standings']! as List)
-            .cast<Map<String, Object?>>();
-        List<Object?> marks(String name) =>
-            (lines.singleWhere(
-                      (l) => l['pilot_name'] == name,
-                    )['round_indicators']!
-                    as List)
-                .cast<Map<String, Object?>>()
-                .map((m) => '${m['round']}:${m['indicator']}')
-                .toList();
-        expect(marks('P1 X'), ['1:claimed']);
-        expect(marks('P$mate X'), ['1:improved']);
-        final other = [
-          for (var n = 1; n <= _pilots; n++)
-            if (n != 1 && n != mate) 'P$n X',
-        ];
-        for (final name in other) {
-          expect(marks(name), isEmpty);
-        }
-        // As of round 1 the indicators are the round's too.
-        final (_, first) = await get(1, '/results?round=1');
-        expect(
-          (first['standings']! as List).cast<Map<String, Object?>>().expand(
-            (l) => l['round_indicators']! as List,
-          ),
-          hasLength(2),
-        );
-      });
     });
 
     test('a cancelled re-flight is ignored', () async {
@@ -534,6 +498,51 @@ void _tests(SliceBackend backend) {
       expect(entry['flight'], 1);
       expect(entry['re_flight'], isNull);
       expect((await get(1, '/rounds/1/group-results?flight=2')).$1, 404);
+    });
+  });
+
+  group('a claim on a flight the pilot scored or not', () {
+    late int mate;
+
+    setUp(() async {
+      mate = mateOf(1, 1);
+      await official(1, mate, 500);
+      for (var n = 1; n <= _pilots; n++) {
+        if (n != 1 && n != mate) await official(1, n, 550);
+      }
+    });
+
+    test('a request id reused for another flight is a conflict', () async {
+      final (first, accepted) = await submit(1, 1, 300, id: 'reuse');
+      expect(first, 201, reason: '$accepted');
+      await reflyGroup();
+
+      final (status, refusal) = await submit(1, 1, 300, flight: 2, id: 'reuse');
+      expect(status, 409, reason: '$refusal');
+      expect(refusal['code'], 'mutation_conflict');
+      final reFlight =
+          ((await roundOf(1, 1))['re_flights']! as List).single
+              as Map<String, Object?>;
+      expect(reFlight['state'], 'not_entered');
+
+      // A repeat that names no flight is still answered as before.
+      final (again, replay) = await submit(1, 1, 300, id: 'reuse');
+      expect(again, 200, reason: '$replay');
+      // So is one that names the flight it scored.
+      expect((await submit(1, 1, 300, flight: 1, id: 'reuse')).$1, 200);
+    });
+
+    test('a flight a claim replaces takes no score', () async {
+      await reflyGroup();
+
+      final (status, refusal) = await submit(1, 1, 300, flight: 1);
+      expect(status, 409, reason: '$refusal');
+      expect(refusal['code'], 'flight_replaced');
+      final round = await roundOf(1, 1);
+      expect(round['score_revision'], 0);
+      expect(round['state'], 'not_entered');
+
+      expect((await submit(1, 1, 310, flight: 2)).$1, 201);
     });
   });
 

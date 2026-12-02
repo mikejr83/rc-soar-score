@@ -47,6 +47,11 @@ class ParticipantFlight {
   /// A score was stored for the flight, by the pilot or the director.
   bool get hasScore => placeholder != null && placeholder!.scoreRevision > 0;
 
+  /// The pilot may enter a score for the flight: it is not replaced by a
+  /// claimed re-flight. One decision for the views' Enter action and the
+  /// submission guard, so a direct request cannot get past a disabled action.
+  bool get canBeSubmitted => !reFlownByClaim;
+
   /// The pilot still has to score the flight before later ones open: it has
   /// a slot without a score, and no claimed re-flight replaces it.
   bool get owesScore => placeholder != null && !hasScore && !reFlownByClaim;

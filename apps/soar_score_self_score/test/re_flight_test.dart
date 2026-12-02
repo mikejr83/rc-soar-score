@@ -14,7 +14,6 @@ import 'package:soar_score_self_score/l10n/app_localization_delegates.dart';
 import 'package:soar_score_self_score/models/guest_session.dart';
 import 'package:soar_score_self_score/pages/group_results_page.dart';
 import 'package:soar_score_self_score/pages/pilot_overview_page.dart';
-import 'package:soar_score_self_score/pages/results_page.dart';
 import 'package:soar_score_self_score/pages/score_entry_page.dart';
 import 'package:soar_score_self_score/router.dart';
 import 'package:soar_score_self_score/session/guest_session_scope.dart';
@@ -58,9 +57,6 @@ class _Server {
         flight == '1'
             ? _json(_fixture('group_results_original_with_reflight'))
             : _json(_fixture('group_results_reflight')),
-      '/api/v1/self-scoring/results' => _json(
-        _fixture('overall_results_reflight'),
-      ),
       _ => http.Response('{}', 404),
     };
   }
@@ -118,10 +114,6 @@ GoRouter _router(String initial) => GoRouter(
           ],
         ),
       ],
-    ),
-    GoRoute(
-      path: '/contests/:contestId/results',
-      builder: (context, state) => const ResultsPage(contestId: _contest),
     ),
   ],
 );
@@ -434,27 +426,6 @@ void main() {
       expect(struck.style?.decoration, TextDecoration.lineThrough);
       final counted = tester.widget<Text>(find.text('Alex Rivera'));
       expect(counted.style?.decoration, isNot(TextDecoration.lineThrough));
-    });
-  });
-
-  group('the overall results', () {
-    testWidgets('carry the indicators of the round scores and a legend', (
-      tester,
-    ) async {
-      await _pump(tester, _Server(), '/contests/$_contest/results');
-      expect(find.text('962.5 †'), findsOneWidget);
-      expect(find.text('1,000 ‡'), findsOneWidget);
-      expect(find.textContaining('† Re-flight result'), findsOneWidget);
-      expect(find.textContaining('‡ Improved by a re-flight'), findsOneWidget);
-      // A screen reader hears which rounds the indicator stands for.
-      expect(
-        find.bySemanticsLabel('962.5, Re-flight result, rounds 1'),
-        findsOneWidget,
-      );
-      expect(
-        find.bySemanticsLabel('1,000, Improved by a re-flight, rounds 1, 2'),
-        findsOneWidget,
-      );
     });
   });
 

@@ -44,10 +44,6 @@ void main() {
     ParticipantGroupResultsDto.fromJson,
   );
   _roundTrips('overall_results', ParticipantOverallResultsDto.fromJson);
-  _roundTrips(
-    'overall_results_reflight',
-    ParticipantOverallResultsDto.fromJson,
-  );
 
   test('an unknown officialization rule decodes as null, not an error', () {
     final group = Map<String, dynamic>.of(_fixture('group_results'))

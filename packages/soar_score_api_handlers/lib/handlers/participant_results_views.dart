@@ -257,7 +257,6 @@ Future<ParticipantOverallResultsDto?> participantOverallResults(
       if (participations[place.pilotId] case final participation?)
         participation.participantProfileId,
   ]);
-  final indicators = roundIndicators(calculation);
   final lines = <ParticipantStandingDto>[];
   for (final place in standing.ranking.places) {
     final participation = participations[place.pilotId];
@@ -274,11 +273,6 @@ Future<ParticipantOverallResultsDto?> participantOverallResults(
         score: scores[place.pilotId] ?? 0,
         isYou: participation.id == access.participation.id,
         tied: place.isTied,
-        roundIndicators: [
-          for (var r = 1; r <= round; r++)
-            if (indicators[(r, place.pilotId)] case final indicator?)
-              ParticipantRoundIndicatorDto(round: r, indicator: indicator),
-        ],
       ),
     );
   }

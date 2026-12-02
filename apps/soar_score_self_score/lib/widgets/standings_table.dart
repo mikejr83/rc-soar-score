@@ -1,10 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_ui/soar_score_ui.dart';
 
-import '../l10n/app_localizations.dart';
-import '../l10n/re_flight_labels.dart';
-import '../models/pilot_round.dart';
-
 /// One row of a standings table.
 class StandingsRow {
   const StandingsRow({
@@ -14,7 +10,6 @@ class StandingsRow {
     this.isYou = false,
     this.youLabel = '(you)',
     this.tied = false,
-    this.indicators = const {},
   });
 
   final String place;
@@ -25,10 +20,6 @@ class StandingsRow {
   final bool isYou;
   final String youLabel;
   final bool tied;
-
-  /// The re-flight indicators of the round scores counted in [score], with
-  /// the rounds each stands for.
-  final Map<RoundIndicator, List<int>> indicators;
 }
 
 /// Place, name and score, with tabular right-aligned scores. The viewer's row
@@ -119,31 +110,12 @@ class StandingsTable extends StatelessWidget {
     );
   }
 
-  /// The score with the indicator of each re-flight round it counts, as on
-  /// the public site; a screen reader names the rounds.
-  Widget _score(BuildContext context, StandingsRow row, TextStyle? cell) {
-    final style = _style(cell, row).merge(BrandTypography.numbers);
-    if (row.indicators.isEmpty) {
-      return Text(row.score, textAlign: TextAlign.right, style: style);
-    }
-    final l10n = AppLocalizations.of(context);
-    return Semantics(
-      excludeSemantics: true,
-      label: [
+  Widget _score(BuildContext context, StandingsRow row, TextStyle? cell) =>
+      Text(
         row.score,
-        for (final entry in row.indicators.entries)
-          l10n.indicatorSemantics(entry.key, entry.value),
-      ].join(', '),
-      child: Text(
-        [
-          row.score,
-          for (final indicator in row.indicators.keys) indicator.symbol,
-        ].join(' '),
         textAlign: TextAlign.right,
-        style: style,
-      ),
-    );
-  }
+        style: _style(cell, row).merge(BrandTypography.numbers),
+      );
 
   TextStyle _style(TextStyle? base, StandingsRow row) =>
       (base ?? const TextStyle()).copyWith(

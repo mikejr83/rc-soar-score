@@ -30,6 +30,9 @@ abstract final class ParticipantErrorCodes {
   /// An earlier round must be scored first.
   static const outOfOrder = 'out_of_order';
 
+  /// A claimed re-flight replaces the flight, so it takes no score.
+  static const flightReplaced = 'flight_replaced';
+
   /// The same request id was reused with different data.
   static const mutationConflict = 'mutation_conflict';
 }

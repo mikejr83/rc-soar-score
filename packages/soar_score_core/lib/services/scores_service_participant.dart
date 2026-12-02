@@ -95,7 +95,14 @@ extension ParticipantScoresService on ScoresService {
     final earlier = await repository.scoreAttemptRepository
         .findByClientMutationId(contest.id, clientMutationId);
     if (earlier != null) {
-      return _participantReplay(access, round, context, earlier, components);
+      return _participantReplay(
+        access,
+        round,
+        context,
+        earlier,
+        components,
+        flight: flight,
+      );
     }
     final slot = await _participantSlot(access, round, flight);
 
@@ -217,7 +224,14 @@ extension ParticipantScoresService on ScoresService {
       final winner = await repository.scoreAttemptRepository
           .findByClientMutationId(contest.id, clientMutationId);
       if (winner == null) rethrow;
-      return _participantReplay(access, round, context, winner, components);
+      return _participantReplay(
+        access,
+        round,
+        context,
+        winner,
+        components,
+        flight: flight,
+      );
     } on StaleRevisionError {
       // A concurrent request stored a score for the slot first.
       final current = await repository.scorePlaceholderRepository
@@ -260,6 +274,15 @@ extension ParticipantScoresService on ScoresService {
       throw EntityNotFoundError(
         entityType: 'Round',
         entityId: access.participationId,
+      );
+    }
+    // A flight a claimed re-flight replaces is not flown again: it takes no
+    // new score, but one it already has is still answered as stored.
+    if (flight != null && !found.canBeSubmitted && !found.hasScore) {
+      throw ParticipantSubmissionRefusal(
+        409,
+        'flight_replaced',
+        'a re-flight replaces this flight; score the re-flight',
       );
     }
     return _requireSlot(access.contestId, found.assignment.id);
@@ -317,8 +340,9 @@ extension ParticipantScoresService on ScoresService {
     int round,
     _Configuration context,
     ScoreAttempt earlier,
-    Map<String, Object?> components,
-  ) async {
+    Map<String, Object?> components, {
+    int? flight,
+  }) async {
     final placeholder = await repository.scorePlaceholderRepository.findById(
       earlier.scorePlaceholderId,
     );
@@ -338,6 +362,9 @@ extension ParticipantScoresService on ScoresService {
         earlier.contestId != access.contestId ||
         placeholder.contestParticipationId != access.participationId ||
         scheduled.ordinal != round ||
+        // A request that names a flight is for that flight; one that omits it
+        // is answered whatever flight it first scored.
+        (flight != null && assignment.flightSequence != flight) ||
         earlier.authority != Authority.participant ||
         !_sameComponents(earlier.rawComponents, components)) {
       throw ParticipantSubmissionRefusal(

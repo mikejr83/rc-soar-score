@@ -21,7 +21,8 @@ final _logger = Logger('ParticipantScores');
 ///   answers the first acceptance (200). A refusal answers a
 ///   [ParticipantErrorDto] as the bare body: `score_already_submitted` (409,
 ///   with the accepted score), `validation_failed` (400, with the fields),
-///   `stale_matrix`, `out_of_order` and `mutation_conflict` (409). A closed
+///   `stale_matrix`, `out_of_order`, `flight_replaced` (a claimed re-flight
+///   replaces the flight) and `mutation_conflict` (409). A closed
 ///   or locked contest is 409 `scoring_closed` / `contest_locked`.
 ///
 /// The score is preliminary: an attempt and a `Submitted` slot, no official
