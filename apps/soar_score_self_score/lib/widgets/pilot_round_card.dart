@@ -281,40 +281,41 @@ class _ReFlightTile extends StatelessWidget {
               ),
             ],
             const SizedBox(height: 8),
-            if (isNext)
-              FilledButton.icon(
-                style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
-                onPressed: onEnter == null ? null : () => onEnter!(reFlight),
-                icon: const Icon(Icons.edit_outlined, size: 20),
-                label: const Text('Enter'),
-              )
-            else
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  if (reFlight.hasScore)
-                    _OutlinedAction(
-                      onPressed: onView == null
-                          ? null
-                          : () => onView!(reFlight),
-                      icon: Icons.visibility_outlined,
-                      label: 'View',
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                if (isNext)
+                  FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(0, 48),
                     ),
-                  // The group exists once the re-flight has one, so either
-                  // group's results can be opened before it is flown.
-                  _OutlinedAction(
-                    onPressed: onResults == null
+                    onPressed: onEnter == null
                         ? null
-                        : () => onResults!(reFlight),
-                    icon: Icons.leaderboard_outlined,
-                    label: l10n.viewResults,
-                    semanticLabel: l10n.viewResultsSemantics(
-                      l10n.reFlightGroup(reFlight),
-                    ),
+                        : () => onEnter!(reFlight),
+                    icon: const Icon(Icons.edit_outlined, size: 20),
+                    label: const Text('Enter'),
                   ),
-                ],
-              ),
+                if (reFlight.hasScore)
+                  _OutlinedAction(
+                    onPressed: onView == null ? null : () => onView!(reFlight),
+                    icon: Icons.visibility_outlined,
+                    label: 'View',
+                  ),
+                // The group exists once the re-flight has one, so either
+                // group's results can be opened before it is flown.
+                _OutlinedAction(
+                  onPressed: onResults == null
+                      ? null
+                      : () => onResults!(reFlight),
+                  icon: Icons.leaderboard_outlined,
+                  label: l10n.viewResults,
+                  semanticLabel: l10n.viewResultsSemantics(
+                    l10n.reFlightGroup(reFlight),
+                  ),
+                ),
+              ],
+            ),
           ],
         ],
       ),

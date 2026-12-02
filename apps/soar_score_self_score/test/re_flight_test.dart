@@ -293,6 +293,28 @@ void main() {
       );
     });
 
+    testWidgets('the re-flight to score next also has its own View Results', (
+      tester,
+    ) async {
+      final server = _Server();
+      final router = await _pump(tester, server, pilotPath(_contest, _pilot));
+
+      // Round 2's re-flight is next to score and not flown yet.
+      final tile = find.descendant(of: _card(2), matching: find.text('Enter'));
+      expect(tile, findsOneWidget);
+      final results = find.descendant(
+        of: _card(2),
+        matching: find.text('View Results'),
+      );
+      expect(results, findsWidgets);
+      await tester.tap(results.last);
+      await tester.pumpAndSettle();
+      expect(
+        router.state.uri.toString(),
+        groupResultsPath(_contest, _pilot, '2', flight: 2),
+      );
+    });
+
     testWidgets('an original that a claimed re-flight replaces is not owed', (
       tester,
     ) async {

@@ -159,7 +159,10 @@ Future<void> phase6Results(
         tester,
         find.text('Re-Flight granted for Group $letter'),
       );
-      expect(find.text('View Results'), findsWidgets);
+      // The re-flight is next to score, and its group's results open before
+      // it is flown: Enter and a View Results for each of the two groups.
+      expect(find.text('Enter'), findsWidgets);
+      expect(find.text('View Results'), findsAtLeastNWidgets(2));
     });
     await journey.step('The re-flight group has its own results', () async {
       await openPath(
