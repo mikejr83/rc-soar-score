@@ -5677,9 +5677,9 @@
   "@pilotCardsSendTitle": {
     "description": "Title of the dialog that confirms creating the QR codes on the pilot cards."
   },
-  "pilotCardsSendBody": "Se crearán códigos QR para estos pilotos y cada una de estas tarjetas contendrá uno. No se enviará ningún correo electrónico: imprima las tarjetas para distribuirlas.",
+  "pilotCardsSendBody": "Se creará un enlace y un código QR para cada uno de estos pilotos que aún no los tenga, para que las tarjetas puedan incluirlos. Los pilotos con una dirección de correo electrónico registrada también recibirán su enlace por correo.",
   "@pilotCardsSendBody": {
-    "description": "Body of the confirmation before QR codes are created. Issuing never emails."
+    "description": "Body of the confirmation before invitations are sent: links and QR codes are created, and pilots with an address are emailed."
   },
   "pilotCardsQrCount": "{count, plural, =1{1 código QR} other{{count} códigos QR}}",
   "@pilotCardsQrCount": {
@@ -5800,7 +5800,7 @@
   "@pilotCardsSentLead": {
     "description": "Lead of the banner after the QR codes were created."
   },
-  "pilotCardsSentText": "Las tarjetas ahora los contienen. No se envió nada por correo electrónico.",
+  "pilotCardsSentText": "Las tarjetas ahora los contienen.",
   "@pilotCardsSentText": {
     "description": "Text of the banner after the QR codes were created."
   },
@@ -5878,7 +5878,7 @@
   "@invitationsNoPilots": {
     "description": "Workspace invitations card text when the contest has no pilots."
   },
-  "invitationsCoverage": "{have} de {total, plural, =1{1 piloto tiene} other{{total} pilotos tienen}} un código QR. Al enviar se crean los restantes. Nadie recibe un correo electrónico.",
+  "invitationsCoverage": "{have} de {total, plural, =1{1 piloto tiene} other{{total} pilotos tienen}} un código QR. Al enviar se crean los restantes y se envía un correo electrónico a los pilotos que tienen dirección.",
   "@invitationsCoverage": {
     "description": "Workspace invitations card text when some pilots have no invitation.",
     "placeholders": {
@@ -5890,7 +5890,7 @@
       }
     }
   },
-  "invitationsCoverageAll": "{total, plural, =1{El piloto tiene} other{Todos los {total} pilotos tienen}} un código QR. Imprime las tarjetas de piloto para repartirlas.",
+  "invitationsCoverageAll": "{total, plural, =1{El piloto tiene} other{Todos los {total} pilotos tienen}} un código QR. Imprime las tarjetas de piloto para repartirlas, o vuelve a enviar las invitaciones para mandar de nuevo el enlace por correo electrónico.",
   "@invitationsCoverageAll": {
     "description": "Workspace invitations card text when every pilot has an invitation.",
     "placeholders": {
@@ -5912,11 +5912,14 @@
       }
     }
   },
-  "invitationsSentSnack": "{count, plural, =1{1 invitación creada} other{{count} invitaciones creadas}}. No se envió ningún correo electrónico.",
+  "invitationsSentSnack": "{count, plural, =1{1 invitación enviada} other{{count} invitaciones enviadas}}. {emailed, plural, =0{No se envió ningún correo electrónico.} =1{Se envió un correo electrónico a 1 piloto.} other{Se envió un correo electrónico a {emailed} pilotos.}}",
   "@invitationsSentSnack": {
-    "description": "Snack bar after invitations were created.",
+    "description": "Snack bar after invitations were sent: how many pilots were sent one and how many were emailed.",
     "placeholders": {
       "count": {
+        "type": "int"
+      },
+      "emailed": {
         "type": "int"
       }
     }
@@ -5958,10 +5961,6 @@
   "@invitationsSelectOne": {
     "description": "Reason the copy link item is off: not exactly one pilot selected."
   },
-  "invitationsAllHaveLinks": "Los pilotos seleccionados ya tienen una invitación.",
-  "@invitationsAllHaveLinks": {
-    "description": "Reason sending is off: every selected pilot has an invitation."
-  },
   "invitationsNoLinkYet": "Este piloto aún no tiene invitación. Envíe una primero.",
   "@invitationsNoLinkYet": {
     "description": "Reason the copy link item is off: the pilot has no invitation."
@@ -6001,10 +6000,6 @@
   "participantActions": "Acciones del participante",
   "@participantActions": {
     "description": "Tooltip for the participant row three-dot menu."
-  },
-  "participantInvitationExists": "Este piloto ya tiene una invitación.",
-  "@participantInvitationExists": {
-    "description": "Reason Send invitation is off in a participant row menu: the pilot already has one."
   },
   "participantRemoveHasFlights": "No se pueden eliminar pilotos con vuelos.",
   "@participantRemoveHasFlights": {
@@ -11923,7 +11918,7 @@
   "@searchClear": {
     "description": "Tooltip for the clear-search button."
   },
-  "searchOnline": "En línea: buscando primero en remoto y luego en tus perfiles",
+  "searchOnline": "En línea: también encuentra pilotos del directorio por correo electrónico exacto, número FAI o identificación nacional",
   "@searchOnline": {
     "description": "Search source line when online with a remote directory."
   },
@@ -11935,7 +11930,7 @@
   "@searchProfiles": {
     "description": "Search source line when there is no remote directory."
   },
-  "searchHeaderRemote": "Agregar desde remoto y tus perfiles",
+  "searchHeaderRemote": "Agregar desde el directorio y tus perfiles",
   "@searchHeaderRemote": {
     "description": "Header of the search results when remote is available."
   },
@@ -11964,9 +11959,9 @@
   "@searchAlready": {
     "description": "A search result that is already in the contest."
   },
-  "searchRemote": "Remoto",
+  "searchRemote": "Directorio",
   "@searchRemote": {
-    "description": "A result found in the remote directory."
+    "description": "A result found in the pilot directory."
   },
   "searchYourProfiles": "Tus perfiles",
   "@searchYourProfiles": {

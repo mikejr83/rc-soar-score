@@ -4267,7 +4267,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pilotCardsSendBody =>
-      'Se crearán códigos QR para estos pilotos y cada una de estas tarjetas contendrá uno. No se enviará ningún correo electrónico: imprima las tarjetas para distribuirlas.';
+      'Se creará un enlace y un código QR para cada uno de estos pilotos que aún no los tenga, para que las tarjetas puedan incluirlos. Los pilotos con una dirección de correo electrónico registrada también recibirán su enlace por correo.';
 
   @override
   String pilotCardsQrCount(int count) {
@@ -4390,8 +4390,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pilotCardsSentLead => 'Códigos QR creados.';
 
   @override
-  String get pilotCardsSentText =>
-      'Las tarjetas ahora los contienen. No se envió nada por correo electrónico.';
+  String get pilotCardsSentText => 'Las tarjetas ahora los contienen.';
 
   @override
   String get pilotCardsDismiss => 'Descartar';
@@ -4473,7 +4472,7 @@ class AppLocalizationsEs extends AppLocalizations {
       other: '$total pilotos tienen',
       one: '1 piloto tiene',
     );
-    return '$have de $_temp0 un código QR. Al enviar se crean los restantes. Nadie recibe un correo electrónico.';
+    return '$have de $_temp0 un código QR. Al enviar se crean los restantes y se envía un correo electrónico a los pilotos que tienen dirección.';
   }
 
   @override
@@ -4484,7 +4483,7 @@ class AppLocalizationsEs extends AppLocalizations {
       other: 'Todos los $total pilotos tienen',
       one: 'El piloto tiene',
     );
-    return '$_temp0 un código QR. Imprime las tarjetas de piloto para repartirlas.';
+    return '$_temp0 un código QR. Imprime las tarjetas de piloto para repartirlas, o vuelve a enviar las invitaciones para mandar de nuevo el enlace por correo electrónico.';
   }
 
   @override
@@ -4500,10 +4499,17 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count invitaciones creadas',
-      one: '1 invitación creada',
+      other: '$count invitaciones enviadas',
+      one: '1 invitación enviada',
     );
-    return '$_temp0. No se envió ningún correo electrónico.';
+    String _temp1 = intl.Intl.pluralLogic(
+      emailed,
+      locale: localeName,
+      other: 'Se envió un correo electrónico a $emailed pilotos.',
+      one: 'Se envió un correo electrónico a 1 piloto.',
+      zero: 'No se envió ningún correo electrónico.',
+    );
+    return '$_temp0. $_temp1';
   }
 
   @override
@@ -9005,7 +9011,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchOnline =>
-      'En línea: buscando primero en remoto y luego en tus perfiles';
+      'En línea: también encuentra pilotos del directorio por correo electrónico exacto, número FAI o identificación nacional';
 
   @override
   String get searchOffline => 'Sin conexión: buscando solo en tus perfiles';
@@ -9014,7 +9020,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchProfiles => 'Buscando tus perfiles de participante';
 
   @override
-  String get searchHeaderRemote => 'Agregar desde remoto y tus perfiles';
+  String get searchHeaderRemote => 'Agregar desde el directorio y tus perfiles';
 
   @override
   String get searchHeaderProfiles => 'Agregar desde perfiles guardados';
@@ -9034,7 +9040,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchAlready => 'Ya está en este concurso';
 
   @override
-  String get searchRemote => 'Remoto';
+  String get searchRemote => 'Directorio';
 
   @override
   String get searchDirectoryLookup =>
