@@ -106,10 +106,15 @@ class _MovePilotDialogState extends State<MovePilotDialog> {
     });
     final target = _target;
     final reason = _reason.text.trim();
-    if (target == null ||
-        reason.isEmpty ||
-        (_hasLanes && _lane == null) ||
-        _busy) {
+    if (target == null || (_hasLanes && _lane == null) || _busy) {
+      return;
+    }
+    if (widget.plan.sourceBlock != null && reason.isEmpty) {
+      setState(() {
+        _submitted = false;
+        _failure = AppLocalizations.of(context)
+            .matrixMoveOverrideRequiresReason;
+      });
       return;
     }
     // The reason is not part of the key: after a lost connection the move
@@ -124,7 +129,8 @@ class _MovePilotDialogState extends State<MovePilotDialog> {
           scheduledRoundId: target.round.id,
           group: target.group,
           lane: _hasLanes ? _lane : null,
-          reason: reason,
+          reason: reason.isEmpty ? null : reason,
+          overrideLocks: widget.plan.sourceBlock != null,
         ),
       );
       if (mounted) {
@@ -244,10 +250,7 @@ class _MovePilotDialogState extends State<MovePilotDialog> {
                       selected:
                           _target?.round.id == group.round.id &&
                           _target?.group == group.group,
-                      enabled:
-                          group.allowed &&
-                          widget.plan.sourceBlock == null &&
-                          !_busy,
+                      enabled: group.allowed && !_busy,
                       onTap: () => setState(() {
                         _target = group;
                         _lane = null;
@@ -303,9 +306,6 @@ class _MovePilotDialogState extends State<MovePilotDialog> {
                   labelText: l10n.matrixMoveReasonLabel,
                   helperText: l10n.matrixMoveReasonHelp,
                   border: const OutlineInputBorder(),
-                  errorText: _submitted && _reason.text.trim().isEmpty
-                      ? l10n.matrixMoveReasonRequired
-                      : null,
                 ),
                 onChanged: (_) => setState(() {}),
               ),
@@ -341,7 +341,9 @@ class _MovePilotDialogState extends State<MovePilotDialog> {
                     foregroundColor: Theme.of(context).colorScheme.onError,
                   )
                 : null,
-            onPressed: _busy || sourceBlock != null ? null : _submit,
+            onPressed: _busy || sourceBlock == SourceBlockKind.pilotRetired
+                ? null
+                : _submit,
             child: Text(
               _busy
                   ? l10n.matrixMoveWorking

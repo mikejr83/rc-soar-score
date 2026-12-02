@@ -12,7 +12,7 @@ For seeded man-on-man, the view shows preliminary rounds, whether scores are com
 
 The highlighted pilot's tile has a "Pilot actions" menu with **Move**. It is off, with the reason beside it, when administration is locked or the contest is not Ready or Running. A late add is not done from the matrix: a pilot added on the participants page is seated in every round by the late placement call.
 
-The Move dialog asks for a round, a group, a lane when the contest uses lanes, and a required reason. A move is sent with a client-generated id, so a retry cannot move twice, and the returned matrix replaces the grid.
+The Move dialog asks for a round, a group, a lane when the contest uses lanes, and an optional reason. A move is sent with a client-generated id, so a retry cannot move twice, and the returned matrix replaces the grid. When overriding a lock, a reason is required.
 
 - **Any group of any current round can be chosen** except the ones below, including a group that has scores and a round that appears completed. Those are marked **Not ideal** with the reason, as is a group with a teammate (when team protection is off). Every other group is marked **Recommended**.
 - **Cannot be chosen:** a group the pilot already flies in (their current group, or the group they hold in the target round); a locked group or a group of a locked round ("unlock the group first"); a group with a teammate when team protection is on. There is no lock override in the UI, and a pilot in a locked group or with a locked score cannot be moved until it is unlocked.

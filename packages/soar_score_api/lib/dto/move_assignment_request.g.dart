@@ -26,7 +26,7 @@ MoveAssignmentRequest _$MoveAssignmentRequestFromJson(
       ),
       group: $checkedConvert('group', (v) => (v as num).toInt()),
       lane: $checkedConvert('lane', (v) => (v as num?)?.toInt()),
-      reason: $checkedConvert('reason', (v) => v as String),
+      reason: $checkedConvert('reason', (v) => v as String?),
       overrideLocks: $checkedConvert(
         'override_locks',
         (v) => v as bool? ?? false,

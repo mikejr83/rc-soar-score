@@ -86,7 +86,6 @@ class MatrixAssignment extends Equatable implements AppendOnly {
         if (!hasSource || reFlightId != null) {
           throw ArgumentError('a Moved row has a source and no re-flight');
         }
-        requireNotBlank(reason ?? '', 'reason');
       case AssignmentType.reflight:
         if (!hasSource || reFlightId == null) {
           throw ArgumentError('a Reflight row has a source and a re-flight');

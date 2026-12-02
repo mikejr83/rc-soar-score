@@ -122,6 +122,41 @@ void main() {
     });
   });
 
+  group('override lock requires reason', () {
+    testWidgets('moving a pilot out of a locked group requires a reason', (
+      tester,
+    ) async {
+      final server = moveServer(lockedGroups: {(1, 1)});
+      await pumpMatrixPage(tester, server);
+      await openMove(tester, 'Ann Lee', 1);
+      expect(keyOf('move-source-block'), findsOneWidget);
+      expect(
+        find.text(
+          'The pilot\'s group is locked. Unlock the group before '
+          'moving the pilot.',
+        ),
+        findsOneWidget,
+      );
+      // Try to move without a reason
+      await tapAndSettle(tester, keyOf('move-group-B'));
+      await tapAndSettle(tester, keyOf('move-confirm'));
+      await tester.pumpAndSettle();
+      expect(keyOf('move-error'), findsOneWidget);
+      expect(
+        find.text('A move that overrides a lock requires a reason.'),
+        findsOneWidget,
+      );
+      expect(server.moves, isEmpty);
+      // Move with a reason succeeds
+      await enterReason(tester, 'Pilot requested');
+      await tapAndSettle(tester, keyOf('move-confirm'));
+      expect(server.moves, hasLength(1));
+      final body = server.moves.single['body'] as Map<String, dynamic>;
+      expect(body['override_locks'], true);
+      expect(body['reason'], 'Pilot requested');
+    });
+  });
+
   group('more refusals', () {
     testWidgets('a retired pilot cannot be moved', (tester) async {
       final server = moveServer()..retirements[1] = 2;

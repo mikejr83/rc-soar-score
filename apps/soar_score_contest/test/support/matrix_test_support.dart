@@ -530,7 +530,7 @@ CurrentMatrix _moved(CurrentMatrix matrix, Id sourceId, Map body) {
     assignmentType: AssignmentType.moved,
     sourceAssignmentId: source.id,
     actorId: source.actorId,
-    reason: body['reason'] as String,
+    reason: body['reason'] as String?,
     createdAt: DateTime.utc(2026, 10, 8),
   );
   return CurrentMatrix(

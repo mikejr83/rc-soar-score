@@ -87,12 +87,19 @@ class PilotPanel extends StatelessWidget {
           ],
         );
 
-    final moves = [
-      for (final round in model.rounds)
-        for (final (_, slot) in model.slotsOf(pilot.participationId, round))
-          if (slot.moved)
-            l10n.matrixMovedLine(round.ordinal, slot.reason ?? ''),
-    ];
+    final moves = <String>[];
+    for (final round in model.rounds) {
+      for (final (_, slot) in model.slotsOf(pilot.participationId, round)) {
+        if (slot.moved) {
+          final reason = slot.reason;
+          if (reason == null || reason.isEmpty) {
+            moves.add(l10n.matrixMovedNoReason(round.ordinal));
+          } else {
+            moves.add(l10n.matrixMovedLine(round.ordinal, reason));
+          }
+        }
+      }
+    }
 
     final sections = [
       if (moves.isNotEmpty)

@@ -93,7 +93,7 @@ void main() {
       );
     });
 
-    testWidgets('a locked group of the pilot blocks the move', (tester) async {
+    testWidgets('a locked group of the pilot allows override', (tester) async {
       await pumpMatrixPage(tester, moveServer(lockedGroups: {(1, 1)}));
       await openMove(tester, 'Ann Lee', 1);
       expect(keyOf('move-source-block'), findsOneWidget);
@@ -104,10 +104,12 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(groupEnabled(tester, 'B'), isFalse);
+      // The group should be selectable (override allowed)
+      expect(groupEnabled(tester, 'B'), isTrue);
+      // The Confirm button should be enabled
       expect(
         tester.widget<FilledButton>(keyOf('move-confirm')).onPressed,
-        isNull,
+        isNotNull,
       );
     });
 

@@ -1504,6 +1504,10 @@
   "@matrixMoveSourceScoreLocked": {
     "description": "Why a pilot with a locked score cannot be moved."
   },
+  "matrixMoveOverrideRequiresReason": "A move that overrides a lock requires a reason.",
+  "@matrixMoveOverrideRequiresReason": {
+    "description": "Error when overriding a lock without providing a reason."
+  },
   "matrixMoveRound": "Round",
   "@matrixMoveRound": {
     "description": "Label of the round picker in the move dialog."
@@ -1592,14 +1596,11 @@
   "@matrixMoveReasonLabel": {
     "description": "Label of the reason field in the move dialog."
   },
-  "matrixMoveReasonHelp": "Required. Kept with the move in the history.",
+  "matrixMoveReasonHelp": "Optional. Kept with the move in the history.",
   "@matrixMoveReasonHelp": {
     "description": "Help under the reason field in the move dialog."
   },
-  "matrixMoveReasonRequired": "Enter a reason.",
-  "@matrixMoveReasonRequired": {
-    "description": "Error when the move reason is empty."
-  },
+
   "matrixMoveGroupRequired": "Choose a group to move the pilot to.",
   "@matrixMoveGroupRequired": {
     "description": "Error when no group is chosen in the move dialog."
@@ -1664,6 +1665,13 @@
     "placeholders": {
       "round": {"type": "int"},
       "reason": {"type": "String"}
+    }
+  },
+  "matrixMovedNoReason": "Round {round}: moved",
+  "@matrixMovedNoReason": {
+    "description": "One move of the pilot in the pilot panel, with no reason given.",
+    "placeholders": {
+      "round": {"type": "int"}
     }
   },
   "matrixMoveSourceRetired": "This pilot has retired and cannot be moved.",
