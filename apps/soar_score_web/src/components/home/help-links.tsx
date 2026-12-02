@@ -9,7 +9,7 @@ const topics = [
     who: "Director",
     title: "Contest Director Getting Started",
     copy: "From an empty contest to published results, on the web or offline.",
-    href: "/docs/competitions",
+    href: "/docs/getting-started-contests",
   },
   {
     who: "Pilot",
