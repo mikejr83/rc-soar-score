@@ -276,6 +276,108 @@ void _tests(Backend backend) {
       );
     });
 
+    group('awarded and cancelled through the re-flight service', () {
+      late ReFlightService service;
+      setUp(() => service = ReFlightService(repository, clock: () => now));
+
+      Future<void> award(MatrixSlot claimant) async {
+        await service.reflyGroup(
+          contestId,
+          id: core.Id.create(),
+          roundId: roundId,
+          group: 1,
+          awardedParticipationIds: {claimant.participationId},
+          reason: 'Interference',
+          actorId: actor,
+          metadata: meta(),
+        );
+      }
+
+      Future<List<MatrixSlot>> reflightSlots() async => [
+        for (final a in (await MatrixService(
+          repository,
+        ).current(contestId)).assignments)
+          if (a.scheduledRoundId == roundId && a.group == 2)
+            MatrixSlot(a.id, a.contestParticipationId),
+      ];
+
+      Future<double> overall(core.Id pilot) async =>
+          (await results.read(contestId)).standings
+              .firstWhere((s) => s.contestParticipationId == pilot)
+              .overallScore;
+
+      test('an award makes calculated results stale; the original stops '
+          'counting until the re-flight is scored', () async {
+        for (var i = 0; i < 4; i++) {
+          await enter(firstRound[i], [500, 540, 580, 590][i]);
+        }
+        await results.recalculate(contestId);
+        final pilot = firstRound[0].participationId;
+        expect(await overall(pilot), greaterThan(0));
+
+        now = now.add(const Duration(minutes: 5));
+        await award(firstRound[0]);
+
+        // Before any new score: the result says it is out of date.
+        expect((await results.read(contestId)).isStale, isTrue);
+        await results.recalculate(contestId);
+        var flights = await storedFlights();
+        expect((await results.read(contestId)).isStale, isFalse);
+        expect(flights[(pilot, 1)]!.isSelected, isFalse);
+        expect(await overall(pilot), 0);
+
+        // Score the re-flight group: selection and standing move to it.
+        now = now.add(const Duration(minutes: 5));
+        final again = await reflightSlots();
+        expect(again, hasLength(4));
+        for (final slot in again) {
+          await enter(slot, slot.participationId == pilot ? 400 : 500);
+        }
+        await results.recalculate(contestId);
+        flights = await storedFlights();
+        expect(flights[(pilot, 2)]!.isSelected, isTrue);
+        expect(flights[(pilot, 1)]!.isSelected, isFalse);
+        expect(await overall(pilot), closeTo(350 / 450 * 1000, 1));
+      });
+
+      test('cancelling the award makes results stale and the original '
+          'counts again', () async {
+        for (var i = 0; i < 4; i++) {
+          await enter(firstRound[i], [500, 540, 580, 590][i]);
+        }
+        final pilot = firstRound[0].participationId;
+        now = now.add(const Duration(minutes: 5));
+        final reFlightId = core.Id.create();
+        await service.reflyGroup(
+          contestId,
+          id: reFlightId,
+          roundId: roundId,
+          group: 1,
+          awardedParticipationIds: {pilot},
+          reason: 'Interference',
+          actorId: actor,
+          metadata: meta(),
+        );
+        now = now.add(const Duration(minutes: 5));
+        await results.recalculate(contestId);
+        expect((await storedFlights())[(pilot, 1)]!.isSelected, isFalse);
+
+        now = now.add(const Duration(minutes: 5));
+        await service.cancel(
+          contestId,
+          reFlightId,
+          reason: 'Withdrawn',
+          actorId: actor,
+          metadata: meta(),
+        );
+
+        expect((await results.read(contestId)).isStale, isTrue);
+        await results.recalculate(contestId);
+        expect((await storedFlights())[(pilot, 1)]!.isSelected, isTrue);
+        expect(await overall(pilot), greaterThan(0));
+      });
+    });
+
     test('a claimant takes the re-flight even when it is worse', () async {
       for (var i = 0; i < 4; i++) {
         await enter(firstRound[i], [590, 540, 580, 500][i]);

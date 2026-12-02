@@ -389,7 +389,28 @@ class ResultsService {
     )) {
       return true;
     }
-    return _latestScoreAt(contest.id, after: computedAt);
+    return await _latestScoreAt(contest.id, after: computedAt) ||
+        await _reFlightChangedAfter(contest.id, computedAt);
+  }
+
+  /// Whether a re-flight was awarded, had its group finalized or was
+  /// cancelled after [after]. Who counts for a pilot's round depends on the
+  /// re-flights, which change no score and no matrix revision. A re-flight
+  /// closing its outcome (all flights scored) changes nothing the results
+  /// read, so it is not a change here.
+  Future<bool> _reFlightChangedAfter(Id contestId, DateTime after) async {
+    for (final reFlight in await repository.reFlightRepository.listForContest(
+      contestId,
+    )) {
+      for (final at in [
+        reFlight.createdAt,
+        reFlight.groupFinalizedAt,
+        reFlight.cancelledAt,
+      ]) {
+        if (at != null && at.isAfter(after)) return true;
+      }
+    }
+    return false;
   }
 
   /// Whether the contest has an official score at all.
