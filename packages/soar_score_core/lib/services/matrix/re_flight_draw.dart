@@ -422,6 +422,7 @@ extension ReFlightRandomDraw on ReFlightService {
   }) => repository.officialScoreRepository.withContestGate(contestId, () async {
     final context = await _load(contestId);
     final reFlight = await _requireDrawing(context, id);
+    _requireRoundOpen(context.round(reFlight.scheduledRoundId));
     final participants = await repository.reFlightParticipantRepository
         .listForReFlight(id);
     final target = participants
@@ -528,6 +529,7 @@ extension ReFlightRandomDraw on ReFlightService {
   }) => repository.officialScoreRepository.withContestGate(contestId, () async {
     final context = await _load(contestId);
     final reFlight = await _requireDrawing(context, id);
+    _requireRoundOpen(context.round(reFlight.scheduledRoundId));
     final participants = await repository.reFlightParticipantRepository
         .listForReFlight(id);
     final current = _stateOf(reFlight, participants, 0);

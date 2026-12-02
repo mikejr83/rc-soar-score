@@ -572,6 +572,39 @@ void _tests(Backend backend) {
       });
     });
 
+    group('a locked round', () {
+      test('takes no change to the draw', () async {
+        final id = core.Id.create();
+        await propose(id: id);
+        final drawn = (await drawNext(id)).participant;
+        final before = await repository.reFlightRepository.findById(id);
+        final audits = (await auditsOf(id)).length;
+        final locked = core.Round.fromJson({
+          ...round.toJson(),
+          'status': 'Locked',
+        });
+        await repository.roundRepository.save(locked, metadata: meta());
+
+        await expectRefused(
+          respond(id, drawn.contestParticipationId, accepted: false),
+          'round_locked',
+        );
+        await expectRefused(
+          service.setDrawGroupSize(
+            contestId,
+            id,
+            3,
+            actorId: actor,
+            metadata: meta(),
+          ),
+          'round_locked',
+        );
+
+        expect(await repository.reFlightRepository.findById(id), before);
+        expect((await auditsOf(id)).length, audits);
+      });
+    });
+
     group('size', () {
       test('is changed within the group and the maximum', () async {
         final id = core.Id.create();
