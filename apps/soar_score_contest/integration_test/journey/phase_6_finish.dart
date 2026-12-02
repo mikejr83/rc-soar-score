@@ -243,6 +243,13 @@ Future<void> runFinishPhase(Journey journey, JourneyContext data) async {
       // The retired pilot has no score in the round they left.
       expect(worst.cells[data.rounds]?.score ?? 0, 0);
 
+      // No re-flight was flown, so no round score carries a re-flight mark
+      // and the key does not explain one. (A re-flight cannot be created in
+      // the app yet; its E2E steps come with the re-flight screens, #1088,
+      // and the demo, #1087.)
+      expect(find.textContaining('†'), findsNothing);
+      expect(find.textContaining('‡'), findsNothing);
+
       // An option adds its column at once.
       await tapVisible(
         tester,

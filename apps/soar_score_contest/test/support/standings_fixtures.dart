@@ -141,6 +141,7 @@ class StandingsFixture {
     int? reviewPilot,
     bool round2Cancelled = false,
     ScorePlaceholderState? trailingScore,
+    bool reFlight = false,
   }) : matrix = drawnMatrix(
          round2Status: round2Cancelled
              ? RoundStatus.cancelled
@@ -179,14 +180,22 @@ class StandingsFixture {
       ),
       2: RoundResults(
         ordinal: 2,
-        flights: [
-          for (final e in round2.entries)
-            if (trailingScore == null || (trailingIsOfficial && e.key == 1))
-              RoundFlightResult(
-                group: e.key == 1 || e.key == 3 ? 1 : 2,
-                result: flight(e.key, 2, e.value, placeholder: slot(e.key, 2)),
-              ),
-        ],
+        flights: reFlight
+            ? _round2WithReFlight(slot)
+            : [
+                for (final e in round2.entries)
+                  if (trailingScore == null ||
+                      (trailingIsOfficial && e.key == 1))
+                    RoundFlightResult(
+                      group: e.key == 1 || e.key == 3 ? 1 : 2,
+                      result: flight(
+                        e.key,
+                        2,
+                        e.value,
+                        placeholder: slot(e.key, 2),
+                      ),
+                    ),
+              ],
       ),
     };
     final round2Preliminary = preliminary || trailingIsOfficial;
@@ -239,6 +248,58 @@ class StandingsFixture {
       ),
     };
     if (trailingScore != null && !trailingIsOfficial) standings.remove(2);
+  }
+
+  /// Round 2 with group 3 a re-flight of groups 1 and 2: pilot 1 claimed it
+  /// (500 counts, where the original was 100), pilot 2 did not claim it and
+  /// improved on 900 with 950, pilot 3 kept the original 700 over 600, and
+  /// pilot 4 did not fly it. The scores that count are the fixture's round 2.
+  static List<RoundFlightResult> _round2WithReFlight(
+    Id Function(int pilot, int round) slot,
+  ) {
+    final reFlightId = Id.parse('019c0000-0000-7000-8000-0000000003e1');
+    RoundFlightResult original(
+      int pilot,
+      int group,
+      double score, {
+      bool selected = true,
+    }) => RoundFlightResult(
+      group: group,
+      result: flight(
+        pilot,
+        2,
+        score,
+        placeholder: slot(pilot, 2),
+        selected: selected,
+      ),
+    );
+    RoundFlightResult again(
+      int pilot,
+      double score, {
+      bool selected = true,
+      bool claimed = false,
+    }) => RoundFlightResult(
+      group: 3,
+      flightSequence: 2,
+      reFlightId: reFlightId,
+      claimed: claimed,
+      result: flight(
+        pilot,
+        2,
+        score,
+        placeholder: Id.create(),
+        selected: selected,
+      ),
+    );
+    return [
+      original(1, 1, 100, selected: false),
+      original(3, 1, 700),
+      original(2, 2, 900, selected: false),
+      original(4, 2, 650),
+      again(1, 500, claimed: true),
+      again(2, 950),
+      again(3, 600, selected: false),
+    ];
   }
 
   static ContestScores _withPendingScore(

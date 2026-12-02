@@ -87,6 +87,44 @@ void main() {
     });
   });
 
+  group('a re-flight group', () {
+    final withReFlight = ScoreExportSource.of(
+      reportOf(StandingsFixture(reFlight: true)),
+      allOptions(),
+    );
+
+    test('is exported like any other group', () {
+      // Round 1's four flights and round 2's seven.
+      expect(withReFlight.flights, hasLength(11));
+      expect(
+        [
+          for (final f in withReFlight.flights)
+            if (f.round == 2) f.group,
+        ],
+        ['A', 'A', 'B', 'B', 'C', 'C', 'C'],
+      );
+    });
+
+    test('keeps both flights, with the one that counts selected', () {
+      final byName = {
+        for (final f in withReFlight.flights)
+          if (f.round == 2)
+            '${f.pilot.listName} ${f.group}': (f.roundScore, f.selected),
+      };
+      expect(byName['Lee, Ann A'], (100.0, false));
+      expect(byName['Lee, Ann C'], (500.0, true));
+      expect(byName['Ray, Bo B'], (900.0, false));
+      expect(byName['Ray, Bo C'], (950.0, true));
+    });
+
+    test('the standings view reads the counted score', () {
+      final lee = withReFlight.standings.singleWhere(
+        (r) => r.pilot.listName == 'Lee, Ann',
+      );
+      expect(lee.cells[2]!.score, 500);
+    });
+  });
+
   group('flight view', () {
     test('one row per flight, every flight not only the selected one', () {
       expect(source.flights.length, 8);

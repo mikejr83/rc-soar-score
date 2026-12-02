@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../report_pilot.dart';
@@ -8,13 +9,22 @@ import 'standings_report_data.dart';
 
 /// One pilot's score in one round.
 class StandingsCell {
-  const StandingsCell({this.score, this.dropped = false, this.detail});
+  const StandingsCell({
+    this.score,
+    this.dropped = false,
+    this.mark = RoundScoreMark.none,
+    this.detail,
+  });
 
   /// The round score; `null` when the pilot has no score in the round.
   final double? score;
 
   /// The round was dropped from the total.
   final bool dropped;
+
+  /// `†` when the score is the pilot's as the claimant of a re-flight, `‡`
+  /// when a re-flight the pilot did not claim scored higher and counted.
+  final RoundScoreMark mark;
 
   /// What was recorded for the flight, when Flight details is on.
   final FlightDetail? detail;
@@ -96,10 +106,11 @@ class StandingsTable {
         final retired =
             pilot.retiredAtRound != null && round >= pilot.retiredAtRound!;
         // A round after retirement is a plain zero without a flight behind it.
-        final score = flight?.groupScore ?? (retired ? 0.0 : null);
+        final score = flight?.result.groupScore ?? (retired ? 0.0 : null);
         cells[round] = StandingsCell(
           score: score,
           dropped: standing.droppedRounds.contains(round),
+          mark: flight?.mark ?? RoundScoreMark.none,
           detail: detailsOfRound?[pilot.participationId],
         );
         reviewOpen =
@@ -136,6 +147,16 @@ class StandingsTable {
   final List<int> rounds;
   final bool hasPenalty;
   final bool hasTie;
+
+  /// The re-flight marks that show on [rounds] of this table, so the key lists
+  /// a mark only where it appears.
+  Set<RoundScoreMark> marksIn(Iterable<int> rounds) => {
+    for (final row in rows)
+      for (final round in rounds)
+        if (row.cells[round]?.mark case final mark?
+            when mark != RoundScoreMark.none)
+          mark,
+  };
 
   /// F3J records no launch height, so its detail lines are two.
   final bool isF3j;

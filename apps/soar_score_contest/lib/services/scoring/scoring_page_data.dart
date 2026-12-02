@@ -5,6 +5,7 @@ import '../matrix/matrix_page_data.dart';
 import 'score_entry_settings.dart';
 import 'score_grid_options.dart';
 import 'scoring_completeness.dart';
+import 're_flight_row.dart';
 import 'scoring_row.dart';
 
 /// Why entry is closed for a group, with the words the page shows beside the
@@ -129,6 +130,7 @@ class ScoringPageData {
     Round round,
     int group, {
     Map<Id, FlightResult> results = const {},
+    RoundResults? roundResults,
   }) {
     final pilots = base.pilots;
     final locked = block(round, group) != null;
@@ -148,6 +150,11 @@ class ScoringPageData {
           slot: _slots[assignment.id],
           team: base.markers.of(pilot.teamId),
           result: results[assignment.contestParticipationId],
+          reFlight: ReFlightRowFacts.of(
+            round: roundResults,
+            assignment: assignment,
+            result: results[assignment.contestParticipationId],
+          ),
           locked: locked,
           retired: pilot.hasRetiredBy(round.ordinal),
         ),

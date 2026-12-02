@@ -20,7 +20,9 @@ import '../../widgets/scoring/penalty_removal_dialog.dart';
 import '../../widgets/scoring/retire_pilot_dialog.dart';
 import '../../widgets/scoring/score_check_panel.dart';
 import '../../widgets/scoring/scoring_refresh_failed_banner.dart';
+import '../../widgets/scoring/re_flight_detail_dialog.dart';
 import '../../widgets/scoring/score_history_dialog.dart';
+import '../../services/scoring/re_flight_row.dart';
 import '../../widgets/scoring/score_grid_columns.dart';
 import '../../widgets/scoring/score_row_tile.dart';
 import '../../widgets/scoring/scoring_context_strip.dart';
@@ -347,6 +349,20 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     );
   }
 
+  Future<void> _showReFlightDetails(ScoringRow row) {
+    final c = _controller!;
+    final round = c.roundResults;
+    if (round == null) return Future.value();
+    return showDialog<void>(
+      context: context,
+      builder: (context) => ReFlightDetailDialog(
+        pilot: row.pilot.name,
+        detail: ReFlightDetail.of(round, row.assignment.contestParticipationId),
+        decimals: c.data!.base.options?.decimalPlaces ?? 1,
+      ),
+    );
+  }
+
   Future<void> _showGroupHistory() {
     final c = _controller!;
     final words = AppLocalizations.of(context);
@@ -631,6 +647,9 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
         onHistory: () => _showHistory(row),
         onRetire: () => _retire(row),
         onReinstate: () => _reinstate(row),
+        onReFlightDetails: row.reFlight == null
+            ? null
+            : () => _showReFlightDetails(row),
       ),
     );
   }

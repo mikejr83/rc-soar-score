@@ -4656,6 +4656,18 @@ abstract class AppLocalizations {
   /// **'Dropped round, {score}'**
   String standingsDroppedLabel(String score);
 
+  /// Accessibility text added to a round cell marked with the dagger.
+  ///
+  /// In en, this message translates to:
+  /// **'score as the claimant of a re-flight'**
+  String get standingsClaimantSemantic;
+
+  /// Accessibility text added to a round cell marked with the double dagger.
+  ///
+  /// In en, this message translates to:
+  /// **'improved because the re-flight counted'**
+  String get standingsImprovedSemantic;
+
   /// Screen-only chip beside a pilot with an open review.
   ///
   /// In en, this message translates to:
@@ -7697,6 +7709,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retired from round {round}'**
   String scoreRetiredNote(int round);
+
+  /// Shown in place of the score of a flight whose pilot was awarded a re-flight of it.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-Flight granted to pilot'**
+  String get scoreReFlightGranted;
+
+  /// Accessibility label of a struck-through group score of a flight that is not the pilot's round score.
+  ///
+  /// In en, this message translates to:
+  /// **'{score}, does not count for the round'**
+  String scoreNotCountedSemantic(String score);
+
+  /// Accessibility description of a whole scoring row whose flight is not the pilot's round score.
+  ///
+  /// In en, this message translates to:
+  /// **'{pilot}: this flight does not count for the round'**
+  String scoreRowNotCounted(String pilot);
+
+  /// Row menu item that opens the pilot's round with its re-flights.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-flight details'**
+  String get scoreReFlightDetailsMenu;
+
+  /// Title of the re-flight detail view.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round} result, {pilot}'**
+  String reFlightDetailTitle(int round, String pilot);
+
+  /// Heading over the pilot's flights in the re-flight detail view.
+  ///
+  /// In en, this message translates to:
+  /// **'Flights this round'**
+  String get reFlightDetailFlightsHeading;
+
+  /// A pilot's first flight of the round in the re-flight detail view.
+  ///
+  /// In en, this message translates to:
+  /// **'Group {group}, original flight'**
+  String reFlightDetailOriginalFlight(String group);
+
+  /// A pilot's re-flight in the re-flight detail view.
+  ///
+  /// In en, this message translates to:
+  /// **'Group {group}, re-flight'**
+  String reFlightDetailReFlight(String group);
+
+  /// The normalized score of one flight, which is normalized in its own group.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} in its own group'**
+  String reFlightDetailScore(String score);
+
+  /// This flight supplies the pilot's round score.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts for the round'**
+  String get reFlightDetailCounts;
+
+  /// This flight does not supply the pilot's round score.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not count'**
+  String get reFlightDetailNotCounted;
+
+  /// The pilot was awarded this re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Claimed the re-flight'**
+  String get reFlightDetailClaimed;
+
+  /// The pilot flew this re-flight without being awarded it.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not claim the re-flight'**
+  String get reFlightDetailNotClaimed;
+
+  /// The re-flight detail view when none of the pilot's flights has a calculated result.
+  ///
+  /// In en, this message translates to:
+  /// **'No flight of this pilot has a result yet.'**
+  String get reFlightDetailNoFlights;
+
+  /// Heading over the round's re-flights in the re-flight detail view.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-flights of this round'**
+  String get reFlightDetailReFlightsHeading;
+
+  /// Names a re-flight by its source group and re-flight number.
+  ///
+  /// In en, this message translates to:
+  /// **'Group {source}, Re-Flight {number}'**
+  String reFlightDetailLine(String source, int number);
+
+  /// A move-to-group re-flight and the group it flies in.
+  ///
+  /// In en, this message translates to:
+  /// **'moved into Group {group}'**
+  String reFlightTypeMoveToGroup(String group);
+
+  /// A whole-group re-flight and the group it flies as.
+  ///
+  /// In en, this message translates to:
+  /// **'whole group flown again as Group {group}'**
+  String reFlightTypeReflyGroup(String group);
+
+  /// A random draw re-flight and the group it flies as.
+  ///
+  /// In en, this message translates to:
+  /// **'random draw, flown as Group {group}'**
+  String reFlightTypeRandomDraw(String group);
+
+  /// A re-flight that is not yet ready to fly.
+  ///
+  /// In en, this message translates to:
+  /// **'being arranged'**
+  String get reFlightStatusPending;
+
+  /// A re-flight whose group is set and has not flown.
+  ///
+  /// In en, this message translates to:
+  /// **'ready to fly'**
+  String get reFlightStatusReady;
+
+  /// A re-flight whose flights are all scored.
+  ///
+  /// In en, this message translates to:
+  /// **'flown'**
+  String get reFlightStatusFinalized;
+
+  /// A cancelled re-flight, ignored in results.
+  ///
+  /// In en, this message translates to:
+  /// **'cancelled'**
+  String get reFlightStatusCancelled;
+
+  /// In the re-flight list: the pilot of the detail view claimed this re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'This pilot was awarded it'**
+  String get reFlightDetailPilotClaimed;
 
   /// Tooltip of the row three-dot menu.
   ///
@@ -12950,6 +13106,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'* = dropped round (shaded)'**
   String get standingsKeyDropped;
+
+  /// Key line for the dagger on a round score the pilot received as the claimant of a re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'† = score as the claimant of a re-flight'**
+  String get standingsKeyClaimant;
+
+  /// Key line for the double dagger on a round score of a pilot who did not claim the re-flight and whose round score improved because the re-flight score was higher.
+  ///
+  /// In en, this message translates to:
+  /// **'‡ = score improved because the re-flight counted'**
+  String get standingsKeyImproved;
 
   /// Key line for a no-score cell.
   ///

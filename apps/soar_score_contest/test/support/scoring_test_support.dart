@@ -69,6 +69,10 @@ class ScoringServer {
   final MatrixServer matrixServer;
   final Map<Id, OfficialScore> _score;
 
+  /// The calculated results served for a round, by ordinal; a round without
+  /// an entry answers "not calculated" as before.
+  final Map<int, RoundResults> roundResults = {};
+
   /// When set, every read answers with this status instead of the data.
   int? readFailure;
 
@@ -715,6 +719,8 @@ class ScoringServer {
       return answer;
     }
     if (request.method == 'GET' && path.contains('/results/rounds/')) {
+      final served = roundResults[int.tryParse(path.split('/').last)];
+      if (served != null) return _json(served.toJson());
       return _json({
         'error': {'code': 'not_calculated', 'message': 'none'},
       }, 400);

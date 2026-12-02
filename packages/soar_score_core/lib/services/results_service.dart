@@ -1,12 +1,16 @@
 import '../enums/discipline_type.dart';
 import '../enums/flight_outcome.dart';
+import '../enums/re_flight_participant_role.dart';
 import '../errors/contest_state_error.dart';
 import '../errors/entity_not_found_error.dart';
 import '../models/contest/contest.dart';
 import '../models/contest/contest_configuration_revision.dart';
 import '../models/contest/core_options.dart';
 import '../models/id.dart';
+import '../models/matrix/matrix_assignment.dart';
 import '../models/matrix/matrix_revision.dart';
+import '../models/matrix/re_flight.dart';
+import '../models/matrix/re_flight_participant.dart';
 import '../models/matrix/round.dart';
 import '../models/results/flight_result.dart';
 import '../models/results/participation_standing.dart';
@@ -18,7 +22,9 @@ import '../scoring/recalculation/f5j_recalculation.dart';
 import '../scoring/recalculation/recalculate_f5j_contest.dart';
 import 'contest_results.dart';
 import 'f5j_results_input.dart';
+import 'reflight_claims.dart';
 import 'round_flight_result.dart';
+import 'round_re_flight.dart';
 import 'round_results.dart';
 
 /// Calculates and serves the results of a contest: flight results, pilot
@@ -109,31 +115,52 @@ class ResultsService {
     if (round == null) {
       throw ArgumentError.value(ordinal, 'ordinal', 'no such round');
     }
-    final groupOf = {
-      for (final assignment
-          in await repository.matrixAssignmentRepository.listLiveForRound(
-            round.id,
-          ))
-        assignment.id: assignment.group,
+    final live = await repository.matrixAssignmentRepository.listLiveForRound(
+      round.id,
+    );
+    final assignmentOf = {
+      for (final assignment in live) assignment.id: assignment,
     };
     final placeholders = {
       for (final placeholder
           in await repository.scorePlaceholderRepository.listForAssignments(
-            groupOf.keys,
+            assignmentOf.keys,
           ))
         placeholder.id: placeholder,
     };
+    // One read of the contest's re-flights (and, when there are any, of
+    // their participants) serves the claims and the detail list alike.
+    final reFlights = [
+      for (final reFlight in await repository.reFlightRepository.listForContest(
+        contestId,
+      ))
+        if (reFlight.creditedRoundId == round.id) reFlight,
+    ];
+    final participants = reFlights.isEmpty
+        ? const <ReFlightParticipant>[]
+        : await repository.reFlightParticipantRepository.listForContest(
+            contestId,
+          );
+    final claims = ReflightClaims.of(reFlights, participants);
     final flights = <RoundFlightResult>[];
     FlightResult? first;
     for (final result in await repository.flightResultRepository.listForRound(
       contestId,
       round.id,
     )) {
-      final group =
-          groupOf[placeholders[result.scorePlaceholderId]?.assignmentId];
-      if (group == null) continue;
+      final assignment =
+          assignmentOf[placeholders[result.scorePlaceholderId]?.assignmentId];
+      if (assignment == null) continue;
       first ??= result;
-      flights.add(RoundFlightResult(group: group, result: result));
+      flights.add(
+        RoundFlightResult(
+          group: assignment.group,
+          result: result,
+          flightSequence: assignment.flightSequence,
+          reFlightId: assignment.reFlightId,
+          claimed: claims.isClaimed(assignment),
+        ),
+      );
     }
     flights.sort((a, b) {
       final byGroup = a.group.compareTo(b.group);
@@ -155,7 +182,53 @@ class ResultsService {
               computedAt: first.computedAt,
             ),
       flights: flights,
+      reFlights: _reFlightsOf(reFlights, participants, live, claims),
     );
+  }
+
+  /// The re-flights that credit the round, cancelled ones included, with who
+  /// claimed each and which flight each claim re-flies, for the detail view.
+  List<RoundReFlight> _reFlightsOf(
+    List<ReFlight> reFlights,
+    List<ReFlightParticipant> participants,
+    List<MatrixAssignment> live,
+    ReflightClaims claims,
+  ) {
+    if (reFlights.isEmpty) return const [];
+    final claimed = <Id, List<Id>>{};
+    for (final participant in participants) {
+      if (participant.role == ReFlightParticipantRole.awarded) {
+        claimed
+            .putIfAbsent(participant.reFlightId, () => [])
+            .add(participant.contestParticipationId);
+      }
+    }
+    final sources = <Id, List<Id>>{};
+    for (final assignment in live) {
+      if (assignment.reFlightId != null &&
+          assignment.sourceAssignmentId != null &&
+          claims.isClaimed(assignment)) {
+        sources
+            .putIfAbsent(assignment.reFlightId!, () => [])
+            .add(assignment.sourceAssignmentId!);
+      }
+    }
+    return [
+      for (final reFlight in reFlights)
+        RoundReFlight(
+          id: reFlight.id,
+          sequence: reFlight.sequence,
+          type: reFlight.type,
+          status: reFlight.status,
+          sourceGroup: reFlight.sourceGroup,
+          flownGroup: reFlight.flownGroup,
+          claimants: claimed[reFlight.id] ?? const [],
+          claimedSources: sources[reFlight.id] ?? const [],
+        ),
+    ]..sort((a, b) {
+      final byGroup = a.sourceGroup.compareTo(b.sourceGroup);
+      return byGroup != 0 ? byGroup : a.sequence.compareTo(b.sequence);
+    });
   }
 
   /// Recalculates every result of the contest from its official scores and
