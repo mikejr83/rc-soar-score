@@ -13,6 +13,7 @@ These documents are licensed under [CC BY 4.0](https://creativecommons.org/licen
 - [Environment Setup](environment-setup.md): tools and steps to build, run and test on a development machine.
 - [Auth0 Setup](auth0-setup.md): what to configure on the Auth0 side so the apps and server can sign people in.
 - [Translating Soar Score](translating.md): how volunteers translate the contest app (follows [ADR 0004](adr/0004-localization-approach.md)).
+- [Machine Translation Workflow](translation-workflow.md): translating with a local model and checking the result.
 - [Open Source Licences and Notices](open-source-licences.md): how the project meets the obligations of the open source software it ships.
 
 ## Deploying and releasing

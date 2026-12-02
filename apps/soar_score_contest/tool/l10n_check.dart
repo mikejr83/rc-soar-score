@@ -13,6 +13,10 @@ class ArbProblem {
   String toString() => '${isError ? 'error' : 'warning'}: $message';
 }
 
+/// Marker text that smart_arb_translator uses internally for a placeholder.
+/// It must never survive into a finished translation.
+final RegExp _leakedMarker = RegExp(r'SMART_ARB_PH_\d+__');
+
 /// Whether [key] is a message (not metadata such as `@@locale` or `@name`).
 bool isMessageKey(String key) => !key.startsWith('@');
 
@@ -265,6 +269,15 @@ List<ArbProblem> checkTranslation({
     }
     final want = _parse(english);
     final got = _parse(value);
+    if (_leakedMarker.hasMatch(value)) {
+      problems.add(
+        ArbProblem(
+          '"$key" contains a translation-tool marker '
+          '(${_leakedMarker.firstMatch(value)!.group(0)}) that was never '
+          'replaced by its placeholder',
+        ),
+      );
+    }
     if (!_balanced(value)) {
       problems.add(ArbProblem('"$key" has unbalanced braces'));
     } else {
