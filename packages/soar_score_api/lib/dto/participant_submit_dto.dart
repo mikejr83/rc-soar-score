@@ -49,6 +49,7 @@ class SubmitParticipantScoreRequest {
     required this.clientMutationId,
     required this.matrixRevision,
     required this.components,
+    this.flight,
   });
 
   factory SubmitParticipantScoreRequest.fromJson(Map<String, dynamic> json) =>
@@ -60,6 +61,11 @@ class SubmitParticipantScoreRequest {
   /// The entry fields, for example
   /// `{"time_flown": 540, "launch_height": 45, "landing": "good_50"}`.
   final Map<String, Object?> components;
+
+  /// The flight of the round the score is for (1 is the original, a
+  /// re-flight is higher), as the entry context said. Without it the server
+  /// takes the first flight of the round the pilot still has to score.
+  final int? flight;
 
   Map<String, dynamic> toJson() => _$SubmitParticipantScoreRequestToJson(this);
 }

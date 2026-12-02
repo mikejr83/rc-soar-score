@@ -7,6 +7,7 @@ import '../data/self_score_repository.dart';
 import '../data/self_score_scope.dart';
 import '../l10n/app_localizations.dart';
 import '../models/pilot_overview.dart';
+import '../models/pilot_round.dart';
 import '../router.dart';
 import '../widgets/connection_indicator.dart';
 import '../widgets/loadable_scaffold.dart';
@@ -101,6 +102,33 @@ class PilotOverviewPage extends StatelessWidget {
     }
   }
 
+  /// The card of one round. A round with a re-flight names its original
+  /// flight, so its pages do not jump to the re-flight the pilot is to score.
+  Widget _roundCard(
+    BuildContext context,
+    PilotRound round,
+    PilotOverview data,
+  ) {
+    final original = round.reFlights.isEmpty ? null : 1;
+    String entry(int? flight) =>
+        scoreEntryPath(contestId, pilotId, '${round.number}', flight: flight);
+    String results(int? flight) =>
+        groupResultsPath(contestId, pilotId, '${round.number}', flight: flight);
+    return PilotRoundCard(
+      round: round,
+      nextRound: data.nextRound,
+      onEnter: () => context.push(entry(original)),
+      // A submitted round opens its score entry page read-only; the form
+      // links on to the group results.
+      onView: () => context.push(entry(original)),
+      // Back from the group results returns here.
+      onFlightResults: () => context.push(results(original)),
+      onEnterReFlight: (reFlight) => context.push(entry(reFlight.flight)),
+      onViewReFlight: (reFlight) => context.push(entry(reFlight.flight)),
+      onReFlightResults: (reFlight) => context.push(results(reFlight.flight)),
+    );
+  }
+
   void _notYet(BuildContext context, String message) =>
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
@@ -157,22 +185,7 @@ class PilotOverviewPage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             for (final round in data.rounds) ...[
-              PilotRoundCard(
-                round: round,
-                nextRound: data.nextRound,
-                onEnter: () => context.push(
-                  scoreEntryPath(contestId, pilotId, '${round.number}'),
-                ),
-                // A submitted round opens its score entry page read-only; the
-                // form links on to the group results.
-                onView: () => context.push(
-                  scoreEntryPath(contestId, pilotId, '${round.number}'),
-                ),
-                // Back from the group results returns here.
-                onFlightResults: () => context.push(
-                  groupResultsPath(contestId, pilotId, '${round.number}'),
-                ),
-              ),
+              _roundCard(context, round, data),
               const SizedBox(height: 8),
             ],
             const Divider(height: 32),

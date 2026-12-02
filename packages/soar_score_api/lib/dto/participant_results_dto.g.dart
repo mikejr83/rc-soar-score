@@ -39,6 +39,15 @@ ParticipantGroupRowDto _$ParticipantGroupRowDtoFromJson(
         'review_pending',
         (v) => v as bool? ?? false,
       ),
+      counts: $checkedConvert('counts', (v) => v as bool? ?? true),
+      indicator: $checkedConvert(
+        'indicator',
+        (v) => $enumDecodeNullable(_$ParticipantRoundIndicatorEnumMap, v),
+      ),
+      reFlightGranted: $checkedConvert(
+        're_flight_granted',
+        (v) => v as bool? ?? false,
+      ),
     );
     return val;
   },
@@ -55,6 +64,7 @@ ParticipantGroupRowDto _$ParticipantGroupRowDtoFromJson(
     'roundScore': 'round_score',
     'zeroReason': 'zero_reason',
     'reviewPending': 'review_pending',
+    'reFlightGranted': 're_flight_granted',
   },
 );
 
@@ -75,6 +85,9 @@ Map<String, dynamic> _$ParticipantGroupRowDtoToJson(
   'round_score': instance.roundScore,
   'zero_reason': instance.zeroReason,
   'review_pending': instance.reviewPending,
+  'counts': instance.counts,
+  'indicator': _$ParticipantRoundIndicatorEnumMap[instance.indicator],
+  're_flight_granted': instance.reFlightGranted,
 };
 
 const _$ParticipantScoreStateEnumMap = {
@@ -87,6 +100,11 @@ const _$ParticipantScoreStateEnumMap = {
   ParticipantScoreState.locked: 'locked',
   ParticipantScoreState.zero: 'zero',
   ParticipantScoreState.retired: 'retired',
+};
+
+const _$ParticipantRoundIndicatorEnumMap = {
+  ParticipantRoundIndicator.claimed: 'claimed',
+  ParticipantRoundIndicator.improved: 'improved',
 };
 
 ParticipantGroupResultsDto _$ParticipantGroupResultsDtoFromJson(
@@ -120,6 +138,12 @@ ParticipantGroupResultsDto _$ParticipantGroupResultsDtoFromJson(
           unknownValue: JsonKey.nullForUndefinedEnumValue,
         ),
       ),
+      flight: $checkedConvert('flight', (v) => (v as num?)?.toInt() ?? 1),
+      reFlightNumber: $checkedConvert(
+        're_flight_number',
+        (v) => (v as num?)?.toInt(),
+      ),
+      sourceGroup: $checkedConvert('source_group', (v) => v as String?),
     );
     return val;
   },
@@ -127,6 +151,8 @@ ParticipantGroupResultsDto _$ParticipantGroupResultsDtoFromJson(
     'latestRound': 'latest_round',
     'pendingReviewAffectsPlacement': 'pending_review_affects_placement',
     'scoresBecomeOfficial': 'scores_become_official',
+    'reFlightNumber': 're_flight_number',
+    'sourceGroup': 'source_group',
   },
 );
 
@@ -141,6 +167,9 @@ Map<String, dynamic> _$ParticipantGroupResultsDtoToJson(
   'pending_review_affects_placement': instance.pendingReviewAffectsPlacement,
   'scores_become_official':
       _$OfficializationModeEnumMap[instance.scoresBecomeOfficial],
+  'flight': instance.flight,
+  're_flight_number': instance.reFlightNumber,
+  'source_group': instance.sourceGroup,
 };
 
 const _$OfficializationModeEnumMap = {
@@ -162,6 +191,18 @@ ParticipantStandingDto _$ParticipantStandingDtoFromJson(
       score: $checkedConvert('score', (v) => v as num),
       isYou: $checkedConvert('is_you', (v) => v as bool),
       tied: $checkedConvert('tied', (v) => v as bool? ?? false),
+      roundIndicators: $checkedConvert(
+        'round_indicators',
+        (v) =>
+            (v as List<dynamic>?)
+                ?.map(
+                  (e) => ParticipantRoundIndicatorDto.fromJson(
+                    e as Map<String, dynamic>,
+                  ),
+                )
+                .toList() ??
+            const [],
+      ),
     );
     return val;
   },
@@ -169,6 +210,7 @@ ParticipantStandingDto _$ParticipantStandingDtoFromJson(
     'pilotName': 'pilot_name',
     'pilotNumber': 'pilot_number',
     'isYou': 'is_you',
+    'roundIndicators': 'round_indicators',
   },
 );
 
@@ -181,6 +223,27 @@ Map<String, dynamic> _$ParticipantStandingDtoToJson(
   'score': instance.score,
   'is_you': instance.isYou,
   'tied': instance.tied,
+  'round_indicators': instance.roundIndicators,
+};
+
+ParticipantRoundIndicatorDto _$ParticipantRoundIndicatorDtoFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate('ParticipantRoundIndicatorDto', json, ($checkedConvert) {
+  final val = ParticipantRoundIndicatorDto(
+    round: $checkedConvert('round', (v) => (v as num).toInt()),
+    indicator: $checkedConvert(
+      'indicator',
+      (v) => $enumDecode(_$ParticipantRoundIndicatorEnumMap, v),
+    ),
+  );
+  return val;
+});
+
+Map<String, dynamic> _$ParticipantRoundIndicatorDtoToJson(
+  ParticipantRoundIndicatorDto instance,
+) => <String, dynamic>{
+  'round': instance.round,
+  'indicator': _$ParticipantRoundIndicatorEnumMap[instance.indicator]!,
 };
 
 ParticipantOverallResultsDto _$ParticipantOverallResultsDtoFromJson(

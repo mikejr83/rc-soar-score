@@ -15,7 +15,7 @@ final _logger = Logger('ParticipantScores');
 /// participant routes (`/api/v1/self-scoring`):
 ///
 /// - `POST /rounds/{round}/scores` stores the preliminary score the pilot of the session
-///   enters for one of their own rounds (201 with a
+///   enters for one of their own rounds (a re-flight is named by `flight`) (201 with a
 ///   [SubmitParticipantScoreResponse]). The pilot and the slot come from the
 ///   session, never from the body. A repeat of the same `client_mutation_id`
 ///   answers the first acceptance (200). A refusal answers a
@@ -56,6 +56,7 @@ void addParticipantScoreRoutes(
         matrixRevision: body.matrixRevision,
         components: body.components,
         sourceDevice: _sourceDevice(request),
+        flight: body.flight,
       );
       final name = await _pilotName(repository, principal);
       return _json(

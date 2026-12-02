@@ -25,6 +25,7 @@ SubmitParticipantScoreRequest _$SubmitParticipantScoreRequestFromJson(
         'components',
         (v) => v as Map<String, dynamic>,
       ),
+      flight: $checkedConvert('flight', (v) => (v as num?)?.toInt()),
     );
     return val;
   },
@@ -40,6 +41,7 @@ Map<String, dynamic> _$SubmitParticipantScoreRequestToJson(
   'client_mutation_id': instance.clientMutationId,
   'matrix_revision': instance.matrixRevision,
   'components': instance.components,
+  'flight': instance.flight,
 };
 
 ParticipantScoreDto _$ParticipantScoreDtoFromJson(Map<String, dynamic> json) =>

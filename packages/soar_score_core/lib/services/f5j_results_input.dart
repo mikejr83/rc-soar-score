@@ -24,6 +24,7 @@ class ScoredSlot {
     required this.placeholder,
     this.officialScore,
     this.attempt,
+    this.claimed = false,
   }) : assert(
          (officialScore == null) != (attempt == null),
          'a scored flight has an official score or a preliminary attempt',
@@ -38,6 +39,9 @@ class ScoredSlot {
 
   /// The attempt a preliminary score comes from; null for an official one.
   final ScoreAttempt? attempt;
+
+  /// The pilot was awarded this re-flight (the claimant).
+  final bool claimed;
 
   /// True when no official score exists and the flight counts on a pilot's
   /// submitted attempt.
@@ -164,6 +168,7 @@ class F5jResultsInput {
             placeholder: placeholder!,
             officialScore: score.official,
             attempt: score.attempt,
+            claimed: claims.isClaimed(assignment),
           ),
         );
         final components = scored.last.components;

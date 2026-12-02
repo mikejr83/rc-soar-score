@@ -36,6 +36,7 @@ extension ParticipantScoresService on ScoresService {
     required int matrixRevision,
     required Map<String, Object?> components,
     String? sourceDevice,
+    int? flight,
   }) => repository.officialScoreRepository.withContestGate(
     access.contestId,
     () async {
@@ -46,6 +47,7 @@ extension ParticipantScoresService on ScoresService {
         matrixRevision: matrixRevision,
         components: components,
         sourceDevice: sourceDevice,
+        flight: flight,
       );
       final stored = await submit();
       // The submission may complete its round or group. The acceptances and
@@ -82,6 +84,7 @@ extension ParticipantScoresService on ScoresService {
     required int matrixRevision,
     required Map<String, Object?> components,
     String? sourceDevice,
+    int? flight,
   }) async {
     final contest = await _requireContest(access.contestId);
     final context = await _configuration(contest);
@@ -94,7 +97,7 @@ extension ParticipantScoresService on ScoresService {
     if (earlier != null) {
       return _participantReplay(access, round, context, earlier, components);
     }
-    final slot = await _participantSlot(access, round);
+    final slot = await _participantSlot(access, round, flight);
 
     final revision = await repository.matrixRevisionRepository.findById(
       slot.assignment.matrixRevisionId,
@@ -121,7 +124,7 @@ extension ParticipantScoresService on ScoresService {
         accepted: await _accepted(context, slot, round),
       );
     }
-    final next = await _nextParticipantRound(access, round);
+    final next = await _nextParticipantRound(access, slot.assignment);
     if (next.earlierUnscored != null) {
       throw ParticipantSubmissionRefusal(
         409,
@@ -239,63 +242,66 @@ extension ParticipantScoresService on ScoresService {
       enteredAt: attempt.acceptedAt,
       calculated: calculated,
       authority: Authority.participant,
-      nextRound: (await _nextParticipantRound(access, round)).after,
+      nextRound: (await _nextParticipantRound(access, slot.assignment)).after,
     );
   }
 
-  /// The pilot's live flight in [round] of the current matrix.
-  Future<_Slot> _participantSlot(ParticipantAccess access, int round) async {
-    final rounds = (await repository.roundRepository.listForContest(
-      access.contestId,
-    )).where((r) => r.isCurrent && r.ordinal == round);
-    for (final r in rounds) {
-      final live = await repository.matrixAssignmentRepository.listLiveForRound(
-        r.id,
-      );
-      for (final assignment in live) {
-        if (assignment.contestParticipationId != access.participationId) {
-          continue;
-        }
-        return _requireSlot(access.contestId, assignment.id);
-      }
-    }
-    throw EntityNotFoundError(
-      entityType: 'Round',
-      entityId: access.participationId,
-    );
-  }
-
-  /// The rounds around [round] for the pilot: [_NextRound.earlierUnscored] is
-  /// the first earlier round without a score (the pilot may not skip it) and
-  /// [_NextRound.after] the first later round without one.
-  Future<_NextRound> _nextParticipantRound(
+  /// The pilot's flight in [round] of the current matrix: the one with
+  /// flight sequence [flight], else the first the pilot still owes (the
+  /// original when nothing is owed).
+  Future<_Slot> _participantSlot(
     ParticipantAccess access,
     int round,
+    int? flight,
   ) async {
-    final rounds =
-        (await repository.roundRepository.listForContest(access.contestId))
-            .where((r) => r.isCurrent)
-            .toList()
-          ..sort((a, b) => a.ordinal.compareTo(b.ordinal));
+    final flights = await _participantFlights(access);
+    final found = flights.find(round, sequence: flight);
+    if (found == null) {
+      throw EntityNotFoundError(
+        entityType: 'Round',
+        entityId: access.participationId,
+      );
+    }
+    return _requireSlot(access.contestId, found.assignment.id);
+  }
+
+  Future<ParticipantFlights> _participantFlights(
+    ParticipantAccess access,
+  ) async => ParticipantFlights.load(
+    repository,
+    access,
+    rounds: (await repository.roundRepository.listForContest(access.contestId))
+        .where((r) => r.isCurrent)
+        .toList(),
+  );
+
+  /// The flights around [current] for the pilot, in the order they are
+  /// flown: [_NextRound.earlierUnscored] is the round of the first earlier
+  /// flight without a score (the pilot may not skip it) and
+  /// [_NextRound.after] the round of the first later flight without one. A
+  /// flight a claimed re-flight replaces does not have to be scored.
+  Future<_NextRound> _nextParticipantRound(
+    ParticipantAccess access,
+    MatrixAssignment current,
+  ) async {
+    final flights = await _participantFlights(access);
+    final here = flights.flights
+        .where((f) => f.assignment.id == current.id)
+        .firstOrNull;
+    if (here == null) return const _NextRound(null, null);
     int? earlier;
     int? after;
-    for (final r in rounds) {
-      if (r.ordinal == round) continue;
-      if (access.participation.hasRetiredBy(r.ordinal)) continue;
-      final live = await repository.matrixAssignmentRepository.listLiveForRound(
-        r.id,
-      );
-      final mine = live
-          .where((a) => a.contestParticipationId == access.participationId)
-          .firstOrNull;
-      if (mine == null) continue;
-      final placeholder = await repository.scorePlaceholderRepository
-          .findForAssignment(mine.id);
-      if (placeholder == null || placeholder.scoreRevision > 0) continue;
-      if (r.ordinal < round) {
-        earlier ??= r.ordinal;
+    for (final f in flights.flights) {
+      if (f.assignment.id == current.id) continue;
+      if (access.participation.hasRetiredBy(f.round.ordinal)) continue;
+      if (!f.owesScore) continue;
+      final before =
+          f.round.ordinal < here.round.ordinal ||
+          (f.round.ordinal == here.round.ordinal && f.sequence < here.sequence);
+      if (before) {
+        earlier ??= f.round.ordinal;
       } else {
-        after ??= r.ordinal;
+        after ??= f.round.ordinal;
       }
     }
     return _NextRound(earlier, after);
@@ -355,7 +361,7 @@ extension ParticipantScoresService on ScoresService {
       enteredAt: earlier.acceptedAt,
       calculated: await _calculate(context, earlier.rawComponents),
       authority: Authority.participant,
-      nextRound: (await _nextParticipantRound(access, round)).after,
+      nextRound: (await _nextParticipantRound(access, assignment)).after,
       replayed: true,
       isOfficial: accepted,
     );

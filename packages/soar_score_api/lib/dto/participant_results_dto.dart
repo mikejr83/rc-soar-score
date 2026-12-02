@@ -27,6 +27,9 @@ class ParticipantGroupRowDto {
     this.roundScore,
     this.zeroReason,
     this.reviewPending = false,
+    this.counts = true,
+    this.indicator,
+    this.reFlightGranted = false,
   });
 
   factory ParticipantGroupRowDto.fromJson(Map<String, dynamic> json) =>
@@ -54,6 +57,17 @@ class ParticipantGroupRowDto {
   final String? zeroReason;
   final bool reviewPending;
 
+  /// False when the pilot's round score is another flight of the round, so
+  /// this flight is struck through and greyed.
+  final bool counts;
+
+  /// The footer indicator of the round score, when a re-flight is involved.
+  final ParticipantRoundIndicator? indicator;
+
+  /// The pilot claimed a re-flight of this flight: the row reads "Re-Flight
+  /// granted to pilot" in place of the score pieces.
+  final bool reFlightGranted;
+
   Map<String, dynamic> toJson() => _$ParticipantGroupRowDtoToJson(this);
 }
 
@@ -73,6 +87,9 @@ class ParticipantGroupResultsDto {
     required this.rows,
     this.pendingReviewAffectsPlacement = false,
     this.scoresBecomeOfficial,
+    this.flight = 1,
+    this.reFlightNumber,
+    this.sourceGroup,
   });
 
   factory ParticipantGroupResultsDto.fromJson(Map<String, dynamic> json) =>
@@ -96,6 +113,14 @@ class ParticipantGroupResultsDto {
   @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
   final OfficializationMode? scoresBecomeOfficial;
 
+  /// The flight of the pilot (1 for the original) whose group this is.
+  final int flight;
+
+  /// Set when the group is a group of its own of a draw or whole-group
+  /// re-flight: its heading reads "Group {sourceGroup} Re-Flight {number}".
+  final int? reFlightNumber;
+  final String? sourceGroup;
+
   Map<String, dynamic> toJson() => _$ParticipantGroupResultsDtoToJson(this);
 }
 
@@ -113,6 +138,7 @@ class ParticipantStandingDto {
     required this.score,
     required this.isYou,
     this.tied = false,
+    this.roundIndicators = const [],
   });
 
   factory ParticipantStandingDto.fromJson(Map<String, dynamic> json) =>
@@ -125,7 +151,32 @@ class ParticipantStandingDto {
   final bool isYou;
   final bool tied;
 
+  /// The rounds counted in [score] whose round score involved a re-flight,
+  /// with the indicator of each.
+  final List<ParticipantRoundIndicatorDto> roundIndicators;
+
   Map<String, dynamic> toJson() => _$ParticipantStandingDtoToJson(this);
+}
+
+/// The re-flight indicator of one round score of a pilot.
+@JsonSerializable(
+  checked: true,
+  fieldRename: FieldRename.snake,
+  includeIfNull: true,
+)
+class ParticipantRoundIndicatorDto {
+  const ParticipantRoundIndicatorDto({
+    required this.round,
+    required this.indicator,
+  });
+
+  factory ParticipantRoundIndicatorDto.fromJson(Map<String, dynamic> json) =>
+      _$ParticipantRoundIndicatorDtoFromJson(json);
+
+  final int round;
+  final ParticipantRoundIndicator indicator;
+
+  Map<String, dynamic> toJson() => _$ParticipantRoundIndicatorDtoToJson(this);
 }
 
 /// The answer to `GET /api/v1/self-scoring/results?round={n}`: overall

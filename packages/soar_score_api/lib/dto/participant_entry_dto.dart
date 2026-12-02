@@ -120,6 +120,8 @@ class ParticipantEntryContextDto {
     required this.landingTable,
     this.allowsMotorRestart = true,
     this.submittedScore,
+    this.flight = 1,
+    this.reFlight,
   });
 
   factory ParticipantEntryContextDto.fromJson(Map<String, dynamic> json) =>
@@ -152,6 +154,13 @@ class ParticipantEntryContextDto {
   /// The score the flight already has, so the form can show what was
   /// entered. Null while the flight has no score.
   final ParticipantScoreDto? submittedScore;
+
+  /// The flight's order within the round: 1 for the original, higher for a
+  /// re-flight. The score is submitted with it.
+  final int flight;
+
+  /// Set when the flight is a re-flight, so the entry screen can say so.
+  final ParticipantReFlightDto? reFlight;
 
   Map<String, dynamic> toJson() => _$ParticipantEntryContextDtoToJson(this);
 }

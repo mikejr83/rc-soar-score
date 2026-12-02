@@ -178,6 +178,9 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
           clientMutationId: submission.clientMutationId,
           matrixRevision: submission.matrixRevision,
           components: submission.components,
+          // The original flight is the default, so an older server that does
+          // not know flights is not sent one.
+          flight: submission.flight == 1 ? null : submission.flight,
         ),
       );
       final score = answer.score.flightScore;
@@ -534,15 +537,63 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
             lane: round.lane,
             status: _status(round, scoringOpen: open),
             unavailableReason: open ? null : _accessReason(dto.access.code),
-            enteredBy: switch (round.enteredBy) {
-              null => null,
-              final name when name == you => 'you',
-              final name => name,
-            },
+            enteredBy: _enteredBy(round.enteredBy, you),
+            replacedByReFlight: round.replacedByReFlight,
+            reFlights: [
+              for (final reFlight in round.reFlights)
+                _reFlight(reFlight, you: you, scoringOpen: open),
+            ],
+            roundScore: round.roundScore == null
+                ? null
+                : ScoreFormat.score(round.roundScore!),
+            roundIndicator: _indicator(round.roundScoreIndicator),
+            roundScorePreliminary: round.roundScorePreliminary,
           ),
       ],
     );
   }
+
+  static String? _enteredBy(String? name, String you) => switch (name) {
+    null => null,
+    _ when name == you => 'you',
+    _ => name,
+  };
+
+  static RoundIndicator? _indicator(ParticipantRoundIndicator? indicator) =>
+      switch (indicator) {
+        null => null,
+        ParticipantRoundIndicator.claimed => RoundIndicator.claimed,
+        ParticipantRoundIndicator.improved => RoundIndicator.improved,
+      };
+
+  PilotReFlight _reFlight(
+    ParticipantReFlightDto dto, {
+    required String you,
+    required bool scoringOpen,
+  }) => PilotReFlight(
+    kind: switch (dto.type) {
+      ParticipantReFlightType.moveToGroup => ReFlightKind.moveToGroup,
+      ParticipantReFlightType.randomDraw => ReFlightKind.randomDraw,
+      ParticipantReFlightType.reflyEntireGroup => ReFlightKind.reflyEntireGroup,
+    },
+    role: switch (dto.role) {
+      ParticipantReFlightRole.claimant => ReFlightRole.claimant,
+      ParticipantReFlightRole.selected => ReFlightRole.selected,
+    },
+    sourceGroup: dto.sourceGroup,
+    number: dto.number,
+    group: dto.group,
+    flight: dto.flightSequence,
+    lane: dto.lane,
+    status: dto.state == null
+        ? null
+        : _statusOfState(
+            dto.state!,
+            isNextToScore: dto.isNextToScore,
+            scoringOpen: scoringOpen,
+          ),
+    enteredBy: _enteredBy(dto.enteredBy, you),
+  );
 
   /// The server's state for the round decides the status. Closed access only
   /// affects rounds that have no score yet: a score that is already in stays
@@ -550,8 +601,18 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
   PilotRoundStatus _status(
     ParticipantRoundDto round, {
     required bool scoringOpen,
+  }) => _statusOfState(
+    round.state,
+    isNextToScore: round.isNextToScore,
+    scoringOpen: scoringOpen,
+  );
+
+  PilotRoundStatus _statusOfState(
+    ParticipantScoreState state, {
+    required bool isNextToScore,
+    required bool scoringOpen,
   }) {
-    return switch (round.state) {
+    return switch (state) {
       ParticipantScoreState.submitted ||
       ParticipantScoreState.official ||
       ParticipantScoreState.zero => PilotRoundStatus.submitted,
@@ -562,7 +623,7 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
       ParticipantScoreState.notEntered || ParticipantScoreState.draft =>
         !scoringOpen
             ? PilotRoundStatus.locked
-            : round.isNextToScore
+            : isNextToScore
             ? PilotRoundStatus.nextToScore
             : PilotRoundStatus.upcoming,
     };
@@ -578,11 +639,20 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
   Future<EntryContext> entryContext(
     String contestId,
     String pilotId,
-    int round,
-  ) => _read(() async {
+    int round, {
+    int? flight,
+  }) => _read(() async {
     final session = _session();
-    final entry = await _client.participantEntryContext(round);
+    final entry = await _client.participantEntryContext(round, flight: flight);
     return EntryContext(
+      flight: entry.flight,
+      reFlight: entry.reFlight == null
+          ? null
+          : _reFlight(
+              entry.reFlight!,
+              you: session.pilotName,
+              scoringOpen: true,
+            ),
       pilotName: session.pilotName,
       pilotNumber: session.pilotNumber,
       round: entry.round,
@@ -633,11 +703,15 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
   Future<GroupResults> groupResults(
     String contestId,
     String pilotId,
-    int round,
-  ) => _read(() async {
+    int round, {
+    int? flight,
+  }) => _read(() async {
     final session = _session();
-    final group = await _client.participantGroupResults(round);
+    final group = await _client.participantGroupResults(round, flight: flight);
     return GroupResults(
+      flight: group.flight,
+      reFlightNumber: group.reFlightNumber,
+      sourceGroup: group.sourceGroup,
       contestName: session.contestName,
       round: group.round,
       group: group.group,
@@ -675,6 +749,9 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
       zeroReason: row.zeroReason?.toLowerCase(),
       isYou: row.isYou,
       reviewPending: row.reviewPending,
+      counts: row.counts,
+      indicator: _indicator(row.indicator),
+      reFlightGranted: row.reFlightGranted,
     );
   }
 
@@ -707,6 +784,7 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
                   score: ScoreFormat.score(line.score),
                   isYou: line.isYou,
                   tied: line.tied,
+                  indicators: _indicatorRounds(line.roundIndicators),
                 ),
             ],
             // Absent in the first field release, which has no teams.
@@ -723,4 +801,16 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
           ),
         );
       });
+
+  /// The rounds each indicator stands for, in round order.
+  static Map<RoundIndicator, List<int>> _indicatorRounds(
+    List<ParticipantRoundIndicatorDto> dtos,
+  ) {
+    final rounds = <RoundIndicator, List<int>>{};
+    for (final dto in dtos) {
+      final indicator = _indicator(dto.indicator)!;
+      rounds.putIfAbsent(indicator, () => []).add(dto.round);
+    }
+    return rounds;
+  }
 }

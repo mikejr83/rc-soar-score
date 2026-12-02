@@ -2,6 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soar_score_ui/soar_score_ui.dart';
 
+import '../l10n/app_localizations.dart';
+import '../l10n/re_flight_labels.dart';
+import '../models/pilot_round.dart';
 import '../models/results_snapshot.dart';
 import '../models/results_view.dart';
 import '../router.dart';
@@ -34,6 +37,7 @@ class _ResultsBodyState extends State<ResultsBody> {
         isYou: line.isYou,
         youLabel: _teams ? '(your team)' : '(you)',
         tied: line.tied,
+        indicators: line.indicators,
       ),
   ];
 
@@ -46,6 +50,7 @@ class _ResultsBodyState extends State<ResultsBody> {
     final snapshot = data.snapshot;
     final round = snapshot.round;
     final isLatest = data.isLatest;
+    final lines = _teams ? snapshot.teams : snapshot.pilots;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -175,8 +180,18 @@ class _ResultsBodyState extends State<ResultsBody> {
         const SizedBox(height: 8),
         StandingsTable(
           nameHeader: _teams ? 'Team' : 'Pilot',
-          rows: _rows(_teams ? snapshot.teams : snapshot.pilots),
+          rows: _rows(lines),
         ),
+        // A legend for each indicator the table uses.
+        for (final indicator in RoundIndicator.values)
+          if (lines.any((line) => line.indicators.containsKey(indicator)))
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                AppLocalizations.of(context).indicatorLegend(indicator),
+                style: theme.textTheme.bodySmall?.copyWith(color: muted),
+              ),
+            ),
         const SizedBox(height: 16),
         if (data.preliminary)
           PreliminaryNote(policy: data.policy, showReviewHold: true),

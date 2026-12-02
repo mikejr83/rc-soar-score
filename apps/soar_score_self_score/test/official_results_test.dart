@@ -27,9 +27,15 @@ class _Repository extends SampleSelfScoreRepository {
   Future<GroupResults> groupResults(
     String contestId,
     String pilotId,
-    int round,
-  ) async {
-    final data = await super.groupResults(contestId, pilotId, round);
+    int round, {
+    int? flight,
+  }) async {
+    final data = await super.groupResults(
+      contestId,
+      pilotId,
+      round,
+      flight: flight,
+    );
     return GroupResults(
       contestName: data.contestName,
       round: data.round,
@@ -267,9 +273,15 @@ class _MixedRepository extends SampleSelfScoreRepository {
   Future<GroupResults> groupResults(
     String contestId,
     String pilotId,
-    int round,
-  ) async {
-    final data = await super.groupResults(contestId, pilotId, round);
+    int round, {
+    int? flight,
+  }) async {
+    final data = await super.groupResults(
+      contestId,
+      pilotId,
+      round,
+      flight: flight,
+    );
     return GroupResults(
       contestName: data.contestName,
       round: data.round,

@@ -11,6 +11,9 @@ class GroupResults {
     required this.rows,
     this.policy,
     this.preliminary = true,
+    this.flight = 1,
+    this.reFlightNumber,
+    this.sourceGroup,
   });
 
   final String contestName;
@@ -26,6 +29,20 @@ class GroupResults {
 
   /// False once every score in the results is official.
   final bool preliminary;
+
+  /// The flight of the pilot (1 for the original) whose group this is.
+  final int flight;
+
+  /// Set when the group is a group of its own of a draw or whole-group
+  /// re-flight: it is headed "Group {sourceGroup} Re-Flight {number}".
+  final int? reFlightNumber;
+  final String? sourceGroup;
+
+  /// True when the group is headed with its re-flight number.
+  bool get isReFlightGroup => reFlightNumber != null && sourceGroup != null;
+
+  /// True when a round score in the group is an indicator's.
+  bool get hasIndicators => rows.any((row) => row.indicator != null);
 
   /// True when a flight in the group is held by an open review.
   bool get hasReviewHold => rows.any((row) => row.reviewPending);

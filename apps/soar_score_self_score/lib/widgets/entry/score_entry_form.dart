@@ -8,6 +8,7 @@ import '../../data/score_changes.dart';
 import '../../data/self_score_repository.dart';
 import '../../data/self_score_scope.dart';
 import '../../l10n/app_localizations.dart';
+import '../../l10n/re_flight_labels.dart';
 import '../../models/entry_context.dart';
 import '../../models/landing_result.dart';
 import '../../models/score_submission.dart';
@@ -98,6 +99,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
         widget.contestId,
         widget.pilotId,
         widget.data.round,
+        flight: widget.data.flight,
       );
       _phase = _Phase.accepted;
       if (widget.data.submittedScore case final stored?) _showStored(stored);
@@ -107,6 +109,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
       widget.contestId,
       widget.pilotId,
       widget.data.round,
+      flight: widget.data.flight,
     );
     if (draft == null) return;
     _time.text = draft.time;
@@ -161,6 +164,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
       widget.contestId,
       widget.pilotId,
       widget.data.round,
+      flight: widget.data.flight,
       ScoreDraft(
         time: _time.text,
         height: _height.text,
@@ -301,6 +305,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
           matrixRevision: pending.matrixRevision,
           clientMutationId: pending.mutationId,
           components: components,
+          flight: widget.data.flight,
         ),
       );
       if (!mounted) return;
@@ -332,7 +337,12 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
           }
       }
       if (_submitted) {
-        drafts.clear(widget.contestId, widget.pilotId, widget.data.round);
+        drafts.clear(
+          widget.contestId,
+          widget.pilotId,
+          widget.data.round,
+          flight: widget.data.flight,
+        );
       }
     } on SelfScoreOfflineException {
       if (!mounted) return;
@@ -485,6 +495,32 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
           ),
         ),
         const SizedBox(height: 16),
+        if (widget.data.reFlight != null) ...[
+          Row(
+            children: [
+              StatusChip(
+                label: l10n.reFlightChip,
+                icon: Icons.replay,
+                style: StatusChipStyle.filled,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  l10n.reFlightGroup(widget.data.reFlight!),
+                  style: theme.textTheme.titleMedium,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            l10n.reFlightEntryNotice,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
         if (_submitted) ...[
           const Align(
             alignment: Alignment.centerLeft,
@@ -745,6 +781,10 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
                 widget.contestId,
                 widget.pilotId,
                 '${widget.data.round}',
+                // A re-flight's results are those of its own group.
+                flight: widget.data.reFlight == null
+                    ? null
+                    : widget.data.flight,
               ),
             ),
             child: Text(l10n.seeGroupResults),

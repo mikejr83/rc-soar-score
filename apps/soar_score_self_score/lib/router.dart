@@ -36,13 +36,30 @@ String resultsPath(String contestId, {int? asOfRound}) =>
     '/contests/$contestId/results${asOfRound == null ? '' : '?round=$asOfRound'}';
 String pilotPath(String contestId, String pilotId) =>
     '/contests/$contestId/pilots/$pilotId';
-String scoreEntryPath(String contestId, String pilotId, String roundId) =>
+String _roundPath(String contestId, String pilotId, String roundId) =>
     '/contests/$contestId/pilots/$pilotId/rounds/$roundId';
 
+/// The query that names a flight of a round: 1 is the original, a re-flight
+/// is higher. Left out, the page shows the flight the pilot has to score
+/// next.
+String _flightQuery(int? flight) => flight == null ? '' : '?flight=$flight';
+
+String scoreEntryPath(
+  String contestId,
+  String pilotId,
+  String roundId, {
+  int? flight,
+}) => '${_roundPath(contestId, pilotId, roundId)}${_flightQuery(flight)}';
+
 /// Group results for a round. Not in the spec's route table; the spec shows
-/// them under score entry, and this gives them an address.
-String groupResultsPath(String contestId, String pilotId, String roundId) =>
-    '${scoreEntryPath(contestId, pilotId, roundId)}/group';
+/// them under score entry, and this gives them an address. A round with a
+/// re-flight has a group for each flight.
+String groupResultsPath(
+  String contestId,
+  String pilotId,
+  String roundId, {
+  int? flight,
+}) => '${_roundPath(contestId, pilotId, roundId)}/group${_flightQuery(flight)}';
 
 final router = GoRouter(
   routes: [
@@ -143,6 +160,7 @@ final router = GoRouter(
                     contestId: state.pathParameters['contestId']!,
                     pilotId: state.pathParameters['pilotId']!,
                     roundId: state.pathParameters['roundId']!,
+                    flight: _flightOf(state),
                   ),
                   routes: [
                     GoRoute(
@@ -151,6 +169,7 @@ final router = GoRouter(
                         contestId: state.pathParameters['contestId']!,
                         pilotId: state.pathParameters['pilotId']!,
                         roundId: state.pathParameters['roundId']!,
+                        flight: _flightOf(state),
                       ),
                     ),
                   ],
@@ -163,3 +182,7 @@ final router = GoRouter(
     ),
   ],
 );
+
+/// The flight a round address names, when it names one.
+int? _flightOf(GoRouterState state) =>
+    int.tryParse(state.uri.queryParameters['flight'] ?? '');

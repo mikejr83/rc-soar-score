@@ -214,8 +214,9 @@ class SampleSelfScoreRepository implements SelfScoreRepository {
   Future<EntryContext> entryContext(
     String contestId,
     String pilotId,
-    int round,
-  ) async {
+    int round, {
+    int? flight,
+  }) async {
     _requireContest(contestId);
     final rounds = SampleData.pilotRounds;
     if (round < 1 || round > rounds.length) {
@@ -241,8 +242,9 @@ class SampleSelfScoreRepository implements SelfScoreRepository {
   Future<GroupResults> groupResults(
     String contestId,
     String pilotId,
-    int round,
-  ) async {
+    int round, {
+    int? flight,
+  }) async {
     _requireContest(contestId);
     final rounds = SampleData.pilotRounds;
     if (round < 1 || round > rounds.length) {

@@ -141,5 +141,33 @@ Future<void> phase6Results(
         );
       },
     );
+    await journey.step('A re-flight of the group is on the overview', () async {
+      // The pilot is awarded a re-flight of their group of round 1: the card
+      // says why, and each of the two groups has its own View Results.
+      final letter = String.fromCharCode(
+        'A'.codeUnitAt(0) + contest.groupOf(pilot, 1) - 1,
+      );
+      await contest.awardReFlight(
+        [pilot],
+        round: 1,
+        group: contest.groupOf(pilot, 1),
+      );
+      // Leave sideways, so the overview is read again.
+      await openPath(tester, resultsPath(contest.id));
+      await openPath(tester, pilotPath(contest.id, pilotId));
+      await pumpUntilFound(
+        tester,
+        find.text('Re-Flight granted for Group $letter'),
+      );
+      expect(find.text('View Results'), findsWidgets);
+    });
+    await journey.step('The re-flight group has its own results', () async {
+      await openPath(
+        tester,
+        groupResultsPath(contest.id, pilotId, '1', flight: 2),
+      );
+      await pumpUntilFound(tester, find.text('(you)'));
+      expect(find.textContaining('Re-Flight 1 results'), findsOneWidget);
+    });
   });
 }

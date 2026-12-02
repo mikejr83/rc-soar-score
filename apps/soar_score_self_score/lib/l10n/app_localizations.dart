@@ -1174,6 +1174,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to contests'**
   String get accountBackToContests;
+
+  /// Card text on the pilot overview for the pilot awarded a re-flight that is flown by moving to a later group of the same round. {group} is the letter of the group they fly.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-Flight granted; flying Group {group}'**
+  String reFlightCardMove(String group);
+
+  /// Card text on the pilot overview for the pilot awarded a re-flight of a drawn group or of the whole group. {group} is the letter of the group that is re-flown.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-Flight granted for Group {group}'**
+  String reFlightCardClaimed(String group);
+
+  /// Card text on the pilot overview for a pilot who flies a re-flight group without having been awarded the re-flight. {group} is the letter of the group that is re-flown.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected for re-flight of Group {group}.'**
+  String reFlightCardSelected(String group);
+
+  /// Heading of a group of its own that flies a re-flight: the re-flown group and the re-flight's number.
+  ///
+  /// In en, this message translates to:
+  /// **'Group {group} Re-Flight {number}'**
+  String reFlightGroupHeading(String group, int number);
+
+  /// Heading of an ordinary group a pilot flies a re-flight in.
+  ///
+  /// In en, this message translates to:
+  /// **'Group {group}'**
+  String reFlightGroupName(String group);
+
+  /// Short label of a flight that is a re-flight, on the pilot overview and the score entry page.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-Flight'**
+  String get reFlightChip;
+
+  /// Status chip of an original flight that the pilot was granted a re-flight of: it does not have to be scored.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-Flight granted'**
+  String get reFlightGrantedChip;
+
+  /// Note on the score entry page when the flight is a re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'This flight is a re-flight. Enter its score the way you would for any round.'**
+  String get reFlightEntryNotice;
+
+  /// Note on the pilot overview under a granted re-flight whose group does not exist yet (a draw in progress).
+  ///
+  /// In en, this message translates to:
+  /// **'The group for the re-flight is still being arranged. Your director will tell you when to fly it.'**
+  String get reFlightPendingNote;
+
+  /// Button on the pilot overview under a group of a round that has a re-flight; opens the results of that group.
+  ///
+  /// In en, this message translates to:
+  /// **'View Results'**
+  String get viewResults;
+
+  /// Screen reader label of a View Results button; {group} names the group, such as Group B or Group B Re-Flight 1.
+  ///
+  /// In en, this message translates to:
+  /// **'View results of {group}'**
+  String viewResultsSemantics(String group);
+
+  /// The pilot's round score on a round with a re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Round score {score}'**
+  String reFlightRoundScore(String score);
+
+  /// The pilot's round score on a round with a re-flight while it rests on scores that are not official yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Round score {score} (preliminary)'**
+  String reFlightRoundScorePreliminary(String score);
+
+  /// Shown in the group results in place of the score pieces for a flight the pilot was granted a re-flight of.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-Flight granted to pilot'**
+  String get reFlightGrantedToPilot;
+
+  /// Note under a flight in the group results that the pilot's round score does not use (shown struck through).
+  ///
+  /// In en, this message translates to:
+  /// **'This flight does not count: the pilot\'s round score is another flight.'**
+  String get reFlightNotCounted;
+
+  /// Legend of the dagger indicator under the standings and the group results.
+  ///
+  /// In en, this message translates to:
+  /// **'† Re-flight result: the pilot claimed the re-flight and its score is the round score.'**
+  String get roundIndicatorClaimedLegend;
+
+  /// Legend of the double dagger indicator under the standings and the group results.
+  ///
+  /// In en, this message translates to:
+  /// **'‡ Improved by a re-flight: the pilot did not claim it, and the re-flight score was higher and counted.'**
+  String get roundIndicatorImprovedLegend;
+
+  /// Screen reader label of the dagger next to a score in the standings; {rounds} lists the round numbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-flight result, rounds {rounds}'**
+  String roundIndicatorClaimedSemantics(String rounds);
+
+  /// Screen reader label of the double dagger next to a score in the standings; {rounds} lists the round numbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Improved by a re-flight, rounds {rounds}'**
+  String roundIndicatorImprovedSemantics(String rounds);
 }
 
 class _AppLocalizationsDelegate

@@ -18,9 +18,15 @@ class _Repository extends SampleSelfScoreRepository {
   Future<EntryContext> entryContext(
     String contestId,
     String pilotId,
-    int round,
-  ) async {
-    final base = await super.entryContext(contestId, pilotId, round);
+    int round, {
+    int? flight,
+  }) async {
+    final base = await super.entryContext(
+      contestId,
+      pilotId,
+      round,
+      flight: flight,
+    );
     await Future<void>.delayed(const Duration(milliseconds: 50));
     final scored = round < 4;
     return EntryContext(

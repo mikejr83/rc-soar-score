@@ -185,9 +185,15 @@ class ApiClient {
   }
 
   /// `GET /api/v1/self-scoring/rounds/{round}/entry` — what the entry form
-  /// for [round] needs: the draw, the fields and the landing table.
-  Future<ParticipantEntryContextDto> participantEntryContext(int round) async {
-    final uri = _resolve('/api/v1/self-scoring/rounds/$round/entry');
+  /// for [round] needs: the draw, the fields and the landing table. [flight]
+  /// names a re-flight of the round (the original is 1); without it the
+  /// server answers the first flight the pilot still has to score.
+  Future<ParticipantEntryContextDto> participantEntryContext(
+    int round, {
+    int? flight,
+  }) async {
+    final uri = _resolve('/api/v1/self-scoring/rounds/$round/entry')
+        .replace(queryParameters: {if (flight != null) 'flight': '$flight'});
     final response = await _send('GET', uri);
     return _decode<ParticipantEntryContextDto>(
       response,
@@ -215,9 +221,14 @@ class ApiClient {
   }
 
   /// `GET /api/v1/self-scoring/rounds/{round}/group-results` — the group the
-  /// participant flew in for [round].
-  Future<ParticipantGroupResultsDto> participantGroupResults(int round) async {
-    final uri = _resolve('/api/v1/self-scoring/rounds/$round/group-results');
+  /// participant flew in for [round], or, with [flight], the group of that
+  /// flight (a re-flight of the round).
+  Future<ParticipantGroupResultsDto> participantGroupResults(
+    int round, {
+    int? flight,
+  }) async {
+    final uri = _resolve('/api/v1/self-scoring/rounds/$round/group-results')
+        .replace(queryParameters: {if (flight != null) 'flight': '$flight'});
     final response = await _send('GET', uri);
     return _decode<ParticipantGroupResultsDto>(
       response,

@@ -18,7 +18,9 @@ abstract final class GroupResultColumns {
   /// The landing points: at most three digits, e.g. `100`.
   static const double landing = 40;
   static const double raw = 56;
-  static const double score = 48;
+
+  /// Room for the score and a re-flight indicator (`863 †`).
+  static const double score = 62;
 
   /// Space between the name and the first column.
   static const double gap = 8;
@@ -76,8 +78,9 @@ class GroupResultTile extends StatelessWidget {
     };
     final numbers = BrandTypography.numbers.copyWith(
       fontWeight: row.isYou ? FontWeight.w700 : null,
+      decoration: row.counts ? null : TextDecoration.lineThrough,
     );
-    return Container(
+    final tile = Container(
       decoration: BoxDecoration(
         border: Border(
           top: BorderSide(color: scheme.outlineVariant),
@@ -104,6 +107,9 @@ class GroupResultTile extends StatelessWidget {
                       row.name,
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: emphasis,
+                        decoration: row.counts
+                            ? null
+                            : TextDecoration.lineThrough,
                       ),
                     ),
                     if (row.isYou)
@@ -130,6 +136,11 @@ class GroupResultTile extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     child: chip,
                   ),
+                if (!row.counts)
+                  Text(
+                    AppLocalizations.of(context).reFlightNotCounted,
+                    style: theme.textTheme.bodySmall?.copyWith(color: muted),
+                  ),
                 if (note != null)
                   Text(
                     note,
@@ -152,22 +163,53 @@ class GroupResultTile extends StatelessWidget {
             ),
           ),
           const SizedBox(width: GroupResultColumns.gap),
-          _Cell(GroupResultColumns.time, row.time, numbers),
-          _Cell(
-            GroupResultColumns.height,
-            row.height == null ? null : '${row.height} m',
-            numbers,
-          ),
-          _Cell(
-            GroupResultColumns.landing,
-            row.landing == null ? null : '${row.landing}',
-            numbers,
-          ),
-          _Cell(GroupResultColumns.raw, row.rawScore, numbers),
-          _Cell(GroupResultColumns.score, row.score, numbers),
+          if (row.reFlightGranted)
+            // A re-flight was granted of this flight: it reads so in place of
+            // the score pieces.
+            SizedBox(
+              width:
+                  GroupResultColumns.all -
+                  GroupResultColumns.name -
+                  GroupResultColumns.gap,
+              child: Text(
+                AppLocalizations.of(context).reFlightGrantedToPilot,
+                textAlign: TextAlign.right,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            )
+          else ...[
+            _Cell(GroupResultColumns.time, row.time, numbers),
+            _Cell(
+              GroupResultColumns.height,
+              row.height == null ? null : '${row.height} m',
+              numbers,
+            ),
+            _Cell(
+              GroupResultColumns.landing,
+              row.landing == null ? null : '${row.landing}',
+              numbers,
+            ),
+            _Cell(GroupResultColumns.raw, row.rawScore, numbers),
+            _Cell(
+              GroupResultColumns.score,
+              row.score == null
+                  ? null
+                  : [
+                      row.score!,
+                      if (row.indicator case final indicator?) indicator.symbol,
+                    ].join(' '),
+              numbers,
+            ),
+          ],
         ],
       ),
     );
+    // A flight the pilot's round score does not use is struck through and
+    // greyed: both, so the state never rests on colour alone.
+    if (row.counts) return tile;
+    return Opacity(opacity: 0.55, child: tile);
   }
 }
 
