@@ -226,6 +226,16 @@ void _tests(Backend backend) {
     },
   );
 
+  Future<List<SyncMutation>> chronologicalOutbox() async => [
+    for (final m in await harness.client.syncStore.pendingMutations(scope))
+      AcceptorHarness.toMutation(m),
+  ];
+
+  void expectAllAccepted(Iterable<MutationResult> results) => expect(
+    results.map((r) => r.outcome).toSet(),
+    {core.MutationOutcome.accepted},
+  );
+
   test(
     'a first upload split before the client finalization has no conflict',
     () async {
@@ -248,24 +258,65 @@ void _tests(Backend backend) {
       )) {
         await officialOnClient(flight);
       }
-      // The outbox as the client made it: the finalization is its last write.
-      final chronological = [
-        for (final m in await harness.client.syncStore.pendingMutations(scope))
-          AcceptorHarness.toMutation(m),
-      ];
+      final chronological = await chronologicalOutbox();
       final at = chronological.lastIndexWhere(
         (m) => m.entityType == 'ReFlight',
       );
       expect(at, greaterThan(0));
-      final first = chronological.sublist(0, at);
-      final second = chronological.sublist(at);
+      // Open, a data batch, and the closing exchange that carries the
+      // client's finalization.
+      final mid = at ~/ 2;
+      final out1 = await harness.exchange(
+        scope,
+        mutations: chronological.sublist(0, mid),
+        firstUpload: FirstUploadPhase.open,
+      );
+      final out2 = await harness.exchange(
+        scope,
+        mutations: chronological.sublist(mid, at),
+        firstUpload: FirstUploadPhase.open,
+      );
+      final out3 = await harness.exchange(
+        scope,
+        mutations: chronological.sublist(at),
+        firstUpload: FirstUploadPhase.finish,
+      );
 
-      final out1 = await harness.exchange(scope, mutations: first);
-      final out2 = await harness.exchange(scope, mutations: second);
+      expectAllAccepted([...out1.results, ...out2.results, ...out3.results]);
+      expect(await serverStatus(reFlight), core.ReFlightStatus.finalized);
+    },
+  );
 
-      expect([...out1.results, ...out2.results].map((r) => r.outcome).toSet(), {
-        core.MutationOutcome.accepted,
-      });
+  test(
+    'an ordinary upload split before the client finalization has no conflict',
+    () async {
+      final reFlight = await reflyOnClient();
+      await syncAll();
+      for (final flight in await flightsOf(
+        harness.clientRepository,
+        reFlight,
+      )) {
+        await officialOnClient(flight);
+      }
+      final chronological = await chronologicalOutbox();
+      final at = chronological.lastIndexWhere(
+        (m) => m.entityType == 'ReFlight',
+      );
+      expect(at, greaterThan(0));
+
+      // The server finalizes after the score batch; the client's own
+      // finalization, made on the earlier revision, follows.
+      final out1 = await harness.exchange(
+        scope,
+        mutations: chronological.sublist(0, at),
+      );
+      expect(await serverStatus(reFlight), core.ReFlightStatus.finalized);
+      final out2 = await harness.exchange(
+        scope,
+        mutations: chronological.sublist(at),
+      );
+
+      expectAllAccepted([...out1.results, ...out2.results]);
       expect(await serverStatus(reFlight), core.ReFlightStatus.finalized);
     },
   );
