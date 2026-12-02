@@ -10,6 +10,7 @@ import {
   groupTitle,
   hasRawComponents,
   headerStatus,
+  reFlightLabel,
   selectionText,
 } from "./published-contest";
 
@@ -198,5 +199,37 @@ describe("re-flights (#1085)", () => {
     expect(old.reFlightsOf(3)).toEqual([]);
     expect(old.flightGroupsOf(3)[1].flights.every((f) => f.kind === "original" && !f.isGranted)).toBe(true);
     expect(old.rowsAsOf(3).every((r) => r.roundMarks.size === 0)).toBe(true);
+  });
+
+  test("a pilot's re-flight keeps its source group when flown in another group; the lookup is by source group and number", () => {
+    const dto = fakePublication();
+    dto.matrix = {
+      rounds: [
+        {
+          round: 1,
+          re_flights: [
+            { sequence: 1, type: "refly_entire_group", source_group: 1, group: 3, status: "finalized", claimants: [] },
+            { sequence: 1, type: "refly_entire_group", source_group: 2, group: 4, status: "finalized", claimants: [] },
+          ],
+        },
+      ],
+    };
+    const flight = (pilot: string, group: number, sequence: number, reflight?: number) => ({
+      round: 1,
+      group,
+      re_flight: reflight ?? null,
+      flight_kind: reflight ? "re_flight" : "original",
+      flight_sequence: sequence,
+      pilot_key: pilot,
+      selected: sequence === 2,
+      group_score: 900,
+    });
+    dto.scores = [flight("baker", 1, 1), flight("baker", 3, 2, 1), flight("adams", 2, 1), flight("adams", 4, 2, 1)];
+    const c = new PublishedContest(dto);
+    const baker = c.pilotRoundDetail(1, "baker")!.flights[1];
+    const adams = c.pilotRoundDetail(1, "adams")!.flights[1];
+    expect([baker.group, baker.sourceGroup, baker.reflight]).toEqual([3, 1, 1]);
+    expect([adams.group, adams.sourceGroup, adams.reflight]).toEqual([4, 2, 1]);
+    expect(reFlightLabel(baker.sourceGroup!, baker.reflight!)).toBe("Group 1, re-flight 1");
   });
 });

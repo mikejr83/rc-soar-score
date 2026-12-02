@@ -1,5 +1,6 @@
 import { formatScore } from "@/lib/results/format";
 import {
+  reFlightLabel,
   reFlightStatusText,
   reFlightTypeText,
   selectionText,
@@ -8,6 +9,14 @@ import {
 } from "@/lib/results/published-contest";
 
 import styles from "./results.module.css";
+
+/** An attempt named by the group it re-flies; the group it was flown in is context. */
+function flightLabel(f: PilotRoundDetail["flights"][number]): string {
+  if (f.reflight !== undefined && f.sourceGroup !== undefined) {
+    return `${reFlightLabel(f.sourceGroup, f.reflight)} (flown in group ${f.group})`;
+  }
+  return f.kind === "move_to_group" ? `Group ${f.group} (moved)` : `Group ${f.group}`;
+}
 
 /**
  * The re-flight detail of a round: for a selected pilot who flew more than
@@ -34,10 +43,7 @@ export function ReFlightDetail({
           <ul className={styles.detailList}>
             {pilot.flights.map((f) => (
               <li key={f.sequence}>
-                <strong>
-                  Group {f.group}
-                  {f.reflight !== undefined ? `, re-flight ${f.reflight}` : ""}:
-                </strong>{" "}
+                <strong>{flightLabel(f)}:</strong>{" "}
                 {f.isGranted ? "Re-Flight granted to pilot" : `${formatScore(f.groupScore)} normalized`}
                 {" · "}
                 {selectionText(f)}
@@ -53,9 +59,7 @@ export function ReFlightDetail({
           <ul className={styles.detailList}>
             {reFlights.map((r) => (
               <li key={`${r.sourceGroup}-${r.sequence}`}>
-                <strong>
-                  Group {r.sourceGroup}, re-flight {r.sequence}
-                </strong>{" "}
+                <strong>{reFlightLabel(r.sourceGroup, r.sequence)}</strong>{" "}
                 · {reFlightTypeText(r.type)}
                 {r.group !== undefined ? `, flown in group ${r.group}` : ""} · {reFlightStatusText(r.status)}
                 {r.claimants.length > 0 ? ` · Claimed by ${r.claimants.join(", ")}` : ""}

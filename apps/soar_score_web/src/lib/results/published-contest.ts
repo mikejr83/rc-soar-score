@@ -142,7 +142,7 @@ export interface PilotRoundDetail {
   pilotKey: string;
   name: string;
   /** In flying order: the original first. */
-  flights: (FlightScoreRow & { group: number; reflight?: number })[];
+  flights: (FlightScoreRow & { group: number; reflight?: number; sourceGroup?: number })[];
 }
 
 export interface FlightGroup {
@@ -188,6 +188,9 @@ export function selectionText(f: Pick<FlightScoreRow, "selection" | "isSelected"
       return f.isSelected ? "Counts" : "Does not count";
   }
 }
+
+/** "Group 1, re-flight 2": the group a re-flight re-flies and its number, never the group it was flown in. */
+export const reFlightLabel = (sourceGroup: number, sequence: number) => `Group ${sourceGroup}, re-flight ${sequence}`;
 
 export const reFlightTypeText = (type: string) =>
   type === "refly_entire_group"
@@ -274,6 +277,8 @@ export class PublishedContest {
   private readonly participants = new Map<string, JsonMap>();
   private readonly scores = new Map<string, JsonMap>();
   private readonly reFlights = new Map<number, JsonMap[]>();
+  /** The source group of a re-flight, by round, number and the group it was flown in. */
+  private readonly sourceGroups = new Map<string, number>();
   private readonly flights = new Map<number, JsonMap[]>();
   private readonly standings = new Map<number, JsonMap[]>();
   private readonly teams: JsonMap[];
@@ -296,7 +301,13 @@ export class PublishedContest {
     }
     for (const r of (dto.matrix?.rounds as JsonMap[] | undefined) ?? []) {
       const list = r.re_flights;
-      if (Array.isArray(list)) this.reFlights.set(num(r.round), list as JsonMap[]);
+      if (!Array.isArray(list)) continue;
+      this.reFlights.set(num(r.round), list as JsonMap[]);
+      for (const rf of list as JsonMap[]) {
+        if (typeof rf.group === "number") {
+          this.sourceGroups.set(`${num(r.round)}:${num(rf.sequence)}:${rf.group}`, num(rf.source_group));
+        }
+      }
     }
     for (const r of dto.standings?.rounds ?? []) {
       const asOf = num(r.as_of_round);
@@ -445,10 +456,12 @@ export class PublishedContest {
       flights: mine
         .map((f) => {
           const raw = f.re_flight;
+          const reflight = typeof raw === "number" && raw > 0 ? raw : undefined;
           return {
             ...this.flight(f),
             group: num(f.group),
-            reflight: typeof raw === "number" && raw > 0 ? raw : undefined,
+            reflight,
+            sourceGroup: reflight === undefined ? undefined : this.sourceGroups.get(`${round}:${reflight}:${num(f.group)}`),
           };
         })
         .sort((a, b) => a.sequence - b.sequence),
