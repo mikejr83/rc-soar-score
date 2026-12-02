@@ -374,6 +374,15 @@ class MutationProcessor {
       return result;
     }
 
+    // The server finalized a re-flight whose last score it had just accepted,
+    // and the client's own finalization (made on the revision before) now
+    // arrives, perhaps in a later batch. They are the same transition: the
+    // stored row already says it, so the client's copy is answered with it.
+    if (s.m.entityType == 'ReFlight' &&
+        _isEquivalentFinalization(entity, stored)) {
+      return _acceptStored(s, stored);
+    }
+
     final snapshot = await _snapshotAt(s, base);
     if (snapshot != null && _mayMerge(s)) {
       final merged = FieldMerge.merge(
@@ -827,6 +836,25 @@ class MutationProcessor {
 
   /// [entity] without what the service stores differently from what a client
   /// sends: a landing table travels with its entries, which are separate rows.
+  /// Whether [submitted] is a re-flight finalization that [stored] already
+  /// holds: both are `Finalized` and differ in nothing but who finalized it,
+  /// when, and the revision. Any other difference is a real change and takes
+  /// the ordinary merge.
+  bool _isEquivalentFinalization(
+    Map<String, Object?> submitted,
+    Map<String, Object?> stored,
+  ) {
+    if (submitted['status'] != 'Finalized' || stored['status'] != 'Finalized') {
+      return false;
+    }
+    const finalizedOnly = {'revision', 'finalized_by', 'finalized_at'};
+    Map<String, Object?> rest(Map<String, Object?> e) => {
+      for (final entry in e.entries)
+        if (!finalizedOnly.contains(entry.key)) entry.key: entry.value,
+    };
+    return jsonEquals(rest(submitted), rest(stored));
+  }
+
   Map<String, Object?> _comparable(Map<String, Object?> entity) => {
     for (final e in entity.entries)
       if (e.key != 'results') e.key: e.value,
