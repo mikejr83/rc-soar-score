@@ -1612,7 +1612,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String matrixFixFields(int count, String plural) {
-    return 'Corrige el campo ${count}SMART_ARB_PH_1__ antes de dibujar';
+    return 'Corrige $count campo$plural antes de dibujar';
   }
 
   @override
@@ -1970,7 +1970,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String matrixDrawConfirmRounds(int count, String rounds) {
-    return '${count}SMART_ARB_PH_1__';
+    return '$count $rounds';
   }
 
   @override
@@ -2291,12 +2291,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String workspaceCompleteMissingScores(int count, String word) {
-    return '• ${count}SMART_ARB_PH_1__ sin puntuación';
+    return '• $count $word sin puntuación';
   }
 
   @override
   String workspaceCompleteUnflownRounds(String word, String rounds) {
-    return '• ${word}SMART_ARB_PH_1__ no volados';
+    return '• $word $rounds no voladas';
   }
 
   @override
@@ -2451,7 +2451,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String reportsOfflinePending(int count, String change) {
-    return 'Según los datos locales, ${count}SMART_ARB_PH_1__ aún no se han sincronizado.';
+    return 'Según los datos locales, $count $change sin sincronizar.';
   }
 
   @override
@@ -2525,6 +2525,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get viewerBackToReports => 'Volver a los informes';
 
   @override
+  String get viewerCloseReport => 'Close report';
+
+  @override
   String get viewerPrint => 'Imprimir';
 
   @override
@@ -2551,7 +2554,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String viewerOfflinePending(int count, String change) {
-    return 'Generado a partir de los datos de este dispositivo. ${count}SMART_ARB_PH_1__ aún no sincronizados.';
+    return 'Generado a partir de los datos de este dispositivo. $count $change sin sincronizar.';
   }
 
   @override
@@ -2585,12 +2588,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String viewerPagesToPrintAll(int count, String word) {
-    return 'Todas las ${count}SMART_ARB_PH_1__. Escribe 1 o 2-4 para imprimir solo algunas.';
+    return 'Total: $count $word. Escribe 1 o 2-4 para imprimir solo algunas.';
   }
 
   @override
   String viewerPagesToPrintSome(int count, int total, String word) {
-    return '$count de ${total}SMART_ARB_PH_2__ se imprimirán.';
+    return 'Para imprimir: $count de $total $word.';
   }
 
   @override
@@ -2817,7 +2820,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String viewerSetupSummary(String setup, int count, String word) {
-    return '$setup · ${count}SMART_ARB_PH_2__';
+    return '$setup · $count $word';
   }
 
   @override
@@ -3079,7 +3082,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String matrixGroupSize(int size, String word) {
-    return '${size}SMART_ARB_PH_1__';
+    return '$size $word';
   }
 
   @override
@@ -4439,6 +4442,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get pilotCardsResendLead => 'Every card has a QR code.';
+
+  @override
+  String get pilotCardsResendText =>
+      'To email these pilots their link again, send invitations. Nothing new is created.';
+
+  @override
   String get pilotCardsSendAction => 'Enviar invitaciones';
 
   @override
@@ -4486,7 +4496,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String invitationsSentSnack(int count) {
+  String invitationsSentSnack(int count, int emailed) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -4495,6 +4505,85 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0. No se envió ningún correo electrónico.';
   }
+
+  @override
+  String invitationsSentUnconfirmedSnack(int count, int emailed, int unknown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invitations sent',
+      one: '1 invitation sent',
+    );
+    return '$_temp0. $emailed confirmed emailed, $unknown not confirmed: they may or may not have been emailed, so check before sending again.';
+  }
+
+  @override
+  String invitationsResultUnnamed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pilots whose names could not be loaded',
+      one: '1 pilot whose name could not be loaded',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String invitationsSentNoAddressNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pilots have no email address on file.',
+      one: '1 pilot has no email address on file.',
+    );
+    return ' $_temp0';
+  }
+
+  @override
+  String get invitationsSendNamesTitle => 'Sending to';
+
+  @override
+  String get invitationsSendEmailNote =>
+      'Pilots with an email address on file are emailed their link from the notifications address. Replies to that address are not read. The link and QR code work whatever happens to the email.';
+
+  @override
+  String invitationsSendAgainNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count of these pilots were emailed before and will be emailed again.',
+      one: '1 of these pilots was emailed before and will be emailed again.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get invitationsResultTitle => 'Some pilots were not emailed';
+
+  @override
+  String get invitationsResultLead =>
+      'The links and QR codes are ready. Copy these pilots\' links or print their cards to hand them over.';
+
+  @override
+  String get invitationsResultServiceDown =>
+      'Email could not be sent right now, so nobody was emailed. The links and QR codes are ready: copy them or print the cards, or send again later.';
+
+  @override
+  String get invitationsResultNoAddress => 'No email address on file';
+
+  @override
+  String get invitationsResultNotSent => 'Email not sent';
+
+  @override
+  String get invitationsResultLimit =>
+      'Hourly limit of emails reached. Send again later';
+
+  @override
+  String get invitationsResultUnknown => 'May or may not have been sent';
+
+  @override
+  String get invitationsResultClose => 'Close';
 
   @override
   String get invitationsSentNotLoadedSnack =>
@@ -4525,10 +4614,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get invitationsSelectOne =>
       'Selecciona un piloto para copiar un enlace.';
-
-  @override
-  String get invitationsAllHaveLinks =>
-      'Los pilotos seleccionados ya tienen una invitación.';
 
   @override
   String get invitationsNoLinkYet =>
@@ -4562,10 +4647,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get participantActions => 'Acciones del participante';
-
-  @override
-  String get participantInvitationExists =>
-      'Este piloto ya tiene una invitación.';
 
   @override
   String get participantRemoveHasFlights =>
@@ -5195,6 +5276,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String get scoreHistoryMenu => 'Historial de puntuaciones';
 
   @override
+  String get scoreDiscardMenu => 'Discard score';
+
+  @override
+  String get scoreDiscardTitle => 'Discard score?';
+
+  @override
+  String scoreDiscardMessage(String pilot, int round, int group) {
+    return 'Clear the score for $pilot in round $round, group $group? The flight will show as unscored.';
+  }
+
+  @override
+  String get scoreDiscardOfficial => 'This score has been marked official.';
+
+  @override
+  String scoreDiscardDone(String pilot) {
+    return 'Score discarded for $pilot.';
+  }
+
+  @override
+  String scoreDiscardQueued(String pilot) {
+    return 'Discard requested for $pilot. The score will clear when the contest service accepts it.';
+  }
+
+  @override
+  String get scoreDiscardFailed =>
+      'The score could not be discarded. Refresh and try again.';
+
+  @override
   String get scoreRetireMenu =>
       'Retirar al piloto desde esta ronda en adelante';
 
@@ -5349,6 +5458,17 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scoreHistoryReplaced => 'Sustituido';
+
+  @override
+  String get scoreHistoryDiscarded => 'Discarded';
+
+  @override
+  String get scoreDiscardAuditReason => 'Discarded by the contest director.';
+
+  @override
+  String scoreHistoryDiscardedBy(String actor, String time) {
+    return 'Discarded by $actor · $time';
+  }
 
   @override
   String get scoreHistoryNotAdopted => 'No adoptado';
@@ -6563,7 +6683,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get wizardTeamPilotCountHelper =>
-      'Los mejores __SMART_ARB_PH_0__ pilotos por equipo suman puntos al equipo.';
+      'Los mejores N pilotos por equipo suman puntos al equipo.';
 
   @override
   String get wizardTeamProtectionAvailable =>
@@ -7553,7 +7673,7 @@ class AppLocalizationsEs extends AppLocalizations {
     String verb,
     String classCleared,
   ) {
-    return '$roleName es un rol no volador, por lo que ${name}SMART_ARB_PH_2__ filas de puntuación$classCleared.';
+    return '$roleName es un rol no volador, por lo que $name no $verb filas de puntuación$classCleared.';
   }
 
   @override
@@ -7585,7 +7705,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String contestParticipantsRemoveInDraw(String names, String verb) {
-    return '${names}SMART_ARB_PH_1__ en el sorteo. Sus lugares también se eliminarán y será necesario repetir el sorteo.';
+    return '$names $verb en el sorteo. Sus lugares también se eliminarán y será necesario repetir el sorteo.';
   }
 
   @override
@@ -7687,7 +7807,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String contestParticipantsOptionsOn(String options, String verb) {
-    return '${options}SMART_ARB_PH_1__ activadas.';
+    return '$options $verb activadas.';
   }
 
   @override
@@ -7759,7 +7879,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String contestParticipantsRemovedFrom(String names, String verb) {
-    return '${names}SMART_ARB_PH_1__ eliminados de este concurso.';
+    return '$names $verb eliminados de este concurso.';
   }
 
   @override
@@ -7786,7 +7906,7 @@ class AppLocalizationsEs extends AppLocalizations {
     String wasWere,
     String hasHave,
   ) {
-    return '${names}SMART_ARB_PH_1__ en el sorteo y $hasHave sin puntuaciones, por lo que sus lugares fueron eliminados de él. Los grupos no están equilibrados para los pilotos que quedan hasta que la matriz se vuelva a sortear.';
+    return '$names $wasWere en el sorteo y $hasHave sin puntuaciones, por lo que sus lugares fueron eliminados de él. Los grupos no están equilibrados para los pilotos que quedan hasta que la matriz se vuelva a sortear.';
   }
 
   @override
@@ -7817,7 +7937,7 @@ class AppLocalizationsEs extends AppLocalizations {
     int count,
     String roundWord,
   ) {
-    return '$name se añadió al último grupo que podía aceptarlos ${count}SMART_ARB_PH_2__.';
+    return '$name se añadió al último grupo que podía aceptarlos en $count $roundWord.';
   }
 
   @override
@@ -7826,7 +7946,7 @@ class AppLocalizationsEs extends AppLocalizations {
     String wasWere,
     String where,
   ) {
-    return '${rounds}SMART_ARB_PH_1__ ya puntuaron, por lo que obtuvieron un cero en $where. Corrige las puntuaciones en Puntuación si es necesario.';
+    return '$rounds $wasWere ya puntuadas, por lo que obtuvieron un cero $where. Corrige las puntuaciones en Puntuación si es necesario.';
   }
 
   @override
@@ -7840,7 +7960,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String contestParticipantsUnplacedTitle(String names, String isnt) {
-    return '${names}SMART_ARB_PH_1__ aún no colocados';
+    return '$names $isnt colocados todavía';
   }
 
   @override
@@ -8130,7 +8250,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String configNoteHouseRule(String label, String official, String seconds) {
-    return '$label: ${official}SMART_ARB_PH_2__.';
+    return '$label: $official$seconds.';
   }
 
   @override
@@ -8171,7 +8291,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String configNoteExample(String result, String mode) {
-    return 'Ejemplo: 987.654 → ${result}SMART_ARB_PH_1__';
+    return 'Ejemplo: 987.654 → $result $mode';
   }
 
   @override
@@ -8248,7 +8368,7 @@ class AppLocalizationsEs extends AppLocalizations {
     String sections,
     String action,
   ) {
-    return 'Tienes ${count}SMART_ARB_PH_1__ sin guardar en $sections. $action los descarta.';
+    return 'Tienes $count $changes sin guardar en $sections. $action los descarta.';
   }
 
   @override
@@ -8819,7 +8939,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String participantLeaveBody(int count, String plural, String action) {
-    return 'Tienes cambios sin guardar en el participante ${count}SMART_ARB_PH_1__. $action los descartará.';
+    return 'Tienes cambios sin guardar en $count participante$plural. $action los descartará.';
   }
 
   @override
@@ -8917,6 +9037,47 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchRemote => 'Remoto';
 
   @override
+  String get searchDirectoryLookup =>
+      'Look up in the directory by exact email, FAI number or national ID';
+
+  @override
+  String searchDirectoryResults(String text) {
+    return 'Directory results for “$text”';
+  }
+
+  @override
+  String searchDirectoryNone(String text) {
+    return 'Nobody listed matches “$text” exactly.';
+  }
+
+  @override
+  String get searchDirectoryFailed =>
+      'The directory could not be searched. Try again.';
+
+  @override
+  String get searchDirectoryOffline =>
+      'The directory can only be searched online';
+
+  @override
+  String get searchDirectoryRateLimited =>
+      'Too many directory searches just now. Wait a few minutes and try again.';
+
+  @override
+  String searchDirectoryId(String id) {
+    return 'ID $id';
+  }
+
+  @override
+  String searchDirectorySharedId(String id) {
+    return 'Shares ID $id with another pilot';
+  }
+
+  @override
+  String directoryCopyFailed(String name) {
+    return 'Could not add $name from the directory. Try again.';
+  }
+
+  @override
   String get searchYourProfiles => 'Tus perfiles';
 
   @override
@@ -9012,7 +9173,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String participantEditorStaleBody(String fields, String verb) {
-    return '${fields}SMART_ARB_PH_1__ se modificaron en otro lugar. No se guardó nada y tus ediciones se conservan.';
+    return '$fields $verb modificados en otro lugar. No se guardó nada y tus ediciones se conservan.';
   }
 
   @override
@@ -9118,6 +9279,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get participantEditorReviewBlank => '(vacío)';
+
+  @override
+  String get discardRecoveryTitle => 'Unfinished score entry';
+
+  @override
+  String get discardRecoveryMessage =>
+      'An unfinished score entry is preventing this score from being discarded. Cancel that entry and discard the score? If the rest of the entry arrives later, it will be recorded as a conflict.';
+
+  @override
+  String get discardRecoveryConfirm => 'Cancel entry and discard';
+
+  @override
+  String get discardRecoveryQueued => 'Discard request queued.';
+
+  @override
+  String get discardRecoveryFailed =>
+      'The discard could not be requested. Refresh and try again.';
+
+  @override
+  String get discardedScoreWriteExplanation =>
+      'This entry arrived after the score was discarded. Keep the accepted state to preserve the discard. If a score is needed, enter it on the scoring page.';
 
   @override
   String participantEditorStorage(String storage) {
