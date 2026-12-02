@@ -115,7 +115,7 @@ void main() {
     for (var r = 1; r <= 2; r++)
       r: {
         for (final f in fixture.roundResults[r]!.flights)
-          f.participationId: f.result,
+          if (f.result.isSelected) f.participationId: f,
       },
   };
   final details = {

@@ -22,7 +22,7 @@ StandingsReportData _data(
     for (var r = 1; r <= asOf; r++)
       r: {
         for (final f in fixture.roundResults[r]!.flights)
-          f.participationId: f.result,
+          if (f.result.isSelected) f.participationId: f,
       },
   };
   return StandingsReportData(
@@ -110,6 +110,54 @@ void main() {
       expect(slice.rounds, [2]);
       expect(slice.rows.first.cells.keys, [2]);
       expect(slice.rows.first.total, 1750);
+    });
+  });
+
+  group('re-flight marks', () {
+    final withReFlight = StandingsFixture(reFlight: true);
+    final marked = StandingsTable.build(
+      facts: factsOf(withReFlight),
+      options: options({}),
+      data: _data(withReFlight),
+    );
+    StandingsRow row(int pilot) => marked.rows.firstWhere(
+      (r) => r.pilot.participationId == participationId(pilot),
+    );
+
+    test('the claimant\'s score is marked † and the improved one ‡', () {
+      expect(row(1).cells[2]!.score, 500);
+      expect(row(1).cells[2]!.mark, RoundScoreMark.claimant);
+      expect(row(2).cells[2]!.score, 950);
+      expect(row(2).cells[2]!.mark, RoundScoreMark.improved);
+    });
+
+    test('a score that did not come from a re-flight has no mark', () {
+      expect(row(3).cells[2]!.score, 700);
+      expect(row(3).cells[2]!.mark, RoundScoreMark.none);
+      expect(row(4).cells[2]!.mark, RoundScoreMark.none);
+      expect(row(1).cells[1]!.mark, RoundScoreMark.none);
+    });
+
+    test('a dropped claimant\'s round is both dropped and marked', () {
+      expect(row(1).cells[2]!.dropped, isTrue);
+      expect(row(1).cells[2]!.mark, RoundScoreMark.claimant);
+    });
+
+    test('the key lists a mark only for the rounds that show it', () {
+      expect(marked.marksIn([2]), {
+        RoundScoreMark.claimant,
+        RoundScoreMark.improved,
+      });
+      expect(marked.marksIn([1]), isEmpty);
+    });
+
+    test('a contest without re-flights has no marks', () {
+      final plain = StandingsTable.build(
+        facts: facts,
+        options: options({}),
+        data: _data(fixture),
+      );
+      expect(plain.marksIn([1, 2]), isEmpty);
     });
   });
 

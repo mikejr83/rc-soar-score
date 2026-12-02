@@ -307,6 +307,43 @@ void main() {
     );
   });
 
+  group('re-flights', () {
+    testWidgets('marks the claimant and the improved score, with a key', (
+      tester,
+    ) async {
+      final reFlights = StandingsFixture(reFlight: true);
+      await _pump(tester, StandingsServer(reFlights));
+
+      // `*` (dropped) first, then †; ‡ on the score a re-flight improved.
+      expect(_text('*500.0†'), findsOneWidget);
+      expect(_text('950.0‡'), findsOneWidget);
+      // Round 1 had no re-flight, and an original that counted has no mark.
+      expect(_text('700.0'), findsNWidgets(2));
+      expect(_text('† = score as the claimant of a re-flight'), findsOneWidget);
+      expect(
+        _text('‡ = score improved because the re-flight counted'),
+        findsOneWidget,
+      );
+      expect(
+        find.bySemanticsLabel(
+          RegExp(
+            r'^Dropped round, 500.0, score as the claimant of a re-flight$',
+          ),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a contest without re-flights has no marks or key lines', (
+      tester,
+    ) async {
+      await _pump(tester, server);
+
+      expect(find.textContaining('†'), findsNothing);
+      expect(find.textContaining('‡'), findsNothing);
+    });
+  });
+
   group('options', () {
     testWidgets('Raw score adds its column and Percentage removes its own', (
       tester,

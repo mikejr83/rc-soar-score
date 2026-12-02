@@ -1,6 +1,8 @@
 import '../enums/re_flight_participant_role.dart';
 import '../models/id.dart';
 import '../models/matrix/matrix_assignment.dart';
+import '../models/matrix/re_flight.dart';
+import '../models/matrix/re_flight_participant.dart';
 import '../repositories/repository.dart';
 
 /// Who claimed which re-flight of a contest, and which re-flights were
@@ -29,16 +31,24 @@ class ReflightClaims {
       contestId,
     );
     if (reFlights.isEmpty) return none;
+    // One read for every re-flight's participants, grouped here.
+    return of(
+      reFlights,
+      await repository.reFlightParticipantRepository.listForContest(contestId),
+    );
+  }
+
+  /// The claims of [reFlights] and their [participants], already read.
+  static ReflightClaims of(
+    Iterable<ReFlight> reFlights,
+    Iterable<ReFlightParticipant> participants,
+  ) {
     final claimants = <(Id, Id)>{};
     final cancelled = <Id>{
       for (final reFlight in reFlights)
         if (reFlight.isCancelled) reFlight.id,
     };
-    // One read for every re-flight's participants, grouped here.
-    for (final participant
-        in await repository.reFlightParticipantRepository.listForContest(
-          contestId,
-        )) {
+    for (final participant in participants) {
       if (participant.role == ReFlightParticipantRole.awarded &&
           !cancelled.contains(participant.reFlightId)) {
         claimants.add((

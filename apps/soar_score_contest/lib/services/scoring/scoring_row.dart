@@ -2,6 +2,7 @@ import 'package:soar_score_core/soar_score_core.dart';
 
 import '../matrix/matrix_pilot.dart';
 import '../matrix/team_marker.dart';
+import 're_flight_row.dart';
 
 /// How far one pilot's flight in a group has come.
 enum RowStatus {
@@ -29,6 +30,7 @@ class ScoringRow {
     required this.slot,
     this.team,
     this.result,
+    this.reFlight,
     this.locked = false,
     this.retired = false,
   });
@@ -42,6 +44,10 @@ class ScoringRow {
 
   /// The calculated flight, once the round's results were computed.
   final FlightResult? result;
+
+  /// What the round's re-flights say about this row; `null` when the pilot
+  /// has none in this round.
+  final ReFlightRowFacts? reFlight;
 
   /// True when a lock above the score applies (group, round).
   final bool locked;

@@ -41,6 +41,10 @@ class ScoringController extends ChangeNotifier {
   /// Calculated flights of the group in view, by participation id.
   Map<Id, FlightResult> results = const {};
 
+  /// The calculated flights and re-flights of the round in view; `null`
+  /// before they are read or when they cannot be.
+  RoundResults? roundResults;
+
   final Map<Id, ScoreRowDraft> _drafts = {};
   final Map<Id, RowSave> _saves = {};
   final Map<Id, Map<String, Object?>> _theirs = {};
@@ -250,6 +254,7 @@ class ScoringController extends ChangeNotifier {
   Future<void> _loadResults() async {
     try {
       final loaded = await client.roundResults(contestId, round);
+      roundResults = loaded;
       results = {
         for (final flight in loaded.flights)
           if (flight.group == group) flight.participationId: flight.result,
@@ -257,6 +262,7 @@ class ScoringController extends ChangeNotifier {
     } on Object {
       // Results are an extra: the page works without them.
       results = const {};
+      roundResults = null;
     }
   }
 
@@ -268,7 +274,12 @@ class ScoringController extends ChangeNotifier {
     final loaded = data;
     final current = currentRound;
     if (loaded == null || current == null) return const [];
-    return loaded.rowsOf(current, group, results: results);
+    return loaded.rowsOf(
+      current,
+      group,
+      results: results,
+      roundResults: roundResults,
+    );
   }
 
   EntryBlock? get block {

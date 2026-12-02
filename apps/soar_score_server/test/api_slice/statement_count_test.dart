@@ -296,8 +296,11 @@ const _budgetContestParticipants = 6;
 // re-flights once, one statement each (more only with a re-flight), hence +2.
 int _budgetReportFacts(int rounds) => rounds + 40;
 // The stale check reads the re-flights (one statement) for each stored-result
-// read the standings make, hence +2 (#752).
-int _budgetReportStandings(int rounds) => rounds * 12 + 22;
+// read the standings make, hence +2 (#752). Each round's results also read
+// the contest's re-flights once (one statement; the participants only when a
+// re-flight credits the round) for the claimed and pending re-flights the
+// director results show (#1084), hence 13 per round.
+int _budgetReportStandings(int rounds) => rounds * 13 + 22;
 
 /// Creates the contest, its [pilots] and the draw through the API, then
 /// writes the scores straight to the tables. Returns the first pilot's

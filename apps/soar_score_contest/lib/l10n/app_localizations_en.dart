@@ -2968,6 +2968,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get standingsClaimantSemantic =>
+      'score as the claimant of a re-flight';
+
+  @override
+  String get standingsImprovedSemantic =>
+      'improved because the re-flight counted';
+
+  @override
   String get standingsReviewChip => 'Review';
 
   @override
@@ -5221,6 +5229,94 @@ class AppLocalizationsEn extends AppLocalizations {
   String scoreRetiredNote(int round) {
     return 'Retired from round $round';
   }
+
+  @override
+  String get scoreReFlightGranted => 'Re-Flight granted to pilot';
+
+  @override
+  String scoreNotCountedSemantic(String score) {
+    return '$score, does not count for the round';
+  }
+
+  @override
+  String get scoreReFlightDetailsMenu => 'Re-flight details';
+
+  @override
+  String reFlightDetailTitle(int round, String pilot) {
+    return 'Round $round result, $pilot';
+  }
+
+  @override
+  String get reFlightDetailFlightsHeading => 'Flights this round';
+
+  @override
+  String reFlightDetailOriginalFlight(String group) {
+    return 'Group $group, original flight';
+  }
+
+  @override
+  String reFlightDetailReFlight(String group) {
+    return 'Group $group, re-flight';
+  }
+
+  @override
+  String reFlightDetailScore(String score) {
+    return '$score in its own group';
+  }
+
+  @override
+  String get reFlightDetailCounts => 'Counts for the round';
+
+  @override
+  String get reFlightDetailNotCounted => 'Does not count';
+
+  @override
+  String get reFlightDetailClaimed => 'Claimed the re-flight';
+
+  @override
+  String get reFlightDetailNotClaimed => 'Did not claim the re-flight';
+
+  @override
+  String get reFlightDetailNoFlights =>
+      'No flight of this pilot has a result yet.';
+
+  @override
+  String get reFlightDetailReFlightsHeading => 'Re-flights of this round';
+
+  @override
+  String reFlightDetailLine(String source, int number) {
+    return 'Group $source, Re-Flight $number';
+  }
+
+  @override
+  String reFlightTypeMoveToGroup(String group) {
+    return 'moved into Group $group';
+  }
+
+  @override
+  String reFlightTypeReflyGroup(String group) {
+    return 'whole group flown again as Group $group';
+  }
+
+  @override
+  String reFlightTypeRandomDraw(String group) {
+    return 'random draw, flown as Group $group';
+  }
+
+  @override
+  String get reFlightStatusPending => 'being arranged';
+
+  @override
+  String get reFlightStatusReady => 'ready to fly';
+
+  @override
+  String get reFlightStatusFinalized => 'flown';
+
+  @override
+  String get reFlightStatusCancelled => 'cancelled';
+
+  @override
+  String get reFlightDetailPilotClaimed => 'This pilot was awarded it';
 
   @override
   String scoreMoreTooltip(String pilot) {
@@ -8611,6 +8707,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get standingsKeyDropped => '* = dropped round (shaded)';
+
+  @override
+  String get standingsKeyClaimant => '† = score as the claimant of a re-flight';
+
+  @override
+  String get standingsKeyImproved =>
+      '‡ = score improved because the re-flight counted';
 
   @override
   String get standingsKeyNoScore => '— = no score';

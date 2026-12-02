@@ -32,6 +32,7 @@ class ScoreRowActions {
     required this.onHistory,
     required this.onRetire,
     required this.onReinstate,
+    this.onReFlightDetails,
   });
 
   final VoidCallback onActivate;
@@ -55,6 +56,10 @@ class ScoreRowActions {
 
   /// Takes a retirement back, after asking.
   final VoidCallback onReinstate;
+
+  /// Opens the pilot's round with its re-flights; `null` when the pilot has
+  /// no re-flight in this round.
+  final VoidCallback? onReFlightDetails;
 }
 
 /// One pilot of the group: a grid row under the table heading. Time and
@@ -701,6 +706,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     String value,
     bool dirty, {
     String? caption,
+    bool struckThrough = false,
   }) {
     final theme = Theme.of(context);
     // A value is right aligned; "–" is centered.
@@ -711,10 +717,22 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
       style: theme.textTheme.titleMedium?.copyWith(
         fontWeight: FontWeight.w500,
         fontFeatures: const [FontFeature.tabularFigures()],
-        color: dirty ? theme.colorScheme.onSurfaceVariant : null,
+        // A flight that is not the pilot's round score is greyed and struck
+        // through, so the state never rests on colour alone.
+        color: dirty || struckThrough
+            ? theme.colorScheme.onSurfaceVariant
+            : null,
         fontStyle: preview ? FontStyle.italic : null,
+        decoration: struckThrough ? TextDecoration.lineThrough : null,
       ),
     );
+    if (struckThrough && hasValue) {
+      number = Semantics(
+        label: AppLocalizations.of(context).scoreNotCountedSemantic(value),
+        excludeSemantics: true,
+        child: number,
+      );
+    }
     if (preview) {
       number = Tooltip(
         message: AppLocalizations.of(context).scorePreviewTooltip,
@@ -1101,6 +1119,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
           icon: const Icon(Icons.more_vert),
           onSelected: (value) => switch (value) {
             'history' => widget.actions.onHistory(),
+            'reflight' => widget.actions.onReFlightDetails?.call(),
             'retire' => widget.actions.onRetire(),
             'reinstate' => widget.actions.onReinstate(),
             _ => null,
@@ -1111,6 +1130,12 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
               value: 'history',
               child: Text(words.scoreHistoryMenu),
             ),
+            if (widget.actions.onReFlightDetails != null)
+              PopupMenuItem<String>(
+                key: const ValueKey('menu-reflight'),
+                value: 'reflight',
+                child: Text(words.scoreReFlightDetailsMenu),
+              ),
             if (round == null || !retired)
               PopupMenuItem<String>(
                 key: const ValueKey('menu-retire'),
@@ -1230,7 +1255,13 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     // entry fields only in the compact card.
     final labels = widget.mode != ScoreGridMode.wide;
     final fieldLabels = widget.mode == ScoreGridMode.compact;
-    final rawValue = dirty ? widget.preview : saved?.rawPoints;
+    final granted = widget.row.reFlight?.granted ?? false;
+    // The original of a claimant reads "granted" in place of its score.
+    final rawValue = dirty
+        ? widget.preview
+        : granted
+        ? null
+        : saved?.rawPoints;
     final groupValue = dirty ? null : saved?.groupScore;
     String number(double? v) => v == null ? '–' : v.toStringAsFixed(1);
 
@@ -1251,12 +1282,15 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
           ? words.scoreIncomplete
           : null,
     );
+    final reFlight = widget.row.reFlight;
     final grp = _numberCell(
       context,
       words.scoreGroupLabel,
       labels,
-      number(groupValue),
+      granted && !dirty ? '–' : number(groupValue),
       dirty,
+      caption: granted && !dirty ? words.scoreReFlightGranted : null,
+      struckThrough: !dirty && !granted && (reFlight?.struckThrough ?? false),
     );
     final pen = _penaltyCell(context, labels);
     final ind = _indicatorCell(context, labels);
