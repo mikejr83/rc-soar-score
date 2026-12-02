@@ -171,11 +171,11 @@ export default function GettingStartedContestsPage() {
       <h2>4. Participants</h2>
       <p>
         Use a pilot&lsquo;s email, name, national ID (AMA number), or FAI ID to
-        search your pilot directory. When offline the application will
-        search pilots entered by you. When connected to the Internet, it will
-        search the online directory.{' '}
+        search your pilot directory. When offline the application will search
+        pilots entered by you. When connected to the Internet, it will search
+        the online directory.{' '}
         <em>
-          All pilots might not be searchable by email. When pilots create an
+          Some pilots may not be searchable by email. When pilots create an
           account they may opt out of sharing this information.
         </em>
       </p>
@@ -197,8 +197,8 @@ export default function GettingStartedContestsPage() {
         </li>
         <li>
           <strong>Teams:</strong> You may assign participants to a team if
-            desired. Not all participants need to be assigned to a team. This
-            would be applicable to officials and timers.
+          desired. Not all participants need to be assigned to a team. This
+          would be applicable to officials and timers.
         </li>
       </ul>
       <p>
@@ -293,7 +293,7 @@ export default function GettingStartedContestsPage() {
       <h2>6. Draw options</h2>
       <p>
         The last page of settings covers the draw options for the contest. The
-        matrix isn&apos;t drawn and created yet. These settings determine how
+        matrix isn&apos;t drawn yet. These settings determine how
         the draw will be structured once it is generated.
       </p>
       <p>
@@ -440,14 +440,13 @@ export default function GettingStartedContestsPage() {
         </li>
       </ul>
 
-      <Callout label="Coming soon">
-        <p>
-            <Link href="/docs/advanced-configuration">
-            <strong>Advanced contest configuration</strong>
-          </Link>{' '}
-          is the next read: drawing the matrix, scoring, and publishing.
-        </p>
-      </Callout>
+      <h2>Keep reading</h2>
+      <p>
+        <Link href="/docs/advanced-configuration">
+          <strong>Advanced contest configuration</strong>
+        </Link>{' '}
+        is the next read: drawing the matrix, scoring, and publishing.
+      </p>
     </>
   );
 }

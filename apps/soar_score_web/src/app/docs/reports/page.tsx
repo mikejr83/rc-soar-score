@@ -120,10 +120,10 @@ export default function ReportsPage() {
       <h3>Draw matrix</h3>
       <p>
         This report shows the draw matrix: the flight schedule for pilots,
-        showing which pilots fly in each round and group. This helpful document
-        can be printed and displayed at the scoring table. This is also helpful
-        for other contest officials on the flight line. It helps answer that
-        often yelled question, &quot;Who&apos;s missing!&quot;
+        showing which pilots fly in each round and group. This document can be
+        printed and displayed at the scoring table. This is also helpful for
+        other contest officials on the flight line. It gives a quick answer to
+        the often yelled question, &quot;Who&apos;s missing!&quot;
       </p>
       <p>
         The report shows the rounds one after another, with the groups of each

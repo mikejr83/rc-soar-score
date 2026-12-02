@@ -327,7 +327,7 @@ export default function AdvancedConfigurationPage() {
 
       <h3>Public updates</h3>
       <p>
-        RC Soar Score provides update to spectators regarding the progress and
+        RC Soar Score provides updates to spectators regarding the progress and
         results of the contest. This can be done at your discretion, allowing
         you to control when and how updates are shared with the public or you
         can have the system automatically provide updates.

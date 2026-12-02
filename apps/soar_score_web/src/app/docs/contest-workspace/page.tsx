@@ -128,7 +128,7 @@ export default function ContestWorkspacePage() {
       <p>
         <strong>Open pilot cards</strong> jumps straight to the pilot score
         cards report. You can print score cards for each pilot with a QR code
-        that takes the them to the contest&apos;s self-scoring site.
+        that takes them to the contest&apos;s self-scoring site.
       </p>
       <Callout label="Online access required">
         Sending invitations and the QR-code links to the self-scoring site need

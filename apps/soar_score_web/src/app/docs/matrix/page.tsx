@@ -298,7 +298,7 @@ export default function ContestMatrixPage() {
             src: 'docs/matrix/move-pilot-without-score.webp',
             alt: 'The move pilot dialog without a score.',
             caption:
-              'This pilot can be moved as they no score entered for this round.',
+              'This pilot can be moved as they have no score entered for this round.',
           },
           {
             src: 'docs/matrix/move-pilot-with-score.webp',
