@@ -213,6 +213,7 @@ extension AutomaticOfficializationService on ScoresService {
         if (review.isOpen) review.scorePlaceholderId,
     };
 
+    final claims = await ReflightClaims.load(repository, contestId);
     final promoted = <Id>[];
     final revisions = <Id, int>{};
     var held = 0;
@@ -227,6 +228,7 @@ extension AutomaticOfficializationService on ScoresService {
       final live = await repository.matrixAssignmentRepository.listLiveForRound(
         round.id,
       );
+      final excused = claims.excusedSources(live);
       final lockedGroups = {
         for (final group in await repository.roundGroupRepository.listForRound(
           round.id,
@@ -254,6 +256,7 @@ extension AutomaticOfficializationService on ScoresService {
           unit,
           placeholders: placeholders,
           participations: participations,
+          excused: excused,
         );
         if (!progress.isComplete) continue;
         for (final assignment in unit) {

@@ -48,6 +48,7 @@ import 'results_service.dart';
 import 'score_correction_audit.dart';
 import 'score_entry_result.dart';
 import 'score_history.dart';
+import 'reflight_claims.dart';
 import 'matrix/re_flight_service.dart';
 
 part 'scores_service_automatic.dart';
@@ -141,6 +142,7 @@ class ScoresService {
           ))
         intent.assignmentId: intent,
     };
+    final claims = await ReflightClaims.load(repository, contestId);
     final slots = <ScoreSlot>[];
     final progress = <RoundProgress>[];
     for (final round in rounds) {
@@ -153,6 +155,7 @@ class ScoresService {
           live,
           placeholders: placeholders,
           participations: participations,
+          excused: claims.excusedSources(live),
         ),
       );
       for (final assignment in live) {
