@@ -3405,6 +3405,10 @@
   "@viewerBackToReports": {
     "description": "Viewer app bar back button when the report was opened in place."
   },
+  "viewerCloseReport": "Cerrar informe",
+  "@viewerCloseReport": {
+    "description": "Viewer app bar close button on web when the report was opened in place. Closes the tab or navigates to Reports."
+  },
   "viewerPrint": "Imprimir",
   "@viewerPrint": {
     "description": "Viewer app bar primary button that prints the sheet."
@@ -5858,6 +5862,14 @@
       }
     }
   },
+  "pilotCardsResendLead": "Todas las tarjetas tienen un código QR.",
+  "@pilotCardsResendLead": {
+    "description": "Lead of the banner shown when every selected pilot already has an invitation."
+  },
+  "pilotCardsResendText": "Para volver a enviar por correo el enlace a estos pilotos, envía las invitaciones. No se crea nada nuevo.",
+  "@pilotCardsResendText": {
+    "description": "Text of the banner that offers to send invitations again to the selected pilots."
+  },
   "pilotCardsSendAction": "Enviar invitaciones",
   "@pilotCardsSendAction": {
     "description": "Button on the banner that creates the QR codes."
@@ -5923,6 +5935,88 @@
         "type": "int"
       }
     }
+  },
+  "invitationsSentUnconfirmedSnack": "{count, plural, =1{1 invitación enviada} other{{count} invitaciones enviadas}}. Correos confirmados: {emailed}. Sin confirmar: {unknown}; puede que se hayan enviado o no, así que compruébalo antes de volver a enviar.",
+  "@invitationsSentUnconfirmedSnack": {
+    "description": "Snack bar after sending when the outcome of some emails is unknown.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "emailed": {
+        "type": "int"
+      },
+      "unknown": {
+        "type": "int"
+      }
+    }
+  },
+  "invitationsResultUnnamed": "{count, plural, =1{1 piloto cuyo nombre no se pudo cargar} other{{count} pilotos cuyos nombres no se pudieron cargar}}",
+  "@invitationsResultUnnamed": {
+    "description": "Shown in the send result dialog for pilots whose names are not known, so they are still counted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invitationsSentNoAddressNote": " {count, plural, =1{1 piloto no tiene dirección de correo electrónico registrada.} other{{count} pilotos no tienen dirección de correo electrónico registrada.}}",
+  "@invitationsSentNoAddressNote": {
+    "description": "Added to the snack bar after sending when some pilots have no email address, so only their link exists.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invitationsSendNamesTitle": "Se enviará a",
+  "@invitationsSendNamesTitle": {
+    "description": "Heading above the names of the pilots in the send invitations confirmation."
+  },
+  "invitationsSendEmailNote": "Los pilotos con una dirección de correo electrónico registrada reciben su enlace desde la dirección de notificaciones. Las respuestas a esa dirección no se leen. El enlace y el código QR funcionan pase lo que pase con el correo.",
+  "@invitationsSendEmailNote": {
+    "description": "Note in the send invitations confirmation about how the email is sent and that the link never depends on it."
+  },
+  "invitationsSendAgainNote": "{count, plural, =1{1 de estos pilotos ya recibió un correo antes y lo recibirá de nuevo.} other{{count} de estos pilotos ya recibieron un correo antes y lo recibirán de nuevo.}}",
+  "@invitationsSendAgainNote": {
+    "description": "Note in the send invitations confirmation when some pilots were already emailed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invitationsResultTitle": "No se envió el correo a algunos pilotos",
+  "@invitationsResultTitle": {
+    "description": "Title of the dialog after sending when some pilots could not be emailed."
+  },
+  "invitationsResultLead": "Los enlaces y códigos QR están listos. Copia los enlaces de estos pilotos o imprime sus tarjetas para entregárselos.",
+  "@invitationsResultLead": {
+    "description": "Lead of the dialog listing the pilots who were not emailed."
+  },
+  "invitationsResultServiceDown": "No se pudo enviar el correo en este momento, así que no se envió a nadie. Los enlaces y códigos QR están listos: cópialos o imprime las tarjetas, o vuelve a enviar más tarde.",
+  "@invitationsResultServiceDown": {
+    "description": "Dialog text when the server could not send email at all after the links were created."
+  },
+  "invitationsResultNoAddress": "Sin dirección de correo electrónico registrada",
+  "@invitationsResultNoAddress": {
+    "description": "Heading above the pilots who have no email address in the send result."
+  },
+  "invitationsResultNotSent": "Correo no enviado",
+  "@invitationsResultNotSent": {
+    "description": "Heading above the pilots whose email the mail service refused or could not send."
+  },
+  "invitationsResultLimit": "Se alcanzó el límite de correos por hora. Vuelve a enviar más tarde",
+  "@invitationsResultLimit": {
+    "description": "Heading above the pilots who were not emailed because the hourly limit was reached."
+  },
+  "invitationsResultUnknown": "Puede que se haya enviado o no",
+  "@invitationsResultUnknown": {
+    "description": "Heading above the pilots whose email has an unknown outcome."
+  },
+  "invitationsResultClose": "Cerrar",
+  "@invitationsResultClose": {
+    "description": "Button that closes the send result dialog."
   },
   "invitationsSentNotLoadedSnack": "Las invitaciones se crearon, pero no se pudieron cargar de nuevo. Recarga la página para verlas.",
   "@invitationsSentNotLoadedSnack": {
@@ -6825,6 +6919,55 @@
   "@scoreHistoryMenu": {
     "description": "Row menu action that opens the score history."
   },
+  "scoreDiscardMenu": "Descartar puntuación",
+  "@scoreDiscardMenu": {
+    "description": "Row menu action to clear an entered score."
+  },
+  "scoreDiscardTitle": "¿Descartar la puntuación?",
+  "@scoreDiscardTitle": {
+    "description": "Title of the discard score confirmation."
+  },
+  "scoreDiscardMessage": "¿Borrar la puntuación de {pilot} en la ronda {round}, grupo {group}? El vuelo aparecerá sin puntuación.",
+  "@scoreDiscardMessage": {
+    "description": "Confirmation identifying the score to clear.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreDiscardOfficial": "Esta puntuación se ha marcado como oficial.",
+  "@scoreDiscardOfficial": {
+    "description": "Additional confirmation when the score is official."
+  },
+  "scoreDiscardDone": "Se descartó la puntuación de {pilot}.",
+  "@scoreDiscardDone": {
+    "description": "Confirmation after discarding a score.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreDiscardQueued": "Se solicitó descartar la puntuación de {pilot}. Se borrará cuando el servicio del concurso lo acepte.",
+  "@scoreDiscardQueued": {
+    "description": "Notice when a discard is waiting for synchronization.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreDiscardFailed": "No se pudo descartar la puntuación. Actualiza e inténtalo de nuevo.",
+  "@scoreDiscardFailed": {
+    "description": "Error shown when discarding a score fails."
+  },
   "scoreRetireMenu": "Retirar al piloto desde esta ronda en adelante",
   "@scoreRetireMenu": {
     "description": "Row menu action that retires the pilot."
@@ -7028,6 +7171,26 @@
   "scoreHistoryReplaced": "Sustituido",
   "@scoreHistoryReplaced": {
     "description": "Outcome chip of a superseded entry."
+  },
+  "scoreHistoryDiscarded": "Descartada",
+  "@scoreHistoryDiscarded": {
+    "description": "Outcome of a score cleared by the director."
+  },
+  "scoreDiscardAuditReason": "Descartada por el director del concurso.",
+  "@scoreDiscardAuditReason": {
+    "description": "The standard recorded reason for discarding a score."
+  },
+  "scoreHistoryDiscardedBy": "Descartada por {actor} · {time}",
+  "@scoreHistoryDiscardedBy": {
+    "description": "Who discarded a score and when.",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
   },
   "scoreHistoryNotAdopted": "No adoptado",
   "@scoreHistoryNotAdopted": {
@@ -11963,6 +12126,67 @@
   "@searchRemote": {
     "description": "A result found in the pilot directory."
   },
+  "searchDirectoryLookup": "Buscar en el directorio por correo electrónico exacto, número FAI o ID nacional",
+  "@searchDirectoryLookup": {
+    "description": "Tooltip of the button that looks the typed text up in the pilot directory on purpose."
+  },
+  "searchDirectoryResults": "Resultados del directorio para “{text}”",
+  "@searchDirectoryResults": {
+    "description": "Header of the directory results of an explicit lookup.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "searchDirectoryNone": "Nadie en el directorio coincide exactamente con “{text}”.",
+  "@searchDirectoryNone": {
+    "description": "Shown when an explicit directory lookup found nobody.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "searchDirectoryFailed": "No se pudo buscar en el directorio. Inténtalo de nuevo.",
+  "@searchDirectoryFailed": {
+    "description": "Shown when an explicit directory lookup failed."
+  },
+  "searchDirectoryOffline": "Solo se puede buscar en el directorio con conexión",
+  "@searchDirectoryOffline": {
+    "description": "Tooltip of the disabled directory lookup button while offline."
+  },
+  "searchDirectoryRateLimited": "Demasiadas búsquedas en el directorio en poco tiempo. Espera unos minutos e inténtalo de nuevo.",
+  "@searchDirectoryRateLimited": {
+    "description": "Shown when the server refused a directory lookup because the account asked too often."
+  },
+  "searchDirectoryId": "ID {id}",
+  "@searchDirectoryId": {
+    "description": "A directory result's FAI number or national ID, in the subtitle, so pilots sharing an ID can be told apart.",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "searchDirectorySharedId": "Comparte el ID {id} con otro piloto",
+  "@searchDirectorySharedId": {
+    "description": "Subtitle note on a directory result found by an FAI number or national ID that another listed pilot also holds (IDs are only unique within a country), so the director checks the name and place before adding.",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryCopyFailed": "No se pudo añadir a {name} desde el directorio. Inténtalo de nuevo.",
+  "@directoryCopyFailed": {
+    "description": "Message when copying a pilot from the directory into the director's list failed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "searchYourProfiles": "Tus perfiles",
   "@searchYourProfiles": {
     "description": "A result from the director's own profiles."
@@ -12232,6 +12456,30 @@
   "participantEditorReviewBlank": "(vacío)",
   "@participantEditorReviewBlank": {
     "description": "Shown for an empty value in the review."
+  },
+  "discardRecoveryTitle": "Entrada de puntuación sin terminar",
+  "@discardRecoveryTitle": {
+    "description": "Title when an unfinished score entry prevents a discard."
+  },
+  "discardRecoveryMessage": "Una entrada de puntuación sin terminar impide descartar esta puntuación. ¿Cancelar esa entrada y descartar la puntuación? Si el resto de la entrada llega más tarde, se registrará como un conflicto.",
+  "@discardRecoveryMessage": {
+    "description": "Explain cancelling an unfinished score entry before discarding."
+  },
+  "discardRecoveryConfirm": "Cancelar la entrada y descartar",
+  "@discardRecoveryConfirm": {
+    "description": "Confirm cancelling an unfinished entry and discarding the score."
+  },
+  "discardRecoveryQueued": "La solicitud para descartar está en cola.",
+  "@discardRecoveryQueued": {
+    "description": "Confirmation after a discard recovery is queued."
+  },
+  "discardRecoveryFailed": "No se pudo solicitar el descarte. Actualiza e inténtalo de nuevo.",
+  "@discardRecoveryFailed": {
+    "description": "Shown when a discard recovery cannot be queued."
+  },
+  "discardedScoreWriteExplanation": "Esta entrada llegó después de que se descartara la puntuación. Conserva el estado aceptado para mantener el descarte. Si se necesita una puntuación, introdúcela en la página de puntuación.",
+  "@discardedScoreWriteExplanation": {
+    "description": "Explain why a late score entry cannot replace a discarded score in conflict review."
   },
   "participantEditorStorage": "Almacenamiento: {storage}",
   "@participantEditorStorage": {

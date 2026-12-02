@@ -2525,7 +2525,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get viewerBackToReports => 'Volver a los informes';
 
   @override
-  String get viewerCloseReport => 'Close report';
+  String get viewerCloseReport => 'Cerrar informe';
 
   @override
   String get viewerPrint => 'Imprimir';
@@ -4441,11 +4441,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get pilotCardsResendLead => 'Every card has a QR code.';
+  String get pilotCardsResendLead => 'Todas las tarjetas tienen un código QR.';
 
   @override
   String get pilotCardsResendText =>
-      'To email these pilots their link again, send invitations. Nothing new is created.';
+      'Para volver a enviar por correo el enlace a estos pilotos, envía las invitaciones. No se crea nada nuevo.';
 
   @override
   String get pilotCardsSendAction => 'Enviar invitaciones';
@@ -4517,10 +4517,10 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count invitations sent',
-      one: '1 invitation sent',
+      other: '$count invitaciones enviadas',
+      one: '1 invitación enviada',
     );
-    return '$_temp0. $emailed confirmed emailed, $unknown not confirmed: they may or may not have been emailed, so check before sending again.';
+    return '$_temp0. Correos confirmados: $emailed. Sin confirmar: $unknown; puede que se hayan enviado o no, así que compruébalo antes de volver a enviar.';
   }
 
   @override
@@ -4528,8 +4528,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count pilots whose names could not be loaded',
-      one: '1 pilot whose name could not be loaded',
+      other: '$count pilotos cuyos nombres no se pudieron cargar',
+      one: '1 piloto cuyo nombre no se pudo cargar',
     );
     return '$_temp0';
   }
@@ -4539,18 +4539,19 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count pilots have no email address on file.',
-      one: '1 pilot has no email address on file.',
+      other:
+          '$count pilotos no tienen dirección de correo electrónico registrada.',
+      one: '1 piloto no tiene dirección de correo electrónico registrada.',
     );
     return ' $_temp0';
   }
 
   @override
-  String get invitationsSendNamesTitle => 'Sending to';
+  String get invitationsSendNamesTitle => 'Se enviará a';
 
   @override
   String get invitationsSendEmailNote =>
-      'Pilots with an email address on file are emailed their link from the notifications address. Replies to that address are not read. The link and QR code work whatever happens to the email.';
+      'Los pilotos con una dirección de correo electrónico registrada reciben su enlace desde la dirección de notificaciones. Las respuestas a esa dirección no se leen. El enlace y el código QR funcionan pase lo que pase con el correo.';
 
   @override
   String invitationsSendAgainNote(int count) {
@@ -4558,38 +4559,40 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count of these pilots were emailed before and will be emailed again.',
-      one: '1 of these pilots was emailed before and will be emailed again.',
+          '$count de estos pilotos ya recibieron un correo antes y lo recibirán de nuevo.',
+      one: '1 de estos pilotos ya recibió un correo antes y lo recibirá de nuevo.',
     );
     return '$_temp0';
   }
 
   @override
-  String get invitationsResultTitle => 'Some pilots were not emailed';
+  String get invitationsResultTitle =>
+      'No se envió el correo a algunos pilotos';
 
   @override
   String get invitationsResultLead =>
-      'The links and QR codes are ready. Copy these pilots\' links or print their cards to hand them over.';
+      'Los enlaces y códigos QR están listos. Copia los enlaces de estos pilotos o imprime sus tarjetas para entregárselos.';
 
   @override
   String get invitationsResultServiceDown =>
-      'Email could not be sent right now, so nobody was emailed. The links and QR codes are ready: copy them or print the cards, or send again later.';
+      'No se pudo enviar el correo en este momento, así que no se envió a nadie. Los enlaces y códigos QR están listos: cópialos o imprime las tarjetas, o vuelve a enviar más tarde.';
 
   @override
-  String get invitationsResultNoAddress => 'No email address on file';
+  String get invitationsResultNoAddress =>
+      'Sin dirección de correo electrónico registrada';
 
   @override
-  String get invitationsResultNotSent => 'Email not sent';
+  String get invitationsResultNotSent => 'Correo no enviado';
 
   @override
   String get invitationsResultLimit =>
-      'Hourly limit of emails reached. Send again later';
+      'Se alcanzó el límite de correos por hora. Vuelve a enviar más tarde';
 
   @override
-  String get invitationsResultUnknown => 'May or may not have been sent';
+  String get invitationsResultUnknown => 'Puede que se haya enviado o no';
 
   @override
-  String get invitationsResultClose => 'Close';
+  String get invitationsResultClose => 'Cerrar';
 
   @override
   String get invitationsSentNotLoadedSnack =>
@@ -5282,32 +5285,33 @@ class AppLocalizationsEs extends AppLocalizations {
   String get scoreHistoryMenu => 'Historial de puntuaciones';
 
   @override
-  String get scoreDiscardMenu => 'Discard score';
+  String get scoreDiscardMenu => 'Descartar puntuación';
 
   @override
-  String get scoreDiscardTitle => 'Discard score?';
+  String get scoreDiscardTitle => '¿Descartar la puntuación?';
 
   @override
   String scoreDiscardMessage(String pilot, int round, int group) {
-    return 'Clear the score for $pilot in round $round, group $group? The flight will show as unscored.';
+    return '¿Borrar la puntuación de $pilot en la ronda $round, grupo $group? El vuelo aparecerá sin puntuación.';
   }
 
   @override
-  String get scoreDiscardOfficial => 'This score has been marked official.';
+  String get scoreDiscardOfficial =>
+      'Esta puntuación se ha marcado como oficial.';
 
   @override
   String scoreDiscardDone(String pilot) {
-    return 'Score discarded for $pilot.';
+    return 'Se descartó la puntuación de $pilot.';
   }
 
   @override
   String scoreDiscardQueued(String pilot) {
-    return 'Discard requested for $pilot. The score will clear when the contest service accepts it.';
+    return 'Se solicitó descartar la puntuación de $pilot. Se borrará cuando el servicio del concurso lo acepte.';
   }
 
   @override
   String get scoreDiscardFailed =>
-      'The score could not be discarded. Refresh and try again.';
+      'No se pudo descartar la puntuación. Actualiza e inténtalo de nuevo.';
 
   @override
   String get scoreRetireMenu =>
@@ -5466,14 +5470,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get scoreHistoryReplaced => 'Sustituido';
 
   @override
-  String get scoreHistoryDiscarded => 'Discarded';
+  String get scoreHistoryDiscarded => 'Descartada';
 
   @override
-  String get scoreDiscardAuditReason => 'Discarded by the contest director.';
+  String get scoreDiscardAuditReason =>
+      'Descartada por el director del concurso.';
 
   @override
   String scoreHistoryDiscardedBy(String actor, String time) {
-    return 'Discarded by $actor · $time';
+    return 'Descartada por $actor · $time';
   }
 
   @override
@@ -9044,29 +9049,29 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchDirectoryLookup =>
-      'Look up in the directory by exact email, FAI number or national ID';
+      'Buscar en el directorio por correo electrónico exacto, número FAI o ID nacional';
 
   @override
   String searchDirectoryResults(String text) {
-    return 'Directory results for “$text”';
+    return 'Resultados del directorio para “$text”';
   }
 
   @override
   String searchDirectoryNone(String text) {
-    return 'Nobody listed matches “$text” exactly.';
+    return 'Nadie en el directorio coincide exactamente con “$text”.';
   }
 
   @override
   String get searchDirectoryFailed =>
-      'The directory could not be searched. Try again.';
+      'No se pudo buscar en el directorio. Inténtalo de nuevo.';
 
   @override
   String get searchDirectoryOffline =>
-      'The directory can only be searched online';
+      'Solo se puede buscar en el directorio con conexión';
 
   @override
   String get searchDirectoryRateLimited =>
-      'Too many directory searches just now. Wait a few minutes and try again.';
+      'Demasiadas búsquedas en el directorio en poco tiempo. Espera unos minutos e inténtalo de nuevo.';
 
   @override
   String searchDirectoryId(String id) {
@@ -9075,12 +9080,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String searchDirectorySharedId(String id) {
-    return 'Shares ID $id with another pilot';
+    return 'Comparte el ID $id con otro piloto';
   }
 
   @override
   String directoryCopyFailed(String name) {
-    return 'Could not add $name from the directory. Try again.';
+    return 'No se pudo añadir a $name desde el directorio. Inténtalo de nuevo.';
   }
 
   @override
@@ -9287,25 +9292,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get participantEditorReviewBlank => '(vacío)';
 
   @override
-  String get discardRecoveryTitle => 'Unfinished score entry';
+  String get discardRecoveryTitle => 'Entrada de puntuación sin terminar';
 
   @override
   String get discardRecoveryMessage =>
-      'An unfinished score entry is preventing this score from being discarded. Cancel that entry and discard the score? If the rest of the entry arrives later, it will be recorded as a conflict.';
+      'Una entrada de puntuación sin terminar impide descartar esta puntuación. ¿Cancelar esa entrada y descartar la puntuación? Si el resto de la entrada llega más tarde, se registrará como un conflicto.';
 
   @override
-  String get discardRecoveryConfirm => 'Cancel entry and discard';
+  String get discardRecoveryConfirm => 'Cancelar la entrada y descartar';
 
   @override
-  String get discardRecoveryQueued => 'Discard request queued.';
+  String get discardRecoveryQueued =>
+      'La solicitud para descartar está en cola.';
 
   @override
   String get discardRecoveryFailed =>
-      'The discard could not be requested. Refresh and try again.';
+      'No se pudo solicitar el descarte. Actualiza e inténtalo de nuevo.';
 
   @override
   String get discardedScoreWriteExplanation =>
-      'This entry arrived after the score was discarded. Keep the accepted state to preserve the discard. If a score is needed, enter it on the scoring page.';
+      'Esta entrada llegó después de que se descartara la puntuación. Conserva el estado aceptado para mantener el descarte. Si se necesita una puntuación, introdúcela en la página de puntuación.';
 
   @override
   String participantEditorStorage(String storage) {
