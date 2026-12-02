@@ -62,6 +62,13 @@ RoundReFlight _reFlight({
   claimedSources: sources,
 );
 
+Color? _rowColor(WidgetTester tester, int pilot) {
+  final box = tester.widget<Container>(
+    _key('score-row-${scoringAssignmentId(1, pilot).value}'),
+  );
+  return (box.decoration! as BoxDecoration).color;
+}
+
 void main() {
   late ScoringServer server;
   setUp(() => server = ScoringServer());
@@ -135,6 +142,40 @@ void main() {
     await tester.pumpAndSettle();
     expect(_key('menu-reflight'), findsOneWidget);
   });
+
+  for (final (label, size) in [
+    ('wide', const Size(1280, 1100)),
+    ('compact', const Size(420, 1400)),
+  ]) {
+    testWidgets('the row of a flight that does not count is greyed, $label, '
+        'and its controls work', (tester) async {
+      server.roundResults[1] = RoundResults(
+        ordinal: 1,
+        flights: [
+          _original(1, 900, counts: true),
+          _original(2, 800, counts: false),
+          _again(2, 850, claimed: false),
+        ],
+        reFlights: [_reFlight()],
+      );
+      await pumpScoringPage(tester, server, round: 1, group: 1, size: size);
+
+      expect(_rowColor(tester, 2), isNotNull);
+      expect(_rowColor(tester, 1), isNull);
+      // The row is still operable: its menu opens and it can be activated.
+      await tester.tap(_menu(2));
+      await tester.pumpAndSettle();
+      expect(_key('menu-reflight'), findsOneWidget);
+      await tester.tapAt(const Offset(2, 2));
+      await tester.pumpAndSettle();
+      await tester.tap(_key('score-row-${scoringAssignmentId(1, 2).value}'));
+      await tester.pumpAndSettle();
+      expect(
+        _key('score-time-${scoringAssignmentId(1, 2).value}'),
+        findsOneWidget,
+      );
+    });
+  }
 
   testWidgets('a pilot whose only re-flight was cancelled keeps the detail '
       'view, and the original counts as normal', (tester) async {

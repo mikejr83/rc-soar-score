@@ -1473,6 +1473,10 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
                   ? (Theme.of(context).brightness == Brightness.dark
                         ? const Color(0xFF14283A)
                         : const Color(0xFFE4EFF8))
+                  // A flight that is not the pilot's round score is greyed across
+                  // the row; its controls stay usable.
+                  : notCounted
+                  ? scheme.surfaceContainerHighest.withValues(alpha: 0.6)
                   : null,
               border: active
                   ? Border.symmetric(
