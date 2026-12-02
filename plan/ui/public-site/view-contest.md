@@ -112,7 +112,7 @@ Re-flight display in this view:
 - A pilot moved into another group by a move-to-group re-flight appears in the destination group as an ordinary flight, with no re-flight heading. Their row in the original group reads "Re-Flight granted to pilot" in place of the score pieces.
 - For a random-draw or whole-group re-flight, a claimant's row in the original group also reads "Re-Flight granted to pilot". A non-claimant's original result stays in the original group's table; the flight that is not the pilot's round score is struck through and its row is greyed. The score entries say which flight counts (`selected`) and whether the pilot claimed the re-flight.
 - Re-flight groups appear in the round in the order set out in [`reflights.md`](../../business-requirements/flight-group-management/reflights.md#placement-of-re-flight-groups). Pending and cancelled re-flights do not appear in the list of groups.
-- The detail view of a pilot's round shows both normalized scores, which attempt supplied the round score, and any pending or cancelled re-flight. The published `re_flight` listing for the round supplies the pending and cancelled entries.
+- The detail view of a pilot's round shows both normalized scores, which attempt supplied the round score, and any pending or cancelled re-flight. The published `re_flights` list of the round supplies the pending and cancelled entries, and its claimants. The keys are in [Re-flights in the projection](../../data-model/entities/publication_projection.md#re-flights-in-the-projection).
 
 A table will appear for the flight group showing the following information as columns:
 
