@@ -112,8 +112,15 @@ void _tests(Backend backend) {
       expect(await repo.findById(core.Id.create()), isNull);
     });
 
-    test('lists by re-flight and by participation', () async {
+    test('lists by re-flight, by participation and by contest', () async {
       final first = participants.first;
+
+      expect(
+        await repo.listForContest(first.contestId),
+        unorderedEquals(
+          participants.where((p) => p.contestId == first.contestId),
+        ),
+      );
 
       expect(
         await repo.listForReFlight(first.reFlightId),

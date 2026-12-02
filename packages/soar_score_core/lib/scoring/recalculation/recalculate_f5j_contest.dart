@@ -90,7 +90,7 @@ F5jRecalculation recalculateF5jContest(
             groupScore: f.group.groupScore,
             claimed: f.entry.claimed,
           ),
-      ]);
+      ], pendingClaimSequence: round.pendingClaims[pilotId]);
       for (var i = 0; i < pilotFlights.length; i++) {
         final f = pilotFlights[i];
         final selected =

@@ -342,6 +342,10 @@ class StubMatrixAssignmentRepository implements MatrixAssignmentRepository {
 class StubReFlightParticipantRepository
     implements ReFlightParticipantRepository {
   @override
+  Future<List<ReFlightParticipant>> listForContest(Id contestId) async =>
+      const [];
+
+  @override
   Future<List<ReFlightParticipant>> listForParticipation(
     Id contestParticipationId,
   ) async => const [];

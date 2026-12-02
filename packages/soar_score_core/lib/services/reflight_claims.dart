@@ -30,19 +30,21 @@ class ReflightClaims {
     );
     if (reFlights.isEmpty) return none;
     final claimants = <(Id, Id)>{};
-    final cancelled = <Id>{};
-    for (final reFlight in reFlights) {
-      if (reFlight.isCancelled) {
-        cancelled.add(reFlight.id);
-        continue;
-      }
-      for (final participant
-          in await repository.reFlightParticipantRepository.listForReFlight(
-            reFlight.id,
-          )) {
-        if (participant.role == ReFlightParticipantRole.awarded) {
-          claimants.add((reFlight.id, participant.contestParticipationId));
-        }
+    final cancelled = <Id>{
+      for (final reFlight in reFlights)
+        if (reFlight.isCancelled) reFlight.id,
+    };
+    // One read for every re-flight's participants, grouped here.
+    for (final participant
+        in await repository.reFlightParticipantRepository.listForContest(
+          contestId,
+        )) {
+      if (participant.role == ReFlightParticipantRole.awarded &&
+          !cancelled.contains(participant.reFlightId)) {
+        claimants.add((
+          participant.reFlightId,
+          participant.contestParticipationId,
+        ));
       }
     }
     return ReflightClaims(claimants: claimants, cancelled: cancelled);

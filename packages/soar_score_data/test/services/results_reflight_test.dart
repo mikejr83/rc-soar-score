@@ -236,16 +236,44 @@ void _tests(Backend backend) {
       expect(byPilot[pilots[1]]!.overallScore, closeTo(490 / 540 * 1000, 1));
     });
 
-    test('a pending re-flight group keeps the round preliminary', () async {
+    test('a pending awarded re-flight keeps the claimant\'s original out of '
+        'the round score until it is scored', () async {
       for (var i = 0; i < 4; i++) {
         await enter(firstRound[i], [500, 540, 580, 590][i]);
       }
       final again = await reflyGroup(claimants: {0});
-      await enter(again[0], 400);
+      for (var i = 1; i < 4; i++) {
+        await enter(again[i], 500);
+      }
+      final pilots = [for (final s in firstRound) s.participationId];
 
-      final read = await results.recalculate(contestId);
+      var read = await results.recalculate(contestId);
+      var flights = await storedFlights();
 
       expect(read.isPreliminary, isTrue);
+      // The original still normalizes its group, but does not count.
+      expect(flights[(pilots[0], 1)]!.isSelected, isFalse);
+      expect(flights[(pilots[3], 1)]!.groupScore, 1000);
+      expect(
+        read.standings
+            .singleWhere((s) => s.contestParticipationId == pilots[0])
+            .overallScore,
+        0,
+      );
+
+      await enter(again[0], 400);
+      read = await results.recalculate(contestId);
+      flights = await storedFlights();
+
+      expect(read.isPreliminary, isFalse);
+      expect(flights[(pilots[0], 2)]!.isSelected, isTrue);
+      expect(flights[(pilots[0], 1)]!.isSelected, isFalse);
+      expect(
+        read.standings
+            .singleWhere((s) => s.contestParticipationId == pilots[0])
+            .overallScore,
+        closeTo(350 / 450 * 1000, 1),
+      );
     });
 
     test('a claimant takes the re-flight even when it is worse', () async {

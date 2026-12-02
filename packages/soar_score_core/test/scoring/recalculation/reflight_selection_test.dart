@@ -55,6 +55,39 @@ void main() {
       expect(selectRoundFlight([c(1, 700)]), [F5jSelectionReason.only]);
     });
 
+    test('a sole claimed re-flight keeps the claim reason', () {
+      expect(selectRoundFlight([c(2, 700, claimed: true)]), [
+        F5jSelectionReason.claimedReflight,
+      ]);
+    });
+
+    test('nothing counts while the awarded re-flight has no score', () {
+      expect(selectRoundFlight([c(1, 900)], pendingClaimSequence: 2), [
+        F5jSelectionReason.awaitingClaim,
+      ]);
+      // An earlier claim does not matter: the later pending one supersedes.
+      expect(
+        selectRoundFlight([
+          c(1, 900),
+          c(2, 500, claimed: true),
+        ], pendingClaimSequence: 3),
+        [F5jSelectionReason.awaitingClaim, F5jSelectionReason.awaitingClaim],
+      );
+    });
+
+    test('a pending claim earlier than a scored claim changes nothing', () {
+      expect(
+        selectRoundFlight([
+          c(1, 900),
+          c(3, 500, claimed: true),
+        ], pendingClaimSequence: 2),
+        [
+          F5jSelectionReason.replacedByClaim,
+          F5jSelectionReason.claimedReflight,
+        ],
+      );
+    });
+
     test('a claimant takes the re-flight even when it scored less', () {
       expect(selectRoundFlight([c(1, 900), c(2, 600, claimed: true)]), [
         F5jSelectionReason.replacedByClaim,
@@ -294,6 +327,50 @@ void main() {
       // is the dropped one.
       expect(a.droppedRounds.single, 1);
       expect(a.overallScore, 1000);
+    });
+
+    test('a pending claim keeps the original out of the round score but '
+        'in its group', () {
+      F5jRecalculation withPending(List<F5jFlightEntry> reflightGroup) =>
+          recalculateF5jContest(
+            F5jContestInput(
+              pilotIds: ['a', 'b', 'c', 'd'],
+              rounds: [
+                F5jRoundInput(
+                  round: 1,
+                  groups: [
+                    [fly('a', 600), fly('b', 500)],
+                    if (reflightGroup.isNotEmpty) reflightGroup,
+                    [fly('c', 400), fly('d', 300)],
+                  ],
+                  pendingClaims: reflightGroup.isEmpty ? const {'a': 2} : {},
+                ),
+              ],
+            ),
+            options: noPenalty,
+            completedRounds: 1,
+          );
+
+      final pending = withPending(const []);
+      expect(flightOf(pending, 'a', 1).group.groupScore, 1000);
+      expect(flightOf(pending, 'b', 1).group.groupScore, closeTo(833.3, 0.05));
+      expect(flightOf(pending, 'a', 1).selected, isFalse);
+      expect(
+        flightOf(pending, 'a', 1).selection,
+        F5jSelectionReason.awaitingClaim,
+      );
+      expect(total(pending, 'a'), 0);
+
+      final scored = withPending([
+        fly('a', 300, sequence: 2, claimed: true),
+        fly('c', 500, sequence: 2),
+      ]);
+      expect(flightOf(scored, 'a', 2).selected, isTrue);
+      expect(
+        flightOf(scored, 'a', 2).selection,
+        F5jSelectionReason.claimedReflight,
+      );
+      expect(total(scored, 'a'), 600);
     });
 
     test('two flights of one pilot with the same sequence are refused', () {

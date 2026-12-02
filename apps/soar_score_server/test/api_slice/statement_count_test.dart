@@ -214,6 +214,69 @@ void _size(
       expect(overallBody['standings'], hasLength(pilots));
       within(overall, _budgetPilotResults(rounds), 'overall results');
     });
+
+    test(
+      'reading the re-flight claims does not grow with the re-flights',
+      () async {
+        final round = (await repository.roundRepository.listForContest(
+          contestId,
+        )).first;
+        final config = (await repository.contestConfigurationRevisionRepository
+            .latestForContest(contestId))!;
+        final actor = core.Id.create();
+        final now = DateTime.utc(2026, 11, 29);
+        core.MutationMetadata metadata(String id) => core.MutationMetadata(
+          clientMutationId: 'claims-$id',
+          authority: core.Authority.director,
+          clientTime: now,
+          actorId: actor,
+        );
+        Future<int> claimStatements() async {
+          counter.reset();
+          await core.ReflightClaims.load(repository, contestId);
+          return counter.count;
+        }
+
+        for (var i = 1; i <= 6; i++) {
+          final reFlight = await repository.reFlightRepository.save(
+            core.ReFlight(
+              id: core.Id.create(),
+              contestId: contestId,
+              creditedRoundId: round.id,
+              sourceRoundId: round.id,
+              sourceGroup: 1,
+              type: core.ReFlightType.reflyEntireGroup,
+              sequence: i,
+              status: core.ReFlightStatus.readyToFly,
+              reason: 'Interference',
+              scheduledRoundId: round.id,
+              flownGroup: 100 + i,
+              configRevisionId: config.id,
+              createdBy: actor,
+              createdAt: now,
+              groupFinalizedBy: actor,
+              groupFinalizedAt: now,
+            ),
+            metadata: metadata('rf-$i'),
+          );
+          await repository.reFlightParticipantRepository.save(
+            core.ReFlightParticipant(
+              id: core.Id.create(),
+              contestId: contestId,
+              reFlightId: reFlight.id,
+              contestParticipationId: firstPilot,
+              role: core.ReFlightParticipantRole.awarded,
+            ),
+            metadata: metadata('rfp-$i'),
+          );
+          if (i == 1 || i == 6) {
+            // One read of the re-flights and one of their participants,
+            // whatever the number of re-flights.
+            expect(await claimStatements(), 2, reason: '$i re-flights');
+          }
+        }
+      },
+    );
   });
 }
 

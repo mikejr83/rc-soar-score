@@ -59,7 +59,9 @@ class F5jRoundInput extends Equatable {
   F5jRoundInput({
     required this.round,
     required List<List<F5jFlightEntry>> groups,
-  }) : groups = List<List<F5jFlightEntry>>.unmodifiable([
+    Map<String, int> pendingClaims = const {},
+  }) : pendingClaims = Map.unmodifiable(pendingClaims),
+       groups = List<List<F5jFlightEntry>>.unmodifiable([
          for (final g in groups) List<F5jFlightEntry>.unmodifiable(g),
        ]) {
     if (round < 1) throw ArgumentError.value(round, 'round', 'starts at 1');
@@ -73,8 +75,14 @@ class F5jRoundInput extends Equatable {
   /// one of those flights (see `selectRoundFlight`).
   final List<List<F5jFlightEntry>> groups;
 
+  /// The pilots awarded a re-flight of this round that has no score yet, by
+  /// the flight sequence of that re-flight. Until it is scored, the pilot's
+  /// earlier flights of the round stay in their own groups' normalization but
+  /// none counts for the pilot's round score.
+  final Map<String, int> pendingClaims;
+
   @override
-  List<Object?> get props => [round, groups];
+  List<Object?> get props => [round, groups, pendingClaims];
 }
 
 /// Everything the F5J recalculation reads: the immutable official data.

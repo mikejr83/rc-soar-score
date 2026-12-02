@@ -127,6 +127,7 @@ class F5jResultsInput {
     var completedRounds = 0;
     for (final round in rounds) {
       final groups = <int, List<F5jFlightEntry>>{};
+      final pendingClaims = <String, int>{};
       final live = claims.standing(
         await repository.matrixAssignmentRepository.listLiveForRound(round.id),
       );
@@ -144,6 +145,15 @@ class F5jResultsInput {
           if (!retired && !excused.contains(assignment.id)) {
             incompleteRounds.add(round.ordinal);
             incompleteGroups.add((round.ordinal, assignment.group));
+          }
+          // An awarded re-flight without a score: the pilot's round score
+          // waits for it (the earlier flights stay in their groups).
+          if (!retired && claims.isClaimed(assignment)) {
+            final key = participation.id.value;
+            final seen = pendingClaims[key] ?? 0;
+            if (assignment.flightSequence > seen) {
+              pendingClaims[key] = assignment.flightSequence;
+            }
           }
           continue;
         }
@@ -177,6 +187,7 @@ class F5jResultsInput {
         F5jRoundInput(
           round: round.ordinal,
           groups: [for (final number in numbers) groups[number]!],
+          pendingClaims: pendingClaims,
         ),
       );
     }

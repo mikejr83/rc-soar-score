@@ -15,6 +15,11 @@ enum F5jSelectionReason {
   /// Does not count: the pilot was awarded a later re-flight.
   replacedByClaim,
 
+  /// Does not count yet: the pilot was awarded a re-flight that has no score
+  /// yet, so the round score waits for it. The flight still counts in its own
+  /// group's normalization.
+  awaitingClaim,
+
   /// Does not count: another flight of the round has the higher normalized
   /// score.
   lowerScore,
@@ -48,10 +53,19 @@ class F5jFlightCandidate {
 /// winning a tie. Flights before the latest claim are replaced. A pilot with
 /// no claim competes with every flight.
 ///
+/// [pendingClaimSequence] is the sequence of a re-flight the pilot was awarded
+/// that has no score yet. While it is later than every scored flight, nothing
+/// counts: the claim supersedes the flights before it, and the round score
+/// waits for the re-flight.
+///
 /// Returns the reason of each of [flights], in the same order, with exactly
-/// one entry that counts. Throws an [ArgumentError] when [flights] is empty or
-/// two flights share a sequence number.
-List<F5jSelectionReason> selectRoundFlight(List<F5jFlightCandidate> flights) {
+/// one entry that counts, or none while a claim is pending. Throws an
+/// [ArgumentError] when [flights] is empty or two flights share a sequence
+/// number.
+List<F5jSelectionReason> selectRoundFlight(
+  List<F5jFlightCandidate> flights, {
+  int? pendingClaimSequence,
+}) {
   if (flights.isEmpty) {
     throw ArgumentError.value(flights, 'flights', 'is empty');
   }
@@ -62,10 +76,22 @@ List<F5jSelectionReason> selectRoundFlight(List<F5jFlightCandidate> flights) {
       'two flights of a round share a sequence number',
     );
   }
-  if (flights.length == 1) return const [F5jSelectionReason.only];
-
-  final claims = flights.where((f) => f.claimed).map((f) => f.flightSequence);
+  final claims = [
+    for (final f in flights)
+      if (f.claimed) f.flightSequence,
+    ?pendingClaimSequence,
+  ];
+  if (flights.length == 1 && pendingClaimSequence == null) {
+    return [
+      flights.single.claimed
+          ? F5jSelectionReason.claimedReflight
+          : F5jSelectionReason.only,
+    ];
+  }
   final from = claims.isEmpty ? 0 : claims.reduce((a, b) => a > b ? a : b);
+  if (pendingClaimSequence != null && pendingClaimSequence == from) {
+    return [for (final _ in flights) F5jSelectionReason.awaitingClaim];
+  }
   final competing = flights.where((f) => f.flightSequence >= from).toList()
     ..sort((a, b) => a.flightSequence.compareTo(b.flightSequence));
 
