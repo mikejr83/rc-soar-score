@@ -7722,6 +7722,12 @@ abstract class AppLocalizations {
   /// **'{score}, does not count for the round'**
   String scoreNotCountedSemantic(String score);
 
+  /// Accessibility description of a whole scoring row whose flight is not the pilot's round score.
+  ///
+  /// In en, this message translates to:
+  /// **'{pilot}: this flight does not count for the round'**
+  String scoreRowNotCounted(String pilot);
+
   /// Row menu item that opens the pilot's round with its re-flights.
   ///
   /// In en, this message translates to:

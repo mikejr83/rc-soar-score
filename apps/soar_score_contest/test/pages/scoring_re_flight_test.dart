@@ -88,15 +88,45 @@ void main() {
     await pumpScoringPage(tester, server, round: 1, group: 1);
 
     expect(find.text(_l10n.scoreReFlightGranted), findsOneWidget);
-    final struck = tester.widget<Text>(find.text('800.0').last);
-    expect(struck.style?.decoration, TextDecoration.lineThrough);
+    // Raw score, group score and pilot all read as not counting.
+    final scores = tester.widgetList<Text>(find.text('800.0')).toList();
+    expect(scores, hasLength(2));
+    for (final score in scores) {
+      expect(score.style?.decoration, TextDecoration.lineThrough);
+    }
+    expect(
+      tester.widget<Text>(find.text('Bo Ray')).style?.decoration,
+      TextDecoration.lineThrough,
+    );
+    expect(
+      tester.widget<Text>(find.text('Ann Lee')).style?.decoration,
+      isNot(TextDecoration.lineThrough),
+    );
+    expect(
+      find.byWidgetPredicate(
+        (w) =>
+            w is Semantics &&
+            w.properties.label == _l10n.scoreRowNotCounted('Bo Ray'),
+      ),
+      findsOneWidget,
+    );
+    // The controls of the row stay usable.
+    expect(
+      _key('score-row-${scoringAssignmentId(1, 2).value}'),
+      findsOneWidget,
+    );
+    await tester.tap(_menu(2));
+    await tester.pumpAndSettle();
+    expect(_key('menu-reflight'), findsOneWidget);
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
     expect(
       find.byWidgetPredicate(
         (w) =>
             w is Semantics &&
             w.properties.label == _l10n.scoreNotCountedSemantic('800.0'),
       ),
-      findsOneWidget,
+      findsNWidgets(2),
     );
     // The claimant's original shows no score pieces.
     expect(find.text('0.0'), findsNothing);
@@ -104,6 +134,42 @@ void main() {
     await tester.tap(_menu(1));
     await tester.pumpAndSettle();
     expect(_key('menu-reflight'), findsOneWidget);
+  });
+
+  testWidgets('a pilot whose only re-flight was cancelled keeps the detail '
+      'view, and the original counts as normal', (tester) async {
+    server.roundResults[1] = RoundResults(
+      ordinal: 1,
+      flights: [
+        _original(1, 900, counts: true),
+        _original(2, 800, counts: true),
+      ],
+      reFlights: [
+        _reFlight(
+          status: ReFlightStatus.cancelled,
+          claimants: [participationId(1)],
+        ),
+      ],
+    );
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+
+    // Not shown as granted, and not struck through.
+    expect(find.text(_l10n.scoreReFlightGranted), findsNothing);
+    final plain = tester.widget<Text>(find.text('900.0').last);
+    expect(plain.style?.decoration, isNot(TextDecoration.lineThrough));
+
+    await tester.tap(_menu(1));
+    await tester.pumpAndSettle();
+    await tester.tap(_key('menu-reflight'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.textContaining(
+        'Group A, Re-Flight 1: whole group flown again as '
+        'Group C · cancelled',
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a pilot with no re-flight has none of it', (tester) async {

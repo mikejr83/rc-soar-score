@@ -5491,6 +5491,8 @@
   "@scoreReFlightGranted": {"description": "Shown in place of the score of a flight whose pilot was awarded a re-flight of it."},
   "scoreNotCountedSemantic": "{score}, does not count for the round",
   "@scoreNotCountedSemantic": {"description": "Accessibility label of a struck-through group score of a flight that is not the pilot's round score.", "placeholders": {"score": {"type": "String"}}},
+  "scoreRowNotCounted": "{pilot}: this flight does not count for the round",
+  "@scoreRowNotCounted": {"description": "Accessibility description of a whole scoring row whose flight is not the pilot's round score.", "placeholders": {"pilot": {"type": "String"}}},
   "scoreReFlightDetailsMenu": "Re-flight details",
   "@scoreReFlightDetailsMenu": {"description": "Row menu item that opens the pilot's round with its re-flights."},
   "reFlightDetailTitle": "Round {round} result, {pilot}",

@@ -1198,6 +1198,10 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     final theme = Theme.of(context);
     final words = AppLocalizations.of(context);
     final row = widget.row;
+    final struck =
+        !widget.draft.isDirty &&
+        !(row.reFlight?.granted ?? false) &&
+        (row.reFlight?.struckThrough ?? false);
     final sub = [
       if (widget.grid.showTeams && row.team != null) row.team!.name,
       if (row.pilot.number != null && widget.grid.idLabel != 'No.')
@@ -1224,6 +1228,8 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
                   style: theme.textTheme.bodyLarge?.copyWith(
                     fontSize: 15,
                     fontWeight: widget.active ? FontWeight.bold : null,
+                    color: struck ? theme.colorScheme.onSurfaceVariant : null,
+                    decoration: struck ? TextDecoration.lineThrough : null,
                   ),
                 ),
                 if (sub.isNotEmpty)
@@ -1256,6 +1262,10 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     final labels = widget.mode != ScoreGridMode.wide;
     final fieldLabels = widget.mode == ScoreGridMode.compact;
     final granted = widget.row.reFlight?.granted ?? false;
+    // A flight that is not the pilot's round score reads as such across the
+    // whole row (scores, pilot, row description); its controls stay usable.
+    final notCounted =
+        !dirty && !granted && (widget.row.reFlight?.struckThrough ?? false);
     // The original of a claimant reads "granted" in place of its score.
     final rawValue = dirty
         ? widget.preview
@@ -1281,8 +1291,8 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
       caption: dirty && rawValue == null && !d.isBlank && !_readOnly
           ? words.scoreIncomplete
           : null,
+      struckThrough: notCounted,
     );
-    final reFlight = widget.row.reFlight;
     final grp = _numberCell(
       context,
       words.scoreGroupLabel,
@@ -1290,7 +1300,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
       granted && !dirty ? '–' : number(groupValue),
       dirty,
       caption: granted && !dirty ? words.scoreReFlightGranted : null,
-      struckThrough: !dirty && !granted && (reFlight?.struckThrough ?? false),
+      struckThrough: notCounted,
     );
     final pen = _penaltyCell(context, labels);
     final ind = _indicatorCell(context, labels);
@@ -1472,7 +1482,13 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
             ),
             child: Column(
               children: [
-                grid,
+                notCounted
+                    ? Semantics(
+                        container: true,
+                        label: words.scoreRowNotCounted(widget.row.pilot.name),
+                        child: grid,
+                      )
+                    : grid,
                 if (active)
                   ScoreEntryPanel(
                     row: widget.row,

@@ -5239,6 +5239,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String scoreRowNotCounted(String pilot) {
+    return '$pilot: this flight does not count for the round';
+  }
+
+  @override
   String get scoreReFlightDetailsMenu => 'Re-flight details';
 
   @override

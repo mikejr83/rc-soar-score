@@ -37,12 +37,11 @@ class ReFlightRowFacts {
           !reFlight.isCancelled &&
           reFlight.claimedSources.contains(assignment.id),
     );
+    // A cancelled re-flight still has its history in the detail view, so a
+    // pilot who only claimed one keeps the facts (never `granted`).
     final involved =
         granted ||
-        round.reFlights.any(
-          (reFlight) =>
-              !reFlight.isCancelled && reFlight.claimants.contains(pilot),
-        ) ||
+        round.reFlights.any((reFlight) => reFlight.claimants.contains(pilot)) ||
         round.flights.any((f) => f.participationId == pilot && f.isReFlight);
     if (!involved) return null;
     return ReFlightRowFacts(
