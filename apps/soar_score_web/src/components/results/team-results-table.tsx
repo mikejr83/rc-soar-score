@@ -2,6 +2,7 @@ import { formatPercent, formatScore } from "@/lib/results/format";
 import type { TeamStandingRow } from "@/lib/results/published-contest";
 
 import styles from "./results.module.css";
+import { ResultsLegend } from "./results-legend";
 import { PilotCells, PilotHeaderCells, PlaceCell } from "./standing-cells";
 
 /**
@@ -19,6 +20,7 @@ export function TeamResultsTable({
 }) {
   const num = `${styles.numCol} num`;
   return (
+    <>
     <div className={styles.scroller}>
       <table className={styles.table}>
         <thead>
@@ -66,5 +68,7 @@ export function TeamResultsTable({
         </tbody>
       </table>
     </div>
+    <ResultsLegend rows={teams.flatMap((team) => team.pilots)} />
+    </>
   );
 }
