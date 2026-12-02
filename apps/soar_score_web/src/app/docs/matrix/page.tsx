@@ -41,23 +41,21 @@ export default function ContestMatrixPage() {
 
       <h2>Drawing the first matrix</h2>
       <p>
-        Until a matrix has been drawn, the page says so plainly and shows the
-        draw form directly below. You provide two numbers: the number of rounds
-        and the groups per round. Both are prefilled with the values you set in
-        the draw options of the &quot;New Contest Wizard&quot; or on the
-        configuration page, and a note under each field says where the value
-        came from, for example &quot;From contest configuration: 6 rounds&quot;.
+        Until a matrix has been drawn, the page shows the draw form. You provide
+        two numbers: the number of rounds and the groups per round. Both are
+        prefilled with the values you set in the draw options of the &quot;New
+        Contest Wizard&quot; or on the configuration page, and a note under each
+        field says where the value came from, for example &quot;From contest
+        configuration: 6 rounds&quot;.
       </p>
       <p>
         The prefilled values are planning values, not fixed ones. You can edit
         either field; once a field differs from the suggested value the note
-        changes and offers a reset back to it. Changing a value here does not
-        change the contest configuration &mdash; for that use the configuration
-        page.
+        changes and offers a reset back to it.
       </p>
       <p>
-        Under the groups field the form shows the resulting group sizes live,
-        for example &quot;3 groups: 7, 7, 6 pilots&quot;. It warns you when any
+        Under the groups field the form shows the resulting group sizes, for
+        example &quot;3 groups: 7, 7, 6 pilots&quot;. It warns you when any
         group would end up with fewer than two pilots. When team protection is
         on it also shows the minimum number of groups.
       </p>
@@ -89,10 +87,10 @@ export default function ContestMatrixPage() {
         <li>The configuration revision</li>
       </ul>
       <p>
-        In a seeded contest only the preliminary rounds are drawn now. The
-        seeded rounds come later, one at a time, from the preliminary standings;
-        the page shows a status line telling you how many preliminary flights
-        still need a score before the next seeded round can be drawn.
+        In a seeded contest the preliminary rounds are drawn first. The seeded
+        rounds come later, one at a time, from the preliminary standings; the
+        page shows a status line telling you how many preliminary flights still
+        need a score before the next seeded round can be drawn.
       </p>
       <p>
         The <strong>Advanced</strong> section is collapsed by default. It holds
@@ -104,11 +102,9 @@ export default function ContestMatrixPage() {
       </p>
       <p>
         Pressing <strong>Draw matrix</strong> opens a confirmation that names
-        the pilots, rounds and groups, the configuration revision, and two
-        things worth knowing: the contest pilot numbers are assigned by this
-        draw, and the matrix can&apos;t be undone &mdash; unscored rounds can be
-        redrawn afterwards. While the draw runs the button shows progress and
-        can be cancelled.
+        the pilots, rounds and groups, and the configuration revision. The
+        contest pilot numbers are assigned by this draw and the matrix
+        can&apos;t be undone &mdash; unscored rounds can be redrawn afterwards.
       </p>
       <Figure
         caption="The confirmation dialog before drawing the first matrix."
@@ -148,12 +144,6 @@ export default function ContestMatrixPage() {
         locked round shows a lock icon, and a round after which a round score is
         dropped is marked with a drop indicator.
       </p>
-      <p>
-        The grid scrolls in both directions: the round headings stay pinned at
-        the top while you scroll down, and the group labels stay pinned at the
-        left while you scroll across. On a tablet at least three rounds are
-        visible without scrolling.
-      </p>
       <Figure
         caption="A completed flight matrix that shows an average draw."
         alt="A completed flight matrix."
@@ -165,12 +155,11 @@ export default function ContestMatrixPage() {
       <p>
         Selecting a pilot &mdash; tapping or clicking their row, or using the
         keyboard &mdash; highlights every appearance of that pilot across the
-        rounds. The highlight uses an outline, a bold name and a marker, not
-        colour alone. A panel opens beside the grid (below it on a narrow
-        screen) showing where the pilot flies in every round, the opponents
-        listed by how often each meets them (repeats are marked), and the pilots
-        the selected pilot never meets. That last list is how you spot gaps in
-        the draw. Select the pilot again or press Esc to clear the highlight.
+        contest. A panel opens beside the grid (below it on a narrow screen)
+        showing where the pilot flies in every round, the opponents listed by
+        how often each meets them (repeats are marked), and the pilots the
+        selected pilot never meets. That last list is how you spot gaps in the
+        draw. Select the pilot again or press Esc to clear the highlight.
       </p>
       <Figure
         caption="A selected pilot shows how many times they fly against other pilots during the contest."
@@ -192,13 +181,14 @@ export default function ContestMatrixPage() {
       <p>
         The fairness summary sits above the grid and answers the question
         &ldquo;is this draw any good?&rdquo; at a glance. It is collapsed to a
-        single line until you open it, and the choice is remembered for your
-        account.
+        single line until you open it.
       </p>
       <p>
         The fairness score is a percentage with a scale beside it: 0% is the
-        average of random draws, 100% is the best possible. A tag marks the draw
-        as good, average, or poor. Next to it are the key figures:
+        average of random draws, 100% is the best possible &mdash; each pilot
+        flies against every other pilot exactly the same amount of times. A tag
+        marks the draw as good, average, or poor. Next to it are the key
+        figures:
       </p>
       <ul>
         <li>
@@ -222,6 +212,12 @@ export default function ContestMatrixPage() {
         seed (copyable, so the same draw can be reproduced) and when the matrix
         was drawn.
       </p>
+      <Callout label="Interesting Fact">
+        The algorithm for generating the draw was tested repeatedly. During
+        testing I noted that for contests with 15 to 20 pilots with 3 or 4
+        groups per round, a minimum of 8 rounds were needed to ensure a fair
+        distribution of matchups among pilots.
+      </Callout>
       <Figure
         caption="The fairness summary expanded with the score, key figures and the matchup histogram"
         alt="The view of the expanded header section on the matrix page."
@@ -231,8 +227,7 @@ export default function ContestMatrixPage() {
       <h2>Adding rounds and redrawing</h2>
       <p>
         Two actions sit above the grid: <strong>Add rounds</strong> and{' '}
-        <strong>Redraw unscored rounds</strong>. When either is not available,
-        the button is shown disabled with the reason beside it.
+        <strong>Redraw unscored rounds</strong>.
       </p>
       <h3>Add rounds</h3>
       <p>
@@ -257,7 +252,7 @@ export default function ContestMatrixPage() {
       </p>
       <p>
         The actions are available from the first draw until the contest is
-        complete. They are also off while the contest is locked, and a redraw is
+        complete. They are also off while the contest is locked. A redraw is
         off when every round has scores or when a round or group is locked
         &mdash; unlock it first.
       </p>
@@ -334,15 +329,16 @@ export default function ContestMatrixPage() {
       <h2>Keep reading</h2>
       <p>
         The settings the draw is built on &mdash; team protection, draw mode,
-        back-to-back flights and lanes &mdash; are set in <Link
-          href="/docs/advanced-configuration">Advanced contest
-        configuration</Link>. For who flies in the matrix, and for adding
-        pilots after the draw, see <Link href="/docs/participants">Participants</Link>;
-        for what a scored round means for a redraw, and for correcting a scored
-        flight instead of moving its pilot, see <Link
-          href="/docs/scoring">Scoring</Link>; and for the printed copy you pin
-        to the field board, see the <Link href="/docs/reports">Reports</Link>{' '}
-        page.
+        back-to-back flights and lanes &mdash; are set in{' '}
+        <Link href="/docs/advanced-configuration">
+          Advanced contest configuration
+        </Link>
+        . For who flies in the matrix, and for adding pilots after the draw, see{' '}
+        <Link href="/docs/participants">Participants</Link>; for what a scored
+        round means for a redraw, and for correcting a scored flight instead of
+        moving its pilot, see <Link href="/docs/scoring">Scoring</Link>; and for
+        the printed copy you pin to the field board, see the{' '}
+        <Link href="/docs/reports">Reports</Link> page.
       </p>
     </>
   );
