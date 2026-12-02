@@ -1,11 +1,16 @@
 import 'dart:convert';
+import 'dart:math';
 
 import '../../enums/admin_lock.dart';
 import '../../enums/assignment_type.dart';
 import '../../enums/audit_action.dart';
 import '../../enums/audit_outcome.dart';
+import '../../enums/excluded_reason.dart';
 import '../../enums/lifecycle_state.dart';
+import '../../enums/lane_mode.dart';
 import '../../enums/re_flight_participant_role.dart';
+import '../../enums/re_flight_response.dart';
+import '../../enums/response_actor.dart';
 import '../../enums/re_flight_status.dart';
 import '../../enums/re_flight_type.dart';
 import '../../enums/round_status.dart';
@@ -14,6 +19,7 @@ import '../../errors/contest_state_error.dart';
 import '../../errors/entity_not_found_error.dart';
 import '../../models/contest/contest.dart';
 import '../../models/id.dart';
+import '../../models/shared/scope_ids.dart' show requireSeed;
 import '../../models/matrix/matrix_assignment.dart';
 import '../../models/matrix/re_flight.dart';
 import '../../models/matrix/re_flight_participant.dart';
@@ -24,10 +30,15 @@ import '../../models/scores/score_placeholder.dart';
 import '../../models/sync/audit_event.dart';
 import '../../repositories/already_stored_error.dart';
 import '../../repositories/finalized_re_flight.dart';
+import '../../repositories/re_flight_draw_step.dart';
 import '../../repositories/mutation_metadata.dart';
 import '../../repositories/repository.dart';
 import '../results_service.dart';
+import 'matrix_service.dart';
 import 'matrix_slot_rules.dart';
+import 'seeded_random.dart';
+
+part 're_flight_draw.dart';
 
 /// How a group of a round suits a pilot who is moved into it for a
 /// re-flight.
@@ -66,7 +77,8 @@ class ReFlightMoveTarget {
 /// a `Reflight` assignment and an empty score placeholder for every pilot who
 /// flies, and the round group of a re-flight that has a group of its own. The
 /// original flights are never changed. This service covers `MoveToGroup` and
-/// `ReflyEntireGroup`; the random draw is a separate piece of work. See
+/// `ReflyEntireGroup`; the random draw (`RandomDraw`, in several steps over a
+/// pending re-flight) is in `re_flight_draw.dart`. See
 /// `plan/data-model/entities/re_flight.md`.
 ///
 /// A re-flight is refused while the contest is locked or completed, and while
@@ -89,6 +101,9 @@ class ReFlightService {
   final DateTime Function() _clock;
   final Id Function() _newId;
   late final _rules = MatrixSlotRules(repository);
+
+  /// The fewest pilots a re-flight group can have.
+  static const int minimumGroupSize = 2;
 
   /// The reason stored with a re-flight that is created by the system.
   static const String finalizedReason = 'All flights of the re-flight scored';
@@ -870,6 +885,12 @@ class ReFlightService {
     required bool deviationAcknowledged,
     required Id actorId,
     required DateTime now,
+    ReFlightStatus status = ReFlightStatus.readyToFly,
+    int? requestedGroupSize,
+    int? achievableMaxSize,
+    bool sizeExceptionConfirmed = false,
+    int? randomSeed,
+    String? algorithmVersion,
   }) async {
     final configurationId = context.configurationRevisionId;
     if (configurationId == null) {
@@ -893,16 +914,21 @@ class ReFlightService {
       type: type,
       sequence: sequence,
       previousReflightId: predecessor?.id,
-      status: ReFlightStatus.readyToFly,
+      status: status,
       reason: reason,
       scheduledRoundId: round.id,
       flownGroup: flownGroup,
       deviationAcknowledged: deviationAcknowledged,
+      requestedGroupSize: requestedGroupSize,
+      achievableMaxSize: achievableMaxSize,
+      sizeExceptionConfirmed: sizeExceptionConfirmed,
+      randomSeed: randomSeed,
+      algorithmVersion: algorithmVersion,
       configRevisionId: configurationId,
       createdBy: actorId,
       createdAt: now,
-      groupFinalizedBy: actorId,
-      groupFinalizedAt: now,
+      groupFinalizedBy: status == ReFlightStatus.readyToFly ? actorId : null,
+      groupFinalizedAt: status == ReFlightStatus.readyToFly ? now : null,
     );
   }
 
@@ -921,53 +947,26 @@ class ReFlightService {
     final placeholders = <ScorePlaceholder>[];
     final participants = <ReFlightParticipant>[];
     for (final member in members) {
-      final source = member.source;
-      final held = await repository.matrixAssignmentRepository
-          .listForParticipation(source.contestParticipationId);
-      var sequence = source.flightSequence;
-      for (final other in held) {
-        if (other.creditedRoundId == source.creditedRoundId &&
-            context.counts(other) &&
-            other.flightSequence > sequence) {
-          sequence = other.flightSequence;
-        }
-      }
-      final assignment = MatrixAssignment(
-        id: _newId(),
-        contestId: contestId,
-        matrixRevisionId: round.matrixRevisionId,
-        contestParticipationId: source.contestParticipationId,
-        scheduledRoundId: round.id,
-        creditedRoundId: source.creditedRoundId,
-        group: reFlight.flownGroup,
-        lane: member.lane,
-        flightSequence: sequence + 1,
-        assignmentType: AssignmentType.reflight,
-        sourceAssignmentId: source.id,
-        reFlightId: reFlight.id,
+      final flight = await _newFlight(
+        context: context,
+        reFlight: reFlight,
+        round: round,
+        member: member,
         actorId: actorId,
-        reason: reFlight.reason,
-        createdAt: now,
+        now: now,
       );
-      assignments.add(assignment);
-      placeholders.add(
-        ScorePlaceholder(
-          id: _newId(),
-          contestId: contestId,
-          contestParticipationId: source.contestParticipationId,
-          assignmentId: assignment.id,
-        ),
-      );
+      assignments.add(flight.assignment);
+      placeholders.add(flight.placeholder);
       participants.add(
         ReFlightParticipant(
           id: _newId(),
           contestId: contestId,
           reFlightId: reFlight.id,
-          contestParticipationId: source.contestParticipationId,
+          contestParticipationId: member.source.contestParticipationId,
           role: member.awarded
               ? ReFlightParticipantRole.awarded
               : ReFlightParticipantRole.groupMember,
-          assignmentId: assignment.id,
+          assignmentId: flight.assignment.id,
         ),
       );
     }
@@ -1007,6 +1006,57 @@ class ReFlightService {
     }
   }
 
+  /// The `Reflight` assignment and empty score placeholder of [member]'s
+  /// flight in [reFlight]: it follows the pilot's latest flight of the
+  /// credited round in the flight sequence.
+  Future<({MatrixAssignment assignment, ScorePlaceholder placeholder})>
+  _newFlight({
+    required _Context context,
+    required ReFlight reFlight,
+    required Round round,
+    required _Member member,
+    required Id actorId,
+    required DateTime now,
+  }) async {
+    final source = member.source;
+    final held = await repository.matrixAssignmentRepository
+        .listForParticipation(source.contestParticipationId);
+    var sequence = source.flightSequence;
+    for (final other in held) {
+      if (other.creditedRoundId == source.creditedRoundId &&
+          context.counts(other) &&
+          other.flightSequence > sequence) {
+        sequence = other.flightSequence;
+      }
+    }
+    final assignment = MatrixAssignment(
+      id: _newId(),
+      contestId: reFlight.contestId,
+      matrixRevisionId: round.matrixRevisionId,
+      contestParticipationId: source.contestParticipationId,
+      scheduledRoundId: round.id,
+      creditedRoundId: source.creditedRoundId,
+      group: reFlight.flownGroup,
+      lane: member.lane,
+      flightSequence: sequence + 1,
+      assignmentType: AssignmentType.reflight,
+      sourceAssignmentId: source.id,
+      reFlightId: reFlight.id,
+      actorId: actorId,
+      reason: reFlight.reason,
+      createdAt: now,
+    );
+    return (
+      assignment: assignment,
+      placeholder: ScorePlaceholder(
+        id: _newId(),
+        contestId: reFlight.contestId,
+        contestParticipationId: source.contestParticipationId,
+        assignmentId: assignment.id,
+      ),
+    );
+  }
+
   Future<List<({MatrixAssignment assignment, ScorePlaceholder? placeholder})>>
   _flights(ReFlight reFlight) async {
     final participants = await repository.reFlightParticipantRepository
@@ -1036,6 +1086,7 @@ class ReFlightService {
     required MutationMetadata metadata,
     required DateTime now,
     required int? baseRevision,
+    Map<String, Object?> detail = const {},
   }) => AuditEvent(
     id: _newId(),
     entityType: reFlight.entityType,
@@ -1055,6 +1106,7 @@ class ReFlightService {
       'event': event,
       'type': reFlight.type.name,
       'reason': reason,
+      ...detail,
     }),
     outcome: AuditOutcome.success,
   );
@@ -1067,6 +1119,11 @@ class ReFlightService {
     Id? cancelledBy,
     DateTime? cancelledAt,
     String? cancelReason,
+    Id? groupFinalizedBy,
+    DateTime? groupFinalizedAt,
+    int? requestedGroupSize,
+    bool? sizeExceptionConfirmed,
+    int? flownGroup,
   }) => ReFlight(
     id: r.id,
     contestId: r.contestId,
@@ -1079,18 +1136,18 @@ class ReFlightService {
     status: status ?? r.status,
     reason: r.reason,
     scheduledRoundId: r.scheduledRoundId,
-    flownGroup: r.flownGroup,
+    flownGroup: flownGroup ?? r.flownGroup,
     deviationAcknowledged: r.deviationAcknowledged,
-    requestedGroupSize: r.requestedGroupSize,
+    requestedGroupSize: requestedGroupSize ?? r.requestedGroupSize,
     achievableMaxSize: r.achievableMaxSize,
-    sizeExceptionConfirmed: r.sizeExceptionConfirmed,
+    sizeExceptionConfirmed: sizeExceptionConfirmed ?? r.sizeExceptionConfirmed,
     randomSeed: r.randomSeed,
     algorithmVersion: r.algorithmVersion,
     configRevisionId: r.configRevisionId,
     createdBy: r.createdBy,
     createdAt: r.createdAt,
-    groupFinalizedBy: r.groupFinalizedBy,
-    groupFinalizedAt: r.groupFinalizedAt,
+    groupFinalizedBy: groupFinalizedBy ?? r.groupFinalizedBy,
+    groupFinalizedAt: groupFinalizedAt ?? r.groupFinalizedAt,
     finalizedBy: finalizedBy ?? r.finalizedBy,
     finalizedAt: finalizedAt ?? r.finalizedAt,
     cancelledBy: cancelledBy ?? r.cancelledBy,

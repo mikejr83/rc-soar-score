@@ -120,4 +120,64 @@ class ReFlightRepository extends DriftRepository
     await _audits.append(audit);
     return stored;
   });
+
+  @override
+  Future<core.ReFlightDrawStep> saveDrawStep(
+    core.ReFlightDrawStep step, {
+    required core.MutationMetadata metadata,
+    required core.AuditEvent audit,
+  }) async {
+    final reFlight = step.reFlight;
+    final isNew = await _store.find(reFlight.id) == null;
+    try {
+      return await unitOfWork.run((context) async {
+        final stored = await context.save(reFlight, metadata: metadata);
+        final group = step.group;
+        if (group != null) {
+          await context.save(group, metadata: metadata.forPart(group.id.value));
+        }
+        for (final assignment in step.assignments) {
+          await context.append(
+            assignment,
+            metadata: metadata.forPart(assignment.id.value),
+          );
+        }
+        for (final placeholder in step.placeholders) {
+          await context.save(
+            placeholder,
+            metadata: metadata.forPart(placeholder.id.value),
+          );
+        }
+        final participants = [
+          for (final participant in step.participants)
+            await context.save(
+              participant,
+              metadata: metadata.forPart(participant.id.value),
+            ),
+        ];
+        await _audits.append(audit);
+        return core.ReFlightDrawStep(
+          reFlight: stored,
+          participants: participants,
+          assignments: step.assignments,
+          placeholders: step.placeholders,
+          group: group,
+        );
+      });
+    } on Object catch (error) {
+      if (isNew &&
+          isUniqueViolation(error) &&
+          await _store.find(reFlight.id) == null &&
+          (await listForSourceGroup(
+            reFlight.sourceRoundId,
+            reFlight.sourceGroup,
+          )).any((r) => r.sequence == reFlight.sequence)) {
+        throw core.ContestStateError(
+          're_flight_conflict',
+          'another re-flight was awarded first; reload and try again',
+        );
+      }
+      rethrow;
+    }
+  }
 }

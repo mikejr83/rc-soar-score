@@ -138,8 +138,10 @@ class AcceptorHarness {
       'MatrixRevision',
       'Round',
       'RoundGroup',
+      'ReFlight',
       'MatrixAssignment',
       'ScorePlaceholder',
+      'ReFlightParticipant',
       'ScoreAttempt',
       'OfficialScore',
     ];
