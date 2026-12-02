@@ -5,8 +5,8 @@ import { Metadata } from 'next/dist/lib/metadata/types/metadata-interface';
 import {
   Callout,
   DraftNote,
-  FigurePlaceholder,
 } from '@/components/docs/bits';
+import { Figure } from '@/components/docs/figure';
 
 export const metadata: Metadata = pageMetadata(
   'Contest Workspace',
@@ -53,9 +53,11 @@ export default function ContestWorkspacePage() {
         something to fixing it without hunting for where it lives.
       </p>
 
-      <FigurePlaceholder
+      <Figure
         wide
-        caption="The contest workspace page for a running contest: the next step, pilot invitations, needs attention and round progress cards in the main column, with the status card, the contest controls and the contest facts in the side column."
+        caption="The contest workspace page for a running contest: the next step, pilot invitations, needs attention and round progress cards in the main column, with the status card and the contest controls in the side column."
+        alt="The workspace of a running contest."
+        src="docs/contest-workspace/workspace-running.webp"
       />
 
       <p>
@@ -96,8 +98,10 @@ export default function ContestWorkspacePage() {
         publishing the results, or opening the reports.
       </p>
 
-      <FigurePlaceholder
+      <Figure
         caption="The next step card on a contest where several things are open at once; it highlights the single action that should happen next."
+        alt="The next step card pointing at the group to score next."
+        src="docs/contest-workspace/next-step-running.webp"
       />
 
       <h3>Setup checklist</h3>
@@ -114,8 +118,10 @@ export default function ContestWorkspacePage() {
         when they apply and are marked as not needed to run the contest.
       </p>
 
-      <FigurePlaceholder
+      <Figure
         caption="The setup checklist mid-setup, with some required rows done and the rest still open."
+        alt="The workspace of a contest in setup, with the setup checklist three of four items done."
+        src="docs/contest-workspace/setup-checklist-mid-setup.webp"
       />
 
       <h3>Pilot invitations</h3>
@@ -137,8 +143,10 @@ export default function ContestWorkspacePage() {
         unavailable and says why. Links already issued still print.
       </Callout>
 
-      <FigurePlaceholder
+      <Figure
         caption="The pilot invitations card showing how many pilots have a link, with the send and open pilot cards buttons."
+        alt="The pilot invitations card with its send and open pilot cards buttons."
+        src="docs/contest-workspace/pilot-invitations.webp"
       />
 
       <h3>Needs attention</h3>
@@ -150,12 +158,20 @@ export default function ContestWorkspacePage() {
         its scores.
       </p>
       <p>
+        A round counts as finished once a later round has a score. Until then,
+        the gaps in the round being flown are normal &mdash; pilots who have
+        just landed may not have entered yet &mdash; so the round progress card
+        notes them instead of this list.
+      </p>
+      <p>
         If items are still open after the contest is complete, the same card
         returns to the page so nothing is lost.
       </p>
 
-      <FigurePlaceholder
+      <Figure
         caption="The needs attention card listing the rounds that have missing scores."
+        alt="The needs attention card listing missing scores in a finished round."
+        src="docs/contest-workspace/needs-attention-missing-scores.webp"
       />
 
       <h3>Round progress</h3>
@@ -165,8 +181,10 @@ export default function ContestWorkspacePage() {
         opens the Scoring page at that round.
       </p>
 
-      <FigurePlaceholder
+      <Figure
         caption="The round progress card for a running contest, one tile per round."
+        alt="The round progress card with one tile per round."
+        src="docs/contest-workspace/round-progress.webp"
       />
 
       <h3>Contest controls</h3>
@@ -227,8 +245,10 @@ export default function ContestWorkspacePage() {
         disabled until it lands.
       </Callout>
 
-      <FigurePlaceholder
+      <Figure
         caption="The status card and the contest control cards in the side column."
+        alt="The status card and the contest control cards."
+        src="docs/contest-workspace/status-and-controls.webp"
       />
 
       <h3>Contest facts</h3>

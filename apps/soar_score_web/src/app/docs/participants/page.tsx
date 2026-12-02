@@ -5,8 +5,8 @@ import { Metadata } from 'next/dist/lib/metadata/types/metadata-interface';
 import {
   Callout,
   DraftNote,
-  FigurePlaceholder,
 } from '@/components/docs/bits';
+import { Figure } from '@/components/docs/figure';
 
 export const metadata: Metadata = pageMetadata(
   'Participants',
@@ -58,8 +58,10 @@ export default function ParticipantsPage() {
         <strong>Discard changes</strong> and <strong>Save changes</strong>{' '}
         buttons.
       </p>
-      <FigurePlaceholder
+      <Figure
         caption="The participants page with the count line, the toolbar and the list"
+        alt="The participants page of a contest with pilots and helpers."
+        src="docs/participants/participants-list.webp"
       />
 
       <h2>The list</h2>
@@ -123,8 +125,10 @@ export default function ParticipantsPage() {
         header checkbox selects everyone. While rows are selected, a bulk
         edit bar appears above the list.
       </p>
-      <FigurePlaceholder
+      <Figure
         caption="The list as stacked cards in a narrow window"
+        alt="The participants list as stacked cards in a narrow window."
+        src="docs/participants/participants-narrow.webp"
       />
 
       <h2>Adding participants</h2>
@@ -153,8 +157,10 @@ export default function ParticipantsPage() {
         open for the next person and can carry the club and location forward,
         so a group of pilots from one club is entered quickly.
       </p>
-      <FigurePlaceholder
+      <Figure
         caption="The add participant editor with the name and contact, identification and location sections"
+        alt="The add participant editor."
+        src="docs/participants/add-participant-editor.webp"
       />
       <p>
         Saving adds the person to the contest at once and highlights their
@@ -177,8 +183,10 @@ export default function ParticipantsPage() {
         flight is entered as a zero and can be corrected in the scoring page
         if needed.
       </p>
-      <FigurePlaceholder
+      <Figure
         caption="The late add confirmation shown when adding a pilot after the draw"
+        alt="The add after the draw confirmation."
+        src="docs/participants/late-add-confirmation.webp"
       />
       <p>
         If an add fails, a banner names the person and the reason. When the
@@ -209,8 +217,10 @@ export default function ParticipantsPage() {
         by exact email, FAI number or national organization ID; it is
         available only while online.
       </p>
-      <FigurePlaceholder
-        caption="The search field with results from the directory and from your saved profiles"
+      <Figure
+        caption="The search field with matching results from your saved profiles"
+        alt="The participant search with matching saved profiles."
+        src="docs/participants/search-results.webp"
       />
 
       <h2>Editing and saving</h2>
@@ -239,8 +249,10 @@ export default function ParticipantsPage() {
         elsewhere</strong> and the bar offers <strong>Refresh</strong>, which
         reloads that row and discards its unsaved cells.
       </p>
-      <FigurePlaceholder
+      <Figure
         caption="The save bar with unsaved changes and a row that failed to save"
+        alt="A row that failed to save, with the save bar."
+        src="docs/participants/save-bar-failed-row.webp"
       />
       <p>
         Leaving the page with unsaved changes asks first: <strong>Stay</strong>{' '}
@@ -281,8 +293,10 @@ export default function ParticipantsPage() {
         selection. The bulk bar also carries the invitation actions for the
         selection.
       </p>
-      <FigurePlaceholder
+      <Figure
         caption="The bulk edit bar over several selected rows"
+        alt="Three selected rows with the bulk edit bar."
+        src="docs/participants/bulk-edit-bar.webp"
       />
       <h3>Models</h3>
       <p>
@@ -312,8 +326,10 @@ export default function ParticipantsPage() {
         a pilot with scores out of the results you retire them in the
         scoring page.
       </p>
-      <FigurePlaceholder
+      <Figure
         caption="The remove confirmation naming the people who will be removed"
+        alt="The remove confirmation naming the pilot to be removed."
+        src="docs/participants/remove-confirmation.webp"
       />
 
       <h2>The banners</h2>
@@ -390,11 +406,15 @@ export default function ParticipantsPage() {
           work.
         </li>
       </ul>
-      <FigurePlaceholder
+      <Figure
         caption="The administration locked banner with the Unlock action"
+        alt="The participants page with administration locked."
+        src="docs/participants/admin-locked-banner.webp"
       />
-      <FigurePlaceholder
+      <Figure
         caption="The read-only banner on a completed contest"
+        alt="The participants page of a completed contest."
+        src="docs/participants/completed-read-only-banner.webp"
       />
 
       <h2>Invitations</h2>

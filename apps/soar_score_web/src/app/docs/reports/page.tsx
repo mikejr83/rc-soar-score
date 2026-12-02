@@ -5,8 +5,8 @@ import { Metadata } from 'next/dist/lib/metadata/types/metadata-interface';
 import {
   Callout,
   DraftNote,
-  FigurePlaceholder,
 } from '@/components/docs/bits';
+import { Figure } from '@/components/docs/figure';
 
 export const metadata: Metadata = pageMetadata(
   'Reports',
@@ -70,8 +70,10 @@ export default function ReportsPage() {
         When the Windows app is offline, the reports are built from the data on
         the device, and the page says so.
       </p>
-      <FigurePlaceholder
+      <Figure
         caption="The reports page for a contest mid-scoring: the built-from strip, the two groups, and the report cards"
+        alt="The reports page of a running contest."
+        src="docs/reports/reports-mid-scoring.webp"
       />
 
       <h2>Opening a report</h2>
@@ -113,8 +115,10 @@ export default function ReportsPage() {
         contest data changes while the report is open, an <strong>out of
         date</strong> banner appears with a refresh.
       </p>
-      <FigurePlaceholder
+      <Figure
         caption="A report open in the viewer: the paper pages, the toolbar, and the options panel with the page setup"
+        alt="The draw matrix report open in the viewer with the filter and options panel."
+        src="docs/reports/report-viewer-options.webp"
       />
 
       <h2>The scoring documents</h2>
@@ -131,16 +135,19 @@ export default function ReportsPage() {
         pinned to the field board.
       </p>
       <p>
-        It prints the rounds across the top, with the groups of each round
-        beneath them, and shows the lane, the pilot, and the team, number, and
-        class when those options are on. The options let you limit the report
-        to a range of rounds, switch to a <strong>compact</strong> layout that
-        fits more on each page, and add extra pilot information &mdash; club,
+        It prints the rounds one after another, with the groups of each round
+        beneath it, and shows the pilot, and the team, number, and class when
+        those options are on. The options let you limit the report to a range
+        of rounds, switch to a <strong>compact</strong> layout that sets the
+        rounds in two columns to fit more on each page, and add extra pilot
+        information &mdash; club,
         FAI ID, or national ID; the extra information is not available in
         compact mode.
       </p>
-      <FigurePlaceholder
-        caption="The draw matrix report, with rounds across the top and the groups beneath"
+      <Figure
+        caption="The draw matrix report in compact mode, with the rounds in two columns and the groups of each round beneath it"
+        alt="The draw matrix report in compact mode."
+        src="docs/reports/draw-matrix-report.webp"
       />
 
       <h3>Scoring sheet</h3>
@@ -163,8 +170,10 @@ export default function ReportsPage() {
         that have already been entered, so the sheet is completed rather than
         started from blank.
       </p>
-      <FigurePlaceholder
+      <Figure
         caption="A scoring sheet with the blank cells for the officials to fill in"
+        alt="A scoring sheet for one round with blank cells."
+        src="docs/reports/scoring-sheet.webp"
       />
 
       <h3>Pilot scoring cards</h3>
@@ -187,8 +196,10 @@ export default function ReportsPage() {
         been entered, choose how many cards to place on a page, and set the
         print margins.
       </p>
-      <FigurePlaceholder
+      <Figure
         caption="The pilot scoring cards, several per page with cut guides"
+        alt="A page of pilot scoring cards with cut guides."
+        src="docs/reports/pilot-scoring-cards.webp"
       />
 
       <h2>The results</h2>
@@ -226,8 +237,10 @@ export default function ReportsPage() {
         round score &mdash; time, landing, and launch height &mdash; and include
         the partially scored rounds.
       </p>
-      <FigurePlaceholder
+      <Figure
         caption="The overall standings report for a completed contest, with a column for every round"
+        alt="The official overall standings of a completed contest."
+        src="docs/reports/overall-standings.webp"
       />
 
       <h2>Keep reading</h2>
