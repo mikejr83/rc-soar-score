@@ -14,10 +14,10 @@ $ErrorActionPreference = "Stop"
 # Paths are relative to this script, not the current terminal directory.
 $root = $PSScriptRoot
 $source = Join-Path $root "lib/l10n/app_en.arb"
-$outputDir = Join-Path $root "translation_test/key_output"
+$outputDir = Join-Path $root "generated_translations/key_output"
 $target = Join-Path $outputDir "app_es.arb"
 $provenance = "$target.provenance.json"
-$logDir = Join-Path $root "translation_test/logs"
+$logDir = Join-Path $root "generated_translations/logs"
 
 New-Item -ItemType Directory -Force $outputDir, $logDir |
     Out-Null

@@ -40,5 +40,6 @@ Chinese (Simplified, `zh_CN`), Czech (`cs`), Danish (`da`), English (`en_US`; th
 
 ## For maintainers
 
+- Machine translation and checks are in [Machine Translation Workflow](translation-workflow.md).
 - Adding a language: put the checked `app_<locale>.arb` in `lib/l10n/`, run `flutter gen-l10n` in `apps/soar_score_contest`, commit the generated files, add the locale to `SupportedLocales.ids` in `soar_score_core`, and, for date layouts, call `initializeDateFormatting` at start-up.
 - New app text goes in `app_en.arb` with a `description`; never hard-code a new string in a widget that has been migrated.
