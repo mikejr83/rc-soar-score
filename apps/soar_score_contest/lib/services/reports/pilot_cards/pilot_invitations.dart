@@ -188,9 +188,10 @@ class UnavailablePilotInvitationSource implements PilotInvitationSource {
 ///
 /// Only the hosted server issues invitations. A contest it has not
 /// synchronized (404) reads as not synchronized, a server that issues none
-/// (409 `invitations_not_available`) or a missing sign-in (401) reads as send
-/// unavailable with the reason in text, and a contest that may not issue now
-/// carries the server's reason.
+/// (409 `invitations_not_available`, or 409 `backend_only` from a server
+/// without the backend tables, such as an installation) or a missing sign-in
+/// (401) reads as send unavailable with the reason in text, and a contest that
+/// may not issue now carries the server's reason.
 class ApiPilotInvitationSource implements PilotInvitationSource {
   const ApiPilotInvitationSource();
 
@@ -225,7 +226,11 @@ class ApiPilotInvitationSource implements PilotInvitationSource {
           return const PilotInvitations(
             sendUnavailable: SendUnavailable.signIn,
           );
-        case 409 when error.error?.code == 'invitations_not_available':
+        case 409
+            when const {
+              'invitations_not_available',
+              'backend_only',
+            }.contains(error.error?.code):
           return const PilotInvitations(
             sendUnavailable: SendUnavailable.serverIssuesNone,
           );

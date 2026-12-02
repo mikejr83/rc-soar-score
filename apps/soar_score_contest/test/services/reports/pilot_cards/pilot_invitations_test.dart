@@ -106,17 +106,37 @@ void main() {
     expect(read.links, isEmpty);
   });
 
-  test('no sign-in or a server that issues none read as unavailable', () async {
+  test('no sign-in reads as unavailable', () async {
     final signedOut = await source.read(
       clientFor((_) => error(401, 'unauthorized')),
       contest,
     );
     expect(signedOut.sendUnavailable, SendUnavailable.signIn);
-    final none = await source.read(
-      clientFor((_) => error(409, 'invitations_not_available')),
+  });
+
+  // A server without an invitation secret answers `invitations_not_available`;
+  // one without the backend tables (an installation, or the native-profile
+  // E2E server) answers `backend_only`. Neither issues invitations.
+  for (final code in ['invitations_not_available', 'backend_only']) {
+    test('a 409 $code reads as a server that issues none', () async {
+      final none = await source.read(
+        clientFor((_) => error(409, code)),
+        contest,
+      );
+      expect(none.sendUnavailable, SendUnavailable.serverIssuesNone);
+      expect(none.loadFailed, isFalse);
+      expect(none.synchronized, isTrue);
+      expect(none.links, isEmpty);
+    });
+  }
+
+  test('another 409 reads as a failed load', () async {
+    final read = await source.read(
+      clientFor((_) => error(409, 'contest_state')),
       contest,
     );
-    expect(none.sendUnavailable, SendUnavailable.serverIssuesNone);
+    expect(read.loadFailed, isTrue);
+    expect(read.sendUnavailable, isNull);
   });
 
   test('other failures read as a failed load, not as no invitations', () async {
