@@ -494,6 +494,37 @@ void _tests(Backend backend) {
         },
       );
 
+      test(
+        'repeating a response returns the same state and stores nothing',
+        () async {
+          final id = core.Id.create();
+          await propose(id: id);
+          final drawn = (await drawNext(id)).participant;
+          final first = await respond(
+            id,
+            drawn.contestParticipationId,
+            accepted: false,
+          );
+          final audits = (await auditsOf(id)).length;
+
+          final again = await respond(
+            id,
+            drawn.contestParticipationId,
+            accepted: false,
+          );
+
+          final fresh = await service.drawState(contestId, id);
+          expect(again.recommendedSize, fresh.recommendedSize);
+          expect(again.recommendedSize, 4);
+          expect(again.sizeExceptionNeeded, isTrue);
+          expect(again.sizeNotice, fresh.sizeNotice);
+          expect(again.sizeNotice, 'below_discipline_size');
+          expect(again.reFlight, first.reFlight);
+          expect(again.participants, first.participants);
+          expect((await auditsOf(id)).length, audits);
+        },
+      );
+
       test('an acceptance is recorded for the pilot or by the pilot', () async {
         final id = core.Id.create();
         await propose(id: id);

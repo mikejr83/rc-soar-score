@@ -439,7 +439,14 @@ extension ReFlightRandomDraw on ReFlightService {
         ? ReFlightResponse.accepted
         : ReFlightResponse.declined;
     if (target.response == wanted) {
-      return _stateOf(reFlight, participants, null);
+      return _stateOf(
+        reFlight,
+        participants,
+        await _recommendedFor(
+          context,
+          context.round(reFlight.scheduledRoundId),
+        ),
+      );
     }
     if (target.response == ReFlightResponse.declined) {
       throw ContestStateError(
