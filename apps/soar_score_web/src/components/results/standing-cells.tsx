@@ -7,6 +7,13 @@ import { pilotName, type PilotStandingRow } from "@/lib/results/published-contes
 import styles from "./results.module.css";
 
 const placeWidth = 64;
+
+/** The footer indicators of a round score a re-flight changed. */
+export const markSymbol = { claimed: "†", improved: "‡" } as const;
+export const markText = {
+  claimed: "claimed re-flight",
+  improved: "improved by a re-flight",
+} as const;
 const num = `${styles.numCol} num`;
 
 /** A place with the tie indicator, spoken as "Place 2, tied". */
@@ -95,6 +102,7 @@ export function PilotCells({
       {Array.from({ length: round }, (_, i) => i + 1).map((r) => {
         const score = row.roundScores.get(r);
         const dropped = row.droppedRounds.has(r);
+        const mark = row.roundMarks.get(r);
         return (
           <td
             key={r}
@@ -115,6 +123,14 @@ export function PilotCells({
                       *
                     </span>
                     <span className="visually-hidden"> (dropped round)</span>
+                  </>
+                )}
+                {mark && (
+                  <>
+                    <span aria-hidden="true" className={styles.droppedMark}>
+                      {markSymbol[mark]}
+                    </span>
+                    <span className="visually-hidden"> ({markText[mark]})</span>
                   </>
                 )}
               </Link>

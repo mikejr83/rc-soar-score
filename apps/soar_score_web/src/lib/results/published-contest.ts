@@ -42,6 +42,37 @@ export interface ContestHeader {
   status: ContestStatus;
 }
 
+/** How a re-flight changed a round score (`†` and `‡` on the results). */
+export type RoundMark = "claimed" | "improved";
+
+/** What a flight is: the original, a re-flown or drawn group, or a move to a later group. */
+export type FlightKind = "original" | "re_flight" | "move_to_group";
+
+/** Why a flight does or does not count as the pilot's round score. */
+export type SelectionReason =
+  | "only"
+  | "claimed_re_flight"
+  | "higher_score"
+  | "replaced_by_claim"
+  | "awaiting_claim"
+  | "lower_score";
+
+export type ReFlightStatus = "pending" | "ready" | "finalized" | "cancelled";
+
+/** One re-flight of a round, as the round's `re_flights` list publishes it. */
+export interface ReFlightInfo {
+  round: number;
+  sequence: number;
+  /** `refly_entire_group`, `random_draw` or `move_to_group`. */
+  type: string;
+  sourceGroup: number;
+  /** The group it is flown in; absent while it is pending or cancelled. */
+  group?: number;
+  status: ReFlightStatus;
+  /** The pilots awarded the re-flight, by name. */
+  claimants: string[];
+}
+
 /** One row of the Overall Individual Results as of a selected round. */
 export interface PilotStandingRow {
   pilotKey: string;
@@ -57,6 +88,12 @@ export interface PilotStandingRow {
   rawTotal: number;
   /** Round ordinal to that round's score; a round without a flight is absent. */
   roundScores: Map<number, number>;
+  /**
+   * A round score that involved a re-flight: `claimed` (†) when the pilot took
+   * the re-flight they were awarded, `improved` (‡) when a re-flight the pilot
+   * did not claim scored higher and counts.
+   */
+  roundMarks: Map<number, RoundMark>;
   droppedRounds: Set<number>;
   penaltyTotal: number;
 }
@@ -86,8 +123,26 @@ export interface FlightScoreRow {
   rawPoints: number;
   groupScore: number;
   penaltyPoints: number;
-  /** False for a flight replaced by a re-flight. */
+  /** True when this flight is the pilot's round score. */
   isSelected: boolean;
+  kind: FlightKind;
+  /** The flight's order within the round: the original is 1. */
+  sequence: number;
+  /** The pilot was awarded the re-flight this flight belongs to. */
+  isClaimed: boolean;
+  /** The flight a claimed re-flight re-flies: shown as "Re-Flight granted", with no score pieces. */
+  isGranted: boolean;
+  /** Why the flight does or does not count; absent in a publication that predates re-flights. */
+  selection?: SelectionReason;
+}
+
+/** One pilot's flights of a round, for the detail view. */
+export interface PilotRoundDetail {
+  round: number;
+  pilotKey: string;
+  name: string;
+  /** In flying order: the original first. */
+  flights: (FlightScoreRow & { group: number; reflight?: number })[];
 }
 
 export interface FlightGroup {
@@ -112,6 +167,56 @@ export function detailKeys(g: FlightGroup): string[] {
   const keys = new Set<string>();
   for (const f of g.flights) for (const k of Object.keys(f.rawComponents)) if (k !== timeKey) keys.add(k);
   return [...keys];
+}
+
+/** A readable reason a flight does or does not count. */
+export function selectionText(f: Pick<FlightScoreRow, "selection" | "isSelected" | "isGranted">): string {
+  switch (f.selection) {
+    case "only":
+      return "Counts: the pilot's only flight of the round";
+    case "claimed_re_flight":
+      return "Counts: the pilot claimed this re-flight";
+    case "higher_score":
+      return "Counts: the higher normalized score of the pilot's flights";
+    case "replaced_by_claim":
+      return "Does not count: replaced by the re-flight the pilot claimed";
+    case "awaiting_claim":
+      return "Does not count yet: the pilot's round score waits for the re-flight they claimed";
+    case "lower_score":
+      return "Does not count: another flight of the round scored higher";
+    default:
+      return f.isSelected ? "Counts" : "Does not count";
+  }
+}
+
+export const reFlightTypeText = (type: string) =>
+  type === "refly_entire_group"
+    ? "Whole group again"
+    : type === "random_draw"
+      ? "Drawn group"
+      : type === "move_to_group"
+        ? "Move to a later group"
+        : type;
+
+export const reFlightStatusText = (status: ReFlightStatus) =>
+  status === "pending"
+    ? "Pending: being formed"
+    : status === "ready"
+      ? "Group set: flights to fly or score"
+      : status === "finalized"
+        ? "Finalized"
+        : "Cancelled";
+
+/**
+ * The footer indicator of the score that counts for a round: `†` for a
+ * claimant, `‡` for a pilot who did not claim the re-flight and whose round
+ * score improved because it counted (no mark when the original was higher).
+ */
+function roundMarkOf(counted: JsonMap): RoundMark | undefined {
+  if (counted.selected === false) return undefined;
+  if (counted.claimed === true) return "claimed";
+  if (str(counted.flight_kind, "original") !== "original" && counted.selection === "higher_score") return "improved";
+  return undefined;
 }
 
 const num = (v: unknown, fallback = 0): number => (typeof v === "number" ? v : fallback);
@@ -168,6 +273,7 @@ export class PublishedContest {
   readonly scoreFields: ScoreFields;
   private readonly participants = new Map<string, JsonMap>();
   private readonly scores = new Map<string, JsonMap>();
+  private readonly reFlights = new Map<number, JsonMap[]>();
   private readonly flights = new Map<number, JsonMap[]>();
   private readonly standings = new Map<number, JsonMap[]>();
   private readonly teams: JsonMap[];
@@ -187,6 +293,10 @@ export class PublishedContest {
       let list = this.flights.get(round);
       if (!list) this.flights.set(round, (list = []));
       list.push(s);
+    }
+    for (const r of (dto.matrix?.rounds as JsonMap[] | undefined) ?? []) {
+      const list = r.re_flights;
+      if (Array.isArray(list)) this.reFlights.set(num(r.round), list as JsonMap[]);
     }
     for (const r of dto.standings?.rounds ?? []) {
       const asOf = num(r.as_of_round);
@@ -235,9 +345,12 @@ export class PublishedContest {
     const details = this.details(key);
     const overall = num(p.overall_score);
     const roundScores = new Map<number, number>();
+    const roundMarks = new Map<number, RoundMark>();
     for (let r = 1; r <= round; r++) {
-      const score = this.scores.get(`${r}:${key}`)?.group_score;
-      if (typeof score === "number") roundScores.set(r, score);
+      const counted = this.scores.get(`${r}:${key}`);
+      if (typeof counted?.group_score === "number") roundScores.set(r, counted.group_score);
+      const mark = counted && roundMarkOf(counted);
+      if (mark) roundMarks.set(r, mark);
     }
     return {
       pilotKey: key,
@@ -250,6 +363,7 @@ export class PublishedContest {
       percentOfWinner: winner > 0 ? (overall / winner) * 100 : 0,
       rawTotal: num(p.raw_total),
       roundScores,
+      roundMarks,
       droppedRounds: new Set(((p.dropped_rounds as number[] | undefined) ?? []).map(Number)),
       penaltyTotal: num(p.penalty_total),
     };
@@ -295,18 +409,63 @@ export class PublishedContest {
       if (!g) groups.set(id, (g = { round, group, reflight, flights: [] }));
       g.flights.push(this.flight(f));
     }
+    // Best score first; a flight with no score pieces ("Re-Flight granted") last.
+    const order = (f: FlightScoreRow) => (f.isGranted ? -1 : f.groupScore);
     return [...groups.values()]
       .sort((a, b) => a.group - b.group || (a.reflight ?? 0) - (b.reflight ?? 0))
-      .map((g) => ({ ...g, flights: g.flights.sort((a, b) => b.groupScore - a.groupScore) }));
+      .map((g) => ({ ...g, flights: g.flights.sort((a, b) => order(b) - order(a)) }));
+  }
+
+  /** The re-flights of `round` in every state, by number: what the detail view lists. */
+  reFlightsOf(round: number): ReFlightInfo[] {
+    return (this.reFlights.get(round) ?? [])
+      .map((r) => ({
+        round,
+        sequence: num(r.sequence),
+        type: str(r.type),
+        sourceGroup: num(r.source_group),
+        group: typeof r.group === "number" ? r.group : undefined,
+        status: reFlightStatus(r.status),
+        claimants: ((r.claimants as string[] | undefined) ?? []).map((k) => this.pilotLabel(k)),
+      }))
+      .sort((a, b) => a.sourceGroup - b.sourceGroup || a.sequence - b.sequence);
+  }
+
+  /**
+   * A pilot's flights of `round` in flying order, when there is more than one
+   * or one was granted a re-flight; undefined for a pilot who flew the round once.
+   */
+  pilotRoundDetail(round: number, pilotKey: string): PilotRoundDetail | undefined {
+    const mine = (this.flights.get(round) ?? []).filter((f) => str(f.pilot_key) === pilotKey);
+    if (mine.length < 2 && !mine.some((f) => f.granted === true)) return undefined;
+    return {
+      round,
+      pilotKey,
+      name: this.pilotLabel(pilotKey),
+      flights: mine
+        .map((f) => {
+          const raw = f.re_flight;
+          return {
+            ...this.flight(f),
+            group: num(f.group),
+            reflight: typeof raw === "number" && raw > 0 ? raw : undefined,
+          };
+        })
+        .sort((a, b) => a.sequence - b.sequence),
+    };
+  }
+
+  private pilotLabel(pilotKey: string): string {
+    const details = this.details(pilotKey);
+    return pilotName({ firstName: str(details.first_name), lastName: str(details.last_name) });
   }
 
   private flight(f: JsonMap): FlightScoreRow {
     const key = str(f.pilot_key);
-    const details = this.details(key);
     return {
       pilotKey: key,
-      name: pilotName({ firstName: str(details.first_name), lastName: str(details.last_name) }),
-      country: str(details.country),
+      name: this.pilotLabel(key),
+      country: str(this.details(key).country),
       outcome: str(f.outcome),
       rawComponents: (f.raw_components as JsonMap | null | undefined) ?? {},
       landingPoints: num(f.landing_points),
@@ -314,6 +473,16 @@ export class PublishedContest {
       groupScore: num(f.group_score),
       penaltyPoints: num(f.penalty_points),
       isSelected: f.selected !== false,
+      kind: flightKind(f.flight_kind),
+      sequence: num(f.flight_sequence, 1),
+      isClaimed: f.claimed === true,
+      isGranted: f.granted === true,
+      selection: typeof f.selection === "string" ? (f.selection as SelectionReason) : undefined,
     };
   }
 }
+
+const flightKind = (v: unknown): FlightKind => (v === "re_flight" || v === "move_to_group" ? v : "original");
+
+const reFlightStatus = (v: unknown): ReFlightStatus =>
+  v === "pending" || v === "ready" || v === "cancelled" ? v : "finalized";
