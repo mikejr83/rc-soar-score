@@ -165,7 +165,7 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       tablesFor(profile, allTables);
 
   /// The schema version this build creates and upgrades to.
-  static const int currentSchemaVersion = 3;
+  static const int currentSchemaVersion = 4;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -183,15 +183,29 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       }
     },
     onUpgrade: (m, from, to) async {
-      if (from < 1 || to != 3 || from >= to) {
+      if (from < 1 || to != 4 || from >= to) {
         throw UnsupportedError(
           'Schema upgrade from $from to $to is not supported.',
         );
       }
       if (from == 1) await _upgradeVersion1To2(m);
-      await _upgradeVersion2To3();
+      if (from <= 2) await _upgradeVersion2To3();
+      await _upgradeVersion3To4();
     },
   );
+
+  /// Version 4 permits moved re-flights alongside the original flight.
+  Future<void> _upgradeVersion3To4() => transaction(() async {
+    await customStatement(
+      'DROP INDEX IF EXISTS matrix_assignments_live_participation',
+    );
+    await customStatement(
+      'CREATE UNIQUE INDEX matrix_assignments_live_participation ON '
+      'matrix_assignments (contest_participation_id, credited_round_id) '
+      "WHERE superseded_by_assignment_id IS NULL AND flight_sequence = 1 "
+      "AND assignment_type IN ('Original', 'Moved', 'LateAdd')",
+    );
+  });
 
   /// Version 1 to 2, as released in 0.1.0-alpha.7. Frozen: a shipped
   /// version's step is never edited; later changes go in the next step.

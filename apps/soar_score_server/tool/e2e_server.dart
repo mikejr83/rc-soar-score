@@ -17,6 +17,7 @@ import 'package:soar_score_core/soar_score_core.dart'
         ParticipantAccess,
         ProtectedCredential,
         ReviewRequest,
+        ScoreAttempt,
         ScorePlaceholder,
         ScorePlaceholderState,
         ParticipantScoresService,
@@ -64,6 +65,10 @@ const e2eInvitationSecret = 'e2e-invitation-secret-at-least-32-bytes-long';
 /// HEAD and OPTIONS) answer 503 once, so a journey can check what the app
 /// does when a save fails and then succeeds on Retry. Test-only, like the
 /// rest of this server.
+/// `POST /__e2e/unfinished-score-write` stores an incomplete correction for
+/// the assignment named by `assignment_id`, to exercise discard recovery.
+/// The native-profile hosted fixture answers directory lookups with an empty
+/// result because its database omits the directory tables.
 ///
 /// `POST /__e2e/pilot-submission` stores a pilot's own score the way the
 /// self-scoring app's submission does (a preliminary `ScoreAttempt`; the row
@@ -151,9 +156,11 @@ Future<void> main(List<String> args) async {
       .addMiddleware(_cors())
       .addMiddleware(_journeyLog())
       .addMiddleware(_failNextWrite())
+      .addMiddleware(serverProfile ? (inner) => inner : _emptyDirectory())
       .addMiddleware(_syncRevision(localAccountId))
       .addMiddleware(_advanceClock(clock))
       .addMiddleware(_pilotSubmission(repository))
+      .addMiddleware(_unfinishedScoreWrite(repository, localAccountId))
       .addMiddleware(_pilotReview(repository))
       .addMiddleware(_directorAdopt(repository, localAccountId))
       .addMiddleware(
@@ -208,6 +215,19 @@ String? _option(List<String> args, String name) {
   final i = args.indexOf(name);
   return i >= 0 && i + 1 < args.length ? args[i + 1] : null;
 }
+
+/// The hosted test server has no directory entries in the native profile.
+Middleware _emptyDirectory() =>
+    (inner) => (request) async {
+      if (request.method == 'POST' &&
+          request.url.path == 'api/v1/directory/lookups') {
+        return Response.ok(
+          jsonEncode({'results': []}),
+          headers: {'content-type': 'application/json'},
+        );
+      }
+      return inner(request);
+    };
 
 /// Answers cross-origin calls from whatever origin the test app is served on.
 /// The self-scoring app sends its guest cookie (`withCredentials`), and a
@@ -373,6 +393,52 @@ Middleware _pilotSubmission(Repository repository) =>
         return Response(409, body: '${refusal.code}: ${refusal.message}');
       }
       return Response(201, body: 'The pilot submission is stored.');
+    };
+
+/// Creates the retained first part of an unfinished synced score correction.
+Middleware _unfinishedScoreWrite(Repository repository, Id actor) =>
+    (inner) => (request) async {
+      if (request.method != 'POST' ||
+          request.url.path != '__e2e/unfinished-score-write') {
+        return inner(request);
+      }
+      final body =
+          jsonDecode(await request.readAsString()) as Map<String, dynamic>;
+      final assignmentId = Id.parse(body['assignment_id'] as String);
+      final placeholder = await repository.scorePlaceholderRepository
+          .findForAssignment(assignmentId);
+      if (placeholder == null || placeholder.scoreRevision == 0) {
+        return Response(409, body: 'The assignment has no score.');
+      }
+      final attempts = await repository.scoreAttemptRepository
+          .listForPlaceholder(placeholder.id);
+      if (attempts.isEmpty) {
+        return Response(409, body: 'The score has no attempt.');
+      }
+      final previous = attempts.last;
+      final mutationId = 'e2e-unfinished-${Id.create().value}';
+      await repository.scoreAttemptRepository.append(
+        ScoreAttempt(
+          id: Id.create(),
+          contestId: placeholder.contestId,
+          scorePlaceholderId: placeholder.id,
+          configRevisionId: previous.configRevisionId,
+          matrixRevisionId: previous.matrixRevisionId,
+          rawComponents: previous.rawComponents,
+          actorId: actor,
+          authority: Authority.director,
+          clientMutationId: mutationId,
+          baseScoreRevision: placeholder.scoreRevision,
+          acceptedAt: DateTime.now().toUtc(),
+        ),
+        metadata: MutationMetadata(
+          clientMutationId: mutationId,
+          authority: Authority.director,
+          clientTime: DateTime.now().toUtc(),
+          actorId: actor,
+        ),
+      );
+      return Response.ok('The unfinished score write is stored.');
     };
 
 /// See `POST /__e2e/pilot-review` in the library comment.

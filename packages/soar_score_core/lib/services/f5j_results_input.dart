@@ -1,5 +1,4 @@
 import '../models/contest/contest_configuration_revision.dart';
-import '../enums/assignment_type.dart';
 import '../models/id.dart';
 import '../models/matrix/matrix_assignment.dart';
 import '../models/matrix/round.dart';
@@ -129,24 +128,31 @@ class F5jResultsInput {
       // re-flight takes the next number). The flights it replaced no longer
       // count. The documented rule is "the discipline's result-selection
       // rule"; for F5J this is the latest scored flight (see #752).
-      final counted = <Id, MatrixAssignment>{};
+      final counted = <(Id, Id), MatrixAssignment>{};
       for (final assignment in live) {
-        if (assignment.assignmentType != AssignmentType.reflight) continue;
+        // A move or a score reset replaces a re-flight with a Moved row.
+        // Its flight sequence still identifies it as a re-flight.
+        if (assignment.flightSequence <= 1) continue;
         final placeholder = placeholders[assignment.id];
         if (placeholder == null || await scoreOf(placeholder) == null) {
           continue;
         }
-        final best = counted[assignment.contestParticipationId];
+        final key = (
+          assignment.contestParticipationId,
+          assignment.creditedRoundId,
+        );
+        final best = counted[key];
         if (best == null || assignment.flightSequence > best.flightSequence) {
-          counted[assignment.contestParticipationId] = assignment;
+          counted[key] = assignment;
         }
       }
       for (final assignment in live) {
-        final chosen = counted[assignment.contestParticipationId];
-        if (chosen != null &&
-            (assignment.assignmentType == AssignmentType.original ||
-                assignment.assignmentType == AssignmentType.reflight) &&
-            assignment.id != chosen.id) {
+        final chosen =
+            counted[(
+              assignment.contestParticipationId,
+              assignment.creditedRoundId,
+            )];
+        if (chosen != null && assignment.id != chosen.id) {
           continue;
         }
         if (assignment.creditedRoundId != assignment.scheduledRoundId) continue;

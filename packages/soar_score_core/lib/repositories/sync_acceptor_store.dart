@@ -26,6 +26,9 @@ abstract interface class SyncAcceptorStore {
 
 /// The reads and writes of one acceptor transaction.
 abstract interface class SyncAcceptorTransaction {
+  /// Serializes a score reset with other score writers for this contest.
+  Future<void> lockContestScores(Id contestId);
+
   Future<Installation?> findInstallation(Id id);
 
   /// Reads the installation and, on PostgreSQL, holds its row until the

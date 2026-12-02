@@ -8,10 +8,12 @@ import 'package:go_router/go_router.dart';
 import 'package:http/testing.dart';
 import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_contest/api_client_provider.dart';
+import 'package:soar_score_contest/app_sync_provider.dart';
 import 'package:soar_score_contest/l10n/app_localization_delegates.dart';
 import 'package:soar_score_contest/l10n/app_localizations.dart';
 import 'package:soar_score_contest/pages/contest/scoring_page.dart';
 import 'package:soar_score_contest/router.dart';
+import 'package:soar_score_contest/services/sync/app_sync.dart';
 import 'package:soar_score_contest/widgets/contest_scope.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
@@ -76,6 +78,9 @@ class ScoringServer {
   int failNextReads = 0;
 
   int entryStatus = 200;
+  bool queueDiscard = false;
+  bool discardHasPendingWrite = false;
+  final discardRequests = <Map<String, dynamic>>[];
 
   /// Answers a bulk request with this status instead of the entries, like
   /// a server without the bulk route (404).
@@ -719,6 +724,26 @@ class ScoringServer {
         'error': {'code': 'not_calculated', 'message': 'none'},
       }, 400);
     }
+    if (request.method == 'GET' &&
+        path.endsWith('/pending-score-writes') &&
+        discardHasPendingWrite) {
+      return _json({
+        'score_revision': 1,
+        'pending_score_write_ids': ['attempt:pending'],
+      });
+    }
+    if (request.method == 'POST' && path.endsWith('/moves') && queueDiscard) {
+      discardRequests.add(jsonDecode(request.body) as Map<String, dynamic>);
+      if (discardHasPendingWrite && discardRequests.length == 1) {
+        return _json({
+          'error': {
+            'code': 'score_write_in_progress',
+            'message': 'Score write pending.',
+          },
+        }, 409);
+      }
+      return _json({'queued': true}, 202);
+    }
     if (request.method == 'POST' && path.endsWith('/scores/official')) {
       promoteRequests++;
       await holdPromote?.future;
@@ -823,6 +848,7 @@ Future<void> pumpScoringPage(
   int? round,
   int? group,
   ContestScope? shell,
+  AppSync? sync,
 
   /// The width the shell's rail and its divider take from the page (the real
   /// rail is 72 px plus a 1 px divider); 0 shows the page alone.
@@ -876,23 +902,24 @@ Future<void> pumpScoringPage(
     ],
   );
   addTearDown(router.dispose);
-  await tester.pumpWidget(
-    ApiClientInherited(
-      client: ApiClient(
-        baseUrl: Uri.parse('http://localhost'),
-        httpClient: MockClient(server.handle),
-      ),
-      child: MaterialApp.router(
-        routerConfig: router,
-        builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context)
-              .copyWith(textScaler: TextScaler.linear(textScale)),
-          child: child!,
-        ),
-        localizationsDelegates: appLocalizationDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-      ),
+  final app = ApiClientInherited(
+    client: ApiClient(
+      baseUrl: Uri.parse('http://localhost'),
+      httpClient: MockClient(server.handle),
     ),
+    child: MaterialApp.router(
+      routerConfig: router,
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(textScale)),
+        child: child!,
+      ),
+      localizationsDelegates: appLocalizationDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+    ),
+  );
+  await tester.pumpWidget(
+    sync == null ? app : AppSyncInherited(sync: sync, child: app),
   );
   await tester.pumpAndSettle();
 }

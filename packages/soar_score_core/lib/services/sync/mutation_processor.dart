@@ -23,6 +23,7 @@ import 'mutation_replay.dart';
 import 'mutation_result.dart';
 import 'pilot_link_collisions.dart';
 import 'promotion_operation.dart';
+import 'discard_operation.dart';
 import '../publication/public_update_service.dart' show publicContestChanged;
 import 'sync_entity_catalog.dart';
 import 'sync_log.dart';
@@ -40,7 +41,7 @@ const firstUploadClockSkew = Duration(minutes: 10);
 /// valid siblings. The decision is recorded, so a retry of the same
 /// `client_mutation_id` returns it unchanged and applies nothing twice.
 class MutationProcessor {
-  MutationProcessor(this._store, {SyncLog? log, this.promotion})
+  MutationProcessor(this._store, {SyncLog? log, this.promotion, this.discard})
     : _log = log ?? SyncLog(),
       _links = PilotLinkCollisions(log ?? SyncLog());
 
@@ -50,6 +51,7 @@ class MutationProcessor {
   /// Decides `ScorePromotion` intents; without it they are refused as an
   /// operation this service does not implement.
   final PromotionOperation? promotion;
+  final DiscardOperation? discard;
   final PilotLinkCollisions _links;
 
   /// Authorities a director's installation may send. A participant's
@@ -75,12 +77,15 @@ class MutationProcessor {
       return result;
     }
 
-    if (m.entityType == promotionReceiptEntityType) {
+    if (m.entityType == promotionReceiptEntityType ||
+        m.entityType == discardReceiptEntityType) {
       // An operation, not an entity: it never takes the generic path, so no
       // director-wins merge can decide it.
-      final operation = promotion;
+      final operation = m.entityType == promotionReceiptEntityType
+          ? promotion?.decide
+          : discard?.decide;
       final result = operation != null
-          ? await operation.decide(ctx, m)
+          ? await operation(ctx, m)
           : await _store.transaction(
               (tx) => _log.reject(
                 tx,
@@ -157,7 +162,7 @@ class MutationProcessor {
     } on FormatException catch (e) {
       return reject(SyncReasonCode.invalidPayload, e.message);
     }
-    final stored = await tx.findEntity(m.entityType, m.entityId);
+    var stored = await tx.findEntity(m.entityType, m.entityId);
 
     final problem = SyncScopeGuard.ownershipProblem(
       ctx,
@@ -274,7 +279,83 @@ class MutationProcessor {
       if (problem != null) return reject(problem.$1, problem.$2);
     }
 
-    final step = _Step(tx, ctx, m, kind, payload, stored, contest);
+    final scoreWrite = const {
+      'ScorePlaceholder',
+      'ScoreAttempt',
+      'OfficialScore',
+    }.contains(m.entityType);
+    final scoreReset =
+        !payload.isDelete &&
+        m.entityType == 'MatrixAssignment' &&
+        payload.entity['reset_score_revision'] != null;
+    if ((scoreWrite || scoreReset) && scope is ContestScopeKey) {
+      await tx.lockContestScores(scope.contestId);
+      // Another gated writer may have committed while this transaction waited.
+      stored = await tx.findEntity(m.entityType, m.entityId);
+      if (!payload.isDelete &&
+          (m.entityType == 'ScoreAttempt' || m.entityType == 'OfficialScore')) {
+        final refused = await _scoreReferenceProblem(tx, m, payload.entity);
+        if (refused != null) return reject(refused.$1, refused.$2);
+      }
+      if (!payload.isDelete &&
+          scoreWrite &&
+          !continuingUpload &&
+          ctx.createdContestId != scope.contestId) {
+        final placeholder = m.entityType == 'ScorePlaceholder'
+            ? payload.entity
+            : await tx.findEntity(
+                'ScorePlaceholder',
+                Id.parse(payload.entity['score_placeholder_id']! as String),
+              );
+        final assignmentId = placeholder?['assignment_id'];
+        if (assignmentId is String) {
+          final assignment = await tx.findEntity(
+            'MatrixAssignment',
+            Id.parse(assignmentId),
+          );
+          if (assignment?['superseded_by_assignment_id'] != null) {
+            final replacement = await tx.findEntity(
+              'MatrixAssignment',
+              Id.parse(assignment!['superseded_by_assignment_id'] as String),
+            );
+            // A same-slot score reset replaces the assignment without moving
+            // the flight. Its reset metadata, rather than free-form reason
+            // text, identifies the operation that cleared this score.
+            if (replacement != null &&
+                replacement['reset_score_revision'] != null &&
+                replacement['scheduled_round_id'] ==
+                    assignment['scheduled_round_id'] &&
+                replacement['group'] == assignment['group'] &&
+                replacement['lane'] == assignment['lane']) {
+              return _log.conflict(
+                tx,
+                ctx,
+                m,
+                reasonCode: SyncReasonCode.staleSource.code,
+                message: 'This score write arrived after the director discarded the score.',
+                competing: payload,
+                accepted: assignment,
+                requiresAction: true,
+              );
+            }
+            return reject(
+              SyncReasonCode.staleSource,
+              'The assignment was replaced after this score was entered.',
+            );
+          }
+        }
+      }
+    }
+    final step = _Step(
+      tx,
+      ctx,
+      m,
+      kind,
+      payload,
+      stored,
+      contest,
+      continuingUpload || ctx.createdContestId == scope.contestIdOrNull,
+    );
     final result = payload.isDelete
         ? await _delete(step)
         : kind.shape == SyncEntityShape.revisioned
@@ -475,6 +556,26 @@ class MutationProcessor {
               null,
               acceptedEntity: source,
             );
+          }
+          final expectedScoreRevision = entity['reset_score_revision'] as int?;
+          if (expectedScoreRevision != null && !s.initialUploadHistory) {
+            final placeholders = await s.tx.findEntitiesWhere(
+              'ScorePlaceholder',
+              'assignment_id',
+              sourceId,
+            );
+            final current = placeholders.isEmpty
+                ? null
+                : placeholders.single['score_revision'] as int?;
+            if (current != expectedScoreRevision) {
+              return _conflict(
+                s,
+                SyncReasonCode.staleBase,
+                'The score changed after this reset was confirmed. Refresh '
+                'and discard it again if it is still needed.',
+                current,
+              );
+            }
           }
           await s.tx.markSuperseded(
             sourceId,
@@ -846,6 +947,7 @@ class _Step {
     this.payload,
     this.stored,
     this.contest,
+    this.initialUploadHistory,
   );
 
   final SyncAcceptorTransaction tx;
@@ -855,4 +957,5 @@ class _Step {
   final MutationPayload payload;
   final Map<String, Object?>? stored;
   final Map<String, Object?>? contest;
+  final bool initialUploadHistory;
 }

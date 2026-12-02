@@ -3,10 +3,14 @@ import 'dart:math' show min;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:soar_score_contest/app_sync_provider.dart';
+import 'package:soar_score_contest/l10n/app_localizations_en.dart';
+import 'package:soar_score_contest/router.dart' show contestSyncPath;
 import 'package:soar_score_contest/services/reports/pilot_cards/pilot_invitations.dart';
 import 'package:soar_score_contest/services/scoring/scoring_row.dart';
 import 'package:soar_score_core/soar_score_core.dart'
-    show ScorePlaceholderState;
+    show ContestScopeKey, Id, ScorePlaceholderState;
 
 import '../support/configuration_fields.dart';
 import '../support/interact.dart';
@@ -14,6 +18,7 @@ import '../support/launch_app.dart';
 import '../support/open_demo_contest.dart';
 import '../support/pilot_submission.dart';
 import '../support/stub_invitations.dart';
+import '../support/sync_fixture.dart';
 import '../support/pump_until_gone.dart';
 import 'journey.dart';
 import 'scoring_steps.dart';
@@ -41,6 +46,7 @@ const _penalised = {'Owen Quinn': 30, 'Priya Raman': 30};
 /// participants and the lock.
 Future<void> runRunPhase(Journey journey, JourneyContext data) async {
   final tester = journey.tester;
+  late String firstScoredPilot;
 
   Future<void> inContest(Future<void> Function() body) async {
     await goToMainPage(tester);
@@ -126,8 +132,59 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
 
       final scored = await scoreOpenRows(tester, data, only: 1);
       expect(scored, hasLength(1));
+      firstScoredPilot = scored.single;
       await pumpUntilFound(tester, find.textContaining('1 official'));
       await pumpUntilFound(tester, find.text('Lock…'));
+
+      final scoredRow = (await rowOf(tester, scored.single))!;
+      await tapVisible(tester, _key('row-menu-${scoredRow.id.value}'));
+      await tapVisible(tester, _key('menu-discard-score'));
+      await pumpUntilFound(
+        tester,
+        find.text('This score has been marked official.'),
+      );
+      await tapVisible(tester, find.text('Cancel'));
+      expect(find.textContaining('1 official'), findsWidgets);
+
+      await tapVisible(tester, _key('row-menu-${scoredRow.id.value}'));
+      await tapVisible(tester, _key('menu-discard-score'));
+      await tapVisible(tester, _key('confirm-discard-score'));
+      await pumpUntilFound(
+        tester,
+        find.text('Score discarded for ${scored.single}.'),
+      );
+      final cleared = (await rowOf(tester, scored.single))!;
+      expect(cleared.isEntered, isFalse);
+      await openRowHistory(tester, cleared);
+      await pumpUntilFound(
+        tester,
+        find.textContaining('Discarded by the contest director.'),
+      );
+      await closeHistory(tester);
+      await saveFlightOf(tester, data, cleared);
+
+      if (kIsWeb) {
+        final saved = (await rowOf(tester, scored.single))!;
+        await createUnfinishedScoreWrite(saved.id.value);
+        await tapVisible(tester, _key('row-menu-${saved.id.value}'));
+        await tapVisible(tester, _key('menu-discard-score'));
+        await tapVisible(tester, _key('confirm-discard-score'));
+        await pumpUntilFound(tester, find.text('Unfinished score entry'));
+        await tapVisible(tester, find.text('Decide later'));
+        expect((await rowOf(tester, scored.single))!.isEntered, isTrue);
+        await tapVisible(tester, _key('row-menu-${saved.id.value}'));
+        await tapVisible(tester, _key('menu-discard-score'));
+        await tapVisible(tester, _key('confirm-discard-score'));
+        await pumpUntilFound(tester, _key('confirm-cancel-pending-score'));
+        await tapVisible(tester, _key('confirm-cancel-pending-score'));
+        await pumpUntilFound(
+          tester,
+          find.text('Score discarded for ${scored.single}.'),
+        );
+        final recovered = (await rowOf(tester, scored.single))!;
+        expect(recovered.isEntered, isFalse);
+        await saveFlightOf(tester, data, recovered);
+      }
 
       // Back on the workspace the contest is running: no checklist, the next
       // step continues scoring, and the header names where scoring stands.
@@ -148,6 +205,42 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
       await tapVisible(tester, round);
       await pumpUntilFound(tester, find.textContaining('Round 1 of'));
     }),
+  );
+
+  await journey.step(
+    'Sync: review a discard conflict and see a refused discard',
+    () => inContest(() async {
+      final pilot = firstScoredPilot;
+      await openGroupOf(tester, data, 1, pilot);
+      final row = (await rowOf(tester, pilot))!;
+      final contestId = row.assignment.contestId.value;
+      final fixture = await createDiscardSyncFixture(
+        contestId: contestId,
+        assignmentId: row.id.value,
+        scoreRevision: row.baseRevision,
+      );
+      try {
+        GoRouter.of(tester.element(_key('scoring-context-strip')))
+            .go(contestSyncPath(contestId));
+        await pumpUntilFound(tester, _key('conflicts-card'));
+        await pumpUntilFound(tester, find.text('E2E unfinished score entry'));
+        await tapVisible(tester, _key('conflict-review-${fixture.conflictId}'));
+        await pumpUntilFound(tester, find.text('Unfinished score entry'));
+        await tapVisible(tester, find.text('Decide later'));
+        await tester.drag(find.byType(ListView).last, const Offset(0, -500));
+        await tester.pump(const Duration(milliseconds: 300));
+        await pumpUntilFound(tester, _key('refused-changes-card'));
+        expect(find.text('E2E score discard refusal'), findsOneWidget);
+      } finally {
+        await removeDiscardSyncFixture(fixture.conflictId, fixture.mutationId);
+        final card = _key('conflicts-card');
+        if (card.evaluate().isNotEmpty) {
+          await appSyncOf(tester.element(card))
+              .refresh(ContestScopeKey(Id.parse(contestId)));
+        }
+      }
+    }),
+    nativeOnly: true,
   );
 
   await journey.step(
@@ -192,7 +285,11 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
       // The history lists both revisions and the reason of the correction.
       await openRowHistory(tester, row);
       await pumpUntilFound(tester, find.text('Revision 2'));
-      expect(find.text('Revision 1'), findsOneWidget);
+      // Discarded assignments retain their own revision 1 in the history.
+      final revisionOnes = row.pilot.name == firstScoredPilot
+          ? (kIsWeb ? 3 : 2)
+          : 1;
+      expect(find.text('Revision 1'), findsNWidgets(revisionOnes));
       expect(find.text('Current'), findsOneWidget);
       expect(find.text('Replaced'), findsOneWidget);
       expect(
@@ -853,7 +950,8 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
       // The hosted server issues invitations; the journey runs without it, so
       // a stand-in with the same behavior takes its place for this step.
       final original = PilotInvitationSources.current;
-      final stub = StubPilotInvitationSource();
+      final stub = StubPilotInvitationSource()
+        ..defaultAddress = 'tess.valdez@e2e.example';
       PilotInvitationSources.current = stub;
       try {
         await tapRail(tester, 'Participants');
@@ -975,7 +1073,9 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
         expect(
           find.descendant(
             of: _key('score-row-${row.id.value}'),
-            matching: find.text('Official · automatic'),
+            matching: find.text(
+              AppLocalizationsEn().scoreAcceptedAutomatically,
+            ),
           ),
           findsOneWidget,
         );

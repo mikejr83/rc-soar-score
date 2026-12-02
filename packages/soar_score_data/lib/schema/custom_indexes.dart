@@ -97,7 +97,7 @@ const customIndexes = <String, List<String>>{
     // A pilot flies a credited round once through the matrix.
     'CREATE UNIQUE INDEX matrix_assignments_live_participation ON '
         'matrix_assignments (contest_participation_id, credited_round_id) '
-        "WHERE superseded_by_assignment_id IS NULL AND assignment_type IN "
+        "WHERE superseded_by_assignment_id IS NULL AND flight_sequence = 1 AND assignment_type IN "
         "('Original', 'Moved', 'LateAdd')",
     // The lane index above is partial (lane IS NOT NULL); reading a round's
     // assignments needs a plain one.

@@ -269,7 +269,7 @@ ParticipantAccessDto _accessOf(ParticipantAccess access) {
 /// and a re-flight is scored in the round it replaces, so a flight belongs
 /// to its `creditedRoundId`, as in the results. The group and lane are
 /// where it is flown. When a round has several live flights of the pilot,
-/// the highest flight sequence is the one that counts.
+/// an unscored flight is offered for entry before a scored flight is shown.
 Future<_PilotFlights> _pilotFlights(
   Repository repository,
   ParticipantAccess access,
@@ -277,6 +277,13 @@ Future<_PilotFlights> _pilotFlights(
   final matrix = await _CurrentRounds.load(repository, access.contestId);
   final participation = access.participation;
   final scheduled = {for (final round in matrix.rounds) round.id};
+  final placeholders = {
+    for (final placeholder
+        in await repository.scorePlaceholderRepository.listForParticipation(
+          participation.id,
+        ))
+      placeholder.assignmentId: placeholder,
+  };
   final byCredited = <Id, MatrixAssignment>{};
   for (final assignment
       in await repository.matrixAssignmentRepository.listForParticipation(
@@ -287,17 +294,16 @@ Future<_PilotFlights> _pilotFlights(
       continue;
     }
     final best = byCredited[assignment.creditedRoundId];
-    if (best == null || assignment.flightSequence >= best.flightSequence) {
+    final unscored = (placeholders[assignment.id]?.scoreRevision ?? 0) == 0;
+    final bestUnscored =
+        best != null && (placeholders[best.id]?.scoreRevision ?? 0) == 0;
+    if (best == null ||
+        (unscored && !bestUnscored) ||
+        (unscored == bestUnscored &&
+            assignment.flightSequence >= best.flightSequence)) {
       byCredited[assignment.creditedRoundId] = assignment;
     }
   }
-  final placeholders = {
-    for (final placeholder
-        in await repository.scorePlaceholderRepository.listForParticipation(
-          participation.id,
-        ))
-      placeholder.assignmentId: placeholder,
-  };
   final profile = await repository.participantProfileRepository.findById(
     participation.participantProfileId,
   );

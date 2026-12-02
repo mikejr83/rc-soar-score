@@ -5231,6 +5231,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scoreHistoryMenu => 'Score history';
 
   @override
+  String get scoreDiscardMenu => 'Discard score';
+
+  @override
+  String get scoreDiscardTitle => 'Discard score?';
+
+  @override
+  String scoreDiscardMessage(String pilot, int round, int group) {
+    return 'Clear the score for $pilot in round $round, group $group? The flight will show as unscored.';
+  }
+
+  @override
+  String get scoreDiscardOfficial => 'This score has been marked official.';
+
+  @override
+  String scoreDiscardDone(String pilot) {
+    return 'Score discarded for $pilot.';
+  }
+
+  @override
+  String scoreDiscardQueued(String pilot) {
+    return 'Discard requested for $pilot. The score will clear when the contest service accepts it.';
+  }
+
+  @override
+  String get scoreDiscardFailed =>
+      'The score could not be discarded. Refresh and try again.';
+
+  @override
   String get scoreRetireMenu => 'Retire pilot from this round on';
 
   @override
@@ -5382,6 +5410,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scoreHistoryReplaced => 'Replaced';
+
+  @override
+  String get scoreHistoryDiscarded => 'Discarded';
+
+  @override
+  String get scoreDiscardAuditReason => 'Discarded by the contest director.';
+
+  @override
+  String scoreHistoryDiscardedBy(String actor, String time) {
+    return 'Discarded by $actor · $time';
+  }
 
   @override
   String get scoreHistoryNotAdopted => 'Not adopted';
@@ -9150,6 +9189,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get participantEditorReviewBlank => '(blank)';
+
+  @override
+  String get discardRecoveryTitle => 'Unfinished score entry';
+
+  @override
+  String get discardRecoveryMessage =>
+      'An unfinished score entry is preventing this score from being discarded. Cancel that entry and discard the score? If the rest of the entry arrives later, it will be recorded as a conflict.';
+
+  @override
+  String get discardRecoveryConfirm => 'Cancel entry and discard';
+
+  @override
+  String get discardRecoveryQueued => 'Discard request queued.';
+
+  @override
+  String get discardRecoveryFailed =>
+      'The discard could not be requested. Refresh and try again.';
+
+  @override
+  String get discardedScoreWriteExplanation =>
+      'This entry arrived after the score was discarded. Keep the accepted state to preserve the discard. If a score is needed, enter it on the scoring page.';
 
   @override
   String participantEditorStorage(String storage) {

@@ -112,6 +112,91 @@ void _tests(Backend backend) {
   });
   tearDown(() => harness.close());
 
+  test('a different confirmed discard is not silently deduplicated', () async {
+    final repository = harness.clientRepository.promotionIntentRepository;
+    final replacement = core.Id.create();
+    final conflict = core.Id.create();
+    final pendingWrite = 'attempt:${core.Id.create().value}';
+    await repository.queueDiscard(
+      contestId: contestId,
+      assignmentId: slot.assignmentId,
+      replacementAssignmentId: replacement,
+      expectedScoreRevision: slot.scoreRevision,
+      metadata: meta('first-discard'),
+    );
+    await repository.queueDiscard(
+      contestId: contestId,
+      assignmentId: slot.assignmentId,
+      replacementAssignmentId: replacement,
+      expectedScoreRevision: slot.scoreRevision,
+      metadata: meta('first-discard'),
+    );
+    await expectLater(
+      repository.queueDiscard(
+        contestId: contestId,
+        assignmentId: slot.assignmentId,
+        replacementAssignmentId: core.Id.create(),
+        expectedScoreRevision: slot.scoreRevision,
+        cancelPendingScoreWriteIds: [pendingWrite],
+        recoveryConflictId: conflict,
+        metadata: meta('confirmed-discard'),
+      ),
+      throwsA(
+        isA<core.ContestStateError>().having(
+          (e) => e.code,
+          'code',
+          'discard_pending',
+        ),
+      ),
+    );
+    final pending = await harness.client.syncStore.pendingMutations(scope);
+    expect(
+      pending.where((m) => m.entityType == core.discardReceiptEntityType),
+      hasLength(1),
+    );
+  });
+
+  test('retry after refusal requires a new client mutation ID', () async {
+    final repository = harness.clientRepository.promotionIntentRepository;
+    final originalId = core.Id.create();
+    await repository.queueDiscard(
+      contestId: contestId,
+      assignmentId: slot.assignmentId,
+      replacementAssignmentId: originalId,
+      expectedScoreRevision: slot.scoreRevision,
+      metadata: meta('refused-discard-id'),
+    );
+    final original = (await harness.client.syncStore.pendingMutations(scope))
+        .singleWhere((m) => m.entityType == core.discardReceiptEntityType);
+    await harness.client.syncStore.recordOutcome(
+      mutationId: original.id,
+      outcome: core.MutationOutcome.rejected,
+      serverRejectionTime: DateTime.utc(2026),
+      reasonCode: 'contest_locked',
+    );
+    await expectLater(
+      repository.queueDiscard(
+        contestId: contestId,
+        assignmentId: slot.assignmentId,
+        replacementAssignmentId: originalId,
+        expectedScoreRevision: slot.scoreRevision,
+        metadata: meta('refused-discard-id'),
+      ),
+      throwsA(anything),
+    );
+    await repository.queueDiscard(
+      contestId: contestId,
+      assignmentId: slot.assignmentId,
+      replacementAssignmentId: core.Id.create(),
+      expectedScoreRevision: slot.scoreRevision,
+      metadata: meta('fresh-discard-id'),
+    );
+    final pending = (await harness.client.syncStore.pendingMutations(scope))
+        .where((m) => m.entityType == core.discardReceiptEntityType)
+        .toList();
+    expect(pending.single.clientMutationId, 'fresh-discard-id');
+  });
+
   test(
     'queuing writes only the intent and leaves the slot as it was',
     () async {

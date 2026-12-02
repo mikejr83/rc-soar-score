@@ -2,6 +2,7 @@ import '../../enums/admin_lock.dart';
 import '../../enums/assignment_type.dart';
 import '../../enums/existing_score_handling.dart';
 import '../../enums/lifecycle_state.dart';
+import '../../enums/round_status.dart';
 import '../../enums/score_placeholder_state.dart';
 import '../../errors/contest_state_error.dart';
 import '../../errors/entity_not_found_error.dart';
@@ -14,8 +15,12 @@ import '../../models/scores/score_placeholder.dart';
 import '../../repositories/already_stored_error.dart';
 import '../../repositories/mutation_metadata.dart';
 import '../../repositories/repository.dart';
+import '../../repositories/stale_revision_error.dart';
 import 'matrix_service.dart';
 import 'matrix_slot_rules.dart';
+
+/// Audit reason recorded when the director clears a score.
+const discardScoreReason = 'Discarded by the contest director.';
 
 /// Moves a pilot to another group, lane or round of the current matrix.
 ///
@@ -64,13 +69,55 @@ class AssignmentMoveService {
     int? lane,
     required String reason,
     bool overrideLocks = false,
+    int? expectedScoreRevision,
+    List<String>? cancelPendingScoreWriteIds,
+    required Id actorId,
+    required MutationMetadata metadata,
+  }) => repository.officialScoreRepository.withContestGate(
+    contestId,
+    () => _move(
+      contestId,
+      sourceId,
+      id: id,
+      scheduledRoundId: scheduledRoundId,
+      group: group,
+      lane: lane,
+      reason: reason,
+      overrideLocks: overrideLocks,
+      expectedScoreRevision: expectedScoreRevision,
+      cancelPendingScoreWriteIds: cancelPendingScoreWriteIds,
+      actorId: actorId,
+      metadata: metadata,
+    ),
+  );
+
+  Future<CurrentMatrix> _move(
+    Id contestId,
+    Id sourceId, {
+    required Id id,
+    Id? scheduledRoundId,
+    required int group,
+    int? lane,
+    required String reason,
+    required bool overrideLocks,
+    int? expectedScoreRevision,
+    List<String>? cancelPendingScoreWriteIds,
     required Id actorId,
     required MutationMetadata metadata,
   }) async {
     final contest = await _requireContest(contestId);
     final stored = await repository.matrixAssignmentRepository.findById(id);
     if (stored != null) {
-      if (stored.contestId != contestId) {
+      final original = await repository.matrixAssignmentRepository.findById(
+        sourceId,
+      );
+      final targetRoundId = scheduledRoundId ?? original?.scheduledRoundId;
+      if (stored.contestId != contestId ||
+          stored.sourceAssignmentId != sourceId ||
+          stored.group != group ||
+          stored.lane != lane ||
+          stored.scheduledRoundId != targetRoundId ||
+          stored.reason != reason.trim()) {
         throw AlreadyStoredError(entityType: 'MatrixAssignment', entityId: id);
       }
       return MatrixService(repository).current(contestId);
@@ -136,9 +183,23 @@ class AssignmentMoveService {
       );
     }
 
+    final sameSlot =
+        source.scheduledRoundId == targetRound.id &&
+        source.group == group &&
+        source.lane == lane;
+    if (expectedScoreRevision != null && !sameSlot) {
+      throw ArgumentError('a score reset must remain in the same slot');
+    }
+    if (expectedScoreRevision != null &&
+        targetRound.status == RoundStatus.locked) {
+      throw ContestStateError('round_locked', 'the round is locked');
+    }
     final participation = await repository.contestParticipationRepository
         .findById(source.contestParticipationId);
-    if (participation == null || participation.isRetired) {
+    if (participation == null ||
+        (participation.isRetired &&
+            (expectedScoreRevision == null ||
+                participation.hasRetiredBy(sourceRound.ordinal)))) {
       throw ContestStateError(
         'pilot_retired',
         'a retired pilot cannot be moved',
@@ -147,30 +208,61 @@ class AssignmentMoveService {
 
     final rows = await _rules.assignmentsOfRound(targetRound);
     final live = _rules.live(rows);
-    await _rules.checkSlot(
-      contestId: contestId,
-      round: targetRound,
-      rows: rows,
-      group: group,
-      lane: lane,
-    );
-    _checkTargetFree(source: source, live: live, group: group, lane: lane);
-    await _rules.checkTeams(
-      contestId: contestId,
-      participationId: source.contestParticipationId,
-      live: live,
-      group: group,
-    );
+    if (expectedScoreRevision == null) {
+      await _rules.checkSlot(
+        contestId: contestId,
+        round: targetRound,
+        rows: rows,
+        group: group,
+        lane: lane,
+      );
+      _checkTargetFree(source: source, live: live, group: group, lane: lane);
+      await _rules.checkTeams(
+        contestId: contestId,
+        participationId: source.contestParticipationId,
+        live: live,
+        group: group,
+      );
+    }
 
     final sourcePlaceholder = await repository.scorePlaceholderRepository
         .findForAssignment(sourceId);
+    if (expectedScoreRevision != null &&
+        sourcePlaceholder?.scoreRevision != expectedScoreRevision) {
+      throw StaleRevisionError(
+        entityType: 'ScorePlaceholder',
+        entityId: sourcePlaceholder?.id ?? sourceId,
+        expectedRevision: expectedScoreRevision,
+        storedRevision: sourcePlaceholder?.scoreRevision ?? 0,
+      );
+    }
+    if (expectedScoreRevision != null && sourcePlaceholder != null) {
+      final attempts = await repository.scoreAttemptRepository
+          .listForPlaceholder(sourcePlaceholder.id);
+      final officials = await repository.officialScoreRepository
+          .listForPlaceholder(sourcePlaceholder.id);
+      final pending = <String>{
+        for (final attempt in attempts)
+          if (attempt.baseScoreRevision >= sourcePlaceholder.scoreRevision)
+            'attempt:${attempt.id.value}',
+        for (final score in officials)
+          if (score.scoreRevision > sourcePlaceholder.scoreRevision)
+            'official:${score.id.value}',
+      };
+      final confirmed = cancelPendingScoreWriteIds?.toSet();
+      if ((confirmed == null && pending.isNotEmpty) ||
+          (confirmed != null &&
+              (confirmed.length != pending.length ||
+                  !confirmed.containsAll(pending)))) {
+        throw ContestStateError(
+          'score_write_in_progress',
+          'A score write is still in progress. Refresh and retry.',
+        );
+      }
+    }
     final scored =
         sourcePlaceholder != null &&
         sourcePlaceholder.state != ScorePlaceholderState.notEntered;
-    final sameSlot =
-        source.scheduledRoundId == targetRound.id &&
-        source.group == group &&
-        source.lane == lane;
     if (sameSlot && !scored) {
       throw ContestStateError(
         'no_change',

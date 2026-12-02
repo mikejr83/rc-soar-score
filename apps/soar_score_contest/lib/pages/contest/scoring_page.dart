@@ -2,9 +2,11 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../api_client_provider.dart';
+import '../../app_sync_provider.dart';
 import '../../l10n/app_localizations.dart';
 import '../../router.dart';
 import '../../services/scoring/pilot_history.dart';
@@ -13,6 +15,7 @@ import '../../services/scoring/score_check.dart';
 import '../../services/scoring/score_preview.dart';
 import '../../services/scoring/scoring_controller.dart';
 import '../../services/scoring/scoring_row.dart';
+import '../../services/sync/app_sync.dart';
 import '../../widgets/contest_scope.dart';
 import '../../widgets/page_states/page_states.dart';
 import '../../services/scoring/retire_impact.dart';
@@ -64,6 +67,11 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
   ScoringController? _controller;
   String? _focusRow;
   String? _focusField;
+  final Map<String, Id> _discardIds = {};
+  final Set<Id> _shownDiscardRefusals = {};
+  AppSync? _sync;
+  StreamSubscription<Object?>? _syncSubscription;
+  bool _checkingDiscardRefusals = false;
   // The lifecycle state the shell was last asked to catch up with, so a slow
   // or failed reload is not repeated on every change of the page.
   LifecycleState? _reloadedFor;
@@ -71,6 +79,15 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final sync = appSyncOf(context);
+    if (!identical(sync, _sync)) {
+      unawaited(_syncSubscription?.cancel());
+      _sync = sync;
+      if (sync.available) {
+        _syncSubscription = sync.states.listen((_) => _checkDiscardRefusals());
+        unawaited(_checkDiscardRefusals());
+      }
+    }
     if (_controller != null) return;
     final client = apiClientOf(context);
     if (client == null) return;
@@ -128,9 +145,51 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
 
   @override
   void dispose() {
+    unawaited(_syncSubscription?.cancel());
     widget.guard?.detach(_confirmLeave);
     _controller?.dispose();
     super.dispose();
+  }
+
+  Future<void> _checkDiscardRefusals() async {
+    final sync = _sync;
+    final Id contestId;
+    try {
+      contestId = Id.parse(widget.contestId);
+    } on ArgumentError {
+      return;
+    }
+    if (_checkingDiscardRefusals || sync == null) return;
+    _checkingDiscardRefusals = true;
+    try {
+      final refused = await sync.refusedChanges(ContestScopeKey(contestId));
+      final newlyRefused = refused
+          .where(
+            (change) =>
+                change.entityType == discardReceiptEntityType &&
+                _discardIds.containsValue(change.entityId) &&
+                _shownDiscardRefusals.add(change.entityId),
+          )
+          .toList();
+      if (newlyRefused.isEmpty || !mounted) return;
+      final refusedIds = newlyRefused.map((change) => change.entityId).toSet();
+      _discardIds.removeWhere((_, id) => refusedIds.contains(id));
+      await _controller?.refreshAfterSync();
+      if (mounted) {
+        final words = AppLocalizations.of(context);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(newlyRefused.first.reason),
+            action: SnackBarAction(
+              label: words.syncTitle,
+              onPressed: () => context.go(contestSyncPath(widget.contestId)),
+            ),
+          ),
+        );
+      }
+    } finally {
+      _checkingDiscardRefusals = false;
+    }
   }
 
   void _changed() {
@@ -345,6 +404,133 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
         zoneId: c.data!.contest.timezone,
       ),
     );
+  }
+
+  Future<void> _discardScore(ScoringRow row) async {
+    final c = _controller!;
+    final words = AppLocalizations.of(context);
+    final accepted = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(words.scoreDiscardTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(words.scoreDiscardMessage(row.pilot.name, c.round, c.group)),
+            if (row.isOfficial) ...[
+              const SizedBox(height: 12),
+              Text(words.scoreDiscardOfficial),
+            ],
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+          ),
+          FilledButton(
+            key: const ValueKey('confirm-discard-score'),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(words.scoreDiscardMenu),
+          ),
+        ],
+      ),
+    );
+    if (accepted != true || !mounted) return;
+    final key = '${row.id.value}/${row.baseRevision}';
+    final operationId = _discardIds.putIfAbsent(key, Id.create);
+    try {
+      final queued = await c.client.discardScore(
+        c.contestId,
+        row.id,
+        MoveAssignmentRequest(
+          id: operationId,
+          group: row.assignment.group,
+          lane: row.assignment.lane,
+          reason: discardScoreReason,
+          expectedScoreRevision: row.baseRevision,
+        ),
+      );
+      await c.refresh();
+      if (mounted) {
+        _say(
+          queued
+              ? words.scoreDiscardQueued(row.pilot.name)
+              : words.scoreDiscardDone(row.pilot.name),
+        );
+      }
+    } on ApiHttpError catch (error) {
+      if (error.error?.code == 'score_write_in_progress') {
+        await _recoverDiscard(row);
+        return;
+      }
+      await c.refreshAfterSync();
+      if (mounted) _say(words.scoreDiscardFailed);
+    } on Object {
+      await c.refreshAfterSync();
+      if (mounted) _say(words.scoreDiscardFailed);
+    }
+  }
+
+  Future<void> _recoverDiscard(ScoringRow row) async {
+    final c = _controller!;
+    final words = AppLocalizations.of(context);
+    try {
+      final pending = await c.client.pendingScoreWrites(c.contestId, row.id);
+      if (!mounted) return;
+      if (pending.scoreRevision != row.baseRevision ||
+          pending.pendingIds.isEmpty) {
+        await c.refreshAfterSync();
+        if (mounted) _say(words.scoreDiscardFailed);
+        return;
+      }
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(words.discardRecoveryTitle),
+          content: Text(words.discardRecoveryMessage),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(words.syncDecideLater),
+            ),
+            FilledButton(
+              key: const ValueKey('confirm-cancel-pending-score'),
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(words.discardRecoveryConfirm),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true || !mounted) return;
+      final operationId = Id.create();
+      final key = '${row.id.value}/${row.baseRevision}';
+      _discardIds[key] = operationId;
+      final queued = await c.client.discardScore(
+        c.contestId,
+        row.id,
+        MoveAssignmentRequest(
+          id: operationId,
+          group: row.assignment.group,
+          lane: row.assignment.lane,
+          reason: discardScoreReason,
+          expectedScoreRevision: pending.scoreRevision,
+          cancelPendingScoreWriteIds: pending.pendingIds,
+        ),
+      );
+      await c.refresh();
+      if (mounted) {
+        _say(
+          queued
+              ? words.scoreDiscardQueued(row.pilot.name)
+              : words.scoreDiscardDone(row.pilot.name),
+        );
+      }
+    } on Object {
+      await c.refreshAfterSync();
+      if (mounted) _say(words.scoreDiscardFailed);
+    }
   }
 
   Future<void> _showGroupHistory() {
@@ -629,6 +815,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
         onTakeTheirs: () => c.takeTheirs(row),
         onRefresh: c.refresh,
         onHistory: () => _showHistory(row),
+        onDiscard: () => _discardScore(row),
         onRetire: () => _retire(row),
         onReinstate: () => _reinstate(row),
       ),

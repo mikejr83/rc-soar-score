@@ -30,6 +30,7 @@ class ScoreRowActions {
     required this.onTakeTheirs,
     required this.onRefresh,
     required this.onHistory,
+    required this.onDiscard,
     required this.onRetire,
     required this.onReinstate,
   });
@@ -49,6 +50,7 @@ class ScoreRowActions {
 
   /// Opens the score history of the row.
   final VoidCallback onHistory;
+  final VoidCallback onDiscard;
 
   /// Retires the pilot from this round on, after asking.
   final VoidCallback onRetire;
@@ -1101,6 +1103,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
           icon: const Icon(Icons.more_vert),
           onSelected: (value) => switch (value) {
             'history' => widget.actions.onHistory(),
+            'discard' => widget.actions.onDiscard(),
             'retire' => widget.actions.onRetire(),
             'reinstate' => widget.actions.onReinstate(),
             _ => null,
@@ -1111,6 +1114,15 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
               value: 'history',
               child: Text(words.scoreHistoryMenu),
             ),
+            if (row.isEntered &&
+                !row.retired &&
+                !row.isLocked &&
+                widget.block == null)
+              PopupMenuItem<String>(
+                key: const ValueKey('menu-discard-score'),
+                value: 'discard',
+                child: Text(words.scoreDiscardMenu),
+              ),
             if (round == null || !retired)
               PopupMenuItem<String>(
                 key: const ValueKey('menu-retire'),

@@ -49,7 +49,8 @@ class FakeApplier implements ReplicatedChangeApplier {
     aggregates.add(changes);
     var changed = false;
     for (final change in changes) {
-      if (change.entityType == promotionReceiptEntityType) {
+      if (change.entityType == promotionReceiptEntityType ||
+          change.entityType == 'ScoreDiscard') {
         log.add('receipt:${change.sequence}');
         changed =
             (store?.settle(change.entityId, change.sequence) ?? false) ||

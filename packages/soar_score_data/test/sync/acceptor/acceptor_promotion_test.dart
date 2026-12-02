@@ -114,7 +114,10 @@ void _tests(Backend backend) {
           as core.ScorePlaceholder;
 
   test('the service lists the capability', () {
-    expect(harness.service.capabilities, [core.SyncCapabilities.promoteScore]);
+    expect(harness.service.capabilities, [
+      core.SyncCapabilities.promoteScore,
+      core.SyncCapabilities.discardScore,
+    ]);
   });
 
   test(

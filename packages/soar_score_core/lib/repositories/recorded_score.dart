@@ -79,6 +79,9 @@ class PromotedScore {
 /// that asked for it. It names an operation, not a stored entity.
 const promotionReceiptEntityType = 'ScorePromotion';
 
+/// A server-decided request to discard a score.
+const discardReceiptEntityType = 'ScoreDiscard';
+
 /// The service's durable record that it decided a `promote_score` intent of an
 /// installation in favour of the adoption.
 class PromotionReceipt {

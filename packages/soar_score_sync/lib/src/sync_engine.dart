@@ -62,6 +62,7 @@ class SyncEngine {
   // Whether the service lists `promote_score`. Read with the versions, and
   // read again when the service refuses the operation as unknown.
   bool _promoteScore = false;
+  bool _discardScore = false;
   DateTime? _capabilitiesReadAt;
 
   // Per scope, the `promote_score` intents held back because the service does
@@ -238,11 +239,10 @@ class SyncEngine {
     SyncScopeKey scope,
     List<MutationRecord> pending,
   ) {
-    if (_promoteScore) {
-      _waitingForPeer.remove(scope);
-      return pending;
-    }
-    final held = pending.where(_isPromotion).length;
+    bool heldBack(MutationRecord m) =>
+        (_isPromotion(m) && !_promoteScore) ||
+        (_isDiscard(m) && !_discardScore);
+    final held = pending.where(heldBack).length;
     if (held == 0) {
       _waitingForPeer.remove(scope);
     } else {
@@ -250,7 +250,7 @@ class SyncEngine {
     }
     return [
       for (final m in pending)
-        if (!_isPromotion(m)) m,
+        if (!heldBack(m)) m,
     ];
   }
 
@@ -260,7 +260,13 @@ class SyncEngine {
   /// restart. Only scopes with held intents ask, and a failed read keeps the
   /// intents queued (the sync goes on without them).
   Future<void> _recheckPromotionSupport(List<MutationRecord> pending) async {
-    if (_promoteScore || !pending.any(_isPromotion)) return;
+    if (!pending.any(
+      (m) =>
+          (_isPromotion(m) && !_promoteScore) ||
+          (_isDiscard(m) && !_discardScore),
+    )) {
+      return;
+    }
     final readAt = _capabilitiesReadAt;
     final now = _config.now();
     if (readAt != null &&
@@ -271,6 +277,7 @@ class SyncEngine {
       final info = await _gateway.syncInfo();
       _capabilitiesReadAt = now;
       _promoteScore = info.supports(SyncCapabilities.promoteScore);
+      _discardScore = info.supports(SyncCapabilities.discardScore);
     } on ApiException {
       // Unreachable or refused: the intents stay queued, and the exchange
       // that follows reports the failure.
@@ -279,6 +286,9 @@ class SyncEngine {
 
   static bool _isPromotion(MutationRecord m) =>
       m.entityType == promotionReceiptEntityType;
+
+  static bool _isDiscard(MutationRecord m) =>
+      m.entityType == discardReceiptEntityType;
 
   /// Sends [pending] in as many exchanges as the service's limits need, each
   /// one's results stored before the next is sent.
@@ -493,6 +503,7 @@ class SyncEngine {
         throw const _UpdateRequired();
       }
       _promoteScore = info.supports(SyncCapabilities.promoteScore);
+      _discardScore = info.supports(SyncCapabilities.discardScore);
       _capabilitiesReadAt = _config.now();
       _versionsChecked = true;
     }
@@ -700,6 +711,9 @@ class SyncEngine {
     for (final result in results) {
       final mutation = byClientId[result.clientMutationId];
       if (mutation == null) continue;
+      if (_isDiscard(mutation) && result.outcome == MutationOutcome.accepted) {
+        continue;
+      }
       if (_isPromotion(mutation)) {
         // An accepted intent is settled by the receipt that comes back in the
         // pulled aggregate, in the same transaction as its adoption (see
@@ -778,7 +792,7 @@ class SyncEngine {
     };
     final candidates = [
       for (final m in sent)
-        if (_isPromotion(m) &&
+        if ((_isPromotion(m) || _isDiscard(m)) &&
             (accepted[m.clientMutationId] ?? cursor + 1) <= cursor)
           m,
     ];

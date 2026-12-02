@@ -892,9 +892,10 @@ void _tests(SliceBackend backend) {
           ),
           metadata: metadata.forPart('rf'),
         );
+        final flightId = core.Id.create();
         await repository.matrixAssignmentRepository.append(
           core.MatrixAssignment(
-            id: core.Id.create(),
+            id: flightId,
             contestId: source.contestId,
             matrixRevisionId: source.matrixRevisionId,
             contestParticipationId: source.contestParticipationId,
@@ -911,6 +912,15 @@ void _tests(SliceBackend backend) {
           ),
           metadata: metadata.forPart('rfa'),
         );
+        await repository.scorePlaceholderRepository.save(
+          core.ScorePlaceholder(
+            id: core.Id.create(),
+            contestId: source.contestId,
+            contestParticipationId: source.contestParticipationId,
+            assignmentId: flightId,
+          ),
+          metadata: metadata.forPart('placeholder'),
+        );
 
         final (status, body) = await get('/rounds/1/group-results');
         expect(status, 200, reason: '$body');
@@ -919,6 +929,91 @@ void _tests(SliceBackend backend) {
         expect(byName, hasLength(3));
         expect(byName['P1 X']!['state'], 'submitted');
         expect(byName['P1 X']!['time_flown_seconds'], 540);
+
+        final (entryStatus, entry) = await get('/rounds/1/entry');
+        expect(entryStatus, 200, reason: '$entry');
+        expect(entry['assignment_id'], flightId.value);
+        final (submitted, result) = await submit(1, mutation: 'reflight-score');
+        expect(submitted, 201, reason: '$result');
+        expect(result['next_round'], 2);
+        final reflightSlot = await repository.scorePlaceholderRepository
+            .findForAssignment(flightId);
+        expect(reflightSlot!.scoreRevision, 1);
+        final (scoredGroupStatus, scoredGroup) = await get(
+          '/rounds/1/group-results',
+        );
+        expect(scoredGroupStatus, 200, reason: '$scoredGroup');
+        expect(scoredGroup['group'], 'B');
+
+        final replacementId = core.Id.create();
+        await core.AssignmentMoveService(repository).move(
+          source.contestId,
+          source.id,
+          id: replacementId,
+          group: source.group,
+          lane: source.lane,
+          reason: 'Discarded by the contest director.',
+          expectedScoreRevision: 1,
+          actorId: api.director,
+          metadata: metadata.forPart('discard'),
+        );
+        final (replayStatus, replay) = await submit(1);
+        expect(replayStatus, 200, reason: '$replay');
+        expect((replay['score'] as Map)['components'], _goodScore);
+        expect(
+          (await repository.scorePlaceholderRepository.findForAssignment(
+            replacementId,
+          ))!.scoreRevision,
+          0,
+        );
+        final (againStatus, again) = await get('/rounds/1/entry');
+        expect(againStatus, 200, reason: '$again');
+        expect(again['assignment_id'], replacementId.value);
+        final (reentered, reenteredResult) = await submit(
+          1,
+          mutation: 'original-reentry',
+        );
+        expect(reentered, 201, reason: '$reenteredResult');
+        expect(reenteredResult['next_round'], 2);
+
+        final emptyOriginal = core.Id.create();
+        final emptyReflight = core.Id.create();
+        for (final (from, to, group) in [
+          (replacementId, emptyOriginal, source.group),
+          (flightId, emptyReflight, 2),
+        ]) {
+          await core.AssignmentMoveService(repository).move(
+            source.contestId,
+            from,
+            id: to,
+            group: group,
+            reason: 'Discarded by the contest director.',
+            expectedScoreRevision: 1,
+            actorId: api.director,
+            metadata: metadata.forPart(to.value),
+          );
+        }
+        final (_, firstEntry) = await get('/rounds/1/entry');
+        expect(firstEntry['assignment_id'], emptyReflight.value);
+        final (firstStatus, firstScore) = await submit(
+          1,
+          mutation: 'two-empty-first',
+        );
+        expect(firstStatus, 201, reason: '$firstScore');
+        expect(firstScore['next_round'], 1);
+        final (_, secondEntry) = await get('/rounds/1/entry');
+        expect(secondEntry['assignment_id'], emptyOriginal.value);
+        final (secondStatus, secondScore) = await submit(
+          1,
+          mutation: 'two-empty-second',
+        );
+        expect(secondStatus, 201, reason: '$secondScore');
+        expect(secondScore['next_round'], 2);
+        final (resetGroupStatus, resetGroup) = await get(
+          '/rounds/1/group-results',
+        );
+        expect(resetGroupStatus, 200, reason: '$resetGroup');
+        expect(resetGroup['group'], 'B');
       },
     );
 

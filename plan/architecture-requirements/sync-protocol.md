@@ -301,6 +301,14 @@ The acceptor applies the authority table in [offline-synchronization.md](offline
 - `GET /sync/system-data` answers an empty page at the seeded sequence until system data changes are published.
 - Exchanges for one scope are serialized with an in-process lock. A deployment with several service instances needs a database lock.
 
+## Director score discard
+
+A synchronized installation queues a `discard_score` intent instead of clearing a score locally. The intent names the source assignment, expected score revision and replacement assignment. The service checks the revision, contest state, retirement boundary and locks under the contest score gate. Acceptance resets the assignment in place, retains attempts and official versions, and publishes a `ScoreDiscard` receipt. Pulling the accepted replacement and empty placeholder clears the installation's score. Repeating the operation identity replays its final decision. A director retry after a final refusal uses a new operation identity.
+
+An unfinished score write can prevent a discard. The director may explicitly cancel the server-identified write IDs. Recovery carries the conflict identity and the confirmed IDs, which the service compares with its current snapshot before resetting the score. A changed snapshot requires another decision. Late score parts for a discarded assignment become actionable conflicts that allow acknowledgement of the accepted state, without adopting the stale score. A late score for an assignment moved to a different group is refused as `stale_source`; it cannot silently migrate to another normalization group.
+
+Malformed discard intents return `invalid_payload`. State refusals retain the domain error code, including `contest_locked`, `score_locked`, `group_locked`, `matrix_not_editable`, `pilot_retired`, `no_change`, `stale_revision` and `operation_mismatch`, with a message explaining the refusal. These are final mutation decisions. The reset and receipt recording share the contest gate transaction. A receipt-write failure rolls back the replacement assignment and source supersession, allowing the original intent to be retried safely.
+
 ## Tombstones
 
 A deletion mutation creates a `Tombstone` in `Pending` status and sets it `Acknowledged` when the service accepts it. Acknowledged tombstones are kept for 90 days (`purge_after`). A later change to the deleted entity is rejected with `entity_deleted`.

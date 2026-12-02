@@ -17,4 +17,5 @@ abstract final class SyncCapabilities {
   /// Adopts a stored participant submission as the official score, guarded by
   /// its source and score revision (version 1).
   static const String promoteScore = 'promote_score';
+  static const String discardScore = 'discard_score';
 }
