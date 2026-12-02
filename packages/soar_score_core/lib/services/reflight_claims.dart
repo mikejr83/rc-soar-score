@@ -63,6 +63,13 @@ class ReflightClaims {
   final Set<(Id, Id)> _claimants;
   final Set<Id> _cancelled;
 
+  /// The participations awarded [reFlightId] (its claimants); none for a
+  /// cancelled re-flight.
+  Set<Id> claimantsOf(Id reFlightId) => {
+    for (final (id, participation) in _claimants)
+      if (id == reFlightId) participation,
+  };
+
   /// Whether [assignment] belongs to a cancelled re-flight and so does not
   /// exist for scoring or progress.
   bool isCancelled(MatrixAssignment assignment) =>

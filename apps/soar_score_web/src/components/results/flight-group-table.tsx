@@ -3,6 +3,7 @@ import {
   detailKeys,
   groupTitle,
   hasRawComponents,
+  selectionText,
   type ScoreFields,
   timeKey,
   type FlightGroup,
@@ -97,12 +98,38 @@ export function FlightGroupTable({
           <tbody>
             {group.flights.map((f) => {
               const highlighted = f.pilotKey === highlightPilotKey;
+              const rowId = f.isSelected && highlighted ? flightRowId(group, f.pilotKey) : undefined;
+              const columns = 2 + (raw ? 1 : 0) + (hasLanding ? 1 : 0) + details.length + 3;
+              // The pilot was awarded a re-flight of this flight: no score pieces.
+              if (f.isGranted) {
+                return (
+                  <tr
+                    key={`${f.pilotKey}-granted-${f.sequence}`}
+                    id={rowId}
+                    className={highlighted ? styles.highlight : undefined}
+                    aria-current={highlighted ? "true" : undefined}
+                  >
+                    <td className={`${styles.sticky} ${styles.stickyEdge}`} style={{ left: 0, fontWeight: 600 }}>
+                      {f.name}
+                    </td>
+                    <td>{f.country}</td>
+                    <td colSpan={columns - 2} className={styles.granted}>
+                      Re-Flight granted to pilot
+                    </td>
+                  </tr>
+                );
+              }
+              // A flight that is not the pilot's round score: struck through, row greyed.
+              const notCounted = !f.isSelected;
               return (
                 <tr
-                  key={`${f.pilotKey}-${f.isSelected}`}
-                  id={f.isSelected && highlighted ? flightRowId(group, f.pilotKey) : undefined}
-                  className={highlighted ? styles.highlight : undefined}
+                  key={`${f.pilotKey}-${f.sequence}-${f.isSelected}`}
+                  id={rowId}
+                  className={[highlighted ? styles.highlight : "", notCounted ? styles.notCounted : ""]
+                    .filter(Boolean)
+                    .join(" ") || undefined}
                   aria-current={highlighted ? "true" : undefined}
+                  title={notCounted ? selectionText(f) : undefined}
                 >
                   <td className={`${styles.sticky} ${styles.stickyEdge}`} style={{ left: 0, fontWeight: 600 }}>
                     {f.name}
@@ -120,9 +147,9 @@ export function FlightGroupTable({
                     </td>
                   ))}
                   <td className={num}>{formatScore(f.rawPoints)}</td>
-                  <td className={num} title={f.isSelected ? undefined : "Replaced by a re-flight"}>
-                    <span className={f.isSelected ? undefined : styles.struck}>{formatScore(f.groupScore)}</span>
-                    {!f.isSelected && <span className="visually-hidden"> (replaced by a re-flight)</span>}
+                  <td className={num}>
+                    <span className={notCounted ? styles.struck : undefined}>{formatScore(f.groupScore)}</span>
+                    {notCounted && <span className="visually-hidden"> ({selectionText(f)})</span>}
                   </td>
                   <td className={num}>{f.penaltyPoints === 0 ? "-" : formatScore(f.penaltyPoints)}</td>
                 </tr>

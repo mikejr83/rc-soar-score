@@ -11,8 +11,10 @@ export const fakeContestId = "019c0000-0000-7000-8000-000000000030";
  * - Waters flies 900, 990, 990; as of round 3 round 1 is dropped.
  * - Adams falls to fourth in round 3.
  * - Teams: the Eagles (Smith, Adams) lead the Hawks (Baker, Waters).
- * - Round 3 flies in two groups; Waters' group 2 flight is replaced by a
- *   re-flight, and its scores carry raw components (#456, #457).
+ * - Round 3 flies in two groups; Waters claims a re-flight of his group 2
+ *   flight (granted, no score pieces) and takes the re-flight's score
+ *   (`†`), and the scores carry raw components (#456, #457, #1085). The
+ *   round also lists a pending re-flight of group 1 and a cancelled one.
  */
 export function fakePublication({
   contestStatus,
@@ -52,7 +54,25 @@ export function fakePublication({
           { team_key: "hawks", name: "Hawks", pilots: ["baker", "waters"] },
         ]
       : [],
-    matrix: null,
+    matrix: {
+      rounds: [
+        {
+          round: 3,
+          re_flights: [
+            {
+              sequence: 1,
+              type: "refly_entire_group",
+              source_group: 2,
+              group: 2,
+              status: "finalized",
+              claimants: ["waters"],
+            },
+            { sequence: 1, type: "random_draw", source_group: 1, group: null, status: "pending", claimants: ["smith"] },
+            { sequence: 2, type: "random_draw", source_group: 1, group: null, status: "cancelled", claimants: [] },
+          ],
+        },
+      ],
+    },
     scores: [
       score(1, "smith", 1000),
       score(2, "smith", 1000),
@@ -65,8 +85,17 @@ export function fakePublication({
       score(3, "adams", 850, { group: 2, time: 510, height: 140 }),
       score(1, "waters", 900),
       score(2, "waters", 990),
-      score(3, "waters", 400, { group: 2, selected: false, time: 240, height: 135 }),
-      score(3, "waters", 990, { group: 2, reflight: 1, time: 594, height: 118 }),
+      score(3, "waters", 400, { group: 2, selected: false, granted: true, selection: "replaced_by_claim" }),
+      score(3, "waters", 990, {
+        group: 2,
+        reflight: 1,
+        sequence: 2,
+        kind: "re_flight",
+        claimed: true,
+        selection: "claimed_re_flight",
+        time: 594,
+        height: 118,
+      }),
     ],
     standings: {
       rounds: [
@@ -134,20 +163,43 @@ function score(
     reflight,
     time,
     height,
-  }: { group?: number; selected?: boolean; reflight?: number; time?: number; height?: number } = {},
+    kind = "original",
+    sequence = 1,
+    claimed = false,
+    granted = false,
+    selection = "only",
+  }: {
+    group?: number;
+    selected?: boolean;
+    reflight?: number;
+    time?: number;
+    height?: number;
+    kind?: string;
+    sequence?: number;
+    claimed?: boolean;
+    granted?: boolean;
+    selection?: string;
+  } = {},
 ): JsonMap {
+  // A granted flight is published without its score pieces.
+  const pieces = (v: number) => (granted ? null : v);
   return {
     round,
     group,
+    re_flight: reflight ?? null,
+    flight_kind: kind,
+    flight_sequence: sequence,
+    claimed,
+    granted,
     pilot_key: key,
-    outcome: "flown",
-    raw_points: points,
-    landing_points: 0,
-    penalty_points: 0,
-    group_score: points,
+    outcome: granted ? null : "flown",
+    raw_points: pieces(points),
+    landing_points: pieces(0),
+    penalty_points: pieces(0),
+    group_score: pieces(points),
     selected,
+    selection,
     preliminary: false,
-    ...(reflight !== undefined ? { re_flight: reflight } : {}),
     ...(time !== undefined ? { raw_components: { time_flown: time, launch_height: height } } : {}),
   };
 }
