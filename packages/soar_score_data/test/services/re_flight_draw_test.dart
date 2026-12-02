@@ -753,6 +753,141 @@ void _tests(Backend backend) {
         expect(reFlight.status, core.ReFlightStatus.finalized);
       });
 
+      test('goes last even when another group was created meanwhile', () async {
+        final id = await fullDraw();
+        final members = await groupOf(2);
+        final other = await service.reflyGroup(
+          contestId,
+          id: core.Id.create(),
+          roundId: round.id,
+          group: 2,
+          awardedParticipationIds: {members.first.contestParticipationId},
+          reason: 'Another group',
+          actorId: actor,
+          metadata: meta(),
+        );
+
+        final reFlight = await finalize(id);
+
+        expect(reFlight.flownGroup, greaterThan(other.flownGroup));
+        final groups = await repository.roundGroupRepository.listForRound(
+          round.id,
+        );
+        expect(
+          groups.map((g) => g.groupNumber).reduce((a, b) => a > b ? a : b),
+          reFlight.flownGroup,
+        );
+        final flights = await repository.matrixAssignmentRepository
+            .listForRevision(round.matrixRevisionId);
+        expect(
+          flights.where((a) => a.reFlightId == id).map((a) => a.group).toSet(),
+          {reFlight.flownGroup},
+        );
+      });
+
+      test('an undersized group needs its own confirmation', () async {
+        final id = core.Id.create();
+        await propose(id: id, size: 5, confirm: true);
+        final drawn = (await drawNext(id)).participant;
+        await respond(id, drawn.contestParticipationId, accepted: true);
+        await service.setDrawGroupSize(
+          contestId,
+          id,
+          2,
+          actorId: actor,
+          metadata: meta(),
+        );
+
+        await expectRefused(finalize(id), 'size_exception_required');
+        final reFlight = await finalize(id, confirm: true);
+
+        expect(reFlight.sizeExceptionConfirmed, isTrue);
+      });
+
+      test(
+        'a larger oversize is confirmed again, an unchanged one is not',
+        () async {
+          final id = core.Id.create();
+          await propose(id: id, size: 5, confirm: true);
+
+          await expectRefused(
+            service.setDrawGroupSize(
+              contestId,
+              id,
+              6,
+              actorId: actor,
+              metadata: meta(),
+            ),
+            'size_exceeds_maximum',
+          );
+          final same = await service.setDrawGroupSize(
+            contestId,
+            id,
+            5,
+            actorId: actor,
+            metadata: meta(),
+          );
+          expect(same.reFlight.sizeExceptionConfirmed, isTrue);
+          final smaller = await service.setDrawGroupSize(
+            contestId,
+            id,
+            4,
+            actorId: actor,
+            metadata: meta(),
+          );
+          expect(smaller.reFlight.sizeExceptionConfirmed, isFalse);
+          await expectRefused(
+            service.setDrawGroupSize(
+              contestId,
+              id,
+              5,
+              actorId: actor,
+              metadata: meta(),
+            ),
+            'size_exceeds_maximum',
+          );
+        },
+      );
+
+      test('refuses lanes for pilots outside the group', () async {
+        await inst.close();
+        inst = await Installation.open(backend);
+        await SystemDataSeeder(inst.db).seed();
+        repository = Repository(inst.db);
+        service = ReFlightService(repository);
+        await draw(coreOptions: const {'lane_mode': 'Random'});
+        final id = await fullDraw();
+        final claimant = (await groupOf(1)).first.contestParticipationId;
+        final outsider = core.Id.create();
+
+        await expectLater(
+          finalize(id, lanes: {outsider: 1}),
+          throwsArgumentError,
+        );
+        await expectLater(
+          finalize(id, lanes: {claimant: 5}),
+          throwsA(isA<core.ContestStateError>()),
+        );
+        await expectLater(
+          finalize(id, lanes: {claimant: 0}),
+          throwsA(isA<core.ContestStateError>()),
+        );
+
+        // Nothing was stored by the refused calls.
+        expect(
+          (await repository.reFlightRepository.findById(id))!.status,
+          core.ReFlightStatus.awaitingResponses,
+        );
+        expect(
+          await repository.roundGroupRepository.listForRound(round.id),
+          isNot(
+            contains(predicate<core.RoundGroup>((g) => g.groupNumber == 3)),
+          ),
+        );
+        final reFlight = await finalize(id, lanes: {claimant: 2});
+        expect(reFlight.status, core.ReFlightStatus.readyToFly);
+      });
+
       test('gives pilots lanes when the contest has them', () async {
         await inst.close();
         inst = await Installation.open(backend);

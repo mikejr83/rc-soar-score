@@ -533,9 +533,11 @@ extension ReFlightRandomDraw on ReFlightService {
     }
     final maximum = reFlight.achievableMaxSize!;
     final exceeds = requestedGroupSize > maximum;
-    if (exceeds &&
-        !sizeExceptionConfirmed &&
-        !reFlight.sizeExceptionConfirmed) {
+    // An oversize that was confirmed stays confirmed only for that size.
+    final unchangedExceeding =
+        reFlight.sizeExceptionConfirmed &&
+        requestedGroupSize == reFlight.requestedGroupSize;
+    if (exceeds && !sizeExceptionConfirmed && !unchangedExceeding) {
       throw ContestStateError(
         'size_exceeds_maximum',
         'a group of $requestedGroupSize is more than the $maximum the '
@@ -546,7 +548,7 @@ extension ReFlightRandomDraw on ReFlightService {
     final changed = ReFlightService._copy(
       reFlight,
       requestedGroupSize: requestedGroupSize,
-      sizeExceptionConfirmed: reFlight.sizeExceptionConfirmed || exceeds,
+      sizeExceptionConfirmed: exceeds,
     );
     final next = ReFlightService._copy(
       changed,
@@ -626,9 +628,14 @@ extension ReFlightRandomDraw on ReFlightService {
             'accept or decline first',
       );
     }
-    if (state.sizeExceptionNeeded &&
-        !sizeExceptionConfirmed &&
-        !reFlight.sizeExceptionConfirmed) {
+    // Fewer pilots than recommended needs a fresh confirmation; more than the
+    // maximum is covered by the confirmation of the requested size.
+    final tooSmall = state.size < recommended;
+    final tooBig = state.size > state.achievableMaxSize;
+    if ((tooSmall && !sizeExceptionConfirmed) ||
+        (tooBig &&
+            !sizeExceptionConfirmed &&
+            !reFlight.sizeExceptionConfirmed)) {
       throw ContestStateError(
         'size_exception_required',
         'the group of ${state.size} does not meet the recommended size of '
@@ -683,15 +690,16 @@ extension ReFlightRandomDraw on ReFlightService {
     await _requireClaimants(context, round, claimantSources);
 
     final laneOf = await _lanesFor(contestId, rows, members, lanes);
+    // The group goes last: number it after every group that exists now.
+    final flownGroup = await _lastGroupNumber(context, round, reFlight) + 1;
     final now = _clock();
     final ready = ReFlightService._copy(
       reFlight,
       status: ReFlightStatus.readyToFly,
       groupFinalizedBy: actorId,
       groupFinalizedAt: now,
-      sizeExceptionConfirmed:
-          reFlight.sizeExceptionConfirmed ||
-          sizeExceptionConfirmed && state.sizeExceptionNeeded,
+      flownGroup: flownGroup,
+      sizeExceptionConfirmed: tooBig || (tooSmall && sizeExceptionConfirmed),
     );
     final assignments = <MatrixAssignment>[];
     final placeholders = <ScorePlaceholder>[];
@@ -972,6 +980,30 @@ extension ReFlightRandomDraw on ReFlightService {
     );
   }
 
+  /// The highest group number of [round] other than [reFlight]'s own: the
+  /// regular groups, the groups of the other re-flights (pending ones
+  /// included) and the stored round groups.
+  Future<int> _lastGroupNumber(
+    _Context context,
+    Round round,
+    ReFlight reFlight,
+  ) async {
+    var highest = round.groupCount;
+    for (final other in context.reFlights) {
+      if (other.id != reFlight.id &&
+          other.scheduledRoundId == round.id &&
+          other.flownGroup > highest) {
+        highest = other.flownGroup;
+      }
+    }
+    for (final group in await repository.roundGroupRepository.listForRound(
+      round.id,
+    )) {
+      if (group.groupNumber > highest) highest = group.groupNumber;
+    }
+    return highest;
+  }
+
   /// The lane of each pilot of [members], when the contest has lanes: the
   /// ones in [lanes], and the next free lanes for the rest.
   Future<Map<Id, int>> _lanesFor(
@@ -998,9 +1030,19 @@ extension ReFlightRandomDraw on ReFlightService {
             'lanes',
       );
     }
+    final memberIds = {
+      for (final m in members) m.source.contestParticipationId,
+    };
     final result = <Id, int>{};
     final used = <int>{};
     for (final entry in lanes.entries) {
+      if (!memberIds.contains(entry.key)) {
+        throw ArgumentError.value(
+          entry.key.value,
+          'lanes',
+          'is not a pilot of the group',
+        );
+      }
       if (entry.value < 1 || entry.value > count || !used.add(entry.value)) {
         throw ContestStateError(
           'lane_taken',
@@ -1015,6 +1057,12 @@ extension ReFlightRandomDraw on ReFlightService {
       if (result.containsKey(id)) continue;
       while (used.contains(next)) {
         next++;
+      }
+      if (next > count) {
+        throw ContestStateError(
+          'too_many_for_lanes',
+          'no free lane is left in the group',
+        );
       }
       used.add(next);
       result[id] = next;

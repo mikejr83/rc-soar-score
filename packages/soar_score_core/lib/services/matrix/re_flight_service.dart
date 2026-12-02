@@ -1123,6 +1123,7 @@ class ReFlightService {
     DateTime? groupFinalizedAt,
     int? requestedGroupSize,
     bool? sizeExceptionConfirmed,
+    int? flownGroup,
   }) => ReFlight(
     id: r.id,
     contestId: r.contestId,
@@ -1135,7 +1136,7 @@ class ReFlightService {
     status: status ?? r.status,
     reason: r.reason,
     scheduledRoundId: r.scheduledRoundId,
-    flownGroup: r.flownGroup,
+    flownGroup: flownGroup ?? r.flownGroup,
     deviationAcknowledged: r.deviationAcknowledged,
     requestedGroupSize: requestedGroupSize ?? r.requestedGroupSize,
     achievableMaxSize: r.achievableMaxSize,
