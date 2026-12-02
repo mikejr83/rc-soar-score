@@ -106,7 +106,7 @@ void main() {
     });
 
     test(
-      'a re-flight is sent with its flight, the original with none',
+      'a re-flight is sent with its flight, the original as flight 1',
       () async {
         final bodies = <Map<String, Object?>>[];
         final repository = _repository((request) {
@@ -125,7 +125,7 @@ void main() {
             components: {'time_flown': 540},
           ),
         );
-        expect(bodies.first['flight'], isNull);
+        expect(bodies.first['flight'], 1);
         expect(bodies.last['flight'], 2);
       },
     );

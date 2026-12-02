@@ -178,9 +178,9 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
           clientMutationId: submission.clientMutationId,
           matrixRevision: submission.matrixRevision,
           components: submission.components,
-          // The original flight is the default, so an older server that does
-          // not know flights is not sent one.
-          flight: submission.flight == 1 ? null : submission.flight,
+          // Always named, the original included, so a repeat of a request id
+          // is only answered for the flight it first scored.
+          flight: submission.flight,
         ),
       );
       final score = answer.score.flightScore;

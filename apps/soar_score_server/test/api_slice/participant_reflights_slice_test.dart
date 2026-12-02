@@ -532,6 +532,18 @@ void _tests(SliceBackend backend) {
       expect((await submit(1, 1, 300, flight: 1, id: 'reuse')).$1, 200);
     });
 
+    test('a request id of the re-flight is not the original\'s', () async {
+      await reflyGroup();
+      final (first, accepted) = await submit(1, 1, 300, flight: 2, id: 'reuse');
+      expect(first, 201, reason: '$accepted');
+
+      final (status, refusal) = await submit(1, 1, 300, flight: 1, id: 'reuse');
+      expect(status, 409, reason: '$refusal');
+      expect(refusal['code'], 'mutation_conflict');
+      // A legacy repeat that names no flight is still answered as before.
+      expect((await submit(1, 1, 300, id: 'reuse')).$1, 200);
+    });
+
     test('a flight a claim replaces takes no score', () async {
       await reflyGroup();
 
