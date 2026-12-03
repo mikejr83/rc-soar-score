@@ -1,6 +1,8 @@
 import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
+import 'participant_reflight_views.dart';
+
 /// What the participant read routes (#787) answer. Built from the stored
 /// contest for one [ParticipantAccess] only: every read is scoped to the
 /// access's own participation, so nothing about another pilot is reachable.
@@ -71,24 +73,93 @@ Future<String?> _teamNameOf(
 }
 
 /// The pilot's overview: their own flight in every current round, the score
-/// state of each, and the next round to score.
+/// state of each, and the next flight to score.
 ///
-/// The next target is the first round, in round order, whose flight has no
-/// score yet and which the pilot has not retired before. The contest has no
-/// option to relax sequential entry, so the target is also the only round
-/// the submit service (#144) accepts.
+/// The next target is the first flight, in round order, whose flight has no
+/// score yet and which the pilot has not retired before; a re-flight follows
+/// the flight it re-flies, and a flight a claimed re-flight replaces is not
+/// owed. The contest has no option to relax sequential entry, so the target
+/// is also the only flight the submit service (#144) accepts.
+///
+/// Re-flights the pilot was granted or selected for are listed on their
+/// round, with the round score once one counts (#1086).
 Future<ParticipantOverviewDto> participantOverview(
   Repository repository,
   ParticipantAccess access,
 ) async {
   final context = await participantContext(repository, access);
   final flights = await _pilotFlights(repository, access);
+  // The round scores come from the results engine, so they are worked out
+  // only for a pilot with a re-flight to explain.
+  final withReFlight = {
+    for (final round in flights.rounds)
+      if (round.hasReFlight) round.ordinal,
+  };
+  PreliminaryCalculation? calculation;
+  var indicators = const <(int, String), ParticipantRoundIndicator>{};
+  if (withReFlight.isNotEmpty) {
+    try {
+      calculation = await PreliminaryResultsService(repository)
+          .calculate(access.contestId);
+      indicators = roundIndicators(calculation);
+    } on ContestStateError {
+      // Results are not available for this discipline yet.
+    }
+  }
+  final pilotId = access.participation.id.value;
   final rounds = <ParticipantRoundDto>[];
   var nextFound = false;
-  for (final flight in flights.flights) {
-    final next = !nextFound && flight.state == ParticipantScoreState.notEntered;
-    nextFound |= next;
-    rounds.add(flight.toDto(isNextToScore: next));
+  for (final round in flights.rounds) {
+    final dtos = <ParticipantRoundDto>[];
+    final reFlights = <ParticipantReFlightDto>[];
+    for (final flight in round.flights) {
+      final next =
+          !nextFound &&
+          flight.state == ParticipantScoreState.notEntered &&
+          !flight.source.reFlownByClaim;
+      nextFound |= next;
+      if (flight.source.isReFlight) {
+        reFlights.add(flight.reFlightCard(isNextToScore: next)!);
+      } else {
+        dtos.add(flight.toDto(isNextToScore: next));
+      }
+    }
+    for (final pending in round.pending) {
+      reFlights.add(
+        participantReFlightDto(
+          pending.reFlight,
+          role: ReFlightParticipantRole.awarded,
+          sourceGroup: participantGroupLabel(pending.reFlight.sourceGroup - 1),
+        ),
+      );
+    }
+    // The original flight describes the round; a re-flight with no original
+    // of the pilot's own (cannot happen in a drawn contest) has no card.
+    if (dtos.isEmpty) continue;
+    final original = dtos.first;
+    final score = calculation == null || !round.hasReFlight
+        ? null
+        : roundScoreOf(calculation, round.ordinal, pilotId);
+    rounds.add(
+      ParticipantRoundDto(
+        round: original.round,
+        group: original.group,
+        lane: original.lane,
+        assignmentId: original.assignmentId,
+        state: original.state,
+        isNextToScore: original.isNextToScore,
+        enteredBy: original.enteredBy,
+        enteredAt: original.enteredAt,
+        scoreRevision: original.scoreRevision,
+        replacedByReFlight: round.flights.first.source.reFlownByClaim,
+        reFlights: reFlights,
+        roundScore: score,
+        roundScoreIndicator: indicators[(round.ordinal, pilotId)],
+        roundScorePreliminary:
+            score != null &&
+            _preliminary(calculation!, round.ordinal, round.flights),
+      ),
+    );
   }
   return ParticipantOverviewDto(
     contest: context.contest,
@@ -99,18 +170,42 @@ Future<ParticipantOverviewDto> participantOverview(
   );
 }
 
+/// Whether the pilot's round score rests on a score nobody made official, or
+/// on a group of the round that still has a flight to score.
+bool _preliminary(
+  PreliminaryCalculation calculation,
+  int round,
+  List<_Flight> flights,
+) {
+  for (final flight in flights) {
+    if (calculation.input.incompleteGroups.contains((
+      round,
+      flight.assignment.group,
+    ))) {
+      return true;
+    }
+  }
+  return calculation.input.scored.any(
+    (slot) =>
+        slot.round.ordinal == round &&
+        slot.isPreliminary &&
+        flights.any((f) => f.assignment.id == slot.assignment.id),
+  );
+}
+
 /// What the entry form needs for round [roundOrdinal] of the pilot, or null
 /// when the pilot has no flight in that round (also for a round that does
-/// not exist, so the two cannot be told apart).
+/// not exist, so the two cannot be told apart). [flightSequence] picks a
+/// re-flight of the round; without it the flight is the first the pilot
+/// still has to score, else the original.
 Future<ParticipantEntryContextDto?> participantEntryContext(
   Repository repository,
   ParticipantAccess access,
-  int roundOrdinal,
-) async {
+  int roundOrdinal, {
+  int? flightSequence,
+}) async {
   final flights = await _pilotFlights(repository, access);
-  final flight = flights.flights
-      .where((f) => f.ordinal == roundOrdinal)
-      .firstOrNull;
+  final flight = flights.find(roundOrdinal, sequence: flightSequence);
   if (flight == null) return null;
   final revision = await repository.contestConfigurationRevisionRepository
       .latestForContest(access.contestId);
@@ -144,11 +239,17 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
     round: flight.ordinal,
     roundCount: flights.roundCount,
     lastOpenRound:
-        (flights.flights
-                    .where((f) => f.state == ParticipantScoreState.notEntered)
+        (flights.all
+                    .where(
+                      (f) =>
+                          f.state == ParticipantScoreState.notEntered &&
+                          !f.source.reFlownByClaim,
+                    )
                     .firstOrNull ??
-                flights.flights.last)
+                flights.all.last)
             .ordinal,
+    flight: flight.source.sequence,
+    reFlight: flight.reFlightCard(),
     group: flight.group,
     lane: flight.lane,
     taskType: null,
@@ -196,15 +297,23 @@ Future<ParticipantScoreDto?> _submittedScore(
   final slot = calculation.input.scored
       .where((s) => s.assignment.id == flight.assignmentId)
       .firstOrNull;
+  final pilotId = access.participation.id.value;
   final result = slot == null
       ? null
-      : (calculation.recalculation?.flights ?? const [])
+      : (calculation.recalculation?.flights ?? const <F5jRoundFlight>[])
             .where(
               (f) =>
                   f.round == slot.round.ordinal &&
-                  f.pilotId == access.participation.id.value,
+                  f.pilotId == pilotId &&
+                  f.flightSequence == slot.assignment.flightSequence,
             )
             .firstOrNull;
+  // The round score is the flight that counts, which a re-flight can make
+  // another flight of the round.
+  final roundScore = slot == null
+      ? null
+      : roundScoreOf(calculation, slot.round.ordinal, pilotId) ??
+            result?.group.groupScore;
   return ParticipantScoreDto(
     assignmentId: flight.assignmentId,
     round: flight.ordinal,
@@ -216,7 +325,7 @@ Future<ParticipantScoreDto?> _submittedScore(
         flight.enteredAt ?? DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
     flightScore: result?.group.groupScore,
     rawScore: result?.flight.rawScore,
-    roundScore: result?.group.groupScore,
+    roundScore: roundScore,
   );
 }
 
@@ -262,42 +371,26 @@ ParticipantAccessDto _accessOf(ParticipantAccess access) {
   return const ParticipantAccessDto(code: 'open');
 }
 
-/// The pilot's flight in each current round of the current matrix, by the
-/// round it is credited to.
+/// The pilot's flights in each current round of the current matrix, by the
+/// round they are credited to.
 ///
 /// A late add can be flown in a later round and credited to an earlier one,
-/// and a re-flight is scored in the round it replaces, so a flight belongs
+/// and a re-flight is scored in the round it re-flies, so a flight belongs
 /// to its `creditedRoundId`, as in the results. The group and lane are
-/// where it is flown. When a round has several live flights of the pilot,
-/// the highest flight sequence is the one that counts.
+/// where it is flown. A round lists every flight the pilot has in it, the
+/// original first, then each re-flight in order; a cancelled re-flight is
+/// not there.
 Future<_PilotFlights> _pilotFlights(
   Repository repository,
   ParticipantAccess access,
 ) async {
   final matrix = await _CurrentRounds.load(repository, access.contestId);
   final participation = access.participation;
-  final scheduled = {for (final round in matrix.rounds) round.id};
-  final byCredited = <Id, MatrixAssignment>{};
-  for (final assignment
-      in await repository.matrixAssignmentRepository.listForParticipation(
-        participation.id,
-      )) {
-    if (assignment.isSuperseded ||
-        !scheduled.contains(assignment.scheduledRoundId)) {
-      continue;
-    }
-    final best = byCredited[assignment.creditedRoundId];
-    if (best == null || assignment.flightSequence >= best.flightSequence) {
-      byCredited[assignment.creditedRoundId] = assignment;
-    }
-  }
-  final placeholders = {
-    for (final placeholder
-        in await repository.scorePlaceholderRepository.listForParticipation(
-          participation.id,
-        ))
-      placeholder.assignmentId: placeholder,
-  };
+  final owned = await ParticipantFlights.load(
+    repository,
+    access,
+    rounds: matrix.rounds,
+  );
   final profile = await repository.participantProfileRepository.findById(
     participation.participantProfileId,
   );
@@ -308,8 +401,8 @@ Future<_PilotFlights> _pilotFlights(
 
   // The scores of every flight, in three reads whatever the round count.
   final placeholderIds = [
-    for (final assignment in byCredited.values)
-      if (placeholders[assignment.id] case final placeholder?) placeholder.id,
+    for (final flight in owned.flights)
+      if (flight.placeholder case final placeholder?) placeholder.id,
   ];
   final officials = await repository.officialScoreRepository
       .currentForPlaceholders(placeholderIds);
@@ -319,45 +412,53 @@ Future<_PilotFlights> _pilotFlights(
     for (final official in officials.values) official.scoreAttemptId,
   ]);
 
-  final flights = <_Flight>[];
+  final rounds = <_PilotRound>[];
   for (final round in matrix.rounds) {
-    final assignment = byCredited[round.id];
-    if (assignment == null) continue;
-    final placeholder = placeholders[assignment.id];
-    final groups =
-        matrix.groups[assignment.scheduledRoundId] ?? const <RoundGroup>[];
-    final groupLocked = groups.any(
-      (g) => g.groupNumber == assignment.group && g.isLocked,
-    );
-    final official = placeholder == null ? null : officials[placeholder.id];
-    final attempt = official != null
-        ? attempts[official.scoreAttemptId]
-        : placeholder == null || placeholder.scoreRevision == 0
-        ? null
-        : latestAttempts[placeholder.id];
-    flights.add(
-      _Flight(
-        ordinal: round.ordinal,
-        assignment: assignment,
-        placeholder: placeholder,
-        state: participation.hasRetiredBy(round.ordinal)
-            ? ParticipantScoreState.retired
-            : _stateOf(placeholder, groupLocked: groupLocked),
-        // The pilot's own entry carries their name, which the app shows as
-        // "you"; anyone else is named by role, never by account.
-        enteredBy: switch (attempt?.authority) {
-          null => null,
-          Authority.participant => pilotName,
-          Authority.helper => 'Helper',
-          _ => 'Director',
-        },
-        enteredAt: attempt?.acceptedAt ?? official?.setAt,
-        components: official?.components ?? attempt?.rawComponents,
-      ),
+    final flights = <_Flight>[];
+    for (final source in owned.inRound(round.ordinal)) {
+      final assignment = source.assignment;
+      final placeholder = source.placeholder;
+      final groups =
+          matrix.groups[assignment.scheduledRoundId] ?? const <RoundGroup>[];
+      final groupLocked = groups.any(
+        (g) => g.groupNumber == assignment.group && g.isLocked,
+      );
+      final official = placeholder == null ? null : officials[placeholder.id];
+      final attempt = official != null
+          ? attempts[official.scoreAttemptId]
+          : placeholder == null || placeholder.scoreRevision == 0
+          ? null
+          : latestAttempts[placeholder.id];
+      flights.add(
+        _Flight(
+          source: source,
+          state: participation.hasRetiredBy(round.ordinal)
+              ? ParticipantScoreState.retired
+              : _stateOf(placeholder, groupLocked: groupLocked),
+          // The pilot's own entry carries their name, which the app shows as
+          // "you"; anyone else is named by role, never by account.
+          enteredBy: switch (attempt?.authority) {
+            null => null,
+            Authority.participant => pilotName,
+            Authority.helper => 'Helper',
+            _ => 'Director',
+          },
+          enteredAt: attempt?.acceptedAt ?? official?.setAt,
+          components: official?.components ?? attempt?.rawComponents,
+        ),
+      );
+    }
+    final pending = [
+      for (final p in owned.pending)
+        if (p.round.id == round.id) p,
+    ];
+    if (flights.isEmpty && pending.isEmpty) continue;
+    rounds.add(
+      _PilotRound(ordinal: round.ordinal, flights: flights, pending: pending),
     );
   }
   return _PilotFlights(
-    flights: flights,
+    rounds: rounds,
     roundCount: matrix.rounds.length,
     matrixRevision: matrix.revisionNumber,
   );
@@ -384,32 +485,64 @@ ParticipantScoreState _stateOf(
   };
 }
 
+class _PilotRound {
+  const _PilotRound({
+    required this.ordinal,
+    required this.flights,
+    required this.pending,
+  });
+
+  final int ordinal;
+
+  /// The flights of the round, the original first.
+  final List<_Flight> flights;
+
+  /// Re-flights the pilot is awarded that have no group yet.
+  final List<PendingParticipantReFlight> pending;
+
+  bool get hasReFlight => flights.length > 1 || pending.isNotEmpty;
+}
+
 class _PilotFlights {
   const _PilotFlights({
-    required this.flights,
+    required this.rounds,
     required this.roundCount,
     required this.matrixRevision,
   });
 
-  final List<_Flight> flights;
+  final List<_PilotRound> rounds;
   final int roundCount;
   final int matrixRevision;
+
+  /// Every flight, in the order they are flown.
+  List<_Flight> get all => [for (final round in rounds) ...round.flights];
+
+  /// The flight a request for [ordinal] means: the one with flight sequence
+  /// [sequence], else the first the pilot still owes, else the original.
+  _Flight? find(int ordinal, {int? sequence}) {
+    final inRound = [
+      for (final round in rounds)
+        if (round.ordinal == ordinal) ...round.flights,
+    ];
+    if (inRound.isEmpty) return null;
+    if (sequence != null) {
+      return inRound.where((f) => f.source.sequence == sequence).firstOrNull;
+    }
+    return inRound.where((f) => f.source.owesScore).firstOrNull ??
+        inRound.first;
+  }
 }
 
 class _Flight {
   const _Flight({
-    required this.ordinal,
-    required this.assignment,
-    required this.placeholder,
+    required this.source,
     required this.state,
     required this.enteredBy,
     required this.enteredAt,
     required this.components,
   });
 
-  final int ordinal;
-  final MatrixAssignment assignment;
-  final ScorePlaceholder? placeholder;
+  final ParticipantFlight source;
   final ParticipantScoreState state;
   final String? enteredBy;
   final DateTime? enteredAt;
@@ -417,6 +550,9 @@ class _Flight {
   /// The stored components of the score the flight has, null without one.
   final Map<String, Object?>? components;
 
+  int get ordinal => source.round.ordinal;
+  MatrixAssignment get assignment => source.assignment;
+  ScorePlaceholder? get placeholder => source.placeholder;
   Id get assignmentId => assignment.id;
   String get group => participantGroupLabel(assignment.group - 1);
   int? get lane => assignment.lane;
@@ -434,6 +570,24 @@ class _Flight {
         enteredAt: enteredAt,
         scoreRevision: scoreRevision,
       );
+
+  /// The re-flight card of a re-flight flight; null for an original flight.
+  ParticipantReFlightDto? reFlightCard({bool isNextToScore = false}) {
+    final reFlight = source.reFlight;
+    if (reFlight == null) return null;
+    return participantReFlightDto(
+      reFlight,
+      role: source.role,
+      sourceGroup: participantGroupLabel(reFlight.sourceGroup - 1),
+      group: group,
+      assignment: assignment,
+      state: state,
+      isNextToScore: isNextToScore,
+      enteredBy: enteredBy,
+      enteredAt: enteredAt,
+      scoreRevision: scoreRevision,
+    );
+  }
 }
 
 /// A, B, … Z, AA, AB, …: the group letters the pilot cards print.

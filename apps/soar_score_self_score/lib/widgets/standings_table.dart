@@ -102,17 +102,20 @@ class StandingsTable extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
-                child: Text(
-                  row.score,
-                  textAlign: TextAlign.right,
-                  style: _style(cell, row).merge(BrandTypography.numbers),
-                ),
+                child: _score(context, row, cell),
               ),
             ],
           ),
       ],
     );
   }
+
+  Widget _score(BuildContext context, StandingsRow row, TextStyle? cell) =>
+      Text(
+        row.score,
+        textAlign: TextAlign.right,
+        style: _style(cell, row).merge(BrandTypography.numbers),
+      );
 
   TextStyle _style(TextStyle? base, StandingsRow row) =>
       (base ?? const TextStyle()).copyWith(

@@ -62,9 +62,15 @@ class _Repository extends SampleSelfScoreRepository {
   Future<EntryContext> entryContext(
     String contestId,
     String pilotId,
-    int round,
-  ) async {
-    final base = await super.entryContext(contestId, pilotId, round);
+    int round, {
+    int? flight,
+  }) async {
+    final base = await super.entryContext(
+      contestId,
+      pilotId,
+      round,
+      flight: flight,
+    );
     // A score already exists, so the form opens read-only.
     return EntryContext(
       pilotName: base.pilotName,

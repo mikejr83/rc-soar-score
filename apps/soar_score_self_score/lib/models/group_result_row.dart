@@ -1,3 +1,5 @@
+import 'pilot_round.dart';
+
 /// How a pilot's flight shows in the group results.
 enum GroupRowKind {
   /// A scored flight.
@@ -29,6 +31,9 @@ class GroupResultRow {
     this.zeroReason,
     this.isYou = false,
     this.reviewPending = false,
+    this.counts = true,
+    this.indicator,
+    this.reFlightGranted = false,
   });
 
   final String name;
@@ -56,4 +61,15 @@ class GroupResultRow {
   /// A review is open on the flight; the original entry is still shown. It
   /// holds for any kind, so a zero keeps its reason while under review.
   final bool reviewPending;
+
+  /// False when the pilot's round score is another flight of the round: the
+  /// row is struck through and greyed.
+  final bool counts;
+
+  /// The footer indicator of the pilot's round score.
+  final RoundIndicator? indicator;
+
+  /// The pilot claimed a re-flight of this flight: the row reads "Re-Flight
+  /// granted to pilot" in place of the score pieces.
+  final bool reFlightGranted;
 }

@@ -195,17 +195,24 @@ abstract interface class SelfScoreRepository {
 
   Future<PilotOverview> pilotOverview(String contestId, String pilotId);
 
+  /// What the form for [round] needs. [flight] names a re-flight of the
+  /// round (the original is 1); without it the server answers the first
+  /// flight the pilot still has to score.
   Future<EntryContext> entryContext(
     String contestId,
     String pilotId,
-    int round,
-  );
+    int round, {
+    int? flight,
+  });
 
+  /// The group of the pilot's flight in [round]; [flight] picks a re-flight
+  /// of the round, else the group of the flight that counts.
   Future<GroupResults> groupResults(
     String contestId,
     String pilotId,
-    int round,
-  );
+    int round, {
+    int? flight,
+  });
 
   /// Standings as of [asOfRound], or the latest round when null.
   Future<ResultsView> results(String contestId, {int? asOfRound});

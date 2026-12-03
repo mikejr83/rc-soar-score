@@ -29,13 +29,20 @@ void main() {
     ResolveInvitationResponse.fromJson,
   );
   _roundTrips('participant_overview', ParticipantOverviewDto.fromJson);
+  _roundTrips('participant_overview_reflight', ParticipantOverviewDto.fromJson);
   _roundTrips('entry_context', ParticipantEntryContextDto.fromJson);
+  _roundTrips('entry_context_reflight', ParticipantEntryContextDto.fromJson);
   _roundTrips('submit_request', SubmitParticipantScoreRequest.fromJson);
   _roundTrips('submit_response', SubmitParticipantScoreResponse.fromJson);
   _roundTrips('error_score_already_submitted', ParticipantErrorDto.fromJson);
   _roundTrips('error_validation_failed', ParticipantErrorDto.fromJson);
   _roundTrips('error_invalid_invitation', ParticipantErrorDto.fromJson);
   _roundTrips('group_results', ParticipantGroupResultsDto.fromJson);
+  _roundTrips('group_results_reflight', ParticipantGroupResultsDto.fromJson);
+  _roundTrips(
+    'group_results_original_with_reflight',
+    ParticipantGroupResultsDto.fromJson,
+  );
   _roundTrips('overall_results', ParticipantOverallResultsDto.fromJson);
 
   test('an unknown officialization rule decodes as null, not an error', () {

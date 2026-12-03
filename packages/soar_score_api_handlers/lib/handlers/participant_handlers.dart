@@ -149,9 +149,15 @@ Handler buildParticipantHandler(
     ..get('/rounds/<round>/entry', (Request request, String round) async {
       final access = requireParticipant(request).access;
       final ordinal = int.tryParse(round);
-      final entry = ordinal == null
+      final flight = _flightOf(request);
+      final entry = ordinal == null || flight.invalid
           ? null
-          : await participantEntryContext(repository, access, ordinal);
+          : await participantEntryContext(
+              repository,
+              access,
+              ordinal,
+              flightSequence: flight.sequence,
+            );
       if (entry == null) {
         return errorResponse(
           404,
@@ -172,9 +178,15 @@ Handler buildParticipantHandler(
       final access = requireParticipant(request).access;
       resultsLimiter.check(access.guestAccountId.toString());
       final ordinal = int.tryParse(round);
-      final group = ordinal == null
+      final flight = _flightOf(request);
+      final group = ordinal == null || flight.invalid
           ? null
-          : await participantGroupResults(repository, access, ordinal);
+          : await participantGroupResults(
+              repository,
+              access,
+              ordinal,
+              flightSequence: flight.sequence,
+            );
       if (group == null) {
         return errorResponse(
           404,
@@ -282,4 +294,15 @@ Future<ResolveInvitationResponse> _resolution(
     contest: context.contest,
     participant: context.participant,
   );
+}
+
+/// The `flight` query parameter of a round route: the flight sequence of a
+/// re-flight (1 is the original). Absent means the server picks; a repeated
+/// or malformed value is not a flight.
+({int? sequence, bool invalid}) _flightOf(Request request) {
+  final values = request.url.queryParametersAll['flight'] ?? const [];
+  if (values.isEmpty) return (sequence: null, invalid: false);
+  final sequence = values.length == 1 ? int.tryParse(values.single) : null;
+  if (sequence == null || sequence < 1) return (sequence: null, invalid: true);
+  return (sequence: sequence, invalid: false);
 }

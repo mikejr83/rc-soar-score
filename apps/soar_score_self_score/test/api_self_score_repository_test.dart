@@ -105,6 +105,31 @@ void main() {
       expect(result.details?.enteredBy, 'Alex Rivera');
     });
 
+    test(
+      'a re-flight is sent with its flight, the original as flight 1',
+      () async {
+        final bodies = <Map<String, Object?>>[];
+        final repository = _repository((request) {
+          bodies.add(jsonDecode(request.body) as Map<String, Object?>);
+          return _json(_fixture('submit_response'));
+        });
+        await repository.submitScore(_submission);
+        await repository.submitScore(
+          const ScoreSubmission(
+            contestId: 'c',
+            pilotId: 'p',
+            round: 2,
+            flight: 2,
+            matrixRevision: 3,
+            clientMutationId: 'entry-7-2-2',
+            components: {'time_flown': 540},
+          ),
+        );
+        expect(bodies.first['flight'], 1);
+        expect(bodies.last['flight'], 2);
+      },
+    );
+
     test('score_already_submitted keeps the stored value', () async {
       final result = await _repository(
         (_) => _json(_fixture('error_score_already_submitted'), 409),

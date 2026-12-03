@@ -134,6 +134,46 @@ void main() {
     expect(seen.url.queryParameters, {'round': '1'});
   });
 
+  test('a re-flight is named by the flight query and read as one', () async {
+    final client = clientFor((request) {
+      return request.url.path.endsWith('/entry')
+          ? fixture('entry_context_reflight')
+          : fixture('group_results_reflight');
+    });
+
+    final entry = await client.participantEntryContext(1, flight: 2);
+    expect(seen.url.path, '/api/v1/self-scoring/rounds/1/entry');
+    expect(seen.url.queryParameters, {'flight': '2'});
+    expect(entry.flight, 2);
+    expect(entry.reFlight?.type, ParticipantReFlightType.reflyEntireGroup);
+    expect(entry.reFlight?.role, ParticipantReFlightRole.claimant);
+
+    final group = await client.participantGroupResults(1, flight: 2);
+    expect(seen.url.queryParameters, {'flight': '2'});
+    expect(group.reFlightNumber, 1);
+    expect(group.sourceGroup, 'A');
+    expect(group.rows.first.indicator, ParticipantRoundIndicator.claimed);
+
+    await client.participantEntryContext(1);
+    expect(seen.url.query, isEmpty);
+    await client.participantGroupResults(1);
+    expect(seen.url.query, isEmpty);
+  });
+
+  test('submitParticipantScore sends the flight of a re-flight', () async {
+    final client = clientFor((_) => fixture('submit_response'));
+    await client.submitParticipantScore(
+      1,
+      const SubmitParticipantScoreRequest(
+        clientMutationId: 'x',
+        matrixRevision: 3,
+        components: {'time_flown': 540},
+        flight: 2,
+      ),
+    );
+    expect(jsonDecode(seen.body), containsPair('flight', 2));
+  });
+
   test('submitParticipantScore POSTs the mutation id and components', () async {
     final client = clientFor((_) => fixture('submit_response'));
 

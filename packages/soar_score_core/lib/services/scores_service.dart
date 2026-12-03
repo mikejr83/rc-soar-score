@@ -42,6 +42,7 @@ import 'bulk_score_entry.dart';
 import 'calculated_flight.dart';
 import 'contest_scores.dart';
 import 'invitations/participant_access.dart';
+import 'participant_flights.dart';
 import 'participant_submission.dart';
 import 'landing_bonus.dart';
 import 'results_service.dart';

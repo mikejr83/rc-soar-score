@@ -39,6 +39,15 @@ ParticipantGroupRowDto _$ParticipantGroupRowDtoFromJson(
         'review_pending',
         (v) => v as bool? ?? false,
       ),
+      counts: $checkedConvert('counts', (v) => v as bool? ?? true),
+      indicator: $checkedConvert(
+        'indicator',
+        (v) => $enumDecodeNullable(_$ParticipantRoundIndicatorEnumMap, v),
+      ),
+      reFlightGranted: $checkedConvert(
+        're_flight_granted',
+        (v) => v as bool? ?? false,
+      ),
     );
     return val;
   },
@@ -55,6 +64,7 @@ ParticipantGroupRowDto _$ParticipantGroupRowDtoFromJson(
     'roundScore': 'round_score',
     'zeroReason': 'zero_reason',
     'reviewPending': 'review_pending',
+    'reFlightGranted': 're_flight_granted',
   },
 );
 
@@ -75,6 +85,9 @@ Map<String, dynamic> _$ParticipantGroupRowDtoToJson(
   'round_score': instance.roundScore,
   'zero_reason': instance.zeroReason,
   'review_pending': instance.reviewPending,
+  'counts': instance.counts,
+  'indicator': _$ParticipantRoundIndicatorEnumMap[instance.indicator],
+  're_flight_granted': instance.reFlightGranted,
 };
 
 const _$ParticipantScoreStateEnumMap = {
@@ -87,6 +100,11 @@ const _$ParticipantScoreStateEnumMap = {
   ParticipantScoreState.locked: 'locked',
   ParticipantScoreState.zero: 'zero',
   ParticipantScoreState.retired: 'retired',
+};
+
+const _$ParticipantRoundIndicatorEnumMap = {
+  ParticipantRoundIndicator.claimed: 'claimed',
+  ParticipantRoundIndicator.improved: 'improved',
 };
 
 ParticipantGroupResultsDto _$ParticipantGroupResultsDtoFromJson(
@@ -120,6 +138,12 @@ ParticipantGroupResultsDto _$ParticipantGroupResultsDtoFromJson(
           unknownValue: JsonKey.nullForUndefinedEnumValue,
         ),
       ),
+      flight: $checkedConvert('flight', (v) => (v as num?)?.toInt() ?? 1),
+      reFlightNumber: $checkedConvert(
+        're_flight_number',
+        (v) => (v as num?)?.toInt(),
+      ),
+      sourceGroup: $checkedConvert('source_group', (v) => v as String?),
     );
     return val;
   },
@@ -127,6 +151,8 @@ ParticipantGroupResultsDto _$ParticipantGroupResultsDtoFromJson(
     'latestRound': 'latest_round',
     'pendingReviewAffectsPlacement': 'pending_review_affects_placement',
     'scoresBecomeOfficial': 'scores_become_official',
+    'reFlightNumber': 're_flight_number',
+    'sourceGroup': 'source_group',
   },
 );
 
@@ -141,6 +167,9 @@ Map<String, dynamic> _$ParticipantGroupResultsDtoToJson(
   'pending_review_affects_placement': instance.pendingReviewAffectsPlacement,
   'scores_become_official':
       _$OfficializationModeEnumMap[instance.scoresBecomeOfficial],
+  'flight': instance.flight,
+  're_flight_number': instance.reFlightNumber,
+  'source_group': instance.sourceGroup,
 };
 
 const _$OfficializationModeEnumMap = {
