@@ -2650,18 +2650,6 @@
   "@matrixDrawConfirmTitle": {
     "description": "Title of the first-draw confirmation."
   },
-  "matrixDrawConfirmRounds": "{count}SMART_ARB_PH_1__",
-  "@matrixDrawConfirmRounds": {
-    "description": "Rounds line of the first-draw confirmation.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "rounds": {
-        "type": "String"
-      }
-    }
-  },
   "matrixDrawConfirmSeededRounds": "manches préliminaires avec graine",
   "@matrixDrawConfirmSeededRounds": {
     "description": "Rounds word for a seeded first draw."
@@ -3099,30 +3087,6 @@
   "@workspaceCompleteStillOpen": {
     "description": "Heading above the open items in the complete dialog."
   },
-  "workspaceCompleteMissingScores": "• {count}SMART_ARB_PH_1__ sans score",
-  "@workspaceCompleteMissingScores": {
-    "description": "Open item: flights without a score.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "word": {
-        "type": "String"
-      }
-    }
-  },
-  "workspaceCompleteUnflownRounds": "• {word}SMART_ARB_PH_1__ non volés",
-  "@workspaceCompleteUnflownRounds": {
-    "description": "Open item: rounds nobody flew.",
-    "placeholders": {
-      "word": {
-        "type": "String"
-      },
-      "rounds": {
-        "type": "String"
-      }
-    }
-  },
   "workspaceNoApiClient": "Aucun client API n'est disponible.",
   "@workspaceNoApiClient": {
     "description": "Snackbar when a transition has no API client."
@@ -3309,18 +3273,6 @@
   "@reportsOfflineLocalOnly": {
     "description": "Offline note with no pending changes."
   },
-  "reportsOfflinePending": "Basé sur les données locales, {count}SMART_ARB_PH_1__ non encore synchronisés.",
-  "@reportsOfflinePending": {
-    "description": "Offline note with pending changes.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "change": {
-        "type": "String"
-      }
-    }
-  },
   "reportsOfflineSuffix": "Les rapports affichent ce que cet appareil possède.",
   "@reportsOfflineSuffix": {
     "description": "Suffix of the offline note."
@@ -3441,18 +3393,6 @@
   "@viewerOfflineLocalOnly": {
     "description": "Offline banner text when no changes are pending."
   },
-  "viewerOfflinePending": "Généré à partir des données de cet appareil. {count}SMART_ARB_PH_1__ non encore synchronisés.",
-  "@viewerOfflinePending": {
-    "description": "Offline banner text when changes are still pending.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "change": {
-        "type": "String"
-      }
-    }
-  },
   "viewerOpenSync": "Ouvrir la synchronisation",
   "@viewerOpenSync": {
     "description": "Offline banner action that opens the sync page."
@@ -3492,33 +3432,6 @@
     "placeholders": {
       "count": {
         "type": "int"
-      }
-    }
-  },
-  "viewerPagesToPrintAll": "Tous les {count}SMART_ARB_PH_1__. Tapez 1 ou 2-4 pour n'imprimer qu'une partie.",
-  "@viewerPagesToPrintAll": {
-    "description": "Helper shown when every page will print.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "word": {
-        "type": "String"
-      }
-    }
-  },
-  "viewerPagesToPrintSome": "{count} sur {total}SMART_ARB_PH_2__ seront imprimés.",
-  "@viewerPagesToPrintSome": {
-    "description": "Helper shown when a subset of pages will print.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
-      "word": {
-        "type": "String"
       }
     }
   },
@@ -3834,21 +3747,6 @@
   "viewerSetupPrintingUnavailable": "Impression indisponible",
   "@viewerSetupPrintingUnavailable": {
     "description": "Setup text when printing is unavailable."
-  },
-  "viewerSetupSummary": "{setup} · {count}SMART_ARB_PH_2__",
-  "@viewerSetupSummary": {
-    "description": "Setup text showing paper, orientation and page count.",
-    "placeholders": {
-      "setup": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      },
-      "word": {
-        "type": "String"
-      }
-    }
   },
   "viewerPanelSubtitle": "Les modifications mettent à jour la feuille immédiatement.",
   "@viewerPanelSubtitle": {
@@ -4218,18 +4116,6 @@
     "description": "Heading of a group row in the draw matrix.",
     "placeholders": {
       "label": {
-        "type": "String"
-      }
-    }
-  },
-  "matrixGroupSize": "{size}SMART_ARB_PH_1__",
-  "@matrixGroupSize": {
-    "description": "Group size in the draw matrix row heading.",
-    "placeholders": {
-      "size": {
-        "type": "int"
-      },
-      "word": {
         "type": "String"
       }
     }
@@ -10201,24 +10087,6 @@
       }
     }
   },
-  "contestParticipantsChangeRoleBody": "{roleName} est un rôle non-volant, donc {name}SMART_ARB_PH_2__ pas de lignes de score{classCleared}.",
-  "@contestParticipantsChangeRoleBody": {
-    "description": "First sentence of the role-change confirmation dialog.",
-    "placeholders": {
-      "roleName": {
-        "type": "String"
-      },
-      "name": {
-        "type": "String"
-      },
-      "verb": {
-        "type": "String"
-      },
-      "classCleared": {
-        "type": "String"
-      }
-    }
-  },
   "contestParticipantsChangeRoleDrawNote": "Leurs places dans le tirage seront supprimées à l'enregistrement, et le tirage devra être refait.",
   "@contestParticipantsChangeRoleDrawNote": {
     "description": "Note when the pilot has places in the draw."
@@ -10245,18 +10113,6 @@
     "description": "Body of the remove confirmation dialog.",
     "placeholders": {
       "contestName": {
-        "type": "String"
-      }
-    }
-  },
-  "contestParticipantsRemoveInDraw": "{names}SMART_ARB_PH_1__ dans le tirage. Leurs places y seront également supprimées, et le tirage devra être refait.",
-  "@contestParticipantsRemoveInDraw": {
-    "description": "Note about draw places in the remove confirmation dialog.",
-    "placeholders": {
-      "names": {
-        "type": "String"
-      },
-      "verb": {
         "type": "String"
       }
     }
@@ -10371,18 +10227,6 @@
   "@contestParticipantsOptionsNone": {
     "description": "Options line when no participant option is on."
   },
-  "contestParticipantsOptionsOn": "{options}SMART_ARB_PH_1__ activés.",
-  "@contestParticipantsOptionsOn": {
-    "description": "Options line naming the participant options that are on.",
-    "placeholders": {
-      "options": {
-        "type": "String"
-      },
-      "verb": {
-        "type": "String"
-      }
-    }
-  },
   "contestParticipantsOptionTeams": "équipes",
   "@contestParticipantsOptionTeams": {
     "description": "Name of the teams participant option."
@@ -10478,18 +10322,6 @@
   "@contestParticipantsNotRemoved": {
     "description": "Banner title when a removal was refused."
   },
-  "contestParticipantsRemovedFrom": "{names}SMART_ARB_PH_1__ supprimés de cette compétition.",
-  "@contestParticipantsRemovedFrom": {
-    "description": "Line naming the participants removed.",
-    "placeholders": {
-      "names": {
-        "type": "String"
-      },
-      "verb": {
-        "type": "String"
-      }
-    }
-  },
   "contestParticipantsRefused": "{name} n'a pas été : {reason}",
   "@contestParticipantsRefused": {
     "description": "Line for a participant that was not removed.",
@@ -10517,21 +10349,6 @@
   "contestParticipantsRedoDrawTitle": "Le tirage doit être refait",
   "@contestParticipantsRedoDrawTitle": {
     "description": "Banner title when people left the draw."
-  },
-  "contestParticipantsRedoDrawText": "{names}SMART_ARB_PH_1__ dans le tirage et {hasHave} pas de scores, leurs places ont donc été supprimées. Les groupes ne sont pas équilibrés pour les pilotes restants tant que la matrice n'est pas redessinée.",
-  "@contestParticipantsRedoDrawText": {
-    "description": "Banner text when people left the draw.",
-    "placeholders": {
-      "names": {
-        "type": "String"
-      },
-      "wasWere": {
-        "type": "String"
-      },
-      "hasHave": {
-        "type": "String"
-      }
-    }
   },
   "contestParticipantsRedoDraw": "Refaire le tirage",
   "@contestParticipantsRedoDraw": {
@@ -10568,36 +10385,6 @@
       }
     }
   },
-  "contestParticipantsPlacedInRounds": "{name} a été ajouté au dernier groupe pouvant les accueillir dans {count}SMART_ARB_PH_2__.",
-  "@contestParticipantsPlacedInRounds": {
-    "description": "Line naming the rounds a pilot was placed in.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      },
-      "roundWord": {
-        "type": "String"
-      }
-    }
-  },
-  "contestParticipantsZeroedRounds": "{rounds}SMART_ARB_PH_1__ ont déjà été scorés, ils ont donc reçu un zéro {where}. Corrigez les scores dans le Scoring si nécessaire.",
-  "@contestParticipantsZeroedRounds": {
-    "description": "Line about rounds that were already scored.",
-    "placeholders": {
-      "rounds": {
-        "type": "String"
-      },
-      "wasWere": {
-        "type": "String"
-      },
-      "where": {
-        "type": "String"
-      }
-    }
-  },
   "contestParticipantsRoundReason": "Manche {round} : {reason}.",
   "@contestParticipantsRoundReason": {
     "description": "Line for a skipped round.",
@@ -10613,18 +10400,6 @@
   "contestParticipantsPlaceFromMatrix": "Placez-les dans ces manches depuis la page Matrice.",
   "@contestParticipantsPlaceFromMatrix": {
     "description": "Note when a pilot is not in every round."
-  },
-  "contestParticipantsUnplacedTitle": "{names}SMART_ARB_PH_1__ pas encore placés",
-  "@contestParticipantsUnplacedTitle": {
-    "description": "Banner title for unplaced pilots.",
-    "placeholders": {
-      "names": {
-        "type": "String"
-      },
-      "isnt": {
-        "type": "String"
-      }
-    }
   },
   "contestParticipantsUnplacedText": "Placez-les dans le dernier groupe de chaque manche, ou placez-les depuis la page Matrice. Un redessin est également possible.",
   "@contestParticipantsUnplacedText": {
@@ -10984,21 +10759,6 @@
   "@configNoteUseManOnMan": {
     "description": "Action to switch the draw mode."
   },
-  "configNoteHouseRule": "{label} : {official}SMART_ARB_PH_2__.",
-  "@configNoteHouseRule": {
-    "description": "House rule note naming the official value.",
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "official": {
-        "type": "String"
-      },
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
   "configNoteResetTo": "Réinitialiser à {label}",
   "@configNoteResetTo": {
     "description": "Action to reset to the official value.",
@@ -11056,18 +10816,6 @@
   "configNoteRecalculates": "L'enregistrement recalcule tous les résultats.",
   "@configNoteRecalculates": {
     "description": "Note when the change recalculates results."
-  },
-  "configNoteExample": "Exemple : 987.654 → {result}SMART_ARB_PH_1__",
-  "@configNoteExample": {
-    "description": "Example note for decimal places.",
-    "placeholders": {
-      "result": {
-        "type": "String"
-      },
-      "mode": {
-        "type": "String"
-      }
-    }
   },
   "configNoteTruncated": "(tronqué)",
   "@configNoteTruncated": {
@@ -11171,24 +10919,6 @@
   "configLeaveTitle": "Quitter sans enregistrer ?",
   "@configLeaveTitle": {
     "description": "Title of the unsaved-changes dialog."
-  },
-  "configLeaveBody": "Vous avez {count}SMART_ARB_PH_1__ non enregistrée(s) dans {sections}. {action} les abandonne.",
-  "@configLeaveBody": {
-    "description": "Body of the unsaved-changes dialog.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "changes": {
-        "type": "String"
-      },
-      "sections": {
-        "type": "String"
-      },
-      "action": {
-        "type": "String"
-      }
-    }
   },
   "configChangesDiscarded": "Modifications abandonnées.",
   "@configChangesDiscarded": {
@@ -12300,18 +12030,6 @@
   "@participantEditorStaleTitle": {
     "description": "Title of the stale-revision banner."
   },
-  "participantEditorStaleBody": "{fields}SMART_ARB_PH_1__ a été modifié ailleurs. Rien n'a été enregistré et vos modifications sont conservées.",
-  "@participantEditorStaleBody": {
-    "description": "Body of the stale-revision banner naming the changed fields.",
-    "placeholders": {
-      "fields": {
-        "type": "String"
-      },
-      "verb": {
-        "type": "String"
-      }
-    }
-  },
   "participantEditorWas": "était",
   "@participantEditorWas": {
     "description": "Verb for one changed field in the stale banner."
@@ -12505,5 +12223,287 @@
   "localeIt": "Italien",
   "@localeIt": {
     "description": "Name of the it locale in the locale choice."
+  },
+  "configNoteHouseRule": "{label} : {official}{seconds}.",
+  "@configNoteHouseRule": {
+    "description": "House rule note naming the official value.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "official": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "configNoteExample": "Exemple : 987,654 → {result}{mode}",
+  "@configNoteExample": {
+    "description": "Example note for decimal places.",
+    "placeholders": {
+      "result": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "configLeaveBody": "Vous avez {count}{changes} non enregistrés dans {sections}. {action} les supprime.",
+  "@configLeaveBody": {
+    "description": "Body of the unsaved-changes dialog.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "changes": {
+        "type": "String"
+      },
+      "sections": {
+        "type": "String"
+      },
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "contestParticipantsOptionsOn": "{options}{verb} activées.",
+  "@contestParticipantsOptionsOn": {
+    "description": "Options line naming the participant options that are on.",
+    "placeholders": {
+      "options": {
+        "type": "String"
+      },
+      "verb": {
+        "type": "String"
+      }
+    }
+  },
+  "contestParticipantsRemoveInDraw": "{names}{verb} dans le tirage au sort. Leurs places y sont également supprimées, et le tirage au sort devra être refait.",
+  "@contestParticipantsRemoveInDraw": {
+    "description": "Note about draw places in the remove confirmation dialog.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "verb": {
+        "type": "String"
+      }
+    }
+  },
+  "contestParticipantsChangeRoleBody": "{roleName} est un rôle non volant, donc {name}{verb} pas de lignes de score{classCleared}.",
+  "@contestParticipantsChangeRoleBody": {
+    "description": "First sentence of the role-change confirmation dialog.",
+    "placeholders": {
+      "roleName": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "verb": {
+        "type": "String"
+      },
+      "classCleared": {
+        "type": "String"
+      }
+    }
+  },
+  "contestParticipantsPlacedInRounds": "{name} a été ajouté au dernier groupe qui pouvait les accueillir dans {count}{roundWord}.",
+  "@contestParticipantsPlacedInRounds": {
+    "description": "Line naming the rounds a pilot was placed in.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "roundWord": {
+        "type": "String"
+      }
+    }
+  },
+  "contestParticipantsUnplacedTitle": "{names}{isnt} pas encore placés",
+  "@contestParticipantsUnplacedTitle": {
+    "description": "Banner title for unplaced pilots.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "isnt": {
+        "type": "String"
+      }
+    }
+  },
+  "contestParticipantsRemovedFrom": "{names}{verb} retirés de cette compétition.",
+  "@contestParticipantsRemovedFrom": {
+    "description": "Line naming the participants removed.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "verb": {
+        "type": "String"
+      }
+    }
+  },
+  "contestParticipantsZeroedRounds": "{rounds}{wasWere} ont déjà été notés, ils ont donc reçu un zéro {where}. Corrigez les scores dans la notation si nécessaire.",
+  "@contestParticipantsZeroedRounds": {
+    "description": "Line about rounds that were already scored.",
+    "placeholders": {
+      "rounds": {
+        "type": "String"
+      },
+      "wasWere": {
+        "type": "String"
+      },
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "contestParticipantsRedoDrawText": "{names}{wasWere} dans le tirage au sort et {hasHave} pas de scores, leurs places ont donc été supprimées. Les groupes ne sont pas équilibrés pour les pilotes restants tant que la matrice n'est pas redessinée.",
+  "@contestParticipantsRedoDrawText": {
+    "description": "Banner text when people left the draw.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "wasWere": {
+        "type": "String"
+      },
+      "hasHave": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixDrawConfirmRounds": "{count}{rounds}",
+  "@matrixDrawConfirmRounds": {
+    "description": "Rounds line of the first-draw confirmation.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixGroupSize": "{size}{word}",
+  "@matrixGroupSize": {
+    "description": "Group size in the draw matrix row heading.",
+    "placeholders": {
+      "size": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "participantEditorStaleBody": "{fields}{verb} a été modifié ailleurs. Rien n'a été enregistré et vos modifications sont conservées.",
+  "@participantEditorStaleBody": {
+    "description": "Body of the stale-revision banner naming the changed fields.",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      },
+      "verb": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerOfflinePending": "Généré à partir des données de cet appareil. {count}{change} non encore synchronisés.",
+  "@viewerOfflinePending": {
+    "description": "Offline banner text when changes are still pending.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsOfflinePending": "Basé sur les données locales, {count}{change} non encore synchronisés.",
+  "@reportsOfflinePending": {
+    "description": "Offline note with pending changes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerPagesToPrintSome": "{count} sur {total}{word} seront imprimés.",
+  "@viewerPagesToPrintSome": {
+    "description": "Helper shown when a subset of pages will print.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerPagesToPrintAll": "Tous les {count}{word}. Tapez 1 ou 2-4 pour n'imprimer qu'une partie.",
+  "@viewerPagesToPrintAll": {
+    "description": "Helper shown when every page will print.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerSetupSummary": "{setup} · {count}{word}",
+  "@viewerSetupSummary": {
+    "description": "Setup text showing paper, orientation and page count.",
+    "placeholders": {
+      "setup": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "workspaceCompleteUnflownRounds": "• {word}{rounds} non volés",
+  "@workspaceCompleteUnflownRounds": {
+    "description": "Open item: rounds nobody flew.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "workspaceCompleteMissingScores": "• {count}{word} sans score",
+  "@workspaceCompleteMissingScores": {
+    "description": "Open item: flights without a score.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
   }
 }
