@@ -74,6 +74,7 @@ For non-trivial tasks, briefly communicate the relevant relationships found, the
 4. **API design:** Server endpoints use RESTful conventions on the shelf-based server.
 5. **Requirements:** `./plan` is the source of truth for business, architecture, and UI requirements. Consult the relevant documents before changing behavior.
 6. **Architecture references:** Use `docs/architecture/page-map.md` to locate pages and routes, `docs/architecture/contest-app-architecture.md` for contest-app implementation details, and `docs/architecture/scoring-lifecycle.md` for score lifecycle invariants.
+7. **Localization:** Contest-app user-facing text is English source in `apps/soar_score_contest/lib/l10n/arb/arb_en_<section>_<n>.arb` (at most 250 keys per section). `smart_arb_translator` translates the sections, caches in `lib/l10n_cache`, and reassembles `lib/l10n/intl_<lng>.arb`; `flutter gen-l10n` generates the Dart. Volunteer flow: `docs/translating.md`; maintainer machine-translation flow: `docs/translation-workflow.md`.
 
 ## Code Style and Linting
 

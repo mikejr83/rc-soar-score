@@ -1,0 +1,31 @@
+{
+  "@@locale": "en",
+  "cancelButton": "Cancel",
+  "@cancelButton": {
+    "description": "Button that closes the export or import dialog without acting."
+  },
+  "fileOperationRetryHint": "Choose another place and try again.",
+  "@fileOperationRetryHint": {
+    "description": "Shown when a contest file could not be saved or opened and no system error message is available."
+  },
+  "commonClose": "Close",
+  "@commonClose": {
+    "description": "Button that closes a dialog or panel."
+  },
+  "commonKeepOpen": "Keep open",
+  "@commonKeepOpen": {
+    "description": "Dialog button that keeps the app open instead of closing it."
+  },
+  "commonSave": "Save",
+  "@commonSave": {
+    "description": "Button that saves the current values."
+  },
+  "commonUndo": "Undo",
+  "@commonUndo": {
+    "description": "Button to undo a change."
+  },
+  "commonOk": "OK",
+  "@commonOk": {
+    "description": "Generic confirm button label."
+  }
+}

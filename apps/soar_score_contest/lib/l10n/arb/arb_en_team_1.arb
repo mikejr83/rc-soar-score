@@ -1,0 +1,37 @@
+{
+  "@@locale": "en",
+  "teamNew": "New team",
+  "@teamNew": {
+    "description": "Subtitle under the create-team choice."
+  },
+  "teamUnassigned": "Unassigned",
+  "@teamUnassigned": {
+    "description": "Hint in an empty team cell."
+  },
+  "teamClearSubtitle": "Clear the name. The pilot stays unassigned.",
+  "@teamClearSubtitle": {
+    "description": "Subtitle under the no-team choice."
+  },
+  "teamCreate": "Create team “{name}”",
+  "@teamCreate": {
+    "description": "Picker choice for a new team.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teamCaseIgnored": " · existing team, case ignored",
+  "@teamCaseIgnored": {
+    "description": "Note when a typed team matches an existing one only by case."
+  },
+  "teamCount": "{count, plural, =1{1 participant} other{{count} participants}}",
+  "@teamCount": {
+    "description": "How many people are on a team, in the team picker.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

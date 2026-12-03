@@ -533,6 +533,76 @@ void _twoConnections(Backend backend) {
           .where((o) => o.scorePlaceholderId == slot.id)
           .length;
 
+  test(
+    'discard and a synced score write take the gate without deadlocking',
+    () async {
+      final third = await harness.server.reopen();
+      addTearDown(third.close);
+      final entered = Completer<void>();
+      final release = Completer<void>();
+      final holding = Repository(second.db).officialScoreRepository
+          .withContestGate(contestId, () async {
+            entered.complete();
+            await release.future;
+          });
+      await entered.future;
+      final replacement = core.Id.create();
+      final discard = SyncMutation(
+        id: core.Id.create(),
+        clientMutationId: 'race-discard',
+        entityType: core.discardReceiptEntityType,
+        entityId: replacement,
+        authority: core.Authority.director,
+        clientTime: DateTime.utc(2026, 11, 16),
+        payload: {
+          'version': 1,
+          'data': {
+            'operation': core.SyncCapabilities.discardScore,
+            'operation_version': 1,
+            'assignment_id': slot.assignmentId.value,
+            'replacement_assignment_id': replacement.value,
+            'expected_score_revision': slot.scoreRevision,
+          },
+        },
+      );
+      Future<SyncExchangeOutput> exchange(
+        SyncAcceptorService service,
+        SyncMutation mutation,
+      ) => service.exchange(
+        accountId: harness.account,
+        input: SyncExchangeInput(
+          protocolVersion: 1,
+          schemaVersion: 1,
+          installationId: harness.installationA,
+          scope: scope,
+          lastAcknowledgedSequence: 0,
+          mutations: [mutation],
+        ),
+      );
+      final discardFuture = exchange(
+        SyncAcceptorService(
+          harness.serverRepository,
+          versions: const SyncVersions.exactly(1),
+        ),
+        discard,
+      );
+      final scoreFuture = exchange(
+        SyncAcceptorService(
+          Repository(third.db),
+          versions: const SyncVersions.exactly(1),
+        ),
+        harness.save('ScorePlaceholder', slot.toJson(), base: slot.revision),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+      release.complete();
+      await holding;
+      final results = await Future.wait([discardFuture, scoreFuture])
+          .timeout(const Duration(seconds: 15));
+      expect(results, hasLength(2));
+      expect(results.every((result) => result.results.length == 1), isTrue);
+    },
+  );
+
   test('an activation waits for a decision that holds the gate', () async {
     final hooked = _HookedPlaceholders(harness.server.db);
     final repository = _HookedRepository(harness.server.db, hooked);

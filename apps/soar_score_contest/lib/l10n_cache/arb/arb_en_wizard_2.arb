@@ -1,0 +1,714 @@
+{
+  "@@locale": "en",
+  "wizardStartFresh": "Start fresh",
+  "@wizardStartFresh": {
+    "description": "Button in the resume-draft dialog."
+  },
+  "wizardAndMore": " and {count} more",
+  "@wizardAndMore": {
+    "description": "Suffix for extra pilots.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardCopyPerPilot": "Per pilot",
+  "@wizardCopyPerPilot": {
+    "description": "Row label in copy summary."
+  },
+  "wizardPilotsSelected": "{chosen} of {total} pilots selected",
+  "@wizardPilotsSelected": {
+    "description": "Count in the pilot subset.",
+    "placeholders": {
+      "chosen": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardNoPilotsChosen": "No pilots chosen yet",
+  "@wizardNoPilotsChosen": {
+    "description": "Text when no pilots chosen."
+  },
+  "wizardContinueDraftBody": "You started a contest that isn’t created yet{when}. Continue it, or start fresh and delete it.",
+  "@wizardContinueDraftBody": {
+    "description": "Body of the resume-draft dialog.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardFromSource": "From source",
+  "@wizardFromSource": {
+    "description": "Badge text when option is from source."
+  },
+  "wizardTeamPilotCountLabel": "Pilots counted for team score *",
+  "@wizardTeamPilotCountLabel": {
+    "description": "Field label for team pilot count."
+  },
+  "wizardChoosePilotsBody": "Each pilot is copied with their class. {selected} of {total} selected.",
+  "@wizardChoosePilotsBody": {
+    "description": "Body of the choose-pilots dialog.",
+    "placeholders": {
+      "selected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardCopyNotCopied": "Not copied",
+  "@wizardCopyNotCopied": {
+    "description": "Row label in copy summary."
+  },
+  "wizardContinueDraft": "Continue your draft?",
+  "@wizardContinueDraft": {
+    "description": "Title of the resume-draft dialog."
+  },
+  "wizardCopyPilotsLabel": "Pilots",
+  "@wizardCopyPilotsLabel": {
+    "description": "Row label in copy summary."
+  },
+  "wizardColumnsPreview": "Columns in the Participants step",
+  "@wizardColumnsPreview": {
+    "description": "Label for the columns preview."
+  },
+  "wizardAllPilots": "All pilots",
+  "@wizardAllPilots": {
+    "description": "Checkbox label in the choose-pilots dialog."
+  },
+  "wizardNoContests": "There are no contests to copy yet.",
+  "@wizardNoContests": {
+    "description": "Empty state for local contests."
+  },
+  "wizardCopyAllPilots": "All {count}",
+  "@wizardCopyAllPilots": {
+    "description": "Value when all pilots.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardCopySummaryLabel": "Copy summary",
+  "@wizardCopySummaryLabel": {
+    "description": "Semantics label for the copy summary."
+  },
+  "wizardDiscardDraftButton": "Discard draft",
+  "@wizardDiscardDraftButton": {
+    "description": "Button in the discard-draft dialog."
+  },
+  "wizardIfOn": "If on: ",
+  "@wizardIfOn": {
+    "description": "Prefix when option is off."
+  },
+  "wizardCopySourceLabel": "Source",
+  "@wizardCopySourceLabel": {
+    "description": "Row label in copy summary."
+  },
+  "wizardInParticipants": "In Participants: ",
+  "@wizardInParticipants": {
+    "description": "Prefix when option is on."
+  },
+  "wizardDiscardDraft": "Discard your draft?",
+  "@wizardDiscardDraft": {
+    "description": "Title of the discard-draft dialog."
+  },
+  "wizardParticipantsStepLabel": "Participant options",
+  "@wizardParticipantsStepLabel": {
+    "description": "Semantics label for the participant options step."
+  },
+  "wizardDroppedRoundsNeedFixing": "Dropped rounds need fixing",
+  "@wizardDroppedRoundsNeedFixing": {
+    "description": "Summary issue text."
+  },
+  "wizardColumnClass": "Class",
+  "@wizardColumnClass": {
+    "description": "Column preview label."
+  },
+  "wizardColumnPilotNo": "Pilot no.",
+  "@wizardColumnPilotNo": {
+    "description": "Column preview label."
+  },
+  "wizardScoringPilotsCount": "{count} scoring pilots",
+  "@wizardScoringPilotsCount": {
+    "description": "Chip text for scoring pilots.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardNoParticipantsBody": "Find people by name or email above, or add someone new. The contest needs at least 2 scoring pilots.",
+  "@wizardNoParticipantsBody": {
+    "description": "Empty state body."
+  },
+  "wizardMinPilotsBannerBody": "A contest needs 2 or more scoring pilots. Non-flying roles don’t count.",
+  "@wizardMinPilotsBannerBody": {
+    "description": "Banner body for too few pilots."
+  },
+  "wizardAddedAsPilot": "{name} is added as Pilot.",
+  "@wizardAddedAsPilot": {
+    "description": "Message after adding a pilot.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardColumnTeam": "Team",
+  "@wizardColumnTeam": {
+    "description": "Column preview label."
+  },
+  "wizardAddParticipant": "Add participant",
+  "@wizardAddParticipant": {
+    "description": "Button to add a participant."
+  },
+  "wizardNoMatch": "No one in this contest matches “{query}”.",
+  "@wizardNoMatch": {
+    "description": "Empty filter text.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardNonFlyingCount": "{count} non-flying",
+  "@wizardNonFlyingCount": {
+    "description": "Chip text for non-flying.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardContestParticipantsLabel": "Contest participants",
+  "@wizardContestParticipantsLabel": {
+    "description": "Semantics label for the participants list."
+  },
+  "wizardPeopleCount": "{count} people",
+  "@wizardPeopleCount": {
+    "description": "Chip text for people count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardColumnProvisional": "provisional",
+  "@wizardColumnProvisional": {
+    "description": "Column requirement text."
+  },
+  "wizardAddedAsPilotShort": "{name} added as Pilot.",
+  "@wizardAddedAsPilotShort": {
+    "description": "Short message after adding a pilot.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardLanes": "Lanes",
+  "@wizardLanes": {
+    "description": "Summary row label."
+  },
+  "wizardColumnOptional": "optional",
+  "@wizardColumnOptional": {
+    "description": "Column requirement text."
+  },
+  "wizardParticipantsNeedFixingBanner": "{count, plural, =1{1 participant needs fixing before you continue} other{{count} participants need fixing before you continue}}",
+  "@wizardParticipantsNeedFixingBanner": {
+    "description": "Banner title for participants needing fixes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardColumnEmail": "Email",
+  "@wizardColumnEmail": {
+    "description": "Column preview label."
+  },
+  "wizardAddParticipantTitle": "Add participant",
+  "@wizardAddParticipantTitle": {
+    "description": "Title in the add-participant dialog."
+  },
+  "wizardPilotsCount": "{count} pilots",
+  "@wizardPilotsCount": {
+    "description": "Chip text for pilots (no roles).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardKeyboardHelp": "Tab moves between cells · Enter confirms and moves down · Space selects a row · Esc closes a menu",
+  "@wizardKeyboardHelp": {
+    "description": "Keyboard help text."
+  },
+  "wizardClassSet": "Class set to {value} for {count} participants.",
+  "@wizardClassSet": {
+    "description": "Message after setting class.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardAllowed": "Allowed",
+  "@wizardAllowed": {
+    "description": "Summary value."
+  },
+  "wizardAlreadyInContest": "{name} is already in the contest.",
+  "@wizardAlreadyInContest": {
+    "description": "Message when adding a duplicate.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardFewPilotsBanner": "Only {count} scoring pilots",
+  "@wizardFewPilotsBanner": {
+    "description": "Banner title for few pilots.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardNoParticipants": "No participants yet",
+  "@wizardNoParticipants": {
+    "description": "Empty state title."
+  },
+  "wizardShowingMatching": "Showing {shown} of {total} matching “{query}”",
+  "@wizardShowingMatching": {
+    "description": "Filter note text.",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardVisibility": "Visibility",
+  "@wizardVisibility": {
+    "description": "Summary row label."
+  },
+  "wizardParticipantsRemoved": "{count, plural, =1{1 participant removed from this contest.} other{{count} participants removed from this contest.}}",
+  "@wizardParticipantsRemoved": {
+    "description": "Message after removing participants.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardColumnRole": "Role",
+  "@wizardColumnRole": {
+    "description": "Column preview label."
+  },
+  "wizardNoLaneAssignment": "No lane assignment",
+  "@wizardNoLaneAssignment": {
+    "description": "Summary value."
+  },
+  "wizardColumnModels": "Models",
+  "@wizardColumnModels": {
+    "description": "Column preview label."
+  },
+  "wizardAvoided": "Avoided",
+  "@wizardAvoided": {
+    "description": "Summary value."
+  },
+  "wizardTeamSet": "Team set for {count} participants.",
+  "@wizardTeamSet": {
+    "description": "Message after setting team.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardColumnRequired": "required",
+  "@wizardColumnRequired": {
+    "description": "Column requirement text."
+  },
+  "wizardRoleSet": "Role set to {value} for {count} participants.",
+  "@wizardRoleSet": {
+    "description": "Message after setting role.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardFewPilotsBannerBody": "You can continue. With fewer than 3 pilots, use 1 group per round.",
+  "@wizardFewPilotsBannerBody": {
+    "description": "Banner body for few pilots."
+  },
+  "wizardMinPilotsBanner": "Add at least 2 scoring pilots",
+  "@wizardMinPilotsBanner": {
+    "description": "Banner title for too few pilots."
+  },
+  "wizardNeedsFixingFilter": "Needs fixing ({count})",
+  "@wizardNeedsFixingFilter": {
+    "description": "Filter chip label.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardClasses": "Classes",
+  "@wizardClasses": {
+    "description": "Summary row label."
+  },
+  "wizardPilots": "Pilots",
+  "@wizardPilots": {
+    "description": "Summary row label."
+  },
+  "wizardParticipantsSection": "Participants",
+  "@wizardParticipantsSection": {
+    "description": "Summary section title."
+  },
+  "wizardVenueHost": "Venue / host",
+  "@wizardVenueHost": {
+    "description": "Summary row label."
+  },
+  "wizardDetails": "Details",
+  "@wizardDetails": {
+    "description": "Summary section title."
+  },
+  "wizardLocation": "Location",
+  "@wizardLocation": {
+    "description": "Summary row label."
+  },
+  "wizardShowing": "Showing {shown} of {total} matching “{query}”",
+  "@wizardShowing": {
+    "description": "Filter note text.",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardEnabledOptions": "Enabled options",
+  "@wizardEnabledOptions": {
+    "description": "Summary section title."
+  },
+  "wizardFieldsNeedAttentionSummary": "{count, plural, =1{1 field needs attention} other{{count} fields need attention}}",
+  "@wizardFieldsNeedAttentionSummary": {
+    "description": "Summary issue for details.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardAfterCreate": "After you create",
+  "@wizardAfterCreate": {
+    "description": "Section title after create."
+  },
+  "wizardName": "Name",
+  "@wizardName": {
+    "description": "Summary row label."
+  },
+  "wizardOff": "Off",
+  "@wizardOff": {
+    "description": "Summary row label."
+  },
+  "wizardParticipantsLabel": "Contest participants",
+  "@wizardParticipantsLabel": {
+    "description": "Semantics label for the participants list."
+  },
+  "wizardNeedsFixing": "Needs fixing ({count})",
+  "@wizardNeedsFixing": {
+    "description": "Filter chip label.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardTeams": "Teams",
+  "@wizardTeams": {
+    "description": "Summary row label."
+  },
+  "wizardNotCopying": "Not copying",
+  "@wizardNotCopying": {
+    "description": "Summary value."
+  },
+  "wizardRoundsGroups": "Rounds and groups",
+  "@wizardRoundsGroups": {
+    "description": "Summary section title."
+  },
+  "wizardPilotsPerGroup": "Pilots per group",
+  "@wizardPilotsPerGroup": {
+    "description": "Summary row label."
+  },
+  "wizardTeamsClasses": "Teams and classes",
+  "@wizardTeamsClasses": {
+    "description": "Summary section title."
+  },
+  "wizardEdit": "Edit",
+  "@wizardEdit": {
+    "description": "Edit button in summary section."
+  },
+  "wizardCopySourceSection": "Copy source",
+  "@wizardCopySourceSection": {
+    "description": "Summary section title."
+  },
+  "wizardAfterCreateReview": "Review {discipline} discipline overrides and the remaining settings there.",
+  "@wizardAfterCreateReview": {
+    "description": "After-create note.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardRounds": "Rounds",
+  "@wizardRounds": {
+    "description": "Summary row label."
+  },
+  "wizardModelsEntered": "{count} entered; pilots without one are fine",
+  "@wizardModelsEntered": {
+    "description": "Summary value.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardPeople": "People",
+  "@wizardPeople": {
+    "description": "Summary row label."
+  },
+  "wizardDisciplineSection": "Discipline",
+  "@wizardDisciplineSection": {
+    "description": "Summary section title."
+  },
+  "wizardModelsEnteredSimple": "{count} entered",
+  "@wizardModelsEnteredSimple": {
+    "description": "Summary value.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardDates": "Dates",
+  "@wizardDates": {
+    "description": "Summary row label."
+  },
+  "wizardTask": "Task",
+  "@wizardTask": {
+    "description": "Summary row label."
+  },
+  "wizardNeedsAtLeast2": "Needs at least 2 scoring pilots",
+  "@wizardNeedsAtLeast2": {
+    "description": "Summary issue text."
+  },
+  "wizardNonFlying": "Non-flying",
+  "@wizardNonFlying": {
+    "description": "Summary row label."
+  },
+  "wizardLanding": "Landing",
+  "@wizardLanding": {
+    "description": "Summary row label."
+  },
+  "wizardNoneAssigned": "None assigned yet",
+  "@wizardNoneAssigned": {
+    "description": "Summary value."
+  },
+  "wizardAfterCreateConfig": "The contest configuration page is opened.",
+  "@wizardAfterCreateConfig": {
+    "description": "After-create note."
+  },
+  "wizardScoringPilots": "Scoring pilots",
+  "@wizardScoringPilots": {
+    "description": "Summary row label."
+  },
+  "wizardAfterCreateMatrix": "A flight matrix hasn’t been drawn. The draw can be created from the next screen.",
+  "@wizardAfterCreateMatrix": {
+    "description": "After-create note."
+  },
+  "wizardGroupSettingsBlocked": "Group settings are blocked",
+  "@wizardGroupSettingsBlocked": {
+    "description": "Summary issue text."
+  },
+  "wizardAfterCreatePrivate": "It stays unpublished and private until you publish it.",
+  "@wizardAfterCreatePrivate": {
+    "description": "After-create note."
+  },
+  "wizardModels": "Models",
+  "@wizardModels": {
+    "description": "Summary row label."
+  },
+  "wizardOn": "On",
+  "@wizardOn": {
+    "description": "Summary row label."
+  },
+  "wizardStartDateHelp": "Start date",
+  "@wizardStartDateHelp": {
+    "description": "Help text for the start date picker."
+  },
+  "wizardDraftSavedDot": "Draft saved · {time}",
+  "@wizardDraftSavedDot": {
+    "description": "Draft status with time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardPilotsCountShort": "{count, plural, =1{1 pilot} other{{count} pilots}}",
+  "@wizardPilotsCountShort": {
+    "description": "Pilot count in the copy source line.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardStepComplete": "Complete",
+  "@wizardStepComplete": {
+    "description": "Step status: complete."
+  },
+  "wizardDraftExplanation": "One draft at a time. It is kept on this device and isn’t listed with contests.",
+  "@wizardDraftExplanation": {
+    "description": "Tooltip explaining the draft status."
+  },
+  "wizardNoParticipantsHelp": "Find people by name or email above, or add someone new. The contest needs at least 2 scoring pilots.",
+  "@wizardNoParticipantsHelp": {
+    "description": "Empty state body."
+  },
+  "wizardBulkSetClassTitle": "Set class for {count}",
+  "@wizardBulkSetClassTitle": {
+    "description": "Menu title for setting class.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardBulkSetRoleTitle": "Set role for {count}",
+  "@wizardBulkSetRoleTitle": {
+    "description": "Menu title for setting role.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardStepVisited": "Visited",
+  "@wizardStepVisited": {
+    "description": "Step status: visited."
+  },
+  "wizardBulkClear": "Clear selection",
+  "@wizardBulkClear": {
+    "description": "Tooltip for clearing the selection."
+  },
+  "wizardStepCurrentNeedsAttention": "Current · needs attention",
+  "@wizardStepCurrentNeedsAttention": {
+    "description": "Step status: current with errors."
+  },
+  "wizardBulkSetClass": "Set class",
+  "@wizardBulkSetClass": {
+    "description": "Menu label for setting class."
+  },
+  "wizardTeamCount": "{count} count for team score",
+  "@wizardTeamCount": {
+    "description": "Team count in the summary.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardStepNeedsAttention": "Needs attention",
+  "@wizardStepNeedsAttention": {
+    "description": "Step status: needs attention."
+  },
+  "wizardBulkSetTeamTitle": "Set team for {count}",
+  "@wizardBulkSetTeamTitle": {
+    "description": "Menu title for setting team.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardEndDateHelp": "End date",
+  "@wizardEndDateHelp": {
+    "description": "Help text for the end date picker."
+  },
+  "wizardStepCurrent": "Current step",
+  "@wizardStepCurrent": {
+    "description": "Step status: current."
+  },
+  "wizardBulkSetTeam": "Set team",
+  "@wizardBulkSetTeam": {
+    "description": "Menu label for setting team."
+  },
+  "wizardRowsSelected": "{count, plural, =1{1 selected} other{{count} selected}}",
+  "@wizardRowsSelected": {
+    "description": "Count of selected rows in the participants step.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardDraftSavedAt": "Draft saved {time}",
+  "@wizardDraftSavedAt": {
+    "description": "Short draft status with time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardStepNotStarted": "Not started",
+  "@wizardStepNotStarted": {
+    "description": "Step status: not started."
+  },
+  "wizardStepListLabel": "Wizard steps",
+  "@wizardStepListLabel": {
+    "description": "Semantics label for the step list."
+  },
+  "wizardBulkRemove": "Remove",
+  "@wizardBulkRemove": {
+    "description": "Button to remove selected rows."
+  },
+  "wizardBulkSetRole": "Set role",
+  "@wizardBulkSetRole": {
+    "description": "Menu label for setting role."
+  },
+  "wizardBulkEditLabel": "Bulk edit selected participants",
+  "@wizardBulkEditLabel": {
+    "description": "Semantics label for the bulk edit bar."
+  }
+}

@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
+import '../../api_client_provider.dart';
 import '../../app_sync_provider.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/sync/app_sync.dart';
@@ -222,6 +224,11 @@ class _ConflictsState extends State<_Conflicts> {
   Future<void> _review(OpenConflict conflict) async {
     if (_reviewing) return;
     _reviewing = true;
+    if (conflict.entityType == discardReceiptEntityType) {
+      await _reviewDiscard(conflict);
+      _reviewing = false;
+      return;
+    }
     final answer = await showDialog<ConflictAnswer>(
       context: context,
       builder: (_) => ConflictResolveDialog(
@@ -263,6 +270,81 @@ class _ConflictsState extends State<_Conflicts> {
           ),
         ),
       );
+    }
+    unawaited(_load());
+  }
+
+  Future<void> _reviewDiscard(OpenConflict conflict) async {
+    final words = AppLocalizations.of(context);
+    final payload = conflict.acceptedPayload;
+    final rawIds = payload?['pending_score_write_ids'];
+    final assignment = payload?['assignment_id'];
+    final revision = payload?['expected_score_revision'];
+    if (widget.scope is! ContestScopeKey ||
+        rawIds is! List ||
+        rawIds.isEmpty ||
+        rawIds.any((id) => id is! String) ||
+        assignment is! String ||
+        revision is! int ||
+        revision < 1) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(words.discardRecoveryFailed)));
+      return;
+    }
+    final client = apiClientOf(context);
+    if (client == null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(words.discardRecoveryFailed)));
+      return;
+    }
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(words.discardRecoveryTitle),
+        content: Text(words.discardRecoveryMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(words.syncDecideLater),
+          ),
+          FilledButton(
+            key: const ValueKey('confirm-cancel-pending-score'),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(words.discardRecoveryConfirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    try {
+      final contestId = (widget.scope as ContestScopeKey).contestId;
+      final assignmentId = Id.parse(assignment);
+      final matrix = await client.matrix(contestId);
+      final source = matrix.assignments.firstWhere(
+        (row) => row.id == assignmentId,
+      );
+      await client.discardScore(
+        contestId,
+        assignmentId,
+        MoveAssignmentRequest(
+          id: Id.create(),
+          group: source.group,
+          lane: source.lane,
+          reason: discardScoreReason,
+          expectedScoreRevision: revision,
+          cancelPendingScoreWriteIds: rawIds.cast<String>(),
+          recoveryConflictId: conflict.id,
+        ),
+      );
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(words.discardRecoveryQueued)));
+      }
+    } on Object {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(words.discardRecoveryFailed)));
+      }
     }
     unawaited(_load());
   }

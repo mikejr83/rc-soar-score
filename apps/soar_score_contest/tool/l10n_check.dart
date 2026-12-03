@@ -13,6 +13,10 @@ class ArbProblem {
   String toString() => '${isError ? 'error' : 'warning'}: $message';
 }
 
+/// Marker text that smart_arb_translator uses internally for a placeholder.
+/// It must never survive into a finished translation.
+final RegExp _leakedMarker = RegExp(r'SMART_ARB_PH_\d+__');
+
 /// Whether [key] is a message (not metadata such as `@@locale` or `@name`).
 bool isMessageKey(String key) => !key.startsWith('@');
 
@@ -217,30 +221,19 @@ List<String> _icuProblems(_Parsed english, _Parsed value) {
   return problems;
 }
 
-/// The locale a file is checked against: [explicit] (`--locale`), else the
-/// one in a recognized `app_<locale>.arb` file name, else what the file
-/// declares in `@@locale`, else `en`.
-String expectedLocale({
-  String? explicit,
-  required String path,
-  Object? declared,
-}) {
-  if (explicit != null) return explicit;
-  final name = path.split(RegExp(r'[\\/]')).last;
-  final fromName = RegExp(r'^app_(.+)\.arb$').firstMatch(name)?.group(1);
-  return fromName ?? declared?.toString() ?? 'en';
-}
-
 /// Checks a translation against the English [source].
 ///
 /// Errors: a message the source does not have, a placeholder that differs, a
 /// plural or select that differs, unbalanced braces, a value that is not text,
-/// an empty value, a missing or wrong `@@locale`. Warnings: a message that is
-/// missing (it falls back to English) or identical to the English text.
+/// an empty value, a leaked translation-tool marker, a missing or wrong
+/// `@@locale`, and (with [missingIsError]) a message the translation lacks.
+/// Warnings: a message identical to the English text, or a missing message
+/// when [missingIsError] is false.
 List<ArbProblem> checkTranslation({
   required Map<String, Object?> source,
   required Map<String, Object?> translation,
   required String locale,
+  bool missingIsError = false,
 }) {
   final problems = <ArbProblem>[];
   final declared = translation['@@locale'];
@@ -265,6 +258,15 @@ List<ArbProblem> checkTranslation({
     }
     final want = _parse(english);
     final got = _parse(value);
+    if (_leakedMarker.hasMatch(value)) {
+      problems.add(
+        ArbProblem(
+          '"$key" contains a translation-tool marker '
+          '(${_leakedMarker.firstMatch(value)!.group(0)}) that was never '
+          'replaced by its placeholder',
+        ),
+      );
+    }
     if (!_balanced(value)) {
       problems.add(ArbProblem('"$key" has unbalanced braces'));
     } else {
@@ -296,7 +298,10 @@ List<ArbProblem> checkTranslation({
   for (final key in source.keys.where(isMessageKey)) {
     if (!translation.containsKey(key)) {
       problems.add(
-        ArbProblem('"$key" is missing (English is shown)', isError: false),
+        ArbProblem(
+          '"$key" is missing (English is shown)',
+          isError: missingIsError,
+        ),
       );
     }
   }
@@ -305,20 +310,3 @@ List<ArbProblem> checkTranslation({
 
 bool _setEquals(Set<String> a, Set<String> b) =>
     a.length == b.length && a.containsAll(b);
-
-/// A file for a translator to fill in: every message of the English [source]
-/// with its description and placeholders, holding the [existing] translation
-/// where there is one and the English text otherwise.
-String buildTemplate({
-  required Map<String, Object?> source,
-  required Map<String, Object?>? existing,
-  required String locale,
-}) {
-  final out = <String, Object?>{'@@locale': locale.replaceAll('-', '_')};
-  for (final key in source.keys.where(isMessageKey)) {
-    out[key] = existing?[key] ?? source[key];
-    final meta = source['@$key'];
-    if (meta != null) out['@$key'] = meta;
-  }
-  return '${const JsonEncoder.withIndent('  ').convert(out)}\n';
-}

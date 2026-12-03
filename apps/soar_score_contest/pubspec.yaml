@@ -78,6 +78,7 @@ dependencies:
 
 dev_dependencies:
   test: ^1.26.0
+  smart_arb_translator: ^1.12.0
   cupertino_ui: ^1.1.7
   flutter_test:
     sdk: flutter
@@ -138,3 +139,36 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+smart_arb_translator:
+  l10n_method: gen-l10n
+  # Source configuration
+  source_dir: lib/l10n/arb
+
+  # Target languages (multiple formats supported)
+  language_codes: ["de", "es", "fr", "it"]
+
+  # Output configuration
+  cache_directory: lib/l10n_cache          # Translation cache directory
+  l10n_directory: lib/l10n                 # Output directory for merged files
+  output_file_name: app                    # Prefix for output files
+
+  # Dart code generation
+  generate_dart: false                     # Generate Dart localization code
+  dart_class_name: AppLocalizations        # Name for generated class
+  dart_output_dir: lib/generated           # Directory for generated Dart files
+  dart_main_locale: en                     # Main locale for code generation
+  
+  # Localization method (auto-detected if not specified)
+  # l10n_method: gen-l10n
+  
+  # Translation Service Configuration
+  translation_service: local_llm
+  local_llm_url: http://127.0.0.1:11434/v1/chat/completions
+  local_llm_model: qwen3.8-27b-ista-translate:latest
+  local_llm_json_mode: true
+  local_llm_timeout_seconds: 6000
+  local_llm_max_output_tokens: 32768
+  local_llm_reasoning_effort: none
+  parallel_translations: 1
+  local_llm_profile: openai_chat_json

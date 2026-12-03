@@ -223,25 +223,34 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
     }
   }
 
-  /// Version 2 to 3 (participant accounts, #545): `accounts.profile_refreshed_at`
-  /// and the participant-link indexes. One transaction; both steps are
-  /// idempotent.
-  /// Version 3 to 4: the live-lane index no longer covers `Reflight` rows, so
-  /// a cancelled re-flight can give its lanes back while its rows stay. The
-  /// rebuilt index is the one in [customIndexes]; safe to repeat.
+  /// Version 3 to 4 rebuilds two `matrix_assignments` indexes from
+  /// [customIndexes]; safe to repeat:
+  /// - the live-participation index covers flight sequence 1 only, so a
+  ///   discarded flight's re-flight can sit beside the original;
+  /// - the live-lane index leaves out `Reflight` rows, so a cancelled
+  ///   re-flight gives its lanes back while its rows stay.
   Future<void> _upgradeVersion3To4() => transaction(() async {
     final lookup = executor.dialect == SqlDialect.sqlite
         ? "SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'matrix_assignments'"
         : "SELECT 1 AS x FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'matrix_assignments'";
     if ((await customSelect(lookup).get()).isEmpty) return;
-    await customStatement('DROP INDEX IF EXISTS matrix_assignments_live_lane');
+    const rebuilt = [
+      'matrix_assignments_live_lane',
+      'matrix_assignments_live_participation',
+    ];
+    for (final name in rebuilt) {
+      await customStatement('DROP INDEX IF EXISTS $name');
+    }
     for (final sql in customIndexes['matrix_assignments']!) {
-      if (sql.contains('matrix_assignments_live_lane')) {
+      if (rebuilt.any((name) => sql.contains('INDEX $name '))) {
         await customStatement(sql);
       }
     }
   });
 
+  /// Version 2 to 3 (participant accounts, #545): `accounts.profile_refreshed_at`
+  /// and the participant-link indexes. One transaction; both steps are
+  /// idempotent.
   Future<void> _upgradeVersion2To3() async {
     await transaction(() async {
       await _addProfileRefreshedAt();

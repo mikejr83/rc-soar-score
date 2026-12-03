@@ -70,7 +70,7 @@ CREATE UNIQUE INDEX matrix_revisions_one_finalized_successor ON matrix_revisions
 CREATE UNIQUE INDEX rounds_live_ordinal ON rounds (contest_id, ordinal) WHERE superseded_by_round_id IS NULL AND status <> 'Cancelled';
 CREATE INDEX IF NOT EXISTS rounds_contest ON rounds (contest_id);
 CREATE UNIQUE INDEX matrix_assignments_live_lane ON matrix_assignments (scheduled_round_id, "group", lane) WHERE lane IS NOT NULL AND superseded_by_assignment_id IS NULL AND assignment_type <> 'Reflight';
-CREATE UNIQUE INDEX matrix_assignments_live_participation ON matrix_assignments (contest_participation_id, credited_round_id) WHERE superseded_by_assignment_id IS NULL AND assignment_type IN ('Original', 'Moved', 'LateAdd');
+CREATE UNIQUE INDEX matrix_assignments_live_participation ON matrix_assignments (contest_participation_id, credited_round_id) WHERE superseded_by_assignment_id IS NULL AND flight_sequence = 1 AND assignment_type IN ('Original', 'Moved', 'LateAdd');
 CREATE INDEX IF NOT EXISTS matrix_assignments_scheduled_round ON matrix_assignments (scheduled_round_id);
 CREATE INDEX IF NOT EXISTS score_placeholders_contest ON score_placeholders (contest_id);
 CREATE INDEX IF NOT EXISTS score_placeholders_participation ON score_placeholders (contest_participation_id);

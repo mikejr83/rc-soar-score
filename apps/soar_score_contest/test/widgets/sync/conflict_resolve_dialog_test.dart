@@ -27,8 +27,9 @@ class _Asked {
 Future<void> _open(
   WidgetTester tester,
   _Asked asked,
-  ConflictAnswer answer,
-) async {
+  ConflictAnswer answer, {
+  OpenConflict? conflict,
+}) async {
   await tester.pumpWidget(
     MaterialApp(
       localizationsDelegates: appLocalizationDelegates,
@@ -38,7 +39,7 @@ Future<void> _open(
           onPressed: () => showDialog<ConflictAnswer>(
             context: context,
             builder: (_) => ConflictResolveDialog(
-              conflict: _conflict,
+              conflict: conflict ?? _conflict,
               onResolve: (choice, payload) async {
                 asked
                   ..calls += 1
@@ -58,6 +59,32 @@ Future<void> _open(
 }
 
 void main() {
+  testWidgets('a late discarded score can only be acknowledged', (
+    tester,
+  ) async {
+    final asked = _Asked();
+    await _open(
+      tester,
+      asked,
+      const ConflictAnswer.resolved(),
+      conflict: OpenConflict(
+        id: Id.create(),
+        entityType: 'ScoreAttempt',
+        entityId: Id.create(),
+        createdAt: DateTime.utc(2026),
+        reasonCode: 'stale_source',
+      ),
+    );
+    expect(find.byKey(const ValueKey('conflict-edit')), findsNothing);
+    expect(find.byKey(const ValueKey('conflict-take-competing')), findsNothing);
+    expect(
+      find.textContaining('This entry arrived after the score was discarded.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(const ValueKey('conflict-keep-accepted')));
+    await tester.pumpAndSettle();
+    expect(asked.choice, ConflictResolutionChoice.keptAccepted);
+  });
   testWidgets('shows both versions and marks the fields that differ', (
     tester,
   ) async {

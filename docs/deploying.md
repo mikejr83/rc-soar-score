@@ -61,6 +61,13 @@ tests and builds. To look at a change, run it locally.
 DNS for all of them is managed in Cloudflare. The API record stays unproxied
 (grey cloud). The monthly spend cap is $15 (ADR 0003).
 
+**One environment.** RC Soar Score has a single production environment: one Fly
+app, one Neon database and one set of hosts. There is no staging. Pull requests
+build nothing hosted (see Previews); changes are tried locally and in CI, then
+released. Pre-release tags such as alphas deploy to this same production
+environment. Database backups and restore are in
+[deploy-api-fly.md](deploy-api-fly.md#backups-and-restore).
+
 ## Secrets and settings
 
 GitHub environment secrets, stored in the `Production` environment (Settings >

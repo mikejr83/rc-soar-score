@@ -6,7 +6,7 @@ abstract final class SupportedLocales {
   static const String defaultLocale = 'en-US';
 
   /// Every locale a preference can name, as BCP 47 tags.
-  static const List<String> ids = [defaultLocale];
+  static const List<String> ids = [defaultLocale, 'de', 'es', 'fr', 'it'];
 
   static bool isSupported(String locale) => ids.contains(locale);
 }

@@ -149,6 +149,34 @@ void main() {
       expect(meetings, 30);
     });
 
+    test('a moved reflight is excluded from retained draw history', () async {
+      await drawn();
+      final source = api.repository.matrixAssignments.stored.first;
+      api.repository.matrixAssignments.stored.add(
+        MatrixAssignment.fromJson({
+          ...source.toJson(),
+          'id': Id.create().value,
+          'group': source.group == 1 ? 2 : 1,
+          'flight_sequence': 2,
+          'assignment_type': 'Moved',
+          'source_assignment_id': source.id.value,
+          'reason': 'Reflight reset',
+        }),
+      );
+
+      final response = await redraw(firstRound: 4);
+      final body = await api.json(response);
+      expect(response.statusCode, 201, reason: '$body');
+      final fairness = (body['revision'] as Map)['fairness_summary'] as Map;
+      final histogram = fairness['matchup_histogram'] as Map;
+      final meetings = histogram.entries.fold<int>(
+        0,
+        (total, entry) =>
+            total + int.parse(entry.key as String) * (entry.value as int),
+      );
+      expect(meetings, 30);
+    });
+
     test('draws a pilot who joined after the first draw', () async {
       await drawnContest(api, pilots: 5);
       await api.send(

@@ -22,6 +22,8 @@
 # long contest_lifecycle_journey_test.dart gets 1800 seconds by default;
 # setting $env:E2E_TEST_TIMEOUT overrides the limit for every file. These
 # limits apply to web runs only; a Windows (native) run has no timeout.
+# Set E2E_LOCAL_DATA_DIRECTORY to an absolute directory to isolate the native
+# demo database and logs from another running installation.
 
 param(
     [string]$Device = 'windows',
@@ -167,6 +169,9 @@ try {
         )
         if ($Name) { $flutterArgs += @('--name', $Name) }
         if ($env:E2E_STOP_AFTER) { $flutterArgs += "--dart-define=E2E_STOP_AFTER=$($env:E2E_STOP_AFTER)" }
+        if ($env:E2E_LOCAL_DATA_DIRECTORY) {
+            $flutterArgs += "--dart-define=SOAR_SCORE_LOCAL_DATA_DIRECTORY=$($env:E2E_LOCAL_DATA_DIRECTORY)"
+        }
         if ($testFile.Name -eq 'signed_out_landing_journey_test.dart') {
             $flutterArgs += '--dart-define=SOAR_SCORE_E2E_SIGNED_OUT=true'
         }

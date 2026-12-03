@@ -114,7 +114,7 @@ export function ContestSearch() {
             <ExternalLink href={contestAppUrl} className="btn btn--primary" destination="the contest app">
               Run a contest
             </ExternalLink>
-            <Link href="/docs/competitions" className="btn btn--ghost">
+            <Link href="/docs/getting-started-contests" className="btn btn--ghost">
               Contest Director Getting Started
             </Link>
           </div>

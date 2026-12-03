@@ -1,5 +1,4 @@
 import '../../enums/admin_lock.dart';
-import '../../enums/assignment_type.dart';
 import '../../enums/draw_mode.dart';
 import '../../enums/lifecycle_state.dart';
 import '../../enums/round_status.dart';
@@ -570,7 +569,7 @@ class MatrixRedrawService {
         round.id,
       );
       for (final MatrixAssignment assignment in live) {
-        if (assignment.assignmentType == AssignmentType.reflight) continue;
+        if (assignment.flightSequence > 1) continue;
         final pilot = pilotOf[assignment.contestParticipationId];
         if (pilot == null) continue;
         byGroup

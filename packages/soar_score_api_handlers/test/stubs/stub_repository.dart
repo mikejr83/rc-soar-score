@@ -197,6 +197,17 @@ class _NoIntents implements core.PromotionIntentRepository {
   const _NoIntents();
 
   @override
+  Future<void> queueDiscard({
+    required core.Id contestId,
+    required core.Id assignmentId,
+    required core.Id replacementAssignmentId,
+    List<String>? cancelPendingScoreWriteIds,
+    core.Id? recoveryConflictId,
+    required int expectedScoreRevision,
+    required core.MutationMetadata metadata,
+  }) async {}
+
+  @override
   Future<List<core.PendingPromotion>> pendingForContest(
     core.Id contestId,
   ) async => const [];

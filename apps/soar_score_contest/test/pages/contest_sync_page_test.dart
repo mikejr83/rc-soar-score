@@ -1,5 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/testing.dart';
+import 'package:http/http.dart' as http;
+import 'package:soar_score_api/soar_score_api.dart';
+import 'package:soar_score_contest/api_client_provider.dart';
 import 'package:soar_score_contest/app_sync_provider.dart';
 import 'package:soar_score_contest/l10n/app_localization_delegates.dart';
 import 'package:soar_score_contest/l10n/app_localizations_en.dart';
@@ -19,15 +23,22 @@ const _contestId = '019c0000-0000-7000-8000-000000000020';
 final _scope = ContestScopeKey(Id.parse(_contestId));
 final l10n = AppLocalizationsEn();
 
-Future<void> _pump(WidgetTester tester, FakeAppSync sync) async {
+Future<void> _pump(
+  WidgetTester tester,
+  FakeAppSync sync, {
+  ApiClient? client,
+}) async {
   await tester.pumpWidget(
     withPreferredZone(
-      AppSyncInherited(
-        sync: sync,
-        child: MaterialApp(
-          localizationsDelegates: appLocalizationDelegates,
-          supportedLocales: const [Locale('en')],
-          home: const ContestSyncPage(contestId: _contestId),
+      ApiClientInherited(
+        client: client ?? ApiClient(baseUrl: Uri.parse('http://localhost')),
+        child: AppSyncInherited(
+          sync: sync,
+          child: MaterialApp(
+            localizationsDelegates: appLocalizationDelegates,
+            supportedLocales: const [Locale('en')],
+            home: const ContestSyncPage(contestId: _contestId),
+          ),
         ),
       ),
     ),
@@ -148,6 +159,23 @@ void main() {
     expect(find.text('Locked.'), findsOneWidget);
   });
 
+  testWidgets('a refused discard shows the service reason', (tester) async {
+    final sync =
+        FakeAppSync(state: _state(const SyncScopeSummary(rejectedChanges: 1)))
+          ..refused = [
+            RefusedChange(
+              entityType: discardReceiptEntityType,
+              entityId: Id.create(),
+              madeAt: DateTime.utc(2026),
+              reasonCode: 'score_locked',
+              message: 'The score is locked.',
+            ),
+          ];
+    await _pump(tester, sync);
+    expect(find.text('The score is locked.'), findsOneWidget);
+    expect(find.text(l10n.scoreDiscardFailed), findsNothing);
+  });
+
   testWidgets('a build without sync says it is not used', (tester) async {
     await _pump(tester, FakeAppSync(available: false));
 
@@ -167,6 +195,57 @@ OpenConflict _conflict() => OpenConflict(
 );
 
 void conflictTests() {
+  testWidgets('a malformed discard conflict reports an error', (tester) async {
+    final conflict = OpenConflict(
+      id: Id.create(),
+      entityType: discardReceiptEntityType,
+      entityId: Id.create(),
+      createdAt: DateTime.utc(2026),
+      acceptedPayload: const {},
+    );
+    final sync = FakeAppSync(
+      state: _state(const SyncScopeSummary(conflicts: 1)),
+    )..conflicts = [conflict];
+    await _pump(tester, sync);
+    await tester.tap(find.byKey(ValueKey('conflict-review-${conflict.id}')));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.discardRecoveryFailed), findsOneWidget);
+  });
+  testWidgets('discard recovery asks before cancelling an unfinished entry', (
+    tester,
+  ) async {
+    var calls = 0;
+    final client = ApiClient(
+      baseUrl: Uri.parse('http://localhost'),
+      httpClient: MockClient((request) async {
+        calls++;
+        return http.Response('', 500);
+      }),
+    );
+    final conflict = OpenConflict(
+      id: Id.create(),
+      entityType: 'ScoreDiscard',
+      entityId: Id.create(),
+      createdAt: DateTime.utc(2026),
+      acceptedPayload: {
+        'assignment_id': Id.create().value,
+        'expected_score_revision': 1,
+        'pending_score_write_ids': ['attempt:one'],
+      },
+    );
+    final sync = FakeAppSync(
+      state: _state(const SyncScopeSummary(conflicts: 1)),
+    )..conflicts = [conflict];
+    await _pump(tester, sync, client: client);
+    await tester.tap(find.byKey(ValueKey('conflict-review-${conflict.id}')));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.discardRecoveryMessage), findsOneWidget);
+    await tester.tap(find.text(l10n.syncDecideLater));
+    await tester.pumpAndSettle();
+    expect(calls, 0);
+    expect(sync.conflicts, contains(conflict));
+  });
+
   testWidgets('lists each open conflict and opens its comparison', (
     tester,
   ) async {

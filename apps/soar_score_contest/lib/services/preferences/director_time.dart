@@ -19,7 +19,7 @@ abstract final class DirectorTime {
     return (utc) => format(
       utc,
       zoneId: preferences?.timeZone,
-      locale: preferences?.localeTag,
+      locale: _localeTag(context, preferences?.localeTag),
     );
   }
 
@@ -29,9 +29,14 @@ abstract final class DirectorTime {
     return (utc) => clock(
       utc,
       zoneId: preferences?.timeZone,
-      locale: preferences?.localeTag,
+      locale: _localeTag(context, preferences?.localeTag),
     );
   }
+
+  /// The saved locale, or, when the account follows the device, the language
+  /// the app resolved from it, so times match the translated text beside them.
+  static String? _localeTag(BuildContext context, String? saved) =>
+      saved ?? Localizations.maybeLocaleOf(context)?.toLanguageTag();
 
   /// [utc] as `10/8/2026 14:31 CEST` (en-US layout) in [zoneId], or in the
   /// device's own zone without one. [locale] changes the layout; without it

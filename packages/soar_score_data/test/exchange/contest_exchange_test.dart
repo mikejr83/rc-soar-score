@@ -1235,7 +1235,16 @@ void main() {
       );
     });
 
-    test('a version 2 contest export imports into version 3', () async {
+    test('a version 3 contest export imports into version 4', () async {
+      final file = await source.exportNamed(_autumn);
+      final json = file.toJson();
+      (json['header'] as Map)['schema_version'] = 3;
+      final previous = ExchangeFile.decode(utf8.encode(jsonEncode(json)));
+      final result = await importInspection(previous);
+      expect(result.contestId.value, file.header.contestId);
+    });
+
+    test('a version 2 contest export imports into version 4', () async {
       final file = await source.exportNamed(_autumn);
       final json = file.toJson();
       (json['header'] as Map)['schema_version'] = 2;
@@ -1244,7 +1253,7 @@ void main() {
       expect(result.contestId.value, file.header.contestId);
     });
 
-    test('a version 1 contest export imports into version 3', () async {
+    test('a version 1 contest export imports into version 4', () async {
       final file = await source.exportNamed(_autumn);
       final json = file.toJson();
       (json['header'] as Map)['schema_version'] = 1;

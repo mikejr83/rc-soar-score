@@ -29,6 +29,15 @@ Run-Step "format check" { melos format -o none --set-exit-if-changed -c 3 }
 # 3. Static analysis across every package
 Run-Step "analyze" { melos analyze --fatal-infos }
 
+# 3b. Generated localizations must match the ARB files (gen-l10n changes nothing)
+Run-Step "gen-l10n is current" {
+    Push-Location apps/soar_score_contest
+    try {
+        flutter gen-l10n
+        if ($LASTEXITCODE -eq 0) { git diff --exit-code -- lib/l10n }
+    } finally { Pop-Location }
+}
+
 # 4. Tests across every package (unit + widget tests via flutter test / dart test)
 Run-Step "test" { melos test -c 3}
 

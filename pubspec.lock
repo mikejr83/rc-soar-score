@@ -25,6 +25,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.3.2+1"
+  arb_merge:
+    dependency: transitive
+    description:
+      name: arb_merge
+      sha256: dcafdbc41705ab703e8d0d550e5f4826c7bec8cfcc492fa7971e0a6bfe131193
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.2.2"
   archive:
     dependency: transitive
     description:
@@ -257,6 +265,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.0"
+  console:
+    dependency: transitive
+    description:
+      name: console
+      sha256: e04e7824384c5b39389acdd6dc7d33f3efe6b232f6f16d7626f194f6a01ad69a
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.1.0"
   conventional_commit:
     dependency: transitive
     description:
@@ -591,6 +607,30 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "18.1.4"
+  google_cloud:
+    dependency: transitive
+    description:
+      name: google_cloud
+      sha256: b385e20726ef5315d302c5933bfb728103116c5be2d3d17094b01a82da538c1f
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.5.0"
+  google_identity_services_web:
+    dependency: transitive
+    description:
+      name: google_identity_services_web
+      sha256: "5d187c46dc59e02646e10fe82665fc3884a9b71bc1c90c2b8b749316d33ee454"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.3.3+1"
+  googleapis_auth:
+    dependency: transitive
+    description:
+      name: googleapis_auth
+      sha256: "2456534364fe2be73edb694a550daed1d29e9b88ebba2dae05e196c96db1e691"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.4.0"
   graphs:
     dependency: transitive
     description:
@@ -607,6 +647,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.0"
+  html_unescape:
+    dependency: transitive
+    description:
+      name: html_unescape
+      sha256: "15362d7a18f19d7b742ef8dcb811f5fd2a2df98db9f80ea393c075189e0b61e3"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.0"
   http:
     dependency: transitive
     description:
@@ -668,6 +716,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.20.3"
+  intl_utils:
+    dependency: transitive
+    description:
+      name: intl_utils
+      sha256: ae6a60b02eec9ee800557d08f219be0988084487ca914ffc2a15bec1359b869b
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.8.17"
   io:
     dependency: transitive
     description:
@@ -1161,6 +1217,14 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  smart_arb_translator:
+    dependency: transitive
+    description:
+      name: smart_arb_translator
+      sha256: b224a07db7d3b2fea4bf4e401edb73e730beea1e996db8fcc79d5d0e4fbd7b22
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.12.0"
   source_gen:
     dependency: transitive
     description:
