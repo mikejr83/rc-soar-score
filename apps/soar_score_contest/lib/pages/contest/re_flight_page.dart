@@ -292,7 +292,9 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
                       const SizedBox(height: 16),
                     ],
                     Text(
-                      words.reFlyWholeEyebrow(round.ordinal, name).toUpperCase(),
+                      words
+                          .reFlyWholeEyebrow(round.ordinal, name)
+                          .toUpperCase(),
                       style: theme.textTheme.labelLarge?.copyWith(
                         color: scheme.primary,
                       ),
@@ -453,9 +455,8 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
                     value: granted,
                     onChanged: claimable && !_creating
                         ? (value) => setState(
-                            () => value
-                                ? _granted.add(id)
-                                : _granted.remove(id),
+                            () =>
+                                value ? _granted.add(id) : _granted.remove(id),
                           )
                         : null,
                   ),
