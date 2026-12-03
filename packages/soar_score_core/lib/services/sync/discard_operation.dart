@@ -5,6 +5,7 @@ import '../../enums/sync_reason_code.dart';
 import '../../errors/contest_state_error.dart';
 import '../../errors/entity_not_found_error.dart';
 import '../../models/id.dart';
+import '../../models/sync/conflict_record.dart';
 import '../../models/shared/versioned_payload.dart';
 import '../../models/sync/mutation_record.dart';
 import '../../repositories/mutation_metadata.dart';
@@ -144,27 +145,30 @@ class DiscardOperation {
           );
         }
         try {
-          // A recovery from a Sync-page conflict must match that conflict's
-          // snapshot. A direct recovery (the Scoring page confirms the
-          // pending writes it just read, with no conflict yet) is checked
-          // below against the writes pending now.
-          if (cancellation != null && recoveryConflictId != null) {
+          // A recovery from a Sync-page conflict names the conflict and the
+          // writes it cancels, and must match that conflict's snapshot; only
+          // then is the conflict closed. A direct recovery (the Scoring page
+          // confirms the pending writes it just read, with no conflict yet)
+          // is checked below against the writes pending now.
+          if (recoveryConflictId != null && cancellation == null) {
+            return await _reject(
+              ctx,
+              m,
+              SyncReasonCode.invalidPayload,
+              'A recovery names the score writes it cancels.',
+            );
+          }
+          if (recoveryConflictId != null) {
             final conflict = await _store.transaction(
               (tx) => tx.findConflict(recoveryConflictId!),
             );
-            final snapshot = conflict?.acceptedPayload;
-            final ids = (snapshot?['pending_score_write_ids'] as List?)
-                ?.cast<String>()
-                .toSet();
-            if (conflict == null ||
-                conflict.contestId != scope.contestId ||
-                conflict.entityType != discardReceiptEntityType ||
-                conflict.resolution != ConflictResolution.pending ||
-                snapshot?['assignment_id'] != assignmentId.value ||
-                snapshot?['expected_score_revision'] != revision ||
-                ids == null ||
-                ids.length != cancellation.toSet().length ||
-                !ids.containsAll(cancellation)) {
+            if (!_recovers(
+              conflict,
+              scope,
+              assignmentId,
+              revision,
+              cancellation!,
+            )) {
               return await _reject(
                 ctx,
                 m,
@@ -250,8 +254,17 @@ class DiscardOperation {
           );
           return await _store.transaction((tx) async {
             if (recoveryConflictId != null) {
+              // Checked again: close it only if it is still the pending
+              // conflict this request recovered.
               final conflict = await tx.findConflict(recoveryConflictId);
-              if (conflict != null) {
+              if (conflict != null &&
+                  _recovers(
+                    conflict,
+                    scope,
+                    assignmentId,
+                    revision,
+                    cancellation!,
+                  )) {
                 await _log.closeAutomatically(tx, ctx, conflict);
               }
             }
@@ -298,6 +311,32 @@ class DiscardOperation {
         }
       },
     );
+  }
+
+  /// Whether [conflict] is the pending discard conflict of [assignmentId] at
+  /// [revision] in [scope] whose unfinished writes are exactly
+  /// [cancellation].
+  static bool _recovers(
+    ConflictRecord? conflict,
+    ContestScopeKey scope,
+    Id assignmentId,
+    int revision,
+    List<String> cancellation,
+  ) {
+    final snapshot = conflict?.acceptedPayload;
+    final ids = (snapshot?['pending_score_write_ids'] as List?)
+        ?.cast<String>()
+        .toSet();
+    final confirmed = cancellation.toSet();
+    return conflict != null &&
+        conflict.contestId == scope.contestId &&
+        conflict.entityType == discardReceiptEntityType &&
+        conflict.resolution == ConflictResolution.pending &&
+        snapshot?['assignment_id'] == assignmentId.value &&
+        snapshot?['expected_score_revision'] == revision &&
+        ids != null &&
+        ids.length == confirmed.length &&
+        ids.containsAll(confirmed);
   }
 
   Future<MutationResult> _reject(
