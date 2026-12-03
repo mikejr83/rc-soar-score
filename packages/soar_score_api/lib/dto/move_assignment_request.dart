@@ -25,6 +25,9 @@ class MoveAssignmentRequest {
     this.lane,
     required this.reason,
     this.overrideLocks = false,
+    this.expectedScoreRevision,
+    this.cancelPendingScoreWriteIds,
+    this.recoveryConflictId,
   });
 
   factory MoveAssignmentRequest.fromJson(Map<String, dynamic> json) =>
@@ -38,6 +41,18 @@ class MoveAssignmentRequest {
   final int? lane;
   final String reason;
   final bool overrideLocks;
+
+  /// The score revision the director confirmed when resetting a score.
+  @JsonKey(includeIfNull: false)
+  final int? expectedScoreRevision;
+
+  /// Exact unfinished write IDs the director confirmed cancelling.
+  @JsonKey(includeIfNull: false)
+  final List<String>? cancelPendingScoreWriteIds;
+
+  /// Conflict whose cancellation is being confirmed.
+  @JsonKey(includeIfNull: false)
+  final Id? recoveryConflictId;
 
   Map<String, dynamic> toJson() => _$MoveAssignmentRequestToJson(this);
 }

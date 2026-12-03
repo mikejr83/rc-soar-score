@@ -18,6 +18,9 @@ class StubPilotInvitationSource implements PilotInvitationSource {
   /// server reads it from the profile. A pilot not listed has none.
   final Map<String, String> addresses = {};
 
+  /// An address for every pilot not listed in [addresses], when supplied.
+  String? defaultAddress;
+
   /// The kind the stand-in mail service answers for an address; `emailed`
   /// unless a journey step scripts a failure.
   InvitationEmailKind mailAnswer = InvitationEmailKind.emailed;
@@ -47,7 +50,7 @@ class StubPilotInvitationSource implements PilotInvitationSource {
     if (_links.length > before) issuingSends++;
     final kinds = <String, InvitationEmailKind>{};
     for (final id in participations) {
-      if (!addresses.containsKey(id.value)) {
+      if (!addresses.containsKey(id.value) && defaultAddress == null) {
         kinds[id.value] = InvitationEmailKind.noAddress;
         continue;
       }

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../services/preferences/director_time.dart';
@@ -61,8 +62,12 @@ class RefusedChangesCard extends StatelessWidget {
   }
 
   /// What the director knows the change as; other types keep their name.
-  static String _name(BuildContext context, String entityType) =>
-      entityType == 'ScorePromotion'
-      ? AppLocalizations.of(context).syncRefusedScorePromotion
-      : entityType;
+  static String _name(
+    BuildContext context,
+    String entityType,
+  ) => switch (entityType) {
+    'ScorePromotion' => AppLocalizations.of(context).syncRefusedScorePromotion,
+    discardReceiptEntityType => AppLocalizations.of(context).scoreDiscardMenu,
+    _ => entityType,
+  };
 }

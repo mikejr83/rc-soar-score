@@ -164,7 +164,7 @@ class LateAddService {
         .listForParticipation(participationId);
     for (final assignment in held) {
       if (!assignment.isSuperseded &&
-          assignment.assignmentType != AssignmentType.reflight &&
+          assignment.flightSequence == 1 &&
           assignment.creditedRoundId == credited.id &&
           rounds[assignment.scheduledRoundId]?.isCurrent == true) {
         throw ContestStateError(

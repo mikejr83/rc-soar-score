@@ -1,0 +1,612 @@
+{
+  "@@locale": "en",
+  "configBarUnsavedLabel": "Unsaved changes",
+  "@configBarUnsavedLabel": {
+    "description": "Semantics label of the configuration save bar."
+  },
+  "configChipHouseRule": "House rule",
+  "@configChipHouseRule": {
+    "description": "Chip: the value differs from the official profile."
+  },
+  "configStateScoringOpenDetail": "Participants can submit scores.",
+  "@configStateScoringOpenDetail": {
+    "description": "Detail under Open scoring access."
+  },
+  "configStateAdminUnlockedDetail": "The contest can be administered.",
+  "@configStateAdminUnlockedDetail": {
+    "description": "Detail under an unlocked administration."
+  },
+  "configBarSaveFailed": "Couldn’t save the configuration",
+  "@configBarSaveFailed": {
+    "description": "Save bar title after a failed save."
+  },
+  "configHouseRules": "{count, plural, =1{1 house rule} other{{count} house rules}}",
+  "@configHouseRules": {
+    "description": "Chip naming the number of house rules.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "configSaveMatrixText": "{names} changed. The drawn matrix{revision} no longer matches; redraw unscored rounds on the Matrix page.",
+  "@configSaveMatrixText": {
+    "description": "Text for matrix-affecting changes in the save dialog.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "configBarSavingLocked": "The page is locked until the save finishes.",
+  "@configBarSavingLocked": {
+    "description": "Save bar note while saving."
+  },
+  "configBarSavingProgress": "Saving configuration",
+  "@configBarSavingProgress": {
+    "description": "Semantics label of the progress bar while saving."
+  },
+  "configBarMatrixChip": "Makes the drawn matrix out of date",
+  "@configBarMatrixChip": {
+    "description": "Chip when the change makes the drawn matrix out of date."
+  },
+  "configParticipantsScoringPilots": "Scoring pilots",
+  "@configParticipantsScoringPilots": {
+    "description": "Label of the scoring pilots count."
+  },
+  "configChangeInWorkspace": "Change in Workspace",
+  "@configChangeInWorkspace": {
+    "description": "Button to change a contest state in the Workspace."
+  },
+  "configChipError": "Error",
+  "@configChipError": {
+    "description": "Chip: the value cannot be saved."
+  },
+  "configChipUnsaved": "Unsaved",
+  "@configChipUnsaved": {
+    "description": "Chip: the setting differs from the saved one."
+  },
+  "configSummaryOnly": "Summary only",
+  "@configSummaryOnly": {
+    "description": "Chip on the participants section: the list is a summary."
+  },
+  "configSaveMatrixHead": "The drawn matrix becomes out of date",
+  "@configSaveMatrixHead": {
+    "description": "Heading for matrix-affecting changes in the save dialog."
+  },
+  "configBarSaveShort": "Saving…",
+  "@configBarSaveShort": {
+    "description": "Save button label while saving."
+  },
+  "configSaveConfirm": "Save configuration",
+  "@configSaveConfirm": {
+    "description": "Confirm button in the save dialog."
+  },
+  "configSaveTitle": "Save configuration?",
+  "@configSaveTitle": {
+    "description": "Title of the save-configuration confirmation dialog."
+  },
+  "configBarUnsaved": "{count, plural, =1{1 unsaved change} other{{count} unsaved changes}}",
+  "@configBarUnsaved": {
+    "description": "Save bar title with unsaved changes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "configBarRetry": "Retry",
+  "@configBarRetry": {
+    "description": "Save button label after a failed save."
+  },
+  "configSaveOtherText": "Also saving, with no effect on the matrix or results: {names}.",
+  "@configSaveOtherText": {
+    "description": "Text for changes with no effect in the save dialog.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "configDefaultMatches": "Every option matches the {label}",
+  "@configDefaultMatches": {
+    "description": "Tooltip when every discipline option matches the profile default.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "configBarNoEffectChip": "No effect on the matrix or results",
+  "@configBarNoEffectChip": {
+    "description": "Chip when the change has no effect."
+  },
+  "configStateAdminLockedDetail": "The configuration, participants and matrix are read-only.",
+  "@configStateAdminLockedDetail": {
+    "description": "Detail under a locked administration."
+  },
+  "configBarRecalcChip": "Recalculates all results",
+  "@configBarRecalcChip": {
+    "description": "Chip when the change recalculates results."
+  },
+  "configBarErrorItem": "{label}: {value}",
+  "@configBarErrorItem": {
+    "description": "One error in the error summary.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "configBarSettingsNeedFixing": "{count, plural, =1{1 setting needs} other{{count} settings need}} fixing before you can save",
+  "@configBarSettingsNeedFixing": {
+    "description": "Error summary title.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "configSaveMatrixRevision": " (revision {revision})",
+  "@configSaveMatrixRevision": {
+    "description": "Matrix revision in the save dialog text.",
+    "placeholders": {
+      "revision": {
+        "type": "int"
+      }
+    }
+  },
+  "configBarSaving": "Saving configuration…",
+  "@configBarSaving": {
+    "description": "Save bar title while saving."
+  },
+  "configBarSaveFailedSub": "{error} Every value you entered is kept.",
+  "@configBarSaveFailedSub": {
+    "description": "Save bar note after a failed save.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "configStateScoringClosedDetail": "Participants can’t submit scores.",
+  "@configStateScoringClosedDetail": {
+    "description": "Detail under Closed scoring access."
+  },
+  "configBarFixErrors": "Fix {count, plural, =1{1 error} other{{count} errors}} to save",
+  "@configBarFixErrors": {
+    "description": "Save bar note when errors stop a save.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "configOpenParticipants": "Open Participants",
+  "@configOpenParticipants": {
+    "description": "Button to open the Participants page."
+  },
+  "configNoteNoDrops": "No rounds are dropped.",
+  "@configNoteNoDrops": {
+    "description": "Drop note when no rounds are dropped."
+  },
+  "configNoteNumbersFixed": "Numbers assigned at the draw don’t change.",
+  "@configNoteNumbersFixed": {
+    "description": "Note when the draw already assigns numbers."
+  },
+  "configLandingOutdatesMatrix": "Saving makes the drawn matrix out of date.",
+  "@configLandingOutdatesMatrix": {
+    "description": "Warning when the change makes the drawn matrix out of date."
+  },
+  "configParticipantsEditedThere": "Participants are edited there.",
+  "@configParticipantsEditedThere": {
+    "description": "Note under the Open Participants button."
+  },
+  "configNoteMotorRestart": "A round with a motor restart can’t be dropped (Motor restart mode: Allowed, not dropped).",
+  "@configNoteMotorRestart": {
+    "description": "Note about a non-droppable motor restart round."
+  },
+  "configParticipantsTeams": "Teams",
+  "@configParticipantsTeams": {
+    "description": "Label of the teams count."
+  },
+  "configMatrixReadiness": "Matrix readiness",
+  "@configMatrixReadiness": {
+    "description": "Heading and semantics label of the matrix readiness panel."
+  },
+  "configLandingChoose": "Choose table",
+  "@configLandingChoose": {
+    "description": "Button to choose a landing table."
+  },
+  "configNoteResetTo": "Reset to {label}",
+  "@configNoteResetTo": {
+    "description": "Action to reset to the official value.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "configOpenLandings": "Open Landings",
+  "@configOpenLandings": {
+    "description": "Button to open the Landings page."
+  },
+  "configBlockedTeamProtection": "Not available while team protection is on. Seeded groups are formed by score, so teammates may have to fly together.",
+  "@configBlockedTeamProtection": {
+    "description": "Reason the seeded draw mode is blocked."
+  },
+  "configNoteRounded": "(rounded)",
+  "@configNoteRounded": {
+    "description": "Example mode: rounded."
+  },
+  "configNoteCleared": "{label} ({saved}) is hidden and will be cleared when you save.",
+  "@configNoteCleared": {
+    "description": "Note for a setting hidden and cleared by this one.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      }
+    }
+  },
+  "configNoteSaved": "Saved: {value}",
+  "@configNoteSaved": {
+    "description": "Note of the saved value after a change.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "configLandingHideEntries": "Hide entries",
+  "@configLandingHideEntries": {
+    "description": "Button to hide the entries table."
+  },
+  "configNoteTruncated": "(truncated)",
+  "@configNoteTruncated": {
+    "description": "Example mode: truncated."
+  },
+  "configParticipantsMinPilotsNote": "A matrix needs at least 2 scoring pilots. This contest has {count}.",
+  "@configParticipantsMinPilotsNote": {
+    "description": "Note when fewer than 2 scoring pilots.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "configGoToMatrix": "Go to matrix",
+  "@configGoToMatrix": {
+    "description": "Button to open the Matrix page from the readiness panel."
+  },
+  "configLandingChange": "Change table",
+  "@configLandingChange": {
+    "description": "Button to change the landing table."
+  },
+  "configLandingEntries": "Entries",
+  "@configLandingEntries": {
+    "description": "Label of the entries fact."
+  },
+  "configNoteTeamProtectionSize": "Groups per round, set on the Matrix page, must be at least the size of the largest team.",
+  "@configNoteTeamProtectionSize": {
+    "description": "Note about group sizes with team protection."
+  },
+  "configLandingNotDefault": "Not the {defaultLabel} ({name}). That’s fine; any table works for any discipline. The unit is {unit}.",
+  "@configLandingNotDefault": {
+    "description": "Note when the table is not the profile default.",
+    "placeholders": {
+      "defaultLabel": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "configLandingPointsRange": "Points range",
+  "@configLandingPointsRange": {
+    "description": "Label of the points range fact."
+  },
+  "configNoteRecalculates": "Saving recalculates all results.",
+  "@configNoteRecalculates": {
+    "description": "Note when the change recalculates results."
+  },
+  "configNoteDropTwo": "Drop the worst round after round {round1}, and a second after round {round2}.",
+  "@configNoteDropTwo": {
+    "description": "Drop note for two dropped rounds.",
+    "placeholders": {
+      "round1": {
+        "type": "String"
+      },
+      "round2": {
+        "type": "String"
+      }
+    }
+  },
+  "configNoteDropOne": "Drop the worst round after round {round1}.",
+  "@configNoteDropOne": {
+    "description": "Drop note for one dropped round.",
+    "placeholders": {
+      "round1": {
+        "type": "String"
+      }
+    }
+  },
+  "configLandingNone": "None",
+  "@configLandingNone": {
+    "description": "The saved table when there is none."
+  },
+  "configLandingNoTable": "No landing table chosen. Scorers can’t record landing bonuses until one is set.",
+  "@configLandingNoTable": {
+    "description": "Error when no landing table is chosen."
+  },
+  "configNoteDuration": "Entered as minutes:seconds. {display} = {seconds} s.",
+  "@configNoteDuration": {
+    "description": "Note for a duration entered as minutes:seconds.",
+    "placeholders": {
+      "display": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "configNoteHouseRule": "{label}: {official}{seconds}.",
+  "@configNoteHouseRule": {
+    "description": "House rule note naming the official value.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "official": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "configNoteTeamProtectionSeeded": "Not available with Seeded Man on Man. Seeded groups are formed by score, so teammates may have to fly together.",
+  "@configNoteTeamProtectionSeeded": {
+    "description": "Note when team protection is off with seeded draw."
+  },
+  "configNoteDropsChecked": "Checked against the rounds drawn on the Matrix page.",
+  "@configNoteDropsChecked": {
+    "description": "Note about drop rounds before the draw."
+  },
+  "configParticipantsOther": "Other participants",
+  "@configParticipantsOther": {
+    "description": "Label of the other participants count."
+  },
+  "configNoteExample": "Example: 987.654 → {result} {mode}",
+  "@configNoteExample": {
+    "description": "Example note for decimal places.",
+    "placeholders": {
+      "result": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "configLandingSaved": "Saved: {name}",
+  "@configLandingSaved": {
+    "description": "Note of the saved table after a change.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "configNoteUseManOnMan": "Use Man on Man instead",
+  "@configNoteUseManOnMan": {
+    "description": "Action to switch the draw mode."
+  },
+  "configLandingUnit": "Unit",
+  "@configLandingUnit": {
+    "description": "Label of the unit fact."
+  },
+  "configLandingShowEntries": "Show entries",
+  "@configLandingShowEntries": {
+    "description": "Button to show the entries table."
+  },
+  "configLoadFailed": "The configuration could not be loaded.",
+  "@configLoadFailed": {
+    "description": "Title of the load-failure state."
+  },
+  "configUpdatedTitle": "Configuration updated",
+  "@configUpdatedTitle": {
+    "description": "Title of the other-device-updated dialog."
+  },
+  "configLandingEntriesLabel": "{name} entries",
+  "@configLandingEntriesLabel": {
+    "description": "Accessible name of a landing entries table.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "configScoringStartedBody": "Structural settings, discipline options and the landing table are fixed. Scoring settings can still change; saving them recalculates all results.",
+  "@configScoringStartedBody": {
+    "description": "Body of the scoring-started banner."
+  },
+  "configFixTurnOffTeamProtection": "Turn off team protection",
+  "@configFixTurnOffTeamProtection": {
+    "description": "Fix action to turn off team protection."
+  },
+  "configGoToWorkspace": "Go to Workspace",
+  "@configGoToWorkspace": {
+    "description": "Action of the administration-locked banner."
+  },
+  "configCompletedBody": "The configuration is read-only. Only score corrections remain, and those are made on the Scoring page.",
+  "@configCompletedBody": {
+    "description": "Body of the completed-contest banner."
+  },
+  "configCompletedTitle": "Contest completed",
+  "@configCompletedTitle": {
+    "description": "Title of the completed-contest banner."
+  },
+  "configCloseAndDiscard": "Close and discard",
+  "@configCloseAndDiscard": {
+    "description": "Confirm button of the unsaved-changes dialog on app close."
+  },
+  "configDetailsSaved": "Contest details saved.",
+  "@configDetailsSaved": {
+    "description": "Message after saving only the contest details."
+  },
+  "configLandingPointsRangeValue": "{low}–{high} points",
+  "@configLandingPointsRangeValue": {
+    "description": "Points range of a landing table.",
+    "placeholders": {
+      "low": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      }
+    }
+  },
+  "configScoringStartedTitle": "Scoring has started",
+  "@configScoringStartedTitle": {
+    "description": "Title of the scoring-started banner."
+  },
+  "configNotSavedTitle": "Configuration not saved yet",
+  "@configNotSavedTitle": {
+    "description": "Title of the not-saved banner."
+  },
+  "configFixedChip": "Fixed",
+  "@configFixedChip": {
+    "description": "Label of a setting the contest state has locked."
+  },
+  "configLoading": "Loading the configuration",
+  "@configLoading": {
+    "description": "Label of the loading state."
+  },
+  "configDiscardAndLeave": "Discard and leave",
+  "@configDiscardAndLeave": {
+    "description": "Confirm button of the unsaved-changes dialog."
+  },
+  "configLeaveBody": "You have {count} unsaved {changes} in {sections}. {action} discards them.",
+  "@configLeaveBody": {
+    "description": "Body of the unsaved-changes dialog.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "changes": {
+        "type": "String"
+      },
+      "sections": {
+        "type": "String"
+      },
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "configUpdatedText": "This contest was changed from another device. This page now shows the latest version. Your unsaved changes are kept.",
+  "@configUpdatedText": {
+    "description": "Body when the contest has no saved configuration."
+  },
+  "configLandingEntriesCount": "{count} entries",
+  "@configLandingEntriesCount": {
+    "description": "Entry count in a landing table summary.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "configLandingKeyHeaderFeet": "Distance (ft)",
+  "@configLandingKeyHeaderFeet": {
+    "description": "Key column header for a feet table."
+  },
+  "configActionLeaving": "Leaving",
+  "@configActionLeaving": {
+    "description": "Action that discards changes when leaving the page."
+  },
+  "configKeepEditing": "Keep editing",
+  "@configKeepEditing": {
+    "description": "Cancel button of the unsaved-changes dialog."
+  },
+  "configActionClosing": "Closing the app",
+  "@configActionClosing": {
+    "description": "Action that discards changes on app close."
+  },
+  "configAdminLockedTitle": "Administration is locked",
+  "@configAdminLockedTitle": {
+    "description": "Title of the administration-locked banner."
+  },
+  "configSavedRevision": "Configuration saved as revision {revision}.{warning}",
+  "@configSavedRevision": {
+    "description": "Message after saving configuration.",
+    "placeholders": {
+      "revision": {
+        "type": "int"
+      },
+      "warning": {
+        "type": "String"
+      }
+    }
+  },
+  "configNotSavedBody": "This contest has no saved configuration, and its discipline can’t be chosen on this page. Create the contest again with the New contest wizard to set one.",
+  "@configNotSavedBody": {
+    "description": "Body of the not-saved banner."
+  },
+  "configChangesDiscarded": "Changes discarded.",
+  "@configChangesDiscarded": {
+    "description": "Message after discarding configuration changes."
+  },
+  "configFixedChipSemantics": "Fixed: {reason}",
+  "@configFixedChipSemantics": {
+    "description": "Accessible name of a locked setting.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "configUpdatedRevision": "Revision {revision} was saved from another device. This page now shows the latest version. Your unsaved changes are kept; check them before saving again.",
+  "@configUpdatedRevision": {
+    "description": "Body when another device saved a revision.",
+    "placeholders": {
+      "revision": {
+        "type": "int"
+      }
+    }
+  },
+  "configLandingKeyHeaderMeters": "Distance (m)",
+  "@configLandingKeyHeaderMeters": {
+    "description": "Key column header for a meters table."
+  },
+  "configLandingKeyHeaderPoints": "Landing key",
+  "@configLandingKeyHeaderPoints": {
+    "description": "Key column header for a points table."
+  },
+  "configAdminLockedBody": "The configuration is read-only while administration is locked. Unlock it from the Workspace.",
+  "@configAdminLockedBody": {
+    "description": "Body of the administration-locked banner."
+  },
+  "configLeaveTitle": "Leave without saving?",
+  "@configLeaveTitle": {
+    "description": "Title of the unsaved-changes dialog."
+  },
+  "configLandingNoEntries": "No entries",
+  "@configLandingNoEntries": {
+    "description": "Points range when a table has no entries."
+  }
+}

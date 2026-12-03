@@ -8,6 +8,17 @@ import 'mutation_metadata.dart';
 /// changes no score, placeholder or review; those change only when the
 /// service decides the intent and the receipt comes back.
 abstract interface class PromotionIntentRepository {
+  /// Queues a director's request to discard the named score revision.
+  Future<void> queueDiscard({
+    required Id contestId,
+    required Id assignmentId,
+    required Id replacementAssignmentId,
+    required int expectedScoreRevision,
+    List<String>? cancelPendingScoreWriteIds,
+    Id? recoveryConflictId,
+    required MutationMetadata metadata,
+  });
+
   /// The intents of [contestId] the service has not decided, oldest first.
   Future<List<PendingPromotion>> pendingForContest(Id contestId);
 

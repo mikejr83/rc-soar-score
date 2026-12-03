@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../services/preferences/director_time.dart';
@@ -6,6 +7,9 @@ import '../../services/sync/open_conflict.dart';
 
 String _label(BuildContext context, OpenConflict conflict) {
   final number = conflict.acceptedPayload?['source_pilot_no'];
+  if (conflict.entityType == discardReceiptEntityType) {
+    return AppLocalizations.of(context).scoreDiscardMenu;
+  }
   return conflict.entityType == 'PilotImportLink' && number is int
       ? AppLocalizations.of(context).pilotLinkReviewTitle(number)
       : conflict.entityType;

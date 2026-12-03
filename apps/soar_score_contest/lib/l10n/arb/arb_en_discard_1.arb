@@ -1,0 +1,27 @@
+{
+  "@@locale": "en",
+  "discardRecoveryFailed": "The discard could not be requested. Refresh and try again.",
+  "@discardRecoveryFailed": {
+    "description": "Shown when a discard recovery cannot be queued."
+  },
+  "discardedScoreWriteExplanation": "This entry arrived after the score was discarded. Keep the accepted state to preserve the discard. If a score is needed, enter it on the scoring page.",
+  "@discardedScoreWriteExplanation": {
+    "description": "Explain why a late score entry cannot replace a discarded score in conflict review."
+  },
+  "discardRecoveryMessage": "An unfinished score entry is preventing this score from being discarded. Cancel that entry and discard the score? If the rest of the entry arrives later, it will be recorded as a conflict.",
+  "@discardRecoveryMessage": {
+    "description": "Explain cancelling an unfinished score entry before discarding."
+  },
+  "discardRecoveryTitle": "Unfinished score entry",
+  "@discardRecoveryTitle": {
+    "description": "Title when an unfinished score entry prevents a discard."
+  },
+  "discardRecoveryConfirm": "Cancel entry and discard",
+  "@discardRecoveryConfirm": {
+    "description": "Confirm cancelling an unfinished entry and discarding the score."
+  },
+  "discardRecoveryQueued": "Discard request queued.",
+  "@discardRecoveryQueued": {
+    "description": "Confirmation after a discard recovery is queued."
+  }
+}

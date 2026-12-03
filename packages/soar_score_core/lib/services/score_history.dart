@@ -12,6 +12,9 @@ enum ScoreHistoryOutcome {
   /// An official score that a later revision replaced.
   superseded('superseded'),
 
+  /// The current score was cleared by a director.
+  discarded('discarded'),
+
   /// A submission that never became official, for example a participant's
   /// entry that lost to the director's decision.
   notAdopted('not_adopted'),
@@ -54,6 +57,9 @@ class ScoreHistoryEntry extends Equatable {
     this.scoreRevision,
     this.reason,
     this.at,
+    this.discardedBy,
+    this.discardedAt,
+    this.discardReason,
     this.reviewClosed = false,
   });
 
@@ -74,6 +80,13 @@ class ScoreHistoryEntry extends Equatable {
             ? null
             : _parseOrigin(json['selection_origin']! as String),
         at: json['at'] == null ? null : DateTime.parse(json['at']! as String),
+        discardedBy: json['discarded_by'] == null
+            ? null
+            : Id.parse(json['discarded_by']! as String),
+        discardedAt: json['discarded_at'] == null
+            ? null
+            : DateTime.parse(json['discarded_at']! as String),
+        discardReason: json['discard_reason'] as String?,
         reviewClosed: json['review_closed'] as bool? ?? false,
       );
 
@@ -105,6 +118,10 @@ class ScoreHistoryEntry extends Equatable {
   /// adopted, which carries no time.
   final DateTime? at;
 
+  final Id? discardedBy;
+  final DateTime? discardedAt;
+  final String? discardReason;
+
   /// True for the current official version when a director's decision closed
   /// review of it: a manual or review-decision version, or an automatically
   /// accepted one the director confirmed (`ScorePlaceholder.isReviewClosed`).
@@ -123,6 +140,10 @@ class ScoreHistoryEntry extends Equatable {
         ? null
         : _originWire(selectionOrigin!),
     'at': at?.toUtc().toIso8601String(),
+    if (discardedBy != null) 'discarded_by': discardedBy!.value,
+    if (discardedAt != null)
+      'discarded_at': discardedAt!.toUtc().toIso8601String(),
+    if (discardReason != null) 'discard_reason': discardReason,
     'review_closed': reviewClosed,
   };
 
@@ -137,6 +158,9 @@ class ScoreHistoryEntry extends Equatable {
     authority,
     selectionOrigin,
     at,
+    discardedBy,
+    discardedAt,
+    discardReason,
     reviewClosed,
   ];
 }

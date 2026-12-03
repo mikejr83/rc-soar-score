@@ -149,6 +149,7 @@ class PublicUpdateService {
     'ScoreAttempt',
     'OfficialScore',
     promotionReceiptEntityType,
+    discardReceiptEntityType,
   };
 
   /// Entity types that carry a score change (a native score write queues
@@ -160,6 +161,7 @@ class PublicUpdateService {
     'OfficialScore',
     'ScorePlaceholder',
     promotionReceiptEntityType,
+    discardReceiptEntityType,
   };
 
   /// Publishes after a sync exchange accepted changes of [entityTypes], so a
@@ -250,6 +252,9 @@ class PublicUpdateService {
     Set<String> changed,
     Set<Id> assignmentIds,
   ) async {
+    // Removing an already visible score must reach the public projection
+    // even though it makes its round incomplete.
+    if (changed.contains(discardReceiptEntityType)) return true;
     if (changed.difference(_scoreTypes).isNotEmpty) return true;
     final contest = await repository.contestRepository.findById(contestId);
     if (contest?.lifecycleState == LifecycleState.completed) return true;

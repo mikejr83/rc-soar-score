@@ -1,0 +1,167 @@
+{
+  "@@locale": "en",
+  "rolesLoading": "Loading roles",
+  "@rolesLoading": {
+    "description": "Loading label."
+  },
+  "rolesDelete": "Delete",
+  "@rolesDelete": {
+    "description": "Confirm button in the delete dialog."
+  },
+  "rolesLoadFailed": "Roles could not be loaded.",
+  "@rolesLoadFailed": {
+    "description": "Title when the role list fails to load."
+  },
+  "rolesNameLabel": "Role name",
+  "@rolesNameLabel": {
+    "description": "Field label in the name dialog."
+  },
+  "rolesNameError": "Enter a name for the role.",
+  "@rolesNameError": {
+    "description": "Validation error for a blank name."
+  },
+  "rolesRenameButton": "Rename",
+  "@rolesRenameButton": {
+    "description": "Button to rename a role."
+  },
+  "rolesYourRole": "Your role",
+  "@rolesYourRole": {
+    "description": "Subtitle for a director's role."
+  },
+  "rolesCreate": "Create",
+  "@rolesCreate": {
+    "description": "Confirm button in the create dialog."
+  },
+  "rolesDeleteTitle": "Delete role?",
+  "@rolesDeleteTitle": {
+    "description": "Dialog title for deleting a role."
+  },
+  "rolesTitle": "Roles",
+  "@rolesTitle": {
+    "description": "Page title."
+  },
+  "rolesRename": "Rename role",
+  "@rolesRename": {
+    "description": "Dialog title for renaming a role."
+  },
+  "rolesNew": "New role",
+  "@rolesNew": {
+    "description": "Dialog title for creating a role."
+  },
+  "rolesCount": "{count, plural, =1{1 role} other{{count} roles}}",
+  "@rolesCount": {
+    "description": "Count of roles.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rolesSystemRole": "System role",
+  "@rolesSystemRole": {
+    "description": "Subtitle for a system role."
+  },
+  "rolesDeleteBody": "{name} will be removed from your roles. Contests are not affected.",
+  "@rolesDeleteBody": {
+    "description": "Dialog body for deleting a role.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rolesNonFlier": "Non-flier",
+  "@rolesNonFlier": {
+    "description": "Role type: non-flier."
+  },
+  "rolesBackToRoles": "Back to roles",
+  "@rolesBackToRoles": {
+    "description": "Tooltip for the back button."
+  },
+  "rolesUsageLoadFailed": "Usage could not be loaded. {error}",
+  "@rolesUsageLoadFailed": {
+    "description": "Error text when usage fails to load.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "rolesOwnerSystem": "System",
+  "@rolesOwnerSystem": {
+    "description": "Owner: system."
+  },
+  "rolesPilotExplanation": "The Pilot role is fixed. Every participant starts as a pilot, and only pilots fly and receive scores, so it cannot be renamed or deleted.",
+  "@rolesPilotExplanation": {
+    "description": "Why the Pilot role cannot be changed."
+  },
+  "rolesUsageEmpty": "No contest uses this role yet.",
+  "@rolesUsageEmpty": {
+    "description": "Empty state in the usage card."
+  },
+  "rolesSystemExplanation": "This is a system role shared by every director, so it cannot be renamed or deleted.",
+  "@rolesSystemExplanation": {
+    "description": "Why a system role cannot be changed."
+  },
+  "rolesInUseTooltip": "In use, cannot delete",
+  "@rolesInUseTooltip": {
+    "description": "Tooltip when delete is off."
+  },
+  "rolesReceivesScores": "Receives scores",
+  "@rolesReceivesScores": {
+    "description": "Pilot receives scores."
+  },
+  "rolesUsageTitle": "Where it is used",
+  "@rolesUsageTitle": {
+    "description": "Title of the usage card."
+  },
+  "rolesType": "Type",
+  "@rolesType": {
+    "description": "Detail label for role type."
+  },
+  "rolesDeleteTooltip": "Delete {name}",
+  "@rolesDeleteTooltip": {
+    "description": "Tooltip for the delete button.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rolesOwner": "Owner",
+  "@rolesOwner": {
+    "description": "Detail label for role owner."
+  },
+  "rolesScores": "Scores",
+  "@rolesScores": {
+    "description": "Detail label for scoring."
+  },
+  "rolesUsageItem": "{contest}: {count, plural, =1{1 participant} other{{count} participants}}",
+  "@rolesUsageItem": {
+    "description": "One usage line.",
+    "placeholders": {
+      "contest": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rolesNoScores": "No scores",
+  "@rolesNoScores": {
+    "description": "Non-flier has no scores."
+  },
+  "rolesOwnerYou": "You",
+  "@rolesOwnerYou": {
+    "description": "Owner: the director."
+  },
+  "rolesInUseExplanation": "A role that participants have cannot be deleted. Change those participants to another role first.",
+  "@rolesInUseExplanation": {
+    "description": "Why an in-use role cannot be deleted."
+  },
+  "rolesPilot": "Pilot",
+  "@rolesPilot": {
+    "description": "Role type: pilot."
+  }
+}

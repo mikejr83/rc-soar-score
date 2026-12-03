@@ -1,0 +1,278 @@
+{
+  "@@locale": "en",
+  "participantEditorReuseDetails": "Details are reused in every contest you add them to.",
+  "@participantEditorReuseDetails": {
+    "description": "Header subtitle when creating a new participant."
+  },
+  "participantEditorAddToContest": "Add to contest",
+  "@participantEditorAddToContest": {
+    "description": "Save button in the participant editor opened from the New Contest wizard."
+  },
+  "participantEditorKeepClubLocation": "Keep club and location for the next participant",
+  "@participantEditorKeepClubLocation": {
+    "description": "Checkbox that keeps club and location for the next profile."
+  },
+  "participantEditorChooseOption": "Choose an option above to continue.",
+  "@participantEditorChooseOption": {
+    "description": "Status text in the editor action bar while a duplicate decision is open."
+  },
+  "participantEditorCancel": "Cancel",
+  "@participantEditorCancel": {
+    "description": "Cancel button in the participant editor action bar."
+  },
+  "participantEditorUnsaved": "Unsaved changes",
+  "@participantEditorUnsaved": {
+    "description": "Status text in the editor action bar for a dirty edit."
+  },
+  "participantEditorNoClub": "No club",
+  "@participantEditorNoClub": {
+    "description": "Header subtitle of an edit whose profile has no club."
+  },
+  "participantEditorResolveConflict": "Resolve the conflict above to save.",
+  "@participantEditorResolveConflict": {
+    "description": "Status text in the editor action bar while a stale-revision conflict is open."
+  },
+  "participantEditorSaveAnother": "Save and add another",
+  "@participantEditorSaveAnother": {
+    "description": "Button that saves the profile and keeps the editor open for the next one."
+  },
+  "participantEditorAddTitle": "Add participant",
+  "@participantEditorAddTitle": {
+    "description": "Header title and save label when creating a new participant."
+  },
+  "participantEditorSaving": "Saving…",
+  "@participantEditorSaving": {
+    "description": "Status text in the editor action bar while a save runs."
+  },
+  "participantEditorSaveChanges": "Save changes",
+  "@participantEditorSaveChanges": {
+    "description": "Save button in the participant editor when editing a stored profile."
+  },
+  "participantEditorReviewBody": "Choose the value to keep for each field that differs. Fields you changed start on your version; fields only they changed start on theirs.",
+  "@participantEditorReviewBody": {
+    "description": "Instruction under the review panel title."
+  },
+  "participantEditorDiscard": "Discard",
+  "@participantEditorDiscard": {
+    "description": "Discard action in the discard dialog when leaving the page."
+  },
+  "participantEditorKeepEditing": "Keep editing",
+  "@participantEditorKeepEditing": {
+    "description": "Cancel action in the discard dialog."
+  },
+  "participantEditorWas": "was",
+  "@participantEditorWas": {
+    "description": "Verb for one changed field in the stale banner."
+  },
+  "participantEditorDuplicateEntered": "What you entered",
+  "@participantEditorDuplicateEntered": {
+    "description": "Heading of the typed-values tile."
+  },
+  "participantEditorReviewTitle": "Review differences",
+  "@participantEditorReviewTitle": {
+    "description": "Title of the field-by-field review panel."
+  },
+  "participantEditorDiscardBody": "Your unsaved changes will be lost.",
+  "@participantEditorDiscardBody": {
+    "description": "Discard-dialog text when leaving the page."
+  },
+  "participantEditorDiscardClosing": "Closing the app will lose your unsaved changes to this participant.",
+  "@participantEditorDiscardClosing": {
+    "description": "Discard-dialog text when the app is closing."
+  },
+  "participantEditorKeptTitle": "Club and location kept from {name}.",
+  "@participantEditorKeptTitle": {
+    "description": "Banner after values were kept from a previous profile.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "participantEditorDuplicateExisting": "Existing participant",
+  "@participantEditorDuplicateExisting": {
+    "description": "Heading of the existing-profile tile."
+  },
+  "participantEditorBackToWizard": "Back to contest setup",
+  "@participantEditorBackToWizard": {
+    "description": "Failed-load action when the editor was opened from the New Contest wizard."
+  },
+  "participantEditorLoadingText": "Loading participant…",
+  "@participantEditorLoadingText": {
+    "description": "Text in the editor loading skeleton."
+  },
+  "participantEditorSaveFailedTitle": "Couldn’t save",
+  "@participantEditorSaveFailedTitle": {
+    "description": "Title of the save-failed banner in the participant editor."
+  },
+  "participantEditorReviewStart": "Review differences",
+  "@participantEditorReviewStart": {
+    "description": "Stale banner action that opens the field-by-field review."
+  },
+  "participantEditorStaleBody": "{fields} {verb} changed elsewhere. Nothing was saved, and your edits are kept.",
+  "@participantEditorStaleBody": {
+    "description": "Body of the stale-revision banner naming the changed fields.",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      },
+      "verb": {
+        "type": "String"
+      }
+    }
+  },
+  "participantEditorUseExisting": "Use existing participant",
+  "@participantEditorUseExisting": {
+    "description": "Button that uses the existing profile."
+  },
+  "participantEditorStaleTitle": "This participant was changed elsewhere since you opened it.",
+  "@participantEditorStaleTitle": {
+    "description": "Title of the stale-revision banner."
+  },
+  "participantEditorDuplicateAdds": "Adds {name} to this contest. Nothing new is created and what you typed here isn’t saved.",
+  "@participantEditorDuplicateAdds": {
+    "description": "Note under Use existing when opened from the wizard.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "participantEditorChangeEmail": "Change the email",
+  "@participantEditorChangeEmail": {
+    "description": "Button that returns to the form to change the email."
+  },
+  "participantEditorDuplicateOpens": "Opens {name}. Nothing new is created and what you typed here isn’t saved.",
+  "@participantEditorDuplicateOpens": {
+    "description": "Note under Use existing when opened from the list.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "participantEditorNoName": "No name",
+  "@participantEditorNoName": {
+    "description": "Tile name when it is empty."
+  },
+  "participantEditorNoLocation": "No location",
+  "@participantEditorNoLocation": {
+    "description": "Tile place when it is empty."
+  },
+  "participantEditorDuplicateLead": "Decision needed. Nothing has been saved.",
+  "@participantEditorDuplicateLead": {
+    "description": "Lead line of the duplicate-email decision panel."
+  },
+  "participantEditorWere": "were",
+  "@participantEditorWere": {
+    "description": "Verb for several changed fields in the stale banner."
+  },
+  "participantEditorDiscardAndClose": "Close and discard",
+  "@participantEditorDiscardAndClose": {
+    "description": "Discard action in the dialog when the app is closing."
+  },
+  "participantEditorAddedSnack": "{name} added",
+  "@participantEditorAddedSnack": {
+    "description": "Snack bar after Save and add another.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "participantEditorLoading": "Loading participant",
+  "@participantEditorLoading": {
+    "description": "Semantics label of the editor loading skeleton."
+  },
+  "participantEditorDuplicateNote": "Two participants cannot share an email. Go back and enter a different one for {name}.",
+  "@participantEditorDuplicateNote": {
+    "description": "Note under Change the email.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "participantEditorReloadLatest": "Reload their version",
+  "@participantEditorReloadLatest": {
+    "description": "Stale banner action that reloads the stored version."
+  },
+  "participantEditorSaveFailedKept": "Nothing was saved and your entries are kept, so it’s safe to try again.",
+  "@participantEditorSaveFailedKept": {
+    "description": "Note under the save-failed banner explaining the entries are safe."
+  },
+  "participantEditorKeepClubLocationSub": "Used by Save and add another, so a row of pilots from one club needs them once.",
+  "@participantEditorKeepClubLocationSub": {
+    "description": "Explanation under the keep-club-and-location checkbox."
+  },
+  "participantEditorDuplicateTitle": "Someone with this email already exists",
+  "@participantEditorDuplicateTitle": {
+    "description": "Title of the duplicate-email decision panel."
+  },
+  "participantEditorSaveFailedTry": "Try again",
+  "@participantEditorSaveFailedTry": {
+    "description": "Action on the save-failed banner that retries the save."
+  },
+  "participantEditorCountry": "Country",
+  "@participantEditorCountry": {
+    "description": "Label of the country field."
+  },
+  "participantEditorClearKept": "Clear them",
+  "@participantEditorClearKept": {
+    "description": "Action on the kept-values banner that clears them."
+  },
+  "participantEditorThisPerson": "this person",
+  "@participantEditorThisPerson": {
+    "description": "Fallback name when the typed name is empty."
+  },
+  "participantEditorLoadFailedTitle": "Couldn’t load this participant",
+  "@participantEditorLoadFailedTitle": {
+    "description": "Title of the failed-load view in the participant editor."
+  },
+  "participantEditorEmailPrefix": "Email hidden, starts with {letter}",
+  "@participantEditorEmailPrefix": {
+    "description": "Semantics label for a masked email.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "participantEditorDuplicateCompare": "Compare the two and choose. Matching ignores upper and lower case.",
+  "@participantEditorDuplicateCompare": {
+    "description": "Instruction under the duplicate-email title."
+  },
+  "participantEditorDiscardTitle": "Discard changes?",
+  "@participantEditorDiscardTitle": {
+    "description": "Title of the discard dialog when leaving the editor."
+  },
+  "participantEditorStorage": "Storage: {storage}",
+  "@participantEditorStorage": {
+    "description": "Semantics label of the storage chip naming where a participant lives.",
+    "placeholders": {
+      "storage": {
+        "type": "String"
+      }
+    }
+  },
+  "participantEditorReviewApply": "Save with these choices",
+  "@participantEditorReviewApply": {
+    "description": "Review action that saves the chosen values."
+  },
+  "participantEditorReviewTheirVersion": "Their version",
+  "@participantEditorReviewTheirVersion": {
+    "description": "Heading of the stored-value choice in the review."
+  },
+  "participantEditorReviewYourVersion": "Your version",
+  "@participantEditorReviewYourVersion": {
+    "description": "Heading of the own-value choice in the review."
+  },
+  "participantEditorReviewBlank": "(blank)",
+  "@participantEditorReviewBlank": {
+    "description": "Shown for an empty value in the review."
+  },
+  "participantEditorReviewReload": "Reload their version",
+  "@participantEditorReviewReload": {
+    "description": "Review action that reloads the stored version."
+  }
+}

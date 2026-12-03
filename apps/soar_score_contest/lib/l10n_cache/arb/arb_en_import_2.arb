@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "invitationsResultNoAddress": "No email address on file",
+  "@invitationsResultNoAddress": {
+    "description": "Heading above the pilots who have no email address in the send result."
+  },
+  "invitationsServerUnreachable": "The server can’t be reached, so invitations can’t be sent now.",
+  "@invitationsServerUnreachable": {
+    "description": "Reason invitations cannot be sent: the internet is up but the server is unreachable."
+  },
+  "invitationsOnlyPilots": "Only pilots get invitations.",
+  "@invitationsOnlyPilots": {
+    "description": "Reason the invitations menu is off: the selection holds no pilot."
+  }
+}

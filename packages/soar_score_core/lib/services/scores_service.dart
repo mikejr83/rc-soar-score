@@ -10,6 +10,7 @@ import '../enums/review_request_state.dart';
 import '../enums/round_status.dart';
 import '../enums/authority.dart';
 import '../enums/discipline_type.dart';
+import '../enums/existing_score_handling.dart';
 import '../enums/lifecycle_state.dart';
 import '../enums/officialization_mode.dart';
 import '../enums/score_placeholder_state.dart';
@@ -201,32 +202,60 @@ class ScoresService {
         entityId: assignmentId,
       );
     }
-    final attempts = await repository.scoreAttemptRepository.listForPlaceholder(
-      placeholder.id,
-    );
-    final officials = {
-      for (final score
-          in await repository.officialScoreRepository.listForPlaceholder(
-            placeholder.id,
-          ))
-        score.scoreAttemptId: score,
-    };
-    final awaiting =
-        placeholder.state == ScorePlaceholderState.submitted ||
-        placeholder.state == ScorePlaceholderState.inReview;
-    final current = officials.values.fold<int>(
-      0,
-      (best, score) => score.scoreRevision > best ? score.scoreRevision : best,
-    );
-    return ScoreHistory(
-      assignmentId: assignmentId,
-      entries: [
+    final chain = <({ScorePlaceholder placeholder, MatrixAssignment? reset})>[
+      (placeholder: placeholder, reset: null),
+    ];
+    var next = assignment!;
+    final seen = <Id>{next.id};
+    while (next.existingScoreHandling == ExistingScoreHandling.reset &&
+        next.sourceAssignmentId != null) {
+      final previous = await repository.matrixAssignmentRepository.findById(
+        next.sourceAssignmentId!,
+      );
+      if (previous == null ||
+          previous.contestId != contestId ||
+          previous.scheduledRoundId != next.scheduledRoundId ||
+          previous.group != next.group ||
+          previous.lane != next.lane ||
+          !seen.add(previous.id)) {
+        break;
+      }
+      final oldPlaceholder = await repository.scorePlaceholderRepository
+          .findForAssignment(previous.id);
+      if (oldPlaceholder == null) break;
+      chain.add((placeholder: oldPlaceholder, reset: next));
+      next = previous;
+    }
+    final entries = <ScoreHistoryEntry>[];
+    for (final item in chain.reversed) {
+      final slot = item.placeholder;
+      final reset = item.reset;
+      final attempts = await repository.scoreAttemptRepository
+          .listForPlaceholder(slot.id);
+      final officials = {
+        for (final score
+            in await repository.officialScoreRepository.listForPlaceholder(
+              slot.id,
+            ))
+          score.scoreAttemptId: score,
+      };
+      final awaiting =
+          slot.state == ScorePlaceholderState.submitted ||
+          slot.state == ScorePlaceholderState.inReview;
+      final current = officials.values.fold<int>(
+        0,
+        (best, score) =>
+            score.scoreRevision > best ? score.scoreRevision : best,
+      );
+      entries.addAll([
         for (final (i, attempt) in attempts.indexed)
           if (officials[attempt.id] case final official?)
             ScoreHistoryEntry(
               attemptId: attempt.id,
               outcome: official.scoreRevision == current
-                  ? ScoreHistoryOutcome.current
+                  ? (reset == null
+                        ? ScoreHistoryOutcome.current
+                        : ScoreHistoryOutcome.discarded)
                   : ScoreHistoryOutcome.superseded,
               scoreRevision: official.scoreRevision,
               components: official.components,
@@ -237,21 +266,42 @@ class ScoresService {
               at: official.setAt,
               reviewClosed:
                   official.scoreRevision == current &&
-                  placeholder.isReviewClosed(official),
+                  slot.isReviewClosed(official),
+              discardedBy: official.scoreRevision == current
+                  ? reset?.actorId
+                  : null,
+              discardedAt: official.scoreRevision == current
+                  ? reset?.createdAt
+                  : null,
+              discardReason: official.scoreRevision == current
+                  ? reset?.reason
+                  : null,
             )
           else
             ScoreHistoryEntry(
               attemptId: attempt.id,
               // Only the newest attempt can still be waiting for a decision.
               outcome: awaiting && i == attempts.length - 1
-                  ? ScoreHistoryOutcome.pending
+                  ? (reset == null
+                        ? ScoreHistoryOutcome.pending
+                        : ScoreHistoryOutcome.discarded)
                   : ScoreHistoryOutcome.notAdopted,
               components: attempt.rawComponents,
               actorId: attempt.actorId,
               authority: attempt.authority,
+              discardedBy: awaiting && i == attempts.length - 1
+                  ? reset?.actorId
+                  : null,
+              discardedAt: awaiting && i == attempts.length - 1
+                  ? reset?.createdAt
+                  : null,
+              discardReason: awaiting && i == attempts.length - 1
+                  ? reset?.reason
+                  : null,
             ),
-      ],
-    );
+      ]);
+    }
+    return ScoreHistory(assignmentId: assignmentId, entries: entries);
   }
 
   /// Enters [components] as the official score of the slot [assignmentId].

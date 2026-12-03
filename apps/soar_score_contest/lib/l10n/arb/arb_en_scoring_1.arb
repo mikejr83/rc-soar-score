@@ -1,0 +1,1392 @@
+{
+  "@@locale": "en",
+  "scoreSaveAllZeroTitle": "Confirm zero scores",
+  "@scoreSaveAllZeroTitle": {
+    "description": "Title of the dialog shown before Save rows records unconfirmed zeros."
+  },
+  "scoreSaveAllZeroBody": "{count, plural, one{This row will be saved as a zero: {pilots}.} other{These {count} rows will be saved as zeros: {pilots}.}}",
+  "@scoreSaveAllZeroBody": {
+    "description": "Body of the confirm-zeros dialog; pilots is a comma separated list of names.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "pilots": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreSavingRows": "{count, plural, one{Saving 1 row…} other{Saving {count} rows…}}",
+  "@scoreSavingRows": {
+    "description": "Shown on the scoring toolbar while rows are being saved.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreSaveAllZeroConfirm": "Confirm and save",
+  "@scoreSaveAllZeroConfirm": {
+    "description": "Button that confirms the zeros and saves every row."
+  },
+  "scoreSaveAllZeroCancel": "Go back",
+  "@scoreSaveAllZeroCancel": {
+    "description": "Button that closes the confirm-zeros dialog without saving."
+  },
+  "scoreSaveNeedsZeroConfirm": "Confirm the zero above to enable Save row.",
+  "@scoreSaveNeedsZeroConfirm": {
+    "description": "Next to the disabled Save row button while a zero score has not been confirmed."
+  },
+  "scorePilotEntryTooltip": "Entered by a pilot or helper.",
+  "@scorePilotEntryTooltip": {
+    "description": "Tooltip of the Pilot entry chip."
+  },
+  "scorePilotEntryChip": "Pilot entry",
+  "@scorePilotEntryChip": {
+    "description": "Indicator chip on a score row whose values a pilot or helper entered, whether or not the director has made them official."
+  },
+  "scoreIncomplete": "Incomplete",
+  "@scoreIncomplete": {
+    "description": "Short note under the Raw score of a row that is only partly entered, so no score can be shown yet."
+  },
+  "scorePreviewTooltip": "Preview. Saved when you save the row.",
+  "@scorePreviewTooltip": {
+    "description": "Tooltip of a Raw or Group score that is a preview of typed values not yet saved."
+  },
+  "scoreMarkOfficialMarking": "Marking…",
+  "@scoreMarkOfficialMarking": {
+    "description": "Label of the Mark official button while the request is out."
+  },
+  "scoresBecomeOfficialEndOfRoundHelp": "When every score of a round has been submitted, the contest accepts them. This is the default for a new contest.",
+  "@scoresBecomeOfficialEndOfRoundHelp": {
+    "description": "Explains the At end of round option."
+  },
+  "scoreMarkAllChanged": "{count, plural, one{1 row changed since you opened it.} other{{count} rows changed since you opened them.}}",
+  "@scoreMarkAllChanged": {
+    "description": "Part of the Mark all result.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreMarkOfficialQueued": "Mark official for {pilot} is queued and will be reviewed when this device syncs.",
+  "@scoreMarkOfficialQueued": {
+    "description": "Snackbar after Mark official was queued instead of applied.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreMarkAllOfficial": "Mark all valid rows official",
+  "@scoreMarkAllOfficial": {
+    "description": "Toolbar button that accepts every waiting pilot entry of the group as official."
+  },
+  "scoreFixToSave": "Fix to save",
+  "@scoreFixToSave": {
+    "description": "Red line under the status chip of a row the director left with a mistake that blocks saving it."
+  },
+  "scoreReviewTooltip": "A review request is pending. The review panel comes in a later release.",
+  "@scoreReviewTooltip": {
+    "description": "Tooltip of the Review chip."
+  },
+  "scoreMarkAllSkipEdited": "{count, plural, one{1 row with unsaved edits is left out.} other{{count} rows with unsaved edits are left out.}}",
+  "@scoreMarkAllSkipEdited": {
+    "description": "Part of the Mark all dialog and result.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreMarkOfficialTryAgain": "Not marked official. The server is busy or could not be reached. Nothing was changed; try again.",
+  "@scoreMarkOfficialTryAgain": {
+    "description": "Banner after Mark official met a busy or unreachable server; Retry asks again."
+  },
+  "scoreMarkOfficialRetry": "Retry",
+  "@scoreMarkOfficialRetry": {
+    "description": "Button on the Mark official banner that asks the server again."
+  },
+  "scoreMarkOfficialReloadFailed": "Not marked official: the pilot's entry or the score changed, and the newer values could not be read. Refresh to see them.",
+  "@scoreMarkOfficialReloadFailed": {
+    "description": "Banner when Mark official was refused as changed and re-reading the row failed."
+  },
+  "scoreMarkAllSkipWaiting": "{count, plural, one{1 row already waiting to sync is left out.} other{{count} rows already waiting to sync are left out.}}",
+  "@scoreMarkAllSkipWaiting": {
+    "description": "Part of the Mark all result for rows whose Mark official is already queued.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreMarkOfficialRefusedNoReason": "Not marked official: the server refused it.",
+  "@scoreMarkOfficialRefusedNoReason": {
+    "description": "Banner after the server refused Mark official without a reason."
+  },
+  "scoreMarkOfficialClosed": "Entry is closed for this row.",
+  "@scoreMarkOfficialClosed": {
+    "description": "Why Mark official is off on a locked row."
+  },
+  "scoreMarkOfficial": "Mark official",
+  "@scoreMarkOfficial": {
+    "description": "Button on a scoring row that accepts the pilot's own entry as the official score."
+  },
+  "scoreMarkAllRefused": "{count, plural, one{1 row was refused.} other{{count} rows were refused.}}",
+  "@scoreMarkAllRefused": {
+    "description": "Part of the Mark all result.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreMarkAllSkipClosed": "{count, plural, one{1 locked row is left out.} other{{count} locked rows are left out.}}",
+  "@scoreMarkAllSkipClosed": {
+    "description": "Part of the Mark all dialog and result.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoresBecomeOfficialManualHelp": "Only you make scores official, one pilot or one group at a time.",
+  "@scoresBecomeOfficialManualHelp": {
+    "description": "Explains the Manually option."
+  },
+  "scoreMarkAllSkipRetired": "{count, plural, one{1 retired pilot is left out.} other{{count} retired pilots are left out.}}",
+  "@scoreMarkAllSkipRetired": {
+    "description": "Part of the Mark all dialog and result.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreMarkOfficialTooltip": "Accept {pilot}'s entry as the official score.",
+  "@scoreMarkOfficialTooltip": {
+    "description": "Tooltip of the Mark official button of a row.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreMarkAllNoneValid": "No row is ready to mark official. Save or revert edited rows, wait for a save in progress, or open a review first.",
+  "@scoreMarkAllNoneValid": {
+    "description": "Tooltip of the disabled Mark all button when every waiting entry is held back."
+  },
+  "scoreMarkAllRetry": "{count, plural, one{1 row was not marked; try it again.} other{{count} rows were not marked; try them again.}}",
+  "@scoreMarkAllRetry": {
+    "description": "Part of the Mark all result for rows to try again.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreMarkAllSkipReview": "{count, plural, one{1 row with an open review is left out.} other{{count} rows with an open review are left out.}}",
+  "@scoreMarkAllSkipReview": {
+    "description": "Part of the Mark all dialog and result.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoresBecomeOfficialLabel": "Scores become official",
+  "@scoresBecomeOfficialLabel": {
+    "description": "Name of the contest setting that chooses when submitted scores become official: the wizard option, its summary line and the Configuration page row."
+  },
+  "scoringEnteredOfficialCount": "{entered} of {total} entered · {official} official",
+  "@scoringEnteredOfficialCount": {
+    "description": "Count in the scoring page's context strip: flights with a score entered (official or waiting for the director) out of the group's flights, then how many of them are official.",
+    "placeholders": {
+      "entered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "official": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreReviewChip": "Review",
+  "@scoreReviewChip": {
+    "description": "Indicator chip on a score row whose review request waits for the director. Hidden until review decisions exist."
+  },
+  "scoresBecomeOfficialManual": "Manually",
+  "@scoresBecomeOfficialManual": {
+    "description": "Option of the Scores become official setting: only the director makes scores official."
+  },
+  "scoreMarkAllQueued": "{count, plural, one{1 row is waiting to sync.} other{{count} rows are waiting to sync.}}",
+  "@scoreMarkAllQueued": {
+    "description": "Part of the Mark all result for rows whose adoption is queued on this device until the service decides it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoresBecomeOfficialEndOfGroupHelp": "When every score of a flight group has been submitted, the contest accepts them.",
+  "@scoresBecomeOfficialEndOfGroupHelp": {
+    "description": "Explains the At end of flight group option."
+  },
+  "scoresBecomeOfficialHelp": "Submitted scores are preliminary until they become official. This does not change when results are published.",
+  "@scoresBecomeOfficialHelp": {
+    "description": "Help text under the Scores become official setting."
+  },
+  "scoreMarkAllNothing": "Nothing was marked official.",
+  "@scoreMarkAllNothing": {
+    "description": "Snackbar when Mark all made no row official."
+  },
+  "scoresBecomeOfficialEndOfRound": "At end of round",
+  "@scoresBecomeOfficialEndOfRound": {
+    "description": "Option of the Scores become official setting: the contest accepts a round's submitted scores once every required score of the round is submitted."
+  },
+  "scoreMarkOfficialChanged": "Not marked official: the pilot's entry or the score changed since you opened this row. Check the values shown and mark it official again.",
+  "@scoreMarkOfficialChanged": {
+    "description": "Banner after Mark official was refused because the row changed meanwhile."
+  },
+  "scoreMarkOfficialFailed": "Not marked official. {message}",
+  "@scoreMarkOfficialFailed": {
+    "description": "Banner after Mark official failed with a server error.",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreMarkOfficialWaiting": "Queued; the service decides it when this device syncs.",
+  "@scoreMarkOfficialWaiting": {
+    "description": "Why Mark official is off on a row whose adoption is queued for the service."
+  },
+  "scoreMarkOfficialEdited": "Save or revert your edits first.",
+  "@scoreMarkOfficialEdited": {
+    "description": "Why Mark official is off on a row the director typed over."
+  },
+  "scoreMarkAllDone": "{count, plural, one{Marked 1 row official.} other{Marked {count} rows official.}}",
+  "@scoreMarkAllDone": {
+    "description": "Snackbar after Mark all.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoresBecomeOfficialEndOfGroup": "At end of flight group",
+  "@scoresBecomeOfficialEndOfGroup": {
+    "description": "Option of the Scores become official setting: the contest accepts a flight group's submitted scores once every required score of the group is submitted."
+  },
+  "scoreMarkOfficialRefused": "Not marked official: {message}",
+  "@scoreMarkOfficialRefused": {
+    "description": "Banner after the server refused Mark official (for example a locked score).",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreMarkOfficialRefresh": "Refresh",
+  "@scoreMarkOfficialRefresh": {
+    "description": "Button on the Mark official banner that reads the page again."
+  },
+  "scorePenaltyCumulativeHelp3": ", and still counts if this flight is re-flown.",
+  "@scorePenaltyCumulativeHelp3": {
+    "description": "Tail of the cumulative penalty help line."
+  },
+  "scorePenaltyCumulativeContestTotal": "contest total",
+  "@scorePenaltyCumulativeContestTotal": {
+    "description": "Bold word in the cumulative penalty help line."
+  },
+  "scoreStatusNotEntered": "Not entered",
+  "@scoreStatusNotEntered": {
+    "description": "Status chip of a scoring row with no score yet."
+  },
+  "scoreSaveTakeNewer": "Take the newer",
+  "@scoreSaveTakeNewer": {
+    "description": "Stale-row banner action that takes the newer stored values."
+  },
+  "scoreRoundNotFlown": "Round not flown",
+  "@scoreRoundNotFlown": {
+    "description": "Context strip chip: the round has no scores yet."
+  },
+  "scoreSaveStaleText": "This row changed since you opened it. Yours: {mine}. Newer: {newer}.",
+  "@scoreSaveStaleText": {
+    "description": "Stale-row banner text naming the director's and the newer stored values.",
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "newer": {
+        "type": "String"
+      }
+    }
+  },
+  "scorePenaltyCumulativeApplied": "Applied: {count} points from the contest total.",
+  "@scorePenaltyCumulativeApplied": {
+    "description": "State of the cumulative penalty field when a positive value is set.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "scorePenaltyCumulativeNeverDropped": "Never dropped",
+  "@scorePenaltyCumulativeNeverDropped": {
+    "description": "Bold word in the cumulative penalty help line."
+  },
+  "scoreCumulativePenaltyTitle": "Cumulative penalty",
+  "@scoreCumulativePenaltyTitle": {
+    "description": "Title of the cumulative penalty card."
+  },
+  "scoreSaveRefresh": "Refresh",
+  "@scoreSaveRefresh": {
+    "description": "Save-failed or refused banner action that re-reads the row."
+  },
+  "scorePenaltyFlightHelp1": "Deducted from ",
+  "@scorePenaltyFlightHelp1": {
+    "description": "Lead of the flight penalty help line; the bold word and the rest follow in their own keys."
+  },
+  "scoreAutomaticNote": "Confirm it to close it to review.",
+  "@scoreAutomaticNote": {
+    "description": "Explanation under the Official · automatic chip of a scoring row."
+  },
+  "scorePenaltyCumulativeHelp1": "Deducted from the ",
+  "@scorePenaltyCumulativeHelp1": {
+    "description": "Lead of the cumulative penalty help line; the bold word and the rest follow in their own keys."
+  },
+  "scoreSaveRefused": "Refused: {reason}. Your values are kept.",
+  "@scoreSaveRefused": {
+    "description": "Banner under a score row whose save was refused; reason is the server's text or a fallback.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreRoundInProgress": "Round in progress",
+  "@scoreRoundInProgress": {
+    "description": "Context strip chip: some, not all, scores of the round are in."
+  },
+  "scorePickerGoTo": "Go to…",
+  "@scorePickerGoTo": {
+    "description": "Tooltip of the round or group picker button."
+  },
+  "scoreUnsavedRows": "{count, plural, =1{1 unsaved row} other{{count} unsaved rows}}",
+  "@scoreUnsavedRows": {
+    "description": "Context strip chip counting rows with unsaved scores.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreSaveNotSaved": "Not saved. {message} Your values are kept.",
+  "@scoreSaveNotSaved": {
+    "description": "Banner under a score row whose save failed; message is the reason.",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "scorePenaltyCumulativeInvalid": "A whole number of points, 0 or more.",
+  "@scorePenaltyCumulativeInvalid": {
+    "description": "State of the cumulative penalty field when its value is not a whole number of 0 or more."
+  },
+  "scorePenaltyFlightHelp2": " (never below 0). ",
+  "@scorePenaltyFlightHelp2": {
+    "description": "Middle of the flight penalty help line."
+  },
+  "scorePenaltyFlightDropped": "Dropped",
+  "@scorePenaltyFlightDropped": {
+    "description": "Bold word in the flight penalty help line."
+  },
+  "scorePenaltyCumulativeHelp2": ". ",
+  "@scorePenaltyCumulativeHelp2": {
+    "description": "Middle of the cumulative penalty help line."
+  },
+  "scoreOpenForEntry": "Open for entry",
+  "@scoreOpenForEntry": {
+    "description": "Context strip chip when the group is not locked."
+  },
+  "scoreStatusRetired": "Retired",
+  "@scoreStatusRetired": {
+    "description": "Status chip of a scoring row whose pilot is retired from the round."
+  },
+  "scoreStatusUnsaved": "Unsaved",
+  "@scoreStatusUnsaved": {
+    "description": "Status chip of a scoring row with typed values that are not saved yet."
+  },
+  "scorePenaltyCumulativeNone": "No cumulative penalty.",
+  "@scorePenaltyCumulativeNone": {
+    "description": "State of the cumulative penalty field while it is empty."
+  },
+  "scoreAutomaticLocked": "Official (auto). This score is locked.",
+  "@scoreAutomaticLocked": {
+    "description": "Note on a scoring row whose automatically accepted score is locked, so review and Confirm no longer apply."
+  },
+  "scoreSaveKeepMine": "Keep mine",
+  "@scoreSaveKeepMine": {
+    "description": "Stale-row banner action that keeps the director's typed values."
+  },
+  "scorePenaltyCumulativeRemoved": "Removed. Removing is recorded as an official correction.",
+  "@scorePenaltyCumulativeRemoved": {
+    "description": "State of the cumulative penalty field when it was set to 0."
+  },
+  "scoreRoundScored": "Round scored",
+  "@scoreRoundScored": {
+    "description": "Context strip chip: every score of the round is in."
+  },
+  "scoreStatusSubmitted": "Submitted",
+  "@scoreStatusSubmitted": {
+    "description": "Status chip of a scoring row with a preliminary pilot entry."
+  },
+  "scorePenaltyFlightThisFlight": "this flight",
+  "@scorePenaltyFlightThisFlight": {
+    "description": "Bold word in the flight penalty help line."
+  },
+  "scoreSaveNothingEntered": "nothing entered",
+  "@scoreSaveNothingEntered": {
+    "description": "Value summary when a row or its other side has no values."
+  },
+  "scoreAcceptedAutomatically": "Official · auto",
+  "@scoreAcceptedAutomatically": {
+    "description": "Status chip of a scoring row whose official score the contest accepted on its own and the director has not confirmed."
+  },
+  "scoreStatusOfficial": "Official",
+  "@scoreStatusOfficial": {
+    "description": "Status chip of a scoring row with an official score."
+  },
+  "scoreSaveRetry": "Retry",
+  "@scoreSaveRetry": {
+    "description": "Save-failed banner action that retries the save."
+  },
+  "scoreSaveRefusedNoReason": "the entry was not accepted",
+  "@scoreSaveRefusedNoReason": {
+    "description": "Fallback reason when the server refuses a save without a message."
+  },
+  "scoreStatusLocked": "Locked",
+  "@scoreStatusLocked": {
+    "description": "Status chip of a scoring row that is locked."
+  },
+  "scoreFlightPenaltyTitle": "Flight penalty",
+  "@scoreFlightPenaltyTitle": {
+    "description": "Title of the flight penalty card."
+  },
+  "scorePenaltyFlightHelp3": " if this round is dropped.",
+  "@scorePenaltyFlightHelp3": {
+    "description": "Tail of the flight penalty help line."
+  },
+  "scoreHistoryGroupTitle": "Group history",
+  "@scoreHistoryGroupTitle": {
+    "description": "Title of the group score history dialog."
+  },
+  "scoreOpenMatrix": "Open the matrix",
+  "@scoreOpenMatrix": {
+    "description": "Action on the empty scoring state that opens the Matrix page."
+  },
+  "scoreConfirm": "Confirm",
+  "@scoreConfirm": {
+    "description": "Button on a scoring row that confirms a score the contest accepted automatically."
+  },
+  "scoreHistoryTitle": "Score history · {pilot}",
+  "@scoreHistoryTitle": {
+    "description": "Title of a pilot's score history dialog.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreNoMatrixBody": "Draw the matrix first. Then scores can be entered here.",
+  "@scoreNoMatrixBody": {
+    "description": "Empty-state body on the scoring page before the matrix is drawn."
+  },
+  "scoreHistoryDirector": "Director",
+  "@scoreHistoryDirector": {
+    "description": "Who made a stored submission official in the score history when a director did it."
+  },
+  "scoreReinstated": "{pilot} reinstated.",
+  "@scoreReinstated": {
+    "description": "Snackbar after a pilot was reinstated.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreHeightLabel": "Launch height (m)",
+  "@scoreHeightLabel": {
+    "description": "Label of the launch height field."
+  },
+  "scoreConfirmWaiting": "Confirm is queued",
+  "@scoreConfirmWaiting": {
+    "description": "Line under the status chip of a row whose Confirm is queued until the service decides it."
+  },
+  "scoreLoading": "Loading the scores",
+  "@scoreLoading": {
+    "description": "Loading label while the scoring page reads its data."
+  },
+  "scoreNoPilotsTitle": "No pilots in this group.",
+  "@scoreNoPilotsTitle": {
+    "description": "Empty-state title when the group has no pilots."
+  },
+  "scoreConfirmQueuedNote": "Confirm is queued; the service decides it when this device syncs.",
+  "@scoreConfirmQueuedNote": {
+    "description": "Note on a row whose Confirm is queued for the service."
+  },
+  "scoreAdoptionWaiting": "Mark official is queued",
+  "@scoreAdoptionWaiting": {
+    "description": "Line under the status chip of a row whose Mark official is queued until the service decides it."
+  },
+  "scoreCheckFindings": "{findings} to look at for {pilots} of {checked} pilots.",
+  "@scoreCheckFindings": {
+    "description": "Header of the Score check panel when the check found problems.",
+    "placeholders": {
+      "findings": {
+        "type": "int"
+      },
+      "pilots": {
+        "type": "int"
+      },
+      "checked": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreHistorySubmittedBy": "Submitted by {who}",
+  "@scoreHistorySubmittedBy": {
+    "description": "Line on a score history entry adopted by a director, naming who sent it.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreCheckClean": "All {count} pilots entered, nothing out of range.",
+  "@scoreCheckClean": {
+    "description": "Header of the Score check panel when the check found nothing.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreConfirming": "Confirming…",
+  "@scoreConfirming": {
+    "description": "Label of the Confirm button while the request is out."
+  },
+  "scoreTimeLabel": "Time flown (m:ss)",
+  "@scoreTimeLabel": {
+    "description": "Label of the time field."
+  },
+  "scoreRetiredFromRound": "{pilot} retired from round {round}.",
+  "@scoreRetiredFromRound": {
+    "description": "Snackbar after a pilot was retired.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreSavedRows": "Saved {count} {count, plural, =1{row} other{rows}}.",
+  "@scoreSavedRows": {
+    "description": "Snackbar after saving rows.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreHistoryConfirmed": "Confirmed by the director",
+  "@scoreHistoryConfirmed": {
+    "description": "Note on the current version in the score history when the director confirmed an automatically accepted score."
+  },
+  "scoreNoPilotsBody": "Every pilot assigned here is absent or retired.",
+  "@scoreNoPilotsBody": {
+    "description": "Empty-state body when the group has no pilots."
+  },
+  "scoreConfirmReloadFailed": "Not confirmed: the score changed, and the newer values could not be read. Refresh to see them.",
+  "@scoreConfirmReloadFailed": {
+    "description": "Banner when Confirm was refused as changed and re-reading the row failed."
+  },
+  "scoreHistoryMadeOfficialBy": "Made official by {who}",
+  "@scoreHistoryMadeOfficialBy": {
+    "description": "Line on a score history entry naming who made it official.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreConfirmChanged": "Not confirmed: the score changed since you opened this row. Check the values shown and confirm again.",
+  "@scoreConfirmChanged": {
+    "description": "Banner after Confirm was refused because the row changed meanwhile."
+  },
+  "scoreNoApiClient": "No API client is available.",
+  "@scoreNoApiClient": {
+    "description": "Page state when there is no API client."
+  },
+  "scoreNoMatrixTitle": "This contest has no matrix yet.",
+  "@scoreNoMatrixTitle": {
+    "description": "Empty-state title on the scoring page before the matrix is drawn."
+  },
+  "scoreRefresh": "Refresh",
+  "@scoreRefresh": {
+    "description": "Button on the recalculation-warning banner that re-reads the page."
+  },
+  "scoreConfirmTooltip": "Confirm {pilot}'s automatically accepted score as the director's decision.",
+  "@scoreConfirmTooltip": {
+    "description": "Tooltip of the Confirm button of a row.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreHistoryAutomatic": "System (automatic)",
+  "@scoreHistoryAutomatic": {
+    "description": "Who made a score official in the score history when the contest accepted it on its own."
+  },
+  "scoreConfirmTryAgain": "Could not confirm. The server was busy or could not be reached, so the confirmation may or may not have been recorded. Check the row, then try again.",
+  "@scoreConfirmTryAgain": {
+    "description": "Banner after Confirm met a busy or unreachable server; Retry asks again."
+  },
+  "scoreCheckClose": "Close",
+  "@scoreCheckClose": {
+    "description": "Button that closes the Score check result panel."
+  },
+  "scoreLoadFailed": "The scores could not be loaded.",
+  "@scoreLoadFailed": {
+    "description": "Title of the load-failed view on the scoring page."
+  },
+  "scoreConfirmQueued": "Confirm for {pilot} is queued and will be decided when this device syncs.",
+  "@scoreConfirmQueued": {
+    "description": "Snackbar after Confirm was queued instead of applied.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreConfirmRefused": "Not confirmed: {message}",
+  "@scoreConfirmRefused": {
+    "description": "Banner after the server refused Confirm.",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreFlagLateLanding": "Late landing",
+  "@scoreFlagLateLanding": {
+    "description": "Status chip of a late landing."
+  },
+  "scorePointsNote": "{points} pts",
+  "@scorePointsNote": {
+    "description": "Note under a valid launch height: its height penalty in points.",
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreCumulativePenalty": "{count} total",
+  "@scoreCumulativePenalty": {
+    "description": "Penalty cell value for a cumulative penalty.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreSemAcceptedAuto": "accepted automatically",
+  "@scoreSemAcceptedAuto": {
+    "description": "Accessibility status word for a row whose score was accepted automatically."
+  },
+  "scoreReinstateMenu": "Reinstate pilot (retired from round {round})",
+  "@scoreReinstateMenu": {
+    "description": "Row menu action that takes a retirement back.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreDiscardDone": "Score discarded for {pilot}.",
+  "@scoreDiscardDone": {
+    "description": "Confirmation after discarding a score.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreDiscardMenu": "Discard score",
+  "@scoreDiscardMenu": {
+    "description": "Row menu action to clear an entered score."
+  },
+  "scoreFlagMotorRestart": "Motor restart",
+  "@scoreFlagMotorRestart": {
+    "description": "Status chip of a motor restart."
+  },
+  "scoreMoreTooltip": "More for {pilot}",
+  "@scoreMoreTooltip": {
+    "description": "Tooltip of the row three-dot menu.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreLandingSelected": "{display} · {points} pts",
+  "@scoreLandingSelected": {
+    "description": "Caption of a focused landing field whose band is chosen.",
+    "placeholders": {
+      "display": {
+        "type": "String"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLandingBand": "{display} · {points}",
+  "@scoreLandingBand": {
+    "description": "Caption of a landing field whose band is chosen, not focused.",
+    "placeholders": {
+      "display": {
+        "type": "String"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLandingTypeHint": "Type table points: {hint}",
+  "@scoreLandingTypeHint": {
+    "description": "Caption of an empty landing field that has focus.",
+    "placeholders": {
+      "hint": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreRetiredNote": "Retired from round {round}",
+  "@scoreRetiredNote": {
+    "description": "Status line of a retired row, naming the first round the pilot does not fly.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreSemUnsaved": "unsaved changes",
+  "@scoreSemUnsaved": {
+    "description": "Accessibility status word for a row with unsaved changes."
+  },
+  "scoreRetireMenu": "Retire pilot from this round on",
+  "@scoreRetireMenu": {
+    "description": "Row menu action that retires the pilot."
+  },
+  "scorePenaltyNone": "None",
+  "@scorePenaltyNone": {
+    "description": "Penalty cell when there is no penalty."
+  },
+  "scoreLandingLate": "0 · late",
+  "@scoreLandingLate": {
+    "description": "Caption of the landing field on a late landing."
+  },
+  "scoreLandingLabel": "Landing (pts)",
+  "@scoreLandingLabel": {
+    "description": "Label of the landing field."
+  },
+  "scoreSemSubmitted": "submitted by a participant",
+  "@scoreSemSubmitted": {
+    "description": "Accessibility status word for a row with a waiting submission."
+  },
+  "scoreDiscardOfficial": "This score has been marked official.",
+  "@scoreDiscardOfficial": {
+    "description": "Additional confirmation when the score is official."
+  },
+  "scoreRawLabel": "Raw score",
+  "@scoreRawLabel": {
+    "description": "Label of the raw score cell."
+  },
+  "scoreHistoryMenu": "Score history",
+  "@scoreHistoryMenu": {
+    "description": "Row menu action that opens the score history."
+  },
+  "scoreCheckCount": "Check: {count}",
+  "@scoreCheckCount": {
+    "description": "Status line naming how many Score check findings a row has.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreFlightPenalty": "{count} flight",
+  "@scoreFlightPenalty": {
+    "description": "Penalty cell value for a flight penalty.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreDiscardTitle": "Discard score?",
+  "@scoreDiscardTitle": {
+    "description": "Title of the discard score confirmation."
+  },
+  "scoreLockedLater": "Correct a locked score · Later release",
+  "@scoreLockedLater": {
+    "description": "Disabled row menu action for correcting a locked score."
+  },
+  "scoreIndicatorsLabel": "Indicators",
+  "@scoreIndicatorsLabel": {
+    "description": "Label of the indicators column."
+  },
+  "scoreDiscardMessage": "Clear the score for {pilot} in round {round}, group {group}? The flight will show as unscored.",
+  "@scoreDiscardMessage": {
+    "description": "Confirmation identifying the score to clear.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreNoLandingTable": "No landing table",
+  "@scoreNoLandingTable": {
+    "description": "Caption of the landing field when the contest has no landing table."
+  },
+  "scorePenaltiesLabel": "Penalties",
+  "@scorePenaltiesLabel": {
+    "description": "Label of the penalties column."
+  },
+  "scoreDiscardQueued": "Discard requested for {pilot}. The score will clear when the contest service accepts it.",
+  "@scoreDiscardQueued": {
+    "description": "Notice when a discard is waiting for synchronization.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scorePenaltyRemoved": "Removed",
+  "@scorePenaltyRemoved": {
+    "description": "Penalty cell when an applied cumulative penalty was removed."
+  },
+  "scoreGroupLabel": "Group score",
+  "@scoreGroupLabel": {
+    "description": "Label of the group score cell."
+  },
+  "scoreFlagOutOfBounds": "Out of bounds",
+  "@scoreFlagOutOfBounds": {
+    "description": "Status chip of an out-of-bounds flight."
+  },
+  "scoreLandingBad": "{value} isn’t in the landing table. Use {hint}",
+  "@scoreLandingBad": {
+    "description": "Error caption when the typed landing points are not in the table.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "hint": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreFlagNoAltitude": "No altitude",
+  "@scoreFlagNoAltitude": {
+    "description": "Status chip of a flight with no recorded altitude."
+  },
+  "scorePilotNo": "No. {number}",
+  "@scorePilotNo": {
+    "description": "Line under a pilot's name: their pilot number.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreNoTeam": "No team",
+  "@scoreNoTeam": {
+    "description": "Tooltip of the team badge when the pilot has no team."
+  },
+  "scoreSemNotEntered": "not entered",
+  "@scoreSemNotEntered": {
+    "description": "Accessibility status word for a row with no score."
+  },
+  "scoreDiscardFailed": "The score could not be discarded. Refresh and try again.",
+  "@scoreDiscardFailed": {
+    "description": "Error shown when discarding a score fails."
+  },
+  "scoreHistoryAuthorityHelper": "Helper",
+  "@scoreHistoryAuthorityHelper": {
+    "description": "Author of a score history entry: a helper."
+  },
+  "scoreSaveRow": "Save row",
+  "@scoreSaveRow": {
+    "description": "Button that saves the active row."
+  },
+  "scoreMotorRestartZero": "Scores 0.",
+  "@scoreMotorRestartZero": {
+    "description": "Note under the Motor restart toggle."
+  },
+  "scoreNoAltitude": "No altitude recorded",
+  "@scoreNoAltitude": {
+    "description": "Toggle label for a flight with no recorded altitude."
+  },
+  "scoreHistoryAuthoritySystem": "System",
+  "@scoreHistoryAuthoritySystem": {
+    "description": "Author of a score history entry: the system."
+  },
+  "scoreHistoryNotAdopted": "Not adopted",
+  "@scoreHistoryNotAdopted": {
+    "description": "Outcome chip of an entry the contest did not adopt."
+  },
+  "scoreHistoryAuthorityAdmin": "Administrator",
+  "@scoreHistoryAuthorityAdmin": {
+    "description": "Author of a score history entry: an administrator."
+  },
+  "scoreHistoryPending": "Awaiting decision",
+  "@scoreHistoryPending": {
+    "description": "Outcome chip of an entry awaiting a review decision."
+  },
+  "scoreMotorRestart": "Motor restart",
+  "@scoreMotorRestart": {
+    "description": "Toggle label for a motor restart."
+  },
+  "scoreZeroWhyBlank": "Nothing is entered. Saving records No flight, a zero.",
+  "@scoreZeroWhyBlank": {
+    "description": "Zero-confirmation note when the row is blank."
+  },
+  "scoreHistoryDiscarded": "Discarded",
+  "@scoreHistoryDiscarded": {
+    "description": "Outcome of a score cleared by the director."
+  },
+  "scoreSaving": "Saving…",
+  "@scoreSaving": {
+    "description": "Label of the Save row button while saving."
+  },
+  "scoreZeroHeight": "0 m is not a launch height. Saving it as No altitude recorded scores 0.",
+  "@scoreZeroHeight": {
+    "description": "Note when the launch height is 0."
+  },
+  "scoreZeroWhy": "Saving scores 0 for this pilot.",
+  "@scoreZeroWhy": {
+    "description": "Zero-confirmation note when the row scores 0."
+  },
+  "scoreSemLocked": "locked",
+  "@scoreSemLocked": {
+    "description": "Accessibility status word for a locked row."
+  },
+  "scoreHistoryAuthorityParticipant": "Participant",
+  "@scoreHistoryAuthorityParticipant": {
+    "description": "Author of a score history entry: the pilot."
+  },
+  "scoreHighLaunch": "{height} m is a high launch. Is this correct? You can still save.",
+  "@scoreHighLaunch": {
+    "description": "Note when the typed launch height is unusually high.",
+    "placeholders": {
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreSemOfficial": "official",
+  "@scoreSemOfficial": {
+    "description": "Accessibility status word for an official score."
+  },
+  "scoreTurnOnNoAltitude": "Turn on No altitude recorded",
+  "@scoreTurnOnNoAltitude": {
+    "description": "Action of the zero-height note."
+  },
+  "scoreLandingFollows": "Follows the Landing field · type table points, ↑↓ to step",
+  "@scoreLandingFollows": {
+    "description": "Tag on the landing choice while the Landing field has focus."
+  },
+  "scoreDiscardAuditReason": "Discarded by the contest director.",
+  "@scoreDiscardAuditReason": {
+    "description": "The standard recorded reason for discarding a score."
+  },
+  "scoreRevert": "Revert",
+  "@scoreRevert": {
+    "description": "Button that reverts the active row's edits."
+  },
+  "scoreOutOfBoundsNote": "Landed more than 75 m from the marker. Scores 0.",
+  "@scoreOutOfBoundsNote": {
+    "description": "Note under the Out of bounds toggle."
+  },
+  "scoreNoLandingTableBand": "The contest has no landing table. Choose one on the Configuration page.",
+  "@scoreNoLandingTableBand": {
+    "description": "Note in the entry band when the contest has no landing table."
+  },
+  "scoreHistoryCurrent": "Current",
+  "@scoreHistoryCurrent": {
+    "description": "Outcome chip of the current score history entry."
+  },
+  "scoreNoAltitudeNote": "Scores 0.",
+  "@scoreNoAltitudeNote": {
+    "description": "Note under the No altitude recorded toggle."
+  },
+  "scoreLandingHeading": "Landing",
+  "@scoreLandingHeading": {
+    "description": "Heading of the landing section in the entry band."
+  },
+  "scoreSemRetired": "retired",
+  "@scoreSemRetired": {
+    "description": "Accessibility status word for a retired row."
+  },
+  "scoreHistoryTimesZone": "Times are in the contest time zone ({zone}).",
+  "@scoreHistoryTimesZone": {
+    "description": "Footer of the score history naming the zone.",
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreZeroConfirmed": "Zero confirmed. Save the row to record it.",
+  "@scoreZeroConfirmed": {
+    "description": "Note after the zero was confirmed."
+  },
+  "scoreOutOfBounds": "Out of bounds",
+  "@scoreOutOfBounds": {
+    "description": "Toggle label for an out-of-bounds flight."
+  },
+  "scoreHistoryReplaced": "Replaced",
+  "@scoreHistoryReplaced": {
+    "description": "Outcome chip of a superseded entry."
+  },
+  "scoreLateLanding": "Late landing",
+  "@scoreLateLanding": {
+    "description": "Toggle label for a late landing."
+  },
+  "scoreLateLandingNote": "Landing bonus is not given.",
+  "@scoreLateLandingNote": {
+    "description": "Note under the Late landing toggle."
+  },
+  "scoreHistoryAuthorityDirector": "Director",
+  "@scoreHistoryAuthorityDirector": {
+    "description": "Author of a score history entry: the director."
+  },
+  "scoreHistoryDiscardedBy": "Discarded by {actor} · {time}",
+  "@scoreHistoryDiscardedBy": {
+    "description": "Who discarded a score and when.",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreHistoryEmpty": "No scores have been entered yet.",
+  "@scoreHistoryEmpty": {
+    "description": "Empty state of the score history."
+  },
+  "scoreConfirmZero": "Confirm zero",
+  "@scoreConfirmZero": {
+    "description": "Action of the zero-confirmation note."
+  },
+  "scoreEnterHint": "Enter moves on. Enter on the penalty saves and opens the next pilot.",
+  "@scoreEnterHint": {
+    "description": "Hint of the entry band about the Enter key."
+  },
+  "scoreMotorRestartNonDroppable": "Scores 0, and the zero cannot be dropped.",
+  "@scoreMotorRestartNonDroppable": {
+    "description": "Note under the Motor restart toggle when the zero cannot be dropped."
+  },
+  "scoreHistoryReason": "Reason: {reason}",
+  "@scoreHistoryReason": {
+    "description": "Line of a score history entry naming the correction reason.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreReinstateButton": "Reinstate pilot",
+  "@scoreReinstateButton": {
+    "description": "Button that reinstates the pilot."
+  },
+  "scoreToolbarNextGroup": "Next group",
+  "@scoreToolbarNextGroup": {
+    "description": "Tooltip of the next-group navigation button."
+  },
+  "scoreToolbarGroupHistory": "Group history",
+  "@scoreToolbarGroupHistory": {
+    "description": "Group menu item that opens the group history."
+  },
+  "scoreReinstateTitle": "Reinstate {pilot}?",
+  "@scoreReinstateTitle": {
+    "description": "Title of the reinstate dialog.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreToolbarSaveRows": "Save {count} {count, plural, =1{row} other{rows}}",
+  "@scoreToolbarSaveRows": {
+    "description": "Primary action naming how many rows save.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreRetireTitle": "Retire {pilot}?",
+  "@scoreRetireTitle": {
+    "description": "Title of the retire dialog.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreHistoryRevision": "Revision {revision}",
+  "@scoreHistoryRevision": {
+    "description": "Heading of a score history entry naming its revision.",
+    "placeholders": {
+      "revision": {
+        "type": "int"
+      }
+    }
+  },
+  "scorePenaltyRemoveReason": "Correction reason",
+  "@scorePenaltyRemoveReason": {
+    "description": "Label of the correction reason field."
+  },
+  "scoreToolbarPrevGroup": "Previous group",
+  "@scoreToolbarPrevGroup": {
+    "description": "Tooltip of the previous-group navigation button."
+  },
+  "scoreHistorySubmission": "Submission",
+  "@scoreHistorySubmission": {
+    "description": "Heading of a score history entry with no revision."
+  },
+  "scoreToolbarNextRound": "Next round",
+  "@scoreToolbarNextRound": {
+    "description": "Tooltip of the next-round navigation button."
+  },
+  "scoreToolbarGroups": "{count} groups",
+  "@scoreToolbarGroups": {
+    "description": "Sub-line of a round picker choice: its number of groups.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreToolbarRoundTitle": "Round {current} of {total}",
+  "@scoreToolbarRoundTitle": {
+    "description": "Title of the round picker.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreToolbarFirstRound": "First round",
+  "@scoreToolbarFirstRound": {
+    "description": "Tooltip of the first-round navigation button."
+  },
+  "scoreRetireBody": "{pilot} retires from round {round} on. Their unscored flights from then on are not missing, and score entry is closed for them.",
+  "@scoreRetireBody": {
+    "description": "Body of the retire dialog.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreToolbarGroupTitle": "Group {letter} of {count}",
+  "@scoreToolbarGroupTitle": {
+    "description": "Title of the group picker.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreToolbarLock": "Lock…",
+  "@scoreToolbarLock": {
+    "description": "Primary action when nothing is dirty (locking not built)."
+  },
+  "scoreToolbarFirstGroup": "First group",
+  "@scoreToolbarFirstGroup": {
+    "description": "Tooltip of the first-group navigation button."
+  },
+  "scoreToolbarLockHint": "Locking is not available in this build yet.",
+  "@scoreToolbarLockHint": {
+    "description": "Tooltip of the disabled lock action."
+  },
+  "scorePenaltyRemoveBody": "Removal is an official score correction. Enter the reason to record it.",
+  "@scorePenaltyRemoveBody": {
+    "description": "Body of the penalty removal dialog."
+  },
+  "scorePenaltyRemoveButton": "Remove penalty",
+  "@scorePenaltyRemoveButton": {
+    "description": "Button that removes the penalties."
+  },
+  "scoreRetireButton": "Retire pilot",
+  "@scoreRetireButton": {
+    "description": "Button that retires the pilot."
+  },
+  "scoreRetireKeptScores": "{count, plural, =1{1 score already entered from round {round} on stays and still counts.} other{{count} scores already entered from round {round} on stay and still count.}}",
+  "@scoreRetireKeptScores": {
+    "description": "Line of the retire dialog naming scores that stay.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreToolbarShowFocusOrder": "Show keyboard order",
+  "@scoreToolbarShowFocusOrder": {
+    "description": "Group menu item that toggles the keyboard path numbers."
+  },
+  "scoreToolbarPilots": "{count} pilots",
+  "@scoreToolbarPilots": {
+    "description": "Sub-line of a round or group picker choice: its number of pilots.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scorePenaltyRemoveTitleOne": "Remove {pilot}'s penalty?",
+  "@scorePenaltyRemoveTitleOne": {
+    "description": "Title of the penalty removal dialog for one pilot.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreToolbarLastRound": "Last round",
+  "@scoreToolbarLastRound": {
+    "description": "Tooltip of the last-round navigation button."
+  },
+  "scoreToolbarGroupChoice": "Group {letter}",
+  "@scoreToolbarGroupChoice": {
+    "description": "Choice in the group picker.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreToolbarReflightGroup": "Re-flight group · Later release",
+  "@scoreToolbarReflightGroup": {
+    "description": "Disabled group menu action for a group re-flight."
+  },
+  "scoreToolbarRoundChoice": "Round {ordinal}",
+  "@scoreToolbarRoundChoice": {
+    "description": "Choice in the round picker.",
+    "placeholders": {
+      "ordinal": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreRetireNoChanges": "No round count changes.",
+  "@scoreRetireNoChanges": {
+    "description": "Line of the retire dialog when no round count changes."
+  },
+  "scoreToolbarSave": "Save",
+  "@scoreToolbarSave": {
+    "description": "Primary action when entry is closed."
+  },
+  "scoreReinstateBody": "{pilot} will fly again from round {round} on. Their unscored flights count as missing again.",
+  "@scoreReinstateBody": {
+    "description": "Body of the reinstate dialog.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreToolbarReflightRound": "Re-flight round · Later release",
+  "@scoreToolbarReflightRound": {
+    "description": "Disabled group menu action for a round re-flight."
+  },
+  "scorePenaltyRemoveTitleMany": "Remove {count} penalties?",
+  "@scorePenaltyRemoveTitleMany": {
+    "description": "Title of the penalty removal dialog for several pilots.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreToolbarPrevRound": "Previous round",
+  "@scoreToolbarPrevRound": {
+    "description": "Tooltip of the previous-round navigation button."
+  },
+  "scoreToolbarLastGroup": "Last group",
+  "@scoreToolbarLastGroup": {
+    "description": "Tooltip of the last-group navigation button."
+  },
+  "scoreToolbarMoreTooltip": "More group actions",
+  "@scoreToolbarMoreTooltip": {
+    "description": "Tooltip of the group three-dot menu."
+  },
+  "scoreToolbarScoreCheck": "Score check",
+  "@scoreToolbarScoreCheck": {
+    "description": "Button that runs the Score check."
+  },
+  "scoreUnsavedTitle": "Unsaved scores",
+  "@scoreUnsavedTitle": {
+    "description": "Title of the unsaved-edits dialog."
+  },
+  "scoreUnsavedDiscard": "Discard",
+  "@scoreUnsavedDiscard": {
+    "description": "Dialog button that discards the unsaved rows."
+  },
+  "scoreUnsavedStay": "Stay",
+  "@scoreUnsavedStay": {
+    "description": "Dialog button that stays on the group."
+  },
+  "scoreUnsavedCloseTitle": "Close RC Soar Score?",
+  "@scoreUnsavedCloseTitle": {
+    "description": "Title of the unsaved-edits dialog when closing the app."
+  },
+  "scoreUnsavedActionLeave": "leave this group",
+  "@scoreUnsavedActionLeave": {
+    "description": "Action word in the unsaved-edits dialog when leaving the group."
+  }
+}

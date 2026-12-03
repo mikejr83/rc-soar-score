@@ -82,7 +82,7 @@ The server-side/hosted importer (later), other disciplines beyond what the impor
 ## References (in the repo)
 
 - Current code: `apps/soar_score_contest/lib/widgets/competition_import/competition_import_dialog.dart`, `.../services/competition_import/competition_import.dart` (controller and step enum), `.../widgets/pilot_import/pilot_import_dialog.dart`, entry buttons in `pages/home_page.dart` and `pages/participants_page.dart`.
-- Strings: `competitionImport*` and `pilotImport*` in `l10n/app_en.arb`.
+- Strings: `competitionImport*` and `pilotImport*` in `lib/l10n/arb/arb_en_import_*.arb`.
 - Docs: `docs/import-competitions-from-gliderscore.md`, `docs/import-pilots-from-gliderscore.md`.
 - Pattern to match: `plan/ui/contest-administration/briefs/new-contest-wizard.md`, `main-page.md`, and `apps/soar_score_contest/lib/widgets/new_contest/`.
 - History: `plans/phase-b-b4-wizard-plan-2026-11-04.md`, `plans/gliderscore-import-implementation-plan-2026-11-01.md` (#571 noted "no design yet"; this wizard was built without a design canvas).

@@ -42,6 +42,13 @@ class _ConflictResolveDialogState extends State<ConflictResolveDialog> {
   late final Future<List<ParticipantProfile>> _participants;
 
   bool get _isLinkReview => widget.conflict.entityType == 'PilotImportLink';
+  bool get _isDiscardedScoreWrite =>
+      widget.conflict.reasonCode == SyncReasonCode.staleSource.code &&
+      const {
+        'ScoreAttempt',
+        'OfficialScore',
+        'ScorePlaceholder',
+      }.contains(widget.conflict.entityType);
 
   @override
   void initState() {
@@ -175,6 +182,10 @@ class _ConflictResolveDialogState extends State<ConflictResolveDialog> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(conflict.explanation),
+              if (_isDiscardedScoreWrite) ...[
+                const SizedBox(height: 12),
+                Text(l10n.discardedScoreWriteExplanation),
+              ],
               const SizedBox(height: 12),
               if (_editing) ...[
                 Text(
@@ -240,7 +251,8 @@ class _ConflictResolveDialogState extends State<ConflictResolveDialog> {
             child: Text(l10n.syncKeepEdited),
           ),
         ] else ...[
-          if (conflict.entityType != 'PilotImportLink')
+          if (conflict.entityType != 'PilotImportLink' &&
+              !_isDiscardedScoreWrite)
             OutlinedButton(
               key: const ValueKey('conflict-edit'),
               onPressed: _sending
@@ -248,19 +260,20 @@ class _ConflictResolveDialogState extends State<ConflictResolveDialog> {
                   : () => setState(() => _editing = true),
               child: Text(l10n.syncEdit),
             ),
-          OutlinedButton(
-            key: const ValueKey('conflict-take-competing'),
-            onPressed: _sending
-                ? null
-                : () => _send(ConflictResolutionChoice.tookCompeting),
-            child: _isLinkReview
-                ? _LinkChoiceLabel(
-                    participants: _participants,
-                    payload: conflict.competingPayload,
-                    label: l10n.pilotLinkReviewUse,
-                  )
-                : Text(l10n.syncUseCompeting),
-          ),
+          if (!_isDiscardedScoreWrite)
+            OutlinedButton(
+              key: const ValueKey('conflict-take-competing'),
+              onPressed: _sending
+                  ? null
+                  : () => _send(ConflictResolutionChoice.tookCompeting),
+              child: _isLinkReview
+                  ? _LinkChoiceLabel(
+                      participants: _participants,
+                      payload: conflict.competingPayload,
+                      label: l10n.pilotLinkReviewUse,
+                    )
+                  : Text(l10n.syncUseCompeting),
+            ),
           FilledButton(
             key: const ValueKey('conflict-keep-accepted'),
             onPressed: _sending

@@ -196,5 +196,28 @@ void _tests(SliceBackend backend) {
     expect(listing['publications'], [
       containsPair('publication_id', publicationId),
     ]);
+
+    // The deployed handler republishes a discarded score even when the
+    // previously completed round becomes incomplete.
+    final discarded = assignments.singleWhere(
+      (a) =>
+          a['scheduled_round_id'] == rounds[1]['id'] &&
+          a['contest_participation_id'] == _participationId(1),
+    );
+    await api.expectOk(
+      'POST',
+      '/contests/$_contestId/matrix/assignments/${discarded['id']}/moves',
+      status: 201,
+      body: {
+        'id': core.Id.create().value,
+        'group': discarded['group'],
+        'lane': discarded['lane'],
+        'reason': core.discardScoreReason,
+        'expected_score_revision': 1,
+      },
+    );
+    final updated = await api.publicGet('/publications/$publicationId');
+    expect(updated.status, 200);
+    expect(updated.body['scores'], hasLength(2 * _pilots - 1));
   });
 }
