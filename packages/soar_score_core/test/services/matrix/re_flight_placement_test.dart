@@ -65,6 +65,36 @@ void main() {
     expect(order([drawn, first, next, again]), [1, 2, 5, 7, 3, 4, 6]);
   });
 
+  test('re-flights following the same one keep the order they were made', () {
+    final first = reFlight(source: 1, flown: 4);
+    final older = reFlight(source: 1, flown: 5, after: first);
+    final newer = reFlight(source: 1, flown: 6, after: first);
+    final olderNext = reFlight(source: 1, flown: 7, after: older);
+    final other = reFlight(source: 1, flown: 8);
+
+    expect(order([first, older, newer]), [1, 4, 5, 6, 2, 3]);
+    // A follower stays with the one it follows, before that one's later
+    // siblings; a new re-flight of the source group comes after them all.
+    expect(order([first, older, newer, olderNext, other]), [
+      1,
+      4,
+      5,
+      7,
+      6,
+      8,
+      2,
+      3,
+    ]);
+  });
+
+  test('followers of a move keep the order they were made', () {
+    final move = reFlight(source: 1, flown: 2, type: ReFlightType.moveToGroup);
+    final older = reFlight(source: 1, flown: 4, after: move);
+    final newer = reFlight(source: 1, flown: 5, after: move);
+
+    expect(order([move, older, newer]), [1, 2, 4, 5, 3]);
+  });
+
   test('a cancelled re-flight and a move add nothing', () {
     final cancelled = reFlight(
       source: 1,
