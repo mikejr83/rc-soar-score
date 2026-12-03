@@ -83,6 +83,14 @@ jobs:
       - name: Analyze
         run: melos analyze --fatal-infos
 
+      - name: Generated localizations are current
+        # Regenerating from intl_*.arb must not change the committed Dart. The
+        # translation checks themselves run in the contest app's tests.
+        working-directory: apps/soar_score_contest
+        run: |
+          flutter gen-l10n
+          git diff --exit-code -- lib/l10n
+
       - name: Cancel the rest of the run
         # Fail fast: stop sibling jobs instead of letting them run to the end.
         if: failure()
