@@ -23,7 +23,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get aboutLinkFailed =>
-      'Der Link konnte nicht geöffnet werden. Prüfen Sie Ihre Netzwerkverbindung und versuchen Sie es erneut.';
+      'Der Link konnte nicht geöffnet werden. Bitte überprüfen Sie Ihre Netzwerkverbindung und versuchen Sie es erneut.';
 
   @override
   String get aboutOpenSourceLicences => 'Open-Source-Lizenzen';
@@ -80,8 +80,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String activityConfigurationSaved(String actor) {
     String _temp0 = intl.Intl.selectLogic(actor, {
-      'you': 'Sie haben die Wettbewerbskonfiguration gespeichert',
-      'other': 'Die Wettbewerbskonfiguration wurde gespeichert',
+      'you': 'Sie haben die Wettkampfkonfiguration gespeichert',
+      'other': 'Die Wettkampfkonfiguration wurde gespeichert',
     });
     return '$_temp0';
   }
@@ -91,7 +91,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get activityFailed =>
-      'Letzte Aktivitäten konnten nicht geladen werden.';
+      'Aktuelle Aktivitäten konnten nicht geladen werden.';
 
   @override
   String get activityFilterAll => 'Alles';
@@ -115,10 +115,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get activityFilterScores => 'Punktkorrekturen';
 
   @override
-  String get activityHeading => 'Letzte Aktivitäten';
+  String get activityHeading => 'Aktuelle Aktivitäten';
 
   @override
-  String get activityLoading => 'Letzte Aktivitäten werden geladen…';
+  String get activityLoading => 'Aktuelle Aktivitäten werden geladen…';
 
   @override
   String activityLock(String actor) {
@@ -132,8 +132,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String activityMatrixDrawn(String actor) {
     String _temp0 = intl.Intl.selectLogic(actor, {
-      'you': 'Sie haben die Matrix gezeichnet',
-      'other': 'Die Matrix wurde gezeichnet',
+      'you': 'Sie haben die Matrix gezogen',
+      'other': 'Die Matrix wurde gezogen',
     });
     return '$_temp0';
   }
@@ -151,7 +151,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get activityPageEmpty => 'Noch nichts passiert';
 
   @override
-  String get activityPageEmptyFiltered => 'Keine Aktivität dieser Art';
+  String get activityPageEmptyFiltered => 'Keine Aktivitäten dieser Art';
 
   @override
   String get activityPageEmptyFilteredBody =>
@@ -161,7 +161,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get activityPageEnd => 'Das ist alles';
 
   @override
-  String get activityPageFailed => 'Aktivität konnte nicht geladen werden';
+  String get activityPageFailed => 'Aktivitäten konnten nicht geladen werden';
 
   @override
   String get activityPageIncomplete =>
@@ -169,7 +169,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get activityPageIntro =>
-      'Alles, was die Direktoren des Wettbewerbs getan haben, neueste zuerst. Zeiten sind in der Zeitzone des Wettbewerbs.';
+      'Alles, was die Wettbewerbsleiter getan haben, neueste zuerst. Zeiten sind in der Zeitzone des Wettbewerbs.';
 
   @override
   String get activityPageLoadMore => 'Mehr laden';
@@ -179,7 +179,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get activityPageMoreFailed =>
-      'Weitere Aktivität konnte nicht geladen werden.';
+      'Weitere Aktivitäten konnten nicht geladen werden.';
 
   @override
   String get activityPageNotFound => 'Dieser Wettbewerb wurde nicht gefunden';
@@ -248,8 +248,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'other': 'Pilot $pilot',
     });
     String _temp2 = intl.Intl.selectLogic(actor, {
-      'you': 'Sie haben eine Punktzahl für $_temp0 in Runde $round korrigiert',
-      'other': 'Eine Punktzahl wurde für $_temp1 in Runde $round korrigiert',
+      'you': 'Sie haben einen Punkt für $_temp0 in Runde $round korrigiert',
+      'other': 'Ein Punkt wurde für $_temp1 in Runde $round korrigiert',
     });
     return '$_temp2';
   }
@@ -268,7 +268,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get alphaNoticeAcknowledge =>
-      'Ich verstehe dies und werde die Entwickler der Anwendung nicht dafür verantwortlich machen.';
+      'Ich verstehe dies und mache die Entwickler der Anwendung nicht dafür verantwortlich.';
 
   @override
   String get alphaNoticeContinue => 'Fortfahren';
@@ -279,7 +279,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get alphaNoticeMissing =>
-      'Wichtige Funktionen wie die Selbstbewertung durch Piloten und der Austausch von Wettkampfergebnissen wurden noch nicht abgeschlossen.';
+      'Wichtige Funktionen wie die Selbstbewertung der Piloten und das Teilen der Wettkampfergebnisse wurden noch nicht abgeschlossen.';
 
   @override
   String get alphaNoticePrimary =>
@@ -291,14 +291,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get alphaNoticeStorage =>
-      'Wettkampfleiter sollten nicht damit rechnen, dass diese Anwendung Wettkampfdaten langfristig speichert. Die nächste Version kann eine Zurücksetzung der Datenbank erfordern.';
+      'Wettkampfleiter sollten nicht erwarten, dass diese Anwendung Wettkampfdaten langfristig speichert. Die nächste Version kann eine Zurücksetzung der Datenbank erfordern.';
 
   @override
   String get alphaNoticeTitle => 'Alpha-Version';
 
   @override
   String get appearanceDescription =>
-      'Wählen Sie ein helles oder dunkles Design oder folgen Sie Ihrem Gerät. Dies wird für Ihr Konto auf diesem Gerät gespeichert und nicht mit anderen Geräten geteilt.';
+      'Wählen Sie ein helles oder dunkles Design oder folgen Sie Ihrem Gerät. Dies wird auf diesem Gerät für Ihr Konto gespeichert und nicht mit anderen Geräten geteilt.';
 
   @override
   String get appearanceHeading => 'Darstellung';
@@ -317,11 +317,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String cardsCardSemantics(String pilot) {
-    return 'Wertungskarte, $pilot';
+    return 'Bewertungskarte, $pilot';
   }
 
   @override
-  String get cardsClearShown => 'Angezeigte abwählen';
+  String get cardsClearShown => 'Angezeigte aufheben';
 
   @override
   String get cardsFourPerPage => 'Vier pro Seite';
@@ -333,11 +333,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get cardsHalfPage => 'Halbseiten-Karten';
 
   @override
-  String get cardsIncludeRetired => 'Rückgetretene Piloten einbeziehen';
+  String get cardsIncludeRetired => 'Ruhende Piloten einbeziehen';
 
   @override
   String get cardsIncludeRetiredHelp =>
-      'Rückgetretene Piloten werden auf ihren Karten als „Rückgetreten“ markiert.';
+      'Ruhende Piloten werden auf ihren Karten mit „Ruhend“ markiert.';
 
   @override
   String cardsMarginLabel(String label) {
@@ -362,7 +362,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String cardsNoPilotMatches(String query) {
-    return 'Keine Piloten entsprechen „$query“.';
+    return 'Kein Pilot entspricht „$query“.';
   }
 
   @override
@@ -408,21 +408,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Es wurden noch keine Punkte eingegeben.';
 
   @override
-  String get cardsQrLabel => 'QR-Code, scannen zum Erfassen der Punkte';
+  String get cardsQrLabel => 'QR-Code, scannen zum Eingeben der Punkte';
 
   @override
   String get cardsQuarterPage => 'Viertelseiten-Karten';
 
   @override
-  String get cardsRetired => 'Rückgetreten';
+  String get cardsRetired => 'Ruhend';
 
   @override
   String cardsRetiredLeftOut(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'rückgetretene Piloten werden',
-      one: 'rückgetretener Pilot wird',
+      other: 'Piloten werden',
+      one: 'Pilot wird',
     );
     return '$count $_temp0 ausgeschlossen.';
   }
@@ -434,19 +434,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String cardsRoundsHalfPage(int rounds, int max) {
-    return '$rounds Runden auf Halbseiten-Karten. Maximal $max passen.';
+    return '$rounds Runden auf halben Seiten. Bis zu $max passen.';
   }
 
   @override
   String cardsRoundsNotFour(int rounds, int max) {
-    return '$rounds Runden passen nicht vier pro Seite; es werden zwei verwendet. Vier passen bis zu $max.';
+    return '$rounds Runden passen nicht vier pro Seite; zwei werden verwendet. Vier fassen bis zu $max.';
   }
 
   @override
   String get cardsRowsUnderEight => 'Zeilen wären unter 8 mm';
 
   @override
-  String get cardsScanToEnter => 'Scannen zum Erfassen der Punkte';
+  String get cardsScanToEnter => 'Scannen zum Eingeben der Punkte';
 
   @override
   String get cardsSearchPilots => 'Piloten suchen';
@@ -484,7 +484,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String cardsTooManyRoundsMessage(int max) {
-    return 'Dieser Wettbewerb hat zu viele Runden für eine Bewertungskarte. Eine Halbseiten-Karte fasst maximal $max Runden bei einer Mindestzeilenhöhe von 8 mm.';
+    return 'Dieser Wettbewerb hat zu viele Runden für eine Bewertungskarte. Eine halbe Seite fasst bei einer Mindestzeilenhöhe von 8 mm bis zu $max Runden.';
   }
 
   @override
@@ -534,7 +534,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get competitionImportCompletedHint =>
-      'Schließt den Wettbewerb: Runden werden gesperrt und nicht geflogene Runden werden storniert. Lassen Sie es deaktiviert, um die Wertung in Soar Score fortzusetzen.';
+      'Schließt den Wettbewerb: Runden werden gesperrt und nicht geflogene Runden werden storniert. Deaktivieren Sie dies, um in Soar Score weiter zu punkten.';
 
   @override
   String get competitionImportConfirm => 'Importieren';
@@ -545,7 +545,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get competitionImportConfirmReplace =>
-      'Ich verstehe, dass meine Änderungen in diesen Wettbewerben seit dem letzten Import ersetzt werden.';
+      'Ich verstehe, dass das, was ich in diesen Wettbewerben nach dem letzten Import geändert habe, ersetzt wird.';
 
   @override
   String get competitionImportContinue => 'Weiter';
@@ -561,21 +561,21 @@ class AppLocalizationsDe extends AppLocalizations {
       other: '$count Flüge',
       one: '1 Flug',
     );
-    return 'Soar Score konnte die GliderScore-Werte für $_temp0 nicht reproduzieren, daher wurde nichts von diesem Wettbewerb beibehalten. Erster: $flights.';
+    return 'Soar Score konnte die Punktzahlen von GliderScore für $_temp0 nicht nachbilden, daher wurde nichts von diesem Wettbewerb beibehalten. Erstes: $flights.';
   }
 
   @override
   String get competitionImportFailConfigInvalid =>
-      'Seine Einstellungen sind für die Wertungsregeln ungültig.';
+      'Seine Einstellungen sind für die Bewertungsregeln ungültig.';
 
   @override
   String competitionImportFailDrawParticipant(String pilots) {
-    return 'Piloten, die geflogen sind oder ausgelost wurden, wurden im Pilotenschritt nicht ausgewählt (GliderScore-Pilotennummern $pilots). Importieren Sie erneut und fügen Sie sie hinzu.';
+    return 'Piloten, die geflogen oder ausgelost wurden, wurden im Pilotenschritt nicht ausgewählt (GliderScore-Pilotennummern $pilots). Importieren Sie erneut und fügen Sie sie hinzu.';
   }
 
   @override
   String get competitionImportFailNoAccount =>
-      'Es gibt kein Konto, dem der Wettbewerb zugeordnet werden kann.';
+      'Es gibt kein Konto, das den Wettbewerb besitzen kann.';
 
   @override
   String get competitionImportFailNotImportable =>
@@ -583,24 +583,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get competitionImportFailOther =>
-      'Etwas ist schiefgelaufen und nichts von diesem Wettbewerb wurde übernommen.';
+      'Etwas ist schiefgelaufen und nichts von diesem Wettbewerb wurde beibehalten.';
 
   @override
   String get competitionImportFailProfileMissing =>
-      'Ein von Ihnen gewählter Teilnehmer befindet sich nicht mehr in Ihrer Liste.';
+      'Ein von Ihnen gewählter Teilnehmer ist nicht mehr in Ihrer Liste.';
 
   @override
   String get competitionImportFailProfileUnavailable =>
-      'Für diese Klasse sind keine Wertungsregeln verfügbar.';
+      'Für diese Klasse sind keine Bewertungsregeln verfügbar.';
 
   @override
   String competitionImportFailed(String error) {
-    return 'Der Import ist fehlgeschlagen: $error';
+    return 'Der Import fehlgeschlagen: $error';
   }
 
   @override
   String get competitionImportIntro =>
-      'Wählen Sie die Wettbewerbe aus, die importiert werden sollen. Jeder wird zu einem Wettbewerb mit seinen Einstellungen, Teilnehmern, Startnummern und Ergebnissen, wie sie GliderScore zuletzt gespeichert hat. Der erneute Import desselben Wettbewerbs ersetzt den zuvor importierten Inhalt.';
+      'Wählen Sie die Wettbewerbe aus, die importiert werden sollen. Jeder wird zu einem Wettbewerb mit seinen Einstellungen, Teilnehmern, Startliste und Punktzahlen, wie GliderScore sie zuletzt gespeichert hatte. Das erneute Importieren desselben Wettbewerbs ersetzt das zuvor Importierte.';
 
   @override
   String competitionImportMismatchFlight(int round, int group, int pilot) {
@@ -633,11 +633,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get competitionImportReasonConfigInvalid =>
-      'Die Einstellungen für diesen Wettbewerb sind ungültig.';
+      'Die Einstellungen dieses Wettbewerbs sind ungültig.';
 
   @override
   String get competitionImportReasonConfigMissing =>
-      'Die Einstellungen für diesen Wettbewerb fehlen in der Datei.';
+      'Die Einstellungen dieses Wettbewerbs fehlen in der Datei.';
 
   @override
   String get competitionImportReasonDateMissing =>
@@ -645,7 +645,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String competitionImportReasonFlights(String detail) {
-    return 'Einige Werte können nicht in Soar Score-Werte umgewandelt werden: $detail';
+    return 'Einige Punktzahlen können nicht in Soar Score-Punktzahlen umgewandelt werden: $detail';
   }
 
   @override
@@ -654,11 +654,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get competitionImportReasonNoParticipants =>
-      'Keine Teilnehmer dieses Wettbewerbs können importiert werden.';
+      'Niemand in diesem Wettbewerb kann importiert werden.';
 
   @override
   String get competitionImportReasonNoScores =>
-      'Die Werte dieses Wettbewerbs befinden sich nicht in der Datei.';
+      'Die Punktzahlen dieses Wettbewerbs sind nicht in der Datei.';
 
   @override
   String get competitionImportReasonOther =>
@@ -666,7 +666,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get competitionImportReasonReflights =>
-      'Dieser Wettbewerb hat einen Wiederholungsflug, der keine ganze Gruppe abdeckt. Diese können nicht importiert werden.';
+      'Dieser Wettbewerb hat eine Wiederholung, die keine ganze Gruppe abdeckt. Diese können nicht importiert werden.';
 
   @override
   String get competitionImportReasonRounds =>
@@ -674,15 +674,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get competitionImportRefuseConfirm =>
-      'Der Wettbewerb wurde in Soar Score geändert. Bestätigen Sie den Ersetzungsprozess und versuchen Sie es erneut.';
+      'Der Wettbewerb wurde in Soar Score geändert. Bestätigen Sie den Ersatz und versuchen Sie es erneut.';
 
   @override
   String get competitionImportRefuseNotRestorable =>
-      'Der zu ersetzende Wettbewerb wurde nicht durch einen Import erstellt.';
+      'Der zu ersetzende Wettbewerb ist nicht durch einen Import erstellt worden.';
 
   @override
   String get competitionImportRefusePublished =>
-      'Die Ergebnisse wurden veröffentlicht. Heben Sie die Veröffentlichung zuerst auf.';
+      'Seine Ergebnisse sind veröffentlicht. Veröffentlichen Sie sie zuerst zurück.';
 
   @override
   String get competitionImportRefuseSynced =>
@@ -695,7 +695,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String competitionImportResultRefused(String name, String reason) {
-    return '$name: Nicht importiert. $reason';
+    return '$name: nicht importiert. $reason';
   }
 
   @override
@@ -707,7 +707,7 @@ class AppLocalizationsDe extends AppLocalizations {
       one: '1 bewerteter Flug.',
       zero: 'Keine bewerteten Flüge.',
     );
-    return '$name: Mit dem Dateiinhalt ersetzt. $_temp0';
+    return '$name: mit dem Dateiinhalt ersetzt. $_temp0';
   }
 
   @override
@@ -719,7 +719,7 @@ class AppLocalizationsDe extends AppLocalizations {
       one: '1 bewerteter Flug.',
       zero: 'Keine bewerteten Flüge.',
     );
-    return '$name: Importiert. $_temp0';
+    return '$name: importiert. $_temp0';
   }
 
   @override
@@ -728,15 +728,15 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count Teilnehmer wurden ausgelassen, da kein Pilot für sie ausgewählt wurde.',
-      one: '1 Teilnehmer wurde ausgelassen, da kein Pilot für ihn ausgewählt wurde.',
+          '$count Teilnehmer wurden ausgeschlossen, da keine Piloten für sie ausgewählt wurden.',
+      one: '1 Teilnehmer wurde ausgeschlossen, da kein Pilot für ihn ausgewählt wurde.',
     );
     return '$_temp0';
   }
 
   @override
   String competitionImportResultUnchanged(String name) {
-    return '$name: Bereits auf dem neuesten Stand. Es wurde nichts geändert.';
+    return '$name: bereits auf dem neuesten Stand. Es wurde nichts geändert.';
   }
 
   @override
@@ -755,15 +755,15 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count wertbare Flüge',
-      one: '1 wertbarer Flug',
-      zero: 'keine wertbaren Flüge',
+      other: '$count bewertete Flüge',
+      one: '1 bewerteter Flug',
+      zero: 'keine bewerteten Flüge',
     );
     return '$_temp0';
   }
 
   @override
-  String get competitionImportSaving => 'Importiere…';
+  String get competitionImportSaving => 'Importieren…';
 
   @override
   String get competitionImportSelectAll => 'Alle auswählen';
@@ -773,7 +773,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get competitionImportSummaryCheck =>
-      'Soar Score berechnet jeden Flug neu und vergleicht ihn mit dem GliderScore-Wert. Wenn einer abweicht, wird nichts von diesem Wettbewerb beibehalten.';
+      'Soar Score berechnet jeden Flug neu und vergleicht ihn mit der Punktzahl von GliderScore. Wenn eine abweicht, wird nichts von diesem Wettbewerb beibehalten.';
 
   @override
   String competitionImportSummaryCompleted(int count) {
@@ -841,11 +841,11 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       scores,
       locale: localeName,
-      other: '$scores Punkte eingegeben',
-      one: '1 Punkt eingegeben',
-      zero: 'keine Punkte eingegeben',
+      other: '$scores Punktzahlen eingegeben',
+      one: '1 Punktzahl eingegeben',
+      zero: 'keine Punktzahlen eingegeben',
     );
-    return 'In Soar Score geändert seit: $_temp0. Beim Import werden sie ersetzt.';
+    return 'In Soar Score geändert seit: $_temp0. Das Importieren ersetzt sie.';
   }
 
   @override
@@ -854,21 +854,21 @@ class AppLocalizationsDe extends AppLocalizations {
     String name,
     String date,
   ) {
-    return 'Ein Wettbewerb mit der Nummer $number wurde importiert: \"$name\", $date. Dieser Wettbewerb hat keine ID, um festzustellen, ob es derselbe ist.';
+    return 'Ein aus Wettbewerbsnummer $number importierter Wettbewerb existiert: \"$name\", $date. Dieser Wettbewerb hat keine ID, um zu bestimmen, ob es derselbe ist.';
   }
 
   @override
   String get competitionImportTargetPublished =>
-      'Die Ergebnisse wurden veröffentlicht. Heben Sie die Veröffentlichung auf, bevor Sie erneut importieren.';
+      'Seine Ergebnisse sind veröffentlicht. Veröffentlichen Sie sie zurück, bevor Sie erneut importieren.';
 
   @override
   String competitionImportTargetReplaces(String name) {
-    return 'Zuvor als \"$name\" importiert. Der Import ersetzt diesen Wettbewerb und behält seinen Platz in Ihrer Liste bei.';
+    return 'Zuvor als \"$name\" importiert. Das Importieren ersetzt diesen Wettbewerb und behält seinen Platz in Ihrer Liste.';
   }
 
   @override
   String competitionImportTargetSame(String name) {
-    return 'Es ist derselbe Wettbewerb: Ersetzen Sie \"$name\"';
+    return 'Es ist derselbe Wettbewerb: \"$name\" ersetzen';
   }
 
   @override
@@ -877,7 +877,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get competitionImportTargetUnchanged =>
-      'Bereits importiert, und die Datei hat sich nicht geändert. Es wird nichts geschrieben.';
+      'Zuvor importiert und die Datei hat sich nicht geändert. Es wird nichts geschrieben.';
 
   @override
   String get competitionImportTitle => 'GliderScore-Wettbewerbe importieren';
@@ -888,8 +888,8 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count Landungswerte sind nicht in der Landungstabelle enthalten und werden ausgelassen.',
-      one: '1 Landungswert ist nicht in der Landungstabelle enthalten und wird ausgelassen.',
+          '$count Landewerte sind nicht in der Landetabelle und werden ausgeschlossen.',
+      one: '1 Landewert ist nicht in der Landetabelle und wird ausgeschlossen.',
     );
     return '$_temp0';
   }
@@ -899,8 +899,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count weitere Anmerkungen: Einstellungen wurden angepasst',
-      one: '1 weitere Anmerkung: Eine Einstellung wurde angepasst',
+      other: '$count weitere Notizen: Einstellungen wurden angepasst',
+      one: '1 weitere Notiz: eine Einstellung wurde angepasst',
     );
     return '$_temp0';
   }
@@ -923,8 +923,8 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count Flüge haben einen Motorneustart, den GliderScore nicht gezählt hat. Ihre Ergebnisse werden beibehalten.',
-      one: '1 Flug hat einen Motorneustart, den GliderScore nicht gezählt hat. Sein Ergebnis wird beibehalten.',
+          '$count Flüge haben einen Motorneustart, den GliderScore nicht gezählt hat. Ihre Punktzahlen werden beibehalten.',
+      one: '1 Flug hat einen Motorneustart, den GliderScore nicht gezählt hat. Seine Punktzahl wird beibehalten.',
     );
     return '$_temp0';
   }
@@ -935,23 +935,23 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count Piloten sind als zurückgezogen markiert. Die Runde, aus der sie zurückgezogen wurden, wird aus ihrem letzten Ergebnis übernommen.',
-      one: '1 Pilot ist als zurückgezogen markiert. Die Runde, aus der er zurückgezogen wurde, wird aus seinem letzten Ergebnis übernommen.',
+          '$count Piloten sind als zurückgezogen markiert. Die Runde, aus der sie zurückgezogen sind, wird aus ihrer letzten Punktzahl übernommen.',
+      one: '1 Pilot ist als zurückgezogen markiert. Die Runde, aus der er zurückgezogen ist, wird aus seiner letzten Punktzahl übernommen.',
     );
     return '$_temp0';
   }
 
   @override
   String get competitionImportWarningTeamNames =>
-      'Die Teams werden als Team 1, Team 2 usw. benannt, da GliderScore keine Teamnamen enthält. Sie können sie später umbenennen.';
+      'Teams werden als Team 1, Team 2 usw. benannt, da GliderScore keine Teamnamen hat. Sie können sie später umbenennen.';
 
   @override
   String competitionImportWarningUnflown(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Runden haben Flüge ohne Ergebnis.',
-      one: '1 Runde hat Flüge ohne Ergebnis.',
+      other: '$count Runden haben Flüge ohne Punktzahl.',
+      one: '1 Runde hat Flüge ohne Punktzahl.',
     );
     return '$_temp0';
   }
@@ -972,11 +972,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get configActionClosing => 'App wird geschlossen';
 
   @override
-  String get configActionLeaving => 'Seite wird verlassen';
+  String get configActionLeaving => 'Verlassen';
 
   @override
   String get configAdminLockedBody =>
-      'Die Konfiguration ist schreibgeschützt, solange die Verwaltung gesperrt ist. Entsperren Sie sie im Workspace.';
+      'Die Konfiguration ist schreibgeschützt, während die Verwaltung gesperrt ist. Entsperren Sie sie aus dem Workspace.';
 
   @override
   String get configAdminLockedTitle => 'Verwaltung ist gesperrt';
@@ -1059,10 +1059,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get configBlockedTeamProtection =>
-      'Nicht verfügbar, während Team-Schutz aktiv ist. Seeded-Gruppen werden nach Punktzahl gebildet, daher müssen Teamkollegen möglicherweise zusammen fliegen.';
+      'Nicht verfügbar, während der Team-Schutz aktiv ist. Gesäte Gruppen werden nach Punkten gebildet, daher müssen Teamkollegen möglicherweise zusammen fliegen.';
 
   @override
-  String get configChangeInWorkspace => 'In Workspace ändern';
+  String get configChangeInWorkspace => 'Änderung im Workspace';
 
   @override
   String get configChangesDiscarded => 'Änderungen verworfen.';
@@ -1081,10 +1081,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get configCompletedBody =>
-      'Die Konfiguration ist schreibgeschützt. Es bleiben nur noch Punktekorrekturen, die auf der Bewertungsseite vorgenommen werden.';
+      'Die Konfiguration ist schreibgeschützt. Es bleiben nur Punktkorrekturen, und diese werden auf der Bewertungsseite vorgenommen.';
 
   @override
-  String get configCompletedTitle => 'Wettkampf abgeschlossen';
+  String get configCompletedTitle => 'Wettbewerb abgeschlossen';
 
   @override
   String configDefaultMatches(String label) {
@@ -1092,7 +1092,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get configDetailsSaved => 'Wettkampfdetails gespeichert.';
+  String get configDetailsSaved => 'Wettbewerbsdetails gespeichert.';
 
   @override
   String get configDiscardAndLeave => 'Verwerfen und verlassen';
@@ -1109,10 +1109,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get configGoToMatrix => 'Zur Matrix';
+  String get configGoToMatrix => 'Zur Matrix gehen';
 
   @override
-  String get configGoToWorkspace => 'Zum Workspace';
+  String get configGoToWorkspace => 'Zum Workspace gehen';
 
   @override
   String configHouseRules(int count) {
@@ -1157,14 +1157,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get configLandingKeyHeaderMeters => 'Distanz (m)';
 
   @override
-  String get configLandingKeyHeaderPoints => 'Landeschlüssel';
+  String get configLandingKeyHeaderPoints => 'Landungsschlüssel';
 
   @override
   String get configLandingNoEntries => 'Keine Einträge';
 
   @override
   String get configLandingNoTable =>
-      'Keine Landetabelle ausgewählt. Wertende können keine Landusboni erfassen, bis eine Tabelle festgelegt ist.';
+      'Keine Landungstabelle ausgewählt. Punkteschreiber können keine Landungsboni erfassen, bis eine festgelegt ist.';
 
   @override
   String get configLandingNone => 'Keine';
@@ -1175,7 +1175,7 @@ class AppLocalizationsDe extends AppLocalizations {
     String name,
     String unit,
   ) {
-    return 'Nicht die $defaultLabel ($name). Das ist in Ordnung; jede Tabelle funktioniert für jede Disziplin. Die Einheit ist $unit.';
+    return 'Nicht der $defaultLabel ($name). Das ist in Ordnung; jede Tabelle funktioniert für jede Disziplin. Die Einheit ist $unit.';
   }
 
   @override
@@ -1226,7 +1226,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get configNotSavedBody =>
-      'Dieser Wettkampf hat keine gespeicherte Konfiguration, und seine Disziplin kann auf dieser Seite nicht ausgewählt werden. Erstellen Sie den Wettkampf erneut mit dem Assistenten für neue Wettkämpfe, um eine zu festzulegen.';
+      'Dieser Wettbewerb hat keine gespeicherte Konfiguration, und seine Disziplin kann auf dieser Seite nicht ausgewählt werden. Erstellen Sie den Wettbewerb erneut mit dem Assistenten für neue Wettbewerbe, um eine festzulegen.';
 
   @override
   String get configNotSavedTitle => 'Konfiguration noch nicht gespeichert';
@@ -1238,47 +1238,47 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String configNoteDropOne(String round1) {
-    return 'Die schlechteste Runde nach Runde $round1 wird gestrichen.';
+    return 'Streichen Sie die schlechteste Runde nach Runde $round1.';
   }
 
   @override
   String configNoteDropTwo(String round1, String round2) {
-    return 'Die schlechteste Runde nach Runde $round1 wird gestrichen, und eine zweite nach Runde $round2.';
+    return 'Streichen Sie die schlechteste Runde nach Runde $round1 und eine zweite nach Runde $round2.';
   }
 
   @override
   String get configNoteDropsChecked =>
-      'Gegen die auf der Matrix-Seite ausgelosten Runden geprüft.';
+      'Gegen die auf der Matrix-Seite gezeichneten Runden geprüft.';
 
   @override
   String configNoteDuration(String display, int seconds) {
-    return 'Eingetragen als Minuten:Sekunden. $display = $seconds s.';
+    return 'Eingeben als Minuten:Sekunden. $display = $seconds s.';
   }
 
   @override
   String configNoteExample(String result, String mode) {
-    return 'Beispiel: 987.654 → ${result}SMART_ARB_PH_1__';
+    return 'Beispiel: 987,654 → $result$mode';
   }
 
   @override
   String configNoteHouseRule(String label, String official, String seconds) {
-    return '$label: ${official}SMART_ARB_PH_2__.';
+    return '$label: $official$seconds.';
   }
 
   @override
   String get configNoteMotorRestart =>
-      'Eine Runde mit Motor-Neustart kann nicht gestrichen werden (Motor-Neustart-Modus: Erlaubt, nicht gestrichen).';
+      'Eine Runde mit Motor-Neustart kann nicht gestrichen werden (Modus Motor-Neustart: Erlaubt, nicht gestrichen).';
 
   @override
   String get configNoteNoDrops => 'Keine Runden werden gestrichen.';
 
   @override
   String get configNoteNumbersFixed =>
-      'Nummern, die bei der Auslosung zugewiesen werden, ändern sich nicht.';
+      'Die bei der Auslosung zugewiesenen Nummern ändern sich nicht.';
 
   @override
   String get configNoteRecalculates =>
-      'Beim Speichern werden alle Ergebnisse neu berechnet.';
+      'Das Speichern berechnet alle Ergebnisse neu.';
 
   @override
   String configNoteResetTo(String label) {
@@ -1295,17 +1295,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get configNoteTeamProtectionSeeded =>
-      'Nicht verfügbar bei Seeded Man on Man. Seeded-Gruppen werden nach Punktzahl gebildet, daher müssen Teamkollegen möglicherweise zusammen fliegen.';
+      'Nicht verfügbar mit Gesätzt Mann gegen Mann. Gesäte Gruppen werden nach Punkten gebildet, daher müssen Teamkollegen möglicherweise zusammen fliegen.';
 
   @override
   String get configNoteTeamProtectionSize =>
-      'Gruppen pro Runde, festgelegt auf der Matrix-Seite, müssen mindestens die Größe des größten Teams haben.';
+      'Gruppen pro Runde, eingestellt auf der Matrix-Seite, müssen mindestens die Größe des größten Teams haben.';
 
   @override
   String get configNoteTruncated => '(gekürzt)';
 
   @override
-  String get configNoteUseManOnMan => 'Stattdessen Man on Man verwenden';
+  String get configNoteUseManOnMan => 'Mann gegen Mann verwenden';
 
   @override
   String get configOpenLandings => 'Landungen öffnen';
@@ -1319,14 +1319,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String configParticipantsMinPilotsNote(int count) {
-    return 'Eine Matrix benötigt mindestens 2 Wertungspiloten. Dieser Wettbewerb hat $count.';
+    return 'Eine Matrix benötigt mindestens 2 Punkteschreiber. Dieser Wettbewerb hat $count.';
   }
 
   @override
-  String get configParticipantsOther => 'Weitere Teilnehmer';
+  String get configParticipantsOther => 'Andere Teilnehmer';
 
   @override
-  String get configParticipantsScoringPilots => 'Wertungsflieger';
+  String get configParticipantsScoringPilots => 'Punkteschreiber';
 
   @override
   String get configParticipantsTeams => 'Teams';
@@ -1349,7 +1349,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String configSaveOtherText(String names) {
-    return 'Zusätzlich wird gespeichert, ohne Auswirkungen auf die Matrix oder Ergebnisse: $names.';
+    return 'Wird ebenfalls gespeichert, ohne Auswirkungen auf die Matrix oder Ergebnisse: $names.';
   }
 
   @override
@@ -1357,12 +1357,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String configSavedRevision(int revision, String warning) {
-    return 'Konfiguration als Revision $revision gespeichert.$warning';
+    return 'Konfiguration als Revision $revision.$warning gespeichert';
   }
 
   @override
   String get configScoringStartedBody =>
-      'Strukturelle Einstellungen, Disziplinoptionen und die Landetabelle sind festgelegt. Bewertungseinstellungen können sich noch ändern; deren Speicherung berechnet alle Ergebnisse neu.';
+      'Strukturelle Einstellungen, Disziplinenoptionen und die Landungstabelle sind festgelegt. Bewertungseinstellungen können sich noch ändern; ihr Speichern berechnet alle Ergebnisse neu.';
 
   @override
   String get configScoringStartedTitle => 'Bewertung hat begonnen';
@@ -1377,23 +1377,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get configStateScoringClosedDetail =>
-      'Teilnehmer können keine Punkte einreichen.';
+      'Teilnehmer können keine Punktzahlen einreichen.';
 
   @override
   String get configStateScoringOpenDetail =>
-      'Teilnehmer können Punkte einreichen.';
+      'Teilnehmer können Punktzahlen einreichen.';
 
   @override
   String get configSummaryOnly => 'Nur Zusammenfassung';
 
   @override
   String configUpdatedRevision(int revision) {
-    return 'Revision $revision wurde von einem anderen Gerät gespeichert. Diese Seite zeigt nun die neueste Version. Ihre ungespeicherten Änderungen werden beibehalten; prüfen Sie sie, bevor Sie erneut speichern.';
+    return 'Revision $revision wurde von einem anderen Gerät gespeichert. Diese Seite zeigt jetzt die neueste Version. Ihre ungespeicherten Änderungen werden beibehalten; prüfen Sie sie, bevor Sie erneut speichern.';
   }
 
   @override
   String get configUpdatedText =>
-      'Dieser Wettkampf wurde von einem anderen Gerät geändert. Diese Seite zeigt nun die neueste Version. Ihre ungespeicherten Änderungen werden beibehalten.';
+      'Dieser Wettbewerb wurde von einem anderen Gerät geändert. Diese Seite zeigt jetzt die neueste Version. Ihre ungespeicherten Änderungen werden beibehalten.';
 
   @override
   String get configUpdatedTitle => 'Konfiguration aktualisiert';
@@ -1423,12 +1423,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String contestParticipantsAddBody(String name, String asRole) {
-    return '$name wird zum Wettbewerb$asRole hinzugefügt.';
+    return '$name wird dem Wettbewerb$asRole hinzugefügt.';
   }
 
   @override
   String contestParticipantsAddBodyLate(String name) {
-    return 'Die Auslosung wurde bereits durchgeführt. $name wird zum Wettbewerb hinzugefügt. Ordnen Sie sie einer Gruppe auf der Matrix-Seite zu. Eine erneute Auslosung ist ebenfalls möglich.';
+    return 'Die Auslosung wurde bereits durchgeführt. $name wird dem Wettbewerb hinzugefügt. Platzieren Sie sie in einer Gruppe über die Matrix-Seite. Eine Neuzeichnung ist ebenfalls möglich.';
   }
 
   @override
@@ -1436,12 +1436,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String contestParticipantsAddFailedRetry(String failure) {
-    return '$failure Es wurde nichts hinzugefügt. Ein erneuter Versuch fügt sie nicht doppelt hinzu.';
+    return '$failure Es wurde nichts hinzugefügt. Ein erneuter Versuch wird sie nicht doppelt hinzufügen.';
   }
 
   @override
   String contestParticipantsAddFailedRoom(String failure) {
-    return '$failure Es wurde nichts hinzugefügt. Fügen Sie sie erneut hinzu, wenn die Gruppen geändert wurden.';
+    return '$failure Es wurde nichts hinzugefügt. Fügen Sie sie erneut hinzu, sobald die Gruppen geändert wurden.';
   }
 
   @override
@@ -1459,7 +1459,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get contestParticipantsChangeInConfiguration =>
-      'In der Konfiguration ändern.';
+      'Änderung in der Konfiguration.';
 
   @override
   String contestParticipantsChangeRoleBody(
@@ -1468,7 +1468,7 @@ class AppLocalizationsDe extends AppLocalizations {
     String verb,
     String classCleared,
   ) {
-    return '$roleName ist eine nicht fliegende Rolle, daher hat ${name}SMART_ARB_PH_2__ keine Punktreihen$classCleared.';
+    return '$roleName ist eine nicht fliegende Rolle, daher $name$verb keine Punktezellen$classCleared.';
   }
 
   @override
@@ -1476,7 +1476,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get contestParticipantsChangeRoleDrawNote =>
-      'Ihre Plätze in der Auslosung werden beim Speichern entfernt, und die Auslosung muss erneut durchgeführt werden.';
+      'Ihre Plätze in der Auslosung werden beim Speichern entfernt, und die Auslosung muss wiederholt werden.';
 
   @override
   String contestParticipantsChangeRoleTitle(String name, String roleName) {
@@ -1511,11 +1511,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get contestParticipantsEachSaves =>
-      'Jeder Teilnehmer wird separat gespeichert.';
+      'Jeder Teilnehmer speichert eigenständig.';
 
   @override
   String get contestParticipantsFewPilots =>
-      'Bei weniger als 3 Piloten verwenden Sie 1 Gruppe pro Runde.';
+      'Bei weniger als 3 Piloten, verwenden Sie 1 Gruppe pro Runde.';
 
   @override
   String contestParticipantsFixRows(int count) {
@@ -1525,12 +1525,12 @@ class AppLocalizationsDe extends AppLocalizations {
       other: '$count Zeilen',
       one: '1 Zeile',
     );
-    return '$_temp0 vor dem Speichern korrigieren.';
+    return 'Bevor gespeichert wird, $_temp0 korrigieren.';
   }
 
   @override
   String get contestParticipantsLockedText =>
-      'Rolle, Klasse und Team speisen die Matrix, daher sind sie während der Sperrung deaktiviert. Das Hinzufügen und Entfernen von Personen ist ebenfalls deaktiviert.';
+      'Rolle, Klasse und Team speisen die Matrix, daher sind sie während der Sperrung deaktiviert. Hinzufügen und Entfernen von Personen sind ebenfalls deaktiviert.';
 
   @override
   String get contestParticipantsLockedTitle =>
@@ -1538,7 +1538,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get contestParticipantsMinPilots =>
-      'Fügen Sie vor der Auslosung mindestens 2 Wertungspiloten hinzu.';
+      'Fügen Sie vor der Auslosung mindestens 2 wertende Piloten hinzu.';
 
   @override
   String contestParticipantsMissingClass(String name) {
@@ -1547,7 +1547,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get contestParticipantsMissingClassText =>
-      'Ergebnisse werden nach Klasse gruppiert. Dies verhindert nicht das Speichern, Auslosen oder Wertung.';
+      'Ergebnisse werden nach Klasse gruppiert. Dies hindert Sie nicht am Speichern, Zeichnen oder Wertungsprozess.';
 
   @override
   String contestParticipantsMissingClassTitle(int count) {
@@ -1594,11 +1594,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get contestParticipantsOptionsNone =>
-      'Keine Teilnehmeroptionen sind aktiviert.';
+      'Keine Teilnehmeroptionen sind aktiv.';
 
   @override
   String contestParticipantsOptionsOn(String options, String verb) {
-    return '${options}SMART_ARB_PH_1__ aktiviert.';
+    return '$options$verb aktiv.';
   }
 
   @override
@@ -1624,7 +1624,7 @@ class AppLocalizationsDe extends AppLocalizations {
     int count,
     String roundWord,
   ) {
-    return '$name wurde in die letzte Gruppe aufgenommen, die sie in ${count}SMART_ARB_PH_2__ aufnehmen konnte.';
+    return '$name wurde in die letzte Gruppe aufgenommen, die sie aufnehmen konnte: $count$roundWord.';
   }
 
   @override
@@ -1649,7 +1649,7 @@ class AppLocalizationsDe extends AppLocalizations {
     String wasWere,
     String hasHave,
   ) {
-    return '${names}SMART_ARB_PH_1__ in der Auslosung und $hasHave keine Punkte, daher wurden ihre Plätze daraus entfernt. Die Gruppen sind für die verbleibenden Piloten nicht ausgeglichen, bis die Matrix erneut ausgelost wird.';
+    return '$names$wasWere in der Auslosung und $hasHave keine Punkte, daher wurden ihre Plätze daraus entfernt. Die Gruppen sind für die verbleibenden Piloten nicht ausgeglichen, bis die Matrix erneut ausgelost wird.';
   }
 
   @override
@@ -1658,18 +1658,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String contestParticipantsRedrawBody(String name) {
-    return 'Es wurden keine Punktzahlen eingegeben, daher kann die Matrix neu ausgelost werden, um $name fair einzubeziehen. Oder behalten Sie die Matrix bei: $name wird dann in die letzte Gruppe jeder Runde innerhalb der Gruppengrößen und Team-Schutz des Wettbewerbs hinzugefügt.';
+    return 'Es wurden keine Punktzahlen eingegeben, daher kann die Matrix neu gezeichnet werden, um $name fair einzubeziehen. Oder behalten Sie die Matrix bei: $name wird dann in die letzte Gruppe jeder Runde innerhalb der Gruppengrößen und Team-Schutz des Wettbewerbs aufgenommen.';
   }
 
   @override
-  String get contestParticipantsRedrawDo => 'Neu auslosen';
+  String get contestParticipantsRedrawDo => 'Neu zeichnen';
 
   @override
   String get contestParticipantsRedrawKeep => 'Matrix beibehalten';
 
   @override
   String contestParticipantsRedrawTitle(String name) {
-    return 'Matrix mit $name neu auslosen?';
+    return 'Matrix mit $name neu zeichnen?';
   }
 
   @override
@@ -1682,7 +1682,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String contestParticipantsRemoveBody(String contestName) {
-    return 'Dies entfernt sie nur aus $contestName. Ihre gespeicherten Profile bleiben erhalten, und Sie können sie später erneut hinzufügen.';
+    return 'Dies entfernt sie nur aus $contestName. Ihre gespeicherten Profile bleiben erhalten, und Sie können sie später wieder hinzufügen.';
   }
 
   @override
@@ -1692,7 +1692,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String contestParticipantsRemoveInDraw(String names, String verb) {
-    return '${names}SMART_ARB_PH_1__ in der Auslosung. Auch ihre Plätze darin werden entfernt, und die Auslosung muss erneut durchgeführt werden.';
+    return '$names$verb in der Auslosung. Ihre Plätze darin werden ebenfalls entfernt, und die Auslosung muss wiederholt werden.';
   }
 
   @override
@@ -1708,12 +1708,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String contestParticipantsRemovedFrom(String names, String verb) {
-    return '${names}SMART_ARB_PH_1__ aus diesem Wettbewerb entfernt.';
+    return '$names$verb aus diesem Wettbewerb entfernt.';
   }
 
   @override
   String get contestParticipantsRetireNote =>
-      'Um einen Piloten mit Punkten aus den Ergebnissen zu nehmen, müssen Sie ihn in der Wertung zurückziehen.';
+      'Um einen Piloten mit Punkten aus den Ergebnissen zu nehmen, setzen Sie ihn in der Wertung ab.';
 
   @override
   String contestParticipantsRound(String number) {
@@ -1761,7 +1761,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get contestParticipantsSavingShort => 'Wird gespeichert…';
+  String get contestParticipantsSavingShort => 'Speichern…';
 
   @override
   String get contestParticipantsShowRow => 'Zeile anzeigen';
@@ -1778,11 +1778,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get contestParticipantsUnplacedText =>
-      'Platzieren Sie sie in der letzten Gruppe jeder Runde oder platzieren Sie sie über die Matrix-Seite. Eine erneute Auslosung ist ebenfalls möglich.';
+      'Platzieren Sie sie in die letzte Gruppe jeder Runde oder platzieren Sie sie über die Matrix-Seite. Eine Neuzeichnung ist ebenfalls möglich.';
 
   @override
   String contestParticipantsUnplacedTitle(String names, String isnt) {
-    return '${names}SMART_ARB_PH_1__ noch nicht platziert';
+    return '$names$isnt noch nicht platziert';
   }
 
   @override
@@ -1802,7 +1802,7 @@ class AppLocalizationsDe extends AppLocalizations {
     String wasWere,
     String where,
   ) {
-    return '${rounds}SMART_ARB_PH_1__ haben bereits Punkte erhalten, daher haben sie eine Null $where. Korrigieren Sie die Punkte in der Wertung, falls erforderlich.';
+    return '$rounds$wasWere bereits gewertet, daher erhielten sie eine Null $where. Korrigieren Sie die Punkte bei Bedarf in der Wertung.';
   }
 
   @override
@@ -1818,20 +1818,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get continueConfigurationLabel => 'Konfiguration fortsetzen';
 
   @override
-  String get createContestLabel => 'Wettbewerb erstellen';
+  String get createContestLabel => 'Wettkampf erstellen';
 
   @override
   String get delistDialogBody =>
-      'Delisting entfernt die Veröffentlichung aus der öffentlichen Ansicht. Ein Systemadministrator genehmigt oder lehnt die Anfrage ab, und Sie können sie zurückziehen, solange sie ausstehend ist. Während einer ausstehenden Anfrage wird nichts im Wettbewerb schreibgeschützt.';
+      'Die Entfernung entfernt die Veröffentlichung aus der öffentlichen Ansicht. Ein Systemadministrator genehmigt oder lehnt die Anfrage ab, und Sie können sie zurückziehen, solange sie aussteht. Während einer ausstehenden Anfrage wird nichts im Wettbewerb schreibgeschützt.';
 
   @override
-  String get delistDialogConfirm => 'Delisting anfordern';
+  String get delistDialogConfirm => 'Entfernung anfordern';
 
   @override
   String get delistDialogReasonLabel => 'Grund (optional)';
 
   @override
-  String get delistDialogTitle => 'Delisting anfordern?';
+  String get delistDialogTitle => 'Entfernung anfordern?';
 
   @override
   String directoryCopyFailed(String name) {
@@ -1847,54 +1847,55 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get discardRecoveryMessage =>
-      'Ein unvollständiger Punkteeintrag verhindert das Verwerfen dieses Punkts. Diesen Eintrag abbrechen und den Punkt verwerfen? Falls der Rest des Eintrags später eingeht, wird er als Konflikt aufgezeichnet.';
+      'Ein unvollständiger Punkteintrag verhindert die Verwerfung dieser Punktzahl. Diesen Eintrag abbrechen und die Punktzahl verwerfen? Falls der Rest des Eintrags später eingeht, wird er als Konflikt erfasst.';
 
   @override
   String get discardRecoveryQueued =>
-      'Verwerfungsanfrage in die Warteschlange gestellt.';
+      'Verwerfungsanforderung in die Warteschlange gestellt.';
 
   @override
-  String get discardRecoveryTitle => 'Unvollständiger Punkteeintrag';
+  String get discardRecoveryTitle => 'Unvollständiger Punkteintrag';
 
   @override
   String get discardedScoreWriteExplanation =>
-      'Dieser Eintrag ist nach der Verwerfung des Punkts eingegangen. Bewahren Sie den akzeptierten Zustand bei, um die Verwerfung zu erhalten. Falls ein Punkt benötigt wird, tragen Sie ihn auf der Bewertungsseite ein.';
+      'Dieser Eintrag ist nach der Verwerfung der Punktzahl eingegangen. Bewahren Sie den akzeptierten Zustand bei, um die Verwerfung aufrechtzuerhalten. Falls eine Punktzahl benötigt wird, geben Sie sie auf der Bewertungsseite ein.';
 
   @override
-  String get drawCancelButton => 'Zeichnen abbrechen';
+  String get drawCancelButton => 'Auslosung abbrechen';
 
   @override
   String get drawCancelFailed =>
-      'Der Server konnte nicht erreicht werden, um das Zeichnen zu stoppen. Das Zeichnen läuft noch. Versuchen Sie es erneut.';
+      'Abbruch konnte den Server nicht erreichen. Die Auslosung läuft noch. Versuchen Sie es erneut.';
 
   @override
-  String get drawCancelled => 'Zeichnen abgebrochen. Es wurde nichts geändert.';
+  String get drawCancelled =>
+      'Auslosung abgebrochen. Es wurde nichts geändert.';
 
   @override
   String get drawCancelling => 'Wird abgebrochen…';
 
   @override
   String drawProgress(int percent, int seed, int seedCount) {
-    return 'Matrix wird gezeichnet: $percent% (Seed $seed von $seedCount)';
+    return 'Matrix wird ausgelost: $percent% (Seed $seed von $seedCount)';
   }
 
   @override
-  String get drawProgressStarting => 'Zeichnen wird gestartet…';
+  String get drawProgressStarting => 'Auslosung wird gestartet…';
 
   @override
   String get drawRunningNote =>
-      'Sie können das Zeichnen abbrechen. Es ändert sich nichts, bis es abgeschlossen ist.';
+      'Sie können die Auslosung abbrechen. Es ändert sich nichts, bis sie abgeschlossen ist.';
 
   @override
   String get exportContestButton => 'Exportieren…';
 
   @override
   String get exportDialogDescription =>
-      'Speichert den gesamten Wettbewerb in einer .rcsoar-Datei, für den Support oder als Sicherung. Es wird nichts irgendwohin gesendet.';
+      'Speichert den gesamten Wettbewerb in eine .rcsoar-Datei, für den Support oder als Backup. Es wird nichts irgendwohin gesendet.';
 
   @override
   String exportDialogTitle(String name) {
-    return '$name exportieren';
+    return 'Exportieren $name';
   }
 
   @override
@@ -1912,7 +1913,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exportForSupportSubtitle =>
-      'Zur Fehlerbehebung. Die Datei behält E-Mail-Adressen und alle anderen Wettbewerbsdaten bei und enthält das App-Protokoll sowie Details zu dieser Installation.';
+      'Zur Fehlerbehebung. Die Datei behält E-Mail-Adressen und alle anderen Wettbewerbsdaten und enthält das App-Protokoll sowie Details zu dieser Installation.';
 
   @override
   String get exportForSupportTitle => 'Für den Support exportieren';
@@ -1923,7 +1924,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exportRedactionSubtitle =>
-      'Deaktivieren Sie dies für eine vollständige Sicherung. Namen, Vereine und Ergebnisse werden in jedem Fall beibehalten.';
+      'Deaktivieren Sie dies für ein vollständiges Backup. Namen, Vereine und Punktzahlen werden in jedem Fall beibehalten.';
 
   @override
   String get exportRedactionTitle => 'E-Mail-Adressen entfernen';
@@ -1933,12 +1934,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String exportSaved(String name) {
-    return '$name gespeichert';
+    return 'Gespeichert $name';
   }
 
   @override
   String get fileOperationRetryHint =>
-      'Wählen Sie einen anderen Ort und versuchen Sie es erneut.';
+      'Wählen Sie einen anderen Speicherort und versuchen Sie es erneut.';
 
   @override
   String get importButton => 'Wettbewerb importieren…';
@@ -1948,7 +1949,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String importDialogTitle(String name) {
-    return '$name importieren';
+    return 'Importieren $name';
   }
 
   @override
@@ -1970,17 +1971,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get importModeEditableNotice =>
-      'Gehört zum verwendeten Konto, wie ein hier erstellter Wettbewerb. Die ursprüngliche Installation kann den Wettbewerb weiterhin ausführen, bis er hierher verschoben wird, und die Synchronisierung kann bis dahin abgelehnt werden.';
+      'Gehört zum verwendeten Konto, wie ein hier erstellter Wettbewerb. Die ursprüngliche Installation kann den Wettbewerb weiterhin ausführen, bis er hierher verschoben wird, und die Synchronisation kann bis dahin abgelehnt werden.';
 
   @override
   String get importModeEditableTitle => 'Als bearbeitbare Kopie importieren';
 
   @override
   String get importModeInspectionNotice =>
-      'Wird nur auf diesem Computer gespeichert. Was auch immer Sie damit tun, wird nicht an den Dienst gesendet, unabhängig davon, wer angemeldet ist.';
+      'Nur auf diesem Computer gespeichert. Nichts, was Sie damit tun, wird an den Dienst gesendet, unabhängig davon, wer angemeldet ist.';
 
   @override
-  String get importModeInspectionTitle => 'Als lokale Kopie zur Prüfung öffnen';
+  String get importModeInspectionTitle =>
+      'Als lokale Kopie zur Überprüfung öffnen';
 
   @override
   String importOpenFailed(String reason) {
@@ -2009,8 +2011,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp2 = intl.Intl.pluralLogic(
       scores,
       locale: localeName,
-      other: '$scores Ergebnisse',
-      one: '1 Ergebnis',
+      other: '$scores Punktzahlen',
+      one: '1 Punktzahl',
     );
     return 'Exportiert am $exportedAt. $_temp0, $_temp1, $_temp2. E-Mail-Adressen sind enthalten.';
   }
@@ -2038,8 +2040,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp2 = intl.Intl.pluralLogic(
       scores,
       locale: localeName,
-      other: '$scores Ergebnisse',
-      one: '1 Ergebnis',
+      other: '$scores Punktzahlen',
+      one: '1 Punktzahl',
     );
     return 'Exportiert am $exportedAt von $source. $_temp0, $_temp1, $_temp2. E-Mail-Adressen sind enthalten.';
   }
@@ -2066,8 +2068,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp2 = intl.Intl.pluralLogic(
       scores,
       locale: localeName,
-      other: '$scores Ergebnisse',
-      one: '1 Ergebnis',
+      other: '$scores Punktzahlen',
+      one: '1 Punktzahl',
     );
     return 'Exportiert am $exportedAt. $_temp0, $_temp1, $_temp2. E-Mail-Adressen wurden entfernt.';
   }
@@ -2095,31 +2097,31 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp2 = intl.Intl.pluralLogic(
       scores,
       locale: localeName,
-      other: '$scores Ergebnisse',
-      one: '1 Ergebnis',
+      other: '$scores Punktzahlen',
+      one: '1 Punktzahl',
     );
     return 'Exportiert am $exportedAt von $source. $_temp0, $_temp1, $_temp2. E-Mail-Adressen wurden entfernt.';
   }
 
   @override
-  String get importedChipLabel => 'Importiert aus GliderScore';
+  String get importedChipLabel => 'Aus GliderScore importiert';
 
   @override
   String importedChipTooltip(String date) {
-    return 'Importiert aus GliderScore am $date';
+    return 'Aus GliderScore importiert am $date';
   }
 
   @override
   String get importedContestNoteBody =>
-      'Die Startliste, Werte, Wiederholungsflüge und Rückzüge sind so, wie GliderScore sie zum Zeitpunkt der Dateierstellung hatte. Beim erneuten Import des Wettbewerbs werden sie ersetzt.';
+      'Die Startliste, Punktzahlen, Wiederholungen und Rückzüge sind so, wie GliderScore sie zum Zeitpunkt der Dateierstellung gespeichert hatte. Das erneute Importieren des Wettbewerbs ersetzt sie.';
 
   @override
   String get importedContestNoteNoLanes =>
-      'GliderScore verwendete keine Bahnen, daher sind keine festgelegt.';
+      'GliderScore hat keine Bahnen verwendet, daher sind keine festgelegt.';
 
   @override
   String importedContestNoteTitle(String date) {
-    return 'Importiert aus GliderScore am $date';
+    return 'Aus GliderScore importiert am $date';
   }
 
   @override
@@ -2127,7 +2129,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get inspectionNotice =>
-      'Dieser Wettbewerb wurde zur Prüfung importiert. Er bleibt auf diesem Computer: Nichts davon wird an den Dienst gesendet, unabhängig davon, wer angemeldet ist.';
+      'Dieser Wettbewerb wurde zur Überprüfung importiert. Er bleibt auf diesem Computer: Nichts davon wird an den Dienst gesendet, unabhängig davon, wer angemeldet ist.';
 
   @override
   String get invitationsCopyFailed => 'Der Link konnte nicht kopiert werden.';
@@ -2140,7 +2142,7 @@ class AppLocalizationsDe extends AppLocalizations {
       other: '$total Piloten haben',
       one: '1 Pilot hat',
     );
-    return '$have von $_temp0 einen QR-Code. Beim Senden werden die restlichen erstellt und Piloten mit einer Adresse per E-Mail informiert.';
+    return '$have von $_temp0 einen QR-Code. Das Senden erstellt die restlichen und sendet Piloten mit einer Adresse den Link per E-Mail.';
   }
 
   @override
@@ -2151,7 +2153,7 @@ class AppLocalizationsDe extends AppLocalizations {
       other: 'Alle $total Piloten haben',
       one: 'Der Pilot hat',
     );
-    return '$_temp0 einen QR-Code. Drucken Sie die Pilotenkarten, um sie auszuhändigen, oder senden Sie erneut, um den Link per E-Mail zu versenden.';
+    return '$_temp0 einen QR-Code. Drucken Sie die Pilotenkarten, um sie auszuhändigen, oder senden Sie erneut, um den Link per E-Mail zu senden.';
   }
 
   @override
@@ -2177,7 +2179,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invitationsNoLinkYet =>
-      'Dieser Pilot hat noch keine Einladung. Bitte zuerst eine senden.';
+      'Dieser Pilot hat noch keine Einladung. Senden Sie zuerst eine.';
 
   @override
   String get invitationsNoPilots =>
@@ -2188,7 +2190,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invitationsOffline =>
-      'Sie sind offline, daher können Einladungen gerade nicht gesendet werden.';
+      'Sie sind offline, daher können Einladungen jetzt nicht gesendet werden.';
 
   @override
   String get invitationsOnlyPilots => 'Nur Piloten erhalten Einladungen.';
@@ -2201,25 +2203,25 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invitationsResultLead =>
-      'Die Links und QR-Codes sind bereit. Kopieren Sie die Links dieser Piloten oder drucken Sie ihre Karten aus, um sie persönlich zu übergeben.';
+      'Die Links und QR-Codes sind bereit. Kopieren Sie die Links dieser Piloten oder drucken Sie ihre Karten, um sie auszuhändigen.';
 
   @override
   String get invitationsResultLimit =>
-      'Stündliches E-Mail-Limit erreicht. Bitte später erneut senden';
+      'Stündliches E-Mail-Limit erreicht. Später erneut senden';
 
   @override
-  String get invitationsResultNoAddress => 'Keine hinterlegte E-Mail-Adresse';
+  String get invitationsResultNoAddress => 'Keine E-Mail-Adresse vorhanden';
 
   @override
   String get invitationsResultNotSent => 'E-Mail nicht gesendet';
 
   @override
   String get invitationsResultServiceDown =>
-      'E-Mails konnten gerade nicht gesendet werden, daher wurde niemand informiert. Die Links und QR-Codes sind bereit: Kopieren Sie sie oder drucken Sie die Karten aus, oder senden Sie später erneut.';
+      'Die E-Mail konnte gerade nicht gesendet werden, daher wurde niemand per E-Mail kontaktiert. Die Links und QR-Codes sind bereit: Kopieren Sie sie oder drucken Sie die Karten, oder senden Sie später erneut.';
 
   @override
   String get invitationsResultTitle =>
-      'Einige Piloten wurden nicht per E-Mail informiert';
+      'Einige Piloten wurden nicht per E-Mail kontaktiert';
 
   @override
   String get invitationsResultUnknown => 'Möglicherweise gesendet oder nicht';
@@ -2252,19 +2254,19 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count dieser Piloten wurden zuvor per E-Mail informiert und werden erneut informiert.',
-      one: '1 dieser Piloten wurde zuvor per E-Mail informiert und wird erneut informiert.',
+          '$count dieser Piloten wurden zuvor per E-Mail kontaktiert und werden erneut per E-Mail kontaktiert.',
+      one: '1 dieser Piloten wurde zuvor per E-Mail kontaktiert und wird erneut per E-Mail kontaktiert.',
     );
     return '$_temp0';
   }
 
   @override
   String get invitationsSendEmailNote =>
-      'Piloten mit einer hinterlegten E-Mail-Adresse erhalten ihren Link von der Benachrichtigungsadresse. Antworten an diese Adresse werden nicht gelesen. Der Link und der QR-Code funktionieren unabhängig vom E-Mail-Versand.';
+      'Piloten mit einer hinterlegten E-Mail-Adresse erhalten ihren Link von der Benachrichtigungsadresse per E-Mail. Antworten an diese Adresse werden nicht gelesen. Der Link und der QR-Code funktionieren unabhängig davon, was mit der E-Mail passiert.';
 
   @override
   String get invitationsSendFailedSnack =>
-      'Die Einladungen konnten nicht erstellt werden. Es wurde nichts gesendet. Bitte erneut versuchen.';
+      'Die Einladungen konnten nicht erstellt werden. Es wurde nichts gesendet. Versuchen Sie es erneut.';
 
   @override
   String invitationsSendMissing(int count) {
@@ -2287,7 +2289,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invitationsSentNotLoadedSnack =>
-      'Die Einladungen wurden erstellt, konnten aber nicht erneut geladen werden. Laden Sie die Seite neu, um sie anzuzeigen.';
+      'Die Einladungen wurden erstellt, konnten aber nicht zurückgeladen werden. Laden Sie die Seite neu, um sie zu sehen.';
 
   @override
   String invitationsSentSnack(int count, int emailed) {
@@ -2300,9 +2302,9 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp1 = intl.Intl.pluralLogic(
       emailed,
       locale: localeName,
-      other: '$emailed Piloten wurden per E-Mail informiert.',
-      one: '1 Pilot wurde per E-Mail informiert.',
-      zero: 'Niemand wurde per E-Mail informiert.',
+      other: '$emailed Piloten per E-Mail kontaktiert.',
+      one: '1 Pilot per E-Mail kontaktiert.',
+      zero: 'Niemand wurde per E-Mail kontaktiert.',
     );
     return '$_temp0. $_temp1';
   }
@@ -2315,15 +2317,15 @@ class AppLocalizationsDe extends AppLocalizations {
       other: '$count Einladungen gesendet',
       one: '1 Einladung gesendet',
     );
-    return '$_temp0. $emailed bestätigte E-Mails, $unknown nicht bestätigt: Es ist unklar, ob sie per E-Mail gesendet wurden. Bitte vor erneutem Senden prüfen.';
+    return '$_temp0. $emailed bestätigte E-Mails, $unknown nicht bestätigt: Sie wurden möglicherweise per E-Mail kontaktiert oder nicht, prüfen Sie daher vor dem erneuten Senden.';
   }
 
   @override
   String get invitationsServerUnreachable =>
-      'Der Server ist nicht erreichbar, daher können Einladungen gerade nicht gesendet werden.';
+      'Der Server kann nicht erreicht werden, daher können die Einladungen derzeit nicht gesendet werden.';
 
   @override
-  String get landingCheckingSignIn => 'Anmeldung wird geprüft…';
+  String get landingCheckingSignIn => 'Anmeldung wird überprüft…';
 
   @override
   String get landingContinue => 'Fortfahren';
@@ -2361,21 +2363,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get landingEditorSave => 'Speichern';
 
   @override
-  String get landingEditorUnitLabel => 'Bedeutung der Schlüssel';
+  String get landingEditorUnitLabel => 'Was die Schlüssel bedeuten';
 
   @override
   String get landingHelp => 'Hilfe';
 
   @override
   String get landingOfflineNote =>
-      'Offline-Wetbewerbe bleiben auf diesem Gerät, es sei denn, Sie veröffentlichen sie oder melden sich an, um die Synchronisierung zu aktivieren.';
+      'Offline-Wettbewerbe bleiben auf diesem Gerät, es sei denn, Sie veröffentlichen sie oder melden sich an, um die Synchronisierung zu aktivieren.';
 
   @override
   String get landingOpenExternalCancel => 'Abbrechen';
 
   @override
   String landingOpenExternalContent(String label) {
-    return 'Sie sind dabei, Soar Score zu verlassen und \"$label\" in einem neuen Browser-Tab zu öffnen. Unspeicherte lokale Arbeit wird nicht beeinflusst.';
+    return 'Sie sind dabei, Soar Score zu verlassen und \"$label\" in einem neuen Browser-Tab zu öffnen. Unspeicherte lokale Arbeit ist nicht betroffen.';
   }
 
   @override
@@ -2387,7 +2389,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get landingOpenExternalOpen => 'Öffnen';
 
   @override
-  String get landingOpenExternalTitle => 'Externe Website wird geöffnet';
+  String get landingOpenExternalTitle => 'Externe Seite wird geöffnet';
 
   @override
   String get landingPickerCreateTable => 'Tabelle in Landungen erstellen';
@@ -2412,7 +2414,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get landingPickerUse => 'Diese Tabelle verwenden';
 
   @override
-  String get landingPublicSite => 'Öffentliche Wetbewerbsseite';
+  String get landingPublicSite => 'Öffentliche Wettbewerbsseite';
 
   @override
   String get landingRetry => 'Erneut versuchen';
@@ -2438,7 +2440,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get landingTagline =>
-      'Verwalten und bewerten Sie RC-Segelflug-Wetbewerbe.';
+      'Verwalten und bewerten Sie RC-Segelflugwettbewerbe.';
 
   @override
   String get landingsBackToLandings => 'Zurück zu Landungen';
@@ -2477,7 +2479,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get landingsEmpty => 'Noch keine Landetabellen vorhanden.';
+  String get landingsEmpty => 'Noch keine Landungstabellen.';
 
   @override
   String landingsEntries(int count) {
@@ -2491,22 +2493,22 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get landingsLabelHeading => 'Beschriftung';
+  String get landingsLabelHeading => 'Bezeichnung';
 
   @override
   String get landingsLoadFailed =>
       'Landungstabellen konnten nicht geladen werden.';
 
   @override
-  String get landingsLoading => 'Lade Landetabellen';
+  String get landingsLoading => 'Landungstabellen werden geladen';
 
   @override
   String get landingsLockedInUse =>
-      'Gesperrt: Ein Wettbewerb verwendet diese Tabelle, daher kann sie nicht entfernt werden.';
+      'Gesperrt: Ein Wettbewerb verwendet diese Tabelle, daher kann sie nicht gelöscht werden.';
 
   @override
   String landingsLockedNote(String reason) {
-    return '$reason Eine Tabelle ändert sich nie; erstellen Sie eine Kopie, um eine andere zu erstellen.';
+    return '$reason Eine Tabelle wird nie geändert; erstellen Sie eine Kopie, um eine andere zu erstellen.';
   }
 
   @override
@@ -2538,7 +2540,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get lifecycleCompleted => 'Abgeschlossen';
 
   @override
-  String get lifecycleConfiguring => 'Konfigurierung';
+  String get lifecycleConfiguring => 'Wird konfiguriert';
 
   @override
   String get lifecycleCreated => 'Erstellt';
@@ -2554,7 +2556,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get localeDescription =>
-      'Legt die Sprache und die Darstellung von Daten und Zahlen für Sie fest. Dies folgt Ihrem Konto.';
+      'Legt die Sprache und die Darstellung von Daten und Zahlen fest. Dies folgt Ihrem Konto.';
 
   @override
   String get localeDevice => 'Sprache dieses Geräts verwenden';
@@ -2583,15 +2585,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixActionLocked =>
-      'Verwaltung ist gesperrt. Entsperren Sie den Wettbewerb, um Runden hinzuzufügen oder neu zu zeichnen.';
+      'Verwaltung ist gesperrt. Entsperren Sie den Wettbewerb, um Runden hinzuzufügen oder neu auszulosen.';
 
   @override
   String get matrixActionNotEditable =>
-      'Runden können vom ersten Zeichnen bis zur Abschluss des Wettbewerbs hinzugefügt oder neu gezeichnet werden.';
+      'Runden können von der ersten Auslosung bis zur Abschluss des Wettbewerbs hinzugefügt oder neu ausgelost werden.';
 
   @override
   String get matrixActionReload =>
-      'Laden Sie den Wettkampf vor dem Ziehen neu.';
+      'Laden Sie den Wettbewerb vor dem Auslosen neu.';
 
   @override
   String get matrixAddAction => 'Runden hinzufügen';
@@ -2604,7 +2606,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String matrixAddIntro(int last) {
-    return 'Die neuen Runden folgen auf Runde $last. Piloten, die sich bereits begegnet sind, werden wie beim ersten Zeichnen getrennt, und die Fairness-Zusammenfassung zählt jede Runde. Zurückgezogene Piloten werden nicht gezeichnet.';
+    return 'Die neuen Runden folgen auf Runde $last. Piloten, die sich bereits begegnet sind, werden wie bei der ersten Auslosung getrennt, und die Fairness-Zusammenfassung zählt jede Runde. Ausgeschiedene Piloten werden nicht ausgelost.';
   }
 
   @override
@@ -2612,7 +2614,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String matrixAddRoundsNote(String span) {
-    return 'Zeichnet $span.';
+    return 'Lost $span aus.';
   }
 
   @override
@@ -2642,7 +2644,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixAdvancedSubtitle =>
-      'Zufallsseed, Versuche pro Runde, Anzahl der Setzliste';
+      'Zufälliger Seed, Versuche pro Runde, Seed-Anzahl';
 
   @override
   String get matrixAdvancedTitle => 'Erweitert';
@@ -2676,13 +2678,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get matrixClearHighlight => 'Hervorhebung aufheben (Esc)';
+  String get matrixClearHighlight => 'Hervorhebung löschen (Esc)';
 
   @override
   String get matrixClearSearch => 'Suche löschen';
 
   @override
-  String get matrixClearTeamFilter => 'Teamfilter zurücksetzen';
+  String get matrixClearTeamFilter => 'Teamfilter löschen';
 
   @override
   String get matrixClub => 'Verein';
@@ -2691,14 +2693,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get matrixColumns => 'Spalten';
 
   @override
-  String get matrixCompactHelp => 'Zwei Spalten pro Seite, 9 pt Text';
+  String get matrixCompactHelp => 'Zwei Spalten pro Seite, 9-pt-Text';
 
   @override
   String get matrixCompactMode => 'Kompaktmodus';
 
   @override
   String get matrixConfigChangedBanner =>
-      'Konfiguration seit dieser Runde geändert';
+      'Konfiguration seit dieser Auslosung geändert';
 
   @override
   String get matrixConfigFromTitle => 'Aus der Wettkampfkonfiguration';
@@ -2712,7 +2714,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixConfirmAddNote =>
-      'Runden können später erneut hinzugefügt werden. Die neuen Runden können neu gezeichnet werden, bis sie Punktzahlen haben.';
+      'Runden können später erneut hinzugefügt werden. Die neuen Runden können neu ausgelost werden, bis sie Bewertungen haben.';
 
   @override
   String matrixConfirmAdds(String span) {
@@ -2739,11 +2741,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixConfirmRedrawNote =>
-      'Die ersetzten Runden können nicht wiederhergestellt werden. Runden mit Punktzahlen werden nicht berührt.';
+      'Die ersetzten Runden können nicht wiederhergestellt werden. Runden mit Bewertungen werden nicht berührt.';
 
   @override
   String matrixConfirmReplaces(String span) {
-    return 'Zeichnet $span neu';
+    return 'Lost $span neu aus';
   }
 
   @override
@@ -2753,17 +2755,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixConflictFirstBody =>
-      'Für diesen Wettkampf wurde bereits eine Matrix gezogen oder der Wettkampf kann nicht mehr gezogen werden. Laden Sie neu, um den aktuellen Status zu sehen. Ihre Werte bleiben bis zum Neuladen erhalten.';
+      'Für diesen Wettbewerb wurde bereits eine Matrix ausgelost oder der Wettbewerb kann nicht mehr ausgelost werden. Laden Sie neu, um den aktuellen Stand zu sehen. Ihre Werte bleiben bis zum Neuladen erhalten.';
 
   @override
   String get matrixConflictTitle =>
-      'Dieser Wettkampf wurde auf dem Server geändert';
+      'Dieser Wettbewerb wurde auf dem Server geändert';
 
   @override
   String get matrixContinued => ' (Fortsetzung)';
 
   @override
-  String get matrixCopySeedTooltip => 'Zufallsseed kopieren';
+  String get matrixCopySeedTooltip => 'Zufälligen Seed kopieren';
 
   @override
   String get matrixDetailAlgorithm => 'Algorithmus';
@@ -2778,7 +2780,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get matrixDetailMatrixRevision => 'Matrixrevision';
 
   @override
-  String get matrixDetailRandomSeed => 'Zufallsseed';
+  String get matrixDetailRandomSeed => 'Zufallszahl';
 
   @override
   String matrixDistinctOf(int distinct, int total) {
@@ -2801,18 +2803,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixDrawConfirmNumbers =>
-      'Die Pilotennummern des Wettkampfs werden durch dieses Losverfahren zugewiesen.';
+      'Die Pilotennummern des Wettbewerbs werden durch diese Auslosung zugewiesen.';
 
   @override
   String matrixDrawConfirmRounds(int count, String rounds) {
-    return '${count}SMART_ARB_PH_1__';
+    return '$count$rounds';
   }
 
   @override
   String get matrixDrawConfirmRoundsWord => 'Runden';
 
   @override
-  String get matrixDrawConfirmSeededRounds => 'vordefinierte Vorrunden';
+  String get matrixDrawConfirmSeededRounds => 'Vorrunden mit Seed';
 
   @override
   String get matrixDrawConfirmTitle => 'Matrix auslosen?';
@@ -2822,32 +2824,32 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Matrix kann nicht rückgängig gemacht werden. Unbewertete Runden können danach neu ausgelost werden.';
 
   @override
-  String get matrixDrawDetails => 'Ziehdetails';
+  String get matrixDrawDetails => 'Auslosungsdetails';
 
   @override
-  String get matrixDrawFirstTitle => 'Erste Matrix ziehen';
+  String get matrixDrawFirstTitle => 'Erste Matrix auslosen';
 
   @override
-  String get matrixDrawn => 'Matrix erstellt.';
+  String get matrixDrawn => 'Matrix ausgelost.';
 
   @override
   String matrixDriftBanner(String differences) {
-    return '$differences Die Matrix ist unverändert. Zeichnen Sie die unbewerteten Runden neu, um diese Änderungen anzuwenden; Runden mit Punktzahlen behalten ihre Zeichnung.';
+    return '$differences Die Matrix wurde nicht geändert. Lossen Sie die unbewerteten Runden neu aus, um diese Änderungen anzuwenden; Runden mit Bewertungen behalten ihre Auslosung.';
   }
 
   @override
   String matrixDriftBannerBlocked(String differences, String reason) {
-    return '$differences Die Matrix ist unverändert. $reason';
+    return '$differences Die Matrix wurde nicht geändert. $reason';
   }
 
   @override
   String matrixDropSemantics(int dropNumber) {
-    return 'Drop $dropNumber beginnt nach dieser Runde';
+    return 'Verwerfung $dropNumber beginnt nach dieser Runde';
   }
 
   @override
   String matrixDropTooltip(int dropNumber) {
-    return 'Drop $dropNumber: Der niedrigste Rundenscore wird gestrichen, sobald diese Runde abgeschlossen ist';
+    return '$dropNumber wird verworfen: Die niedrigste Rundebewertung wird verworfen, sobald diese Runde abgeschlossen ist';
   }
 
   @override
@@ -2855,11 +2857,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixErrorsKept =>
-      'Ihre Werte werden beibehalten. Es wurde nichts gezogen.';
+      'Ihre Werte werden beibehalten. Es wurde nichts ausgelost.';
 
   @override
   String get matrixExactlyOnce =>
-      'Jeder Bewertungspilot erscheint in dieser Runde genau einmal';
+      'Jeder bewertende Pilot erscheint genau einmal in dieser Runde';
 
   @override
   String get matrixFaiId => 'FAI-ID';
@@ -2875,7 +2877,7 @@ class AppLocalizationsDe extends AppLocalizations {
     String maxRepeats,
     String mad,
   ) {
-    return '$unmet nicht angetroffene Paare · max. $maxRepeats× · MAD $mad';
+    return '$unmet unbegegnete Paare · max. $maxRepeats× · MAD $mad';
   }
 
   @override
@@ -2884,7 +2886,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixFairnessScale =>
-      '0 % ist der Durchschnitt zufälliger Auslosungen, 100 % ist das bestmögliche Ergebnis.';
+      '0% ist der Durchschnitt zufälliger Auslosungen, 100% ist das bestmögliche.';
 
   @override
   String get matrixFairnessScore => 'FAIRNESS-SCORE';
@@ -2897,7 +2899,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String matrixFixFields(int count, String plural) {
-    return '$count Feld$plural vor dem Ziehen korrigieren';
+    return '$count Feld$plural vor dem Auslosen korrigieren';
   }
 
   @override
@@ -2928,7 +2930,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String matrixGroupMinimum(int min, String team) {
-    return 'Mindestens $min Gruppen. Der Team-Schutz trennt Teammitglieder, und das größte Team$team hat $min Wertungspiloten.';
+    return 'Mindestens $min Gruppen. Team-Schutz trennt Teamkollegen, und das größte Team$team hat $min bewertende Piloten.';
   }
 
   @override
@@ -2943,20 +2945,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String matrixGroupSeeded(int rounds) {
-    return 'Seeded Man on Man: Nur die $rounds Vorrunden werden jetzt ausgelost. Die Seeded-Runden werden später aus den Vorrunden-Ergebnissen ausgelost.';
+    return 'Geseedete Mann gegen Mann: Es werden nur die $rounds Vorrunden ausgelost. Die geseedeten Runden werden später aus den Vorrundenergebnissen ausgelost.';
   }
 
   @override
   String matrixGroupSize(int size, String word) {
-    return '${size}SMART_ARB_PH_1__';
+    return '$size$word';
   }
 
   @override
   String get matrixGroupSizesEnter =>
-      'Geben Sie die Gruppen pro Runde ein, um die Gruppengrößen zu sehen.';
+      'Geben Sie Gruppen pro Runde ein, um die Gruppengrößen zu sehen.';
 
   @override
-  String get matrixGroupSizesMore => 'Mehr Gruppen als Wertungspiloten';
+  String get matrixGroupSizesMore => 'Mehr Gruppen als bewertende Piloten';
 
   @override
   String matrixGroupSizesTitle(
@@ -2975,7 +2977,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String matrixGroupsFromRound(int round) {
-    return 'Ab Runde $round der aktuellen Matrix.';
+    return 'Aus Runde $round der aktuellen Matrix.';
   }
 
   @override
@@ -2999,7 +3001,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get matrixLaneNone => 'Keine';
 
   @override
-  String get matrixLaneNoneNote => 'Piloten werden keine Bahnen zugewiesen.';
+  String get matrixLaneNoneNote => 'Piloten erhalten keine Bahnen.';
 
   @override
   String get matrixLaneRandom => 'Zufällig';
@@ -3013,15 +3015,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixLaneUniformitySub =>
-      'Verteilung der Bahnnutzung, niedriger ist gleichmäßiger; Bahnen sind innerhalb jeder Gruppe zufällig';
+      'Verteilung der Bahnnutzung, niedriger ist gleichmäßiger; Bahnen sind zufällig innerhalb jeder Gruppe';
 
   @override
   String matrixLiveMatches(int count) {
-    return '$count Piloten gefunden.';
+    return '$count Piloten entsprechen.';
   }
 
   @override
-  String get matrixLiveNoMatches => 'Keine Piloten gefunden.';
+  String get matrixLiveNoMatches => 'Keine Piloten entsprechen.';
 
   @override
   String matrixLiveSelected(String name, int rounds) {
@@ -3030,7 +3032,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String matrixLiveTeamFilter(String name, int count) {
-    return 'Nur $name angezeigt: $count Piloten in jeder Runde.';
+    return 'Zeige nur $name: $count Piloten in jeder Runde.';
   }
 
   @override
@@ -3055,11 +3057,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixMeetsAll =>
-      'Trifft jeden anderen Piloten mindestens einmal.';
+      'Begegnet jedem anderen Piloten mindestens einmal.';
 
   @override
   String matrixMoveBlockAlready(int round) {
-    return 'Der Pilot fliegt bereits in Runde $round in dieser Gruppe.';
+    return 'Der Pilot fliegt bereits in dieser Gruppe in Runde $round.';
   }
 
   @override
@@ -3068,40 +3070,40 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixMoveBlockGroupLocked =>
-      'Diese Gruppe ist gesperrt. Sperre die Gruppe zuerst auf.';
+      'Diese Gruppe ist gesperrt. Entsperren Sie zuerst die Gruppe.';
 
   @override
   String get matrixMoveBlockRoundLocked =>
-      'Diese Runde ist gesperrt. Sperre die Runde zuerst auf.';
+      'Diese Runde ist gesperrt. Entsperren Sie zuerst die Runde.';
 
   @override
   String get matrixMoveBlockTeam =>
-      'Die Teamabsicherung ist aktiv und ein Teamkollege fliegt in dieser Gruppe.';
+      'Team-Schutz ist aktiv und ein Teamkollege fliegt in dieser Gruppe.';
 
   @override
   String get matrixMoveCancel => 'Abbrechen';
 
   @override
   String get matrixMoveChanged =>
-      'Die Matrix oder der Wettbewerb hat sich seit dem Laden dieser Seite geändert. Es wurde nichts umgezogen. Laden Sie neu, um die aktuelle Matrix zu sehen.';
+      'Die Matrix oder der Wettbewerb hat sich seit dem Laden dieser Seite geändert. Es wurde nichts verschoben. Laden Sie neu, um die aktuelle Matrix zu sehen.';
 
   @override
-  String get matrixMoveChecking => 'Punktzahlen werden überprüft…';
+  String get matrixMoveChecking => 'Bewertungen werden geprüft…';
 
   @override
-  String get matrixMoveConfirm => 'Pilot umziehen';
+  String get matrixMoveConfirm => 'Piloten verschieben';
 
   @override
-  String get matrixMoveConfirmDiscard => 'Punktzahl verwerfen und umziehen';
+  String get matrixMoveConfirmDiscard => 'Bewertung verwerfen und verschieben';
 
   @override
   String matrixMoveFrom(int round, String group) {
-    return 'Fliegt derzeit in Runde $round, Gruppe $group.';
+    return 'Fliegt derzeit Runde $round, Gruppe $group.';
   }
 
   @override
   String matrixMoveFromLane(int round, String group, int lane) {
-    return 'Fliegt derzeit in Runde $round, Gruppe $group, Bahn $lane.';
+    return 'Fliegt derzeit Runde $round, Gruppe $group, Bahn $lane.';
   }
 
   @override
@@ -3114,7 +3116,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixMoveGroupRequired =>
-      'Wählen Sie eine Gruppe, in die der Pilot umgezogen werden soll.';
+      'Wählen Sie eine Gruppe, in die der Pilot verschoben werden soll.';
 
   @override
   String get matrixMoveLane => 'Bahn';
@@ -3134,29 +3136,29 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixMoveLocked =>
-      'Die Verwaltung ist gesperrt. Entsperren Sie den Wettbewerb, um einen Piloten zu verschieben.';
+      'Verwaltung ist gesperrt. Entsperren Sie den Wettbewerb, um einen Piloten zu verschieben.';
 
   @override
   String get matrixMoveMenu => 'Verschieben';
 
   @override
   String get matrixMoveNetwork =>
-      'Soar Score kann den Server nicht erreichen. Es wurde nichts umgezogen. Versuchen Sie es erneut.';
+      'Soar Score kann den Server nicht erreichen. Es wurde nichts verschoben. Versuchen Sie es erneut.';
 
   @override
   String get matrixMoveNotEditable =>
-      'Piloten können verschoben werden, sobald die Matrix gezeichnet wurde und bis der Wettbewerb abgeschlossen ist.';
+      'Piloten können verschoben werden, sobald die Matrix ausgelost ist und bis der Wettbewerb abgeschlossen ist.';
 
   @override
   String get matrixMoveNotIdeal => 'Nicht ideal';
 
   @override
   String get matrixMoveReasonHasScores =>
-      'Piloten in dieser Gruppe haben bereits Punktzahlen.';
+      'Piloten in dieser Gruppe haben bereits Bewertungen.';
 
   @override
   String get matrixMoveReasonHelp =>
-      'Pflichtfeld. Wird mit dem Umzug im Verlauf gespeichert.';
+      'Pflichtfeld. Wird mit dem Verschieben in der Historie gespeichert.';
 
   @override
   String get matrixMoveReasonLabel => 'Grund';
@@ -3188,11 +3190,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixMoveScoredWarning =>
-      'Dieser Flug hat eine Punktzahl. Das Verschieben des Piloten verwirft sie: Die Punktzahl bleibt in der Historie als Zurücksetzung und zählt nicht mehr. Dies ist nicht der Standardweg, um einen Flug zu korrigieren, daher prüfen Sie, ob Sie dies wirklich möchten, bevor Sie fortfahren.';
+      'Dieser Flug hat eine Bewertung. Das Verschieben des Piloten verwirft sie: Die Bewertung bleibt in der Historie als Zurücksetzung und zählt nicht mehr. Dies ist nicht der Standardweg, um einen Flug zu korrigieren, daher prüfen Sie, ob Sie dies wirklich möchten, bevor Sie fortfahren.';
 
   @override
   String matrixMoveScoresFailed(String error) {
-    return 'Die Punktzahlen konnten nicht überprüft werden, daher wurde der Pilot nicht umgezogen. $error';
+    return 'Die Bewertungen konnten nicht geprüft werden, daher wurde der Pilot nicht verschoben. $error';
   }
 
   @override
@@ -3201,11 +3203,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixMoveSourceRetired =>
-      'Dieser Pilot ist zurückgetreten und kann nicht umgezogen werden.';
+      'Dieser Pilot ist ausgeschieden und kann nicht verschoben werden.';
 
   @override
   String get matrixMoveSourceScoreLocked =>
-      'Die Punktzahl des Piloten ist gesperrt. Entsperren Sie die Punktzahl, bevor Sie den Piloten verschieben.';
+      'Die Bewertung des Piloten ist gesperrt. Entsperren Sie die Bewertung, bevor Sie den Piloten verschieben.';
 
   @override
   String matrixMoveTitle(String name) {
@@ -3213,13 +3215,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get matrixMoveWorking => 'Wird umgezogen…';
+  String get matrixMoveWorking => 'Wird verschoben…';
 
   @override
-  String get matrixMovedHeading => 'Umzüge';
+  String get matrixMovedHeading => 'Verschiebungen';
 
   @override
-  String get matrixMovedLabel => 'Umgezogen';
+  String get matrixMovedLabel => 'Verschoben';
 
   @override
   String matrixMovedLine(int round, String reason) {
@@ -3234,14 +3236,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixNetworkFirstBody =>
-      'Die Matrix wurde nicht gezogen und die Seite hat sich nicht geändert. Ihre Werte werden beibehalten.';
+      'Die Matrix wurde nicht ausgelost und die Seite hat sich nicht geändert. Ihre Werte werden beibehalten.';
 
   @override
-  String get matrixNetworkTitle => 'Server nicht erreichbar';
+  String get matrixNetworkTitle => 'Server konnte nicht erreicht werden';
 
   @override
   String matrixNeverMeets(int count) {
-    return 'Trifft nie ($count)';
+    return 'Begegnet nie ($count)';
   }
 
   @override
@@ -3251,14 +3253,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixNoMatrixIntro =>
-      'Für diesen Wettkampf wurde noch keine Flugmatrix gezogen. Ziehen Sie hier die erste Matrix; danach können Sie Runden hinzufügen und Runden ohne Punkte neu ziehen.';
+      'Für diesen Wettbewerb wurde noch keine Flugmatrix ausgelost. Lossen Sie hier die erste Matrix aus; danach können Sie Runden hinzufügen und die Runden ohne Bewertungen neu auslosen.';
 
   @override
-  String get matrixNoMatrixTitle => 'Noch keine Matrix gezogen';
+  String get matrixNoMatrixTitle => 'Noch keine Matrix ausgelost';
 
   @override
   String matrixNoPilotMatches(String query) {
-    return 'Keine Piloten-Treffer für „$query“';
+    return 'Keine Piloten entsprechen „$query“';
   }
 
   @override
@@ -3271,7 +3273,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String matrixNoteEdited(int configured) {
-    return 'Weicht vom vorgeschlagenen Wert ($configured) ab. Eine Änderung hier ändert die Wettkonfiguration nicht.';
+    return 'Weicht vom vorgeschlagenen Wert ($configured) ab. Eine Änderung hier ändert die Wettkampfkonfiguration nicht.';
   }
 
   @override
@@ -3281,7 +3283,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixNoteNoValue =>
-      'Die Wettkonfiguration hat keinen Wert. Geben Sie hier einen ein oder setzen Sie ihn in der Konfiguration.';
+      'Die Wettkampfkonfiguration hat keinen Wert. Geben Sie hier einen ein oder setzen Sie ihn in der Konfiguration.';
 
   @override
   String get matrixOpen => 'Öffnen';
@@ -3316,7 +3318,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String matrixPilotMoved(String name) {
-    return '$name wurde umgezogen.';
+    return '$name verschoben.';
   }
 
   @override
@@ -3325,16 +3327,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get matrixPilotsInDrawLabel => 'Piloten im Losverfahren';
+  String get matrixPilotsInDrawLabel => 'Piloten in der Auslosung';
 
   @override
   String matrixPilotsInDrawValue(int count, String plural) {
-    return '$count Bewertungspilot$plural';
+    return '$count bewertende Pilot$plural';
   }
 
   @override
   String matrixPilotsMatch(int count, String plural, String es) {
-    return '$count Pilot$plural Treffer$es';
+    return '$count Pilot$plural entsprechen$es';
   }
 
   @override
@@ -3349,7 +3351,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String matrixPlaceLane(String place, int lane) {
-    return '$place · L$lane';
+    return '$place · B$lane';
   }
 
   @override
@@ -3359,48 +3361,48 @@ class AppLocalizationsDe extends AppLocalizations {
   String get matrixReasonLabel => 'Grund (optional)';
 
   @override
-  String get matrixRedrawAction => 'Runden neu zeichnen';
+  String get matrixRedrawAction => 'Runden neu auslosen';
 
   @override
-  String get matrixRedrawActionBusy => 'Runden werden neu gezeichnet…';
+  String get matrixRedrawActionBusy => 'Runden werden neu ausgelost…';
 
   @override
   String get matrixRedrawAllScored =>
-      'Jede Runde hat Bewertungen, daher gibt es nichts zu neu zeichnen.';
+      'Jede Runde hat Bewertungen, daher gibt es nichts zu neu auslosen.';
 
   @override
-  String get matrixRedrawButton => 'Unbewertete Runden neu zeichnen';
+  String get matrixRedrawButton => 'Unbewertete Runden neu auslosen';
 
   @override
-  String get matrixRedrawConfirmTitle => 'Unbewertete Runden neu zeichnen?';
+  String get matrixRedrawConfirmTitle => 'Unbewertete Runden neu auslosen?';
 
   @override
   String matrixRedrawGroupLocked(int round) {
-    return 'Eine Gruppe von Runde $round ist gesperrt. Entsperren Sie sie, bevor Sie neu zeichnen.';
+    return 'Eine Gruppe der Runde $round ist gesperrt. Entsperren Sie sie vor dem Neuauslosen.';
   }
 
   @override
   String matrixRedrawIntro(String span) {
-    return 'Ersetzt die unbewerteten $span. Frühere Runden bleiben unverändert und zählen dazu, wer sich mit wem begegnet ist. Zurückgezogene Piloten werden nicht gezeichnet. Jedes Neuzeichnen verwendet einen neuen zufälligen Seed, es sei denn, Sie setzen einen unter Erweitert.';
+    return 'Ersetzt die unbewerteten $span. Frühere Runden bleiben unverändert und zählen für die Begegnungen. Ausgeschiedene Piloten werden nicht ausgelost. Jedes Neuauslosen verwendet einen neuen zufälligen Seed, es sei denn, Sie setzen einen unter Erweitert.';
   }
 
   @override
   String matrixRedrawRoundLocked(int round) {
-    return 'Runde $round ist gesperrt. Entsperren Sie sie, bevor Sie neu zeichnen.';
+    return 'Runde $round ist gesperrt. Entsperren Sie sie vor dem Neuauslosen.';
   }
 
   @override
   String matrixRedrawRoundsNote(String span) {
-    return 'Zeichnet $span anstelle der unbewerteten Runden.';
+    return 'Lost $span anstelle der unbewerteten Runden aus.';
   }
 
   @override
   String matrixRedrawRoundsRemoved(String span, String removed) {
-    return 'Zeichnet $span. $removed wird entfernt.';
+    return 'Lost $span aus. $removed werden entfernt.';
   }
 
   @override
-  String get matrixRedrawTitle => 'Unbewertete Runden neu zeichnen';
+  String get matrixRedrawTitle => 'Unbewertete Runden neu auslosen';
 
   @override
   String get matrixReload => 'Neu laden';
@@ -3420,7 +3422,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String matrixRoundLabelNotDrawn(int round) {
-    return 'Runde $round · nicht gezogen';
+    return 'Runde $round · nicht ausgelost';
   }
 
   @override
@@ -3452,7 +3454,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixRoundsConflict =>
-      'Die Matrix wurde auf dem Server geändert. Laden Sie neu, um den aktuellen Zustand zu sehen. Ihre Werte bleiben bis zum Neuladen erhalten.';
+      'Die Matrix wurde auf dem Server geändert. Laden Sie neu, um den aktuellen Stand zu sehen. Ihre Werte bleiben bis zum Neuladen erhalten.';
 
   @override
   String get matrixRoundsLabel => 'Anzahl der Runden';
@@ -3462,7 +3464,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Matrix wurde nicht geändert und die Seite hat sich nicht geändert. Ihre Werte werden beibehalten.';
 
   @override
-  String get matrixRoundsRedrawn => 'Runden neu gezeichnet.';
+  String get matrixRoundsRedrawn => 'Runden neu ausgelost.';
 
   @override
   String get matrixRoundsRejected => 'Der Server hat die Matrix nicht geändert';
@@ -3476,7 +3478,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get matrixRoundsToAdd => 'Runden zum Hinzufügen';
 
   @override
-  String get matrixRoundsToDraw => 'Runden zum Zeichnen';
+  String get matrixRoundsToDraw => 'Runden zum Auslosen';
 
   @override
   String get matrixRowHighlighted => ', hervorgehoben';
@@ -3488,7 +3490,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String matrixRowLaneShort(int lane) {
-    return 'L$lane';
+    return 'B$lane';
   }
 
   @override
@@ -3508,28 +3510,28 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get matrixSeedCopied => 'Zufallsseed kopiert.';
+  String get matrixSeedCopied => 'Zufälliger Seed kopiert.';
 
   @override
   String get matrixSeedCountHelp =>
       'Unabhängige Starts, die der Server durchführt. Das fairste Ergebnis wird beibehalten.';
 
   @override
-  String get matrixSeedCountLabel => 'Anzahl der Zufallswerte';
+  String get matrixSeedCountLabel => 'Seed-Anzahl';
 
   @override
   String get matrixSeedHelp =>
-      'Derselbe Zufallswert und dieselben Einstellungen ergeben dieselbe Matrix. Leer lassen, damit der Server einen auswählt.';
+      'Derselbe Seed und dieselben Einstellungen ergeben dieselbe Matrix. Leer lassen und der Server wählt einen aus.';
 
   @override
   String get matrixSeedHint => 'Wähle einen für mich';
 
   @override
-  String get matrixSeedLabel => 'Zufallswert';
+  String get matrixSeedLabel => 'Zufälliger Seed';
 
   @override
   String get matrixSeededOneRound =>
-      'Geseedete Runden werden nacheinander gezeichnet.';
+      'Geseedete Runden werden einzeln ausgelost.';
 
   @override
   String matrixSeededPrelimNote(int count) {
@@ -3541,31 +3543,31 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String matrixSeededRoundsText(int count) {
-    return '$count vorqualifizierte Runden mit Setzliste';
+    return '$count Vorrunden mit Seed';
   }
 
   @override
   String matrixSeededStatusDone(int rounds) {
-    return 'Geseedetes Einzel: $rounds Vorrunden, alle bewertet. Eine geseedete Runde benötigt auch offizielle Punktzahlen und aktuelle Platzierungen; der Server prüft dies beim Zeichnen.';
+    return 'Geseedetes Duell: $rounds Vorrunden, alle bewertet. Eine geseedete Runde benötigt auch offizielle Bewertungen und aktuelle Platzierungen; der Server prüft dies beim Auslosen.';
   }
 
   @override
   String matrixSeededStatusWaiting(int rounds, int missing) {
-    return 'Geseedetes Einzel: $rounds Vorrunden, $missing Flüge benötigen noch eine Punktzahl. Eine geseedete Runde kann gezeichnet werden, sobald sie offiziell ist.';
+    return 'Geseedetes Duell: $rounds Vorrunden, $missing Flüge benötigen noch eine Bewertung. Eine geseedete Runde kann ausgelost werden, sobald diese offiziell sind.';
   }
 
   @override
   String get matrixSelectAgain =>
-      'Pilot erneut auswählen oder Esc drücken, um aufzuheben.';
+      'Wählen Sie den Piloten erneut oder drücken Sie Esc zum Löschen.';
 
   @override
   String get matrixServerPrefix => 'Server: ';
 
   @override
-  String get matrixServerRejected => 'Der Server hat das Ziehen abgelehnt';
+  String get matrixServerRejected => 'Der Server hat die Auslosung abgelehnt';
 
   @override
-  String get matrixShowAllDrawn => 'Alle gezogenen Runden anzeigen';
+  String get matrixShowAllDrawn => 'Alle ausgelosten Runden anzeigen';
 
   @override
   String get matrixShowAllRounds => 'Alle Runden anzeigen';
@@ -3604,11 +3606,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matrixTeamProtectionSeededOffNote =>
-      'Aus, da die vordefinierte Reihenfolge aktiv ist.';
+      'Deaktiviert, da Seed-Reihenfolge aktiv ist.';
 
   @override
   String get matrixTeamsOutlinedNote =>
-      'Teams ab 13 verwenden umrandete Marker. Ihre Buchstaben bleiben eindeutig.';
+      'Teams 13 und höher verwenden umrandete Marker. Ihre Buchstaben bleiben eindeutig.';
 
   @override
   String get matrixTryAgain => 'Erneut versuchen';
@@ -3621,10 +3623,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get matrixUnavailableTitle => 'Matrix nicht verfügbar';
 
   @override
-  String get matrixUnmetLabel => 'Nicht angetroffene Gegner';
+  String get matrixUnmetLabel => 'Unbegegnete Gegner';
 
   @override
-  String get matrixUnmetSub => 'Paare, die sich nie treffen';
+  String get matrixUnmetSub => 'Paare, die sich nie begegnen';
 
   @override
   String get matrixValueOff => 'Aus';
@@ -3633,7 +3635,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get matrixValueOn => 'An';
 
   @override
-  String get modelsAddButton => 'Modell hinzufügen';
+  String get modelsAddButton => 'Ein Modell hinzufügen';
 
   @override
   String modelsCellCount(int count) {
@@ -3690,7 +3692,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get modelsFieldContestId => 'Wettkampf-Identifikator';
+  String get modelsFieldContestId => 'Wettbewerbskennung';
 
   @override
   String get modelsFieldContestIdHelper =>
@@ -3704,7 +3706,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get modelsFieldModelIdHelper =>
-      'Die Kennzeichnung, die der Pilot auf das Modell angebracht hat';
+      'Die Kennzeichnung, die der Pilot am Modell angebracht hat';
 
   @override
   String get modelsFieldName => 'Modellname *';
@@ -3726,7 +3728,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get modelsProfileUnavailable =>
-      'Ihre gespeicherten Modelle konnten nicht geladen werden. Sie können dennoch ein Modell eingeben.';
+      'Ihre gespeicherten Modelle konnten nicht geladen werden. Sie können trotzdem ein Modell eingeben.';
 
   @override
   String modelsRemoveEntry(String model) {
@@ -3750,21 +3752,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get panelsDescription =>
-      'Panels, die Sie ausblenden oder minimieren, wie die Matrixübersicht, bleiben auf diesem Gerät für Ihr Konto in jedem Wettbewerb so.';
+      'Panels, die Sie ausblenden oder minimieren (z. B. die Matrixübersicht), bleiben auf diesem Gerät für Ihr Konto in jedem Wettbewerb in diesem Zustand.';
 
   @override
   String get panelsHeading => 'Panels';
 
   @override
-  String get panelsResetButton => 'Panels auf Standard zurücksetzen';
+  String get panelsResetButton =>
+      'Panels auf Standardeinstellungen zurücksetzen';
 
   @override
   String get panelsResetDone =>
-      'Panels sind auf ihre Standardeinstellungen zurückgesetzt.';
+      'Die Panels wurden auf die Standardeinstellungen zurückgesetzt.';
 
   @override
   String get panelsResetSaveFailed =>
-      'Das Zurücksetzen konnte nicht gespeichert werden. Es gilt, bis Sie die App schließen.';
+      'Der Reset konnte nicht gespeichert werden. Er gilt, bis Sie die App schließen.';
 
   @override
   String get participantActionCopy => 'Einladungs-URL kopieren';
@@ -3789,7 +3792,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get participantClassNone => 'Keine Klasse';
 
   @override
-  String get participantClassNotScored => 'Nicht bewertet';
+  String get participantClassNotScored => 'Nicht gewertet';
 
   @override
   String get participantClassRequired => 'Erforderlich';
@@ -3830,7 +3833,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get participantEditorAddTitle => 'Teilnehmer hinzufügen';
 
   @override
-  String get participantEditorAddToContest => 'Zum Wettbewerb hinzufügen';
+  String get participantEditorAddToContest => 'Zu Wettbewerb hinzufügen';
 
   @override
   String participantEditorAddedSnack(String name) {
@@ -3838,7 +3841,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get participantEditorBackToWizard => 'Zurück zur Wettkampfeinrichtung';
+  String get participantEditorBackToWizard =>
+      'Zurück zur Wettbewerbseinstellung';
 
   @override
   String get participantEditorCancel => 'Abbrechen';
@@ -3864,18 +3868,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get participantEditorDiscardBody =>
-      'Ihre ungespeicherten Änderungen gehen verloren.';
+      'Ihre nicht gespeicherten Änderungen gehen verloren.';
 
   @override
   String get participantEditorDiscardClosing =>
-      'Wenn Sie die App schließen, gehen Ihre ungespeicherten Änderungen an diesem Teilnehmer verloren.';
+      'Wenn Sie die App schließen, gehen Ihre nicht gespeicherten Änderungen zu diesem Teilnehmer verloren.';
 
   @override
   String get participantEditorDiscardTitle => 'Änderungen verwerfen?';
 
   @override
   String participantEditorDuplicateAdds(String name) {
-    return 'Fügt $name zu diesem Wettkampf hinzu. Es wird nichts Neues erstellt und das, was Sie hier eingegeben haben, wird nicht gespeichert.';
+    return 'Fügt $name zu diesem Wettbewerb hinzu. Es wird nichts Neues erstellt und Ihre Eingaben hier werden nicht gespeichert.';
   }
 
   @override
@@ -3883,28 +3887,28 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vergleichen Sie die beiden und wählen Sie. Die Übereinstimmung unterscheidet nicht zwischen Groß- und Kleinschreibung.';
 
   @override
-  String get participantEditorDuplicateEntered => 'Was Sie eingegeben haben';
+  String get participantEditorDuplicateEntered => 'Ihre Eingabe';
 
   @override
   String get participantEditorDuplicateExisting => 'Bestehender Teilnehmer';
 
   @override
   String get participantEditorDuplicateLead =>
-      'Entscheidung erforderlich. Nichts wurde gespeichert.';
+      'Entscheidung erforderlich. Es wurde nichts gespeichert.';
 
   @override
   String participantEditorDuplicateNote(String name) {
-    return 'Zwei Teilnehmer können keine E-Mail-Adresse teilen. Gehen Sie zurück und geben Sie eine andere für $name ein.';
+    return 'Zwei Teilnehmer können keine gemeinsame E-Mail-Adresse haben. Gehen Sie zurück und geben Sie eine andere für $name ein.';
   }
 
   @override
   String participantEditorDuplicateOpens(String name) {
-    return 'Öffnet $name. Es wird nichts Neues erstellt und das, was Sie hier eingegeben haben, wird nicht gespeichert.';
+    return 'Öffnet $name. Es wird nichts Neues erstellt und Ihre Eingaben hier werden nicht gespeichert.';
   }
 
   @override
   String get participantEditorDuplicateTitle =>
-      'Es existiert bereits jemand mit dieser E-Mail-Adresse';
+      'Jemand mit dieser E-Mail-Adresse existiert bereits';
 
   @override
   String participantEditorEmailPrefix(String letter) {
@@ -3913,7 +3917,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get participantEditorKeepClubLocation =>
-      'Verein und Standort für den nächsten Teilnehmer beibehalten';
+      'Verein und Ort für den nächsten Teilnehmer beibehalten';
 
   @override
   String get participantEditorKeepClubLocationSub =>
@@ -3924,12 +3928,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String participantEditorKeptTitle(String name) {
-    return 'Verein und Standort aus $name beibehalten.';
+    return 'Verein und Ort wurden von $name übernommen.';
   }
 
   @override
   String get participantEditorLoadFailedTitle =>
-      'Dieser Teilnehmer konnte nicht geladen werden';
+      'Diesen Teilnehmer konnte nicht geladen werden';
 
   @override
   String get participantEditorLoading => 'Teilnehmer wird geladen';
@@ -3941,7 +3945,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get participantEditorNoClub => 'Kein Verein';
 
   @override
-  String get participantEditorNoLocation => 'Kein Standort';
+  String get participantEditorNoLocation => 'Kein Ort';
 
   @override
   String get participantEditorNoName => 'Kein Name';
@@ -3951,7 +3955,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get participantEditorResolveConflict =>
-      'Lösen Sie den Konflikt oben, um zu speichern.';
+      'Lösen Sie den oben genannten Konflikt, um zu speichern.';
 
   @override
   String get participantEditorReuseDetails =>
@@ -3966,7 +3970,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get participantEditorReviewBody =>
-      'Wählen Sie den Wert, der für jedes Feld beibehalten werden soll, das sich unterscheidet. Felder, die Sie geändert haben, beginnen mit Ihrer Version; Felder, die nur sie geändert haben, beginnen mit ihrer Version.';
+      'Wählen Sie für jedes Feld, das sich unterscheidet, den Wert, der beibehalten werden soll. Felder, die Sie geändert haben, beginnen mit Ihrer Version; Felder, die nur sie geändert haben, beginnen mit ihrer Version.';
 
   @override
   String get participantEditorReviewReload => 'Ihre Version neu laden';
@@ -3992,7 +3996,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get participantEditorSaveFailedKept =>
-      'Nichts wurde gespeichert und Ihre Eingaben bleiben erhalten, daher ist es sicher, es erneut zu versuchen.';
+      'Es wurde nichts gespeichert und Ihre Eingaben bleiben erhalten, daher können Sie es sicher erneut versuchen.';
 
   @override
   String get participantEditorSaveFailedTitle => 'Speichern fehlgeschlagen';
@@ -4005,12 +4009,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String participantEditorStaleBody(String fields, String verb) {
-    return '${fields}SMART_ARB_PH_1__ an anderer Stelle geändert. Nichts wurde gespeichert und Ihre Bearbeitungen bleiben erhalten.';
+    return '$fields$verb wurde woanders geändert. Es wurde nichts gespeichert und Ihre Änderungen bleiben erhalten.';
   }
 
   @override
   String get participantEditorStaleTitle =>
-      'Dieser Teilnehmer wurde seit dem Öffnen an anderer Stelle geändert.';
+      'Dieser Teilnehmer wurde seit dem Öffnen woanders geändert.';
 
   @override
   String participantEditorStorage(String storage) {
@@ -4049,7 +4053,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get participantEmailPrivateExplanation =>
-      'Diese Person hat nicht erlaubt, dass ihre E-Mail angezeigt wird.';
+      'Diese Person hat nicht erlaubt, dass ihre E-Mail-Adresse angezeigt wird.';
 
   @override
   String participantLeaveBody(int count, String plural, String action) {
@@ -4057,10 +4061,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get participantLeaveClosing => 'App schließen';
+  String get participantLeaveClosing => 'App wird geschlossen';
 
   @override
-  String get participantLeaveLeaving => 'Verlassen';
+  String get participantLeaveLeaving => 'Seite wird verlassen';
 
   @override
   String get participantLeaveTitle =>
@@ -4093,7 +4097,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get participantRemoveUnavailable =>
-      'Teilnehmer können in diesem Wettbewerb derzeit nicht entfernt werden.';
+      'Teilnehmer können derzeit nicht aus diesem Wettbewerb entfernt werden.';
 
   @override
   String participantRoleNotAvailable(String role) {
@@ -4182,10 +4186,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get participantsEmailPrivate =>
-      'E-Mail (privat, nur für die Zuordnung verwendet)';
+      'E-Mail (privat, nur für Zuordnung verwendet)';
 
   @override
-  String get participantsEmpty => 'Noch keine Teilnehmer vorhanden.';
+  String get participantsEmpty => 'Noch keine Teilnehmer.';
 
   @override
   String get participantsEmptyText =>
@@ -4202,7 +4206,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Teilnehmer konnten nicht geladen werden.';
 
   @override
-  String get participantsLoading => 'Lade Teilnehmer';
+  String get participantsLoading => 'Teilnehmer werden geladen';
 
   @override
   String get participantsNationalOrgId => 'ID der nationalen Organisation';
@@ -4227,7 +4231,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get participantsState => 'Bundesland/Provinz';
 
   @override
-  String get participantsTableLabel => 'Wetbewerbs Teilnehmer';
+  String get participantsTableLabel => 'Wettkampfteilnehmer';
 
   @override
   String get participantsTitle => 'Teilnehmer';
@@ -4284,7 +4288,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pilotCardsNotLoadedText =>
-      'Die QR-Codes konnten nicht geladen werden, daher werden sie auf den Karten noch nicht angezeigt. Es ist nicht nötig, sie erneut zu erstellen: Sie existieren bereits.';
+      'Die QR-Codes konnten nicht geladen werden, daher zeigen die Karten sie noch nicht. Es ist nicht nötig, sie erneut zu erstellen: Sie existieren bereits.';
 
   @override
   String get pilotCardsOfflineLead => 'Offline.';
@@ -4312,12 +4316,12 @@ class AppLocalizationsDe extends AppLocalizations {
       other: 'Keine dieser $count Karten hat noch einen QR-Code.',
       one: 'Diese Karte hat noch keinen QR-Code.',
     );
-    return '$_temp0 Piloten ohne einen können nicht scannen, um Werte einzugeben.';
+    return '$_temp0 Piloten ohne einen können nicht scannen, um Punktzahlen einzugeben.';
   }
 
   @override
   String get pilotCardsReminderOffline =>
-      'Sie sind offline, daher können Einladungen derzeit nicht gesendet werden. Bereits ausgestellte QR-Codes werden weiterhin gedruckt.';
+      'Sie sind offline, daher können Einladungen jetzt nicht gesendet werden. Bereits ausgestellte QR-Codes werden weiterhin gedruckt.';
 
   @override
   String get pilotCardsReminderSend => 'Einladungen senden und drucken';
@@ -4336,7 +4340,7 @@ class AppLocalizationsDe extends AppLocalizations {
       other: 'haben',
       one: 'hat',
     );
-    return '$missing von $_temp0 $_temp1 noch keinen QR-Code. Piloten ohne Code können keine Ergebnisse scannen.';
+    return '$missing von $_temp0 $_temp1 noch keinen QR-Code. Piloten ohne einen können nicht scannen, um Punktzahlen einzugeben.';
   }
 
   @override
@@ -4345,7 +4349,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pilotCardsReminderUnsynced =>
-      'Dieser Wettbewerb wurde noch nicht synchronisiert, daher können QR-Codes noch nicht erstellt werden.';
+      'Dieser Wettbewerb wurde nicht synchronisiert, daher können QR-Codes noch nicht erstellt werden.';
 
   @override
   String get pilotCardsReminderWithout => 'Ohne QR-Codes drucken';
@@ -4365,14 +4369,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pilotCardsSendBody =>
-      'Für jeden dieser Piloten, der noch keinen hat, werden ein Link und ein QR-Code erstellt, damit die Karten diese tragen können. Piloten mit einer hinterlegten E-Mail-Adresse erhalten ihren Link auch per E-Mail.';
+      'Für jeden dieser Piloten, der keinen hat, werden ein Link und ein QR-Code erstellt, damit die Karten sie tragen können. Piloten mit einer hinterlegten E-Mail-Adresse erhalten ihren Link auch per E-Mail.';
 
   @override
   String get pilotCardsSendConfirm => 'Einladungen senden';
 
   @override
   String get pilotCardsSendCountNote =>
-      ' — einer pro Pilot, derselbe bei jedem Nachdruck.';
+      ' — einer pro Pilot, bei jedem Nachdruck gleich.';
 
   @override
   String get pilotCardsSendTitle => 'Einladungen senden?';
@@ -4388,18 +4392,18 @@ class AppLocalizationsDe extends AppLocalizations {
       other: '$count QR-Codes',
       one: '1 QR-Code',
     );
-    return '$_temp0 wird erstellt. Das Drucken ist pausiert, bis die Codes bereit sind; Sie können weiterhin Optionen ändern.';
+    return '$_temp0 werden erstellt. Das Drucken ist pausiert, bis die Codes bereit sind; Sie können weiterhin Optionen ändern.';
   }
 
   @override
   String get pilotCardsSentLead => 'QR-Codes erstellt.';
 
   @override
-  String get pilotCardsSentText => 'Die Karten tragen sie nun.';
+  String get pilotCardsSentText => 'Die Karten tragen sie jetzt.';
 
   @override
   String get pilotCardsUnavailableLinks =>
-      'Einige Einladungen können nicht als QR-Codes angezeigt werden, da sich das Einladungsgeheimnis des Servers nach deren Ausstellung geändert hat.';
+      'Einige Einladungen können nicht als QR-Codes angezeigt werden, da das Einladungsgeheimnis des Servers nach ihrer Ausstellung geändert wurde.';
 
   @override
   String get pilotCardsUnavailableServer =>
@@ -4418,14 +4422,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pilotCardsUnsyncedText =>
-      'Dieser Wettbewerb wurde offline organisiert und wurde noch nicht synchronisiert. Synchronisieren Sie ihn zuerst, um QR-Codes zu erstellen. Karten werden ohne sie gedruckt.';
+      'Dieser Wettbewerb wurde offline organisiert und wurde nicht synchronisiert. Synchronisieren Sie ihn zuerst, um QR-Codes zu erstellen. Karten werden ohne sie gedruckt.';
 
   @override
   String get pilotImportButton => 'Piloten aus GliderScore importieren…';
 
   @override
   String get pilotImportChangedDuringReview =>
-      'Ihre Teilnehmer haben sich während Ihrer Überprüfung geändert. Prüfen Sie erneut, bevor Sie importieren.';
+      'Ihre Teilnehmer wurden während der Überprüfung geändert. Überprüfen Sie erneut, bevor Sie importieren.';
 
   @override
   String get pilotImportChoiceAdd => 'Als neu hinzufügen';
@@ -4460,8 +4464,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Piloten haben kein erkanntes Land.',
-      one: '1 Pilot hat kein erkanntes Land.',
+      other: '$count Piloten haben kein anerkanntes Land.',
+      one: '1 Pilot hat kein anerkanntes Land.',
     );
     return '$_temp0';
   }
@@ -4476,7 +4480,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String pilotImportDroppedDetails(String columns) {
-    return 'Nicht importiert, da Teilnehmer dafür keinen Platz haben: $columns.';
+    return 'Nicht importiert, da Teilnehmer keinen Platz dafür haben: $columns.';
   }
 
   @override
@@ -4485,7 +4489,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String pilotImportFailed(String reason) {
-    return 'Der Import ist fehlgeschlagen. $reason';
+    return 'Der Import hat nicht funktioniert. $reason';
   }
 
   @override
@@ -4517,11 +4521,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pilotImportLinkReview =>
-      'Warten auf Ihre Entscheidung in der Kontosynchronisierung: Zwei Geräte haben diesen Piloten mit verschiedenen Teilnehmern verknüpft.';
+      'Warten auf Ihre Entscheidung in der Kontosynchronisation: Zwei Geräte haben diesen Piloten mit verschiedenen Teilnehmern verknüpft.';
 
   @override
   String get pilotImportLinkReviewPending =>
-      'Ein Pilot in diesem Import wurde auf zwei Geräten mit verschiedenen Teilnehmern verknüpft. Entscheiden Sie über die Verknüpfung in der Kontosynchronisierung und prüfen Sie dann erneut.';
+      'Ein Pilot in diesem Import wurde auf zwei Geräten mit verschiedenen Teilnehmern verknüpft. Entscheiden Sie die Verknüpfung in der Kontosynchronisation und überprüfen Sie dann erneut.';
 
   @override
   String pilotImportLinkedTo(String name) {
@@ -4534,7 +4538,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pilotImportManagedElsewhereNow =>
-      'Ein anderer Computer verwaltet jetzt die gespeicherten Pilotenverknüpfungen, daher wurde nichts gespeichert. Prüfen Sie erneut und importieren Sie dann ohne gespeicherte Verknüpfungen.';
+      'Ein anderer Computer verwaltet jetzt die gespeicherten Pilotenverknüpfungen, daher wurde nichts gespeichert. Überprüfen Sie erneut und importieren Sie dann ohne gespeicherte Verknüpfungen.';
 
   @override
   String pilotImportMaybeHeading(int count) {
@@ -4543,7 +4547,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pilotImportMaybeHint =>
-      'Link fügt fehlende Details aus GliderScore zum gewählten Teilnehmer hinzu. Namen und Registrierungsnummern werden nie überschrieben.';
+      'Verknüpfen fügt fehlende Details aus GliderScore zum gewählten Teilnehmer hinzu. Namen und Registrierungsnummern werden nie überschrieben.';
 
   @override
   String pilotImportNewHeading(int count) {
@@ -4623,7 +4627,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pilotImportUnavailable =>
-      'Import aus GliderScore ist auf diesem Computer nicht verfügbar.';
+      'Importieren aus GliderScore ist auf diesem Computer nicht verfügbar.';
 
   @override
   String pilotImportUpdateHeading(int count) {
@@ -4637,23 +4641,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pilotImportWithoutLinks =>
-      'Import ohne gespeicherte Verknüpfungen';
+      'Importieren ohne gespeicherte Verknüpfungen';
 
   @override
   String get pilotImportWithoutLinksActive =>
-      'Import ohne gespeicherte Verknüpfungen: Bestätigen Sie unten jede Übereinstimmung. Die gespeicherten Verknüpfungen bleiben unverändert.';
+      'Importieren ohne gespeicherte Verknüpfungen: Bestätigen Sie jede Übereinstimmung unten. Die gespeicherten Verknüpfungen bleiben unverändert.';
 
   @override
   String get pilotLinkReviewChanged =>
-      'Die Verknüpfung dieses Piloten hat sich während Ihrer Überprüfung geändert. Der Vergleich wurde aktualisiert; treffen Sie erneut eine Entscheidung.';
+      'Die Verknüpfung dieses Piloten wurde während der Überprüfung geändert. Der Vergleich wird aktualisiert; entscheiden Sie erneut.';
 
   @override
   String get pilotLinkReviewIntro =>
-      'Zwei Geräte haben diesen Piloten mit verschiedenen Teilnehmern verknüpft. Wählen Sie den Teilnehmer aus, mit dem dieser Pilot auf jedem Gerät verknüpft ist.';
+      'Zwei Geräte haben diesen Piloten mit verschiedenen Teilnehmern verknüpft. Wählen Sie den Teilnehmer, mit dem dieser Pilot auf jedem Gerät verknüpft ist.';
 
   @override
   String pilotLinkReviewKeep(String name) {
-    return '$name behalten';
+    return '$name beibehalten';
   }
 
   @override
@@ -4696,7 +4700,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get publicDialogBody =>
-      'Die Ergebnisse werden auf der öffentlichen Website aufgelistet, wo sie jeder finden kann.';
+      'Die Ergebnisse werden auf der öffentlichen Website gelistet, wo sie jeder finden kann.';
 
   @override
   String get publicDialogConfirm => 'Öffentlich machen';
@@ -4717,7 +4721,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get publicationActionPublish => 'Ergebnisse veröffentlichen';
 
   @override
-  String get publicationActionRequestDelisting => 'Delisting anfordern';
+  String get publicationActionRequestDelisting => 'Entfernung anfordern';
 
   @override
   String get publicationActionRetry => 'Erneut versuchen';
@@ -4727,27 +4731,27 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get publicationActionWithdrawDelisting =>
-      'Delisting-Anforderung zurückziehen';
+      'Entfernungsanfrage zurückziehen';
 
   @override
   String get publicationCardTitle => 'Veröffentlichung';
 
   @override
-  String get publicationChangePolicy => 'Ändern in der Konfiguration';
+  String get publicationChangePolicy => 'Änderung in der Konfiguration';
 
   @override
-  String get publicationDelistRequestedDone => 'Delisting angefordert.';
+  String get publicationDelistRequestedDone => 'Entfernung angefordert.';
 
   @override
   String get publicationDelistWithdrawnDone =>
-      'Delisting-Anforderung zurückgezogen.';
+      'Entfernungsanfrage zurückgezogen.';
 
   @override
   String get publicationDialogCancel => 'Abbrechen';
 
   @override
   String get publicationFailDelisted =>
-      'Diese Veröffentlichung wurde delistet und kann nicht mehr geändert werden.';
+      'Diese Veröffentlichung wurde entfernt und kann nicht mehr geändert werden.';
 
   @override
   String get publicationFailNetwork =>
@@ -4759,7 +4763,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get publicationFailNotPublic =>
-      'Delisting kann nur für eine öffentliche Veröffentlichung angefordert werden.';
+      'Eine Entfernung kann nur für eine öffentliche Veröffentlichung angefordert werden.';
 
   @override
   String get publicationFailNotReady =>
@@ -4767,15 +4771,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get publicationFailNotSynced =>
-      'Der Server hat diesen Wettbewerb noch nicht. Warten Sie, bis er synchronisiert ist, und veröffentlichen Sie dann erneut.';
+      'Der Server hat diesen Wettbewerb noch nicht. Warten Sie auf die Synchronisierung und veröffentlichen Sie erneut.';
 
   @override
   String get publicationFailNothingPending =>
-      'Es gibt keine ausstehende Delisting-Anforderung mehr.';
+      'Es liegt keine ausstehende Entfernungsanfrage mehr vor.';
 
   @override
   String get publicationFailOther =>
-      'Die Veröffentlichung ist fehlgeschlagen. Versuchen Sie es erneut.';
+      'Veröffentlichung fehlgeschlagen. Versuchen Sie es erneut.';
 
   @override
   String get publicationFailSignIn =>
@@ -4798,11 +4802,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Server veröffentlicht keine Wettbewerbe.';
 
   @override
-  String get publicationNeedsConnection => 'Benötigt eine Verbindung.';
+  String get publicationNeedsConnection => 'Erfordert eine Verbindung.';
 
   @override
   String get publicationNotCompletedHint =>
-      'Sie können jederzeit veröffentlichen. Die meisten Leiter veröffentlichen erst, wenn der Wettbewerb abgeschlossen ist.';
+      'Sie können jederzeit veröffentlichen. Die meisten Leiter veröffentlichen, sobald der Wettbewerb abgeschlossen ist.';
 
   @override
   String publicationPageCopyNumber(String number) {
@@ -4811,7 +4815,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String publicationPageDelistPending(String time) {
-    return 'Delisting angefordert $time. Ein Systemadministrator wird entscheiden.';
+    return 'Entfernung angefordert $time. Ein Systemadministrator wird entscheiden.';
   }
 
   @override
@@ -4824,7 +4828,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get publicationPageHistoryByDirector =>
-      'Von einem Leiter veröffentlicht';
+      'Veröffentlicht von einem Leiter';
 
   @override
   String get publicationPageHistoryByYou => 'Von Ihnen veröffentlicht';
@@ -4835,18 +4839,18 @@ class AppLocalizationsDe extends AppLocalizations {
     String revision,
     String time,
   ) {
-    return 'Kopie $number, von Wettbewerbsrevision $revision, $time';
+    return 'Kopie $number, aus Wettbewerbsrevision $revision, $time';
   }
 
   @override
   String get publicationPageHistoryFailed =>
-      'Die Veröffentlichungshistorie konnte nicht gelesen werden.';
+      'Der Veröffentlichungsverlauf konnte nicht gelesen werden.';
 
   @override
-  String get publicationPageHistoryTitle => 'Veröffentlichungshistorie';
+  String get publicationPageHistoryTitle => 'Veröffentlichungsverlauf';
 
   @override
-  String get publicationPageLatestCopy => 'Aktuell veröffentlichte Kopie';
+  String get publicationPageLatestCopy => 'Zuletzt veröffentlichte Kopie';
 
   @override
   String get publicationPageLoadFailed =>
@@ -4857,16 +4861,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String publicationPagePublishedAt(String time) {
-    return 'Veröffentlicht am $time';
+    return 'Veröffentlicht $time';
   }
 
   @override
   String get publicationPolicyAutomatic =>
-      'Öffentliche Updates: automatisch nach jeder Punktzahl.';
+      'Öffentliche Updates: automatisch nach jeder Wertung.';
 
   @override
   String get publicationPolicyManual =>
-      'Öffentliche Updates: nur wenn Sie veröffentlichen.';
+      'Öffentliche Updates: nur bei Veröffentlichung.';
 
   @override
   String get publicationPolicyRoundCompletion =>
@@ -4890,7 +4894,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get publicationScopeUnpublished =>
-      'Durch die Veröffentlichung wird eine Kopie der Ergebnisse auf der öffentlichen Website platziert. Sie beginnt als nicht gelistet: Nur Personen mit dem Link können sie sehen.';
+      'Beim Veröffentlichen wird eine Kopie der Ergebnisse auf der öffentlichen Website abgelegt. Es beginnt als Nicht gelistet: Nur Personen mit dem Link können es sehen.';
 
   @override
   String get publicationSignInReason =>
@@ -4903,7 +4907,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String publicationStatePublishedDelistPending(String visibility) {
-    return 'Veröffentlicht, $visibility. Delisting angefordert.';
+    return 'Veröffentlicht, $visibility. Entfernung angefordert.';
   }
 
   @override
@@ -4924,14 +4928,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get publicationUnknownReason =>
-      'Die Veröffentlichung konnte nicht gelesen werden, daher wird ihr Status nicht angezeigt.';
+      'Die Veröffentlichung konnte nicht gelesen werden, daher wird ihr Zustand nicht angezeigt.';
 
   @override
   String get publicationVisibilityDelisted => 'Entfernt';
 
   @override
   String publicationVisibilityDone(String visibility) {
-    return 'Die Sichtbarkeit ist jetzt $visibility.';
+    return 'Sichtbarkeit ist jetzt $visibility.';
   }
 
   @override
@@ -4991,10 +4995,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportCardNeedsMatrix => 'Benötigt eine Matrix';
 
   @override
-  String get reportCardNeedsScores => 'Benötigt Ergebnisse';
+  String get reportCardNeedsScores => 'Benötigt Scores';
 
   @override
-  String get reportCardNoScoresNeeded => 'Keine Ergebnisse erforderlich';
+  String get reportCardNoScoresNeeded => 'Keine Scores erforderlich';
 
   @override
   String get reportCardOpen => 'Öffnen';
@@ -5007,7 +5011,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportOptionsDescription =>
-      'Berichtsoptionen werden jedes Mal gespeichert, wenn Sie sie ändern. Sie können sie alle auf die Standardeinstellungen zurücksetzen.';
+      'Die Berichtsoptionen werden jedes Mal gespeichert, wenn Sie sie ändern. Sie können alle auf die Standardeinstellungen zurücksetzen.';
 
   @override
   String get reportOptionsHeading => 'Berichtsoptionen';
@@ -5017,11 +5021,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportOptionsResetDone =>
-      'Berichtsoptionen sind auf ihre Standardeinstellungen zurückgesetzt.';
+      'Die Berichtsoptionen wurden auf die Standardeinstellungen zurückgesetzt.';
 
   @override
   String get reportOptionsResetSaveFailed =>
-      'Das Zurücksetzen konnte nicht gespeichert werden.';
+      'Der Reset konnte nicht gespeichert werden.';
 
   @override
   String get reportsBuiltFrom => 'Berichte werden erstellt aus';
@@ -5059,12 +5063,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String reportsOfflinePending(int count, String change) {
-    return 'Basierend auf lokalen Daten, ${count}SMART_ARB_PH_1__ noch nicht synchronisiert.';
+    return 'Basierend auf lokalen Daten, $count$change wurden noch nicht synchronisiert.';
   }
 
   @override
-  String get reportsOfflineSuffix =>
-      'Berichte zeigen, was auf diesem Gerät vorhanden ist.';
+  String get reportsOfflineSuffix => 'Berichte zeigen, was dieses Gerät hat.';
 
   @override
   String get reportsOpenSync => 'Synchronisierung öffnen';
@@ -5075,18 +5078,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get reportsResultStatusLead => 'Aktuell erstellte Ranglisten wären';
+  String get reportsResultStatusLead => 'Aktuell erstellte Platzierungen wären';
 
   @override
   String get reportsUnavailableBody =>
-      'Die Berichtsliste benötigt die Matrix und die Ergebnisse des Wettbewerbs, die weder von diesem Gerät noch vom Server geladen werden konnten. Es hat sich nichts geändert.';
+      'Die Berichtsliste benötigt die Matrix und Scores des Wettbewerbs, und sie konnten nicht von diesem Gerät oder dem Server geladen werden. Es hat sich nichts geändert.';
 
   @override
   String get reportsUnavailableRetry => 'Erneut versuchen';
 
   @override
   String get reportsUnavailableTitle =>
-      'Daten dieses Wettbewerbs können nicht gelesen werden';
+      'Die Daten dieses Wettbewerbs können nicht gelesen werden';
 
   @override
   String get resultStatusHelpButton => 'Was bedeuten diese?';
@@ -5100,26 +5103,26 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get resultStatusOfficial =>
-      'Jede Runde bis zur letzten angezeigten Runde ist abgeschlossen: Jeder Pilot hat ein offizielles Ergebnis und es sind keine Prüfungen offen. Gedruckte Seiten tragen keinen Stempel.';
+      'Jede Runde bis zur letzten angezeigten Runde ist abgeschlossen: Jeder Pilot hat einen offiziellen Score und es sind keine Bewertungen offen. Gedruckte Seiten tragen keinen Stempel.';
 
   @override
   String get resultStatusPreliminary =>
-      'Eine Runde bis zur letzten angezeigten Runde hat ein fehlendes Ergebnis, ein noch nicht als offiziell markiertes Ergebnis oder eine offene Prüfung. Jede Seite ist mit VORLÄUFIG gestempelt.';
+      'Eine Runde bis zur letzten angezeigten Runde hat einen fehlenden Score, einen Score, der noch nicht als offiziell markiert wurde, oder eine offene Bewertung. Jede Seite ist mit VORLÄUFIG gestempelt.';
 
   @override
   String resultsCardHidden(int round, String time) {
-    return 'Versteckt bis Runde $round, endet um $time';
+    return 'Ausgeblendet bis Runde $round, endet um $time';
   }
 
   @override
   String get resultsCardHiddenMessage =>
-      'Ergebnisse versteckt. Sie werden nach 24 Stunden wieder angezeigt, oder wenn Sie sie anzeigen oder der Wettbewerb abgeschlossen ist.';
+      'Ergebnisse ausgeblendet. Sie werden nach 24 Stunden wieder angezeigt, wenn Sie sie anzeigen oder der Wettbewerb abgeschlossen ist.';
 
   @override
-  String get resultsCardHide => 'Ergebnisse verstecken';
+  String get resultsCardHide => 'Ergebnisse ausblenden';
 
   @override
-  String get resultsCardHideBusy => 'Verstecke…';
+  String get resultsCardHideBusy => 'Wird ausgeblendet…';
 
   @override
   String get resultsCardNeedsConnection => 'Verbindung erforderlich.';
@@ -5129,11 +5132,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get resultsCardNotRunning =>
-      'Ergebnisse können nur während des laufenden Wettbewerbs versteckt werden.';
+      'Ergebnisse können nur ausgeblendet werden, während der Wettbewerb läuft.';
 
   @override
   String resultsCardRemaining(String time) {
-    return 'Noch $time bis die Ergebnisse wieder sichtbar sind.';
+    return '$time bis die Ergebnisse wieder angezeigt werden.';
   }
 
   @override
@@ -5160,17 +5163,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get resultsCardScopeHidden =>
-      'Gesamtpunkte und Platzierungen sind auf der öffentlichen Website und in den Ansichten der Teilnehmer versteckt. Das Verstecken endet automatisch 24 Stunden nach der Aktivierung oder bei Abschluss des Wettbewerbs. Das Anzeigen der Ergebnisse beendet es sofort.';
+      'Gesamtpunktzahlen und Platzierungen sind von der öffentlichen Website und den Teilnehmeransichten ausgeblendet. Das Ausblenden endet automatisch 24 Stunden nach der Aktivierung oder wenn der Wettbewerb abgeschlossen ist. Das Anzeigen der Ergebnisse beendet es sofort.';
 
   @override
   String get resultsCardScopeVisible =>
-      'Das Verstecken entfernt Gesamtpunkte und Platzierungen von der öffentlichen Website und den Ansichten der Teilnehmer. Rundenergebnisse bleiben sichtbar.';
+      'Durch das Ausblenden werden die Gesamtpunktzahlen und Platzierungen von der öffentlichen Website und den Teilnehmeransichten entfernt. Rundenergebnisse bleiben sichtbar.';
 
   @override
   String get resultsCardShow => 'Ergebnisse anzeigen';
 
   @override
-  String get resultsCardShowBusy => 'Zeige…';
+  String get resultsCardShowBusy => 'Wird angezeigt…';
 
   @override
   String get resultsCardShownMessage => 'Ergebnisse sind wieder sichtbar.';
@@ -5179,7 +5182,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get resultsCardVisible => 'Sichtbar';
 
   @override
-  String get resultsCardWhat => 'Verstecken von Ergebnissen';
+  String get resultsCardWhat => 'Ausblenden der Ergebnisse';
 
   @override
   String get rolesBackToRoles => 'Zurück zu den Rollen';
@@ -5216,7 +5219,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get rolesInUseExplanation =>
-      'Eine Rolle, die von Teilnehmern verwendet wird, kann nicht gelöscht werden. Weisen Sie diese Teilnehmer zuerst einer anderen Rolle zu.';
+      'Eine Rolle, die Teilnehmer haben, kann nicht gelöscht werden. Weisen Sie diese Teilnehmer zuerst einer anderen Rolle zu.';
 
   @override
   String get rolesInUseTooltip => 'In Verwendung, kann nicht gelöscht werden';
@@ -5237,7 +5240,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get rolesNew => 'Neue Rolle';
 
   @override
-  String get rolesNoScores => 'Keine Punkte';
+  String get rolesNoScores => 'Keine Punktzahlen';
 
   @override
   String get rolesNonFlier => 'Nicht-Flieger';
@@ -5256,10 +5259,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get rolesPilotExplanation =>
-      'Die Pilotenrolle ist festgelegt. Jeder Teilnehmer beginnt als Pilot, und nur Piloten fliegen und erhalten Punkte, daher kann sie nicht umbenannt oder gelöscht werden.';
+      'Die Pilotenrolle ist festgelegt. Jeder Teilnehmer beginnt als Pilot, und nur Piloten fliegen und erhalten Punktzahlen, daher kann sie nicht umbenannt oder gelöscht werden.';
 
   @override
-  String get rolesReceivesScores => 'Erhält Punkte';
+  String get rolesReceivesScores => 'Erhält Punktzahlen';
 
   @override
   String get rolesRename => 'Rolle umbenennen';
@@ -5268,7 +5271,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get rolesRenameButton => 'Umbenennen';
 
   @override
-  String get rolesScores => 'Punkte';
+  String get rolesScores => 'Punktzahlen';
 
   @override
   String get rolesSystemExplanation =>
@@ -5284,7 +5287,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get rolesType => 'Typ';
 
   @override
-  String get rolesUsageEmpty => 'Kein Wettbewerb verwendet diese Rolle noch.';
+  String get rolesUsageEmpty => 'Noch kein Wettbewerb verwendet diese Rolle.';
 
   @override
   String rolesUsageItem(String contest, int count) {
@@ -5299,7 +5302,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String rolesUsageLoadFailed(String error) {
-    return 'Verwendung konnte nicht geladen werden. $error';
+    return 'Nutzung konnte nicht geladen werden. $error';
   }
 
   @override
@@ -5309,19 +5312,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get rolesYourRole => 'Ihre Rolle';
 
   @override
-  String get scoreAcceptedAutomatically => 'Offiziell · automatisch';
+  String get scoreAcceptedAutomatically => 'Offiziell · auto';
 
   @override
   String get scoreAdoptionWaiting =>
-      'Als offiziell markieren ist in der Warteschlange';
+      'Markierung als offiziell ist in der Warteschlange';
 
   @override
   String get scoreAutomaticLocked =>
-      'Offiziell (automatisch). Diese Punktzahl ist gesperrt.';
+      'Offiziell (auto). Dieser Punktwert ist gesperrt.';
 
   @override
   String get scoreAutomaticNote =>
-      'Bestätigen, um die Überprüfung abzuschließen.';
+      'Bestätigen Sie, um die Überprüfung zu schließen.';
 
   @override
   String scoreCheckClean(int count) {
@@ -5346,16 +5349,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreConfirmChanged =>
-      'Nicht bestätigt: Die Punktzahl hat sich seit dem Öffnen dieser Zeile geändert. Prüfen Sie die angezeigten Werte und bestätigen Sie erneut.';
+      'Nicht bestätigt: Der Punktwert wurde seit dem Öffnen dieser Zeile geändert. Prüfen Sie die angezeigten Werte und bestätigen Sie erneut.';
 
   @override
   String scoreConfirmQueued(String pilot) {
-    return 'Bestätigung für $pilot ist in der Warteschlange und wird entschieden, wenn dieses Gerät synchronisiert wird.';
+    return 'Bestätigung für $pilot ist in der Warteschlange und wird entschieden, wenn dieses Gerät synchronisiert.';
   }
 
   @override
   String get scoreConfirmQueuedNote =>
-      'Bestätigung ist in der Warteschlange; der Dienst entscheidet, wenn dieses Gerät synchronisiert wird.';
+      'Bestätigung ist in der Warteschlange; der Dienst entscheidet, wenn dieses Gerät synchronisiert.';
 
   @override
   String scoreConfirmRefused(String message) {
@@ -5364,19 +5367,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreConfirmReloadFailed =>
-      'Nicht bestätigt: Die Punktzahl hat sich geändert und die neueren Werte konnten nicht gelesen werden. Aktualisieren Sie, um sie anzuzeigen.';
+      'Nicht bestätigt: Der Punktwert wurde geändert und die neueren Werte konnten nicht gelesen werden. Aktualisieren Sie, um sie anzuzeigen.';
 
   @override
   String scoreConfirmTooltip(String pilot) {
-    return 'Automatisch akzeptierte Punktzahl von $pilot als Entscheidung des Leiters bestätigen.';
+    return 'Den automatisch akzeptierten Punktwert von $pilot als Entscheidung des Leiters bestätigen.';
   }
 
   @override
   String get scoreConfirmTryAgain =>
-      'Konnte nicht bestätigt werden. Der Server war beschäftigt oder nicht erreichbar, daher wurde die Bestätigung möglicherweise nicht aufgezeichnet. Prüfen Sie die Zeile und versuchen Sie es erneut.';
+      'Konnte nicht bestätigt werden. Der Server war beschäftigt oder nicht erreichbar, daher wurde die Bestätigung möglicherweise aufgezeichnet oder nicht. Prüfen Sie die Zeile und versuchen Sie es erneut.';
 
   @override
-  String get scoreConfirmWaiting => 'Bestätigung ist in der Warteschlange';
+  String get scoreConfirmWaiting => 'Bestätigung in der Warteschlange';
 
   @override
   String get scoreConfirmZero => 'Null bestätigen';
@@ -5397,42 +5400,42 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String scoreDiscardDone(String pilot) {
-    return 'Punkte für $pilot verworfen.';
+    return 'Punktwert für $pilot verworfen.';
   }
 
   @override
   String get scoreDiscardFailed =>
-      'Die Punkte konnten nicht verworfen werden. Aktualisieren Sie und versuchen Sie es erneut.';
+      'Der Punktwert konnte nicht verworfen werden. Aktualisieren Sie und versuchen Sie es erneut.';
 
   @override
-  String get scoreDiscardMenu => 'Punkte verwerfen';
+  String get scoreDiscardMenu => 'Punktwert verwerfen';
 
   @override
   String scoreDiscardMessage(String pilot, int round, int group) {
-    return 'Punkte für $pilot in Runde $round, Gruppe $group löschen? Der Flug wird als ungewertet angezeigt.';
+    return 'Punktwert für $pilot in Runde $round, Gruppe $group löschen? Der Flug wird als unbewertet angezeigt.';
   }
 
   @override
   String get scoreDiscardOfficial =>
-      'Diese Punkte wurden als offiziell markiert.';
+      'Dieser Punktwert wurde als offiziell markiert.';
 
   @override
   String scoreDiscardQueued(String pilot) {
-    return 'Verwerfung für $pilot angefordert. Die Punkte werden gelöscht, wenn der Wettkampfdienst sie akzeptiert.';
+    return 'Verwerfen angefordert für $pilot. Der Punktwert wird gelöscht, wenn der Wettbewerbsdienst es akzeptiert.';
   }
 
   @override
-  String get scoreDiscardTitle => 'Punkte verwerfen?';
+  String get scoreDiscardTitle => 'Punktwert verwerfen?';
 
   @override
   String get scoreEnterHint =>
-      'Enter geht weiter. Enter bei der Strafe speichert und öffnet den nächsten Piloten.';
+      'Enter geht weiter. Enter auf der Strafe speichert und öffnet den nächsten Piloten.';
 
   @override
-  String get scoreFixToSave => 'Korrektur zum Speichern';
+  String get scoreFixToSave => 'Korrigieren zum Speichern';
 
   @override
-  String get scoreFlagLateLanding => 'Verspätete Landung';
+  String get scoreFlagLateLanding => 'Späte Landung';
 
   @override
   String get scoreFlagMotorRestart => 'Motorneustart';
@@ -5452,14 +5455,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreFlightPenaltyTitle => 'Flugstrafe';
 
   @override
-  String get scoreGroupLabel => 'Gruppenpunkte';
+  String get scoreGroupLabel => 'Gruppenpunktwert';
 
   @override
   String get scoreHeightLabel => 'Starthöhe (m)';
 
   @override
   String scoreHighLaunch(int height) {
-    return '$height m ist ein hoher Start. Ist das korrekt? Sie können es trotzdem speichern.';
+    return '$height m ist eine hohe Starthöhe. Ist das korrekt? Sie können trotzdem speichern.';
   }
 
   @override
@@ -5501,7 +5504,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreHistoryEmpty => 'Es wurden noch keine Punkte eingegeben.';
 
   @override
-  String get scoreHistoryGroupTitle => 'Gruppenhistorie';
+  String get scoreHistoryGroupTitle => 'Gruppenverlauf';
 
   @override
   String scoreHistoryMadeOfficialBy(String who) {
@@ -5509,7 +5512,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get scoreHistoryMenu => 'Punkthistorie';
+  String get scoreHistoryMenu => 'Punktverlauf';
 
   @override
   String get scoreHistoryNotAdopted => 'Nicht übernommen';
@@ -5540,12 +5543,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String scoreHistoryTimesZone(String zone) {
-    return 'Die Zeiten sind in der Zeitzone des Wettbewerbs ($zone).';
+    return 'Zeiten sind in der Wettbewerbszeitzone ($zone).';
   }
 
   @override
   String scoreHistoryTitle(String pilot) {
-    return 'Punkthistorie · $pilot';
+    return 'Punktverlauf · $pilot';
   }
 
   @override
@@ -5566,25 +5569,25 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreLandingFollows =>
-      'Folgt dem Feld „Landung“ · Punkte der Tabelle eingeben, ↑↓ zum Schalten';
+      'Folgt dem Feld „Landung“ · Tabellenpunkte eingeben, ↑↓ zum Schalten';
 
   @override
   String get scoreLandingHeading => 'Landung';
 
   @override
-  String get scoreLandingLabel => 'Landung (Pkt.)';
+  String get scoreLandingLabel => 'Landung (Pkt)';
 
   @override
-  String get scoreLandingLate => '0 · verspätet';
+  String get scoreLandingLate => '0 · spät';
 
   @override
   String scoreLandingSelected(String display, int points) {
-    return '$display · $points Pkt.';
+    return '$display · $points Pkt';
   }
 
   @override
   String scoreLandingTypeHint(String hint) {
-    return 'Tabelle-Punkte eingeben: $hint';
+    return 'Tabellenpunkte eingeben: $hint';
   }
 
   @override
@@ -5594,22 +5597,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreLateLandingNote => 'Landungsbonus wird nicht vergeben.';
 
   @override
-  String get scoreLoadFailed => 'Die Punktzahlen konnten nicht geladen werden.';
+  String get scoreLoadFailed => 'Die Punkte konnten nicht geladen werden.';
 
   @override
-  String get scoreLoading => 'Punktzahlen werden geladen';
+  String get scoreLoading => 'Punkte werden geladen';
 
   @override
   String get scoreLockedLater =>
-      'Gesperrte Punkte korrigieren · Spätere Freigabe';
+      'Gesperrten Punktwert korrigieren · Spätere Version';
 
   @override
   String scoreMarkAllChanged(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Zeilen haben sich seit dem Öffnen geändert.',
-      one: '1 Zeile hat sich seit dem Öffnen geändert.',
+      other: '$count Zeilen wurden seit dem Öffnen geändert.',
+      one: '1 Zeile wurde seit dem Öffnen geändert.',
     );
     return '$_temp0';
   }
@@ -5627,7 +5630,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreMarkAllNoneValid =>
-      'Keine Zeile ist bereit, als offiziell markiert zu werden. Speichern oder ändern Sie bearbeitete Zeilen, warten Sie auf ein laufendes Speichern oder öffnen Sie zuerst eine Prüfung.';
+      'Keine Zeile ist bereit, als offiziell markiert zu werden. Speichern oder verwerfen Sie bearbeitete Zeilen, warten Sie auf ein laufendes Speichern oder öffnen Sie zuerst eine Überprüfung.';
 
   @override
   String get scoreMarkAllNothing => 'Nichts wurde als offiziell markiert.';
@@ -5707,8 +5710,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Zeilen mit einer offenen Prüfung werden ausgelassen.',
-      one: '1 Zeile mit einer offenen Prüfung wird ausgelassen.',
+      other: '$count Zeilen mit einer offenen Überprüfung werden ausgelassen.',
+      one: '1 Zeile mit einer offenen Überprüfung wird ausgelassen.',
     );
     return '$_temp0';
   }
@@ -5719,8 +5722,8 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count Zeilen, die bereits auf die Synchronisierung warten, werden ausgelassen.',
-      one: '1 Zeile, die bereits auf die Synchronisierung wartet, wird ausgelassen.',
+          '$count Zeilen warten bereits auf die Synchronisierung und werden ausgelassen.',
+      one: '1 Zeile wartet bereits auf die Synchronisierung und wird ausgelassen.',
     );
     return '$_temp0';
   }
@@ -5730,7 +5733,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreMarkOfficialChanged =>
-      'Nicht als offiziell markiert: Die Eingabe des Piloten oder der Punkt hat sich seit dem Öffnen dieser Zeile geändert. Prüfen Sie die angezeigten Werte und markieren Sie sie erneut als offiziell.';
+      'Nicht als offiziell markiert: Die Eingabe des Piloten oder der Punktwert wurde seit dem Öffnen dieser Zeile geändert. Prüfen Sie die angezeigten Werte und markieren Sie sie erneut als offiziell.';
 
   @override
   String get scoreMarkOfficialClosed =>
@@ -5738,7 +5741,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreMarkOfficialEdited =>
-      'Speichern oder Ihre Änderungen rückgängig machen.';
+      'Speichern oder verwerfen Sie zuerst Ihre Änderungen.';
 
   @override
   String scoreMarkOfficialFailed(String message) {
@@ -5746,11 +5749,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get scoreMarkOfficialMarking => 'Wird markiert…';
+  String get scoreMarkOfficialMarking => 'Wird als offiziell markiert…';
 
   @override
   String scoreMarkOfficialQueued(String pilot) {
-    return 'Als offiziell markieren für $pilot ist in der Warteschlange und wird geprüft, wenn dieses Gerät synchronisiert.';
+    return 'Die Markierung als offiziell für $pilot ist in der Warteschlange und wird überprüft, wenn dieses Gerät synchronisiert.';
   }
 
   @override
@@ -5767,14 +5770,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreMarkOfficialReloadFailed =>
-      'Nicht als offiziell markiert: Die Eingabe des Piloten oder der Punkt hat sich geändert und die neueren Werte konnten nicht gelesen werden. Aktualisieren Sie, um sie zu sehen.';
+      'Nicht als offiziell markiert: Die Eingabe des Piloten oder der Punktwert wurde geändert und die neueren Werte konnten nicht gelesen werden. Aktualisieren Sie, um sie anzuzeigen.';
 
   @override
   String get scoreMarkOfficialRetry => 'Erneut versuchen';
 
   @override
   String scoreMarkOfficialTooltip(String pilot) {
-    return 'Eingabe von $pilot als offiziellen Punkt akzeptieren.';
+    return 'Die Eingabe von $pilot als offiziellen Punktwert akzeptieren.';
   }
 
   @override
@@ -5783,7 +5786,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreMarkOfficialWaiting =>
-      'In der Warteschlange; der Dienst entscheidet darüber, wenn dieses Gerät synchronisiert.';
+      'In der Warteschlange; der Dienst entscheidet, wenn dieses Gerät synchronisiert.';
 
   @override
   String scoreMoreTooltip(String pilot) {
@@ -5795,16 +5798,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreMotorRestartNonDroppable =>
-      'Wird mit 0 Punkten bewertet, und die Null kann nicht gestrichen werden.';
+      'Bewertet mit 0, und die Null kann nicht verworfen werden.';
 
   @override
-  String get scoreMotorRestartZero => 'Wird mit 0 Punkten bewertet.';
+  String get scoreMotorRestartZero => 'Bewertet mit 0.';
 
   @override
   String get scoreNoAltitude => 'Keine Höhe aufgezeichnet';
 
   @override
-  String get scoreNoAltitudeNote => 'Wird mit 0 Punkten bewertet.';
+  String get scoreNoAltitudeNote => 'Bewertet mit 0.';
 
   @override
   String get scoreNoApiClient => 'Kein API-Client verfügbar.';
@@ -5818,14 +5821,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreNoMatrixBody =>
-      'Zeichnen Sie zuerst die Matrix. Dann können hier Punktzahlen eingegeben werden.';
+      'Zeichnen Sie zuerst die Matrix. Dann können hier Punkte eingegeben werden.';
 
   @override
   String get scoreNoMatrixTitle => 'Dieser Wettbewerb hat noch keine Matrix.';
 
   @override
   String get scoreNoPilotsBody =>
-      'Jeder hier zugewiesene Pilot ist abwesend oder zurückgezogen.';
+      'Jeder Pilot, der hier zugewiesen ist, ist abwesend oder zurückgetreten.';
 
   @override
   String get scoreNoPilotsTitle => 'Keine Piloten in dieser Gruppe.';
@@ -5840,32 +5843,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreOpenMatrix => 'Matrix öffnen';
 
   @override
-  String get scoreOutOfBounds => 'Außerhalb des Geländes';
+  String get scoreOutOfBounds => 'Außerhalb der Grenzen';
 
   @override
   String get scoreOutOfBoundsNote =>
-      'Landung mehr als 75 m vom Marker entfernt. Wird mit 0 Punkten bewertet.';
+      'Mehr als 75 m vom Marker gelandet. Bewertet mit 0.';
 
   @override
   String get scorePenaltiesLabel => 'Strafen';
 
   @override
   String scorePenaltyCumulativeApplied(String count) {
-    return 'Angewendet: $count Punkte vom Wettkampftotal.';
+    return 'Angewendet: $count Punkte von der Wettbewerbssumme.';
   }
 
   @override
-  String get scorePenaltyCumulativeContestTotal => 'Wettkampftotal';
+  String get scorePenaltyCumulativeContestTotal => 'Wettbewerbssumme';
 
   @override
-  String get scorePenaltyCumulativeHelp1 => 'Abgezogen vom ';
+  String get scorePenaltyCumulativeHelp1 => 'Abgezogen von der ';
 
   @override
   String get scorePenaltyCumulativeHelp2 => '. ';
 
   @override
   String get scorePenaltyCumulativeHelp3 =>
-      ', und zählt weiterhin, wenn dieser Flug erneut geflogen wird.';
+      ', und zählt weiterhin, wenn dieser Flug wiederholt wird.';
 
   @override
   String get scorePenaltyCumulativeInvalid =>
@@ -5879,7 +5882,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scorePenaltyCumulativeRemoved =>
-      'Entfernt. Das Entfernen wird als offizielle Korrektur protokolliert.';
+      'Entfernt. Das Entfernen wird als offizielle Korrektur aufgezeichnet.';
 
   @override
   String get scorePenaltyFlightDropped => 'Verworfen';
@@ -5894,14 +5897,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scorePenaltyFlightHelp3 => ', wenn diese Runde verworfen wird.';
 
   @override
-  String get scorePenaltyFlightThisFlight => 'diesem Flug';
+  String get scorePenaltyFlightThisFlight => 'dieser Flug';
 
   @override
   String get scorePenaltyNone => 'Keine';
 
   @override
   String get scorePenaltyRemoveBody =>
-      'Die Entfernung ist eine offizielle Punktkorrektur. Geben Sie den Grund zur Dokumentation ein.';
+      'Das Entfernen ist eine offizielle Punktkorrektur. Geben Sie den Grund an, um ihn aufzuzeichnen.';
 
   @override
   String get scorePenaltyRemoveButton => 'Strafe entfernen';
@@ -5911,12 +5914,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String scorePenaltyRemoveTitleMany(int count) {
-    return '$count Strafen entfernen?';
+    return 'Strafen von $count entfernen?';
   }
 
   @override
   String scorePenaltyRemoveTitleOne(String pilot) {
-    return 'Strafe für $pilot entfernen?';
+    return 'Strafe von $pilot entfernen?';
   }
 
   @override
@@ -5939,7 +5942,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String scorePointsNote(String points) {
-    return '$points Pkt.';
+    return '$points Pkt';
   }
 
   @override
@@ -5947,27 +5950,27 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vorschau. Wird gespeichert, wenn Sie die Zeile speichern.';
 
   @override
-  String get scoreRawLabel => 'Rohpunkte';
+  String get scoreRawLabel => 'Rohpunktwert';
 
   @override
   String get scoreRefresh => 'Aktualisieren';
 
   @override
   String scoreReinstateBody(String pilot, int round) {
-    return '$pilot wird ab Runde $round wieder fliegen. Ihre nicht bewerteten Flüge zählen wieder als fehlend.';
+    return '$pilot wird ab Runde $round wieder fliegen. Ihre unbewerteten Flüge zählen wieder als fehlend.';
   }
 
   @override
-  String get scoreReinstateButton => 'Pilot wieder aufnehmen';
+  String get scoreReinstateButton => 'Piloten wiederherstellen';
 
   @override
   String scoreReinstateMenu(int round) {
-    return 'Piloten wieder aufnehmen (ab Runde $round zurückgezogen)';
+    return 'Piloten wiederherstellen (aus Runde $round zurückgetreten)';
   }
 
   @override
   String scoreReinstateTitle(String pilot) {
-    return '$pilot wieder aufnehmen?';
+    return '$pilot wiederherstellen?';
   }
 
   @override
@@ -5977,11 +5980,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String scoreRetireBody(String pilot, int round) {
-    return '$pilot zieht sich ab Runde $round zurück. Ihre nicht bewerteten Flüge ab dann gelten nicht als fehlend, und die Punkteingabe ist für sie geschlossen.';
+    return '$pilot tritt ab Runde $round zurück. Ihre unbewerteten Flüge ab dann fehlen nicht, und die Punkteingabe ist für sie geschlossen.';
   }
 
   @override
-  String get scoreRetireButton => 'Pilot zurückziehen';
+  String get scoreRetireButton => 'Piloten zurücktreten lassen';
 
   @override
   String scoreRetireKeptScores(int count, int round) {
@@ -5989,43 +5992,43 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count bereits eingegebene Punkte ab Runde $round bleiben und zählen weiterhin.',
+          '$count bereits eingegebene Punktwerte ab Runde $round bleiben und zählen weiterhin.',
       one:
-          '1 bereits eingegebener Punkt ab Runde $round bleibt und zählt weiterhin.',
+          '1 bereits eingegebener Punktwert ab Runde $round bleibt und zählt weiterhin.',
     );
     return '$_temp0';
   }
 
   @override
-  String get scoreRetireMenu => 'Piloten ab dieser Runde zurückziehen';
+  String get scoreRetireMenu => 'Piloten ab dieser Runde zurücktreten lassen';
 
   @override
   String get scoreRetireNoChanges => 'Keine Änderungen an der Rundenzahl.';
 
   @override
   String scoreRetireTitle(String pilot) {
-    return '$pilot zurückziehen?';
+    return '$pilot zurücktreten lassen?';
   }
 
   @override
   String scoreRetiredFromRound(String pilot, int round) {
-    return '$pilot aus Runde $round zurückgezogen.';
+    return '$pilot ist aus Runde $round zurückgetreten.';
   }
 
   @override
   String scoreRetiredNote(int round) {
-    return 'Aus Runde $round zurückgezogen';
+    return 'Aus Runde $round zurückgetreten';
   }
 
   @override
   String get scoreRevert => 'Zurücksetzen';
 
   @override
-  String get scoreReviewChip => 'Prüfen';
+  String get scoreReviewChip => 'Überprüfung';
 
   @override
   String get scoreReviewTooltip =>
-      'Eine Prüfungsanfrage ist ausstehend. Das Prüfungspanel wird in einer späteren Version bereitgestellt.';
+      'Eine Überprüfungsanfrage ist ausstehend. Das Überprüfungspanel wird in einer späteren Version eingeführt.';
 
   @override
   String get scoreRoundInProgress => 'Runde in Bearbeitung';
@@ -6057,11 +6060,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreSaveAllZeroTitle => 'Nullwerte bestätigen';
 
   @override
-  String get scoreSaveKeepMine => 'Meine beibehalten';
+  String get scoreSaveKeepMine => 'Meine Werte beibehalten';
 
   @override
   String get scoreSaveNeedsZeroConfirm =>
-      'Bestätigen Sie die Null oben, um die Zeile Speichern zu aktivieren.';
+      'Bestätigen Sie die Null oben, um „Zeile speichern“ zu aktivieren.';
 
   @override
   String scoreSaveNotSaved(String message) {
@@ -6080,7 +6083,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get scoreSaveRefusedNoReason => 'der Eintrag wurde nicht akzeptiert';
+  String get scoreSaveRefusedNoReason => 'die Eingabe wurde nicht akzeptiert';
 
   @override
   String get scoreSaveRetry => 'Erneut versuchen';
@@ -6090,11 +6093,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String scoreSaveStaleText(String mine, String newer) {
-    return 'Diese Zeile hat sich seit dem Öffnen geändert. Ihre: $mine. Neuere: $newer.';
+    return 'Diese Zeile wurde seit dem Öffnen geändert. Ihre Werte: $mine. Neuere Werte: $newer.';
   }
 
   @override
-  String get scoreSaveTakeNewer => 'Neuere übernehmen';
+  String get scoreSaveTakeNewer => 'Neuere Werte übernehmen';
 
   @override
   String scoreSavedRows(int count) {
@@ -6115,8 +6118,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Speichere $count Zeilen…',
-      one: 'Speichere 1 Zeile…',
+      other: '$count Zeilen werden gespeichert…',
+      one: '1 Zeile wird gespeichert…',
     );
     return '$_temp0';
   }
@@ -6134,7 +6137,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreSemOfficial => 'offiziell';
 
   @override
-  String get scoreSemRetired => 'zurückgezogen';
+  String get scoreSemRetired => 'zurückgetreten';
 
   @override
   String get scoreSemSubmitted => 'von einem Teilnehmer eingereicht';
@@ -6152,13 +6155,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreStatusOfficial => 'Offiziell';
 
   @override
-  String get scoreStatusRetired => 'Ausgeschieden';
+  String get scoreStatusRetired => 'Zurückgetreten';
 
   @override
   String get scoreStatusSubmitted => 'Eingereicht';
 
   @override
-  String get scoreStatusUnsaved => 'Nicht gespeichert';
+  String get scoreStatusUnsaved => 'Ungespeichert';
 
   @override
   String get scoreTimeLabel => 'Flugzeit (m:ss)';
@@ -6222,10 +6225,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreToolbarReflightGroup =>
-      'Gruppe neu fliegen · Spätere Version';
+      'Gruppenwiederholung · Spätere Version';
 
   @override
-  String get scoreToolbarReflightRound => 'Runde neu fliegen · Spätere Version';
+  String get scoreToolbarReflightRound =>
+      'Rundenwiederholung · Spätere Version';
 
   @override
   String scoreToolbarRoundChoice(int ordinal) {
@@ -6252,7 +6256,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get scoreToolbarScoreCheck => 'Punktekontrolle';
+  String get scoreToolbarScoreCheck => 'Punktprüfung';
 
   @override
   String get scoreToolbarShowFocusOrder => 'Tastaturreihenfolge anzeigen';
@@ -6261,7 +6265,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreTurnOnNoAltitude => '„Keine Höhe aufgezeichnet“ aktivieren';
 
   @override
-  String get scoreUnsavedActionClose => 'die App schließen';
+  String get scoreUnsavedActionClose => 'App schließen';
 
   @override
   String get scoreUnsavedActionLeave => 'diese Gruppe verlassen';
@@ -6272,15 +6276,15 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count Zeilen haben nicht gespeicherte Punktzahlen. Speichern Sie sie, bevor Sie $action?',
+          '$count Zeilen haben nicht gespeicherte Bewertungen. Soll ich sie speichern, bevor Sie $action?',
       one:
-          '1 Zeile hat nicht gespeicherte Punktzahlen. Speichern Sie sie, bevor Sie $action?',
+          '1 Zeile hat nicht gespeicherte Bewertungen. Soll ich sie speichern, bevor Sie $action?',
     );
     return '$_temp0';
   }
 
   @override
-  String get scoreUnsavedCloseTitle => 'RC Soar Punktzahl schließen?';
+  String get scoreUnsavedCloseTitle => 'RC Soar Score schließen?';
 
   @override
   String get scoreUnsavedDiscard => 'Verwerfen';
@@ -6290,8 +6294,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count nicht gespeicherte Zeilen',
-      one: '1 nicht gespeicherte Zeile',
+      other: '$count ungespeicherte Zeilen',
+      one: '1 ungespeicherte Zeile',
     );
     return '$_temp0';
   }
@@ -6300,7 +6304,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreUnsavedStay => 'Bleiben';
 
   @override
-  String get scoreUnsavedTitle => 'Nicht gespeicherte Punktzahlen';
+  String get scoreUnsavedTitle => 'Ungespeicherte Punkte';
 
   @override
   String get scoreZeroConfirmed =>
@@ -6308,15 +6312,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreZeroHeight =>
-      '0 m ist keine Starthöhe. Beim Speichern wird „Keine Höhe aufgezeichnet“ mit 0 Punkten bewertet.';
+      '0 m ist keine Starthöhe. Beim Speichern als „Keine Höhe aufgezeichnet“ wird mit 0 bewertet.';
 
   @override
   String get scoreZeroWhy =>
-      'Beim Speichern werden für diesen Piloten 0 Punkte vergeben.';
+      'Beim Speichern wird für diesen Piloten mit 0 bewertet.';
 
   @override
   String get scoreZeroWhyBlank =>
-      'Es wurde nichts eingegeben. Beim Speichern wird „Kein Flug“ mit 0 Punkten aufgezeichnet.';
+      'Nichts ist eingegeben. Beim Speichern wird „Kein Flug“, eine Null, aufgezeichnet.';
 
   @override
   String get scoresBecomeOfficialEndOfGroup => 'Am Ende der Fluggruppe';
@@ -6326,7 +6330,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wenn alle Punkte einer Fluggruppe eingereicht wurden, akzeptiert der Wettbewerb sie.';
 
   @override
-  String get scoresBecomeOfficialEndOfRound => 'Am Rundenende';
+  String get scoresBecomeOfficialEndOfRound => 'Am Ende der Runde';
 
   @override
   String get scoresBecomeOfficialEndOfRoundHelp =>
@@ -6334,7 +6338,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoresBecomeOfficialHelp =>
-      'Eingereichte Punkte sind vorläufig, bis sie offiziell werden. Dies ändert sich nicht, wenn die Ergebnisse veröffentlicht werden.';
+      'Eingereichte Punkte sind vorläufig, bis sie offiziell werden. Dies ändert sich nicht, wenn Ergebnisse veröffentlicht werden.';
 
   @override
   String get scoresBecomeOfficialLabel => 'Punkte werden offiziell';
@@ -6355,7 +6359,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get searchAlready => 'Bereits in diesem Wettbewerb';
 
   @override
-  String get searchClear => 'Suche löschen';
+  String get searchClear => 'Suche zurücksetzen';
 
   @override
   String get searchDirectoryFailed =>
@@ -6368,11 +6372,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchDirectoryLookup =>
-      'Im Verzeichnis nach exakter E-Mail, FAI-Nummer oder nationaler ID suchen';
+      'Im Verzeichnis nach exakter E-Mail-Adresse, FAI-Nummer oder nationaler ID suchen';
 
   @override
   String searchDirectoryNone(String text) {
-    return 'Kein aufgeführter Eintrag entspricht „$text“ exakt.';
+    return 'Niemand im Verzeichnis entspricht exakt „$text“.';
   }
 
   @override
@@ -6381,7 +6385,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchDirectoryRateLimited =>
-      'Zu viele Verzeichnisabfragen gerade eben. Bitte warten Sie ein paar Minuten und versuchen Sie es erneut.';
+      'Zu viele Verzeichnissuchen gerade eben. Bitte warten Sie ein paar Minuten und versuchen Sie es erneut.';
 
   @override
   String searchDirectoryResults(String text) {
@@ -6407,23 +6411,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchHint =>
-      'Namen oder E-Mail eingeben, um zu suchen oder zu filtern';
+      'Namen oder E-Mail-Adresse eingeben, um zu suchen oder zu filtern';
 
   @override
   String get searchLoading => 'Personen werden geladen…';
 
   @override
-  String get searchNoClub => 'Kein Verein';
+  String get searchNoClub => 'Kein Club';
 
   @override
-  String get searchOffline => 'Offline: Sucht nur in Ihren Profilen';
+  String get searchOffline => 'Offline: Suche nur in Ihren Profilen';
 
   @override
   String get searchOnline =>
-      'Online: Findet auch aufgeführte Piloten über exakte E-Mail, FAI-Nummer oder nationale ID';
+      'Online: Findet auch aufgeführte Piloten per exakter E-Mail-Adresse, FAI-Nummer oder nationaler ID';
 
   @override
-  String get searchProfiles => 'Sucht in Ihren Teilnehmerprofilen';
+  String get searchProfiles => 'Suche in Ihren Teilnehmerprofilen';
 
   @override
   String get searchRemote => 'Verzeichnis';
@@ -6466,10 +6470,10 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Piloten werden',
-      one: 'Pilot wird',
+      other: 'Piloten sind',
+      one: 'Pilot ist',
     );
-    return '$count zurückgetretene $_temp0 nach ihrem Rücktritt aus den Runden ausgeschlossen.';
+    return '$count $_temp0 nach ihrem Rücktritt aus den Runden ausgeschlossen.';
   }
 
   @override
@@ -6503,7 +6507,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shellAccountMenu => 'Kontomenü';
 
   @override
-  String get shellAccountSettingsAndSignIn => 'Einstellungen und Anmelden';
+  String get shellAccountSettingsAndSignIn => 'Einstellungen und Anmeldung';
 
   @override
   String shellAccountTooltip(String name) {
@@ -6523,7 +6527,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shellCollapseNav => 'Navigation einklappen';
 
   @override
-  String get shellContestFallback => 'Wettbewerb';
+  String get shellContestFallback => 'Wettkampf';
 
   @override
   String get shellCrumbEdit => 'Bearbeiten';
@@ -6532,10 +6536,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shellCrumbNew => 'Neu';
 
   @override
-  String get shellCrumbNewContest => 'Neuer Wettbewerb';
+  String get shellCrumbNewContest => 'Neuer Wettkampf';
 
   @override
-  String get shellExpandNav => 'Navigation ausklappen';
+  String get shellExpandNav => 'Navigation erweitern';
 
   @override
   String get shellNavAccountSync => 'Kontosynchronisierung';
@@ -6547,7 +6551,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shellNavConfiguration => 'Konfiguration';
 
   @override
-  String get shellNavContests => 'Wettbewerbe';
+  String get shellNavContests => 'Wettkämpfe';
 
   @override
   String get shellNavLandings => 'Landungen';
@@ -6574,7 +6578,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shellNavSettings => 'Einstellungen';
 
   @override
-  String get shellNavSync => 'Synchronisation';
+  String get shellNavSync => 'Synchronisierung';
 
   @override
   String get shellNavWorkspace => 'Arbeitsbereich';
@@ -6587,7 +6591,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shellNotBuiltDetail =>
-      'Diese Seite wurde noch nicht erstellt. Bitte später erneut prüfen.';
+      'Diese Seite wurde noch nicht erstellt. Bitte schauen Sie bald wieder vorbei.';
 
   @override
   String get shellRoundFinished => 'Beendet';
@@ -6605,7 +6609,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String shellRoundSemantics(String label, String value) {
-    return '$label: $value. Zur Bewertung';
+    return '$label: $value. Zur Bewertung gehen';
   }
 
   @override
@@ -6635,7 +6639,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shellStatusLifecycle => 'Status';
 
   @override
-  String get shellStatusPanelLabel => 'Wettbewerbsstatus';
+  String get shellStatusPanelLabel => 'Wettkampfstatus';
 
   @override
   String get shellStatusScoring => 'Teilnehmerbewertung';
@@ -6643,10 +6647,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String shellStatusSemantics(String label, String value, String target) {
     String _temp0 = intl.Intl.selectLogic(target, {
-      'lifecycle': 'Zum Status-Steuerungselement',
-      'scoring': 'Zum Teilnehmerbewertungs-Steuerungselement',
-      'administration': 'Zum Verwaltungs-Steuerungselement',
-      'other': 'Zum Steuerungselement',
+      'lifecycle': 'Zur Statussteuerung gehen',
+      'scoring': 'Zur Teilnehmerbewertungssteuerung gehen',
+      'administration': 'Zur Verwaltungssteuerung gehen',
+      'other': 'Zur Steuerung gehen',
     });
     return '$label: $value. $_temp0';
   }
@@ -6682,7 +6686,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get standingsColRaw => 'Roh';
 
   @override
-  String get standingsColRawSemantic => 'Rohwert';
+  String get standingsColRawSemantic => 'Rohpunktzahl';
 
   @override
   String get standingsColTeam => 'Team';
@@ -6692,12 +6696,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String standingsContinuePage(String text, int page) {
-    return '$text setzen sich auf Seite $page fort';
+    return '$text weiter auf Seite $page';
   }
 
   @override
   String standingsContinuesPage(String text, int page) {
-    return '$text setzt sich auf Seite $page fort';
+    return '$text weiter auf Seite $page';
   }
 
   @override
@@ -6714,7 +6718,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String standingsDroppedLabel(String score) {
-    return 'Gestrichene Runde, $score';
+    return 'Verworfene Runde, $score';
   }
 
   @override
@@ -6725,14 +6729,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get standingsFlightDetailsF3J =>
-      'Fügt unter jedem Rundenwert die Flugzeit und Landepunkte hinzu.';
+      'Fügt Flugzeit und Landepunkte unter jeder Rundenzahl hinzu.';
 
   @override
   String get standingsFlightDetailsF5J =>
-      'Fügt unter jedem Rundenwert die Flugzeit, Landepunkte und Starthöhe hinzu.';
+      'Fügt Flugzeit, Landepunkte und Starthöhe unter jeder Rundenzahl hinzu.';
 
   @override
-  String get standingsFromRound => 'Von Runde';
+  String get standingsFromRound => 'Ab Runde';
 
   @override
   String standingsIndicator(int start, int end, String rounds) {
@@ -6743,7 +6747,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get standingsIndicatorPenalty => ' + Strafe';
 
   @override
-  String get standingsKeyDropped => '* = gestrichene Runde (schraffiert)';
+  String get standingsKeyDropped => '* = verworfene Runde (schraffiert)';
 
   @override
   String get standingsKeyFlightDetails =>
@@ -6757,22 +6761,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get standingsKeyHeading => 'Legende';
 
   @override
-  String get standingsKeyNoScore => '— = keine Punkte';
+  String get standingsKeyNoScore => '— = keine Punktzahl';
 
   @override
   String standingsKeyPartial(int round, String partial) {
-    return 'R$round teilweise: $partial';
+    return 'R$round teilw.: $partial';
   }
 
   @override
-  String get standingsKeyPct => 'Pct = Gesamt als % des Siegers';
+  String get standingsKeyPct => 'Proz. = Gesamtsumme als % des Siegers';
 
   @override
   String get standingsKeyPenalty =>
-      'Strafe: Vom Gesamt abgezogen, nicht gestrichen';
+      'Strafe: Von der Gesamtsumme abgezogen, nicht verworfen';
 
   @override
-  String get standingsKeyRaw => 'Raw = Gesamt plus gestrichene Runden';
+  String get standingsKeyRaw => 'Roh = Gesamtsumme plus verworfene Runden';
 
   @override
   String get standingsKeyRoundsNone => 'Keine Runden';
@@ -6786,28 +6790,28 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get standingsKeyTied =>
-      'Gleichgestellte Piloten teilen sich einen Rang';
+  String get standingsKeyTied => 'Gleichrangige Piloten teilen sich einen Rang';
 
   @override
   String get standingsNoRounds =>
       'Es können noch keine Runden angezeigt werden.';
 
   @override
-  String get standingsNoScore => 'kein Wert';
+  String get standingsNoScore => 'keine Punktzahl';
 
   @override
   String get standingsOptions => 'Optionen';
 
   @override
-  String get standingsPenaltySub => 'Vom Gesamt abgezogen; nicht gestrichen';
+  String get standingsPenaltySub =>
+      'Von der Gesamtsumme abgezogen; nicht verworfen';
 
   @override
-  String get standingsPercentage => 'Prozentsatz des Gesamtwerts';
+  String get standingsPercentage => 'Prozentsatz der Gesamtsumme';
 
   @override
   String get standingsPercentageHelp =>
-      'Jeder Gesamtwert als Prozentsatz des Siegers';
+      'Jede Gesamtsumme als Prozentsatz der des Siegers';
 
   @override
   String get standingsPilotClass => 'Pilotenklasse';
@@ -6826,11 +6830,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get standingsProvHelpNone =>
-      'Zeigt Runden bis zur letzten mit einem Wert.';
+      'Zeigt Runden bis zur letzten mit irgendeinem Punkt.';
 
   @override
   String standingsProvHelpPartial(int partial) {
-    return 'Runde $partial ist teilweise bewertet. Zeigt Runden bis zur letzten mit einem Wert.';
+    return 'Runde $partial ist teilweise bewertet. Zeigt Runden bis zur letzten mit irgendeinem Punkt.';
   }
 
   @override
@@ -6838,7 +6842,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String standingsRangeText(int to) {
-    return 'Rang und Gesamtwert sind die Platzierungen nach Runde $to. Nur Runden mit Punktzahlen werden aufgelistet.';
+    return 'Rang und Gesamtsumme sind die Wertung bis Runde $to. Nur Runden mit Punkten werden aufgelistet.';
   }
 
   @override
@@ -6851,13 +6855,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get standingsRawHelp =>
-      'Gesamtwert plus die verworfenen Runden. Nicht die Punktzahl jeder Runde.';
+      'Gesamtsumme plus die verworfenen Runden. Nicht die Punktzahl jeder Runde.';
 
   @override
-  String get standingsReviewChip => 'Prüfung';
+  String get standingsReviewChip => 'Überprüfung';
 
   @override
-  String get standingsReviewChipSemantic => 'Nur Bildschirm. Prüfung offen.';
+  String get standingsReviewChipSemantic =>
+      'Nur Bildschirm. Überprüfung offen.';
 
   @override
   String standingsRoundColumn(int round) {
@@ -6866,7 +6871,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String standingsRoundColumnPartial(int round) {
-    return 'R$round teilweise';
+    return 'R$round teilw.';
   }
 
   @override
@@ -6885,23 +6890,23 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get standingsScoreCell => 'Wert';
+  String get standingsScoreCell => 'Punktzahl';
 
   @override
   String standingsStatusMoreRounds(int count) {
-    return '$count weitere Runden haben fehlende Punkte';
+    return '$count weitere Runden fehlen Punktzahlen';
   }
 
   @override
   String get standingsStatusNotFinal =>
-      'Einige Punkte sind noch nicht endgültig.';
+      'einige Punktzahlen sind noch nicht endgültig.';
 
   @override
   String get standingsStatusOpenScoring => 'Bewertung öffnen';
 
   @override
   String standingsStatusProvisionalHint(int round) {
-    return 'Deaktivieren Sie Vorläufig, um Runden 1 bis $round als Offiziell auszudrucken.';
+    return ' Vorläufig ausschalten, um Runden 1 bis $round als Offiziell zu drucken.';
   }
 
   @override
@@ -6912,7 +6917,7 @@ class AppLocalizationsDe extends AppLocalizations {
       other: 'Piloten haben',
       one: 'Pilot hat',
     );
-    return '$count $_temp0 einen Punkt in Prüfung';
+    return '$count $_temp0 eine Punktzahl in Überprüfung';
   }
 
   @override
@@ -6920,15 +6925,15 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Punkte',
-      one: 'Punkte',
+      other: 'Punktzahlen',
+      one: 'Punktzahl',
     );
     return 'Runde $round hat $count fehlende $_temp0';
   }
 
   @override
   String get standingsStatusStale =>
-      'Diese Ergebnisse wurden vor der letzten Änderung der Punkte, der Konfiguration oder der Matrix berechnet.';
+      'diese Ergebnisse wurden vor der letzten Änderung der Punktzahlen, der Konfiguration oder der Matrix berechnet.';
 
   @override
   String standingsTableSemantics(int page) {
@@ -6953,7 +6958,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get startupSplashSaveFailed =>
-      'Die Einstellung konnte nicht gespeichert werden. Sie bleibt wie zuvor.';
+      'Die Einstellung konnte nicht gespeichert werden. Sie bleibt unverändert.';
 
   @override
   String get startupSplashSwitch => 'Startbildschirm anzeigen';
@@ -6979,7 +6984,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get storageDetailNote =>
-      'Hier speichert dieses Gerät Wettkämpfe und Bewertungen. Wenn es nicht verfügbar ist, können Änderungen nicht gespeichert werden.';
+      'Hier speichert dieses Gerät Wettbewerbe und Punktzahlen. Wenn es nicht verfügbar ist, können Änderungen nicht gespeichert werden.';
 
   @override
   String storageDetailStatus(String status) {
@@ -7013,17 +7018,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get syncBack => 'Zurück';
 
   @override
-  String get syncChecking => 'Prüfe…';
+  String get syncChecking => 'Wird geprüft…';
 
   @override
-  String get syncConflictsLoading => 'Lade…';
+  String get syncConflictsLoading => 'Wird geladen…';
 
   @override
   String get syncConflictsNone =>
       'Keine. Es wartet nichts auf Ihre Entscheidung.';
 
   @override
-  String get syncConflictsToDecide => 'Zu lösende Konflikte';
+  String get syncConflictsToDecide => 'Zu entscheidende Konflikte';
 
   @override
   String get syncDecideLater => 'Später entscheiden';
@@ -7062,7 +7067,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get syncRefusedByService => 'Vom Dienst abgelehnt';
 
   @override
-  String get syncRefusedLoading => 'Lade…';
+  String get syncRefusedLoading => 'Wird geladen…';
 
   @override
   String get syncRefusedNone =>
@@ -7084,14 +7089,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String syncSemanticsLabel(String status) {
-    return 'Synchronisieren: $status';
+    return 'Synchronisierung: $status';
   }
 
   @override
   String get syncStatusChecking => 'Wird geprüft…';
 
   @override
-  String get syncStatusConflicts => 'Synchronisierungskonflikte';
+  String get syncStatusConflicts => 'Synchronisationskonflikte';
 
   @override
   String get syncStatusFailed => 'Synchronisierung fehlgeschlagen';
@@ -7112,10 +7117,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get syncStatusSuccessful => 'Synchronisierung erfolgreich';
 
   @override
-  String get syncStatusSyncing => 'Synchronisierung…';
+  String get syncStatusSyncing => 'Wird synchronisiert…';
 
   @override
-  String get syncSyncing => 'Synchronisiere…';
+  String get syncSyncing => 'Wird synchronisiert…';
 
   @override
   String get syncTitle => 'Synchronisierung';
@@ -7165,11 +7170,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get syncWaitingForNewerService => 'Warten auf einen neueren Dienst';
 
   @override
-  String get syncWaitingToSend => 'Warten auf Sendung';
+  String get syncWaitingToSend => 'Warten auf den Versand';
 
   @override
   String get syncWindowsOnly =>
-      'Die Synchronisierung wird nur in der Windows-App verwendet.';
+      'Synchronisierung wird nur in der Windows-App verwendet.';
 
   @override
   String get teamCaseIgnored =>
@@ -7177,7 +7182,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get teamClearSubtitle =>
-      'Namen löschen. Der Pilot bleibt unzugeteilt.';
+      'Namen löschen. Der Pilot bleibt nicht zugewiesen.';
 
   @override
   String teamCount(int count) {
@@ -7206,13 +7211,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get textSizeDescription =>
-      'Machen Sie den Text auf diesem Gerät größer. Dies wird für Ihr Konto gespeichert und nicht mit anderen Geräten geteilt. Die eigene Textgrößen-Einstellung Ihres Geräts wird weiterhin zusätzlich angewendet.';
+      'Machen Sie den Text auf diesem Gerät größer. Dies wird für Ihr Konto gespeichert und nicht mit anderen Geräten geteilt. Die eigene Textgrößen-Einstellung Ihres Geräts wird weiterhin darüber angewendet.';
 
   @override
   String get textSizeExtraLarge => 'Sehr groß';
 
   @override
-  String get textSizeHeading => 'Textgröße';
+  String get textSizeHeading => 'Schriftgröße';
 
   @override
   String get textSizeLarge => 'Groß';
@@ -7222,7 +7227,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get textSizeSaveFailed =>
-      'Die Textgröße konnte nicht gespeichert werden. Sie gilt, bis Sie die App schließen.';
+      'Die Schriftgröße konnte nicht gespeichert werden. Sie gilt, bis Sie die App schließen.';
 
   @override
   String get themeDark => 'Dunkel';
@@ -7239,7 +7244,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get timeZoneDescription =>
-      'Die Ihnen in der App angezeigten Zeiten, z. B. wann etwas zuletzt gespeichert oder synchronisiert wurde, verwenden diese Zeitzone. Die Zeiten, die Piloten sehen, verwenden immer die eigene Zeitzone des Wettbewerbs. Dies folgt Ihrem Konto.';
+      'Die in der App angezeigten Zeiten, z. B. wann etwas zuletzt gespeichert oder synchronisiert wurde, verwenden diese Zeitzone. Die Zeiten, die Piloten sehen, verwenden immer die eigene Zeitzone des Wettbewerbs. Dies folgt Ihrem Konto.';
 
   @override
   String get timeZoneDeviceButton => 'Zeitzone dieses Geräts verwenden';
@@ -7281,7 +7286,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get unsyncedWarningTitle => 'Änderungen wurden nicht synchronisiert';
 
   @override
-  String get viewerBackToContests => 'Zurück zu Wettkämpfen';
+  String get viewerBackToContests => 'Zurück zu Wettbewerben';
 
   @override
   String get viewerBackToReports => 'Zurück zu Berichten';
@@ -7299,11 +7304,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get viewerCopyLink => 'Link kopieren';
 
   @override
-  String get viewerCrowdedLead => 'Eng beieinander.';
+  String get viewerCrowdedLead => 'Eng.';
 
   @override
   String get viewerDataLoadFailedLead =>
-      'Die Punktzahlen für diese Runden konnten nicht geladen werden.';
+      'Die Scores für diese Runden konnten nicht geladen werden.';
 
   @override
   String get viewerDataLoadFailedText =>
@@ -7315,7 +7320,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get viewerDataUnavailableTitle =>
-      'Ergebnisse für diesen Bericht können nicht gelesen werden';
+      'Die Scores für diesen Bericht können nicht gelesen werden';
 
   @override
   String get viewerDone => 'Fertig';
@@ -7333,26 +7338,26 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String viewerGenerated(String time) {
-    return 'Erstellt am $time';
+    return 'Erstellt $time';
   }
 
   @override
   String get viewerHideScreenMarks =>
-      'Nur auf dem Bildschirm sichtbare Markierungen und Seitenwechsel-Labels ausblenden';
+      'Nur-Bildschirm-Markierungen und Seitenumbruch-Labels ausblenden';
 
   @override
-  String get viewerLoadingLabel => 'Wettkampfdaten werden geladen…';
+  String get viewerLoadingLabel => 'Wettbewerbsdaten werden geladen…';
 
   @override
   String get viewerNoPages => 'Keine Seiten';
 
   @override
   String get viewerNotFoundBody =>
-      'Er wurde möglicherweise gelöscht oder der Link verweist auf einen Wettkampf, auf den Sie keinen Zugriff mehr haben. Es gibt nichts zu drucken.';
+      'Es wurde möglicherweise gelöscht, oder der Link verweist auf einen Wettbewerb, auf den Sie keinen Zugriff mehr haben. Es gibt nichts zu drucken.';
 
   @override
   String get viewerNotFoundTitle =>
-      'Dieser Wettkampf kann nicht gefunden werden';
+      'Dieser Wettbewerb kann nicht gefunden werden';
 
   @override
   String get viewerNothingToPrint => 'Nichts zu drucken';
@@ -7362,7 +7367,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get viewerOfficialDefault =>
-      'Alle Ergebnisse sind offiziell, keine Prüfungen sind offen und die Ranglisten sind aktuell. Gedruckte Seiten tragen keinen Stempel.';
+      'Jeder Score ist offiziell, es sind keine Bewertungen offen und die Platzierungen sind aktuell. Gedruckte Seiten tragen keinen Stempel.';
 
   @override
   String get viewerOfficialLead => 'Offiziell.';
@@ -7375,7 +7380,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String viewerOfflinePending(int count, String change) {
-    return 'Erstellt aus Daten auf diesem Gerät. ${count}SMART_ARB_PH_1__ noch nicht synchronisiert.';
+    return 'Erstellt aus Daten auf diesem Gerät. $count$change wurden noch nicht synchronisiert.';
   }
 
   @override
@@ -7394,14 +7399,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get viewerOutdatedText =>
-      'Punktzahlen, die Matrix oder die Konfiguration wurden nach der Erstellung dieses Berichts geändert. Das Blatt wurde nicht geändert.';
+      'Scores, die Matrix oder die Konfiguration haben sich seit der Erstellung dieses Berichts geändert. Das Blatt hat sich nicht geändert.';
 
   @override
   String get viewerOverflowTooltip => 'Seiteneinrichtung und mehr';
 
   @override
   String viewerPageBreak(int page) {
-    return 'Seitenwechsel · Seite $page';
+    return 'Seitenumbruch · Seite $page';
   }
 
   @override
@@ -7430,7 +7435,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String viewerPagesToPrintAll(int count, String word) {
-    return 'Alle ${count}SMART_ARB_PH_1__. Geben Sie 1 oder 2-4 ein, um nur einige zu drucken.';
+    return 'Alle $count$word. Geben Sie 1 oder 2-4 ein, um nur einige zu drucken.';
   }
 
   @override
@@ -7440,12 +7445,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String viewerPagesToPrintSome(int count, int total, String word) {
-    return '$count von ${total}SMART_ARB_PH_2__ werden gedruckt.';
+    return '$count von $total$word werden gedruckt.';
   }
 
   @override
   String get viewerPanelSubtitle =>
-      'Änderungen werden sofort im Blatt aktualisiert.';
+      'Änderungen aktualisieren das Blatt sofort.';
 
   @override
   String get viewerPanelSummarySeparator => ' · ';
@@ -7462,8 +7467,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Link kopieren und in einem Browser öffnen, der drucken kann.';
 
   @override
-  String get viewerPreliminaryDefault =>
-      'Einige Punktzahlen sind noch nicht endgültig.';
+  String get viewerPreliminaryDefault => 'Einige Scores sind nicht endgültig.';
 
   @override
   String get viewerPreliminaryLead => 'Vorläufig:';
@@ -7484,7 +7488,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get viewerPrintFailedText =>
-      'Das System meldete einen Druckerfehler. Ihre Filter und Optionen wurden nicht geändert.';
+      'Das System meldete einen Druckerfehler. Ihre Filter und Optionen bleiben unverändert.';
 
   @override
   String get viewerPrintPreview => 'Druckvorschau';
@@ -7504,7 +7508,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get viewerPrintingUnavailableText =>
-      'Als PDF speichern und die Datei von einem anderen Gerät aus drucken oder per E-Mail senden.';
+      'Als PDF speichern, dann die Datei von einem anderen Gerät aus drucken oder per E-Mail senden.';
 
   @override
   String get viewerRefresh => 'Aktualisieren';
@@ -7520,7 +7524,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String viewerResultStampSemantics(String text) {
-    return '$text-Ergebnis';
+    return '$text Ergebnis';
   }
 
   @override
@@ -7531,7 +7535,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String viewerSetupSummary(String setup, int count, String word) {
-    return '$setup · ${count}SMART_ARB_PH_2__';
+    return '$setup · $count$word';
   }
 
   @override
@@ -7543,8 +7547,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get viewerShortcutPrint => 'Strg+P';
 
   @override
-  String get viewerStampNotFinal =>
-      'Nicht endgültig · Ergebnisse unvollständig';
+  String get viewerStampNotFinal => 'Nicht endgültig · Scores unvollständig';
 
   @override
   String get viewerStatusOfficial => 'OFFIZIELL';
@@ -7557,11 +7560,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get viewerUnavailableBody =>
-      'Die Ergebnisse für diesen Bericht konnten nicht von diesem Gerät oder dem Server geladen werden. Ihre Filter bleiben erhalten.';
+      'Die Scores für diesen Bericht konnten nicht von diesem Gerät oder dem Server geladen werden. Ihre Filter bleiben erhalten.';
 
   @override
   String get viewerUnavailableTitle =>
-      'Wettkampfdaten können nicht gelesen werden';
+      'Die Wettbewerbsdaten können nicht gelesen werden';
 
   @override
   String get viewerUnknownReportBody =>
@@ -7580,11 +7583,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get viewerZoomFitSwitchTo =>
-      'Zoom: Breite anpassen. Wechseln zu 100 Prozent.';
+      'Zoom: Breite anpassen. Auf 100 Prozent umschalten.';
 
   @override
   String viewerZoomFixedSwitchTo(String percent) {
-    return 'Zoom $percent. Wechseln zu Breite anpassen.';
+    return 'Zoom $percent. Auf Breite anpassen umschalten.';
   }
 
   @override
@@ -7606,7 +7609,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardAddScoringPilots =>
-      'mindestens 2 Wertungspiloten hinzufügen.';
+      'mindestens 2 bewertete Piloten hinzufügen.';
 
   @override
   String wizardAddedAsPilot(String name) {
@@ -7623,19 +7626,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardAfterCreateConfig =>
-      'Die Konfigurationsseite des Wettbewerbs wird geöffnet.';
+      'Die Wettbewerbskonfigurationsseite wird geöffnet.';
 
   @override
   String get wizardAfterCreateMatrix =>
-      'Eine Flugmatrix wurde noch nicht erstellt. Die Ziehung kann auf dem nächsten Bildschirm erstellt werden.';
+      'Eine Flugmatrix wurde noch nicht gezeichnet. Die Auslosung kann vom nächsten Bildschirm aus erstellt werden.';
 
   @override
   String get wizardAfterCreatePrivate =>
-      'Sie bleibt unveröffentlicht und privat, bis Sie sie veröffentlichen.';
+      'Es bleibt unveröffentlicht und privat, bis Sie es veröffentlichen.';
 
   @override
   String wizardAfterCreateReview(String discipline) {
-    return 'Prüfen Sie dort die Disziplinspezifischen Anpassungen für $discipline und die restlichen Einstellungen.';
+    return 'Prüfen Sie dort die $discipline-Disziplinüberschreibungen und die restlichen Einstellungen.';
   }
 
   @override
@@ -7661,18 +7664,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wizardBack => 'Zurück';
 
   @override
-  String get wizardBackToBack => 'Zulassen von aufeinanderfolgenden Flügen';
+  String get wizardBackToBack => 'Aufeinanderfolgende Flüge erlauben';
 
   @override
   String get wizardBackToBackDesc =>
-      'Ein Pilot darf die letzte Gruppe einer Runde und die erste Gruppe der nächsten fliegen.';
+      'Ein Pilot kann die letzte Gruppe einer Runde und die erste Gruppe der nächsten fliegen.';
 
   @override
-  String get wizardBackToBackFairness => 'Fairness der Ziehung nimmt ab';
+  String get wizardBackToBackFairness => 'Auslosungsfairness nimmt ab';
 
   @override
   String get wizardBackToBackFairnessBody =>
-      'Wenn Piloten von aufeinanderfolgenden Flügen ausgeschlossen werden, wird eingeschränkt, wie die Ziehung Piloten mischen kann, sodass sich manche Paarungen häufiger wiederholen.';
+      'Piloten aus aufeinanderfolgenden Flügen herauszuhalten begrenzt, wie die Auslosung Piloten mischen kann, daher wiederholen sich einige Paarungen häufiger.';
 
   @override
   String get wizardBackToBackTooSmall =>
@@ -7687,33 +7690,33 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wizardBulkClear => 'Auswahl aufheben';
 
   @override
-  String get wizardBulkEditLabel => 'Ausgewählte Teilnehmer bearbeiten';
+  String get wizardBulkEditLabel => 'Ausgewählte Teilnehmer im Bulk bearbeiten';
 
   @override
   String get wizardBulkRemove => 'Entfernen';
 
   @override
-  String get wizardBulkSetClass => 'Klasse festlegen';
+  String get wizardBulkSetClass => 'Klasse setzen';
 
   @override
   String wizardBulkSetClassTitle(int count) {
-    return 'Klasse für $count festlegen';
+    return 'Klasse für $count setzen';
   }
 
   @override
-  String get wizardBulkSetRole => 'Rolle festlegen';
+  String get wizardBulkSetRole => 'Rolle setzen';
 
   @override
   String wizardBulkSetRoleTitle(int count) {
-    return 'Rolle für $count festlegen';
+    return 'Rolle für $count setzen';
   }
 
   @override
-  String get wizardBulkSetTeam => 'Team festlegen';
+  String get wizardBulkSetTeam => 'Team setzen';
 
   @override
   String wizardBulkSetTeamTitle(int count) {
-    return 'Team für $count festlegen';
+    return 'Team für $count setzen';
   }
 
   @override
@@ -7726,7 +7729,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String wizardChangeDisciplineBody(String current, String target) {
-    return 'Einige für $current festgelegten Werte gelten nicht für $target und werden gelöscht:';
+    return 'Einige für $current festgelegten Werte gelten nicht für $target und werden geleert:';
   }
 
   @override
@@ -7735,7 +7738,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get wizardChangeDisciplineConfirm => 'Ändern und löschen';
+  String get wizardChangeDisciplineConfirm => 'Ändern und leeren';
 
   @override
   String get wizardChangeDisciplineFootnote =>
@@ -7766,10 +7769,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get wizardChooseEndDate => 'Enddatum auswählen';
+  String get wizardChooseEndDate => 'Enddatum wählen';
 
   @override
-  String get wizardChoosePilots => 'Piloten auswählen';
+  String get wizardChoosePilots => 'Piloten wählen';
 
   @override
   String wizardChoosePilotsBody(int selected, int total) {
@@ -7777,17 +7780,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get wizardChoosePilotsTitle => 'Piloten zum Kopieren auswählen';
+  String get wizardChoosePilotsTitle => 'Piloten zum Kopieren wählen';
 
   @override
-  String get wizardChooseStartDate => 'Startdatum auswählen';
+  String get wizardChooseStartDate => 'Startdatum wählen';
 
   @override
   String get wizardCityLabel => 'Stadt';
 
   @override
   String wizardClassSet(String value, int count) {
-    return 'Klasse auf $value für $count Teilnehmer festgelegt.';
+    return 'Klasse für $count Teilnehmer auf $value gesetzt.';
   }
 
   @override
@@ -7806,16 +7809,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wizardColumnName => 'Name';
 
   @override
-  String get wizardColumnOptional => 'Optional';
+  String get wizardColumnOptional => 'optional';
 
   @override
   String get wizardColumnPilotNo => 'Piloten-Nr.';
 
   @override
-  String get wizardColumnProvisional => 'Vorläufig';
+  String get wizardColumnProvisional => 'vorläufig';
 
   @override
-  String get wizardColumnRequired => 'Pflichtfeld';
+  String get wizardColumnRequired => 'erforderlich';
 
   @override
   String get wizardColumnRole => 'Rolle';
@@ -7847,7 +7850,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String wizardContinueDraftBody(String when) {
-    return 'Sie haben einen Wettbewerb gestartet, der noch nicht erstellt wurde$when. Setzen Sie ihn fort oder beginnen Sie neu und löschen Sie ihn.';
+    return 'Sie haben einen Wettbewerb gestartet, der noch nicht erstellt wurde$when. Fahren Sie fort oder starten Sie neu und löschen Sie ihn.';
   }
 
   @override
@@ -7859,7 +7862,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get wizardCopyCopiesLabel => 'Kopien';
+  String get wizardCopyCopiesLabel => 'Kopiert';
 
   @override
   String get wizardCopyFromContest =>
@@ -7870,14 +7873,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardCopyModeAllPilotsDesc =>
-      'Jeder Pilot aus dem Quellwettbewerb, mit seiner Klasse.';
+      'Jeder Pilot im Quellwettbewerb, mit seiner Klasse.';
 
   @override
   String get wizardCopyModeConfiguration => 'Nur Konfiguration';
 
   @override
   String get wizardCopyModeConfigurationDesc =>
-      'Disziplin, Optionen, Bewertung und Losverfahren-Einstellungen.';
+      'Disziplin, Optionen, Bewertung und Auslosungseinstellungen.';
 
   @override
   String get wizardCopyModeLabel => 'Kopiermodus';
@@ -7899,7 +7902,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardCopyNeverBrings =>
-      'Beim Kopieren werden niemals Punkte, die Flugmatrix, die Veröffentlichungshistorie, Einladungen oder die Audit-Historie übernommen.';
+      'Kopieren bringt niemals Bewertungen, die Flugmatrix, die Veröffentlichungshistorie, Einladungen oder die Audit-Historie mit.';
 
   @override
   String get wizardCopyNone => 'Keine';
@@ -7909,7 +7912,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardCopyNotCopiedValue =>
-      'Teams, Modelle, nicht fliegende Teilnehmer, Punktzahlen, Matrix, Veröffentlichungshistorie, Einladungen, Audit-Historie';
+      'Teams, Modelle, nicht fliegende Teilnehmer, Bewertungen, Matrix, Veröffentlichungshistorie, Einladungen, Audit-Historie';
 
   @override
   String get wizardCopyPerPilot => 'Pro Pilot';
@@ -7924,10 +7927,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wizardCopySourceLabel => 'Quelle';
 
   @override
-  String get wizardCopySourceSection => 'Kopie von';
+  String get wizardCopySourceSection => 'Kopierquelle';
 
   @override
-  String get wizardCopySummaryLabel => 'Kopierzusammenfassung';
+  String get wizardCopySummaryLabel => 'Kopierübersicht';
 
   @override
   String get wizardCopySummaryTitle => 'KOPIERZUSAMMENFASSUNG';
@@ -7946,10 +7949,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardCreatedUnpublishedBody =>
-      'Niemand außerhalb des Teamwettbewerbs kann es sehen. Sie veröffentlichen es später von der Wettbewerbskonfigurationsseite aus.';
+      'Niemand außerhalb des Wettbewerbsteams kann es sehen. Sie veröffentlichen es später auf der Wettbewerbskonfigurationsseite.';
 
   @override
-  String get wizardCreating => 'Wettbewerb wird erstellt…';
+  String get wizardCreating => 'Wettbewerb wird erstellt …';
 
   @override
   String get wizardCreatingAnnouncement => 'Wettbewerb wird erstellt.';
@@ -7977,7 +7980,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wizardDetailsFieldStartDate => 'Startdatum';
 
   @override
-  String get wizardDetailsFieldVenue => 'Ort / Gastgeber';
+  String get wizardDetailsFieldVenue => 'Ort / Veranstalter';
 
   @override
   String get wizardDiscardDraft => 'Entwurf verwerfen?';
@@ -7992,7 +7995,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String wizardDisciplineChanged(String discipline) {
-    return 'Disziplin auf $discipline geändert. Inkompatible Werte wurden gelöscht.';
+    return 'Disziplin auf $discipline geändert. Inkompatible Werte wurden geleert.';
   }
 
   @override
@@ -8000,7 +8003,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardDisciplineNote =>
-      'Dies sind die Starteinstellungen. Sie können die Aufgabenzeiten, Landungsboni und Regeln nach der Erstellung des Wettbewerbs auf der Konfigurationsseite des Wettbewerbs überschreiben.';
+      'Dies sind Startstandards. Sie können Aufgabenzeiten, Landeboni und Regeln nach der Erstellung des Wettbewerbs auf der Wettbewerbskonfigurationsseite überschreiben.';
 
   @override
   String get wizardDisciplineSection => 'Disziplin';
@@ -8010,15 +8013,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardDraftExplanation =>
-      'Nur ein Entwurf gleichzeitig. Er wird auf diesem Gerät gespeichert und ist nicht in der Wettbewerbsliste aufgeführt.';
+      'Nur ein Entwurf zur gleichen Zeit. Er wird auf diesem Gerät gespeichert und ist nicht mit Wettbewerben aufgelistet.';
 
   @override
   String get wizardDraftKeptNote =>
-      'Die laufende Konfiguration wird bis zum Schließen der App oder der Erstellung des Wettbewerbs beibehalten.';
+      'Die Konfiguration in Bearbeitung wird gespeichert, bis die App geschlossen oder der Wettbewerb erstellt wird.';
 
   @override
   String get wizardDraftNotDeleted =>
-      'Wettbewerb erstellt, aber der gespeicherte Entwurf konnte nicht gelöscht werden. Er wird Ihnen möglicherweise erneut angeboten; wählen Sie \'Neu starten\'.';
+      'Wettbewerb erstellt, aber der gespeicherte Entwurf konnte nicht gelöscht werden. Er wird Ihnen möglicherweise erneut angeboten; wählen Sie „Neu starten“.';
 
   @override
   String get wizardDraftNotSaved => 'Entwurf nicht gespeichert';
@@ -8041,7 +8044,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get wizardDrawMode => 'Ziehungmodus';
+  String get wizardDrawMode => 'Auslosungsmodus';
 
   @override
   String get wizardDrawModeManOnMan => 'Mann gegen Mann';
@@ -8051,23 +8054,23 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zufällige Gruppen in jeder Runde, gemischt, damit Piloten so viele andere wie möglich treffen.';
 
   @override
-  String get wizardDrawModeSeeded => 'Mann gegen Mann mit Setzliste';
+  String get wizardDrawModeSeeded => 'Vorauslosung Mann gegen Mann';
 
   @override
   String get wizardDrawModeSeededDesc =>
-      'Nach den Runden mit Setzliste fliegen Piloten mit ähnlichen Punkten zusammen.';
+      'Nach den Vorrunden fliegen Piloten mit ähnlichen Ergebnissen zusammen.';
 
   @override
   String wizardDrawModeUnavailable(String reason) {
-    return 'Nicht verfügbar, wenn Team-Schutz aktiviert ist. $reason Schalten Sie den Team-Schutz aus, um ihn zu wählen.';
+    return 'Nicht verfügbar, während der Teamschutz aktiv ist. $reason Deaktivieren Sie den Teamschutz, um ihn zu wählen.';
   }
 
   @override
   String get wizardDrawModeWhyExclusive =>
-      'Ziehungen mit Setzliste ordnen Piloten nach Rangfolge, daher können Teamkollegen nicht auch in separaten Gruppen gehalten werden.';
+      'Vorauslosungen platzieren Piloten nach dem Ranking, daher können sie Teamkollegen nicht auch in separaten Gruppen halten.';
 
   @override
-  String get wizardDropAfterRound => 'Ausstiegsrunde';
+  String get wizardDropAfterRound => 'Abwurf nach Runde';
 
   @override
   String get wizardDropAfterRoundDesc =>
@@ -8077,21 +8080,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wizardDropDisabled => 'Deaktiviert';
 
   @override
-  String get wizardDropOne => 'Eine Runde gestrichen';
+  String get wizardDropOne => 'Einer abgeworfen';
 
   @override
-  String get wizardDropTwo => 'Zwei Runden gestrichen';
+  String get wizardDropTwo => 'Zwei abgeworfen';
 
   @override
   String get wizardDroppedRoundsDesc =>
-      'Schlechteste Runden, die aus der Gesamtpunktzahl jedes Piloten ausgeschlossen werden.';
+      'Schlechteste Runden, die aus der Gesamtwertung jedes Piloten ausgeschlossen werden.';
 
   @override
-  String get wizardDroppedRoundsLabel => 'Ausgefallene Runden';
+  String get wizardDroppedRoundsLabel => 'Abgeworfene Runden';
 
   @override
   String get wizardDroppedRoundsNeedFixing =>
-      'Ausgefallene Runden müssen korrigiert werden';
+      'Gestrichene Runden müssen korrigiert werden';
 
   @override
   String get wizardEdit => 'Bearbeiten';
@@ -8140,7 +8143,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get wizardFirstDropLabel => 'Erster Ausfall nach Runde';
+  String get wizardFirstDropLabel => 'Erster Abwurf nach Runde';
 
   @override
   String get wizardFromSource => 'Aus Quelle';
@@ -8151,28 +8154,28 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get wizardGroupScoreLabel => 'Gruppenwert';
+  String get wizardGroupScoreLabel => 'Gruppenbewertung';
 
   @override
   String get wizardGroupScoreNormalized => 'Normiert';
 
   @override
   String get wizardGroupScoreNormalizedDesc =>
-      'Normalisiert: Flugpunkte plus Landungsbonus, in jeder Gruppe auf 1000 normalisiert.';
+      'Normiert: Flugpunkte plus Landebonus, in jeder Gruppe auf 1000 normiert.';
 
   @override
   String get wizardGroupScoreRaw => 'Roh';
 
   @override
   String get wizardGroupScoreRawDesc =>
-      'Roh: Flugpunkte plus Landungsbonus, nicht normalisiert.';
+      'Roh: Flugpunkte plus Landebonus, nicht normiert.';
 
   @override
   String get wizardGroupScoreTime => 'Zeit';
 
   @override
   String get wizardGroupScoreTimeDesc =>
-      'Zeit: Die Flugzeit wird in jeder Gruppe auf 1000 normalisiert, dann wird der Landungsbonus hinzugefügt.';
+      'Zeit: Die Flugzeit wird in jeder Gruppe auf 1000 normiert, dann wird der Landebonus hinzugefügt.';
 
   @override
   String wizardGroupScoreTraditional(String discipline) {
@@ -8181,7 +8184,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String wizardGroupScoreTraditionalBody(String discipline, String mode) {
-    return '$discipline verwendet standardmäßig $mode-Gruppenbewertung.';
+    return '$discipline verwendet standardmäßig $mode Gruppenbewertung.';
   }
 
   @override
@@ -8211,23 +8214,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardIntroDiscipline =>
-      'Wählen Sie eine Disziplin. Sie legt die Standardaufgabe, den Landebonus und die Bewertungsvorschriften fest.';
+      'Wählen Sie eine Disziplin. Sie legt die Standardaufgabe, den Landebonus und die Bewertungsregeln fest.';
 
   @override
   String get wizardIntroDrawOptions =>
-      'Legen Sie fest, wie Piloten gruppiert werden. Sie erstellen die Matrix nach der Erstellung des Wettbewerbs.';
+      'Legen Sie fest, wie die Piloten gruppiert werden. Sie erstellen die Matrix nach der Erstellung des Wettbewerbs.';
 
   @override
   String get wizardIntroParticipantOptions =>
-      'Aktivieren Sie nur das, was dieser Wettbewerb benötigt. Jede Option fügt der Teilnehmerstufe Spalten hinzu.';
+      'Aktivieren Sie nur das, was dieser Wettbewerb benötigt. Jede Option fügt dem Schritt „Teilnehmer“ Spalten hinzu.';
 
   @override
   String get wizardIntroParticipants =>
-      'Fügen Sie Piloten und Helfer hinzu. Jeder bewertende Pilot benötigt die mit * markierten Spalten.';
+      'Fügen Sie Piloten und Helfer hinzu. Jeder bewertete Pilot benötigt die mit * markierten Spalten.';
 
   @override
   String get wizardIntroScoringPublication =>
-      'Prüfen Sie die Standardwerte für diese Disziplin und ändern Sie alles, was dieser Wettbewerb anders handhabt.';
+      'Überprüfen Sie die Standardwerte für diese Disziplin und ändern Sie alles, was dieser Wettbewerb anders handhabt.';
 
   @override
   String get wizardIntroSummaryCreate =>
@@ -8270,7 +8273,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardLeaveBody =>
-      'Ihr Entwurf wird auf diesem Gerät aufbewahrt. Sie können ihn später unter \'Wettbewerbe\' abschließen.';
+      'Ihr Entwurf wird auf diesem Gerät gespeichert. Sie können ihn später unter „Wettbewerbe“ abschließen.';
 
   @override
   String get wizardLeaveErrors =>
@@ -8278,32 +8281,31 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardLeaveSaveFailed =>
-      'Ihre neuesten Änderungen konnten nicht gespeichert werden und gehen verloren.';
+      'Ihre letzten Änderungen konnten nicht gespeichert werden und gehen verloren.';
 
   @override
   String get wizardLeaveTitle => 'Neuen Wettbewerb verlassen?';
 
   @override
   String get wizardLeftMessage =>
-      'Assistent verlassen. Ihr Entwurf wird aufbewahrt.';
+      'Assistent verlassen. Ihr Entwurf wird gespeichert.';
 
   @override
   String get wizardLoadingSource =>
-      'Konfiguration und Pilotenliste werden geladen…';
+      'Konfiguration und Pilotenliste werden geladen …';
 
   @override
-  String get wizardLocation => 'Standort';
+  String get wizardLocation => 'Ort';
 
   @override
-  String get wizardMatrixNotDrawn => 'Die Matrix wird hier nicht gezeichnet';
+  String get wizardMatrixNotDrawn => 'Die Matrix wird hier nicht erstellt';
 
   @override
   String get wizardMatrixNotDrawnBody =>
-      'Nach der Erstellung des Wettbewerbs zeichnen Sie die Matrix aus der Wettbewerbskonfiguration. Sie wird diese Einstellungen verwenden.';
+      'Erstellen Sie nach der Erstellung des Wettbewerbs die Matrix aus der Wettbewerbskonfiguration. Sie verwendet diese Einstellungen.';
 
   @override
-  String get wizardMinPilotsBanner =>
-      'Fügen Sie mindestens 2 Wertungspiloten hinzu';
+  String get wizardMinPilotsBanner => 'Mindestens 2 Wertungspiloten hinzufügen';
 
   @override
   String get wizardMinPilotsBannerBody =>
@@ -8311,7 +8313,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String wizardMinimumGroups(int min, int team) {
-    return 'Minimum $min: Der Team-Schutz hält die $team Piloten Ihres größten Teams in separaten Gruppen.';
+    return 'Minimum $min: Der Teamschutz hält die $team Piloten Ihres größten Teams in separaten Gruppen.';
   }
 
   @override
@@ -8334,7 +8336,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wizardName => 'Name';
 
   @override
-  String get wizardNeedsAtLeast2 => 'Benötigt mindestens 2 Wertungsrichter';
+  String get wizardNeedsAtLeast2 => 'Benötigt mindestens 2 Wertungspiloten';
 
   @override
   String wizardNeedsAttention(String title) {
@@ -8375,11 +8377,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardNoParticipantsBody =>
-      'Finden Sie oben Personen nach Name oder E-Mail oder fügen Sie jemanden Neues hinzu. Der Wettbewerb benötigt mindestens 2 Wertungspiloten.';
+      'Finden Sie oben Personen nach Name oder E-Mail oder fügen Sie eine neue Person hinzu. Der Wettbewerb benötigt mindestens 2 Wertungspiloten.';
 
   @override
   String get wizardNoParticipantsHelp =>
-      'Suche oben nach Personen über Namen oder E-Mail oder füge eine neue Person hinzu. Der Wettbewerb benötigt mindestens 2 bewertende Piloten.';
+      'Finden Sie oben Personen nach Name oder E-Mail oder fügen Sie eine neue Person hinzu. Der Wettbewerb benötigt mindestens 2 Wertungspiloten.';
 
   @override
   String get wizardNoPilotsChosen => 'Noch keine Piloten ausgewählt';
@@ -8389,14 +8391,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String wizardNonFlyingCount(int count) {
-    return '$count Nicht fliegend';
+    return '$count nicht fliegend';
   }
 
   @override
   String get wizardNoneAssigned => 'Noch keine zugewiesen';
 
   @override
-  String get wizardNotCopying => 'Keine Kopie';
+  String get wizardNotCopying => 'Wird nicht kopiert';
 
   @override
   String get wizardNotCreated => 'Der Wettbewerb wurde nicht erstellt';
@@ -8407,7 +8409,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get wizardOff => 'Aus';
+  String get wizardOff => 'Deaktiviert';
 
   @override
   String wizardOfflineNote(String local) {
@@ -8415,7 +8417,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get wizardOn => 'An';
+  String get wizardOn => 'Aktiviert';
 
   @override
   String get wizardOnThisDevice => 'Auf diesem Gerät';
@@ -8437,11 +8439,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardOptionModelsEffect =>
-      'Fügt eine Spalte für Modelle hinzu, um Piloten zu bewerten.';
+      'Fügt eine Spalte „Modelle“ für bewertete Piloten hinzu.';
 
   @override
   String get wizardOptionModelsNote =>
-      'Modelle können jederzeit hinzugefügt werden. Ein Pilot ohne Modell blockiert nie den Wettbewerb.';
+      'Fügen Sie Modelle jederzeit hinzu. Ein Pilot ohne Modell hält den Wettbewerb nie auf.';
 
   @override
   String get wizardOptionModelsTitle => 'Pilotenmodelle';
@@ -8452,14 +8454,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardOptionPilotNumbersEffect =>
-      'Fügt eine Spalte „Piloten-Nr.“ hinzu. Die Nummern werden beim ersten Losverfahren zugewiesen.';
+      'Fügt eine Spalte „Pilotennummer“ hinzu. Die Nummern werden bei der ersten Auslosung zugewiesen.';
 
   @override
   String get wizardOptionPilotNumbersNote =>
-      'Jede Nummer, die vor dem ersten Losverfahren angezeigt wird, ist als vorläufig gekennzeichnet.';
+      'Jede Nummer, die vor der ersten Auslosung angezeigt wird, ist als vorläufig gekennzeichnet.';
 
   @override
-  String get wizardOptionPilotNumbersTitle => 'Pilotennummern des Wettbewerbs';
+  String get wizardOptionPilotNumbersTitle => 'Wettbewerbspilotennummern';
 
   @override
   String get wizardOptionRolesDesc =>
@@ -8467,7 +8469,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardOptionRolesEffect =>
-      'Fügt eine Rollenspalte hinzu. Neue Personen starten als Pilot. Nicht fliegende Rollen erhalten keine Wertungszeilen.';
+      'Fügt eine Spalte „Rolle“ hinzu. Neue Personen starten als Pilot. Nicht fliegende Rollen erhalten keine Bewertungszeilen.';
 
   @override
   String get wizardOptionRolesTitle => 'Wettbewerbsrollen';
@@ -8478,7 +8480,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardOptionTeamsEffect =>
-      'Fügt eine Team-Spalte hinzu. Geben Sie einen Namen ein, um ein Team zu erstellen. Piloten ohne Team sind nicht zugewiesen. Der Team-Schutz wird in den Losverfahren-Optionen verfügbar.';
+      'Fügt eine Spalte „Team“ hinzu. Geben Sie einen Namen ein, um ein Team zu erstellen. Piloten ohne Team sind nicht zugewiesen. Der Teamschutz wird in den Auslosungsoptionen verfügbar.';
 
   @override
   String get wizardOptionTeamsTitle => 'Teams';
@@ -8505,8 +8507,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Teilnehmer müssen korrigiert werden, bevor Sie fortfahren',
-      one: '1 Teilnehmer muss korrigiert werden, bevor Sie fortfahren',
+      other: '$count Teilnehmer müssen vor dem Fortfahren korrigiert werden',
+      one: '1 Teilnehmer muss vor dem Fortfahren korrigiert werden',
     );
     return '$_temp0';
   }
@@ -8519,8 +8521,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Teilnehmer wurden aus diesem Wettbewerb entfernt.',
-      one: '1 Teilnehmer wurde aus diesem Wettbewerb entfernt.',
+      other: '$count Teilnehmer aus diesem Wettbewerb entfernt.',
+      one: '1 Teilnehmer aus diesem Wettbewerb entfernt.',
     );
     return '$_temp0';
   }
@@ -8583,7 +8585,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get wizardPilotsPerGroupEnter1 => 'geben Sie mindestens 1 Gruppe ein.';
+  String get wizardPilotsPerGroupEnter1 => 'mindestens 1 Gruppe eingeben.';
 
   @override
   String get wizardPilotsPerGroupOk =>
@@ -8591,16 +8593,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String wizardPilotsPerGroupProtection(int min, int team) {
-    return 'Team-Schutz benötigt mindestens $min Gruppen. Ihr größtes Team hat $team bewertete Piloten.';
+    return 'Teamschutz benötigt mindestens $min Gruppen. Ihr größtes Team hat $team bewertete Piloten.';
   }
 
   @override
   String get wizardPilotsPerGroupProtectionOff =>
-      'Team-Schutz ist deaktiviert, daher können Teammitglieder eine Gruppe teilen.';
+      'Der Teamschutz ist deaktiviert, daher können Teamkollegen eine Gruppe teilen.';
 
   @override
   String get wizardPilotsPerGroupTitle =>
-      'PILOTEN PRO GRUPPE · WIRD BEIM EDITIEREN AKTUALISIERT';
+      'PILOTEN PRO GRUPPE · WIRD BEIM BEARBEITEN AKTUALISIERT';
 
   @override
   String wizardPilotsSelected(int chosen, int total) {
@@ -8620,7 +8622,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get wizardPrecisionLabel => 'Dezimalgenauigkeit der Gesamtpunktzahl';
+  String get wizardPrecisionLabel => 'Dezimalpräzision der Gesamtwertung';
 
   @override
   String get wizardPreliminaryRounds => 'Vorrunden';
@@ -8629,12 +8631,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wizardPublic => 'Öffentlich';
 
   @override
-  String get wizardPublicNeedsConnection =>
-      'Öffentlich (Verbindung erforderlich)';
+  String get wizardPublicNeedsConnection => 'Öffentlich (benötigt Verbindung)';
 
   @override
   String wizardPublicUnavailable(String local) {
-    return 'Die Suche nach öffentlichen Wettbewerben ist noch nicht verfügbar. Kopieren Sie vorerst aus $local.';
+    return 'Die Suche nach öffentlichen Wettbewerben ist noch nicht verfügbar. Kopieren Sie vorerst von $local.';
   }
 
   @override
@@ -8642,25 +8643,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardPublicUpdateAutomaticDesc =>
-      'Öffentliche Ergebnisse werden aktualisiert, sobald Punkte eingegeben werden.';
+      'Öffentliche Ergebnisse werden aktualisiert, wenn Bewertungen eingegeben werden.';
 
   @override
   String get wizardPublicUpdateDesc =>
       'Wann öffentliche Ergebnisse aktualisiert werden, sobald der Wettbewerb veröffentlicht ist.';
 
   @override
-  String get wizardPublicUpdateLabel =>
-      'Richtlinie für öffentliche Aktualisierungen';
+  String get wizardPublicUpdateLabel => 'Öffentliches Aktualisierungspolicy';
 
   @override
   String get wizardPublicUpdateManual => 'Manuell';
 
   @override
   String get wizardPublicUpdateManualDesc =>
-      'Öffentliche Ergebnisse werden nur aktualisiert, wenn Sie veröffentlichen.';
+      'Öffentliche Ergebnisse werden nur aktualisiert, wenn Sie sie veröffentlichen.';
 
   @override
-  String get wizardPublicUpdateRoundCompletion => 'Beim Rundenabschluss';
+  String get wizardPublicUpdateRoundCompletion => 'Bei Rundenabschluss';
 
   @override
   String get wizardPublicUpdateRoundCompletionDesc =>
@@ -8673,7 +8673,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wizardRemoveSource => 'Quelle entfernen';
 
   @override
-  String get wizardRequired => '* Pflichtfeld';
+  String get wizardRequired => '* Erforderlich';
 
   @override
   String get wizardResetToDefault => 'Auf Standard zurücksetzen';
@@ -8686,19 +8686,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardReviewRequestsDesc =>
-      'Piloten können den Wettbewerbsdirektor bitten, einen Wert zu überprüfen.';
+      'Erlauben Sie Piloten, den Wettbewerbsdirektor um Überprüfung einer Bewertung zu bitten.';
 
   @override
-  String get wizardReviewRequestsLabel => 'Anträge auf Punktnachprüfung';
+  String get wizardReviewRequestsLabel => 'Bewertungsüberprüfungsanfragen';
 
   @override
   String wizardRoleSet(String value, int count) {
-    return 'Rolle auf $value für $count Teilnehmer festgelegt.';
+    return 'Rolle für $count Teilnehmer auf $value gesetzt.';
   }
 
   @override
   String get wizardRoundingDesc =>
-      'Was mit den Ziffern jenseits der gewählten Genauigkeit geschieht.';
+      'Was mit Ziffern jenseits der gewählten Präzision geschieht.';
 
   @override
   String get wizardRoundingLabel => 'Rundung';
@@ -8734,7 +8734,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wizardScoringCard => 'Bewertung';
 
   @override
-  String get wizardScoringPilots => 'Wertungsrichter';
+  String get wizardScoringPilots => 'Wertungspiloten';
 
   @override
   String wizardScoringPilotsCount(int count) {
@@ -8742,41 +8742,40 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get wizardSecondDropAfterRound => 'Zweite Ausstiegsrunde';
+  String get wizardSecondDropAfterRound => 'Zweiter Abwurf nach Runde';
 
   @override
   String get wizardSecondDropDesc =>
-      'Sobald diese Anzahl an Runden abgeschlossen ist, wird auch die zweit-schlechteste Runde ausgeschlossen. Muss später liegen als der erste.';
+      'Sobald diese Anzahl an Runden abgeschlossen ist, wird auch die zweitbeste Runde ausgeschlossen. Muss später sein als die erste.';
 
   @override
   String get wizardSecondDropLater =>
-      'Der zweite Ausfall muss später liegen als der erste.';
+      'Der zweite Abwurf muss später sein als der erste.';
 
   @override
-  String get wizardSeededRounds => 'Setzrunden';
+  String get wizardSeededRounds => 'Vorrunden';
 
   @override
-  String get wizardSeededRoundsAtLeast1 => 'Mindestens 1 Runde mit Setzliste';
+  String get wizardSeededRoundsAtLeast1 => 'Mindestens 1 Vorrunde';
 
   @override
   String get wizardSeededRoundsDesc =>
-      'Mann-gegen-Mann-Runden, die vor Beginn der Setzliste geflogen werden. Minimum 1.';
+      'Mann-gegen-Mann-Runden, die vor Beginn der Vorauslosung geflogen werden. Minimum 1.';
 
   @override
-  String get wizardSeededUnavailableNote =>
-      'Nicht verfügbar mit Mann gegen Mann mit Setzliste';
+  String get wizardSeededUnavailableNote => 'wizardSeededUnavailableNote';
 
   @override
   String get wizardSeededUnavailableNote2 =>
-      'Mann gegen Mann mit Setzliste ist jetzt nicht verfügbar';
+      'Vorauslosung Mann gegen Mann ist jetzt nicht verfügbar';
 
   @override
   String get wizardSeededUnavailableNote2Body =>
-      'Die beiden können nicht kombiniert werden. Schalten Sie dies aus, wenn Sie eine Ziehung mit Setzliste wünschen.';
+      'Die beiden können nicht kombiniert werden. Deaktivieren Sie dies, wenn Sie eine Vorauslosung wünschen.';
 
   @override
   String wizardSeededUnavailableNoteBody(String reason) {
-    return '$reason Wählen Sie Mann gegen Mann, um den Team-Schutz zu verwenden.';
+    return '$reason Wählen Sie „Mann gegen Mann“, um den Teamschutz zu verwenden.';
   }
 
   @override
@@ -8784,7 +8783,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String wizardShowing(int shown, int total, String query) {
-    return 'Zeige $shown von $total passenden „$query“';
+    return '$shown von $total übereinstimmend mit „$query“ angezeigt';
   }
 
   @override
@@ -8802,7 +8801,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardSourceFailedBody =>
-      'Der Wettbewerb konnte nicht geladen werden. Versuchen Sie es erneut oder entfernen Sie die Quelle und fahren Sie ohne Kopieren fort.';
+      'Der Wettbewerb wurde nicht geladen. Erneut versuchen oder die Quelle entfernen und ohne Kopieren fortfahren.';
 
   @override
   String get wizardSourceRemoved =>
@@ -8815,7 +8814,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wizardStartDateLabel => 'Startdatum *';
 
   @override
-  String get wizardStartFresh => 'Neu beginnen';
+  String get wizardStartFresh => 'Neu starten';
 
   @override
   String get wizardStepComplete => 'Abgeschlossen';
@@ -8825,10 +8824,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardStepCurrentNeedsAttention =>
-      'Aktuell · Aufmerksamkeit erforderlich';
+      'Aktuell · benötigt Aufmerksamkeit';
 
   @override
-  String get wizardStepDetailsCopySource => 'Details & Quellcode kopieren';
+  String get wizardStepDetailsCopySource => 'Details & Quellquelle';
 
   @override
   String get wizardStepDiscipline => 'Disziplin';
@@ -8842,10 +8841,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get wizardStepListLabel => 'Assistent-Schritte';
+  String get wizardStepListLabel => 'Assistentenschritte';
 
   @override
-  String get wizardStepNeedsAttention => 'Aufmerksamkeit erforderlich';
+  String get wizardStepNeedsAttention => 'Benötigt Aufmerksamkeit';
 
   @override
   String get wizardStepNotStarted => 'Nicht gestartet';
@@ -8862,7 +8861,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wizardStepParticipants => 'Teilnehmer';
 
   @override
-  String get wizardStepScoringPublication => 'Punktwertung & Veröffentlichung';
+  String get wizardStepScoringPublication => 'Bewertung & Veröffentlichung';
 
   @override
   String get wizardStepSummaryCreate => 'Zusammenfassung & erstellen';
@@ -8888,15 +8887,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die besten N Piloten pro Team bilden die Teamwertung.';
 
   @override
-  String get wizardTeamPilotCountLabel =>
-      'Piloten, die für die Teamwertung gezählt werden *';
+  String get wizardTeamPilotCountLabel => 'Für Teamwertung gezählte Piloten *';
 
   @override
-  String get wizardTeamProtection => 'Team-Schutz';
+  String get wizardTeamProtection => 'Teamschutz';
 
   @override
   String get wizardTeamProtectionAvailable =>
-      'Team-Schutz ist jetzt in den Ziehungsoptionen verfügbar. Er hält Teammitglieder aus derselben Gruppe heraus.';
+      'Der Teamschutz ist jetzt in den Auslosungsoptionen verfügbar. Er hält Teamkollegen aus derselben Gruppe heraus.';
 
   @override
   String wizardTeamProtectionDesc(int count) {
@@ -8909,7 +8907,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String wizardTeamSet(int count) {
-    return 'Team für $count Teilnehmer festgelegt.';
+    return 'Team für $count Teilnehmer gesetzt.';
   }
 
   @override
@@ -8923,7 +8921,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardTeamsOffNoteBody =>
-      'Aktivieren Sie Teams in den Teilnehmeroptionen, um den Team-Schutz zu verwenden.';
+      'Aktivieren Sie „Teams“ in den Teilnehmeroptionen, um den Teamschutz zu verwenden.';
 
   @override
   String get wizardTeamsTurnedOff =>
@@ -8934,7 +8932,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardTimeZoneDefault =>
-      'Standardwerte aus dem Land, andernfalls die Zeitzone dieses Geräts.';
+      'Standards aus dem Land, andernfalls die Zeitzone dieses Geräts.';
 
   @override
   String get wizardTimeZoneLabel => 'Zeitzone';
@@ -8957,7 +8955,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardTurnOffTeamsGroupSize =>
-      'Prüfen Sie die Gruppengröße in den Ziehungsoptionen. Der Teamschutz setzt keine Mindestgröße mehr fest.';
+      'Prüfen Sie die Gruppengröße in den Auslosungsoptionen. Der Teamschutz setzt keine Mindestgröße mehr fest.';
 
   @override
   String wizardTurnOffTeamsNonPilots(int count) {
@@ -9002,7 +9000,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardValidationEnterVenue =>
-      'Geben Sie den Veranstaltungsort oder den gastgebenden Club ein.';
+      'Geben Sie den Ort oder den veranstaltenden Verein ein.';
 
   @override
   String wizardValidationGroupsMax(int max) {
@@ -9011,7 +9009,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String wizardValidationGroupsMin(int min) {
-    return 'Für den Team-Schutz werden mindestens $min Gruppen benötigt.';
+    return 'Der Teamschutz benötigt mindestens $min Gruppen.';
   }
 
   @override
@@ -9032,13 +9030,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardVenueHelper =>
-      'Feldname oder Gastclub, wie er in den Ergebnissen erscheinen soll.';
+      'Feldname oder veranstaltender Verein, wie er in den Ergebnissen erscheinen soll.';
 
   @override
   String get wizardVenueHost => 'Austragungsort / Veranstalter';
 
   @override
-  String get wizardVenueLabel => 'Austragungsort / Veranstalter *';
+  String get wizardVenueLabel => 'Ort / Veranstalter *';
 
   @override
   String get wizardVisibility => 'Sichtbarkeit';
@@ -9050,18 +9048,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get workspaceActionRefresh => 'Aktualisieren';
 
   @override
-  String get workspaceActionUndo => 'Rückgängig';
+  String get workspaceActionUndo => 'Rückgängig machen';
 
   @override
   String get workspaceAdminLockScope =>
-      'Das Sperren blockiert Änderungen an Konfiguration, Teilnehmern, Matrix und Punktzahlen.';
+      'Das Sperren blockiert Änderungen an Konfiguration, Teilnehmern, Matrix und Wertungen.';
 
   @override
   String get workspaceAdminLocked => 'Gesperrt';
 
   @override
   String get workspaceAdminUnlockScope =>
-      'Das Entsperren ermöglicht wieder Änderungen an Konfiguration, Teilnehmern, Matrix und Punktzahlen.';
+      'Das Entsperren ermöglicht wieder Änderungen an Konfiguration, Teilnehmern, Matrix und Wertungen.';
 
   @override
   String get workspaceAdminUnlocked => 'Entsperrt';
@@ -9077,18 +9075,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspaceArchiveScope =>
-      'Archivieren verschiebt einen Wettkampf auf dieser Installation aus dem Weg.';
+      'Archivierung entfernt einen Wettkampf auf dieser Installation aus der Ansicht.';
 
   @override
   String get workspaceArchiveUnavailable =>
-      'Archivieren ist noch nicht verfügbar: Der Server hat keine Archivierungsaktion.';
+      'Archivierung ist noch nicht verfügbar: Der Server bietet keine Archivierungsaktion an.';
 
   @override
   String get workspaceAttentionIncomplete =>
       'Diese Liste kann unvollständig sein';
 
   @override
-  String get workspaceAttentionLoading => 'Prüfe, was Aufmerksamkeit benötigt…';
+  String get workspaceAttentionLoading =>
+      'Prüfung, was Aufmerksamkeit benötigt…';
 
   @override
   String get workspaceAttentionTitle => 'Benötigt Aufmerksamkeit';
@@ -9099,11 +9098,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspaceBannerOfflineLocal =>
-      'Offline. Die Bewertung und die anderen Steuerelemente funktionieren auf diesem Gerät weiterhin und werden synchronisiert, wenn Sie wieder online sind. Veröffentlichen, Sichtbarkeit und Delisting erfordern eine Verbindung.';
+      'Offline. Wertung und andere Steuerungen funktionieren weiterhin auf diesem Gerät und werden synchronisiert, wenn Sie wieder online sind. Veröffentlichung, Sichtbarkeit und Entfernung aus der Liste erfordern eine Verbindung.';
 
   @override
   String get workspaceBannerOfflineNoLocal =>
-      'Offline. Änderungen können nicht gespeichert werden, bis Sie wieder online sind; die angezeigten Inhalte sind möglicherweise veraltet.';
+      'Offline. Änderungen können erst gespeichert werden, wenn Sie wieder online sind; die angezeigten Daten können veraltet sein.';
 
   @override
   String workspaceBannerStaleChange(String change) {
@@ -9118,15 +9117,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String workspaceBannerUnreachable(String copyTime) {
-    return 'Der Soar Score-Server ist nicht erreichbar. Die lokale Kopie dieses Geräts vom $copyTime wird angezeigt. Die Bewertung funktioniert hier weiterhin und wird synchronisiert; Veröffentlichen, Sichtbarkeit und Delisting sind deaktiviert, bis der Server wieder erreichbar ist.';
+    return 'Der Soar Score-Server ist nicht erreichbar. Die lokale Kopie dieses Geräts vom $copyTime wird angezeigt. Die Wertung funktioniert weiterhin und wird synchronisiert; Veröffentlichung, Sichtbarkeit und Entfernung aus der Liste sind deaktiviert, bis der Server wieder erreichbar ist.';
   }
 
   @override
   String get workspaceChecklistLoadFailed =>
-      'Die Einrichtungs-Checkliste konnte nicht geladen werden.';
+      'Die Einrichtungscheckliste konnte nicht geladen werden.';
 
   @override
-  String get workspaceChecklistLoading => 'Lade die Einrichtungs-Checkliste…';
+  String get workspaceChecklistLoading =>
+      'Einrichtungscheckliste wird geladen…';
 
   @override
   String get workspaceChecklistOptional => 'Optional';
@@ -9136,35 +9136,35 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nicht erforderlich für den Wettkampf';
 
   @override
-  String get workspaceChecklistTitle => 'Einrichtungs-Checkliste';
+  String get workspaceChecklistTitle => 'Einrichtungscheckliste';
 
   @override
   String get workspaceCompleteAllClear =>
-      'Jeder Flug hat eine Punktzahl und jede Runde wurde geflogen.';
+      'Jeder Flug hat eine Wertung und jede Runde wurde geflogen.';
 
   @override
   String get workspaceCompleteBody =>
-      'Das Abschließen beendet die Teilnehmerbewertung und hebt die Ergebnissperre auf. Es gibt keine Möglichkeit, wieder in den Status „Läuft“ zurückzukehren. Autorisierte Punktkorrekturen bleiben möglich.';
+      'Das Abschließen beendet die Teilnehmerwertung und hebt die Ergebnissperre auf. Ein Zurück in den Status „Laufend“ ist nicht möglich. Autorisierte Punktkorrekturen bleiben möglich.';
 
   @override
   String get workspaceCompleteButton => 'Wettkampf abschließen';
 
   @override
   String get workspaceCompleteLifecycle =>
-      'Lebenszyklus: Läuft → Abgeschlossen';
+      'Lebenszyklus: Laufend → Abgeschlossen';
 
   @override
   String workspaceCompleteMissingScores(int count, String word) {
-    return '• ${count}SMART_ARB_PH_1__ ohne Punktzahl';
+    return '• $count$word keine Wertung';
   }
 
   @override
   String get workspaceCompleteScope =>
-      'Das Abschließen beendet den Wettbewerb: Die Bewertung wird geschlossen und die Ergebnisse sind endgültig.';
+      'Das Abschließen beendet den Wettkampf: Die Wertung wird geschlossen und die Ergebnisse sind endgültig.';
 
   @override
   String get workspaceCompleteScoresUnknown =>
-      'Die Punktzahlen konnten nicht geladen werden, daher werden fehlende Punktzahlen und nicht geflogene Runden nicht aufgelistet.';
+      'Die Wertungen konnten nicht geladen werden, daher werden fehlende Wertungen und nicht geflogene Runden nicht aufgelistet.';
 
   @override
   String get workspaceCompleteStillOpen => 'Noch offen:';
@@ -9174,7 +9174,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String workspaceCompleteUnflownRounds(String word, String rounds) {
-    return '• ${word}SMART_ARB_PH_1__ nicht geflogen';
+    return '• $word$rounds nicht geflogen';
   }
 
   @override
@@ -9204,7 +9204,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get workspaceControlScoring => 'Teilnehmerwertung';
 
   @override
-  String get workspaceFactsDates => 'Termine';
+  String get workspaceFactsDates => 'Daten';
 
   @override
   String get workspaceFactsHost => 'Ausrichter';
@@ -9228,20 +9228,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspaceLoadFailedTitle =>
-      'Diesen Wettbewerb konnte nicht geladen werden';
+      'Dieser Wettkampf konnte nicht geladen werden';
 
   @override
-  String get workspaceLoadingLabel => 'Wettbewerb wird geladen';
+  String get workspaceLoadingLabel => 'Wettkampf wird geladen';
 
   @override
   String get workspaceLockBody =>
-      'Der Wettbewerb kann weiterhin angezeigt und veröffentlicht werden. Das Sperren schließt ihn nicht ab oder beendet die Bewertung der Teilnehmer.';
+      'Der Wettkampf kann weiterhin angezeigt und veröffentlicht werden. Das Sperren schließt ihn nicht ab und beendet die Teilnehmerwertung nicht.';
 
   @override
   String get workspaceLockButton => 'Verwaltung sperren';
 
   @override
-  String get workspaceLockConfigItem => '• Wettbewerbskonfiguration';
+  String get workspaceLockConfigItem => '• Wettkampfkfiguration';
 
   @override
   String get workspaceLockLifecycle => 'Verwaltung: Entsperrt → Gesperrt';
@@ -9254,10 +9254,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspaceLockRejected =>
-      'Während der Sperre werden diese Änderungen abgelehnt:';
+      'Während gesperrt werden diese Änderungen abgelehnt:';
 
   @override
-  String get workspaceLockScoresItem => '• Punktzahlen';
+  String get workspaceLockScoresItem => '• Wertungen';
 
   @override
   String get workspaceLockTitle => 'Verwaltung sperren?';
@@ -9277,21 +9277,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get workspaceNoApiClient => 'Kein API-Client verfügbar.';
 
   @override
-  String get workspaceNotFoundBack => 'Zurück zu Wettbewerben';
+  String get workspaceNotFoundBack => 'Zurück zu Wettkämpfen';
 
   @override
   String get workspaceNotFoundBody =>
-      'Dieser Link entspricht keinem Wettbewerb auf diesem Gerät oder dem Server. Er wurde möglicherweise gelöscht oder der Link ist unvollständig.';
+      'Dieser Link entspricht keinem Wettkampf auf diesem Gerät oder dem Server. Er wurde möglicherweise gelöscht oder der Link ist unvollständig.';
 
   @override
-  String get workspaceNotFoundTitle => 'Wettbewerb nicht gefunden';
+  String get workspaceNotFoundTitle => 'Wettkampf nicht gefunden';
 
   @override
   String get workspaceRetry => 'Erneut versuchen';
 
   @override
   String get workspaceScoringCloseScope =>
-      'Das Schließen verhindert, dass Piloten und Helfer ihre eigenen Punktzahlen eingeben.';
+      'Das Schließen verhindert, dass Piloten und Helfer ihre eigenen Wertungen eingeben.';
 
   @override
   String get workspaceScoringClosed => 'Geschlossen';
@@ -9301,7 +9301,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspaceScoringOpenScope =>
-      'Das Öffnen ermöglicht es Piloten und Helfern, ihre eigenen Punktzahlen einzugeben.';
+      'Das Öffnen ermöglicht es Piloten und Helfern, ihre eigenen Wertungen einzugeben.';
 
   @override
   String get workspaceSectionActivity => 'Letzte Aktivitäten';
@@ -9310,10 +9310,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get workspaceSectionAttention => 'Benötigt Aufmerksamkeit';
 
   @override
-  String get workspaceSectionChecklist => 'Einrichtungs-Checkliste';
+  String get workspaceSectionChecklist => 'Einrichtungscheckliste';
 
   @override
-  String get workspaceSectionControls => 'Wettkampfsteuerung';
+  String get workspaceSectionControls => 'Wettkampfsteuerungen';
 
   @override
   String get workspaceSectionFacts => 'Wettkampfdaten';
@@ -9337,5 +9337,5 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspaceSuggestionDismissed =>
-      'Vorschlag abgelehnt. Er erscheint wieder, wenn weitere 48 Stunden ohne Punktzahlen vergehen.';
+      'Vorschlag abgelehnt. Er erscheint wieder, wenn weitere 48 Stunden ohne Wertungen vergehen.';
 }
