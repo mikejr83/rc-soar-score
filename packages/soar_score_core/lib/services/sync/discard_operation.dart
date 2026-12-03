@@ -144,12 +144,14 @@ class DiscardOperation {
           );
         }
         try {
-          if (cancellation != null) {
-            final conflict = recoveryConflictId == null
-                ? null
-                : await _store.transaction(
-                    (tx) => tx.findConflict(recoveryConflictId!),
-                  );
+          // A recovery from a Sync-page conflict must match that conflict's
+          // snapshot. A direct recovery (the Scoring page confirms the
+          // pending writes it just read, with no conflict yet) is checked
+          // below against the writes pending now.
+          if (cancellation != null && recoveryConflictId != null) {
+            final conflict = await _store.transaction(
+              (tx) => tx.findConflict(recoveryConflictId!),
+            );
             final snapshot = conflict?.acceptedPayload;
             final ids = (snapshot?['pending_score_write_ids'] as List?)
                 ?.cast<String>()
