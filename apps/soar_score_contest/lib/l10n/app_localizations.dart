@@ -7202,6 +7202,12 @@ abstract class AppLocalizations {
   /// **'Round {round} result, {pilot}'**
   String reFlightDetailTitle(int round, String pilot);
 
+  /// Name of a re-flight group, shown after the word Group, such as "B, Re-Flight 1".
+  ///
+  /// In en, this message translates to:
+  /// **'{source}, Re-Flight {number}'**
+  String reFlightGroupName(String source, int number);
+
   /// A cancelled re-flight, ignored in results.
   ///
   /// In en, this message translates to:
@@ -7243,6 +7249,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'whole group flown again as Group {group}'**
   String reFlightTypeReflyGroup(String group);
+
+  /// Why the switch of a pilot who was already re-flown is disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Already re-flown from this group'**
+  String get reFlyAlreadyNote;
+
+  /// Button that returns to the scoring page.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to scoring'**
+  String get reFlyBack;
+
+  /// Why Create group is disabled when no pilot is granted the re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Re-Flight granted for at least one pilot.'**
+  String get reFlyBlockedNoGrant;
+
+  /// Why Create group is disabled when the reason is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a reason.'**
+  String get reFlyBlockedNoReason;
+
+  /// Button that creates the re-flight group.
+  ///
+  /// In en, this message translates to:
+  /// **'Create group'**
+  String get reFlyCreate;
+
+  /// Message after a re-flight group is created. The group is its full name, such as "Group B, Re-Flight 1".
+  ///
+  /// In en, this message translates to:
+  /// **'{group} created. It’s ready to fly.'**
+  String reFlyCreated(String group);
+
+  /// Body of the question asked before re-flying a group. Wording fixed by the design brief.
+  ///
+  /// In en, this message translates to:
+  /// **'A re-flight of this group as its participation currently stands can be performed. Original scores are kept and the final round score for the pilot will be the better of the two. Non-entered scores will be counted as a zero. Select ‘No’ if a random draw re-flight is to be performed. Select the ‘Cancel’ button and use the action menu on a pilot’s row to move single pilots to a later group.'**
+  String get reFlyDialogBody;
+
+  /// Title of the question asked before re-flying a group.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-fly whole group?'**
+  String get reFlyDialogTitle;
+
+  /// Button that confirms re-flying the whole group.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get reFlyDialogYes;
+
+  /// Body of the banner shown when the server refuses to create the group. The reason is a full sentence from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} Nothing was saved. Reload the scoring page to see the latest scores, then try again.'**
+  String reFlyFailedBody(String reason);
+
+  /// Title of the banner shown when the server refuses to create the group.
+  ///
+  /// In en, this message translates to:
+  /// **'The re-flight group wasn’t created'**
+  String get reFlyFailedTitle;
+
+  /// How many pilots of the group are granted the re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'{granted} of {total} Re-Flight granted'**
+  String reFlyGrantedCount(int granted, int total);
+
+  /// Label of the switch that grants a pilot the re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-Flight granted'**
+  String get reFlyGrantedLabel;
+
+  /// Spoken label of the switch that grants a pilot the re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-Flight granted to {pilot}'**
+  String reFlyGrantedSemantic(String pilot);
+
+  /// Group menu item on the scoring page that starts a re-flight of the whole group.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-fly group…'**
+  String get reFlyGroupMenu;
+
+  /// Button that stays on the re-flight page.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get reFlyKeepEditing;
+
+  /// Button that leaves the re-flight page and drops the choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get reFlyLeave;
+
+  /// Body of the question when leaving the re-flight page with choices made.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choices on this page will be lost.'**
+  String get reFlyLeaveBody;
+
+  /// Title of the question when leaving the re-flight page with choices made.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without creating the group?'**
+  String get reFlyLeaveTitle;
+
+  /// Title when the re-flight page cannot load.
+  ///
+  /// In en, this message translates to:
+  /// **'The group couldn’t be loaded'**
+  String get reFlyLoadFailed;
+
+  /// Spoken while the re-flight page loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the group…'**
+  String get reFlyLoading;
+
+  /// Note under the disabled re-fly menu item when contest administration is locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock administration first'**
+  String get reFlyNoteAdminLocked;
+
+  /// Note under the disabled re-fly menu item when no pilot of the group can be granted another re-flight from it.
+  ///
+  /// In en, this message translates to:
+  /// **'Every pilot here has already been re-flown'**
+  String get reFlyNoteAllReFlown;
+
+  /// Note under the disabled re-fly menu item when the contest is completed.
+  ///
+  /// In en, this message translates to:
+  /// **'This contest is completed'**
+  String get reFlyNoteCompleted;
+
+  /// Note under the disabled re-fly menu item when the group or round is locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock the group or round first'**
+  String get reFlyNoteLocked;
+
+  /// Note under the disabled re-fly menu item when no pilot of the group has a score.
+  ///
+  /// In en, this message translates to:
+  /// **'This group hasn’t flown yet'**
+  String get reFlyNoteNotFlown;
+
+  /// Line under a pilot name on the re-flight page, with the pilot number.
+  ///
+  /// In en, this message translates to:
+  /// **'#{number} · Original group: Group {group}'**
+  String reFlyPilotNumberSub(int number, String group);
+
+  /// Line under a pilot name on the re-flight page when the pilot has no number.
+  ///
+  /// In en, this message translates to:
+  /// **'Original group: Group {group}'**
+  String reFlyPilotSub(String group);
+
+  /// Heading of the pilot list on the whole-group re-flight page.
+  ///
+  /// In en, this message translates to:
+  /// **'Group {group} pilots'**
+  String reFlyPilotsHeading(String group);
+
+  /// Help under the re-flight reason field.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept with the re-flight in the score history. You can leave it as it is.'**
+  String get reFlyReasonHelp;
+
+  /// Label of the re-flight reason field.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get reFlyReasonLabel;
+
+  /// Banner button that returns to the scoring page.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload scoring page'**
+  String get reFlyReload;
+
+  /// Why the switch of a retired pilot is disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Retired, so no re-flight can be granted'**
+  String get reFlyRetiredNote;
+
+  /// Title of the page that sets up a re-flight group.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-Flight Group Selection'**
+  String get reFlySelectionTitle;
+
+  /// Banner button that sends the create request again.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get reFlyTryAgain;
+
+  /// Title shown when the re-flight page is opened for a group that cannot be re-flown.
+  ///
+  /// In en, this message translates to:
+  /// **'This group can’t be re-flown'**
+  String get reFlyUnavailableTitle;
+
+  /// Body of the banner shown when the server could not be reached while creating the group. The reason is a full sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} Your choices are kept. Try again.'**
+  String reFlyUnreachableBody(String reason);
+
+  /// Line above the title of the whole-group re-flight page.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round} · Whole-group re-fly of Group {group}'**
+  String reFlyWholeEyebrow(int round, String group);
+
+  /// Explanation on the whole-group re-flight page.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in Group {group} flies again in a new group right after it. Turn on Re-Flight granted for each pilot who was granted it: they get the re-flight result. Everyone else keeps the better of their two scores.'**
+  String reFlyWholeIntro(String group);
+
+  /// Reason filled in for a whole-group re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-fly whole group'**
+  String get reFlyWholeReason;
 
   /// Screen reader label of the status bar refresh entry.
   ///
@@ -9158,18 +9404,6 @@ abstract class AppLocalizations {
   /// **'Previous round'**
   String get scoreToolbarPrevRound;
 
-  /// Disabled group menu action for a group re-flight.
-  ///
-  /// In en, this message translates to:
-  /// **'Re-flight group · Later release'**
-  String get scoreToolbarReflightGroup;
-
-  /// Disabled group menu action for a round re-flight.
-  ///
-  /// In en, this message translates to:
-  /// **'Re-flight round · Later release'**
-  String get scoreToolbarReflightRound;
-
   /// Choice in the round picker.
   ///
   /// In en, this message translates to:
@@ -9607,6 +9841,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New contest'**
   String get shellCrumbNewContest;
+
+  /// Breadcrumb of the Re-Flight Group Selection page.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-flight'**
+  String get shellCrumbReFlight;
 
   /// Tooltip of the rail button that widens the navigation rail.
   ///

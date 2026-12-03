@@ -5476,6 +5476,17 @@
       }
     }
   },
+  "@reFlightGroupName": {
+    "description": "Name of a re-flight group, shown after the word Group, such as \"B, Re-Flight 1\".",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "@reFlightStatusCancelled": {
     "description": "A cancelled re-flight, ignored in results."
   },
@@ -5511,6 +5522,185 @@
         "type": "String"
       }
     }
+  },
+  "@reFlyAlreadyNote": {
+    "description": "Why the switch of a pilot who was already re-flown is disabled."
+  },
+  "@reFlyBack": {
+    "description": "Button that returns to the scoring page."
+  },
+  "@reFlyBlockedNoGrant": {
+    "description": "Why Create group is disabled when no pilot is granted the re-flight."
+  },
+  "@reFlyBlockedNoReason": {
+    "description": "Why Create group is disabled when the reason is empty."
+  },
+  "@reFlyCreate": {
+    "description": "Button that creates the re-flight group."
+  },
+  "@reFlyCreated": {
+    "description": "Message after a re-flight group is created. The group is its full name, such as \"Group B, Re-Flight 1\".",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "@reFlyDialogBody": {
+    "description": "Body of the question asked before re-flying a group. Wording fixed by the design brief."
+  },
+  "@reFlyDialogTitle": {
+    "description": "Title of the question asked before re-flying a group."
+  },
+  "@reFlyDialogYes": {
+    "description": "Button that confirms re-flying the whole group."
+  },
+  "@reFlyFailedBody": {
+    "description": "Body of the banner shown when the server refuses to create the group. The reason is a full sentence from the server.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "@reFlyFailedTitle": {
+    "description": "Title of the banner shown when the server refuses to create the group."
+  },
+  "@reFlyGrantedCount": {
+    "description": "How many pilots of the group are granted the re-flight.",
+    "placeholders": {
+      "granted": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@reFlyGrantedLabel": {
+    "description": "Label of the switch that grants a pilot the re-flight."
+  },
+  "@reFlyGrantedSemantic": {
+    "description": "Spoken label of the switch that grants a pilot the re-flight.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "@reFlyGroupMenu": {
+    "description": "Group menu item on the scoring page that starts a re-flight of the whole group."
+  },
+  "@reFlyKeepEditing": {
+    "description": "Button that stays on the re-flight page."
+  },
+  "@reFlyLeave": {
+    "description": "Button that leaves the re-flight page and drops the choices."
+  },
+  "@reFlyLeaveBody": {
+    "description": "Body of the question when leaving the re-flight page with choices made."
+  },
+  "@reFlyLeaveTitle": {
+    "description": "Title of the question when leaving the re-flight page with choices made."
+  },
+  "@reFlyLoadFailed": {
+    "description": "Title when the re-flight page cannot load."
+  },
+  "@reFlyLoading": {
+    "description": "Spoken while the re-flight page loads."
+  },
+  "@reFlyNoteAdminLocked": {
+    "description": "Note under the disabled re-fly menu item when contest administration is locked."
+  },
+  "@reFlyNoteAllReFlown": {
+    "description": "Note under the disabled re-fly menu item when no pilot of the group can be granted another re-flight from it."
+  },
+  "@reFlyNoteCompleted": {
+    "description": "Note under the disabled re-fly menu item when the contest is completed."
+  },
+  "@reFlyNoteLocked": {
+    "description": "Note under the disabled re-fly menu item when the group or round is locked."
+  },
+  "@reFlyNoteNotFlown": {
+    "description": "Note under the disabled re-fly menu item when no pilot of the group has a score."
+  },
+  "@reFlyPilotNumberSub": {
+    "description": "Line under a pilot name on the re-flight page, with the pilot number.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "@reFlyPilotSub": {
+    "description": "Line under a pilot name on the re-flight page when the pilot has no number.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "@reFlyPilotsHeading": {
+    "description": "Heading of the pilot list on the whole-group re-flight page.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "@reFlyReasonHelp": {
+    "description": "Help under the re-flight reason field."
+  },
+  "@reFlyReasonLabel": {
+    "description": "Label of the re-flight reason field."
+  },
+  "@reFlyReload": {
+    "description": "Banner button that returns to the scoring page."
+  },
+  "@reFlyRetiredNote": {
+    "description": "Why the switch of a retired pilot is disabled."
+  },
+  "@reFlySelectionTitle": {
+    "description": "Title of the page that sets up a re-flight group."
+  },
+  "@reFlyTryAgain": {
+    "description": "Banner button that sends the create request again."
+  },
+  "@reFlyUnavailableTitle": {
+    "description": "Title shown when the re-flight page is opened for a group that cannot be re-flown."
+  },
+  "@reFlyUnreachableBody": {
+    "description": "Body of the banner shown when the server could not be reached while creating the group. The reason is a full sentence.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "@reFlyWholeEyebrow": {
+    "description": "Line above the title of the whole-group re-flight page.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "@reFlyWholeIntro": {
+    "description": "Explanation on the whole-group re-flight page.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "@reFlyWholeReason": {
+    "description": "Reason filled in for a whole-group re-flight."
   },
   "@refreshSemanticsLabel": {
     "description": "Screen reader label of the status bar refresh entry.",
@@ -6908,12 +7098,6 @@
   "@scoreToolbarPrevRound": {
     "description": "Tooltip of the previous-round navigation button."
   },
-  "@scoreToolbarReflightGroup": {
-    "description": "Disabled group menu action for a group re-flight."
-  },
-  "@scoreToolbarReflightRound": {
-    "description": "Disabled group menu action for a round re-flight."
-  },
   "@scoreToolbarRoundChoice": {
     "description": "Choice in the round picker.",
     "placeholders": {
@@ -7240,6 +7424,9 @@
   },
   "@shellCrumbNewContest": {
     "description": "Last breadcrumb and page title of the New Contest wizard."
+  },
+  "@shellCrumbReFlight": {
+    "description": "Breadcrumb of the Re-Flight Group Selection page."
   },
   "@shellExpandNav": {
     "description": "Tooltip of the rail button that widens the navigation rail."
@@ -11522,6 +11709,7 @@
   "reFlightDetailReFlightsHeading": "Re-flights of this round",
   "reFlightDetailScore": "{score} in its own group",
   "reFlightDetailTitle": "Round {round} result, {pilot}",
+  "reFlightGroupName": "{source}, Re-Flight {number}",
   "reFlightStatusCancelled": "cancelled",
   "reFlightStatusFinalized": "flown",
   "reFlightStatusPending": "being arranged",
@@ -11529,6 +11717,46 @@
   "reFlightTypeMoveToGroup": "moved into Group {group}",
   "reFlightTypeRandomDraw": "random draw, flown as Group {group}",
   "reFlightTypeReflyGroup": "whole group flown again as Group {group}",
+  "reFlyAlreadyNote": "Already re-flown from this group",
+  "reFlyBack": "Back to scoring",
+  "reFlyBlockedNoGrant": "Turn on Re-Flight granted for at least one pilot.",
+  "reFlyBlockedNoReason": "Enter a reason.",
+  "reFlyCreate": "Create group",
+  "reFlyCreated": "{group} created. It’s ready to fly.",
+  "reFlyDialogBody": "A re-flight of this group as its participation currently stands can be performed. Original scores are kept and the final round score for the pilot will be the better of the two. Non-entered scores will be counted as a zero. Select ‘No’ if a random draw re-flight is to be performed. Select the ‘Cancel’ button and use the action menu on a pilot’s row to move single pilots to a later group.",
+  "reFlyDialogTitle": "Re-fly whole group?",
+  "reFlyDialogYes": "Yes",
+  "reFlyFailedBody": "{reason} Nothing was saved. Reload the scoring page to see the latest scores, then try again.",
+  "reFlyFailedTitle": "The re-flight group wasn’t created",
+  "reFlyGrantedCount": "{granted} of {total} Re-Flight granted",
+  "reFlyGrantedLabel": "Re-Flight granted",
+  "reFlyGrantedSemantic": "Re-Flight granted to {pilot}",
+  "reFlyGroupMenu": "Re-fly group…",
+  "reFlyKeepEditing": "Keep editing",
+  "reFlyLeave": "Leave",
+  "reFlyLeaveBody": "Your choices on this page will be lost.",
+  "reFlyLeaveTitle": "Leave without creating the group?",
+  "reFlyLoadFailed": "The group couldn’t be loaded",
+  "reFlyLoading": "Loading the group…",
+  "reFlyNoteAdminLocked": "Unlock administration first",
+  "reFlyNoteAllReFlown": "Every pilot here has already been re-flown",
+  "reFlyNoteCompleted": "This contest is completed",
+  "reFlyNoteLocked": "Unlock the group or round first",
+  "reFlyNoteNotFlown": "This group hasn’t flown yet",
+  "reFlyPilotNumberSub": "#{number} · Original group: Group {group}",
+  "reFlyPilotSub": "Original group: Group {group}",
+  "reFlyPilotsHeading": "Group {group} pilots",
+  "reFlyReasonHelp": "Kept with the re-flight in the score history. You can leave it as it is.",
+  "reFlyReasonLabel": "Reason",
+  "reFlyReload": "Reload scoring page",
+  "reFlyRetiredNote": "Retired, so no re-flight can be granted",
+  "reFlySelectionTitle": "Re-Flight Group Selection",
+  "reFlyTryAgain": "Try again",
+  "reFlyUnavailableTitle": "This group can’t be re-flown",
+  "reFlyUnreachableBody": "{reason} Your choices are kept. Try again.",
+  "reFlyWholeEyebrow": "Round {round} · Whole-group re-fly of Group {group}",
+  "reFlyWholeIntro": "Everyone in Group {group} flies again in a new group right after it. Turn on Re-Flight granted for each pilot who was granted it: they get the re-flight result. Everyone else keeps the better of their two scores.",
+  "reFlyWholeReason": "Re-fly whole group",
   "refreshSemanticsLabel": "Refresh: {status}",
   "refreshStatusFailed": "Refresh failed",
   "refreshStatusReady": "Refresh",
@@ -11848,8 +12076,6 @@
   "scoreToolbarPilots": "{count} pilots",
   "scoreToolbarPrevGroup": "Previous group",
   "scoreToolbarPrevRound": "Previous round",
-  "scoreToolbarReflightGroup": "Re-flight group · Later release",
-  "scoreToolbarReflightRound": "Re-flight round · Later release",
   "scoreToolbarRoundChoice": "Round {ordinal}",
   "scoreToolbarRoundTitle": "Round {current} of {total}",
   "scoreToolbarSave": "Save",
@@ -11923,6 +12149,7 @@
   "shellCrumbEdit": "Edit",
   "shellCrumbNew": "New",
   "shellCrumbNewContest": "New contest",
+  "shellCrumbReFlight": "Re-flight",
   "shellExpandNav": "Expand navigation",
   "shellNavAccountSync": "Account sync",
   "shellNavActivity": "Activity",

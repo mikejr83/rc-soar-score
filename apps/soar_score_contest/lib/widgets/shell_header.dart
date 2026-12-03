@@ -53,6 +53,7 @@ class ShellHeader extends StatelessWidget {
         'participants' => l10n.shellNavParticipants,
         'matrix' => l10n.shellNavMatrix,
         'scoring' => l10n.shellNavScoring,
+        're-flight' => l10n.shellCrumbReFlight,
         'reports' => l10n.shellNavReports,
         'publication' => l10n.shellNavPublication,
         'activity' => l10n.shellNavActivity,
@@ -191,9 +192,15 @@ class ShellHeader extends StatelessWidget {
                   ],
                   for (final segment in crumbs) ...[
                     separator,
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: Text(_label(l10n, segment), style: crumbStyle),
+                    Flexible(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: Text(
+                          _label(l10n, segment),
+                          style: crumbStyle,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                     ),
                   ],
                 ],

@@ -328,5 +328,9 @@
   "shellNavPublication": "Publication",
   "@shellNavPublication": {
     "description": "Navigation rail destination, page title and breadcrumb: contest publication."
+  },
+  "shellCrumbReFlight": "Re-flight",
+  "@shellCrumbReFlight": {
+    "description": "Breadcrumb of the Re-Flight Group Selection page."
   }
 }

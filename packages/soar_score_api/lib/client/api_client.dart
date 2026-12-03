@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:soar_score_core/soar_score_core.dart';
 
+import '../dto/re_fly_group_request.dart';
 import '../dto/activate_installation_request.dart';
 import '../dto/add_model_link_request.dart';
 import '../dto/account_participation_dto.dart';
@@ -1451,6 +1452,29 @@ class ApiClient {
     );
     final response = await _send('GET', uri);
     return _decode<ContestResults>(response, uri, ContestResults.fromJson);
+  }
+
+  /// `GET /api/v1/contests/{id}/re-flights` — every re-flight of the
+  /// contest, cancelled ones included.
+  Future<List<ReFlight>> reFlights(Id id) async {
+    final uri = _resolve('/api/v1/contests/${id.value}/re-flights');
+    final response = await _send('GET', uri);
+    return _decode<List<ReFlight>>(
+      response,
+      uri,
+      (json) => [
+        for (final item in json['re_flights'] as List<dynamic>)
+          ReFlight.fromJson(item as Map<String, dynamic>),
+      ],
+    );
+  }
+
+  /// `POST /api/v1/contests/{id}/re-flights/group` — re-flies a whole group
+  /// and returns the re-flight, ready to fly.
+  Future<ReFlight> reFlyGroup(Id id, ReFlyGroupRequest request) async {
+    final uri = _resolve('/api/v1/contests/${id.value}/re-flights/group');
+    final response = await _send('POST', uri, body: request.toJson());
+    return _decode<ReFlight>(response, uri, ReFlight.fromJson);
   }
 
   /// `GET /api/v1/contests/{id}/results/rounds/{ordinal}` — every flight

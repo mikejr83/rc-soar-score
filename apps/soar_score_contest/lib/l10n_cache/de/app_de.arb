@@ -7197,14 +7197,6 @@
   "@scoreToolbarGroupHistory": {
     "description": "Group menu item that opens the group history."
   },
-  "scoreToolbarReflightGroup": "Gruppenwiederholung · Spätere Version",
-  "@scoreToolbarReflightGroup": {
-    "description": "Disabled group menu action for a group re-flight."
-  },
-  "scoreToolbarReflightRound": "Rundenwiederholung · Spätere Version",
-  "@scoreToolbarReflightRound": {
-    "description": "Disabled group menu action for a round re-flight."
-  },
   "scoreToolbarFirstRound": "Erste Runde",
   "@scoreToolbarFirstRound": {
     "description": "Tooltip of the first-round navigation button."
@@ -12673,5 +12665,240 @@
   "standingsKeyImproved": "‡ = Punktzahl verbessert, da der Wiederflug gezählt wurde",
   "@standingsKeyImproved": {
     "description": "Key line for the double dagger on a round score of a pilot who did not claim the re-flight and whose round score improved because the re-flight score was higher."
+  },
+  "reFlightGroupName": "{source}, Wiederholung {number}",
+  "@reFlightGroupName": {
+    "description": "Name of a re-flight group, shown after the word Group, such as \"B, Re-Flight 1\".",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyGroupMenu": "Gruppe wiederholen…",
+  "@reFlyGroupMenu": {
+    "description": "Group menu item on the scoring page that starts a re-flight of the whole group."
+  },
+  "reFlyNoteLocked": "Gruppe oder Runde zuerst entsperren",
+  "@reFlyNoteLocked": {
+    "description": "Note under the disabled re-fly menu item when the group or round is locked."
+  },
+  "reFlyNoteAdminLocked": "Verwaltung zuerst entsperren",
+  "@reFlyNoteAdminLocked": {
+    "description": "Note under the disabled re-fly menu item when contest administration is locked."
+  },
+  "reFlyNoteCompleted": "Dieser Wettbewerb ist abgeschlossen",
+  "@reFlyNoteCompleted": {
+    "description": "Note under the disabled re-fly menu item when the contest is completed."
+  },
+  "reFlyNoteNotFlown": "Diese Gruppe hat noch nicht geflogen",
+  "@reFlyNoteNotFlown": {
+    "description": "Note under the disabled re-fly menu item when no pilot of the group has a score."
+  },
+  "reFlyNoteAllReFlown": "Jeder Pilot hier wurde bereits wiederholt",
+  "@reFlyNoteAllReFlown": {
+    "description": "Note under the disabled re-fly menu item when no pilot of the group can be granted another re-flight from it."
+  },
+  "reFlyDialogTitle": "Ganze Gruppe wiederholen?",
+  "@reFlyDialogTitle": {
+    "description": "Title of the question asked before re-flying a group."
+  },
+  "reFlyDialogBody": "Eine Wiederholung dieser Gruppe kann in ihrem aktuellen Zustand durchgeführt werden. Die ursprünglichen Ergebnisse bleiben erhalten und das Endergebnis der Runde für den Piloten ist das bessere der beiden. Nicht eingetragene Ergebnisse werden als Null gezählt. Wählen Sie „Nein“, wenn eine Wiederholung per Losung durchgeführt werden soll. Wählen Sie die Schaltfläche „Abbrechen“ und verwenden Sie das Aktionsmenü in der Zeile eines Piloten, um einzelne Piloten in eine spätere Gruppe zu verschieben.",
+  "@reFlyDialogBody": {
+    "description": "Body of the question asked before re-flying a group. Wording fixed by the design brief."
+  },
+  "reFlyDialogYes": "Ja",
+  "@reFlyDialogYes": {
+    "description": "Button that confirms re-flying the whole group."
+  },
+  "reFlySelectionTitle": "Auswahl der Wiederholungsgruppe",
+  "@reFlySelectionTitle": {
+    "description": "Title of the page that sets up a re-flight group."
+  },
+  "reFlyWholeEyebrow": "Runde {round} · Wiederholung der gesamten Gruppe {group}",
+  "@reFlyWholeEyebrow": {
+    "description": "Line above the title of the whole-group re-flight page.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyWholeIntro": "Jeder in Gruppe {group} fliegt in einer neuen Gruppe direkt danach erneut. Schalten Sie „Wiederholung gewährt“ für jeden Piloten ein, dem sie gewährt wurde: Sie erhalten das Wiederholungsergebnis. Alle anderen behalten das bessere ihrer beiden Ergebnisse.",
+  "@reFlyWholeIntro": {
+    "description": "Explanation on the whole-group re-flight page.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyPilotsHeading": "Piloten der Gruppe {group}",
+  "@reFlyPilotsHeading": {
+    "description": "Heading of the pilot list on the whole-group re-flight page.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyGrantedCount": "{granted} von {total} Wiederholung gewährt",
+  "@reFlyGrantedCount": {
+    "description": "How many pilots of the group are granted the re-flight.",
+    "placeholders": {
+      "granted": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyGrantedLabel": "Wiederholung gewährt",
+  "@reFlyGrantedLabel": {
+    "description": "Label of the switch that grants a pilot the re-flight."
+  },
+  "reFlyGrantedSemantic": "Wiederholung für {pilot} gewährt",
+  "@reFlyGrantedSemantic": {
+    "description": "Spoken label of the switch that grants a pilot the re-flight.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyPilotNumberSub": "#{number} · Ursprüngliche Gruppe: Gruppe {group}",
+  "@reFlyPilotNumberSub": {
+    "description": "Line under a pilot name on the re-flight page, with the pilot number.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyPilotSub": "Ursprüngliche Gruppe: Gruppe {group}",
+  "@reFlyPilotSub": {
+    "description": "Line under a pilot name on the re-flight page when the pilot has no number.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyRetiredNote": "Ausgeschieden, daher kann keine Wiederholung gewährt werden",
+  "@reFlyRetiredNote": {
+    "description": "Why the switch of a retired pilot is disabled."
+  },
+  "reFlyAlreadyNote": "Bereits aus dieser Gruppe wiederholt",
+  "@reFlyAlreadyNote": {
+    "description": "Why the switch of a pilot who was already re-flown is disabled."
+  },
+  "reFlyReasonLabel": "Grund",
+  "@reFlyReasonLabel": {
+    "description": "Label of the re-flight reason field."
+  },
+  "reFlyReasonHelp": "Wird mit der Wiederholung im Ergebnisverlauf gespeichert. Sie können es so lassen, wie es ist.",
+  "@reFlyReasonHelp": {
+    "description": "Help under the re-flight reason field."
+  },
+  "reFlyWholeReason": "Ganze Gruppe wiederholen",
+  "@reFlyWholeReason": {
+    "description": "Reason filled in for a whole-group re-flight."
+  },
+  "reFlyBlockedNoGrant": "Schalten Sie „Wiederholung gewährt“ für mindestens einen Piloten ein.",
+  "@reFlyBlockedNoGrant": {
+    "description": "Why Create group is disabled when no pilot is granted the re-flight."
+  },
+  "reFlyBlockedNoReason": "Geben Sie einen Grund ein.",
+  "@reFlyBlockedNoReason": {
+    "description": "Why Create group is disabled when the reason is empty."
+  },
+  "reFlyCreate": "Gruppe erstellen",
+  "@reFlyCreate": {
+    "description": "Button that creates the re-flight group."
+  },
+  "reFlyCreated": "{group} erstellt. Sie ist bereit zum Fliegen.",
+  "@reFlyCreated": {
+    "description": "Message after a re-flight group is created. The group is its full name, such as \"Group B, Re-Flight 1\".",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyFailedTitle": "Die Wiederholungsgruppe wurde nicht erstellt",
+  "@reFlyFailedTitle": {
+    "description": "Title of the banner shown when the server refuses to create the group."
+  },
+  "reFlyFailedBody": "{reason} Es wurde nichts gespeichert. Laden Sie die Bewertungseite neu, um die neuesten Ergebnisse zu sehen, und versuchen Sie es erneut.",
+  "@reFlyFailedBody": {
+    "description": "Body of the banner shown when the server refuses to create the group. The reason is a full sentence from the server.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyUnreachableBody": "{reason} Ihre Auswahl wird beibehalten. Versuchen Sie es erneut.",
+  "@reFlyUnreachableBody": {
+    "description": "Body of the banner shown when the server could not be reached while creating the group. The reason is a full sentence.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyReload": "Bewertungsseite neu laden",
+  "@reFlyReload": {
+    "description": "Banner button that returns to the scoring page."
+  },
+  "reFlyTryAgain": "Erneut versuchen",
+  "@reFlyTryAgain": {
+    "description": "Banner button that sends the create request again."
+  },
+  "reFlyLeaveTitle": "Ohne Erstellung der Gruppe verlassen?",
+  "@reFlyLeaveTitle": {
+    "description": "Title of the question when leaving the re-flight page with choices made."
+  },
+  "reFlyLeaveBody": "Ihre Auswahl auf dieser Seite geht verloren.",
+  "@reFlyLeaveBody": {
+    "description": "Body of the question when leaving the re-flight page with choices made."
+  },
+  "reFlyKeepEditing": "Weiter bearbeiten",
+  "@reFlyKeepEditing": {
+    "description": "Button that stays on the re-flight page."
+  },
+  "reFlyLeave": "Verlassen",
+  "@reFlyLeave": {
+    "description": "Button that leaves the re-flight page and drops the choices."
+  },
+  "reFlyUnavailableTitle": "Diese Gruppe kann nicht wiederholt werden",
+  "@reFlyUnavailableTitle": {
+    "description": "Title shown when the re-flight page is opened for a group that cannot be re-flown."
+  },
+  "reFlyBack": "Zurück zur Bewertung",
+  "@reFlyBack": {
+    "description": "Button that returns to the scoring page."
+  },
+  "reFlyLoading": "Gruppe wird geladen…",
+  "@reFlyLoading": {
+    "description": "Spoken while the re-flight page loads."
+  },
+  "reFlyLoadFailed": "Die Gruppe konnte nicht geladen werden",
+  "@reFlyLoadFailed": {
+    "description": "Title when the re-flight page cannot load."
+  },
+  "shellCrumbReFlight": "Neuflug",
+  "@shellCrumbReFlight": {
+    "description": "Breadcrumb of the Re-Flight Group Selection page."
   }
 }

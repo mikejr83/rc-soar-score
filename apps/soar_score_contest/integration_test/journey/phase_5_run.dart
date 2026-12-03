@@ -996,6 +996,31 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
       }
     }),
   );
+  // Nothing is stored: a stored re-flight group would hold the contest open
+  // until its flights are scored, and the page cannot cancel one yet.
+  await journey.step(
+    'Round 1: the group re-fly is set up and then left without creating it',
+    () => inContest(() async {
+      await openRoundGroup(tester, 1, 1);
+      await tapVisible(tester, _key('group-more'));
+      await pumpUntilFound(tester, _key('menu-refly-group'));
+      await tapVisible(tester, _key('menu-refly-group'));
+      await pumpUntilFound(tester, _key('refly-group-dialog'));
+      await tapVisible(tester, _key('refly-group-yes'));
+      await pumpUntilFound(tester, _key('refly-reason'));
+      final words = AppLocalizationsEn();
+      expect(find.text(words.reFlyBlockedNoGrant), findsOneWidget);
+      await tapVisible(tester, find.byType(Switch).first);
+      await pumpUntilGone(tester, find.text(words.reFlyBlockedNoGrant));
+      await tapVisible(tester, _key('wizard-back'));
+      await pumpUntilFound(tester, find.text(words.reFlyLeaveTitle));
+      await tapVisible(tester, find.text(words.reFlyLeave));
+      await pumpUntilGone(tester, _key('refly-reason'));
+      await leaveGroupDiscardingPending(tester);
+    }),
+    timeout: _longStep,
+  );
+
   await journey.step(
     'Round 3: the contest accepts the last entries itself, the director '
     'confirms one',
