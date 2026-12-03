@@ -16,6 +16,10 @@ class LocaleSetting extends StatelessWidget {
 
   static String _name(AppLocalizations l10n, String tag) => switch (tag) {
     'en-US' => l10n.localeEnUs,
+    'de' => l10n.localeDe,
+    'es' => l10n.localeEs,
+    'fr' => l10n.localeFr,
+    'it' => l10n.localeIt,
     _ => tag,
   };
 

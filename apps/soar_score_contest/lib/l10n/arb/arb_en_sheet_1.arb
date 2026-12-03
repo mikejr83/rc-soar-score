@@ -1,0 +1,91 @@
+{
+  "@@locale": "en",
+  "sheetValidatedHelp": "A blank spot for officials’ initials or notes.",
+  "@sheetValidatedHelp": {
+    "description": "Help of the validated column option."
+  },
+  "sheetValidated": "Validated",
+  "@sheetValidated": {
+    "description": "Label of the validated column option."
+  },
+  "sheetIncludeRetiredHelp": "Retired pilots stay in every round, marked (R).",
+  "@sheetIncludeRetiredHelp": {
+    "description": "Help when include retired pilots is on."
+  },
+  "sheetWorkingTime": "Working Time {time}",
+  "@sheetWorkingTime": {
+    "description": "Working time on a round row.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetContinued": " (Continued)",
+  "@sheetContinued": {
+    "description": "Mark on a carried-on round or group."
+  },
+  "sheetClubHelp": "Off by default. Hidden: its width goes to the writing cells.",
+  "@sheetClubHelp": {
+    "description": "Help of the club column option."
+  },
+  "sheetTableBlank": "{label}. Score cells are blank for officials to write in.",
+  "@sheetTableBlank": {
+    "description": "Accessible label of a blank sheet table.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetRetiredLeftOut": "{count} retired {count, plural, =1{pilot is}other{pilots are}} left out of the rounds after they retired.",
+  "@sheetRetiredLeftOut": {
+    "description": "Help when include retired pilots is off.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetWritingCells": "Writing cells {writing} mm of {across} mm across the page",
+  "@sheetWritingCells": {
+    "description": "Column readout when the columns fit one strip.",
+    "placeholders": {
+      "writing": {
+        "type": "int"
+      },
+      "across": {
+        "type": "int"
+      }
+    }
+  },
+  "sheetTablePrefilled": "{label}. Scores already entered are printed in the score cells; the other score cells are blank for officials to write in.",
+  "@sheetTablePrefilled": {
+    "description": "Accessible label of a sheet table with pre-filled scores.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetPrefillOn": "Prints the scores already entered. * marks values not yet official.",
+  "@sheetPrefillOn": {
+    "description": "Help when pre-fill is on."
+  },
+  "sheetPrefillOff": "Prints the scores already entered, so the sheet can be checked against them.",
+  "@sheetPrefillOff": {
+    "description": "Help when pre-fill is off."
+  },
+  "sheetColumnsContinue": "The columns need more than the {across} mm across this page: they continue on {more} more {more, plural, =1{page}other{pages}} for the same rows.",
+  "@sheetColumnsContinue": {
+    "description": "Column readout when the columns continue onto more strips.",
+    "placeholders": {
+      "across": {
+        "type": "int"
+      },
+      "more": {
+        "type": "int"
+      }
+    }
+  }
+}

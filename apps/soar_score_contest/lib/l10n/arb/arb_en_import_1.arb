@@ -1,0 +1,1528 @@
+{
+  "@@locale": "en",
+  "exportContestButton": "Export…",
+  "@exportContestButton": {
+    "description": "Button on the contest detail pane that exports the contest to a file."
+  },
+  "inspectionChipLabel": "Imported copy, not synced",
+  "@inspectionChipLabel": {
+    "description": "Chip on the contest detail pane marking an imported inspection copy."
+  },
+  "exportNotice": "The file is not encrypted. Anyone who has it can read the contest. Send it only to people you trust.",
+  "@exportNotice": {
+    "description": "Warning in the export dialog that the file is not encrypted."
+  },
+  "exportRedactionSubtitle": "Turn this off for a full backup. Names, clubs and scores are kept either way.",
+  "@exportRedactionSubtitle": {
+    "description": "Explains the effect of the redaction checkbox."
+  },
+  "exportSaved": "Saved {name}",
+  "@exportSaved": {
+    "description": "Snackbar shown after the contest file was saved, with the file name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importDialogTitle": "Import {name}",
+  "@importDialogTitle": {
+    "description": "Title of the import dialog, with the name of the contest in the file.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importPreviewRedacted": "Exported {exportedAt}. {participants, plural, one{1 participant} other{{participants} participants}}, {rounds, plural, one{1 round} other{{rounds} rounds}}, {scores, plural, one{1 score} other{{scores} scores}}. Email addresses were removed.",
+  "@importPreviewRedacted": {
+    "description": "Import dialog summary of the file, exported on the given date with no source, with contact details removed.",
+    "placeholders": {
+      "exportedAt": {
+        "type": "String"
+      },
+      "participants": {
+        "type": "num"
+      },
+      "rounds": {
+        "type": "num"
+      },
+      "scores": {
+        "type": "num"
+      }
+    }
+  },
+  "exportRedactionTitle": "Remove email addresses",
+  "@exportRedactionTitle": {
+    "description": "Checkbox that removes email addresses from the exported file."
+  },
+  "importModeEditableNotice": "Owned by the account in use, like a contest made here. The original installation may still run the contest until it is moved here, and sync can be refused until then.",
+  "@importModeEditableNotice": {
+    "description": "Explains the editable import mode."
+  },
+  "inspectionNotice": "This contest was imported for inspection. It stays on this computer: nothing in it is sent to the service, whoever is signed in.",
+  "@inspectionNotice": {
+    "description": "Notice on the contest detail pane of an imported inspection copy."
+  },
+  "exportDialogDescription": "Saves the whole contest to a .rcsoar file, for support or as a backup. Nothing is sent anywhere.",
+  "@exportDialogDescription": {
+    "description": "Explains what the export dialog saves."
+  },
+  "exportFileSaveFailed": "The contest could not be saved to a file. {reason}",
+  "@exportFileSaveFailed": {
+    "description": "Snackbar shown when the chosen file dialog or file system failed, with the reason.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "importPreviewIncluded": "Exported {exportedAt}. {participants, plural, one{1 participant} other{{participants} participants}}, {rounds, plural, one{1 round} other{{rounds} rounds}}, {scores, plural, one{1 score} other{{scores} scores}}. Email addresses are included.",
+  "@importPreviewIncluded": {
+    "description": "Import dialog summary of the file, exported on the given date with no source, with contact details kept.",
+    "placeholders": {
+      "exportedAt": {
+        "type": "String"
+      },
+      "participants": {
+        "type": "num"
+      },
+      "rounds": {
+        "type": "num"
+      },
+      "scores": {
+        "type": "num"
+      }
+    }
+  },
+  "exportFailed": "The contest could not be exported.",
+  "@exportFailed": {
+    "description": "Snackbar shown when exporting failed and no reason is available."
+  },
+  "importDoneEditable": "Imported as an editable copy.",
+  "@importDoneEditable": {
+    "description": "Snackbar shown after a contest was imported as an editable copy."
+  },
+  "exportSaveButton": "Save file…",
+  "@exportSaveButton": {
+    "description": "Button that exports the contest and saves it to a file."
+  },
+  "exportDialogTitle": "Export {name}",
+  "@exportDialogTitle": {
+    "description": "Title of the export dialog, with the name of the contest.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importModeInspectionNotice": "Kept on this computer only. Nothing you do with it is sent to the service, whoever is signed in.",
+  "@importModeInspectionNotice": {
+    "description": "Explains the inspection import mode."
+  },
+  "importOpenFailed": "The file could not be opened. {reason}",
+  "@importOpenFailed": {
+    "description": "Snackbar shown when the chosen file could not be opened, with the reason.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "importModeInspectionTitle": "Open as a local copy for inspection",
+  "@importModeInspectionTitle": {
+    "description": "Import mode that keeps a contest on this computer only."
+  },
+  "importButton": "Import contest…",
+  "@importButton": {
+    "description": "Button on the contests page that imports a contest file."
+  },
+  "importModeEditableTitle": "Import as an editable copy",
+  "@importModeEditableTitle": {
+    "description": "Import mode that owns the contest in the account in use."
+  },
+  "exportForSupportTitle": "Export for support",
+  "@exportForSupportTitle": {
+    "description": "Checkbox that exports the contest together with the app log, for the developers to debug a problem."
+  },
+  "exportForSupportSubtitle": "For finding a problem. The file keeps email addresses and all other contest data and includes the app log and details of this installation.",
+  "@exportForSupportSubtitle": {
+    "description": "Explains that an export for support is not redacted and carries the app log."
+  },
+  "importDoneInspection": "Imported as a local copy. It is not synced.",
+  "@importDoneInspection": {
+    "description": "Snackbar shown after a contest was imported as an inspection copy."
+  },
+  "importFailed": "The contest was not imported. {reason}",
+  "@importFailed": {
+    "description": "Snackbar shown when the import was refused, with the reason.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "importPreviewRedactedFromSource": "Exported {exportedAt} from {source}. {participants, plural, one{1 participant} other{{participants} participants}}, {rounds, plural, one{1 round} other{{rounds} rounds}}, {scores, plural, one{1 score} other{{scores} scores}}. Email addresses were removed.",
+  "@importPreviewRedactedFromSource": {
+    "description": "Import dialog summary of the file, exported on the given date by the given source, with contact details removed.",
+    "placeholders": {
+      "exportedAt": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "participants": {
+        "type": "num"
+      },
+      "rounds": {
+        "type": "num"
+      },
+      "scores": {
+        "type": "num"
+      }
+    }
+  },
+  "exportFailedWithReason": "The contest could not be exported. {reason}",
+  "@exportFailedWithReason": {
+    "description": "Snackbar shown when exporting failed, with the reason.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "importPreviewIncludedFromSource": "Exported {exportedAt} from {source}. {participants, plural, one{1 participant} other{{participants} participants}}, {rounds, plural, one{1 round} other{{rounds} rounds}}, {scores, plural, one{1 score} other{{scores} scores}}. Email addresses are included.",
+  "@importPreviewIncludedFromSource": {
+    "description": "Import dialog summary of the file, exported on the given date by the given source, with contact details kept.",
+    "placeholders": {
+      "exportedAt": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "participants": {
+        "type": "num"
+      },
+      "rounds": {
+        "type": "num"
+      },
+      "scores": {
+        "type": "num"
+      }
+    }
+  },
+  "importFileRefused": "{name} cannot be imported. {reason}",
+  "@importFileRefused": {
+    "description": "Snackbar shown when the file is not a contest file, with its name and the reason.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "importConfirmButton": "Import",
+  "@importConfirmButton": {
+    "description": "Button that imports the contest in the chosen mode."
+  },
+  "pilotImportChoosing": "Choose a GliderScore database (.mdb) to read the pilots from.",
+  "@pilotImportChoosing": {
+    "description": "Shown in the pilot import dialog before a file is chosen."
+  },
+  "pilotImportReviewIntro": "Choose which pilots to add to your participants. Pilots already in your list get any new details; their names are never changed.",
+  "@pilotImportReviewIntro": {
+    "description": "Introduction above the list of pilots found in a GliderScore file."
+  },
+  "pilotImportButton": "Import pilots from GliderScore…",
+  "@pilotImportButton": {
+    "description": "Button on the participants page that imports pilots from a GliderScore database file."
+  },
+  "pilotImportChooseButton": "Choose file…",
+  "@pilotImportChooseButton": {
+    "description": "Button that opens the file chooser in the pilot import dialog."
+  },
+  "pilotImportMaybeHeading": "Maybe the same person ({count})",
+  "@pilotImportMaybeHeading": {
+    "description": "Heading of the pilots that might be a participant already in the list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotImportTitle": "Import pilots from GliderScore",
+  "@pilotImportTitle": {
+    "description": "Title of the pilot import dialog."
+  },
+  "pilotImportMaybeHint": "Link adds missing details from GliderScore to the participant you pick. Names and registration numbers are never overwritten.",
+  "@pilotImportMaybeHint": {
+    "description": "Hint under the heading of pilots that might be a participant already, explaining the Link choice."
+  },
+  "pilotImportUpdateHeading": "Already in your list ({count})",
+  "@pilotImportUpdateHeading": {
+    "description": "Heading of the pilots that match a participant.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotImportNewHeading": "New ({count})",
+  "@pilotImportNewHeading": {
+    "description": "Heading of the pilots that are not in the participants yet.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotImportWillUpdate": "Will update: {fields}",
+  "@pilotImportWillUpdate": {
+    "description": "Row text naming the details an import adds to an existing participant.",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotImportNothingNew": "Nothing new to add",
+  "@pilotImportNothingNew": {
+    "description": "Row text when an existing participant already has everything the file holds."
+  },
+  "pilotImportReading": "Reading {file}…",
+  "@pilotImportReading": {
+    "description": "Shown while the GliderScore file is read.",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotImportWithoutLinksActive": "Importing without remembered links: confirm each match below. The saved links stay as they are.",
+  "@pilotImportWithoutLinksActive": {
+    "description": "Shown above the pilot review during a one-time import without remembered links."
+  },
+  "pilotImportTestPilots": "{count, plural, =1{1 GliderScore test pilot (last name starting ZZ) was left out.} other{{count} GliderScore test pilots (last name starting ZZ) were left out.}}",
+  "@pilotImportTestPilots": {
+    "description": "Note on the pilot import review about GliderScore test pilots that were left out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotImportDoneButton": "Done",
+  "@pilotImportDoneButton": {
+    "description": "Button that closes the finished pilot import."
+  },
+  "pilotImportManagedElsewhereNow": "Another computer now manages the remembered pilot links, so nothing was saved. Review again, then import without remembered links.",
+  "@pilotImportManagedElsewhereNow": {
+    "description": "Shown when a save was stopped because another installation manages the remembered pilot links."
+  },
+  "pilotImportTruncated": "The file has more pilots than could be read. Some are missing.",
+  "@pilotImportTruncated": {
+    "description": "Warning on the pilot import review when the file was too large to read fully."
+  },
+  "pilotImportPlan": "{added} to add, {updated} to update, {unchanged} unchanged, {skipped} left out",
+  "@pilotImportPlan": {
+    "description": "Summary line above the import button of the pilot import.",
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "updated": {
+        "type": "int"
+      },
+      "unchanged": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotImportDroppedDetails": "Not imported, because participants have no place for them: {columns}.",
+  "@pilotImportDroppedDetails": {
+    "description": "Note on the pilot import review naming GliderScore columns that are not imported.",
+    "placeholders": {
+      "columns": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotImportFieldFai": "FAI number",
+  "@pilotImportFieldFai": {
+    "description": "Name of a participant detail in the list of details an import updates."
+  },
+  "pilotImportFieldNationalId": "national ID",
+  "@pilotImportFieldNationalId": {
+    "description": "Name of a participant detail in the list of details an import updates."
+  },
+  "pilotImportFieldClub": "club",
+  "@pilotImportFieldClub": {
+    "description": "Name of a participant detail in the list of details an import updates."
+  },
+  "pilotImportFieldState": "state",
+  "@pilotImportFieldState": {
+    "description": "Name of a participant detail in the list of details an import updates."
+  },
+  "pilotImportCountryNote": "{count, plural, =1{1 pilot has no recognised country.} other{{count} pilots have no recognised country.}}",
+  "@pilotImportCountryNote": {
+    "description": "Note on the pilot import review about pilots without a usable country.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotImportSkippedRows": "{count, plural, =1{1 row could not be used (no name or pilot number).} other{{count} rows could not be used (no name or pilot number).}}",
+  "@pilotImportSkippedRows": {
+    "description": "Note on the pilot import review about rows that were skipped.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotImportDuplicateInFile": "Looks like another pilot earlier in this file.",
+  "@pilotImportDuplicateInFile": {
+    "description": "Row text when a pilot is the same person as an earlier row of the file."
+  },
+  "pilotImportWithoutLinks": "Import without remembered links",
+  "@pilotImportWithoutLinks": {
+    "description": "Button that reviews the same file without the remembered pilot links."
+  },
+  "pilotImportConflict": "Their email and registration numbers match different people in your list.",
+  "@pilotImportConflict": {
+    "description": "Row text when the identifiers of a pilot point at different participants."
+  },
+  "pilotLinkReviewPick": "Or choose another participant",
+  "@pilotLinkReviewPick": {
+    "description": "Label of the participant picker in the pilot link review."
+  },
+  "pilotImportLinkReviewPending": "A pilot in this import was linked to different participants on two devices. Decide the link in Account sync, then review again.",
+  "@pilotImportLinkReviewPending": {
+    "description": "Shown when an import is stopped because a pilot's link needs a decision first."
+  },
+  "pilotImportChoiceAdd": "Add as new",
+  "@pilotImportChoiceAdd": {
+    "description": "Choice for a pilot that might be an existing participant: add a new one."
+  },
+  "pilotImportFieldCountry": "country",
+  "@pilotImportFieldCountry": {
+    "description": "Name of a participant detail in the list of details an import updates."
+  },
+  "pilotImportChoiceUpdate": "Link to {name}",
+  "@pilotImportChoiceUpdate": {
+    "description": "Choice for a pilot that might be an existing participant: link the GliderScore pilot to that participant and fill in details it lacks.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotImportFieldLastName": "last name",
+  "@pilotImportFieldLastName": {
+    "description": "Name of the last-name field in a pilot import review."
+  },
+  "pilotImportManagedElsewhere": "Another computer manages the remembered GliderScore pilot links for this account, so this import cannot reuse or change them. You can import without remembered links: you confirm each match yourself and the saved links stay as they are.",
+  "@pilotImportManagedElsewhere": {
+    "description": "Shown above the pilot review when another installation manages the remembered pilot links."
+  },
+  "pilotImportSourceFieldChange": "{field}: {before} → {after}",
+  "@pilotImportSourceFieldChange": {
+    "description": "A source pilot field changed since the last confirmed import.",
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotImportConfirm": "Import",
+  "@pilotImportConfirm": {
+    "description": "Button that saves the pilot import."
+  },
+  "pilotImportUnavailable": "Importing from GliderScore is not available on this computer.",
+  "@pilotImportUnavailable": {
+    "description": "Shown when the GliderScore reader is missing."
+  },
+  "pilotLinkReviewPickRefused": "That participant is no longer available. Pick another participant.",
+  "@pilotLinkReviewPickRefused": {
+    "description": "Shown when the participant picked for a pilot link was deleted before the choice was saved."
+  },
+  "pilotImportLinkedTo": "Linked to {name}",
+  "@pilotImportLinkedTo": {
+    "description": "A previously confirmed GliderScore pilot link.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotImportDone": "Added {added}, updated {updated}, unchanged {unchanged}, left out {skipped}.",
+  "@pilotImportDone": {
+    "description": "Result of a pilot import.",
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "updated": {
+        "type": "int"
+      },
+      "unchanged": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotImportSourceChanged": "GliderScore details changed. Select to approve this import.",
+  "@pilotImportSourceChanged": {
+    "description": "Explains why a remembered pilot needs approval again."
+  },
+  "pilotImportFieldCity": "city",
+  "@pilotImportFieldCity": {
+    "description": "Name of a participant detail in the list of details an import updates."
+  },
+  "pilotImportFailed": "The import did not work. {reason}",
+  "@pilotImportFailed": {
+    "description": "Shown when the pilot import fails.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotImportNoPilots": "No pilots were found in this file.",
+  "@pilotImportNoPilots": {
+    "description": "Shown when the GliderScore file holds no pilots to import."
+  },
+  "pilotImportFieldFirstName": "first name",
+  "@pilotImportFieldFirstName": {
+    "description": "Name of the first-name field in a pilot import review."
+  },
+  "pilotImportChoiceSkip": "Skip",
+  "@pilotImportChoiceSkip": {
+    "description": "Choice for a pilot that might be an existing participant: leave out."
+  },
+  "pilotImportFieldEmail": "email",
+  "@pilotImportFieldEmail": {
+    "description": "Name of a participant detail in the list of details an import updates."
+  },
+  "pilotImportSaving": "Saving pilots…",
+  "@pilotImportSaving": {
+    "description": "Shown while the pilots are saved."
+  },
+  "pilotImportLinkReview": "Waiting for your decision in Account sync: two devices linked this pilot to different participants.",
+  "@pilotImportLinkReview": {
+    "description": "Row text for a GliderScore pilot whose remembered link is under review, so it cannot be imported yet."
+  },
+  "pilotLinkReviewUsePicked": "Use this participant",
+  "@pilotLinkReviewUsePicked": {
+    "description": "Button that links the pilot to the participant picked in the review."
+  },
+  "pilotLinkReviewIntro": "Two devices linked this pilot to different participants. Choose the participant this pilot is linked to on every device.",
+  "@pilotLinkReviewIntro": {
+    "description": "Explains the pilot link review."
+  },
+  "pilotLinkReviewUse": "Use {name}",
+  "@pilotLinkReviewUse": {
+    "description": "Button that takes the other device's link.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotLinkReviewNoParticipant": "a participant who is not in your list",
+  "@pilotLinkReviewNoParticipant": {
+    "description": "Shown instead of a name when the participant is not in the list."
+  },
+  "pilotImportReviewAgain": "Review again",
+  "@pilotImportReviewAgain": {
+    "description": "Button that rebuilds the pilot import review."
+  },
+  "pilotLinkReviewChanged": "This pilot's link changed while you were reviewing. The comparison is refreshed; decide again.",
+  "@pilotLinkReviewChanged": {
+    "description": "Shown when the link under review changed before the decision arrived."
+  },
+  "pilotLinkReviewKept": "Link the account has now: {name}",
+  "@pilotLinkReviewKept": {
+    "description": "The participant the account's link names.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotLinkReviewTitle": "GliderScore pilot {number}",
+  "@pilotLinkReviewTitle": {
+    "description": "Names the GliderScore pilot whose link is being reviewed.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotImportChangedDuringReview": "Your participants changed while you were reviewing. Review again before importing.",
+  "@pilotImportChangedDuringReview": {
+    "description": "Shown when a participant was edited during the pilot import review."
+  },
+  "pilotLinkReviewOther": "Link from the other device: {name}",
+  "@pilotLinkReviewOther": {
+    "description": "The participant the other device's latest link names.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotLinkReviewKeep": "Keep {name}",
+  "@pilotLinkReviewKeep": {
+    "description": "Button that keeps the account's link.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotImportChooseAgain": "Choose a file again",
+  "@pilotImportChooseAgain": {
+    "description": "Button that opens the file chooser again after it failed."
+  },
+  "competitionImportButton": "Import from GliderScore…",
+  "@competitionImportButton": {
+    "description": "Button on the Contests page that imports competitions from a GliderScore database as contests."
+  },
+  "competitionImportSelectNone": "Select none",
+  "@competitionImportSelectNone": {
+    "description": "Drops the choice of every competition."
+  },
+  "competitionImportNothingImportable": "This file has no competition that can be imported.",
+  "@competitionImportNothingImportable": {
+    "description": "Shown when none of the competitions in the file can be imported."
+  },
+  "competitionImportTitle": "Import GliderScore competitions",
+  "@competitionImportTitle": {
+    "description": "Title of the dialog that imports competitions from a GliderScore database."
+  },
+  "competitionImportChoosing": "Choose a GliderScore file…",
+  "@competitionImportChoosing": {
+    "description": "Shown while the file chooser is open."
+  },
+  "competitionImportSelectAll": "Select all",
+  "@competitionImportSelectAll": {
+    "description": "Chooses every competition that can be imported."
+  },
+  "competitionImportReading": "Reading {file}…",
+  "@competitionImportReading": {
+    "description": "Shown while the GliderScore file is read.",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "competitionImportCancelReading": "Cancel",
+  "@competitionImportCancelReading": {
+    "description": "Button that stops reading the GliderScore file."
+  },
+  "competitionImportRowDetails": "{date} · {className} · {count, plural, =1{1 participant} other{{count} participants}}",
+  "@competitionImportRowDetails": {
+    "description": "Details under a competition name: date, GliderScore class and number of participants.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "className": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportIntro": "Choose the competitions to import. Each becomes a contest with its settings, participants, draw and scores, as GliderScore last held them. Importing the same competition again replaces what was imported before.",
+  "@competitionImportIntro": {
+    "description": "Introduction above the list of competitions found in a GliderScore file."
+  },
+  "competitionImportResultSkippedPilots": "{count, plural, =1{1 participant was left out because no pilot was chosen for them.} other{{count} participants were left out because no pilot was chosen for them.}}",
+  "@competitionImportResultSkippedPilots": {
+    "description": "Note under an imported competition about participants that were left out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportBack": "Back",
+  "@competitionImportBack": {
+    "description": "Button that returns to the previous step of the competition import."
+  },
+  "competitionImportCompletedHint": "Closes the contest: rounds are locked and rounds that were not flown are cancelled. Leave it off to carry on scoring in Soar Score.",
+  "@competitionImportCompletedHint": {
+    "description": "Explains the Completed checkbox."
+  },
+  "competitionImportFailOther": "Something went wrong and nothing of this competition was kept.",
+  "@competitionImportFailOther": {
+    "description": "Why a competition could not be imported: any other reason."
+  },
+  "competitionImportReasonConfigInvalid": "The settings of this competition are not valid.",
+  "@competitionImportReasonConfigInvalid": {
+    "description": "Why a competition with invalid settings cannot be chosen."
+  },
+  "competitionImportContinue": "Continue",
+  "@competitionImportContinue": {
+    "description": "Button that moves to the next step of the competition import."
+  },
+  "competitionImportSummaryPilots": "{added} participants will be added and {updated} updated.",
+  "@competitionImportSummaryPilots": {
+    "description": "Summary line: participants the import adds and updates.",
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "updated": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportWarningLanding": "{count, plural, =1{1 landing value is not in the landing table and is left out.} other{{count} landing values are not in the landing table and are left out.}}",
+  "@competitionImportWarningLanding": {
+    "description": "Note on landing values that match no table entry.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportFailProfileUnavailable": "No scoring rules are available for this class.",
+  "@competitionImportFailProfileUnavailable": {
+    "description": "Why a competition could not be imported: no discipline profile."
+  },
+  "competitionImportReasonNoParticipants": "Nobody in this competition can be imported.",
+  "@competitionImportReasonNoParticipants": {
+    "description": "Why a competition without importable participants cannot be chosen."
+  },
+  "competitionImportRowFlights": "{count, plural, =0{no scored flights} =1{1 scored flight} other{{count} scored flights}}",
+  "@competitionImportRowFlights": {
+    "description": "Number of scored flights a competition has.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportDoneButton": "Done",
+  "@competitionImportDoneButton": {
+    "description": "Button that closes the competition import after it finished."
+  },
+  "competitionImportReasonDateMissing": "This competition has no date.",
+  "@competitionImportReasonDateMissing": {
+    "description": "Why a competition without a date cannot be chosen."
+  },
+  "competitionImportSaving": "Importing…",
+  "@competitionImportSaving": {
+    "description": "Shown while the competitions are written."
+  },
+  "competitionImportWarningUnflown": "{count, plural, =1{1 round has flights without a score.} other{{count} rounds have flights without a score.}}",
+  "@competitionImportWarningUnflown": {
+    "description": "Note on rounds only partly flown.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportWarningTeamNames": "Teams are named Team 1, Team 2 and so on, because GliderScore has no team names. You can rename them afterwards.",
+  "@competitionImportWarningTeamNames": {
+    "description": "Note on a competition whose teams get generated names."
+  },
+  "competitionImportSummaryContests": "{count, plural, =1{1 contest will be created.} other{{count} contests will be created.}}",
+  "@competitionImportSummaryContests": {
+    "description": "Summary line: number of contests the import creates.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportReasonConfigMissing": "The settings of this competition are missing from the file.",
+  "@competitionImportReasonConfigMissing": {
+    "description": "Why a competition without settings cannot be chosen."
+  },
+  "competitionImportWarningRetirement": "{count, plural, =1{1 pilot is marked retired. The round they retired from is taken from their last score.} other{{count} pilots are marked retired. The round they retired from is taken from their last score.}}",
+  "@competitionImportWarningRetirement": {
+    "description": "Note on a competition with retired pilots.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportFailProfileMissing": "A participant you chose is no longer in your list.",
+  "@competitionImportFailProfileMissing": {
+    "description": "Why a competition could not be imported: a participant profile is gone."
+  },
+  "competitionImportCompleted": "Mark the contest Completed",
+  "@competitionImportCompleted": {
+    "description": "Checkbox on a chosen competition: finish the contest."
+  },
+  "competitionImportReasonClassNotSupportedYet": "This class is not imported yet.",
+  "@competitionImportReasonClassNotSupportedYet": {
+    "description": "Why a competition of a class that will be supported later cannot be chosen."
+  },
+  "competitionImportFailed": "The import failed: {error}",
+  "@competitionImportFailed": {
+    "description": "Shown when reading the file or saving the pilots failed.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "competitionImportReasonOther": "This competition cannot be imported.",
+  "@competitionImportReasonOther": {
+    "description": "Why a competition for an unlisted reason cannot be chosen."
+  },
+  "competitionImportWarningRestart": "{count, plural, =1{1 flight has a motor restart that GliderScore did not count. Its score is kept.} other{{count} flights have a motor restart that GliderScore did not count. Their scores are kept.}}",
+  "@competitionImportWarningRestart": {
+    "description": "Note on motor restarts kept.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportOpen": "Open",
+  "@competitionImportOpen": {
+    "description": "Button that opens an imported contest."
+  },
+  "competitionImportChosenCount": "{count} chosen",
+  "@competitionImportChosenCount": {
+    "description": "Number of competitions chosen so far.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportFailConfigInvalid": "Its settings are not valid for the scoring rules.",
+  "@competitionImportFailConfigInvalid": {
+    "description": "Why a competition could not be imported: invalid settings."
+  },
+  "competitionImportResultFailed": "{name}: not imported. {reason}",
+  "@competitionImportResultFailed": {
+    "description": "Result line for a competition that could not be imported.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "competitionImportReasonClassOutOfScope": "Soar Score does not support this class.",
+  "@competitionImportReasonClassOutOfScope": {
+    "description": "Why a competition of an unsupported class cannot be chosen."
+  },
+  "competitionImportWarningOther": "{count, plural, =1{1 more note: a setting was adjusted} other{{count} more notes: settings were adjusted}}",
+  "@competitionImportWarningOther": {
+    "description": "Note on a competition that has other import warnings.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportReasonClassUnknown": "This class is not known.",
+  "@competitionImportReasonClassUnknown": {
+    "description": "Why a competition of an unknown class cannot be chosen."
+  },
+  "competitionImportFailNotImportable": "This competition cannot be imported.",
+  "@competitionImportFailNotImportable": {
+    "description": "Why a competition could not be imported: it is blocked or skipped."
+  },
+  "competitionImportFailDrawParticipant": "Pilots who flew or were drawn were not chosen in the pilot step (GliderScore pilot numbers {pilots}). Import again and add them.",
+  "@competitionImportFailDrawParticipant": {
+    "description": "Why a competition could not be imported: pilots of the draw were skipped.",
+    "placeholders": {
+      "pilots": {
+        "type": "String"
+      }
+    }
+  },
+  "competitionImportConfirm": "Import",
+  "@competitionImportConfirm": {
+    "description": "Button that writes the chosen competitions."
+  },
+  "competitionImportFailNoAccount": "There is no account to own the contest.",
+  "@competitionImportFailNoAccount": {
+    "description": "Why a competition could not be imported: no account."
+  },
+  "competitionImportTargetReplaces": "Imported before as \"{name}\". Importing replaces that contest and keeps its place in your list.",
+  "@competitionImportTargetReplaces": {
+    "description": "Shown on a competition that was imported before.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "competitionImportConfirmIntro": "Check what will be written, then import.",
+  "@competitionImportConfirmIntro": {
+    "description": "Introduction on the last step before the competitions are written."
+  },
+  "competitionImportWarningReflights": "{count, plural, =1{1 re-flight is imported as an extra group after the regular groups of its round.} other{{count} re-flights are imported as extra groups after the regular groups of their rounds.}}",
+  "@competitionImportWarningReflights": {
+    "description": "Note on a competition with re-flights.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportWarningZero": "{count, plural, =1{1 flight has no time, landing or penalty and is imported as a zero.} other{{count} flights have no time, landing or penalty and are imported as zeros.}}",
+  "@competitionImportWarningZero": {
+    "description": "Note on flights with nothing recorded.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importedContestNoteNoLanes": "GliderScore used no lanes, so none are set.",
+  "@importedContestNoteNoLanes": {
+    "description": "Banner text on an imported draw without lanes."
+  },
+  "pilotCardsSendBody": "A link and QR code will be created for each of these pilots who has none, so the cards can carry them. Pilots with an email address on file are also emailed their link.",
+  "@pilotCardsSendBody": {
+    "description": "Body of the confirmation before invitations are sent: links and QR codes are created, and pilots with an address are emailed."
+  },
+  "competitionImportSummaryCompleted": "{count, plural, =1{1 contest will be marked Completed.} other{{count} contests will be marked Completed.}}",
+  "@competitionImportSummaryCompleted": {
+    "description": "Summary: contests completed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportTargetSame": "It is the same competition: replace \"{name}\"",
+  "@competitionImportTargetSame": {
+    "description": "Switch on the number-match note.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "competitionImportMismatchFlight": "round {round}, group {group}, pilot {pilot}",
+  "@competitionImportMismatchFlight": {
+    "description": "One flight named in a failed check.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "int"
+      },
+      "pilot": {
+        "type": "int"
+      }
+    }
+  },
+  "importedChipLabel": "Imported from GliderScore",
+  "@importedChipLabel": {
+    "description": "Chip on the detail of a contest that was imported from GliderScore."
+  },
+  "competitionImportReasonFlights": "Some scores cannot be turned into Soar Score scores: {detail}",
+  "@competitionImportReasonFlights": {
+    "description": "Reason: flights cannot be represented.",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "competitionImportRefuseSynced": "This contest has been sent to the server and cannot be replaced yet.",
+  "@competitionImportRefuseSynced": {
+    "description": "Refusal: synced."
+  },
+  "competitionImportRefusePublished": "Its results are published. Unpublish them first.",
+  "@competitionImportRefusePublished": {
+    "description": "Refusal: published."
+  },
+  "pilotCardsQrCount": "{count, plural, =1{1 QR code} other{{count} QR codes}}",
+  "@pilotCardsQrCount": {
+    "description": "How many QR codes will be created.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportSummaryReplaced": "{count, plural, =1{1 contest will be replaced.} other{{count} contests will be replaced.}}",
+  "@competitionImportSummaryReplaced": {
+    "description": "Summary: contests replaced.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportResultUnchanged": "{name}: already up to date. Nothing was changed.",
+  "@competitionImportResultUnchanged": {
+    "description": "Result line for a competition with nothing to write.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotCardsReminderTitle": "Some cards will print without QR codes.",
+  "@pilotCardsReminderTitle": {
+    "description": "Title of the reminder shown before printing cards that have no QR code."
+  },
+  "competitionImportReasonNoScores": "The scores of this competition are not in the file.",
+  "@competitionImportReasonNoScores": {
+    "description": "Reason: scores table missing."
+  },
+  "competitionImportFailComparison": "Soar Score could not reproduce GliderScore's scores for {count, plural, =1{1 flight} other{{count} flights}}, so nothing of this competition was kept. First: {flights}.",
+  "@competitionImportFailComparison": {
+    "description": "Result: the check against GliderScore failed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "flights": {
+        "type": "String"
+      }
+    }
+  },
+  "competitionImportTargetChanges": "Changed in Soar Score since: {scores, plural, =0{no scores entered} =1{1 score entered} other{{scores} scores entered}}. Importing replaces them.",
+  "@competitionImportTargetChanges": {
+    "description": "Shown when the contest was changed after the import.",
+    "placeholders": {
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportTargetSynced": "This contest has been sent to the server and cannot be replaced yet. Delete it to import the competition again.",
+  "@competitionImportTargetSynced": {
+    "description": "Shown when a replace is refused because the contest synced."
+  },
+  "competitionImportResultRefused": "{name}: not imported. {reason}",
+  "@competitionImportResultRefused": {
+    "description": "Result line for a refused competition.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "importedContestNoteBody": "The draw, scores, re-flights and retirements are as GliderScore held them when the file was made. Importing the competition again replaces them.",
+  "@importedContestNoteBody": {
+    "description": "Banner text: what an imported contest holds and what importing again does."
+  },
+  "pilotCardsSendConfirm": "Send invitations",
+  "@pilotCardsSendConfirm": {
+    "description": "Confirm button that creates the QR codes on the pilot cards."
+  },
+  "importedContestNoteTitle": "Imported from GliderScore on {date}",
+  "@importedContestNoteTitle": {
+    "description": "Title of the banner on a contest that was imported from GliderScore.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "importedChipTooltip": "Imported from GliderScore on {date}",
+  "@importedChipTooltip": {
+    "description": "Tooltip of the imported chip.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "competitionImportTargetUnchanged": "Imported before, and the file has not changed. Nothing will be written.",
+  "@competitionImportTargetUnchanged": {
+    "description": "Shown on a competition already up to date."
+  },
+  "competitionImportSummaryCheck": "Soar Score recalculates every flight and compares it with GliderScore's score. If one differs, nothing of that competition is kept.",
+  "@competitionImportSummaryCheck": {
+    "description": "Summary: explains the check."
+  },
+  "competitionImportTargetNumberMatch": "A contest imported from competition number {number} exists: \"{name}\", {date}. This competition has no id to tell whether it is the same one.",
+  "@competitionImportTargetNumberMatch": {
+    "description": "Shown on a competition without an id whose number matches an earlier import.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "competitionImportTargetPublished": "Its results are published. Unpublish them before importing again.",
+  "@competitionImportTargetPublished": {
+    "description": "Shown when a replace is refused because the results are published."
+  },
+  "competitionImportSummaryFlights": "{count, plural, =0{No scored flights will be imported.} =1{1 scored flight will be imported.} other{{count} scored flights will be imported.}}",
+  "@competitionImportSummaryFlights": {
+    "description": "Summary: scored flights.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportReasonReflights": "This competition has a re-flight that does not cover a whole group. Those cannot be imported.",
+  "@competitionImportReasonReflights": {
+    "description": "Reason: a partial re-flight."
+  },
+  "competitionImportResultRestored": "{name}: imported. {flights, plural, =0{No scored flights.} =1{1 scored flight.} other{{flights} scored flights.}}",
+  "@competitionImportResultRestored": {
+    "description": "Result line for a competition imported.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "flights": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportResultReplaced": "{name}: replaced with the file's content. {flights, plural, =0{No scored flights.} =1{1 scored flight.} other{{flights} scored flights.}}",
+  "@competitionImportResultReplaced": {
+    "description": "Result line for a competition that replaced an earlier import.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "flights": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportSummaryUnchanged": "{count, plural, =1{1 contest is already up to date.} other{{count} contests are already up to date.}}",
+  "@competitionImportSummaryUnchanged": {
+    "description": "Summary: contests with nothing to write.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "competitionImportReasonMoved": "A flight was moved to another round in GliderScore. Moved flights cannot be imported.",
+  "@competitionImportReasonMoved": {
+    "description": "Reason: credit moved."
+  },
+  "competitionImportReasonRounds": "The rounds or flights of this competition are not in a form that can be imported.",
+  "@competitionImportReasonRounds": {
+    "description": "Reason: draw not importable."
+  },
+  "pilotCardsSendCountNote": " — one per pilot, the same on every reprint.",
+  "@pilotCardsSendCountNote": {
+    "description": "Follows the QR code count in the confirmation."
+  },
+  "competitionImportRefuseConfirm": "The contest was changed in Soar Score. Confirm the replace and try again.",
+  "@competitionImportRefuseConfirm": {
+    "description": "Refusal: needs confirmation."
+  },
+  "pilotCardsSendTitle": "Send invitations?",
+  "@pilotCardsSendTitle": {
+    "description": "Title of the dialog that confirms creating the QR codes on the pilot cards."
+  },
+  "pilotCardsCancel": "Cancel",
+  "@pilotCardsCancel": {
+    "description": "Cancel button of the pilot cards dialogs."
+  },
+  "competitionImportConfirmReplace": "I understand that what I changed in these contests after the last import is replaced.",
+  "@competitionImportConfirmReplace": {
+    "description": "Checkbox before replacing changed contests."
+  },
+  "competitionImportRefuseNotRestorable": "The contest to replace is not one made by an import.",
+  "@competitionImportRefuseNotRestorable": {
+    "description": "Refusal: not restorable."
+  },
+  "pilotCardsReminderNone": "{count, plural, =1{This card doesn’t have a QR code yet.} other{None of these {count} cards have a QR code yet.}} Pilots without one can’t scan to enter scores.",
+  "@pilotCardsReminderNone": {
+    "description": "Reminder body when none of the selected cards has a QR code.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotCardsResendText": "To email these pilots their link again, send invitations. Nothing new is created.",
+  "@pilotCardsResendText": {
+    "description": "Text of the banner that offers to send invitations again to the selected pilots."
+  },
+  "pilotCardsRetry": "Retry",
+  "@pilotCardsRetry": {
+    "description": "Retry button on the pilot cards banners."
+  },
+  "pilotCardsSentLead": "QR codes created.",
+  "@pilotCardsSentLead": {
+    "description": "Lead of the banner after the QR codes were created."
+  },
+  "pilotCardsReminderOffline": "You’re offline, so invitations can’t be sent now. QR codes already issued still print.",
+  "@pilotCardsReminderOffline": {
+    "description": "Reason beside the print reminder when the device is offline."
+  },
+  "pilotCardsReminderWithout": "Print without QR codes",
+  "@pilotCardsReminderWithout": {
+    "description": "Button in the print reminder that prints the cards as they are."
+  },
+  "invitationsCoverageAll": "{total, plural, =1{The pilot has} other{All {total} pilots have}} a QR code. Print the pilot cards to hand them out, or send again to email the link again.",
+  "@invitationsCoverageAll": {
+    "description": "Workspace invitations card text when every pilot has an invitation.",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotCardsLoadFailedText": "The cards print without QR codes until they load. Check the connection and retry.",
+  "@pilotCardsLoadFailedText": {
+    "description": "Text of the banner when the invitations could not be read."
+  },
+  "pilotCardsReminderSome": "{missing} of {selected, plural, =1{1 card} other{{selected} cards}} {missing, plural, =1{doesn’t} other{don’t}} have a QR code yet. Pilots without one can’t scan to enter scores.",
+  "@pilotCardsReminderSome": {
+    "description": "Reminder body when some of the selected cards have no QR code.",
+    "placeholders": {
+      "missing": {
+        "type": "int"
+      },
+      "selected": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotCardsMissingLead": "No QR code.",
+  "@pilotCardsMissingLead": {
+    "description": "Lead of the banner for cards that have no QR code."
+  },
+  "pilotCardsNotLoadedLead": "QR codes were created.",
+  "@pilotCardsNotLoadedLead": {
+    "description": "Lead of the banner when the codes were created but could not be loaded back."
+  },
+  "pilotCardsReminderSend": "Send invitations and print",
+  "@pilotCardsReminderSend": {
+    "description": "Button in the print reminder that creates the QR codes, then prints."
+  },
+  "pilotCardsSentText": "The cards now carry them.",
+  "@pilotCardsSentText": {
+    "description": "Text of the banner after the QR codes were created."
+  },
+  "pilotCardsMissingCount": "{count, plural, =1{1 card has} other{{count} cards have}} no QR code. Send invitations to add them.",
+  "@pilotCardsMissingCount": {
+    "description": "Banner text when some selected cards have no QR code.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotCardsMissingReason": "{reason} You can still print without QR codes.",
+  "@pilotCardsMissingReason": {
+    "description": "Added to the banner text when invitations cannot be sent, with the reason.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotCardsUnavailableVersion": "Sending invitations isn’t available in this version of the app yet.",
+  "@pilotCardsUnavailableVersion": {
+    "description": "Reason invitations cannot be sent: this build has no invitation support."
+  },
+  "invitationsOpenCards": "Open pilot cards",
+  "@invitationsOpenCards": {
+    "description": "Button on the workspace invitations card that opens the pilot cards report."
+  },
+  "pilotCardsResendLead": "Every card has a QR code.",
+  "@pilotCardsResendLead": {
+    "description": "Lead of the banner shown when every selected pilot already has an invitation."
+  },
+  "pilotCardsUnavailableSignIn": "Sign in to send invitations.",
+  "@pilotCardsUnavailableSignIn": {
+    "description": "Reason invitations cannot be sent: nobody is signed in."
+  },
+  "pilotCardsDismiss": "Dismiss",
+  "@pilotCardsDismiss": {
+    "description": "Dismiss button on the QR codes created banner."
+  },
+  "pilotCardsLoadCodes": "Load QR codes",
+  "@pilotCardsLoadCodes": {
+    "description": "Button that loads the QR codes again."
+  },
+  "pilotCardsReminderUnsynced": "This contest hasn’t synchronized, so QR codes can’t be made yet.",
+  "@pilotCardsReminderUnsynced": {
+    "description": "Reason beside the print reminder when the contest was organized offline and has not synchronized."
+  },
+  "pilotCardsUnsyncedText": "This contest was organized offline and hasn’t synchronized. Sync it first to create QR codes. Cards print without them.",
+  "@pilotCardsUnsyncedText": {
+    "description": "Text of the banner for a contest that has not synchronized."
+  },
+  "pilotCardsFailedLead": "QR codes could not be created.",
+  "@pilotCardsFailedLead": {
+    "description": "Lead of the banner after creating QR codes failed."
+  },
+  "pilotCardsSendingLead": "Creating QR codes.",
+  "@pilotCardsSendingLead": {
+    "description": "Lead of the banner while QR codes are being created."
+  },
+  "pilotCardsSendingText": "Creating {count, plural, =1{1 QR code} other{{count} QR codes}}. Print is paused until the codes are ready; you can keep changing options.",
+  "@pilotCardsSendingText": {
+    "description": "Text of the banner while QR codes are being created.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotCardsOfflineText": "Connect to send invitations. QR codes already issued still print.",
+  "@pilotCardsOfflineText": {
+    "description": "Text of the banner when the device is offline."
+  },
+  "pilotCardsUnavailableServer": "This server doesn’t issue invitations, so QR codes can’t be made.",
+  "@pilotCardsUnavailableServer": {
+    "description": "Reason invitations cannot be sent: the server issues none."
+  },
+  "invitationsCoverage": "{have} of {total, plural, =1{1 pilot has} other{{total} pilots have}} a QR code. Sending creates the rest and emails the pilots who have an address.",
+  "@invitationsCoverage": {
+    "description": "Workspace invitations card text when some pilots have no invitation.",
+    "placeholders": {
+      "have": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotCardsSendAction": "Send invitations",
+  "@pilotCardsSendAction": {
+    "description": "Button on the banner that creates the QR codes."
+  },
+  "pilotCardsFailedText": "No QR codes were added. Check the connection and try again, or print without QR codes.",
+  "@pilotCardsFailedText": {
+    "description": "Text of the banner after creating QR codes failed."
+  },
+  "pilotCardsOfflineLead": "Offline.",
+  "@pilotCardsOfflineLead": {
+    "description": "Lead of the banner when the device is offline."
+  },
+  "pilotCardsMissingAll": "Some cards have no QR code. Send invitations to add them.",
+  "@pilotCardsMissingAll": {
+    "description": "Banner text when no selected card has a QR code."
+  },
+  "invitationsLoadFailed": "The invitations could not be loaded. Check the connection and retry.",
+  "@invitationsLoadFailed": {
+    "description": "Shown when the workspace invitations card could not load."
+  },
+  "pilotCardsUnsyncedLead": "No QR codes yet.",
+  "@pilotCardsUnsyncedLead": {
+    "description": "Lead of the banner for a contest that has not synchronized."
+  },
+  "pilotCardsUnavailableLinks": "Some invitations can’t be shown as QR codes because the server’s invitation secret changed after they were issued.",
+  "@pilotCardsUnavailableLinks": {
+    "description": "Reason invitations cannot be sent: existing links cannot be reproduced."
+  },
+  "invitationsSectionTitle": "Pilot invitations",
+  "@invitationsSectionTitle": {
+    "description": "Title of the workspace card that sends pilot invitations."
+  },
+  "pilotCardsLoadFailedLead": "QR codes could not be loaded.",
+  "@pilotCardsLoadFailedLead": {
+    "description": "Lead of the banner when the invitations could not be read."
+  },
+  "pilotCardsNotLoadedText": "The QR codes could not be loaded, so the cards do not show them yet. No need to create them again: they already exist.",
+  "@pilotCardsNotLoadedText": {
+    "description": "Text of the banner when the codes were created but could not be loaded back."
+  },
+  "invitationsLoading": "Loading invitations…",
+  "@invitationsLoading": {
+    "description": "Shown while the workspace invitations card loads."
+  },
+  "invitationsNoPilots": "Add pilots to the contest to send invitations.",
+  "@invitationsNoPilots": {
+    "description": "Workspace invitations card text when the contest has no pilots."
+  },
+  "invitationsSendAgainNote": "{count, plural, =1{1 of these pilots was emailed before and will be emailed again.} other{{count} of these pilots were emailed before and will be emailed again.}}",
+  "@invitationsSendAgainNote": {
+    "description": "Note in the send invitations confirmation when some pilots were already emailed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invitationsResultServiceDown": "Email could not be sent right now, so nobody was emailed. The links and QR codes are ready: copy them or print the cards, or send again later.",
+  "@invitationsResultServiceDown": {
+    "description": "Dialog text when the server could not send email at all after the links were created."
+  },
+  "invitationsResultLead": "The links and QR codes are ready. Copy these pilots' links or print their cards to hand them over.",
+  "@invitationsResultLead": {
+    "description": "Lead of the dialog listing the pilots who were not emailed."
+  },
+  "invitationsSendNamesTitle": "Sending to",
+  "@invitationsSendNamesTitle": {
+    "description": "Heading above the names of the pilots in the send invitations confirmation."
+  },
+  "invitationsNoLinkYet": "This pilot has no invitation yet. Send one first.",
+  "@invitationsNoLinkYet": {
+    "description": "Reason the copy link item is off: the pilot has no invitation."
+  },
+  "invitationsResultUnnamed": "{count, plural, =1{1 pilot whose name could not be loaded} other{{count} pilots whose names could not be loaded}}",
+  "@invitationsResultUnnamed": {
+    "description": "Shown in the send result dialog for pilots whose names are not known, so they are still counted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invitationsMenu": "Invitations",
+  "@invitationsMenu": {
+    "description": "Participants toolbar button that opens the invitations menu."
+  },
+  "invitationsSendMissing": "Send invitations ({count})",
+  "@invitationsSendMissing": {
+    "description": "Workspace button that sends invitations to the pilots who have none and emails those who have an address.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invitationsSentNotLoadedSnack": "The invitations were created, but could not be loaded back. Reload the page to see them.",
+  "@invitationsSentNotLoadedSnack": {
+    "description": "Snack bar after invitations were created but could not be read back."
+  },
+  "invitationsSelectOne": "Select one pilot to copy a link.",
+  "@invitationsSelectOne": {
+    "description": "Reason the copy link item is off: not exactly one pilot selected."
+  },
+  "invitationsResultClose": "Close",
+  "@invitationsResultClose": {
+    "description": "Button that closes the send result dialog."
+  },
+  "invitationsResultLimit": "Hourly limit of emails reached. Send again later",
+  "@invitationsResultLimit": {
+    "description": "Heading above the pilots who were not emailed because the hourly limit was reached."
+  },
+  "invitationsMenuSendCount": "Send invitations ({count})",
+  "@invitationsMenuSendCount": {
+    "description": "Participants invitations menu item with the number of selected pilots it sends to.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invitationsSelectPilots": "Select pilots to send invitations.",
+  "@invitationsSelectPilots": {
+    "description": "Reason the invitations menu cannot send: nothing selected."
+  },
+  "invitationsResultUnknown": "May or may not have been sent",
+  "@invitationsResultUnknown": {
+    "description": "Heading above the pilots whose email has an unknown outcome."
+  },
+  "invitationsLinkCopied": "Link copied.",
+  "@invitationsLinkCopied": {
+    "description": "Snack bar after a pilot's invitation link was copied."
+  },
+  "invitationsSentSnack": "{count, plural, =1{1 invitation sent} other{{count} invitations sent}}. {emailed, plural, =0{Nobody was emailed.} =1{1 pilot emailed.} other{{emailed} pilots emailed.}}",
+  "@invitationsSentSnack": {
+    "description": "Snack bar after invitations were sent: how many pilots were sent one and how many were emailed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "emailed": {
+        "type": "int"
+      }
+    }
+  },
+  "invitationsSendFailedSnack": "The invitations could not be created. Nothing was sent. Try again.",
+  "@invitationsSendFailedSnack": {
+    "description": "Snack bar after creating invitations failed."
+  },
+  "invitationsSendEmailNote": "Pilots with an email address on file are emailed their link from the notifications address. Replies to that address are not read. The link and QR code work whatever happens to the email.",
+  "@invitationsSendEmailNote": {
+    "description": "Note in the send invitations confirmation about how the email is sent and that the link never depends on it."
+  },
+  "invitationsSentUnconfirmedSnack": "{count, plural, =1{1 invitation sent} other{{count} invitations sent}}. {emailed} confirmed emailed, {unknown} not confirmed: they may or may not have been emailed, so check before sending again.",
+  "@invitationsSentUnconfirmedSnack": {
+    "description": "Snack bar after sending when the outcome of some emails is unknown.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "emailed": {
+        "type": "int"
+      },
+      "unknown": {
+        "type": "int"
+      }
+    }
+  },
+  "invitationsSentNoAddressNote": " {count, plural, =1{1 pilot has no email address on file.} other{{count} pilots have no email address on file.}}",
+  "@invitationsSentNoAddressNote": {
+    "description": "Added to the snack bar after sending when some pilots have no email address, so only their link exists.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invitationsCopyFailed": "The link could not be copied.",
+  "@invitationsCopyFailed": {
+    "description": "Snack bar when copying an invitation link to the clipboard failed."
+  },
+  "invitationsResultNotSent": "Email not sent",
+  "@invitationsResultNotSent": {
+    "description": "Heading above the pilots whose email the mail service refused or could not send."
+  },
+  "invitationsMenuSend": "Send invitations",
+  "@invitationsMenuSend": {
+    "description": "Participants invitations menu item that sends invitations to the selected pilots: creates links for those who have none and emails every pilot with an address."
+  },
+  "invitationsOffline": "You’re offline, so invitations can’t be sent now.",
+  "@invitationsOffline": {
+    "description": "Reason invitations cannot be sent: the device is offline."
+  },
+  "invitationsNotReady": "Invitations are still loading.",
+  "@invitationsNotReady": {
+    "description": "Reason the invitations menu is off until the invitations were read."
+  },
+  "invitationsResultTitle": "Some pilots were not emailed",
+  "@invitationsResultTitle": {
+    "description": "Title of the dialog after sending when some pilots could not be emailed."
+  }
+}

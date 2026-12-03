@@ -1,0 +1,228 @@
+{
+  "@@locale": "en",
+  "participantEmailPrivateExplanation": "This person hasn’t allowed their email to be shown.",
+  "@participantEmailPrivateExplanation": {
+    "description": "Tooltip for the Private email status."
+  },
+  "participantEmailPrivate": "Private",
+  "@participantEmailPrivate": {
+    "description": "Email cell of a participant row: the person has not allowed their email to be shown."
+  },
+  "participantEmailNoneExplanation": "No email on the profile",
+  "@participantEmailNoneExplanation": {
+    "description": "Tooltip for the None email status."
+  },
+  "participantEmailNone": "None",
+  "@participantEmailNone": {
+    "description": "Email cell of a participant row: the profile has no email address."
+  },
+  "participantEmailHasExplanation": "Email on the profile",
+  "@participantEmailHasExplanation": {
+    "description": "Tooltip for the Has email status."
+  },
+  "participantEmailHas": "Has email",
+  "@participantEmailHas": {
+    "description": "Email cell of a participant row: the profile has an email address."
+  },
+  "participantActionRemove": "Remove",
+  "@participantActionRemove": {
+    "description": "Participant row menu action that removes this participant from the contest."
+  },
+  "participantRemoveHasFlights": "Pilots with flights can’t be removed.",
+  "@participantRemoveHasFlights": {
+    "description": "Reason Remove is off in a participant row menu: the pilot has flights."
+  },
+  "participantActionCopy": "Copy invitation URL",
+  "@participantActionCopy": {
+    "description": "Participant menu action that copies one pilot’s invitation URL."
+  },
+  "participantRemoveUnavailable": "Participants can’t be removed from this contest now.",
+  "@participantRemoveUnavailable": {
+    "description": "Reason Remove is off in a participant row menu: the contest is locked, completed or saving."
+  },
+  "participantActionSend": "Send invitation",
+  "@participantActionSend": {
+    "description": "Participant menu action that creates an invitation for one pilot."
+  },
+  "participantActions": "Participant actions",
+  "@participantActions": {
+    "description": "Tooltip for the participant row three-dot menu."
+  },
+  "participantLeaveBody": "You have unsaved changes to {count} participant{plural}. {action} discards them.",
+  "@participantLeaveBody": {
+    "description": "Body of the leave-with-unsaved-changes question.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      },
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "participantLoading": "Loading the participants",
+  "@participantLoading": {
+    "description": "Loading label for the participants page."
+  },
+  "participantColumnPilotNo": "Pilot no.",
+  "@participantColumnPilotNo": {
+    "description": "Header and card label for the pilot number column."
+  },
+  "participantLeaveTitle": "Leave with unsaved changes?",
+  "@participantLeaveTitle": {
+    "description": "Asking before leaving the participants page with unsaved changes."
+  },
+  "participantColumnClass": "Class *",
+  "@participantColumnClass": {
+    "description": "Header and card label for the class column."
+  },
+  "participantColumnRole": "Role",
+  "@participantColumnRole": {
+    "description": "Header and card label for the role column."
+  },
+  "participantBulkSelectionHasFlights": "The selection contains a pilot with flights.",
+  "@participantBulkSelectionHasFlights": {
+    "description": "Why Remove is off for the selection."
+  },
+  "participantLoadFailed": "The participants could not be loaded.",
+  "@participantLoadFailed": {
+    "description": "Title of the failed-load view."
+  },
+  "participantSelect": "Select {name}",
+  "@participantSelect": {
+    "description": "Accessibility label for a row's checkbox.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "participantColumnStatus": "Status",
+  "@participantColumnStatus": {
+    "description": "Header for the status column."
+  },
+  "participantLeaveClosing": "Closing the app",
+  "@participantLeaveClosing": {
+    "description": "The leaving action when the app is closing."
+  },
+  "participantColumnEmail": "Email",
+  "@participantColumnEmail": {
+    "description": "Header for the email column."
+  },
+  "participantClassSemantics": "Class for {name}",
+  "@participantClassSemantics": {
+    "description": "Accessibility label for a row's class cell.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "participantDiscardAndLeave": "Discard and leave",
+  "@participantDiscardAndLeave": {
+    "description": "Discard and leave in the leave-with-unsaved-changes dialog."
+  },
+  "participantStatusNonFlying": "Non-flying",
+  "@participantStatusNonFlying": {
+    "description": "Row status for a non-flying participant."
+  },
+  "participantNeeds": "Needs {issues}",
+  "@participantNeeds": {
+    "description": "Row status naming what a row still needs.",
+    "placeholders": {
+      "issues": {
+        "type": "String"
+      }
+    }
+  },
+  "participantStay": "Stay",
+  "@participantStay": {
+    "description": "Keep editing in the leave-with-unsaved-changes dialog."
+  },
+  "participantRoleSemantics": "Role for {name}",
+  "@participantRoleSemantics": {
+    "description": "Accessibility label for a row's role cell.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "participantThisContest": "this contest",
+  "@participantThisContest": {
+    "description": "Fallback contest name when it is not known."
+  },
+  "participantColumnName": "Name",
+  "@participantColumnName": {
+    "description": "Header for the name column."
+  },
+  "participantColumnModels": "Models",
+  "@participantColumnModels": {
+    "description": "Header and card label for the models column."
+  },
+  "participantLeaveLeaving": "Leaving",
+  "@participantLeaveLeaving": {
+    "description": "The leaving action when leaving the page."
+  },
+  "participantReady": "Ready",
+  "@participantReady": {
+    "description": "Row status for a ready participant."
+  },
+  "participantNameFlights": "Has flights",
+  "@participantNameFlights": {
+    "description": "Marker under a pilot's name when they have scores."
+  },
+  "participantClassRequired": "Required",
+  "@participantClassRequired": {
+    "description": "Hint in a scoring pilot's class cell."
+  },
+  "participantClassNone": "No class",
+  "@participantClassNone": {
+    "description": "A read-only row with no class."
+  },
+  "participantColumnTeam": "Team",
+  "@participantColumnTeam": {
+    "description": "Header and card label for the team column."
+  },
+  "participantBulkNothing": "Nothing entered yet",
+  "@participantBulkNothing": {
+    "description": "A bulk menu with no choices yet."
+  },
+  "participantSelectAll": "Select all",
+  "@participantSelectAll": {
+    "description": "Accessibility label for the select-all checkbox."
+  },
+  "participantRoleNotAvailable": "{role} (not available: has flights)",
+  "@participantRoleNotAvailable": {
+    "description": "A non-flying role a pilot with flights cannot take.",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "participantClassNotScored": "Not scored",
+  "@participantClassNotScored": {
+    "description": "A non-flying row's class, and the hint for a non-scoring row."
+  },
+  "participantNoApi": "No API client is available.",
+  "@participantNoApi": {
+    "description": "Page state when there is no API client."
+  },
+  "participantTeamNone": "No team",
+  "@participantTeamNone": {
+    "description": "A read-only row with no team, and the picker's clear choice."
+  },
+  "participantTeamSemantics": "Team for {name}",
+  "@participantTeamSemantics": {
+    "description": "Accessibility label for a row's team cell.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

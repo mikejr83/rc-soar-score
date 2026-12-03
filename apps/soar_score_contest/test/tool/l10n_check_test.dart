@@ -181,16 +181,6 @@ void main() {
       );
     });
 
-    test('takes the locale from a recognized file name first', () {
-      expect(expectedLocale(path: 'x/app_fr_FR.arb', declared: 'de'), 'fr_FR');
-      expect(expectedLocale(path: 'my-file.arb', declared: 'de'), 'de');
-      expect(
-        expectedLocale(explicit: 'es', path: 'app_fr.arb', declared: 'de'),
-        'es',
-      );
-      expect(expectedLocale(path: 'my-file.arb'), 'en');
-    });
-
     test('warns about gaps without failing', () {
       final problems = check({'@@locale': 'fr', 'plain': 'Save'});
 
@@ -203,39 +193,19 @@ void main() {
         ]),
       );
     });
-  });
 
-  group('buildTemplate', () {
-    test('lists every message with its description', () {
-      final text = buildTemplate(
+    test('fails on gaps when every message must be translated', () {
+      final problems = checkTranslation(
         source: source,
-        existing: null,
-        locale: 'fr-FR',
-      );
-      final template = parseArb(text);
-
-      expect(template['@@locale'], 'fr_FR');
-      expect(template['hello'], 'Hello {name}');
-      expect(template['@hello'], source['@hello']);
-      expect(
-        checkTranslation(
-          source: source,
-          translation: template,
-          locale: 'fr-FR',
-        ).where((p) => p.isError),
-        isEmpty,
-      );
-    });
-
-    test('keeps an existing translation', () {
-      final text = buildTemplate(
-        source: source,
-        existing: {'plain': 'Enregistrer'},
+        translation: {'@@locale': 'fr', 'plain': 'Enregistrer'},
         locale: 'fr',
+        missingIsError: true,
       );
 
-      expect(parseArb(text)['plain'], 'Enregistrer');
-      expect(parseArb(text)['hello'], 'Hello {name}');
+      expect(
+        problems.where((p) => p.isError).map((p) => p.message),
+        contains(contains('"hello" is missing')),
+      );
     });
   });
 }

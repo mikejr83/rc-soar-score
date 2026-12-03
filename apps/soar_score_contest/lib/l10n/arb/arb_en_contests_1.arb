@@ -1,0 +1,196 @@
+{
+  "@@locale": "en",
+  "contestDateRange": "{start} to {end}",
+  "@contestDateRange": {
+    "description": "Start and end dates of a contest that spans days.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "contestListCount": "{count, plural, =1{1 contest} other{{count} contests}}",
+  "@contestListCount": {
+    "description": "Number of contests beside the list heading.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelsDialogTitle": "Models for {name}",
+  "@modelsDialogTitle": {
+    "description": "Title of the window where a pilot's models are added, edited and removed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contestsLoading": "Loading contests",
+  "@contestsLoading": {
+    "description": "Accessible name of the loading indicator on the main page."
+  },
+  "modelsEditTooltip": "Edit models for {name}",
+  "@modelsEditTooltip": {
+    "description": "Tooltip and accessible name of the button that opens a pilot's models.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "modelsCellNoneTooltip": "A pilot without a model is fine. Add models any time.",
+  "@modelsCellNoneTooltip": {
+    "description": "Tooltip on the notice that a pilot has no models."
+  },
+  "contestListHeading": "Contests",
+  "@contestListHeading": {
+    "description": "Heading of the contest list."
+  },
+  "contestsLoadFailed": "Contests could not be loaded.",
+  "@contestsLoadFailed": {
+    "description": "Title of the error shown when the contest list fails to load."
+  },
+  "modelsCellNone": "No models entered",
+  "@modelsCellNone": {
+    "description": "Shown in the Models cell of a pilot who has no models. A notice only: the contest goes ahead without models."
+  },
+  "contestsEmpty": "No contests yet.",
+  "@contestsEmpty": {
+    "description": "Shown on the main page when there are no contests."
+  },
+  "modelsFieldModelIdHelper": "The marking the pilot put on the model",
+  "@modelsFieldModelIdHelper": {
+    "description": "Helper text under the Model ID field."
+  },
+  "modelsDuplicate": "This pilot already has a model with the same name, manufacturer and ID.",
+  "@modelsDuplicate": {
+    "description": "Warning in the model form when the model matches one the pilot already has."
+  },
+  "modelsSaveEdit": "Save model",
+  "@modelsSaveEdit": {
+    "description": "Button that saves changes to the model in the form."
+  },
+  "modelsEditEntry": "Edit {model}",
+  "@modelsEditEntry": {
+    "description": "Tooltip of the button that edits one model.",
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "modelsRemoveEntry": "Remove {model}",
+  "@modelsRemoveEntry": {
+    "description": "Tooltip of the button that removes one model.",
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "modelsDone": "Done",
+  "@modelsDone": {
+    "description": "Button that closes the models window."
+  },
+  "modelsSaveAdd": "Add model",
+  "@modelsSaveAdd": {
+    "description": "Button that adds the model in the form."
+  },
+  "modelsProfileRetry": "Retry",
+  "@modelsProfileRetry": {
+    "description": "Button that tries again to load the pilot's saved models."
+  },
+  "modelsDetailContestId": "Contest {value}",
+  "@modelsDetailContestId": {
+    "description": "Detail line of a model: the identifier the director applied for this contest.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "modelsFieldName": "Model name *",
+  "@modelsFieldName": {
+    "description": "Label of the required model name field."
+  },
+  "modelsStale": "This pilot's models were changed elsewhere. Close this window to refresh them, then try again.",
+  "@modelsStale": {
+    "description": "Shown when a model change is refused because the model changed since it was read."
+  },
+  "modelsDialogEmpty": "No models yet. The contest can go ahead without them.",
+  "@modelsDialogEmpty": {
+    "description": "Shown in the models window when the pilot has no models."
+  },
+  "modelsAddButton": "Add a model",
+  "@modelsAddButton": {
+    "description": "Button that opens the form to add a model."
+  },
+  "modelsFieldModelId": "Model ID",
+  "@modelsFieldModelId": {
+    "description": "Label of the optional field for the identifier the pilot put on the model."
+  },
+  "modelsProfileUnavailable": "Their saved models could not be loaded. You can still type a model.",
+  "@modelsProfileUnavailable": {
+    "description": "Warning in the models form when the pilot's saved models could not be read, as opposed to there being none."
+  },
+  "modelsFieldContestIdHelper": "Applied by you for this contest, such as a serial number",
+  "@modelsFieldContestIdHelper": {
+    "description": "Helper text under the Contest identifier field."
+  },
+  "modelsDetailModelId": "ID {value}",
+  "@modelsDetailModelId": {
+    "description": "Detail line of a model: the identifier the pilot put on it.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "modelsPickLabel": "Pick one of their models",
+  "@modelsPickLabel": {
+    "description": "Label of the menu that picks a model the person already has on their profile."
+  },
+  "modelsFieldContestId": "Contest identifier",
+  "@modelsFieldContestId": {
+    "description": "Label of the optional field for the identifier the director applied for this contest."
+  },
+  "modelsPickHint": "Or type a new one below",
+  "@modelsPickHint": {
+    "description": "Hint under the profile model menu."
+  },
+  "modelsCellCount": "{count, plural, one{1 model} other{{count} models}}",
+  "@modelsCellCount": {
+    "description": "Models cell of a pilot with several models: how many.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modelsNameRequired": "Enter a model name.",
+  "@modelsNameRequired": {
+    "description": "Error under the model name field when it is empty."
+  },
+  "modelsFormCancel": "Cancel",
+  "@modelsFormCancel": {
+    "description": "Button that closes the model form without saving."
+  },
+  "modelsFieldManufacturer": "Manufacturer",
+  "@modelsFieldManufacturer": {
+    "description": "Label of the optional model manufacturer field."
+  },
+  "modelsSaveFailed": "The model could not be saved. {error}",
+  "@modelsSaveFailed": {
+    "description": "Shown when saving a model fails.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
+}

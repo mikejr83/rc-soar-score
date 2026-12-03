@@ -1,0 +1,138 @@
+{
+  "@@locale": "en",
+  "participantsSearchHint": "Search by name, email, FAI number or national ID",
+  "@participantsSearchHint": {
+    "description": "Search field hint."
+  },
+  "participantsDeleteTitle": "Delete participant?",
+  "@participantsDeleteTitle": {
+    "description": "Title of the delete confirmation dialog."
+  },
+  "participantsDeleteContent": "{name} will be removed from your participant list.",
+  "@participantsDeleteContent": {
+    "description": "Content of the delete confirmation dialog.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "participantsCount": "{count, plural, =1{1 participant} other{{count} participants}}",
+  "@participantsCount": {
+    "description": "Number of participants.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "participantsLoadFailed": "Participants could not be loaded.",
+  "@participantsLoadFailed": {
+    "description": "Error title when participants fail to load."
+  },
+  "participantsEmpty": "No participants yet.",
+  "@participantsEmpty": {
+    "description": "Empty state when no participants exist."
+  },
+  "participantsLoading": "Loading participants",
+  "@participantsLoading": {
+    "description": "Loading indicator label."
+  },
+  "participantsTitle": "Participants",
+  "@participantsTitle": {
+    "description": "Title of the Participants page list pane."
+  },
+  "participantsNoMatch": "No participants match.",
+  "@participantsNoMatch": {
+    "description": "Empty state when search has no results."
+  },
+  "participantsCountOf": "{shown} of {total}",
+  "@participantsCountOf": {
+    "description": "Filtered count of participants.",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "participantsDeleteConfirm": "Delete",
+  "@participantsDeleteConfirm": {
+    "description": "Confirm button in the delete confirmation dialog."
+  },
+  "participantsFaiNumber": "FAI number",
+  "@participantsFaiNumber": {
+    "description": "Label for the FAI number field."
+  },
+  "participantsSectionLocation": "Location",
+  "@participantsSectionLocation": {
+    "description": "Section title: location."
+  },
+  "participantsCountry": "Country",
+  "@participantsCountry": {
+    "description": "Label for the country field."
+  },
+  "participantsEdit": "Edit",
+  "@participantsEdit": {
+    "description": "Edit button in the detail pane."
+  },
+  "participantsState": "State/province",
+  "@participantsState": {
+    "description": "Label for the state/province field."
+  },
+  "participantsDeleteTooltip": "Delete {name}",
+  "@participantsDeleteTooltip": {
+    "description": "Tooltip for the delete button.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "participantsSectionIdentification": "Identification",
+  "@participantsSectionIdentification": {
+    "description": "Section title: identification."
+  },
+  "participantsEmailPrivate": "Email (private, used for matching only)",
+  "@participantsEmailPrivate": {
+    "description": "Label for the email field in the detail pane."
+  },
+  "participantsNationalOrgId": "National organization ID",
+  "@participantsNationalOrgId": {
+    "description": "Label for the national organization ID field."
+  },
+  "participantsSectionContact": "Contact",
+  "@participantsSectionContact": {
+    "description": "Section title: contact."
+  },
+  "participantsClub": "Club",
+  "@participantsClub": {
+    "description": "Label for the club field."
+  },
+  "participantsBackToParticipants": "Back to participants",
+  "@participantsBackToParticipants": {
+    "description": "Tooltip for the back arrow in the detail pane."
+  },
+  "participantsCity": "City",
+  "@participantsCity": {
+    "description": "Label for the city field."
+  },
+  "participantsDeleteCancel": "Cancel",
+  "@participantsDeleteCancel": {
+    "description": "Cancel button in the delete confirmation dialog."
+  },
+  "participantsEmptyTitle": "No participants yet",
+  "@participantsEmptyTitle": {
+    "description": "Title of the empty participants state."
+  },
+  "participantsEmptyText": "Add people you’ve saved before, or create a new one.",
+  "@participantsEmptyText": {
+    "description": "Text under the empty participants state."
+  },
+  "participantsTableLabel": "Contest participants",
+  "@participantsTableLabel": {
+    "description": "Accessibility label for the contest participants list."
+  }
+}

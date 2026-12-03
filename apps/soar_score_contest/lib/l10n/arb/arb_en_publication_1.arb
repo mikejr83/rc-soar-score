@@ -1,0 +1,360 @@
+{
+  "@@locale": "en",
+  "publicationActionMakeUnlisted": "Make unlisted",
+  "@publicationActionMakeUnlisted": {
+    "description": "Button that removes the publication from the public list but keeps its link working."
+  },
+  "publicationStatePublished": "Published, {visibility}",
+  "@publicationStatePublished": {
+    "description": "Current publication state: published with the given visibility.",
+    "placeholders": {
+      "visibility": {
+        "type": "String"
+      }
+    }
+  },
+  "publicationPolicyAutomatic": "Public updates: automatic after each score.",
+  "@publicationPolicyAutomatic": {
+    "description": "The public update policy Automatic, read only."
+  },
+  "publicationScopeUnpublished": "Publishing puts a copy of the results on the public site. It starts Unlisted: only people with the link can see it.",
+  "@publicationScopeUnpublished": {
+    "description": "What publishing does, shown on the publication card before the first publish."
+  },
+  "publicationChangePolicy": "Change in Configuration",
+  "@publicationChangePolicy": {
+    "description": "Link from the publication card to the configuration page where the update policy is set."
+  },
+  "publicationActionOpenPage": "Open Publication page",
+  "@publicationActionOpenPage": {
+    "description": "Button on the workspace card that opens the Publication page."
+  },
+  "publicationPolicyManual": "Public updates: only when you publish.",
+  "@publicationPolicyManual": {
+    "description": "The public update policy Manual, read only."
+  },
+  "publicationNeedsConnection": "Needs a connection.",
+  "@publicationNeedsConnection": {
+    "description": "Reason a publication action is disabled while offline."
+  },
+  "publicationFailSignInExpired": "Your sign-in expired. Sign in again to publish this contest.",
+  "@publicationFailSignInExpired": {
+    "description": "Shown when the server refused a publication call although the director was signed in."
+  },
+  "publicationActionUpdate": "Publish update",
+  "@publicationActionUpdate": {
+    "description": "Button that publishes the contest's current results again."
+  },
+  "publicationVisibilityDelisted": "Delisted",
+  "@publicationVisibilityDelisted": {
+    "description": "Visibility of a publication removed from public view."
+  },
+  "publicationActionRetry": "Retry",
+  "@publicationActionRetry": {
+    "description": "Button that reads the publication again after a failed read."
+  },
+  "publicationStateUnavailable": "Not available",
+  "@publicationStateUnavailable": {
+    "description": "Current publication state when the server does not publish contests."
+  },
+  "publicationSignInReason": "Sign in to publish. Publishing goes through the hosted server.",
+  "@publicationSignInReason": {
+    "description": "Reason publishing is disabled while nobody is signed in."
+  },
+  "publicationActionPublish": "Publish results",
+  "@publicationActionPublish": {
+    "description": "Button that starts publishing a contest for the first time."
+  },
+  "publicationVisibilityPublic": "Public",
+  "@publicationVisibilityPublic": {
+    "description": "Visibility of a publication listed on the public site."
+  },
+  "publicationStateUnpublished": "Unpublished",
+  "@publicationStateUnpublished": {
+    "description": "Current publication state: the contest was never published."
+  },
+  "publicationScopePublished": "Last published {time}.",
+  "@publicationScopePublished": {
+    "description": "Publication card: when the results were last published.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "publicationPolicyUnknown": "Public updates: not set yet.",
+  "@publicationPolicyUnknown": {
+    "description": "Shown when the contest has no saved public update policy."
+  },
+  "publicationCardTitle": "Publication",
+  "@publicationCardTitle": {
+    "description": "Title of the publication card on the contest workspace and of the Publication page."
+  },
+  "publicationFailSignIn": "Sign in to publish this contest.",
+  "@publicationFailSignIn": {
+    "description": "Shown when publishing was refused because nobody is signed in."
+  },
+  "publicationFailNotSynced": "The server does not have this contest yet. Wait for it to sync, then publish again.",
+  "@publicationFailNotSynced": {
+    "description": "Shown when the hosted server does not know the contest because it has not synced."
+  },
+  "publicationActionMakePublic": "Make public",
+  "@publicationActionMakePublic": {
+    "description": "Button that lists the publication on the public site."
+  },
+  "publicationPolicyRoundCompletion": "Public updates: after each completed round.",
+  "@publicationPolicyRoundCompletion": {
+    "description": "The public update policy RoundCompletion, read only."
+  },
+  "publicationVisibilityUnlisted": "Unlisted",
+  "@publicationVisibilityUnlisted": {
+    "description": "Visibility of a publication that only people with the link can see."
+  },
+  "publicationStateUnknown": "Unknown",
+  "@publicationStateUnknown": {
+    "description": "Current publication state when it could not be read."
+  },
+  "publicationStateSignIn": "Sign in required",
+  "@publicationStateSignIn": {
+    "description": "Current publication state when nobody is signed in, so the hosted server cannot be asked."
+  },
+  "publicationActionWithdrawDelisting": "Withdraw delisting request",
+  "@publicationActionWithdrawDelisting": {
+    "description": "Button that withdraws the pending delisting request."
+  },
+  "publishDialogBody": "This copies the contest as it is now to the public site.",
+  "@publishDialogBody": {
+    "description": "First line of the publish confirmation dialog."
+  },
+  "publicationActionRequestDelisting": "Request delisting",
+  "@publicationActionRequestDelisting": {
+    "description": "Button that asks a system administrator to remove the publication from public view."
+  },
+  "publicationPageHistoryFailed": "The publication history could not be read.",
+  "@publicationPageHistoryFailed": {
+    "description": "Shown instead of the history list when reading it failed."
+  },
+  "publicationFailNotPublic": "Delisting can only be requested for a Public publication.",
+  "@publicationFailNotPublic": {
+    "description": "Delisting refused because the publication is not Public."
+  },
+  "publicationFailNetwork": "The server could not be reached. Check your connection and try again.",
+  "@publicationFailNetwork": {
+    "description": "Change failed because of a network error."
+  },
+  "delistDialogConfirm": "Request delisting",
+  "@delistDialogConfirm": {
+    "description": "Confirm button of the request delisting dialog."
+  },
+  "publicationUnavailableReason": "This server does not publish contests.",
+  "@publicationUnavailableReason": {
+    "description": "Reason publishing is disabled on an embedded server."
+  },
+  "publishDialogRevision": "Contest revision: {revision}",
+  "@publishDialogRevision": {
+    "description": "Publish dialog: the contest revision that will be published.",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "publishDialogVisibility": "Visibility: {visibility}",
+  "@publishDialogVisibility": {
+    "description": "Publish dialog: who can see the publication afterwards.",
+    "placeholders": {
+      "visibility": {
+        "type": "String"
+      }
+    }
+  },
+  "publicationFailDelisted": "This publication was delisted and can no longer change.",
+  "@publicationFailDelisted": {
+    "description": "Change refused because the publication is delisted."
+  },
+  "publicDialogTitle": "Make results public?",
+  "@publicDialogTitle": {
+    "description": "Title of the confirmation dialog for making a publication Public."
+  },
+  "publicationDelistWithdrawnDone": "Delisting request withdrawn.",
+  "@publicationDelistWithdrawnDone": {
+    "description": "Snackbar after a delisting request was withdrawn."
+  },
+  "publicationFailOther": "Publishing failed. Try again.",
+  "@publicationFailOther": {
+    "description": "Change failed for an unknown reason."
+  },
+  "delistDialogReasonLabel": "Reason (optional)",
+  "@delistDialogReasonLabel": {
+    "description": "Label of the optional reason field in the request delisting dialog."
+  },
+  "publicationFailNothingPending": "There is no pending delisting request any more.",
+  "@publicationFailNothingPending": {
+    "description": "Withdrawing refused because no request is pending."
+  },
+  "publicationDialogCancel": "Cancel",
+  "@publicationDialogCancel": {
+    "description": "Cancel button of the publication dialogs."
+  },
+  "publicationPageHistoryAutomatic": "Updated automatically",
+  "@publicationPageHistoryAutomatic": {
+    "description": "History list: the update policy published this copy after a score."
+  },
+  "publicationFailNotReady": "The contest is not ready to publish yet.",
+  "@publicationFailNotReady": {
+    "description": "Publish refused for another conflict."
+  },
+  "delistDialogTitle": "Request delisting?",
+  "@delistDialogTitle": {
+    "description": "Title of the confirmation dialog for requesting delisting."
+  },
+  "publicationNotCompletedHint": "You can publish at any time. Most directors publish once the contest is completed.",
+  "@publicationNotCompletedHint": {
+    "description": "Hint shown on the Publication page for a contest that is not completed."
+  },
+  "publicationPageHistoryEntry": "Copy {number}, from contest revision {revision}, {time}",
+  "@publicationPageHistoryEntry": {
+    "description": "One published copy in the history list.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "revision": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "publicationStatePublishedDelistPending": "Published, {visibility}. Delisting requested.",
+  "@publicationStatePublishedDelistPending": {
+    "description": "Current publication state: published with the given visibility and a delisting request waiting for a system administrator.",
+    "placeholders": {
+      "visibility": {
+        "type": "String"
+      }
+    }
+  },
+  "publicationPageHistoryByDirector": "Published by a director",
+  "@publicationPageHistoryByDirector": {
+    "description": "Publication history attribution when the publisher is not known to be the current account."
+  },
+  "publicationPageHistoryByYou": "Published by you",
+  "@publicationPageHistoryByYou": {
+    "description": "History list: the director published this copy."
+  },
+  "publicDialogBody": "The results will be listed on the public site, where anyone can find them.",
+  "@publicDialogBody": {
+    "description": "Body of the make public dialog."
+  },
+  "publicationPageDelistPending": "Delisting requested {time}. A system administrator will decide.",
+  "@publicationPageDelistPending": {
+    "description": "Publication page: a delisting request is waiting.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "publicationDelistRequestedDone": "Delisting requested.",
+  "@publicationDelistRequestedDone": {
+    "description": "Snackbar after a delisting request was made."
+  },
+  "publishDialogTitle": "Publish results?",
+  "@publishDialogTitle": {
+    "description": "Title of the confirmation dialog for publishing."
+  },
+  "delistDialogBody": "Delisting removes the publication from public view. A system administrator approves or denies the request, and you can withdraw it while it is pending. Nothing in the contest becomes read-only while a request is pending.",
+  "@delistDialogBody": {
+    "description": "Body of the request delisting dialog."
+  },
+  "publicationPublishedDone": "Results published.",
+  "@publicationPublishedDone": {
+    "description": "Snackbar after a successful publish."
+  },
+  "publicationVisibilityDone": "Visibility is now {visibility}.",
+  "@publicationVisibilityDone": {
+    "description": "Snackbar after a visibility change.",
+    "placeholders": {
+      "visibility": {
+        "type": "String"
+      }
+    }
+  },
+  "publicationFailNotDirector": "Only the contest's director can publish it.",
+  "@publicationFailNotDirector": {
+    "description": "Change refused because the caller is not the director."
+  },
+  "publicationFailStaleResults": "The results are out of date. Recalculate them and publish again.",
+  "@publicationFailStaleResults": {
+    "description": "Publish refused because results are stale."
+  },
+  "publicationPageHistoryTitle": "Publication history",
+  "@publicationPageHistoryTitle": {
+    "description": "Heading of the list of every published copy on the Publication page."
+  },
+  "publicationUnknownReason": "The publication could not be read, so its state is not shown.",
+  "@publicationUnknownReason": {
+    "description": "Reason publishing is disabled when reading the publication failed."
+  },
+  "publishDialogConfirm": "Publish",
+  "@publishDialogConfirm": {
+    "description": "Confirm button of the publish dialog."
+  },
+  "publicDialogConfirm": "Make public",
+  "@publicDialogConfirm": {
+    "description": "Confirm button of the make public dialog."
+  },
+  "publicationFailStaleContest": "The contest changed since you opened this page. Review it and publish again.",
+  "@publicationFailStaleContest": {
+    "description": "Publish refused because the contest moved on."
+  },
+  "publicationFailUnavailable": "This server does not publish contests.",
+  "@publicationFailUnavailable": {
+    "description": "Change refused because the server cannot publish."
+  },
+  "publicationPageFromRevision": "Made from contest revision {revision}",
+  "@publicationPageFromRevision": {
+    "description": "Publication page: contest revision of the latest copy.",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "publicationPagePublishedAt": "Published {time}",
+  "@publicationPagePublishedAt": {
+    "description": "Publication page: when the latest copy was made.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "publicationPageCopyNumber": "Copy {number}",
+  "@publicationPageCopyNumber": {
+    "description": "Publication page: the projection revision.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "publicationPolicyUnreadable": "Public updates: the policy could not be read.",
+  "@publicationPolicyUnreadable": {
+    "description": "Shown instead of the public update policy when the contest's configuration could not be read."
+  },
+  "publicationPageLoadFailed": "The contest could not be loaded.",
+  "@publicationPageLoadFailed": {
+    "description": "Publication page: failure to load the contest."
+  },
+  "publicationPageLatestCopy": "Latest published copy",
+  "@publicationPageLatestCopy": {
+    "description": "Heading on the Publication page for the current projection."
+  },
+  "publicationPageNoCopy": "Nothing has been published yet.",
+  "@publicationPageNoCopy": {
+    "description": "Publication page: empty state before the first publish."
+  }
+}

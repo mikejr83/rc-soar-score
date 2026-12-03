@@ -1,45 +1,32 @@
 # Translating Soar Score
 
-The contest app is translated by volunteers. You need a text editor, and nothing else is required to start: no Flutter, no build. This follows [ADR 0004](adr/0004-localization-approach.md).
+The contest app is machine translated, and volunteers fix what the machine got wrong. You don't need a review step or a toolchain to help: tell us what is wrong and what it should say.
 
-## What gets translated
+The shipped languages are English (`en-US`), German (`de`), Spanish (`es`), French (`fr`) and Italian (`it`). More of the target list in [ADR 0004](adr/0004-localization-approach.md) will follow.
 
-Every message in the app lives in one file per language, `apps/soar_score_contest/lib/l10n/app_<locale>.arb`. English (`app_en.arb`) is the source. An ARB file is plain JSON: each message has a key, its text, and a short `description` that says where it appears.
+## Reporting a fix
 
-Alpha ships English only. A language is added to the app once enough of it is translated.
+Open an issue labelled `area:l10n` (or a pull request) with:
 
-## Target languages
+- the language,
+- the message, either its key (for example `matrixDrawConfirmRounds`) or the English text and where it appears in the app, and
+- the wording you'd use instead.
 
-Chinese (Simplified, `zh_CN`), Czech (`cs`), Danish (`da`), English (`en_US`; the source file is `app_en.arb`, which holds the en-US text), Spanish (`es_ES`), Finnish (`fi`), French (`fr_FR`), German (`de`), Greek (`el`), Hungarian (`hu`), Italian (`it`), Japanese (`ja`), Norwegian Bokmål (`nb`), Polish (`pl`), Slovak (`sk`), Slovenian (`sl`), Swedish (`sv`), Turkish (`tr`) and Ukrainian (`uk`).
+Keep placeholders such as `{count}` or `{name}` exactly as they are, and keep plural and select choices (`{n, plural, one{...} other{...}}`) intact. Move them around the sentence as your language needs.
 
-## How to translate
+## Making the fix yourself
 
-1. Ask for the template for your language by opening an issue labelled `area:l10n`, or, if you have Dart installed, make it yourself from `apps/soar_score_contest`:
+Pin the wording in the English source so the machine never overwrites it. Find the key in `apps/soar_score_contest/lib/l10n/arb/arb_en_<section>_<n>.arb` and add your text to its metadata:
 
-   ```
-   dart run tool/l10n.dart template fr-FR --out app_fr_FR.arb
-   ```
+```json
+"@greeting": {
+  "description": "...",
+  "@x-translations": { "es": "¡Hola!" }
+}
+```
 
-   The template lists every message with the English text filled in. If a translation already exists, it keeps it so you can finish or improve it.
+A maintainer then runs the translator, which applies the pin to `intl_<lng>.arb`. If you can't run the toolchain, an issue is enough.
 
-2. Open the file in a text editor and replace each English text with your translation. Leave the keys and the `@` lines alone.
-   - Keep placeholders such as `{name}` exactly as written; move them where your language needs them.
-   - Keep plural forms such as `{count, plural, one{...} other{...}}`, and add the extra forms your language uses.
-   - A message you cannot translate yet can stay in English; the app shows English for it.
-   - Pilots and directors read these texts during a contest, so prefer short, plain wording over word-for-word translation.
+## How it works
 
-3. Check your file, if you have Dart:
-
-   ```
-   dart run tool/l10n.dart validate app_fr_FR.arb
-   ```
-
-   Errors (a changed placeholder, broken or malformed braces, a plural or select that lost an option, an empty message, a message that does not exist, a language that does not match the file name `app_<locale>.arb`) must be fixed. To leave a message untranslated, remove its key or keep the English text; do not empty it. Warnings are only reminders of what is untranslated.
-
-4. Send the file back: attach it to the issue, or open a pull request that adds it under `apps/soar_score_contest/lib/l10n/`. A maintainer checks it with the same script and adds it to the app.
-
-## For maintainers
-
-- Machine translation and checks are in [Machine Translation Workflow](translation-workflow.md).
-- Adding a language: put the checked `app_<locale>.arb` in `lib/l10n/`, run `flutter gen-l10n` in `apps/soar_score_contest`, commit the generated files, add the locale to `SupportedLocales.ids` in `soar_score_core`, and, for date layouts, call `initializeDateFormatting` at start-up.
-- New app text goes in `app_en.arb` with a `description`; never hard-code a new string in a widget that has been migrated.
+The English source is split into section files under `apps/soar_score_contest/lib/l10n/arb/`, and each language is assembled into `lib/l10n/intl_<lng>.arb` and compiled by `flutter gen-l10n`. Maintainers translate with a local model and run automated checks on the result; see [Machine Translation Workflow](translation-workflow.md).

@@ -1,0 +1,1499 @@
+{
+  "@@locale": "en",
+  "matrixAddActionBusy": "Adding rounds…",
+  "@matrixAddActionBusy": {
+    "description": "Submit button of the add rounds form while it works."
+  },
+  "matrixReasonHint": "Kept in the matrix history",
+  "@matrixReasonHint": {
+    "description": "Hint of the reason field."
+  },
+  "drawProgressStarting": "Starting the draw…",
+  "@drawProgressStarting": {
+    "description": "Progress line shown before the server has reported any progress of a draw."
+  },
+  "matrixRedrawConfirmTitle": "Redraw unscored rounds?",
+  "@matrixRedrawConfirmTitle": {
+    "description": "Title of the confirmation before rounds are redrawn."
+  },
+  "matrixReasonLabel": "Reason (optional)",
+  "@matrixReasonLabel": {
+    "description": "Label of the optional reason field of the add rounds and redraw forms."
+  },
+  "drawProgress": "Drawing the matrix: {percent}% (seed {seed} of {seedCount})",
+  "@drawProgress": {
+    "description": "Progress line under the Draw matrix button while a draw runs, with the percent done and which seed is being improved.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "seed": {
+        "type": "int"
+      },
+      "seedCount": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixBackToMatrix": "Back to matrix",
+  "@matrixBackToMatrix": {
+    "description": "Button that leaves the add rounds or redraw form."
+  },
+  "drawCancelling": "Cancelling…",
+  "@drawCancelling": {
+    "description": "Label of the cancel button after it was pressed, until the draw stopped."
+  },
+  "matrixConfirmAdds": "Adds {span}",
+  "@matrixConfirmAdds": {
+    "description": "Confirmation line naming the rounds that are added.",
+    "placeholders": {
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixAddTitle": "Add rounds",
+  "@matrixAddTitle": {
+    "description": "Heading of the form that adds rounds."
+  },
+  "matrixRedrawButton": "Redraw unscored rounds",
+  "@matrixRedrawButton": {
+    "description": "Button on the Matrix page that draws the rounds without scores again."
+  },
+  "matrixActionLocked": "Administration is locked. Unlock the contest to add or redraw rounds.",
+  "@matrixActionLocked": {
+    "description": "Why adding or redrawing rounds is off while the contest is locked."
+  },
+  "matrixRedrawRoundsRemoved": "Draws {span}. {removed} will be removed.",
+  "@matrixRedrawRoundsRemoved": {
+    "description": "Note under the rounds field of the redraw form when fewer rounds are drawn than replaced; removed names the rounds that go.",
+    "placeholders": {
+      "span": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixRoundsToDraw": "Rounds to draw",
+  "@matrixRoundsToDraw": {
+    "description": "Label of the rounds field when redrawing."
+  },
+  "matrixRedrawRoundLocked": "Round {round} is locked. Unlock it before redrawing.",
+  "@matrixRedrawRoundLocked": {
+    "description": "Why Redraw unscored rounds is off when a round to replace is locked.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "drawCancelFailed": "Cancel could not reach the server. The draw is still running. Try Cancel again.",
+  "@drawCancelFailed": {
+    "description": "Shown beside the Cancel button when stopping a matrix draw failed several times in a row."
+  },
+  "matrixAddConfirmTitle": "Add rounds?",
+  "@matrixAddConfirmTitle": {
+    "description": "Title of the confirmation before rounds are added."
+  },
+  "matrixRedrawAction": "Redraw rounds",
+  "@matrixRedrawAction": {
+    "description": "Submit button of the redraw form."
+  },
+  "drawRunningNote": "You can cancel the draw. Nothing changes until it finishes.",
+  "@drawRunningNote": {
+    "description": "Hint beside the progress of a running draw."
+  },
+  "matrixRedrawTitle": "Redraw unscored rounds",
+  "@matrixRedrawTitle": {
+    "description": "Heading of the form that redraws the rounds without scores."
+  },
+  "matrixRedrawGroupLocked": "A group of round {round} is locked. Unlock it before redrawing.",
+  "@matrixRedrawGroupLocked": {
+    "description": "Why Redraw unscored rounds is off when a group to replace is locked.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "drawCancelButton": "Cancel draw",
+  "@drawCancelButton": {
+    "description": "Button that stops a running matrix draw."
+  },
+  "matrixRedrawAllScored": "Every round has scores, so there is nothing to redraw.",
+  "@matrixRedrawAllScored": {
+    "description": "Why Redraw unscored rounds is off when every round has a score."
+  },
+  "matrixRedrawIntro": "Replaces the unscored {span}. Earlier rounds stay as they are and count toward who has met whom. Retired pilots are not drawn. Each redraw uses a new random seed unless you set one under Advanced.",
+  "@matrixRedrawIntro": {
+    "description": "Intro of the redraw form.",
+    "placeholders": {
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixAddRoundsNote": "Draws {span}.",
+  "@matrixAddRoundsNote": {
+    "description": "Note under the rounds field of the add rounds form.",
+    "placeholders": {
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "drawCancelled": "Draw cancelled. Nothing was changed.",
+  "@drawCancelled": {
+    "description": "Snackbar shown after a matrix draw was cancelled."
+  },
+  "matrixAddRoundsButton": "Add rounds",
+  "@matrixAddRoundsButton": {
+    "description": "Button on the Matrix page that adds rounds after the last one."
+  },
+  "matrixAddAction": "Add rounds",
+  "@matrixAddAction": {
+    "description": "Submit button of the add rounds form."
+  },
+  "matrixGroupsFromRound": "From round {round} of the current matrix.",
+  "@matrixGroupsFromRound": {
+    "description": "Note under the groups field when it is filled from the current matrix.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixRedrawRoundsNote": "Draws {span} in place of the unscored rounds.",
+  "@matrixRedrawRoundsNote": {
+    "description": "Note under the rounds field of the redraw form.",
+    "placeholders": {
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixRoundsToAdd": "Rounds to add",
+  "@matrixRoundsToAdd": {
+    "description": "Label of the rounds field when adding rounds."
+  },
+  "matrixRedrawActionBusy": "Redrawing rounds…",
+  "@matrixRedrawActionBusy": {
+    "description": "Submit button of the redraw form while it works."
+  },
+  "matrixAddIntro": "The new rounds continue after round {last}. Pilots who already met are kept apart as in the first draw, and the fairness summary counts every round. Retired pilots are not drawn.",
+  "@matrixAddIntro": {
+    "description": "Intro of the add rounds form.",
+    "placeholders": {
+      "last": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixActionNotEditable": "Rounds can be added or redrawn from the first draw until the contest is complete.",
+  "@matrixActionNotEditable": {
+    "description": "Why adding or redrawing rounds is off before the first draw or after completion."
+  },
+  "matrixSeededOneRound": "Seeded rounds are drawn one at a time.",
+  "@matrixSeededOneRound": {
+    "description": "Error when more than one seeded round is asked for."
+  },
+  "matrixRoundsRedrawn": "Rounds redrawn.",
+  "@matrixRoundsRedrawn": {
+    "description": "Snackbar after rounds were redrawn."
+  },
+  "matrixSeededStatusDone": "Seeded Man on Man: {rounds} preliminary rounds, all scored. A seeded round also needs official scores and current standings; the server checks this when you draw.",
+  "@matrixSeededStatusDone": {
+    "description": "Seeded contests: status line when the preliminary scores are complete.",
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixRoundsNetworkFailure": "The matrix wasn’t changed and the page hasn’t changed. Your values are kept.",
+  "@matrixRoundsNetworkFailure": {
+    "description": "Body of the banner when the server could not be reached while adding or redrawing rounds."
+  },
+  "matrixRoundsAdded": "Rounds added.",
+  "@matrixRoundsAdded": {
+    "description": "Snackbar after rounds were added."
+  },
+  "matrixConfirmPilots": "{count} scoring pilots",
+  "@matrixConfirmPilots": {
+    "description": "Confirmation line with the number of pilots who are drawn.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixDriftBannerBlocked": "{differences} The matrix is unchanged. {reason}",
+  "@matrixDriftBannerBlocked": {
+    "description": "Body of the configuration-changed banner when redrawing is not possible.",
+    "placeholders": {
+      "differences": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixRoundsRejected": "The server did not change the matrix",
+  "@matrixRoundsRejected": {
+    "description": "Title of the banner when the server refused to add or redraw rounds."
+  },
+  "matrixConfirmConfiguration": "Configuration revision {revision}",
+  "@matrixConfirmConfiguration": {
+    "description": "Confirmation line with the configuration revision; revision is a number or a dash.",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixConfirmGroups": "{groups} groups per round ({sizes} pilots)",
+  "@matrixConfirmGroups": {
+    "description": "Confirmation line with the groups of each drawn round and their sizes.",
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "sizes": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixSeededStatusWaiting": "Seeded Man on Man: {rounds} preliminary rounds, {missing} flights still need a score. A seeded round can be drawn once they are official.",
+  "@matrixSeededStatusWaiting": {
+    "description": "Seeded contests: status line when preliminary scores are missing.",
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixConfirmRevision": "Current matrix revision {revision}",
+  "@matrixConfirmRevision": {
+    "description": "Confirmation line with the revision of the matrix that is changed.",
+    "placeholders": {
+      "revision": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixConfirmRedrawNote": "The replaced rounds can’t be restored. Rounds with scores are not touched.",
+  "@matrixConfirmRedrawNote": {
+    "description": "Warning in the redraw confirmation."
+  },
+  "matrixRoundsConflict": "The matrix changed on the server. Reload to see the current state. Your values stay until you reload.",
+  "@matrixRoundsConflict": {
+    "description": "Body of the banner when adding or redrawing rounds met a newer matrix."
+  },
+  "matrixConfirmReplaces": "Redraws {span}",
+  "@matrixConfirmReplaces": {
+    "description": "Confirmation line naming the rounds that are replaced.",
+    "placeholders": {
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixConfirmAddNote": "Rounds can be added again later. The new rounds can be redrawn until they have scores.",
+  "@matrixConfirmAddNote": {
+    "description": "Warning in the add rounds confirmation."
+  },
+  "matrixConfirmCancel": "Cancel",
+  "@matrixConfirmCancel": {
+    "description": "Button that closes the add rounds or redraw confirmation without changing anything."
+  },
+  "matrixRoundSpan": "{count, plural, =1{round {first}} other{rounds {first} to {last}}}",
+  "@matrixRoundSpan": {
+    "description": "A round or a run of rounds, in the middle of a sentence.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "first": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixDriftBanner": "{differences} The matrix is unchanged. Redraw the unscored rounds to apply these changes; rounds with scores keep their draw.",
+  "@matrixDriftBanner": {
+    "description": "Body of the banner that says the contest configuration changed since the draw.",
+    "placeholders": {
+      "differences": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixMoveGroupLabel": "Group {group}",
+  "@matrixMoveGroupLabel": {
+    "description": "One group in the move dialog.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixMoveRecommended": "Recommended",
+  "@matrixMoveRecommended": {
+    "description": "Mark on a group that is a good place to move a pilot to."
+  },
+  "matrixMoveSourceScoreLocked": "The pilot's score is locked. Unlock the score before moving the pilot.",
+  "@matrixMoveSourceScoreLocked": {
+    "description": "Why a pilot with a locked score cannot be moved."
+  },
+  "matrixMoveLocked": "Administration is locked. Unlock the contest to move a pilot.",
+  "@matrixMoveLocked": {
+    "description": "Why moving a pilot is off while the contest is locked."
+  },
+  "matrixMoveGroupHeading": "Move to group",
+  "@matrixMoveGroupHeading": {
+    "description": "Heading of the group list in the move dialog."
+  },
+  "matrixMoveSourceGroupLocked": "The pilot's group is locked. Unlock the group before moving the pilot.",
+  "@matrixMoveSourceGroupLocked": {
+    "description": "Why a pilot cannot be moved out of a locked group."
+  },
+  "matrixMoveMenu": "Move",
+  "@matrixMoveMenu": {
+    "description": "Menu item and accessibility action that moves a pilot to another group."
+  },
+  "matrixPilotActions": "Pilot actions",
+  "@matrixPilotActions": {
+    "description": "Tooltip of the menu button on the highlighted pilot in the matrix grid."
+  },
+  "matrixMoveRoundOption": "Round {round}",
+  "@matrixMoveRoundOption": {
+    "description": "One round in the move dialog's round picker.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixMoveFrom": "Now flying round {round}, group {group}.",
+  "@matrixMoveFrom": {
+    "description": "Where the pilot flies now, in the move dialog.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixMoveRound": "Round",
+  "@matrixMoveRound": {
+    "description": "Label of the round picker in the move dialog."
+  },
+  "matrixMoveScoredWarning": "This flight has a score. Moving the pilot discards it: the score stays in the history as a reset and no longer counts. This is not the standard way to correct a flight, so check that you want this before you continue.",
+  "@matrixMoveScoredWarning": {
+    "description": "Warning in the move dialog when the pilot's flight has a score."
+  },
+  "matrixMoveTitle": "Move {name}",
+  "@matrixMoveTitle": {
+    "description": "Title of the dialog that moves a pilot.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixMoveNotEditable": "Pilots can be moved once the matrix is drawn and until the contest is complete.",
+  "@matrixMoveNotEditable": {
+    "description": "Why moving a pilot is off before the first draw or after completion."
+  },
+  "matrixMoveFromLane": "Now flying round {round}, group {group}, lane {lane}.",
+  "@matrixMoveFromLane": {
+    "description": "Where the pilot flies now when the contest has lanes, in the move dialog.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      },
+      "lane": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixMoveReasonRequired": "Enter a reason.",
+  "@matrixMoveReasonRequired": {
+    "description": "Error when the move reason is empty."
+  },
+  "matrixLoading": "Loading matrix…",
+  "@matrixLoading": {
+    "description": "Text while the matrix loads."
+  },
+  "matrixMoveReload": "Reload",
+  "@matrixMoveReload": {
+    "description": "Button that reloads the matrix after a move was refused because it changed."
+  },
+  "matrixMoveConfirmDiscard": "Discard score and move",
+  "@matrixMoveConfirmDiscard": {
+    "description": "Button that moves a pilot whose flight has a score."
+  },
+  "matrixMoveBlockAlready": "The pilot already flies in this group in round {round}.",
+  "@matrixMoveBlockAlready": {
+    "description": "Why a group the pilot is already part of cannot be chosen.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixMovedLabel": "Moved",
+  "@matrixMovedLabel": {
+    "description": "Label on a pilot in the grid whom a director moved."
+  },
+  "matrixSeededRoundsLabel": "Preliminary seeded rounds",
+  "@matrixSeededRoundsLabel": {
+    "description": "Label of the rounds field for a seeded draw."
+  },
+  "matrixMoveNetwork": "Soar Score can't reach the server. Nothing was moved. Try again.",
+  "@matrixMoveNetwork": {
+    "description": "Shown in the move dialog when the server cannot be reached."
+  },
+  "matrixUnavailableTitle": "Matrix unavailable",
+  "@matrixUnavailableTitle": {
+    "description": "Title of the offline state."
+  },
+  "matrixSourceWizard": "the New Contest wizard",
+  "@matrixSourceWizard": {
+    "description": "Where the configured groups came from."
+  },
+  "matrixMoveChanged": "The matrix or the contest changed since this page loaded. Nothing was moved. Reload to see the current matrix.",
+  "@matrixMoveChanged": {
+    "description": "Shown in the move dialog when the server says the matrix changed."
+  },
+  "matrixMoveLaneTaken": "Lane {lane}, taken by {name}",
+  "@matrixMoveLaneTaken": {
+    "description": "One taken lane in the lane picker.",
+    "placeholders": {
+      "lane": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixSourceConfiguration": "contest configuration",
+  "@matrixSourceConfiguration": {
+    "description": "Where the configured rounds came from."
+  },
+  "matrixMoveReasonRoundCompleted": "This round appears to be completed.",
+  "@matrixMoveReasonRoundCompleted": {
+    "description": "Why a group is not ideal as a move target."
+  },
+  "matrixMoveReasonHelp": "Required. Kept with the move in the history.",
+  "@matrixMoveReasonHelp": {
+    "description": "Help under the reason field in the move dialog."
+  },
+  "matrixMoveWorking": "Moving…",
+  "@matrixMoveWorking": {
+    "description": "Shown on the button while the move is sent."
+  },
+  "matrixUnavailableBody": "Soar Score can’t reach the server, so the matrix can’t be shown. Nothing on this contest has changed.",
+  "@matrixUnavailableBody": {
+    "description": "Body of the offline state."
+  },
+  "matrixMoveLaneRequired": "Choose a lane.",
+  "@matrixMoveLaneRequired": {
+    "description": "Error when no lane is chosen in the move dialog."
+  },
+  "matrixMoveBlockRoundLocked": "This round is locked. Unlock the round first.",
+  "@matrixMoveBlockRoundLocked": {
+    "description": "Why a group of a locked round cannot be chosen."
+  },
+  "matrixMovedLine": "Round {round}: {reason}",
+  "@matrixMovedLine": {
+    "description": "One move of the pilot in the pilot panel, with the reason.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixMoveLane": "Lane",
+  "@matrixMoveLane": {
+    "description": "Label of the lane picker in the move dialog."
+  },
+  "matrixMoveConfirm": "Move pilot",
+  "@matrixMoveConfirm": {
+    "description": "Button that moves the pilot."
+  },
+  "matrixMoveReasonHasScores": "Pilots in this group already have scores.",
+  "@matrixMoveReasonHasScores": {
+    "description": "Why a group is not ideal as a move target."
+  },
+  "matrixMoveSourceRetired": "This pilot has retired and cannot be moved.",
+  "@matrixMoveSourceRetired": {
+    "description": "Why a retired pilot cannot be moved."
+  },
+  "matrixMoveCancel": "Cancel",
+  "@matrixMoveCancel": {
+    "description": "Button that closes the move dialog."
+  },
+  "matrixMoveBlockGroupLocked": "This group is locked. Unlock the group first.",
+  "@matrixMoveBlockGroupLocked": {
+    "description": "Why a locked group cannot be chosen."
+  },
+  "matrixMoveBlockCurrent": "The pilot flies in this group now.",
+  "@matrixMoveBlockCurrent": {
+    "description": "Why the pilot's current group cannot be chosen."
+  },
+  "matrixMoveBlockTeam": "Team protection is on and a teammate flies in this group.",
+  "@matrixMoveBlockTeam": {
+    "description": "Why a group with a teammate cannot be chosen when team protection is on."
+  },
+  "matrixPilotMoved": "{name} moved.",
+  "@matrixPilotMoved": {
+    "description": "Snackbar after a pilot was moved.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixMovedHeading": "Moves",
+  "@matrixMovedHeading": {
+    "description": "Heading in the pilot panel of the moves of the pilot."
+  },
+  "matrixMoveLaneFree": "Lane {lane}",
+  "@matrixMoveLaneFree": {
+    "description": "One free lane in the lane picker.",
+    "placeholders": {
+      "lane": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixMoveGroupRequired": "Choose a group to move the pilot to.",
+  "@matrixMoveGroupRequired": {
+    "description": "Error when no group is chosen in the move dialog."
+  },
+  "matrixMoveReasonTeammate": "A teammate flies in this group.",
+  "@matrixMoveReasonTeammate": {
+    "description": "Why a group is not ideal as a move target."
+  },
+  "matrixMoveReasonLabel": "Reason",
+  "@matrixMoveReasonLabel": {
+    "description": "Label of the reason field in the move dialog."
+  },
+  "matrixMoveChecking": "Checking scores…",
+  "@matrixMoveChecking": {
+    "description": "Snackbar while the scores are read before the move dialog opens."
+  },
+  "matrixLoadingLabel": "Loading matrix",
+  "@matrixLoadingLabel": {
+    "description": "Semantics label while the matrix loads."
+  },
+  "matrixMoveNotIdeal": "Not ideal",
+  "@matrixMoveNotIdeal": {
+    "description": "Mark on a group that is allowed but a poor place to move a pilot to."
+  },
+  "matrixDrawn": "Matrix drawn.",
+  "@matrixDrawn": {
+    "description": "Snackbar after the first draw."
+  },
+  "matrixMoveScoresFailed": "The scores could not be checked, so the pilot was not moved. {error}",
+  "@matrixMoveScoresFailed": {
+    "description": "Snackbar when the scores could not be read before a move.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixLoadFailed": "The matrix could not be loaded.",
+  "@matrixLoadFailed": {
+    "description": "Title of the load-failure state."
+  },
+  "matrixAdvancedTitle": "Advanced",
+  "@matrixAdvancedTitle": {
+    "description": "Title of the advanced section."
+  },
+  "matrixNoMatrixIntro": "No flight matrix has been drawn for this contest. Draw the first matrix here; afterwards you can add rounds and redraw the rounds without scores.",
+  "@matrixNoMatrixIntro": {
+    "description": "Intro of the first-draw card."
+  },
+  "matrixActionReload": "Reload the contest before drawing.",
+  "@matrixActionReload": {
+    "description": "Reason the draw button is off while there is a conflict."
+  },
+  "matrixJumpFirst": "Jump to first",
+  "@matrixJumpFirst": {
+    "description": "Action to jump to the first pilot match."
+  },
+  "matrixReload": "Reload",
+  "@matrixReload": {
+    "description": "Action of the conflict banner."
+  },
+  "matrixFindName": "Find pilot by name",
+  "@matrixFindName": {
+    "description": "Search hint when pilot numbers are hidden."
+  },
+  "matrixDrawFirstTitle": "Draw the first matrix",
+  "@matrixDrawFirstTitle": {
+    "description": "Heading of the first-draw form."
+  },
+  "matrixSeededRoundsText": "{count} preliminary seeded rounds",
+  "@matrixSeededRoundsText": {
+    "description": "Rounds value text for a seeded draw.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixGroupsLabel": "Groups per round",
+  "@matrixGroupsLabel": {
+    "description": "Label of the groups field."
+  },
+  "matrixAllTeams": "All teams",
+  "@matrixAllTeams": {
+    "description": "Filter option for every team."
+  },
+  "matrixConflictFirstBody": "A matrix has already been drawn for this contest, or the contest can no longer be drawn. Reload to see the current state. Your values stay until you reload.",
+  "@matrixConflictFirstBody": {
+    "description": "Body of the conflict banner for the first draw."
+  },
+  "matrixNoteNoValue": "Contest configuration has no value. Enter one here, or set it in Configuration.",
+  "@matrixNoteNoValue": {
+    "description": "Note when the configuration holds no value for a field."
+  },
+  "matrixTryAgain": "Try again",
+  "@matrixTryAgain": {
+    "description": "Action of the network-failure banner."
+  },
+  "matrixNetworkTitle": "Couldn’t reach the server",
+  "@matrixNetworkTitle": {
+    "description": "Title of the network-failure banner."
+  },
+  "matrixNoPilotMatches": "No pilot matches “{query}”",
+  "@matrixNoPilotMatches": {
+    "description": "Result of the search when there are no matches.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixRoundsText": "{count} rounds",
+  "@matrixRoundsText": {
+    "description": "Rounds value text.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixOpenConfiguration": "Open Configuration",
+  "@matrixOpenConfiguration": {
+    "description": "Action to open the configuration page from a draw field."
+  },
+  "matrixNoteEdited": "Differs from the suggested value ({configured}). Changing it here doesn’t change the contest configuration.",
+  "@matrixNoteEdited": {
+    "description": "Note when a field differs from the suggested value.",
+    "placeholders": {
+      "configured": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixFindNameOrNumber": "Find pilot by name or number",
+  "@matrixFindNameOrNumber": {
+    "description": "Search hint when pilot numbers are shown."
+  },
+  "matrixDrawDetails": "Draw details",
+  "@matrixDrawDetails": {
+    "description": "Semantics label of the fairness panel."
+  },
+  "matrixClearSearch": "Clear search",
+  "@matrixClearSearch": {
+    "description": "Tooltip of the clear-search button."
+  },
+  "matrixConflictTitle": "This contest changed on the server",
+  "@matrixConflictTitle": {
+    "description": "Title of the conflict banner."
+  },
+  "matrixFixFields": "Fix {count} field{plural} before drawing",
+  "@matrixFixFields": {
+    "description": "Title of the draw-error list when fields must be fixed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixChangeInConfig": "Change {label} in Configuration",
+  "@matrixChangeInConfig": {
+    "description": "Semantics label of a link to Configuration.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixAdvancedSubtitle": "Random seed, attempts per round, seed count",
+  "@matrixAdvancedSubtitle": {
+    "description": "Subtitle of the advanced section."
+  },
+  "matrixNeedsAttention": "Needs attention",
+  "@matrixNeedsAttention": {
+    "description": "Semantics label of an attention list."
+  },
+  "matrixChange": "Change",
+  "@matrixChange": {
+    "description": "Visible label of a link to Configuration."
+  },
+  "matrixPilotsMatch": "{count} pilot{plural} match{es}",
+  "@matrixPilotsMatch": {
+    "description": "Result of the search when there are matches.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      },
+      "es": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixSeedCopied": "Random seed copied.",
+  "@matrixSeedCopied": {
+    "description": "Snackbar after copying the random seed."
+  },
+  "matrixRoundsLabel": "Number of rounds",
+  "@matrixRoundsLabel": {
+    "description": "Label of the rounds field."
+  },
+  "matrixNoMatrixTitle": "No matrix drawn yet",
+  "@matrixNoMatrixTitle": {
+    "description": "Title of the first-draw card."
+  },
+  "matrixResetTo": "Reset to {value}",
+  "@matrixResetTo": {
+    "description": "Reset action label of a draw number field.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixNoteFrom": "From {source}: {text}",
+  "@matrixNoteFrom": {
+    "description": "Note naming where a field value came from.",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixNetworkFirstBody": "The matrix wasn’t drawn and the page hasn’t changed. Your values are kept.",
+  "@matrixNetworkFirstBody": {
+    "description": "Body of the network-failure banner for the first draw."
+  },
+  "matrixReset": "Reset",
+  "@matrixReset": {
+    "description": "Fallback reset label of a draw number field."
+  },
+  "matrixServerRejected": "The server rejected the draw",
+  "@matrixServerRejected": {
+    "description": "Title of the draw-error list after a server rejection."
+  },
+  "matrixEdited": "Edited",
+  "@matrixEdited": {
+    "description": "Chip on a field that differs from its configured value."
+  },
+  "matrixGroupsText": "{count} groups per round",
+  "@matrixGroupsText": {
+    "description": "Groups value text.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixGroupsErrorLabel": "Groups per round: {error}",
+  "@matrixGroupsErrorLabel": {
+    "description": "One problem in the draw error list.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixErrorsKept": "Your values are kept. Nothing was drawn.",
+  "@matrixErrorsKept": {
+    "description": "Body of the draw-error list."
+  },
+  "matrixTeamsOutlinedNote": "Teams 13 and up use outlined markers. Their letters stay unique.",
+  "@matrixTeamsOutlinedNote": {
+    "description": "Note about outlined team markers."
+  },
+  "matrixDropTooltip": "Drop {dropNumber}: the lowest round score is dropped once this round is complete",
+  "@matrixDropTooltip": {
+    "description": "Tooltip for a round that starts a drop.",
+    "placeholders": {
+      "dropNumber": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixRowNoTeam": "no team",
+  "@matrixRowNoTeam": {
+    "description": "Semantics: a pilot with no team."
+  },
+  "matrixRoundTitle": "Round {round}",
+  "@matrixRoundTitle": {
+    "description": "Title of a round column.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixRowPilot": "Pilot {number}, {name}",
+  "@matrixRowPilot": {
+    "description": "Semantics: a pilot with a number.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixRowMatched": ", search match",
+  "@matrixRowMatched": {
+    "description": "Semantics: a pilot matching the search."
+  },
+  "matrixLiveMatches": "{count} pilots match.",
+  "@matrixLiveMatches": {
+    "description": "Live region when a query has matches.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixNeverMeets": "Never meets ({count})",
+  "@matrixNeverMeets": {
+    "description": "Title of the never-meets section.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixClearHighlight": "Clear highlight (Esc)",
+  "@matrixClearHighlight": {
+    "description": "Tooltip of the clear-highlight button."
+  },
+  "matrixRowHighlighted": ", highlighted",
+  "@matrixRowHighlighted": {
+    "description": "Semantics: a highlighted pilot."
+  },
+  "matrixOpponentOnce": "once",
+  "@matrixOpponentOnce": {
+    "description": "Meeting count of one."
+  },
+  "matrixGridLabel": "Matrix grid, scrolls in both directions",
+  "@matrixGridLabel": {
+    "description": "Semantics label of the matrix grid."
+  },
+  "matrixNoTeam": "No team",
+  "@matrixNoTeam": {
+    "description": "Team shown when the pilot has none."
+  },
+  "matrixPilotsOnce": "{count} pilots, each once",
+  "@matrixPilotsOnce": {
+    "description": "Count when every scoring pilot flies exactly once.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixOpponentsCount": "Opponents ({met} of {total})",
+  "@matrixOpponentsCount": {
+    "description": "Title of the opponents section.",
+    "placeholders": {
+      "met": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixGridPilots": "{count} pilots",
+  "@matrixGridPilots": {
+    "description": "Group size when all groups are the same size.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixLiveNoMatches": "No pilot matches.",
+  "@matrixLiveNoMatches": {
+    "description": "Live region when a query has no matches."
+  },
+  "matrixGridUpToPilots": "up to {count} pilots",
+  "@matrixGridUpToPilots": {
+    "description": "Group size when groups vary.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixRowRoundGroup": ", round {round}, group {group}",
+  "@matrixRowRoundGroup": {
+    "description": "Semantics: a pilot's round and group.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixMeetsAll": "Meets every other pilot at least once.",
+  "@matrixMeetsAll": {
+    "description": "Sub when the pilot meets everyone."
+  },
+  "matrixOpponentsOf": "Opponents of {name}",
+  "@matrixOpponentsOf": {
+    "description": "Semantics label of a pilot's opponents.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixRowLane": ", lane {lane}",
+  "@matrixRowLane": {
+    "description": "Semantics: a pilot's lane.",
+    "placeholders": {
+      "lane": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixLiveTeamFilter": "Showing {name} only: {count} pilots in each round.",
+  "@matrixLiveTeamFilter": {
+    "description": "Live region when a team filter is active.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixRoundLocked": "Round locked",
+  "@matrixRoundLocked": {
+    "description": "Tooltip and semantics for a locked round."
+  },
+  "matrixClearTeamFilter": "Clear team filter",
+  "@matrixClearTeamFilter": {
+    "description": "Tooltip of the clear-team-filter button."
+  },
+  "matrixSelectAgain": "Select the pilot again or press Esc to clear.",
+  "@matrixSelectAgain": {
+    "description": "Note under the panel on a tablet."
+  },
+  "matrixGridGroups": "Groups",
+  "@matrixGridGroups": {
+    "description": "Column heading of the matrix grid."
+  },
+  "matrixTeamFilterLabel": "Team: {name}",
+  "@matrixTeamFilterLabel": {
+    "description": "Label of the team filter when a team is chosen.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixOpponentsSub": "Most meetings first. Repeats are marked.",
+  "@matrixOpponentsSub": {
+    "description": "Sub of the opponents section."
+  },
+  "matrixPlaceLane": "{place} · L{lane}",
+  "@matrixPlaceLane": {
+    "description": "A pilot's place with a lane.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "lane": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixOpponentTimes": "{count} times",
+  "@matrixOpponentTimes": {
+    "description": "Meeting count of more than one.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixGridCellSemantics": "Round {round}, group {group}, {count} pilots",
+  "@matrixGridCellSemantics": {
+    "description": "Semantics label of a grid cell.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixPilotNo": "No. {number}",
+  "@matrixPilotNo": {
+    "description": "Pilot number in the panel header.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixDistinctOf": "{distinct} of {total}",
+  "@matrixDistinctOf": {
+    "description": "Count when pilots fly more than once.",
+    "placeholders": {
+      "distinct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixNoGroupWith": "Pilots in no group with {name}.",
+  "@matrixNoGroupWith": {
+    "description": "Sub when the pilot never meets some pilots.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixPlace": "R{round} · {group}",
+  "@matrixPlace": {
+    "description": "A pilot's place in a round and group.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixDropSemantics": "Drop {dropNumber} starts after this round",
+  "@matrixDropSemantics": {
+    "description": "Semantics for a round that starts a drop.",
+    "placeholders": {
+      "dropNumber": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixConfigChangedBanner": "Configuration changed since this draw",
+  "@matrixConfigChangedBanner": {
+    "description": "Title of the banner when configuration changed after a draw."
+  },
+  "matrixLiveSelected": "{name} highlighted in {rounds} rounds. Opponent panel open.",
+  "@matrixLiveSelected": {
+    "description": "Live region when a pilot is selected.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixRowLaneShort": "L{lane}",
+  "@matrixRowLaneShort": {
+    "description": "Short lane label on a row.",
+    "placeholders": {
+      "lane": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixSeedHint": "Pick one for me",
+  "@matrixSeedHint": {
+    "description": "Hint of the random seed field."
+  },
+  "matrixSeedCountHelp": "Independent starts the server runs. The fairest result is kept.",
+  "@matrixSeedCountHelp": {
+    "description": "Help of the seed-count field."
+  },
+  "matrixDrawConfirmSeededRounds": "preliminary seeded rounds",
+  "@matrixDrawConfirmSeededRounds": {
+    "description": "Rounds word for a seeded first draw."
+  },
+  "matrixDrawConfirmRoundsWord": "rounds",
+  "@matrixDrawConfirmRoundsWord": {
+    "description": "Rounds word for a first draw."
+  },
+  "matrixTeamProtectionSeededOffNote": "Off because Seeded order is on.",
+  "@matrixTeamProtectionSeededOffNote": {
+    "description": "Note when team protection is off because the draw is seeded."
+  },
+  "matrixConfigFromTitle": "From contest configuration",
+  "@matrixConfigFromTitle": {
+    "description": "Heading of the read-only configuration rows."
+  },
+  "matrixDrawConfirmAction": "Draw matrix",
+  "@matrixDrawConfirmAction": {
+    "description": "Confirm button of the first-draw confirmation."
+  },
+  "matrixSeededPrelimNote": "Only the {count} preliminary rounds are drawn now.",
+  "@matrixSeededPrelimNote": {
+    "description": "Note for the seeded draw mode.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixDrawConfirmTitle": "Draw the matrix?",
+  "@matrixDrawConfirmTitle": {
+    "description": "Title of the first-draw confirmation."
+  },
+  "matrixLaneRandomNote": "Each pilot gets a lane in every group.",
+  "@matrixLaneRandomNote": {
+    "description": "Note for the random lane mode."
+  },
+  "matrixDrawConfirmRounds": "{count} {rounds}",
+  "@matrixDrawConfirmRounds": {
+    "description": "Rounds line of the first-draw confirmation.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixDrawActionBusy": "Drawing matrix…",
+  "@matrixDrawActionBusy": {
+    "description": "First-draw button label while drawing."
+  },
+  "matrixSeedCountLabel": "Seed count",
+  "@matrixSeedCountLabel": {
+    "description": "Label of the seed-count field."
+  },
+  "matrixBackToBackOffNote": "No pilot flies the last group of one round and the first group of the next.",
+  "@matrixBackToBackOffNote": {
+    "description": "Note when back-to-back flights are avoided."
+  },
+  "matrixDrawConfirmNumbers": "Contest pilot numbers are assigned by this draw.",
+  "@matrixDrawConfirmNumbers": {
+    "description": "Note when the draw assigns pilot numbers."
+  },
+  "matrixLaneModeLabel": "Lane mode",
+  "@matrixLaneModeLabel": {
+    "description": "Label of the lane mode row."
+  },
+  "matrixTeamProtectionNote": "Teammates never fly in the same group.",
+  "@matrixTeamProtectionNote": {
+    "description": "Note when team protection is on."
+  },
+  "matrixDrawAction": "Draw matrix",
+  "@matrixDrawAction": {
+    "description": "First-draw button label."
+  },
+  "matrixLaneNone": "None",
+  "@matrixLaneNone": {
+    "description": "Lane mode value: none."
+  },
+  "matrixDrawConfirmGroups": "{groups} groups per round ({sizes} pilots)",
+  "@matrixDrawConfirmGroups": {
+    "description": "Groups line of the first-draw confirmation.",
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "sizes": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixExactlyOnce": "Every scoring pilot appears exactly once in this round",
+  "@matrixExactlyOnce": {
+    "description": "Tooltip explaining the exactly-once check."
+  },
+  "matrixAttemptsLabel": "Attempts per round",
+  "@matrixAttemptsLabel": {
+    "description": "Label of the attempts-per-round field."
+  },
+  "matrixBackToBackLabel": "Back-to-back flights",
+  "@matrixBackToBackLabel": {
+    "description": "Label of the back-to-back row."
+  },
+  "matrixLaneRandom": "Random",
+  "@matrixLaneRandom": {
+    "description": "Lane mode value: random."
+  },
+  "matrixSeedLabel": "Random seed",
+  "@matrixSeedLabel": {
+    "description": "Label of the random seed field."
+  },
+  "matrixOpen": "Open",
+  "@matrixOpen": {
+    "description": "Fallback link label to open a page."
+  },
+  "matrixConfigRevisionLabel": "Configuration revision",
+  "@matrixConfigRevisionLabel": {
+    "description": "Label of the configuration revision row."
+  },
+  "matrixServerPrefix": "Server: ",
+  "@matrixServerPrefix": {
+    "description": "Prefix of a server rejection message."
+  },
+  "matrixConfigReadOnlyNote": "Read-only here. Change these in Configuration.",
+  "@matrixConfigReadOnlyNote": {
+    "description": "Note under the read-only configuration rows."
+  },
+  "matrixAttemptsHelp": "Groupings the server tries for each round. More attempts can improve fairness.",
+  "@matrixAttemptsHelp": {
+    "description": "Help of the attempts-per-round field."
+  },
+  "matrixNonFlyingExcluded": "{count} non-flying participant{plural} excluded.",
+  "@matrixNonFlyingExcluded": {
+    "description": "Note for non-flying participants excluded from the draw.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixLaneNoneNote": "Pilots are not given lanes.",
+  "@matrixLaneNoneNote": {
+    "description": "Note for the none lane mode."
+  },
+  "matrixGroupSizesTitle": "{groups} group{groupsPlural}: {sizes} pilot{pilotsPlural}",
+  "@matrixGroupSizesTitle": {
+    "description": "Title of the group-size preview.",
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "groupsPlural": {
+        "type": "String"
+      },
+      "sizes": {
+        "type": "String"
+      },
+      "pilotsPlural": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixDrawConfirmWarning": "The matrix can’t be undone. Unscored rounds can be redrawn afterwards.",
+  "@matrixDrawConfirmWarning": {
+    "description": "Warning of the first-draw confirmation."
+  },
+  "matrixPilotsInDrawValue": "{count} scoring pilot{plural}",
+  "@matrixPilotsInDrawValue": {
+    "description": "Value of the pilots-in-the-draw row.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixPilotsInDrawLabel": "Pilots in the draw",
+  "@matrixPilotsInDrawLabel": {
+    "description": "Label of the pilots-in-the-draw row."
+  },
+  "matrixAdvancedSaveFailed": "The section choice could not be saved. It applies until you close the app.",
+  "@matrixAdvancedSaveFailed": {
+    "description": "Snackbar when the advanced section choice cannot be saved."
+  },
+  "matrixValueOff": "Off",
+  "@matrixValueOff": {
+    "description": "Value for a setting that is off."
+  },
+  "matrixValueOn": "On",
+  "@matrixValueOn": {
+    "description": "Value for a setting that is on."
+  },
+  "matrixSeedHelp": "Same seed and settings give the same matrix. Leave blank and the server picks one.",
+  "@matrixSeedHelp": {
+    "description": "Help of the random seed field."
+  },
+  "matrixCopySeedTooltip": "Copy random seed",
+  "@matrixCopySeedTooltip": {
+    "description": "Tooltip of the copy-seed button."
+  },
+  "matrixGroupSizesMore": "More groups than scoring pilots",
+  "@matrixGroupSizesMore": {
+    "description": "Title when there are more groups than pilots."
+  },
+  "matrixMaxRepeatsSub": "most meetings of one pair",
+  "@matrixMaxRepeatsSub": {
+    "description": "Sub of the max repeats figure."
+  },
+  "matrixDetailAlgorithm": "Algorithm",
+  "@matrixDetailAlgorithm": {
+    "description": "Label in the draw details."
+  },
+  "matrixFairnessScale": "0% is the average of random draws, 100% is the best possible.",
+  "@matrixFairnessScale": {
+    "description": "Note under the fairness score."
+  },
+  "matrixMeanAbsDeviation": "Mean absolute deviation {value}",
+  "@matrixMeanAbsDeviation": {
+    "description": "Mean absolute deviation line of the histogram.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixGroupMinimum": "Minimum {min} groups. Team protection keeps teammates apart, and the largest team{team} has {min} scoring pilots.",
+  "@matrixGroupMinimum": {
+    "description": "Note of the team-protection minimum.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixLaneUniformityLabel": "Lane uniformity",
+  "@matrixLaneUniformityLabel": {
+    "description": "Label of the lane uniformity figure."
+  },
+  "matrixMaxRepeatsLabel": "Max repeats",
+  "@matrixMaxRepeatsLabel": {
+    "description": "Label of the max repeats figure."
+  },
+  "matrixFairnessCompact": "Fairness {score}",
+  "@matrixFairnessCompact": {
+    "description": "Compact fairness score line.",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixShowSummary": "Show summary",
+  "@matrixShowSummary": {
+    "description": "Button to show the fairness summary."
+  },
+  "matrixFairnessCompactStats": "{unmet} unmet pairs · max {maxRepeats}× · MAD {mad}",
+  "@matrixFairnessCompactStats": {
+    "description": "Compact fairness statistics line.",
+    "placeholders": {
+      "unmet": {
+        "type": "String"
+      },
+      "maxRepeats": {
+        "type": "String"
+      },
+      "mad": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixUnmetLabel": "Unmet opponents",
+  "@matrixUnmetLabel": {
+    "description": "Label of the unmet opponents figure."
+  },
+  "matrixGroupSizesEnter": "Enter groups per round to see the group sizes.",
+  "@matrixGroupSizesEnter": {
+    "description": "Title when no groups are entered yet."
+  },
+  "matrixHideSummary": "Hide summary",
+  "@matrixHideSummary": {
+    "description": "Button to hide the fairness summary."
+  },
+  "matrixDetailDrawn": "Drawn",
+  "@matrixDetailDrawn": {
+    "description": "Label in the draw details."
+  },
+  "matrixLaneUniformitySub": "spread of lane use, lower is more even; lanes are random within each group",
+  "@matrixLaneUniformitySub": {
+    "description": "Sub of the lane uniformity figure."
+  },
+  "matrixFairnessScore": "FAIRNESS SCORE",
+  "@matrixFairnessScore": {
+    "description": "Heading of the fairness score."
+  },
+  "matrixDetailConfigurationRevision": "Configuration revision",
+  "@matrixDetailConfigurationRevision": {
+    "description": "Label in the draw details."
+  },
+  "matrixSummarySaveFailed": "The summary choice could not be saved. It applies until you close the app.",
+  "@matrixSummarySaveFailed": {
+    "description": "Snackbar when the summary choice cannot be saved."
+  },
+  "matrixUnmetSub": "pairs who never meet",
+  "@matrixUnmetSub": {
+    "description": "Sub of the unmet opponents figure."
+  },
+  "matrixGroupLabel": "Group {letter}",
+  "@matrixGroupLabel": {
+    "description": "Heading of one group in the preview.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  }
+}

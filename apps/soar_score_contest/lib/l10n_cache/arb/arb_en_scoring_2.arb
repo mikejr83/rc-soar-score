@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "scoreUnsavedActionClose": "close the app",
+  "@scoreUnsavedActionClose": {
+    "description": "Action word in the unsaved-edits dialog when closing the app."
+  },
+  "scoreUnsavedBody": "{count, plural, =1{1 row has scores that are not saved. Save them before you {action}?} other{{count} rows have scores that are not saved. Save them before you {action}?}}",
+  "@scoreUnsavedBody": {
+    "description": "Body of the unsaved-edits dialog.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "action": {
+        "type": "String"
+      }
+    }
+  }
+}

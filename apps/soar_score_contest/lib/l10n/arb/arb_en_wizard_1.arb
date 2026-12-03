@@ -1,0 +1,1263 @@
+{
+  "@@locale": "en",
+  "wizardLeaveTitle": "Leave new contest?",
+  "@wizardLeaveTitle": {
+    "description": "Title of the leave-confirmation dialog."
+  },
+  "wizardChangeDisciplineConfirm": "Change and clear",
+  "@wizardChangeDisciplineConfirm": {
+    "description": "Confirm label in the discipline-change dialog."
+  },
+  "wizardChangeDisciplineRules": "{discipline}-specific rules ({rules})",
+  "@wizardChangeDisciplineRules": {
+    "description": "Item in the discipline-change dialog.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      },
+      "rules": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardStepDrawOptions": "Draw options",
+  "@wizardStepDrawOptions": {
+    "description": "Wizard step 6 title."
+  },
+  "wizardIntroScoringPublication": "Review the defaults for this discipline and change anything this contest does differently.",
+  "@wizardIntroScoringPublication": {
+    "description": "Wizard step 5 intro."
+  },
+  "wizardStepParticipantOptions": "Participant options",
+  "@wizardStepParticipantOptions": {
+    "description": "Wizard step 3 title."
+  },
+  "wizardChangeDisciplineFootnote": "Details, participants and draw options stay as they are.",
+  "@wizardChangeDisciplineFootnote": {
+    "description": "Footnote in the discipline-change dialog."
+  },
+  "wizardDisciplineChanged": "Discipline changed to {discipline}. Incompatible values were cleared.",
+  "@wizardDisciplineChanged": {
+    "description": "Message after changing the discipline.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardIntroSummaryCreate": "Check each section, then create the contest.",
+  "@wizardIntroSummaryCreate": {
+    "description": "Wizard step 7 intro."
+  },
+  "wizardStepDiscipline": "Discipline",
+  "@wizardStepDiscipline": {
+    "description": "Wizard step 2 title."
+  },
+  "wizardLeave": "Leave",
+  "@wizardLeave": {
+    "description": "Confirm label in the leave dialog."
+  },
+  "wizardStepDetailsCopySource": "Details & copy source",
+  "@wizardStepDetailsCopySource": {
+    "description": "Wizard step 1 title."
+  },
+  "wizardChangeDisciplineTitle": "Change discipline to {discipline}?",
+  "@wizardChangeDisciplineTitle": {
+    "description": "Title of the discipline-change dialog.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardIntroDrawOptions": "Set how pilots are grouped. You draw the matrix after the contest is created.",
+  "@wizardIntroDrawOptions": {
+    "description": "Wizard step 6 intro."
+  },
+  "wizardLeftMessage": "Left the wizard. Your draft is kept.",
+  "@wizardLeftMessage": {
+    "description": "Message shown after leaving the wizard."
+  },
+  "wizardKeepEditing": "Keep editing",
+  "@wizardKeepEditing": {
+    "description": "Cancel label in the leave dialog."
+  },
+  "wizardDraftNotDeleted": "Contest created, but its saved draft couldn’t be deleted. You may be offered it again; choose Start fresh.",
+  "@wizardDraftNotDeleted": {
+    "description": "Message when the draft couldn't be deleted after creating."
+  },
+  "wizardIntroDiscipline": "Choose one discipline. It sets the default task, landing bonus and scoring rules.",
+  "@wizardIntroDiscipline": {
+    "description": "Wizard step 2 intro."
+  },
+  "wizardStepScoringPublication": "Scoring & publication",
+  "@wizardStepScoringPublication": {
+    "description": "Wizard step 5 title."
+  },
+  "wizardLeaveBody": "Your draft is kept on this device. You can finish it later from Contests.",
+  "@wizardLeaveBody": {
+    "description": "Body of the leave-confirmation dialog."
+  },
+  "wizardIntroDetailsCopySource": "Name the contest and say where it’s held. You can also start from an earlier contest.",
+  "@wizardIntroDetailsCopySource": {
+    "description": "Wizard step 1 intro."
+  },
+  "wizardChangeDisciplineBody": "Some values set for {current} don’t apply to {target} and will be cleared:",
+  "@wizardChangeDisciplineBody": {
+    "description": "Body of the discipline-change dialog.",
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardChangeDisciplineLanding": "{discipline} landing-bonus table",
+  "@wizardChangeDisciplineLanding": {
+    "description": "Item in the discipline-change dialog.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardStepSummaryCreate": "Summary & create",
+  "@wizardStepSummaryCreate": {
+    "description": "Wizard step 7 title."
+  },
+  "wizardCreatingContest": "The contest is being created. Wait for it to finish.",
+  "@wizardCreatingContest": {
+    "description": "Message when trying to leave while creating."
+  },
+  "wizardTurnOffTeams": "Turn off teams?",
+  "@wizardTurnOffTeams": {
+    "description": "Title of the turn-off-teams dialog."
+  },
+  "wizardIntroParticipantOptions": "Turn on only what this contest needs. Each option adds columns to the Participants step.",
+  "@wizardIntroParticipantOptions": {
+    "description": "Wizard step 3 intro."
+  },
+  "wizardChangeDisciplineCancel": "Keep {discipline}",
+  "@wizardChangeDisciplineCancel": {
+    "description": "Cancel label in the discipline-change dialog.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardStepParticipants": "Participants",
+  "@wizardStepParticipants": {
+    "description": "Wizard step 4 title."
+  },
+  "wizardChangeDisciplineGroupScore": "Group-score mode and precision, reset to the new defaults",
+  "@wizardChangeDisciplineGroupScore": {
+    "description": "Item in the discipline-change dialog."
+  },
+  "wizardLeaveErrors": "Fields with errors on this step need fixing before the contest can be created.",
+  "@wizardLeaveErrors": {
+    "description": "Warning in the leave dialog when fields have errors."
+  },
+  "wizardLeaveSaveFailed": "Your latest changes couldn’t be saved and will be lost.",
+  "@wizardLeaveSaveFailed": {
+    "description": "Warning in the leave dialog when save failed."
+  },
+  "wizardIntroParticipants": "Add pilots and helpers. Every scoring pilot needs the columns marked with *.",
+  "@wizardIntroParticipants": {
+    "description": "Wizard step 4 intro."
+  },
+  "wizardMatrixNotDrawnBody": "After creating the contest, draw the matrix from contest configuration. It will use these settings.",
+  "@wizardMatrixNotDrawnBody": {
+    "description": "Banner body on step 6."
+  },
+  "wizardDraftNotSavedBody": "Your last changes weren’t saved. Everything you entered is still on screen.",
+  "@wizardDraftNotSavedBody": {
+    "description": "Banner body when save failed."
+  },
+  "wizardKeepTeams": "Keep teams",
+  "@wizardKeepTeams": {
+    "description": "Cancel label in the turn-off-teams dialog."
+  },
+  "wizardCreating": "Creating contest…",
+  "@wizardCreating": {
+    "description": "Primary button label while creating."
+  },
+  "wizardParticipantsNeedFixing": "{count, plural, =1{1 participant needs fixing.} other{{count} participants need fixing.}}",
+  "@wizardParticipantsNeedFixing": {
+    "description": "Reason when participants need fixing.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardSeededRounds": "Seeded rounds",
+  "@wizardSeededRounds": {
+    "description": "Label for the seeded rounds field."
+  },
+  "wizardTurnOffAndRemove": "Turn off and remove",
+  "@wizardTurnOffAndRemove": {
+    "description": "Confirm label in the turn-off-teams dialog."
+  },
+  "wizardBack": "Back",
+  "@wizardBack": {
+    "description": "Back button in the wizard footer."
+  },
+  "wizardCreatedUnpublished": "Created unpublished and private",
+  "@wizardCreatedUnpublished": {
+    "description": "Banner title on step 5."
+  },
+  "wizardPreliminaryRounds": "Preliminary rounds",
+  "@wizardPreliminaryRounds": {
+    "description": "Label for the rounds field."
+  },
+  "wizardDraftNotSaved": "Draft not saved",
+  "@wizardDraftNotSaved": {
+    "description": "Banner title when save failed."
+  },
+  "wizardTurnOffTeamsAssignments": "Team assignments are removed from {count} participant{plural} ({teams} team{teamPlural}).",
+  "@wizardTurnOffTeamsAssignments": {
+    "description": "Item in the turn-off-teams dialog.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      },
+      "teams": {
+        "type": "int"
+      },
+      "teamPlural": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardDraftSaved": "Draft saved.",
+  "@wizardDraftSaved": {
+    "description": "Message after a successful save retry."
+  },
+  "wizardFieldsNeedAttention": "{count, plural, =1{1 field needs attention before you continue} other{{count} fields need attention before you continue}}",
+  "@wizardFieldsNeedAttention": {
+    "description": "Validation banner title.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardDetailsFieldContestName": "Contest name",
+  "@wizardDetailsFieldContestName": {
+    "description": "DetailsField label for name."
+  },
+  "wizardRetrySave": "Retry save",
+  "@wizardRetrySave": {
+    "description": "Action label in the save-failed banner."
+  },
+  "wizardCannotCreate": "Can’t create yet: {reason}",
+  "@wizardCannotCreate": {
+    "description": "Blocked-reason text.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardNext": "Next: {title}",
+  "@wizardNext": {
+    "description": "Primary button label when not on the last step.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardStepHeader": "STEP {step} OF {total}",
+  "@wizardStepHeader": {
+    "description": "Step number header above the title.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardNotCreated": "The contest wasn’t created",
+  "@wizardNotCreated": {
+    "description": "Banner title when create failed."
+  },
+  "wizardAddScoringPilots": "add at least 2 scoring pilots.",
+  "@wizardAddScoringPilots": {
+    "description": "Reason when too few scoring pilots."
+  },
+  "wizardDetailsFieldStartDate": "Start date",
+  "@wizardDetailsFieldStartDate": {
+    "description": "DetailsField label for start date."
+  },
+  "wizardMatrixNotDrawn": "The matrix isn’t drawn here",
+  "@wizardMatrixNotDrawn": {
+    "description": "Banner title on step 6."
+  },
+  "wizardTeamsTurnedOff": "Teams turned off. Team assignments and non-pilots were removed.",
+  "@wizardTeamsTurnedOff": {
+    "description": "Message after turning off teams."
+  },
+  "wizardSecondDropAfterRound": "Second drop after round",
+  "@wizardSecondDropAfterRound": {
+    "description": "Label for the second drop field."
+  },
+  "wizardDetailsFieldVenue": "Venue / host",
+  "@wizardDetailsFieldVenue": {
+    "description": "DetailsField label for venue."
+  },
+  "wizardCreatedAnnouncement": "Contest created.",
+  "@wizardCreatedAnnouncement": {
+    "description": "Accessibility announcement after creating."
+  },
+  "wizardRetry": "Retry",
+  "@wizardRetry": {
+    "description": "Action label in the create-failed banner."
+  },
+  "wizardTurnOffTeamsNonPilots": "{count, plural, =1{1 participant who isn’t a pilot is removed from the contest.} other{{count} participants who aren’t pilots are removed from the contest.}}",
+  "@wizardTurnOffTeamsNonPilots": {
+    "description": "Item in the turn-off-teams dialog.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardTurnOffTeamsGroupSize": "Check the group size in Draw options. Team protection no longer sets a minimum.",
+  "@wizardTurnOffTeamsGroupSize": {
+    "description": "Item in the turn-off-teams dialog."
+  },
+  "wizardStepOf": "Step {step} of {total}, {title}.",
+  "@wizardStepOf": {
+    "description": "Accessibility announcement when navigating steps.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardNeedsAttention": "{title} needs attention.",
+  "@wizardNeedsAttention": {
+    "description": "Reason when a step is invalid.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardCancel": "Cancel",
+  "@wizardCancel": {
+    "description": "Generic cancel button."
+  },
+  "wizardCreatingAnnouncement": "Creating contest.",
+  "@wizardCreatingAnnouncement": {
+    "description": "Accessibility announcement when creating."
+  },
+  "wizardGroupsPerRound": "Groups per round",
+  "@wizardGroupsPerRound": {
+    "description": "Label for the groups field."
+  },
+  "wizardGoToStep": "Go to {title}",
+  "@wizardGoToStep": {
+    "description": "Fix label in the blocked footer.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardNotCreatedBody": "{error} Everything you entered is kept in the draft.",
+  "@wizardNotCreatedBody": {
+    "description": "Banner body when create failed.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardCreateContest": "Create contest",
+  "@wizardCreateContest": {
+    "description": "Primary button label on the last step."
+  },
+  "wizardDropAfterRound": "Drop after round",
+  "@wizardDropAfterRound": {
+    "description": "Label for the first drop field."
+  },
+  "wizardCreatedUnpublishedBody": "Nobody outside the contest team can see it. You publish it later from the contest configuration page.",
+  "@wizardCreatedUnpublishedBody": {
+    "description": "Banner body on step 5."
+  },
+  "wizardValidationGroupsMax": "Use {max} or fewer so every group has at least 2 scoring pilots.",
+  "@wizardValidationGroupsMax": {
+    "description": "Validation error for too many groups.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardValidationEnterStartDate": "Enter a start date.",
+  "@wizardValidationEnterStartDate": {
+    "description": "Validation error for empty start date."
+  },
+  "wizardOptionClassesEffect": "Adds a required Class column for every scoring pilot.",
+  "@wizardOptionClassesEffect": {
+    "description": "ParticipantOption effect for classes."
+  },
+  "wizardValidationEnterVenue": "Enter the venue or host club.",
+  "@wizardValidationEnterVenue": {
+    "description": "Validation error for empty venue."
+  },
+  "wizardOptionModelsDesc": "Record the models each pilot flies.",
+  "@wizardOptionModelsDesc": {
+    "description": "ParticipantOption description for models."
+  },
+  "wizardDropOne": "One dropped",
+  "@wizardDropOne": {
+    "description": "DropPolicy label for one dropped."
+  },
+  "wizardOptionClassesDesc": "Score pilots in classes such as Open or Sportsman.",
+  "@wizardOptionClassesDesc": {
+    "description": "ParticipantOption description for classes."
+  },
+  "wizardValidationEnterEndDate": "Enter an end date.",
+  "@wizardValidationEnterEndDate": {
+    "description": "Validation error for empty end date."
+  },
+  "wizardDropDisabled": "Disabled",
+  "@wizardDropDisabled": {
+    "description": "DropPolicy label for disabled."
+  },
+  "wizardOptionRolesDesc": "Include non-flying people such as timers and the CD.",
+  "@wizardOptionRolesDesc": {
+    "description": "ParticipantOption description for roles."
+  },
+  "wizardOptionPilotNumbersEffect": "Adds a Pilot no. column. Numbers are assigned at the first draw.",
+  "@wizardOptionPilotNumbersEffect": {
+    "description": "ParticipantOption effect for pilot numbers."
+  },
+  "wizardValidationSeededRounds": "Enter 1 or more.",
+  "@wizardValidationSeededRounds": {
+    "description": "Validation error for seeded rounds."
+  },
+  "wizardValidationMustBeAfterRound": "Must be after round {round}.",
+  "@wizardValidationMustBeAfterRound": {
+    "description": "Validation error for second drop.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardOptionClassesTitle": "Classes",
+  "@wizardOptionClassesTitle": {
+    "description": "ParticipantOption title for classes."
+  },
+  "wizardCopyModeNone": "Don’t copy",
+  "@wizardCopyModeNone": {
+    "description": "CopyMode label for none."
+  },
+  "wizardOptionPilotNumbersTitle": "Contest pilot numbers",
+  "@wizardOptionPilotNumbersTitle": {
+    "description": "ParticipantOption title for pilot numbers."
+  },
+  "wizardOptionRolesEffect": "Adds a Role column. New people start as Pilot. Non-flying roles get no score rows.",
+  "@wizardOptionRolesEffect": {
+    "description": "ParticipantOption effect for roles."
+  },
+  "wizardValidationEndDateBeforeStart": "End date can’t be before the start date ({start}).",
+  "@wizardValidationEndDateBeforeStart": {
+    "description": "Validation error when end is before start.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardValidationEndDateFormat": "Use a date like Nov 15, 2026.",
+  "@wizardValidationEndDateFormat": {
+    "description": "Validation error for invalid end date."
+  },
+  "wizardOptionModelsTitle": "Pilot models",
+  "@wizardOptionModelsTitle": {
+    "description": "ParticipantOption title for models."
+  },
+  "wizardCopyModeNoneDesc": "Start with a blank configuration and no pilots.",
+  "@wizardCopyModeNoneDesc": {
+    "description": "CopyMode description for none."
+  },
+  "wizardValidationWholeNumber": "Enter a whole number above 0.",
+  "@wizardValidationWholeNumber": {
+    "description": "Validation error for non-positive integer."
+  },
+  "wizardCopyModeConfiguration": "Configuration only",
+  "@wizardCopyModeConfiguration": {
+    "description": "CopyMode label for configuration only."
+  },
+  "wizardCopyModeAllPilotsDesc": "Every pilot in the source contest, with their class.",
+  "@wizardCopyModeAllPilotsDesc": {
+    "description": "CopyMode description for all pilots."
+  },
+  "wizardCopyModeAllPilots": "Configuration + all pilots",
+  "@wizardCopyModeAllPilots": {
+    "description": "CopyMode label for all pilots."
+  },
+  "wizardOptionPilotNumbersDesc": "Give each pilot a number for this contest.",
+  "@wizardOptionPilotNumbersDesc": {
+    "description": "ParticipantOption description for pilot numbers."
+  },
+  "wizardValidationStartDateFormat": "Use a date like Nov 14, 2026.",
+  "@wizardValidationStartDateFormat": {
+    "description": "Validation error for invalid start date."
+  },
+  "wizardDetailsFieldEndDate": "End date",
+  "@wizardDetailsFieldEndDate": {
+    "description": "DetailsField label for end date."
+  },
+  "wizardOptionRolesTitle": "Contest roles",
+  "@wizardOptionRolesTitle": {
+    "description": "ParticipantOption title for roles."
+  },
+  "wizardOptionTeamsDesc": "Group pilots into teams for a team score.",
+  "@wizardOptionTeamsDesc": {
+    "description": "ParticipantOption description for teams."
+  },
+  "wizardCopyModeSelectedPilots": "Configuration + selected pilots",
+  "@wizardCopyModeSelectedPilots": {
+    "description": "CopyMode label for selected pilots."
+  },
+  "wizardValidationChooseDiscipline": "Choose a discipline.",
+  "@wizardValidationChooseDiscipline": {
+    "description": "Validation error when no discipline chosen."
+  },
+  "wizardValidationEnterName": "Enter a contest name.",
+  "@wizardValidationEnterName": {
+    "description": "Validation error for empty name."
+  },
+  "wizardCopyModeSelectedPilotsDesc": "Pick some pilots, with their class, for example for a fly-off.",
+  "@wizardCopyModeSelectedPilotsDesc": {
+    "description": "CopyMode description for selected pilots."
+  },
+  "wizardOptionTeamsEffect": "Adds a Team column. Type a name to create a team. Pilots with no team are unassigned. Team protection becomes available in Draw options.",
+  "@wizardOptionTeamsEffect": {
+    "description": "ParticipantOption effect for teams."
+  },
+  "wizardDropTwo": "Two dropped",
+  "@wizardDropTwo": {
+    "description": "DropPolicy label for two dropped."
+  },
+  "wizardOptionPilotNumbersNote": "Any number shown before the first draw is labelled provisional.",
+  "@wizardOptionPilotNumbersNote": {
+    "description": "ParticipantOption note for pilot numbers."
+  },
+  "wizardValidationGroupsMin": "Team protection needs at least {min} groups.",
+  "@wizardValidationGroupsMin": {
+    "description": "Validation error for too few groups.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardOptionTeamsTitle": "Teams",
+  "@wizardOptionTeamsTitle": {
+    "description": "ParticipantOption title for teams."
+  },
+  "wizardCopyModeConfigurationDesc": "Discipline, options, scoring and draw settings.",
+  "@wizardCopyModeConfigurationDesc": {
+    "description": "CopyMode description for configuration only."
+  },
+  "wizardPublicUpdateRoundCompletion": "On round completion",
+  "@wizardPublicUpdateRoundCompletion": {
+    "description": "PublicUpdateMode label for round completion."
+  },
+  "wizardTeamsOffNoteBody": "Turn on Teams in Participant options to use team protection.",
+  "@wizardTeamsOffNoteBody": {
+    "description": "Note body when teams off."
+  },
+  "wizardSeededRoundsAtLeast1": "At least 1 seeded round",
+  "@wizardSeededRoundsAtLeast1": {
+    "description": "Error title for seeded rounds."
+  },
+  "wizardRoundingTruncate": "Truncate",
+  "@wizardRoundingTruncate": {
+    "description": "RoundingMode label for truncate."
+  },
+  "wizardDisciplineUnsupported": "Not supported yet",
+  "@wizardDisciplineUnsupported": {
+    "description": "Label for unsupported disciplines."
+  },
+  "wizardPublicUpdateRoundCompletionDesc": "Public results update when a round is complete.",
+  "@wizardPublicUpdateRoundCompletionDesc": {
+    "description": "PublicUpdateMode description for round completion."
+  },
+  "wizardDrawModeWhyExclusive": "Seeded draws place pilots by ranking, so they can’t also keep teammates in separate groups.",
+  "@wizardDrawModeWhyExclusive": {
+    "description": "Why seeded and team protection are exclusive."
+  },
+  "wizardDrawModeManOnManDesc": "Random groups each round, mixed so pilots meet as many others as possible.",
+  "@wizardDrawModeManOnManDesc": {
+    "description": "Draw mode description for man on man."
+  },
+  "wizardPublicUpdateAutomaticDesc": "Public results update as scores are entered.",
+  "@wizardPublicUpdateAutomaticDesc": {
+    "description": "PublicUpdateMode description for automatic."
+  },
+  "wizardSeededUnavailableNote": "Unavailable with Seeded Man on Man",
+  "@wizardSeededUnavailableNote": {
+    "description": "Note title when seeded."
+  },
+  "wizardDrawModeManOnMan": "Man on Man",
+  "@wizardDrawModeManOnMan": {
+    "description": "Draw mode name for man on man."
+  },
+  "wizardTeamsOffNote": "Teams are off",
+  "@wizardTeamsOffNote": {
+    "description": "Note title when teams off."
+  },
+  "wizardTeamProtection": "Team protection",
+  "@wizardTeamProtection": {
+    "description": "Setting label for team protection."
+  },
+  "wizardGroupsRange": "Between {min} and {max} for {scoring} scoring pilots.",
+  "@wizardGroupsRange": {
+    "description": "Hint below groups field.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "scoring": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardSeededRoundsDesc": "Man-on-man rounds flown before seeding starts. Minimum 1.",
+  "@wizardSeededRoundsDesc": {
+    "description": "Description for seeded rounds setting."
+  },
+  "wizardOptionModelsEffect": "Adds a Models column for scoring pilots.",
+  "@wizardOptionModelsEffect": {
+    "description": "ParticipantOption effect for models."
+  },
+  "wizardSeededUnavailableNote2Body": "The two can’t be combined. Turn this off if you want a seeded draw.",
+  "@wizardSeededUnavailableNote2Body": {
+    "description": "Note body when protection on."
+  },
+  "wizardDrawModeSeededDesc": "After the seeded rounds, pilots with similar scores fly together.",
+  "@wizardDrawModeSeededDesc": {
+    "description": "Draw mode description for seeded."
+  },
+  "wizardDrawModeUnavailable": "Unavailable while team protection is on. {reason} Turn off team protection to choose it.",
+  "@wizardDrawModeUnavailable": {
+    "description": "Disabled reason for seeded mode.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardSeededUnavailableNote2": "Seeded Man on Man is now unavailable",
+  "@wizardSeededUnavailableNote2": {
+    "description": "Note title when protection on."
+  },
+  "wizardLaneRandom": "Random",
+  "@wizardLaneRandom": {
+    "description": "LaneMode label for random."
+  },
+  "wizardDrawMode": "Draw mode",
+  "@wizardDrawMode": {
+    "description": "Draw mode card title."
+  },
+  "wizardLaneModeDesc": "Whether pilots get a launch lane within their group.",
+  "@wizardLaneModeDesc": {
+    "description": "Description for lane mode."
+  },
+  "wizardMinimumGroups": "Minimum {min}: team protection keeps the {team} pilots of your largest team in separate groups.",
+  "@wizardMinimumGroups": {
+    "description": "Hint below groups field.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "team": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardGroupScoreRaw": "Raw",
+  "@wizardGroupScoreRaw": {
+    "description": "GroupScoreMode label for raw."
+  },
+  "wizardGroupsAndRounds": "Groups and rounds",
+  "@wizardGroupsAndRounds": {
+    "description": "Card title for groups and rounds."
+  },
+  "wizardRoundingRound": "Round",
+  "@wizardRoundingRound": {
+    "description": "RoundingMode label for round."
+  },
+  "wizardPublicUpdateManualDesc": "Public results update only when you publish.",
+  "@wizardPublicUpdateManualDesc": {
+    "description": "PublicUpdateMode description for manual."
+  },
+  "wizardSeededUnavailableNoteBody": "{reason} Choose Man on Man to use team protection.",
+  "@wizardSeededUnavailableNoteBody": {
+    "description": "Note body when seeded.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardRoundsAppendNote": "Rounds can be appended after the contest starts.",
+  "@wizardRoundsAppendNote": {
+    "description": "Note below preliminary rounds."
+  },
+  "wizardTeamProtectionDescOff": "Keeps teammates out of the same group.",
+  "@wizardTeamProtectionDescOff": {
+    "description": "Description for team protection when teams off."
+  },
+  "wizardDrawModeSeeded": "Seeded Man on Man",
+  "@wizardDrawModeSeeded": {
+    "description": "Draw mode name for seeded."
+  },
+  "wizardPublicUpdateManual": "Manual",
+  "@wizardPublicUpdateManual": {
+    "description": "PublicUpdateMode label for manual."
+  },
+  "wizardGroupScoreNormalized": "Normalized",
+  "@wizardGroupScoreNormalized": {
+    "description": "GroupScoreMode label for normalized."
+  },
+  "wizardLaneMode": "Lane mode",
+  "@wizardLaneMode": {
+    "description": "Setting label for lane mode."
+  },
+  "wizardTeamProtectionDesc": "Keeps teammates out of the same group. Needs at least as many groups as your largest team has pilots ({count}).",
+  "@wizardTeamProtectionDesc": {
+    "description": "Description for team protection when teams on.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardLaneNone": "None",
+  "@wizardLaneNone": {
+    "description": "LaneMode label for none."
+  },
+  "wizardPublicUpdateAutomatic": "Automatic",
+  "@wizardPublicUpdateAutomatic": {
+    "description": "PublicUpdateMode label for automatic."
+  },
+  "wizardOptionModelsNote": "Add models any time. A pilot without a model never holds up the contest.",
+  "@wizardOptionModelsNote": {
+    "description": "ParticipantOption note for models."
+  },
+  "wizardGroupScoreTime": "Time",
+  "@wizardGroupScoreTime": {
+    "description": "GroupScoreMode label for time."
+  },
+  "wizardPilotsPerGroupCount": "{scoring} scoring pilots in {groups} group{plural} · smallest group {min}, largest {max}",
+  "@wizardPilotsPerGroupCount": {
+    "description": "Count line in group panel.",
+    "placeholders": {
+      "scoring": {
+        "type": "int"
+      },
+      "groups": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      },
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardPublicUpdateLabel": "Public update policy",
+  "@wizardPublicUpdateLabel": {
+    "description": "Setting label for public update."
+  },
+  "wizardDropAfterRoundDesc": "Once this many rounds are complete, each pilot’s worst round is left out.",
+  "@wizardDropAfterRoundDesc": {
+    "description": "Description for drop after round."
+  },
+  "wizardPilotsPerGroupBlocked": "with {groups} groups some would have fewer than 2 scoring pilots. Use {max} or fewer.",
+  "@wizardPilotsPerGroupBlocked": {
+    "description": "Blocked message in group panel.",
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardBackToBackFairnessBody": "Keeping pilots out of consecutive flights limits how the draw can mix pilots, so some match-ups repeat more often.",
+  "@wizardBackToBackFairnessBody": {
+    "description": "Warning body for back-to-back off."
+  },
+  "wizardDroppedRoundsLabel": "Dropped rounds",
+  "@wizardDroppedRoundsLabel": {
+    "description": "Setting label for dropped rounds."
+  },
+  "wizardPilotsPerGroupEnter1": "enter at least 1 group.",
+  "@wizardPilotsPerGroupEnter1": {
+    "description": "Blocked message when no groups."
+  },
+  "wizardGroupScoreNormalizedDesc": "Normalized: flight points plus landing bonus, normalized to 1000 in each group.",
+  "@wizardGroupScoreNormalizedDesc": {
+    "description": "Description for normalized group score."
+  },
+  "wizardDisciplineDefault": "default",
+  "@wizardDisciplineDefault": {
+    "description": "Suffix for discipline default labels."
+  },
+  "wizardReviewRequestsDesc": "Let pilots ask the contest director to review a score.",
+  "@wizardReviewRequestsDesc": {
+    "description": "Description for review requests."
+  },
+  "wizardPilotsPerGroupCountNoGroups": "{scoring} scoring pilots",
+  "@wizardPilotsPerGroupCountNoGroups": {
+    "description": "Count line when no groups.",
+    "placeholders": {
+      "scoring": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardBackToBackDesc": "A pilot may fly the last group of one round and the first group of the next.",
+  "@wizardBackToBackDesc": {
+    "description": "Description for back-to-back."
+  },
+  "wizardFirstDropLabel": "First drop after round",
+  "@wizardFirstDropLabel": {
+    "description": "Label for first drop."
+  },
+  "wizardPrecisionDesc": "Digits shown and stored after the decimal point.",
+  "@wizardPrecisionDesc": {
+    "description": "Description for precision."
+  },
+  "wizardBackToBack": "Allow back-to-back flights",
+  "@wizardBackToBack": {
+    "description": "Setting label for back-to-back."
+  },
+  "wizardPublicUpdateDesc": "When public results refresh once the contest is published.",
+  "@wizardPublicUpdateDesc": {
+    "description": "Description for public update."
+  },
+  "wizardPrecisionExample": "Example: 987.4567 → {result}",
+  "@wizardPrecisionExample": {
+    "description": "Hint example for precision.",
+    "placeholders": {
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardPlatformDefault": "Platform default",
+  "@wizardPlatformDefault": {
+    "description": "Default label when no discipline."
+  },
+  "wizardGroupScoreTimeDesc": "Time: flight time is normalized to 1000 in each group, then the landing bonus is added.",
+  "@wizardGroupScoreTimeDesc": {
+    "description": "Description for time group score."
+  },
+  "wizardSecondDropDesc": "Once this many rounds are complete, the second worst round is also left out. Must be later than the first.",
+  "@wizardSecondDropDesc": {
+    "description": "Description for second drop."
+  },
+  "wizardScoringCard": "Scoring",
+  "@wizardScoringCard": {
+    "description": "Card title for scoring settings."
+  },
+  "wizardRoundingLabel": "Rounding",
+  "@wizardRoundingLabel": {
+    "description": "Setting label for rounding."
+  },
+  "wizardParticipantsPublication": "Participants and publication",
+  "@wizardParticipantsPublication": {
+    "description": "Card title for participants and publication."
+  },
+  "wizardGroupScoreLabel": "Group score",
+  "@wizardGroupScoreLabel": {
+    "description": "Setting label for group score."
+  },
+  "wizardConstraints": "Constraints",
+  "@wizardConstraints": {
+    "description": "Card title for constraints."
+  },
+  "wizardBackToBackTooSmallBody": "With {groups} group{plural}, a pilot in the last group of one round would also fly in the first group of the next. Use at least 3 groups or allow back-to-back flights.",
+  "@wizardBackToBackTooSmallBody": {
+    "description": "Error body when too few groups.",
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardRoundingDesc": "What happens to digits beyond the chosen precision.",
+  "@wizardRoundingDesc": {
+    "description": "Description for rounding."
+  },
+  "wizardGroupScoreTraditional": "No longer a traditional {discipline} contest",
+  "@wizardGroupScoreTraditional": {
+    "description": "Warning title for non-traditional scoring.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardPilotsPerGroupProtection": "team protection needs at least {min} groups. Your largest team has {team} scoring pilots.",
+  "@wizardPilotsPerGroupProtection": {
+    "description": "Protection message in group panel.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "team": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardPilotsPerGroupProtectionOff": "Team protection is off, so teammates can share a group.",
+  "@wizardPilotsPerGroupProtectionOff": {
+    "description": "Message when protection off."
+  },
+  "wizardGroupScoreTraditionalBody": "{discipline} uses {mode} group scoring by default.",
+  "@wizardGroupScoreTraditionalBody": {
+    "description": "Warning body for non-traditional scoring.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardPrecisionLabel": "Total score decimal precision",
+  "@wizardPrecisionLabel": {
+    "description": "Setting label for precision."
+  },
+  "wizardGroupScoreRawDesc": "Raw: flight points plus landing bonus, not normalized.",
+  "@wizardGroupScoreRawDesc": {
+    "description": "Description for raw group score."
+  },
+  "wizardSecondDropLater": "The second drop has to come later than the first.",
+  "@wizardSecondDropLater": {
+    "description": "Note when second drop is later."
+  },
+  "wizardBackToBackFairness": "Draw fairness decreases",
+  "@wizardBackToBackFairness": {
+    "description": "Warning title for back-to-back off."
+  },
+  "wizardPilotsPerGroupTitle": "PILOTS PER GROUP · UPDATES AS YOU EDIT",
+  "@wizardPilotsPerGroupTitle": {
+    "description": "Title of the group calculation panel."
+  },
+  "wizardReviewRequestsLabel": "Score-review requests",
+  "@wizardReviewRequestsLabel": {
+    "description": "Setting label for review requests."
+  },
+  "wizardPilotsPerGroupOk": "every group has at least 2 scoring pilots.",
+  "@wizardPilotsPerGroupOk": {
+    "description": "OK message in group panel."
+  },
+  "wizardDroppedRoundsDesc": "Worst rounds left out of each pilot’s total.",
+  "@wizardDroppedRoundsDesc": {
+    "description": "Description for dropped rounds."
+  },
+  "wizardBackToBackTooSmall": "This contest is too small for the constraint",
+  "@wizardBackToBackTooSmall": {
+    "description": "Error title when too few groups."
+  },
+  "wizardTimeZoneDefault": "Defaults from the country, else this device’s time zone.",
+  "@wizardTimeZoneDefault": {
+    "description": "Helper for time zone when unset."
+  },
+  "wizardContestNameLabel": "Contest name *",
+  "@wizardContestNameLabel": {
+    "description": "Field label for contest name."
+  },
+  "wizardRequired": "* Required",
+  "@wizardRequired": {
+    "description": "Trailing text on the details card."
+  },
+  "wizardOnThisDevice": "On this device",
+  "@wizardOnThisDevice": {
+    "description": "Label for local contests (native)."
+  },
+  "wizardCopyFromContest": "Copy from an existing contest",
+  "@wizardCopyFromContest": {
+    "description": "Card title for copy source."
+  },
+  "wizardStartDateLabel": "Start date *",
+  "@wizardStartDateLabel": {
+    "description": "Field label for start date."
+  },
+  "wizardSourceFailed": "Couldn’t load “{name}”",
+  "@wizardSourceFailed": {
+    "description": "Error title when source fails.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardMore": "More",
+  "@wizardMore": {
+    "description": "Tooltip for the plus stepper."
+  },
+  "wizardCountryLabel": "Country",
+  "@wizardCountryLabel": {
+    "description": "Field label for country."
+  },
+  "wizardChooseStartDate": "Choose the start date",
+  "@wizardChooseStartDate": {
+    "description": "Tooltip for the start date picker."
+  },
+  "wizardSelected": "Selected",
+  "@wizardSelected": {
+    "description": "Badge text for selected discipline."
+  },
+  "wizardChooseEndDate": "Choose the end date",
+  "@wizardChooseEndDate": {
+    "description": "Tooltip for the end date picker."
+  },
+  "wizardCopyNeverBrings": "Copying never brings scores, the flight matrix, publication history, invitations or audit history.",
+  "@wizardCopyNeverBrings": {
+    "description": "Note about what copying never brings."
+  },
+  "wizardTimeLabel": "Time",
+  "@wizardTimeLabel": {
+    "description": "Table label in discipline card."
+  },
+  "wizardFewer": "Fewer",
+  "@wizardFewer": {
+    "description": "Tooltip for the minus stepper."
+  },
+  "wizardTimeZoneLabel": "Time zone",
+  "@wizardTimeZoneLabel": {
+    "description": "Label for the time zone picker."
+  },
+  "wizardStepsComplete": "{complete} of {total} steps complete",
+  "@wizardStepsComplete": {
+    "description": "Progress text in the step list.",
+    "placeholders": {
+      "complete": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardPublicNeedsConnection": "Public (needs connection)",
+  "@wizardPublicNeedsConnection": {
+    "description": "Tab label when offline."
+  },
+  "wizardLoadingSource": "Loading configuration and pilot list…",
+  "@wizardLoadingSource": {
+    "description": "Subtitle while loading a source."
+  },
+  "wizardRegionLabel": "State / province",
+  "@wizardRegionLabel": {
+    "description": "Field label for region."
+  },
+  "wizardRemoveSource": "Remove source",
+  "@wizardRemoveSource": {
+    "description": "Button to remove the source."
+  },
+  "wizardCopyModeLabel": "Copy mode",
+  "@wizardCopyModeLabel": {
+    "description": "Semantics label for the copy mode picker."
+  },
+  "wizardChangedFrom": "Changed from {value}",
+  "@wizardChangedFrom": {
+    "description": "Changed-from label.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardDateHint": "MMM D, YYYY",
+  "@wizardDateHint": {
+    "description": "Hint for date fields."
+  },
+  "wizardResetToDefault": "Reset to default",
+  "@wizardResetToDefault": {
+    "description": "Reset button in setting rows."
+  },
+  "wizardEndDateLabel": "End date *",
+  "@wizardEndDateLabel": {
+    "description": "Field label for end date."
+  },
+  "wizardDisciplineNote": "These are starting defaults. You can override task times, landing bonuses and rules after the contest is created, on the contest configuration page.",
+  "@wizardDisciplineNote": {
+    "description": "Note below the discipline cards."
+  },
+  "wizardYourContests": "Your contests",
+  "@wizardYourContests": {
+    "description": "Label for local contests (web)."
+  },
+  "wizardOptional": "Optional",
+  "@wizardOptional": {
+    "description": "Trailing text on the copy source card."
+  },
+  "wizardNewContest": "New contest",
+  "@wizardNewContest": {
+    "description": "Title in the step list."
+  },
+  "wizardSourceContest": "Source contest",
+  "@wizardSourceContest": {
+    "description": "Section label for source contest."
+  },
+  "wizardVenueHelper": "Field name or host club as it should appear on results.",
+  "@wizardVenueHelper": {
+    "description": "Helper text for venue."
+  },
+  "wizardVenueLabel": "Venue / host *",
+  "@wizardVenueLabel": {
+    "description": "Field label for venue."
+  },
+  "wizardSourceRemoved": "Source removed. You can continue without copying.",
+  "@wizardSourceRemoved": {
+    "description": "Message after removing the source."
+  },
+  "wizardContestDetails": "Contest details",
+  "@wizardContestDetails": {
+    "description": "Card title for contest details."
+  },
+  "wizardDraftKeptNote": "Configuration in process is kept until the app is closed or the contest is created.",
+  "@wizardDraftKeptNote": {
+    "description": "Note at the bottom of the step list."
+  },
+  "wizardCityLabel": "City",
+  "@wizardCityLabel": {
+    "description": "Field label for city."
+  },
+  "wizardSourceFailedBody": "The contest didn’t load. Retry, or remove the source and continue without copying.",
+  "@wizardSourceFailedBody": {
+    "description": "Error body when source fails."
+  },
+  "wizardLandingLabel": "Landing",
+  "@wizardLandingLabel": {
+    "description": "Table label in discipline card."
+  },
+  "wizardPublic": "Public",
+  "@wizardPublic": {
+    "description": "Tab label when online."
+  },
+  "wizardContestsLoadFailed": "Contests could not be loaded.",
+  "@wizardContestsLoadFailed": {
+    "description": "Error when local contests fail to load."
+  },
+  "wizardTeamPilotCountHelper": "Best N pilots per team make the team score.",
+  "@wizardTeamPilotCountHelper": {
+    "description": "Helper for team pilot count."
+  },
+  "wizardUse": "Use",
+  "@wizardUse": {
+    "description": "Action text on a contest tile."
+  },
+  "wizardUseThesePilots": "Use these pilots",
+  "@wizardUseThesePilots": {
+    "description": "Confirm button in the choose-pilots dialog."
+  },
+  "wizardCopyPerPilotValue": "Participation and class",
+  "@wizardCopyPerPilotValue": {
+    "description": "Value for per-pilot."
+  },
+  "wizardPublicUnavailable": "Searching public contests isn’t available yet. Copy from {local} for now.",
+  "@wizardPublicUnavailable": {
+    "description": "Note when public search unavailable.",
+    "placeholders": {
+      "local": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardColumnName": "Name",
+  "@wizardColumnName": {
+    "description": "Column preview label."
+  },
+  "wizardTeamProtectionAvailable": "Team protection is now available in Draw options. It keeps teammates out of the same group.",
+  "@wizardTeamProtectionAvailable": {
+    "description": "Note when teams turned on."
+  },
+  "wizardContinueDraftButton": "Continue draft",
+  "@wizardContinueDraftButton": {
+    "description": "Button in the resume-draft dialog."
+  },
+  "wizardChoosePilots": "Choose pilots",
+  "@wizardChoosePilots": {
+    "description": "Button to choose pilots."
+  },
+  "wizardDiscardDraftBody": "A draft saved{when} can’t be opened by this version of the app. Discard it to start a new contest.",
+  "@wizardDiscardDraftBody": {
+    "description": "Body of the discard-draft dialog.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardCopyNone": "None",
+  "@wizardCopyNone": {
+    "description": "Value when no pilots."
+  },
+  "wizardCopyCopiesLabel": "Copies",
+  "@wizardCopyCopiesLabel": {
+    "description": "Row label in copy summary."
+  },
+  "wizardOfflineNote": "You’re offline. Public contests can be searched when you’re back online. {local} are still available.",
+  "@wizardOfflineNote": {
+    "description": "Note when offline.",
+    "placeholders": {
+      "local": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardChoosePilotsTitle": "Choose pilots to copy",
+  "@wizardChoosePilotsTitle": {
+    "description": "Title of the choose-pilots dialog."
+  },
+  "wizardCopyNotCopiedValue": "Teams, models, non-flying participants, scores, matrix, publication history, invitations, audit history",
+  "@wizardCopyNotCopiedValue": {
+    "description": "Value for not copied."
+  },
+  "wizardCopySummaryTitle": "COPY SUMMARY",
+  "@wizardCopySummaryTitle": {
+    "description": "Title of the copy summary."
+  }
+}
