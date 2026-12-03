@@ -6,100 +6,58 @@ Commands are for PowerShell and run from the repository root unless a step says 
 
 ## The pieces
 
-| Piece               | Where                                         | What it does                                                         |
-| ------------------- | --------------------------------------------- | -------------------------------------------------------------------- |
-| English source      | `apps/soar_score_contest/lib/l10n/app_en.arb` | Every message of the contest app, with descriptions and placeholders |
-| Spanish translation | `.../lib/l10n/app_es.arb`                     | The translation, with `app_es.arb.provenance.json` beside it         |
-| Translation runner  | `apps/soar_score_contest/translate-arb.ps1`   | Translates one key at a time with a local Ollama model               |
-| ARB checker         | `apps/soar_score_contest/tool/l10n.dart`      | The structural check of a translated ARB                             |
+| Piece                   | Where                                                           | What it does                                                                        |
+| ----------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| English source sections | `apps/soar_score_contest/lib/l10n/arb/arb_en_<section>_<n>.arb` | Every message, split by section (max 250 keys per file)                             |
+| Translation cache       | `apps/soar_score_contest/lib/l10n_cache/`                       | Per-language translation plus provenance; the change-detection baseline (committed) |
+| Merged ARB              | `apps/soar_score_contest/lib/l10n/intl_<lng>.arb`               | Reassembled per language; `intl_en.arb` is the `gen-l10n` template                  |
+| Translator              | `dart run smart_arb_translator` (config in `pubspec.yaml`)      | Translates only new or changed keys with the local model, reassembles `intl_*.arb`  |
 
 ## What you need
 
 - Flutter and Dart, as in [Environment Setup](environment-setup.md).
-- Ollama running locally, the model `qwen3.8-27b-ista-translate:latest` (or another passed with `-Model`), and `smart_arb_translator` on `PATH`.
+- Ollama running locally with the model `qwen3.8-27b-ista-translate:latest` (or another in `local_llm_model` in `pubspec.yaml`).
+- `smart_arb_translator`, available through `dart run` (a dev dependency; run `dart pub get` once).
 
-No paid translation service is involved.
+No paid translation service is involved. All configuration lives in the `smart_arb_translator` section of `apps/soar_score_contest/pubspec.yaml`; `dart run smart_arb_translator` uses it as-is (CLI flags override it).
+
+## How a run works
+
+`dart run smart_arb_translator` (run from `apps/soar_score_contest`):
+
+1. Reads the English sections in `lib/l10n/arb/`.
+2. For each language in `language_codes`, reuses `lib/l10n_cache/<lng>/` for unchanged keys (the cache stores a source + context fingerprint per key) and sends only new or changed keys to the local model.
+3. Rewrites the merged `lib/l10n/intl_<lng>.arb` for every language.
+
+Because the cache is committed, a fresh checkout reproduces the same translations and only new or changed text is sent to the model. The merged `intl_en.arb` is then the template `flutter gen-l10n` reads (`l10n.yaml`).
 
 ## When English strings change
 
-### 1. Find what needs translating
+1. **Edit the source.** Add or change the message in the matching `lib/l10n/arb/arb_en_<section>_<n>.arb` with a `description`. If a section would pass 250 keys, start a new `arb_en_<section>_<n+1>.arb`.
+2. **Translate + reassemble.** `dart run smart_arb_translator`. Changed English is detected automatically via the fingerprint, so only the affected keys re-translate; the rest come from the cache.
+3. **Generate Dart.** `flutter gen-l10n`.
+4. **Commit** `lib/l10n/arb/`, `lib/l10n_cache/`, `lib/l10n/intl_*.arb`, and the generated `app_localizations_*.dart`.
 
-New messages show up as `is missing` warnings from the ARB checker (see step 4).
+To set or pin a specific translation (so the model never overwrites a hand wording, or to keep a term consistent), add an override to the key's metadata in the English source:
 
-Messages whose English text **changed** are not detected by any tool: the old translation stays and looks complete. Compare the English file against the commit where the translation was last brought up to date:
-
-```powershell
-git diff <last-translation-commit> -- apps/soar_score_contest/lib/l10n/app_en.arb
+```json
+"@greeting": {
+  "description": "...",
+  "@x-translations": { "es": "¡Hola!", "fr": "Salut!" }
+}
 ```
 
-Update those messages, and delete from the translation any key that no longer exists in English (the checker reports it as `is not a message of the app`).
-
-### 2. Run the local translator
-
-The runner reads `lib/l10n/app_en.arb` and writes to `generated_translations/key_output/`, which is git-ignored. Seed that folder with the committed translation first, or it starts from nothing. This overwrites whatever an earlier run left there, so copy back or save that work before you do it, and never while a run is active.
-
-```powershell
-New-Item -ItemType Directory -Force apps/soar_score_contest/generated_translations/key_output
-```
-
-```powershell
-Copy-Item apps/soar_score_contest/lib/l10n/app_es.arb, apps/soar_score_contest/lib/l10n/app_es.arb.provenance.json apps/soar_score_contest/generated_translations/key_output/
-```
-
-Without switches it is a test run of 10 new keys:
-
-```powershell
-apps/soar_score_contest/translate-arb.ps1
-```
-
-```powershell
-apps/soar_score_contest/translate-arb.ps1 -FullRun
-```
-
-Other parameters: `-MaxNewTranslations`, `-MaxAttempts`, `-RetryDelaySeconds`, `-Model`, `-OllamaUrl`. Errors go to `generated_translations/logs/translation-errors.log`. A key that fails every attempt is skipped.
-
-How the runner decides what is done: a key counts as translated only when it is in the output file **and** has a provenance record. Consequences:
-
-- Hand-written translations have no provenance record, so the runner sends those keys to the translator again, which may replace your wording. Check them in the diff before copying back.
-- A changed English message that already has a translation and a record is treated as done. Edit it by hand, or remove both its entry and its record from the output folder so it is pending again.
-
-### 3. Copy the result back
-
-```powershell
-Copy-Item apps/soar_score_contest/generated_translations/key_output/app_es.arb, apps/soar_score_contest/generated_translations/key_output/app_es.arb.provenance.json apps/soar_score_contest/lib/l10n/
-```
-
-Review `git diff` before committing.
-
-### 4. Regenerate and check
-
-```powershell
-cd apps/soar_score_contest; flutter gen-l10n; dart run tool/l10n.dart validate lib/l10n/app_es.arb; cd ../..
-```
-
-Fix every `error` before committing. Errors include a changed placeholder, broken braces, a lost plural or select option, and a leaked `SMART_ARB_PH_n__` marker. That marker is the translator's internal stand-in for a placeholder; `n` is the zero-based position in the message's `placeholders` metadata. Warnings are reminders of what is untranslated or identical to English.
+Useful extras: `--dry-run` previews what would change without writing; `--validate_only` checks ARB syntax and locale metadata offline; `--clean-corrupted-cache` removes only known-bad cached entries (run `--dry-run` first, then a normal run refills them).
 
 ## Releasing a language
 
-Adding `app_es.arb` to `lib/l10n/` makes Spanish one of the app's supported locales, so a device set to Spanish can show it. [ADR 0004](adr/0004-localization-approach.md) offers a language only once it is complete enough to ship. Before merging a translation to `master`:
+Adding a language means adding its code to `language_codes` in `pubspec.yaml` and to `SupportedLocales.ids` in `soar_score_core`, running the translator and `flutter gen-l10n`, and, for date layouts, calling `initializeDateFormatting` at start-up. [ADR 0004](adr/0004-localization-approach.md) offers a language only once it is complete enough to ship. Before merging a translation to `master`:
 
-- [ ] The ARB checker reports no errors.
 - [ ] A speaker of the language has reviewed the wording.
 - [ ] The app has been run in that language and long labels fit.
-- [ ] The maintainer steps in [Translating Soar Score](translating.md#for-maintainers) are done, including `SupportedLocales.ids` and date formatting.
-
-## Tests
-
-```powershell
-cd apps/soar_score_contest; flutter test test/tool/l10n_check_test.dart; cd ../..
-```
+- [ ] `flutter gen-l10n` succeeds and `intl_<lng>.arb` matches `intl_en.arb` key-for-key, with no leaked `SMART_ARB_PH_n__` markers (the translator's internal stand-in for a placeholder, `n` being the zero-based position in the message's `placeholders` metadata).
 
 ## Known limitations
 
-As of 2026-12-02:
-
-- Spanish repairs and additions made without the local model have not had a native speaker's review.
-- `configCloseAndDiscard`, `participantEditorWere` and `scorePenaltyFlightHelp2` are still English.
-- Some messages are assembled from English words that Dart code passes into placeholders (for example `{verb}` or `{word}`). No translation can fix these; they need to become ICU `plural` or `select` messages.
-- Changed English text is not detected automatically.
-- The provenance file is not checked against the English text.
+- The merged output is effectively `intl_` (the files and `l10n.yaml`'s `intl_en.arb` template); the `output_file_name: app` value in `pubspec.yaml` is a known quirk of the tool and is ignored.
+- The old `tool/l10n.dart` template/validate script and `lib/l10n/app_en.arb` are retired; use `--validate_only` and `flutter gen-l10n` instead.
