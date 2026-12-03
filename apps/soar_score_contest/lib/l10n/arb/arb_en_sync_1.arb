@@ -1,0 +1,305 @@
+{
+  "@@locale": "en",
+  "syncStatusRefused": "Changes refused",
+  "@syncStatusRefused": {
+    "description": "Status bar sync entry when the service refused changes."
+  },
+  "storageStatusUnavailable": "Unavailable",
+  "@storageStatusUnavailable": {
+    "description": "Local storage status: it could not be read."
+  },
+  "storageStatusChecking": "Checking",
+  "@storageStatusChecking": {
+    "description": "Local storage status: a check is running."
+  },
+  "syncStatusConflicts": "Sync conflicts",
+  "@syncStatusConflicts": {
+    "description": "Status bar sync entry when a conflict waits for a decision."
+  },
+  "storageDetailLastObserved": "Last observed: {time}",
+  "@storageDetailLastObserved": {
+    "description": "Line of the storage detail dialog with when the storage last answered.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "storageDetailStatus": "Status: {status}",
+  "@storageDetailStatus": {
+    "description": "Status line of the storage detail dialog.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "syncTooltipAttention": "{count, plural, =1{1 change needs your attention} other{{count} changes need your attention}}",
+  "@syncTooltipAttention": {
+    "description": "Tooltip line of the status bar sync entry: refused changes and conflicts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncTooltipAction": "Click to sync now",
+  "@syncTooltipAction": {
+    "description": "Tooltip line of the status bar sync entry: what a click does."
+  },
+  "storageStatusAvailable": "Available",
+  "@storageStatusAvailable": {
+    "description": "Local storage status: it can be read."
+  },
+  "syncStatusSuccessful": "Sync successful",
+  "@syncStatusSuccessful": {
+    "description": "Status bar sync entry when the last sync worked and nothing needs the director."
+  },
+  "syncTooltipLastSynced": "Last synced {time}",
+  "@syncTooltipLastSynced": {
+    "description": "Tooltip line of the status bar sync entry: when the scope last synced.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "storageDetailNote": "Where this device keeps contests and scores. When it is unavailable, changes cannot be saved.",
+  "@storageDetailNote": {
+    "description": "Explains the storage detail dialog."
+  },
+  "syncStatusLocalOnly": "Local only",
+  "@syncStatusLocalOnly": {
+    "description": "Status bar sync entry for data with no account behind it."
+  },
+  "storageDetailError": "Error: {error}",
+  "@storageDetailError": {
+    "description": "Line of the storage detail dialog with why the last check failed.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "syncStatusFailed": "Sync failed",
+  "@syncStatusFailed": {
+    "description": "Status bar sync entry when the last sync attempt failed."
+  },
+  "syncStatusChecking": "Checking…",
+  "@syncStatusChecking": {
+    "description": "Status bar sync entry before the engine has looked at the scope."
+  },
+  "storageIndicatorName": "Local storage",
+  "@storageIndicatorName": {
+    "description": "Name of the status bar indicator for the storage on this device, and title of its detail dialog."
+  },
+  "storageRetry": "Retry now",
+  "@storageRetry": {
+    "description": "Button of the storage detail dialog that checks the storage again."
+  },
+  "syncStatusNotSynced": "Not synced yet",
+  "@syncStatusNotSynced": {
+    "description": "Status bar sync entry before the first sync."
+  },
+  "syncStatusSyncing": "Syncing…",
+  "@syncStatusSyncing": {
+    "description": "Status bar sync entry while a sync runs."
+  },
+  "storageIndicatorTooltip": "{name}: {status}",
+  "@storageIndicatorTooltip": {
+    "description": "Tooltip and accessible text of the storage indicator.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "syncTooltipPending": "{count, plural, =1{1 change waiting to be sent} other{{count} changes waiting to be sent}}",
+  "@syncTooltipPending": {
+    "description": "Tooltip line of the status bar sync entry: changes not yet sent.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncTooltipLocalOnly": "This data is only on this device and is not backed up.",
+  "@syncTooltipLocalOnly": {
+    "description": "Tooltip line of the status bar sync entry for data with no account behind it."
+  },
+  "storageNeverObserved": "Never",
+  "@storageNeverObserved": {
+    "description": "Shown instead of a time when the storage has not answered yet."
+  },
+  "storageDetailClose": "OK",
+  "@storageDetailClose": {
+    "description": "Button that closes the storage detail dialog."
+  },
+  "syncStatusPending": "Changes pending",
+  "@syncStatusPending": {
+    "description": "Status bar sync entry when changes made here wait to be sent."
+  },
+  "unsyncedWarningTitle": "Changes have not synced",
+  "@unsyncedWarningTitle": {
+    "description": "Title of the warning shown before an action that would lose changes that have not reached the service."
+  },
+  "syncSemanticsLabel": "Sync: {status}",
+  "@syncSemanticsLabel": {
+    "description": "Screen reader label of the status bar sync entry.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "unsyncedWarningCancel": "Cancel",
+  "@unsyncedWarningCancel": {
+    "description": "Button of the unsynced-changes warning that stops the action."
+  },
+  "unsyncedWarningBody": "{count, plural, =1{1 change has} other{{count} changes have}} not been sent to the service. If you continue, {count, plural, =1{it} other{they}} cannot be recovered.",
+  "@unsyncedWarningBody": {
+    "description": "Body of the unsynced-changes warning.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unsyncedWarningContinue": "Continue anyway",
+  "@unsyncedWarningContinue": {
+    "description": "Button of the unsynced-changes warning that goes on with the action."
+  },
+  "accountSyncIntro": "Decisions your devices could not make on their own wait here.",
+  "@accountSyncIntro": {
+    "description": "Introduction under the Account sync heading."
+  },
+  "syncWaitingForNewerService": "Waiting for a newer service",
+  "@syncWaitingForNewerService": {
+    "description": "Row on the sync page: queued changes the service cannot take until it is updated."
+  },
+  "syncRefusedScorePromotion": "Mark official",
+  "@syncRefusedScorePromotion": {
+    "description": "Name of a refused Mark official change on the sync page."
+  },
+  "syncRefusedByService": "Refused by the service",
+  "@syncRefusedByService": {
+    "description": "Row label: rejected changes."
+  },
+  "syncNotSyncedYet": "Not synced yet",
+  "@syncNotSyncedYet": {
+    "description": "Row value when never synced."
+  },
+  "syncConflictsNone": "None. Nothing is waiting for your decision.",
+  "@syncConflictsNone": {
+    "description": "Empty state in the conflicts card."
+  },
+  "syncWindowsOnly": "Syncing is only used in the Windows app.",
+  "@syncWindowsOnly": {
+    "description": "Notice on the sync page when sync is unavailable."
+  },
+  "syncDecisionSaved": "Decision saved.",
+  "@syncDecisionSaved": {
+    "description": "Snack bar after a successful conflict decision."
+  },
+  "syncRefusedNone": "None. The service accepted every change it has answered.",
+  "@syncRefusedNone": {
+    "description": "Empty state in the refused changes card."
+  },
+  "syncSyncing": "Syncing…",
+  "@syncSyncing": {
+    "description": "Button label while syncing."
+  },
+  "syncConflictsToDecide": "Conflicts to decide",
+  "@syncConflictsToDecide": {
+    "description": "Row label / card title for conflicts."
+  },
+  "syncUnrecoverableWarning": "Changes made after the last successful sync cannot be recovered if this installation is lost.",
+  "@syncUnrecoverableWarning": {
+    "description": "Always-shown warning in the sync details card."
+  },
+  "syncReview": "Review",
+  "@syncReview": {
+    "description": "Button to review a conflict."
+  },
+  "syncNow": "Sync now",
+  "@syncNow": {
+    "description": "Button label to trigger a sync."
+  },
+  "syncWaitingToSend": "Waiting to be sent",
+  "@syncWaitingToSend": {
+    "description": "Row label: pending changes."
+  },
+  "syncKeepEdited": "Keep edited value",
+  "@syncKeepEdited": {
+    "description": "Button to save an edited conflict payload."
+  },
+  "syncRefusedTitle": "Changes the service refused",
+  "@syncRefusedTitle": {
+    "description": "Title of the refused changes card."
+  },
+  "syncRefusedLoading": "Loading…",
+  "@syncRefusedLoading": {
+    "description": "Loading text in the refused changes card."
+  },
+  "syncEdit": "Edit",
+  "@syncEdit": {
+    "description": "Button to edit a conflict payload."
+  },
+  "syncUseCompeting": "Use competing change",
+  "@syncUseCompeting": {
+    "description": "Button to keep the competing version."
+  },
+  "syncLastSynced": "Last synced",
+  "@syncLastSynced": {
+    "description": "Row label: last synced time."
+  },
+  "syncLocalOnlyText": "This contest is local only. It has no remote backup and does not sync until it is tied to an account.",
+  "@syncLocalOnlyText": {
+    "description": "Notice for a local-only contest."
+  },
+  "syncConflictsLoading": "Loading…",
+  "@syncConflictsLoading": {
+    "description": "Loading text in the conflicts card."
+  },
+  "syncBack": "Back",
+  "@syncBack": {
+    "description": "Button to cancel editing in the conflict dialog."
+  },
+  "syncTitle": "Sync",
+  "@syncTitle": {
+    "description": "Title of the sync details card."
+  },
+  "syncDecisionFailed": "Decision sent. The sync that follows failed ({problem}), so this screen updates after the next successful sync.",
+  "@syncDecisionFailed": {
+    "description": "Snack bar when the post-decision sync failed.",
+    "placeholders": {
+      "problem": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDecideLater": "Decide later",
+  "@syncDecideLater": {
+    "description": "Button to close the conflict dialog without deciding."
+  },
+  "syncChecking": "Checking…",
+  "@syncChecking": {
+    "description": "Loading text in the sync details card."
+  },
+  "syncKeepAccepted": "Keep accepted value",
+  "@syncKeepAccepted": {
+    "description": "Button to keep the accepted version."
+  },
+  "syncResolveTitle": "Resolve {entityType} conflict",
+  "@syncResolveTitle": {
+    "description": "Title of the conflict resolve dialog.",
+    "placeholders": {
+      "entityType": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -1,0 +1,601 @@
+{
+  "@@locale": "en",
+  "reportsFactNoneSaved": "None saved",
+  "@reportsFactNoneSaved": {
+    "description": "Configuration value when none is saved."
+  },
+  "reportsFactMatrix": "Matrix",
+  "@reportsFactMatrix": {
+    "description": "Label of the matrix fact."
+  },
+  "reportsFactConfiguration": "Configuration",
+  "@reportsFactConfiguration": {
+    "description": "Label of the configuration fact."
+  },
+  "reportsFactLifecycle": "Lifecycle",
+  "@reportsFactLifecycle": {
+    "description": "Label of the lifecycle fact."
+  },
+  "reportsFactNoMatrix": "No matrix drawn",
+  "@reportsFactNoMatrix": {
+    "description": "Matrix value when none is drawn."
+  },
+  "reportsBuiltFrom": "Reports are built from",
+  "@reportsBuiltFrom": {
+    "description": "Title and semantics of the reports context strip."
+  },
+  "reportsFactCompleted": "Completed · Results are final",
+  "@reportsFactCompleted": {
+    "description": "Lifecycle value of a completed contest."
+  },
+  "reportsFactScoringProgress": "Scoring progress",
+  "@reportsFactScoringProgress": {
+    "description": "Label of the scoring-progress fact."
+  },
+  "viewerOrientation": "Orientation",
+  "@viewerOrientation": {
+    "description": "Label of the page orientation segments."
+  },
+  "resultStatusHelpFooter": "Each printed page repeats the status in its footer.",
+  "@resultStatusHelpFooter": {
+    "description": "Footer of the result-status popover."
+  },
+  "reportsUnavailableRetry": "Try again",
+  "@reportsUnavailableRetry": {
+    "description": "Retry button of the reports unavailable state."
+  },
+  "viewerSaveAsPdf": "Save as PDF",
+  "@viewerSaveAsPdf": {
+    "description": "Viewer app bar button that downloads the sheet as a PDF."
+  },
+  "reportsResultStatusLabel": "Result status: {status}",
+  "@reportsResultStatusLabel": {
+    "description": "Semantics label of the result-status chip.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "reportCardOpen": "Open",
+  "@reportCardOpen": {
+    "description": "Open button of a report card."
+  },
+  "viewerBackToReports": "Back to Reports",
+  "@viewerBackToReports": {
+    "description": "Viewer app bar back button when the report was opened in place."
+  },
+  "viewerOpenSync": "Open Sync",
+  "@viewerOpenSync": {
+    "description": "Offline banner action that opens the sync page."
+  },
+  "viewerCloseReport": "Close report",
+  "@viewerCloseReport": {
+    "description": "Viewer app bar close button on web when the report was opened in place. Closes the tab or navigates to Reports."
+  },
+  "reportCardOpenHere": "Open here",
+  "@reportCardOpenHere": {
+    "description": "Action to open the report in this window."
+  },
+  "resultStatusOfficial": "Every round up to the last round shown is complete: each pilot has an official score and no reviews are open. Printed pages carry no stamp.",
+  "@resultStatusOfficial": {
+    "description": "Definition of the official status."
+  },
+  "viewerPrint": "Print",
+  "@viewerPrint": {
+    "description": "Viewer app bar primary button that prints the sheet."
+  },
+  "viewerPaper": "Paper",
+  "@viewerPaper": {
+    "description": "Label of the paper size segments."
+  },
+  "reportsLoadingText": "Loading reports…",
+  "@reportsLoadingText": {
+    "description": "Text of the reports loading state."
+  },
+  "reportCardOpened": "Opened in a new tab",
+  "@reportCardOpened": {
+    "description": "Note after a report opened in a new tab."
+  },
+  "reportsOfflineSuffix": "Reports show what this device has.",
+  "@reportsOfflineSuffix": {
+    "description": "Suffix of the offline note."
+  },
+  "viewerPageGroup": "Page",
+  "@viewerPageGroup": {
+    "description": "Heading of the viewer's Page control group."
+  },
+  "viewerShortcutPrint": "Ctrl+P",
+  "@viewerShortcutPrint": {
+    "description": "Keyboard shortcut shown beside the print menu entry."
+  },
+  "reportCardBlocked": "Your browser blocked the new tab. Allow pop-ups for Soar Score, or open the report here and use Back to return.",
+  "@reportCardBlocked": {
+    "description": "Notice when the browser blocked the new tab."
+  },
+  "reportsOfflineLocalOnly": "Based on local data.",
+  "@reportsOfflineLocalOnly": {
+    "description": "Offline note with no pending changes."
+  },
+  "reportCardNoScoresNeeded": "No scores needed",
+  "@reportCardNoScoresNeeded": {
+    "description": "Fact: the report needs no scores."
+  },
+  "resultStatusHelpButton": "What do these mean?",
+  "@resultStatusHelpButton": {
+    "description": "Button that opens the result-status definitions."
+  },
+  "viewerOfflineLocalOnly": "Produced from data on this device.",
+  "@viewerOfflineLocalOnly": {
+    "description": "Offline banner text when no changes are pending."
+  },
+  "viewerResetFilters": "Reset filters and options",
+  "@viewerResetFilters": {
+    "description": "Viewer app bar menu entry that clears filters and options."
+  },
+  "viewerOfflinePending": "Produced from data on this device. {count} {change} not yet synced.",
+  "@viewerOfflinePending": {
+    "description": "Offline banner text when changes are still pending.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsUnavailableTitle": "Can’t read this contest’s data",
+  "@reportsUnavailableTitle": {
+    "description": "Title of the reports unavailable state."
+  },
+  "reportsOfflinePending": "Based on local data, {count} {change} not yet synced.",
+  "@reportsOfflinePending": {
+    "description": "Offline note with pending changes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "resultStatusPreliminary": "A round up to the last round shown has a missing score, a score not yet marked official, or an open review. Every page is stamped PRELIMINARY.",
+  "@resultStatusPreliminary": {
+    "description": "Definition of the preliminary status."
+  },
+  "reportCardNeedsMatrix": "Needs a matrix",
+  "@reportCardNeedsMatrix": {
+    "description": "Fact: the report needs a matrix."
+  },
+  "resultStatusHelpTitle": "Result status",
+  "@resultStatusHelpTitle": {
+    "description": "Title of the result-status popover."
+  },
+  "viewerOrientationDefault": "This report’s default is {orientation}.",
+  "@viewerOrientationDefault": {
+    "description": "Help line under the orientation segments.",
+    "placeholders": {
+      "orientation": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsUnavailableBody": "The reports list needs the contest’s matrix and scores, and they couldn’t be loaded from this device or the server. Nothing has changed.",
+  "@reportsUnavailableBody": {
+    "description": "Body of the reports unavailable state."
+  },
+  "reportCardNeedsScores": "Needs scores",
+  "@reportCardNeedsScores": {
+    "description": "Fact: the report needs scores."
+  },
+  "reportsOpenSync": "Open Sync",
+  "@reportsOpenSync": {
+    "description": "Link to the sync page in the offline note."
+  },
+  "viewerPageSetup": "Page setup…",
+  "@viewerPageSetup": {
+    "description": "Viewer app bar menu entry that opens the page setup."
+  },
+  "reportsLoadingLabel": "Loading reports",
+  "@reportsLoadingLabel": {
+    "description": "Semantics label of the reports loading state."
+  },
+  "viewerOverflowTooltip": "Page setup and more",
+  "@viewerOverflowTooltip": {
+    "description": "Tooltip of the viewer app bar overflow button."
+  },
+  "viewerOffline": "Offline.",
+  "@viewerOffline": {
+    "description": "Lead of the offline banner above the sheet."
+  },
+  "reportsResultStatusLead": "Standings produced now would be",
+  "@reportsResultStatusLead": {
+    "description": "Lead of the result-status fact."
+  },
+  "viewerPrintPreview": "Print preview",
+  "@viewerPrintPreview": {
+    "description": "Viewer app bar menu entry and panel switch that hide screen-only marks."
+  },
+  "viewerNotFoundBody": "It may have been deleted, or the link points to a contest you no longer have access to. There is nothing to print.",
+  "@viewerNotFoundBody": {
+    "description": "Body of the viewer not-found state."
+  },
+  "viewerResultStampSemantics": "{text} result",
+  "@viewerResultStampSemantics": {
+    "description": "Accessibility label of the result stamp.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerPagesToPrint": "Pages to print",
+  "@viewerPagesToPrint": {
+    "description": "Label of the pages-to-print field."
+  },
+  "viewerPreliminaryLead": "Preliminary:",
+  "@viewerPreliminaryLead": {
+    "description": "Lead of the preliminary status banner."
+  },
+  "viewerZoomFitPrefix": "Fit · {percent}",
+  "@viewerZoomFitPrefix": {
+    "description": "Zoom toggle label while fitting the width.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerBackToContests": "Back to Contests",
+  "@viewerBackToContests": {
+    "description": "Not-found action when the report was opened in a new tab."
+  },
+  "viewerZoomOut": "Zoom out",
+  "@viewerZoomOut": {
+    "description": "Tooltip of the zoom out button."
+  },
+  "viewerLoadingLabel": "Loading contest data…",
+  "@viewerLoadingLabel": {
+    "description": "Default label of the viewer loading state."
+  },
+  "viewerPageOf": "Page {page} of {count}",
+  "@viewerPageOf": {
+    "description": "Page number in the sheet footer.",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerNothingToShow": "Nothing to show",
+  "@viewerNothingToShow": {
+    "description": "Subtitle of a data report that has nothing to show yet."
+  },
+  "viewerUnavailableTitle": "Can’t read the contest data",
+  "@viewerUnavailableTitle": {
+    "description": "Title of the viewer unavailable state."
+  },
+  "viewerOfficialLead": "Official.",
+  "@viewerOfficialLead": {
+    "description": "Lead of the official status banner."
+  },
+  "viewerPageBreak": "Page break · Page {page}",
+  "@viewerPageBreak": {
+    "description": "Label of the on-screen page break separator.",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerOfficialDefault": "Every score is official, no reviews are open, and the standings are current. Printed pages carry no stamp.",
+  "@viewerOfficialDefault": {
+    "description": "Text of the official status banner."
+  },
+  "viewerHideScreenMarks": "Hide screen-only marks and page-break labels",
+  "@viewerHideScreenMarks": {
+    "description": "Subtitle of the print preview switch."
+  },
+  "viewerZoomFitSwitchTo": "Zoom: fit width. Switch to 100 percent.",
+  "@viewerZoomFitSwitchTo": {
+    "description": "Accessibility label of the zoom toggle while fitting the width."
+  },
+  "viewerZoomFixedSwitchTo": "Zoom {percent}. Switch to fit width.",
+  "@viewerZoomFixedSwitchTo": {
+    "description": "Accessibility label of the zoom toggle at a fixed zoom.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerFiltersButton": "Filters",
+  "@viewerFiltersButton": {
+    "description": "Compact viewer toolbar button that opens the filters."
+  },
+  "viewerStatusOfficial": "OFFICIAL",
+  "@viewerStatusOfficial": {
+    "description": "Official stamp word in the sheet footer."
+  },
+  "viewerPagesToPrintSome": "{count} of {total} {word} will print.",
+  "@viewerPagesToPrintSome": {
+    "description": "Helper shown when a subset of pages will print.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerZoom": "Zoom",
+  "@viewerZoom": {
+    "description": "Accessibility label of the viewer zoom controls."
+  },
+  "viewerSheetPageLabel": "{reportName}, page {page} of {count}",
+  "@viewerSheetPageLabel": {
+    "description": "Accessibility label of a printed sheet page.",
+    "placeholders": {
+      "reportName": {
+        "type": "String"
+      },
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerDataUnavailableBody": "They couldn’t be loaded from this device or the server. Your filters are kept.",
+  "@viewerDataUnavailableBody": {
+    "description": "Body of the viewer data-unavailable state."
+  },
+  "viewerStatusPreliminary": "PRELIMINARY",
+  "@viewerStatusPreliminary": {
+    "description": "Preliminary stamp word on the page and in the footer."
+  },
+  "viewerPagesToPrintHint": "All {count}",
+  "@viewerPagesToPrintHint": {
+    "description": "Hint of the pages-to-print field when it is blank.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerStampNotFinal": "Not final · scores incomplete",
+  "@viewerStampNotFinal": {
+    "description": "Second line of the preliminary result stamp."
+  },
+  "viewerDone": "Done",
+  "@viewerDone": {
+    "description": "Button that closes the filter bottom sheet."
+  },
+  "viewerPagesToPrintAll": "All {count} {word}. Type 1 or 2-4 to print only some.",
+  "@viewerPagesToPrintAll": {
+    "description": "Helper shown when every page will print.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerFilterOptions": "Filter and options",
+  "@viewerFilterOptions": {
+    "description": "Heading of the filters and options panel and bottom sheet."
+  },
+  "viewerTryAgain": "Try again",
+  "@viewerTryAgain": {
+    "description": "Action label on the viewer error states."
+  },
+  "viewerBuildingPages": "Building pages…",
+  "@viewerBuildingPages": {
+    "description": "Viewer label while a report builds its pages."
+  },
+  "viewerReportWord": "Report",
+  "@viewerReportWord": {
+    "description": "App bar title of the viewer."
+  },
+  "viewerDataUnavailableTitle": "Can’t read the scores for this report",
+  "@viewerDataUnavailableTitle": {
+    "description": "Title of the viewer data-unavailable state."
+  },
+  "viewerReportPages": "Report pages",
+  "@viewerReportPages": {
+    "description": "Accessibility label of the report sheet area."
+  },
+  "viewerZoomIn": "Zoom in",
+  "@viewerZoomIn": {
+    "description": "Tooltip of the zoom in button."
+  },
+  "viewerGenerated": "Generated {time}",
+  "@viewerGenerated": {
+    "description": "Footer line of a printed page naming when it was produced.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerPrintTitle": "{title} – {name}",
+  "@viewerPrintTitle": {
+    "description": "Print job title for a named contest.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerNotFoundTitle": "This contest can’t be found",
+  "@viewerNotFoundTitle": {
+    "description": "Title of the viewer not-found state."
+  },
+  "viewerUnavailableBody": "The scores for this report couldn’t be loaded from this device or the server. Your filters are kept.",
+  "@viewerUnavailableBody": {
+    "description": "Body of the viewer unavailable state."
+  },
+  "viewerPageWindow": "{title} — {name}",
+  "@viewerPageWindow": {
+    "description": "Window title of the viewer for a named contest.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerPrintFailedLead": "Couldn’t print.",
+  "@viewerPrintFailedLead": {
+    "description": "Lead of the print-failure banner."
+  },
+  "viewerOutdatedLead": "Out of date.",
+  "@viewerOutdatedLead": {
+    "description": "Lead of the out-of-date sheet banner."
+  },
+  "viewerUnknownReportTitle": "This report doesn’t exist",
+  "@viewerUnknownReportTitle": {
+    "description": "Title when the route's report is unknown."
+  },
+  "viewerPrintPreviewLegend": "Print preview: the white pages are exactly what prints.",
+  "@viewerPrintPreviewLegend": {
+    "description": "Legend when print preview is on."
+  },
+  "viewerSetupPrintingUnavailable": "Printing unavailable",
+  "@viewerSetupPrintingUnavailable": {
+    "description": "Setup text when printing is unavailable."
+  },
+  "viewerUnknownReportBody": "The link doesn’t match one of the contest’s reports. There is nothing to print.",
+  "@viewerUnknownReportBody": {
+    "description": "Body when the route's report is unknown."
+  },
+  "viewerPrintFailedText": "The system reported a printer error. Your filters and options are unchanged.",
+  "@viewerPrintFailedText": {
+    "description": "Text of the print-failure banner."
+  },
+  "viewerPageIndicator": "Page {page} of {count}",
+  "@viewerPageIndicator": {
+    "description": "Page indicator of the toolbar.",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerPrintingUnavailableText": "Save as PDF, then print or email the file from another device.",
+  "@viewerPrintingUnavailableText": {
+    "description": "Text when printing is unavailable but saving a PDF is."
+  },
+  "viewerDataLoadFailedLead": "Couldn’t load the scores for these rounds.",
+  "@viewerDataLoadFailedLead": {
+    "description": "Lead of the data-failure banner."
+  },
+  "viewerPanelSubtitle": "Changes update the sheet straight away.",
+  "@viewerPanelSubtitle": {
+    "description": "Subtitle under the panel heading."
+  },
+  "viewerPreliminaryDefault": "Some scores are not final.",
+  "@viewerPreliminaryDefault": {
+    "description": "Text of the preliminary status banner."
+  },
+  "viewerPdfUnavailableLead": "This browser can’t print or save PDFs.",
+  "@viewerPdfUnavailableLead": {
+    "description": "Lead when neither printing nor saving a PDF is available."
+  },
+  "viewerRefresh": "Refresh",
+  "@viewerRefresh": {
+    "description": "Action on the out-of-date sheet banner."
+  },
+  "viewerNoPages": "No pages",
+  "@viewerNoPages": {
+    "description": "Page indicator when there are no pages."
+  },
+  "viewerClearFilters": "Reset filters",
+  "@viewerClearFilters": {
+    "description": "Action on the empty-filters state that clears the filters."
+  },
+  "viewerDataLoadFailedText": "The sheet still shows the last rounds that loaded.",
+  "@viewerDataLoadFailedText": {
+    "description": "Text of the data-failure banner."
+  },
+  "viewerPrintAsShownCompact": "White pages print as shown",
+  "@viewerPrintAsShownCompact": {
+    "description": "Legend of a compact window."
+  },
+  "viewerPrintingUnavailableLead": "Printing isn’t available here.",
+  "@viewerPrintingUnavailableLead": {
+    "description": "Lead when printing is unavailable but saving a PDF is."
+  },
+  "viewerOutdatedText": "Scores, the matrix or the configuration changed after this report was produced. The sheet hasn’t changed.",
+  "@viewerOutdatedText": {
+    "description": "Text of the out-of-date sheet banner."
+  },
+  "viewerPdfUnavailableText": "Copy the link and open it on a browser that can print.",
+  "@viewerPdfUnavailableText": {
+    "description": "Text when neither printing nor saving a PDF is available."
+  },
+  "viewerCopyLink": "Copy link",
+  "@viewerCopyLink": {
+    "description": "Action that copies the link to this report."
+  },
+  "viewerFiltersSummary": "Filters · {summary}",
+  "@viewerFiltersSummary": {
+    "description": "Compact toolbar button label with the active filters.",
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerPrintAsShown": "The white pages print exactly as shown. Everything around them is screen only.",
+  "@viewerPrintAsShown": {
+    "description": "Legend of a wide window."
+  },
+  "viewerCrowdedLead": "Crowded.",
+  "@viewerCrowdedLead": {
+    "description": "Lead of the crowded-sheet notice banner."
+  },
+  "viewerNothingToPrint": "Nothing to print",
+  "@viewerNothingToPrint": {
+    "description": "Legend and setup text when there is nothing to print."
+  },
+  "viewerSetupSummary": "{setup} · {count} {word}",
+  "@viewerSetupSummary": {
+    "description": "Setup text showing paper, orientation and page count.",
+    "placeholders": {
+      "setup": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerPanelSummarySeparator": " · ",
+  "@viewerPanelSummarySeparator": {
+    "description": "Separator between items in the collapsed panel summary."
+  }
+}

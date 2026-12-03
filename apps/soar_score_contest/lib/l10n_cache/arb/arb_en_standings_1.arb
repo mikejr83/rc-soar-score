@@ -1,0 +1,424 @@
+{
+  "@@locale": "en",
+  "standingsPercentage": "Percentage of total",
+  "@standingsPercentage": {
+    "description": "Label of the percentage column option."
+  },
+  "standingsRawHelp": "Total plus the dropped rounds. Not the score of each round.",
+  "@standingsRawHelp": {
+    "description": "Help for the raw score column option."
+  },
+  "standingsOptions": "Options",
+  "@standingsOptions": {
+    "description": "Heading of the standings column group."
+  },
+  "standingsNoRounds": "No rounds can be shown yet.",
+  "@standingsNoRounds": {
+    "description": "Message when no rounds can be shown."
+  },
+  "standingsToRound": "To round",
+  "@standingsToRound": {
+    "description": "Label of the to-round dropdown."
+  },
+  "standingsRangeText": "Rank and total are the standings as of round {to}. Only rounds with scores are listed.",
+  "@standingsRangeText": {
+    "description": "Message explaining what the standings show.",
+    "placeholders": {
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "standingsPilotNumber": "Pilot number",
+  "@standingsPilotNumber": {
+    "description": "Label of the pilot number column option."
+  },
+  "standingsFromRound": "From round",
+  "@standingsFromRound": {
+    "description": "Label of the from-round dropdown."
+  },
+  "standingsFilter": "Filter",
+  "@standingsFilter": {
+    "description": "Heading of the standings round-range group."
+  },
+  "standingsRaw": "Raw score",
+  "@standingsRaw": {
+    "description": "Label of the raw score column option."
+  },
+  "standingsPercentageHelp": "Each total as a percentage of the winner’s",
+  "@standingsPercentageHelp": {
+    "description": "Help for the percentage column option."
+  },
+  "standingsTeam": "Team",
+  "@standingsTeam": {
+    "description": "Label of the team column option."
+  },
+  "standingsFlightDetailsF3J": "Adds flight time and landing points under each round score.",
+  "@standingsFlightDetailsF3J": {
+    "description": "Help for flight details in an F3J contest."
+  },
+  "standingsColTotal": "Total",
+  "@standingsColTotal": {
+    "description": "Total column heading."
+  },
+  "standingsReviewChipSemantic": "Screen only. Review open.",
+  "@standingsReviewChipSemantic": {
+    "description": "Accessibility label of the review chip."
+  },
+  "standingsRoundLabel": "Round {round}",
+  "@standingsRoundLabel": {
+    "description": "Dropdown label of a fully scored round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "standingsRoundColumn": "R{round}",
+  "@standingsRoundColumn": {
+    "description": "Round column heading.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "standingsColRaw": "Raw",
+  "@standingsColRaw": {
+    "description": "Raw score column heading."
+  },
+  "standingsReviewChip": "Review",
+  "@standingsReviewChip": {
+    "description": "Screen-only chip beside a pilot with an open review."
+  },
+  "standingsColPenalty": "Penalty",
+  "@standingsColPenalty": {
+    "description": "Penalty column heading."
+  },
+  "standingsDroppedLabel": "Dropped round, {score}",
+  "@standingsDroppedLabel": {
+    "description": "Accessibility label of a dropped round cell.",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "standingsColPctSemantic": "Percentage of winner",
+  "@standingsColPctSemantic": {
+    "description": "Accessibility label of the percentage column."
+  },
+  "standingsColTeam": "Team",
+  "@standingsColTeam": {
+    "description": "Team column heading."
+  },
+  "standingsProvHelpPartial": "Round {partial} is partly scored. Shows rounds up to the last with any score.",
+  "@standingsProvHelpPartial": {
+    "description": "Provisional help when a round is partly scored.",
+    "placeholders": {
+      "partial": {
+        "type": "int"
+      }
+    }
+  },
+  "standingsPilotClass": "Pilot class",
+  "@standingsPilotClass": {
+    "description": "Label of the pilot class column option."
+  },
+  "standingsColLineSemantic": "Line",
+  "@standingsColLineSemantic": {
+    "description": "Accessibility label of the flight detail column."
+  },
+  "standingsTableSemantics": "Overall Results, page {page}",
+  "@standingsTableSemantics": {
+    "description": "Accessibility label of a standings table page.",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "standingsFlightDetailsF5J": "Adds flight time, landing points and launch height under each round score.",
+  "@standingsFlightDetailsF5J": {
+    "description": "Help for flight details in an F5J contest."
+  },
+  "standingsColRawSemantic": "Raw score",
+  "@standingsColRawSemantic": {
+    "description": "Accessibility label of the raw score column."
+  },
+  "standingsProvHelpFull": "Only fully scored rounds (1 to {full}) are official.",
+  "@standingsProvHelpFull": {
+    "description": "Provisional help when some rounds are fully scored.",
+    "placeholders": {
+      "full": {
+        "type": "int"
+      }
+    }
+  },
+  "standingsColNo": "No.",
+  "@standingsColNo": {
+    "description": "Pilot number column heading."
+  },
+  "standingsProvHelpNone": "Shows rounds up to the last with any score.",
+  "@standingsProvHelpNone": {
+    "description": "Provisional help when no round is partly scored."
+  },
+  "standingsProvisional": "Provisional",
+  "@standingsProvisional": {
+    "description": "Label of the provisional option."
+  },
+  "standingsColClass": "Class",
+  "@standingsColClass": {
+    "description": "Pilot class column heading."
+  },
+  "standingsRoundSemantic": "Round {round}",
+  "@standingsRoundSemantic": {
+    "description": "Accessibility label of a round column.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "standingsColPct": "Pct",
+  "@standingsColPct": {
+    "description": "Percentage column heading."
+  },
+  "standingsScoreCell": "Score",
+  "@standingsScoreCell": {
+    "description": "Cell label of the flight detail column."
+  },
+  "standingsNoScore": "no score",
+  "@standingsNoScore": {
+    "description": "Accessibility label of an unscored round cell."
+  },
+  "standingsColNoSemantic": "Pilot number",
+  "@standingsColNoSemantic": {
+    "description": "Accessibility label of the pilot number column."
+  },
+  "standingsDetail": "Detail",
+  "@standingsDetail": {
+    "description": "Heading of the standings detail group."
+  },
+  "standingsFlightDetails": "Flight details",
+  "@standingsFlightDetails": {
+    "description": "Label of the flight details option."
+  },
+  "standingsColPilot": "Pilot",
+  "@standingsColPilot": {
+    "description": "Pilot column heading."
+  },
+  "standingsPenaltySub": "Deducted from total; not dropped",
+  "@standingsPenaltySub": {
+    "description": "Sub-line of the penalty column heading."
+  },
+  "standingsProvHelpNoFull": "No round is fully scored yet.",
+  "@standingsProvHelpNoFull": {
+    "description": "Provisional help when no round is fully scored."
+  },
+  "standingsRoundLabelPartial": "Round {round} (partly scored)",
+  "@standingsRoundLabelPartial": {
+    "description": "Dropdown label of a partly scored round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "standingsRoundColumnPartial": "R{round} partial",
+  "@standingsRoundColumnPartial": {
+    "description": "Round column heading for a partly scored round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "standingsRankCell": "Rank {place}",
+  "@standingsRankCell": {
+    "description": "Accessibility label of a pilot's rank cell.",
+    "placeholders": {
+      "place": {
+        "type": "int"
+      }
+    }
+  },
+  "standingsColRank": "Rank",
+  "@standingsColRank": {
+    "description": "Rank column heading."
+  },
+  "standingsKeyHeading": "Key",
+  "@standingsKeyHeading": {
+    "description": "Heading of the key line under the standings table."
+  },
+  "standingsStatusMoreRounds": "{count} more rounds are missing scores",
+  "@standingsStatusMoreRounds": {
+    "description": "Reason naming further rounds with missing scores.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "standingsKeyRoundsRange": "Rounds {from} to {to}",
+  "@standingsKeyRoundsRange": {
+    "description": "Rounds text for a range of rounds.",
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "standingsKeyNoScore": "— = no score",
+  "@standingsKeyNoScore": {
+    "description": "Key line for a no-score cell."
+  },
+  "standingsKeyTied": "Tied pilots share a rank",
+  "@standingsKeyTied": {
+    "description": "Key line when pilots are tied."
+  },
+  "standingsKeyPct": "Pct = total as % of the winner",
+  "@standingsKeyPct": {
+    "description": "Key line for the percentage column."
+  },
+  "standingsKeyFlightDetailsHeight": "Flight details: time m:ss, landing points, launch height; — = not recorded",
+  "@standingsKeyFlightDetailsHeight": {
+    "description": "Key line for flight details with height."
+  },
+  "standingsKeyRaw": "Raw = total plus dropped rounds",
+  "@standingsKeyRaw": {
+    "description": "Key line for the raw column."
+  },
+  "standingsKeyFlightDetails": "Flight details: time m:ss, landing points; — = not recorded",
+  "@standingsKeyFlightDetails": {
+    "description": "Key line for flight details without height."
+  },
+  "standingsIndicatorPenalty": " + Penalty",
+  "@standingsIndicatorPenalty": {
+    "description": "Suffix when the page also holds the penalty set."
+  },
+  "standingsKeyPartial": "R{round} partial: {partial}",
+  "@standingsKeyPartial": {
+    "description": "Key line for a partly scored round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "partial": {
+        "type": "String"
+      }
+    }
+  },
+  "standingsKeyPenalty": "Penalty: deducted from the total, not dropped",
+  "@standingsKeyPenalty": {
+    "description": "Key line for the penalty column."
+  },
+  "standingsStatusStale": "these results were calculated before the latest change to the scores, the configuration or the matrix.",
+  "@standingsStatusStale": {
+    "description": "Reason for stale results."
+  },
+  "standingsIndicator": "Pilots {start} to {end} · {rounds}",
+  "@standingsIndicator": {
+    "description": "Indicator of the pilots and rounds a page holds.",
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "standingsKeyRoundsNone": "No rounds",
+  "@standingsKeyRoundsNone": {
+    "description": "Rounds text when the page holds no round set."
+  },
+  "standingsKeyRoundsPenalty": "Penalty",
+  "@standingsKeyRoundsPenalty": {
+    "description": "Rounds text when the page holds only the penalty set."
+  },
+  "standingsContinuePage": "{text} continue on page {page}",
+  "@standingsContinuePage": {
+    "description": "Note that several rounds continue on a later page.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      },
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "standingsStatusReview": "{count} {count, plural, =1{pilot has}other{pilots have}} a score in review",
+  "@standingsStatusReview": {
+    "description": "Reason naming pilots with a score in review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "standingsStatusNotFinal": "some scores are not final yet.",
+  "@standingsStatusNotFinal": {
+    "description": "Reason for scores not yet final."
+  },
+  "standingsKeyDropped": "* = dropped round (shaded)",
+  "@standingsKeyDropped": {
+    "description": "Key line for a dropped round."
+  },
+  "standingsContinuesPage": "{text} continues on page {page}",
+  "@standingsContinuesPage": {
+    "description": "Note that one round continues on a later page.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      },
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "standingsStatusRoundMissing": "round {round} has {count} missing {count, plural, =1{score}other{scores}}",
+  "@standingsStatusRoundMissing": {
+    "description": "Reason naming a round with missing scores.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "standingsStatusProvisionalHint": " Turn off Provisional to print rounds 1 to {round} as Official.",
+  "@standingsStatusProvisionalHint": {
+    "description": "Hint to turn Provisional off.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "standingsDetailLanding": "Landing",
+  "@standingsDetailLanding": {
+    "description": "Flight-detail label for landing points."
+  },
+  "standingsStatusOpenScoring": "Open Scoring",
+  "@standingsStatusOpenScoring": {
+    "description": "Action that opens the Scoring page."
+  },
+  "standingsDetailTime": "Time",
+  "@standingsDetailTime": {
+    "description": "Flight-detail label for time."
+  },
+  "standingsDetailHeight": "Height",
+  "@standingsDetailHeight": {
+    "description": "Flight-detail label for launch height."
+  }
+}

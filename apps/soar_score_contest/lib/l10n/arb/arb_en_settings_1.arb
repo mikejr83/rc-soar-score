@@ -1,0 +1,187 @@
+{
+  "@@locale": "en",
+  "reportOptionsDescription": "Report options are remembered each time you change them. You can reset them all to the default.",
+  "@reportOptionsDescription": {
+    "description": "Explains the Report options card on the Settings page."
+  },
+  "timeZoneDescription": "Times shown to you in the app, such as when something was last saved or synced, use this time zone. Times pilots see always use the contest's own time zone. This follows your account.",
+  "@timeZoneDescription": {
+    "description": "Explains the Time zone card on the Settings page."
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Theme choice for the dark look."
+  },
+  "textSizeExtraLarge": "Extra large",
+  "@textSizeExtraLarge": {
+    "description": "Text size choice for the largest text."
+  },
+  "panelsResetSaveFailed": "The reset could not be saved. It applies until you close the app.",
+  "@panelsResetSaveFailed": {
+    "description": "Snackbar shown when the panel reset could not be stored on the device."
+  },
+  "textSizeLarge": "Large",
+  "@textSizeLarge": {
+    "description": "Text size choice for somewhat larger text."
+  },
+  "localeDescription": "Sets the language and how dates and numbers are written for you. This follows your account.",
+  "@localeDescription": {
+    "description": "Explains the locale card on the Settings page."
+  },
+  "localeLabel": "Language and format",
+  "@localeLabel": {
+    "description": "Label of the locale choice on the Settings page."
+  },
+  "localeDe": "German",
+  "@localeDe": {
+    "description": "Name of the de locale in the locale choice."
+  },
+  "localeDevice": "Use this device's language",
+  "@localeDevice": {
+    "description": "Choice that clears the preferred locale so the device decides."
+  },
+  "startupStarting": "Starting...",
+  "@startupStarting": {
+    "description": "Splash message on a normal start."
+  },
+  "startupSplashSwitch": "Show startup screen",
+  "@startupSplashSwitch": {
+    "description": "Label of the switch that turns the startup splash on or off."
+  },
+  "reportOptionsResetSaveFailed": "The reset could not be saved.",
+  "@reportOptionsResetSaveFailed": {
+    "description": "Snackbar shown when the report options reset could not be stored on the device."
+  },
+  "reportOptionsResetButton": "Reset report options",
+  "@reportOptionsResetButton": {
+    "description": "Button that brings every report's options back to their defaults."
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Theme choice for the light look."
+  },
+  "textSizeSaveFailed": "The text size could not be saved. It applies until you close the app.",
+  "@textSizeSaveFailed": {
+    "description": "Snackbar shown when the chosen text size could not be stored on the device."
+  },
+  "startupInitializing": "Initializing system...",
+  "@startupInitializing": {
+    "description": "Splash message on the first run, while the local database is created."
+  },
+  "panelsDescription": "Panels you hide or minimize, such as the matrix summary, stay that way on this device for your account, in every contest.",
+  "@panelsDescription": {
+    "description": "Explains the Panels card on the Settings page."
+  },
+  "appearanceHeading": "Appearance",
+  "@appearanceHeading": {
+    "description": "Heading of the Settings card that picks the light or dark look."
+  },
+  "localeEnUs": "English (United States)",
+  "@localeEnUs": {
+    "description": "Name of the en-US locale in the locale choice."
+  },
+  "startupSplashDescription": "Takes effect the next time the app starts.",
+  "@startupSplashDescription": {
+    "description": "Explains the startup screen switch on the Settings page."
+  },
+  "localeIt": "Italian",
+  "@localeIt": {
+    "description": "Name of the it locale in the locale choice."
+  },
+  "themeSaveFailed": "The theme could not be saved. It applies until you close the app.",
+  "@themeSaveFailed": {
+    "description": "Snackbar shown when the chosen theme could not be stored on the device."
+  },
+  "reportOptionsResetDone": "Report options are back to their defaults.",
+  "@reportOptionsResetDone": {
+    "description": "Snackbar shown after the report options were reset."
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "Theme choice that follows the device's light or dark setting."
+  },
+  "textSizePreview": "Sample: Round 3, Group B, Pilot 12",
+  "@textSizePreview": {
+    "description": "A line of sample text on the Text size card, shown at the chosen size."
+  },
+  "localeHeading": "Language and formats",
+  "@localeHeading": {
+    "description": "Heading of the Settings card that sets the preferred locale."
+  },
+  "appearanceDescription": "Choose a light or dark look, or follow your device. This is saved on this device for your account and is not shared with other devices.",
+  "@appearanceDescription": {
+    "description": "Explains the Appearance card on the Settings page."
+  },
+  "textSizeDefault": "Default",
+  "@textSizeDefault": {
+    "description": "Text size choice that keeps the app's own sizes."
+  },
+  "localeFr": "French",
+  "@localeFr": {
+    "description": "Name of the fr locale in the locale choice."
+  },
+  "panelsHeading": "Panels",
+  "@panelsHeading": {
+    "description": "Heading of the Settings card that resets hidden or minimized panels."
+  },
+  "startupUpdating": "Updating system...",
+  "@startupUpdating": {
+    "description": "Splash message after an app update, while the local database is upgraded."
+  },
+  "localeEs": "Spanish",
+  "@localeEs": {
+    "description": "Name of the es locale in the locale choice."
+  },
+  "timeZoneDeviceButton": "Use this device's time zone",
+  "@timeZoneDeviceButton": {
+    "description": "Button that clears the preferred time zone so the device decides."
+  },
+  "textSizeHeading": "Text size",
+  "@textSizeHeading": {
+    "description": "Heading of the Settings card that picks how large text is."
+  },
+  "panelsResetButton": "Reset panels to defaults",
+  "@panelsResetButton": {
+    "description": "Button that brings back every hidden or minimized panel."
+  },
+  "timeZoneFollowsDevice": "Following this device.",
+  "@timeZoneFollowsDevice": {
+    "description": "Shown on the Time zone card when no preferred zone is set."
+  },
+  "startupSplashSaveFailed": "The setting could not be saved. It stays as it was.",
+  "@startupSplashSaveFailed": {
+    "description": "Shown under the startup screen switch when saving the choice fails."
+  },
+  "reportOptionsHeading": "Report options",
+  "@reportOptionsHeading": {
+    "description": "Heading of the Settings card that resets the report viewer's remembered options."
+  },
+  "timeZoneHeading": "Time zone",
+  "@timeZoneHeading": {
+    "description": "Heading of the Settings card that sets the preferred time zone."
+  },
+  "panelsResetDone": "Panels are back to their defaults.",
+  "@panelsResetDone": {
+    "description": "Snackbar shown after the panels were reset."
+  },
+  "timeZoneSaveFailed": "The time zone could not be saved. It applies until you close the app.",
+  "@timeZoneSaveFailed": {
+    "description": "Snackbar shown when the preferred time zone could not be stored."
+  },
+  "startupSplashHeading": "Startup screen",
+  "@startupSplashHeading": {
+    "description": "Heading of the Settings card for the startup splash."
+  },
+  "textSizeDescription": "Make text larger on this device. This is saved for your account and is not shared with other devices. Your device's own text size setting still applies on top.",
+  "@textSizeDescription": {
+    "description": "Explains the Text size card on the Settings page."
+  },
+  "localeSaveFailed": "The language could not be saved. It applies until you close the app.",
+  "@localeSaveFailed": {
+    "description": "Snackbar shown when the preferred locale could not be stored."
+  },
+  "preferencesNeedSignIn": "Sign in to keep this on your account. It applies until you close the app.",
+  "@preferencesNeedSignIn": {
+    "description": "Snackbar shown when a preference was changed while signed out, so it cannot be stored on an account."
+  }
+}
