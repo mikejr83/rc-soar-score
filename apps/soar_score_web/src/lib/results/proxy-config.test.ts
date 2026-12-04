@@ -142,15 +142,35 @@ describe("locale routes", () => {
     expect(html).toContain('href="/results/contests?name=Open"');
     expect(html).toContain('href="/es/results/contests?name=Open"');
 
-    const unsupported = await fetch(`${site}/fr`);
+    const unsupported = await fetch(`${site}/pt`);
     expect(unsupported.status).toBe(404);
   });
 
-  it("keeps legacy redirects in Spanish", async () => {
+  it("serves the new languages and links to them from the picker", async () => {
+    for (const [locale, title, name] of [
+      ['de', 'Punktwertung, die mit dem Feld Schritt hält.', 'Deutsch'],
+      ['fr', 'Un système de notation qui suit le groupe.', 'Français'],
+      ['it', 'Un sistema di punteggio che sta al passo con il gruppo.', 'Italiano'],
+    ]) {
+      const response = await fetch(`${site}/${locale}`);
+      const html = await response.text();
+      expect(response.status).toBe(200);
+      expect(html).toContain(`<html lang="${locale}"`);
+      expect(html).toContain(title);
+      expect(html).toContain(name);
+      expect(html).toContain(`href="/${locale}"`);
+    }
+  });
+
+  it("keeps legacy redirects in each language", async () => {
     const help = await fetch(`${site}/es/help`);
     expect(new URL(help.url).pathname).toBe('/es/docs');
 
     const competitions = await fetch(`${site}/es/docs/competitions`);
     expect(new URL(competitions.url).pathname).toBe('/es/docs/getting-started-contests');
+
+    expect(new URL((await fetch(`${site}/de/help`)).url).pathname).toBe('/de/docs');
+    expect(new URL((await fetch(`${site}/fr/results`)).url).pathname).toBe('/fr/results/contests');
+    expect(new URL((await fetch(`${site}/it/docs/competitions`)).url).pathname).toBe('/it/docs/getting-started-contests');
   });
 }, 30_000);
