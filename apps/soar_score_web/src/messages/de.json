@@ -1,0 +1,166 @@
+{
+  "common": {
+    "loading": "Laden…",
+    "notFound": "Seite nicht gefunden"
+  },
+  "hero": {
+    "title": "Punktwertung, die mit dem Feld Schritt hält.",
+    "lede": "RC Soar Score steuert den gesamten Wetbewerbstag im Funksegelflug: Event einrichten, Startmatrix erstellen, jeden Flug bewerten und Ranglisten veröffentlichen, die Piloten zwischen den Runden auf dem Handy aufrufen.",
+    "findContest": "Wetbewerb finden",
+    "runAContest": "Wetbewerb ausrichten",
+    "contestApp": "die Wetbewerbs-App",
+    "facts": {
+      "disciplines": {
+        "label": "Disziplinen",
+        "value": "Zuerst F5J, weitere folgen"
+      },
+      "runsOn": {
+        "label": "Lauft auf",
+        "value": "Im Web oder offline auf Windows"
+      },
+      "results": {
+        "label": "Ergebnisse",
+        "value": "Öffentlich, Runde für Runde"
+      },
+      "copy": {
+        "label": "Texte",
+        "value": "Entwurf, Prüfung ausstehend (#165)"
+      }
+    }
+  },
+  "closingCta": {
+    "nextRound": "NÄCHSTE RUNDE",
+    "title": "Bereit, wenn der Wind es will.",
+    "ledeIntro": "RC Soar Score ist kostenlos und ",
+    "openSource": "Open Source",
+    "github": "GitHub",
+    "ledeOutro": ", entwickelt von Menschen, die fliegen. Richtet den nächsten F5J-Tag eures Vereins damit aus oder verfolgt einen Wetbewerb, wenn seine Ergebnisse veröffentlicht sind.",
+    "runAContest": "Wetbewerb ausrichten",
+    "findAContest": "Wetbewerb finden",
+    "contestApp": "die Wetbewerbs-App"
+  },
+  "help": {
+    "eyebrow": "Vorflugprüfung",
+    "title": "Antworten, bevor du fragst.",
+    "lede": "Kurze Anleitungen für jede Rolle im Wetbewerb. Wenn sie es nicht abdecken, macht es die Support-Seite.",
+    "topics": {
+      "director": {
+        "who": "Leiter",
+        "title": "Start für Wetbewerbsleiter",
+        "copy": "Von einem leeren Wetbewerb bis zu veröffentlichten Ergebnissen, im Web oder offline."
+      },
+      "pilot": {
+        "who": "Pilot",
+        "title": "Hilf mir, meine Punktzahl einzutragen",
+        "copy": "Deinen Flug vom Handy eingeben und was die Optionen des Leiters verändern."
+      },
+      "accounts": {
+        "who": "Alle",
+        "title": "Brauche ich ein Konto?",
+        "copy": "Wer eines braucht, wer nicht und wie man sich registriert."
+      },
+      "results": {
+        "who": "Alle",
+        "title": "Wetbewerbe und Ergebnisse finden",
+        "copy": "Einen Wetbewerb suchen und die drei Ergebnisansichten lesen."
+      }
+    },
+    "support": "Support anfragen",
+    "allDocs": "Alle Dokumentation"
+  },
+  "scoreAnatomy": {
+    "eyebrow": "Anatomie einer Punktzahl",
+    "title": "Jeder Punkt, erklärt.",
+    "lede": "Ein F5J-Flug wird aus drei Dingen bewertet, und die Website zeigt jedes davon, damit ein Pilot genau sehen kann, wo die Punkte geblieben sind.",
+    "parts": {
+      "flightTime": {
+        "label": "Flugzeit",
+        "call": "Zwei Sekunden in der Hand.",
+        "copy": "Punkte für jede geflogene Sekunde, bis zur Arbeitszeit; danach beginnt die Strafe."
+      },
+      "landing": {
+        "label": "Landung",
+        "call": "Auf dem Punkt.",
+        "copy": "Bonuspunkte nach Abstand zum Punkt, aus der Landungstabelle des Wetbewerbs."
+      },
+      "launchHeight": {
+        "label": "Starthöhe",
+        "call": "Ein niedriger Start, günstig erkauft.",
+        "copy": "0,5 Punkte pro Meter Starthöhe und drei Punkte pro Meter über 200 m. Niedrigere Starts kosten weniger."
+      }
+    },
+    "note": "Punktzahlen werden innerhalb einer Fluggruppe normalisiert, sodass der beste Flug der Gruppe 1000 Punkte bekommt und der Rest einen Anteil davon. ",
+    "readF5j": "F5J-Schnellreferenz lesen",
+    "place": {
+      "eyebrow": "Dein Platz nach Runde 4",
+      "behind": "Die besten drei von vier Runden zählen. 12,6 Punkte hinter dem 1. Platz.",
+      "roundsLabel": "Rundenpunktzahlen",
+      "dropped": "(gestrichen)",
+      "example": "Beispielwerte"
+    }
+  },
+  "flightPlan": {
+    "eyebrow": "Flugplan",
+    "title": "Ein Wetbewerbtag, von Anfang bis Ende.",
+    "legs": {
+      "configure": {
+        "title": "Einrichten",
+        "copy": "Disziplin, Bewertungsoptionen, Streichregeln und Landungstabelle wählen. Die Wetbewerboptionen werden beim Einrichten erklärt."
+      },
+      "register": {
+        "title": "Anmelden",
+        "copy": "Piloten und deren Daten aus der eigenen Liste hinzufügen. Teams bilden, wenn es das Format erlaubt."
+      },
+      "matrix": {
+        "title": "Startmatrix erstellen",
+        "copy": "Setzgruppen, damit jeder Pilot jeden Gegner etwa genauso oft trifft, oder ein reines Los. Als Flugmatrix ausgedruckt, damit jeder Pilot seine Gruppe kennt."
+      },
+      "fly": {
+        "title": "Fliegen und bewerten",
+        "copy": "Beauftragte tragen Punkte pro Gruppe ein, oder Piloten tragen ihre eigenen ein und der Leiter prüft sie. Wiederaufnahmen und Strafen werden behandelt, nicht verfälscht."
+      },
+      "publish": {
+        "title": "Veröffentlichen",
+        "copy": "Ranglisten erscheinen auf dieser Seite Runde für Runde. Gesamtergebnisse bis zum letzten Flug verstecken, wenn du die Spannung willst."
+      }
+    }
+  },
+  "stations": {
+    "eyebrow": "Die Steuerbrücke",
+    "title": "Eine Suite, drei Stationen.",
+    "lede": "Jede Person bei einem Wetbewerb bekommt den Bildschirm für ihre Aufgabe. Alle lesen und schreiben denselben Wetbewerb, damit niemand Zahlen zweimal kopiert.",
+    "status": {
+      "coming": "Demnächst"
+    },
+    "director": {
+      "role": "Wetbewerbsleiter",
+      "title": "Wetbewerbsverwaltung",
+      "copy": "Wetbewerb erstellen, Regeln festlegen, Piloten und Teams anmelden, Startmatrix ziehen, offizielle Punktzahlen eingeben und veröffentlichen. Im Browser oder auf einem Windows-Laptop ohne Empfang am Feld. Der Windows-Build ist eine Alpha.",
+      "links": {
+        "runAContest": {
+          "label": "Wetbewerb ausrichten",
+          "external": "die Wetbewerbs-App"
+        },
+        "windowsAlpha": {
+          "label": "Windows-Alpha-Download",
+          "external": "die GitHub-Release-Seite"
+        }
+      }
+    },
+    "pilot": {
+      "role": "Pilot und Helfer",
+      "title": "Eigenbewertung",
+      "copy": "Deinen eigenen Flug vom Handy eingeben: Zeit, Landung, Starthöhe. Die vorläufigen Punktzahlen deiner Gruppe sehen, wenn sie eintreffen, und deinen Platz, sobald die Runde erfasst ist. Dort kommst du über die Einladung deines Leiters hin."
+    },
+    "public": {
+      "role": "Alle",
+      "title": "Öffentliche Ergebnisse",
+      "copy": "Gesamtranglisten, Teamwertungen und jede Fluggruppe, zu jedem Rundstand. Kein Konto nötig. Einen Wetbewerbs-Link teilen und er bleibt korrekt, während Runden veröffentlicht werden.",
+      "links": {
+        "findAContest": {
+          "label": "Wetbewerb finden"
+        }
+      }
+    }
+  }
+}

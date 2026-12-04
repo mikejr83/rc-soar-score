@@ -1,0 +1,166 @@
+{
+  "common": {
+    "loading": "Caricamento…",
+    "notFound": "Pagina non trovata"
+  },
+  "hero": {
+    "title": "Un sistema di punteggio che sta al passo con il gruppo.",
+    "lede": "RC Soar Score gestisce l'intera giornata di gara di planerismo a radiocomando: configura l'evento, estrae la matrice, valuta ogni volo e pubblica le classifiche che i piloti consultano sul telefono tra le manche.",
+    "findContest": "Trova una gara",
+    "runAContest": "Organizza una gara",
+    "contestApp": "l'app di gara",
+    "facts": {
+      "disciplines": {
+        "label": "Discipline",
+        "value": "Prima F5J, altre in arrivo"
+      },
+      "runsOn": {
+        "label": "Funziona su",
+        "value": "Il web, o offline su Windows"
+      },
+      "results": {
+        "label": "Risultati",
+        "value": "Pubblici, manche per manche"
+      },
+      "copy": {
+        "label": "Testi",
+        "value": "Bozza, in attesa di revisione (#165)"
+      }
+    }
+  },
+  "closingCta": {
+    "nextRound": "MANCA PROSSIMA",
+    "title": "Pronto quando c'è vento.",
+    "ledeIntro": "RC Soar Score è gratuita e ",
+    "openSource": "open source",
+    "github": "GitHub",
+    "ledeOutro": ", creata da persone che volano. Organizza il prossimo giorno F5J del tuo club con essa, oppure segui una gara una volta pubblicati i suoi risultati.",
+    "runAContest": "Organizza una gara",
+    "findAContest": "Trova una gara",
+    "contestApp": "l'app di gara"
+  },
+  "help": {
+    "eyebrow": "Controllo pre-volo",
+    "title": "Risposte prima che tu le chieda.",
+    "lede": "Guide brevi per ogni ruolo in gara. Se non la coprono, lo fa la pagina di supporto.",
+    "topics": {
+      "director": {
+        "who": "Direttore",
+        "title": "Guida al via per il direttore di gara",
+        "copy": "Da una gara vuota ai risultati pubblicati, sul web o offline."
+      },
+      "pilot": {
+        "who": "Pilota",
+        "title": "Aiutami a inserire il mio punteggio",
+        "copy": "Inserire il proprio volo dal telefono e cosa cambiano le opzioni del direttore."
+      },
+      "accounts": {
+        "who": "Tutti",
+        "title": "Ho bisogno di un account?",
+        "copy": "Chi ne ha bisogno, chi no, e come registrarsi."
+      },
+      "results": {
+        "who": "Tutti",
+        "title": "Trovare gare e risultati",
+        "copy": "Cercare una gara e leggere le tre viste dei risultati."
+      }
+    },
+    "support": "Richiedi supporto",
+    "allDocs": "Tutta la documentazione"
+  },
+  "scoreAnatomy": {
+    "eyebrow": "Anatomia di un punteggio",
+    "title": "Ogni punto, spiegato.",
+    "lede": "Un volo F5J viene valutato su tre cose, e il sito mostra ciascuna, in modo che un pilota possa vedere esattamente dove sono andati i punti.",
+    "parts": {
+      "flightTime": {
+        "label": "Tempo di volo",
+        "call": "Due secondi in tasca.",
+        "copy": "Punti per ogni secondo volato, fino al tempo utile; oltre, inizia la penalità."
+      },
+      "landing": {
+        "label": "Atterraggio",
+        "call": "Sul punto.",
+        "copy": "Punti bonus in base alla distanza dal punto, dalla tabella di atterraggio della gara."
+      },
+      "launchHeight": {
+        "label": "Altezza di lancio",
+        "call": "Un lancio basso, comprato a buon mercato.",
+        "copy": "Mezzo punto per metro di altezza di lancio, e tre punti per metro oltre i 200 m. Lanci più bassi costano meno."
+      }
+    },
+    "note": "I punteggi sono normalizzati all'interno di un gruppo di volo, così il miglior volo del gruppo vale 1000 e gli altri una quota di esso. ",
+    "readF5j": "Leggi la mini guida F5J",
+    "place": {
+      "eyebrow": "La tua posizione dopo la manche 4",
+      "behind": "Contano le migliori tre delle quattro manche. 12,6 punti dietro al 1º.",
+      "roundsLabel": "Punteggi per manche",
+      "dropped": "(scartata)",
+      "example": "Numeri di esempio"
+    }
+  },
+  "flightPlan": {
+    "eyebrow": "Piano di volo",
+    "title": "Una giornata di gara, dall'inizio alla fine.",
+    "legs": {
+      "configure": {
+        "title": "Configura",
+        "copy": "Scegli la disciplina, le opzioni di punteggio, le regole di scarto e la tabella di atterraggio. Le opzioni di gara vengono spiegate mentre le configuri."
+      },
+      "register": {
+        "title": "Registra",
+        "copy": "Aggiungi i piloti e i loro dati dalla tua lista. Crea squadre se il formato ne ha."
+      },
+      "matrix": {
+        "title": "Estrai la matrice",
+        "copy": "Gruppi con semi, così ogni pilota incontra ogni rivale circa con la stessa frequenza, o un sorteggio semplice. Stampato come matrice di volo, così ogni pilota conosce il suo gruppo."
+      },
+      "fly": {
+        "title": "Vola e valuta",
+        "copy": "Gli ufficiali inseriscono i punteggi per gruppo, o i piloti inseriscono i propri e il direttore li controlla. I re-voli e le penalità sono gestiti, non truccati."
+      },
+      "publish": {
+        "title": "Pubblica",
+        "copy": "Le classifiche arrivano su questo sito manche per manche. Nascondi i risultati generali fino al volo finale, se vuoi la suspense."
+      }
+    }
+  },
+  "stations": {
+    "eyebrow": "Il ponte di comando",
+    "title": "Un'unica suite, tre postazioni.",
+    "lede": "Ogni persona in una gara ottiene lo schermo per il suo compito. Tutti leggono e scrivono la stessa gara, così nessuno copia i numeri due volte.",
+    "status": {
+      "coming": "In arrivo"
+    },
+    "director": {
+      "role": "Direttore di gara",
+      "title": "Amministrazione della gara",
+      "copy": "Crea la gara, imposta le regole, registra piloti e squadre, estrae la matrice, inserisce i punteggi ufficiali e pubblica. Nel browser, o su un portatile Windows senza segnale sul campo. La versione Windows è un alpha.",
+      "links": {
+        "runAContest": {
+          "label": "Organizza una gara",
+          "external": "l'app di gara"
+        },
+        "windowsAlpha": {
+          "label": "Download dell'alpha Windows",
+          "external": "la pagina delle release su GitHub"
+        }
+      }
+    },
+    "pilot": {
+      "role": "Pilota e assistente",
+      "title": "Autovalutazione",
+      "copy": "Inserisci il tuo volo dal telefono: tempo, atterraggio, altezza di lancio. Vedi i punteggi preliminari del tuo gruppo man mano che arrivano, e la tua posizione una volta inserita la manche. Arriverai lì dall'invito che il tuo direttore invia."
+    },
+    "public": {
+      "role": "Tutti",
+      "title": "Risultati pubblici",
+      "copy": "Classifiche generali, punteggi delle squadre e ogni gruppo di volo, a qualsiasi manche. Nessun account necessario. Condividi un link a una gara e resta corretto man mano che le manche vengono pubblicate.",
+      "links": {
+        "findAContest": {
+          "label": "Trova una gara"
+        }
+      }
+    }
+  }
+}
