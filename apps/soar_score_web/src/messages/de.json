@@ -754,5 +754,147 @@
       "title": "Weiterlesen",
       "body": "<advancedConfiguration>Erweiterte Turnierkonfiguration</advancedConfiguration> ist die nächste Lektüre: das Zeichnen der Matrix, die Wertung und das Veröffentlichen."
     }
+  },
+  "contestMatrix": {
+    "title": "Konturnetz",
+    "description": "Referenzdokumentation zur Konturnetzseite.",
+    "eyebrow": "<b>Leiter:in</b> · Referenz",
+    "lede": "Das Konturnetz ist der Flugplan deines Turniers. Pro Runde teilt es deine Wertungspiloten in Gruppen ein, die zusammen fliegen. Auf der Konturnetzseite zeichnen du diesen Plan zum ersten Mal, prüfst, wie fair die Ziehung ist, fügst Runden hinzu, während das Turnier wächst, ziehst die noch nicht bewerteten Runden neu und verschiebst einen Piloten, wo es die Regeln erlauben.",
+    "page": {
+      "title": "Die Seite",
+      "body": "Die Seite hat zwei Zustände, bestimmt davon, ob ein Netz bereits gezeichnet wurde. Solange du nicht gezeichnet hast, zeigt sie einen Leerzustand und das Formular für die erste Ziehung. Existiert ein Netz, verschwindet das Formular und die Seite dient vor allem dem Lesen: das Raster, die Fairness-Zusammenfassung und die Aktionen, um Runden hinzuzufügen oder neu zu ziehen.",
+      "figure": {
+        "caption": "Ein abgeschlossenes Flugnetz mit einem durchschnittlichen Ziehungsergebnis.",
+        "alt": "Ein abgeschlossenes Flugnetz."
+      }
+    },
+    "drawing": {
+      "title": "Erstes Netz zeichnen",
+      "intro": "Solange kein Netz gezeichnet wurde, zeigt die Seite das Ziehungsformular. Du gibst zwei Zahlen ein: die Anzahl der Runden und die Gruppen pro Runde. Beide werden vorbefüllt mit den Werten, die du in den Ziehungsoptionen des „Neues-Turnier-Assistenten“ oder auf der Konfigurationsseite festgelegt hast, und eine Notiz unter jedem Feld sagt, woher der Wert kam, z. B. „Aus der Turnierkonfiguration: 6 Runden“.",
+      "prefilled": "Die vorbefüllten Werte sind Planungswerte, keine festen. Du kannst jedes Feld bearbeiten; weicht ein Feld vom vorgeschlagenen Wert ab, ändert sich die Notiz und bietet ein Zurücksetzen darauf an.",
+      "sizes": "Unter dem Gruppenfeld zeigt das Formular die resultierenden Gruppengrößen, z. B. „3 Gruppen: 7, 7, 6 Piloten“. Es warnt, wenn eine Gruppe auf weniger als zwei Piloten käme. Ist Team-Schutz aktiv, zeigt es auch die Mindestanzahl an Gruppen.",
+      "figures": {
+        "caption": "Die Konturnetzseite, bevor eine Ziehung durchgeführt wurde.",
+        "notDrawn": {
+          "alt": "Das Formular für die erste Ziehung.",
+          "caption": "Das Formular, bevor eine Ziehung durchgeführt wurde."
+        },
+        "prefilled": {
+          "alt": "Das Formular für die erste Ziehung mit vorbefüllten Werten.",
+          "caption": "Das Formular mit vorbefüllten Werten."
+        }
+      },
+      "settingsIntro": "Die Einstellungen aus der Turnierkonfiguration werden nur-lesbar angezeigt, jede mit einem Link, sie in der Konfiguration zu ändern:",
+      "settings": {
+        "teamProtection": "Team-Schutz (an oder aus)",
+        "drawMode": "Ziehungsmodus (Mann gegen Mann oder gesäte Mann gegen Mann)",
+        "backToBack": "Direktfolgende Flüge (erlaubt oder vermieden)",
+        "laneMode": "Bahnmodus (keine oder zufällig)",
+        "pilotsInDraw": "Piloten in der Ziehung (nur Wertungspiloten, Nichtfliegende ausgeschlossen)",
+        "configRevision": "Die Konfigurationsrevision"
+      },
+      "seeded": "In einem gesäten Turnier werden die Vorrunden zuerst gezeichnet. Die gesäten Runden kommen später, eine nach der anderen, aus den Vorrunden-Ergebnissen; die Seite zeigt eine Statuszeile, die angibt, wie viele Vorrundenflüge noch einen Wert benötigen, bevor die nächste gesäte Runde gezeichnet werden kann.",
+      "advanced": "Der Abschnitt <strong>Erweitert</strong> ist standardmäßig zusammengeklappt. Er enthält das Zufallsseed (leer lassen und der Server wählt eines; dasselbe Seed mit denselben Einstellungen ergibt immer dasselbe Netz), die Versuche pro Runde (Gruppierungen, die der Server probiert; mehr Versuche können die Fairness verbessern) und die Seedanzahl (unabhängige Startläufe, die der Server fährt, mit dem fairsten Ergebnis).",
+      "drawConfirm": "Drückst du <strong>Netz zeichnen</strong>, öffnet sich eine Bestätigung, die Piloten, Runden und Gruppen nennt sowie die Konfigurationsrevision. Die Turner-Nummern der Piloten werden durch diese Ziehung vergeben und das Netz kann nicht rückgängig gemacht werden — unbewertete Runden können danach neu gezeichnet werden.",
+      "confirmFigure": {
+        "caption": "Der Bestätigungsverlauf vor der ersten Netz-Ziehung.",
+        "alt": "Der Bestätigungsverlauf für die Netz-Ziehung."
+      },
+      "fail": "Eine fehlgeschlagene Ziehung ändert nie die Seite und verliert nie deine Werte. Lehnt der Server die Einstellungen ab, wird die Meldung im Formular angezeigt; ist der Server nicht erreichbar oder hat sich das Turnier in der Zwischenzeit geändert, bietet ein Hinweisbanner an, es erneut zu versuchen oder neu zu laden.",
+      "notAllowed": "Ist eine Ziehung nicht erlaubt, bleibt das Formular sichtbar, aber deaktiviert, mit dem Grund neben der Schaltfläche: das Turnier ist gesperrt, das Turnier ist abgeschlossen, es gibt weniger als zwei Wertungspiloten oder die Konfiguration hat ein Problem (benannt, mit einem Link zum Beheben)."
+    },
+    "grid": {
+      "title": "Das Netz-Raster",
+      "grid": "Ist es gezeichnet, zeigt die Seite das Netz als Raster: eine Spalte pro Runde, die Gruppen dieser Runde in der Spalte übereinander und die Größe jeder Gruppe in ihrer Kopfzeile. Jeder Wertungspilot erscheint genau einmal pro Runde; nicht fliegende Teilnehmer erscheinen nie.",
+      "rows": "Jede Pilotenzeile zeigt die Pilotennummer, das Team-Abzeichen, den Namen und die Bahn, wenn der Bahnmodus zufällig ist. Teams sind mit einer Farbe und einem Buchstabenschild markiert; ab dem dreizehnten Team werden die Markierungen konturiert, damit die Buchstaben lesbar bleiben.",
+      "headings": "Jeder Rundenkopf zeigt den Status der Runde mit Icon und Text — nicht geflogen, in Arbeit, bewertet oder abgesagt — plus eine Prüfung, dass jeder Wertungspilot in dieser Runde genau einmal fliegt. Eine gesperrte Runde zeigt ein Schloss-Icon, und eine Runde, nach der ein Rundenergebnis fallen gelassen wird, trägt einen Kennzeichen für das Fallenlassen.",
+      "figure": {
+        "caption": "Ein abgeschlossenes Flugnetz mit einem durchschnittlichen Ziehungsergebnis.",
+        "alt": "Ein abgeschlossenes Flugnetz."
+      }
+    },
+    "inspecting": {
+      "title": "Die Ziehung prüfen",
+      "highlight": {
+        "title": "Pilot hervorheben",
+        "body": "Wählst du einen Piloten aus — antippen oder Klick auf seine Zeile, oder per Tastatur — werden alle dessen Vorkommen über das ganze Turnier hervorgehoben. Neben dem Raster öffnet sich ein Panel (auf schmalen Bildschirmen darunter), das zeigt, in welcher Runde der Pilot fliegt, die Gegner nach Häufigkeit der Begegnungen aufgelistet (Wiederholungen sind markiert) und die Piloten, auf die der ausgewählte nie trifft. Diese letzte Liste ist der Weg, Lücken in der Ziehung zu erkennen. Wähle den Piloten erneut aus oder drücke Esc, um die Hervorhebung zu entfernen.",
+        "figure": {
+          "caption": "Ein ausgewählter Pilot zeigt, wie oft er gegen andere Piloten im Turnier fliegt.",
+          "alt": "Der ausgewählte Pilot im Netz."
+        }
+      },
+      "findFilter": {
+        "title": "Suchen und Filtern",
+        "search": "Die Suchleiste findet einen Piloten nach Name oder Nummer. Sie zeigt an, wie viele Piloten passen, und die Schaltfläche <strong>Zum ersten</strong> scrollt das Raster zur ersten Treffer. Wenn keiner passt, sagt sie es.",
+        "allTeams": "Die Schaltfläche <strong>Alle Teams</strong> filtert das Raster auf ein einzelnes Team, damit du siehst, wo jedes seiner Mitglieder fliegt. Die Schaltfläche zeigt das Team, auf das gefiltert wird, und eine Löschen-Schaltfläche kehrt zu allen Teams zurück."
+      },
+      "fairness": {
+        "title": "Fairness-Zusammenfassung",
+        "intro": "Die Fairness-Zusammenfassung sitzt über dem Raster und beantwortet auf einen Blick die Frage „Ist diese Ziehung gut?“. Sie ist auf eine einzige Zeile zusammengeklappt, bis du sie aufklappst.",
+        "score": "Die Fairness-Punktzahl ist ein Prozentsatz mit einer Skala daneben: 0 % ist der Durchschnitt zufälliger Ziehungen, 100 % ist das bestmögliche — jeder Pilot fliegt gegen jeden anderen Piloten genau gleich oft. Ein Tag kennzeichnet die Ziehung als gut, durchschnittlich oder schlecht. Daneben stehen die Kennzahlen:",
+        "figures": {
+          "unmet": "<strong>Nicht bestrittene Gegner</strong> — Pilotenpaare, die sich nie begegnen",
+          "maxRepeats": "<strong>Max. Wiederholungen</strong> — die meisten Begegnungen eines einzelnen Paares",
+          "laneUniformity": "<strong>Bahngleichheit</strong> — wie gleichmäßig Bahnen verteilt werden, wenn Bahnen genutzt werden; niedriger ist gleichmäßiger"
+        },
+        "histogram": "Ein kleines Histogramm zeigt, wie viele Pilotenpaare sich 0, 1, 2 oder 3+ mal begegnen, und die mittlere absolute Abweichung wird als Sekundärkennzahl angegeben. <strong>Ziehungsdetails</strong> aufzuklappen zeigt die Referenzdaten der Ziehung: die Netzrevision, die Konfigurationsrevision, den Algorithmus, das Zufallsseed (kopierbar, damit dieselbe Ziehung reproduziert werden kann) und wann das Netz gezeichnet wurde.",
+        "callout": {
+          "label": "Interessante Tatsache",
+          "text": "Der Algorithmus zur Erzeugung der Ziehung wurde wiederholt getestet. Während der Tests stellte ich fest, dass für Turniere mit 15 bis 20 Piloten und 3 oder 4 Gruppen pro Runde mindestens 8 Runden nötig waren, um eine faire Verteilung der Paarungen unter den Piloten sicherzustellen."
+        },
+        "figure": {
+          "caption": "Die aufgefaltete Fairness-Zusammenfassung mit Punktzahl, Kennzahlen und dem Paarungshistogramm",
+          "alt": "Der aufgefaltete Kopfbereich auf der Konturnetzseite."
+        }
+      }
+    },
+    "addingRounds": {
+      "title": "Runden hinzufügen und neu ziehen",
+      "intro": "Zwei Aktionen sitzen über dem Raster: <strong>Runden hinzufügen</strong> und <strong>Unbewertete Runden neu ziehen</strong>.",
+      "addRounds": {
+        "title": "Runden hinzufügen",
+        "body": "Runden hinzuzufügen führt das Netz nach seiner letzten Runde fort. Piloten, die sich bereits begegnet sind, bleiben getrennt, wie bei der ersten Ziehung, und die Fairness-Zusammenfassung zählt jede Runde. Zurückgezogene Piloten werden nicht gezeichnet."
+      },
+      "redraw": {
+        "title": "Unbewertete Runden neu ziehen",
+        "body": "Ein Neuziehen startet an der ersten Runde nach der letzten mit Werten und ersetzt alles Unbewertete — also, wenn noch nichts bewertet wurde, ersetzt es das ganze Netz. Runden mit Werten werden nie berührt, und frühere Runden bleiben wie sie sind und zählen weiterhin für wen wem begegnet ist. Ersetzte Runden können nicht wiederhergestellt werden.",
+        "seed": "Jedes Neuziehen verwendet ein neues Zufallsseed, außer du setzt eines unter Erweitert, daher gibt ein zweites Neuziehen eine andere Ziehung. Gibst du weniger Runden ein, als unbewertete vorhanden sind, werden die übrigen Runden entfernt. Beide Formulare nehmen einen optionalen Grund, der im Netzverlauf gespeichert wird, und bestätigen, was gezeichnet wird und die aktuelle Netzrevision, bevor sie festgelegt werden.",
+        "availability": "Die Aktionen sind von der ersten Ziehung bis zur Turniervollendung verfügbar. Sie sind auch ausgeschaltet, solange das Turnier gesperrt ist. Ein Neuziehen ist ausgeschaltet, wenn jede Runde Werte hat oder eine Runde oder Gruppe gesperrt ist — entsperre sie zuerst."
+      }
+    },
+    "moving": {
+      "title": "Piloten verschieben",
+      "intro": "Manchmal braucht die Ziehung eine manuelle Korrektur: ein Pilot landet in einer Gruppe, in der er nicht sein sollte, oder eine späte Änderung braucht eine Neuverteilung. Wähle den Piloten zum Hervorheben aus und nutze das Menü <strong>Pilotenaktionen</strong> in seiner Zeile und wähle <strong>Verschieben</strong>.",
+      "dialog": "Der Verlauf zeigt, wo der Pilot jetzt fliegt, und fragt nach einer Runde, einer Gruppe, einer Bahn, falls das Turnier Bahnen nutzt, und einem Grund. Der Grund ist Pflicht und wird mit dem Verschieben im Verlauf gespeichert. Jede Gruppe ist markiert:",
+      "groups": {
+        "recommended": "<strong>Empfohlen</strong> — eine normale Wahl",
+        "notIdeal": "<strong>Nicht ideal</strong> — mit dem Grund: die Gruppe hat bereits Werte, die Runde wirkt abgeschlossen, oder ein Teamkollege fliegt in ihr",
+        "unavailable": "Gruppen, die nicht wählbar sind — die Gruppe, in der der Pilot bereits fliegt, eine gesperrte Gruppe oder Runde oder die Gruppe eines Teamkollegen, solange Team-Schutz aktiv ist"
+      },
+      "moved": "Ein verschobener Pilot trägt in der Matrix ein Kennzeichen <strong>verschoben</strong>, und sein Pilotenpanel listet jedes Verschieben mit seinem Grund. Ein abgelehntes Verschieben lässt die Matrix unverändert und den Verlauf offen, mit dem, was du eingegeben hast; hat sich Matrix oder Turnier in der Zwischenzeit geändert, bietet der Verlauf an, neu zu laden.",
+      "figures": {
+        "caption": "Der Piloten-Verschieben-Verlauf mit Gruppen, die als empfohlen, nicht ideal oder nicht verfügbar markiert sind",
+        "withoutScore": {
+          "alt": "Der Piloten-Verschieben-Verlauf ohne Wert.",
+          "caption": "Dieser Pilot kann verschoben werden, da für diese Runde kein Wert erfasst wurde."
+        },
+        "withScore": {
+          "alt": "Der Piloten-Verschieben-Verlauf mit einem erfassten Wert für den Piloten.",
+          "caption": "Dieser Pilot hat einen Wert für diese Runde, daher wird Verschieben nicht empfohlen."
+        }
+      },
+      "callout": {
+        "label": "Nicht der Korrekturweg",
+        "text": "Ein Pilotenverschieben eines Flugs, der bereits einen Wert hat, verwirft diesen Wert: Er bleibt im Verlauf als Reset und zählt nicht mehr. Der Verlauf warnt dich und verlangt ein explizites Bestätigen. Der Standardweg, einen bewerteten Flug zu korrigieren, ist es über die Wertungsseite zu korrigieren — nutze ein Verschieben fürs Umverteilen, nicht zur Korrektur eines Flugs."
+      }
+    },
+    "configChanged": {
+      "title": "Wenn sich die Konfiguration ändert",
+      "body": "Änderst du eine der Einstellungen, von denen eine Ziehung abhängt — Team-Schutz, Ziehungsmodus, Bahnmodus oder die Vorrunden —, listet ein Banner über dem Raster auf, was sich unterscheidet, und sagt, dass das bestehende Netz unverändert bleibt. Es wird nichts neu berechnet und nichts verwirft. Ziehe die unbewerteten Runden neu, um die Änderung anzuwenden; Runden mit Werten behalten ihre Ziehung. Das Banner verlinkt direkt zur Konfigurationsseite."
+    },
+    "keepReading": {
+      "title": "Weiterlesen",
+      "body": "Die Einstellungen, auf denen die Ziehung aufbaut — Team-Schutz, Ziehungsmodus, direktfolgende Flüge und Bahnen — werden in <advancedConfiguration>Erweiterte Turnierkonfiguration</advancedConfiguration> festgelegt. Für wer in der Matrix fliegt und für das Hinzufügen von Piloten nach der Ziehung siehe <participants>Teilnehmer</participants>; für was eine bewertete Runde für ein Neuziehen bedeutet und für die Korrektur eines bewerteten Flugs statt des Verschiebens seines Piloten siehe <scoring>Wertung</scoring>; und für die ausgedruckte Kopie, die am Feldtafel klebt, siehe die <reports>Berichte</reports>-Seite."
+    }
   }
 }

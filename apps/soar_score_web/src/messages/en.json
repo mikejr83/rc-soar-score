@@ -754,5 +754,147 @@
       "title": "Keep reading",
       "body": "<advancedConfiguration>Advanced contest configuration</advancedConfiguration> is the next read: drawing the matrix, scoring, and publishing."
     }
+  },
+  "contestMatrix": {
+    "title": "Contest Matrix",
+    "description": "Reference documentation on the contest matrix page.",
+    "eyebrow": "<b>Director</b> · Reference",
+    "lede": "The matrix is your contest's flight schedule. For every round it splits your scoring pilots into groups that fly together. The matrix page is where you draw that schedule for the first time, review how fair the draw is, add rounds as the contest grows, redraw the rounds that have not been scored yet, and move a pilot where the rules allow it.",
+    "page": {
+      "title": "The page",
+      "body": "The page has two states, decided by whether a matrix has been drawn. Until you draw, it shows an empty state and the first-draw form. Once a matrix exists, the form is gone and the page is mostly for reading: the grid, the fairness summary, and the actions to add or redraw rounds.",
+      "figure": {
+        "caption": "A completed flight matrix that shows an average draw.",
+        "alt": "A completed flight matrix."
+      }
+    },
+    "drawing": {
+      "title": "Drawing the first matrix",
+      "intro": "Until a matrix has been drawn, the page shows the draw form. You provide two numbers: the number of rounds and the groups per round. Both are prefilled with the values you set in the draw options of the \"New Contest Wizard\" or on the configuration page, and a note under each field says where the value came from, for example \"From contest configuration: 6 rounds\".",
+      "prefilled": "The prefilled values are planning values, not fixed ones. You can edit either field; once a field differs from the suggested value the note changes and offers a reset back to it.",
+      "sizes": "Under the groups field the form shows the resulting group sizes, for example \"3 groups: 7, 7, 6 pilots\". It warns you when any group would end up with fewer than two pilots. When team protection is on it also shows the minimum number of groups.",
+      "figures": {
+        "caption": "The matrix page before any draw has been made.",
+        "notDrawn": {
+          "alt": "The first-draw form.",
+          "caption": "The form before any draw has been made."
+        },
+        "prefilled": {
+          "alt": "The first-draw form with prefilled values.",
+          "caption": "The form with prefilled values."
+        }
+      },
+      "settingsIntro": "The settings that come from the contest configuration are shown read-only, each with a link to change it in Configuration:",
+      "settings": {
+        "teamProtection": "Team protection (on or off)",
+        "drawMode": "Draw mode (Man on Man or Seeded Man on Man)",
+        "backToBack": "Back-to-back flights (allowed or avoided)",
+        "laneMode": "Lane mode (none or random)",
+        "pilotsInDraw": "Pilots in the draw (scoring pilots only, non-flying excluded)",
+        "configRevision": "The configuration revision"
+      },
+      "seeded": "In a seeded contest the preliminary rounds are drawn first. The seeded rounds come later, one at a time, from the preliminary standings; the page shows a status line telling you how many preliminary flights still need a score before the next seeded round can be drawn.",
+      "advanced": "The <strong>Advanced</strong> section is collapsed by default. It holds the random seed (leave it blank and the server picks one; the same seed with the same settings always gives the same matrix), the attempts per round (groupings the server tries; more attempts can improve fairness), and the seed count (independent starts the server runs, keeping the fairest result).",
+      "drawConfirm": "Pressing <strong>Draw matrix</strong> opens a confirmation that names the pilots, rounds and groups, and the configuration revision. The contest pilot numbers are assigned by this draw and the matrix can't be undone — unscored rounds can be redrawn afterwards.",
+      "confirmFigure": {
+        "caption": "The confirmation dialog before drawing the first matrix.",
+        "alt": "The draw matrix confirmation dialog."
+      },
+      "fail": "A draw that fails never changes the page and never loses your values. If the server rejects the settings the message is shown in the form; if the server can't be reached, or the contest changed in the meantime, a banner offers to try again or to reload.",
+      "notAllowed": "When a draw is not allowed, the form stays visible but disabled, with the reason beside the button: the contest is locked, the contest is complete, there are fewer than two scoring pilots, or the configuration has a problem (named, with a link to fix it)."
+    },
+    "grid": {
+      "title": "The matrix grid",
+      "grid": "Once drawn, the page shows the matrix as a grid: one column per round, with the groups of that round stacked in the column and each group's size in its heading. Every scoring pilot appears exactly once per round; non-flying participants never appear.",
+      "rows": "Each pilot row shows the pilot number, the team badge, the name, and the lane when the lane mode is random. Teams are marked with a colour and a letter badge; from the thirteenth team on the markers are outlined so the letters stay readable.",
+      "headings": "Each round heading shows the round's status with an icon and text — not flown, in progress, scored, or cancelled — plus a check that every scoring pilot flies exactly once in that round. A locked round shows a lock icon, and a round after which a round score is dropped is marked with a drop indicator.",
+      "figure": {
+        "caption": "A completed flight matrix that shows an average draw.",
+        "alt": "A completed flight matrix."
+      }
+    },
+    "inspecting": {
+      "title": "Inspecting the draw",
+      "highlight": {
+        "title": "Pilot highlight",
+        "body": "Selecting a pilot — tapping or clicking their row, or using the keyboard — highlights every appearance of that pilot across the contest. A panel opens beside the grid (below it on a narrow screen) showing where the pilot flies in every round, the opponents listed by how often each meets them (repeats are marked), and the pilots the selected pilot never meets. That last list is how you spot gaps in the draw. Select the pilot again or press Esc to clear the highlight.",
+        "figure": {
+          "caption": "A selected pilot shows how many times they fly against other pilots during the contest.",
+          "alt": "The selected pilot viewed in the matrix."
+        }
+      },
+      "findFilter": {
+        "title": "Find and filter",
+        "search": "The search bar finds a pilot by name or number. It tells you how many pilots match, and the <strong>Jump to first</strong> button scrolls the grid to the first match. When nothing matches, it says so.",
+        "allTeams": "The <strong>All teams</strong> button filters the grid to one team, so you can see where every member of it flies. The button shows the team it is filtering to, and a clear button returns to all teams."
+      },
+      "fairness": {
+        "title": "Fairness summary",
+        "intro": "The fairness summary sits above the grid and answers the question \"is this draw any good?\" at a glance. It is collapsed to a single line until you open it.",
+        "score": "The fairness score is a percentage with a scale beside it: 0% is the average of random draws, 100% is the best possible — each pilot flies against every other pilot exactly the same amount of times. A tag marks the draw as good, average, or poor. Next to it are the key figures:",
+        "figures": {
+          "unmet": "<strong>Unmet opponents</strong> — pairs of pilots who never meet",
+          "maxRepeats": "<strong>Max repeats</strong> — the most meetings of any single pair",
+          "laneUniformity": "<strong>Lane uniformity</strong> — how evenly lanes are spread when lanes are used; lower is more even"
+        },
+        "histogram": "A small histogram shows how many pilot pairs meet 0, 1, 2 or 3+ times, and the mean absolute deviation is given as a secondary figure. Opening <strong>Draw details</strong> shows the reference data for the draw: the matrix revision, the configuration revision, the algorithm, the random seed (copyable, so the same draw can be reproduced) and when the matrix was drawn.",
+        "callout": {
+          "label": "Interesting Fact",
+          "text": "The algorithm for generating the draw was tested repeatedly. During testing I noted that for contests with 15 to 20 pilots with 3 or 4 groups per round, a minimum of 8 rounds were needed to ensure a fair distribution of matchups among pilots."
+        },
+        "figure": {
+          "caption": "The fairness summary expanded with the score, key figures and the matchup histogram",
+          "alt": "The view of the expanded header section on the matrix page."
+        }
+      }
+    },
+    "addingRounds": {
+      "title": "Adding rounds and redrawing",
+      "intro": "Two actions sit above the grid: <strong>Add rounds</strong> and <strong>Redraw unscored rounds</strong>.",
+      "addRounds": {
+        "title": "Add rounds",
+        "body": "Adding rounds continues the matrix after its last round. Pilots who have already met are kept apart, as in the first draw, and the fairness summary counts every round. Retired pilots are not drawn."
+      },
+      "redraw": {
+        "title": "Redraw unscored rounds",
+        "body": "A redraw starts at the first round after the last one with scores and replaces everything unscored — so with nothing scored yet it replaces the whole matrix. Rounds that have scores are never touched, and earlier rounds stay as they are and still count toward who has met whom. The replaced rounds can't be restored.",
+        "seed": "Each redraw uses a new random seed unless you set one under Advanced, so a second redraw gives a different draw. If you enter fewer rounds than there are unscored ones, the spare rounds are removed. Both forms take an optional reason, kept in the matrix history, and confirm what will be drawn and the current matrix revision before they commit.",
+        "availability": "The actions are available from the first draw until the contest is complete. They are also off while the contest is locked. A redraw is off when every round has scores or when a round or group is locked — unlock it first."
+      }
+    },
+    "moving": {
+      "title": "Moving a pilot",
+      "intro": "Sometimes the draw needs a fix by hand: a pilot lands in a group where they shouldn't be, or a late change needs seating. Select the pilot to highlight them, then use the <strong>Pilot actions</strong> menu on their row and choose <strong>Move</strong>.",
+      "dialog": "The dialog shows where the pilot flies now and asks for a round, a group, a lane when the contest uses lanes, and a reason. The reason is required and is kept with the move in the history. Every group is marked:",
+      "groups": {
+        "recommended": "<strong>Recommended</strong> — a normal choice",
+        "notIdeal": "<strong>Not ideal</strong> — with the reason: the group already has scores, the round appears completed, or a teammate flies in it",
+        "unavailable": "Groups that cannot be chosen — the group the pilot already flies in, a locked group or round, or a teammate's group while team protection is on"
+      },
+      "moved": "A moved pilot shows a <strong>Moved</strong> label in the grid, and their pilot panel lists each move with its reason. A refused move leaves the grid unchanged and the dialog open with what you entered; if the matrix or the contest changed in the meantime the dialog offers to reload.",
+      "figures": {
+        "caption": "The move pilot dialog with groups marked recommended, not ideal, or unavailable",
+        "withoutScore": {
+          "alt": "The move pilot dialog without a score.",
+          "caption": "This pilot can be moved as they have no score entered for this round."
+        },
+        "withScore": {
+          "alt": "The move pilot dialog with a score entered for the pilot.",
+          "caption": "This pilot has a score for this round so moving is discouraged."
+        }
+      },
+      "callout": {
+        "label": "Not the correction path",
+        "text": "Moving a pilot whose flight already has a score discards that score: it stays in the history as a reset and no longer counts. The dialog warns you and asks for an explicit confirm. The standard way to fix a scored flight is to correct it via the scoring page — use a move for seating, not for correcting a flight."
+      }
+    },
+    "configChanged": {
+      "title": "When the configuration changes",
+      "body": "If you change one of the settings a draw depends on — team protection, draw mode, lane mode, or the preliminary rounds — a banner above the grid lists what differs and says the existing matrix is unchanged. Nothing is recalculated and nothing is lost. Redraw the unscored rounds to apply the change; rounds with scores keep their draw. The banner also links straight to the configuration page."
+    },
+    "keepReading": {
+      "title": "Keep reading",
+      "body": "The settings the draw is built on — team protection, draw mode, back-to-back flights and lanes — are set in <advancedConfiguration>Advanced contest configuration</advancedConfiguration>. For who flies in the matrix, and for adding pilots after the draw, see <participants>Participants</participants>; for what a scored round means for a redraw, and for correcting a scored flight instead of moving its pilot, see <scoring>Scoring</scoring>; and for the printed copy you pin to the field board, see the <reports>Reports</reports> page."
+    }
   }
 }
