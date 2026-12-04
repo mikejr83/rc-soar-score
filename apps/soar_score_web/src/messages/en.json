@@ -5,6 +5,162 @@
   },
   "hero": {
     "title": "Contest scoring that keeps up with the field.",
-    "lede": "RC Soar Score runs the whole contest day for RC sailplane soaring: configure the event, draw the matrix, score every flight, and publish standings that pilots open on their phones between rounds."
+    "lede": "RC Soar Score runs the whole contest day for RC sailplane soaring: configure the event, draw the matrix, score every flight, and publish standings that pilots open on their phones between rounds.",
+    "findContest": "Find a contest",
+    "runAContest": "Run a contest",
+    "contestApp": "the contest app",
+    "facts": {
+      "disciplines": {
+        "label": "Disciplines",
+        "value": "F5J first, more to follow"
+      },
+      "runsOn": {
+        "label": "Runs on",
+        "value": "The web, or offline on Windows"
+      },
+      "results": {
+        "label": "Results",
+        "value": "Public, round by round"
+      },
+      "copy": {
+        "label": "Copy",
+        "value": "Draft, pending review (#165)"
+      }
+    }
+  },
+  "closingCta": {
+    "nextRound": "NEXT ROUND",
+    "title": "Ready when the wind is.",
+    "ledeIntro": "RC Soar Score is free and ",
+    "openSource": "open source",
+    "github": "GitHub",
+    "ledeOutro": ", built by people who fly. Run your club's next F5J day on it, or follow one once its results are published.",
+    "runAContest": "Run a contest",
+    "findAContest": "Find a contest",
+    "contestApp": "the contest app"
+  },
+  "help": {
+    "eyebrow": "Pre-flight check",
+    "title": "Answers before you ask.",
+    "lede": "Short guides for each seat at the contest. If they do not cover it, the support page does.",
+    "topics": {
+      "director": {
+        "who": "Director",
+        "title": "Contest Director Getting Started",
+        "copy": "From an empty contest to published results, on the web or offline."
+      },
+      "pilot": {
+        "who": "Pilot",
+        "title": "Help Me Enter My Score",
+        "copy": "Entering your flight from your phone, and what the director's options change."
+      },
+      "accounts": {
+        "who": "Everyone",
+        "title": "I Need An Account?",
+        "copy": "Who needs one, who does not, and how to register."
+      },
+      "results": {
+        "who": "Everyone",
+        "title": "Finding Contests and Results",
+        "copy": "Searching for a contest and reading the three results views."
+      }
+    },
+    "support": "Request support",
+    "allDocs": "All documentation"
+  },
+  "scoreAnatomy": {
+    "eyebrow": "Anatomy of a score",
+    "title": "Every point, accounted for.",
+    "lede": "An F5J flight is scored from three things, and the site shows each of them so a pilot can see exactly where the points went.",
+    "parts": {
+      "flightTime": {
+        "label": "Flight time",
+        "call": "Two seconds in hand.",
+        "copy": "Points for every second flown, up to the working time; past it and the penalty starts."
+      },
+      "landing": {
+        "label": "Landing",
+        "call": "On the spot.",
+        "copy": "Bonus points by distance to the spot, from the contest's landing table."
+      },
+      "launchHeight": {
+        "label": "Launch height",
+        "call": "A low launch, cheaply bought.",
+        "copy": "Half a point per metre of launch height, and three points a metre above 200 m. Lower launches cost less."
+      }
+    },
+    "note": "Scores are normalised within a flight group, so the best flight of the group scores 1000 and the rest are a share of it. ",
+    "readF5j": "Read the F5J quick reference",
+    "place": {
+      "eyebrow": "Your place after round 4",
+      "behind": "Best three of four rounds count. 12.6 points behind 1st.",
+      "roundsLabel": "Round scores",
+      "dropped": "(dropped)",
+      "example": "Example numbers"
+    }
+  },
+  "flightPlan": {
+    "eyebrow": "Flight plan",
+    "title": "A contest day, start to finish.",
+    "legs": {
+      "configure": {
+        "title": "Configure",
+        "copy": "Pick the discipline, the scoring options, drop rules and the landing table. Contest options are explained as you set them."
+      },
+      "register": {
+        "title": "Register",
+        "copy": "Add pilots and their details from your own list. Build teams if the format has them."
+      },
+      "matrix": {
+        "title": "Draw the matrix",
+        "copy": "Seeded groups, so every pilot meets every rival about as often, or a straight draw. Printed as a flight matrix so each pilot knows their group."
+      },
+      "fly": {
+        "title": "Fly and score",
+        "copy": "Officials enter scores per group, or pilots enter their own and the director checks them. Re-flights and penalties are handled, not fudged."
+      },
+      "publish": {
+        "title": "Publish",
+        "copy": "Standings go on this site round by round. Hide the overall results until the final flight if you want the drama."
+      }
+    }
+  },
+  "stations": {
+    "eyebrow": "The flight deck",
+    "title": "One suite, three stations.",
+    "lede": "Each person at a contest gets the screen for their job. They all read and write the same contest, so nobody copies numbers twice.",
+    "status": {
+      "coming": "Coming"
+    },
+    "director": {
+      "role": "Contest director",
+      "title": "Contest administration",
+      "copy": "Create the contest, set the rules, register pilots and teams, draw the matrix, enter official scores and publish. In the browser, or on a Windows laptop with no signal at the field. The Windows build is an alpha.",
+      "links": {
+        "runAContest": {
+          "label": "Run a contest",
+          "external": "the contest app"
+        },
+        "windowsAlpha": {
+          "label": "Windows alpha download",
+          "external": "the GitHub releases page"
+        }
+      }
+    },
+    "pilot": {
+      "role": "Pilot and helper",
+      "title": "Self scoring",
+      "copy": "Enter your own flight from your phone: time, landing, launch height. See your group's preliminary scores as they land, and your place once the round is in. You will get there from the invitation your director sends."
+    },
+    "public": {
+      "role": "Everyone",
+      "title": "Public results",
+      "copy": "Overall standings, team scores and every flight group, as of any round. No account needed. Share a link to a contest and it stays correct as rounds are published.",
+      "links": {
+        "findAContest": {
+          "label": "Find a contest"
+        }
+      }
+    }
   }
 }

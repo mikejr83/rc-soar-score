@@ -23,32 +23,32 @@ export async function Hero() {
           <p className={styles.lede}>{t('lede')}</p>
           <div className={styles.actions}>
             <Link href="/results/contests" className="btn btn--primary">
-              Find a contest
+              {t('findContest')}
             </Link>
             <ExternalLink
               href={contestAppUrl}
               className="btn btn--ghost btn--on-dark"
-              destination="the contest app"
+              destination={t('contestApp')}
             >
-              Run a contest
+              {t('runAContest')}
             </ExternalLink>
           </div>
           <dl className={styles.facts}>
             <div>
-              <dt>Disciplines</dt>
-              <dd>F5J first, more to follow</dd>
+              <dt>{t('facts.disciplines.label')}</dt>
+              <dd>{t('facts.disciplines.value')}</dd>
             </div>
             <div>
-              <dt>Runs on</dt>
-              <dd>The web, or offline on Windows</dd>
+              <dt>{t('facts.runsOn.label')}</dt>
+              <dd>{t('facts.runsOn.value')}</dd>
             </div>
             <div>
-              <dt>Results</dt>
-              <dd>Public, round by round</dd>
+              <dt>{t('facts.results.label')}</dt>
+              <dd>{t('facts.results.value')}</dd>
             </div>
             <div>
-              <dt>Copy</dt>
-              <dd>Draft, pending review (#165)</dd>
+              <dt>{t('facts.copy.label')}</dt>
+              <dd>{t('facts.copy.value')}</dd>
             </div>
           </dl>
         </div>
