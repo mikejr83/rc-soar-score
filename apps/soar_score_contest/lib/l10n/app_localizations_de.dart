@@ -5016,6 +5016,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String reFlightGroupName(String source, int number) {
+    return '$source, Wiederholung $number';
+  }
+
+  @override
   String get reFlightStatusCancelled => 'storniert';
 
   @override
@@ -5041,6 +5046,163 @@ class AppLocalizationsDe extends AppLocalizations {
   String reFlightTypeReflyGroup(String group) {
     return 'gesamte Gruppe erneut geflogen als Gruppe $group';
   }
+
+  @override
+  String get reFlyAlreadyNote => 'Bereits aus dieser Gruppe wiederholt';
+
+  @override
+  String get reFlyBack => 'Zurück zur Bewertung';
+
+  @override
+  String get reFlyBlockedNoGrant =>
+      'Schalten Sie „Wiederholung gewährt“ für mindestens einen Piloten ein.';
+
+  @override
+  String get reFlyBlockedNoReason => 'Geben Sie einen Grund ein.';
+
+  @override
+  String get reFlyCreate => 'Gruppe erstellen';
+
+  @override
+  String reFlyCreated(String group) {
+    return '$group erstellt. Sie ist bereit zum Fliegen.';
+  }
+
+  @override
+  String get reFlyDialogBody =>
+      'Eine Wiederholung dieser Gruppe kann in ihrem aktuellen Zustand durchgeführt werden. Die ursprünglichen Ergebnisse bleiben erhalten und das Endergebnis der Runde für den Piloten ist das bessere der beiden. Nicht eingetragene Ergebnisse werden als Null gezählt. Wählen Sie „Nein“, wenn eine Wiederholung per Losung durchgeführt werden soll. Wählen Sie die Schaltfläche „Abbrechen“ und verwenden Sie das Aktionsmenü in der Zeile eines Piloten, um einzelne Piloten in eine spätere Gruppe zu verschieben.';
+
+  @override
+  String get reFlyDialogTitle => 'Ganze Gruppe wiederholen?';
+
+  @override
+  String get reFlyDialogYes => 'Ja';
+
+  @override
+  String reFlyFailedBody(String reason) {
+    return '$reason Es wurde nichts gespeichert. Laden Sie die Bewertungseite neu, um die neuesten Ergebnisse zu sehen, und versuchen Sie es erneut.';
+  }
+
+  @override
+  String get reFlyFailedTitle => 'Die Wiederholungsgruppe wurde nicht erstellt';
+
+  @override
+  String reFlyGrantedCount(int granted, int total) {
+    return '$granted von $total Wiederholung gewährt';
+  }
+
+  @override
+  String get reFlyGrantedLabel => 'Wiederholung gewährt';
+
+  @override
+  String reFlyGrantedSemantic(String pilot) {
+    return 'Wiederholung für $pilot gewährt';
+  }
+
+  @override
+  String get reFlyGroupMenu => 'Gruppe wiederholen…';
+
+  @override
+  String get reFlyKeepEditing => 'Weiter bearbeiten';
+
+  @override
+  String get reFlyLeave => 'Verlassen';
+
+  @override
+  String get reFlyLeaveBody => 'Ihre Auswahl auf dieser Seite geht verloren.';
+
+  @override
+  String get reFlyLeaveTitle => 'Ohne Erstellung der Gruppe verlassen?';
+
+  @override
+  String get reFlyLoadFailed => 'Die Gruppe konnte nicht geladen werden';
+
+  @override
+  String get reFlyLoading => 'Gruppe wird geladen…';
+
+  @override
+  String get reFlyNoteAdminLocked => 'Verwaltung zuerst entsperren';
+
+  @override
+  String get reFlyNoteAllReFlown => 'Jeder Pilot hier wurde bereits wiederholt';
+
+  @override
+  String get reFlyNoteCompleted => 'Dieser Wettbewerb ist abgeschlossen';
+
+  @override
+  String get reFlyNoteLocked => 'Gruppe oder Runde zuerst entsperren';
+
+  @override
+  String get reFlyNoteNotFlown => 'Diese Gruppe hat noch nicht geflogen';
+
+  @override
+  String get reFlyNoteScoresLocked =>
+      'Zuerst die Punktzahlen der Piloten entsperren';
+
+  @override
+  String reFlyPilotNumberSub(int number, String group) {
+    return '#$number · Ursprüngliche Gruppe: Gruppe $group';
+  }
+
+  @override
+  String reFlyPilotSub(String group) {
+    return 'Ursprüngliche Gruppe: Gruppe $group';
+  }
+
+  @override
+  String reFlyPilotsHeading(String group) {
+    return 'Piloten der Gruppe $group';
+  }
+
+  @override
+  String get reFlyReasonHelp =>
+      'Wird mit der Wiederholung im Ergebnisverlauf gespeichert. Sie können es so lassen, wie es ist.';
+
+  @override
+  String get reFlyReasonLabel => 'Grund';
+
+  @override
+  String get reFlyReload => 'Bewertungsseite neu laden';
+
+  @override
+  String get reFlyRetiredNote =>
+      'Ausgeschieden, daher kann keine Wiederholung gewährt werden';
+
+  @override
+  String get reFlyScoreLockedNote =>
+      'Punktzahl gesperrt. Entsperren, um eine Wiederholung zu gewähren';
+
+  @override
+  String get reFlySelectionTitle => 'Auswahl der Wiederholungsgruppe';
+
+  @override
+  String get reFlyStillCreating =>
+      'Die Gruppe wird noch erstellt. Warten Sie, bis der Vorgang abgeschlossen ist.';
+
+  @override
+  String get reFlyTryAgain => 'Erneut versuchen';
+
+  @override
+  String get reFlyUnavailableTitle =>
+      'Diese Gruppe kann nicht wiederholt werden';
+
+  @override
+  String reFlyUnreachableBody(String reason) {
+    return '$reason Ihre Auswahl wird beibehalten. Versuchen Sie es erneut.';
+  }
+
+  @override
+  String reFlyWholeEyebrow(int round, String group) {
+    return 'Runde $round · Wiederholung der gesamten Gruppe $group';
+  }
+
+  @override
+  String reFlyWholeIntro(String group) {
+    return 'Jeder in Gruppe $group fliegt in einer neuen Gruppe direkt danach erneut. Schalten Sie „Wiederholung gewährt“ für jeden Piloten ein, dem sie gewährt wurde: Sie erhalten das Wiederholungsergebnis. Alle anderen behalten das bessere ihrer beiden Ergebnisse.';
+  }
+
+  @override
+  String get reFlyWholeReason => 'Ganze Gruppe wiederholen';
 
   @override
   String refreshSemanticsLabel(String status) {
@@ -6318,14 +6480,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreToolbarPrevRound => 'Vorherige Runde';
 
   @override
-  String get scoreToolbarReflightGroup =>
-      'Gruppenwiederholung · Spätere Version';
-
-  @override
-  String get scoreToolbarReflightRound =>
-      'Rundenwiederholung · Spätere Version';
-
-  @override
   String scoreToolbarRoundChoice(int ordinal) {
     return 'Runde $ordinal';
   }
@@ -6631,6 +6785,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shellCrumbNewContest => 'Neuer Wettkampf';
+
+  @override
+  String get shellCrumbReFlight => 'Neuflug';
 
   @override
   String get shellExpandNav => 'Navigation erweitern';

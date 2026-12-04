@@ -246,7 +246,7 @@ class ScoringController extends ChangeNotifier {
 
   void _clampGroup() {
     final current = data?.roundByOrdinal(round);
-    if (current != null && (group < 1 || group > current.groupCount)) {
+    if (current != null && !data!.groupNumbers(current).contains(group)) {
       group = 1;
     }
   }

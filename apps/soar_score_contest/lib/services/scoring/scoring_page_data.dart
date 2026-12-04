@@ -29,6 +29,22 @@ enum EntryBlock {
   final String message;
 }
 
+/// Why a group cannot be re-flown.
+enum ReFlyBlock {
+  contestCompleted,
+  administrationLocked,
+  locked,
+
+  /// No pilot of the group has a score yet.
+  notFlown,
+
+  /// Nobody left in the group can be granted a re-flight from it.
+  allReFlown,
+
+  /// Everyone who could be granted a re-flight has a locked score.
+  scoresLocked,
+}
+
 /// Everything the scoring page shows about one contest: the matrix page's
 /// data, plus the scores, the landing table and the contest's entry settings.
 class ScoringPageData {
@@ -37,6 +53,7 @@ class ScoringPageData {
     required this.scores,
     required this.landings,
     this.landingTableName,
+    this.reFlights = const [],
   }) : settings = ScoreEntrySettings.fromDiscipline(
          base.configuration?.config.discipline,
        ),
@@ -50,6 +67,7 @@ class ScoringPageData {
       MatrixPageData.load(client, id),
       client.scores(id),
       client.landingTables(),
+      client.reFlights(id),
     ]);
     final base = results[0]! as MatrixPageData;
     final tables = results[2]! as List<LandingTableView>;
@@ -68,6 +86,7 @@ class ScoringPageData {
       scores: results[1]! as ContestScores,
       landings: landings,
       landingTableName: tableName,
+      reFlights: results[3]! as List<ReFlight>,
     );
   }
 
@@ -88,6 +107,14 @@ class ScoringPageData {
 
   /// The landing table's name, shown over the landing choice.
   final String? landingTableName;
+
+  /// Every re-flight of the contest, cancelled ones included.
+  final List<ReFlight> reFlights;
+
+  late final Set<Id> _cancelled = {
+    for (final reFlight in reFlights)
+      if (reFlight.status == ReFlightStatus.cancelled) reFlight.id,
+  };
 
   final ScoreEntrySettings settings;
   final Map<Id, ScoreSlot> _slots;
@@ -110,10 +137,57 @@ class ScoringPageData {
     return null;
   }
 
-  /// The group numbers of [round], from 1.
-  List<int> groupNumbers(Round round) => [
-    for (var n = 1; n <= round.groupCount; n++) n,
-  ];
+  /// The group numbers of [round] in listing order: the regular groups and
+  /// the re-flight groups among them ([ReFlightPlacement]).
+  List<int> groupNumbers(Round round) =>
+      ReFlightPlacement.groupOrder(round, reFlights);
+
+  /// The re-flight that [group] of [round] was made for, or null for a
+  /// regular group.
+  ReFlight? reFlightGroup(Round round, int group) {
+    if (group <= round.groupCount) return null;
+    for (final reFlight in reFlights) {
+      if (reFlight.scheduledRoundId == round.id &&
+          reFlight.flownGroup == group &&
+          reFlight.status != ReFlightStatus.cancelled) {
+        return reFlight;
+      }
+    }
+    return null;
+  }
+
+  /// Whether another flight that still stands re-flies [assignment].
+  bool isReFlown(MatrixAssignment assignment) => matrix.assignments.any(
+    (other) =>
+        other.sourceAssignmentId == assignment.id &&
+        other.reFlightId != null &&
+        !_cancelled.contains(other.reFlightId),
+  );
+
+  /// Why [group] of [round] cannot be re-flown, or null when it can.
+  ReFlyBlock? reFlyBlock(Round round, int group) {
+    switch (block(round, group)) {
+      case EntryBlock.contestCompleted:
+        return ReFlyBlock.contestCompleted;
+      case EntryBlock.administrationLocked:
+        return ReFlyBlock.administrationLocked;
+      case EntryBlock.roundLocked || EntryBlock.groupLocked:
+        return ReFlyBlock.locked;
+      case null:
+    }
+    final rows = rowsOf(round, group);
+    if (!rows.any((r) => r.isEntered)) return ReFlyBlock.notFlown;
+    final unclaimed = rows.where((r) => !r.retired && !isReFlown(r.assignment));
+    if (unclaimed.isEmpty) return ReFlyBlock.allReFlown;
+    if (!unclaimed.any(canClaimReFlight)) return ReFlyBlock.scoresLocked;
+    return null;
+  }
+
+  /// Whether the pilot of [row] can be granted a re-flight of its flight: not
+  /// retired, not re-flown already, and no lock on the score or above it (the
+  /// server refuses a locked claimant).
+  bool canClaimReFlight(ScoringRow row) =>
+      !row.retired && !row.isLocked && !isReFlown(row.assignment);
 
   RoundGroup? groupOf(Round round, int number) {
     for (final group in matrix.groups) {
@@ -138,7 +212,8 @@ class ScoringPageData {
     for (final assignment in matrix.assignments) {
       if (assignment.scheduledRoundId != round.id ||
           assignment.group != group ||
-          assignment.supersededByAssignmentId != null) {
+          assignment.supersededByAssignmentId != null ||
+          _cancelled.contains(assignment.reFlightId)) {
         continue;
       }
       final pilot = pilots[assignment.contestParticipationId];
@@ -232,6 +307,7 @@ class ScoringPageData {
       scores: ContestScores(slots: slots, rounds: scores.rounds),
       landings: landings,
       landingTableName: landingTableName,
+      reFlights: reFlights,
     );
   }
 
@@ -249,6 +325,7 @@ class ScoringPageData {
     scores: scores,
     landings: landings,
     landingTableName: landingTableName,
+    reFlights: reFlights,
   );
 
   /// The round and group to open when the route names none: the first group

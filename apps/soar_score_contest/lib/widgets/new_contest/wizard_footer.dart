@@ -26,6 +26,8 @@ class WizardFooter extends StatelessWidget {
     this.blocked,
     this.showArrow = true,
     this.busy = false,
+    this.backLabel,
+    this.backIcon = Icons.arrow_back,
   });
 
   final String primaryLabel;
@@ -38,6 +40,10 @@ class WizardFooter extends StatelessWidget {
   final WizardBlockedReason? blocked;
 
   final bool showArrow;
+
+  /// The words and icon of the back action; Back when not given.
+  final String? backLabel;
+  final IconData backIcon;
 
   /// While the primary action runs: a spinner, and neither button reacts
   /// (a second press can't submit twice).
@@ -65,8 +71,8 @@ class WizardFooter extends StatelessWidget {
             TextButton.icon(
               key: const ValueKey('wizard-back'),
               onPressed: busy ? null : onBack,
-              icon: const Icon(Icons.arrow_back, size: 18),
-              label: Text(l10n.wizardBack),
+              icon: Icon(backIcon, size: 18),
+              label: Text(backLabel ?? l10n.wizardBack),
             )
           else
             const SizedBox.shrink(),
@@ -81,10 +87,12 @@ class WizardFooter extends StatelessWidget {
                   children: [
                     Icon(Icons.error, size: 20, color: scheme.error),
                     const SizedBox(width: 6),
-                    Text(
-                      blocked.text,
-                      key: const ValueKey('wizard-blocked-reason'),
-                      style: theme.textTheme.bodyMedium,
+                    Flexible(
+                      child: Text(
+                        blocked.text,
+                        key: const ValueKey('wizard-blocked-reason'),
+                        style: theme.textTheme.bodyMedium,
+                      ),
                     ),
                   ],
                 ),

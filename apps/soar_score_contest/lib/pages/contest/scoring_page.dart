@@ -31,6 +31,7 @@ import '../../widgets/scoring/score_row_tile.dart';
 import '../../widgets/scoring/scoring_context_strip.dart';
 import '../../widgets/scoring/scoring_toolbar.dart';
 import '../../widgets/scoring/confirm_zeros_dialog.dart';
+import '../../widgets/scoring/refly_group_dialog.dart';
 import '../../widgets/scoring/unsaved_edits_dialog.dart';
 import '../../widgets/unsaved_changes_guard.dart';
 import '../../widgets/sync/reload_on_sync.dart';
@@ -251,6 +252,15 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     // The route builds the page again with the new query; open now too so
     // the group changes even where the query is unchanged on rebuild.
     await c.open(round, group);
+  }
+
+  Future<void> _reFlyGroup() async {
+    final c = _controller!;
+    final round = c.round;
+    final group = c.group;
+    if (!await askReFlyGroup(context) || !mounted) return;
+    // The route's onExit asks about unsaved rows before the page changes.
+    context.go(contestReFlightPath(widget.contestId, round, group));
   }
 
   Future<void> _save(ScoringRow row) async {
@@ -678,6 +688,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
                     onSaveAll: _saveAll,
                     onMarkAll: _markAll,
                     onGroupHistory: _showGroupHistory,
+                    onReFlyGroup: _reFlyGroup,
                   ),
                   ScoringContextStrip(controller: c),
                 ],

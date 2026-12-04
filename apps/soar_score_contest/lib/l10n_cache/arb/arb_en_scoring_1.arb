@@ -1307,10 +1307,6 @@
       }
     }
   },
-  "scoreToolbarReflightGroup": "Re-flight group · Later release",
-  "@scoreToolbarReflightGroup": {
-    "description": "Disabled group menu action for a group re-flight."
-  },
   "scoreToolbarRoundChoice": "Round {ordinal}",
   "@scoreToolbarRoundChoice": {
     "description": "Choice in the round picker.",
@@ -1339,10 +1335,6 @@
         "type": "int"
       }
     }
-  },
-  "scoreToolbarReflightRound": "Re-flight round · Later release",
-  "@scoreToolbarReflightRound": {
-    "description": "Disabled group menu action for a round re-flight."
   },
   "scorePenaltyRemoveTitleMany": "Remove {count} penalties?",
   "@scorePenaltyRemoveTitleMany": {

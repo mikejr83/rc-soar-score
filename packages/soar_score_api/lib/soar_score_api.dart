@@ -28,6 +28,7 @@ export 'dto/create_participant_request.dart';
 export 'dto/create_role_request.dart';
 export 'dto/create_team_request.dart';
 export 'dto/draw_matrix_request.dart';
+export 'dto/re_fly_group_request.dart';
 export 'dto/draw_status_dto.dart';
 export 'dto/enter_score_request.dart';
 export 'dto/promote_group_request.dart';
