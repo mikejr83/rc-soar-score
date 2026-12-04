@@ -162,5 +162,171 @@
         }
       }
     }
+  },
+  "advancedConfiguration": {
+    "title": "Configuration avancée de la compétition",
+    "description": "Documentation de référence sur la façon d'effectuer une configuration avancée de la compétition.",
+    "eyebrow": "<b>Directeur</b> · Référence",
+    "lede": "L'\"Assistant de nouvelle compétition\" vous aidera à configurer les bases de votre compétition. Une fois terminé, vous pouvez tirer la matrice de vol et démarrer la compétition sans aucune autre configuration. La page de configuration de la compétition vous permet d'affiner un grand nombre de paramètres supplémentaires. Sur cette page, vous pouvez modifier les options propres à la discipline, les règles de notation, les configurations des participants et bien plus.",
+    "page": {
+      "title": "La page",
+      "intro": "La page de configuration de la compétition est divisée en 10 sections. Un widget de préparation de la matrice suit l'état de la matrice de vol et indique si l'un de vos changements de configuration l'invalidée ou empêche qu'elle soit tirée.",
+      "mainFigure": {
+        "caption": "Page de configuration avancée",
+        "alt": "La page de configuration avancée."
+      },
+      "changes": "Les modifications sont indiquées dans l'interface. Les sections modérées afficheront une icône ou une surbrillance pour attirer votre attention. Certains de ces changements ne concernent que l'affichage et n'affectent ni les scores, ni la matrice de vol, ni les autres opérations de la compétition. D'autres auront un impact sur la compétition et doivent être examinés attentivement. Ils sont marqués pour montrer ce qui est affecté et leur conséquence est indiquée en conséquence.",
+      "changesFigure": {
+        "caption": "Les modifications sont mises en évidence sur la page",
+        "alt": "Les modifications sont mises en évidence sur la page."
+      },
+      "undo": "L'éditeur vous aidera à annuler toute modification que vous apportez sur cette page. Vous pouvez cliquer sur le bouton annuler d'un champ précis pour le rétablir à sa valeur précédente. Si vous souhaitez annuler toutes les modifications, vous pouvez utiliser le bouton \"Abandonner les modifications\" en haut de la page."
+    },
+    "sections": {
+      "title": "Sections de configuration",
+      "intro": "Chaque section de la page de configuration de la compétition porte sur un aspect précis du paramétrage de la compétition. Ces sections comprennent les réglages généraux, les options de la discipline, les règles de notation, la gestion des participants, le contrôle de la matrice de vol et bien plus. En organisant la configuration en sections, il devient plus facile de naviguer et de gérer les différents aspects de la compétition."
+    },
+    "details": {
+      "title": "Détails",
+      "intro": "La section Détails vous permet de configurer les informations fondamentales de la compétition, telles que son nom, son lieu, ses dates et d'autres réglages généraux. Cette section garantit que les informations de base de la compétition sont capturées et affichées avec précision dans tout le système.",
+      "note": "Les modifications de cette section n'affectent ni la matrice de vol ni les règles de notation. Elles n'affectent que les informations générales de la compétition affichées dans tout le système <strong>et</strong> la façon dont elles sont présentées dans les résultats publics. Les spectateurs qui cherchent la compétition verront leurs requêtes correspondre aux informations mises à jour."
+    },
+    "discipline": {
+      "title": "Discipline",
+      "intro": "La section Discipline vous permet de configurer les règles et les paramètres spécifiques liés à la discipline de la compétition. Cela comprend le temps cible de la manche, l'attribution des points et d'autres paramètres propres à la discipline. L'\"Assistant de nouvelle compétition\" les a établis selon la configuration habituelle de la discipline choisie, mais si vous avez des \"règles de la maison\" qui s'écartent de la configuration habituelle, vous pouvez les ajuster ici.",
+      "baseDiscipline": "La discipline de base de la compétition est définie lors de la création initiale. Elle ne peut pas être modifiée une fois la compétition créée. Si vous avez fait une erreur, vous devrez créer une nouvelle compétition avec la discipline de base correcte. Utilisez la fonction de copie de compétition de l'\"Assistant de nouvelle compétition\" pour créer une nouvelle compétition à partir d'une compétition existante.",
+      "example": "Les figures suivantes montrent un exemple de compétition F5J configurée pour un événement spécial F5J électrique 2M. Ces réglages n'affectent pas la matrice de vol, comme indiqué dans l'interface. Ces changements peuvent entraîner un recalcul des scores s'ils sont modifiés en cours de compétition.",
+      "figures": {
+        "caption": "Configuration avancée de la discipline",
+        "f5j": {
+          "alt": "Un exemple de la configuration avancée de la discipline d'une compétition F5J.",
+          "caption": "Configuration avancée de la discipline pour une compétition F5J"
+        },
+        "workingTime": {
+          "alt": "Le temps utile ou temps cible peut être ajusté selon les besoins.",
+          "caption": "Le temps utile de la discipline et les points par seconde sont ajustables"
+        },
+        "launchHeight": {
+          "alt": "Modifications de l'altitude de référence de la hauteur de lancement.",
+          "caption": "La hauteur de lancement de référence F5J peut être ajustée selon les besoins"
+        }
+      },
+      "houseRule": "Chaque paramètre modifié de cette section porte la mention \"Règle de la maison\", indiquant qu'il s'écarte de la configuration habituelle de la discipline choisie. Les versions futures vous permettront d'enregistrer cela comme une discipline personnalisée."
+    },
+    "landingTable": {
+      "title": "Tableau d'atterrissage",
+      "intro": "Ce qui monte doit finir par redescendre. Le tableau d'atterrissage vous permet de configurer la façon dont les scores d'atterrissage sont calculés selon les paramètres d'atterrissage de votre discipline. La sélection par défaut est basée sur les règles standard de la discipline choisie.",
+      "note": "RC Soar Score est configuré par défaut pour saisir les scores en fonction des points attribués au pilote pour sa performance d'atterrissage. Une approche alternative pour noter les atterrissages consiste à indiquer la distance au point d'atterrissage cible. Cela ne change pas les points attribués, mais présente la sélection dans un format différent pour l'utilisateur. Pour effectuer ce changement, vous pouvez sélectionner ici le tableau d'atterrissage souhaité.",
+      "figures": {
+        "caption": "Affichage et sélection du tableau d'atterrissage",
+        "f5j": {
+          "alt": "Affiche les valeurs du tableau d'atterrissage dépliées pour la configuration par défaut de F5J.",
+          "caption": "Tableau d'atterrissage pour la configuration par défaut de F5J"
+        },
+        "selectTable": {
+          "alt": "Sélection d'un autre tableau d'atterrissage pour la discipline F5J.",
+          "caption": "Vous pouvez sélectionner un autre tableau d'atterrissage pour la discipline F5J"
+        },
+        "distance": {
+          "alt": "Affichage du tableau d'atterrissage en format distance pour F5J.",
+          "caption": "Le tableau d'atterrissage peut être consulté en format distance pour F5J"
+        }
+      }
+    },
+    "scoring": {
+      "title": "Notation",
+      "intro": "La section Notation vous permet de configurer la façon dont les scores de groupe, de manche et finaux sont affichés et additionnés. Les différentes disciplines définissent des valeurs par défaut dans cette section. Vous pouvez les modifier à votre guise.",
+      "group": "Les scores de groupe sont généralement normalisés parmi tous les pilotes volant dans le même groupe. Cela peut être désactivé en sélectionnant \"Brut\". L'option \"Normalisé\" utilise le score brut total attribué au pilote comme base pour calculer le score normalisé du groupe. L'option \"Temps\" normalise le score du groupe uniquement sur la base du composant temps de la performance du pilote.",
+      "rounding": "L'arrondi et la troncature des scores peuvent produire des résultats différents dans les compétitions très serrées. Les disciplines incluses dans RC Soar Score ont été configurées conformément aux règles officielles à cet égard.",
+      "discard": "Certaines disciplines de planeur permettent d'abandonner le score le plus bas d'un pilote lors du calcul de son score final. Cela peut également être configuré dans la section Notation. Vous pouvez décider de n'abandonner aucun score, d'en abandonner un, ou au maximum deux. L'abandon devient partie du calcul du score final une fois le nombre de manches indiqué achevé.",
+      "note": {
+        "label": "Note importante",
+        "text": "Dans les exemples montrés, le premier abandon a lieu après la sixième manche. Cela signifie que l'abandon apparaîtra une fois tous les scores de la sixième manche saisis. En d'autres termes, six manches complètes doivent être volées avant que le premier abandon ne soit appliqué."
+      },
+      "ties": "Les disciplines officielles peuvent avoir des règles spécifiques quant à la façon dont le départage est effectué. RC Soar Score tentera de suivre ces règles lorsque cela s'applique.",
+      "team": "Les compétitions ayant la notation par équipe activée offriront également une configuration pour préciser comment les scores d'équipe sont calculés. Le score d'une équipe additionne ses meilleurs scores de pilotes. Une équipe comptant moins de pilotes que le nombre indiqué comptera tous ses pilotes.",
+      "figure": {
+        "caption": "Configuration avancée de la notation",
+        "alt": "Configuration avancée de la notation."
+      }
+    },
+    "participantOptions": {
+      "title": "Options des participants",
+      "intro": "La section Options des participants vous permet de configurer divers réglages liés aux participants de la compétition. Cela comprend l'activation ou la désactivation des options suivantes :",
+      "options": {
+        "teams": "Équipes",
+        "roles": "Rôles",
+        "classes": "Catégories",
+        "pilotModels": "Modèles des pilotes",
+        "participantNumbers": "Numéros de participants"
+      },
+      "figure": {
+        "caption": "Options avancées des participants",
+        "alt": "Options avancées des participants."
+      }
+    },
+    "participants": {
+      "title": "Participants",
+      "body": "La section Participants vous donne une vue d'ensemble des participants de la compétition. Elle répartit le nombre de participants par rôle de vol ou de non-vol et indique le nombre d'équipes définies. Le bouton \"Ouvrir les participants\" vous mène à la page Participants pour gérer les participants de la compétition."
+    },
+    "drawOptions": {
+      "title": "Options de tirage",
+      "intro": "La section \"Options de tirage\" vous permet de modifier la façon dont la matrice de vol est créée à partir du tirage. Vous pouvez préciser si la compétition est configurée pour se dérouler en duel direct ou en seed. La protection des équipes, les vols en enchaînement et les affectations de pistes sont également configurées ici.",
+      "warning": "Modifier ces réglages affectera la façon dont le tirage est effectué et dont la matrice de vol est générée. Il est <strong>déconseillé</strong> de modifier ces réglages une fois le tirage effectué <strong>et</strong> les scores saisis. Ces scores deviennent alors dénués de sens et la compétition repartira de fait à zéro.",
+      "figures": {
+        "caption": "Configurer les options pour tirer la matrice de vol",
+        "options": {
+          "alt": "Configuration des options de tirage pour la matrice de vol.",
+          "caption": "Options de tirage pour la matrice de vol"
+        },
+        "invalidTeam": {
+          "alt": "Réglage de protection des équipes invalide avec une configuration seed en duel direct dans les options de tirage.",
+          "caption": "Certaines configurations ne peuvent pas être utilisées ensemble, comme un réglage de protection des équipes invalide avec une configuration seed en duel direct dans les options de tirage"
+        }
+      }
+    },
+    "scoringAccess": {
+      "title": "Accès à la notation",
+      "body": "Cette section montre l'état actuel de l'accès à la notation de la compétition, indiquant si la notation est ouverte ou restreinte.",
+      "callout": {
+        "label": "Fonction en développement",
+        "text": "Cette section est en train d'évoluer quant à la façon dont elle affichera et gérera l'accès à la notation de la compétition."
+      },
+      "figure": {
+        "caption": "Accès à la notation",
+        "alt": "Montre l'état de l'accès à la notation de la compétition."
+      }
+    },
+    "adminLock": {
+      "title": "Verrouillage administrateur",
+      "body": "Vous pouvez verrouiller certains aspects de la compétition afin qu'aucun changement ne soit effectué par inadvertance. Cela aide à prévenir les erreurs lors de la notation de grandes compétitions.",
+      "callout": {
+        "label": "Fonction en développement",
+        "text": "Cette section est en train d'évoluer quant à la façon dont elle affichera et gérera les réglages de verrouillage administrateur."
+      },
+      "figure": {
+        "caption": "Section verrouillage administrateur",
+        "alt": "Montre les réglages de verrouillage administrateur de la compétition."
+      }
+    },
+    "publicUpdates": {
+      "title": "Mises à jour publiques",
+      "intro": "RC Soar Score fournit aux spectateurs des mises à jour sur la progression et les résultats de la compétition. Cela peut se faire à votre discrétion, vous laissant contrôler quand et comment les mises à jour sont partagées avec le public, ou vous pouvez laisser le système fournir les mises à jour automatiquement.",
+      "official": "Les scores saisis via l'application d'auto-notation sont considérés comme provisoires. Vous pouvez laisser ces scores dans cet état jusqu'à ce que vous les exameniez et les acceptiez. Si vous le souhaitez, vous pouvez aussi les rendre officiels automatiquement dès que tous les scores du groupe de vol sont saisis ou dès que tous les groupes de vol d'une manche sont saisis.",
+      "events": "En outre, les mises à jour publiques peuvent être configurées pour se produire automatiquement en fonction de certains événements, tels que l'achèvement d'une manche ou dès que des scores sont saisis. Combiner l'acceptation des scores officiels et ce réglage permet aux spectateurs de consulter des résultats de compétition à jour, tout en vous laissant le pouvoir de contrôler le moment où les scores deviennent officiels.",
+      "reviewRequests": "Les demandes de révision de score sont une fonction exclusive de RC Soar Score. Elles permettent aux participants de vous envoyer proactivement des corrections d'erreurs ou de discordances qu'ils constatent dans leurs scores. Lorsque cette fonction sera disponible, elle vous donnera la capacité d'examiner ces demandes et d'agir avant de finaliser les scores.",
+      "callout": {
+        "label": "Fonction en développement",
+        "text": "Les demandes de révision sont une fonction à venir, actuellement en développement."
+      },
+      "figure": {
+        "caption": "Réglages des mises à jour publiques et des demandes de révision de score",
+        "alt": "Les options pour les mises à jour publiques, l'acceptation des scores officiels et les demandes de révision de score."
+      }
+    },
+    "keepReading": {
+      "title": "Continuer la lecture",
+      "body": "L'assistant met en place les bases avant que vous n'arriviez ici, et <starting>Guide de démarrage du directeur</starting> vous y mène. Pour voir à quoi servent vos réglages dans le tirage, consultez <matrix>La matrice de la compétition</matrix> ; pour les personnes à qui s'appliquent vos options de participants, consultez <participants>Participants</participants> ; et pour saisir les scores que produisent vos règles, consultez <scoring>Notation</scoring>."
+    }
   }
 }
