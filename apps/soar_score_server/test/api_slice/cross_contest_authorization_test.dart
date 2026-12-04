@@ -112,6 +112,13 @@ void _tests(SliceBackend backend) {
     );
     await api.expectForeignDenied(
       outsider,
+      'POST',
+      '/contests/$_contestId/re-flights'
+          '/019c0000-0000-7000-8000-000000000601/cancel',
+      body: {'reason': 'Mid-air'},
+    );
+    await api.expectForeignDenied(
+      outsider,
       'GET',
       '/contests/$_contestId/re-flights/move-targets'
           '?assignment_id=019c0000-0000-7000-8000-000000000604',

@@ -4,8 +4,10 @@ import 'package:http/http.dart' as http;
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../dto/re_fly_group_request.dart';
+import '../dto/cancel_re_flight_request.dart';
 import '../dto/create_random_draw_request.dart';
 import '../dto/re_flight_draw_context_view.dart';
+import '../dto/re_flight_list.dart';
 import '../dto/re_flight_move_target_view.dart';
 import '../dto/activate_installation_request.dart';
 import '../dto/add_model_link_request.dart';
@@ -1460,23 +1462,34 @@ class ApiClient {
 
   /// `GET /api/v1/contests/{id}/re-flights` — every re-flight of the
   /// contest, cancelled ones included.
-  Future<List<ReFlight>> reFlights(Id id) async {
+  Future<List<ReFlight>> reFlights(Id id) async =>
+      (await reFlightList(id)).reFlights;
+
+  /// [reFlights] together with who claimed each.
+  Future<ReFlightList> reFlightList(Id id) async {
     final uri = _resolve('/api/v1/contests/${id.value}/re-flights');
     final response = await _send('GET', uri);
-    return _decode<List<ReFlight>>(
-      response,
-      uri,
-      (json) => [
-        for (final item in json['re_flights'] as List<dynamic>)
-          ReFlight.fromJson(item as Map<String, dynamic>),
-      ],
-    );
+    return _decode<ReFlightList>(response, uri, ReFlightList.fromJson);
   }
 
   /// `POST /api/v1/contests/{id}/re-flights/group` — re-flies a whole group
   /// and returns the re-flight, ready to fly.
   Future<ReFlight> reFlyGroup(Id id, ReFlyGroupRequest request) async {
     final uri = _resolve('/api/v1/contests/${id.value}/re-flights/group');
+    final response = await _send('POST', uri, body: request.toJson());
+    return _decode<ReFlight>(response, uri, ReFlight.fromJson);
+  }
+
+  /// `POST /api/v1/contests/{id}/re-flights/{reFlightId}/cancel` — cancels a
+  /// re-flight and returns it. Repeating it changes nothing more.
+  Future<ReFlight> cancelReFlight(
+    Id id,
+    Id reFlightId,
+    CancelReFlightRequest request,
+  ) async {
+    final uri = _resolve(
+      '/api/v1/contests/${id.value}/re-flights/${reFlightId.value}/cancel',
+    );
     final response = await _send('POST', uri, body: request.toJson());
     return _decode<ReFlight>(response, uri, ReFlight.fromJson);
   }

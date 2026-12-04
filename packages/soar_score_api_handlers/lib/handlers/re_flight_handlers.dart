@@ -11,7 +11,7 @@ import 'package:soar_score_core/soar_score_core.dart';
 /// The director's re-flight routes (all inside `/api/v1`):
 ///
 /// - `GET /contests/{id}/re-flights` lists every re-flight of the contest,
-///   cancelled ones included;
+///   cancelled ones included, and who claimed each that stands;
 /// - `POST /contests/{id}/re-flights/group` re-flies a whole group, creating
 ///   the re-flight ready to fly;
 /// - `GET /contests/{id}/re-flights/move-targets?assignment_id=…` lists the
@@ -19,7 +19,8 @@ import 'package:soar_score_core/soar_score_core.dart';
 /// - `POST /contests/{id}/re-flights/move` awards a re-flight in one of them;
 /// - `GET /contests/{id}/re-flights/draw-context?round_id=…` lists what a
 ///   drawn group of a round can be made of;
-/// - `POST /contests/{id}/re-flights/draw` creates a drawn re-flight group.
+/// - `POST /contests/{id}/re-flights/draw` creates a drawn re-flight group;
+/// - `POST /contests/{id}/re-flights/{reFlightId}/cancel` cancels one.
 ///
 /// The handlers only translate between HTTP and [ReFlightService].
 void addReFlightRoutes(
@@ -37,9 +38,49 @@ void addReFlightRoutes(
     final reFlights = await repository.reFlightRepository.listForContest(
       contestId,
     );
-    return jsonResponse(<String, dynamic>{
-      're_flights': [for (final reFlight in reFlights) reFlight.toJson()],
-    });
+    final claims = reFlights.isEmpty
+        ? ReflightClaims.none
+        : ReflightClaims.of(
+            reFlights,
+            await repository.reFlightParticipantRepository.listForContest(
+              contestId,
+            ),
+          );
+    return jsonResponse(
+      ReFlightList(
+        reFlights: reFlights,
+        claimants: {
+          for (final reFlight in reFlights)
+            if (!reFlight.isCancelled)
+              reFlight.id: claims.claimantsOf(reFlight.id),
+        },
+      ).toJson(),
+    );
+  });
+
+  router.post('/contests/<id>/re-flights/<reFlightId>/cancel', (
+    Request request,
+    String id,
+    String reFlightId,
+  ) async {
+    final principal = requirePrincipal(request);
+    final contestId = Id.parse(id);
+    await requireContestDirector(request, repository, contestId);
+    final body = await readJsonBody(request, CancelReFlightRequest.fromJson);
+
+    final reFlight = await service.cancel(
+      contestId,
+      Id.parse(reFlightId),
+      reason: body.reason,
+      actorId: principal.accountId,
+      metadata: writeMetadata(principal),
+    );
+    // A claimant's original holds its group open again.
+    await recalculationService.recalculateAfterEntry(
+      contestId,
+      cause: 'a cancelled re-flight',
+    );
+    return jsonResponse(reFlight.toJson());
   });
 
   router.get('/contests/<id>/re-flights/move-targets', (

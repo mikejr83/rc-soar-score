@@ -111,6 +111,12 @@ class ScoringServer {
   /// Stores the next drawn group but loses the answer.
   bool loseDrawResponse = false;
 
+  /// The ids of the re-flights asked to be cancelled.
+  final cancelRequests = <String>[];
+
+  /// Answers a cancel request with this status and the server's refusal.
+  int cancelStatus = 200;
+
   /// Whether reading the contest's re-flights fails as without a connection.
   bool reFlightsUnreadable = false;
 
@@ -187,6 +193,7 @@ class ScoringServer {
       groupFinalizedAt: DateTime.utc(2026, 10, 17, 16),
     );
     matrixServer.reFlights.add(reFlight);
+    matrixServer.claimants[reFlight.id] = {source.contestParticipationId};
     matrixServer.matrix = CurrentMatrix(
       revision: matrix.revision,
       rounds: matrix.rounds,
@@ -250,11 +257,16 @@ class ScoringServer {
       createdAt: DateTime.utc(2026, 10, 17, 16),
       groupFinalizedBy: _setBy,
       groupFinalizedAt: DateTime.utc(2026, 10, 17, 16),
+      finalizedBy: status == ReFlightStatus.finalized ? _setBy : null,
+      finalizedAt: status == ReFlightStatus.finalized
+          ? DateTime.utc(2026, 10, 17, 17)
+          : null,
       cancelledBy: cancelled ? _setBy : null,
       cancelledAt: cancelled ? DateTime.utc(2026, 10, 17, 17) : null,
       cancelReason: cancelled ? 'Withdrawn' : null,
     );
     matrixServer.reFlights.add(reFlight);
+    if (claimants != null) matrixServer.claimants[reFlight.id] = claimants;
     final sources = [
       for (final a in matrix.assignments)
         if (a.scheduledRoundId == target.id &&
@@ -1078,6 +1090,30 @@ class ScoringServer {
         request.method == 'GET' &&
         path.endsWith('/re-flights')) {
       throw http.ClientException('offline', request.url);
+    }
+    final cancel = RegExp(r'/re-flights/([^/]+)/cancel$').firstMatch(path);
+    if (request.method == 'POST' && cancel != null) {
+      cancelRequests.add(cancel.group(1)!);
+      if (offlineOnEntry) {
+        throw http.ClientException('offline', request.url);
+      }
+      if (cancelStatus != 200) {
+        return _json({
+          'error': {'code': 'has_scores', 'message': 'a flight has a score'},
+        }, cancelStatus);
+      }
+      final at = matrixServer.reFlights.indexWhere(
+        (r) => r.id.value == cancel.group(1),
+      );
+      final cancelled = ReFlight.fromJson({
+        ...matrixServer.reFlights[at].toJson(),
+        'status': 'Cancelled',
+        'cancelled_by': _setBy.value,
+        'cancelled_at': '2026-10-17T17:00:00.000Z',
+        'cancel_reason': 'Re-flight cancelled',
+      });
+      matrixServer.reFlights[at] = cancelled;
+      return _json(cancelled.toJson());
     }
     if (request.method == 'GET' && path.endsWith('/re-flights/draw-context')) {
       return _json(drawContext.toJson());
