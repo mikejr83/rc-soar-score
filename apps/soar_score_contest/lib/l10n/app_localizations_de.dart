@@ -5113,6 +5113,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Markieren Sie mindestens einen Piloten als „Wiederholung gewährt“.';
 
   @override
+  String reFlyDrawBlockedPilot(String name, String reason) {
+    return '$name: $reason';
+  }
+
+  @override
   String get reFlyDrawBlockedSmall => 'Bestätigen Sie die kleinere Gruppe.';
 
   @override
@@ -5163,6 +5168,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String reFlyDrawEyebrow(int round) {
     return 'Runde $round · Wiederholung per Los';
+  }
+
+  @override
+  String reFlyDrawFailedBody(String reason) {
+    return '$reason Es wurde nichts gespeichert, und Ihre Gruppe bleibt hier erhalten. Prüfen Sie sie und versuchen Sie es erneut.';
   }
 
   @override
@@ -5258,6 +5268,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reFlyDrawRandomNone =>
       'Kein Pilot ist mehr zur Ziehung verfügbar.';
+
+  @override
+  String get reFlyDrawRedrawBody =>
+      'Die auslosbaren Piloten haben sich geändert. Zufällig hinzugefügte Piloten wurden entfernt, außer wenn ihnen eine Wiederholung gewährt wurde oder sie abgelehnt haben. Verwenden Sie erneut „Zufällig hinzufügen“.';
+
+  @override
+  String get reFlyDrawRedrawTitle =>
+      'Zufällig gezogene Piloten wurden entfernt';
 
   @override
   String reFlyDrawRemove(String name) {

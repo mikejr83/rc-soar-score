@@ -5058,6 +5058,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Mark at least one pilot Re-Flight granted.';
 
   @override
+  String reFlyDrawBlockedPilot(String name, String reason) {
+    return '$name: $reason';
+  }
+
+  @override
   String get reFlyDrawBlockedSmall => 'Confirm the smaller group.';
 
   @override
@@ -5106,6 +5111,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String reFlyDrawEyebrow(int round) {
     return 'Round $round · Drawn re-flight';
+  }
+
+  @override
+  String reFlyDrawFailedBody(String reason) {
+    return '$reason Nothing was saved, and your group is kept here. Check it and try again.';
   }
 
   @override
@@ -5198,6 +5208,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reFlyDrawRandomNone => 'No pilot is left to draw.';
+
+  @override
+  String get reFlyDrawRedrawBody =>
+      'The pilots who can be drawn have changed. Pilots added at random were removed unless you granted them or they declined. Use Add Random again.';
+
+  @override
+  String get reFlyDrawRedrawTitle => 'Pilots drawn at random were removed';
 
   @override
   String reFlyDrawRemove(String name) {

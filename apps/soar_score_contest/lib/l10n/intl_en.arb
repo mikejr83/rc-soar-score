@@ -5601,6 +5601,17 @@
       "fr": "Marquez au moins un pilote « Re-vol accordé »."
     }
   },
+  "@reFlyDrawBlockedPilot": {
+    "description": "Why Create group is off: a listed pilot and what is wrong with them.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "@reFlyDrawBlockedSmall": {
     "description": "Why Create group is off."
   },
@@ -5696,6 +5707,17 @@
       "es": "Ronda {round} · Re-vuelo por sorteo",
       "fr": "Tour {round} · Re-vol par tirage au sort",
       "it": "Manche {round} · Ripetizione per sorteggio"
+    }
+  },
+  "@reFlyDrawFailedBody": {
+    "description": "Error on the draw page after the server refused to create the group.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "{reason} Es wurde nichts gespeichert, und Ihre Gruppe bleibt hier erhalten. Prüfen Sie sie und versuchen Sie es erneut."
     }
   },
   "@reFlyDrawFull": {
@@ -5822,6 +5844,18 @@
   },
   "@reFlyDrawRandomNone": {
     "description": "Why Add Random is off."
+  },
+  "@reFlyDrawRedrawBody": {
+    "description": "Body of the notice after drawn pilots had to be removed.",
+    "x-translations": {
+      "de": "Die auslosbaren Piloten haben sich geändert. Zufällig hinzugefügte Piloten wurden entfernt, außer wenn ihnen eine Wiederholung gewährt wurde oder sie abgelehnt haben. Verwenden Sie erneut „Zufällig hinzufügen“.",
+      "es": "Los pilotos que se pueden sortear han cambiado. Se quitaron los añadidos al azar, salvo los que tienen un re-vuelo concedido o lo rechazaron. Usa Añadir aleatorio de nuevo.",
+      "fr": "Les pilotes pouvant être tirés au sort ont changé. Ceux ajoutés au hasard ont été retirés, sauf s’ils ont un re-vol accordé ou ont refusé. Utilisez à nouveau « Ajouter aléatoirement ».",
+      "it": "I piloti estraibili sono cambiati. Quelli aggiunti a caso sono stati rimossi, tranne chi ha la ripetizione concessa o ha rifiutato. Usa di nuovo Aggiungi casuale."
+    }
+  },
+  "@reFlyDrawRedrawTitle": {
+    "description": "Title of the notice after drawn pilots had to be removed."
   },
   "@reFlyDrawRemove": {
     "description": "Tooltip of the button that removes a listed pilot.",
@@ -12300,6 +12334,7 @@
   "reFlyDrawBlockedChoice": "{count, plural, =1{1 pilot needs a choice.} other{{count} pilots need a choice.}}",
   "reFlyDrawBlockedDeviation": "Tick “I understand” first.",
   "reFlyDrawBlockedGrant": "Mark at least one pilot Re-Flight granted.",
+  "reFlyDrawBlockedPilot": "{name}: {reason}",
   "reFlyDrawBlockedSmall": "Confirm the smaller group.",
   "reFlyDrawBlockedTwo": "Add at least 2 pilots.",
   "reFlyDrawCannotGrant": "Can’t be granted a re-flight",
@@ -12313,6 +12348,7 @@
   "reFlyDrawEmptyBody": "Find each one above. Then use Add Random to fill the group with pilots drawn at random.",
   "reFlyDrawEmptyTitle": "Add the pilots granted a re-flight",
   "reFlyDrawEyebrow": "Round {round} · Drawn re-flight",
+  "reFlyDrawFailedBody": "{reason} Nothing was saved, and your group is kept here. Check it and try again.",
   "reFlyDrawFull": "Group is full",
   "reFlyDrawHowRandom": "Added at random",
   "reFlyDrawHowRow": "From the row menu",
@@ -12338,6 +12374,8 @@
   "reFlyDrawRandomFull": "The group is full. Remove a pilot or make the group larger to add more.",
   "reFlyDrawRandomHelp": "Adds one pilot at a time, drawn from pilots not in this group. Never picks retired pilots, teammates of pilots already listed, or anyone who declined.",
   "reFlyDrawRandomNone": "No pilot is left to draw.",
+  "reFlyDrawRedrawBody": "The pilots who can be drawn have changed. Pilots added at random were removed unless you granted them or they declined. Use Add Random again.",
+  "reFlyDrawRedrawTitle": "Pilots drawn at random were removed",
   "reFlyDrawRemove": "Remove {name}",
   "reFlyDrawRemoved": "{name} removed.",
   "reFlyDrawRetired": "Retired",

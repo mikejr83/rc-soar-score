@@ -7346,6 +7346,12 @@ abstract class AppLocalizations {
   /// **'Mark at least one pilot Re-Flight granted.'**
   String get reFlyDrawBlockedGrant;
 
+  /// Why Create group is off: a listed pilot and what is wrong with them.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {reason}'**
+  String reFlyDrawBlockedPilot(String name, String reason);
+
   /// Why Create group is off.
   ///
   /// In en, this message translates to:
@@ -7423,6 +7429,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Round {round} · Drawn re-flight'**
   String reFlyDrawEyebrow(int round);
+
+  /// Error on the draw page after the server refused to create the group.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} Nothing was saved, and your group is kept here. Check it and try again.'**
+  String reFlyDrawFailedBody(String reason);
 
   /// Why a search result cannot be added.
   ///
@@ -7573,6 +7585,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No pilot is left to draw.'**
   String get reFlyDrawRandomNone;
+
+  /// Body of the notice after drawn pilots had to be removed.
+  ///
+  /// In en, this message translates to:
+  /// **'The pilots who can be drawn have changed. Pilots added at random were removed unless you granted them or they declined. Use Add Random again.'**
+  String get reFlyDrawRedrawBody;
+
+  /// Title of the notice after drawn pilots had to be removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilots drawn at random were removed'**
+  String get reFlyDrawRedrawTitle;
 
   /// Tooltip of the button that removes a listed pilot.
   ///

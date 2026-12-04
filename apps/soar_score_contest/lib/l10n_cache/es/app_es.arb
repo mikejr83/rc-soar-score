@@ -13417,5 +13417,34 @@
   "reFlyDrawDevConfirm": "Lo entiendo, crear un grupo de re-vuelo en su lugar",
   "@reFlyDrawDevConfirm": {
     "description": "Checkbox acknowledging the deviation."
+  },
+  "reFlyDrawFailedBody": "{reason} No se guardó nada y tu grupo se mantiene aquí. Revísalo e inténtalo de nuevo.",
+  "@reFlyDrawFailedBody": {
+    "description": "Error on the draw page after the server refused to create the group.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyDrawRedrawTitle": "Se eliminaron los pilotos seleccionados al azar",
+  "@reFlyDrawRedrawTitle": {
+    "description": "Title of the notice after drawn pilots had to be removed."
+  },
+  "reFlyDrawBlockedPilot": "{name}: {reason}",
+  "@reFlyDrawBlockedPilot": {
+    "description": "Why Create group is off: a listed pilot and what is wrong with them.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyDrawRedrawBody": "Los pilotos que se pueden sortear han cambiado. Se quitaron los añadidos al azar, salvo los que tienen un re-vuelo concedido o lo rechazaron. Usa Añadir aleatorio de nuevo.",
+  "@reFlyDrawRedrawBody": {
+    "description": "Body of the notice after drawn pilots had to be removed."
   }
 }

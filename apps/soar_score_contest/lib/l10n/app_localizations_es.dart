@@ -5105,6 +5105,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Marca al menos un piloto como Re-vuelo concedido.';
 
   @override
+  String reFlyDrawBlockedPilot(String name, String reason) {
+    return '$name: $reason';
+  }
+
+  @override
   String get reFlyDrawBlockedSmall => 'Confirme el grupo más pequeño.';
 
   @override
@@ -5154,6 +5159,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String reFlyDrawEyebrow(int round) {
     return 'Ronda $round · Re-vuelo por sorteo';
+  }
+
+  @override
+  String reFlyDrawFailedBody(String reason) {
+    return '$reason No se guardó nada y tu grupo se mantiene aquí. Revísalo e inténtalo de nuevo.';
   }
 
   @override
@@ -5246,6 +5256,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reFlyDrawRandomNone => 'No queda ningún piloto para sortear.';
+
+  @override
+  String get reFlyDrawRedrawBody =>
+      'Los pilotos que se pueden sortear han cambiado. Se quitaron los añadidos al azar, salvo los que tienen un re-vuelo concedido o lo rechazaron. Usa Añadir aleatorio de nuevo.';
+
+  @override
+  String get reFlyDrawRedrawTitle =>
+      'Se eliminaron los pilotos seleccionados al azar';
 
   @override
   String reFlyDrawRemove(String name) {

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart' show QueryExecutor, QueryInterceptor;
 import 'package:soar_score_core/services/services.dart';
 import 'package:soar_score_core/soar_score_core.dart' as core;
 import 'package:soar_score_data/soar_score_data.dart';
@@ -20,6 +21,7 @@ void _tests(Backend backend) {
     late core.Round round;
     final actor = core.Id.create();
     var mutations = 0;
+    final failure = _FailAuditWrite();
 
     core.MutationMetadata meta() => core.MutationMetadata(
       clientMutationId: 'draw-${mutations++}',
@@ -160,7 +162,8 @@ void _tests(Backend backend) {
     }
 
     setUp(() async {
-      inst = await Installation.open(backend);
+      failure.remaining = null;
+      inst = await Installation.open(backend, interceptor: failure);
       await SystemDataSeeder(inst.db).seed();
       repository = Repository(inst.db);
       service = ReFlightService(repository);
@@ -292,6 +295,58 @@ void _tests(Backend backend) {
         ], id: id);
         expect(await auditsOf(id), hasLength(3));
       });
+
+      test(
+        'stores nothing when the audit of a draw cannot be written',
+        () async {
+          final claimant = (await pilotIn(1)).participationId;
+          final calls = await drawn(claimant, 2);
+          final id = core.Id.create();
+          Future<core.ReFlight> attempt() => create(
+            [
+              ReFlightDrawEntry(claimant, ReFlightDrawChoice.granted),
+              for (final call in calls)
+                ReFlightDrawEntry(
+                  call.participationId,
+                  ReFlightDrawChoice.accepts,
+                  drawPosition: call.position,
+                ),
+            ],
+            draws: calls,
+            confirm: true,
+            id: id,
+          );
+          final before = await repository.matrixAssignmentRepository
+              .listLiveForRound(round.id);
+          // The group and its `created` event are written, then the first
+          // `drawn` event is, and the second one fails.
+          failure.remaining = 2;
+
+          await expectLater(attempt(), throwsA(anything));
+
+          expect(failure.remaining, isNull, reason: 'the failure was injected');
+          expect(
+            await repository.reFlightRepository.listForContest(contestId),
+            isEmpty,
+          );
+          expect(await auditsOf(id), isEmpty);
+          expect(
+            await repository.matrixAssignmentRepository.listLiveForRound(
+              round.id,
+            ),
+            hasLength(before.length),
+          );
+          expect(
+            (await repository.roundGroupRepository.listForRound(round.id))
+                .map((g) => g.groupNumber),
+            isNot(contains(3)),
+          );
+
+          await attempt();
+
+          expect(await auditsOf(id), hasLength(3));
+        },
+      );
 
       test('refuses a pick that the seed does not give', () async {
         final claimant = (await pilotIn(1)).participationId;
@@ -1258,3 +1313,36 @@ void _tests(Backend backend) {
 
 Map<String, Object?> jsonOf(String text) =>
     Map<String, Object?>.from(jsonDecode(text) as Map);
+
+/// Fails the write of the audit event that follows [remaining] others.
+class _FailAuditWrite extends QueryInterceptor {
+  int? remaining;
+
+  void _check(String statement) {
+    final left = remaining;
+    if (left == null ||
+        !RegExp(
+          r'^\s*INSERT( OR \w+)? INTO\s+"?audit_events"?',
+          caseSensitive: false,
+        ).hasMatch(statement)) {
+      return;
+    }
+    if (left == 0) {
+      remaining = null;
+      throw StateError('injected audit write failure');
+    }
+    remaining = left - 1;
+  }
+
+  @override
+  Future<int> runInsert(QueryExecutor e, String s, List<Object?> a) {
+    _check(s);
+    return super.runInsert(e, s, a);
+  }
+
+  @override
+  Future<void> runCustom(QueryExecutor e, String s, List<Object?> a) {
+    _check(s);
+    return super.runCustom(e, s, a);
+  }
+}

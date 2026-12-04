@@ -7307,6 +7307,35 @@
   "@reFlyExistingTitle": {
     "description": "Title of the question asked before a pilot is given a re-flight."
   },
+  "reFlyDrawBlockedPilot": "{name} : {reason}",
+  "@reFlyDrawBlockedPilot": {
+    "description": "Why Create group is off: a listed pilot and what is wrong with them.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyDrawFailedBody": "{reason} Rien n'a été enregistré et votre groupe est conservé ici. Vérifiez-le et réessayez.",
+  "@reFlyDrawFailedBody": {
+    "description": "Error on the draw page after the server refused to create the group.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyDrawRedrawBody": "Les pilotes pouvant être tirés au sort ont changé. Ceux ajoutés au hasard ont été retirés, sauf s’ils ont un re-vol accordé ou ont refusé. Utilisez à nouveau « Ajouter aléatoirement ».",
+  "@reFlyDrawRedrawBody": {
+    "description": "Body of the notice after drawn pilots had to be removed."
+  },
+  "reFlyDrawRedrawTitle": "Les pilotes tirés au hasard ont été retirés",
+  "@reFlyDrawRedrawTitle": {
+    "description": "Title of the notice after drawn pilots had to be removed."
+  },
   "reFlyLeaveTitle": "Quitter sans créer le groupe ?",
   "@reFlyLeaveTitle": {
     "description": "Title of the question when leaving the re-flight page with choices made."

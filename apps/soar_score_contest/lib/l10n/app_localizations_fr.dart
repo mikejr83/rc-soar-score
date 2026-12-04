@@ -5116,6 +5116,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Marquez au moins un pilote « Re-vol accordé ».';
 
   @override
+  String reFlyDrawBlockedPilot(String name, String reason) {
+    return '$name : $reason';
+  }
+
+  @override
   String get reFlyDrawBlockedSmall => 'Confirmez le groupe plus petit.';
 
   @override
@@ -5165,6 +5170,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String reFlyDrawEyebrow(int round) {
     return 'Tour $round · Re-vol par tirage au sort';
+  }
+
+  @override
+  String reFlyDrawFailedBody(String reason) {
+    return '$reason Rien n\'a été enregistré et votre groupe est conservé ici. Vérifiez-le et réessayez.';
   }
 
   @override
@@ -5259,6 +5269,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reFlyDrawRandomNone => 'Il ne reste aucun pilote à tirer.';
+
+  @override
+  String get reFlyDrawRedrawBody =>
+      'Les pilotes pouvant être tirés au sort ont changé. Ceux ajoutés au hasard ont été retirés, sauf s’ils ont un re-vol accordé ou ont refusé. Utilisez à nouveau « Ajouter aléatoirement ».';
+
+  @override
+  String get reFlyDrawRedrawTitle =>
+      'Les pilotes tirés au hasard ont été retirés';
 
   @override
   String reFlyDrawRemove(String name) {

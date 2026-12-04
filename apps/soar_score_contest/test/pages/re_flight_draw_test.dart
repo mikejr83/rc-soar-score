@@ -300,7 +300,7 @@ void main() {
       expect(find.text(_l10n.reFlyLeaveTitle), findsOneWidget);
     });
 
-    testWidgets('offers only a reload when the server refuses', (tester) async {
+    testWidgets('keeps the group when the server refuses', (tester) async {
       final server = _flown()..drawStatus = 409;
       await pumpScoringPage(tester, server, round: 1, group: 1);
       await _openFromGroup(tester);
@@ -309,10 +309,76 @@ void main() {
       await _tap(tester, 'wizard-primary');
 
       expect(find.text(_l10n.reFlyFailedTitle), findsOneWidget);
+      expect(_key('draw-pilot-Ann Lee'), findsOneWidget);
+      expect(_key('draw-pilot-Bo Ray'), findsOneWidget);
+      // Going back to scoring asks, like any other way of leaving.
       await tester.ensureVisible(find.text(_l10n.reFlyReload));
       await tester.tap(find.text(_l10n.reFlyReload));
       await tester.pumpAndSettle();
+      expect(find.text(_l10n.reFlyLeaveTitle), findsOneWidget);
+      await tester.tap(find.text(_l10n.reFlyKeepEditing));
+      await tester.pumpAndSettle();
+      expect(_key('draw-pilot-Bo Ray'), findsOneWidget);
+
+      server.drawStatus = 201;
+      await _tap(tester, 'wizard-primary');
+      expect(server.drawRequests, hasLength(2));
       expect(find.text(_l10n.reFlySelectionTitle), findsNothing);
+    });
+
+    testWidgets('says which pilot can no longer be granted after a refusal', (
+      tester,
+    ) async {
+      final server = _flown()..drawStatus = 409;
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _openFromGroup(tester);
+      await _add(tester, 'Ann Lee');
+      await _add(tester, 'Bo Ray');
+      server.drawContext = _context(claimBlocks: {2: 'score_locked'});
+      await _tap(tester, 'wizard-primary');
+
+      expect(
+        find.text(
+          _l10n.reFlyDrawBlockedPilot('Bo Ray', _l10n.reFlyScoreLockedNote),
+        ),
+        findsOneWidget,
+      );
+      await _tap(tester, 'draw-choice-Bo Ray-accepts');
+      expect(
+        find.text(
+          _l10n.reFlyDrawBlockedPilot('Bo Ray', _l10n.reFlyScoreLockedNote),
+        ),
+        findsNothing,
+      );
+    });
+
+    testWidgets('replaces drawn pilots whose pick can no longer be repeated', (
+      tester,
+    ) async {
+      final server = _flown()..drawStatus = 409;
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _openFromGroup(tester);
+      await _add(tester, 'Ann Lee');
+      await _tap(tester, 'draw-random');
+      final drawn = _drawnName(tester);
+      await _tap(tester, 'draw-choice-$drawn-accepts');
+      const names = ['Ann Lee', 'Bo Ray', 'Cy Fox', 'Di Park'];
+      server.drawContext = _context(retired: {names.indexOf(drawn) + 1});
+      await _tap(tester, 'wizard-primary');
+
+      expect(_key('draw-redraw'), findsOneWidget);
+      expect(_key('draw-pilot-$drawn'), findsNothing);
+      expect(_key('draw-pilot-Ann Lee'), findsOneWidget);
+
+      server.drawStatus = 201;
+      await _tap(tester, 'draw-random');
+      expect(_key('draw-redraw'), findsNothing);
+      final again = _drawnName(tester);
+      await _tap(tester, 'draw-choice-$again-accepts');
+      await _tap(tester, 'wizard-primary');
+
+      final calls = server.drawRequests.last['draws'] as List;
+      expect(calls.single, containsPair('position', 1));
     });
 
     testWidgets('retries an unreachable server with the same id', (

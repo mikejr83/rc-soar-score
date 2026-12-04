@@ -5099,6 +5099,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Segna almeno un pilota come Ripetizione concessa.';
 
   @override
+  String reFlyDrawBlockedPilot(String name, String reason) {
+    return '$name: $reason';
+  }
+
+  @override
   String get reFlyDrawBlockedSmall => 'Conferma il gruppo più piccolo.';
 
   @override
@@ -5148,6 +5153,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String reFlyDrawEyebrow(int round) {
     return 'Manche $round · Ripetizione per sorteggio';
+  }
+
+  @override
+  String reFlyDrawFailedBody(String reason) {
+    return '$reason Niente è stato salvato e il tuo gruppo è stato mantenuto qui. Verificalo e riprova.';
   }
 
   @override
@@ -5242,6 +5252,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reFlyDrawRandomNone => 'Non ci sono più piloti da estrarre.';
+
+  @override
+  String get reFlyDrawRedrawBody =>
+      'I piloti estraibili sono cambiati. Quelli aggiunti a caso sono stati rimossi, tranne chi ha la ripetizione concessa o ha rifiutato. Usa di nuovo Aggiungi casuale.';
+
+  @override
+  String get reFlyDrawRedrawTitle =>
+      'I piloti estratti a caso sono stati rimossi';
 
   @override
   String reFlyDrawRemove(String name) {

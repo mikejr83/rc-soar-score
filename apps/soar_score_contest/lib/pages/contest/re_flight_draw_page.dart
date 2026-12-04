@@ -92,6 +92,9 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
   bool _creating = false;
   ApiFailure? _failure;
 
+  /// Set when drawn pilots were removed because their picks no longer repeat.
+  bool _redraw = false;
+
   /// Set once the group is stored, so leaving no longer asks.
   bool _done = false;
 
@@ -199,6 +202,7 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
           maximum: view.maximumSize,
           pilots: pilots,
         );
+        if (draft.dropStaleDraws()) _redraw = true;
       }
       if (!mounted) return;
       setState(() {
@@ -318,9 +322,14 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
     } on Object catch (error) {
       if (!mounted) return;
       messenger.clearSnackBars();
+      final failure = ApiFailure.of(error);
+      // A refusal means the round is not what the page read: read it again,
+      // keeping the group, so the director can see what to change.
+      if (!failure.retryable) await _load();
+      if (!mounted) return;
       setState(() {
         _creating = false;
-        _failure = ApiFailure.of(error);
+        _failure = failure;
       });
     }
   }
@@ -404,6 +413,17 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
                       const SizedBox(height: 16),
                       _failureBanner(words, failure),
                     ],
+                    if (_redraw) ...[
+                      const SizedBox(height: 16),
+                      PageBanner(
+                        key: const ValueKey('draw-redraw'),
+                        kind: PageBannerKind.info,
+                        shape: PageBannerShape.card,
+                        icon: Icons.casino_outlined,
+                        title: words.reFlyDrawRedrawTitle,
+                        text: words.reFlyDrawRedrawBody,
+                      ),
+                    ],
                     _offlineBanner(words),
                     if (_moveGroup != null) ...[
                       const SizedBox(height: 16),
@@ -468,6 +488,19 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
       );
     }
     if (draft.granted.isEmpty) return show(words.reFlyDrawBlockedGrant, null);
+    for (final entry in draft.counted) {
+      final id = entry.participationId;
+      final problem = _problem(words, draft, entry);
+      if (problem != null) {
+        return show(
+          words.reFlyDrawBlockedPilot(
+            _data!.base.pilots[id]?.name ?? '',
+            problem,
+          ),
+          _rowKeys[id],
+        );
+      }
+    }
     if (_reason.text.trim().isEmpty) {
       return show(words.reFlyBlockedNoReason, null);
     }
@@ -478,6 +511,24 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
       return show(words.reFlyDrawBlockedDeviation, _deviationKey);
     }
     return null;
+  }
+
+  /// Why the group cannot be created with [entry] as it stands, or null. A
+  /// pilot can stop being eligible while the page is open.
+  String? _problem(
+    AppLocalizations words,
+    ReFlightDrawDraft draft,
+    DraftEntry entry,
+  ) {
+    final id = entry.participationId;
+    final pilot = draft.pilot(id);
+    if (pilot?.exclusion == ExcludedReason.retired) {
+      return words.reFlyDrawRetired;
+    }
+    if (pilot?.exclusion != null) return words.reFlyDrawNotFlying;
+    if (entry.choice != ReFlightDrawChoice.granted) return null;
+    final block = draft.grantBlock(id);
+    return block == null ? null : _blockText(words, block, pilot?.reFlightId);
   }
 
   void _reveal(GlobalKey key) {
@@ -495,16 +546,12 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
         title: words.reFlyFailedTitle,
         text: failure.retryable
             ? words.reFlyUnreachableBody(failure.message)
-            : words.reFlyFailedBody(failure.sentence),
+            : words.reFlyDrawFailedBody(failure.sentence),
         actionLabel: failure.retryable
             ? words.reFlyTryAgain
             : words.reFlyReload,
-        onAction: failure.retryable
-            ? _create
-            : () {
-                _done = true;
-                _toScoring();
-              },
+        // Leaving for the scoring page asks first: the group is only here.
+        onAction: failure.retryable ? _create : _toScoring,
       );
 
   /// Says a native installation without a connection can still create.
@@ -783,7 +830,10 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
           onPressed: canDraw && !_creating
               ? () {
                   Id? picked;
-                  _edit(() => picked = draft.addRandom());
+                  _edit(() {
+                    picked = draft.addRandom();
+                    _redraw = false;
+                  });
                   final name = data.base.pilots[picked]?.name;
                   if (name != null) _say(words.reFlyDrawAddedRandom(name));
                 }
@@ -1080,9 +1130,7 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
             ),
           ),
           if (note != null) Text(note, style: muted),
-          if (!declined &&
-              entry.choice != ReFlightDrawChoice.granted &&
-              grantBlock != null)
+          if (!declined && grantBlock != null)
             Text(
               _blockText(words, grantBlock, draft.pilot(id)?.reFlightId),
               style: muted,

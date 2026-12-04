@@ -445,6 +445,8 @@ extension ReFlightWholeDraw on ReFlightService {
           },
         ),
       );
+      // Inside the gate's transaction, like the group itself: a write that
+      // fails here keeps nothing at all.
       for (final (index, draw) in draws.indexed) {
         await repository.auditEventRepository.append(
           _audit(

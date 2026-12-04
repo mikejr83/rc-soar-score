@@ -184,6 +184,40 @@ class ReFlightDrawDraft {
 
   void remove(Id id) => entries.removeWhere((e) => e.participationId == id);
 
+  /// Forgets the "Add Random" calls when one of them no longer picks the same
+  /// pilot from the pilots who can be drawn now, since the group could not be
+  /// created with it. Pilots the director granted or who declined stay listed
+  /// as added by hand; the others drawn are removed. True when some were.
+  bool dropStaleDraws() {
+    final repeats = draws.every((call) {
+      final pool = reFlightDrawCandidates(
+        pilots,
+        listed: call.listed,
+        counted: call.counted,
+      );
+      return pool.isNotEmpty &&
+          reFlightDrawPick(pool, reFlightDrawSeed(seed, call.position)) ==
+              call.participationId;
+    });
+    if (repeats) return false;
+    draws.clear();
+    final before = entries.length;
+    entries.removeWhere(
+      (e) =>
+          e.drawPosition != null &&
+          (e.choice == null || e.choice == ReFlightDrawChoice.accepts),
+    );
+    for (final (index, e) in entries.indexed) {
+      if (e.drawPosition == null) continue;
+      entries[index] = DraftEntry(
+        e.participationId,
+        DraftSource.search,
+        choice: e.choice,
+      );
+    }
+    return entries.length < before;
+  }
+
   /// Takes a newer reading of the round, keeping what still applies.
   void update({
     required int recommended,
