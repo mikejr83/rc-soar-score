@@ -162,5 +162,187 @@
         }
       }
     }
+  },
+  "advancedConfiguration": {
+    "title": "Advanced Contest Configuration",
+    "description": "Reference documentation on how to perform advanced contest configuration.",
+    "eyebrow": {
+      "director": "Director",
+      "reference": "Reference"
+    },
+    "lede": "The \"New Contest Wizard\" will help you configure the basics of your contest. After it completes you can draw the flight matrix and start the contest without any other configuration. The contest configuration page enables you to fine-tune a large amount of additional settings. On this page you can change discipline-specific options, scoring rules, participant configurations, and more.",
+    "page": {
+      "title": "The page",
+      "intro": "The contest configuration page is broken into 10 sections. A matrix readiness widget tracks the status of the flight matrix and will indicate if any of your configuration changes will invalidate it or prevent it from being drawn.",
+      "mainFigure": {
+        "caption": "Advanced configuration page",
+        "alt": "The advanced configuration page."
+      },
+      "changes": "Changes are indicated in the interface. The sections that have been modified will display an icon or highlight to draw your attention. Some of these changes are display only and do not affect scores, the flight matrix, or other contest operations. Some changes will have an impact on the contest and need to be carefully reviewed. These are marked to show what is affected and an indication of its consequence is noted accordingly.",
+      "changesFigure": {
+        "caption": "Changes are highlighted on the page",
+        "alt": "Changes are highlighted on the page."
+      },
+      "undo": "The editor will help you undo any changes you make on this page. You can click the undo button at a specific field to revert it to its previous value. If you want to undo all changes, you can use the \"Discard changes\" button at the top of the page."
+    },
+    "sections": {
+      "title": "Configuration Sections",
+      "intro": "Each section of the contest configuration page focuses on a specific aspect of the contest setup. These sections include general settings, discipline options, scoring rules, participant management, flight matrix controls, and more. By organizing the configuration into sections, it becomes easier to navigate and manage the various aspects of the contest."
+    },
+    "details": {
+      "title": "Details",
+      "intro": "The details section allows you to configure the fundamental information about the contest, such as its name, location, dates, and other general settings. This section ensures that the basic contest information is accurately captured and displayed throughout the system.",
+      "noteBefore": "Changes to this section do not affect the flight matrix or scoring rules. This will affect only the general contest information displayed throughout the system",
+      "noteEm": "and",
+      "noteAfter": "how it is presented in public results. Spectators searching for the contest will have their queries matched against the updated contest information."
+    },
+    "discipline": {
+      "title": "Discipline",
+      "intro": "The discipline section enables you to configure the specific rules and settings related to the contest discipline. This includes the round's target time, points allocation, and other discipline-specific parameters. The \"New Contest Wizard\" set these based on the typical configuration for the chosen discipline, but if you have \"house rules\" that differ from the typical configuration, you can adjust them here.",
+      "baseDiscipline": "The contest's base discipline is set during the initial contest creation. It cannot be modified once the contest is created. If you've made a mistake in doing this, you will need to create a new contest with the correct base discipline. Use the contest copy functionality in the \"New Contest Wizard\" to create a new contest based on an existing one.",
+      "example": "The following figures show an example F5J contest being configured for a special electric 2M F5J event. These settings do not affect the flight matrix, as it is shown in the UI. These changes may cause the scores to be recalculated if they are changed mid-contest.",
+      "figures": {
+        "caption": "Advanced discipline configuration",
+        "f5j": {
+          "alt": "An example of the advanced discipline configuration of a F5J contest.",
+          "caption": "Advanced discipline configuration for a F5J contest"
+        },
+        "workingTime": {
+          "alt": "The working time or target time can be adjusted as needed.",
+          "caption": "The discipline's working time and points per second are adjustable"
+        },
+        "launchHeight": {
+          "alt": "Changes to the launch height reference altitude.",
+          "caption": "The F5J reference launch height can be adjusted as needed"
+        }
+      },
+      "houseRule": "Each modified setting in this section carries a \"House rule\" designation, indicating that it deviates from the typical configuration for the chosen discipline. Future versions will enable you to save this as a custom discipline."
+    },
+    "landingTable": {
+      "title": "Landing table",
+      "intro": "What goes up must eventually come down. The landing table gives you the ability to configure how landing scores are calculated based on the landing parameters for your discipline. The default selection here is based on the standard rules for the chosen discipline.",
+      "note": "RC Soar Score has been configured by default to enter scores based on the points awarded to the pilot for their landing performance. An alternative approach to scoring landings is to indicate the distance from the target landing point. This does not change the points awarded, but presents the selection in a different format for the user. To make this change you may select the desired landing table here.",
+      "figures": {
+        "caption": "Landing table viewing and selection",
+        "f5j": {
+          "alt": "This shows the landing table's values expanded for the default F5J configuration.",
+          "caption": "Landing table for the default F5J configuration"
+        },
+        "selectTable": {
+          "alt": "Selecting a different landing table for the F5J discipline.",
+          "caption": "You can select a different landing table for the F5J discipline"
+        },
+        "distance": {
+          "alt": "Displaying the landing table in distance format for F5J.",
+          "caption": "The landing table can be viewed in distance format for F5J"
+        }
+      }
+    },
+    "scoring": {
+      "title": "Scoring",
+      "intro": "The scoring section provides you with the ability to configure how group, round, and final scores are displayed and totaled. Different disciplines will set defaults in this section. They may be changed as you see fit.",
+      "group": "Group scores are typically normalized across all pilots flying in the same group. This can be disabled by selecting \"Raw\". The \"Normalized\" option will use the total raw score awarded to the pilot as the basis for calculating the normalized group score. Using the \"Time\" option will normalize the group score based only on the time component of the pilot's performance.",
+      "rounding": "The rounding and truncating of scores can produce different outcomes in very tight contests. The disciplines included in RC Soar Score have been configured per official rules regarding this aspect of scoring.",
+      "discard": "Some soaring disciplines allow for the discarding of a pilot's lowest score in the calculation of their final score. This can be configured in the scoring section as well. You may decide for no discards, one discard, or at max two discards. The discard becomes part of the final score calculation once the round number specified has been completed.",
+      "note": {
+        "label": "Important Note",
+        "text": "In the examples shown, the first drop occurs after the sixth round. This means that the drop will show after all scores are entered for the sixth round. In other words, six complete rounds must be flown before the first discard is applied."
+      },
+      "ties": "Official disciplines may have specific rules regarding how tie-breaking is performed. RC Soar Score will attempt to follow these rules where applicable.",
+      "team": "Contests that have team scoring enabled will also provide configuration for you to specify how the team scores are calculated. The team's score adds its best pilot scores. A team with fewer pilots than the specified number will have all its pilots count in the score.",
+      "figure": {
+        "caption": "Advanced scoring configuration",
+        "alt": "Advanced scoring configuration."
+      }
+    },
+    "participantOptions": {
+      "title": "Participant options",
+      "intro": "The participant options section allows you to configure various settings related to the participants in the contest. This includes enabling or disabling the following options:",
+      "options": {
+        "teams": "Teams",
+        "roles": "Roles",
+        "classes": "Classes",
+        "pilotModels": "Pilot models",
+        "participantNumbers": "Participant numbers"
+      },
+      "figure": {
+        "caption": "Advanced participant options",
+        "alt": "Advanced participant options."
+      }
+    },
+    "participants": {
+      "title": "Participants",
+      "body": "The participants section shows you a high-level view for the participants in the contest. It breaks down the number of participants by flying or non-flying role and how many teams have been defined. The \"Open Participants\" button will take you to the participants page to manage the participants in the contest."
+    },
+    "drawOptions": {
+      "title": "Draw options",
+      "intro": "The \"Draw options\" section gives you the ability to change how the flight matrix is created from the draw. You can specify if the contest will be set up to run as man on man or seeded. Team protection, back-to-back flights, and lane assignments are also configured here.",
+      "warningBefore": "Changing these settings will affect how the draw is conducted and how the flight matrix is generated. It is",
+      "warningEm1": "not recommended",
+      "warningMid": "to change these settings once the draw has been conducted",
+      "warningEm2": "and",
+      "warningAfter": "scores are entered. Those scores become meaningless and the contest will effectively be starting over.",
+      "figures": {
+        "caption": "Configure the options for drawing the flight matrix",
+        "options": {
+          "alt": "Configuring draw options for the flight matrix.",
+          "caption": "Draw options for the flight matrix"
+        },
+        "invalidTeam": {
+          "alt": "Invalid team protection setting with seeded man-on-man configuration in draw options.",
+          "caption": "Certain configurations are unable to be used together, such as invalid team protection settings with seeded man-on-man configuration in draw options"
+        }
+      }
+    },
+    "scoringAccess": {
+      "title": "Scoring access",
+      "body": "This section shows the current status of the scoring access for the contest, indicating whether scoring is open or restricted.",
+      "callout": {
+        "label": "In-Development Feature",
+        "text": "This section is currently evolving in how it will display and manage scoring access for the contest."
+      },
+      "figure": {
+        "caption": "Scoring access",
+        "alt": "Shows the scoring access status for the contest."
+      }
+    },
+    "adminLock": {
+      "title": "Admin lock",
+      "body": "You are able to lock certain aspects of the contest so that changes are not inadvertently made. This helps prevent errors in scoring large contests.",
+      "callout": {
+        "label": "In-Development Feature",
+        "text": "This section is currently evolving in how it will display and manage admin lock settings for the contest."
+      },
+      "figure": {
+        "caption": "Admin lock section",
+        "alt": "Shows the admin lock settings for the contest."
+      }
+    },
+    "publicUpdates": {
+      "title": "Public updates",
+      "intro": "RC Soar Score provides updates to spectators regarding the progress and results of the contest. This can be done at your discretion, allowing you to control when and how updates are shared with the public or you can have the system automatically provide updates.",
+      "official": "Scores entered through the self-scoring application are considered preliminary. You may have those scores remain in that state until you review and accept them. If you wish, you can also have them become official automatically after all scores for the flight group are entered or after all the flight groups in a round are entered.",
+      "events": "Additionally, public updates can be configured to occur automatically based on certain events, such as the completion of a round or as soon as scores are entered. Using the combination of official score acceptance and this setting enables spectators to see up-to-date contest results but still gives you the power to control when scores become official.",
+      "reviewRequests": "Score review requests are an exclusive feature of RC Soar Score. This enables participants to proactively send you any fixes for mistakes or discrepancies they notice in their scores. When this feature becomes available it will give you the ability to review these requests and take appropriate action before finalizing the scores.",
+      "callout": {
+        "label": "In-Development Feature",
+        "text": "Review requests are an upcoming feature that is currently in development."
+      },
+      "figure": {
+        "caption": "Public updates and score review request settings",
+        "alt": "The options for public updates, official score acceptance, and score review requests."
+      }
+    },
+    "keepReading": {
+      "title": "Keep reading",
+      "before": "The wizard sets up the basics before you get here, and",
+      "linkGettingStarted": "Contest director getting started",
+      "afterGettingStarted": "walks through it. For what your settings do to the draw, see",
+      "linkMatrix": "Contest matrix",
+      "afterMatrix": ", for the people your participant options apply to, see",
+      "linkParticipants": "Participants",
+      "afterParticipants": ", and for entering the scores your rules produce, see",
+      "linkScoring": "Scoring"
+    }
   }
 }
