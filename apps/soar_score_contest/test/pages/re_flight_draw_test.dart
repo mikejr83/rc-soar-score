@@ -409,6 +409,34 @@ void main() {
       expect(find.text(_l10n.reFlySelectionTitle), findsNothing);
     });
 
+    testWidgets('shows the stored group when a changed retry follows a lost '
+        'response', (tester) async {
+      final server = _flown()..loseDrawResponse = true;
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _openFromGroup(tester);
+      await _add(tester, 'Ann Lee');
+      await _add(tester, 'Bo Ray');
+      await _tap(tester, 'wizard-primary');
+      expect(find.text(_l10n.reFlyTryAgain), findsOneWidget);
+
+      await _tap(tester, 'draw-choice-Bo Ray-accepts');
+      await _tap(tester, 'wizard-primary');
+
+      expect(find.text(_l10n.reFlyDrawEarlierTitle), findsOneWidget);
+      expect(find.text(_l10n.reFlyDrawEarlierBody), findsOneWidget);
+      expect(_key('wizard-primary'), findsNothing);
+      // Nothing here can be saved any more, so leaving does not ask.
+      await _tap(tester, 'draw-open-created');
+      expect(find.text(_l10n.reFlyLeaveTitle), findsNothing);
+      expect(
+        GoRouter.of(tester.element(find.byType(Scaffold).first))
+            .state
+            .uri
+            .queryParameters['group'],
+        '${server.matrixServer.reFlights.single.flownGroup}',
+      );
+    });
+
     testWidgets('says which pilot can no longer be granted after a refusal', (
       tester,
     ) async {

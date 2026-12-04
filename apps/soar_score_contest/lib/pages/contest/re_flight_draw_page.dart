@@ -97,6 +97,10 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
   /// Set once the group is stored, so leaving no longer asks.
   bool _done = false;
 
+  /// Set when the server holds a group from an earlier try, other than the one
+  /// on the page. Nothing here can be saved after that.
+  bool _createdEarlier = false;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -317,6 +321,17 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
     } on Object catch (error) {
       if (!mounted) return;
       messenger.clearSnackBars();
+      if (error is ApiHttpError && error.error?.code == 'already_created') {
+        // Read the round again to find the group the earlier try stored.
+        await _load();
+        if (!mounted) return;
+        setState(() {
+          _creating = false;
+          _done = true;
+          _createdEarlier = true;
+        });
+        return;
+      }
       final failure = ApiFailure.of(error);
       // A refusal means the round is not what the page read: read it again,
       // keeping the group, so the director can see what to change.
@@ -359,6 +374,20 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
         );
       }
       return PageStateView.loading(label: words.reFlyLoading);
+    }
+    if (_createdEarlier) {
+      final stored = data.reFlights
+          .where((r) => r.id == _reFlightId)
+          .firstOrNull;
+      return PageStateView.empty(
+        title: words.reFlyDrawEarlierTitle,
+        body: words.reFlyDrawEarlierBody,
+        primary: PageStateAction(
+          key: const ValueKey('draw-open-created'),
+          label: words.reFlyDrawEarlierOpen,
+          onPressed: () => _toScoring(stored?.flownGroup),
+        ),
+      );
     }
     if (round == null || draft == null || _pilotBlock != null) {
       return PageStateView.empty(

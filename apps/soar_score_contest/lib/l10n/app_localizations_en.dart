@@ -5102,6 +5102,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reFlyDrawDevTitle => 'Moving the pilot was the preferred option';
 
   @override
+  String get reFlyDrawEarlierBody =>
+      'An earlier try reached the server. The changes you made after it weren’t saved. Check the group on the scoring page.';
+
+  @override
+  String get reFlyDrawEarlierOpen => 'Open the group';
+
+  @override
+  String get reFlyDrawEarlierTitle => 'The group was already created';
+
+  @override
   String get reFlyDrawEmptyBody =>
       'Find each one above. Then use Add Random to fill the group with pilots drawn at random.';
 

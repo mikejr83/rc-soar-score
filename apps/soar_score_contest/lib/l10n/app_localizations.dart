@@ -7412,6 +7412,24 @@ abstract class AppLocalizations {
   /// **'Moving the pilot was the preferred option'**
   String get reFlyDrawDevTitle;
 
+  /// Explains why the changed re-flight group could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'An earlier try reached the server. The changes you made after it weren’t saved. Check the group on the scoring page.'**
+  String get reFlyDrawEarlierBody;
+
+  /// Button that opens the re-flight group an earlier try stored.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the group'**
+  String get reFlyDrawEarlierOpen;
+
+  /// Shown on the draw page when an earlier try had stored the re-flight group.
+  ///
+  /// In en, this message translates to:
+  /// **'The group was already created'**
+  String get reFlyDrawEarlierTitle;
+
   /// Text shown while no pilot is listed.
   ///
   /// In en, this message translates to:

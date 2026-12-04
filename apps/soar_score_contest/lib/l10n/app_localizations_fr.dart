@@ -5160,6 +5160,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reFlyDrawDevTitle => 'Déplacer le pilote était l\'option préférée';
 
   @override
+  String get reFlyDrawEarlierBody =>
+      'Une tentative précédente a atteint le serveur. Vos modifications ultérieures n’ont pas été enregistrées. Vérifiez le groupe sur la page de saisie des scores.';
+
+  @override
+  String get reFlyDrawEarlierOpen => 'Ouvrir le groupe';
+
+  @override
+  String get reFlyDrawEarlierTitle => 'Le groupe a déjà été créé';
+
+  @override
   String get reFlyDrawEmptyBody =>
       'Trouvez-les ci-dessus. Utilisez ensuite « Ajouter aléatoirement » pour compléter le groupe avec des pilotes tirés au sort.';
 

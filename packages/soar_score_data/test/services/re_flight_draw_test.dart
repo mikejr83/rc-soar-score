@@ -192,6 +192,7 @@ void _tests(Backend backend) {
         bool confirm = false,
         int seed = 11,
         core.Id? id,
+        String reason = 'Mid-air collision',
       }) => service.createRandomDraw(
         contestId,
         id: id ?? core.Id.create(),
@@ -200,7 +201,7 @@ void _tests(Backend backend) {
         seed: seed,
         requestedGroupSize: size,
         sizeExceptionConfirmed: confirm,
-        reason: 'Mid-air collision',
+        reason: reason,
         actorId: actor,
         metadata: meta(),
       );
@@ -475,6 +476,78 @@ void _tests(Backend backend) {
         expect(
           await repository.reFlightRepository.listForContest(contestId),
           isEmpty,
+        );
+      });
+
+      test('a repeated id must ask for the group it stored', () async {
+        final one = (await pilotIn(1)).participationId;
+        final two = (await pilotIn(2)).participationId;
+        final three = await otherThan({one, two});
+        final id = core.Id.create();
+        final history = [
+          ReFlightDrawAction.added(one),
+          ReFlightDrawAction.added(two),
+          ReFlightDrawAction.added(three),
+          ReFlightDrawAction.chose(three, ReFlightDrawChoice.accepts),
+        ];
+        final stored = await create(history, confirm: true, id: id);
+
+        for (final retry in [
+          // Another choice, another pilot, one fewer.
+          [
+            ...history,
+            ReFlightDrawAction.chose(three, ReFlightDrawChoice.declines),
+          ],
+          [
+            ...history,
+            ReFlightDrawAction.removed(three),
+            ReFlightDrawAction.added(await otherThan({one, two, three})),
+          ],
+          [...history, ReFlightDrawAction.removed(three)],
+          // The same pilots, with another one listed first: the group would
+          // be named after the other group of the round.
+          [
+            ...history,
+            ReFlightDrawAction.removed(one),
+            ReFlightDrawAction.added(one),
+          ],
+        ]) {
+          await expectRefused(
+            create(retry, confirm: true, id: id),
+            'already_created',
+          );
+        }
+        await expectRefused(
+          create(history, confirm: true, id: id, size: 3),
+          'already_created',
+        );
+        await expectRefused(
+          create(history, confirm: true, id: id, seed: 12),
+          'already_created',
+        );
+        await expectRefused(
+          create(history, confirm: true, id: id, reason: 'Timer failure'),
+          'already_created',
+        );
+
+        // The same group, reached another way, is the stored one.
+        final again = await create(
+          [
+            ...history,
+            ReFlightDrawAction.removed(three),
+            ReFlightDrawAction.added(three),
+            ReFlightDrawAction.chose(three, ReFlightDrawChoice.accepts),
+          ],
+          confirm: true,
+          id: id,
+          reason: ' Mid-air collision ',
+        );
+
+        expect(again.id, stored.id);
+        expect(await auditsOf(id), hasLength(1));
+        expect(
+          await repository.reFlightParticipantRepository.listForReFlight(id),
+          hasLength(3),
         );
       });
 

@@ -13458,5 +13458,17 @@
         "type": "int"
       }
     }
+  },
+  "reFlyDrawEarlierTitle": "Die Gruppe wurde bereits erstellt",
+  "@reFlyDrawEarlierTitle": {
+    "description": "Shown on the draw page when an earlier try had stored the re-flight group."
+  },
+  "reFlyDrawEarlierBody": "Ein früherer Versuch hat den Server erreicht. Ihre späteren Änderungen wurden nicht gespeichert. Prüfen Sie die Gruppe auf der Wertungsseite.",
+  "@reFlyDrawEarlierBody": {
+    "description": "Explains why the changed re-flight group could not be saved."
+  },
+  "reFlyDrawEarlierOpen": "Gruppe öffnen",
+  "@reFlyDrawEarlierOpen": {
+    "description": "Button that opens the re-flight group an earlier try stored."
   }
 }

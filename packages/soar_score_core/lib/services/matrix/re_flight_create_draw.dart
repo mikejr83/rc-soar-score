@@ -306,7 +306,12 @@ extension ReFlightWholeDraw on ReFlightService {
   /// The history is what the director's app reports: the service checks that
   /// it is consistent, not that it happened.
   ///
-  /// Idempotent on [id]: repeating the request returns the stored re-flight.
+  /// Idempotent on [id]: a request for the group already stored under it
+  /// returns that re-flight. One that asks for anything else (the round, who
+  /// is listed and how, who the group is named after, the size, the seed, the
+  /// reason or the acknowledgement) is refused with `already_created`, since a
+  /// director who changed the list after losing the answer must not take the
+  /// stored group for the new one.
   ///
   /// Throws the errors of `reflyGroup` for every pilot granted the re-flight,
   /// and `ContestStateError` with `draw_changed` when a call does not pick the
@@ -329,10 +334,23 @@ extension ReFlightWholeDraw on ReFlightService {
     required Id actorId,
     required MutationMetadata metadata,
   }) => repository.officialScoreRepository.withContestGate(contestId, () async {
-    final stored = await _stored(contestId, id);
-    if (stored != null) return stored;
     final cleanReason = ReFlightService._requireReason(reason);
     requireSeed(seed, 'seed');
+    Future<ReFlight> repeated(ReFlight stored) async {
+      await _requireSameDraw(
+        stored,
+        roundId: roundId,
+        history: history,
+        seed: seed,
+        requestedGroupSize: requestedGroupSize,
+        reason: cleanReason,
+        deviationAcknowledged: deviationAcknowledged,
+      );
+      return stored;
+    }
+
+    final stored = await _stored(contestId, id);
+    if (stored != null) return repeated(stored);
     final context = await _load(contestId);
     final round = context.round(roundId);
     _requireRoundOpen(round);
@@ -582,9 +600,86 @@ extension ReFlightWholeDraw on ReFlightService {
     } on AlreadyStoredError {
       final winner = await _stored(contestId, id);
       if (winner == null) rethrow;
-      return winner;
+      return repeated(winner);
     }
   });
+
+  /// Throws `already_created` unless the request asks for the group [stored]
+  /// is. How the list was arrived at may differ: only what it came to counts.
+  Future<void> _requireSameDraw(
+    ReFlight stored, {
+    required Id roundId,
+    required List<ReFlightDrawAction> history,
+    required int seed,
+    required int requestedGroupSize,
+    required String reason,
+    required bool deviationAcknowledged,
+  }) async {
+    Never refuse() => throw ContestStateError(
+      'already_created',
+      'an earlier request already created this re-flight with a different '
+          'group; nothing more was changed',
+    );
+    if (stored.type != ReFlightType.randomDraw ||
+        stored.scheduledRoundId != roundId ||
+        stored.randomSeed != seed ||
+        stored.requestedGroupSize != requestedGroupSize ||
+        stored.reason != reason ||
+        stored.deviationAcknowledged != deviationAcknowledged) {
+      refuse();
+    }
+    final listed = <Id, ({ReFlightDrawChoice? choice, int? position})>{};
+    var calls = 0;
+    for (final action in history) {
+      final id = action.participationId;
+      switch (action.kind) {
+        case ReFlightDrawActionKind.added:
+          listed[id] = (choice: ReFlightDrawChoice.granted, position: null);
+        case ReFlightDrawActionKind.drawn:
+          listed[id] = (choice: null, position: ++calls);
+        case ReFlightDrawActionKind.chose:
+          listed[id] = (choice: action.choice, position: listed[id]?.position);
+        case ReFlightDrawActionKind.removed:
+          listed.remove(id);
+      }
+    }
+    final participants = await repository.reFlightParticipantRepository
+        .listForReFlight(stored.id);
+    if (participants.length != listed.length) refuse();
+    for (final p in participants) {
+      final asked = listed[p.contestParticipationId];
+      final choice = switch (p.role) {
+        ReFlightParticipantRole.awarded => ReFlightDrawChoice.granted,
+        ReFlightParticipantRole.drawn => ReFlightDrawChoice.accepts,
+        ReFlightParticipantRole.excluded => ReFlightDrawChoice.declines,
+        // A drawn group has no other kind of pilot.
+        _ => null,
+      };
+      if (asked == null ||
+          asked.choice != choice ||
+          asked.position != p.drawPosition) {
+        refuse();
+      }
+    }
+    // Claimants of different regular groups: the first listed names the group.
+    if (stored.previousReflightId != null) return;
+    final first = listed.entries
+        .where((e) => e.value.choice == ReFlightDrawChoice.granted)
+        .firstOrNull;
+    final flight = participants
+        .where((p) => p.contestParticipationId == first?.key)
+        .firstOrNull
+        ?.assignmentId;
+    if (flight == null) refuse();
+    final assignment = await repository.matrixAssignmentRepository.findById(
+      flight,
+    );
+    final origin = assignment?.sourceAssignmentId;
+    final source = origin == null
+        ? null
+        : await repository.matrixAssignmentRepository.findById(origin);
+    if (source?.group != stored.sourceGroup) refuse();
+  }
 
   /// Every pilot of the contest as a candidate for a drawn group of [round],
   /// with their latest flight of it among [live].

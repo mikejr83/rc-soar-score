@@ -108,6 +108,9 @@ class ScoringServer {
   /// Answers a draw with this status and the server's refusal.
   int drawStatus = 201;
 
+  /// Stores the next drawn group but loses the answer.
+  bool loseDrawResponse = false;
+
   /// When set, a draw waits for this before it is answered.
   Completer<void>? holdDraw;
 
@@ -1053,6 +1056,23 @@ class ScoringServer {
       if (offlineOnEntry) {
         throw http.ClientException('offline', request.url);
       }
+      if (matrixServer.reFlights.any((r) => r.id.value == body['id'])) {
+        // As the server answers a changed request for a stored id.
+        if (jsonEncode(body) != jsonEncode(drawRequests.first)) {
+          return _json({
+            'error': {
+              'code': 'already_created',
+              'message': 'an earlier request created this re-flight',
+            },
+          }, 409);
+        }
+        return _json(
+          matrixServer.reFlights
+              .singleWhere((r) => r.id.value == body['id'])
+              .toJson(),
+          201,
+        );
+      }
       if (drawStatus != 201) {
         return _json({
           'error': {
@@ -1070,6 +1090,10 @@ class ScoringServer {
         id: Id.parse(body['id'] as String),
         reason: body['reason'] as String,
       );
+      if (loseDrawResponse) {
+        loseDrawResponse = false;
+        throw http.ClientException('connection lost', request.url);
+      }
       return _json(reFlight.toJson(), 201);
     }
     if (request.method == 'GET' && path.endsWith('/re-flights/move-targets')) {

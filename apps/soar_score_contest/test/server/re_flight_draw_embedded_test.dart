@@ -67,21 +67,36 @@ void main() {
       draft.choose(draft.addRandom()!, ReFlightDrawChoice.accepts);
     }
 
-    final reFlight = await client.createRandomDraw(
-      contestId,
-      CreateRandomDrawRequest(
-        id: Id.create(),
-        roundId: round.id,
-        history: [
-          for (final action in draft.history) RandomDrawActionDto.of(action),
-        ],
-        seed: draft.seed,
-        requestedGroupSize: draft.size,
-        reason: 'Mid-air',
-      ),
+    final id = Id.create();
+    CreateRandomDrawRequest request() => CreateRandomDrawRequest(
+      id: id,
+      roundId: round.id,
+      history: [
+        for (final action in draft.history) RandomDrawActionDto.of(action),
+      ],
+      seed: draft.seed,
+      requestedGroupSize: draft.size,
+      reason: 'Mid-air',
     );
+    final reFlight = await client.createRandomDraw(contestId, request());
 
     expect(reFlight.status, ReFlightStatus.readyToFly);
     expect(reFlight.flownGroup, round.groupCount + 1);
+
+    // A retry of the same request answers with the group; a changed one, as
+    // after a lost response, is refused.
+    expect((await client.createRandomDraw(contestId, request())).id, id);
+    final accepted = draft.entries.lastWhere(
+      (e) => e.choice == ReFlightDrawChoice.accepts,
+    );
+    draft.choose(accepted.participationId, ReFlightDrawChoice.granted);
+    await expectLater(
+      client.createRandomDraw(contestId, request()),
+      throwsA(
+        isA<ApiHttpError>()
+            .having((e) => e.statusCode, 'status', 409)
+            .having((e) => e.error?.code, 'code', 'already_created'),
+      ),
+    );
   });
 }

@@ -7348,6 +7348,18 @@
       }
     }
   },
+  "reFlyDrawEarlierBody": "Un intento anterior llegó al servidor. Los cambios que hizo después no se guardaron. Revise el grupo en la página de puntuación.",
+  "@reFlyDrawEarlierBody": {
+    "description": "Explains why the changed re-flight group could not be saved."
+  },
+  "reFlyDrawEarlierOpen": "Abrir el grupo",
+  "@reFlyDrawEarlierOpen": {
+    "description": "Button that opens the re-flight group an earlier try stored."
+  },
+  "reFlyDrawEarlierTitle": "El grupo ya se había creado",
+  "@reFlyDrawEarlierTitle": {
+    "description": "Shown on the draw page when an earlier try had stored the re-flight group."
+  },
   "reFlyLeaveTitle": "¿Salir sin crear el grupo?",
   "@reFlyLeaveTitle": {
     "description": "Title of the question when leaving the re-flight page with choices made."

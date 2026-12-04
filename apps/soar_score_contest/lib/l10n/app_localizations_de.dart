@@ -5158,6 +5158,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das Verschieben des Piloten war die bevorzugte Option';
 
   @override
+  String get reFlyDrawEarlierBody =>
+      'Ein früherer Versuch hat den Server erreicht. Ihre späteren Änderungen wurden nicht gespeichert. Prüfen Sie die Gruppe auf der Wertungsseite.';
+
+  @override
+  String get reFlyDrawEarlierOpen => 'Gruppe öffnen';
+
+  @override
+  String get reFlyDrawEarlierTitle => 'Die Gruppe wurde bereits erstellt';
+
+  @override
   String get reFlyDrawEmptyBody =>
       'Finden Sie jeden oben. Verwenden Sie dann „Zufällig hinzufügen“, um die Gruppe mit per Zufallsziehung bestimmten Piloten zu füllen.';
 
