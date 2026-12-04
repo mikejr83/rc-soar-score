@@ -16,21 +16,19 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const t = await getTranslations({
-    locale,
-    namespace: 'gettingStartedContests',
-  });
-  return pageMetadata(t('title'));
+  const tc = await getTranslations({ locale, namespace: 'common' });
+  return pageMetadata(tc('docsTopics.gettingStarted'));
 }
 
 export default async function GettingStartedContestsPage() {
   const t = await getTranslations('gettingStartedContests');
+  const tc = await getTranslations('common');
   return (
     <>
       <p className="eyebrow">
-        {t.rich('eyebrow', { b: (chunks) => <b>{chunks}</b> })}
+        {tc.rich('eyebrow.directorGuide', { b: (chunks) => <b>{chunks}</b> })}
       </p>
-      <h1>{t('title')}</h1>
+      <h1>{tc('docsTopics.gettingStarted')}</h1>
       <p className="lede">{t('lede')}</p>
 
       <h2>{t('mainPage.title')}</h2>
@@ -310,7 +308,7 @@ export default async function GettingStartedContestsPage() {
         </li>
       </ul>
 
-      <h2>{t('keepReading.title')}</h2>
+      <h2>{tc('keepReading')}</h2>
       <p>
         {t.rich('keepReading.body', {
           advancedConfiguration: (chunks) => (

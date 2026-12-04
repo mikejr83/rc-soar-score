@@ -20,17 +20,19 @@ export async function generateMetadata({
     locale,
     namespace: "docsLanding",
   });
-  return pageMetadata(t("title"), t("lede"));
+  const tc = await getTranslations({ locale, namespace: "common" });
+  return pageMetadata(tc("siteNav.docsTitle"), t("lede"));
 }
 
 export default async function DocsLandingPage() {
   const t = await getTranslations("docsLanding");
+  const tc = await getTranslations("common");
   return (
     <>
       <p className="eyebrow">
         {t.rich("eyebrow", { b: (chunks) => <b>{chunks}</b> })}
       </p>
-      <h1>{t("title")}</h1>
+      <h1>{tc("siteNav.docsTitle")}</h1>
       <p className="lede">{t("lede")}</p>
 
       <h2>{t("gettingStarted")}</h2>

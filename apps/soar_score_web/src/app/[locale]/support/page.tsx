@@ -14,18 +14,20 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = await getTranslations({ locale, namespace: "support" });
-  return pageMetadata(t("title"), t("lede1"));
+  const tc = await getTranslations({ locale, namespace: "common" });
+  return pageMetadata(tc("siteNav.support"), t("lede1"));
 }
 
 /** Support request page (`/support`, plan/ui/public-site/support.md). */
 export default async function SupportPage() {
   const t = await getTranslations("support");
+  const tc = await getTranslations("common");
   return (
     <div className="wrap wrap--narrow section--tight" style={{ paddingBlock: 40 }}>
       <p className="eyebrow">
         {t.rich("eyebrow", { b: (chunks) => <b>{chunks}</b> })}
       </p>
-      <h1 style={{ marginTop: 8 }}>{t("heading")}</h1>
+      <h1 style={{ marginTop: 8 }}>{tc("requestSupport")}</h1>
       <p className="lede" style={{ marginTop: 16 }}>
         {t("lede1")}
       </p>

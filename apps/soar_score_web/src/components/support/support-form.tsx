@@ -10,13 +10,16 @@ import { Turnstile, type TurnstileHandle } from "./turnstile";
 
 /**
  * The user-type options. `value` is sent to the server (kept in English);
- * `key` selects the translated label in the `support` messages.
+ * `key` selects the translated label in the `support` messages, or `commonKey`
+ * a shared label in the `common` messages.
  */
-export const userTypes = [
+export type UserType = { value: string; key: string; commonKey?: string };
+
+export const userTypes: UserType[] = [
   { value: "Contest Director", key: "contestDirector" },
-  { value: "Pilot", key: "pilot" },
+  { value: "Pilot", key: "pilot", commonKey: "audience.pilot" },
   { value: "Participant", key: "participant" },
-] as const;
+];
 
 /**
  * The request-type options. `value` is sent to the server (kept in English);
@@ -64,6 +67,7 @@ const empty: Values = { name: "", email: "", userType: "", requestType: "", mess
 
 export function SupportForm() {
   const t = useTranslations("support");
+  const tc = useTranslations("common");
   const [values, setValues] = useState<Values>(empty);
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [attempted, setAttempted] = useState(false);
@@ -265,7 +269,7 @@ export function SupportForm() {
           <option value=""></option>
           {userTypes.map((u) => (
             <option key={u.value} value={u.value}>
-              {t(`userTypes.${u.key}`)}
+              {u.commonKey ? tc(u.commonKey) : t(`userTypes.${u.key}`)}
             </option>
           ))}
         </select>

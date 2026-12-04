@@ -10,6 +10,7 @@ import { SkyGlider } from "./sky-glider";
 
 export async function ClosingCta() {
   const t = await getTranslations("closingCta");
+  const tc = await getTranslations("common");
   return (
     <section className={`${styles.cta} seams-host`} aria-labelledby="cta-title">
       <div className={`seams ${styles.seams}`} aria-hidden="true" />
@@ -22,7 +23,7 @@ export async function ClosingCta() {
           </h2>
           <p className={styles.lede}>
             {t("ledeIntro")}
-            <ExternalLink href={repositoryUrl} destination={t("github")}>
+            <ExternalLink href={repositoryUrl} destination={tc("github")}>
               {t("openSource")}
             </ExternalLink>
             {t("ledeOutro")}
@@ -31,12 +32,12 @@ export async function ClosingCta() {
             <ExternalLink
               href={contestAppUrl}
               className="btn btn--primary"
-              destination={t("contestApp")}
+              destination={tc("contestApp")}
             >
-              {t("runAContest")}
+              {tc("runAContest")}
             </ExternalLink>
             <Link href="/results/contests" className="btn btn--ghost btn--on-dark">
-              {t("findAContest")}
+              {tc("findAContest")}
             </Link>
           </div>
         </Reveal>

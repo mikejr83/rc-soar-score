@@ -20,24 +20,26 @@ export async function generateMetadata({
     locale,
     namespace: 'contestMatrix',
   });
-  return pageMetadata(t('title'), t('description'));
+  const tc = await getTranslations({ locale, namespace: 'common' });
+  return pageMetadata(tc('docsTopics.matrix'), t('description'));
 }
 
 export default async function ContestMatrixPage() {
   const t = await getTranslations('contestMatrix');
+  const tc = await getTranslations('common');
   return (
     <>
       <p className="eyebrow">
-        {t.rich('eyebrow', { b: (chunks) => <b>{chunks}</b> })}
+        {tc.rich('eyebrow.directorReference', { b: (chunks) => <b>{chunks}</b> })}
       </p>
-      <h1>{t('title')}</h1>
+      <h1>{tc('docsTopics.matrix')}</h1>
       <p className="lede">{t('lede')}</p>
 
-      <h2>{t('page.title')}</h2>
+      <h2>{tc('thePage')}</h2>
       <p>{t('page.body')}</p>
       <Figure
-        caption={t('page.figure.caption')}
-        alt={t('page.figure.alt')}
+        caption={tc('matrixFigure.caption')}
+        alt={tc('matrixFigure.alt')}
         src="docs/matrix/matrix-drawn.webp"
       />
 
@@ -93,8 +95,8 @@ export default async function ContestMatrixPage() {
       <p>{t('grid.rows')}</p>
       <p>{t('grid.headings')}</p>
       <Figure
-        caption={t('grid.figure.caption')}
-        alt={t('grid.figure.alt')}
+        caption={tc('matrixFigure.caption')}
+        alt={tc('matrixFigure.alt')}
         src="docs/matrix/matrix-drawn.webp"
       />
 
@@ -216,7 +218,7 @@ export default async function ContestMatrixPage() {
       <h2>{t('configChanged.title')}</h2>
       <p>{t('configChanged.body')}</p>
 
-      <h2>{t('keepReading.title')}</h2>
+      <h2>{tc('keepReading')}</h2>
       <p>
         {t.rich('keepReading.body', {
           advancedConfiguration: (chunks) => (

@@ -41,19 +41,32 @@ export function Callout({ label, children }: { label: string; children: ReactNod
   );
 }
 
+/** Labels that live in the `common` namespace instead of `docsCards.topics`. */
+const commonLabels: Record<string, string> = {
+  gettingStarted: "docsTopics.gettingStarted",
+  participantScoring: "docsTopics.participantScoring",
+  userAccounts: "docsTopics.userAccounts",
+  contestsAndScores: "docsTopics.contestsAndScores",
+  requestSupport: "requestSupportTitle",
+};
+
 /** The navigation cards shared by the docs landing and docs not-found pages. */
 export async function TopicCards({ topics }: { topics: Topic[] }) {
   const t = await getTranslations("docsCards");
+  const tc = await getTranslations("common");
   return (
     <ul className={styles.cards}>
       {topics.map((topic) => {
+        const commonLabel = topic.key ? commonLabels[topic.key] : undefined;
         const body = (
           <>
             <span className="eyebrow">
-              {t(`audience.${topic.audience.toLowerCase()}`)}
+              {tc(`audience.${topic.audience.toLowerCase()}`)}
               {topic.external ? ` · ${t("external")}` : ""}
             </span>
-            <strong>{t(`topics.${topic.key}.label`)}</strong>
+            <strong>
+              {commonLabel ? tc(commonLabel) : t(`topics.${topic.key}.label`)}
+            </strong>
             <span>{t(`topics.${topic.key}.description`)}</span>
           </>
         );

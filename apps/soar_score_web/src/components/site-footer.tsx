@@ -13,6 +13,7 @@ import styles from "./site-footer.module.css";
 
 export async function SiteFooter() {
   const t = await getTranslations("siteFooter");
+  const tc = await getTranslations("common");
   return (
     <footer className={styles.footer}>
       <div className={`wrap ${styles.inner}`}>
@@ -25,13 +26,13 @@ export async function SiteFooter() {
             <div className="eyebrow">{t("site")}</div>
             <ul>
               <li>
-                <Link href="/results/contests">{t("siteLinks.contests")}</Link>
+                <Link href="/results/contests">{tc("siteNav.contests")}</Link>
               </li>
               <li>
-                <Link href="/docs">{t("siteLinks.docs")}</Link>
+                <Link href="/docs">{tc("siteNav.docs")}</Link>
               </li>
               <li>
-                <Link href="/support">{t("siteLinks.support")}</Link>
+                <Link href="/support">{tc("siteNav.support")}</Link>
               </li>
               <li>
                 <Link href="/privacy">{t("siteLinks.privacy")}</Link>
@@ -48,12 +49,12 @@ export async function SiteFooter() {
             <div className="eyebrow">{t("apps")}</div>
             <ul>
               <li>
-                <ExternalLink href={contestAppUrl} destination={t("contestApp")}>
-                  {t("contestAppLabel")}
+                <ExternalLink href={contestAppUrl} destination={tc("contestApp")}>
+                  {tc("contestAdministration")}
                 </ExternalLink>
               </li>
               <li>
-                <ExternalLink href={repositoryUrl} destination={t("github")}>
+                <ExternalLink href={repositoryUrl} destination={tc("github")}>
                   {t("sourceOnGithub")}
                 </ExternalLink>
               </li>

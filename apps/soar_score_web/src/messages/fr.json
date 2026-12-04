@@ -1,14 +1,57 @@
 {
   "common": {
     "loading": "Chargement…",
-    "notFound": "Page non trouvée"
+    "notFound": "Page non trouvée",
+    "findAContest": "Trouver une compétition",
+    "runAContest": "Organiser une compétition",
+    "contestApp": "l'application de compétition",
+    "github": "GitHub",
+    "contestAdministration": "Administration de la compétition",
+    "requestSupport": "Demander de l'assistance",
+    "requestSupportTitle": "Demander de l'assistance",
+    "coming": "À venir",
+    "inDevelopmentFeature": "Fonction en développement",
+    "keepReading": "Poursuivre la lecture",
+    "thePage": "La page",
+    "landing": "Atterrissage",
+    "launchHeight": "Hauteur de lancement",
+    "zeroScoreCases": "Cas de résultat nul",
+    "scoringAccess": "Accès à la notation",
+    "audience": {
+      "director": "Directeur",
+      "pilot": "Pilote",
+      "everyone": "Tout le monde"
+    },
+    "docsTopics": {
+      "gettingStarted": "Démarrage du directeur de compétition",
+      "participantScoring": "Aidez-moi à saisir mon score",
+      "userAccounts": "J'ai besoin d'un compte ?",
+      "contestsAndScores": "Trouver compétitions et résultats",
+      "advancedConfiguration": "Configuration avancée de la compétition",
+      "contestWorkspace": "Espace de travail de la compétition",
+      "matrix": "Matrice de compétition",
+      "participants": "Participants",
+      "scoring": "Classement",
+      "reports": "Rapports"
+    },
+    "eyebrow": {
+      "directorReference": "<b>Directeur</b> · Référence",
+      "directorGuide": "<b>Directeur</b> · Guide"
+    },
+    "siteNav": {
+      "contests": "Compétitions",
+      "docs": "Documentation",
+      "docsTitle": "Documentation et aide",
+      "support": "Assistance"
+    },
+    "matrixFigure": {
+      "caption": "Une matrice de vol terminée montrant un tirage moyen.",
+      "alt": "Une matrice de vol terminée."
+    }
   },
   "hero": {
     "title": "Un système de notation qui suit le groupe.",
     "lede": "RC Soar Score gère toute la journée de compétition de planeurs télépilotés : configurez l'événement, tirez la matrice, notez chaque vol et publiez les classements que les pilotes consultent sur leur téléphone entre les manches.",
-    "findContest": "Trouver une compétition",
-    "runAContest": "Organiser une compétition",
-    "contestApp": "l'application de compétition",
     "facts": {
       "disciplines": {
         "label": "Disciplines",
@@ -33,11 +76,7 @@
     "title": "Prêt quand le vent s'y met.",
     "ledeIntro": "RC Soar Score est gratuite et ",
     "openSource": "open source",
-    "github": "GitHub",
-    "ledeOutro": ", créée par des gens qui volent. Organisez la prochaine journée F5J de votre club dessus, ou suivez une compétition une fois ses résultats publiés.",
-    "runAContest": "Organiser une compétition",
-    "findAContest": "Trouver une compétition",
-    "contestApp": "l'application de compétition"
+    "ledeOutro": ", créée par des gens qui volent. Organisez la prochaine journée F5J de votre club dessus, ou suivez une compétition une fois ses résultats publiés."
   },
   "help": {
     "eyebrow": "Vérification avant décollage",
@@ -45,27 +84,18 @@
     "lede": "De courtes guides pour chaque rôle à la compétition. S'ils ne couvrent pas, la page d'assistance le fait.",
     "topics": {
       "director": {
-        "who": "Directeur",
-        "title": "Guide de démarrage du directeur",
         "copy": "D'une compétition vide aux résultats publiés, sur le web ou hors ligne."
       },
       "pilot": {
-        "who": "Pilote",
-        "title": "Aidez-moi à saisir mon score",
         "copy": "Saisir votre vol depuis votre téléphone, et ce que les options du directeur changent."
       },
       "accounts": {
-        "who": "Tout le monde",
-        "title": "J'ai besoin d'un compte ?",
         "copy": "Qui en a besoin, qui non, et comment s'inscrire."
       },
       "results": {
-        "who": "Tout le monde",
-        "title": "Trouver compétitions et résultats",
         "copy": "Chercher une compétition et lire les trois vues de résultats."
       }
     },
-    "support": "Demander de l'assistance",
     "allDocs": "Toute la documentation"
   },
   "scoreAnatomy": {
@@ -79,12 +109,10 @@
         "copy": "Des points pour chaque seconde volée, jusqu'au temps utile ; au-delà, la pénalité commence."
       },
       "landing": {
-        "label": "Atterrissage",
         "call": "Sur la cible.",
         "copy": "Des points bonus selon la distance à la cible, d'après le tableau d'atterrissage de la compétition."
       },
       "launchHeight": {
-        "label": "Hauteur de lancement",
         "call": "Un lancement bas, acquis à bon prix.",
         "copy": "Un demi-point par mètre de hauteur de lancement, et trois points par mètre au-delà de 200 m. Lancer plus bas coûte moins."
       }
@@ -129,18 +157,10 @@
     "eyebrow": "Le pont de vol",
     "title": "Une suite, trois postes.",
     "lede": "Chaque personne à la compétition obtient l'écran de sa tâche. Elles lisent et écrivent toutes la même compétition, donc personne ne recopie deux fois les chiffres.",
-    "status": {
-      "coming": "À venir"
-    },
     "director": {
       "role": "Directeur de compétition",
-      "title": "Administration de la compétition",
       "copy": "Créez la compétition, fixez les règles, inscrivez pilotes et équipes, tirez la matrice, saisissez les scores officiels et publiez. Dans le navigateur, ou sur un portable Windows sans signal sur le terrain. La version Windows est une alpha.",
       "links": {
-        "runAContest": {
-          "label": "Organiser une compétition",
-          "external": "l'application de compétition"
-        },
         "windowsAlpha": {
           "label": "Téléchargement de l'alpha Windows",
           "external": "la page de releases GitHub"
@@ -153,23 +173,14 @@
       "copy": "Saisissez votre propre vol depuis votre téléphone : temps, atterrissage, hauteur de lancement. Consultez les scores provisoires de votre groupe au fur et à mesure, et votre place une fois la manche enregistrée. Vous y arriverez depuis l'invitation envoyée par votre directeur."
     },
     "public": {
-      "role": "Tout le monde",
       "title": "Résultats publics",
-      "copy": "Classements généraux, scores d'équipes et chaque groupe de vol, à n'importe quelle manche. Aucun compte requis. Partagez un lien vers une compétition et il reste correct à mesure que les manches sont publiées.",
-      "links": {
-        "findAContest": {
-          "label": "Trouver une compétition"
-        }
-      }
+      "copy": "Classements généraux, scores d'équipes et chaque groupe de vol, à n'importe quelle manche. Aucun compte requis. Partagez un lien vers une compétition et il reste correct à mesure que les manches sont publiées."
     }
   },
   "advancedConfiguration": {
-    "title": "Configuration avancée de la compétition",
     "description": "Documentation de référence sur la façon d'effectuer une configuration avancée de la compétition.",
-    "eyebrow": "<b>Directeur</b> · Référence",
     "lede": "L'\"Assistant de nouvelle compétition\" vous aidera à configurer les bases de votre compétition. Une fois terminé, vous pouvez tirer la matrice de vol et démarrer la compétition sans aucune autre configuration. La page de configuration de la compétition vous permet d'affiner un grand nombre de paramètres supplémentaires. Sur cette page, vous pouvez modifier les options propres à la discipline, les règles de notation, les configurations des participants et bien plus.",
     "page": {
-      "title": "La page",
       "intro": "La page de configuration de la compétition est divisée en 10 sections. Un widget de préparation de la matrice suit l'état de la matrice de vol et indique si l'un de vos changements de configuration l'invalidée ou empêche qu'elle soit tirée.",
       "mainFigure": {
         "caption": "Page de configuration avancée",
@@ -234,7 +245,6 @@
       }
     },
     "scoring": {
-      "title": "Notation",
       "intro": "La section Notation vous permet de configurer la façon dont les scores de groupe, de manche et finaux sont affichés et additionnés. Les différentes disciplines définissent des valeurs par défaut dans cette section. Vous pouvez les modifier à votre guise.",
       "group": "Les scores de groupe sont généralement normalisés parmi tous les pilotes volant dans le même groupe. Cela peut être désactivé en sélectionnant \"Brut\". L'option \"Normalisé\" utilise le score brut total attribué au pilote comme base pour calculer le score normalisé du groupe. L'option \"Temps\" normalise le score du groupe uniquement sur la base du composant temps de la performance du pilote.",
       "rounding": "L'arrondi et la troncature des scores peuvent produire des résultats différents dans les compétitions très serrées. Les disciplines incluses dans RC Soar Score ont été configurées conformément aux règles officielles à cet égard.",
@@ -266,7 +276,6 @@
       }
     },
     "participants": {
-      "title": "Participants",
       "body": "La section Participants vous donne une vue d'ensemble des participants de la compétition. Elle répartit le nombre de participants par rôle de vol ou de non-vol et indique le nombre d'équipes définies. Le bouton \"Ouvrir les participants\" vous mène à la page Participants pour gérer les participants de la compétition."
     },
     "drawOptions": {
@@ -286,14 +295,11 @@
       }
     },
     "scoringAccess": {
-      "title": "Accès à la notation",
       "body": "Cette section montre l'état actuel de l'accès à la notation de la compétition, indiquant si la notation est ouverte ou restreinte.",
       "callout": {
-        "label": "Fonction en développement",
         "text": "Cette section est en train d'évoluer quant à la façon dont elle affichera et gérera l'accès à la notation de la compétition."
       },
       "figure": {
-        "caption": "Accès à la notation",
         "alt": "Montre l'état de l'accès à la notation de la compétition."
       }
     },
@@ -301,7 +307,6 @@
       "title": "Verrouillage administrateur",
       "body": "Vous pouvez verrouiller certains aspects de la compétition afin qu'aucun changement ne soit effectué par inadvertance. Cela aide à prévenir les erreurs lors de la notation de grandes compétitions.",
       "callout": {
-        "label": "Fonction en développement",
         "text": "Cette section est en train d'évoluer quant à la façon dont elle affichera et gérera les réglages de verrouillage administrateur."
       },
       "figure": {
@@ -316,7 +321,6 @@
       "events": "En outre, les mises à jour publiques peuvent être configurées pour se produire automatiquement en fonction de certains événements, tels que l'achèvement d'une manche ou dès que des scores sont saisis. Combiner l'acceptation des scores officiels et ce réglage permet aux spectateurs de consulter des résultats de compétition à jour, tout en vous laissant le pouvoir de contrôler le moment où les scores deviennent officiels.",
       "reviewRequests": "Les demandes de révision de score sont une fonction exclusive de RC Soar Score. Elles permettent aux participants de vous envoyer proactivement des corrections d'erreurs ou de discordances qu'ils constatent dans leurs scores. Lorsque cette fonction sera disponible, elle vous donnera la capacité d'examiner ces demandes et d'agir avant de finaliser les scores.",
       "callout": {
-        "label": "Fonction en développement",
         "text": "Les demandes de révision sont une fonction à venir, actuellement en développement."
       },
       "figure": {
@@ -325,31 +329,15 @@
       }
     },
     "keepReading": {
-      "title": "Continuer la lecture",
       "body": "L'assistant met en place les bases avant que vous n'arriviez ici, et <starting>Guide de démarrage du directeur</starting> vous y mène. Pour voir à quoi servent vos réglages dans le tirage, consultez <matrix>La matrice de la compétition</matrix> ; pour les personnes à qui s'appliquent vos options de participants, consultez <participants>Participants</participants> ; et pour saisir les scores que produisent vos règles, consultez <scoring>Notation</scoring>."
     }
   },
   "docsNav": {
-    "ariaLabel": "Documentation",
     "summary": "Sur ce site",
-    "docs": "Documentation et aide",
     "guides": "Guides",
     "reference": "Référence",
     "help": "Aide",
-    "f5jQuickReference": "Fiche de référence F5J",
-    "support": "Demander de l'assistance",
-    "topics": {
-      "gettingStarted": "Guide de démarrage du directeur",
-      "participantScoring": "Aidez-moi à saisir mon score",
-      "userAccounts": "J'ai besoin d'un compte ?",
-      "contestsAndScores": "Trouver compétitions et résultats",
-      "advancedConfiguration": "Configuration avancée de la compétition",
-      "contestWorkspace": "Espace de travail de la compétition",
-      "participants": "Participants",
-      "matrix": "La matrice de la compétition",
-      "scoring": "Notation",
-      "reports": "Rapports"
-    }
+    "f5jQuickReference": "Fiche de référence F5J"
   },
   "siteHeader": {
     "home": "{siteName} accueil",
@@ -359,26 +347,14 @@
     "menuAria": "Menu",
     "signIn": "Se connecter",
     "signInOrRegister": "Se connecter ou s'inscrire",
-    "homeLink": "Accueil",
-    "contestApp": "l'application de compétition",
-    "nav": {
-      "contests": "Compétitions",
-      "docs": "Documentation",
-      "support": "Assistance"
-    }
+    "homeLink": "Accueil"
   },
   "siteFooter": {
     "footerAria": "Pied de page",
     "site": "Site",
     "apps": "Applications",
-    "contestApp": "l'application de compétition",
-    "github": "GitHub",
-    "contestAppLabel": "Gestion de la compétition",
     "sourceOnGithub": "Source sur GitHub",
     "siteLinks": {
-      "contests": "Compétitions",
-      "docs": "Documentation",
-      "support": "Assistance",
       "privacy": "Confidentialité",
       "terms": "Conditions d'utilisation",
       "openSource": "Open source"
@@ -386,7 +362,6 @@
     "legal": "© {year} {companyName}, Mike Gardner. Conception du site : Mason Beard. Les résultats publiés constituent un registre public. Pour corriger un score, contactez le directeur de la compétition ou <link>demandez de l'assistance</link>."
   },
   "docsLanding": {
-    "title": "Documentation et aide",
     "eyebrow": "<b>Docs</b> · Aide pour les directeurs, les pilotes et les spectateurs",
     "lede": "De courtes guides pour les trois raisons pour lesquelles on vient ici : organiser une compétition, saisir un score et trouver un résultat.",
     "gettingStarted": "Premiers pas",
@@ -422,11 +397,6 @@
   },
   "docsCards": {
     "external": "externe",
-    "audience": {
-      "director": "Directeur",
-      "pilot": "Pilote",
-      "everyone": "Tous"
-    },
     "topics": {
       "register": {
         "label": "Créer un compte",
@@ -441,31 +411,24 @@
         "description": "Compétitions en cours et terminées, les plus récentes d'abord."
       },
       "gettingStarted": {
-        "label": "Guide de démarrage du directeur",
         "description": "Créez, configurez, tirez la matrice, notez et publiez une compétition."
       },
       "participantScoring": {
-        "label": "Aidez-moi à saisir mon score",
         "description": "Ouvrez votre invitation, trouvez votre manche et saisissez un vol."
       },
       "userAccounts": {
-        "label": "J'ai besoin d'un compte ?",
         "description": "Qui en a besoin, qui non et comment s'inscrire."
       },
       "contestsAndScores": {
-        "label": "Trouver compétitions et résultats",
         "description": "Cherchez une compétition et lisez les trois vues de résultats."
       },
       "requestSupport": {
-        "label": "Demander de l'assistance",
         "description": "Questions, erreurs et demandes de fonctionnalités."
       }
     }
   },
   "support": {
-    "title": "Assistance",
     "eyebrow": "<b>Assistance</b> · Dites-nous ce qui s'est passé",
-    "heading": "Demander de l'assistance",
     "lede1": "Des questions sur l'organisation d'une compétition, des difficultés pour saisir un score, un résultat qui semble erroné ou une idée.",
     "lede2": "Je lis les demandes d'assistance personnellement et je réponds selon mes disponibilités. Si votre compétition est en cours, contactez le directeur de votre compétition pour une aide immédiate. Si vous avez organisé un support en direct avec moi à l'avance, utilisez le moyen de contact que nous avons convenu.",
     "received": "Reçu",
@@ -500,7 +463,6 @@
     },
     "userTypes": {
       "contestDirector": "Directeur de compétition",
-      "pilot": "Pilote",
       "participant": "Participant"
     },
     "requestTypes": {
@@ -532,12 +494,9 @@
     "submit": "Envoyer la demande"
   },
   "contestWorkspace": {
-    "title": "Espace de travail de la compétition",
     "description": "Documentation de référence sur la page de l'espace de travail de la compétition.",
-    "eyebrow": "<b>Directeur</b> · Référence",
     "lede": "L'espace de travail de la compétition est la page sur laquelle vous arrivez chaque fois que vous ouvrez une compétition. Elle montre d'un coup d'œil où en est la compétition, vous indique quoi faire ensuite et regroupe les commandes qui la font avancer, afin que vous puissiez la piloter depuis un seul écran.",
     "page": {
-      "title": "La page",
       "intro": "Il se passe beaucoup de choses lors d'une compétition de planeur, et en tant que directeur, vous devez être en plusieurs endroits à la fois. L'espace de travail regroupe dans des cartes sur un seul écran les informations et les outils qui comptent : ce qui nécessite votre attention avant le début de la compétition, les manches qui ont été notées et les actions qui changent l'état de la compétition.",
       "columns": "Les cartes sont réparties en deux colonnes. La colonne principale décrit la compétition telle qu'elle est ; la colonne latérale porte les commandes de la compétition et les données de la compétition. La page se réorganise à mesure que la compétition traverse son cycle de vie. Avant la première manche, une liste de configuration est présente sur la page ; une fois la compétition en cours, elle est remplacée par une liste des points à traiter ; et une carte d'avancement des manches apparaît dès que la matrice de vol existe.",
       "leftRail": "Contrairement au rail gauche, l'espace de travail ne liste pas les pages de l'application. Chaque lien se trouve à côté du fait sur lequel il agit — une ligne de liste, un carré de manche, un point à traiter —, ainsi vous passez du constat à la correction sans chercher où se situe la chose.",
@@ -613,7 +572,6 @@
       "publication": "<strong>Publication.</strong> Montre comment la compétition est publiée et quand elle l'a été la dernière fois, avec la politique de mise à jour publique. Elle propose les actions Publier et Visibilité, ainsi qu'un lien vers la page de configuration pour changer la politique.",
       "archive": "<strong>Archive.</strong> Range la copie locale des données de la compétition de côté sur cette installation, sans la supprimer.",
       "callout": {
-        "label": "À venir",
         "text": "L'action d'archive n'est pas encore disponible, donc le bouton de la carte est désactivé jusqu'à son arrivée."
       },
       "figure": {
@@ -634,13 +592,10 @@
       "text": "Quand une compétition est terminée, l'espace de travail devient en lecture seule. Les cartes restent sur la page comme référence, et les actions restantes sont les corrections de notes autorisées et la publication."
     },
     "keepReading": {
-      "title": "À lire aussi",
       "body": "L'espace de travail vous relie à la plupart des tâches, mais ces guides vont plus loin : <advancedConfiguration>Configuration avancée de la compétition</advancedConfiguration> pour les réglages que la liste contrôle, <matrix>Matrice de la compétition</matrix> pour tracer la matrice de vol, <scoring>Notation</scoring> pour saisir et examiner les notes, et <helpScore>Aidez-moi à saisir ma note</helpScore> pour le côté pilote de la saisie d'un vol."
     }
   },
   "gettingStartedContests": {
-    "title": "Démarrage du directeur de compétition",
-    "eyebrow": "<b>Directeur</b> · Guide",
     "lede": "La création d'une compétition s'effectue à l'aide d'un assistant. C'est un processus guidé qui la fait passer de son nom et de ses dates à un état quasi prêt à être exécutée. Chaque modification est automatiquement enregistrée comme brouillon sur votre compte, de sorte que quitter l'assistant et y revenir conserve votre travail. La compétition est créée non publiée et devient utilisable dès que la matrice est tracée.",
     "mainPage": {
       "title": "La page principale",
@@ -820,22 +775,14 @@
       }
     },
     "keepReading": {
-      "title": "À lire ensuite",
       "body": "<advancedConfiguration>Configuration avancée de la compétition</advancedConfiguration> est la lecture suivante : tracer la matrice, noter et publier."
     }
   },
   "contestMatrix": {
-    "title": "Matrice de compétition",
     "description": "Documentation de référence de la page matrice de compétition.",
-    "eyebrow": "<b>Directeur</b> · Référence",
     "lede": "La matrice est le calendrier de vols de ta compétition. À chaque manche, elle répartit tes pilotes notés en groupes qui volent ensemble. La page matrice est là que tu dessines ce calendrier pour la première fois, tu examines l'équité du tirage, tu ajoutes des manches au fur et à mesure que la compétition grandit, tu redessines les manches encore non notées et tu déplaces un pilote lorsque les règles le permettent.",
     "page": {
-      "title": "La page",
-      "body": "La page a deux états, déterminés par le fait qu'une matrice ait été dessinée. Tant que tu ne l'as pas dessinée, elle affiche un état vide et le formulaire du premier tirage. Une fois qu'une matrice existe, le formulaire disparaît et la page sert surtout à la lecture : la grille, le résumé d'équité et les actions pour ajouter ou redessiner des manches.",
-      "figure": {
-        "caption": "Une matrice de vol terminée montrant un tirage moyen.",
-        "alt": "Une matrice de vol terminée."
-      }
+      "body": "La page a deux états, déterminés par le fait qu'une matrice ait été dessinée. Tant que tu ne l'as pas dessinée, elle affiche un état vide et le formulaire du premier tirage. Une fois qu'une matrice existe, le formulaire disparaît et la page sert surtout à la lecture : la grille, le résumé d'équité et les actions pour ajouter ou redessiner des manches."
     },
     "drawing": {
       "title": "Dessiner la première matrice",
@@ -876,11 +823,7 @@
       "title": "La grille de la matrice",
       "grid": "Une fois dessinée, la page affiche la matrice sous forme de grille : une colonne par manche, les groupes de cette manche empilés dans la colonne et la taille de chaque groupe dans son en-tête. Chaque pilote noté apparaît exactement une fois par manche ; les participants non volants n'apparaissent jamais.",
       "rows": "Chaque ligne pilote affiche le numéro du pilote, le badge d'équipe, le nom et le couloir lorsque le mode de couloir est aléatoire. Les équipes sont marquées d'une couleur et d'un badge à lettre ; à partir de la treizième équipe, les marqueurs sont contourés pour que les lettres restent lisibles.",
-      "headings": "Chaque en-tête de manche affiche l'état de la manche avec une icône et du texte — non volée, en cours, notée ou annulée — plus un contrôle que chaque pilote noté vole exactement une fois dans cette manche. Une manche verrouillée affiche une icône de cadenas, et une manche après laquelle un score de manche est abandonné porte un indicateur d'abandon.",
-      "figure": {
-        "caption": "Une matrice de vol terminée montrant un tirage moyen.",
-        "alt": "Une matrice de vol terminée."
-      }
+      "headings": "Chaque en-tête de manche affiche l'état de la manche avec une icône et du texte — non volée, en cours, notée ou annulée — plus un contrôle que chaque pilote noté vole exactement une fois dans cette manche. Une manche verrouillée affiche une icône de cadenas, et une manche après laquelle un score de manche est abandonné porte un indicateur d'abandon."
     },
     "inspecting": {
       "title": "Examiner le tirage",
@@ -962,17 +905,13 @@
       "body": "Si tu modifies l'un des réglages dont un tirage dépend — protection d'équipe, mode de tirage, mode de couloir ou les manches préliminaires —, un bandeau au-dessus de la grille énumère ce qui diffère et indique que la matrice existante n'est pas modifiée. Rien n'est recalculé et rien n'est perdu. Redessine les manches non notées pour appliquer le changement ; les manches avec des scores conservent leur tirage. Le bandeau pointe aussi directement vers la page de configuration."
     },
     "keepReading": {
-      "title": "Poursuivre la lecture",
       "body": "Les réglages sur lesquels le tirage est construit — protection d'équipe, mode de tirage, vols consécutifs et couloirs — sont définis dans <advancedConfiguration>Configuration avancée de la compétition</advancedConfiguration>. Pour savoir qui vole dans la matrice, et pour ajouter des pilotes après le tirage, voir <participants>Participants</participants> ; pour ce qu'une manche notée signifie pour un redessinage, et pour corriger un vol noté plutôt que déplacer son pilote, voir <scoring>Notation</scoring> ; et pour la copie imprimée que tu affiches sur le tableau de terrain, voir la page <reports>Rapports</reports>."
     }
   },
   "participants": {
-    "title": "Participants",
     "description": "Documentation de référence de la page participants.",
-    "eyebrow": "<b>Directeur</b> · Référence",
     "lede": "La page participants est l'endroit où tu gères qui prend part à la compétition. Rôles, classes, équipes et modèles sont tous gérés ici. Si un seul pilote a besoin de son lien d'auto-notation, il peut aussi être envoyé depuis ici.",
     "page": {
-      "title": "La page",
       "p1": "Une liste des participants te montre tout le monde actuellement impliqué dans la compétition, tant volant que non volant. Une ligne de comptage en haut de la page te dit combien de personnes sont dans la compétition (« 12 pilotes, 2 non volants ») et une deuxième ligne indique quelles options de participant sont activées, avec un lien pour les modifier dans la page de configuration. Des bandeaux apparaissent juste en dessous quand quelque chose a besoin de ton attention.",
       "p2": "La barre d'outils tient le champ de recherche à gauche et le bouton <strong>Ajouter un participant</strong> à droite. Le champ de recherche fait deux choses : il filtre la liste quand tu tapes, et il propose des personnes que tu peux ajouter à la compétition.",
       "p3": "La barre d'enregistrement est ancrée en bas de la page, comme celle de la page de configuration. Tant que la compétition est éditable, elle est toujours visible : elle montre l'état de tes modifications et tient les boutons <strong>Abandonner les modifications</strong> et <strong>Enregistrer les modifications</strong>.",
@@ -1099,17 +1038,13 @@
       }
     },
     "keepReading": {
-      "title": "Poursuivre la lecture",
       "body": "Les options qui activent et désactivent les colonnes de la liste sont définies dans <advancedConfiguration>Configuration avancée de la compétition</advancedConfiguration>. Rôle, classe et équipe alimentent le tirage, donc voir <matrix>la matrice</matrix> pour ce qui leur arrive là-bas, et <scoring>Notation</scoring> pour retirer un pilote qui a déjà des notes. Les invitations que tu envoies mènent les pilotes vers <participantScoring>Aide-moi à saisir ma note</participantScoring>, et les cartes de pilote imprimables proviennent de la page <reports>Rapports</reports>."
     }
   },
   "reports": {
-    "title": "Rapports",
     "description": "Comment utiliser la page rapports dans l'application de compétition : les rapports disponibles et comment les ouvrir, les imprimer et les enregistrer.",
-    "eyebrow": "<b>Directeur</b> · Référence",
     "lede": "La page rapports te propose une variété de documents pour la compétition : le classement général, la matrice de vol, des feuilles de notation vierges pour les officiels et des cartes de notation imprimables pour les pilotes.",
     "page": {
-      "title": "La page",
       "p1": "Choisis <strong>Rapports</strong> dans le rail de navigation. Une carte d'état en haut de la page résume à partir de quoi tes rapports sont construits : le cycle de vie de la compétition, la révision de la matrice, la révision de la configuration enregistrée et l'avancement de la notation. Par exemple, « 6 de 8 manches entièrement notées · 2 partiellement notées · 2 non volées ». Elle indique aussi le statut que le classement aurait si tu le produisais maintenant : <strong>Officiel</strong> ou <strong>Préliminaire</strong>.",
       "p2": "Sous la carte d'état, chaque rapport est listé comme une carte en deux groupes : <strong>Notation</strong> — la matrice de vol, les feuilles de notation pour pilotes et officiels et autres documents de notation — et <strong>Résultats</strong> — les rapports produits à partir de notes préliminaires ou officielles.",
       "p3": "Chaque carte donne un résumé d'une ligne du rapport et de ce dont il a besoin. Les rapports construits à partir de notes disent « Besoin de notes » ; les documents disent « Pas de notes nécessaires » ; et chaque rapport a besoin d'une matrice. Quand un rapport ne peut pas encore être produit, son bouton <strong>Ouvrir</strong> est désactivé et la carte explique pourquoi, avec un lien vers l'endroit à corriger : « Aucune note n'a encore été saisie » renvoie vers la page de notation, et « La matrice n'a pas été dessinée » renvoie vers la matrice. Quand un rapport peut être ouvert mais que les données ne sont pas finales, un avertissement apparaît sur la carte à la place : le classement nomme les notes encore manquantes, et les documents préviennent si la configuration a changé depuis que la matrice a été dessinée.",
@@ -1183,17 +1118,13 @@
       }
     },
     "keepReading": {
-      "title": "Poursuivre la lecture",
       "body": "Les rapports sont construits à partir de deux choses que tu gères sur d'autres pages : la <matrix>matrice de vol</matrix> pour les documents de notation, et la page <scoring>Notation</scoring> pour les résultats. La manière dont une note devient officielle — et quelles colonnes, comme équipe, numéro et classe, y figurent — est définie dans <advancedConfiguration>Configuration avancée de la compétition</advancedConfiguration>, et le code QR sur les cartes de notation des pilotes mène à <participantScoring>Aide-moi à saisir ma note</participantScoring> pour la partie du pilote qui saisit un vol."
     }
   },
   "scoring": {
-    "title": "Classement",
     "description": "Comment le directeur du concours saisit, vérifie et officialise les résultats d'un groupe.",
-    "eyebrow": "<b>Directeur</b> · Guide",
     "lede": "La page de classement est l'endroit où l'on saisit les résultats du concours. Elle affiche un groupe complet d'un tour à la fois : vous saisissez le groupe, le vérifiez, l'enregistrez et le marquez officiel, puis vous passez au groupe suivant.",
     "page": {
-      "title": "La page",
       "p1": "La page est conçue pour traiter un groupe rapidement, et garde à l'écran tout ce qu'il faut pour un groupe : une barre d'outils pour choisir le tour et le groupe, une bande de statut en dessous, et la grille de résultats plus bas.",
       "figure": {
         "caption": "La page de classement pour un groupe d'un tour : les commandes de tour et de groupe et les actions du groupe en haut, la bande de statut en dessous, et une ligne par pilote dans la grille.",
@@ -1229,11 +1160,9 @@
         "p": "Saisissez le temps en minutes et secondes compactes : <strong>630</strong> signifie 6:30 et <strong>630.4</strong> signifie 6:30.4. Le champ affiche le temps interprété pendant la saisie et rejette une valeur impossible, comme un temps supérieur ou égal au temps de vol."
       },
       "launchHeight": {
-        "title": "Altitude de lancement",
         "p": "Saisissez les mètres entiers de l'altimètre. Une valeur supérieure à 300 m vous demande de vérifier à nouveau avant de continuer. La page affiche les points de pénalité calculés à côté du champ."
       },
       "landing": {
-        "title": "Atterrissage",
         "p": "Choisissez un résultat d'atterrissage dans la table d'atterrissage configurée pour le concours. Vous pouvez toucher une zone, saisir les points, ou utiliser les touches flèche haut et bas pour parcourir les zones. Un atterrissage tardif n'a pas de bonus d'atterrissage et le champ est désactivé.",
         "callout": {
           "label": "Table d'atterrissage",
@@ -1241,11 +1170,9 @@
         }
       },
       "zeroScore": {
-        "title": "Cas de résultat nul",
         "p1": "Les bascules enregistrent un vol donnant un résultat nul : <strong>Atterrissage tardif</strong>, <strong>Redémarrage moteur</strong>, <strong>Hors limites</strong> (un atterrissage à plus de 75 m de votre point) et <strong>Pas d'altitude enregistrée</strong>. Activer l'une d'elles efface les autres champs et marque le vol comme nul. Le redémarrage moteur n'est affiché que lorsque le concours autorise les redémarrages.",
         "p2": "Enregistrer une ligne à résultat nul vous demande de le confirmer, afin qu'un nul ne soit jamais enregistré par accident.",
         "callout": {
-          "label": "Cas de résultat nul",
           "text": "Ce sont des cas particuliers où le vol donne zéro point. Utilisez la raison précise pour laquelle un pilote a obtenu un nul, afin que les spectateurs utilisant le site public comprennent pourquoi le vol a donné zéro point."
         }
       },
@@ -1298,7 +1225,6 @@
       "title": "Verrouiller les résultats",
       "p": "Les résultats peuvent être verrouillés au niveau du groupe, du tour ou du concours pour qu'ils ne soient pas modifiés par accident. La bande de statut et chaque ligne affichent l'état de verrouillage, et une ligne verrouillée ne peut pas être modifiée.",
       "callout": {
-        "label": "À venir",
         "text": "L'action de verrouillage elle-même n'est pas encore disponible dans cette version. La barre d'outils affiche un bouton <strong>Verrouiller…</strong> et la page comprend déjà l'état de verrouillage, mais le verrouillage depuis cette page arrive dans une version ultérieure."
       }
     },
@@ -1306,12 +1232,10 @@
       "title": "Travailler hors ligne",
       "p": "Dans l'application Windows, vous pouvez classer sans connexion : chaque modification est enregistrée immédiatement sur votre ordinateur portable et mise en file d'attente pour la synchronisation quand vous vous reconnectez. L'auto-évaluation des pilotes nécessite toujours Internet, donc un concours entièrement hors ligne est classé ici par vous ou par un officiel.",
       "callout": {
-        "label": "À venir",
         "text": "Les revols d'un groupe ou d'un tour, et le panneau qui vous permet d'approuver ou de rejeter une demande de revue d'un pilote, sont en route. Une revue en attente s'affiche déjà comme un marqueur sur la ligne."
       }
     },
     "keepReading": {
-      "title": "Continuer la lecture",
       "body": "Pour savoir ce que signifie chaque champ F5J et comment le résultat est calculé, consultez la <f5j>référence rapide F5J</f5j>. Pour le côté pilote de la saisie d'un vol, consultez <participantScoring>Aide pour saisir mon résultat</participantScoring>, et pour la configuration du classement et de la publication, consultez <advancedConfiguration>Configuration avancée du concours</advancedConfiguration>."
     }
   }
