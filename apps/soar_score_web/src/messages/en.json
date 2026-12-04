@@ -166,10 +166,7 @@
   "advancedConfiguration": {
     "title": "Advanced Contest Configuration",
     "description": "Reference documentation on how to perform advanced contest configuration.",
-    "eyebrow": {
-      "director": "Director",
-      "reference": "Reference"
-    },
+    "eyebrow": "<b>Director</b> · Reference",
     "lede": "The \"New Contest Wizard\" will help you configure the basics of your contest. After it completes you can draw the flight matrix and start the contest without any other configuration. The contest configuration page enables you to fine-tune a large amount of additional settings. On this page you can change discipline-specific options, scoring rules, participant configurations, and more.",
     "page": {
       "title": "The page",
@@ -192,9 +189,7 @@
     "details": {
       "title": "Details",
       "intro": "The details section allows you to configure the fundamental information about the contest, such as its name, location, dates, and other general settings. This section ensures that the basic contest information is accurately captured and displayed throughout the system.",
-      "noteBefore": "Changes to this section do not affect the flight matrix or scoring rules. This will affect only the general contest information displayed throughout the system",
-      "noteEm": "and",
-      "noteAfter": "how it is presented in public results. Spectators searching for the contest will have their queries matched against the updated contest information."
+      "note": "Changes to this section do not affect the flight matrix or scoring rules. This will affect only the general contest information displayed throughout the system <strong>and</strong> how it is presented in public results. Spectators searching for the contest will have their queries matched against the updated contest information."
     },
     "discipline": {
       "title": "Discipline",
@@ -277,11 +272,7 @@
     "drawOptions": {
       "title": "Draw options",
       "intro": "The \"Draw options\" section gives you the ability to change how the flight matrix is created from the draw. You can specify if the contest will be set up to run as man on man or seeded. Team protection, back-to-back flights, and lane assignments are also configured here.",
-      "warningBefore": "Changing these settings will affect how the draw is conducted and how the flight matrix is generated. It is",
-      "warningEm1": "not recommended",
-      "warningMid": "to change these settings once the draw has been conducted",
-      "warningEm2": "and",
-      "warningAfter": "scores are entered. Those scores become meaningless and the contest will effectively be starting over.",
+      "warning": "Changing these settings will affect how the draw is conducted and how the flight matrix is generated. It is <strong>not recommended</strong> to change these settings once the draw has been conducted <strong>and</strong> scores are entered. Those scores become meaningless and the contest will effectively be starting over.",
       "figures": {
         "caption": "Configure the options for drawing the flight matrix",
         "options": {
@@ -335,14 +326,7 @@
     },
     "keepReading": {
       "title": "Keep reading",
-      "before": "The wizard sets up the basics before you get here, and",
-      "linkGettingStarted": "Contest director getting started",
-      "afterGettingStarted": "walks through it. For what your settings do to the draw, see",
-      "linkMatrix": "Contest matrix",
-      "afterMatrix": ", for the people your participant options apply to, see",
-      "linkParticipants": "Participants",
-      "afterParticipants": ", and for entering the scores your rules produce, see",
-      "linkScoring": "Scoring"
+      "body": "The wizard sets up the basics before you get here, and <starting>Contest director getting started</starting> walks through it. For what your settings do to the draw, see <matrix>Contest matrix</matrix>, for the people your participant options apply to, see <participants>Participants</participants>, and for entering the scores your rules produce, see <scoring>Scoring</scoring>."
     }
   }
 }

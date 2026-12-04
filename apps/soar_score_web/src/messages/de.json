@@ -162,5 +162,171 @@
         }
       }
     }
+  },
+  "advancedConfiguration": {
+    "title": "Erweiterte Wetbewerbskonfiguration",
+    "description": "Referenzdokumentation dazu, wie eine erweiterte Wetbewerbskonfiguration durchgeführt wird.",
+    "eyebrow": "<b>Leiter</b> · Referenz",
+    "lede": "Der \"Neuer-Wetbewerb-Assistent\" hilft dir bei der Grundkonfiguration deines Wetbewerbs. Nach dem Abschluss kannst du die Startmatrix erstellen und den Wetbewerb starten, ohne weitere Einstellungen vorzunehmen. Auf der Wetbewerbskonfigurationseite kannst du eine Vielzahl zusätzlicher Einstellungen feinjustieren. Hier kannst du disziplinspezifische Optionen, Bewertungsregeln, Teilnehmerkonfigurationen und mehr ändern.",
+    "page": {
+      "title": "Die Seite",
+      "intro": "Die Wetbewerbskonfigurationseite ist in 10 Bereiche unterteilt. Ein Widget zur Matrixbereitschaft verfolgt den Status der Startmatrix und zeigt an, ob eine deiner Änderungen die Startmatrix ungültig macht oder deren Erstellung verhindert.",
+      "mainFigure": {
+        "caption": "Erweiterte Konfigurationseite",
+        "alt": "Die erweiterte Konfigurationseite."
+      },
+      "changes": "Änderungen werden in der Oberfläche angezeigt. Die Bereiche, die geändert wurden, zeigen ein Symbol oder eine Hervorhebung, um deine Aufmerksamkeit zu erregen. Einige dieser Änderungen betreffen nur die Darstellung und beeinflussen weder Punktzahlen noch die Startmatrix oder andere Wetbewerbsabläufe. Andere Änderungen wirken sich auf den Wetbewerb aus und sollten sorgfältig geprüft werden. Sie werden markiert, um darzustellen, was betroffen ist, und der Hinweis wird entsprechend angegeben.",
+      "changesFigure": {
+        "caption": "Änderungen werden auf der Seite hervorgehoben",
+        "alt": "Änderungen werden auf der Seite hervorgehoben."
+      },
+      "undo": "Der Editor hilft dir, Änderungen auf dieser Seite zurückzunehmen. Du kannst auf die Rückgängig-Schaltfläche eines Feldes klicken, um es auf seinen früheren Wert zurückzusetzen. Wenn du alle Änderungen zurücknehmen möchtest, kannst du oben auf der Seite die Schaltfläche \"Änderungen verwerfen\" verwenden."
+    },
+    "sections": {
+      "title": "Konfigurationsbereiche",
+      "intro": "Jeder Bereich der Wetbewerbskonfigurationseite befasst sich mit einem bestimmten Aspekt der Wetbewerbskonfiguration. Diese Bereiche umfassen allgemeine Einstellungen, Disziplinenoptionen, Bewertungsregeln, Teilnehmerverwaltung, Startmatrix-Steuerung und mehr. Durch die Gliederung der Konfiguration in Bereiche lässt sich leichter navigieren und verwalten."
+    },
+    "details": {
+      "title": "Details",
+      "intro": "Im Bereich Details kannst du die grundlegenden Informationen zum Wetbewerb festlegen, z. B. Name, Ort, Daten und weitere allgemeine Einstellungen. Dieser Bereich stellt sicher, dass die grundlegenden Wetbewerbsinformationen korrekt erfasst und systemweit angezeigt werden.",
+      "note": "Änderungen in diesem Bereich beeinflussen weder die Startmatrix noch die Bewertungsregeln. Sie wirken sich nur auf die allgemeinen Wetbewerbsinformationen aus, die systemweit angezeigt werden <strong>und</strong> darauf, wie sie in den öffentlichen Ergebnissen dargestellt werden. Zuschauer, die nach dem Wetbewerb suchen, erhalten Ergebnisse, die auf die aktualisierten Wetbewerbsinformationen zutreffen."
+    },
+    "discipline": {
+      "title": "Disziplin",
+      "intro": "Im Bereich Disziplin kannst du die spezifischen Regeln und Einstellungen zur Disziplin des Wetbewerbs festlegen. Dazu gehören die Zielzeit der Runde, die Punktezuweisung und weitere disziplinspezifische Parameter. Der \"Neuer-Wetbewerb-Assistent\" hat diese nach der üblichen Konfiguration der gewählten Disziplin gesetzt; wenn du \"Hausregeln\" hast, die von der üblichen Konfiguration abweichen, kannst du sie hier anpassen.",
+      "baseDiscipline": "Die Basisdisziplin des Wetbewerbs wird bei der Ersterstellung festgelegt. Sie kann nach der Erstellung des Wetbewerbs nicht mehr geändert werden. Wenn du dabei einen Fehler gemacht hast, musst du einen neuen Wetbewerb mit der korrekten Basisdisziplin erstellen. Nutze die Kopierfunktion des \"Neuer-Wetbewerb-Assistenten\", um einen neuen Wetbewerb auf Basis eines vorhandenen zu erstellen.",
+      "example": "Die folgenden Abbildungen zeigen einen F5J-Wetbewerb als Beispiel, der für ein besonderes elektrisches 2M-F5J-Event konfiguriert ist. Diese Einstellungen beeinflussen die Startmatrix nicht, wie in der Oberfläche gezeigt. Diese Änderungen können dazu führen, dass Punktzahlen neu berechnet werden, wenn sie während des Wetbewerbs geändert werden.",
+      "figures": {
+        "caption": "Erweiterte Disziplinenkonfiguration",
+        "f5j": {
+          "alt": "Ein Beispiel für die erweiterte Disziplinenkonfiguration eines F5J-Wetbewerbs.",
+          "caption": "Erweiterte Disziplinenkonfiguration für einen F5J-Wetbewerb"
+        },
+        "workingTime": {
+          "alt": "Die Arbeitszeit oder Zielzeit kann bei Bedarf angepasst werden.",
+          "caption": "Die Arbeitszeit der Disziplin und die Punkte pro Sekunde sind anpassbar"
+        },
+        "launchHeight": {
+          "alt": "Änderungen der Referenzhöhe der Starthöhe.",
+          "caption": "Die F5J-Referenz-Starthöhe kann bei Bedarf angepasst werden"
+        }
+      },
+      "houseRule": "Jede geänderte Einstellung in diesem Bereich trägt die Kennzeichnung \"Hausregel\", die darauf hinweist, dass sie von der üblichen Konfiguration der gewählten Disziplin abweicht. Zukünftige Versionen werden es dir ermöglichen, dies als benutzerdefinierte Disziplin zu speichern."
+    },
+    "landingTable": {
+      "title": "Landungstabelle",
+      "intro": "Was hochgeht, muss irgendwann runterkommen. Die Landungstabelle ermöglicht es dir, festzulegen, wie Landungspunktzahlen auf Basis der Landungsparameter deiner Disziplin berechnet werden. Die Standardauswahl hier basiert auf den Standardregeln der gewählten Disziplin.",
+      "note": "RC Soar Score ist standardmäßig so konfiguriert, dass Punktzahlen anhand der Punkte eingegeben werden, die dem Piloten für seine Landungsleistung vergeben werden. Eine alternative Methode, Landungen zu bewerten, ist, den Abstand zum Ziellandepunkt anzugeben. Das ändert nicht die vergebenen Punkte, stellt die Auswahl aber in einem anderen Format für den Benutzer dar. Um diese Änderung vorzunehmen, kannst du hier die gewünschte Landungstabelle auswählen.",
+      "figures": {
+        "caption": "Anzeige und Auswahl der Landungstabelle",
+        "f5j": {
+          "alt": "Zeigt die Werte der Landungstabelle im erweiterten Zustand für die Standardkonfiguration von F5J.",
+          "caption": "Landungstabelle für die Standardkonfiguration von F5J"
+        },
+        "selectTable": {
+          "alt": "Auswahl einer anderen Landungstabelle für die Disziplin F5J.",
+          "caption": "Du kannst eine andere Landungstabelle für die Disziplin F5J auswählen"
+        },
+        "distance": {
+          "alt": "Anzeige der Landungstabelle im Distanzformat für F5J.",
+          "caption": "Die Landungstabelle kann im Distanzformat für F5J angezeigt werden"
+        }
+      }
+    },
+    "scoring": {
+      "title": "Bewertung",
+      "intro": "Im Bereich Bewertung kannst du festlegen, wie Gruppen-, Runden- und Endpunktzahlen angezeigt und summiert werden. Verschiedene Disziplinen setzen in diesem Bereich Standardwerte. Du kannst sie nach Belieben ändern.",
+      "group": "Gruppendpunktzahlen werden typischerweise über alle Piloten, die in derselben Gruppe fliegen, normalisiert. Das kann durch Auswahl von \"Roh\" deaktiviert werden. Die Option \"Normalisiert\" verwendet die gesamte Rohpunktzahl des Piloten als Basis für die berechnete normalisierte Gruppenpunktzahl. Die Option \"Zeit\" normalisiert die Gruppenpunktzahl nur anhand des Zeitanteils der Pilotenleistung.",
+      "rounding": "Das Runden und Abschneiden von Punktzahlen kann in sehr knapp ausgedungenen Wetbewerben zu unterschiedlichen Ergebnissen führen. Die in RC Soar Score enthaltenen Disziplinen wurden gemäß den offiziellen Regeln zu diesem Aspekt konfiguriert.",
+      "discard": "Einige Segeldisziplinen erlauben, die niedrigste Punktzahl eines Piloten bei der Berechnung seiner Endpunktzahl zu streichen. Dies kann ebenfalls im Bereich Bewertung konfiguriert werden. Du kannst dich für keine Streichung, eine Streichung oder maximal zwei Streichungen entscheiden. Die Streichung wird Teil der Endpunktzahlenberechnung, sobald die angegebene Anzahl an Runden absolviert ist.",
+      "note": {
+        "label": "Wichtiger Hinweis",
+        "text": "In den gezeigten Beispielen erfolgt der erste Abwurf nach der sechsten Runde. Das bedeutet, dass der Abwurf erst angezeigt wird, wenn alle Punktzahlen der sechsten Runde eingegeben wurden. Mit anderen Worten: Sechs vollständige Runden müssen absolviert werden, bevor die erste Streichung angewendet wird."
+      },
+      "ties": "Offizielle Disziplinen können spezifische Regeln dazu haben, wie die Wertung bei Gleichstand durchgeführt wird. RC Soar Score versucht, diese Regeln anzuwenden, wo es zutrifft.",
+      "team": "Wetbewerbe mit aktivierter Teambewertung bieten auch Einstellungen, mit denen du festlegst, wie die Teamwertungen berechnet werden. Die Wertung eines Teams addiert seine besten Pilotenwertungen. Ein Team mit weniger Piloten als der angegebenen Anzahl zählt alle seine Piloten.",
+      "figure": {
+        "caption": "Erweiterte Bewertungskonfiguration",
+        "alt": "Erweiterte Bewertungskonfiguration."
+      }
+    },
+    "participantOptions": {
+      "title": "Teilnehmeroptionen",
+      "intro": "Im Bereich Teilnehmeroptionen kannst du verschiedene Einstellungen zu den Teilnehmern des Wetbewerbs festlegen. Dies umfasst das Aktivieren oder Deaktivieren der folgenden Optionen:",
+      "options": {
+        "teams": "Teams",
+        "roles": "Rollen",
+        "classes": "Klassen",
+        "pilotModels": "Pilotenmodelle",
+        "participantNumbers": "Teilnehmernummern"
+      },
+      "figure": {
+        "caption": "Erweiterte Teilnehmeroptionen",
+        "alt": "Erweiterte Teilnehmeroptionen."
+      }
+    },
+    "participants": {
+      "title": "Teilnehmer",
+      "body": "Im Bereich Teilnehmer siehst du einen Überblick über die Teilnehmer des Wetbewerbs. Er gliedert die Teilnehmerzahl nach fliegenden und nicht fliegenden Rollen und zeigt, wie viele Teams definiert wurden. Der Button \"Teilnehmer öffnen\" führt dich zur Teilnehmerseite, um die Teilnehmer zu verwalten."
+    },
+    "drawOptions": {
+      "title": "Sortieroptionen",
+      "intro": "Im Bereich \"Sortieroptionen\" kannst du ändern, wie die Startmatrix aus der Sortierung erstellt wird. Du kannst festlegen, ob der Wetbewerb als Direktduell oder gesetzt durchgeführt wird. Team-Schutz, aufeinanderfolgende Flüge und Spurzuweisungen werden hier ebenfalls konfiguriert.",
+      "warning": "Änderungen dieser Einstellungen wirken sich darauf aus, wie die Sortierung durchgeführt und die Startmatrix erstellt wird. Es wird <strong>nicht empfohlen</strong>, diese Einstellungen zu ändern, wenn die Sortierung durchgeführt <strong>und</strong> Punktzahlen eingegeben wurden. Diese Punktzahlen werden dadurch wertlos und der Wetbewerb beginnt de facto neu.",
+      "figures": {
+        "caption": "Optionen zum Erstellen der Startmatrix konfigurieren",
+        "options": {
+          "alt": "Konfigurieren der Sortieroptionen für die Startmatrix.",
+          "caption": "Sortieroptionen für die Startmatrix"
+        },
+        "invalidTeam": {
+          "alt": "Ungültige Team-Schutz-Einstellung mit gesetzter Direktduell-Konfiguration in den Sortieroptionen.",
+          "caption": "Bestimmte Konfigurationen können nicht zusammen verwendet werden, wie eine ungültige Team-Schutz-Einstellung mit gesetzter Direktduell-Konfiguration in den Sortieroptionen"
+        }
+      }
+    },
+    "scoringAccess": {
+      "title": "Zugriff auf die Bewertung",
+      "body": "Dieser Bereich zeigt den aktuellen Status des Bewertungszugriffs des Wetbewerbs an und gibt an, ob die Bewertung offen oder eingeschränkt ist.",
+      "callout": {
+        "label": "Funktion in Entwicklung",
+        "text": "Dieser Bereich ist derzeit im Wandel, wie er den Bewertungszugang des Wetbewerbs anzeigen und verwalten wird."
+      },
+      "figure": {
+        "caption": "Zugriff auf die Bewertung",
+        "alt": "Zeigt den Status des Bewertungszugriffs des Wetbewerbs an."
+      }
+    },
+    "adminLock": {
+      "title": "Admin-Sperre",
+      "body": "Du kannst bestimmte Aspekte des Wetbewerbs sperren, damit keine unbeabsichtigten Änderungen vorgenommen werden. Das hilft, Fehler bei der Bewertung großer Wetbewerbe zu vermeiden.",
+      "callout": {
+        "label": "Funktion in Entwicklung",
+        "text": "Dieser Bereich ist derzeit im Wandel, wie er die Admin-Sperre-Einstellungen anzeigen und verwalten wird."
+      },
+      "figure": {
+        "caption": "Bereich der Admin-Sperre",
+        "alt": "Zeigt die Admin-Sperre-Einstellungen des Wetbewerbs an."
+      }
+    },
+    "publicUpdates": {
+      "title": "Öffentliche Updates",
+      "intro": "RC Soar Score liefert Zuschauern Updates zum Fortschritt und zu den Ergebnissen des Wetbewerbs. Das kannst du nach eigenem Ermessen tun, sodass du kontrollierst, wann und wie Updates mit der Öffentlichkeit geteilt werden, oder du kannst das System automatisch Updates bereitstellen lassen.",
+      "official": "Punktzahlen, die über die Eigenbewertungs-App eingegeben werden, gelten als vorläufig. Du kannst sie in diesem Zustand lassen, bis du sie prüfst und akzeptierst. Wenn du möchtest, kannst du sie auch automatisch offiziell machen, sobald alle Punktzahlen der Fluggruppe eingegeben oder alle Fluggruppen einer Runde eingegeben sind.",
+      "events": "Außerdem können öffentliche Updates so konfiguriert werden, dass sie automatisch basierend auf bestimmten Ereignissen erfolgen, z. B. bei Abschluss einer Runde oder sobald Punktzahlen eingegeben werden. Die Kombination aus der Annahme offizieller Punktzahlen und dieser Einstellung ermöglicht Zuschauern, aktuelle Wetbewerbsergebnisse zu sehen, gibt dir aber weiterhin die Kontrolle, wann Punktzahlen offiziell werden.",
+      "reviewRequests": "Punktnachprüfungsanfragen sind eine exklusive Funktion von RC Soar Score. Sie ermöglichen es Teilnehmern, dir proaktiv Korrekturen zu Fehlern oder Ungereimtheiten zu senden, die sie in ihren Punktzahlen feststellen. Wenn diese Funktion verfügbar ist, kannst du diese Anfragen prüfen und vor der Endabrechnung der Punktzahlen entsprechende Maßnahmen ergreifen.",
+      "callout": {
+        "label": "Funktion in Entwicklung",
+        "text": "Punktnachprüfungsanfragen sind eine kommende Funktion, die derzeit in Entwicklung ist."
+      },
+      "figure": {
+        "caption": "Einstellungen für öffentliche Updates und Punktnachprüfungsanfragen",
+        "alt": "Die Optionen für öffentliche Updates, Annahme offizieller Punktzahlen und Punktnachprüfungsanfragen."
+      }
+    },
+    "keepReading": {
+      "title": "Weiterlesen",
+      "body": "Der Assistent legt das Grundgerüst an, bevor du hier bist, und <starting>Start für Wetbewerbsleiter</starting> führt durch die Schritte. Was deine Einstellungen mit der Sortierung tun, siehst du in <matrix>Die Wetbewerbsmatrix</matrix>; für die Personen, auf die sich deine Teilnehmeroptionen beziehen, in <participants>Teilnehmer</participants>; und zum Eintragen der Punktzahlen, die deine Regeln ergeben, in <scoring>Bewertung</scoring>."
+    }
   }
 }

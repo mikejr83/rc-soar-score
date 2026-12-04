@@ -162,5 +162,171 @@
         }
       }
     }
+  },
+  "advancedConfiguration": {
+    "title": "Configuración avanzada de la competición",
+    "description": "Documentación de referencia sobre cómo realizar una configuración avanzada de la competición.",
+    "eyebrow": "<b>Director</b> · Referencia",
+    "lede": "El \"Asistente de nueva competición\" te ayudará a configurar lo básico de tu competición. Una vez terminado, puedes extraer la matriz de vuelo e iniciar la competición sin ninguna otra configuración. La página de configuración de la competición te permite ajustar una gran cantidad de ajustes adicionales. En esta página puedes cambiar opciones específicas de la disciplina, reglas de puntuación, configuraciones de participantes y más.",
+    "page": {
+      "title": "La página",
+      "intro": "La página de configuración de la competición está dividida en 10 secciones. Un widget de preparación de la matriz sigue el estado de la matriz de vuelo e indicará si alguno de tus cambios de configuración la invalida o impide que se extraiga.",
+      "mainFigure": {
+        "caption": "Página de configuración avanzada",
+        "alt": "La página de configuración avanzada."
+      },
+      "changes": "Los cambios se indican en la interfaz. Las secciones modificadas mostrarán un icono o un resaltado para llamar tu atención. Algunos de estos cambios son solo de visualización y no afectan a las puntuaciones, la matriz de vuelo u otras operaciones de la competición. Otros tendrán un impacto en la competición y deben revisarse con cuidado. Se marcan para mostrar qué se ve afectado y se indica su consecuencia.",
+      "changesFigure": {
+        "caption": "Los cambios se resaltan en la página",
+        "alt": "Los cambios se resaltan en la página."
+      },
+      "undo": "El editor te ayudará a deshacer cualquier cambio que hagas en esta página. Puedes hacer clic en el botón de deshacer de un campo concreto para devolverlo a su valor anterior. Si quieres deshacer todos los cambios, puedes usar el botón \"Descartar cambios\" en la parte superior de la página."
+    },
+    "sections": {
+      "title": "Secciones de configuración",
+      "intro": "Cada sección de la página de configuración de la competición se centra en un aspecto concreto de la configuración. Estas secciones incluyen ajustes generales, opciones de la disciplina, reglas de puntuación, gestión de participantes, controles de la matriz de vuelo y más. Al organizar la configuración en secciones, resulta más fácil navegar y gestionar los distintos aspectos de la competición."
+    },
+    "details": {
+      "title": "Detalles",
+      "intro": "La sección de detalles te permite configurar la información fundamental de la competición, como su nombre, ubicación, fechas y otros ajustes generales. Esta sección asegura que la información básica de la competición se capture y muestre con precisión en todo el sistema.",
+      "note": "Los cambios en esta sección no afectan a la matriz de vuelo ni a las reglas de puntuación. Solo afectarán a la información general de la competición que se muestra en todo el sistema <strong>y</strong> a cómo se presenta en los resultados públicos. Los espectadores que busquen la competición verán que sus consultas coinciden con la información actualizada."
+    },
+    "discipline": {
+      "title": "Disciplina",
+      "intro": "La sección de disciplina te permite configurar las reglas y los ajustes específicos relacionados con la disciplina de la competición. Esto incluye el tiempo objetivo de la ronda, la asignación de puntos y otros parámetros específicos de la disciplina. El \"Asistente de nueva competición\" los estableció según la configuración típica de la disciplina elegida, pero si tienes \"reglas de casa\" que difieren de la configuración típica, puedes ajustarlas aquí.",
+      "baseDiscipline": "La disciplina base de la competición se establece durante la creación inicial. No puede modificarse una vez creada la competición. Si te equivocaste al hacerlo, tendrás que crear una nueva competición con la disciplina base correcta. Usa la función de copia de competición del \"Asistente de nueva competición\" para crear una nueva a partir de una existente.",
+      "example": "Las siguientes figuras muestran una competición F5J de ejemplo configurada para un evento especial de F5J eléctrico 2M. Estos ajustes no afectan a la matriz de vuelo, tal como se muestra en la interfaz. Estos cambios pueden hacer que las puntuaciones se recalculen si se modifican a mitad de la competición.",
+      "figures": {
+        "caption": "Configuración avanzada de la disciplina",
+        "f5j": {
+          "alt": "Un ejemplo de la configuración avanzada de la disciplina de una competición F5J.",
+          "caption": "Configuración avanzada de la disciplina para una competición F5J"
+        },
+        "workingTime": {
+          "alt": "El tiempo útil o tiempo objetivo se puede ajustar según sea necesario.",
+          "caption": "El tiempo útil de la disciplina y los puntos por segundo son ajustables"
+        },
+        "launchHeight": {
+          "alt": "Cambios a la altitud de referencia de la altura de lanzamiento.",
+          "caption": "La altura de lanzamiento de referencia de F5J se puede ajustar según sea necesario"
+        }
+      },
+      "houseRule": "Cada ajuste modificado de esta sección lleva la designación \"Regla de casa\", indicando que se desvía de la configuración típica de la disciplina elegida. Futuras versiones te permitirán guardar esto como una disciplina personalizada."
+    },
+    "landingTable": {
+      "title": "Tabla de aterrizaje",
+      "intro": "Lo que sube acaba bajando. La tabla de aterrizaje te permite configurar cómo se calculan las puntuaciones de aterrizaje según los parámetros de aterrizaje de tu disciplina. La selección predeterminada se basa en las reglas estándar de la disciplina elegida.",
+      "note": "RC Soar Score está configurado por defecto para registrar puntuaciones basadas en los puntos que se otorgan al piloto por su aterrizaje. Un enfoque alternativo para puntuar aterrizajes es indicar la distancia al punto de aterrizaje objetivo. Esto no cambia los puntos otorgados, pero presenta la selección en un formato diferente para el usuario. Para hacer este cambio, puedes seleccionar aquí la tabla de aterrizaje deseada.",
+      "figures": {
+        "caption": "Visualización y selección de la tabla de aterrizaje",
+        "f5j": {
+          "alt": "Muestra los valores de la tabla de aterrizaje expandidos para la configuración predeterminada de F5J.",
+          "caption": "Tabla de aterrizaje para la configuración predeterminada de F5J"
+        },
+        "selectTable": {
+          "alt": "Seleccionando una tabla de aterrizaje diferente para la disciplina F5J.",
+          "caption": "Puedes seleccionar una tabla de aterrizaje diferente para la disciplina F5J"
+        },
+        "distance": {
+          "alt": "Mostrando la tabla de aterrizaje en formato de distancia para F5J.",
+          "caption": "La tabla de aterrizaje se puede ver en formato de distancia para F5J"
+        }
+      }
+    },
+    "scoring": {
+      "title": "Puntuación",
+      "intro": "La sección de puntuación te permite configurar cómo se muestran y totalizan las puntuaciones de grupo, de ronda y finales. Las distintas disciplinas establecerán valores predeterminados en esta sección. Puedes cambiarlos como consideres oportuno.",
+      "group": "Las puntuaciones de grupo suelen normalizarse entre todos los pilotos que vuelan en el mismo grupo. Esto se puede desactivar seleccionando \"Cruda\". La opción \"Normalizada\" usará la puntuación cruda total otorgada al piloto como base para calcular la puntuación normalizada del grupo. La opción \"Tiempo\" normalizará la puntuación del grupo solo según el componente de tiempo del rendimiento del piloto.",
+      "rounding": "El redondeo y el truncado de las puntuaciones pueden dar resultados distintos en competiciones muy reñidas. Las disciplinas incluidas en RC Soar Score se han configurado según las reglas oficiales sobre este aspecto.",
+      "discard": "Algunas disciplinas de planeo permiten descartar la puntuación más baja de un piloto al calcular su puntuación final. También se puede configurar en la sección de puntuación. Puedes decidir por ningún descarte, un descarte o como máximo dos. El descarte forma parte del cálculo de la puntuación final una vez se ha completado el número de rondas especificado.",
+      "note": {
+        "label": "Nota importante",
+        "text": "En los ejemplos mostrados, el primer descarte ocurre después de la sexta ronda. Esto significa que aparecerá una vez se hayan registrado todas las puntuaciones de la sexta ronda. Es decir, se deben completar seis rondas antes de que se aplique el primer descarte."
+      },
+      "ties": "Las disciplinas oficiales pueden tener reglas específicas sobre cómo se realiza el desempate. RC Soar Score intentará seguir estas reglas cuando corresponda.",
+      "team": "Las competiciones con puntuación por equipos habilitada también ofrecerán configuración para que especifiques cómo se calculan las puntuaciones de los equipos. La puntuación de un equipo suma sus mejores puntuaciones de piloto. Un equipo con menos pilotos que el número especificado contará todos sus pilotos.",
+      "figure": {
+        "caption": "Configuración avanzada de puntuación",
+        "alt": "Configuración avanzada de puntuación."
+      }
+    },
+    "participantOptions": {
+      "title": "Opciones de participantes",
+      "intro": "La sección de opciones de participantes te permite configurar diversos ajustes relacionados con los participantes. Esto incluye activar o desactivar las siguientes opciones:",
+      "options": {
+        "teams": "Equipos",
+        "roles": "Roles",
+        "classes": "Categorías",
+        "pilotModels": "Modelos de los pilotos",
+        "participantNumbers": "Números de participante"
+      },
+      "figure": {
+        "caption": "Opciones avanzadas de participantes",
+        "alt": "Opciones avanzadas de participantes."
+      }
+    },
+    "participants": {
+      "title": "Participantes",
+      "body": "La sección de participantes te muestra una vista general de los participantes de la competición. Desglosa el número de participantes por rol de vuelo o no vuelo y cuántos equipos se han definido. El botón \"Abrir participantes\" te lleva a la página de participantes para gestionar a los participantes."
+    },
+    "drawOptions": {
+      "title": "Opciones de sorteo",
+      "intro": "La sección \"Opciones de sorteo\" te permite cambiar cómo se crea la matriz de vuelo a partir del sorteo. Puedes especificar si la competición se configurará como hombre contra hombre o sembrada. La protección de equipos, los vuelos consecutivos y las asignaciones de carril también se configuran aquí.",
+      "warning": "Cambiar estos ajustes afectará a cómo se realiza el sorteo y a cómo se genera la matriz de vuelo. No se <strong>recomienda</strong> cambiarlos una vez realizado el sorteo <strong>y</strong> registradas puntuaciones. Esas puntuaciones se vuelven sin sentido y la competición se reiniciará de facto.",
+      "figures": {
+        "caption": "Configura las opciones para extraer la matriz de vuelo",
+        "options": {
+          "alt": "Configurando las opciones de sorteo para la matriz de vuelo.",
+          "caption": "Opciones de sorteo para la matriz de vuelo"
+        },
+        "invalidTeam": {
+          "alt": "Ajuste de protección de equipos no válido con una configuración sembrada hombre contra hombre en las opciones de sorteo.",
+          "caption": "Ciertas configuraciones no pueden usarse juntas, como un ajuste de protección de equipos no válido con una configuración sembrada hombre contra hombre en las opciones de sorteo"
+        }
+      }
+    },
+    "scoringAccess": {
+      "title": "Acceso a la puntuación",
+      "body": "Esta sección muestra el estado actual del acceso a la puntuación de la competición, indicando si la puntuación está abierta o restringida.",
+      "callout": {
+        "label": "Función en desarrollo",
+        "text": "Esta sección está evolucionando en cómo mostrará y gestionará el acceso a la puntuación de la competición."
+      },
+      "figure": {
+        "caption": "Acceso a la puntuación",
+        "alt": "Muestra el estado del acceso a la puntuación de la competición."
+      }
+    },
+    "adminLock": {
+      "title": "Bloqueo de administrador",
+      "body": "Puedes bloquear ciertos aspectos de la competición para que no se hagan cambios de forma inadvertida. Esto ayuda a prevenir errores al puntuar competiciones grandes.",
+      "callout": {
+        "label": "Función en desarrollo",
+        "text": "Esta sección está evolucionando en cómo mostrará y gestionará los ajustes de bloqueo de administrador."
+      },
+      "figure": {
+        "caption": "Sección de bloqueo de administrador",
+        "alt": "Muestra los ajustes de bloqueo de administrador de la competición."
+      }
+    },
+    "publicUpdates": {
+      "title": "Actualizaciones públicas",
+      "intro": "RC Soar Score proporciona actualizaciones a los espectadores sobre el progreso y los resultados de la competición. Puedes hacerlo a tu discreción, controlando cuándo y cómo se comparten las actualizaciones con el público, o hacer que el sistema las proporcione automáticamente.",
+      "official": "Las puntuaciones registradas a través de la aplicación de autopuntuación se consideran preliminares. Puedes dejarlas en ese estado hasta que las revises y aceptes. Si lo deseas, también puedes hacer que se vuelvan oficiales automáticamente una vez se registran todas las puntuaciones del grupo de vuelo o de todos los grupos de una ronda.",
+      "events": "Además, las actualizaciones públicas pueden configurarse para que ocurran automáticamente según ciertos eventos, como la finalización de una ronda o en cuanto se registran puntuaciones. Combinar la aceptación de puntuaciones oficiales con este ajuste permite a los espectadores ver resultados actualizados, pero te sigue dando el control de cuándo las puntuaciones se vuelven oficiales.",
+      "reviewRequests": "Las solicitudes de revisión de puntuaciones son una función exclusiva de RC Soar Score. Permiten a los participantes enviarte proactivamente cualquier corrección de errores o discrepancias que noten en sus puntuaciones. Cuando esté disponible, te permitirá revisar estas solicitudes y actuar antes de finalizar las puntuaciones.",
+      "callout": {
+        "label": "Función en desarrollo",
+        "text": "Las solicitudes de revisión son una función próxima que actualmente está en desarrollo."
+      },
+      "figure": {
+        "caption": "Ajustes de actualizaciones públicas y solicitudes de revisión de puntuaciones",
+        "alt": "Las opciones para actualizaciones públicas, aceptación de puntuaciones oficiales y solicitudes de revisión."
+      }
+    },
+    "keepReading": {
+      "title": "Sigue leyendo",
+      "body": "El asistente configura lo básico antes de que llegues aquí, y <starting>Empezar como director</starting> lo recorre. Para ver qué hacen tus ajustes con el sorteo, mira <matrix>La matriz de la competición</matrix>; para las personas a las que se aplican tus opciones de participantes, mira <participants>Participantes</participants>; y para registrar las puntuaciones que producen tus reglas, mira <scoring>Puntuación</scoring>."
+    }
   }
 }

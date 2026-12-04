@@ -162,5 +162,171 @@
         }
       }
     }
+  },
+  "advancedConfiguration": {
+    "title": "Configurazione avanzata della gara",
+    "description": "Documentazione di riferimento su come eseguire una configurazione avanzata della gara.",
+    "eyebrow": "<b>Direttore</b> · Riferimento",
+    "lede": "L'\"Assistente di nuova gara\" ti aiuterà a configurare le basi della tua gara. Una volta completato, puoi estrarre la matrice di volo e avviare la gara senza alcuna altra configurazione. La pagina di configurazione della gara ti consente di regolare un gran numero di impostazioni aggiuntive. In questa pagina puoi modificare le opzioni specifiche della disciplina, le regole di punteggio, le configurazioni dei partecipanti e altro ancora.",
+    "page": {
+      "title": "La pagina",
+      "intro": "La pagina di configurazione della gara è suddivisa in 10 sezioni. Un widget di preparazione della matrice traccia lo stato della matrice di volo e indicherà se una delle tue modifiche di configurazione la invalida o impedisce che venga estratta.",
+      "mainFigure": {
+        "caption": "Pagina di configurazione avanzata",
+        "alt": "La pagina di configurazione avanzata."
+      },
+      "changes": "Le modifiche sono indicate nell'interfaccia. Le sezioni modificate mostreranno un'icona o un'evidenziazione per attirare la tua attenzione. Alcune di queste modifiche sono solo di visualizzazione e non influiscono sui punteggi, sulla matrice di volo o su altre operazioni della gara. Altre modifiche avranno un impatto sulla gara e devono essere esaminate con attenzione. Vengono segnalate per mostrare cosa è interessato e la relativa conseguenza viene indicata di conseguenza.",
+      "changesFigure": {
+        "caption": "Le modifiche sono evidenziate nella pagina",
+        "alt": "Le modifiche sono evidenziate nella pagina."
+      },
+      "undo": "L'editor ti aiuterà ad annullare qualsiasi modifica che fai in questa pagina. Puoi fare clic sul pulsante di annullamento di un campo specifico per ripristinarlo al valore precedente. Se vuoi annullare tutte le modifiche, puoi usare il pulsante \"Scarta modifiche\" in alto nella pagina."
+    },
+    "sections": {
+      "title": "Sezioni di configurazione",
+      "intro": "Ogni sezione della pagina di configurazione della gara si concentra su un aspetto specifico dell'impostazione della gara. Queste sezioni includono le impostazioni generali, le opzioni della disciplina, le regole di punteggio, la gestione dei partecipanti, i controlli della matrice di volo e altro ancora. Organizzare la configurazione in sezioni rende più facile navigare e gestire i vari aspetti della gara."
+    },
+    "details": {
+      "title": "Dettagli",
+      "intro": "La sezione Dettagli ti consente di configurare le informazioni fondamentali sulla gara, come il suo nome, la sua ubicazione, le date e altre impostazioni generali. Questa sezione garantisce che le informazioni di base della gara vengano catturate e visualizzate in modo accurato in tutto il sistema.",
+      "note": "Le modifiche a questa sezione non influiscono sulla matrice di volo né sulle regole di punteggio. Influenzeranno solo le informazioni generali sulla gara visualizzate in tutto il sistema <strong>e</strong> il modo in cui vengono presentate nei risultati pubblici. I spettatori che cercano la gara vedranno le loro richieste corrispondere alle informazioni aggiornate."
+    },
+    "discipline": {
+      "title": "Disciplina",
+      "intro": "La sezione Disciplina ti consente di configurare le regole e le impostazioni specifiche relative alla disciplina della gara. Questo include il tempo obiettivo della manche, l'assegnazione dei punti e altri parametri specifici della disciplina. L'\"Assistente di nuova gara\" li ha impostati in base alla configurazione tipica della disciplina scelta, ma se hai delle \"regole di casa\" che divergono dalla configurazione tipica, puoi regolarle qui.",
+      "baseDiscipline": "La disciplina di base della gara viene impostata durante la creazione iniziale della gara. Non può essere modificata una volta creata la gara. Se hai fatto un errore nel farlo, dovrai creare una nuova gara con la disciplina di base corretta. Usa la funzione di copia gara dell'\"Assistente di nuova gara\" per creare una nuova gara basata su una esistente.",
+      "example": "Le figure seguenti mostrano un esempio di una gara F5J configurata per un evento speciale F5J elettrico 2M. Queste impostazioni non influiscono sulla matrice di volo, come mostrato nell'interfaccia. Queste modifiche possono causare il ricalcolo dei punteggi se vengono cambiate a metà gara.",
+      "figures": {
+        "caption": "Configurazione avanzata della disciplina",
+        "f5j": {
+          "alt": "Un esempio della configurazione avanzata della disciplina di una gara F5J.",
+          "caption": "Configurazione avanzata della disciplina per una gara F5J"
+        },
+        "workingTime": {
+          "alt": "Il tempo utile o tempo obiettivo può essere regolato secondo necessità.",
+          "caption": "Il tempo utile della disciplina e i punti per secondo sono regolabili"
+        },
+        "launchHeight": {
+          "alt": "Modifiche all'altitudine di riferimento dell'altezza di lancio.",
+          "caption": "L'altezza di lancio di riferimento F5J può essere regolata secondo necessità"
+        }
+      },
+      "houseRule": "Ogni impostazione modificata in questa sezione reca la designazione \"Regola di casa\", a indicare che si discosta dalla configurazione tipica della disciplina scelta. Le versioni future ti consentiranno di salvarla come disciplina personalizzata."
+    },
+    "landingTable": {
+      "title": "Tabella di atterraggio",
+      "intro": "Ciò che sale deve in qualche modo scendere. La tabella di atterraggio ti consente di configurare il modo in cui i punteggi di atterraggio vengono calcolati in base ai parametri di atterraggio della tua disciplina. La selezione predefinita qui si basa sulle regole standard della disciplina scelta.",
+      "note": "RC Soar Score è configurato per impostazione predefinita per inserire i punteggi in base ai punti attribuiti al pilota per la sua performance di atterraggio. Un approccio alternativo per valutare gli atterraggi è indicare la distanza dal punto di atterraggio target. Questo non cambia i punti attribuiti, ma presenta la selezione in un formato diverso per l'utente. Per apportare questa modifica, puoi selezionare qui la tabella di atterraggio desiderata.",
+      "figures": {
+        "caption": "Visualizzazione e selezione della tabella di atterraggio",
+        "f5j": {
+          "alt": "Mostra i valori della tabella di atterraggio espansi per la configurazione predefinita F5J.",
+          "caption": "Tabella di atterraggio per la configurazione predefinita F5J"
+        },
+        "selectTable": {
+          "alt": "Selezione di una tabella di atterraggio diversa per la disciplina F5J.",
+          "caption": "Puoi selezionare una tabella di atterraggio diversa per la disciplina F5J"
+        },
+        "distance": {
+          "alt": "Visualizzazione della tabella di atterraggio in formato distanza per F5J.",
+          "caption": "La tabella di atterraggio può essere visualizzata in formato distanza per F5J"
+        }
+      }
+    },
+    "scoring": {
+      "title": "Punteggio",
+      "intro": "La sezione Punteggio ti consente di configurare il modo in cui i punteggi di gruppo, di manche e finali vengono visualizzati e totalizzati. Le diverse discipline impostano valori predefiniti in questa sezione. Puoi modificarli come ritieni opportuno.",
+      "group": "I punteggi di gruppo vengono tipicamente normalizzati tra tutti i piloti che volano nello stesso gruppo. Questo può essere disattivato selezionando \"Lordo\". L'opzione \"Normalizzato\" userà il punteggio lordo totale attribuito al pilota come base per calcolare il punteggio normalizzato del gruppo. L'opzione \"Tempo\" normalizzerà il punteggio del gruppo in base solo alla componente temporale della performance del pilota.",
+      "rounding": "L'arrotondamento e il troncamento dei punteggi possono produrre esiti diversi in gare molto equilibrate. Le discipline incluse in RC Soar Score sono state configurate secondo le regole ufficiali per questo aspetto.",
+      "discard": "Alcune discipline del planeo consentono di scartare il punteggio più basso di un pilota nel calcolo del suo punteggio finale. Questo può essere configurato anche nella sezione Punteggio. Puoi decidere di non scartare nulla, di scartare uno o al massimo due. Lo scarto diventa parte del calcolo del punteggio finale una volta completato il numero di manche specificato.",
+      "note": {
+        "label": "Nota importante",
+        "text": "Negli esempi mostrati, il primo scarto avviene dopo la sesta manche. Questo significa che lo scarto sarà visualizzato dopo che tutti i punteggi della sesta manche sono stati inseriti. In altre parole, devono essere completate sei manche intere prima che venga applicato il primo scarto."
+      },
+      "ties": "Le discipline ufficiali possono avere regole specifiche su come viene eseguito il pareggio. RC Soar Score tenterà di rispettare queste regole ove applicabile.",
+      "team": "Le gare con la valutazione a squadre abilitata forniranno anche la configurazione per specificare come vengono calcolati i punteggi delle squadre. Il punteggio di una squadra somma i suoi migliori punteggi pilota. Una squadra con meno piloti del numero specificato includerà tutti i suoi piloti nel punteggio.",
+      "figure": {
+        "caption": "Configurazione avanzata del punteggio",
+        "alt": "Configurazione avanzata del punteggio."
+      }
+    },
+    "participantOptions": {
+      "title": "Opzioni dei partecipanti",
+      "intro": "La sezione Opzioni dei partecipanti ti consente di configurare varie impostazioni relative ai partecipanti della gara. Questo include l'attivazione o la disattivazione delle seguenti opzioni:",
+      "options": {
+        "teams": "Squadre",
+        "roles": "Ruoli",
+        "classes": "Categorie",
+        "pilotModels": "Modelli dei piloti",
+        "participantNumbers": "Numeri di partecipazione"
+      },
+      "figure": {
+        "caption": "Opzioni avanzate dei partecipanti",
+        "alt": "Opzioni avanzate dei partecipanti."
+      }
+    },
+    "participants": {
+      "title": "Partecipanti",
+      "body": "La sezione Partecipanti ti mostra una panoramica dei partecipanti della gara. Rende nota il numero di partecipanti per ruolo di volo o non di volo e quante squadre sono state definite. Il pulsante \"Apri partecipanti\" ti porterà alla pagina Partecipanti per gestire i partecipanti della gara."
+    },
+    "drawOptions": {
+      "title": "Opzioni di sorteggio",
+      "intro": "La sezione \"Opzioni di sorteggio\" ti consente di modificare il modo in cui la matrice di volo viene creata a partire dal sorteggio. Puoi specificare se la gara sarà configurata per essere disputata a eliminazione diretta o con semi. La protezione delle squadre, i voli consecutivi e gli assegnamenti di corsie vengono configurati anche qui.",
+      "warning": "Modificare queste impostazioni influirà sul modo in cui viene effettuato il sorteggio e sul modo in cui viene generata la matrice di volo. Non è <strong>consigliato</strong> modificarle una volta effettuato il sorteggio <strong>e</strong> inseriti i punteggi. Quei punteggi diventeranno privi di senso e la gara ripartirà di fatto da capo.",
+      "figures": {
+        "caption": "Configura le opzioni per estrarre la matrice di volo",
+        "options": {
+          "alt": "Configurazione delle opzioni di sorteggio per la matrice di volo.",
+          "caption": "Opzioni di sorteggio per la matrice di volo"
+        },
+        "invalidTeam": {
+          "alt": "Impostazione di protezione delle squadre non valida con una configurazione a eliminazione diretta con semi nelle opzioni di sorteggio.",
+          "caption": "Alcune configurazioni non possono essere usate insieme, come un'impostazione di protezione delle squadre non valida con una configurazione a eliminazione diretta con semi nelle opzioni di sorteggio"
+        }
+      }
+    },
+    "scoringAccess": {
+      "title": "Accesso al punteggio",
+      "body": "Questa sezione mostra lo stato attuale dell'accesso al punteggio della gara, indicando se il punteggio è aperto o limitato.",
+      "callout": {
+        "label": "Funzione in sviluppo",
+        "text": "Questa sezione è attualmente in evoluzione per quanto riguarda come visualizzerà e gestirà l'accesso al punteggio della gara."
+      },
+      "figure": {
+        "caption": "Accesso al punteggio",
+        "alt": "Mostra lo stato dell'accesso al punteggio della gara."
+      }
+    },
+    "adminLock": {
+      "title": "Blocco amministratore",
+      "body": "Puoi bloccare determinati aspetti della gara in modo che non vengano apportate modifiche per errore. Questo aiuta a prevenire errori nella valutazione delle gare di grandi dimensioni.",
+      "callout": {
+        "label": "Funzione in sviluppo",
+        "text": "Questa sezione è attualmente in evoluzione per quanto riguarda come visualizzerà e gestirà le impostazioni di blocco amministratore."
+      },
+      "figure": {
+        "caption": "Sezione blocco amministratore",
+        "alt": "Mostra le impostazioni di blocco amministratore della gara."
+      }
+    },
+    "publicUpdates": {
+      "title": "Aggiornamenti pubblici",
+      "intro": "RC Soar Score fornisce agli spettatori aggiornamenti sul progresso e sui risultati della gara. Puoi farlo a tua discrezione, scegliendo quando e come gli aggiornamenti vengono condivisi con il pubblico, oppure puoi fare in modo che il sistema fornisca aggiornamenti automaticamente.",
+      "official": "I punteggi inseriti tramite l'applicazione di autovalutazione sono considerati preliminari. Puoi lasciare quei punteggi in quello stato finché non li hai esaminati e approvati. Se lo desideri, puoi anche farli diventare ufficiali automaticamente una volta inseriti tutti i punteggi del gruppo di volo o una volta inseriti tutti i gruppi di volo di una manche.",
+      "events": "Inoltre, gli aggiornamenti pubblici possono essere configurati per avvenire automaticamente in base a determinati eventi, come il completamento di una manche o non appena vengono inseriti dei punteggi. Usare la combinazione dell'approvazione dei punteggi ufficiali e questa impostazione consente agli spettatori di visualizzare i risultati della gara aggiornati, ma ti dà comunque il controllo di quando i punteggi diventano ufficiali.",
+      "reviewRequests": "Le richieste di revisione del punteggio sono una funzionalità esclusiva di RC Soar Score. Consentono ai partecipanti di inviarti proattivamente eventuali correzioni di errori o incongruenze che notano nei loro punteggi. Quando questa funzionalità sarà disponibile, ti darà la possibilità di esaminare queste richieste e di agire di conseguenza prima di finalizzare i punteggi.",
+      "callout": {
+        "label": "Funzione in sviluppo",
+        "text": "Le richieste di revisione sono una funzionalità imminente, attualmente in sviluppo."
+      },
+      "figure": {
+        "caption": "Impostazioni degli aggiornamenti pubblici e delle richieste di revisione del punteggio",
+        "alt": "Le opzioni per gli aggiornamenti pubblici, l'approvazione dei punteggi ufficiali e le richieste di revisione del punteggio."
+      }
+    },
+    "keepReading": {
+      "title": "Continua a leggere",
+      "body": "L'assistente imposta le basi prima che tu arrivi qui, e <starting>Guida al via per il direttore di gara</starting> la ripercorre. Per vedere cosa fanno le tue impostazioni con il sorteggio, consulta <matrix>La matrice della gara</matrix>; per le persone a cui si applicano le tue opzioni dei partecipanti, consulta <participants>Partecipanti</participants>; e per inserire i punteggi che le tue regole producono, consulta <scoring>Punteggio</scoring>."
+    }
   }
 }

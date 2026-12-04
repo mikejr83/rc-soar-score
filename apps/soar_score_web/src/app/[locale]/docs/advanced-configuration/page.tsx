@@ -28,7 +28,7 @@ export default async function AdvancedConfigurationPage() {
   return (
     <>
       <p className="eyebrow">
-        <b>{t('eyebrow.director')}</b> · {t('eyebrow.reference')}
+        {t.rich('eyebrow', { b: (chunks) => <b>{chunks}</b> })}
       </p>
       <h1>{t('title')}</h1>
       <p className="lede">{t('lede')}</p>
@@ -58,8 +58,7 @@ export default async function AdvancedConfigurationPage() {
       <h3>{t('details.title')}</h3>
       <p>{t('details.intro')}</p>
       <p>
-        {t('details.noteBefore')}{' '}
-        <strong>{t('details.noteEm')}</strong> {t('details.noteAfter')}
+        {t.rich('details.note', { strong: (chunks) => <strong>{chunks}</strong> })}
       </p>
 
       <h3>{t('discipline.title')}</h3>
@@ -151,9 +150,7 @@ export default async function AdvancedConfigurationPage() {
       <h3>{t('drawOptions.title')}</h3>
       <p>{t('drawOptions.intro')}</p>
       <p>
-        {t('drawOptions.warningBefore')}{' '}
-        <strong>{t('drawOptions.warningEm1')}</strong> {t('drawOptions.warningMid')}{' '}
-        <strong>{t('drawOptions.warningEm2')}</strong> {t('drawOptions.warningAfter')}
+        {t.rich('drawOptions.warning', { strong: (chunks) => <strong>{chunks}</strong> })}
       </p>
       <Figures
         caption={t('drawOptions.figures.caption')}
@@ -209,18 +206,16 @@ export default async function AdvancedConfigurationPage() {
 
       <h2>{t('keepReading.title')}</h2>
       <p>
-        {t('keepReading.before')}{' '}
-        <Link href="/docs/getting-started-contests">
-          {t('keepReading.linkGettingStarted')}
-        </Link>{' '}
-        {t('keepReading.afterGettingStarted')}{' '}
-        <Link href="/docs/matrix">{t('keepReading.linkMatrix')}</Link>
-        {t('keepReading.afterMatrix')}{' '}
-        <Link href="/docs/participants">
-          {t('keepReading.linkParticipants')}
-        </Link>
-        {t('keepReading.afterParticipants')}{' '}
-        <Link href="/docs/scoring">{t('keepReading.linkScoring')}</Link>.
+        {t.rich('keepReading.body', {
+          starting: (chunks) => (
+            <Link href="/docs/getting-started-contests">{chunks}</Link>
+          ),
+          matrix: (chunks) => <Link href="/docs/matrix">{chunks}</Link>,
+          participants: (chunks) => (
+            <Link href="/docs/participants">{chunks}</Link>
+          ),
+          scoring: (chunks) => <Link href="/docs/scoring">{chunks}</Link>,
+        })}
       </p>
     </>
   );
