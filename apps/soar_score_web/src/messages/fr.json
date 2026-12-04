@@ -1033,5 +1033,89 @@
       "title": "Poursuivre la lecture",
       "body": "Les options qui activent et désactivent les colonnes de la liste sont définies dans <advancedConfiguration>Configuration avancée de la compétition</advancedConfiguration>. Rôle, classe et équipe alimentent le tirage, donc voir <matrix>la matrice</matrix> pour ce qui leur arrive là-bas, et <scoring>Notation</scoring> pour retirer un pilote qui a déjà des notes. Les invitations que tu envoies mènent les pilotes vers <participantScoring>Aide-moi à saisir ma note</participantScoring>, et les cartes de pilote imprimables proviennent de la page <reports>Rapports</reports>."
     }
+  },
+  "reports": {
+    "title": "Rapports",
+    "description": "Comment utiliser la page rapports dans l'application de compétition : les rapports disponibles et comment les ouvrir, les imprimer et les enregistrer.",
+    "eyebrow": "<b>Directeur</b> · Référence",
+    "lede": "La page rapports te propose une variété de documents pour la compétition : le classement général, la matrice de vol, des feuilles de notation vierges pour les officiels et des cartes de notation imprimables pour les pilotes.",
+    "page": {
+      "title": "La page",
+      "p1": "Choisis <strong>Rapports</strong> dans le rail de navigation. Une carte d'état en haut de la page résume à partir de quoi tes rapports sont construits : le cycle de vie de la compétition, la révision de la matrice, la révision de la configuration enregistrée et l'avancement de la notation. Par exemple, « 6 de 8 manches entièrement notées · 2 partiellement notées · 2 non volées ». Elle indique aussi le statut que le classement aurait si tu le produisais maintenant : <strong>Officiel</strong> ou <strong>Préliminaire</strong>.",
+      "p2": "Sous la carte d'état, chaque rapport est listé comme une carte en deux groupes : <strong>Notation</strong> — la matrice de vol, les feuilles de notation pour pilotes et officiels et autres documents de notation — et <strong>Résultats</strong> — les rapports produits à partir de notes préliminaires ou officielles.",
+      "p3": "Chaque carte donne un résumé d'une ligne du rapport et de ce dont il a besoin. Les rapports construits à partir de notes disent « Besoin de notes » ; les documents disent « Pas de notes nécessaires » ; et chaque rapport a besoin d'une matrice. Quand un rapport ne peut pas encore être produit, son bouton <strong>Ouvrir</strong> est désactivé et la carte explique pourquoi, avec un lien vers l'endroit à corriger : « Aucune note n'a encore été saisie » renvoie vers la page de notation, et « La matrice n'a pas été dessinée » renvoie vers la matrice. Quand un rapport peut être ouvert mais que les données ne sont pas finales, un avertissement apparaît sur la carte à la place : le classement nomme les notes encore manquantes, et les documents préviennent si la configuration a changé depuis que la matrice a été dessinée.",
+      "callout": {
+        "label": "Données de rapport hors ligne",
+        "text": "Quand l'application Windows est hors ligne, les rapports sont construits à partir des données de l'appareil, et la page l'indique."
+      },
+      "figure": {
+        "caption": "La page rapports d'une compétition en cours de notation : la bande de construction, les deux groupes et les cartes de rapport",
+        "alt": "La page rapports d'une compétition en cours."
+      }
+    },
+    "opening": {
+      "title": "Ouvrir un rapport",
+      "p1": "Choisis <strong>Ouvrir</strong> sur une carte. Sur le web, le rapport s'ouvre dans un nouvel onglet du navigateur, pour que l'application de compétition reste disponible pendant ta lecture ; dans l'application Windows, il s'ouvre sur place, avec une flèche pour revenir aux rapports. Si ton navigateur bloque le nouvel onglet, la carte propose d'ouvrir le rapport dans la fenêtre actuelle.",
+      "p2": "Le rapport s'ouvre comme des pages papier, exactement comme elles seront imprimées. Chaque page porte un en-tête et un pied de page courants avec le titre, le lieu et les dates, le statut des résultats et le numéro de page ; une barre d'outils au-dessus des pages montre la position de la page et le zoom.",
+      "p3": "Le panneau <strong>Filtres et options</strong> contient les options propres au rapport, décrites ci-dessous, et la <strong>mise en page</strong> : le papier (Letter ou A4), l'orientation, un aperçu avant impression et les pages à imprimer — par exemple <strong>2–4</strong> pour imprimer une section médiane du rapport. Le panneau est un panneau latéral dans une fenêtre large, une barre de résumé dans une fenêtre moyenne et une feuille inférieure dans une fenêtre étroite.",
+      "p4": "<strong>Imprimer</strong> est l'action principale, et le raccourci d'impression habituel (Ctrl+P, ou Cmd+P sur un Mac) fonctionne partout dans le rapport. <strong>Enregistrer en PDF</strong> écrit un fichier nommé d'après le rapport et la compétition. Ce que tu vois est ce qui est enregistré, à l'exception des marques qui n'existent que sur l'écran ; une légende dans la barre d'outils indique que le rapport s'imprime comme affiché et que les marques propres à l'écran sont masquées dans l'impression.",
+      "p5": "Les options que tu choisis sont mémorisées pour ton compte, donc chaque rapport s'ouvre comme tu l'as laissé. Les filtres peuvent être réinitialisés depuis le menu du rapport, et toutes les options depuis la carte <strong>Options du rapport</strong> sur la page Paramètres. Si les données de la compétition changent pendant que le rapport est ouvert, un bandeau <strong>obsolète</strong> apparaît avec une actualisation.",
+      "figure": {
+        "caption": "Un rapport ouvert dans le visionneur : les pages papier, la barre d'outils et le panneau d'options avec la mise en page",
+        "alt": "Le rapport de matrice ouvert dans le visionneur avec le panneau de filtres et d'options."
+      }
+    },
+    "scoringDocs": {
+      "title": "Les documents de notation",
+      "p1": "Le premier groupe de la page rapports. Ces documents proviennent de la matrice dessinée, ils sont donc disponibles dès que la matrice a été dessinée — aucune note n'est nécessaire.",
+      "drawMatrix": {
+        "title": "Matrice de vol",
+        "p1": "Ce rapport montre la matrice de vol : le calendrier de vol des pilotes, montrant quels pilotes volent dans chaque manche et groupe. Ce document peut être imprimé et affiché à la table de notation. Il est aussi utile pour les autres officiels de la compétition sur la ligne de vol. Il donne une réponse rapide à la question souvent criée : « Qui manque-t-il ! »",
+        "p2": "Le rapport montre les manches les unes après les autres, avec les groupes de chaque manche en dessous, et montre le pilote, ainsi que l'équipe, le numéro et la classe quand ces options sont activées. Les options te permettent de limiter le rapport à un intervalle de manches, de passer à un mode <strong>compact</strong> qui range les manches en deux colonnes pour en mettre plus sur chaque page, et d'ajouter des informations de pilote supplémentaires — club, ID FAI ou ID nationale. <em>Les informations supplémentaires ne sont pas disponibles en mode compact.</em>",
+        "figure": {
+          "caption": "Le rapport de matrice de vol en mode compact, avec les manches en deux colonnes et les groupes de chaque manche en dessous",
+          "alt": "Le rapport de matrice de vol en mode compact."
+        }
+      },
+      "scoringSheet": {
+        "title": "Feuille de notation",
+        "p1": "La feuille de notation est le document « Notation officielle ». Elle est semblable au rapport « Matrice de vol », montrant le tirage de chaque manche et groupe. Ce rapport ajoute les cellules de notation, avec des cellules vierges pour que les officiels écrivent les notes à la main.",
+        "p2": "Chaque ligne de pilote porte les champs de la discipline — temps, atterrissage, hauteur si la discipline la consigne, les drapeaux pour plus de 75 mètres et redémarrage du moteur, la pénalité, la re-volée et une coche validée — et les pilotes sont listés en ordre de couloir. La feuille choisit le portrait ou le paysage pour que les colonnes tiennent.",
+        "p3": "Les options te permettent de limiter les manches, de choisir quelles colonnes imprimer (club, équipe, numéro, classe et la coche validée), d'inclure les pilotes retirés et — dès qu'il y a des notes — de préremplir les composants déjà saisis, pour que la feuille soit complétée plutôt que commencée de zéro.",
+        "figure": {
+          "caption": "Une feuille de notation avec les cellules vierges pour que les officiels les remplissent",
+          "alt": "Une feuille de notation pour une manche avec des cellules vierges."
+        }
+      },
+      "pilotCards": {
+        "title": "Cartes de notation des pilotes",
+        "p1": "Les cartes de notation des pilotes sont des cartes découpables, une par pilote, à remettre à chaque pilote pour qu'il consigne ses propres notes. Chaque carte porte les détails de la compétition, l'identité du pilote et un code QR vers la page de notation en ligne du pilote quand une invitation a été envoyée. <em>Le rapport peut proposer d'envoyer les invitations encore manquantes.</em>",
+        "p2": "Les cartes s'impriment par deux ou quatre par page — ou autant qu'il en tient — avec des repères de découpe. Chaque carte porte un tableau des manches du pilote avec les champs de note de la discipline, un champ chronomètre et une coche validée. L'orientation est fixée en paysage.",
+        "p3": "Les options te permettent de limiter les manches, d'inclure ou d'exclure les pilotes retirés, de sélectionner des pilotes précis, de préremplir les notes déjà saisies, de choisir combien de cartes placer sur une page et de régler les marges d'impression.",
+        "figure": {
+          "caption": "Les cartes de notation des pilotes, plusieurs par page avec des repères de découpe",
+          "alt": "Une page de cartes de notation des pilotes avec des repères de découpe."
+        }
+      }
+    },
+    "results": {
+      "title": "Les résultats",
+      "p1": "Les rapports du second groupe sont produits à partir des notes et sont marqués <strong>Officiel</strong> ou <strong>Préliminaire</strong> selon l'état de la notation.",
+      "overallStandings": {
+        "title": "Classement général",
+        "p1": "Le classement général est le résultat de la compétition : le placement, le total et la note de chaque manche de chaque pilote. Il s'imprime sous le titre « Résultats généraux » avec le nom de la compétition.",
+        "p2": "Chaque ligne montre le rang, le pilote et le total, et — quand les options ou la compétition l'exigent — le pourcentage du gagnant, le total brut qui inclut les manches éliminées, et l'équipe, le numéro ou la classe. Une colonne par manche suit, et une colonne de pénalité apparaît quand un pilote a une déduction cumulative. Les manches éliminées sont marquées, une note manquante s'affiche comme un tiret, et une manche partiellement notée est notée dans son en-tête, par exemple « 27 sur 30 notées ».",
+        "p3": "Le rapport est marqué <strong>Officiel</strong> quand toutes les notes sont saisies et approuvées, et <strong>Préliminaire</strong> tant qu'une note manque ou attend l'approbation ; la carte sur la page rapports nomme ce qui manque encore.",
+        "p4": "Les options te permettent de limiter les manches, d'afficher le pourcentage du gagnant, d'afficher le total brut, d'afficher les colonnes équipe, numéro et classe (quand la compétition les active), d'afficher les détails de vol sous chaque note de manche — temps, atterrissage et hauteur de décollage — et d'inclure les manches partiellement notées.",
+        "figure": {
+          "caption": "Le rapport de classement général d'une compétition terminée, avec une colonne pour chaque manche",
+          "alt": "Le classement général officiel d'une compétition terminée."
+        }
+      }
+    },
+    "keepReading": {
+      "title": "Poursuivre la lecture",
+      "body": "Les rapports sont construits à partir de deux choses que tu gères sur d'autres pages : la <matrix>matrice de vol</matrix> pour les documents de notation, et la page <scoring>Notation</scoring> pour les résultats. La manière dont une note devient officielle — et quelles colonnes, comme équipe, numéro et classe, y figurent — est définie dans <advancedConfiguration>Configuration avancée de la compétition</advancedConfiguration>, et le code QR sur les cartes de notation des pilotes mène à <participantScoring>Aide-moi à saisir ma note</participantScoring> pour la partie du pilote qui saisit un vol."
+    }
   }
 }

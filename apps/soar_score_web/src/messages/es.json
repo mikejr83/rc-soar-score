@@ -1033,5 +1033,89 @@
       "title": "Seguir leyendo",
       "body": "Las opciones que activan y desactivan las columnas de la lista se configuran en <advancedConfiguration>Configuración avanzada del concurso</advancedConfiguration>. Rol, clase y equipo alimentan el sorteo, así que mira <matrix>Matriz del concurso</matrix> para ver qué les pasa allí, y <scoring>Puntuación</scoring> para retirar a un piloto que ya tiene puntuaciones. Las invitaciones que envías llevan a los pilotos a <participantScoring>Ayúdame a ingresar mi puntuación</participantScoring>, y las tarjetas de piloto imprimibles provienen de la página <reports>Informes</reports>."
     }
+  },
+  "reports": {
+    "title": "Informes",
+    "description": "Cómo usar la página de informes en la aplicación del concurso: los informes disponibles y cómo abrirlos, imprimirlos y guardarlos.",
+    "eyebrow": "<b>Director</b> · Referencia",
+    "lede": "La página de informes te ofrece una variedad de documentos para el concurso: el marcador general, la matriz de vuelo, hojas de puntuación en blanco para los oficiales y tarjetas de puntuación imprimibles para los pilotos.",
+    "page": {
+      "title": "La página",
+      "p1": "Elige <strong>Informes</strong> de la barra de navegación. Una tarjeta de estado en la parte superior de la página resume a partir de lo que se construyen tus informes: el ciclo de vida del concurso, la revisión de la matriz, la revisión de la configuración guardada y el progreso de la puntuación. Por ejemplo, «6 de 8 rondas puntuadas por completo · 2 puntuadas parcialmente · 2 sin volar». También te dice el estado que llevarían los marcadores si los produjeras ahora: <strong>Oficial</strong> o <strong>Preliminar</strong>.",
+      "p2": "Debajo de la tarjeta de estado, cada informe se lista como una tarjeta en dos grupos: <strong>Puntuación</strong> — la matriz de vuelo, hojas de puntuación para pilotos y oficiales y otros documentos de puntuación — y <strong>Resultados</strong> — los informes producidos a partir de puntuaciones preliminares o oficiales.",
+      "p3": "Cada tarjeta da un resumen de una línea del informe y lo que necesita. Los informes construidos a partir de puntuaciones dicen «Necesita puntuaciones»; los documentos dicen «No necesita puntuaciones»; y cada informe necesita una matriz. Cuando un informe aún no se puede producir, su botón <strong>Abrir</strong> está deshabilitado y la tarjeta dice por qué, con un enlace al lugar para corregirlo: «Aún no se han ingresado puntuaciones» señala a la página de puntuación, y «La matriz no ha sido dibujada» señala a la matriz. Cuando un informe se puede abrir pero los datos no son finales, aparece una advertencia en la tarjeta en su lugar: los marcadores nombran las puntuaciones que aún faltan, y los documentos advierten si la configuración ha cambiado desde que se dibujó la matriz.",
+      "callout": {
+        "label": "Datos de informe sin conexión",
+        "text": "Cuando la aplicación de Windows está sin conexión, los informes se construyen a partir de los datos en el dispositivo, y la página lo indica."
+      },
+      "figure": {
+        "caption": "La página de informes de un concurso a mitad de la puntuación: la franja de origen, los dos grupos y las tarjetas de informe",
+        "alt": "La página de informes de un concurso en curso."
+      }
+    },
+    "opening": {
+      "title": "Abriendo un informe",
+      "p1": "Elige <strong>Abrir</strong> en una tarjeta. En la web, el informe se abre en una nueva pestaña del navegador, de modo que la aplicación del concurso sigue disponible mientras lees; en la aplicación de Windows se abre en su lugar, con una flecha para volver a los informes. Si tu navegador bloquea la nueva pestaña, la tarjeta ofrece abrir el informe en la ventana actual.",
+      "p2": "El informe se abre como páginas de papel, exactamente como se imprimirán. Cada página lleva un encabezado y pie repetidos con el título, el lugar y las fechas, el estado de los resultados y el número de página; una barra de herramientas sobre las páginas muestra la posición de la página y el zoom.",
+      "p3": "El panel <strong>Filtros y opciones</strong> contiene las opciones específicas del informe, descritas abajo, y la <strong>configuración de la página</strong>: el papel (Letter o A4), la orientación, una vista previa de impresión y las páginas a imprimir — por ejemplo <strong>2–4</strong> para imprimir una sección media del informe. El panel es un panel lateral en una ventana ancha, una barra de resumen en una mediana y una hoja inferior en una estrecha.",
+      "p4": "<strong>Imprimir</strong> es la acción principal, y el acceso directo de impresión habitual (Ctrl+P, o Cmd+P en un Mac) funciona desde cualquier parte del informe. <strong>Guardar como PDF</strong> escribe un archivo con el nombre del informe y del concurso. Lo que ves es lo que se guarda, excepto por marcas que existen solo en la pantalla; una leyenda en la barra de herramientas dice que el informe se imprime como se muestra y que las marcas solo de pantalla se ocultan de la impresión.",
+      "p5": "Las opciones que eliges se recuerdan para tu cuenta, así que cada informe se abre como lo dejaste. Los filtros se pueden restablecer desde el menú del informe, y todas las opciones desde la tarjeta <strong>Opciones del informe</strong> en la página de configuración. Si los datos del concurso cambian mientras el informe está abierto, aparece un banner <strong>desactualizado</strong> con una actualización.",
+      "figure": {
+        "caption": "Un informe abierto en el visor: las páginas de papel, la barra de herramientas y el panel de opciones con la configuración de la página",
+        "alt": "El informe de la matriz de dibujo abierto en el visor con el panel de filtros y opciones."
+      }
+    },
+    "scoringDocs": {
+      "title": "Los documentos de puntuación",
+      "p1": "El primer grupo de la página de informes. Estos documentos provienen de la matriz dibujada, así que están disponibles en cuanto la matriz se ha dibujado — no se necesitan puntuaciones.",
+      "drawMatrix": {
+        "title": "Matriz de dibujo",
+        "p1": "Este informe muestra la matriz de dibujo: el calendario de vuelo para pilotos, mostrando qué pilotos vuelan en cada ronda y grupo. Este documento se puede imprimir y exhibir en la mesa de puntuación. También es útil para otros oficiales del concurso en la línea de vuelo. Da una respuesta rápida a la pregunta que se grita a menudo, «¿Quién falta?».",
+        "p2": "El informe muestra las rondas una tras otra, con los grupos de cada ronda debajo, y muestra el piloto y el equipo, número y clase cuando esas opciones están activadas. Las opciones te permiten limitar el informe a un rango de rondas, cambiar a una disposición <strong>compacta</strong> que coloca las rondas en dos columnas para caber más en cada página, y añadir información adicional del piloto — club, ID FAI o ID nacional. <em>La información adicional no está disponible en modo compacto.</em>",
+        "figure": {
+          "caption": "El informe de la matriz de dibujo en modo compacto, con las rondas en dos columnas y los grupos de cada ronda debajo",
+          "alt": "El informe de la matriz de dibujo en modo compacto."
+        }
+      },
+      "scoringSheet": {
+        "title": "Hoja de puntuación",
+        "p1": "La hoja de puntuación es el documento «Puntuación oficial». Es similar al informe «Matriz de dibujo», mostrando el dibujo de cada ronda y grupo. Este informe añade las celdas de puntuación, con celdas en blanco para que los oficiales escriban las puntuaciones a mano.",
+        "p2": "Cada fila de piloto lleva los campos para la disciplina — tiempo, aterrizaje, altura donde la disciplina lo registra, las banderas para más de 75 metros y reinicio del motor, la penalización, el re-vuelo y una marca validada — y los pilotos se listan en orden de carril. La hoja elige retrato o apaisado para que las columnas quepan.",
+        "p3": "Las opciones te permiten limitar las rondas, elegir qué columnas imprimir (club, equipo, número, clase y la marca validada), incluir pilotos retirados y — una vez que existen puntuaciones — prellenar los componentes que ya se han ingresado, de modo que la hoja se completa en lugar de empezarse en blanco.",
+        "figure": {
+          "caption": "Una hoja de puntuación con las celdas en blanco para que los oficiales las llenen",
+          "alt": "Una hoja de puntuación para una ronda con celdas en blanco."
+        }
+      },
+      "pilotCards": {
+        "title": "Tarjetas de puntuación de piloto",
+        "p1": "Las tarjetas de puntuación de piloto son tarjetas recortadas, una por piloto, para entregar a cada piloto para que registre sus propias puntuaciones. Cada tarjeta lleva los detalles del concurso, la identidad del piloto y un código QR a la página de puntuación en línea del piloto cuando se ha enviado una invitación. <em>El informe puede ofrecer enviar las invitaciones que aún faltan.</em>",
+        "p2": "Las tarjetas se imprimen de dos o cuatro por página — o tantas que quepan — con guías de corte. Cada tarjeta lleva una tabla de las rondas del piloto con los campos de puntuación para la disciplina, un campo de cronómetro y una marca validada. La orientación está fija en apaisado.",
+        "p3": "Las opciones te permiten limitar las rondas, incluir o excluir pilotos retirados, seleccionar pilotos específicos, prellenar las puntuaciones que ya se han ingresado, elegir cuántas tarjetas colocar en una página y establecer los márgenes de impresión.",
+        "figure": {
+          "caption": "Las tarjetas de puntuación de piloto, varias por página con guías de corte",
+          "alt": "Una página de tarjetas de puntuación de piloto con guías de corte."
+        }
+      }
+    },
+    "results": {
+      "title": "Los resultados",
+      "p1": "Los informes del segundo grupo se producen a partir de las puntuaciones, y se marcan como <strong>Oficial</strong> o <strong>Preliminar</strong> según el estado de la puntuación.",
+      "overallStandings": {
+        "title": "Marcador general",
+        "p1": "El marcador general son los resultados del concurso: el puesto, el total y la puntuación de cada ronda de cada piloto. Se imprime bajo el título «Resultados generales» con el nombre del concurso.",
+        "p2": "Cada fila muestra el rango, el piloto y el total, y — cuando las opciones o el concurso lo piden — el porcentaje del ganador, el total bruto que incluye las rondas descartadas, y el equipo, número o clase. Sigue una columna por ronda, y una columna de penalización aparece cuando algún piloto tiene una deducción acumulada. Las rondas descartadas se marcan, una puntuación faltante se muestra como un guion, y una ronda puntuada parcialmente se nota en su encabezado, por ejemplo «27 de 30 puntuadas».",
+        "p3": "El informe se marca como <strong>Oficial</strong> cuando todas las puntuaciones están y están aprobadas, y como <strong>Preliminar</strong> mientras cualquier puntuación falta o espera aprobación; la tarjeta en la página de informes nombra lo que aún falta.",
+        "p4": "Las opciones te permiten limitar las rondas, mostrar el porcentaje del ganador, mostrar el total bruto, mostrar las columnas de equipo, número y clase (cuando el concurso las habilita), mostrar los detalles del vuelo bajo cada puntuación de ronda — tiempo, aterrizaje y altura de lanzamiento — e incluir las rondas puntuadas parcialmente.",
+        "figure": {
+          "caption": "El informe de marcador general de un concurso completado, con una columna para cada ronda",
+          "alt": "El marcador general oficial de un concurso completado."
+        }
+      }
+    },
+    "keepReading": {
+      "title": "Seguir leyendo",
+      "body": "Los informes se construyen a partir de dos cosas que gestionas en otras páginas: la <matrix>Matriz del concurso</matrix> para los documentos de puntuación, y la página <scoring>Puntuación</scoring> para los resultados. Cómo una puntuación se vuelve oficial — y qué columnas, como equipo, número y clase, aparecen en ellas — se configura en <advancedConfiguration>Configuración avanzada del concurso</advancedConfiguration>, y el código QR en las tarjetas de puntuación de piloto lleva a <participantScoring>Ayúdame a ingresar mi puntuación</participantScoring> para el lado del piloto al ingresar un vuelo."
+    }
   }
 }
