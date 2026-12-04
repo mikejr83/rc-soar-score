@@ -23,6 +23,8 @@ test("required fields and the email shape are checked", () => {
 });
 
 test("the message limit is enforced", () => {
-  expect(validate({ ...ok, message: "x".repeat(messageLimit + 1) }).message).toMatch(/under/);
+  expect(validate({ ...ok, message: "x".repeat(messageLimit + 1) }).message).toBe(
+    "errors.messageTooLong",
+  );
   expect(validate({ ...ok, message: "x".repeat(messageLimit) })).toEqual({});
 });

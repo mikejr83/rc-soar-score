@@ -462,6 +462,75 @@
       }
     }
   },
+  "support": {
+    "title": "Support",
+    "eyebrow": "<b>Support</b> · Tell us what happened",
+    "heading": "Request support",
+    "lede1": "Questions about running a contest, trouble entering a score, a result that looks wrong, or an idea.",
+    "lede2": "I read support requests personally and reply as time allows. If your contest is underway, contact your contest director for immediate help. If you arranged live support with me in advance, use the contact method we agreed on.",
+    "received": "Received",
+    "thankYou": "Thank you. Your support request has been received.",
+    "labels": {
+      "name": "Name",
+      "email": "Email",
+      "requestType": "Request type",
+      "message": "Message"
+    },
+    "errors": {
+      "name": "Enter your name.",
+      "email": "Enter your email address.",
+      "emailInvalid": "Enter one email address using only English letters, numbers and common symbols, such as name@example.com.",
+      "requestType": "Choose a request type.",
+      "message": "Describe what happened.",
+      "messageTooLong": "Keep the message under {limit} characters.",
+      "spamCheckRequired": "Complete the spam check before submitting.",
+      "unconfirmed": "We could not confirm that your request was delivered. It may have been sent, so check before submitting again.",
+      "fixErrors": "Please fix the following:",
+      "tryAgainIn": "You can try again in {seconds} seconds.",
+      "secondCopy": "Submitting again may send a second copy.",
+      "retry": {
+        "captchaInvalid": "The spam check did not pass. Complete it again and resubmit.",
+        "requestTimeout": "The request timed out. Complete the spam check again and resubmit.",
+        "rateLimitedWait": "Too many requests. Wait {seconds} seconds before trying again.",
+        "rateLimited": "Too many requests. Wait a few minutes before trying again.",
+        "payloadTooLarge": "The request is too long. Shorten the message and try again.",
+        "invalidRequest": "Check the highlighted fields and try again.",
+        "supportUnavailable": "Support requests are unavailable right now. Please try again later."
+      }
+    },
+    "userTypes": {
+      "contestDirector": "Contest Director",
+      "pilot": "Pilot",
+      "participant": "Participant"
+    },
+    "requestTypes": {
+      "publicSiteIssue": "Public site issue",
+      "contestManagement": "Contest Management",
+      "onlineScoreEntry": "Online Score Entry",
+      "featureRequest": "Feature Request",
+      "userAccountInquiry": "User Account Inquiry",
+      "generalInquiry": "General Inquiry",
+      "emergencyContestIssue": "Emergency Contest Issue"
+    },
+    "requestTypeHelp": {
+      "publicSiteIssue": "Contests not displaying, site errors, etc.",
+      "contestManagement": "Questions about running contests, admin, etc.",
+      "onlineScoreEntry": "Trouble entering scores or questions about online scoring.",
+      "featureRequest": "New features are always coming. Help shape the application!",
+      "userAccountInquiry": "Trouble registering, accessing the site, etc.",
+      "generalInquiry": "Questions or comments that don't fall into another category.",
+      "emergencyContestIssue": "A critical issue around running a contest or entering scores."
+    },
+    "requestTypePlaceholder": "Choose one",
+    "requestTypeHint": "Pick the closest match; it routes the request.",
+    "userTypeLead": "I am a",
+    "userTypeOptional": "(optional)",
+    "messageCount": "{count} / {limit}",
+    "spamCheck": "Spam check",
+    "privacyNote": "We use these details only to answer your request. See the <link>Privacy Policy</link>.",
+    "sending": "Sending...",
+    "submit": "Submit request"
+  },
   "contestWorkspace": {
     "title": "Contest Workspace",
     "description": "Reference documentation on the contest workspace page.",

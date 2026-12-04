@@ -1,27 +1,36 @@
+import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 import { SupportForm } from "@/components/support/support-form";
+import { isLocale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = pageMetadata("Support");
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const t = await getTranslations({ locale, namespace: "support" });
+  return pageMetadata(t("title"), t("lede1"));
+}
 
 /** Support request page (`/support`, plan/ui/public-site/support.md). */
-export default function SupportPage() {
+export default async function SupportPage() {
+  const t = await getTranslations("support");
   return (
     <div className="wrap wrap--narrow section--tight" style={{ paddingBlock: 40 }}>
       <p className="eyebrow">
-        <b>Support</b> · Tell us what happened
+        {t.rich("eyebrow", { b: (chunks) => <b>{chunks}</b> })}
       </p>
-      <h1 style={{ marginTop: 8 }}>Request support</h1>
+      <h1 style={{ marginTop: 8 }}>{t("heading")}</h1>
       <p className="lede" style={{ marginTop: 16 }}>
-        Questions about running a contest, trouble entering a score, a result
-        that looks wrong, or an idea.
+        {t("lede1")}
       </p>
       <p className="lede" style={{ marginTop: 12 }}>
-        I read support requests personally and reply as time allows. If your
-        contest is underway, contact your contest director for immediate help.
-        If you arranged live support with me in advance, use the contact method
-        we agreed on.
+        {t("lede2")}
       </p>
       <SupportForm />
     </div>
