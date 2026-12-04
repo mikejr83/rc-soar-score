@@ -111,6 +111,31 @@ class ScoringServer {
   /// Stores the next drawn group but loses the answer.
   bool loseDrawResponse = false;
 
+  /// As [loseDrawResponse], for the next move and the next whole group.
+  bool loseMoveResponse = false;
+  bool loseReFlyResponse = false;
+
+  /// As the server answers a repeated re-flight id: the stored one for the
+  /// same request, and a refusal for a changed one. Null for a new id.
+  http.Response? _repeated(
+    Map<String, dynamic> body,
+    List<Map<String, dynamic>> requests,
+  ) {
+    final stored = matrixServer.reFlights
+        .where((r) => r.id.value == body['id'])
+        .firstOrNull;
+    if (stored == null) return null;
+    if (jsonEncode(body) == jsonEncode(requests.first)) {
+      return _json(stored.toJson(), 201);
+    }
+    return _json({
+      'error': {
+        'code': 'already_created',
+        'message': 'an earlier request created this re-flight',
+      },
+    }, 409);
+  }
+
   /// When set, a draw waits for this before it is answered.
   Completer<void>? holdDraw;
 
@@ -1056,23 +1081,8 @@ class ScoringServer {
       if (offlineOnEntry) {
         throw http.ClientException('offline', request.url);
       }
-      if (matrixServer.reFlights.any((r) => r.id.value == body['id'])) {
-        // As the server answers a changed request for a stored id.
-        if (jsonEncode(body) != jsonEncode(drawRequests.first)) {
-          return _json({
-            'error': {
-              'code': 'already_created',
-              'message': 'an earlier request created this re-flight',
-            },
-          }, 409);
-        }
-        return _json(
-          matrixServer.reFlights
-              .singleWhere((r) => r.id.value == body['id'])
-              .toJson(),
-          201,
-        );
-      }
+      final repeated = _repeated(body, drawRequests);
+      if (repeated != null) return repeated;
       if (drawStatus != 201) {
         return _json({
           'error': {
@@ -1108,6 +1118,8 @@ class ScoringServer {
       if (offlineOnEntry) {
         throw http.ClientException('offline', request.url);
       }
+      final repeated = _repeated(body, moveRequests);
+      if (repeated != null) return repeated;
       if (moveStatus != 201) {
         return _json({
           'error': {
@@ -1135,6 +1147,10 @@ class ScoringServer {
         id: Id.parse(body['id'] as String),
         lane: body['lane'] as int?,
       );
+      if (loseMoveResponse) {
+        loseMoveResponse = false;
+        throw http.ClientException('connection lost', request.url);
+      }
       return _json(reFlight.toJson(), 201);
     }
     if (request.method == 'POST' && path.endsWith('/re-flights/group')) {
@@ -1144,6 +1160,8 @@ class ScoringServer {
       if (offlineOnEntry) {
         throw http.ClientException('offline', request.url);
       }
+      final repeated = _repeated(body, reFlyRequests);
+      if (repeated != null) return repeated;
       if (reFlyStatus != 201) {
         return _json({
           'error': {
@@ -1161,6 +1179,10 @@ class ScoringServer {
         id: Id.parse(body['id'] as String),
         reason: body['reason'] as String,
       );
+      if (loseReFlyResponse) {
+        loseReFlyResponse = false;
+        throw http.ClientException('connection lost', request.url);
+      }
       return _json(reFlight.toJson(), 201);
     }
     return matrixServer.handle(request);

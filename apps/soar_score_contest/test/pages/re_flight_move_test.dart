@@ -191,6 +191,33 @@ void main() {
       expect(_key('refly-move-dialog'), findsNothing);
     });
 
+    testWidgets('shows the stored move when a changed retry follows a lost '
+        'response', (tester) async {
+      final server = _flown()
+        ..moveTargets = [_target(2), _target(3)]
+        ..loseMoveResponse = true;
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _openDialog(tester);
+      await tester.tap(_key('refly-move-confirm'));
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.reFlyTryAgain), findsOneWidget);
+
+      await tester.tap(_key('refly-move-group'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_l10n.reFlyMoveGroupOption('C')).last);
+      await tester.pumpAndSettle();
+      await tester.tap(_key('refly-move-confirm'));
+      await tester.pumpAndSettle();
+
+      expect(find.text(_l10n.reFlyMoveEarlierTitle), findsOneWidget);
+      expect(find.text(_l10n.reFlyEarlierBody), findsOneWidget);
+      expect(_key('refly-move-confirm'), findsNothing);
+      await tester.tap(_key('refly-move-open-created'));
+      await tester.pumpAndSettle();
+      // The group the first try moved the pilot to, not the one chosen since.
+      expect(find.text(_l10n.reFlyMoveDone('Ann Lee', 'B')), findsOneWidget);
+    });
+
     testWidgets('retries an unreachable server with the same id', (
       tester,
     ) async {

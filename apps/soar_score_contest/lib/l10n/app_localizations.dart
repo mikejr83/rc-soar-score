@@ -7412,24 +7412,6 @@ abstract class AppLocalizations {
   /// **'Moving the pilot was the preferred option'**
   String get reFlyDrawDevTitle;
 
-  /// Explains why the changed re-flight group could not be saved.
-  ///
-  /// In en, this message translates to:
-  /// **'An earlier try reached the server. The changes you made after it weren’t saved. Check the group on the scoring page.'**
-  String get reFlyDrawEarlierBody;
-
-  /// Button that opens the re-flight group an earlier try stored.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the group'**
-  String get reFlyDrawEarlierOpen;
-
-  /// Shown on the draw page when an earlier try had stored the re-flight group.
-  ///
-  /// In en, this message translates to:
-  /// **'The group was already created'**
-  String get reFlyDrawEarlierTitle;
-
   /// Text shown while no pilot is listed.
   ///
   /// In en, this message translates to:
@@ -7700,6 +7682,24 @@ abstract class AppLocalizations {
   /// **'Teammate of {names}'**
   String reFlyDrawTeammate(String names);
 
+  /// Explains why the changed re-flight could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'An earlier try reached the server. The changes you made after it weren’t saved. Check the group on the scoring page.'**
+  String get reFlyEarlierBody;
+
+  /// Button that opens the re-flight group an earlier try stored.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the group'**
+  String get reFlyEarlierOpen;
+
+  /// Shown on a re-flight page when an earlier try had stored the group.
+  ///
+  /// In en, this message translates to:
+  /// **'The group was already created'**
+  String get reFlyEarlierTitle;
+
   /// Body of the question asked before a pilot is given a re-flight.
   ///
   /// In en, this message translates to:
@@ -7801,6 +7801,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} moved to Group {group} for a re-flight.'**
   String reFlyMoveDone(String name, String group);
+
+  /// Title of the move dialog when an earlier try had already moved the pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'The pilot was already moved'**
+  String get reFlyMoveEarlierTitle;
 
   /// Title of the error when a move fails.
   ///

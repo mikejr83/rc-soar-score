@@ -5158,16 +5158,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das Verschieben des Piloten war die bevorzugte Option';
 
   @override
-  String get reFlyDrawEarlierBody =>
-      'Ein früherer Versuch hat den Server erreicht. Ihre späteren Änderungen wurden nicht gespeichert. Prüfen Sie die Gruppe auf der Wertungsseite.';
-
-  @override
-  String get reFlyDrawEarlierOpen => 'Gruppe öffnen';
-
-  @override
-  String get reFlyDrawEarlierTitle => 'Die Gruppe wurde bereits erstellt';
-
-  @override
   String get reFlyDrawEmptyBody =>
       'Finden Sie jeden oben. Verwenden Sie dann „Zufällig hinzufügen“, um die Gruppe mit per Zufallsziehung bestimmten Piloten zu füllen.';
 
@@ -5347,6 +5337,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get reFlyEarlierBody =>
+      'Ein früherer Versuch hat den Server erreicht. Ihre späteren Änderungen wurden nicht gespeichert. Prüfen Sie die Gruppe auf der Wertungsseite.';
+
+  @override
+  String get reFlyEarlierOpen => 'Gruppe öffnen';
+
+  @override
+  String get reFlyEarlierTitle => 'Die Gruppe wurde bereits erstellt';
+
+  @override
   String get reFlyExistingBody =>
       'Soll diesem Piloten eine Wiederholung in einer kommenden Gruppe gewährt werden? Wählen Sie „Nein“, wenn der Pilot eine Wiederholung in einer ausgelosten Gruppe erhalten soll.';
 
@@ -5407,6 +5407,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String reFlyMoveDone(String name, String group) {
     return '$name wurde für eine Wiederholung in Gruppe $group verschoben.';
   }
+
+  @override
+  String get reFlyMoveEarlierTitle => 'Der Pilot wurde bereits verschoben';
 
   @override
   String get reFlyMoveFailedTitle => 'Der Pilot wurde nicht verschoben';

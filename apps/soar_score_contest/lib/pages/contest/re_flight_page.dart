@@ -9,6 +9,7 @@ import '../../api_client_provider.dart';
 import '../../l10n/app_localizations.dart';
 import '../../router.dart';
 import '../../services/api_failure.dart';
+import '../../services/scoring/re_flight_repeat.dart';
 import '../../services/scoring/scoring_page_data.dart';
 import '../../services/scoring/scoring_row.dart';
 import '../../services/workspace/next_step/next_step_text.dart';
@@ -67,6 +68,10 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
 
   /// Set once the group is stored, so leaving no longer asks.
   bool _done = false;
+
+  /// Set when the server holds a group from an earlier try, other than the one
+  /// on the page. Nothing here can be saved after that.
+  bool _createdEarlier = false;
 
   @override
   void didChangeDependencies() {
@@ -202,6 +207,17 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
     } on Object catch (error) {
       if (!mounted) return;
       messenger.clearSnackBars();
+      if (createdByAnEarlierTry(error)) {
+        // Read the contest again to find the group the earlier try stored.
+        await _load();
+        if (!mounted) return;
+        setState(() {
+          _creating = false;
+          _done = true;
+          _createdEarlier = true;
+        });
+        return;
+      }
       setState(() {
         _creating = false;
         _failure = ApiFailure.of(error);
@@ -237,6 +253,20 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
         );
       }
       return PageStateView.loading(label: words.reFlyLoading);
+    }
+    if (_createdEarlier) {
+      final stored = data.reFlights
+          .where((r) => r.id == _reFlightId)
+          .firstOrNull;
+      return PageStateView.empty(
+        title: words.reFlyEarlierTitle,
+        body: words.reFlyEarlierBody,
+        primary: PageStateAction(
+          key: const ValueKey('refly-open-created'),
+          label: words.reFlyEarlierOpen,
+          onPressed: () => _toScoring(stored?.flownGroup),
+        ),
+      );
     }
     final round = _round;
     final group = widget.group;

@@ -7348,17 +7348,21 @@
       }
     }
   },
-  "reFlyDrawEarlierBody": "Ein früherer Versuch hat den Server erreicht. Ihre späteren Änderungen wurden nicht gespeichert. Prüfen Sie die Gruppe auf der Wertungsseite.",
-  "@reFlyDrawEarlierBody": {
-    "description": "Explains why the changed re-flight group could not be saved."
+  "reFlyEarlierBody": "Ein früherer Versuch hat den Server erreicht. Ihre späteren Änderungen wurden nicht gespeichert. Prüfen Sie die Gruppe auf der Wertungsseite.",
+  "@reFlyEarlierBody": {
+    "description": "Explains why the changed re-flight could not be saved."
   },
-  "reFlyDrawEarlierOpen": "Gruppe öffnen",
-  "@reFlyDrawEarlierOpen": {
+  "reFlyEarlierOpen": "Gruppe öffnen",
+  "@reFlyEarlierOpen": {
     "description": "Button that opens the re-flight group an earlier try stored."
   },
-  "reFlyDrawEarlierTitle": "Die Gruppe wurde bereits erstellt",
-  "@reFlyDrawEarlierTitle": {
-    "description": "Shown on the draw page when an earlier try had stored the re-flight group."
+  "reFlyEarlierTitle": "Die Gruppe wurde bereits erstellt",
+  "@reFlyEarlierTitle": {
+    "description": "Shown on a re-flight page when an earlier try had stored the group."
+  },
+  "reFlyMoveEarlierTitle": "Der Pilot wurde bereits verschoben",
+  "@reFlyMoveEarlierTitle": {
+    "description": "Title of the move dialog when an earlier try had already moved the pilot."
   },
   "reFlyLeaveTitle": "Ohne Erstellung der Gruppe verlassen?",
   "@reFlyLeaveTitle": {

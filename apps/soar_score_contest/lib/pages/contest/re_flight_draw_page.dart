@@ -13,6 +13,7 @@ import '../../router.dart';
 import '../../services/api_failure.dart';
 import '../../services/matrix/matrix_pilot.dart';
 import '../../services/scoring/re_flight_draw_draft.dart';
+import '../../services/scoring/re_flight_repeat.dart';
 import '../../services/scoring/scoring_page_data.dart';
 import '../../services/sync/app_sync_state.dart';
 import '../../services/sync/sync_problem.dart';
@@ -321,7 +322,7 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
     } on Object catch (error) {
       if (!mounted) return;
       messenger.clearSnackBars();
-      if (error is ApiHttpError && error.error?.code == 'already_created') {
+      if (createdByAnEarlierTry(error)) {
         // Read the round again to find the group the earlier try stored.
         await _load();
         if (!mounted) return;
@@ -380,11 +381,11 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
           .where((r) => r.id == _reFlightId)
           .firstOrNull;
       return PageStateView.empty(
-        title: words.reFlyDrawEarlierTitle,
-        body: words.reFlyDrawEarlierBody,
+        title: words.reFlyEarlierTitle,
+        body: words.reFlyEarlierBody,
         primary: PageStateAction(
           key: const ValueKey('draw-open-created'),
-          label: words.reFlyDrawEarlierOpen,
+          label: words.reFlyEarlierOpen,
           onPressed: () => _toScoring(stored?.flownGroup),
         ),
       );

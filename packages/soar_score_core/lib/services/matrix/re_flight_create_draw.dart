@@ -615,18 +615,13 @@ extension ReFlightWholeDraw on ReFlightService {
     required String reason,
     required bool deviationAcknowledged,
   }) async {
-    Never refuse() => throw ContestStateError(
-      'already_created',
-      'an earlier request already created this re-flight with a different '
-          'group; nothing more was changed',
-    );
     if (stored.type != ReFlightType.randomDraw ||
         stored.scheduledRoundId != roundId ||
         stored.randomSeed != seed ||
         stored.requestedGroupSize != requestedGroupSize ||
         stored.reason != reason ||
         stored.deviationAcknowledged != deviationAcknowledged) {
-      refuse();
+      ReFlightService._refuseRepeat();
     }
     final listed = <Id, ({ReFlightDrawChoice? choice, int? position})>{};
     var calls = 0;
@@ -645,7 +640,7 @@ extension ReFlightWholeDraw on ReFlightService {
     }
     final participants = await repository.reFlightParticipantRepository
         .listForReFlight(stored.id);
-    if (participants.length != listed.length) refuse();
+    if (participants.length != listed.length) ReFlightService._refuseRepeat();
     for (final p in participants) {
       final asked = listed[p.contestParticipationId];
       final choice = switch (p.role) {
@@ -658,7 +653,7 @@ extension ReFlightWholeDraw on ReFlightService {
       if (asked == null ||
           asked.choice != choice ||
           asked.position != p.drawPosition) {
-        refuse();
+        ReFlightService._refuseRepeat();
       }
     }
     // Claimants of different regular groups: the first listed names the group.
@@ -670,7 +665,7 @@ extension ReFlightWholeDraw on ReFlightService {
         .where((p) => p.contestParticipationId == first?.key)
         .firstOrNull
         ?.assignmentId;
-    if (flight == null) refuse();
+    if (flight == null) ReFlightService._refuseRepeat();
     final assignment = await repository.matrixAssignmentRepository.findById(
       flight,
     );
@@ -678,7 +673,7 @@ extension ReFlightWholeDraw on ReFlightService {
     final source = origin == null
         ? null
         : await repository.matrixAssignmentRepository.findById(origin);
-    if (source?.group != stored.sourceGroup) refuse();
+    if (source?.group != stored.sourceGroup) ReFlightService._refuseRepeat();
   }
 
   /// Every pilot of the contest as a candidate for a drawn group of [round],

@@ -5143,16 +5143,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reFlyDrawDevTitle => 'Spostare il pilota era l\'opzione preferita';
 
   @override
-  String get reFlyDrawEarlierBody =>
-      'Un tentativo precedente ha raggiunto il server. Le modifiche successive non sono state salvate. Controlla il gruppo nella pagina dei punteggi.';
-
-  @override
-  String get reFlyDrawEarlierOpen => 'Apri il gruppo';
-
-  @override
-  String get reFlyDrawEarlierTitle => 'Il gruppo è già stato creato';
-
-  @override
   String get reFlyDrawEmptyBody =>
       'Trova ciascuno di loro sopra. Quindi usa Aggiungi casuale per completare il gruppo con piloti estratti a caso.';
 
@@ -5331,6 +5321,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get reFlyEarlierBody =>
+      'Un tentativo precedente ha raggiunto il server. Le modifiche successive non sono state salvate. Controlla il gruppo nella pagina dei punteggi.';
+
+  @override
+  String get reFlyEarlierOpen => 'Apri il gruppo';
+
+  @override
+  String get reFlyEarlierTitle => 'Il gruppo è già stato creato';
+
+  @override
   String get reFlyExistingBody =>
       'Questo pilota deve ricevere una ripetizione in un gruppo imminente? Seleziona \'No\' se il pilota deve ricevere una ripetizione in un gruppo formato tramite sorteggio casuale.';
 
@@ -5391,6 +5391,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String reFlyMoveDone(String name, String group) {
     return '$name spostato nel Gruppo $group per una ripetizione.';
   }
+
+  @override
+  String get reFlyMoveEarlierTitle => 'Il pilota è già stato spostato';
 
   @override
   String get reFlyMoveFailedTitle => 'Il pilota non è stato spostato';

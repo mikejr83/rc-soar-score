@@ -5102,16 +5102,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reFlyDrawDevTitle => 'Moving the pilot was the preferred option';
 
   @override
-  String get reFlyDrawEarlierBody =>
-      'An earlier try reached the server. The changes you made after it weren’t saved. Check the group on the scoring page.';
-
-  @override
-  String get reFlyDrawEarlierOpen => 'Open the group';
-
-  @override
-  String get reFlyDrawEarlierTitle => 'The group was already created';
-
-  @override
   String get reFlyDrawEmptyBody =>
       'Find each one above. Then use Add Random to fill the group with pilots drawn at random.';
 
@@ -5285,6 +5275,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get reFlyEarlierBody =>
+      'An earlier try reached the server. The changes you made after it weren’t saved. Check the group on the scoring page.';
+
+  @override
+  String get reFlyEarlierOpen => 'Open the group';
+
+  @override
+  String get reFlyEarlierTitle => 'The group was already created';
+
+  @override
   String get reFlyExistingBody =>
       'Should this pilot be granted a re-flight in an upcoming group? Select ‘No’ if the pilot should receive a re-flight in a group filled by a random draw.';
 
@@ -5345,6 +5345,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String reFlyMoveDone(String name, String group) {
     return '$name moved to Group $group for a re-flight.';
   }
+
+  @override
+  String get reFlyMoveEarlierTitle => 'The pilot was already moved';
 
   @override
   String get reFlyMoveFailedTitle => 'The pilot wasn’t moved';

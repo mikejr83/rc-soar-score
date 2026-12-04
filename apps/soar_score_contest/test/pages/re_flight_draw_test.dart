@@ -422,8 +422,8 @@ void main() {
       await _tap(tester, 'draw-choice-Bo Ray-accepts');
       await _tap(tester, 'wizard-primary');
 
-      expect(find.text(_l10n.reFlyDrawEarlierTitle), findsOneWidget);
-      expect(find.text(_l10n.reFlyDrawEarlierBody), findsOneWidget);
+      expect(find.text(_l10n.reFlyEarlierTitle), findsOneWidget);
+      expect(find.text(_l10n.reFlyEarlierBody), findsOneWidget);
       expect(_key('wizard-primary'), findsNothing);
       // Nothing here can be saved any more, so leaving does not ask.
       await _tap(tester, 'draw-open-created');

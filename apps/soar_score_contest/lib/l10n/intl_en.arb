@@ -5684,33 +5684,6 @@
   "@reFlyDrawDevTitle": {
     "description": "Title of the notice that a move was possible."
   },
-  "@reFlyDrawEarlierBody": {
-    "description": "Explains why the changed re-flight group could not be saved.",
-    "x-translations": {
-      "de": "Ein früherer Versuch hat den Server erreicht. Ihre späteren Änderungen wurden nicht gespeichert. Prüfen Sie die Gruppe auf der Wertungsseite.",
-      "es": "Un intento anterior llegó al servidor. Los cambios que hizo después no se guardaron. Revise el grupo en la página de puntuación.",
-      "fr": "Une tentative précédente a atteint le serveur. Vos modifications ultérieures n’ont pas été enregistrées. Vérifiez le groupe sur la page de saisie des scores.",
-      "it": "Un tentativo precedente ha raggiunto il server. Le modifiche successive non sono state salvate. Controlla il gruppo nella pagina dei punteggi."
-    }
-  },
-  "@reFlyDrawEarlierOpen": {
-    "description": "Button that opens the re-flight group an earlier try stored.",
-    "x-translations": {
-      "de": "Gruppe öffnen",
-      "es": "Abrir el grupo",
-      "fr": "Ouvrir le groupe",
-      "it": "Apri il gruppo"
-    }
-  },
-  "@reFlyDrawEarlierTitle": {
-    "description": "Shown on the draw page when an earlier try had stored the re-flight group.",
-    "x-translations": {
-      "de": "Die Gruppe wurde bereits erstellt",
-      "es": "El grupo ya se había creado",
-      "fr": "Le groupe a déjà été créé",
-      "it": "Il gruppo è già stato creato"
-    }
-  },
   "@reFlyDrawEmptyBody": {
     "description": "Text shown while no pilot is listed."
   },
@@ -6003,6 +5976,33 @@
       }
     }
   },
+  "@reFlyEarlierBody": {
+    "description": "Explains why the changed re-flight could not be saved.",
+    "x-translations": {
+      "de": "Ein früherer Versuch hat den Server erreicht. Ihre späteren Änderungen wurden nicht gespeichert. Prüfen Sie die Gruppe auf der Wertungsseite.",
+      "es": "Un intento anterior llegó al servidor. Los cambios que hizo después no se guardaron. Revise el grupo en la página de puntuación.",
+      "fr": "Une tentative précédente a atteint le serveur. Vos modifications ultérieures n’ont pas été enregistrées. Vérifiez le groupe sur la page de saisie des scores.",
+      "it": "Un tentativo precedente ha raggiunto il server. Le modifiche successive non sono state salvate. Controlla il gruppo nella pagina dei punteggi."
+    }
+  },
+  "@reFlyEarlierOpen": {
+    "description": "Button that opens the re-flight group an earlier try stored.",
+    "x-translations": {
+      "de": "Gruppe öffnen",
+      "es": "Abrir el grupo",
+      "fr": "Ouvrir le groupe",
+      "it": "Apri il gruppo"
+    }
+  },
+  "@reFlyEarlierTitle": {
+    "description": "Shown on a re-flight page when an earlier try had stored the group.",
+    "x-translations": {
+      "de": "Die Gruppe wurde bereits erstellt",
+      "es": "El grupo ya se había creado",
+      "fr": "Le groupe a déjà été créé",
+      "it": "Il gruppo è già stato creato"
+    }
+  },
   "@reFlyExistingBody": {
     "description": "Body of the question asked before a pilot is given a re-flight.",
     "x-translations": {
@@ -6105,6 +6105,15 @@
       "de": "{name} wurde für eine Wiederholung in Gruppe {group} verschoben.",
       "fr": "{name} a été déplacé vers le groupe {group} pour un re-vol.",
       "it": "{name} spostato nel Gruppo {group} per una ripetizione."
+    }
+  },
+  "@reFlyMoveEarlierTitle": {
+    "description": "Title of the move dialog when an earlier try had already moved the pilot.",
+    "x-translations": {
+      "de": "Der Pilot wurde bereits verschoben",
+      "es": "El piloto ya se había movido",
+      "fr": "Le pilote a déjà été déplacé",
+      "it": "Il pilota è già stato spostato"
     }
   },
   "@reFlyMoveFailedTitle": {
@@ -12389,9 +12398,6 @@
   "reFlyDrawDevBody": "Moving {name} into Group {group} would also give a re-flight within this round, without drawing extra pilots.",
   "reFlyDrawDevConfirm": "I understand, create a re-flight group instead",
   "reFlyDrawDevTitle": "Moving the pilot was the preferred option",
-  "reFlyDrawEarlierBody": "An earlier try reached the server. The changes you made after it weren’t saved. Check the group on the scoring page.",
-  "reFlyDrawEarlierOpen": "Open the group",
-  "reFlyDrawEarlierTitle": "The group was already created",
   "reFlyDrawEmptyBody": "Find each one above. Then use Add Random to fill the group with pilots drawn at random.",
   "reFlyDrawEmptyTitle": "Add the pilots granted a re-flight",
   "reFlyDrawEyebrow": "Round {round} · Drawn re-flight",
@@ -12437,6 +12443,9 @@
   "reFlyDrawSmallTitle": "This group will have {count} pilots, fewer than the group size of {recommended}.",
   "reFlyDrawSmaller": "Smaller group",
   "reFlyDrawTeammate": "Teammate of {names}",
+  "reFlyEarlierBody": "An earlier try reached the server. The changes you made after it weren’t saved. Check the group on the scoring page.",
+  "reFlyEarlierOpen": "Open the group",
+  "reFlyEarlierTitle": "The group was already created",
   "reFlyExistingBody": "Should this pilot be granted a re-flight in an upcoming group? Select ‘No’ if the pilot should receive a re-flight in a group filled by a random draw.",
   "reFlyExistingTitle": "Re-fly in existing group?",
   "reFlyFailedBody": "{reason} Nothing was saved. Reload the scoring page to see the latest scores, then try again.",
@@ -12454,6 +12463,7 @@
   "reFlyMoveBody": "{name} will fly again in the group you choose, within round {round}. Only groups that haven’t flown are listed.",
   "reFlyMoveConfirm": "Move pilot",
   "reFlyMoveDone": "{name} moved to Group {group} for a re-flight.",
+  "reFlyMoveEarlierTitle": "The pilot was already moved",
   "reFlyMoveFailedTitle": "The pilot wasn’t moved",
   "reFlyMoveFull": "Full: {count} of {max} places taken",
   "reFlyMoveGroupLabel": "Group",

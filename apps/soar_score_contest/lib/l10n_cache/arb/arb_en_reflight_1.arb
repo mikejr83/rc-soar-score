@@ -1108,9 +1108,9 @@
       "it": "{count} posti su {size} sono occupati."
     }
   },
-  "reFlyDrawEarlierTitle": "The group was already created",
-  "@reFlyDrawEarlierTitle": {
-    "description": "Shown on the draw page when an earlier try had stored the re-flight group.",
+  "reFlyEarlierTitle": "The group was already created",
+  "@reFlyEarlierTitle": {
+    "description": "Shown on a re-flight page when an earlier try had stored the group.",
     "x-translations": {
       "de": "Die Gruppe wurde bereits erstellt",
       "es": "El grupo ya se había creado",
@@ -1118,9 +1118,9 @@
       "it": "Il gruppo è già stato creato"
     }
   },
-  "reFlyDrawEarlierBody": "An earlier try reached the server. The changes you made after it weren’t saved. Check the group on the scoring page.",
-  "@reFlyDrawEarlierBody": {
-    "description": "Explains why the changed re-flight group could not be saved.",
+  "reFlyEarlierBody": "An earlier try reached the server. The changes you made after it weren’t saved. Check the group on the scoring page.",
+  "@reFlyEarlierBody": {
+    "description": "Explains why the changed re-flight could not be saved.",
     "x-translations": {
       "de": "Ein früherer Versuch hat den Server erreicht. Ihre späteren Änderungen wurden nicht gespeichert. Prüfen Sie die Gruppe auf der Wertungsseite.",
       "es": "Un intento anterior llegó al servidor. Los cambios que hizo después no se guardaron. Revise el grupo en la página de puntuación.",
@@ -1128,14 +1128,24 @@
       "it": "Un tentativo precedente ha raggiunto il server. Le modifiche successive non sono state salvate. Controlla il gruppo nella pagina dei punteggi."
     }
   },
-  "reFlyDrawEarlierOpen": "Open the group",
-  "@reFlyDrawEarlierOpen": {
+  "reFlyEarlierOpen": "Open the group",
+  "@reFlyEarlierOpen": {
     "description": "Button that opens the re-flight group an earlier try stored.",
     "x-translations": {
       "de": "Gruppe öffnen",
       "es": "Abrir el grupo",
       "fr": "Ouvrir le groupe",
       "it": "Apri il gruppo"
+    }
+  },
+  "reFlyMoveEarlierTitle": "The pilot was already moved",
+  "@reFlyMoveEarlierTitle": {
+    "description": "Title of the move dialog when an earlier try had already moved the pilot.",
+    "x-translations": {
+      "de": "Der Pilot wurde bereits verschoben",
+      "es": "El piloto ya se había movido",
+      "fr": "Le pilote a déjà été déplacé",
+      "it": "Il pilota è già stato spostato"
     }
   }
 }

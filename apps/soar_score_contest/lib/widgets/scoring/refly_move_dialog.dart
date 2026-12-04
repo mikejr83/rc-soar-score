@@ -6,6 +6,7 @@ import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../services/api_failure.dart';
+import '../../services/scoring/re_flight_repeat.dart';
 import '../../services/scoring/scoring_page_data.dart';
 import '../../services/scoring/scoring_row.dart';
 import '../../services/workspace/next_step/next_step_text.dart';
@@ -75,6 +76,13 @@ class _ReFlightMoveDialogState extends State<_ReFlightMoveDialog> {
   bool _attempted = false;
   ApiFailure? _failure;
 
+  /// Set when the server holds a move from an earlier try, other than the one
+  /// chosen now.
+  bool _movedEarlier = false;
+
+  /// That move, or null when it could not be read.
+  ReFlight? _earlier;
+
   @override
   void initState() {
     super.initState();
@@ -135,12 +143,26 @@ class _ReFlightMoveDialogState extends State<_ReFlightMoveDialog> {
       widget.onPending(false);
       if (mounted) navigator.pop(ReFlightMoveResult(reFlight));
     } on Object catch (error) {
+      ReFlight? earlier;
+      final repeat = createdByAnEarlierTry(error);
+      if (repeat) earlier = await _storedMove();
       widget.onPending(false);
       if (!mounted) return;
       setState(() {
+        _movedEarlier = repeat;
+        _earlier = earlier;
         _moving = false;
         _failure = ApiFailure.of(error);
       });
+    }
+  }
+
+  Future<ReFlight?> _storedMove() async {
+    try {
+      final all = await widget.client.reFlights(widget.data.contest.id);
+      return all.where((r) => r.id == _reFlightId).firstOrNull;
+    } on Object {
+      return null;
     }
   }
 
@@ -171,6 +193,7 @@ class _ReFlightMoveDialogState extends State<_ReFlightMoveDialog> {
     final material = MaterialLocalizations.of(context);
     final targets = _targets;
     final canMove = targets != null && targets.isNotEmpty && !_refused;
+    if (_movedEarlier) return _earlierMove(words);
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -217,6 +240,30 @@ class _ReFlightMoveDialogState extends State<_ReFlightMoveDialog> {
       ),
     );
   }
+
+  /// Says an earlier try moved the pilot, in place of the choices, which can
+  /// no longer be saved.
+  Widget _earlierMove(AppLocalizations words) => PopScope(
+    canPop: false,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) _close();
+    },
+    child: AlertDialog(
+      key: const ValueKey('refly-move-dialog'),
+      icon: const Icon(Icons.move_down),
+      title: Text(words.reFlyMoveEarlierTitle),
+      scrollable: true,
+      content: SizedBox(width: 432, child: Text(words.reFlyEarlierBody)),
+      actions: [
+        FilledButton(
+          key: const ValueKey('refly-move-open-created'),
+          onPressed: () =>
+              Navigator.of(context).pop(ReFlightMoveResult(_earlier)),
+          child: Text(words.reFlyEarlierOpen),
+        ),
+      ],
+    ),
+  );
 
   Widget _content(
     AppLocalizations words,

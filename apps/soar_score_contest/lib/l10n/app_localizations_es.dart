@@ -5149,16 +5149,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reFlyDrawDevTitle => 'Mover al piloto era la opción preferida';
 
   @override
-  String get reFlyDrawEarlierBody =>
-      'Un intento anterior llegó al servidor. Los cambios que hizo después no se guardaron. Revise el grupo en la página de puntuación.';
-
-  @override
-  String get reFlyDrawEarlierOpen => 'Abrir el grupo';
-
-  @override
-  String get reFlyDrawEarlierTitle => 'El grupo ya se había creado';
-
-  @override
   String get reFlyDrawEmptyBody =>
       'Encuentre a cada uno arriba. Luego use Añadir aleatorio para completar el grupo con pilotos elegidos al azar.';
 
@@ -5335,6 +5325,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get reFlyEarlierBody =>
+      'Un intento anterior llegó al servidor. Los cambios que hizo después no se guardaron. Revise el grupo en la página de puntuación.';
+
+  @override
+  String get reFlyEarlierOpen => 'Abrir el grupo';
+
+  @override
+  String get reFlyEarlierTitle => 'El grupo ya se había creado';
+
+  @override
   String get reFlyExistingBody =>
       '¿Debe concederse a este piloto un re-vuelo en un próximo grupo? Selecciona «No» si el piloto debe recibir un re-vuelo en un grupo completado por sorteo.';
 
@@ -5395,6 +5395,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String reFlyMoveDone(String name, String group) {
     return '$name movido al Grupo $group para un re-vuelo.';
   }
+
+  @override
+  String get reFlyMoveEarlierTitle => 'El piloto ya se había movido';
 
   @override
   String get reFlyMoveFailedTitle => 'El piloto no fue movido';

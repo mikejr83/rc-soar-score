@@ -5160,16 +5160,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reFlyDrawDevTitle => 'Déplacer le pilote était l\'option préférée';
 
   @override
-  String get reFlyDrawEarlierBody =>
-      'Une tentative précédente a atteint le serveur. Vos modifications ultérieures n’ont pas été enregistrées. Vérifiez le groupe sur la page de saisie des scores.';
-
-  @override
-  String get reFlyDrawEarlierOpen => 'Ouvrir le groupe';
-
-  @override
-  String get reFlyDrawEarlierTitle => 'Le groupe a déjà été créé';
-
-  @override
   String get reFlyDrawEmptyBody =>
       'Trouvez-les ci-dessus. Utilisez ensuite « Ajouter aléatoirement » pour compléter le groupe avec des pilotes tirés au sort.';
 
@@ -5348,6 +5338,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get reFlyEarlierBody =>
+      'Une tentative précédente a atteint le serveur. Vos modifications ultérieures n’ont pas été enregistrées. Vérifiez le groupe sur la page de saisie des scores.';
+
+  @override
+  String get reFlyEarlierOpen => 'Ouvrir le groupe';
+
+  @override
+  String get reFlyEarlierTitle => 'Le groupe a déjà été créé';
+
+  @override
   String get reFlyExistingBody =>
       'Ce pilote doit-il avoir un re-vol dans un groupe à venir ? Choisissez « Non » s’il doit avoir un re-vol dans un groupe complété par tirage au sort.';
 
@@ -5408,6 +5408,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String reFlyMoveDone(String name, String group) {
     return '$name a été déplacé vers le groupe $group pour un re-vol.';
   }
+
+  @override
+  String get reFlyMoveEarlierTitle => 'Le pilote a déjà été déplacé';
 
   @override
   String get reFlyMoveFailedTitle => 'Le pilote n\'a pas été déplacé';
