@@ -462,6 +462,75 @@
       }
     }
   },
+  "support": {
+    "title": "Supporto",
+    "eyebrow": "<b>Supporto</b> · Raccontaci cosa è successo",
+    "heading": "Richiedi supporto",
+    "lede1": "Domande su come organizzare una gara, difficoltà nell'inserire un punteggio, un risultato che sembra errato o un'idea.",
+    "lede2": "Leggo personalmente le richieste di supporto e rispondo quando il tempo me lo consente. Se la tua gara è in corso, contatta il tuo direttore di gara per assistenza immediata. Se hai organizzato un supporto in diretta con me in anticipo, usa il metodo di contatto che abbiamo concordato.",
+    "received": "Ricevuto",
+    "thankYou": "Grazie. La tua richiesta di supporto è stata ricevuta.",
+    "labels": {
+      "name": "Nome",
+      "email": "Indirizzo e-mail",
+      "requestType": "Tipo di richiesta",
+      "message": "Messaggio"
+    },
+    "errors": {
+      "name": "Inserisci il tuo nome.",
+      "email": "Inserisci il tuo indirizzo e-mail.",
+      "emailInvalid": "Inserisci un indirizzo e-mail usando solo lettere, numeri e simboli comuni, come name@example.com.",
+      "requestType": "Scegli un tipo di richiesta.",
+      "message": "Descrivi cosa è successo.",
+      "messageTooLong": "Mantieni il messaggio sotto i {limit} caratteri.",
+      "spamCheckRequired": "Completa la verifica antispam prima di inviare.",
+      "unconfirmed": "Non abbiamo potuto confermare che la tua richiesta sia stata consegnata. Potrebbe essere stata inviata, quindi controlla prima di inviare di nuovo.",
+      "fixErrors": "Correggi i seguenti elementi:",
+      "tryAgainIn": "Puoi riprovare tra {seconds} secondi.",
+      "secondCopy": "Inviare di nuovo può inviare una seconda copia.",
+      "retry": {
+        "captchaInvalid": "La verifica antispam non è riuscita. Completa di nuovo la verifica e reinvia.",
+        "requestTimeout": "La richiesta è scaduta. Completa di nuovo la verifica antispam e reinvia.",
+        "rateLimitedWait": "Troppe richieste. Attendi {seconds} secondi prima di riprovare.",
+        "rateLimited": "Troppe richieste. Attendi qualche minuto prima di riprovare.",
+        "payloadTooLarge": "La richiesta è troppo lunga. Accorcia il messaggio e riprova.",
+        "invalidRequest": "Controlla i campi evidenziati e riprova.",
+        "supportUnavailable": "Le richieste di supporto non sono disponibili al momento. Riprova più tardi."
+      }
+    },
+    "userTypes": {
+      "contestDirector": "Direttore di gara",
+      "pilot": "Pilota",
+      "participant": "Partecipante"
+    },
+    "requestTypes": {
+      "publicSiteIssue": "Problema del sito pubblico",
+      "contestManagement": "Gestione della gara",
+      "onlineScoreEntry": "Inserimento dei punteggi online",
+      "featureRequest": "Richiesta di funzionalità",
+      "userAccountInquiry": "Richiesta sul conto utente",
+      "generalInquiry": "Richiesta generale",
+      "emergencyContestIssue": "Problema urgente della gara"
+    },
+    "requestTypeHelp": {
+      "publicSiteIssue": "Gare non visualizzate, errori del sito, ecc.",
+      "contestManagement": "Domande su come organizzare gare, amministrazione, ecc.",
+      "onlineScoreEntry": "Difficoltà nell'inserire i punteggi o domande sul punteggio online.",
+      "featureRequest": "Le nuove funzionalità arrivano sempre. Aiutaci a dare forma all'applicazione!",
+      "userAccountInquiry": "Difficoltà nella registrazione, nell'accesso al sito, ecc.",
+      "generalInquiry": "Domande o commenti che non rientrano in un'altra categoria.",
+      "emergencyContestIssue": "Un problema grave nell'organizzazione di una gara o nell'inserimento dei punteggi."
+    },
+    "requestTypePlaceholder": "Scegli",
+    "requestTypeHint": "Scegli la corrispondenza più vicina; così la richiesta viene indirizzata.",
+    "userTypeLead": "Sono",
+    "userTypeOptional": "(facoltativo)",
+    "messageCount": "{count} / {limit}",
+    "spamCheck": "Verifica antispam",
+    "privacyNote": "Usiamo questi dettagli solo per rispondere alla tua richiesta. Consulta la <link>Informativa sulla privacy</link>.",
+    "sending": "Invio in corso...",
+    "submit": "Invia richiesta"
+  },
   "contestWorkspace": {
     "title": "Area di lavoro della competizione",
     "description": "Documentazione di riferimento sulla pagina dell'area di lavoro della competizione.",

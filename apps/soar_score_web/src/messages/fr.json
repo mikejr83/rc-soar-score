@@ -462,6 +462,75 @@
       }
     }
   },
+  "support": {
+    "title": "Assistance",
+    "eyebrow": "<b>Assistance</b> · Dites-nous ce qui s'est passé",
+    "heading": "Demander de l'assistance",
+    "lede1": "Des questions sur l'organisation d'une compétition, des difficultés pour saisir un score, un résultat qui semble erroné ou une idée.",
+    "lede2": "Je lis les demandes d'assistance personnellement et je réponds selon mes disponibilités. Si votre compétition est en cours, contactez le directeur de votre compétition pour une aide immédiate. Si vous avez organisé un support en direct avec moi à l'avance, utilisez le moyen de contact que nous avons convenu.",
+    "received": "Reçu",
+    "thankYou": "Merci. Votre demande d'assistance a été reçue.",
+    "labels": {
+      "name": "Nom",
+      "email": "Adresse e-mail",
+      "requestType": "Type de demande",
+      "message": "Message"
+    },
+    "errors": {
+      "name": "Saisissez votre nom.",
+      "email": "Saisissez votre adresse e-mail.",
+      "emailInvalid": "Saisissez une adresse e-mail avec uniquement des lettres, des chiffres et des symboles courants, comme name@example.com.",
+      "requestType": "Choisissez un type de demande.",
+      "message": "Décrivez ce qui s'est passé.",
+      "messageTooLong": "Gardez le message sous {limit} caractères.",
+      "spamCheckRequired": "Complétez la vérification anti-spam avant d'envoyer.",
+      "unconfirmed": "Nous n'avons pas pu confirmer que votre demande a été délivrée. Elle a peut-être été envoyée, alors vérifiez avant de renvoyer.",
+      "fixErrors": "Veuillez corriger les éléments suivants :",
+      "tryAgainIn": "Vous pouvez réessayer dans {seconds} secondes.",
+      "secondCopy": "Renvoyer peut envoyer une deuxième copie.",
+      "retry": {
+        "captchaInvalid": "La vérification anti-spam n'a pas abouti. Complétez-la à nouveau et renvoyez.",
+        "requestTimeout": "La demande a expiré. Complétez à nouveau la vérification anti-spam et renvoyez.",
+        "rateLimitedWait": "Trop de demandes. Attendez {seconds} secondes avant de réessayer.",
+        "rateLimited": "Trop de demandes. Attendez quelques minutes avant de réessayer.",
+        "payloadTooLarge": "La demande est trop longue. Raccourcissez le message et réessayez.",
+        "invalidRequest": "Vérifiez les champs mis en surbrillance et réessayez.",
+        "supportUnavailable": "Les demandes d'assistance ne sont pas disponibles pour le moment. Veuillez réessayer plus tard."
+      }
+    },
+    "userTypes": {
+      "contestDirector": "Directeur de compétition",
+      "pilot": "Pilote",
+      "participant": "Participant"
+    },
+    "requestTypes": {
+      "publicSiteIssue": "Problème du site public",
+      "contestManagement": "Gestion de la compétition",
+      "onlineScoreEntry": "Saisie des scores en ligne",
+      "featureRequest": "Demande de fonctionnalité",
+      "userAccountInquiry": "Demande concernant le compte utilisateur",
+      "generalInquiry": "Demande générale",
+      "emergencyContestIssue": "Problème urgent de compétition"
+    },
+    "requestTypeHelp": {
+      "publicSiteIssue": "Compétitions non affichées, erreurs du site, etc.",
+      "contestManagement": "Questions sur l'organisation de compétitions, l'administration, etc.",
+      "onlineScoreEntry": "Difficultés pour saisir des scores ou questions sur le scoring en ligne.",
+      "featureRequest": "De nouvelles fonctionnalités arrivent toujours. Aidez-nous à donner forme à l'application !",
+      "userAccountInquiry": "Difficultés pour s'inscrire, pour accéder au site, etc.",
+      "generalInquiry": "Questions ou commentaires qui ne rentrent pas dans une autre catégorie.",
+      "emergencyContestIssue": "Un problème grave lié à l'organisation d'une compétition ou à la saisie des scores."
+    },
+    "requestTypePlaceholder": "Choisissez-en un",
+    "requestTypeHint": "Choisissez la correspondance la plus proche ; elle oriente la demande.",
+    "userTypeLead": "Je suis",
+    "userTypeOptional": "(facultatif)",
+    "messageCount": "{count} / {limit}",
+    "spamCheck": "Vérification anti-spam",
+    "privacyNote": "Nous utilisons ces informations uniquement pour répondre à votre demande. Consultez la <link>Politique de confidentialité</link>.",
+    "sending": "Envoi en cours...",
+    "submit": "Envoyer la demande"
+  },
   "contestWorkspace": {
     "title": "Espace de travail de la compétition",
     "description": "Documentation de référence sur la page de l'espace de travail de la compétition.",

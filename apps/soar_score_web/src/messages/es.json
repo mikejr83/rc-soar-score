@@ -462,6 +462,75 @@
       }
     }
   },
+  "support": {
+    "title": "Soporte",
+    "eyebrow": "<b>Soporte</b> · Cuéntanos qué pasó",
+    "heading": "Solicitar soporte",
+    "lede1": "Preguntas sobre cómo organizar una competición, problemas para introducir una puntuación, un resultado que parece incorrecto o una idea.",
+    "lede2": "Leo las solicitudes de soporte personalmente y respondo en la medida de lo posible. Si tu competición está en curso, contacta con el director de la competición para ayuda inmediata. Si acordaste soporte en vivo conmigo con antelación, usa el medio de contacto que acordamos.",
+    "received": "Recibido",
+    "thankYou": "Gracias. Se ha recibido tu solicitud de soporte.",
+    "labels": {
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "requestType": "Tipo de solicitud",
+      "message": "Mensaje"
+    },
+    "errors": {
+      "name": "Introduce tu nombre.",
+      "email": "Introduce tu dirección de correo.",
+      "emailInvalid": "Introduce una dirección de correo con solo letras, números y símbolos comunes, como name@example.com.",
+      "requestType": "Elige un tipo de solicitud.",
+      "message": "Describe qué ha pasado.",
+      "messageTooLong": "Mantén el mensaje por debajo de {limit} caracteres.",
+      "spamCheckRequired": "Completa la comprobación antispam antes de enviar.",
+      "unconfirmed": "No pudimos confirmar que se entregó tu solicitud. Puede que haya sido enviada, así que compruébalo antes de enviar de nuevo.",
+      "fixErrors": "Corrige lo siguiente:",
+      "tryAgainIn": "Puedes reintentarlo en {seconds} segundos.",
+      "secondCopy": "Enviar de nuevo puede enviar una copia duplicada.",
+      "retry": {
+        "captchaInvalid": "La comprobación antispam no se superó. Complétala de nuevo y vuelve a enviar.",
+        "requestTimeout": "La solicitud superó el tiempo límite. Completa de nuevo la comprobación antispam y vuelve a enviar.",
+        "rateLimitedWait": "Demasiadas solicitudes. Espera {seconds} segundos antes de reintentar.",
+        "rateLimited": "Demasiadas solicitudes. Espera unos minutos antes de reintentar.",
+        "payloadTooLarge": "La solicitud es demasiado larga. Acorta el mensaje e inténtalo de nuevo.",
+        "invalidRequest": "Revisa los campos resaltados e inténtalo de nuevo.",
+        "supportUnavailable": "Las solicitudes de soporte no están disponibles ahora mismo. Inténtalo más tarde."
+      }
+    },
+    "userTypes": {
+      "contestDirector": "Director de competición",
+      "pilot": "Piloto",
+      "participant": "Participante"
+    },
+    "requestTypes": {
+      "publicSiteIssue": "Problema del sitio público",
+      "contestManagement": "Gestión de la competición",
+      "onlineScoreEntry": "Introducción de puntuaciones en línea",
+      "featureRequest": "Solicitud de función",
+      "userAccountInquiry": "Consulta sobre la cuenta de usuario",
+      "generalInquiry": "Consulta general",
+      "emergencyContestIssue": "Problema urgente de la competición"
+    },
+    "requestTypeHelp": {
+      "publicSiteIssue": "Competiciones que no se muestran, errores del sitio, etc.",
+      "contestManagement": "Preguntas sobre organizar competiciones, administración, etc.",
+      "onlineScoreEntry": "Problemas para introducir puntuaciones o preguntas sobre la puntuación en línea.",
+      "featureRequest": "Siempre hay nuevas funciones por llegar. ¡Ayúdanos a dar forma a la aplicación!",
+      "userAccountInquiry": "Problemas para registrarse, para acceder al sitio, etc.",
+      "generalInquiry": "Preguntas o comentarios que no encajan en otra categoría.",
+      "emergencyContestIssue": "Un problema grave para organizar la competición o para introducir puntuaciones."
+    },
+    "requestTypePlaceholder": "Elige una",
+    "requestTypeHint": "Elige la opción más cercana; así se enruta la solicitud.",
+    "userTypeLead": "Soy",
+    "userTypeOptional": "(opcional)",
+    "messageCount": "{count} / {limit}",
+    "spamCheck": "Comprobación antispam",
+    "privacyNote": "Solo usamos estos datos para responder a tu solicitud. Consulta la <link>Política de privacidad</link>.",
+    "sending": "Enviando...",
+    "submit": "Enviar solicitud"
+  },
   "contestWorkspace": {
     "title": "Espacio de trabajo del torneo",
     "description": "Documentación de referencia sobre la página del espacio de trabajo del torneo.",

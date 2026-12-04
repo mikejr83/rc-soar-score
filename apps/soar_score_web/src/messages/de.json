@@ -462,6 +462,75 @@
       }
     }
   },
+  "support": {
+    "title": "Support",
+    "eyebrow": "<b>Support</b> · Erzähl uns, was passiert ist",
+    "heading": "Support anfragen",
+    "lede1": "Fragen zum Ausrichten eines Wetbewerbs, Probleme beim Eingeben einer Wertung, ein fehlerhaft wirkendes Ergebnis oder eine Idee.",
+    "lede2": "Ich lese Support-Anfragen persönlich und antworte, wenn es mir Zeit lässt. Wenn dein Wetbewerb läuft, wende dich für sofortige Hilfe an deinen Wetbewerbsleiter. Wenn du vorher Live-Support mit mir vereinbart hast, nutze die von uns vereinbarte Kontaktmethode.",
+    "received": "Empfangen",
+    "thankYou": "Danke. Deine Support-Anfrage wurde empfangen.",
+    "labels": {
+      "name": "Name",
+      "email": "E-Mail",
+      "requestType": "Art der Anfrage",
+      "message": "Nachricht"
+    },
+    "errors": {
+      "name": "Gib deinen Namen ein.",
+      "email": "Gib deine E-Mail-Adresse ein.",
+      "emailInvalid": "Gib eine E-Mail-Adresse nur mit Buchstaben, Zahlen und üblichen Symbolen ein, z. B. name@example.com.",
+      "requestType": "Wähle einen Anfrage-Typ.",
+      "message": "Beschreibe, was passiert ist.",
+      "messageTooLong": "Halte die Nachricht unter {limit} Zeichen.",
+      "spamCheckRequired": "Führe die Spam-Prüfung vor dem Senden durch.",
+      "unconfirmed": "Wir konnten nicht bestätigen, dass deine Anfrage zugestellt wurde. Möglicherweise wurde sie gesendet, also prüfe, bevor du erneut sendest.",
+      "fixErrors": "Bitte behebe Folgendes:",
+      "tryAgainIn": "Du kannst es in {seconds} Sekunden erneut versuchen.",
+      "secondCopy": "Ein erneutes Senden kann eine zweite Kopie senden.",
+      "retry": {
+        "captchaInvalid": "Die Spam-Prüfung war nicht erfolgreich. Führe sie erneut durch und sende erneut.",
+        "requestTimeout": "Die Anfrage ist abgelaufen. Führe die Spam-Prüfung erneut durch und sende erneut.",
+        "rateLimitedWait": "Zu viele Anfragen. Warte {seconds} Sekunden, bevor du erneut versuchst.",
+        "rateLimited": "Zu viele Anfragen. Warte ein paar Minuten, bevor du erneut versuchst.",
+        "payloadTooLarge": "Die Anfrage ist zu lang. Kürze die Nachricht und versuche es erneut.",
+        "invalidRequest": "Prüfe die hervorgehobenen Felder und versuche es erneut.",
+        "supportUnavailable": "Support-Anfragen sind gerade nicht verfügbar. Bitte versuche es später erneut."
+      }
+    },
+    "userTypes": {
+      "contestDirector": "Wetbewerbsleiter",
+      "pilot": "Pilot",
+      "participant": "Teilnehmer"
+    },
+    "requestTypes": {
+      "publicSiteIssue": "Problem der öffentlichen Website",
+      "contestManagement": "Wetbewerbsverwaltung",
+      "onlineScoreEntry": "Wertungeingabe online",
+      "featureRequest": "Funktionswunsch",
+      "userAccountInquiry": "Anfrage zum Benutzerkonto",
+      "generalInquiry": "Allgemeine Anfrage",
+      "emergencyContestIssue": "Dringliches Wetbewerbsproblem"
+    },
+    "requestTypeHelp": {
+      "publicSiteIssue": "Wetbewerbe werden nicht angezeigt, Website-Fehler usw.",
+      "contestManagement": "Fragen zum Ausrichten von Wetbewerben, Verwaltung usw.",
+      "onlineScoreEntry": "Probleme beim Eingeben von Wertungen oder Fragen zum Online-Scoring.",
+      "featureRequest": "Es kommen immer neue Funktionen. Hilf mit, die Anwendung zu gestalten!",
+      "userAccountInquiry": "Probleme beim Registrieren, beim Zugriff auf die Website usw.",
+      "generalInquiry": "Fragen oder Kommentare, die in keine andere Kategorie passen.",
+      "emergencyContestIssue": "Ein schwerwiegendes Problem beim Ausrichten eines Wetbewerbs oder beim Eingeben von Wertungen."
+    },
+    "requestTypePlaceholder": "Wähle einen",
+    "requestTypeHint": "Wähle die nächstliegende Option; sie leitet die Anfrage weiter.",
+    "userTypeLead": "Ich bin",
+    "userTypeOptional": "(optional)",
+    "messageCount": "{count} / {limit}",
+    "spamCheck": "Spam-Prüfung",
+    "privacyNote": "Wir verwenden diese Angaben nur, um auf deine Anfrage zu antworten. Siehe die <link>Datenschutzerklärung</link>.",
+    "sending": "Wird gesendet...",
+    "submit": "Anfrage senden"
+  },
   "contestWorkspace": {
     "title": "Turnier-Arbeitsbereich",
     "description": "Referenzdokumentation zur Turnier-Arbeitsbereich-Seite.",
