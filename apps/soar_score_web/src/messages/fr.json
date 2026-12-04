@@ -575,7 +575,7 @@
     "lede": "La création d'une compétition s'effectue à l'aide d'un assistant. C'est un processus guidé qui la fait passer de son nom et de ses dates à un état quasi prêt à être exécutée. Chaque modification est automatiquement enregistrée comme brouillon sur votre compte, de sorte que quitter l'assistant et y revenir conserve votre travail. La compétition est créée non publiée et devient utilisable dès que la matrice est tracée.",
     "mainPage": {
       "title": "La page principale",
-      "intro": "Connectez-vous à l'<app>application d'administration de la compétition</app>. La page Compétitions liste vos compétitions à côté d'un panneau de détail. Sur une page vide, <strong>Créer une compétition</strong> est l'action de la page ; une fois que vous avez des compétitions, c'est le bouton de la barre. Les boutons d'importation importent une compétition existante depuis un fichier.",
+      "intro": "Connectez-vous à l’<app>application d'administration de la compétition</app>. La page Compétitions liste vos compétitions à côté d'un panneau de détail. Sur une page vide, <strong>Créer une compétition</strong> est l'action de la page ; une fois que vous avez des compétitions, c'est le bouton de la barre. Les boutons d'importation importent une compétition existante depuis un fichier.",
       "figure": {
         "caption": "Page principale des compétitions",
         "alt": "La liste des compétitions depuis la page d'accueil."
@@ -795,7 +795,7 @@
       },
       "seeded": "Dans une compétition avec repérage, les manches préliminaires sont d'abord tirées. Les manches repérées arrivent ensuite, une par une, à partir du classement préliminaire ; la page affiche une ligne d'état indiquant combien de vols préliminaires ont encore besoin d'un score avant que la prochaine manche repérée puisse être tirée.",
       "advanced": "La section <strong>Avancé</strong> est repliée par défaut. Elle contient la graine aléatoire (laisse-la vide et le serveur en choisit une ; la même graine avec les mêmes réglages donne toujours la même matrice), les essais par manche (groupements que le serveur essaie ; plus d'essais peuvent améliorer l'équité) et le nombre de graines (départs indépendants que le serveur lance, en conservant le résultat le plus équitable).",
-      "drawConfirm": "En appuyant sur <strong>Dessiner la matrice</strong>, une confirmation s'ouvre qui nomme les pilotes, les manches et les groupes, ainsi que la révision de configuration. Les numéros de compétition des pilotes sont attribués par ce tirage et la matrice ne peut pas être annulée — les manches non notées peuvent être redessinées ensuite.",
+      "drawConfirm": "En appuyant sur <strong>Tirer la matrice</strong>, une confirmation s'ouvre qui nomme les pilotes, les manches et les groupes, ainsi que la révision de configuration. Les numéros de compétition des pilotes sont attribués par ce tirage et la matrice ne peut pas être annulée — le tirage des groupes peut être refait pour les manches sans score.",
       "confirmFigure": {
         "caption": "La boîte de confirmation avant le premier tirage de la matrice.",
         "alt": "La boîte de confirmation de tirage de la matrice."
@@ -1223,7 +1223,7 @@
     },
     "rowActions": {
       "title": "Actions de ligne",
-      "p": "Le menu à trois points à la fin de chaque ligne ouvre l'<strong>historique des résultats</strong> du pilote, et vous permet de <strong>retirer</strong> un pilote d'un tour et au-delà ou de le <strong>réintégrer</strong> si les plans changent. Les vols restants d'un pilote retiré ne sont plus comptés comme manquants."
+      "p": "Le menu à trois points à la fin de chaque ligne ouvre l’<strong>historique des résultats</strong> du pilote, et vous permet de <strong>retirer</strong> un pilote d'un tour et au-delà ou de le <strong>réintégrer</strong> si les plans changent. Les vols restants d'un pilote retiré ne sont plus comptés comme manquants."
     },
     "locking": {
       "title": "Verrouiller les résultats",

@@ -575,10 +575,10 @@
     "lede": "La creazione di una competizione viene eseguita tramite un assistente. È un processo guidato che la porta dal suo nome e dalle date a uno stato quasi pronto per essere eseguita. Ogni modifica viene salvata automaticamente come bozza sul tuo account, quindi uscire dall'assistente e tornare conserva il tuo lavoro. La competizione viene creata non pubblicata e diventa utilizzabile una volta disegnata la matrice.",
     "mainPage": {
       "title": "La pagina principale",
-      "intro": "Accedi all'<app>app di gestione delle competizioni</app>. La pagina delle Competizioni elenca le tue competizioni accanto a un pannello di dettaglio. Su una pagina vuota, <strong>Crea competizione</strong> è l'azione della pagina; una volta che hai delle competizioni, è il pulsante del pannello. I pulsanti di importazione importano una competizione esistente da un file.",
+      "intro": "Accedi all’<app>app di gestione delle competizioni</app>. La pagina delle Competizioni elenca le tue competizioni accanto a un pannello di dettaglio. Su una pagina vuota, <strong>Crea competizione</strong> è l'azione della pagina; una volta che hai delle competizioni, è il pulsante del pannello. I pulsanti di importazione importano una competizione esistente da un file.",
       "figure": {
         "caption": "Pagina principale delle competizioni",
-        "alt": "L'elenco delle competizioni dalla pagina di inicio."
+        "alt": "L'elenco delle competizioni dalla pagina iniziale."
       }
     },
     "step1": {
@@ -795,7 +795,7 @@
       },
       "seeded": "In una gara con seed, i turni preliminari vengono disegnati per primi. I turni con seed arrivano dopo, uno alla volta, dalla classifica preliminare; la pagina mostra una riga di stato che indica quanti voli preliminari hanno ancora bisogno di un punteggio prima che il successivo turno con seed possa essere disegnato.",
       "advanced": "La sezione <strong>Avanzate</strong> è di default collassata. Contiene il seed casuale (lascialo vuoto e il server ne sceglie uno; lo stesso seed con le stesse impostazioni dà sempre la stessa matrice), i tentativi per turno (raggruppamenti che il server prova; più tentativi possono migliorare la correttezza) e il numero di seed (iniziazioni indipendenti che il server esegue, mantenendo il risultato più corretto).",
-      "drawConfirm": "Premendo <strong>Disegna matrice</strong>, si apre una conferma che indica piloti, turni e gruppi, e la revisione della configurazione. I numeri pilota della gara vengono assegnati da questo sorteggio e la matrice non può essere annullata — i turni non classificati possono essere ricalcolati dopo.",
+      "drawConfirm": "Premendo <strong>Estrai matrice</strong>, si apre una conferma che indica piloti, turni e gruppi, e la revisione della configurazione. I numeri pilota della gara vengono assegnati da questo sorteggio e la matrice non può essere annullata — puoi ripetere il sorteggio dei gruppi per le manche senza punteggio.",
       "confirmFigure": {
         "caption": "La finestra di conferma prima del primo sorteggio della matrice.",
         "alt": "La finestra di conferma del sorteggio della matrice."
@@ -1173,7 +1173,7 @@
       },
       "zeroScore": {
         "title": "Casi a punteggio zero",
-        "p1": "Le interruzioni registrano un volo che dà zero: <strong>Atterraggio in ritardo</strong>, <strong>Riavvio motore</strong>, <strong>Fuori dai limiti</strong> (un atterraggio a oltre 75 m dal tuo punto) e <strong>Nessuna altitudine registrata</strong>. Accendere una di queste azzera gli altri campi e marca il volo come zero. Il riavvio motore è mostrato solo quando il concorso consente i riavvii.",
+        "p1": "Le opzioni seguenti indicano il motivo per cui un volo vale zero punti: <strong>Atterraggio in ritardo</strong>, <strong>Riavvio motore</strong>, <strong>Fuori dai limiti</strong> (un atterraggio a oltre 75 m dal tuo punto) e <strong>Nessuna altitudine registrata</strong>. Attivando una di queste opzioni, gli altri campi vengono svuotati e al volo vengono assegnati zero punti. Il riavvio motore è mostrato solo quando il concorso consente i riavvii.",
         "p2": "Salvare una riga che dà zero chiede di confermarlo, così un zero non viene mai registrato per errore.",
         "callout": {
           "label": "Casi a punteggio zero",
@@ -1223,7 +1223,7 @@
     },
     "rowActions": {
       "title": "Azioni di riga",
-      "p": "Il menu a tre punti alla fine di ogni riga apre la <strong>cronologia dei punteggi</strong> del pilota, e ti permette di <strong>retirare</strong> un pilota da una manche in poi o di <strong>ripristinare</strong> quel pilota se i piani cambiano. I voli rimanenti di un pilota ritirato non vengono più contati come mancanti."
+      "p": "Il menu a tre punti alla fine di ogni riga apre la <strong>cronologia dei punteggi</strong> del pilota, e ti permette di <strong>ritirare</strong> un pilota da una manche in poi o di <strong>ripristinare</strong> quel pilota se i piani cambiano. I voli rimanenti di un pilota ritirato non vengono più contati come mancanti."
     },
     "locking": {
       "title": "Bloccare i punteggi",

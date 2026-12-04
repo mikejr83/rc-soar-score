@@ -795,7 +795,7 @@
       },
       "seeded": "En un concurso sembrado, las rondas preliminares se dibujan primero. Las rondas sembradas llegan después, una por una, desde la clasificación preliminar; la página muestra una línea de estado que indica cuántos vuelos preliminares aún necesitan puntaje antes de que se pueda dibujar la siguiente ronda sembrada.",
       "advanced": "La sección <strong>Avanzado</strong> está colapsada por defecto. Contiene la semilla aleatoria (déjala en blanco y el servidor elige una; la misma semilla con la misma configuración siempre da la misma matriz), los intentos por ronda (grupos que el servidor prueba; más intentos pueden mejorar la justicia) y la cantidad de semillas (inicios independientes que el servidor ejecuta, conservando el resultado más justo).",
-      "drawConfirm": "Al presionar <strong>Dibujar matriz</strong>, se abre una confirmación que indica pilotos, rondas y grupos, así como la revisión de la configuración. Los números de piloto se asignan con este sorteo y la matriz no puede deshacerse — las rondas sin puntaje pueden redibujarse después.",
+      "drawConfirm": "Al presionar <strong>Sortear matriz</strong>, se abre una confirmación que indica pilotos, rondas y grupos, así como la revisión de la configuración. Los números de piloto se asignan con este sorteo y la matriz no puede deshacerse — después puedes volver a sortear los grupos de las rondas sin puntuar.",
       "confirmFigure": {
         "caption": "El diálogo de confirmación antes de dibujar la primera matriz.",
         "alt": "El diálogo de confirmación para dibujar la matriz."
@@ -849,7 +849,7 @@
       }
     },
     "addingRounds": {
-      "title": "Agregar rondas y redibujar",
+      "title": "Agregar rondas y volver a sortear",
       "intro": "Dos acciones están sobre la cuadrícula: <strong>Agregar rondas</strong> y <strong>Redibujar rondas sin puntaje</strong>.",
       "addRounds": {
         "title": "Agregar rondas",
@@ -857,8 +857,8 @@
       },
       "redraw": {
         "title": "Redibujar rondas sin puntaje",
-        "body": "Un redibujo comienza en la primera ronda después de la última con puntajes y reemplaza todo lo que no tiene puntaje — así, con nada puntuado aún, reemplaza toda la matriz. Las rondas con puntajes nunca se tocan, y las rondas anteriores permanecen como están y aún cuentan para quién se ha enfrentado a quién. Las rondas reemplazadas no pueden restaurarse.",
-        "seed": "Cada redibujo usa una nueva semilla aleatoria, a menos que la fijes en Avanzado, así que un segundo redibujo da un sorteo diferente. Si ingresas menos rondas de las que no tienen puntaje, las rondas sobrantes se eliminan. Ambos formularios toman un motivo opcional, guardado en el historial de la matriz, y confirman lo que se dibujará y la revisión actual de la matriz antes de confirmar.",
+        "body": "El nuevo sorteo comienza en la primera ronda después de la última con puntajes y reemplaza todo lo que no tiene puntaje — así, con nada puntuado aún, reemplaza toda la matriz. Las rondas con puntajes nunca se tocan, y las rondas anteriores permanecen como están y aún cuentan para quién se ha enfrentado a quién. Las rondas reemplazadas no pueden restaurarse.",
+        "seed": "Cada nuevo sorteo usa una nueva semilla aleatoria, a menos que la fijes en Avanzado, así que al repetirlo obtendrás un resultado diferente. Si ingresas menos rondas de las que no tienen puntaje, las rondas sobrantes se eliminan. Ambos formularios toman un motivo opcional, guardado en el historial de la matriz, y confirman lo que se dibujará y la revisión actual de la matriz antes de confirmar.",
         "availability": "Las acciones están disponibles desde el primer sorteo hasta que el concurso esté completo. También están desactivadas mientras el concurso está bloqueado. Un redibujo está desactivado cuando todas las rondas tienen puntajes o cuando una ronda o grupo está bloqueado — desbloquéalo primero."
       }
     },
