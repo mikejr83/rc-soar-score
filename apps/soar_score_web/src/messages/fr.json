@@ -328,5 +328,27 @@
       "title": "Continuer la lecture",
       "body": "L'assistant met en place les bases avant que vous n'arriviez ici, et <starting>Guide de démarrage du directeur</starting> vous y mène. Pour voir à quoi servent vos réglages dans le tirage, consultez <matrix>La matrice de la compétition</matrix> ; pour les personnes à qui s'appliquent vos options de participants, consultez <participants>Participants</participants> ; et pour saisir les scores que produisent vos règles, consultez <scoring>Notation</scoring>."
     }
+  },
+  "docsNav": {
+    "ariaLabel": "Documentation",
+    "summary": "Sur ce site",
+    "docs": "Documentation et aide",
+    "guides": "Guides",
+    "reference": "Référence",
+    "help": "Aide",
+    "f5jQuickReference": "Fiche de référence F5J",
+    "support": "Demander de l'assistance",
+    "topics": {
+      "gettingStarted": "Guide de démarrage du directeur",
+      "participantScoring": "Aidez-moi à saisir mon score",
+      "userAccounts": "J'ai besoin d'un compte ?",
+      "contestsAndScores": "Trouver compétitions et résultats",
+      "advancedConfiguration": "Configuration avancée de la compétition",
+      "contestWorkspace": "Espace de travail de la compétition",
+      "participants": "Participants",
+      "matrix": "La matrice de la compétition",
+      "scoring": "Notation",
+      "reports": "Rapports"
+    }
   }
 }

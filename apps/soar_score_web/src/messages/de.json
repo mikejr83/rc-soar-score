@@ -328,5 +328,27 @@
       "title": "Weiterlesen",
       "body": "Der Assistent legt das Grundgerüst an, bevor du hier bist, und <starting>Start für Wettbewerbsleiter</starting> führt durch die Schritte. Was deine Einstellungen mit der Sortierung tun, siehst du in <matrix>Die Wettbewerbsmatrix</matrix>; für die Personen, auf die sich deine Teilnehmeroptionen beziehen, in <participants>Teilnehmer</participants>; und zum Eintragen der Punktzahlen, die deine Regeln ergeben, in <scoring>Bewertung</scoring>."
     }
+  },
+  "docsNav": {
+    "ariaLabel": "Dokumentation",
+    "summary": "Auf dieser Seite",
+    "docs": "Dokumentation und Hilfe",
+    "guides": "Anleitungen",
+    "reference": "Referenz",
+    "help": "Hilfe",
+    "f5jQuickReference": "F5J-Schnellreferenz",
+    "support": "Support anfragen",
+    "topics": {
+      "gettingStarted": "Start für Wetbewerbsleiter",
+      "participantScoring": "Hilf mir, meine Punktzahl einzutragen",
+      "userAccounts": "Brauche ich ein Konto?",
+      "contestsAndScores": "Wetbewerbe und Ergebnisse finden",
+      "advancedConfiguration": "Erweiterte Wetbewerbskonfiguration",
+      "contestWorkspace": "Wetbewerbsarbeitsbereich",
+      "participants": "Teilnehmer",
+      "matrix": "Die Wetbewerbsmatrix",
+      "scoring": "Bewertung",
+      "reports": "Berichte"
+    }
   }
 }

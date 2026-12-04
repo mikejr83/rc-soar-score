@@ -328,5 +328,27 @@
       "title": "Keep reading",
       "body": "The wizard sets up the basics before you get here, and <starting>Contest director getting started</starting> walks through it. For what your settings do to the draw, see <matrix>Contest matrix</matrix>, for the people your participant options apply to, see <participants>Participants</participants>, and for entering the scores your rules produce, see <scoring>Scoring</scoring>."
     }
+  },
+  "docsNav": {
+    "ariaLabel": "Documentation",
+    "summary": "On this site",
+    "docs": "Documentation and Help",
+    "guides": "Guides",
+    "reference": "Reference",
+    "help": "Help",
+    "f5jQuickReference": "F5J quick reference",
+    "support": "Request Support",
+    "topics": {
+      "gettingStarted": "Contest Director Getting Started",
+      "participantScoring": "Help Me Enter My Score",
+      "userAccounts": "I Need An Account?",
+      "contestsAndScores": "Finding Contests and Results",
+      "advancedConfiguration": "Advanced Contest Configuration",
+      "contestWorkspace": "Contest Workspace",
+      "participants": "Participants",
+      "matrix": "Contest Matrix",
+      "scoring": "Scoring",
+      "reports": "Reports"
+    }
   }
 }
