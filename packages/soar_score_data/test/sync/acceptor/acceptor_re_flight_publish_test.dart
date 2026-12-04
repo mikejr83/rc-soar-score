@@ -54,6 +54,25 @@ void _tests(Backend backend) {
     final first = matrix.assignments.firstWhere(
       (a) => a.scheduledRoundId == round.id,
     );
+    // The group has flown.
+    await ScoresService(harness.clientRepository).enterOfficialScore(
+      contestId,
+      first.id,
+      clientMutationId: 'flown',
+      baseScoreRevision: 0,
+      components: const {
+        'time_flown': 540,
+        'launch_height': 200,
+        'landing': 'points_50',
+      },
+      actorId: harness.account,
+      metadata: core.MutationMetadata(
+        clientMutationId: 'flown',
+        authority: core.Authority.director,
+        clientTime: DateTime.utc(2026, 10, 14),
+        actorId: harness.account,
+      ),
+    );
     await ReFlightService(harness.clientRepository).reflyGroup(
       contestId,
       id: core.Id.create(),

@@ -118,7 +118,24 @@ void _tests(SliceBackend backend) {
 
   tearDown(() => api.close());
 
+  /// Scores the last pilot of group 1 of round 1, so the group has flown.
+  Future<void> fly() => api.expectOk(
+    'POST',
+    '/contests/$_contestId/assignments/${groupOne().last['id']}/scores',
+    status: 201,
+    body: {
+      'client_mutation_id': 'flown',
+      'base_score_revision': 0,
+      'components': {
+        'time_flown': 540,
+        'launch_height': 200,
+        'landing': 'points_50',
+      },
+    },
+  );
+
   test('re-flies a group once and lists the re-flight', () async {
+    await fly();
     const id = '019c0000-0000-7000-8000-000000000701';
     final path = '/contests/$_contestId/re-flights/group';
     final created = await api.expectOk(
@@ -142,7 +159,24 @@ void _tests(SliceBackend backend) {
     expect(flights, hasLength(groupOne().length));
   });
 
+  test('refuses to move a pilot whose group has not flown', () async {
+    final answer = await api.send(
+      'POST',
+      '/contests/$_contestId/re-flights/move',
+      body: {
+        'id': '019c0000-0000-7000-8000-000000000721',
+        'source_assignment_id': groupOne().first['id'],
+        'target_group': 2,
+        'reason': 'Mid-air',
+        'allow_not_ideal': true,
+      },
+    );
+    expect(answer.status, 409);
+    expect('${answer.body}', contains('group_not_flown'));
+  });
+
   test('lists the groups a pilot can move to and moves once', () async {
+    await fly();
     final source = groupOne().first;
     final targetsPath =
         '/contests/$_contestId/re-flights/move-targets'

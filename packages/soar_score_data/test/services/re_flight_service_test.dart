@@ -89,6 +89,18 @@ void _tests(Backend backend) {
         )
         .then<core.ScoreEntryResult?>((r) => r);
 
+    /// Scores the last pilot of [group], so the group has flown and its
+    /// pilots can be awarded a re-flight.
+    Future<void> fly(int group) async => enter((await groupOf(group)).last.id);
+
+    /// Scores one flight of [reFlight]'s own group, so that it has flown.
+    Future<void> flyAgain(core.ReFlight reFlight) async {
+      final rows = await repository.matrixAssignmentRepository.listLiveForRound(
+        round.id,
+      );
+      await enter(rows.lastWhere((a) => a.reFlightId == reFlight.id).id);
+    }
+
     Future<void> expectRefused(Future<Object?> call, String code) async {
       await expectLater(
         call,
@@ -163,7 +175,95 @@ void _tests(Backend backend) {
     });
     tearDown(() => inst.close());
 
+    group('the source group must have flown', () {
+      test('nothing is awarded before the group flies', () async {
+        final members = await groupOf(big);
+        final before = await repository.matrixAssignmentRepository
+            .listLiveForRound(round.id);
+
+        final targets = await service.moveTargets(contestId, members[0].id);
+        expect(
+          targets.map((t) => t.fit),
+          everyElement(ReFlightMoveFit.blocked),
+        );
+        expect(targets.map((t) => t.code), everyElement('group_not_flown'));
+        await expectRefused(move(members[0], small), 'group_not_flown');
+        await expectRefused(
+          refly(big, {members[0].contestParticipationId}),
+          'group_not_flown',
+        );
+
+        expect(
+          await repository.reFlightRepository.listForContest(contestId),
+          isEmpty,
+        );
+        expect(
+          await repository.matrixAssignmentRepository.listLiveForRound(
+            round.id,
+          ),
+          hasLength(before.length),
+        );
+      });
+
+      test('a full group is offered as not ideal', () async {
+        await fly(small);
+        final source = (await groupOf(small)).first;
+
+        final targets = await service.moveTargets(contestId, source.id);
+
+        expect(targets[big - 1].fit, ReFlightMoveFit.notIdeal);
+        expect(targets[big - 1].code, 'group_full');
+      });
+
+      test('refuses a full group unless the director accepts it', () async {
+        await fly(small);
+        final source = (await groupOf(small)).first;
+
+        await expectRefused(move(source, big), 'group_full');
+        final reFlight = await move(source, big, allowNotIdeal: true);
+
+        expect(reFlight.flownGroup, big);
+      });
+
+      test('any score of the group shows it flew', () async {
+        final members = await groupOf(big);
+        await enter(members[1].id);
+
+        final reFlight = await move(members[0], small);
+
+        expect(reFlight.flownGroup, small);
+      });
+
+      test('a re-flight of a re-flight waits for that flight', () async {
+        final members = await groupOf(big);
+        await enter(members[1].id);
+        final claimant = members[0].contestParticipationId;
+        final first = await refly(big, {claimant});
+
+        await expectRefused(
+          refly(first.flownGroup, {claimant}),
+          'group_not_flown',
+        );
+        final flights = await repository.matrixAssignmentRepository
+            .listLiveForRound(round.id);
+        await enter(
+          flights
+              .firstWhere(
+                (a) =>
+                    a.group == first.flownGroup &&
+                    a.contestParticipationId == claimant,
+              )
+              .id,
+        );
+
+        final second = await refly(first.flownGroup, {claimant});
+        expect(second.previousReflightId, first.id);
+      });
+    });
+
     group('move to group', () {
+      setUp(() => fly(big));
+
       test('stores the re-flight, its flight and the audit together', () async {
         final bigRows = await groupOf(big);
         expect((await groupOf(small)).length, 2);
@@ -240,15 +340,6 @@ void _tests(Backend backend) {
         );
       });
 
-      test('refuses a full group unless the director accepts it', () async {
-        final source = (await groupOf(small)).first;
-
-        await expectRefused(move(source, big), 'group_full');
-        final reFlight = await move(source, big, allowNotIdeal: true);
-
-        expect(reFlight.flownGroup, big);
-      });
-
       test('refuses the group the pilot is in and unknown groups', () async {
         final source = (await groupOf(big)).first;
 
@@ -314,14 +405,12 @@ void _tests(Backend backend) {
         expect(targets[small - 1].pilots, 2);
         expect(targets[small - 1].capacity, 3);
         expect(targets[small - 1].freeLanes, isNull);
-        final other = (await groupOf(small)).first;
-        final back = await service.moveTargets(contestId, other.id);
-        expect(back[big - 1].fit, ReFlightMoveFit.notIdeal);
-        expect(back[big - 1].code, 'group_full');
       });
     });
 
     group('re-fly the whole group', () {
+      setUp(() => fly(big));
+
       test('creates a group of its own with every pilot', () async {
         final members = await groupOf(big);
         final claimant = members.first;
@@ -376,6 +465,7 @@ void _tests(Backend backend) {
       test('a re-flown group is re-flown from its re-flight group', () async {
         final members = await groupOf(big);
         final first = await refly(big, {members[0].contestParticipationId});
+        await flyAgain(first);
 
         await expectRefused(
           refly(big, {members[1].contestParticipationId}),
@@ -392,6 +482,7 @@ void _tests(Backend backend) {
       test('a re-flight of a re-flight follows its predecessor', () async {
         final members = await groupOf(big);
         final first = await refly(big, {members[0].contestParticipationId});
+        await flyAgain(first);
 
         final second = await refly(3, {members[0].contestParticipationId});
 
@@ -460,6 +551,8 @@ void _tests(Backend backend) {
     });
 
     group('locks', () {
+      setUp(() => fly(big));
+
       test('a locked score of the claimant', () async {
         final members = await groupOf(big);
         await lockScore(members[0]);
@@ -557,6 +650,8 @@ void _tests(Backend backend) {
     });
 
     group('cancel', () {
+      setUp(() => fly(big));
+
       test('is an undo: the originals count again', () async {
         final members = await groupOf(big);
         final claimant = members.first;
@@ -670,6 +765,7 @@ void _tests(Backend backend) {
       test('is refused while a later re-flight follows', () async {
         final members = await groupOf(big);
         final first = await refly(big, {members[0].contestParticipationId});
+        await flyAgain(first);
         await refly(3, {members[0].contestParticipationId});
 
         await expectRefused(
@@ -709,6 +805,8 @@ void _tests(Backend backend) {
     });
 
     group('review follow-ups', () {
+      setUp(() => fly(big));
+
       test(
         'a cancelled re-flight leaves the results and the live flights',
         () async {
@@ -876,6 +974,7 @@ void _tests(Backend backend) {
 
       test('a cancelled move gives its lane back', () async {
         await draw(coreOptions: {'lane_mode': 'Random'}, prefix: 'lanes');
+        await fly(big);
         final target = await groupOf(small);
         final taken = target.map((a) => a.lane).toSet();
         final free = [1, 2, 3].firstWhere((l) => !taken.contains(l));
@@ -956,6 +1055,8 @@ void _tests(Backend backend) {
     });
 
     group('finalization recovery', () {
+      setUp(() => fly(big));
+
       Future<(core.ReFlight, List<core.MatrixAssignment>)>
       readyReFlight() async {
         final members = await groupOf(big);
@@ -1079,6 +1180,8 @@ void _tests(Backend backend) {
     });
 
     group('finalization', () {
+      setUp(() => fly(big));
+
       test('happens once every flight has an official score', () async {
         final members = await groupOf(big);
         final reFlight = await refly(big, {members[0].contestParticipationId});
@@ -1160,6 +1263,7 @@ void _tests(Backend backend) {
     test(
       'two re-flights cannot take the same source group and number',
       () async {
+        await fly(big);
         final members = await groupOf(big);
         final first = await refly(big, {members[0].contestParticipationId});
         final twin = core.ReFlight.fromJson({

@@ -56,6 +56,7 @@
 - (`source_round_id`, `source_group`, `sequence`) is unique. A re-flight of a re-flight links to the preceding one and receives the next number; it never replaces it
 - A re-flight never overwrites the original attempt. The original flight, the re-flight, the selected official result, and any superseded result stay distinguishable
 - A re-flight can be created only while the awarded pilots' scores are not locked and the contest is not `Completed`, unless an authorized score-correction workflow permits it. Locked means the lock hierarchy (score, group, round, contest), not official. Open reviews do not block it
+- A re-flight can be created only once the awarded pilots' source group has flown, which a score entered for any of its pilots shows. Without a flight there is nothing to fly again
 - **Awarded pilots:** at least one participant has the role `Awarded`
 - **`MoveToGroup`:** the target is an existing group of the scheduled round that has an open spot, and the move must preserve team protection. It involves only the awarded pilots and has no draw fields
 - **`RandomDraw`:**

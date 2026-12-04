@@ -104,9 +104,10 @@ class ReFlightMoveTarget {
 /// `plan/data-model/entities/re_flight.md`.
 ///
 /// A re-flight is refused while the contest is locked or completed, and while
-/// the claimant's score, the group or the round is locked. An official score
-/// that is not locked can be re-flown, and an open score review does not
-/// matter.
+/// the claimant's score, the group or the round is locked. It is also refused
+/// until the claimant's group has flown, which any score entered in the group
+/// shows (`group_not_flown`). An official score that is not locked can be
+/// re-flown, and an open score review does not matter.
 ///
 /// Group numbers: a re-flight group is numbered after the round's regular
 /// groups and after the groups of earlier re-flights, cancelled ones
@@ -149,7 +150,8 @@ class ReFlightService {
   ///   configuration;
   /// - `AlreadyStoredError` when [id] belongs to another contest;
   /// - `ContestStateError` when the contest is locked, completed or has no
-  ///   matrix; a round, group or score is locked; an assignment was moved,
+  ///   matrix; a round, group or score is locked; the claimants' group has not
+  ///   flown; an assignment was moved,
   ///   belongs to a cancelled re-flight or was already re-flown; a pilot
   ///   retired; the group is not a regular group of the round, has flown, is
   ///   full or has a teammate (unless [allowNotIdeal]), or already has the
@@ -789,6 +791,7 @@ class ReFlightService {
         'group $group is locked; unlock it first',
       );
     }
+    await _requireFlown(context, round, group);
     for (final source in sources) {
       final participation = participations[source.contestParticipationId];
       if (participation == null) {
@@ -817,6 +820,25 @@ class ReFlightService {
           'the pilot\'s score is locked; unlock it first',
         );
       }
+    }
+  }
+
+  /// Refuses a re-flight of a group nobody has a score in yet: there is no
+  /// flight to fly again.
+  Future<void> _requireFlown(_Context context, Round round, int group) async {
+    final inGroup = context
+        .counting(await _rules.assignmentsOfRound(round))
+        .where((a) => a.group == group)
+        .toList();
+    final placeholders = {
+      for (final p
+          in await repository.scorePlaceholderRepository.listForAssignments(
+            inGroup.map((a) => a.id),
+          ))
+        p.assignmentId: p,
+    };
+    if (!inGroup.any((a) => _rules.hasFlown(a, placeholders))) {
+      throw ContestStateError('group_not_flown', 'group $group has not flown');
     }
   }
 
