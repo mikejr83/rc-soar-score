@@ -384,5 +384,82 @@
       "openSource": "Open Source"
     },
     "legal": "© {year} {companyName}, Mike Gardner. Web-Design: Mason Beard. Veröffentlichte Ergebnisse sind ein öffentliches Register. Um eine Punktzahl zu korrigieren, kontaktiere den Wetbewerbsleiter oder <link>fordere Support an</link>."
+  },
+  "docsLanding": {
+    "title": "Dokumentation und Hilfe",
+    "eyebrow": "<b>Docs</b> · Hilfe für Wetbewerbsleiter, Piloten und Zuschauer",
+    "lede": "Kurzführer für die drei Dinge, für die die Leute hierher kommen: einen Wetbewerb ausrichten, eine Punktzahl eingeben und ein Ergebnis finden.",
+    "gettingStarted": "Erste Schritte",
+    "gettingStartedItems": {
+      "watching": "<strong>Sehst du einen Wetbewerb?</strong> Du brauchst nichts. Öffne <link>Wetbewerbe</link>, finde die Veranstaltung und merke sie dir; die Adresse behält die Runde, die du dir ansiehst.",
+      "flying": "<strong>Fliegst du in einem mit?</strong> Dein Wetbewerbsleiter schickt dir einen Einladungslink per E-Mail oder als QR-Code am Platz. Öffne ihn auf deinem Telefon und behalte ihn; er führt dich das ganze Wochenende zurück zu deinen Runden. Kein Konto nötig.",
+      "running": "<strong>Leitest du einen?</strong> Melde dich in der Wetbewerbs-App an oder lade die Windows-App für einen Platz ohne Signal herunter. Lege den Wetbewerb an, füge Piloten hinzu, ziehe die Matrix, bewerte und veröffentliche."
+    },
+    "whereToGo": "Wohin?",
+    "faq": "Häufig gestellte Fragen",
+    "faqItems": {
+      "account": {
+        "q": "Brauche ich ein Konto, um Ergebnisse zu sehen?",
+        "a": "Nein. Veröffentlichte Wetbewerbe sind öffentliches Register und jeder kann sie lesen. Kontos sind für Wetbewerbsleiter, die ihre Daten online sichern wollen, und für Piloten, die von Wetbewerbsleitern gefunden werden oder ihre eigenen Platzierungen verfolgen wollen."
+      },
+      "notShown": {
+        "q": "Warum sagt ein Wetbewerb, er werde noch nicht angezeigt?",
+        "a": "Seine Ergebnisse stehen aus oder der Wetbewerbsleiter hat ihn als privat markiert. Der Wetbewerb erscheint, nachdem die Endplatzierung angekündigt wurde und der Wetbewerbsleiter die Ergebnisse veröffentlicht, oder 48 Stunden nach der letzten eingetragenen Punktzahl. Die Seite prüft alle 15 Minuten erneut."
+      },
+      "standings": {
+        "q": "Die Gesamtwertung bewegt sich nicht mehr, aber weiterhin kommen Rundenpunktzahlen. Warum?",
+        "a": "Der Wetbewerbsleiter hat die Gesamtergebnisse versteckt, meist vor den letzten Runden, um das Finale spannend zu halten. Die Wertung gefriert bei der Runde, in der sie versteckt wurde; die Fluggruppen-Punktzahlen aktualisieren sich weiter. Das Verstecken endet, wenn der Wetbewerbsleiter es abschaltet, der Wetbewerb abgeschlossen ist oder 24 Stunden vergangen sind."
+      },
+      "struckThrough": {
+        "q": "Was bedeutet eine durchgestrichene Rundenpunktzahl?",
+        "a": "Diese Runde wurde aus der Summe des Piloten gemäß den Drop-Regeln des Wetbewerbs gestrichen. In einer Fluggruppen-Tabelle ist eine durchgestrichene Punktzahl ein Flug, der durch einen Nachflug ersetzt wurde."
+      },
+      "lostInvitation": {
+        "q": "Ich habe meinen Einladungslink verloren.",
+        "a": "Bitte deinen Wetbewerbsleiter, ihn dir erneut zu senden. Der gleiche Link funktioniert weiter, bis der Wetbewerbsleiter einen neuen ausstellt, also ist der in deiner E-Mail oder Kamerarolle weiterhin gültig."
+      }
+    }
+  },
+  "docsCards": {
+    "external": "extern",
+    "audience": {
+      "director": "Wetbewerbsleiter",
+      "pilot": "Pilot",
+      "everyone": "Alle"
+    },
+    "topics": {
+      "register": {
+        "label": "Konto anlegen",
+        "description": "Registriere dich oder melde dich über die Wetbewerbs-App an."
+      },
+      "download": {
+        "label": "Offline-App herunterladen",
+        "description": "Die Windows-App, um einen Wetbewerb ohne Signal auszurichten."
+      },
+      "searchContests": {
+        "label": "Wetbewerbe suchen",
+        "description": "Aktuelle und abgeschlossene Wetbewerbe, neueste zuerst."
+      },
+      "gettingStarted": {
+        "label": "Start für Wetbewerbsleiter",
+        "description": "Lege einen Wetbewerb an, konfiguriere, ziehe die Matrix, bewerte und veröffentliche."
+      },
+      "participantScoring": {
+        "label": "Hilf mir, meine Punktzahl einzutragen",
+        "description": "Öffne deine Einladung, finde deine Runde und trage einen Flug ein."
+      },
+      "userAccounts": {
+        "label": "Brauche ich ein Konto?",
+        "description": "Wer braucht eines, wer nicht und wie man sich registriert."
+      },
+      "contestsAndScores": {
+        "label": "Wetbewerbe und Ergebnisse finden",
+        "description": "Suche einen Wetbewerb und lies die drei Ergebnisansichten."
+      },
+      "requestSupport": {
+        "label": "Support anfragen",
+        "description": "Fragen, Fehler und Funktionswünsche."
+      }
+    }
   }
 }
