@@ -12,6 +12,7 @@ import '../../services/scoring/scoring_row.dart';
 import '../../services/scoring/time_entry.dart';
 import '../matrix/matrix_colors.dart';
 import '../matrix/team_badge.dart';
+import 'menu_label.dart';
 import 'score_entry_panel.dart';
 import 'focus_step.dart';
 import '../../services/scoring/score_grid_options.dart';
@@ -33,6 +34,7 @@ class ScoreRowActions {
     required this.onDiscard,
     required this.onRetire,
     required this.onReinstate,
+    required this.onSelectReFlight,
     this.onReFlightDetails,
   });
 
@@ -58,6 +60,9 @@ class ScoreRowActions {
 
   /// Takes a retirement back, after asking.
   final VoidCallback onReinstate;
+
+  /// Starts awarding the pilot a re-flight.
+  final VoidCallback onSelectReFlight;
 
   /// Opens the pilot's round with its re-flights; `null` when the pilot has
   /// no re-flight in this round.
@@ -88,6 +93,8 @@ class ScoreRowTile extends StatefulWidget {
     this.theirs,
     this.focusField,
     this.retireBlocked,
+    this.reFlyBlocked,
+    this.movedFrom,
     this.markSkip,
   });
 
@@ -125,6 +132,13 @@ class ScoreRowTile extends StatefulWidget {
 
   /// Why the pilot cannot be retired or reinstated now, or null.
   final String? retireBlocked;
+
+  /// Why the pilot cannot be selected for a re-flight now, or null.
+  final ReFlyRowBlock? reFlyBlocked;
+
+  /// The name of the group the pilot was moved from for this re-flight, or
+  /// null for any other flight.
+  final String? movedFrom;
 
   /// Why Mark official cannot be used on this row now, or null when it can
   /// (see `ScoringController.markOfficialSkip`).
@@ -1105,6 +1119,17 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     );
   }
 
+  String? _reFlyNote(AppLocalizations words) => switch (widget.reFlyBlocked) {
+    ReFlyRowBlock.contestCompleted => words.reFlyNoteCompleted,
+    ReFlyRowBlock.administrationLocked => words.reFlyNoteAdminLocked,
+    ReFlyRowBlock.locked => words.reFlyNoteLocked,
+    ReFlyRowBlock.retired => words.reFlyRetiredNote,
+    ReFlyRowBlock.alreadyGranted => words.reFlyRowNoteGranted,
+    ReFlyRowBlock.notFlown => words.reFlyNoteNotFlown,
+    ReFlyRowBlock.scoreLocked => words.reFlyRowNoteScoreLocked,
+    null => null,
+  };
+
   Widget _menuCell(BuildContext context) {
     final row = widget.row;
     final words = AppLocalizations.of(context);
@@ -1121,6 +1146,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
           icon: const Icon(Icons.more_vert),
           onSelected: (value) => switch (value) {
             'history' => widget.actions.onHistory(),
+            'select-reflight' => widget.actions.onSelectReFlight(),
             'reflight' => widget.actions.onReFlightDetails?.call(),
             'discard' => widget.actions.onDiscard(),
             'retire' => widget.actions.onRetire(),
@@ -1139,6 +1165,19 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
                 value: 'reflight',
                 child: Text(words.scoreReFlightDetailsMenu),
               ),
+            PopupMenuItem<String>(
+              key: const ValueKey('menu-select-reflight'),
+              value: 'select-reflight',
+              enabled: widget.reFlyBlocked == null,
+              child: MenuLabel(
+                label: words.reFlyRowMenu,
+                note: _reFlyNote(words),
+                noteKey: const ValueKey('menu-select-reflight-note'),
+                locked:
+                    widget.reFlyBlocked == ReFlyRowBlock.locked ||
+                    widget.reFlyBlocked == ReFlyRowBlock.scoreLocked,
+              ),
+            ),
             if (row.isEntered &&
                 !row.retired &&
                 !row.isLocked &&
@@ -1250,6 +1289,25 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
+                  ),
+                if (widget.movedFrom case final from?)
+                  Row(
+                    key: ValueKey(_k('moved-from')),
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.replay,
+                        size: 14,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const SizedBox(width: 4),
+                      Flexible(
+                        child: Text(
+                          words.reFlyMovedMark(from),
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ),
+                    ],
                   ),
               ],
             ),

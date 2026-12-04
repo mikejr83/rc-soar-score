@@ -288,7 +288,7 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
                         title: words.reFlyFailedTitle,
                         text: failure.retryable
                             ? words.reFlyUnreachableBody(failure.message)
-                            : words.reFlyFailedBody(_sentence(failure.message)),
+                            : words.reFlyFailedBody(failure.sentence),
                         actionLabel: failure.retryable
                             ? words.reFlyTryAgain
                             : words.reFlyReload,
@@ -386,14 +386,6 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
         ),
       ],
     );
-  }
-
-  /// [message] ending as a sentence, so more text can follow it.
-  static String _sentence(String message) {
-    final trimmed = message.trim();
-    if (trimmed.isEmpty) return trimmed;
-    final capital = trimmed[0].toUpperCase() + trimmed.substring(1);
-    return RegExp(r'[.!?]$').hasMatch(capital) ? capital : '$capital.';
   }
 
   Widget _pilotRow(

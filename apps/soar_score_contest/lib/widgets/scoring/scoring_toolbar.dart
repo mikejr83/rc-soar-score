@@ -7,6 +7,7 @@ import '../../services/workspace/next_step/next_step_text.dart';
 import '../../services/scoring/scoring_page_data.dart';
 import 'completeness_menu.dart';
 import 'group_name.dart';
+import 'menu_label.dart';
 
 /// Round and group navigation on the left; on the right the group menu,
 /// Score check and one primary action that follows the state of the group.
@@ -294,9 +295,10 @@ class ScoringToolbar extends StatelessWidget {
               key: const ValueKey('menu-refly-group'),
               value: 'refly-group',
               enabled: round != null && reFlyBlock == null,
-              child: _MenuLabel(
+              child: MenuLabel(
                 label: words.reFlyGroupMenu,
                 note: reFlyNote,
+                noteKey: const ValueKey('menu-refly-note'),
                 locked:
                     reFlyBlock == ReFlyBlock.locked ||
                     reFlyBlock == ReFlyBlock.scoresLocked,
@@ -408,48 +410,6 @@ class ScoringToolbar extends StatelessWidget {
             ),
         ],
       ),
-    );
-  }
-}
-
-/// A menu entry with the reason it is off beneath its label.
-class _MenuLabel extends StatelessWidget {
-  const _MenuLabel({required this.label, this.note, this.locked = false});
-
-  final String label;
-  final String? note;
-  final bool locked;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final note = this.note;
-    if (note == null) return Text(label);
-    final color = theme.colorScheme.onSurfaceVariant;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              locked ? Icons.lock_outline : Icons.info_outline,
-              size: 16,
-              color: color,
-            ),
-            const SizedBox(width: 4),
-            Flexible(
-              child: Text(
-                note,
-                key: const ValueKey('menu-refly-note'),
-                style: theme.textTheme.bodySmall?.copyWith(color: color),
-              ),
-            ),
-          ],
-        ),
-      ],
     );
   }
 }

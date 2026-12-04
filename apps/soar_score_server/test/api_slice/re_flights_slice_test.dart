@@ -118,7 +118,24 @@ void _tests(SliceBackend backend) {
 
   tearDown(() => api.close());
 
+  /// Scores the last pilot of group 1 of round 1, so the group has flown.
+  Future<void> fly() => api.expectOk(
+    'POST',
+    '/contests/$_contestId/assignments/${groupOne().last['id']}/scores',
+    status: 201,
+    body: {
+      'client_mutation_id': 'flown',
+      'base_score_revision': 0,
+      'components': {
+        'time_flown': 540,
+        'launch_height': 200,
+        'landing': 'points_50',
+      },
+    },
+  );
+
   test('re-flies a group once and lists the re-flight', () async {
+    await fly();
     const id = '019c0000-0000-7000-8000-000000000701';
     final path = '/contests/$_contestId/re-flights/group';
     final created = await api.expectOk(
@@ -140,6 +157,62 @@ void _tests(SliceBackend backend) {
         .cast<Map<String, Object?>>()
         .where((a) => a['re_flight_id'] == id);
     expect(flights, hasLength(groupOne().length));
+  });
+
+  test('refuses to move a pilot whose group has not flown', () async {
+    final answer = await api.send(
+      'POST',
+      '/contests/$_contestId/re-flights/move',
+      body: {
+        'id': '019c0000-0000-7000-8000-000000000721',
+        'source_assignment_id': groupOne().first['id'],
+        'target_group': 2,
+        'reason': 'Mid-air',
+        'allow_not_ideal': true,
+      },
+    );
+    expect(answer.status, 409);
+    expect('${answer.body}', contains('group_not_flown'));
+  });
+
+  test('lists the groups a pilot can move to and moves once', () async {
+    await fly();
+    final source = groupOne().first;
+    final targetsPath =
+        '/contests/$_contestId/re-flights/move-targets'
+        '?assignment_id=${source['id']}';
+    final listed = await api.expectOk('GET', targetsPath);
+    final targets = (listed['targets']! as List).cast<Map<String, Object?>>();
+    expect(targets.map((t) => t['group']), [1, 2]);
+    expect(targets[0]['fit'], 'blocked');
+    // The other group is as large as the draw made any group.
+    expect(targets[1]['fit'], 'notIdeal');
+    expect(targets[1]['code'], 'group_full');
+    expect(targets[1]['pilots'], 2);
+    expect(targets[1]['capacity'], 2);
+
+    const id = '019c0000-0000-7000-8000-000000000711';
+    final path = '/contests/$_contestId/re-flights/move';
+    final body = <String, Object?>{
+      'id': id,
+      'source_assignment_id': source['id'],
+      'target_group': 2,
+      'reason': 'Mid-air',
+    };
+    expect((await api.send('POST', path, body: body)).status, 409);
+
+    final accepted = {...body, 'allow_not_ideal': true};
+    final created = await api.expectOk(
+      'POST',
+      path,
+      status: 201,
+      body: accepted,
+    );
+    expect(created['type'], 'MoveToGroup');
+    expect(created['flown_group'], 2);
+    await api.expectOk('POST', path, status: 201, body: accepted);
+    final list = await api.expectOk('GET', '/contests/$_contestId/re-flights');
+    expect(list['re_flights'], hasLength(1));
   });
 
   test('refuses a pilot of another group and a blank reason', () async {

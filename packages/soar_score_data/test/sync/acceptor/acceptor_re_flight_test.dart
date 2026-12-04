@@ -92,6 +92,14 @@ void _tests(Backend backend) {
     contestId = await harness.drawContestOnClient();
     scope = core.ContestScopeKey(contestId);
     await harness.uploadAll(contestId);
+    // The group re-flown in these tests has flown.
+    final matrix = await MatrixService(harness.clientRepository)
+        .current(contestId);
+    final round = matrix.rounds.firstWhere((r) => r.ordinal == 1);
+    await officialOnClient(
+      matrix.assignments.firstWhere((a) => a.scheduledRoundId == round.id),
+    );
+    await syncAll();
   });
 
   tearDown(() => harness.close());
@@ -251,6 +259,12 @@ void _tests(Backend backend) {
       );
       await harness.acknowledge(directorSent, directorOut.results);
 
+      final matrix = await MatrixService(harness.clientRepository)
+          .current(contestId);
+      final round = matrix.rounds.firstWhere((r) => r.ordinal == 1);
+      await officialOnClient(
+        matrix.assignments.firstWhere((a) => a.scheduledRoundId == round.id),
+      );
       final reFlight = await reflyOnClient();
       for (final flight in await flightsOf(
         harness.clientRepository,

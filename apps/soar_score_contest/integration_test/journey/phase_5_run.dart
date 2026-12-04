@@ -344,6 +344,28 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
     timeout: _longStep,
   );
 
+  // Nothing is stored, for the same reason as the whole-group re-fly below.
+  await journey.step(
+    'Round 2: a pilot is selected for a re-flight and the move is left',
+    () => inContest(() async {
+      await openRoundGroup(tester, 2, 1);
+      await tapVisible(
+        tester,
+        find.byWidgetPredicate((widget) {
+          final key = widget.key;
+          return key is ValueKey<String> && key.value.startsWith('row-menu-');
+        }).first,
+      );
+      await pumpUntilFound(tester, _key('menu-select-reflight'));
+      await tapVisible(tester, _key('menu-select-reflight'));
+      await pumpUntilFound(tester, _key('refly-move-group'));
+      expect(find.text(AppLocalizationsEn().reFlyMoveHelp), findsOneWidget);
+      await tapVisible(tester, _key('refly-move-cancel'));
+      await pumpUntilGone(tester, _key('refly-move-dialog'));
+    }),
+    timeout: _longStep,
+  );
+
   await journey.step(
     'Workspace mid-run: progress tiles, attention and the links to Scoring',
     () => inContest(() async {

@@ -7376,6 +7376,120 @@ abstract class AppLocalizations {
   /// **'Loading the group…'**
   String get reFlyLoading;
 
+  /// Body of the move dialog. The name is the pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will fly again in the group you choose, within round {round}. Only groups that haven’t flown are listed.'**
+  String reFlyMoveBody(String name, int round);
+
+  /// Button that moves the pilot into the chosen group.
+  ///
+  /// In en, this message translates to:
+  /// **'Move pilot'**
+  String get reFlyMoveConfirm;
+
+  /// Message after the move. The name is the pilot, the group its letter.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} moved to Group {group} for a re-flight.'**
+  String reFlyMoveDone(String name, String group);
+
+  /// Title of the error when a move fails.
+  ///
+  /// In en, this message translates to:
+  /// **'The pilot wasn’t moved'**
+  String get reFlyMoveFailedTitle;
+
+  /// Reason a group is not ideal: no open place.
+  ///
+  /// In en, this message translates to:
+  /// **'Full: {count} of {max} places taken'**
+  String reFlyMoveFull(int count, int max);
+
+  /// Label of the group choice in the move dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get reFlyMoveGroupLabel;
+
+  /// A group offered in the move dialog. The group is its letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Group {group}'**
+  String reFlyMoveGroupOption(String group);
+
+  /// Help under the group choice in the move dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups marked Not ideal can still be chosen.'**
+  String get reFlyMoveHelp;
+
+  /// Label of the lane choice in the move dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Lane'**
+  String get reFlyMoveLaneLabel;
+
+  /// Shown in the move dialog when the groups cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'The groups couldn’t be loaded'**
+  String get reFlyMoveLoadFailed;
+
+  /// Spoken label while the move dialog reads the groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for groups'**
+  String get reFlyMoveLoading;
+
+  /// Shown in the move dialog when there is no group to choose. The name is the pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'No group in this round can take {name} for a re-flight.'**
+  String reFlyMoveNone(String name);
+
+  /// Mark of a group that can be chosen but is full or has a teammate of the pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'Not ideal'**
+  String get reFlyMoveNotIdeal;
+
+  /// Under a group that can take the pilot: how full it is.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} places taken · hasn’t flown'**
+  String reFlyMovePlaces(int count, int max);
+
+  /// Reason stored with a re-flight that moves a pilot into another group.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-flight granted'**
+  String get reFlyMoveReason;
+
+  /// Reason a group is not ideal: pilots of the same team fly in it. Names are comma separated.
+  ///
+  /// In en, this message translates to:
+  /// **'Teammate in this group: {names}'**
+  String reFlyMoveTeammate(String names);
+
+  /// Title of the dialog that moves a pilot into another group to fly again.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the group'**
+  String get reFlyMoveTitle;
+
+  /// Why a group is not ideal.
+  ///
+  /// In en, this message translates to:
+  /// **'Not ideal: {reason}'**
+  String reFlyMoveWhy(String reason);
+
+  /// Mark on the row of a pilot moved into a group to fly again. The group is the letter or name of the group they came from.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-Flight from Group {group}'**
+  String reFlyMovedMark(String group);
+
   /// Note under the disabled re-fly menu item when contest administration is locked.
   ///
   /// In en, this message translates to:
@@ -7454,6 +7568,24 @@ abstract class AppLocalizations {
   /// **'Retired, so no re-flight can be granted'**
   String get reFlyRetiredNote;
 
+  /// Item of a pilot row menu on the scoring page that starts awarding that pilot a re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Select for Re-flight…'**
+  String get reFlyRowMenu;
+
+  /// Note under the disabled item when another flight already re-flies this one.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-Flight already granted'**
+  String get reFlyRowNoteGranted;
+
+  /// Note under the disabled item when this pilot’s score is locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock the pilot’s score first'**
+  String get reFlyRowNoteScoreLocked;
+
   /// Why the switch of a pilot with a locked score is disabled.
   ///
   /// In en, this message translates to:
@@ -7471,6 +7603,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The group is still being created. Wait for it to finish.'**
   String get reFlyStillCreating;
+
+  /// Message when the director tries to leave the scoring page or close the app while a move has not finished.
+  ///
+  /// In en, this message translates to:
+  /// **'The pilot is still being moved. Wait for it to finish.'**
+  String get reFlyStillMoving;
 
   /// Banner button that sends the create request again.
   ///

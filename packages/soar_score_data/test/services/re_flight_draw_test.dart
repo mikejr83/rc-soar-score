@@ -40,6 +40,26 @@ void _tests(Backend backend) {
       );
       round = (await MatrixService(repository).current(contestId)).rounds
           .firstWhere((r) => r.ordinal == 1);
+      // Both groups have flown: only a flown group's pilot can claim.
+      final rows = await repository.matrixAssignmentRepository.listLiveForRound(
+        round.id,
+      );
+      for (final group in [1, 2]) {
+        final last = rows.lastWhere((a) => a.group == group);
+        await ScoresService(repository).enterOfficialScore(
+          contestId,
+          last.id,
+          clientMutationId: 'flown-${mutations++}',
+          baseScoreRevision: 0,
+          components: const {
+            'time_flown': 540,
+            'launch_height': 200,
+            'landing': 'points_50',
+          },
+          actorId: actor,
+          metadata: meta(),
+        );
+      }
     }
 
     Future<List<core.MatrixAssignment>> groupOf(int group) async {
@@ -756,12 +776,12 @@ void _tests(Backend backend) {
         () async {
           final id = await fullDraw();
           final claimant = (await groupOf(1)).first;
-          await service.moveToGroup(
+          await service.reflyGroup(
             contestId,
             id: core.Id.create(),
-            sourceAssignmentIds: [claimant.id],
-            targetGroup: 2,
-            allowNotIdeal: true,
+            roundId: round.id,
+            group: 1,
+            awardedParticipationIds: {claimant.contestParticipationId},
             reason: 'Another way',
             actorId: actor,
             metadata: meta(),

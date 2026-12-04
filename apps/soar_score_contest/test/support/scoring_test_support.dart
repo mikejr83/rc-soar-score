@@ -85,6 +85,79 @@ class ScoringServer {
   /// When set, a re-fly request waits for this before it is answered.
   Completer<void>? holdReFly;
 
+  /// What `GET /re-flights/move-targets` answers.
+  List<ReFlightMoveTargetView> moveTargets = const [
+    ReFlightMoveTargetView(
+      group: 2,
+      fit: ReFlightMoveFit.open,
+      pilots: 2,
+      capacity: 3,
+    ),
+  ];
+
+  /// The bodies of the move requests received.
+  final moveRequests = <Map<String, dynamic>>[];
+
+  /// Answers a move request with this status and the server's refusal.
+  int moveStatus = 201;
+
+  /// When set, a move request waits for this before it is answered.
+  Completer<void>? holdMove;
+
+  /// Adds a ready re-flight that moves [pilot] of round [round] into
+  /// [group]: its record and the pilot's flight there.
+  ReFlight seedMove(int round, int pilot, int group, {Id? id, int? lane}) {
+    final matrix = matrixServer.matrix!;
+    final source = matrix.assignments.firstWhere(
+      (a) => a.id == scoringAssignmentId(round, pilot),
+    );
+    final reFlight = ReFlight(
+      id: id ?? Id.create(),
+      contestId: source.contestId,
+      creditedRoundId: source.creditedRoundId,
+      sourceRoundId: source.scheduledRoundId,
+      sourceGroup: source.group,
+      type: ReFlightType.moveToGroup,
+      sequence: 1,
+      status: ReFlightStatus.readyToFly,
+      reason: 'Re-flight granted',
+      scheduledRoundId: source.scheduledRoundId,
+      flownGroup: group,
+      configRevisionId: _setBy,
+      createdBy: _setBy,
+      createdAt: DateTime.utc(2026, 10, 17, 16),
+      groupFinalizedBy: _setBy,
+      groupFinalizedAt: DateTime.utc(2026, 10, 17, 16),
+    );
+    matrixServer.reFlights.add(reFlight);
+    matrixServer.matrix = CurrentMatrix(
+      revision: matrix.revision,
+      rounds: matrix.rounds,
+      groups: matrix.groups,
+      assignments: [
+        ...matrix.assignments,
+        MatrixAssignment(
+          id: Id.create(),
+          contestId: source.contestId,
+          matrixRevisionId: source.matrixRevisionId,
+          contestParticipationId: source.contestParticipationId,
+          scheduledRoundId: source.scheduledRoundId,
+          creditedRoundId: source.creditedRoundId,
+          group: group,
+          lane: lane,
+          flightSequence: source.flightSequence + 1,
+          assignmentType: AssignmentType.reflight,
+          sourceAssignmentId: source.id,
+          reFlightId: reFlight.id,
+          actorId: _setBy,
+          reason: reFlight.reason,
+          createdAt: DateTime.utc(2026, 10, 17, 16),
+        ),
+      ],
+    );
+    return reFlight;
+  }
+
   /// Adds a ready re-flight of [group] of round [round] to the contest: its
   /// record, its group and one flight for every pilot of the group, of whom
   /// [claimants] (participations) were granted it.
@@ -944,6 +1017,47 @@ class ScoringServer {
       final (status, answer) = _enter(assignmentId, body);
       return _json(answer, status);
     }
+    if (request.method == 'GET' && path.endsWith('/re-flights/move-targets')) {
+      return _json({
+        'targets': [for (final target in moveTargets) target.toJson()],
+      });
+    }
+    if (request.method == 'POST' && path.endsWith('/re-flights/move')) {
+      final body = jsonDecode(request.body) as Map<String, dynamic>;
+      moveRequests.add(body);
+      await holdMove?.future;
+      if (offlineOnEntry) {
+        throw http.ClientException('offline', request.url);
+      }
+      if (moveStatus != 201) {
+        return _json({
+          'error': {
+            'code': 'group_already_flown',
+            'message': 'group 2 has flown',
+          },
+        }, moveStatus);
+      }
+      final source = matrixServer.matrix!.assignments.firstWhere(
+        (a) => a.id.value == body['source_assignment_id'],
+      );
+      final round = matrixServer.matrix!.rounds.firstWhere(
+        (r) => r.id == source.scheduledRoundId,
+      );
+      final pilot = [
+        1,
+        2,
+        3,
+        4,
+      ].firstWhere((n) => scoringAssignmentId(round.ordinal, n) == source.id);
+      final reFlight = seedMove(
+        round.ordinal,
+        pilot,
+        body['target_group'] as int,
+        id: Id.parse(body['id'] as String),
+        lane: body['lane'] as int?,
+      );
+      return _json(reFlight.toJson(), 201);
+    }
     if (request.method == 'POST' && path.endsWith('/re-flights/group')) {
       final body = jsonDecode(request.body) as Map<String, dynamic>;
       reFlyRequests.add(body);
@@ -995,6 +1109,7 @@ Future<void> pumpScoringPage(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final reFlightGuard = UnsavedChangesGuard();
+  final scoringGuard = UnsavedChangesGuard();
   final router = GoRouter(
     initialLocation: contestScoringPath(
       matrixContestId,
@@ -1010,6 +1125,7 @@ Future<void> pumpScoringPage(
               contestId: matrixContestId,
               round: int.tryParse(state.uri.queryParameters['round'] ?? ''),
               group: int.tryParse(state.uri.queryParameters['group'] ?? ''),
+              guard: scoringGuard,
             ),
           );
           final framed = railWidth == 0
@@ -1029,6 +1145,7 @@ Future<void> pumpScoringPage(
                   child: framed,
                 );
         },
+        onExit: (context, state) => scoringGuard.confirmLeave(),
       ),
       GoRoute(
         path: '${contestScoringPath(matrixContestId)}/re-flight',

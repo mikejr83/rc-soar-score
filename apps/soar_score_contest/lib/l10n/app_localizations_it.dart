@@ -5107,6 +5107,82 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reFlyLoading => 'Caricamento del gruppo…';
 
   @override
+  String reFlyMoveBody(String name, int round) {
+    return '$name volerà di nuovo nel gruppo che scegli, all\'interno della manche $round. Vengono elencati solo i gruppi che non hanno ancora volato.';
+  }
+
+  @override
+  String get reFlyMoveConfirm => 'Sposta il pilota';
+
+  @override
+  String reFlyMoveDone(String name, String group) {
+    return '$name spostato nel Gruppo $group per una ripetizione.';
+  }
+
+  @override
+  String get reFlyMoveFailedTitle => 'Il pilota non è stato spostato';
+
+  @override
+  String reFlyMoveFull(int count, int max) {
+    return 'Completo: $count di $max posti occupati';
+  }
+
+  @override
+  String get reFlyMoveGroupLabel => 'Gruppo';
+
+  @override
+  String reFlyMoveGroupOption(String group) {
+    return 'Gruppo $group';
+  }
+
+  @override
+  String get reFlyMoveHelp =>
+      'I gruppi contrassegnati come Non ideale possono comunque essere selezionati.';
+
+  @override
+  String get reFlyMoveLaneLabel => 'Corsia';
+
+  @override
+  String get reFlyMoveLoadFailed => 'Impossibile caricare i gruppi';
+
+  @override
+  String get reFlyMoveLoading => 'Ricerca dei gruppi';
+
+  @override
+  String reFlyMoveNone(String name) {
+    return 'Nessun gruppo in questa manche può accogliere $name per una ripetizione.';
+  }
+
+  @override
+  String get reFlyMoveNotIdeal => 'Non ideale';
+
+  @override
+  String reFlyMovePlaces(int count, int max) {
+    return '$count di $max posti occupati · non ha ancora volato';
+  }
+
+  @override
+  String get reFlyMoveReason => 'Ripetizione concessa';
+
+  @override
+  String reFlyMoveTeammate(String names) {
+    return 'Compagno di squadra in questo gruppo: $names';
+  }
+
+  @override
+  String get reFlyMoveTitle => 'Seleziona il gruppo';
+
+  @override
+  String reFlyMoveWhy(String reason) {
+    return 'Non ideale: $reason';
+  }
+
+  @override
+  String reFlyMovedMark(String group) {
+    return 'Ripetizione dal Gruppo $group';
+  }
+
+  @override
   String get reFlyNoteAdminLocked => 'Sblocca prima l\'amministrazione';
 
   @override
@@ -5155,6 +5231,15 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ritirato, quindi non può essere concessa la ripetizione';
 
   @override
+  String get reFlyRowMenu => 'Seleziona per la ripetizione…';
+
+  @override
+  String get reFlyRowNoteGranted => 'Ripetizione già concessa';
+
+  @override
+  String get reFlyRowNoteScoreLocked => 'Sblocca prima il punteggio del pilota';
+
+  @override
   String get reFlyScoreLockedNote =>
       'Punteggio bloccato. Sbloccalo per concedere una ripetizione';
 
@@ -5164,6 +5249,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get reFlyStillCreating =>
       'Il gruppo è ancora in fase di creazione. Attendi il completamento.';
+
+  @override
+  String get reFlyStillMoving =>
+      'Il pilota è ancora in fase di spostamento. Attendi che l\'operazione si completi.';
 
   @override
   String get reFlyTryAgain => 'Riprova';

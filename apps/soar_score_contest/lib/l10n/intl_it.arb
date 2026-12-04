@@ -6802,6 +6802,155 @@
   "@reFlyStillCreating": {
     "description": "Message when the director tries to leave the re-flight page or close the app while Create group has not finished."
   },
+  "reFlyMoveBody": "{name} volerà di nuovo nel gruppo che scegli, all'interno della manche {round}. Vengono elencati solo i gruppi che non hanno ancora volato.",
+  "@reFlyMoveBody": {
+    "description": "Body of the move dialog. The name is the pilot.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyMoveConfirm": "Sposta il pilota",
+  "@reFlyMoveConfirm": {
+    "description": "Button that moves the pilot into the chosen group."
+  },
+  "reFlyMoveDone": "{name} spostato nel Gruppo {group} per una ripetizione.",
+  "@reFlyMoveDone": {
+    "description": "Message after the move. The name is the pilot, the group its letter.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyMoveFailedTitle": "Il pilota non è stato spostato",
+  "@reFlyMoveFailedTitle": {
+    "description": "Title of the error when a move fails."
+  },
+  "reFlyMoveFull": "Completo: {count} di {max} posti occupati",
+  "@reFlyMoveFull": {
+    "description": "Reason a group is not ideal: no open place.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyMoveGroupLabel": "Gruppo",
+  "@reFlyMoveGroupLabel": {
+    "description": "Label of the group choice in the move dialog."
+  },
+  "reFlyMoveGroupOption": "Gruppo {group}",
+  "@reFlyMoveGroupOption": {
+    "description": "A group offered in the move dialog. The group is its letter.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyMoveHelp": "I gruppi contrassegnati come Non ideale possono comunque essere selezionati.",
+  "@reFlyMoveHelp": {
+    "description": "Help under the group choice in the move dialog."
+  },
+  "reFlyMoveLaneLabel": "Corsia",
+  "@reFlyMoveLaneLabel": {
+    "description": "Label of the lane choice in the move dialog."
+  },
+  "reFlyMoveLoadFailed": "Impossibile caricare i gruppi",
+  "@reFlyMoveLoadFailed": {
+    "description": "Shown in the move dialog when the groups cannot be read."
+  },
+  "reFlyMoveLoading": "Ricerca dei gruppi",
+  "@reFlyMoveLoading": {
+    "description": "Spoken label while the move dialog reads the groups."
+  },
+  "reFlyMoveNone": "Nessun gruppo in questa manche può accogliere {name} per una ripetizione.",
+  "@reFlyMoveNone": {
+    "description": "Shown in the move dialog when there is no group to choose. The name is the pilot.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyMoveNotIdeal": "Non ideale",
+  "@reFlyMoveNotIdeal": {
+    "description": "Mark of a group that can be chosen but is full or has a teammate of the pilot."
+  },
+  "reFlyMovePlaces": "{count} di {max} posti occupati · non ha ancora volato",
+  "@reFlyMovePlaces": {
+    "description": "Under a group that can take the pilot: how full it is.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyMoveReason": "Ripetizione concessa",
+  "@reFlyMoveReason": {
+    "description": "Reason stored with a re-flight that moves a pilot into another group."
+  },
+  "reFlyMoveTeammate": "Compagno di squadra in questo gruppo: {names}",
+  "@reFlyMoveTeammate": {
+    "description": "Reason a group is not ideal: pilots of the same team fly in it. Names are comma separated.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyMoveTitle": "Seleziona il gruppo",
+  "@reFlyMoveTitle": {
+    "description": "Title of the dialog that moves a pilot into another group to fly again."
+  },
+  "reFlyMoveWhy": "Non ideale: {reason}",
+  "@reFlyMoveWhy": {
+    "description": "Why a group is not ideal.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyMovedMark": "Ripetizione dal Gruppo {group}",
+  "@reFlyMovedMark": {
+    "description": "Mark on the row of a pilot moved into a group to fly again. The group is the letter or name of the group they came from.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyRowMenu": "Seleziona per la ripetizione…",
+  "@reFlyRowMenu": {
+    "description": "Item of a pilot row menu on the scoring page that starts awarding that pilot a re-flight."
+  },
+  "reFlyRowNoteGranted": "Ripetizione già concessa",
+  "@reFlyRowNoteGranted": {
+    "description": "Note under the disabled item when another flight already re-flies this one."
+  },
+  "reFlyRowNoteScoreLocked": "Sblocca prima il punteggio del pilota",
+  "@reFlyRowNoteScoreLocked": {
+    "description": "Note under the disabled item when this pilot’s score is locked."
+  },
+  "reFlyStillMoving": "Il pilota è ancora in fase di spostamento. Attendi che l'operazione si completi.",
+  "@reFlyStillMoving": {
+    "description": "Message when the director tries to leave the scoring page or close the app while a move has not finished."
+  },
   "reFlyLeaveTitle": "Lasciare senza creare il gruppo?",
   "@reFlyLeaveTitle": {
     "description": "Title of the question when leaving the re-flight page with choices made."
