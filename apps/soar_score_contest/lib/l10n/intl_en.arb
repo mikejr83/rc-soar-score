@@ -5681,6 +5681,9 @@
   "@reFlySelectionTitle": {
     "description": "Title of the page that sets up a re-flight group."
   },
+  "@reFlyStillCreating": {
+    "description": "Message when the director tries to leave the re-flight page or close the app while Create group has not finished."
+  },
   "@reFlyTryAgain": {
     "description": "Banner button that sends the create request again."
   },
@@ -11768,6 +11771,7 @@
   "reFlyRetiredNote": "Retired, so no re-flight can be granted",
   "reFlyScoreLockedNote": "Score locked. Unlock it to grant a re-flight",
   "reFlySelectionTitle": "Re-Flight Group Selection",
+  "reFlyStillCreating": "The group is still being created. Wait for it to finish.",
   "reFlyTryAgain": "Try again",
   "reFlyUnavailableTitle": "This group can’t be re-flown",
   "reFlyUnreachableBody": "{reason} Your choices are kept. Try again.",

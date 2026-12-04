@@ -12908,5 +12908,9 @@
   "reFlyScoreLockedNote": "Punktzahl gesperrt. Entsperren, um eine Wiederholung zu gewähren",
   "@reFlyScoreLockedNote": {
     "description": "Why the switch of a pilot with a locked score is disabled."
+  },
+  "reFlyStillCreating": "Die Gruppe wird noch erstellt. Warten Sie, bis der Vorgang abgeschlossen ist.",
+  "@reFlyStillCreating": {
+    "description": "Message when the director tries to leave the re-flight page or close the app while Create group has not finished."
   }
 }

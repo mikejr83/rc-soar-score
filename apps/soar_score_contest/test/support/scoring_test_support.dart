@@ -82,6 +82,9 @@ class ScoringServer {
   /// Answers a re-fly request with this status and the server's refusal.
   int reFlyStatus = 201;
 
+  /// When set, a re-fly request waits for this before it is answered.
+  Completer<void>? holdReFly;
+
   /// Adds a ready re-flight of [group] of round [round] to the contest: its
   /// record, its group and one flight for every pilot of the group, of whom
   /// [claimants] (participations) were granted it.
@@ -944,6 +947,7 @@ class ScoringServer {
     if (request.method == 'POST' && path.endsWith('/re-flights/group')) {
       final body = jsonDecode(request.body) as Map<String, dynamic>;
       reFlyRequests.add(body);
+      await holdReFly?.future;
       if (offlineOnEntry) {
         throw http.ClientException('offline', request.url);
       }

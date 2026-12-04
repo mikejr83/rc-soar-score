@@ -7466,6 +7466,12 @@ abstract class AppLocalizations {
   /// **'Re-Flight Group Selection'**
   String get reFlySelectionTitle;
 
+  /// Message when the director tries to leave the re-flight page or close the app while Create group has not finished.
+  ///
+  /// In en, this message translates to:
+  /// **'The group is still being created. Wait for it to finish.'**
+  String get reFlyStillCreating;
+
   /// Banner button that sends the create request again.
   ///
   /// In en, this message translates to:

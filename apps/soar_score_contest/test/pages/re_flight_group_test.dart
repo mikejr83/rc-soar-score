@@ -1,6 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_contest/l10n/app_localizations_en.dart';
+import 'package:soar_score_contest/router.dart';
+import 'package:soar_score_contest/widgets/unsaved_changes_guard.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../support/matrix_test_support.dart';
@@ -181,6 +186,46 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(_l10n.reFlySelectionTitle), findsNothing);
     });
+
+    for (final status in [201, 409]) {
+      testWidgets('stays while a create answered $status is pending', (
+        tester,
+      ) async {
+        final hold = Completer<void>();
+        final server = _flown()
+          ..reFlyStatus = status
+          ..holdReFly = hold;
+        await pumpScoringPage(tester, server, round: 1, group: 1);
+        await _openPage(tester);
+        await tester.tap(_key('refly-grant-Ann Lee'));
+        await tester.pumpAndSettle();
+        await tester.tap(_key('wizard-primary'));
+        await tester.pump();
+
+        GoRouter.of(tester.element(find.text(_l10n.reFlySelectionTitle)))
+            .go(contestScoringPath(matrixContest().id.value));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+
+        expect(find.text(_l10n.reFlyStillCreating), findsOneWidget);
+        expect(find.text(_l10n.reFlyLeaveTitle), findsNothing);
+        expect(find.text(_l10n.reFlySelectionTitle), findsOneWidget);
+        expect(await UnsavedChangesGuard.confirmCloseAll(), isFalse);
+
+        hold.complete();
+        await tester.pumpAndSettle();
+
+        expect(find.text(_l10n.reFlyStillCreating), findsNothing);
+        expect(
+          find.text(_l10n.reFlySelectionTitle),
+          status == 201 ? findsNothing : findsOneWidget,
+        );
+        expect(
+          find.text(_l10n.reFlyFailedTitle),
+          status == 201 ? findsNothing : findsOneWidget,
+        );
+      });
+    }
 
     testWidgets('leaves at once when nothing was chosen', (tester) async {
       await pumpScoringPage(tester, _flown(), round: 1, group: 1);

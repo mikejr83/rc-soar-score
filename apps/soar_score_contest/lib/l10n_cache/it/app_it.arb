@@ -12908,5 +12908,9 @@
   "reFlyScoreLockedNote": "Punteggio bloccato. Sbloccalo per concedere una ripetizione",
   "@reFlyScoreLockedNote": {
     "description": "Why the switch of a pilot with a locked score is disabled."
+  },
+  "reFlyStillCreating": "Il gruppo è ancora in fase di creazione. Attendi il completamento.",
+  "@reFlyStillCreating": {
+    "description": "Message when the director tries to leave the re-flight page or close the app while Create group has not finished."
   }
 }

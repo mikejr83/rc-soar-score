@@ -103,9 +103,17 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
   bool get _dirty =>
       !_done && (_granted.isNotEmpty || _reason.text != _defaultReason);
 
+  /// A pending Create holds the page: the director has to learn whether the
+  /// group exists.
   Future<bool> _confirmLeave() async {
     if (!mounted || !_dirty) return true;
     final words = AppLocalizations.of(context);
+    if (_creating) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(words.reFlyStillCreating)));
+      return false;
+    }
     return confirmDiscard(
       context,
       title: UnsavedChangesGuard.closingApp
@@ -176,21 +184,24 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
       );
       if (!mounted) return;
       _done = true;
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            words.reFlyCreated(
-              words.reFlightDetailLine(
-                NextStepText.group(reFlight.sourceGroup),
-                reFlight.sequence,
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              words.reFlyCreated(
+                words.reFlightDetailLine(
+                  NextStepText.group(reFlight.sourceGroup),
+                  reFlight.sequence,
+                ),
               ),
             ),
           ),
-        ),
-      );
+        );
       _toScoring(reFlight.flownGroup);
     } on Object catch (error) {
       if (!mounted) return;
+      messenger.clearSnackBars();
       setState(() {
         _creating = false;
         _failure = ApiFailure.of(error);

@@ -5169,6 +5169,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reFlySelectionTitle => 'Selección de grupo de re-vuelo';
 
   @override
+  String get reFlyStillCreating =>
+      'El grupo aún se está creando. Espera a que termine.';
+
+  @override
   String get reFlyTryAgain => 'Intentar de nuevo';
 
   @override

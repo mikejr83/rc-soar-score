@@ -5176,6 +5176,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reFlySelectionTitle => 'Auswahl der Wiederholungsgruppe';
 
   @override
+  String get reFlyStillCreating =>
+      'Die Gruppe wird noch erstellt. Warten Sie, bis der Vorgang abgeschlossen ist.';
+
+  @override
   String get reFlyTryAgain => 'Erneut versuchen';
 
   @override

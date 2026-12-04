@@ -6798,6 +6798,10 @@
   "@reFlyLeaveBody": {
     "description": "Body of the question when leaving the re-flight page with choices made."
   },
+  "reFlyStillCreating": "Die Gruppe wird noch erstellt. Warten Sie, bis der Vorgang abgeschlossen ist.",
+  "@reFlyStillCreating": {
+    "description": "Message when the director tries to leave the re-flight page or close the app while Create group has not finished."
+  },
   "reFlyLeaveTitle": "Ohne Erstellung der Gruppe verlassen?",
   "@reFlyLeaveTitle": {
     "description": "Title of the question when leaving the re-flight page with choices made."
