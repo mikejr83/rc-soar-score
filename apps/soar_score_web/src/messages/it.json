@@ -568,5 +568,191 @@
       "title": "Continua a leggere",
       "body": "L'area di lavoro ti collega alla maggior parte del lavoro, ma queste guide vanno più a fondo: <advancedConfiguration>Configurazione avanzata della competizione</advancedConfiguration> per le impostazioni che la checklist verifica, <matrix>Matrice della competizione</matrix> per disegnare la matrice di volo, <scoring>Valutazione</scoring> per inserire e rivedere i punteggi, e <helpScore>Aiutami a inserire il mio punteggio</helpScore> per la parte del pilota nell'inserire un volo."
     }
+  },
+  "gettingStartedContests": {
+    "title": "Guida introduttiva per il dirigente",
+    "eyebrow": "<b>Dirigente</b> · Guida",
+    "lede": "La creazione di una competizione viene eseguita tramite un assistente. È un processo guidato che la porta dal suo nome e dalle date a uno stato quasi pronto per essere eseguita. Ogni modifica viene salvata automaticamente come bozza sul tuo account, quindi uscire dall'assistente e tornare conserva il tuo lavoro. La competizione viene creata non pubblicata e diventa utilizzabile una volta disegnata la matrice.",
+    "mainPage": {
+      "title": "La pagina principale",
+      "intro": "Accedi all'<app>app di gestione delle competizioni</app>. La pagina delle Competizioni elenca le tue competizioni accanto a un pannello di dettaglio. Su una pagina vuota, <strong>Crea competizione</strong> è l'azione della pagina; una volta che hai delle competizioni, è il pulsante del pannello. I pulsanti di importazione importano una competizione esistente da un file.",
+      "figure": {
+        "caption": "Pagina principale delle competizioni",
+        "alt": "L'elenco delle competizioni dalla pagina di inicio."
+      }
+    },
+    "step1": {
+      "title": "1. Dettagli e fonte di copia",
+      "body1": "Dà alla competizione un nome e indica dove si tiene. Il luogo è importante, poiché fa sapere ai piloti dove si tiene la competizione. Poi, imposta le date di inizio e fine (selezionando la data di inizio viene suggerita la data di fine). Per le competizioni di un solo giorno, imposta la stessa data di inizio e fine. Fornisci poi la città, la regione e il paese. Questi valori sono facoltativi, ma aiutano gli spettatori a trovare la tua competizione sul sito pubblico. Infine, fornisci il fuso orario, che per impostazione predefinita viene dedotto dal paese. Questo assicura che tutti gli orari della competizione siano interpretati correttamente in base all'ora locale.",
+      "body2": "Facoltativamente, inizia da una competizione precedente — la tua o una pubblicata quando sei online — in uno di quattro modi di copia: non copiare, copiare solo la configurazione, copiare la configurazione e tutti i piloti, o copiare la configurazione e i piloti selezionati, ad esempio per un fly-off.",
+      "figures": {
+        "caption": "Passo 1 dell'assistente — Dettagli della competizione e fonte di copia",
+        "empty": {
+          "alt": "Pagina dell'assistente dei dettagli e della fonte di copia vuota.",
+          "caption": "Dettagli e fonte di copia."
+        },
+        "completed": {
+          "alt": "Pagina dell'assistente dei dettagli e della fonte di copia completata.",
+          "caption": "Dettagli e fonte di copia - Completato"
+        },
+        "errors": {
+          "alt": "Pagina dell'assistente dei dettagli e della fonte di copia con errori di validazione.",
+          "caption": "Dettagli e fonte di copia - Campi obbligatori"
+        }
+      }
+    },
+    "step2": {
+      "title": "2. Disciplina",
+      "intro": "Scegli una tra ALES, F3J, F5J o Durata termica. La disciplina imposta l'attività predefinita, il tempo di lavoro, il bonus di atterraggio e le regole di valutazione. Prendendo F5J come esempio: un tempo di lavoro di 600 secondi, un punto al secondo, punteggi di gruppo normalizzati arrotondati a una decimale e la penalità per altezza di lancio.",
+      "defaults": "Questi sono valori predefiniti iniziali; puoi sovrascriverli nella pagina di configurazione della competizione. Cambiare la disciplina in seguito ti avvisa che le impostazioni di valutazione vengono ripristinate.",
+      "note": "La versione attuale del software di competizione supporta solo F5J in questo momento.",
+      "figure": {
+        "caption": "Passo 2, seleziona la disciplina della competizione",
+        "alt": "La pagina di selezione della disciplina della competizione."
+      }
+    },
+    "step3": {
+      "title": "3. Opzioni dei partecipanti",
+      "intro": "Attiva solo ciò di cui questa competizione ha bisogno. Ogni opzione aggiunge colonne al passaggio dei Partecipanti.",
+      "options": {
+        "teams": "<strong>Squadre.</strong> Raggruppa i piloti in squadre per un punteggio di squadra e imposta quante piloti vengono contati per squadra. La protezione delle squadre diventa disponibile nelle Opzioni di sorteggio.",
+        "numbers": "<strong>Numeri dei piloti della competizione.</strong> I numeri vengono assegnati al primo sorteggio; tutto ciò mostrato prima è provvisorio.",
+        "classes": "<strong>Classi.</strong> Valuta i piloti in classi come Open o Sportsman.",
+        "roles": "<strong>Ruoli della competizione.</strong> I dirigenti della competizione possono includere persone non volanti come aiutanti, cronometristi e ufficiali. I ruoli non volanti non sono inclusi nella valutazione o nei rapporti.",
+        "models": "<strong>Modelli dei piloti.</strong> Registra i modelli che ogni pilota vola."
+      },
+      "figures": {
+        "caption": "Passo 3 dell'assistente — Opzioni dei partecipanti",
+        "options": {
+          "alt": "Pagina delle opzioni dei partecipanti.",
+          "caption": "La pagina delle Opzioni dei partecipanti mostra le opzioni aggiuntive da attivare per i partecipanti della competizione."
+        },
+        "teams": {
+          "alt": "Opzione squadre attivata nella pagina dell'assistente delle opzioni dei partecipanti.",
+          "caption": "L'opzione Squadre è attivata, mostrando campi aggiuntivi per la configurazione della squadra."
+        },
+        "numbers": {
+          "alt": "Opzione numeri dei piloti della competizione attivata nella pagina dell'assistente delle opzioni dei partecipanti.",
+          "caption": "L'opzione numeri dei piloti della competizione è attivata. Sono numeri solo di visualizzazione che compariranno accanto ai piloti nel software e nei rapporti."
+        },
+        "other": {
+          "alt": "Opzioni aggiuntive nella pagina dell'assistente delle opzioni dei partecipanti.",
+          "caption": "Le opzioni aggiuntive sono il tracciamento delle classi dei piloti, l'attivazione dei ruoli per i partecipanti non volanti e la registrazione dei modelli dei piloti."
+        }
+      }
+    },
+    "step4": {
+      "title": "4. Partecipanti",
+      "search": "Usa l'e-mail, il nome, l'ID nazionale (numero AMA) o l'ID FAI di un pilota per cercare nel tuo elenco dei piloti. Fuori rete, l'applicazione cercherà i piloti inseriti da te. Connesso a Internet, cercherà nell'elenco online. <em>Alcuni piloti potrebbero non essere ricercabili per e-mail. Quando i piloti creano un account, possono scegliere di non condividere queste informazioni.</em>",
+      "selections": "Le selezioni effettuate nella pagina delle <strong>opzioni dei partecipanti</strong> influenzeranno come i partecipanti vengono configurati e mostrati nella competizione.",
+      "items": {
+        "roles": "<strong>Ruoli:</strong> I partecipanti avranno per impostazione predefinita il ruolo \"Pilota\". Puoi cambiarli in un ruolo non volante se necessario.",
+        "classes": "<strong>Classi:</strong> Assegna i partecipanti a una classe se questa opzione è attivata. È obbligatorio prima di passare al passaggio successivo.",
+        "teams": "<strong>Squadre:</strong> Puoi assegnare i partecipanti a una squadra se lo desideri. Non tutti i partecipanti devono essere in una squadra. Questo si applica agli ufficiali e ai cronometristi."
+      },
+      "assign": "Le classi e le squadre vengono assegnate digitando o selezionando un valore. La prima volta che si inserisce una classe o una squadra, viene creata e resa disponibile per la selezione futura (solo per questa competizione). Quando selezioni la casella di ruolo o di squadra di un altro pilota, appare un elenco a discesa con un elenco di valori inseriti in precedenza. Continua a digitare per filtrare l'elenco o per inserire un nuovo valore. Seleziona l'opzione crea per aggiungerla all'elenco.",
+      "figures": {
+        "caption": "Passo 4 dell'assistente — Partecipanti",
+        "list": {
+          "alt": "Pagina dei partecipanti.",
+          "caption": "La pagina dei Partecipanti mostra l'elenco dei partecipanti della competizione e permette di aggiungerli o modificarli."
+        },
+        "errors": {
+          "alt": "Errori mostrati nella pagina dell'assistente dei partecipanti.",
+          "caption": "Vengono mostrati errori per i partecipanti che richiedono attenzione prima di procedere."
+        },
+        "completed": {
+          "alt": "Pagina dell'assistente dei partecipanti completata.",
+          "caption": "La pagina dei Partecipanti, completata e pronta per passare al passaggio successivo."
+        }
+      }
+    },
+    "step5": {
+      "title": "5. Valutazione e pubblicazione",
+      "intro": "Il passaggio di valutazione e pubblicazione ti consente di configurare come i punteggi vengono calcolati e mostrati, nonché quando diventano ufficiali. Le impostazioni di questa pagina sono guidate dalla disciplina selezionata. Un'icona indicherà un valore che è stato modificato da un valore predefinito. Inoltre, viene mostrato il valore predefinito se desideri annullare la tua modifica.",
+      "calculate": "RC Soar Score calcola i punteggi dai valori grezzi inseriti da te o dai partecipanti. Modificare le impostazioni di valutazione influisce solo su come viene calcolato e mostrato il punteggio finale della manche.",
+      "choices": "Poi, le scelte che influiscono su ciò che vedono i piloti: se possono inserire i propri punteggi, se possono richiedere una revisione del punteggio, quando il sito pubblico si aggiorna e quando i punteggi diventano ufficiali. La competizione viene creata non pubblicata.",
+      "figures": {
+        "caption": "Passo 5 dell'assistente — Valutazione e pubblicazione",
+        "scoring": {
+          "alt": "Pagina di valutazione e pubblicazione.",
+          "caption": "La pagina di Valutazione e pubblicazione consente di configurare come i punteggi vengono calcolati e mostrati, nonché quando diventano ufficiali."
+        },
+        "changes": {
+          "alt": "Modifiche ai valori predefiniti della disciplina.",
+          "caption": "Le modifiche alle impostazioni di valutazione che differiscono dai valori predefiniti della disciplina sono indicate da un'icona e viene mostrato il valore predefinito come riferimento."
+        },
+        "publication": {
+          "alt": "Le impostazioni di pubblicazione.",
+          "caption": "Le impostazioni di pubblicazione consentono di configurare quando i punteggi sono considerati ufficiali e quando i risultati vengono pubblicati per gli spettatori."
+        }
+      },
+      "defaultsNote": "I valori predefiniti della disciplina provengono dalle regole FAI o dalle regole AMA. Le future versioni del software consentiranno di creare valori predefiniti della disciplina personalizzati.",
+      "reviewNote": "Le richieste di revisione del punteggio consentono ai piloti di richiedere una revisione di un punteggio che ritengono errato. Questa funzione non è ancora completamente implementata."
+    },
+    "step6": {
+      "title": "6. Opzioni di sorteggio",
+      "intro": "L'ultima pagina di impostazioni copre le opzioni di sorteggio della competizione. La matrice non è ancora stata disegnata. Queste impostazioni determinano come il sorteggio verrà strutturato una volta generato.",
+      "body": "Scegli un sorteggio individuale o con semina — mutualmente esclusivo con la protezione delle squadre — e i gruppi per manche. Cambiare il numero di gruppi aggiorna il calcolo dei piloti per gruppo e ti mostra un'anteprima in tempo reale. È richiesto un minimo di due piloti valutabili per gruppo. Il numero di manche preliminari viene specificato anche qui. Se ne possono aggiungere altri più tardi.",
+      "lanes": "La competizione può anche essere configurata per fornire assegnazioni di corsia ai piloti. Questo può essere attivato selezionando l'opzione \"Casuale\". La protezione delle squadre può essere attivata se vengono usate squadre <strong>e</strong> non viene selezionato il sorteggio con semina individuale <strong>non</strong>. Il volo in successione, in cui un pilota vola nell'ultimo gruppo di una manche e nel primo della successiva, può essere disattivato qui.",
+      "figures": {
+        "caption": "Passo 6 dell'assistente — Opzioni di sorteggio",
+        "options": {
+          "alt": "Pagina delle opzioni di sorteggio.",
+          "caption": "La pagina delle Opzioni di sorteggio consente di configurare come il sorteggio della competizione verrà strutturato una volta generato."
+        },
+        "teamProtection": {
+          "alt": "Impostazioni di protezione delle squadre.",
+          "caption": "Le impostazioni di protezione delle squadre consentono di configurare come le squadre vengono protette nel sorteggio, assicurando che i membri della squadra non vengano messi nello stesso gruppo quando si applica."
+        },
+        "seeded": {
+          "alt": "Impostazioni del sorteggio individuale con semina.",
+          "caption": "Le impostazioni del sorteggio individuale con semina usano un numero di manche preliminari, specificate qui per impostare la semina del sorteggio della competizione."
+        }
+      }
+    },
+    "step7": {
+      "title": "7. Riepilogo e creazione",
+      "review": "L'ultima pagina ti consente di rivedere la configurazione della tua competizione. Fare clic sui collegamenti \"Modifica\" torna a quel passaggio specifico per modificarlo. Se ci sono errori, vengono evidenziati e i problemi collegano a ciò che va corretto.",
+      "create": "Una volta soddisfatto della configurazione, fai clic su <strong>Crea competizione</strong> per finalizzare e aprire la pagina di configurazione della competizione.",
+      "figure": {
+        "caption": "Passo 7, riepilogo e creazione",
+        "alt": "La pagina di riepilogo e creazione."
+      }
+    },
+    "windows": {
+      "title": "L'applicazione Windows",
+      "intro": "Le competizioni di planeo a radiocontrollo si svolgono spesso in campi di volo senza o con scarsa connessione a Internet. L'applicazione Windows è la stessa app di competizione che gira sul tuo portatile con la sua copia dei dati. Ogni passaggio sopra funziona esattamente uguale senza alcuna connessione.",
+      "installTitle": "Installazione",
+      "install": {
+        "download": "Scarica l'ultimo zip dalla <releases>pagina delle release</releases>. È un zip, non un file di installazione, e non è ancora firmato.",
+        "unzip": "Scomprimilo in qualsiasi luogo tranne che in Program Files ed esegui l'applicazione.",
+        "smartScreen": "Se SmartScreen di Windows ti avverte, scegli <strong>Maggiori informazioni</strong>, poi <strong>Esegui comunque</strong>.",
+        "offline": "Scegli <strong>Continua offline</strong> nella prima schermata, o accedi se hai un account e una connessione."
+      },
+      "saveNote": "Le competizioni vengono salvate in un database nel tuo profilo utente di Windows, non accanto al programma, quindi sostituire la cartella scompresessa con una build più recente le conserva. Esegui il backup copiando quella cartella mentre l'app è chiusa.",
+      "workflowTitle": "Flusso di lavoro offline della competizione",
+      "workflowIntro": "Puoi usare questo flusso quando non c'è una connessione a Internet affidabile nel campo di volo. Un'altra opzione è usare un hotspot cellulare per fornire una connettività temporanea.",
+      "workflow": {
+        "one": "Crea una competizione online o offline come descritto sopra. Assicurati che venga sincronizzata con il server.",
+        "two": "Completa la configurazione della competizione e crea la tua matrice.",
+        "three": "Stampa i rapporti e le schede di valutazione dei piloti richiesti.",
+        "four": "Apri la valutazione e invia le invitazioni di autovalutazione ai piloti.",
+        "five": "Rivolgiti al campo e svolgi la competizione come pianificato.",
+        "six": "Dopo la competizione, sincronizza le modifiche residue con il server quando è disponibile una connessione."
+      },
+      "mikeNote": "Sono Mike, di solito configuro tutto e mi sincronizzo sul campo con l'hotspot del mio cellulare. Dopo che le invitazioni sono state inviate e la valutazione è aperta, spengo il mio hotspot e lascio correre la competizione. Quando è il momento di sincronizzare, riattivo l'hotspot e faccio sincronizzare i dati dell'app in modo da poter presentare i risultati.",
+      "differentTitle": "Cosa è diverso offline",
+      "different": {
+        "localFirst": "<strong>Locale prima.</strong> Ogni modifica viene salvata subito sul portatile. Quando è disponibile una connessione, l'app si sincronizza con il tuo account come backup; senza, mette le modifiche in coda e le invia alla prossima connessione.",
+        "selfScoring": "<strong>L'autovalutazione dei piloti richiede internet.</strong> I piloti inseriscono i punteggi tramite il servizio online, quindi una competizione totalmente offline viene valutata dal dirigente o da un ufficiale nella pagina di Valutazione.",
+        "publishing": "<strong>La pubblicazione richiede una connessione,</strong> ma non un account. Un dirigente senza un account conferma un indirizzo e-mail con un codice e può poi pubblicare. Pubblica dal campo quando hai un segnale, o da casa dopo.",
+        "syncPage": "<strong>Pagina di sincronizzazione.</strong> La pagina di Sincronizzazione di una competizione elenca le modifiche in sospeso e i conflitti da decidere."
+      }
+    },
+    "keepReading": {
+      "title": "Continua a leggere",
+      "body": "<advancedConfiguration>Configurazione avanzata della competizione</advancedConfiguration> è la lettura successiva: disegnare la matrice, valutare e pubblicare."
+    }
   }
 }

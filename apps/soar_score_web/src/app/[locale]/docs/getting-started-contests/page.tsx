@@ -1,451 +1,324 @@
 import { Link } from '@/i18n/navigation';
+import { getTranslations } from 'next-intl/server';
+import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 
-import { Callout } from '@/components/docs/bits';
 import { Figure } from '@/components/docs/figure';
 import { Figures } from '@/components/docs/figures';
+import { isLocale } from '@/i18n/routing';
 import { contestAppUrl, downloadUrl } from '@/lib/site';
 import { pageMetadata } from '@/lib/page-metadata';
 
-export const metadata: Metadata = pageMetadata(
-  'Contest Director Getting Started',
-);
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const t = await getTranslations({
+    locale,
+    namespace: 'gettingStartedContests',
+  });
+  return pageMetadata(t('title'));
+}
 
-/** Contest Director Getting Started (`/docs/getting-started-contests`).
- *  Sources: plan/ui/contest-administration new-contest-wizard.md,
- *  main-page.md, participant-data.md; plan/business-requirements
- *  contest-configuration.md; plan/architecture-requirements
- *  matrix-draw.md, offline-usage.md, contest-publishing.md;
- *  docs/install-alpha.md. */
-export default function GettingStartedContestsPage() {
+export default async function GettingStartedContestsPage() {
+  const t = await getTranslations('gettingStartedContests');
   return (
     <>
       <p className="eyebrow">
-        <b>Director</b> · Guide
+        {t.rich('eyebrow', { b: (chunks) => <b>{chunks}</b> })}
       </p>
-      <h1>Contest Director Getting Started</h1>
-      <p className="lede">
-        Creating a contest is performed through a wizard. This is a guided
-        process that takes it from its name and dates to an almost-ready-to-run
-        state. Every change auto-saves as a draft on your account, so leaving
-        the wizard and coming back keeps your work. The contest is created
-        unpublished and becomes usable once the matrix is drawn.
-      </p>
+      <h1>{t('title')}</h1>
+      <p className="lede">{t('lede')}</p>
 
-      <h2>The main page</h2>
+      <h2>{t('mainPage.title')}</h2>
       <p>
-        Sign in to the <a href={contestAppUrl}>contest administration app</a>.
-        The Contests page lists your contests beside a detail pane. On an empty
-        page <strong>Create contest</strong> is the page action; once you have
-        contests it is the rail button. The import buttons bring in an existing
-        contest from a file.
+        {t.rich('mainPage.intro', {
+          app: (chunks) => <a href={contestAppUrl}>{chunks}</a>,
+          strong: (chunks) => <strong>{chunks}</strong>,
+        })}
       </p>
-
       <Figure
-        caption="Contests main page"
-        alt="The contests list from the landing page."
+        caption={t('mainPage.figure.caption')}
+        alt={t('mainPage.figure.alt')}
         src="docs/getting-started-contests/main-page-contests.webp"
       />
 
-      <h2>1. Details &amp; copy source</h2>
-      <p>
-        Give the contest a name and say where it is held. The venue is important
-        as it lets pilots know where the contest takes place. Next, set the
-        start and end dates (picking the start date suggests the end). For
-        single day contests, set the start and end date the same. Provide the
-        city, region and country next. These values are optional, but will help
-        spectators find your contest on the public site. Finally, provide the
-        time zone, which defaults from the country. This ensures that all
-        contest times are correctly interpreted according to the local time.
-      </p>
-      <p>
-        Optionally start from an earlier contest — your own, or a published one
-        when you are online — in one of four copy modes: don&apos;t copy, copy
-        the configuration only, copy the configuration and all pilots, or copy
-        the configuration and selected pilots, for example for a fly-off.
-      </p>
+      <h2>{t('step1.title')}</h2>
+      <p>{t('step1.body1')}</p>
+      <p>{t('step1.body2')}</p>
       <Figures
-        caption="Wizard step 1 &mdash; Contest details and copy source"
+        caption={t('step1.figures.caption')}
         figures={[
           {
             src: 'docs/getting-started-contests/new-contest-wizard-step-1.webp',
-            alt: 'Empty Details and copy source wizard page.',
-            caption: 'Details and copy source.',
+            alt: t('step1.figures.empty.alt'),
+            caption: t('step1.figures.empty.caption'),
           },
           {
             src: 'docs/getting-started-contests/new-contest-wizard-step-1-completed.webp',
-            alt: 'Completed Details and copy source wizard page.',
-            caption: 'Details and copy source - Completed',
+            alt: t('step1.figures.completed.alt'),
+            caption: t('step1.figures.completed.caption'),
           },
           {
             src: 'docs/getting-started-contests/new-contest-wizard-step-1-errors.webp',
-            alt: 'Details and copy source wizard page with validation errors.',
-            caption: 'Details and copy source - Required fields',
+            alt: t('step1.figures.errors.alt'),
+            caption: t('step1.figures.errors.caption'),
           },
         ]}
       />
 
-      <h2>2. Discipline</h2>
-      <p>
-        Choose one of ALES, F3J, F5J or Thermal Duration. The discipline sets
-        the default task, working time, landing bonus and scoring rules. Taking
-        F5J as the example: a 600 second working time, one point per second,
-        normalised group scores rounded to one decimal, and the launch-height
-        penalty.
-      </p>
-      <p>
-        These are starting defaults; you can override them on the contest
-        configuration page. Changing the discipline later warns you that the
-        scoring settings are reset.
-      </p>
-      <p>
-        <em>
-          The current version of the contest software only supports F5J at this
-          time.
-        </em>
-      </p>
+      <h2>{t('step2.title')}</h2>
+      <p>{t('step2.intro')}</p>
+      <p>{t('step2.defaults')}</p>
+      <p>{t.rich('step2.note', { em: (chunks) => <em>{chunks}</em> })}</p>
       <Figure
-        caption="Step 2, select the contest discipline"
-        alt="The contest discipline selection page."
+        caption={t('step2.figure.caption')}
+        alt={t('step2.figure.alt')}
         src="docs/getting-started-contests/new-contest-wizard-step-2.webp"
       />
 
-      <h2>3. Participant options</h2>
-      <p>
-        Turn on only what this contest needs. Each option adds columns to the
-        Participants step.
-      </p>
+      <h2>{t('step3.title')}</h2>
+      <p>{t('step3.intro')}</p>
       <ul>
         <li>
-          <strong>Teams.</strong> Group pilots into teams for a team score, and
-          set how many pilots are counted per team. Team protection becomes
-          available in Draw options.
+          {t.rich('step3.options.teams', {
+            strong: (chunks) => <strong>{chunks}</strong>,
+          })}
         </li>
         <li>
-          <strong>Contest pilot numbers.</strong> Numbers are assigned at the
-          first draw; anything shown before that is provisional.
+          {t.rich('step3.options.numbers', {
+            strong: (chunks) => <strong>{chunks}</strong>,
+          })}
         </li>
         <li>
-          <strong>Classes.</strong> Score pilots in classes such as Open or
-          Sportsman.
+          {t.rich('step3.options.classes', {
+            strong: (chunks) => <strong>{chunks}</strong>,
+          })}
         </li>
         <li>
-          <strong>Contest roles.</strong> Contest directors may include
-          non-flying people such as helpers, timers, and officials. Non-flying
-          roles are not included in scoring or reports.
+          {t.rich('step3.options.roles', {
+            strong: (chunks) => <strong>{chunks}</strong>,
+          })}
         </li>
         <li>
-          <strong>Pilot models.</strong> Record the models each pilot flies.
+          {t.rich('step3.options.models', {
+            strong: (chunks) => <strong>{chunks}</strong>,
+          })}
         </li>
       </ul>
       <Figures
-        caption="Wizard step 3 &mdash; Participant options"
+        caption={t('step3.figures.caption')}
         figures={[
           {
             src: 'docs/getting-started-contests/new-contest-wizard-step-3.webp',
-            alt: 'Participant options page.',
-            caption:
-              'The Participant options page shows additional options to enable for the contest participants.',
+            alt: t('step3.figures.options.alt'),
+            caption: t('step3.figures.options.caption'),
           },
           {
             src: 'docs/getting-started-contests/new-contest-wizard-step-3-teams.webp',
-            alt: 'Teams option enabled in Participant options wizard page.',
-            caption:
-              'The Teams option is enabled, showing additional fields for team configuration.',
+            alt: t('step3.figures.teams.alt'),
+            caption: t('step3.figures.teams.caption'),
           },
           {
             src: 'docs/getting-started-contests/new-contest-wizard-step-3-numbers.webp',
-            alt: 'Contest pilot numbers option enabled in Participant options wizard page.',
-            caption:
-              'The Contest pilot numbers option is enabled. These are display only numbers that will show next to pilots in the software and reports.',
+            alt: t('step3.figures.numbers.alt'),
+            caption: t('step3.figures.numbers.caption'),
           },
           {
             src: 'docs/getting-started-contests/new-contest-wizard-step-3-other.webp',
-            alt: 'Additional options in Participant options wizard page.',
-            caption:
-              'The additional options are tracking pilot classes, enabling roles for non-flying participants, and recording pilot models.',
+            alt: t('step3.figures.other.alt'),
+            caption: t('step3.figures.other.caption'),
           },
         ]}
       />
 
-      <h2>4. Participants</h2>
+      <h2>{t('step4.title')}</h2>
+      <p>{t.rich('step4.search', { em: (chunks) => <em>{chunks}</em> })}</p>
       <p>
-        Use a pilot&lsquo;s email, name, national ID (AMA number), or FAI ID to
-        search your pilot directory. When offline the application will search
-        pilots entered by you. When connected to the Internet, it will search
-        the online directory.{' '}
-        <em>
-          Some pilots may not be searchable by email. When pilots create an
-          account they may opt out of sharing this information.
-        </em>
-      </p>
-      <p>
-        The selections made on the <strong>Participant options</strong> page
-        will affect how participants are configured and displayed in the
-        contest.
+        {t.rich('step4.selections', {
+          strong: (chunks) => <strong>{chunks}</strong>,
+        })}
       </p>
       <ul>
         <li>
-          <strong>Roles:</strong> Participants will default to the
-          &quot;Pilot&quot; role. You can change them to a non-flying role if
-          needed.
+          {t.rich('step4.items.roles', {
+            strong: (chunks) => <strong>{chunks}</strong>,
+          })}
         </li>
         <li>
-          <strong>Classes:</strong> Assign participants to a class if this
-          option is enabled. This is required before continuing to the next
-          step.
+          {t.rich('step4.items.classes', {
+            strong: (chunks) => <strong>{chunks}</strong>,
+          })}
         </li>
         <li>
-          <strong>Teams:</strong> You may assign participants to a team if
-          desired. Not all participants need to be assigned to a team. This
-          would be applicable to officials and timers.
+          {t.rich('step4.items.teams', {
+            strong: (chunks) => <strong>{chunks}</strong>,
+          })}
         </li>
       </ul>
-      <p>
-        Classes and teams are assigned by typing or selecting a value. On the
-        first time entering a class or team it will be created and available for
-        future selection (only for this contest). When you select the role or
-        team box for another pilot a dropdown will appear with a list of
-        previously entered values. Continue typing to filter the list or to
-        enter a new value. Select the create option to add it to the list.
-      </p>
+      <p>{t('step4.assign')}</p>
       <Figures
-        caption="Wizard step 4 &mdash; Participants"
+        caption={t('step4.figures.caption')}
         figures={[
           {
             src: 'docs/getting-started-contests/new-contest-wizard-step-4.webp',
-            alt: 'Participants page.',
-            caption:
-              'The Participants page shows the list of contest participants and allows adding or editing them.',
+            alt: t('step4.figures.list.alt'),
+            caption: t('step4.figures.list.caption'),
           },
           {
             src: 'docs/getting-started-contests/new-contest-wizard-step-4-errors.webp',
-            alt: 'Errors shown in Participants wizard page.',
-            caption:
-              'Errors are shown for participants that need attention before proceeding.',
+            alt: t('step4.figures.errors.alt'),
+            caption: t('step4.figures.errors.caption'),
           },
           {
             src: 'docs/getting-started-contests/new-contest-wizard-step-4-completed.webp',
-            alt: 'Completed Participants wizard page.',
-            caption:
-              'The Participants page, completed and ready to continue to the next step.',
+            alt: t('step4.figures.completed.alt'),
+            caption: t('step4.figures.completed.caption'),
           },
         ]}
       />
 
-      <h2>5. Scoring &amp; publication</h2>
-      <p>
-        The scoring and publication step allows you to configure how scores are
-        calculated and displayed, as well as when they become official. Settings
-        on this page are guided by the selected discipline. An icon will
-        indicate a value that was changed from a default. In addition, the
-        default value is displayed if you wish to revert your change.
-      </p>
-      <p>
-        RC Soar Score calculates scores from the raw values entered by you or
-        the participants. Changing the scoring settings only affects how the
-        final round score is calculated and displayed.
-      </p>
-      <p>
-        Then the choices that affect what pilots see: whether they may enter
-        their own scores, whether they may request a score review, when the
-        public site updates, and when scores become official. The contest is
-        created unpublished.
-      </p>
-
+      <h2>{t('step5.title')}</h2>
+      <p>{t('step5.intro')}</p>
+      <p>{t('step5.calculate')}</p>
+      <p>{t('step5.choices')}</p>
       <Figures
-        caption="Wizard step 5 &mdash; Scoring &amp; publication"
+        caption={t('step5.figures.caption')}
         figures={[
           {
             src: 'docs/getting-started-contests/new-contest-wizard-step-5.webp',
-            alt: 'Scoring & publication page.',
-            caption:
-              'The Scoring & publication page allows configuring how scores are calculated and displayed, as well as when they become official.',
+            alt: t('step5.figures.scoring.alt'),
+            caption: t('step5.figures.scoring.caption'),
           },
           {
             src: 'docs/getting-started-contests/new-contest-wizard-step-5-changes.webp',
-            alt: 'Changes to discipline defaults.',
-            caption:
-              'Modifications to scoring settings that differ from the discipline defaults are noted with an icon and the default value is displayed for reference.',
+            alt: t('step5.figures.changes.alt'),
+            caption: t('step5.figures.changes.caption'),
           },
           {
             src: 'docs/getting-started-contests/new-contest-wizard-step-5-publication.webp',
-            alt: 'The publication settings.',
-            caption:
-              'Publication settings enable you to configure when scores are considered official and results are published for spectators.',
+            alt: t('step5.figures.publication.alt'),
+            caption: t('step5.figures.publication.caption'),
           },
         ]}
       />
-      <p>
-        <em>
-          The discipline defaults come from either the FAI rules or the
-          AMA&apos;s rules. Future versions of the software will enable creating
-          custom discipline defaults.
-        </em>
-      </p>
-      <p>
-        <em>
-          Score-review requests enable pilots to request a review of a score
-          they believe is incorrect. This feature is not yet fully implemented.
-        </em>
-      </p>
+      <p>{t.rich('step5.defaultsNote', { em: (chunks) => <em>{chunks}</em> })}</p>
+      <p>{t.rich('step5.reviewNote', { em: (chunks) => <em>{chunks}</em> })}</p>
 
-      <h2>6. Draw options</h2>
+      <h2>{t('step6.title')}</h2>
+      <p>{t('step6.intro')}</p>
+      <p>{t('step6.body')}</p>
       <p>
-        The last page of settings covers the draw options for the contest. The
-        matrix isn&apos;t drawn yet. These settings determine how
-        the draw will be structured once it is generated.
-      </p>
-      <p>
-        Choose a man-on-man or a seeded draw — mutually exclusive with team
-        protection — and the groups per round. Changing the number of groups
-        updates the pilots-per-group calculation and shows you a real-time
-        preview. A minimum of two scoring pilots per group is required. The
-        number of preliminary rounds is also specified here. More can be added
-        later.
-      </p>
-      <p>
-        The contest may also be configured to provide lane assignments for
-        pilots. This can be enabled by selecting the &quot;Random&quot; option.
-        Team protection may be enabled if teams are used <strong>and</strong>{' '}
-        seeded man-on-man <strong>is not</strong> selected. Back-to-back flying,
-        where a pilot flies in the last group of one round and the first group
-        of the next, can be disabled here.
+        {t.rich('step6.lanes', {
+          strong: (chunks) => <strong>{chunks}</strong>,
+        })}
       </p>
       <Figures
-        caption="Wizard step 6 &mdash; Draw options"
+        caption={t('step6.figures.caption')}
         figures={[
           {
             src: 'docs/getting-started-contests/new-contest-wizard-step-6.webp',
-            alt: 'Draw options page.',
-            caption:
-              'The Draw options page allows configuring how the contest draw will be structured once it is generated.',
+            alt: t('step6.figures.options.alt'),
+            caption: t('step6.figures.options.caption'),
           },
           {
             src: 'docs/getting-started-contests/new-contest-wizard-step-6-team-protection.webp',
-            alt: 'Team protection settings.',
-            caption:
-              'Team protection settings allow you to configure how teams are protected in the draw, ensuring that team members are not placed in the same group when applicable.',
+            alt: t('step6.figures.teamProtection.alt'),
+            caption: t('step6.figures.teamProtection.caption'),
           },
           {
             src: 'docs/getting-started-contests/new-contest-wizard-step-6-seeded.webp',
-            alt: 'Seeded man-on-man draw settings.',
-            caption:
-              'Seeded man-on-man draw settings use a number of preliminary rounds, specified here to set up the seeding for the contest draw.',
+            alt: t('step6.figures.seeded.alt'),
+            caption: t('step6.figures.seeded.caption'),
           },
         ]}
       />
 
-      <h2>7. Summary &amp; create</h2>
+      <h2>{t('step7.title')}</h2>
+      <p>{t('step7.review')}</p>
       <p>
-        The last page enables you to review your contest configuration. Clicking
-        the &quot;Edit&quot; links jump back to that specific step to edit it.
-        If any errors are present, they are highlighted, and problems link to
-        what needs fixing.
-      </p>
-      <p>
-        Once you are satisfied with the configuration, click{' '}
-        <strong>Create contest</strong> to finalize and open the contest&apos;s
-        configuration page.
+        {t.rich('step7.create', {
+          strong: (chunks) => <strong>{chunks}</strong>,
+        })}
       </p>
       <Figure
-        caption="Step 7, summary and create"
-        alt="The summary and create page."
+        caption={t('step7.figure.caption')}
+        alt={t('step7.figure.alt')}
         src="docs/getting-started-contests/new-contest-wizard-step-7.webp"
       />
 
-      <h2>The Windows application</h2>
-      <p>
-        RC soaring contests often take place at flying fields with no or poor
-        Internet connectivity. The Windows application is the same contest app
-        running on your laptop with its own copy of the data. Every step above
-        works exactly the same with no connection at all.
-      </p>
+      <h2>{t('windows.title')}</h2>
+      <p>{t('windows.intro')}</p>
 
-      <h3>Install</h3>
+      <h3>{t('windows.installTitle')}</h3>
       <ol>
         <li>
-          Download the latest zip from the{' '}
-          <a href={downloadUrl}>releases page</a>. It is a zip, not an
-          installer, and it is not signed yet.
+          {t.rich('windows.install.download', {
+            releases: (chunks) => <a href={downloadUrl}>{chunks}</a>,
+          })}
         </li>
-        <li>Unzip it anywhere except Program Files and run the application.</li>
+        <li>{t('windows.install.unzip')}</li>
         <li>
-          If Windows SmartScreen warns you, choose <strong>More info</strong>,
-          then <strong>Run anyway</strong>.
+          {t.rich('windows.install.smartScreen', {
+            strong: (chunks) => <strong>{chunks}</strong>,
+          })}
         </li>
         <li>
-          Choose <strong>Continue offline</strong> on the first screen, or sign
-          in if you have an account and a connection.
+          {t.rich('windows.install.offline', {
+            strong: (chunks) => <strong>{chunks}</strong>,
+          })}
         </li>
       </ol>
-      <p>
-        Contests are saved to a database in your Windows user profile, not next
-        to the program, so replacing the unzipped folder with a newer build
-        keeps them. Back up by copying that folder while the app is closed.
-      </p>
+      <p>{t('windows.saveNote')}</p>
 
-      <h3>Offline contest workflow</h3>
-      <p>
-        You can use this workflow when there is no reliable internet connection
-        at the flying field. Another option is to use a cellular hotspot to
-        provide temporary connectivity.
-      </p>
+      <h3>{t('windows.workflowTitle')}</h3>
+      <p>{t('windows.workflowIntro')}</p>
       <ol>
-        <li>
-          Create a contest either online or offline as described above. Make
-          sure this syncs to the server.
-        </li>
-        <li>Finish configuring the contest and create your matrix.</li>
-        <li>Print the required reports and pilot score cards.</li>
-        <li>Open scoring and send self-scoring invitations to pilots.</li>
-        <li>Head to the field and conduct the contest as planned.</li>
-        <li>
-          After the contest, sync any remaining changes to the server when a
-          connection is available.
-        </li>
+        <li>{t('windows.workflow.one')}</li>
+        <li>{t('windows.workflow.two')}</li>
+        <li>{t('windows.workflow.three')}</li>
+        <li>{t('windows.workflow.four')}</li>
+        <li>{t('windows.workflow.five')}</li>
+        <li>{t('windows.workflow.six')}</li>
       </ol>
-      <p>
-        <em>
-          Mike here, I generally set up everything and get synced at the field
-          on my cell phone&apos;s hotspot. After the invitations are sent and
-          the scoring is open, I&apos;ll turn my hotspot off and let the contest
-          run. When it comes time to sync, I&apos;ll re-enable the hotspot and
-          have the app sync its data so I can present the results.
-        </em>
-      </p>
+      <p>{t.rich('windows.mikeNote', { em: (chunks) => <em>{chunks}</em> })}</p>
 
-      <h3>What is different offline</h3>
+      <h3>{t('windows.differentTitle')}</h3>
       <ul>
         <li>
-          <strong>Local first.</strong> Every change is saved on the laptop
-          immediately. When a connection becomes available, the app synchronises
-          to your account for backup; without one it queues the changes and
-          sends them next time it connects.
+          {t.rich('windows.different.localFirst', {
+            strong: (chunks) => <strong>{chunks}</strong>,
+          })}
         </li>
         <li>
-          <strong>Pilot self-scoring needs the internet.</strong> Pilots enter
-          scores through the online service, so a fully offline contest is
-          scored by the director or an official on the Scoring page.
+          {t.rich('windows.different.selfScoring', {
+            strong: (chunks) => <strong>{chunks}</strong>,
+          })}
         </li>
         <li>
-          <strong>Publishing needs a connection,</strong> but not an account. A
-          director without an account confirms an email address with a code and
-          can then publish. Publish from the field when you get a bar of signal,
-          or from home afterwards.
+          {t.rich('windows.different.publishing', {
+            strong: (chunks) => <strong>{chunks}</strong>,
+          })}
         </li>
         <li>
-          <strong>Sync page.</strong> A contest&apos;s Sync page lists pending
-          changes and any conflicts to decide.
+          {t.rich('windows.different.syncPage', {
+            strong: (chunks) => <strong>{chunks}</strong>,
+          })}
         </li>
       </ul>
 
-      <h2>Keep reading</h2>
+      <h2>{t('keepReading.title')}</h2>
       <p>
-        <Link href="/docs/advanced-configuration">
-          <strong>Advanced contest configuration</strong>
-        </Link>{' '}
-        is the next read: drawing the matrix, scoring, and publishing.
+        {t.rich('keepReading.body', {
+          advancedConfiguration: (chunks) => (
+            <Link href="/docs/advanced-configuration">
+              <strong>{chunks}</strong>
+            </Link>
+          ),
+        })}
       </p>
     </>
   );

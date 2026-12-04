@@ -568,5 +568,191 @@
       "title": "À lire aussi",
       "body": "L'espace de travail vous relie à la plupart des tâches, mais ces guides vont plus loin : <advancedConfiguration>Configuration avancée de la compétition</advancedConfiguration> pour les réglages que la liste contrôle, <matrix>Matrice de la compétition</matrix> pour tracer la matrice de vol, <scoring>Notation</scoring> pour saisir et examiner les notes, et <helpScore>Aidez-moi à saisir ma note</helpScore> pour le côté pilote de la saisie d'un vol."
     }
+  },
+  "gettingStartedContests": {
+    "title": "Démarrage du directeur de compétition",
+    "eyebrow": "<b>Directeur</b> · Guide",
+    "lede": "La création d'une compétition s'effectue à l'aide d'un assistant. C'est un processus guidé qui la fait passer de son nom et de ses dates à un état quasi prêt à être exécutée. Chaque modification est automatiquement enregistrée comme brouillon sur votre compte, de sorte que quitter l'assistant et y revenir conserve votre travail. La compétition est créée non publiée et devient utilisable dès que la matrice est tracée.",
+    "mainPage": {
+      "title": "La page principale",
+      "intro": "Connectez-vous à l'<app>application d'administration de la compétition</app>. La page Compétitions liste vos compétitions à côté d'un panneau de détail. Sur une page vide, <strong>Créer une compétition</strong> est l'action de la page ; une fois que vous avez des compétitions, c'est le bouton de la barre. Les boutons d'importation importent une compétition existante depuis un fichier.",
+      "figure": {
+        "caption": "Page principale des compétitions",
+        "alt": "La liste des compétitions depuis la page d'accueil."
+      }
+    },
+    "step1": {
+      "title": "1. Détails et source de copie",
+      "body1": "Donnez un nom à la compétition et indiquez où elle se déroule. Le lieu est important, car il permet aux pilotes de savoir où a lieu la compétition. Ensuite, réglez les dates de début et de fin (choisir la date de début suggère la date de fin). Pour les compétitions d'un seul jour, réglez la même date de début et de fin. Indiquez ensuite la ville, la région et le pays. Ces valeurs sont facultatives, mais aident les spectateurs à trouver votre compétition sur le site public. Enfin, indiquez le fuseau horaire, qui est défini par défaut à partir du pays. Cela garantit que toutes les heures de la compétition sont correctement interprétées selon l'heure locale.",
+      "body2": "Optionnellement, commencez à partir d'une compétition antérieure — la vôtre, ou une publiée lorsque vous êtes en ligne — dans l'un des quatre modes de copie : ne pas copier, copier uniquement la configuration, copier la configuration et tous les pilotes, ou copier la configuration et les pilotes sélectionnés, par exemple pour un fly-off.",
+      "figures": {
+        "caption": "Étape 1 de l'assistant — Détails de la compétition et source de copie",
+        "empty": {
+          "alt": "Page de l'assistant de détails et source de copie vide.",
+          "caption": "Détails et source de copie."
+        },
+        "completed": {
+          "alt": "Page de l'assistant de détails et source de copie terminée.",
+          "caption": "Détails et source de copie - Terminé"
+        },
+        "errors": {
+          "alt": "Page de l'assistant de détails et source de copie avec des erreurs de validation.",
+          "caption": "Détails et source de copie - Champs obligatoires"
+        }
+      }
+    },
+    "step2": {
+      "title": "2. Discipline",
+      "intro": "Choisissez l'une des disciplines ALES, F3J, F5J ou Durée thermique. La discipline définit la tâche par défaut, le temps de travail, le bonus d'atterrissage et les règles de notation. En prenant F5J comme exemple : un temps de travail de 600 secondes, un point par seconde, des notes de groupe normalisées arrondies à une décimale et la pénalité de hauteur de lancement.",
+      "defaults": "Ce sont des valeurs par défaut initiales ; vous pouvez les modifier sur la page de configuration de la compétition. Changer la discipline plus tard vous avertit que les réglages de notation sont réinitialisés.",
+      "note": "La version actuelle du logiciel de compétition ne prend en charge que F5J pour le moment.",
+      "figure": {
+        "caption": "Étape 2, sélectionnez la discipline de la compétition",
+        "alt": "La page de sélection de la discipline de la compétition."
+      }
+    },
+    "step3": {
+      "title": "3. Options des participants",
+      "intro": "Activez uniquement ce dont cette compétition a besoin. Chaque option ajoute des colonnes à l'étape Participants.",
+      "options": {
+        "teams": "<strong>Équipes.</strong> Regroupez les pilotes en équipes pour une note d'équipe et définissez combien de pilotes sont comptés par équipe. La protection d'équipe devient disponible dans les options de tirage.",
+        "numbers": "<strong>Numéros de pilote de la compétition.</strong> Les numéros sont attribués au premier tirage ; tout ce qui est affiché avant est provisoire.",
+        "classes": "<strong>Classes.</strong> Notez les pilotes dans des classes telles qu'Open ou Sportsman.",
+        "roles": "<strong>Rôles de la compétition.</strong> Les directeurs de compétition peuvent inclure des personnes non pilotes telles qu'assistants, chronométreurs et officiels. Les rôles non pilotes ne sont pas inclus dans la notation ni dans les rapports.",
+        "models": "<strong>Modèles des pilotes.</strong> Enregistrez les modèles que chaque pilote vole."
+      },
+      "figures": {
+        "caption": "Étape 3 de l'assistant — Options des participants",
+        "options": {
+          "alt": "Page des options des participants.",
+          "caption": "La page des options des participants affiche les options supplémentaires à activer pour les participants de la compétition."
+        },
+        "teams": {
+          "alt": "Option d'équipes activée sur la page de l'assistant des options des participants.",
+          "caption": "L'option d'équipes est activée, affichant des champs supplémentaires pour la configuration de l'équipe."
+        },
+        "numbers": {
+          "alt": "Option des numéros de pilote activée sur la page de l'assistant des options des participants.",
+          "caption": "L'option des numéros de pilote est activée. Ce sont des numéros d'affichage qui s'afficheront à côté des pilotes dans le logiciel et les rapports."
+        },
+        "other": {
+          "alt": "Options supplémentaires sur la page de l'assistant des options des participants.",
+          "caption": "Les options supplémentaires sont le suivi des classes de pilotes, l'activation des rôles pour les participants non pilotes et l'enregistrement des modèles des pilotes."
+        }
+      }
+    },
+    "step4": {
+      "title": "4. Participants",
+      "search": "Utilisez l'e-mail, le nom, l'identifiant national (numéro AMA) ou l'identifiant FAI d'un pilote pour rechercher dans votre annuaire de pilotes. Hors ligne, l'application recherche les pilotes saisis par vous. Connecté à Internet, elle recherche dans l'annuaire en ligne. <em>Certains pilotes peuvent ne pas être recherchables par e-mail. Lorsque les pilotes créent un compte, ils peuvent refuser de partager ces informations.</em>",
+      "selections": "Les selections effectuées sur la page des <strong>options des participants</strong> affecteront la façon dont les participants sont configurés et affichés dans la compétition.",
+      "items": {
+        "roles": "<strong>Rôles :</strong> Les participants ont par défaut le rôle \"Pilote\". Vous pouvez les changer en un rôle non pilote si nécessaire.",
+        "classes": "<strong>Classes :</strong> Assignez les participants à une classe si cette option est activée. C'est requis avant de passer à l'étape suivante.",
+        "teams": "<strong>Équipes :</strong> Vous pouvez assigner les participants à une équipe si vous le souhaitez. Tous les participants n'ont pas besoin d'être dans une équipe. Cela s'applique aux officiels et aux chronométreurs."
+      },
+      "assign": "Les classes et les équipes sont assignées en saisissant ou en sélectionnant une valeur. La première fois qu'une classe ou une équipe est saisie, elle est créée et disponible pour une sélection future (uniquement pour cette compétition). Lorsque vous sélectionnez la case de rôle ou d'équipe d'un autre pilote, un menu déroulant apparaît avec une liste des valeurs saisies précédemment. Continuez à taper pour filtrer la liste ou saisir une nouvelle valeur. Sélectionnez l'option de création pour l'ajouter à la liste.",
+      "figures": {
+        "caption": "Étape 4 de l'assistant — Participants",
+        "list": {
+          "alt": "Page des participants.",
+          "caption": "La page des Participants affiche la liste des participants de la compétition et permet de les ajouter ou de les modifier."
+        },
+        "errors": {
+          "alt": "Erreurs affichées sur la page de l'assistant des participants.",
+          "caption": "Des erreurs sont affichées pour les participants qui nécessitent une attention avant de continuer."
+        },
+        "completed": {
+          "alt": "Page de l'assistant des participants terminée.",
+          "caption": "La page des Participants, terminée et prête à passer à l'étape suivante."
+        }
+      }
+    },
+    "step5": {
+      "title": "5. Notation et publication",
+      "intro": "L'étape Notation et publication vous permet de configurer la façon dont les notes sont calculées et affichées, ainsi que le moment où elles deviennent officielles. Les réglages de cette page sont guidés par la discipline sélectionnée. Un icône indiquera une valeur qui a été modifiée par rapport à une valeur par défaut. En outre, la valeur par défaut est affichée si vous souhaitez annuler votre modification.",
+      "calculate": "RC Soar Score calcule les notes à partir des valeurs brutes saisies par vous ou par les participants. Modifier les réglages de notation n'affecte que la façon dont la note finale de la manche est calculée et affichée.",
+      "choices": "Ensuite, les choix qui affectent ce que voient les pilotes : s'ils peuvent saisir leurs propres notes, s'ils peuvent demander un contrôle de note, quand le site public se met à jour et quand les notes deviennent officielles. La compétition est créée non publiée.",
+      "figures": {
+        "caption": "Étape 5 de l'assistant — Notation et publication",
+        "scoring": {
+          "alt": "Page de notation et publication.",
+          "caption": "La page de Notation et publication permet de configurer la façon dont les notes sont calculées et affichées, ainsi que le moment où elles deviennent officielles."
+        },
+        "changes": {
+          "alt": "Modifications des valeurs par défaut de la discipline.",
+          "caption": "Les modifications des réglages de notation qui diffèrent des valeurs par défaut de la discipline sont marquées d'une icône, et la valeur par défaut est affichée à titre de référence."
+        },
+        "publication": {
+          "alt": "Les réglages de publication.",
+          "caption": "Les réglages de publication permettent de configurer le moment où les notes sont considérées comme officielles et le moment où les résultats sont publiés pour les spectateurs."
+        }
+      },
+      "defaultsNote": "Les valeurs par défaut de la discipline proviennent soit des règles de la FAI, soit des règles de l'AMA. Les versions futures du logiciel permettront de créer des valeurs par défaut de discipline personnalisées.",
+      "reviewNote": "Les demandes de contrôle de note permettent aux pilotes de demander un contrôle d'une note qu'ils jugent erronée. Cette fonctionnalité n'est pas encore entièrement mise en œuvre."
+    },
+    "step6": {
+      "title": "6. Options de tirage",
+      "intro": "La dernière page de réglages couvre les options de tirage de la compétition. La matrice n'a pas encore été tracée. Ces réglages déterminent comment le tirage sera structuré une fois qu'il sera généré.",
+      "body": "Choisissez un tirage individualisé ou un tirage seedé — mutuellement exclusif avec la protection d'équipe — et les groupes par manche. Modifier le nombre de groupes met à jour le calcul du nombre de pilotes par groupe et vous affiche un aperçu en temps réel. Un minimum de deux pilotes notés par groupe est requis. Le nombre de manches préliminaires est également spécifié ici. On peut en ajouter plus tard.",
+      "lanes": "La compétition peut aussi être configurée pour fournir des affectations de couloir aux pilotes. Cela peut être activé en sélectionnant l'option \"Aléatoire\". La protection d'équipe peut être activée si des équipes sont utilisées <strong>et</strong> que le tirage seedé individualisé <strong>n'est pas</strong> sélectionné. Le vol enchaîné, où un pilote vole dans le dernier groupe d'une manche et le premier de la suivante, peut être désactivé ici.",
+      "figures": {
+        "caption": "Étape 6 de l'assistant — Options de tirage",
+        "options": {
+          "alt": "Page des options de tirage.",
+          "caption": "La page des options de tirage permet de configurer comment le tirage de la compétition sera structuré une fois qu'il sera généré."
+        },
+        "teamProtection": {
+          "alt": "Réglages de protection d'équipe.",
+          "caption": "Les réglages de protection d'équipe permettent de configurer la façon dont les équipes sont protégées dans le tirage, afin que les membres d'une équipe ne soient pas placés dans le même groupe lorsque cela s'applique."
+        },
+        "seeded": {
+          "alt": "Réglages du tirage seedé individualisé.",
+          "caption": "Les réglages du tirage seedé individualisé utilisent un nombre de manches préliminaires, spécifié ici pour établir le seedage du tirage de la compétition."
+        }
+      }
+    },
+    "step7": {
+      "title": "7. Résumé et création",
+      "review": "La dernière page vous permet de revoir la configuration de votre compétition. Un clic sur les liens \"Modifier\" revient à l'étape précise pour la modifier. S'il y a des erreurs, elles sont mises en évidence et les problèmes renvoient vers ce qui doit être corrigé.",
+      "create": "Une fois satisfait de la configuration, cliquez sur <strong>Créer la compétition</strong> pour finaliser et ouvrir la page de configuration de la compétition.",
+      "figure": {
+        "caption": "Étape 7, résumé et création",
+        "alt": "La page de résumé et de création."
+      }
+    },
+    "windows": {
+      "title": "L'application Windows",
+      "intro": "Les compétitions de planeur télécommandé ont souvent lieu sur des champs de vol sans connexion Internet ou avec une connexion médiocre. L'application Windows est la même application de compétition qui s'exécute sur votre ordinateur portable avec sa propre copie des données. Chaque étape ci-dessus fonctionne exactement de la même façon sans aucune connexion.",
+      "installTitle": "Installation",
+      "install": {
+        "download": "Téléchargez la dernière archive zip depuis la <releases>page des versions</releases>. C'est un zip, pas un installateur, et il n'est pas encore signé.",
+        "unzip": "Décompressez-le n'importe où sauf dans Program Files et exécutez l'application.",
+        "smartScreen": "Si SmartScreen de Windows vous avertit, choisissez <strong>Plus d'informations</strong> puis <strong>Exécuter quand même</strong>.",
+        "offline": "Choisissez <strong>Continuer hors ligne</strong> sur le premier écran, ou connectez-vous si vous avez un compte et une connexion."
+      },
+      "saveNote": "Les compétitions sont enregistrées dans une base de données dans votre profil utilisateur Windows, pas à côté du programme, de sorte que remplacer le dossier décompressé par une version plus récente les conserve. Faites une copie de sauvegarde en copiant ce dossier pendant que l'application est fermée.",
+      "workflowTitle": "Déroulement de la compétition hors ligne",
+      "workflowIntro": "Vous pouvez utiliser ce déroulement lorsque la connexion Internet n'est pas fiable sur le champ de vol. Une autre option est d'utiliser un point d'accès cellulaire pour fournir une connectivité temporaire.",
+      "workflow": {
+        "one": "Créez une compétition en ligne ou hors ligne comme décrit ci-dessus. Assurez-vous qu'elle se synchronise avec le serveur.",
+        "two": "Terminez la configuration de la compétition et créez votre matrice.",
+        "three": "Imprimez les rapports et les cartes de notation des pilotes nécessaires.",
+        "four": "Ouvrez la notation et envoyez les invitations de notation autonome aux pilotes.",
+        "five": "Rendez-vous sur le terrain et déroulez la compétition comme prévu.",
+        "six": "Après la compétition, synchronisez les modifications restantes avec le serveur dès qu'une connexion est disponible."
+      },
+      "mikeNote": "C'est Mike, j'installe généralement tout et je me synchronise sur le terrain via le point d'accès de mon téléphone. Après l'envoi des invitations et l'ouverture de la notation, je désactive mon point d'accès et laisse la compétition se dérouler. Lorsque vient le moment de synchroniser, je réactive le point d'accès et laisse l'application synchroniser ses données afin de pouvoir présenter les résultats.",
+      "differentTitle": "Ce qui est différent hors ligne",
+      "different": {
+        "localFirst": "<strong>Local d'abord.</strong> Chaque modification est enregistrée immédiatement sur l'ordinateur portable. Lorsque la connexion devient disponible, l'application se synchronise avec votre compte comme sauvegarde ; sans elle, elle met les modifications en file d'attente et les envoie à la prochaine connexion.",
+        "selfScoring": "<strong>La notation autonome des pilotes a besoin d'Internet.</strong> Les pilotes saisissent leurs notes via le service en ligne, donc une compétition entièrement hors ligne est notée par le directeur ou un officiel sur la page de Notation.",
+        "publishing": "<strong>Publier nécessite une connexion,</strong> mais pas un compte. Un directeur sans compte confirme une adresse e-mail avec un code puis peut publier. Publiez depuis le terrain dès que vous avez de la réception, ou depuis chez vous par la suite.",
+        "syncPage": "<strong>Page de synchronisation.</strong> La page de Synchronisation d'une compétition liste les modifications en attente et tout conflit à trancher."
+      }
+    },
+    "keepReading": {
+      "title": "À lire ensuite",
+      "body": "<advancedConfiguration>Configuration avancée de la compétition</advancedConfiguration> est la lecture suivante : tracer la matrice, noter et publier."
+    }
   }
 }

@@ -568,5 +568,191 @@
       "title": "Sigue leyendo",
       "body": "El espacio de trabajo te enlaza con la mayor parte del trabajo, pero estas guías van más a fondo: <advancedConfiguration>Configuración avanzada del torneo</advancedConfiguration> para los ajustes que la lista comprueba, <matrix>Matriz del torneo</matrix> para dibujar la matriz de vuelo, <scoring>Puntuación</scoring> para entrar y revisar puntuaciones, y <helpScore>Ayúdame a entrar mi puntuación</helpScore> para el lado del piloto al entrar un vuelo."
     }
+  },
+  "gettingStartedContests": {
+    "title": "Primeros pasos del director del torneo",
+    "eyebrow": "<b>Director</b> · Guía",
+    "lede": "Crear un torneo se realiza a través de un asistente. Es un proceso guiado que lo lleva desde su nombre y fechas hasta un estado casi listo para ejecutarse. Cada cambio se guarda automáticamente como borrador en tu cuenta, así que salir del asistente y volver conserva tu trabajo. El torneo se crea sin publicar y se vuelve usable una vez que se dibuja la matriz.",
+    "mainPage": {
+      "title": "La página principal",
+      "intro": "Inicia sesión en la <app>aplicación de administración de torneos</app>. La página de Torneos lista tus torneos junto a un panel de detalles. En una página vacía, <strong>Crear torneo</strong> es la acción de la página; una vez que tienes torneos, es el botón del panel. Los botones de importación incorporan un torneo existente desde un archivo.",
+      "figure": {
+        "caption": "Página principal de torneos",
+        "alt": "La lista de torneos desde la página de inicio."
+      }
+    },
+    "step1": {
+      "title": "1. Detalles y fuente de copia",
+      "body1": "Dale al torneo un nombre e indica dónde se realiza. El lugar es importante, ya que permite a los pilotos saber dónde tiene lugar el torneo. A continuación, establece las fechas de inicio y fin (elegir la fecha de inicio sugiere la de fin). Para torneos de un solo día, establece la misma fecha de inicio y fin. A continuación, proporciona la ciudad, la región y el país. Estos valores son opcionales, pero ayudarán a los espectadores a encontrar tu torneo en el sitio público. Por último, proporciona la zona horaria, que se toma por defecto del país. Esto garantiza que todas las horas del torneo se interpreten correctamente según la hora local.",
+      "body2": "Opcionalmente, empieza desde un torneo anterior — el tuyo, o uno publicado cuando estás en línea — en uno de cuatro modos de copia: no copiar, copiar solo la configuración, copiar la configuración y todos los pilotos, o copiar la configuración y los pilotos seleccionados, por ejemplo para un fly-off.",
+      "figures": {
+        "caption": "Paso 1 del asistente — Detalles del torneo y fuente de copia",
+        "empty": {
+          "alt": "Página del asistente de detalles y fuente de copia vacía.",
+          "caption": "Detalles y fuente de copia."
+        },
+        "completed": {
+          "alt": "Página del asistente de detalles y fuente de copia completada.",
+          "caption": "Detalles y fuente de copia - Completado"
+        },
+        "errors": {
+          "alt": "Página del asistente de detalles y fuente de copia con errores de validación.",
+          "caption": "Detalles y fuente de copia - Campos obligatorios"
+        }
+      }
+    },
+    "step2": {
+      "title": "2. Disciplina",
+      "intro": "Elige una de ALES, F3J, F5J o Duración térmica. La disciplina establece la tarea predeterminada, el tiempo de trabajo, la bonificación por aterrizaje y las reglas de puntuación. Tomando F5J como ejemplo: un tiempo de trabajo de 600 segundos, un punto por segundo, puntuaciones de grupo normalizadas redondeadas a un decimal y la penalización por altura de lanzamiento.",
+      "defaults": "Estos son valores predeterminados iniciales; puedes sobrescribirlos en la página de configuración del torneo. Cambiar la disciplina más adelante te advierte de que los ajustes de puntuación se reinician.",
+      "note": "La versión actual del software de torneos solo admite F5J en este momento.",
+      "figure": {
+        "caption": "Paso 2, selecciona la disciplina del torneo",
+        "alt": "La página de selección de la disciplina del torneo."
+      }
+    },
+    "step3": {
+      "title": "3. Opciones de participantes",
+      "intro": "Activa solo lo que este torneo necesita. Cada opción añade columnas al paso de Participantes.",
+      "options": {
+        "teams": "<strong>Equipos.</strong> Agrupa pilotos en equipos para una puntuación de equipo e indica cuántos pilotos se cuentan por equipo. La protección de equipos se vuelve disponible en Opciones de sorteo.",
+        "numbers": "<strong>Números de piloto del torneo.</strong> Los números se asignan en el primer sorteo; lo mostrado antes de eso es provisional.",
+        "classes": "<strong>Clases.</strong> Puntúa a los pilotos en clases como Open o Sportsman.",
+        "roles": "<strong>Roles del torneo.</strong> Los directores del torneo pueden incluir personas no voladoras como ayudantes, cronometristas y oficiales. Los roles no voladores no se incluyen en la puntuación ni en los informes.",
+        "models": "<strong>Modelos de piloto.</strong> Registra los modelos que vuela cada piloto."
+      },
+      "figures": {
+        "caption": "Paso 3 del asistente — Opciones de participantes",
+        "options": {
+          "alt": "Página de opciones de participantes.",
+          "caption": "La página de opciones de participantes muestra opciones adicionales para habilitar para los participantes del torneo."
+        },
+        "teams": {
+          "alt": "Opción de equipos habilitada en la página del asistente de opciones de participantes.",
+          "caption": "La opción de Equipos está habilitada, mostrando campos adicionales para la configuración del equipo."
+        },
+        "numbers": {
+          "alt": "Opción de números de piloto del torneo habilitada en la página del asistente de opciones de participantes.",
+          "caption": "La opción de números de piloto del torneo está habilitada. Son números solo de visualización que se mostrarán junto a los pilotos en el software y los informes."
+        },
+        "other": {
+          "alt": "Opciones adicionales en la página del asistente de opciones de participantes.",
+          "caption": "Las opciones adicionales son seguir las clases de pilotos, habilitar roles para participantes no voladores y registrar los modelos de los pilotos."
+        }
+      }
+    },
+    "step4": {
+      "title": "4. Participantes",
+      "search": "Usa el correo electrónico, el nombre, el ID nacional (número AMA) o el ID FAI de un piloto para buscar en tu directorio de pilotos. Sin conexión, la aplicación buscará los pilotos que hayas registrado. Conectado a Internet, buscará en el directorio en línea. <em>Algunos pilotos pueden no ser buscables por correo electrónico. Cuando los pilotos crean una cuenta, pueden optar por no compartir esta información.</em>",
+      "selections": "Las selecciones realizadas en la página de <strong>opciones de participantes</strong> afectarán cómo se configuran y muestran los participantes en el torneo.",
+      "items": {
+        "roles": "<strong>Roles:</strong> Los participantes tendrán por defecto el rol \"Piloto\". Puedes cambiarlos a un rol no volador si es necesario.",
+        "classes": "<strong>Clases:</strong> Asigna participantes a una clase si esta opción está habilitada. Es obligatorio antes de continuar al paso siguiente.",
+        "teams": "<strong>Equipos:</strong> Puedes asignar participantes a un equipo si lo deseas. No todos los participantes necesitan estar en un equipo. Esto aplicaría a oficiales y cronometristas."
+      },
+      "assign": "Las clases y los equipos se asignan escribiendo o seleccionando un valor. La primera vez que se ingresa una clase o un equipo, se crea y queda disponible para selección futura (solo para este torneo). Cuando seleccionas la casilla de rol o equipo de otro piloto, aparecerá un desplegable con una lista de valores ingresados con anterioridad. Sigue escribiendo para filtrar la lista o para ingresar un valor nuevo. Selecciona la opción de crear para agregarla a la lista.",
+      "figures": {
+        "caption": "Paso 4 del asistente — Participantes",
+        "list": {
+          "alt": "Página de participantes.",
+          "caption": "La página de Participantes muestra la lista de participantes del torneo y permite añadirlos o editarlos."
+        },
+        "errors": {
+          "alt": "Errores mostrados en la página del asistente de participantes.",
+          "caption": "Se muestran errores para los participantes que requieren atención antes de continuar."
+        },
+        "completed": {
+          "alt": "Página del asistente de participantes completada.",
+          "caption": "La página de Participantes, completada y lista para continuar al paso siguiente."
+        }
+      }
+    },
+    "step5": {
+      "title": "5. Puntuación y publicación",
+      "intro": "El paso de puntuación y publicación te permite configurar cómo se calculan y muestran las puntuaciones, así como cuándo se vuelven oficiales. Los ajustes de esta página se guían por la disciplina seleccionada. Un icono indicará un valor que se cambió desde un predeterminado. Además, se muestra el valor predeterminado si deseas revertir tu cambio.",
+      "calculate": "RC Soar Score calcula las puntuaciones a partir de los valores en bruto que ingresas tú o los participantes. Cambiar los ajustes de puntuación solo afecta cómo se calcula y muestra la puntuación final de la ronda.",
+      "choices": "Luego, las opciones que afectan lo que ven los pilotos: si pueden ingresar sus propias puntuaciones, si pueden solicitar una revisión de puntuación, cuándo se actualiza el sitio público y cuándo las puntuaciones se vuelven oficiales. El torneo se crea sin publicar.",
+      "figures": {
+        "caption": "Paso 5 del asistente — Puntuación y publicación",
+        "scoring": {
+          "alt": "Página de puntuación y publicación.",
+          "caption": "La página de Puntuación y publicación permite configurar cómo se calculan y muestran las puntuaciones, así como cuándo se vuelven oficiales."
+        },
+        "changes": {
+          "alt": "Cambios a los valores predeterminados de la disciplina.",
+          "caption": "Las modificaciones a los ajustes de puntuación que difieren de los valores predeterminados de la disciplina se indican con un icono y se muestra el valor predeterminado como referencia."
+        },
+        "publication": {
+          "alt": "Los ajustes de publicación.",
+          "caption": "Los ajustes de publicación te permiten configurar cuándo se consideran oficiales las puntuaciones y cuándo se publican los resultados para los espectadores."
+        }
+      },
+      "defaultsNote": "Los valores predeterminados de la disciplina provienen de las reglas de la FAI o de las reglas de la AMA. Las futuras versiones del software permitirán crear valores predeterminados de disciplina personalizados.",
+      "reviewNote": "Las solicitudes de revisión de puntuación permiten a los pilotos solicitar una revisión de una puntuación que creen incorrecta. Esta función aún no está totalmente implementada."
+    },
+    "step6": {
+      "title": "6. Opciones de sorteo",
+      "intro": "La última página de ajustes cubre las opciones de sorteo del torneo. La matriz aún no se ha dibujado. Estos ajustes determinan cómo se estructurará el sorteo una vez que se genere.",
+      "body": "Elige un sorteo individual o sembrado — mutuamente excluyente con la protección de equipos — y los grupos por ronda. Cambiar el número de grupos actualiza el cálculo de pilotos por grupo y te muestra una vista previa en tiempo real. Se requieren un mínimo de dos pilotos puntuables por grupo. El número de rondas preliminares también se especifica aquí. Se pueden agregar más después.",
+      "lanes": "El torneo también se puede configurar para proporcionar asignaciones de carril a los pilotos. Esto se puede habilitar seleccionando la opción \"Aleatorio\". La protección de equipos se puede habilitar si se usan equipos <strong>y</strong> no se selecciona el sorteo individual sembrado <strong>no</strong>. El vuelo continuo, donde un piloto vuela en el último grupo de una ronda y el primero de la siguiente, se puede desactivar aquí.",
+      "figures": {
+        "caption": "Paso 6 del asistente — Opciones de sorteo",
+        "options": {
+          "alt": "Página de opciones de sorteo.",
+          "caption": "La página de Opciones de sorteo permite configurar cómo se estructurará el sorteo del torneo una vez que se genere."
+        },
+        "teamProtection": {
+          "alt": "Ajustes de protección de equipos.",
+          "caption": "Los ajustes de protección de equipos permiten configurar cómo se protegen los equipos en el sorteo, asegurando que los miembros del equipo no se coloquen en el mismo grupo cuando corresponda."
+        },
+        "seeded": {
+          "alt": "Ajustes de sorteo individual sembrado.",
+          "caption": "Los ajustes de sorteo individual sembrado usan un número de rondas preliminares, especificadas aquí para establecer el sembrado del sorteo del torneo."
+        }
+      }
+    },
+    "step7": {
+      "title": "7. Resumen y creación",
+      "review": "La última página te permite revisar la configuración de tu torneo. Hacer clic en los enlaces \"Editar\" regresa a ese paso específico para editarlo. Si hay errores, se resaltan y los problemas enlazan a lo que necesita corregirse.",
+      "create": "Una vez que estés satisfecho con la configuración, haz clic en <strong>Crear torneo</strong> para finalizar y abrir la página de configuración del torneo.",
+      "figure": {
+        "caption": "Paso 7, resumen y creación",
+        "alt": "La página de resumen y creación."
+      }
+    },
+    "windows": {
+      "title": "La aplicación de Windows",
+      "intro": "Los torneos de planeadores a control remoto suelen tener lugar en campos de vuelo sin conexión a Internet o con una conexión deficiente. La aplicación de Windows es la misma app de torneos funcionando en tu portátil con su propia copia de los datos. Cada paso anterior funciona exactamente igual sin conexión alguna.",
+      "installTitle": "Instalar",
+      "install": {
+        "download": "Descarga el último zip desde la <releases>página de versiones</releases>. Es un zip, no un instalador, y aún no está firmado.",
+        "unzip": "Descomprímelo en cualquier lugar excepto Archivos de programas y ejecuta la aplicación.",
+        "smartScreen": "Si SmartScreen de Windows te avisa, elige <strong>Más información</strong> y luego <strong>Ejecutar de todos modos</strong>.",
+        "offline": "Elige <strong>Continuar sin conexión</strong> en la primera pantalla, o inicia sesión si tienes una cuenta y una conexión."
+      },
+      "saveNote": "Los torneos se guardan en una base de datos en tu perfil de usuario de Windows, no junto al programa, así que reemplazar la carpeta descomprimida con una versión más nueva los conserva. Haz copia de seguridad copiando esa carpeta mientras la app está cerrada.",
+      "workflowTitle": "Flujo de trabajo del torneo sin conexión",
+      "workflowIntro": "Puedes usar este flujo cuando no hay una conexión a Internet confiable en el campo de vuelo. Otra opción es usar un punto de acceso celular para proporcionar conectividad temporal.",
+      "workflow": {
+        "one": "Crea un torneo en línea o sin conexión, como se describió arriba. Asegúrate de que se sincronice con el servidor.",
+        "two": "Termina de configurar el torneo y crea tu matriz.",
+        "three": "Imprime los informes y las tarjetas de puntuación de pilotos requeridos.",
+        "four": "Abre la puntuación y envía invitaciones de autopuntuación a los pilotos.",
+        "five": "Dirígete al campo y realiza el torneo como está planeado.",
+        "six": "Después del torneo, sincroniza los cambios restantes con el servidor cuando haya conexión disponible."
+      },
+      "mikeNote": "Soy Mike, normalmente configuro todo y me sincronizo en el campo con el punto de acceso de mi celular. Después de que se envían las invitaciones y la puntuación está abierta, apago mi punto de acceso y dejo que el torneo se desarrolle. Cuando toca sincronizar, lo vuelvo a activar y dejo que la app sincronice sus datos para poder presentar los resultados.",
+      "differentTitle": "Qué es diferente sin conexión",
+      "different": {
+        "localFirst": "<strong>Local primero.</strong> Cada cambio se guarda en el portátil de inmediato. Cuando hay una conexión disponible, la app se sincroniza con tu cuenta como respaldo; sin ella, encola los cambios y los envía la próxima vez que se conecte.",
+        "selfScoring": "<strong>La autopuntuación de pilotos necesita internet.</strong> Los pilotos ingresasen puntuaciones a través del servicio en línea, así que un torneo totalmente sin conexión lo puntúa el director o un oficial en la página de Puntuación.",
+        "publishing": "<strong>Publicar necesita una conexión,</strong> pero no una cuenta. Un director sin una cuenta confirma una dirección de correo con un código y luego puede publicar. Publica desde el campo cuando tengas una señal, o desde casa después.",
+        "syncPage": "<strong>Página de sincronización.</strong> La página de Sincronización de un torneo lista los cambios pendientes y cualquier conflicto por decidir."
+      }
+    },
+    "keepReading": {
+      "title": "Sigue leyendo",
+      "body": "<advancedConfiguration>Configuración avanzada del torneo</advancedConfiguration> es la siguiente lectura: dibujar la matriz, puntuar y publicar."
+    }
   }
 }
