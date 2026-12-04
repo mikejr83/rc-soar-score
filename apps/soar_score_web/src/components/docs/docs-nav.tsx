@@ -13,6 +13,7 @@ export function DocsNav() {
   const pathname = usePathname();
   const wide = useWide();
   const t = useTranslations('docsNav');
+  const tc = useTranslations('common');
   const current = (href: string) =>
     pathname === href || (href !== '/docs' && pathname.startsWith(`${href}/`))
       ? 'page'
@@ -25,17 +26,17 @@ export function DocsNav() {
     </li>
   );
   return (
-    <nav aria-label={t('ariaLabel')} className={styles.sidebar}>
+    <nav aria-label={tc('siteNav.docs')} className={styles.sidebar}>
       <details open={wide || undefined}>
         <summary>{t('summary')}</summary>
         <ul className={styles.navList}>
-          {item('/docs', t('docs'))}
+          {item('/docs', tc('siteNav.docsTitle'))}
         </ul>
         <div className={styles.navGroup}>
           <div className="eyebrow">{t('guides')}</div>
           <ul className={styles.navList}>
             {guidesTopics.map((topic) =>
-              item(topic.href, t(`topics.${topic.key}`)),
+              item(topic.href, tc(`docsTopics.${topic.key}`)),
             )}
             {item(
               '/docs/participant-scoring/disciplines/f5j',
@@ -47,14 +48,14 @@ export function DocsNav() {
           <div className="eyebrow">{t('reference')}</div>
           <ul className={styles.navList}>
             {helpTopics.map((topic) =>
-              item(topic.href, t(`topics.${topic.key}`)),
+              item(topic.href, tc(`docsTopics.${topic.key}`)),
             )}
           </ul>
         </div>
         <div className={styles.navGroup}>
           <div className="eyebrow">{t('help')}</div>
           <ul className={styles.navList}>
-            {item('/support', t('support'))}
+            {item('/support', tc('requestSupportTitle'))}
           </ul>
         </div>
       </details>

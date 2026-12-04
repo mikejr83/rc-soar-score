@@ -19,20 +19,22 @@ export async function generateMetadata({
     locale,
     namespace: 'contestWorkspace',
   });
-  return pageMetadata(t('title'), t('description'));
+  const tc = await getTranslations({ locale, namespace: 'common' });
+  return pageMetadata(tc('docsTopics.contestWorkspace'), t('description'));
 }
 
 export default async function ContestWorkspacePage() {
   const t = await getTranslations('contestWorkspace');
+  const tc = await getTranslations('common');
   return (
     <>
       <p className="eyebrow">
-        {t.rich('eyebrow', { b: (chunks) => <b>{chunks}</b> })}
+        {tc.rich('eyebrow.directorReference', { b: (chunks) => <b>{chunks}</b> })}
       </p>
-      <h1>{t('title')}</h1>
+      <h1>{tc('docsTopics.contestWorkspace')}</h1>
       <p className="lede">{t('lede')}</p>
 
-      <h2>{t('page.title')}</h2>
+      <h2>{tc('thePage')}</h2>
       <p>{t('page.intro')}</p>
       <p>{t('page.columns')}</p>
       <p>{t('page.leftRail')}</p>
@@ -140,7 +142,7 @@ export default async function ContestWorkspacePage() {
           })}
         </li>
       </ul>
-      <Callout label={t('contestControls.callout.label')}>
+      <Callout label={tc('coming')}>
         {t('contestControls.callout.text')}
       </Callout>
       <Figure
@@ -159,7 +161,7 @@ export default async function ContestWorkspacePage() {
         {t('completedCallout.text')}
       </Callout>
 
-      <h2>{t('keepReading.title')}</h2>
+      <h2>{tc('keepReading')}</h2>
       <p>
         {t.rich('keepReading.body', {
           advancedConfiguration: (chunks) => (

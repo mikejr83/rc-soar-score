@@ -1,14 +1,57 @@
 {
   "common": {
     "loading": "Laden…",
-    "notFound": "Seite nicht gefunden"
+    "notFound": "Seite nicht gefunden",
+    "findAContest": "Wettbewerb finden",
+    "runAContest": "Wettbewerb ausrichten",
+    "contestApp": "die Wettbewerbs-App",
+    "github": "GitHub",
+    "contestAdministration": "Wettbewerbsverwaltung",
+    "requestSupport": "Support anfragen",
+    "requestSupportTitle": "Support anfragen",
+    "coming": "Demnächst",
+    "inDevelopmentFeature": "Funktion in Entwicklung",
+    "keepReading": "Weiterlesen",
+    "thePage": "Die Seite",
+    "landing": "Landung",
+    "launchHeight": "Starthöhe",
+    "zeroScoreCases": "Null-Ergebnisfälle",
+    "scoringAccess": "Zugriff auf die Bewertung",
+    "audience": {
+      "director": "Leiter",
+      "pilot": "Pilot",
+      "everyone": "Alle"
+    },
+    "docsTopics": {
+      "gettingStarted": "Einstieg für den Turnierleiter",
+      "participantScoring": "Hilf mir, meine Punktzahl einzutragen",
+      "userAccounts": "Brauche ich ein Konto?",
+      "contestsAndScores": "Wettbewerbe und Ergebnisse finden",
+      "advancedConfiguration": "Erweiterte Wettbewerbskonfiguration",
+      "contestWorkspace": "Turnier-Arbeitsbereich",
+      "matrix": "Wettbewerbsmatrix",
+      "participants": "Teilnehmer",
+      "scoring": "Wertung",
+      "reports": "Berichte"
+    },
+    "eyebrow": {
+      "directorReference": "<b>Leiter:in</b> · Referenz",
+      "directorGuide": "<b>Leiter</b> · Anleitung"
+    },
+    "siteNav": {
+      "contests": "Wetbewerbe",
+      "docs": "Dokumentation",
+      "docsTitle": "Dokumentation und Hilfe",
+      "support": "Support"
+    },
+    "matrixFigure": {
+      "caption": "Eine fertig ausgeloste Matrix mit einem durchschnittlichen Ziehungsergebnis.",
+      "alt": "Eine fertig ausgeloste Matrix."
+    }
   },
   "hero": {
     "title": "Punktwertung, die mit dem Feld Schritt hält.",
     "lede": "RC Soar Score steuert den gesamten Wettbewerbstag im Funksegelflug: Event einrichten, Startmatrix erstellen, jeden Flug bewerten und Ranglisten veröffentlichen, die Piloten zwischen den Runden auf dem Handy aufrufen.",
-    "findContest": "Wettbewerb finden",
-    "runAContest": "Wettbewerb ausrichten",
-    "contestApp": "die Wettbewerbs-App",
     "facts": {
       "disciplines": {
         "label": "Disziplinen",
@@ -33,11 +76,7 @@
     "title": "Bereit, wenn der Wind es will.",
     "ledeIntro": "RC Soar Score ist kostenlos und ",
     "openSource": "Open Source",
-    "github": "GitHub",
-    "ledeOutro": ", entwickelt von Menschen, die fliegen. Richtet den nächsten F5J-Tag eures Vereins damit aus oder verfolgt einen Wettbewerb, wenn seine Ergebnisse veröffentlicht sind.",
-    "runAContest": "Wettbewerb ausrichten",
-    "findAContest": "Wettbewerb finden",
-    "contestApp": "die Wettbewerbs-App"
+    "ledeOutro": ", entwickelt von Menschen, die fliegen. Richtet den nächsten F5J-Tag eures Vereins damit aus oder verfolgt einen Wettbewerb, wenn seine Ergebnisse veröffentlicht sind."
   },
   "help": {
     "eyebrow": "Vorflugprüfung",
@@ -45,27 +84,18 @@
     "lede": "Kurze Anleitungen für jede Rolle im Wettbewerb. Wenn sie es nicht abdecken, macht es die Support-Seite.",
     "topics": {
       "director": {
-        "who": "Leiter",
-        "title": "Start für Wettbewerbsleiter",
         "copy": "Von einem leeren Wettbewerb bis zu veröffentlichten Ergebnissen, im Web oder offline."
       },
       "pilot": {
-        "who": "Pilot",
-        "title": "Hilf mir, meine Punktzahl einzutragen",
         "copy": "Deinen Flug vom Handy eingeben und was die Optionen des Leiters verändern."
       },
       "accounts": {
-        "who": "Alle",
-        "title": "Brauche ich ein Konto?",
         "copy": "Wer eines braucht, wer nicht und wie man sich registriert."
       },
       "results": {
-        "who": "Alle",
-        "title": "Wettbewerbe und Ergebnisse finden",
         "copy": "Einen Wettbewerb suchen und die drei Ergebnisansichten lesen."
       }
     },
-    "support": "Support anfragen",
     "allDocs": "Alle Dokumentation"
   },
   "scoreAnatomy": {
@@ -79,12 +109,10 @@
         "copy": "Punkte für jede geflogene Sekunde, bis zur Arbeitszeit; danach beginnt die Strafe."
       },
       "landing": {
-        "label": "Landung",
         "call": "Auf dem Punkt.",
         "copy": "Bonuspunkte nach Abstand zum Punkt, aus der Landungstabelle des Wettbewerbs."
       },
       "launchHeight": {
-        "label": "Starthöhe",
         "call": "Ein niedriger Start, günstig erkauft.",
         "copy": "0,5 Punkte pro Meter Starthöhe und drei Punkte pro Meter über 200 m. Niedrigere Starts kosten weniger."
       }
@@ -129,18 +157,10 @@
     "eyebrow": "Die Steuerbrücke",
     "title": "Eine Suite, drei Stationen.",
     "lede": "Jede Person bei einem Wettbewerb bekommt den Bildschirm für ihre Aufgabe. Alle lesen und schreiben denselben Wettbewerb, damit niemand Zahlen zweimal kopiert.",
-    "status": {
-      "coming": "Demnächst"
-    },
     "director": {
       "role": "Wettbewerbsleiter",
-      "title": "Wettbewerbsverwaltung",
       "copy": "Wettbewerb erstellen, Regeln festlegen, Piloten und Teams anmelden, Startmatrix ziehen, offizielle Punktzahlen eingeben und veröffentlichen. Im Browser oder auf einem Windows-Laptop ohne Empfang am Feld. Der Windows-Build ist eine Alpha.",
       "links": {
-        "runAContest": {
-          "label": "Wettbewerb ausrichten",
-          "external": "die Wettbewerbs-App"
-        },
         "windowsAlpha": {
           "label": "Windows-Alpha-Download",
           "external": "die GitHub-Release-Seite"
@@ -153,23 +173,14 @@
       "copy": "Deinen eigenen Flug vom Handy eingeben: Zeit, Landung, Starthöhe. Die vorläufigen Punktzahlen deiner Gruppe sehen, wenn sie eintreffen, und deinen Platz, sobald die Runde erfasst ist. Dort kommst du über die Einladung deines Leiters hin."
     },
     "public": {
-      "role": "Alle",
       "title": "Öffentliche Ergebnisse",
-      "copy": "Gesamtranglisten, Teamwertungen und jede Fluggruppe, zu jedem Rundstand. Kein Konto nötig. Einen Wettbewerbs-Link teilen und er bleibt korrekt, während Runden veröffentlicht werden.",
-      "links": {
-        "findAContest": {
-          "label": "Wettbewerb finden"
-        }
-      }
+      "copy": "Gesamtranglisten, Teamwertungen und jede Fluggruppe, zu jedem Rundstand. Kein Konto nötig. Einen Wettbewerbs-Link teilen und er bleibt korrekt, während Runden veröffentlicht werden."
     }
   },
   "advancedConfiguration": {
-    "title": "Erweiterte Wettbewerbskonfiguration",
     "description": "Referenzdokumentation dazu, wie eine erweiterte Wettbewerbskonfiguration durchgeführt wird.",
-    "eyebrow": "<b>Leiter</b> · Referenz",
     "lede": "Der \"Neuer-Wettbewerb-Assistent\" hilft dir bei der Grundkonfiguration deines Wettbewerbs. Nach dem Abschluss kannst du die Startmatrix erstellen und den Wettbewerb starten, ohne weitere Einstellungen vorzunehmen. Auf der Wettbewerbskonfigurationseite kannst du eine Vielzahl zusätzlicher Einstellungen feinjustieren. Hier kannst du disziplinspezifische Optionen, Bewertungsregeln, Teilnehmerkonfigurationen und mehr ändern.",
     "page": {
-      "title": "Die Seite",
       "intro": "Die Wettbewerbskonfigurationseite ist in 10 Bereiche unterteilt. Ein Widget zur Matrixbereitschaft verfolgt den Status der Startmatrix und zeigt an, ob eine deiner Änderungen die Startmatrix ungültig macht oder deren Erstellung verhindert.",
       "mainFigure": {
         "caption": "Erweiterte Konfigurationseite",
@@ -234,7 +245,6 @@
       }
     },
     "scoring": {
-      "title": "Bewertung",
       "intro": "Im Bereich Bewertung kannst du festlegen, wie Gruppen-, Runden- und Endpunktzahlen angezeigt und summiert werden. Verschiedene Disziplinen setzen in diesem Bereich Standardwerte. Du kannst sie nach Belieben ändern.",
       "group": "Gruppendpunktzahlen werden typischerweise über alle Piloten, die in derselben Gruppe fliegen, normalisiert. Das kann durch Auswahl von \"Roh\" deaktiviert werden. Die Option \"Normalisiert\" verwendet die gesamte Rohpunktzahl des Piloten als Basis für die berechnete normalisierte Gruppenpunktzahl. Die Option \"Zeit\" normalisiert die Gruppenpunktzahl nur anhand des Zeitanteils der Pilotenleistung.",
       "rounding": "Das Runden und Abschneiden von Punktzahlen kann in sehr knapp ausgedungenen Wettbewerben zu unterschiedlichen Ergebnissen führen. Die in RC Soar Score enthaltenen Disziplinen wurden gemäß den offiziellen Regeln zu diesem Aspekt konfiguriert.",
@@ -266,7 +276,6 @@
       }
     },
     "participants": {
-      "title": "Teilnehmer",
       "body": "Im Bereich Teilnehmer siehst du einen Überblick über die Teilnehmer des Wettbewerbs. Er gliedert die Teilnehmerzahl nach fliegenden und nicht fliegenden Rollen und zeigt, wie viele Teams definiert wurden. Der Button \"Teilnehmer öffnen\" führt dich zur Teilnehmerseite, um die Teilnehmer zu verwalten."
     },
     "drawOptions": {
@@ -286,14 +295,11 @@
       }
     },
     "scoringAccess": {
-      "title": "Zugriff auf die Bewertung",
       "body": "Dieser Bereich zeigt den aktuellen Status des Bewertungszugriffs des Wettbewerbs an und gibt an, ob die Bewertung offen oder eingeschränkt ist.",
       "callout": {
-        "label": "Funktion in Entwicklung",
         "text": "Dieser Bereich ist derzeit im Wandel, wie er den Bewertungszugang des Wettbewerbs anzeigen und verwalten wird."
       },
       "figure": {
-        "caption": "Zugriff auf die Bewertung",
         "alt": "Zeigt den Status des Bewertungszugriffs des Wettbewerbs an."
       }
     },
@@ -301,7 +307,6 @@
       "title": "Admin-Sperre",
       "body": "Du kannst bestimmte Aspekte des Wettbewerbs sperren, damit keine unbeabsichtigten Änderungen vorgenommen werden. Das hilft, Fehler bei der Bewertung großer Wettbewerbe zu vermeiden.",
       "callout": {
-        "label": "Funktion in Entwicklung",
         "text": "Dieser Bereich ist derzeit im Wandel, wie er die Admin-Sperre-Einstellungen anzeigen und verwalten wird."
       },
       "figure": {
@@ -316,7 +321,6 @@
       "events": "Außerdem können öffentliche Updates so konfiguriert werden, dass sie automatisch basierend auf bestimmten Ereignissen erfolgen, z. B. bei Abschluss einer Runde oder sobald Punktzahlen eingegeben werden. Die Kombination aus der Annahme offizieller Punktzahlen und dieser Einstellung ermöglicht Zuschauern, aktuelle Wettbewerbsergebnisse zu sehen, gibt dir aber weiterhin die Kontrolle, wann Punktzahlen offiziell werden.",
       "reviewRequests": "Punktnachprüfungsanfragen sind eine exklusive Funktion von RC Soar Score. Sie ermöglichen es Teilnehmern, dir proaktiv Korrekturen zu Fehlern oder Ungereimtheiten zu senden, die sie in ihren Punktzahlen feststellen. Wenn diese Funktion verfügbar ist, kannst du diese Anfragen prüfen und vor der Endabrechnung der Punktzahlen entsprechende Maßnahmen ergreifen.",
       "callout": {
-        "label": "Funktion in Entwicklung",
         "text": "Punktnachprüfungsanfragen sind eine kommende Funktion, die derzeit in Entwicklung ist."
       },
       "figure": {
@@ -325,31 +329,15 @@
       }
     },
     "keepReading": {
-      "title": "Weiterlesen",
       "body": "Der Assistent legt das Grundgerüst an, bevor du hier bist, und <starting>Start für Wettbewerbsleiter</starting> führt durch die Schritte. Was deine Einstellungen mit der Sortierung tun, siehst du in <matrix>Die Wettbewerbsmatrix</matrix>; für die Personen, auf die sich deine Teilnehmeroptionen beziehen, in <participants>Teilnehmer</participants>; und zum Eintragen der Punktzahlen, die deine Regeln ergeben, in <scoring>Bewertung</scoring>."
     }
   },
   "docsNav": {
-    "ariaLabel": "Dokumentation",
     "summary": "Auf dieser Seite",
-    "docs": "Dokumentation und Hilfe",
     "guides": "Anleitungen",
     "reference": "Referenz",
     "help": "Hilfe",
-    "f5jQuickReference": "F5J-Schnellreferenz",
-    "support": "Support anfragen",
-    "topics": {
-      "gettingStarted": "Start für Wetbewerbsleiter",
-      "participantScoring": "Hilf mir, meine Punktzahl einzutragen",
-      "userAccounts": "Brauche ich ein Konto?",
-      "contestsAndScores": "Wetbewerbe und Ergebnisse finden",
-      "advancedConfiguration": "Erweiterte Wetbewerbskonfiguration",
-      "contestWorkspace": "Wetbewerbsarbeitsbereich",
-      "participants": "Teilnehmer",
-      "matrix": "Die Wetbewerbsmatrix",
-      "scoring": "Bewertung",
-      "reports": "Berichte"
-    }
+    "f5jQuickReference": "F5J-Schnellreferenz"
   },
   "siteHeader": {
     "home": "{siteName} Startseite",
@@ -359,26 +347,14 @@
     "menuAria": "Menü",
     "signIn": "Anmelden",
     "signInOrRegister": "Anmelden oder registrieren",
-    "homeLink": "Startseite",
-    "contestApp": "die Wettbewerbs-App",
-    "nav": {
-      "contests": "Wetbewerbe",
-      "docs": "Dokumentation",
-      "support": "Support"
-    }
+    "homeLink": "Startseite"
   },
   "siteFooter": {
     "footerAria": "Fußzeile",
     "site": "Website",
     "apps": "Apps",
-    "contestApp": "die Wettbewerbs-App",
-    "github": "GitHub",
-    "contestAppLabel": "Wetbewerbsverwaltung",
     "sourceOnGithub": "Quellcode auf GitHub",
     "siteLinks": {
-      "contests": "Wetbewerbe",
-      "docs": "Dokumentation",
-      "support": "Support",
       "privacy": "Datenschutz",
       "terms": "Nutzungsbedingungen",
       "openSource": "Open Source"
@@ -386,7 +362,6 @@
     "legal": "© {year} {companyName}, Mike Gardner. Web-Design: Mason Beard. Veröffentlichte Ergebnisse sind ein öffentliches Register. Um eine Punktzahl zu korrigieren, kontaktiere den Wetbewerbsleiter oder <link>fordere Support an</link>."
   },
   "docsLanding": {
-    "title": "Dokumentation und Hilfe",
     "eyebrow": "<b>Docs</b> · Hilfe für Wetbewerbsleiter, Piloten und Zuschauer",
     "lede": "Kurzführer für die drei Dinge, für die die Leute hierher kommen: einen Wetbewerb ausrichten, eine Punktzahl eingeben und ein Ergebnis finden.",
     "gettingStarted": "Erste Schritte",
@@ -422,11 +397,6 @@
   },
   "docsCards": {
     "external": "extern",
-    "audience": {
-      "director": "Wetbewerbsleiter",
-      "pilot": "Pilot",
-      "everyone": "Alle"
-    },
     "topics": {
       "register": {
         "label": "Konto anlegen",
@@ -441,31 +411,24 @@
         "description": "Aktuelle und abgeschlossene Wetbewerbe, neueste zuerst."
       },
       "gettingStarted": {
-        "label": "Start für Wetbewerbsleiter",
         "description": "Lege einen Wetbewerb an, konfiguriere, ziehe die Matrix, bewerte und veröffentliche."
       },
       "participantScoring": {
-        "label": "Hilf mir, meine Punktzahl einzutragen",
         "description": "Öffne deine Einladung, finde deine Runde und trage einen Flug ein."
       },
       "userAccounts": {
-        "label": "Brauche ich ein Konto?",
         "description": "Wer braucht eines, wer nicht und wie man sich registriert."
       },
       "contestsAndScores": {
-        "label": "Wetbewerbe und Ergebnisse finden",
         "description": "Suche einen Wetbewerb und lies die drei Ergebnisansichten."
       },
       "requestSupport": {
-        "label": "Support anfragen",
         "description": "Fragen, Fehler und Funktionswünsche."
       }
     }
   },
   "support": {
-    "title": "Support",
     "eyebrow": "<b>Support</b> · Erzähl uns, was passiert ist",
-    "heading": "Support anfragen",
     "lede1": "Fragen zum Ausrichten eines Wetbewerbs, Probleme beim Eingeben einer Wertung, ein fehlerhaft wirkendes Ergebnis oder eine Idee.",
     "lede2": "Ich lese Support-Anfragen persönlich und antworte, wenn es mir Zeit lässt. Wenn dein Wetbewerb läuft, wende dich für sofortige Hilfe an deinen Wetbewerbsleiter. Wenn du vorher Live-Support mit mir vereinbart hast, nutze die von uns vereinbarte Kontaktmethode.",
     "received": "Empfangen",
@@ -500,7 +463,6 @@
     },
     "userTypes": {
       "contestDirector": "Wetbewerbsleiter",
-      "pilot": "Pilot",
       "participant": "Teilnehmer"
     },
     "requestTypes": {
@@ -532,12 +494,9 @@
     "submit": "Anfrage senden"
   },
   "contestWorkspace": {
-    "title": "Turnier-Arbeitsbereich",
     "description": "Referenzdokumentation zur Turnier-Arbeitsbereich-Seite.",
-    "eyebrow": "<b>Leiter</b> · Referenz",
     "lede": "Der Turnier-Arbeitsbereich ist die Seite, auf der du landest, wann immer du ein Turnier öffnest. Sie zeigt auf einen Blick, wo das Turnier steht, weist darauf hin, was als Nächstes zu tun ist, und enthält die Steuerungen, die das Turnier vorantreiben – so kannst du es von einem Bildschirm aus führen.",
     "page": {
-      "title": "Die Seite",
       "intro": "Bei einem Segelflugturnier ist viel los, und als Turnierleiter musst du gleichzeitig an mehreren Orten sein. Der Arbeitsbereich bündelt die relevanten Informationen und Werkzeuge in Karten auf einem Bildschirm: was vor dem Start deine Aufmerksamkeit braucht, welche Runden bewertet wurden und welche Aktionen den Zustand des Turniers ändern.",
       "columns": "Die Karten stehen in zwei Spalten. Die Hauptspalte beschreibt das Turnier im aktuellen Zustand; die Seitenleiste trägt die Turniersteuerungen und die Turnierdaten. Die Seite ordnet sich um, je nachdem, wo das Turnier in seinem Lebenszyklus ist. Vor der ersten Runde befindet sich eine Aufbaucheckliste auf der Seite; sobald der Turnier läuft, wird sie durch eine Aufmerksamkeitsliste ersetzt; und sobald die Flugmatrix existiert, erscheint eine Kartenansicht des Rundenfortschritts.",
       "leftRail": "Im Gegensatz zur linken Leiste listet der Arbeitsbereich die Seiten der App nicht auf. Jeder Link sitzt neben der Tatsache, auf die er wirkt – eine Checklistenzeile, ein Rundentile, ein Aufmerksamkeitspunkt – so gehst du vom Hinschauen zum Beheben, ohne erst suchen zu müssen, wo etwas liegt.",
@@ -613,7 +572,6 @@
       "publication": "<strong>Veröffentlichung.</strong> Zeigt, wie das Turnier veröffentlicht ist und wann es zuletzt veröffentlicht wurde, zusammen mit der Richtlinie für öffentliche Aktualisierungen. Sie bietet die Aktionen Veröffentlichen und Sichtbarkeit sowie einen Link zur Konfigurationsseite, um die Richtlinie zu ändern.",
       "archive": "<strong>Archiv.</strong> Räumt die lokale Kopie der Turnierdaten auf dieser Installation beiseite, ohne sie zu löschen.",
       "callout": {
-        "label": "Demnächst",
         "text": "Die Archivierung ist noch nicht verfügbar, daher ist der Button auf der Karte deaktiviert, bis sie da ist."
       },
       "figure": {
@@ -634,13 +592,10 @@
       "text": "Wenn ein Turnier abgeschlossen ist, wird der Arbeitsbereich schreibgeschützt. Die Karten bleiben als Referenz auf der Seite, und die verbleibenden Aktionen sind genehmigte Wertungskorrekturen und die Veröffentlichung."
     },
     "keepReading": {
-      "title": "Weiterlesen",
       "body": "Der Arbeitsbereich verlinkt dich mit den meisten Arbeiten, aber diese Anleitungen gehen tiefer: <advancedConfiguration>Erweiterte Turnierkonfiguration</advancedConfiguration> für die Einstellungen, die die Checkliste prüft, <matrix>Turniermatrix</matrix> zum Zeichnen der Flugmatrix, <scoring>Wertung</scoring> zum Eintragen und Prüfen von Wertungen und <helpScore>Hilf mir, meine Wertung einzutragen</helpScore> für die Pilotenansicht des Vfluges eintragens."
     }
   },
   "gettingStartedContests": {
-    "title": "Einstieg für den Turnierleiter",
-    "eyebrow": "<b>Leiter</b> · Anleitung",
     "lede": "Ein Turnier wird über einen Assistenten erstellt. Das ist ein geführter Prozess, der es von seinem Namen und den Daten bis in einen fast betriebsbereiten Zustand bringt. Jede Änderung wird automatisch als Entwurf auf deinem Konto gespeichert, so behaltest du deine Arbeit, wenn du den Assistenten verlässt und wieder zurückkommst. Das Turnier wird unveröffentlicht erstellt und wird erst nutzbar, sobald die Matrix gezeichnet wurde.",
     "mainPage": {
       "title": "Die Hauptseite",
@@ -820,22 +775,14 @@
       }
     },
     "keepReading": {
-      "title": "Weiterlesen",
       "body": "<advancedConfiguration>Erweiterte Turnierkonfiguration</advancedConfiguration> ist die nächste Lektüre: das Zeichnen der Matrix, die Wertung und das Veröffentlichen."
     }
   },
   "contestMatrix": {
-    "title": "Wettbewerbsmatrix",
     "description": "Referenzdokumentation zur Matrixseite.",
-    "eyebrow": "<b>Leiter:in</b> · Referenz",
     "lede": "Die Matrix ist der Flugplan deines Turniers. Pro Runde teilt es deine Wertungspiloten in Gruppen ein, die zusammen fliegen. Auf der Matrixseite lost du die Gruppen zum ersten Mal aus, prüfst, wie fair die Ziehung ist, fügst Runden hinzu, während das Turnier wächst, ziehst die noch nicht bewerteten Runden neu und verschiebst einen Piloten, wo es die Regeln erlauben.",
     "page": {
-      "title": "Die Seite",
-      "body": "Die Seite hat zwei Zustände, bestimmt davon, ob die Matrix bereits ausgelost wurde. Vor der ersten Auslosung, zeigt sie einen Leerzustand und das Formular für die erste Ziehung. Sobald die Matrix ausgelost ist, verschwindet das Formular und die Seite dient vor allem dem Lesen: das Raster, die Fairness-Zusammenfassung und die Aktionen, um Runden hinzuzufügen oder neu zu ziehen.",
-      "figure": {
-        "caption": "Eine fertig ausgeloste Matrix mit einem durchschnittlichen Ziehungsergebnis.",
-        "alt": "Eine fertig ausgeloste Matrix."
-      }
+      "body": "Die Seite hat zwei Zustände, bestimmt davon, ob die Matrix bereits ausgelost wurde. Vor der ersten Auslosung, zeigt sie einen Leerzustand und das Formular für die erste Ziehung. Sobald die Matrix ausgelost ist, verschwindet das Formular und die Seite dient vor allem dem Lesen: das Raster, die Fairness-Zusammenfassung und die Aktionen, um Runden hinzuzufügen oder neu zu ziehen."
     },
     "drawing": {
       "title": "Erste Matrix auslosen",
@@ -876,11 +823,7 @@
       "title": "Das Raster der Matrix",
       "grid": "Nach der Auslosung zeigt die Seite die Matrix als Raster: eine Spalte pro Runde, die Gruppen dieser Runde in der Spalte übereinander und die Größe jeder Gruppe in ihrer Kopfzeile. Jeder Wertungspilot erscheint genau einmal pro Runde; nicht fliegende Teilnehmer erscheinen nie.",
       "rows": "Jede Pilotenzeile zeigt die Pilotennummer, das Team-Abzeichen, den Namen und die Bahn, wenn der Bahnmodus zufällig ist. Teams sind mit einer Farbe und einem Buchstabenschild markiert; ab dem dreizehnten Team werden die Markierungen konturiert, damit die Buchstaben lesbar bleiben.",
-      "headings": "Jeder Rundenkopf zeigt den Status der Runde mit Icon und Text — nicht geflogen, in Arbeit, bewertet oder abgesagt — plus eine Prüfung, dass jeder Wertungspilot in dieser Runde genau einmal fliegt. Eine gesperrte Runde zeigt ein Schloss-Icon, und eine Runde, nach der ein Rundenergebnis fallen gelassen wird, trägt einen Kennzeichen für das Fallenlassen.",
-      "figure": {
-        "caption": "Eine fertig ausgeloste Matrix mit einem durchschnittlichen Ziehungsergebnis.",
-        "alt": "Eine fertig ausgeloste Matrix."
-      }
+      "headings": "Jeder Rundenkopf zeigt den Status der Runde mit Icon und Text — nicht geflogen, in Arbeit, bewertet oder abgesagt — plus eine Prüfung, dass jeder Wertungspilot in dieser Runde genau einmal fliegt. Eine gesperrte Runde zeigt ein Schloss-Icon, und eine Runde, nach der ein Rundenergebnis fallen gelassen wird, trägt einen Kennzeichen für das Fallenlassen."
     },
     "inspecting": {
       "title": "Die Ziehung prüfen",
@@ -962,17 +905,13 @@
       "body": "Änderst du eine der Einstellungen, von denen eine Ziehung abhängt — Team-Schutz, Ziehungsmodus, Bahnmodus oder die Vorrunden —, listet ein Banner über dem Raster auf, was sich unterscheidet, und sagt, dass die bestehende Matrix unverändert bleibt. Es wird nichts neu berechnet und nichts verwirft. Ziehe die unbewerteten Runden neu, um die Änderung anzuwenden; Runden mit Werten behalten ihre Ziehung. Das Banner verlinkt direkt zur Konfigurationsseite."
     },
     "keepReading": {
-      "title": "Weiterlesen",
       "body": "Die Einstellungen, auf denen die Ziehung aufbaut — Team-Schutz, Ziehungsmodus, direktfolgende Flüge und Bahnen — werden in <advancedConfiguration>Erweiterte Turnierkonfiguration</advancedConfiguration> festgelegt. Für wer in der Matrix fliegt und für das Hinzufügen von Piloten nach der Ziehung siehe <participants>Teilnehmer</participants>; für was eine bewertete Runde für ein Neuziehen bedeutet und für die Korrektur eines bewerteten Flugs statt des Verschiebens seines Piloten siehe <scoring>Wertung</scoring>; und für die ausgedruckte Kopie, die am Feldtafel klebt, siehe die <reports>Berichte</reports>-Seite."
     }
   },
   "participants": {
-    "title": "Teilnehmer",
     "description": "Referenzdokumentation zur Teilnehmerseite.",
-    "eyebrow": "<b>Leiter:in</b> · Referenz",
     "lede": "Die Teilnehmerseite ist der Ort, an dem du verwaltest, wer am Turnier teilnimmt. Rollen, Klassen, Teams und Modelle werden hier alle verwaltet. Wenn ein einzelner Pilot seinen Selbstwertungs-Link braucht, kann er von hier aus ebenfalls gesendet werden.",
     "page": {
-      "title": "Die Seite",
       "p1": "Eine Liste der Teilnehmer zeigt dir alle, die derzeit am Turnier beteiligt sind, sowohl fliegende als auch nicht fliegende. Eine Zählzeile oben auf der Seite sagt dir, wie viele Personen im Turnier sind („12 Piloten, 2 nicht fliegende“), und eine zweite Zeile zeigt, welche Teilnehmeroptionen aktiv sind, mit einem Link, sie auf der Konfigurationsseite zu ändern. Banner erscheinen direkt darunter, wenn etwas deine Aufmerksamkeit braucht.",
       "p2": "Die Werkzeugleiste hält das Suchfeld links und die Schaltfläche <strong>Teilnehmer hinzufügen</strong> rechts. Das Suchfeld macht zwei Dinge: Es filtert die Liste, während du tippst, und bietet Personen an, die du zum Turnier hinzufügen kannst.",
       "p3": "Die Leiste für das Speichern ist unten auf der Seite andockt, wie die auf der Konfigurationsseite. Solange das Turnier bearbeitbar ist, ist sie immer sichtbar: Sie zeigt den Zustand deiner Bearbeitungen und hält die Schaltflächen <strong>Änderungen verwerfen</strong> und <strong>Änderungen speichern</strong>.",
@@ -1099,17 +1038,13 @@
       }
     },
     "keepReading": {
-      "title": "Weiterlesen",
       "body": "Die Optionen, die die Spalten der Liste ein- und ausschalten, werden in <advancedConfiguration>Erweiterte Turnierkonfiguration</advancedConfiguration> festgelegt. Rolle, Klasse und Team speisen die Ziehung, sieh daher in <matrix>die Matrix</matrix>, was dort mit ihnen geschieht, und in <scoring>Wertung</scoring>, wie ein Pilot mit vorhandenen Wertungen zurückgenommen wird. Die Einladungen, die du sendest, führen die Piloten zu <participantScoring>Hilf mir, meine Wertung einzugeben</participantScoring>, und die druckbaren Pilotenkarten stammen von der <reports>Berichte</reports>-Seite."
     }
   },
   "reports": {
-    "title": "Berichte",
     "description": "So verwendest du die Berichtsseite in der Turnier-App: die verfügbaren Berichte und wie du sie öffnest, druckst und speicherst.",
-    "eyebrow": "<b>Leiter:in</b> · Referenz",
     "lede": "Die Berichtsseite bietet dir eine Vielzahl von Dokumenten für das Turnier: die Gesamtwertung, das Flugnetz, leere Wertungsblätter für die Offiziellen und druckbare Wertungskarten für die Piloten.",
     "page": {
-      "title": "Die Seite",
       "p1": "Wähle <strong>Berichte</strong> aus der Navigationsschiene. Eine Statuskarte oben auf der Seite fasst zusammen, woraus deine Berichte aufgebaut werden: der Lebenszyklus des Turniers, die Revision des Netzes, die Revision der gespeicherten Konfiguration und der Fortschritt der Wertung. Zum Beispiel „6 von 8 Runden vollständig bewertet · 2 teilweise bewertet · 2 nicht geflogen“. Sie sagt auch, welchen Status die Wertungstabelle hätte, wenn du sie jetzt erstellen würdest: <strong>Offiziell</strong> oder <strong>Vorläufig</strong>.",
       "p2": "Unter der Statuskarte ist jeder Bericht als Karte in zwei Gruppen aufgelistet: <strong>Wertung</strong> — das Flugnetz, Wertungsblätter für Piloten und Offizielle und andere Wertungsdokumente — und <strong>Ergebnisse</strong> — die Berichte, die aus vorläufigen oder offiziellen Wertungen erstellt werden.",
       "p3": "Jede Karte gibt eine einzeilige Zusammenfassung des Berichts und dessen Anforderungen. Berichte, die aus Wertungen aufgebaut werden, sagen „Braucht Wertungen“; die Dokumente sagen „Keine Wertungen nötig“; und jeder Bericht braucht ein Netz. Kann ein Bericht noch nicht erstellt werden, ist seine <strong>Öffnen</strong>-Schaltfläche deaktiviert und die Karte sagt warum, mit einem Link zur Stelle, die es zu beheben gilt: „Es wurden noch keine Wertungen erfasst“ verweist auf die Wertungsseite, und „Das Netz wurde noch nicht gezeichnet“ verweist auf das Netz. Kann ein Bericht geöffnet werden, aber die Daten sind nicht final, erscheint stattdessen eine Warnung auf der Karte: Die Wertungstabelle benennt die noch fehlenden Wertungen, und die Dokumente warnen, wenn sich die Konfiguration seit der Netz-Ziehung geändert hat.",
@@ -1183,17 +1118,13 @@
       }
     },
     "keepReading": {
-      "title": "Weiterlesen",
       "body": "Die Berichte werden aus zwei Dingen aufgebaut, die du auf anderen Seiten verwaltest: dem <matrix>Flugnetz</matrix> für die Wertungsdokumente und der <scoring>Wertungsseite</scoring> für die Ergebnisse. Wie eine Wertung offiziell wird — und welche Spalten, wie Team, Nummer und Klasse, in ihr erscheinen — wird in <advancedConfiguration>Erweiterte Turnierkonfiguration</advancedConfiguration> festgelegt, und der QR-Code auf den Piloten-Wertungskarten führt zu <participantScoring>Hilf mir, meine Wertung einzugeben</participantScoring> für die Seite des Piloten beim Eingeben eines Flugs."
     }
   },
   "scoring": {
-    "title": "Wertung",
     "description": "Wie der Contestleiter die Ergebnisse einer Gruppe eingibt, prüft und offiziell macht.",
-    "eyebrow": "<b>Leiter</b> · Anleitung",
     "lede": "Die Bewertungsseite ist der Ort, an dem du die Ergebnisse des Contests eingibst. Sie zeigt jeweils eine vollständige Gruppe eines Durchgangs: Du gibst die Gruppe ein, prüfst sie, speicherst sie und markierst sie als offiziell, und gehst dann zur nächsten Gruppe über.",
     "page": {
-      "title": "Die Seite",
       "p1": "Die Seite ist darauf ausgelegt, eine Gruppe schnell zu bearbeiten, und hält alles Nötige für eine Gruppe auf dem Bildschirm: eine Werkzeugleiste zur Auswahl des Durchgangs und der Gruppe, darunter einen Statusstreifen und darunter das Ergebnisgitter.",
       "figure": {
         "caption": "Die Bewertungsseite für eine Gruppe eines Durchgangs: die Durchgang- und Gruppensteuerungen sowie die Gruppenaktionen oben, der Statusstreifen darunter und eine Zeile pro Pilot im Gitter.",
@@ -1229,11 +1160,9 @@
         "p": "Gib die Zeit als kompakte Minuten und Sekunden ein: <strong>630</strong> bedeutet 6:30 und <strong>630.4</strong> bedeutet 6:30.4. Das Feld zeigt die geparste Zeit beim Eingeben und lehnt einen unmöglichen Wert ab, etwa eine Zeit, die über oder gleich der Arbeitszeit liegt."
       },
       "launchHeight": {
-        "title": "Starthöhe",
         "p": "Gib die ganzen Meter vom Höhenmesser ein. Ein Wert über 300 m lässt dich vor dem Weitermachen erneut prüfen. Die Seite zeigt die berechneten Abzugspunkte neben dem Feld."
       },
       "landing": {
-        "title": "Landung",
         "p": "Wähle ein Landungsergebnis aus der für den Contest konfigurierten Landungstabelle. Du kannst eine Zone antippen, die Punkte eingeben oder die Hoch- und Runterpfeiltasten benutzen, um durch die Zonen zu schalten. Eine späte Landung hat keinen Landungszuschlag und das Feld ist deaktiviert.",
         "callout": {
           "label": "Landungstabelle",
@@ -1241,11 +1170,9 @@
         }
       },
       "zeroScore": {
-        "title": "Null-Ergebnisfälle",
         "p1": "Die Schalter erfassen einen Flug, der null ergibt: <strong>Späte Landung</strong>, <strong>Motorneustart</strong>, <strong>Aus der Zone</strong> (eine Landung mehr als 75 m vom Landepunkt) und <strong>Keine Höhe aufgezeichnet</strong>. Wenn man einen dieser Schalter einlegt, werden die anderen Felder geleert und der Flug als null markiert. Der Motorneustart wird nur angezeigt, wenn der Contest Neustarts erlaubt.",
         "p2": "Wenn man eine Zeile mit Null-Ergebnis speichert, muss man dies bestätigen, damit ein Nullwert nie versehentlich erfasst wird.",
         "callout": {
-          "label": "Null-Ergebnisfälle",
           "text": "Dies sind Sonderfälle, bei denen der Flug null Punkte erreicht. Verwende den konkreten Grund, warum ein Pilot null Punkte erzielt hat, damit Zuschauer auf der öffentlichen Website verstehen, warum der Flug null Punkte erreicht hat."
         }
       },
@@ -1298,7 +1225,6 @@
       "title": "Ergebnisse sperren",
       "p": "Ergebnisse können auf Gruppen-, Durchgangs- oder Contest-Ebene gesperrt werden, damit sie nicht versehentlich geändert werden. Der Statusstreifen und jede Zeile zeigen den Sperrzustand an, und eine gesperrte Zeile kann nicht bearbeitet werden.",
       "callout": {
-        "label": "Demnächst",
         "text": "Die Sperraktion selbst ist in diesem Build noch nicht verfügbar. Die Werkzeugleiste zeigt eine Taste <strong>Sperren…</strong>, und die Seite versteht bereits den Sperrzustand, aber das Sperren von dieser Seite kommt in einer späteren Version."
       }
     },
@@ -1306,12 +1232,10 @@
       "title": "Offline arbeiten",
       "p": "In der Windows-App kannst du ohne Verbindung bewerten: Jede Änderung wird sofort auf deinem Laptop gespeichert und in der Warteschlange für die Synchronisation gehalten, wenn du dich wieder verbindest. Die Selbsterfassung der Piloten benötigt weiterhin das Internet, daher wird ein vollständig offener Contest hier von dir oder einem offiziellen bewertet.",
       "callout": {
-        "label": "Demnächst",
         "text": "Wiederflüge einer Gruppe oder eines Durchgangs sowie das Panel, mit dem du die Prüfanfrage eines Piloten genehmigen oder ablehnen kannst, sind unterwegs. Eine ausstehende Prüfung zeigt sich in der Zwischenzeit bereits als Marker in der Zeile."
       }
     },
     "keepReading": {
-      "title": "Weiterlesen",
       "body": "Um zu erfahren, was jedes F5J-Feld bedeutet und wie das Ergebnis berechnet wird, sieh in die <f5j>F5J-Schnellübersicht</f5j>. Für die Piloten-Eingabe eines Flugs sieh in <participantScoring>Hilfe zur Eingabe meines Ergebnisses</participantScoring>, und für die Konfiguration der Bewertung und Veröffentlichung in <advancedConfiguration>Erweiterte Contest-Konfiguration</advancedConfiguration>."
     }
   }

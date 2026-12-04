@@ -13,18 +13,19 @@ export const metadata: Metadata = pageMetadata(
 
 export default async function ScoringPage() {
   const t = await getTranslations('scoring');
+  const tc = await getTranslations('common');
 
   return (
     <>
       <p className="eyebrow">
-        {t.rich('eyebrow', {
+        {tc.rich('eyebrow.directorGuide', {
           b: (chunks) => <b>{chunks}</b>,
         })}
       </p>
-      <h1>{t('title')}</h1>
+      <h1>{tc('docsTopics.scoring')}</h1>
       <p className="lede">{t('lede')}</p>
 
-      <h2>{t('page.title')}</h2>
+      <h2>{tc('thePage')}</h2>
       <p>{t('page.p1')}</p>
 
       <Figure
@@ -74,24 +75,24 @@ export default async function ScoringPage() {
         })}
       </p>
 
-      <h3>{t('entering.launchHeight.title')}</h3>
+      <h3>{tc('launchHeight')}</h3>
       <p>{t('entering.launchHeight.p')}</p>
 
-      <h3>{t('entering.landing.title')}</h3>
+      <h3>{tc('landing')}</h3>
       <p>{t('entering.landing.p')}</p>
 
       <Callout label={t('entering.landing.callout.label')}>
         {t('entering.landing.callout.text')}
       </Callout>
 
-      <h3>{t('entering.zeroScore.title')}</h3>
+      <h3>{tc('zeroScoreCases')}</h3>
       <p>
         {t.rich('entering.zeroScore.p1', {
           strong: (chunks) => <strong>{chunks}</strong>,
         })}
       </p>
       <p>{t('entering.zeroScore.p2')}</p>
-      <Callout label={t('entering.zeroScore.callout.label')}>
+      <Callout label={tc('zeroScoreCases')}>
         {t('entering.zeroScore.callout.text')}
       </Callout>
 
@@ -174,7 +175,7 @@ export default async function ScoringPage() {
 
       <h2>{t('locking.title')}</h2>
       <p>{t('locking.p')}</p>
-      <Callout label={t('locking.callout.label')}>
+      <Callout label={tc('coming')}>
         <p>
           {t.rich('locking.callout.text', {
             strong: (chunks) => <strong>{chunks}</strong>,
@@ -184,11 +185,11 @@ export default async function ScoringPage() {
 
       <h2>{t('offline.title')}</h2>
       <p>{t('offline.p')}</p>
-      <Callout label={t('offline.callout.label')}>
+      <Callout label={tc('coming')}>
         <p>{t('offline.callout.text')}</p>
       </Callout>
 
-      <h2>{t('keepReading.title')}</h2>
+      <h2>{tc('keepReading')}</h2>
       <p>
         {t.rich('keepReading.body', {
           f5j: (chunks) => (

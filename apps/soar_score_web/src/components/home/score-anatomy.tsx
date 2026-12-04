@@ -16,6 +16,7 @@ import styles from "./score-anatomy.module.css";
  */
 export async function ScoreAnatomy() {
   const t = await getTranslations("scoreAnatomy");
+  const tc = await getTranslations("common");
   return (
     <section className="section" aria-labelledby="anatomy-title">
       <div className={`wrap ${styles.grid}`}>
@@ -39,7 +40,7 @@ export async function ScoreAnatomy() {
             </Reveal>
             <Reveal as="div" className={styles.part} delay={100}>
               <dt>
-                <span>{t("parts.landing.label")}</span>
+                <span>{tc("landing")}</span>
                 <span className="num">35 cm · 50 pts</span>
               </dt>
               <dd>
@@ -50,7 +51,7 @@ export async function ScoreAnatomy() {
             </Reveal>
             <Reveal as="div" className={styles.part} delay={200}>
               <dt>
-                <span>{t("parts.launchHeight.label")}</span>
+                <span>{tc("launchHeight")}</span>
                 <span className="num">118 m · −59 pts</span>
               </dt>
               <dd>

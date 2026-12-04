@@ -9,6 +9,7 @@ import { WorkingTimeDial } from './working-time-dial';
 
 export async function Hero() {
   const t = await getTranslations('hero');
+  const tc = await getTranslations('common');
   return (
     <section
       className={`${styles.hero} seams-host`}
@@ -23,14 +24,14 @@ export async function Hero() {
           <p className={styles.lede}>{t('lede')}</p>
           <div className={styles.actions}>
             <Link href="/results/contests" className="btn btn--primary">
-              {t('findContest')}
+              {tc('findAContest')}
             </Link>
             <ExternalLink
               href={contestAppUrl}
               className="btn btn--ghost btn--on-dark"
-              destination={t('contestApp')}
+              destination={tc('contestApp')}
             >
-              {t('runAContest')}
+              {tc('runAContest')}
             </ExternalLink>
           </div>
           <dl className={styles.facts}>

@@ -20,20 +20,22 @@ export async function generateMetadata({
     locale,
     namespace: 'advancedConfiguration',
   });
-  return pageMetadata(t('title'), t('description'));
+  const tc = await getTranslations({ locale, namespace: 'common' });
+  return pageMetadata(tc('docsTopics.advancedConfiguration'), t('description'));
 }
 
 export default async function AdvancedConfigurationPage() {
   const t = await getTranslations('advancedConfiguration');
+  const tc = await getTranslations('common');
   return (
     <>
       <p className="eyebrow">
-        {t.rich('eyebrow', { b: (chunks) => <b>{chunks}</b> })}
+        {tc.rich('eyebrow.directorReference', { b: (chunks) => <b>{chunks}</b> })}
       </p>
-      <h1>{t('title')}</h1>
+      <h1>{tc('docsTopics.advancedConfiguration')}</h1>
       <p className="lede">{t('lede')}</p>
 
-      <h2>{t('page.title')}</h2>
+      <h2>{tc('thePage')}</h2>
       <p>{t('page.intro')}</p>
 
       <Figure
@@ -114,7 +116,7 @@ export default async function AdvancedConfigurationPage() {
         ]}
       />
 
-      <h3>{t('scoring.title')}</h3>
+      <h3>{tc('docsTopics.scoring')}</h3>
       <p>{t('scoring.intro')}</p>
       <p>{t('scoring.group')}</p>
       <p>{t('scoring.rounding')}</p>
@@ -144,7 +146,7 @@ export default async function AdvancedConfigurationPage() {
         src="docs/advanced-configuration/participant-options.webp"
       />
 
-      <h3>{t('participants.title')}</h3>
+      <h3>{tc('docsTopics.participants')}</h3>
       <p>{t('participants.body')}</p>
 
       <h3>{t('drawOptions.title')}</h3>
@@ -168,20 +170,20 @@ export default async function AdvancedConfigurationPage() {
         ]}
       />
 
-      <h3>{t('scoringAccess.title')}</h3>
+      <h3>{tc('scoringAccess')}</h3>
       <p>{t('scoringAccess.body')}</p>
-      <Callout label={t('scoringAccess.callout.label')}>
+      <Callout label={tc('inDevelopmentFeature')}>
         {t('scoringAccess.callout.text')}
       </Callout>
       <Figure
-        caption={t('scoringAccess.figure.caption')}
+        caption={tc('scoringAccess')}
         alt={t('scoringAccess.figure.alt')}
         src="docs/advanced-configuration/scoring-access.webp"
       />
 
       <h3>{t('adminLock.title')}</h3>
       <p>{t('adminLock.body')}</p>
-      <Callout label={t('adminLock.callout.label')}>
+      <Callout label={tc('inDevelopmentFeature')}>
         {t('adminLock.callout.text')}
       </Callout>
       <Figure
@@ -195,7 +197,7 @@ export default async function AdvancedConfigurationPage() {
       <p>{t('publicUpdates.official')}</p>
       <p>{t('publicUpdates.events')}</p>
       <p>{t('publicUpdates.reviewRequests')}</p>
-      <Callout label={t('publicUpdates.callout.label')}>
+      <Callout label={tc('inDevelopmentFeature')}>
         {t('publicUpdates.callout.text')}
       </Callout>
       <Figure
@@ -204,7 +206,7 @@ export default async function AdvancedConfigurationPage() {
         src="docs/advanced-configuration/public-updates.webp"
       />
 
-      <h2>{t('keepReading.title')}</h2>
+      <h2>{tc('keepReading')}</h2>
       <p>
         {t.rich('keepReading.body', {
           starting: (chunks) => (

@@ -22,6 +22,7 @@ import styles from "./site-header.module.css";
  */
 export async function SiteHeader() {
   const t = await getTranslations("siteHeader");
+  const tc = await getTranslations("common");
   return (
     <header className={styles.header}>
       <a href="#main" className={styles.skip}>
@@ -40,7 +41,7 @@ export async function SiteHeader() {
           <ul className={styles.links}>
             {primaryNav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href}>{t(`nav.${item.key}`)}</Link>
+                <Link href={item.href}>{tc(`siteNav.${item.key}`)}</Link>
               </li>
             ))}
           </ul>
@@ -48,22 +49,22 @@ export async function SiteHeader() {
             <LanguageSwitcher />
           </Suspense>
           <ThemeToggle />
-          <ExternalLink
-            className={`btn btn--ghost btn--sm btn--on-dark ${styles.login}`}
-            href={contestAppUrl}
-            destination={t("contestApp")}
-          >
-            {t("signIn")}
-          </ExternalLink>
+            <ExternalLink
+              className={`btn btn--ghost btn--sm btn--on-dark ${styles.login}`}
+              href={contestAppUrl}
+              destination={tc("contestApp")}
+            >
+              {t("signIn")}
+            </ExternalLink>
         </nav>
 
         <div className={styles.compact}>
-          <Link
-            href="/results/contests"
-            className={`btn btn--ghost btn--sm btn--on-dark`}
-          >
-            {t("nav.contests")}
-          </Link>
+            <Link
+              href="/results/contests"
+              className={`btn btn--ghost btn--sm btn--on-dark`}
+            >
+              {tc("siteNav.contests")}
+            </Link>
           <ThemeToggle />
           <details className={styles.menu}>
             <summary className={styles.menuButton} aria-label={t("menuAria")}>
@@ -78,11 +79,11 @@ export async function SiteHeader() {
                 </li>
                 {primaryNav.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href}>{t(`nav.${item.key}`)}</Link>
+                    <Link href={item.href}>{tc(`siteNav.${item.key}`)}</Link>
                   </li>
                 ))}
                 <li>
-                  <ExternalLink href={contestAppUrl} destination={t("contestApp")}>
+                  <ExternalLink href={contestAppUrl} destination={tc("contestApp")}>
                     {t("signInOrRegister")}
                   </ExternalLink>
                 </li>

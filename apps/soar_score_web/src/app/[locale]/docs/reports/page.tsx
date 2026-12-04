@@ -16,20 +16,22 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'reports' });
-  return pageMetadata(t('title'), t('description'));
+  const tc = await getTranslations({ locale, namespace: 'common' });
+  return pageMetadata(tc('docsTopics.reports'), t('description'));
 }
 
 export default async function ReportsPage() {
   const t = await getTranslations('reports');
+  const tc = await getTranslations('common');
   return (
     <>
       <p className="eyebrow">
-        {t.rich('eyebrow', { b: (chunks) => <b>{chunks}</b> })}
+        {tc.rich('eyebrow.directorReference', { b: (chunks) => <b>{chunks}</b> })}
       </p>
-      <h1>{t('title')}</h1>
+      <h1>{tc('docsTopics.reports')}</h1>
       <p className="lede">{t('lede')}</p>
 
-      <h2>{t('page.title')}</h2>
+      <h2>{tc('thePage')}</h2>
       <p>{t.rich('page.p1', { strong: (chunks) => <strong>{chunks}</strong> })}</p>
       <p>{t.rich('page.p2', { strong: (chunks) => <strong>{chunks}</strong> })}</p>
       <p>{t.rich('page.p3', { strong: (chunks) => <strong>{chunks}</strong> })}</p>
@@ -107,7 +109,7 @@ export default async function ReportsPage() {
         src="docs/reports/overall-standings.webp"
       />
 
-      <h2>{t('keepReading.title')}</h2>
+      <h2>{tc('keepReading')}</h2>
       <p>
         {t.rich('keepReading.body', {
           matrix: (chunks) => <Link href="/docs/matrix">{chunks}</Link>,
