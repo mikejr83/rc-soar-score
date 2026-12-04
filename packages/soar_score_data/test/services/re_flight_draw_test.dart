@@ -32,12 +32,18 @@ void _tests(Backend backend) {
 
     /// Eight pilots in two groups of four: the recommended size is 4 and so
     /// is the maximum.
-    Future<void> draw({Map<String, Object?> coreOptions = const {}}) async {
+    Future<void> draw({
+      Map<String, Object?> coreOptions = const {},
+      int pilots = 8,
+      int groups = 2,
+      String prefix = 'setup',
+    }) async {
       contestId = await drawnContest(
         repository,
         actor,
-        pilots: 8,
-        groupsPerRound: 2,
+        pilots: pilots,
+        groupsPerRound: groups,
+        mutationPrefix: prefix,
         coreOptions: coreOptions,
       );
       round = (await MatrixService(repository).current(contestId)).rounds
@@ -424,6 +430,33 @@ void _tests(Backend backend) {
         await expectRefused(create(history), 'size_exception_required');
         final reFlight = await create(history, confirm: true);
 
+        expect(reFlight.sizeExceptionConfirmed, isTrue);
+      });
+
+      test('needs a confirmation below the requested size', () async {
+        // Groups of 4, 3 and 3: a group of 3 is usual and 4 is allowed.
+        await draw(pilots: 10, groups: 3, prefix: 'uneven');
+        final one = (await pilotIn(1)).participationId;
+        final two = (await pilotIn(2)).participationId;
+        final three = await otherThan({one, two});
+        final history = [
+          ...pair(one, two),
+          ReFlightDrawAction.added(three),
+          ReFlightDrawAction.chose(three, ReFlightDrawChoice.accepts),
+        ];
+        final context = await service.drawContext(contestId, round.id);
+        expect(context.recommendedSize, 3);
+        expect(context.maximumSize, 4);
+
+        // Three pilots meet the usual size, but four places were asked for.
+        await expectRefused(create(history), 'size_exception_required');
+        expect(
+          await repository.reFlightRepository.listForContest(contestId),
+          isEmpty,
+        );
+        final reFlight = await create(history, confirm: true);
+
+        expect(reFlight.requestedGroupSize, 4);
         expect(reFlight.sizeExceptionConfirmed, isTrue);
       });
 

@@ -1089,5 +1089,23 @@
         "type": "String"
       }
     }
+  },
+  "reFlyDrawShortTitle": "{count} of {size} places are filled.",
+  "@reFlyDrawShortTitle": {
+    "description": "Shown when a re-flight group has fewer pilots than the places asked for.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "{count} von {size} Plätzen sind belegt.",
+      "es": "{count} de {size} plazas están ocupadas.",
+      "fr": "{count} places sur {size} sont remplies.",
+      "it": "{count} posti su {size} sono occupati."
+    }
   }
 }

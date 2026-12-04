@@ -13446,5 +13446,17 @@
   "reFlyDrawRedrawBody": "Les pilotes pouvant être tirés au sort ont changé. Ceux ajoutés au hasard ont été retirés, sauf s’ils ont un re-vol accordé ou ont refusé. Utilisez à nouveau « Ajouter aléatoirement ».",
   "@reFlyDrawRedrawBody": {
     "description": "Body of the notice after drawn pilots had to be removed."
+  },
+  "reFlyDrawShortTitle": "{count} places sur {size} sont remplies.",
+  "@reFlyDrawShortTitle": {
+    "description": "Shown when a re-flight group has fewer pilots than the places asked for.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
   }
 }

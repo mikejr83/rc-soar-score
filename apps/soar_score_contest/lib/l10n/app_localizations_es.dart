@@ -5286,6 +5286,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Buscar un piloto para concederle un re-vuelo';
 
   @override
+  String reFlyDrawShortTitle(int count, int size) {
+    return '$count de $size plazas están ocupadas.';
+  }
+
+  @override
   String get reFlyDrawShow => 'Mostrar';
 
   @override

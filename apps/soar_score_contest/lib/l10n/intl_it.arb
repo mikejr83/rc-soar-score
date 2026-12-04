@@ -7336,6 +7336,18 @@
   "@reFlyDrawRedrawTitle": {
     "description": "Title of the notice after drawn pilots had to be removed."
   },
+  "reFlyDrawShortTitle": "{count} posti su {size} sono occupati.",
+  "@reFlyDrawShortTitle": {
+    "description": "Shown when a re-flight group has fewer pilots than the places asked for.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
   "reFlyLeaveTitle": "Lasciare senza creare il gruppo?",
   "@reFlyLeaveTitle": {
     "description": "Title of the question when leaving the re-flight page with choices made."

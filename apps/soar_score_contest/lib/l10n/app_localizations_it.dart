@@ -5282,6 +5282,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Trova un pilota a cui concedere una ripetizione';
 
   @override
+  String reFlyDrawShortTitle(int count, int size) {
+    return '$count posti su $size sono occupati.';
+  }
+
+  @override
   String get reFlyDrawShow => 'Mostra';
 
   @override

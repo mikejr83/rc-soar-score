@@ -293,7 +293,8 @@ extension ReFlightWholeDraw on ReFlightService {
   /// ([replayReFlightDraw]), so the pool of every call follows from the
   /// actions before it; all of them are audited. The group is named after the
   /// group of the first pilot granted the re-flight in the resulting list. A
-  /// group with fewer pilots than recommended needs [sizeExceptionConfirmed].
+  /// group with fewer pilots than [requestedGroupSize] or than recommended
+  /// needs [sizeExceptionConfirmed].
   ///
   /// The history is what the director's app reports: the service checks that
   /// it is consistent, not that it happened.
@@ -367,12 +368,15 @@ extension ReFlightWholeDraw on ReFlightService {
         'the contest allows at most $maximum pilots in a group',
       );
     }
-    final tooSmall = flying.length < recommended;
+    // Short of the places asked for, or of the size a group should have.
+    final tooSmall =
+        flying.length < requestedGroupSize || flying.length < recommended;
     if (tooSmall && !sizeExceptionConfirmed) {
       throw ContestStateError(
         'size_exception_required',
-        'the group of ${flying.length} does not meet the recommended size of '
-            '$recommended; confirm the exception',
+        'the group of ${flying.length} does not fill the $requestedGroupSize '
+            'places asked for or meet the recommended size of $recommended; '
+            'confirm the exception',
       );
     }
 

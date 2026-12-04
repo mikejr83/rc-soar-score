@@ -7628,6 +7628,12 @@ abstract class AppLocalizations {
   /// **'Find a pilot to grant a re-flight'**
   String get reFlyDrawSearchLabel;
 
+  /// Shown when a re-flight group has fewer pilots than the places asked for.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {size} places are filled.'**
+  String reFlyDrawShortTitle(int count, int size);
+
   /// Button that scrolls to what blocks Create group.
   ///
   /// In en, this message translates to:

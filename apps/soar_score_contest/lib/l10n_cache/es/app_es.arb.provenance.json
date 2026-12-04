@@ -32490,5 +32490,24 @@
     },
     "glossary": {},
     "algorithmVersion": "structured-resource-v1"
+  },
+  "reFlyDrawShortTitle": {
+    "sourceFingerprint": "3216d93fcb3799a3",
+    "contextFingerprint": "3036a0370c6b4fa9",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_reflight_1.arb",
+    "placeholderMetadata": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    },
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
   }
 }

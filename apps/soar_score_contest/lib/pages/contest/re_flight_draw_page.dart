@@ -646,8 +646,8 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
         draft.unchosen.isEmpty;
     // A group that cannot be filled says so at once; one that is merely short
     // so far only once its pilots are settled.
-    final showException =
-        draft.cannotBeFilled || (draft.needsException && ready);
+    final confirmable = draft.needsException && ready;
+    final showException = draft.cannotBeFilled || confirmable;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -728,23 +728,32 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
                 children: [
                   Text(
                     draft.cannotBeFilled
-                        ? words.reFlyDrawOverTitle(draft.shortSize)
+                        ? words.reFlyDrawOverTitle(draft.achievableSize)
+                        : draft.hasEmptyPlaces
+                        ? words.reFlyDrawShortTitle(
+                            draft.counted.length,
+                            draft.size,
+                          )
                         : words.reFlyDrawSmallTitle(
-                            draft.shortSize,
+                            draft.counted.length,
                             draft.recommendedSize,
                           ),
                     style: theme.textTheme.titleSmall,
                   ),
                   if (draft.cannotBeFilled) Text(words.reFlyDrawOverBody),
-                  _confirmation(
-                    key: const ValueKey('draw-exception-accept'),
-                    value: draft.exceptionConfirmed,
-                    label: words.reFlyDrawSmallConfirm(
-                      draft.shortSize,
-                      draft.cannotBeFilled ? draft.size : draft.recommendedSize,
+                  if (confirmable)
+                    _confirmation(
+                      key: const ValueKey('draw-exception-accept'),
+                      value: draft.exceptionConfirmed,
+                      label: words.reFlyDrawSmallConfirm(
+                        draft.counted.length,
+                        draft.hasEmptyPlaces
+                            ? draft.size
+                            : draft.recommendedSize,
+                      ),
+                      onChanged: (v) =>
+                          _edit(() => draft.exceptionConfirmed = v),
                     ),
-                    onChanged: (v) => _edit(() => draft.exceptionConfirmed = v),
-                  ),
                 ],
               ),
             ),

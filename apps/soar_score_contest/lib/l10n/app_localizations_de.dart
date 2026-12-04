@@ -5298,6 +5298,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Piloten suchen, um eine Wiederholung zu gewähren';
 
   @override
+  String reFlyDrawShortTitle(int count, int size) {
+    return '$count von $size Plätzen sind belegt.';
+  }
+
+  @override
   String get reFlyDrawShow => 'Anzeigen';
 
   @override

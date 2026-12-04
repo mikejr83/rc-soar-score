@@ -135,10 +135,12 @@ class ReFlightDrawDraft {
   /// Whether the places asked for cannot all be filled.
   bool get cannotBeFilled => size > achievableSize;
 
-  /// The size the director confirms when the group falls short.
-  int get shortSize => cannotBeFilled ? achievableSize : counted.length;
+  /// Whether the group has fewer pilots than the places asked for.
+  bool get hasEmptyPlaces => counted.length < size;
 
-  bool get needsException => cannotBeFilled || counted.length < recommendedSize;
+  /// Whether the director has to confirm the group as it stands: it leaves
+  /// places empty or is smaller than a group should be.
+  bool get needsException => hasEmptyPlaces || counted.length < recommendedSize;
 
   bool get exceptionConfirmed => _confirmed == (size, counted.length);
 

@@ -262,6 +262,8 @@ void main() {
       await _openFromGroup(tester);
       await _add(tester, 'Ann Lee');
       await _add(tester, 'Bo Ray');
+      // Asking for two places fills the group, still below the usual three.
+      await _tap(tester, 'draw-size-down');
 
       expect(_blockedBy(_l10n.reFlyDrawBlockedSmall), isTrue);
       expect(find.text(_l10n.reFlyDrawSmallTitle(2, 3)), findsOneWidget);
@@ -271,6 +273,28 @@ void main() {
       expect(server.drawRequests.single['size_exception_confirmed'], isTrue);
     });
 
+    testWidgets('asks to confirm a group with places left empty', (
+      tester,
+    ) async {
+      final server = _flown();
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _openFromGroup(tester);
+      await _tap(tester, 'draw-size-up');
+      await _add(tester, 'Ann Lee');
+      await _add(tester, 'Bo Ray');
+
+      // Two meets the usual size, but three places were asked for.
+      expect(_blockedBy(_l10n.reFlyDrawBlockedSmall), isTrue);
+      expect(find.text(_l10n.reFlyDrawShortTitle(2, 3)), findsOneWidget);
+      expect(find.text(_l10n.reFlyDrawSmallConfirm(2, 3)), findsOneWidget);
+      await _tap(tester, 'draw-exception-accept');
+      await _tap(tester, 'wizard-primary');
+
+      final sent = server.drawRequests.single;
+      expect(sent['requested_group_size'], 3);
+      expect(sent['size_exception_confirmed'], isTrue);
+    });
+
     testWidgets('says when the places cannot be filled', (tester) async {
       final server = _flown()..drawContext = _context(retired: {3, 4});
       await pumpScoringPage(tester, server, round: 1, group: 1);
@@ -278,6 +302,10 @@ void main() {
       await _tap(tester, 'draw-size-up');
 
       expect(find.text(_l10n.reFlyDrawOverTitle(2)), findsOneWidget);
+      // There is nothing to confirm until the group has pilots.
+      expect(_key('draw-exception-accept'), findsNothing);
+      await _add(tester, 'Ann Lee');
+      await _add(tester, 'Bo Ray');
       expect(find.text(_l10n.reFlyDrawSmallConfirm(2, 3)), findsOneWidget);
     });
   });
