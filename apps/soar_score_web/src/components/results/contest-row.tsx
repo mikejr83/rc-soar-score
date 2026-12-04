@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 import { formatDay } from "@/lib/results/contest-filters";
 import type { ContestSummary } from "@/lib/results/contest-summary";

@@ -1,0 +1,27 @@
+.switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius-sm);
+}
+
+.language {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 36px;
+  color: var(--panel-text);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 3px;
+}
+
+.language:hover,
+.language[aria-current='page'] {
+  background: var(--panel-surface);
+  color: var(--panel-text);
+}

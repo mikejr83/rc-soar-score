@@ -117,3 +117,40 @@ describe("the /api proxy (#906)", () => {
     }
   });
 }, 30_000);
+
+describe("locale routes", () => {
+  it("keeps unprefixed URLs in English and serves Spanish at /es", async () => {
+    const english = await fetch(`${site}/`, { headers: { "accept-language": "es" } });
+    const englishHtml = await english.text();
+    expect(english.status).toBe(200);
+    expect(englishHtml).toContain('<html lang="en"');
+    expect(englishHtml).toContain("Contest scoring that keeps up with the field.");
+
+    const spanish = await fetch(`${site}/es`);
+    const spanishHtml = await spanish.text();
+    expect(spanish.status).toBe(200);
+    expect(spanishHtml).toContain('<html lang="es"');
+    expect(spanishHtml).toContain("Puntuación de competiciones que sigue al grupo.");
+    expect(spanishHtml).toContain('href="/es/docs"');
+  });
+
+  it("keeps nested routes and query strings in the selected language", async () => {
+    const response = await fetch(`${site}/es/results/contests?name=Open`);
+    const html = await response.text();
+    expect(response.status).toBe(200);
+    expect(html).toContain('<html lang="es"');
+    expect(html).toContain('href="/results/contests?name=Open"');
+    expect(html).toContain('href="/es/results/contests?name=Open"');
+
+    const unsupported = await fetch(`${site}/fr`);
+    expect(unsupported.status).toBe(404);
+  });
+
+  it("keeps legacy redirects in Spanish", async () => {
+    const help = await fetch(`${site}/es/help`);
+    expect(new URL(help.url).pathname).toBe('/es/docs');
+
+    const competitions = await fetch(`${site}/es/docs/competitions`);
+    expect(new URL(competitions.url).pathname).toBe('/es/docs/getting-started-contests');
+  });
+}, 30_000);

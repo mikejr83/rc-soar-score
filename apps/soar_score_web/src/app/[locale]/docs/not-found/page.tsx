@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 import { TopicCards } from "@/components/docs/bits";
 import styles from "@/components/docs/docs.module.css";

@@ -17,4 +17,15 @@ describe("robots and sitemap", () => {
     expect(urls.every((u) => new URL(u).origin === "https://rcsoarscore.com")).toBe(true);
     expect(new Set(urls).size).toBe(urls.length);
   });
+
+  it("advertises Spanish only for the translated homepage", () => {
+    const entries = sitemap();
+    const alternatives = {
+      en: "https://rcsoarscore.com",
+      es: "https://rcsoarscore.com/es",
+    };
+    expect(entries.find((entry) => entry.url === alternatives.en)?.alternates?.languages).toEqual(alternatives);
+    expect(entries.find((entry) => entry.url === alternatives.es)?.alternates?.languages).toEqual(alternatives);
+    expect(entries.some((entry) => entry.url === "https://rcsoarscore.com/es/docs")).toBe(false);
+  });
 });

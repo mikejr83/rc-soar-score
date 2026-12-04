@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Link } from "@/i18n/navigation";
+import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { ExternalLink } from "@/components/external-link";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { fetchPublicationList } from "@/lib/results/api";
 import {
   filtersAreEmpty,

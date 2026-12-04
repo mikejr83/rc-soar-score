@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/page-metadata';
 import { Metadata } from 'next/dist/lib/metadata/types/metadata-interface';
 

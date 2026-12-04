@@ -29,7 +29,12 @@ const paths = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.map((path) => ({
+  const english = paths.map((path) => ({
     url: path === '/' ? siteUrl : `${siteUrl}${path}`,
   }));
+  return [
+    { ...english[0], alternates: { languages: { en: siteUrl, es: `${siteUrl}/es` } } },
+    { url: `${siteUrl}/es`, alternates: { languages: { en: siteUrl, es: `${siteUrl}/es` } } },
+    ...english.slice(1),
+  ];
 }

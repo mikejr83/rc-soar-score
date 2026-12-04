@@ -150,6 +150,14 @@
   color: var(--panel-text);
 }
 
+.languageItem {
+  padding: 8px 14px;
+}
+.languageItem [role='group'] a {
+  display: inline-flex;
+  padding: 0;
+}
+
 @media (min-width: 840px) {
   .nav {
     display: flex;

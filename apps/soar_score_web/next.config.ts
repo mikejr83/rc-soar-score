@@ -52,9 +52,16 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       { source: '/help', destination: '/docs', permanent: false },
+      { source: '/es/results', destination: '/es/results/contests', permanent: false },
+      { source: '/es/help', destination: '/es/docs', permanent: false },
       {
         source: '/docs/competitions',
         destination: '/docs/getting-started-contests',
+        permanent: true,
+      },
+      {
+        source: '/es/docs/competitions',
+        destination: '/es/docs/getting-started-contests',
         permanent: true,
       },
     ];

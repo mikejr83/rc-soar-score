@@ -4,9 +4,8 @@ import { isLocale, routing } from './routing';
 
 // Loads the messages for the current request.
 //
-// The site is served without a locale URL prefix today, so `requestLocale` is
-// `undefined` and the request falls back to the default locale. When localized
-// routing is introduced, the matched `[locale]` segment arrives here instead.
+// The proxy supplies the matched `[locale]` segment. Requests without a prefix
+// use English, and unsupported segments are rejected by the locale layout.
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;
   const locale = isLocale(requested) ? requested : routing.defaultLocale;

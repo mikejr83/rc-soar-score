@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 import { formatPercent, formatScore } from "@/lib/results/format";
 import { contestFlightGroupsPath } from "@/lib/results/paths";

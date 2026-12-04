@@ -1,10 +1,13 @@
-import Link from "next/link";
+import { Suspense } from "react";
+
+import { Link } from "@/i18n/navigation";
 
 import { contestAppUrl, primaryNav, siteName } from "@/lib/site";
 
 import { ExternalLink } from "./external-link";
 
 import { BrandLockup } from "./brand-logo";
+import { LanguageSwitcher } from "./language-switcher";
 import { ThemeToggle } from "./theme-toggle";
 import styles from "./site-header.module.css";
 
@@ -35,6 +38,9 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
+          <Suspense fallback={null}>
+            <LanguageSwitcher />
+          </Suspense>
           <ThemeToggle />
           <ExternalLink
             className={`btn btn--ghost btn--sm btn--on-dark ${styles.login}`}
@@ -70,6 +76,11 @@ export function SiteHeader() {
                   <ExternalLink href={contestAppUrl} destination="the contest app">
                     Sign in or register
                   </ExternalLink>
+                </li>
+                <li className={styles.languageItem}>
+                  <Suspense fallback={null}>
+                    <LanguageSwitcher />
+                  </Suspense>
                 </li>
               </ul>
             </nav>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 import { Callout, DraftNote } from "@/components/docs/bits";
 import { Figure } from "@/components/docs/figure";

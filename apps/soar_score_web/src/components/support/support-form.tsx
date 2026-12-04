@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useRef, useState, type FormEvent } from "react";
 
 import styles from "./support-form.module.css";
