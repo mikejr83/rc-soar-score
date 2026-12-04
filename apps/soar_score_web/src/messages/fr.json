@@ -461,5 +461,112 @@
         "description": "Questions, erreurs et demandes de fonctionnalités."
       }
     }
+  },
+  "contestWorkspace": {
+    "title": "Espace de travail de la compétition",
+    "description": "Documentation de référence sur la page de l'espace de travail de la compétition.",
+    "eyebrow": "<b>Directeur</b> · Référence",
+    "lede": "L'espace de travail de la compétition est la page sur laquelle vous arrivez chaque fois que vous ouvrez une compétition. Elle montre d'un coup d'œil où en est la compétition, vous indique quoi faire ensuite et regroupe les commandes qui la font avancer, afin que vous puissiez la piloter depuis un seul écran.",
+    "page": {
+      "title": "La page",
+      "intro": "Il se passe beaucoup de choses lors d'une compétition de planeur, et en tant que directeur, vous devez être en plusieurs endroits à la fois. L'espace de travail regroupe dans des cartes sur un seul écran les informations et les outils qui comptent : ce qui nécessite votre attention avant le début de la compétition, les manches qui ont été notées et les actions qui changent l'état de la compétition.",
+      "columns": "Les cartes sont réparties en deux colonnes. La colonne principale décrit la compétition telle qu'elle est ; la colonne latérale porte les commandes de la compétition et les données de la compétition. La page se réorganise à mesure que la compétition traverse son cycle de vie. Avant la première manche, une liste de configuration est présente sur la page ; une fois la compétition en cours, elle est remplacée par une liste des points à traiter ; et une carte d'avancement des manches apparaît dès que la matrice de vol existe.",
+      "leftRail": "Contrairement au rail gauche, l'espace de travail ne liste pas les pages de l'application. Chaque lien se trouve à côté du fait sur lequel il agit — une ligne de liste, un carré de manche, un point à traiter —, ainsi vous passez du constat à la correction sans chercher où se situe la chose.",
+      "mainFigure": {
+        "caption": "La page de l'espace de travail d'une compétition en cours : les cartes Étape suivante, Invitations des pilotes, Points à traiter et Avancement des manches dans la colonne principale, avec la carte d'état et les commandes de la compétition dans la colonne latérale.",
+        "alt": "L'espace de travail d'une compétition en cours."
+      },
+      "wizard": "L'« Assistant de création de compétition » vous guide dans la configuration initiale et vous laisse sur la page de configuration. Ensuite, l'espace de travail est l'endroit où vous arrivez à chaque fois que vous ouvrez la compétition — avant la première manche, pendant qu'elle est en cours et après son achèvement."
+    },
+    "sections": {
+      "title": "Sections",
+      "intro": "Chaque carte a un rôle. Voici, en partant du haut de la page."
+    },
+    "nextStep": {
+      "title": "Étape suivante",
+      "intro": "La première carte de la page détermine la chose que la compétition a besoin en ce moment et propose son bouton, afin que vous n'ayez pas à la deviner.",
+      "before": "Avant le début de la compétition, elle vous guide dans la configuration dans l'ordre : terminer la configuration, ajouter au moins deux pilotes notés, tracer la matrice de vol, puis ouvrir la notation. Si vous modifiez la configuration après le tracé de la matrice, la carte bascule sur le retracé et vous indique ce qui a changé depuis le tirage.",
+      "running": "Pendant que la compétition est en cours, elle pointe sur le groupe à noter ensuite et ouvre la page de Notation dessus. Dès que toutes les notes sont entrées, elle propose de compléter la compétition, et si la notation est calme pendant 48 heures, elle vous le rappelle. Une suggestion que vous écartez avec « Plus tard » reste écartée jusqu'à l'arrivée de la note suivante.",
+      "complete": "Après l'achèvement de la compétition, la carte pointe vers ce qui reste : publier les résultats ou ouvrir les rapports.",
+      "figure": {
+        "caption": "La carte Étape suivante sur une compétition où plusieurs points sont ouverts à la fois ; elle met en évidence la seule action qui doit avoir lieu ensuite.",
+        "alt": "La carte Étape suivante pointant sur le groupe à noter ensuite."
+      }
+    },
+    "setupChecklist": {
+      "title": "Liste de configuration",
+      "intro": "Tant que la compétition est encore en configuration, la liste de configuration suit les quatre éléments qui doivent être en place avant la première manche : une configuration enregistrée et valide, la discipline et le tableau d'atterrissage choisis, au moins deux pilotes notés et la matrice de vol tracée.",
+      "rows": "Chaque ligne renvoie vers la page qui l'achève, et la carte maintient un comptage courant jusqu'à ce que chaque ligne obligatoire soit faite. Les lignes facultatives — numéros des participants, publication et accès à la notation — apparaissent quand elles s'appliquent et sont marquées comme non nécessaires pour mener la compétition.",
+      "figure": {
+        "caption": "La liste de configuration en cours de configuration, avec certaines lignes obligatoires faites et le reste encore ouvert.",
+        "alt": "L'espace de travail d'une compétition en configuration, avec la liste de configuration à trois sur quatre éléments faits."
+      }
+    },
+    "pilotInvitations": {
+      "title": "Invitations des pilotes",
+      "send": "Cette carte vous permet d'inviter les pilotes à saisir leurs propres notes. <strong>Envoyer les invitations</strong> crée un lien personnel pour chaque pilote qui n'en a pas encore et l'envoie par e-mail aux pilotes ayant une adresse en file. La carte montre combien de pilotes sont couverts, et une fois que chacun a un lien, le même bouton renvoie à tous.",
+      "openCards": "<strong>Ouvrir les cartes de pilotes</strong> mène directement au rapport des cartes de notes des pilotes. Vous pouvez imprimer pour chaque pilote une carte de notes avec un code QR qui l'emmène sur le site de notation autonome de la compétition.",
+      "callout": {
+        "label": "Accès en ligne requis",
+        "text": "L'envoi des invitations et les liens de code QR vers le site de notation autonome nécessitent une connexion Internet. Sans celle-ci, le bouton d'envoi n'est pas disponible et l'indique. Les liens déjà émis s'impriment toujours."
+      },
+      "figure": {
+        "caption": "La carte des invitations des pilotes montrant combien de pilotes ont un lien, avec les boutons Envoyer et Ouvrir les cartes de pilotes.",
+        "alt": "La carte des invitations des pilotes avec ses boutons Envoyer et Ouvrir les cartes de pilotes."
+      }
+    },
+    "needsAttention": {
+      "title": "Points à traiter",
+      "intro": "Pendant que la compétition est en cours, cette carte liste ce qui mérite un regard — pour l'instant, les groupes avec des notes manquantes. Chaque ligne renvoie vers la page de Notation sur la manche ayant le manquant, afin que vous corrigiez en une étape. Quand la liste est vide, la carte l'indique : chaque manche terminée a toutes ses notes.",
+      "finished": "Une manche compte comme terminée dès qu'une manche suivante a une note. En attendant, les manquant dans la manche en cours sont normaux — des pilotes venant d'atterrir n'ont peut-être pas encore saisi —, la carte d'avancement des manches les note donc plutôt que cette liste.",
+      "complete": "S'il reste des points ouverts après l'achèvement de la compétition, la même carte revient sur la page afin que rien ne soit perdu.",
+      "figure": {
+        "caption": "La carte des points à traiter listant les manches ayant des notes manquantes.",
+        "alt": "La carte des points à traiter listant des notes manquantes dans une manche terminée."
+      }
+    },
+    "roundProgress": {
+      "title": "Avancement des manches",
+      "body": "Dès que la matrice de vol existe, la carte d'avancement des manches montre chaque manche de la compétition et l'avancement de sa notation. Toucher une manche ouvre la page de Notation sur cette manche.",
+      "figure": {
+        "caption": "La carte d'avancement des manches d'une compétition en cours, un carré par manche.",
+        "alt": "La carte d'avancement des manches avec un carré par manche."
+      }
+    },
+    "contestControls": {
+      "title": "Commandes de la compétition",
+      "intro": "La colonne latérale commence par la carte d'état et les cartes de commandes. La carte d'état liste les valeurs d'état de la compétition — cycle de vie, notation des participants, administration, publication, masquage des résultats et l'archive locale —, chacune avec son propre libellé, afin qu'aucune n'ait à être déduite d'une autre. Les valeurs d'en-tête de l'application fonctionnent de la même façon : sur cette page, elles font défiler jusqu'à la commande correspondante et la mettent en évidence ; depuis toute autre page de la compétition, elles ouvrent l'espace de travail sur cette commande.",
+      "actions": "Les cartes de commandes sont les actions d'état de la compétition, dans l'ordre où la page les affiche pendant son cours :",
+      "lifecycle": "<strong>Cycle de vie.</strong> L'étape dans laquelle est la compétition, de Créée à Terminée, et le bouton qui la change. Une compétition commence à courir avec sa première note officielle, et pendant son cours la carte propose <strong>Terminer la compétition</strong>. Avant de terminer, elle montre ce qui reste ouvert — notes manquantes et manches non volées —, et terminer ferme la notation des participants.",
+      "participantScoring": "<strong>Notation des participants.</strong> Ouvre ou ferme l'accès qui permet aux pilotes et aux assistants de saisir leurs propres notes via l'application de notation autonome. Elle est indépendante du cycle de vie, vous pouvez donc la fermer pendant que la compétition est encore en cours.",
+      "overallResults": "<strong>Résultats généraux.</strong> Affiche ou masque les notes générales et le classement dans les résultats publiés. Le masquage est limité dans le temps : la carte montre combien de temps il dure et redevient visible d'elle-même à son terme.",
+      "administration": "<strong>Administration.</strong> Verrouille ou déverrouille l'administration. Verrouiller bloque les modifications de la configuration, des participants, de la matrice et des notes — une garde contre les modifications accidentelles dans une grande compétition —, et la confirmation nomme ce que le verrouillage bloquera.",
+      "publication": "<strong>Publication.</strong> Montre comment la compétition est publiée et quand elle l'a été la dernière fois, avec la politique de mise à jour publique. Elle propose les actions Publier et Visibilité, ainsi qu'un lien vers la page de configuration pour changer la politique.",
+      "archive": "<strong>Archive.</strong> Range la copie locale des données de la compétition de côté sur cette installation, sans la supprimer.",
+      "callout": {
+        "label": "À venir",
+        "text": "L'action d'archive n'est pas encore disponible, donc le bouton de la carte est désactivé jusqu'à son arrivée."
+      },
+      "figure": {
+        "caption": "La carte d'état et les cartes de commandes de la compétition dans la colonne latérale.",
+        "alt": "La carte d'état et les cartes de commandes de la compétition."
+      }
+    },
+    "contestFacts": {
+      "title": "Données de la compétition",
+      "body": "Sous les commandes, la carte des données de la compétition conserve à l'écran les informations d'identification de la compétition — dates, fuseau horaire, organisateur et lieu —, comme référence rapide pendant que vous travaillez."
+    },
+    "recentActivity": {
+      "title": "Activité récente",
+      "body": "La carte d'activité récente montre les derniers changements de la compétition et leur origine, avec un lien vers la page d'activité complète pour l'historique complet."
+    },
+    "completedCallout": {
+      "label": "Compétitions terminées",
+      "text": "Quand une compétition est terminée, l'espace de travail devient en lecture seule. Les cartes restent sur la page comme référence, et les actions restantes sont les corrections de notes autorisées et la publication."
+    },
+    "keepReading": {
+      "title": "À lire aussi",
+      "body": "L'espace de travail vous relie à la plupart des tâches, mais ces guides vont plus loin : <advancedConfiguration>Configuration avancée de la compétition</advancedConfiguration> pour les réglages que la liste contrôle, <matrix>Matrice de la compétition</matrix> pour tracer la matrice de vol, <scoring>Notation</scoring> pour saisir et examiner les notes, et <helpScore>Aidez-moi à saisir ma note</helpScore> pour le côté pilote de la saisie d'un vol."
+    }
   }
 }
