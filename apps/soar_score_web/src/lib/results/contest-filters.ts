@@ -14,9 +14,10 @@ export const emptyFilters: ContestFilters = { name: "", venue: "" };
 
 function parseDay(raw: string | null): Date | undefined {
   if (!raw) return undefined;
-  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(raw);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
   if (!m) return undefined;
-  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const parsed = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return formatDay(parsed) === raw ? parsed : undefined;
 }
 
 /** `yyyy-MM-dd` of a local day. */
@@ -26,11 +27,13 @@ export function formatDay(day: Date): string {
 }
 
 export function filtersFromQuery(query: URLSearchParams): ContestFilters {
+  const from = parseDay(query.get("from"));
+  const to = parseDay(query.get("to"));
   return {
     name: query.get("name") ?? "",
     venue: query.get("venue") ?? "",
-    from: parseDay(query.get("from")),
-    to: parseDay(query.get("to")),
+    from,
+    to: from && to && from > to ? undefined : to,
   };
 }
 

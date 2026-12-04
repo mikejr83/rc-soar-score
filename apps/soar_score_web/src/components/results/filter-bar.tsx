@@ -66,7 +66,11 @@ export function FilterBar({
             className="input"
             type="date"
             value={filters.from ? formatDay(filters.from) : ""}
-            onChange={(e) => onChange({ ...filters, from: day(e.target.value) })}
+            max={filters.to ? formatDay(filters.to) : undefined}
+            onChange={(e) => {
+              const from = day(e.target.value);
+              onChange({ ...filters, from, to: from && filters.to && from > filters.to ? undefined : filters.to });
+            }}
           />
         </div>
         <div className="field">
@@ -76,7 +80,11 @@ export function FilterBar({
             className="input"
             type="date"
             value={filters.to ? formatDay(filters.to) : ""}
-            onChange={(e) => onChange({ ...filters, to: day(e.target.value) })}
+            min={filters.from ? formatDay(filters.from) : undefined}
+            onChange={(e) => {
+              const to = day(e.target.value);
+              onChange({ ...filters, from: to && filters.from && to < filters.from ? undefined : filters.from, to });
+            }}
           />
         </div>
         {!filters.to && (

@@ -2,6 +2,7 @@
 
 import { Link } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
+import { useLocale } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { ExternalLink } from "@/components/external-link";
@@ -36,6 +37,7 @@ type State =
  * (#455).
  */
 export function ContestSearch() {
+  const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
   const query = useSearchParams();
@@ -94,7 +96,7 @@ export function ContestSearch() {
     const recent = state.recentCount;
     summary = (
       <p className={styles.summary}>
-        <b>{recent}</b> {recent === 1 ? "contest" : "contests"} completed or in progress{" "}
+        <b>{new Intl.NumberFormat(locale).format(recent)}</b> {recent === 1 ? "contest" : "contests"} completed or in progress{" "}
         {filters.from || filters.to ? "within the selected time frame" : "in the last 30 days"}
       </p>
     );

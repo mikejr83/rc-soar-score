@@ -36,6 +36,7 @@ export interface ContestHeader {
   name: string;
   start?: Date;
   end?: Date;
+  timeZone: string;
   venue: string;
   discipline: string;
   isCompleted: boolean;
@@ -135,6 +136,7 @@ export function contestHeaderFrom(contest: JsonMap, now: Date): ContestHeader {
     name: str(contest.name, "Untitled contest"),
     start,
     end,
+    timeZone: str(contest.timezone, "UTC"),
     venue: venueOf(contest),
     discipline: str(contest.discipline),
     // The server works the status out when the contest is read (#454);
