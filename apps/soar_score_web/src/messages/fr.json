@@ -1,0 +1,166 @@
+{
+  "common": {
+    "loading": "Chargement…",
+    "notFound": "Page non trouvée"
+  },
+  "hero": {
+    "title": "Un système de notation qui suit le groupe.",
+    "lede": "RC Soar Score gère toute la journée de compétition de planeurs télépilotés : configurez l'événement, tirez la matrice, notez chaque vol et publiez les classements que les pilotes consultent sur leur téléphone entre les manches.",
+    "findContest": "Trouver une compétition",
+    "runAContest": "Organiser une compétition",
+    "contestApp": "l'application de compétition",
+    "facts": {
+      "disciplines": {
+        "label": "Disciplines",
+        "value": "D'abord F5J, d'autres à suivre"
+      },
+      "runsOn": {
+        "label": "Fonctionne sur",
+        "value": "Le web, ou hors ligne sur Windows"
+      },
+      "results": {
+        "label": "Résultats",
+        "value": "Publics, manche par manche"
+      },
+      "copy": {
+        "label": "Textes",
+        "value": "Brouillon, en attente de relecture (#165)"
+      }
+    }
+  },
+  "closingCta": {
+    "nextRound": "MANCHE SUIVANTE",
+    "title": "Prêt quand le vent s'y met.",
+    "ledeIntro": "RC Soar Score est gratuite et ",
+    "openSource": "open source",
+    "github": "GitHub",
+    "ledeOutro": ", créée par des gens qui volent. Organisez la prochaine journée F5J de votre club dessus, ou suivez une compétition une fois ses résultats publiés.",
+    "runAContest": "Organiser une compétition",
+    "findAContest": "Trouver une compétition",
+    "contestApp": "l'application de compétition"
+  },
+  "help": {
+    "eyebrow": "Vérification avant décollage",
+    "title": "Des réponses avant que vous ne demandiez.",
+    "lede": "De courtes guides pour chaque rôle à la compétition. S'ils ne couvrent pas, la page d'assistance le fait.",
+    "topics": {
+      "director": {
+        "who": "Directeur",
+        "title": "Guide de démarrage du directeur",
+        "copy": "D'une compétition vide aux résultats publiés, sur le web ou hors ligne."
+      },
+      "pilot": {
+        "who": "Pilote",
+        "title": "Aidez-moi à saisir mon score",
+        "copy": "Saisir votre vol depuis votre téléphone, et ce que les options du directeur changent."
+      },
+      "accounts": {
+        "who": "Tout le monde",
+        "title": "J'ai besoin d'un compte ?",
+        "copy": "Qui en a besoin, qui non, et comment s'inscrire."
+      },
+      "results": {
+        "who": "Tout le monde",
+        "title": "Trouver compétitions et résultats",
+        "copy": "Chercher une compétition et lire les trois vues de résultats."
+      }
+    },
+    "support": "Demander de l'assistance",
+    "allDocs": "Toute la documentation"
+  },
+  "scoreAnatomy": {
+    "eyebrow": "Anatomie d'un score",
+    "title": "Chaque point, expliqué.",
+    "lede": "Un vol F5J est noté à partir de trois éléments, et le site affiche chacun d'eux pour qu'un pilote puisse voir exactement où sont allés les points.",
+    "parts": {
+      "flightTime": {
+        "label": "Temps de vol",
+        "call": "Deux secondes en poche.",
+        "copy": "Des points pour chaque seconde volée, jusqu'au temps utile ; au-delà, la pénalité commence."
+      },
+      "landing": {
+        "label": "Atterrissage",
+        "call": "Sur la cible.",
+        "copy": "Des points bonus selon la distance à la cible, d'après le tableau d'atterrissage de la compétition."
+      },
+      "launchHeight": {
+        "label": "Hauteur de lancement",
+        "call": "Un lancement bas, acquis à bon prix.",
+        "copy": "Un demi-point par mètre de hauteur de lancement, et trois points par mètre au-delà de 200 m. Lancer plus bas coûte moins."
+      }
+    },
+    "note": "Les scores sont normalisés au sein d'un groupe de vol, de sorte que le meilleur vol du groupe vaut 1000 et les autres une part de celui-ci. ",
+    "readF5j": "Lire la fiche de référence F5J",
+    "place": {
+      "eyebrow": "Votre place après la manche 4",
+      "behind": "Les trois meilleures manches sur quatre comptent. 12,6 points derrière le 1er.",
+      "roundsLabel": "Scores par manche",
+      "dropped": "(non compté)",
+      "example": "Chiffres d'exemple"
+    }
+  },
+  "flightPlan": {
+    "eyebrow": "Plan de vol",
+    "title": "Une journée de compétition, du début à la fin.",
+    "legs": {
+      "configure": {
+        "title": "Configurer",
+        "copy": "Choisissez la discipline, les options de notation, les règles d'abandon et le tableau d'atterrissage. Les options de compétition sont expliquées au fur et à mesure."
+      },
+      "register": {
+        "title": "Inscrire",
+        "copy": "Ajoutez les pilotes et leurs infos depuis votre propre liste. Constituez des équipes si le format en comporte."
+      },
+      "matrix": {
+        "title": "Tirer la matrice",
+        "copy": "Des groupes seedés, pour que chaque pilote croise chaque adversaire à peu près aussi souvent, ou un tirage simple. Imprimé comme matrice de vol pour que chaque pilote connaisse son groupe."
+      },
+      "fly": {
+        "title": "Voler et noter",
+        "copy": "Les officiels saisissent les scores par groupe, ou les pilotes saisissent les leurs et le directeur les vérifie. Les re-vols et les pénalités sont gérés, pas falsifiés."
+      },
+      "publish": {
+        "title": "Publier",
+        "copy": "Les classements sont affichés sur ce site manche par manche. Cachez les résultats globaux jusqu'au dernier vol si vous voulez la dramaturgie."
+      }
+    }
+  },
+  "stations": {
+    "eyebrow": "Le pont de vol",
+    "title": "Une suite, trois postes.",
+    "lede": "Chaque personne à la compétition obtient l'écran de sa tâche. Elles lisent et écrivent toutes la même compétition, donc personne ne recopie deux fois les chiffres.",
+    "status": {
+      "coming": "À venir"
+    },
+    "director": {
+      "role": "Directeur de compétition",
+      "title": "Administration de la compétition",
+      "copy": "Créez la compétition, fixez les règles, inscrivez pilotes et équipes, tirez la matrice, saisissez les scores officiels et publiez. Dans le navigateur, ou sur un portable Windows sans signal sur le terrain. La version Windows est une alpha.",
+      "links": {
+        "runAContest": {
+          "label": "Organiser une compétition",
+          "external": "l'application de compétition"
+        },
+        "windowsAlpha": {
+          "label": "Téléchargement de l'alpha Windows",
+          "external": "la page de releases GitHub"
+        }
+      }
+    },
+    "pilot": {
+      "role": "Pilote et assistant",
+      "title": "Auto-notation",
+      "copy": "Saisissez votre propre vol depuis votre téléphone : temps, atterrissage, hauteur de lancement. Consultez les scores provisoires de votre groupe au fur et à mesure, et votre place une fois la manche enregistrée. Vous y arriverez depuis l'invitation envoyée par votre directeur."
+    },
+    "public": {
+      "role": "Tout le monde",
+      "title": "Résultats publics",
+      "copy": "Classements généraux, scores d'équipes et chaque groupe de vol, à n'importe quelle manche. Aucun compte requis. Partagez un lien vers une compétition et il reste correct à mesure que les manches sont publiées.",
+      "links": {
+        "findAContest": {
+          "label": "Trouver une compétition"
+        }
+      }
+    }
+  }
+}
