@@ -350,5 +350,39 @@
       "scoring": "Puntuación",
       "reports": "Informes"
     }
+  },
+  "siteHeader": {
+    "home": "{siteName} inicio",
+    "skipToContent": "Saltar al contenido",
+    "primaryNavAria": "Principal",
+    "compactNavAria": "Principal, compacto",
+    "menuAria": "Menú",
+    "signIn": "Iniciar sesión",
+    "signInOrRegister": "Iniciar sesión o registrarse",
+    "homeLink": "Inicio",
+    "contestApp": "la app de competición",
+    "nav": {
+      "contests": "Competiciones",
+      "docs": "Documentación",
+      "support": "Soporte"
+    }
+  },
+  "siteFooter": {
+    "footerAria": "Pie de página",
+    "site": "Sitio",
+    "apps": "Aplicaciones",
+    "contestApp": "la app de competición",
+    "github": "GitHub",
+    "contestAppLabel": "Administración de la competición",
+    "sourceOnGithub": "Código fuente en GitHub",
+    "siteLinks": {
+      "contests": "Competiciones",
+      "docs": "Documentación",
+      "support": "Soporte",
+      "privacy": "Privacidad",
+      "terms": "Términos",
+      "openSource": "Código abierto"
+    },
+    "legal": "© {year} {companyName}, Mike Gardner. Diseño del sitio: Mason Beard. Los resultados publicados son un registro público. Para corregir una puntuación, contacta con el director de la competición o <link>solicita soporte</link>."
   }
 }

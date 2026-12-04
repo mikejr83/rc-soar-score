@@ -350,5 +350,39 @@
       "scoring": "Punteggio",
       "reports": "Report"
     }
+  },
+  "siteHeader": {
+    "home": "{siteName} home",
+    "skipToContent": "Vai al contenuto",
+    "primaryNavAria": "Principale",
+    "compactNavAria": "Principale, compatta",
+    "menuAria": "Menu",
+    "signIn": "Accedi",
+    "signInOrRegister": "Accedi o registrati",
+    "homeLink": "Home",
+    "contestApp": "l'app di gara",
+    "nav": {
+      "contests": "Gare",
+      "docs": "Documentazione",
+      "support": "Supporto"
+    }
+  },
+  "siteFooter": {
+    "footerAria": "Piè di pagina",
+    "site": "Sito",
+    "apps": "App",
+    "contestApp": "l'app di gara",
+    "github": "GitHub",
+    "contestAppLabel": "Gestione della gara",
+    "sourceOnGithub": "Codice sorgente su GitHub",
+    "siteLinks": {
+      "contests": "Gare",
+      "docs": "Documentazione",
+      "support": "Supporto",
+      "privacy": "Privacy",
+      "terms": "Termini e condizioni",
+      "openSource": "Open source"
+    },
+    "legal": "© {year} {companyName}, Mike Gardner. Design del sito: Mason Beard. I risultati pubblicati sono un registro pubblico. Per correggere un punteggio, contatta il direttore di gara o <link>richiedi supporto</link>."
   }
 }

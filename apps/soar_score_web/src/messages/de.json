@@ -350,5 +350,39 @@
       "scoring": "Bewertung",
       "reports": "Berichte"
     }
+  },
+  "siteHeader": {
+    "home": "{siteName} Startseite",
+    "skipToContent": "Zum Inhalt springen",
+    "primaryNavAria": "Hauptnavigation",
+    "compactNavAria": "Hauptnavigation, kompakt",
+    "menuAria": "Menü",
+    "signIn": "Anmelden",
+    "signInOrRegister": "Anmelden oder registrieren",
+    "homeLink": "Startseite",
+    "contestApp": "die Wettbewerbs-App",
+    "nav": {
+      "contests": "Wetbewerbe",
+      "docs": "Dokumentation",
+      "support": "Support"
+    }
+  },
+  "siteFooter": {
+    "footerAria": "Fußzeile",
+    "site": "Website",
+    "apps": "Apps",
+    "contestApp": "die Wettbewerbs-App",
+    "github": "GitHub",
+    "contestAppLabel": "Wetbewerbsverwaltung",
+    "sourceOnGithub": "Quellcode auf GitHub",
+    "siteLinks": {
+      "contests": "Wetbewerbe",
+      "docs": "Dokumentation",
+      "support": "Support",
+      "privacy": "Datenschutz",
+      "terms": "Nutzungsbedingungen",
+      "openSource": "Open Source"
+    },
+    "legal": "© {year} {companyName}, Mike Gardner. Web-Design: Mason Beard. Veröffentlichte Ergebnisse sind ein öffentliches Register. Um eine Punktzahl zu korrigieren, kontaktiere den Wetbewerbsleiter oder <link>fordere Support an</link>."
   }
 }
