@@ -384,5 +384,82 @@
       "openSource": "Open source"
     },
     "legal": "© {year} {companyName}, Mike Gardner. Site design credits: Mason Beard. Published results are a public record. To correct a score, contact the contest director, or <link>request support</link>."
+  },
+  "docsLanding": {
+    "title": "Documentation and Help",
+    "eyebrow": "<b>Docs</b> · Help for directors, pilots and spectators",
+    "lede": "Short guides for the three things people come here to do: run a contest, enter a score and find a result.",
+    "gettingStarted": "Getting started",
+    "gettingStartedItems": {
+      "watching": "<strong>Watching a contest?</strong> You need nothing. Open <link>Contests</link>, find the event and bookmark it; the address keeps the round you are looking at.",
+      "flying": "<strong>Flying in one?</strong> Your contest director sends an invitation link by email or as a QR code at the field. Open it on your phone and keep it; it takes you back to your rounds all weekend. No account is needed.",
+      "running": "<strong>Running one?</strong> Sign in to the contest administration app, or download the Windows app for a field with no signal. Create the contest, add pilots, draw the matrix, score, publish."
+    },
+    "whereToGo": "Where to go",
+    "faq": "Frequently asked questions",
+    "faqItems": {
+      "account": {
+        "q": "Do I need an account to see results?",
+        "a": "No. Published contests are public record and anyone can read them. Accounts are for contest directors who want their data backed up online and for pilots who want to be found by directors or follow their own placings."
+      },
+      "notShown": {
+        "q": "Why does a contest say it is not shown yet?",
+        "a": "Its results are pending or the director has marked it private. The contest appears after the final placing is announced and the director makes the results public, or 48 hours after the last score was entered. The page checks again every 15 minutes."
+      },
+      "standings": {
+        "q": "The overall standings stopped moving but round scores keep coming in. Why?",
+        "a": "The director has hidden overall results, usually before the last rounds to keep the finish interesting. Standings freeze at the round they were hidden; flight-group scores still update. Hiding ends when the director turns it off, the contest completes, or 24 hours pass."
+      },
+      "struckThrough": {
+        "q": "What does a struck-through round score mean?",
+        "a": "That round was dropped from the pilot's total under the contest's drop rules. In a flight-group table a struck-through score is a flight that was replaced by a re-flight."
+      },
+      "lostInvitation": {
+        "q": "I lost my invitation link.",
+        "a": "Ask your contest director to send it again. The same link keeps working until the director issues a new one, so the one in your email or camera roll is still good."
+      }
+    }
+  },
+  "docsCards": {
+    "external": "external",
+    "audience": {
+      "director": "Director",
+      "pilot": "Pilot",
+      "everyone": "Everyone"
+    },
+    "topics": {
+      "register": {
+        "label": "Register for an account",
+        "description": "Sign up or sign in through the contest administration app."
+      },
+      "download": {
+        "label": "Download the offline application",
+        "description": "The Windows app for running a contest with no signal."
+      },
+      "searchContests": {
+        "label": "Search contests",
+        "description": "Live and completed contests, newest first."
+      },
+      "gettingStarted": {
+        "label": "Contest Director Getting Started",
+        "description": "Create, configure, draw, score and publish a contest."
+      },
+      "participantScoring": {
+        "label": "Help Me Enter My Score",
+        "description": "Open your invitation, find your round and enter a flight."
+      },
+      "userAccounts": {
+        "label": "I Need An Account?",
+        "description": "Who needs one, who does not, and how to sign up."
+      },
+      "contestsAndScores": {
+        "label": "Finding Contests and Results",
+        "description": "Search for a contest and read the three results views."
+      },
+      "requestSupport": {
+        "label": "Request Support",
+        "description": "Questions, errors and feature requests."
+      }
+    }
   }
 }

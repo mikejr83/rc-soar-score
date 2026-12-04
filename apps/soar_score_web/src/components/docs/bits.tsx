@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import styles from "./docs.module.css";
@@ -41,28 +42,29 @@ export function Callout({ label, children }: { label: string; children: ReactNod
 }
 
 /** The navigation cards shared by the docs landing and docs not-found pages. */
-export function TopicCards({ topics }: { topics: Topic[] }) {
+export async function TopicCards({ topics }: { topics: Topic[] }) {
+  const t = await getTranslations("docsCards");
   return (
     <ul className={styles.cards}>
-      {topics.map((t) => {
+      {topics.map((topic) => {
         const body = (
           <>
             <span className="eyebrow">
-              {t.audience}
-              {t.external ? " · external" : ""}
+              {t(`audience.${topic.audience.toLowerCase()}`)}
+              {topic.external ? ` · ${t("external")}` : ""}
             </span>
-            <strong>{t.label}</strong>
-            <span>{t.description}</span>
+            <strong>{t(`topics.${topic.key}.label`)}</strong>
+            <span>{t(`topics.${topic.key}.description`)}</span>
           </>
         );
         return (
-          <li key={t.href}>
-            {t.external ? (
-              <a className={styles.card} href={t.href} rel="noopener">
+          <li key={topic.href}>
+            {topic.external ? (
+              <a className={styles.card} href={topic.href} rel="noopener">
                 {body}
               </a>
             ) : (
-              <Link className={styles.card} href={t.href}>
+              <Link className={styles.card} href={topic.href}>
                 {body}
               </Link>
             )}

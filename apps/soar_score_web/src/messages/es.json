@@ -384,5 +384,82 @@
       "openSource": "Código abierto"
     },
     "legal": "© {year} {companyName}, Mike Gardner. Diseño del sitio: Mason Beard. Los resultados publicados son un registro público. Para corregir una puntuación, contacta con el director de la competición o <link>solicita soporte</link>."
+  },
+  "docsLanding": {
+    "title": "Documentación y ayuda",
+    "eyebrow": "<b>Docs</b> · Ayuda para directores, pilotos y espectadores",
+    "lede": "Guías cortas para las tres cosas por las que la gente viene aquí: organizar una competición, anotar una puntuación y buscar un resultado.",
+    "gettingStarted": "Primeros pasos",
+    "gettingStartedItems": {
+      "watching": "<strong>¿Estás viendo una competición?</strong> No necesitas nada. Abre <link>Competiciones</link>, encuentra el evento y guárdalo como favorito; la dirección conserva la ronda que estás viendo.",
+      "flying": "<strong>¿Vuelas en una?</strong> Tu director de competición te envía un enlace de invitación por correo electrónico o como código QR en el campo. Ábrelo en tu teléfono y guárdalo; te lleva de vuelta a tus rondas todo el fin de semana. No necesitas cuenta.",
+      "running": "<strong>¿La organizas?</strong> Inicia sesión en la app de administración de competiciones, o descarga la app de Windows para un campo sin señal. Crea la competición, añade pilotos, extrae la matriz, puntúa y publica."
+    },
+    "whereToGo": "A dónde ir",
+    "faq": "Preguntas frecuentes",
+    "faqItems": {
+      "account": {
+        "q": "¿Necesito una cuenta para ver los resultados?",
+        "a": "No. Las competiciones publicadas son un registro público y cualquiera puede leerlas. Las cuentas son para los directores de competición que quieren respaldar sus datos en línea y para los pilotos que quieren ser encontrados por los directores o seguir sus propias clasificaciones."
+      },
+      "notShown": {
+        "q": "¿Por qué una competición dice que aún no se muestra?",
+        "a": "Sus resultados están pendientes o el director la ha marcado como privada. La competición aparece tras anunciarse la clasificación final y que el director haga públicos los resultados, o 48 horas después de que se anote la última puntuación. La página vuelve a comprobarlo cada 15 minutos."
+      },
+      "standings": {
+        "q": "Las clasificaciones generales han dejado de moverse pero siguen llegando puntuaciones de rondas. ¿Por qué?",
+        "a": "El director ha ocultado los resultados generales, normalmente antes de las últimas rondas para mantener el final interesante. Las clasificaciones se congelan en la ronda en la que se ocultaron; las puntuaciones de los grupos de vuelo siguen actualizándose. El ocultamiento termina cuando el director lo desactiva, la competición termina o pasan 24 horas."
+      },
+      "struckThrough": {
+        "q": "¿Qué significa una puntuación de ronda tachada?",
+        "a": "Esa ronda se excluye del total del piloto según las reglas de descarte de la competición. En una tabla de grupos de vuelo, una puntuación tachada es un vuelo sustituido por un re-vuelo."
+      },
+      "lostInvitation": {
+        "q": "Perdí mi enlace de invitación.",
+        "a": "Pide a tu director de competición que te lo reenvíe. El mismo enlace sigue funcionando hasta que el director emita uno nuevo, así que el que tienes en tu correo o en la galería de la cámara sigue siendo válido."
+      }
+    }
+  },
+  "docsCards": {
+    "external": "externo",
+    "audience": {
+      "director": "Director",
+      "pilot": "Piloto",
+      "everyone": "Todos"
+    },
+    "topics": {
+      "register": {
+        "label": "Registrarse para una cuenta",
+        "description": "Inscríbete o inicia sesión a través de la app de administración de competiciones."
+      },
+      "download": {
+        "label": "Descargar la aplicación sin conexión",
+        "description": "La app de Windows para organizar una competición sin señal."
+      },
+      "searchContests": {
+        "label": "Buscar competiciones",
+        "description": "Competiciones activas y finalizadas, de la más reciente."
+      },
+      "gettingStarted": {
+        "label": "Empezar como director",
+        "description": "Crea, configura, extrae la matriz, puntúa y publica una competición."
+      },
+      "participantScoring": {
+        "label": "Ayúdame a anotar mi puntuación",
+        "description": "Abre tu invitación, encuentra tu ronda y registra un vuelo."
+      },
+      "userAccounts": {
+        "label": "¿Necesito una cuenta?",
+        "description": "Quién necesita una, quién no y cómo inscribirse."
+      },
+      "contestsAndScores": {
+        "label": "Buscar competiciones y resultados",
+        "description": "Busca una competición y lee las tres vistas de resultados."
+      },
+      "requestSupport": {
+        "label": "Solicitar soporte",
+        "description": "Preguntas, errores y solicitudes de funciones."
+      }
+    }
   }
 }

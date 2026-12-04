@@ -384,5 +384,82 @@
       "openSource": "Open source"
     },
     "legal": "© {year} {companyName}, Mike Gardner. Design del sito: Mason Beard. I risultati pubblicati sono un registro pubblico. Per correggere un punteggio, contatta il direttore di gara o <link>richiedi supporto</link>."
+  },
+  "docsLanding": {
+    "title": "Documentazione e supporto",
+    "eyebrow": "<b>Docs</b> · Supporto per direttori, piloti e spettatori",
+    "lede": "Brevi guide per le tre cose per cui le persone vengono qui: organizzare una gara, inserire un punteggio e trovare un risultato.",
+    "gettingStarted": "Primi passi",
+    "gettingStartedItems": {
+      "watching": "<strong>Stai seguendo una gara?</strong> Non ti serve niente. Apri <link>Gare</link>, trova l'evento e mettilo nei segnalibri; l'indirizzo mantiene la manche che stai guardando.",
+      "flying": "<strong>Stai volando in una?</strong> Il tuo direttore di gara ti invia un link di invito via e-mail o come codice QR in campo. Aprilo sul tuo telefono e tienilo; ti riporta alle tue manche per tutto il fine settimana. Non serve un account.",
+      "running": "<strong>La stai organizzando?</strong> Accedi all'app di gestione della gara, o scarica l'app per Windows per un campo senza segnale. Crea la gara, aggiungi i piloti, estrai la matrice, registra i punteggi e pubblica."
+    },
+    "whereToGo": "Dove andare",
+    "faq": "Domande frequenti",
+    "faqItems": {
+      "account": {
+        "q": "Ho bisogno di un account per vedere i risultati?",
+        "a": "No. Le gare pubblicate sono un registro pubblico e chiunque può leggerle. Gli account sono per i direttori di gara che vogliono fare un backup dei loro dati online e per i piloti che vogliono essere trovati dai direttori o seguire le proprie classifiche."
+      },
+      "notShown": {
+        "q": "Perché una gara dice che non viene ancora mostrata?",
+        "a": "I suoi risultati sono in sospeso o il direttore l'ha marcata come privata. La gara appare dopo che la classifica finale è stata annunciata e il direttore rende i risultati pubblici, o 48 ore dopo l'inserimento dell'ultimo punteggio. La pagina ricontrolla ogni 15 minuti."
+      },
+      "standings": {
+        "q": "Le classifiche generali hanno smesso di muoversi ma i punteggi delle manche continuano ad arrivare. Perché?",
+        "a": "Il direttore ha nascosto i risultati generali, di solito prima delle ultime manche per mantenere il finale interessante. Le classifiche si congelano alla manche in cui sono state nascoste; i punteggi dei gruppi di volo continuano ad aggiornarsi. La nasconditura finisce quando il direttore la disattiva, la gara si completa o passano 24 ore."
+      },
+      "struckThrough": {
+        "q": "Cosa significa un punteggio di manche barrato?",
+        "a": "Quella manche è stata esclusa dal totale del pilota secondo le regole di eliminazione della gara. In una tabella di gruppi di volo, un punteggio barrato è un volo sostituito da un re-volo."
+      },
+      "lostInvitation": {
+        "q": "Ho perso il mio link di invito.",
+        "a": "Chiedi al tuo direttore di gara di rinviartelo. Lo stesso link continua a funzionare fino a quando il direttore non ne emette uno nuovo, quindi quello che hai nell'e-mail o nella galleria della fotocamera è ancora valido."
+      }
+    }
+  },
+  "docsCards": {
+    "external": "esterno",
+    "audience": {
+      "director": "Direttore di gara",
+      "pilot": "Pilota",
+      "everyone": "Tutti"
+    },
+    "topics": {
+      "register": {
+        "label": "Registra un account",
+        "description": "Iscriviti o accedi attraverso l'app di gestione della gara."
+      },
+      "download": {
+        "label": "Scarica l'applicazione offline",
+        "description": "L'app per Windows per organizzare una gara senza segnale."
+      },
+      "searchContests": {
+        "label": "Cerca gare",
+        "description": "Gare attive e concluse, le più recenti per prime."
+      },
+      "gettingStarted": {
+        "label": "Guida al via per il direttore di gara",
+        "description": "Crea, configura, estrai la matrice, registra i punteggi e pubblica una gara."
+      },
+      "participantScoring": {
+        "label": "Aiutami a inserire il mio punteggio",
+        "description": "Apri il tuo invito, trova la tua manche e inserisci un volo."
+      },
+      "userAccounts": {
+        "label": "Ho bisogno di un account?",
+        "description": "Chi ne ha bisogno, chi no e come iscriversi."
+      },
+      "contestsAndScores": {
+        "label": "Trovare gare e risultati",
+        "description": "Cerca una gara e leggi le tre viste dei risultati."
+      },
+      "requestSupport": {
+        "label": "Richiedi supporto",
+        "description": "Domande, errori e richieste di funzionalità."
+      }
+    }
   }
 }

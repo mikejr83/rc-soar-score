@@ -384,5 +384,82 @@
       "openSource": "Open source"
     },
     "legal": "© {year} {companyName}, Mike Gardner. Conception du site : Mason Beard. Les résultats publiés constituent un registre public. Pour corriger un score, contactez le directeur de la compétition ou <link>demandez de l'assistance</link>."
+  },
+  "docsLanding": {
+    "title": "Documentation et aide",
+    "eyebrow": "<b>Docs</b> · Aide pour les directeurs, les pilotes et les spectateurs",
+    "lede": "De courtes guides pour les trois raisons pour lesquelles on vient ici : organiser une compétition, saisir un score et trouver un résultat.",
+    "gettingStarted": "Premiers pas",
+    "gettingStartedItems": {
+      "watching": "<strong>Vous regardez une compétition ?</strong> Vous n'avez besoin de rien. Ouvrez <link>Compétitions</link>, trouvez l'événement et mettez-le en favori ; l'adresse conserve la manche que vous consultez.",
+      "flying": "<strong>Vous y volez ?</strong> Votre directeur de compétition vous envoie un lien d'invitation par e-mail ou sous forme de code QR sur le terrain. Ouvrez-le sur votre téléphone et gardez-le ; il vous ramène à vos manches tout le week-end. Aucun compte n'est nécessaire.",
+      "running": "<strong>Vous en organisez une ?</strong> Connectez-vous à l'application de gestion de compétition, ou téléchargez l'application Windows pour un terrain sans signal. Créez la compétition, ajoutez les pilotes, tirez la matrice, notez, publiez."
+    },
+    "whereToGo": "Où aller",
+    "faq": "Questions fréquentes",
+    "faqItems": {
+      "account": {
+        "q": "Ai-je besoin d'un compte pour voir les résultats ?",
+        "a": "Non. Les compétitions publiées sont un registre public et tout le monde peut les lire. Les comptes sont destinés aux directeurs de compétition qui veulent sauvegarder leurs données en ligne et aux pilotes qui veulent être trouvés par les directeurs ou suivre leurs propres classements."
+      },
+      "notShown": {
+        "q": "Pourquoi une compétition indique-t-elle qu'elle n'est pas encore visible ?",
+        "a": "Ses résultats sont en attente ou le directeur l'a marquée privée. La compétition apparaît après l'annonce du classement final et que le directeur rende les résultats publics, ou 48 heures après la saisie du dernier score. La page vérifie à nouveau toutes les 15 minutes."
+      },
+      "standings": {
+        "q": "Le classement général a cessé de bouger mais les scores de manche continuent d'arriver. Pourquoi ?",
+        "a": "Le directeur a masqué les résultats globaux, généralement avant les dernières manches pour garder le final intéressant. Les classements sont figés à la manche où ils ont été masqués ; les scores des groupes de vol se mettent à jour. Le masquage prend fin lorsque le directeur le désactive, que la compétition est terminée ou que 24 heures se sont écoulées."
+      },
+      "struckThrough": {
+        "q": "Que signifie un score de manche barré ?",
+        "a": "Cette manche a été retirée du total du pilote selon les règles d'abandon de la compétition. Dans un tableau de groupes de vol, un score barré est un vol remplacé par une re-volée."
+      },
+      "lostInvitation": {
+        "q": "J'ai perdu mon lien d'invitation.",
+        "a": "Demandez à votre directeur de compétition de vous le renvoyer. Le même lien reste valable jusqu'à ce que le directeur en émette un nouveau, donc celui dans votre e-mail ou dans votre galerie de photos est toujours bon."
+      }
+    }
+  },
+  "docsCards": {
+    "external": "externe",
+    "audience": {
+      "director": "Directeur",
+      "pilot": "Pilote",
+      "everyone": "Tous"
+    },
+    "topics": {
+      "register": {
+        "label": "Créer un compte",
+        "description": "Inscrivez-vous ou connectez-vous via l'application de gestion de compétition."
+      },
+      "download": {
+        "label": "Télécharger l'application hors ligne",
+        "description": "L'application Windows pour organiser une compétition sans signal."
+      },
+      "searchContests": {
+        "label": "Trouver des compétitions",
+        "description": "Compétitions en cours et terminées, les plus récentes d'abord."
+      },
+      "gettingStarted": {
+        "label": "Guide de démarrage du directeur",
+        "description": "Créez, configurez, tirez la matrice, notez et publiez une compétition."
+      },
+      "participantScoring": {
+        "label": "Aidez-moi à saisir mon score",
+        "description": "Ouvrez votre invitation, trouvez votre manche et saisissez un vol."
+      },
+      "userAccounts": {
+        "label": "J'ai besoin d'un compte ?",
+        "description": "Qui en a besoin, qui non et comment s'inscrire."
+      },
+      "contestsAndScores": {
+        "label": "Trouver compétitions et résultats",
+        "description": "Cherchez une compétition et lisez les trois vues de résultats."
+      },
+      "requestSupport": {
+        "label": "Demander de l'assistance",
+        "description": "Questions, erreurs et demandes de fonctionnalités."
+      }
+    }
   }
 }
