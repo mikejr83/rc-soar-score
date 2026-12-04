@@ -328,5 +328,27 @@
       "title": "Continua a leggere",
       "body": "L'assistente imposta le basi prima che tu arrivi qui, e <starting>Guida al via per il direttore di gara</starting> la ripercorre. Per vedere cosa fanno le tue impostazioni con il sorteggio, consulta <matrix>La matrice della gara</matrix>; per le persone a cui si applicano le tue opzioni dei partecipanti, consulta <participants>Partecipanti</participants>; e per inserire i punteggi che le tue regole producono, consulta <scoring>Punteggio</scoring>."
     }
+  },
+  "docsNav": {
+    "ariaLabel": "Documentazione",
+    "summary": "Su questo sito",
+    "docs": "Documentazione e supporto",
+    "guides": "Guide",
+    "reference": "Riferimento",
+    "help": "Supporto",
+    "f5jQuickReference": "Mini guida F5J",
+    "support": "Richiedi supporto",
+    "topics": {
+      "gettingStarted": "Guida al via per il direttore di gara",
+      "participantScoring": "Aiutami a inserire il mio punteggio",
+      "userAccounts": "Ho bisogno di un account?",
+      "contestsAndScores": "Trovare gare e risultati",
+      "advancedConfiguration": "Configurazione avanzata della gara",
+      "contestWorkspace": "Area di lavoro della gara",
+      "participants": "Partecipanti",
+      "matrix": "La matrice della gara",
+      "scoring": "Punteggio",
+      "reports": "Report"
+    }
   }
 }

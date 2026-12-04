@@ -328,5 +328,27 @@
       "title": "Sigue leyendo",
       "body": "El asistente configura lo básico antes de que llegues aquí, y <starting>Empezar como director</starting> lo recorre. Para ver qué hacen tus ajustes con el sorteo, mira <matrix>La matriz de la competición</matrix>; para las personas a las que se aplican tus opciones de participantes, mira <participants>Participantes</participants>; y para registrar las puntuaciones que producen tus reglas, mira <scoring>Puntuación</scoring>."
     }
+  },
+  "docsNav": {
+    "ariaLabel": "Documentación",
+    "summary": "En este sitio",
+    "docs": "Documentación y ayuda",
+    "guides": "Guías",
+    "reference": "Referencia",
+    "help": "Ayuda",
+    "f5jQuickReference": "Referencia rápida de F5J",
+    "support": "Solicitar soporte",
+    "topics": {
+      "gettingStarted": "Empezar como director",
+      "participantScoring": "Ayúdame a anotar mi puntuación",
+      "userAccounts": "¿Necesito una cuenta?",
+      "contestsAndScores": "Buscar competiciones y resultados",
+      "advancedConfiguration": "Configuración avanzada de la competición",
+      "contestWorkspace": "Espacio de trabajo de la competición",
+      "participants": "Participantes",
+      "matrix": "La matriz de la competición",
+      "scoring": "Puntuación",
+      "reports": "Informes"
+    }
   }
 }

@@ -1,7 +1,7 @@
 'use client';
 
-import { Link } from '@/i18n/navigation';
-import { usePathname } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
+import { useTranslations } from 'next-intl';
 
 import { useWide } from '@/components/use-wide';
 
@@ -12,6 +12,7 @@ import { guidesTopics, helpTopics } from './topics';
 export function DocsNav() {
   const pathname = usePathname();
   const wide = useWide();
+  const t = useTranslations('docsNav');
   const current = (href: string) =>
     pathname === href || (href !== '/docs' && pathname.startsWith(`${href}/`))
       ? 'page'
@@ -24,32 +25,36 @@ export function DocsNav() {
     </li>
   );
   return (
-    <nav aria-label="Documentation" className={styles.sidebar}>
+    <nav aria-label={t('ariaLabel')} className={styles.sidebar}>
       <details open={wide || undefined}>
-        <summary>On this site</summary>
+        <summary>{t('summary')}</summary>
         <ul className={styles.navList}>
-          {item('/docs', 'Documentation and Help')}
+          {item('/docs', t('docs'))}
         </ul>
         <div className={styles.navGroup}>
-          <div className="eyebrow">Guides</div>
+          <div className="eyebrow">{t('guides')}</div>
           <ul className={styles.navList}>
-            {guidesTopics.map((t) => item(t.href, t.label))}
+            {guidesTopics.map((topic) =>
+              item(topic.href, t(`topics.${topic.key}`)),
+            )}
             {item(
               '/docs/participant-scoring/disciplines/f5j',
-              'F5J quick reference',
+              t('f5jQuickReference'),
             )}
           </ul>
         </div>
         <div className={styles.navGroup}>
-          <div className="eyebrow">Reference</div>
+          <div className="eyebrow">{t('reference')}</div>
           <ul className={styles.navList}>
-            {helpTopics.map((t) => item(t.href, t.label))}
+            {helpTopics.map((topic) =>
+              item(topic.href, t(`topics.${topic.key}`)),
+            )}
           </ul>
         </div>
         <div className={styles.navGroup}>
-          <div className="eyebrow">Help</div>
+          <div className="eyebrow">{t('help')}</div>
           <ul className={styles.navList}>
-            {item('/support', 'Request Support')}
+            {item('/support', t('support'))}
           </ul>
         </div>
       </details>
