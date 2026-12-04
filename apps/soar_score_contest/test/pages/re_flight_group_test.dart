@@ -248,7 +248,17 @@ void main() {
 
       expect(find.text(_l10n.reFlyFailedTitle), findsOneWidget);
       expect(find.text(_l10n.reFlyGrantedCount(1, 2)), findsOneWidget);
+      // Going back to scoring asks, like any other way of leaving.
       await tester.tap(find.text(_l10n.reFlyReload));
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.reFlyLeaveTitle), findsOneWidget);
+      await tester.tap(find.text(_l10n.reFlyKeepEditing));
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.reFlyGrantedCount(1, 2)), findsOneWidget);
+
+      await tester.tap(find.text(_l10n.reFlyReload));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_l10n.reFlyLeave));
       await tester.pumpAndSettle();
       expect(find.text(_l10n.reFlySelectionTitle), findsNothing);
     });

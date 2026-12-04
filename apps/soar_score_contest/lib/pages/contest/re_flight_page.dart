@@ -292,12 +292,9 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
                         actionLabel: failure.retryable
                             ? words.reFlyTryAgain
                             : words.reFlyReload,
-                        onAction: failure.retryable
-                            ? _create
-                            : () {
-                                _done = true;
-                                _toScoring();
-                              },
+                        // Leaving for the scoring page asks first: the
+                        // choices are only here.
+                        onAction: failure.retryable ? _create : _toScoring,
                       ),
                       const SizedBox(height: 16),
                     ],
