@@ -19,16 +19,6 @@ export function formatTime(value: unknown): string {
   return `${minutes}:${text}`;
 }
 
-const day = (d: Date) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-
-/** `2026-10-10`, or `2026-10-10 to 2026-10-11` when the contest spans days. */
-export function formatDates(start?: Date, end?: Date): string {
-  if (!start) return end ? day(end) : "";
-  if (!end || day(start) === day(end)) return day(start);
-  return `${day(start)} to ${day(end)}`;
-}
-
 /** `launch_height` reads as `Launch height`; the fallback when the projection has no field name. */
 export function label(key: string): string {
   const words = key.replaceAll("_", " ");
