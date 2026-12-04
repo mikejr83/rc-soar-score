@@ -904,6 +904,7 @@ void _tests(Backend backend) {
         'a late add on another connection cannot take a re-flight lane',
         () async {
           await draw(coreOptions: {'lane_mode': 'Random'}, prefix: 'race');
+          await fly(big);
           final taken = (await groupOf(small)).map((a) => a.lane).toSet();
           final free = [1, 2, 3].firstWhere((l) => !taken.contains(l));
           final profile = await ParticipantsService(repository).create(
