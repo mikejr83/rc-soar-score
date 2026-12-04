@@ -140,7 +140,7 @@ void _tests(SliceBackend backend) {
       body: {
         'id': '019c0000-0000-7000-8000-000000000606',
         'round_id': '019c0000-0000-7000-8000-000000000602',
-        'entries': <Object>[],
+        'history': <Object>[],
         'seed': 1,
         'requested_group_size': 2,
         'reason': 'Mid-air',

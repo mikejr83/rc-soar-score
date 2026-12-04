@@ -237,9 +237,10 @@ void _tests(SliceBackend backend) {
     final body = <String, Object?>{
       'id': '019c0000-0000-7000-8000-000000000731',
       'round_id': rounds[0]['id'],
-      'entries': [
-        {'participation_id': claimant, 'choice': 'granted'},
-        {'participation_id': other, 'choice': 'accepts'},
+      'history': [
+        {'action': 'added', 'participation_id': claimant},
+        {'action': 'added', 'participation_id': other},
+        {'action': 'chose', 'participation_id': other, 'choice': 'accepts'},
       ],
       'seed': 5,
       'requested_group_size': 2,

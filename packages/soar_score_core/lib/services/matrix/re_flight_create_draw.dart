@@ -27,28 +27,153 @@ class ReFlightDrawEntry {
   final int? drawPosition;
 }
 
-/// One use of "Add Random" while the group was put together, kept so the pick
-/// can be reproduced.
-class ReFlightDrawCall {
-  ReFlightDrawCall({
+/// What the director did while putting a drawn re-flight group together.
+enum ReFlightDrawActionKind {
+  /// Listed a pilot by hand, as granted the re-flight.
+  added,
+
+  /// Used "Add Random", which listed the pilot.
+  drawn,
+
+  /// Made the pilot's choice.
+  chose,
+
+  /// Took the pilot off the list.
+  removed,
+}
+
+/// One action of the history a drawn re-flight group was put together with.
+class ReFlightDrawAction {
+  const ReFlightDrawAction.added(this.participationId)
+    : kind = ReFlightDrawActionKind.added,
+      choice = null;
+
+  const ReFlightDrawAction.drawn(this.participationId)
+    : kind = ReFlightDrawActionKind.drawn,
+      choice = null;
+
+  const ReFlightDrawAction.chose(this.participationId, this.choice)
+    : kind = ReFlightDrawActionKind.chose;
+
+  const ReFlightDrawAction.removed(this.participationId)
+    : kind = ReFlightDrawActionKind.removed,
+      choice = null;
+
+  final ReFlightDrawActionKind kind;
+
+  /// The pilot acted on; for [ReFlightDrawActionKind.drawn], the one picked.
+  final Id participationId;
+
+  /// The choice made, for [ReFlightDrawActionKind.chose] only.
+  final ReFlightDrawChoice? choice;
+}
+
+/// One "Add Random" call as the history gives it.
+class ReFlightDrawPick {
+  ReFlightDrawPick({
     required this.position,
     required this.participationId,
+    required Iterable<Id> pool,
     required Iterable<Id> listed,
-    required Iterable<Id> counted,
-  }) : listed = Set.unmodifiable(listed),
-       counted = Set.unmodifiable(counted);
+  }) : pool = List.unmodifiable(pool),
+       listed = List.unmodifiable(listed);
 
   /// The number of the call, from 1.
   final int position;
-
-  /// The pilot the call picked.
   final Id participationId;
 
-  /// Every pilot listed at the time, declined ones included.
-  final Set<Id> listed;
+  /// The pilots the call picked from, in id order.
+  final List<Id> pool;
 
-  /// The listed pilots who counted toward the group at the time.
-  final Set<Id> counted;
+  /// Every pilot listed at the time.
+  final List<Id> listed;
+}
+
+/// Plays [history] through, from an empty list, with the draw's [seed]: the
+/// pilots listed at the end, in the order they were listed, and every "Add
+/// Random" call. The pool of each call follows from the actions before it, so
+/// nothing about it is taken on trust.
+///
+/// A list still being put together is checked with [finished] false: pilots
+/// without a choice are then allowed, and left out of the entries.
+///
+/// Throws `ContestStateError` with `draw_changed` when a call does not pick
+/// the pilot the history says it did from [pilots], or was made with
+/// [maximumSize] pilots already counted, and `ArgumentError` for an action
+/// the list at that point does not allow.
+({List<ReFlightDrawEntry> entries, List<ReFlightDrawPick> picks})
+replayReFlightDraw(
+  Iterable<ReFlightDrawAction> history, {
+  required Iterable<ReFlightDrawPilot> pilots,
+  required int seed,
+  required int maximumSize,
+  bool finished = true,
+}) {
+  final known = {for (final p in pilots) p.participationId};
+  final listed = <Id, ({ReFlightDrawChoice? choice, int? position})>{};
+  final picks = <ReFlightDrawPick>[];
+  Set<Id> counted() => {
+    for (final MapEntry(:key, :value) in listed.entries)
+      if (value.choice != ReFlightDrawChoice.declines) key,
+  };
+
+  for (final action in history) {
+    final id = action.participationId;
+    if (!known.contains(id)) {
+      throw ArgumentError.value(id.value, 'history', 'is not a pilot');
+    }
+    final isListed = listed.containsKey(id);
+    switch (action.kind) {
+      case ReFlightDrawActionKind.added:
+        if (isListed) throw ArgumentError('a pilot is listed once');
+        listed[id] = (choice: ReFlightDrawChoice.granted, position: null);
+      case ReFlightDrawActionKind.drawn:
+        final taken = counted();
+        final pool = reFlightDrawCandidates(
+          pilots,
+          listed: listed.keys.toSet(),
+          counted: taken,
+        );
+        final position = picks.length + 1;
+        if (taken.length >= maximumSize ||
+            pool.isEmpty ||
+            reFlightDrawPick(pool, reFlightDrawSeed(seed, position)) != id) {
+          throw ContestStateError(
+            'draw_changed',
+            'the pilots who can be drawn changed since the draw was made',
+          );
+        }
+        picks.add(
+          ReFlightDrawPick(
+            position: position,
+            participationId: id,
+            pool: pool,
+            listed: listed.keys,
+          ),
+        );
+        listed[id] = (choice: null, position: position);
+      case ReFlightDrawActionKind.chose:
+        final choice = action.choice;
+        if (!isListed || choice == null) {
+          throw ArgumentError('only a listed pilot makes a choice');
+        }
+        listed[id] = (choice: choice, position: listed[id]!.position);
+      case ReFlightDrawActionKind.removed:
+        if (!isListed) throw ArgumentError('only a listed pilot is removed');
+        listed.remove(id);
+    }
+  }
+  if (finished && listed.values.any((v) => v.choice == null)) {
+    throw ArgumentError('every listed pilot needs a choice');
+  }
+  return (
+    entries: [
+      for (final MapEntry(:key, :value) in listed.entries)
+        if (value.choice case final choice?)
+          ReFlightDrawEntry(key, choice, drawPosition: value.position),
+    ],
+    picks: picks,
+  );
 }
 
 /// One pilot of a round as a candidate for a drawn re-flight group.
@@ -129,9 +254,9 @@ List<Id> reFlightDrawCandidates(
 ///
 /// The step by step draw ([ReFlightRandomDraw]) stores a pending re-flight
 /// from the first pick, for pilots who answer from their own device. This one
-/// takes the finished list: the pilots granted the re-flight (who may come
-/// from different groups of the round), those who accept or decline, and every
-/// "Add Random" call, each reproduced from the draw's seed.
+/// takes the history of the finished list: pilots granted the re-flight (who
+/// may come from different groups of the round), pilots drawn, who accepted or
+/// declined, and pilots removed again.
 extension ReFlightWholeDraw on ReFlightService {
   /// What a drawn re-flight group of round [roundId] can be made of.
   ///
@@ -163,28 +288,31 @@ extension ReFlightWholeDraw on ReFlightService {
   /// Creates the drawn re-flight [id] of round [roundId], ready to fly, in a
   /// group of its own at the end of the round.
   ///
-  /// [entries] are the pilots listed, in the order the director listed them:
-  /// the group is named after the group of the first pilot granted the
-  /// re-flight. [draws] are all "Add Random" calls made with [seed], those
-  /// whose pilot was removed again included; each is checked to pick the same
-  /// pilot from the pilots who can be drawn now. A group with fewer pilots
-  /// than recommended needs [sizeExceptionConfirmed].
+  /// [history] is everything the director did to the list, from empty, and
+  /// [seed] the seed of its "Add Random" calls. The service plays it through
+  /// ([replayReFlightDraw]), so the pool of every call follows from the
+  /// actions before it; all of them are audited. The group is named after the
+  /// group of the first pilot granted the re-flight in the resulting list. A
+  /// group with fewer pilots than recommended needs [sizeExceptionConfirmed].
+  ///
+  /// The history is what the director's app reports: the service checks that
+  /// it is consistent, not that it happened.
   ///
   /// Idempotent on [id]: repeating the request returns the stored re-flight.
   ///
   /// Throws the errors of `reflyGroup` for every pilot granted the re-flight,
-  /// and `ContestStateError` with `draw_changed` when a call no longer picks
-  /// the same pilot, `group_too_small` for fewer than 2 pilots who fly,
-  /// `size_exception_required`, `pilot_retired`, `not_flying` and
+  /// and `ContestStateError` with `draw_changed` when a call does not pick the
+  /// pilot the history says it did, `group_too_small` for fewer than 2 pilots
+  /// who fly, `size_exception_required`, `pilot_retired`, `not_flying` and
   /// `draw_in_progress`. `ArgumentError` for a blank reason, nobody granted,
-  /// a pilot listed twice or unknown, a size the contest does not allow or
-  /// that does not hold the pilots, or calls that are not numbered from 1.
+  /// an unknown pilot, an action the list does not allow, a pilot without a
+  /// choice, or a size the contest does not allow or that does not hold the
+  /// pilots.
   Future<ReFlight> createRandomDraw(
     Id contestId, {
     required Id id,
     required Id roundId,
-    required List<ReFlightDrawEntry> entries,
-    List<ReFlightDrawCall> draws = const [],
+    required List<ReFlightDrawAction> history,
     required int seed,
     required int requestedGroupSize,
     bool sizeExceptionConfirmed = false,
@@ -204,19 +332,14 @@ extension ReFlightWholeDraw on ReFlightService {
     final live = context.counting(rows);
     final known = await _drawPilots(context, round, live);
 
-    final listed = <Id>{};
-    for (final entry in entries) {
-      if (!known.containsKey(entry.participationId)) {
-        throw ArgumentError.value(
-          entry.participationId.value,
-          'entries',
-          'is not a pilot of the contest',
-        );
-      }
-      if (!listed.add(entry.participationId)) {
-        throw ArgumentError('a pilot is listed once');
-      }
-    }
+    final maximum = _rules.groupCapacity(round, rows);
+    final replayed = replayReFlightDraw(
+      history,
+      pilots: [for (final entry in known.values) entry.pilot],
+      seed: seed,
+      maximumSize: maximum,
+    );
+    final entries = replayed.entries;
     final flying = [
       for (final entry in entries)
         if (entry.choice != ReFlightDrawChoice.declines) entry,
@@ -236,7 +359,6 @@ extension ReFlightWholeDraw on ReFlightService {
       );
     }
     final recommended = _recommendedSize(round, live);
-    final maximum = _rules.groupCapacity(round, rows);
     _requireSize(requestedGroupSize, claimants: flying.length);
     if (requestedGroupSize > maximum) {
       throw ArgumentError.value(
@@ -252,37 +374,6 @@ extension ReFlightWholeDraw on ReFlightService {
         'the group of ${flying.length} does not meet the recommended size of '
             '$recommended; confirm the exception',
       );
-    }
-
-    final candidates = [for (final entry in known.values) entry.pilot];
-    final pools = <List<Id>>[];
-    for (final (index, draw) in draws.indexed) {
-      if (draw.position != index + 1) {
-        throw ArgumentError('the draw calls must be numbered from 1');
-      }
-      final pool = reFlightDrawCandidates(
-        candidates,
-        listed: draw.listed,
-        counted: draw.counted,
-      );
-      if (pool.isEmpty ||
-          reFlightDrawPick(pool, reFlightDrawSeed(seed, draw.position)) !=
-              draw.participationId) {
-        throw ContestStateError(
-          'draw_changed',
-          'the pilots who can be drawn changed since the draw was made',
-        );
-      }
-      pools.add(pool);
-    }
-    for (final entry in entries) {
-      final position = entry.drawPosition;
-      if (position != null &&
-          (position < 1 ||
-              position > draws.length ||
-              draws[position - 1].participationId != entry.participationId)) {
-        throw ArgumentError('a drawn pilot must name the call that drew them');
-      }
     }
 
     final sources = <Id, MatrixAssignment>{};
@@ -442,12 +533,20 @@ extension ReFlightWholeDraw on ReFlightService {
                   'draw_position': entry.drawPosition,
                 },
             ],
+            'history': [
+              for (final action in history)
+                {
+                  'action': action.kind.name,
+                  'pilot': action.participationId.value,
+                  'choice': ?action.choice?.name,
+                },
+            ],
           },
         ),
       );
       // Inside the gate's transaction, like the group itself: a write that
       // fails here keeps nothing at all.
-      for (final (index, draw) in draws.indexed) {
+      for (final pick in replayed.picks) {
         await repository.auditEventRepository.append(
           _audit(
             reFlight,
@@ -457,13 +556,13 @@ extension ReFlightWholeDraw on ReFlightService {
             now: now,
             baseRevision: null,
             detail: {
-              'position': draw.position,
-              'seed': reFlightDrawSeed(seed, draw.position),
+              'position': pick.position,
+              'seed': reFlightDrawSeed(seed, pick.position),
               'base_seed': seed,
               'algorithm_version': reFlightDrawAlgorithmVersion,
-              'pilot': draw.participationId.value,
-              'pool': [for (final pilot in pools[index]) pilot.value],
-              'listed': [for (final pilot in draw.listed) pilot.value],
+              'pilot': pick.participationId.value,
+              'pool': [for (final pilot in pick.pool) pilot.value],
+              'listed': [for (final pilot in pick.listed) pilot.value],
             },
           ),
         );

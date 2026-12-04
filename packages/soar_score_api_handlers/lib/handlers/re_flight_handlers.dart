@@ -134,23 +134,7 @@ void addReFlightRoutes(
       contestId,
       id: body.id,
       roundId: body.roundId,
-      entries: [
-        for (final entry in body.entries)
-          ReFlightDrawEntry(
-            entry.participationId,
-            entry.choice,
-            drawPosition: entry.drawPosition,
-          ),
-      ],
-      draws: [
-        for (final draw in body.draws)
-          ReFlightDrawCall(
-            position: draw.position,
-            participationId: draw.participationId,
-            listed: draw.listed,
-            counted: draw.counted,
-          ),
-      ],
+      history: [for (final action in body.history) action.toAction()],
       seed: body.seed,
       requestedGroupSize: body.requestedGroupSize,
       sizeExceptionConfirmed: body.sizeExceptionConfirmed,

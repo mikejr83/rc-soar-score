@@ -3,54 +3,53 @@ import 'package:soar_score_core/soar_score_core.dart';
 
 part 'create_random_draw_request.g.dart';
 
-/// One pilot listed in a [CreateRandomDrawRequest].
+/// One action of the history of a [CreateRandomDrawRequest].
 @JsonSerializable(checked: true, fieldRename: FieldRename.snake)
 @IdConverter()
-class RandomDrawEntryDto {
-  const RandomDrawEntryDto({
+class RandomDrawActionDto {
+  const RandomDrawActionDto({
+    required this.action,
     required this.participationId,
-    required this.choice,
-    this.drawPosition,
+    this.choice,
   });
 
-  factory RandomDrawEntryDto.fromJson(Map<String, dynamic> json) =>
-      _$RandomDrawEntryDtoFromJson(json);
+  factory RandomDrawActionDto.of(ReFlightDrawAction action) =>
+      RandomDrawActionDto(
+        action: action.kind,
+        participationId: action.participationId,
+        choice: action.choice,
+      );
 
+  factory RandomDrawActionDto.fromJson(Map<String, dynamic> json) =>
+      _$RandomDrawActionDtoFromJson(json);
+
+  final ReFlightDrawActionKind action;
   final Id participationId;
-  final ReFlightDrawChoice choice;
-  final int? drawPosition;
 
-  Map<String, dynamic> toJson() => _$RandomDrawEntryDtoToJson(this);
-}
+  /// Set for [ReFlightDrawActionKind.chose] only.
+  final ReFlightDrawChoice? choice;
 
-/// One "Add Random" call of a [CreateRandomDrawRequest].
-@JsonSerializable(checked: true, fieldRename: FieldRename.snake)
-@IdConverter()
-class RandomDrawCallDto {
-  const RandomDrawCallDto({
-    required this.position,
-    required this.participationId,
-    required this.listed,
-    required this.counted,
-  });
+  ReFlightDrawAction toAction() => switch (action) {
+    ReFlightDrawActionKind.added => ReFlightDrawAction.added(participationId),
+    ReFlightDrawActionKind.drawn => ReFlightDrawAction.drawn(participationId),
+    ReFlightDrawActionKind.chose => ReFlightDrawAction.chose(
+      participationId,
+      choice,
+    ),
+    ReFlightDrawActionKind.removed => ReFlightDrawAction.removed(
+      participationId,
+    ),
+  };
 
-  factory RandomDrawCallDto.fromJson(Map<String, dynamic> json) =>
-      _$RandomDrawCallDtoFromJson(json);
-
-  final int position;
-  final Id participationId;
-  final List<Id> listed;
-  final List<Id> counted;
-
-  Map<String, dynamic> toJson() => _$RandomDrawCallDtoToJson(this);
+  Map<String, dynamic> toJson() => _$RandomDrawActionDtoToJson(this);
 }
 
 /// Body of `POST /api/v1/contests/{id}/re-flights/draw`: creates a drawn
 /// re-flight group of the round [roundId], ready to fly.
 ///
 /// The caller generates [id] (a UUIDv7, the new re-flight's id), so repeating
-/// the request changes nothing more. [entries] are the pilots listed and
-/// [draws] every "Add Random" call made with [seed].
+/// the request changes nothing more. [history] is what was done to the list,
+/// from empty, and [seed] the seed of its "Add Random" calls.
 @JsonSerializable(
   checked: true,
   fieldRename: FieldRename.snake,
@@ -61,11 +60,10 @@ class CreateRandomDrawRequest {
   const CreateRandomDrawRequest({
     required this.id,
     required this.roundId,
-    required this.entries,
+    required this.history,
     required this.seed,
     required this.requestedGroupSize,
     required this.reason,
-    this.draws = const [],
     this.sizeExceptionConfirmed = false,
     this.deviationAcknowledged = false,
   });
@@ -75,8 +73,7 @@ class CreateRandomDrawRequest {
 
   final Id id;
   final Id roundId;
-  final List<RandomDrawEntryDto> entries;
-  final List<RandomDrawCallDto> draws;
+  final List<RandomDrawActionDto> history;
   final int seed;
   final int requestedGroupSize;
   final String reason;

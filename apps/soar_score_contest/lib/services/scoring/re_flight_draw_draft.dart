@@ -58,8 +58,15 @@ class ReFlightDrawDraft {
 
   final List<DraftEntry> entries = [];
 
-  /// Every "Add Random" call, those of pilots removed again included.
-  final List<ReFlightDrawCall> draws = [];
+  /// Everything done to the list, from empty, which is what creating the group
+  /// sends.
+  final List<ReFlightDrawAction> history = [];
+
+  /// The list as the page opened with it.
+  Map<Id, ReFlightDrawChoice?> _opened = const {};
+
+  int get _drawCount =>
+      history.where((a) => a.kind == ReFlightDrawActionKind.drawn).length;
 
   /// The places in the group.
   late int size;
@@ -70,11 +77,24 @@ class ReFlightDrawDraft {
   int get _startingSize =>
       max(ReFlightService.minimumGroupSize, min(recommendedSize, maximumSize));
 
-  /// Whether the director changed anything but the pilot the page opened with.
-  bool changedFrom(int startingEntries) =>
-      entries.length != startingEntries ||
-      draws.isNotEmpty ||
-      size != _startingSize;
+  Map<Id, ReFlightDrawChoice?> get _choices => {
+    for (final e in entries) e.participationId: e.choice,
+  };
+
+  /// Takes the list as it stands for the one the page opened with.
+  void markOpened() => _opened = _choices;
+
+  /// Whether the director changed anything since the page opened: who is
+  /// listed, a choice, a draw (even one removed again) or the size.
+  bool get isChanged {
+    final choices = _choices;
+    return _drawCount > 0 ||
+        size != _startingSize ||
+        choices.length != _opened.length ||
+        choices.entries.any(
+          (e) => !_opened.containsKey(e.key) || _opened[e.key] != e.value,
+        );
+  }
 
   ReFlightDrawPilot? pilot(Id id) => _pilots[id];
 
@@ -156,51 +176,41 @@ class ReFlightDrawDraft {
         grantBlock(entry.participationId) == null;
   }
 
-  void grant(Id id, DraftSource source) =>
-      entries.add(DraftEntry(id, source, choice: ReFlightDrawChoice.granted));
+  void grant(Id id, DraftSource source) {
+    history.add(ReFlightDrawAction.added(id));
+    entries.add(DraftEntry(id, source, choice: ReFlightDrawChoice.granted));
+  }
 
   /// Draws one pilot, or null when the group is full or nobody is left.
   Id? addRandom() {
     final pool = candidates;
     if (isFull || pool.isEmpty) return null;
-    final position = draws.length + 1;
+    final position = _drawCount + 1;
     final picked = reFlightDrawPick(pool, reFlightDrawSeed(seed, position));
-    draws.add(
-      ReFlightDrawCall(
-        position: position,
-        participationId: picked,
-        listed: listed,
-        counted: [for (final e in counted) e.participationId],
-      ),
-    );
+    history.add(ReFlightDrawAction.drawn(picked));
     entries.add(DraftEntry(picked, DraftSource.random, drawPosition: position));
     return picked;
   }
 
   void choose(Id id, ReFlightDrawChoice choice) {
     final at = entries.indexWhere((e) => e.participationId == id);
-    if (at >= 0) entries[at] = entries[at].withChoice(choice);
+    if (at < 0 || entries[at].choice == choice) return;
+    history.add(ReFlightDrawAction.chose(id, choice));
+    entries[at] = entries[at].withChoice(choice);
   }
 
-  void remove(Id id) => entries.removeWhere((e) => e.participationId == id);
+  void remove(Id id) {
+    if (!listed.contains(id)) return;
+    history.add(ReFlightDrawAction.removed(id));
+    entries.removeWhere((e) => e.participationId == id);
+  }
 
   /// Forgets the "Add Random" calls when one of them no longer picks the same
   /// pilot from the pilots who can be drawn now, since the group could not be
   /// created with it. Pilots the director granted or who declined stay listed
   /// as added by hand; the others drawn are removed. True when some were.
   bool dropStaleDraws() {
-    final repeats = draws.every((call) {
-      final pool = reFlightDrawCandidates(
-        pilots,
-        listed: call.listed,
-        counted: call.counted,
-      );
-      return pool.isNotEmpty &&
-          reFlightDrawPick(pool, reFlightDrawSeed(seed, call.position)) ==
-              call.participationId;
-    });
-    if (repeats) return false;
-    draws.clear();
+    if (_repeats()) return false;
     final before = entries.length;
     entries.removeWhere(
       (e) =>
@@ -215,7 +225,40 @@ class ReFlightDrawDraft {
         choice: e.choice,
       );
     }
+    _restartHistory();
     return entries.length < before;
+  }
+
+  /// Whether the history still plays through: every pilot in it is known and
+  /// every "Add Random" call picks the same pilot.
+  bool _repeats() {
+    if (history.any((a) => !_pilots.containsKey(a.participationId))) {
+      return false;
+    }
+    try {
+      replayReFlightDraw(
+        history,
+        pilots: pilots,
+        seed: seed,
+        maximumSize: maximumSize,
+        finished: false,
+      );
+    } on ContestStateError {
+      return false;
+    }
+    return true;
+  }
+
+  /// The history of the list as it stands, with every pilot added by hand.
+  void _restartHistory() {
+    history.clear();
+    for (final e in entries) {
+      history.add(ReFlightDrawAction.added(e.participationId));
+      final choice = e.choice;
+      if (choice != null && choice != ReFlightDrawChoice.granted) {
+        history.add(ReFlightDrawAction.chose(e.participationId, choice));
+      }
+    }
   }
 
   /// Takes a newer reading of the round, keeping what still applies.

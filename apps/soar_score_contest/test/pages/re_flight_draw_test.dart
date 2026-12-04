@@ -187,11 +187,12 @@ void main() {
       expect(sent['deviation_acknowledged'], isTrue);
       expect(sent['size_exception_confirmed'], isFalse);
       expect(sent['reason'], _l10n.reFlyMoveReason);
-      expect((sent['entries'] as List).map((e) => (e as Map)['choice']), [
-        'granted',
-        'accepts',
+      expect((sent['history'] as List).map((a) => (a as Map)['action']), [
+        'added',
+        'drawn',
+        'chose',
       ]);
-      expect((sent['draws'] as List).single, containsPair('position', 1));
+      expect((sent['history'] as List).last, containsPair('choice', 'accepts'));
       expect(
         find.text(_l10n.reFlyCreated(_l10n.reFlightDetailLine('A', 1))),
         findsOneWidget,
@@ -300,6 +301,33 @@ void main() {
       expect(find.text(_l10n.reFlyLeaveTitle), findsOneWidget);
     });
 
+    testWidgets('asks before leaving after the claimant is swapped', (
+      tester,
+    ) async {
+      await pumpScoringPage(tester, _flown(), round: 1, group: 1);
+      await _openFromRow(tester);
+      await _tap(tester, 'draw-remove-Ann Lee');
+      await _add(tester, 'Bo Ray');
+      // The pilot who could have been moved is no longer granted.
+      expect(_key('draw-deviation'), findsNothing);
+      await _tap(tester, 'wizard-back');
+
+      expect(find.text(_l10n.reFlyLeaveTitle), findsOneWidget);
+    });
+
+    testWidgets('leaves at once when the list is back as it opened', (
+      tester,
+    ) async {
+      await pumpScoringPage(tester, _flown(), round: 1, group: 1);
+      await _openFromRow(tester);
+      await _tap(tester, 'draw-remove-Ann Lee');
+      await _add(tester, 'Ann Lee');
+      await _tap(tester, 'wizard-back');
+
+      expect(find.text(_l10n.reFlyLeaveTitle), findsNothing);
+      expect(find.text(_l10n.reFlySelectionTitle), findsNothing);
+    });
+
     testWidgets('keeps the group when the server refuses', (tester) async {
       final server = _flown()..drawStatus = 409;
       await pumpScoringPage(tester, server, round: 1, group: 1);
@@ -377,8 +405,13 @@ void main() {
       await _tap(tester, 'draw-choice-$again-accepts');
       await _tap(tester, 'wizard-primary');
 
-      final calls = server.drawRequests.last['draws'] as List;
-      expect(calls.single, containsPair('position', 1));
+      // The history starts again from the pilots still listed.
+      expect(
+        (server.drawRequests.last['history'] as List).map(
+          (a) => (a as Map)['action'],
+        ),
+        ['added', 'drawn', 'chose'],
+      );
     });
 
     testWidgets('retries an unreachable server with the same id', (

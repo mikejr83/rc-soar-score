@@ -72,22 +72,8 @@ void main() {
       CreateRandomDrawRequest(
         id: Id.create(),
         roundId: round.id,
-        entries: [
-          for (final e in draft.entries)
-            RandomDrawEntryDto(
-              participationId: e.participationId,
-              choice: e.choice!,
-              drawPosition: e.drawPosition,
-            ),
-        ],
-        draws: [
-          for (final c in draft.draws)
-            RandomDrawCallDto(
-              position: c.position,
-              participationId: c.participationId,
-              listed: c.listed.toList(),
-              counted: c.counted.toList(),
-            ),
+        history: [
+          for (final action in draft.history) RandomDrawActionDto.of(action),
         ],
         seed: draft.seed,
         requestedGroupSize: draft.size,

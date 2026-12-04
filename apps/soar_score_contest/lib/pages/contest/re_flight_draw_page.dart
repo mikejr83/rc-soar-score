@@ -88,7 +88,6 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
   /// One id for the page's life, so a repeated Create cannot make two groups.
   final Id _reFlightId = Id.create();
   late final int _seed = (widget.newSeed ?? MatrixService.secureSeed)();
-  int _startingEntries = 0;
   bool _creating = false;
   ApiFailure? _failure;
 
@@ -136,9 +135,19 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
     final draft = _draft;
     if (_done || draft == null) return false;
     return _creating ||
-        draft.changedFrom(_startingEntries) ||
-        draft.entries.any((e) => e.choice != ReFlightDrawChoice.granted) ||
+        draft.isChanged ||
+        _deviationAccepted ||
+        draft.exceptionConfirmed ||
         _reason.text != _defaultReason;
+  }
+
+  /// Whether the pilot of the row menu, who could have been moved, is still
+  /// granted the re-flight, so drawing a group needs acknowledging.
+  bool get _deviates {
+    final draft = _draft;
+    return _moveGroup != null &&
+        draft != null &&
+        draft.granted.any((e) => e.participationId.value == widget.pilot);
   }
 
   /// A pending Create holds the page: the director has to learn whether the
@@ -195,7 +204,7 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
             moveGroup = await _moveTarget(data, round, selected);
           }
         }
-        _startingEntries = draft.entries.length;
+        draft.markOpened();
       } else {
         draft.update(
           recommended: view.recommendedSize,
@@ -277,29 +286,15 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
         CreateRandomDrawRequest(
           id: _reFlightId,
           roundId: round.id,
-          entries: [
-            for (final entry in draft.entries)
-              RandomDrawEntryDto(
-                participationId: entry.participationId,
-                choice: entry.choice!,
-                drawPosition: entry.drawPosition,
-              ),
-          ],
-          draws: [
-            for (final call in draft.draws)
-              RandomDrawCallDto(
-                position: call.position,
-                participationId: call.participationId,
-                listed: call.listed.toList(),
-                counted: call.counted.toList(),
-              ),
+          history: [
+            for (final action in draft.history) RandomDrawActionDto.of(action),
           ],
           seed: draft.seed,
           requestedGroupSize: draft.size,
           sizeExceptionConfirmed:
               draft.needsException && draft.exceptionConfirmed,
           reason: _reason.text.trim(),
-          deviationAcknowledged: _moveGroup != null && _deviationAccepted,
+          deviationAcknowledged: _deviates && _deviationAccepted,
         ),
       );
       if (!mounted) return;
@@ -425,7 +420,7 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
                       ),
                     ],
                     _offlineBanner(words),
-                    if (_moveGroup != null) ...[
+                    if (_deviates) ...[
                       const SizedBox(height: 16),
                       _deviation(words, data, draft),
                     ],
@@ -507,7 +502,7 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
     if (draft.needsException && !draft.exceptionConfirmed) {
       return show(words.reFlyDrawBlockedSmall, _exceptionKey);
     }
-    if (_moveGroup != null && !_deviationAccepted) {
+    if (_deviates && !_deviationAccepted) {
       return show(words.reFlyDrawBlockedDeviation, _deviationKey);
     }
     return null;
