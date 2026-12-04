@@ -13,7 +13,10 @@ import 'package:soar_score_core/soar_score_core.dart';
 /// - `GET /contests/{id}/re-flights` lists every re-flight of the contest,
 ///   cancelled ones included;
 /// - `POST /contests/{id}/re-flights/group` re-flies a whole group, creating
-///   the re-flight ready to fly.
+///   the re-flight ready to fly;
+/// - `GET /contests/{id}/re-flights/move-targets?assignment_id=…` lists the
+///   groups a pilot could fly a re-flight in;
+/// - `POST /contests/{id}/re-flights/move` awards a re-flight in one of them.
 ///
 /// The handlers only translate between HTTP and [ReFlightService].
 void addReFlightRoutes(
@@ -34,6 +37,63 @@ void addReFlightRoutes(
     return jsonResponse(<String, dynamic>{
       're_flights': [for (final reFlight in reFlights) reFlight.toJson()],
     });
+  });
+
+  router.get('/contests/<id>/re-flights/move-targets', (
+    Request request,
+    String id,
+  ) async {
+    final contestId = Id.parse(id);
+    await requireContestDirector(request, repository, contestId);
+    final assignmentId = request.url.queryParameters['assignment_id'];
+    if (assignmentId == null) {
+      throw ArgumentError('assignment_id is required');
+    }
+    final targets = await service.moveTargets(
+      contestId,
+      Id.parse(assignmentId),
+    );
+    return jsonResponse(<String, dynamic>{
+      'targets': [
+        for (final target in targets)
+          ReFlightMoveTargetView(
+            group: target.group,
+            fit: target.fit,
+            code: target.code,
+            pilots: target.pilots,
+            capacity: target.capacity,
+            freeLanes: target.freeLanes,
+          ).toJson(),
+      ],
+    });
+  });
+
+  router.post('/contests/<id>/re-flights/move', (
+    Request request,
+    String id,
+  ) async {
+    final principal = requirePrincipal(request);
+    final contestId = Id.parse(id);
+    await requireContestDirector(request, repository, contestId);
+    final body = await readJsonBody(request, MoveReFlightRequest.fromJson);
+
+    final lane = body.lane;
+    final reFlight = await service.moveToGroup(
+      contestId,
+      id: body.id,
+      sourceAssignmentIds: [body.sourceAssignmentId],
+      targetGroup: body.targetGroup,
+      lanes: lane == null ? const {} : {body.sourceAssignmentId: lane},
+      reason: body.reason,
+      allowNotIdeal: body.allowNotIdeal,
+      actorId: principal.accountId,
+      metadata: writeMetadata(principal),
+    );
+    await recalculationService.recalculateAfterEntry(
+      contestId,
+      cause: 'a re-flight',
+    );
+    return jsonResponse(reFlight.toJson(), statusCode: 201);
   });
 
   router.post('/contests/<id>/re-flights/group', (

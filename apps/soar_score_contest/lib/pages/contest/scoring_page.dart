@@ -16,9 +16,11 @@ import '../../services/scoring/score_preview.dart';
 import '../../services/scoring/scoring_controller.dart';
 import '../../services/scoring/scoring_row.dart';
 import '../../services/sync/app_sync.dart';
+import '../../services/workspace/next_step/next_step_text.dart';
 import '../../widgets/contest_scope.dart';
 import '../../widgets/page_states/page_states.dart';
 import '../../services/scoring/retire_impact.dart';
+import '../../widgets/scoring/group_name.dart';
 import '../../widgets/scoring/penalty_removal_dialog.dart';
 import '../../widgets/scoring/retire_pilot_dialog.dart';
 import '../../widgets/scoring/score_check_panel.dart';
@@ -32,6 +34,7 @@ import '../../widgets/scoring/scoring_context_strip.dart';
 import '../../widgets/scoring/scoring_toolbar.dart';
 import '../../widgets/scoring/confirm_zeros_dialog.dart';
 import '../../widgets/scoring/refly_group_dialog.dart';
+import '../../widgets/scoring/refly_move_dialog.dart';
 import '../../widgets/scoring/unsaved_edits_dialog.dart';
 import '../../widgets/unsaved_changes_guard.dart';
 import '../../widgets/sync/reload_on_sync.dart';
@@ -108,7 +111,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     )..addListener(_changed);
     widget.guard?.attach(
       _confirmLeave,
-      hasChanges: () => _controller?.hasUnsaved ?? false,
+      hasChanges: () => _moving || (_controller?.hasUnsaved ?? false),
     );
     _controller!.load();
   }
@@ -236,8 +239,16 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     }
   }
 
+  /// Whether a re-flight move waits for its answer.
+  bool _moving = false;
+
   Future<bool> _confirmLeave() async {
     if (_controller == null || !mounted) return true;
+    // The director has to learn whether the pilot was moved.
+    if (_moving) {
+      _say(AppLocalizations.of(context).reFlyStillMoving);
+      return false;
+    }
     return _resolveUnsaved();
   }
 
@@ -261,6 +272,34 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     if (!await askReFlyGroup(context) || !mounted) return;
     // The route's onExit asks about unsaved rows before the page changes.
     context.go(contestReFlightPath(widget.contestId, round, group));
+  }
+
+  /// Moves the pilot of [row] into another group of the round to fly again,
+  /// and opens that group.
+  Future<void> _selectReFlight(ScoringRow row) async {
+    final c = _controller!;
+    // The page changes group afterwards, so typed rows are settled first.
+    if (!await _resolveUnsaved() || !mounted) return;
+    final data = c.data!;
+    final round = data.roundByOrdinal(c.round)!;
+    final result = await showReFlightMoveDialog(
+      context,
+      client: c.client,
+      data: data,
+      round: round,
+      row: row,
+      onPending: (pending) => _moving = pending,
+    );
+    if (result == null || !mounted) return;
+    await c.refresh();
+    final moved = result.reFlight;
+    if (moved == null || !mounted) return;
+    await _go(round.ordinal, moved.flownGroup);
+    if (!mounted) return;
+    _say(
+      AppLocalizations.of(context)
+          .reFlyMoveDone(row.pilot.name, NextStepText.group(moved.flownGroup)),
+    );
   }
 
   Future<void> _save(ScoringRow row) async {
@@ -828,6 +867,20 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
       findings: c.check?.of(row.id.value).toList() ?? const [],
       theirs: save.kind == RowSaveKind.stale ? c.theirsOf(row.id) : null,
       retireBlocked: c.retireBlocked,
+      reFlyBlocked: data.reFlyRowBlock(
+        data.roundByOrdinal(c.round)!,
+        c.group,
+        row,
+      ),
+      movedFrom: switch (data.movedFrom(row.assignment)) {
+        null => null,
+        final source => scoringGroupName(
+          AppLocalizations.of(context),
+          data,
+          data.roundByOrdinal(c.round)!,
+          source.group,
+        ),
+      },
       markSkip: row.isAutomaticUnconfirmed
           ? c.confirmAutomaticSkip(row)
           : c.markOfficialSkip(row),
@@ -845,6 +898,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
         onDiscard: () => _discardScore(row),
         onRetire: () => _retire(row),
         onReinstate: () => _reinstate(row),
+        onSelectReFlight: () => _selectReFlight(row),
         onReFlightDetails: row.reFlight == null
             ? null
             : () => _showReFlightDetails(row),

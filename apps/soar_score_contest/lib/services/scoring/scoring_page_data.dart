@@ -45,6 +45,21 @@ enum ReFlyBlock {
   scoresLocked,
 }
 
+/// Why one pilot cannot be selected for a re-flight.
+enum ReFlyRowBlock {
+  contestCompleted,
+  administrationLocked,
+  locked,
+  retired,
+
+  /// Another flight that stands already re-flies this one.
+  alreadyGranted,
+
+  /// No pilot of the group has a score yet.
+  notFlown,
+  scoreLocked,
+}
+
 /// Everything the scoring page shows about one contest: the matrix page's
 /// data, plus the scores, the landing table and the contest's entry settings.
 class ScoringPageData {
@@ -188,6 +203,43 @@ class ScoringPageData {
   /// server refuses a locked claimant).
   bool canClaimReFlight(ScoringRow row) =>
       !row.retired && !row.isLocked && !isReFlown(row.assignment);
+
+  /// Why the pilot of [row], in [group] of [round], cannot be selected for a
+  /// re-flight, or null when they can.
+  ReFlyRowBlock? reFlyRowBlock(Round round, int group, ScoringRow row) {
+    switch (block(round, group)) {
+      case EntryBlock.contestCompleted:
+        return ReFlyRowBlock.contestCompleted;
+      case EntryBlock.administrationLocked:
+        return ReFlyRowBlock.administrationLocked;
+      case EntryBlock.roundLocked || EntryBlock.groupLocked:
+        return ReFlyRowBlock.locked;
+      case null:
+    }
+    if (row.retired) return ReFlyRowBlock.retired;
+    if (isReFlown(row.assignment)) return ReFlyRowBlock.alreadyGranted;
+    if (!rowsOf(round, group).any((r) => r.isEntered)) {
+      return ReFlyRowBlock.notFlown;
+    }
+    if (row.isLocked) return ReFlyRowBlock.scoreLocked;
+    return null;
+  }
+
+  /// The flight [assignment] was moved from for a re-flight, or null when it
+  /// is not the flight of a pilot moved into a group.
+  MatrixAssignment? movedFrom(MatrixAssignment assignment) {
+    final moved = reFlights.any(
+      (r) =>
+          r.id == assignment.reFlightId &&
+          r.type == ReFlightType.moveToGroup &&
+          r.status != ReFlightStatus.cancelled,
+    );
+    if (!moved) return null;
+    for (final other in matrix.assignments) {
+      if (other.id == assignment.sourceAssignmentId) return other;
+    }
+    return null;
+  }
 
   RoundGroup? groupOf(Round round, int number) {
     for (final group in matrix.groups) {

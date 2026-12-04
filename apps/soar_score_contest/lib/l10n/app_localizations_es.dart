@@ -5113,6 +5113,82 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reFlyLoading => 'Cargando el grupo…';
 
   @override
+  String reFlyMoveBody(String name, int round) {
+    return '$name volverá a volar en el grupo que elijas, dentro de la ronda $round. Solo se listan los grupos que no han volado.';
+  }
+
+  @override
+  String get reFlyMoveConfirm => 'Mover piloto';
+
+  @override
+  String reFlyMoveDone(String name, String group) {
+    return '$name movido al Grupo $group para un re-vuelo.';
+  }
+
+  @override
+  String get reFlyMoveFailedTitle => 'El piloto no fue movido';
+
+  @override
+  String reFlyMoveFull(int count, int max) {
+    return 'Completo: $count de $max plazas ocupadas';
+  }
+
+  @override
+  String get reFlyMoveGroupLabel => 'Grupo';
+
+  @override
+  String reFlyMoveGroupOption(String group) {
+    return 'Grupo $group';
+  }
+
+  @override
+  String get reFlyMoveHelp =>
+      'Los grupos marcados como No ideal aún pueden ser elegidos.';
+
+  @override
+  String get reFlyMoveLaneLabel => 'Carril';
+
+  @override
+  String get reFlyMoveLoadFailed => 'No se pudieron cargar los grupos';
+
+  @override
+  String get reFlyMoveLoading => 'Buscando grupos';
+
+  @override
+  String reFlyMoveNone(String name) {
+    return 'Ningún grupo en esta ronda puede aceptar a $name para un re-vuelo.';
+  }
+
+  @override
+  String get reFlyMoveNotIdeal => 'No ideal';
+
+  @override
+  String reFlyMovePlaces(int count, int max) {
+    return '$count de $max plazas ocupadas · no ha volado';
+  }
+
+  @override
+  String get reFlyMoveReason => 'Re-vuelo concedido';
+
+  @override
+  String reFlyMoveTeammate(String names) {
+    return 'Compañero en este grupo: $names';
+  }
+
+  @override
+  String get reFlyMoveTitle => 'Selecciona el grupo';
+
+  @override
+  String reFlyMoveWhy(String reason) {
+    return 'No ideal: $reason';
+  }
+
+  @override
+  String reFlyMovedMark(String group) {
+    return 'Re-vuelo desde el Grupo $group';
+  }
+
+  @override
   String get reFlyNoteAdminLocked => 'Desbloquee primero la administración';
 
   @override
@@ -5162,6 +5238,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Retirado, por lo que no se puede conceder re-vuelo';
 
   @override
+  String get reFlyRowMenu => 'Seleccionar para re-vuelo…';
+
+  @override
+  String get reFlyRowNoteGranted => 'Re-vuelo ya concedido';
+
+  @override
+  String get reFlyRowNoteScoreLocked =>
+      'Desbloquea primero la puntuación del piloto';
+
+  @override
   String get reFlyScoreLockedNote =>
       'Puntuación bloqueada. Desbloquéala para conceder un re-vuelo';
 
@@ -5171,6 +5257,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reFlyStillCreating =>
       'El grupo aún se está creando. Espera a que termine.';
+
+  @override
+  String get reFlyStillMoving =>
+      'El piloto aún está siendo movido. Espera a que termine.';
 
   @override
   String get reFlyTryAgain => 'Intentar de nuevo';

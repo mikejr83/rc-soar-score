@@ -5066,6 +5066,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reFlyLoading => 'Loading the group…';
 
   @override
+  String reFlyMoveBody(String name, int round) {
+    return '$name will fly again in the group you choose, within round $round. Only groups that haven’t flown are listed.';
+  }
+
+  @override
+  String get reFlyMoveConfirm => 'Move pilot';
+
+  @override
+  String reFlyMoveDone(String name, String group) {
+    return '$name moved to Group $group for a re-flight.';
+  }
+
+  @override
+  String get reFlyMoveFailedTitle => 'The pilot wasn’t moved';
+
+  @override
+  String reFlyMoveFull(int count, int max) {
+    return 'Full: $count of $max places taken';
+  }
+
+  @override
+  String get reFlyMoveGroupLabel => 'Group';
+
+  @override
+  String reFlyMoveGroupOption(String group) {
+    return 'Group $group';
+  }
+
+  @override
+  String get reFlyMoveHelp => 'Groups marked Not ideal can still be chosen.';
+
+  @override
+  String get reFlyMoveLaneLabel => 'Lane';
+
+  @override
+  String get reFlyMoveLoadFailed => 'The groups couldn’t be loaded';
+
+  @override
+  String get reFlyMoveLoading => 'Looking for groups';
+
+  @override
+  String reFlyMoveNone(String name) {
+    return 'No group in this round can take $name for a re-flight.';
+  }
+
+  @override
+  String get reFlyMoveNotIdeal => 'Not ideal';
+
+  @override
+  String reFlyMovePlaces(int count, int max) {
+    return '$count of $max places taken · hasn’t flown';
+  }
+
+  @override
+  String get reFlyMoveReason => 'Re-flight granted';
+
+  @override
+  String reFlyMoveTeammate(String names) {
+    return 'Teammate in this group: $names';
+  }
+
+  @override
+  String get reFlyMoveTitle => 'Select the group';
+
+  @override
+  String reFlyMoveWhy(String reason) {
+    return 'Not ideal: $reason';
+  }
+
+  @override
+  String reFlyMovedMark(String group) {
+    return 'Re-Flight from Group $group';
+  }
+
+  @override
   String get reFlyNoteAdminLocked => 'Unlock administration first';
 
   @override
@@ -5113,6 +5188,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reFlyRetiredNote => 'Retired, so no re-flight can be granted';
 
   @override
+  String get reFlyRowMenu => 'Select for Re-flight…';
+
+  @override
+  String get reFlyRowNoteGranted => 'Re-Flight already granted';
+
+  @override
+  String get reFlyRowNoteScoreLocked => 'Unlock the pilot’s score first';
+
+  @override
   String get reFlyScoreLockedNote =>
       'Score locked. Unlock it to grant a re-flight';
 
@@ -5122,6 +5206,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reFlyStillCreating =>
       'The group is still being created. Wait for it to finish.';
+
+  @override
+  String get reFlyStillMoving =>
+      'The pilot is still being moved. Wait for it to finish.';
 
   @override
   String get reFlyTryAgain => 'Try again';

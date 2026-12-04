@@ -142,6 +142,45 @@ void _tests(SliceBackend backend) {
     expect(flights, hasLength(groupOne().length));
   });
 
+  test('lists the groups a pilot can move to and moves once', () async {
+    final source = groupOne().first;
+    final targetsPath =
+        '/contests/$_contestId/re-flights/move-targets'
+        '?assignment_id=${source['id']}';
+    final listed = await api.expectOk('GET', targetsPath);
+    final targets = (listed['targets']! as List).cast<Map<String, Object?>>();
+    expect(targets.map((t) => t['group']), [1, 2]);
+    expect(targets[0]['fit'], 'blocked');
+    // The other group is as large as the draw made any group.
+    expect(targets[1]['fit'], 'notIdeal');
+    expect(targets[1]['code'], 'group_full');
+    expect(targets[1]['pilots'], 2);
+    expect(targets[1]['capacity'], 2);
+
+    const id = '019c0000-0000-7000-8000-000000000711';
+    final path = '/contests/$_contestId/re-flights/move';
+    final body = <String, Object?>{
+      'id': id,
+      'source_assignment_id': source['id'],
+      'target_group': 2,
+      'reason': 'Mid-air',
+    };
+    expect((await api.send('POST', path, body: body)).status, 409);
+
+    final accepted = {...body, 'allow_not_ideal': true};
+    final created = await api.expectOk(
+      'POST',
+      path,
+      status: 201,
+      body: accepted,
+    );
+    expect(created['type'], 'MoveToGroup');
+    expect(created['flown_group'], 2);
+    await api.expectOk('POST', path, status: 201, body: accepted);
+    final list = await api.expectOk('GET', '/contests/$_contestId/re-flights');
+    expect(list['re_flights'], hasLength(1));
+  });
+
   test('refuses a pilot of another group and a blank reason', () async {
     final path = '/contests/$_contestId/re-flights/group';
     final other = assignments.firstWhere(

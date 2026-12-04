@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../dto/re_fly_group_request.dart';
+import '../dto/re_flight_move_target_view.dart';
 import '../dto/activate_installation_request.dart';
 import '../dto/add_model_link_request.dart';
 import '../dto/account_participation_dto.dart';
@@ -32,6 +33,7 @@ import '../dto/local_account_claim_dto.dart';
 import '../dto/late_add_request.dart';
 import '../dto/matrix_revision_summary.dart';
 import '../dto/move_assignment_request.dart';
+import '../dto/move_re_flight_request.dart';
 import '../dto/participant_entry_dto.dart';
 import '../dto/participant_invitation_dto.dart';
 import '../dto/participant_overview_dto.dart';
@@ -1473,6 +1475,36 @@ class ApiClient {
   /// and returns the re-flight, ready to fly.
   Future<ReFlight> reFlyGroup(Id id, ReFlyGroupRequest request) async {
     final uri = _resolve('/api/v1/contests/${id.value}/re-flights/group');
+    final response = await _send('POST', uri, body: request.toJson());
+    return _decode<ReFlight>(response, uri, ReFlight.fromJson);
+  }
+
+  /// `GET /api/v1/contests/{id}/re-flights/move-targets` — the regular
+  /// groups of the round of [assignmentId], as places for that pilot to fly a
+  /// re-flight.
+  Future<List<ReFlightMoveTargetView>> reFlightMoveTargets(
+    Id id,
+    Id assignmentId,
+  ) async {
+    final uri = _resolve(
+      '/api/v1/contests/${id.value}/re-flights/move-targets'
+      '?assignment_id=${assignmentId.value}',
+    );
+    final response = await _send('GET', uri);
+    return _decode<List<ReFlightMoveTargetView>>(
+      response,
+      uri,
+      (json) => [
+        for (final item in json['targets'] as List<dynamic>)
+          ReFlightMoveTargetView.fromJson(item as Map<String, dynamic>),
+      ],
+    );
+  }
+
+  /// `POST /api/v1/contests/{id}/re-flights/move` — awards a re-flight in
+  /// another group of the round and returns the re-flight, ready to fly.
+  Future<ReFlight> reFlyMove(Id id, MoveReFlightRequest request) async {
+    final uri = _resolve('/api/v1/contests/${id.value}/re-flights/move');
     final response = await _send('POST', uri, body: request.toJson());
     return _decode<ReFlight>(response, uri, ReFlight.fromJson);
   }

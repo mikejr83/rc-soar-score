@@ -112,6 +112,23 @@ void _tests(SliceBackend backend) {
     );
     await api.expectForeignDenied(
       outsider,
+      'GET',
+      '/contests/$_contestId/re-flights/move-targets'
+          '?assignment_id=019c0000-0000-7000-8000-000000000604',
+    );
+    await api.expectForeignDenied(
+      outsider,
+      'POST',
+      '/contests/$_contestId/re-flights/move',
+      body: {
+        'id': '019c0000-0000-7000-8000-000000000605',
+        'source_assignment_id': '019c0000-0000-7000-8000-000000000604',
+        'target_group': 2,
+        'reason': 'Mid-air',
+      },
+    );
+    await api.expectForeignDenied(
+      outsider,
       'POST',
       '/contests/$_contestId/matrix/draws',
       body: {

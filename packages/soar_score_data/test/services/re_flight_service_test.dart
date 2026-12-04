@@ -311,6 +311,9 @@ void _tests(Backend backend) {
         expect(targets[big - 1].fit, ReFlightMoveFit.blocked);
         expect(targets[big - 1].code, 'already_in_group');
         expect(targets[small - 1].fit, ReFlightMoveFit.open);
+        expect(targets[small - 1].pilots, 2);
+        expect(targets[small - 1].capacity, 3);
+        expect(targets[small - 1].freeLanes, isNull);
         final other = (await groupOf(small)).first;
         final back = await service.moveTargets(contestId, other.id);
         expect(back[big - 1].fit, ReFlightMoveFit.notIdeal);
@@ -889,8 +892,16 @@ void _tests(Backend backend) {
               metadata: meta(),
             );
 
+        Future<ReFlightMoveTarget> offered() async =>
+            (await service.moveTargets(contestId, members[1].id))[small - 1];
+
+        expect((await offered()).freeLanes, [free]);
         final first = await moveInto(members[0]);
         await expectRefused(moveInto(members[1]), 'lane_taken');
+        final none = await offered();
+        expect(none.fit, ReFlightMoveFit.blocked);
+        expect(none.code, 'lane_taken');
+        expect(none.freeLanes, isEmpty);
         await service.cancel(
           contestId,
           first.id,
@@ -898,6 +909,7 @@ void _tests(Backend backend) {
           actorId: actor,
           metadata: meta(),
         );
+        expect((await offered()).freeLanes, [free]);
         final second = await moveInto(members[1]);
 
         expect(second.flownGroup, small);

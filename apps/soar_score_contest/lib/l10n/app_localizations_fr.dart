@@ -5124,6 +5124,82 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reFlyLoading => 'Chargement du groupe…';
 
   @override
+  String reFlyMoveBody(String name, int round) {
+    return '$name volera à nouveau dans le groupe de votre choix, au sein du tour $round. Seuls les groupes qui n\'ont pas encore volé sont listés.';
+  }
+
+  @override
+  String get reFlyMoveConfirm => 'Déplacer le pilote';
+
+  @override
+  String reFlyMoveDone(String name, String group) {
+    return '$name a été déplacé vers le groupe $group pour un re-vol.';
+  }
+
+  @override
+  String get reFlyMoveFailedTitle => 'Le pilote n\'a pas été déplacé';
+
+  @override
+  String reFlyMoveFull(int count, int max) {
+    return 'Complet : $count sur $max places occupées';
+  }
+
+  @override
+  String get reFlyMoveGroupLabel => 'Groupe';
+
+  @override
+  String reFlyMoveGroupOption(String group) {
+    return 'Groupe $group';
+  }
+
+  @override
+  String get reFlyMoveHelp =>
+      'Les groupes marqués « Pas idéal » peuvent tout de même être choisis.';
+
+  @override
+  String get reFlyMoveLaneLabel => 'Couloir';
+
+  @override
+  String get reFlyMoveLoadFailed => 'Les groupes n\'ont pas pu être chargés';
+
+  @override
+  String get reFlyMoveLoading => 'Recherche des groupes';
+
+  @override
+  String reFlyMoveNone(String name) {
+    return 'Aucun groupe dans ce tour ne peut accueillir $name pour un re-vol.';
+  }
+
+  @override
+  String get reFlyMoveNotIdeal => 'Pas idéal';
+
+  @override
+  String reFlyMovePlaces(int count, int max) {
+    return '$count sur $max places occupées · n\'a pas volé';
+  }
+
+  @override
+  String get reFlyMoveReason => 'Re-vol accordé';
+
+  @override
+  String reFlyMoveTeammate(String names) {
+    return 'Coéquipier dans ce groupe : $names';
+  }
+
+  @override
+  String get reFlyMoveTitle => 'Sélectionner le groupe';
+
+  @override
+  String reFlyMoveWhy(String reason) {
+    return 'Pas idéal : $reason';
+  }
+
+  @override
+  String reFlyMovedMark(String group) {
+    return 'Re-vol depuis le groupe $group';
+  }
+
+  @override
   String get reFlyNoteAdminLocked => 'Déverrouillez d\'abord l\'administration';
 
   @override
@@ -5173,6 +5249,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Retiré, donc aucun re-vol ne peut être accordé';
 
   @override
+  String get reFlyRowMenu => 'Sélectionner pour un re-vol…';
+
+  @override
+  String get reFlyRowNoteGranted => 'Re-vol déjà accordé';
+
+  @override
+  String get reFlyRowNoteScoreLocked =>
+      'Déverrouiller d\'abord le score du pilote';
+
+  @override
   String get reFlyScoreLockedNote =>
       'Score verrouillé. Déverrouillez-le pour accorder un re-vol';
 
@@ -5182,6 +5268,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reFlyStillCreating =>
       'Le groupe est toujours en cours de création. Attendez qu\'il soit terminé.';
+
+  @override
+  String get reFlyStillMoving =>
+      'Le déplacement du pilote est toujours en cours. Attendez qu\'il se termine.';
 
   @override
   String get reFlyTryAgain => 'Réessayer';

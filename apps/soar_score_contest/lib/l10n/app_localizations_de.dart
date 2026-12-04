@@ -5121,6 +5121,82 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reFlyLoading => 'Gruppe wird geladen…';
 
   @override
+  String reFlyMoveBody(String name, int round) {
+    return '$name fliegt noch einmal in der gewählten Gruppe, innerhalb von Runde $round. Nur Gruppen, die noch nicht geflogen sind, werden aufgelistet.';
+  }
+
+  @override
+  String get reFlyMoveConfirm => 'Pilot verschieben';
+
+  @override
+  String reFlyMoveDone(String name, String group) {
+    return '$name wurde für eine Wiederholung in Gruppe $group verschoben.';
+  }
+
+  @override
+  String get reFlyMoveFailedTitle => 'Der Pilot wurde nicht verschoben';
+
+  @override
+  String reFlyMoveFull(int count, int max) {
+    return 'Voll: $count von $max Plätzen belegt';
+  }
+
+  @override
+  String get reFlyMoveGroupLabel => 'Gruppe';
+
+  @override
+  String reFlyMoveGroupOption(String group) {
+    return 'Gruppe $group';
+  }
+
+  @override
+  String get reFlyMoveHelp =>
+      'Gruppen, die als „Nicht ideal“ markiert sind, können dennoch ausgewählt werden.';
+
+  @override
+  String get reFlyMoveLaneLabel => 'Bahn';
+
+  @override
+  String get reFlyMoveLoadFailed => 'Die Gruppen konnten nicht geladen werden';
+
+  @override
+  String get reFlyMoveLoading => 'Gruppen werden gesucht';
+
+  @override
+  String reFlyMoveNone(String name) {
+    return 'Keine Gruppe in dieser Runde kann $name für eine Wiederholung aufnehmen.';
+  }
+
+  @override
+  String get reFlyMoveNotIdeal => 'Nicht ideal';
+
+  @override
+  String reFlyMovePlaces(int count, int max) {
+    return '$count von $max Plätzen belegt · noch nicht geflogen';
+  }
+
+  @override
+  String get reFlyMoveReason => 'Wiederholung gewährt';
+
+  @override
+  String reFlyMoveTeammate(String names) {
+    return 'Teammitglied in dieser Gruppe: $names';
+  }
+
+  @override
+  String get reFlyMoveTitle => 'Gruppe auswählen';
+
+  @override
+  String reFlyMoveWhy(String reason) {
+    return 'Nicht ideal: $reason';
+  }
+
+  @override
+  String reFlyMovedMark(String group) {
+    return 'Wiederholung aus Gruppe $group';
+  }
+
+  @override
   String get reFlyNoteAdminLocked => 'Verwaltung zuerst entsperren';
 
   @override
@@ -5169,6 +5245,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ausgeschieden, daher kann keine Wiederholung gewährt werden';
 
   @override
+  String get reFlyRowMenu => 'Für Wiederholung auswählen…';
+
+  @override
+  String get reFlyRowNoteGranted => 'Wiederholung bereits gewährt';
+
+  @override
+  String get reFlyRowNoteScoreLocked =>
+      'Erst die Punktzahl des Piloten entsperren';
+
+  @override
   String get reFlyScoreLockedNote =>
       'Punktzahl gesperrt. Entsperren, um eine Wiederholung zu gewähren';
 
@@ -5178,6 +5264,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reFlyStillCreating =>
       'Die Gruppe wird noch erstellt. Warten Sie, bis der Vorgang abgeschlossen ist.';
+
+  @override
+  String get reFlyStillMoving =>
+      'Der Pilot wird noch verschoben. Warten Sie, bis der Vorgang abgeschlossen ist.';
 
   @override
   String get reFlyTryAgain => 'Erneut versuchen';

@@ -56,7 +56,20 @@ enum ReFlightMoveFit {
 
 /// One group of a round as a place to move a pilot to for a re-flight.
 class ReFlightMoveTarget {
-  const ReFlightMoveTarget(this.group, this.fit, [this.code, this.message]);
+  const ReFlightMoveTarget(this.group, this.fit, [this.code, this.message])
+    : pilots = 0,
+      capacity = 0,
+      freeLanes = null;
+
+  const ReFlightMoveTarget._(
+    this.group,
+    this.fit, {
+    this.code,
+    this.message,
+    required this.pilots,
+    required this.capacity,
+    this.freeLanes,
+  });
 
   final int group;
   final ReFlightMoveFit fit;
@@ -67,6 +80,15 @@ class ReFlightMoveTarget {
   /// `group_already_flown`.
   final String? code;
   final String? message;
+
+  /// How many pilots fly the group, and how many it holds. Both are 0 when
+  /// the claimant cannot be moved anywhere.
+  final int pilots;
+  final int capacity;
+
+  /// The lanes of the group nobody holds, in order; null in a contest without
+  /// lanes.
+  final List<int>? freeLanes;
 }
 
 /// Awards re-flights and keeps them in step with the flights that make them
@@ -331,7 +353,9 @@ class ReFlightService {
 
   /// The groups of the round of [sourceAssignmentId] as places to move that
   /// pilot to, in group order: which are open, which are not ideal and which
-  /// are blocked. Only regular groups are offered.
+  /// are blocked. Only regular groups are offered. In a contest with lanes a
+  /// group with no free lane is blocked (`lane_taken`), since a move needs
+  /// one.
   Future<List<ReFlightMoveTarget>> moveTargets(
     Id contestId,
     Id sourceAssignmentId,
@@ -356,9 +380,16 @@ class ReFlightService {
     }
     final rows = await _rules.assignmentsOfRound(round);
     final live = context.counting(rows);
+    final configuration = await repository
+        .contestConfigurationRevisionRepository
+        .latestForContest(contestId);
+    final hasLanes =
+        (configuration?.config.coreOptions.laneMode ?? LaneMode.none) !=
+        LaneMode.none;
+    final capacity = _rules.groupCapacity(round, rows);
     final targets = <ReFlightMoveTarget>[];
     for (var group = 1; group <= round.groupCount; group++) {
-      final blocked = await _assess(
+      var assessment = await _assess(
         context: context,
         round: round,
         rows: rows,
@@ -368,7 +399,36 @@ class ReFlightService {
         lanes: const {},
         preview: true,
       );
-      targets.add(blocked ?? ReFlightMoveTarget(group, ReFlightMoveFit.open));
+      List<int>? freeLanes;
+      if (hasLanes) {
+        final taken = {
+          for (final row in rows)
+            if (!row.isSuperseded && row.group == group) row.lane,
+        };
+        freeLanes = [
+          for (var lane = 1; lane <= _rules.capacity(rows); lane++)
+            if (!taken.contains(lane)) lane,
+        ];
+        if (freeLanes.isEmpty && assessment?.fit != ReFlightMoveFit.blocked) {
+          assessment = ReFlightMoveTarget(
+            group,
+            ReFlightMoveFit.blocked,
+            'lane_taken',
+            'group $group has no free lane',
+          );
+        }
+      }
+      targets.add(
+        ReFlightMoveTarget._(
+          group,
+          assessment?.fit ?? ReFlightMoveFit.open,
+          code: assessment?.code,
+          message: assessment?.message,
+          pilots: live.where((a) => a.group == group).length,
+          capacity: capacity,
+          freeLanes: freeLanes,
+        ),
+      );
     }
     return targets;
   }
