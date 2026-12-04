@@ -1117,5 +1117,133 @@
       "title": "Poursuivre la lecture",
       "body": "Les rapports sont construits à partir de deux choses que tu gères sur d'autres pages : la <matrix>matrice de vol</matrix> pour les documents de notation, et la page <scoring>Notation</scoring> pour les résultats. La manière dont une note devient officielle — et quelles colonnes, comme équipe, numéro et classe, y figurent — est définie dans <advancedConfiguration>Configuration avancée de la compétition</advancedConfiguration>, et le code QR sur les cartes de notation des pilotes mène à <participantScoring>Aide-moi à saisir ma note</participantScoring> pour la partie du pilote qui saisit un vol."
     }
+  },
+  "scoring": {
+    "title": "Classement",
+    "description": "Comment le directeur du concours saisit, vérifie et officialise les résultats d'un groupe.",
+    "eyebrow": "<b>Directeur</b> · Guide",
+    "lede": "La page de classement est l'endroit où l'on saisit les résultats du concours. Elle affiche un groupe complet d'un tour à la fois : vous saisissez le groupe, le vérifiez, l'enregistrez et le marquez officiel, puis vous passez au groupe suivant.",
+    "page": {
+      "title": "La page",
+      "p1": "La page est conçue pour traiter un groupe rapidement, et garde à l'écran tout ce qu'il faut pour un groupe : une barre d'outils pour choisir le tour et le groupe, une bande de statut en dessous, et la grille de résultats plus bas.",
+      "figure": {
+        "caption": "La page de classement pour un groupe d'un tour : les commandes de tour et de groupe et les actions du groupe en haut, la bande de statut en dessous, et une ligne par pilote dans la grille.",
+        "alt": "La page de classement pour un groupe d'un tour."
+      },
+      "p2": "La barre d'outils porte à gauche la navigation par tour et par groupe, et à droite les actions du groupe et le bouton principal de la page. La bande de statut en dessous indique l'état du tour, si la saisie est ouverte, combien de lignes ne sont pas enregistrées, et un comptage en cours du nombre de pilotes ayant un résultat et du nombre officiels."
+    },
+    "moving": {
+      "title": "Passer d'un tour à l'autre et d'un groupe à l'autre",
+      "p1": "Vous vous déplacez avec les commandes, pas en faisant défiler. La ligne de tour a premier, précédent, un sélecteur de tour, suivant et dernier ; la ligne de groupe fonctionne de la même manière au sein du tour sélectionné. Les sélecteurs permettent de sauter directement à un tour ou un groupe, et chacun affiche son niveau de complétude — non volé, en cours, tous les résultats saisis, tout officiel, ou verrouillé — pour voir d'un coup d'œil où reste du travail.",
+      "figure": {
+        "caption": "Les sélecteurs de tour et de groupe ouverts, chacun affichant son niveau de complétude, le sélecteur de groupe montrant également combien de pilotes il contient.",
+        "alt": "Les sélecteurs de tour et de groupe ouverts sur la page de classement."
+      },
+      "callout": {
+        "label": "Sur le web",
+        "text": "Le tour et le groupe restent dans l'adresse de la page, donc rafraîchir ou utiliser le bouton arrière du navigateur vous ramène au même groupe. Si vous avez des lignes non enregistrées en essayant de quitter, la page vous demande d'enregistrer, d'abandonner ou de rester avant de changer de groupe."
+      }
+    },
+    "entering": {
+      "title": "Saisir un résultat",
+      "p1": "La grille a une ligne par pilote du groupe ; les pilotes dans des rôles non volants n'apparaissent jamais. La discipline du concours déterminera quels champs doivent être remplis. Sélectionner une ligne ouvre une bande de saisie en dessous, avec le choix d'atterrissage, les bascules de résultat nul, les deux pénalités, et les boutons <strong>Enregistrer la ligne</strong> et <strong>Annuler</strong>.",
+      "figure": {
+        "caption": "Une ligne de pilote sélectionnée, avec sa bande de saisie ouverte : le choix d'atterrissage, les quatre bascules, les pénalités de vol et cumulées, et Enregistrer la ligne.",
+        "alt": "Une ligne de pilote sélectionnée avec sa bande de saisie ouverte."
+      },
+      "callout": {
+        "label": "Disciplines du concours",
+        "text": "La première version de RC Soar Score ne prend en charge que la discipline de vol plané F5J. À mesure que le développement progresse, d'autres disciplines seront ajoutées. La documentation suivante se concentre sur la discipline F5J, mais devrait s'appliquer à la plupart des disciplines."
+      },
+      "timeFlown": {
+        "title": "Temps de vol",
+        "p": "Saisissez le temps en minutes et secondes compactes : <strong>630</strong> signifie 6:30 et <strong>630.4</strong> signifie 6:30.4. Le champ affiche le temps interprété pendant la saisie et rejette une valeur impossible, comme un temps supérieur ou égal au temps de vol."
+      },
+      "launchHeight": {
+        "title": "Altitude de lancement",
+        "p": "Saisissez les mètres entiers de l'altimètre. Une valeur supérieure à 300 m vous demande de vérifier à nouveau avant de continuer. La page affiche les points de pénalité calculés à côté du champ."
+      },
+      "landing": {
+        "title": "Atterrissage",
+        "p": "Choisissez un résultat d'atterrissage dans la table d'atterrissage configurée pour le concours. Vous pouvez toucher une zone, saisir les points, ou utiliser les touches flèche haut et bas pour parcourir les zones. Un atterrissage tardif n'a pas de bonus d'atterrissage et le champ est désactivé.",
+        "callout": {
+          "label": "Table d'atterrissage",
+          "text": "La table d'atterrissage est configurée par concours et définit un ensemble de paires de valeurs d'affichage et de points pour les résultats d'atterrissage. Quelle que soit la table choisie pour le concours, saisissez la valeur des points dans le champ d'atterrissage."
+        }
+      },
+      "zeroScore": {
+        "title": "Cas de résultat nul",
+        "p1": "Les bascules enregistrent un vol donnant un résultat nul : <strong>Atterrissage tardif</strong>, <strong>Redémarrage moteur</strong>, <strong>Hors limites</strong> (un atterrissage à plus de 75 m de votre point) et <strong>Pas d'altitude enregistrée</strong>. Activer l'une d'elles efface les autres champs et marque le vol comme nul. Le redémarrage moteur n'est affiché que lorsque le concours autorise les redémarrages.",
+        "p2": "Enregistrer une ligne à résultat nul vous demande de le confirmer, afin qu'un nul ne soit jamais enregistré par accident.",
+        "callout": {
+          "label": "Cas de résultat nul",
+          "text": "Ce sont des cas particuliers où le vol donne zéro point. Utilisez la raison précise pour laquelle un pilote a obtenu un nul, afin que les spectateurs utilisant le site public comprennent pourquoi le vol a donné zéro point."
+        }
+      },
+      "penalties": {
+        "title": "Pénalités",
+        "p": "Une <strong>pénalité de vol</strong> est déduite du résultat brut de ce vol, jamais en dessous de zéro, et est écartée si le tour est écarté. Une <strong>pénalité cumulative</strong> est déduite du total du concours, n'est jamais écartée, et compte encore si le vol est revolé. Supprimer une pénalité cumulative déjà appliquée est traité comme une correction officielle et demande une raison.",
+        "callout": {
+          "label": "Décision du directeur",
+          "text": "Un directeur de concours peut définir des règles de sécurité et les disciplines définissent des pénalités spécifiques. Il revient au directeur d'appliquer ces pénalités de manière appropriée."
+        }
+      },
+      "quickEntry": {
+        "title": "Saisie rapide au clavier",
+        "p": "Vous pouvez saisir un groupe entier rapidement au clavier : <strong>Entrée</strong> passe du temps à l'altitude, à l'atterrissage et aux pénalités. Appuyer de nouveau sur <strong>Entrée</strong> passe au temps du pilote suivant. Utilisez <strong>Afficher l'ordre du clavier</strong> dans le menu du groupe pour tracer le chemin sur les commandes."
+      }
+    },
+    "saving": {
+      "title": "Enregistrer et corriger un résultat",
+      "p1": "L'enregistrement est activé par ligne ou pour tout le groupe. Le bouton <strong>Enregistrer la ligne</strong> apparaît lorsque la saisie d'un pilote est sélectionnée et enregistre la ligne ; le bouton principal de la barre d'outils devient <strong>Enregistrer N lignes</strong> et enregistre d'un coup toutes les lignes avec des modifications non enregistrées. Enregistrer crée une révision officielle du résultat ; il n'écrase jamais le dépôt original d'un pilote, qui reste dans l'historique.",
+      "p2": "Si l'enregistrement échoue, la page conserve tout ce que vous avez saisi et vous indique s'il faut réessayer, rafraîchir ou résoudre un conflit. Si le résultat a changé pendant votre travail — un pilote a renvoyé —, la ligne affiche les deux ensembles de valeurs et vous laisse garder les vôtres, prendre le plus récent, ou rafraîchir.",
+      "p3": "<strong>Annuler</strong> ramène une ligne à la valeur qu'elle avait quand vous l'avez ouverte."
+    },
+    "official": {
+      "title": "Officialiser les résultats",
+      "p1": "Quand un pilote saisit son propre vol par auto-évaluation, il apparaît dans la ligne comme un dépôt en attente avec le marqueur <strong>Saisie du pilote</strong>. Acceptez-le avec <strong>Marquer officiel</strong> sur la ligne. Quand des saisies de pilotes sont en attente dans le groupe, un bouton <strong>Marquer officielles toutes les lignes valides</strong> apparaît dans la barre d'outils ; il accepte toutes les lignes en attente d'un coup et vous indique lesquelles il a laissées de côté et pourquoi.",
+      "p2": "Les lignes peuvent être marquées officielles automatiquement quand un tour se termine. Cela peut être configuré dans les paramètres du concours.",
+      "figure": {
+        "caption": "Une ligne portant un dépôt en attente d'un pilote, avec l'indicateur « Saisie du pilote » et l'action « Marquer officiel ».",
+        "alt": "Des lignes portant des dépôts envoyés par les pilotes et l'action « Marquer officiel »."
+      },
+      "p3": "Quand le concours accepte un résultat automatiquement, la ligne affiche <strong>Officiel · auto</strong>. <strong>Confirmer</strong> sur la ligne enregistre votre décision et ferme la revue correspondante."
+    },
+    "scoreCheck": {
+      "title": "Vérification des résultats",
+      "p": "<strong>Vérification des résultats</strong> dans la barre d'outils examine le groupe sans rien changer. Elle liste les saisies manquantes et toute valeur hors de la plage attendue, groupées par pilote. Sélectionner une observation saute directement à cette ligne et à ce champ. Un résultat propre indique « Tous les N pilotes saisis, rien hors plage ».",
+      "figure": {
+        "caption": "La vérification des résultats ouverte, listant les saisies à examiner, groupées par pilote.",
+        "alt": "Le panneau de vérification des résultats listant les saisies à examiner."
+      }
+    },
+    "status": {
+      "title": "Lire le statut",
+      "p": "Chaque ligne porte un statut — <strong>Non saisi</strong>, <strong>Déposé</strong>, <strong>Officiel</strong>, <strong>Officiel · auto</strong>, <strong>Verrouillé</strong> ou <strong>Retiré</strong> — et un marqueur <strong>Non enregistré</strong> tant que ses valeurs ne sont pas enregistrées. La colonne <strong>Indicateurs</strong> montre d'où vient un résultat (<strong>Saisie du pilote</strong>) et si une revue est en attente. Avec la bande de statut, cela vous permet de voir d'un coup d'œil quelles lignes ont encore besoin de travail et lesquelles sont faites."
+    },
+    "rowActions": {
+      "title": "Actions de ligne",
+      "p": "Le menu à trois points à la fin de chaque ligne ouvre l'<strong>historique des résultats</strong> du pilote, et vous permet de <strong>retirer</strong> un pilote d'un tour et au-delà ou de le <strong>réintégrer</strong> si les plans changent. Les vols restants d'un pilote retiré ne sont plus comptés comme manquants."
+    },
+    "locking": {
+      "title": "Verrouiller les résultats",
+      "p": "Les résultats peuvent être verrouillés au niveau du groupe, du tour ou du concours pour qu'ils ne soient pas modifiés par accident. La bande de statut et chaque ligne affichent l'état de verrouillage, et une ligne verrouillée ne peut pas être modifiée.",
+      "callout": {
+        "label": "À venir",
+        "text": "L'action de verrouillage elle-même n'est pas encore disponible dans cette version. La barre d'outils affiche un bouton <strong>Verrouiller…</strong> et la page comprend déjà l'état de verrouillage, mais le verrouillage depuis cette page arrive dans une version ultérieure."
+      }
+    },
+    "offline": {
+      "title": "Travailler hors ligne",
+      "p": "Dans l'application Windows, vous pouvez classer sans connexion : chaque modification est enregistrée immédiatement sur votre ordinateur portable et mise en file d'attente pour la synchronisation quand vous vous reconnectez. L'auto-évaluation des pilotes nécessite toujours Internet, donc un concours entièrement hors ligne est classé ici par vous ou par un officiel.",
+      "callout": {
+        "label": "À venir",
+        "text": "Les revols d'un groupe ou d'un tour, et le panneau qui vous permet d'approuver ou de rejeter une demande de revue d'un pilote, sont en route. Une revue en attente s'affiche déjà comme un marqueur sur la ligne."
+      }
+    },
+    "keepReading": {
+      "title": "Continuer la lecture",
+      "body": "Pour savoir ce que signifie chaque champ F5J et comment le résultat est calculé, consultez la <f5j>référence rapide F5J</f5j>. Pour le côté pilote de la saisie d'un vol, consultez <participantScoring>Aide pour saisir mon résultat</participantScoring>, et pour la configuration du classement et de la publication, consultez <advancedConfiguration>Configuration avancée du concours</advancedConfiguration>."
+    }
   }
 }

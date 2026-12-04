@@ -1117,5 +1117,133 @@
       "title": "Seguir leyendo",
       "body": "Los informes se construyen a partir de dos cosas que gestionas en otras páginas: la <matrix>Matriz del concurso</matrix> para los documentos de puntuación, y la página <scoring>Puntuación</scoring> para los resultados. Cómo una puntuación se vuelve oficial — y qué columnas, como equipo, número y clase, aparecen en ellas — se configura en <advancedConfiguration>Configuración avanzada del concurso</advancedConfiguration>, y el código QR en las tarjetas de puntuación de piloto lleva a <participantScoring>Ayúdame a ingresar mi puntuación</participantScoring> para el lado del piloto al ingresar un vuelo."
     }
+  },
+  "scoring": {
+    "title": "Puntuación",
+    "description": "Cómo el director del concurso introduce, comprueba y oficializa las puntuaciones de un grupo.",
+    "eyebrow": "<b>Director</b> · Guía",
+    "lede": "La página de puntuación es donde se introducen las puntuaciones del concurso. Muestra un grupo completo de una manga a la vez: se introduce el grupo, se comprueba, se guarda y se marca como oficial, y luego se pasa al grupo siguiente.",
+    "page": {
+      "title": "La página",
+      "p1": "La página está diseñada para trabajar un grupo con rapidez, así que mantiene en pantalla todo lo necesario para un grupo: una barra de herramientas para elegir la manga y el grupo, una franja de estado debajo, y la cuadrícula de puntuaciones más abajo.",
+      "figure": {
+        "caption": "La página de puntuación para un grupo de una manga: los controles de manga y grupo y las acciones del grupo arriba, la franja de estado debajo, y una fila por piloto en la cuadrícula.",
+        "alt": "La página de puntuación para un grupo de una manga."
+      },
+      "p2": "La barra de herramientas lleva a la izquierda la navegación por manga y grupo, y a la derecha las acciones del grupo y el botón principal de la página. La franja de estado de debajo muestra el estado de la manga, si la entrada está abierta, cuántas filas no están guardadas, y un recuento continuo de cuántos pilotos tienen puntuación y cuántos son oficiales."
+    },
+    "moving": {
+      "title": "Desplazarse entre mangas y grupos",
+      "p1": "Te mueves con los controles, no con el desplazamiento. La fila de mangas tiene primera, anterior, un selector de manga, siguiente y última; la fila de grupos funciona igual dentro de la manga elegida. Los selectores permiten saltar directamente a una manga o grupo, y cada uno muestra su nivel de completitud — sin volar, en curso, todas las puntuaciones introducidas, todo oficial, o bloqueado — para ver de un vistazo dónde queda trabajo.",
+      "figure": {
+        "caption": "Los selectores de manga y grupo abiertos, cada uno mostrando su nivel de completitud, con el selector de grupo mostrando también cuántos pilotos contiene.",
+        "alt": "Los selectores de manga y grupo abiertos en la página de puntuación."
+      },
+      "callout": {
+        "label": "En la web",
+        "text": "La manga y el grupo se quedan en la dirección de la página, así que actualizar o usar el botón atrás del navegador te devuelve al mismo grupo. Si tienes filas sin guardar al intentar salir, la página te pide guardar, descartar o quedarte antes de cambiar el grupo."
+      }
+    },
+    "entering": {
+      "title": "Introducir una puntuación",
+      "p1": "La cuadrícula tiene una fila por piloto del grupo; los pilotos con papeles sin vuelo nunca aparecen. La disciplina del concurso determinará qué campos hay que rellenar. Al seleccionar una fila se abre una banda de entrada debajo, con la opción de aterrizaje, los interruptores de puntuación cero, las dos penalizaciones, y los botones <strong>Guardar fila</strong> y <strong>Revertir</strong>.",
+      "figure": {
+        "caption": "Una fila de piloto seleccionada, con su banda de entrada abierta: la opción de aterrizaje, los cuatro interruptores, las penalizaciones de vuelo y acumuladas, y Guardar fila.",
+        "alt": "Una fila de piloto seleccionada con su banda de entrada abierta."
+      },
+      "callout": {
+        "label": "Disciplinas del concurso",
+        "text": "La versión inicial de RC Soar Score solo admite la disciplina de planeo F5J. A medida que avanza el desarrollo se añadirán más disciplinas. La documentación siguiente se centra en la disciplina F5J, pero debería ser aplicable a la mayoría de disciplinas."
+      },
+      "timeFlown": {
+        "title": "Tiempo de vuelo",
+        "p": "Introduce el tiempo como minutos y segundos compactos: <strong>630</strong> significa 6:30 y <strong>630.4</strong> significa 6:30.4. El campo muestra el tiempo interpretado mientras escribes y rechaza un valor imposible, como un tiempo igual o superior al tiempo de vuelo."
+      },
+      "launchHeight": {
+        "title": "Altura de lanzamiento",
+        "p": "Introduce los metros enteros del altímetro. Un valor superior a 300 m te pide volver a comprobarlo antes de continuar. La página muestra los puntos de penalización calculados junto al campo."
+      },
+      "landing": {
+        "title": "Aterrizaje",
+        "p": "Elige un resultado de aterrizaje de la tabla de aterrizajes configurada para el concurso. Puedes tocar una banda, escribir los puntos, o usar las flechas de subir y bajar para avanzar por las bandas. Un aterrizaje tardío no tiene bonificación de aterrizaje y el campo queda deshabilitado.",
+        "callout": {
+          "label": "Tabla de aterrizajes",
+          "text": "La tabla de aterrizajes se configura por concurso y define un conjunto de pares de valores de visualización y puntos para los resultados de aterrizaje. Sea cual sea la tabla elegida para el concurso, introduce el valor de puntos en el campo de aterrizaje."
+        }
+      },
+      "zeroScore": {
+        "title": "Casos de puntuación cero",
+        "p1": "Los interruptores registran un vuelo con puntuación cero: <strong>Aterrizaje tardío</strong>, <strong>Reiniciar motor</strong>, <strong>Fuera de límites</strong> (un aterrizaje a más de 75 m de tu punto) y <strong>Sin altitud registrada</strong>. Activar uno de ellos limpia los demás campos y marca el vuelo como cero. Reiniciar motor solo aparece cuando el concurso permite reinicios.",
+        "p2": "Guardar una fila con puntuación cero te pide confirmarlo, para que un cero no se registre por accidente.",
+        "callout": {
+          "label": "Casos de puntuación cero",
+          "text": "Son casos especiales en los que el vuelo obtiene cero puntos. Usa la razón específica por la que un piloto obtuvo un cero para que los espectadores que usan el sitio público entiendan por qué el vuelo obtuvo cero puntos."
+        }
+      },
+      "penalties": {
+        "title": "Penalizaciones",
+        "p": "Una <strong>penalización de vuelo</strong> se descuenta de la puntuación bruta de este vuelo, nunca por debajo de cero, y se descarta si la manga se descarta. Una <strong>penalización acumulada</strong> se descuenta del total del concurso, nunca se descarta, y sigue contando si el vuelo se repite. Quitar una penalización acumulada que ya se había aplicado se trata como una corrección oficial y pide un motivo.",
+        "callout": {
+          "label": "Decisión del CD",
+          "text": "Un director de concurso puede establecer reglas de seguridad y las disciplinas definen penalizaciones específicas. Es decisión del CD aplicar esas penalizaciones de forma apropiada."
+        }
+      },
+      "quickEntry": {
+        "title": "Entrada rápida con teclado",
+        "p": "Puedes introducir un grupo completo rápido con el teclado: <strong>Intro</strong> pasa del tiempo a la altura, al aterrizaje y a las penalizaciones. Al pulsar <strong>Intro</strong> de nuevo, pasa al tiempo del siguiente piloto. Usa <strong>Mostrar orden del teclado</strong> en el menú de grupo para dibujar el recorrido sobre los controles."
+      }
+    },
+    "saving": {
+      "title": "Guardar y corregir una puntuación",
+      "p1": "Guardar está habilitado por fila o para todo el grupo. El botón <strong>Guardar fila</strong> aparece cuando se selecciona la entrada de un piloto y guarda la fila; el botón principal de la barra de herramientas se convierte en <strong>Guardar N filas</strong> y guarda todas las filas con cambios sin guardar de una vez. Guardar crea una revisión oficial de la puntuación; nunca sobrescribe el envío original de un piloto, que se queda en el historial.",
+      "p2": "Si un guardado falla, la página conserva todo lo que escribiste y te indica si debes reintentar, actualizar o resolver un conflicto. Si la puntuación cambió mientras trabajabas — un piloto volvió a enviar —, la fila muestra ambos conjuntos de valores y te deja conservarte los tuyos, tomar los más recientes, o actualizar.",
+      "p3": "<strong>Revertir</strong> devuelve una fila al valor que tenía cuando la abriste."
+    },
+    "official": {
+      "title": "Hacer oficiales las puntuaciones",
+      "p1": "Cuando un piloto introduce su propio vuelo mediante autopuntuación, aparece en la fila como un envío pendiente con la marca <strong>Entrada del piloto</strong>. Acepta con <strong>Marcar oficial</strong> en la fila. Cuando hay entradas de pilotos pendientes en el grupo, aparece en la barra de herramientas un botón <strong>Marcar oficiales todas las filas válidas</strong>; acepta todas las filas pendientes de una vez y te dice cuáles dejó fuera y por qué.",
+      "p2": "Las filas pueden marcarse oficiales automáticamente cuando una manga se completa. Esto se puede configurar en la configuración del concurso.",
+      "figure": {
+        "caption": "Una fila con un envío pendiente de un piloto, con el indicador de entrada del piloto y la acción Marcar oficial.",
+        "alt": "Filas con envíos enviados de los pilotos y la acción Marcar oficial."
+      },
+      "p3": "Cuando el concurso acepta una puntuación automáticamente, la fila muestra <strong>Oficial · auto</strong>. <strong>Confirmar</strong> en la fila registra tu decisión y cierra la revisión de la misma."
+    },
+    "scoreCheck": {
+      "title": "Comprobación de puntuaciones",
+      "p": "<strong>Comprobación de puntuaciones</strong> en la barra de herramientas revisa el grupo sin cambiar nada. Lista las entradas que faltan y cualquier valor fuera del rango esperado, agrupado por piloto. Al seleccionar un hallazgo salta directamente a esa fila y campo. Un resultado limpio dice “Todas las N pilotos introducidas, nada fuera de rango”.",
+      "figure": {
+        "caption": "Comprobación de puntuaciones abierta, listando las entradas a revisar, agrupadas por piloto.",
+        "alt": "El panel de comprobación de puntuaciones listando las entradas a revisar."
+      }
+    },
+    "status": {
+      "title": "Leer el estado",
+      "p": "Cada fila lleva un estado — <strong>Sin introducir</strong>, <strong>Enviado</strong>, <strong>Oficial</strong>, <strong>Oficial · auto</strong>, <strong>Bloqueado</strong> o <strong>Retirado</strong> — y una marca de <strong>Sin guardar</strong> mientras sus valores no estén guardados. La columna <strong>Indicadores</strong> muestra de dónde viene una puntuación (<strong>Entrada del piloto</strong>) y si hay una revisión pendiente. Juntos con la franja de estado, permiten ver de un vistazo qué filas todavía necesitan trabajo y cuáles están hechas."
+    },
+    "rowActions": {
+      "title": "Acciones de fila",
+      "p": "El menú de tres puntos al final de cada fila abre el <strong>historial de puntuaciones</strong> del piloto, y te deja <strong>retirar</strong> a un piloto desde una manga en adelante o <strong>reponer</strong> a ese piloto si cambian los planes. Los vuelos restantes de un piloto retirado ya no se cuentan como faltantes."
+    },
+    "locking": {
+      "title": "Bloquear puntuaciones",
+      "p": "Las puntuaciones pueden bloquearse a nivel de grupo, manga o concurso para que no se cambien por accidente. La franja de estado y cada fila muestran el estado de bloqueo, y una fila bloqueada no puede editarse.",
+      "callout": {
+        "label": "Próximamente",
+        "text": "La acción de bloqueo en sí no está disponible todavía en esta versión. La barra de herramientas muestra un botón <strong>Bloquear…</strong> y la página ya entiende el estado de bloqueo, pero el bloqueo desde esta página llegará en una versión posterior."
+      }
+    },
+    "offline": {
+      "title": "Trabajar sin conexión",
+      "p": "En la aplicación de Windows puedes puntuar sin conexión: cada cambio se guarda de inmediato en tu portátil y se encola para sincronizar cuando te reconectes. La autopuntuación de los pilotos sigue necesitar internet, así que un concurso totalmente sin conexión se puntúa aquí por ti o por un oficial.",
+      "callout": {
+        "label": "Próximamente",
+        "text": "Los revuelos de un grupo o manga, y el panel que te deja aprobar o rechazar una solicitud de revisión de un piloto, están en camino. Mientras tanto, una revisión pendiente ya se muestra como una marca en la fila."
+      }
+    },
+    "keepReading": {
+      "title": "Seguir leyendo",
+      "body": "Para saber qué significa cada campo de F5J y cómo se calcula la puntuación, consulta la <f5j>guía rápida F5J</f5j>. Para el lado del piloto de introducir un vuelo, consulta <participantScoring>Ayúdame a introducir mi puntuación</participantScoring>, y para cómo se configuran la puntuación y la publicación, consulta <advancedConfiguration>Configuración avanzada del concurso</advancedConfiguration>."
+    }
   }
 }

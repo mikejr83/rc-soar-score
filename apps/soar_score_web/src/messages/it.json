@@ -1117,5 +1117,133 @@
       "title": "Continua a leggere",
       "body": "I report sono costruiti a partire da due cose che gestisci su altre pagine: la <matrix>Matrice del sorteggio</matrix> per i documenti di punteggio, e la pagina <scoring>Punteggio</scoring> per i risultati. Come un punteggio diventa ufficiale — e quali colonne, come squadra, numero e classe, vi appaiono — è impostato in <advancedConfiguration>Configurazione avanzata della gara</advancedConfiguration>, e il codice QR sulle schede di punteggio dei piloti porta a <participantScoring>Aiutami a inserire il mio punteggio</participantScoring> per il lato del pilota nell'inserire un volo."
     }
+  },
+  "scoring": {
+    "title": "Classifica",
+    "description": "Come il direttore del concorso inserisce, verifica e rende ufficiali i punteggi di un gruppo.",
+    "eyebrow": "<b>Direttore</b> · Guida",
+    "lede": "La pagina Classifica è il luogo dove si inseriscono i punteggi del concorso. Mostra un gruppo completo di una manche alla volta: si inserisce il gruppo, lo si controlla, lo si salva e lo si marca ufficiale, poi si passa al gruppo successivo.",
+    "page": {
+      "title": "La pagina",
+      "p1": "La pagina è progettata per lavorare un gruppo con velocità, quindi mantiene a schermo tutto il necessario per un gruppo: una barra degli strumenti per scegliere la manche e il gruppo, una striscia di stato sotto, e la griglia dei punteggi più in basso.",
+      "figure": {
+        "caption": "La pagina Classifica per un gruppo di una manche: i controlli di manche e gruppo e le azioni del gruppo in alto, la striscia di stato sotto, e una riga per pilota nella griglia.",
+        "alt": "La pagina Classifica per un gruppo di una manche."
+      },
+      "p2": "La barra degli strumenti porta a sinistra la navigazione per manche e gruppo, e a destra le azioni del gruppo e il pulsante principale della pagina. La striscia di stato sotto mostra lo stato della manche, se l'inserimento è aperto, quante righe non sono salvate, e un conteggio continuo di quanti piloti hanno un punteggio e quanti sono ufficiali."
+    },
+    "moving": {
+      "title": "Spostarsi tra manche e gruppi",
+      "p1": "Ci si sposta con i controlli, non con lo scorrimento. La riga di manche ha prima, precedente, un selettore di manche, successiva e ultima; la riga di gruppo funziona allo stesso modo all'interno della manche selezionata. I selettori permettono di saltare direttamente a una manche o a un gruppo, e ognuno mostra il proprio livello di completezza — non volata, in corso, tutti i punteggi inseriti, tutto ufficiale, o bloccata — così si vede d'un colpo d'occhio dove resta del lavoro.",
+      "figure": {
+        "caption": "I selettori di manche e gruppo aperti, ognuno che mostra il proprio livello di completezza, con il selettore di gruppo che mostra anche quanti piloti contiene.",
+        "alt": "I selettori di manche e gruppo aperti sulla pagina Classifica."
+      },
+      "callout": {
+        "label": "Sul Web",
+        "text": "La manche e il gruppo restano nell'indirizzo della pagina, quindi aggiornare o usare il pulsante indietro del browser riporta allo stesso gruppo. Se ci sono righe non salvate al momento di uscire, la pagina chiede di salvare, scartare o restare prima di cambiare gruppo."
+      }
+    },
+    "entering": {
+      "title": "Inserire un punteggio",
+      "p1": "La griglia ha una riga per pilota nel gruppo; i piloti in ruoli non di volo non compaiono mai. La disciplina del concorso determinerà quali campi vanno riempiti. Selezionando una riga si apre una banda di inserimento sotto, con la scelta di atterraggio, le interruzioni a zero, le due penalità, e i pulsanti <strong>Salva riga</strong> e <strong>Annulla</strong>.",
+      "figure": {
+        "caption": "Una riga pilota selezionata, con la sua banda di inserimento aperta: la scelta di atterraggio, le quattro interruzioni, le penalità di volo e cumulative, e Salva riga.",
+        "alt": "Una riga pilota selezionata con la sua banda di inserimento aperta."
+      },
+      "callout": {
+        "label": "Discipline del concorso",
+        "text": "La versione iniziale di RC Soar Score supporta solo la disciplina di volo planato F5J. Man mano che lo sviluppo procede verranno aggiunte altre discipline. La documentazione seguente si concentra sulla disciplina F5J, ma dovrebbe essere applicabile alla maggior parte delle discipline."
+      },
+      "timeFlown": {
+        "title": "Tempo di volo",
+        "p": "Inserisci il tempo come minuti e secondi compatti: <strong>630</strong> significa 6:30 e <strong>630.4</strong> significa 6:30.4. Il campo mostra il tempo interpretato mentre si digita e rifiuta un valore impossibile, come un tempo pari o superiore al tempo operativo."
+      },
+      "launchHeight": {
+        "title": "Altezza di lancio",
+        "p": "Inserisci i metri interi dell'altimetro. Un valore oltre 300 m chiede di ricontrollare prima di continuare. La pagina mostra i punti di penalità calcolati accanto al campo."
+      },
+      "landing": {
+        "title": "Atterraggio",
+        "p": "Scegli un risultato di atterraggio dalla tabella degli atterraggi configurata per il concorso. Puoi toccare una fascia, digitare i punti, o usare le freccia su e giù per passare tra le fasce. Un atterraggio in ritardo non ha bonus di atterraggio e il campo è disabilitato.",
+        "callout": {
+          "label": "Tabella degli atterraggi",
+          "text": "La tabella degli atterraggi è configurata per concorso e definisce una raccolta di coppie di valori di visualizzazione e punti per i risultati di atterraggio. Indipendentemente dalla tabella scelta per il concorso, inserisci il valore dei punti nel campo di atterraggio."
+        }
+      },
+      "zeroScore": {
+        "title": "Casi a punteggio zero",
+        "p1": "Le interruzioni registrano un volo che dà zero: <strong>Atterraggio in ritardo</strong>, <strong>Riavvio motore</strong>, <strong>Fuori dai limiti</strong> (un atterraggio a oltre 75 m dal tuo punto) e <strong>Nessuna altitudine registrata</strong>. Accendere una di queste azzera gli altri campi e marca il volo come zero. Il riavvio motore è mostrato solo quando il concorso consente i riavvii.",
+        "p2": "Salvare una riga che dà zero chiede di confermarlo, così un zero non viene mai registrato per errore.",
+        "callout": {
+          "label": "Casi a punteggio zero",
+          "text": "Sono casi particolari in cui il volo dà zero punti. Usa il motivo specifico per cui un pilota ha ottenuto zero, in modo che gli spettatori che usano il sito pubblico capiscano perché il volo ha dato zero punti."
+        }
+      },
+      "penalties": {
+        "title": "Penalità",
+        "p": "Una <strong>penalità di volo</strong> viene sottratta dal punteggio lordo di questo volo, mai sotto zero, ed è scartata se la manche viene scartata. Una <strong>penalità cumulativa</strong> viene sottratta dal totale del concorso, non viene mai scartata, e conta ancora se il volo viene rifatto. Rimuovere una penalità cumulativa già applicata è trattato come una correzione ufficiale e richiede un motivo.",
+        "callout": {
+          "label": "Decisione del CD",
+          "text": "Un direttore di concorso può stabilire regole di sicurezza e le discipline definiscono penalità specifiche. È compito del CD applicare queste penalità in modo appropriato."
+        }
+      },
+      "quickEntry": {
+        "title": "Inserimento rapido con la tastiera",
+        "p": "Puoi inserire un intero gruppo velocemente con la tastiera: <strong>Invio</strong> passa dal tempo all'altezza, all'atterraggio e alle penalità. Premere di nuovo <strong>Invio</strong> passa al tempo del pilota successivo. Usa <strong>Mostra ordine tastiera</strong> nel menu del gruppo per tracciare il percorso sui controlli."
+      }
+    },
+    "saving": {
+      "title": "Salvare e correggere un punteggio",
+      "p1": "Il salvataggio è abilitato per riga o per l'intero gruppo. Il pulsante <strong>Salva riga</strong> compare quando è selezionato l'inserimento di un pilota e salva la riga; il pulsante principale della barra degli strumenti diventa <strong>Salva N righe</strong> e salva tutte le righe con modifiche non salvate in un colpo. Salvare crea una revisione ufficiale del punteggio; non sovrascrive mai l'invio originale di un pilota, che resta nella cronologia.",
+      "p2": "Se un salvataggio fallisce, la pagina mantiene tutto quello che hai digitato e dice se devi riprovare, aggiornare, o risolvere un conflitto. Se il punteggio è cambiato mentre lavoravi — un pilota ha reinviato — la riga mostra entrambi gli insiemi di valori e ti lascia conservare i tuoi, prendere quello più recente, o aggiornare.",
+      "p3": "<strong>Annulla</strong> riporta una riga al valore che aveva quando l'hai aperta."
+    },
+    "official": {
+      "title": "Rendere ufficiali i punteggi",
+      "p1": "Quando un pilota inserisce il proprio volo tramite autoscoring, appare nella riga come un invio in attesa con il marcatore <strong>Inserimento pilota</strong>. Accettalo con <strong>Marca ufficiale</strong> nella riga. Quando ci sono inserimenti dei piloti in attesa nel gruppo, nella barra degli strumenti compare un pulsante <strong>Marca tutte le righe valide ufficiali</strong>; accetta tutte le righe in attesa in un colpo e dice quali ha lasciato fuori e perché.",
+      "p2": "Le righe possono essere marcate ufficiali automaticamente quando una manche viene completata. Questo può essere configurato nelle impostazioni del concorso.",
+      "figure": {
+        "caption": "Una riga con un invio in attesa di un pilota, con l'indicatore Inserimento pilota e l'azione Marca ufficiale.",
+        "alt": "Righe con invii inviati dai piloti e l'azione Marca ufficiale."
+      },
+      "p3": "Quando il concorso accetta un punteggio automaticamente, la riga mostra <strong>Ufficiale · auto</strong>. <strong>Conferma</strong> nella riga registra la tua decisione e chiude la revisione per quella."
+    },
+    "scoreCheck": {
+      "title": "Controllo punteggi",
+      "p": "<strong>Controllo punteggi</strong> nella barra degli strumenti esamina il gruppo senza cambiare nulla. Elenca gli inserimenti mancanti e ogni valore fuori dall'intervallo atteso, raggruppati per pilota. Selezionando un riscontro si salta direttamente a quella riga e campo. Un risultato pulito dice «Tutti gli N piloti inseriti, nulla fuori intervallo».",
+      "figure": {
+        "caption": "Controllo punteggi aperto, che elenca gli inserimenti da controllare, raggruppati per pilota.",
+        "alt": "Il pannello di controllo punteggi che elenca gli inserimenti da controllare."
+      }
+    },
+    "status": {
+      "title": "Leggere lo stato",
+      "p": "Ogni riga porta uno stato — <strong>Non inserito</strong>, <strong>Inviato</strong>, <strong>Ufficiale</strong>, <strong>Ufficiale · auto</strong>, <strong>Bloccato</strong> o <strong>Retirato</strong> — e un marcatore <strong>Non salvato</strong> finché i suoi valori non sono salvati. La colonna <strong>Indicatori</strong> mostra da dove viene un punteggio (<strong>Inserimento pilota</strong>) e se c'è una revisione in attesa. Insieme alla striscia di stato, permettono di vedere d'un colpo d'occhio quali righe hanno ancora bisogno di lavoro e quali sono fatte."
+    },
+    "rowActions": {
+      "title": "Azioni di riga",
+      "p": "Il menu a tre punti alla fine di ogni riga apre la <strong>cronologia dei punteggi</strong> del pilota, e ti permette di <strong>retirare</strong> un pilota da una manche in poi o di <strong>ripristinare</strong> quel pilota se i piani cambiano. I voli rimanenti di un pilota ritirato non vengono più contati come mancanti."
+    },
+    "locking": {
+      "title": "Bloccare i punteggi",
+      "p": "I punteggi possono essere bloccati a livello di gruppo, manche o concorso così da non essere modificati per errore. La striscia di stato e ogni riga mostrano lo stato di blocco, e una riga bloccata non può essere modificata.",
+      "callout": {
+        "label": "In arrivo",
+        "text": "L'azione di blocco in sé non è ancora disponibile in questa build. La barra degli strumenti mostra un pulsante <strong>Blocca…</strong> e la pagina capisce già lo stato di blocco, ma il blocco da questa pagina arriverà in una release successiva."
+      }
+    },
+    "offline": {
+      "title": "Lavorare offline",
+      "p": "Nell'app per Windows puoi classificare senza connessione: ogni modifica viene salvata immediatamente sul tuo portatile e messa in coda per sincronizzare quando ti riconnetti. L'autoscoring dei piloti richiede comunque internet, quindi un concorso completamente offline viene classificato qui da te o da un ufficiale.",
+      "callout": {
+        "label": "In arrivo",
+        "text": "I rivoli di un gruppo o di una manche, e il pannello che ti permette di approvare o rifiutare una richiesta di revisione di un pilota, sono in arrivo. Una revisione in attesa si mostra già come un marcatore nella riga nel frattempo."
+      }
+    },
+    "keepReading": {
+      "title": "Continua a leggere",
+      "body": "Per sapere cosa significa ogni campo F5J e come viene calcolato il punteggio, consulta la <f5j>guida rapida F5J</f5j>. Per la parte pilota dell'inserimento di un volo, consulta <participantScoring>Aiutami a inserire il mio punteggio</participantScoring>, e per come vengono configurati scoring e pubblicazione, consulta <advancedConfiguration>Configurazione avanzata del concorso</advancedConfiguration>."
+    }
   }
 }

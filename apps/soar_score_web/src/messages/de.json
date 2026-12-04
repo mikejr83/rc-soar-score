@@ -1117,5 +1117,133 @@
       "title": "Weiterlesen",
       "body": "Die Berichte werden aus zwei Dingen aufgebaut, die du auf anderen Seiten verwaltest: dem <matrix>Flugnetz</matrix> für die Wertungsdokumente und der <scoring>Wertungsseite</scoring> für die Ergebnisse. Wie eine Wertung offiziell wird — und welche Spalten, wie Team, Nummer und Klasse, in ihr erscheinen — wird in <advancedConfiguration>Erweiterte Turnierkonfiguration</advancedConfiguration> festgelegt, und der QR-Code auf den Piloten-Wertungskarten führt zu <participantScoring>Hilf mir, meine Wertung einzugeben</participantScoring> für die Seite des Piloten beim Eingeben eines Flugs."
     }
+  },
+  "scoring": {
+    "title": "Wertung",
+    "description": "Wie der Contestleiter die Ergebnisse einer Gruppe eingibt, prüft und offiziell macht.",
+    "eyebrow": "<b>Leiter</b> · Anleitung",
+    "lede": "Die Bewertungsseite ist der Ort, an dem du die Ergebnisse des Contests eingibst. Sie zeigt jeweils eine vollständige Gruppe eines Durchgangs: Du gibst die Gruppe ein, prüfst sie, speicherst sie und markierst sie als offiziell, und gehst dann zur nächsten Gruppe über.",
+    "page": {
+      "title": "Die Seite",
+      "p1": "Die Seite ist darauf ausgelegt, eine Gruppe schnell zu bearbeiten, und hält alles Nötige für eine Gruppe auf dem Bildschirm: eine Werkzeugleiste zur Auswahl des Durchgangs und der Gruppe, darunter einen Statusstreifen und darunter das Ergebnisgitter.",
+      "figure": {
+        "caption": "Die Bewertungsseite für eine Gruppe eines Durchgangs: die Durchgang- und Gruppensteuerungen sowie die Gruppenaktionen oben, der Statusstreifen darunter und eine Zeile pro Pilot im Gitter.",
+        "alt": "Die Bewertungsseite für eine Gruppe eines Durchgangs."
+      },
+      "p2": "Die Werkzeugleiste trägt links die Durchgangs- und Gruppennavigation und rechts die Gruppenaktionen und die Haupttaste der Seite. Der Statusstreifen darunter zeigt den Durchgangsstatus, ob die Erfassung offen ist, wie viele Zeilen ungespeichert sind, sowie eine laufende Zählung, wie viele Piloten ein Ergebnis haben und wie viele offiziell sind."
+    },
+    "moving": {
+      "title": "Zwischen Durchgängen und Gruppen wechseln",
+      "p1": "Du bewegst dich über die Steuerelemente, nicht durch Scrollen. Die Durchgangszeile hat erster, vorheriger, ein Durchgangs-Auswahlmenü, nächster und letzter; die Gruppenzeile funktioniert innerhalb des gewählten Durchgangs gleich. Die Auswahlmenüs lassen direkt zu einem Durchgang oder einer Gruppe springen, und jedes zeigt seinen Abschlussgrad — nicht geflogen, in Bearbeitung, alle Ergebnisse eingegeben, alle offiziell oder gesperrt — so siehst du auf einen Blick, wo noch Arbeit bleibt.",
+      "figure": {
+        "caption": "Die Durchgangs- und Gruppenauswahlmenüs geöffnet, jeweils mit ihrem Abschlussgrad, wobei das Gruppenmenü zusätzlich zeigt, wie viele Piloten es enthält.",
+        "alt": "Die durchgangs- und gruppenauswahlmenüs geöffnet auf der Bewertungsseite."
+      },
+      "callout": {
+        "label": "Im Web",
+        "text": "Der Durchgang und die Gruppe bleiben in der Seitenadresse, sodass du nach einem Neu laden oder beim Zurück-Button des Browsers wieder bei derselben Gruppe bist. Wenn du beim Versuch zu gehen ungespeicherte Zeilen hast, fragt die Seite, ob du speichern, verwerfen oder bleiben möchtest, bevor sie die Gruppe wechselt."
+      }
+    },
+    "entering": {
+      "title": "Ein Ergebnis eingeben",
+      "p1": "Das Gitter hat eine Zeile pro Pilot der Gruppe; Piloten in nicht fliegenden Rollen erscheinen nie. Die Disziplin des Contests bestimmt, welche Felder ausgefüllt werden müssen. Die Auswahl einer Zeile öffnet darunter eine Eingabezelle mit der Landungsauswahl, den Null-Schaltern, den beiden Abzügen und den Tasten <strong>Zeile speichern</strong> und <strong>Zurücksetzen</strong>.",
+      "figure": {
+        "caption": "Eine ausgewählte Pilotenzeile mit der geöffneten Eingabezelle: die Landungsauswahl, die vier Schalter, der Flug- und der Kumulativabzug sowie Zeile speichern.",
+        "alt": "Eine ausgewählte Pilotenzeile mit der geöffneten Eingabezelle."
+      },
+      "callout": {
+        "label": "Contest-Disziplinen",
+        "text": "Die erste Version von RC Soar Score unterstützt nur die Segel-Disziplin F5J. Mit dem Fortschreiten der Entwicklung werden weitere Disziplinen hinzugefügt. Die folgende Dokumentation konzentriert sich auf die Disziplin F5J, sollte aber auf die meisten Disziplinen anwendbar sein."
+      },
+      "timeFlown": {
+        "title": "Flugzeit",
+        "p": "Gib die Zeit als kompakte Minuten und Sekunden ein: <strong>630</strong> bedeutet 6:30 und <strong>630.4</strong> bedeutet 6:30.4. Das Feld zeigt die geparste Zeit beim Eingeben und lehnt einen unmöglichen Wert ab, etwa eine Zeit, die über oder gleich der Arbeitszeit liegt."
+      },
+      "launchHeight": {
+        "title": "Starthöhe",
+        "p": "Gib die ganzen Meter vom Höhenmesser ein. Ein Wert über 300 m lässt dich vor dem Weitermachen erneut prüfen. Die Seite zeigt die berechneten Abzugspunkte neben dem Feld."
+      },
+      "landing": {
+        "title": "Landung",
+        "p": "Wähle ein Landungsergebnis aus der für den Contest konfigurierten Landungstabelle. Du kannst eine Zone antippen, die Punkte eingeben oder die Hoch- und Runterpfeiltasten benutzen, um durch die Zonen zu schalten. Eine späte Landung hat keinen Landungszuschlag und das Feld ist deaktiviert.",
+        "callout": {
+          "label": "Landungstabelle",
+          "text": "Die Landungstabelle wird pro Contest konfiguriert und definiert eine Sammlung von Paaren aus Anzeigewerten und Punkten für die Landungsergebnisse. Unabhängig von der für den Contest gewählten Tabelle gibst du den Punktwert in das Landungsfeld ein."
+        }
+      },
+      "zeroScore": {
+        "title": "Null-Ergebnisfälle",
+        "p1": "Die Schalter erfassen einen Flug, der null ergibt: <strong>Späte Landung</strong>, <strong>Motorneustart</strong>, <strong>Aus der Zone</strong> (eine Landung mehr als 75 m vom Startpunkt) und <strong>Keine Höhe aufgezeichnet</strong>. Wenn man einen dieser Schalter einlegt, werden die anderen Felder geleert und der Flug als null markiert. Der Motorneustart wird nur angezeigt, wenn der Contest Neustarts erlaubt.",
+        "p2": "Wenn man eine Zeile mit Null-Ergebnis speichert, muss man dies bestätigen, damit ein Nullwert nie versehentlich erfasst wird.",
+        "callout": {
+          "label": "Null-Ergebnisfälle",
+          "text": "Dies sind Sonderfälle, bei denen der Flug null Punkte erreicht. Verwende den konkreten Grund, warum ein Pilot null Punkte erzielt hat, damit Zuschauer auf der öffentlichen Website verstehen, warum der Flug null Punkte erreicht hat."
+        }
+      },
+      "penalties": {
+        "title": "Abzüge",
+        "p": "Ein <strong>Flugabzug</strong> wird vom rohen Ergebnis dieses Flugs abgezogen, niemals unter null, und wird verworfen, wenn der Durchgang verworfen wird. Ein <strong>kumulativer Abzug</strong> wird vom Contest-Gesamtwert abgezogen, wird niemals verworfen und zählt immer noch, wenn der Flug wieder geflogen wird. Der Wegfall eines bereits angewendeten kumulativen Abzugs gilt als offizielle Korrektur und verlangt einen Grund.",
+        "callout": {
+          "label": "Entscheidung des Leiters",
+          "text": "Ein Contestleiter kann Sicherheitsregeln festlegen und Disziplinen definieren konkrete Abzüge. Es liegt im Ermessen des Leiters, diese Abzüge angemessen anzuwenden."
+        }
+      },
+      "quickEntry": {
+        "title": "Schnelle Eingabe mit der Tastatur",
+        "p": "Mit der Tastatur kannst du eine ganze Gruppe schnell eingeben: <strong>Eingabe</strong> springt von der Zeit zur Höhe, zur Landung und zu den Abzügen. Beim erneuten Drücken von <strong>Eingabe</strong> geht es zur Zeit des nächsten Piloten. Verwende im Gruppenmenü <strong>Tastaturreihenfolge anzeigen</strong>, um den Pfad über die Steuerelemente zu zeichnen."
+      }
+    },
+    "saving": {
+      "title": "Ein Ergebnis speichern und korrigieren",
+      "p1": "Speichern funktioniert pro Zeile oder für die ganze Gruppe. Die Taste <strong>Zeile speichern</strong> erscheint, wenn die Eingabe eines Piloten ausgewählt ist, und speichert die Zeile; die Haupttaste der Werkzeugleiste wird zu <strong>N Zeilen speichern</strong> und speichert alle Zeilen mit ungespeicherten Änderungen auf einmal. Beim Speichern entsteht eine offizielle Version des Ergebnisses; die ursprüngliche Einsendung eines Piloten wird niemals überschrieben, sondern bleibt in der Historie.",
+      "p2": "Wenn ein Speichern fehlschlägt, behält die Seite alles, was du eingegeben hast, und teilt mit, ob du erneut versuchen, neu laden oder einen Konflikt beheben sollst. Wenn sich das Ergebnis während der Bearbeitung geändert hat — ein Pilot hat neu eingesendet — zeigt die Zeile beide Wertesätze und lässt dich die eigenen behalten, den neueren übernehmen oder neu laden.",
+      "p3": "<strong>Zurücksetzen</strong> stellt eine Zeile auf den Wert zurück, den sie hatte, als du sie öffnetest."
+    },
+    "official": {
+      "title": "Ergebnisse offiziell machen",
+      "p1": "Wenn ein Pilot seinen eigenen Flug über die Selbsterfassung eingibt, erscheint er in der Zeile als ausstehende Einsendung mit dem Marker <strong>Eingabe des Piloten</strong>. Akzeptiere ihn mit <strong>Als offiziell markieren</strong> in der Zeile. Wenn in der Gruppe Piloteneingaben ausstehen, erscheint in der Werkzeugleiste die Taste <strong>Alle gültigen Zeilen als offiziell markieren</strong>; sie akzeptiert alle ausstehenden Zeilen auf einmal und teilt mit, welche sie ausgelassen hat und warum.",
+      "p2": "Zeilen können automatisch als offiziell markiert werden, wenn ein Durchgang abgeschlossen ist. Dies lässt sich in den Contest-Einstellungen konfigurieren.",
+      "figure": {
+        "caption": "Eine Zeile mit einer ausstehenden Piloteneinsendung, mit dem Marker „Eingabe des Piloten“ und der Aktion „Als offiziell markieren“.",
+        "alt": "Zeilen mit eingereichten Piloteneinsendungen und der Aktion „Als offiziell markieren“."
+      },
+      "p3": "Wenn der Contest ein Ergebnis automatisch akzeptiert, zeigt die Zeile <strong>Offiziell · automatisch</strong>. <strong>Bestätigen</strong> in der Zeile dokumentiert deine Entscheidung und schließt die Prüfung dazu ab."
+    },
+    "scoreCheck": {
+      "title": "Ergebnisprüfung",
+      "p": "<strong>Ergebnisprüfung</strong> in der Werkzeugleiste prüft die Gruppe, ohne etwas zu ändern. Sie listet fehlende Eingaben und Werte außerhalb des erwarteten Bereichs, gruppiert nach Pilot. Wenn du einen Eintrag auswählst, springst du direkt zu dieser Zeile und diesem Feld. Ein sauberer Befund lautet „Alle N Piloten eingegeben, nichts außerhalb des Bereichs“.",
+      "figure": {
+        "caption": "Die Ergebnisprüfung geöffnet, mit den zu prüfenden Eingaben, gruppiert nach Pilot.",
+        "alt": "Das Ergebnisprüfungs-Panel mit den zu prüfenden Eingaben."
+      }
+    },
+    "status": {
+      "title": "Den Status lesen",
+      "p": "Jede Zeile trägt einen Status — <strong>Nicht eingegeben</strong>, <strong>Eingereicht</strong>, <strong>Offiziell</strong>, <strong>Offiziell · automatisch</strong>, <strong>Gesperrt</strong> oder <strong>Rückgezogen</strong> — sowie einen <strong>Nicht gespeichert</strong>-Marker, solange ihre Werte nicht gespeichert sind. Die Spalte <strong>Anzeigen</strong> zeigt, woher ein Ergebnis stammt (<strong>Eingabe des Piloten</strong>) und ob eine Prüfung aussteht. Zusammen mit dem Statusstreifen siehst du auf einen Blick, welche Zeilen noch Arbeit brauchen und welche erledigt sind."
+    },
+    "rowActions": {
+      "title": "Zeilenaktionen",
+      "p": "Das Menü mit drei Punkten am Ende jeder Zeile öffnet die <strong>Ergebnishistorie</strong> des Piloten und lässt dich einen Piloten ab einem Durchgang <strong>rückziehen</strong> oder ihn bei geänderten Plänen <strong>wieder einsetzen</strong>. Die übrigen Flüge eines zurückgezogenen Piloten zählen nicht mehr als ausstehend."
+    },
+    "locking": {
+      "title": "Ergebnisse sperren",
+      "p": "Ergebnisse können auf Gruppen-, Durchgangs- oder Contest-Ebene gesperrt werden, damit sie nicht versehentlich geändert werden. Der Statusstreifen und jede Zeile zeigen den Sperrzustand an, und eine gesperrte Zeile kann nicht bearbeitet werden.",
+      "callout": {
+        "label": "Demnächst",
+        "text": "Die Sperraktion selbst ist in diesem Build noch nicht verfügbar. Die Werkzeugleiste zeigt eine Taste <strong>Sperren…</strong>, und die Seite versteht bereits den Sperrzustand, aber das Sperren von dieser Seite kommt in einer späteren Version."
+      }
+    },
+    "offline": {
+      "title": "Offline arbeiten",
+      "p": "In der Windows-App kannst du ohne Verbindung bewerten: Jede Änderung wird sofort auf deinem Laptop gespeichert und in der Warteschlange für die Synchronisation gehalten, wenn du dich wieder verbindest. Die Selbsterfassung der Piloten benötigt weiterhin das Internet, daher wird ein vollständig offener Contest hier von dir oder einem offiziellen bewertet.",
+      "callout": {
+        "label": "Demnächst",
+        "text": "Wiederflüge einer Gruppe oder eines Durchgangs sowie das Panel, mit dem du die Prüfanfrage eines Piloten genehmigen oder ablehnen kannst, sind unterwegs. Eine ausstehende Prüfung zeigt sich in der Zwischenzeit bereits als Marker in der Zeile."
+      }
+    },
+    "keepReading": {
+      "title": "Weiterlesen",
+      "body": "Um zu erfahren, was jedes F5J-Feld bedeutet und wie das Ergebnis berechnet wird, sieh in die <f5j>F5J-Schnellübersicht</f5j>. Für die Piloten-Eingabe eines Flugs sieh in <participantScoring>Hilfe zur Eingabe meines Ergebnisses</participantScoring>, und für die Konfiguration der Bewertung und Veröffentlichung in <advancedConfiguration>Erweiterte Contest-Konfiguration</advancedConfiguration>."
+    }
   }
 }
