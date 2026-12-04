@@ -1,0 +1,202 @@
+import 'dart:math';
+
+import 'package:soar_score_core/soar_score_core.dart';
+
+/// How a pilot came to be listed on the draw page.
+enum DraftSource { rowMenu, search, random }
+
+/// One pilot listed on the draw page.
+class DraftEntry {
+  const DraftEntry(
+    this.participationId,
+    this.source, {
+    this.choice,
+    this.drawPosition,
+  });
+
+  final Id participationId;
+  final DraftSource source;
+
+  /// Null until the director chooses, as for a pilot just drawn.
+  final ReFlightDrawChoice? choice;
+
+  /// The "Add Random" call that listed the pilot.
+  final int? drawPosition;
+
+  /// Whether the pilot takes a place in the group.
+  bool get counts => choice != ReFlightDrawChoice.declines;
+
+  DraftEntry withChoice(ReFlightDrawChoice choice) => DraftEntry(
+    participationId,
+    source,
+    choice: choice,
+    drawPosition: drawPosition,
+  );
+}
+
+/// The code of a pilot who cannot be granted the re-flight because their
+/// flight comes from another re-flight than the pilots already granted it.
+const String mixedReFlightsBlock = 'mixed_re_flights';
+
+/// A drawn re-flight group while the director puts it together. Nothing in it
+/// is stored until the group is created.
+class ReFlightDrawDraft {
+  ReFlightDrawDraft({
+    required this.seed,
+    required this.recommendedSize,
+    required this.maximumSize,
+    required Iterable<ReFlightDrawPilot> pilots,
+  }) : _pilots = {for (final p in pilots) p.participationId: p} {
+    size = _startingSize;
+  }
+
+  /// The seed every "Add Random" call of this page derives its own from.
+  final int seed;
+  int recommendedSize;
+  int maximumSize;
+  Map<Id, ReFlightDrawPilot> _pilots;
+
+  final List<DraftEntry> entries = [];
+
+  /// Every "Add Random" call, those of pilots removed again included.
+  final List<ReFlightDrawCall> draws = [];
+
+  /// The places in the group.
+  late int size;
+
+  /// The group size and pilot count the director confirmed as an exception.
+  (int, int)? _confirmed;
+
+  int get _startingSize =>
+      max(ReFlightService.minimumGroupSize, min(recommendedSize, maximumSize));
+
+  /// Whether the director changed anything but the pilot the page opened with.
+  bool changedFrom(int startingEntries) =>
+      entries.length != startingEntries ||
+      draws.isNotEmpty ||
+      size != _startingSize;
+
+  ReFlightDrawPilot? pilot(Id id) => _pilots[id];
+
+  Iterable<ReFlightDrawPilot> get pilots => _pilots.values;
+
+  Set<Id> get listed => {for (final e in entries) e.participationId};
+
+  List<DraftEntry> get counted => [
+    for (final e in entries)
+      if (e.counts) e,
+  ];
+
+  List<DraftEntry> get granted => [
+    for (final e in entries)
+      if (e.choice == ReFlightDrawChoice.granted) e,
+  ];
+
+  List<DraftEntry> get unchosen => [
+    for (final e in entries)
+      if (e.choice == null) e,
+  ];
+
+  int get declined => entries.length - counted.length;
+
+  bool get isFull => counted.length >= size;
+
+  /// The pilots "Add Random" can pick now.
+  List<Id> get candidates => reFlightDrawCandidates(
+    pilots,
+    listed: listed,
+    counted: {for (final e in counted) e.participationId},
+  );
+
+  /// The most pilots the group can have with the pilots left to draw.
+  int get achievableSize =>
+      min(maximumSize, counted.length + candidates.length);
+
+  /// Whether the places asked for cannot all be filled.
+  bool get cannotBeFilled => size > achievableSize;
+
+  /// The size the director confirms when the group falls short.
+  int get shortSize => cannotBeFilled ? achievableSize : counted.length;
+
+  bool get needsException => cannotBeFilled || counted.length < recommendedSize;
+
+  bool get exceptionConfirmed => _confirmed == (size, counted.length);
+
+  set exceptionConfirmed(bool value) =>
+      _confirmed = value ? (size, counted.length) : null;
+
+  bool get canShrink =>
+      size > max(ReFlightService.minimumGroupSize, counted.length);
+
+  bool get canGrow => size < maximumSize;
+
+  /// Why the pilot [id] cannot be granted the re-flight, as a code, or null.
+  String? grantBlock(Id id) {
+    final pilot = _pilots[id];
+    if (pilot == null) return 'not_flying';
+    final block = pilot.claimBlock;
+    if (block != null) return block;
+    for (final entry in granted) {
+      if (entry.participationId != id &&
+          _pilots[entry.participationId]?.reFlightId != pilot.reFlightId) {
+        return mixedReFlightsBlock;
+      }
+    }
+    return null;
+  }
+
+  /// Whether [choice] can be made for [entry].
+  bool canChoose(DraftEntry entry, ReFlightDrawChoice choice) {
+    if (choice == ReFlightDrawChoice.declines) return true;
+    // A pilot who declined takes a place again.
+    if (!entry.counts && isFull) return false;
+    final pilot = _pilots[entry.participationId];
+    if (pilot == null || pilot.exclusion != null) return false;
+    return choice != ReFlightDrawChoice.granted ||
+        grantBlock(entry.participationId) == null;
+  }
+
+  void grant(Id id, DraftSource source) =>
+      entries.add(DraftEntry(id, source, choice: ReFlightDrawChoice.granted));
+
+  /// Draws one pilot, or null when the group is full or nobody is left.
+  Id? addRandom() {
+    final pool = candidates;
+    if (isFull || pool.isEmpty) return null;
+    final position = draws.length + 1;
+    final picked = reFlightDrawPick(pool, reFlightDrawSeed(seed, position));
+    draws.add(
+      ReFlightDrawCall(
+        position: position,
+        participationId: picked,
+        listed: listed,
+        counted: [for (final e in counted) e.participationId],
+      ),
+    );
+    entries.add(DraftEntry(picked, DraftSource.random, drawPosition: position));
+    return picked;
+  }
+
+  void choose(Id id, ReFlightDrawChoice choice) {
+    final at = entries.indexWhere((e) => e.participationId == id);
+    if (at >= 0) entries[at] = entries[at].withChoice(choice);
+  }
+
+  void remove(Id id) => entries.removeWhere((e) => e.participationId == id);
+
+  /// Takes a newer reading of the round, keeping what still applies.
+  void update({
+    required int recommended,
+    required int maximum,
+    required Iterable<ReFlightDrawPilot> pilots,
+  }) {
+    final untouched = size == _startingSize;
+    recommendedSize = recommended;
+    maximumSize = maximum;
+    _pilots = {for (final p in pilots) p.participationId: p};
+    entries.removeWhere((e) => !_pilots.containsKey(e.participationId));
+    size = untouched
+        ? max(_startingSize, counted.length)
+        : max(min(size, maximumSize), counted.length);
+  }
+}

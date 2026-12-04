@@ -11,6 +11,7 @@ import 'package:soar_score_contest/api_client_provider.dart';
 import 'package:soar_score_contest/app_sync_provider.dart';
 import 'package:soar_score_contest/l10n/app_localization_delegates.dart';
 import 'package:soar_score_contest/l10n/app_localizations.dart';
+import 'package:soar_score_contest/pages/contest/re_flight_draw_page.dart';
 import 'package:soar_score_contest/pages/contest/re_flight_page.dart';
 import 'package:soar_score_contest/pages/contest/scoring_page.dart';
 import 'package:soar_score_contest/router.dart';
@@ -28,6 +29,8 @@ Id _sid(String kind, int n) =>
     Id.parse('019c0000-0000-7000-8000-$kind${n.toString().padLeft(8, '0')}');
 
 /// The assignment id of [pilot] (1 to 4) in [round] of the drawn matrix.
+Id scoringParticipationId(int pilot) => _sid('0001', pilot);
+
 Id scoringAssignmentId(int round, int pilot) =>
     _sid('0004', round * 100 + pilot);
 
@@ -84,6 +87,29 @@ class ScoringServer {
 
   /// When set, a re-fly request waits for this before it is answered.
   Completer<void>? holdReFly;
+
+  /// What `GET /re-flights/draw-context` answers: pilots 1 and 2 fly group
+  /// A of round 1 and pilots 3 and 4 group B.
+  ReFlightDrawContextView drawContext = ReFlightDrawContextView(
+    recommendedSize: 2,
+    maximumSize: 4,
+    pilots: [
+      for (var n = 1; n <= 4; n++)
+        ReFlightDrawPilotView(
+          participationId: scoringParticipationId(n),
+          group: n <= 2 ? 1 : 2,
+        ),
+    ],
+  );
+
+  /// The bodies of the draws received.
+  final drawRequests = <Map<String, dynamic>>[];
+
+  /// Answers a draw with this status and the server's refusal.
+  int drawStatus = 201;
+
+  /// When set, a draw waits for this before it is answered.
+  Completer<void>? holdDraw;
 
   /// What `GET /re-flights/move-targets` answers.
   List<ReFlightMoveTargetView> moveTargets = const [
@@ -1017,6 +1043,35 @@ class ScoringServer {
       final (status, answer) = _enter(assignmentId, body);
       return _json(answer, status);
     }
+    if (request.method == 'GET' && path.endsWith('/re-flights/draw-context')) {
+      return _json(drawContext.toJson());
+    }
+    if (request.method == 'POST' && path.endsWith('/re-flights/draw')) {
+      final body = jsonDecode(request.body) as Map<String, dynamic>;
+      drawRequests.add(body);
+      await holdDraw?.future;
+      if (offlineOnEntry) {
+        throw http.ClientException('offline', request.url);
+      }
+      if (drawStatus != 201) {
+        return _json({
+          'error': {
+            'code': 'draw_changed',
+            'message': 'the pilots who can be drawn changed',
+          },
+        }, drawStatus);
+      }
+      final round = matrixServer.matrix!.rounds.firstWhere(
+        (r) => r.id.value == body['round_id'],
+      );
+      final reFlight = seedReFlight(
+        round.ordinal,
+        1,
+        id: Id.parse(body['id'] as String),
+        reason: body['reason'] as String,
+      );
+      return _json(reFlight.toJson(), 201);
+    }
     if (request.method == 'GET' && path.endsWith('/re-flights/move-targets')) {
       return _json({
         'targets': [for (final target in moveTargets) target.toJson()],
@@ -1110,6 +1165,7 @@ Future<void> pumpScoringPage(
   addTearDown(tester.view.reset);
   final reFlightGuard = UnsavedChangesGuard();
   final scoringGuard = UnsavedChangesGuard();
+  final drawGuard = UnsavedChangesGuard();
   final router = GoRouter(
     initialLocation: contestScoringPath(
       matrixContestId,
@@ -1158,6 +1214,20 @@ Future<void> pumpScoringPage(
           ),
         ),
         onExit: (context, state) => reFlightGuard.confirmLeave(),
+      ),
+      GoRoute(
+        path: '${contestScoringPath(matrixContestId)}/re-flight/draw',
+        builder: (context, state) => Scaffold(
+          body: ContestReFlightDrawPage(
+            contestId: matrixContestId,
+            round: int.tryParse(state.uri.queryParameters['round'] ?? ''),
+            group: int.tryParse(state.uri.queryParameters['group'] ?? ''),
+            pilot: state.uri.queryParameters['pilot'],
+            guard: drawGuard,
+            newSeed: () => 7,
+          ),
+        ),
+        onExit: (context, state) => drawGuard.confirmLeave(),
       ),
       GoRoute(
         path: contestMatrixPath(matrixContestId),

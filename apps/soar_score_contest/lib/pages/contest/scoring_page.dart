@@ -33,6 +33,7 @@ import '../../widgets/scoring/score_row_tile.dart';
 import '../../widgets/scoring/scoring_context_strip.dart';
 import '../../widgets/scoring/scoring_toolbar.dart';
 import '../../widgets/scoring/confirm_zeros_dialog.dart';
+import '../../widgets/scoring/refly_existing_dialog.dart';
 import '../../widgets/scoring/refly_group_dialog.dart';
 import '../../widgets/scoring/refly_move_dialog.dart';
 import '../../widgets/scoring/unsaved_edits_dialog.dart';
@@ -269,19 +270,49 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     final c = _controller!;
     final round = c.round;
     final group = c.group;
-    if (!await askReFlyGroup(context) || !mounted) return;
+    final answer = await askReFlyGroup(context);
+    if (answer == null || !mounted) return;
     // The route's onExit asks about unsaved rows before the page changes.
-    context.go(contestReFlightPath(widget.contestId, round, group));
+    context.go(switch (answer) {
+      ReFlyGroupAnswer.wholeGroup => contestReFlightPath(
+        widget.contestId,
+        round,
+        group,
+      ),
+      ReFlyGroupAnswer.drawnGroup => contestReFlightDrawPath(
+        widget.contestId,
+        round,
+        group,
+      ),
+    });
   }
 
-  /// Moves the pilot of [row] into another group of the round to fly again,
-  /// and opens that group.
+  /// Awards the pilot of [row] a re-flight: in another group of the round,
+  /// which then opens, or in a drawn group, on its own page.
   Future<void> _selectReFlight(ScoringRow row) async {
     final c = _controller!;
     // The page changes group afterwards, so typed rows are settled first.
     if (!await _resolveUnsaved() || !mounted) return;
     final data = c.data!;
     final round = data.roundByOrdinal(c.round)!;
+    final route = await askReFlyExistingGroup(
+      context,
+      client: c.client,
+      contestId: data.contest.id,
+      assignmentId: row.id,
+    );
+    if (route == null || !mounted) return;
+    if (route == ReFlightRoute.drawnGroup) {
+      context.go(
+        contestReFlightDrawPath(
+          widget.contestId,
+          c.round,
+          c.group,
+          pilot: row.assignment.contestParticipationId.value,
+        ),
+      );
+      return;
+    }
     final result = await showReFlightMoveDialog(
       context,
       client: c.client,

@@ -38,6 +38,7 @@ import 'matrix_service.dart';
 import 'matrix_slot_rules.dart';
 import 'seeded_random.dart';
 
+part 're_flight_create_draw.dart';
 part 're_flight_draw.dart';
 
 /// How a group of a round suits a pilot who is moved into it for a

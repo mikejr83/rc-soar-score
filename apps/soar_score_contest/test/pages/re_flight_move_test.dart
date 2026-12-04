@@ -52,6 +52,8 @@ Future<void> _openDialog(WidgetTester tester) async {
   await _openRowMenu(tester);
   await tester.tap(_key('menu-select-reflight'));
   await tester.pumpAndSettle();
+  await tester.tap(_key('refly-existing-yes'));
+  await tester.pumpAndSettle();
 }
 
 PopupMenuItem<String> _item(WidgetTester tester) =>
@@ -173,22 +175,6 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(server.moveRequests.single['lane'], 3);
-    });
-
-    testWidgets('says when no group can take the pilot', (tester) async {
-      final server = _flown()
-        ..moveTargets = [
-          _target(2, fit: ReFlightMoveFit.blocked, code: 'group_already_flown'),
-        ];
-      await pumpScoringPage(tester, server, round: 1, group: 1);
-      await _openDialog(tester);
-
-      expect(find.text(_l10n.reFlyMoveNone('Ann Lee')), findsOneWidget);
-      expect(_key('refly-move-confirm'), findsNothing);
-      await tester.tap(_key('refly-move-cancel'));
-      await tester.pumpAndSettle();
-      expect(_key('refly-move-dialog'), findsNothing);
-      expect(server.moveRequests, isEmpty);
     });
 
     testWidgets('offers only a reload when the server refuses', (tester) async {

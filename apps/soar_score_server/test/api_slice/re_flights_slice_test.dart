@@ -215,6 +215,46 @@ void _tests(SliceBackend backend) {
     expect(list['re_flights'], hasLength(1));
   });
 
+  test('reads what a draw can be made of and creates it once', () async {
+    await fly();
+    final context = await api.expectOk(
+      'GET',
+      '/contests/$_contestId/re-flights/draw-context'
+          '?round_id=${rounds[0]['id']}',
+    );
+    expect(context['maximum_size'], 2);
+    expect(context['recommended_size'], 2);
+    final pilots = (context['pilots']! as List).cast<Map<String, Object?>>();
+    expect(pilots, hasLength(_pilots));
+
+    final claimant = groupOne().first['contest_participation_id']! as String;
+    final other =
+        assignments.firstWhere(
+              (a) =>
+                  a['scheduled_round_id'] == rounds[0]['id'] && a['group'] == 2,
+            )['contest_participation_id']!
+            as String;
+    final body = <String, Object?>{
+      'id': '019c0000-0000-7000-8000-000000000731',
+      'round_id': rounds[0]['id'],
+      'entries': [
+        {'participation_id': claimant, 'choice': 'granted'},
+        {'participation_id': other, 'choice': 'accepts'},
+      ],
+      'seed': 5,
+      'requested_group_size': 2,
+      'reason': 'Mid-air',
+    };
+    final path = '/contests/$_contestId/re-flights/draw';
+    final created = await api.expectOk('POST', path, status: 201, body: body);
+    expect(created['type'], 'RandomDraw');
+    expect(created['status'], 'ReadyToFly');
+    expect(created['flown_group'], 3);
+    await api.expectOk('POST', path, status: 201, body: body);
+    final list = await api.expectOk('GET', '/contests/$_contestId/re-flights');
+    expect(list['re_flights'], hasLength(1));
+  });
+
   test('refuses a pilot of another group and a blank reason', () async {
     final path = '/contests/$_contestId/re-flights/group';
     final other = assignments.firstWhere(

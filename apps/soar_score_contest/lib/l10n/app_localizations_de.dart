@@ -5073,10 +5073,252 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Wiederholung dieser Gruppe kann in ihrem aktuellen Zustand durchgeführt werden. Die ursprünglichen Ergebnisse bleiben erhalten und das Endergebnis der Runde für den Piloten ist das bessere der beiden. Nicht eingetragene Ergebnisse werden als Null gezählt. Wählen Sie „Nein“, wenn eine Wiederholung per Losung durchgeführt werden soll. Wählen Sie die Schaltfläche „Abbrechen“ und verwenden Sie das Aktionsmenü in der Zeile eines Piloten, um einzelne Piloten in eine spätere Gruppe zu verschieben.';
 
   @override
+  String get reFlyDialogNo => 'Nein';
+
+  @override
   String get reFlyDialogTitle => 'Ganze Gruppe wiederholen?';
 
   @override
   String get reFlyDialogYes => 'Ja';
+
+  @override
+  String get reFlyDrawAccepts => 'Akzeptiert';
+
+  @override
+  String reFlyDrawAddedRandom(String name) {
+    return '$name zufällig hinzugefügt. Wählen Sie „Akzeptiert“ oder „Lehnt ab“.';
+  }
+
+  @override
+  String reFlyDrawAddedSearch(String name) {
+    return '$name hinzugefügt, Wiederholung gewährt.';
+  }
+
+  @override
+  String reFlyDrawBlockedChoice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Piloten brauchen eine Wahl.',
+      one: '1 Pilot braucht eine Wahl.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reFlyDrawBlockedDeviation => 'Haken Sie zuerst „Ich verstehe“ an.';
+
+  @override
+  String get reFlyDrawBlockedGrant =>
+      'Markieren Sie mindestens einen Piloten als „Wiederholung gewährt“.';
+
+  @override
+  String get reFlyDrawBlockedSmall => 'Bestätigen Sie die kleinere Gruppe.';
+
+  @override
+  String get reFlyDrawBlockedTwo => 'Fügen Sie mindestens 2 Piloten hinzu.';
+
+  @override
+  String get reFlyDrawCannotGrant => 'Kann keine Wiederholung erhalten';
+
+  @override
+  String reFlyDrawChoiceFor(String name) {
+    return 'Wahl für $name';
+  }
+
+  @override
+  String reFlyDrawCount(int count, int size) {
+    return '$count von $size Plätzen belegt';
+  }
+
+  @override
+  String reFlyDrawDeclinedCount(int count) {
+    return '$count abgelehnt, nicht gezählt';
+  }
+
+  @override
+  String get reFlyDrawDeclines => 'Lehnt ab';
+
+  @override
+  String reFlyDrawDevBody(String name, String group) {
+    return 'Auch das Verschieben von $name in Gruppe $group würde eine Wiederholung innerhalb dieser Runde ermöglichen, ohne zusätzliche Piloten zu ziehen.';
+  }
+
+  @override
+  String get reFlyDrawDevConfirm =>
+      'Ich verstehe, stattdessen eine Wiederholungsgruppe erstellen';
+
+  @override
+  String get reFlyDrawDevTitle =>
+      'Das Verschieben des Piloten war die bevorzugte Option';
+
+  @override
+  String get reFlyDrawEmptyBody =>
+      'Finden Sie jeden oben. Verwenden Sie dann „Zufällig hinzufügen“, um die Gruppe mit per Zufallsziehung bestimmten Piloten zu füllen.';
+
+  @override
+  String get reFlyDrawEmptyTitle =>
+      'Fügen Sie die Piloten hinzu, denen eine Wiederholung gewährt wurde';
+
+  @override
+  String reFlyDrawEyebrow(int round) {
+    return 'Runde $round · Wiederholung per Los';
+  }
+
+  @override
+  String get reFlyDrawFull => 'Gruppe ist voll';
+
+  @override
+  String get reFlyDrawHowRandom => 'Zufällig hinzugefügt';
+
+  @override
+  String get reFlyDrawHowRow => 'Aus dem Zeilenmenü';
+
+  @override
+  String get reFlyDrawHowSearch => 'Per Suche hinzugefügt';
+
+  @override
+  String reFlyDrawIntro(int round) {
+    return 'Fügen Sie die Piloten hinzu, denen eine Wiederholung gewährt wurde, und füllen Sie die Gruppe dann mit ausgelosten Piloten. Piloten mit gewährter Wiederholung erhalten deren Ergebnis; die anderen behalten das bessere ihrer beiden Ergebnisse. Die Gruppe wird am Ende von Runde $round angefügt.';
+  }
+
+  @override
+  String get reFlyDrawLarger => 'Größere Gruppe';
+
+  @override
+  String get reFlyDrawListTitle => 'Piloten in dieser Wiederholung';
+
+  @override
+  String get reFlyDrawListed => 'Bereits aufgelistet';
+
+  @override
+  String get reFlyDrawMinNone =>
+      'Eine Wiederholungsgruppe braucht mindestens 2 Piloten.';
+
+  @override
+  String get reFlyDrawMinOne =>
+      'Eine Wiederholungsgruppe braucht mindestens 2 Piloten. Fügen Sie einen weiteren hinzu oder verwenden Sie „Zufällig hinzufügen“.';
+
+  @override
+  String get reFlyDrawMixed =>
+      'Fliegt in einer anderen Wiederholung als die bereits gewählten Piloten';
+
+  @override
+  String reFlyDrawNoMatch(String query) {
+    return 'Kein Pilot entspricht „$query“.';
+  }
+
+  @override
+  String get reFlyDrawNotFlying => 'Fliegt in dieser Runde nicht';
+
+  @override
+  String get reFlyDrawNoteChoose =>
+      'Wählen Sie „Akzeptiert“ oder „Lehnt ab“ für diesen Piloten.';
+
+  @override
+  String get reFlyDrawNoteDeclined =>
+      'Abgelehnt. Bleibt aufgelistet, zählt nicht zur Gruppengröße und „Zufällig hinzufügen“ wird diesen Piloten nicht erneut wählen.';
+
+  @override
+  String get reFlyDrawOfflineBody =>
+      'Sie können die Gruppe trotzdem erstellen. Sie wird auf diesem Gerät gespeichert und synchronisiert, wenn Sie wieder online sind.';
+
+  @override
+  String get reFlyDrawOfflineTitle => 'Sie sind offline';
+
+  @override
+  String reFlyDrawOriginal(String group) {
+    return 'Ursprüngliche Gruppe: Gruppe $group';
+  }
+
+  @override
+  String get reFlyDrawOtherDraw =>
+      'Eine andere Ziehung für diesen Piloten ist im Gange';
+
+  @override
+  String get reFlyDrawOverBody =>
+      'Die anderen Piloten sind zurückgezogen, bereits aufgelistet oder Teamkollegen bereits aufgelisteter Piloten.';
+
+  @override
+  String reFlyDrawOverTitle(int count) {
+    return 'Nur $count Piloten können in dieser Gruppe fliegen.';
+  }
+
+  @override
+  String get reFlyDrawRandom => 'Zufällig hinzufügen';
+
+  @override
+  String get reFlyDrawRandomFull =>
+      'Die Gruppe ist voll. Entfernen Sie einen Piloten oder vergrößern Sie die Gruppe, um weitere hinzuzufügen.';
+
+  @override
+  String get reFlyDrawRandomHelp =>
+      'Fügt jeweils einen Piloten hinzu, gezogen aus Piloten, die nicht in dieser Gruppe sind. Wählt niemals zurückgezogene Piloten, Teamkollegen bereits aufgelisteter Piloten oder jemanden, der abgelehnt hat.';
+
+  @override
+  String get reFlyDrawRandomNone =>
+      'Kein Pilot ist mehr zur Ziehung verfügbar.';
+
+  @override
+  String reFlyDrawRemove(String name) {
+    return '$name entfernen';
+  }
+
+  @override
+  String reFlyDrawRemoved(String name) {
+    return '$name entfernt.';
+  }
+
+  @override
+  String get reFlyDrawRetired => 'Zurückgezogen';
+
+  @override
+  String get reFlyDrawSearchHint => 'Piloten nach Name oder Nummer suchen';
+
+  @override
+  String get reFlyDrawSearchLabel =>
+      'Piloten suchen, um eine Wiederholung zu gewähren';
+
+  @override
+  String get reFlyDrawShow => 'Anzeigen';
+
+  @override
+  String reFlyDrawSizeHelp(int round, int median, int max) {
+    return 'Median Runde $round: $median · Wettbewerb erlaubt bis zu $max';
+  }
+
+  @override
+  String get reFlyDrawSizeLabel => 'Gruppengröße';
+
+  @override
+  String reFlyDrawSizeNote(int recommended, int size) {
+    return 'Die Gruppengröße der Disziplin beträgt $recommended. Diese Wiederholungsgruppe hat $size Plätze.';
+  }
+
+  @override
+  String reFlyDrawSmallConfirm(int count, int size) {
+    return 'Gruppe mit $count statt $size erstellen';
+  }
+
+  @override
+  String reFlyDrawSmallTitle(int count, int recommended) {
+    return 'Diese Gruppe wird $count Piloten haben, weniger als die Gruppengröße von $recommended.';
+  }
+
+  @override
+  String get reFlyDrawSmaller => 'Kleinere Gruppe';
+
+  @override
+  String reFlyDrawTeammate(String names) {
+    return 'Teamkollege von $names';
+  }
+
+  @override
+  String get reFlyExistingBody =>
+      'Soll diesem Piloten eine Wiederholung in einer kommenden Gruppe gewährt werden? Wählen Sie „Nein“, wenn der Pilot eine Wiederholung in einer ausgelosten Gruppe erhalten soll.';
+
+  @override
+  String get reFlyExistingTitle => 'In bestehender Gruppe wiederholen?';
 
   @override
   String reFlyFailedBody(String reason) {
