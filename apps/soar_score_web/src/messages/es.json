@@ -754,5 +754,147 @@
       "title": "Sigue leyendo",
       "body": "<advancedConfiguration>Configuración avanzada del torneo</advancedConfiguration> es la siguiente lectura: dibujar la matriz, puntuar y publicar."
     }
+  },
+  "contestMatrix": {
+    "title": "Matriz del Concurso",
+    "description": "Documentación de referencia de la página matriz del concurso.",
+    "eyebrow": "<b>Director</b> · Referencia",
+    "lede": "La matriz es el calendario de vuelos de tu concurso. En cada ronda divide a tus pilotos puntuables en grupos que vuelan juntos. La página matriz es donde dibujas ese calendario por primera vez, revisas qué tan justo es el sorteo, agregas rondas a medida que el concurso crece, redibujas las rondas aún sin puntaje y mueves a un piloto cuando las reglas lo permiten.",
+    "page": {
+      "title": "La página",
+      "body": "La página tiene dos estados, determinados por si la matriz ya fue dibujada. Hasta que la dibujes, muestra un estado vacío y el formulario del primer sorteo. Una vez que existe una matriz, el formulario desaparece y la página es principalmente de lectura: la cuadrícula, el resumen de justicia y las acciones para agregar o redibujar rondas.",
+      "figure": {
+        "caption": "Una matriz de vuelo completada que muestra un sorteo promedio.",
+        "alt": "Una matriz de vuelo completada."
+      }
+    },
+    "drawing": {
+      "title": "Dibujar la primera matriz",
+      "intro": "Hasta que la matriz se dibuja, la página muestra el formulario de sorteo. Proporciones dos números: el número de rondas y los grupos por ronda. Ambos se preconfiguran con los valores que fijaste en las opciones de sorteo del \"Asistente de nuevo concurso\" o en la página de configuración, y una nota bajo cada campo indica de dónde vino el valor, por ejemplo \"De la configuración del concurso: 6 rondas\".",
+      "prefilled": "Los valores preconfigurados son valores de planificación, no fijos. Puedes editar cualquiera de los campos; cuando un campo difiere del valor sugerido, la nota cambia y ofrece restablecerlo.",
+      "sizes": "Debajo del campo de grupos, el formulario muestra los tamaños resultantes de los grupos, por ejemplo \"3 grupos: 7, 7, 6 pilotos\". Te avisa cuando algún grupo tendría menos de dos pilotos. Si la protección de equipos está activada, también muestra el número mínimo de grupos.",
+      "figures": {
+        "caption": "La página matriz antes de haber realizado algún sorteo.",
+        "notDrawn": {
+          "alt": "El formulario del primer sorteo.",
+          "caption": "El formulario antes de haber realizado algún sorteo."
+        },
+        "prefilled": {
+          "alt": "El formulario del primer sorteo con valores preconfigurados.",
+          "caption": "El formulario con valores preconfigurados."
+        }
+      },
+      "settingsIntro": "Los ajustes que provienen de la configuración del concurso se muestran solo para lectura, cada uno con un enlace para cambiarlo en Configuración:",
+      "settings": {
+        "teamProtection": "Protección de equipos (activada o desactivada)",
+        "drawMode": "Modo de sorteo (Hombre contra hombre o Hombre contra hombre sembrado)",
+        "backToBack": "Vuelos consecutivos (permitidos o evitados)",
+        "laneMode": "Modo de carriles (ninguno o aleatorio)",
+        "pilotsInDraw": "Pilotos en el sorteo (solo pilotos puntuables, excluidos los no volantes)",
+        "configRevision": "La revisión de la configuración"
+      },
+      "seeded": "En un concurso sembrado, las rondas preliminares se dibujan primero. Las rondas sembradas llegan después, una por una, desde la clasificación preliminar; la página muestra una línea de estado que indica cuántos vuelos preliminares aún necesitan puntaje antes de que se pueda dibujar la siguiente ronda sembrada.",
+      "advanced": "La sección <strong>Avanzado</strong> está colapsada por defecto. Contiene la semilla aleatoria (déjala en blanco y el servidor elige una; la misma semilla con la misma configuración siempre da la misma matriz), los intentos por ronda (grupos que el servidor prueba; más intentos pueden mejorar la justicia) y la cantidad de semillas (inicios independientes que el servidor ejecuta, conservando el resultado más justo).",
+      "drawConfirm": "Al presionar <strong>Dibujar matriz</strong>, se abre una confirmación que indica pilotos, rondas y grupos, así como la revisión de la configuración. Los números de piloto se asignan con este sorteo y la matriz no puede deshacerse — las rondas sin puntaje pueden redibujarse después.",
+      "confirmFigure": {
+        "caption": "El diálogo de confirmación antes de dibujar la primera matriz.",
+        "alt": "El diálogo de confirmación para dibujar la matriz."
+      },
+      "fail": "Un sorteo que falla nunca cambia la página ni pierde tus valores. Si el servidor rechaza la configuración, el mensaje se muestra en el formulario; si el servidor no se puede alcanzar, o el concurso cambió en el ínterin, un aviso ofrece intentar de nuevo o recargar.",
+      "notAllowed": "Cuando un sorteo no está permitido, el formulario sigue visible pero deshabilitado, con el motivo junto al botón: el concurso está bloqueado, el concurso está completo, hay menos de dos pilotos puntuables o la configuración tiene un problema (indicado, con un enlace para corregirlo)."
+    },
+    "grid": {
+      "title": "La cuadrícula de la matriz",
+      "grid": "Una vez dibujada, la página muestra la matriz como una cuadrícula: una columna por ronda, con los grupos de esa ronda apilados en la columna y el tamaño de cada grupo en su encabezado. Cada piloto puntuable aparece exactamente una vez por ronda; los participantes no volantes nunca aparecen.",
+      "rows": "Cada fila de piloto muestra el número del piloto, la insignia del equipo, el nombre y el carril cuando el modo de carril es aleatorio. Los equipos se marcan con un color y una insignia con letra; desde el equipo trece en adelante, los marcadores se dibujan con contorno para que las letras sigan siendo legibles.",
+      "headings": "Cada encabezado de ronda muestra el estado de la ronda con un ícono y texto — sin volar, en progreso, puntuada o cancelada — más una verificación de que cada piloto puntuable vuela exactamente una vez en esa ronda. Una ronda bloqueada muestra un ícono de candado, y una ronda después de la cual se descarta un puntaje de ronda se marca con un indicador de descarte.",
+      "figure": {
+        "caption": "Una matriz de vuelo completada que muestra un sorteo promedio.",
+        "alt": "Una matriz de vuelo completada."
+      }
+    },
+    "inspecting": {
+      "title": "Inspeccionar el sorteo",
+      "highlight": {
+        "title": "Resaltar piloto",
+        "body": "Seleccionar a un piloto — tocando o haciendo clic en su fila, o usando el teclado — resalta todas sus apariciones durante el concurso. Se abre un panel junto a la cuadrícula (debajo en una pantalla estrecha) que muestra dónde vuela el piloto en cada ronda, a los oponentes listados según cuántas veces se enfrentan (las repeticiones están marcadas) y a los pilotos con quienes el seleccionado nunca se enfrenta. Esa última lista es cómo detectar huecos en el sorteo. Selecciona al piloto de nuevo o presiona Esc para quitar el resaltado.",
+        "figure": {
+          "caption": "Un piloto seleccionado muestra cuántas veces vuela contra otros pilotos durante el concurso.",
+          "alt": "El piloto seleccionado visto en la matriz."
+        }
+      },
+      "findFilter": {
+        "title": "Buscar y filtrar",
+        "search": "La barra de búsqueda encuentra a un piloto por nombre o número. Indica cuántos pilotos coinciden y el botón <strong>Ir al primero</strong> desplaza la cuadrícula hasta la primera coincidencia. Cuando no hay coincidencias, lo indica.",
+        "allTeams": "El botón <strong>Todos los equipos</strong> filtra la cuadrícula a un solo equipo, para que veas dónde vuela cada uno de sus miembros. El botón muestra el equipo al que se filtra, y un botón de limpiar regresa a todos los equipos."
+      },
+      "fairness": {
+        "title": "Resumen de justicia",
+        "intro": "El resumen de justicia está sobre la cuadrícula y responde a la pregunta \"¿es bueno este sorteo?\" de un vistazo. Está colapsado a una sola línea hasta que lo abras.",
+        "score": "El puntaje de justicia es un porcentaje con una escala junto a él: 0% es el promedio de sorteos aleatorios, 100% es lo mejor posible — cada piloto vuela contra cada otro piloto exactamente la misma cantidad de veces. Una etiqueta marca el sorteo como bueno, promedio o pobre. Junto a él están las cifras clave:",
+        "figures": {
+          "unmet": "<strong>Oponentes sin enfrentar</strong> — pares de pilotos que nunca se enfrentan",
+          "maxRepeats": "<strong>Máximo de repeticiones</strong> — el mayor número de enfrentamientos de un solo par",
+          "laneUniformity": "<strong>Uniformidad de carriles</strong> — qué tan pareja se reparte cuando se usan carriles; menor es más pareja"
+        },
+        "histogram": "Un pequeño histograma muestra cuántos pares de pilotos se enfrentan 0, 1, 2 o 3+ veces, y la desviación absoluta media se da como cifra secundaria. Al abrir <strong>Detalles del sorteo</strong> se muestran los datos de referencia del sorteo: la revisión de la matriz, la revisión de la configuración, el algoritmo, la semilla aleatoria (copiable, para reproducir el mismo sorteo) y cuándo se dibujó la matriz.",
+        "callout": {
+          "label": "Dato interesante",
+          "text": "El algoritmo para generar el sorteo se probó repetidamente. Durante las pruebas noté que, para concursos con 15 a 20 pilotos y 3 o 4 grupos por ronda, se necesitaban al menos 8 rondas para asegurar una distribución justa de enfrentamientos entre pilotos."
+        },
+        "figure": {
+          "caption": "El resumen de justicia expandido con el puntaje, las cifras clave y el histograma de enfrentamientos",
+          "alt": "La vista de la sección de encabezado expandida en la página matriz."
+        }
+      }
+    },
+    "addingRounds": {
+      "title": "Agregar rondas y redibujar",
+      "intro": "Dos acciones están sobre la cuadrícula: <strong>Agregar rondas</strong> y <strong>Redibujar rondas sin puntaje</strong>.",
+      "addRounds": {
+        "title": "Agregar rondas",
+        "body": "Agregar rondas continúa la matriz después de su última ronda. Los pilotos que ya se enfrentaron se mantienen separados, como en el primer sorteo, y el resumen de justicia cuenta cada ronda. Los pilotos retirados no se dibujan."
+      },
+      "redraw": {
+        "title": "Redibujar rondas sin puntaje",
+        "body": "Un redibujo comienza en la primera ronda después de la última con puntajes y reemplaza todo lo que no tiene puntaje — así, con nada puntuado aún, reemplaza toda la matriz. Las rondas con puntajes nunca se tocan, y las rondas anteriores permanecen como están y aún cuentan para quién se ha enfrentado a quién. Las rondas reemplazadas no pueden restaurarse.",
+        "seed": "Cada redibujo usa una nueva semilla aleatoria, a menos que la fijes en Avanzado, así que un segundo redibujo da un sorteo diferente. Si ingresas menos rondas de las que no tienen puntaje, las rondas sobrantes se eliminan. Ambos formularios toman un motivo opcional, guardado en el historial de la matriz, y confirman lo que se dibujará y la revisión actual de la matriz antes de confirmar.",
+        "availability": "Las acciones están disponibles desde el primer sorteo hasta que el concurso esté completo. También están desactivadas mientras el concurso está bloqueado. Un redibujo está desactivado cuando todas las rondas tienen puntajes o cuando una ronda o grupo está bloqueado — desbloquéalo primero."
+      }
+    },
+    "moving": {
+      "title": "Mover un piloto",
+      "intro": "A veces el sorteo necesita un ajuste a mano: un piloto cae en un grupo donde no debería estar, o un cambio de última hora necesita reasentarse. Selecciona al piloto para resaltarlo, luego usa el menú <strong>Acciones del piloto</strong> en su fila y elige <strong>Mover</strong>.",
+      "dialog": "El diálogo muestra dónde vuela el piloto actualmente y pide una ronda, un grupo, un carril si el concurso usa carriles, y un motivo. El motivo es obligatorio y se guarda con el movimiento en el historial. Cada grupo está marcado:",
+      "groups": {
+        "recommended": "<strong>Recomendado</strong> — una elección normal",
+        "notIdeal": "<strong>No ideal</strong> — con el motivo: el grupo ya tiene puntajes, la ronda parece completada, o un compañero de equipo vuela en él",
+        "unavailable": "Grupos que no pueden elegirse — el grupo donde el piloto ya vuela, un grupo o ronda bloqueado, o el grupo de un compañero mientras la protección de equipos está activada"
+      },
+      "moved": "Un piloto movido muestra una etiqueta <strong>Movido</strong> en la cuadrícula, y su panel de piloto lista cada movimiento con su motivo. Un movimiento rechazado deja la cuadrícula sin cambios y el diálogo abierto con lo que ingresaste; si la matriz o el concurso cambiaron en el ínterin, el diálogo ofrece recargar.",
+      "figures": {
+        "caption": "El diálogo de mover piloto con grupos marcados como recomendados, no ideales o no disponibles",
+        "withoutScore": {
+          "alt": "El diálogo de mover piloto sin puntaje.",
+          "caption": "Este piloto puede moverse porque no tiene puntaje ingresado para esta ronda."
+        },
+        "withScore": {
+          "alt": "El diálogo de mover piloto con un puntaje ingresado para el piloto.",
+          "caption": "Este piloto tiene un puntaje para esta ronda, por lo que el movimiento no se recomienda."
+        }
+      },
+      "callout": {
+        "label": "No es la vía de corrección",
+        "text": "Mover a un piloto cuyo vuelo ya tiene puntaje descarta ese puntaje: queda en el historial como un reinicio y ya no cuenta. El diálogo te avisa y pide una confirmación explícita. La forma estándar de corregir un vuelo puntuado es corregirlo por la página de puntaje — usa un movimiento para reasentar, no para corregir un vuelo."
+      }
+    },
+    "configChanged": {
+      "title": "Cuando la configuración cambia",
+      "body": "Si cambias uno de los ajustes en los que un sorteo depende — protección de equipos, modo de sorteo, modo de carriles o las rondas preliminares —, un aviso sobre la cuadrícula lista lo que difiere y dice que la matriz existente no cambió. No se recalcula nada ni se pierde nada. Redibuja las rondas sin puntaje para aplicar el cambio; las rondas con puntajes conservan su sorteo. El aviso también enlaza directamente a la página de configuración."
+    },
+    "keepReading": {
+      "title": "Seguir leyendo",
+      "body": "Los ajustes con los que se construye el sorteo — protección de equipos, modo de sorteo, vuelos consecutivos y carriles — se configuran en <advancedConfiguration>Configuración avanzada del concurso</advancedConfiguration>. Para saber quién vuela en la matriz, y para agregar pilotos después del sorteo, ve a <participants>Participantes</participants>; para lo que significa una ronda puntuada para un redibujo, y para corregir un vuelo puntuado en lugar de mover a su piloto, ve a <scoring>Puntaje</scoring>; y para la copia impresa que pegás en el tablero del campo, ve a la página de <reports>Informes</reports>."
+    }
   }
 }

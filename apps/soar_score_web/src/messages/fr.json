@@ -754,5 +754,147 @@
       "title": "À lire ensuite",
       "body": "<advancedConfiguration>Configuration avancée de la compétition</advancedConfiguration> est la lecture suivante : tracer la matrice, noter et publier."
     }
+  },
+  "contestMatrix": {
+    "title": "Matrice de compétition",
+    "description": "Documentation de référence de la page matrice de compétition.",
+    "eyebrow": "<b>Directeur</b> · Référence",
+    "lede": "La matrice est le calendrier de vols de ta compétition. À chaque manche, elle répartit tes pilotes notés en groupes qui volent ensemble. La page matrice est là que tu dessines ce calendrier pour la première fois, tu examines l'équité du tirage, tu ajoutes des manches au fur et à mesure que la compétition grandit, tu redessines les manches encore non notées et tu déplaces un pilote lorsque les règles le permettent.",
+    "page": {
+      "title": "La page",
+      "body": "La page a deux états, déterminés par le fait qu'une matrice ait été dessinée. Tant que tu ne l'as pas dessinée, elle affiche un état vide et le formulaire du premier tirage. Une fois qu'une matrice existe, le formulaire disparaît et la page sert surtout à la lecture : la grille, le résumé d'équité et les actions pour ajouter ou redessiner des manches.",
+      "figure": {
+        "caption": "Une matrice de vol terminée montrant un tirage moyen.",
+        "alt": "Une matrice de vol terminée."
+      }
+    },
+    "drawing": {
+      "title": "Dessiner la première matrice",
+      "intro": "Tant que la matrice n'a pas été dessinée, la page affiche le formulaire de tirage. Tu indiques deux nombres : le nombre de manches et les groupes par manche. Les deux sont préremplis avec les valeurs que tu as définies dans les options de tirage de l'« assistant de nouvelle compétition » ou sur la page de configuration, et une note sous chaque champ indique d'où vient la valeur, par exemple « De la configuration de la compétition : 6 manches ».",
+      "prefilled": "Les valeurs préremplies sont des valeurs de planification, pas des valeurs fixes. Tu peux modifier n'importe quel champ ; dès qu'un champ diffère de la valeur suggérée, la note change et propose de la réinitialiser.",
+      "sizes": "Sous le champ des groupes, le formulaire affiche les tailles de groupes résultantes, par exemple « 3 groupes : 7, 7, 6 pilotes ». Il t'avertit lorsqu'un groupe se trouverait à moins de deux pilotes. Si la protection d'équipe est activée, il affiche aussi le nombre minimum de groupes.",
+      "figures": {
+        "caption": "La page matrice avant tout tirage effectué.",
+        "notDrawn": {
+          "alt": "Le formulaire du premier tirage.",
+          "caption": "Le formulaire avant tout tirage effectué."
+        },
+        "prefilled": {
+          "alt": "Le formulaire du premier tirage avec des valeurs préremplies.",
+          "caption": "Le formulaire avec des valeurs préremplies."
+        }
+      },
+      "settingsIntro": "Les réglages issus de la configuration de la compétition sont affichés en lecture seule, chacun avec un lien pour les modifier dans la Configuration :",
+      "settings": {
+        "teamProtection": "Protection d'équipe (activée ou désactivée)",
+        "drawMode": "Mode de tirage (homme contre homme ou homme contre homme avec repérage)",
+        "backToBack": "Vols consécutifs (autorisés ou évités)",
+        "laneMode": "Mode de couloirs (aucun ou aléatoire)",
+        "pilotsInDraw": "Pilotes dans le tirage (pilotes notés uniquement, non-volants exclus)",
+        "configRevision": "La révision de configuration"
+      },
+      "seeded": "Dans une compétition avec repérage, les manches préliminaires sont d'abord tirées. Les manches repérées arrivent ensuite, une par une, à partir du classement préliminaire ; la page affiche une ligne d'état indiquant combien de vols préliminaires ont encore besoin d'un score avant que la prochaine manche repérée puisse être tirée.",
+      "advanced": "La section <strong>Avancé</strong> est repliée par défaut. Elle contient la graine aléatoire (laisse-la vide et le serveur en choisit une ; la même graine avec les mêmes réglages donne toujours la même matrice), les essais par manche (groupements que le serveur essaie ; plus d'essais peuvent améliorer l'équité) et le nombre de graines (départs indépendants que le serveur lance, en conservant le résultat le plus équitable).",
+      "drawConfirm": "En appuyant sur <strong>Dessiner la matrice</strong>, une confirmation s'ouvre qui nomme les pilotes, les manches et les groupes, ainsi que la révision de configuration. Les numéros de compétition des pilotes sont attribués par ce tirage et la matrice ne peut pas être annulée — les manches non notées peuvent être redessinées ensuite.",
+      "confirmFigure": {
+        "caption": "La boîte de confirmation avant le premier tirage de la matrice.",
+        "alt": "La boîte de confirmation de tirage de la matrice."
+      },
+      "fail": "Un tirage qui échoue ne modifie jamais la page et ne fait jamais perdre tes valeurs. Si le serveur rejette les réglages, le message est affiché dans le formulaire ; si le serveur n'est pas joignable ou si la compétition a changé entre-temps, un bandeau propose d'essayer à nouveau ou de recharger.",
+      "notAllowed": "Lorsqu'un tirage n'est pas autorisé, le formulaire reste visible mais désactivé, avec la raison à côté du bouton : la compétition est verrouillée, la compétition est terminée, il y a moins de deux pilotes notés, ou la configuration a un problème (précisé, avec un lien pour le corriger)."
+    },
+    "grid": {
+      "title": "La grille de la matrice",
+      "grid": "Une fois dessinée, la page affiche la matrice sous forme de grille : une colonne par manche, les groupes de cette manche empilés dans la colonne et la taille de chaque groupe dans son en-tête. Chaque pilote noté apparaît exactement une fois par manche ; les participants non volants n'apparaissent jamais.",
+      "rows": "Chaque ligne pilote affiche le numéro du pilote, le badge d'équipe, le nom et le couloir lorsque le mode de couloir est aléatoire. Les équipes sont marquées d'une couleur et d'un badge à lettre ; à partir de la treizième équipe, les marqueurs sont contourés pour que les lettres restent lisibles.",
+      "headings": "Chaque en-tête de manche affiche l'état de la manche avec une icône et du texte — non volée, en cours, notée ou annulée — plus un contrôle que chaque pilote noté vole exactement une fois dans cette manche. Une manche verrouillée affiche une icône de cadenas, et une manche après laquelle un score de manche est abandonné porte un indicateur d'abandon.",
+      "figure": {
+        "caption": "Une matrice de vol terminée montrant un tirage moyen.",
+        "alt": "Une matrice de vol terminée."
+      }
+    },
+    "inspecting": {
+      "title": "Examiner le tirage",
+      "highlight": {
+        "title": "Mettre en avant un pilote",
+        "body": "Sélectionner un pilote — toucher ou cliquer sur sa ligne, ou via le clavier — met en avant toutes ses apparitions sur la compétition. Un panneau s'ouvre à côté de la grille (en dessous sur un écran étroit) qui montre dans quelle manche le pilote vole, les adversaires listés selon la fréquence de leurs rencontres (les répétitions sont marquées) et les pilotes que le pilote sélectionné ne rencontre jamais. Cette dernière liste est le moyen de repérer les trous du tirage. Sélectionne à nouveau le pilote ou appuie sur Échap pour retirer la mise en avant.",
+        "figure": {
+          "caption": "Un pilote sélectionné montre combien de fois il vole contre d'autres pilotes pendant la compétition.",
+          "alt": "Le pilote sélectionné vu dans la matrice."
+        }
+      },
+      "findFilter": {
+        "title": "Rechercher et filtrer",
+        "search": "La barre de recherche trouve un pilote par nom ou par numéro. Elle indique combien de pilotes correspondent, et le bouton <strong>Aller au premier</strong> fait défiler la grille jusqu'à la première correspondance. Lorsque rien ne correspond, elle le signale.",
+        "allTeams": "Le bouton <strong>Toutes les équipes</strong> filtre la grille sur une seule équipe, pour que tu puisses voir où vole chacun de ses membres. Le bouton affiche l'équipe sur laquelle on filtre, et un bouton d'effacement retourne à toutes les équipes."
+      },
+      "fairness": {
+        "title": "Résumé d'équité",
+        "intro": "Le résumé d'équité se trouve au-dessus de la grille et répond d'un coup d'œil à la question « est-ce que ce tirage est bon ? ». Il est replié sur une seule ligne jusqu'à ce que tu l'ouvres.",
+        "score": "Le score d'équité est un pourcentage avec une échelle à côté : 0 % est la moyenne des tirages aléatoires, 100 % est le meilleur possible — chaque pilote vole contre chaque autre pilote exactement le même nombre de fois. Un tag qualifie le tirage de bon, moyen ou faible. À côté se trouvent les chiffres clés :",
+        "figures": {
+          "unmet": "<strong>Adversaires non rencontrés</strong> — paires de pilotes qui ne se rencontrent jamais",
+          "maxRepeats": "<strong>Répétitions max</strong> — le plus grand nombre de rencontres d'une même paire",
+          "laneUniformity": "<strong>Uniformité des couloirs</strong> — à quel point les couloirs sont répartis uniformément quand des couloirs sont utilisés ; plus c'est bas, plus c'est uniforme"
+        },
+        "histogram": "Un petit histogramme montre combien de paires de pilotes se rencontrent 0, 1, 2 ou 3+ fois, et l'écart absolu moyen est indiqué comme chiffre secondaire. Déplier <strong>Détails du tirage</strong> affiche les données de référence du tirage : la révision de la matrice, la révision de configuration, l'algorithme, la graine aléatoire (copiable, pour reproduire le même tirage) et quand la matrice a été dessinée.",
+        "callout": {
+          "label": "Fait intéressant",
+          "text": "L'algorithme de génération du tirage a été testé à de nombreuses reprises. Lors des tests, j'ai noté que pour des compétitions de 15 à 20 pilotes avec 3 ou 4 groupes par manche, au moins 8 manches étaient nécessaires pour garantir une répartition équitable des rencontres entre les pilotes."
+        },
+        "figure": {
+          "caption": "Le résumé d'équité déplié avec le score, les chiffres clés et l'histogramme des rencontres",
+          "alt": "La vue de la section d'en-tête dépliée sur la page matrice."
+        }
+      }
+    },
+    "addingRounds": {
+      "title": "Ajouter des manches et redessiner",
+      "intro": "Deux actions se trouvent au-dessus de la grille : <strong>Ajouter des manches</strong> et <strong>Redessiner les manches non notées</strong>.",
+      "addRounds": {
+        "title": "Ajouter des manches",
+        "body": "Ajouter des manches prolonge la matrice après sa dernière manche. Les pilotes qui se sont déjà rencontrés restent séparés, comme au premier tirage, et le résumé d'équité compte chaque manche. Les pilotes retirés ne sont pas tirés."
+      },
+      "redraw": {
+        "title": "Redessiner les manches non notées",
+        "body": "Un redessinage commence à la première manche après la dernière ayant des scores et remplace tout ce qui n'est pas noté — donc, avec rien de noté encore, il remplace toute la matrice. Les manches avec des scores ne sont jamais touchées, et les manches antérieures restent telles quelles et comptent encore pour qui a rencontré qui. Les manches remplacées ne peuvent pas être restaurées.",
+        "seed": "Chaque redessinage utilise une nouvelle graine aléatoire, sauf si tu en définis une dans Avancé, ainsi un second redessinage donne un tirage différent. Si tu saisis moins de manches qu'il n'y en a de non notées, les manches excédentaires sont supprimées. Les deux formulaires prennent une raison facultative, conservée dans l'historique de la matrice, et confirment ce qui sera tiré et la révision actuelle de la matrice avant de s'engager.",
+        "availability": "Les actions sont disponibles depuis le premier tirage jusqu'à la fin de la compétition. Elles sont aussi désactivées tant que la compétition est verrouillée. Un redessinage est désactivé quand toutes les manches ont des scores ou quand une manche ou un groupe est verrouillé — déverrouille-le d'abord."
+      }
+    },
+    "moving": {
+      "title": "Déplacer un pilote",
+      "intro": "Parfois, le tirage a besoin d'une correction manuelle : un pilote atterrit dans un groupe où il ne devrait pas être, ou un changement de dernière minute nécessite une replacement. Sélectionne le pilote pour le mettre en avant, puis utilise le menu <strong>Actions pilote</strong> sur sa ligne et choisis <strong>Déplacer</strong>.",
+      "dialog": "Le dialogue montre où le pilote vole actuellement et demande une manche, un groupe, un couloir si la compétition en utilise, et une raison. La raison est obligatoire et est conservée avec le déplacement dans l'historique. Chaque groupe est marqué :",
+      "groups": {
+        "recommended": "<strong>Recommandé</strong> — un choix normal",
+        "notIdeal": "<strong>Non idéal</strong> — avec la raison : le groupe a déjà des scores, la manche semble terminée, ou un coéquipier y vole",
+        "unavailable": "Groupes non sélectionnables — le groupe dans lequel le pilote vole déjà, une manche ou un groupe verrouillé, ou le groupe d'un coéquipier tant que la protection d'équipe est activée"
+      },
+      "moved": "Un pilote déplacé porte un badge <strong>Déplacé</strong> dans la grille, et son panneau pilote liste chaque déplacement avec sa raison. Un déplacement refusé laisse la grille inchangée et le dialogue ouvert avec ce que tu as saisi ; si la matrice ou la compétition a changé entre-temps, le dialogue propose de recharger.",
+      "figures": {
+        "caption": "Le dialogue de déplacement de pilote avec les groupes marqués recommandés, non idéaux ou non disponibles",
+        "withoutScore": {
+          "alt": "Le dialogue de déplacement de pilote sans score.",
+          "caption": "Ce pilote peut être déplacé car aucun score n'a été saisi pour cette manche."
+        },
+        "withScore": {
+          "alt": "Le dialogue de déplacement de pilote avec un score saisi pour le pilote.",
+          "caption": "Ce pilote a un score pour cette manche, le déplacement n'est donc pas recommandé."
+        }
+      },
+      "callout": {
+        "label": "Ce n'est pas la voie de correction",
+        "text": "Déplacer un pilote dont le vol a déjà un score annule ce score : il reste dans l'historique comme un réinitialisation et ne compte plus. Le dialogue t'avertit et demande une confirmation explicite. La méthode standard pour corriger un vol noté est de le corriger via la page de notation — utilise un déplacement pour le placement, pas pour corriger un vol."
+      }
+    },
+    "configChanged": {
+      "title": "Quand la configuration change",
+      "body": "Si tu modifies l'un des réglages dont un tirage dépend — protection d'équipe, mode de tirage, mode de couloir ou les manches préliminaires —, un bandeau au-dessus de la grille énumère ce qui diffère et indique que la matrice existante n'est pas modifiée. Rien n'est recalculé et rien n'est perdu. Redessine les manches non notées pour appliquer le changement ; les manches avec des scores conservent leur tirage. Le bandeau pointe aussi directement vers la page de configuration."
+    },
+    "keepReading": {
+      "title": "Poursuivre la lecture",
+      "body": "Les réglages sur lesquels le tirage est construit — protection d'équipe, mode de tirage, vols consécutifs et couloirs — sont définis dans <advancedConfiguration>Configuration avancée de la compétition</advancedConfiguration>. Pour savoir qui vole dans la matrice, et pour ajouter des pilotes après le tirage, voir <participants>Participants</participants> ; pour ce qu'une manche notée signifie pour un redessinage, et pour corriger un vol noté plutôt que déplacer son pilote, voir <scoring>Notation</scoring> ; et pour la copie imprimée que tu affiches sur le tableau de terrain, voir la page <reports>Rapports</reports>."
+    }
   }
 }

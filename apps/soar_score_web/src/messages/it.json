@@ -754,5 +754,147 @@
       "title": "Continua a leggere",
       "body": "<advancedConfiguration>Configurazione avanzata della competizione</advancedConfiguration> è la lettura successiva: disegnare la matrice, valutare e pubblicare."
     }
+  },
+  "contestMatrix": {
+    "title": "Matrice di gara",
+    "description": "Documentazione di riferimento della pagina matrice di gara.",
+    "eyebrow": "<b>Direttore</b> · Riferimento",
+    "lede": "La matrice è il calendario di volo della tua gara. In ogni turno divide i tuoi piloti in classifica in gruppi che volano insieme. La pagina matrice è dove disegni quel calendario per la prima volta, controlli quanto è equo il sorteggio, aggiungi turni man mano che la gara cresce, ricalcoli i turni ancora non classificati e sposti un pilota quando le regole lo permettono.",
+    "page": {
+      "title": "La pagina",
+      "body": "La pagina ha due stati, determinati dal fatto che la matrice sia già stata disegnata. Fino a che non la disegni, mostra uno stato vuoto e il modulo del primo sorteggio. Una volta che esiste una matrice, il modulo scompare e la pagina serve soprattutto alla lettura: la griglia, il riepilogo di correttezza e le azioni per aggiungere o ricalcolare i turni.",
+      "figure": {
+        "caption": "Una matrice di volo completata che mostra un sorteggio medio.",
+        "alt": "Una matrice di volo completata."
+      }
+    },
+    "drawing": {
+      "title": "Disegnare la prima matrice",
+      "intro": "Fino a che la matrice non viene disegnata, la pagina mostra il modulo di sorteggio. Fornisci due numeri: il numero di turni e i gruppi per turno. Entrambi sono precompilati con i valori che hai impostato nelle opzioni di sorteggio della \"Guida per la nuova gara\" o nella pagina di configurazione, e una nota sotto ogni campo indica da dove proviene il valore, ad esempio \"Dalla configurazione della gara: 6 turni\".",
+      "prefilled": "I valori precompilati sono valori di pianificazione, non fissi. Puoi modificare entrambi i campi; una volta che un campo differisce dal valore suggerito, la nota cambia e offre di reimpostarlo.",
+      "sizes": "Sotto il campo dei gruppi, il modulo mostra le dimensioni risultanti dei gruppi, ad esempio \"3 gruppi: 7, 7, 6 piloti\". Avvisa quando un gruppo avrebbe meno di due piloti. Se la protezione della squadra è attiva, mostra anche il numero minimo di gruppi.",
+      "figures": {
+        "caption": "La pagina matrice prima di qualsiasi sorteggio effettuato.",
+        "notDrawn": {
+          "alt": "Il modulo del primo sorteggio.",
+          "caption": "Il modulo prima di qualsiasi sorteggio effettuato."
+        },
+        "prefilled": {
+          "alt": "Il modulo del primo sorteggio con valori precompilati.",
+          "caption": "Il modulo con valori precompilati."
+        }
+      },
+      "settingsIntro": "Le impostazioni provenienti dalla configurazione della gara sono mostrate in sola lettura, ciascuna con un link per modificarla in Configurazione:",
+      "settings": {
+        "teamProtection": "Protezione della squadra (attiva o disattiva)",
+        "drawMode": "Modalità di sorteggio (Uomo contro uomo o Uomo contro uomo con seed)",
+        "backToBack": "Voli consecutivi (consentiti o evitati)",
+        "laneMode": "Modalità delle corsie (nessuna o casuale)",
+        "pilotsInDraw": "Piloti nel sorteggio (solo piloti in classifica, esclusi i non volanti)",
+        "configRevision": "La revisione della configurazione"
+      },
+      "seeded": "In una gara con seed, i turni preliminari vengono disegnati per primi. I turni con seed arrivano dopo, uno alla volta, dalla classifica preliminare; la pagina mostra una riga di stato che indica quanti voli preliminari hanno ancora bisogno di un punteggio prima che il successivo turno con seed possa essere disegnato.",
+      "advanced": "La sezione <strong>Avanzate</strong> è di default collassata. Contiene il seed casuale (lascialo vuoto e il server ne sceglie uno; lo stesso seed con le stesse impostazioni dà sempre la stessa matrice), i tentativi per turno (raggruppamenti che il server prova; più tentativi possono migliorare la correttezza) e il numero di seed (iniziazioni indipendenti che il server esegue, mantenendo il risultato più corretto).",
+      "drawConfirm": "Premendo <strong>Disegna matrice</strong>, si apre una conferma che indica piloti, turni e gruppi, e la revisione della configurazione. I numeri pilota della gara vengono assegnati da questo sorteggio e la matrice non può essere annullata — i turni non classificati possono essere ricalcolati dopo.",
+      "confirmFigure": {
+        "caption": "La finestra di conferma prima del primo sorteggio della matrice.",
+        "alt": "La finestra di conferma del sorteggio della matrice."
+      },
+      "fail": "Un sorteggio che fallisce non modifica mai la pagina e non perde mai i tuoi valori. Se il server rifiuta le impostazioni, il messaggio viene mostrato nel modulo; se il server non è raggiungibile, o la gara è cambiata nel frattempo, un banner offre di riprovare o di ricaricare.",
+      "notAllowed": "Quando un sorteggio non è consentito, il modulo resta visibile ma disabilitato, con la motivazione accanto al pulsante: la gara è bloccata, la gara è completata, ci sono meno di due piloti in classifica, o la configurazione ha un problema (indicato, con un link per correggerlo)."
+    },
+    "grid": {
+      "title": "La griglia della matrice",
+      "grid": "Una volta disegnata, la pagina mostra la matrice come una griglia: una colonna per turno, con i gruppi di quel turno impilati nella colonna e la dimensione di ogni gruppo nel suo intestazione. Ogni pilota in classifica appare esattamente una volta per turno; i partecipanti non volanti non appaiono mai.",
+      "rows": "Ogni riga pilota mostra il numero pilota, il badge della squadra, il nome e la corsia quando la modalità delle corsie è casuale. Le squadre sono marcate con un colore e un badge con lettera; dalla tredicesima squadra in poi i marcatori sono contornati per mantenere le lettere leggibili.",
+      "headings": "Ogni intestazione di turno mostra lo stato del turno con un'icona e del testo — non volato, in corso, classificato o annullato — più una verifica che ogni pilota in classifica vola esattamente una volta in quel turno. Un turno bloccato mostra un'icona di lucchetto, e un turno dopo il quale un punteggio di turno viene scartato è marcato con un indicatore di scarto.",
+      "figure": {
+        "caption": "Una matrice di volo completata che mostra un sorteggio medio.",
+        "alt": "Una matrice di volo completata."
+      }
+    },
+    "inspecting": {
+      "title": "Ispezionare il sorteggio",
+      "highlight": {
+        "title": "Evidenzia pilota",
+        "body": "Selezionare un pilota — toccare o cliccare sulla sua riga, o usare la tastiera — evidenzia ogni sua apparizione durante la gara. Accanto alla griglia si apre un pannello (sotto su uno schermo stretto) che mostra in quale turno vola il pilota, gli avversari elencati per frequenza di incontro (le ripetizioni sono marcate) e i piloti che il pilota selezionato non incontra mai. Questa ultima lista è il modo per trovare buchi nel sorteggio. Seleziona di nuovo il pilota o premi Esc per rimuovere l'evidenziazione.",
+        "figure": {
+          "caption": "Un pilota selezionato mostra quante volte vola contro altri piloti durante la gara.",
+          "alt": "Il pilota selezionato visto nella matrice."
+        }
+      },
+      "findFilter": {
+        "title": "Cerca e filtra",
+        "search": "La barra di ricerca trova un pilota per nome o numero. Indica quanti piloti corrispondono, e il pulsante <strong>Vai al primo</strong> fa scorrere la griglia al primo corrispondente. Quando nulla corrisponde, lo indica.",
+        "allTeams": "Il pulsante <strong>Tutte le squadre</strong> filtra la griglia su una singola squadra, così puoi vedere dove vola ogni suo membro. Il pulsante mostra la squadra su cui filtra, e un pulsante di cancellazione torna a tutte le squadre."
+      },
+      "fairness": {
+        "title": "Riepilogo di correttezza",
+        "intro": "Il riepilogo di correttezza si trova sopra la griglia e risponde alla domanda \"questo sorteggio è valido?\" a colpo d'occhio. È collassato su una singola riga finché non lo apri.",
+        "score": "Il punteggio di correttezza è un percentuale con una scala accanto: 0% è la media dei sorteggi casuali, 100% è il migliore possibile — ogni pilota vola contro ogni altro pilota esattamente lo stesso numero di volte. Un tag marca il sorteggio come buono, medio o scarso. Accanto ci sono i dati chiave:",
+        "figures": {
+          "unmet": "<strong>Avversari non incontrati</strong> — coppie di piloti che non si incontrano mai",
+          "maxRepeats": "<strong>Ripetizioni max</strong> — il maggior numero di incontri di una singola coppia",
+          "laneUniformity": "<strong>Uniformità delle corsie</strong> — quanto le corsie sono distribuite uniformemente quando le corsie sono usate; più è basso, più è uniforme"
+        },
+        "histogram": "Un piccolo istogramma mostra quante coppie di piloti si incontrano 0, 1, 2 o 3+ volte, e la deviazione media assoluta è data come dato secondario. Aprendo <strong>Dettagli del sorteggio</strong> vengono mostrati i dati di riferimento del sorteggio: la revisione della matrice, la revisione della configurazione, l'algoritmo, il seed casuale (copiabile, per riproduire lo stesso sorteggio) e quando la matrice è stata disegnata.",
+        "callout": {
+          "label": "Fatto interessante",
+          "text": "L'algoritmo per generare il sorteggio è stato testato ripetutamente. Durante i test ho notato che per gare con 15 a 20 piloti e 3 o 4 gruppi per turno, erano necessari almeno 8 turni per garantire una distribuzione corretta degli incontri tra i piloti."
+        },
+        "figure": {
+          "caption": "Il riepilogo di correttezza espanso con il punteggio, i dati chiave e l'istogramma degli incontri",
+          "alt": "La vista della sezione intestazione espansa nella pagina matrice."
+        }
+      }
+    },
+    "addingRounds": {
+      "title": "Aggiungere turni e ricalcolare",
+      "intro": "Due azioni sono sopra la griglia: <strong>Aggiungi turni</strong> e <strong>Ricalcola turni non classificati</strong>.",
+      "addRounds": {
+        "title": "Aggiungi turni",
+        "body": "Aggiungere turni continua la matrice dopo il suo ultimo turno. I piloti che si sono già incontrati restano separati, come nel primo sorteggio, e il riepilogo di correttezza conta ogni turno. I piloti ritirati non vengono disegnati."
+      },
+      "redraw": {
+        "title": "Ricalcola turni non classificati",
+        "body": "Un ricalcolo inizia dal primo turno dopo l'ultimo con punteggi e sostituisce tutto ciò che non ha punteggio — quindi, con nulla ancora classificato, sostituisce l'intera matrice. I turni con punteggi non vengono mai toccati, e i turni precedenti restano come sono e contano ancora per chi ha incontrato chi. I turni sostituiti non possono essere ripristinati.",
+        "seed": "Ogni ricalcolo usa un nuovo seed casuale, a meno che tu non ne imposti uno in Avanzate, così un secondo ricalcolo dà un sorteggio diverso. Se inserisci meno turni di quelli non classificati, i turni in eccesso vengono rimossi. Entrambi i moduli prendono una motivazione facoltativa, conservata nello storico della matrice, e confermano cosa verrà disegnato e l'attuale revisione della matrice prima di impegnarsi.",
+        "availability": "Le azioni sono disponibili dal primo sorteggio fino a che la gara è completata. Sono anche disattivate mentre la gara è bloccata. Un ricalcolo è disattivato quando tutti i turni hanno punteggi o quando un turno o gruppo è bloccato — prima sbloccalo."
+      }
+    },
+    "moving": {
+      "title": "Spostare un pilota",
+      "intro": "A volte il sorteggio ha bisogno di una correzione manuale: un pilota atterra in un gruppo dove non dovrebbe essere, o un cambiamento dell'ultimo minuto richiede un reinsediamento. Seleziona il pilota per evidenziarlo, poi usa il menu <strong>azioni pilota</strong> sulla sua riga e scegli <strong>Sposta</strong>.",
+      "dialog": "La finestra mostra dove vola il pilota adesso e chiede un turno, un gruppo, una corsia se la gara usa le corsie, e una motivazione. La motivazione è obbligatoria e viene conservata con lo spostamento nello storico. Ogni gruppo è marcato:",
+      "groups": {
+        "recommended": "<strong>Consigliato</strong> — una scelta normale",
+        "notIdeal": "<strong>Non ideale</strong> — con la motivazione: il gruppo ha già punteggi, il turno sembra completato, o un compagno di squadra ci vola",
+        "unavailable": "Gruppi non selezionabili — il gruppo in cui il pilota vola già, un turno o gruppo bloccato, o il gruppo di un compagno mentre la protezione della squadra è attiva"
+      },
+      "moved": "Un pilota spostato mostra un badge <strong>Spostato</strong> nella griglia, e il suo pannello pilota elenca ogni spostamento con la sua motivazione. Uno spostamento rifiutato lascia la griglia invariata e la finestra aperta con ciò che hai inserito; se la matrice o la gara è cambiata nel frattempo, la finestra offre di ricaricare.",
+      "figures": {
+        "caption": "La finestra di spostamento pilota con i gruppi marcati consigliati, non ideali o non disponibili",
+        "withoutScore": {
+          "alt": "La finestra di spostamento pilota senza punteggio.",
+          "caption": "Questo pilota può essere spostato perché non ha un punteggio inserito per questo turno."
+        },
+        "withScore": {
+          "alt": "La finestra di spostamento pilota con un punteggio inserito per il pilota.",
+          "caption": "Questo pilota ha un punteggio per questo turno, quindi lo spostamento è sconsigliato."
+        }
+      },
+      "callout": {
+        "label": "Non è il percorso di correzione",
+        "text": "Spostare un pilota il cui volo ha già un punteggio scarta quel punteggio: resta nello storico come un reset e non conta più. La finestra ti avvisa e chiede una conferma esplicita. Il metodo standard per correggere un volo classificato è correggerlo tramite la pagina di punteggio — usa uno spostamento per l'insediamento, non per correggere un volo."
+      }
+    },
+    "configChanged": {
+      "title": "Quando la configurazione cambia",
+      "body": "Se modifichi una delle impostazioni su cui un sorteggio dipende — protezione della squadra, modalità di sorteggio, modalità delle corsie o i turni preliminari —, un banner sopra la griglia elenca cosa differisce e dice che la matrice esistente non è cambiata. Nulla viene ricalcolato e nulla viene perso. Ricalcola i turni non classificati per applicare il cambiamento; i turni con punteggi mantengono il loro sorteggio. Il banner linka anche direttamente alla pagina di configurazione."
+    },
+    "keepReading": {
+      "title": "Continua a leggere",
+      "body": "Le impostazioni su cui il sorteggio si basa — protezione della squadra, modalità di sorteggio, voli consecutivi e corsie — sono impostate in <advancedConfiguration>Configurazione avanzata della gara</advancedConfiguration>. Per chi vola nella matrice, e per aggiungere piloti dopo il sorteggio, vedi <participants>Partecipanti</participants>; per cosa significa un turno classificato per un ricalcolo, e per correggere un volo classificato invece di spostarne il pilota, vedi <scoring>Punteggio</scoring>; e per la copia stampata che affissi alla bacheca del campo, vedi la pagina <reports>Report</reports>."
+    }
   }
 }
