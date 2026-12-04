@@ -1033,5 +1033,89 @@
       "title": "Weiterlesen",
       "body": "Die Optionen, die die Spalten der Liste ein- und ausschalten, werden in <advancedConfiguration>Erweiterte Turnierkonfiguration</advancedConfiguration> festgelegt. Rolle, Klasse und Team speisen die Ziehung, sieh daher in <matrix>die Matrix</matrix>, was dort mit ihnen geschieht, und in <scoring>Wertung</scoring>, wie ein Pilot mit vorhandenen Wertungen zurückgenommen wird. Die Einladungen, die du sendest, führen die Piloten zu <participantScoring>Hilf mir, meine Wertung einzugeben</participantScoring>, und die druckbaren Pilotenkarten stammen von der <reports>Berichte</reports>-Seite."
     }
+  },
+  "reports": {
+    "title": "Berichte",
+    "description": "So verwendest du die Berichtsseite in der Turnier-App: die verfügbaren Berichte und wie du sie öffnest, druckst und speicherst.",
+    "eyebrow": "<b>Leiter:in</b> · Referenz",
+    "lede": "Die Berichtsseite bietet dir eine Vielzahl von Dokumenten für das Turnier: die Gesamtwertung, das Flugnetz, leere Wertungsblätter für die Offiziellen und druckbare Wertungskarten für die Piloten.",
+    "page": {
+      "title": "Die Seite",
+      "p1": "Wähle <strong>Berichte</strong> aus der Navigationsschiene. Eine Statuskarte oben auf der Seite fasst zusammen, woraus deine Berichte aufgebaut werden: der Lebenszyklus des Turniers, die Revision des Netzes, die Revision der gespeicherten Konfiguration und der Fortschritt der Wertung. Zum Beispiel „6 von 8 Runden vollständig bewertet · 2 teilweise bewertet · 2 nicht geflogen“. Sie sagt auch, welchen Status die Wertungstabelle hätte, wenn du sie jetzt erstellen würdest: <strong>Offiziell</strong> oder <strong>Vorläufig</strong>.",
+      "p2": "Unter der Statuskarte ist jeder Bericht als Karte in zwei Gruppen aufgelistet: <strong>Wertung</strong> — das Flugnetz, Wertungsblätter für Piloten und Offizielle und andere Wertungsdokumente — und <strong>Ergebnisse</strong> — die Berichte, die aus vorläufigen oder offiziellen Wertungen erstellt werden.",
+      "p3": "Jede Karte gibt eine einzeilige Zusammenfassung des Berichts und dessen Anforderungen. Berichte, die aus Wertungen aufgebaut werden, sagen „Braucht Wertungen“; die Dokumente sagen „Keine Wertungen nötig“; und jeder Bericht braucht ein Netz. Kann ein Bericht noch nicht erstellt werden, ist seine <strong>Öffnen</strong>-Schaltfläche deaktiviert und die Karte sagt warum, mit einem Link zur Stelle, die es zu beheben gilt: „Es wurden noch keine Wertungen erfasst“ verweist auf die Wertungsseite, und „Das Netz wurde noch nicht gezeichnet“ verweist auf das Netz. Kann ein Bericht geöffnet werden, aber die Daten sind nicht final, erscheint stattdessen eine Warnung auf der Karte: Die Wertungstabelle benennt die noch fehlenden Wertungen, und die Dokumente warnen, wenn sich die Konfiguration seit der Netz-Ziehung geändert hat.",
+      "callout": {
+        "label": "Berichtsdaten offline",
+        "text": "Wenn die Windows-App offline ist, werden die Berichte aus den Daten auf dem Gerät aufgebaut, und die Seite sagt das."
+      },
+      "figure": {
+        "caption": "Die Berichtsseite eines Turniers mitten in der Wertung: die Aufbau-Leiste, die zwei Gruppen und die Berichtskarten",
+        "alt": "Die Berichtsseite eines laufenden Turniers."
+      }
+    },
+    "opening": {
+      "title": "Einen Bericht öffnen",
+      "p1": "Wähle <strong>Öffnen</strong> auf einer Karte. Im Web öffnet sich der Bericht in einem neuen Browser-Tab, sodass die Turnier-App beim Lesen verfügbar bleibt; in der Windows-App öffnet er sich an Ort und Stelle, mit einem Pfeil zurück zu den Berichten. Blockiert dein Browser den neuen Tab, bietet die Karte an, den Bericht im aktuellen Fenster zu öffnen.",
+      "p2": "Der Bericht öffnet sich als Papierseiten, genau so wie sie gedruckt werden. Jede Seite trägt eine laufende Kopf- und Fußzeile mit dem Titel, dem Ort und den Daten, dem Status der Ergebnisse und der Seitenzahl; eine Werkzeugleiste über den Seiten zeigt die Seitenposition und die Vergrößerung.",
+      "p3": "Der Bereich <strong>Filter und Optionen</strong> hält die dem Bericht eigenen Optionen, unten beschrieben, und die <strong>Seiteneinrichtung</strong>: das Papier (Letter oder A4), die Ausrichtung, eine Druckvorschau und die zu druckenden Seiten — zum Beispiel <strong>2–4</strong>, um einen mittleren Abschnitt des Berichts zu drucken. Der Bereich ist ein Seitenbereich in einem breiten Fenster, eine Zusammenfassungsleiste in einem mittleren und ein unteres Blatt in einem schmalen.",
+      "p4": "<strong>Drucken</strong> ist die Hauptaktion, und der gewöhnliche Druck-Kürzelbefehl (Strg+P, oder Cmd+P auf einem Mac) funktioniert an jeder Stelle im Bericht. <strong>Als PDF speichern</strong> schreibt eine Datei mit dem Namen des Berichts und des Turniers. Was du siehst, wird gespeichert, ausgenommen für Markierungen, die nur auf dem Bildschirm existieren; eine Legende in der Werkzeugleiste sagt, dass der Bericht so gedruckt wird wie angezeigt und dass bildschirm-eigene Markierungen aus dem Druck entfernt werden.",
+      "p5": "Die gewählten Optionen werden für dein Konto gespeichert, sodass sich jeder Bericht so öffnet, wie du ihn gelassen hast. Die Filter können aus dem Menü des Berichts zurückgesetzt werden, und alle Optionen aus der <strong>Berichtsoptionen</strong>-Karte auf der Einstellungsseite. Ändern sich die Turnierdaten, während der Bericht offen ist, erscheint ein <strong>veraltet</strong>-Banner mit einem Aktualisieren.",
+      "figure": {
+        "caption": "Ein offener Bericht im Betrachter: die Papierseiten, die Werkzeugleiste und der Optionsbereich mit der Seiteneinrichtung",
+        "alt": "Der Netzbericht im Betrachter geöffnet, mit dem Filter- und Optionsbereich."
+      }
+    },
+    "scoringDocs": {
+      "title": "Die Wertungsdokumente",
+      "p1": "Die erste Gruppe auf der Berichtsseite. Diese Dokumente stammen aus dem gezeichneten Netz, sie sind also verfügbar, sobald das Netz gezeichnet wurde — es werden keine Wertungen benötigt.",
+      "drawMatrix": {
+        "title": "Flugnetz",
+        "p1": "Dieser Bericht zeigt das Flugnetz: den Flugplan für Piloten, der zeigt, welche Piloten in welcher Runde und Gruppe fliegen. Dieses Dokument kann gedruckt und am Wertungstisch ausgehängt werden. Es ist auch hilfreich für andere Turnieroffizielle an der Fluglinie. Es gibt eine schnelle Antwort auf die oft gerufene Frage: „Wer fehlt denn?!“",
+        "p2": "Der Bericht zeigt die Runden nacheinander, mit den Gruppen jeder Runde darunter, und zeigt den Piloten sowie das Team, die Nummer und die Klasse, wenn diese Optionen aktiv sind. Die Optionen erlauben, den Bericht auf einen Bereich von Runden zu beschränken, auf ein <strong>kompaktes</strong> Layout zu wechseln, das die Runden in zwei Spalten anordnet, damit mehr auf jede Seite passt, und zusätzliche Piloteninformationen hinzuzufügen — Verein, FAI-ID oder nationale ID. <em>Die zusätzlichen Informationen sind im Kompaktmodus nicht verfügbar.</em>",
+        "figure": {
+          "caption": "Der Netzbericht im Kompaktmodus, mit den Runden in zwei Spalten und den Gruppen jeder Runde darunter",
+          "alt": "Der Netzbericht im Kompaktmodus."
+        }
+      },
+      "scoringSheet": {
+        "title": "Wertungsblatt",
+        "p1": "Das Wertungsblatt ist das „Offizielle Wertung“-Dokument. Es ist dem „Flugnetz“-Bericht ähnlich und zeigt die Ziehung für jede Runde und Gruppe. Dieser Bericht fügt die Wertungszellen hinzu, mit leeren Zellen, in die die Offiziellen die Wertungen von Hand eintragen.",
+        "p2": "Jede Pilotenzeile trägt die Felder für die Disziplin — Zeit, Landung, Höhe, wo die Disziplin sie erfasst, die Flags für über 75 Meter und Motorneustart, die Strafe, den Neustartflug und einen validierten Haken — und die Piloten sind in Bahnenordnung aufgeführt. Das Blatt wählt Hochformat oder Querformat, damit die Spalten passen.",
+        "p3": "Die Optionen erlauben, die Runden zu begrenzen, auszuwählen, welche Spalten gedruckt werden (Verein, Team, Nummer, Klasse und der validierte Haken), zurückgezogene Piloten einzubeziehen und — sobald Wertungen vorhanden sind — die Komponenten vorzufüllen, die bereits erfasst wurden, sodass das Blatt vervollständigt statt von leer gestartet wird.",
+        "figure": {
+          "caption": "Ein Wertungsblatt mit den leeren Zellen, die die Offiziellen ausfüllen",
+          "alt": "Ein Wertungsblatt für eine Runde mit leeren Zellen."
+        }
+      },
+      "pilotCards": {
+        "title": "Piloten-Wertungskarten",
+        "p1": "Die Piloten-Wertungskarten sind Auszuckarten, eine pro Pilot, die jedem Piloten übergeben werden, um seine eigenen Wertungen aufzuzeichnen. Jede Karte trägt die Turnierdaten, die Identität des Piloten und einen QR-Code zur Online-Wertungsseite des Piloten, wenn eine Einladung gesendet wurde. <em>Der Bericht kann anbieten, die noch fehlenden Einladungen zu senden.</em>",
+        "p2": "Die Karten werden zu je zwei oder vier pro Seite gedruckt — oder so viele wie passen — mit Schnittmarken. Jede Karte trägt eine Tabelle der Runden des Piloten mit den Wertungsfeldern für die Disziplin, einem Stoppuhrfeld und einem validierten Haken. Die Ausrichtung ist auf Querformat festgelegt.",
+        "p3": "Die Optionen erlauben, die Runden zu begrenzen, zurückgezogene Piloten einzuschließen oder auszuschließen, bestimmte Piloten auszuwählen, die bereits erfassten Wertungen vorzufüllen, auszuwählen, wie viele Karten auf eine Seite kommen, und die Druckränder festzulegen.",
+        "figure": {
+          "caption": "Die Piloten-Wertungskarten, mehrere pro Seite mit Schnittmarken",
+          "alt": "Eine Seite mit Piloten-Wertungskarten und Schnittmarken."
+        }
+      }
+    },
+    "results": {
+      "title": "Die Ergebnisse",
+      "p1": "Die Berichte der zweiten Gruppe werden aus den Wertungen erstellt und sind je nach Stand der Wertung als <strong>Offiziell</strong> oder <strong>Vorläufig</strong> markiert.",
+      "overallStandings": {
+        "title": "Gesamtwertung",
+        "p1": "Die Gesamtwertung sind die Ergebnisse des Turniers: die Platzierung, der Gesamtstand und die Wertung jeder Runde jedes Piloten. Sie wird unter dem Titel „Gesamtergebnis“ mit dem Namen des Turniers gedruckt.",
+        "p2": "Jede Zeile zeigt den Rang, den Piloten und den Gesamtstand, und — wenn die Optionen oder das Turnier es erfordern — den Prozentsatz des Siegers, den rohen Gesamtstand, der die weggelassenen Runden einschließt, sowie das Team, die Nummer oder die Klasse. Danach folgt eine Spalte pro Runde, und eine Strafspalte erscheint, wenn ein Pilot eine kumulierte Abwertung hat. Weggelassene Runden sind markiert, ein fehlender Wert erscheint als Gedankenstrich, und eine teilweise bewertete Runde wird in ihrer Kopfzeile vermerkt, zum Beispiel „27 von 30 bewertet“.",
+        "p3": "Der Bericht ist als <strong>Offiziell</strong> markiert, wenn alle Wertungen erfasst und genehmigt sind, und als <strong>Vorläufig</strong>, solange eine Wertung fehlt oder auf Genehmigung wartet; die Karte auf der Berichtsseite benennt, was noch fehlt.",
+        "p4": "Die Optionen erlauben, die Runden zu begrenzen, den Prozentsatz des Siegers anzuzeigen, den rohen Gesamtstand anzuzeigen, die Spalten für Team, Nummer und Klasse anzuzeigen (wenn das Turnier sie aktiviert), die Flugdetails unter jedem Rundenwert anzuzeigen — Zeit, Landung und Starthöhe — und die teilweise bewerteten Runden einzuschließen.",
+        "figure": {
+          "caption": "Der Gesamtwertungsbericht eines abgeschlossenen Turniers, mit einer Spalte für jede Runde",
+          "alt": "Die offizielle Gesamtwertung eines abgeschlossenen Turniers."
+        }
+      }
+    },
+    "keepReading": {
+      "title": "Weiterlesen",
+      "body": "Die Berichte werden aus zwei Dingen aufgebaut, die du auf anderen Seiten verwaltest: dem <matrix>Flugnetz</matrix> für die Wertungsdokumente und der <scoring>Wertungsseite</scoring> für die Ergebnisse. Wie eine Wertung offiziell wird — und welche Spalten, wie Team, Nummer und Klasse, in ihr erscheinen — wird in <advancedConfiguration>Erweiterte Turnierkonfiguration</advancedConfiguration> festgelegt, und der QR-Code auf den Piloten-Wertungskarten führt zu <participantScoring>Hilf mir, meine Wertung einzugeben</participantScoring> für die Seite des Piloten beim Eingeben eines Flugs."
+    }
   }
 }

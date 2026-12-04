@@ -1033,5 +1033,89 @@
       "title": "Continua a leggere",
       "body": "Le opzioni che attivano e disattivano le colonne dell'elenco sono impostate in <advancedConfiguration>Configurazione avanzata della gara</advancedConfiguration>. Ruolo, classe e squadra alimentano il sorteggio, quindi vedi <matrix>la matrice</matrix> per cosa succede loro lì, e <scoring>Punteggio</scoring> per ritirare un pilota che ha già punteggi. Gli inviti che invii portano i piloti a <participantScoring>Aiutami a inserire il mio punteggio</participantScoring>, e le schede dei piloti stampabili provengono dalla pagina <reports>Report</reports>."
     }
+  },
+  "reports": {
+    "title": "Report",
+    "description": "Come usare la pagina report nell'app della gara: i report disponibili e come aprirli, stamparli e salvarli.",
+    "eyebrow": "<b>Direttore</b> · Riferimento",
+    "lede": "La pagina report ti offre una varietà di documenti per la gara: la classifica generale, la matrice di volo, fogli di punteggio in bianco per gli ufficiali e schede di punteggio stampabili per i piloti.",
+    "page": {
+      "title": "La pagina",
+      "p1": "Scegli <strong>Report</strong> dalla barra di navigazione. Una scheda di stato in cima alla pagina riassume a partire da cosa i tuoi report sono costruiti: il ciclo di vita della gara, la revisione della matrice, la revisione della configurazione salvata e il progresso della classificazione. Ad esempio, «6 di 8 turni completamente classificati · 2 classificati parzialmente · 2 non volati». Ti dice anche lo stato che la classifica porterebbe se la producessi ora: <strong>Ufficiale</strong> o <strong>Preliminare</strong>.",
+      "p2": "Sotto la scheda di stato, ogni report è elencato come una scheda in due gruppi: <strong>Punteggio</strong> — la matrice di volo, i fogli di punteggio per piloti e ufficiali e altri documenti di punteggio — e <strong>Risultati</strong> — i report prodotti a partire da punteggi preliminari o ufficiali.",
+      "p3": "Ogni scheda dà un riassunto di una riga del report e di ciò di cui ha bisogno. I report costruiti a partire da punteggi dicono «Serve punteggio»; i documenti dicono «Niente punteggio necessario»; e ogni report ha bisogno di una matrice. Quando un report non può ancora essere prodotto, il suo pulsante <strong>Apri</strong> è disabilitato e la scheda dice il perché, con un link al posto per correggerlo: «Non sono ancora stati inseriti punteggi» indica la pagina di punteggio, e «La matrice non è ancora stata disegnata» indica la matrice. Quando un report può essere aperto ma i dati non sono definitivi, sulla scheda appare invece un avviso: la classifica nomina i punteggi ancora mancanti, e i documenti avvisano se la configurazione è cambiata da quando la matrice è stata disegnata.",
+      "callout": {
+        "label": "Dati di report offline",
+        "text": "Quando l'app di Windows è offline, i report sono costruiti a partire dai dati sul dispositivo, e la pagina lo indica."
+      },
+      "figure": {
+        "caption": "La pagina report di una gara a metà della classificazione: la striscia di origine, i due gruppi e le schede dei report",
+        "alt": "La pagina report di una gara in corso."
+      }
+    },
+    "opening": {
+      "title": "Aprire un report",
+      "p1": "Scegli <strong>Apri</strong> su una scheda. Sul web, il report si apre in una nuova scheda del browser, così l'app della gara resta disponibile mentre leggi; nell'app di Windows si apre in loco, con una freccia per tornare ai report. Se il tuo browser blocca la nuova scheda, la scheda offre di aprire il report nella finestra corrente.",
+      "p2": "Il report si apre come pagine di carta, esattamente come verranno stampate. Ogni pagina porta un intestazione e un piè di pagina ricorrenti con il titolo, il luogo e le date, lo stato dei risultati e il numero di pagina; una barra degli strumenti sopra le pagine mostra la posizione della pagina e lo zoom.",
+      "p3": "Il pannello <strong>Filtri e opzioni</strong> contiene le opzioni specifiche del report, descritte sotto, e la <strong>impostazione della pagina</strong>: la carta (Letter o A4), l'orientamento, un'anteprima di stampa e le pagine da stampare — ad esempio <strong>2–4</strong> per stampare una sezione centrale del report. Il pannello è un pannello laterale in una finestra larga, una barra di riepilogo in una media e un foglio inferiore in una stretta.",
+      "p4": "<strong>Stampa</strong> è l'azione principale, e la scorciatoia di stampa usuale (Ctrl+P, o Cmd+P su un Mac) funziona da ovunque nel report. <strong>Salva come PDF</strong> scrive un file con il nome del report e della gara. Quello che vedi è quello che viene salvato, a parte i segni che esistono solo sullo schermo; una legenda nella barra degli strumenti dice che il report si stampa come mostrato e che i segni solo di schermo sono nascosti dalla stampa.",
+      "p5": "Le opzioni che scegli vengono ricordate per il tuo account, così ogni report si apre come l'hai lasciato. I filtri possono essere reimpostati dal menu del report, e tutte le opzioni dalla scheda <strong>Opzioni del report</strong> nella pagina Impostazioni. Se i dati della gara cambiano mentre il report è aperto, appare un banner <strong>non aggiornato</strong> con un aggiornamento.",
+      "figure": {
+        "caption": "Un report aperto nel visualizzatore: le pagine di carta, la barra degli strumenti e il pannello delle opzioni con l'impostazione della pagina",
+        "alt": "Il report della matrice aperto nel visualizzatore con il pannello dei filtri e delle opzioni."
+      }
+    },
+    "scoringDocs": {
+      "title": "I documenti di punteggio",
+      "p1": "Il primo gruppo della pagina report. Questi documenti provengono dalla matrice disegnata, così sono disponibili non appena la matrice è stata disegnata — non serve punteggio.",
+      "drawMatrix": {
+        "title": "Matrice di sorteggio",
+        "p1": "Questo report mostra la matrice di sorteggio: il programma di volo per i piloti, mostrando quali piloti volano in ogni turno e gruppo. Questo documento può essere stampato e affisso al tavolo di punteggio. È anche utile per altri ufficiali della gara sulla linea di volo. Dà una risposta rapida alla domanda spesso urlata: «Chi manca!».",
+        "p2": "Il report mostra i turni uno dopo l'altro, con i gruppi di ogni turno sotto, e mostra il pilota e la squadra, il numero e la classe quando quelle opzioni sono attive. Le opzioni ti permettono di limitare il report a un intervallo di turni, passare a una disposizione <strong>compatta</strong> che mette i turni in due colonne per farne entrare di più su ogni pagina, e aggiungere informazioni aggiuntive sul pilota — club, ID FAI o ID nazionale. <em>Le informazioni aggiuntive non sono disponibili in modalità compatta.</em>",
+        "figure": {
+          "caption": "Il report della matrice di sorteggio in modalità compatta, con i turni in due colonne e i gruppi di ogni turno sotto",
+          "alt": "Il report della matrice di sorteggio in modalità compatta."
+        }
+      },
+      "scoringSheet": {
+        "title": "Foglio di punteggio",
+        "p1": "Il foglio di punteggio è il documento «Punteggio ufficiale». È simile al report «Matrice di sorteggio», mostrando il sorteggio di ogni turno e gruppo. Questo report aggiunge le celle di punteggio, con celle in bianco per gli ufficiali da scrivere i punteggi a mano.",
+        "p2": "Ogni riga pilota porta i campi per la disciplina — tempo, atterraggio, altezza dove la disciplina la registra, le bandiere per oltre 75 metri e riavvio del motore, la penalità, il re-volo e un segno convalidato — e i piloti sono elencati in ordine di corsia. Il foglio sceglie ritratto o paesaggio per far entrare le colonne.",
+        "p3": "Le opzioni ti permettono di limitare i turni, scegliere quali colonne stampare (club, squadra, numero, classe e il segno convalidato), includere i piloti ritirati e — una volta che esistono punteggi — precaricare i componenti già inseriti, così il foglio viene completato invece che iniziato da zero.",
+        "figure": {
+          "caption": "Un foglio di punteggio con le celle in bianco per gli ufficiali da riempire",
+          "alt": "Un foglio di punteggio per un turno con celle in bianco."
+        }
+      },
+      "pilotCards": {
+        "title": "Schede di punteggio dei piloti",
+        "p1": "Le schede di punteggio dei piloti sono schede da ritagliare, una per pilota, da consegnare a ogni pilota per registrare i propri punteggi. Ogni scheda porta i dettagli della gara, l'identità del pilota e un codice QR alla pagina di punteggio online del pilota quando un invito è stato inviato. <em>Il report può offrire di inviare gli inviti ancora mancanti.</em>",
+        "p2": "Le schede si stampano due o quattro per pagina — o quante ne stanno — con guide di taglio. Ogni scheda porta una tabella dei turni del pilota con i campi di punteggio per la disciplina, un campo cronometro e un segno convalidato. L'orientamento è fisso in paesaggio.",
+        "p3": "Le opzioni ti permettono di limitare i turni, includere o escludere i piloti ritirati, selezionare piloti specifici, precaricare i punteggi già inseriti, scegliere quante schede mettere su una pagina e impostare i margini di stampa.",
+        "figure": {
+          "caption": "Le schede di punteggio dei piloti, diverse per pagina con guide di taglio",
+          "alt": "Una pagina di schede di punteggio dei piloti con guide di taglio."
+        }
+      }
+    },
+    "results": {
+      "title": "I risultati",
+      "p1": "I report del secondo gruppo sono prodotti a partire dai punteggi, e sono marcati <strong>Ufficiale</strong> o <strong>Preliminare</strong> a seconda dello stato della classificazione.",
+      "overallStandings": {
+        "title": "Classifica generale",
+        "p1": "La classifica generale è il risultato della gara: il piazzamento, il totale e il punteggio di ogni turno di ogni pilota. Si stampa sotto il titolo «Risultati generali» con il nome della gara.",
+        "p2": "Ogni riga mostra il rango, il pilota e il totale, e — quando le opzioni o la gara lo chiedono — la percentuale del vincitore, il totale grezzo che include i turni eliminati, e la squadra, il numero o la classe. Segue una colonna per turno, e una colonna di penalità appare quando un pilota ha una deduzione cumulativa. I turni eliminati sono marcati, un punteggio mancante si mostra come un trattino, e un turno classificato parzialmente è notato nella sua intestazione, ad esempio «27 di 30 classificati».",
+        "p3": "Il report è marcato <strong>Ufficiale</strong> quando tutti i punteggi sono inseriti e approvati, e <strong>Preliminare</strong> finché un punteggio manca o è in attesa di approvazione; la scheda nella pagina report nomina cosa manca ancora.",
+        "p4": "Le opzioni ti permettono di limitare i turni, mostrare la percentuale del vincitore, mostrare il totale grezzo, mostrare le colonne squadra, numero e classe (quando la gara le abilita), mostrare i dettagli del volo sotto ogni punteggio di turno — tempo, atterraggio e altezza di lancio — e includere i turni classificati parzialmente.",
+        "figure": {
+          "caption": "Il report di classifica generale di una gara completata, con una colonna per ogni turno",
+          "alt": "La classifica generale ufficiale di una gara completata."
+        }
+      }
+    },
+    "keepReading": {
+      "title": "Continua a leggere",
+      "body": "I report sono costruiti a partire da due cose che gestisci su altre pagine: la <matrix>Matrice del sorteggio</matrix> per i documenti di punteggio, e la pagina <scoring>Punteggio</scoring> per i risultati. Come un punteggio diventa ufficiale — e quali colonne, come squadra, numero e classe, vi appaiono — è impostato in <advancedConfiguration>Configurazione avanzata della gara</advancedConfiguration>, e il codice QR sulle schede di punteggio dei piloti porta a <participantScoring>Aiutami a inserire il mio punteggio</participantScoring> per il lato del pilota nell'inserire un volo."
+    }
   }
 }
