@@ -896,5 +896,142 @@
       "title": "Seguir leyendo",
       "body": "Los ajustes con los que se construye el sorteo — protección de equipos, modo de sorteo, vuelos consecutivos y carriles — se configuran en <advancedConfiguration>Configuración avanzada del concurso</advancedConfiguration>. Para saber quién vuela en la matriz, y para agregar pilotos después del sorteo, ve a <participants>Participantes</participants>; para lo que significa una ronda puntuada para un redibujo, y para corregir un vuelo puntuado en lugar de mover a su piloto, ve a <scoring>Puntaje</scoring>; y para la copia impresa que pegás en el tablero del campo, ve a la página de <reports>Informes</reports>."
     }
+  },
+  "participants": {
+    "title": "Participantes",
+    "description": "Documentación de referencia de la página de participantes.",
+    "eyebrow": "<b>Director</b> · Referencia",
+    "lede": "La página de participantes es donde gestionas quién participa en el concurso. Roles, clases, equipos y modelos se gestionan todos aquí. Si un solo piloto necesita su enlace de autopuntaje, también puede enviarse desde aquí.",
+    "page": {
+      "title": "La página",
+      "p1": "Una lista de participantes te muestra a todos los involucrados actualmente en el concurso, tanto volantes como no volantes. Una línea de recuento en la parte superior de la página te dice cuántas personas hay en el concurso (\"12 pilotos, 2 no volantes\") y una segunda línea indica qué opciones de participante están activas, con un enlace para cambiarlas en la página de configuración. Los avisos aparecen justo debajo cuando algo requiere tu atención.",
+      "p2": "La barra de herramientas tiene el campo de búsqueda a la izquierda y el botón <strong>Añadir participante</strong> a la derecha. El campo de búsqueda hace dos trabajos: filtra la lista mientras escribes y ofrece personas que puedes añadir al concurso.",
+      "p3": "La barra de guardado está anclada en la parte inferior de la página, como la de la página de configuración. Mientras el concurso es editable, siempre está visible: muestra el estado de tus ediciones y sostiene los botones <strong>Descartar cambios</strong> y <strong>Guardar cambios</strong>.",
+      "figure": {
+        "caption": "La página de participantes con la línea de recuento, la barra de herramientas y la lista",
+        "alt": "La página de participantes de un concurso con pilotos y ayudantes."
+      }
+    },
+    "list": {
+      "title": "La lista",
+      "p1": "Las columnas dependen de las opciones de participante que activaste en el asistente o en la página de configuración. La columna <strong>Nombre</strong> siempre está; las demás aparecen solo cuando su opción está activa:",
+      "pilotNo": "<strong>N.º de piloto</strong> — la primera columna. Antes del sorteo muestra un número provisional (\"3 · provisional\"); después del sorteo, el número que asignó el sorteo. Un piloto añadido después del sorteo muestra \"Aún no colocado\" hasta que se le coloca en un grupo.",
+      "name": "<strong>Nombre</strong> — con un avatar de equipo cuando los equipos están activados. Un piloto con puntuaciones lleva una pequeña marca \"Tiene vuelos\" debajo de su nombre.",
+      "email": "<strong>Correo</strong> — solo un estado: \"Tiene correo\", \"Ninguno\" o \"Privado\". La dirección nunca se muestra en esta página.",
+      "role": "<strong>Rol</strong> — cuando los roles están activados. <strong>Piloto</strong> es el predeterminado; un rol no volante (cronometrista, ayudante, oficial) no recibe filas de puntuación ni lugares en el sorteo, pero aún puede integrar un equipo.",
+      "class": "<strong>Clase</strong> — cuando las clases están activadas. Texto libre con sugerencias, requerido para pilotos puntuables. Un piloto sin clase se marca hasta que se ingresa una.",
+      "team": "<strong>Equipo</strong> — cuando los equipos están activados. Elige un equipo existente o escribe un nombre nuevo, lo que crea el equipo. Un equipo en blanco significa que el piloto vuela sin equipo.",
+      "models": "<strong>Modelos</strong> — cuando los modelos de piloto están activados. La celda muestra el modelo o un recuento (\"2 modelos\"); desde ella se abre una ventana para añadir, editar y quitar los modelos del piloto.",
+      "status": "La columna <strong>Estado</strong> cierra cada fila con un icono y descripción: <strong>Listo</strong>, <strong>No volante</strong>, <strong>Sin clase</strong>, <strong>Sin guardar</strong> mientras una edición espera, <strong>Guardando…</strong> mientras se guarda una fila, <strong>No guardado</strong> cuando un guardado falló, <strong>Cambiado en otro lugar</strong> cuando otro editó a la misma persona, y <strong>Añadido</strong> para una fila que acaba de unirse al concurso.",
+      "selection": "Las filas se seleccionan con la casilla al inicio de cada fila; la casilla del encabezado selecciona a todos. Mientras hay filas seleccionadas, aparece una barra de edición en bloque sobre la lista."
+    },
+    "adding": {
+      "title": "Añadiendo participantes",
+      "p1": "<strong>Añadir participante</strong> abre el editor de participante sobre la página. Registra un perfil reutilizable en tres secciones:",
+      "nameContact": "<strong>Nombre y contacto</strong> — nombre, apellido y correo, todos requeridos",
+      "identification": "<strong>Identificación</strong> — club, número FAI e ID de organización nacional",
+      "location": "<strong>Ubicación</strong> — ciudad, estado o provincia, país",
+      "p2": "El editor busca duplicados por correo antes de crear nada: si alguien con ese correo ya existe, eliges usar al participante existente o cambiar el correo, y no se crea un segundo registro. Al presionar <strong>Guardar y añadir otro</strong> el editor se mantiene abierto para la siguiente persona y puede llevar hacia adelante el club y la ubicación, así un grupo de pilotos de un club se ingresa rápidamente.",
+      "editorFigure": {
+        "caption": "El editor para añadir participante con las secciones de nombre y contacto, identificación y ubicación",
+        "alt": "El editor para añadir participante."
+      },
+      "p3": "Guardar añade a la persona al concurso de inmediato y resalta su nueva fila. Si los roles están activados, o el sorteo ya se hizo, una confirmación primero pregunta qué rol toma la persona.",
+      "afterDrawTitle": "Añadiendo después del sorteo",
+      "p4": "Un piloto añadido después del sorteo es una inscripción tardía. La confirmación lo dice: se une al concurso pero aún no está en la matriz. Cuando no se han ingresado puntuaciones, la aplicación ofrece entonces recalcular la matriz con ellos para que el sorteo se mantenga justo. Si mantienes la matriz como está, el piloto se coloca en el último grupo de cada ronda que pueda tomarlo.",
+      "p5": "Después de la colocación, un aviso reporta el resultado: que el piloto está en todas las rondas, o en qué rondas no está y por qué, con un enlace a la página matriz. Si una ronda ya puntuada no tenía espacio, ese vuelo se ingresa como cero y puede corregirse en la página de puntuación si es necesario.",
+      "lateFigure": {
+        "caption": "La confirmación de añadido tardío mostrada al añadir un piloto después del sorteo",
+        "alt": "La confirmación de añadir después del sorteo."
+      },
+      "p6": "Si un añadido falla, un aviso nombra a la persona y el motivo. Cuando los grupos no tienen espacio para ellos, ofrece abrir la página matriz; en caso contrario, ofrece reintentar, y un reintento no puede añadir a la persona dos veces."
+    },
+    "finding": {
+      "title": "Encontrando personas a añadir",
+      "p1": "El campo de búsqueda en la barra de herramientas también es un control de añadido. Mientras escribes un nombre o correo filtra la lista y, en el mismo campo, ofrece personas que puedes añadir. Una línea bajo el campo dice qué está buscando: tus perfiles guardados y, mientras estás en línea, el directorio de pilotos, que coincide por correo exacto, número FAI o ID de organización nacional.",
+      "p2": "Cada resultado se marca por su origen: <strong>Directorio</strong> para el registro de un piloto listado, <strong>Tus perfiles</strong> para uno que ya conservas, o <strong>Ya está en este concurso</strong>, que no puede seleccionarse de nuevo — una persona participa a lo sumo una vez. Al elegir un resultado del directorio, se copian los detalles del piloto a tus propios perfiles y se añade esa copia al concurso.",
+      "p3": "El botón de lupa busca el texto escrito en el directorio por correo exacto, número FAI o ID de organización nacional; solo está disponible mientras estás en línea.",
+      "figure": {
+        "caption": "El campo de búsqueda con resultados coincidentes de tus perfiles guardados",
+        "alt": "La búsqueda de participantes con perfiles guardados coincidentes."
+      }
+    },
+    "editing": {
+      "title": "Editando y guardando",
+      "p1": "Las celdas de rol, clase y equipo se editan en su lugar en la fila: rol como un selector, clase como texto libre con sugerencias, y equipo como una lista donde también puedes crear un nuevo equipo. El nombre y el correo no se editan aquí — provienen del perfil reutilizable de la persona, y cambiarlos en un concurso los cambiaría en todas partes.",
+      "p2": "Las ediciones esperan detrás de la barra de guardado. Mientras cualquier fila cambia, la barra muestra <strong>Cambios sin guardar en N participantes</strong> con la nota de que cada participante se guarda por su cuenta, y el botón <strong>Guardar cambios</strong> se activa. Con nada cambiado muestra <strong>No hay cambios por guardar.</strong>; si una fila tiene un problema muestra <strong>Corrige N filas antes de guardar.</strong> con un enlace <strong>Mostrar fila</strong>.",
+      "p3": "Guardar envía cada fila cambiada por separado. Una fila que falla conserva todos los valores que escribiste, muestra el mensaje del servidor debajo y se nombra en un resumen sobre la barra de guardado con un enlace de vuelta a la fila; las otras filas aún se guardan. Si alguien cambió al mismo participante entre tanto, la fila muestra <strong>Cambiado en otro lugar</strong> y la barra ofrece <strong>Actualizar</strong>, que recarga esa fila y descarta sus celdas sin guardar.",
+      "figure": {
+        "caption": "La barra de guardado con cambios sin guardar y una fila que falló al guardarse",
+        "alt": "Una fila que falló al guardarse, con la barra de guardado."
+      },
+      "p4": "Salir de la página con cambios sin guardar primero pregunta: <strong>Quedarse</strong> o <strong>Descartar y salir</strong>. Después de un guardado que cambia roles o clases en un concurso en curso, un aviso te recuerda que todos los resultados se recalcularán."
+    },
+    "teamClassRole": {
+      "title": "Equipo, clase y rol",
+      "p1": "Los tres campos editables alimentan el sorteo, así que la aplicación es cuidadosa con ellos:",
+      "role": "<strong>Rol</strong> — cambiar a un piloto a un rol no volante borra su clase y, si estaba en el sorteo, lo saca de él. La aplicación pregunta primero, y puedes deshacer antes de guardar. Un piloto con puntuaciones no puede hacerse no volante.",
+      "class": "<strong>Clase</strong> — se muestra con inicial mayúscula y se coincide sin distinguir mayúsculas. Una clase ausente nunca bloquea el sorteo ni la puntuación; la aplicación lista a los pilotos afectados en un aviso con un enlace a cada celda.",
+      "team": "<strong>Equipo</strong> — equipos existentes y texto libre, coincidentes sin distinguir mayúsculas. Un nombre nuevo crea el equipo; uno en blanco significa que el piloto vuela sin equipo.",
+      "bulkTitle": "Edición en bloque",
+      "bulk": "Selecciona filas con sus casillas y la barra de edición en bloque toma el espacio sobre la lista. Desde ella estableces el equipo, clase o rol de todas las filas seleccionadas de una vez, quitas las filas seleccionadas, o limpia la selección. La barra en bloque también lleva las acciones de invitación para la selección.",
+      "bulkFigure": {
+        "caption": "La barra de edición en bloque sobre varias filas seleccionadas",
+        "alt": "Tres filas seleccionadas con la barra de edición en bloque."
+      },
+      "modelsTitle": "Modelos",
+      "models": "Los modelos de un piloto son una lista, no un par de campos. La celda muestra el modelo o un recuento como \"2 modelos\", y desde ella se abre una ventana para añadir, editar y quitar modelos. Cada modelo lleva un nombre y, opcionalmente, un fabricante, un ID de modelo y un ID de concurso que puedes aplicar (por ejemplo, un número de serie). Los modelos pertenecen al perfil de la persona, así que se reutilizan entre tus concursos; la fila del concurso toma una instantánea de los que el piloto ingresa en este concurso. Un piloto sin modelo está perfectamente bien."
+    },
+    "removing": {
+      "title": "Quitando participantes",
+      "p1": "<strong>Quitar</strong> está en el menú <strong>Acciones del participante</strong> de cada fila y en la barra de edición en bloque. Pregunta primero y nombra a las personas: se quitan solo de este concurso, sus perfiles guardados permanecen, y puedes volver a añadirlos más tarde. Si alguno estaba en el sorteo, sus lugares salen del sorteo con ellos y un aviso después dice que el sorteo necesita rehacerse, con un enlace para redibujarlo.",
+      "p2": "Un piloto con vuelos no puede quitarse. El rechazo se explica por persona, y el aviso te dirige al camino correcto en su lugar: para sacar de los resultados a un piloto con puntuaciones, lo retiras en la página de puntuación.",
+      "figure": {
+        "caption": "La confirmación de quitar nombrando a las personas que se quitarán",
+        "alt": "La confirmación de quitar nombrando al piloto que se quitará."
+      }
+    },
+    "banners": {
+      "title": "Los avisos",
+      "p1": "Los avisos aparecen entre el encabezado y la lista, cada uno con un icono y palabras, cuando la página tiene algo que decir:",
+      "completed": "<strong>Este concurso está completado. Los participantes no se pueden cambiar.</strong> — el concurso terminó y la página es solo de lectura.",
+      "locked": "<strong>La administración está bloqueada. Desbloquea para cambiar.</strong> — rol, clase y equipo alimentan la matriz, así que están desactivados mientras está bloqueado, junto con añadir y quitar personas. La acción <strong>Desbloquear</strong> abre el espacio de trabajo del concurso.",
+      "minPilots": "<strong>Añade al menos 2 pilotos puntuables antes del sorteo.</strong> — antes del sorteo, cuando hay menos de dos pilotos puntuables.",
+      "smallContest": "<strong>Con menos de 3 pilotos, usa 1 grupo por ronda.</strong> — el recordatorio cuando hay exactamente dos pilotos puntuables.",
+      "addFailed": "<strong>No se pudo añadir [nombre]</strong> — un añadido que no se concretó, con el motivo y un reintento o un enlace a la página matriz.",
+      "redraw": "<strong>El sorteo necesita rehacerse</strong> — personas salieron del sorteo, quitadas o puestas no volantes, sin haber puntuado.",
+      "recalculated": "<strong>Los resultados se recalcularon</strong> — un guardado de un cambio en un concurso en curso que afecta puntuaciones.",
+      "inEveryRound": "<strong>[nombre] está en todas las rondas</strong> (o no) — el resultado de colocar a un piloto añadido después del sorteo.",
+      "missingClass": "Clase ausente — un aviso que lista a los pilotos sin clase, cada uno con un enlace que salta a la celda."
+    },
+    "progress": {
+      "title": "A medida que avanza el concurso",
+      "p1": "La página sirve cada etapa del concurso:",
+      "beforeDraw": "<strong>Antes del sorteo</strong> — todo es editable, los números de piloto son provisionales y los avisos de mínimo de pilotos importan aquí.",
+      "running": "<strong>Después del sorteo, en curso</strong> — añadir aún es posible como inscripción tardía; los pilotos con puntuaciones llevan una marca \"Tiene vuelos\" y no pueden quitarse ni hacerse no volantes; y las retiradas o cambios de rol que salen del sorteo dicen que necesita rehacerse.",
+      "locked": "<strong>Administración bloqueada</strong> — la lista es totalmente visible, pero rol, clase, equipo, añadir y quitar están desactivados mientras el bloqueo está encendido.",
+      "completed": "<strong>Completado</strong> — la página es solo de lectura: las entradas se convierten en texto plano y los controles de añadir, quitar, editar y guardar desaparecen, pero la lista, la búsqueda y los recuentos aún funcionan.",
+      "lockedFigure": {
+        "caption": "El aviso de administración bloqueada con la acción Desbloquear",
+        "alt": "La página de participantes con la administración bloqueada."
+      },
+      "completedFigure": {
+        "caption": "El aviso de solo lectura en un concurso completado",
+        "alt": "La página de participantes de un concurso completado."
+      }
+    },
+    "invitations": {
+      "title": "Invitaciones",
+      "p1": "Los pilotos pueden ingresar sus propias puntuaciones en la aplicación de autopuntaje. La página de participantes es donde puedes enviar las invitaciones al concurso en la aplicación de autopuntaje. El menú de cada fila ofrece <strong>Enviar invitación</strong> y <strong>Copiar URL de invitación</strong>; la barra de edición en bloque ofrece <strong>Enviar invitaciones</strong> para todos los pilotos seleccionados. Solo los pilotos reciben invitaciones; los roles no volantes no se ofrecen.",
+      "p2": "Las invitaciones se crean en el servidor, así que las acciones están desactivadas mientras estás sin conexión. Al enviar, se crea el enlace y el código QR para cada piloto que aún no tenga uno y se envía por correo el enlace a los pilotos que tengan una dirección registrada. El resultado te dice cuántas invitaciones se enviaron y cuántos pilotos recibieron correo, y lista a cualquiera que no recibió correo para que le entregues el enlace o imprimas su tarjeta.",
+      "callout": {
+        "label": "Imprimiendo tarjetas de piloto",
+        "text": "Las tarjetas imprimibles con el código QR de invitación de cada piloto se generan desde la página de informes."
+      }
+    },
+    "keepReading": {
+      "title": "Seguir leyendo",
+      "body": "Las opciones que activan y desactivan las columnas de la lista se configuran en <advancedConfiguration>Configuración avanzada del concurso</advancedConfiguration>. Rol, clase y equipo alimentan el sorteo, así que mira <matrix>Matriz del concurso</matrix> para ver qué les pasa allí, y <scoring>Puntuación</scoring> para retirar a un piloto que ya tiene puntuaciones. Las invitaciones que envías llevan a los pilotos a <participantScoring>Ayúdame a ingresar mi puntuación</participantScoring>, y las tarjetas de piloto imprimibles provienen de la página <reports>Informes</reports>."
+    }
   }
 }

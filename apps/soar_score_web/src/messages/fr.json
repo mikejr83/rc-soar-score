@@ -896,5 +896,142 @@
       "title": "Poursuivre la lecture",
       "body": "Les réglages sur lesquels le tirage est construit — protection d'équipe, mode de tirage, vols consécutifs et couloirs — sont définis dans <advancedConfiguration>Configuration avancée de la compétition</advancedConfiguration>. Pour savoir qui vole dans la matrice, et pour ajouter des pilotes après le tirage, voir <participants>Participants</participants> ; pour ce qu'une manche notée signifie pour un redessinage, et pour corriger un vol noté plutôt que déplacer son pilote, voir <scoring>Notation</scoring> ; et pour la copie imprimée que tu affiches sur le tableau de terrain, voir la page <reports>Rapports</reports>."
     }
+  },
+  "participants": {
+    "title": "Participants",
+    "description": "Documentation de référence de la page participants.",
+    "eyebrow": "<b>Directeur</b> · Référence",
+    "lede": "La page participants est l'endroit où tu gères qui prend part à la compétition. Rôles, classes, équipes et modèles sont tous gérés ici. Si un seul pilote a besoin de son lien d'auto-notation, il peut aussi être envoyé depuis ici.",
+    "page": {
+      "title": "La page",
+      "p1": "Une liste des participants te montre tout le monde actuellement impliqué dans la compétition, tant volant que non volant. Une ligne de comptage en haut de la page te dit combien de personnes sont dans la compétition (« 12 pilotes, 2 non volants ») et une deuxième ligne indique quelles options de participant sont activées, avec un lien pour les modifier dans la page de configuration. Des bandeaux apparaissent juste en dessous quand quelque chose a besoin de ton attention.",
+      "p2": "La barre d'outils tient le champ de recherche à gauche et le bouton <strong>Ajouter un participant</strong> à droite. Le champ de recherche fait deux choses : il filtre la liste quand tu tapes, et il propose des personnes que tu peux ajouter à la compétition.",
+      "p3": "La barre d'enregistrement est ancrée en bas de la page, comme celle de la page de configuration. Tant que la compétition est éditable, elle est toujours visible : elle montre l'état de tes modifications et tient les boutons <strong>Abandonner les modifications</strong> et <strong>Enregistrer les modifications</strong>.",
+      "figure": {
+        "caption": "La page participants avec la ligne de comptage, la barre d'outils et la liste",
+        "alt": "La page participants d'une compétition avec pilotes et aides."
+      }
+    },
+    "list": {
+      "title": "La liste",
+      "p1": "Les colonnes dépendent des options de participant que tu as activées dans l'assistant ou dans la page de configuration. La colonne <strong>Nom</strong> est toujours là ; les autres n'apparaissent que lorsque leur option est activée :",
+      "pilotNo": "<strong>N° de pilote</strong> — la première colonne. Avant le tirage, elle affiche un numéro provisoire (« 3 · provisoire ») ; après le tirage, le numéro que le tirage a attribué. Un pilote ajouté après le tirage affiche « Pas encore placé » jusqu'à ce qu'il soit placé dans un groupe.",
+      "name": "<strong>Nom</strong> — avec un avatar d'équipe quand les équipes sont activées. Un pilote qui a des notes porte un petit marqueur « A des vols » sous son nom.",
+      "email": "<strong>E-mail</strong> — un statut uniquement : « A un e-mail », « Aucun » ou « Privé ». L'adresse elle-même n'est jamais affichée sur cette page.",
+      "role": "<strong>Rôle</strong> — quand les rôles sont activés. <strong>Pilote</strong> est la valeur par défaut ; un rôle non volant (chronométreur, aide, officiel) ne reçoit pas de lignes de note ni de places dans le tirage, mais peut toujours faire partie d'une équipe.",
+      "class": "<strong>Classe</strong> — quand les classes sont activées. Texte libre avec suggestions, obligatoire pour les pilotes notés. Un pilote sans classe est marqué jusqu'à ce qu'une soit saisie.",
+      "team": "<strong>Équipe</strong> — quand les équipes sont activées. Choisis une équipe existante ou saisis un nouveau nom, ce qui crée l'équipe. Une équipe vide signifie que le pilote vole sans équipe.",
+      "models": "<strong>Modèles</strong> — quand les modèles de pilote sont activés. La cellule montre le modèle ou un comptage (« 2 modèles ») ; une fenêtre s'ouvre à partir d'elle pour ajouter, modifier et supprimer les modèles du pilote.",
+      "status": "La colonne <strong>Statut</strong> termine chaque ligne avec une icône et une description : <strong>Prêt</strong>, <strong>Non volant</strong>, <strong>Sans classe</strong>, <strong>Non enregistré</strong> pendant qu'une modification attend, <strong>Enregistrement…</strong> pendant qu'une ligne est enregistrée, <strong>Non enregistré</strong> quand un enregistrement a échoué, <strong>Modifié ailleurs</strong> quand quelqu'un d'autre a modifié la même personne, et <strong>Ajouté</strong> pour une ligne qui vient de rejoindre la compétition.",
+      "selection": "Les lignes sont sélectionnées avec la case au début de chaque ligne ; la case de l'en-tête sélectionne tout le monde. Tant que des lignes sont sélectionnées, une barre d'édition groupée apparaît au-dessus de la liste."
+    },
+    "adding": {
+      "title": "Ajouter des participants",
+      "p1": "<strong>Ajouter un participant</strong> ouvre l'éditeur de participant au-dessus de la page. Il enregistre un profil réutilisable en trois sections :",
+      "nameContact": "<strong>Nom et contact</strong> — prénom, nom et e-mail, tous obligatoires",
+      "identification": "<strong>Identification</strong> — club, numéro FAI et ID d'organisme national",
+      "location": "<strong>Localisation</strong> — ville, état ou province, pays",
+      "p2": "L'éditeur vérifie les doublons par e-mail avant de créer quoi que ce soit : si quelqu'un avec cet e-mail existe déjà, tu choisis d'utiliser le participant existant ou de changer l'e-mail, et aucun deuxième enregistrement n'est fait. En appuyant sur <strong>Enregistrer et en ajouter un autre</strong>, l'éditeur reste ouvert pour la personne suivante et peut reprendre le club et la localisation, donc un groupe de pilotes d'un même club est saisi rapidement.",
+      "editorFigure": {
+        "caption": "L'éditeur d'ajout de participant avec les sections nom et contact, identification et localisation",
+        "alt": "L'éditeur d'ajout de participant."
+      },
+      "p3": "Enregistrer ajoute la personne à la compétition immédiatement et met en surbrillance sa nouvelle ligne. Si les rôles sont activés, ou si le tirage a déjà été fait, une confirmation demande d'abord quel rôle la personne prend.",
+      "afterDrawTitle": "Ajouter après le tirage",
+      "p4": "Un pilote ajouté après le tirage est une entrée tardive. La confirmation le dit : il rejoint la compétition mais n'est pas encore dans la matrice. Quand aucune note n'a été saisie, l'application propose alors de redessiner la matrice avec lui pour que le tirage reste juste. Si tu gardes la matrice telle quelle, le pilote est placé dans le dernier groupe de chaque manche qui peut l'accueillir.",
+      "p5": "Après le placement, un bandeau rapporte le résultat : que le pilote est dans chaque manche, ou dans quelles manches il n'est pas et pourquoi, avec un lien vers la page matrice. Si une manche déjà notée n'avait pas de place, ce vol est saisi comme un zéro et peut être corrigé dans la page de notation si nécessaire.",
+      "lateFigure": {
+        "caption": "La confirmation d'ajout tardif affichée lors de l'ajout d'un pilote après le tirage",
+        "alt": "La confirmation d'ajout après le tirage."
+      },
+      "p6": "Si un ajout échoue, un bandeau nomme la personne et la raison. Quand les groupes n'ont pas de place pour eux, il propose d'ouvrir la page matrice ; sinon il propose de réessayer, et une nouvelle tentative ne peut pas ajouter la personne deux fois."
+    },
+    "finding": {
+      "title": "Trouver des personnes à ajouter",
+      "p1": "Le champ de recherche dans la barre d'outils est aussi un contrôle d'ajout. Quand tu tapes un nom ou un e-mail, il filtre la liste et, dans le même champ, propose des personnes que tu peux ajouter. Une ligne sous le champ dit ce qu'il cherche : tes profils enregistrés, et — quand tu es en ligne — le répertoire des pilotes, qui correspond par e-mail exact, numéro FAI ou ID d'organisme national.",
+      "p2": "Chaque résultat est marqué selon sa source : <strong>Répertoire</strong> pour l'enregistrement d'un pilote listé, <strong>Tes profils</strong> pour un que tu conserves déjà, ou <strong>Déjà dans cette compétition</strong>, qui ne peut plus être sélectionné — une personne participe au plus une fois. En choisissant un résultat du répertoire, les détails du pilote sont copiés dans tes propres profils et cette copie est ajoutée à la compétition.",
+      "p3": "Le bouton de loupe cherche le texte tapé dans le répertoire par e-mail exact, numéro FAI ou ID d'organisme national ; il n'est disponible que quand tu es en ligne.",
+      "figure": {
+        "caption": "Le champ de recherche avec des résultats correspondants de tes profils enregistrés",
+        "alt": "La recherche de participants avec des profils enregistrés correspondants."
+      }
+    },
+    "editing": {
+      "title": "Modifier et enregistrer",
+      "p1": "Les cellules de rôle, classe et équipe sont modifiées sur place dans la ligne : rôle comme une sélection, classe comme texte libre avec suggestions, et équipe comme une liste où tu peux aussi créer une nouvelle équipe. Le nom et l'e-mail ne sont pas modifiés ici — ils proviennent du profil réutilisable de la personne, et les modifier dans une compétition les modifierait partout.",
+      "p2": "Les modifications attendent derrière la barre d'enregistrement. Tant qu'une ligne est modifiée, la barre montre <strong>Modifications non enregistrées pour N participants</strong> avec la note que chaque participant s'enregistre sur lui-même, et le bouton <strong>Enregistrer les modifications</strong> devient actif. Quand rien n'est modifié, elle affiche <strong>Aucune modification à enregistrer.</strong> ; si une ligne a un problème, elle affiche <strong>Corrige N lignes avant d'enregistrer.</strong> avec un lien <strong>Afficher la ligne</strong>.",
+      "p3": "Enregistrer envoie chaque ligne modifiée sur elle-même. Une ligne qui échoue conserve toutes les valeurs que tu as saisies, affiche le message du serveur en dessous et est nommée dans un résumé au-dessus de la barre d'enregistrement avec un lien vers la ligne ; les autres lignes s'enregistrent quand même. Si quelqu'un a modifié le même participant entre-temps, la ligne affiche <strong>Modifié ailleurs</strong> et la barre propose <strong>Actualiser</strong>, qui recharge cette ligne et jette ses cellules non enregistrées.",
+      "figure": {
+        "caption": "La barre d'enregistrement avec des modifications non enregistrées et une ligne qui a échoué à s'enregistrer",
+        "alt": "Une ligne qui a échoué à s'enregistrer, avec la barre d'enregistrement."
+      },
+      "p4": "Quitter la page avec des modifications non enregistrées demande d'abord : <strong>Rester</strong> ou <strong>Abandonner et quitter</strong>. Après un enregistrement qui modifie des rôles ou des classes dans une compétition en cours, un bandeau te rappelle que tous les résultats seront recalculés."
+    },
+    "teamClassRole": {
+      "title": "Équipe, classe et rôle",
+      "p1": "Les trois champs modifiables alimentent le tirage, donc l'application y est prudente :",
+      "role": "<strong>Rôle</strong> — changer un pilote en rôle non volant efface sa classe et, s'il était dans le tirage, le retire de celui-ci. L'application demande d'abord, et tu peux annuler avant d'enregistrer. Un pilote avec des notes ne peut pas être rendu non volant.",
+      "class": "<strong>Classe</strong> — affichée avec les initiales en majuscules et comparée sans tenir compte de la casse. Une classe manquante ne bloque jamais le tirage ou la notation ; l'application liste les pilotes concernés dans un bandeau avec un lien vers chaque cellule.",
+      "team": "<strong>Équipe</strong> — équipes existantes et texte libre, comparés sans tenir compte de la casse. Un nouveau nom crée l'équipe ; un vide signifie que le pilote vole sans équipe.",
+      "bulkTitle": "Édition groupée",
+      "bulk": "Sélectionne des lignes avec leurs cases et la barre d'édition groupée prend la place au-dessus de la liste. Depuis elle, tu fixes l'équipe, la classe ou le rôle de toutes les lignes sélectionnées d'un coup, supprimes les lignes sélectionnées, ou effaces la sélection. La barre groupée porte aussi les actions d'invitation pour la sélection.",
+      "bulkFigure": {
+        "caption": "La barre d'édition groupée au-dessus de plusieurs lignes sélectionnées",
+        "alt": "Trois lignes sélectionnées avec la barre d'édition groupée."
+      },
+      "modelsTitle": "Modèles",
+      "models": "Les modèles d'un pilote sont une liste, pas une paire de champs. La cellule montre le modèle ou un comptage comme « 2 modèles », et une fenêtre s'ouvre à partir d'elle pour ajouter, modifier et supprimer des modèles. Chaque modèle porte un nom et, optionnellement, un fabricant, un ID de modèle et un ID de compétition que tu peux appliquer (par exemple un numéro de série). Les modèles appartiennent au profil de la personne, donc ils sont réutilisés entre tes compétitions ; la ligne de compétition prend un instantané de ceux que le pilote saisit dans cette compétition. Un pilote sans modèle est parfaitement bien."
+    },
+    "removing": {
+      "title": "Supprimer des participants",
+      "p1": "<strong>Supprimer</strong> se trouve dans le menu <strong>Actions du participant</strong> de chaque ligne et dans la barre d'édition groupée. Il demande d'abord et nomme les personnes : elles sont retirées de cette compétition seulement, leurs profils enregistrés restent, et tu peux les ajouter à nouveau plus tard. Si certaines étaient dans le tirage, leurs places quittent le tirage avec elles et un bandeau par la suite dit que le tirage doit être refait, avec un lien pour le redessiner.",
+      "p2": "Un pilote avec des vols ne peut pas être supprimé. Le refus est expliqué par personne, et le bandeau t'oriente vers le bon chemin : pour retirer un pilote avec des notes des résultats, tu le retires dans la page de notation.",
+      "figure": {
+        "caption": "La confirmation de suppression nommant les personnes qui seront supprimées",
+        "alt": "La confirmation de suppression nommant le pilote à supprimer."
+      }
+    },
+    "banners": {
+      "title": "Les bandeaux",
+      "p1": "Des bandeaux apparaissent entre l'en-tête et la liste, chacun avec une icône et des mots, quand la page a quelque chose à dire :",
+      "completed": "<strong>Cette compétition est terminée. Les participants ne peuvent pas être modifiés.</strong> — la compétition est finie et la page est en lecture seule.",
+      "locked": "<strong>L'administration est verrouillée. Déverrouiller pour modifier.</strong> — rôle, classe et équipe alimentent la matrice, donc elles sont désactivées quand c'est verrouillé, avec l'ajout et la suppression de personnes. L'action <strong>Déverrouiller</strong> ouvre l'espace de travail de la compétition.",
+      "minPilots": "<strong>Ajoute au moins 2 pilotes notés avant le tirage.</strong> — avant le tirage, quand il y a moins de deux pilotes notés.",
+      "smallContest": "<strong>Avec moins de 3 pilotes, utilise 1 groupe par manche.</strong> — le rappel quand il y a exactement deux pilotes notés.",
+      "addFailed": "<strong>Impossible d'ajouter [nom]</strong> — un ajout qui n'a pas abouti, avec la raison et une nouvelle tentative ou un lien vers la page matrice.",
+      "redraw": "<strong>Le tirage doit être refait</strong> — des personnes ont quitté le tirage, supprimées ou rendues non volantes, sans avoir été notées.",
+      "recalculated": "<strong>Les résultats sont recalculés</strong> — une modification enregistrée dans une compétition en cours qui affecte les notes.",
+      "inEveryRound": "<strong>[nom] est dans chaque manche</strong> (ou ne l'est pas) — le résultat du placement d'un pilote ajouté après le tirage.",
+      "missingClass": "Classe manquante — un avis listant les pilotes sans classe, chacun avec un lien qui saute à la cellule."
+    },
+    "progress": {
+      "title": "Au fur et à mesure que la compétition progresse",
+      "p1": "La page sert à chaque stade de la compétition :",
+      "beforeDraw": "<strong>Avant le tirage</strong> — tout est éditable, les numéros de pilote sont provisoires, et les bandeaux de pilote minimum importent ici.",
+      "running": "<strong>Après le tirage, en cours</strong> — l'ajout reste possible comme entrée tardive ; les pilotes avec des notes portent un marqueur « A des vols » et ne peuvent pas être supprimés ni rendus non volants ; et les suppressions ou changements de rôle qui quittent le tirage disent qu'il doit être refait.",
+      "locked": "<strong>Administration verrouillée</strong> — la liste est entièrement consultable, mais rôle, classe, équipe, ajout et suppression sont désactivés tant que le verrou est activé.",
+      "completed": "<strong>Terminée</strong> — la page est en lecture seule : les champs deviennent du texte simple et les contrôles d'ajout, de suppression, de modification et d'enregistrement sont partis, mais la liste, la recherche et les comptages fonctionnent encore.",
+      "lockedFigure": {
+        "caption": "Le bandeau « administration verrouillée » avec l'action Déverrouiller",
+        "alt": "La page participants avec l'administration verrouillée."
+      },
+      "completedFigure": {
+        "caption": "Le bandeau en lecture seule sur une compétition terminée",
+        "alt": "La page participants d'une compétition terminée."
+      }
+    },
+    "invitations": {
+      "title": "Invitations",
+      "p1": "Les pilotes peuvent saisir leurs propres notes dans l'application d'auto-notation. La page participants est l'endroit où tu peux envoyer les invitations à la compétition dans l'application d'auto-notation. Le menu de chaque ligne propose <strong>Envoyer une invitation</strong> et <strong>Copier l'URL d'invitation</strong> ; la barre d'édition groupée propose <strong>Envoyer des invitations</strong> pour chaque pilote sélectionné. Seuls les pilotes reçoivent des invitations ; les rôles non volants ne sont pas proposés.",
+      "p2": "Les invitations sont créées sur le serveur, donc les actions sont désactivées quand tu es hors ligne. L'envoi crée le lien et le code QR pour chaque pilote qui n'en a pas encore et envoie le lien par e-mail aux pilotes qui ont une adresse enregistrée. Le résultat te dit combien d'invitations ont été envoyées et combien de pilotes ont reçu un e-mail, et liste quiconque n'a pas reçu d'e-mail pour que tu lui donnes le lien ou imprimas sa carte.",
+      "callout": {
+        "label": "Imprimer les cartes de pilote",
+        "text": "Les cartes imprimables avec le code QR d'invitation de chaque pilote sont générées depuis la page rapports."
+      }
+    },
+    "keepReading": {
+      "title": "Poursuivre la lecture",
+      "body": "Les options qui activent et désactivent les colonnes de la liste sont définies dans <advancedConfiguration>Configuration avancée de la compétition</advancedConfiguration>. Rôle, classe et équipe alimentent le tirage, donc voir <matrix>la matrice</matrix> pour ce qui leur arrive là-bas, et <scoring>Notation</scoring> pour retirer un pilote qui a déjà des notes. Les invitations que tu envoies mènent les pilotes vers <participantScoring>Aide-moi à saisir ma note</participantScoring>, et les cartes de pilote imprimables proviennent de la page <reports>Rapports</reports>."
+    }
   }
 }

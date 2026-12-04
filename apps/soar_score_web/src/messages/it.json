@@ -896,5 +896,142 @@
       "title": "Continua a leggere",
       "body": "Le impostazioni su cui il sorteggio si basa — protezione della squadra, modalità di sorteggio, voli consecutivi e corsie — sono impostate in <advancedConfiguration>Configurazione avanzata della gara</advancedConfiguration>. Per chi vola nella matrice, e per aggiungere piloti dopo il sorteggio, vedi <participants>Partecipanti</participants>; per cosa significa un turno classificato per un ricalcolo, e per correggere un volo classificato invece di spostarne il pilota, vedi <scoring>Punteggio</scoring>; e per la copia stampata che affissi alla bacheca del campo, vedi la pagina <reports>Report</reports>."
     }
+  },
+  "participants": {
+    "title": "Partecipanti",
+    "description": "Documentazione di riferimento della pagina partecipanti.",
+    "eyebrow": "<b>Direttore</b> · Riferimento",
+    "lede": "La pagina partecipanti è dove gestisci chi prende parte alla gara. Ruoli, classi, squadre e modelli sono tutti gestiti qui. Se un singolo pilota ha bisogno del suo link di autopunteggio, può essere inviato anche da qui.",
+    "page": {
+      "title": "La pagina",
+      "p1": "Un elenco dei partecipanti ti mostra tutti coloro che attualmente sono coinvolti nella gara, sia volanti che non volanti. Una riga di conteggio in cima alla pagina ti dice quante persone sono nella gara («12 piloti, 2 non volanti») e una seconda riga dice quali opzioni dei partecipanti sono attive, con un link per cambiarle nella pagina di configurazione. I banner appaiono appena sotto quando qualcosa richiede la tua attenzione.",
+      "p2": "La barra degli strumenti tiene il campo di ricerca a sinistra e il pulsante <strong>Aggiungi partecipante</strong> a destra. Il campo di ricerca fa due lavori: filtra l'elenco mentre digiti e offre persone che puoi aggiungere alla gara.",
+      "p3": "La barra di salvataggio è agganciata in fondo alla pagina, come quella della pagina di configurazione. Finché la gara è modificabile, è sempre visibile: mostra lo stato delle tue modifiche e tiene i pulsanti <strong>Scarta modifiche</strong> e <strong>Salva modifiche</strong>.",
+      "figure": {
+        "caption": "La pagina partecipanti con la riga di conteggio, la barra degli strumenti e l'elenco",
+        "alt": "La pagina partecipanti di una gara con piloti e aiutanti."
+      }
+    },
+    "list": {
+      "title": "L'elenco",
+      "p1": "Le colonne dipendono dalle opzioni dei partecipanti che hai attivato nella guida o nella pagina di configurazione. La colonna <strong>Nome</strong> c'è sempre; le altre appaiono solo quando la loro opzione è attiva:",
+      "pilotNo": "<strong>N. pilota</strong> — la prima colonna. Prima del sorteggio mostra un numero provvisorio («3 · provvisorio»); dopo il sorteggio, il numero assegnato dal sorteggio. Un pilota aggiunto dopo il sorteggio mostra «Non ancora piazzato» finché non viene piazzato in un gruppo.",
+      "name": "<strong>Nome</strong> — con un avatar di squadra quando le squadre sono attive. Un pilota con punteggi porta un piccolo marcatore «Ha voli» sotto il suo nome.",
+      "email": "<strong>Posta</strong> — solo uno stato: «Ha posta», «Nessuno» o «Privato». L'indirizzo stesso non viene mai mostrato in questa pagina.",
+      "role": "<strong>Ruolo</strong> — quando i ruoli sono attivi. <strong>Pilota</strong> è il predefinito; un ruolo non volante (cronometrista, aiutante, ufficiale) non riceve righe di punteggio né posti nel sorteggio, ma può comunque far parte di una squadra.",
+      "class": "<strong>Classe</strong> — quando le classi sono attive. Testo libero con suggerimenti, obbligatorio per i piloti in classifica. Un pilota senza classe viene marcato finché non viene inserita una.",
+      "team": "<strong>Squadra</strong> — quando le squadre sono attive. Scegli una squadra esistente o digita un nuovo nome, il che crea la squadra. Una squadra vuota significa che il pilota vola senza squadra.",
+      "models": "<strong>Modelli</strong> — quando i modelli dei piloti sono attivi. La cella mostra il modello o un conteggio («2 modelli»); da essa si apre una finestra per aggiungere, modificare e rimuovere i modelli del pilota.",
+      "status": "La colonna <strong>Stato</strong> chiude ogni riga con un'icona e una descrizione: <strong>Pronto</strong>, <strong>Non volante</strong>, <strong>Senza classe</strong>, <strong>Non salvato</strong> mentre una modifica aspetta, <strong>Salvataggio…</strong> mentre una riga viene salvata, <strong>Non salvato</strong> quando un salvataggio è fallito, <strong>Modificato altrove</strong> quando un altro ha modificato la stessa persona, e <strong>Aggiunto</strong> per una riga che appena si è unita alla gara.",
+      "selection": "Le righe vengono selezionate con la casella all'inizio di ogni riga; la casella dell'intestazione seleziona tutti. Finché ci sono righe selezionate, una barra di modifica in blocco appare sopra l'elenco."
+    },
+    "adding": {
+      "title": "Aggiungere partecipanti",
+      "p1": "<strong>Aggiungi partecipante</strong> apre l'editor del partecipante sopra la pagina. Registra un profilo riutilizzabile in tre sezioni:",
+      "nameContact": "<strong>Nome e contatto</strong> — nome, cognome e posta, tutti obbligatori",
+      "identification": "<strong>Identificazione</strong> — club, numero FAI e ID di organizzazione nazionale",
+      "location": "<strong>Posizione</strong> — città, stato o provincia, paese",
+      "p2": "L'editor cerca duplicati per posta prima di creare qualcosa: se qualcuno con quella posta esiste già, scegli di usare il partecipante esistente o cambiare la posta, e non viene creato un secondo record. Premendo <strong>Salva e aggiungi un altro</strong>, l'editor resta aperto per la persona successiva e può portare avanti il club e la posizione, così un gruppo di piloti di un club viene inserito rapidamente.",
+      "editorFigure": {
+        "caption": "L'editor per aggiungere un partecipante con le sezioni nome e contatto, identificazione e posizione",
+        "alt": "L'editor per aggiungere un partecipante."
+      },
+      "p3": "Salvare aggiunge la persona alla gara immediatamente ed evidenzia la sua nuova riga. Se i ruoli sono attivi, o il sorteggio è già stato fatto, una conferma prima chiede quale ruolo assume la persona.",
+      "afterDrawTitle": "Aggiungere dopo il sorteggio",
+      "p4": "Un pilota aggiunto dopo il sorteggio è un'iscrizione tardiva. La conferma lo dice: entra nella gara ma non è ancora nella matrice. Quando non sono stati inseriti punteggi, l'app offre poi di ridisegnare la matrice con lui dentro in modo che il sorteggio resti equo. Se mantieni la matrice così com'è, il pilota viene piazzato nell'ultimo gruppo di ogni turno che può accoglierlo.",
+      "p5": "Dopo il piazzamento, un banner riporta il risultato: che il pilota è in ogni turno, o in quali turni non è e perché, con un link alla pagina matrice. Se un turno già classificato non aveva spazio, quel volo viene inserito come zero e può essere corretto nella pagina di punteggio se necessario.",
+      "lateFigure": {
+        "caption": "La conferma di aggiunta tardiva mostrata quando si aggiunge un pilota dopo il sorteggio",
+        "alt": "La conferma di aggiunta dopo il sorteggio."
+      },
+      "p6": "Se un'aggiunta fallisce, un banner nomina la persona e il motivo. Quando i gruppi non hanno spazio per loro, offre di aprire la pagina matrice; altrimenti offre di riprovare, e un nuovo tentativo non può aggiungere la persona due volte."
+    },
+    "finding": {
+      "title": "Trovare persone da aggiungere",
+      "p1": "Il campo di ricerca nella barra degli strumenti è anche un controllo di aggiunta. Mentre digiti un nome o una posta, filtra l'elenco e, nello stesso campo, offre persone che puoi aggiungere. Una riga sotto il campo dice cosa sta cercando: i tuoi profili salvati e — mentre sei online — il directory dei piloti, che coincide per posta esatta, numero FAI o ID di organizzazione nazionale.",
+      "p2": "Ogni risultato è marcato dalla sua origine: <strong>Directory</strong> per la scheda di un pilota elencato, <strong>I tuoi profili</strong> per uno che già conservi, o <strong>Già in questa gara</strong>, che non può essere selezionato di nuovo — una persona partecipa al massimo una volta. Scegliendo un risultato del directory, i dettagli del pilota vengono copiati nei tuoi profili e quella copia viene aggiunta alla gara.",
+      "p3": "Il pulsante della lente cerca il testo digitato nel directory per posta esatta, numero FAI o ID di organizzazione nazionale; è disponibile solo mentre sei online.",
+      "figure": {
+        "caption": "Il campo di ricerca con risultati corrispondenti dai tuoi profili salvati",
+        "alt": "La ricerca dei partecipanti con profili salvati corrispondenti."
+      }
+    },
+    "editing": {
+      "title": "Modificare e salvare",
+      "p1": "Le celle di ruolo, classe e squadra vengono modificate in loco nella riga: ruolo come un selettore, classe come testo libero con suggerimenti, e squadra come un elenco in cui puoi anche creare una nuova squadra. Il nome e la posta non vengono modificati qui — provengono dal profilo riutilizzabile della persona, e cambiarli in una gara li cambierebbe ovunque.",
+      "p2": "Le modifiche aspettano dietro la barra di salvataggio. Mentre una qualsiasi riga è cambiata, la barra mostra <strong>Modifiche non salvate per N partecipanti</strong> con la nota che ogni partecipante si salva da solo, e il pulsante <strong>Salva modifiche</strong> diventa attivo. Con nulla di cambiato mostra <strong>Nessuna modifica da salvare.</strong>; se una riga ha un problema mostra <strong>Correggi N righe prima di salvare.</strong> con un link <strong>Mostra riga</strong>.",
+      "p3": "Salvare invia ogni riga cambiata da sola. Una riga che fallisce mantiene tutti i valori che hai digitato, mostra il messaggio del server sotto e viene nominata in un riepilogo sopra la barra di salvataggio con un link di ritorno alla riga; le altre righe si salvano comunque. Se un altro ha modificato lo stesso partecipante nel frattempo, la riga mostra <strong>Modificato altrove</strong> e la barra offre <strong>Aggiorna</strong>, che ricarica quella riga e scarta le sue celle non salvate.",
+      "figure": {
+        "caption": "La barra di salvataggio con modifiche non salvate e una riga che ha fallito nel salvataggio",
+        "alt": "Una riga che ha fallito nel salvataggio, con la barra di salvataggio."
+      },
+      "p4": "Lasciare la pagina con modifiche non salvate chiede prima: <strong>Restare</strong> o <strong>Scartare e lasciare</strong>. Dopo un salvataggio che cambia ruoli o classi in una gara in corso, un banner ti ricorda che tutti i risultati verranno ricalcolati."
+    },
+    "teamClassRole": {
+      "title": "Squadra, classe e ruolo",
+      "p1": "I tre campi modificabili alimentano il sorteggio, quindi l'app è attenta con loro:",
+      "role": "<strong>Ruolo</strong> — cambiare un pilota a un ruolo non volante cancella la sua classe e, se era nel sorteggio, lo rimuove da esso. L'app chiede prima, e puoi annullare prima di salvare. Un pilota con punteggi non può essere reso non volante.",
+      "class": "<strong>Classe</strong> — mostrata con l'iniziale maiuscola e confrontata senza distinzione tra maiuscole e minuscole. Una classe mancante non blocca mai il sorteggio o la classificazione; l'app elenca i piloti interessati in un banner con un link a ogni cella.",
+      "team": "<strong>Squadra</strong> — squadre esistenti e testo libero, confrontati senza distinzione tra maiuscole e minuscole. Un nuovo nome crea la squadra; uno vuoto significa che il pilota vola senza squadra.",
+      "bulkTitle": "Modifica in blocco",
+      "bulk": "Seleziona le righe con le loro caselle e la barra di modifica in blocco prende lo spazio sopra l'elenco. Da essa imposti la squadra, la classe o il ruolo di ogni riga selezionata in un colpo, rimuovi le righe selezionate, o svuoti la selezione. La barra in blocco porta anche le azioni di invito per la selezione.",
+      "bulkFigure": {
+        "caption": "La barra di modifica in blocco su diverse righe selezionate",
+        "alt": "Tre righe selezionate con la barra di modifica in blocco."
+      },
+      "modelsTitle": "Modelli",
+      "models": "I modelli di un pilota sono un elenco, non una coppia di campi. La cella mostra il modello o un conteggio come «2 modelli», e da essa si apre una finestra per aggiungere, modificare e rimuovere i modelli. Ogni modello porta un nome e, opzionalmente, un produttore, un ID del modello e un ID della gara che puoi applicare (ad esempio un numero di serie). I modelli appartengono al profilo della persona, quindi vengono riutilizzati tra le tue gare; la riga della gara scatta un'istantanea di quelli che il pilota inserisce in questa gara. Un pilota senza modello va benissimo."
+    },
+    "removing": {
+      "title": "Rimuovere partecipanti",
+      "p1": "<strong>Rimuovi</strong> si trova nel menu <strong>azioni del partecipante</strong> di ogni riga e nella barra di modifica in blocco. Chiede prima e nomina le persone: vengono rimosse solo da questa gara, i loro profili salvati restano, e puoi aggiungerli di nuovo più tardi. Se alcuni erano nel sorteggio, i loro posti lasciano il sorteggio con loro e un banner dopo dice che il sorteggio deve essere rifatto, con un link per ridisegnarlo.",
+      "p2": "Un pilota con voli non può essere rimosso. Il rifiuto viene spiegato per persona, e il banner ti indirizza al percorso giusto: per togliere un pilota con punteggi dai risultati, lo ritiri nella pagina di punteggio.",
+      "figure": {
+        "caption": "La conferma di rimozione che nomina le persone che verranno rimosse",
+        "alt": "La conferma di rimozione che nomina il pilota da rimuovere."
+      }
+    },
+    "banners": {
+      "title": "I banner",
+      "p1": "I banner appaiono tra l'intestazione e l'elenco, ognuno con un'icona e delle parole, quando la pagina ha qualcosa da dire:",
+      "completed": "<strong>Questa gara è completata. I partecipanti non possono essere modificati.</strong> — la gara è finita e la pagina è solo di lettura.",
+      "locked": "<strong>La gestione è bloccata. Sblocca per modificare.</strong> — ruolo, classe e squadra alimentano la matrice, quindi sono spenti mentre è bloccato, insieme all'aggiunta e alla rimozione di persone. L'azione <strong>Sblocca</strong> apre il workspace della gara.",
+      "minPilots": "<strong>Aggiungi almeno 2 piloti in classifica prima del sorteggio.</strong> — prima del sorteggio, quando ci sono meno di due piloti in classifica.",
+      "smallContest": "<strong>Con meno di 3 piloti, usa 1 gruppo per turno.</strong> — il promemoria quando ci sono esattamente due piloti in classifica.",
+      "addFailed": "<strong>Non è stato possibile aggiungere [nome]</strong> — un'aggiunta che non è andata a buon fine, con il motivo e un nuovo tentativo o un link alla pagina matrice.",
+      "redraw": "<strong>Il sorteggio deve essere rifatto</strong> — persone hanno lasciato il sorteggio, rimosse o rese non volanti, senza aver fatto punteggio.",
+      "recalculated": "<strong>I risultati sono stati ricalcolati</strong> — una modifica salvata in una gara in corso che influisce sui punteggi.",
+      "inEveryRound": "<strong>[nome] è in ogni turno</strong> (o non lo è) — il risultato del piazzamento di un pilota aggiunto dopo il sorteggio.",
+      "missingClass": "Classe mancante — un avviso che elenca i piloti senza classe, ognuno con un link che salta alla cella."
+    },
+    "progress": {
+      "title": "Man mano che la gara procede",
+      "p1": "La pagina serve ogni fase della gara:",
+      "beforeDraw": "<strong>Prima del sorteggio</strong> — tutto è modificabile, i numeri dei piloti sono provvisori, e i banner del numero minimo di piloti contano qui.",
+      "running": "<strong>Dopo il sorteggio, in corso</strong> — aggiungere è ancora possibile come iscrizione tardiva; i piloti con punteggi portano un marcatore «Ha voli» e non possono essere rimossi né resi non volanti; e le rimozioni o i cambi di ruolo che lasciano il sorteggio dicono che deve essere rifatto.",
+      "locked": "<strong>Gestione bloccata</strong> — l'elenco è completamente consultabile, ma ruolo, classe, squadra, aggiunta e rimozione sono spenti mentre il blocco è attivo.",
+      "completed": "<strong>Completata</strong> — la pagina è solo di lettura: gli input diventano testo semplice e i controlli di aggiunta, rimozione, modifica e salvataggio sono andati via, ma l'elenco, la ricerca e i conteggi funzionano ancora.",
+      "lockedFigure": {
+        "caption": "Il banner «gestione bloccata» con l'azione Sblocca",
+        "alt": "La pagina partecipanti con la gestione bloccata."
+      },
+      "completedFigure": {
+        "caption": "Il banner solo di lettura su una gara completata",
+        "alt": "La pagina partecipanti di una gara completata."
+      }
+    },
+    "invitations": {
+      "title": "Inviti",
+      "p1": "I piloti possono inserire i propri punteggi nell'app di autopunteggio. La pagina partecipanti è dove puoi inviare gli inviti alla gara nell'app di autopunteggio. Il menu di ogni riga offre <strong>Invia invito</strong> e <strong>Copia URL dell'invito</strong>; la barra di modifica in blocco offre <strong>Invia inviti</strong> per ogni pilota selezionato. Solo i piloti ricevono inviti; i ruoli non volanti non vengono offerti.",
+      "p2": "Gli inviti vengono creati sul server, quindi le azioni sono spente mentre sei offline. L'invio crea il link e il codice QR per ogni pilota che non ne ha ancora e invia il link per posta ai piloti che hanno un indirizzo registrato. Il risultato ti dice quanti inviti sono stati inviati e quanti piloti hanno ricevuto posta, ed elenca chiunque non ha ricevuto posta così puoi consegnargli il link o stampare la sua scheda.",
+      "callout": {
+        "label": "Stampare le schede dei piloti",
+        "text": "Le schede stampabili con il codice QR dell'invito di ogni pilota vengono generate dalla pagina report."
+      }
+    },
+    "keepReading": {
+      "title": "Continua a leggere",
+      "body": "Le opzioni che attivano e disattivano le colonne dell'elenco sono impostate in <advancedConfiguration>Configurazione avanzata della gara</advancedConfiguration>. Ruolo, classe e squadra alimentano il sorteggio, quindi vedi <matrix>la matrice</matrix> per cosa succede loro lì, e <scoring>Punteggio</scoring> per ritirare un pilota che ha già punteggi. Gli inviti che invii portano i piloti a <participantScoring>Aiutami a inserire il mio punteggio</participantScoring>, e le schede dei piloti stampabili provengono dalla pagina <reports>Report</reports>."
+    }
   }
 }

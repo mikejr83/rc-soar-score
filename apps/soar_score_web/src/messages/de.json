@@ -896,5 +896,142 @@
       "title": "Weiterlesen",
       "body": "Die Einstellungen, auf denen die Ziehung aufbaut — Team-Schutz, Ziehungsmodus, direktfolgende Flüge und Bahnen — werden in <advancedConfiguration>Erweiterte Turnierkonfiguration</advancedConfiguration> festgelegt. Für wer in der Matrix fliegt und für das Hinzufügen von Piloten nach der Ziehung siehe <participants>Teilnehmer</participants>; für was eine bewertete Runde für ein Neuziehen bedeutet und für die Korrektur eines bewerteten Flugs statt des Verschiebens seines Piloten siehe <scoring>Wertung</scoring>; und für die ausgedruckte Kopie, die am Feldtafel klebt, siehe die <reports>Berichte</reports>-Seite."
     }
+  },
+  "participants": {
+    "title": "Teilnehmer",
+    "description": "Referenzdokumentation zur Teilnehmerseite.",
+    "eyebrow": "<b>Leiter:in</b> · Referenz",
+    "lede": "Die Teilnehmerseite ist der Ort, an dem du verwaltest, wer am Turnier teilnimmt. Rollen, Klassen, Teams und Modelle werden hier alle verwaltet. Wenn ein einzelner Pilot seinen Selbstwertungs-Link braucht, kann er von hier aus ebenfalls gesendet werden.",
+    "page": {
+      "title": "Die Seite",
+      "p1": "Eine Liste der Teilnehmer zeigt dir alle, die derzeit am Turnier beteiligt sind, sowohl fliegende als auch nicht fliegende. Eine Zählzeile oben auf der Seite sagt dir, wie viele Personen im Turnier sind („12 Piloten, 2 nicht fliegende“), und eine zweite Zeile zeigt, welche Teilnehmeroptionen aktiv sind, mit einem Link, sie auf der Konfigurationsseite zu ändern. Banner erscheinen direkt darunter, wenn etwas deine Aufmerksamkeit braucht.",
+      "p2": "Die Werkzeugleiste hält das Suchfeld links und die Schaltfläche <strong>Teilnehmer hinzufügen</strong> rechts. Das Suchfeld macht zwei Dinge: Es filtert die Liste, während du tippst, und bietet Personen an, die du zum Turnier hinzufügen kannst.",
+      "p3": "Die Leiste für das Speichern ist unten auf der Seite andockt, wie die auf der Konfigurationsseite. Solange das Turnier bearbeitbar ist, ist sie immer sichtbar: Sie zeigt den Zustand deiner Bearbeitungen und hält die Schaltflächen <strong>Änderungen verwerfen</strong> und <strong>Änderungen speichern</strong>.",
+      "figure": {
+        "caption": "Die Teilnehmerseite mit der Zählzeile, der Werkzeugleiste und der Liste",
+        "alt": "Die Teilnehmerseite eines Turniers mit Piloten und Helfern."
+      }
+    },
+    "list": {
+      "title": "Die Liste",
+      "p1": "Die Spalten hängen von den Teilnehmeroptionen ab, die du im Assistenten oder auf der Konfigurationsseite aktiviert hast. Die Spalte <strong>Name</strong> ist immer da; die anderen erscheinen nur, wenn ihre Option aktiv ist:",
+      "pilotNo": "<strong>Piloten-Nr.</strong> — die erste Spalte. Vor der Ziehung zeigt sie eine vorläufige Nummer („3 · vorläufig“); nach der Ziehung die Nummer, die die Ziehung zuwies. Ein Pilot, der nach der Ziehung hinzugefügt wird, zeigt „Noch nicht platziert“, bis er in einer Gruppe platziert ist.",
+      "name": "<strong>Name</strong> — mit einem Team-Avatar, wenn Teams aktiv sind. Ein Pilot mit Wertungen trägt eine kleine „Hat Flüge“-Markierung unter seinem Namen.",
+      "email": "<strong>E-Mail</strong> — nur ein Status: „Hat E-Mail“, „Keine“ oder „Privat“. Die Adresse selbst wird auf dieser Seite nie angezeigt.",
+      "role": "<strong>Rolle</strong> — wenn Rollen aktiv sind. <strong>Pilot</strong> ist der Standard; eine nicht fliegende Rolle (Stoppuhr, Helfer, Offizieller) bekommt keine Wertungszeilen und keine Plätze in der Ziehung, kann aber immer noch in einem Team sitzen.",
+      "class": "<strong>Klasse</strong> — wenn Klassen aktiv sind. Freitext mit Vorschlägen, für Wertungspiloten erforderlich. Ein Pilot ohne Klasse ist markiert, bis eine eingegeben wird.",
+      "team": "<strong>Team</strong> — wenn Teams aktiv sind. Wähle ein bestehendes Team oder tippe einen neuen Namen, was das Team erstellt. Ein leeres Team bedeutet, der Pilot fliegt ohne Team.",
+      "models": "<strong>Modelle</strong> — wenn Pilotmodelle aktiv sind. Die Zelle zeigt das Modell oder eine Anzahl („2 Modelle“); von ihr öffnet sich ein Fenster zum Hinzufügen, Bearbeiten und Entfernen der Modelle des Piloten.",
+      "status": "Die Spalte <strong>Status</strong> schließt jede Zeile mit einem Icon und einer Beschreibung ab: <strong>Bereit</strong>, <strong>Nicht fliegend</strong>, <strong>Keine Klasse</strong>, <strong>Nicht gespeichert</strong>, während eine Bearbeitung wartet, <strong>Speichert…</strong>, während eine Zeile gespeichert wird, <strong>Ungespeichert</strong>, wenn ein Speichern fehlgeschlagen ist, <strong>Anderswo geändert</strong>, wenn jemand anderes die gleiche Person bearbeitet hat, und <strong>Hinzugefügt</strong> für eine Zeile, die gerade dem Turnier beigetreten ist.",
+      "selection": "Zeilen werden mit dem Kästchen am Anfang jeder Zeile ausgewählt; das Kästchen in der Kopfzeile wählt alle aus. Solange Zeilen ausgewählt sind, erscheint oben über der Liste eine Massenbearbeitungsleiste."
+    },
+    "adding": {
+      "title": "Teilnehmer hinzufügen",
+      "p1": "<strong>Teilnehmer hinzufügen</strong> öffnet den Teilnehmer-Editor über der Seite. Er erfasst ein wiederverwendbares Profil in drei Abschnitten:",
+      "nameContact": "<strong>Name und Kontakt</strong> — Vorname, Nachname und E-Mail, alles erforderlich",
+      "identification": "<strong>Identifikation</strong> — Verein, FAI-Nummer und nationale Organisations-ID",
+      "location": "<strong>Ort</strong> — Stadt, Bundesland oder Provinz, Land",
+      "p2": "Der Editor prüft vor dem Erstellen auf Duplikate nach E-Mail: Wenn bereits jemand mit dieser E-Mail existiert, wählst du, den vorhandenen Teilnehmer zu verwenden oder die E-Mail zu ändern, und es wird kein zweites Konto erstellt. Drückst du <strong>Speichern und nächsten hinzufügen</strong>, bleibt der Editor für die nächste Person offen und kann den Verein und den Ort übernehmen, sodass eine Gruppe von Piloten eines Vereins schnell eingegeben wird.",
+      "editorFigure": {
+        "caption": "Der Editor zum Hinzufügen eines Teilnehmers mit den Abschnitten Name und Kontakt, Identifikation und Ort",
+        "alt": "Der Editor zum Hinzufügen eines Teilnehmers."
+      },
+      "p3": "Speichern fügt die Person sofort zum Turnier hinzu und hebt ihre neue Zeile hervor. Wenn Rollen aktiv sind oder die Ziehung bereits gemacht wurde, fragt eine Bestätigung zuerst, welche Rolle die Person annimmt.",
+      "afterDrawTitle": "Hinzufügen nach der Ziehung",
+      "p4": "Ein Pilot, der nach der Ziehung hinzugefügt wird, ist eine späte Meldung. Die Bestätigung sagt das: Er tritt dem Turnier bei, ist aber noch nicht in der Matrix. Wenn noch keine Wertungen eingegeben wurden, bietet die App an, die Matrix mit ihm neu zu ziehen, damit die Ziehung fair bleibt. Wenn du die Matrix wie sie ist behältst, wird der Pilot in die letzte Gruppe jeder Runde platziert, die ihn aufnehmen kann.",
+      "p5": "Nach der Platzierung meldet ein Banner das Ergebnis: Dass der Pilot in jeder Runde ist, oder in welchen Runden er nicht ist und warum, mit einem Link zur Matrixseite. Wenn eine bereits bewertete Runde keinen Platz hatte, wird dieser Flug als Null eingetragen und bei Bedarf in der Wertungsseite korrigiert.",
+      "lateFigure": {
+        "caption": "Die Bestätigung für ein spätes Hinzufügen, angezeigt beim Hinzufügen eines Piloten nach der Ziehung",
+        "alt": "Die Bestätigung für ein Hinzufügen nach der Ziehung."
+      },
+      "p6": "Wenn ein Hinzufügen fehlschlägt, benennt ein Banner die Person und den Grund. Wenn die Gruppen keinen Platz für sie haben, bietet es an, die Matrixseite zu öffnen; andernfalls bietet es an, es erneut zu versuchen, und ein erneuter Versuch kann die Person nicht zweimal hinzufügen."
+    },
+    "finding": {
+      "title": "Personen finden, die hinzuzufügen sind",
+      "p1": "Das Suchfeld in der Werkzeugleiste ist auch eine Hinzufügen-Steuerung. Während du einen Namen oder eine E-Mail eintippst, filtert es die Liste und bietet im selben Feld Personen an, die du hinzufügen kannst. Eine Zeile unter dem Feld sagt, wonach gesucht wird: deine gespeicherten Profile und — während du online bist — das Pilotenverzeichnis, das nach exakter E-Mail, FAI-Nummer oder nationaler Organisations-ID übereinstimmt.",
+      "p2": "Jedes Ergebnis ist nach seiner Herkunft markiert: <strong>Verzeichnis</strong> für den Eintrag eines gelisteten Piloten, <strong>Deine Profile</strong> für eines, das du bereits führst, oder <strong>Bereits in diesem Turnier</strong>, das nicht erneut ausgewählt werden kann — eine Person nimmt höchstens einmal teil. Wählst du ein Verzeichnisergebnis, werden die Details des Piloten in deine eigenen Profile kopiert und diese Kopie zum Turnier hinzugefügt.",
+      "p3": "Die Lupe schaut den eingegebenen Text im Verzeichnis nach exakter E-Mail, FAI-Nummer oder nationaler Organisations-ID nach; sie ist nur online verfügbar.",
+      "figure": {
+        "caption": "Das Suchfeld mit übereinstimmenden Ergebnissen aus deinen gespeicherten Profilen",
+        "alt": "Die Teilnehmer-Suche mit übereinstimmenden gespeicherten Profilen."
+      }
+    },
+    "editing": {
+      "title": "Bearbeiten und Speichern",
+      "p1": "Die Zellen für Rolle, Klasse und Team werden direkt in der Zeile bearbeitet: Rolle als Auswahl, Klasse als Freitext mit Vorschlägen und Team als Liste, in der du auch ein neues Team erstellen kannst. Name und E-Mail werden hier nicht bearbeitet — sie stammen vom wiederverwendbaren Profil der Person, und ihre Änderung in einem Turnier würde sie überall ändern.",
+      "p2": "Bearbeitungen warten hinter der Leiste für das Speichern. Solange eine Zeile geändert ist, zeigt die Leiste <strong>Ungespeicherte Änderungen an N Teilnehmern</strong> mit dem Hinweis, dass jeder Teilnehmer für sich gespeichert wird, und die Schaltfläche <strong>Änderungen speichern</strong> wird aktiv. Ist nichts geändert, steht <strong>Keine Änderungen zum Speichern.</strong>; hat eine Zeile ein Problem, steht <strong>Korrigiere N Zeilen vor dem Speichern.</strong> mit einem Link <strong>Zeile anzeigen</strong>.",
+      "p3": "Speichern sendet jede geänderte Zeile getrennt. Eine Zeile, die fehlschlägt, behält alle Werte, die du eingegeben hast, zeigt die Meldung des Servers darunter und wird in einer Zusammenfassung über der Leiste für das Speichern mit einem Link zurück zur Zeile genannt; die anderen Zeilen speichern trotzdem. Wenn jemand in der Zwischenzeit den gleichen Teilnehmer geändert hat, zeigt die Zeile <strong>Anderswo geändert</strong> und die Leiste bietet <strong>Neu laden</strong>, das diese Zeile neu lädt und ihre ungespeicherten Zellen verwirft.",
+      "figure": {
+        "caption": "Die Leiste für das Speichern mit ungespeicherten Änderungen und einer Zeile, die beim Speichern fehlgeschlagen ist",
+        "alt": "Eine Zeile, die beim Speichern fehlgeschlagen ist, mit der Leiste für das Speichern."
+      },
+      "p4": "Die Seite mit ungespeicherten Änderungen zu verlassen fragt zuerst: <strong>Verbleiben</strong> oder <strong>Verwerfen und verlassen</strong>. Nach einem Speichern, das in einem laufenden Turnier Rollen oder Klassen ändert, erinnert ein Banner daran, dass alle Ergebnisse neu berechnet werden."
+    },
+    "teamClassRole": {
+      "title": "Team, Klasse und Rolle",
+      "p1": "Die drei bearbeitbaren Felder speisen die Ziehung, daher ist die App mit ihnen vorsichtig:",
+      "role": "<strong>Rolle</strong> — Änderst du einen Piloten in eine nicht fliegende Rolle, wird seine Klasse gelöscht und, wenn er in der Ziehung war, wird er daraus genommen. Die App fragt zuerst, und du kannst vor dem Speichern rückgängig machen. Ein Pilot mit Wertungen kann nicht nicht fliegend gemacht werden.",
+      "class": "<strong>Klasse</strong> — wird in Titel-Schreibweise angezeigt und ohne Berücksichtigung der Groß-/Kleinschreibung verglichen. Eine fehlende Klasse blockiert nie die Ziehung oder die Wertung; die App listet die betroffenen Piloten in einem Banner mit einem Link zu jeder Zelle.",
+      "team": "<strong>Team</strong> — bestehende Teams und Freitext, ohne Berücksichtigung der Groß-/Kleinschreibung verglichen. Ein neuer Name erstellt das Team; ein leerer bedeutet, der Pilot fliegt ohne Team.",
+      "bulkTitle": "Massenbearbeitung",
+      "bulk": "Wähle Zeilen mit ihren Kästchen, und die Massenbearbeitungsleiste übernimmt den Bereich über der Liste. Von dort setzt du für alle ausgewählten Zeilen auf einmal das Team, die Klasse oder die Rolle, entfernst die ausgewählten Zeilen oder räumst die Auswahl. Die Massenleiste trägt auch die Einladungshandlungen für die Auswahl.",
+      "bulkFigure": {
+        "caption": "Die Massenbearbeitungsleiste über mehreren ausgewählten Zeilen",
+        "alt": "Drei ausgewählte Zeilen mit der Massenbearbeitungsleiste."
+      },
+      "modelsTitle": "Modelle",
+      "models": "Die Modelle eines Piloten sind eine Liste, nicht ein Paar von Feldern. Die Zelle zeigt das Modell oder eine Anzahl wie „2 Modelle“, und von ihr öffnet sich ein Fenster zum Hinzufügen, Bearbeiten und Entfernen von Modellen. Jedes Modell trägt einen Namen und, optional, einen Hersteller, eine Modell-ID und eine Turnier-ID, die du anwenden kannst (z. B. eine Seriennummer). Modelle gehören zum Profil der Person, sie werden also über deine Turniere hinweg wiederverwendet; die Turnierzeile erstellt eine Momentaufnahme derer, die der Pilot in diesem Turnier eingibt. Ein Pilot ohne Modell ist völlig in Ordnung."
+    },
+    "removing": {
+      "title": "Teilnehmer entfernen",
+      "p1": "<strong>Entfernen</strong> befindet sich im Menü <strong>Teilnehmeraktionen</strong> jeder Zeile und in der Massenbearbeitungsleiste. Es fragt zuerst und benennt die Personen: Sie werden nur aus diesem Turnier entfernt, ihre gespeicherten Profile bleiben, und du kannst sie später wieder hinzufügen. Wenn einige in der Ziehung waren, verlassen ihre Plätze die Ziehung mit ihnen, und ein Banner sagt danach, die Ziehung müsse erneut gemacht werden, mit einem Link zum Neuziehen.",
+      "p2": "Ein Pilot mit Flügen kann nicht entfernt werden. Die Ablehnung wird pro Person erklärt, und das Banner weist dich auf den richtigen Weg: Um einen Piloten mit Wertungen aus den Ergebnissen zu nehmen, nimmst du ihn in der Wertungsseite zurück.",
+      "figure": {
+        "caption": "Die Bestätigung zum Entfernen, die die zu entfernenden Personen benennt",
+        "alt": "Die Bestätigung zum Entfernen, die den zu entfernenden Piloten benennt."
+      }
+    },
+    "banners": {
+      "title": "Die Banner",
+      "p1": "Banner erscheinen zwischen dem Kopfteil und der Liste, jeweils mit einem Icon und Worten, wenn die Seite etwas zu sagen hat:",
+      "completed": "<strong>Dieses Turnier ist abgeschlossen. Teilnehmer können nicht geändert werden.</strong> — das Turnier ist beendet und die Seite ist schreibgeschützt.",
+      "locked": "<strong>Verwaltung ist gesperrt. Entsperren zum Ändern.</strong> — Rolle, Klasse und Team speisen die Matrix, daher sind sie bei Sperrung außer Kraft, zusammen mit Hinzufügen und Entfernen von Personen. Die Aktion <strong>Entsperren</strong> öffnet den Turnier-Workspace.",
+      "minPilots": "<strong>Füge vor der Ziehung mindestens 2 Wertungspiloten hinzu.</strong> — vor der Ziehung, wenn weniger als zwei Wertungspiloten dabei sind.",
+      "smallContest": "<strong>Mit weniger als 3 Piloten nutze 1 Gruppe pro Runde.</strong> — die Erinnerung, wenn genau zwei Wertungspiloten dabei sind.",
+      "addFailed": "<strong>[Name] konnte nicht hinzugefügt werden</strong> — ein Hinzufügen, das nicht durchgegangen ist, mit dem Grund und einem erneuten Versuch oder einem Link zur Matrixseite.",
+      "redraw": "<strong>Die Ziehung muss erneut gemacht werden</strong> — Personen verließen die Ziehung, entfernt oder nicht fliegend gemacht, ohne gewertet zu haben.",
+      "recalculated": "<strong>Die Ergebnisse wurden neu berechnet</strong> — eine gespeicherte Änderung in einem laufenden Turnier, die Wertungen betrifft.",
+      "inEveryRound": "<strong>[Name] ist in jeder Runde</strong> (oder nicht) — das Ergebnis der Platzierung eines Piloten, der nach der Ziehung hinzugefügt wurde.",
+      "missingClass": "Fehlende Klasse — eine Mitteilung, die die Piloten ohne Klasse auflistet, jeweils mit einem Link, der zur Zelle springt."
+    },
+    "progress": {
+      "title": "Während das Turnier voranschreitet",
+      "p1": "Die Seite dient jeder Stufe des Turniers:",
+      "beforeDraw": "<strong>Vor der Ziehung</strong> — alles ist bearbeitbar, die Pilotennummern sind vorläufig, und die Banner mit der Mindestanzahl an Piloten sind hier relevant.",
+      "running": "<strong>Nach der Ziehung, laufend</strong> — Hinzufügen ist weiterhin als späte Meldung möglich; Piloten mit Wertungen tragen eine „Hat Flüge“-Markierung und können nicht entfernt oder nicht fliegend gemacht werden; und Entfernungen oder Rollenänderungen, die die Ziehung verlassen, sagen, sie müsse erneut gemacht werden.",
+      "locked": "<strong>Verwaltung gesperrt</strong> — die Liste ist vollständig einsehbar, aber Rolle, Klasse, Team, Hinzufügen und Entfernen sind bei aktiver Sperre außer Kraft.",
+      "completed": "<strong>Abgeschlossen</strong> — die Seite ist schreibgeschützt: die Eingaben werden zu normalem Text und die Steuerungen für Hinzufügen, Entfernen, Bearbeiten und Speichern sind weg, aber die Liste, die Suche und die Zählungen funktionieren weiter.",
+      "lockedFigure": {
+        "caption": "Das Banner „Verwaltung gesperrt“ mit der Aktion Entsperren",
+        "alt": "Die Teilnehmerseite mit gesperrter Verwaltung."
+      },
+      "completedFigure": {
+        "caption": "Das schreibgeschützte Banner in einem abgeschlossenen Turnier",
+        "alt": "Die Teilnehmerseite eines abgeschlossenen Turniers."
+      }
+    },
+    "invitations": {
+      "title": "Einladungen",
+      "p1": "Piloten können ihre eigenen Wertungen in der Selbstwertungs-App eingeben. Die Teilnehmerseite ist der Ort, an dem du die Einladungen zum Turnier in der Selbstwertungs-App senden kannst. Das Menü jeder Zeile bietet <strong>Einladung senden</strong> und <strong>Einladungs-URL kopieren</strong>; die Massenbearbeitungsleiste bietet <strong>Einladungen senden</strong> für alle ausgewählten Piloten. Nur Piloten erhalten Einladungen; nicht fliegende Rollen werden nicht angeboten.",
+      "p2": "Einladungen werden auf dem Server erstellt, daher sind die Aktionen außer Kraft, während du offline bist. Beim Senden wird für jeden Piloten, der noch keinen hat, der Link und der QR-Code erstellt, und der Link wird per E-Mail an die Piloten mit registrierter Adresse gesendet. Das Ergebnis sagt dir, wie viele Einladungen gesendet und wie viele Piloten per E-Mail informiert wurden, und listet alle auf, die keine E-Mail erhalten haben, damit du ihnen den Link übergibst oder ihre Karte druckst.",
+      "callout": {
+        "label": "Pilotenkarten drucken",
+        "text": "Druckbare Karten mit dem Einladungs-QR-Code jedes Piloten werden von der Berichtsseite erzeugt."
+      }
+    },
+    "keepReading": {
+      "title": "Weiterlesen",
+      "body": "Die Optionen, die die Spalten der Liste ein- und ausschalten, werden in <advancedConfiguration>Erweiterte Turnierkonfiguration</advancedConfiguration> festgelegt. Rolle, Klasse und Team speisen die Ziehung, sieh daher in <matrix>die Matrix</matrix>, was dort mit ihnen geschieht, und in <scoring>Wertung</scoring>, wie ein Pilot mit vorhandenen Wertungen zurückgenommen wird. Die Einladungen, die du sendest, führen die Piloten zu <participantScoring>Hilf mir, meine Wertung einzugeben</participantScoring>, und die druckbaren Pilotenkarten stammen von der <reports>Berichte</reports>-Seite."
+    }
   }
 }
