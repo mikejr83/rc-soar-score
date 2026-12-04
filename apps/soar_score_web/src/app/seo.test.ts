@@ -18,14 +18,18 @@ describe("robots and sitemap", () => {
     expect(new Set(urls).size).toBe(urls.length);
   });
 
-  it("advertises Spanish only for the translated homepage", () => {
+  it("advertises all translated homepages without listing untranslated subpages", () => {
     const entries = sitemap();
     const alternatives = {
       en: "https://rcsoarscore.com",
       es: "https://rcsoarscore.com/es",
+      de: "https://rcsoarscore.com/de",
+      fr: "https://rcsoarscore.com/fr",
+      it: "https://rcsoarscore.com/it",
     };
-    expect(entries.find((entry) => entry.url === alternatives.en)?.alternates?.languages).toEqual(alternatives);
-    expect(entries.find((entry) => entry.url === alternatives.es)?.alternates?.languages).toEqual(alternatives);
+    for (const url of Object.values(alternatives)) {
+      expect(entries.find((entry) => entry.url === url)?.alternates?.languages).toEqual(alternatives);
+    }
     expect(entries.some((entry) => entry.url === "https://rcsoarscore.com/es/docs")).toBe(false);
   });
 });

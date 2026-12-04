@@ -52,18 +52,20 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       { source: '/help', destination: '/docs', permanent: false },
-      { source: '/es/results', destination: '/es/results/contests', permanent: false },
-      { source: '/es/help', destination: '/es/docs', permanent: false },
       {
         source: '/docs/competitions',
         destination: '/docs/getting-started-contests',
         permanent: true,
       },
-      {
-        source: '/es/docs/competitions',
-        destination: '/es/docs/getting-started-contests',
-        permanent: true,
-      },
+      ...(['es', 'de', 'fr', 'it'] as const).flatMap((locale) => [
+        { source: `/${locale}/results`, destination: `/${locale}/results/contests`, permanent: false },
+        { source: `/${locale}/help`, destination: `/${locale}/docs`, permanent: false },
+        {
+          source: `/${locale}/docs/competitions`,
+          destination: `/${locale}/docs/getting-started-contests`,
+          permanent: true,
+        },
+      ]),
     ];
   },
   // Security headers for every route (#683). X-Frame-Options is the legacy

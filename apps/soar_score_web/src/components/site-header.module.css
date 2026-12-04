@@ -153,9 +153,9 @@
 .languageItem {
   padding: 8px 14px;
 }
-.languageItem [role='group'] a {
-  display: inline-flex;
-  padding: 0;
+.languageItem [role='group'] {
+  right: auto;
+  left: 0;
 }
 
 @media (min-width: 840px) {
