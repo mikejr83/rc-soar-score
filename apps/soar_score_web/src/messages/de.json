@@ -756,25 +756,25 @@
     }
   },
   "contestMatrix": {
-    "title": "Konturnetz",
-    "description": "Referenzdokumentation zur Konturnetzseite.",
+    "title": "Wettbewerbsmatrix",
+    "description": "Referenzdokumentation zur Matrixseite.",
     "eyebrow": "<b>Leiter:in</b> · Referenz",
-    "lede": "Das Konturnetz ist der Flugplan deines Turniers. Pro Runde teilt es deine Wertungspiloten in Gruppen ein, die zusammen fliegen. Auf der Konturnetzseite zeichnen du diesen Plan zum ersten Mal, prüfst, wie fair die Ziehung ist, fügst Runden hinzu, während das Turnier wächst, ziehst die noch nicht bewerteten Runden neu und verschiebst einen Piloten, wo es die Regeln erlauben.",
+    "lede": "Die Matrix ist der Flugplan deines Turniers. Pro Runde teilt es deine Wertungspiloten in Gruppen ein, die zusammen fliegen. Auf der Matrixseite lost du die Gruppen zum ersten Mal aus, prüfst, wie fair die Ziehung ist, fügst Runden hinzu, während das Turnier wächst, ziehst die noch nicht bewerteten Runden neu und verschiebst einen Piloten, wo es die Regeln erlauben.",
     "page": {
       "title": "Die Seite",
-      "body": "Die Seite hat zwei Zustände, bestimmt davon, ob ein Netz bereits gezeichnet wurde. Solange du nicht gezeichnet hast, zeigt sie einen Leerzustand und das Formular für die erste Ziehung. Existiert ein Netz, verschwindet das Formular und die Seite dient vor allem dem Lesen: das Raster, die Fairness-Zusammenfassung und die Aktionen, um Runden hinzuzufügen oder neu zu ziehen.",
+      "body": "Die Seite hat zwei Zustände, bestimmt davon, ob die Matrix bereits ausgelost wurde. Vor der ersten Auslosung, zeigt sie einen Leerzustand und das Formular für die erste Ziehung. Sobald die Matrix ausgelost ist, verschwindet das Formular und die Seite dient vor allem dem Lesen: das Raster, die Fairness-Zusammenfassung und die Aktionen, um Runden hinzuzufügen oder neu zu ziehen.",
       "figure": {
-        "caption": "Ein abgeschlossenes Flugnetz mit einem durchschnittlichen Ziehungsergebnis.",
-        "alt": "Ein abgeschlossenes Flugnetz."
+        "caption": "Eine fertig ausgeloste Matrix mit einem durchschnittlichen Ziehungsergebnis.",
+        "alt": "Eine fertig ausgeloste Matrix."
       }
     },
     "drawing": {
-      "title": "Erstes Netz zeichnen",
-      "intro": "Solange kein Netz gezeichnet wurde, zeigt die Seite das Ziehungsformular. Du gibst zwei Zahlen ein: die Anzahl der Runden und die Gruppen pro Runde. Beide werden vorbefüllt mit den Werten, die du in den Ziehungsoptionen des „Neues-Turnier-Assistenten“ oder auf der Konfigurationsseite festgelegt hast, und eine Notiz unter jedem Feld sagt, woher der Wert kam, z. B. „Aus der Turnierkonfiguration: 6 Runden“.",
+      "title": "Erste Matrix auslosen",
+      "intro": "Solange die Matrix noch nicht ausgelost wurde, zeigt die Seite das Ziehungsformular. Du gibst zwei Zahlen ein: die Anzahl der Runden und die Gruppen pro Runde. Beide werden vorbefüllt mit den Werten, die du in den Ziehungsoptionen des „Neues-Turnier-Assistenten“ oder auf der Konfigurationsseite festgelegt hast, und eine Notiz unter jedem Feld sagt, woher der Wert kam, z. B. „Aus der Turnierkonfiguration: 6 Runden“.",
       "prefilled": "Die vorbefüllten Werte sind Planungswerte, keine festen. Du kannst jedes Feld bearbeiten; weicht ein Feld vom vorgeschlagenen Wert ab, ändert sich die Notiz und bietet ein Zurücksetzen darauf an.",
       "sizes": "Unter dem Gruppenfeld zeigt das Formular die resultierenden Gruppengrößen, z. B. „3 Gruppen: 7, 7, 6 Piloten“. Es warnt, wenn eine Gruppe auf weniger als zwei Piloten käme. Ist Team-Schutz aktiv, zeigt es auch die Mindestanzahl an Gruppen.",
       "figures": {
-        "caption": "Die Konturnetzseite, bevor eine Ziehung durchgeführt wurde.",
+        "caption": "Die Matrixseite, bevor eine Ziehung durchgeführt wurde.",
         "notDrawn": {
           "alt": "Das Formular für die erste Ziehung.",
           "caption": "Das Formular, bevor eine Ziehung durchgeführt wurde."
@@ -794,23 +794,23 @@
         "configRevision": "Die Konfigurationsrevision"
       },
       "seeded": "In einem gesäten Turnier werden die Vorrunden zuerst gezeichnet. Die gesäten Runden kommen später, eine nach der anderen, aus den Vorrunden-Ergebnissen; die Seite zeigt eine Statuszeile, die angibt, wie viele Vorrundenflüge noch einen Wert benötigen, bevor die nächste gesäte Runde gezeichnet werden kann.",
-      "advanced": "Der Abschnitt <strong>Erweitert</strong> ist standardmäßig zusammengeklappt. Er enthält das Zufallsseed (leer lassen und der Server wählt eines; dasselbe Seed mit denselben Einstellungen ergibt immer dasselbe Netz), die Versuche pro Runde (Gruppierungen, die der Server probiert; mehr Versuche können die Fairness verbessern) und die Seedanzahl (unabhängige Startläufe, die der Server fährt, mit dem fairsten Ergebnis).",
-      "drawConfirm": "Drückst du <strong>Netz zeichnen</strong>, öffnet sich eine Bestätigung, die Piloten, Runden und Gruppen nennt sowie die Konfigurationsrevision. Die Turner-Nummern der Piloten werden durch diese Ziehung vergeben und das Netz kann nicht rückgängig gemacht werden — unbewertete Runden können danach neu gezeichnet werden.",
+      "advanced": "Der Abschnitt <strong>Erweitert</strong> ist standardmäßig zusammengeklappt. Er enthält das Zufallsseed (leer lassen und der Server wählt eines; dasselbe Seed mit denselben Einstellungen ergibt immer dieselbe Matrix), die Versuche pro Runde (Gruppierungen, die der Server probiert; mehr Versuche können die Fairness verbessern) und die Seedanzahl (unabhängige Startläufe, die der Server fährt, mit dem fairsten Ergebnis).",
+      "drawConfirm": "Drückst du <strong>Matrix auslosen</strong>, öffnet sich eine Bestätigung, die Piloten, Runden und Gruppen nennt sowie die Konfigurationsrevision. Bei dieser Auslosung werden die Pilotennummern für den Wettbewerb vergeben. Die Matrix kann nicht rückgängig gemacht werden. Unbewertete Runden können danach neu ausgelost werden.",
       "confirmFigure": {
-        "caption": "Der Bestätigungsverlauf vor der ersten Netz-Ziehung.",
-        "alt": "Der Bestätigungsverlauf für die Netz-Ziehung."
+        "caption": "Die Bestätigung vor der ersten Auslosung.",
+        "alt": "Die Bestätigung für die Auslosung der Matrix."
       },
       "fail": "Eine fehlgeschlagene Ziehung ändert nie die Seite und verliert nie deine Werte. Lehnt der Server die Einstellungen ab, wird die Meldung im Formular angezeigt; ist der Server nicht erreichbar oder hat sich das Turnier in der Zwischenzeit geändert, bietet ein Hinweisbanner an, es erneut zu versuchen oder neu zu laden.",
       "notAllowed": "Ist eine Ziehung nicht erlaubt, bleibt das Formular sichtbar, aber deaktiviert, mit dem Grund neben der Schaltfläche: das Turnier ist gesperrt, das Turnier ist abgeschlossen, es gibt weniger als zwei Wertungspiloten oder die Konfiguration hat ein Problem (benannt, mit einem Link zum Beheben)."
     },
     "grid": {
-      "title": "Das Netz-Raster",
-      "grid": "Ist es gezeichnet, zeigt die Seite das Netz als Raster: eine Spalte pro Runde, die Gruppen dieser Runde in der Spalte übereinander und die Größe jeder Gruppe in ihrer Kopfzeile. Jeder Wertungspilot erscheint genau einmal pro Runde; nicht fliegende Teilnehmer erscheinen nie.",
+      "title": "Das Raster der Matrix",
+      "grid": "Nach der Auslosung zeigt die Seite die Matrix als Raster: eine Spalte pro Runde, die Gruppen dieser Runde in der Spalte übereinander und die Größe jeder Gruppe in ihrer Kopfzeile. Jeder Wertungspilot erscheint genau einmal pro Runde; nicht fliegende Teilnehmer erscheinen nie.",
       "rows": "Jede Pilotenzeile zeigt die Pilotennummer, das Team-Abzeichen, den Namen und die Bahn, wenn der Bahnmodus zufällig ist. Teams sind mit einer Farbe und einem Buchstabenschild markiert; ab dem dreizehnten Team werden die Markierungen konturiert, damit die Buchstaben lesbar bleiben.",
       "headings": "Jeder Rundenkopf zeigt den Status der Runde mit Icon und Text — nicht geflogen, in Arbeit, bewertet oder abgesagt — plus eine Prüfung, dass jeder Wertungspilot in dieser Runde genau einmal fliegt. Eine gesperrte Runde zeigt ein Schloss-Icon, und eine Runde, nach der ein Rundenergebnis fallen gelassen wird, trägt einen Kennzeichen für das Fallenlassen.",
       "figure": {
-        "caption": "Ein abgeschlossenes Flugnetz mit einem durchschnittlichen Ziehungsergebnis.",
-        "alt": "Ein abgeschlossenes Flugnetz."
+        "caption": "Eine fertig ausgeloste Matrix mit einem durchschnittlichen Ziehungsergebnis.",
+        "alt": "Eine fertig ausgeloste Matrix."
       }
     },
     "inspecting": {
@@ -820,7 +820,7 @@
         "body": "Wählst du einen Piloten aus — antippen oder Klick auf seine Zeile, oder per Tastatur — werden alle dessen Vorkommen über das ganze Turnier hervorgehoben. Neben dem Raster öffnet sich ein Panel (auf schmalen Bildschirmen darunter), das zeigt, in welcher Runde der Pilot fliegt, die Gegner nach Häufigkeit der Begegnungen aufgelistet (Wiederholungen sind markiert) und die Piloten, auf die der ausgewählte nie trifft. Diese letzte Liste ist der Weg, Lücken in der Ziehung zu erkennen. Wähle den Piloten erneut aus oder drücke Esc, um die Hervorhebung zu entfernen.",
         "figure": {
           "caption": "Ein ausgewählter Pilot zeigt, wie oft er gegen andere Piloten im Turnier fliegt.",
-          "alt": "Der ausgewählte Pilot im Netz."
+          "alt": "Der ausgewählte Pilot in der Matrix."
         }
       },
       "findFilter": {
@@ -837,14 +837,14 @@
           "maxRepeats": "<strong>Max. Wiederholungen</strong> — die meisten Begegnungen eines einzelnen Paares",
           "laneUniformity": "<strong>Bahngleichheit</strong> — wie gleichmäßig Bahnen verteilt werden, wenn Bahnen genutzt werden; niedriger ist gleichmäßiger"
         },
-        "histogram": "Ein kleines Histogramm zeigt, wie viele Pilotenpaare sich 0, 1, 2 oder 3+ mal begegnen, und die mittlere absolute Abweichung wird als Sekundärkennzahl angegeben. <strong>Ziehungsdetails</strong> aufzuklappen zeigt die Referenzdaten der Ziehung: die Netzrevision, die Konfigurationsrevision, den Algorithmus, das Zufallsseed (kopierbar, damit dieselbe Ziehung reproduziert werden kann) und wann das Netz gezeichnet wurde.",
+        "histogram": "Ein kleines Histogramm zeigt, wie viele Pilotenpaare sich 0, 1, 2 oder 3+ mal begegnen, und die mittlere absolute Abweichung wird als Sekundärkennzahl angegeben. <strong>Ziehungsdetails</strong> aufzuklappen zeigt die Referenzdaten der Ziehung: die Matrixrevision, die Konfigurationsrevision, den Algorithmus, das Zufallsseed (kopierbar, damit dieselbe Ziehung reproduziert werden kann) und wann die Matrix ausgelost wurde.",
         "callout": {
           "label": "Interessante Tatsache",
           "text": "Der Algorithmus zur Erzeugung der Ziehung wurde wiederholt getestet. Während der Tests stellte ich fest, dass für Turniere mit 15 bis 20 Piloten und 3 oder 4 Gruppen pro Runde mindestens 8 Runden nötig waren, um eine faire Verteilung der Paarungen unter den Piloten sicherzustellen."
         },
         "figure": {
           "caption": "Die aufgefaltete Fairness-Zusammenfassung mit Punktzahl, Kennzahlen und dem Paarungshistogramm",
-          "alt": "Der aufgefaltete Kopfbereich auf der Konturnetzseite."
+          "alt": "Der aufgefaltete Kopfbereich auf der Matrixseite."
         }
       }
     },
@@ -853,12 +853,12 @@
       "intro": "Zwei Aktionen sitzen über dem Raster: <strong>Runden hinzufügen</strong> und <strong>Unbewertete Runden neu ziehen</strong>.",
       "addRounds": {
         "title": "Runden hinzufügen",
-        "body": "Runden hinzuzufügen führt das Netz nach seiner letzten Runde fort. Piloten, die sich bereits begegnet sind, bleiben getrennt, wie bei der ersten Ziehung, und die Fairness-Zusammenfassung zählt jede Runde. Zurückgezogene Piloten werden nicht gezeichnet."
+        "body": "Neue Runden werden nach der letzten Runde der Matrix eingefügt. Piloten, die sich bereits begegnet sind, bleiben getrennt, wie bei der ersten Ziehung, und die Fairness-Zusammenfassung zählt jede Runde. Zurückgezogene Piloten werden nicht gezeichnet."
       },
       "redraw": {
         "title": "Unbewertete Runden neu ziehen",
-        "body": "Ein Neuziehen startet an der ersten Runde nach der letzten mit Werten und ersetzt alles Unbewertete — also, wenn noch nichts bewertet wurde, ersetzt es das ganze Netz. Runden mit Werten werden nie berührt, und frühere Runden bleiben wie sie sind und zählen weiterhin für wen wem begegnet ist. Ersetzte Runden können nicht wiederhergestellt werden.",
-        "seed": "Jedes Neuziehen verwendet ein neues Zufallsseed, außer du setzt eines unter Erweitert, daher gibt ein zweites Neuziehen eine andere Ziehung. Gibst du weniger Runden ein, als unbewertete vorhanden sind, werden die übrigen Runden entfernt. Beide Formulare nehmen einen optionalen Grund, der im Netzverlauf gespeichert wird, und bestätigen, was gezeichnet wird und die aktuelle Netzrevision, bevor sie festgelegt werden.",
+        "body": "Ein Neuziehen startet an der ersten Runde nach der letzten mit Werten und ersetzt alles Unbewertete — also, wenn noch nichts bewertet wurde, ersetzt es die gesamte Matrix. Runden mit Werten werden nie berührt, und frühere Runden bleiben wie sie sind und zählen weiterhin für wen wem begegnet ist. Ersetzte Runden können nicht wiederhergestellt werden.",
+        "seed": "Jedes Neuziehen verwendet ein neues Zufallsseed, außer du setzt eines unter Erweitert, daher gibt ein zweites Neuziehen eine andere Ziehung. Gibst du weniger Runden ein, als unbewertete vorhanden sind, werden die übrigen Runden entfernt. Beide Formulare nehmen einen optionalen Grund, der im Verlauf der Matrix gespeichert wird, und bestätigen, was gezeichnet wird und die aktuelle Netzrevision, bevor sie festgelegt werden.",
         "availability": "Die Aktionen sind von der ersten Ziehung bis zur Turniervollendung verfügbar. Sie sind auch ausgeschaltet, solange das Turnier gesperrt ist. Ein Neuziehen ist ausgeschaltet, wenn jede Runde Werte hat oder eine Runde oder Gruppe gesperrt ist — entsperre sie zuerst."
       }
     },
@@ -890,7 +890,7 @@
     },
     "configChanged": {
       "title": "Wenn sich die Konfiguration ändert",
-      "body": "Änderst du eine der Einstellungen, von denen eine Ziehung abhängt — Team-Schutz, Ziehungsmodus, Bahnmodus oder die Vorrunden —, listet ein Banner über dem Raster auf, was sich unterscheidet, und sagt, dass das bestehende Netz unverändert bleibt. Es wird nichts neu berechnet und nichts verwirft. Ziehe die unbewerteten Runden neu, um die Änderung anzuwenden; Runden mit Werten behalten ihre Ziehung. Das Banner verlinkt direkt zur Konfigurationsseite."
+      "body": "Änderst du eine der Einstellungen, von denen eine Ziehung abhängt — Team-Schutz, Ziehungsmodus, Bahnmodus oder die Vorrunden —, listet ein Banner über dem Raster auf, was sich unterscheidet, und sagt, dass die bestehende Matrix unverändert bleibt. Es wird nichts neu berechnet und nichts verwirft. Ziehe die unbewerteten Runden neu, um die Änderung anzuwenden; Runden mit Werten behalten ihre Ziehung. Das Banner verlinkt direkt zur Konfigurationsseite."
     },
     "keepReading": {
       "title": "Weiterlesen",
@@ -1173,7 +1173,7 @@
       },
       "zeroScore": {
         "title": "Null-Ergebnisfälle",
-        "p1": "Die Schalter erfassen einen Flug, der null ergibt: <strong>Späte Landung</strong>, <strong>Motorneustart</strong>, <strong>Aus der Zone</strong> (eine Landung mehr als 75 m vom Startpunkt) und <strong>Keine Höhe aufgezeichnet</strong>. Wenn man einen dieser Schalter einlegt, werden die anderen Felder geleert und der Flug als null markiert. Der Motorneustart wird nur angezeigt, wenn der Contest Neustarts erlaubt.",
+        "p1": "Die Schalter erfassen einen Flug, der null ergibt: <strong>Späte Landung</strong>, <strong>Motorneustart</strong>, <strong>Aus der Zone</strong> (eine Landung mehr als 75 m vom Landepunkt) und <strong>Keine Höhe aufgezeichnet</strong>. Wenn man einen dieser Schalter einlegt, werden die anderen Felder geleert und der Flug als null markiert. Der Motorneustart wird nur angezeigt, wenn der Contest Neustarts erlaubt.",
         "p2": "Wenn man eine Zeile mit Null-Ergebnis speichert, muss man dies bestätigen, damit ein Nullwert nie versehentlich erfasst wird.",
         "callout": {
           "label": "Null-Ergebnisfälle",
