@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 
 import { Link } from "@/i18n/navigation";
+import { getTranslations } from "next-intl/server";
 
 import { contestAppUrl, primaryNav, siteName } from "@/lib/site";
 
@@ -19,22 +20,27 @@ import styles from "./site-header.module.css";
  * On a phone, Contests stays one tap away beside a native `<details>` menu
  * that needs no JavaScript.
  */
-export function SiteHeader() {
+export async function SiteHeader() {
+  const t = await getTranslations("siteHeader");
   return (
     <header className={styles.header}>
       <a href="#main" className={styles.skip}>
-        Skip to content
+        {t("skipToContent")}
       </a>
       <div className={`wrap ${styles.inner}`}>
-        <Link href="/" className={styles.home} aria-label={`${siteName} home`}>
+        <Link
+          href="/"
+          className={styles.home}
+          aria-label={t("home", { siteName })}
+        >
           <BrandLockup height={44} onDark compact priority className={styles.lockup} />
         </Link>
 
-        <nav className={styles.nav} aria-label="Primary">
+        <nav className={styles.nav} aria-label={t("primaryNavAria")}>
           <ul className={styles.links}>
             {primaryNav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
+                <Link href={item.href}>{t(`nav.${item.key}`)}</Link>
               </li>
             ))}
           </ul>
@@ -45,36 +51,39 @@ export function SiteHeader() {
           <ExternalLink
             className={`btn btn--ghost btn--sm btn--on-dark ${styles.login}`}
             href={contestAppUrl}
-            destination="the contest app"
+            destination={t("contestApp")}
           >
-            Sign in
+            {t("signIn")}
           </ExternalLink>
         </nav>
 
         <div className={styles.compact}>
-          <Link href="/results/contests" className={`btn btn--ghost btn--sm btn--on-dark`}>
-            Contests
+          <Link
+            href="/results/contests"
+            className={`btn btn--ghost btn--sm btn--on-dark`}
+          >
+            {t("nav.contests")}
           </Link>
           <ThemeToggle />
           <details className={styles.menu}>
-            <summary className={styles.menuButton} aria-label="Menu">
+            <summary className={styles.menuButton} aria-label={t("menuAria")}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M4 7h16M4 12h16M4 17h16" />
               </svg>
             </summary>
-            <nav aria-label="Primary, compact" className={styles.sheet}>
+            <nav aria-label={t("compactNavAria")} className={styles.sheet}>
               <ul>
                 <li>
-                  <Link href="/">Home</Link>
+                  <Link href="/">{t("homeLink")}</Link>
                 </li>
                 {primaryNav.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href}>{item.label}</Link>
+                    <Link href={item.href}>{t(`nav.${item.key}`)}</Link>
                   </li>
                 ))}
                 <li>
-                  <ExternalLink href={contestAppUrl} destination="the contest app">
-                    Sign in or register
+                  <ExternalLink href={contestAppUrl} destination={t("contestApp")}>
+                    {t("signInOrRegister")}
                   </ExternalLink>
                 </li>
                 <li className={styles.languageItem}>

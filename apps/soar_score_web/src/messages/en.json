@@ -350,5 +350,39 @@
       "scoring": "Scoring",
       "reports": "Reports"
     }
+  },
+  "siteHeader": {
+    "home": "{siteName} home",
+    "skipToContent": "Skip to content",
+    "primaryNavAria": "Primary",
+    "compactNavAria": "Primary, compact",
+    "menuAria": "Menu",
+    "signIn": "Sign in",
+    "signInOrRegister": "Sign in or register",
+    "homeLink": "Home",
+    "contestApp": "the contest app",
+    "nav": {
+      "contests": "Contests",
+      "docs": "Documentation",
+      "support": "Support"
+    }
+  },
+  "siteFooter": {
+    "footerAria": "Footer",
+    "site": "Site",
+    "apps": "Apps",
+    "contestApp": "the contest app",
+    "github": "GitHub",
+    "contestAppLabel": "Contest administration",
+    "sourceOnGithub": "Source on GitHub",
+    "siteLinks": {
+      "contests": "Contests",
+      "docs": "Documentation",
+      "support": "Support",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "openSource": "Open source"
+    },
+    "legal": "© {year} {companyName}, Mike Gardner. Site design credits: Mason Beard. Published results are a public record. To correct a score, contact the contest director, or <link>request support</link>."
   }
 }

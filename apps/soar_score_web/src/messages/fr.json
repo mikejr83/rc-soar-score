@@ -350,5 +350,39 @@
       "scoring": "Notation",
       "reports": "Rapports"
     }
+  },
+  "siteHeader": {
+    "home": "{siteName} accueil",
+    "skipToContent": "Aller au contenu",
+    "primaryNavAria": "Principale",
+    "compactNavAria": "Principale, compacte",
+    "menuAria": "Menu",
+    "signIn": "Se connecter",
+    "signInOrRegister": "Se connecter ou s'inscrire",
+    "homeLink": "Accueil",
+    "contestApp": "l'application de compétition",
+    "nav": {
+      "contests": "Compétitions",
+      "docs": "Documentation",
+      "support": "Assistance"
+    }
+  },
+  "siteFooter": {
+    "footerAria": "Pied de page",
+    "site": "Site",
+    "apps": "Applications",
+    "contestApp": "l'application de compétition",
+    "github": "GitHub",
+    "contestAppLabel": "Gestion de la compétition",
+    "sourceOnGithub": "Source sur GitHub",
+    "siteLinks": {
+      "contests": "Compétitions",
+      "docs": "Documentation",
+      "support": "Assistance",
+      "privacy": "Confidentialité",
+      "terms": "Conditions d'utilisation",
+      "openSource": "Open source"
+    },
+    "legal": "© {year} {companyName}, Mike Gardner. Conception du site : Mason Beard. Les résultats publiés constituent un registre public. Pour corriger un score, contactez le directeur de la compétition ou <link>demandez de l'assistance</link>."
   }
 }
