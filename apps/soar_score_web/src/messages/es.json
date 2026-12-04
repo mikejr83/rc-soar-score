@@ -1,0 +1,166 @@
+{
+  "common": {
+    "loading": "Cargando…",
+    "notFound": "Página no encontrada"
+  },
+  "hero": {
+    "title": "Puntuación de competiciones que sigue al grupo.",
+    "lede": "RC Soar Score gestiona todo el día de competición de planeadores radiocontrolados: configura el evento, extrae la matriz, puntúa cada vuelo y publica clasificaciones que los pilotos abren en sus móviles entre rondas.",
+    "findContest": "Buscar una competición",
+    "runAContest": "Organizar una competición",
+    "contestApp": "la app de competición",
+    "facts": {
+      "disciplines": {
+        "label": "Disciplinas",
+        "value": "F5J primero, más en camino"
+      },
+      "runsOn": {
+        "label": "Funciona en",
+        "value": "La web, o sin conexión en Windows"
+      },
+      "results": {
+        "label": "Resultados",
+        "value": "Públicos, ronda a ronda"
+      },
+      "copy": {
+        "label": "Redacción",
+        "value": "Borrador, pendiente de revisión (#165)"
+      }
+    }
+  },
+  "closingCta": {
+    "nextRound": "PRÓXIMA RONDA",
+    "title": "Listo cuando sopla el viento.",
+    "ledeIntro": "RC Soar Score es gratuita y ",
+    "openSource": "código abierto",
+    "github": "GitHub",
+    "ledeOutro": ", creada por personas que vuelan. Organiza el próximo día de F5J de tu club con ella, o sigue una cuando sus resultados estén publicados.",
+    "runAContest": "Organizar una competición",
+    "findAContest": "Buscar una competición",
+    "contestApp": "la app de competición"
+  },
+  "help": {
+    "eyebrow": "Comprobación previa al vuelo",
+    "title": "Respuestas antes de que preguntes.",
+    "lede": "Guías cortas para cada puesto en la competición. Si no lo cubren, la página de soporte sí.",
+    "topics": {
+      "director": {
+        "who": "Director",
+        "title": "El director de competición empieza",
+        "copy": "Desde una competición vacía hasta resultados publicados, en la web o sin conexión."
+      },
+      "pilot": {
+        "who": "Piloto",
+        "title": "Ayúdame a anotar mi puntuación",
+        "copy": "Introducir tu vuelo desde tu móvil, y qué cambian las opciones del director."
+      },
+      "accounts": {
+        "who": "Todos",
+        "title": "¿Necesito una cuenta?",
+        "copy": "Quién la necesita, quién no, y cómo registrarse."
+      },
+      "results": {
+        "who": "Todos",
+        "title": "Buscar competiciones y resultados",
+        "copy": "Buscar una competición y leer las tres vistas de resultados."
+      }
+    },
+    "support": "Solicitar soporte",
+    "allDocs": "Toda la documentación"
+  },
+  "scoreAnatomy": {
+    "eyebrow": "Anatomía de una puntuación",
+    "title": "Cada punto, contado.",
+    "lede": "Un vuelo F5J se puntúa a partir de tres cosas, y el sitio muestra cada una para que el piloto vea exactamente dónde fueron los puntos.",
+    "parts": {
+      "flightTime": {
+        "label": "Tiempo de vuelo",
+        "call": "Dos segundos en mano.",
+        "copy": "Puntos por cada segundo volado, hasta el tiempo útil; a partir de ahí empieza la penalización."
+      },
+      "landing": {
+        "label": "Aterrizaje",
+        "call": "En el punto.",
+        "copy": "Puntos extra por distancia al punto, según la tabla de aterrizaje de la competición."
+      },
+      "launchHeight": {
+        "label": "Altura de lanzamiento",
+        "call": "Un lanzamiento bajo, a bajo coste.",
+        "copy": "Medio punto por metro de altura de lanzamiento, y tres puntos por metro por encima de 200 m. Lanzar más bajo cuesta menos."
+      }
+    },
+    "note": "Las puntuaciones se normalizan dentro de un grupo de vuelo, de modo que el mejor vuelo del grupo puntúa 1000 y el resto es una parte de él. ",
+    "readF5j": "Leer la referencia rápida de F5J",
+    "place": {
+      "eyebrow": "Tu posición tras la ronda 4",
+      "behind": "Cuentan las mejores tres de cuatro rondas. 12,6 puntos por detrás del 1.º.",
+      "roundsLabel": "Puntuaciones por ronda",
+      "dropped": "(descartada)",
+      "example": "Números de ejemplo"
+    }
+  },
+  "flightPlan": {
+    "eyebrow": "Plan de vuelo",
+    "title": "Un día de competición, de principio a fin.",
+    "legs": {
+      "configure": {
+        "title": "Configurar",
+        "copy": "Elige la disciplina, las opciones de puntuación, las reglas de descarte y la tabla de aterrizaje. Las opciones de la competición se explican mientras las configuras."
+      },
+      "register": {
+        "title": "Inscribir",
+        "copy": "Añade pilotos y sus datos desde tu propia lista. Crea equipos si el formato los tiene."
+      },
+      "matrix": {
+        "title": "Extraer la matriz",
+        "copy": "Grupos sembrados, para que cada piloto se encuentre con cada rival aproximadamente el mismo número de veces, o un sorteo simple. Se imprime como matriz de vuelo para que cada piloto sepa su grupo."
+      },
+      "fly": {
+        "title": "Volar y puntuar",
+        "copy": "Los jueces anotan puntuaciones por grupo, o los pilotos introducen las suyas y el director las comprueba. Los re-vuelos y las penalizaciones se gestionan, no se falsean."
+      },
+      "publish": {
+        "title": "Publicar",
+        "copy": "Las clasificaciones salen en este sitio ronda a ronda. Oculta los resultados generales hasta el último vuelo si quieres mantener la emoción."
+      }
+    }
+  },
+  "stations": {
+    "eyebrow": "La cubierta de vuelo",
+    "title": "Una suite, tres estaciones.",
+    "lede": "Cada persona en una competición obtiene la pantalla de su trabajo. Todas leen y escriben la misma competición, así que nadie copia números dos veces.",
+    "status": {
+      "coming": "Próximamente"
+    },
+    "director": {
+      "role": "Director de competición",
+      "title": "Administración de la competición",
+      "copy": "Crea la competición, establece las reglas, inscribe pilotos y equipos, extrae la matriz, anota las puntuaciones oficiales y publica. En el navegador, o en un portátil Windows sin señal en el campo. La versión de Windows es una alfa.",
+      "links": {
+        "runAContest": {
+          "label": "Organizar una competición",
+          "external": "la app de competición"
+        },
+        "windowsAlpha": {
+          "label": "Descarga de la alfa de Windows",
+          "external": "la página de releases de GitHub"
+        }
+      }
+    },
+    "pilot": {
+      "role": "Piloto y asistente",
+      "title": "Autopuntuación",
+      "copy": "Introduce tu propio vuelo desde tu móvil: tiempo, aterrizaje, altura de lanzamiento. Ve las puntuaciones preliminares de tu grupo cuando llegan, y tu posición cuando la ronda está en. Llegarás hasta ahí desde la invitación que tu director envía."
+    },
+    "public": {
+      "role": "Todos",
+      "title": "Resultados públicos",
+      "copy": "Clasificaciones generales, puntuaciones de equipos y cada grupo de vuelo, en cualquier ronda. No hace falta cuenta. Comparte un enlace a una competición y sigue siendo correcto a medida que se publican las rondas.",
+      "links": {
+        "findAContest": {
+          "label": "Buscar una competición"
+        }
+      }
+    }
+  }
+}

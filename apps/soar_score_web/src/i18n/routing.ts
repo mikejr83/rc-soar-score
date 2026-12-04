@@ -8,7 +8,7 @@ import { defineRouting } from 'next-intl/routing';
 //   2. move `src/app/*` under `src/app/[locale]/*`;
 //   3. add `createMiddleware(routing)` to `src/proxy.ts` alongside the API proxy.
 export const routing = defineRouting({
-  locales: ['en'] as const,
+  locales: ['en', 'es'] as const,
   defaultLocale: 'en',
   // No URL prefix while only the default locale is served.
   localePrefix: 'as-needed',
