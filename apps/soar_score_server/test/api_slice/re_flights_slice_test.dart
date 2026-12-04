@@ -159,6 +159,36 @@ void _tests(SliceBackend backend) {
     expect(flights, hasLength(groupOne().length));
   });
 
+  test('names the claimants and cancels a re-flight once', () async {
+    await fly();
+    const id = '019c0000-0000-7000-8000-000000000702';
+    final claimant = groupOne().first['contest_participation_id'];
+    await api.expectOk(
+      'POST',
+      '/contests/$_contestId/re-flights/group',
+      status: 201,
+      body: request(id),
+    );
+    var listed = await api.expectOk('GET', '/contests/$_contestId/re-flights');
+    expect(listed['claimants'], {
+      id: [claimant],
+    });
+
+    final path = '/contests/$_contestId/re-flights/$id/cancel';
+    for (var attempt = 0; attempt < 2; attempt++) {
+      final cancelled = await api.expectOk(
+        'POST',
+        path,
+        body: {'reason': 'Awarded by mistake'},
+      );
+      expect(cancelled['status'], 'Cancelled');
+    }
+
+    listed = await api.expectOk('GET', '/contests/$_contestId/re-flights');
+    expect(listed['re_flights'], hasLength(1));
+    expect(listed['claimants'], isEmpty);
+  });
+
   test('refuses to move a pilot whose group has not flown', () async {
     final answer = await api.send(
       'POST',

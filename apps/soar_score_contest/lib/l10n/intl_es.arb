@@ -7368,6 +7368,239 @@
   "@reFlyEarlierUnreadBody": {
     "description": "Shown when an earlier try had stored the re-flight but it cannot be read now."
   },
+  "reFlyBandBetterText": "{pilot} también vuela en {name}. La mejor de las dos puntuaciones es la de la ronda {round}.",
+  "@reFlyBandBetterText": {
+    "description": "Re-flight block for a pilot who keeps the better of two scores.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyBandBetterTitle": "El mejor de dos vuelos",
+  "@reFlyBandBetterTitle": {
+    "description": "Title of the re-flight block for a pilot who keeps the better score."
+  },
+  "reFlyBandCounts": "Cuenta",
+  "@reFlyBandCounts": {
+    "description": "A flight that supplies the round score."
+  },
+  "reFlyBandFlightText": "Este vuelo es la puntuación de {pilot} en la ronda {round}. El vuelo de {other} no cuenta.",
+  "@reFlyBandFlightText": {
+    "description": "Re-flight block on the flight a pilot was granted.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyBandGo": "Ir a {name}",
+  "@reFlyBandGo": {
+    "description": "Button that opens the group a claimant flies in.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyBandGrantedTitle": "Re-vuelo concedido",
+  "@reFlyBandGrantedTitle": {
+    "description": "Title of the re-flight block for a pilot granted a re-flight."
+  },
+  "reFlyBandNotCounted": "No cuenta",
+  "@reFlyBandNotCounted": {
+    "description": "A flight that does not supply the round score."
+  },
+  "reFlyBandNotFlown": "Aún no volado",
+  "@reFlyBandNotFlown": {
+    "description": "A flight of a re-flight without a score."
+  },
+  "reFlyBandOriginalText": "{pilot} vuelve a volar en {where}. Ese vuelo es la puntuación de la ronda {round}; este vuelo de {here} no cuenta.",
+  "@reFlyBandOriginalText": {
+    "description": "Re-flight block on a claimant’s original row.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "where": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      },
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyBandWaiting": "Pendiente",
+  "@reFlyBandWaiting": {
+    "description": "A flown flight whose comparison waits for the other."
+  },
+  "reFlyCancelConfirm": "Cancelar re-vuelo",
+  "@reFlyCancelConfirm": {
+    "description": "Button that cancels the re-flight."
+  },
+  "reFlyCancelDone": "{name} cancelado. Cuentan las puntuaciones originales.",
+  "@reFlyCancelDone": {
+    "description": "Message after a re-flight is cancelled.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyCancelFailedTitle": "El re-vuelo no se canceló",
+  "@reFlyCancelFailedTitle": {
+    "description": "Title shown when cancelling a re-flight fails."
+  },
+  "reFlyCancelGroupBody": "{name} se cancela y su grupo desaparece. Vuelve a contar la puntuación original de cada piloto. La cancelación queda en el historial.",
+  "@reFlyCancelGroupBody": {
+    "description": "What cancelling a re-flight group does. The name is such as \"Group B, Re-Flight 1\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyCancelKeep": "Mantener re-vuelo",
+  "@reFlyCancelKeep": {
+    "description": "Closes the cancel dialog without cancelling."
+  },
+  "reFlyCancelMenu": "Cancelar re-vuelo…",
+  "@reFlyCancelMenu": {
+    "description": "Menu item that cancels a re-flight."
+  },
+  "reFlyCancelMoveBody": "Se cancela el traslado de {pilot} al grupo {group} y ese vuelo desaparece. Vuelve a contar el vuelo original. La cancelación queda en el historial.",
+  "@reFlyCancelMoveBody": {
+    "description": "What cancelling a re-flight by moving a pilot does.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyCancelNoteFinalized": "Los re-vuelos finalizados no se pueden cancelar aquí",
+  "@reFlyCancelNoteFinalized": {
+    "description": "Why Cancel re-flight is off."
+  },
+  "reFlyCancelNoteFollowUp": "Hay un re-vuelo posterior. Cancélelo primero",
+  "@reFlyCancelNoteFollowUp": {
+    "description": "Why Cancel re-flight is off."
+  },
+  "reFlyCancelNoteScores": "Hay puntuaciones registradas en este re-vuelo",
+  "@reFlyCancelNoteScores": {
+    "description": "Why Cancel re-flight is off."
+  },
+  "reFlyCancelPending": "El re-vuelo todavía se está cancelando.",
+  "@reFlyCancelPending": {
+    "description": "Said while a cancellation waits for its answer."
+  },
+  "reFlyCancelReason": "Re-vuelo cancelado",
+  "@reFlyCancelReason": {
+    "description": "Reason stored with a cancelled re-flight."
+  },
+  "reFlyCancelTitle": "¿Cancelar este re-vuelo?",
+  "@reFlyCancelTitle": {
+    "description": "Title of the dialog that confirms cancelling a re-flight."
+  },
+  "reFlyChipFinalized": "Finalizado",
+  "@reFlyChipFinalized": {
+    "description": "Chip of a re-flight group whose flights are all official."
+  },
+  "reFlyChipPending": "En preparación",
+  "@reFlyChipPending": {
+    "description": "Chip of a re-flight group that is not yet ready."
+  },
+  "reFlyChipReady": "Listo para volar",
+  "@reFlyChipReady": {
+    "description": "Chip of a re-flight group that waits to be flown."
+  },
+  "reFlyCountsSemantic": "Cuenta como puntuación de la ronda",
+  "@reFlyCountsSemantic": {
+    "description": "Label of the check beside the score that counts."
+  },
+  "reFlyMarkAccepted": "Aceptado · la mejor de 2",
+  "@reFlyMarkAccepted": {
+    "description": "Under a pilot in a re-flight group who keeps the better of two scores."
+  },
+  "reFlyMarkGranted": "Re-vuelo concedido",
+  "@reFlyMarkGranted": {
+    "description": "Under a pilot in a re-flight group who was granted the re-flight."
+  },
+  "reFlyRowFliesIn": "Vuela en {name}",
+  "@reFlyRowFliesIn": {
+    "description": "On a claimant’s original row: the re-flight group they fly in.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyRowFliesInRound": "Vuela en el grupo {group} en esta ronda",
+  "@reFlyRowFliesInRound": {
+    "description": "On a moved claimant’s original row.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyRowNotEditable": "No se puede editar aquí",
+  "@reFlyRowNotEditable": {
+    "description": "Tooltip on a claimant’s original row."
+  },
+  "reFlyStripDraw": "Re-vuelo sorteado del grupo {group}",
+  "@reFlyStripDraw": {
+    "description": "Status line of a re-flight group put together by a draw.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyStripIncludes": "{count, plural, =1{Incluye 1 re-vuelo} other{Incluye {count} re-vuelos}}",
+  "@reFlyStripIncludes": {
+    "description": "Status line of a regular group that pilots were moved into for a re-flight.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyStripReason": "Motivo: {reason}",
+  "@reFlyStripReason": {
+    "description": "The reason a re-flight was awarded.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyStripWhole": "Re-vuelo de todo el grupo {group}",
+  "@reFlyStripWhole": {
+    "description": "Status line of a re-flight group that re-flies a whole group.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
   "reFlyLeaveTitle": "¿Salir sin crear el grupo?",
   "@reFlyLeaveTitle": {
     "description": "Title of the question when leaving the re-flight page with choices made."

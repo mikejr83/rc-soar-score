@@ -5054,11 +5054,115 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reFlyBack => 'Zurück zur Bewertung';
 
   @override
+  String reFlyBandBetterText(String pilot, String name, int round) {
+    return '$pilot fliegt auch in $name. Die bessere der beiden Wertungen ist die Wertung für Durchgang $round.';
+  }
+
+  @override
+  String get reFlyBandBetterTitle => 'Besserer von zwei Flügen';
+
+  @override
+  String get reFlyBandCounts => 'Zählt';
+
+  @override
+  String reFlyBandFlightText(String pilot, int round, String other) {
+    return 'Dieser Flug ist die Wertung von $pilot für Durchgang $round. Der Flug in $other zählt nicht.';
+  }
+
+  @override
+  String reFlyBandGo(String name) {
+    return 'Zu $name';
+  }
+
+  @override
+  String get reFlyBandGrantedTitle => 'Wiederholung gewährt';
+
+  @override
+  String get reFlyBandNotCounted => 'Zählt nicht';
+
+  @override
+  String get reFlyBandNotFlown => 'Noch nicht geflogen';
+
+  @override
+  String reFlyBandOriginalText(
+    String pilot,
+    String where,
+    int round,
+    String here,
+  ) {
+    return '$pilot fliegt erneut in $where. Dieser Flug ist die Wertung für Durchgang $round; der Flug in $here zählt nicht.';
+  }
+
+  @override
+  String get reFlyBandWaiting => 'Ausstehend';
+
+  @override
   String get reFlyBlockedNoGrant =>
       'Schalten Sie „Wiederholung gewährt“ für mindestens einen Piloten ein.';
 
   @override
   String get reFlyBlockedNoReason => 'Geben Sie einen Grund ein.';
+
+  @override
+  String get reFlyCancelConfirm => 'Wiederholung abbrechen';
+
+  @override
+  String reFlyCancelDone(String name) {
+    return '$name abgebrochen. Die ursprünglichen Wertungen zählen.';
+  }
+
+  @override
+  String get reFlyCancelFailedTitle =>
+      'Die Wiederholung wurde nicht abgebrochen';
+
+  @override
+  String reFlyCancelGroupBody(String name) {
+    return '$name wird abgebrochen und die Gruppe verschwindet. Für jeden Piloten zählt wieder die ursprüngliche Wertung. Der Abbruch bleibt im Verlauf gespeichert.';
+  }
+
+  @override
+  String get reFlyCancelKeep => 'Wiederholung behalten';
+
+  @override
+  String get reFlyCancelMenu => 'Wiederholung abbrechen…';
+
+  @override
+  String reFlyCancelMoveBody(String pilot, String group) {
+    return 'Die Verschiebung von $pilot in Gruppe $group wird abgebrochen und dieser Flug verschwindet. Der ursprüngliche Flug zählt wieder. Der Abbruch bleibt im Verlauf gespeichert.';
+  }
+
+  @override
+  String get reFlyCancelNoteFinalized =>
+      'Abgeschlossene Wiederholungen können hier nicht abgebrochen werden';
+
+  @override
+  String get reFlyCancelNoteFollowUp =>
+      'Es folgt eine spätere Wiederholung. Brechen Sie zuerst diese ab';
+
+  @override
+  String get reFlyCancelNoteScores =>
+      'In dieser Wiederholung sind Wertungen erfasst';
+
+  @override
+  String get reFlyCancelPending => 'Die Wiederholung wird noch abgebrochen.';
+
+  @override
+  String get reFlyCancelReason => 'Wiederholung abgebrochen';
+
+  @override
+  String get reFlyCancelTitle => 'Diese Wiederholung abbrechen?';
+
+  @override
+  String get reFlyChipFinalized => 'Abgeschlossen';
+
+  @override
+  String get reFlyChipPending => 'In Vorbereitung';
+
+  @override
+  String get reFlyChipReady => 'Bereit zum Fliegen';
+
+  @override
+  String get reFlyCountsSemantic => 'Zählt als Wertung des Durchgangs';
 
   @override
   String get reFlyCreate => 'Gruppe erstellen';
@@ -5400,6 +5504,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reFlyLoading => 'Gruppe wird geladen…';
 
   @override
+  String get reFlyMarkAccepted => 'Angenommen · bessere von 2';
+
+  @override
+  String get reFlyMarkGranted => 'Wiederholung gewährt';
+
+  @override
   String reFlyMoveBody(String name, int round) {
     return '$name fliegt noch einmal in der gewählten Gruppe, innerhalb von Runde $round. Nur Gruppen, die noch nicht geflogen sind, werden aufgelistet.';
   }
@@ -5527,7 +5637,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ausgeschieden, daher kann keine Wiederholung gewährt werden';
 
   @override
+  String reFlyRowFliesIn(String name) {
+    return 'Fliegt in $name';
+  }
+
+  @override
+  String reFlyRowFliesInRound(String group) {
+    return 'Fliegt in diesem Durchgang in Gruppe $group';
+  }
+
+  @override
   String get reFlyRowMenu => 'Für Wiederholung auswählen…';
+
+  @override
+  String get reFlyRowNotEditable => 'Hier nicht bearbeitbar';
 
   @override
   String get reFlyRowNoteGranted => 'Wiederholung bereits gewährt';
@@ -5550,6 +5673,32 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reFlyStillMoving =>
       'Der Pilot wird noch verschoben. Warten Sie, bis der Vorgang abgeschlossen ist.';
+
+  @override
+  String reFlyStripDraw(String group) {
+    return 'Ausgeloste Wiederholung für Gruppe $group';
+  }
+
+  @override
+  String reFlyStripIncludes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Enthält $count Wiederholungen',
+      one: 'Enthält 1 Wiederholung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reFlyStripReason(String reason) {
+    return 'Grund: $reason';
+  }
+
+  @override
+  String reFlyStripWhole(String group) {
+    return 'Wiederholung der ganzen Gruppe $group';
+  }
 
   @override
   String get reFlyTryAgain => 'Erneut versuchen';

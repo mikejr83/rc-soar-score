@@ -7368,6 +7368,239 @@
   "@reFlyEarlierUnreadBody": {
     "description": "Shown when an earlier try had stored the re-flight but it cannot be read now."
   },
+  "reFlyBandBetterText": "{pilot} fliegt auch in {name}. Die bessere der beiden Wertungen ist die Wertung für Durchgang {round}.",
+  "@reFlyBandBetterText": {
+    "description": "Re-flight block for a pilot who keeps the better of two scores.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyBandBetterTitle": "Besserer von zwei Flügen",
+  "@reFlyBandBetterTitle": {
+    "description": "Title of the re-flight block for a pilot who keeps the better score."
+  },
+  "reFlyBandCounts": "Zählt",
+  "@reFlyBandCounts": {
+    "description": "A flight that supplies the round score."
+  },
+  "reFlyBandFlightText": "Dieser Flug ist die Wertung von {pilot} für Durchgang {round}. Der Flug in {other} zählt nicht.",
+  "@reFlyBandFlightText": {
+    "description": "Re-flight block on the flight a pilot was granted.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyBandGo": "Zu {name}",
+  "@reFlyBandGo": {
+    "description": "Button that opens the group a claimant flies in.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyBandGrantedTitle": "Wiederholung gewährt",
+  "@reFlyBandGrantedTitle": {
+    "description": "Title of the re-flight block for a pilot granted a re-flight."
+  },
+  "reFlyBandNotCounted": "Zählt nicht",
+  "@reFlyBandNotCounted": {
+    "description": "A flight that does not supply the round score."
+  },
+  "reFlyBandNotFlown": "Noch nicht geflogen",
+  "@reFlyBandNotFlown": {
+    "description": "A flight of a re-flight without a score."
+  },
+  "reFlyBandOriginalText": "{pilot} fliegt erneut in {where}. Dieser Flug ist die Wertung für Durchgang {round}; der Flug in {here} zählt nicht.",
+  "@reFlyBandOriginalText": {
+    "description": "Re-flight block on a claimant’s original row.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "where": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      },
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyBandWaiting": "Ausstehend",
+  "@reFlyBandWaiting": {
+    "description": "A flown flight whose comparison waits for the other."
+  },
+  "reFlyCancelConfirm": "Wiederholung abbrechen",
+  "@reFlyCancelConfirm": {
+    "description": "Button that cancels the re-flight."
+  },
+  "reFlyCancelDone": "{name} abgebrochen. Die ursprünglichen Wertungen zählen.",
+  "@reFlyCancelDone": {
+    "description": "Message after a re-flight is cancelled.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyCancelFailedTitle": "Die Wiederholung wurde nicht abgebrochen",
+  "@reFlyCancelFailedTitle": {
+    "description": "Title shown when cancelling a re-flight fails."
+  },
+  "reFlyCancelGroupBody": "{name} wird abgebrochen und die Gruppe verschwindet. Für jeden Piloten zählt wieder die ursprüngliche Wertung. Der Abbruch bleibt im Verlauf gespeichert.",
+  "@reFlyCancelGroupBody": {
+    "description": "What cancelling a re-flight group does. The name is such as \"Group B, Re-Flight 1\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyCancelKeep": "Wiederholung behalten",
+  "@reFlyCancelKeep": {
+    "description": "Closes the cancel dialog without cancelling."
+  },
+  "reFlyCancelMenu": "Wiederholung abbrechen…",
+  "@reFlyCancelMenu": {
+    "description": "Menu item that cancels a re-flight."
+  },
+  "reFlyCancelMoveBody": "Die Verschiebung von {pilot} in Gruppe {group} wird abgebrochen und dieser Flug verschwindet. Der ursprüngliche Flug zählt wieder. Der Abbruch bleibt im Verlauf gespeichert.",
+  "@reFlyCancelMoveBody": {
+    "description": "What cancelling a re-flight by moving a pilot does.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyCancelNoteFinalized": "Abgeschlossene Wiederholungen können hier nicht abgebrochen werden",
+  "@reFlyCancelNoteFinalized": {
+    "description": "Why Cancel re-flight is off."
+  },
+  "reFlyCancelNoteFollowUp": "Es folgt eine spätere Wiederholung. Brechen Sie zuerst diese ab",
+  "@reFlyCancelNoteFollowUp": {
+    "description": "Why Cancel re-flight is off."
+  },
+  "reFlyCancelNoteScores": "In dieser Wiederholung sind Wertungen erfasst",
+  "@reFlyCancelNoteScores": {
+    "description": "Why Cancel re-flight is off."
+  },
+  "reFlyCancelPending": "Die Wiederholung wird noch abgebrochen.",
+  "@reFlyCancelPending": {
+    "description": "Said while a cancellation waits for its answer."
+  },
+  "reFlyCancelReason": "Wiederholung abgebrochen",
+  "@reFlyCancelReason": {
+    "description": "Reason stored with a cancelled re-flight."
+  },
+  "reFlyCancelTitle": "Diese Wiederholung abbrechen?",
+  "@reFlyCancelTitle": {
+    "description": "Title of the dialog that confirms cancelling a re-flight."
+  },
+  "reFlyChipFinalized": "Abgeschlossen",
+  "@reFlyChipFinalized": {
+    "description": "Chip of a re-flight group whose flights are all official."
+  },
+  "reFlyChipPending": "In Vorbereitung",
+  "@reFlyChipPending": {
+    "description": "Chip of a re-flight group that is not yet ready."
+  },
+  "reFlyChipReady": "Bereit zum Fliegen",
+  "@reFlyChipReady": {
+    "description": "Chip of a re-flight group that waits to be flown."
+  },
+  "reFlyCountsSemantic": "Zählt als Wertung des Durchgangs",
+  "@reFlyCountsSemantic": {
+    "description": "Label of the check beside the score that counts."
+  },
+  "reFlyMarkAccepted": "Angenommen · bessere von 2",
+  "@reFlyMarkAccepted": {
+    "description": "Under a pilot in a re-flight group who keeps the better of two scores."
+  },
+  "reFlyMarkGranted": "Wiederholung gewährt",
+  "@reFlyMarkGranted": {
+    "description": "Under a pilot in a re-flight group who was granted the re-flight."
+  },
+  "reFlyRowFliesIn": "Fliegt in {name}",
+  "@reFlyRowFliesIn": {
+    "description": "On a claimant’s original row: the re-flight group they fly in.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyRowFliesInRound": "Fliegt in diesem Durchgang in Gruppe {group}",
+  "@reFlyRowFliesInRound": {
+    "description": "On a moved claimant’s original row.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyRowNotEditable": "Hier nicht bearbeitbar",
+  "@reFlyRowNotEditable": {
+    "description": "Tooltip on a claimant’s original row."
+  },
+  "reFlyStripDraw": "Ausgeloste Wiederholung für Gruppe {group}",
+  "@reFlyStripDraw": {
+    "description": "Status line of a re-flight group put together by a draw.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyStripIncludes": "{count, plural, =1{Enthält 1 Wiederholung} other{Enthält {count} Wiederholungen}}",
+  "@reFlyStripIncludes": {
+    "description": "Status line of a regular group that pilots were moved into for a re-flight.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyStripReason": "Grund: {reason}",
+  "@reFlyStripReason": {
+    "description": "The reason a re-flight was awarded.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyStripWhole": "Wiederholung der ganzen Gruppe {group}",
+  "@reFlyStripWhole": {
+    "description": "Status line of a re-flight group that re-flies a whole group.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
   "reFlyLeaveTitle": "Ohne Erstellung der Gruppe verlassen?",
   "@reFlyLeaveTitle": {
     "description": "Title of the question when leaving the re-flight page with choices made."

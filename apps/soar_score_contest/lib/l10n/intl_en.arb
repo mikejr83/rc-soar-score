@@ -5529,11 +5529,313 @@
   "@reFlyBack": {
     "description": "Button that returns to the scoring page."
   },
+  "@reFlyBandBetterText": {
+    "description": "Re-flight block for a pilot who keeps the better of two scores.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "{pilot} fliegt auch in {name}. Die bessere der beiden Wertungen ist die Wertung für Durchgang {round}.",
+      "es": "{pilot} también vuela en {name}. La mejor de las dos puntuaciones es la de la ronda {round}.",
+      "fr": "{pilot} vole aussi dans {name}. Le meilleur des deux scores donne le score de la manche {round}.",
+      "it": "{pilot} vola anche in {name}. Il migliore dei due punteggi è il punteggio della manche {round}."
+    }
+  },
+  "@reFlyBandBetterTitle": {
+    "description": "Title of the re-flight block for a pilot who keeps the better score.",
+    "x-translations": {
+      "de": "Besserer von zwei Flügen",
+      "es": "El mejor de dos vuelos",
+      "fr": "Meilleur des deux vols",
+      "it": "Il migliore di due voli"
+    }
+  },
+  "@reFlyBandCounts": {
+    "description": "A flight that supplies the round score.",
+    "x-translations": {
+      "de": "Zählt",
+      "es": "Cuenta",
+      "fr": "Compte",
+      "it": "Conta"
+    }
+  },
+  "@reFlyBandFlightText": {
+    "description": "Re-flight block on the flight a pilot was granted.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      },
+      "other": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Dieser Flug ist die Wertung von {pilot} für Durchgang {round}. Der Flug in {other} zählt nicht.",
+      "es": "Este vuelo es la puntuación de {pilot} en la ronda {round}. El vuelo de {other} no cuenta.",
+      "fr": "Ce vol donne le score de {pilot} pour la manche {round}. Le vol de {other} ne compte pas.",
+      "it": "Questo volo è il punteggio di {pilot} per la manche {round}. Il volo di {other} non conta."
+    }
+  },
+  "@reFlyBandGo": {
+    "description": "Button that opens the group a claimant flies in.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Zu {name}",
+      "es": "Ir a {name}",
+      "fr": "Aller à {name}",
+      "it": "Vai a {name}"
+    }
+  },
+  "@reFlyBandGrantedTitle": {
+    "description": "Title of the re-flight block for a pilot granted a re-flight.",
+    "x-translations": {
+      "de": "Wiederholung gewährt",
+      "es": "Re-vuelo concedido",
+      "fr": "Re-vol accordé",
+      "it": "Ripetizione concessa"
+    }
+  },
+  "@reFlyBandNotCounted": {
+    "description": "A flight that does not supply the round score.",
+    "x-translations": {
+      "de": "Zählt nicht",
+      "es": "No cuenta",
+      "fr": "Ne compte pas",
+      "it": "Non conta"
+    }
+  },
+  "@reFlyBandNotFlown": {
+    "description": "A flight of a re-flight without a score.",
+    "x-translations": {
+      "de": "Noch nicht geflogen",
+      "es": "Aún no volado",
+      "fr": "Pas encore volé",
+      "it": "Non ancora volato"
+    }
+  },
+  "@reFlyBandOriginalText": {
+    "description": "Re-flight block on a claimant’s original row.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "where": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      },
+      "here": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "{pilot} fliegt erneut in {where}. Dieser Flug ist die Wertung für Durchgang {round}; der Flug in {here} zählt nicht.",
+      "es": "{pilot} vuelve a volar en {where}. Ese vuelo es la puntuación de la ronda {round}; este vuelo de {here} no cuenta.",
+      "fr": "{pilot} vole de nouveau dans {where}. Ce vol donne le score de la manche {round} ; ce vol de {here} ne compte pas.",
+      "it": "{pilot} vola di nuovo in {where}. Quel volo è il punteggio della manche {round}; questo volo di {here} non conta."
+    }
+  },
+  "@reFlyBandWaiting": {
+    "description": "A flown flight whose comparison waits for the other.",
+    "x-translations": {
+      "de": "Ausstehend",
+      "es": "Pendiente",
+      "fr": "En attente",
+      "it": "In attesa"
+    }
+  },
   "@reFlyBlockedNoGrant": {
     "description": "Why Create group is disabled when no pilot is granted the re-flight."
   },
   "@reFlyBlockedNoReason": {
     "description": "Why Create group is disabled when the reason is empty."
+  },
+  "@reFlyCancelConfirm": {
+    "description": "Button that cancels the re-flight.",
+    "x-translations": {
+      "de": "Wiederholung abbrechen",
+      "es": "Cancelar re-vuelo",
+      "fr": "Annuler le re-vol",
+      "it": "Annulla ripetizione"
+    }
+  },
+  "@reFlyCancelDone": {
+    "description": "Message after a re-flight is cancelled.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "{name} abgebrochen. Die ursprünglichen Wertungen zählen.",
+      "es": "{name} cancelado. Cuentan las puntuaciones originales.",
+      "fr": "{name} annulé. Les scores d’origine comptent.",
+      "it": "{name} annullata. Contano i punteggi originali."
+    }
+  },
+  "@reFlyCancelFailedTitle": {
+    "description": "Title shown when cancelling a re-flight fails.",
+    "x-translations": {
+      "de": "Die Wiederholung wurde nicht abgebrochen",
+      "es": "El re-vuelo no se canceló",
+      "fr": "Le re-vol n’a pas été annulé",
+      "it": "La ripetizione non è stata annullata"
+    }
+  },
+  "@reFlyCancelGroupBody": {
+    "description": "What cancelling a re-flight group does. The name is such as \"Group B, Re-Flight 1\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "{name} wird abgebrochen und die Gruppe verschwindet. Für jeden Piloten zählt wieder die ursprüngliche Wertung. Der Abbruch bleibt im Verlauf gespeichert.",
+      "es": "{name} se cancela y su grupo desaparece. Vuelve a contar la puntuación original de cada piloto. La cancelación queda en el historial.",
+      "fr": "{name} est annulé et son groupe disparaît. Le score d’origine de chaque pilote compte de nouveau. L’annulation est conservée dans l’historique.",
+      "it": "{name} viene annullata e il gruppo scompare. Torna a contare il punteggio originale di ogni pilota. L’annullamento resta nella cronologia."
+    }
+  },
+  "@reFlyCancelKeep": {
+    "description": "Closes the cancel dialog without cancelling.",
+    "x-translations": {
+      "de": "Wiederholung behalten",
+      "es": "Mantener re-vuelo",
+      "fr": "Conserver le re-vol",
+      "it": "Mantieni ripetizione"
+    }
+  },
+  "@reFlyCancelMenu": {
+    "description": "Menu item that cancels a re-flight.",
+    "x-translations": {
+      "de": "Wiederholung abbrechen…",
+      "es": "Cancelar re-vuelo…",
+      "fr": "Annuler le re-vol…",
+      "it": "Annulla ripetizione…"
+    }
+  },
+  "@reFlyCancelMoveBody": {
+    "description": "What cancelling a re-flight by moving a pilot does.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Die Verschiebung von {pilot} in Gruppe {group} wird abgebrochen und dieser Flug verschwindet. Der ursprüngliche Flug zählt wieder. Der Abbruch bleibt im Verlauf gespeichert.",
+      "es": "Se cancela el traslado de {pilot} al grupo {group} y ese vuelo desaparece. Vuelve a contar el vuelo original. La cancelación queda en el historial.",
+      "fr": "Le déplacement de {pilot} vers le groupe {group} est annulé et ce vol disparaît. Le vol d’origine compte de nouveau. L’annulation est conservée dans l’historique.",
+      "it": "Lo spostamento di {pilot} nel gruppo {group} viene annullato e quel volo scompare. Torna a contare il volo originale. L’annullamento resta nella cronologia."
+    }
+  },
+  "@reFlyCancelNoteFinalized": {
+    "description": "Why Cancel re-flight is off.",
+    "x-translations": {
+      "de": "Abgeschlossene Wiederholungen können hier nicht abgebrochen werden",
+      "es": "Los re-vuelos finalizados no se pueden cancelar aquí",
+      "fr": "Les re-vols terminés ne peuvent pas être annulés ici",
+      "it": "Le ripetizioni concluse non si possono annullare qui"
+    }
+  },
+  "@reFlyCancelNoteFollowUp": {
+    "description": "Why Cancel re-flight is off.",
+    "x-translations": {
+      "de": "Es folgt eine spätere Wiederholung. Brechen Sie zuerst diese ab",
+      "es": "Hay un re-vuelo posterior. Cancélelo primero",
+      "fr": "Un re-vol ultérieur suit. Annulez-le d’abord",
+      "it": "Segue una ripetizione successiva. Annulla prima quella"
+    }
+  },
+  "@reFlyCancelNoteScores": {
+    "description": "Why Cancel re-flight is off.",
+    "x-translations": {
+      "de": "In dieser Wiederholung sind Wertungen erfasst",
+      "es": "Hay puntuaciones registradas en este re-vuelo",
+      "fr": "Des scores sont saisis dans ce re-vol",
+      "it": "In questa ripetizione ci sono punteggi inseriti"
+    }
+  },
+  "@reFlyCancelPending": {
+    "description": "Said while a cancellation waits for its answer.",
+    "x-translations": {
+      "de": "Die Wiederholung wird noch abgebrochen.",
+      "es": "El re-vuelo todavía se está cancelando.",
+      "fr": "Annulation du re-vol en cours.",
+      "it": "Annullamento della ripetizione in corso."
+    }
+  },
+  "@reFlyCancelReason": {
+    "description": "Reason stored with a cancelled re-flight.",
+    "x-translations": {
+      "de": "Wiederholung abgebrochen",
+      "es": "Re-vuelo cancelado",
+      "fr": "Re-vol annulé",
+      "it": "Ripetizione annullata"
+    }
+  },
+  "@reFlyCancelTitle": {
+    "description": "Title of the dialog that confirms cancelling a re-flight.",
+    "x-translations": {
+      "de": "Diese Wiederholung abbrechen?",
+      "es": "¿Cancelar este re-vuelo?",
+      "fr": "Annuler ce re-vol ?",
+      "it": "Annullare questa ripetizione?"
+    }
+  },
+  "@reFlyChipFinalized": {
+    "description": "Chip of a re-flight group whose flights are all official.",
+    "x-translations": {
+      "de": "Abgeschlossen",
+      "es": "Finalizado",
+      "fr": "Terminé",
+      "it": "Conclusa"
+    }
+  },
+  "@reFlyChipPending": {
+    "description": "Chip of a re-flight group that is not yet ready.",
+    "x-translations": {
+      "de": "In Vorbereitung",
+      "es": "En preparación",
+      "fr": "En préparation",
+      "it": "In preparazione"
+    }
+  },
+  "@reFlyChipReady": {
+    "description": "Chip of a re-flight group that waits to be flown.",
+    "x-translations": {
+      "de": "Bereit zum Fliegen",
+      "es": "Listo para volar",
+      "fr": "Prêt à voler",
+      "it": "Pronta al volo"
+    }
+  },
+  "@reFlyCountsSemantic": {
+    "description": "Label of the check beside the score that counts.",
+    "x-translations": {
+      "de": "Zählt als Wertung des Durchgangs",
+      "es": "Cuenta como puntuación de la ronda",
+      "fr": "Compte comme score de la manche",
+      "it": "Conta come punteggio della manche"
+    }
   },
   "@reFlyCreate": {
     "description": "Button that creates the re-flight group."
@@ -6083,6 +6385,24 @@
   "@reFlyLoading": {
     "description": "Spoken while the re-flight page loads."
   },
+  "@reFlyMarkAccepted": {
+    "description": "Under a pilot in a re-flight group who keeps the better of two scores.",
+    "x-translations": {
+      "de": "Angenommen · bessere von 2",
+      "es": "Aceptado · la mejor de 2",
+      "fr": "Accepté · meilleur des 2",
+      "it": "Accettato · il migliore di 2"
+    }
+  },
+  "@reFlyMarkGranted": {
+    "description": "Under a pilot in a re-flight group who was granted the re-flight.",
+    "x-translations": {
+      "de": "Wiederholung gewährt",
+      "es": "Re-vuelo concedido",
+      "fr": "Re-vol accordé",
+      "it": "Ripetizione concessa"
+    }
+  },
   "@reFlyMoveBody": {
     "description": "Body of the move dialog. The name is the pilot.",
     "placeholders": {
@@ -6292,12 +6612,49 @@
   "@reFlyRetiredNote": {
     "description": "Why the switch of a retired pilot is disabled."
   },
+  "@reFlyRowFliesIn": {
+    "description": "On a claimant’s original row: the re-flight group they fly in.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Fliegt in {name}",
+      "es": "Vuela en {name}",
+      "fr": "Vole dans {name}",
+      "it": "Vola in {name}"
+    }
+  },
+  "@reFlyRowFliesInRound": {
+    "description": "On a moved claimant’s original row.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Fliegt in diesem Durchgang in Gruppe {group}",
+      "es": "Vuela en el grupo {group} en esta ronda",
+      "fr": "Vole dans le groupe {group} pendant cette manche",
+      "it": "Vola nel gruppo {group} in questa manche"
+    }
+  },
   "@reFlyRowMenu": {
     "description": "Item of a pilot row menu on the scoring page that starts awarding that pilot a re-flight.",
     "x-translations": {
       "de": "Für Wiederholung auswählen…",
       "fr": "Sélectionner pour un re-vol…",
       "it": "Seleziona per la ripetizione…"
+    }
+  },
+  "@reFlyRowNotEditable": {
+    "description": "Tooltip on a claimant’s original row.",
+    "x-translations": {
+      "de": "Hier nicht bearbeitbar",
+      "es": "No se puede editar aquí",
+      "fr": "Non modifiable ici",
+      "it": "Non modificabile qui"
     }
   },
   "@reFlyRowNoteGranted": {
@@ -6328,6 +6685,62 @@
   },
   "@reFlyStillMoving": {
     "description": "Message when the director tries to leave the scoring page or close the app while a move has not finished."
+  },
+  "@reFlyStripDraw": {
+    "description": "Status line of a re-flight group put together by a draw.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Ausgeloste Wiederholung für Gruppe {group}",
+      "es": "Re-vuelo sorteado del grupo {group}",
+      "fr": "Re-vol tiré au sort pour le groupe {group}",
+      "it": "Ripetizione sorteggiata per il gruppo {group}"
+    }
+  },
+  "@reFlyStripIncludes": {
+    "description": "Status line of a regular group that pilots were moved into for a re-flight.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "{count, plural, =1{Enthält 1 Wiederholung} other{Enthält {count} Wiederholungen}}",
+      "es": "{count, plural, =1{Incluye 1 re-vuelo} other{Incluye {count} re-vuelos}}",
+      "fr": "{count, plural, =1{Comprend 1 re-vol} other{Comprend {count} re-vols}}",
+      "it": "{count, plural, =1{Include 1 ripetizione} other{Include {count} ripetizioni}}"
+    }
+  },
+  "@reFlyStripReason": {
+    "description": "The reason a re-flight was awarded.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Grund: {reason}",
+      "es": "Motivo: {reason}",
+      "fr": "Motif : {reason}",
+      "it": "Motivo: {reason}"
+    }
+  },
+  "@reFlyStripWhole": {
+    "description": "Status line of a re-flight group that re-flies a whole group.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Wiederholung der ganzen Gruppe {group}",
+      "es": "Re-vuelo de todo el grupo {group}",
+      "fr": "Re-vol de tout le groupe {group}",
+      "it": "Ripetizione dell’intero gruppo {group}"
+    }
   },
   "@reFlyTryAgain": {
     "description": "Banner button that sends the create request again."
@@ -12382,8 +12795,35 @@
   "reFlightTypeReflyGroup": "whole group flown again as Group {group}",
   "reFlyAlreadyNote": "Already re-flown from this group",
   "reFlyBack": "Back to scoring",
+  "reFlyBandBetterText": "{pilot} also flies in {name}. The better of the two scores is the round {round} score.",
+  "reFlyBandBetterTitle": "Better of two flights",
+  "reFlyBandCounts": "Counts",
+  "reFlyBandFlightText": "This flight is {pilot}’s round {round} score. The {other} flight doesn’t count.",
+  "reFlyBandGo": "Go to {name}",
+  "reFlyBandGrantedTitle": "Re-Flight granted",
+  "reFlyBandNotCounted": "Not counted",
+  "reFlyBandNotFlown": "Not flown yet",
+  "reFlyBandOriginalText": "{pilot} flies again in {where}. That flight is the round {round} score; this {here} flight doesn’t count.",
+  "reFlyBandWaiting": "Waiting",
   "reFlyBlockedNoGrant": "Turn on Re-Flight granted for at least one pilot.",
   "reFlyBlockedNoReason": "Enter a reason.",
+  "reFlyCancelConfirm": "Cancel re-flight",
+  "reFlyCancelDone": "{name} cancelled. Original scores count.",
+  "reFlyCancelFailedTitle": "The re-flight wasn’t cancelled",
+  "reFlyCancelGroupBody": "{name} is cancelled and its group disappears. Each pilot’s original score counts again. The cancellation is kept in the history.",
+  "reFlyCancelKeep": "Keep re-flight",
+  "reFlyCancelMenu": "Cancel re-flight…",
+  "reFlyCancelMoveBody": "{pilot}’s move to Group {group} is cancelled and that flight disappears. The original flight counts again. The cancellation is kept in the history.",
+  "reFlyCancelNoteFinalized": "Finalized re-flights can’t be cancelled here",
+  "reFlyCancelNoteFollowUp": "A later re-flight follows. Cancel that one first",
+  "reFlyCancelNoteScores": "Scores are entered in this re-flight",
+  "reFlyCancelPending": "Still cancelling the re-flight.",
+  "reFlyCancelReason": "Re-flight cancelled",
+  "reFlyCancelTitle": "Cancel this re-flight?",
+  "reFlyChipFinalized": "Finalized",
+  "reFlyChipPending": "Being arranged",
+  "reFlyChipReady": "Ready to fly",
+  "reFlyCountsSemantic": "Counts as the round score",
   "reFlyCreate": "Create group",
   "reFlyCreated": "{group} created. It’s ready to fly.",
   "reFlyDialogBody": "A re-flight of this group as its participation currently stands can be performed. Original scores are kept and the final round score for the pilot will be the better of the two. Non-entered scores will be counted as a zero. Select ‘No’ if a random draw re-flight is to be performed. Select the ‘Cancel’ button and use the action menu on a pilot’s row to move single pilots to a later group.",
@@ -12470,6 +12910,8 @@
   "reFlyLeaveTitle": "Leave without creating the group?",
   "reFlyLoadFailed": "The group couldn’t be loaded",
   "reFlyLoading": "Loading the group…",
+  "reFlyMarkAccepted": "Accepted · best of 2",
+  "reFlyMarkGranted": "Re-Flight granted",
   "reFlyMoveBody": "{name} will fly again in the group you choose, within round {round}. Only groups that haven’t flown are listed.",
   "reFlyMoveConfirm": "Move pilot",
   "reFlyMoveDone": "{name} moved to Group {group} for a re-flight.",
@@ -12503,13 +12945,20 @@
   "reFlyReasonLabel": "Reason",
   "reFlyReload": "Reload scoring page",
   "reFlyRetiredNote": "Retired, so no re-flight can be granted",
+  "reFlyRowFliesIn": "Flies in {name}",
+  "reFlyRowFliesInRound": "Flies in Group {group} in this round",
   "reFlyRowMenu": "Select for Re-flight…",
+  "reFlyRowNotEditable": "Not editable here",
   "reFlyRowNoteGranted": "Re-Flight already granted",
   "reFlyRowNoteScoreLocked": "Unlock the pilot’s score first",
   "reFlyScoreLockedNote": "Score locked. Unlock it to grant a re-flight",
   "reFlySelectionTitle": "Re-Flight Group Selection",
   "reFlyStillCreating": "The group is still being created. Wait for it to finish.",
   "reFlyStillMoving": "The pilot is still being moved. Wait for it to finish.",
+  "reFlyStripDraw": "Drawn re-flight for Group {group}",
+  "reFlyStripIncludes": "{count, plural, =1{Includes 1 re-flight} other{Includes {count} re-flights}}",
+  "reFlyStripReason": "Reason: {reason}",
+  "reFlyStripWhole": "Whole-group re-fly of Group {group}",
   "reFlyTryAgain": "Try again",
   "reFlyUnavailableTitle": "This group can’t be re-flown",
   "reFlyUnreachableBody": "{reason} Your choices are kept. Try again.",

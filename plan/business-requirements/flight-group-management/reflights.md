@@ -20,6 +20,8 @@ A re-flight is finalized automatically once all of its flights are official (an 
 
 Cancelling looks like an undo. The re-flight group disappears from the scoring page and the matrix, and the original flights return to normal. The re-flight row is kept with the status `Cancelled` and is ignored everywhere: in results, standings, completeness checks and publication of groups. The row stays available to the audit history and to the detail view (see Display of Re-Flight).
 
+In the contest app a re-flight group is cancelled from its group menu. A move has no group of its own, so it is cancelled from the moved pilot's row, either the original or the one in the destination group. The app has no score-correction flow yet, so it does not offer to cancel a re-flight once a flight of it has a score.
+
 ### Placement of re-flight groups
 
 A re-flight group is named for its source group and its re-flight number, for example "Group B, Re-Flight 1".

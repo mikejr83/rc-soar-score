@@ -59,13 +59,16 @@ class RetireImpact {
         for (final group in data.groupNumbers(round))
           ...data.rowsOf(round, group),
       ];
-      final before = rows.where((r) => !r.isMissed).length;
+      final before = rows.where((r) => r.isCounted).length;
       final own = rows
           .where((r) => r.pilot.participationId == row.pilot.participationId)
           .toList();
       var after = before;
       for (final flight in own) {
-        if (flight.countsAsScored) {
+        if (flight.isExcused) {
+          // A re-flight was granted for it: it is not counted either way.
+          continue;
+        } else if (flight.countsAsScored) {
           kept++;
         } else if (reinstating) {
           if (flight.isMissed) after++;

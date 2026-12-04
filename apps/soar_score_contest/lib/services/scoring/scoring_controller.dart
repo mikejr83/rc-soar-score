@@ -1580,7 +1580,7 @@ class ScoringController extends ChangeNotifier {
 
   void runCheck() {
     final inputs = <CheckInput>[];
-    for (final row in rows.where((r) => !r.isMissed)) {
+    for (final row in rows.where((r) => r.isCounted)) {
       final draft = _drafts[row.id];
       final components = draft?.components ?? row.formComponents;
       // A waiting submission with no values (its attempt not loaded) is not

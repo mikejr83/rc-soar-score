@@ -7262,6 +7262,71 @@ abstract class AppLocalizations {
   /// **'Back to scoring'**
   String get reFlyBack;
 
+  /// Re-flight block for a pilot who keeps the better of two scores.
+  ///
+  /// In en, this message translates to:
+  /// **'{pilot} also flies in {name}. The better of the two scores is the round {round} score.'**
+  String reFlyBandBetterText(String pilot, String name, int round);
+
+  /// Title of the re-flight block for a pilot who keeps the better score.
+  ///
+  /// In en, this message translates to:
+  /// **'Better of two flights'**
+  String get reFlyBandBetterTitle;
+
+  /// A flight that supplies the round score.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts'**
+  String get reFlyBandCounts;
+
+  /// Re-flight block on the flight a pilot was granted.
+  ///
+  /// In en, this message translates to:
+  /// **'This flight is {pilot}’s round {round} score. The {other} flight doesn’t count.'**
+  String reFlyBandFlightText(String pilot, int round, String other);
+
+  /// Button that opens the group a claimant flies in.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to {name}'**
+  String reFlyBandGo(String name);
+
+  /// Title of the re-flight block for a pilot granted a re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-Flight granted'**
+  String get reFlyBandGrantedTitle;
+
+  /// A flight that does not supply the round score.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted'**
+  String get reFlyBandNotCounted;
+
+  /// A flight of a re-flight without a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Not flown yet'**
+  String get reFlyBandNotFlown;
+
+  /// Re-flight block on a claimant’s original row.
+  ///
+  /// In en, this message translates to:
+  /// **'{pilot} flies again in {where}. That flight is the round {round} score; this {here} flight doesn’t count.'**
+  String reFlyBandOriginalText(
+    String pilot,
+    String where,
+    int round,
+    String here,
+  );
+
+  /// A flown flight whose comparison waits for the other.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get reFlyBandWaiting;
+
   /// Why Create group is disabled when no pilot is granted the re-flight.
   ///
   /// In en, this message translates to:
@@ -7273,6 +7338,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a reason.'**
   String get reFlyBlockedNoReason;
+
+  /// Button that cancels the re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel re-flight'**
+  String get reFlyCancelConfirm;
+
+  /// Message after a re-flight is cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cancelled. Original scores count.'**
+  String reFlyCancelDone(String name);
+
+  /// Title shown when cancelling a re-flight fails.
+  ///
+  /// In en, this message translates to:
+  /// **'The re-flight wasn’t cancelled'**
+  String get reFlyCancelFailedTitle;
+
+  /// What cancelling a re-flight group does. The name is such as "Group B, Re-Flight 1".
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is cancelled and its group disappears. Each pilot’s original score counts again. The cancellation is kept in the history.'**
+  String reFlyCancelGroupBody(String name);
+
+  /// Closes the cancel dialog without cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep re-flight'**
+  String get reFlyCancelKeep;
+
+  /// Menu item that cancels a re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel re-flight…'**
+  String get reFlyCancelMenu;
+
+  /// What cancelling a re-flight by moving a pilot does.
+  ///
+  /// In en, this message translates to:
+  /// **'{pilot}’s move to Group {group} is cancelled and that flight disappears. The original flight counts again. The cancellation is kept in the history.'**
+  String reFlyCancelMoveBody(String pilot, String group);
+
+  /// Why Cancel re-flight is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Finalized re-flights can’t be cancelled here'**
+  String get reFlyCancelNoteFinalized;
+
+  /// Why Cancel re-flight is off.
+  ///
+  /// In en, this message translates to:
+  /// **'A later re-flight follows. Cancel that one first'**
+  String get reFlyCancelNoteFollowUp;
+
+  /// Why Cancel re-flight is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Scores are entered in this re-flight'**
+  String get reFlyCancelNoteScores;
+
+  /// Said while a cancellation waits for its answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Still cancelling the re-flight.'**
+  String get reFlyCancelPending;
+
+  /// Reason stored with a cancelled re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-flight cancelled'**
+  String get reFlyCancelReason;
+
+  /// Title of the dialog that confirms cancelling a re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this re-flight?'**
+  String get reFlyCancelTitle;
+
+  /// Chip of a re-flight group whose flights are all official.
+  ///
+  /// In en, this message translates to:
+  /// **'Finalized'**
+  String get reFlyChipFinalized;
+
+  /// Chip of a re-flight group that is not yet ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Being arranged'**
+  String get reFlyChipPending;
+
+  /// Chip of a re-flight group that waits to be flown.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to fly'**
+  String get reFlyChipReady;
+
+  /// Label of the check beside the score that counts.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts as the round score'**
+  String get reFlyCountsSemantic;
 
   /// Button that creates the re-flight group.
   ///
@@ -7790,6 +7957,18 @@ abstract class AppLocalizations {
   /// **'Loading the group…'**
   String get reFlyLoading;
 
+  /// Under a pilot in a re-flight group who keeps the better of two scores.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted · best of 2'**
+  String get reFlyMarkAccepted;
+
+  /// Under a pilot in a re-flight group who was granted the re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-Flight granted'**
+  String get reFlyMarkGranted;
+
   /// Body of the move dialog. The name is the pilot.
   ///
   /// In en, this message translates to:
@@ -7988,11 +8167,29 @@ abstract class AppLocalizations {
   /// **'Retired, so no re-flight can be granted'**
   String get reFlyRetiredNote;
 
+  /// On a claimant’s original row: the re-flight group they fly in.
+  ///
+  /// In en, this message translates to:
+  /// **'Flies in {name}'**
+  String reFlyRowFliesIn(String name);
+
+  /// On a moved claimant’s original row.
+  ///
+  /// In en, this message translates to:
+  /// **'Flies in Group {group} in this round'**
+  String reFlyRowFliesInRound(String group);
+
   /// Item of a pilot row menu on the scoring page that starts awarding that pilot a re-flight.
   ///
   /// In en, this message translates to:
   /// **'Select for Re-flight…'**
   String get reFlyRowMenu;
+
+  /// Tooltip on a claimant’s original row.
+  ///
+  /// In en, this message translates to:
+  /// **'Not editable here'**
+  String get reFlyRowNotEditable;
 
   /// Note under the disabled item when another flight already re-flies this one.
   ///
@@ -8029,6 +8226,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The pilot is still being moved. Wait for it to finish.'**
   String get reFlyStillMoving;
+
+  /// Status line of a re-flight group put together by a draw.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawn re-flight for Group {group}'**
+  String reFlyStripDraw(String group);
+
+  /// Status line of a regular group that pilots were moved into for a re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Includes 1 re-flight} other{Includes {count} re-flights}}'**
+  String reFlyStripIncludes(int count);
+
+  /// The reason a re-flight was awarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String reFlyStripReason(String reason);
+
+  /// Status line of a re-flight group that re-flies a whole group.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole-group re-fly of Group {group}'**
+  String reFlyStripWhole(String group);
 
   /// Banner button that sends the create request again.
   ///

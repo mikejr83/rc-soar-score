@@ -5046,11 +5046,114 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reFlyBack => 'Volver a puntuación';
 
   @override
+  String reFlyBandBetterText(String pilot, String name, int round) {
+    return '$pilot también vuela en $name. La mejor de las dos puntuaciones es la de la ronda $round.';
+  }
+
+  @override
+  String get reFlyBandBetterTitle => 'El mejor de dos vuelos';
+
+  @override
+  String get reFlyBandCounts => 'Cuenta';
+
+  @override
+  String reFlyBandFlightText(String pilot, int round, String other) {
+    return 'Este vuelo es la puntuación de $pilot en la ronda $round. El vuelo de $other no cuenta.';
+  }
+
+  @override
+  String reFlyBandGo(String name) {
+    return 'Ir a $name';
+  }
+
+  @override
+  String get reFlyBandGrantedTitle => 'Re-vuelo concedido';
+
+  @override
+  String get reFlyBandNotCounted => 'No cuenta';
+
+  @override
+  String get reFlyBandNotFlown => 'Aún no volado';
+
+  @override
+  String reFlyBandOriginalText(
+    String pilot,
+    String where,
+    int round,
+    String here,
+  ) {
+    return '$pilot vuelve a volar en $where. Ese vuelo es la puntuación de la ronda $round; este vuelo de $here no cuenta.';
+  }
+
+  @override
+  String get reFlyBandWaiting => 'Pendiente';
+
+  @override
   String get reFlyBlockedNoGrant =>
       'Active \'Re-vuelo concedido\' para al menos un piloto.';
 
   @override
   String get reFlyBlockedNoReason => 'Introduzca un motivo.';
+
+  @override
+  String get reFlyCancelConfirm => 'Cancelar re-vuelo';
+
+  @override
+  String reFlyCancelDone(String name) {
+    return '$name cancelado. Cuentan las puntuaciones originales.';
+  }
+
+  @override
+  String get reFlyCancelFailedTitle => 'El re-vuelo no se canceló';
+
+  @override
+  String reFlyCancelGroupBody(String name) {
+    return '$name se cancela y su grupo desaparece. Vuelve a contar la puntuación original de cada piloto. La cancelación queda en el historial.';
+  }
+
+  @override
+  String get reFlyCancelKeep => 'Mantener re-vuelo';
+
+  @override
+  String get reFlyCancelMenu => 'Cancelar re-vuelo…';
+
+  @override
+  String reFlyCancelMoveBody(String pilot, String group) {
+    return 'Se cancela el traslado de $pilot al grupo $group y ese vuelo desaparece. Vuelve a contar el vuelo original. La cancelación queda en el historial.';
+  }
+
+  @override
+  String get reFlyCancelNoteFinalized =>
+      'Los re-vuelos finalizados no se pueden cancelar aquí';
+
+  @override
+  String get reFlyCancelNoteFollowUp =>
+      'Hay un re-vuelo posterior. Cancélelo primero';
+
+  @override
+  String get reFlyCancelNoteScores =>
+      'Hay puntuaciones registradas en este re-vuelo';
+
+  @override
+  String get reFlyCancelPending => 'El re-vuelo todavía se está cancelando.';
+
+  @override
+  String get reFlyCancelReason => 'Re-vuelo cancelado';
+
+  @override
+  String get reFlyCancelTitle => '¿Cancelar este re-vuelo?';
+
+  @override
+  String get reFlyChipFinalized => 'Finalizado';
+
+  @override
+  String get reFlyChipPending => 'En preparación';
+
+  @override
+  String get reFlyChipReady => 'Listo para volar';
+
+  @override
+  String get reFlyCountsSemantic => 'Cuenta como puntuación de la ronda';
 
   @override
   String get reFlyCreate => 'Crear grupo';
@@ -5388,6 +5491,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reFlyLoading => 'Cargando el grupo…';
 
   @override
+  String get reFlyMarkAccepted => 'Aceptado · la mejor de 2';
+
+  @override
+  String get reFlyMarkGranted => 'Re-vuelo concedido';
+
+  @override
   String reFlyMoveBody(String name, int round) {
     return '$name volverá a volar en el grupo que elijas, dentro de la ronda $round. Solo se listan los grupos que no han volado.';
   }
@@ -5516,7 +5625,20 @@ class AppLocalizationsEs extends AppLocalizations {
       'Retirado, por lo que no se puede conceder re-vuelo';
 
   @override
+  String reFlyRowFliesIn(String name) {
+    return 'Vuela en $name';
+  }
+
+  @override
+  String reFlyRowFliesInRound(String group) {
+    return 'Vuela en el grupo $group en esta ronda';
+  }
+
+  @override
   String get reFlyRowMenu => 'Seleccionar para re-vuelo…';
+
+  @override
+  String get reFlyRowNotEditable => 'No se puede editar aquí';
 
   @override
   String get reFlyRowNoteGranted => 'Re-vuelo ya concedido';
@@ -5539,6 +5661,32 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reFlyStillMoving =>
       'El piloto aún está siendo movido. Espera a que termine.';
+
+  @override
+  String reFlyStripDraw(String group) {
+    return 'Re-vuelo sorteado del grupo $group';
+  }
+
+  @override
+  String reFlyStripIncludes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Incluye $count re-vuelos',
+      one: 'Incluye 1 re-vuelo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reFlyStripReason(String reason) {
+    return 'Motivo: $reason';
+  }
+
+  @override
+  String reFlyStripWhole(String group) {
+    return 'Re-vuelo de todo el grupo $group';
+  }
 
   @override
   String get reFlyTryAgain => 'Intentar de nuevo';

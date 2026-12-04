@@ -4999,11 +4999,113 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reFlyBack => 'Back to scoring';
 
   @override
+  String reFlyBandBetterText(String pilot, String name, int round) {
+    return '$pilot also flies in $name. The better of the two scores is the round $round score.';
+  }
+
+  @override
+  String get reFlyBandBetterTitle => 'Better of two flights';
+
+  @override
+  String get reFlyBandCounts => 'Counts';
+
+  @override
+  String reFlyBandFlightText(String pilot, int round, String other) {
+    return 'This flight is $pilot’s round $round score. The $other flight doesn’t count.';
+  }
+
+  @override
+  String reFlyBandGo(String name) {
+    return 'Go to $name';
+  }
+
+  @override
+  String get reFlyBandGrantedTitle => 'Re-Flight granted';
+
+  @override
+  String get reFlyBandNotCounted => 'Not counted';
+
+  @override
+  String get reFlyBandNotFlown => 'Not flown yet';
+
+  @override
+  String reFlyBandOriginalText(
+    String pilot,
+    String where,
+    int round,
+    String here,
+  ) {
+    return '$pilot flies again in $where. That flight is the round $round score; this $here flight doesn’t count.';
+  }
+
+  @override
+  String get reFlyBandWaiting => 'Waiting';
+
+  @override
   String get reFlyBlockedNoGrant =>
       'Turn on Re-Flight granted for at least one pilot.';
 
   @override
   String get reFlyBlockedNoReason => 'Enter a reason.';
+
+  @override
+  String get reFlyCancelConfirm => 'Cancel re-flight';
+
+  @override
+  String reFlyCancelDone(String name) {
+    return '$name cancelled. Original scores count.';
+  }
+
+  @override
+  String get reFlyCancelFailedTitle => 'The re-flight wasn’t cancelled';
+
+  @override
+  String reFlyCancelGroupBody(String name) {
+    return '$name is cancelled and its group disappears. Each pilot’s original score counts again. The cancellation is kept in the history.';
+  }
+
+  @override
+  String get reFlyCancelKeep => 'Keep re-flight';
+
+  @override
+  String get reFlyCancelMenu => 'Cancel re-flight…';
+
+  @override
+  String reFlyCancelMoveBody(String pilot, String group) {
+    return '$pilot’s move to Group $group is cancelled and that flight disappears. The original flight counts again. The cancellation is kept in the history.';
+  }
+
+  @override
+  String get reFlyCancelNoteFinalized =>
+      'Finalized re-flights can’t be cancelled here';
+
+  @override
+  String get reFlyCancelNoteFollowUp =>
+      'A later re-flight follows. Cancel that one first';
+
+  @override
+  String get reFlyCancelNoteScores => 'Scores are entered in this re-flight';
+
+  @override
+  String get reFlyCancelPending => 'Still cancelling the re-flight.';
+
+  @override
+  String get reFlyCancelReason => 'Re-flight cancelled';
+
+  @override
+  String get reFlyCancelTitle => 'Cancel this re-flight?';
+
+  @override
+  String get reFlyChipFinalized => 'Finalized';
+
+  @override
+  String get reFlyChipPending => 'Being arranged';
+
+  @override
+  String get reFlyChipReady => 'Ready to fly';
+
+  @override
+  String get reFlyCountsSemantic => 'Counts as the round score';
 
   @override
   String get reFlyCreate => 'Create group';
@@ -5338,6 +5440,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reFlyLoading => 'Loading the group…';
 
   @override
+  String get reFlyMarkAccepted => 'Accepted · best of 2';
+
+  @override
+  String get reFlyMarkGranted => 'Re-Flight granted';
+
+  @override
   String reFlyMoveBody(String name, int round) {
     return '$name will fly again in the group you choose, within round $round. Only groups that haven’t flown are listed.';
   }
@@ -5463,7 +5571,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reFlyRetiredNote => 'Retired, so no re-flight can be granted';
 
   @override
+  String reFlyRowFliesIn(String name) {
+    return 'Flies in $name';
+  }
+
+  @override
+  String reFlyRowFliesInRound(String group) {
+    return 'Flies in Group $group in this round';
+  }
+
+  @override
   String get reFlyRowMenu => 'Select for Re-flight…';
+
+  @override
+  String get reFlyRowNotEditable => 'Not editable here';
 
   @override
   String get reFlyRowNoteGranted => 'Re-Flight already granted';
@@ -5485,6 +5606,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reFlyStillMoving =>
       'The pilot is still being moved. Wait for it to finish.';
+
+  @override
+  String reFlyStripDraw(String group) {
+    return 'Drawn re-flight for Group $group';
+  }
+
+  @override
+  String reFlyStripIncludes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Includes $count re-flights',
+      one: 'Includes 1 re-flight',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reFlyStripReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String reFlyStripWhole(String group) {
+    return 'Whole-group re-fly of Group $group';
+  }
 
   @override
   String get reFlyTryAgain => 'Try again';

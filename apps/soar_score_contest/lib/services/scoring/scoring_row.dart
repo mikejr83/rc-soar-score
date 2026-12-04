@@ -2,6 +2,7 @@ import 'package:soar_score_core/soar_score_core.dart';
 
 import '../matrix/matrix_pilot.dart';
 import '../matrix/team_marker.dart';
+import 're_flight_link.dart';
 import 're_flight_row.dart';
 
 /// How far one pilot's flight in a group has come.
@@ -31,6 +32,7 @@ class ScoringRow {
     this.team,
     this.result,
     this.reFlight,
+    this.link,
     this.locked = false,
     this.retired = false,
   });
@@ -48,6 +50,10 @@ class ScoringRow {
   /// What the round's re-flights say about this row; `null` when the pilot
   /// has none in this round.
   final ReFlightRowFacts? reFlight;
+
+  /// The re-flight this flight takes part in, as the matrix has it; `null`
+  /// for a flight no re-flight touches.
+  final ReFlightLink? link;
 
   /// True when a lock above the score applies (group, round).
   final bool locked;
@@ -120,6 +126,17 @@ class ScoringRow {
   /// Follows the server's count, so a pending submission still counts.
   bool get isMissed => retired && !countsAsScored;
 
+  /// Whether the pilot was granted a re-flight of this flight, so it is no
+  /// longer theirs to score.
+  bool get isClaimedOriginal => link?.role == ReFlightRole.claimedOriginal;
+
+  /// A claimed original without a score: nothing waits for it, as the
+  /// server's round progress has it.
+  bool get isExcused => isClaimedOriginal && !countsAsScored;
+
+  /// Whether the flight belongs in the counts of a group or round.
+  bool get isCounted => !isMissed && !isExcused;
+
   RowStatus get status {
     if (isMissed) return RowStatus.retired;
     if (isLocked) return RowStatus.locked;
@@ -161,6 +178,7 @@ class ScoringRow {
     slot: slot,
     team: team,
     result: result,
+    link: link,
     locked: locked,
     retired: retired,
   );
