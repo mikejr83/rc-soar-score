@@ -461,5 +461,112 @@
         "description": "Fragen, Fehler und Funktionswünsche."
       }
     }
+  },
+  "contestWorkspace": {
+    "title": "Turnier-Arbeitsbereich",
+    "description": "Referenzdokumentation zur Turnier-Arbeitsbereich-Seite.",
+    "eyebrow": "<b>Leiter</b> · Referenz",
+    "lede": "Der Turnier-Arbeitsbereich ist die Seite, auf der du landest, wann immer du ein Turnier öffnest. Sie zeigt auf einen Blick, wo das Turnier steht, weist darauf hin, was als Nächstes zu tun ist, und enthält die Steuerungen, die das Turnier vorantreiben – so kannst du es von einem Bildschirm aus führen.",
+    "page": {
+      "title": "Die Seite",
+      "intro": "Bei einem Segelflugturnier ist viel los, und als Turnierleiter musst du gleichzeitig an mehreren Orten sein. Der Arbeitsbereich bündelt die relevanten Informationen und Werkzeuge in Karten auf einem Bildschirm: was vor dem Start deine Aufmerksamkeit braucht, welche Runden bewertet wurden und welche Aktionen den Zustand des Turniers ändern.",
+      "columns": "Die Karten stehen in zwei Spalten. Die Hauptspalte beschreibt das Turnier im aktuellen Zustand; die Seitenleiste trägt die Turniersteuerungen und die Turnierdaten. Die Seite ordnet sich um, je nachdem, wo das Turnier in seinem Lebenszyklus ist. Vor der ersten Runde befindet sich eine Aufbaucheckliste auf der Seite; sobald der Turnier läuft, wird sie durch eine Aufmerksamkeitsliste ersetzt; und sobald die Flugmatrix existiert, erscheint eine Kartenansicht des Rundenfortschritts.",
+      "leftRail": "Im Gegensatz zur linken Leiste listet der Arbeitsbereich die Seiten der App nicht auf. Jeder Link sitzt neben der Tatsache, auf die er wirkt – eine Checklistenzeile, ein Rundentile, ein Aufmerksamkeitspunkt – so gehst du vom Hinschauen zum Beheben, ohne erst suchen zu müssen, wo etwas liegt.",
+      "mainFigure": {
+        "caption": "Die Turnier-Arbeitsbereich-Seite eines laufenden Turniers: die Karten Nächster Schritt, Piloten-Einladungen, Aufmerksamkeit nötig und Rundenfortschritt in der Hauptspalte, mit der Statuskarte und den Turniersteuerungen in der Seitenleiste.",
+        "alt": "Der Arbeitsbereich eines laufenden Turniers."
+      },
+      "wizard": "Der „Neues-Turnier-Assistent“ führt dich durch die Grundkonfiguration und lässt dich auf der Konfigurationsseite. Danach ist der Arbeitsbereich der Ort, an dem du immer landest, wenn du ein Turnier öffnest – vor der ersten Runde, während es läuft und nach dem Abschluss."
+    },
+    "sections": {
+      "title": "Abschnitte",
+      "intro": "Jede Karte hat eine Aufgabe. Hier sind sie, beginnend von der Seitenoberkante."
+    },
+    "nextStep": {
+      "title": "Nächster Schritt",
+      "intro": "Die erste Karte der Seite ermittelt die eine Sache, die der Turnier gerade braucht, und bietet ihren Button an, damit du es nicht selbst herausfinden musst.",
+      "before": "Bevor der Turnier startet, führt sie dich der Reihe nach durch den Aufbau: die Konfiguration abschließen, mindestens zwei wertende Piloten hinzufügen, die Flugmatrix zeichnen und dann die Wertung öffnen. Ändere du die Konfiguration, nachdem die Matrix gezeichnet wurde, wechselt die Karte zum erneuten Zeichnen und teilt mit, was sich seit der Auslosung geändert hat.",
+      "running": "Während das Turnier läuft, zeigt sie auf die Gruppe, die als Nächstes zu werten ist, und öffnet darauf die Wertungsseite. Sobald alle Wertungen erfasst sind, schlägt sie vor, das Turnier abzuschließen; und wenn die Wertung 48 Stunden ruhig bleibt, erinnert sie dich. Eine mit „Noch nicht“ zurückgewiesene Vorschlag bleibt zurückgewiesen, bis die nächste Wertung eintrifft.",
+      "complete": "Nachdem der Turnier abgeschlossen ist, zeigt die Karte, was bleibt: die Ergebnisse veröffentlichen oder die Berichte öffnen.",
+      "figure": {
+        "caption": "Die Nächste-Schritt-Karte bei einem Turnier mit mehreren offenen Punkten zugleich; sie hebt die einzelne Aktion hervor, die als Nächstes erfolgen sollte.",
+        "alt": "Die Nächste-Schritt-Karte, die auf die Gruppe zeigt, die als Nächstes zu werten ist."
+      }
+    },
+    "setupChecklist": {
+      "title": "Aufbaucheckliste",
+      "intro": "Während der Turnier noch aufgebaut wird, erfasst die Aufbaucheckliste die vier Dinge, die vor der ersten Runde stimmen müssen: eine gespeicherte und gültige Konfiguration, die gewählte Disziplin und Landetabelle, mindestens zwei wertende Piloten und die gezeichnete Flugmatrix.",
+      "rows": "Jede Zeile verlinkt die Seite, die sie abschließt, und die Karte führt eine laufende Zählung, bis jede Pflichtzeile erledigt ist. Optionale Zeilen – Teilnehmernummern, Veröffentlichung und Wertungszugang – erscheinen, wenn sie zutreffen, und sind als nicht erforderlich zum Führen des Turniers markiert.",
+      "figure": {
+        "caption": "Die Aufbaucheckliste während des Aufbaus, mit einigen erledigten Pflichtzeilen und dem restlichen offenen.",
+        "alt": "Der Arbeitsbereich eines Turniers im Aufbau, mit der Aufbaucheckliste drei von vier Punkten erledigt."
+      }
+    },
+    "pilotInvitations": {
+      "title": "Piloten-Einladungen",
+      "send": "Mit dieser Karte kannst du Piloten einladen, ihre eigenen Wertungen einzugeben. <strong>Einladungen senden</strong> erstellt einen persönlichen Link für jeden Piloten, der noch keinen hat, und per e-Mail an die Piloten mit hinterlegter Adresse. Die Karte zeigt, wie viele Piloten abgedeckt sind, und sobald alle einen Link haben, sendet derselbe Button erneut an alle.",
+      "openCards": "<strong>Pilotenkarten öffnen</strong> springt direkt zum Pilotenwertungsbericht. Du kannst für jeden Piloten eine Wertungskarte mit QR-Code drucken, die ihn zur Selbstwertungsseite des Turniers führt.",
+      "callout": {
+        "label": "Online-Zugang erforderlich",
+        "text": "Das Senden der Einladungen und die QR-Code-Links zur Selbstwertungsseite brauchen eine Internetverbindung. Ohne diese ist der Senden-Button nicht verfügbar und erklärt warum. Bereits ausgestellte Links lassen sich weiterhin drucken."
+      },
+      "figure": {
+        "caption": "Die Piloten-Einladungen-Karte, die zeigt, wie viele Piloten einen Link haben, mit den Buttons Senden und Pilotenkarten öffnen.",
+        "alt": "Die Piloten-Einladungen-Karte mit ihren Buttons Senden und Pilotenkarten öffnen."
+      }
+    },
+    "needsAttention": {
+      "title": "Aufmerksamkeit nötig",
+      "intro": "Während der Turnier läuft, listet diese Karte, was einen Blick braucht – vorerst die Gruppen mit fehlenden Wertungen. Jede Zeile verlinkt die Wertungsseite auf der Runde mit der Lücke, damit du es in einem Schritt behebst. Ist die Liste leer, teilt die Karte das mit: Jede beendete Runde hat alle ihre Wertungen.",
+      "finished": "Eine Runde gilt als beendet, sobald eine spätere Runde eine Wertung hat. Bis dahin sind Lücken in der gerade geflogenen Runde normal – Piloten, die gerade gelandet sind, haben evtl. noch nichts eingegeben –, daher vermerkt sie die Rundenfortschrittskarte statt dieser Liste.",
+      "complete": "Sind nach dem Abschluss des Turniers noch Punkte offen, kehrt dieselbe Karte auf die Seite zurück, damit nichts verloren geht.",
+      "figure": {
+        "caption": "Die Aufmerksamkeit-nötig-Karte, die die Runden mit fehlenden Wertungen auflistet.",
+        "alt": "Die Aufmerksamkeit-nötig-Karte, die fehlende Wertungen in einer beendeten Runde auflistet."
+      }
+    },
+    "roundProgress": {
+      "title": "Rundenfortschritt",
+      "body": "Sobald die Flugmatrix existiert, zeigt die Rundenfortschrittskarte jede Runde des Turniers und wie weit ihre Wertung fortgeschritten ist. Ein Tippen auf eine Runde öffnet die Wertungsseite auf dieser Runde.",
+      "figure": {
+        "caption": "Die Rundenfortschrittskarte eines laufenden Turniers, ein Tile pro Runde.",
+        "alt": "Die Rundenfortschrittskarte mit einem Tile pro Runde."
+      }
+    },
+    "contestControls": {
+      "title": "Turniersteuerungen",
+      "intro": "Die Seitenleiste beginnt mit der Statuskarte und den Steuerungskarten. Die Statuskarte listet die Zustandswerte des Turniers auf – Lebenszyklus, Teilnehmerwertung, Verwaltung, Veröffentlichung, Ergebnissperre und das lokale Archiv –, jeder mit eigener Beschriftung, damit keiner aus einer anderen abgeleitet werden muss. Die Zustandswerte im App-Kopf funktionieren gleich: Auf dieser Seite scrollen sie zur passenden Steuerung und heben sie hervor; von jeder anderen Turnierseite öffnen sie den Arbeitsbereich auf dieser Steuerung.",
+      "actions": "Die Steuerungskarten sind die Zustandsaktionen des Turniers, in der Reihenfolge, in der die Seite sie beim Laufen zeigt:",
+      "lifecycle": "<strong>Lebenszyklus.</strong> Die Phase, in der sich der Turnier befindet, von Erzeugt bis Abgeschlossen, und der Button, der sie ändert. Ein Turnier beginnt mit seiner ersten offiziellen Wertung zu laufen, und während es läuft bietet die Karte <strong>Turnier abschließen</strong>. Vor dem Abschluss zeigt sie, was noch offen ist – fehlende Wertungen und nicht geflogene Runden –, und der Abschluss schließt die Teilnehmerwertung.",
+      "participantScoring": "<strong>Teilnehmerwertung.</strong> Öffnet oder schließt den Zugang, der es Piloten und Helfern erlaubt, ihre eigenen Wertungen über die Selbstwertungs-App einzugeben. Sie ist unabhängig vom Lebenszyklus, du kannst sie also schließen, während der Turnier noch läuft.",
+      "overallResults": "<strong>Gesamtergebnisse.</strong> Zeigt oder blendet die Gesamtwertungen und das Placing in den veröffentlichten Ergebnissen aus. Das Ausblenden ist zeitlich begrenzt: Die Karte zeigt, wie lange es läuft, und wird von selbst wieder sichtbar, wenn es endet.",
+      "administration": "<strong>Verwaltung.</strong> Sperrt oder entsperrt die Verwaltung. Sperren blockiert Änderungen an Konfiguration, Teilnehmern, Matrix und Wertungen – eine Absicherung gegen versehentliche Änderungen bei einem großen Turnier –, und die Bestätigung nennt, was das Sperren blockieren wird.",
+      "publication": "<strong>Veröffentlichung.</strong> Zeigt, wie das Turnier veröffentlicht ist und wann es zuletzt veröffentlicht wurde, zusammen mit der Richtlinie für öffentliche Aktualisierungen. Sie bietet die Aktionen Veröffentlichen und Sichtbarkeit sowie einen Link zur Konfigurationsseite, um die Richtlinie zu ändern.",
+      "archive": "<strong>Archiv.</strong> Räumt die lokale Kopie der Turnierdaten auf dieser Installation beiseite, ohne sie zu löschen.",
+      "callout": {
+        "label": "Demnächst",
+        "text": "Die Archivierung ist noch nicht verfügbar, daher ist der Button auf der Karte deaktiviert, bis sie da ist."
+      },
+      "figure": {
+        "caption": "Die Statuskarte und die Steuerungskarten des Turniers in der Seitenleiste.",
+        "alt": "Die Statuskarte und die Steuerungskarten des Turniers."
+      }
+    },
+    "contestFacts": {
+      "title": "Turnierdaten",
+      "body": "Unter den Steuerungen hält die Turnierdaten-Karte die identifizierenden Angaben des Turniers – Daten, Zeitzone, Ausrichter und Ort – als schnelle Referenz, während du arbeitest, auf dem Bildschirm."
+    },
+    "recentActivity": {
+      "title": "Letzte Aktivitäten",
+      "body": "Die Letzte-Aktivitäten-Karte zeigt die jüngsten Änderungen am Turnier und deren Herkunft, mit einem Link zur vollständigen Aktivitätsseite für die komplette Historie."
+    },
+    "completedCallout": {
+      "label": "Abgeschlossene Turniere",
+      "text": "Wenn ein Turnier abgeschlossen ist, wird der Arbeitsbereich schreibgeschützt. Die Karten bleiben als Referenz auf der Seite, und die verbleibenden Aktionen sind genehmigte Wertungskorrekturen und die Veröffentlichung."
+    },
+    "keepReading": {
+      "title": "Weiterlesen",
+      "body": "Der Arbeitsbereich verlinkt dich mit den meisten Arbeiten, aber diese Anleitungen gehen tiefer: <advancedConfiguration>Erweiterte Turnierkonfiguration</advancedConfiguration> für die Einstellungen, die die Checkliste prüft, <matrix>Turniermatrix</matrix> zum Zeichnen der Flugmatrix, <scoring>Wertung</scoring> zum Eintragen und Prüfen von Wertungen und <helpScore>Hilf mir, meine Wertung einzutragen</helpScore> für die Pilotenansicht des Vfluges eintragens."
+    }
   }
 }

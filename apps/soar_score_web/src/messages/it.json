@@ -461,5 +461,112 @@
         "description": "Domande, errori e richieste di funzionalità."
       }
     }
+  },
+  "contestWorkspace": {
+    "title": "Area di lavoro della competizione",
+    "description": "Documentazione di riferimento sulla pagina dell'area di lavoro della competizione.",
+    "eyebrow": "<b>Dirigente</b> · Riferimento",
+    "lede": "L'area di lavoro della competizione è la pagina su cui arrivi ogni volta che apri una competizione. Mostra a colpo d'occhio in che stato è la competizione, ti indica cosa fare dopo e contiene i comandi che la fanno avanzare, così puoi gestirla da un solo schermo.",
+    "page": {
+      "title": "La pagina",
+      "intro": "In una competizione di planeo succedono molte cose e, come dirigente, devi essere in più posti alla volta. L'area di lavoro riunisce in schede su un solo schermo le informazioni e gli strumenti che contano: cosa richiede la tua attenzione prima dell'inizio, quali manches sono state valutate e le azioni che cambiano lo stato della competizione.",
+      "columns": "Le schede occupano due colonne. La colonna principale descrive la competizione in questo momento; la colonna laterale porta i comandi della competizione e i dati della competizione. La pagina si riorganizza man mano che la competizione attraversa il suo ciclo di vita. Prima della prima manche è presente una checklist di configurazione; una volta che la competizione è in corso, viene sostituita da una lista delle cose da fare; e una scheda di avanzamento delle manche appare non appena esiste la matrice di volo.",
+      "leftRail": "A differenza del pannello sinistro, l'area di lavoro non elenca le pagine dell'app. Ogni collegamento sta accanto al fatto su cui agisce — una riga della checklist, un riquadro di manche, un elemento da fare —, così passi dal vedere qualcosa al correggerlo senza cercare dove si trova.",
+      "mainFigure": {
+        "caption": "La pagina dell'area di lavoro di una competizione in corso: le schede Prossimo passo, Inviti ai piloti, Da tenere d'occhio e Avanzamento delle manche nella colonna principale, con la scheda di stato e i comandi della competizione nella colonna laterale.",
+        "alt": "L'area di lavoro di una competizione in corso."
+      },
+      "wizard": "L'\"Assistente di nuova competizione\" ti guida nella configurazione iniziale e ti lascia sulla pagina di configurazione. Dopo, l'area di lavoro è dove arrivi ogni volta che apri la competizione — prima della prima manche, mentre è in corso e dopo che è completa."
+    },
+    "sections": {
+      "title": "Sezioni",
+      "intro": "Ogni scheda ha un compito. Ecco, partendo dall'alto della pagina."
+    },
+    "nextStep": {
+      "title": "Prossimo passo",
+      "intro": "La prima scheda della pagina determina l'unica cosa di cui la competizione ha bisogno in questo momento e offre il suo pulsante, così non devi capirlo da solo.",
+      "before": "Prima che la competizione inizi, ti guida nella configurazione in ordine: completa la configurazione, aggiungi almeno due piloti valutabili, disegna la matrice di volo, poi apri la valutazione. Se modifichi la configurazione dopo che la matrice è stata disegnata, la scheda passa a ridisegnare la matrice e ti dice cosa è cambiato dal sorteggio.",
+      "running": "Mentre la competizione è in corso, punta al gruppo da valutare dopo e apre la pagina di Valutazione su di esso. Quando tutti i punteggi sono inseriti, suggerisce di completare la competizione e, se la valutazione resta ferma per 48 ore, te lo ricorda. Una suggerimento che respingi con \"Più tardi\" resta respinto fino all'arrivo del punteggio successivo.",
+      "complete": "Dopo che la competizione è completa, la scheda punta a ciò che rimane: pubblicare i risultati o aprire i rapporti.",
+      "figure": {
+        "caption": "La scheda Prossimo passo in una competizione con più cose aperte in contemporanea; evidenzia l'unica azione che dovrebbe accadere dopo.",
+        "alt": "La scheda Prossimo passo che punta al gruppo da valutare dopo."
+      }
+    },
+    "setupChecklist": {
+      "title": "Checklist di configurazione",
+      "intro": "Mentre la competizione è ancora in configurazione, la checklist di configurazione segue le quattro cose che devono essere pronte prima della prima manche: una configurazione salvata e valida, la disciplina e la tabella di atterraggio scelte, almeno due piloti valutabili e la matrice di volo disegnata.",
+      "rows": "Ogni riga collega alla pagina che la completa, e la scheda mantiene un conteggio in corso fino a quando ogni riga obbligatoria è fatta. Le righe facoltative — numeri dei partecipanti, pubblicazione e accesso alla valutazione — appaiono quando si applicano e sono marcate come non necessarie per gestire la competizione.",
+      "figure": {
+        "caption": "La checklist di configurazione a metà della configurazione, con alcune righe obbligatorie fatte e il resto ancora aperto.",
+        "alt": "L'area di lavoro di una competizione in configurazione, con la checklist di configurazione su tre righe di quattro fatte."
+      }
+    },
+    "pilotInvitations": {
+      "title": "Inviti ai piloti",
+      "send": "Questa scheda ti permette di invitare i piloti a inserire i propri punteggi. <strong>Invia gli inviti</strong> crea un collegamento personale per ogni pilota che non ne ha ancora e lo invia via e-mail ai piloti con un indirizzo in archivio. La scheda mostra quanti piloti sono coperti e, una volta che tutti hanno un collegamento, lo stesso pulsante riinvia a tutti.",
+      "openCards": "<strong>Apri le schede dei piloti</strong> va direttamente al rapporto delle schede di valutazione dei piloti. Puoi stampare per ogni pilota una scheda di valutazione con un codice QR che lo porta al sito di autovalutazione della competizione.",
+      "callout": {
+        "label": "Accesso online richiesto",
+        "text": "L'invio degli inviti e i collegamenti con codice QR al sito di autovalutazione richiedono una connessione a Internet. Senza di essa, il pulsante di invio non è disponibile e lo indica. I collegamenti già emessi si continuano a stampare."
+      },
+      "figure": {
+        "caption": "La scheda degli inviti ai piloti che mostra quanti piloti hanno un collegamento, con i pulsanti Invia e Apri le schede dei piloti.",
+        "alt": "La scheda degli inviti ai piloti con i suoi pulsanti Invia e Apri le schede dei piloti."
+      }
+    },
+    "needsAttention": {
+      "title": "Da tenere d'occhio",
+      "intro": "Mentre la competizione è in corso, questa scheda elenca ciò che richiede uno sguardo — per ora, i gruppi con punteggi mancanti. Ogni riga collega alla pagina di Valutazione sulla manche con il vuoto, così lo correggi in un passo. Quando la lista è vuota, la scheda lo dice: ogni manche terminata ha tutti i suoi punteggi.",
+      "finished": "Una manche conta come terminata una volta che una manche successiva ha un punteggio. Fino ad allora, i vuoti nella manche in corso sono normali — piloti che hanno appena atterrato potrebbero non aver ancora inserito —, quindi la scheda di avanzamento delle manche li annota invece di questa lista.",
+      "complete": "Se ci sono ancora elementi aperti dopo che la competizione è completa, la stessa scheda torna alla pagina perché nulla si perda.",
+      "figure": {
+        "caption": "La scheda Da tenere d'occhio che elenca le manche con punteggi mancanti.",
+        "alt": "La scheda Da tenere d'occhio che elenca punteggi mancanti in una manche terminata."
+      }
+    },
+    "roundProgress": {
+      "title": "Avanzamento delle manche",
+      "body": "Una volta che esiste la matrice di volo, la scheda di avanzamento delle manche mostra ogni manche della competizione e quanto è avanzata la sua valutazione. Toccare una manche apre la pagina di Valutazione su quella manche.",
+      "figure": {
+        "caption": "La scheda di avanzamento delle manche di una competizione in corso, un riquadro per manche.",
+        "alt": "La scheda di avanzamento delle manche con un riquadro per manche."
+      }
+    },
+    "contestControls": {
+      "title": "Comandi della competizione",
+      "intro": "La colonna laterale inizia con la scheda di stato e le schede di comando. La scheda di stato elenca i valori di stato della competizione — ciclo di vita, valutazione dei partecipanti, amministrazione, pubblicazione, nascondimento dei risultati e l'archivio locale —, ciascuno con la propria etichetta, così nessuno deve essere indovinato da un altro. I valori di stato nell'intestazione dell'app funzionano allo stesso modo: su questa pagina scorrono al comando corrispondente e lo evidenziano; da qualsiasi altra pagina della competizione aprono l'area di lavoro su quel comando.",
+      "actions": "Le schede di comando sono le azioni di stato della competizione, nell'ordine in cui la pagina le mostra mentre è in corso:",
+      "lifecycle": "<strong>Ciclo di vita.</strong> La fase in cui è la competizione, da Creata a Completata, e il pulsante che la cambia. Una competizione inizia a correre con il suo primo punteggio ufficiale e, mentre è in corso, la scheda offre <strong>Completa la competizione</strong>. Prima di completare, mostra ciò che è ancora aperto — punteggi mancanti e manche non volate —, e completare chiude la valutazione dei partecipanti.",
+      "participantScoring": "<strong>Valutazione dei partecipanti.</strong> Apre o chiude l'accesso che permette a piloti e aiutanti di inserire i propri punteggi tramite l'app di autovalutazione. È indipendente dal ciclo di vita, così puoi chiuderla mentre la competizione è ancora in corso.",
+      "overallResults": "<strong>Risultati complessivi.</strong> Mostra o nasconde i punteggi complessivi e la classifica nei risultati pubblicati. Il nascondimento è a tempo limitato: la scheda mostra quanto dura e torna di suo visibile quando termina.",
+      "administration": "<strong>Amministrazione.</strong> Blocca o sblocca l'amministrazione. Bloccare impedisce modifiche a configurazione, partecipanti, matrice e punteggi — una protezione contro modifiche accidentali in una competizione grande —, e la conferma nomina cosa il blocco bloccherà.",
+      "publication": "<strong>Pubblicazione.</strong> Mostra come è pubblicata la competizione e quando è stata pubblicata l'ultima volta, insieme alla politica di aggiornamento pubblico. Offre le azioni Pubblica e Visibilità, e un collegamento alla pagina di configurazione per cambiare la politica.",
+      "archive": "<strong>Archivio.</strong> Allontana la copia locale dei dati della competizione su questa installazione, senza cancellarla.",
+      "callout": {
+        "label": "In arrivo",
+        "text": "L'azione di archivio non è ancora disponibile, quindi il pulsante sulla scheda è disabilitato fino al suo arrivo."
+      },
+      "figure": {
+        "caption": "La scheda di stato e le schede di comando della competizione nella colonna laterale.",
+        "alt": "La scheda di stato e le schede di comando della competizione."
+      }
+    },
+    "contestFacts": {
+      "title": "Dati della competizione",
+      "body": "Sotto i comandi, la scheda dei dati della competizione mantiene a schermo i dettagli identificativi della competizione — date, fuso orario, ospitante e luogo —, come riferimento rapido mentre lavori."
+    },
+    "recentActivity": {
+      "title": "Attività recente",
+      "body": "La scheda di attività recente mostra gli ultimi cambiamenti della competizione e da dove provengono, con un collegamento alla pagina di attività completa per la storia completa."
+    },
+    "completedCallout": {
+      "label": "Competizioni completate",
+      "text": "Quando una competizione è completa, l'area di lavoro diventa di sola lettura. Le schede restano sulla pagina come riferimento, e le azioni rimanenti sono le correzioni di punteggio autorizzate e la pubblicazione."
+    },
+    "keepReading": {
+      "title": "Continua a leggere",
+      "body": "L'area di lavoro ti collega alla maggior parte del lavoro, ma queste guide vanno più a fondo: <advancedConfiguration>Configurazione avanzata della competizione</advancedConfiguration> per le impostazioni che la checklist verifica, <matrix>Matrice della competizione</matrix> per disegnare la matrice di volo, <scoring>Valutazione</scoring> per inserire e rivedere i punteggi, e <helpScore>Aiutami a inserire il mio punteggio</helpScore> per la parte del pilota nell'inserire un volo."
+    }
   }
 }

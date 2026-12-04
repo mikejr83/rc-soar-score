@@ -461,5 +461,112 @@
         "description": "Preguntas, errores y solicitudes de funciones."
       }
     }
+  },
+  "contestWorkspace": {
+    "title": "Espacio de trabajo del torneo",
+    "description": "Documentación de referencia sobre la página del espacio de trabajo del torneo.",
+    "eyebrow": "<b>Director</b> · Referencia",
+    "lede": "El espacio de trabajo del torneo es la página en la que llegas cada vez que abres un torneo. Muestra de un vistazo en qué situación se encuentra el torneo, te indica qué hacer a continuación y alberga los controles que lo avanzan, para que puedas llevarlo desde una sola pantalla.",
+    "page": {
+      "title": "La página",
+      "intro": "En un torneo de planeadores pasa mucho y, como director, necesitas estar en varios sitios a la vez. El espacio de trabajo reúne en tarjetas de una sola pantalla la información y las herramientas que importan: lo que requiere tu atención antes de que empiece el torneo, qué rondas se han puntuado y las acciones que cambian el estado del torneo.",
+      "columns": "Las tarjetas ocupan dos columnas. La columna principal describe el torneo en este momento; la lateral lleva los controles del torneo y los datos del torneo. La página se reorganiza a medida que el torneo avanza por su ciclo de vida. Antes de la primera ronda hay en la página una lista de configuración; una vez que el torneo está en marcha, se sustituye por una lista de pendientes; y aparece una tarjeta de progreso de rondas en cuanto existe la matriz de vuelo.",
+      "leftRail": "A diferencia del panel izquierdo, el espacio de trabajo no lista las páginas de la aplicación. Cada enlace está junto al dato sobre el que actúa — una fila de la lista, un tile de ronda, un elemento pendiente —, así que pasas de ver algo a corregirlo sin buscar dónde está.",
+      "mainFigure": {
+        "caption": "La página del espacio de trabajo de un torneo en marcha: las tarjetas de próximo paso, invitaciones de pilotos, pendientes y progreso de rondas en la columna principal, con la tarjeta de estado y los controles del torneo en la columna lateral.",
+        "alt": "El espacio de trabajo de un torneo en marcha."
+      },
+      "wizard": "El \"Asistente para crear torneo\" te guía en la configuración inicial y te deja en la página de configuración. Después, el espacio de trabajo es donde llegas cada vez que abres el torneo — antes de la primera ronda, mientras está en marcha y una vez que está completo."
+    },
+    "sections": {
+      "title": "Secciones",
+      "intro": "Cada tarjeta tiene una función. Aquí están, empezando desde la parte superior de la página."
+    },
+    "nextStep": {
+      "title": "Próximo paso",
+      "intro": "La primera tarjeta de la página trabaja la única cosa que el torneo necesita ahora mismo y ofrece su botón, así que no tienes que averiguarlo tú.",
+      "before": "Antes de que empiece el torneo, te guía por la configuración en orden: termina la configuración, añade al menos dos pilotos puntuables, dibuja la matriz de vuelo y luego abre la puntuación. Si cambias la configuración después de dibujada la matriz, la tarjeta cambia a redibujar la matriz y te dice qué ha cambiado desde el sorteo.",
+      "running": "Mientras el torneo está en marcha, apunta al grupo a puntuar a continuación y abre la página de Puntuación en él. Cuando están todas las puntuaciones, sugiere completar el torneo, y si la puntuación se queda quieta durante 48 horas te lo recuerda. Una sugerencia que descarta con \"Ahora no\" permanece descartada hasta que llegue la siguiente puntuación.",
+      "complete": "Después de que el torneo está completo, la tarjeta apunta a lo que queda: publicar los resultados o abrir los informes.",
+      "figure": {
+        "caption": "La tarjeta de próximo paso en un torneo con varias cosas abiertas a la vez; resalta la única acción que debe ocurrir a continuación.",
+        "alt": "La tarjeta de próximo paso apuntando al grupo a puntuar a continuación."
+      }
+    },
+    "setupChecklist": {
+      "title": "Lista de configuración",
+      "intro": "Mientras el torneo aún está en configuración, la lista de configuración sigue las cuatro cosas que deben estar listas antes de la primera ronda: una configuración guardada y válida, la disciplina y la tabla de aterrizaje elegidas, al menos dos pilotos puntuables y la matriz de vuelo dibujada.",
+      "rows": "Cada fila enlaza a la página que la completa, y la tarjeta mantiene un recuento en curso hasta que cada fila obligatoria esté lista. Las filas opcionales — números de participantes, publicación y acceso de puntuación — aparecen cuando corresponden y se marcan como no necesarias para llevar el torneo.",
+      "figure": {
+        "caption": "La lista de configuración a mitad de la configuración, con algunas filas obligatorias listas y el resto aún abierto.",
+        "alt": "El espacio de trabajo de un torneo en configuración, con la lista de configuración con tres de cuatro elementos listos."
+      }
+    },
+    "pilotInvitations": {
+      "title": "Invitaciones de pilotos",
+      "send": "Esta tarjeta te permite invitar a los pilotos a entrar sus propias puntuaciones. <strong>Enviar invitaciones</strong> crea un enlace personal para cada piloto que aún no lo tiene y lo envía por correo a los pilotos con dirección registrada. La tarjeta muestra cuántos pilotos están cubiertos y, una vez que todos tienen un enlace, el mismo botón reenvía a todos.",
+      "openCards": "<strong>Abrir tarjetas de pilotos</strong> va directamente al informe de tarjetas de puntuación de pilotos. Puedes imprimir tarjetas de puntuación para cada piloto con un código QR que los lleva al sitio de autopuntuación del torneo.",
+      "callout": {
+        "label": "Requiere acceso en línea",
+        "text": "Enviar invitaciones y los enlaces de código QR al sitio de autopuntuación necesitan una conexión a Internet. Sin ella, el botón de enviar no está disponible y lo indica. Los enlaces ya emitidos se siguen imprimiendo."
+      },
+      "figure": {
+        "caption": "La tarjeta de invitaciones de pilotos que muestra cuántos pilotos tienen un enlace, con los botones de enviar y abrir tarjetas de pilotos.",
+        "alt": "La tarjeta de invitaciones de pilotos con sus botones de enviar y abrir tarjetas de pilotos."
+      }
+    },
+    "needsAttention": {
+      "title": "Requiere atención",
+      "intro": "Mientras el torneo está en marcha, esta tarjeta lista lo que requiere una mirada — por ahora, los grupos con puntuaciones faltantes. Cada fila enlaza a la página de Puntuación en la ronda con el hueco, para que lo corrijas en un paso. Cuando la lista está vacía, la tarjeta lo indica: cada ronda terminada tiene todas sus puntuaciones.",
+      "finished": "Una ronda se cuenta como terminada una vez que una ronda posterior tiene una puntuación. Hasta entonces, los huecos en la ronda que se está volando son normales — pilotos que acaban de aterrizar pueden no haberla entrado aún —, así que la tarjeta de progreso de rondas los anota en lugar de esta lista.",
+      "complete": "Si hay elementos aún abiertos después de que el torneo está completo, la misma tarjeta vuelve a la página para que nada se pierda.",
+      "figure": {
+        "caption": "La tarjeta de pendientes que lista las rondas con puntuaciones faltantes.",
+        "alt": "La tarjeta de pendientes que lista puntuaciones faltantes en una ronda terminada."
+      }
+    },
+    "roundProgress": {
+      "title": "Progreso de rondas",
+      "body": "Una vez que existe la matriz de vuelo, la tarjeta de progreso de rondas muestra cada ronda del torneo y hasta dónde ha llegado su puntuación. Al tocar una ronda se abre la página de Puntuación en esa ronda.",
+      "figure": {
+        "caption": "La tarjeta de progreso de rondas de un torneo en marcha, un tile por ronda.",
+        "alt": "La tarjeta de progreso de rondas con un tile por ronda."
+      }
+    },
+    "contestControls": {
+      "title": "Controles del torneo",
+      "intro": "La columna lateral empieza con la tarjeta de estado y las tarjetas de control. La tarjeta de estado lista los valores de estado del torneo — ciclo de vida, puntuación de participantes, administración, publicación, ocultación de resultados y el archivo local —, cada uno con su propia etiqueta, así que ninguno hay que adivinarlo de otro. Los valores de estado en el encabezado de la aplicación funcionan igual: en esta página hacen desplazarse al control que coincide y lo resaltan; desde cualquier otra página del torneo abren el espacio de trabajo en ese control.",
+      "actions": "Las tarjetas de control son las acciones de estado del torneo, en el orden en que la página las muestra mientras está en marcha:",
+      "lifecycle": "<strong>Ciclo de vida.</strong> La etapa en la que está el torneo, desde Creado hasta Completado, y el botón que la cambia. Un torneo empieza a marcharse con su primera puntuación oficial, y mientras está en marcha la tarjeta ofrece <strong>Completar torneo</strong>. Antes de completar, muestra lo que aún está abierto — puntuaciones faltantes y rondas no voladas —, y completar cierra la puntuación de participantes.",
+      "participantScoring": "<strong>Puntuación de participantes.</strong> Abre o cierra el acceso que deja a pilotos y asistentes entrar sus propias puntuaciones a través de la aplicación de autopuntuación. Es independiente del ciclo de vida, así que puedes cerrarla mientras el torneo siga en marcha.",
+      "overallResults": "<strong>Resultados generales.</strong> Muestra u oculta las puntuaciones generales y la clasificación en los resultados publicados. Ocultar es por tiempo limitado: la tarjeta muestra cuánto dura y vuelve sola a ser visible cuando termina.",
+      "administration": "<strong>Administración.</strong> Bloquea o desbloquea la administración. Bloquear impide cambios en la configuración, participantes, matriz y puntuaciones — una salvaguarda contra ediciones accidentales en un torneo grande —, y la confirmación nombra lo que bloquear bloqueará.",
+      "publication": "<strong>Publicación.</strong> Muestra cómo está publicado el torneo y cuándo se publicó por última vez, junto con la política de actualización pública. Ofrece las acciones de publicar y visibilidad, y un enlace a la página de configuración para cambiar la política.",
+      "archive": "<strong>Archivo.</strong> Mueve la copia local de los datos del torneo fuera del camino en esta instalación, sin borrarla.",
+      "callout": {
+        "label": "Próximamente",
+        "text": "La acción de archivo aún no está disponible, así que el botón de la tarjeta está deshabilitado hasta que llegue."
+      },
+      "figure": {
+        "caption": "La tarjeta de estado y las tarjetas de control del torneo en la columna lateral.",
+        "alt": "La tarjeta de estado y las tarjetas de control del torneo."
+      }
+    },
+    "contestFacts": {
+      "title": "Datos del torneo",
+      "body": "Debajo de los controles, la tarjeta de datos del torneo mantiene en pantalla los detalles identificativos del torneo — fechas, zona horaria, anfitrión y ubicación —, como referencia rápida mientras trabajas."
+    },
+    "recentActivity": {
+      "title": "Actividad reciente",
+      "body": "La tarjeta de actividad reciente muestra los últimos cambios del torneo y de dónde vinieron, con un enlace a la página de actividad completa para el historial completo."
+    },
+    "completedCallout": {
+      "label": "Torneos completados",
+      "text": "Cuando un torneo está completo, el espacio de trabajo pasa a solo lectura. Las tarjetas permanecen en la página como referencia, y las acciones que quedan son las correcciones de puntuación autorizadas y la publicación."
+    },
+    "keepReading": {
+      "title": "Sigue leyendo",
+      "body": "El espacio de trabajo te enlaza con la mayor parte del trabajo, pero estas guías van más a fondo: <advancedConfiguration>Configuración avanzada del torneo</advancedConfiguration> para los ajustes que la lista comprueba, <matrix>Matriz del torneo</matrix> para dibujar la matriz de vuelo, <scoring>Puntuación</scoring> para entrar y revisar puntuaciones, y <helpScore>Ayúdame a entrar mi puntuación</helpScore> para el lado del piloto al entrar un vuelo."
+    }
   }
 }
