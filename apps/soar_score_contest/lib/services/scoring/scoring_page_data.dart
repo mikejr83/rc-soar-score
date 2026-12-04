@@ -40,6 +40,9 @@ enum ReFlyBlock {
 
   /// Nobody left in the group can be granted a re-flight from it.
   allReFlown,
+
+  /// Everyone who could be granted a re-flight has a locked score.
+  scoresLocked,
 }
 
 /// Everything the scoring page shows about one contest: the matrix page's
@@ -174,11 +177,17 @@ class ScoringPageData {
     }
     final rows = rowsOf(round, group);
     if (!rows.any((r) => r.isEntered)) return ReFlyBlock.notFlown;
-    if (!rows.any((r) => !r.retired && !isReFlown(r.assignment))) {
-      return ReFlyBlock.allReFlown;
-    }
+    final unclaimed = rows.where((r) => !r.retired && !isReFlown(r.assignment));
+    if (unclaimed.isEmpty) return ReFlyBlock.allReFlown;
+    if (!unclaimed.any(canClaimReFlight)) return ReFlyBlock.scoresLocked;
     return null;
   }
+
+  /// Whether the pilot of [row] can be granted a re-flight of its flight: not
+  /// retired, not re-flown already, and no lock on the score or above it (the
+  /// server refuses a locked claimant).
+  bool canClaimReFlight(ScoringRow row) =>
+      !row.retired && !row.isLocked && !isReFlown(row.assignment);
 
   RoundGroup? groupOf(Round round, int number) {
     for (final group in matrix.groups) {

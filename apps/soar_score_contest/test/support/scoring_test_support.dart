@@ -73,6 +73,9 @@ class ScoringServer {
   final MatrixServer matrixServer;
   final Map<Id, OfficialScore> _score;
 
+  /// Slots whose score is locked on its own.
+  final Set<Id> lockedScores = {};
+
   /// The bodies of the whole-group re-fly requests received.
   final reFlyRequests = <Map<String, dynamic>>[];
 
@@ -707,6 +710,10 @@ class ScoringServer {
       scoreRevision: score?.scoreRevision ?? 0,
       currentAttemptId: score?.scoreAttemptId,
       reviewClosedScoreRevision: _confirmed[assignmentId],
+      lockedBy: lockedScores.contains(assignmentId) ? _setBy : null,
+      lockedAt: lockedScores.contains(assignmentId)
+          ? DateTime.utc(2026, 10, 17, 15)
+          : null,
     );
   }
 

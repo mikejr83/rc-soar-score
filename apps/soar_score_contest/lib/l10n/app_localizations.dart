@@ -7406,6 +7406,12 @@ abstract class AppLocalizations {
   /// **'This group hasn’t flown yet'**
   String get reFlyNoteNotFlown;
 
+  /// Note under the disabled re-fly menu item when every pilot who could be granted a re-flight has a locked score.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock the pilots’ scores first'**
+  String get reFlyNoteScoresLocked;
+
   /// Line under a pilot name on the re-flight page, with the pilot number.
   ///
   /// In en, this message translates to:
@@ -7447,6 +7453,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retired, so no re-flight can be granted'**
   String get reFlyRetiredNote;
+
+  /// Why the switch of a pilot with a locked score is disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Score locked. Unlock it to grant a re-flight'**
+  String get reFlyScoreLockedNote;
 
   /// Title of the page that sets up a re-flight group.
   ///

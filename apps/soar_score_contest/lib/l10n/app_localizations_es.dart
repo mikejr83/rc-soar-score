@@ -5129,6 +5129,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reFlyNoteNotFlown => 'Este grupo aún no ha volado';
 
   @override
+  String get reFlyNoteScoresLocked =>
+      'Desbloquea primero las puntuaciones de los pilotos';
+
+  @override
   String reFlyPilotNumberSub(int number, String group) {
     return '#$number · Grupo original: Grupo $group';
   }
@@ -5156,6 +5160,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reFlyRetiredNote =>
       'Retirado, por lo que no se puede conceder re-vuelo';
+
+  @override
+  String get reFlyScoreLockedNote =>
+      'Puntuación bloqueada. Desbloquéala para conceder un re-vuelo';
 
   @override
   String get reFlySelectionTitle => 'Selección de grupo de re-vuelo';

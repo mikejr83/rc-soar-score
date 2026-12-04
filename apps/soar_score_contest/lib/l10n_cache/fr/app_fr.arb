@@ -12900,5 +12900,13 @@
   "shellCrumbReFlight": "Re-vol",
   "@shellCrumbReFlight": {
     "description": "Breadcrumb of the Re-Flight Group Selection page."
+  },
+  "reFlyNoteScoresLocked": "Déverrouillez d'abord les scores des pilotes",
+  "@reFlyNoteScoresLocked": {
+    "description": "Note under the disabled re-fly menu item when every pilot who could be granted a re-flight has a locked score."
+  },
+  "reFlyScoreLockedNote": "Score verrouillé. Déverrouillez-le pour accorder un re-vol",
+  "@reFlyScoreLockedNote": {
+    "description": "Why the switch of a pilot with a locked score is disabled."
   }
 }

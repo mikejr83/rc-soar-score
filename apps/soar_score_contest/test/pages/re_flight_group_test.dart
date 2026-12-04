@@ -73,6 +73,21 @@ void main() {
       expect(find.text(_l10n.reFlyNoteAllReFlown), findsOneWidget);
     });
 
+    testWidgets('is off when every score left to claim is locked', (
+      tester,
+    ) async {
+      final server = _flown()
+        ..lockedScores.addAll([
+          scoringAssignmentId(1, 1),
+          scoringAssignmentId(1, 2),
+        ]);
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _openMenu(tester);
+
+      expect(_item(tester).enabled, isFalse);
+      expect(find.text(_l10n.reFlyNoteScoresLocked), findsOneWidget);
+    });
+
     testWidgets('asks first, and Cancel stays on the group', (tester) async {
       await pumpScoringPage(tester, _flown(), round: 1, group: 1);
       await _openMenu(tester);
@@ -121,6 +136,29 @@ void main() {
           _l10n.scoreToolbarGroupChoice(_l10n.reFlightGroupName('A', 1)),
         ),
         findsOneWidget,
+      );
+    });
+
+    testWidgets('grants no re-flight for a pilot whose score is locked', (
+      tester,
+    ) async {
+      final server = _flown()..lockedScores.add(scoringAssignmentId(1, 1));
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _openPage(tester);
+
+      Switch grant(String pilot) =>
+          tester.widget<Switch>(_key('refly-grant-$pilot'));
+      expect(grant('Ann Lee').onChanged, isNull);
+      expect(grant('Bo Ray').onChanged, isNotNull);
+      expect(find.text(_l10n.reFlyScoreLockedNote), findsOneWidget);
+
+      await tester.tap(_key('refly-grant-Bo Ray'));
+      await tester.pumpAndSettle();
+      await tester.tap(_key('wizard-primary'));
+      await tester.pumpAndSettle();
+      expect(
+        server.reFlyRequests.single['awarded_participation_ids'],
+        hasLength(1),
       );
     });
 

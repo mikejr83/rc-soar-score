@@ -12900,5 +12900,13 @@
   "shellCrumbReFlight": "Neuflug",
   "@shellCrumbReFlight": {
     "description": "Breadcrumb of the Re-Flight Group Selection page."
+  },
+  "reFlyNoteScoresLocked": "Zuerst die Punktzahlen der Piloten entsperren",
+  "@reFlyNoteScoresLocked": {
+    "description": "Note under the disabled re-fly menu item when every pilot who could be granted a re-flight has a locked score."
+  },
+  "reFlyScoreLockedNote": "Punktzahl gesperrt. Entsperren, um eine Wiederholung zu gewähren",
+  "@reFlyScoreLockedNote": {
+    "description": "Why the switch of a pilot with a locked score is disabled."
   }
 }

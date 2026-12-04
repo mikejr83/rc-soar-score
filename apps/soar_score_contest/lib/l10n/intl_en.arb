@@ -5624,6 +5624,12 @@
   "@reFlyNoteNotFlown": {
     "description": "Note under the disabled re-fly menu item when no pilot of the group has a score."
   },
+  "@reFlyNoteScoresLocked": {
+    "description": "Note under the disabled re-fly menu item when every pilot who could be granted a re-flight has a locked score.",
+    "x-translations": {
+      "de": "Zuerst die Punktzahlen der Piloten entsperren"
+    }
+  },
   "@reFlyPilotNumberSub": {
     "description": "Line under a pilot name on the re-flight page, with the pilot number.",
     "placeholders": {
@@ -5662,6 +5668,15 @@
   },
   "@reFlyRetiredNote": {
     "description": "Why the switch of a retired pilot is disabled."
+  },
+  "@reFlyScoreLockedNote": {
+    "description": "Why the switch of a pilot with a locked score is disabled.",
+    "x-translations": {
+      "de": "Punktzahl gesperrt. Entsperren, um eine Wiederholung zu gewähren",
+      "es": "Puntuación bloqueada. Desbloquéala para conceder un re-vuelo",
+      "fr": "Score verrouillé. Déverrouillez-le pour accorder un re-vol",
+      "it": "Punteggio bloccato. Sbloccalo per concedere una ripetizione"
+    }
   },
   "@reFlySelectionTitle": {
     "description": "Title of the page that sets up a re-flight group."
@@ -11743,6 +11758,7 @@
   "reFlyNoteCompleted": "This contest is completed",
   "reFlyNoteLocked": "Unlock the group or round first",
   "reFlyNoteNotFlown": "This group hasn’t flown yet",
+  "reFlyNoteScoresLocked": "Unlock the pilots’ scores first",
   "reFlyPilotNumberSub": "#{number} · Original group: Group {group}",
   "reFlyPilotSub": "Original group: Group {group}",
   "reFlyPilotsHeading": "Group {group} pilots",
@@ -11750,6 +11766,7 @@
   "reFlyReasonLabel": "Reason",
   "reFlyReload": "Reload scoring page",
   "reFlyRetiredNote": "Retired, so no re-flight can be granted",
+  "reFlyScoreLockedNote": "Score locked. Unlock it to grant a re-flight",
   "reFlySelectionTitle": "Re-Flight Group Selection",
   "reFlyTryAgain": "Try again",
   "reFlyUnavailableTitle": "This group can’t be re-flown",

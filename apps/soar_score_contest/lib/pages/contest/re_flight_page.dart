@@ -127,7 +127,8 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
         _loadError = null;
         final claimable = {
           for (final row in _rows)
-            if (_claimable(data, row)) row.assignment.contestParticipationId,
+            if (data.canClaimReFlight(row))
+              row.assignment.contestParticipationId,
         };
         _granted.retainWhere(claimable.contains);
       });
@@ -145,9 +146,6 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
     if (data == null || round == null || group == null) return const [];
     return data.rowsOf(round, group);
   }
-
-  bool _claimable(ScoringPageData data, ScoringRow row) =>
-      !row.retired && !data.isReFlown(row.assignment);
 
   void _toScoring([int? group]) => context.go(
     contestScoringPath(
@@ -244,6 +242,7 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
           ReFlyBlock.locked => words.reFlyNoteLocked,
           ReFlyBlock.notFlown => words.reFlyNoteNotFlown,
           ReFlyBlock.allReFlown => words.reFlyNoteAllReFlown,
+          ReFlyBlock.scoresLocked => words.reFlyNoteScoresLocked,
           null => null,
         },
         primary: PageStateAction(
@@ -395,7 +394,7 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
     final theme = Theme.of(context);
     final id = row.assignment.contestParticipationId;
     final granted = _granted.contains(id);
-    final claimable = _claimable(data, row);
+    final claimable = data.canClaimReFlight(row);
     final number = row.pilot.number;
     final team = row.team;
     final sub = number == null
@@ -403,9 +402,11 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
         : words.reFlyPilotNumberSub(number, groupName);
     final note = row.retired
         ? words.reFlyRetiredNote
+        : data.isReFlown(row.assignment)
+        ? words.reFlyAlreadyNote
         : claimable
         ? null
-        : words.reFlyAlreadyNote;
+        : words.reFlyScoreLockedNote;
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );

@@ -398,5 +398,22 @@
   "reFlyLoadFailed": "The group couldn’t be loaded",
   "@reFlyLoadFailed": {
     "description": "Title when the re-flight page cannot load."
+  },
+  "reFlyNoteScoresLocked": "Unlock the pilots’ scores first",
+  "@reFlyNoteScoresLocked": {
+    "description": "Note under the disabled re-fly menu item when every pilot who could be granted a re-flight has a locked score.",
+    "x-translations": {
+      "de": "Zuerst die Punktzahlen der Piloten entsperren"
+    }
+  },
+  "reFlyScoreLockedNote": "Score locked. Unlock it to grant a re-flight",
+  "@reFlyScoreLockedNote": {
+    "description": "Why the switch of a pilot with a locked score is disabled.",
+    "x-translations": {
+      "de": "Punktzahl gesperrt. Entsperren, um eine Wiederholung zu gewähren",
+      "es": "Puntuación bloqueada. Desbloquéala para conceder un re-vuelo",
+      "fr": "Score verrouillé. Déverrouillez-le pour accorder un re-vol",
+      "it": "Punteggio bloccato. Sbloccalo per concedere una ripetizione"
+    }
   }
 }

@@ -62,6 +62,7 @@ class ScoringToolbar extends StatelessWidget {
       ReFlyBlock.locked => words.reFlyNoteLocked,
       ReFlyBlock.notFlown => words.reFlyNoteNotFlown,
       ReFlyBlock.allReFlown => words.reFlyNoteAllReFlown,
+      ReFlyBlock.scoresLocked => words.reFlyNoteScoresLocked,
     };
     String groupName(Round r, int g) => scoringGroupName(words, data, r, g);
 
@@ -296,7 +297,9 @@ class ScoringToolbar extends StatelessWidget {
               child: _MenuLabel(
                 label: words.reFlyGroupMenu,
                 note: reFlyNote,
-                locked: reFlyBlock == ReFlyBlock.locked,
+                locked:
+                    reFlyBlock == ReFlyBlock.locked ||
+                    reFlyBlock == ReFlyBlock.scoresLocked,
               ),
             ),
           ],
