@@ -568,5 +568,191 @@
       "title": "Weiterlesen",
       "body": "Der Arbeitsbereich verlinkt dich mit den meisten Arbeiten, aber diese Anleitungen gehen tiefer: <advancedConfiguration>Erweiterte Turnierkonfiguration</advancedConfiguration> für die Einstellungen, die die Checkliste prüft, <matrix>Turniermatrix</matrix> zum Zeichnen der Flugmatrix, <scoring>Wertung</scoring> zum Eintragen und Prüfen von Wertungen und <helpScore>Hilf mir, meine Wertung einzutragen</helpScore> für die Pilotenansicht des Vfluges eintragens."
     }
+  },
+  "gettingStartedContests": {
+    "title": "Einstieg für den Turnierleiter",
+    "eyebrow": "<b>Leiter</b> · Anleitung",
+    "lede": "Ein Turnier wird über einen Assistenten erstellt. Das ist ein geführter Prozess, der es von seinem Namen und den Daten bis in einen fast betriebsbereiten Zustand bringt. Jede Änderung wird automatisch als Entwurf auf deinem Konto gespeichert, so behaltest du deine Arbeit, wenn du den Assistenten verlässt und wieder zurückkommst. Das Turnier wird unveröffentlicht erstellt und wird erst nutzbar, sobald die Matrix gezeichnet wurde.",
+    "mainPage": {
+      "title": "Die Hauptseite",
+      "intro": "Melde dich in der <app>Turnier-Verwaltungs-App</app> an. Die Turnier-Seite listet deine Turniere neben einem Detailpaneel auf. Auf einer leeren Seite ist <strong>Turnier erstellen</strong> die Seitenaktion; sobald du Turniere hast, ist es der Leisten-Button. Die Import-Buttons ziehen ein bestehendes Turnier aus einer Datei.",
+      "figure": {
+        "caption": "Turnier-Hauptseite",
+        "alt": "Die Turnierliste von der Startseite."
+      }
+    },
+    "step1": {
+      "title": "1. Details und Kopiequelle",
+      "body1": "Gib dem Turnier einen Namen und ange, wo es stattfindet. Der Ort ist wichtig, da er die Piloten wissen lässt, wo das Turnier stattfindet. Als Nächstes setzt du die Start- und Enddaten (die Wahl des Startdatums schlägt das Ende vor). Bei Eintages-Turnieren setzt du Start- und Enddatum gleich. Gib anschließend die Stadt, die Region und das Land an. Diese Werte sind optional, helfen aber Zuschauern, dein Turnier auf der öffentlichen Seite zu finden. Zum Schluss gibst du die Zeitzone an, die sich standardmäßig aus dem Land ergibt. So werden alle Turnierzeiten korrekt nach der Ortszeit interpretiert.",
+      "body2": "Optional startest du von einem früheren Turnier aus — deinem eigenen oder einem veröffentlichten, wenn du online bist — in einem von vier Kopiermodus: nichts kopieren, nur die Konfiguration kopieren, die Konfiguration und alle Piloten kopieren oder die Konfiguration und ausgewählte Piloten kopieren, zum Beispiel für ein Fly-off.",
+      "figures": {
+        "caption": "Schritt 1 des Assistenten — Turnierdetails und Kopiequelle",
+        "empty": {
+          "alt": "Leere Details- und Kopiequelle-Assistentenseite.",
+          "caption": "Details und Kopiequelle."
+        },
+        "completed": {
+          "alt": "Abgeschlossene Details- und Kopiequelle-Assistentenseite.",
+          "caption": "Details und Kopiequelle - Fertig"
+        },
+        "errors": {
+          "alt": "Details- und Kopiequelle-Assistentenseite mit Validierungsfehlern.",
+          "caption": "Details und Kopiequelle - Pflichtfelder"
+        }
+      }
+    },
+    "step2": {
+      "title": "2. Disziplin",
+      "intro": "Wähle eine von ALES, F3J, F5J oder Thermal-Dauer. Die Disziplin legt die Standardaufgabe, die Arbeitszeit, das Landen-Bonus und die Wertungsregeln fest. Als Beispiel F5J: eine Arbeitszeit von 600 Sekunden, ein Punkt pro Sekunde, normalisierte Gruppenwerte auf eine Dezimale gerundet und der Höhenstrafpunkt.",
+      "defaults": "Das sind Ausgangsdefaults; du kannst sie auf der Turnierkonfigurationsseite überschreiben. Änderst du die Disziplin später, wirst du gewarnt, dass die Wertungseinstellungen zurückgesetzt werden.",
+      "note": "Die aktuelle Version der Turnier-Software unterstützt derzeit nur F5J.",
+      "figure": {
+        "caption": "Schritt 2, die Disziplin des Turniers auswählen",
+        "alt": "Die Seite zur Auswahl der Turnierdisziplin."
+      }
+    },
+    "step3": {
+      "title": "3. Teilnehmeroptionen",
+      "intro": "Schalte nur das ein, was dieses Turnier braucht. Jede Option fügt dem Teilnehmer-Schritt Spalten hinzu.",
+      "options": {
+        "teams": "<strong>Teams.</strong> Gruppiere Piloten zu Teams für eine Teamwertung und setze fest, wie viele Piloten pro Team gezählt werden. Team-Schutz wird in den Sortieroptionen verfügbar.",
+        "numbers": "<strong>Turnierstartnummern.</strong> Nummern werden beim ersten Sortieren vergeben; alles, was davor angezeigt wird, ist vorläufig.",
+        "classes": "<strong>Klassen.</strong> Wertet Piloten in Klassen wie Open oder Sportsman aus.",
+        "roles": "<strong>Turnierrollen.</strong> Turnierleiter können auch nicht fliegende Personen wie Helfer, Zeitnehmer und Offizielle aufnehmen. Nicht fliegende Rollen zählen nicht in die Wertung oder in Berichte ein.",
+        "models": "<strong>Pilotenflugzeuge.</strong> Erfasse die Flugzeuge, die jeder Pilot fliegt."
+      },
+      "figures": {
+        "caption": "Schritt 3 des Assistenten — Teilnehmeroptionen",
+        "options": {
+          "alt": "Teilnehmeroptionen-Seite.",
+          "caption": "Die Teilnehmeroptionen-Seite zeigt zusätzliche Optionen, die für die Teilnehmer des Turniers aktiviert werden können."
+        },
+        "teams": {
+          "alt": "Team-Option aktiviert auf der Teilnehmeroptionen-Assistentenseite.",
+          "caption": "Die Team-Option ist aktiviert und zeigt zusätzliche Felder für die Teamkonfiguration."
+        },
+        "numbers": {
+          "alt": "Turnierstartnummern-Option aktiviert auf der Teilnehmeroptionen-Assistentenseite.",
+          "caption": "Die Turnierstartnummern-Option ist aktiviert. Es sind reine Anzeigenummern, die in der Software und in Berichten neben den Piloten erscheinen."
+        },
+        "other": {
+          "alt": "Zusätzliche Optionen auf der Teilnehmeroptionen-Assistentenseite.",
+          "caption": "Die zusätzlichen Optionen sind das Verfolgen von Pilotenklassen, das Aktivieren von Rollen für nicht fliegende Teilnehmer und das Erfassen von Pilotenflugzeugen."
+        }
+      }
+    },
+    "step4": {
+      "title": "4. Teilnehmer",
+      "search": "Benutze die E-Mail, den Namen, die nationale ID (AMA-Nummer) oder die FAI-ID eines Piloten, um in deinem Pilotenverzeichnis zu suchen. Offline sucht die Anwendung in von dir eingegebenen Piloten. Im Internet verbunden sucht sie im Online-Verzeichnis. <em>Manche Piloten lassen sich möglicherweise nicht per E-Mail finden. Wenn Piloten ein Konto anlegen, können sie sich weigern, diese Informationen zu teilen.</em>",
+      "selections": "Die auf der Seite <strong>Teilnehmeroptionen</strong> getroffenen Auswahl bestimmen, wie Teilnehmer im Turnier konfiguriert und angezeigt werden.",
+      "items": {
+        "roles": "<strong>Rollen:</strong> Teilnehmer haben standardmäßig die Rolle \"Pilot\". Du kannst sie bei Bedarf in eine nicht fliegende Rolle ändern.",
+        "classes": "<strong>Klassen:</strong> Weise Teilnehmer einer Klasse zu, wenn diese Option aktiviert ist. Das ist erforderlich, bevor du zum nächsten Schritt gehst.",
+        "teams": "<strong>Teams:</strong> Du kannst Teilnehmer bei Bedarf einem Team zuweisen. Nicht alle Teilnehmer müssen einem Team zugeordnet sein. Das gilt für Offizielle und Zeitnehmer."
+      },
+      "assign": "Klassen und Teams werden durch Eingabe oder Auswahl eines Werts zugeordnet. Beim ersten Eingeben einer Klasse oder eines Teams wird es erstellt und für spätere Auswahl verfügbar (nur für dieses Turnier). Wählst du das Rollen- oder Team-Feld für einen anderen Piloten, erscheint ein Dropdown mit einer Liste zuvor eingegebener Werte. Fahre fort zu tippen, um die Liste zu filtern oder einen neuen Wert einzugeben. Wähle die Option Erstellen, um sie zur Liste hinzuzufügen.",
+      "figures": {
+        "caption": "Schritt 4 des Assistenten — Teilnehmer",
+        "list": {
+          "alt": "Teilnehmer-Seite.",
+          "caption": "Die Teilnehmer-Seite zeigt die Liste der Teilnehmer des Turniers und ermöglicht das Hinzufügen oder Bearbeiten."
+        },
+        "errors": {
+          "alt": "Fehler auf der Teilnehmer-Assistentenseite.",
+          "caption": "Fehler werden für Teilnehmer angezeigt, die Aufmerksamkeit benötigen, bevor du fortfährst."
+        },
+        "completed": {
+          "alt": "Abgeschlossene Teilnehmer-Assistentenseite.",
+          "caption": "Die Teilnehmer-Seite, abgeschlossen und bereit, zum nächsten Schritt zu gehen."
+        }
+      }
+    },
+    "step5": {
+      "title": "5. Wertung und Veröffentlichung",
+      "intro": "Der Schritt Wertung und Veröffentlichung lässt dich einstellen, wie Wertungen berechnet und angezeigt werden und wann sie offiziell werden. Die Einstellungen auf dieser Seite werden von der gewählten Disziplin geleitet. Ein Icon zeigt einen Wert an, der von einem Default geändert wurde. Außerdem wird der Standardwert angezeigt, wenn du deine Änderung rückgängig machen möchtest.",
+      "calculate": "RC Soar Score berechnet Wertungen aus den Rohwerten, die du oder die Teilnehmer eingibst. Das Ändern der Wertungseinstellungen beeinflusst nur, wie die finale Rundwertung berechnet und angezeigt wird.",
+      "choices": "Dann die Optionen, die beeinflussen, was Piloten sehen: ob sie ihre eigenen Wertungen eingeben dürfen, ob sie eine Wertungsprüfung anfordern können, wann die öffentliche Seite aktualisiert wird und wann Wertungen offiziell werden. Das Turnier wird unveröffentlicht erstellt.",
+      "figures": {
+        "caption": "Schritt 5 des Assistenten — Wertung und Veröffentlichung",
+        "scoring": {
+          "alt": "Wertungs- und Veröffentlichungsseite.",
+          "caption": "Die Wertungs- und Veröffentlichungsseite lässt einstellen, wie Wertungen berechnet und angezeigt werden und wann sie offiziell werden."
+        },
+        "changes": {
+          "alt": "Änderungen der Disziplin-Defaults.",
+          "caption": "Änderungen der Wertungseinstellungen, die von den Disziplin-Defaults abweichen, werden mit einem Icon vermerkt, und der Standardwert wird zur Orientierung angezeigt."
+        },
+        "publication": {
+          "alt": "Die Veröffentlichungseinstellungen.",
+          "caption": "Die Veröffentlichungseinstellungen lassen einstellen, wann Wertungen als offiziell gelten und wann Ergebnisse für Zuschauer veröffentlicht werden."
+        }
+      },
+      "defaultsNote": "Die Disziplin-Defaults stammen entweder aus den FAI-Regeln oder aus den AMA-Regeln. Künftige Versionen der Software werden es ermöglichen, benutzerdefinierte Disziplin-Defaults zu erstellen.",
+      "reviewNote": "Anträge auf Wertungsprüfung erlauben Piloten, eine Überprüfung einer Wertung zu beantragen, die sie für unrichtig halten. Diese Funktion ist noch nicht vollständig umgesetzt."
+    },
+    "step6": {
+      "title": "6. Sortieroptionen",
+      "intro": "Die letzte Einstellungsseite behandelt die Sortieroptionen des Turniers. Die Matrix ist noch nicht gezeichnet. Diese Einstellungen bestimmen, wie das Sortieren aufgebaut wird, sobald es erzeugt wird.",
+      "body": "Wähle ein Man-on-Man- oder ein Seeded-Draw — beides mit Team-Schutz nicht kombinierbar — und die Gruppen pro Runde. Das Ändern der Gruppenanzahl aktualisiert die Berechnung der Piloten pro Gruppe und zeigt dir eine Vorschau in Echtzeit. Mindestens zwei wertende Piloten pro Gruppe sind erforderlich. Die Anzahl der Vorrunden wird ebenfalls hier angegeben. Es können später mehr hinzugefügt werden.",
+      "lanes": "Das Turnier kann auch so konfiguriert werden, dass es Fahrspuren zuweist. Das lässt sich aktivieren, indem du die Option \"Zufällig\" wählst. Team-Schutz kann aktiviert werden, wenn Teams verwendet <strong>und</strong> Seeded-Man-on-Man <strong>nicht</strong> gewählt ist. Back-to-Back-Flüge, bei denen ein Pilot in der letzten Gruppe einer Runde und der ersten der nächsten fliegt, können hier deaktiviert werden.",
+      "figures": {
+        "caption": "Schritt 6 des Assistenten — Sortieroptionen",
+        "options": {
+          "alt": "Sortieroptionen-Seite.",
+          "caption": "Die Sortieroptionen-Seite lässt einstellen, wie das Sortieren des Turniers aufgebaut wird, sobald es erzeugt wird."
+        },
+        "teamProtection": {
+          "alt": "Team-Schutzeinstellungen.",
+          "caption": "Die Team-Schutzeinstellungen lassen einstellen, wie Teams beim Sortieren geschützt werden, sodass Teammitglieder nicht in derselben Gruppe landen, wenn es zutrifft."
+        },
+        "seeded": {
+          "alt": "Seeded-Man-on-Man-Sortiereinstellungen.",
+          "caption": "Die Seeded-Man-on-Man-Einstellungen verwenden eine Anzahl an Vorrunden, hier angegeben, um das Seeding des Turniers zu legen."
+        }
+      }
+    },
+    "step7": {
+      "title": "7. Übersicht und Erstellen",
+      "review": "Die letzte Seite lässt dich deine Turnierkonfiguration prüfen. Ein Klick auf die \"Bearbeiten\"-Links springt zu dem jeweiligen Schritt zurück, um ihn zu bearbeiten. Wenn Fehler vorliegen, werden sie hervorgehoben, und Probleme verlinken auf das, was behoben werden muss.",
+      "create": "Sobald du mit der Konfiguration zufrieden bist, klickst du <strong>Turnier erstellen</strong>, um abzuschließen und die Konfigurationsseite des Turniers zu öffnen.",
+      "figure": {
+        "caption": "Schritt 7, Übersicht und Erstellen",
+        "alt": "Die Übersichts- und Erstellungssseite."
+      }
+    },
+    "windows": {
+      "title": "Die Windows-Anwendung",
+      "intro": "RC-Segelflugturniere finden oft auf Flugplätzen ohne oder mit schlechter Internetverbindung statt. Die Windows-Anwendung ist dieselbe Turnier-App, die auf deinem Laptop mit eigener Datenkopie läuft. Jeder der Schritte oben funktioniert exakt so, ganz ohne Verbindung.",
+      "installTitle": "Installation",
+      "install": {
+        "download": "Lade die neueste Zip-Datei von der <releases>Releases-Seite</releases> herunter. Es ist eine Zip-Datei, kein Installer, und sie ist noch nicht signiert.",
+        "unzip": "Entpacke sie irgendwo außer in Programmdateien und führe die Anwendung aus.",
+        "smartScreen": "Wenn Windows SmartScreen dich warnt, wähle <strong>Mehr Informationen</strong> und dann <strong>Trotzdem ausführen</strong>.",
+        "offline": "Wähle <strong>Offline fortfahren</strong> auf dem ersten Bildschirm oder melde dich an, wenn du ein Konto und eine Verbindung hast."
+      },
+      "saveNote": "Turniere werden in einer Datenbank in deinem Windows-Benutzerprofil gespeichert, nicht neben dem Programm, sodass das Ersetzen des entpackten Ordners durch einen neueren Build sie behält. Sichere ihn, indem du diesen Ordner kopierst, während die App geschlossen ist.",
+      "workflowTitle": "Offline-Turnierablauf",
+      "workflowIntro": "Du kannst diesen Ablauf verwenden, wenn am Flugplatz keine zuverlässige Internetverbindung besteht. Eine weitere Option ist, einen mobilen Hotspot für eine vorübergehende Verbindung zu nutzen.",
+      "workflow": {
+        "one": "Erstelle ein Turnier online oder offline wie oben beschrieben. Stelle sicher, dass es mit dem Server synchronisiert wird.",
+        "two": "Führe die Konfiguration des Turniers zu Ende und erstelle deine Matrix.",
+        "three": "Drucke die erforderlichen Berichte und Pilotenwertungskarten aus.",
+        "four": "Öffne die Wertung und sende Piloten Self-Scoring-Einladungen.",
+        "five": "Geh zum Feld und führe das Turnier wie geplant durch.",
+        "six": "Nach dem Turnier synchronisiere verbleibende Änderungen mit dem Server, sobald eine Verbindung verfügbar ist."
+      },
+      "mikeNote": "Ich bin Mike. Ich richte in der Regel alles ein und synchronisiere am Feld über den Hotspot meines Handys. Nachdem die Einladungen gesendet und die Wertung geöffnet sind, schalte ich meinen Hotspot aus und lasse das Turnier laufen. Wenn es an der Zeit ist zu synchronisieren, schalte ich den Hotspot wieder ein und lasse die App ihre Daten synchronisieren, damit ich die Ergebnisse präsentieren kann.",
+      "differentTitle": "Was offline anders ist",
+      "different": {
+        "localFirst": "<strong>Lokal zuerst.</strong> Jede Änderung wird sofort auf dem Laptop gespeichert. Wenn eine Verbindung verfügbar wird, synchronisiert die App mit deinem Konto als Backup; ohne eine speichert sie die Änderungen in einer Warteschlange und sendet sie beim nächsten Verbinden.",
+        "selfScoring": "<strong>Self-Scoring der Piloten braucht das Internet.</strong> Piloten geben ihre Wertungen über den Online-Dienst ein, sodass ein vollständig offlinees Turnier vom Leiter oder einem Offiziellen auf der Wertungsseite gewertet wird.",
+        "publishing": "<strong>Veröffentlichen braucht eine Verbindung,</strong> aber kein Konto. Ein Leiter ohne Konto bestätigt eine E-Mail-Adresse mit einem Code und kann dann veröffentlichen. Veröffentliche vom Feld, sobald du einen Balken Signal hast, oder später von zu Hause.",
+        "syncPage": "<strong>Sync-Seite.</strong> Die Sync-Seite eines Turniers listet ausstehende Änderungen und eventuelle Konflikte auf, die entschieden werden müssen."
+      }
+    },
+    "keepReading": {
+      "title": "Weiterlesen",
+      "body": "<advancedConfiguration>Erweiterte Turnierkonfiguration</advancedConfiguration> ist die nächste Lektüre: das Zeichnen der Matrix, die Wertung und das Veröffentlichen."
+    }
   }
 }
