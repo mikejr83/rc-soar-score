@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { Metadata } from 'next/dist/lib/metadata/types/metadata-interface';
 
 import { Callout } from '@/components/docs/bits';

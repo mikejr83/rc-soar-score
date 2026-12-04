@@ -1,4 +1,7 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
+
+// Validation tests do not render links; avoid loading Next's router in Node.
+vi.mock("@/i18n/navigation", () => ({ Link: () => null }));
 
 import { messageLimit, validate } from "./support-form";
 

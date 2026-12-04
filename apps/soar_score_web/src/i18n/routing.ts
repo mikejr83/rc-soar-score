@@ -1,17 +1,12 @@
 import { defineRouting } from 'next-intl/routing';
 
-// Base internationalization routing for the public site.
-//
-// The site currently serves a single locale (English) without a URL prefix.
-// To add a locale later:
-//   1. append it to `locales` and add `src/messages/<locale>.json`;
-//   2. move `src/app/*` under `src/app/[locale]/*`;
-//   3. add `createMiddleware(routing)` to `src/proxy.ts` alongside the API proxy.
+// Keep existing English URLs stable; Spanish pages live under /es.
 export const routing = defineRouting({
   locales: ['en', 'es'] as const,
   defaultLocale: 'en',
-  // No URL prefix while only the default locale is served.
   localePrefix: 'as-needed',
+  // An unprefixed shared link always stays English, regardless of browser settings.
+  localeDetection: false,
 });
 
 export type Locale = (typeof routing.locales)[number];

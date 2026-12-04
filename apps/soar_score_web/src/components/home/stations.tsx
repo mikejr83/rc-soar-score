@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 
 import { ExternalLink } from "@/components/external-link";
@@ -20,7 +20,7 @@ const stations = [
   {
     code: "PLT",
     id: "pilot",
-    status: null,
+    status: "coming",
     // No link until invitations exist (#589); a pilot reaches it from the invitation, not from here.
     links: [],
   },
@@ -53,6 +53,15 @@ export async function Stations() {
               </div>
               <div className={styles.titleRow}>
                 <h3>{t(`${s.id}.title`)}</h3>
+                {s.status && (
+                  <span className={`pill ${styles.status}`}>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                      <circle cx="8" cy="8" r="6" />
+                      <path d="M8 4.5V8l2.5 1.5" />
+                    </svg>
+                    {t(`status.${s.status}`)}
+                  </span>
+                )}
               </div>
               <p className={styles.copy}>{t(`${s.id}.copy`)}</p>
               {s.links.length > 0 && (
