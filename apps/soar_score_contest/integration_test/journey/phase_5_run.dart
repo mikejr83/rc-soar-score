@@ -358,10 +358,52 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
       );
       await pumpUntilFound(tester, _key('menu-select-reflight'));
       await tapVisible(tester, _key('menu-select-reflight'));
+      await pumpUntilFound(tester, _key('refly-existing-yes'));
+      await tapVisible(tester, _key('refly-existing-yes'));
       await pumpUntilFound(tester, _key('refly-move-group'));
       expect(find.text(AppLocalizationsEn().reFlyMoveHelp), findsOneWidget);
       await tapVisible(tester, _key('refly-move-cancel'));
       await pumpUntilGone(tester, _key('refly-move-dialog'));
+    }),
+    timeout: _longStep,
+  );
+
+  await journey.step(
+    'Round 2: a drawn re-flight is put together and left without creating it',
+    () => inContest(() async {
+      await openRoundGroup(tester, 2, 1);
+      await tapVisible(
+        tester,
+        find.byWidgetPredicate((widget) {
+          final key = widget.key;
+          return key is ValueKey<String> && key.value.startsWith('row-menu-');
+        }).first,
+      );
+      await pumpUntilFound(tester, _key('menu-select-reflight'));
+      await tapVisible(tester, _key('menu-select-reflight'));
+      await pumpUntilFound(tester, _key('refly-existing-no'));
+      await tapVisible(tester, _key('refly-existing-no'));
+      await pumpUntilFound(tester, _key('draw-random'));
+      final words = AppLocalizationsEn();
+      // The pilot of the row is listed, and a move was possible.
+      expect(find.textContaining(words.reFlyDrawHowRow), findsOneWidget);
+      expect(_key('draw-deviation'), findsOneWidget);
+      await tapVisible(tester, _key('draw-random'));
+      await pumpUntilFound(tester, find.text(words.reFlyDrawNoteChoose));
+      await tapVisible(
+        tester,
+        find.byWidgetPredicate((widget) {
+          final key = widget.key;
+          return key is ValueKey<String> &&
+              key.value.startsWith('draw-choice-') &&
+              key.value.endsWith('-accepts');
+        }).last,
+      );
+      await pumpUntilGone(tester, find.text(words.reFlyDrawNoteChoose));
+      await tapVisible(tester, _key('wizard-back'));
+      await pumpUntilFound(tester, find.text(words.reFlyLeaveTitle));
+      await tapVisible(tester, find.text(words.reFlyLeave));
+      await pumpUntilGone(tester, _key('draw-random'));
     }),
     timeout: _longStep,
   );

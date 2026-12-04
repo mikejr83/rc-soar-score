@@ -7292,6 +7292,12 @@ abstract class AppLocalizations {
   /// **'A re-flight of this group as its participation currently stands can be performed. Original scores are kept and the final round score for the pilot will be the better of the two. Non-entered scores will be counted as a zero. Select ‘No’ if a random draw re-flight is to be performed. Select the ‘Cancel’ button and use the action menu on a pilot’s row to move single pilots to a later group.'**
   String get reFlyDialogBody;
 
+  /// Button answering No to a re-flight question.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get reFlyDialogNo;
+
   /// Title of the question asked before re-flying a group.
   ///
   /// In en, this message translates to:
@@ -7303,6 +7309,414 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yes'**
   String get reFlyDialogYes;
+
+  /// Choice: the pilot flies in the re-flight group without being granted it.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepts'**
+  String get reFlyDrawAccepts;
+
+  /// Spoken after Add Random.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added at random. Choose Accepts or Declines.'**
+  String reFlyDrawAddedRandom(String name);
+
+  /// Spoken after a pilot is added with the search.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added, Re-Flight granted.'**
+  String reFlyDrawAddedSearch(String name);
+
+  /// Why Create group is off.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pilot needs a choice.} other{{count} pilots need a choice.}}'**
+  String reFlyDrawBlockedChoice(int count);
+
+  /// Why Create group is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick “I understand” first.'**
+  String get reFlyDrawBlockedDeviation;
+
+  /// Why Create group is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark at least one pilot Re-Flight granted.'**
+  String get reFlyDrawBlockedGrant;
+
+  /// Why Create group is off: a listed pilot and what is wrong with them.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {reason}'**
+  String reFlyDrawBlockedPilot(String name, String reason);
+
+  /// Why Create group is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the smaller group.'**
+  String get reFlyDrawBlockedSmall;
+
+  /// Why Create group is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least 2 pilots.'**
+  String get reFlyDrawBlockedTwo;
+
+  /// Why a pilot cannot be granted a re-flight, when no better reason is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t be granted a re-flight'**
+  String get reFlyDrawCannotGrant;
+
+  /// Spoken label of the choices of a listed pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'Choice for {name}'**
+  String reFlyDrawChoiceFor(String name);
+
+  /// How full the re-flight group is.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {size} places filled'**
+  String reFlyDrawCount(int count, int size);
+
+  /// How many listed pilots declined.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} declined, not counted'**
+  String reFlyDrawDeclinedCount(int count);
+
+  /// Choice: the pilot declines to fly in the re-flight group.
+  ///
+  /// In en, this message translates to:
+  /// **'Declines'**
+  String get reFlyDrawDeclines;
+
+  /// Body of the notice that a move was possible.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving {name} into Group {group} would also give a re-flight within this round, without drawing extra pilots.'**
+  String reFlyDrawDevBody(String name, String group);
+
+  /// Checkbox acknowledging the deviation.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand, create a re-flight group instead'**
+  String get reFlyDrawDevConfirm;
+
+  /// Title of the notice that a move was possible.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving the pilot was the preferred option'**
+  String get reFlyDrawDevTitle;
+
+  /// Text shown while no pilot is listed.
+  ///
+  /// In en, this message translates to:
+  /// **'Find each one above. Then use Add Random to fill the group with pilots drawn at random.'**
+  String get reFlyDrawEmptyBody;
+
+  /// Title shown while no pilot is listed.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the pilots granted a re-flight'**
+  String get reFlyDrawEmptyTitle;
+
+  /// Line above the title of the page that puts together a drawn re-flight group.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round} · Drawn re-flight'**
+  String reFlyDrawEyebrow(int round);
+
+  /// Error on the draw page after the server refused to create the group.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} Nothing was saved, and your group is kept here. Check it and try again.'**
+  String reFlyDrawFailedBody(String reason);
+
+  /// Why a search result cannot be added.
+  ///
+  /// In en, this message translates to:
+  /// **'Group is full'**
+  String get reFlyDrawFull;
+
+  /// Under a listed pilot: drawn by Add Random.
+  ///
+  /// In en, this message translates to:
+  /// **'Added at random'**
+  String get reFlyDrawHowRandom;
+
+  /// Under a listed pilot: selected on the scoring page.
+  ///
+  /// In en, this message translates to:
+  /// **'From the row menu'**
+  String get reFlyDrawHowRow;
+
+  /// Under a listed pilot: found with the search.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by search'**
+  String get reFlyDrawHowSearch;
+
+  /// Introduction of the draw page.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the pilots granted a re-flight, then fill the group with pilots drawn at random. Pilots granted a re-flight get the re-flight result; the others keep the better of their two scores. The group is added at the end of round {round}.'**
+  String reFlyDrawIntro(int round);
+
+  /// Tooltip of the button that raises the group size.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger group'**
+  String get reFlyDrawLarger;
+
+  /// Heading of the list of pilots on the draw page.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilots in this re-flight'**
+  String get reFlyDrawListTitle;
+
+  /// Why a search result cannot be added.
+  ///
+  /// In en, this message translates to:
+  /// **'Already listed'**
+  String get reFlyDrawListed;
+
+  /// Shown while no pilot is counted.
+  ///
+  /// In en, this message translates to:
+  /// **'A re-flight group needs at least 2 pilots.'**
+  String get reFlyDrawMinNone;
+
+  /// Shown while one pilot is counted.
+  ///
+  /// In en, this message translates to:
+  /// **'A re-flight group needs at least 2 pilots. Add one more, or use Add Random.'**
+  String get reFlyDrawMinOne;
+
+  /// Why a pilot cannot be granted this re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Flies in a different re-flight from the pilots already granted'**
+  String get reFlyDrawMixed;
+
+  /// Shown when the search finds nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'No pilot matches “{query}”.'**
+  String reFlyDrawNoMatch(String query);
+
+  /// Why a pilot cannot be granted a re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Doesn’t fly this round'**
+  String get reFlyDrawNotFlying;
+
+  /// Under a pilot just drawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Accepts or Declines for this pilot.'**
+  String get reFlyDrawNoteChoose;
+
+  /// Under a listed pilot who declined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined. Stays listed, doesn’t count toward the group size, and Add Random won’t pick this pilot again.'**
+  String get reFlyDrawNoteDeclined;
+
+  /// Body of the notice on the draw page without a connection.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still create the group. It’s saved on this device and syncs when you’re back online.'**
+  String get reFlyDrawOfflineBody;
+
+  /// Title of the notice on the draw page without a connection.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re offline'**
+  String get reFlyDrawOfflineTitle;
+
+  /// Under a listed pilot: the group they flew in. The group is its letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Original group: Group {group}'**
+  String reFlyDrawOriginal(String group);
+
+  /// Why a pilot cannot be granted a re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Another draw for this pilot is in progress'**
+  String get reFlyDrawOtherDraw;
+
+  /// Why a group size cannot be filled.
+  ///
+  /// In en, this message translates to:
+  /// **'The other pilots are retired, already listed, or teammates of pilots already listed.'**
+  String get reFlyDrawOverBody;
+
+  /// Shown when the chosen group size cannot be filled.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {count} pilots can fly in this group.'**
+  String reFlyDrawOverTitle(int count);
+
+  /// Button that draws one pilot into the group.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Random'**
+  String get reFlyDrawRandom;
+
+  /// Why Add Random is off.
+  ///
+  /// In en, this message translates to:
+  /// **'The group is full. Remove a pilot or make the group larger to add more.'**
+  String get reFlyDrawRandomFull;
+
+  /// Explains the Add Random button.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds one pilot at a time, drawn from pilots not in this group. Never picks retired pilots, teammates of pilots already listed, or anyone who declined.'**
+  String get reFlyDrawRandomHelp;
+
+  /// Why Add Random is off.
+  ///
+  /// In en, this message translates to:
+  /// **'No pilot is left to draw.'**
+  String get reFlyDrawRandomNone;
+
+  /// Body of the notice after drawn pilots had to be removed.
+  ///
+  /// In en, this message translates to:
+  /// **'The pilots who can be drawn have changed. Pilots added at random were removed unless you granted them or they declined. Use Add Random again.'**
+  String get reFlyDrawRedrawBody;
+
+  /// Title of the notice after drawn pilots had to be removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilots drawn at random were removed'**
+  String get reFlyDrawRedrawTitle;
+
+  /// Tooltip of the button that removes a listed pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String reFlyDrawRemove(String name);
+
+  /// Spoken after a pilot is removed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed.'**
+  String reFlyDrawRemoved(String name);
+
+  /// Why a pilot cannot be granted a re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Retired'**
+  String get reFlyDrawRetired;
+
+  /// Hint of the pilot search.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a pilot by name or number'**
+  String get reFlyDrawSearchHint;
+
+  /// Label of the pilot search on the draw page.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a pilot to grant a re-flight'**
+  String get reFlyDrawSearchLabel;
+
+  /// Shown when a re-flight group has fewer pilots than the places asked for.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {size} places are filled.'**
+  String reFlyDrawShortTitle(int count, int size);
+
+  /// Button that scrolls to what blocks Create group.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get reFlyDrawShow;
+
+  /// Under the group size: the usual and the largest size.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round} median: {median} · contest allows up to {max}'**
+  String reFlyDrawSizeHelp(int round, int median, int max);
+
+  /// Label of the group size choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Group size'**
+  String get reFlyDrawSizeLabel;
+
+  /// Shown when the chosen size differs from the usual one.
+  ///
+  /// In en, this message translates to:
+  /// **'The discipline’s group size is {recommended}. This re-flight group will have {size} places.'**
+  String reFlyDrawSizeNote(int recommended, int size);
+
+  /// Checkbox confirming a smaller re-flight group.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a group of {count} instead of {size}'**
+  String reFlyDrawSmallConfirm(int count, int size);
+
+  /// Shown when the group has fewer pilots than the usual size.
+  ///
+  /// In en, this message translates to:
+  /// **'This group will have {count} pilots, fewer than the group size of {recommended}.'**
+  String reFlyDrawSmallTitle(int count, int recommended);
+
+  /// Tooltip of the button that lowers the group size.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller group'**
+  String get reFlyDrawSmaller;
+
+  /// On a search result: listed pilots of the same team. Names are comma separated.
+  ///
+  /// In en, this message translates to:
+  /// **'Teammate of {names}'**
+  String reFlyDrawTeammate(String names);
+
+  /// Explains why the changed re-flight could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'An earlier try reached the server. The changes you made after it weren’t saved. Check the group on the scoring page.'**
+  String get reFlyEarlierBody;
+
+  /// Button that opens the re-flight group an earlier try stored.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the group'**
+  String get reFlyEarlierOpen;
+
+  /// Shown on a re-flight page when an earlier try had stored the group.
+  ///
+  /// In en, this message translates to:
+  /// **'The group was already created'**
+  String get reFlyEarlierTitle;
+
+  /// Shown when an earlier try had stored the re-flight but it cannot be read now.
+  ///
+  /// In en, this message translates to:
+  /// **'An earlier try reached the server, and the changes you made after it weren’t saved. The group couldn’t be read yet. Try again.'**
+  String get reFlyEarlierUnreadBody;
+
+  /// Body of the question asked before a pilot is given a re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Should this pilot be granted a re-flight in an upcoming group? Select ‘No’ if the pilot should receive a re-flight in a group filled by a random draw.'**
+  String get reFlyExistingBody;
+
+  /// Title of the question asked before a pilot is given a re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-fly in existing group?'**
+  String get reFlyExistingTitle;
 
   /// Body of the banner shown when the server refuses to create the group. The reason is a full sentence from the server.
   ///
@@ -7393,6 +7807,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} moved to Group {group} for a re-flight.'**
   String reFlyMoveDone(String name, String group);
+
+  /// Title of the move dialog when an earlier try had already moved the pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'The pilot was already moved'**
+  String get reFlyMoveEarlierTitle;
 
   /// Title of the error when a move fails.
   ///

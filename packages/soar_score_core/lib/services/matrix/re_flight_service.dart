@@ -38,6 +38,7 @@ import 'matrix_service.dart';
 import 'matrix_slot_rules.dart';
 import 'seeded_random.dart';
 
+part 're_flight_create_draw.dart';
 part 're_flight_draw.dart';
 
 /// How a group of a round suits a pilot who is moved into it for a
@@ -143,7 +144,9 @@ class ReFlightService {
   /// [reason] records why. [deviationAcknowledged] records that the director
   /// acknowledged the discipline's preferred method was not used.
   ///
-  /// Idempotent on [id]: repeating the request returns the stored re-flight.
+  /// Idempotent on [id]: repeating the request returns the stored re-flight,
+  /// and one that asks for anything else under that id is refused with
+  /// `already_created`.
   ///
   /// Throws:
   /// - `EntityNotFoundError` for an unknown contest, assignment or
@@ -170,9 +173,26 @@ class ReFlightService {
     required Id actorId,
     required MutationMetadata metadata,
   }) => repository.officialScoreRepository.withContestGate(contestId, () async {
-    final stored = await _stored(contestId, id);
-    if (stored != null) return stored;
     final cleanReason = _requireReason(reason);
+    Future<ReFlight> repeated(ReFlight stored) async {
+      final flights = [for (final f in await _flights(stored)) f.assignment];
+      if (stored.type != ReFlightType.moveToGroup ||
+          stored.flownGroup != targetGroup ||
+          stored.reason != cleanReason ||
+          stored.deviationAcknowledged != deviationAcknowledged ||
+          flights.length != sourceAssignmentIds.length ||
+          flights.any(
+            (f) =>
+                !sourceAssignmentIds.contains(f.sourceAssignmentId) ||
+                f.lane != lanes[f.sourceAssignmentId],
+          )) {
+        _refuseRepeat();
+      }
+      return stored;
+    }
+
+    final stored = await _stored(contestId, id);
+    if (stored != null) return repeated(stored);
     if (sourceAssignmentIds.isEmpty) {
       throw ArgumentError('a re-flight needs at least one claimant');
     }
@@ -238,6 +258,7 @@ class ReFlightService {
       members: members,
       round: round,
       newGroup: false,
+      repeated: repeated,
       metadata: metadata,
       actorId: actorId,
       now: now,
@@ -255,7 +276,9 @@ class ReFlightService {
   /// [deviationAcknowledged] records that the director acknowledged a move to
   /// another group was possible.
   ///
-  /// Idempotent on [id]: repeating the request returns the stored re-flight.
+  /// Idempotent on [id]: repeating the request returns the stored re-flight,
+  /// and one that asks for anything else under that id is refused with
+  /// `already_created`.
   ///
   /// Throws the errors of [moveToGroup], and `ContestStateError` with
   /// `group_empty` for a group nobody flies and `not_in_group` for a claimant
@@ -271,9 +294,34 @@ class ReFlightService {
     required Id actorId,
     required MutationMetadata metadata,
   }) => repository.officialScoreRepository.withContestGate(contestId, () async {
-    final stored = await _stored(contestId, id);
-    if (stored != null) return stored;
     final cleanReason = _requireReason(reason);
+    Future<ReFlight> repeated(ReFlight stored) async {
+      final participants = await repository.reFlightParticipantRepository
+          .listForReFlight(stored.id);
+      final claimants = {
+        for (final p in participants)
+          if (p.role == ReFlightParticipantRole.awarded)
+            p.contestParticipationId,
+      };
+      if (stored.type != ReFlightType.reflyEntireGroup ||
+          stored.scheduledRoundId != roundId ||
+          stored.reason != cleanReason ||
+          stored.deviationAcknowledged != deviationAcknowledged ||
+          claimants.length != awardedParticipationIds.length ||
+          !claimants.containsAll(awardedParticipationIds)) {
+        _refuseRepeat();
+      }
+      for (final flight in await _flights(stored)) {
+        final source = await repository.matrixAssignmentRepository.findById(
+          flight.assignment.sourceAssignmentId!,
+        );
+        if (source?.group != group) _refuseRepeat();
+      }
+      return stored;
+    }
+
+    final stored = await _stored(contestId, id);
+    if (stored != null) return repeated(stored);
     if (awardedParticipationIds.isEmpty) {
       throw ArgumentError('a re-flight needs at least one claimant');
     }
@@ -347,6 +395,7 @@ class ReFlightService {
       members: flying,
       round: round,
       newGroup: true,
+      repeated: repeated,
       metadata: metadata,
       actorId: actorId,
       now: now,
@@ -641,6 +690,14 @@ class ReFlightService {
     }
     return stored;
   }
+
+  /// Refuses a request that reuses the id of a stored re-flight to ask for
+  /// something else, as a director does who changed it after losing the answer.
+  static Never _refuseRepeat() => throw ContestStateError(
+    'already_created',
+    'an earlier request already created this re-flight differently; '
+        'nothing more was changed',
+  );
 
   static String _requireReason(String reason) {
     final clean = reason.trim();
@@ -1020,6 +1077,7 @@ class ReFlightService {
     required List<_Member> members,
     required Round round,
     required bool newGroup,
+    required Future<ReFlight> Function(ReFlight stored) repeated,
     required MutationMetadata metadata,
     required Id actorId,
     required DateTime now,
@@ -1081,10 +1139,10 @@ class ReFlightService {
       );
       return stored.reFlight;
     } on AlreadyStoredError {
-      // The same request won the race: answer with what it stored.
+      // Another request with this id won the race.
       final winner = await _stored(contestId, reFlight.id);
       if (winner == null) rethrow;
-      return winner;
+      return repeated(winner);
     }
   }
 

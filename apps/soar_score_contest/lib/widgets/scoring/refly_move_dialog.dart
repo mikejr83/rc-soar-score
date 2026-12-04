@@ -6,6 +6,7 @@ import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../services/api_failure.dart';
+import '../../services/scoring/re_flight_repeat.dart';
 import '../../services/scoring/scoring_page_data.dart';
 import '../../services/scoring/scoring_row.dart';
 import '../../services/workspace/next_step/next_step_text.dart';
@@ -75,6 +76,13 @@ class _ReFlightMoveDialogState extends State<_ReFlightMoveDialog> {
   bool _attempted = false;
   ApiFailure? _failure;
 
+  /// Set when the server holds a move from an earlier try, other than the one
+  /// chosen now.
+  bool _movedEarlier = false;
+
+  /// That move, or null when it could not be read.
+  ReFlight? _earlier;
+
   @override
   void initState() {
     super.initState();
@@ -135,13 +143,31 @@ class _ReFlightMoveDialogState extends State<_ReFlightMoveDialog> {
       widget.onPending(false);
       if (mounted) navigator.pop(ReFlightMoveResult(reFlight));
     } on Object catch (error) {
+      ReFlight? earlier;
+      final repeat = createdByAnEarlierTry(error);
+      if (repeat) earlier = await _storedMove();
       widget.onPending(false);
       if (!mounted) return;
       setState(() {
+        _movedEarlier = repeat;
+        _earlier = earlier;
         _moving = false;
         _failure = ApiFailure.of(error);
       });
     }
+  }
+
+  Future<ReFlight?> _storedMove() =>
+      storedReFlight(widget.client, widget.data.contest.id, _reFlightId);
+
+  Future<void> _findEarlier() async {
+    setState(() => _moving = true);
+    final found = await _storedMove();
+    if (!mounted) return;
+    setState(() {
+      _moving = false;
+      _earlier = found;
+    });
   }
 
   void _close() =>
@@ -171,6 +197,7 @@ class _ReFlightMoveDialogState extends State<_ReFlightMoveDialog> {
     final material = MaterialLocalizations.of(context);
     final targets = _targets;
     final canMove = targets != null && targets.isNotEmpty && !_refused;
+    if (_movedEarlier) return _earlierMove(words);
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -212,6 +239,61 @@ class _ReFlightMoveDialogState extends State<_ReFlightMoveDialog> {
               label: Text(
                 _failure == null ? words.reFlyMoveConfirm : words.reFlyTryAgain,
               ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  /// Says an earlier try moved the pilot, in place of the choices, which can
+  /// no longer be saved. The group it chose is offered only once it has been
+  /// read.
+  Widget _earlierMove(AppLocalizations words) {
+    final stored = _earlier;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && !_moving) _close();
+      },
+      child: AlertDialog(
+        key: const ValueKey('refly-move-dialog'),
+        icon: const Icon(Icons.move_down),
+        title: Text(words.reFlyMoveEarlierTitle),
+        scrollable: true,
+        content: SizedBox(
+          width: 432,
+          child: Text(
+            stored == null
+                ? words.reFlyEarlierUnreadBody
+                : words.reFlyEarlierBody,
+          ),
+        ),
+        actions: [
+          if (stored == null) ...[
+            TextButton(
+              key: const ValueKey('refly-move-close-created'),
+              onPressed: _moving ? null : _close,
+              child: Text(MaterialLocalizations.of(context).closeButtonLabel),
+            ),
+            FilledButton(
+              key: const ValueKey('refly-move-find-created'),
+              onPressed: _moving ? null : _findEarlier,
+              child: _moving
+                  ? SizedBox.square(
+                      dimension: 16,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        semanticsLabel: words.reFlyLoading,
+                      ),
+                    )
+                  : Text(words.reFlyTryAgain),
+            ),
+          ] else
+            FilledButton(
+              key: const ValueKey('refly-move-open-created'),
+              onPressed: () =>
+                  Navigator.of(context).pop(ReFlightMoveResult(stored)),
+              child: Text(words.reFlyEarlierOpen),
             ),
         ],
       ),

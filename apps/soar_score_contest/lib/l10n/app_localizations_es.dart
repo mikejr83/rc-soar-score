@@ -5065,10 +5065,285 @@ class AppLocalizationsEs extends AppLocalizations {
       'Se puede realizar un re-vuelo de este grupo según su participación actual. Se conservan las puntuaciones originales y la puntuación final de la ronda para el piloto será la mejor de las dos. Las puntuaciones no ingresadas se contarán como cero. Seleccione \'No\' si se va a realizar un re-vuelo por sorteo aleatorio. Seleccione el botón \'Cancelar\' y use el menú de acciones en la fila de un piloto para mover pilotos individuales a un grupo posterior.';
 
   @override
+  String get reFlyDialogNo => 'No';
+
+  @override
   String get reFlyDialogTitle => '¿Re-volar todo el grupo?';
 
   @override
   String get reFlyDialogYes => 'Sí';
+
+  @override
+  String get reFlyDrawAccepts => 'Acepta';
+
+  @override
+  String reFlyDrawAddedRandom(String name) {
+    return '$name añadido al azar. Elija Acepta o Rechaza.';
+  }
+
+  @override
+  String reFlyDrawAddedSearch(String name) {
+    return '$name añadido, Re-vuelo concedido.';
+  }
+
+  @override
+  String reFlyDrawBlockedChoice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pilotos necesitan una elección.',
+      one: '1 piloto necesita una elección.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reFlyDrawBlockedDeviation => 'Marque primero «Lo entiendo».';
+
+  @override
+  String get reFlyDrawBlockedGrant =>
+      'Marca al menos un piloto como Re-vuelo concedido.';
+
+  @override
+  String reFlyDrawBlockedPilot(String name, String reason) {
+    return '$name: $reason';
+  }
+
+  @override
+  String get reFlyDrawBlockedSmall => 'Confirme el grupo más pequeño.';
+
+  @override
+  String get reFlyDrawBlockedTwo => 'Añada al menos 2 pilotos.';
+
+  @override
+  String get reFlyDrawCannotGrant => 'No se le puede conceder un re-vuelo';
+
+  @override
+  String reFlyDrawChoiceFor(String name) {
+    return 'Elección para $name';
+  }
+
+  @override
+  String reFlyDrawCount(int count, int size) {
+    return '$count de $size plazas ocupadas';
+  }
+
+  @override
+  String reFlyDrawDeclinedCount(int count) {
+    return '$count rechazaron, no se cuentan';
+  }
+
+  @override
+  String get reFlyDrawDeclines => 'Rechaza';
+
+  @override
+  String reFlyDrawDevBody(String name, String group) {
+    return 'Mover a $name al Grupo $group también daría un re-vuelo dentro de esta ronda, sin sortear pilotos adicionales.';
+  }
+
+  @override
+  String get reFlyDrawDevConfirm =>
+      'Lo entiendo, crear un grupo de re-vuelo en su lugar';
+
+  @override
+  String get reFlyDrawDevTitle => 'Mover al piloto era la opción preferida';
+
+  @override
+  String get reFlyDrawEmptyBody =>
+      'Encuentre a cada uno arriba. Luego use Añadir aleatorio para completar el grupo con pilotos elegidos al azar.';
+
+  @override
+  String get reFlyDrawEmptyTitle =>
+      'Añade los pilotos con un re-vuelo concedido';
+
+  @override
+  String reFlyDrawEyebrow(int round) {
+    return 'Ronda $round · Re-vuelo por sorteo';
+  }
+
+  @override
+  String reFlyDrawFailedBody(String reason) {
+    return '$reason No se guardó nada y tu grupo se mantiene aquí. Revísalo e inténtalo de nuevo.';
+  }
+
+  @override
+  String get reFlyDrawFull => 'El grupo está lleno';
+
+  @override
+  String get reFlyDrawHowRandom => 'Añadido al azar';
+
+  @override
+  String get reFlyDrawHowRow => 'Desde el menú de fila';
+
+  @override
+  String get reFlyDrawHowSearch => 'Añadido mediante búsqueda';
+
+  @override
+  String reFlyDrawIntro(int round) {
+    return 'Añade los pilotos con un re-vuelo concedido y completa el grupo con pilotos sorteados. Los pilotos con re-vuelo concedido obtienen el resultado del re-vuelo; los demás conservan la mejor de sus dos puntuaciones. El grupo se añade al final de la ronda $round.';
+  }
+
+  @override
+  String get reFlyDrawLarger => 'Grupo más grande';
+
+  @override
+  String get reFlyDrawListTitle => 'Pilotos en este re-vuelo';
+
+  @override
+  String get reFlyDrawListed => 'Ya está listado';
+
+  @override
+  String get reFlyDrawMinNone =>
+      'Un grupo de re-vuelo necesita al menos 2 pilotos.';
+
+  @override
+  String get reFlyDrawMinOne =>
+      'Un grupo de re-vuelo necesita al menos 2 pilotos. Añade uno más o usa Añadir aleatorio.';
+
+  @override
+  String get reFlyDrawMixed =>
+      'Vuela en un re-vuelo distinto al de los pilotos ya elegidos';
+
+  @override
+  String reFlyDrawNoMatch(String query) {
+    return 'Ningún piloto coincide con «$query».';
+  }
+
+  @override
+  String get reFlyDrawNotFlying => 'No vuela en esta ronda';
+
+  @override
+  String get reFlyDrawNoteChoose => 'Elija Acepta o Rechaza para este piloto.';
+
+  @override
+  String get reFlyDrawNoteDeclined =>
+      'Rechazado. Sigue listado, no cuenta para el tamaño del grupo y Añadir aleatorio no volverá a elegir a este piloto.';
+
+  @override
+  String get reFlyDrawOfflineBody =>
+      'Aún puede crear el grupo. Se guarda en este dispositivo y se sincroniza cuando vuelva a estar en línea.';
+
+  @override
+  String get reFlyDrawOfflineTitle => 'Está sin conexión';
+
+  @override
+  String reFlyDrawOriginal(String group) {
+    return 'Grupo original: Grupo $group';
+  }
+
+  @override
+  String get reFlyDrawOtherDraw => 'Hay otro sorteo en curso para este piloto';
+
+  @override
+  String get reFlyDrawOverBody =>
+      'Los demás pilotos están retirados, ya están listados o son compañeros de equipo de pilotos ya listados.';
+
+  @override
+  String reFlyDrawOverTitle(int count) {
+    return 'Solo $count pilotos pueden volar en este grupo.';
+  }
+
+  @override
+  String get reFlyDrawRandom => 'Añadir aleatorio';
+
+  @override
+  String get reFlyDrawRandomFull =>
+      'El grupo está lleno. Quite un piloto o haga el grupo más grande para añadir más.';
+
+  @override
+  String get reFlyDrawRandomHelp =>
+      'Añade un piloto a la vez, elegido entre los pilotos que no están en este grupo. Nunca elige pilotos retirados, compañeros de equipo de pilotos ya listados ni a nadie que haya rechazado.';
+
+  @override
+  String get reFlyDrawRandomNone => 'No queda ningún piloto para sortear.';
+
+  @override
+  String get reFlyDrawRedrawBody =>
+      'Los pilotos que se pueden sortear han cambiado. Se quitaron los añadidos al azar, salvo los que tienen un re-vuelo concedido o lo rechazaron. Usa Añadir aleatorio de nuevo.';
+
+  @override
+  String get reFlyDrawRedrawTitle =>
+      'Se eliminaron los pilotos seleccionados al azar';
+
+  @override
+  String reFlyDrawRemove(String name) {
+    return 'Quitar $name';
+  }
+
+  @override
+  String reFlyDrawRemoved(String name) {
+    return '$name quitado.';
+  }
+
+  @override
+  String get reFlyDrawRetired => 'Retirado';
+
+  @override
+  String get reFlyDrawSearchHint => 'Buscar un piloto por nombre o número';
+
+  @override
+  String get reFlyDrawSearchLabel =>
+      'Buscar un piloto para concederle un re-vuelo';
+
+  @override
+  String reFlyDrawShortTitle(int count, int size) {
+    return '$count de $size plazas están ocupadas.';
+  }
+
+  @override
+  String get reFlyDrawShow => 'Mostrar';
+
+  @override
+  String reFlyDrawSizeHelp(int round, int median, int max) {
+    return 'Mediana de la ronda $round: $median · el concurso permite hasta $max';
+  }
+
+  @override
+  String get reFlyDrawSizeLabel => 'Tamaño del grupo';
+
+  @override
+  String reFlyDrawSizeNote(int recommended, int size) {
+    return 'El tamaño de grupo de la disciplina es $recommended. Este grupo de re-vuelo tendrá $size plazas.';
+  }
+
+  @override
+  String reFlyDrawSmallConfirm(int count, int size) {
+    return 'Crear un grupo de $count en lugar de $size';
+  }
+
+  @override
+  String reFlyDrawSmallTitle(int count, int recommended) {
+    return 'Este grupo tendrá $count pilotos, menos que el tamaño de grupo de $recommended.';
+  }
+
+  @override
+  String get reFlyDrawSmaller => 'Grupo más pequeño';
+
+  @override
+  String reFlyDrawTeammate(String names) {
+    return 'Compañero de equipo de $names';
+  }
+
+  @override
+  String get reFlyEarlierBody =>
+      'Un intento anterior llegó al servidor. Los cambios que hizo después no se guardaron. Revise el grupo en la página de puntuación.';
+
+  @override
+  String get reFlyEarlierOpen => 'Abrir el grupo';
+
+  @override
+  String get reFlyEarlierTitle => 'El grupo ya se había creado';
+
+  @override
+  String get reFlyEarlierUnreadBody =>
+      'Un intento anterior llegó al servidor y los cambios que hizo después no se guardaron. Todavía no se pudo leer el grupo. Inténtelo de nuevo.';
+
+  @override
+  String get reFlyExistingBody =>
+      '¿Debe concederse a este piloto un re-vuelo en un próximo grupo? Selecciona «No» si el piloto debe recibir un re-vuelo en un grupo completado por sorteo.';
+
+  @override
+  String get reFlyExistingTitle => '¿Re-volar en un grupo existente?';
 
   @override
   String reFlyFailedBody(String reason) {
@@ -5124,6 +5399,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String reFlyMoveDone(String name, String group) {
     return '$name movido al Grupo $group para un re-vuelo.';
   }
+
+  @override
+  String get reFlyMoveEarlierTitle => 'El piloto ya se había movido';
 
   @override
   String get reFlyMoveFailedTitle => 'El piloto no fue movido';

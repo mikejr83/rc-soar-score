@@ -16,7 +16,10 @@ import 'package:soar_score_core/soar_score_core.dart';
 ///   the re-flight ready to fly;
 /// - `GET /contests/{id}/re-flights/move-targets?assignment_id=…` lists the
 ///   groups a pilot could fly a re-flight in;
-/// - `POST /contests/{id}/re-flights/move` awards a re-flight in one of them.
+/// - `POST /contests/{id}/re-flights/move` awards a re-flight in one of them;
+/// - `GET /contests/{id}/re-flights/draw-context?round_id=…` lists what a
+///   drawn group of a round can be made of;
+/// - `POST /contests/{id}/re-flights/draw` creates a drawn re-flight group.
 ///
 /// The handlers only translate between HTTP and [ReFlightService].
 void addReFlightRoutes(
@@ -86,6 +89,57 @@ void addReFlightRoutes(
       lanes: lane == null ? const {} : {body.sourceAssignmentId: lane},
       reason: body.reason,
       allowNotIdeal: body.allowNotIdeal,
+      actorId: principal.accountId,
+      metadata: writeMetadata(principal),
+    );
+    await recalculationService.recalculateAfterEntry(
+      contestId,
+      cause: 'a re-flight',
+    );
+    return jsonResponse(reFlight.toJson(), statusCode: 201);
+  });
+
+  router.get('/contests/<id>/re-flights/draw-context', (
+    Request request,
+    String id,
+  ) async {
+    final contestId = Id.parse(id);
+    await requireContestDirector(request, repository, contestId);
+    final roundId = request.url.queryParameters['round_id'];
+    if (roundId == null) {
+      throw ArgumentError('round_id is required');
+    }
+    final context = await service.drawContext(contestId, Id.parse(roundId));
+    return jsonResponse(
+      ReFlightDrawContextView(
+        recommendedSize: context.recommendedSize,
+        maximumSize: context.maximumSize,
+        pilots: [
+          for (final pilot in context.pilots) ReFlightDrawPilotView.of(pilot),
+        ],
+      ).toJson(),
+    );
+  });
+
+  router.post('/contests/<id>/re-flights/draw', (
+    Request request,
+    String id,
+  ) async {
+    final principal = requirePrincipal(request);
+    final contestId = Id.parse(id);
+    await requireContestDirector(request, repository, contestId);
+    final body = await readJsonBody(request, CreateRandomDrawRequest.fromJson);
+
+    final reFlight = await service.createRandomDraw(
+      contestId,
+      id: body.id,
+      roundId: body.roundId,
+      history: [for (final action in body.history) action.toAction()],
+      seed: body.seed,
+      requestedGroupSize: body.requestedGroupSize,
+      sizeExceptionConfirmed: body.sizeExceptionConfirmed,
+      reason: body.reason,
+      deviationAcknowledged: body.deviationAcknowledged,
       actorId: principal.accountId,
       metadata: writeMetadata(principal),
     );

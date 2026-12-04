@@ -67,10 +67,12 @@ The draw page follows these rules:
 
 - The group size defaults to the median group size of the round and is capped at what the contest configuration allows. The discipline's recommended re-flight group size (for example 6 in F5J, see the discipline documents) is a guideline, not the default: when the chosen size is below it, the page says so and requires the director to confirm the exception. In the first release the recommended size is read from the discipline requirements and is not a field of the discipline profile.
 - A re-flight group needs at least 2 pilots. The exception path covers every size from the minimum of 2 up to the recommended size. If fewer than 2 pilots can be had (for example everyone else declines or is excluded), the draw cannot produce a group: the director cancels the re-flight and uses another method.
+- A group created with places of the chosen size still empty needs the director's confirmation.
 - Pilots can be added by searching, up to the group size. Pilots added this way, and the pilot the director selected for the re-flight, are marked as granted the re-flight.
 - Add Random adds one pilot per use, drawn from the pilots not already in the group. It never picks a retired pilot, and when teams are on it never picks a teammate of a pilot already in the group. Each use records its seed. A drawn pilot starts with no choice recorded.
 - Each pilot has exactly one choice: granted the re-flight, accepts, or declines. Every pilot needs a choice before the group can be created.
-- A declined pilot stays listed and in the audit history, does not count toward the group size or the minimum, and is never drawn again.
+- A declined pilot stays listed and in the audit history, does not count toward the group size or the minimum, and is never drawn again. The director can change a choice made by mistake, after which the pilot can be removed, but Add Random still leaves that pilot out.
+- The pilots granted a re-flight may come from different groups of the round. The new group is named after the group of the first of them listed.
 - The re-flight is created ready to fly. The earlier statuses matter only once participant notices exist.
 - The reason is prefilled with a default the director can edit, so a director who wants a re-flight can click through with the defaults.
 

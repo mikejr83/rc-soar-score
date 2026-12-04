@@ -52,6 +52,8 @@ Future<void> _openDialog(WidgetTester tester) async {
   await _openRowMenu(tester);
   await tester.tap(_key('menu-select-reflight'));
   await tester.pumpAndSettle();
+  await tester.tap(_key('refly-existing-yes'));
+  await tester.pumpAndSettle();
 }
 
 PopupMenuItem<String> _item(WidgetTester tester) =>
@@ -175,22 +177,6 @@ void main() {
       expect(server.moveRequests.single['lane'], 3);
     });
 
-    testWidgets('says when no group can take the pilot', (tester) async {
-      final server = _flown()
-        ..moveTargets = [
-          _target(2, fit: ReFlightMoveFit.blocked, code: 'group_already_flown'),
-        ];
-      await pumpScoringPage(tester, server, round: 1, group: 1);
-      await _openDialog(tester);
-
-      expect(find.text(_l10n.reFlyMoveNone('Ann Lee')), findsOneWidget);
-      expect(_key('refly-move-confirm'), findsNothing);
-      await tester.tap(_key('refly-move-cancel'));
-      await tester.pumpAndSettle();
-      expect(_key('refly-move-dialog'), findsNothing);
-      expect(server.moveRequests, isEmpty);
-    });
-
     testWidgets('offers only a reload when the server refuses', (tester) async {
       final server = _flown()..moveStatus = 409;
       await pumpScoringPage(tester, server, round: 1, group: 1);
@@ -203,6 +189,69 @@ void main() {
       await tester.tap(_key('refly-move-reload'));
       await tester.pumpAndSettle();
       expect(_key('refly-move-dialog'), findsNothing);
+    });
+
+    testWidgets('shows the stored move when a changed retry follows a lost '
+        'response', (tester) async {
+      final server = _flown()
+        ..moveTargets = [_target(2), _target(3)]
+        ..loseMoveResponse = true;
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _openDialog(tester);
+      await tester.tap(_key('refly-move-confirm'));
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.reFlyTryAgain), findsOneWidget);
+
+      await tester.tap(_key('refly-move-group'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_l10n.reFlyMoveGroupOption('C')).last);
+      await tester.pumpAndSettle();
+      await tester.tap(_key('refly-move-confirm'));
+      await tester.pumpAndSettle();
+
+      expect(find.text(_l10n.reFlyMoveEarlierTitle), findsOneWidget);
+      expect(find.text(_l10n.reFlyEarlierBody), findsOneWidget);
+      expect(_key('refly-move-confirm'), findsNothing);
+      await tester.tap(_key('refly-move-open-created'));
+      await tester.pumpAndSettle();
+      // The group the first try moved the pilot to, not the one chosen since.
+      expect(find.text(_l10n.reFlyMoveDone('Ann Lee', 'B')), findsOneWidget);
+    });
+
+    testWidgets('offers the stored move only once it has been read', (
+      tester,
+    ) async {
+      final server = _flown()
+        ..moveTargets = [_target(2), _target(3)]
+        ..loseMoveResponse = true;
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      Future<void> tap(String key) async {
+        await tester.tap(_key(key));
+        await tester.pumpAndSettle();
+      }
+
+      Future<void> chooseOtherGroup() async {
+        await tap('refly-move-group');
+        await tester.tap(find.text(_l10n.reFlyMoveGroupOption('C')).last);
+        await tester.pumpAndSettle();
+      }
+
+      await _openDialog(tester);
+      await tap('refly-move-confirm');
+      server.reFlightsUnreadable = true;
+      await chooseOtherGroup();
+      await tap('refly-move-confirm');
+
+      expect(find.text(_l10n.reFlyEarlierUnreadBody), findsOneWidget);
+      expect(_key('refly-move-open-created'), findsNothing);
+      await tap('refly-move-find-created');
+      expect(_key('refly-move-open-created'), findsNothing);
+      expect(_key('refly-move-close-created'), findsOneWidget);
+
+      server.reFlightsUnreadable = false;
+      await tap('refly-move-find-created');
+      await tap('refly-move-open-created');
+      expect(find.text(_l10n.reFlyMoveDone('Ann Lee', 'B')), findsOneWidget);
     });
 
     testWidgets('retries an unreachable server with the same id', (

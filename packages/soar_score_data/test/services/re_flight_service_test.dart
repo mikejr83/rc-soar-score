@@ -408,6 +408,91 @@ void _tests(Backend backend) {
       });
     });
 
+    group('a repeated id', () {
+      Future<void> expectOneReFlight() async => expect(
+        await repository.reFlightRepository.listForContest(contestId),
+        hasLength(1),
+      );
+
+      test('of a move must ask for the move it stored', () async {
+        await fly(big);
+        final members = await groupOf(big);
+        final source = members.first;
+        final id = core.Id.create();
+        Future<core.ReFlight> attempt({
+          core.Id? assignment,
+          int? target,
+          Map<core.Id, int> lanes = const {},
+          String reason = 'Interference',
+          bool acknowledged = false,
+        }) => service.moveToGroup(
+          contestId,
+          id: id,
+          sourceAssignmentIds: [assignment ?? source.id],
+          targetGroup: target ?? small,
+          lanes: lanes,
+          reason: reason,
+          deviationAcknowledged: acknowledged,
+          actorId: actor,
+          metadata: meta(),
+        );
+        final stored = await attempt();
+
+        for (final retry in [
+          () => attempt(assignment: members[1].id),
+          () => attempt(target: big),
+          () => attempt(lanes: {source.id: 1}),
+          () => attempt(reason: 'Timer failure'),
+          () => attempt(acknowledged: true),
+          () => refly(big, {source.contestParticipationId}, id: id),
+        ]) {
+          await expectRefused(retry(), 'already_created');
+        }
+        expect((await attempt(reason: ' Interference ')).id, stored.id);
+        await expectOneReFlight();
+      });
+
+      test('of a whole group must ask for the group it stored', () async {
+        await fly(big);
+        final members = await groupOf(big);
+        final claimant = members.first.contestParticipationId;
+        final other = members[1].contestParticipationId;
+        final id = core.Id.create();
+        Future<core.ReFlight> attempt({
+          core.Id? roundId,
+          int? group,
+          Set<core.Id>? awarded,
+          String reason = 'Re-fly whole group',
+          bool acknowledged = false,
+        }) => service.reflyGroup(
+          contestId,
+          id: id,
+          roundId: roundId ?? round.id,
+          group: group ?? big,
+          awardedParticipationIds: awarded ?? {claimant},
+          reason: reason,
+          deviationAcknowledged: acknowledged,
+          actorId: actor,
+          metadata: meta(),
+        );
+        final stored = await attempt();
+
+        for (final retry in [
+          () => attempt(awarded: {claimant, other}),
+          () => attempt(awarded: {other}),
+          () => attempt(group: small),
+          () => attempt(roundId: core.Id.create()),
+          () => attempt(reason: 'Timer failure'),
+          () => attempt(acknowledged: true),
+          () => move(members.first, small, id: id),
+        ]) {
+          await expectRefused(retry(), 'already_created');
+        }
+        expect((await attempt()).id, stored.id);
+        await expectOneReFlight();
+      });
+    });
+
     group('re-fly the whole group', () {
       setUp(() => fly(big));
 

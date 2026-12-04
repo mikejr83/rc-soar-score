@@ -122,6 +122,15 @@ void main() {
         'matrix': contestMatrixPath(id),
         'scoring': contestScoringPath(id, round: 1, group: 1),
         're-flight selection': contestReFlightPath(flownId.value, 1, 1),
+        'drawn re-flight': contestReFlightDrawPath(
+          flownId.value,
+          1,
+          1,
+          pilot: flown.assignments
+              .firstWhere((a) => a.group == 1)
+              .contestParticipationId
+              .value,
+        ),
         'reports': contestReportsPath(id),
         'pilot scoring cards': contestReportPath(id, ReportKind.cards),
         'sync': contestSyncPath(id),
@@ -185,6 +194,13 @@ void main() {
                 find.byKey(const ValueKey('refly-reason')),
                 findsOneWidget,
                 reason: 'The selection page must load before checking layout',
+              );
+            }
+            if (name == 'drawn re-flight') {
+              expect(
+                find.byKey(const ValueKey('draw-random')),
+                findsOneWidget,
+                reason: 'The draw page must load before checking layout',
               );
             }
             if (name == 'publication') {

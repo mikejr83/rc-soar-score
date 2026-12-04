@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart' show QueryExecutor, QueryInterceptor;
 import 'package:soar_score_core/services/services.dart';
 import 'package:soar_score_core/soar_score_core.dart' as core;
 import 'package:soar_score_data/soar_score_data.dart';
@@ -20,6 +21,7 @@ void _tests(Backend backend) {
     late core.Round round;
     final actor = core.Id.create();
     var mutations = 0;
+    final failure = _FailAuditWrite();
 
     core.MutationMetadata meta() => core.MutationMetadata(
       clientMutationId: 'draw-${mutations++}',
@@ -30,12 +32,18 @@ void _tests(Backend backend) {
 
     /// Eight pilots in two groups of four: the recommended size is 4 and so
     /// is the maximum.
-    Future<void> draw({Map<String, Object?> coreOptions = const {}}) async {
+    Future<void> draw({
+      Map<String, Object?> coreOptions = const {},
+      int pilots = 8,
+      int groups = 2,
+      String prefix = 'setup',
+    }) async {
       contestId = await drawnContest(
         repository,
         actor,
-        pilots: 8,
-        groupsPerRound: 2,
+        pilots: pilots,
+        groupsPerRound: groups,
+        mutationPrefix: prefix,
         coreOptions: coreOptions,
       );
       round = (await MatrixService(repository).current(contestId)).rounds
@@ -160,13 +168,467 @@ void _tests(Backend backend) {
     }
 
     setUp(() async {
-      inst = await Installation.open(backend);
+      failure.remaining = null;
+      inst = await Installation.open(backend, interceptor: failure);
       await SystemDataSeeder(inst.db).seed();
       repository = Repository(inst.db);
       service = ReFlightService(repository);
       await draw();
     });
     tearDown(() => inst.close());
+
+    group('created in one step', () {
+      Future<core.ReFlightDrawPilot> pilotIn(int group, [int index = 0]) async {
+        final flown = await groupOf(group);
+        final context = await service.drawContext(contestId, round.id);
+        return context.pilots.firstWhere(
+          (p) => p.participationId == flown[index].contestParticipationId,
+        );
+      }
+
+      Future<core.ReFlight> create(
+        List<ReFlightDrawAction> history, {
+        int size = 4,
+        bool confirm = false,
+        int seed = 11,
+        core.Id? id,
+        String reason = 'Mid-air collision',
+      }) => service.createRandomDraw(
+        contestId,
+        id: id ?? core.Id.create(),
+        roundId: round.id,
+        history: history,
+        seed: seed,
+        requestedGroupSize: size,
+        sizeExceptionConfirmed: confirm,
+        reason: reason,
+        actorId: actor,
+        metadata: meta(),
+      );
+
+      /// Granted [claimant], then [count] uses of "Add Random", each pilot
+      /// accepting, as the app records them.
+      Future<List<ReFlightDrawAction>> drawn(
+        core.Id claimant,
+        int count, {
+        int seed = 11,
+      }) async {
+        final context = await service.drawContext(contestId, round.id);
+        final listed = {claimant};
+        final history = [ReFlightDrawAction.added(claimant)];
+        for (var n = 1; n <= count; n++) {
+          final pool = reFlightDrawCandidates(
+            context.pilots,
+            listed: listed,
+            counted: listed,
+          );
+          final pick = reFlightDrawPick(pool, reFlightDrawSeed(seed, n));
+          history.addAll([
+            ReFlightDrawAction.drawn(pick),
+            ReFlightDrawAction.chose(pick, ReFlightDrawChoice.accepts),
+          ]);
+          listed.add(pick);
+        }
+        return history;
+      }
+
+      /// Pilots added by hand: the first granted, the second accepting.
+      List<ReFlightDrawAction> pair(core.Id granted, core.Id accepting) => [
+        ReFlightDrawAction.added(granted),
+        ReFlightDrawAction.added(accepting),
+        ReFlightDrawAction.chose(accepting, ReFlightDrawChoice.accepts),
+      ];
+
+      Future<core.Id> otherThan(Set<core.Id> taken) async =>
+          (await service.drawContext(contestId, round.id)).pilots
+              .map((p) => p.participationId)
+              .firstWhere((p) => !taken.contains(p));
+
+      test('says what a draw can be made of', () async {
+        final context = await service.drawContext(contestId, round.id);
+
+        expect(context.recommendedSize, 4);
+        expect(context.maximumSize, 4);
+        expect(context.pilots, hasLength(8));
+        expect(context.pilots.map((p) => p.claimBlock), everyElement(isNull));
+        expect(context.pilots.map((p) => p.group).toSet(), {1, 2});
+      });
+
+      test('grants pilots of both groups and keeps a decline', () async {
+        final first = (await pilotIn(2)).participationId;
+        final context = await service.drawContext(contestId, round.id);
+        core.Id pickAfter(Set<core.Id> listed, Set<core.Id> counted, int n) =>
+            reFlightDrawPick(
+              reFlightDrawCandidates(
+                context.pilots,
+                listed: listed,
+                counted: counted,
+              ),
+              reFlightDrawSeed(11, n),
+            );
+        final declining = pickAfter({first}, {first}, 1);
+        final accepting = pickAfter({first, declining}, {first}, 2);
+        final second = await otherThan({first, declining, accepting});
+        final history = [
+          ReFlightDrawAction.added(first),
+          ReFlightDrawAction.drawn(declining),
+          ReFlightDrawAction.chose(declining, ReFlightDrawChoice.declines),
+          ReFlightDrawAction.drawn(accepting),
+          ReFlightDrawAction.chose(accepting, ReFlightDrawChoice.accepts),
+          ReFlightDrawAction.added(second),
+        ];
+        final id = core.Id.create();
+
+        final reFlight = await create(history, confirm: true, id: id);
+
+        expect(reFlight.status, core.ReFlightStatus.readyToFly);
+        expect(reFlight.type, core.ReFlightType.randomDraw);
+        expect(reFlight.sourceGroup, 2);
+        expect(reFlight.flownGroup, 3);
+        final participants = await repository.reFlightParticipantRepository
+            .listForReFlight(id);
+        final declined = participants.singleWhere(
+          (p) => p.contestParticipationId == declining,
+        );
+        expect(declined.role, core.ReFlightParticipantRole.excluded);
+        expect(declined.assignmentId, isNull);
+        expect(declined.drawPosition, 1);
+        final flights =
+            (await repository.matrixAssignmentRepository.listLiveForRound(
+              round.id,
+            )).where((a) => a.reFlightId == id).toList();
+        expect(flights, hasLength(3));
+        expect(await auditsOf(id), hasLength(3));
+        // Repeating the request stores nothing more.
+        await create(history, confirm: true, id: id);
+        expect(await auditsOf(id), hasLength(3));
+      });
+
+      test('a pilot drawn and removed again stays in the history', () async {
+        final claimant = (await pilotIn(1)).participationId;
+        final context = await service.drawContext(contestId, round.id);
+        core.Id pick(int n) => reFlightDrawPick(
+          reFlightDrawCandidates(
+            context.pilots,
+            listed: {claimant},
+            counted: {claimant},
+          ),
+          reFlightDrawSeed(11, n),
+        );
+        final removed = pick(1);
+        final kept = pick(2);
+        final id = core.Id.create();
+
+        await create(
+          [
+            ReFlightDrawAction.added(claimant),
+            ReFlightDrawAction.drawn(removed),
+            ReFlightDrawAction.removed(removed),
+            ReFlightDrawAction.drawn(kept),
+            ReFlightDrawAction.chose(kept, ReFlightDrawChoice.accepts),
+          ],
+          confirm: true,
+          id: id,
+        );
+
+        final participants = await repository.reFlightParticipantRepository
+            .listForReFlight(id);
+        expect(participants.map((p) => p.contestParticipationId).toSet(), {
+          claimant,
+          kept,
+        });
+        expect(await auditsOf(id), hasLength(3));
+      });
+
+      test(
+        'stores nothing when the audit of a draw cannot be written',
+        () async {
+          final claimant = (await pilotIn(1)).participationId;
+          final history = await drawn(claimant, 2);
+          final id = core.Id.create();
+          Future<core.ReFlight> attempt() =>
+              create(history, confirm: true, id: id);
+          final before = await repository.matrixAssignmentRepository
+              .listLiveForRound(round.id);
+          // The group and its `created` event are written, then the first
+          // `drawn` event is, and the second one fails.
+          failure.remaining = 2;
+
+          await expectLater(attempt(), throwsA(anything));
+
+          expect(failure.remaining, isNull, reason: 'the failure was injected');
+          expect(
+            await repository.reFlightRepository.listForContest(contestId),
+            isEmpty,
+          );
+          expect(await auditsOf(id), isEmpty);
+          expect(
+            await repository.matrixAssignmentRepository.listLiveForRound(
+              round.id,
+            ),
+            hasLength(before.length),
+          );
+          expect(
+            (await repository.roundGroupRepository.listForRound(round.id))
+                .map((g) => g.groupNumber),
+            isNot(contains(3)),
+          );
+
+          await attempt();
+
+          expect(await auditsOf(id), hasLength(3));
+        },
+      );
+
+      test(
+        'a pick does not follow from pilots the history never listed',
+        () async {
+          final claimant = (await pilotIn(1)).participationId;
+          final honest = (await drawn(claimant, 1))[1].participationId;
+          final wanted = await otherThan({claimant, honest});
+
+          // The pool of a call is what the actions before it leave, so claiming
+          // another pick is refused however the request is put together.
+          await expectRefused(
+            create([
+              ReFlightDrawAction.added(claimant),
+              ReFlightDrawAction.drawn(wanted),
+              ReFlightDrawAction.chose(wanted, ReFlightDrawChoice.accepts),
+            ], confirm: true),
+            'draw_changed',
+          );
+          expect(
+            await repository.reFlightRepository.listForContest(contestId),
+            isEmpty,
+          );
+        },
+      );
+
+      test('refuses an action the list does not allow', () async {
+        final one = (await pilotIn(1)).participationId;
+        final two = (await pilotIn(2)).participationId;
+
+        for (final history in [
+          [...pair(one, two), ReFlightDrawAction.added(one)],
+          [
+            ...pair(one, two),
+            ReFlightDrawAction.removed(await otherThan({one, two})),
+          ],
+          [ReFlightDrawAction.chose(one, ReFlightDrawChoice.granted)],
+        ]) {
+          await expectLater(
+            create(history, confirm: true),
+            throwsArgumentError,
+          );
+        }
+      });
+
+      test('never draws a pilot who declined again', () async {
+        final claimant = (await pilotIn(1)).participationId;
+        final context = await service.drawContext(contestId, round.id);
+        List<core.Id> pool(Set<core.Id> listed) => reFlightDrawCandidates(
+          context.pilots,
+          listed: listed,
+          counted: {claimant},
+        );
+        // A seed whose second call would pick the first pilot again if that
+        // pilot were still in its pool.
+        core.Id pick(int seed, int n) =>
+            reFlightDrawPick(pool({claimant}), reFlightDrawSeed(seed, n));
+        final seed = Iterable<int>.generate(1000)
+            .firstWhere((s) => pick(s, 1) == pick(s, 2));
+        final declining = pick(seed, 1);
+        List<ReFlightDrawAction> declined() => [
+          ReFlightDrawAction.added(claimant),
+          ReFlightDrawAction.drawn(declining),
+          ReFlightDrawAction.chose(declining, ReFlightDrawChoice.declines),
+        ];
+
+        // A pilot who declined stays listed.
+        await expectLater(
+          create(
+            [
+              ...declined(),
+              ReFlightDrawAction.removed(declining),
+              ReFlightDrawAction.drawn(declining),
+              ReFlightDrawAction.chose(declining, ReFlightDrawChoice.accepts),
+            ],
+            seed: seed,
+            confirm: true,
+          ),
+          throwsArgumentError,
+        );
+        // Correcting the choice allows removing, but not drawing, the pilot.
+        await expectRefused(
+          create(
+            [
+              ...declined(),
+              ReFlightDrawAction.chose(declining, ReFlightDrawChoice.accepts),
+              ReFlightDrawAction.removed(declining),
+              ReFlightDrawAction.drawn(declining),
+              ReFlightDrawAction.chose(declining, ReFlightDrawChoice.accepts),
+            ],
+            seed: seed,
+            confirm: true,
+          ),
+          'draw_changed',
+        );
+        expect(
+          await repository.reFlightRepository.listForContest(contestId),
+          isEmpty,
+        );
+      });
+
+      test('a repeated id must ask for the group it stored', () async {
+        final one = (await pilotIn(1)).participationId;
+        final two = (await pilotIn(2)).participationId;
+        final three = await otherThan({one, two});
+        final id = core.Id.create();
+        final history = [
+          ReFlightDrawAction.added(one),
+          ReFlightDrawAction.added(two),
+          ReFlightDrawAction.added(three),
+          ReFlightDrawAction.chose(three, ReFlightDrawChoice.accepts),
+        ];
+        final stored = await create(history, confirm: true, id: id);
+
+        for (final retry in [
+          // Another choice, another pilot, one fewer.
+          [
+            ...history,
+            ReFlightDrawAction.chose(three, ReFlightDrawChoice.declines),
+          ],
+          [
+            ...history,
+            ReFlightDrawAction.removed(three),
+            ReFlightDrawAction.added(await otherThan({one, two, three})),
+          ],
+          [...history, ReFlightDrawAction.removed(three)],
+          // The same pilots, with another one listed first: the group would
+          // be named after the other group of the round.
+          [
+            ...history,
+            ReFlightDrawAction.removed(one),
+            ReFlightDrawAction.added(one),
+          ],
+        ]) {
+          await expectRefused(
+            create(retry, confirm: true, id: id),
+            'already_created',
+          );
+        }
+        await expectRefused(
+          create(history, confirm: true, id: id, size: 3),
+          'already_created',
+        );
+        await expectRefused(
+          create(history, confirm: true, id: id, seed: 12),
+          'already_created',
+        );
+        await expectRefused(
+          create(history, confirm: true, id: id, reason: 'Timer failure'),
+          'already_created',
+        );
+
+        // The same group, reached another way, is the stored one.
+        final again = await create(
+          [
+            ...history,
+            ReFlightDrawAction.removed(three),
+            ReFlightDrawAction.added(three),
+            ReFlightDrawAction.chose(three, ReFlightDrawChoice.accepts),
+          ],
+          confirm: true,
+          id: id,
+          reason: ' Mid-air collision ',
+        );
+
+        expect(again.id, stored.id);
+        expect(await auditsOf(id), hasLength(1));
+        expect(
+          await repository.reFlightParticipantRepository.listForReFlight(id),
+          hasLength(3),
+        );
+      });
+
+      test('needs a confirmation below the recommended size', () async {
+        final one = (await pilotIn(1)).participationId;
+        final two = (await pilotIn(2)).participationId;
+        final history = pair(one, two);
+
+        await expectRefused(create(history), 'size_exception_required');
+        final reFlight = await create(history, confirm: true);
+
+        expect(reFlight.sizeExceptionConfirmed, isTrue);
+      });
+
+      test('needs a confirmation below the requested size', () async {
+        // Groups of 4, 3 and 3: a group of 3 is usual and 4 is allowed.
+        await draw(pilots: 10, groups: 3, prefix: 'uneven');
+        final one = (await pilotIn(1)).participationId;
+        final two = (await pilotIn(2)).participationId;
+        final three = await otherThan({one, two});
+        final history = [
+          ...pair(one, two),
+          ReFlightDrawAction.added(three),
+          ReFlightDrawAction.chose(three, ReFlightDrawChoice.accepts),
+        ];
+        final context = await service.drawContext(contestId, round.id);
+        expect(context.recommendedSize, 3);
+        expect(context.maximumSize, 4);
+
+        // Three pilots meet the usual size, but four places were asked for.
+        await expectRefused(create(history), 'size_exception_required');
+        expect(
+          await repository.reFlightRepository.listForContest(contestId),
+          isEmpty,
+        );
+        final reFlight = await create(history, confirm: true);
+
+        expect(reFlight.requestedGroupSize, 4);
+        expect(reFlight.sizeExceptionConfirmed, isTrue);
+      });
+
+      test('needs two pilots, somebody granted and an allowed size', () async {
+        final one = (await pilotIn(1)).participationId;
+        final two = (await pilotIn(2)).participationId;
+
+        await expectRefused(
+          create([ReFlightDrawAction.added(one)]),
+          'group_too_small',
+        );
+        await expectLater(
+          create([
+            ...pair(one, two),
+            ReFlightDrawAction.chose(one, ReFlightDrawChoice.accepts),
+          ]),
+          throwsArgumentError,
+        );
+        await expectLater(create(pair(one, two), size: 5), throwsArgumentError);
+      });
+
+      test('refuses a claimant who was re-flown meanwhile', () async {
+        final one = (await pilotIn(1)).participationId;
+        final two = (await pilotIn(2)).participationId;
+        await service.reflyGroup(
+          contestId,
+          id: core.Id.create(),
+          roundId: round.id,
+          group: 1,
+          awardedParticipationIds: {one},
+          reason: 'Another way',
+          actorId: actor,
+          metadata: meta(),
+        );
+
+        // The pilot's latest flight is now the one in the new group, which
+        // has not flown.
+        await expectRefused(
+          create(pair(one, two), confirm: true),
+          'group_not_flown',
+        );
+      });
+    });
 
     group('proposing', () {
       test('stores the pending draw with its seed and sizes', () async {
@@ -1033,3 +1495,36 @@ void _tests(Backend backend) {
 
 Map<String, Object?> jsonOf(String text) =>
     Map<String, Object?>.from(jsonDecode(text) as Map);
+
+/// Fails the write of the audit event that follows [remaining] others.
+class _FailAuditWrite extends QueryInterceptor {
+  int? remaining;
+
+  void _check(String statement) {
+    final left = remaining;
+    if (left == null ||
+        !RegExp(
+          r'^\s*INSERT( OR \w+)? INTO\s+"?audit_events"?',
+          caseSensitive: false,
+        ).hasMatch(statement)) {
+      return;
+    }
+    if (left == 0) {
+      remaining = null;
+      throw StateError('injected audit write failure');
+    }
+    remaining = left - 1;
+  }
+
+  @override
+  Future<int> runInsert(QueryExecutor e, String s, List<Object?> a) {
+    _check(s);
+    return super.runInsert(e, s, a);
+  }
+
+  @override
+  Future<void> runCustom(QueryExecutor e, String s, List<Object?> a) {
+    _check(s);
+    return super.runCustom(e, s, a);
+  }
+}

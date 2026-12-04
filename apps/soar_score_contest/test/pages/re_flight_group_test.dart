@@ -45,6 +45,74 @@ PopupMenuItem<String> _item(WidgetTester tester) =>
     tester.widget<PopupMenuItem<String>>(_key('menu-refly-group'));
 
 void main() {
+  testWidgets('offers the stored group only once it has been read', (
+    tester,
+  ) async {
+    final server = _flown()..loseReFlyResponse = true;
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openPage(tester);
+    Future<void> tap(String key) async {
+      await tester.ensureVisible(_key(key));
+      await tester.pumpAndSettle();
+      await tester.tap(_key(key));
+      await tester.pumpAndSettle();
+    }
+
+    await tap('refly-grant-Ann Lee');
+    await tap('wizard-primary');
+    server.reFlightsUnreadable = true;
+    await tap('refly-grant-Bo Ray');
+    await tap('wizard-primary');
+
+    expect(find.text(_l10n.reFlyEarlierUnreadBody), findsOneWidget);
+    expect(_key('refly-open-created'), findsNothing);
+    await tap('refly-find-created');
+    expect(_key('refly-open-created'), findsNothing);
+
+    server.reFlightsUnreadable = false;
+    await tap('refly-find-created');
+    await tap('refly-open-created');
+    expect(
+      GoRouter.of(tester.element(find.byType(Scaffold).first))
+          .state
+          .uri
+          .queryParameters['group'],
+      '${server.matrixServer.reFlights.single.flownGroup}',
+    );
+  });
+
+  testWidgets('shows the stored group when a changed retry follows a lost '
+      'response', (tester) async {
+    final server = _flown()..loseReFlyResponse = true;
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openPage(tester);
+    Future<void> tap(String key) async {
+      await tester.ensureVisible(_key(key));
+      await tester.pumpAndSettle();
+      await tester.tap(_key(key));
+      await tester.pumpAndSettle();
+    }
+
+    await tap('refly-grant-Ann Lee');
+    await tap('wizard-primary');
+    expect(find.text(_l10n.reFlyTryAgain), findsOneWidget);
+    await tap('refly-grant-Bo Ray');
+    await tap('wizard-primary');
+
+    expect(find.text(_l10n.reFlyEarlierTitle), findsOneWidget);
+    expect(find.text(_l10n.reFlyEarlierBody), findsOneWidget);
+    expect(_key('wizard-primary'), findsNothing);
+    await tap('refly-open-created');
+    expect(find.text(_l10n.reFlyLeaveTitle), findsNothing);
+    expect(
+      GoRouter.of(tester.element(find.byType(Scaffold).first))
+          .state
+          .uri
+          .queryParameters['group'],
+      '${server.matrixServer.reFlights.single.flownGroup}',
+    );
+  });
+
   group('the group menu', () {
     testWidgets('is off for a group that has not flown', (tester) async {
       await pumpScoringPage(tester, ScoringServer(), round: 1, group: 1);
@@ -248,7 +316,17 @@ void main() {
 
       expect(find.text(_l10n.reFlyFailedTitle), findsOneWidget);
       expect(find.text(_l10n.reFlyGrantedCount(1, 2)), findsOneWidget);
+      // Going back to scoring asks, like any other way of leaving.
       await tester.tap(find.text(_l10n.reFlyReload));
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.reFlyLeaveTitle), findsOneWidget);
+      await tester.tap(find.text(_l10n.reFlyKeepEditing));
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.reFlyGrantedCount(1, 2)), findsOneWidget);
+
+      await tester.tap(find.text(_l10n.reFlyReload));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_l10n.reFlyLeave));
       await tester.pumpAndSettle();
       expect(find.text(_l10n.reFlySelectionTitle), findsNothing);
     });

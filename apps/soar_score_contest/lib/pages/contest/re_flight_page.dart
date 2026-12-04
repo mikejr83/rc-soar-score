@@ -9,6 +9,7 @@ import '../../api_client_provider.dart';
 import '../../l10n/app_localizations.dart';
 import '../../router.dart';
 import '../../services/api_failure.dart';
+import '../../services/scoring/re_flight_repeat.dart';
 import '../../services/scoring/scoring_page_data.dart';
 import '../../services/scoring/scoring_row.dart';
 import '../../services/workspace/next_step/next_step_text.dart';
@@ -17,6 +18,7 @@ import '../../widgets/matrix/team_badge.dart';
 import '../../widgets/new_contest/wizard_footer.dart';
 import '../../widgets/page_states/page_states.dart';
 import '../../widgets/scoring/group_name.dart';
+import '../../widgets/scoring/refly_created_earlier_view.dart';
 import '../../widgets/sync/reload_on_sync.dart';
 import '../../widgets/unsaved_changes_guard.dart';
 
@@ -67,6 +69,13 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
 
   /// Set once the group is stored, so leaving no longer asks.
   bool _done = false;
+
+  /// Set when the server holds a group from an earlier try, other than the one
+  /// on the page. Nothing here can be saved after that.
+  bool _createdEarlier = false;
+
+  /// That group, or null when it could not be read.
+  ReFlight? _earlier;
 
   @override
   void didChangeDependencies() {
@@ -163,6 +172,9 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
     ),
   );
 
+  Future<ReFlight?> _findEarlier() =>
+      storedReFlight(_client!, _contestId!, _reFlightId);
+
   Future<void> _create() async {
     final round = _round!;
     final words = AppLocalizations.of(context);
@@ -202,6 +214,18 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
     } on Object catch (error) {
       if (!mounted) return;
       messenger.clearSnackBars();
+      if (createdByAnEarlierTry(error)) {
+        // Only the stored re-flight says which group the earlier try made.
+        final earlier = await _findEarlier();
+        if (!mounted) return;
+        setState(() {
+          _creating = false;
+          _done = true;
+          _createdEarlier = true;
+          _earlier = earlier;
+        });
+        return;
+      }
       setState(() {
         _creating = false;
         _failure = ApiFailure.of(error);
@@ -237,6 +261,14 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
         );
       }
       return PageStateView.loading(label: words.reFlyLoading);
+    }
+    if (_createdEarlier) {
+      return ReFlightCreatedEarlierView(
+        keyPrefix: 'refly',
+        stored: _earlier,
+        find: _findEarlier,
+        onOpen: (stored) => _toScoring(stored.flownGroup),
+      );
     }
     final round = _round;
     final group = widget.group;
@@ -292,12 +324,9 @@ class _ContestReFlightPageState extends State<ContestReFlightPage> {
                         actionLabel: failure.retryable
                             ? words.reFlyTryAgain
                             : words.reFlyReload,
-                        onAction: failure.retryable
-                            ? _create
-                            : () {
-                                _done = true;
-                                _toScoring();
-                              },
+                        // Leaving for the scoring page asks first: the
+                        // choices are only here.
+                        onAction: failure.retryable ? _create : _toScoring,
                       ),
                       const SizedBox(height: 16),
                     ],
