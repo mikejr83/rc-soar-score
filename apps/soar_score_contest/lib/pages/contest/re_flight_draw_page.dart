@@ -22,6 +22,7 @@ import '../../widgets/discard_changes_dialog.dart';
 import '../../widgets/matrix/team_badge.dart';
 import '../../widgets/new_contest/wizard_footer.dart';
 import '../../widgets/page_states/page_states.dart';
+import '../../widgets/scoring/refly_created_earlier_view.dart';
 import '../../widgets/sync/reload_on_sync.dart';
 import '../../widgets/unsaved_changes_guard.dart';
 
@@ -101,6 +102,9 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
   /// Set when the server holds a group from an earlier try, other than the one
   /// on the page. Nothing here can be saved after that.
   bool _createdEarlier = false;
+
+  /// That group, or null when it could not be read.
+  ReFlight? _earlier;
 
   @override
   void didChangeDependencies() {
@@ -276,6 +280,9 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
     if (_failure?.retryable ?? false) _failure = null;
   });
 
+  Future<ReFlight?> _findEarlier() =>
+      storedReFlight(_client!, _contestId!, _reFlightId);
+
   Future<void> _create() async {
     final draft = _draft!;
     final round = _round!;
@@ -323,13 +330,14 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
       if (!mounted) return;
       messenger.clearSnackBars();
       if (createdByAnEarlierTry(error)) {
-        // Read the round again to find the group the earlier try stored.
-        await _load();
+        // Only the stored re-flight says which group the earlier try made.
+        final earlier = await _findEarlier();
         if (!mounted) return;
         setState(() {
           _creating = false;
           _done = true;
           _createdEarlier = true;
+          _earlier = earlier;
         });
         return;
       }
@@ -377,17 +385,11 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
       return PageStateView.loading(label: words.reFlyLoading);
     }
     if (_createdEarlier) {
-      final stored = data.reFlights
-          .where((r) => r.id == _reFlightId)
-          .firstOrNull;
-      return PageStateView.empty(
-        title: words.reFlyEarlierTitle,
-        body: words.reFlyEarlierBody,
-        primary: PageStateAction(
-          key: const ValueKey('draw-open-created'),
-          label: words.reFlyEarlierOpen,
-          onPressed: () => _toScoring(stored?.flownGroup),
-        ),
+      return ReFlightCreatedEarlierView(
+        keyPrefix: 'draw',
+        stored: _earlier,
+        find: _findEarlier,
+        onOpen: (stored) => _toScoring(stored.flownGroup),
       );
     }
     if (round == null || draft == null || _pilotBlock != null) {

@@ -7700,6 +7700,12 @@ abstract class AppLocalizations {
   /// **'The group was already created'**
   String get reFlyEarlierTitle;
 
+  /// Shown when an earlier try had stored the re-flight but it cannot be read now.
+  ///
+  /// In en, this message translates to:
+  /// **'An earlier try reached the server, and the changes you made after it weren’t saved. The group couldn’t be read yet. Try again.'**
+  String get reFlyEarlierUnreadBody;
+
   /// Body of the question asked before a pilot is given a re-flight.
   ///
   /// In en, this message translates to:

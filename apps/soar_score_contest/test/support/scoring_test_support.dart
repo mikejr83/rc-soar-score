@@ -111,6 +111,9 @@ class ScoringServer {
   /// Stores the next drawn group but loses the answer.
   bool loseDrawResponse = false;
 
+  /// Whether reading the contest's re-flights fails as without a connection.
+  bool reFlightsUnreadable = false;
+
   /// As [loseDrawResponse], for the next move and the next whole group.
   bool loseMoveResponse = false;
   bool loseReFlyResponse = false;
@@ -1070,6 +1073,11 @@ class ScoringServer {
       final assignmentId = Id.parse(segments[segments.length - 2]);
       final (status, answer) = _enter(assignmentId, body);
       return _json(answer, status);
+    }
+    if (reFlightsUnreadable &&
+        request.method == 'GET' &&
+        path.endsWith('/re-flights')) {
+      throw http.ClientException('offline', request.url);
     }
     if (request.method == 'GET' && path.endsWith('/re-flights/draw-context')) {
       return _json(drawContext.toJson());

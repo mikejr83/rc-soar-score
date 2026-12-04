@@ -5347,6 +5347,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reFlyEarlierTitle => 'Die Gruppe wurde bereits erstellt';
 
   @override
+  String get reFlyEarlierUnreadBody =>
+      'Ein früherer Versuch hat den Server erreicht, und Ihre späteren Änderungen wurden nicht gespeichert. Die Gruppe konnte noch nicht gelesen werden. Versuchen Sie es erneut.';
+
+  @override
   String get reFlyExistingBody =>
       'Soll diesem Piloten eine Wiederholung in einer kommenden Gruppe gewährt werden? Wählen Sie „Nein“, wenn der Pilot eine Wiederholung in einer ausgelosten Gruppe erhalten soll.';
 

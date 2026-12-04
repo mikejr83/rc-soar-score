@@ -5348,6 +5348,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reFlyEarlierTitle => 'Le groupe a déjà été créé';
 
   @override
+  String get reFlyEarlierUnreadBody =>
+      'Une tentative précédente a atteint le serveur et vos modifications ultérieures n’ont pas été enregistrées. Le groupe n’a pas encore pu être lu. Réessayez.';
+
+  @override
   String get reFlyExistingBody =>
       'Ce pilote doit-il avoir un re-vol dans un groupe à venir ? Choisissez « Non » s’il doit avoir un re-vol dans un groupe complété par tirage au sort.';
 

@@ -7364,6 +7364,10 @@
   "@reFlyMoveEarlierTitle": {
     "description": "Title of the move dialog when an earlier try had already moved the pilot."
   },
+  "reFlyEarlierUnreadBody": "Ein früherer Versuch hat den Server erreicht, und Ihre späteren Änderungen wurden nicht gespeichert. Die Gruppe konnte noch nicht gelesen werden. Versuchen Sie es erneut.",
+  "@reFlyEarlierUnreadBody": {
+    "description": "Shown when an earlier try had stored the re-flight but it cannot be read now."
+  },
   "reFlyLeaveTitle": "Ohne Erstellung der Gruppe verlassen?",
   "@reFlyLeaveTitle": {
     "description": "Title of the question when leaving the re-flight page with choices made."

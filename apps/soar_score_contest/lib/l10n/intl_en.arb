@@ -6003,6 +6003,15 @@
       "it": "Il gruppo è già stato creato"
     }
   },
+  "@reFlyEarlierUnreadBody": {
+    "description": "Shown when an earlier try had stored the re-flight but it cannot be read now.",
+    "x-translations": {
+      "de": "Ein früherer Versuch hat den Server erreicht, und Ihre späteren Änderungen wurden nicht gespeichert. Die Gruppe konnte noch nicht gelesen werden. Versuchen Sie es erneut.",
+      "es": "Un intento anterior llegó al servidor y los cambios que hizo después no se guardaron. Todavía no se pudo leer el grupo. Inténtelo de nuevo.",
+      "fr": "Une tentative précédente a atteint le serveur et vos modifications ultérieures n’ont pas été enregistrées. Le groupe n’a pas encore pu être lu. Réessayez.",
+      "it": "Un tentativo precedente ha raggiunto il server e le modifiche successive non sono state salvate. Non è ancora stato possibile leggere il gruppo. Riprova."
+    }
+  },
   "@reFlyExistingBody": {
     "description": "Body of the question asked before a pilot is given a re-flight.",
     "x-translations": {
@@ -12446,6 +12455,7 @@
   "reFlyEarlierBody": "An earlier try reached the server. The changes you made after it weren’t saved. Check the group on the scoring page.",
   "reFlyEarlierOpen": "Open the group",
   "reFlyEarlierTitle": "The group was already created",
+  "reFlyEarlierUnreadBody": "An earlier try reached the server, and the changes you made after it weren’t saved. The group couldn’t be read yet. Try again.",
   "reFlyExistingBody": "Should this pilot be granted a re-flight in an upcoming group? Select ‘No’ if the pilot should receive a re-flight in a group filled by a random draw.",
   "reFlyExistingTitle": "Re-fly in existing group?",
   "reFlyFailedBody": "{reason} Nothing was saved. Reload the scoring page to see the latest scores, then try again.",

@@ -13474,5 +13474,9 @@
   "reFlyMoveEarlierTitle": "Il pilota è già stato spostato",
   "@reFlyMoveEarlierTitle": {
     "description": "Title of the move dialog when an earlier try had already moved the pilot."
+  },
+  "reFlyEarlierUnreadBody": "Un tentativo precedente ha raggiunto il server e le modifiche successive non sono state salvate. Non è ancora stato possibile leggere il gruppo. Riprova.",
+  "@reFlyEarlierUnreadBody": {
+    "description": "Shown when an earlier try had stored the re-flight but it cannot be read now."
   }
 }

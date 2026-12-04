@@ -157,13 +157,17 @@ class _ReFlightMoveDialogState extends State<_ReFlightMoveDialog> {
     }
   }
 
-  Future<ReFlight?> _storedMove() async {
-    try {
-      final all = await widget.client.reFlights(widget.data.contest.id);
-      return all.where((r) => r.id == _reFlightId).firstOrNull;
-    } on Object {
-      return null;
-    }
+  Future<ReFlight?> _storedMove() =>
+      storedReFlight(widget.client, widget.data.contest.id, _reFlightId);
+
+  Future<void> _findEarlier() async {
+    setState(() => _moving = true);
+    final found = await _storedMove();
+    if (!mounted) return;
+    setState(() {
+      _moving = false;
+      _earlier = found;
+    });
   }
 
   void _close() =>
@@ -242,28 +246,59 @@ class _ReFlightMoveDialogState extends State<_ReFlightMoveDialog> {
   }
 
   /// Says an earlier try moved the pilot, in place of the choices, which can
-  /// no longer be saved.
-  Widget _earlierMove(AppLocalizations words) => PopScope(
-    canPop: false,
-    onPopInvokedWithResult: (didPop, _) {
-      if (!didPop) _close();
-    },
-    child: AlertDialog(
-      key: const ValueKey('refly-move-dialog'),
-      icon: const Icon(Icons.move_down),
-      title: Text(words.reFlyMoveEarlierTitle),
-      scrollable: true,
-      content: SizedBox(width: 432, child: Text(words.reFlyEarlierBody)),
-      actions: [
-        FilledButton(
-          key: const ValueKey('refly-move-open-created'),
-          onPressed: () =>
-              Navigator.of(context).pop(ReFlightMoveResult(_earlier)),
-          child: Text(words.reFlyEarlierOpen),
+  /// no longer be saved. The group it chose is offered only once it has been
+  /// read.
+  Widget _earlierMove(AppLocalizations words) {
+    final stored = _earlier;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && !_moving) _close();
+      },
+      child: AlertDialog(
+        key: const ValueKey('refly-move-dialog'),
+        icon: const Icon(Icons.move_down),
+        title: Text(words.reFlyMoveEarlierTitle),
+        scrollable: true,
+        content: SizedBox(
+          width: 432,
+          child: Text(
+            stored == null
+                ? words.reFlyEarlierUnreadBody
+                : words.reFlyEarlierBody,
+          ),
         ),
-      ],
-    ),
-  );
+        actions: [
+          if (stored == null) ...[
+            TextButton(
+              key: const ValueKey('refly-move-close-created'),
+              onPressed: _moving ? null : _close,
+              child: Text(MaterialLocalizations.of(context).closeButtonLabel),
+            ),
+            FilledButton(
+              key: const ValueKey('refly-move-find-created'),
+              onPressed: _moving ? null : _findEarlier,
+              child: _moving
+                  ? SizedBox.square(
+                      dimension: 16,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        semanticsLabel: words.reFlyLoading,
+                      ),
+                    )
+                  : Text(words.reFlyTryAgain),
+            ),
+          ] else
+            FilledButton(
+              key: const ValueKey('refly-move-open-created'),
+              onPressed: () =>
+                  Navigator.of(context).pop(ReFlightMoveResult(stored)),
+              child: Text(words.reFlyEarlierOpen),
+            ),
+        ],
+      ),
+    );
+  }
 
   Widget _content(
     AppLocalizations words,

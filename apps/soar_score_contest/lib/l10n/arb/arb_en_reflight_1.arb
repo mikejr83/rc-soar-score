@@ -1147,5 +1147,15 @@
       "fr": "Le pilote a déjà été déplacé",
       "it": "Il pilota è già stato spostato"
     }
+  },
+  "reFlyEarlierUnreadBody": "An earlier try reached the server, and the changes you made after it weren’t saved. The group couldn’t be read yet. Try again.",
+  "@reFlyEarlierUnreadBody": {
+    "description": "Shown when an earlier try had stored the re-flight but it cannot be read now.",
+    "x-translations": {
+      "de": "Ein früherer Versuch hat den Server erreicht, und Ihre späteren Änderungen wurden nicht gespeichert. Die Gruppe konnte noch nicht gelesen werden. Versuchen Sie es erneut.",
+      "es": "Un intento anterior llegó al servidor y los cambios que hizo después no se guardaron. Todavía no se pudo leer el grupo. Inténtelo de nuevo.",
+      "fr": "Une tentative précédente a atteint le serveur et vos modifications ultérieures n’ont pas été enregistrées. Le groupe n’a pas encore pu être lu. Réessayez.",
+      "it": "Un tentativo precedente ha raggiunto il server e le modifiche successive non sono state salvate. Non è ancora stato possibile leggere il gruppo. Riprova."
+    }
   }
 }

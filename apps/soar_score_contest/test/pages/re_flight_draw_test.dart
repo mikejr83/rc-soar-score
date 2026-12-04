@@ -437,6 +437,37 @@ void main() {
       );
     });
 
+    testWidgets('offers the stored group only once it has been read', (
+      tester,
+    ) async {
+      final server = _flown()..loseDrawResponse = true;
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _openFromGroup(tester);
+      await _add(tester, 'Ann Lee');
+      await _add(tester, 'Bo Ray');
+      await _tap(tester, 'wizard-primary');
+      server.reFlightsUnreadable = true;
+      await _tap(tester, 'draw-choice-Bo Ray-accepts');
+      await _tap(tester, 'wizard-primary');
+
+      expect(find.text(_l10n.reFlyEarlierUnreadBody), findsOneWidget);
+      expect(_key('draw-open-created'), findsNothing);
+      await _tap(tester, 'draw-find-created');
+      expect(_key('draw-open-created'), findsNothing);
+
+      server.reFlightsUnreadable = false;
+      await _tap(tester, 'draw-find-created');
+      expect(find.text(_l10n.reFlyEarlierBody), findsOneWidget);
+      await _tap(tester, 'draw-open-created');
+      expect(
+        GoRouter.of(tester.element(find.byType(Scaffold).first))
+            .state
+            .uri
+            .queryParameters['group'],
+        '${server.matrixServer.reFlights.single.flownGroup}',
+      );
+    });
+
     testWidgets('says which pilot can no longer be granted after a refusal', (
       tester,
     ) async {
