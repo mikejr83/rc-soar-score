@@ -1,0 +1,10 @@
+{
+  "common": {
+    "loading": "Loading…",
+    "notFound": "Page not found"
+  },
+  "hero": {
+    "title": "Contest scoring that keeps up with the field.",
+    "lede": "RC Soar Score runs the whole contest day for RC sailplane soaring: configure the event, draw the matrix, score every flight, and publish standings that pilots open on their phones between rounds."
+  }
+}
