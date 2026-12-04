@@ -71,7 +71,7 @@ The draw page follows these rules:
 - Pilots can be added by searching, up to the group size. Pilots added this way, and the pilot the director selected for the re-flight, are marked as granted the re-flight.
 - Add Random adds one pilot per use, drawn from the pilots not already in the group. It never picks a retired pilot, and when teams are on it never picks a teammate of a pilot already in the group. Each use records its seed. A drawn pilot starts with no choice recorded.
 - Each pilot has exactly one choice: granted the re-flight, accepts, or declines. Every pilot needs a choice before the group can be created.
-- A declined pilot stays listed and in the audit history, does not count toward the group size or the minimum, and is never drawn again.
+- A declined pilot stays listed and in the audit history, does not count toward the group size or the minimum, and is never drawn again. The director can change a choice made by mistake, after which the pilot can be removed, but Add Random still leaves that pilot out.
 - The pilots granted a re-flight may come from different groups of the round. The new group is named after the group of the first of them listed.
 - The re-flight is created ready to fly. The earlier statuses matter only once participant notices exist.
 - The reason is prefilled with a default the director can edit, so a director who wants a re-flight can click through with the defaults.

@@ -121,10 +121,16 @@ class ReFlightDrawDraft {
 
   bool get isFull => counted.length >= size;
 
+  /// The pilots who declined at any point, even if the choice was changed.
+  Set<Id> get _everDeclined => {
+    for (final a in history)
+      if (a.choice == ReFlightDrawChoice.declines) a.participationId,
+  };
+
   /// The pilots "Add Random" can pick now.
   List<Id> get candidates => reFlightDrawCandidates(
     pilots,
-    listed: listed,
+    listed: {...listed, ..._everDeclined},
     counted: {for (final e in counted) e.participationId},
   );
 
@@ -201,8 +207,12 @@ class ReFlightDrawDraft {
     entries[at] = entries[at].withChoice(choice);
   }
 
+  /// Whether the pilot [id] can be taken off the list: one who declined stays.
+  bool canRemove(Id id) =>
+      entries.any((e) => e.participationId == id && e.counts);
+
   void remove(Id id) {
-    if (!listed.contains(id)) return;
+    if (!canRemove(id)) return;
     history.add(ReFlightDrawAction.removed(id));
     entries.removeWhere((e) => e.participationId == id);
   }
@@ -251,15 +261,35 @@ class ReFlightDrawDraft {
     return true;
   }
 
-  /// The history of the list as it stands, with every pilot added by hand.
+  /// The history of the list as it stands, with every pilot added by hand. It
+  /// still records who declined, so those pilots are not drawn again.
   void _restartHistory() {
+    final declinedBefore = _everDeclined;
     history.clear();
+    void declines(Id id) =>
+        history.add(ReFlightDrawAction.chose(id, ReFlightDrawChoice.declines));
     for (final e in entries) {
-      history.add(ReFlightDrawAction.added(e.participationId));
+      final id = e.participationId;
+      history.add(ReFlightDrawAction.added(id));
       final choice = e.choice;
-      if (choice != null && choice != ReFlightDrawChoice.granted) {
-        history.add(ReFlightDrawAction.chose(e.participationId, choice));
+      if (declinedBefore.contains(id) &&
+          choice != ReFlightDrawChoice.declines) {
+        declines(id);
+        if (choice != null) {
+          history.add(ReFlightDrawAction.chose(id, choice));
+        }
+      } else if (choice != null && choice != ReFlightDrawChoice.granted) {
+        history.add(ReFlightDrawAction.chose(id, choice));
       }
+    }
+    // Pilots who declined and were taken off after the choice was changed.
+    for (final id in declinedBefore.difference(listed)) {
+      if (!_pilots.containsKey(id)) continue;
+      history.add(ReFlightDrawAction.added(id));
+      declines(id);
+      history
+        ..add(ReFlightDrawAction.chose(id, ReFlightDrawChoice.accepts))
+        ..add(ReFlightDrawAction.removed(id));
     }
   }
 

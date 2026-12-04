@@ -220,6 +220,33 @@ void main() {
       expect(_drawnNames(tester), hasLength(2));
     });
 
+    testWidgets('a declined pilot cannot be removed or drawn again', (
+      tester,
+    ) async {
+      final server = _flown()..drawContext = _context(recommended: 4);
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _openFromGroup(tester);
+      await _add(tester, 'Ann Lee');
+      await _tap(tester, 'draw-random');
+      final name = _drawnName(tester);
+      IconButton remove() =>
+          tester.widget<IconButton>(_key('draw-remove-$name'));
+      await _tap(tester, 'draw-choice-$name-declines');
+
+      expect(remove().onPressed, isNull);
+
+      // A choice made by mistake can be corrected, and the pilot removed, but
+      // Add Random leaves them out from then on.
+      await _tap(tester, 'draw-choice-$name-accepts');
+      await _tap(tester, 'draw-remove-$name');
+      await _tap(tester, 'draw-random');
+      await _tap(tester, 'draw-random');
+
+      expect(_key('draw-pilot-$name'), findsNothing);
+      expect(_drawnNames(tester), hasLength(2));
+      expect(find.text(_l10n.reFlyDrawRandomNone), findsOneWidget);
+    });
+
     testWidgets('a full group takes no more pilots until it grows', (
       tester,
     ) async {

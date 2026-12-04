@@ -1102,7 +1102,7 @@ class _ContestReFlightDrawPageState extends State<ContestReFlightDrawPage> {
               IconButton(
                 key: ValueKey('draw-remove-${pilot.name}'),
                 tooltip: words.reFlyDrawRemove(pilot.name),
-                onPressed: _creating
+                onPressed: _creating || !draft.canRemove(id)
                     ? null
                     : () {
                         _edit(() => draft.remove(id));

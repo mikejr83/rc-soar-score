@@ -92,7 +92,8 @@ class ReFlightDrawPick {
 /// Plays [history] through, from an empty list, with the draw's [seed]: the
 /// pilots listed at the end, in the order they were listed, and every "Add
 /// Random" call. The pool of each call follows from the actions before it, so
-/// nothing about it is taken on trust.
+/// nothing about it is taken on trust. A pilot who declined stays listed, and
+/// is in no later pool even if the choice is changed and the pilot removed.
 ///
 /// A list still being put together is checked with [finished] false: pilots
 /// without a choice are then allowed, and left out of the entries.
@@ -112,6 +113,7 @@ replayReFlightDraw(
   final known = {for (final p in pilots) p.participationId};
   final listed = <Id, ({ReFlightDrawChoice? choice, int? position})>{};
   final picks = <ReFlightDrawPick>[];
+  final everDeclined = <Id>{};
   Set<Id> counted() => {
     for (final MapEntry(:key, :value) in listed.entries)
       if (value.choice != ReFlightDrawChoice.declines) key,
@@ -131,7 +133,7 @@ replayReFlightDraw(
         final taken = counted();
         final pool = reFlightDrawCandidates(
           pilots,
-          listed: listed.keys.toSet(),
+          listed: {...listed.keys, ...everDeclined},
           counted: taken,
         );
         final position = picks.length + 1;
@@ -158,8 +160,12 @@ replayReFlightDraw(
           throw ArgumentError('only a listed pilot makes a choice');
         }
         listed[id] = (choice: choice, position: listed[id]!.position);
+        if (choice == ReFlightDrawChoice.declines) everDeclined.add(id);
       case ReFlightDrawActionKind.removed:
         if (!isListed) throw ArgumentError('only a listed pilot is removed');
+        if (listed[id]!.choice == ReFlightDrawChoice.declines) {
+          throw ArgumentError('a pilot who declined stays listed');
+        }
         listed.remove(id);
     }
   }
@@ -229,8 +235,9 @@ class ReFlightDrawContext {
 }
 
 /// The pilots of [pilots] "Add Random" can pick: those who can fly the group,
-/// are not [listed] already and, where teams are protected, have no teammate
-/// among the [counted] pilots.
+/// are not among the [listed] pilots, who are the ones listed already or who
+/// declined before, and, where teams are protected, have no teammate among the
+/// [counted] pilots.
 List<Id> reFlightDrawCandidates(
   Iterable<ReFlightDrawPilot> pilots, {
   required Set<Id> listed,

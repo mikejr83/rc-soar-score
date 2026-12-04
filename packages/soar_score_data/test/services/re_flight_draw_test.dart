@@ -422,6 +422,62 @@ void _tests(Backend backend) {
         }
       });
 
+      test('never draws a pilot who declined again', () async {
+        final claimant = (await pilotIn(1)).participationId;
+        final context = await service.drawContext(contestId, round.id);
+        List<core.Id> pool(Set<core.Id> listed) => reFlightDrawCandidates(
+          context.pilots,
+          listed: listed,
+          counted: {claimant},
+        );
+        // A seed whose second call would pick the first pilot again if that
+        // pilot were still in its pool.
+        core.Id pick(int seed, int n) =>
+            reFlightDrawPick(pool({claimant}), reFlightDrawSeed(seed, n));
+        final seed = Iterable<int>.generate(1000)
+            .firstWhere((s) => pick(s, 1) == pick(s, 2));
+        final declining = pick(seed, 1);
+        List<ReFlightDrawAction> declined() => [
+          ReFlightDrawAction.added(claimant),
+          ReFlightDrawAction.drawn(declining),
+          ReFlightDrawAction.chose(declining, ReFlightDrawChoice.declines),
+        ];
+
+        // A pilot who declined stays listed.
+        await expectLater(
+          create(
+            [
+              ...declined(),
+              ReFlightDrawAction.removed(declining),
+              ReFlightDrawAction.drawn(declining),
+              ReFlightDrawAction.chose(declining, ReFlightDrawChoice.accepts),
+            ],
+            seed: seed,
+            confirm: true,
+          ),
+          throwsArgumentError,
+        );
+        // Correcting the choice allows removing, but not drawing, the pilot.
+        await expectRefused(
+          create(
+            [
+              ...declined(),
+              ReFlightDrawAction.chose(declining, ReFlightDrawChoice.accepts),
+              ReFlightDrawAction.removed(declining),
+              ReFlightDrawAction.drawn(declining),
+              ReFlightDrawAction.chose(declining, ReFlightDrawChoice.accepts),
+            ],
+            seed: seed,
+            confirm: true,
+          ),
+          'draw_changed',
+        );
+        expect(
+          await repository.reFlightRepository.listForContest(contestId),
+          isEmpty,
+        );
+      });
+
       test('needs a confirmation below the recommended size', () async {
         final one = (await pilotIn(1)).participationId;
         final two = (await pilotIn(2)).participationId;
