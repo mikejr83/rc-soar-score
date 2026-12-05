@@ -43,8 +43,6 @@ void main() {
         'written by GliderScore imports; demo is hand-made (#885)',
     'importProvenanceRepository':
         'written only by the GliderScore import (#746); the demo is hand-made',
-    'reFlightRepository': 're-flights are awarded in #136',
-    'reFlightParticipantRepository': 're-flights are awarded in #136',
     'invitationRepository': 'backend-only; needs a server demo (#305)',
     'reviewRequestRepository':
         'review requests are filed by participants in #145',
@@ -73,6 +71,8 @@ void main() {
     'contestParticipationRepository',
     'modelCatalogRepository',
     'contestModelLinkRepository',
+    'reFlightRepository',
+    'reFlightParticipantRepository',
   };
 
   test('every repository is seeded or exempt', () {

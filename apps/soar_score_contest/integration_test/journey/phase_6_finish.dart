@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
+import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_contest/widgets/reports/standings/standings_table_view.dart';
 
 import '../support/interact.dart'
@@ -243,12 +244,14 @@ Future<void> runFinishPhase(Journey journey, JourneyContext data) async {
       // The retired pilot has no score in the round they left.
       expect(worst.cells[data.rounds]?.score ?? 0, 0);
 
-      // No re-flight was flown, so no round score carries a re-flight mark
-      // and the key does not explain one. (A re-flight cannot be created in
-      // the app yet; its E2E steps come with the re-flight screens, #1088,
-      // and the demo, #1087.)
-      expect(find.textContaining('†'), findsNothing);
+      // Round 1 holds a re-flown group (phase 5): its claimant's round score
+      // is the re-flight's, marked and explained by the key. The re-flight
+      // matched the original flight, so nobody's score improved.
+      final words = AppLocalizationsEn();
+      expect(find.textContaining('†'), findsWidgets);
+      expect(find.text(words.standingsKeyClaimant), findsOneWidget);
       expect(find.textContaining('‡'), findsNothing);
+      expect(find.text(words.standingsKeyImproved), findsNothing);
 
       // An option adds its column at once.
       await tapVisible(

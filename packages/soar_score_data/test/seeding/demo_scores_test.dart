@@ -42,8 +42,9 @@ void _tests(Backend backend) {
     final contest = contests['Mountain States Team F5J']!;
 
     final scores = await services.ScoresService(repository).list(contest.id);
-    // The server's count of entered slots includes pending submissions.
-    expect(scores.rounds.map((r) => r.scored), [12, 12, 12, 12, 9, 0]);
+    // The server's count of entered slots includes pending submissions and the
+    // scored re-flight of round 5.
+    expect(scores.rounds.map((r) => r.scored), [12, 12, 12, 12, 10, 0]);
     expect(contest.lifecycleState, core.LifecycleState.running);
     expect(contest.scoringAccess, core.ScoringAccess.open);
 
