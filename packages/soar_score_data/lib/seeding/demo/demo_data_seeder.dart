@@ -6,6 +6,7 @@ import 'demo_contest_plan.dart';
 import 'demo_ids.dart';
 import 'demo_pending_seeder.dart';
 import 'demo_pilot.dart';
+import 'demo_re_flight_seeder.dart';
 import 'demo_score_seeder.dart';
 
 /// Fills an empty database with example data: pilots and contests in every
@@ -236,6 +237,11 @@ class DemoDataSeeder {
       actorId: _localAccountId,
       metadata: _metadata,
     ).score(plan);
+    await DemoReFlightSeeder(
+      _repository,
+      actorId: _localAccountId,
+      metadata: _metadata,
+    ).add(plan);
     await DemoPendingSeeder(
       _repository,
       metadata: _metadata,
