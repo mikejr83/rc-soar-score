@@ -1121,6 +1121,124 @@
       "body": "The reports are built from two things you manage on other pages: the <matrix>Contest matrix</matrix> for the scoring documents, and the <scoring>Scoring</scoring> page for the results. How a score becomes official — and which columns, like team, number and class, appear in them — is set in <advancedConfiguration>Advanced contest configuration</advancedConfiguration>, and the QR code on the pilot scoring cards leads to <participantScoring>Help me enter my score</participantScoring> for the pilot's side of entering a flight."
     }
   },
+  "results": {
+    "search": {
+      "meta": {
+        "title": "Contests",
+        "description": "Find a published RC soaring contest and follow its results as they come in."
+      },
+      "eyebrow": "<b>Results</b> · Published contests",
+      "summary": "<b>{count}</b> {count, plural, =1 {contest} other {contests}} completed or in progress {frame}",
+      "frameSelected": "within the selected time frame",
+      "frameDefault": "in the last 30 days",
+      "emptyTitle": "No contests published yet",
+      "emptyWeekend": "Contests starting after this weekend are listed once you set an end date in the filters.",
+      "emptyInvite": "Every contest a director publishes appears here: overall standings, team scores and every flight group, as of any round, open to anyone without an account. The first one could be yours.",
+      "noMatches": "No contests match these filters.",
+      "loadFailed": "Could not load contests: {message}",
+      "tryAgain": "Try again",
+      "refresh": "Refresh",
+      "filters": {
+        "label": "Filters",
+        "name": "Name",
+        "venue": "Venue",
+        "startsFrom": "Starts from",
+        "startsTo": "Starts to",
+        "noEndDateHint": "Without an end date, only contests starting through this weekend are listed.",
+        "clear": "Clear"
+      }
+    },
+    "contest": {
+      "meta": {
+        "title": "Contest results",
+        "description": "Standings, flight groups and team scores for a published RC soaring contest.",
+        "flightGroups": "Flight group scores",
+        "teams": "Team scores"
+      },
+      "views": {
+        "overall": "Overall Individual Results",
+        "teams": "Team Scores",
+        "flightGroups": "Flight Group Scores"
+      },
+      "tabs": {
+        "overall": "Overall",
+        "teams": "Team results",
+        "flightGroups": "Flight groups"
+      },
+      "status": {
+        "completed": "Completed",
+        "upcoming": "Upcoming",
+        "inProgress": "In progress"
+      },
+      "round": {
+        "group": "Round",
+        "first": "First round",
+        "previous": "Previous round",
+        "next": "Next round",
+        "last": "Last round",
+        "placeholder": "Round",
+        "number": "Round {round}"
+      },
+      "empty": {
+        "noResultsYet": "No results have been published for this contest yet.",
+        "noResults": "There are no results for round {round}.",
+        "noTeamResults": "There are no team results for round {round}.",
+        "noFlights": "There are no flights for round {round}."
+      },
+      "columns": {
+        "place": "Place",
+        "name": "Name",
+        "country": "Country",
+        "team": "Team",
+        "teamScore": "Team Score",
+        "score": "Score",
+        "percentage": "Percentage",
+        "rawScore": "Raw Score",
+        "time": "Time",
+        "points": "Points",
+        "penalty": "Penalty"
+      },
+      "place": {
+        "tied": "Tied",
+        "sr": "Place {place}",
+        "tiedSr": "Place {place}, tied"
+      },
+      "dropped": {
+        "title": "Dropped round",
+        "sr": "(dropped round)",
+        "key": "<star>*</star> Dropped round: shaded to indicate not counted in the score."
+      },
+      "flightGroups": {
+        "group": "Group",
+        "groupTitle": "Group {group}",
+        "reflight": "Re-flight {reflight}",
+        "reflightTitle": "Group {group}, re-flight {reflight}",
+        "replaced": "Replaced by a re-flight",
+        "replacedSr": "(replaced by a re-flight)",
+        "flagYes": "yes"
+      },
+      "pilotWithheld": "Pilot withheld",
+      "notFound": {
+        "eyebrow": "<b>Results</b> · Not found",
+        "title": "Contest not found",
+        "intro": "The contest or its results could not be found. One of the following may have happened:",
+        "reasonAddress": "The address may have been entered incorrectly.",
+        "reasonUnpublished": "The contest may not have been published yet.",
+        "reasonRemoved": "The contest may have been removed at the direction of the contest director."
+      },
+      "notVisible": {
+        "eyebrow": "<b>Results</b> · Not shown",
+        "title": "Contest not shown",
+        "pending": "This contest has pending results or has been marked private. It is not shown at this time. The contest will be shown after the final placing is announced and the contest director makes the results public.",
+        "recheck": "Please check back later. This page checks again every {minutes} minutes to see whether the contest has become public.",
+        "checkNow": "Check now"
+      },
+      "loadFailed": {
+        "message": "The contest could not be loaded: {message}",
+        "tryAgain": "Try again"
+      }
+    }
+  },
   "scoring": {
     "description": "How the contest director enters, checks, and makes official the scores for a group.",
     "lede": "The Scoring page is where you enter scores for the contest. It shows one complete group of one round at a time: you key in the group, check it, save it and mark it official, then move on to the next group.",

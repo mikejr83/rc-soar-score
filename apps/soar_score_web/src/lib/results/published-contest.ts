@@ -99,8 +99,9 @@ export interface FlightGroup {
   flights: FlightScoreRow[];
 }
 
+/** The pilot's display name; empty when the director withheld it (the view supplies the translated fallback). */
 export const pilotName = (row: { firstName: string; lastName: string }) =>
-  `${row.firstName} ${row.lastName}`.trim() || "Pilot withheld";
+  `${row.firstName} ${row.lastName}`.trim();
 
 export const groupTitle = (g: FlightGroup) =>
   g.reflight === undefined ? `Group ${g.group}` : `Group ${g.group}, re-flight ${g.reflight}`;
