@@ -1121,6 +1121,124 @@
       "body": "Los informes se construyen a partir de dos cosas que gestionas en otras páginas: la <matrix>Matriz del concurso</matrix> para los documentos de puntuación, y la página <scoring>Puntuación</scoring> para los resultados. Cómo una puntuación se vuelve oficial — y qué columnas, como equipo, número y clase, aparecen en ellas — se configura en <advancedConfiguration>Configuración avanzada del concurso</advancedConfiguration>, y el código QR en las tarjetas de puntuación de piloto lleva a <participantScoring>Ayúdame a ingresar mi puntuación</participantScoring> para el lado del piloto al ingresar un vuelo."
     }
   },
+  "results": {
+    "search": {
+      "meta": {
+        "title": "Concursos",
+        "description": "Encuentra un concurso de planeadores RC publicado y sigue sus resultados a medida que llegan."
+      },
+      "eyebrow": "<b>Resultados</b> · Concursos publicados",
+      "summary": "<b>{count}</b> {count, plural, =1 {concurso} other {concursos}} {count, plural, =1 {completado o en curso} other {completados o en curso}} {frame}",
+      "frameSelected": "en el intervalo de fechas seleccionado",
+      "frameDefault": "en los últimos 30 días",
+      "emptyTitle": "Aún no hay concursos publicados",
+      "emptyWeekend": "Los concursos que empiezan después de este fin de semana se listan una vez que estableces una fecha final en los filtros.",
+      "emptyInvite": "Cada concurso que publica un director aparece aquí: clasificaciones generales, puntuaciones de equipos y cada grupo de vuelo, desde cualquier ronda, abierto para cualquiera sin cuenta. El primero podría ser el tuyo.",
+      "noMatches": "Ningún concurso coincide con estos filtros.",
+      "loadFailed": "No se pudieron cargar los concursos: {message}",
+      "tryAgain": "Intentar de nuevo",
+      "refresh": "Actualizar",
+      "filters": {
+        "label": "Filtros",
+        "name": "Nombre",
+        "venue": "Lugar",
+        "startsFrom": "Comienza desde",
+        "startsTo": "Comienza hasta",
+        "noEndDateHint": "Sin fecha final, solo se listan los concursos que empiezan hasta este fin de semana.",
+        "clear": "Borrar"
+      }
+    },
+    "contest": {
+      "meta": {
+        "title": "Resultados del concurso",
+        "description": "Clasificaciones, grupos de vuelo y puntuaciones de equipos de un concurso de planeadores RC publicado.",
+        "flightGroups": "Puntuaciones de grupos de vuelo",
+        "teams": "Puntuaciones de equipos"
+      },
+      "views": {
+        "overall": "Resultados Individuales Generales",
+        "teams": "Puntuaciones de equipos",
+        "flightGroups": "Puntuaciones de grupos de vuelo"
+      },
+      "tabs": {
+        "overall": "General",
+        "teams": "Resultados de equipo",
+        "flightGroups": "Grupos de vuelo"
+      },
+      "status": {
+        "completed": "Completado",
+        "upcoming": "Próximo",
+        "inProgress": "En curso"
+      },
+      "round": {
+        "group": "Ronda",
+        "first": "Primera ronda",
+        "previous": "Ronda anterior",
+        "next": "Ronda siguiente",
+        "last": "Última ronda",
+        "placeholder": "Ronda",
+        "number": "Ronda {round}"
+      },
+      "empty": {
+        "noResultsYet": "Aún no se han publicado resultados para este concurso.",
+        "noResults": "No hay resultados para la ronda {round}.",
+        "noTeamResults": "No hay resultados de equipo para la ronda {round}.",
+        "noFlights": "No hay vuelos para la ronda {round}."
+      },
+      "columns": {
+        "place": "Puesto",
+        "name": "Nombre",
+        "country": "País",
+        "team": "Equipo",
+        "teamScore": "Puntuación de equipo",
+        "score": "Puntuación",
+        "percentage": "Porcentaje",
+        "rawScore": "Puntuación bruta",
+        "time": "Tiempo",
+        "points": "Puntos",
+        "penalty": "Penalización"
+      },
+      "place": {
+        "tied": "Empate",
+        "sr": "Puesto {place}",
+        "tiedSr": "Puesto {place}, empate"
+      },
+      "dropped": {
+        "title": "Ronda descartada",
+        "sr": "(ronda descartada)",
+        "key": "<star>*</star> Ronda descartada: sombreada para indicar que no cuenta en la puntuación."
+      },
+      "flightGroups": {
+        "group": "Grupo",
+        "groupTitle": "Grupo {group}",
+        "reflight": "Re-vuelo {reflight}",
+        "reflightTitle": "Grupo {group}, re-vuelo {reflight}",
+        "replaced": "Sustituido por un re-vuelo",
+        "replacedSr": "(sustituido por un re-vuelo)",
+        "flagYes": "sí"
+      },
+      "pilotWithheld": "Piloto no revelado",
+      "notFound": {
+        "eyebrow": "<b>Resultados</b> · No encontrado",
+        "title": "Concurso no encontrado",
+        "intro": "No se pudo encontrar el concurso o sus resultados. Puede haber pasado una de estas cosas:",
+        "reasonAddress": "La dirección pudo haberse introducido incorrectamente.",
+        "reasonUnpublished": "El concurso aún no pudo haber sido publicado.",
+        "reasonRemoved": "El concurso pudo haber sido retirado a instancias del director del concurso."
+      },
+      "notVisible": {
+        "eyebrow": "<b>Resultados</b> · No mostrado",
+        "title": "Concurso no mostrado",
+        "pending": "Este concurso tiene resultados pendientes o ha sido marcado como privado. No se muestra en este momento. El concurso se mostrará después de que se anuncie la clasificación final y el director del concurso haga los resultados públicos.",
+        "recheck": "Por favor, vuelve a visitar la página más tarde. Esta página vuelve a comprobar cada {minutes} minutos para ver si el concurso se ha vuelto público.",
+        "checkNow": "Comprobar ahora"
+      },
+      "loadFailed": {
+        "message": "No se pudo cargar el concurso: {message}",
+        "tryAgain": "Intentar de nuevo"
+      }
+    }
+  },
   "scoring": {
     "description": "Cómo el director del concurso introduce, comprueba y oficializa las puntuaciones de un grupo.",
     "lede": "La página de puntuación es donde se introducen las puntuaciones del concurso. Muestra un grupo completo de una manga a la vez: se introduce el grupo, se comprueba, se guarda y se marca como oficial, y luego se pasa al grupo siguiente.",

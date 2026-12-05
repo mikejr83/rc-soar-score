@@ -1121,6 +1121,124 @@
       "body": "I report sono costruiti a partire da due cose che gestisci su altre pagine: la <matrix>Matrice del sorteggio</matrix> per i documenti di punteggio, e la pagina <scoring>Punteggio</scoring> per i risultati. Come un punteggio diventa ufficiale — e quali colonne, come squadra, numero e classe, vi appaiono — è impostato in <advancedConfiguration>Configurazione avanzata della gara</advancedConfiguration>, e il codice QR sulle schede di punteggio dei piloti porta a <participantScoring>Aiutami a inserire il mio punteggio</participantScoring> per il lato del pilota nell'inserire un volo."
     }
   },
+  "results": {
+    "search": {
+      "meta": {
+        "title": "Gare",
+        "description": "Trova una gara di planerismo a radiocomando pubblicata e segui i suoi risultati mentre arrivano."
+      },
+      "eyebrow": "<b>Risultati</b> · Gare pubblicate",
+      "summary": "<b>{count}</b> {count, plural, =1 {gara} other {gare}} {count, plural, =1 {completata o in corso} other {completate o in corso}} {frame}",
+      "frameSelected": "nel periodo selezionato",
+      "frameDefault": "negli ultimi 30 giorni",
+      "emptyTitle": "Ancora nessuna gara pubblicata",
+      "emptyWeekend": "Le gare che iniziano dopo questo fine settimana sono elencate una volta impostata una data di fine nei filtri.",
+      "emptyInvite": "Ogni gara pubblicata da un dirigente appare qui: classifiche generali, punteggi di squadra e ogni gruppo di volo, per ogni manche, aperta a tutti senza account. La prima potrebbe essere la tua.",
+      "noMatches": "Nessuna gara corrisponde a questi filtri.",
+      "loadFailed": "Impossibile caricare le gare: {message}",
+      "tryAgain": "Riprova",
+      "refresh": "Aggiorna",
+      "filters": {
+        "label": "Filtri",
+        "name": "Nome",
+        "venue": "Sede",
+        "startsFrom": "Inizio da",
+        "startsTo": "Inizio fino a",
+        "noEndDateHint": "Senza data di fine, sono elencate solo le gare che iniziano fino a questo fine settimana.",
+        "clear": "Cancella"
+      }
+    },
+    "contest": {
+      "meta": {
+        "title": "Risultati della gara",
+        "description": "Classifiche, gruppi di volo e punteggi di squadra di una gara di planerismo a radiocomando pubblicata.",
+        "flightGroups": "Punteggi dei gruppi di volo",
+        "teams": "Punteggi di squadra"
+      },
+      "views": {
+        "overall": "Risultati individuali generali",
+        "teams": "Punteggi di squadra",
+        "flightGroups": "Punteggi dei gruppi di volo"
+      },
+      "tabs": {
+        "overall": "Generale",
+        "teams": "Risultati di squadra",
+        "flightGroups": "Gruppi di volo"
+      },
+      "status": {
+        "completed": "Completata",
+        "upcoming": "Imminente",
+        "inProgress": "In corso"
+      },
+      "round": {
+        "group": "Manche",
+        "first": "Prima manche",
+        "previous": "Manche precedente",
+        "next": "Manche successiva",
+        "last": "Ultima manche",
+        "placeholder": "Manche",
+        "number": "Manche {round}"
+      },
+      "empty": {
+        "noResultsYet": "Non sono ancora stati pubblicati risultati per questa gara.",
+        "noResults": "Non ci sono risultati per la manche {round}.",
+        "noTeamResults": "Non ci sono risultati di squadra per la manche {round}.",
+        "noFlights": "Non ci sono voli per la manche {round}."
+      },
+      "columns": {
+        "place": "Posizione",
+        "name": "Nome",
+        "country": "Paese",
+        "team": "Squadra",
+        "teamScore": "Punteggio di squadra",
+        "score": "Punteggio",
+        "percentage": "Percentuale",
+        "rawScore": "Punteggio grezzo",
+        "time": "Tempo",
+        "points": "Punti",
+        "penalty": "Penalità"
+      },
+      "place": {
+        "tied": "Pareggio",
+        "sr": "Posizione {place}",
+        "tiedSr": "Posizione {place}, pareggio"
+      },
+      "dropped": {
+        "title": "Manche scartata",
+        "sr": "(manche scartata)",
+        "key": "<star>*</star> Manche scartata: in grigio per indicare che non conta nel punteggio."
+      },
+      "flightGroups": {
+        "group": "Gruppo",
+        "groupTitle": "Gruppo {group}",
+        "reflight": "Re-volo {reflight}",
+        "reflightTitle": "Gruppo {group}, re-volo {reflight}",
+        "replaced": "Sostituito da un re-volo",
+        "replacedSr": "(sostituito da un re-volo)",
+        "flagYes": "sì"
+      },
+      "pilotWithheld": "Pilota non rivelato",
+      "notFound": {
+        "eyebrow": "<b>Risultati</b> · Non trovata",
+        "title": "Gara non trovata",
+        "intro": "La gara o i suoi risultati non sono stati trovati. Una delle seguenti cose potrebbe essere accaduta:",
+        "reasonAddress": "L'indirizzo potrebbe essere stato inserito erroneamente.",
+        "reasonUnpublished": "La gara potrebbe non essere ancora stata pubblicata.",
+        "reasonRemoved": "La gara potrebbe essere stata rimossa su indicazione del dirigente."
+      },
+      "notVisible": {
+        "eyebrow": "<b>Risultati</b> · Non mostrata",
+        "title": "Gara non mostrata",
+        "pending": "Questa gara ha risultati in sospeso o è stata marcata privata. Non viene mostrata al momento. La gara sarà mostrata dopo l'annuncio della classifica finale e la pubblicazione dei risultati da parte del dirigente.",
+        "recheck": "Torna più tardi. Questa pagina ricontrolla ogni {minutes} minuti per vedere se la gara è diventata pubblica.",
+        "checkNow": "Controlla ora"
+      },
+      "loadFailed": {
+        "message": "Impossibile caricare la gara: {message}",
+        "tryAgain": "Riprova"
+      }
+    }
+  },
   "scoring": {
     "description": "Come il direttore del concorso inserisce, verifica e rende ufficiali i punteggi di un gruppo.",
     "lede": "La pagina Classifica è il luogo dove si inseriscono i punteggi del concorso. Mostra un gruppo completo di una manche alla volta: si inserisce il gruppo, lo si controlla, lo si salva e lo si marca ufficiale, poi si passa al gruppo successivo.",

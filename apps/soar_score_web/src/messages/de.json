@@ -1121,6 +1121,124 @@
       "body": "Die Berichte werden aus zwei Dingen aufgebaut, die du auf anderen Seiten verwaltest: dem <matrix>Flugnetz</matrix> für die Wertungsdokumente und der <scoring>Wertungsseite</scoring> für die Ergebnisse. Wie eine Wertung offiziell wird — und welche Spalten, wie Team, Nummer und Klasse, in ihr erscheinen — wird in <advancedConfiguration>Erweiterte Turnierkonfiguration</advancedConfiguration> festgelegt, und der QR-Code auf den Piloten-Wertungskarten führt zu <participantScoring>Hilf mir, meine Wertung einzugeben</participantScoring> für die Seite des Piloten beim Eingeben eines Flugs."
     }
   },
+  "results": {
+    "search": {
+      "meta": {
+        "title": "Wetbewerbe",
+        "description": "Finde einen veröffentlichten RC-Wetbewerb und verfolge seine Ergebnisse, während sie eintreffen."
+      },
+      "eyebrow": "<b>Ergebnisse</b> · Veröffentlichte Wetbewerbe",
+      "summary": "<b>{count}</b> {count, plural, =1 {Wettbewerb} other {Wetbewerbe}} abgeschlossen oder in Gange {frame}",
+      "frameSelected": "im gewählten Zeitraum",
+      "frameDefault": "in den letzten 30 Tagen",
+      "emptyTitle": "Noch keine Wetbewerbe veröffentlicht",
+      "emptyWeekend": "Wetbewerbe, die nach diesem Wochenende beginnen, werden gelistet, sobald du im Filter ein Enddatum setzt.",
+      "emptyInvite": "Jeder Wetbewerb, den ein Leiter veröffentlicht, erscheint hier: Gesamtranglisten, Teamwertungen und jede Fluggruppe, zu jedem Rundstand, für alle ohne Konto. Der erste könnte deiner sein.",
+      "noMatches": "Keine Wetbewerbe entsprechen diesen Filtern.",
+      "loadFailed": "Wetbewerbe konnten nicht geladen werden: {message}",
+      "tryAgain": "Nochmal versuchen",
+      "refresh": "Aktualisieren",
+      "filters": {
+        "label": "Filter",
+        "name": "Name",
+        "venue": "Austragungsort",
+        "startsFrom": "Beginn ab",
+        "startsTo": "Beginn bis",
+        "noEndDateHint": "Ohne Enddatum werden nur Wetbewerbe gelistet, die bis zu diesem Wochenende beginnen.",
+        "clear": "Leeren"
+      }
+    },
+    "contest": {
+      "meta": {
+        "title": "Ergebnisse des Wettbewerbs",
+        "description": "Ranglisten, Fluggruppen und Teamwertungen eines veröffentlichten RC-Wettbewerbs.",
+        "flightGroups": "Punktzahlen der Fluggruppen",
+        "teams": "Teamwertungen"
+      },
+      "views": {
+        "overall": "Gesamtrangliste (Einzel)",
+        "teams": "Teamwertungen",
+        "flightGroups": "Punktzahlen der Fluggruppen"
+      },
+      "tabs": {
+        "overall": "Gesamt",
+        "teams": "Team-Ergebnisse",
+        "flightGroups": "Fluggruppen"
+      },
+      "status": {
+        "completed": "Abgeschlossen",
+        "upcoming": "Demnächst",
+        "inProgress": "In Gange"
+      },
+      "round": {
+        "group": "Runde",
+        "first": "Erste Runde",
+        "previous": "Vorherige Runde",
+        "next": "Nächste Runde",
+        "last": "Letzte Runde",
+        "placeholder": "Runde",
+        "number": "Runde {round}"
+      },
+      "empty": {
+        "noResultsYet": "Für diesen Wetbewerb wurden noch keine Ergebnisse veröffentlicht.",
+        "noResults": "Für Runde {round} gibt es keine Ergebnisse.",
+        "noTeamResults": "Für Runde {round} gibt es keine Team-Ergebnisse.",
+        "noFlights": "Für Runde {round} gibt es keine Flüge."
+      },
+      "columns": {
+        "place": "Platz",
+        "name": "Name",
+        "country": "Land",
+        "team": "Team",
+        "teamScore": "Teamwert",
+        "score": "Wertung",
+        "percentage": "Prozent",
+        "rawScore": "Rohwert",
+        "time": "Zeit",
+        "points": "Punkte",
+        "penalty": "Strafe"
+      },
+      "place": {
+        "tied": "Gleichstand",
+        "sr": "Platz {place}",
+        "tiedSr": "Platz {place}, Gleichstand"
+      },
+      "dropped": {
+        "title": "Gestrichene Runde",
+        "sr": "(gestrichene Runde)",
+        "key": "<star>*</star> Gestrichene Runde: schattiert, da sie nicht in der Wertung zählt."
+      },
+      "flightGroups": {
+        "group": "Gruppe",
+        "groupTitle": "Gruppe {group}",
+        "reflight": "Neuflug {reflight}",
+        "reflightTitle": "Gruppe {group}, Neuflug {reflight}",
+        "replaced": "Durch einen Neuflug ersetzt",
+        "replacedSr": "(durch einen Neuflug ersetzt)",
+        "flagYes": "ja"
+      },
+      "pilotWithheld": "Pilot nicht genannt",
+      "notFound": {
+        "eyebrow": "<b>Ergebnisse</b> · Nicht gefunden",
+        "title": "Wetbewerb nicht gefunden",
+        "intro": "Der Wetbewerb oder seine Ergebnisse konnte nicht gefunden werden. Eines der Folgenden könnte passiert sein:",
+        "reasonAddress": "Die Adresse wurde möglicherweise falsch eingegeben.",
+        "reasonUnpublished": "Der Wetbewerb wurde möglicherweise noch nicht veröffentlicht.",
+        "reasonRemoved": "Der Wetbewerb wurde möglicherweise auf Anweisung des Leiters entfernt."
+      },
+      "notVisible": {
+        "eyebrow": "<b>Ergebnisse</b> · Nicht angezeigt",
+        "title": "Wetbewerb wird nicht angezeigt",
+        "pending": "Dieser Wetbewerb hat ausstehende Ergebnisse oder wurde als privat markiert. Er wird derzeit nicht angezeigt. Der Wetbewerb wird angezeigt, nachdem die Endplatzierung bekannt gegeben und der Leiter die Ergebnisse veröffentlicht hat.",
+        "recheck": "Bitte schau später wieder vorbei. Diese Seite prüft alle {minutes} Minuten, ob der Wetbewerb öffentlich geworden ist.",
+        "checkNow": "Jetzt prüfen"
+      },
+      "loadFailed": {
+        "message": "Der Wetbewerb konnte nicht geladen werden: {message}",
+        "tryAgain": "Nochmal versuchen"
+      }
+    }
+  },
   "scoring": {
     "description": "Wie der Contestleiter die Ergebnisse einer Gruppe eingibt, prüft und offiziell macht.",
     "lede": "Die Bewertungsseite ist der Ort, an dem du die Ergebnisse des Contests eingibst. Sie zeigt jeweils eine vollständige Gruppe eines Durchgangs: Du gibst die Gruppe ein, prüfst sie, speicherst sie und markierst sie als offiziell, und gehst dann zur nächsten Gruppe über.",

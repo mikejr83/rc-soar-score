@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+
 import { Link } from "@/i18n/navigation";
 
 import { formatPercent, formatScore } from "@/lib/results/format";
@@ -11,17 +13,18 @@ const num = `${styles.numCol} num`;
 
 /** A place with the tie indicator, spoken as "Place 2, tied". */
 export function PlaceCell({ place, tied, sticky = true }: { place: number; tied: boolean; sticky?: boolean }) {
+  const t = useTranslations("results.contest");
   return (
     <td
       className={sticky ? styles.sticky : undefined}
       style={sticky ? { left: 0, width: placeWidth, minWidth: placeWidth } : undefined}
-      title={tied ? "Tied" : undefined}
+      title={tied ? t("place.tied") : undefined}
     >
       <span className={styles.place} aria-hidden="true">
         {place}
         {tied && <span className={styles.tie}>=</span>}
       </span>
-      <span className="visually-hidden">{tied ? `Place ${place}, tied` : `Place ${place}`}</span>
+      <span className="visually-hidden">{tied ? t("place.tiedSr", { place }) : t("place.sr", { place })}</span>
     </td>
   );
 }
@@ -36,6 +39,7 @@ export function PilotHeaderCells({
   round: number;
   stickyName?: boolean;
 }) {
+  const t = useTranslations("results.contest");
   return (
     <>
       <th
@@ -43,27 +47,27 @@ export function PilotHeaderCells({
         className={stickyName ? `${styles.sticky} ${styles.stickyEdge}` : undefined}
         style={stickyName ? { left: placeWidth } : undefined}
       >
-        Name
+        {t("columns.name")}
       </th>
-      <th scope="col">Country</th>
+      <th scope="col">{t("columns.country")}</th>
       <th scope="col" className={styles.numCol}>
-        Score
-      </th>
-      <th scope="col" className={styles.numCol}>
-        Percentage
+        {t("columns.score")}
       </th>
       <th scope="col" className={styles.numCol}>
-        Raw Score
+        {t("columns.percentage")}
+      </th>
+      <th scope="col" className={styles.numCol}>
+        {t("columns.rawScore")}
       </th>
       {Array.from({ length: round }, (_, i) => i + 1).map((r) => (
         <th key={r} scope="col" className={styles.numCol}>
           <Link href={contestFlightGroupsPath(contestId, r)} className={styles.scoreLink}>
-            Round {r}
+            {t("round.number", { round: r })}
           </Link>
         </th>
       ))}
       <th scope="col" className={styles.numCol}>
-        Penalty
+        {t("columns.penalty")}
       </th>
     </>
   );
@@ -80,13 +84,14 @@ export function PilotCells({
   round: number;
   stickyName?: boolean;
 }) {
+  const t = useTranslations("results.contest");
   return (
     <>
       <td
         className={stickyName ? `${styles.sticky} ${styles.stickyEdge}` : undefined}
         style={stickyName ? { left: placeWidth, fontWeight: 600 } : { fontWeight: 600 }}
       >
-        {pilotName(row)}
+        {pilotName(row) || t("pilotWithheld")}
       </td>
       <td>{row.country}</td>
       <td className={num}>{formatScore(row.overallScore)}</td>
@@ -99,7 +104,7 @@ export function PilotCells({
           <td
             key={r}
             className={dropped ? `${num} ${styles.droppedCell}` : num}
-            title={dropped ? "Dropped round" : undefined}
+            title={dropped ? t("dropped.title") : undefined}
           >
             {score === undefined ? (
               "-"
@@ -114,7 +119,7 @@ export function PilotCells({
                     <span aria-hidden="true" className={styles.droppedMark}>
                       *
                     </span>
-                    <span className="visually-hidden"> (dropped round)</span>
+                    <span className="visually-hidden">{t("dropped.sr")}</span>
                   </>
                 )}
               </Link>

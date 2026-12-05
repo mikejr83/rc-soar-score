@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useEffect } from "react";
 
@@ -9,24 +10,25 @@ import styles from "./results.module.css";
 
 /** Unknown or delisted contest (plan/ui/public-site/contest-not-found.md). */
 export function ContestNotFound() {
+  const t = useTranslations("results.contest.notFound");
+  const tdc = useTranslations("docsCards");
+  const th = useTranslations("siteHeader");
   return (
     <div className={`card ${styles.notice}`}>
-      <p className="eyebrow">
-        <b>Results</b> · Not found
-      </p>
-      <h1>Contest not found</h1>
-      <p>The contest or its results could not be found. One of the following may have happened:</p>
+      <p className="eyebrow">{t.rich("eyebrow", { b: (chunks) => <b>{chunks}</b> })}</p>
+      <h1>{t("title")}</h1>
+      <p>{t("intro")}</p>
       <ul>
-        <li>The address may have been entered incorrectly.</li>
-        <li>The contest may not have been published yet.</li>
-        <li>The contest may have been removed at the direction of the contest director.</li>
+        <li>{t("reasonAddress")}</li>
+        <li>{t("reasonUnpublished")}</li>
+        <li>{t("reasonRemoved")}</li>
       </ul>
       <div className={styles.actions}>
         <Link href={resultsPath} className="btn btn--primary">
-          Search contests
+          {tdc("topics.searchContests.label")}
         </Link>
         <Link href="/" className="btn btn--ghost">
-          Home
+          {th("homeLink")}
         </Link>
       </div>
     </div>
@@ -37,28 +39,20 @@ const recheckMinutes = 15;
 
 /** Exists but is pending or private; re-checks every 15 minutes. */
 export function ContestNotVisible({ onRecheck }: { onRecheck: () => void }) {
+  const t = useTranslations("results.contest.notVisible");
   useEffect(() => {
     const timer = setInterval(onRecheck, recheckMinutes * 60_000);
     return () => clearInterval(timer);
   }, [onRecheck]);
   return (
     <div className={`card ${styles.notice}`}>
-      <p className="eyebrow">
-        <b>Results</b> · Not shown
-      </p>
-      <h1>Contest not shown</h1>
-      <p>
-        This contest has pending results or has been marked private. It is not shown at this time. The
-        contest will be shown after the final placing is announced and the contest director makes the
-        results public.
-      </p>
-      <p>
-        Please check back later. This page checks again every {recheckMinutes} minutes to see whether the
-        contest has become public.
-      </p>
+      <p className="eyebrow">{t.rich("eyebrow", { b: (chunks) => <b>{chunks}</b> })}</p>
+      <h1>{t("title")}</h1>
+      <p>{t("pending")}</p>
+      <p>{t("recheck", { minutes: recheckMinutes })}</p>
       <div className={styles.actions}>
         <button type="button" className="btn btn--ghost" onClick={onRecheck}>
-          Check now
+          {t("checkNow")}
         </button>
       </div>
     </div>
@@ -66,11 +60,12 @@ export function ContestNotVisible({ onRecheck }: { onRecheck: () => void }) {
 }
 
 export function ContestLoadFailed({ message, onRetry }: { message: string; onRetry: () => void }) {
+  const t = useTranslations("results.contest.loadFailed");
   return (
     <div className={`card ${styles.failed}`} role="alert">
-      <p>The contest could not be loaded: {message}</p>
+      <p>{t("message", { message })}</p>
       <button type="button" className="btn btn--primary" onClick={onRetry}>
-        Try again
+        {t("tryAgain")}
       </button>
     </div>
   );

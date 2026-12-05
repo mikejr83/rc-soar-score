@@ -1121,6 +1121,124 @@
       "body": "Les rapports sont construits à partir de deux choses que tu gères sur d'autres pages : la <matrix>matrice de vol</matrix> pour les documents de notation, et la page <scoring>Notation</scoring> pour les résultats. La manière dont une note devient officielle — et quelles colonnes, comme équipe, numéro et classe, y figurent — est définie dans <advancedConfiguration>Configuration avancée de la compétition</advancedConfiguration>, et le code QR sur les cartes de notation des pilotes mène à <participantScoring>Aide-moi à saisir ma note</participantScoring> pour la partie du pilote qui saisit un vol."
     }
   },
+  "results": {
+    "search": {
+      "meta": {
+        "title": "Compétitions",
+        "description": "Trouvez une compétition de planeur télépiloté publiée et suivez ses résultats au fur et à mesure de leur publication."
+      },
+      "eyebrow": "<b>Résultats</b> · Compétitions publiées",
+      "summary": "<b>{count}</b> {count, plural, =1 {compétition} other {compétitions}} {count, plural, =1 {achevée ou en cours} other {achevées ou en cours}} {frame}",
+      "frameSelected": "sur la période sélectionnée",
+      "frameDefault": "sur les 30 derniers jours",
+      "emptyTitle": "Aucune compétition publiée pour l'instant",
+      "emptyWeekend": "Les compétitions qui commencent après ce week-end sont listées une fois une date de fin définie dans les filtres.",
+      "emptyInvite": "Chaque compétition publiée par un directeur apparaît ici : classements généraux, scores d'équipes et tous les groupes de vol, à n'importe quelle manche, ouverte à tous sans compte. La première pourrait être la vôtre.",
+      "noMatches": "Aucune compétition ne correspond à ces filtres.",
+      "loadFailed": "Impossible de charger les compétitions : {message}",
+      "tryAgain": "Réessayer",
+      "refresh": "Actualiser",
+      "filters": {
+        "label": "Filtres",
+        "name": "Nom",
+        "venue": "Lieu",
+        "startsFrom": "Début depuis",
+        "startsTo": "Début jusqu'à",
+        "noEndDateHint": "Sans date de fin, seules les compétitions qui commencent jusqu'à ce week-end sont listées.",
+        "clear": "Effacer"
+      }
+    },
+    "contest": {
+      "meta": {
+        "title": "Résultats de la compétition",
+        "description": "Classements, groupes de vol et scores d'équipes d'une compétition de planeur télépiloté publiée.",
+        "flightGroups": "Scores des groupes de vol",
+        "teams": "Scores d'équipes"
+      },
+      "views": {
+        "overall": "Résultats individuels généraux",
+        "teams": "Scores d'équipes",
+        "flightGroups": "Scores des groupes de vol"
+      },
+      "tabs": {
+        "overall": "Général",
+        "teams": "Résultats d'équipe",
+        "flightGroups": "Groupes de vol"
+      },
+      "status": {
+        "completed": "Achevée",
+        "upcoming": "À venir",
+        "inProgress": "En cours"
+      },
+      "round": {
+        "group": "Manche",
+        "first": "Première manche",
+        "previous": "Manche précédente",
+        "next": "Manche suivante",
+        "last": "Dernière manche",
+        "placeholder": "Manche",
+        "number": "Manche {round}"
+      },
+      "empty": {
+        "noResultsYet": "Aucun résultat n'a encore été publié pour cette compétition.",
+        "noResults": "Il n'y a pas de résultats pour la manche {round}.",
+        "noTeamResults": "Il n'y a pas de résultats d'équipe pour la manche {round}.",
+        "noFlights": "Il n'y a pas de vols pour la manche {round}."
+      },
+      "columns": {
+        "place": "Place",
+        "name": "Nom",
+        "country": "Pays",
+        "team": "Équipe",
+        "teamScore": "Score d'équipe",
+        "score": "Score",
+        "percentage": "Pourcentage",
+        "rawScore": "Score brut",
+        "time": "Temps",
+        "points": "Points",
+        "penalty": "Pénalité"
+      },
+      "place": {
+        "tied": "Égalité",
+        "sr": "Place {place}",
+        "tiedSr": "Place {place}, égalité"
+      },
+      "dropped": {
+        "title": "Manche supprimée",
+        "sr": "(manche supprimée)",
+        "key": "<star>*</star> Manche supprimée : ombrée pour indiquer qu'elle ne compte pas dans le score."
+      },
+      "flightGroups": {
+        "group": "Groupe",
+        "groupTitle": "Groupe {group}",
+        "reflight": "Re-vol {reflight}",
+        "reflightTitle": "Groupe {group}, re-vol {reflight}",
+        "replaced": "Remplacé par un re-vol",
+        "replacedSr": "(remplacé par un re-vol)",
+        "flagYes": "oui"
+      },
+      "pilotWithheld": "Pilote non révélé",
+      "notFound": {
+        "eyebrow": "<b>Résultats</b> · Non trouvée",
+        "title": "Compétition introuvable",
+        "intro": "La compétition ou ses résultats n'ont pas pu être trouvés. Une des choses suivantes a pu se produire :",
+        "reasonAddress": "L'adresse a peut-être été saisie incorrectement.",
+        "reasonUnpublished": "La compétition n'a peut-être pas encore été publiée.",
+        "reasonRemoved": "La compétition a peut-être été retirée sur instruction du directeur de compétition."
+      },
+      "notVisible": {
+        "eyebrow": "<b>Résultats</b> · Non affichée",
+        "title": "Compétition non affichée",
+        "pending": "Cette compétition a des résultats en attente ou a été marquée privée. Elle n'est pas affichée pour le moment. Elle sera affichée après l'annonce du classement final et la publication des résultats par le directeur de compétition.",
+        "recheck": "Merci de revenir plus tard. Cette page revoit la compétition toutes les {minutes} minutes pour voir si elle est devenue publique.",
+        "checkNow": "Vérifier maintenant"
+      },
+      "loadFailed": {
+        "message": "Impossible de charger la compétition : {message}",
+        "tryAgain": "Réessayer"
+      }
+    }
+  },
   "scoring": {
     "description": "Comment le directeur du concours saisit, vérifie et officialise les résultats d'un groupe.",
     "lede": "La page de classement est l'endroit où l'on saisit les résultats du concours. Elle affiche un groupe complet d'un tour à la fois : vous saisissez le groupe, le vérifiez, l'enregistrez et le marquez officiel, puis vous passez au groupe suivant.",

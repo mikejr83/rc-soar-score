@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+
 import { formatPercent, formatScore } from "@/lib/results/format";
 import type { TeamStandingRow } from "@/lib/results/published-contest";
 
@@ -17,6 +19,7 @@ export function TeamResultsTable({
   round: number;
   contestId: string;
 }) {
+  const t = useTranslations("results.contest");
   const num = `${styles.numCol} num`;
   return (
     <div className={styles.scroller}>
@@ -24,16 +27,16 @@ export function TeamResultsTable({
         <thead>
           <tr>
             <th scope="col" className={styles.sticky} style={{ left: 0 }}>
-              Place
+              {t("columns.place")}
             </th>
             <th scope="col" className={`${styles.sticky} ${styles.stickyEdge}`} style={{ left: 64 }}>
-              Team
+              {t("columns.team")}
             </th>
             <th scope="col" className={styles.numCol}>
-              Team Score
+              {t("columns.teamScore")}
             </th>
             <th scope="col" className={styles.numCol}>
-              Percentage
+              {t("columns.percentage")}
             </th>
             <PilotHeaderCells contestId={contestId} round={round} />
           </tr>
