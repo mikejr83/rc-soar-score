@@ -24,6 +24,8 @@ abstract final class DemoIds {
   static core.Id membership(int contest, int pilot) =>
       _id('c200', contest, pilot);
 
+  static core.Id reFlight(int contest, int n) => _id('b100', contest, n);
+
   static core.Id matrix(int contest) => _id('b000', contest, 0);
 
   /// The made-up guest account of a pilot's pending demo submission.
