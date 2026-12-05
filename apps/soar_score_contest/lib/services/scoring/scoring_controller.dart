@@ -1,3 +1,4 @@
+import 'dart:async' show unawaited;
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -485,6 +486,11 @@ class ScoringController extends ChangeNotifier {
     _theirs.remove(row.id);
     // The row no longer removes a penalty, so its reason is done with.
     _clearRemovalReason(row.id);
+    // The contest finalizes a re-flight itself when its last flight becomes
+    // official, which the save's answer does not tell: read it again.
+    if (data!.reFlights.any((r) => r.status == ReFlightStatus.readyToFly)) {
+      unawaited(refreshAfterSync());
+    }
   }
 
   /// The authority of the values [row] holds before an adoption: the waiting
