@@ -1,7 +1,9 @@
-import type { PilotStandingRow } from "@/lib/results/published-contest";
+import { useTranslations } from 'next-intl';
 
-import styles from "./results.module.css";
-import { markSymbol } from "./standing-cells";
+import type { PilotStandingRow } from '@/lib/results/published-contest';
+
+import styles from './results.module.css';
+import { markSymbol } from './standing-cells';
 
 /**
  * The key under the overall and team results: one line for each indicator in
@@ -9,33 +11,41 @@ import { markSymbol } from "./standing-cells";
  * `‡`), nothing when none is.
  */
 export function ResultsLegend({ rows }: { rows: PilotStandingRow[] }) {
+  const t = useTranslations('results.contest');
   const anyDropped = rows.some((row) => row.droppedRounds.size > 0);
-  const marks = new Set([...rows].flatMap((row) => [...row.roundMarks.values()]));
+  const marks = new Set(
+    [...rows].flatMap((row) => [...row.roundMarks.values()]),
+  );
   if (!anyDropped && marks.size === 0) return null;
   return (
     <>
       {anyDropped && (
         <p className={styles.tableKey}>
-          <span aria-hidden="true" className={styles.droppedMark}>
-            *
-          </span>{" "}
-          Dropped round: shaded to indicate not counted in the score.
+          {t.rich('dropped.key', {
+            star: (chunks) => (
+              <span aria-hidden="true" className={styles.droppedMark}>
+                {chunks}
+              </span>
+            ),
+          })}
         </p>
       )}
-      {marks.has("claimed") && (
+      {marks.has('claimed') && (
         <p className={styles.tableKey}>
           <span aria-hidden="true" className={styles.droppedMark}>
             {markSymbol.claimed}
-          </span>{" "}
-          Claimed re-flight: the pilot&apos;s round score is the score of the re-flight they were awarded.
+          </span>{' '}
+          Claimed re-flight: the pilot&apos;s round score is the score of the
+          re-flight they were awarded.
         </p>
       )}
-      {marks.has("improved") && (
+      {marks.has('improved') && (
         <p className={styles.tableKey}>
           <span aria-hidden="true" className={styles.droppedMark}>
             {markSymbol.improved}
-          </span>{" "}
-          Improved by a re-flight: the pilot did not claim it, and its score was higher than the original flight&apos;s.
+          </span>{' '}
+          Improved by a re-flight: the pilot did not claim it, and its score was
+          higher than the original flight&apos;s.
         </p>
       )}
     </>

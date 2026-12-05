@@ -1,4 +1,7 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
+
+// Validation tests do not render links; avoid loading Next's router in Node.
+vi.mock("@/i18n/navigation", () => ({ Link: () => null }));
 
 import { messageLimit, validate } from "./support-form";
 
@@ -20,6 +23,8 @@ test("required fields and the email shape are checked", () => {
 });
 
 test("the message limit is enforced", () => {
-  expect(validate({ ...ok, message: "x".repeat(messageLimit + 1) }).message).toMatch(/under/);
+  expect(validate({ ...ok, message: "x".repeat(messageLimit + 1) }).message).toBe(
+    "errors.messageTooLong",
+  );
   expect(validate({ ...ok, message: "x".repeat(messageLimit) })).toEqual({});
 });

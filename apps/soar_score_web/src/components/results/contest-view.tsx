@@ -1,6 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 
 import {
@@ -21,7 +22,7 @@ import styles from "./results.module.css";
 import { RoundSelector } from "./round-selector";
 import { Skeleton } from "./skeleton";
 import { TeamResultsTable } from "./team-results-table";
-import { ViewTabs, viewTitle, type ContestView as View } from "./view-tabs";
+import { ViewTabs, type ContestView as View } from "./view-tabs";
 
 /**
  * A published contest's `view` as of `round`, or the latest round with
@@ -30,6 +31,7 @@ import { ViewTabs, viewTitle, type ContestView as View } from "./view-tabs";
  */
 export function ContestView({ view, round, pilotKey }: { view: View; round?: number; pilotKey?: string }) {
   const { contestId, result, reload } = useContest();
+  const t = useTranslations("results.contest");
   const router = useRouter();
   const contest = result?.kind === "loaded" ? result.contest : undefined;
   const teamless = view === "teams" && contest !== undefined && !contest.hasTeams;
@@ -63,13 +65,13 @@ export function ContestView({ view, round, pilotKey }: { view: View; round?: num
       <ContestHeader header={result.contest.header} />
       <div className={styles.viewBar}>
         <div>
-          <p className="eyebrow">{viewTitle[view]}</p>
+          <p className="eyebrow">{t(`views.${view}`)}</p>
           <ViewTabs contestId={contestId} view={view} round={round ?? shown} hasTeams={result.contest.hasTeams} />
         </div>
         <RoundSelector rounds={result.contest.rounds} selected={shown} onChange={(r) => router.push(path(view, r))} />
       </div>
       {shown === undefined ? (
-        <p className={`card ${styles.message}`}>No results have been published for this contest yet.</p>
+        <p className={`card ${styles.message}`}>{t("empty.noResultsYet")}</p>
       ) : (
         <Body contest={result.contest} contestId={contestId} view={view} round={shown} pilotKey={pilotKey} />
       )}
@@ -90,21 +92,22 @@ function Body({
   round: number;
   pilotKey?: string;
 }) {
+  const t = useTranslations("results.contest");
   const empty = (text: string) => <p className={`card ${styles.message}`}>{text}</p>;
   switch (view) {
     case "overall": {
       const rows = contest.rowsAsOf(round);
-      if (rows.length === 0) return empty(`There are no results for round ${round}.`);
+      if (rows.length === 0) return empty(t("empty.noResults", { round }));
       return <OverallResultsTable rows={rows} round={round} contestId={contestId} />;
     }
     case "teams": {
       const teams = contest.teamRowsAsOf(round);
-      if (teams.length === 0) return empty(`There are no team results for round ${round}.`);
+      if (teams.length === 0) return empty(t("empty.noTeamResults", { round }));
       return <TeamResultsTable teams={teams} round={round} contestId={contestId} />;
     }
     case "flightGroups": {
       const groups = contest.flightGroupsOf(round);
-      if (groups.length === 0) return empty(`There are no flights for round ${round}.`);
+      if (groups.length === 0) return empty(t("empty.noFlights", { round }));
       const hasLanding = disciplineHasLanding(contest.disciplineType);
       return (
         <>

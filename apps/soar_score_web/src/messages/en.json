@@ -1,0 +1,1360 @@
+{
+  "common": {
+    "loading": "Loading…",
+    "notFound": "Page not found",
+    "findAContest": "Find a contest",
+    "runAContest": "Run a contest",
+    "contestApp": "the contest app",
+    "github": "GitHub",
+    "contestAdministration": "Contest administration",
+    "requestSupport": "Request support",
+    "requestSupportTitle": "Request Support",
+    "coming": "Coming",
+    "inDevelopmentFeature": "In-Development Feature",
+    "keepReading": "Keep reading",
+    "thePage": "The page",
+    "landing": "Landing",
+    "launchHeight": "Launch height",
+    "zeroScoreCases": "Zero-score cases",
+    "scoringAccess": "Scoring access",
+    "audience": {
+      "director": "Director",
+      "pilot": "Pilot",
+      "everyone": "Everyone"
+    },
+    "docsTopics": {
+      "gettingStarted": "Contest Director Getting Started",
+      "participantScoring": "Help Me Enter My Score",
+      "userAccounts": "I Need An Account?",
+      "contestsAndScores": "Finding Contests and Results",
+      "advancedConfiguration": "Advanced Contest Configuration",
+      "contestWorkspace": "Contest Workspace",
+      "matrix": "Contest Matrix",
+      "participants": "Participants",
+      "scoring": "Scoring",
+      "reports": "Reports"
+    },
+    "eyebrow": {
+      "directorReference": "<b>Director</b> · Reference",
+      "directorGuide": "<b>Director</b> · Guide"
+    },
+    "siteNav": {
+      "contests": "Contests",
+      "docs": "Documentation",
+      "docsTitle": "Documentation and Help",
+      "support": "Support"
+    },
+    "matrixFigure": {
+      "caption": "A completed flight matrix that shows an average draw.",
+      "alt": "A completed flight matrix."
+    }
+  },
+  "hero": {
+    "title": "Contest scoring that keeps up with the field.",
+    "lede": "RC Soar Score runs the whole contest day for RC sailplane soaring: configure the event, draw the matrix, score every flight, and publish standings that pilots open on their phones between rounds.",
+    "facts": {
+      "disciplines": {
+        "label": "Disciplines",
+        "value": "F5J first, more to follow"
+      },
+      "runsOn": {
+        "label": "Runs on",
+        "value": "The web, or offline on Windows"
+      },
+      "results": {
+        "label": "Results",
+        "value": "Public, round by round"
+      },
+      "copy": {
+        "label": "Copy",
+        "value": "Draft, pending review (#165)"
+      }
+    }
+  },
+  "closingCta": {
+    "nextRound": "NEXT ROUND",
+    "title": "Ready when the wind is.",
+    "ledeIntro": "RC Soar Score is free and ",
+    "openSource": "open source",
+    "ledeOutro": ", built by people who fly. Run your club's next F5J day on it, or follow one once its results are published."
+  },
+  "help": {
+    "eyebrow": "Pre-flight check",
+    "title": "Answers before you ask.",
+    "lede": "Short guides for each seat at the contest. If they do not cover it, the support page does.",
+    "topics": {
+      "director": {
+        "copy": "From an empty contest to published results, on the web or offline."
+      },
+      "pilot": {
+        "copy": "Entering your flight from your phone, and what the director's options change."
+      },
+      "accounts": {
+        "copy": "Who needs one, who does not, and how to register."
+      },
+      "results": {
+        "copy": "Searching for a contest and reading the three results views."
+      }
+    },
+    "allDocs": "All documentation"
+  },
+  "scoreAnatomy": {
+    "eyebrow": "Anatomy of a score",
+    "title": "Every point, accounted for.",
+    "lede": "An F5J flight is scored from three things, and the site shows each of them so a pilot can see exactly where the points went.",
+    "parts": {
+      "flightTime": {
+        "label": "Flight time",
+        "call": "Two seconds in hand.",
+        "copy": "Points for every second flown, up to the working time; past it and the penalty starts."
+      },
+      "landing": {
+        "call": "On the spot.",
+        "copy": "Bonus points by distance to the spot, from the contest's landing table."
+      },
+      "launchHeight": {
+        "call": "A low launch, cheaply bought.",
+        "copy": "Half a point per metre of launch height, and three points a metre above 200 m. Lower launches cost less."
+      }
+    },
+    "note": "Scores are normalised within a flight group, so the best flight of the group scores 1000 and the rest are a share of it. ",
+    "readF5j": "Read the F5J quick reference",
+    "place": {
+      "eyebrow": "Your place after round 4",
+      "behind": "Best three of four rounds count. 12.6 points behind 1st.",
+      "roundsLabel": "Round scores",
+      "dropped": "(dropped)",
+      "example": "Example numbers"
+    }
+  },
+  "flightPlan": {
+    "eyebrow": "Flight plan",
+    "title": "A contest day, start to finish.",
+    "legs": {
+      "configure": {
+        "title": "Configure",
+        "copy": "Pick the discipline, the scoring options, drop rules and the landing table. Contest options are explained as you set them."
+      },
+      "register": {
+        "title": "Register",
+        "copy": "Add pilots and their details from your own list. Build teams if the format has them."
+      },
+      "matrix": {
+        "title": "Draw the matrix",
+        "copy": "Seeded groups, so every pilot meets every rival about as often, or a straight draw. Printed as a flight matrix so each pilot knows their group."
+      },
+      "fly": {
+        "title": "Fly and score",
+        "copy": "Officials enter scores per group, or pilots enter their own and the director checks them. Re-flights and penalties are handled, not fudged."
+      },
+      "publish": {
+        "title": "Publish",
+        "copy": "Standings go on this site round by round. Hide the overall results until the final flight if you want the drama."
+      }
+    }
+  },
+  "stations": {
+    "eyebrow": "The flight deck",
+    "title": "One suite, three stations.",
+    "lede": "Each person at a contest gets the screen for their job. They all read and write the same contest, so nobody copies numbers twice.",
+    "director": {
+      "role": "Contest director",
+      "copy": "Create the contest, set the rules, register pilots and teams, draw the matrix, enter official scores and publish. In the browser, or on a Windows laptop with no signal at the field. The Windows build is an alpha.",
+      "links": {
+        "windowsAlpha": {
+          "label": "Windows alpha download",
+          "external": "the GitHub releases page"
+        }
+      }
+    },
+    "pilot": {
+      "role": "Pilot and helper",
+      "title": "Self scoring",
+      "copy": "Enter your own flight from your phone: time, landing, launch height. See your group's preliminary scores as they land, and your place once the round is in. You will get there from the invitation your director sends."
+    },
+    "public": {
+      "title": "Public results",
+      "copy": "Overall standings, team scores and every flight group, as of any round. No account needed. Share a link to a contest and it stays correct as rounds are published."
+    }
+  },
+  "advancedConfiguration": {
+    "description": "Reference documentation on how to perform advanced contest configuration.",
+    "lede": "The \"New Contest Wizard\" will help you configure the basics of your contest. After it completes you can draw the flight matrix and start the contest without any other configuration. The contest configuration page enables you to fine-tune a large amount of additional settings. On this page you can change discipline-specific options, scoring rules, participant configurations, and more.",
+    "page": {
+      "intro": "The contest configuration page is broken into 10 sections. A matrix readiness widget tracks the status of the flight matrix and will indicate if any of your configuration changes will invalidate it or prevent it from being drawn.",
+      "mainFigure": {
+        "caption": "Advanced configuration page",
+        "alt": "The advanced configuration page."
+      },
+      "changes": "Changes are indicated in the interface. The sections that have been modified will display an icon or highlight to draw your attention. Some of these changes are display only and do not affect scores, the flight matrix, or other contest operations. Some changes will have an impact on the contest and need to be carefully reviewed. These are marked to show what is affected and an indication of its consequence is noted accordingly.",
+      "changesFigure": {
+        "caption": "Changes are highlighted on the page",
+        "alt": "Changes are highlighted on the page."
+      },
+      "undo": "The editor will help you undo any changes you make on this page. You can click the undo button at a specific field to revert it to its previous value. If you want to undo all changes, you can use the \"Discard changes\" button at the top of the page."
+    },
+    "sections": {
+      "title": "Configuration Sections",
+      "intro": "Each section of the contest configuration page focuses on a specific aspect of the contest setup. These sections include general settings, discipline options, scoring rules, participant management, flight matrix controls, and more. By organizing the configuration into sections, it becomes easier to navigate and manage the various aspects of the contest."
+    },
+    "details": {
+      "title": "Details",
+      "intro": "The details section allows you to configure the fundamental information about the contest, such as its name, location, dates, and other general settings. This section ensures that the basic contest information is accurately captured and displayed throughout the system.",
+      "note": "Changes to this section do not affect the flight matrix or scoring rules. This will affect only the general contest information displayed throughout the system <strong>and</strong> how it is presented in public results. Spectators searching for the contest will have their queries matched against the updated contest information."
+    },
+    "discipline": {
+      "title": "Discipline",
+      "intro": "The discipline section enables you to configure the specific rules and settings related to the contest discipline. This includes the round's target time, points allocation, and other discipline-specific parameters. The \"New Contest Wizard\" set these based on the typical configuration for the chosen discipline, but if you have \"house rules\" that differ from the typical configuration, you can adjust them here.",
+      "baseDiscipline": "The contest's base discipline is set during the initial contest creation. It cannot be modified once the contest is created. If you've made a mistake in doing this, you will need to create a new contest with the correct base discipline. Use the contest copy functionality in the \"New Contest Wizard\" to create a new contest based on an existing one.",
+      "example": "The following figures show an example F5J contest being configured for a special electric 2M F5J event. These settings do not affect the flight matrix, as it is shown in the UI. These changes may cause the scores to be recalculated if they are changed mid-contest.",
+      "figures": {
+        "caption": "Advanced discipline configuration",
+        "f5j": {
+          "alt": "An example of the advanced discipline configuration of a F5J contest.",
+          "caption": "Advanced discipline configuration for a F5J contest"
+        },
+        "workingTime": {
+          "alt": "The working time or target time can be adjusted as needed.",
+          "caption": "The discipline's working time and points per second are adjustable"
+        },
+        "launchHeight": {
+          "alt": "Changes to the launch height reference altitude.",
+          "caption": "The F5J reference launch height can be adjusted as needed"
+        }
+      },
+      "houseRule": "Each modified setting in this section carries a \"House rule\" designation, indicating that it deviates from the typical configuration for the chosen discipline. Future versions will enable you to save this as a custom discipline."
+    },
+    "landingTable": {
+      "title": "Landing table",
+      "intro": "What goes up must eventually come down. The landing table gives you the ability to configure how landing scores are calculated based on the landing parameters for your discipline. The default selection here is based on the standard rules for the chosen discipline.",
+      "note": "RC Soar Score has been configured by default to enter scores based on the points awarded to the pilot for their landing performance. An alternative approach to scoring landings is to indicate the distance from the target landing point. This does not change the points awarded, but presents the selection in a different format for the user. To make this change you may select the desired landing table here.",
+      "figures": {
+        "caption": "Landing table viewing and selection",
+        "f5j": {
+          "alt": "This shows the landing table's values expanded for the default F5J configuration.",
+          "caption": "Landing table for the default F5J configuration"
+        },
+        "selectTable": {
+          "alt": "Selecting a different landing table for the F5J discipline.",
+          "caption": "You can select a different landing table for the F5J discipline"
+        },
+        "distance": {
+          "alt": "Displaying the landing table in distance format for F5J.",
+          "caption": "The landing table can be viewed in distance format for F5J"
+        }
+      }
+    },
+    "scoring": {
+      "intro": "The scoring section provides you with the ability to configure how group, round, and final scores are displayed and totaled. Different disciplines will set defaults in this section. They may be changed as you see fit.",
+      "group": "Group scores are typically normalized across all pilots flying in the same group. This can be disabled by selecting \"Raw\". The \"Normalized\" option will use the total raw score awarded to the pilot as the basis for calculating the normalized group score. Using the \"Time\" option will normalize the group score based only on the time component of the pilot's performance.",
+      "rounding": "The rounding and truncating of scores can produce different outcomes in very tight contests. The disciplines included in RC Soar Score have been configured per official rules regarding this aspect of scoring.",
+      "discard": "Some soaring disciplines allow for the discarding of a pilot's lowest score in the calculation of their final score. This can be configured in the scoring section as well. You may decide for no discards, one discard, or at max two discards. The discard becomes part of the final score calculation once the round number specified has been completed.",
+      "note": {
+        "label": "Important Note",
+        "text": "In the examples shown, the first drop occurs after the sixth round. This means that the drop will show after all scores are entered for the sixth round. In other words, six complete rounds must be flown before the first discard is applied."
+      },
+      "ties": "Official disciplines may have specific rules regarding how tie-breaking is performed. RC Soar Score will attempt to follow these rules where applicable.",
+      "team": "Contests that have team scoring enabled will also provide configuration for you to specify how the team scores are calculated. The team's score adds its best pilot scores. A team with fewer pilots than the specified number will have all its pilots count in the score.",
+      "figure": {
+        "caption": "Advanced scoring configuration",
+        "alt": "Advanced scoring configuration."
+      }
+    },
+    "participantOptions": {
+      "title": "Participant options",
+      "intro": "The participant options section allows you to configure various settings related to the participants in the contest. This includes enabling or disabling the following options:",
+      "options": {
+        "teams": "Teams",
+        "roles": "Roles",
+        "classes": "Classes",
+        "pilotModels": "Pilot models",
+        "participantNumbers": "Participant numbers"
+      },
+      "figure": {
+        "caption": "Advanced participant options",
+        "alt": "Advanced participant options."
+      }
+    },
+    "participants": {
+      "body": "The participants section shows you a high-level view for the participants in the contest. It breaks down the number of participants by flying or non-flying role and how many teams have been defined. The \"Open Participants\" button will take you to the participants page to manage the participants in the contest."
+    },
+    "drawOptions": {
+      "title": "Draw options",
+      "intro": "The \"Draw options\" section gives you the ability to change how the flight matrix is created from the draw. You can specify if the contest will be set up to run as man on man or seeded. Team protection, back-to-back flights, and lane assignments are also configured here.",
+      "warning": "Changing these settings will affect how the draw is conducted and how the flight matrix is generated. It is <strong>not recommended</strong> to change these settings once the draw has been conducted <strong>and</strong> scores are entered. Those scores become meaningless and the contest will effectively be starting over.",
+      "figures": {
+        "caption": "Configure the options for drawing the flight matrix",
+        "options": {
+          "alt": "Configuring draw options for the flight matrix.",
+          "caption": "Draw options for the flight matrix"
+        },
+        "invalidTeam": {
+          "alt": "Invalid team protection setting with seeded man-on-man configuration in draw options.",
+          "caption": "Certain configurations are unable to be used together, such as invalid team protection settings with seeded man-on-man configuration in draw options"
+        }
+      }
+    },
+    "scoringAccess": {
+      "body": "This section shows the current status of the scoring access for the contest, indicating whether scoring is open or restricted.",
+      "callout": {
+        "text": "This section is currently evolving in how it will display and manage scoring access for the contest."
+      },
+      "figure": {
+        "alt": "Shows the scoring access status for the contest."
+      }
+    },
+    "adminLock": {
+      "title": "Admin lock",
+      "body": "You are able to lock certain aspects of the contest so that changes are not inadvertently made. This helps prevent errors in scoring large contests.",
+      "callout": {
+        "text": "This section is currently evolving in how it will display and manage admin lock settings for the contest."
+      },
+      "figure": {
+        "caption": "Admin lock section",
+        "alt": "Shows the admin lock settings for the contest."
+      }
+    },
+    "publicUpdates": {
+      "title": "Public updates",
+      "intro": "RC Soar Score provides updates to spectators regarding the progress and results of the contest. This can be done at your discretion, allowing you to control when and how updates are shared with the public or you can have the system automatically provide updates.",
+      "official": "Scores entered through the self-scoring application are considered preliminary. You may have those scores remain in that state until you review and accept them. If you wish, you can also have them become official automatically after all scores for the flight group are entered or after all the flight groups in a round are entered.",
+      "events": "Additionally, public updates can be configured to occur automatically based on certain events, such as the completion of a round or as soon as scores are entered. Using the combination of official score acceptance and this setting enables spectators to see up-to-date contest results but still gives you the power to control when scores become official.",
+      "reviewRequests": "Score review requests are an exclusive feature of RC Soar Score. This enables participants to proactively send you any fixes for mistakes or discrepancies they notice in their scores. When this feature becomes available it will give you the ability to review these requests and take appropriate action before finalizing the scores.",
+      "callout": {
+        "text": "Review requests are an upcoming feature that is currently in development."
+      },
+      "figure": {
+        "caption": "Public updates and score review request settings",
+        "alt": "The options for public updates, official score acceptance, and score review requests."
+      }
+    },
+    "keepReading": {
+      "body": "The wizard sets up the basics before you get here, and <starting>Contest director getting started</starting> walks through it. For what your settings do to the draw, see <matrix>Contest matrix</matrix>, for the people your participant options apply to, see <participants>Participants</participants>, and for entering the scores your rules produce, see <scoring>Scoring</scoring>."
+    }
+  },
+  "docsNav": {
+    "summary": "On this site",
+    "guides": "Guides",
+    "reference": "Reference",
+    "help": "Help",
+    "f5jQuickReference": "F5J quick reference"
+  },
+  "siteHeader": {
+    "home": "{siteName} home",
+    "skipToContent": "Skip to content",
+    "primaryNavAria": "Primary",
+    "compactNavAria": "Primary, compact",
+    "menuAria": "Menu",
+    "signIn": "Sign in",
+    "signInOrRegister": "Sign in or register",
+    "homeLink": "Home"
+  },
+  "siteFooter": {
+    "footerAria": "Footer",
+    "site": "Site",
+    "apps": "Apps",
+    "sourceOnGithub": "Source on GitHub",
+    "siteLinks": {
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "openSource": "Open source"
+    },
+    "legal": "© {year} {companyName}, Mike Gardner. Site design credits: Mason Beard. Published results are a public record. To correct a score, contact the contest director, or <link>request support</link>."
+  },
+  "docsLanding": {
+    "eyebrow": "<b>Docs</b> · Help for directors, pilots and spectators",
+    "lede": "Short guides for the three things people come here to do: run a contest, enter a score and find a result.",
+    "gettingStarted": "Getting started",
+    "gettingStartedItems": {
+      "watching": "<strong>Watching a contest?</strong> You need nothing. Open <link>Contests</link>, find the event and bookmark it; the address keeps the round you are looking at.",
+      "flying": "<strong>Flying in one?</strong> Your contest director sends an invitation link by email or as a QR code at the field. Open it on your phone and keep it; it takes you back to your rounds all weekend. No account is needed.",
+      "running": "<strong>Running one?</strong> Sign in to the contest administration app, or download the Windows app for a field with no signal. Create the contest, add pilots, draw the matrix, score, publish."
+    },
+    "whereToGo": "Where to go",
+    "faq": "Frequently asked questions",
+    "faqItems": {
+      "account": {
+        "q": "Do I need an account to see results?",
+        "a": "No. Published contests are public record and anyone can read them. Accounts are for contest directors who want their data backed up online and for pilots who want to be found by directors or follow their own placings."
+      },
+      "notShown": {
+        "q": "Why does a contest say it is not shown yet?",
+        "a": "Its results are pending or the director has marked it private. The contest appears after the final placing is announced and the director makes the results public, or 48 hours after the last score was entered. The page checks again every 15 minutes."
+      },
+      "standings": {
+        "q": "The overall standings stopped moving but round scores keep coming in. Why?",
+        "a": "The director has hidden overall results, usually before the last rounds to keep the finish interesting. Standings freeze at the round they were hidden; flight-group scores still update. Hiding ends when the director turns it off, the contest completes, or 24 hours pass."
+      },
+      "struckThrough": {
+        "q": "What does a struck-through round score mean?",
+        "a": "That round was dropped from the pilot's total under the contest's drop rules. In a flight-group table a struck-through score is a flight that was replaced by a re-flight."
+      },
+      "lostInvitation": {
+        "q": "I lost my invitation link.",
+        "a": "Ask your contest director to send it again. The same link keeps working until the director issues a new one, so the one in your email or camera roll is still good."
+      }
+    }
+  },
+  "docsCards": {
+    "external": "external",
+    "topics": {
+      "register": {
+        "label": "Register for an account",
+        "description": "Sign up or sign in through the contest administration app."
+      },
+      "download": {
+        "label": "Download the offline application",
+        "description": "The Windows app for running a contest with no signal."
+      },
+      "searchContests": {
+        "label": "Search contests",
+        "description": "Live and completed contests, newest first."
+      },
+      "gettingStarted": {
+        "description": "Create, configure, draw, score and publish a contest."
+      },
+      "participantScoring": {
+        "description": "Open your invitation, find your round and enter a flight."
+      },
+      "userAccounts": {
+        "description": "Who needs one, who does not, and how to sign up."
+      },
+      "contestsAndScores": {
+        "description": "Search for a contest and read the three results views."
+      },
+      "requestSupport": {
+        "description": "Questions, errors and feature requests."
+      }
+    }
+  },
+  "support": {
+    "eyebrow": "<b>Support</b> · Tell us what happened",
+    "lede1": "Questions about running a contest, trouble entering a score, a result that looks wrong, or an idea.",
+    "lede2": "I read support requests personally and reply as time allows. If your contest is underway, contact your contest director for immediate help. If you arranged live support with me in advance, use the contact method we agreed on.",
+    "received": "Received",
+    "thankYou": "Thank you. Your support request has been received.",
+    "labels": {
+      "name": "Name",
+      "email": "Email",
+      "requestType": "Request type",
+      "message": "Message"
+    },
+    "errors": {
+      "name": "Enter your name.",
+      "email": "Enter your email address.",
+      "emailInvalid": "Enter one email address using only English letters, numbers and common symbols, such as name@example.com.",
+      "requestType": "Choose a request type.",
+      "message": "Describe what happened.",
+      "messageTooLong": "Keep the message under {limit} characters.",
+      "spamCheckRequired": "Complete the spam check before submitting.",
+      "unconfirmed": "We could not confirm that your request was delivered. It may have been sent, so check before submitting again.",
+      "fixErrors": "Please fix the following:",
+      "tryAgainIn": "You can try again in {seconds} seconds.",
+      "secondCopy": "Submitting again may send a second copy.",
+      "retry": {
+        "captchaInvalid": "The spam check did not pass. Complete it again and resubmit.",
+        "requestTimeout": "The request timed out. Complete the spam check again and resubmit.",
+        "rateLimitedWait": "Too many requests. Wait {seconds} seconds before trying again.",
+        "rateLimited": "Too many requests. Wait a few minutes before trying again.",
+        "payloadTooLarge": "The request is too long. Shorten the message and try again.",
+        "invalidRequest": "Check the highlighted fields and try again.",
+        "supportUnavailable": "Support requests are unavailable right now. Please try again later."
+      }
+    },
+    "userTypes": {
+      "contestDirector": "Contest Director",
+      "participant": "Participant"
+    },
+    "requestTypes": {
+      "publicSiteIssue": "Public site issue",
+      "contestManagement": "Contest Management",
+      "onlineScoreEntry": "Online Score Entry",
+      "featureRequest": "Feature Request",
+      "userAccountInquiry": "User Account Inquiry",
+      "generalInquiry": "General Inquiry",
+      "emergencyContestIssue": "Emergency Contest Issue"
+    },
+    "requestTypeHelp": {
+      "publicSiteIssue": "Contests not displaying, site errors, etc.",
+      "contestManagement": "Questions about running contests, admin, etc.",
+      "onlineScoreEntry": "Trouble entering scores or questions about online scoring.",
+      "featureRequest": "New features are always coming. Help shape the application!",
+      "userAccountInquiry": "Trouble registering, accessing the site, etc.",
+      "generalInquiry": "Questions or comments that don't fall into another category.",
+      "emergencyContestIssue": "A critical issue around running a contest or entering scores."
+    },
+    "requestTypePlaceholder": "Choose one",
+    "requestTypeHint": "Pick the closest match; it routes the request.",
+    "userTypeLead": "I am a",
+    "userTypeOptional": "(optional)",
+    "messageCount": "{count} / {limit}",
+    "spamCheck": "Spam check",
+    "privacyNote": "We use these details only to answer your request. See the <link>Privacy Policy</link>.",
+    "sending": "Sending...",
+    "submit": "Submit request"
+  },
+  "contestWorkspace": {
+    "description": "Reference documentation on the contest workspace page.",
+    "lede": "The contest workspace is the page you land on whenever you open a contest. It shows where the contest stands at a glance, points you at what to do next, and holds the controls that move the contest along, so you can run it from one screen.",
+    "page": {
+      "intro": "There is a lot going on at a soaring contest, and as the contest director you need to be in several places at once. The workspace gathers the information and tools that matter into cards on one screen: what needs your attention before the contest starts, which rounds have been scored, and the actions that change the contest's state.",
+      "columns": "The cards sit in two columns. The main column describes the contest right now; the side column carries the contest controls and the contest facts. The page rearranges itself as the contest moves through its lifecycle. Before the first round, a setup checklist is on the page; once the contest is running, it is replaced by a needs-attention list; and a round-progress card appears as soon as the flight matrix exists.",
+      "leftRail": "Unlike the left rail, the workspace does not list the app's pages. Every link sits next to the fact it acts on — a checklist row, a round tile, a needs-attention item — so you go from seeing something to fixing it without hunting for where it lives.",
+      "mainFigure": {
+        "caption": "The contest workspace page for a running contest: the next step, pilot invitations, needs attention and round progress cards in the main column, with the status card and the contest controls in the side column.",
+        "alt": "The workspace of a running contest."
+      },
+      "wizard": "The \"New Contest Wizard\" guides you through the initial setup and leaves you on the configuration page. After that, the workspace is where you land every time you open the contest — before the first round, while it is running, and after it is complete."
+    },
+    "sections": {
+      "title": "Sections",
+      "intro": "Each card has one job. Here they are, starting from the top of the page."
+    },
+    "nextStep": {
+      "title": "Next step",
+      "intro": "The first card on the page works out the one thing the contest needs right now and offers its button, so you do not have to figure it out yourself.",
+      "before": "Before the contest starts, it leads you through the setup in order: finish the configuration, add at least two scoring pilots, draw the flight matrix, then open scoring. If you change the configuration after the matrix has been drawn, the card switches to redraw the matrix and tells you what has changed since the draw.",
+      "running": "While the contest is running, it points at the group to score next and opens the Scoring page on it. When every score is in, it suggests completing the contest, and if scoring goes quiet for 48 hours it reminds you. A suggestion you dismiss with \"Not yet\" stays dismissed until the next score arrives.",
+      "complete": "After the contest is complete, the card points at what remains: publishing the results, or opening the reports.",
+      "figure": {
+        "caption": "The next step card on a contest where several things are open at once; it highlights the single action that should happen next.",
+        "alt": "The next step card pointing at the group to score next."
+      }
+    },
+    "setupChecklist": {
+      "title": "Setup checklist",
+      "intro": "While the contest is still being set up, the setup checklist tracks the four things that must be in place before the first round: a saved and valid configuration, the discipline and landing table chosen, at least two scoring pilots, and the flight matrix drawn.",
+      "rows": "Each row links to the page that finishes it, and the card keeps a running count until every required row is done. Optional rows — participant numbers, publication, and scoring access — appear when they apply and are marked as not needed to run the contest.",
+      "figure": {
+        "caption": "The setup checklist mid-setup, with some required rows done and the rest still open.",
+        "alt": "The workspace of a contest in setup, with the setup checklist three of four items done."
+      }
+    },
+    "pilotInvitations": {
+      "title": "Pilot invitations",
+      "send": "This card lets you invite pilots to enter their own scores. <strong>Send invitations</strong> creates a personal link for every pilot who does not have one yet and emails it to the pilots with an address on file. The card shows how many pilots are covered, and once everyone has a link the same button re-sends to everyone.",
+      "openCards": "<strong>Open pilot cards</strong> jumps straight to the pilot score cards report. You can print score cards for each pilot with a QR code that takes them to the contest's self-scoring site.",
+      "callout": {
+        "label": "Online access required",
+        "text": "Sending invitations and the QR-code links to the self-scoring site need an Internet connection. Without one, the send button is unavailable and says why. Links already issued still print."
+      },
+      "figure": {
+        "caption": "The pilot invitations card showing how many pilots have a link, with the send and open pilot cards buttons.",
+        "alt": "The pilot invitations card with its send and open pilot cards buttons."
+      }
+    },
+    "needsAttention": {
+      "title": "Needs attention",
+      "intro": "While the contest is running, this card lists what needs a look — for now, the groups with missing scores. Each row links to the Scoring page at the round with the gap, so you can fix it in one step. When the list is empty, the card says so: every finished round has all its scores.",
+      "finished": "A round counts as finished once a later round has a score. Until then, the gaps in the round being flown are normal — pilots who have just landed may not have entered yet — so the round progress card notes them instead of this list.",
+      "complete": "If items are still open after the contest is complete, the same card returns to the page so nothing is lost.",
+      "figure": {
+        "caption": "The needs attention card listing the rounds that have missing scores.",
+        "alt": "The needs attention card listing missing scores in a finished round."
+      }
+    },
+    "roundProgress": {
+      "title": "Round progress",
+      "body": "Once the flight matrix exists, the round progress card shows every round of the contest and how far its scoring has gone. Tapping a round opens the Scoring page at that round.",
+      "figure": {
+        "caption": "The round progress card for a running contest, one tile per round.",
+        "alt": "The round progress card with one tile per round."
+      }
+    },
+    "contestControls": {
+      "title": "Contest controls",
+      "intro": "The side column starts with the status card and the control cards. The status card lists the contest's state values — lifecycle, participant scoring, administration, publication, results hiding, and the local archive — each with its own label, so none has to be guessed from another. The status values in the app header work the same way: on this page they scroll to the matching control and highlight it; from any other contest page they open the workspace on that control.",
+      "actions": "The control cards are the contest's state actions, in the order the page shows them while it is running:",
+      "lifecycle": "<strong>Lifecycle.</strong> The stage the contest is in, from Created to Completed, and the button that moves it. A contest starts running with its first official score, and while it is running the card offers <strong>Complete contest</strong>. Before completing, it shows what is still open — missing scores and unflown rounds — and completing closes participant scoring.",
+      "participantScoring": "<strong>Participant scoring.</strong> Opens or closes the access that lets pilots and helpers enter their own scores through the self-scoring app. It is independent of the lifecycle, so you can close it while the contest is still running.",
+      "overallResults": "<strong>Overall results.</strong> Shows or hides the overall scores and placing on the published results. Hiding is time-limited: the card shows how long it runs for and flips back to visible on its own when it ends.",
+      "administration": "<strong>Administration.</strong> Locks or unlocks administration. Locking blocks changes to the configuration, participants, matrix and scores — a guard against accidental edits in a large contest — and the confirmation names what locking will block.",
+      "publication": "<strong>Publication.</strong> Shows how the contest is published and when it was last published, along with the public update policy. It offers the publish and visibility actions, and a link to the configuration page to change the policy.",
+      "archive": "<strong>Archive.</strong> Moves the local copy of the contest data out of the way on this installation, without deleting it.",
+      "callout": {
+        "text": "The archive action is not available yet, so the button on the card is disabled until it lands."
+      },
+      "figure": {
+        "caption": "The status card and the contest control cards in the side column.",
+        "alt": "The status card and the contest control cards."
+      }
+    },
+    "contestFacts": {
+      "title": "Contest facts",
+      "body": "Beneath the controls, the contest facts card keeps the contest's identifying details — dates, time zone, host and location — on screen as a quick reference while you work."
+    },
+    "recentActivity": {
+      "title": "Recent activity",
+      "body": "The recent activity card shows the latest changes to the contest and where they came from, with a link to the full activity page for the complete history."
+    },
+    "completedCallout": {
+      "label": "Completed contests",
+      "text": "When a contest is complete, the workspace becomes read-only. The cards stay on the page for reference, and the actions that remain are authorized score corrections and publication."
+    },
+    "keepReading": {
+      "body": "The workspace links you to most of the work, but these guides go deeper: <advancedConfiguration>Advanced contest configuration</advancedConfiguration> for the settings the checklist checks, <matrix>Contest matrix</matrix> for drawing the flight matrix, <scoring>Scoring</scoring> for entering and reviewing scores, and <helpScore>Help me enter my score</helpScore> for the pilot's side of entering a flight."
+    }
+  },
+  "gettingStartedContests": {
+    "lede": "Creating a contest is performed through a wizard. This is a guided process that takes it from its name and dates to an almost-ready-to-run state. Every change auto-saves as a draft on your account, so leaving the wizard and coming back keeps your work. The contest is created unpublished and becomes usable once the matrix is drawn.",
+    "mainPage": {
+      "title": "The main page",
+      "intro": "Sign in to the <app>contest administration app</app>. The Contests page lists your contests beside a detail pane. On an empty page <strong>Create contest</strong> is the page action; once you have contests it is the rail button. The import buttons bring in an existing contest from a file.",
+      "figure": {
+        "caption": "Contests main page",
+        "alt": "The contests list from the landing page."
+      }
+    },
+    "step1": {
+      "title": "1. Details & copy source",
+      "body1": "Give the contest a name and say where it is held. The venue is important as it lets pilots know where the contest takes place. Next, set the start and end dates (picking the start date suggests the end). For single day contests, set the start and end date the same. Provide the city, region and country next. These values are optional, but will help spectators find your contest on the public site. Finally, provide the time zone, which defaults from the country. This ensures that all contest times are correctly interpreted according to the local time.",
+      "body2": "Optionally start from an earlier contest — your own, or a published one when you are online — in one of four copy modes: don't copy, copy the configuration only, copy the configuration and all pilots, or copy the configuration and selected pilots, for example for a fly-off.",
+      "figures": {
+        "caption": "Wizard step 1 — Contest details and copy source",
+        "empty": {
+          "alt": "Empty Details and copy source wizard page.",
+          "caption": "Details and copy source."
+        },
+        "completed": {
+          "alt": "Completed Details and copy source wizard page.",
+          "caption": "Details and copy source - Completed"
+        },
+        "errors": {
+          "alt": "Details and copy source wizard page with validation errors.",
+          "caption": "Details and copy source - Required fields"
+        }
+      }
+    },
+    "step2": {
+      "title": "2. Discipline",
+      "intro": "Choose one of ALES, F3J, F5J or Thermal Duration. The discipline sets the default task, working time, landing bonus and scoring rules. Taking F5J as the example: a 600 second working time, one point per second, normalised group scores rounded to one decimal, and the launch-height penalty.",
+      "defaults": "These are starting defaults; you can override them on the contest configuration page. Changing the discipline later warns you that the scoring settings are reset.",
+      "note": "The current version of the contest software only supports F5J at this time.",
+      "figure": {
+        "caption": "Step 2, select the contest discipline",
+        "alt": "The contest discipline selection page."
+      }
+    },
+    "step3": {
+      "title": "3. Participant options",
+      "intro": "Turn on only what this contest needs. Each option adds columns to the Participants step.",
+      "options": {
+        "teams": "<strong>Teams.</strong> Group pilots into teams for a team score, and set how many pilots are counted per team. Team protection becomes available in Draw options.",
+        "numbers": "<strong>Contest pilot numbers.</strong> Numbers are assigned at the first draw; anything shown before that is provisional.",
+        "classes": "<strong>Classes.</strong> Score pilots in classes such as Open or Sportsman.",
+        "roles": "<strong>Contest roles.</strong> Contest directors may include non-flying people such as helpers, timers, and officials. Non-flying roles are not included in scoring or reports.",
+        "models": "<strong>Pilot models.</strong> Record the models each pilot flies."
+      },
+      "figures": {
+        "caption": "Wizard step 3 — Participant options",
+        "options": {
+          "alt": "Participant options page.",
+          "caption": "The Participant options page shows additional options to enable for the contest participants."
+        },
+        "teams": {
+          "alt": "Teams option enabled in Participant options wizard page.",
+          "caption": "The Teams option is enabled, showing additional fields for team configuration."
+        },
+        "numbers": {
+          "alt": "Contest pilot numbers option enabled in Participant options wizard page.",
+          "caption": "The Contest pilot numbers option is enabled. These are display only numbers that will show next to pilots in the software and reports."
+        },
+        "other": {
+          "alt": "Additional options in Participant options wizard page.",
+          "caption": "The additional options are tracking pilot classes, enabling roles for non-flying participants, and recording pilot models."
+        }
+      }
+    },
+    "step4": {
+      "title": "4. Participants",
+      "search": "Use a pilot's email, name, national ID (AMA number), or FAI ID to search your pilot directory. When offline the application will search pilots entered by you. When connected to the Internet, it will search the online directory. <em>Some pilots may not be searchable by email. When pilots create an account they may opt out of sharing this information.</em>",
+      "selections": "The selections made on the <strong>Participant options</strong> page will affect how participants are configured and displayed in the contest.",
+      "items": {
+        "roles": "<strong>Roles:</strong> Participants will default to the \"Pilot\" role. You can change them to a non-flying role if needed.",
+        "classes": "<strong>Classes:</strong> Assign participants to a class if this option is enabled. This is required before continuing to the next step.",
+        "teams": "<strong>Teams:</strong> You may assign participants to a team if desired. Not all participants need to be assigned to a team. This would be applicable to officials and timers."
+      },
+      "assign": "Classes and teams are assigned by typing or selecting a value. On the first time entering a class or team it will be created and available for future selection (only for this contest). When you select the role or team box for another pilot a dropdown will appear with a list of previously entered values. Continue typing to filter the list or to enter a new value. Select the create option to add it to the list.",
+      "figures": {
+        "caption": "Wizard step 4 — Participants",
+        "list": {
+          "alt": "Participants page.",
+          "caption": "The Participants page shows the list of contest participants and allows adding or editing them."
+        },
+        "errors": {
+          "alt": "Errors shown in Participants wizard page.",
+          "caption": "Errors are shown for participants that need attention before proceeding."
+        },
+        "completed": {
+          "alt": "Completed Participants wizard page.",
+          "caption": "The Participants page, completed and ready to continue to the next step."
+        }
+      }
+    },
+    "step5": {
+      "title": "5. Scoring & publication",
+      "intro": "The scoring and publication step allows you to configure how scores are calculated and displayed, as well as when they become official. Settings on this page are guided by the selected discipline. An icon will indicate a value that was changed from a default. In addition, the default value is displayed if you wish to revert your change.",
+      "calculate": "RC Soar Score calculates scores from the raw values entered by you or the participants. Changing the scoring settings only affects how the final round score is calculated and displayed.",
+      "choices": "Then the choices that affect what pilots see: whether they may enter their own scores, whether they may request a score review, when the public site updates, and when scores become official. The contest is created unpublished.",
+      "figures": {
+        "caption": "Wizard step 5 — Scoring & publication",
+        "scoring": {
+          "alt": "Scoring & publication page.",
+          "caption": "The Scoring & publication page allows configuring how scores are calculated and displayed, as well as when they become official."
+        },
+        "changes": {
+          "alt": "Changes to discipline defaults.",
+          "caption": "Modifications to scoring settings that differ from the discipline defaults are noted with an icon and the default value is displayed for reference."
+        },
+        "publication": {
+          "alt": "The publication settings.",
+          "caption": "Publication settings enable you to configure when scores are considered official and results are published for spectators."
+        }
+      },
+      "defaultsNote": "The discipline defaults come from either the FAI rules or the AMA's rules. Future versions of the software will enable creating custom discipline defaults.",
+      "reviewNote": "Score-review requests enable pilots to request a review of a score they believe is incorrect. This feature is not yet fully implemented."
+    },
+    "step6": {
+      "title": "6. Draw options",
+      "intro": "The last page of settings covers the draw options for the contest. The matrix isn't drawn yet. These settings determine how the draw will be structured once it is generated.",
+      "body": "Choose a man-on-man or a seeded draw — mutually exclusive with team protection — and the groups per round. Changing the number of groups updates the pilots-per-group calculation and shows you a real-time preview. A minimum of two scoring pilots per group is required. The number of preliminary rounds is also specified here. More can be added later.",
+      "lanes": "The contest may also be configured to provide lane assignments for pilots. This can be enabled by selecting the \"Random\" option. Team protection may be enabled if teams are used <strong>and</strong> seeded man-on-man <strong>is not</strong> selected. Back-to-back flying, where a pilot flies in the last group of one round and the first group of the next, can be disabled here.",
+      "figures": {
+        "caption": "Wizard step 6 — Draw options",
+        "options": {
+          "alt": "Draw options page.",
+          "caption": "The Draw options page allows configuring how the contest draw will be structured once it is generated."
+        },
+        "teamProtection": {
+          "alt": "Team protection settings.",
+          "caption": "Team protection settings allow you to configure how teams are protected in the draw, ensuring that team members are not placed in the same group when applicable."
+        },
+        "seeded": {
+          "alt": "Seeded man-on-man draw settings.",
+          "caption": "Seeded man-on-man draw settings use a number of preliminary rounds, specified here to set up the seeding for the contest draw."
+        }
+      }
+    },
+    "step7": {
+      "title": "7. Summary & create",
+      "review": "The last page enables you to review your contest configuration. Clicking the \"Edit\" links jump back to that specific step to edit it. If any errors are present, they are highlighted, and problems link to what needs fixing.",
+      "create": "Once you are satisfied with the configuration, click <strong>Create contest</strong> to finalize and open the contest's configuration page.",
+      "figure": {
+        "caption": "Step 7, summary and create",
+        "alt": "The summary and create page."
+      }
+    },
+    "windows": {
+      "title": "The Windows application",
+      "intro": "RC soaring contests often take place at flying fields with no or poor Internet connectivity. The Windows application is the same contest app running on your laptop with its own copy of the data. Every step above works exactly the same with no connection at all.",
+      "installTitle": "Install",
+      "install": {
+        "download": "Download the latest zip from the <releases>releases page</releases>. It is a zip, not an installer, and it is not signed yet.",
+        "unzip": "Unzip it anywhere except Program Files and run the application.",
+        "smartScreen": "If Windows SmartScreen warns you, choose <strong>More info</strong>, then <strong>Run anyway</strong>.",
+        "offline": "Choose <strong>Continue offline</strong> on the first screen, or sign in if you have an account and a connection."
+      },
+      "saveNote": "Contests are saved to a database in your Windows user profile, not next to the program, so replacing the unzipped folder with a newer build keeps them. Back up by copying that folder while the app is closed.",
+      "workflowTitle": "Offline contest workflow",
+      "workflowIntro": "You can use this workflow when there is no reliable internet connection at the flying field. Another option is to use a cellular hotspot to provide temporary connectivity.",
+      "workflow": {
+        "one": "Create a contest either online or offline as described above. Make sure this syncs to the server.",
+        "two": "Finish configuring the contest and create your matrix.",
+        "three": "Print the required reports and pilot score cards.",
+        "four": "Open scoring and send self-scoring invitations to pilots.",
+        "five": "Head to the field and conduct the contest as planned.",
+        "six": "After the contest, sync any remaining changes to the server when a connection is available."
+      },
+      "mikeNote": "Mike here, I generally set up everything and get synced at the field on my cell phone's hotspot. After the invitations are sent and the scoring is open, I'll turn my hotspot off and let the contest run. When it comes time to sync, I'll re-enable the hotspot and have the app sync its data so I can present the results.",
+      "differentTitle": "What is different offline",
+      "different": {
+        "localFirst": "<strong>Local first.</strong> Every change is saved on the laptop immediately. When a connection becomes available, the app synchronises to your account for backup; without one it queues the changes and sends them next time it connects.",
+        "selfScoring": "<strong>Pilot self-scoring needs the internet.</strong> Pilots enter scores through the online service, so a fully offline contest is scored by the director or an official on the Scoring page.",
+        "publishing": "<strong>Publishing needs a connection,</strong> but not an account. A director without an account confirms an email address with a code and can then publish. Publish from the field when you get a bar of signal, or from home afterwards.",
+        "syncPage": "<strong>Sync page.</strong> A contest's Sync page lists pending changes and any conflicts to decide."
+      }
+    },
+    "keepReading": {
+      "body": "<advancedConfiguration>Advanced contest configuration</advancedConfiguration> is the next read: drawing the matrix, scoring, and publishing."
+    }
+  },
+  "contestMatrix": {
+    "description": "Reference documentation on the contest matrix page.",
+    "lede": "The matrix is your contest's flight schedule. For every round it splits your scoring pilots into groups that fly together. The matrix page is where you draw that schedule for the first time, review how fair the draw is, add rounds as the contest grows, redraw the rounds that have not been scored yet, and move a pilot where the rules allow it.",
+    "page": {
+      "body": "The page has two states, decided by whether a matrix has been drawn. Until you draw, it shows an empty state and the first-draw form. Once a matrix exists, the form is gone and the page is mostly for reading: the grid, the fairness summary, and the actions to add or redraw rounds."
+    },
+    "drawing": {
+      "title": "Drawing the first matrix",
+      "intro": "Until a matrix has been drawn, the page shows the draw form. You provide two numbers: the number of rounds and the groups per round. Both are prefilled with the values you set in the draw options of the \"New Contest Wizard\" or on the configuration page, and a note under each field says where the value came from, for example \"From contest configuration: 6 rounds\".",
+      "prefilled": "The prefilled values are planning values, not fixed ones. You can edit either field; once a field differs from the suggested value the note changes and offers a reset back to it.",
+      "sizes": "Under the groups field the form shows the resulting group sizes, for example \"3 groups: 7, 7, 6 pilots\". It warns you when any group would end up with fewer than two pilots. When team protection is on it also shows the minimum number of groups.",
+      "figures": {
+        "caption": "The matrix page before any draw has been made.",
+        "notDrawn": {
+          "alt": "The first-draw form.",
+          "caption": "The form before any draw has been made."
+        },
+        "prefilled": {
+          "alt": "The first-draw form with prefilled values.",
+          "caption": "The form with prefilled values."
+        }
+      },
+      "settingsIntro": "The settings that come from the contest configuration are shown read-only, each with a link to change it in Configuration:",
+      "settings": {
+        "teamProtection": "Team protection (on or off)",
+        "drawMode": "Draw mode (Man on Man or Seeded Man on Man)",
+        "backToBack": "Back-to-back flights (allowed or avoided)",
+        "laneMode": "Lane mode (none or random)",
+        "pilotsInDraw": "Pilots in the draw (scoring pilots only, non-flying excluded)",
+        "configRevision": "The configuration revision"
+      },
+      "seeded": "In a seeded contest the preliminary rounds are drawn first. The seeded rounds come later, one at a time, from the preliminary standings; the page shows a status line telling you how many preliminary flights still need a score before the next seeded round can be drawn.",
+      "advanced": "The <strong>Advanced</strong> section is collapsed by default. It holds the random seed (leave it blank and the server picks one; the same seed with the same settings always gives the same matrix), the attempts per round (groupings the server tries; more attempts can improve fairness), and the seed count (independent starts the server runs, keeping the fairest result).",
+      "drawConfirm": "Pressing <strong>Draw matrix</strong> opens a confirmation that names the pilots, rounds and groups, and the configuration revision. The contest pilot numbers are assigned by this draw and the matrix can't be undone — unscored rounds can be redrawn afterwards.",
+      "confirmFigure": {
+        "caption": "The confirmation dialog before drawing the first matrix.",
+        "alt": "The draw matrix confirmation dialog."
+      },
+      "fail": "A draw that fails never changes the page and never loses your values. If the server rejects the settings the message is shown in the form; if the server can't be reached, or the contest changed in the meantime, a banner offers to try again or to reload.",
+      "notAllowed": "When a draw is not allowed, the form stays visible but disabled, with the reason beside the button: the contest is locked, the contest is complete, there are fewer than two scoring pilots, or the configuration has a problem (named, with a link to fix it)."
+    },
+    "grid": {
+      "title": "The matrix grid",
+      "grid": "Once drawn, the page shows the matrix as a grid: one column per round, with the groups of that round stacked in the column and each group's size in its heading. Every scoring pilot appears exactly once per round; non-flying participants never appear.",
+      "rows": "Each pilot row shows the pilot number, the team badge, the name, and the lane when the lane mode is random. Teams are marked with a colour and a letter badge; from the thirteenth team on the markers are outlined so the letters stay readable.",
+      "headings": "Each round heading shows the round's status with an icon and text — not flown, in progress, scored, or cancelled — plus a check that every scoring pilot flies exactly once in that round. A locked round shows a lock icon, and a round after which a round score is dropped is marked with a drop indicator."
+    },
+    "inspecting": {
+      "title": "Inspecting the draw",
+      "highlight": {
+        "title": "Pilot highlight",
+        "body": "Selecting a pilot — tapping or clicking their row, or using the keyboard — highlights every appearance of that pilot across the contest. A panel opens beside the grid (below it on a narrow screen) showing where the pilot flies in every round, the opponents listed by how often each meets them (repeats are marked), and the pilots the selected pilot never meets. That last list is how you spot gaps in the draw. Select the pilot again or press Esc to clear the highlight.",
+        "figure": {
+          "caption": "A selected pilot shows how many times they fly against other pilots during the contest.",
+          "alt": "The selected pilot viewed in the matrix."
+        }
+      },
+      "findFilter": {
+        "title": "Find and filter",
+        "search": "The search bar finds a pilot by name or number. It tells you how many pilots match, and the <strong>Jump to first</strong> button scrolls the grid to the first match. When nothing matches, it says so.",
+        "allTeams": "The <strong>All teams</strong> button filters the grid to one team, so you can see where every member of it flies. The button shows the team it is filtering to, and a clear button returns to all teams."
+      },
+      "fairness": {
+        "title": "Fairness summary",
+        "intro": "The fairness summary sits above the grid and answers the question \"is this draw any good?\" at a glance. It is collapsed to a single line until you open it.",
+        "score": "The fairness score is a percentage with a scale beside it: 0% is the average of random draws, 100% is the best possible — each pilot flies against every other pilot exactly the same amount of times. A tag marks the draw as good, average, or poor. Next to it are the key figures:",
+        "figures": {
+          "unmet": "<strong>Unmet opponents</strong> — pairs of pilots who never meet",
+          "maxRepeats": "<strong>Max repeats</strong> — the most meetings of any single pair",
+          "laneUniformity": "<strong>Lane uniformity</strong> — how evenly lanes are spread when lanes are used; lower is more even"
+        },
+        "histogram": "A small histogram shows how many pilot pairs meet 0, 1, 2 or 3+ times, and the mean absolute deviation is given as a secondary figure. Opening <strong>Draw details</strong> shows the reference data for the draw: the matrix revision, the configuration revision, the algorithm, the random seed (copyable, so the same draw can be reproduced) and when the matrix was drawn.",
+        "callout": {
+          "label": "Interesting Fact",
+          "text": "The algorithm for generating the draw was tested repeatedly. During testing I noted that for contests with 15 to 20 pilots with 3 or 4 groups per round, a minimum of 8 rounds were needed to ensure a fair distribution of matchups among pilots."
+        },
+        "figure": {
+          "caption": "The fairness summary expanded with the score, key figures and the matchup histogram",
+          "alt": "The view of the expanded header section on the matrix page."
+        }
+      }
+    },
+    "addingRounds": {
+      "title": "Adding rounds and redrawing",
+      "intro": "Two actions sit above the grid: <strong>Add rounds</strong> and <strong>Redraw unscored rounds</strong>.",
+      "addRounds": {
+        "title": "Add rounds",
+        "body": "Adding rounds continues the matrix after its last round. Pilots who have already met are kept apart, as in the first draw, and the fairness summary counts every round. Retired pilots are not drawn."
+      },
+      "redraw": {
+        "title": "Redraw unscored rounds",
+        "body": "A redraw starts at the first round after the last one with scores and replaces everything unscored — so with nothing scored yet it replaces the whole matrix. Rounds that have scores are never touched, and earlier rounds stay as they are and still count toward who has met whom. The replaced rounds can't be restored.",
+        "seed": "Each redraw uses a new random seed unless you set one under Advanced, so a second redraw gives a different draw. If you enter fewer rounds than there are unscored ones, the spare rounds are removed. Both forms take an optional reason, kept in the matrix history, and confirm what will be drawn and the current matrix revision before they commit.",
+        "availability": "The actions are available from the first draw until the contest is complete. They are also off while the contest is locked. A redraw is off when every round has scores or when a round or group is locked — unlock it first."
+      }
+    },
+    "moving": {
+      "title": "Moving a pilot",
+      "intro": "Sometimes the draw needs a fix by hand: a pilot lands in a group where they shouldn't be, or a late change needs seating. Select the pilot to highlight them, then use the <strong>Pilot actions</strong> menu on their row and choose <strong>Move</strong>.",
+      "dialog": "The dialog shows where the pilot flies now and asks for a round, a group, a lane when the contest uses lanes, and a reason. The reason is required and is kept with the move in the history. Every group is marked:",
+      "groups": {
+        "recommended": "<strong>Recommended</strong> — a normal choice",
+        "notIdeal": "<strong>Not ideal</strong> — with the reason: the group already has scores, the round appears completed, or a teammate flies in it",
+        "unavailable": "Groups that cannot be chosen — the group the pilot already flies in, a locked group or round, or a teammate's group while team protection is on"
+      },
+      "moved": "A moved pilot shows a <strong>Moved</strong> label in the grid, and their pilot panel lists each move with its reason. A refused move leaves the grid unchanged and the dialog open with what you entered; if the matrix or the contest changed in the meantime the dialog offers to reload.",
+      "figures": {
+        "caption": "The move pilot dialog with groups marked recommended, not ideal, or unavailable",
+        "withoutScore": {
+          "alt": "The move pilot dialog without a score.",
+          "caption": "This pilot can be moved as they have no score entered for this round."
+        },
+        "withScore": {
+          "alt": "The move pilot dialog with a score entered for the pilot.",
+          "caption": "This pilot has a score for this round so moving is discouraged."
+        }
+      },
+      "callout": {
+        "label": "Not the correction path",
+        "text": "Moving a pilot whose flight already has a score discards that score: it stays in the history as a reset and no longer counts. The dialog warns you and asks for an explicit confirm. The standard way to fix a scored flight is to correct it via the scoring page — use a move for seating, not for correcting a flight."
+      }
+    },
+    "configChanged": {
+      "title": "When the configuration changes",
+      "body": "If you change one of the settings a draw depends on — team protection, draw mode, lane mode, or the preliminary rounds — a banner above the grid lists what differs and says the existing matrix is unchanged. Nothing is recalculated and nothing is lost. Redraw the unscored rounds to apply the change; rounds with scores keep their draw. The banner also links straight to the configuration page."
+    },
+    "keepReading": {
+      "body": "The settings the draw is built on — team protection, draw mode, back-to-back flights and lanes — are set in <advancedConfiguration>Advanced contest configuration</advancedConfiguration>. For who flies in the matrix, and for adding pilots after the draw, see <participants>Participants</participants>; for what a scored round means for a redraw, and for correcting a scored flight instead of moving its pilot, see <scoring>Scoring</scoring>; and for the printed copy you pin to the field board, see the <reports>Reports</reports> page."
+    }
+  },
+  "participants": {
+    "description": "Reference documentation on the participants page.",
+    "lede": "The participants page is where you manage who takes part in the contest. Roles, classes, teams, and models are all managed here. If a single pilot needs their self-scoring link, it can be sent from here as well.",
+    "page": {
+      "p1": "A list of participants shows you everyone currently involved in the contest, both flying and non-flying. A count line at the top of the page tells you how many people are in the contest (\"12 pilots, 2 non-flying\") and a second line says which participant options are on, with a link to change them in the configuration page. Banners appear just below that when something needs your attention.",
+      "p2": "A toolbar holds the search field on the left and the <strong>Add participant</strong> button on the right. The search field does two jobs: it filters the list as you type, and it offers people you can add to the contest.",
+      "p3": "The save bar is docked at the bottom of the page, like the one on the configuration page. While the contest is editable it is always visible: it shows the state of your edits and holds the <strong>Discard changes</strong> and <strong>Save changes</strong> buttons.",
+      "figure": {
+        "caption": "The participants page with the count line, the toolbar and the list",
+        "alt": "The participants page of a contest with pilots and helpers."
+      }
+    },
+    "list": {
+      "title": "The list",
+      "p1": "The columns depend on the participant options you turned on in the wizard or on the configuration page. The <strong>Name</strong> column is always there; the others appear only when their option is on:",
+      "pilotNo": "<strong>Pilot no.</strong> — the first column. Before the draw it shows a provisional number (\"3 · provisional\"); after the draw, the number the draw assigned. A pilot added after the draw shows \"Not placed yet\" until they are placed in a group.",
+      "name": "<strong>Name</strong> — with a team avatar when teams are on. A pilot who has scores carries a small \"Has flights\" marker under their name.",
+      "email": "<strong>Email</strong> — a status only: \"Has email\", \"None\" or \"Private\". The address itself is never shown on this page.",
+      "role": "<strong>Role</strong> — when roles are on. <strong>Pilot</strong> is the default; a non-flying role (timer, helper, official) gets no score rows and no places in the draw, but may still sit on a team.",
+      "class": "<strong>Class</strong> — when classes are on. Free text with suggestions, required for scoring pilots. A pilot without a class is marked until one is entered.",
+      "team": "<strong>Team</strong> — when teams are on. Pick an existing team or type a new name, which creates the team. A blank team means the pilot flies without one.",
+      "models": "<strong>Models</strong> — when pilot models are on. The cell shows the model or a count (\"2 models\"); a window opens from it to add, edit and remove the pilot's models.",
+      "status": "The <strong>Status</strong> column finishes every row with an icon and description: <strong>Ready</strong>, <strong>Non-flying</strong>, <strong>No class</strong>, <strong>Unsaved</strong> while an edit waits, <strong>Saving…</strong> while a row saves, <strong>Not saved</strong> when a save failed, <strong>Changed elsewhere</strong> when someone else edited the same person, and <strong>Added</strong> for a row that just joined the contest.",
+      "selection": "Rows are selected with the checkbox at the start of each row; the header checkbox selects everyone. While rows are selected, a bulk edit bar appears above the list."
+    },
+    "adding": {
+      "title": "Adding participants",
+      "p1": "<strong>Add participant</strong> opens the participant editor over the page. It records a reusable profile in three sections:",
+      "nameContact": "<strong>Name and contact</strong> — first name, last name and email, all required",
+      "identification": "<strong>Identification</strong> — club, FAI number and national organization ID",
+      "location": "<strong>Location</strong> — city, state or province, country",
+      "p2": "The editor checks for duplicates by email before it creates anything: if someone with that email already exists, you choose to use the existing participant or change the email, and no second record is made. Pressing <strong>Save and add another</strong> keeps the editor open for the next person and can carry the club and location forward, so a group of pilots from one club is entered quickly.",
+      "editorFigure": {
+        "caption": "The add participant editor with the name and contact, identification and location sections",
+        "alt": "The add participant editor."
+      },
+      "p3": "Saving adds the person to the contest at once and highlights their new row. If roles are on, or the draw has already been made, a confirmation first asks which role the person takes.",
+      "afterDrawTitle": "Adding after the draw",
+      "p4": "A pilot added after the draw is a late entry. The confirmation says so: they join the contest but are not in the matrix yet. When no scores have been entered, the app then offers to redraw the matrix with them in it so the draw stays fair. If you keep the matrix as it is, the pilot is placed in the last group of every round that can take them.",
+      "p5": "After the placement, a banner reports the result: that the pilot is in every round, or which rounds they are not in and why, with a link to the matrix page. If an already-scored round had no room, that flight is entered as a zero and can be corrected in the scoring page if needed.",
+      "lateFigure": {
+        "caption": "The late add confirmation shown when adding a pilot after the draw",
+        "alt": "The add after the draw confirmation."
+      },
+      "p6": "If an add fails, a banner names the person and the reason. When the groups have no room for them it offers to open the matrix page; otherwise it offers to try again, and a retry cannot add the person twice."
+    },
+    "finding": {
+      "title": "Finding people to add",
+      "p1": "The search field in the toolbar is also an add control. As you type a name or email it filters the list and, in the same field, offers people you can add. A line under the field says what it is searching: your saved profiles, and — while you are online — the pilot directory, which matches by exact email, FAI number or national organization ID.",
+      "p2": "Each result is marked by its source: <strong>Directory</strong> for a listed pilot's record, <strong>Your profiles</strong> for one you already keep, or <strong>Already in this contest</strong>, which cannot be selected again — a person takes part at most once. Picking a directory result copies the pilot's details into your own profiles and adds that copy to the contest.",
+      "p3": "The magnifying-glass button looks the typed text up in the directory by exact email, FAI number or national organization ID; it is available only while online.",
+      "figure": {
+        "caption": "The search field with matching results from your saved profiles",
+        "alt": "The participant search with matching saved profiles."
+      }
+    },
+    "editing": {
+      "title": "Editing and saving",
+      "p1": "The role, class and team cells are edited in place in the row: role as a select, class as free text with suggestions, and team as a list where you can also create a new team. The name and email are not edited here — they come from the person's reusable profile, and changing them in one contest would change them everywhere.",
+      "p2": "Edits wait behind the save bar. While any row is changed, the bar shows <strong>Unsaved changes to N participants</strong> with the note that each participant saves on its own, and the <strong>Save changes</strong> button becomes active. With nothing changed it reads <strong>No changes to save.</strong>; if a row has a problem it reads <strong>Fix N rows before saving.</strong> with a <strong>Show row</strong> link.",
+      "p3": "Saving sends each changed row on its own. A row that fails keeps every value you typed, shows the server's message under it, and is named in a summary above the save bar with a link back to the row; the other rows still save. If someone else changed the same participant in the meantime, the row shows <strong>Changed elsewhere</strong> and the bar offers <strong>Refresh</strong>, which reloads that row and discards its unsaved cells.",
+      "figure": {
+        "caption": "The save bar with unsaved changes and a row that failed to save",
+        "alt": "A row that failed to save, with the save bar."
+      },
+      "p4": "Leaving the page with unsaved changes asks first: <strong>Stay</strong> or <strong>Discard and leave</strong>. After a save that changes roles or classes in a running contest, a banner reminds you that all results will be recalculated."
+    },
+    "teamClassRole": {
+      "title": "Team, class and role",
+      "p1": "The three editable fields feed the draw, so the app is careful with them:",
+      "role": "<strong>Role</strong> — changing a pilot to a non-flying role clears their class and, if they were in the draw, takes them out of it. The app asks first, and you can undo before you save. A pilot with scores cannot be made non-flying.",
+      "class": "<strong>Class</strong> — shown in title case and matched ignoring case. A missing class never blocks the draw or scoring; the app lists the affected pilots in a banner with a link to each cell.",
+      "team": "<strong>Team</strong> — existing teams and free text, matched ignoring case. A new name creates the team; a blank one means the pilot flies without a team.",
+      "bulkTitle": "Bulk editing",
+      "bulk": "Select rows with their checkboxes and the bulk edit bar takes over the space above the list. From it you set the team, class or role of every selected row at once, remove the selected rows, or clear the selection. The bulk bar also carries the invitation actions for the selection.",
+      "bulkFigure": {
+        "caption": "The bulk edit bar over several selected rows",
+        "alt": "Three selected rows with the bulk edit bar."
+      },
+      "modelsTitle": "Models",
+      "models": "A pilot's models are a list, not a pair of fields. The cell shows the model or a count such as \"2 models\", and a window opens from it to add, edit and remove models. Each model carries a name and, optionally, a manufacturer, a model ID and a contest ID you can apply (for example a serial number). Models belong to the person's profile, so they are reused across your contests; the contest row snapshots the ones the pilot enters in this contest. A pilot with no model is perfectly fine."
+    },
+    "removing": {
+      "title": "Removing participants",
+      "p1": "<strong>Remove</strong> sits in each row's <strong>Participant actions</strong> menu and in the bulk edit bar. It asks first and names the people: they are removed from this contest only, their saved profiles stay, and you can add them again later. If any of them were in the draw, their places leave the draw with them and a banner afterwards says the draw needs redoing, with a link to redraw.",
+      "p2": "A pilot with flights cannot be removed. The refusal is explained per person, and the banner points you to the right path instead: to take a pilot with scores out of the results you retire them in the scoring page.",
+      "figure": {
+        "caption": "The remove confirmation naming the people who will be removed",
+        "alt": "The remove confirmation naming the pilot to be removed."
+      }
+    },
+    "banners": {
+      "title": "The banners",
+      "p1": "Banners appear between the header and the list, each with an icon and words, when the page has something to say:",
+      "completed": "<strong>This contest is completed. Participants can't be changed.</strong> — the contest is finished and the page is read-only.",
+      "locked": "<strong>Administration is locked. Unlock to change.</strong> — role, class and team feed the matrix, so they are off while locked, along with adding and removing people. The <strong>Unlock</strong> action opens the contest workspace.",
+      "minPilots": "<strong>Add at least 2 scoring pilots before the draw.</strong> — before the draw, when fewer than two scoring pilots are in.",
+      "smallContest": "<strong>With fewer than 3 pilots, use 1 group per round.</strong> — the reminder when exactly two scoring pilots are in.",
+      "addFailed": "<strong>Couldn't add [name]</strong> — an add that did not go through, with the reason and a retry or a link to the matrix page.",
+      "redraw": "<strong>The draw needs redoing</strong> — people left the draw, removed or made non-flying, without having scored.",
+      "recalculated": "<strong>Results are recalculated</strong> — a saved change in a running contest that affects scores.",
+      "inEveryRound": "<strong>[name] is in every round</strong> (or is not) — the result of placing a pilot added after the draw.",
+      "missingClass": "Missing class — a notice listing the pilots with no class, each with a link that jumps to the cell."
+    },
+    "progress": {
+      "title": "As the contest progresses",
+      "p1": "The page serves every stage of the contest:",
+      "beforeDraw": "<strong>Before the draw</strong> — everything is editable, pilot numbers are provisional, and the minimum-pilot banners matter here.",
+      "running": "<strong>After the draw, running</strong> — adding is still possible as a late entry; pilots with scores carry a \"Has flights\" marker and cannot be removed or made non-flying; and removals or role changes that leave the draw say it needs redoing.",
+      "locked": "<strong>Administration locked</strong> — the list is fully viewable, but role, class, team, adding and removing are off while the lock is on.",
+      "completed": "<strong>Completed</strong> — the page is read-only: the inputs become plain text and the add, remove, edit and save controls are gone, but the list, the search and the counts still work.",
+      "lockedFigure": {
+        "caption": "The administration locked banner with the Unlock action",
+        "alt": "The participants page with administration locked."
+      },
+      "completedFigure": {
+        "caption": "The read-only banner on a completed contest",
+        "alt": "The participants page of a completed contest."
+      }
+    },
+    "invitations": {
+      "title": "Invitations",
+      "p1": "Pilots can enter their own scores in the self-scoring app. The participants page is where you may send the invitations to the contest in the self-scoring app. Each row's menu offers <strong>Send invitation</strong> and <strong>Copy invitation URL</strong>; the bulk edit bar offers <strong>Send invitations</strong> for every selected pilot. Only pilots get invitations; non-flying roles are not offered.",
+      "p2": "Invitations are created on the server, so the actions are off while you are offline. Sending creates the link and the QR code for every pilot who does not have one yet and emails the link to the pilots who have an address on file. The result tells you how many invitations were sent and how many pilots were emailed, and lists anyone who was not emailed so you can hand them the link or print their card instead.",
+      "callout": {
+        "label": "Printing pilot cards",
+        "text": "Printable cards with each pilot's invitation QR code are generated from the reports page."
+      }
+    },
+    "keepReading": {
+      "body": "The options that turn the list's columns on and off are set in <advancedConfiguration>Advanced contest configuration</advancedConfiguration>. Role, class and team feed the draw, so see <matrix>Contest matrix</matrix> for what happens to them there, and <scoring>Scoring</scoring> for retiring a pilot who already has scores. The invitations you send take pilots to <participantScoring>Help me enter my score</participantScoring>, and the printable pilot cards come from the <reports>Reports</reports> page."
+    }
+  },
+  "reports": {
+    "description": "How to use the reports page in the contest app: the reports available, and how to open, print, and save them.",
+    "lede": "The reports page gives you a variety of documents for the contest: the overall standings, the flight matrix, blank scoring sheets for the officials, and printable scoring cards for the pilots.",
+    "page": {
+      "p1": "Choose <strong>Reports</strong> from the navigation rail. A status card at the top of the page summarizes what your reports are built from: the lifecycle of the contest, the revision of the matrix, the revision of the saved configuration, and the progress of the scoring. For example, “6 of 8 rounds fully scored · 2 partly scored · 2 not flown”. It also tells you the status the standings would carry if you produced them now: <strong>Official</strong> or <strong>Preliminary</strong>.",
+      "p2": "Below the status card, each report is listed as a card in two groups: <strong>Scoring</strong> — the flight matrix, scoring sheets for pilots and officials, and other scoring documents — and <strong>Results</strong> — the reports produced from preliminary or official scores.",
+      "p3": "Each card gives a one-line summary of the report and what it needs. The reports built from scores say “Needs scores”; the documents say “No scores needed”; and every report needs a matrix. When a report cannot be produced yet, its <strong>Open</strong> button is disabled and the card says why, with a link to the place to fix it: “No scores have been entered yet” points to the scoring page, and “The matrix has not been drawn” points to the matrix. When a report can be opened but the data is not final, a warning appears on the card instead: the standings name the scores that are still missing, and the documents warn if the configuration has changed since the matrix was drawn.",
+      "callout": {
+        "label": "Offline Report Data",
+        "text": "When the Windows app is offline, the reports are built from the data on the device, and the page says so."
+      },
+      "figure": {
+        "caption": "The reports page for a contest mid-scoring: the built-from strip, the two groups, and the report cards",
+        "alt": "The reports page of a running contest."
+      }
+    },
+    "opening": {
+      "title": "Opening a report",
+      "p1": "Choose <strong>Open</strong> on a card. On the web the report opens in a new browser tab, so the contest app stays available while you read; on the Windows app it opens in place, with an arrow to return to the reports. If your browser blocks the new tab, the card offers to open the report in the current window instead.",
+      "p2": "The report opens as paper pages, exactly as they will print. Every page carries a running header and footer with the title, the venue and dates, the status of the results, and the page number; a toolbar above the pages shows the page position and the zoom.",
+      "p3": "The <strong>Filters and options</strong> panel holds the options specific to the report, described below, and the <strong>page setup</strong>: the paper (Letter or A4), the orientation, a print preview, and the pages to print — for example <strong>2–4</strong> to print a middle section of the report. The panel is a side panel on a wide window, a summary bar on a medium one, and a bottom sheet on a narrow one.",
+      "p4": "<strong>Print</strong> is the primary action, and the usual print shortcut (Ctrl+P, or Cmd+P on a Mac) works from anywhere in the report. <strong>Save as PDF</strong> writes a file named after the report and the contest. What you see is what is saved, except for marks that exist only on the screen; a legend in the toolbar says the report prints as shown and that screen-only marks are hidden from the print.",
+      "p5": "The options you choose are remembered for your account, so each report opens the way you left it. The filters can be reset from the report's menu, and all of the options from the <strong>Report options</strong> card on the Settings page. If the contest data changes while the report is open, an <strong>out of date</strong> banner appears with a refresh.",
+      "figure": {
+        "caption": "A report open in the viewer: the paper pages, the toolbar, and the options panel with the page setup",
+        "alt": "The draw matrix report open in the viewer with the filter and options panel."
+      }
+    },
+    "scoringDocs": {
+      "title": "The scoring documents",
+      "p1": "The first group on the reports page. These documents come from the drawn matrix, so they are available as soon as the matrix has been drawn — no scores are needed.",
+      "drawMatrix": {
+        "title": "Draw matrix",
+        "p1": "This report shows the draw matrix: the flight schedule for pilots, showing which pilots fly in each round and group. This document can be printed and displayed at the scoring table. This is also helpful for other contest officials on the flight line. It gives a quick answer to the often yelled question, “Who's missing!”.",
+        "p2": "The report shows the rounds one after another, with the groups of each round beneath it, and shows the pilot, and the team, number, and class when those options are on. The options let you limit the report to a range of rounds, switch to a <strong>compact</strong> layout that sets the rounds in two columns to fit more on each page, and add extra pilot information — club, FAI ID, or national ID. <em>The extra information is not available in compact mode.</em>",
+        "figure": {
+          "caption": "The draw matrix report in compact mode, with the rounds in two columns and the groups of each round beneath it",
+          "alt": "The draw matrix report in compact mode."
+        }
+      },
+      "scoringSheet": {
+        "title": "Scoring sheet",
+        "p1": "The scoring sheet is the “Official Scoring” document. It is similar to the “Draw matrix” report, showing the draw for each round and group. This report adds the scoring cells, with blank cells for the officials to write the scores by hand.",
+        "p2": "Each pilot row carries the fields for the discipline — time, landing, height where the discipline records it, the flags for over 75 metres and motor restart, the penalty, the re-flight, and a validated tick — and the pilots are listed in lane order. The sheet chooses portrait or landscape so the columns fit.",
+        "p3": "The options let you limit the rounds, choose which columns to print (club, team, number, class, and the validated tick), include retired pilots, and — once scores exist — pre-fill the components that have already been entered, so the sheet is completed rather than started from blank.",
+        "figure": {
+          "caption": "A scoring sheet with the blank cells for the officials to fill in",
+          "alt": "A scoring sheet for one round with blank cells."
+        }
+      },
+      "pilotCards": {
+        "title": "Pilot scoring cards",
+        "p1": "The pilot scoring cards are cut-out cards, one per pilot, to hand to each pilot to record their own scores. Each card carries the contest details, the pilot's identity, and a QR code to the pilot's online scoring page when an invitation has been sent. <em>The report can offer to send the invitations that are still missing.</em>",
+        "p2": "The cards print two or four to a page — or as many as fit — with cut guides. Each card carries a table of the pilot's rounds with the score fields for the discipline, a timer field, and a validated tick. The orientation is fixed to landscape.",
+        "p3": "The options let you limit the rounds, include or exclude retired pilots, select specific pilots, pre-fill the scores that have already been entered, choose how many cards to place on a page, and set the print margins.",
+        "figure": {
+          "caption": "The pilot scoring cards, several per page with cut guides",
+          "alt": "A page of pilot scoring cards with cut guides."
+        }
+      }
+    },
+    "results": {
+      "title": "The results",
+      "p1": "The reports in the second group are produced from the scores, and they are marked <strong>Official</strong> or <strong>Preliminary</strong> depending on the state of the scoring.",
+      "overallStandings": {
+        "title": "Overall standings",
+        "p1": "The overall standings are the results of the contest: every pilot's placing, total, and score for each round. It prints under the title “Overall Results” with the name of the contest.",
+        "p2": "Each row shows the rank, the pilot, and the total, and — when the options or the contest call for it — the percentage of the winner, the raw total that includes the dropped rounds, and the team, number, or class. One column per round follows, and a penalty column appears when any pilot has a cumulative deduction. Dropped rounds are marked, a missing score shows as a dash, and a partially scored round is noted in its heading, for example “27 of 30 scored”.",
+        "p3": "The report is marked <strong>Official</strong> when all scores are in and approved, and <strong>Preliminary</strong> while any score is missing or awaiting approval; the card on the reports page names what is still missing.",
+        "p4": "The options let you limit the rounds, show the percentage of the winner, show the raw total, show the team, number, and class columns (when the contest enables them), show the flight details under each round score — time, landing, and launch height — and include the partially scored rounds.",
+        "figure": {
+          "caption": "The overall standings report for a completed contest, with a column for every round",
+          "alt": "The official overall standings of a completed contest."
+        }
+      }
+    },
+    "keepReading": {
+      "body": "The reports are built from two things you manage on other pages: the <matrix>Contest matrix</matrix> for the scoring documents, and the <scoring>Scoring</scoring> page for the results. How a score becomes official — and which columns, like team, number and class, appear in them — is set in <advancedConfiguration>Advanced contest configuration</advancedConfiguration>, and the QR code on the pilot scoring cards leads to <participantScoring>Help me enter my score</participantScoring> for the pilot's side of entering a flight."
+    }
+  },
+  "results": {
+    "search": {
+      "meta": {
+        "title": "Contests",
+        "description": "Find a published RC soaring contest and follow its results as they come in."
+      },
+      "eyebrow": "<b>Results</b> · Published contests",
+      "summary": "<b>{count}</b> {count, plural, =1 {contest} other {contests}} completed or in progress {frame}",
+      "frameSelected": "within the selected time frame",
+      "frameDefault": "in the last 30 days",
+      "emptyTitle": "No contests published yet",
+      "emptyWeekend": "Contests starting after this weekend are listed once you set an end date in the filters.",
+      "emptyInvite": "Every contest a director publishes appears here: overall standings, team scores and every flight group, as of any round, open to anyone without an account. The first one could be yours.",
+      "noMatches": "No contests match these filters.",
+      "loadFailed": "Could not load contests: {message}",
+      "tryAgain": "Try again",
+      "refresh": "Refresh",
+      "filters": {
+        "label": "Filters",
+        "name": "Name",
+        "venue": "Venue",
+        "startsFrom": "Starts from",
+        "startsTo": "Starts to",
+        "noEndDateHint": "Without an end date, only contests starting through this weekend are listed.",
+        "clear": "Clear"
+      }
+    },
+    "contest": {
+      "meta": {
+        "title": "Contest results",
+        "description": "Standings, flight groups and team scores for a published RC soaring contest.",
+        "flightGroups": "Flight group scores",
+        "teams": "Team scores"
+      },
+      "views": {
+        "overall": "Overall Individual Results",
+        "teams": "Team Scores",
+        "flightGroups": "Flight Group Scores"
+      },
+      "tabs": {
+        "overall": "Overall",
+        "teams": "Team results",
+        "flightGroups": "Flight groups"
+      },
+      "status": {
+        "completed": "Completed",
+        "upcoming": "Upcoming",
+        "inProgress": "In progress"
+      },
+      "round": {
+        "group": "Round",
+        "first": "First round",
+        "previous": "Previous round",
+        "next": "Next round",
+        "last": "Last round",
+        "placeholder": "Round",
+        "number": "Round {round}"
+      },
+      "empty": {
+        "noResultsYet": "No results have been published for this contest yet.",
+        "noResults": "There are no results for round {round}.",
+        "noTeamResults": "There are no team results for round {round}.",
+        "noFlights": "There are no flights for round {round}."
+      },
+      "columns": {
+        "place": "Place",
+        "name": "Name",
+        "country": "Country",
+        "team": "Team",
+        "teamScore": "Team Score",
+        "score": "Score",
+        "percentage": "Percentage",
+        "rawScore": "Raw Score",
+        "time": "Time",
+        "points": "Points",
+        "penalty": "Penalty"
+      },
+      "place": {
+        "tied": "Tied",
+        "sr": "Place {place}",
+        "tiedSr": "Place {place}, tied"
+      },
+      "dropped": {
+        "title": "Dropped round",
+        "sr": "(dropped round)",
+        "key": "<star>*</star> Dropped round: shaded to indicate not counted in the score."
+      },
+      "flightGroups": {
+        "group": "Group",
+        "groupTitle": "Group {group}",
+        "reflight": "Re-flight {reflight}",
+        "reflightTitle": "Group {group}, re-flight {reflight}",
+        "replaced": "Replaced by a re-flight",
+        "replacedSr": "(replaced by a re-flight)",
+        "flagYes": "yes"
+      },
+      "pilotWithheld": "Pilot withheld",
+      "notFound": {
+        "eyebrow": "<b>Results</b> · Not found",
+        "title": "Contest not found",
+        "intro": "The contest or its results could not be found. One of the following may have happened:",
+        "reasonAddress": "The address may have been entered incorrectly.",
+        "reasonUnpublished": "The contest may not have been published yet.",
+        "reasonRemoved": "The contest may have been removed at the direction of the contest director."
+      },
+      "notVisible": {
+        "eyebrow": "<b>Results</b> · Not shown",
+        "title": "Contest not shown",
+        "pending": "This contest has pending results or has been marked private. It is not shown at this time. The contest will be shown after the final placing is announced and the contest director makes the results public.",
+        "recheck": "Please check back later. This page checks again every {minutes} minutes to see whether the contest has become public.",
+        "checkNow": "Check now"
+      },
+      "loadFailed": {
+        "message": "The contest could not be loaded: {message}",
+        "tryAgain": "Try again"
+      }
+    }
+  },
+  "scoring": {
+    "description": "How the contest director enters, checks, and makes official the scores for a group.",
+    "lede": "The Scoring page is where you enter scores for the contest. It shows one complete group of one round at a time: you key in the group, check it, save it and mark it official, then move on to the next group.",
+    "page": {
+      "p1": "The page is built for working through a group quickly, so it keeps everything you need for one group on screen: a toolbar for choosing the round and group, a status strip beneath it, and the score grid below.",
+      "figure": {
+        "caption": "The Scoring page for one group of one round: the round and group controls and the group actions on top, the status strip beneath them, and one row per pilot in the grid.",
+        "alt": "The Scoring page for one group of one round."
+      },
+      "p2": "The toolbar carries the round and group navigation on the left and the group actions and the page's main button on the right. The status strip under it shows the round state, whether entry is open, how many rows are unsaved, and a running count of how many pilots have a score and how many are official."
+    },
+    "moving": {
+      "title": "Moving between rounds and groups",
+      "p1": "You move with the controls, not by scrolling. The round row has first, previous, a round picker, next and last; the group row works the same way within the selected round. The pickers let you jump straight to a round or group, and each one shows its completeness — not flown, in progress, all scores entered, all official, or locked — so you can see at a glance where work remains.",
+      "figure": {
+        "caption": "The round and group pickers open, each showing its completeness, with the group picker also showing how many pilots it holds.",
+        "alt": "The round and group pickers open on the Scoring page."
+      },
+      "callout": {
+        "label": "On the Web",
+        "text": "The round and group stay in the page address, so refreshing or using the browser back button returns you to the same group. If you have unsaved rows when you try to leave, the page asks you to save, discard or stay before it changes the group."
+      }
+    },
+    "entering": {
+      "title": "Entering a score",
+      "p1": "The grid has one row per pilot in the group; pilots in non-flying roles never appear. The contest discipline will determine which fields need to be filled. Selecting a row opens an entry band beneath it with the landing choice, the zero-score toggles, the two penalties, and the <strong>Save row</strong> and <strong>Revert</strong> buttons.",
+      "figure": {
+        "caption": "A pilot row selected, with its entry band open: the landing choice, the four toggles, the flight and cumulative penalties, and Save row.",
+        "alt": "A selected pilot row with its entry band open."
+      },
+      "callout": {
+        "label": "Contest Disciplines",
+        "text": "The initial release of RC Soar Score only supports the F5J soaring discipline. As development progresses more disciplines will be added. The following documentation focuses on the F5J discipline but should be applicable to most disciplines."
+      },
+      "timeFlown": {
+        "title": "Time flown",
+        "p": "Enter the time as compact minutes and seconds: <strong>630</strong> means 6:30 and <strong>630.4</strong> means 6:30.4. The field shows the parsed time as you type and rejects an impossible value, such as a time at or over the working time."
+      },
+      "launchHeight": {
+        "p": "Enter the whole metres from the altimeter. A value over 300 m asks you to double-check before you continue. The page shows the calculated penalty points next to the field."
+      },
+      "landing": {
+        "p": "Choose a landing result from the landing table configured for the contest. You can tap a band, type the points, or use the up and down arrow keys to step through the bands. A late landing has no landing bonus and the field is disabled.",
+        "callout": {
+          "label": "Landing Table",
+          "text": "The landing table is configured per contest and defines a collection of pairs of display values and points for the landing results. No matter the table selected for the contest, enter the points value in the landing field."
+        }
+      },
+      "zeroScore": {
+        "p1": "The toggles record a flight that scores zero: <strong>Late landing</strong>, <strong>Motor restart</strong>, <strong>Out of bounds</strong> (a landing more than 75 m from your spot), and <strong>No altitude recorded</strong>. Turning one of these on clears the other fields and marks the flight as a zero. Motor restart is only shown when the contest allows restarts.",
+        "p2": "Saving a row that scores zero asks you to confirm it, so a zero is never recorded by accident.",
+        "callout": {
+          "text": "These are special cases where the flight scores zero points. Use the specific reason a pilot scored a zero so that spectators using the public site will understand why the flight scored zero points."
+        }
+      },
+      "penalties": {
+        "title": "Penalties",
+        "p": "A <strong>flight penalty</strong> is deducted from this flight's raw score, never below zero, and is dropped if the round is dropped. A <strong>cumulative penalty</strong> is deducted from the contest total, is never dropped, and still counts if the flight is re-flown. Removing a cumulative penalty that was already applied is treated as an official correction and asks for a reason.",
+        "callout": {
+          "label": "CD's Call",
+          "text": "A contest director may specify safety rules and disciplines define specific penalties. It is the CD's call to apply these penalties appropriately."
+        }
+      },
+      "quickEntry": {
+        "title": "Quick entry with keyboard",
+        "p": "You can enter a whole group fast with a keyboard: <strong>Enter</strong> moves from the time to the height, the landing, and the penalties. Pressing <strong>Enter</strong> again moves on to the next pilot's time. Use <strong>Show keyboard order</strong> in the group menu to draw the path over the controls."
+      }
+    },
+    "saving": {
+      "title": "Saving and correcting a score",
+      "p1": "Saving is enabled per row or for the whole group. The <strong>Save row</strong> button appears when a pilot's entry is selected and saves the row; the main button in the toolbar becomes <strong>Save N rows</strong> and saves every row with unsaved changes at once. Saving creates an official revision of the score; it never overwrites a pilot's original submission, which stays in the history.",
+      "p2": "If a save fails the page keeps everything you typed and tells you whether to retry, refresh, or resolve a conflict. If the score changed while you were working — a pilot resubmitted — the row shows both sets of values and lets you keep yours, take the newer one, or refresh.",
+      "p3": "<strong>Revert</strong> puts a row back to the value it had when you opened it."
+    },
+    "official": {
+      "title": "Making scores official",
+      "p1": "When a pilot enters their own flight through self-scoring, it appears on the row as a waiting submission with a <strong>Pilot entry</strong> marker. Accept it with <strong>Mark official</strong> on the row. When pilot entries are waiting in the group, a <strong>Mark all valid rows official</strong> button appears in the toolbar; it accepts every waiting row at once and tells you which ones it left out and why.",
+      "p2": "Rows can be marked official automatically when a round completes. This can be configured in the contest settings.",
+      "figure": {
+        "caption": "A row holding a pilot's waiting submission, with the Pilot entry indicator and the Mark official action.",
+        "alt": "Rows holding pilots' submitted entries with the Mark official action."
+      },
+      "p3": "When the contest accepts a score automatically, the row shows <strong>Official · auto</strong>. <strong>Confirm</strong> on the row records your decision and closes the review for it."
+    },
+    "scoreCheck": {
+      "title": "Score check",
+      "p": "<strong>Score check</strong> in the toolbar looks over the group without changing anything. It lists missing entries and any values outside the expected range, grouped by pilot. Selecting a finding jumps straight to that row and field. A clean result reads “All N pilots entered, nothing out of range”.",
+      "figure": {
+        "caption": "Score check open, listing the entries to look at, grouped by pilot.",
+        "alt": "The score check panel listing entries to look at."
+      }
+    },
+    "status": {
+      "title": "Reading the status",
+      "p": "Each row carries a status — <strong>Not entered</strong>, <strong>Submitted</strong>, <strong>Official</strong>, <strong>Official · auto</strong>, <strong>Locked</strong> or <strong>Retired</strong> — and an <strong>Unsaved</strong> marker while its values are not saved. The <strong>Indicators</strong> column shows where a score came from (<strong>Pilot entry</strong>) and whether a review is pending. Together with the status strip, these let you see at a glance which rows still need work and which are done."
+    },
+    "rowActions": {
+      "title": "Row actions",
+      "p": "The three-dot menu at the end of each row opens the <strong>score history</strong> for the pilot, and lets you <strong>retire</strong> a pilot from a round onward or <strong>reinstate</strong> them if plans change. A retired pilot's remaining flights are no longer counted as missing."
+    },
+    "locking": {
+      "title": "Locking scores",
+      "p": "Scores can be locked at the group, round or contest level so they cannot be changed by accident. The status strip and each row show the lock state, and a locked row cannot be edited.",
+      "callout": {
+        "text": "The lock action itself is not available in this build yet. The toolbar shows a <strong>Lock…</strong> button and the page already understands lock state, but locking from this page arrives in a later release."
+      }
+    },
+    "offline": {
+      "title": "Working offline",
+      "p": "In the Windows app you can score with no connection: every change is saved on your laptop immediately and queued to sync when you reconnect. Pilot self-scoring still needs the internet, so a fully offline contest is scored here by you or an official.",
+      "callout": {
+        "text": "Re-flights of a group or round, and the panel that lets you approve or reject a pilot's review request, are on the way. A pending review already shows as a marker on the row in the meantime."
+      }
+    },
+    "keepReading": {
+      "body": "For what each F5J field means and how the score is worked out, see the <f5j>F5J quick reference</f5j>. For the pilot's side of entering a flight, see <participantScoring>Help me enter my score</participantScoring>, and for how scoring and publication are configured, see <advancedConfiguration>Advanced contest configuration</advancedConfiguration>."
+    }
+  }
+}

@@ -35,12 +35,24 @@ export function normalizeSupportEmail(raw: string): string | null {
   return emailShape.test(trimmed) ? trimmed : null;
 }
 
+/**
+ * A server retry reason. The component maps each to a translated message, so
+ * this module stays free of locale-specific text.
+ */
+export type RetryReason =
+  | "captchaInvalid"
+  | "requestTimeout"
+  | "rateLimited"
+  | "payloadTooLarge"
+  | "invalidRequest"
+  | "supportUnavailable";
+
 /** What the form does after a submission attempt. */
 export type SubmitOutcome =
   /** Thanks: the server confirmed acceptance. */
   | { kind: "accepted" }
-  /** Keep every field; the spent challenge must be replaced before a retry. */
-  | { kind: "retry"; message: string; resetChallenge: boolean; waitSeconds?: number }
+  /** Keep every field; a spent challenge must be replaced before a retry. */
+  | { kind: "retry"; reason: RetryReason; resetChallenge: boolean; waitSeconds?: number }
   /** The server could not confirm delivery; the message may have been sent. */
   | { kind: "unconfirmed" };
 
@@ -76,48 +88,24 @@ export async function postSupport(
   const code = await errorCode(response);
   switch (code) {
     case "captcha_invalid":
-      return {
-        kind: "retry",
-        message: "The spam check did not pass. Complete it again and resubmit.",
-        resetChallenge: true,
-      };
+      return { kind: "retry", reason: "captchaInvalid", resetChallenge: true };
     case "request_timeout":
+      return { kind: "retry", reason: "requestTimeout", resetChallenge: true };
+    case "rate_limited":
       return {
         kind: "retry",
-        message: "The request timed out. Complete the spam check again and resubmit.",
-        resetChallenge: true,
-      };
-    case "rate_limited": {
-      const waitSeconds = retryAfterSeconds(response);
-      return {
-        kind: "retry",
-        message: waitSeconds
-          ? `Too many requests. Wait ${waitSeconds} seconds before trying again.`
-          : "Too many requests. Wait a few minutes before trying again.",
+        reason: "rateLimited",
         resetChallenge: false,
-        waitSeconds,
+        waitSeconds: retryAfterSeconds(response),
       };
-    }
     case "delivery_unconfirmed":
       return { kind: "unconfirmed" };
     case "payload_too_large":
-      return {
-        kind: "retry",
-        message: "The request is too long. Shorten the message and try again.",
-        resetChallenge: false,
-      };
+      return { kind: "retry", reason: "payloadTooLarge", resetChallenge: false };
     case "invalid_request":
-      return {
-        kind: "retry",
-        message: "Check the highlighted fields and try again.",
-        resetChallenge: false,
-      };
+      return { kind: "retry", reason: "invalidRequest", resetChallenge: false };
     case "support_unavailable":
-      return {
-        kind: "retry",
-        message: "Support requests are unavailable right now. Please try again later.",
-        resetChallenge: true,
-      };
+      return { kind: "retry", reason: "supportUnavailable", resetChallenge: true };
     default:
       // Unrecognized failures (a gateway's 502 or 504, or an unknown code) can
       // come after the API handed the message to SES. Treat them as unknown.

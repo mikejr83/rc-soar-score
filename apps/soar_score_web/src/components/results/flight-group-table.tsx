@@ -1,7 +1,8 @@
+import { useTranslations } from "next-intl";
+
 import { formatScore, formatTime } from "@/lib/results/format";
 import {
   detailKeys,
-  groupTitle,
   hasRawComponents,
   selectionText,
   type ScoreFields,
@@ -20,7 +21,7 @@ export const flightRowId = (group: FlightGroup, pilotKey: string) =>
  * altitude recorded) shows a check mark when it happened and a dash when not,
  * never the word "true" (#722).
  */
-function DetailValue({ label, text, value }: { label: string; text: string; value: unknown }) {
+function DetailValue({ label, text, value, yes }: { label: string; text: string; value: unknown; yes: string }) {
   if (typeof value !== "boolean") return <>{text}</>;
   if (!value) return <>-</>;
   return (
@@ -28,7 +29,7 @@ function DetailValue({ label, text, value }: { label: string; text: string; valu
       <span aria-hidden="true" className={styles.flagMark} title={label}>
         ✓
       </span>
-      <span className="visually-hidden">{label}: yes</span>
+      <span className="visually-hidden">{label}: {yes}</span>
     </>
   );
 }
@@ -49,34 +50,42 @@ export function FlightGroupTable({
   fields: ScoreFields;
   highlightPilotKey?: string;
 }) {
+  const t = useTranslations("results.contest");
+  const tc = useTranslations("common");
   const raw = hasRawComponents(group);
   const details = detailKeys(group);
   const num = `${styles.numCol} num`;
+  const groupTitle =
+    group.reflight === undefined
+      ? t("flightGroups.groupTitle", { group: group.group })
+      : t("flightGroups.reflightTitle", { group: group.group, reflight: group.reflight });
   return (
-    <section className={styles.group} aria-label={groupTitle(group)}>
+    <section className={styles.group} aria-label={groupTitle}>
       <div className={styles.groupHead}>
-        <span className="eyebrow">Round {group.round}</span>
+        <span className="eyebrow">{t("round.number", { round: group.round })}</span>
         <h2>
-          Group <span className="stencil">{group.group}</span>
+          {t("flightGroups.group")} <span className="stencil">{group.group}</span>
         </h2>
-        {group.reflight !== undefined && <span className="pill">Re-flight {group.reflight}</span>}
+        {group.reflight !== undefined && (
+          <span className="pill">{t("flightGroups.reflight", { reflight: group.reflight })}</span>
+        )}
       </div>
       <div className={styles.scroller}>
         <table className={styles.table}>
           <thead>
             <tr>
               <th scope="col" className={`${styles.sticky} ${styles.stickyEdge}`} style={{ left: 0 }}>
-                Name
+                {t("columns.name")}
               </th>
-              <th scope="col">Country</th>
+              <th scope="col">{t("columns.country")}</th>
               {raw && (
                 <th scope="col" className={styles.numCol}>
-                  Time
+                  {t("columns.time")}
                 </th>
               )}
               {hasLanding && (
                 <th scope="col" className={styles.numCol}>
-                  Landing
+                  {tc("landing")}
                 </th>
               )}
               {details.map((key) => (
@@ -85,13 +94,13 @@ export function FlightGroupTable({
                 </th>
               ))}
               <th scope="col" className={styles.numCol}>
-                Points
+                {t("columns.points")}
               </th>
               <th scope="col" className={styles.numCol}>
-                Score
+                {t("columns.score")}
               </th>
               <th scope="col" className={styles.numCol}>
-                Penalty
+                {t("columns.penalty")}
               </th>
             </tr>
           </thead>
@@ -132,7 +141,7 @@ export function FlightGroupTable({
                   title={notCounted ? selectionText(f) : undefined}
                 >
                   <td className={`${styles.sticky} ${styles.stickyEdge}`} style={{ left: 0, fontWeight: 600 }}>
-                    {f.name}
+                    {f.name || t("pilotWithheld")}
                   </td>
                   <td>{f.country}</td>
                   {raw && <td className={num}>{formatTime(f.rawComponents[timeKey])}</td>}
@@ -143,6 +152,7 @@ export function FlightGroupTable({
                         label={fields.label(key)}
                         text={fields.format(key, f.rawComponents[key])}
                         value={f.rawComponents[key]}
+                        yes={t("flightGroups.flagYes")}
                       />
                     </td>
                   ))}

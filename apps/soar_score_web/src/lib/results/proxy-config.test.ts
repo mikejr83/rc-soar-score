@@ -4,6 +4,7 @@ import { type AddressInfo, createServer as createNetServer } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import nextConfig from "../../../next.config";
+import { siteUrl } from "@/lib/site";
 
 /**
  * The public site reads the API through a same-origin rewrite (`/api/*`). The
@@ -115,5 +116,80 @@ describe("the /api proxy (#906)", () => {
     for (const key of ["cache-control", "x-robots-tag", "content-type", "set-cookie"]) {
       expect(own).not.toContain(key);
     }
+  });
+}, 30_000);
+
+describe("locale routes", () => {
+  it("gives every homepage its own canonical and matching language alternate", async () => {
+    for (const locale of ["en", "es", "de", "fr", "it"]) {
+      const path = locale === "en" ? "/" : `/${locale}`;
+      const expected = `${siteUrl}${locale === "en" ? "" : path}`;
+      const response = await fetch(`${site}${path}`);
+      expect(response.status).toBe(200);
+
+      const html = await response.text();
+      const links = [...html.matchAll(/<link\b[^>]*>/g)].map(([tag]) =>
+        Object.fromEntries(
+          [...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, key, value]) => [key.toLowerCase(), value]),
+        ),
+      );
+      expect(links.find((link) => link.rel === "canonical")?.href).toBe(expected);
+      expect(links.find((link) => link.rel === "alternate" && link.hreflang === locale)?.href).toBe(expected);
+    }
+  });
+
+  it("keeps unprefixed URLs in English and serves Spanish at /es", async () => {
+    const english = await fetch(`${site}/`, { headers: { "accept-language": "es" } });
+    const englishHtml = await english.text();
+    expect(english.status).toBe(200);
+    expect(englishHtml).toContain('<html lang="en"');
+    expect(englishHtml).toContain("Contest scoring that keeps up with the field.");
+
+    const spanish = await fetch(`${site}/es`);
+    const spanishHtml = await spanish.text();
+    expect(spanish.status).toBe(200);
+    expect(spanishHtml).toContain('<html lang="es"');
+    expect(spanishHtml).toContain("Puntuación de competiciones que sigue al grupo.");
+    expect(spanishHtml).toContain('href="/es/docs"');
+  });
+
+  it("keeps nested routes and query strings in the selected language", async () => {
+    const response = await fetch(`${site}/es/results/contests?name=Open`);
+    const html = await response.text();
+    expect(response.status).toBe(200);
+    expect(html).toContain('<html lang="es"');
+    expect(html).toContain('href="/results/contests?name=Open"');
+    expect(html).toContain('href="/es/results/contests?name=Open"');
+
+    const unsupported = await fetch(`${site}/pt`);
+    expect(unsupported.status).toBe(404);
+  });
+
+  it("serves the new languages and links to them from the picker", async () => {
+    for (const [locale, title, name] of [
+      ['de', 'Punktwertung, die mit dem Feld Schritt hält.', 'Deutsch'],
+      ['fr', 'Un système de notation qui suit le groupe.', 'Français'],
+      ['it', 'Un sistema di punteggio che sta al passo con il gruppo.', 'Italiano'],
+    ]) {
+      const response = await fetch(`${site}/${locale}`);
+      const html = await response.text();
+      expect(response.status).toBe(200);
+      expect(html).toContain(`<html lang="${locale}"`);
+      expect(html).toContain(title);
+      expect(html).toContain(name);
+      expect(html).toContain(`href="/${locale}"`);
+    }
+  });
+
+  it("keeps legacy redirects in each language", async () => {
+    const help = await fetch(`${site}/es/help`);
+    expect(new URL(help.url).pathname).toBe('/es/docs');
+
+    const competitions = await fetch(`${site}/es/docs/competitions`);
+    expect(new URL(competitions.url).pathname).toBe('/es/docs/getting-started-contests');
+
+    expect(new URL((await fetch(`${site}/de/help`)).url).pathname).toBe('/de/docs');
+    expect(new URL((await fetch(`${site}/fr/results`)).url).pathname).toBe('/fr/results/contests');
+    expect(new URL((await fetch(`${site}/it/docs/competitions`)).url).pathname).toBe('/it/docs/getting-started-contests');
   });
 }, 30_000);

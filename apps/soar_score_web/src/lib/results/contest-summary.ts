@@ -8,6 +8,7 @@ export interface ContestSummary {
   name: string;
   start: Date;
   end: Date;
+  timeZone: string;
   /** Host, city, state and country, whichever are set; empty when none are. */
   venue: string;
   /** The discipline's name; empty when the summary carries none. */
@@ -64,6 +65,7 @@ export function contestSummaryFrom(dto: PublicPublicationSummary, now: Date): Co
     name: text(contest, "name") ?? "Untitled contest",
     start,
     end,
+    timeZone: text(contest, "timezone") ?? "UTC",
     venue: venueOf(contest),
     discipline: text(contest, "discipline") ?? "",
     status: statusOf(text(contest, "status"), start, end, now),

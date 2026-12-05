@@ -2,6 +2,20 @@
   "_comment": "Overrides for the licence generator (scripts/generate_licences.dart). 'dart' and 'npm' map a package name to {license, textFiles (names under scripts/licence-texts), textFrom (another package of the same ecosystem), homepage}. Entries under 'npmPatterns' match a name prefix (the text before '*').",
   "dart": {},
   "npm": {
+    "@schummar/icu-type-parser": {
+      "license": "MIT",
+      "textFiles": [
+        "MIT-standard.txt"
+      ],
+      "note": "The package declares MIT in package.json but ships no licence file; this is the standard MIT text."
+    },
+    "@swc/counter": {
+      "license": "Apache-2.0",
+      "textFiles": [
+        "Apache-2.0.txt"
+      ],
+      "note": "The package declares Apache-2.0 in package.json but ships no licence file; this is the standard Apache 2.0 text."
+    },
     "client-only": {
       "license": "MIT",
       "textFiles": [

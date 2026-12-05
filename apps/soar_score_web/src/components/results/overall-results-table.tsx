@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+
 import type { PilotStandingRow } from "@/lib/results/published-contest";
 
 import styles from "./results.module.css";
@@ -19,6 +21,7 @@ export function OverallResultsTable({
   round: number;
   contestId: string;
 }) {
+  const t = useTranslations("results.contest");
   return (
     <>
       <div className={styles.scroller}>
@@ -26,7 +29,7 @@ export function OverallResultsTable({
           <thead>
             <tr>
               <th scope="col" className={styles.sticky} style={{ left: 0 }}>
-                Place
+                {t("columns.place")}
               </th>
               <PilotHeaderCells contestId={contestId} round={round} stickyName />
             </tr>

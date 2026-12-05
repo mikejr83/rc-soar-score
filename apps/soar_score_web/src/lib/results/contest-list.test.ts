@@ -64,4 +64,9 @@ describe("filters", () => {
     const f = filtersFromQuery(new URLSearchParams("name=alpha&from=2026-10-01&to="));
     expect(filtersToQuery(f).toString()).toBe("name=alpha&from=2026-10-01");
   });
+
+  test("rejects invalid days and an inverted date range from a shared URL", () => {
+    expect(filtersToQuery(filtersFromQuery(new URLSearchParams("from=2026-02-30&to=2026-12-01extra"))).toString()).toBe("");
+    expect(filtersToQuery(filtersFromQuery(new URLSearchParams("from=2026-11-09&to=2026-11-06"))).toString()).toBe("from=2026-11-09");
+  });
 });

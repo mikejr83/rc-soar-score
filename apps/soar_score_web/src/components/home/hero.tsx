@@ -1,49 +1,55 @@
-import Link from "next/link";
+import { Link } from '@/i18n/navigation';
+import { getTranslations } from 'next-intl/server';
 
-import { ExternalLink } from "@/components/external-link";
-import { contestAppUrl } from "@/lib/site";
+import { ExternalLink } from '@/components/external-link';
+import { contestAppUrl } from '@/lib/site';
 
-import styles from "./hero.module.css";
-import { WorkingTimeDial } from "./working-time-dial";
+import styles from './hero.module.css';
+import { WorkingTimeDial } from './working-time-dial';
 
-export function Hero() {
+export async function Hero() {
+  const t = await getTranslations('hero');
+  const tc = await getTranslations('common');
   return (
-    <section className={`${styles.hero} seams-host`} aria-labelledby="hero-title">
+    <section
+      className={`${styles.hero} seams-host`}
+      aria-labelledby="hero-title"
+    >
       <div className={`seams ${styles.seams}`} aria-hidden="true" />
       <div className={`wrap ${styles.inner}`}>
         <div className={styles.copy}>
           <h1 id="hero-title" className={styles.title}>
-            Contest scoring that keeps up with the field.
+            {t('title')}
           </h1>
-          <p className={styles.lede}>
-            RC Soar Score runs the whole contest day for RC sailplane soaring:
-            configure the event, draw the matrix, score every flight, and
-            publish standings that pilots open on their phones between rounds.
-          </p>
+          <p className={styles.lede}>{t('lede')}</p>
           <div className={styles.actions}>
             <Link href="/results/contests" className="btn btn--primary">
-              Find a contest
+              {tc('findAContest')}
             </Link>
-            <ExternalLink href={contestAppUrl} className="btn btn--ghost btn--on-dark" destination="the contest app">
-              Run a contest
+            <ExternalLink
+              href={contestAppUrl}
+              className="btn btn--ghost btn--on-dark"
+              destination={tc('contestApp')}
+            >
+              {tc('runAContest')}
             </ExternalLink>
           </div>
           <dl className={styles.facts}>
             <div>
-              <dt>Disciplines</dt>
-              <dd>F5J first, more to follow</dd>
+              <dt>{t('facts.disciplines.label')}</dt>
+              <dd>{t('facts.disciplines.value')}</dd>
             </div>
             <div>
-              <dt>Runs on</dt>
-              <dd>The web, or offline on Windows</dd>
+              <dt>{t('facts.runsOn.label')}</dt>
+              <dd>{t('facts.runsOn.value')}</dd>
             </div>
             <div>
-              <dt>Results</dt>
-              <dd>Public, round by round</dd>
+              <dt>{t('facts.results.label')}</dt>
+              <dd>{t('facts.results.value')}</dd>
             </div>
             <div>
-              <dt>Copy</dt>
-              <dd>Draft, pending review (#165)</dd>
+              <dt>{t('facts.copy.label')}</dt>
+              <dd>{t('facts.copy.value')}</dd>
             </div>
           </dl>
         </div>

@@ -41,7 +41,7 @@ export const repositoryUrl = "https://github.com/mikejr83/rc-soar-score";
 
 /** Header navigation, in order. Contests comes first on a phone. */
 export const primaryNav = [
-  { href: "/results/contests", label: "Contests" },
-  { href: "/docs", label: "Documentation" },
-  { href: "/support", label: "Support" },
+  { href: "/results/contests", key: "contests" },
+  { href: "/docs", key: "docs" },
+  { href: "/support", key: "support" },
 ] as const;

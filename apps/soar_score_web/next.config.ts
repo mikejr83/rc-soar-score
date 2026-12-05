@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
 
 // #683: security headers on every route. CSP starts as Report-Only so the
 // first deployment can prove normal flows are clean before enforcing.
@@ -56,6 +57,15 @@ const nextConfig: NextConfig = {
         destination: '/docs/getting-started-contests',
         permanent: true,
       },
+      ...(['es', 'de', 'fr', 'it'] as const).flatMap((locale) => [
+        { source: `/${locale}/results`, destination: `/${locale}/results/contests`, permanent: false },
+        { source: `/${locale}/help`, destination: `/${locale}/docs`, permanent: false },
+        {
+          source: `/${locale}/docs/competitions`,
+          destination: `/${locale}/docs/getting-started-contests`,
+          permanent: true,
+        },
+      ]),
     ];
   },
   // Security headers for every route (#683). X-Frame-Options is the legacy
@@ -80,4 +90,8 @@ const nextConfig: NextConfig = {
   // `/api/*` is proxied to the API server by src/proxy.ts.
 };
 
-export default nextConfig;
+// Base i18n support: loads the request config (messages) per request.
+// See src/i18n/ for the routing and message-loading setup.
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
+
+export default withNextIntl(nextConfig);

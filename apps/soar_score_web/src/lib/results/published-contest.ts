@@ -36,6 +36,7 @@ export interface ContestHeader {
   name: string;
   start?: Date;
   end?: Date;
+  timeZone: string;
   venue: string;
   discipline: string;
   isCompleted: boolean;
@@ -153,8 +154,9 @@ export interface FlightGroup {
   flights: FlightScoreRow[];
 }
 
+/** The pilot's display name; empty when the director withheld it (the view supplies the translated fallback). */
 export const pilotName = (row: { firstName: string; lastName: string }) =>
-  `${row.firstName} ${row.lastName}`.trim() || "Pilot withheld";
+  `${row.firstName} ${row.lastName}`.trim();
 
 export const groupTitle = (g: FlightGroup) =>
   g.reflight === undefined ? `Group ${g.group}` : `Group ${g.group}, re-flight ${g.reflight}`;
@@ -243,6 +245,7 @@ export function contestHeaderFrom(contest: JsonMap, now: Date): ContestHeader {
     name: str(contest.name, "Untitled contest"),
     start,
     end,
+    timeZone: str(contest.timezone, "UTC"),
     venue: venueOf(contest),
     discipline: str(contest.discipline),
     // The server works the status out when the contest is read (#454);

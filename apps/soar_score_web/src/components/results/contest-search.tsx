@@ -1,10 +1,12 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Link } from "@/i18n/navigation";
+import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { ExternalLink } from "@/components/external-link";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { fetchPublicationList } from "@/lib/results/api";
 import {
   filtersAreEmpty,
@@ -35,6 +37,8 @@ type State =
  * (#455).
  */
 export function ContestSearch() {
+  const t = useTranslations("results.search");
+  const tc = useTranslations("common");
   const router = useRouter();
   const pathname = usePathname();
   const query = useSearchParams();
@@ -93,34 +97,30 @@ export function ContestSearch() {
     const recent = state.recentCount;
     summary = (
       <p className={styles.summary}>
-        <b>{recent}</b> {recent === 1 ? "contest" : "contests"} completed or in progress{" "}
-        {filters.from || filters.to ? "within the selected time frame" : "in the last 30 days"}
+        {t.rich("summary", {
+          count: recent,
+          frame: filters.from || filters.to ? t("frameSelected") : t("frameDefault"),
+          b: (chunks) => <b>{chunks}</b>,
+        })}
       </p>
     );
     body =
       listed.length === 0 && filtersAreEmpty(filters) ? (
         <div className={`card ${styles.empty}`}>
-          <h2>No contests published yet</h2>
-          <p>
-            Contests starting after this weekend are listed once you set an end date in the
-            filters.
-          </p>
-          <p>
-            Every contest a director publishes appears here: overall standings, team
-            scores and every flight group, as of any round, open to anyone without an
-            account. The first one could be yours.
-          </p>
+          <h2>{t("emptyTitle")}</h2>
+          <p>{t("emptyWeekend")}</p>
+          <p>{t("emptyInvite")}</p>
           <div className={styles.emptyActions}>
-            <ExternalLink href={contestAppUrl} className="btn btn--primary" destination="the contest app">
-              Run a contest
+            <ExternalLink href={contestAppUrl} className="btn btn--primary" destination={tc("contestApp")}>
+              {tc("runAContest")}
             </ExternalLink>
             <Link href="/docs/getting-started-contests" className="btn btn--ghost">
-              Contest Director Getting Started
+              {tc("docsTopics.gettingStarted")}
             </Link>
           </div>
         </div>
       ) : listed.length === 0 ? (
-        <p className={`card ${styles.message}`}>No contests match these filters.</p>
+        <p className={`card ${styles.message}`}>{t("noMatches")}</p>
       ) : (
         <ul className={`card ${styles.list}`}>
           {listed.map((c) => (
@@ -133,9 +133,9 @@ export function ContestSearch() {
   } else if (state.kind === "failed") {
     body = (
       <div className={`card ${styles.failed}`} role="alert">
-        <p>Could not load contests: {state.message}</p>
+        <p>{t("loadFailed", { message: state.message })}</p>
         <button type="button" className="btn btn--primary" onClick={() => setGeneration((g) => g + 1)}>
-          Try again
+          {t("tryAgain")}
         </button>
       </div>
     );
@@ -147,10 +147,8 @@ export function ContestSearch() {
     <div className={`wrap ${styles.page}`}>
       <div className={styles.pageHead}>
         <div>
-          <p className="eyebrow">
-            <b>Results</b> · Published contests
-          </p>
-          <h1>Contests</h1>
+          <p className="eyebrow">{t.rich("eyebrow", { b: (chunks) => <b>{chunks}</b> })}</p>
+          <h1>{tc("siteNav.contests")}</h1>
           {summary}
         </div>
         <button
@@ -162,7 +160,7 @@ export function ContestSearch() {
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
             <path d="M13 8a5 5 0 1 1-1.5-3.6M13 2v3h-3" />
           </svg>
-          Refresh
+          {t("refresh")}
         </button>
       </div>
       <FilterBar filters={filters} onChange={applyFilters} />
