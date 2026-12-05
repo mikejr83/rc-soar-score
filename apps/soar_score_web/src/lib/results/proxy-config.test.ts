@@ -4,6 +4,7 @@ import { type AddressInfo, createServer as createNetServer } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import nextConfig from "../../../next.config";
+import { siteUrl } from "@/lib/site";
 
 /**
  * The public site reads the API through a same-origin rewrite (`/api/*`). The
@@ -119,6 +120,24 @@ describe("the /api proxy (#906)", () => {
 }, 30_000);
 
 describe("locale routes", () => {
+  it("gives every homepage its own canonical and matching language alternate", async () => {
+    for (const locale of ["en", "es", "de", "fr", "it"]) {
+      const path = locale === "en" ? "/" : `/${locale}`;
+      const expected = `${siteUrl}${locale === "en" ? "" : path}`;
+      const response = await fetch(`${site}${path}`);
+      expect(response.status).toBe(200);
+
+      const html = await response.text();
+      const links = [...html.matchAll(/<link\b[^>]*>/g)].map(([tag]) =>
+        Object.fromEntries(
+          [...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, key, value]) => [key.toLowerCase(), value]),
+        ),
+      );
+      expect(links.find((link) => link.rel === "canonical")?.href).toBe(expected);
+      expect(links.find((link) => link.rel === "alternate" && link.hreflang === locale)?.href).toBe(expected);
+    }
+  });
+
   it("keeps unprefixed URLs in English and serves Spanish at /es", async () => {
     const english = await fetch(`${site}/`, { headers: { "accept-language": "es" } });
     const englishHtml = await english.text();

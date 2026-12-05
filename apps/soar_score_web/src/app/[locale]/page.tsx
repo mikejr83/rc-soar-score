@@ -29,7 +29,7 @@ export async function generateMetadata({
   return {
     ...pageMetadata(t("title"), t("lede")),
     alternates: {
-      canonical: locale === "es" ? `${siteUrl}/es` : siteUrl,
+      canonical: languages[locale],
       languages,
     },
   };
