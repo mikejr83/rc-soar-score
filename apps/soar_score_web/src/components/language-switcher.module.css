@@ -1,0 +1,56 @@
+.switcher {
+  position: relative;
+}
+
+.switcher summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--panel-text);
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  list-style: none;
+}
+
+.switcher summary::-webkit-details-marker {
+  display: none;
+}
+
+.switcher[open] summary,
+.switcher summary:hover {
+  background: var(--panel-surface);
+}
+
+.options {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 1;
+  min-width: 150px;
+  padding: 6px;
+  background: var(--panel-surface);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.6);
+}
+
+.language {
+  display: block;
+  padding: 10px 12px;
+  color: var(--panel-text);
+  font-size: 14px;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.language:hover,
+.language[aria-current='page'] {
+  background: var(--panel-bg);
+  color: var(--panel-text);
+}

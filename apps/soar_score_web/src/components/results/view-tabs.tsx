@@ -1,4 +1,6 @@
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+
+import { Link } from "@/i18n/navigation";
 
 import {
   contestFlightGroupsPath,
@@ -9,12 +11,6 @@ import {
 import styles from "./results.module.css";
 
 export type ContestView = "overall" | "teams" | "flightGroups";
-
-export const viewTitle: Record<ContestView, string> = {
-  overall: "Overall Individual Results",
-  teams: "Team Scores",
-  flightGroups: "Flight Group Scores",
-};
 
 /** Links between the three views, keeping the selected round. */
 export function ViewTabs({
@@ -29,25 +25,26 @@ export function ViewTabs({
   round?: number;
   hasTeams: boolean;
 }) {
+  const t = useTranslations("results.contest.tabs");
   const current = (v: ContestView) => (v === view ? "page" : undefined);
   return (
     <ul className={styles.tabs}>
       <li>
         <Link href={contestResultsPath(contestId, round)} aria-current={current("overall")}>
-          Overall
+          {t("overall")}
         </Link>
       </li>
       {hasTeams && (
         <li>
           <Link href={contestTeamResultsPath(contestId, round)} aria-current={current("teams")}>
-            Team results
+            {t("teams")}
           </Link>
         </li>
       )}
       {round !== undefined && (
         <li>
           <Link href={contestFlightGroupsPath(contestId, round)} aria-current={current("flightGroups")}>
-            Flight groups
+            {t("flightGroups")}
           </Link>
         </li>
       )}

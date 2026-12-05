@@ -32,13 +32,13 @@ The landing page has no app shell. Every other page sits in the shell (`lib/widg
 
 ## Public site (`soar_score_web`)
 
-A Next.js app (App Router, TypeScript; ADR 0005), not Flutter: marketing and information, docs and help, support, and the published results. Routes are files under `src/app/`; every route renders inside the root layout's header and footer (`src/components/site-header.tsx`, `site-footer.tsx`); unknown routes show `src/app/not-found.tsx`. `next.config.ts` redirects `/results` to `/results/contests` and `/help` to `/docs`. Run with `npm run dev` in `apps/soar_score_web` (see its `AGENTS.md`).
+A Next.js app (App Router, TypeScript; ADR 0005), not Flutter: marketing and information, docs and help, support, and the published results. Page routes live under `src/app/[locale]/`. The English paths below have no prefix; Spanish, German, French, and Italian add `/es`, `/de`, `/fr`, and `/it` (for example, `/de/docs`). Every route renders inside the root layout's header and footer (`src/components/site-header.tsx`, `site-footer.tsx`); unknown routes show `src/app/not-found.tsx`. `src/proxy.ts` handles locale routing alongside the `/api/*` proxy. `next.config.ts` redirects `/results` to `/results/contests` and `/help` to `/docs` in each locale. Run with `npm run dev` in `apps/soar_score_web` (see its `AGENTS.md`).
 
-| Name people use                                                       | Route                                                                                 | Source (`src/app/`)                                                          |
+| Name people use                                                       | Route                                                                                 | Source (`src/app/[locale]/`, except noted)                                   |
 | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | Site home, landing, homepage                                          | `/`                                                                                   | `page.tsx`, sections in `src/components/home/`                               |
 | Contests, contest search (`?name=&venue=&from=&to=` filters)          | `/results/contests`                                                                   | `results/contests/page.tsx`, `src/components/results/`                       |
-| Not found (not a route)                                               | none                                                                                  | `not-found.tsx`                                                              |
+| Not found (not a route)                                               | none                                                                                  | `src/app/not-found.tsx`                                                      |
 | Contest results, overall individual results (as of a round)           | `/results/contests/:contestId`, `/results/contests/:contestId/rounds/:roundNumber`    | `results/contests/[contestId]/page.tsx`, `.../rounds/[roundNumber]/page.tsx` |
 | Team scores, team results (as of a round)                             | `/results/contests/:contestId/teams/results`, `.../teams/results/rounds/:roundNumber` | `results/contests/[contestId]/teams/results/...`                             |
 | Flight group scores, groups of a round (`?pilot=` scrolls to a pilot) | `/results/contests/:contestId/rounds/:roundNumber/flight-groups`                      | `results/contests/[contestId]/rounds/[roundNumber]/flight-groups/page.tsx`   |
@@ -49,10 +49,10 @@ The contest views share `results/contests/[contestId]/layout.tsx`, a client prov
 
 Documentation, help and support (spec: `plan/ui/public-site/docs-help.md`, `support.md`) share `docs/layout.tsx` (sidebar navigation from `src/components/docs/topics.ts`). Content is draft copy pending #165 and carries a note saying so.
 
-| Name people use                                    | Route                                       | Source (`src/app/`)                                    |
+| Name people use                                    | Route                                       | Source (`src/app/[locale]/`)                           |
 | -------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------ |
 | Docs landing, help landing                         | `/docs` (`/help` redirects here)            | `docs/page.tsx`                                        |
-| Contest Director Getting Started, competition help | `/docs/competitions`                        | `docs/competitions/page.tsx`                           |
+| Contest Director Getting Started, competition help | `/docs/getting-started-contests`            | `docs/getting-started-contests/page.tsx`               |
 | Help Me Enter My Score, participant scoring help   | `/docs/participant-scoring`                 | `docs/participant-scoring/page.tsx`                    |
 | F5J score entry quick reference                    | `/docs/participant-scoring/disciplines/f5j` | `docs/participant-scoring/disciplines/f5j/page.tsx`    |
 | I Need An Account?, user account help              | `/docs/user-accounts`                       | `docs/user-accounts/page.tsx`                          |

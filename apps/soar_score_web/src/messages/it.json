@@ -1,0 +1,1360 @@
+{
+  "common": {
+    "loading": "Caricamento…",
+    "notFound": "Pagina non trovata",
+    "findAContest": "Trova una gara",
+    "runAContest": "Organizza una gara",
+    "contestApp": "l'app di gara",
+    "github": "GitHub",
+    "contestAdministration": "Amministrazione della gara",
+    "requestSupport": "Richiedi supporto",
+    "requestSupportTitle": "Richiedi supporto",
+    "coming": "In arrivo",
+    "inDevelopmentFeature": "Funzione in sviluppo",
+    "keepReading": "Continua a leggere",
+    "thePage": "La pagina",
+    "landing": "Atterraggio",
+    "launchHeight": "Altezza di lancio",
+    "zeroScoreCases": "Casi a punteggio zero",
+    "scoringAccess": "Accesso al punteggio",
+    "audience": {
+      "director": "Direttore",
+      "pilot": "Pilota",
+      "everyone": "Tutti"
+    },
+    "docsTopics": {
+      "gettingStarted": "Guida introduttiva per il dirigente",
+      "participantScoring": "Aiutami a inserire il mio punteggio",
+      "userAccounts": "Ho bisogno di un account?",
+      "contestsAndScores": "Trovare gare e risultati",
+      "advancedConfiguration": "Configurazione avanzata della gara",
+      "contestWorkspace": "Area di lavoro della competizione",
+      "matrix": "Matrice di gara",
+      "participants": "Partecipanti",
+      "scoring": "Classifica",
+      "reports": "Report"
+    },
+    "eyebrow": {
+      "directorReference": "<b>Direttore</b> · Riferimento",
+      "directorGuide": "<b>Direttore</b> · Guida"
+    },
+    "siteNav": {
+      "contests": "Gare",
+      "docs": "Documentazione",
+      "docsTitle": "Documentazione e supporto",
+      "support": "Supporto"
+    },
+    "matrixFigure": {
+      "caption": "Una matrice di volo completata che mostra un sorteggio medio.",
+      "alt": "Una matrice di volo completata."
+    }
+  },
+  "hero": {
+    "title": "Un sistema di punteggio che sta al passo con il gruppo.",
+    "lede": "RC Soar Score gestisce l'intera giornata di gara di planerismo a radiocomando: configura l'evento, estrae la matrice, valuta ogni volo e pubblica le classifiche che i piloti consultano sul telefono tra le manche.",
+    "facts": {
+      "disciplines": {
+        "label": "Discipline",
+        "value": "Prima F5J, altre in arrivo"
+      },
+      "runsOn": {
+        "label": "Funziona su",
+        "value": "Il web, o offline su Windows"
+      },
+      "results": {
+        "label": "Risultati",
+        "value": "Pubblici, manche per manche"
+      },
+      "copy": {
+        "label": "Testi",
+        "value": "Bozza, in attesa di revisione (#165)"
+      }
+    }
+  },
+  "closingCta": {
+    "nextRound": "MANCA PROSSIMA",
+    "title": "Pronto quando c'è vento.",
+    "ledeIntro": "RC Soar Score è gratuita e ",
+    "openSource": "open source",
+    "ledeOutro": ", creata da persone che volano. Organizza il prossimo giorno F5J del tuo club con essa, oppure segui una gara una volta pubblicati i suoi risultati."
+  },
+  "help": {
+    "eyebrow": "Controllo pre-volo",
+    "title": "Risposte prima che tu le chieda.",
+    "lede": "Guide brevi per ogni ruolo in gara. Se non la coprono, lo fa la pagina di supporto.",
+    "topics": {
+      "director": {
+        "copy": "Da una gara vuota ai risultati pubblicati, sul web o offline."
+      },
+      "pilot": {
+        "copy": "Inserire il proprio volo dal telefono e cosa cambiano le opzioni del direttore."
+      },
+      "accounts": {
+        "copy": "Chi ne ha bisogno, chi no, e come registrarsi."
+      },
+      "results": {
+        "copy": "Cercare una gara e leggere le tre viste dei risultati."
+      }
+    },
+    "allDocs": "Tutta la documentazione"
+  },
+  "scoreAnatomy": {
+    "eyebrow": "Anatomia di un punteggio",
+    "title": "Ogni punto, spiegato.",
+    "lede": "Un volo F5J viene valutato su tre cose, e il sito mostra ciascuna, in modo che un pilota possa vedere esattamente dove sono andati i punti.",
+    "parts": {
+      "flightTime": {
+        "label": "Tempo di volo",
+        "call": "Due secondi in tasca.",
+        "copy": "Punti per ogni secondo volato, fino al tempo utile; oltre, inizia la penalità."
+      },
+      "landing": {
+        "call": "Sul punto.",
+        "copy": "Punti bonus in base alla distanza dal punto, dalla tabella di atterraggio della gara."
+      },
+      "launchHeight": {
+        "call": "Un lancio basso, comprato a buon mercato.",
+        "copy": "Mezzo punto per metro di altezza di lancio, e tre punti per metro oltre i 200 m. Lanci più bassi costano meno."
+      }
+    },
+    "note": "I punteggi sono normalizzati all'interno di un gruppo di volo, così il miglior volo del gruppo vale 1000 e gli altri una quota di esso. ",
+    "readF5j": "Leggi la mini guida F5J",
+    "place": {
+      "eyebrow": "La tua posizione dopo la manche 4",
+      "behind": "Contano le migliori tre delle quattro manche. 12,6 punti dietro al 1º.",
+      "roundsLabel": "Punteggi per manche",
+      "dropped": "(scartata)",
+      "example": "Numeri di esempio"
+    }
+  },
+  "flightPlan": {
+    "eyebrow": "Piano di volo",
+    "title": "Una giornata di gara, dall'inizio alla fine.",
+    "legs": {
+      "configure": {
+        "title": "Configura",
+        "copy": "Scegli la disciplina, le opzioni di punteggio, le regole di scarto e la tabella di atterraggio. Le opzioni di gara vengono spiegate mentre le configuri."
+      },
+      "register": {
+        "title": "Registra",
+        "copy": "Aggiungi i piloti e i loro dati dalla tua lista. Crea squadre se il formato ne ha."
+      },
+      "matrix": {
+        "title": "Estrai la matrice",
+        "copy": "Gruppi con semi, così ogni pilota incontra ogni rivale circa con la stessa frequenza, o un sorteggio semplice. Stampato come matrice di volo, così ogni pilota conosce il suo gruppo."
+      },
+      "fly": {
+        "title": "Vola e valuta",
+        "copy": "Gli ufficiali inseriscono i punteggi per gruppo, o i piloti inseriscono i propri e il direttore li controlla. I re-voli e le penalità sono gestiti, non truccati."
+      },
+      "publish": {
+        "title": "Pubblica",
+        "copy": "Le classifiche arrivano su questo sito manche per manche. Nascondi i risultati generali fino al volo finale, se vuoi la suspense."
+      }
+    }
+  },
+  "stations": {
+    "eyebrow": "Il ponte di comando",
+    "title": "Un'unica suite, tre postazioni.",
+    "lede": "Ogni persona in una gara ottiene lo schermo per il suo compito. Tutti leggono e scrivono la stessa gara, così nessuno copia i numeri due volte.",
+    "director": {
+      "role": "Direttore di gara",
+      "copy": "Crea la gara, imposta le regole, registra piloti e squadre, estrae la matrice, inserisce i punteggi ufficiali e pubblica. Nel browser, o su un portatile Windows senza segnale sul campo. La versione Windows è un alpha.",
+      "links": {
+        "windowsAlpha": {
+          "label": "Download dell'alpha Windows",
+          "external": "la pagina delle release su GitHub"
+        }
+      }
+    },
+    "pilot": {
+      "role": "Pilota e assistente",
+      "title": "Autovalutazione",
+      "copy": "Inserisci il tuo volo dal telefono: tempo, atterraggio, altezza di lancio. Vedi i punteggi preliminari del tuo gruppo man mano che arrivano, e la tua posizione una volta inserita la manche. Arriverai lì dall'invito che il tuo direttore invia."
+    },
+    "public": {
+      "title": "Risultati pubblici",
+      "copy": "Classifiche generali, punteggi delle squadre e ogni gruppo di volo, a qualsiasi manche. Nessun account necessario. Condividi un link a una gara e resta corretto man mano che le manche vengono pubblicate."
+    }
+  },
+  "advancedConfiguration": {
+    "description": "Documentazione di riferimento su come eseguire una configurazione avanzata della gara.",
+    "lede": "L'\"Assistente di nuova gara\" ti aiuterà a configurare le basi della tua gara. Una volta completato, puoi estrarre la matrice di volo e avviare la gara senza alcuna altra configurazione. La pagina di configurazione della gara ti consente di regolare un gran numero di impostazioni aggiuntive. In questa pagina puoi modificare le opzioni specifiche della disciplina, le regole di punteggio, le configurazioni dei partecipanti e altro ancora.",
+    "page": {
+      "intro": "La pagina di configurazione della gara è suddivisa in 10 sezioni. Un widget di preparazione della matrice traccia lo stato della matrice di volo e indicherà se una delle tue modifiche di configurazione la invalida o impedisce che venga estratta.",
+      "mainFigure": {
+        "caption": "Pagina di configurazione avanzata",
+        "alt": "La pagina di configurazione avanzata."
+      },
+      "changes": "Le modifiche sono indicate nell'interfaccia. Le sezioni modificate mostreranno un'icona o un'evidenziazione per attirare la tua attenzione. Alcune di queste modifiche sono solo di visualizzazione e non influiscono sui punteggi, sulla matrice di volo o su altre operazioni della gara. Altre modifiche avranno un impatto sulla gara e devono essere esaminate con attenzione. Vengono segnalate per mostrare cosa è interessato e la relativa conseguenza viene indicata di conseguenza.",
+      "changesFigure": {
+        "caption": "Le modifiche sono evidenziate nella pagina",
+        "alt": "Le modifiche sono evidenziate nella pagina."
+      },
+      "undo": "L'editor ti aiuterà ad annullare qualsiasi modifica che fai in questa pagina. Puoi fare clic sul pulsante di annullamento di un campo specifico per ripristinarlo al valore precedente. Se vuoi annullare tutte le modifiche, puoi usare il pulsante \"Scarta modifiche\" in alto nella pagina."
+    },
+    "sections": {
+      "title": "Sezioni di configurazione",
+      "intro": "Ogni sezione della pagina di configurazione della gara si concentra su un aspetto specifico dell'impostazione della gara. Queste sezioni includono le impostazioni generali, le opzioni della disciplina, le regole di punteggio, la gestione dei partecipanti, i controlli della matrice di volo e altro ancora. Organizzare la configurazione in sezioni rende più facile navigare e gestire i vari aspetti della gara."
+    },
+    "details": {
+      "title": "Dettagli",
+      "intro": "La sezione Dettagli ti consente di configurare le informazioni fondamentali sulla gara, come il suo nome, la sua ubicazione, le date e altre impostazioni generali. Questa sezione garantisce che le informazioni di base della gara vengano catturate e visualizzate in modo accurato in tutto il sistema.",
+      "note": "Le modifiche a questa sezione non influiscono sulla matrice di volo né sulle regole di punteggio. Influenzeranno solo le informazioni generali sulla gara visualizzate in tutto il sistema <strong>e</strong> il modo in cui vengono presentate nei risultati pubblici. I spettatori che cercano la gara vedranno le loro richieste corrispondere alle informazioni aggiornate."
+    },
+    "discipline": {
+      "title": "Disciplina",
+      "intro": "La sezione Disciplina ti consente di configurare le regole e le impostazioni specifiche relative alla disciplina della gara. Questo include il tempo obiettivo della manche, l'assegnazione dei punti e altri parametri specifici della disciplina. L'\"Assistente di nuova gara\" li ha impostati in base alla configurazione tipica della disciplina scelta, ma se hai delle \"regole di casa\" che divergono dalla configurazione tipica, puoi regolarle qui.",
+      "baseDiscipline": "La disciplina di base della gara viene impostata durante la creazione iniziale della gara. Non può essere modificata una volta creata la gara. Se hai fatto un errore nel farlo, dovrai creare una nuova gara con la disciplina di base corretta. Usa la funzione di copia gara dell'\"Assistente di nuova gara\" per creare una nuova gara basata su una esistente.",
+      "example": "Le figure seguenti mostrano un esempio di una gara F5J configurata per un evento speciale F5J elettrico 2M. Queste impostazioni non influiscono sulla matrice di volo, come mostrato nell'interfaccia. Queste modifiche possono causare il ricalcolo dei punteggi se vengono cambiate a metà gara.",
+      "figures": {
+        "caption": "Configurazione avanzata della disciplina",
+        "f5j": {
+          "alt": "Un esempio della configurazione avanzata della disciplina di una gara F5J.",
+          "caption": "Configurazione avanzata della disciplina per una gara F5J"
+        },
+        "workingTime": {
+          "alt": "Il tempo utile o tempo obiettivo può essere regolato secondo necessità.",
+          "caption": "Il tempo utile della disciplina e i punti per secondo sono regolabili"
+        },
+        "launchHeight": {
+          "alt": "Modifiche all'altitudine di riferimento dell'altezza di lancio.",
+          "caption": "L'altezza di lancio di riferimento F5J può essere regolata secondo necessità"
+        }
+      },
+      "houseRule": "Ogni impostazione modificata in questa sezione reca la designazione \"Regola di casa\", a indicare che si discosta dalla configurazione tipica della disciplina scelta. Le versioni future ti consentiranno di salvarla come disciplina personalizzata."
+    },
+    "landingTable": {
+      "title": "Tabella di atterraggio",
+      "intro": "Ciò che sale deve in qualche modo scendere. La tabella di atterraggio ti consente di configurare il modo in cui i punteggi di atterraggio vengono calcolati in base ai parametri di atterraggio della tua disciplina. La selezione predefinita qui si basa sulle regole standard della disciplina scelta.",
+      "note": "RC Soar Score è configurato per impostazione predefinita per inserire i punteggi in base ai punti attribuiti al pilota per la sua performance di atterraggio. Un approccio alternativo per valutare gli atterraggi è indicare la distanza dal punto di atterraggio target. Questo non cambia i punti attribuiti, ma presenta la selezione in un formato diverso per l'utente. Per apportare questa modifica, puoi selezionare qui la tabella di atterraggio desiderata.",
+      "figures": {
+        "caption": "Visualizzazione e selezione della tabella di atterraggio",
+        "f5j": {
+          "alt": "Mostra i valori della tabella di atterraggio espansi per la configurazione predefinita F5J.",
+          "caption": "Tabella di atterraggio per la configurazione predefinita F5J"
+        },
+        "selectTable": {
+          "alt": "Selezione di una tabella di atterraggio diversa per la disciplina F5J.",
+          "caption": "Puoi selezionare una tabella di atterraggio diversa per la disciplina F5J"
+        },
+        "distance": {
+          "alt": "Visualizzazione della tabella di atterraggio in formato distanza per F5J.",
+          "caption": "La tabella di atterraggio può essere visualizzata in formato distanza per F5J"
+        }
+      }
+    },
+    "scoring": {
+      "intro": "La sezione Punteggio ti consente di configurare il modo in cui i punteggi di gruppo, di manche e finali vengono visualizzati e totalizzati. Le diverse discipline impostano valori predefiniti in questa sezione. Puoi modificarli come ritieni opportuno.",
+      "group": "I punteggi di gruppo vengono tipicamente normalizzati tra tutti i piloti che volano nello stesso gruppo. Questo può essere disattivato selezionando \"Lordo\". L'opzione \"Normalizzato\" userà il punteggio lordo totale attribuito al pilota come base per calcolare il punteggio normalizzato del gruppo. L'opzione \"Tempo\" normalizzerà il punteggio del gruppo in base solo alla componente temporale della performance del pilota.",
+      "rounding": "L'arrotondamento e il troncamento dei punteggi possono produrre esiti diversi in gare molto equilibrate. Le discipline incluse in RC Soar Score sono state configurate secondo le regole ufficiali per questo aspetto.",
+      "discard": "Alcune discipline del planeo consentono di scartare il punteggio più basso di un pilota nel calcolo del suo punteggio finale. Questo può essere configurato anche nella sezione Punteggio. Puoi decidere di non scartare nulla, di scartare uno o al massimo due. Lo scarto diventa parte del calcolo del punteggio finale una volta completato il numero di manche specificato.",
+      "note": {
+        "label": "Nota importante",
+        "text": "Negli esempi mostrati, il primo scarto avviene dopo la sesta manche. Questo significa che lo scarto sarà visualizzato dopo che tutti i punteggi della sesta manche sono stati inseriti. In altre parole, devono essere completate sei manche intere prima che venga applicato il primo scarto."
+      },
+      "ties": "Le discipline ufficiali possono avere regole specifiche su come viene eseguito il pareggio. RC Soar Score tenterà di rispettare queste regole ove applicabile.",
+      "team": "Le gare con la valutazione a squadre abilitata forniranno anche la configurazione per specificare come vengono calcolati i punteggi delle squadre. Il punteggio di una squadra somma i suoi migliori punteggi pilota. Una squadra con meno piloti del numero specificato includerà tutti i suoi piloti nel punteggio.",
+      "figure": {
+        "caption": "Configurazione avanzata del punteggio",
+        "alt": "Configurazione avanzata del punteggio."
+      }
+    },
+    "participantOptions": {
+      "title": "Opzioni dei partecipanti",
+      "intro": "La sezione Opzioni dei partecipanti ti consente di configurare varie impostazioni relative ai partecipanti della gara. Questo include l'attivazione o la disattivazione delle seguenti opzioni:",
+      "options": {
+        "teams": "Squadre",
+        "roles": "Ruoli",
+        "classes": "Categorie",
+        "pilotModels": "Modelli dei piloti",
+        "participantNumbers": "Numeri di partecipazione"
+      },
+      "figure": {
+        "caption": "Opzioni avanzate dei partecipanti",
+        "alt": "Opzioni avanzate dei partecipanti."
+      }
+    },
+    "participants": {
+      "body": "La sezione Partecipanti ti mostra una panoramica dei partecipanti della gara. Rende nota il numero di partecipanti per ruolo di volo o non di volo e quante squadre sono state definite. Il pulsante \"Apri partecipanti\" ti porterà alla pagina Partecipanti per gestire i partecipanti della gara."
+    },
+    "drawOptions": {
+      "title": "Opzioni di sorteggio",
+      "intro": "La sezione \"Opzioni di sorteggio\" ti consente di modificare il modo in cui la matrice di volo viene creata a partire dal sorteggio. Puoi specificare se la gara sarà configurata per essere disputata a eliminazione diretta o con semi. La protezione delle squadre, i voli consecutivi e gli assegnamenti di corsie vengono configurati anche qui.",
+      "warning": "Modificare queste impostazioni influirà sul modo in cui viene effettuato il sorteggio e sul modo in cui viene generata la matrice di volo. Non è <strong>consigliato</strong> modificarle una volta effettuato il sorteggio <strong>e</strong> inseriti i punteggi. Quei punteggi diventeranno privi di senso e la gara ripartirà di fatto da capo.",
+      "figures": {
+        "caption": "Configura le opzioni per estrarre la matrice di volo",
+        "options": {
+          "alt": "Configurazione delle opzioni di sorteggio per la matrice di volo.",
+          "caption": "Opzioni di sorteggio per la matrice di volo"
+        },
+        "invalidTeam": {
+          "alt": "Impostazione di protezione delle squadre non valida con una configurazione a eliminazione diretta con semi nelle opzioni di sorteggio.",
+          "caption": "Alcune configurazioni non possono essere usate insieme, come un'impostazione di protezione delle squadre non valida con una configurazione a eliminazione diretta con semi nelle opzioni di sorteggio"
+        }
+      }
+    },
+    "scoringAccess": {
+      "body": "Questa sezione mostra lo stato attuale dell'accesso al punteggio della gara, indicando se il punteggio è aperto o limitato.",
+      "callout": {
+        "text": "Questa sezione è attualmente in evoluzione per quanto riguarda come visualizzerà e gestirà l'accesso al punteggio della gara."
+      },
+      "figure": {
+        "alt": "Mostra lo stato dell'accesso al punteggio della gara."
+      }
+    },
+    "adminLock": {
+      "title": "Blocco amministratore",
+      "body": "Puoi bloccare determinati aspetti della gara in modo che non vengano apportate modifiche per errore. Questo aiuta a prevenire errori nella valutazione delle gare di grandi dimensioni.",
+      "callout": {
+        "text": "Questa sezione è attualmente in evoluzione per quanto riguarda come visualizzerà e gestirà le impostazioni di blocco amministratore."
+      },
+      "figure": {
+        "caption": "Sezione blocco amministratore",
+        "alt": "Mostra le impostazioni di blocco amministratore della gara."
+      }
+    },
+    "publicUpdates": {
+      "title": "Aggiornamenti pubblici",
+      "intro": "RC Soar Score fornisce agli spettatori aggiornamenti sul progresso e sui risultati della gara. Puoi farlo a tua discrezione, scegliendo quando e come gli aggiornamenti vengono condivisi con il pubblico, oppure puoi fare in modo che il sistema fornisca aggiornamenti automaticamente.",
+      "official": "I punteggi inseriti tramite l'applicazione di autovalutazione sono considerati preliminari. Puoi lasciare quei punteggi in quello stato finché non li hai esaminati e approvati. Se lo desideri, puoi anche farli diventare ufficiali automaticamente una volta inseriti tutti i punteggi del gruppo di volo o una volta inseriti tutti i gruppi di volo di una manche.",
+      "events": "Inoltre, gli aggiornamenti pubblici possono essere configurati per avvenire automaticamente in base a determinati eventi, come il completamento di una manche o non appena vengono inseriti dei punteggi. Usare la combinazione dell'approvazione dei punteggi ufficiali e questa impostazione consente agli spettatori di visualizzare i risultati della gara aggiornati, ma ti dà comunque il controllo di quando i punteggi diventano ufficiali.",
+      "reviewRequests": "Le richieste di revisione del punteggio sono una funzionalità esclusiva di RC Soar Score. Consentono ai partecipanti di inviarti proattivamente eventuali correzioni di errori o incongruenze che notano nei loro punteggi. Quando questa funzionalità sarà disponibile, ti darà la possibilità di esaminare queste richieste e di agire di conseguenza prima di finalizzare i punteggi.",
+      "callout": {
+        "text": "Le richieste di revisione sono una funzionalità imminente, attualmente in sviluppo."
+      },
+      "figure": {
+        "caption": "Impostazioni degli aggiornamenti pubblici e delle richieste di revisione del punteggio",
+        "alt": "Le opzioni per gli aggiornamenti pubblici, l'approvazione dei punteggi ufficiali e le richieste di revisione del punteggio."
+      }
+    },
+    "keepReading": {
+      "body": "L'assistente imposta le basi prima che tu arrivi qui, e <starting>Guida al via per il direttore di gara</starting> la ripercorre. Per vedere cosa fanno le tue impostazioni con il sorteggio, consulta <matrix>La matrice della gara</matrix>; per le persone a cui si applicano le tue opzioni dei partecipanti, consulta <participants>Partecipanti</participants>; e per inserire i punteggi che le tue regole producono, consulta <scoring>Punteggio</scoring>."
+    }
+  },
+  "docsNav": {
+    "summary": "Su questo sito",
+    "guides": "Guide",
+    "reference": "Riferimento",
+    "help": "Supporto",
+    "f5jQuickReference": "Mini guida F5J"
+  },
+  "siteHeader": {
+    "home": "{siteName} home",
+    "skipToContent": "Vai al contenuto",
+    "primaryNavAria": "Principale",
+    "compactNavAria": "Principale, compatta",
+    "menuAria": "Menu",
+    "signIn": "Accedi",
+    "signInOrRegister": "Accedi o registrati",
+    "homeLink": "Home"
+  },
+  "siteFooter": {
+    "footerAria": "Piè di pagina",
+    "site": "Sito",
+    "apps": "App",
+    "sourceOnGithub": "Codice sorgente su GitHub",
+    "siteLinks": {
+      "privacy": "Privacy",
+      "terms": "Termini e condizioni",
+      "openSource": "Open source"
+    },
+    "legal": "© {year} {companyName}, Mike Gardner. Design del sito: Mason Beard. I risultati pubblicati sono un registro pubblico. Per correggere un punteggio, contatta il direttore di gara o <link>richiedi supporto</link>."
+  },
+  "docsLanding": {
+    "eyebrow": "<b>Docs</b> · Supporto per direttori, piloti e spettatori",
+    "lede": "Brevi guide per le tre cose per cui le persone vengono qui: organizzare una gara, inserire un punteggio e trovare un risultato.",
+    "gettingStarted": "Primi passi",
+    "gettingStartedItems": {
+      "watching": "<strong>Stai seguendo una gara?</strong> Non ti serve niente. Apri <link>Gare</link>, trova l'evento e mettilo nei segnalibri; l'indirizzo mantiene la manche che stai guardando.",
+      "flying": "<strong>Stai volando in una?</strong> Il tuo direttore di gara ti invia un link di invito via e-mail o come codice QR in campo. Aprilo sul tuo telefono e tienilo; ti riporta alle tue manche per tutto il fine settimana. Non serve un account.",
+      "running": "<strong>La stai organizzando?</strong> Accedi all'app di gestione della gara, o scarica l'app per Windows per un campo senza segnale. Crea la gara, aggiungi i piloti, estrai la matrice, registra i punteggi e pubblica."
+    },
+    "whereToGo": "Dove andare",
+    "faq": "Domande frequenti",
+    "faqItems": {
+      "account": {
+        "q": "Ho bisogno di un account per vedere i risultati?",
+        "a": "No. Le gare pubblicate sono un registro pubblico e chiunque può leggerle. Gli account sono per i direttori di gara che vogliono fare un backup dei loro dati online e per i piloti che vogliono essere trovati dai direttori o seguire le proprie classifiche."
+      },
+      "notShown": {
+        "q": "Perché una gara dice che non viene ancora mostrata?",
+        "a": "I suoi risultati sono in sospeso o il direttore l'ha marcata come privata. La gara appare dopo che la classifica finale è stata annunciata e il direttore rende i risultati pubblici, o 48 ore dopo l'inserimento dell'ultimo punteggio. La pagina ricontrolla ogni 15 minuti."
+      },
+      "standings": {
+        "q": "Le classifiche generali hanno smesso di muoversi ma i punteggi delle manche continuano ad arrivare. Perché?",
+        "a": "Il direttore ha nascosto i risultati generali, di solito prima delle ultime manche per mantenere il finale interessante. Le classifiche si congelano alla manche in cui sono state nascoste; i punteggi dei gruppi di volo continuano ad aggiornarsi. La nasconditura finisce quando il direttore la disattiva, la gara si completa o passano 24 ore."
+      },
+      "struckThrough": {
+        "q": "Cosa significa un punteggio di manche barrato?",
+        "a": "Quella manche è stata esclusa dal totale del pilota secondo le regole di eliminazione della gara. In una tabella di gruppi di volo, un punteggio barrato è un volo sostituito da un re-volo."
+      },
+      "lostInvitation": {
+        "q": "Ho perso il mio link di invito.",
+        "a": "Chiedi al tuo direttore di gara di rinviartelo. Lo stesso link continua a funzionare fino a quando il direttore non ne emette uno nuovo, quindi quello che hai nell'e-mail o nella galleria della fotocamera è ancora valido."
+      }
+    }
+  },
+  "docsCards": {
+    "external": "esterno",
+    "topics": {
+      "register": {
+        "label": "Registra un account",
+        "description": "Iscriviti o accedi attraverso l'app di gestione della gara."
+      },
+      "download": {
+        "label": "Scarica l'applicazione offline",
+        "description": "L'app per Windows per organizzare una gara senza segnale."
+      },
+      "searchContests": {
+        "label": "Cerca gare",
+        "description": "Gare attive e concluse, le più recenti per prime."
+      },
+      "gettingStarted": {
+        "description": "Crea, configura, estrai la matrice, registra i punteggi e pubblica una gara."
+      },
+      "participantScoring": {
+        "description": "Apri il tuo invito, trova la tua manche e inserisci un volo."
+      },
+      "userAccounts": {
+        "description": "Chi ne ha bisogno, chi no e come iscriversi."
+      },
+      "contestsAndScores": {
+        "description": "Cerca una gara e leggi le tre viste dei risultati."
+      },
+      "requestSupport": {
+        "description": "Domande, errori e richieste di funzionalità."
+      }
+    }
+  },
+  "support": {
+    "eyebrow": "<b>Supporto</b> · Raccontaci cosa è successo",
+    "lede1": "Domande su come organizzare una gara, difficoltà nell'inserire un punteggio, un risultato che sembra errato o un'idea.",
+    "lede2": "Leggo personalmente le richieste di supporto e rispondo quando il tempo me lo consente. Se la tua gara è in corso, contatta il tuo direttore di gara per assistenza immediata. Se hai organizzato un supporto in diretta con me in anticipo, usa il metodo di contatto che abbiamo concordato.",
+    "received": "Ricevuto",
+    "thankYou": "Grazie. La tua richiesta di supporto è stata ricevuta.",
+    "labels": {
+      "name": "Nome",
+      "email": "Indirizzo e-mail",
+      "requestType": "Tipo di richiesta",
+      "message": "Messaggio"
+    },
+    "errors": {
+      "name": "Inserisci il tuo nome.",
+      "email": "Inserisci il tuo indirizzo e-mail.",
+      "emailInvalid": "Inserisci un indirizzo e-mail usando solo lettere, numeri e simboli comuni, come name@example.com.",
+      "requestType": "Scegli un tipo di richiesta.",
+      "message": "Descrivi cosa è successo.",
+      "messageTooLong": "Mantieni il messaggio sotto i {limit} caratteri.",
+      "spamCheckRequired": "Completa la verifica antispam prima di inviare.",
+      "unconfirmed": "Non abbiamo potuto confermare che la tua richiesta sia stata consegnata. Potrebbe essere stata inviata, quindi controlla prima di inviare di nuovo.",
+      "fixErrors": "Correggi i seguenti elementi:",
+      "tryAgainIn": "Puoi riprovare tra {seconds} secondi.",
+      "secondCopy": "Inviare di nuovo può inviare una seconda copia.",
+      "retry": {
+        "captchaInvalid": "La verifica antispam non è riuscita. Completa di nuovo la verifica e reinvia.",
+        "requestTimeout": "La richiesta è scaduta. Completa di nuovo la verifica antispam e reinvia.",
+        "rateLimitedWait": "Troppe richieste. Attendi {seconds} secondi prima di riprovare.",
+        "rateLimited": "Troppe richieste. Attendi qualche minuto prima di riprovare.",
+        "payloadTooLarge": "La richiesta è troppo lunga. Accorcia il messaggio e riprova.",
+        "invalidRequest": "Controlla i campi evidenziati e riprova.",
+        "supportUnavailable": "Le richieste di supporto non sono disponibili al momento. Riprova più tardi."
+      }
+    },
+    "userTypes": {
+      "contestDirector": "Direttore di gara",
+      "participant": "Partecipante"
+    },
+    "requestTypes": {
+      "publicSiteIssue": "Problema del sito pubblico",
+      "contestManagement": "Gestione della gara",
+      "onlineScoreEntry": "Inserimento dei punteggi online",
+      "featureRequest": "Richiesta di funzionalità",
+      "userAccountInquiry": "Richiesta sul conto utente",
+      "generalInquiry": "Richiesta generale",
+      "emergencyContestIssue": "Problema urgente della gara"
+    },
+    "requestTypeHelp": {
+      "publicSiteIssue": "Gare non visualizzate, errori del sito, ecc.",
+      "contestManagement": "Domande su come organizzare gare, amministrazione, ecc.",
+      "onlineScoreEntry": "Difficoltà nell'inserire i punteggi o domande sul punteggio online.",
+      "featureRequest": "Le nuove funzionalità arrivano sempre. Aiutaci a dare forma all'applicazione!",
+      "userAccountInquiry": "Difficoltà nella registrazione, nell'accesso al sito, ecc.",
+      "generalInquiry": "Domande o commenti che non rientrano in un'altra categoria.",
+      "emergencyContestIssue": "Un problema grave nell'organizzazione di una gara o nell'inserimento dei punteggi."
+    },
+    "requestTypePlaceholder": "Scegli",
+    "requestTypeHint": "Scegli la corrispondenza più vicina; così la richiesta viene indirizzata.",
+    "userTypeLead": "Sono",
+    "userTypeOptional": "(facoltativo)",
+    "messageCount": "{count} / {limit}",
+    "spamCheck": "Verifica antispam",
+    "privacyNote": "Usiamo questi dettagli solo per rispondere alla tua richiesta. Consulta la <link>Informativa sulla privacy</link>.",
+    "sending": "Invio in corso...",
+    "submit": "Invia richiesta"
+  },
+  "contestWorkspace": {
+    "description": "Documentazione di riferimento sulla pagina dell'area di lavoro della competizione.",
+    "lede": "L'area di lavoro della competizione è la pagina su cui arrivi ogni volta che apri una competizione. Mostra a colpo d'occhio in che stato è la competizione, ti indica cosa fare dopo e contiene i comandi che la fanno avanzare, così puoi gestirla da un solo schermo.",
+    "page": {
+      "intro": "In una competizione di planeo succedono molte cose e, come dirigente, devi essere in più posti alla volta. L'area di lavoro riunisce in schede su un solo schermo le informazioni e gli strumenti che contano: cosa richiede la tua attenzione prima dell'inizio, quali manches sono state valutate e le azioni che cambiano lo stato della competizione.",
+      "columns": "Le schede occupano due colonne. La colonna principale descrive la competizione in questo momento; la colonna laterale porta i comandi della competizione e i dati della competizione. La pagina si riorganizza man mano che la competizione attraversa il suo ciclo di vita. Prima della prima manche è presente una checklist di configurazione; una volta che la competizione è in corso, viene sostituita da una lista delle cose da fare; e una scheda di avanzamento delle manche appare non appena esiste la matrice di volo.",
+      "leftRail": "A differenza del pannello sinistro, l'area di lavoro non elenca le pagine dell'app. Ogni collegamento sta accanto al fatto su cui agisce — una riga della checklist, un riquadro di manche, un elemento da fare —, così passi dal vedere qualcosa al correggerlo senza cercare dove si trova.",
+      "mainFigure": {
+        "caption": "La pagina dell'area di lavoro di una competizione in corso: le schede Prossimo passo, Inviti ai piloti, Da tenere d'occhio e Avanzamento delle manche nella colonna principale, con la scheda di stato e i comandi della competizione nella colonna laterale.",
+        "alt": "L'area di lavoro di una competizione in corso."
+      },
+      "wizard": "L'\"Assistente di nuova competizione\" ti guida nella configurazione iniziale e ti lascia sulla pagina di configurazione. Dopo, l'area di lavoro è dove arrivi ogni volta che apri la competizione — prima della prima manche, mentre è in corso e dopo che è completa."
+    },
+    "sections": {
+      "title": "Sezioni",
+      "intro": "Ogni scheda ha un compito. Ecco, partendo dall'alto della pagina."
+    },
+    "nextStep": {
+      "title": "Prossimo passo",
+      "intro": "La prima scheda della pagina determina l'unica cosa di cui la competizione ha bisogno in questo momento e offre il suo pulsante, così non devi capirlo da solo.",
+      "before": "Prima che la competizione inizi, ti guida nella configurazione in ordine: completa la configurazione, aggiungi almeno due piloti valutabili, disegna la matrice di volo, poi apri la valutazione. Se modifichi la configurazione dopo che la matrice è stata disegnata, la scheda passa a ridisegnare la matrice e ti dice cosa è cambiato dal sorteggio.",
+      "running": "Mentre la competizione è in corso, punta al gruppo da valutare dopo e apre la pagina di Valutazione su di esso. Quando tutti i punteggi sono inseriti, suggerisce di completare la competizione e, se la valutazione resta ferma per 48 ore, te lo ricorda. Una suggerimento che respingi con \"Più tardi\" resta respinto fino all'arrivo del punteggio successivo.",
+      "complete": "Dopo che la competizione è completa, la scheda punta a ciò che rimane: pubblicare i risultati o aprire i rapporti.",
+      "figure": {
+        "caption": "La scheda Prossimo passo in una competizione con più cose aperte in contemporanea; evidenzia l'unica azione che dovrebbe accadere dopo.",
+        "alt": "La scheda Prossimo passo che punta al gruppo da valutare dopo."
+      }
+    },
+    "setupChecklist": {
+      "title": "Checklist di configurazione",
+      "intro": "Mentre la competizione è ancora in configurazione, la checklist di configurazione segue le quattro cose che devono essere pronte prima della prima manche: una configurazione salvata e valida, la disciplina e la tabella di atterraggio scelte, almeno due piloti valutabili e la matrice di volo disegnata.",
+      "rows": "Ogni riga collega alla pagina che la completa, e la scheda mantiene un conteggio in corso fino a quando ogni riga obbligatoria è fatta. Le righe facoltative — numeri dei partecipanti, pubblicazione e accesso alla valutazione — appaiono quando si applicano e sono marcate come non necessarie per gestire la competizione.",
+      "figure": {
+        "caption": "La checklist di configurazione a metà della configurazione, con alcune righe obbligatorie fatte e il resto ancora aperto.",
+        "alt": "L'area di lavoro di una competizione in configurazione, con la checklist di configurazione su tre righe di quattro fatte."
+      }
+    },
+    "pilotInvitations": {
+      "title": "Inviti ai piloti",
+      "send": "Questa scheda ti permette di invitare i piloti a inserire i propri punteggi. <strong>Invia gli inviti</strong> crea un collegamento personale per ogni pilota che non ne ha ancora e lo invia via e-mail ai piloti con un indirizzo in archivio. La scheda mostra quanti piloti sono coperti e, una volta che tutti hanno un collegamento, lo stesso pulsante riinvia a tutti.",
+      "openCards": "<strong>Apri le schede dei piloti</strong> va direttamente al rapporto delle schede di valutazione dei piloti. Puoi stampare per ogni pilota una scheda di valutazione con un codice QR che lo porta al sito di autovalutazione della competizione.",
+      "callout": {
+        "label": "Accesso online richiesto",
+        "text": "L'invio degli inviti e i collegamenti con codice QR al sito di autovalutazione richiedono una connessione a Internet. Senza di essa, il pulsante di invio non è disponibile e lo indica. I collegamenti già emessi si continuano a stampare."
+      },
+      "figure": {
+        "caption": "La scheda degli inviti ai piloti che mostra quanti piloti hanno un collegamento, con i pulsanti Invia e Apri le schede dei piloti.",
+        "alt": "La scheda degli inviti ai piloti con i suoi pulsanti Invia e Apri le schede dei piloti."
+      }
+    },
+    "needsAttention": {
+      "title": "Da tenere d'occhio",
+      "intro": "Mentre la competizione è in corso, questa scheda elenca ciò che richiede uno sguardo — per ora, i gruppi con punteggi mancanti. Ogni riga collega alla pagina di Valutazione sulla manche con il vuoto, così lo correggi in un passo. Quando la lista è vuota, la scheda lo dice: ogni manche terminata ha tutti i suoi punteggi.",
+      "finished": "Una manche conta come terminata una volta che una manche successiva ha un punteggio. Fino ad allora, i vuoti nella manche in corso sono normali — piloti che hanno appena atterrato potrebbero non aver ancora inserito —, quindi la scheda di avanzamento delle manche li annota invece di questa lista.",
+      "complete": "Se ci sono ancora elementi aperti dopo che la competizione è completa, la stessa scheda torna alla pagina perché nulla si perda.",
+      "figure": {
+        "caption": "La scheda Da tenere d'occhio che elenca le manche con punteggi mancanti.",
+        "alt": "La scheda Da tenere d'occhio che elenca punteggi mancanti in una manche terminata."
+      }
+    },
+    "roundProgress": {
+      "title": "Avanzamento delle manche",
+      "body": "Una volta che esiste la matrice di volo, la scheda di avanzamento delle manche mostra ogni manche della competizione e quanto è avanzata la sua valutazione. Toccare una manche apre la pagina di Valutazione su quella manche.",
+      "figure": {
+        "caption": "La scheda di avanzamento delle manche di una competizione in corso, un riquadro per manche.",
+        "alt": "La scheda di avanzamento delle manche con un riquadro per manche."
+      }
+    },
+    "contestControls": {
+      "title": "Comandi della competizione",
+      "intro": "La colonna laterale inizia con la scheda di stato e le schede di comando. La scheda di stato elenca i valori di stato della competizione — ciclo di vita, valutazione dei partecipanti, amministrazione, pubblicazione, nascondimento dei risultati e l'archivio locale —, ciascuno con la propria etichetta, così nessuno deve essere indovinato da un altro. I valori di stato nell'intestazione dell'app funzionano allo stesso modo: su questa pagina scorrono al comando corrispondente e lo evidenziano; da qualsiasi altra pagina della competizione aprono l'area di lavoro su quel comando.",
+      "actions": "Le schede di comando sono le azioni di stato della competizione, nell'ordine in cui la pagina le mostra mentre è in corso:",
+      "lifecycle": "<strong>Ciclo di vita.</strong> La fase in cui è la competizione, da Creata a Completata, e il pulsante che la cambia. Una competizione inizia a correre con il suo primo punteggio ufficiale e, mentre è in corso, la scheda offre <strong>Completa la competizione</strong>. Prima di completare, mostra ciò che è ancora aperto — punteggi mancanti e manche non volate —, e completare chiude la valutazione dei partecipanti.",
+      "participantScoring": "<strong>Valutazione dei partecipanti.</strong> Apre o chiude l'accesso che permette a piloti e aiutanti di inserire i propri punteggi tramite l'app di autovalutazione. È indipendente dal ciclo di vita, così puoi chiuderla mentre la competizione è ancora in corso.",
+      "overallResults": "<strong>Risultati complessivi.</strong> Mostra o nasconde i punteggi complessivi e la classifica nei risultati pubblicati. Il nascondimento è a tempo limitato: la scheda mostra quanto dura e torna di suo visibile quando termina.",
+      "administration": "<strong>Amministrazione.</strong> Blocca o sblocca l'amministrazione. Bloccare impedisce modifiche a configurazione, partecipanti, matrice e punteggi — una protezione contro modifiche accidentali in una competizione grande —, e la conferma nomina cosa il blocco bloccherà.",
+      "publication": "<strong>Pubblicazione.</strong> Mostra come è pubblicata la competizione e quando è stata pubblicata l'ultima volta, insieme alla politica di aggiornamento pubblico. Offre le azioni Pubblica e Visibilità, e un collegamento alla pagina di configurazione per cambiare la politica.",
+      "archive": "<strong>Archivio.</strong> Allontana la copia locale dei dati della competizione su questa installazione, senza cancellarla.",
+      "callout": {
+        "text": "L'azione di archivio non è ancora disponibile, quindi il pulsante sulla scheda è disabilitato fino al suo arrivo."
+      },
+      "figure": {
+        "caption": "La scheda di stato e le schede di comando della competizione nella colonna laterale.",
+        "alt": "La scheda di stato e le schede di comando della competizione."
+      }
+    },
+    "contestFacts": {
+      "title": "Dati della competizione",
+      "body": "Sotto i comandi, la scheda dei dati della competizione mantiene a schermo i dettagli identificativi della competizione — date, fuso orario, ospitante e luogo —, come riferimento rapido mentre lavori."
+    },
+    "recentActivity": {
+      "title": "Attività recente",
+      "body": "La scheda di attività recente mostra gli ultimi cambiamenti della competizione e da dove provengono, con un collegamento alla pagina di attività completa per la storia completa."
+    },
+    "completedCallout": {
+      "label": "Competizioni completate",
+      "text": "Quando una competizione è completa, l'area di lavoro diventa di sola lettura. Le schede restano sulla pagina come riferimento, e le azioni rimanenti sono le correzioni di punteggio autorizzate e la pubblicazione."
+    },
+    "keepReading": {
+      "body": "L'area di lavoro ti collega alla maggior parte del lavoro, ma queste guide vanno più a fondo: <advancedConfiguration>Configurazione avanzata della competizione</advancedConfiguration> per le impostazioni che la checklist verifica, <matrix>Matrice della competizione</matrix> per disegnare la matrice di volo, <scoring>Valutazione</scoring> per inserire e rivedere i punteggi, e <helpScore>Aiutami a inserire il mio punteggio</helpScore> per la parte del pilota nell'inserire un volo."
+    }
+  },
+  "gettingStartedContests": {
+    "lede": "La creazione di una competizione viene eseguita tramite un assistente. È un processo guidato che la porta dal suo nome e dalle date a uno stato quasi pronto per essere eseguita. Ogni modifica viene salvata automaticamente come bozza sul tuo account, quindi uscire dall'assistente e tornare conserva il tuo lavoro. La competizione viene creata non pubblicata e diventa utilizzabile una volta disegnata la matrice.",
+    "mainPage": {
+      "title": "La pagina principale",
+      "intro": "Accedi all’<app>app di gestione delle competizioni</app>. La pagina delle Competizioni elenca le tue competizioni accanto a un pannello di dettaglio. Su una pagina vuota, <strong>Crea competizione</strong> è l'azione della pagina; una volta che hai delle competizioni, è il pulsante del pannello. I pulsanti di importazione importano una competizione esistente da un file.",
+      "figure": {
+        "caption": "Pagina principale delle competizioni",
+        "alt": "L'elenco delle competizioni dalla pagina iniziale."
+      }
+    },
+    "step1": {
+      "title": "1. Dettagli e fonte di copia",
+      "body1": "Dà alla competizione un nome e indica dove si tiene. Il luogo è importante, poiché fa sapere ai piloti dove si tiene la competizione. Poi, imposta le date di inizio e fine (selezionando la data di inizio viene suggerita la data di fine). Per le competizioni di un solo giorno, imposta la stessa data di inizio e fine. Fornisci poi la città, la regione e il paese. Questi valori sono facoltativi, ma aiutano gli spettatori a trovare la tua competizione sul sito pubblico. Infine, fornisci il fuso orario, che per impostazione predefinita viene dedotto dal paese. Questo assicura che tutti gli orari della competizione siano interpretati correttamente in base all'ora locale.",
+      "body2": "Facoltativamente, inizia da una competizione precedente — la tua o una pubblicata quando sei online — in uno di quattro modi di copia: non copiare, copiare solo la configurazione, copiare la configurazione e tutti i piloti, o copiare la configurazione e i piloti selezionati, ad esempio per un fly-off.",
+      "figures": {
+        "caption": "Passo 1 dell'assistente — Dettagli della competizione e fonte di copia",
+        "empty": {
+          "alt": "Pagina dell'assistente dei dettagli e della fonte di copia vuota.",
+          "caption": "Dettagli e fonte di copia."
+        },
+        "completed": {
+          "alt": "Pagina dell'assistente dei dettagli e della fonte di copia completata.",
+          "caption": "Dettagli e fonte di copia - Completato"
+        },
+        "errors": {
+          "alt": "Pagina dell'assistente dei dettagli e della fonte di copia con errori di validazione.",
+          "caption": "Dettagli e fonte di copia - Campi obbligatori"
+        }
+      }
+    },
+    "step2": {
+      "title": "2. Disciplina",
+      "intro": "Scegli una tra ALES, F3J, F5J o Durata termica. La disciplina imposta l'attività predefinita, il tempo di lavoro, il bonus di atterraggio e le regole di valutazione. Prendendo F5J come esempio: un tempo di lavoro di 600 secondi, un punto al secondo, punteggi di gruppo normalizzati arrotondati a una decimale e la penalità per altezza di lancio.",
+      "defaults": "Questi sono valori predefiniti iniziali; puoi sovrascriverli nella pagina di configurazione della competizione. Cambiare la disciplina in seguito ti avvisa che le impostazioni di valutazione vengono ripristinate.",
+      "note": "La versione attuale del software di competizione supporta solo F5J in questo momento.",
+      "figure": {
+        "caption": "Passo 2, seleziona la disciplina della competizione",
+        "alt": "La pagina di selezione della disciplina della competizione."
+      }
+    },
+    "step3": {
+      "title": "3. Opzioni dei partecipanti",
+      "intro": "Attiva solo ciò di cui questa competizione ha bisogno. Ogni opzione aggiunge colonne al passaggio dei Partecipanti.",
+      "options": {
+        "teams": "<strong>Squadre.</strong> Raggruppa i piloti in squadre per un punteggio di squadra e imposta quante piloti vengono contati per squadra. La protezione delle squadre diventa disponibile nelle Opzioni di sorteggio.",
+        "numbers": "<strong>Numeri dei piloti della competizione.</strong> I numeri vengono assegnati al primo sorteggio; tutto ciò mostrato prima è provvisorio.",
+        "classes": "<strong>Classi.</strong> Valuta i piloti in classi come Open o Sportsman.",
+        "roles": "<strong>Ruoli della competizione.</strong> I dirigenti della competizione possono includere persone non volanti come aiutanti, cronometristi e ufficiali. I ruoli non volanti non sono inclusi nella valutazione o nei rapporti.",
+        "models": "<strong>Modelli dei piloti.</strong> Registra i modelli che ogni pilota vola."
+      },
+      "figures": {
+        "caption": "Passo 3 dell'assistente — Opzioni dei partecipanti",
+        "options": {
+          "alt": "Pagina delle opzioni dei partecipanti.",
+          "caption": "La pagina delle Opzioni dei partecipanti mostra le opzioni aggiuntive da attivare per i partecipanti della competizione."
+        },
+        "teams": {
+          "alt": "Opzione squadre attivata nella pagina dell'assistente delle opzioni dei partecipanti.",
+          "caption": "L'opzione Squadre è attivata, mostrando campi aggiuntivi per la configurazione della squadra."
+        },
+        "numbers": {
+          "alt": "Opzione numeri dei piloti della competizione attivata nella pagina dell'assistente delle opzioni dei partecipanti.",
+          "caption": "L'opzione numeri dei piloti della competizione è attivata. Sono numeri solo di visualizzazione che compariranno accanto ai piloti nel software e nei rapporti."
+        },
+        "other": {
+          "alt": "Opzioni aggiuntive nella pagina dell'assistente delle opzioni dei partecipanti.",
+          "caption": "Le opzioni aggiuntive sono il tracciamento delle classi dei piloti, l'attivazione dei ruoli per i partecipanti non volanti e la registrazione dei modelli dei piloti."
+        }
+      }
+    },
+    "step4": {
+      "title": "4. Partecipanti",
+      "search": "Usa l'e-mail, il nome, l'ID nazionale (numero AMA) o l'ID FAI di un pilota per cercare nel tuo elenco dei piloti. Fuori rete, l'applicazione cercherà i piloti inseriti da te. Connesso a Internet, cercherà nell'elenco online. <em>Alcuni piloti potrebbero non essere ricercabili per e-mail. Quando i piloti creano un account, possono scegliere di non condividere queste informazioni.</em>",
+      "selections": "Le selezioni effettuate nella pagina delle <strong>opzioni dei partecipanti</strong> influenzeranno come i partecipanti vengono configurati e mostrati nella competizione.",
+      "items": {
+        "roles": "<strong>Ruoli:</strong> I partecipanti avranno per impostazione predefinita il ruolo \"Pilota\". Puoi cambiarli in un ruolo non volante se necessario.",
+        "classes": "<strong>Classi:</strong> Assegna i partecipanti a una classe se questa opzione è attivata. È obbligatorio prima di passare al passaggio successivo.",
+        "teams": "<strong>Squadre:</strong> Puoi assegnare i partecipanti a una squadra se lo desideri. Non tutti i partecipanti devono essere in una squadra. Questo si applica agli ufficiali e ai cronometristi."
+      },
+      "assign": "Le classi e le squadre vengono assegnate digitando o selezionando un valore. La prima volta che si inserisce una classe o una squadra, viene creata e resa disponibile per la selezione futura (solo per questa competizione). Quando selezioni la casella di ruolo o di squadra di un altro pilota, appare un elenco a discesa con un elenco di valori inseriti in precedenza. Continua a digitare per filtrare l'elenco o per inserire un nuovo valore. Seleziona l'opzione crea per aggiungerla all'elenco.",
+      "figures": {
+        "caption": "Passo 4 dell'assistente — Partecipanti",
+        "list": {
+          "alt": "Pagina dei partecipanti.",
+          "caption": "La pagina dei Partecipanti mostra l'elenco dei partecipanti della competizione e permette di aggiungerli o modificarli."
+        },
+        "errors": {
+          "alt": "Errori mostrati nella pagina dell'assistente dei partecipanti.",
+          "caption": "Vengono mostrati errori per i partecipanti che richiedono attenzione prima di procedere."
+        },
+        "completed": {
+          "alt": "Pagina dell'assistente dei partecipanti completata.",
+          "caption": "La pagina dei Partecipanti, completata e pronta per passare al passaggio successivo."
+        }
+      }
+    },
+    "step5": {
+      "title": "5. Valutazione e pubblicazione",
+      "intro": "Il passaggio di valutazione e pubblicazione ti consente di configurare come i punteggi vengono calcolati e mostrati, nonché quando diventano ufficiali. Le impostazioni di questa pagina sono guidate dalla disciplina selezionata. Un'icona indicherà un valore che è stato modificato da un valore predefinito. Inoltre, viene mostrato il valore predefinito se desideri annullare la tua modifica.",
+      "calculate": "RC Soar Score calcola i punteggi dai valori grezzi inseriti da te o dai partecipanti. Modificare le impostazioni di valutazione influisce solo su come viene calcolato e mostrato il punteggio finale della manche.",
+      "choices": "Poi, le scelte che influiscono su ciò che vedono i piloti: se possono inserire i propri punteggi, se possono richiedere una revisione del punteggio, quando il sito pubblico si aggiorna e quando i punteggi diventano ufficiali. La competizione viene creata non pubblicata.",
+      "figures": {
+        "caption": "Passo 5 dell'assistente — Valutazione e pubblicazione",
+        "scoring": {
+          "alt": "Pagina di valutazione e pubblicazione.",
+          "caption": "La pagina di Valutazione e pubblicazione consente di configurare come i punteggi vengono calcolati e mostrati, nonché quando diventano ufficiali."
+        },
+        "changes": {
+          "alt": "Modifiche ai valori predefiniti della disciplina.",
+          "caption": "Le modifiche alle impostazioni di valutazione che differiscono dai valori predefiniti della disciplina sono indicate da un'icona e viene mostrato il valore predefinito come riferimento."
+        },
+        "publication": {
+          "alt": "Le impostazioni di pubblicazione.",
+          "caption": "Le impostazioni di pubblicazione consentono di configurare quando i punteggi sono considerati ufficiali e quando i risultati vengono pubblicati per gli spettatori."
+        }
+      },
+      "defaultsNote": "I valori predefiniti della disciplina provengono dalle regole FAI o dalle regole AMA. Le future versioni del software consentiranno di creare valori predefiniti della disciplina personalizzati.",
+      "reviewNote": "Le richieste di revisione del punteggio consentono ai piloti di richiedere una revisione di un punteggio che ritengono errato. Questa funzione non è ancora completamente implementata."
+    },
+    "step6": {
+      "title": "6. Opzioni di sorteggio",
+      "intro": "L'ultima pagina di impostazioni copre le opzioni di sorteggio della competizione. La matrice non è ancora stata disegnata. Queste impostazioni determinano come il sorteggio verrà strutturato una volta generato.",
+      "body": "Scegli un sorteggio individuale o con semina — mutualmente esclusivo con la protezione delle squadre — e i gruppi per manche. Cambiare il numero di gruppi aggiorna il calcolo dei piloti per gruppo e ti mostra un'anteprima in tempo reale. È richiesto un minimo di due piloti valutabili per gruppo. Il numero di manche preliminari viene specificato anche qui. Se ne possono aggiungere altri più tardi.",
+      "lanes": "La competizione può anche essere configurata per fornire assegnazioni di corsia ai piloti. Questo può essere attivato selezionando l'opzione \"Casuale\". La protezione delle squadre può essere attivata se vengono usate squadre <strong>e</strong> non viene selezionato il sorteggio con semina individuale <strong>non</strong>. Il volo in successione, in cui un pilota vola nell'ultimo gruppo di una manche e nel primo della successiva, può essere disattivato qui.",
+      "figures": {
+        "caption": "Passo 6 dell'assistente — Opzioni di sorteggio",
+        "options": {
+          "alt": "Pagina delle opzioni di sorteggio.",
+          "caption": "La pagina delle Opzioni di sorteggio consente di configurare come il sorteggio della competizione verrà strutturato una volta generato."
+        },
+        "teamProtection": {
+          "alt": "Impostazioni di protezione delle squadre.",
+          "caption": "Le impostazioni di protezione delle squadre consentono di configurare come le squadre vengono protette nel sorteggio, assicurando che i membri della squadra non vengano messi nello stesso gruppo quando si applica."
+        },
+        "seeded": {
+          "alt": "Impostazioni del sorteggio individuale con semina.",
+          "caption": "Le impostazioni del sorteggio individuale con semina usano un numero di manche preliminari, specificate qui per impostare la semina del sorteggio della competizione."
+        }
+      }
+    },
+    "step7": {
+      "title": "7. Riepilogo e creazione",
+      "review": "L'ultima pagina ti consente di rivedere la configurazione della tua competizione. Fare clic sui collegamenti \"Modifica\" torna a quel passaggio specifico per modificarlo. Se ci sono errori, vengono evidenziati e i problemi collegano a ciò che va corretto.",
+      "create": "Una volta soddisfatto della configurazione, fai clic su <strong>Crea competizione</strong> per finalizzare e aprire la pagina di configurazione della competizione.",
+      "figure": {
+        "caption": "Passo 7, riepilogo e creazione",
+        "alt": "La pagina di riepilogo e creazione."
+      }
+    },
+    "windows": {
+      "title": "L'applicazione Windows",
+      "intro": "Le competizioni di planeo a radiocontrollo si svolgono spesso in campi di volo senza o con scarsa connessione a Internet. L'applicazione Windows è la stessa app di competizione che gira sul tuo portatile con la sua copia dei dati. Ogni passaggio sopra funziona esattamente uguale senza alcuna connessione.",
+      "installTitle": "Installazione",
+      "install": {
+        "download": "Scarica l'ultimo zip dalla <releases>pagina delle release</releases>. È un zip, non un file di installazione, e non è ancora firmato.",
+        "unzip": "Scomprimilo in qualsiasi luogo tranne che in Program Files ed esegui l'applicazione.",
+        "smartScreen": "Se SmartScreen di Windows ti avverte, scegli <strong>Maggiori informazioni</strong>, poi <strong>Esegui comunque</strong>.",
+        "offline": "Scegli <strong>Continua offline</strong> nella prima schermata, o accedi se hai un account e una connessione."
+      },
+      "saveNote": "Le competizioni vengono salvate in un database nel tuo profilo utente di Windows, non accanto al programma, quindi sostituire la cartella scompresessa con una build più recente le conserva. Esegui il backup copiando quella cartella mentre l'app è chiusa.",
+      "workflowTitle": "Flusso di lavoro offline della competizione",
+      "workflowIntro": "Puoi usare questo flusso quando non c'è una connessione a Internet affidabile nel campo di volo. Un'altra opzione è usare un hotspot cellulare per fornire una connettività temporanea.",
+      "workflow": {
+        "one": "Crea una competizione online o offline come descritto sopra. Assicurati che venga sincronizzata con il server.",
+        "two": "Completa la configurazione della competizione e crea la tua matrice.",
+        "three": "Stampa i rapporti e le schede di valutazione dei piloti richiesti.",
+        "four": "Apri la valutazione e invia le invitazioni di autovalutazione ai piloti.",
+        "five": "Rivolgiti al campo e svolgi la competizione come pianificato.",
+        "six": "Dopo la competizione, sincronizza le modifiche residue con il server quando è disponibile una connessione."
+      },
+      "mikeNote": "Sono Mike, di solito configuro tutto e mi sincronizzo sul campo con l'hotspot del mio cellulare. Dopo che le invitazioni sono state inviate e la valutazione è aperta, spengo il mio hotspot e lascio correre la competizione. Quando è il momento di sincronizzare, riattivo l'hotspot e faccio sincronizzare i dati dell'app in modo da poter presentare i risultati.",
+      "differentTitle": "Cosa è diverso offline",
+      "different": {
+        "localFirst": "<strong>Locale prima.</strong> Ogni modifica viene salvata subito sul portatile. Quando è disponibile una connessione, l'app si sincronizza con il tuo account come backup; senza, mette le modifiche in coda e le invia alla prossima connessione.",
+        "selfScoring": "<strong>L'autovalutazione dei piloti richiede internet.</strong> I piloti inseriscono i punteggi tramite il servizio online, quindi una competizione totalmente offline viene valutata dal dirigente o da un ufficiale nella pagina di Valutazione.",
+        "publishing": "<strong>La pubblicazione richiede una connessione,</strong> ma non un account. Un dirigente senza un account conferma un indirizzo e-mail con un codice e può poi pubblicare. Pubblica dal campo quando hai un segnale, o da casa dopo.",
+        "syncPage": "<strong>Pagina di sincronizzazione.</strong> La pagina di Sincronizzazione di una competizione elenca le modifiche in sospeso e i conflitti da decidere."
+      }
+    },
+    "keepReading": {
+      "body": "<advancedConfiguration>Configurazione avanzata della competizione</advancedConfiguration> è la lettura successiva: disegnare la matrice, valutare e pubblicare."
+    }
+  },
+  "contestMatrix": {
+    "description": "Documentazione di riferimento della pagina matrice di gara.",
+    "lede": "La matrice è il calendario di volo della tua gara. In ogni turno divide i tuoi piloti in classifica in gruppi che volano insieme. La pagina matrice è dove disegni quel calendario per la prima volta, controlli quanto è equo il sorteggio, aggiungi turni man mano che la gara cresce, ricalcoli i turni ancora non classificati e sposti un pilota quando le regole lo permettono.",
+    "page": {
+      "body": "La pagina ha due stati, determinati dal fatto che la matrice sia già stata disegnata. Fino a che non la disegni, mostra uno stato vuoto e il modulo del primo sorteggio. Una volta che esiste una matrice, il modulo scompare e la pagina serve soprattutto alla lettura: la griglia, il riepilogo di correttezza e le azioni per aggiungere o ricalcolare i turni."
+    },
+    "drawing": {
+      "title": "Disegnare la prima matrice",
+      "intro": "Fino a che la matrice non viene disegnata, la pagina mostra il modulo di sorteggio. Fornisci due numeri: il numero di turni e i gruppi per turno. Entrambi sono precompilati con i valori che hai impostato nelle opzioni di sorteggio della \"Guida per la nuova gara\" o nella pagina di configurazione, e una nota sotto ogni campo indica da dove proviene il valore, ad esempio \"Dalla configurazione della gara: 6 turni\".",
+      "prefilled": "I valori precompilati sono valori di pianificazione, non fissi. Puoi modificare entrambi i campi; una volta che un campo differisce dal valore suggerito, la nota cambia e offre di reimpostarlo.",
+      "sizes": "Sotto il campo dei gruppi, il modulo mostra le dimensioni risultanti dei gruppi, ad esempio \"3 gruppi: 7, 7, 6 piloti\". Avvisa quando un gruppo avrebbe meno di due piloti. Se la protezione della squadra è attiva, mostra anche il numero minimo di gruppi.",
+      "figures": {
+        "caption": "La pagina matrice prima di qualsiasi sorteggio effettuato.",
+        "notDrawn": {
+          "alt": "Il modulo del primo sorteggio.",
+          "caption": "Il modulo prima di qualsiasi sorteggio effettuato."
+        },
+        "prefilled": {
+          "alt": "Il modulo del primo sorteggio con valori precompilati.",
+          "caption": "Il modulo con valori precompilati."
+        }
+      },
+      "settingsIntro": "Le impostazioni provenienti dalla configurazione della gara sono mostrate in sola lettura, ciascuna con un link per modificarla in Configurazione:",
+      "settings": {
+        "teamProtection": "Protezione della squadra (attiva o disattiva)",
+        "drawMode": "Modalità di sorteggio (Uomo contro uomo o Uomo contro uomo con seed)",
+        "backToBack": "Voli consecutivi (consentiti o evitati)",
+        "laneMode": "Modalità delle corsie (nessuna o casuale)",
+        "pilotsInDraw": "Piloti nel sorteggio (solo piloti in classifica, esclusi i non volanti)",
+        "configRevision": "La revisione della configurazione"
+      },
+      "seeded": "In una gara con seed, i turni preliminari vengono disegnati per primi. I turni con seed arrivano dopo, uno alla volta, dalla classifica preliminare; la pagina mostra una riga di stato che indica quanti voli preliminari hanno ancora bisogno di un punteggio prima che il successivo turno con seed possa essere disegnato.",
+      "advanced": "La sezione <strong>Avanzate</strong> è di default collassata. Contiene il seed casuale (lascialo vuoto e il server ne sceglie uno; lo stesso seed con le stesse impostazioni dà sempre la stessa matrice), i tentativi per turno (raggruppamenti che il server prova; più tentativi possono migliorare la correttezza) e il numero di seed (iniziazioni indipendenti che il server esegue, mantenendo il risultato più corretto).",
+      "drawConfirm": "Premendo <strong>Estrai matrice</strong>, si apre una conferma che indica piloti, turni e gruppi, e la revisione della configurazione. I numeri pilota della gara vengono assegnati da questo sorteggio e la matrice non può essere annullata — puoi ripetere il sorteggio dei gruppi per le manche senza punteggio.",
+      "confirmFigure": {
+        "caption": "La finestra di conferma prima del primo sorteggio della matrice.",
+        "alt": "La finestra di conferma del sorteggio della matrice."
+      },
+      "fail": "Un sorteggio che fallisce non modifica mai la pagina e non perde mai i tuoi valori. Se il server rifiuta le impostazioni, il messaggio viene mostrato nel modulo; se il server non è raggiungibile, o la gara è cambiata nel frattempo, un banner offre di riprovare o di ricaricare.",
+      "notAllowed": "Quando un sorteggio non è consentito, il modulo resta visibile ma disabilitato, con la motivazione accanto al pulsante: la gara è bloccata, la gara è completata, ci sono meno di due piloti in classifica, o la configurazione ha un problema (indicato, con un link per correggerlo)."
+    },
+    "grid": {
+      "title": "La griglia della matrice",
+      "grid": "Una volta disegnata, la pagina mostra la matrice come una griglia: una colonna per turno, con i gruppi di quel turno impilati nella colonna e la dimensione di ogni gruppo nel suo intestazione. Ogni pilota in classifica appare esattamente una volta per turno; i partecipanti non volanti non appaiono mai.",
+      "rows": "Ogni riga pilota mostra il numero pilota, il badge della squadra, il nome e la corsia quando la modalità delle corsie è casuale. Le squadre sono marcate con un colore e un badge con lettera; dalla tredicesima squadra in poi i marcatori sono contornati per mantenere le lettere leggibili.",
+      "headings": "Ogni intestazione di turno mostra lo stato del turno con un'icona e del testo — non volato, in corso, classificato o annullato — più una verifica che ogni pilota in classifica vola esattamente una volta in quel turno. Un turno bloccato mostra un'icona di lucchetto, e un turno dopo il quale un punteggio di turno viene scartato è marcato con un indicatore di scarto."
+    },
+    "inspecting": {
+      "title": "Ispezionare il sorteggio",
+      "highlight": {
+        "title": "Evidenzia pilota",
+        "body": "Selezionare un pilota — toccare o cliccare sulla sua riga, o usare la tastiera — evidenzia ogni sua apparizione durante la gara. Accanto alla griglia si apre un pannello (sotto su uno schermo stretto) che mostra in quale turno vola il pilota, gli avversari elencati per frequenza di incontro (le ripetizioni sono marcate) e i piloti che il pilota selezionato non incontra mai. Questa ultima lista è il modo per trovare buchi nel sorteggio. Seleziona di nuovo il pilota o premi Esc per rimuovere l'evidenziazione.",
+        "figure": {
+          "caption": "Un pilota selezionato mostra quante volte vola contro altri piloti durante la gara.",
+          "alt": "Il pilota selezionato visto nella matrice."
+        }
+      },
+      "findFilter": {
+        "title": "Cerca e filtra",
+        "search": "La barra di ricerca trova un pilota per nome o numero. Indica quanti piloti corrispondono, e il pulsante <strong>Vai al primo</strong> fa scorrere la griglia al primo corrispondente. Quando nulla corrisponde, lo indica.",
+        "allTeams": "Il pulsante <strong>Tutte le squadre</strong> filtra la griglia su una singola squadra, così puoi vedere dove vola ogni suo membro. Il pulsante mostra la squadra su cui filtra, e un pulsante di cancellazione torna a tutte le squadre."
+      },
+      "fairness": {
+        "title": "Riepilogo di correttezza",
+        "intro": "Il riepilogo di correttezza si trova sopra la griglia e risponde alla domanda \"questo sorteggio è valido?\" a colpo d'occhio. È collassato su una singola riga finché non lo apri.",
+        "score": "Il punteggio di correttezza è un percentuale con una scala accanto: 0% è la media dei sorteggi casuali, 100% è il migliore possibile — ogni pilota vola contro ogni altro pilota esattamente lo stesso numero di volte. Un tag marca il sorteggio come buono, medio o scarso. Accanto ci sono i dati chiave:",
+        "figures": {
+          "unmet": "<strong>Avversari non incontrati</strong> — coppie di piloti che non si incontrano mai",
+          "maxRepeats": "<strong>Ripetizioni max</strong> — il maggior numero di incontri di una singola coppia",
+          "laneUniformity": "<strong>Uniformità delle corsie</strong> — quanto le corsie sono distribuite uniformemente quando le corsie sono usate; più è basso, più è uniforme"
+        },
+        "histogram": "Un piccolo istogramma mostra quante coppie di piloti si incontrano 0, 1, 2 o 3+ volte, e la deviazione media assoluta è data come dato secondario. Aprendo <strong>Dettagli del sorteggio</strong> vengono mostrati i dati di riferimento del sorteggio: la revisione della matrice, la revisione della configurazione, l'algoritmo, il seed casuale (copiabile, per riproduire lo stesso sorteggio) e quando la matrice è stata disegnata.",
+        "callout": {
+          "label": "Fatto interessante",
+          "text": "L'algoritmo per generare il sorteggio è stato testato ripetutamente. Durante i test ho notato che per gare con 15 a 20 piloti e 3 o 4 gruppi per turno, erano necessari almeno 8 turni per garantire una distribuzione corretta degli incontri tra i piloti."
+        },
+        "figure": {
+          "caption": "Il riepilogo di correttezza espanso con il punteggio, i dati chiave e l'istogramma degli incontri",
+          "alt": "La vista della sezione intestazione espansa nella pagina matrice."
+        }
+      }
+    },
+    "addingRounds": {
+      "title": "Aggiungere turni e ricalcolare",
+      "intro": "Due azioni sono sopra la griglia: <strong>Aggiungi turni</strong> e <strong>Ricalcola turni non classificati</strong>.",
+      "addRounds": {
+        "title": "Aggiungi turni",
+        "body": "Aggiungere turni continua la matrice dopo il suo ultimo turno. I piloti che si sono già incontrati restano separati, come nel primo sorteggio, e il riepilogo di correttezza conta ogni turno. I piloti ritirati non vengono disegnati."
+      },
+      "redraw": {
+        "title": "Ricalcola turni non classificati",
+        "body": "Un ricalcolo inizia dal primo turno dopo l'ultimo con punteggi e sostituisce tutto ciò che non ha punteggio — quindi, con nulla ancora classificato, sostituisce l'intera matrice. I turni con punteggi non vengono mai toccati, e i turni precedenti restano come sono e contano ancora per chi ha incontrato chi. I turni sostituiti non possono essere ripristinati.",
+        "seed": "Ogni ricalcolo usa un nuovo seed casuale, a meno che tu non ne imposti uno in Avanzate, così un secondo ricalcolo dà un sorteggio diverso. Se inserisci meno turni di quelli non classificati, i turni in eccesso vengono rimossi. Entrambi i moduli prendono una motivazione facoltativa, conservata nello storico della matrice, e confermano cosa verrà disegnato e l'attuale revisione della matrice prima di impegnarsi.",
+        "availability": "Le azioni sono disponibili dal primo sorteggio fino a che la gara è completata. Sono anche disattivate mentre la gara è bloccata. Un ricalcolo è disattivato quando tutti i turni hanno punteggi o quando un turno o gruppo è bloccato — prima sbloccalo."
+      }
+    },
+    "moving": {
+      "title": "Spostare un pilota",
+      "intro": "A volte il sorteggio ha bisogno di una correzione manuale: un pilota atterra in un gruppo dove non dovrebbe essere, o un cambiamento dell'ultimo minuto richiede un reinsediamento. Seleziona il pilota per evidenziarlo, poi usa il menu <strong>azioni pilota</strong> sulla sua riga e scegli <strong>Sposta</strong>.",
+      "dialog": "La finestra mostra dove vola il pilota adesso e chiede un turno, un gruppo, una corsia se la gara usa le corsie, e una motivazione. La motivazione è obbligatoria e viene conservata con lo spostamento nello storico. Ogni gruppo è marcato:",
+      "groups": {
+        "recommended": "<strong>Consigliato</strong> — una scelta normale",
+        "notIdeal": "<strong>Non ideale</strong> — con la motivazione: il gruppo ha già punteggi, il turno sembra completato, o un compagno di squadra ci vola",
+        "unavailable": "Gruppi non selezionabili — il gruppo in cui il pilota vola già, un turno o gruppo bloccato, o il gruppo di un compagno mentre la protezione della squadra è attiva"
+      },
+      "moved": "Un pilota spostato mostra un badge <strong>Spostato</strong> nella griglia, e il suo pannello pilota elenca ogni spostamento con la sua motivazione. Uno spostamento rifiutato lascia la griglia invariata e la finestra aperta con ciò che hai inserito; se la matrice o la gara è cambiata nel frattempo, la finestra offre di ricaricare.",
+      "figures": {
+        "caption": "La finestra di spostamento pilota con i gruppi marcati consigliati, non ideali o non disponibili",
+        "withoutScore": {
+          "alt": "La finestra di spostamento pilota senza punteggio.",
+          "caption": "Questo pilota può essere spostato perché non ha un punteggio inserito per questo turno."
+        },
+        "withScore": {
+          "alt": "La finestra di spostamento pilota con un punteggio inserito per il pilota.",
+          "caption": "Questo pilota ha un punteggio per questo turno, quindi lo spostamento è sconsigliato."
+        }
+      },
+      "callout": {
+        "label": "Non è il percorso di correzione",
+        "text": "Spostare un pilota il cui volo ha già un punteggio scarta quel punteggio: resta nello storico come un reset e non conta più. La finestra ti avvisa e chiede una conferma esplicita. Il metodo standard per correggere un volo classificato è correggerlo tramite la pagina di punteggio — usa uno spostamento per l'insediamento, non per correggere un volo."
+      }
+    },
+    "configChanged": {
+      "title": "Quando la configurazione cambia",
+      "body": "Se modifichi una delle impostazioni su cui un sorteggio dipende — protezione della squadra, modalità di sorteggio, modalità delle corsie o i turni preliminari —, un banner sopra la griglia elenca cosa differisce e dice che la matrice esistente non è cambiata. Nulla viene ricalcolato e nulla viene perso. Ricalcola i turni non classificati per applicare il cambiamento; i turni con punteggi mantengono il loro sorteggio. Il banner linka anche direttamente alla pagina di configurazione."
+    },
+    "keepReading": {
+      "body": "Le impostazioni su cui il sorteggio si basa — protezione della squadra, modalità di sorteggio, voli consecutivi e corsie — sono impostate in <advancedConfiguration>Configurazione avanzata della gara</advancedConfiguration>. Per chi vola nella matrice, e per aggiungere piloti dopo il sorteggio, vedi <participants>Partecipanti</participants>; per cosa significa un turno classificato per un ricalcolo, e per correggere un volo classificato invece di spostarne il pilota, vedi <scoring>Punteggio</scoring>; e per la copia stampata che affissi alla bacheca del campo, vedi la pagina <reports>Report</reports>."
+    }
+  },
+  "participants": {
+    "description": "Documentazione di riferimento della pagina partecipanti.",
+    "lede": "La pagina partecipanti è dove gestisci chi prende parte alla gara. Ruoli, classi, squadre e modelli sono tutti gestiti qui. Se un singolo pilota ha bisogno del suo link di autopunteggio, può essere inviato anche da qui.",
+    "page": {
+      "p1": "Un elenco dei partecipanti ti mostra tutti coloro che attualmente sono coinvolti nella gara, sia volanti che non volanti. Una riga di conteggio in cima alla pagina ti dice quante persone sono nella gara («12 piloti, 2 non volanti») e una seconda riga dice quali opzioni dei partecipanti sono attive, con un link per cambiarle nella pagina di configurazione. I banner appaiono appena sotto quando qualcosa richiede la tua attenzione.",
+      "p2": "La barra degli strumenti tiene il campo di ricerca a sinistra e il pulsante <strong>Aggiungi partecipante</strong> a destra. Il campo di ricerca fa due lavori: filtra l'elenco mentre digiti e offre persone che puoi aggiungere alla gara.",
+      "p3": "La barra di salvataggio è agganciata in fondo alla pagina, come quella della pagina di configurazione. Finché la gara è modificabile, è sempre visibile: mostra lo stato delle tue modifiche e tiene i pulsanti <strong>Scarta modifiche</strong> e <strong>Salva modifiche</strong>.",
+      "figure": {
+        "caption": "La pagina partecipanti con la riga di conteggio, la barra degli strumenti e l'elenco",
+        "alt": "La pagina partecipanti di una gara con piloti e aiutanti."
+      }
+    },
+    "list": {
+      "title": "L'elenco",
+      "p1": "Le colonne dipendono dalle opzioni dei partecipanti che hai attivato nella guida o nella pagina di configurazione. La colonna <strong>Nome</strong> c'è sempre; le altre appaiono solo quando la loro opzione è attiva:",
+      "pilotNo": "<strong>N. pilota</strong> — la prima colonna. Prima del sorteggio mostra un numero provvisorio («3 · provvisorio»); dopo il sorteggio, il numero assegnato dal sorteggio. Un pilota aggiunto dopo il sorteggio mostra «Non ancora piazzato» finché non viene piazzato in un gruppo.",
+      "name": "<strong>Nome</strong> — con un avatar di squadra quando le squadre sono attive. Un pilota con punteggi porta un piccolo marcatore «Ha voli» sotto il suo nome.",
+      "email": "<strong>Posta</strong> — solo uno stato: «Ha posta», «Nessuno» o «Privato». L'indirizzo stesso non viene mai mostrato in questa pagina.",
+      "role": "<strong>Ruolo</strong> — quando i ruoli sono attivi. <strong>Pilota</strong> è il predefinito; un ruolo non volante (cronometrista, aiutante, ufficiale) non riceve righe di punteggio né posti nel sorteggio, ma può comunque far parte di una squadra.",
+      "class": "<strong>Classe</strong> — quando le classi sono attive. Testo libero con suggerimenti, obbligatorio per i piloti in classifica. Un pilota senza classe viene marcato finché non viene inserita una.",
+      "team": "<strong>Squadra</strong> — quando le squadre sono attive. Scegli una squadra esistente o digita un nuovo nome, il che crea la squadra. Una squadra vuota significa che il pilota vola senza squadra.",
+      "models": "<strong>Modelli</strong> — quando i modelli dei piloti sono attivi. La cella mostra il modello o un conteggio («2 modelli»); da essa si apre una finestra per aggiungere, modificare e rimuovere i modelli del pilota.",
+      "status": "La colonna <strong>Stato</strong> chiude ogni riga con un'icona e una descrizione: <strong>Pronto</strong>, <strong>Non volante</strong>, <strong>Senza classe</strong>, <strong>Non salvato</strong> mentre una modifica aspetta, <strong>Salvataggio…</strong> mentre una riga viene salvata, <strong>Non salvato</strong> quando un salvataggio è fallito, <strong>Modificato altrove</strong> quando un altro ha modificato la stessa persona, e <strong>Aggiunto</strong> per una riga che appena si è unita alla gara.",
+      "selection": "Le righe vengono selezionate con la casella all'inizio di ogni riga; la casella dell'intestazione seleziona tutti. Finché ci sono righe selezionate, una barra di modifica in blocco appare sopra l'elenco."
+    },
+    "adding": {
+      "title": "Aggiungere partecipanti",
+      "p1": "<strong>Aggiungi partecipante</strong> apre l'editor del partecipante sopra la pagina. Registra un profilo riutilizzabile in tre sezioni:",
+      "nameContact": "<strong>Nome e contatto</strong> — nome, cognome e posta, tutti obbligatori",
+      "identification": "<strong>Identificazione</strong> — club, numero FAI e ID di organizzazione nazionale",
+      "location": "<strong>Posizione</strong> — città, stato o provincia, paese",
+      "p2": "L'editor cerca duplicati per posta prima di creare qualcosa: se qualcuno con quella posta esiste già, scegli di usare il partecipante esistente o cambiare la posta, e non viene creato un secondo record. Premendo <strong>Salva e aggiungi un altro</strong>, l'editor resta aperto per la persona successiva e può portare avanti il club e la posizione, così un gruppo di piloti di un club viene inserito rapidamente.",
+      "editorFigure": {
+        "caption": "L'editor per aggiungere un partecipante con le sezioni nome e contatto, identificazione e posizione",
+        "alt": "L'editor per aggiungere un partecipante."
+      },
+      "p3": "Salvare aggiunge la persona alla gara immediatamente ed evidenzia la sua nuova riga. Se i ruoli sono attivi, o il sorteggio è già stato fatto, una conferma prima chiede quale ruolo assume la persona.",
+      "afterDrawTitle": "Aggiungere dopo il sorteggio",
+      "p4": "Un pilota aggiunto dopo il sorteggio è un'iscrizione tardiva. La conferma lo dice: entra nella gara ma non è ancora nella matrice. Quando non sono stati inseriti punteggi, l'app offre poi di ridisegnare la matrice con lui dentro in modo che il sorteggio resti equo. Se mantieni la matrice così com'è, il pilota viene piazzato nell'ultimo gruppo di ogni turno che può accoglierlo.",
+      "p5": "Dopo il piazzamento, un banner riporta il risultato: che il pilota è in ogni turno, o in quali turni non è e perché, con un link alla pagina matrice. Se un turno già classificato non aveva spazio, quel volo viene inserito come zero e può essere corretto nella pagina di punteggio se necessario.",
+      "lateFigure": {
+        "caption": "La conferma di aggiunta tardiva mostrata quando si aggiunge un pilota dopo il sorteggio",
+        "alt": "La conferma di aggiunta dopo il sorteggio."
+      },
+      "p6": "Se un'aggiunta fallisce, un banner nomina la persona e il motivo. Quando i gruppi non hanno spazio per loro, offre di aprire la pagina matrice; altrimenti offre di riprovare, e un nuovo tentativo non può aggiungere la persona due volte."
+    },
+    "finding": {
+      "title": "Trovare persone da aggiungere",
+      "p1": "Il campo di ricerca nella barra degli strumenti è anche un controllo di aggiunta. Mentre digiti un nome o una posta, filtra l'elenco e, nello stesso campo, offre persone che puoi aggiungere. Una riga sotto il campo dice cosa sta cercando: i tuoi profili salvati e — mentre sei online — il directory dei piloti, che coincide per posta esatta, numero FAI o ID di organizzazione nazionale.",
+      "p2": "Ogni risultato è marcato dalla sua origine: <strong>Directory</strong> per la scheda di un pilota elencato, <strong>I tuoi profili</strong> per uno che già conservi, o <strong>Già in questa gara</strong>, che non può essere selezionato di nuovo — una persona partecipa al massimo una volta. Scegliendo un risultato del directory, i dettagli del pilota vengono copiati nei tuoi profili e quella copia viene aggiunta alla gara.",
+      "p3": "Il pulsante della lente cerca il testo digitato nel directory per posta esatta, numero FAI o ID di organizzazione nazionale; è disponibile solo mentre sei online.",
+      "figure": {
+        "caption": "Il campo di ricerca con risultati corrispondenti dai tuoi profili salvati",
+        "alt": "La ricerca dei partecipanti con profili salvati corrispondenti."
+      }
+    },
+    "editing": {
+      "title": "Modificare e salvare",
+      "p1": "Le celle di ruolo, classe e squadra vengono modificate in loco nella riga: ruolo come un selettore, classe come testo libero con suggerimenti, e squadra come un elenco in cui puoi anche creare una nuova squadra. Il nome e la posta non vengono modificati qui — provengono dal profilo riutilizzabile della persona, e cambiarli in una gara li cambierebbe ovunque.",
+      "p2": "Le modifiche aspettano dietro la barra di salvataggio. Mentre una qualsiasi riga è cambiata, la barra mostra <strong>Modifiche non salvate per N partecipanti</strong> con la nota che ogni partecipante si salva da solo, e il pulsante <strong>Salva modifiche</strong> diventa attivo. Con nulla di cambiato mostra <strong>Nessuna modifica da salvare.</strong>; se una riga ha un problema mostra <strong>Correggi N righe prima di salvare.</strong> con un link <strong>Mostra riga</strong>.",
+      "p3": "Salvare invia ogni riga cambiata da sola. Una riga che fallisce mantiene tutti i valori che hai digitato, mostra il messaggio del server sotto e viene nominata in un riepilogo sopra la barra di salvataggio con un link di ritorno alla riga; le altre righe si salvano comunque. Se un altro ha modificato lo stesso partecipante nel frattempo, la riga mostra <strong>Modificato altrove</strong> e la barra offre <strong>Aggiorna</strong>, che ricarica quella riga e scarta le sue celle non salvate.",
+      "figure": {
+        "caption": "La barra di salvataggio con modifiche non salvate e una riga che ha fallito nel salvataggio",
+        "alt": "Una riga che ha fallito nel salvataggio, con la barra di salvataggio."
+      },
+      "p4": "Lasciare la pagina con modifiche non salvate chiede prima: <strong>Restare</strong> o <strong>Scartare e lasciare</strong>. Dopo un salvataggio che cambia ruoli o classi in una gara in corso, un banner ti ricorda che tutti i risultati verranno ricalcolati."
+    },
+    "teamClassRole": {
+      "title": "Squadra, classe e ruolo",
+      "p1": "I tre campi modificabili alimentano il sorteggio, quindi l'app è attenta con loro:",
+      "role": "<strong>Ruolo</strong> — cambiare un pilota a un ruolo non volante cancella la sua classe e, se era nel sorteggio, lo rimuove da esso. L'app chiede prima, e puoi annullare prima di salvare. Un pilota con punteggi non può essere reso non volante.",
+      "class": "<strong>Classe</strong> — mostrata con l'iniziale maiuscola e confrontata senza distinzione tra maiuscole e minuscole. Una classe mancante non blocca mai il sorteggio o la classificazione; l'app elenca i piloti interessati in un banner con un link a ogni cella.",
+      "team": "<strong>Squadra</strong> — squadre esistenti e testo libero, confrontati senza distinzione tra maiuscole e minuscole. Un nuovo nome crea la squadra; uno vuoto significa che il pilota vola senza squadra.",
+      "bulkTitle": "Modifica in blocco",
+      "bulk": "Seleziona le righe con le loro caselle e la barra di modifica in blocco prende lo spazio sopra l'elenco. Da essa imposti la squadra, la classe o il ruolo di ogni riga selezionata in un colpo, rimuovi le righe selezionate, o svuoti la selezione. La barra in blocco porta anche le azioni di invito per la selezione.",
+      "bulkFigure": {
+        "caption": "La barra di modifica in blocco su diverse righe selezionate",
+        "alt": "Tre righe selezionate con la barra di modifica in blocco."
+      },
+      "modelsTitle": "Modelli",
+      "models": "I modelli di un pilota sono un elenco, non una coppia di campi. La cella mostra il modello o un conteggio come «2 modelli», e da essa si apre una finestra per aggiungere, modificare e rimuovere i modelli. Ogni modello porta un nome e, opzionalmente, un produttore, un ID del modello e un ID della gara che puoi applicare (ad esempio un numero di serie). I modelli appartengono al profilo della persona, quindi vengono riutilizzati tra le tue gare; la riga della gara scatta un'istantanea di quelli che il pilota inserisce in questa gara. Un pilota senza modello va benissimo."
+    },
+    "removing": {
+      "title": "Rimuovere partecipanti",
+      "p1": "<strong>Rimuovi</strong> si trova nel menu <strong>azioni del partecipante</strong> di ogni riga e nella barra di modifica in blocco. Chiede prima e nomina le persone: vengono rimosse solo da questa gara, i loro profili salvati restano, e puoi aggiungerli di nuovo più tardi. Se alcuni erano nel sorteggio, i loro posti lasciano il sorteggio con loro e un banner dopo dice che il sorteggio deve essere rifatto, con un link per ridisegnarlo.",
+      "p2": "Un pilota con voli non può essere rimosso. Il rifiuto viene spiegato per persona, e il banner ti indirizza al percorso giusto: per togliere un pilota con punteggi dai risultati, lo ritiri nella pagina di punteggio.",
+      "figure": {
+        "caption": "La conferma di rimozione che nomina le persone che verranno rimosse",
+        "alt": "La conferma di rimozione che nomina il pilota da rimuovere."
+      }
+    },
+    "banners": {
+      "title": "I banner",
+      "p1": "I banner appaiono tra l'intestazione e l'elenco, ognuno con un'icona e delle parole, quando la pagina ha qualcosa da dire:",
+      "completed": "<strong>Questa gara è completata. I partecipanti non possono essere modificati.</strong> — la gara è finita e la pagina è solo di lettura.",
+      "locked": "<strong>La gestione è bloccata. Sblocca per modificare.</strong> — ruolo, classe e squadra alimentano la matrice, quindi sono spenti mentre è bloccato, insieme all'aggiunta e alla rimozione di persone. L'azione <strong>Sblocca</strong> apre il workspace della gara.",
+      "minPilots": "<strong>Aggiungi almeno 2 piloti in classifica prima del sorteggio.</strong> — prima del sorteggio, quando ci sono meno di due piloti in classifica.",
+      "smallContest": "<strong>Con meno di 3 piloti, usa 1 gruppo per turno.</strong> — il promemoria quando ci sono esattamente due piloti in classifica.",
+      "addFailed": "<strong>Non è stato possibile aggiungere [nome]</strong> — un'aggiunta che non è andata a buon fine, con il motivo e un nuovo tentativo o un link alla pagina matrice.",
+      "redraw": "<strong>Il sorteggio deve essere rifatto</strong> — persone hanno lasciato il sorteggio, rimosse o rese non volanti, senza aver fatto punteggio.",
+      "recalculated": "<strong>I risultati sono stati ricalcolati</strong> — una modifica salvata in una gara in corso che influisce sui punteggi.",
+      "inEveryRound": "<strong>[nome] è in ogni turno</strong> (o non lo è) — il risultato del piazzamento di un pilota aggiunto dopo il sorteggio.",
+      "missingClass": "Classe mancante — un avviso che elenca i piloti senza classe, ognuno con un link che salta alla cella."
+    },
+    "progress": {
+      "title": "Man mano che la gara procede",
+      "p1": "La pagina serve ogni fase della gara:",
+      "beforeDraw": "<strong>Prima del sorteggio</strong> — tutto è modificabile, i numeri dei piloti sono provvisori, e i banner del numero minimo di piloti contano qui.",
+      "running": "<strong>Dopo il sorteggio, in corso</strong> — aggiungere è ancora possibile come iscrizione tardiva; i piloti con punteggi portano un marcatore «Ha voli» e non possono essere rimossi né resi non volanti; e le rimozioni o i cambi di ruolo che lasciano il sorteggio dicono che deve essere rifatto.",
+      "locked": "<strong>Gestione bloccata</strong> — l'elenco è completamente consultabile, ma ruolo, classe, squadra, aggiunta e rimozione sono spenti mentre il blocco è attivo.",
+      "completed": "<strong>Completata</strong> — la pagina è solo di lettura: gli input diventano testo semplice e i controlli di aggiunta, rimozione, modifica e salvataggio sono andati via, ma l'elenco, la ricerca e i conteggi funzionano ancora.",
+      "lockedFigure": {
+        "caption": "Il banner «gestione bloccata» con l'azione Sblocca",
+        "alt": "La pagina partecipanti con la gestione bloccata."
+      },
+      "completedFigure": {
+        "caption": "Il banner solo di lettura su una gara completata",
+        "alt": "La pagina partecipanti di una gara completata."
+      }
+    },
+    "invitations": {
+      "title": "Inviti",
+      "p1": "I piloti possono inserire i propri punteggi nell'app di autopunteggio. La pagina partecipanti è dove puoi inviare gli inviti alla gara nell'app di autopunteggio. Il menu di ogni riga offre <strong>Invia invito</strong> e <strong>Copia URL dell'invito</strong>; la barra di modifica in blocco offre <strong>Invia inviti</strong> per ogni pilota selezionato. Solo i piloti ricevono inviti; i ruoli non volanti non vengono offerti.",
+      "p2": "Gli inviti vengono creati sul server, quindi le azioni sono spente mentre sei offline. L'invio crea il link e il codice QR per ogni pilota che non ne ha ancora e invia il link per posta ai piloti che hanno un indirizzo registrato. Il risultato ti dice quanti inviti sono stati inviati e quanti piloti hanno ricevuto posta, ed elenca chiunque non ha ricevuto posta così puoi consegnargli il link o stampare la sua scheda.",
+      "callout": {
+        "label": "Stampare le schede dei piloti",
+        "text": "Le schede stampabili con il codice QR dell'invito di ogni pilota vengono generate dalla pagina report."
+      }
+    },
+    "keepReading": {
+      "body": "Le opzioni che attivano e disattivano le colonne dell'elenco sono impostate in <advancedConfiguration>Configurazione avanzata della gara</advancedConfiguration>. Ruolo, classe e squadra alimentano il sorteggio, quindi vedi <matrix>la matrice</matrix> per cosa succede loro lì, e <scoring>Punteggio</scoring> per ritirare un pilota che ha già punteggi. Gli inviti che invii portano i piloti a <participantScoring>Aiutami a inserire il mio punteggio</participantScoring>, e le schede dei piloti stampabili provengono dalla pagina <reports>Report</reports>."
+    }
+  },
+  "reports": {
+    "description": "Come usare la pagina report nell'app della gara: i report disponibili e come aprirli, stamparli e salvarli.",
+    "lede": "La pagina report ti offre una varietà di documenti per la gara: la classifica generale, la matrice di volo, fogli di punteggio in bianco per gli ufficiali e schede di punteggio stampabili per i piloti.",
+    "page": {
+      "p1": "Scegli <strong>Report</strong> dalla barra di navigazione. Una scheda di stato in cima alla pagina riassume a partire da cosa i tuoi report sono costruiti: il ciclo di vita della gara, la revisione della matrice, la revisione della configurazione salvata e il progresso della classificazione. Ad esempio, «6 di 8 turni completamente classificati · 2 classificati parzialmente · 2 non volati». Ti dice anche lo stato che la classifica porterebbe se la producessi ora: <strong>Ufficiale</strong> o <strong>Preliminare</strong>.",
+      "p2": "Sotto la scheda di stato, ogni report è elencato come una scheda in due gruppi: <strong>Punteggio</strong> — la matrice di volo, i fogli di punteggio per piloti e ufficiali e altri documenti di punteggio — e <strong>Risultati</strong> — i report prodotti a partire da punteggi preliminari o ufficiali.",
+      "p3": "Ogni scheda dà un riassunto di una riga del report e di ciò di cui ha bisogno. I report costruiti a partire da punteggi dicono «Serve punteggio»; i documenti dicono «Niente punteggio necessario»; e ogni report ha bisogno di una matrice. Quando un report non può ancora essere prodotto, il suo pulsante <strong>Apri</strong> è disabilitato e la scheda dice il perché, con un link al posto per correggerlo: «Non sono ancora stati inseriti punteggi» indica la pagina di punteggio, e «La matrice non è ancora stata disegnata» indica la matrice. Quando un report può essere aperto ma i dati non sono definitivi, sulla scheda appare invece un avviso: la classifica nomina i punteggi ancora mancanti, e i documenti avvisano se la configurazione è cambiata da quando la matrice è stata disegnata.",
+      "callout": {
+        "label": "Dati di report offline",
+        "text": "Quando l'app di Windows è offline, i report sono costruiti a partire dai dati sul dispositivo, e la pagina lo indica."
+      },
+      "figure": {
+        "caption": "La pagina report di una gara a metà della classificazione: la striscia di origine, i due gruppi e le schede dei report",
+        "alt": "La pagina report di una gara in corso."
+      }
+    },
+    "opening": {
+      "title": "Aprire un report",
+      "p1": "Scegli <strong>Apri</strong> su una scheda. Sul web, il report si apre in una nuova scheda del browser, così l'app della gara resta disponibile mentre leggi; nell'app di Windows si apre in loco, con una freccia per tornare ai report. Se il tuo browser blocca la nuova scheda, la scheda offre di aprire il report nella finestra corrente.",
+      "p2": "Il report si apre come pagine di carta, esattamente come verranno stampate. Ogni pagina porta un intestazione e un piè di pagina ricorrenti con il titolo, il luogo e le date, lo stato dei risultati e il numero di pagina; una barra degli strumenti sopra le pagine mostra la posizione della pagina e lo zoom.",
+      "p3": "Il pannello <strong>Filtri e opzioni</strong> contiene le opzioni specifiche del report, descritte sotto, e la <strong>impostazione della pagina</strong>: la carta (Letter o A4), l'orientamento, un'anteprima di stampa e le pagine da stampare — ad esempio <strong>2–4</strong> per stampare una sezione centrale del report. Il pannello è un pannello laterale in una finestra larga, una barra di riepilogo in una media e un foglio inferiore in una stretta.",
+      "p4": "<strong>Stampa</strong> è l'azione principale, e la scorciatoia di stampa usuale (Ctrl+P, o Cmd+P su un Mac) funziona da ovunque nel report. <strong>Salva come PDF</strong> scrive un file con il nome del report e della gara. Quello che vedi è quello che viene salvato, a parte i segni che esistono solo sullo schermo; una legenda nella barra degli strumenti dice che il report si stampa come mostrato e che i segni solo di schermo sono nascosti dalla stampa.",
+      "p5": "Le opzioni che scegli vengono ricordate per il tuo account, così ogni report si apre come l'hai lasciato. I filtri possono essere reimpostati dal menu del report, e tutte le opzioni dalla scheda <strong>Opzioni del report</strong> nella pagina Impostazioni. Se i dati della gara cambiano mentre il report è aperto, appare un banner <strong>non aggiornato</strong> con un aggiornamento.",
+      "figure": {
+        "caption": "Un report aperto nel visualizzatore: le pagine di carta, la barra degli strumenti e il pannello delle opzioni con l'impostazione della pagina",
+        "alt": "Il report della matrice aperto nel visualizzatore con il pannello dei filtri e delle opzioni."
+      }
+    },
+    "scoringDocs": {
+      "title": "I documenti di punteggio",
+      "p1": "Il primo gruppo della pagina report. Questi documenti provengono dalla matrice disegnata, così sono disponibili non appena la matrice è stata disegnata — non serve punteggio.",
+      "drawMatrix": {
+        "title": "Matrice di sorteggio",
+        "p1": "Questo report mostra la matrice di sorteggio: il programma di volo per i piloti, mostrando quali piloti volano in ogni turno e gruppo. Questo documento può essere stampato e affisso al tavolo di punteggio. È anche utile per altri ufficiali della gara sulla linea di volo. Dà una risposta rapida alla domanda spesso urlata: «Chi manca!».",
+        "p2": "Il report mostra i turni uno dopo l'altro, con i gruppi di ogni turno sotto, e mostra il pilota e la squadra, il numero e la classe quando quelle opzioni sono attive. Le opzioni ti permettono di limitare il report a un intervallo di turni, passare a una disposizione <strong>compatta</strong> che mette i turni in due colonne per farne entrare di più su ogni pagina, e aggiungere informazioni aggiuntive sul pilota — club, ID FAI o ID nazionale. <em>Le informazioni aggiuntive non sono disponibili in modalità compatta.</em>",
+        "figure": {
+          "caption": "Il report della matrice di sorteggio in modalità compatta, con i turni in due colonne e i gruppi di ogni turno sotto",
+          "alt": "Il report della matrice di sorteggio in modalità compatta."
+        }
+      },
+      "scoringSheet": {
+        "title": "Foglio di punteggio",
+        "p1": "Il foglio di punteggio è il documento «Punteggio ufficiale». È simile al report «Matrice di sorteggio», mostrando il sorteggio di ogni turno e gruppo. Questo report aggiunge le celle di punteggio, con celle in bianco per gli ufficiali da scrivere i punteggi a mano.",
+        "p2": "Ogni riga pilota porta i campi per la disciplina — tempo, atterraggio, altezza dove la disciplina la registra, le bandiere per oltre 75 metri e riavvio del motore, la penalità, il re-volo e un segno convalidato — e i piloti sono elencati in ordine di corsia. Il foglio sceglie ritratto o paesaggio per far entrare le colonne.",
+        "p3": "Le opzioni ti permettono di limitare i turni, scegliere quali colonne stampare (club, squadra, numero, classe e il segno convalidato), includere i piloti ritirati e — una volta che esistono punteggi — precaricare i componenti già inseriti, così il foglio viene completato invece che iniziato da zero.",
+        "figure": {
+          "caption": "Un foglio di punteggio con le celle in bianco per gli ufficiali da riempire",
+          "alt": "Un foglio di punteggio per un turno con celle in bianco."
+        }
+      },
+      "pilotCards": {
+        "title": "Schede di punteggio dei piloti",
+        "p1": "Le schede di punteggio dei piloti sono schede da ritagliare, una per pilota, da consegnare a ogni pilota per registrare i propri punteggi. Ogni scheda porta i dettagli della gara, l'identità del pilota e un codice QR alla pagina di punteggio online del pilota quando un invito è stato inviato. <em>Il report può offrire di inviare gli inviti ancora mancanti.</em>",
+        "p2": "Le schede si stampano due o quattro per pagina — o quante ne stanno — con guide di taglio. Ogni scheda porta una tabella dei turni del pilota con i campi di punteggio per la disciplina, un campo cronometro e un segno convalidato. L'orientamento è fisso in paesaggio.",
+        "p3": "Le opzioni ti permettono di limitare i turni, includere o escludere i piloti ritirati, selezionare piloti specifici, precaricare i punteggi già inseriti, scegliere quante schede mettere su una pagina e impostare i margini di stampa.",
+        "figure": {
+          "caption": "Le schede di punteggio dei piloti, diverse per pagina con guide di taglio",
+          "alt": "Una pagina di schede di punteggio dei piloti con guide di taglio."
+        }
+      }
+    },
+    "results": {
+      "title": "I risultati",
+      "p1": "I report del secondo gruppo sono prodotti a partire dai punteggi, e sono marcati <strong>Ufficiale</strong> o <strong>Preliminare</strong> a seconda dello stato della classificazione.",
+      "overallStandings": {
+        "title": "Classifica generale",
+        "p1": "La classifica generale è il risultato della gara: il piazzamento, il totale e il punteggio di ogni turno di ogni pilota. Si stampa sotto il titolo «Risultati generali» con il nome della gara.",
+        "p2": "Ogni riga mostra il rango, il pilota e il totale, e — quando le opzioni o la gara lo chiedono — la percentuale del vincitore, il totale grezzo che include i turni eliminati, e la squadra, il numero o la classe. Segue una colonna per turno, e una colonna di penalità appare quando un pilota ha una deduzione cumulativa. I turni eliminati sono marcati, un punteggio mancante si mostra come un trattino, e un turno classificato parzialmente è notato nella sua intestazione, ad esempio «27 di 30 classificati».",
+        "p3": "Il report è marcato <strong>Ufficiale</strong> quando tutti i punteggi sono inseriti e approvati, e <strong>Preliminare</strong> finché un punteggio manca o è in attesa di approvazione; la scheda nella pagina report nomina cosa manca ancora.",
+        "p4": "Le opzioni ti permettono di limitare i turni, mostrare la percentuale del vincitore, mostrare il totale grezzo, mostrare le colonne squadra, numero e classe (quando la gara le abilita), mostrare i dettagli del volo sotto ogni punteggio di turno — tempo, atterraggio e altezza di lancio — e includere i turni classificati parzialmente.",
+        "figure": {
+          "caption": "Il report di classifica generale di una gara completata, con una colonna per ogni turno",
+          "alt": "La classifica generale ufficiale di una gara completata."
+        }
+      }
+    },
+    "keepReading": {
+      "body": "I report sono costruiti a partire da due cose che gestisci su altre pagine: la <matrix>Matrice del sorteggio</matrix> per i documenti di punteggio, e la pagina <scoring>Punteggio</scoring> per i risultati. Come un punteggio diventa ufficiale — e quali colonne, come squadra, numero e classe, vi appaiono — è impostato in <advancedConfiguration>Configurazione avanzata della gara</advancedConfiguration>, e il codice QR sulle schede di punteggio dei piloti porta a <participantScoring>Aiutami a inserire il mio punteggio</participantScoring> per il lato del pilota nell'inserire un volo."
+    }
+  },
+  "results": {
+    "search": {
+      "meta": {
+        "title": "Gare",
+        "description": "Trova una gara di planerismo a radiocomando pubblicata e segui i suoi risultati mentre arrivano."
+      },
+      "eyebrow": "<b>Risultati</b> · Gare pubblicate",
+      "summary": "<b>{count}</b> {count, plural, =1 {gara} other {gare}} {count, plural, =1 {completata o in corso} other {completate o in corso}} {frame}",
+      "frameSelected": "nel periodo selezionato",
+      "frameDefault": "negli ultimi 30 giorni",
+      "emptyTitle": "Ancora nessuna gara pubblicata",
+      "emptyWeekend": "Le gare che iniziano dopo questo fine settimana sono elencate una volta impostata una data di fine nei filtri.",
+      "emptyInvite": "Ogni gara pubblicata da un dirigente appare qui: classifiche generali, punteggi di squadra e ogni gruppo di volo, per ogni manche, aperta a tutti senza account. La prima potrebbe essere la tua.",
+      "noMatches": "Nessuna gara corrisponde a questi filtri.",
+      "loadFailed": "Impossibile caricare le gare: {message}",
+      "tryAgain": "Riprova",
+      "refresh": "Aggiorna",
+      "filters": {
+        "label": "Filtri",
+        "name": "Nome",
+        "venue": "Sede",
+        "startsFrom": "Inizio da",
+        "startsTo": "Inizio fino a",
+        "noEndDateHint": "Senza data di fine, sono elencate solo le gare che iniziano fino a questo fine settimana.",
+        "clear": "Cancella"
+      }
+    },
+    "contest": {
+      "meta": {
+        "title": "Risultati della gara",
+        "description": "Classifiche, gruppi di volo e punteggi di squadra di una gara di planerismo a radiocomando pubblicata.",
+        "flightGroups": "Punteggi dei gruppi di volo",
+        "teams": "Punteggi di squadra"
+      },
+      "views": {
+        "overall": "Risultati individuali generali",
+        "teams": "Punteggi di squadra",
+        "flightGroups": "Punteggi dei gruppi di volo"
+      },
+      "tabs": {
+        "overall": "Generale",
+        "teams": "Risultati di squadra",
+        "flightGroups": "Gruppi di volo"
+      },
+      "status": {
+        "completed": "Completata",
+        "upcoming": "Imminente",
+        "inProgress": "In corso"
+      },
+      "round": {
+        "group": "Manche",
+        "first": "Prima manche",
+        "previous": "Manche precedente",
+        "next": "Manche successiva",
+        "last": "Ultima manche",
+        "placeholder": "Manche",
+        "number": "Manche {round}"
+      },
+      "empty": {
+        "noResultsYet": "Non sono ancora stati pubblicati risultati per questa gara.",
+        "noResults": "Non ci sono risultati per la manche {round}.",
+        "noTeamResults": "Non ci sono risultati di squadra per la manche {round}.",
+        "noFlights": "Non ci sono voli per la manche {round}."
+      },
+      "columns": {
+        "place": "Posizione",
+        "name": "Nome",
+        "country": "Paese",
+        "team": "Squadra",
+        "teamScore": "Punteggio di squadra",
+        "score": "Punteggio",
+        "percentage": "Percentuale",
+        "rawScore": "Punteggio grezzo",
+        "time": "Tempo",
+        "points": "Punti",
+        "penalty": "Penalità"
+      },
+      "place": {
+        "tied": "Pareggio",
+        "sr": "Posizione {place}",
+        "tiedSr": "Posizione {place}, pareggio"
+      },
+      "dropped": {
+        "title": "Manche scartata",
+        "sr": "(manche scartata)",
+        "key": "<star>*</star> Manche scartata: in grigio per indicare che non conta nel punteggio."
+      },
+      "flightGroups": {
+        "group": "Gruppo",
+        "groupTitle": "Gruppo {group}",
+        "reflight": "Re-volo {reflight}",
+        "reflightTitle": "Gruppo {group}, re-volo {reflight}",
+        "replaced": "Sostituito da un re-volo",
+        "replacedSr": "(sostituito da un re-volo)",
+        "flagYes": "sì"
+      },
+      "pilotWithheld": "Pilota non rivelato",
+      "notFound": {
+        "eyebrow": "<b>Risultati</b> · Non trovata",
+        "title": "Gara non trovata",
+        "intro": "La gara o i suoi risultati non sono stati trovati. Una delle seguenti cose potrebbe essere accaduta:",
+        "reasonAddress": "L'indirizzo potrebbe essere stato inserito erroneamente.",
+        "reasonUnpublished": "La gara potrebbe non essere ancora stata pubblicata.",
+        "reasonRemoved": "La gara potrebbe essere stata rimossa su indicazione del dirigente."
+      },
+      "notVisible": {
+        "eyebrow": "<b>Risultati</b> · Non mostrata",
+        "title": "Gara non mostrata",
+        "pending": "Questa gara ha risultati in sospeso o è stata marcata privata. Non viene mostrata al momento. La gara sarà mostrata dopo l'annuncio della classifica finale e la pubblicazione dei risultati da parte del dirigente.",
+        "recheck": "Torna più tardi. Questa pagina ricontrolla ogni {minutes} minuti per vedere se la gara è diventata pubblica.",
+        "checkNow": "Controlla ora"
+      },
+      "loadFailed": {
+        "message": "Impossibile caricare la gara: {message}",
+        "tryAgain": "Riprova"
+      }
+    }
+  },
+  "scoring": {
+    "description": "Come il direttore del concorso inserisce, verifica e rende ufficiali i punteggi di un gruppo.",
+    "lede": "La pagina Classifica è il luogo dove si inseriscono i punteggi del concorso. Mostra un gruppo completo di una manche alla volta: si inserisce il gruppo, lo si controlla, lo si salva e lo si marca ufficiale, poi si passa al gruppo successivo.",
+    "page": {
+      "p1": "La pagina è progettata per lavorare un gruppo con velocità, quindi mantiene a schermo tutto il necessario per un gruppo: una barra degli strumenti per scegliere la manche e il gruppo, una striscia di stato sotto, e la griglia dei punteggi più in basso.",
+      "figure": {
+        "caption": "La pagina Classifica per un gruppo di una manche: i controlli di manche e gruppo e le azioni del gruppo in alto, la striscia di stato sotto, e una riga per pilota nella griglia.",
+        "alt": "La pagina Classifica per un gruppo di una manche."
+      },
+      "p2": "La barra degli strumenti porta a sinistra la navigazione per manche e gruppo, e a destra le azioni del gruppo e il pulsante principale della pagina. La striscia di stato sotto mostra lo stato della manche, se l'inserimento è aperto, quante righe non sono salvate, e un conteggio continuo di quanti piloti hanno un punteggio e quanti sono ufficiali."
+    },
+    "moving": {
+      "title": "Spostarsi tra manche e gruppi",
+      "p1": "Ci si sposta con i controlli, non con lo scorrimento. La riga di manche ha prima, precedente, un selettore di manche, successiva e ultima; la riga di gruppo funziona allo stesso modo all'interno della manche selezionata. I selettori permettono di saltare direttamente a una manche o a un gruppo, e ognuno mostra il proprio livello di completezza — non volata, in corso, tutti i punteggi inseriti, tutto ufficiale, o bloccata — così si vede d'un colpo d'occhio dove resta del lavoro.",
+      "figure": {
+        "caption": "I selettori di manche e gruppo aperti, ognuno che mostra il proprio livello di completezza, con il selettore di gruppo che mostra anche quanti piloti contiene.",
+        "alt": "I selettori di manche e gruppo aperti sulla pagina Classifica."
+      },
+      "callout": {
+        "label": "Sul Web",
+        "text": "La manche e il gruppo restano nell'indirizzo della pagina, quindi aggiornare o usare il pulsante indietro del browser riporta allo stesso gruppo. Se ci sono righe non salvate al momento di uscire, la pagina chiede di salvare, scartare o restare prima di cambiare gruppo."
+      }
+    },
+    "entering": {
+      "title": "Inserire un punteggio",
+      "p1": "La griglia ha una riga per pilota nel gruppo; i piloti in ruoli non di volo non compaiono mai. La disciplina del concorso determinerà quali campi vanno riempiti. Selezionando una riga si apre una banda di inserimento sotto, con la scelta di atterraggio, le interruzioni a zero, le due penalità, e i pulsanti <strong>Salva riga</strong> e <strong>Annulla</strong>.",
+      "figure": {
+        "caption": "Una riga pilota selezionata, con la sua banda di inserimento aperta: la scelta di atterraggio, le quattro interruzioni, le penalità di volo e cumulative, e Salva riga.",
+        "alt": "Una riga pilota selezionata con la sua banda di inserimento aperta."
+      },
+      "callout": {
+        "label": "Discipline del concorso",
+        "text": "La versione iniziale di RC Soar Score supporta solo la disciplina di volo planato F5J. Man mano che lo sviluppo procede verranno aggiunte altre discipline. La documentazione seguente si concentra sulla disciplina F5J, ma dovrebbe essere applicabile alla maggior parte delle discipline."
+      },
+      "timeFlown": {
+        "title": "Tempo di volo",
+        "p": "Inserisci il tempo come minuti e secondi compatti: <strong>630</strong> significa 6:30 e <strong>630.4</strong> significa 6:30.4. Il campo mostra il tempo interpretato mentre si digita e rifiuta un valore impossibile, come un tempo pari o superiore al tempo operativo."
+      },
+      "launchHeight": {
+        "p": "Inserisci i metri interi dell'altimetro. Un valore oltre 300 m chiede di ricontrollare prima di continuare. La pagina mostra i punti di penalità calcolati accanto al campo."
+      },
+      "landing": {
+        "p": "Scegli un risultato di atterraggio dalla tabella degli atterraggi configurata per il concorso. Puoi toccare una fascia, digitare i punti, o usare le freccia su e giù per passare tra le fasce. Un atterraggio in ritardo non ha bonus di atterraggio e il campo è disabilitato.",
+        "callout": {
+          "label": "Tabella degli atterraggi",
+          "text": "La tabella degli atterraggi è configurata per concorso e definisce una raccolta di coppie di valori di visualizzazione e punti per i risultati di atterraggio. Indipendentemente dalla tabella scelta per il concorso, inserisci il valore dei punti nel campo di atterraggio."
+        }
+      },
+      "zeroScore": {
+        "p1": "Le opzioni seguenti indicano il motivo per cui un volo vale zero punti: <strong>Atterraggio in ritardo</strong>, <strong>Riavvio motore</strong>, <strong>Fuori dai limiti</strong> (un atterraggio a oltre 75 m dal tuo punto) e <strong>Nessuna altitudine registrata</strong>. Attivando una di queste opzioni, gli altri campi vengono svuotati e al volo vengono assegnati zero punti. Il riavvio motore è mostrato solo quando il concorso consente i riavvii.",
+        "p2": "Salvare una riga che dà zero chiede di confermarlo, così un zero non viene mai registrato per errore.",
+        "callout": {
+          "text": "Sono casi particolari in cui il volo dà zero punti. Usa il motivo specifico per cui un pilota ha ottenuto zero, in modo che gli spettatori che usano il sito pubblico capiscano perché il volo ha dato zero punti."
+        }
+      },
+      "penalties": {
+        "title": "Penalità",
+        "p": "Una <strong>penalità di volo</strong> viene sottratta dal punteggio lordo di questo volo, mai sotto zero, ed è scartata se la manche viene scartata. Una <strong>penalità cumulativa</strong> viene sottratta dal totale del concorso, non viene mai scartata, e conta ancora se il volo viene rifatto. Rimuovere una penalità cumulativa già applicata è trattato come una correzione ufficiale e richiede un motivo.",
+        "callout": {
+          "label": "Decisione del CD",
+          "text": "Un direttore di concorso può stabilire regole di sicurezza e le discipline definiscono penalità specifiche. È compito del CD applicare queste penalità in modo appropriato."
+        }
+      },
+      "quickEntry": {
+        "title": "Inserimento rapido con la tastiera",
+        "p": "Puoi inserire un intero gruppo velocemente con la tastiera: <strong>Invio</strong> passa dal tempo all'altezza, all'atterraggio e alle penalità. Premere di nuovo <strong>Invio</strong> passa al tempo del pilota successivo. Usa <strong>Mostra ordine tastiera</strong> nel menu del gruppo per tracciare il percorso sui controlli."
+      }
+    },
+    "saving": {
+      "title": "Salvare e correggere un punteggio",
+      "p1": "Il salvataggio è abilitato per riga o per l'intero gruppo. Il pulsante <strong>Salva riga</strong> compare quando è selezionato l'inserimento di un pilota e salva la riga; il pulsante principale della barra degli strumenti diventa <strong>Salva N righe</strong> e salva tutte le righe con modifiche non salvate in un colpo. Salvare crea una revisione ufficiale del punteggio; non sovrascrive mai l'invio originale di un pilota, che resta nella cronologia.",
+      "p2": "Se un salvataggio fallisce, la pagina mantiene tutto quello che hai digitato e dice se devi riprovare, aggiornare, o risolvere un conflitto. Se il punteggio è cambiato mentre lavoravi — un pilota ha reinviato — la riga mostra entrambi gli insiemi di valori e ti lascia conservare i tuoi, prendere quello più recente, o aggiornare.",
+      "p3": "<strong>Annulla</strong> riporta una riga al valore che aveva quando l'hai aperta."
+    },
+    "official": {
+      "title": "Rendere ufficiali i punteggi",
+      "p1": "Quando un pilota inserisce il proprio volo tramite autoscoring, appare nella riga come un invio in attesa con il marcatore <strong>Inserimento pilota</strong>. Accettalo con <strong>Marca ufficiale</strong> nella riga. Quando ci sono inserimenti dei piloti in attesa nel gruppo, nella barra degli strumenti compare un pulsante <strong>Marca tutte le righe valide ufficiali</strong>; accetta tutte le righe in attesa in un colpo e dice quali ha lasciato fuori e perché.",
+      "p2": "Le righe possono essere marcate ufficiali automaticamente quando una manche viene completata. Questo può essere configurato nelle impostazioni del concorso.",
+      "figure": {
+        "caption": "Una riga con un invio in attesa di un pilota, con l'indicatore Inserimento pilota e l'azione Marca ufficiale.",
+        "alt": "Righe con invii inviati dai piloti e l'azione Marca ufficiale."
+      },
+      "p3": "Quando il concorso accetta un punteggio automaticamente, la riga mostra <strong>Ufficiale · auto</strong>. <strong>Conferma</strong> nella riga registra la tua decisione e chiude la revisione per quella."
+    },
+    "scoreCheck": {
+      "title": "Controllo punteggi",
+      "p": "<strong>Controllo punteggi</strong> nella barra degli strumenti esamina il gruppo senza cambiare nulla. Elenca gli inserimenti mancanti e ogni valore fuori dall'intervallo atteso, raggruppati per pilota. Selezionando un riscontro si salta direttamente a quella riga e campo. Un risultato pulito dice «Tutti gli N piloti inseriti, nulla fuori intervallo».",
+      "figure": {
+        "caption": "Controllo punteggi aperto, che elenca gli inserimenti da controllare, raggruppati per pilota.",
+        "alt": "Il pannello di controllo punteggi che elenca gli inserimenti da controllare."
+      }
+    },
+    "status": {
+      "title": "Leggere lo stato",
+      "p": "Ogni riga porta uno stato — <strong>Non inserito</strong>, <strong>Inviato</strong>, <strong>Ufficiale</strong>, <strong>Ufficiale · auto</strong>, <strong>Bloccato</strong> o <strong>Retirato</strong> — e un marcatore <strong>Non salvato</strong> finché i suoi valori non sono salvati. La colonna <strong>Indicatori</strong> mostra da dove viene un punteggio (<strong>Inserimento pilota</strong>) e se c'è una revisione in attesa. Insieme alla striscia di stato, permettono di vedere d'un colpo d'occhio quali righe hanno ancora bisogno di lavoro e quali sono fatte."
+    },
+    "rowActions": {
+      "title": "Azioni di riga",
+      "p": "Il menu a tre punti alla fine di ogni riga apre la <strong>cronologia dei punteggi</strong> del pilota, e ti permette di <strong>ritirare</strong> un pilota da una manche in poi o di <strong>ripristinare</strong> quel pilota se i piani cambiano. I voli rimanenti di un pilota ritirato non vengono più contati come mancanti."
+    },
+    "locking": {
+      "title": "Bloccare i punteggi",
+      "p": "I punteggi possono essere bloccati a livello di gruppo, manche o concorso così da non essere modificati per errore. La striscia di stato e ogni riga mostrano lo stato di blocco, e una riga bloccata non può essere modificata.",
+      "callout": {
+        "text": "L'azione di blocco in sé non è ancora disponibile in questa build. La barra degli strumenti mostra un pulsante <strong>Blocca…</strong> e la pagina capisce già lo stato di blocco, ma il blocco da questa pagina arriverà in una release successiva."
+      }
+    },
+    "offline": {
+      "title": "Lavorare offline",
+      "p": "Nell'app per Windows puoi classificare senza connessione: ogni modifica viene salvata immediatamente sul tuo portatile e messa in coda per sincronizzare quando ti riconnetti. L'autoscoring dei piloti richiede comunque internet, quindi un concorso completamente offline viene classificato qui da te o da un ufficiale.",
+      "callout": {
+        "text": "I rivoli di un gruppo o di una manche, e il pannello che ti permette di approvare o rifiutare una richiesta di revisione di un pilota, sono in arrivo. Una revisione in attesa si mostra già come un marcatore nella riga nel frattempo."
+      }
+    },
+    "keepReading": {
+      "body": "Per sapere cosa significa ogni campo F5J e come viene calcolato il punteggio, consulta la <f5j>guida rapida F5J</f5j>. Per la parte pilota dell'inserimento di un volo, consulta <participantScoring>Aiutami a inserire il mio punteggio</participantScoring>, e per come vengono configurati scoring e pubblicazione, consulta <advancedConfiguration>Configurazione avanzata del concorso</advancedConfiguration>."
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 import { siteUrl } from '@/lib/site';
+import { routing } from '@/i18n/routing';
 
 /**
  * The static pages. Individual contests are not listed: results are dynamic
@@ -29,7 +30,21 @@ const paths = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.map((path) => ({
+  const english = paths.map((path) => ({
     url: path === '/' ? siteUrl : `${siteUrl}${path}`,
   }));
+  const languages = Object.fromEntries(
+    routing.locales.map((locale) => [
+      locale,
+      locale === 'en' ? siteUrl : `${siteUrl}/${locale}`,
+    ]),
+  );
+  return [
+    { ...english[0], alternates: { languages } },
+    ...routing.locales.filter((locale) => locale !== 'en').map((locale) => ({
+      url: `${siteUrl}/${locale}`,
+      alternates: { languages },
+    })),
+    ...english.slice(1),
+  ];
 }

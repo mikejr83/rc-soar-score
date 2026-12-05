@@ -10,7 +10,7 @@ The public web site: product marketing and information, documentation and help, 
 
 ## Structure (`src/`)
 
-- `app/` — routes. `layout.tsx` (fonts, metadata, header and footer), `page.tsx` (homepage), `not-found.tsx`, `docs/*`, `support/`, `open-source/`, `results/contests/*`. `next.config.ts` holds the two redirects (`/results`, `/help`).
+- `app/` — `layout.tsx` (fonts, metadata, header and footer), `not-found.tsx`, `robots.ts`, and `sitemap.ts` remain at the root. Page routes are under `app/[locale]/`: `page.tsx` (homepage), `docs/*`, `support/`, `open-source/`, and `results/contests/*`. English URLs have no prefix; Spanish, German, French, and Italian URLs start with `/es`, `/de`, `/fr`, and `/it`. `src/proxy.ts` routes page requests through `next-intl` and preserves the `/api/*` rewrite. `next.config.ts` redirects `/results` and `/help` in each language.
 - `app/fonts.ts` and `fonts/` — the three brand fonts (OFL), copied from `packages/soar_score_ui/assets/fonts`. `public/brand/` — the logo SVGs from `packages/soar_score_ui/assets/logos`. Change them there first, then copy.
 - `app/globals.css` — the kit colours as fixed names, the semantic tokens (light and the dark mapping, which is a guess for the product owner to override; `data-theme="light"` or `"dark"` on `<html>` overrides the OS scheme, set by `components/theme-toggle` and restored before paint by the inline script in `layout.tsx` from the `theme` key in localStorage), type helpers (`.eyebrow`, `.stencil`, `.num`), `.btn`, `.card`, `.panel`, `.pill`, form classes and the `[data-reveal]` scroll animation. Components add CSS modules beside themselves; do not add globals for one component.
 - `components/` — `site-header`, `site-footer`, `theme-toggle`, `brand-logo` (`BrandMark`, `BrandLockup`), `reveal` (IntersectionObserver, sets `data-inview`), `home/*` (hero with the working-time instrument, stations, flight plan, score anatomy, help links, closing panel), `docs/*` (nav, prose, topic cards), `support/*` (the form), `results/*` (contest search, header, round selector, the three tables, not-found, not-visible, states).
@@ -25,7 +25,7 @@ The public web site: product marketing and information, documentation and help, 
 
 ## Open source licences (`/open-source`, #687)
 
-- `src/app/open-source/page.tsx` renders `src/content/licences.json` through `components/open-source/open-source-view.tsx`; `lib/licences.ts` holds the types and helpers. The page has the anchors `#contest-app`, `#self-scoring`, `#server` and `#public-site`; the apps link to them, so keep the ids stable.
+- `src/app/[locale]/open-source/page.tsx` renders `src/content/licences.json` through `components/open-source/open-source-view.tsx`; `lib/licences.ts` holds the types and helpers. The page has the anchors `#contest-app`, `#self-scoring`, `#server` and `#public-site`; the apps link to them, so keep the ids stable.
 - The JSON is generated, never edited by hand: `scripts/generate-licences.sh` (or `.ps1`) from the repo root, after `dart pub get` and `npm ci`. Overrides for packages with missing metadata are in `scripts/licence-overrides.json`; vendored standard texts in `scripts/licence-texts/`.
 - The committed JSON is only a snapshot so CI and local runs need no Dart. It may lag the lockfiles; there is no staleness test. `.github/workflows/deploy.yml` regenerates it from the release tag before `vercel build`. To refresh the snapshot, run the generator (optional).
 - Details, copyleft review and open actions: `docs/open-source-licences.md`.
