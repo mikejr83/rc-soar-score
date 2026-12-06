@@ -149,7 +149,7 @@ describe("locale routes", () => {
     const spanishHtml = await spanish.text();
     expect(spanish.status).toBe(200);
     expect(spanishHtml).toContain('<html lang="es"');
-    expect(spanishHtml).toContain("Puntuación de competiciones que sigue al grupo.");
+    expect(spanishHtml).toContain("Puntuación que se mantiene al nivel de la competición.");
     expect(spanishHtml).toContain('href="/es/docs"');
   });
 
@@ -167,9 +167,9 @@ describe("locale routes", () => {
 
   it("serves the new languages and links to them from the picker", async () => {
     for (const [locale, title, name] of [
-      ['de', 'Punktwertung, die mit dem Feld Schritt hält.', 'Deutsch'],
-      ['fr', 'Un système de notation qui suit le groupe.', 'Français'],
-      ['it', 'Un sistema di punteggio che sta al passo con il gruppo.', 'Italiano'],
+      ['de', 'Wettkampfwertung, die mit dem Feld mithält.', 'Deutsch'],
+      ['fr', 'Un scoring qui garde le rythme des concurrents.', 'Français'],
+      ['it', 'Lo scoring che tiene il passo con i piloti.', 'Italiano'],
     ]) {
       const response = await fetch(`${site}/${locale}`);
       const html = await response.text();
