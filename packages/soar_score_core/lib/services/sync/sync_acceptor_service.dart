@@ -302,7 +302,26 @@ class SyncAcceptorService {
     }
     final decided = <int, MutationResult>{};
     for (final i in order) {
-      decided[i] = await _processor.process(ctx, input.mutations[i]);
+      final aggregate = input.mutations[i].aggregateId;
+      if (aggregate == null) {
+        decided[i] = await _processor.process(ctx, input.mutations[i]);
+        continue;
+      }
+      // The mutations of one operation are decided together: all accepted
+      // or none, wherever they sit in the request. They are decided where the
+      // last of them sits, so everything the operation refers to, which the
+      // client sent before its last record, has been decided by then.
+      final members = [
+        for (final j in order)
+          if (input.mutations[j].aggregateId == aggregate) j,
+      ];
+      if (i != members.last) continue;
+      final results = await _processor.processAggregate(ctx, [
+        for (final j in members) input.mutations[j],
+      ]);
+      for (var k = 0; k < members.length; k++) {
+        decided[members[k]] = results[k];
+      }
     }
     if (scope is ContestScopeKey &&
         input.firstUpload == FirstUploadPhase.finish) {

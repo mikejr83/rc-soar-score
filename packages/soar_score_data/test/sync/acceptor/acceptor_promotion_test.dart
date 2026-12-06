@@ -135,7 +135,14 @@ void _tests(Backend backend) {
       expect(official.single.setBy, harness.account);
       expect((await storedSlot()).state, core.ScorePlaceholderState.official);
 
-      final group = out.changes.where((c) => c.aggregateId != null).toList();
+      // Other operations of the contest (a re-flight uploaded earlier) are
+      // aggregates of their own.
+      final receipt = out.changes.firstWhere(
+        (c) => c.entityType == core.promotionReceiptEntityType,
+      );
+      final group = out.changes
+          .where((c) => c.aggregateId == receipt.aggregateId)
+          .toList();
       expect(
         group.map((c) => c.entityType),
         containsAll([

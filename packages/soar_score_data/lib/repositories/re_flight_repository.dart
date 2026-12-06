@@ -55,6 +55,9 @@ class ReFlightRepository extends DriftRepository
     required core.AuditEvent audit,
   }) async {
     final reFlight = finalized.reFlight;
+    // Every record of the re-flight shares an aggregate: the server decides
+    // them together and a pull never returns half of them.
+    metadata = _grouped(metadata);
     try {
       return await unitOfWork.run((context) async {
         // Insert only: a stored row with this id is a request that already
@@ -128,6 +131,7 @@ class ReFlightRepository extends DriftRepository
     required core.AuditEvent audit,
   }) async {
     final reFlight = step.reFlight;
+    metadata = _grouped(metadata);
     final isNew = await _store.find(reFlight.id) == null;
     try {
       return await unitOfWork.run((context) async {
@@ -180,4 +184,9 @@ class ReFlightRepository extends DriftRepository
       rethrow;
     }
   }
+
+  static core.MutationMetadata _grouped(core.MutationMetadata metadata) =>
+      metadata.aggregateId == null
+      ? metadata.inAggregate(core.Id.create())
+      : metadata;
 }

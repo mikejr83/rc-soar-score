@@ -64,6 +64,82 @@ class MutationProcessor {
 
   static final _contestStatesOpenToMerge = {'Created', 'Configuring'};
 
+  /// Decides the mutations of one operation (they share an aggregate id) as a
+  /// unit: all are accepted in one transaction, or none is.
+  ///
+  /// The first mutation that is not accepted rolls the others back. It is
+  /// recorded as rejected, with its own reason, so a retry of the request is
+  /// answered the same way; the rest are skipped, as a mutation is when the
+  /// one it depends on failed, and nothing of them is stored. Nothing of a
+  /// refused operation is ever visible to a pull, a recalculation or a
+  /// publication. [group] is in request order.
+  Future<List<MutationResult>> processAggregate(
+    ExchangeContext ctx,
+    List<SyncMutation> group,
+  ) async {
+    if (group.length == 1) return [await process(ctx, group.single)];
+    final pointers = ctx.conflicts.length;
+    final publicChange = ctx.publicContestChange;
+    final results = <MutationResult>[];
+    int? failedAt;
+    try {
+      await _store.transaction((tx) async {
+        for (final m in group) {
+          final result = await process(ctx, m);
+          results.add(result);
+          if (result.outcome != MutationOutcome.accepted) {
+            failedAt = results.length - 1;
+            throw const _OperationRefused();
+          }
+        }
+      });
+      return results;
+    } on _OperationRefused {
+      // Rolled back: forget what the members did to the request's state.
+      ctx.conflicts.length = pointers;
+      ctx.publicContestChange = publicChange;
+    }
+    final at = failedAt!;
+    final failure = results[at];
+    final culprit = group[at];
+    final skipped = failure.outcome == MutationOutcome.skipped;
+    var refusal = failure;
+    if (!skipped) {
+      // A retry meets the refusal recorded the first time: keep it.
+      refusal = await _store.transaction((tx) async {
+        if (await tx.findMutation(ctx.scope, culprit.clientMutationId) !=
+            null) {
+          return failure;
+        }
+        return _log.reject(
+          tx,
+          ctx,
+          culprit,
+          failure.reasonCode ?? SyncReasonCode.invalidPayload.code,
+          'Refused with the rest of its operation: it was not accepted, so '
+          'none of it was.',
+        );
+      });
+    }
+    // The mutation the others wait for: this one, or what it waited for.
+    final root = skipped ? failure.dependsOn : culprit.clientMutationId;
+    final decided = [
+      for (var i = 0; i < group.length; i++)
+        i == at
+            ? refusal
+            : MutationResult(
+                clientMutationId: group[i].clientMutationId,
+                outcome: MutationOutcome.skipped,
+                reasonCode: SyncReasonCode.dependencyFailed.code,
+                dependsOn: root,
+              ),
+    ];
+    for (var i = 0; i < group.length; i++) {
+      ctx.decided[group[i].id] = decided[i];
+    }
+    return decided;
+  }
+
   Future<MutationResult> process(ExchangeContext ctx, SyncMutation m) async {
     final dependency = ctx.decided[m.dependsOnMutationId];
     if (dependency != null && dependency.failed) {
@@ -120,6 +196,40 @@ class MutationProcessor {
     }
     ctx.decided[m.id] = result;
     return result;
+  }
+
+  /// Why the lane of the re-flight assignment [entity] is not free, or null.
+  /// Rows superseded by a move and rows of a cancelled re-flight hold no lane.
+  Future<String?> _reflightLaneProblem(
+    SyncAcceptorTransaction tx,
+    Id id,
+    Map<String, Object?> entity,
+  ) async {
+    Future<bool> cancelled(Object? reFlightId) async {
+      if (reFlightId is! String) return false;
+      final reFlight = await tx.findEntity('ReFlight', Id.parse(reFlightId));
+      return reFlight?['status'] == 'Cancelled';
+    }
+
+    if (await cancelled(entity['re_flight_id'])) return null;
+    final round = entity['scheduled_round_id'];
+    if (round is! String) return null;
+    for (final other in await tx.findEntitiesWhere(
+      'MatrixAssignment',
+      'scheduled_round_id',
+      Id.parse(round),
+    )) {
+      if (other['id'] == id.value ||
+          other['group'] != entity['group'] ||
+          other['lane'] != entity['lane'] ||
+          other['superseded_by_assignment_id'] != null ||
+          await cancelled(other['re_flight_id'])) {
+        continue;
+      }
+      return 'Lane ${entity['lane']} of group ${entity['group']} is taken by '
+          'another pilot.';
+    }
+    return null;
   }
 
   Future<MutationResult> _decide(
@@ -277,6 +387,24 @@ class MutationProcessor {
     if (links && !payload.isDelete) {
       final problem = await _links.targetProblem(tx, ctx, payload.entity);
       if (problem != null) return reject(problem.$1, problem.$2);
+    }
+
+    if (!payload.isDelete &&
+        m.entityType == 'MatrixAssignment' &&
+        payload.entity['assignment_type'] == 'Reflight' &&
+        payload.entity['lane'] != null &&
+        scope is ContestScopeKey &&
+        !continuingUpload &&
+        ctx.createdContestId != scope.contestId) {
+      // No unique index covers a re-flight's lane (a cancelled re-flight gives
+      // its lane back, and its status is on another row), so the lane is
+      // checked here, under the contest's database-backed gate, which every
+      // re-flight writer takes: concurrent servers cannot both take a lane.
+      await tx.lockContestScores(scope.contestId);
+      final taken = await _reflightLaneProblem(tx, m.entityId, payload.entity);
+      if (taken != null) {
+        return reject(SyncReasonCode.uniqueViolation, taken);
+      }
     }
 
     final scoreWrite = const {
@@ -986,4 +1114,9 @@ class _Step {
   final Map<String, Object?>? stored;
   final Map<String, Object?>? contest;
   final bool initialUploadHistory;
+}
+
+/// Thrown inside an operation's transaction to roll it back.
+class _OperationRefused implements Exception {
+  const _OperationRefused();
 }

@@ -107,9 +107,40 @@ class AcceptorHarness {
   Future<List<SyncMutation>> outbox(core.SyncScopeKey scope) async {
     final pending = await client.syncStore.pendingMutations(scope);
     final indexed = [for (var i = 0; i < pending.length; i++) (i, pending[i])];
+    // The records of one operation (an aggregate) stay together, as the
+    // client wrote them: the block takes the place of its first record among
+    // the flights, after everything it refers to, and keeps its own order.
+    final firstOfAggregate = <core.Id, int>{};
+    for (final (i, m) in indexed) {
+      final aggregate = m.aggregateId;
+      if (aggregate != null) firstOfAggregate.putIfAbsent(aggregate, () => i);
+    }
+    // A later change of an entity such as these follows its block.
+    final ofAggregates = {
+      for (final (_, m) in indexed)
+        if (m.aggregateId != null) m.entityId,
+    };
+    final block = _rank('MatrixAssignment');
+    (int, int, int) key((int, core.MutationRecord) e) {
+      final aggregate = e.$2.aggregateId;
+      return aggregate == null
+          ? ofAggregates.contains(e.$2.entityId)
+                ? (block, e.$1, 0)
+                : (_rank(e.$2.entityType), e.$1, 0)
+          : (
+              block,
+              firstOfAggregate[aggregate]!,
+              _rank(e.$2.entityType) * 1000 + e.$1,
+            );
+    }
+
     indexed.sort((a, b) {
-      final byType = _rank(a.$2.entityType).compareTo(_rank(b.$2.entityType));
-      return byType != 0 ? byType : a.$1.compareTo(b.$1);
+      final ka = key(a);
+      final kb = key(b);
+      final byRank = ka.$1.compareTo(kb.$1);
+      if (byRank != 0) return byRank;
+      final byIndex = ka.$2.compareTo(kb.$2);
+      return byIndex != 0 ? byIndex : ka.$3.compareTo(kb.$3);
     });
     return [for (final (_, m) in indexed) toMutation(m)];
   }
@@ -123,6 +154,7 @@ class AcceptorHarness {
     authority: m.authority,
     clientTime: m.clientTime,
     dependsOnMutationId: m.dependsOnMutationId,
+    aggregateId: m.aggregateId,
     payload: m.payload,
   );
 

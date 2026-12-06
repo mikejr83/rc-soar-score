@@ -228,9 +228,16 @@ void _tests(Backend backend) {
       final out = await harness.exchange(scope, mutations: sent);
 
       expect(sent.map((m) => m.entityType), contains('ReFlight'));
+      // The first record of the re-flight is refused; the rest of it, one
+      // operation, is skipped with it.
       expect(out.results.map((r) => r.reasonCode).toSet(), {
         'inactive_installation',
+        'dependency_failed',
       });
+      expect(
+        out.results.every((r) => r.outcome != core.MutationOutcome.accepted),
+        isTrue,
+      );
     },
   );
 
@@ -332,6 +339,134 @@ void _tests(Backend backend) {
 
       expectAllAccepted([...out1.results, ...out2.results]);
       expect(await serverStatus(reFlight), core.ReFlightStatus.finalized);
+    },
+  );
+
+  test('the records of one re-flight share an aggregate', () async {
+    final reFlight = await reflyOnClient();
+    final sent = await harness.outbox(scope);
+
+    final mine = [
+      for (final m in sent)
+        if (const {
+          'ReFlight',
+          'RoundGroup',
+          'MatrixAssignment',
+          'ScorePlaceholder',
+          'ReFlightParticipant',
+        }.contains(m.entityType))
+          m,
+    ];
+    final aggregates = {for (final m in mine) m.aggregateId};
+    expect(mine.length, greaterThan(3));
+    expect(aggregates, hasLength(1));
+    expect(aggregates.single, isNotNull);
+    await harness.exchange(scope, mutations: sent);
+    final accepted = await harness.serverRepository.reFlightRepository.findById(
+      reFlight.id,
+    );
+    expect(accepted, isNotNull);
+  });
+
+  test('a re-flight with a record the service refuses lands none of it, '
+      'and a retry is answered the same', () async {
+    final reFlight = await reflyOnClient();
+    final sent = await harness.outbox(scope);
+    final broken = [
+      for (final m in sent)
+        if (m.entityType == 'ReFlightParticipant' && m.aggregateId != null)
+          SyncMutation(
+            id: m.id,
+            clientMutationId: m.clientMutationId,
+            entityType: m.entityType,
+            entityId: m.entityId,
+            baseRevision: m.baseRevision,
+            authority: m.authority,
+            clientTime: m.clientTime,
+            aggregateId: m.aggregateId,
+            // Not a valid participant.
+            payload: const {
+              'entity': <String, Object?>{'id': 'broken'},
+            },
+          )
+        else
+          m,
+    ];
+
+    final out = await harness.exchange(scope, mutations: broken);
+
+    final aggregate = [
+      for (var i = 0; i < broken.length; i++)
+        if (broken[i].aggregateId != null) out.results[i],
+    ];
+    expect(
+      aggregate.any((r) => r.outcome == core.MutationOutcome.rejected),
+      isTrue,
+    );
+    expect(
+      aggregate.every((r) => r.outcome != core.MutationOutcome.accepted),
+      isTrue,
+    );
+    expect(
+      await harness.serverRepository.reFlightRepository.findById(reFlight.id),
+      isNull,
+    );
+    final again = await harness.exchange(scope, mutations: broken);
+    expect(
+      [for (final r in again.results) r.outcome],
+      [for (final r in out.results) r.outcome],
+    );
+    expect(
+      await harness.serverRepository.reFlightRepository.findById(reFlight.id),
+      isNull,
+    );
+
+    // A refused mutation id stays refused, so the whole operation does too.
+    final intact = await harness.exchange(scope, mutations: sent);
+    expect(
+      intact.results.every((r) => r.outcome != core.MutationOutcome.accepted),
+      isTrue,
+    );
+    expect(
+      await harness.serverRepository.reFlightRepository.findById(reFlight.id),
+      isNull,
+    );
+  });
+
+  test(
+    'a synced re-flight flight cannot take a lane another one holds',
+    () async {
+      final reFlight = await reflyOnClient();
+      await syncAll();
+      final flights = await flightsOf(harness.serverRepository, reFlight);
+      final held = flights.first;
+
+      // The drawn contest has no lanes: give two copies of a re-flight flight
+      // the same lane, as a second server process could.
+      var sequence = 20;
+      SyncMutation clash(String suffix) {
+        final json = held.toJson()
+          ..['id'] = core.Id.create().value
+          ..['revision'] = 0
+          ..['lane'] = 1
+          ..['flight_sequence'] = sequence++;
+        return SyncMutation(
+          id: core.Id.create(),
+          clientMutationId: 'lane-$suffix',
+          entityType: 'MatrixAssignment',
+          entityId: core.Id.parse(json['id']! as String),
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 15),
+          payload: MutationPayload.save(json).toJson(),
+        );
+      }
+
+      final first = await harness.exchange(scope, mutations: [clash('a')]);
+      expect(first.results.single.reasonCode, isNull);
+      expect(first.results.single.outcome, core.MutationOutcome.accepted);
+      final second = await harness.exchange(scope, mutations: [clash('b')]);
+      expect(second.results.single.outcome, core.MutationOutcome.rejected);
+      expect(second.results.single.reasonCode, 'unique_violation');
     },
   );
 }
