@@ -469,4 +469,98 @@ void _tests(Backend backend) {
       expect(second.results.single.reasonCode, 'unique_violation');
     },
   );
+
+  test(
+    'an ordinary assignment cannot take a lane a re-flight flight holds',
+    () async {
+      final reFlight = await reflyOnClient();
+      await syncAll();
+      final held = (await flightsOf(harness.serverRepository, reFlight)).first;
+      final reFlightRow = held.toJson()
+        ..['id'] = core.Id.create().value
+        ..['revision'] = 0
+        ..['lane'] = 1
+        ..['flight_sequence'] = 20;
+      SyncMutation send(Map<String, Object?> json, String id) => SyncMutation(
+        id: core.Id.create(),
+        clientMutationId: id,
+        entityType: 'MatrixAssignment',
+        entityId: core.Id.parse(json['id']! as String),
+        authority: core.Authority.director,
+        clientTime: DateTime.utc(2026, 10, 15),
+        payload: MutationPayload.save(json).toJson(),
+      );
+
+      final first = await harness.exchange(
+        scope,
+        mutations: [send(reFlightRow, 'lane-reflight')],
+      );
+      expect(first.results.single.outcome, core.MutationOutcome.accepted);
+
+      // A Moved row of the same round, group and lane: the unique index
+      // leaves re-flight rows out, so only the gated check sees them.
+      final moved = held.toJson()
+        ..['id'] = core.Id.create().value
+        ..['revision'] = 0
+        ..['lane'] = 1
+        ..['assignment_type'] = 'Moved'
+        ..['re_flight_id'] = null
+        ..['reason'] = 'Moved by the director'
+        ..['flight_sequence'] = 30;
+      final second = await harness.exchange(
+        scope,
+        mutations: [send(moved, 'lane-moved')],
+      );
+      expect(second.results.single.outcome, core.MutationOutcome.rejected);
+      expect(second.results.single.reasonCode, 'unique_violation');
+    },
+  );
+
+  for (final position in ['first', 'middle', 'last']) {
+    test('a refused re-flight leaves nothing pending to be sent as a smaller '
+        'operation ($position record refused)', () async {
+      final reFlight = await reflyOnClient();
+      final sent = await harness.outbox(scope);
+      final members = [
+        for (var i = 0; i < sent.length; i++)
+          if (sent[i].aggregateId != null) i,
+      ];
+      expect(members.length, greaterThan(2));
+      final target = switch (position) {
+        'first' => members.first,
+        'middle' => members[members.length ~/ 2],
+        _ => members.last,
+      };
+      final m = sent[target];
+      final broken = [
+        for (var i = 0; i < sent.length; i++)
+          i == target
+              ? SyncMutation(
+                  id: m.id,
+                  clientMutationId: m.clientMutationId,
+                  entityType: m.entityType,
+                  entityId: m.entityId,
+                  baseRevision: m.baseRevision,
+                  authority: m.authority,
+                  clientTime: m.clientTime,
+                  aggregateId: m.aggregateId,
+                  payload: const {'bad': true},
+                )
+              : sent[i],
+      ];
+
+      final out = await harness.exchange(scope, mutations: broken);
+      await harness.acknowledge(broken, out.results);
+
+      // The client keeps none of the operation to send again.
+      final left = await harness.outbox(scope);
+      expect(left.where((x) => x.aggregateId != null), isEmpty);
+      await harness.exchange(scope, mutations: left);
+      expect(
+        await harness.serverRepository.reFlightRepository.findById(reFlight.id),
+        isNull,
+      );
+      expect((await flightsOf(harness.serverRepository, reFlight)), isEmpty);
+    });
+  }
 }
