@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../services/scoring/scoring_completeness.dart';
 import '../../services/scoring/scoring_controller.dart';
+import '../../services/workspace/next_step/next_step_text.dart';
 import '../matrix/matrix_colors.dart';
 import 'status_chips.dart';
 
@@ -21,8 +23,9 @@ class ScoringContextStrip extends StatelessWidget {
     final words = AppLocalizations.of(context);
     final data = controller.data!;
     final round = controller.currentRound;
-    // A retired pilot's unscored flight is not missing, so it is not counted.
-    final rows = controller.rows.where((r) => !r.isMissed).toList();
+    // An unscored flight of a retired pilot, or one a re-flight was granted
+    // for, is not missing, so it is not counted.
+    final rows = controller.rows.where((r) => r.isCounted).toList();
     final entered = rows.where((r) => r.isEntered).length;
     final official = rows.where((r) => r.isOfficial).length;
     final dirty = controller.unsavedCount;
@@ -42,6 +45,22 @@ class ScoringContextStrip extends StatelessWidget {
       CompletenessState.partial => Icons.timelapse,
       _ => Icons.check_circle,
     };
+    final reGroup = round == null
+        ? null
+        : data.reFlightGroup(round, controller.group);
+    final movedIn = round == null ? 0 : data.movedInto(round, controller.group);
+    final about = reGroup != null
+        ? [
+            reGroup.type == ReFlightType.randomDraw
+                ? words.reFlyStripDraw(NextStepText.group(reGroup.sourceGroup))
+                : words.reFlyStripWhole(
+                    NextStepText.group(reGroup.sourceGroup),
+                  ),
+            words.reFlyStripReason(reGroup.reason),
+          ].join(' · ')
+        : movedIn > 0
+        ? words.reFlyStripIncludes(movedIn)
+        : null;
     return Align(
       alignment: Alignment.centerLeft,
       child: Padding(
@@ -74,6 +93,18 @@ class ScoringContextStrip extends StatelessWidget {
                 icon: Icons.lock_open,
                 label: words.scoreOpenForEntry,
                 foreground: scheme.onSurface,
+              ),
+            if (reGroup != null) ReFlightStatusChip(status: reGroup.status),
+            if (about != null)
+              Row(
+                key: const ValueKey('scoring-context-reflight'),
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(Icons.replay, size: 18),
+                  const SizedBox(width: 6),
+                  Flexible(child: Text(about)),
+                ],
               ),
             if (dirty > 0)
               StatusChip(

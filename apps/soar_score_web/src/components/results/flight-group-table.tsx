@@ -4,6 +4,7 @@ import { formatScore, formatTime } from "@/lib/results/format";
 import {
   detailKeys,
   hasRawComponents,
+  selectionKey,
   type ScoreFields,
   timeKey,
   type FlightGroup,
@@ -57,13 +58,13 @@ export function FlightGroupTable({
   const groupTitle =
     group.reflight === undefined
       ? t("flightGroups.groupTitle", { group: group.group })
-      : t("flightGroups.reflightTitle", { group: group.group, reflight: group.reflight });
+      : t("flightGroups.reflightTitle", { group: group.sourceGroup ?? group.group, reflight: group.reflight });
   return (
     <section className={styles.group} aria-label={groupTitle}>
       <div className={styles.groupHead}>
         <span className="eyebrow">{t("round.number", { round: group.round })}</span>
         <h2>
-          {t("flightGroups.group")} <span className="stencil">{group.group}</span>
+          {t("flightGroups.group")} <span className="stencil">{group.sourceGroup ?? group.group}</span>
         </h2>
         {group.reflight !== undefined && (
           <span className="pill">{t("flightGroups.reflight", { reflight: group.reflight })}</span>
@@ -106,12 +107,38 @@ export function FlightGroupTable({
           <tbody>
             {group.flights.map((f) => {
               const highlighted = f.pilotKey === highlightPilotKey;
+              const rowId = f.isSelected && highlighted ? flightRowId(group, f.pilotKey) : undefined;
+              const columns = 2 + (raw ? 1 : 0) + (hasLanding ? 1 : 0) + details.length + 3;
+              // The pilot was awarded a re-flight of this flight: no score pieces.
+              if (f.isGranted) {
+                return (
+                  <tr
+                    key={`${f.pilotKey}-granted-${f.sequence}`}
+                    id={rowId}
+                    className={highlighted ? styles.highlight : undefined}
+                    aria-current={highlighted ? "true" : undefined}
+                  >
+                    <td className={`${styles.sticky} ${styles.stickyEdge}`} style={{ left: 0, fontWeight: 600 }}>
+                      {f.name}
+                    </td>
+                    <td>{f.country}</td>
+                    <td colSpan={columns - 2} className={styles.granted}>
+                      {t("reflights.granted")}
+                    </td>
+                  </tr>
+                );
+              }
+              // A flight that is not the pilot's round score: struck through, row greyed.
+              const notCounted = !f.isSelected;
               return (
                 <tr
-                  key={`${f.pilotKey}-${f.isSelected}`}
-                  id={f.isSelected && highlighted ? flightRowId(group, f.pilotKey) : undefined}
-                  className={highlighted ? styles.highlight : undefined}
+                  key={`${f.pilotKey}-${f.sequence}-${f.isSelected}`}
+                  id={rowId}
+                  className={[highlighted ? styles.highlight : "", notCounted ? styles.notCounted : ""]
+                    .filter(Boolean)
+                    .join(" ") || undefined}
                   aria-current={highlighted ? "true" : undefined}
+                  title={notCounted ? t(`reflights.selection.${selectionKey(f)}`) : undefined}
                 >
                   <td className={`${styles.sticky} ${styles.stickyEdge}`} style={{ left: 0, fontWeight: 600 }}>
                     {f.name || t("pilotWithheld")}
@@ -130,9 +157,9 @@ export function FlightGroupTable({
                     </td>
                   ))}
                   <td className={num}>{formatScore(f.rawPoints)}</td>
-                  <td className={num} title={f.isSelected ? undefined : t("flightGroups.replaced")}>
-                    <span className={f.isSelected ? undefined : styles.struck}>{formatScore(f.groupScore)}</span>
-                    {!f.isSelected && <span className="visually-hidden">{t("flightGroups.replacedSr")}</span>}
+                  <td className={num}>
+                    <span className={notCounted ? styles.struck : undefined}>{formatScore(f.groupScore)}</span>
+                    {notCounted && <span className="visually-hidden"> ({t(`reflights.selection.${selectionKey(f)}`)})</span>}
                   </td>
                   <td className={num}>{f.penaltyPoints === 0 ? "-" : formatScore(f.penaltyPoints)}</td>
                 </tr>

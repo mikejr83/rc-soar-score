@@ -3,7 +3,15 @@ import { describe, expect, test } from "vitest";
 import { fakePublication } from "./__fixtures__/fake-publication";
 import { formatTime } from "./format";
 import { contestFlightGroupsPath, contestTeamResultsPath } from "./paths";
-import { PublishedContest, ScoreFields, detailKeys, groupTitle, hasRawComponents, headerStatus } from "./published-contest";
+import {
+  PublishedContest,
+  ScoreFields,
+  detailKeys,
+  groupTitle,
+  hasRawComponents,
+  headerStatus,
+  selectionKey,
+} from "./published-contest";
 
 const contest = new PublishedContest(fakePublication(), new Date(Date.UTC(2026, 9, 12)));
 
@@ -82,13 +90,28 @@ describe("flight groups", () => {
   test("flight groups keep every flight and split out the re-flight", () => {
     const groups = contest.flightGroupsOf(3);
     expect(groups.map(groupTitle)).toEqual(["Group 1", "Group 2", "Group 2, re-flight 1"]);
-    expect(groups[1].flights.map((f) => f.groupScore)).toEqual([850, 400]);
+    // The re-flight's claimant keeps a "Re-Flight granted" row, last, with no score.
+    expect(groups[1].flights.map((f) => f.groupScore)).toEqual([850, 0]);
+    expect(groups[1].flights[1].isGranted).toBe(true);
     expect(groups[1].flights[1].isSelected).toBe(false);
+    expect(groups[2].flights[0].isClaimed).toBe(true);
     expect(groups[2].flights).toHaveLength(1);
     expect(groups[2].flights[0].pilotKey).toBe("waters");
     expect(detailKeys(groups[2])).toEqual(["launch_height"]);
     expect(hasRawComponents(contest.flightGroupsOf(1)[0])).toBe(false);
     expect(contest.flightGroupsOf(9)).toEqual([]);
+  });
+
+  test("a re-flight group is placed after and headed by its source group", () => {
+    const pub = fakePublication();
+    // Group 1 flies again in stored group 3.
+    const round = (pub.matrix as unknown as { rounds: { re_flights: Record<string, unknown>[] }[] }).rounds[0];
+    Object.assign(round.re_flights[0], { source_group: 1, group: 3 });
+    for (const s of pub.scores as Record<string, unknown>[]) {
+      if (s.re_flight === 1 && s.round === 3) s.group = 3;
+    }
+    const groups = new PublishedContest(pub, new Date(Date.UTC(2026, 9, 12))).flightGroupsOf(3);
+    expect(groups.map(groupTitle)).toEqual(["Group 1", "Group 1, re-flight 1", "Group 2"]);
   });
 
   test("score fields label the raw columns and fall back to the key", () => {
@@ -115,5 +138,109 @@ describe("flight groups", () => {
     expect(formatTime(600)).toBe("10:00");
     expect(formatTime(598.8)).toBe("9:58.8");
     expect(formatTime(null)).toBe("-");
+  });
+});
+
+describe("re-flights (#1085)", () => {
+  test("a claimant's round score carries the claimed mark; others none", () => {
+    const rows = contest.rowsAsOf(3);
+    const waters = rows.find((r) => r.lastName === "Waters")!;
+    expect(waters.roundMarks.get(3)).toBe("claimed");
+    expect(waters.roundScores.get(3)).toBe(990);
+    expect(rows.filter((r) => r !== waters).every((r) => r.roundMarks.size === 0)).toBe(true);
+  });
+
+  test("a non-claimant whose re-flight counted gets the improved mark; no mark when the original was higher", () => {
+    const dto = fakePublication();
+    dto.scores = [
+      { round: 1, group: 1, pilot_key: "baker", selected: false, selection: "lower_score", flight_kind: "original", flight_sequence: 1, group_score: 800 },
+      { round: 1, group: 2, re_flight: 1, pilot_key: "baker", selected: true, selection: "higher_score", flight_kind: "re_flight", flight_sequence: 2, group_score: 900 },
+      { round: 1, group: 1, pilot_key: "adams", selected: true, selection: "higher_score", flight_kind: "original", flight_sequence: 1, group_score: 950 },
+      { round: 1, group: 2, re_flight: 1, pilot_key: "adams", selected: false, selection: "lower_score", flight_kind: "re_flight", flight_sequence: 2, group_score: 700 },
+    ];
+    const rows = new PublishedContest(dto).rowsAsOf(1);
+    expect(rows.find((r) => r.lastName === "Baker")!.roundMarks.get(1)).toBe("improved");
+    expect(rows.find((r) => r.lastName === "Adams")!.roundMarks.get(1)).toBeUndefined();
+  });
+
+  test("a granted flight with nothing else yet gives no round score and no mark", () => {
+    const dto = fakePublication();
+    dto.scores = [
+      { round: 1, group: 1, pilot_key: "baker", selected: false, selection: "awaiting_claim", granted: true, claimed: false, flight_kind: "original", flight_sequence: 1, group_score: null },
+    ];
+    const baker = new PublishedContest(dto).rowsAsOf(1).find((r) => r.lastName === "Baker")!;
+    expect(baker.roundScores.has(1)).toBe(false);
+    expect(baker.roundMarks.size).toBe(0);
+  });
+
+  test("the round's re-flights list pending and cancelled ones with claimants named", () => {
+    const list = contest.reFlightsOf(3);
+    expect(list.map((r) => [r.sourceGroup, r.sequence, r.status])).toEqual([
+      [1, 1, "pending"],
+      [1, 2, "cancelled"],
+      [2, 1, "finalized"],
+    ]);
+    expect(list[0].claimants).toEqual(["John Smith"]);
+    expect(list[0].group).toBeUndefined();
+    expect(list[2].group).toBe(2);
+    expect(contest.reFlightsOf(1)).toEqual([]);
+  });
+
+  test("a pilot's detail lists both flights in order with the one that counted", () => {
+    const detail = contest.pilotRoundDetail(3, "waters")!;
+    expect(detail.name).toBe("Chuck Waters");
+    expect(detail.flights.map((f) => [f.sequence, f.isGranted, f.isSelected, f.selection])).toEqual([
+      [1, true, false, "replaced_by_claim"],
+      [2, false, true, "claimed_re_flight"],
+    ]);
+    expect(selectionKey(detail.flights[0])).toBe("replaced_by_claim");
+    // A pilot who flew the round once has no detail.
+    expect(contest.pilotRoundDetail(3, "smith")).toBeUndefined();
+  });
+
+  test("a publication from before re-flights keys still reads", () => {
+    const dto = fakePublication();
+    dto.matrix = null;
+    dto.scores = (dto.scores ?? []).map((s) => {
+      const old = { ...s };
+      for (const k of ["flight_kind", "flight_sequence", "claimed", "granted", "selection"]) delete old[k];
+      return old;
+    });
+    const old = new PublishedContest(dto);
+    expect(old.reFlightsOf(3)).toEqual([]);
+    expect(old.flightGroupsOf(3)[1].flights.every((f) => f.kind === "original" && !f.isGranted)).toBe(true);
+    expect(old.rowsAsOf(3).every((r) => r.roundMarks.size === 0)).toBe(true);
+  });
+
+  test("a pilot's re-flight keeps its source group when flown in another group; the lookup is by source group and number", () => {
+    const dto = fakePublication();
+    dto.matrix = {
+      rounds: [
+        {
+          round: 1,
+          re_flights: [
+            { sequence: 1, type: "refly_entire_group", source_group: 1, group: 3, status: "finalized", claimants: [] },
+            { sequence: 1, type: "refly_entire_group", source_group: 2, group: 4, status: "finalized", claimants: [] },
+          ],
+        },
+      ],
+    };
+    const flight = (pilot: string, group: number, sequence: number, reflight?: number) => ({
+      round: 1,
+      group,
+      re_flight: reflight ?? null,
+      flight_kind: reflight ? "re_flight" : "original",
+      flight_sequence: sequence,
+      pilot_key: pilot,
+      selected: sequence === 2,
+      group_score: 900,
+    });
+    dto.scores = [flight("baker", 1, 1), flight("baker", 3, 2, 1), flight("adams", 2, 1), flight("adams", 4, 2, 1)];
+    const c = new PublishedContest(dto);
+    const baker = c.pilotRoundDetail(1, "baker")!.flights[1];
+    const adams = c.pilotRoundDetail(1, "adams")!.flights[1];
+    expect([baker.group, baker.sourceGroup, baker.reflight]).toEqual([3, 1, 1]);
+    expect([adams.group, adams.sourceGroup, adams.reflight]).toEqual([4, 2, 1]);
+    expect([baker.sourceGroup, baker.reflight]).toEqual([1, 1]);
   });
 });

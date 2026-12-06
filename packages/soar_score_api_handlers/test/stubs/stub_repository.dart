@@ -171,6 +171,9 @@ class StubRepository implements core.Repository {
   core.ResultsRepository get resultsRepository => results;
 
   @override
+  core.ReFlightRepository get reFlightRepository => StubReFlightRepository();
+
+  @override
   core.ReFlightParticipantRepository get reFlightParticipantRepository =>
       StubReFlightParticipantRepository();
 

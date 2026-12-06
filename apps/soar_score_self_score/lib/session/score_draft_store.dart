@@ -87,12 +87,20 @@ class ScoreDraftStore {
 
   final KeyValueStore _store;
 
-  static String _key(String contestId, String pilotId, int round) =>
-      'soar_score_self_score.draft.$contestId.$pilotId.$round';
+  /// A re-flight has a draft of its own, apart from the original flight's;
+  /// the original's key is the one drafts have always had.
+  static String _key(String contestId, String pilotId, int round, int flight) =>
+      'soar_score_self_score.draft.$contestId.$pilotId.$round'
+      '${flight == 1 ? '' : '.flight$flight'}';
 
-  ScoreDraft? read(String contestId, String pilotId, int round) {
+  ScoreDraft? read(
+    String contestId,
+    String pilotId,
+    int round, {
+    int flight = 1,
+  }) {
     try {
-      final raw = _store.read(_key(contestId, pilotId, round));
+      final raw = _store.read(_key(contestId, pilotId, round, flight));
       if (raw == null) return null;
       return ScoreDraft.fromJson(
         (jsonDecode(raw) as Map).cast<String, Object?>(),
@@ -103,17 +111,26 @@ class ScoreDraftStore {
     }
   }
 
-  void write(String contestId, String pilotId, int round, ScoreDraft draft) {
+  void write(
+    String contestId,
+    String pilotId,
+    int round,
+    ScoreDraft draft, {
+    int flight = 1,
+  }) {
     try {
-      _store.write(_key(contestId, pilotId, round), jsonEncode(draft.toJson()));
+      _store.write(
+        _key(contestId, pilotId, round, flight),
+        jsonEncode(draft.toJson()),
+      );
     } on Object {
       // Storage can be blocked. The form still works until the page closes.
     }
   }
 
-  void clear(String contestId, String pilotId, int round) {
+  void clear(String contestId, String pilotId, int round, {int flight = 1}) {
     try {
-      _store.remove(_key(contestId, pilotId, round));
+      _store.remove(_key(contestId, pilotId, round, flight));
     } on Object {
       // See write.
     }

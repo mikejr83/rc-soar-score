@@ -21,3 +21,21 @@ The director or local operator can enter or correct raw components only when lif
 Participant submissions that lose to an official decision remain visible in history or the director's review details. A review request shows the proposed values, message, base revision, and approve/reject actions. Approval creates a new official revision.
 
 The page includes loading, unsaved-edit, validation, save-failed, stale-revision, and conflict states. A failed save preserves field values and identifies whether refresh, retry, or explicit conflict resolution is required.
+
+## Re-flights
+
+Design rule for every re-flight dialog: a director who just wants a re-flight can click through with the defaults and no extra questions. Rules and scoring are in [`reflights.md`](../../business-requirements/flight-group-management/reflights.md).
+
+**Entry points.** The group "more options" menu has "Re-fly group". The pilot row's "More <pilot name>" menu has "Select for Re-flight". The earlier "Re-fly round" placeholder is removed.
+
+**Locking.** Awarding is allowed on an official score that is not locked. A lock at the score, group, round or contest level disables the action, with a message to unlock first. An open review does not block awarding.
+
+**Re-fly group.** The dialog "Re-fly whole group?" offers Yes, No and Cancel. Yes opens the Re-Flight Group Selection page with the original group's pilots fixed (no adding, no size change, no Add Random). Each pilot has one choice, "Re-Flight granted", and at least one pilot must have it before "Create group" is enabled. No opens the draw page. Cancel returns to scoring. The copy flies right after its source group and any earlier re-flights of it.
+
+**Select for Re-flight.** When later groups exist the dialog "Re-fly in existing group?" asks Yes (a "Select the group" dialog listing the round's groups that have not flown, a move to group) or No (the draw page with this pilot listed as granted). In the last group of the round the draw page opens directly. A move target follows the move-pilot rules: groups the pilot is already in are blocked; groups with no room or a teammate are shown as "not ideal" with the reason but are allowed. Choosing a draw when a move was available shows a deviation notice with an acknowledge checkbox.
+
+**Re-Flight Group Selection page (draw).** The group size selector, minimum of 2 pilots, pilot search, Add Random, the per-pilot choice (Granted Re-Flight, Accepts, Declines) and decline handling follow the draw page rules in `reflights.md`. The footer has Cancel (back to scoring) and Create group. The new group goes last in the round and is named for its source group and re-flight number; for a drawn group the source group is the first claimant's group. The reason is a prefilled text area the director can accept with Enter.
+
+**Re-flight of a re-flight.** The same menus work inside a re-flight group. The new group takes the next re-flight number and is placed after the previous one.
+
+**Scoring page states.** A re-flight group is headed "Group B, Re-Flight 1" with its scoring state (not yet flown, in progress, scored; derived from its flights, not a stored status, because a re-flight is created ready to fly) and a cancel action. Cancel looks like an undo. A claimant's original row reads "Re-Flight granted to pilot". A non-claimant's flight that does not count is struck through in a greyed row. A claimant's unscored original does not keep the group or round open; a pending re-flight group does.

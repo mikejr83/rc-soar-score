@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:soar_score_core/soar_score_core.dart';
+
 import '../../l10n/app_localizations.dart';
 import '../../services/scoring/scoring_completeness.dart';
 import '../../services/scoring/scoring_row.dart';
@@ -152,6 +154,47 @@ class RowStatusChip extends StatelessWidget {
         label: words.scoreStatusRetired,
         background: scheme.surfaceContainerHighest,
         foreground: scheme.onSurface,
+      ),
+    };
+  }
+}
+
+/// Where a re-flight group stands: ready to fly, or finalized.
+class ReFlightStatusChip extends StatelessWidget {
+  const ReFlightStatusChip({
+    super.key,
+    required this.status,
+    this.dense = false,
+  });
+
+  final ReFlightStatus status;
+  final bool dense;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final colors = MatrixColors.of(context);
+    final words = AppLocalizations.of(context);
+    return switch (status) {
+      ReFlightStatus.readyToFly => StatusChip(
+        icon: Icons.schedule,
+        label: words.reFlyChipReady,
+        background: scheme.secondaryContainer,
+        foreground: scheme.onSecondaryContainer,
+        dense: dense,
+      ),
+      ReFlightStatus.finalized => StatusChip(
+        icon: Icons.verified,
+        label: words.reFlyChipFinalized,
+        background: colors.successContainer,
+        foreground: colors.onSuccessContainer,
+        dense: dense,
+      ),
+      _ => StatusChip(
+        icon: Icons.pending_outlined,
+        label: words.reFlyChipPending,
+        foreground: scheme.onSurface,
+        dense: dense,
       ),
     };
   }

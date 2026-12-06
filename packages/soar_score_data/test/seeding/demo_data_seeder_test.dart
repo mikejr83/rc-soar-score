@@ -64,11 +64,17 @@ void _tests(Backend backend) {
         action: core.AuditAction.stateTransition,
       );
 
-      expect(completed.map(core.ContestTransitionAudit.actionOf), [
+      // Finalized re-flights are logged as transitions too; they are no contest action.
+      expect(completed.map(core.ContestTransitionAudit.actionOf).nonNulls, [
         core.ContestAction.complete,
       ]);
-      expect(completed.single.actorId, owner);
-      expect(running.map(core.ContestTransitionAudit.actionOf), [
+      expect(
+        completed
+            .singleWhere((e) => core.ContestTransitionAudit.actionOf(e) != null)
+            .actorId,
+        owner,
+      );
+      expect(running.map(core.ContestTransitionAudit.actionOf).nonNulls, [
         core.ContestAction.openScoring,
       ]);
     },

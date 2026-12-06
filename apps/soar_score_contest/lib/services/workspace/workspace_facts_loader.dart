@@ -41,6 +41,7 @@ abstract final class WorkspaceFactsLoader {
       _publication(publicationClient ?? client, id, unavailable),
       _landingTables(client, unavailable),
       _audit(client, publicationClient ?? client, contest, actingAccountId),
+      _reFlights(client, id),
     ]);
     final audit = results[4]! as _AuditFacts;
     return WorkspaceFacts.derive(
@@ -50,9 +51,20 @@ abstract final class WorkspaceFactsLoader {
       landingTables: results[3] as List<LandingTableView>?,
       transitions: audit.transitions,
       activity: audit.activity,
+      reFlights: results[5]! as ReFlightList,
       unavailable: unavailable,
       isOffline: isOffline,
     );
+  }
+
+  /// The re-flights refine the current group's counts; without them the card
+  /// counts every flight.
+  static Future<ReFlightList> _reFlights(ApiClient client, Id id) async {
+    try {
+      return await client.reFlightList(id);
+    } on Object {
+      return const ReFlightList(reFlights: []);
+    }
   }
 
   static Future<ContestScores?> _scores(

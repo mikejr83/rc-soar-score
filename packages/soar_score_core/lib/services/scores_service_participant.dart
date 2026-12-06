@@ -36,6 +36,7 @@ extension ParticipantScoresService on ScoresService {
     required int matrixRevision,
     required Map<String, Object?> components,
     String? sourceDevice,
+    int? flight,
   }) => repository.officialScoreRepository.withContestGate(
     access.contestId,
     () async {
@@ -46,6 +47,7 @@ extension ParticipantScoresService on ScoresService {
         matrixRevision: matrixRevision,
         components: components,
         sourceDevice: sourceDevice,
+        flight: flight,
       );
       final stored = await submit();
       // The submission may complete its round or group. The acceptances and
@@ -82,6 +84,7 @@ extension ParticipantScoresService on ScoresService {
     required int matrixRevision,
     required Map<String, Object?> components,
     String? sourceDevice,
+    int? flight,
   }) async {
     final contest = await _requireContest(access.contestId);
     final context = await _configuration(contest);
@@ -92,9 +95,16 @@ extension ParticipantScoresService on ScoresService {
     final earlier = await repository.scoreAttemptRepository
         .findByClientMutationId(contest.id, clientMutationId);
     if (earlier != null) {
-      return _participantReplay(access, round, context, earlier, components);
+      return _participantReplay(
+        access,
+        round,
+        context,
+        earlier,
+        components,
+        flight: flight,
+      );
     }
-    final slot = await _participantSlot(access, round);
+    final slot = await _participantSlot(access, round, flight);
 
     final revision = await repository.matrixRevisionRepository.findById(
       slot.assignment.matrixRevisionId,
@@ -121,7 +131,7 @@ extension ParticipantScoresService on ScoresService {
         accepted: await _accepted(context, slot, round),
       );
     }
-    final next = await _nextParticipantRound(access, round);
+    final next = await _nextParticipantRound(access, slot.assignment);
     if (next.earlierUnscored != null) {
       throw ParticipantSubmissionRefusal(
         409,
@@ -214,7 +224,14 @@ extension ParticipantScoresService on ScoresService {
       final winner = await repository.scoreAttemptRepository
           .findByClientMutationId(contest.id, clientMutationId);
       if (winner == null) rethrow;
-      return _participantReplay(access, round, context, winner, components);
+      return _participantReplay(
+        access,
+        round,
+        context,
+        winner,
+        components,
+        flight: flight,
+      );
     } on StaleRevisionError {
       // A concurrent request stored a score for the slot first.
       final current = await repository.scorePlaceholderRepository
@@ -239,92 +256,78 @@ extension ParticipantScoresService on ScoresService {
       enteredAt: attempt.acceptedAt,
       calculated: calculated,
       authority: Authority.participant,
-      nextRound: (await _nextParticipantRound(access, round)).after,
+      nextRound: (await _nextParticipantRound(access, slot.assignment)).after,
     );
   }
 
-  /// The pilot's live flight in [round] of the current matrix.
-  Future<_Slot> _participantSlot(ParticipantAccess access, int round) async {
-    final flights = await _participantFlights(access);
-    final candidates = flights[round];
-    if (candidates != null && candidates.isNotEmpty) {
-      for (final assignment in candidates) {
-        final placeholder = await repository.scorePlaceholderRepository
-            .findForAssignment(assignment.id);
-        if (placeholder == null || placeholder.scoreRevision == 0) {
-          return _requireSlot(access.contestId, assignment.id);
-        }
-      }
-      return _requireSlot(access.contestId, candidates.first.id);
-    }
-    throw EntityNotFoundError(
-      entityType: 'Round',
-      entityId: access.participationId,
-    );
-  }
-
-  /// The rounds around [round] for the pilot: [_NextRound.earlierUnscored] is
-  /// the first earlier round without a score (the pilot may not skip it) and
-  /// [_NextRound.after] the first later round without one.
-  Future<_NextRound> _nextParticipantRound(
+  /// The pilot's flight in [round] of the current matrix: the one with
+  /// flight sequence [flight], else the first the pilot still owes (the
+  /// original when nothing is owed).
+  Future<_Slot> _participantSlot(
     ParticipantAccess access,
     int round,
+    int? flight,
   ) async {
-    final rounds =
-        (await repository.roundRepository.listForContest(access.contestId))
-            .where((r) => r.isCurrent)
-            .toList()
-          ..sort((a, b) => a.ordinal.compareTo(b.ordinal));
+    final flights = await _participantFlights(access);
+    final found = flights.find(round, sequence: flight);
+    if (found == null) {
+      throw EntityNotFoundError(
+        entityType: 'Round',
+        entityId: access.participationId,
+      );
+    }
+    // A flight a claimed re-flight replaces is not flown again: it takes no
+    // new score, but one it already has is still answered as stored.
+    if (flight != null && !found.canBeSubmitted && !found.hasScore) {
+      throw ParticipantSubmissionRefusal(
+        409,
+        'flight_replaced',
+        'a re-flight replaces this flight; score the re-flight',
+      );
+    }
+    return _requireSlot(access.contestId, found.assignment.id);
+  }
+
+  Future<ParticipantFlights> _participantFlights(
+    ParticipantAccess access,
+  ) async => ParticipantFlights.load(
+    repository,
+    access,
+    rounds: (await repository.roundRepository.listForContest(access.contestId))
+        .where((r) => r.isCurrent)
+        .toList(),
+  );
+
+  /// The flights around [current] for the pilot, in the order they are
+  /// flown: [_NextRound.earlierUnscored] is the round of the first earlier
+  /// flight without a score (the pilot may not skip it) and
+  /// [_NextRound.after] the round of the first later flight without one. A
+  /// flight a claimed re-flight replaces does not have to be scored.
+  Future<_NextRound> _nextParticipantRound(
+    ParticipantAccess access,
+    MatrixAssignment current,
+  ) async {
+    final flights = await _participantFlights(access);
+    final here = flights.flights
+        .where((f) => f.assignment.id == current.id)
+        .firstOrNull;
+    if (here == null) return const _NextRound(null, null);
     int? earlier;
     int? after;
-    final flightsByRound = await _participantFlights(access);
-    for (final r in rounds) {
-      if (access.participation.hasRetiredBy(r.ordinal)) continue;
-      final flights = flightsByRound[r.ordinal] ?? const <MatrixAssignment>[];
-      var unscored = false;
-      for (final flight in flights) {
-        final placeholder = await repository.scorePlaceholderRepository
-            .findForAssignment(flight.id);
-        if (placeholder == null || placeholder.scoreRevision == 0) {
-          unscored = true;
-          break;
-        }
-      }
-      if (!unscored) continue;
-      if (r.ordinal < round) {
-        earlier ??= r.ordinal;
+    for (final f in flights.flights) {
+      if (f.assignment.id == current.id) continue;
+      if (access.participation.hasRetiredBy(f.round.ordinal)) continue;
+      if (!f.owesScore) continue;
+      final before =
+          f.round.ordinal < here.round.ordinal ||
+          (f.round.ordinal == here.round.ordinal && f.sequence < here.sequence);
+      if (before) {
+        earlier ??= f.round.ordinal;
       } else {
-        after ??= r.ordinal;
+        after ??= f.round.ordinal;
       }
     }
     return _NextRound(earlier, after);
-  }
-
-  /// Live flights grouped by their credited round, with newer flights first.
-  Future<Map<int, List<MatrixAssignment>>> _participantFlights(
-    ParticipantAccess access,
-  ) async {
-    final rounds = (await repository.roundRepository.listForContest(
-      access.contestId,
-    )).where((round) => round.isCurrent).toList();
-    final ordinals = {for (final round in rounds) round.id: round.ordinal};
-    final result = <int, List<MatrixAssignment>>{};
-    for (final assignment
-        in await repository.matrixAssignmentRepository.listForParticipation(
-          access.participationId,
-        )) {
-      final ordinal = ordinals[assignment.creditedRoundId];
-      if (assignment.isSuperseded ||
-          ordinal == null ||
-          !ordinals.containsKey(assignment.scheduledRoundId)) {
-        continue;
-      }
-      result.putIfAbsent(ordinal, () => []).add(assignment);
-    }
-    for (final flights in result.values) {
-      flights.sort((a, b) => b.flightSequence.compareTo(a.flightSequence));
-    }
-    return result;
   }
 
   /// The first answer to a mutation id that was stored before, worked out
@@ -337,8 +340,9 @@ extension ParticipantScoresService on ScoresService {
     int round,
     _Configuration context,
     ScoreAttempt earlier,
-    Map<String, Object?> components,
-  ) async {
+    Map<String, Object?> components, {
+    int? flight,
+  }) async {
     final placeholder = await repository.scorePlaceholderRepository.findById(
       earlier.scorePlaceholderId,
     );
@@ -358,6 +362,9 @@ extension ParticipantScoresService on ScoresService {
         earlier.contestId != access.contestId ||
         placeholder.contestParticipationId != access.participationId ||
         scheduled.ordinal != round ||
+        // A request that names a flight is for that flight; one that omits it
+        // is answered whatever flight it first scored.
+        (flight != null && assignment.flightSequence != flight) ||
         earlier.authority != Authority.participant ||
         !_sameComponents(earlier.rawComponents, components)) {
       throw ParticipantSubmissionRefusal(
@@ -381,7 +388,7 @@ extension ParticipantScoresService on ScoresService {
       enteredAt: earlier.acceptedAt,
       calculated: await _calculate(context, earlier.rawComponents),
       authority: Authority.participant,
-      nextRound: (await _nextParticipantRound(access, round)).after,
+      nextRound: (await _nextParticipantRound(access, assignment)).after,
       replayed: true,
       isOfficial: accepted,
     );

@@ -344,6 +344,70 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
     timeout: _longStep,
   );
 
+  // Nothing is stored: the whole-group re-fly below creates and cancels one.
+  await journey.step(
+    'Round 2: a pilot is selected for a re-flight and the move is left',
+    () => inContest(() async {
+      await openRoundGroup(tester, 2, 1);
+      await tapVisible(
+        tester,
+        find.byWidgetPredicate((widget) {
+          final key = widget.key;
+          return key is ValueKey<String> && key.value.startsWith('row-menu-');
+        }).first,
+      );
+      await pumpUntilFound(tester, _key('menu-select-reflight'));
+      await tapVisible(tester, _key('menu-select-reflight'));
+      await pumpUntilFound(tester, _key('refly-existing-yes'));
+      await tapVisible(tester, _key('refly-existing-yes'));
+      await pumpUntilFound(tester, _key('refly-move-group'));
+      expect(find.text(AppLocalizationsEn().reFlyMoveHelp), findsOneWidget);
+      await tapVisible(tester, _key('refly-move-cancel'));
+      await pumpUntilGone(tester, _key('refly-move-dialog'));
+    }),
+    timeout: _longStep,
+  );
+
+  await journey.step(
+    'Round 2: a drawn re-flight is put together and left without creating it',
+    () => inContest(() async {
+      await openRoundGroup(tester, 2, 1);
+      await tapVisible(
+        tester,
+        find.byWidgetPredicate((widget) {
+          final key = widget.key;
+          return key is ValueKey<String> && key.value.startsWith('row-menu-');
+        }).first,
+      );
+      await pumpUntilFound(tester, _key('menu-select-reflight'));
+      await tapVisible(tester, _key('menu-select-reflight'));
+      await pumpUntilFound(tester, _key('refly-existing-no'));
+      await tapVisible(tester, _key('refly-existing-no'));
+      await pumpUntilFound(tester, _key('draw-random'));
+      final words = AppLocalizationsEn();
+      // The pilot of the row is listed, and a move was possible.
+      expect(find.textContaining(words.reFlyDrawHowRow), findsOneWidget);
+      expect(_key('draw-deviation'), findsOneWidget);
+      await tapVisible(tester, _key('draw-random'));
+      await pumpUntilFound(tester, find.text(words.reFlyDrawNoteChoose));
+      await tapVisible(
+        tester,
+        find.byWidgetPredicate((widget) {
+          final key = widget.key;
+          return key is ValueKey<String> &&
+              key.value.startsWith('draw-choice-') &&
+              key.value.endsWith('-accepts');
+        }).last,
+      );
+      await pumpUntilGone(tester, find.text(words.reFlyDrawNoteChoose));
+      await tapVisible(tester, _key('wizard-back'));
+      await pumpUntilFound(tester, find.text(words.reFlyLeaveTitle));
+      await tapVisible(tester, find.text(words.reFlyLeave));
+      await pumpUntilGone(tester, _key('draw-random'));
+    }),
+    timeout: _longStep,
+  );
+
   await journey.step(
     'Workspace mid-run: progress tiles, attention and the links to Scoring',
     () => inContest(() async {
@@ -996,6 +1060,70 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
       }
     }),
   );
+  // The re-flight is cancelled again: while it stands its group would hold the
+  // contest open until its flights are scored.
+  await journey.step(
+    'Round 1: a group is re-flown, followed from the claimant and cancelled',
+    () => inContest(() async {
+      await openRoundGroup(tester, 1, 1);
+      await reflyOpenGroup(tester);
+      final words = AppLocalizationsEn();
+      // The new group opens: ready to fly, with its claimant marked. The
+      // selection page, whose switches read the same, has to be gone first.
+      await pumpUntilGone(tester, _key('refly-reason'));
+      await pumpUntilFound(tester, find.text(words.reFlyChipReady));
+      expect(find.textContaining(words.reFlyStripWhole('A')), findsOneWidget);
+      expect(find.text(words.reFlyMarkGranted), findsOneWidget);
+
+      // The claimant's original row leads back to it.
+      await openRoundGroup(tester, 1, 1);
+      final claimed = find.text(words.scoreReFlightGranted);
+      await pumpUntilFound(tester, claimed);
+      await tapVisible(tester, claimed);
+      final go = find.byWidgetPredicate((widget) {
+        final key = widget.key;
+        return key is ValueKey<String> &&
+            key.value.startsWith('score-refly-go-');
+      });
+      await pumpUntilFound(tester, go);
+      await tapVisible(tester, go);
+      await pumpUntilFound(tester, find.text(words.reFlyChipReady));
+
+      await tapVisible(tester, _key('group-more'));
+      await pumpUntilFound(tester, _key('menu-cancel-reflight'));
+      await tapVisible(tester, _key('menu-cancel-reflight'));
+      await pumpUntilFound(tester, _key('refly-cancel-dialog'));
+      await tapVisible(tester, _key('refly-cancel-confirm'));
+      await pumpUntilGone(tester, _key('refly-cancel-dialog'));
+      // The group is gone and the source group reads as before.
+      await pumpUntilGone(tester, find.text(words.reFlyChipReady));
+      await pumpUntilGone(tester, claimed);
+      await leaveGroupDiscardingPending(tester);
+    }),
+    timeout: _longStep,
+  );
+
+  // The same group is re-flown again and this time flown: its flights are
+  // scored like any others, and the contest finalizes the re-flight itself.
+  await journey.step(
+    'Round 1: a re-flown group is flown and finalizes itself, the claimant '
+    'is marked',
+    () => inContest(() async {
+      final words = AppLocalizationsEn();
+      await openRoundGroup(tester, 1, 1);
+      await reflyOpenGroup(tester);
+      await pumpUntilFound(tester, find.text(words.reFlyChipReady));
+      final flown = await scoreOpenRows(tester, data);
+      expect(flown, isNotEmpty);
+      expectGroupScored(tester);
+      // Every flight is official, so no director action finalizes it.
+      await pumpUntilFound(tester, find.text(words.reFlyChipFinalized));
+      expect(find.text(words.reFlyChipReady), findsNothing);
+      await leaveGroupDiscardingPending(tester);
+    }),
+    timeout: _longStep,
+  );
+
   await journey.step(
     'Round 3: the contest accepts the last entries itself, the director '
     'confirms one',
@@ -1133,4 +1261,21 @@ Future<void> leaveGroupDiscardingPending(WidgetTester tester) async {
     await tapVisible(tester, find.text('Discard'));
   }
   await pumpUntilFound(tester, _key('activity-card'));
+}
+
+/// Starts a re-fly of the group that is open: the dialog is confirmed, one
+/// claimant is chosen (the page's first switch) and the new group opens.
+Future<void> reflyOpenGroup(WidgetTester tester) async {
+  final words = AppLocalizationsEn();
+  await tapVisible(tester, _key('group-more'));
+  await pumpUntilFound(tester, _key('menu-refly-group'));
+  await tapVisible(tester, _key('menu-refly-group'));
+  await pumpUntilFound(tester, _key('refly-group-dialog'));
+  await tapVisible(tester, _key('refly-group-yes'));
+  await pumpUntilFound(tester, _key('refly-reason'));
+  expect(find.text(words.reFlyBlockedNoGrant), findsOneWidget);
+  await tapVisible(tester, find.byType(Switch).first);
+  await pumpUntilGone(tester, find.text(words.reFlyBlockedNoGrant));
+  await tapVisible(tester, _key('wizard-primary'));
+  await pumpUntilGone(tester, _key('refly-reason'));
 }

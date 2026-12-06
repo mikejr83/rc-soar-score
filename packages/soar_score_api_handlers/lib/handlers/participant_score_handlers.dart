@@ -15,13 +15,14 @@ final _logger = Logger('ParticipantScores');
 /// participant routes (`/api/v1/self-scoring`):
 ///
 /// - `POST /rounds/{round}/scores` stores the preliminary score the pilot of the session
-///   enters for one of their own rounds (201 with a
+///   enters for one of their own rounds (a re-flight is named by `flight`) (201 with a
 ///   [SubmitParticipantScoreResponse]). The pilot and the slot come from the
 ///   session, never from the body. A repeat of the same `client_mutation_id`
 ///   answers the first acceptance (200). A refusal answers a
 ///   [ParticipantErrorDto] as the bare body: `score_already_submitted` (409,
 ///   with the accepted score), `validation_failed` (400, with the fields),
-///   `stale_matrix`, `out_of_order` and `mutation_conflict` (409). A closed
+///   `stale_matrix`, `out_of_order`, `flight_replaced` (a claimed re-flight
+///   replaces the flight) and `mutation_conflict` (409). A closed
 ///   or locked contest is 409 `scoring_closed` / `contest_locked`.
 ///
 /// The score is preliminary: an attempt and a `Submitted` slot, no official
@@ -56,6 +57,7 @@ void addParticipantScoreRoutes(
         matrixRevision: body.matrixRevision,
         components: body.components,
         sourceDevice: _sourceDevice(request),
+        flight: body.flight,
       );
       final name = await _pilotName(repository, principal);
       return _json(

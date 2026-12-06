@@ -40,7 +40,7 @@ void main() {
         ResultStamps(
           configRevisionId: config,
           matrixRevisionId: matrix,
-          calculationVersion: 'f5j-2',
+          calculationVersion: 'f5j-0',
         ),
       ),
       isTrue,

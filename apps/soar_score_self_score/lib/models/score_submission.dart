@@ -7,6 +7,7 @@ class ScoreSubmission {
     required this.matrixRevision,
     required this.clientMutationId,
     required this.components,
+    this.flight = 1,
   });
 
   final String contestId;
@@ -23,6 +24,10 @@ class ScoreSubmission {
 
   /// The discipline's score components, such as `time_flown` and `landing`.
   final Map<String, Object?> components;
+
+  /// The flight of the round the score is for: 1 for the original, higher for
+  /// a re-flight.
+  final int flight;
 }
 
 /// What the server stored for a flight, in its own numbers, for the

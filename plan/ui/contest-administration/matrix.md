@@ -20,3 +20,5 @@ The Move dialog asks for a round, a group, a lane when the contest uses lanes, a
 - A moved pilot shows a **Moved** label (icon and text) in the grid; the pilot panel lists the reason.
 - A refused move leaves the grid unchanged and the dialog open with what was entered. A refusal that means the matrix or contest changed offers Reload.
 - No drag and drop.
+
+Re-flight groups are shown with their source group and re-flight number (for example "Group B, Re-Flight 1") in the order set out in [`reflights.md`](../../business-requirements/flight-group-management/reflights.md#placement-of-re-flight-groups). A cancelled re-flight is not shown; its original flights show as normal. Redraw and late additions skip re-flight groups.

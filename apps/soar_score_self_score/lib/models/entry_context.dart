@@ -1,4 +1,5 @@
 import 'landing_result.dart';
+import 'pilot_round.dart';
 import 'score_submission.dart';
 
 /// What the entry form needs to know about the flight it is scoring.
@@ -18,6 +19,8 @@ class EntryContext {
     this.matrixRevision = 0,
     this.alreadySubmitted = false,
     this.submittedScore,
+    this.flight = 1,
+    this.reFlight,
   }) : lastOpenRound = lastOpenRound ?? roundCount;
 
   final String pilotName;
@@ -72,6 +75,13 @@ class EntryContext {
 
   /// What was entered for this flight, when the server sent it.
   final SubmittedScore? submittedScore;
+
+  /// The flight's order within the round: 1 for the original, higher for a
+  /// re-flight. The score is sent with it.
+  final int flight;
+
+  /// Set when the flight is a re-flight, so the form can say so.
+  final PilotReFlight? reFlight;
 }
 
 /// The score a flight already has, as the server stored it, so the form can

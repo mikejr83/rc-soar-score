@@ -639,6 +639,231 @@ void _tests(Backend backend) {
     );
   });
 
+  test('a direct recovery without a conflict id cancels the pending writes '
+      'it names', () async {
+    final score = await ScoresService(harness.serverRepository)
+        .enterOfficialScore(
+          contestId,
+          source.id,
+          clientMutationId: 'initial-score',
+          baseScoreRevision: 0,
+          components: const {'time_flown': 540, 'launch_height': 200},
+          actorId: harness.account,
+          metadata: core.MutationMetadata(
+            clientMutationId: 'initial-score',
+            authority: core.Authority.director,
+            clientTime: DateTime.utc(2026, 10, 14),
+            actorId: harness.account,
+          ),
+        );
+    final firstAttempt = await harness.serverRepository.scoreAttemptRepository
+        .findById(score.officialScore.scoreAttemptId);
+    final inFlight = core.ScoreAttempt.fromJson({
+      ...firstAttempt!.toJson(),
+      'id': core.Id.create().value,
+      'client_mutation_id': 'unfinished-correction',
+      'base_score_revision': 1,
+    });
+    await harness.serverRepository.scoreAttemptRepository.append(
+      inFlight,
+      metadata: core.MutationMetadata(
+        clientMutationId: 'unfinished-correction',
+        authority: core.Authority.director,
+        clientTime: DateTime.utc(2026, 10, 14),
+        actorId: harness.account,
+      ),
+    );
+    SyncMutation discard(String name, core.Id replacement, List<String> ids) =>
+        SyncMutation(
+          id: core.Id.create(),
+          clientMutationId: name,
+          entityType: core.discardReceiptEntityType,
+          entityId: replacement,
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 14),
+          payload: core.VersionedPayload(
+            version: 1,
+            data: {
+              'operation': core.SyncCapabilities.discardScore,
+              'operation_version': 1,
+              'assignment_id': source.id.value,
+              'replacement_assignment_id': replacement.value,
+              'expected_score_revision': 1,
+              'cancel_pending_score_write_ids': ids,
+            },
+          ).toJson(),
+        );
+
+    // The Scoring page read the pending writes itself; nothing names a
+    // conflict. Writes that are not the pending ones leave the score.
+    final wrongId = core.Id.create();
+    final wrong = await harness.exchange(
+      scope,
+      mutations: [
+        discard('direct-wrong', wrongId, ['attempt:${core.Id.create().value}']),
+      ],
+    );
+    expect(wrong.results.single.outcome, isNot(core.MutationOutcome.accepted));
+    expect(await harness.stored('MatrixAssignment', wrongId), isNull);
+
+    final replacementId = core.Id.create();
+    final accepted = await harness.exchange(
+      scope,
+      mutations: [
+        discard('direct-recovery', replacementId, [
+          'attempt:${inFlight.id.value}',
+        ]),
+      ],
+    );
+    expect(accepted.results.single.outcome, core.MutationOutcome.accepted);
+    expect(
+      (await harness.stored(
+        'MatrixAssignment',
+        source.id,
+      ))!['superseded_by_assignment_id'],
+      replacementId.value,
+    );
+  });
+
+  test(
+    'a recovery conflict id is honoured only with the writes it cancels',
+    () async {
+      final score = await ScoresService(harness.serverRepository)
+          .enterOfficialScore(
+            contestId,
+            source.id,
+            clientMutationId: 'initial-score',
+            baseScoreRevision: 0,
+            components: const {'time_flown': 540, 'launch_height': 200},
+            actorId: harness.account,
+            metadata: core.MutationMetadata(
+              clientMutationId: 'initial-score',
+              authority: core.Authority.director,
+              clientTime: DateTime.utc(2026, 10, 14),
+              actorId: harness.account,
+            ),
+          );
+      final firstAttempt = await harness.serverRepository.scoreAttemptRepository
+          .findById(score.officialScore.scoreAttemptId);
+      final inFlight = core.ScoreAttempt.fromJson({
+        ...firstAttempt!.toJson(),
+        'id': core.Id.create().value,
+        'client_mutation_id': 'unfinished-correction',
+        'base_score_revision': 1,
+      });
+      await harness.serverRepository.scoreAttemptRepository.append(
+        inFlight,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'unfinished-correction',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 14),
+          actorId: harness.account,
+        ),
+      );
+      SyncMutation discard(
+        String name,
+        core.MatrixAssignment of,
+        core.Id replacement, {
+        core.Id? conflictId,
+        List<String>? ids,
+      }) => SyncMutation(
+        id: core.Id.create(),
+        clientMutationId: name,
+        entityType: core.discardReceiptEntityType,
+        entityId: replacement,
+        authority: core.Authority.director,
+        clientTime: DateTime.utc(2026, 10, 14),
+        payload: core.VersionedPayload(
+          version: 1,
+          data: {
+            'operation': core.SyncCapabilities.discardScore,
+            'operation_version': 1,
+            'assignment_id': of.id.value,
+            'replacement_assignment_id': replacement.value,
+            'expected_score_revision': 1,
+            'recovery_conflict_id': ?conflictId?.value,
+            'cancel_pending_score_write_ids': ?ids,
+          },
+        ).toJson(),
+      );
+      Future<core.ConflictResolution> resolutionOf(core.Id id) async =>
+          (await harness.serverRepository.syncAcceptorStore.transaction(
+            (tx) => tx.findConflict(id),
+          ))!.resolution;
+
+      // The source's discard is blocked by its unfinished write: a conflict.
+      final blocked = await harness.exchange(
+        scope,
+        mutations: [discard('blocked', source, core.Id.create())],
+      );
+      final conflictId = blocked.conflicts.single.id;
+
+      // Another pilot's score, with nothing pending.
+      final other = (await harness.server.stores.of('MatrixAssignment').all())
+          .cast<core.MatrixAssignment>()
+          .firstWhere((a) => a.id != source.id);
+      await ScoresService(harness.serverRepository).enterOfficialScore(
+        contestId,
+        other.id,
+        clientMutationId: 'other-score',
+        baseScoreRevision: 0,
+        components: const {'time_flown': 500, 'launch_height': 200},
+        actorId: harness.account,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'other-score',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 14),
+          actorId: harness.account,
+        ),
+      );
+
+      // Naming the conflict without the writes it cancels is refused.
+      final bareId = core.Id.create();
+      final bare = await harness.exchange(
+        scope,
+        mutations: [discard('bare', other, bareId, conflictId: conflictId)],
+      );
+      expect(bare.results.single.outcome, core.MutationOutcome.rejected);
+      expect(
+        bare.results.single.reasonCode,
+        core.SyncReasonCode.invalidPayload.code,
+      );
+      expect(await harness.stored('MatrixAssignment', bareId), isNull);
+
+      // Naming another assignment's conflict is refused too.
+      final foreignId = core.Id.create();
+      final foreign = await harness.exchange(
+        scope,
+        mutations: [
+          discard('foreign', other, foreignId, conflictId: conflictId, ids: []),
+        ],
+      );
+      expect(foreign.results.single.outcome, core.MutationOutcome.rejected);
+      expect(await harness.stored('MatrixAssignment', foreignId), isNull);
+      expect(await resolutionOf(conflictId), core.ConflictResolution.pending);
+
+      // The matching recovery discards the score and closes the conflict.
+      final recoveredId = core.Id.create();
+      final recovered = await harness.exchange(
+        scope,
+        mutations: [
+          discard(
+            'recovered',
+            source,
+            recoveredId,
+            conflictId: conflictId,
+            ids: ['attempt:${inFlight.id.value}'],
+          ),
+        ],
+      );
+      expect(recovered.results.single.outcome, core.MutationOutcome.accepted);
+      expect(
+        await resolutionOf(conflictId),
+        isNot(core.ConflictResolution.pending),
+      );
+    },
+  );
+
   test(
     'a reset based on a different score revision leaves the source live',
     () async {

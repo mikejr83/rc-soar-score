@@ -1236,6 +1236,49 @@
       "loadFailed": {
         "message": "Der Wetbewerb konnte nicht geladen werden: {message}",
         "tryAgain": "Nochmal versuchen"
+      },
+      "reflights": {
+        "sectionTitle": "Wiederholungsflüge, Runde {round}",
+        "everyTitle": "Alle Wiederholungsflüge der Runde",
+        "label": "Gruppe {sourceGroup}, Wiederholungsflug {sequence}",
+        "flownIn": "{label} (geflogen in Gruppe {group})",
+        "moved": "Gruppe {group} (verschoben)",
+        "group": "Gruppe {group}",
+        "granted": "Wiederholungsflug dem Piloten zugesprochen",
+        "normalized": "{score} normalisiert",
+        "claimedMark": "(beansprucht)",
+        "flownInGroup": "geflogen in Gruppe {group}",
+        "claimedBy": "Beansprucht von {names}",
+        "type": {
+          "wholeGroup": "Ganze Gruppe erneut",
+          "drawn": "Ausgeloste Gruppe",
+          "move": "Wechsel in eine spätere Gruppe",
+          "other": "Sonstiges"
+        },
+        "status": {
+          "pending": "Ausstehend: wird gebildet",
+          "ready": "Gruppe steht: Flüge noch zu fliegen oder zu werten",
+          "finalized": "Abgeschlossen",
+          "cancelled": "Abgebrochen"
+        },
+        "selection": {
+          "only": "Zählt: der einzige Flug des Piloten in der Runde",
+          "claimed_re_flight": "Zählt: der Pilot hat diesen Wiederholungsflug beansprucht",
+          "higher_score": "Zählt: die höhere normalisierte Punktzahl der Flüge des Piloten",
+          "replaced_by_claim": "Zählt nicht: ersetzt durch den vom Piloten beanspruchten Wiederholungsflug",
+          "awaiting_claim": "Zählt noch nicht: die Rundenpunktzahl des Piloten wartet auf den beanspruchten Wiederholungsflug",
+          "lower_score": "Zählt nicht: ein anderer Flug der Runde war besser",
+          "counts": "Zählt",
+          "notCounts": "Zählt nicht"
+        },
+        "mark": {
+          "claimed": "beanspruchter Wiederholungsflug",
+          "improved": "durch einen Wiederholungsflug verbessert"
+        },
+        "legend": {
+          "claimed": "Beanspruchter Wiederholungsflug: Die Rundenpunktzahl des Piloten ist die des ihm zugesprochenen Wiederholungsflugs.",
+          "improved": "Durch einen Wiederholungsflug verbessert: Der Pilot hat ihn nicht beansprucht, und seine Punktzahl war höher als die des ursprünglichen Flugs."
+        }
       }
     }
   },

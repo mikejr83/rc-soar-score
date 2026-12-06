@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
+import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../../l10n/app_localizations_en.dart';
@@ -293,6 +294,7 @@ class _RowView extends StatelessWidget {
       SemanticsRole role = SemanticsRole.cell,
       List<String> lines = const [],
       Widget? trailing,
+      String? mark,
     }) {
       final column = columns[index++];
       final align = column.align == TextAlign.right
@@ -327,8 +329,17 @@ class _RowView extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Flexible(
-                        child: Text(
-                          text,
+                        child: Text.rich(
+                          TextSpan(
+                            text: text,
+                            children: [
+                              if (mark != null)
+                                TextSpan(
+                                  text: mark,
+                                  style: const TextStyle(fontSize: 9),
+                                ),
+                            ],
+                          ),
                           maxLines: 1,
                           softWrap: false,
                           overflow: TextOverflow.clip,
@@ -403,11 +414,24 @@ class _RowView extends StatelessWidget {
       }
       final text = format.round(score);
       final dropped = value!.dropped;
+      // `*` comes first, then the re-flight mark: `*560†`.
+      final mark = switch (value.mark) {
+        RoundScoreMark.claimant => '†',
+        RoundScoreMark.improved => '‡',
+        RoundScoreMark.none => null,
+      };
+      final markLabel = switch (value.mark) {
+        RoundScoreMark.claimant => l10n.standingsClaimantSemantic,
+        RoundScoreMark.improved => l10n.standingsImprovedSemantic,
+        RoundScoreMark.none => null,
+      };
+      final scoreLabel = dropped ? l10n.standingsDroppedLabel(text) : text;
       cells.add(
         cell(
           dropped ? '*$text' : text,
           fill: dropped ? PaperStyle.dropShade : null,
-          label: dropped ? l10n.standingsDroppedLabel(text) : text,
+          label: markLabel == null ? scoreLabel : '$scoreLabel, $markLabel',
+          mark: mark,
           lines: details ? table.detailLines(value.detail) : const [],
         ),
       );

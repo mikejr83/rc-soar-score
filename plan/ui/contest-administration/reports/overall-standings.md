@@ -24,6 +24,8 @@ The standard layout for this report should be in landscape. The columns for the 
 
 A dropped round's cell should be highlighted.
 
+A round score that involved a re-flight carries the footer indicator `†` (claimant) or `‡` (non-claimant improved by the re-flight), and `*` marks a dropped round (`*†` for a dropped claimant score). The report shows a legend under the table for each indicator in use. Team results use the same indicators. The CSV export outputs a re-flight group like any other group. See [`reflights.md`](../../../business-requirements/flight-group-management/reflights.md#round-score-indicators).
+
 ## Printing
 
 This report will require considerations when printing.

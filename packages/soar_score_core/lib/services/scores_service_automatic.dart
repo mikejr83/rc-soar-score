@@ -89,6 +89,9 @@ extension AutomaticOfficializationService on ScoresService {
             newId: _newId,
           ).recalculate(contestId);
         }
+        // Also with no score newly official: an earlier run may have stopped
+        // after its scores and before the re-flight was finalized.
+        await _finalizeReFlightsAsSystem(contestId);
         return run;
       });
 
@@ -121,7 +124,10 @@ extension AutomaticOfficializationService on ScoresService {
         continue;
       }
       try {
-        if (!await _owesEvaluation(contest.id)) continue;
+        if (!await _owesEvaluation(contest.id)) {
+          await _finalizeReFlightsAsSystem(contest.id);
+          continue;
+        }
         final run = await officializeAndRecalculate(contest.id);
         if (run.changedScores) changed++;
       } on Object catch (error, stackTrace) {
@@ -207,6 +213,7 @@ extension AutomaticOfficializationService on ScoresService {
         if (review.isOpen) review.scorePlaceholderId,
     };
 
+    final claims = await ReflightClaims.load(repository, contestId);
     final promoted = <Id>[];
     final revisions = <Id, int>{};
     var held = 0;
@@ -221,6 +228,7 @@ extension AutomaticOfficializationService on ScoresService {
       final live = await repository.matrixAssignmentRepository.listLiveForRound(
         round.id,
       );
+      final excused = claims.excusedSources(live);
       final lockedGroups = {
         for (final group in await repository.roundGroupRepository.listForRound(
           round.id,
@@ -248,6 +256,7 @@ extension AutomaticOfficializationService on ScoresService {
           unit,
           placeholders: placeholders,
           participations: participations,
+          excused: excused,
         );
         if (!progress.isComplete) continue;
         for (final assignment in unit) {

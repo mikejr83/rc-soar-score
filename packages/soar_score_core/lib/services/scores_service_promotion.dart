@@ -258,7 +258,7 @@ extension PromoteSubmissionService on ScoresService {
     for (var pass = 1; ; pass++) {
       final seen = <ScorePlaceholder>[];
       try {
-        return await repository.officialScoreRepository.withContestGate(
+        final result = await repository.officialScoreRepository.withContestGate(
           contestId,
           () => _promoteOnce(
             contestId,
@@ -271,6 +271,12 @@ extension PromoteSubmissionService on ScoresService {
             seen: seen,
           ),
         );
+        await _finalizeReFlights(
+          contestId,
+          actorId: actorId,
+          metadata: metadata,
+        );
+        return result;
       } on Object catch (error) {
         var moved = error is _SlotMoved;
         if (!moved && seen.isNotEmpty) {

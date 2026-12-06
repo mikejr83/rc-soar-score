@@ -238,6 +238,12 @@ class MatrixServer {
   String drawError;
   bool offline;
 
+  /// The contest's re-flights, as `GET /re-flights` serves them.
+  final List<ReFlight> reFlights = [];
+
+  /// Who was granted each re-flight, by re-flight id.
+  final claimants = <Id, Set<Id>>{};
+
   /// The bodies of the draws received.
   final List<Map<String, dynamic>> draws = [];
 
@@ -361,6 +367,16 @@ class MatrixServer {
       throw http.ClientException('offline', request.url);
     }
     final path = request.url.path;
+    if (!offline && request.method == 'GET' && path.endsWith('/re-flights')) {
+      return _json({
+        're_flights': [for (final reFlight in reFlights) reFlight.toJson()],
+        'claimants': {
+          for (final MapEntry(:key, :value) in claimants.entries)
+            if (reFlights.any((r) => r.id == key && !r.isCancelled))
+              key.value: [for (final id in value) id.value],
+        },
+      });
+    }
     final status = RegExp(r'/matrix/draws/([^/]+)$').firstMatch(path);
     if (status != null) {
       final id = status.group(1)!;

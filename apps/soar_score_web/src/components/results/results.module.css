@@ -380,6 +380,15 @@
   text-decoration-thickness: 1.5px;
   color: var(--text-muted);
 }
+/* A flight that is not the pilot's round score: greyed, its score struck through. */
+.notCounted td {
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.granted {
+  font-style: italic;
+  color: var(--text-muted);
+}
 .scoreLink {
   color: inherit;
   text-decoration: none;
@@ -477,4 +486,25 @@
 .flagMark {
   font-weight: 700;
   color: var(--text);
+}
+
+/* The re-flight detail under the flight groups. */
+.detail {
+  margin-top: 24px;
+  padding: 16px;
+}
+.detail h2 {
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+}
+.detail h3 {
+  margin: 16px 0 6px;
+  font-size: 1rem;
+}
+.detailList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
 }

@@ -12,6 +12,6 @@ The service accepts clients with the same schema version only. Deploy the upgrad
 
 ## Version 4 upgrade and release compatibility
 
-Version 4 changes the live participation index to cover flight sequence 1, allowing a reset reflight to coexist with its original flight. The transactional migration preserves assignments, attempts and score history. Version 4 snapshots are frozen baselines for subsequent changes. Contest imports accept versions 1 through 4.
+Version 4 rebuilds two `matrix_assignments` indexes in one transactional step. The live participation index covers flight sequence 1 only, so a reset re-flight can sit beside its original flight. The live lane index leaves out `Reflight` rows, so a cancelled re-flight keeps its rows but gives its lanes back; the re-flight service checks re-flight lanes itself inside the contest gate. The migration preserves assignments, attempts and score history. Version 4 snapshots are frozen baselines for subsequent changes. Contest imports accept versions 1 through 4.
 
 Release notes must call out that clients and server must upgrade together. The service accepts only clients on the same schema version, so a version 3 installation cannot sync with a version 4 server until upgraded. Upgrade existing databases through the migration.

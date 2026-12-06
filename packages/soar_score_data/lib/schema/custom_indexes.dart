@@ -91,9 +91,14 @@ const customIndexes = <String, List<String>>{
   ],
   'matrix_assignments': [
     // A lane holds one pilot per group, among assignments not moved away.
+    // A re-flight's flights are left out: a cancelled re-flight keeps its
+    // rows but gives its lanes back, which an index cannot see (the status is
+    // on another table). The re-flight service checks those lanes itself,
+    // inside the contest gate.
     'CREATE UNIQUE INDEX matrix_assignments_live_lane ON matrix_assignments '
         '(scheduled_round_id, "group", lane) '
-        'WHERE lane IS NOT NULL AND superseded_by_assignment_id IS NULL',
+        'WHERE lane IS NOT NULL AND superseded_by_assignment_id IS NULL '
+        "AND assignment_type <> 'Reflight'",
     // A pilot flies a credited round once through the matrix.
     'CREATE UNIQUE INDEX matrix_assignments_live_participation ON '
         'matrix_assignments (contest_participation_id, credited_round_id) '

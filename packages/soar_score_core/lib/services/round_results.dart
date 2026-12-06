@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import 'round_flight_result.dart';
+import 'round_re_flight.dart';
 
 /// The calculated results of one round, by group.
 class RoundResults extends Equatable {
@@ -8,7 +9,9 @@ class RoundResults extends Equatable {
     required this.ordinal,
     this.isStale = false,
     Iterable<RoundFlightResult> flights = const [],
-  }) : flights = List.unmodifiable(flights);
+    Iterable<RoundReFlight> reFlights = const [],
+  }) : flights = List.unmodifiable(flights),
+       reFlights = List.unmodifiable(reFlights);
 
   factory RoundResults.fromJson(Map<String, Object?> json) => RoundResults(
     ordinal: json['ordinal']! as int,
@@ -16,6 +19,11 @@ class RoundResults extends Equatable {
     flights: [
       for (final item in json['flights']! as List<Object?>)
         RoundFlightResult.fromJson(item! as Map<String, Object?>),
+    ],
+    // Servers from before re-flight display leave this out.
+    reFlights: [
+      for (final item in json['re_flights'] as List<Object?>? ?? const [])
+        RoundReFlight.fromJson(item! as Map<String, Object?>),
     ],
   );
 
@@ -28,6 +36,10 @@ class RoundResults extends Equatable {
   /// The flights of the round, by group and then group score, best first.
   final List<RoundFlightResult> flights;
 
+  /// The re-flights that credit the round, cancelled and pending ones
+  /// included, by source group and re-flight number.
+  final List<RoundReFlight> reFlights;
+
   bool get isPreliminary =>
       isStale || flights.any((f) => f.result.isPreliminary);
 
@@ -36,8 +48,9 @@ class RoundResults extends Equatable {
     'stale': isStale,
     'preliminary': isPreliminary,
     'flights': [for (final item in flights) item.toJson()],
+    're_flights': [for (final item in reFlights) item.toJson()],
   };
 
   @override
-  List<Object?> get props => [ordinal, isStale, flights];
+  List<Object?> get props => [ordinal, isStale, flights, reFlights];
 }

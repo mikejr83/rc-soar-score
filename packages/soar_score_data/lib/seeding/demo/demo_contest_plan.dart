@@ -1,6 +1,7 @@
 import 'package:soar_score_core/soar_score_core.dart' as core;
 
 import 'demo_ids.dart';
+import 'demo_re_flight.dart';
 
 /// What one demo contest looks like once the seeder has built it.
 class DemoContestPlan {
@@ -25,6 +26,7 @@ class DemoContestPlan {
     this.pendingSlots = 0,
     this.reviewedSlots = 0,
     this.configured = true,
+    this.reFlights = const [],
   });
 
   /// Names the contest's ids (see [DemoIds]).
@@ -78,6 +80,10 @@ class DemoContestPlan {
   /// Whether the contest gets a configuration.
   final bool configured;
 
+  /// Re-flights awarded in scored rounds, scored and finalized before the
+  /// contest moves on.
+  final List<DemoReFlight> reFlights;
+
   bool get drawn => rounds > 0;
 
   bool get scored => scoredRounds > 0 || partialSlots > 0;
@@ -97,6 +103,15 @@ class DemoContestPlan {
       rounds: 5,
       groupsPerRound: 2,
       scoredRounds: 5,
+      reFlights: [
+        DemoReFlight(type: core.ReFlightType.randomDraw, round: 2, group: 2),
+        DemoReFlight(
+          type: core.ReFlightType.reflyEntireGroup,
+          round: 4,
+          group: 2,
+          claimants: 2,
+        ),
+      ],
     ),
     DemoContestPlan(
       number: 2,
@@ -115,6 +130,16 @@ class DemoContestPlan {
       partialSlots: 5,
       pendingSlots: 4,
       reviewedSlots: 1,
+      reFlights: [
+        // Round 5 is still being flown: its last group has not flown, which
+        // is where a pilot of the first group can be moved to.
+        DemoReFlight(
+          type: core.ReFlightType.moveToGroup,
+          round: 5,
+          group: 1,
+          targetGroup: 3,
+        ),
+      ],
     ),
     DemoContestPlan(
       number: 3,

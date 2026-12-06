@@ -326,6 +326,7 @@ class SyncLog {
     reasonCode: reasonCode,
     errorMessage: message,
     dependsOnMutationId: mutation.dependsOnMutationId,
+    aggregateId: mutation.aggregateId,
   );
 
   Future<void> appendAudit(

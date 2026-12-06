@@ -88,6 +88,7 @@ System data (shipped profiles, system roles, landing tables) is not a scope. It 
       "authority": "Director",
       "client_time": "2026-10-13T12:00:00Z",
       "depends_on_mutation_id": "…",
+      "aggregate_id": "…",
       "payload": {}
     }
   ]
@@ -218,6 +219,10 @@ A refusal is recorded and is final: a retry of the same `client_mutation_id` ret
 A retry of an accepted intent writes nothing. It is answered `Accepted` with `replayed: true` only while the slot still shows the adoption (the current official score cites the source attempt and has the recorded score revision). If a newer source or official version is current, the answer is `Rejected` `stale_source` with the current data in `changes`; an earlier receipt never rewinds current state. The result of a replay needs no new official version, even if the slot was locked afterwards.
 
 ### Atomic aggregate
+
+A mutation may carry an optional `aggregate_id` in a request: the mutations of one request that share it are one operation (a re-flight with its group, flights, placeholders and participants, for example). The service decides them together in one transaction: all are accepted, or none is. The first one that is not accepted is recorded as rejected with its own reason code, the others are answered `skipped` with `dependency_failed` and nothing of them is stored, so a pull, a recalculation or a publication never sees half an operation. The accepted records keep the `aggregate_id`, which is how other installations apply them together.
+
+A re-flight's lane has no unique index (a cancelled re-flight gives its lane back, and its status is on another row). The service checks the lane of an accepted re-flight assignment under the contest's database-backed score gate, the one every re-flight writer takes, so concurrent service instances cannot both take it.
 
 The service marks every mutation record written by one adoption (official score, placeholder, superseded reviews, audit events and the intent's own receipt) with the same `aggregate_id`. This applies to adoptions made by the service's own routes too. When the service builds a page of changes it never splits an aggregate: it adds the rest of the aggregate to the page, which may then exceed the page size. The client applies an aggregate in one local transaction, with the intent's state change, in the order given by sequence, and advances the cursor only after it. Changes of an aggregate carry its `aggregate_id` on the wire. The intent's own change (entity type `ScorePromotion`, entity id the operation id, no revision) comes last and its payload data is the intent plus `official_score_id` and `score_revision`; it is how the installation learns that its intent was decided. Entities in an aggregate keep their own revisions and the usual skip rule for an equal or higher stored revision.
 

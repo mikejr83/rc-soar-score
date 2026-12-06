@@ -16,6 +16,7 @@ import { ContestHeader } from "./contest-header";
 import { useContest } from "./contest-provider";
 import { ContestLoadFailed, ContestNotFound, ContestNotVisible } from "./contest-states";
 import { FlightGroupTable, flightRowId } from "./flight-group-table";
+import { ReFlightDetail } from "./re-flight-detail";
 import { OverallResultsTable } from "./overall-results-table";
 import styles from "./results.module.css";
 import { RoundSelector } from "./round-selector";
@@ -119,6 +120,11 @@ function Body({
               highlightPilotKey={pilotKey}
             />
           ))}
+          <ReFlightDetail
+            round={round}
+            pilot={pilotKey ? contest.pilotRoundDetail(round, pilotKey) : undefined}
+            reFlights={contest.reFlightsOf(round)}
+          />
         </>
       );
     }

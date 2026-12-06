@@ -1,6 +1,7 @@
 import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
+import 'participant_reflight_views.dart';
 import 'participant_views.dart';
 
 /// The participant results routes (#146): the pilot's group in a round and
@@ -13,11 +14,17 @@ import 'participant_views.dart';
 
 /// The group the pilot flew in during round [roundOrdinal], or null when the
 /// pilot has no flight in that round (also for a round that does not exist).
+///
+/// A round the pilot re-flew has more than one group. [flightSequence] picks
+/// the flight whose group is wanted (1 is the original); without it the
+/// group is the one of the flight that counts for the pilot's round, else the
+/// latest flight with a score, else the original.
 Future<ParticipantGroupResultsDto?> participantGroupResults(
   Repository repository,
   ParticipantAccess access,
-  int roundOrdinal,
-) async {
+  int roundOrdinal, {
+  int? flightSequence,
+}) async {
   final calculation = await PreliminaryResultsService(repository)
       .calculate(access.contestId);
   final round = calculation.rounds
@@ -25,33 +32,49 @@ Future<ParticipantGroupResultsDto?> participantGroupResults(
       .firstOrNull;
   if (round == null) return null;
 
+  final claims = await ReflightClaims.load(repository, access.contestId);
+  final live = claims.standing(
+    await repository.matrixAssignmentRepository.listLiveForRound(round.id),
+  );
+  final granted = claims.excusedSources(live);
   final slots = {
     for (final slot in calculation.input.scored)
-      if (slot.round.ordinal == roundOrdinal)
-        slot.assignment.contestParticipationId: slot,
+      if (slot.round.ordinal == roundOrdinal) slot.assignment.id: slot,
+  };
+  final pilotKey = access.participation.id.value;
+  final engineFlights = {
+    for (final flight
+        in calculation.recalculation?.flights ?? const <F5jRoundFlight>[])
+      if (flight.round == roundOrdinal)
+        (flight.pilotId, flight.flightSequence): flight,
   };
 
-  // One flight per pilot: the one the results count (the scored original or
-  // the scored re-flight), else the highest flight sequence. A scored
-  // original beside a later unscored re-flight stays in its own group.
-  final byPilot = <Id, MatrixAssignment>{};
-  for (final assignment
-      in await repository.matrixAssignmentRepository.listLiveForRound(
-        round.id,
-      )) {
-    final pilot = assignment.contestParticipationId;
-    if (slots[pilot]?.assignment.id == assignment.id) {
-      byPilot[pilot] = assignment;
-      continue;
-    }
-    if (slots.containsKey(pilot)) continue;
-    final best = byPilot[pilot];
-    if (best == null || assignment.flightSequence >= best.flightSequence) {
-      byPilot[pilot] = assignment;
-    }
+  // The pilot's own flights in the round, in flight order.
+  final own = [
+    for (final assignment in live)
+      if (assignment.contestParticipationId == access.participation.id)
+        assignment,
+  ]..sort((a, b) => a.flightSequence.compareTo(b.flightSequence));
+  if (own.isEmpty) return null;
+  final MatrixAssignment mine;
+  if (flightSequence != null) {
+    final picked = own
+        .where((a) => a.flightSequence == flightSequence)
+        .firstOrNull;
+    if (picked == null) return null;
+    mine = picked;
+  } else {
+    mine =
+        own
+            .where(
+              (a) =>
+                  engineFlights[(pilotKey, a.flightSequence)]?.selected ??
+                  false,
+            )
+            .firstOrNull ??
+        own.where((a) => slots.containsKey(a.id)).lastOrNull ??
+        own.first;
   }
-  final mine = byPilot[access.participation.id];
-  if (mine == null) return null;
 
   final participations = {
     for (final p
@@ -60,34 +83,32 @@ Future<ParticipantGroupResultsDto?> participantGroupResults(
         ))
       p.id: p,
   };
-  final flights = {
-    for (final flight
-        in calculation.recalculation?.flights ?? const <F5jRoundFlight>[])
-      if (flight.round == roundOrdinal) flight.pilotId: flight,
-  };
   final landing = await _landingResults(repository, calculation.revision);
+  final indicators = roundIndicators(calculation);
 
-  final inGroup = <ContestParticipation>[
-    for (final assignment in byPilot.values)
+  final inGroup = <(ContestParticipation, MatrixAssignment)>[
+    for (final assignment in live)
       if (assignment.group == mine.group)
         if (participations[assignment.contestParticipationId]
             case final participation? when participation.isPilot)
-          participation,
+          (participation, assignment),
   ];
   final profiles = await repository.participantProfileRepository.findByIds([
-    for (final participation in inGroup) participation.participantProfileId,
+    for (final (participation, _) in inGroup)
+      participation.participantProfileId,
   ]);
 
   final rows =
       <({double? sortKey, bool pending, ParticipantGroupRowDto row})>[];
-  for (final participation in inGroup) {
+  for (final (participation, assignment) in inGroup) {
     final profile = profiles[participation.participantProfileId];
     final name = [
       profile?.firstName,
       profile?.lastName,
     ].whereType<String>().join(' ');
-    final slot = slots[participation.id];
-    final flight = flights[participation.id.value];
+    final slot = slots[assignment.id];
+    final pilot = participation.id.value;
+    final flight = engineFlights[(pilot, assignment.flightSequence)];
     final retired = participation.hasRetiredBy(roundOrdinal);
     final components = slot?.components;
     final seconds = components?['time_flown'];
@@ -120,11 +141,20 @@ Future<ParticipantGroupResultsDto?> participantGroupResults(
         landingPoints: landingResult?.pointValue,
         flightScore: flight?.group.groupScore,
         rawScore: flight?.flight.rawScore,
-        roundScore: flight?.group.groupScore,
+        // The pilot's round score: the flight that counts, whichever group
+        // it was flown in.
+        // Null while the engine selects none (a claimant awaiting the
+        // re-flight); the flight's own result is `flightScore`.
+        roundScore: roundScoreOf(calculation, roundOrdinal, pilot),
         zeroReason: zero ? flight!.flight.zeroReasons.firstOrNull?.code : null,
         // An open review holds the pilot's entry, which is still shown.
         reviewPending:
             slot?.placeholder.state == ScorePlaceholderState.inReview,
+        // Only a pilot who flew more than once has a flight that does not
+        // count.
+        counts: flight?.selected ?? true,
+        indicator: indicators[(roundOrdinal, pilot)],
+        reFlightGranted: granted.contains(assignment.id),
       ),
     ));
   }
@@ -138,17 +168,32 @@ Future<ParticipantGroupResultsDto?> participantGroupResults(
     return b.sortKey!.compareTo(a.sortKey!);
   });
 
+  // A group of its own (draw or whole group) is headed by its source group
+  // and re-flight number; a move flies in an ordinary group.
+  ReFlight? reFlight;
+  if (mine.reFlightId != null) {
+    reFlight = await repository.reFlightRepository.findById(mine.reFlightId!);
+    if (reFlight?.type == ReFlightType.moveToGroup) reFlight = null;
+  }
+
   final latest = calculation.latestRound;
   return ParticipantGroupResultsDto(
     round: roundOrdinal,
     group: participantGroupLabel(mine.group - 1),
+    flight: mine.flightSequence,
+    reFlightNumber: reFlight?.sequence,
+    sourceGroup: reFlight == null
+        ? null
+        : participantGroupLabel(reFlight.sourceGroup - 1),
     latestRound: latest < roundOrdinal ? roundOrdinal : latest,
     preliminary:
-        // A retiree with no score is not a missing required score.
+        // A retiree with no score is not a missing required score, nor is a
+        // claimant's excused original.
         rows.any(
           (r) =>
               (r.sortKey == null &&
-                  r.row.state != ParticipantScoreState.retired) ||
+                  r.row.state != ParticipantScoreState.retired &&
+                  !r.row.reFlightGranted) ||
               r.pending,
         ) ||
         calculation.input.incompleteGroups.contains((roundOrdinal, mine.group)),

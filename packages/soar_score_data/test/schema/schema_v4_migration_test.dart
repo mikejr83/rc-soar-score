@@ -60,9 +60,17 @@ class _OldDatabase extends SoarScoreDatabase {
   );
 }
 
+/// The live-lane index definition; version 4 leaves `Reflight` rows out.
+Future<String> _laneIndex(GeneratedDatabase db) async {
+  final sql = db.executor.dialect == SqlDialect.sqlite
+      ? "SELECT sql AS def FROM sqlite_master WHERE type = 'index' AND name = 'matrix_assignments_live_lane'"
+      : "SELECT indexdef AS def FROM pg_indexes WHERE schemaname = current_schema() AND indexname = 'matrix_assignments_live_lane'";
+  return (await db.customSelect(sql).getSingle()).read<String>('def');
+}
+
 void main() {
   forEachBackend((backend) {
-    test('failed v4 index creation rolls back the v3 index', () async {
+    test('failed v4 index creation rolls back both v3 indexes', () async {
       final temp = await Directory.systemTemp.createTemp('soar-v4-rollback-');
       final file = File('${temp.path}/database.sqlite');
       SoarScoreDatabase? current;
@@ -109,6 +117,8 @@ void main() {
         current = original;
         final index = await original.customSelect(indexSql).getSingle();
         expect(index.read<String>('sql'), isNot(contains('flight_sequence')));
+        // The lane index is rebuilt first in the same step; it rolls back too.
+        expect(await _laneIndex(original), isNot(contains('Reflight')));
         await original.close();
         current = null;
         final upgraded = SoarScoreDatabase(
@@ -118,6 +128,7 @@ void main() {
         current = upgraded;
         final updated = await upgraded.customSelect(indexSql).getSingle();
         expect(updated.read<String>('sql'), contains('flight_sequence'));
+        expect(await _laneIndex(upgraded), contains('Reflight'));
       } finally {
         await current?.close();
         if (admin != null) {
@@ -180,6 +191,7 @@ void main() {
                 .customSelect('SELECT COUNT(*) AS n FROM matrix_assignments')
                 .getSingle();
             expect(before.read<int>('n'), 1);
+            expect(await _laneIndex(old), isNot(contains('Reflight')));
             await old.close();
             current = null;
             for (var i = 0; i < 2; i++) {
@@ -194,6 +206,9 @@ void main() {
                   : "SELECT indexdef AS sql FROM pg_indexes WHERE schemaname = current_schema() AND indexname = 'matrix_assignments_live_participation'";
               final index = await upgraded.customSelect(sql).getSingle();
               expect(index.read<String>('sql'), contains('flight_sequence'));
+              final lane = await _laneIndex(upgraded);
+              expect(lane, contains('Reflight'));
+              expect(lane, contains('superseded_by_assignment_id'));
               final pilot = await upgraded
                   .customSelect(
                     "SELECT first_name FROM participant_profiles WHERE id = 'pilot'",

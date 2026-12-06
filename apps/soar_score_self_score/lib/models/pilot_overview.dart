@@ -23,10 +23,15 @@ class PilotOverview {
   final List<PilotRound> rounds;
   final ScoringAccess access;
 
-  /// The round that must be scored before any later one opens.
+  /// The round that must be scored before any later one opens: the round of
+  /// the first flight to score, a re-flight included.
   int get nextRound => rounds
       .firstWhere(
-        (round) => round.status == PilotRoundStatus.nextToScore,
+        (round) =>
+            round.status == PilotRoundStatus.nextToScore ||
+            round.reFlights.any(
+              (reFlight) => reFlight.status == PilotRoundStatus.nextToScore,
+            ),
         orElse: () => rounds.last,
       )
       .number;

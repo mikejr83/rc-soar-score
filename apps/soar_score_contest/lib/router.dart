@@ -8,6 +8,8 @@ import 'package:soar_score_contest/pages/contest/report_viewer_page.dart';
 import 'package:soar_score_contest/services/reports/viewer/report_printers.dart';
 import 'package:soar_score_contest/pages/contest/reports_page.dart';
 import 'package:soar_score_contest/pages/contest/sync_page.dart';
+import 'package:soar_score_contest/pages/contest/re_flight_draw_page.dart';
+import 'package:soar_score_contest/pages/contest/re_flight_page.dart';
 import 'package:soar_score_contest/pages/contest/scoring_page.dart';
 
 import 'app_mode_provider.dart';
@@ -115,6 +117,23 @@ String contestScoringPath(String contestId, {int? round, int? group}) {
   return query.isEmpty ? base : '$base?${query.join('&')}';
 }
 
+/// The Re-Flight Group Selection page for [group] of [round] of the contest
+/// with [contestId].
+String contestReFlightPath(String contestId, int round, int group) =>
+    '$contestsPath/$contestId/scoring/re-flight?round=$round&group=$group';
+
+/// The page that puts together a drawn re-flight group of round [round],
+/// opened from [group], with the pilot of the participation [pilot] already
+/// granted the re-flight.
+String contestReFlightDrawPath(
+  String contestId,
+  int round,
+  int group, {
+  String? pilot,
+}) =>
+    '$contestsPath/$contestId/scoring/re-flight/draw'
+    '?round=$round&group=$group${pilot == null ? '' : '&pilot=$pilot'}';
+
 /// The reports page of the contest with [contestId].
 String contestReportsPath(String contestId) =>
     '$contestsPath/$contestId/reports';
@@ -168,6 +187,8 @@ GoRouter buildAppRouter({
   final wizardGuard = UnsavedChangesGuard();
   final configurationGuard = UnsavedChangesGuard();
   final scoringGuard = UnsavedChangesGuard();
+  final reFlightGuard = UnsavedChangesGuard();
+  final reFlightDrawGuard = UnsavedChangesGuard();
   final participantsGuard = UnsavedChangesGuard();
   return GoRouter(
     initialLocation: initialLocation,
@@ -341,6 +362,29 @@ GoRouter buildAppRouter({
               guard: scoringGuard,
             ),
             onExit: (context, state) => scoringGuard.confirmLeave(),
+          ),
+          _shellRoute(
+            path: '$contestsPath/:contestId/scoring/re-flight',
+            name: 'contestReFlight',
+            builder: (context, state) => ContestReFlightPage(
+              contestId: state.pathParameters['contestId']!,
+              round: int.tryParse(state.uri.queryParameters['round'] ?? ''),
+              group: int.tryParse(state.uri.queryParameters['group'] ?? ''),
+              guard: reFlightGuard,
+            ),
+            onExit: (context, state) => reFlightGuard.confirmLeave(),
+          ),
+          _shellRoute(
+            path: '$contestsPath/:contestId/scoring/re-flight/draw',
+            name: 'contestReFlightDraw',
+            builder: (context, state) => ContestReFlightDrawPage(
+              contestId: state.pathParameters['contestId']!,
+              round: int.tryParse(state.uri.queryParameters['round'] ?? ''),
+              group: int.tryParse(state.uri.queryParameters['group'] ?? ''),
+              pilot: state.uri.queryParameters['pilot'],
+              guard: reFlightDrawGuard,
+            ),
+            onExit: (context, state) => reFlightDrawGuard.confirmLeave(),
           ),
           _shellRoute(
             path: '$contestsPath/:contestId/reports',
