@@ -30,22 +30,20 @@ export function ResultsLegend({ rows }: { rows: PilotStandingRow[] }) {
           })}
         </p>
       )}
-      {marks.has('claimed') && (
+      {marks.has("claimed") && (
         <p className={styles.tableKey}>
           <span aria-hidden="true" className={styles.droppedMark}>
             {markSymbol.claimed}
-          </span>{' '}
-          Claimed re-flight: the pilot&apos;s round score is the score of the
-          re-flight they were awarded.
+          </span>{" "}
+          {t("reflights.legend.claimed")}
         </p>
       )}
-      {marks.has('improved') && (
+      {marks.has("improved") && (
         <p className={styles.tableKey}>
           <span aria-hidden="true" className={styles.droppedMark}>
             {markSymbol.improved}
-          </span>{' '}
-          Improved by a re-flight: the pilot did not claim it, and its score was
-          higher than the original flight&apos;s.
+          </span>{" "}
+          {t("reflights.legend.improved")}
         </p>
       )}
     </>

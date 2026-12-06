@@ -4,7 +4,7 @@ import { formatScore, formatTime } from "@/lib/results/format";
 import {
   detailKeys,
   hasRawComponents,
-  selectionText,
+  selectionKey,
   type ScoreFields,
   timeKey,
   type FlightGroup,
@@ -58,13 +58,13 @@ export function FlightGroupTable({
   const groupTitle =
     group.reflight === undefined
       ? t("flightGroups.groupTitle", { group: group.group })
-      : t("flightGroups.reflightTitle", { group: group.group, reflight: group.reflight });
+      : t("flightGroups.reflightTitle", { group: group.sourceGroup ?? group.group, reflight: group.reflight });
   return (
     <section className={styles.group} aria-label={groupTitle}>
       <div className={styles.groupHead}>
         <span className="eyebrow">{t("round.number", { round: group.round })}</span>
         <h2>
-          {t("flightGroups.group")} <span className="stencil">{group.group}</span>
+          {t("flightGroups.group")} <span className="stencil">{group.sourceGroup ?? group.group}</span>
         </h2>
         {group.reflight !== undefined && (
           <span className="pill">{t("flightGroups.reflight", { reflight: group.reflight })}</span>
@@ -123,7 +123,7 @@ export function FlightGroupTable({
                     </td>
                     <td>{f.country}</td>
                     <td colSpan={columns - 2} className={styles.granted}>
-                      Re-Flight granted to pilot
+                      {t("reflights.granted")}
                     </td>
                   </tr>
                 );
@@ -138,7 +138,7 @@ export function FlightGroupTable({
                     .filter(Boolean)
                     .join(" ") || undefined}
                   aria-current={highlighted ? "true" : undefined}
-                  title={notCounted ? selectionText(f) : undefined}
+                  title={notCounted ? t(`reflights.selection.${selectionKey(f)}`) : undefined}
                 >
                   <td className={`${styles.sticky} ${styles.stickyEdge}`} style={{ left: 0, fontWeight: 600 }}>
                     {f.name || t("pilotWithheld")}
@@ -159,7 +159,7 @@ export function FlightGroupTable({
                   <td className={num}>{formatScore(f.rawPoints)}</td>
                   <td className={num}>
                     <span className={notCounted ? styles.struck : undefined}>{formatScore(f.groupScore)}</span>
-                    {notCounted && <span className="visually-hidden"> ({selectionText(f)})</span>}
+                    {notCounted && <span className="visually-hidden"> ({t(`reflights.selection.${selectionKey(f)}`)})</span>}
                   </td>
                   <td className={num}>{f.penaltyPoints === 0 ? "-" : formatScore(f.penaltyPoints)}</td>
                 </tr>

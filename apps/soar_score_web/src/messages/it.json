@@ -1236,6 +1236,49 @@
       "loadFailed": {
         "message": "Impossibile caricare la gara: {message}",
         "tryAgain": "Riprova"
+      },
+      "reflights": {
+        "sectionTitle": "Rivoli, manche {round}",
+        "everyTitle": "Tutti i rivoli della manche",
+        "label": "Gruppo {sourceGroup}, rivolo {sequence}",
+        "flownIn": "{label} (volato nel gruppo {group})",
+        "moved": "Gruppo {group} (spostato)",
+        "group": "Gruppo {group}",
+        "granted": "Rivolo concesso al pilota",
+        "normalized": "{score} normalizzato",
+        "claimedMark": "(rivendicato)",
+        "flownInGroup": "volato nel gruppo {group}",
+        "claimedBy": "Rivendicato da {names}",
+        "type": {
+          "wholeGroup": "Gruppo intero di nuovo",
+          "drawn": "Gruppo sorteggiato",
+          "move": "Spostamento in un gruppo successivo",
+          "other": "Altro"
+        },
+        "status": {
+          "pending": "In sospeso: in formazione",
+          "ready": "Gruppo definito: voli da effettuare o valutare",
+          "finalized": "Finalizzato",
+          "cancelled": "Annullato"
+        },
+        "selection": {
+          "only": "Conta: l'unico volo del pilota nella manche",
+          "claimed_re_flight": "Conta: il pilota ha rivendicato questo rivolo",
+          "higher_score": "Conta: il punteggio normalizzato più alto dei voli del pilota",
+          "replaced_by_claim": "Non conta: sostituito dal rivolo rivendicato dal pilota",
+          "awaiting_claim": "Non conta ancora: il punteggio di manche del pilota attende il rivolo rivendicato",
+          "lower_score": "Non conta: un altro volo della manche ha ottenuto di più",
+          "counts": "Conta",
+          "notCounts": "Non conta"
+        },
+        "mark": {
+          "claimed": "rivolo rivendicato",
+          "improved": "migliorato da un rivolo"
+        },
+        "legend": {
+          "claimed": "Rivolo rivendicato: il punteggio di manche del pilota è quello del rivolo che gli è stato concesso.",
+          "improved": "Migliorato da un rivolo: il pilota non l'ha rivendicato e il suo punteggio era superiore a quello del volo originale."
+        }
       }
     }
   },

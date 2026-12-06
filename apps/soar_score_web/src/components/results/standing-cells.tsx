@@ -12,10 +12,6 @@ const placeWidth = 64;
 
 /** The footer indicators of a round score a re-flight changed. */
 export const markSymbol = { claimed: "†", improved: "‡" } as const;
-export const markText = {
-  claimed: "claimed re-flight",
-  improved: "improved by a re-flight",
-} as const;
 const num = `${styles.numCol} num`;
 
 /** A place with the tie indicator, spoken as "Place 2, tied". */
@@ -135,7 +131,7 @@ export function PilotCells({
                     <span aria-hidden="true" className={styles.droppedMark}>
                       {markSymbol[mark]}
                     </span>
-                    <span className="visually-hidden"> ({markText[mark]})</span>
+                    <span className="visually-hidden"> ({t(`reflights.mark.${mark}`)})</span>
                   </>
                 )}
               </Link>

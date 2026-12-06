@@ -1236,6 +1236,49 @@
       "loadFailed": {
         "message": "No se pudo cargar el concurso: {message}",
         "tryAgain": "Intentar de nuevo"
+      },
+      "reflights": {
+        "sectionTitle": "Revuelos, ronda {round}",
+        "everyTitle": "Todos los revuelos de la ronda",
+        "label": "Grupo {sourceGroup}, revuelo {sequence}",
+        "flownIn": "{label} (volado en el grupo {group})",
+        "moved": "Grupo {group} (trasladado)",
+        "group": "Grupo {group}",
+        "granted": "Revuelo concedido al piloto",
+        "normalized": "{score} normalizado",
+        "claimedMark": "(reclamado)",
+        "flownInGroup": "volado en el grupo {group}",
+        "claimedBy": "Reclamado por {names}",
+        "type": {
+          "wholeGroup": "Grupo completo de nuevo",
+          "drawn": "Grupo sorteado",
+          "move": "Traslado a un grupo posterior",
+          "other": "Otro"
+        },
+        "status": {
+          "pending": "Pendiente: en formación",
+          "ready": "Grupo fijado: vuelos por realizar o puntuar",
+          "finalized": "Finalizado",
+          "cancelled": "Cancelado"
+        },
+        "selection": {
+          "only": "Cuenta: el único vuelo del piloto en la ronda",
+          "claimed_re_flight": "Cuenta: el piloto reclamó este revuelo",
+          "higher_score": "Cuenta: la mayor puntuación normalizada de los vuelos del piloto",
+          "replaced_by_claim": "No cuenta: sustituido por el revuelo que el piloto reclamó",
+          "awaiting_claim": "Aún no cuenta: la puntuación de ronda del piloto espera el revuelo que reclamó",
+          "lower_score": "No cuenta: otro vuelo de la ronda obtuvo más puntos",
+          "counts": "Cuenta",
+          "notCounts": "No cuenta"
+        },
+        "mark": {
+          "claimed": "revuelo reclamado",
+          "improved": "mejorado por un revuelo"
+        },
+        "legend": {
+          "claimed": "Revuelo reclamado: la puntuación de ronda del piloto es la del revuelo que se le concedió.",
+          "improved": "Mejorado por un revuelo: el piloto no lo reclamó y su puntuación fue superior a la del vuelo original."
+        }
       }
     }
   },

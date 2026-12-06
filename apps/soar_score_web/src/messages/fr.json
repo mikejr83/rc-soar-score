@@ -1236,6 +1236,49 @@
       "loadFailed": {
         "message": "Impossible de charger la compétition : {message}",
         "tryAgain": "Réessayer"
+      },
+      "reflights": {
+        "sectionTitle": "Revols, manche {round}",
+        "everyTitle": "Tous les revols de la manche",
+        "label": "Groupe {sourceGroup}, revol {sequence}",
+        "flownIn": "{label} (volé dans le groupe {group})",
+        "moved": "Groupe {group} (déplacé)",
+        "group": "Groupe {group}",
+        "granted": "Revol accordé au pilote",
+        "normalized": "{score} normalisé",
+        "claimedMark": "(réclamé)",
+        "flownInGroup": "volé dans le groupe {group}",
+        "claimedBy": "Réclamé par {names}",
+        "type": {
+          "wholeGroup": "Groupe entier de nouveau",
+          "drawn": "Groupe tiré au sort",
+          "move": "Déplacement vers un groupe ultérieur",
+          "other": "Autre"
+        },
+        "status": {
+          "pending": "En attente : en cours de constitution",
+          "ready": "Groupe fixé : vols à effectuer ou à noter",
+          "finalized": "Finalisé",
+          "cancelled": "Annulé"
+        },
+        "selection": {
+          "only": "Compte : le seul vol du pilote dans la manche",
+          "claimed_re_flight": "Compte : le pilote a réclamé ce revol",
+          "higher_score": "Compte : le meilleur score normalisé des vols du pilote",
+          "replaced_by_claim": "Ne compte pas : remplacé par le revol que le pilote a réclamé",
+          "awaiting_claim": "Ne compte pas encore : le score de manche du pilote attend le revol réclamé",
+          "lower_score": "Ne compte pas : un autre vol de la manche a obtenu plus de points",
+          "counts": "Compte",
+          "notCounts": "Ne compte pas"
+        },
+        "mark": {
+          "claimed": "revol réclamé",
+          "improved": "amélioré par un revol"
+        },
+        "legend": {
+          "claimed": "Revol réclamé : le score de manche du pilote est celui du revol qui lui a été accordé.",
+          "improved": "Amélioré par un revol : le pilote ne l'a pas réclamé et son score était supérieur à celui du vol initial."
+        }
       }
     }
   },

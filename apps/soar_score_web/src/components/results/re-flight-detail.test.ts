@@ -1,9 +1,13 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { NextIntlClientProvider } from "next-intl";
 import { expect, test } from "vitest";
 
 import { PublishedContest } from "@/lib/results/published-contest";
 import { fakePublication } from "@/lib/results/__fixtures__/fake-publication";
+
+import en from "@/messages/en.json";
+import es from "@/messages/es.json";
 
 import { ReFlightDetail } from "./re-flight-detail";
 
@@ -32,9 +36,20 @@ test("a re-flight is named by the group it re-flies, not the group it was flown 
   });
   dto.scores = [flight(1, 1), flight(3, 2, 1)];
   const c = new PublishedContest(dto);
-  const html = renderToStaticMarkup(
-    createElement(ReFlightDetail, { round: 1, pilot: c.pilotRoundDetail(1, "baker"), reFlights: c.reFlightsOf(1) }),
-  );
+  const render = (locale: string, messages: object) =>
+    renderToStaticMarkup(
+      createElement(
+        NextIntlClientProvider,
+        { locale, messages, children: undefined } as never,
+        createElement(ReFlightDetail, {
+          round: 1,
+          pilot: c.pilotRoundDetail(1, "baker"),
+          reFlights: c.reFlightsOf(1),
+        }),
+      ),
+    );
+  const html = render("en", en);
+  expect(render("es", es)).toContain("Grupo 1, revuelo 1 (volado en el grupo 3)");
   expect(html).toContain("Group 1, re-flight 1 (flown in group 3)");
   expect(html).toContain("Group 2, re-flight 1");
   expect(html).not.toContain("Group 3, re-flight 1");

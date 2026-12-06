@@ -151,6 +151,8 @@ export interface FlightGroup {
   group: number;
   /** The re-flight ordinal, or undefined for the group's original flight. */
   reflight?: number;
+  /** The group a re-flight group re-flies: it is headed and placed by this, not by its own stored number. */
+  sourceGroup?: number;
   flights: FlightScoreRow[];
 }
 
@@ -159,7 +161,7 @@ export const pilotName = (row: { firstName: string; lastName: string }) =>
   `${row.firstName} ${row.lastName}`.trim();
 
 export const groupTitle = (g: FlightGroup) =>
-  g.reflight === undefined ? `Group ${g.group}` : `Group ${g.group}, re-flight ${g.reflight}`;
+  g.reflight === undefined ? `Group ${g.group}` : `Group ${g.sourceGroup ?? g.group}, re-flight ${g.reflight}`;
 
 export const hasRawComponents = (g: FlightGroup) =>
   g.flights.some((f) => Object.keys(f.rawComponents).length > 0);
@@ -171,46 +173,33 @@ export function detailKeys(g: FlightGroup): string[] {
   return [...keys];
 }
 
-/** A readable reason a flight does or does not count. */
-export function selectionText(f: Pick<FlightScoreRow, "selection" | "isSelected" | "isGranted">): string {
+/** The message key (under `results.contest.reflights.selection`) of why a flight does or does not count. */
+export function selectionKey(f: Pick<FlightScoreRow, "selection" | "isSelected" | "isGranted">): string {
   switch (f.selection) {
     case "only":
-      return "Counts: the pilot's only flight of the round";
     case "claimed_re_flight":
-      return "Counts: the pilot claimed this re-flight";
     case "higher_score":
-      return "Counts: the higher normalized score of the pilot's flights";
     case "replaced_by_claim":
-      return "Does not count: replaced by the re-flight the pilot claimed";
     case "awaiting_claim":
-      return "Does not count yet: the pilot's round score waits for the re-flight they claimed";
     case "lower_score":
-      return "Does not count: another flight of the round scored higher";
+      return f.selection;
     default:
-      return f.isSelected ? "Counts" : "Does not count";
+      return f.isSelected ? "counts" : "notCounts";
   }
 }
 
-/** "Group 1, re-flight 2": the group a re-flight re-flies and its number, never the group it was flown in. */
-export const reFlightLabel = (sourceGroup: number, sequence: number) => `Group ${sourceGroup}, re-flight ${sequence}`;
-
-export const reFlightTypeText = (type: string) =>
+/** The message key (under `results.contest.reflights.type`) of a re-flight's type. */
+export const reFlightTypeKey = (type: string) =>
   type === "refly_entire_group"
-    ? "Whole group again"
+    ? "wholeGroup"
     : type === "random_draw"
-      ? "Drawn group"
+      ? "drawn"
       : type === "move_to_group"
-        ? "Move to a later group"
-        : type;
+        ? "move"
+        : "other";
 
-export const reFlightStatusText = (status: ReFlightStatus) =>
-  status === "pending"
-    ? "Pending: being formed"
-    : status === "ready"
-      ? "Group set: flights to fly or score"
-      : status === "finalized"
-        ? "Finalized"
-        : "Cancelled";
+/** The message key (under `results.contest.reflights.status`) of a re-flight's state. */
+export const reFlightStatusKey = (status: ReFlightStatus) => status;
 
 /**
  * The footer indicator of the score that counts for a round: `†` for a
@@ -420,13 +409,21 @@ export class PublishedContest {
       const group = num(f.group);
       const id = `${group}:${reflight ?? 0}`;
       let g = groups.get(id);
-      if (!g) groups.set(id, (g = { round, group, reflight, flights: [] }));
+      if (!g) {
+        const sourceGroup = reflight === undefined ? undefined : this.sourceGroups.get(`${round}:${reflight}:${group}`);
+        groups.set(id, (g = { round, group, reflight, sourceGroup, flights: [] }));
+      }
       g.flights.push(this.flight(f));
     }
     // Best score first; a flight with no score pieces ("Re-Flight granted") last.
     const order = (f: FlightScoreRow) => (f.isGranted ? -1 : f.groupScore);
     return [...groups.values()]
-      .sort((a, b) => a.group - b.group || (a.reflight ?? 0) - (b.reflight ?? 0))
+      .sort(
+        (a, b) =>
+          (a.sourceGroup ?? a.group) - (b.sourceGroup ?? b.group) ||
+          (a.reflight ?? 0) - (b.reflight ?? 0) ||
+          a.group - b.group,
+      )
       .map((g) => ({ ...g, flights: g.flights.sort((a, b) => order(b) - order(a)) }));
   }
 

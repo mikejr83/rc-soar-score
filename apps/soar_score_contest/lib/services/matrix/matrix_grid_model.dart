@@ -56,6 +56,10 @@ class GridRound {
     total: total < 0 ? pilotCount : total,
   );
 
+  /// The slots of group index [g]; empty where this round has fewer groups
+  /// than another.
+  List<GridSlot> slotsAt(int g) => g < groups.length ? groups[g] : const [];
+
   bool get isLocked => status == RoundStatus.locked;
 
   int get pilotCount => groups.fold(0, (total, group) => total + group.length);
@@ -203,7 +207,12 @@ class MatrixGridModel {
 
   final Map<Id, Map<Id, int>> _meetings;
 
-  int get groupCount => rounds.isEmpty ? 0 : rounds.first.groups.length;
+  /// The most groups any round has: a re-flight adds a group to its round
+  /// only, so rounds can differ.
+  int get groupCount => rounds.fold(
+    0,
+    (most, round) => round.groups.length > most ? round.groups.length : most,
+  );
 
   /// How often [pilot] shares a group with [other].
   int meetingsBetween(Id pilot, Id other) => _meetings[pilot]?[other] ?? 0;

@@ -437,7 +437,10 @@ void _tests(Backend backend) {
                 as Map<String, Object?>;
         expect(listed['status'], 'cancelled');
         expect(listed['group'], isNull);
-        expect(listed['claimants'], isEmpty);
+        // The retained participant rows still say who was awarded it.
+        expect(listed['claimants'], [
+          pilotKeys[claimant.contestParticipationId],
+        ]);
         for (final a in round(p)['assignments']! as List<Object?>) {
           expect((a! as Map)['granted'], isFalse);
           expect((a as Map)['flight_kind'], 'original');

@@ -82,6 +82,30 @@ void main() {
     expect(model.rounds.first.groups.first.map((s) => s.pilot.number), [2, 1]);
   });
 
+  test('rounds with different group counts share the largest', () {
+    final base = _matrix();
+    // A re-flight adds a group to round 1 only.
+    final matrix = CurrentMatrix(
+      rounds: base.rounds,
+      groups: [
+        ...base.groups,
+        RoundGroup(
+          id: _id('0003', 13),
+          contestId: _contest,
+          roundId: _id('0002', 1),
+          groupNumber: 3,
+        ),
+      ],
+      assignments: base.assignments,
+    );
+    final model = MatrixGridModel.of(matrix, pilots);
+    expect(model.groupCount, 3);
+    expect(model.rounds.first.groups, hasLength(3));
+    expect(model.rounds.last.groups, hasLength(2));
+    expect(model.rounds.last.slotsAt(2), isEmpty);
+    expect(model.rounds.first.slotsAt(2), isEmpty);
+  });
+
   test('without lanes pilots are in number order', () {
     final model = MatrixGridModel.of(_matrix(lanes: false), pilots);
     expect(model.hasLanes, isFalse);

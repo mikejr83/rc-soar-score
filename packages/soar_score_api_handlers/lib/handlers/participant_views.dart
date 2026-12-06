@@ -171,7 +171,9 @@ Future<ParticipantOverviewDto> participantOverview(
 }
 
 /// Whether the pilot's round score rests on a score nobody made official, or
-/// on a group of the round that still has a flight to score.
+/// on a group of the round that still has a flight to score. A score is
+/// normalized against the best in its group, so any unconfirmed score in a
+/// group the pilot flew in counts, not only the pilot's own.
 bool _preliminary(
   PreliminaryCalculation calculation,
   int round,
@@ -189,7 +191,7 @@ bool _preliminary(
     (slot) =>
         slot.round.ordinal == round &&
         slot.isPreliminary &&
-        flights.any((f) => f.assignment.id == slot.assignment.id),
+        flights.any((f) => f.assignment.group == slot.assignment.group),
   );
 }
 

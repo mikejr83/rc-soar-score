@@ -143,9 +143,9 @@ Future<ParticipantGroupResultsDto?> participantGroupResults(
         rawScore: flight?.flight.rawScore,
         // The pilot's round score: the flight that counts, whichever group
         // it was flown in.
-        roundScore:
-            roundScoreOf(calculation, roundOrdinal, pilot) ??
-            flight?.group.groupScore,
+        // Null while the engine selects none (a claimant awaiting the
+        // re-flight); the flight's own result is `flightScore`.
+        roundScore: roundScoreOf(calculation, roundOrdinal, pilot),
         zeroReason: zero ? flight!.flight.zeroReasons.firstOrNull?.code : null,
         // An open review holds the pilot's entry, which is still shown.
         reviewPending:
@@ -187,11 +187,13 @@ Future<ParticipantGroupResultsDto?> participantGroupResults(
         : participantGroupLabel(reFlight.sourceGroup - 1),
     latestRound: latest < roundOrdinal ? roundOrdinal : latest,
     preliminary:
-        // A retiree with no score is not a missing required score.
+        // A retiree with no score is not a missing required score, nor is a
+        // claimant's excused original.
         rows.any(
           (r) =>
               (r.sortKey == null &&
-                  r.row.state != ParticipantScoreState.retired) ||
+                  r.row.state != ParticipantScoreState.retired &&
+                  !r.row.reFlightGranted) ||
               r.pending,
         ) ||
         calculation.input.incompleteGroups.contains((roundOrdinal, mine.group)),

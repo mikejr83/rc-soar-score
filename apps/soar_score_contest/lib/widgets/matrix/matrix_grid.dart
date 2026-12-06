@@ -113,7 +113,7 @@ class _MatrixGridState extends State<MatrixGrid> {
     var most = 1;
     var hidden = false;
     for (final round in widget.model.rounds) {
-      final slots = round.groups[group];
+      final slots = round.slotsAt(group);
       final shown = slots.where(_visible).length;
       most = shown > most ? shown : most;
       hidden = hidden || shown < slots.length;
@@ -136,7 +136,7 @@ class _MatrixGridState extends State<MatrixGrid> {
     final border = BorderSide(color: scheme.outlineVariant);
 
     Widget label(int g) {
-      final sizes = [for (final round in model.rounds) round.groups[g].length];
+      final sizes = [for (final round in model.rounds) round.slotsAt(g).length];
       final size = sizes.isEmpty ? 0 : sizes.reduce((a, b) => a > b ? a : b);
       final mixed = sizes.any((n) => n != size);
       return Container(
@@ -165,7 +165,7 @@ class _MatrixGridState extends State<MatrixGrid> {
     }
 
     Widget cell(GridRound round, int g) {
-      final slots = round.groups[g];
+      final slots = round.slotsAt(g);
       final shown = slots.where(_visible).toList();
       final hidden = slots.length - shown.length;
       return Container(

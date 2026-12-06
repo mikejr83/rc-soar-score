@@ -10,8 +10,7 @@ import {
   groupTitle,
   hasRawComponents,
   headerStatus,
-  reFlightLabel,
-  selectionText,
+  selectionKey,
 } from "./published-contest";
 
 const contest = new PublishedContest(fakePublication(), new Date(Date.UTC(2026, 9, 12)));
@@ -103,6 +102,18 @@ describe("flight groups", () => {
     expect(contest.flightGroupsOf(9)).toEqual([]);
   });
 
+  test("a re-flight group is placed after and headed by its source group", () => {
+    const pub = fakePublication();
+    // Group 1 flies again in stored group 3.
+    const round = (pub.matrix as unknown as { rounds: { re_flights: Record<string, unknown>[] }[] }).rounds[0];
+    Object.assign(round.re_flights[0], { source_group: 1, group: 3 });
+    for (const s of pub.scores as Record<string, unknown>[]) {
+      if (s.re_flight === 1 && s.round === 3) s.group = 3;
+    }
+    const groups = new PublishedContest(pub, new Date(Date.UTC(2026, 9, 12))).flightGroupsOf(3);
+    expect(groups.map(groupTitle)).toEqual(["Group 1", "Group 1, re-flight 1", "Group 2"]);
+  });
+
   test("score fields label the raw columns and fall back to the key", () => {
     const { scoreFields } = contest;
     expect(scoreFields.label("launch_height")).toBe("Launch Height (m)");
@@ -182,7 +193,7 @@ describe("re-flights (#1085)", () => {
       [1, true, false, "replaced_by_claim"],
       [2, false, true, "claimed_re_flight"],
     ]);
-    expect(selectionText(detail.flights[0])).toMatch(/replaced by the re-flight/);
+    expect(selectionKey(detail.flights[0])).toBe("replaced_by_claim");
     // A pilot who flew the round once has no detail.
     expect(contest.pilotRoundDetail(3, "smith")).toBeUndefined();
   });
@@ -230,6 +241,6 @@ describe("re-flights (#1085)", () => {
     const adams = c.pilotRoundDetail(1, "adams")!.flights[1];
     expect([baker.group, baker.sourceGroup, baker.reflight]).toEqual([3, 1, 1]);
     expect([adams.group, adams.sourceGroup, adams.reflight]).toEqual([4, 2, 1]);
-    expect(reFlightLabel(baker.sourceGroup!, baker.reflight!)).toBe("Group 1, re-flight 1");
+    expect([baker.sourceGroup, baker.reflight]).toEqual([1, 1]);
   });
 });

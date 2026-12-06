@@ -1,8 +1,10 @@
+import '../../enums/re_flight_participant_role.dart';
 import '../../enums/re_flight_status.dart';
 import '../../enums/re_flight_type.dart';
 import '../../models/id.dart';
 import '../../models/matrix/matrix_assignment.dart';
 import '../../models/matrix/re_flight.dart';
+import '../../models/matrix/re_flight_participant.dart';
 import '../../repositories/repository.dart';
 import '../../scoring/recalculation/round_flight_selection.dart';
 import '../reflight_claims.dart';
@@ -13,20 +15,41 @@ import '../reflight_claims.dart';
 /// published keys are additive: a site that does not know them still reads
 /// the earlier projection.
 class PublicationReFlights {
-  PublicationReFlights._(this.claims, this._all);
+  PublicationReFlights._(this.claims, this._all, this._awarded);
 
   /// Reads the re-flights of [contestId] and who claimed them.
   static Future<PublicationReFlights> load(
     Repository repository,
     Id contestId,
-  ) async => PublicationReFlights._(
-    await ReflightClaims.load(repository, contestId),
-    await repository.reFlightRepository.listForContest(contestId),
-  );
+  ) async {
+    final all = await repository.reFlightRepository.listForContest(contestId);
+    final participants = all.isEmpty
+        ? const <ReFlightParticipant>[]
+        : await repository.reFlightParticipantRepository.listForContest(
+            contestId,
+          );
+    final awarded = <Id, Set<Id>>{};
+    for (final participant in participants) {
+      if (participant.role == ReFlightParticipantRole.awarded) {
+        awarded
+            .putIfAbsent(participant.reFlightId, () => {})
+            .add(participant.contestParticipationId);
+      }
+    }
+    return PublicationReFlights._(
+      ReflightClaims.of(all, participants),
+      all,
+      awarded,
+    );
+  }
 
   /// Who claimed which re-flight, and which were cancelled.
   final ReflightClaims claims;
   final List<ReFlight> _all;
+
+  /// Who was awarded each re-flight, cancelled ones included: a cancelled
+  /// re-flight keeps its participant rows, and the public detail names them.
+  final Map<Id, Set<Id>> _awarded;
 
   late final Map<Id, ReFlight> _byId = {for (final r in _all) r.id: r};
 
@@ -102,7 +125,7 @@ class PublicationReFlights {
             ReFlightStatus.cancelled => 'cancelled',
           },
           'claimants': [
-            for (final id in claims.claimantsOf(reFlight.id))
+            for (final id in _awarded[reFlight.id] ?? const <Id>{})
               if (keyOf[id] != null) keyOf[id],
           ]..sort(),
         },
