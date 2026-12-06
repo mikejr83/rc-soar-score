@@ -310,7 +310,7 @@ void _tests(Backend backend) {
       expect(order, contains(listed['group']));
       expect(
         order.indexOf(listed['group']! as int),
-        order.indexOf(sourceGroup as int) + 1,
+        order.indexOf(sourceGroup) + 1,
       );
 
       // The assignments say the same.
