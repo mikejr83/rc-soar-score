@@ -311,6 +311,7 @@ class PublicationProjectionBuilder {
     return {
       'round': round.ordinal,
       'group_count': round.groupCount,
+      'group_order': reFlights.groupOrder(round),
       'assignments': [
         for (final a in live)
           if (keyOf[a.contestParticipationId] != null)

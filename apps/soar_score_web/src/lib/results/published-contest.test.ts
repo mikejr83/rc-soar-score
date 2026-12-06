@@ -135,6 +135,27 @@ describe("flight groups", () => {
     expect(titles).toEqual(["Group 1", "Group 1, re-flight 1", "Group 2", "Group 1, re-flight 2"]);
   });
 
+  test("a chain of re-flights follows the projection's group order", () => {
+    const pub = fakePublication();
+    const round = (pub.matrix as unknown as { rounds: Record<string, unknown>[] }).rounds[0];
+    // A draw of group 1 (stored 3), then a whole-group re-flight of that draw (stored 4).
+    round.group_order = [1, 2, 3, 4];
+    round.re_flights = [
+      { sequence: 1, type: "random_draw", source_group: 1, group: 3, status: "finalized", claimants: [] },
+      { sequence: 2, type: "refly_entire_group", source_group: 1, group: 4, status: "finalized", claimants: [] },
+    ];
+    const scores = (pub.scores as Record<string, unknown>[]).filter((s) => s.round === 3 && s.re_flight == null);
+    const template = scores[0];
+    pub.scores = [
+      ...(pub.scores as Record<string, unknown>[]).filter((s) => s.round !== 3),
+      ...scores,
+      { ...template, pilot_key: "smith", group: 3, re_flight: 1 },
+      { ...template, pilot_key: "baker", group: 4, re_flight: 2 },
+    ];
+    const titles = new PublishedContest(pub, new Date(Date.UTC(2026, 9, 12))).flightGroupsOf(3).map(groupTitle);
+    expect(titles).toEqual(["Group 1", "Group 2", "Group 1, re-flight 1", "Group 1, re-flight 2"]);
+  });
+
   test("score fields label the raw columns and fall back to the key", () => {
     const { scoreFields } = contest;
     expect(scoreFields.label("launch_height")).toBe("Launch Height (m)");

@@ -275,6 +275,8 @@ export class PublishedContest {
   private readonly sourceGroups = new Map<string, number>();
   /** Stored groups of drawn re-flights, which fly after every other group of the round. */
   private readonly drawnGroups = new Set<string>();
+  /** The group numbers of each round in the order they are listed, where the projection says. */
+  private readonly groupOrders = new Map<number, number[]>();
   private readonly flights = new Map<number, JsonMap[]>();
   private readonly standings = new Map<number, JsonMap[]>();
   private readonly teams: JsonMap[];
@@ -296,6 +298,7 @@ export class PublishedContest {
       list.push(s);
     }
     for (const r of (dto.matrix?.rounds as JsonMap[] | undefined) ?? []) {
+      if (Array.isArray(r.group_order)) this.groupOrders.set(num(r.round), (r.group_order as unknown[]).map(num));
       const list = r.re_flights;
       if (!Array.isArray(list)) continue;
       this.reFlights.set(num(r.round), list as JsonMap[]);
@@ -423,13 +426,21 @@ export class PublishedContest {
     }
     // Best score first; a flight with no score pieces ("Re-Flight granted") last.
     const order = (f: FlightScoreRow) => (f.isGranted ? -1 : f.groupScore);
+    // The projection's own order keeps a chain of re-flights after its
+    // predecessors; an older projection without it falls back to source group.
+    const listed = this.groupOrders.get(round);
+    const place = (g: FlightGroup) => {
+      const at = listed?.indexOf(g.group) ?? -1;
+      return at < 0 ? Number.MAX_SAFE_INTEGER : at;
+    };
     return [...groups.values()]
-      .sort(
-        (a, b) =>
-          Number(a.drawn ?? false) - Number(b.drawn ?? false) ||
-          (a.drawn ? 0 : (a.sourceGroup ?? a.group) - (b.sourceGroup ?? b.group)) ||
-          (a.drawn ? 0 : (a.reflight ?? 0) - (b.reflight ?? 0)) ||
-          a.group - b.group,
+      .sort((a, b) =>
+        listed
+          ? place(a) - place(b) || (a.reflight ?? 0) - (b.reflight ?? 0) || a.group - b.group
+          : Number(a.drawn ?? false) - Number(b.drawn ?? false) ||
+            (a.drawn ? 0 : (a.sourceGroup ?? a.group) - (b.sourceGroup ?? b.group)) ||
+            (a.drawn ? 0 : (a.reflight ?? 0) - (b.reflight ?? 0)) ||
+            a.group - b.group,
       )
       .map((g) => ({ ...g, flights: g.flights.sort((a, b) => order(b) - order(a)) }));
   }

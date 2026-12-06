@@ -86,7 +86,7 @@ Every entry of `scores` also carries:
 
 Each flight's `group_score` is normalized in its own group. Both flights of a non-claimant are published, the original staying in its original group. `re_flight` keeps its #457 meaning (the sequence of a re-flown or drawn group whose group is final) and is null for a move.
 
-Each `matrix_info.rounds[]` assignment carries `flight_kind`, `flight_sequence`, `claimed` and `granted` with the same meanings, and each round carries `re_flights`, one row per re-flight of the round in any state:
+Each `matrix_info.rounds[]` assignment carries `flight_kind`, `flight_sequence`, `claimed` and `granted` with the same meanings, and each round carries `group_order`, the group numbers of the round in the order they are listed (a re-flight group where it is flown: after the group it re-flies, after the re-flight it follows, a random draw last), and `re_flights`, one row per re-flight of the round in any state:
 
 | Key | Meaning |
 | --- | --- |

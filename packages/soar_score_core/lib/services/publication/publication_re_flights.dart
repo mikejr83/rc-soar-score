@@ -5,8 +5,10 @@ import '../../models/id.dart';
 import '../../models/matrix/matrix_assignment.dart';
 import '../../models/matrix/re_flight.dart';
 import '../../models/matrix/re_flight_participant.dart';
+import '../../models/matrix/round.dart';
 import '../../repositories/repository.dart';
 import '../../scoring/recalculation/round_flight_selection.dart';
+import '../matrix/re_flight_placement.dart';
 import '../reflight_claims.dart';
 
 /// What the public projection says about a contest's re-flights (#1085).
@@ -79,6 +81,18 @@ class PublicationReFlights {
         ? 'move_to_group'
         : 're_flight';
   }
+
+  /// The group numbers of [round] in the order they are listed, a re-flight
+  /// group where it is flown ([ReFlightPlacement]). Only re-flights whose
+  /// group is final have a group number to place.
+  List<int> groupOrder(Round round) => ReFlightPlacement.groupOrder(
+    round,
+    _all.where(
+      (r) =>
+          r.status == ReFlightStatus.readyToFly ||
+          r.status == ReFlightStatus.finalized,
+    ),
+  );
 
   /// The re-flights of the round [scheduledRoundId] for the round's
   /// `re_flights` list, by sequence: every one the public may know of,

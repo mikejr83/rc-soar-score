@@ -33,7 +33,7 @@ class GridSlot {
 /// Rows are shared by every round, so a round that has no such group has an
 /// empty cell there. A re-flight group is labelled by the group it re-flies
 /// and its number, not by the number it is stored under.
-class GridRow implements Comparable<GridRow> {
+class GridRow {
   const GridRow({required this.sourceIndex, this.reFlight, this.drawn = false});
 
   /// The zero-based index of the ordinary group, or of the group a re-flight
@@ -43,25 +43,10 @@ class GridRow implements Comparable<GridRow> {
   /// The re-flight's number for its source group; null for an ordinary group.
   final int? reFlight;
 
-  /// A drawn re-flight group, which follows every other row.
+  /// A drawn re-flight group.
   final bool drawn;
 
   String get letter => DrawFormCheck.groupLetter(sourceIndex);
-
-  @override
-  int compareTo(GridRow other) {
-    if (drawn != other.drawn) return drawn ? 1 : -1;
-    if (drawn) {
-      final byNumber = (reFlight ?? 0).compareTo(other.reFlight ?? 0);
-      return byNumber != 0
-          ? byNumber
-          : sourceIndex.compareTo(other.sourceIndex);
-    }
-    final bySource = sourceIndex.compareTo(other.sourceIndex);
-    return bySource != 0
-        ? bySource
-        : (reFlight ?? 0).compareTo(other.reFlight ?? 0);
-  }
 
   @override
   bool operator ==(Object other) =>
@@ -174,11 +159,19 @@ class MatrixGridModel {
               reFlight.type != ReFlightType.moveToGroup)
             reFlight.flownGroup: reFlight,
       };
-      final numbers = {
+      final stored = {
         for (final group in groupsByRound[round.id] ?? const <RoundGroup>[])
           group.groupNumber,
         for (var n = 1; n <= round.groupCount; n++) n,
-      }.toList()..sort();
+      };
+      // The round's groups in the order they are flown: the service's
+      // placement, so a chain of re-flights keeps its predecessors first.
+      final numbers = [
+        for (final n in ReFlightPlacement.groupOrder(round, reFlights))
+          if (stored.contains(n)) n,
+        for (final n in stored.toList()..sort())
+          if (!ReFlightPlacement.groupOrder(round, reFlights).contains(n)) n,
+      ];
       final entries = <GridRow, List<GridSlot>>{};
       for (final number in numbers) {
         final reFlight = special[number];
@@ -216,10 +209,29 @@ class MatrixGridModel {
       entriesByRound[round] = entries;
     }
     // Every round shares the rows: a group one round has and another lacks is
-    // an empty cell there.
-    final rows = <GridRow>{
-      for (final entries in entriesByRound.values) ...entries.keys,
-    }.toList()..sort();
+    // an empty cell there. Each round's own order is kept; a row a round adds
+    // goes right after the row before it in that round.
+    final rows = <GridRow>[];
+    for (final entries in entriesByRound.values) {
+      GridRow? previous;
+      for (final row in entries.keys) {
+        if (!rows.contains(row)) {
+          var at = previous == null ? 0 : rows.indexOf(previous) + 1;
+          // Earlier re-flights of the same group come first.
+          while (at < rows.length &&
+              row.reFlight != null &&
+              rows[at].reFlight != null &&
+              rows[at].drawn == row.drawn &&
+              rows[at].sourceIndex == row.sourceIndex &&
+              !entries.containsKey(rows[at]) &&
+              rows[at].reFlight! < row.reFlight!) {
+            at++;
+          }
+          rows.insert(at, row);
+        }
+        previous = row;
+      }
+    }
     final rounds = <GridRound>[];
     for (final round in current) {
       final progress = progressByRound[round.id];

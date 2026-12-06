@@ -304,6 +304,15 @@ void _tests(Backend backend) {
       expect(listed['status'], isIn(['ready', 'finalized']));
       expect(listed['group'], isNotNull);
 
+      // The round's group order puts the re-flight group right after the group
+      // it re-flies, as the service places it.
+      final order = (round(p)['group_order']! as List<Object?>).cast<int>();
+      expect(order, contains(listed['group']));
+      expect(
+        order.indexOf(listed['group']! as int),
+        order.indexOf(sourceGroup as int) + 1,
+      );
+
       // The assignments say the same.
       final assignments = [
         for (final a in round(p)['assignments']! as List<Object?>)
