@@ -188,6 +188,7 @@ void main() {
 
     ReFlight chained(
       int n, {
+      int idBase = 0,
       required ReFlightType type,
       required int sourceGroup,
       required int flown,
@@ -197,7 +198,7 @@ void main() {
     }) {
       final cancelled = status == ReFlightStatus.cancelled;
       return ReFlight(
-        id: _id('0005', n),
+        id: _id('0005', idBase + n),
         contestId: _contest,
         creditedRoundId: _id('0002', roundOrdinal),
         sourceRoundId: _id('0002', roundOrdinal),
@@ -389,6 +390,91 @@ void main() {
       expect(labels(model), ['A', 'B', 'B1', 'A1d', 'A2']);
       expect(model.rounds.first.slotsAt(2), isEmpty);
     });
+
+    test(
+      'rounds that order the same labels differently each keep their own',
+      () {
+        // Round 1: draws 1 and 2 of group A, then a re-flight of draw 1 (A3).
+        // Round 2: the same draws, then a re-flight of draw 2 (A3).
+        List<ReFlight> chain(int roundOrdinal, int base, {required int of}) {
+          final first = chained(
+            1,
+            idBase: base,
+            type: ReFlightType.randomDraw,
+            sourceGroup: 1,
+            flown: 3,
+            roundOrdinal: roundOrdinal,
+          );
+          final second = chained(
+            2,
+            idBase: base,
+            type: ReFlightType.randomDraw,
+            sourceGroup: 1,
+            flown: 4,
+            roundOrdinal: roundOrdinal,
+          );
+          final third = chained(
+            3,
+            idBase: base,
+            type: ReFlightType.reflyEntireGroup,
+            sourceGroup: 1,
+            flown: 5,
+            previous: of == 1 ? first.id : second.id,
+            roundOrdinal: roundOrdinal,
+          );
+          return [third, second, first];
+        }
+
+        final matrix = withGroups({
+          1: [3, 4, 5],
+          2: [3, 4, 5],
+        });
+        // One pilot flies in each re-flight group, so the cells say which
+        // group is which.
+        final assignments = [
+          ...matrix.assignments,
+          for (final round in [1, 2])
+            for (final (group, pilot) in [(3, 1), (4, 2), (5, 3)])
+              MatrixAssignment(
+                id: _id('0006', round * 100 + group),
+                contestId: _contest,
+                matrixRevisionId: _revision,
+                contestParticipationId: _id('0001', pilot),
+                scheduledRoundId: _id('0002', round),
+                creditedRoundId: _id('0002', round),
+                group: group,
+                assignmentType: AssignmentType.reflight,
+                sourceAssignmentId: _id('0004', round * 100 + pilot),
+                reFlightId: _id('0005', (round - 1) * 10 + group - 2),
+                reason: 'Re-flight granted',
+                flightSequence: 2,
+                actorId: _actor,
+                createdAt: DateTime.utc(2026, 10),
+              ),
+        ];
+        final both = CurrentMatrix(
+          rounds: matrix.rounds,
+          groups: matrix.groups,
+          assignments: assignments,
+        );
+        for (final reversed in [false, true]) {
+          final reFlights = [...chain(1, 0, of: 1), ...chain(2, 10, of: 2)];
+          final model = MatrixGridModel.of(
+            both,
+            pilots,
+            reFlights: reversed ? reFlights.reversed.toList() : reFlights,
+          );
+          List<int> pilotsInOrder(int round) => [
+            for (var g = 2; g < model.groupCount; g++)
+              for (final slot in model.rounds[round].slotsAt(g))
+                slot.pilot.number!,
+          ];
+          // Pilot 1 flies the first draw, 2 the second, 3 the re-flight.
+          expect(pilotsInOrder(0), [1, 3, 2]);
+          expect(pilotsInOrder(1), [1, 2, 3]);
+        }
+      },
+    );
 
     test('a cancelled re-flight has no row', () {
       final model = MatrixGridModel.of(

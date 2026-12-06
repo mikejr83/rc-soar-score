@@ -34,7 +34,25 @@ class GridSlot {
 /// empty cell there. A re-flight group is labelled by the group it re-flies
 /// and its number, not by the number it is stored under.
 class GridRow {
-  const GridRow({required this.sourceIndex, this.reFlight, this.drawn = false});
+  const GridRow({
+    required this.sourceIndex,
+    this.reFlight,
+    this.drawn = false,
+    this.occurrence = 0,
+  });
+
+  /// Tells apart rows with the same label that rounds order differently, as
+  /// when a re-flight of one draw in one round follows another draw in
+  /// another: they cannot share a row without one round losing its order.
+  final int occurrence;
+
+  /// This row as its [occurrence]th occurrence.
+  GridRow occurrenceOf(int occurrence) => GridRow(
+    sourceIndex: sourceIndex,
+    reFlight: reFlight,
+    drawn: drawn,
+    occurrence: occurrence,
+  );
 
   /// The zero-based index of the ordinary group, or of the group a re-flight
   /// re-flies.
@@ -53,10 +71,11 @@ class GridRow {
       other is GridRow &&
       other.sourceIndex == sourceIndex &&
       other.reFlight == reFlight &&
-      other.drawn == drawn;
+      other.drawn == drawn &&
+      other.occurrence == occurrence;
 
   @override
-  int get hashCode => Object.hash(sourceIndex, reFlight, drawn);
+  int get hashCode => Object.hash(sourceIndex, reFlight, drawn, occurrence);
 }
 
 /// A round of the drawn matrix with its groups, in group order.
@@ -209,33 +228,51 @@ class MatrixGridModel {
       entriesByRound[round] = entries;
     }
     // Every round shares the rows: a group one round has and another lacks is
-    // an empty cell there. Each round's own order is kept; a row a round adds
-    // goes right after the row before it in that round.
+    // an empty cell there. Each round's own order is kept: a row a round adds
+    // goes right after the row before it in that round, and a row of the same
+    // label that an earlier round placed differently is a row of its own.
     final rows = <GridRow>[];
-    for (final entries in entriesByRound.values) {
-      GridRow? previous;
-      for (final row in entries.keys) {
-        if (!rows.contains(row)) {
-          var at = previous == null ? 0 : rows.indexOf(previous) + 1;
-          // Earlier re-flights of the same group come first.
-          while (at < rows.length &&
-              row.reFlight != null &&
-              rows[at].reFlight != null &&
-              rows[at].drawn == row.drawn &&
-              rows[at].sourceIndex == row.sourceIndex &&
-              !entries.containsKey(rows[at]) &&
-              rows[at].reFlight! < row.reFlight!) {
-            at++;
+    final placedByRound = <Round, Map<GridRow, List<GridSlot>>>{};
+    for (final MapEntry(key: round, value: entries) in entriesByRound.entries) {
+      final placed = <GridRow, List<GridSlot>>{};
+      final here = <GridRow>{};
+      var last = -1;
+      for (final MapEntry(key: base, value: slots) in entries.entries) {
+        var row = base;
+        var at = -1;
+        for (var k = 0; ; k++) {
+          row = base.occurrenceOf(k);
+          final existing = rows.indexOf(row);
+          if (existing > last) {
+            at = existing;
+            break;
           }
-          rows.insert(at, row);
+          if (existing < 0) {
+            at = last + 1;
+            // Earlier re-flights of the same group come first.
+            while (at < rows.length &&
+                row.reFlight != null &&
+                rows[at].reFlight != null &&
+                rows[at].drawn == row.drawn &&
+                rows[at].sourceIndex == row.sourceIndex &&
+                !here.contains(rows[at]) &&
+                rows[at].reFlight! < row.reFlight!) {
+              at++;
+            }
+            rows.insert(at, row);
+            break;
+          }
         }
-        previous = row;
+        here.add(row);
+        placed[row] = slots;
+        last = at;
       }
+      placedByRound[round] = placed;
     }
     final rounds = <GridRound>[];
     for (final round in current) {
       final progress = progressByRound[round.id];
-      final entries = entriesByRound[round]!;
+      final entries = placedByRound[round]!;
       rounds.add(
         GridRound(
           ordinal: round.ordinal,
