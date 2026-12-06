@@ -65,13 +65,17 @@ class _MatrixDrawnViewState extends State<MatrixDrawnView> {
   Id? _teamFilter;
   late MatrixGridModel _model = _build();
 
-  MatrixGridModel _build() =>
-      MatrixGridModel.of(widget.data.matrix, widget.data.pilots);
+  MatrixGridModel _build() => MatrixGridModel.of(
+    widget.data.matrix,
+    widget.data.pilots,
+    reFlights: widget.data.reFlights,
+  );
 
   @override
   void didUpdateWidget(MatrixDrawnView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.data.matrix != widget.data.matrix) {
+    if (oldWidget.data.matrix != widget.data.matrix ||
+        oldWidget.data.reFlights != widget.data.reFlights) {
       _model = _build();
     }
   }

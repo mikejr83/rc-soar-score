@@ -157,5 +157,29 @@
   "matrixFaiId": "FAI ID",
   "@matrixFaiId": {
     "description": "Label of the FAI ID column option."
+  },
+  "matrixReFlightGroupLabel": "Group {letter}, re-flight {number}",
+  "@matrixReFlightGroupLabel": {
+    "description": "Heading of a re-flight group in the matrix: the group it re-flies and its re-flight number.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixReFlightGroupName": "{letter}, re-flight {number}",
+  "@matrixReFlightGroupName": {
+    "description": "Short name of a re-flight group in the matrix, for spoken labels and places: the group it re-flies and its re-flight number.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
   }
 }

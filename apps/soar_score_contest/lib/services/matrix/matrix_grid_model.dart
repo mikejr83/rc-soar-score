@@ -1,5 +1,6 @@
 import 'package:soar_score_core/soar_score_core.dart';
 
+import 'draw_form_check.dart';
 import 'matrix_pilot.dart';
 import 'round_progress_view.dart';
 
@@ -24,6 +25,53 @@ class GridSlot {
 
   /// Why the pilot was moved, when [moved].
   final String? reason;
+}
+
+/// One row of the grid: an ordinary group, or a re-flight group of its own
+/// (a whole group flown again, or a drawn group).
+///
+/// Rows are shared by every round, so a round that has no such group has an
+/// empty cell there. A re-flight group is labelled by the group it re-flies
+/// and its number, not by the number it is stored under.
+class GridRow implements Comparable<GridRow> {
+  const GridRow({required this.sourceIndex, this.reFlight, this.drawn = false});
+
+  /// The zero-based index of the ordinary group, or of the group a re-flight
+  /// re-flies.
+  final int sourceIndex;
+
+  /// The re-flight's number for its source group; null for an ordinary group.
+  final int? reFlight;
+
+  /// A drawn re-flight group, which follows every other row.
+  final bool drawn;
+
+  String get letter => DrawFormCheck.groupLetter(sourceIndex);
+
+  @override
+  int compareTo(GridRow other) {
+    if (drawn != other.drawn) return drawn ? 1 : -1;
+    if (drawn) {
+      final byNumber = (reFlight ?? 0).compareTo(other.reFlight ?? 0);
+      return byNumber != 0
+          ? byNumber
+          : sourceIndex.compareTo(other.sourceIndex);
+    }
+    final bySource = sourceIndex.compareTo(other.sourceIndex);
+    return bySource != 0
+        ? bySource
+        : (reFlight ?? 0).compareTo(other.reFlight ?? 0);
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is GridRow &&
+      other.sourceIndex == sourceIndex &&
+      other.reFlight == reFlight &&
+      other.drawn == drawn;
+
+  @override
+  int get hashCode => Object.hash(sourceIndex, reFlight, drawn);
 }
 
 /// A round of the drawn matrix with its groups, in group order.
@@ -76,6 +124,7 @@ class GridRound {
 /// how often pilots meet.
 class MatrixGridModel {
   MatrixGridModel._({
+    required this.rows,
     required this.rounds,
     required this.pilots,
     required this.hasLanes,
@@ -84,10 +133,15 @@ class MatrixGridModel {
 
   /// Arranges [matrix]; [pilots] gives each participation its display
   /// data. Superseded rounds and assignments are left out.
+  ///
+  /// [reFlights] says which stored groups are re-flight groups: a whole group
+  /// flown again is placed after the group it re-flies, a drawn one after
+  /// every other group, and a cancelled one is not shown.
   factory MatrixGridModel.of(
     CurrentMatrix matrix,
-    Map<Id, MatrixPilot> pilots,
-  ) {
+    Map<Id, MatrixPilot> pilots, {
+    List<ReFlight> reFlights = const [],
+  }) {
     final groupsByRound = <Id, List<RoundGroup>>{};
     for (final group in matrix.groups) {
       groupsByRound.putIfAbsent(group.roundId, () => []).add(group);
@@ -110,15 +164,37 @@ class MatrixGridModel {
     final current = matrix.rounds.where((round) => round.isCurrent).toList()
       ..sort((a, b) => a.ordinal.compareTo(b.ordinal));
     var lanes = false;
-    final rounds = <GridRound>[];
+    final entriesByRound = <Round, Map<GridRow, List<GridSlot>>>{};
     for (final round in current) {
+      // The re-flights that have a group of their own in this round, by the
+      // stored number of that group.
+      final special = <int, ReFlight>{
+        for (final reFlight in reFlights)
+          if (reFlight.scheduledRoundId == round.id &&
+              reFlight.type != ReFlightType.moveToGroup)
+            reFlight.flownGroup: reFlight,
+      };
       final numbers = {
         for (final group in groupsByRound[round.id] ?? const <RoundGroup>[])
           group.groupNumber,
         for (var n = 1; n <= round.groupCount; n++) n,
       }.toList()..sort();
-      final groups = <List<GridSlot>>[];
+      final entries = <GridRow, List<GridSlot>>{};
       for (final number in numbers) {
+        final reFlight = special[number];
+        if (reFlight != null &&
+            reFlight.status != ReFlightStatus.readyToFly &&
+            reFlight.status != ReFlightStatus.finalized) {
+          // Cancelled, or not formed yet: its group is not shown.
+          continue;
+        }
+        final row = reFlight == null
+            ? GridRow(sourceIndex: number - 1)
+            : GridRow(
+                sourceIndex: reFlight.sourceGroup - 1,
+                reFlight: reFlight.sequence,
+                drawn: reFlight.type == ReFlightType.randomDraw,
+              );
         final slots = <GridSlot>[
           for (final assignment
               in assignmentsByCell[(round.id, number)] ??
@@ -135,14 +211,24 @@ class MatrixGridModel {
         ];
         lanes = lanes || slots.any((slot) => slot.lane != null);
         slots.sort(_bySlot);
-        groups.add(slots);
+        entries[row] = slots;
       }
+      entriesByRound[round] = entries;
+    }
+    // Every round shares the rows: a group one round has and another lacks is
+    // an empty cell there.
+    final rows = <GridRow>{
+      for (final entries in entriesByRound.values) ...entries.keys,
+    }.toList()..sort();
+    final rounds = <GridRound>[];
+    for (final round in current) {
       final progress = progressByRound[round.id];
+      final entries = entriesByRound[round]!;
       rounds.add(
         GridRound(
           ordinal: round.ordinal,
           status: round.status,
-          groups: groups,
+          groups: [for (final row in rows) entries[row] ?? const <GridSlot>[]],
           scored: progress?.scored ?? 0,
           total: progress?.total,
         ),
@@ -170,6 +256,7 @@ class MatrixGridModel {
     }
     final ordered = seen.values.toList()..sort(_byPilot);
     return MatrixGridModel._(
+      rows: rows,
       rounds: rounds,
       pilots: ordered,
       hasLanes: lanes,
@@ -197,6 +284,9 @@ class MatrixGridModel {
     return _byPilot(a.pilot, b.pilot);
   }
 
+  /// The rows of the grid, top to bottom; each round's `groups` follow them.
+  final List<GridRow> rows;
+
   final List<GridRound> rounds;
 
   /// Every pilot in the matrix, in number order.
@@ -207,12 +297,8 @@ class MatrixGridModel {
 
   final Map<Id, Map<Id, int>> _meetings;
 
-  /// The most groups any round has: a re-flight adds a group to its round
-  /// only, so rounds can differ.
-  int get groupCount => rounds.fold(
-    0,
-    (most, round) => round.groups.length > most ? round.groups.length : most,
-  );
+  /// The number of rows: every round has a cell for each.
+  int get groupCount => rows.length;
 
   /// How often [pilot] shares a group with [other].
   int meetingsBetween(Id pilot, Id other) => _meetings[pilot]?[other] ?? 0;

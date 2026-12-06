@@ -491,6 +491,7 @@ class ScoringPageData {
       teams: base.teams,
       memberships: base.memberships,
       matrix: base.matrix,
+      reFlights: base.reFlights,
     ),
     scores: scores,
     landings: landings,

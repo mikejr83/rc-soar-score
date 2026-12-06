@@ -14,6 +14,7 @@ class MatrixPageData {
     required this.teams,
     required this.memberships,
     required this.matrix,
+    this.reFlights = const [],
   }) : markers = _teamsEnabled(configuration, teams)
            ? TeamMarkers.of(teams)
            : TeamMarkers.of(const []),
@@ -79,6 +80,7 @@ class MatrixPageData {
       client.teams(id),
       client.teamMemberships(id),
       client.matrix(id),
+      _reFlights(client, id),
     ]);
     return (contest) => MatrixPageData(
       contest: contest,
@@ -88,7 +90,18 @@ class MatrixPageData {
       teams: results[3]! as List<Team>,
       memberships: results[4]! as List<TeamMembership>,
       matrix: results[5]! as CurrentMatrix,
+      reFlights: results[6]! as List<ReFlight>,
     );
+  }
+
+  /// The re-flights label and place the matrix's re-flight groups; without
+  /// them the matrix still shows its groups, so a failed read is not fatal.
+  static Future<List<ReFlight>> _reFlights(ApiClient client, Id id) async {
+    try {
+      return await client.reFlights(id);
+    } on Object {
+      return const [];
+    }
   }
 
   /// The latest saved configuration, or `null` when none is saved yet.
@@ -114,6 +127,9 @@ class MatrixPageData {
   final List<TeamMembership> memberships;
   final CurrentMatrix matrix;
 
+  /// Every re-flight of the contest, cancelled ones included.
+  final List<ReFlight> reFlights;
+
   /// Empty when the contest has no teams, so nothing team-related shows.
   final TeamMarkers markers;
 
@@ -133,6 +149,7 @@ class MatrixPageData {
     teams: teams,
     memberships: memberships,
     matrix: drawn,
+    reFlights: reFlights,
   );
 
   /// The contest options, or `null` when none are saved or they are invalid.

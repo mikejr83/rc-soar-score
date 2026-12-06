@@ -12,6 +12,16 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String matrixReFlightGroupLabel(String letter, int number) {
+    return 'Group $letter, re-flight $number';
+  }
+
+  @override
+  String matrixReFlightGroupName(String letter, int number) {
+    return '$letter, re-flight $number';
+  }
+
+  @override
   String get aboutHeading => 'About';
 
   @override

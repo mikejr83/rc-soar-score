@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../../services/matrix/draw_form_check.dart';
+import 'grid_row_name.dart';
 import '../../services/matrix/matrix_grid_model.dart';
 import '../../services/matrix/matrix_pilot.dart';
 import '../../services/matrix/team_marker.dart';
@@ -52,7 +52,7 @@ class PilotPanel extends StatelessWidget {
     final marker = markers.of(pilot.teamId);
     final first = pilot.name.split(' ').first;
     String place(int round, int group, GridSlot slot) {
-      final base = l10n.matrixPlace(round, DrawFormCheck.groupLetter(group));
+      final base = l10n.matrixPlace(round, model.rows[group].name(l10n));
       final lane = slot.lane;
       return model.hasLanes && lane != null
           ? l10n.matrixPlaceLane(base, lane)

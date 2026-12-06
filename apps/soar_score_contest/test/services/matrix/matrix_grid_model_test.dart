@@ -101,9 +101,100 @@ void main() {
     final model = MatrixGridModel.of(matrix, pilots);
     expect(model.groupCount, 3);
     expect(model.rounds.first.groups, hasLength(3));
-    expect(model.rounds.last.groups, hasLength(2));
+    // Rounds share the rows, so the shorter round has an empty cell.
+    expect(model.rounds.last.groups, hasLength(3));
     expect(model.rounds.last.slotsAt(2), isEmpty);
     expect(model.rounds.first.slotsAt(2), isEmpty);
+  });
+
+  group('re-flight groups', () {
+    // Round 1 gets a stored third group holding pilots 1 and 2 again: a
+    // whole-group re-flight of group A.
+    CurrentMatrix withThirdGroup() {
+      final base = _matrix();
+      return CurrentMatrix(
+        rounds: base.rounds,
+        groups: [
+          ...base.groups,
+          RoundGroup(
+            id: _id('0003', 13),
+            contestId: _contest,
+            roundId: _id('0002', 1),
+            groupNumber: 3,
+          ),
+        ],
+        assignments: [
+          ...base.assignments,
+          for (final pilot in [1, 2])
+            MatrixAssignment(
+              id: _id('0004', 900 + pilot),
+              contestId: _contest,
+              matrixRevisionId: _revision,
+              contestParticipationId: _id('0001', pilot),
+              scheduledRoundId: _id('0002', 1),
+              creditedRoundId: _id('0002', 1),
+              group: 3,
+              lane: pilot,
+              assignmentType: AssignmentType.reflight,
+              sourceAssignmentId: _id('0004', 100 + pilot),
+              reFlightId: _id('0005', 1),
+              reason: 'Re-flight granted',
+              flightSequence: 2,
+              actorId: _actor,
+              createdAt: DateTime.utc(2026, 10),
+            ),
+        ],
+      );
+    }
+
+    ReFlight reFlight(ReFlightStatus status) => ReFlight(
+      id: _id('0005', 1),
+      contestId: _contest,
+      creditedRoundId: _id('0002', 1),
+      sourceRoundId: _id('0002', 1),
+      sourceGroup: 1,
+      type: ReFlightType.reflyEntireGroup,
+      sequence: 1,
+      status: status,
+      reason: 'Re-flight granted',
+      scheduledRoundId: _id('0002', 1),
+      flownGroup: 3,
+      configRevisionId: _revision,
+      createdBy: _actor,
+      createdAt: DateTime.utc(2026, 10),
+      groupFinalizedBy: _actor,
+      groupFinalizedAt: DateTime.utc(2026, 10),
+      cancelledBy: status == ReFlightStatus.cancelled ? _actor : null,
+      cancelledAt: status == ReFlightStatus.cancelled
+          ? DateTime.utc(2026, 10)
+          : null,
+      cancelReason: status == ReFlightStatus.cancelled ? 'Undone' : null,
+    );
+
+    test('a whole-group re-flight follows its source group', () {
+      final model = MatrixGridModel.of(
+        withThirdGroup(),
+        pilots,
+        reFlights: [reFlight(ReFlightStatus.readyToFly)],
+      );
+      expect(model.rows.map((r) => (r.letter, r.reFlight)), [
+        ('A', null),
+        ('A', 1),
+        ('B', null),
+      ]);
+      expect(model.rounds.first.slotsAt(1).map((s) => s.pilot.number), [1, 2]);
+      expect(model.rounds.last.slotsAt(1), isEmpty);
+    });
+
+    test('a cancelled re-flight has no row', () {
+      final model = MatrixGridModel.of(
+        withThirdGroup(),
+        pilots,
+        reFlights: [reFlight(ReFlightStatus.cancelled)],
+      );
+      expect(model.rows.map((r) => r.reFlight), [null, null]);
+      expect(model.groupCount, 2);
+    });
   });
 
   test('without lanes pilots are in number order', () {

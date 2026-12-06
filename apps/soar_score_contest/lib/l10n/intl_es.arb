@@ -4415,6 +4415,30 @@
       }
     }
   },
+  "matrixReFlightGroupLabel": "Grupo {letter}, re-vuelo {number}",
+  "@matrixReFlightGroupLabel": {
+    "description": "Heading of a re-flight group in the matrix: the group it re-flies and its re-flight number.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixReFlightGroupName": "{letter}, re-vuelo {number}",
+  "@matrixReFlightGroupName": {
+    "description": "Short name of a re-flight group in the matrix, for spoken labels and places: the group it re-flies and its re-flight number.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "matrixPlaceLane": "{place} · L{lane}",
   "@matrixReasonHint": {
     "description": "Hint of the reason field."

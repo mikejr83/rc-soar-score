@@ -4069,6 +4069,30 @@
   "@matrixFaiId": {
     "description": "Label of the FAI ID column option."
   },
+  "matrixReFlightGroupLabel": "Gruppo {letter}, rivolo {number}",
+  "@matrixReFlightGroupLabel": {
+    "description": "Heading of a re-flight group in the matrix: the group it re-flies and its re-flight number.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixReFlightGroupName": "{letter}, rivolo {number}",
+  "@matrixReFlightGroupName": {
+    "description": "Short name of a re-flight group in the matrix, for spoken labels and places: the group it re-flies and its re-flight number.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "matrixNationalId": "ID Nazionale",
   "@matrixNationalId": {
     "description": "Label of the National ID column option."

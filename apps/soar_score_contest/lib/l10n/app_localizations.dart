@@ -102,6 +102,18 @@ abstract class AppLocalizations {
     Locale('it'),
   ];
 
+  /// Heading of a re-flight group in the matrix: the group it re-flies and its re-flight number.
+  ///
+  /// In en, this message translates to:
+  /// **'Group {letter}, re-flight {number}'**
+  String matrixReFlightGroupLabel(String letter, int number);
+
+  /// Short name of a re-flight group in the matrix, for spoken labels and places: the group it re-flies and its re-flight number.
+  ///
+  /// In en, this message translates to:
+  /// **'{letter}, re-flight {number}'**
+  String matrixReFlightGroupName(String letter, int number);
+
   /// Heading of the Settings card with the version, licences and legal links.
   ///
   /// In en, this message translates to:

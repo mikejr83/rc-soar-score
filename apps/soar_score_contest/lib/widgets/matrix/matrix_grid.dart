@@ -3,7 +3,7 @@ import 'package:two_dimensional_scrollables/two_dimensional_scrollables.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../../services/matrix/draw_form_check.dart';
+import 'grid_row_name.dart';
 import '../../services/matrix/matrix_grid_model.dart';
 import '../../services/matrix/team_marker.dart';
 import 'pilot_row_tile.dart';
@@ -146,7 +146,7 @@ class _MatrixGridState extends State<MatrixGrid> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              l10n.matrixGroupLabel(DrawFormCheck.groupLetter(g)),
+              model.rows[g].heading(l10n),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
@@ -174,7 +174,7 @@ class _MatrixGridState extends State<MatrixGrid> {
           container: true,
           label: l10n.matrixGridCellSemantics(
             round.ordinal,
-            DrawFormCheck.groupLetter(g),
+            model.rows[g].name(l10n),
             slots.length,
           ),
           child: Column(
@@ -191,7 +191,7 @@ class _MatrixGridState extends State<MatrixGrid> {
                     matched: slot.pilot.matches(widget.query),
                     showLane: model.hasLanes,
                     round: round.ordinal,
-                    group: DrawFormCheck.groupLetter(g),
+                    group: model.rows[g].name(l10n),
                     textScale: _scale,
                     onTap: () => widget.onSelect(slot.pilot.participationId),
                     onMove: widget.onMove == null || slot.assignmentId == null
