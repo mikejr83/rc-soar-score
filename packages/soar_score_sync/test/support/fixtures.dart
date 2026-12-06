@@ -18,6 +18,7 @@ MutationRecord mutation(
   Id? dependsOn,
   String? clientId,
   Map<String, Object?>? payload,
+  Id? aggregate,
 }) => MutationRecord(
   id: idN(1000 + n),
   contestId: contestId,
@@ -29,6 +30,7 @@ MutationRecord mutation(
   clientTime: DateTime.utc(2026, 10, 13, 12, n),
   payload: payload ?? {'n': n},
   dependsOnMutationId: dependsOn,
+  aggregateId: aggregate,
 );
 
 SyncChangeDto change(int sequence) => SyncChangeDto(

@@ -373,8 +373,16 @@ class SyncEngine {
     for (final batch in split.batches) {
       batchNumber++;
       final sendable = <MutationRecord>[];
+      // One blocked record holds its whole operation: the service decides
+      // an aggregate together, so a request never carries part of one.
+      final heldOperations = {
+        for (final m in batch)
+          if (m.aggregateId != null && blocked.contains(m.dependsOnMutationId))
+            m.aggregateId,
+      };
       for (final m in batch) {
-        if (blocked.contains(m.dependsOnMutationId)) {
+        if (blocked.contains(m.dependsOnMutationId) ||
+            heldOperations.contains(m.aggregateId)) {
           blocked.add(m.id);
           left++;
         } else {
