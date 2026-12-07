@@ -8808,6 +8808,12 @@
   "@standingsKeyNoScore": {
     "description": "Key line for a no-score cell."
   },
+  "@standingsKeyRetired": {
+    "description": "Key line for a round the pilot had retired by: it counts as 0 and no flight was expected."
+  },
+  "@standingsRetiredSemantic": {
+    "description": "Accessibility label added to a round score of a pilot who had retired by that round."
+  },
   "@standingsKeyPartial": {
     "description": "Key line for a partly scored round.",
     "placeholders": {
@@ -13452,6 +13458,8 @@
   "standingsKeyHeading": "Key",
   "standingsKeyImproved": "‡ = score improved because the re-flight counted",
   "standingsKeyNoScore": "— = no score",
+  "standingsKeyRetired": "R = retired: counts as 0, no flight expected",
+  "standingsRetiredSemantic": "retired, counts as 0",
   "standingsKeyPartial": "R{round} partial: {partial}",
   "standingsKeyPct": "Pct = total as % of the winner",
   "standingsKeyPenalty": "Penalty: deducted from the total, not dropped",

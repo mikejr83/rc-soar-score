@@ -1208,6 +1208,11 @@
         "sr": "(dropped round)",
         "key": "<star>*</star> Dropped round: shaded to indicate not counted in the score."
       },
+      "retired": {
+        "title": "Retired round",
+        "sr": "(retired, counts as 0)",
+        "key": "Retired round: the pilot had retired, so it counts as 0."
+      },
       "flightGroups": {
         "group": "Group",
         "groupTitle": "Group {group}",

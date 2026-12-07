@@ -6,10 +6,19 @@ import 'score_export_options.dart';
 
 /// One pilot's score in one of the shown rounds, for the standings view.
 class ExportStandingsCell {
-  const ExportStandingsCell({this.score, this.dropped = false});
+  const ExportStandingsCell({
+    this.score,
+    this.dropped = false,
+    this.retired = false,
+  });
 
-  /// The round score; `null` when the pilot has no score in the round.
+  /// The round score; `null` when the pilot has no score in the round. A
+  /// retired round is `0` unless a retained flight scored in it.
   final double? score;
+
+  /// The pilot had retired by this round: it counts as 0 and was never
+  /// expected to be flown, which is not the same as a missed round.
+  final bool retired;
 
   /// The round was dropped from the total.
   final bool dropped;
@@ -64,9 +73,14 @@ class ExportFlightRow {
     this.cumulativePenalty,
     this.place,
     this.total,
+    this.retired = false,
   });
 
   final ReportPilot pilot;
+
+  /// The row stands for a round the pilot had retired by, not a flight: the
+  /// group is blank and the round score is 0.
+  final bool retired;
 
   /// The round ordinal the flight flew in.
   final int round;
@@ -213,14 +227,14 @@ class ScoreExportSource {
       final pilot = pilots[standing.contestParticipationId]!;
       final cells = <int, ExportStandingsCell>{};
       for (final round in rounds) {
-        final retired =
-            pilot.retiredAtRound != null && round >= pilot.retiredAtRound!;
+        final retired = pilot.retiredBy(round);
         // A round after retirement is a plain zero without a flight behind it.
         cells[round] = ExportStandingsCell(
           score:
               selectedOf[round]?[pilot.participationId] ??
               (retired ? 0.0 : null),
           dropped: standing.droppedRounds.contains(round),
+          retired: retired,
         );
       }
       standings.add(
@@ -277,6 +291,38 @@ class ScoreExportSource {
             selected: flight.result.isSelected,
             place: standing?.place,
             total: standing?.overallScore,
+          ),
+        );
+      }
+      // A retired pilot has no flight in the rounds from the retirement round
+      // on, but the round counts as 0: a row says so, marked retired, so the
+      // file can tell it from a flown zero and from a round that was missed.
+      final flown = {for (final flight in ordered) flight.participationId};
+      final retiredPilots =
+          [
+            for (final pilot in pilots.values)
+              if (pilot.retiredBy(round) &&
+                  !flown.contains(pilot.participationId))
+                pilot,
+          ]..sort((a, b) {
+            final byName = a.listName.compareTo(b.listName);
+            return byName != 0
+                ? byName
+                : a.participationId.value.compareTo(b.participationId.value);
+          });
+      for (final pilot in retiredPilots) {
+        final standing = standingOf[pilot.participationId];
+        flights.add(
+          ExportFlightRow(
+            pilot: pilot,
+            round: round,
+            group: '',
+            roundScore: 0,
+            raw: null,
+            selected: false,
+            place: standing?.place,
+            total: standing?.overallScore,
+            retired: true,
           ),
         );
       }

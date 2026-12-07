@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 
 import { formatPercent, formatScore } from "@/lib/results/format";
 import { contestFlightGroupsPath } from "@/lib/results/paths";
-import { pilotName, type PilotStandingRow } from "@/lib/results/published-contest";
+import { isRetiredRound, pilotName, type PilotStandingRow } from "@/lib/results/published-contest";
 
 import styles from "./results.module.css";
 
@@ -12,6 +12,9 @@ const placeWidth = 64;
 
 /** The footer indicators of a round score a re-flight changed. */
 export const markSymbol = { claimed: "†", improved: "‡" } as const;
+
+/** The indicator of a round the pilot had retired by: it counts as 0. */
+export const retiredSymbol = "R";
 const num = `${styles.numCol} num`;
 
 /** A place with the tie indicator, spoken as "Place 2, tied". */
@@ -111,7 +114,17 @@ export function PilotCells({
             title={dropped ? t("dropped.title") : undefined}
           >
             {score === undefined ? (
-              "-"
+              isRetiredRound(row, r) ? (
+                <span title={t("retired.title")}>
+                  {formatScore(0)}
+                  <span aria-hidden="true" className={styles.droppedMark}>
+                    {retiredSymbol}
+                  </span>
+                  <span className="visually-hidden"> {t("retired.sr")}</span>
+                </span>
+              ) : (
+                "-"
+              )
             ) : (
               <Link
                 href={contestFlightGroupsPath(contestId, r, row.pilotKey)}

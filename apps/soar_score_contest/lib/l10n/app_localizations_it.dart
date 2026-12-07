@@ -7540,6 +7540,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get standingsKeyNoScore => '— = nessun punteggio';
 
   @override
+  String get standingsKeyRetired =>
+      'R = ritirato: vale 0, nessun volo previsto';
+
+  @override
+  String get standingsRetiredSemantic => 'ritirato, vale 0';
+
+  @override
   String standingsKeyPartial(int round, String partial) {
     return 'M$round parziale: $partial';
   }

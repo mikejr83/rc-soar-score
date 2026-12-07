@@ -253,5 +253,17 @@ void main() {
     expect(lee.cells[1]?.score, 700); // round 1 flew
     expect(lee.cells[2]?.score, 0.0); // round 2 is zeroed (retired)
     expect(lee.cells[2]?.dropped, isFalse);
+    // The zero is marked retired, so a reader can tell it from a flown zero.
+    expect(lee.cells[1]?.retired, isFalse);
+    expect(lee.cells[2]?.retired, isTrue);
+
+    // Flight details: a row for the retired round, none for flown rounds the
+    // pilot was not in, with the retired marker.
+    final rows = source.flights
+        .where((f) => f.pilot.participationId == participationId(3))
+        .toList();
+    expect(rows.where((f) => f.retired).map((f) => f.round), [2]);
+    expect(rows.singleWhere((f) => f.retired).roundScore, 0);
+    expect(rows.where((f) => !f.retired).map((f) => f.round), [1]);
   });
 }

@@ -187,6 +187,59 @@ void main() {
       expect(total(p, asOf: 4).isPreliminary, isTrue);
     });
 
+    test('a retired round counts as a zero that a drop can remove', () {
+      final t = total(
+        pilot([900, 800, 700], retiredAtRound: 4),
+        asOf: 5,
+        dropAfter: [4],
+      );
+
+      // Rounds 4 and 5 are retired zeros; the earliest of them is dropped.
+      expect(t.droppedRounds, [4]);
+      expect(t.overallScore, 2400);
+      expect(t.isPreliminary, isFalse);
+    });
+
+    test('a missed round and a retired round are both zeros, only the '
+        'missed one is preliminary', () {
+      final p = PilotRounds(
+        pilotId: 'a',
+        scores: [
+          RoundScore(round: 1, groupScore: 900, rawScore: 900),
+          RoundScore(round: 3, groupScore: 700, rawScore: 700),
+        ],
+        retiredAtRound: 4,
+      );
+
+      // Round 2 is missed, rounds 4 and 5 are retired.
+      final missed = total(p, asOf: 5);
+      final retired = total(
+        PilotRounds(
+          pilotId: 'a',
+          scores: [
+            ...p.scores,
+            RoundScore(round: 2, groupScore: 0, rawScore: 0),
+          ],
+          retiredAtRound: 4,
+        ),
+        asOf: 5,
+      );
+
+      expect(missed.rawTotal, 1600);
+      expect(missed.isPreliminary, isTrue);
+      expect(retired.rawTotal, 1600);
+      expect(retired.isPreliminary, isFalse);
+    });
+
+    test('a retired pilot ranks on the rounds flown', () {
+      final retired = total(pilot([900, 900], retiredAtRound: 3), asOf: 4);
+      final flown = total(pilot([900, 900, 100, 100]), asOf: 4);
+
+      expect(retired.overallScore, 1800);
+      expect(flown.overallScore, 2000);
+      expect(retired.overallScore < flown.overallScore, isTrue);
+    });
+
     test('an open review makes the total preliminary', () {
       final t = total(pilot([900, 800], underReview: {2}), asOf: 2);
 

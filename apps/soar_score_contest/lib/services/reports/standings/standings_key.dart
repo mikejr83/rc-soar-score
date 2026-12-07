@@ -23,6 +23,8 @@ abstract final class StandingsKey {
       if (marks.contains(RoundScoreMark.claimant)) l10n.standingsKeyClaimant,
       if (marks.contains(RoundScoreMark.improved)) l10n.standingsKeyImproved,
       l10n.standingsKeyNoScore,
+      // A retired round is explained on the pages that show one.
+      if (table.hasRetiredIn(page.rounds)) l10n.standingsKeyRetired,
       for (final round in page.rounds)
         if (partialRounds[round] case final partial?)
           l10n.standingsKeyPartial(round, partial),

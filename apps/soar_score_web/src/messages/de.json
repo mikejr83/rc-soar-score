@@ -1208,6 +1208,11 @@
         "sr": "(gestrichene Runde)",
         "key": "<star>*</star> Gestrichene Runde: schattiert, da sie nicht in der Wertung zählt."
       },
+      "retired": {
+        "title": "Runde nach Rückzug",
+        "sr": "(zurückgezogen, zählt als 0)",
+        "key": "Runde nach Rückzug: Der Pilot hatte sich zurückgezogen, daher zählt sie als 0."
+      },
       "flightGroups": {
         "group": "Gruppe",
         "groupTitle": "Gruppe {group}",

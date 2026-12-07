@@ -55,14 +55,17 @@ class OverallResultsFormat extends ScoreCsvFormat {
   }
 
   /// A round score; a dropped round keeps its value with a `*` prefix, so a
-  /// spreadsheet reader sees which round was dropped.
+  /// spreadsheet reader sees which round was dropped. A retired round is its
+  /// 0 with an `R` prefix, so it reads differently from a flown zero and from
+  /// a missed round (empty); a dropped retired round is `*R0.0`.
   String? _roundCell(ExportStandingsCell? cell, int decimals) {
     final score = cell?.score;
     if (score == null) {
       return null;
     }
     final text = score.toStringAsFixed(decimals);
-    return cell!.dropped ? '*$text' : text;
+    final marked = cell!.retired ? 'R$text' : text;
+    return cell.dropped ? '*$marked' : marked;
   }
 
   String? _text(String? value) {
