@@ -363,6 +363,14 @@ class _DriftSyncAcceptorTransaction implements core.SyncAcceptorTransaction {
   }
 
   @override
+  Future<core.ConflictRecord?> findConflictForUpdate(core.Id id) async {
+    final rows = await _conflicts.where('id = ?', [
+      Variable<String>(id.value),
+    ], forUpdate: true);
+    return rows.isEmpty ? null : core.ConflictRecord.fromJson(rows.single);
+  }
+
+  @override
   Future<void> saveConflict(core.ConflictRecord conflict) =>
       _conflicts.upsert(conflict.toJson());
 

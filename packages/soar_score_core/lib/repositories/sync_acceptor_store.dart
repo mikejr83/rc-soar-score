@@ -118,6 +118,11 @@ abstract interface class SyncAcceptorTransaction {
 
   Future<ConflictRecord?> findConflict(Id id);
 
+  /// Like [findConflict], and on PostgreSQL holds the row until the
+  /// transaction ends, so a decision based on it cannot be overtaken by
+  /// another connection's.
+  Future<ConflictRecord?> findConflictForUpdate(Id id);
+
   Future<void> saveConflict(ConflictRecord conflict);
 
   /// Conflicts of [scope] the director still has to decide.

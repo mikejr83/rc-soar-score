@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:soar_score_core/services/services.dart';
 import 'package:soar_score_core/soar_score_core.dart' as core;
+import 'package:soar_score_data/soar_score_data.dart';
 import 'package:test/test.dart';
 
 import '../../support/acceptor_harness.dart';
 import '../../support/backends.dart';
+import '../../support/fixtures.dart';
 
 void main() => forEachBackend(_tests);
 
@@ -380,4 +384,69 @@ void _tests(Backend backend) {
       expect(seen.accepted.actorId, directorActor);
     });
   });
+
+  test(
+    'two replicas acknowledging at once write one acknowledgement',
+    () async {
+      final id = (await harness.service.submissionConflicts(
+        accountId: harness.account,
+        contestId: contestId,
+      )).single.record.id;
+      final one = await harness.server.reopen();
+      final two = await harness.server.reopen();
+      addTearDown(one.db.close);
+      addTearDown(two.db.close);
+      SyncAcceptorService replica(Installation i, DateTime at) =>
+          SyncAcceptorService(
+            Repository(i.db),
+            versions: const SyncVersions.exactly(1),
+            clock: () => at,
+          );
+      final first = replica(one, DateTime.utc(2026, 10, 15, 8));
+      final second = replica(two, DateTime.utc(2026, 10, 15, 9));
+      final before = await harness.serverRepository.syncAcceptorStore
+          .transaction((tx) => tx.highestSequence(scope));
+      final auditsBefore = (await audits()).length;
+
+      // Hold the scope's lock so both requests read the record before either
+      // can write.
+      final release = Completer<void>();
+      final held = Completer<void>();
+      final holder = harness.serverRepository.syncAcceptorStore.transaction((
+        tx,
+      ) async {
+        await tx.highestSequence(scope);
+        held.complete();
+        await release.future;
+      });
+      await held.future;
+      final a = first.acknowledgeConflict(
+        accountId: harness.account,
+        contestId: contestId,
+        conflictId: id,
+      );
+      final b = second.acknowledgeConflict(
+        accountId: harness.account,
+        contestId: contestId,
+        conflictId: id,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      release.complete();
+      await holder;
+      final results = await Future.wait([a, b]);
+
+      expect(results[0].acknowledgedAt, results[1].acknowledgedAt);
+      final stored = await harness.serverRepository.syncAcceptorStore
+          .transaction((tx) => tx.findConflict(id));
+      expect(stored!.acknowledgedAt, results[0].acknowledgedAt);
+      expect(
+        await harness.serverRepository.syncAcceptorStore.transaction(
+          (tx) => tx.highestSequence(scope),
+        ),
+        before + 1,
+      );
+      expect((await audits()).length, auditsBefore + 1);
+    },
+    skip: backend == Backend.postgres ? false : 'needs two connections',
+  );
 }

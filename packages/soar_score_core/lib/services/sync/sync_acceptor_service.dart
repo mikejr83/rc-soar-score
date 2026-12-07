@@ -279,7 +279,12 @@ class SyncAcceptorService {
       scope,
       () => _store.transaction((tx) async {
         await _requireScopeAccess(tx, scope, accountId);
-        final conflict = await tx.findConflict(conflictId);
+        // The in-memory lock covers this instance only. Take the scope's
+        // database lock first (the order an exchange takes them in), then
+        // the row, so a retry on another replica waits and then sees the
+        // acknowledgement instead of writing its own.
+        await tx.highestSequence(scope);
+        final conflict = await tx.findConflictForUpdate(conflictId);
         if (conflict == null || conflict.contestId != contestId) {
           throw EntityNotFoundError(
             entityType: 'ConflictRecord',
