@@ -5,25 +5,28 @@ import '../../services/scoring/retire_impact.dart';
 import '../api_error_text.dart';
 
 /// Asks before a pilot is retired from a round on, or taken back, and names
-/// what changes in the round counts. [apply] makes the change; an error it
-/// throws is shown in the dialog, which stays open.
-Future<bool> confirmRetirement(
+/// what changes in the round counts. When the round chosen is at or before
+/// the pilot's last entry, it names those entries and offers rule R's round
+/// as the default; the director can still retire from the chosen round.
+/// [apply] makes the change from a round; an error it throws is shown in the
+/// dialog, which stays open. Returns the round applied, or null when the
+/// director cancelled.
+Future<int?> confirmRetirement(
   BuildContext context, {
   required RetireImpact impact,
-  required Future<void> Function() apply,
-}) async {
-  final done = await showDialog<bool>(
+  required Future<void> Function(int round) apply,
+}) {
+  return showDialog<int>(
     context: context,
     builder: (context) => _RetireDialog(impact: impact, apply: apply),
   );
-  return done ?? false;
 }
 
 class _RetireDialog extends StatefulWidget {
   const _RetireDialog({required this.impact, required this.apply});
 
   final RetireImpact impact;
-  final Future<void> Function() apply;
+  final Future<void> Function(int round) apply;
 
   @override
   State<_RetireDialog> createState() => _RetireDialogState();
@@ -33,14 +36,14 @@ class _RetireDialogState extends State<_RetireDialog> {
   bool _busy = false;
   String? _error;
 
-  Future<void> _confirm() async {
+  Future<void> _confirm(int round) async {
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
-      await widget.apply();
-      if (mounted) Navigator.of(context).pop(true);
+      await widget.apply(round);
+      if (mounted) Navigator.of(context).pop(round);
     } on Object catch (error) {
       if (!mounted) return;
       setState(() {
@@ -56,6 +59,7 @@ class _RetireDialogState extends State<_RetireDialog> {
     final impact = widget.impact;
     final reinstating = impact.reinstating;
     final lines = impact.changeLines;
+    final suggested = impact.suggestedRound;
     return AlertDialog(
       key: const ValueKey('retire-dialog'),
       title: Text(
@@ -88,6 +92,25 @@ class _RetireDialogState extends State<_RetireDialog> {
                 ),
               ),
             ],
+            if (impact.stranded.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(
+                words.scoreRetireStranded(impact.pilot, impact.fromRound),
+                key: const ValueKey('retire-stranded'),
+              ),
+              for (final entry in impact.stranded)
+                Text(
+                  words.scoreRetireStrandedEntry(
+                    entry.round,
+                    entry.group,
+                    entry.waiting ? 'waiting' : 'official',
+                  ),
+                ),
+              if (suggested != null) ...[
+                const SizedBox(height: 4),
+                Text(words.scoreRetireStrandedHint(suggested)),
+              ],
+            ],
             if (_error != null) ...[
               const SizedBox(height: 12),
               Text(
@@ -102,16 +125,30 @@ class _RetireDialogState extends State<_RetireDialog> {
       actions: [
         TextButton(
           key: const ValueKey('retire-cancel'),
-          onPressed: _busy ? null : () => Navigator.of(context).pop(false),
+          onPressed: _busy ? null : () => Navigator.of(context).pop(),
           child: Text(AppLocalizations.of(context).cancelButton),
         ),
-        FilledButton(
-          key: const ValueKey('retire-confirm'),
-          onPressed: _busy ? null : _confirm,
-          child: Text(
-            reinstating ? words.scoreReinstateButton : words.scoreRetireButton,
+        if (suggested != null) ...[
+          TextButton(
+            key: const ValueKey('retire-confirm'),
+            onPressed: _busy ? null : () => _confirm(impact.fromRound),
+            child: Text(words.scoreRetireAnyway(impact.fromRound)),
           ),
-        ),
+          FilledButton(
+            key: const ValueKey('retire-instead'),
+            onPressed: _busy ? null : () => _confirm(suggested),
+            child: Text(words.scoreRetireInstead(suggested)),
+          ),
+        ] else
+          FilledButton(
+            key: const ValueKey('retire-confirm'),
+            onPressed: _busy ? null : () => _confirm(impact.fromRound),
+            child: Text(
+              reinstating
+                  ? words.scoreReinstateButton
+                  : words.scoreRetireButton,
+            ),
+          ),
       ],
     );
   }

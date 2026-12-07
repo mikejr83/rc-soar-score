@@ -1060,6 +1060,43 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
       }
     }),
   );
+  await journey.step(
+    'Round 2: the retire dialog names entries a retirement would leave behind, '
+    'and a waiting entry before a retirement round is marked official',
+    () => inContest(() async {
+      // The first pilot has entries in every round, so retiring them from
+      // round 2 would leave the round 2 and 3 entries in rounds they are
+      // retired from: the dialog says so. Nothing is changed here.
+      final pilot = data.pilotNames.first;
+      await openGroupOf(tester, data, 2, pilot);
+      final row = (await rowOf(tester, pilot))!;
+      await tapVisible(tester, _key('row-menu-${row.id.value}'));
+      await pumpUntilFound(tester, _key('menu-retire'));
+      await tapVisible(tester, _key('menu-retire'));
+      await pumpUntilFound(tester, _key('retire-dialog'));
+      expect(find.byKey(const ValueKey('retire-stranded')), findsOneWidget);
+      await tapVisible(tester, _key('retire-cancel'));
+      await pumpUntilGone(tester, _key('retire-dialog'));
+
+      // Tess retired from round 3: a waiting entry of hers in round 2 is
+      // still marked official by Mark official.
+      const retired = 'Tess Valdez';
+      await openGroupOf(tester, data, 2, retired);
+      final hers = (await rowOf(tester, retired))!;
+      expect(hers.retired, isFalse);
+      if (hers.status == RowStatus.submitted) {
+        await tapVisible(tester, _key('score-mark-official-${hers.id.value}'));
+        for (var i = 0; i < 30; i++) {
+          if ((await rowOf(tester, retired))?.status == RowStatus.official) {
+            break;
+          }
+          await tester.pump(const Duration(seconds: 1));
+        }
+      }
+      expect((await rowOf(tester, retired))!.status, RowStatus.official);
+    }),
+    timeout: _longStep,
+  );
   // The re-flight is cancelled again: while it stands its group would hold the
   // contest open until its flights are scored.
   await journey.step(

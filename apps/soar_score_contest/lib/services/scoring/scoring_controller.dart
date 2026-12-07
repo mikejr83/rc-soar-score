@@ -1551,10 +1551,10 @@ class ScoringController extends ChangeNotifier {
     return null;
   }
 
-  /// Retires the pilot of [row] from the round in view on. Throws the API
-  /// error when the server refuses; the page shows it.
-  Future<void> retire(ScoringRow row) =>
-      _setRetirement(row, retiredAtRound: round);
+  /// Retires the pilot of [row] from [round] on, by default the round in
+  /// view. Throws the API error when the server refuses; the page shows it.
+  Future<void> retire(ScoringRow row, {int? round}) =>
+      _setRetirement(row, retiredAtRound: round ?? this.round);
 
   /// Takes back the retirement of the pilot of [row].
   Future<void> reinstate(ScoringRow row) =>

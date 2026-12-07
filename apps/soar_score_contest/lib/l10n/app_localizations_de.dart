@@ -6761,6 +6761,35 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String scoreRetireAnyway(int round) {
+    return 'Trotzdem ab Runde $round ausscheiden lassen';
+  }
+
+  @override
+  String scoreRetireInstead(int round) {
+    return 'Stattdessen ab Runde $round ausscheiden lassen';
+  }
+
+  @override
+  String scoreRetireStranded(String pilot, int round) {
+    return '$pilot hat bereits Einträge ab Runde $round, würde also vor ihnen ausscheiden:';
+  }
+
+  @override
+  String scoreRetireStrandedEntry(int round, int group, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'waiting': 'wartet auf Sie',
+      'other': 'offiziell',
+    });
+    return 'Runde $round, Gruppe $group: $_temp0';
+  }
+
+  @override
+  String scoreRetireStrandedHint(int round) {
+    return 'Ein Ausscheiden ab Runde $round behält jeden Eintrag in einer Runde, die der Pilot geflogen ist.';
+  }
+
+  @override
   String scoreRetireBody(String pilot, int round) {
     return '$pilot tritt ab Runde $round zurück. Ihre unbewerteten Flüge ab dann fehlen nicht, und die Punkteingabe ist für sie geschlossen.';
   }

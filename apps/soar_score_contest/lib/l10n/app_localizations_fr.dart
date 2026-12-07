@@ -6764,6 +6764,35 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String scoreRetireAnyway(int round) {
+    return 'Retirer quand même à partir du tour $round';
+  }
+
+  @override
+  String scoreRetireInstead(int round) {
+    return 'Retirer plutôt à partir du tour $round';
+  }
+
+  @override
+  String scoreRetireStranded(String pilot, int round) {
+    return '$pilot a déjà des saisies à partir du tour $round et serait donc retiré avant elles :';
+  }
+
+  @override
+  String scoreRetireStrandedEntry(int round, int group, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'waiting': 'en attente de votre décision',
+      'other': 'officiel',
+    });
+    return 'Tour $round, groupe $group : $_temp0';
+  }
+
+  @override
+  String scoreRetireStrandedHint(int round) {
+    return 'Un retrait à partir du tour $round conserve toutes les saisies des tours que le pilote a volés.';
+  }
+
+  @override
   String scoreRetireBody(String pilot, int round) {
     return '$pilot est retiré à partir de la manche $round. Ses vols non notés à partir de là ne sont pas manquants, et la saisie des scores est fermée pour lui.';
   }

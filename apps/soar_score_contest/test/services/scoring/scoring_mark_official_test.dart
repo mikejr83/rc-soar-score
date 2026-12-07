@@ -167,6 +167,38 @@ void main() {
     });
   });
 
+  group('before a retirement round', () {
+    test(
+      'Mark official adopts a waiting entry from the round before',
+      () async {
+        final server = ScoringServer()..seedPendingSubmission(first, a);
+        // Pilot 1 retires from round 2: round 1 is a round they flew.
+        server.matrixServer.retirements[1] = 2;
+        final c = await _open(server);
+        expect(_row(c, 1).retired, isFalse);
+        expect(c.markOfficialSkip(_row(c, 1)), isNull);
+
+        expect(await c.markOfficial(_row(c, 1)), isTrue);
+        expect(_row(c, 1).status, RowStatus.official);
+      },
+    );
+
+    test('Mark all adopts it with the other waiting entries', () async {
+      final server = ScoringServer()
+        ..seedPendingSubmission(first, a)
+        ..seedPendingSubmission(second, b);
+      server.matrixServer.retirements[1] = 2;
+      final c = await _open(server);
+
+      final summary = await c.markAllOfficial();
+
+      expect(summary.adopted, 2);
+      expect(summary.skipped, isEmpty);
+      expect(_row(c, 1).status, RowStatus.official);
+      expect(_row(c, 2).status, RowStatus.official);
+    });
+  });
+
   group('mark all', () {
     test('adopts every valid row in one request, row by row', () async {
       final server = ScoringServer()
