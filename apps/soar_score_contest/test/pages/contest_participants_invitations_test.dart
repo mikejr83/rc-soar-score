@@ -310,6 +310,29 @@ void main() {
     );
   });
 
+  testWidgets('a team typed for a helper is not saved, so no invitation', (
+    tester,
+  ) async {
+    PilotInvitationSources.current = FakePilotInvitationSource();
+    await pumpParticipantsPage(tester, ParticipantsServer());
+    await tester.enterText(
+      find.descendant(
+        of: find.byKey(ValueKey('team-${personParticipationId(5).value}')),
+        matching: find.byType(TextField),
+      ),
+      'Flying Gators',
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(_check(5));
+    await tester.pumpAndSettle();
+
+    await _openMenu(tester);
+    final send = tester.widget<MenuItemButton>(
+      find.byKey(const ValueKey('invitations-send')),
+    );
+    expect(send.onPressed, isNull);
+  });
+
   testWidgets('Copy link copies the one selected pilot’s link', (tester) async {
     final link = 'https://x.test/${personParticipationId(1).value}';
     PilotInvitationSources.current = FakePilotInvitationSource(

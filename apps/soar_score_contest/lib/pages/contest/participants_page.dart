@@ -220,7 +220,9 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
     bool invitable(StoredParticipant row) => canHaveListInvitation(
       row.participation,
       teamsEnabled: teamsOn,
-      hasTeam: row.team.trim().isNotEmpty,
+      // Only a saved membership counts: a team typed in the list is not on
+      // the server until Save, and the server refuses a helper without one.
+      hasTeam: row.membershipId != null,
     );
     final pilots = [
       for (final row in targets)

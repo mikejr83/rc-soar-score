@@ -2748,9 +2748,17 @@
     "description": "Reason invitations cannot be sent: the device is offline."
   },
   "invitationsOffline": "Vous êtes hors ligne, donc les invitations ne peuvent pas être envoyées maintenant.",
-  "invitationsOnlyPilots": "Seuls les pilotes reçoivent des invitations.",
+  "invitationsOnlyPilots": "Seuls les pilotes et les assistants reçoivent des invitations.",
   "@invitationsOnlyPilots": {
-    "description": "Reason the invitations menu is off: the selection holds no pilot."
+    "description": "Reason the invitations menu is off: the selection holds no pilot or helper."
+  },
+  "invitationsHelperNeedsTeam": "Ajoutez cet assistant à une équipe pour lui envoyer une invitation.",
+  "@invitationsHelperNeedsTeam": {
+    "description": "Why Send invitations is off for a helper who is on no team."
+  },
+  "invitationsHelperTeamsOff": "Activez les équipes pour inviter des assistants.",
+  "@invitationsHelperTeamsOff": {
+    "description": "Why Send invitations is off for a helper when teams are not enabled."
   },
   "invitationsOpenCards": "Ouvrir les cartes des pilotes",
   "@invitationsOpenCards": {

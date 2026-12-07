@@ -2204,13 +2204,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invitationsHelperNeedsTeam =>
-      'Add this helper to a team to send an invitation.';
+      'Fügen Sie diesen Helfer einem Team hinzu, um eine Einladung zu senden.';
 
   @override
-  String get invitationsHelperTeamsOff => 'Turn on teams to invite helpers.';
+  String get invitationsHelperTeamsOff =>
+      'Aktivieren Sie Teams, um Helfer einzuladen.';
 
   @override
-  String get invitationsOnlyPilots => 'Nur Piloten erhalten Einladungen.';
+  String get invitationsOnlyPilots =>
+      'Nur Piloten und Helfer erhalten Einladungen.';
 
   @override
   String get invitationsOpenCards => 'Pilotenkarten öffnen';

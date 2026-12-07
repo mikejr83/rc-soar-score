@@ -5969,9 +5969,17 @@
   "@invitationsNoLinkYet": {
     "description": "Reason the copy link item is off: the pilot has no invitation."
   },
-  "invitationsOnlyPilots": "Nur Piloten erhalten Einladungen.",
+  "invitationsOnlyPilots": "Nur Piloten und Helfer erhalten Einladungen.",
   "@invitationsOnlyPilots": {
-    "description": "Reason the invitations menu is off: the selection holds no pilot."
+    "description": "Reason the invitations menu is off: the selection holds no pilot or helper."
+  },
+  "invitationsHelperNeedsTeam": "Fügen Sie diesen Helfer einem Team hinzu, um eine Einladung zu senden.",
+  "@invitationsHelperNeedsTeam": {
+    "description": "Why Send invitations is off for a helper who is on no team."
+  },
+  "invitationsHelperTeamsOff": "Aktivieren Sie Teams, um Helfer einzuladen.",
+  "@invitationsHelperTeamsOff": {
+    "description": "Why Send invitations is off for a helper when teams are not enabled."
   },
   "invitationsNotReady": "Einladungen werden noch geladen.",
   "@invitationsNotReady": {
