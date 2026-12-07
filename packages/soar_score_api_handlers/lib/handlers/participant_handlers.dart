@@ -14,6 +14,7 @@ import '../middleware/request_id.dart';
 import '../middleware/request_limits.dart';
 import 'health_handler.dart';
 import 'invitation_handlers.dart' show defaultSelfScoringBaseUrl;
+import 'participant_retirement_handlers.dart';
 import 'participant_score_handlers.dart';
 import 'participant_results_views.dart';
 import 'participant_views.dart';
@@ -52,6 +53,12 @@ final _logger = Logger('ParticipantHandlers');
 ///   round while results are hidden; 404 `not_found` for a round without
 ///   scores. Pilot-entered scores are preliminary and appear only here and
 ///   in the group results, never in stored or published results.
+///
+/// - `GET /retirement` is what retiring would do for the pilot (a
+///   [ParticipantRetirementDto]; writes nothing) and `POST /retirement` with a
+///   [RetireParticipantRequest] retires the pilot from the round after their
+///   last entry (rule R, 201; a repeat or an already retired pilot is 200).
+///   The client sends no round.
 ///
 /// Routes that read or change a pilot's data sit behind `guestSessionAuth`
 /// too and read `requireParticipant`: they answer for the session's own
@@ -225,6 +232,7 @@ Handler buildParticipantHandler(
     });
 
   addParticipantScoreRoutes(session, repository, clock: clock);
+  addParticipantRetirementRoutes(session, repository, clock: clock);
 
   // Ends the session in this browser: removes the cookie. Needs no valid
   // session (a dead cookie must be removable); a cookie write still has to
