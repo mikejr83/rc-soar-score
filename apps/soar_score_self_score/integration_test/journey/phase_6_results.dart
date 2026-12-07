@@ -65,6 +65,16 @@ Future<void> phase6Results(
         findsOneWidget,
       );
     });
+    await journey.step('Overall results show the team standings', () async {
+      // Zoe (the pilot) and Milo are Team A; the table is the stored team
+      // standing, so every pilot sees it, and the viewer's team is marked.
+      await tapVisible(tester, find.text('Teams'));
+      await pumpUntilFound(tester, find.text('Overall, teams'));
+      expect(find.text('Team A'), findsOneWidget);
+      expect(find.text('(your team)'), findsOneWidget);
+      await tapVisible(tester, find.text('Pilots'));
+      await pumpUntilFound(tester, find.text('Overall, pilots'));
+    });
     await journey.step(
       'Overall results refresh without leaving the page',
       () async {
