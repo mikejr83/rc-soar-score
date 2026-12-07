@@ -380,6 +380,24 @@ class _DriftSyncAcceptorTransaction implements core.SyncAcceptorTransaction {
   }
 
   @override
+  Future<List<core.ConflictRecord>> silentConflicts(
+    core.SyncScopeKey scope, {
+    required String reasonCode,
+  }) async {
+    final (column, id) = _scopeColumn(scope);
+    final rows = await _conflicts.where(
+      'requires_action = ? AND reason_code = ? AND $column = ?',
+      [
+        Variable<bool>(false),
+        Variable<String>(reasonCode),
+        Variable<String>(id),
+      ],
+      orderBy: 'created_at, id',
+    );
+    return [for (final row in rows) core.ConflictRecord.fromJson(row)];
+  }
+
+  @override
   Future<void> appendAudit(core.AuditEvent event) =>
       _stores.of('AuditEvent').upsertJson(event.toJson());
 

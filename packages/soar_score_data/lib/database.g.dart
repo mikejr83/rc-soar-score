@@ -36048,6 +36048,28 @@ class $ConflictRecordsTable extends ConflictRecords
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _acknowledgedAtMeta = const VerificationMeta(
+    'acknowledgedAt',
+  );
+  @override
+  late final GeneratedColumn<String> acknowledgedAt = GeneratedColumn<String>(
+    'acknowledged_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _acknowledgedByMeta = const VerificationMeta(
+    'acknowledgedBy',
+  );
+  @override
+  late final GeneratedColumn<String> acknowledgedBy = GeneratedColumn<String>(
+    'acknowledged_by',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _acceptedPayloadMeta = const VerificationMeta(
     'acceptedPayload',
   );
@@ -36098,6 +36120,8 @@ class $ConflictRecordsTable extends ConflictRecords
     createdAt,
     resolvedAt,
     resolvedBy,
+    acknowledgedAt,
+    acknowledgedBy,
     acceptedPayload,
     competingPayload,
     entityRevision,
@@ -36230,6 +36254,24 @@ class $ConflictRecordsTable extends ConflictRecords
         resolvedBy.isAcceptableOrUnknown(data['resolved_by']!, _resolvedByMeta),
       );
     }
+    if (data.containsKey('acknowledged_at')) {
+      context.handle(
+        _acknowledgedAtMeta,
+        acknowledgedAt.isAcceptableOrUnknown(
+          data['acknowledged_at']!,
+          _acknowledgedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('acknowledged_by')) {
+      context.handle(
+        _acknowledgedByMeta,
+        acknowledgedBy.isAcceptableOrUnknown(
+          data['acknowledged_by']!,
+          _acknowledgedByMeta,
+        ),
+      );
+    }
     if (data.containsKey('accepted_payload')) {
       context.handle(
         _acceptedPayloadMeta,
@@ -36326,6 +36368,14 @@ class $ConflictRecordsTable extends ConflictRecords
         DriftSqlType.string,
         data['${effectivePrefix}resolved_by'],
       ),
+      acknowledgedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}acknowledged_at'],
+      ),
+      acknowledgedBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}acknowledged_by'],
+      ),
       acceptedPayload: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}accepted_payload'],
@@ -36365,6 +36415,10 @@ class ConflictRecordData extends DataClass
   final String? resolvedAt;
   final String? resolvedBy;
 
+  /// When and by whom the director marked a silent record reviewed (v5).
+  final String? acknowledgedAt;
+  final String? acknowledgedBy;
+
   /// JSON: the entity state the service applied, and the colliding mutation's.
   final String? acceptedPayload;
   final String? competingPayload;
@@ -36385,6 +36439,8 @@ class ConflictRecordData extends DataClass
     required this.createdAt,
     this.resolvedAt,
     this.resolvedBy,
+    this.acknowledgedAt,
+    this.acknowledgedBy,
     this.acceptedPayload,
     this.competingPayload,
     this.entityRevision,
@@ -36420,6 +36476,12 @@ class ConflictRecordData extends DataClass
     }
     if (!nullToAbsent || resolvedBy != null) {
       map['resolved_by'] = Variable<String>(resolvedBy);
+    }
+    if (!nullToAbsent || acknowledgedAt != null) {
+      map['acknowledged_at'] = Variable<String>(acknowledgedAt);
+    }
+    if (!nullToAbsent || acknowledgedBy != null) {
+      map['acknowledged_by'] = Variable<String>(acknowledgedBy);
     }
     if (!nullToAbsent || acceptedPayload != null) {
       map['accepted_payload'] = Variable<String>(acceptedPayload);
@@ -36464,6 +36526,12 @@ class ConflictRecordData extends DataClass
       resolvedBy: resolvedBy == null && nullToAbsent
           ? const Value.absent()
           : Value(resolvedBy),
+      acknowledgedAt: acknowledgedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(acknowledgedAt),
+      acknowledgedBy: acknowledgedBy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(acknowledgedBy),
       acceptedPayload: acceptedPayload == null && nullToAbsent
           ? const Value.absent()
           : Value(acceptedPayload),
@@ -36501,6 +36569,8 @@ class ConflictRecordData extends DataClass
       createdAt: serializer.fromJson<String>(json['createdAt']),
       resolvedAt: serializer.fromJson<String?>(json['resolvedAt']),
       resolvedBy: serializer.fromJson<String?>(json['resolvedBy']),
+      acknowledgedAt: serializer.fromJson<String?>(json['acknowledgedAt']),
+      acknowledgedBy: serializer.fromJson<String?>(json['acknowledgedBy']),
       acceptedPayload: serializer.fromJson<String?>(json['acceptedPayload']),
       competingPayload: serializer.fromJson<String?>(json['competingPayload']),
       entityRevision: serializer.fromJson<int?>(json['entityRevision']),
@@ -36525,6 +36595,8 @@ class ConflictRecordData extends DataClass
       'createdAt': serializer.toJson<String>(createdAt),
       'resolvedAt': serializer.toJson<String?>(resolvedAt),
       'resolvedBy': serializer.toJson<String?>(resolvedBy),
+      'acknowledgedAt': serializer.toJson<String?>(acknowledgedAt),
+      'acknowledgedBy': serializer.toJson<String?>(acknowledgedBy),
       'acceptedPayload': serializer.toJson<String?>(acceptedPayload),
       'competingPayload': serializer.toJson<String?>(competingPayload),
       'entityRevision': serializer.toJson<int?>(entityRevision),
@@ -36547,6 +36619,8 @@ class ConflictRecordData extends DataClass
     String? createdAt,
     Value<String?> resolvedAt = const Value.absent(),
     Value<String?> resolvedBy = const Value.absent(),
+    Value<String?> acknowledgedAt = const Value.absent(),
+    Value<String?> acknowledgedBy = const Value.absent(),
     Value<String?> acceptedPayload = const Value.absent(),
     Value<String?> competingPayload = const Value.absent(),
     Value<int?> entityRevision = const Value.absent(),
@@ -36572,6 +36646,12 @@ class ConflictRecordData extends DataClass
     createdAt: createdAt ?? this.createdAt,
     resolvedAt: resolvedAt.present ? resolvedAt.value : this.resolvedAt,
     resolvedBy: resolvedBy.present ? resolvedBy.value : this.resolvedBy,
+    acknowledgedAt: acknowledgedAt.present
+        ? acknowledgedAt.value
+        : this.acknowledgedAt,
+    acknowledgedBy: acknowledgedBy.present
+        ? acknowledgedBy.value
+        : this.acknowledgedBy,
     acceptedPayload: acceptedPayload.present
         ? acceptedPayload.value
         : this.acceptedPayload,
@@ -36619,6 +36699,12 @@ class ConflictRecordData extends DataClass
       resolvedBy: data.resolvedBy.present
           ? data.resolvedBy.value
           : this.resolvedBy,
+      acknowledgedAt: data.acknowledgedAt.present
+          ? data.acknowledgedAt.value
+          : this.acknowledgedAt,
+      acknowledgedBy: data.acknowledgedBy.present
+          ? data.acknowledgedBy.value
+          : this.acknowledgedBy,
       acceptedPayload: data.acceptedPayload.present
           ? data.acceptedPayload.value
           : this.acceptedPayload,
@@ -36649,6 +36735,8 @@ class ConflictRecordData extends DataClass
           ..write('createdAt: $createdAt, ')
           ..write('resolvedAt: $resolvedAt, ')
           ..write('resolvedBy: $resolvedBy, ')
+          ..write('acknowledgedAt: $acknowledgedAt, ')
+          ..write('acknowledgedBy: $acknowledgedBy, ')
           ..write('acceptedPayload: $acceptedPayload, ')
           ..write('competingPayload: $competingPayload, ')
           ..write('entityRevision: $entityRevision')
@@ -36673,6 +36761,8 @@ class ConflictRecordData extends DataClass
     createdAt,
     resolvedAt,
     resolvedBy,
+    acknowledgedAt,
+    acknowledgedBy,
     acceptedPayload,
     competingPayload,
     entityRevision,
@@ -36696,6 +36786,8 @@ class ConflictRecordData extends DataClass
           other.createdAt == this.createdAt &&
           other.resolvedAt == this.resolvedAt &&
           other.resolvedBy == this.resolvedBy &&
+          other.acknowledgedAt == this.acknowledgedAt &&
+          other.acknowledgedBy == this.acknowledgedBy &&
           other.acceptedPayload == this.acceptedPayload &&
           other.competingPayload == this.competingPayload &&
           other.entityRevision == this.entityRevision);
@@ -36717,6 +36809,8 @@ class ConflictRecordsCompanion extends UpdateCompanion<ConflictRecordData> {
   final Value<String> createdAt;
   final Value<String?> resolvedAt;
   final Value<String?> resolvedBy;
+  final Value<String?> acknowledgedAt;
+  final Value<String?> acknowledgedBy;
   final Value<String?> acceptedPayload;
   final Value<String?> competingPayload;
   final Value<int?> entityRevision;
@@ -36737,6 +36831,8 @@ class ConflictRecordsCompanion extends UpdateCompanion<ConflictRecordData> {
     this.createdAt = const Value.absent(),
     this.resolvedAt = const Value.absent(),
     this.resolvedBy = const Value.absent(),
+    this.acknowledgedAt = const Value.absent(),
+    this.acknowledgedBy = const Value.absent(),
     this.acceptedPayload = const Value.absent(),
     this.competingPayload = const Value.absent(),
     this.entityRevision = const Value.absent(),
@@ -36758,6 +36854,8 @@ class ConflictRecordsCompanion extends UpdateCompanion<ConflictRecordData> {
     required String createdAt,
     this.resolvedAt = const Value.absent(),
     this.resolvedBy = const Value.absent(),
+    this.acknowledgedAt = const Value.absent(),
+    this.acknowledgedBy = const Value.absent(),
     this.acceptedPayload = const Value.absent(),
     this.competingPayload = const Value.absent(),
     this.entityRevision = const Value.absent(),
@@ -36785,6 +36883,8 @@ class ConflictRecordsCompanion extends UpdateCompanion<ConflictRecordData> {
     Expression<String>? createdAt,
     Expression<String>? resolvedAt,
     Expression<String>? resolvedBy,
+    Expression<String>? acknowledgedAt,
+    Expression<String>? acknowledgedBy,
     Expression<String>? acceptedPayload,
     Expression<String>? competingPayload,
     Expression<int>? entityRevision,
@@ -36808,6 +36908,8 @@ class ConflictRecordsCompanion extends UpdateCompanion<ConflictRecordData> {
       if (createdAt != null) 'created_at': createdAt,
       if (resolvedAt != null) 'resolved_at': resolvedAt,
       if (resolvedBy != null) 'resolved_by': resolvedBy,
+      if (acknowledgedAt != null) 'acknowledged_at': acknowledgedAt,
+      if (acknowledgedBy != null) 'acknowledged_by': acknowledgedBy,
       if (acceptedPayload != null) 'accepted_payload': acceptedPayload,
       if (competingPayload != null) 'competing_payload': competingPayload,
       if (entityRevision != null) 'entity_revision': entityRevision,
@@ -36831,6 +36933,8 @@ class ConflictRecordsCompanion extends UpdateCompanion<ConflictRecordData> {
     Value<String>? createdAt,
     Value<String?>? resolvedAt,
     Value<String?>? resolvedBy,
+    Value<String?>? acknowledgedAt,
+    Value<String?>? acknowledgedBy,
     Value<String?>? acceptedPayload,
     Value<String?>? competingPayload,
     Value<int?>? entityRevision,
@@ -36852,6 +36956,8 @@ class ConflictRecordsCompanion extends UpdateCompanion<ConflictRecordData> {
       createdAt: createdAt ?? this.createdAt,
       resolvedAt: resolvedAt ?? this.resolvedAt,
       resolvedBy: resolvedBy ?? this.resolvedBy,
+      acknowledgedAt: acknowledgedAt ?? this.acknowledgedAt,
+      acknowledgedBy: acknowledgedBy ?? this.acknowledgedBy,
       acceptedPayload: acceptedPayload ?? this.acceptedPayload,
       competingPayload: competingPayload ?? this.competingPayload,
       entityRevision: entityRevision ?? this.entityRevision,
@@ -36909,6 +37015,12 @@ class ConflictRecordsCompanion extends UpdateCompanion<ConflictRecordData> {
     if (resolvedBy.present) {
       map['resolved_by'] = Variable<String>(resolvedBy.value);
     }
+    if (acknowledgedAt.present) {
+      map['acknowledged_at'] = Variable<String>(acknowledgedAt.value);
+    }
+    if (acknowledgedBy.present) {
+      map['acknowledged_by'] = Variable<String>(acknowledgedBy.value);
+    }
     if (acceptedPayload.present) {
       map['accepted_payload'] = Variable<String>(acceptedPayload.value);
     }
@@ -36942,6 +37054,8 @@ class ConflictRecordsCompanion extends UpdateCompanion<ConflictRecordData> {
           ..write('createdAt: $createdAt, ')
           ..write('resolvedAt: $resolvedAt, ')
           ..write('resolvedBy: $resolvedBy, ')
+          ..write('acknowledgedAt: $acknowledgedAt, ')
+          ..write('acknowledgedBy: $acknowledgedBy, ')
           ..write('acceptedPayload: $acceptedPayload, ')
           ..write('competingPayload: $competingPayload, ')
           ..write('entityRevision: $entityRevision, ')
@@ -75508,6 +75622,8 @@ typedef $$ConflictRecordsTableCreateCompanionBuilder =
       required String createdAt,
       Value<String?> resolvedAt,
       Value<String?> resolvedBy,
+      Value<String?> acknowledgedAt,
+      Value<String?> acknowledgedBy,
       Value<String?> acceptedPayload,
       Value<String?> competingPayload,
       Value<int?> entityRevision,
@@ -75530,6 +75646,8 @@ typedef $$ConflictRecordsTableUpdateCompanionBuilder =
       Value<String> createdAt,
       Value<String?> resolvedAt,
       Value<String?> resolvedBy,
+      Value<String?> acknowledgedAt,
+      Value<String?> acknowledgedBy,
       Value<String?> acceptedPayload,
       Value<String?> competingPayload,
       Value<int?> entityRevision,
@@ -75617,6 +75735,16 @@ class $$ConflictRecordsTableFilterComposer
 
   ColumnFilters<String> get resolvedBy => $composableBuilder(
     column: $table.resolvedBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get acknowledgedAt => $composableBuilder(
+    column: $table.acknowledgedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get acknowledgedBy => $composableBuilder(
+    column: $table.acknowledgedBy,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -75720,6 +75848,16 @@ class $$ConflictRecordsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get acknowledgedAt => $composableBuilder(
+    column: $table.acknowledgedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get acknowledgedBy => $composableBuilder(
+    column: $table.acknowledgedBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get acceptedPayload => $composableBuilder(
     column: $table.acceptedPayload,
     builder: (column) => ColumnOrderings(column),
@@ -75810,6 +75948,16 @@ class $$ConflictRecordsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get acknowledgedAt => $composableBuilder(
+    column: $table.acknowledgedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get acknowledgedBy => $composableBuilder(
+    column: $table.acknowledgedBy,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get acceptedPayload => $composableBuilder(
     column: $table.acceptedPayload,
     builder: (column) => column,
@@ -75878,6 +76026,8 @@ class $$ConflictRecordsTableTableManager
                 Value<String> createdAt = const Value.absent(),
                 Value<String?> resolvedAt = const Value.absent(),
                 Value<String?> resolvedBy = const Value.absent(),
+                Value<String?> acknowledgedAt = const Value.absent(),
+                Value<String?> acknowledgedBy = const Value.absent(),
                 Value<String?> acceptedPayload = const Value.absent(),
                 Value<String?> competingPayload = const Value.absent(),
                 Value<int?> entityRevision = const Value.absent(),
@@ -75898,6 +76048,8 @@ class $$ConflictRecordsTableTableManager
                 createdAt: createdAt,
                 resolvedAt: resolvedAt,
                 resolvedBy: resolvedBy,
+                acknowledgedAt: acknowledgedAt,
+                acknowledgedBy: acknowledgedBy,
                 acceptedPayload: acceptedPayload,
                 competingPayload: competingPayload,
                 entityRevision: entityRevision,
@@ -75920,6 +76072,8 @@ class $$ConflictRecordsTableTableManager
                 required String createdAt,
                 Value<String?> resolvedAt = const Value.absent(),
                 Value<String?> resolvedBy = const Value.absent(),
+                Value<String?> acknowledgedAt = const Value.absent(),
+                Value<String?> acknowledgedBy = const Value.absent(),
                 Value<String?> acceptedPayload = const Value.absent(),
                 Value<String?> competingPayload = const Value.absent(),
                 Value<int?> entityRevision = const Value.absent(),
@@ -75940,6 +76094,8 @@ class $$ConflictRecordsTableTableManager
                 createdAt: createdAt,
                 resolvedAt: resolvedAt,
                 resolvedBy: resolvedBy,
+                acknowledgedAt: acknowledgedAt,
+                acknowledgedBy: acknowledgedBy,
                 acceptedPayload: acceptedPayload,
                 competingPayload: competingPayload,
                 entityRevision: entityRevision,

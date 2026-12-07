@@ -28,7 +28,7 @@ const localAccountReferences = <String, List<String>>{
   'review_requests': ['decision_actor_id'],
   'invitations': ['issued_by', 'redeemed_by_account_id'],
   'mutation_records': ['owner_account_id', 'actor_id'],
-  'conflict_records': ['owner_account_id', 'resolved_by'],
+  'conflict_records': ['owner_account_id', 'resolved_by', 'acknowledged_by'],
   'audit_events': ['owner_account_id', 'actor_id'],
   'tombstones': ['owner_account_id'],
 };

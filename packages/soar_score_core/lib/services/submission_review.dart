@@ -1,0 +1,457 @@
+import 'package:equatable/equatable.dart';
+
+import '../enums/authority.dart';
+import '../enums/score_placeholder_state.dart';
+import '../errors/backend_only_error.dart';
+import '../models/id.dart';
+import '../models/participants/contest_participation.dart';
+import '../models/sync/conflict_record.dart';
+import '../models/sync/mutation_record.dart';
+import '../repositories/repository.dart';
+import '../repositories/sync_acceptor_store.dart';
+import '../repositories/sync_scope_key.dart';
+
+/// A pilot's submission that is still waiting for the director: a preliminary
+/// attempt on a `Submitted` or `InReview` slot.
+///
+/// The director's view of who entered a score and when (#792). It is a read
+/// model; nothing here changes the slot.
+class WaitingSubmission extends Equatable {
+  const WaitingSubmission({
+    required this.attemptId,
+    required this.assignmentId,
+    required this.roundId,
+    required this.round,
+    required this.group,
+    required this.subjectParticipationId,
+    required this.subjectName,
+    required this.state,
+    required this.authority,
+    required this.actorId,
+    required this.enteredAt,
+    required this.components,
+    this.actorParticipationId,
+    this.actorName,
+    this.sourceDevice,
+    this.invitationId,
+  });
+
+  final Id attemptId;
+  final Id assignmentId;
+  final Id roundId;
+
+  /// The round's ordinal.
+  final int round;
+  final int group;
+
+  /// The pilot the score is for.
+  final Id subjectParticipationId;
+  final String subjectName;
+
+  /// `Submitted` or `InReview`.
+  final ScorePlaceholderState state;
+
+  /// The authority the entry was made under: the pilot (`Participant`) or a
+  /// helper.
+  final Authority authority;
+
+  /// The account that entered it, and the participation behind it when the
+  /// invitation it came through names one. For a pilot's own entry this is
+  /// the pilot.
+  final Id actorId;
+  final Id? actorParticipationId;
+  final String? actorName;
+
+  /// Server time at which the entry was accepted.
+  final DateTime enteredAt;
+  final Map<String, Object?> components;
+  final String? sourceDevice;
+  final Id? invitationId;
+
+  @override
+  List<Object?> get props => [
+    attemptId,
+    assignmentId,
+    roundId,
+    round,
+    group,
+    subjectParticipationId,
+    subjectName,
+    state,
+    authority,
+    actorId,
+    actorParticipationId,
+    actorName,
+    enteredAt,
+    components,
+    sourceDevice,
+    invitationId,
+  ];
+}
+
+/// One side of a silent conflict record: a value, who made it and when.
+class SubmissionConflictSide extends Equatable {
+  const SubmissionConflictSide({
+    this.authority,
+    this.actorId,
+    this.actorParticipationId,
+    this.actorName,
+    this.at,
+    this.sourceDevice,
+    this.components,
+    this.scoreRevision,
+    required this.payload,
+  });
+
+  final Authority? authority;
+  final Id? actorId;
+  final Id? actorParticipationId;
+  final String? actorName;
+
+  /// When the service accepted that value.
+  final DateTime? at;
+  final String? sourceDevice;
+
+  /// The score components when the entity or the attempt behind it holds
+  /// them; null otherwise.
+  final Map<String, Object?>? components;
+  final int? scoreRevision;
+
+  /// The entity state as stored with the record.
+  final Map<String, Object?> payload;
+
+  @override
+  List<Object?> get props => [
+    authority,
+    actorId,
+    actorParticipationId,
+    actorName,
+    at,
+    sourceDevice,
+    components,
+    scoreRevision,
+    payload,
+  ];
+}
+
+/// A silent conflict record for the director: a participant's submission lost
+/// to the director's official score and was kept (`director_over_participant`).
+class SubmissionConflict extends Equatable {
+  const SubmissionConflict({
+    required this.record,
+    required this.accepted,
+    required this.competing,
+    this.assignmentId,
+    this.roundId,
+    this.round,
+    this.group,
+    this.participationId,
+    this.pilotName,
+  });
+
+  final ConflictRecord record;
+
+  /// The director's value, which stands.
+  final SubmissionConflictSide accepted;
+
+  /// The participant's value, kept and never applied.
+  final SubmissionConflictSide competing;
+
+  final Id? assignmentId;
+  final Id? roundId;
+  final int? round;
+  final int? group;
+  final Id? participationId;
+  final String? pilotName;
+
+  @override
+  List<Object?> get props => [
+    record,
+    accepted,
+    competing,
+    assignmentId,
+    roundId,
+    round,
+    group,
+    participationId,
+    pilotName,
+  ];
+}
+
+/// Reads waiting submissions and silent conflict records for the director.
+class SubmissionReview {
+  SubmissionReview(this._repository);
+
+  final Repository _repository;
+
+  /// Every waiting submission of the current matrix, oldest first.
+  Future<List<WaitingSubmission>> waiting(Id contestId) async {
+    final contest = await _repository.contestRepository.findById(contestId);
+    if (contest == null) return const [];
+    final names = await _Names.load(_repository, contestId);
+    final placeholders = {
+      for (final placeholder
+          in await _repository.scorePlaceholderRepository.listForContest(
+            contestId,
+          ))
+        if (placeholder.state == ScorePlaceholderState.submitted ||
+            placeholder.state == ScorePlaceholderState.inReview)
+          placeholder.assignmentId: placeholder,
+    };
+    if (placeholders.isEmpty) return const [];
+    final attempts = await _repository.scoreAttemptRepository
+        .latestForPlaceholders([for (final p in placeholders.values) p.id]);
+    final rounds =
+        (await _repository.roundRepository.listForContest(contestId))
+            .where((round) => round.isCurrent)
+            .toList()
+          ..sort((a, b) => a.ordinal.compareTo(b.ordinal));
+    final result = <WaitingSubmission>[];
+    for (final round in rounds) {
+      final live = await _repository.matrixAssignmentRepository
+          .listLiveForRound(round.id);
+      for (final assignment in live) {
+        final placeholder = placeholders[assignment.id];
+        final attempt = placeholder == null ? null : attempts[placeholder.id];
+        if (placeholder == null || attempt == null) continue;
+        final actor = names.actorOf(attempt.invitationId, attempt.actorId);
+        result.add(
+          WaitingSubmission(
+            attemptId: attempt.id,
+            assignmentId: assignment.id,
+            roundId: round.id,
+            round: round.ordinal,
+            group: assignment.group,
+            subjectParticipationId: placeholder.contestParticipationId,
+            subjectName: names.nameOf(placeholder.contestParticipationId),
+            state: placeholder.state,
+            authority: attempt.authority,
+            actorId: attempt.actorId,
+            actorParticipationId:
+                actor ??
+                _selfScored(
+                  attempt.authority,
+                  placeholder.contestParticipationId,
+                ),
+            actorName: names.nameOfOrNull(
+              actor ??
+                  _selfScored(
+                    attempt.authority,
+                    placeholder.contestParticipationId,
+                  ),
+            ),
+            enteredAt: attempt.acceptedAt,
+            components: attempt.rawComponents,
+            sourceDevice: attempt.sourceDevice,
+            invitationId: attempt.invitationId,
+          ),
+        );
+      }
+    }
+    result.sort((a, b) {
+      final byTime = a.enteredAt.compareTo(b.enteredAt);
+      return byTime != 0
+          ? byTime
+          : a.attemptId.value.compareTo(b.attemptId.value);
+    });
+    return result;
+  }
+
+  /// A pilot's own entry is by the pilot when no invitation names someone
+  /// else (a native installation holds no invitations).
+  Id? _selfScored(Authority authority, Id participationId) =>
+      authority == Authority.participant ? participationId : null;
+
+  /// The silent conflict records of [contestId], oldest first, with both
+  /// values resolved. Acknowledged records are included; the caller filters.
+  Future<List<SubmissionConflict>> conflicts(
+    SyncAcceptorTransaction tx,
+    Id contestId, {
+    required String reasonCode,
+  }) async {
+    final scope = ContestScopeKey(contestId);
+    final records = await tx.silentConflicts(scope, reasonCode: reasonCode);
+    if (records.isEmpty) return const [];
+    final names = await _Names.load(_repository, contestId);
+    final rounds = {
+      for (final round in await _repository.roundRepository.listForContest(
+        contestId,
+      ))
+        round.id: round,
+    };
+    final result = <SubmissionConflict>[];
+    for (final record in records) {
+      final decided = await tx.decidedMutationsFor(
+        scope,
+        record.entityType,
+        record.entityId,
+      );
+      MutationRecord? mutation(Id? id) {
+        if (id == null) return null;
+        for (final m in decided) {
+          if (m.id == id) return m;
+        }
+        return null;
+      }
+
+      final accepted = record.acceptedPayload ?? const <String, Object?>{};
+      final competing = record.competingPayload ?? const <String, Object?>{};
+      final placeholder = await _placeholderOf(tx, accepted, competing);
+      final participationId = _id(placeholder?['contest_participation_id']);
+      final assignmentId = _id(placeholder?['assignment_id']);
+      final assignment = assignmentId == null
+          ? null
+          : await _repository.matrixAssignmentRepository.findById(assignmentId);
+      final round = assignment == null
+          ? null
+          : rounds[assignment.scheduledRoundId];
+      result.add(
+        SubmissionConflict(
+          record: record,
+          accepted: await _side(
+            tx,
+            names,
+            mutation(record.acceptedMutationId),
+            accepted,
+            participationId,
+          ),
+          competing: await _side(
+            tx,
+            names,
+            mutation(record.competingMutationId),
+            competing,
+            participationId,
+          ),
+          assignmentId: assignmentId,
+          roundId: assignment?.scheduledRoundId,
+          round: round?.ordinal,
+          group: assignment?.group,
+          participationId: participationId,
+          pilotName: participationId == null
+              ? null
+              : names.nameOfOrNull(participationId),
+        ),
+      );
+    }
+    return result;
+  }
+
+  Future<Map<String, Object?>?> _placeholderOf(
+    SyncAcceptorTransaction tx,
+    Map<String, Object?> accepted,
+    Map<String, Object?> competing,
+  ) async {
+    for (final payload in [accepted, competing]) {
+      if (payload.containsKey('assignment_id') &&
+          payload.containsKey('contest_participation_id')) {
+        return payload;
+      }
+      final id = _id(payload['score_placeholder_id']);
+      if (id != null) {
+        final found = await tx.findEntity('ScorePlaceholder', id);
+        if (found != null) return found;
+      }
+    }
+    return null;
+  }
+
+  Future<SubmissionConflictSide> _side(
+    SyncAcceptorTransaction tx,
+    _Names names,
+    MutationRecord? mutation,
+    Map<String, Object?> payload,
+    Id? subject,
+  ) async {
+    Map<String, Object?>? components;
+    final direct = payload['components'];
+    if (direct is Map) {
+      components = Map<String, Object?>.from(direct);
+    } else {
+      final attemptId = _id(payload['current_attempt_id']);
+      final attempt = attemptId == null
+          ? null
+          : await tx.findEntity('ScoreAttempt', attemptId);
+      final raw = attempt?['raw_components'];
+      if (raw is Map) components = Map<String, Object?>.from(raw);
+    }
+    final actor = mutation?.actorId;
+    final byInvitation = actor == null
+        ? null
+        : names.participationOfAccount(actor);
+    final participation =
+        byInvitation ??
+        (mutation?.authority == Authority.participant ? subject : null);
+    final revision = payload['score_revision'];
+    return SubmissionConflictSide(
+      authority: mutation?.authority,
+      actorId: actor,
+      actorParticipationId: participation,
+      actorName: participation == null
+          ? null
+          : names.nameOfOrNull(participation),
+      at: mutation?.serverAcceptanceTime ?? mutation?.clientTime,
+      sourceDevice: mutation?.sourceDevice,
+      components: components,
+      scoreRevision: revision is int ? revision : null,
+      payload: payload,
+    );
+  }
+
+  static Id? _id(Object? value) => value is String ? Id.parse(value) : null;
+}
+
+/// Names of the contest's participations and the accounts and invitations
+/// that stand for them.
+class _Names {
+  _Names._(this._names, this._byInvitation, this._byAccount);
+
+  final Map<Id, String> _names;
+  final Map<Id, Id> _byInvitation;
+  final Map<Id, Id> _byAccount;
+
+  static Future<_Names> load(Repository repository, Id contestId) async {
+    final participations = await repository.contestParticipationRepository
+        .listForContest(contestId);
+    final profiles = await repository.participantProfileRepository.findByIds({
+      for (final p in participations) p.participantProfileId,
+    });
+    final names = <Id, String>{
+      for (final ContestParticipation p in participations)
+        p.id: _name(profiles[p.participantProfileId]),
+    };
+    final byInvitation = <Id, Id>{};
+    final byAccount = <Id, Id>{};
+    try {
+      for (final invitation
+          in await repository.invitationRepository.listForContest(contestId)) {
+        byInvitation[invitation.id] = invitation.contestParticipationId;
+        final account = invitation.redeemedByAccountId;
+        if (account != null) {
+          byAccount[account] = invitation.contestParticipationId;
+        }
+      }
+    } on BackendOnlyError {
+      // An installation holds no invitations; a pilot's entry is the pilot's.
+    }
+    return _Names._(names, byInvitation, byAccount);
+  }
+
+  static String _name(dynamic profile) {
+    if (profile == null) return '';
+    final text = '${profile.firstName} ${profile.lastName}'.trim();
+    return text;
+  }
+
+  String nameOf(Id participationId) => _names[participationId] ?? '';
+
+  String? nameOfOrNull(Id? participationId) =>
+      participationId == null ? null : _names[participationId];
+
+  /// The participation the entry came through, when the invitation or the
+  /// account says so.
+  Id? actorOf(Id? invitationId, Id accountId) =>
+      (invitationId == null ? null : _byInvitation[invitationId]) ??
+      _byAccount[accountId];
+
+  Id? participationOfAccount(Id accountId) => _byAccount[accountId];
+}

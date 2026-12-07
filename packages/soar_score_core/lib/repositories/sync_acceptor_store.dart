@@ -123,5 +123,12 @@ abstract interface class SyncAcceptorTransaction {
   /// Conflicts of [scope] the director still has to decide.
   Future<List<ConflictRecord>> conflictsNeedingAction(SyncScopeKey scope);
 
+  /// The silent records of [scope] (`requires_action` false) with
+  /// [reasonCode], oldest first. Acknowledged ones are included.
+  Future<List<ConflictRecord>> silentConflicts(
+    SyncScopeKey scope, {
+    required String reasonCode,
+  });
+
   Future<void> appendAudit(AuditEvent event);
 }
