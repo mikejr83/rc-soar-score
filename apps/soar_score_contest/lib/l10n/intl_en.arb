@@ -2295,6 +2295,12 @@
   "@invitationsOffline": {
     "description": "Reason invitations cannot be sent: the device is offline."
   },
+  "@invitationsHelperNeedsTeam": {
+    "description": "Why Send invitations is off for a helper who is on no team."
+  },
+  "@invitationsHelperTeamsOff": {
+    "description": "Why Send invitations is off for a helper when teams are not enabled."
+  },
   "@invitationsOnlyPilots": {
     "description": "Reason the invitations menu is off: the selection holds no pilot."
   },
@@ -12090,7 +12096,9 @@
   "invitationsNoPilots": "Add pilots to the contest to send invitations.",
   "invitationsNotReady": "Invitations are still loading.",
   "invitationsOffline": "You’re offline, so invitations can’t be sent now.",
-  "invitationsOnlyPilots": "Only pilots get invitations.",
+  "invitationsHelperNeedsTeam": "Add this helper to a team to send an invitation.",
+  "invitationsHelperTeamsOff": "Turn on teams to invite helpers.",
+  "invitationsOnlyPilots": "Only pilots and helpers get invitations.",
   "invitationsOpenCards": "Open pilot cards",
   "invitationsResultClose": "Close",
   "invitationsResultLead": "The links and QR codes are ready. Copy these pilots' links or print their cards to hand them over.",

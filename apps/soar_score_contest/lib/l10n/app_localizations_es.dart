@@ -2199,6 +2199,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Está sin conexión, por lo que no se pueden enviar invitaciones ahora.';
 
   @override
+  String get invitationsHelperNeedsTeam =>
+      'Add this helper to a team to send an invitation.';
+
+  @override
+  String get invitationsHelperTeamsOff => 'Turn on teams to invite helpers.';
+
+  @override
   String get invitationsOnlyPilots => 'Solo los pilotos reciben invitaciones.';
 
   @override

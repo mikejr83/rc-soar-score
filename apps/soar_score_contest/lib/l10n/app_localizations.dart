@@ -3,7 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
@@ -82,7 +82,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -90,7 +91,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -2880,10 +2883,22 @@ abstract class AppLocalizations {
   /// **'You’re offline, so invitations can’t be sent now.'**
   String get invitationsOffline;
 
+  /// Why Send invitations is off for a helper who is on no team.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this helper to a team to send an invitation.'**
+  String get invitationsHelperNeedsTeam;
+
+  /// Why Send invitations is off for a helper when teams are not enabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on teams to invite helpers.'**
+  String get invitationsHelperTeamsOff;
+
   /// Reason the invitations menu is off: the selection holds no pilot.
   ///
   /// In en, this message translates to:
-  /// **'Only pilots get invitations.'**
+  /// **'Only pilots and helpers get invitations.'**
   String get invitationsOnlyPilots;
 
   /// Button on the workspace invitations card that opens the pilot cards report.

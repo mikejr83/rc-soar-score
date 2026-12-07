@@ -215,13 +215,20 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
         count: 0,
       );
     }
+    final teamsOn =
+        _controller?.options.contains(ParticipantOption.teams) ?? false;
+    bool invitable(StoredParticipant row) => canHaveListInvitation(
+      row.participation,
+      teamsEnabled: teamsOn,
+      hasTeam: row.team.trim().isNotEmpty,
+    );
     final pilots = [
       for (final row in targets)
-        if (canHaveInvitation(row.participation)) row.participation.id,
+        if (invitable(row)) row.participation.id,
     ];
     final names = <String, String>{
       for (final row in targets)
-        if (canHaveInvitation(row.participation))
+        if (invitable(row))
           row.participation.id.value: [
             row.profile.firstName,
             row.profile.lastName,
@@ -237,13 +244,15 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
         (targets.isEmpty
             ? l10n.invitationsSelectPilots
             : pilots.isEmpty
-            ? l10n.invitationsOnlyPilots
+            ? _noInvitableReason(l10n, targets, teamsOn)
             : null);
     // Copy needs exactly one row, and it must be a pilot.
     final oneRow = targets.length == 1 && pilots.length == 1;
     final link = oneRow ? session.invitations.linkOf(pilots.single) : null;
     final copyReason = !oneRow
-        ? (forRow ? l10n.invitationsOnlyPilots : l10n.invitationsSelectOne)
+        ? (forRow
+              ? _noInvitableReason(l10n, targets, teamsOn)
+              : l10n.invitationsSelectOne)
         : link == null
         ? l10n.invitationsNoLinkYet
         : null;
@@ -255,6 +264,20 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
       copyReason: copyReason,
       count: pilots.length,
     );
+  }
+
+  /// Why none of [targets] can have an invitation: a helper needs teams on
+  /// and a team, anyone else who is not a pilot gets none.
+  String _noInvitableReason(
+    AppLocalizations l10n,
+    List<StoredParticipant> targets,
+    bool teamsOn,
+  ) {
+    final helper = targets.any((row) => row.participation.isHelper);
+    if (!helper) return l10n.invitationsOnlyPilots;
+    return teamsOn
+        ? l10n.invitationsHelperNeedsTeam
+        : l10n.invitationsHelperTeamsOff;
   }
 
   Future<void> _copyLink(String link) async {

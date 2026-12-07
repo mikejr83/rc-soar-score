@@ -2205,6 +2205,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous êtes hors ligne, donc les invitations ne peuvent pas être envoyées maintenant.';
 
   @override
+  String get invitationsHelperNeedsTeam =>
+      'Add this helper to a team to send an invitation.';
+
+  @override
+  String get invitationsHelperTeamsOff => 'Turn on teams to invite helpers.';
+
+  @override
   String get invitationsOnlyPilots =>
       'Seuls les pilotes reçoivent des invitations.';
 

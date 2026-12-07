@@ -2197,6 +2197,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Sei offline, quindi gli inviti non possono essere inviati ora.';
 
   @override
+  String get invitationsHelperNeedsTeam =>
+      'Add this helper to a team to send an invitation.';
+
+  @override
+  String get invitationsHelperTeamsOff => 'Turn on teams to invite helpers.';
+
+  @override
   String get invitationsOnlyPilots => 'Solo i piloti ricevono le invitazioni.';
 
   @override
