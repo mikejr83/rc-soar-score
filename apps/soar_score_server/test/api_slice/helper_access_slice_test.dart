@@ -296,6 +296,50 @@ void _tests(SliceBackend backend) {
     );
   });
 
+  group('the session context', () {
+    test('a helper is a helper in the resolution and in /session', () async {
+      final link = await issue(_helper);
+      final (status, resolved) = await call(
+        'POST',
+        '/invitations/resolve',
+        '',
+        body: {'credential': link.credential},
+      );
+      expect(status, 200, reason: '$resolved');
+      final participant = resolved['participant']! as Map<String, Object?>;
+      expect(participant['role'], 'helper');
+      expect(participant['participation_id'], _participationId(_helper));
+      expect(participant['team_name'], 'A');
+
+      final (sessionStatus, session) = await call(
+        'GET',
+        '/session',
+        resolved['session_token']! as String,
+      );
+      expect(sessionStatus, 200);
+      expect(session['participant'], participant);
+    });
+
+    test('a pilot stays a pilot', () async {
+      final link = await issue(1);
+      final (_, resolved) = await call(
+        'POST',
+        '/invitations/resolve',
+        '',
+        body: {'credential': link.credential},
+      );
+      final participant = resolved['participant']! as Map<String, Object?>;
+      expect(participant['role'], 'pilot');
+      expect(participant['participation_id'], _participationId(1));
+      final (_, session) = await call(
+        'GET',
+        '/session',
+        resolved['session_token']! as String,
+      );
+      expect(session['participant'], participant);
+    });
+  });
+
   group('reading', () {
     test('a helper reads a pilot of their team', () async {
       final (status, body) = await call(
