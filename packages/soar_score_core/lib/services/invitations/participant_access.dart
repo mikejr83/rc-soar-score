@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../models/contest/contest.dart';
+import '../../enums/invitation_audience.dart';
 import '../../models/id.dart';
 import '../../models/participants/contest_participation.dart';
 import '../../models/scores/invitation.dart';
@@ -15,6 +16,7 @@ class ParticipantAccess extends Equatable {
     required this.participation,
     required this.contest,
     required this.readOnly,
+    this.actor,
   });
 
   /// The account that acts, and is recorded as the actor: the invitation's
@@ -24,8 +26,38 @@ class ParticipantAccess extends Equatable {
   /// The invitation the session was opened with; the access reference of
   /// every submission.
   final Invitation invitation;
+
+  /// The subject: the pilot the request is about. For a pilot's own session it
+  /// is the invitation's participation. For a helper's session it is the
+  /// helper's own participation until [withSubject] names a pilot on their
+  /// team.
   final ContestParticipation participation;
   final Contest contest;
+
+  /// The helper acting for [participation], once a subject is chosen; null
+  /// when the participant acts for themselves.
+  final ContestParticipation? actor;
+
+  /// True when the invitation is a helper's.
+  bool get isHelper => invitation.audience == InvitationAudience.helper;
+
+  /// True when [participation] is a pilot the session may act for: always for
+  /// a pilot's session, and for a helper's once a subject is chosen.
+  bool get hasPilotSubject => !isHelper || actor != null;
+
+  /// The participation that acts: the helper, else the pilot themselves.
+  ContestParticipation get actingParticipation => actor ?? participation;
+
+  /// This helper's access, acting for [pilot].
+  ParticipantAccess withSubject(ContestParticipation pilot) =>
+      ParticipantAccess(
+        guestAccountId: guestAccountId,
+        invitation: invitation,
+        participation: pilot,
+        contest: contest,
+        readOnly: readOnly,
+        actor: actingParticipation,
+      );
 
   /// True in the 24 hours after the contest completes, when the participant
   /// may read the overview and results but not submit.
@@ -41,6 +73,7 @@ class ParticipantAccess extends Equatable {
     participation,
     contest,
     readOnly,
+    actor,
   ];
 }
 

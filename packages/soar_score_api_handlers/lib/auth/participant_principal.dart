@@ -23,14 +23,14 @@ class ParticipantPrincipal extends Equatable {
   Id get participationId => access.participationId;
   Id get invitationId => access.invitation.id;
 
-  /// The metadata for a score the guest submits: authority Participant, the
-  /// guest as the actor.
+  /// The metadata for a score the guest submits: authority Participant (Helper
+  /// for a helper's session), the guest as the actor.
   MutationMetadata mutationMetadata({
     required String clientMutationId,
     required DateTime clientTime,
   }) => MutationMetadata(
     clientMutationId: clientMutationId,
-    authority: Authority.participant,
+    authority: access.isHelper ? Authority.helper : Authority.participant,
     clientTime: clientTime,
     actorId: guestAccountId,
   );

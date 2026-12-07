@@ -16,6 +16,7 @@ import '../../errors/entity_not_found_error.dart';
 import '../../errors/invitation_access_error.dart';
 import '../../models/accounts/account.dart';
 import '../../models/contest/contest.dart';
+import '../../models/contest/core_options.dart';
 import '../../models/id.dart';
 import '../../models/participants/contest_participation.dart';
 import '../../models/scores/invitation.dart';
@@ -34,8 +35,9 @@ final _logger = Logger('Invitations');
 /// same; the guest session is checked against the stored invitation, the
 /// contest lifecycle and scoring access on every request.
 ///
-/// Regenerating and revoking an invitation, helper links and email delivery
-/// are not here yet (#141 keeps them open, #790, #791).
+/// Regenerating and revoking an invitation is not here yet (#791). Helper
+/// links open only while teams are enabled and the helper is on exactly one
+/// team, checked on every request.
 class InvitationService {
   InvitationService(
     this.repository,
@@ -115,12 +117,8 @@ class InvitationService {
             'Running, this one is ${contest.lifecycleState.name}',
       );
     }
-    if (participation.roleType != RoleType.pilot) {
-      throw ContestStateError(
-        'helper_invitations_unavailable',
-        'only pilots can be invited so far',
-      );
-    }
+    await _requireInvitable(contest, participation);
+    final audience = _audienceOf(participation);
 
     final all = await repository.invitationRepository.listForParticipation(
       participationId,
@@ -139,7 +137,7 @@ class InvitationService {
           type: type,
           protectedCredential: codec.protect(credential),
           invitationRevision: revision,
-          audience: InvitationAudience.pilot,
+          audience: audience,
           issuedBy: issuedBy,
           issuedAt: now,
           replacesInvitationId: null,
@@ -177,6 +175,86 @@ class InvitationService {
       credential: credential,
       created: true,
     );
+  }
+
+  static InvitationAudience _audienceOf(ContestParticipation participation) =>
+      participation.isHelper
+      ? InvitationAudience.helper
+      : InvitationAudience.pilot;
+
+  /// Throws `helper_invitations_unavailable` for a helper who cannot be
+  /// invited: teams are off in [contest], or the helper is not on exactly
+  /// one team. Pilots always can be.
+  Future<void> _requireInvitable(
+    Contest contest,
+    ContestParticipation participation,
+  ) async {
+    if (participation.roleType == RoleType.pilot) return;
+    if (!participation.isHelper) {
+      throw ContestStateError(
+        'helper_invitations_unavailable',
+        'only pilots and helpers can be invited',
+      );
+    }
+    if (await helperTeam(contest, participation) == null) {
+      throw ContestStateError(
+        'helper_invitations_unavailable',
+        'a helper needs teams enabled and exactly one team to be invited',
+      );
+    }
+  }
+
+  /// The one team a helper belongs to, or null when teams are not enabled in
+  /// [contest] or [helper] is not on exactly one team.
+  ///
+  /// Read on every helper request, so moving or removing the helper, or
+  /// deleting the team, ends their access at once.
+  Future<Id?> helperTeam(Contest contest, ContestParticipation helper) async {
+    if (!helper.isHelper) return null;
+    final revision = await repository.contestConfigurationRevisionRepository
+        .latestForContest(contest.id);
+    if (revision == null ||
+        !CoreOptions.fromMap(revision.config.core).teamsEnabled) {
+      return null;
+    }
+    final teams = {
+      for (final m in await repository.teamMembershipRepository.listForContest(
+        contest.id,
+      ))
+        if (m.contestParticipationId == helper.id) m.teamId,
+    };
+    return teams.length == 1 ? teams.single : null;
+  }
+
+  /// The helper session [access] acting for the pilot [pilotParticipationId],
+  /// or null when it may not: [access] is not a helper's, teams are no longer
+  /// enabled, the helper is no longer on exactly one team, or the pilot is
+  /// not a pilot of this contest on that team. Every refusal is the same null,
+  /// so a pilot outside the team looks like one that does not exist.
+  Future<ParticipantAccess?> accessForSubject(
+    ParticipantAccess access,
+    Id pilotParticipationId,
+  ) async {
+    if (!access.isHelper) return null;
+    final team = await helperTeam(access.contest, access.actingParticipation);
+    if (team == null) return null;
+    final memberships = await repository.teamMembershipRepository
+        .listForContest(access.contestId);
+    if (!memberships.any(
+      (m) =>
+          m.teamId == team && m.contestParticipationId == pilotParticipationId,
+    )) {
+      return null;
+    }
+    final pilot = await repository.contestParticipationRepository.findById(
+      pilotParticipationId,
+    );
+    if (pilot == null ||
+        pilot.contestId != access.contestId ||
+        pilot.roleType != RoleType.pilot) {
+      return null;
+    }
+    return access.withSubject(pilot);
   }
 
   /// Whether invitations can be issued for [contest] now, and the reason
@@ -272,12 +350,7 @@ class InvitationService {
         throw ContestStateError(check.code!, check.reason!);
       }
       for (final id in needNew) {
-        if (participations[id]!.roleType != RoleType.pilot) {
-          throw ContestStateError(
-            'helper_invitations_unavailable',
-            'only pilots can be invited so far',
-          );
-        }
+        await _requireInvitable(contest, participations[id]!);
       }
     }
     // Prepare everything first, then store all the new invitations and their
@@ -323,7 +396,7 @@ class InvitationService {
         type: InvitationType.qrCode,
         protectedCredential: codec.protect(credential),
         invitationRevision: revision,
-        audience: InvitationAudience.pilot,
+        audience: _audienceOf(participations[id]!),
         issuedBy: issuedBy,
         issuedAt: now,
         replacesInvitationId: null,
@@ -412,7 +485,9 @@ class InvitationService {
   /// (the failed attempt is stored as an audit event) exactly as [resolve] does, so an account that submits a link learns no
   /// more than an anonymous visitor.
   Future<OpenedInvitation> lookup(String credential) async {
-    final opened = await _open(credential);
+    // Only pilots' links are looked up (to link an account): a helper's link
+    // is guest-only and answers like any link that does not open.
+    final opened = await _open(credential, helperOk: false);
     return OpenedInvitation(
       invitation: opened.invitation,
       participation: opened.checked.participation,
@@ -434,7 +509,7 @@ class InvitationService {
       checked,
     })
   >
-  _open(String credential) async {
+  _open(String credential, {bool helperOk = true}) async {
     final id = codec.idOf(credential);
     final stored = id == null
         ? null
@@ -446,7 +521,7 @@ class InvitationService {
     }
 
     final now = _clock().toUtc();
-    final checked = await _check(stored, now);
+    final checked = await _check(stored, now, helperOk: helperOk);
     if (checked == null) {
       await _audit(
         stored,
@@ -517,7 +592,9 @@ class InvitationService {
     final stored = await repository.invitationRepository.findById(
       invitation.id,
     );
-    final checked = stored == null ? null : await _check(stored, now);
+    final checked = stored == null
+        ? null
+        : await _check(stored, now, helperOk: false);
     if (stored == null || checked == null) {
       if (stored != null) {
         await _audit(
@@ -678,7 +755,11 @@ class InvitationService {
     if (isGuest && invitation.redeemedByAccountId != accountId) {
       throw InvitationAccessError.invalidSession();
     }
-    final checked = await _check(invitation, now);
+    // A helper's link is guest-only: no signed-in account acts on it.
+    if (!isGuest && invitation.audience == InvitationAudience.helper) {
+      throw InvitationAccessError.invalidSession();
+    }
+    final checked = await _check(invitation, now, helperOk: true);
     if (checked == null) throw InvitationAccessError.invalidSession();
 
     // A session of a signed-in account (not the invitation's own guest) is
@@ -735,21 +816,26 @@ class InvitationService {
       DateTime? expiry,
     })?
   >
-  _check(Invitation invitation, DateTime now) async {
+  _check(Invitation invitation, DateTime now, {required bool helperOk}) async {
     // Cheap refusals first, so no read is made for an invitation that cannot
     // authorize.
-    if (invitation.state != InvitationState.active ||
-        invitation.audience != InvitationAudience.pilot) {
-      return null;
-    }
+    if (invitation.state != InvitationState.active) return null;
+    final helper = invitation.audience == InvitationAudience.helper;
+    if (helper && !helperOk) return null;
     final contest = await repository.contestRepository.findById(
       invitation.contestId,
     );
     final participation = await repository.contestParticipationRepository
         .findById(invitation.contestParticipationId);
     if (contest == null || participation == null) return null;
-    final opens = opening(invitation, contest, participation, now);
+    final opens = helper
+        ? openingAsHelper(invitation, contest, participation, now)
+        : opening(invitation, contest, participation, now);
     if (opens == null) return null;
+    // A helper's access depends on the team as it is now.
+    if (helper && await helperTeam(contest, participation) == null) {
+      return null;
+    }
     return (
       participation: participation,
       contest: contest,
@@ -771,9 +857,42 @@ class InvitationService {
     Contest contest,
     ContestParticipation participation,
     DateTime now,
+  ) => _opening(
+    invitation,
+    contest,
+    participation,
+    now,
+    InvitationAudience.pilot,
+    RoleType.pilot,
+  );
+
+  /// The same rule for a helper-audience invitation and a helper
+  /// participation. It does not check the team: [helperTeam] does, on every
+  /// request.
+  static ({bool readOnly, DateTime? expiry})? openingAsHelper(
+    Invitation invitation,
+    Contest contest,
+    ContestParticipation participation,
+    DateTime now,
+  ) => _opening(
+    invitation,
+    contest,
+    participation,
+    now,
+    InvitationAudience.helper,
+    null,
+  );
+
+  static ({bool readOnly, DateTime? expiry})? _opening(
+    Invitation invitation,
+    Contest contest,
+    ContestParticipation participation,
+    DateTime now,
+    InvitationAudience audience,
+    RoleType? pilotRole,
   ) {
     if (invitation.state != InvitationState.active) return null;
-    if (invitation.audience != InvitationAudience.pilot) return null;
+    if (invitation.audience != audience) return null;
     if (contest.id != invitation.contestId ||
         contest.lifecycleState == LifecycleState.created) {
       return null;
@@ -787,7 +906,9 @@ class InvitationService {
     if (expiry != null && !now.isBefore(expiry)) return null;
     if (participation.id != invitation.contestParticipationId ||
         participation.contestId != invitation.contestId ||
-        participation.roleType != RoleType.pilot) {
+        (pilotRole != null
+            ? participation.roleType != pilotRole
+            : !participation.isHelper)) {
       return null;
     }
     return (readOnly: completed, expiry: expiry);

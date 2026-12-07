@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import '../../enums/role_type.dart';
+import 'system_roles.dart';
 import '../id.dart';
 import '../shared/shared.dart';
 
@@ -69,6 +70,11 @@ class ContestParticipation extends Equatable implements Synchronizable {
   /// The role's type when it was assigned; the authority on whether this
   /// participant flies.
   final RoleType roleType;
+
+  /// True for a participant in the system Helper role: a non-flier who may
+  /// act for the pilots of their one team.
+  bool get isHelper =>
+      roleType == RoleType.nonFlier && roleId == SystemRoles.helperId;
 
   /// One running number per contest; null until allocated.
   final int? participantNumber;

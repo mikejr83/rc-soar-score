@@ -252,7 +252,7 @@ Handler buildParticipantHandler(
             'this server does not issue invitations',
           )
         : guestSessionAuth(service, allowedOrigins: allowedOrigins)(
-            session.call,
+            _withPilotSubject(service, session.call),
           ),
   );
   return router.call;
@@ -305,4 +305,57 @@ Future<ResolveInvitationResponse> _resolution(
   final sequence = values.length == 1 ? int.tryParse(values.single) : null;
   if (sequence == null || sequence < 1) return (sequence: null, invalid: true);
   return (sequence: sequence, invalid: false);
+}
+
+/// The first path segments of the routes about a pilot.
+const _pilotRoutes = {'overview', 'rounds', 'results'};
+
+/// Routes a helper session to a pilot of their team, and keeps the routes
+/// about a pilot to the session that owns them.
+///
+/// `/pilots/{participationId}/...` repeats the pilot routes for a helper's
+/// session, acting for that pilot ([InvitationService.accessForSubject]). The
+/// pilot's own routes answer a helper, and `/pilots/...` answers a pilot's
+/// own session, with the same 404 as a pilot that does not exist, so a helper
+/// learns nothing about pilots outside their team.
+Handler _withPilotSubject(InvitationService service, Handler inner) =>
+    (request) async {
+      final access = requireParticipant(request).access;
+      final segments = request.url.pathSegments;
+      Response notFound() => errorResponse(
+        404,
+        'not_found',
+        'Not found.',
+        requestId: requestIdOf(request),
+      );
+      if (segments.isNotEmpty && segments.first == 'pilots') {
+        if (!access.isHelper || segments.length < 3) return notFound();
+        final pilotId = _parseId(segments[1]);
+        final subject = pilotId == null
+            ? null
+            : await service.accessForSubject(access, pilotId);
+        if (subject == null) return notFound();
+        return inner(
+          request.change(
+            path: 'pilots/${segments[1]}',
+            context: {
+              participantPrincipalContextKey: ParticipantPrincipal(subject),
+            },
+          ),
+        );
+      }
+      if (access.isHelper &&
+          segments.isNotEmpty &&
+          _pilotRoutes.contains(segments.first)) {
+        return notFound();
+      }
+      return inner(request);
+    };
+
+Id? _parseId(String value) {
+  try {
+    return Id.parse(value);
+  } on Object {
+    return null;
+  }
 }

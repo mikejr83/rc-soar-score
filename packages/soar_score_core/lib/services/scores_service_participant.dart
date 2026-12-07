@@ -86,6 +86,9 @@ extension ParticipantScoresService on ScoresService {
     String? sourceDevice,
     int? flight,
   }) async {
+    if (!access.hasPilotSubject) {
+      throw ArgumentError('a helper session needs a pilot to act for');
+    }
     final contest = await _requireContest(access.contestId);
     final context = await _configuration(contest);
 
@@ -105,7 +108,6 @@ extension ParticipantScoresService on ScoresService {
       );
     }
     final slot = await _participantSlot(access, round, flight);
-
     final revision = await repository.matrixRevisionRepository.findById(
       slot.assignment.matrixRevisionId,
     );
@@ -180,7 +182,7 @@ extension ParticipantScoresService on ScoresService {
       matrixRevisionId: slot.assignment.matrixRevisionId,
       rawComponents: components,
       actorId: access.guestAccountId,
-      authority: Authority.participant,
+      authority: _authorityOf(access),
       invitationId: access.invitation.id,
       sourceDevice: sourceDevice,
       clientMutationId: clientMutationId,
@@ -201,7 +203,7 @@ extension ParticipantScoresService on ScoresService {
     );
     final metadata = MutationMetadata(
       clientMutationId: clientMutationId,
-      authority: Authority.participant,
+      authority: _authorityOf(access),
       clientTime: now,
       actorId: access.guestAccountId,
     );
@@ -255,10 +257,15 @@ extension ParticipantScoresService on ScoresService {
       revision: 1,
       enteredAt: attempt.acceptedAt,
       calculated: calculated,
-      authority: Authority.participant,
+      authority: _authorityOf(access),
       nextRound: (await _nextParticipantRound(access, slot.assignment)).after,
     );
   }
+
+  /// The authority a score entered through [access] carries: a helper's
+  /// session acts as Helper, the pilot's own as Participant.
+  static Authority _authorityOf(ParticipantAccess access) =>
+      access.isHelper ? Authority.helper : Authority.participant;
 
   /// The pilot's flight in [round] of the current matrix: the one with
   /// flight sequence [flight], else the first the pilot still owes (the
@@ -365,7 +372,7 @@ extension ParticipantScoresService on ScoresService {
         // A request that names a flight is for that flight; one that omits it
         // is answered whatever flight it first scored.
         (flight != null && assignment.flightSequence != flight) ||
-        earlier.authority != Authority.participant ||
+        earlier.authority != _authorityOf(access) ||
         !_sameComponents(earlier.rawComponents, components)) {
       throw ParticipantSubmissionRefusal(
         409,
@@ -387,7 +394,7 @@ extension ParticipantScoresService on ScoresService {
       revision: accepted ? official.scoreRevision : 1,
       enteredAt: earlier.acceptedAt,
       calculated: await _calculate(context, earlier.rawComponents),
-      authority: Authority.participant,
+      authority: earlier.authority,
       nextRound: (await _nextParticipantRound(access, assignment)).after,
       replayed: true,
       isOfficial: accepted,
@@ -411,9 +418,13 @@ extension ParticipantScoresService on ScoresService {
         revision: official.scoreRevision,
         enteredAt: official.setAt,
         calculated: await _calculate(context, official.components),
-        // An automatically accepted score is still the pilot's own.
+        // An automatically accepted score is still its entrant's own, the
+        // pilot's or the helper's.
         authority: official.selectionOrigin == SelectionOrigin.automatic
-            ? Authority.participant
+            ? (await repository.scoreAttemptRepository.findByIds([
+                    official.scoreAttemptId,
+                  ])).values.firstOrNull?.authority ??
+                  Authority.participant
             : Authority.director,
         isOfficial: true,
       );
