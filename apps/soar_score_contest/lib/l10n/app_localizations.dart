@@ -9832,9 +9832,6 @@ abstract class AppLocalizations {
   /// **'{pilot} reinstated.'**
   String scoreReinstated(String pilot);
 
-  /// Body of the retire dialog.
-  ///
-  /// In en, this message translates to:
   /// Button of the retire dialog that keeps the round the director chose although entries exist from it on.
   ///
   /// In en, this message translates to:
@@ -9865,6 +9862,9 @@ abstract class AppLocalizations {
   /// **'Retiring from round {round} keeps every entry in a round the pilot flew.'**
   String scoreRetireStrandedHint(int round);
 
+  /// Body of the retire dialog.
+  ///
+  /// In en, this message translates to:
   /// **'{pilot} retires from round {round} on. Their unscored flights from then on are not missing, and score entry is closed for them.'**
   String scoreRetireBody(String pilot, int round);
 
