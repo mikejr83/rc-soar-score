@@ -18,13 +18,19 @@ Future<void> _pump(
   WidgetTester tester, {
   bool lanes = true,
   ReportViewParams params = const ReportViewParams(),
+  bool withReFlight = false,
+  bool cancelled = false,
 }) async {
-  final matrix = drawnMatrix(lanes: lanes);
+  final drawn = drawnMatrixWithReFlight(lanes: lanes, cancelled: cancelled);
+  final matrix = withReFlight ? drawn.matrix : drawnMatrix(lanes: lanes);
   final server = WorkspaceServer(
     configuration: matrixConfiguration(),
     matrix: matrix,
     scores: scoresFor(matrix, const {}),
   );
+  if (withReFlight) {
+    server.inner.reFlights.add(drawn.reFlight);
+  }
   tester.view.physicalSize = const Size(1280, 1000);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -161,5 +167,22 @@ void main() {
       find.textContaining('Only rounds 1 to 2 can be printed'),
       findsWidgets,
     );
+  });
+
+  testWidgets('prints a re-flight group under its source group', (
+    tester,
+  ) async {
+    await _pump(tester, withReFlight: true);
+
+    expect(_sheet('Group A · 2 pilots'), findsNWidgets(2));
+    expect(_sheet('Group A, re-flight 1 · 2 pilots'), findsOneWidget);
+    expect(_sheet('Group C'), findsNothing);
+  });
+
+  testWidgets('does not print a cancelled re-flight group', (tester) async {
+    await _pump(tester, withReFlight: true, cancelled: true);
+
+    expect(_sheet('re-flight'), findsNothing);
+    expect(_sheet('Group C'), findsNothing);
   });
 }

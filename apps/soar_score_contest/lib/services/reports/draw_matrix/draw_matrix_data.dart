@@ -26,11 +26,19 @@ class DrawMatrixPilot {
   final String? nationalId;
 }
 
-/// One group of a round, with its letter ("A").
+/// One group of a round, with its letter ("A"). A re-flight group carries the
+/// letter of the group it re-flies and its re-flight number.
 class DrawMatrixGroup {
-  const DrawMatrixGroup({required this.label, required this.pilots});
+  const DrawMatrixGroup({
+    required this.label,
+    required this.pilots,
+    this.reFlight,
+  });
 
   final String label;
+
+  /// The re-flight's number for its source group; null for an ordinary group.
+  final int? reFlight;
   final List<DrawMatrixPilot> pilots;
 }
 
@@ -51,7 +59,11 @@ class DrawMatrixData {
   /// Arranges [page]'s current matrix. Superseded and cancelled rounds and
   /// superseded assignments are already left out by the grid model.
   factory DrawMatrixData.of(MatrixPageData page) {
-    final grid = MatrixGridModel.of(page.matrix, page.pilots);
+    final grid = MatrixGridModel.of(
+      page.matrix,
+      page.pilots,
+      reFlights: page.reFlights,
+    );
     final profiles = {for (final p in page.profiles) p.id: p};
     final participations = {for (final p in page.participations) p.id: p};
     final classes = page.options?.classesEnabled ?? false;
@@ -84,7 +96,8 @@ class DrawMatrixData {
             groups: [
               for (var g = 0; g < round.groups.length; g++)
                 DrawMatrixGroup(
-                  label: groupLabel(g),
+                  label: grid.rows[g].letter,
+                  reFlight: grid.rows[g].reFlight,
                   pilots: [for (final slot in round.groups[g]) pilot(slot)],
                 ),
             ],

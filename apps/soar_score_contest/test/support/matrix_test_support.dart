@@ -598,3 +598,72 @@ Future<void> pumpMatrixPage(
   );
   await tester.pumpAndSettle();
 }
+
+/// [drawnMatrix] with group A of round 1 flown again as a whole group stored
+/// as group 3, and that re-flight (cancelled when [cancelled]).
+({CurrentMatrix matrix, ReFlight reFlight}) drawnMatrixWithReFlight({
+  bool lanes = false,
+  bool cancelled = false,
+}) {
+  final base = drawnMatrix(lanes: lanes);
+  final reFlight = ReFlight(
+    id: _id('0005', 1),
+    contestId: contestId,
+    creditedRoundId: _id('0002', 1),
+    sourceRoundId: _id('0002', 1),
+    sourceGroup: 1,
+    type: ReFlightType.reflyEntireGroup,
+    sequence: 1,
+    status: cancelled ? ReFlightStatus.cancelled : ReFlightStatus.finalized,
+    reason: 'Re-flight granted',
+    scheduledRoundId: _id('0002', 1),
+    flownGroup: 3,
+    configRevisionId: _revisionId,
+    createdBy: _actor,
+    createdAt: _created,
+    groupFinalizedBy: _actor,
+    groupFinalizedAt: _created,
+    finalizedBy: cancelled ? null : _actor,
+    finalizedAt: cancelled ? null : _created,
+    cancelledBy: cancelled ? _actor : null,
+    cancelledAt: cancelled ? _created : null,
+    cancelReason: cancelled ? 'Undone' : null,
+  );
+  return (
+    reFlight: reFlight,
+    matrix: CurrentMatrix(
+      revision: base.revision,
+      rounds: base.rounds,
+      groups: [
+        ...base.groups,
+        RoundGroup(
+          id: _id('0003', 13),
+          contestId: contestId,
+          roundId: _id('0002', 1),
+          groupNumber: 3,
+        ),
+      ],
+      assignments: [
+        ...base.assignments,
+        for (final pilot in [1, 2])
+          MatrixAssignment(
+            id: _id('0006', pilot),
+            contestId: contestId,
+            matrixRevisionId: _revisionId,
+            contestParticipationId: _id('0001', pilot),
+            scheduledRoundId: _id('0002', 1),
+            creditedRoundId: _id('0002', 1),
+            group: 3,
+            lane: lanes ? pilot : null,
+            flightSequence: 2,
+            assignmentType: AssignmentType.reflight,
+            sourceAssignmentId: _id('0004', 100 + pilot),
+            reFlightId: reFlight.id,
+            reason: 'Re-flight granted',
+            actorId: _actor,
+            createdAt: _created,
+          ),
+      ],
+    ),
+  );
+}
