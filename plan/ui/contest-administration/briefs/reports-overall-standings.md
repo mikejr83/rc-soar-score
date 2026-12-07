@@ -55,7 +55,7 @@ Design the case where a pilot's zero cannot be dropped (a F5J motor restart unde
 
 ### Per-round cells
 
-A round cell shows the **round score** (the group score for that round after flight penalty, as the contest settings format it). A pilot with no score in a round that others have scored shows "—" (not 0), and with a text label for screen readers ("no score"). A zero, whatever its reason (out of bounds, motor restart, missing altitude, retirement), **shows as a plain 0**. This report does not show the reason for a zero and has no marker or legend entry for it.
+A round cell shows the **round score** (the group score for that round after flight penalty, as the contest settings format it). A pilot with no score in a round that others have scored shows "—" (not 0), and with a text label for screen readers ("no score"). A zero, whatever its reason (out of bounds, motor restart, missing altitude), **shows as a plain 0**. This report does not show the reason for a zero and has no marker or legend entry for it. The exception is a **retired round** (at or after the pilot's retirement round): it shows the 0 followed by `R` (`0R`, `*0R` when it is also the dropped round) and the key under the page that shows one says "R = retired: counts as 0, no flight expected", so it reads differently from a flown zero and from a missed round, which stays "—".
 
 ### Cumulative penalty column
 

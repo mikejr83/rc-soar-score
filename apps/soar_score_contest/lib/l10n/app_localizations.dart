@@ -11074,6 +11074,18 @@ abstract class AppLocalizations {
   /// **'— = no score'**
   String get standingsKeyNoScore;
 
+  /// Key line for a round the pilot had retired by: it counts as 0 and no flight was expected.
+  ///
+  /// In en, this message translates to:
+  /// **'R = retired: counts as 0, no flight expected'**
+  String get standingsKeyRetired;
+
+  /// Accessibility label added to a round score of a pilot who had retired by that round.
+  ///
+  /// In en, this message translates to:
+  /// **'retired, counts as 0'**
+  String get standingsRetiredSemantic;
+
   /// Key line for a partly scored round.
   ///
   /// In en, this message translates to:

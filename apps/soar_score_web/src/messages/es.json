@@ -1208,6 +1208,11 @@
         "sr": "(ronda descartada)",
         "key": "<star>*</star> Ronda descartada: sombreada para indicar que no cuenta en la puntuación."
       },
+      "retired": {
+        "title": "Ronda de retiro",
+        "sr": "(retirado, cuenta como 0)",
+        "key": "Ronda de retiro: el piloto se había retirado, por lo que cuenta como 0."
+      },
       "flightGroups": {
         "group": "Grupo",
         "groupTitle": "Grupo {group}",

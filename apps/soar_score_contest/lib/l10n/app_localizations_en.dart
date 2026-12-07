@@ -7474,6 +7474,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get standingsKeyNoScore => '— = no score';
 
   @override
+  String get standingsKeyRetired =>
+      'R = retired: counts as 0, no flight expected';
+
+  @override
+  String get standingsRetiredSemantic => 'retired, counts as 0';
+
+  @override
   String standingsKeyPartial(int round, String partial) {
     return 'R$round partial: $partial';
   }

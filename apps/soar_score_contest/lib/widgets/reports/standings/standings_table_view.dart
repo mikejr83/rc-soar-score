@@ -415,16 +415,22 @@ class _RowView extends StatelessWidget {
       final text = format.round(score);
       final dropped = value!.dropped;
       // `*` comes first, then the re-flight mark: `*560†`.
-      final mark = switch (value.mark) {
-        RoundScoreMark.claimant => '†',
-        RoundScoreMark.improved => '‡',
-        RoundScoreMark.none => null,
-      };
-      final markLabel = switch (value.mark) {
-        RoundScoreMark.claimant => l10n.standingsClaimantSemantic,
-        RoundScoreMark.improved => l10n.standingsImprovedSemantic,
-        RoundScoreMark.none => null,
-      };
+      final retired = value.retired;
+      // A retired round is marked `R`, after `*`: `*0R`.
+      final mark = retired
+          ? 'R'
+          : switch (value.mark) {
+              RoundScoreMark.claimant => '†',
+              RoundScoreMark.improved => '‡',
+              RoundScoreMark.none => null,
+            };
+      final markLabel = retired
+          ? l10n.standingsRetiredSemantic
+          : switch (value.mark) {
+              RoundScoreMark.claimant => l10n.standingsClaimantSemantic,
+              RoundScoreMark.improved => l10n.standingsImprovedSemantic,
+              RoundScoreMark.none => null,
+            };
       final scoreLabel = dropped ? l10n.standingsDroppedLabel(text) : text;
       cells.add(
         cell(

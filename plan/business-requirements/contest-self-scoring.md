@@ -144,3 +144,23 @@ A pilot may need to stop participating in the contest for any number of reasons.
 The score overview page will have a button for a pilot to self-report that they are retiring. A helper can retire a pilot on their team from that pilot's overview. Upon indicating that they are retiring the application will inform them that once confirmed that all future rounds or rounds without scores will be counted as a 0 for their round score and that all score entry will be locked. When a helper retires a pilot, the confirmation names the pilot, and the record shows who retired them. The contest director can reinstate a retired pilot.
 
 After confirming the participant may still view the scores and the rounds but all editing and review requests are no longer available.
+
+### Which round retirement starts at (rule R)
+
+A pilot who has entered a score and then retires expects to fly no round that has no score yet, so retirement takes effect from the next round to the end of the contest. Every entry the pilot already made, official or waiting, stays valid and the director can still mark it official.
+
+**Rule R.** When a pilot or helper retires a pilot, the retirement round is the round after the pilot's last entry (the highest round with an official score or a waiting entry), or round 1 when the pilot has no entry. The app sends no round; the server works it out and the confirmation shows it before the pilot confirms: "Your retirement starts at round R. Your scores up to round R-1 stay and count. Later rounds are retired: no score is expected, and each counts as 0. Entry will be locked." A late entry for round R or later is refused. The director chooses the round by hand (the contest app pre-selects R) and can reinstate the pilot.
+
+### Retired and missed rounds
+
+The two kinds of empty round differ in how they are shown, not in the score:
+
+| Round                                                        | Score | Preliminary | Shown as                                              |
+| ------------------------------------------------------------ | ----- | ----------- | ----------------------------------------------------- |
+| **Retired**: at or after the pilot's retirement round        | 0     | No          | Retired, never missing                                |
+| **Missed**: before the retirement round, with no entry       | 0     | Yes         | Missing; the director sees a score is missing         |
+| Flown zero (a score of 0 was entered)                        | 0     | No          | A plain 0, with the reason where the view shows one   |
+
+A retired round counts as 0 in the total, can be the round a drop removes, ranks like any other 0, and does not make the standing preliminary. The retirement round gap case follows from rule R: when a pilot has entries in rounds 1 and 3 and retires, R is 4, round 2 is missed (and keeps results preliminary until the director scores or excuses it) and rounds 4 on are retired.
+
+Every export marks a retired round, so a reader can tell it from a flown zero and from a missed round: the Overall Results CSV writes it as `R0.0` (`*R0.0` when it is also the dropped round) and leaves a missed round empty; the Flight Details CSV has a row for it with an empty group, a round score of 0 and `Retired` in a Status column (shown only when someone retired); the Overall Standings report prints `0R` with the key line "R = retired: counts as 0, no flight expected"; and the publication carries each pilot's `retired_at_round`, which the public results table shows the same way (`0` with `R` and a legend).

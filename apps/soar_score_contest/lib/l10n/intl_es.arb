@@ -10226,6 +10226,14 @@
   "@standingsKeyNoScore": {
     "description": "Key line for a no-score cell."
   },
+  "standingsKeyRetired": "R = retirado: cuenta como 0, no se espera vuelo",
+  "@standingsKeyRetired": {
+    "description": "Key line for a round the pilot had retired by: it counts as 0 and no flight was expected."
+  },
+  "standingsRetiredSemantic": "retirado, cuenta como 0",
+  "@standingsRetiredSemantic": {
+    "description": "Accessibility label added to a round score of a pilot who had retired by that round."
+  },
   "@standingsKeyPartial": {
     "description": "Key line for a partly scored round.",
     "placeholders": {

@@ -1208,6 +1208,11 @@
         "sr": "(manche scartata)",
         "key": "<star>*</star> Manche scartata: in grigio per indicare che non conta nel punteggio."
       },
+      "retired": {
+        "title": "Manche di ritiro",
+        "sr": "(ritirato, vale 0)",
+        "key": "Manche di ritiro: il pilota si era ritirato, quindi vale 0."
+      },
       "flightGroups": {
         "group": "Gruppo",
         "groupTitle": "Gruppo {group}",

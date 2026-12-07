@@ -445,6 +445,77 @@ void _tests(Backend backend) {
       }
     });
 
+    test('a retired pilot publishes the retirement round and is not '
+        'preliminary for it', () async {
+      await scoreAndCalculate();
+      final retiree = firstRound.last;
+      final stored = (await repository.contestParticipationRepository.findById(
+        retiree.participationId,
+      ))!;
+      await ParticipationsService(repository, clock: () => now).update(
+        contestId,
+        actor,
+        stored.id,
+        retiredAtRound: 2,
+        baseRevision: stored.revision,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'retire',
+          authority: core.Authority.director,
+          clientTime: now,
+          actorId: actor,
+        ),
+      );
+      final matrix = await MatrixService(repository).current(contestId);
+      final second = matrix.rounds.firstWhere((round) => round.ordinal == 2);
+      var seconds = 500;
+      for (final assignment in matrix.assignments) {
+        if (assignment.scheduledRoundId != second.id ||
+            assignment.contestParticipationId == retiree.participationId) {
+          continue;
+        }
+        await enter(
+          MatrixSlot(assignment.id, assignment.contestParticipationId),
+          seconds += 20,
+        );
+      }
+      await results.recalculate(contestId);
+
+      final projection = (await build()).projection;
+
+      final retired = [
+        for (final p in projection.participants!.cast<Map<String, Object?>>())
+          if (p['retired_at_round'] != null) p,
+      ];
+      expect(retired, hasLength(1));
+      expect(retired.single['retired_at_round'], 2);
+      final retireeKey = retired.single['pilot_key'];
+      final rounds = projection.standings!['rounds']! as List<Object?>;
+      final last = (rounds.last! as Map)['pilots']! as List<Object?>;
+      final row = last.cast<Map<String, Object?>>().firstWhere(
+        (p) => p['pilot_key'] == retireeKey,
+      );
+      // Round 2 is retired, not missed: the total is the round 1 score alone
+      // and nothing about it is provisional.
+      expect(row['preliminary'], isFalse);
+      expect(
+        [
+          for (final s in projection.scores!.cast<Map<String, Object?>>())
+            if (s['pilot_key'] == retireeKey) s['round'],
+        ],
+        [1],
+        reason: 'a retired round has no flight row',
+      );
+      expect(
+        row['overall_score'],
+        lessThan(
+          last
+              .cast<Map<String, Object?>>()
+              .map((p) => p['overall_score']! as num)
+              .reduce((a, b) => a > b ? a : b),
+        ),
+      );
+    });
+
     test('a pilot keeps the same key across publishes', () async {
       await scoreAndCalculate();
       final first = await build();

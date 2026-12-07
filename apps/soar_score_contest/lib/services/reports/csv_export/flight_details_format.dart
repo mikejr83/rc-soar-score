@@ -8,6 +8,10 @@ import 'score_export_source.dart';
 /// [Total] are repeated on each pilot's rows so a pivot on Pilot reproduces
 /// the standings.
 ///
+/// A round a pilot had retired by has a row of its own, with a blank group, a
+/// round score of 0 and `Retired` in the Status column, which appears only
+/// when some pilot retired. A missed round has no row.
+///
 /// The recorded launch height is always shown, for every discipline (in
 /// metres); a discipline that does not record it simply leaves it empty.
 class FlightDetailsFormat extends ScoreCsvFormat {
@@ -26,6 +30,7 @@ class FlightDetailsFormat extends ScoreCsvFormat {
   @override
   List<List<String?>> build(ScoreExportSource source) {
     final decimals = source.decimalPlaces;
+    final hasRetired = source.flights.any((flight) => flight.retired);
     final header = <String>[
       'Pilot',
       if (options.number) 'No.',
@@ -43,6 +48,7 @@ class FlightDetailsFormat extends ScoreCsvFormat {
       'Selected',
       'Place',
       'Total',
+      if (hasRetired) 'Status',
     ];
     final rows = <List<String?>>[header];
     for (final flight in source.flights) {
@@ -63,6 +69,7 @@ class FlightDetailsFormat extends ScoreCsvFormat {
         flight.selected ? 'Yes' : 'No',
         flight.place?.toString(),
         _num(flight.total, decimals),
+        if (hasRetired) flight.retired ? 'Retired' : null,
       ];
       rows.add(cells);
     }

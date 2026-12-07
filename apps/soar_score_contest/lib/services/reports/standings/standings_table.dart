@@ -12,6 +12,7 @@ class StandingsCell {
   const StandingsCell({
     this.score,
     this.dropped = false,
+    this.retired = false,
     this.mark = RoundScoreMark.none,
     this.detail,
   });
@@ -21,6 +22,10 @@ class StandingsCell {
 
   /// The round was dropped from the total.
   final bool dropped;
+
+  /// The pilot had retired by this round: it counts as 0 and was never
+  /// expected to be flown, which is not the same as a round with no score.
+  final bool retired;
 
   /// `†` when the score is the pilot's as the claimant of a re-flight, `‡`
   /// when a re-flight the pilot did not claim scored higher and counted.
@@ -103,13 +108,15 @@ class StandingsTable {
       for (final round in rounds) {
         final flight = data.flights[round]?[pilot.participationId];
         final detailsOfRound = showDetails ? data.details[round] : null;
-        final retired =
-            pilot.retiredAtRound != null && round >= pilot.retiredAtRound!;
+        // Retired only where nothing was scored: a score kept in a round the
+        // director later moved the retirement to still counts, with its marks.
+        final retired = flight == null && pilot.retiredBy(round);
         // A round after retirement is a plain zero without a flight behind it.
         final score = flight?.result.groupScore ?? (retired ? 0.0 : null);
         cells[round] = StandingsCell(
           score: score,
           dropped: standing.droppedRounds.contains(round),
+          retired: retired,
           mark: flight?.mark ?? RoundScoreMark.none,
           detail: detailsOfRound?[pilot.participationId],
         );
@@ -157,6 +164,12 @@ class StandingsTable {
             when mark != RoundScoreMark.none)
           mark,
   };
+
+  /// Whether a retired round shows in [rounds], so the key explains the `R`
+  /// only where it appears.
+  bool hasRetiredIn(Iterable<int> rounds) => rows.any(
+    (row) => rounds.any((round) => row.cells[round]?.retired ?? false),
+  );
 
   /// F3J records no launch height, so its detail lines are two.
   final bool isF3j;

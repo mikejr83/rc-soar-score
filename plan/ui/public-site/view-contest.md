@@ -65,7 +65,7 @@ The ranking of individuals in the table is always by their overall score as of t
 | 3     | Dave Johnston | USA     | 2880  | 96%        | 2880      | 900     | 990     | 990     | -       |
 | 3     | Chuck Waters  | USA     | 2798  | 93.3%      | 2798      | 990     | 950     | 858     | -       |
 
-A round score that involved a re-flight carries a footer indicator: `†` for a pilot who claimed the re-flight, `‡` for a pilot who did not claim it and whose round score improved because the re-flight score counted, and `*` for a dropped round (`*†` when a dropped round is also a claimant's score). A legend for each indicator in use appears under the table. See [`reflights.md`](../../business-requirements/flight-group-management/reflights.md#round-score-indicators).
+A round score that involved a re-flight carries a footer indicator: `†` for a pilot who claimed the re-flight, `‡` for a pilot who did not claim it and whose round score improved because the re-flight score counted, and `*` for a dropped round (`*†` when a dropped round is also a claimant's score). A round the pilot had retired by (at or after the retirement round the publication carries for the pilot) counts as 0 and shows `0` with an `R` indicator, where a missed round shows `-`; the legend explains it. A legend for each indicator in use appears under the table. See [`reflights.md`](../../business-requirements/flight-group-management/reflights.md#round-score-indicators).
 
 This view will use the same route as the root of the contest view.
 

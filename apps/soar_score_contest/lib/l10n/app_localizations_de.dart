@@ -7562,6 +7562,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get standingsKeyNoScore => '— = keine Punktzahl';
 
   @override
+  String get standingsKeyRetired =>
+      'R = zurückgezogen: zählt als 0, kein Flug erwartet';
+
+  @override
+  String get standingsRetiredSemantic => 'zurückgezogen, zählt als 0';
+
+  @override
   String standingsKeyPartial(int round, String partial) {
     return 'R$round teilw.: $partial';
   }
