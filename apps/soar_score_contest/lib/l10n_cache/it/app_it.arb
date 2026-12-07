@@ -13778,5 +13778,22 @@
   "invitationsRegenerateFailedSnack": "Non è stato possibile rigenerare il collegamento. Il vecchio funziona ancora. Riprova.",
   "@invitationsRegenerateFailedSnack": {
     "description": "Snack bar when regenerating a pilot’s invitation link failed."
+  },
+  "invitationsRegenerateUncertainSnack": "Nessuna risposta per {name}. Il collegamento potrebbe essere già stato sostituito, quindi il vecchio potrebbe non funzionare. Scegli di nuovo Rigenera per ottenere quello attuale.",
+  "@invitationsRegenerateUncertainSnack": {
+    "description": "Snack bar when the answer to regenerating a pilot’s link was lost.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsLinkUncertain": "Il collegamento di questo pilota potrebbe essere stato appena sostituito. Rigeneralo per ottenere quello attuale.",
+  "@invitationsLinkUncertain": {
+    "description": "Reason Copy and Send are off for a pilot whose regeneration answer was lost."
+  },
+  "invitationsLinkUnavailable": "Il collegamento di questo pilota non può essere mostrato ora. Rigeneralo per ottenerne uno nuovo.",
+  "@invitationsLinkUnavailable": {
+    "description": "Reason Copy is off for a pilot whose invitation exists but whose link cannot be rebuilt."
   }
 }

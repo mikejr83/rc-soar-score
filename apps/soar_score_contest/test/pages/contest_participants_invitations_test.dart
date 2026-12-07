@@ -617,5 +617,112 @@ void main() {
         isNull,
       );
     });
+
+    testWidgets('works for an active invitation whose link cannot be shown', (
+      tester,
+    ) async {
+      final source = FakePilotInvitationSource(unreproducible: {id});
+      PilotInvitationSources.current = source;
+      await pumpParticipantsPage(tester, ParticipantsServer());
+      await tester.tap(_check(1));
+      await tester.pumpAndSettle();
+      await _openMenu(tester);
+
+      MenuItemButton item(String key) =>
+          tester.widget<MenuItemButton>(find.byKey(ValueKey(key)));
+      expect(item('invitations-regenerate').onPressed, isNotNull);
+      expect(item('invitations-copy').onPressed, isNull);
+
+      await tester.tap(find.byKey(const ValueKey('invitations-regenerate')));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey('invitations-regenerate-confirm')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(source.regenerated, [personParticipationId(1)]);
+      expect(source.sent, isEmpty);
+      await _openMenu(tester);
+      expect(item('invitations-copy').onPressed, isNotNull);
+    });
+
+    testWidgets('a lost answer is settled by asking again with the same id', (
+      tester,
+    ) async {
+      final source = FakePilotInvitationSource(
+        links: {id: 'https://x.test/$id'},
+      )..loseNextRegenerateAnswer = true;
+      PilotInvitationSources.current = source;
+      await pumpParticipantsPage(tester, ParticipantsServer());
+      await tester.tap(_check(1));
+      await tester.pumpAndSettle();
+
+      Future<void> regenerate() async {
+        await _openMenu(tester);
+        await tester.tap(find.byKey(const ValueKey('invitations-regenerate')));
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey('invitations-regenerate-confirm')),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      await regenerate();
+      // The server replaced the link but the answer was lost: the page does
+      // not claim the old link works and does not offer it.
+      expect(find.textContaining('may already have been replaced'), findsOne);
+      expect(find.textContaining('old link still works'), findsNothing);
+      await _openMenu(tester);
+      MenuItemButton item(String key) =>
+          tester.widget<MenuItemButton>(find.byKey(ValueKey(key)));
+      expect(item('invitations-copy').onPressed, isNull);
+      expect(item('invitations-send').onPressed, isNull);
+      expect(item('invitations-regenerate').onPressed, isNotNull);
+
+      await regenerate();
+      // Same request id, so one replacement exists and the link is the one
+      // the first ask made.
+      expect(source.requestIds, hasLength(2));
+      expect(source.requestIds.first, source.requestIds.last);
+      expect(source.regenerated, hasLength(1));
+      await _openMenu(tester);
+      expect(item('invitations-copy').onPressed, isNotNull);
+      expect(source.links[id], endsWith('/2'));
+
+      // A later, intentional regeneration gets a new id.
+      await regenerate();
+      expect(source.requestIds.last, isNot(source.requestIds.first));
+      expect(source.regenerated, hasLength(2));
+    });
+
+    testWidgets('a refusal clears the id, so a retry is a fresh ask', (
+      tester,
+    ) async {
+      final source = FakePilotInvitationSource(
+        links: {id: 'https://x.test/$id'},
+        failRegenerate: true,
+      );
+      PilotInvitationSources.current = source;
+      await pumpParticipantsPage(tester, ParticipantsServer());
+      await tester.tap(_check(1));
+      await tester.pumpAndSettle();
+      await _openMenu(tester);
+      await tester.tap(find.byKey(const ValueKey('invitations-regenerate')));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey('invitations-regenerate-confirm')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining('The old link still works'), findsOne);
+      await _openMenu(tester);
+      expect(
+        tester
+            .widget<MenuItemButton>(
+              find.byKey(const ValueKey('invitations-copy')),
+            )
+            .onPressed,
+        isNotNull,
+      );
+    });
   });
 }

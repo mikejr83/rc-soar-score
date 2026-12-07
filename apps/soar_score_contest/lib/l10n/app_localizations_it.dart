@@ -10142,4 +10142,17 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get invitationsRegenerateFailedSnack =>
       'Non è stato possibile rigenerare il collegamento. Il vecchio funziona ancora. Riprova.';
+
+  @override
+  String invitationsRegenerateUncertainSnack(String name) {
+    return 'Nessuna risposta per $name. Il collegamento potrebbe essere già stato sostituito, quindi il vecchio potrebbe non funzionare. Scegli di nuovo Rigenera per ottenere quello attuale.';
+  }
+
+  @override
+  String get invitationsLinkUncertain =>
+      'Il collegamento di questo pilota potrebbe essere stato appena sostituito. Rigeneralo per ottenere quello attuale.';
+
+  @override
+  String get invitationsLinkUnavailable =>
+      'Il collegamento di questo pilota non può essere mostrato ora. Rigeneralo per ottenerne uno nuovo.';
 }

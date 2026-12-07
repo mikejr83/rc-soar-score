@@ -352,22 +352,25 @@ class InvitationService {
       audit: audit,
     );
     if (!applied) {
-      // Another request replaced it first: whoever won is the answer.
-      final winner =
-          await repository.invitationRepository.findByClientMutationId(
+      // Another request ended the invitation first. Only a request with this
+      // very mutation id is a replay of ours; a different request won the
+      // race, and answering with its link as ours would leave no stored
+      // record to replay, so a retry would replace the link a second time.
+      final replay = await repository.invitationRepository
+          .findByClientMutationId(
             contestId: contestId,
             clientMutationId: clientMutationId,
-          ) ??
-          await repository.invitationRepository.findActiveForParticipation(
-            participationId,
           );
-      if (winner == null) {
-        throw ContestStateError(
-          'no_active_invitation',
-          'this participant has no invitation to regenerate',
-        );
+      if (replay != null &&
+          replay.contestParticipationId == participationId &&
+          replay.replacesInvitationId != null) {
+        return _issued(replay, created: false);
       }
-      return _issued(winner, created: false);
+      throw ContestStateError(
+        'invitation_changed',
+        'this invitation was just replaced or ended by another request; '
+            'reload the invitations and try again',
+      );
     }
     return IssuedInvitation(
       invitation: replacement,

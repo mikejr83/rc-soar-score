@@ -10150,4 +10150,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get invitationsRegenerateFailedSnack =>
       'No se pudo regenerar el enlace. El enlace anterior sigue funcionando. Inténtalo de nuevo.';
+
+  @override
+  String invitationsRegenerateUncertainSnack(String name) {
+    return 'No llegó respuesta para $name. Puede que el enlace ya se haya reemplazado, así que el anterior quizá no funcione. Elige Regenerar de nuevo para obtener el enlace actual.';
+  }
+
+  @override
+  String get invitationsLinkUncertain =>
+      'El enlace de este piloto puede haberse reemplazado hace un momento. Regenera de nuevo para obtener el actual.';
+
+  @override
+  String get invitationsLinkUnavailable =>
+      'El enlace de este piloto no se puede mostrar ahora. Regéneralo para obtener uno nuevo.';
 }

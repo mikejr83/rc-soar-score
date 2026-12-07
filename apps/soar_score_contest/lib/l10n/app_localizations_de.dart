@@ -10165,4 +10165,17 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get invitationsRegenerateFailedSnack =>
       'Der Link konnte nicht neu erzeugt werden. Der alte Link funktioniert weiterhin. Versuche es erneut.';
+
+  @override
+  String invitationsRegenerateUncertainSnack(String name) {
+    return 'Für $name kam keine Antwort. Der Link wurde möglicherweise schon ersetzt, der alte funktioniert also eventuell nicht mehr. Wähle erneut „Neu erzeugen“, um den aktuellen Link zu erhalten.';
+  }
+
+  @override
+  String get invitationsLinkUncertain =>
+      'Der Link dieses Piloten wurde möglicherweise gerade ersetzt. Erzeuge ihn erneut, um den aktuellen zu erhalten.';
+
+  @override
+  String get invitationsLinkUnavailable =>
+      'Der Link dieses Piloten kann gerade nicht angezeigt werden. Erzeuge ihn neu, um einen neuen zu erhalten.';
 }

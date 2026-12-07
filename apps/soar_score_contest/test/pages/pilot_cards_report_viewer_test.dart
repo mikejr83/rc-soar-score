@@ -73,8 +73,12 @@ class _FakeInvitations implements PilotInvitationSource {
   }
 
   @override
-  Future<void> regenerate(ApiClient client, Id contestId, Id participation) =>
-      Future.value();
+  Future<void> regenerate(
+    ApiClient client,
+    Id contestId,
+    Id participation,
+    String requestId,
+  ) => Future.value();
 }
 
 Future<void> _pump(

@@ -10178,4 +10178,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get invitationsRegenerateFailedSnack =>
       'Le lien n’a pas pu être régénéré. L’ancien lien fonctionne toujours. Réessayez.';
+
+  @override
+  String invitationsRegenerateUncertainSnack(String name) {
+    return 'Aucune réponse pour $name. Le lien a peut-être déjà été remplacé, l’ancien ne fonctionne donc peut-être plus. Choisissez à nouveau Régénérer pour obtenir le lien actuel.';
+  }
+
+  @override
+  String get invitationsLinkUncertain =>
+      'Le lien de ce pilote vient peut-être d’être remplacé. Régénérez-le pour obtenir le lien actuel.';
+
+  @override
+  String get invitationsLinkUnavailable =>
+      'Le lien de ce pilote ne peut pas être affiché pour l’instant. Régénérez-le pour en obtenir un nouveau.';
 }

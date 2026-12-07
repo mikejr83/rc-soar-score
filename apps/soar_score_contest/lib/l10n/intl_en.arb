@@ -14217,5 +14217,40 @@
       "fr": "Le lien n’a pas pu être régénéré. L’ancien lien fonctionne toujours. Réessayez.",
       "it": "Non è stato possibile rigenerare il collegamento. Il vecchio funziona ancora. Riprova."
     }
+  },
+  "invitationsRegenerateUncertainSnack": "No answer came back for {name}. The link may already have been replaced, so the old one may not work. Choose Regenerate again to get the current link.",
+  "@invitationsRegenerateUncertainSnack": {
+    "description": "Snack bar when the answer to regenerating a pilot’s link was lost.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Für {name} kam keine Antwort. Der Link wurde möglicherweise schon ersetzt, der alte funktioniert also eventuell nicht mehr. Wähle erneut „Neu erzeugen“, um den aktuellen Link zu erhalten.",
+      "es": "No llegó respuesta para {name}. Puede que el enlace ya se haya reemplazado, así que el anterior quizá no funcione. Elige Regenerar de nuevo para obtener el enlace actual.",
+      "fr": "Aucune réponse pour {name}. Le lien a peut-être déjà été remplacé, l’ancien ne fonctionne donc peut-être plus. Choisissez à nouveau Régénérer pour obtenir le lien actuel.",
+      "it": "Nessuna risposta per {name}. Il collegamento potrebbe essere già stato sostituito, quindi il vecchio potrebbe non funzionare. Scegli di nuovo Rigenera per ottenere quello attuale."
+    }
+  },
+  "invitationsLinkUncertain": "This pilot’s link may have just been replaced. Regenerate again to get the current one.",
+  "@invitationsLinkUncertain": {
+    "description": "Reason Copy and Send are off for a pilot whose regeneration answer was lost.",
+    "x-translations": {
+      "de": "Der Link dieses Piloten wurde möglicherweise gerade ersetzt. Erzeuge ihn erneut, um den aktuellen zu erhalten.",
+      "es": "El enlace de este piloto puede haberse reemplazado hace un momento. Regenera de nuevo para obtener el actual.",
+      "fr": "Le lien de ce pilote vient peut-être d’être remplacé. Régénérez-le pour obtenir le lien actuel.",
+      "it": "Il collegamento di questo pilota potrebbe essere stato appena sostituito. Rigeneralo per ottenere quello attuale."
+    }
+  },
+  "invitationsLinkUnavailable": "This pilot’s link can’t be shown now. Regenerate it to get a new one.",
+  "@invitationsLinkUnavailable": {
+    "description": "Reason Copy is off for a pilot whose invitation exists but whose link cannot be rebuilt.",
+    "x-translations": {
+      "de": "Der Link dieses Piloten kann gerade nicht angezeigt werden. Erzeuge ihn neu, um einen neuen zu erhalten.",
+      "es": "El enlace de este piloto no se puede mostrar ahora. Regéneralo para obtener uno nuevo.",
+      "fr": "Le lien de ce pilote ne peut pas être affiché pour l’instant. Régénérez-le pour en obtenir un nouveau.",
+      "it": "Il collegamento di questo pilota non può essere mostrato ora. Rigeneralo per ottenerne uno nuovo."
+    }
   }
 }

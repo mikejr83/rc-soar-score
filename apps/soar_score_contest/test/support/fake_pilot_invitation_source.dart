@@ -10,12 +10,13 @@ class FakePilotInvitationSource implements PilotInvitationSource {
     this.reason,
     this.failSend = false,
     this.failRegenerate = false,
+    Set<String> unreproducible = const {},
     this.failReadAfterSend = false,
     this.readGate,
     this.sendGate,
     this.email,
     this.emailStatus = const {},
-  });
+  }) : unreproducible = {...unreproducible};
 
   /// What the email step reports, by participation id; `null` means no email
   /// was attempted. Called with the ids that were sent.
@@ -31,6 +32,9 @@ class FakePilotInvitationSource implements PilotInvitationSource {
   final String? reason;
   final bool failSend;
   final bool failRegenerate;
+
+  /// Participations with an active invitation whose link cannot be shown.
+  final Set<String> unreproducible;
   final bool failReadAfterSend;
 
   /// The participations whose link was regenerated, in order.
@@ -46,6 +50,10 @@ class FakePilotInvitationSource implements PilotInvitationSource {
     }
     return PilotInvitations(
       links: Map.of(links),
+      unreproducible: {...unreproducible},
+      sendUnavailable: unreproducible.isEmpty
+          ? null
+          : SendUnavailable.linksUnreproducible,
       emailStatus: Map.of(emailStatus),
       sendUnavailableReason: reason,
     );
@@ -73,13 +81,37 @@ class FakePilotInvitationSource implements PilotInvitationSource {
     ApiClient client,
     Id contestId,
     Id participation,
+    String requestId,
   ) async {
-    if (failRegenerate) throw StateError('no');
-    regenerated.add(participation);
-    links = {
-      ...links,
-      participation.value:
-          'https://x.test/${participation.value}/${regenerated.length + 1}',
-    };
+    if (failRegenerate) {
+      // The server refuses: nothing changed.
+      throw ApiHttpError(
+        'refused',
+        statusCode: 409,
+        body: '',
+        requestUri: Uri.parse('https://x.test/regenerate'),
+      );
+    }
+    requestIds.add(requestId);
+    // A repeated request id returns the first result and replaces nothing.
+    if (!_replayable.containsKey(requestId)) {
+      regenerated.add(participation);
+      _replayable[requestId] =
+          'https://x.test/${participation.value}/'
+          '${regenerated.length + 1}';
+      links = {...links, participation.value: _replayable[requestId]!};
+      unreproducible.remove(participation.value);
+    }
+    if (loseNextRegenerateAnswer) {
+      loseNextRegenerateAnswer = false;
+      throw StateError('the answer was lost');
+    }
   }
+
+  /// The request ids each regenerate call carried, in order.
+  final requestIds = <String>[];
+  final _replayable = <String, String>{};
+
+  /// The next regenerate takes effect, then fails as a lost answer would.
+  bool loseNextRegenerateAnswer = false;
 }

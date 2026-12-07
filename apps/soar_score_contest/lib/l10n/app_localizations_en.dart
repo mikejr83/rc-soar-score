@@ -10041,4 +10041,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get invitationsRegenerateFailedSnack =>
       'The link could not be regenerated. The old link still works. Try again.';
+
+  @override
+  String invitationsRegenerateUncertainSnack(String name) {
+    return 'No answer came back for $name. The link may already have been replaced, so the old one may not work. Choose Regenerate again to get the current link.';
+  }
+
+  @override
+  String get invitationsLinkUncertain =>
+      'This pilot’s link may have just been replaced. Regenerate again to get the current one.';
+
+  @override
+  String get invitationsLinkUnavailable =>
+      'This pilot’s link can’t be shown now. Regenerate it to get a new one.';
 }

@@ -15215,6 +15215,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The link could not be regenerated. The old link still works. Try again.'**
   String get invitationsRegenerateFailedSnack;
+
+  /// Snack bar when the answer to regenerating a pilot’s link was lost.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came back for {name}. The link may already have been replaced, so the old one may not work. Choose Regenerate again to get the current link.'**
+  String invitationsRegenerateUncertainSnack(String name);
+
+  /// Reason Copy and Send are off for a pilot whose regeneration answer was lost.
+  ///
+  /// In en, this message translates to:
+  /// **'This pilot’s link may have just been replaced. Regenerate again to get the current one.'**
+  String get invitationsLinkUncertain;
+
+  /// Reason Copy is off for a pilot whose invitation exists but whose link cannot be rebuilt.
+  ///
+  /// In en, this message translates to:
+  /// **'This pilot’s link can’t be shown now. Regenerate it to get a new one.'**
+  String get invitationsLinkUnavailable;
 }
 
 class _AppLocalizationsDelegate

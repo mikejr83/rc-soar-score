@@ -7,6 +7,7 @@ import 'package:soar_score_data/soar_score_data.dart';
 import 'package:soar_score_server/handler.dart';
 import 'package:test/test.dart';
 
+import 'gated_repository.dart';
 import 'slice_client.dart';
 
 const _contestId = '019c0000-0000-7000-8000-000000000020';
@@ -1080,6 +1081,98 @@ void _tests(SliceBackend backend) {
         );
         expect(status, anyOf(403, 404));
         expect((await resolve(old.credential)).$1, 200);
+      });
+
+      test('a request that loses a race with another is a conflict, not a '
+          'success without a record', () async {
+        await configureAndAddPilots();
+        await issue();
+        final gated = GatedRepository(api.database);
+        final racing = core.InvitationService(
+          gated,
+          core.InvitationCodec.fromText(_secret),
+          clock: () => clock,
+        );
+        final contest = core.Id.parse(_contestId);
+        final participation = core.Id.parse(_participationId);
+        // A commits between B reading the active invitation and B writing.
+        var first = true;
+        gated.beforeReplace = () async {
+          if (!first) return;
+          first = false;
+          await service.regenerate(
+            contestId: contest,
+            participationId: participation,
+            issuedBy: api.director,
+            clientMutationId: 'request-a',
+          );
+        };
+        await expectLater(
+          racing.regenerate(
+            contestId: contest,
+            participationId: participation,
+            issuedBy: api.director,
+            clientMutationId: 'request-b',
+          ),
+          throwsA(
+            isA<core.ContestStateError>().having(
+              (e) => e.code,
+              'code',
+              'invitation_changed',
+            ),
+          ),
+        );
+        // B left no trace, so a retry of B is a fresh regeneration and A's
+        // link stays the one A was given until then.
+        final all = await repository.invitationRepository.listForParticipation(
+          participation,
+        );
+        expect(all, hasLength(2));
+        expect(all.where((i) => i.clientMutationId == 'request-b'), isEmpty);
+        final events = (await repository.auditEventRepository.listForContest(
+          contest,
+        )).where((e) => e.action == core.AuditAction.invitationReplaced);
+        expect(events, hasLength(1));
+      });
+
+      test('a concurrent request with the same id is a replay', () async {
+        await configureAndAddPilots();
+        await issue();
+        final gated = GatedRepository(api.database);
+        final racing = core.InvitationService(
+          gated,
+          core.InvitationCodec.fromText(_secret),
+          clock: () => clock,
+        );
+        final contest = core.Id.parse(_contestId);
+        final participation = core.Id.parse(_participationId);
+        late core.IssuedInvitation winner;
+        var first = true;
+        gated.beforeReplace = () async {
+          if (!first) return;
+          first = false;
+          winner = await service.regenerate(
+            contestId: contest,
+            participationId: participation,
+            issuedBy: api.director,
+            clientMutationId: 'same',
+          );
+        };
+        final answer = await racing.regenerate(
+          contestId: contest,
+          participationId: participation,
+          issuedBy: api.director,
+          clientMutationId: 'same',
+        );
+        expect(answer.invitation.id, winner.invitation.id);
+        expect(answer.credential, winner.credential);
+        expect(answer.created, isFalse);
+        expect(
+          await repository.invitationRepository.listForParticipation(
+            participation,
+          ),
+          hasLength(2),
+        );
       });
 
       test('sends no email', () async {

@@ -74,6 +74,7 @@ class StubPilotInvitationSource implements PilotInvitationSource {
     ApiClient client,
     Id contestId,
     Id participation,
+    String requestId,
   ) async {
     regenerated.add(participation.value);
     _links[participation.value] =

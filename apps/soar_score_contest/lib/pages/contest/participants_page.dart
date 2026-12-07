@@ -251,27 +251,53 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
       session.invitations,
       unreachable: invitationsUnreachableText(context, l10n),
     );
+    // A regeneration whose answer was lost may have replaced the link this
+    // page knows, so that link is neither copied nor sent until a retry
+    // settles it.
+    final uncertain = pilots.any(session.regenerationUncertain);
     final sendReason =
         unavailable ??
         (targets.isEmpty
             ? l10n.invitationsSelectPilots
             : pilots.isEmpty
             ? l10n.invitationsOnlyPilots
+            : uncertain
+            ? l10n.invitationsLinkUncertain
             : null);
     // Copy needs exactly one row, and it must be a pilot.
     final oneRow = targets.length == 1 && pilots.length == 1;
-    final link = oneRow ? session.invitations.linkOf(pilots.single) : null;
+    final link = oneRow && !uncertain
+        ? session.invitations.linkOf(pilots.single)
+        : null;
     final copyReason = !oneRow
         ? (forRow ? l10n.invitationsOnlyPilots : l10n.invitationsSelectOne)
+        : uncertain
+        ? l10n.invitationsLinkUncertain
         : link == null
-        ? l10n.invitationsNoLinkYet
+        ? (session.invitations.hasActive(pilots.single)
+              ? l10n.invitationsLinkUnavailable
+              : l10n.invitationsNoLinkYet)
         : null;
     final canSend = sendReason == null && !session.sending && !saving;
-    // Regenerating replaces an existing link, so it needs one row with a
-    // link, on top of everything sending needs.
+    // Regenerating replaces an active invitation, so it needs one row with
+    // one, whether or not its link can be shown (a changed server secret
+    // hides it, and regenerating is how it comes back), and it stays open
+    // while an earlier regeneration is unsettled so the retry can settle it.
+    // Only the app's "links unreproducible" notice is set aside: the other
+    // reasons still apply.
+    final current = session.invitations;
+    final regenerateBlock = !current.synchronized
+        ? l10n.pilotCardsReminderUnsynced
+        : invitationsUnreachableText(context, l10n) ??
+              (current.sendUnavailable == SendUnavailable.linksUnreproducible
+                  ? null
+                  : sendUnavailableText(l10n, current));
     final regenerateReason = !oneRow
         ? (forRow ? l10n.invitationsOnlyPilots : l10n.invitationsSelectOne)
-        : unavailable ?? (link == null ? l10n.invitationsNoLinkYet : null);
+        : regenerateBlock ??
+              (uncertain || current.hasActive(pilots.single)
+                  ? null
+                  : l10n.invitationsNoLinkYet);
     final canRegenerate =
         regenerateReason == null && !session.sending && !saving;
     return (

@@ -55,6 +55,7 @@ class _Source implements PilotInvitationSource {
     ApiClient client,
     Id contestId,
     Id participation,
+    String requestId,
   ) async {
     links[participation.value] = 'https://x.test/${participation.value}/2';
   }

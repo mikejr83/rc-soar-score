@@ -344,18 +344,20 @@ Future<bool> regenerateInvitationGuarded(
   );
   if (confirmed != true) return false;
   if (!context.mounted || !_reachable(context)) return false;
-  final ok = await session.regenerate(participation);
-  if (!context.mounted) return ok;
+  final outcome = await session.regenerate(participation);
+  if (!context.mounted) return outcome == RegenerateOutcome.replaced;
   final l10n = AppLocalizations.of(context);
-  _say(
-    context,
-    ok
-        ? (session.phase == InvitationPhase.sentNotLoaded
-              ? l10n.invitationsRegeneratedNotLoadedSnack(name)
-              : l10n.invitationsRegeneratedSnack(name))
-        : l10n.invitationsRegenerateFailedSnack,
-  );
-  return ok;
+  _say(context, switch (outcome) {
+    RegenerateOutcome.replaced =>
+      session.phase == InvitationPhase.sentNotLoaded
+          ? l10n.invitationsRegeneratedNotLoadedSnack(name)
+          : l10n.invitationsRegeneratedSnack(name),
+    RegenerateOutcome.rejected => l10n.invitationsRegenerateFailedSnack,
+    RegenerateOutcome.uncertain => l10n.invitationsRegenerateUncertainSnack(
+      name,
+    ),
+  });
+  return outcome == RegenerateOutcome.replaced;
 }
 
 /// True when the server can be reached; otherwise says why in a snack bar.
