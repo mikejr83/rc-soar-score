@@ -245,13 +245,25 @@ Future<void> runFinishPhase(Journey journey, JourneyContext data) async {
       expect(worst.cells[data.rounds]?.score ?? 0, 0);
 
       // Round 1 holds a re-flown group (phase 5): its claimant's round score
-      // is the re-flight's, marked and explained by the key. The re-flight
-      // matched the original flight, so nobody's score improved.
+      // is the re-flight's, marked and explained by the key. A pilot who did
+      // not claim it may also have improved: the group is normalized again,
+      // and phase 5 corrected one of its original flights, so the originals
+      // and the re-flight are not on the same scale. Whether a ‡ shows is
+      // therefore the data's; the key must follow the marks.
       final words = AppLocalizationsEn();
       expect(find.textContaining('†'), findsWidgets);
       expect(find.text(words.standingsKeyClaimant), findsOneWidget);
-      expect(find.textContaining('‡'), findsNothing);
-      expect(find.text(words.standingsKeyImproved), findsNothing);
+      final improved = find.byWidgetPredicate(
+        (w) =>
+            w is Text &&
+            ((w.data ?? '').contains('‡') ||
+                (w.textSpan?.toPlainText().contains('‡') ?? false)) &&
+            w.data != words.standingsKeyImproved,
+      );
+      expect(
+        find.text(words.standingsKeyImproved),
+        improved.evaluate().isEmpty ? findsNothing : findsOneWidget,
+      );
 
       // An option adds its column at once.
       await tapVisible(
