@@ -254,4 +254,130 @@ void _tests(Backend backend) {
       ),
     );
   });
+
+  group('an official score that replaced one of another id', () {
+    final scoreA = core.Id.create(); // the participant's, replaced
+    final scoreB = core.Id.create(); // the director's, which stands
+    final participantActor = core.Id.create();
+    final directorActor = core.Id.create();
+    final mutationA = core.Id.create();
+    final mutationB = core.Id.create();
+
+    core.MutationRecord record(
+      core.Id id,
+      core.Id entityId,
+      core.Authority authority,
+      core.Id actor,
+      DateTime at, {
+      core.Id? contest,
+      required int sequence,
+    }) => core.MutationRecord(
+      id: id,
+      contestId: contest ?? contestId,
+      sequence: sequence,
+      entityType: 'OfficialScore',
+      entityId: entityId,
+      clientMutationId: 'm-${id.value}',
+      actorId: actor,
+      authority: authority,
+      clientTime: at,
+      serverAcceptanceTime: at,
+      payload: MutationPayload.save({'id': entityId.value}).toJson(),
+      outcome: core.MutationOutcome.accepted,
+    );
+
+    Future<core.Id> keep({required List<core.MutationRecord> mutations}) async {
+      final conflict = core.ConflictRecord(
+        id: core.Id.create(),
+        contestId: contestId,
+        entityType: 'OfficialScore',
+        entityId: scoreB,
+        acceptedMutationId: mutationB,
+        competingMutationId: mutationA,
+        reasonCode: 'director_over_participant',
+        requiresAction: false,
+        resolution: core.ConflictResolution.automatic,
+        createdAt: DateTime.utc(2026, 10, 14, 11),
+        acceptedPayload: {
+          'id': scoreB.value,
+          'score_revision': 3,
+          'components': {'time_flown': 540},
+        },
+        competingPayload: {
+          'id': scoreA.value,
+          'score_revision': 3,
+          'components': {'time_flown': 500},
+        },
+      );
+      await harness.serverRepository.syncAcceptorStore.transaction((tx) async {
+        for (final m in mutations) {
+          await tx.recordMutation(m);
+        }
+        await tx.saveConflict(conflict);
+      });
+      return conflict.id;
+    }
+
+    Future<core.SubmissionConflict> read(core.Id id) async =>
+        (await harness.service.submissionConflicts(
+          accountId: harness.account,
+          contestId: contestId,
+        )).firstWhere((c) => c.record.id == id);
+
+    core.MutationRecord mA() => record(
+      mutationA,
+      scoreA,
+      core.Authority.participant,
+      participantActor,
+      DateTime.utc(2026, 10, 14, 9),
+      sequence: 900,
+    );
+    core.MutationRecord mB() => record(
+      mutationB,
+      scoreB,
+      core.Authority.director,
+      directorActor,
+      DateTime.utc(2026, 10, 14, 10),
+      sequence: 901,
+    );
+
+    test('each side is attributed through its own entity', () async {
+      final seen = await read(await keep(mutations: [mA(), mB()]));
+
+      expect(seen.competing.authority, core.Authority.participant);
+      expect(seen.competing.actorId, participantActor);
+      expect(seen.competing.at, DateTime.utc(2026, 10, 14, 9));
+      expect(seen.competing.components, {'time_flown': 500});
+      expect(seen.accepted.authority, core.Authority.director);
+      expect(seen.accepted.actorId, directorActor);
+      expect(seen.accepted.at, DateTime.utc(2026, 10, 14, 10));
+      expect(seen.accepted.components, {'time_flown': 540});
+    });
+
+    test('a mutation that is not stored leaves only its side bare', () async {
+      final seen = await read(await keep(mutations: [mB()]));
+
+      expect(seen.competing.authority, isNull);
+      expect(seen.competing.actorId, isNull);
+      expect(seen.competing.at, isNull);
+      expect(seen.competing.components, {'time_flown': 500});
+      expect(seen.accepted.actorId, directorActor);
+    });
+
+    test("another contest's mutation supplies no attribution", () async {
+      final foreign = record(
+        mutationA,
+        scoreA,
+        core.Authority.participant,
+        participantActor,
+        DateTime.utc(2026, 10, 14, 9),
+        contest: core.Id.create(),
+        sequence: 1,
+      );
+      final seen = await read(await keep(mutations: [foreign, mB()]));
+
+      expect(seen.competing.actorId, isNull);
+      expect(seen.accepted.actorId, directorActor);
+    });
+  });
 }

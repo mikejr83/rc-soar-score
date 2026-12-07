@@ -281,21 +281,38 @@ class SubmissionReview {
     };
     final result = <SubmissionConflict>[];
     for (final record in records) {
-      final decided = await tx.decidedMutationsFor(
-        scope,
-        record.entityType,
-        record.entityId,
-      );
-      MutationRecord? mutation(Id? id) {
+      // The two mutations can belong to different entities of the same
+      // type (an official score of the director and the one it replaced), so
+      // each is looked up under its own payload's id, then the record's.
+      final accepted = record.acceptedPayload ?? const <String, Object?>{};
+      final competing = record.competingPayload ?? const <String, Object?>{};
+      Future<MutationRecord?> mutation(
+        Id? id,
+        Map<String, Object?> payload,
+      ) async {
         if (id == null) return null;
-        for (final m in decided) {
-          if (m.id == id) return m;
+        for (final entityId in {_id(payload['id']), record.entityId}) {
+          if (entityId == null) continue;
+          final decided = await tx.decidedMutationsFor(
+            scope,
+            record.entityType,
+            entityId,
+          );
+          for (final m in decided) {
+            if (m.id == id) return m;
+          }
         }
         return null;
       }
 
-      final accepted = record.acceptedPayload ?? const <String, Object?>{};
-      final competing = record.competingPayload ?? const <String, Object?>{};
+      final acceptedMutation = await mutation(
+        record.acceptedMutationId,
+        accepted,
+      );
+      final competingMutation = await mutation(
+        record.competingMutationId,
+        competing,
+      );
       final placeholder = await _placeholderOf(tx, accepted, competing);
       final participationId = _id(placeholder?['contest_participation_id']);
       final assignmentId = _id(placeholder?['assignment_id']);
@@ -311,14 +328,14 @@ class SubmissionReview {
           accepted: await _side(
             tx,
             names,
-            mutation(record.acceptedMutationId),
+            acceptedMutation,
             accepted,
             participationId,
           ),
           competing: await _side(
             tx,
             names,
-            mutation(record.competingMutationId),
+            competingMutation,
             competing,
             participationId,
           ),
