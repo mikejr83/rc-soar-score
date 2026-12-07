@@ -16,6 +16,16 @@ const _otherProfileId = '019c0000-0000-7000-8000-000000000102';
 const _otherParticipationId = '019c0000-0000-7000-8000-000000000202';
 const _secret = 'a-test-secret-that-is-at-least-32-bytes-long';
 
+class _CountingMailer implements core.InvitationMailer {
+  var sent = 0;
+
+  @override
+  Future<core.InvitationMailResult> send(core.InvitationMail mail) async {
+    sent++;
+    return const core.InvitationMailResult(core.InvitationEmailStatus.accepted);
+  }
+}
+
 /// Invitation links and the guest session over a real database, the way the
 /// self-scoring app calls them: JSON over `/self-scoring`, no sign-in.
 void main() {
@@ -904,6 +914,194 @@ void _tests(SliceBackend backend) {
         expect((body['error']! as Map)['code'], 'invitation_link_unavailable');
       },
     );
+
+    group('regenerating', () {
+      Future<(int, Map<String, Object?>)> regenerate(
+        String participation, [
+        String requestId = 'regen-1',
+        Handler? as,
+      ]) async {
+        final response = await (as ?? asDirector)(
+          Request(
+            'POST',
+            Uri.parse(
+              'http://localhost/api/v1/contests/$_contestId/invitations/'
+              'regenerate',
+            ),
+            body: jsonEncode({
+              'request_id': requestId,
+              'participation_id': participation,
+            }),
+          ),
+        );
+        final text = await response.readAsString();
+        return (
+          response.statusCode,
+          text.isEmpty
+              ? <String, Object?>{}
+              : jsonDecode(text) as Map<String, Object?>,
+        );
+      }
+
+      String credentialOf(Map<String, Object?> body) {
+        const prefix = 'https://score.example/invitations/';
+        final link = body['link']! as String;
+        expect(link, startsWith(prefix));
+        return link.substring(prefix.length);
+      }
+
+      test('the old link and its session stop, the new link opens', () async {
+        await configureAndAddPilots();
+        final old = await issue();
+        final (_, opened) = await resolve(old.credential);
+        final token = opened['session_token']! as String;
+        expect((await call('GET', '/session', token: token)).$1, 200);
+
+        final (status, body) = await regenerate(_participationId);
+        expect(status, 200);
+        expect(body['participation_id'], _participationId);
+        final fresh = credentialOf(body);
+        expect(fresh, isNot(old.credential));
+
+        expect((await resolve(old.credential)).$1, 404);
+        final (sessionStatus, answer) = await call(
+          'GET',
+          '/session',
+          token: token,
+        );
+        expect(sessionStatus, 401);
+        expect((answer['error']! as Map)['code'], 'session_invalid');
+        expect((await resolve(fresh)).$1, 200);
+
+        // The list now shows the new link only.
+        final (_, listing) = await director('GET');
+        expect(credentialOf(links(listing).single), fresh);
+      });
+
+      test('keeps one chain: old row Replaced, new one points to it', () async {
+        await configureAndAddPilots();
+        final old = await issue();
+        await regenerate(_participationId);
+        final all = await repository.invitationRepository.listForParticipation(
+          core.Id.parse(_participationId),
+        );
+        expect(all, hasLength(2));
+        final replaced = all.firstWhere((i) => i.id == old.invitation.id);
+        final active = all.singleWhere((i) => i.isActive);
+        expect(replaced.state, core.InvitationState.replaced);
+        expect(replaced.revokedAt, isNotNull);
+        expect(active.replacesInvitationId, replaced.id);
+        expect(active.invitationRevision, replaced.invitationRevision + 1);
+      });
+
+      test('a retry with the same request id returns the same link', () async {
+        await configureAndAddPilots();
+        await issue();
+        final (_, first) = await regenerate(_participationId);
+        final (status, second) = await regenerate(_participationId);
+        expect(status, 200);
+        expect(credentialOf(second), credentialOf(first));
+        final all = await repository.invitationRepository.listForParticipation(
+          core.Id.parse(_participationId),
+        );
+        expect(all, hasLength(2));
+        // A new request id replaces again.
+        final (_, third) = await regenerate(_participationId, 'regen-2');
+        expect(credentialOf(third), isNot(credentialOf(first)));
+        expect(
+          (await repository.invitationRepository.listForParticipation(
+            core.Id.parse(_participationId),
+          )).length,
+          3,
+        );
+      });
+
+      test(
+        'a request id used to issue cannot be reused to regenerate',
+        () async {
+          await configureAndAddPilots();
+          await issue(_participationId, 'shared');
+          final (status, body) = await regenerate(_participationId, 'shared');
+          expect(status, 409);
+          expect((body['error']! as Map)['code'], 'client_mutation_reused');
+        },
+      );
+
+      test('needs an active invitation', () async {
+        await configureAndAddPilots();
+        final (status, body) = await regenerate(_participationId);
+        expect(status, 409);
+        expect((body['error']! as Map)['code'], 'no_active_invitation');
+      });
+
+      test('works when the old link can no longer be reproduced', () async {
+        await configureAndAddPilots();
+        await issue();
+        final other = createServerHandler(
+          api.database,
+          authMiddleware: fixedPrincipal(Principal(accountId: api.director)),
+          invitationSecret: 'another-secret-that-is-at-least-32-bytes-long',
+          selfScoringBaseUrl: 'https://score.example/',
+        );
+        final (status, body) = await regenerate(
+          _participationId,
+          'regen-1',
+          other,
+        );
+        expect(status, 200);
+        expect(body['link'], startsWith('https://score.example/invitations/'));
+      });
+
+      test('writes a replaced audit event without the link', () async {
+        await configureAndAddPilots();
+        final old = await issue();
+        final (_, body) = await regenerate(_participationId);
+        final events = await repository.auditEventRepository.listForContest(
+          core.Id.parse(_contestId),
+        );
+        final replaced = events.where(
+          (e) => e.action == core.AuditAction.invitationReplaced,
+        );
+        expect(replaced, hasLength(1));
+        expect(replaced.single.reason, startsWith('regenerate'));
+        expect(replaced.single.actorId, api.director);
+        final text = jsonEncode(replaced.map((e) => e.toJson()).toList());
+        expect(text, isNot(contains(old.credential)));
+        expect(text, isNot(contains(credentialOf(body))));
+      });
+
+      test('only the director may regenerate', () async {
+        await configureAndAddPilots();
+        final old = await issue();
+        final (status, _) = await regenerate(
+          _participationId,
+          'regen-1',
+          asStranger,
+        );
+        expect(status, anyOf(403, 404));
+        expect((await resolve(old.credential)).$1, 200);
+      });
+
+      test('sends no email', () async {
+        await configureAndAddPilots();
+        await issue();
+        final mailer = _CountingMailer();
+        final withMail = createServerHandler(
+          api.database,
+          authMiddleware: fixedPrincipal(Principal(accountId: api.director)),
+          invitationSecret: _secret,
+          selfScoringBaseUrl: 'https://score.example/',
+          invitationMailer: mailer,
+        );
+        final (status, _) = await regenerate(
+          _participationId,
+          'regen-1',
+          withMail,
+        );
+        expect(status, 200);
+        expect(mailer.sent, 0);
+      });
+    });
 
     test('only the director may list or issue', () async {
       await configureAndAddPilots();

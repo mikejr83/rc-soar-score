@@ -3,7 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
@@ -82,7 +82,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -90,7 +91,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -15170,6 +15173,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Suggestion dismissed. It returns if another 48 hours pass without scores.'**
   String get workspaceSuggestionDismissed;
+
+  /// Participant menu action that replaces one pilot’s invitation URL with a new one.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate invitation URL'**
+  String get participantActionRegenerate;
+
+  /// Title of the dialog that confirms regenerating a pilot’s invitation link.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate the link for {name}?'**
+  String invitationsRegenerateTitle(String name);
+
+  /// What regenerating a pilot’s invitation link does.
+  ///
+  /// In en, this message translates to:
+  /// **'The old link stops working at once: so do any QR code or email that carries it, and anyone using it is signed out of self-scoring. A new link is created, but it is not emailed. Use Send invitations to send it, and reprint the pilot card if you printed it.'**
+  String get invitationsRegenerateBody;
+
+  /// Confirm button of the regenerate link dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate'**
+  String get invitationsRegenerateConfirm;
+
+  /// Snack bar after a pilot’s invitation link was regenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'New link created for {name}. The old link no longer works. Use Send invitations to send the new one.'**
+  String invitationsRegeneratedSnack(String name);
+
+  /// Snack bar after a link was regenerated but the invitations could not be read back.
+  ///
+  /// In en, this message translates to:
+  /// **'New link created for {name}, but the list could not be reloaded. Reload the page to see it. The old link no longer works.'**
+  String invitationsRegeneratedNotLoadedSnack(String name);
+
+  /// Snack bar when regenerating a pilot’s invitation link failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The link could not be regenerated. The old link still works. Try again.'**
+  String get invitationsRegenerateFailedSnack;
 }
 
 class _AppLocalizationsDelegate

@@ -4,7 +4,8 @@ import '../../l10n/app_localizations.dart';
 
 /// Invitation actions for a selection, or the actions of one explicit row.
 ///
-/// A row (`rowId` set) gets a three-dot menu with Remove, Send and Copy; a
+/// A row (`rowId` set) gets a three-dot menu with Remove, Send, Copy and
+/// Regenerate; a
 /// disabled item says why through its own tooltip. A selection of one pilot
 /// gets an Invitations dropdown; several get a single Send button.
 class ParticipantActions extends StatelessWidget {
@@ -15,9 +16,11 @@ class ParticipantActions extends StatelessWidget {
     this.sendCount = 0,
     this.onSend,
     this.onCopy,
+    this.onRegenerate,
     this.onRemove,
     this.sendReason,
     this.copyReason,
+    this.regenerateReason,
     this.removeReason,
   });
 
@@ -30,11 +33,13 @@ class ParticipantActions extends StatelessWidget {
   final int sendCount;
   final VoidCallback? onSend;
   final VoidCallback? onCopy;
+  final VoidCallback? onRegenerate;
   final VoidCallback? onRemove;
 
   /// Why each action is off, in words, or `null` when it is on.
   final String? sendReason;
   final String? copyReason;
+  final String? regenerateReason;
   final String? removeReason;
 
   Widget _item({
@@ -105,6 +110,17 @@ class ParticipantActions extends StatelessWidget {
           label: l10n.participantActionCopy,
           onPressed: onCopy,
           reason: copyReason,
+        ),
+        _item(
+          key: ValueKey(
+            row == null
+                ? 'invitations-regenerate'
+                : 'participant-regenerate-$row',
+          ),
+          icon: Icons.autorenew,
+          label: l10n.participantActionRegenerate,
+          onPressed: onRegenerate,
+          reason: regenerateReason,
         ),
       ],
       builder: (context, menu, _) {

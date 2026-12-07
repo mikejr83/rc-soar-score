@@ -565,6 +565,36 @@ Future<void> runSetupPhase(Journey journey, JourneyContext data) async {
           await tapVisible(tester, find.text('Copy invitation URL'));
           await pumpUntilFound(tester, find.textContaining('copied'));
           expect(stub.issuingSends, 1);
+
+          // Regenerate replaces the pilot's link after a confirmation and
+          // emails nothing: the director sends the new link with Send
+          // invitations.
+          final before = stub.emailsSent.length;
+          await tapVisible(
+            tester,
+            find.descendant(of: row, matching: find.byIcon(Icons.more_vert)),
+          );
+          await pumpUntilFound(tester, find.text('Regenerate invitation URL'));
+          await tapVisible(tester, find.text('Regenerate invitation URL'));
+          await pumpUntilFound(tester, _key('invitations-regenerate-dialog'));
+          expect(find.textContaining('stops working at once'), findsOneWidget);
+          await tapVisible(tester, _key('invitations-regenerate-cancel'));
+          expect(stub.regenerated, isEmpty);
+          await tapVisible(
+            tester,
+            find.descendant(of: row, matching: find.byIcon(Icons.more_vert)),
+          );
+          await pumpUntilFound(tester, find.text('Regenerate invitation URL'));
+          await tapVisible(tester, find.text('Regenerate invitation URL'));
+          await pumpUntilFound(tester, _key('invitations-regenerate-dialog'));
+          await tapVisible(tester, _key('invitations-regenerate-confirm'));
+          await pumpUntilFound(
+            tester,
+            find.textContaining('The old link no longer works'),
+          );
+          expect(stub.regenerated, hasLength(1));
+          expect(stub.emailsSent.length, before);
+          expect(stub.issuingSends, 1);
         });
       } finally {
         PilotInvitationSources.current = original;

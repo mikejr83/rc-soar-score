@@ -164,6 +164,11 @@ abstract interface class PilotInvitationSource {
     Id contestId,
     List<Id> participations,
   );
+
+  /// Replaces the link of [participation] with a new one. The old link stops
+  /// working at once. Sends no email. Throws when it could not be done; the
+  /// old link then still works.
+  Future<void> regenerate(ApiClient client, Id contestId, Id participation);
 }
 
 /// The stand-in until the API exists: nobody has an invitation, and sending is
@@ -181,6 +186,10 @@ class UnavailablePilotInvitationSource implements PilotInvitationSource {
     Id contestId,
     List<Id> participations,
   ) => Future.error(StateError('Sending invitations is not available.'));
+
+  @override
+  Future<void> regenerate(ApiClient client, Id contestId, Id participation) =>
+      Future.error(StateError('Regenerating links is not available.'));
 }
 
 /// The invitations API of the server the client talks to (#589):
@@ -296,6 +305,21 @@ class ApiPilotInvitationSource implements PilotInvitationSource {
     );
   }
 
+  @override
+  Future<void> regenerate(
+    ApiClient client,
+    Id contestId,
+    Id participation,
+  ) async {
+    await client.regenerateInvitation(
+      contestId,
+      RegenerateInvitationRequest(
+        requestId: Id.create().value,
+        participationId: participation,
+      ),
+    );
+  }
+
   static InvitationEmailKind _kindOf(EmailInvitationResultDto result) =>
       switch (result.skipped) {
         'no_email' => InvitationEmailKind.noAddress,
@@ -400,6 +424,31 @@ class PilotInvitationSession extends ChangeNotifier {
     // The send worked. Reading the invitations back is a separate step: if it
     // fails the invitations are still out, so this is not a failed send.
     return _load(InvitationPhase.sent, InvitationPhase.sentNotLoaded);
+  }
+
+  /// Replaces the link of [participation] and reads the invitations again.
+  /// Completes with whether the link was replaced; when it was not, the old
+  /// link still works. A failed read-back after a replacement still counts as
+  /// replaced: the page shows the old list until it reloads.
+  Future<bool> regenerate(Id participation) async {
+    if (sending) {
+      return false;
+    }
+    _set(InvitationPhase.sending);
+    try {
+      await source.regenerate(client, contestId, participation);
+    } on Object {
+      if (!_disposed) {
+        _set(
+          _invitations.loadFailed
+              ? InvitationPhase.loadFailed
+              : InvitationPhase.idle,
+        );
+      }
+      return false;
+    }
+    await _load(InvitationPhase.idle, InvitationPhase.sentNotLoaded);
+    return true;
   }
 
   /// Reads the invitations again after a send whose read-back failed.

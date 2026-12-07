@@ -13735,5 +13735,48 @@
   "workspaceSuggestionDismissed": "Suggestion ignorée. Elle réapparaîtra si 48 heures supplémentaires passent sans scores.",
   "@workspaceSuggestionDismissed": {
     "description": "Snackbar after dismissing a completion suggestion."
+  },
+  "participantActionRegenerate": "Régénérer l’URL d’invitation",
+  "@participantActionRegenerate": {
+    "description": "Participant menu action that replaces one pilot’s invitation URL with a new one."
+  },
+  "invitationsRegenerateTitle": "Régénérer le lien de {name} ?",
+  "@invitationsRegenerateTitle": {
+    "description": "Title of the dialog that confirms regenerating a pilot’s invitation link.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsRegenerateBody": "L’ancien lien cesse de fonctionner immédiatement, de même que tout code QR ou e-mail qui le contient, et quiconque l’utilise est déconnecté de l’auto-notation. Un nouveau lien est créé, mais il n’est pas envoyé par e-mail. Utilisez « Envoyer les invitations » pour l’envoyer et réimprimez la carte du pilote si vous l’aviez imprimée.",
+  "@invitationsRegenerateBody": {
+    "description": "What regenerating a pilot’s invitation link does."
+  },
+  "invitationsRegenerateConfirm": "Régénérer",
+  "@invitationsRegenerateConfirm": {
+    "description": "Confirm button of the regenerate link dialog."
+  },
+  "invitationsRegeneratedSnack": "Nouveau lien créé pour {name}. L’ancien lien ne fonctionne plus. Utilisez « Envoyer les invitations » pour envoyer le nouveau.",
+  "@invitationsRegeneratedSnack": {
+    "description": "Snack bar after a pilot’s invitation link was regenerated.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsRegeneratedNotLoadedSnack": "Nouveau lien créé pour {name}, mais la liste n’a pas pu être rechargée. Rechargez la page pour le voir. L’ancien lien ne fonctionne plus.",
+  "@invitationsRegeneratedNotLoadedSnack": {
+    "description": "Snack bar after a link was regenerated but the invitations could not be read back.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsRegenerateFailedSnack": "Le lien n’a pas pu être régénéré. L’ancien lien fonctionne toujours. Réessayez.",
+  "@invitationsRegenerateFailedSnack": {
+    "description": "Snack bar when regenerating a pilot’s invitation link failed."
   }
 }

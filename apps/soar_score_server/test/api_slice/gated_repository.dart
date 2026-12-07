@@ -120,6 +120,19 @@ class _GatedInvitations implements core.InvitationRepository {
     List<core.Invitation> invitations,
     List<core.AuditEvent> audits,
   ) => _real.saveIssued(invitations, audits);
+
+  @override
+  Future<bool> replaceActive(
+    core.Id replacedId, {
+    required DateTime endedAt,
+    required core.Invitation replacement,
+    required core.AuditEvent audit,
+  }) => _real.replaceActive(
+    replacedId,
+    endedAt: endedAt,
+    replacement: replacement,
+    audit: audit,
+  );
 }
 
 class _GatedLinks implements core.ParticipantAccountLinkRepository {

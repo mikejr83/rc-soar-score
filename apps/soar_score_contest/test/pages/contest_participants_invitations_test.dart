@@ -527,4 +527,95 @@ void main() {
       findsOneWidget,
     );
   });
+
+  group('regenerate', () {
+    final id = personParticipationId(1).value;
+
+    testWidgets('confirms, replaces the link and sends nothing', (
+      tester,
+    ) async {
+      final source = FakePilotInvitationSource(
+        links: {id: 'https://x.test/$id'},
+      );
+      PilotInvitationSources.current = source;
+      await pumpParticipantsPage(tester, ParticipantsServer());
+      await tester.tap(_check(1));
+      await tester.pumpAndSettle();
+      await _openMenu(tester);
+      await tester.tap(find.byKey(const ValueKey('invitations-regenerate')));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const ValueKey('invitations-regenerate-dialog')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('stops working at once'), findsOneWidget);
+      await tester.tap(
+        find.byKey(const ValueKey('invitations-regenerate-confirm')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(source.regenerated, [personParticipationId(1)]);
+      expect(source.sent, isEmpty);
+      expect(source.links[id], endsWith('/2'));
+      expect(find.textContaining('The old link no longer works'), findsOne);
+    });
+
+    testWidgets('cancelling leaves the link alone', (tester) async {
+      final source = FakePilotInvitationSource(
+        links: {id: 'https://x.test/$id'},
+      );
+      PilotInvitationSources.current = source;
+      await pumpParticipantsPage(tester, ParticipantsServer());
+      await tester.tap(_check(1));
+      await tester.pumpAndSettle();
+      await _openMenu(tester);
+      await tester.tap(find.byKey(const ValueKey('invitations-regenerate')));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey('invitations-regenerate-cancel')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(source.regenerated, isEmpty);
+      expect(source.links[id], 'https://x.test/$id');
+    });
+
+    testWidgets('a failure says the old link still works', (tester) async {
+      final source = FakePilotInvitationSource(
+        links: {id: 'https://x.test/$id'},
+        failRegenerate: true,
+      );
+      PilotInvitationSources.current = source;
+      await pumpParticipantsPage(tester, ParticipantsServer());
+      await tester.tap(_check(1));
+      await tester.pumpAndSettle();
+      await _openMenu(tester);
+      await tester.tap(find.byKey(const ValueKey('invitations-regenerate')));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey('invitations-regenerate-confirm')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('The old link still works'), findsOne);
+      expect(source.links[id], 'https://x.test/$id');
+    });
+
+    testWidgets('is off for a pilot without an invitation', (tester) async {
+      PilotInvitationSources.current = FakePilotInvitationSource();
+      await pumpParticipantsPage(tester, ParticipantsServer());
+      await tester.tap(_check(1));
+      await tester.pumpAndSettle();
+      await _openMenu(tester);
+      expect(
+        tester
+            .widget<MenuItemButton>(
+              find.byKey(const ValueKey('invitations-regenerate')),
+            )
+            .onPressed,
+        isNull,
+      );
+    });
+  });
 }

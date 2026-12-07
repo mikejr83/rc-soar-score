@@ -49,6 +49,15 @@ class _Source implements PilotInvitationSource {
     }
     return const InvitationEmailReport.none();
   }
+
+  @override
+  Future<void> regenerate(
+    ApiClient client,
+    Id contestId,
+    Id participation,
+  ) async {
+    links[participation.value] = 'https://x.test/${participation.value}/2';
+  }
 }
 
 Future<void> _pump(

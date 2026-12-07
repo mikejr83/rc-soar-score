@@ -10136,4 +10136,33 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Vorschlag abgelehnt. Er erscheint wieder, wenn weitere 48 Stunden ohne Wertungen vergehen.';
+
+  @override
+  String get participantActionRegenerate => 'Einladungs-URL neu erzeugen';
+
+  @override
+  String invitationsRegenerateTitle(String name) {
+    return 'Link für $name neu erzeugen?';
+  }
+
+  @override
+  String get invitationsRegenerateBody =>
+      'Der alte Link funktioniert sofort nicht mehr, ebenso jeder QR-Code und jede E-Mail, die ihn enthält; wer ihn benutzt, wird aus der Selbstwertung abgemeldet. Ein neuer Link wird erstellt, aber nicht per E-Mail verschickt. Verschicke ihn mit „Einladungen senden“ und drucke die Pilotenkarte neu, falls du sie gedruckt hast.';
+
+  @override
+  String get invitationsRegenerateConfirm => 'Neu erzeugen';
+
+  @override
+  String invitationsRegeneratedSnack(String name) {
+    return 'Neuer Link für $name erstellt. Der alte Link funktioniert nicht mehr. Verschicke den neuen mit „Einladungen senden“.';
+  }
+
+  @override
+  String invitationsRegeneratedNotLoadedSnack(String name) {
+    return 'Neuer Link für $name erstellt, aber die Liste konnte nicht neu geladen werden. Lade die Seite neu, um ihn zu sehen. Der alte Link funktioniert nicht mehr.';
+  }
+
+  @override
+  String get invitationsRegenerateFailedSnack =>
+      'Der Link konnte nicht neu erzeugt werden. Der alte Link funktioniert weiterhin. Versuche es erneut.';
 }

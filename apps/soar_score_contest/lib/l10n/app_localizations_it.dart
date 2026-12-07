@@ -10113,4 +10113,33 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Suggerimento ignorato. Tornerà se altre 48 ore passano senza punteggi.';
+
+  @override
+  String get participantActionRegenerate => 'Rigenera URL di invito';
+
+  @override
+  String invitationsRegenerateTitle(String name) {
+    return 'Rigenerare il collegamento di $name?';
+  }
+
+  @override
+  String get invitationsRegenerateBody =>
+      'Il vecchio collegamento smette di funzionare subito, come ogni codice QR o e-mail che lo contiene, e chi lo usa viene disconnesso dall’autopunteggio. Viene creato un nuovo collegamento, ma non viene inviato per e-mail. Usa «Invia inviti» per inviarlo e ristampa la scheda del pilota se l’avevi stampata.';
+
+  @override
+  String get invitationsRegenerateConfirm => 'Rigenera';
+
+  @override
+  String invitationsRegeneratedSnack(String name) {
+    return 'Nuovo collegamento creato per $name. Il vecchio non funziona più. Usa «Invia inviti» per inviare quello nuovo.';
+  }
+
+  @override
+  String invitationsRegeneratedNotLoadedSnack(String name) {
+    return 'Nuovo collegamento creato per $name, ma non è stato possibile ricaricare l’elenco. Ricarica la pagina per vederlo. Il vecchio non funziona più.';
+  }
+
+  @override
+  String get invitationsRegenerateFailedSnack =>
+      'Non è stato possibile rigenerare il collegamento. Il vecchio funziona ancora. Riprova.';
 }

@@ -10149,4 +10149,33 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Suggestion ignorée. Elle réapparaîtra si 48 heures supplémentaires passent sans scores.';
+
+  @override
+  String get participantActionRegenerate => 'Régénérer l’URL d’invitation';
+
+  @override
+  String invitationsRegenerateTitle(String name) {
+    return 'Régénérer le lien de $name ?';
+  }
+
+  @override
+  String get invitationsRegenerateBody =>
+      'L’ancien lien cesse de fonctionner immédiatement, de même que tout code QR ou e-mail qui le contient, et quiconque l’utilise est déconnecté de l’auto-notation. Un nouveau lien est créé, mais il n’est pas envoyé par e-mail. Utilisez « Envoyer les invitations » pour l’envoyer et réimprimez la carte du pilote si vous l’aviez imprimée.';
+
+  @override
+  String get invitationsRegenerateConfirm => 'Régénérer';
+
+  @override
+  String invitationsRegeneratedSnack(String name) {
+    return 'Nouveau lien créé pour $name. L’ancien lien ne fonctionne plus. Utilisez « Envoyer les invitations » pour envoyer le nouveau.';
+  }
+
+  @override
+  String invitationsRegeneratedNotLoadedSnack(String name) {
+    return 'Nouveau lien créé pour $name, mais la liste n’a pas pu être rechargée. Rechargez la page pour le voir. L’ancien lien ne fonctionne plus.';
+  }
+
+  @override
+  String get invitationsRegenerateFailedSnack =>
+      'Le lien n’a pas pu être régénéré. L’ancien lien fonctionne toujours. Réessayez.';
 }

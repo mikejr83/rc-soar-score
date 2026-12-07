@@ -305,6 +305,59 @@ Future<bool> sendInvitationsGuarded(
   return ok;
 }
 
+/// Confirms, then replaces the link of [participation] with a new one.
+///
+/// The confirmation says the old link stops working at once. Nothing is
+/// emailed: the director sends the new link with Send invitations. Like
+/// sending, the server's reachability is checked before the confirmation and
+/// again right after it. Answers whether the link was replaced.
+Future<bool> regenerateInvitationGuarded(
+  BuildContext context,
+  PilotInvitationSession session,
+  Id participation, {
+  required String name,
+}) async {
+  if (!_reachable(context)) return false;
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (context) {
+      final l10n = AppLocalizations.of(context);
+      return AlertDialog(
+        key: const ValueKey('invitations-regenerate-dialog'),
+        icon: const Icon(Icons.autorenew),
+        title: Text(l10n.invitationsRegenerateTitle(name)),
+        content: Text(l10n.invitationsRegenerateBody),
+        actions: [
+          TextButton(
+            key: const ValueKey('invitations-regenerate-cancel'),
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.pilotCardsCancel),
+          ),
+          FilledButton(
+            key: const ValueKey('invitations-regenerate-confirm'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.invitationsRegenerateConfirm),
+          ),
+        ],
+      );
+    },
+  );
+  if (confirmed != true) return false;
+  if (!context.mounted || !_reachable(context)) return false;
+  final ok = await session.regenerate(participation);
+  if (!context.mounted) return ok;
+  final l10n = AppLocalizations.of(context);
+  _say(
+    context,
+    ok
+        ? (session.phase == InvitationPhase.sentNotLoaded
+              ? l10n.invitationsRegeneratedNotLoadedSnack(name)
+              : l10n.invitationsRegeneratedSnack(name))
+        : l10n.invitationsRegenerateFailedSnack,
+  );
+  return ok;
+}
+
 /// True when the server can be reached; otherwise says why in a snack bar.
 bool _reachable(BuildContext context) {
   final reason = invitationsUnreachableText(

@@ -71,6 +71,10 @@ class _FakeInvitations implements PilotInvitationSource {
     _invited.addAll(participations.map((id) => id.value));
     return const InvitationEmailReport.none();
   }
+
+  @override
+  Future<void> regenerate(ApiClient client, Id contestId, Id participation) =>
+      Future.value();
 }
 
 Future<void> _pump(

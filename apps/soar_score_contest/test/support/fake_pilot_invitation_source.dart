@@ -9,6 +9,7 @@ class FakePilotInvitationSource implements PilotInvitationSource {
     this.links = const {},
     this.reason,
     this.failSend = false,
+    this.failRegenerate = false,
     this.failReadAfterSend = false,
     this.readGate,
     this.sendGate,
@@ -29,7 +30,11 @@ class FakePilotInvitationSource implements PilotInvitationSource {
   Map<String, String> links;
   final String? reason;
   final bool failSend;
+  final bool failRegenerate;
   final bool failReadAfterSend;
+
+  /// The participations whose link was regenerated, in order.
+  final regenerated = <Id>[];
   final sent = <List<Id>>[];
   var _sentOnce = false;
 
@@ -61,5 +66,20 @@ class FakePilotInvitationSource implements PilotInvitationSource {
       for (final id in ids) id.value: 'https://x.test/${id.value}',
     };
     return email?.call(ids) ?? const InvitationEmailReport.none();
+  }
+
+  @override
+  Future<void> regenerate(
+    ApiClient client,
+    Id contestId,
+    Id participation,
+  ) async {
+    if (failRegenerate) throw StateError('no');
+    regenerated.add(participation);
+    links = {
+      ...links,
+      participation.value:
+          'https://x.test/${participation.value}/${regenerated.length + 1}',
+    };
   }
 }

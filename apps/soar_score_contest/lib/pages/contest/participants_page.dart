@@ -68,8 +68,10 @@ class ContestParticipantsPage extends StatefulWidget {
 typedef _InvitationActions = ({
   VoidCallback? send,
   VoidCallback? copy,
+  VoidCallback? regenerate,
   String? sendReason,
   String? copyReason,
+  String? regenerateReason,
   int count,
 });
 
@@ -196,6 +198,21 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
     }
   }
 
+  Future<void> _regenerateInvitation(Id pilot, String name) async {
+    final session = _invitations;
+    if (session == null) return;
+    _sendingInvitations = true;
+    try {
+      await regenerateInvitationGuarded(context, session, pilot, name: name);
+    } finally {
+      _sendingInvitations = false;
+      if (_invitationsRefreshDeferred && mounted) {
+        _invitationsRefreshDeferred = false;
+        unawaited(_refreshInvitations());
+      }
+    }
+  }
+
   /// What the invitation actions offer for [targets] now. A row menu passes
   /// its one row; the selection bar passes every selected row.
   _InvitationActions _invitationMenu(
@@ -210,8 +227,10 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
       return (
         send: null,
         copy: null,
+        regenerate: null,
         sendReason: reason,
         copyReason: reason,
+        regenerateReason: reason,
         count: 0,
       );
     }
@@ -248,11 +267,25 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
         ? l10n.invitationsNoLinkYet
         : null;
     final canSend = sendReason == null && !session.sending && !saving;
+    // Regenerating replaces an existing link, so it needs one row with a
+    // link, on top of everything sending needs.
+    final regenerateReason = !oneRow
+        ? (forRow ? l10n.invitationsOnlyPilots : l10n.invitationsSelectOne)
+        : unavailable ?? (link == null ? l10n.invitationsNoLinkYet : null);
+    final canRegenerate =
+        regenerateReason == null && !session.sending && !saving;
     return (
       send: canSend ? () => _sendInvitations(pilots, names) : null,
       copy: link == null ? null : () => _copyLink(link),
+      regenerate: canRegenerate
+          ? () => _regenerateInvitation(
+              pilots.single,
+              names[pilots.single.value]!,
+            )
+          : null,
       sendReason: sendReason,
       copyReason: copyReason,
+      regenerateReason: regenerateReason,
       count: pilots.length,
     );
   }
@@ -751,8 +784,12 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
       sendCount: invitation.count,
       onSend: invitation.send,
       onCopy: invitation.copy,
+      onRegenerate: invitation.regenerate,
       sendReason: invitation.sendReason,
       copyReason: targets.length == 1 ? invitation.copyReason : null,
+      regenerateReason: targets.length == 1
+          ? invitation.regenerateReason
+          : null,
     );
   }
 
@@ -766,8 +803,10 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
       count: 1,
       onSend: invitation.send,
       onCopy: invitation.copy,
+      onRegenerate: invitation.regenerate,
       sendReason: invitation.sendReason,
       copyReason: invitation.copyReason,
+      regenerateReason: invitation.regenerateReason,
       onRemove: canRemove ? () => _removeParticipants({row.rowId}) : null,
       removeReason: canRemove
           ? null
