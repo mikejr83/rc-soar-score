@@ -342,6 +342,12 @@ void _tests(SliceBackend backend) {
       expect(original['state'], 'official');
       expect(original['group'], _letter(groupOf(1, 1)));
       expect(entry['group'], isNot(original['group']));
+      // The re-flight is not scored yet, so no flight counts for the round:
+      // the original's own result shows, but not as the round score.
+      final originalScore =
+          original['submitted_score']! as Map<String, Object?>;
+      expect(originalScore['flight_score'], isNotNull);
+      expect(originalScore['round_score'], isNull);
       // The flight is part of the address: unknown or malformed ones are not
       // found.
       expect((await get(1, '/rounds/1/entry?flight=9')).$1, 404);
@@ -405,6 +411,27 @@ void _tests(SliceBackend backend) {
         expect(score, lessThan(1000));
         expect(score, greaterThan(0));
       });
+
+      test(
+        'the entry context of each flight shows the counting round score',
+        () async {
+          final (_, original) = await get(1, '/rounds/1/entry?flight=1');
+          final (_, reFlight) = await get(1, '/rounds/1/entry?flight=2');
+          final round = await roundOf(1, 1);
+          for (final entry in [original, reFlight]) {
+            expect(
+              (entry['submitted_score']! as Map)['round_score'],
+              round['round_score'],
+            );
+          }
+          expect(
+            (original['submitted_score']! as Map)['flight_score'],
+            greaterThan(
+              (reFlight['submitted_score']! as Map)['flight_score']! as num,
+            ),
+          );
+        },
+      );
 
       test('the selected pilot keeps the better score and shows it', () async {
         final round = await roundOf(mate, 1);

@@ -311,11 +311,11 @@ Future<ParticipantScoreDto?> _submittedScore(
             )
             .firstOrNull;
   // The round score is the flight that counts, which a re-flight can make
-  // another flight of the round.
+  // another flight of the round. It is null while none counts, as for a
+  // claimant whose re-flight is not scored yet, even if this flight is.
   final roundScore = slot == null
       ? null
-      : roundScoreOf(calculation, slot.round.ordinal, pilotId) ??
-            result?.group.groupScore;
+      : roundScoreOf(calculation, slot.round.ordinal, pilotId);
   return ParticipantScoreDto(
     assignmentId: flight.assignmentId,
     round: flight.ordinal,

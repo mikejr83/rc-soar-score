@@ -95,11 +95,12 @@ class DrawMatrixData {
             ordinal: round.ordinal,
             groups: [
               for (var g = 0; g < round.groups.length; g++)
-                DrawMatrixGroup(
-                  label: grid.rows[g].letter,
-                  reFlight: grid.rows[g].reFlight,
-                  pilots: [for (final slot in round.groups[g]) pilot(slot)],
-                ),
+                if (round.has(g))
+                  DrawMatrixGroup(
+                    label: grid.rows[g].letter,
+                    reFlight: grid.rows[g].reFlight,
+                    pilots: [for (final slot in round.groups[g]) pilot(slot)],
+                  ),
             ],
           ),
       ],

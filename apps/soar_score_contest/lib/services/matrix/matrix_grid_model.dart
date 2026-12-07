@@ -86,6 +86,7 @@ class GridRound {
     required this.groups,
     this.scored = 0,
     int? total,
+    this.absent = const {},
   }) : total = total ?? -1;
 
   final int ordinal;
@@ -100,6 +101,14 @@ class GridRound {
 
   /// Slots per group, group A first.
   final List<List<GridSlot>> groups;
+
+  /// The indexes of the rows whose group this round lacks. The rows are
+  /// shared by every round, so a round without another round's re-flight group
+  /// has an empty cell there that is not a group of this round.
+  final Set<int> absent;
+
+  /// Whether the round has the group of row [g].
+  bool has(int g) => !absent.contains(g);
 
   /// The state shown in the round header.
   RoundProgressView get progress => RoundProgressView.of(
@@ -278,6 +287,10 @@ class MatrixGridModel {
           ordinal: round.ordinal,
           status: round.status,
           groups: [for (final row in rows) entries[row] ?? const <GridSlot>[]],
+          absent: {
+            for (var g = 0; g < rows.length; g++)
+              if (!entries.containsKey(rows[g])) g,
+          },
           scored: progress?.scored ?? 0,
           total: progress?.total,
         ),

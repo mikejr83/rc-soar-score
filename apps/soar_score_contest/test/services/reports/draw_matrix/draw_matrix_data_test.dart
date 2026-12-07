@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:soar_score_core/soar_score_core.dart';
 import 'package:soar_score_contest/services/reports/draw_matrix/draw_matrix_data.dart';
 
 import '../../../support/draw_matrix_support.dart';
@@ -48,8 +49,11 @@ void main() {
       ('B', null),
     ]);
     expect(round1.groups[1].pilots.map((p) => p.name), ['Lee, Ann', 'Ray, Bo']);
-    // Round 2 has no re-flight: an empty cell in the shared row.
-    expect(data.rounds.last.groups[1].pilots, isEmpty);
+    // Round 2 has no re-flight, so it prints no group for it.
+    expect(data.rounds.last.groups.map((g) => (g.label, g.reFlight)), [
+      ('A', null),
+      ('B', null),
+    ]);
   });
 
   test('a cancelled re-flight is not printed', () {
@@ -61,5 +65,28 @@ void main() {
       ('A', null),
       ('B', null),
     ]);
+  });
+
+  test('a genuinely empty regular group still prints', () {
+    final (:matrix, :reFlight) = drawnMatrixWithReFlight();
+    final emptied = CurrentMatrix(
+      revision: matrix.revision,
+      rounds: matrix.rounds,
+      groups: matrix.groups,
+      // Nobody in group B of round 2.
+      assignments: [
+        for (final a in matrix.assignments)
+          if (!(a.scheduledRoundId == matrix.rounds.last.id && a.group == 2)) a,
+      ],
+    );
+    final data = DrawMatrixData.of(
+      workspaceData(matrix: emptied, reFlights: [reFlight]),
+    );
+    final round2 = data.rounds.last;
+    expect(round2.groups.map((g) => (g.label, g.reFlight)), [
+      ('A', null),
+      ('B', null),
+    ]);
+    expect(round2.groups.last.pilots, isEmpty);
   });
 }
