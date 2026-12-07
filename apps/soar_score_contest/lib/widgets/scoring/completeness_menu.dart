@@ -11,6 +11,8 @@ class PickerChoice {
     required this.label,
     required this.sub,
     required this.completeness,
+    this.nested = false,
+    this.chip,
   });
 
   final int value;
@@ -19,6 +21,12 @@ class PickerChoice {
   /// The line under the label, such as "7 pilots".
   final String sub;
   final Completeness completeness;
+
+  /// Indents the choice under the ones before it, as a re-flight group is.
+  final bool nested;
+
+  /// Shown in place of the completeness chip.
+  final Widget? chip;
 }
 
 /// A button that opens a menu of [choices]. Each carries its completeness as
@@ -69,6 +77,10 @@ class CompletenessMenu extends StatelessWidget {
                       : null,
                 ),
                 const SizedBox(width: 12),
+                if (choice.nested) ...[
+                  const Icon(Icons.subdirectory_arrow_right, size: 18),
+                  const SizedBox(width: 6),
+                ],
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,7 +92,8 @@ class CompletenessMenu extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
-                CompletenessChip(completeness: choice.completeness),
+                choice.chip ??
+                    CompletenessChip(completeness: choice.completeness),
               ],
             ),
           ),

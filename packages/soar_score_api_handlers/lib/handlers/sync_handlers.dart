@@ -191,6 +191,7 @@ void addSyncRoutes(
               authority: m.authority,
               clientTime: m.clientTime,
               dependsOnMutationId: m.dependsOnMutationId,
+              aggregateId: m.aggregateId,
               payload: m.payload,
             ),
         ],

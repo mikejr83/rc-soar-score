@@ -45,30 +45,65 @@ OutboxBatches splitOutbox(
   final oversized = <MutationRecord>[];
   var current = <MutationRecord>[];
   var used = 0;
+
+  int sizeOf(MutationRecord m) =>
+      utf8.encode(jsonEncode(mutationToDto(m).toJson())).length;
+
+  void flush() {
+    if (current.isNotEmpty) batches.add(current);
+    current = <MutationRecord>[];
+    used = 0;
+  }
+
+  // The records of one operation (an aggregate) are one unit: the service
+  // decides them together, so a request carries all of them or none. A unit
+  // takes the place of its first record.
+  final units = <List<MutationRecord>>[];
+  final byAggregate = <Id, List<MutationRecord>>{};
   for (final mutation in pending) {
-    final size = utf8
-        .encode(jsonEncode(mutationToDto(mutation).toJson()))
-        .length;
-    if (size > room) {
-      if (soloBytes(mutation) > maxBytes) {
-        oversized.add(mutation);
-      } else {
-        if (current.isNotEmpty) batches.add(current);
-        batches.add([mutation]);
-        current = <MutationRecord>[];
-        used = 0;
-      }
+    final aggregate = mutation.aggregateId;
+    final unit = aggregate == null ? null : byAggregate[aggregate];
+    if (unit != null) {
+      unit.add(mutation);
       continue;
     }
-    final next = used + size + (current.isEmpty ? 0 : 1);
-    if (current.isNotEmpty && (next > room || current.length >= maxMutations)) {
-      batches.add(current);
-      current = <MutationRecord>[];
-      used = 0;
-    }
-    used += size + (current.isEmpty ? 0 : 1);
-    current.add(mutation);
+    final fresh = [mutation];
+    units.add(fresh);
+    if (aggregate != null) byAggregate[aggregate] = fresh;
   }
-  if (current.isNotEmpty) batches.add(current);
+
+  for (final unit in units) {
+    final sizes = [for (final m in unit) sizeOf(m)];
+    if (unit.length == 1) {
+      final mutation = unit.single;
+      final size = sizes.single;
+      if (size > room) {
+        if (soloBytes(mutation) > maxBytes) {
+          oversized.add(mutation);
+        } else {
+          flush();
+          batches.add([mutation]);
+        }
+        continue;
+      }
+    } else {
+      final total = sizes.fold(0, (sum, s) => sum + s) + sizes.length - 1;
+      if (total > room || unit.length > maxMutations) {
+        // Never split: the whole operation is held back, as one that can
+        // never be sent.
+        oversized.addAll(unit);
+        continue;
+      }
+    }
+    final total = sizes.fold(0, (sum, s) => sum + s) + sizes.length - 1;
+    final next = used + total + (current.isEmpty ? 0 : 1);
+    if (current.isNotEmpty &&
+        (next > room || current.length + unit.length > maxMutations)) {
+      flush();
+    }
+    used += total + (current.isEmpty ? 0 : 1);
+    current.addAll(unit);
+  }
+  flush();
   return OutboxBatches(batches, oversized);
 }

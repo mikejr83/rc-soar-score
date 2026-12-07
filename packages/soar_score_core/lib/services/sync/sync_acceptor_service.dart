@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:logging/logging.dart';
 
 import '../../enums/conflict_resolution_choice.dart';
+import '../../enums/authority.dart';
 import '../../enums/mutation_outcome.dart';
 import '../../errors/forbidden_error.dart';
 import '../../errors/sync_refusal.dart';
@@ -13,6 +14,7 @@ import '../../models/sync/installation.dart';
 import '../../models/sync/mutation_record.dart';
 import '../../models/sync/sync_cursor.dart';
 import '../../models/sync/system_seed.dart';
+import '../../repositories/mutation_metadata.dart';
 import '../../repositories/repository.dart';
 import '../../repositories/sync_acceptor_store.dart';
 import '../../repositories/sync_scope_key.dart';
@@ -28,6 +30,7 @@ import '../recalculation/recalculation_service.dart';
 import '../results_service.dart';
 import 'mutation_result.dart';
 import 'promotion_operation.dart';
+import '../matrix/re_flight_service.dart';
 import 'discard_operation.dart';
 import '../scores_service.dart';
 import 'sync_log.dart';
@@ -186,6 +189,11 @@ class SyncAcceptorService {
       if (position == null) {
         results.addAll(await _decideAll(ctx, input));
         final firstUpload = _isFirstUpload(scope, input);
+        // A first upload arrives in batches, and the client's own finalization
+        // of a re-flight may come in a later one: finalizing here would leave
+        // it a stale base. The history is finalized by the client; the next
+        // ordinary exchange looks again.
+        if (!firstUpload) await _finalizeReFlightsAfter(scope, results);
         final resultsCurrent = await _recalculateAfter(
           scope,
           results,
@@ -294,7 +302,26 @@ class SyncAcceptorService {
     }
     final decided = <int, MutationResult>{};
     for (final i in order) {
-      decided[i] = await _processor.process(ctx, input.mutations[i]);
+      final aggregate = input.mutations[i].aggregateId;
+      if (aggregate == null) {
+        decided[i] = await _processor.process(ctx, input.mutations[i]);
+        continue;
+      }
+      // The mutations of one operation are decided together: all accepted
+      // or none, wherever they sit in the request. They are decided where the
+      // last of them sits, so everything the operation refers to, which the
+      // client sent before its last record, has been decided by then.
+      final members = [
+        for (final j in order)
+          if (input.mutations[j].aggregateId == aggregate) j,
+      ];
+      if (i != members.last) continue;
+      final results = await _processor.processAggregate(ctx, [
+        for (final j in members) input.mutations[j],
+      ]);
+      for (var k = 0; k < members.length; k++) {
+        decided[members[k]] = results[k];
+      }
     }
     if (scope is ContestScopeKey &&
         input.firstUpload == FirstUploadPhase.finish) {
@@ -315,6 +342,46 @@ class SyncAcceptorService {
                 m.entityId == scope.contestId &&
                 m.baseRevision == null,
           ));
+
+  /// Finalizes the re-flights of the contest in [scope] whose flights all
+  /// have an official score once [results] accepted a change to it.
+  ///
+  /// Scores reach the server officially in several ways (a generic score
+  /// mutation, a promotion, an automatic acceptance), and the service cannot
+  /// know which of them completed a re-flight, so it looks at the stored
+  /// state after the exchange. The automatic officialization finalizes too;
+  /// this step is the one that does not depend on it, so it also covers a
+  /// service built without it. It is not run for a first upload. Finalizing
+  /// accepts no score and is safe to repeat. A failure is logged only: the
+  /// changes are committed and the next exchange looks again.
+  Future<void> _finalizeReFlightsAfter(
+    SyncScopeKey scope,
+    List<MutationResult> results,
+  ) async {
+    if (scope is! ContestScopeKey) return;
+    if (!results.any((r) => r.outcome == MutationOutcome.accepted)) return;
+    try {
+      await ReFlightService(
+        _repository,
+        clock: _clock,
+        newId: _newId,
+      ).finalizeCompleted(
+        scope.contestId,
+        metadata: MutationMetadata(
+          clientMutationId: 'sync-re-flights/${_newId().value}',
+          authority: Authority.system,
+          clientTime: _clock(),
+        ),
+      );
+    } on Object catch (error, stackTrace) {
+      _logger.warning(
+        'Finalizing the re-flights of contest ${scope.contestId} after a '
+        'sync failed; the next exchange looks again',
+        error,
+        stackTrace,
+      );
+    }
+  }
 
   /// Recalculates the results of the contest in [scope] when [results]
   /// accepted a change to it. The changes are already committed, so a failure

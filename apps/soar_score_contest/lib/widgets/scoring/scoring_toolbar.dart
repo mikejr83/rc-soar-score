@@ -1,9 +1,16 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../services/scoring/scoring_controller.dart';
 import '../../services/workspace/next_step/next_step_text.dart';
+import '../../services/scoring/scoring_page_data.dart';
 import 'completeness_menu.dart';
+import 'group_name.dart';
+import 'menu_label.dart';
+import 're_flight_row_view.dart';
+import 'status_chips.dart';
+import '../../services/scoring/re_flight_link.dart';
 
 /// Round and group navigation on the left; on the right the group menu,
 /// Score check and one primary action that follows the state of the group.
@@ -16,6 +23,8 @@ class ScoringToolbar extends StatelessWidget {
     required this.onSaveAll,
     required this.onMarkAll,
     required this.onGroupHistory,
+    required this.onReFlyGroup,
+    required this.onCancelReFlight,
   });
 
   final ScoringController controller;
@@ -31,6 +40,12 @@ class ScoringToolbar extends StatelessWidget {
   /// Opens the history of every row in the group.
   final VoidCallback onGroupHistory;
 
+  /// Starts a re-flight of the whole group.
+  final VoidCallback onReFlyGroup;
+
+  /// Cancels the re-flight of the open re-flight group.
+  final ValueChanged<ReFlight> onCancelReFlight;
+
   @override
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
@@ -45,6 +60,23 @@ class ScoringToolbar extends StatelessWidget {
     final scheme = theme.colorScheme;
     final block = controller.block;
     final rows = controller.rows;
+    final reFlyBlock = round == null
+        ? null
+        : data.reFlyBlock(round, controller.group);
+    final reFlyNote = switch (reFlyBlock) {
+      null => null,
+      ReFlyBlock.contestCompleted => words.reFlyNoteCompleted,
+      ReFlyBlock.administrationLocked => words.reFlyNoteAdminLocked,
+      ReFlyBlock.locked => words.reFlyNoteLocked,
+      ReFlyBlock.notFlown => words.reFlyNoteNotFlown,
+      ReFlyBlock.allReFlown => words.reFlyNoteAllReFlown,
+      ReFlyBlock.scoresLocked => words.reFlyNoteScoresLocked,
+    };
+    String groupName(Round r, int g) => scoringGroupName(words, data, r, g);
+    final reGroup = round == null
+        ? null
+        : data.reFlightGroup(round, controller.group);
+    final cancelBlock = reGroup == null ? null : data.cancelBlock(reGroup);
 
     Widget step(IconData icon, String tip, VoidCallback? onTap, String key) =>
         IconButton(
@@ -133,10 +165,16 @@ class ScoringToolbar extends StatelessWidget {
         KeyedSubtree(
           key: const ValueKey('group-picker'),
           child: CompletenessMenu(
-            title: words.scoreToolbarGroupTitle(
-              NextStepText.group(controller.group),
-              groups.length,
-            ),
+            title: round == null
+                ? words.scoreToolbarGroupChoice('')
+                : data.reFlightGroup(round, controller.group) == null
+                ? words.scoreToolbarGroupTitle(
+                    NextStepText.group(controller.group),
+                    round.groupCount,
+                  )
+                : words.scoreToolbarGroupChoice(
+                    groupName(round, controller.group),
+                  ),
             trailing: words.scoreToolbarPilots(rows.length),
             completeness: round == null
                 ? data.roundCompleteness(rounds.first)
@@ -147,9 +185,17 @@ class ScoringToolbar extends StatelessWidget {
                 for (final g in groups)
                   PickerChoice(
                     value: g,
-                    label: words.scoreToolbarGroupChoice(NextStepText.group(g)),
+                    label: words.scoreToolbarGroupChoice(groupName(round, g)),
                     sub: words.scoreToolbarPilots(data.rowsOf(round, g).length),
                     completeness: data.groupCompleteness(round, g),
+                    nested: data.reFlightGroup(round, g) != null,
+                    chip: switch (data.reFlightGroup(round, g)) {
+                      null => null,
+                      final reFlight => ReFlightStatusChip(
+                        status: reFlight.status,
+                        dense: true,
+                      ),
+                    },
                   ),
             ],
             onSelected: (g) => onOpen(controller.round, g),
@@ -249,6 +295,8 @@ class ScoringToolbar extends StatelessWidget {
           onSelected: (value) {
             if (value == 'focus-order') controller.toggleFocusOrder();
             if (value == 'group-history') onGroupHistory();
+            if (value == 'refly-group') onReFlyGroup();
+            if (value == 'cancel-reflight') onCancelReFlight(reGroup!);
           },
           itemBuilder: (context) => [
             CheckedPopupMenuItem<String>(
@@ -264,13 +312,32 @@ class ScoringToolbar extends StatelessWidget {
             ),
             const PopupMenuDivider(),
             PopupMenuItem<String>(
-              enabled: false,
-              child: Text(words.scoreToolbarReflightGroup),
+              key: const ValueKey('menu-refly-group'),
+              value: 'refly-group',
+              enabled: round != null && reFlyBlock == null,
+              child: MenuLabel(
+                label: words.reFlyGroupMenu,
+                note: reFlyNote,
+                noteKey: const ValueKey('menu-refly-note'),
+                locked:
+                    reFlyBlock == ReFlyBlock.locked ||
+                    reFlyBlock == ReFlyBlock.scoresLocked,
+              ),
             ),
-            PopupMenuItem<String>(
-              enabled: false,
-              child: Text(words.scoreToolbarReflightRound),
-            ),
+            if (reGroup != null)
+              PopupMenuItem<String>(
+                key: const ValueKey('menu-cancel-reflight'),
+                value: 'cancel-reflight',
+                enabled: cancelBlock == null,
+                child: MenuLabel(
+                  label: words.reFlyCancelMenu,
+                  note: cancelReFlightNote(words, cancelBlock),
+                  noteKey: const ValueKey('menu-cancel-reflight-note'),
+                  locked:
+                      cancelBlock == CancelReFlightBlock.locked ||
+                      cancelBlock == CancelReFlightBlock.scoreLocked,
+                ),
+              ),
           ],
         ),
         if (controller.waitingCount > 0)

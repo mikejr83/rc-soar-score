@@ -13,6 +13,7 @@ MatrixPageData workspaceData({
   bool withConfiguration = true,
   List<ContestParticipation>? participations,
   Map<String, Object?> core = const {},
+  List<ReFlight> reFlights = const [],
 }) => MatrixPageData(
   contest: matrixContest(state: state),
   configuration: withConfiguration ? matrixConfiguration(core) : null,
@@ -21,6 +22,7 @@ MatrixPageData workspaceData({
   teams: const [],
   memberships: const [],
   matrix: matrix ?? CurrentMatrix(),
+  reFlights: reFlights,
 );
 
 /// A score slot for [assignment]; official when [setAt] is given.

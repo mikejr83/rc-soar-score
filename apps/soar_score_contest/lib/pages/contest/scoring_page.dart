@@ -16,19 +16,28 @@ import '../../services/scoring/score_preview.dart';
 import '../../services/scoring/scoring_controller.dart';
 import '../../services/scoring/scoring_row.dart';
 import '../../services/sync/app_sync.dart';
+import '../../services/workspace/next_step/next_step_text.dart';
 import '../../widgets/contest_scope.dart';
 import '../../widgets/page_states/page_states.dart';
 import '../../services/scoring/retire_impact.dart';
+import '../../widgets/scoring/group_name.dart';
 import '../../widgets/scoring/penalty_removal_dialog.dart';
 import '../../widgets/scoring/retire_pilot_dialog.dart';
 import '../../widgets/scoring/score_check_panel.dart';
 import '../../widgets/scoring/scoring_refresh_failed_banner.dart';
+import '../../widgets/scoring/re_flight_detail_dialog.dart';
 import '../../widgets/scoring/score_history_dialog.dart';
+import '../../services/scoring/re_flight_row.dart';
 import '../../widgets/scoring/score_grid_columns.dart';
 import '../../widgets/scoring/score_row_tile.dart';
 import '../../widgets/scoring/scoring_context_strip.dart';
 import '../../widgets/scoring/scoring_toolbar.dart';
 import '../../widgets/scoring/confirm_zeros_dialog.dart';
+import '../../widgets/scoring/re_flight_row_view.dart';
+import '../../widgets/scoring/refly_cancel_dialog.dart';
+import '../../widgets/scoring/refly_existing_dialog.dart';
+import '../../widgets/scoring/refly_group_dialog.dart';
+import '../../widgets/scoring/refly_move_dialog.dart';
 import '../../widgets/scoring/unsaved_edits_dialog.dart';
 import '../../widgets/unsaved_changes_guard.dart';
 import '../../widgets/sync/reload_on_sync.dart';
@@ -105,7 +114,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     )..addListener(_changed);
     widget.guard?.attach(
       _confirmLeave,
-      hasChanges: () => _controller?.hasUnsaved ?? false,
+      hasChanges: () => _moving || (_controller?.hasUnsaved ?? false),
     );
     _controller!.load();
   }
@@ -233,8 +242,24 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     }
   }
 
+  /// Whether a re-flight move waits for its answer.
+  bool _moving = false;
+
+  /// Whether a cancellation waits for its answer.
+  bool _cancelling = false;
+
   Future<bool> _confirmLeave() async {
     if (_controller == null || !mounted) return true;
+    // The director has to learn whether the re-flight was cancelled.
+    if (_cancelling) {
+      _say(AppLocalizations.of(context).reFlyCancelPending);
+      return false;
+    }
+    // The director has to learn whether the pilot was moved.
+    if (_moving) {
+      _say(AppLocalizations.of(context).reFlyStillMoving);
+      return false;
+    }
     return _resolveUnsaved();
   }
 
@@ -249,6 +274,121 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     // The route builds the page again with the new query; open now too so
     // the group changes even where the query is unchanged on rebuild.
     await c.open(round, group);
+  }
+
+  Future<void> _reFlyGroup() async {
+    final c = _controller!;
+    final round = c.round;
+    final group = c.group;
+    final answer = await askReFlyGroup(context);
+    if (answer == null || !mounted) return;
+    // The route's onExit asks about unsaved rows before the page changes.
+    context.go(switch (answer) {
+      ReFlyGroupAnswer.wholeGroup => contestReFlightPath(
+        widget.contestId,
+        round,
+        group,
+      ),
+      ReFlyGroupAnswer.drawnGroup => contestReFlightDrawPath(
+        widget.contestId,
+        round,
+        group,
+      ),
+    });
+  }
+
+  /// Awards the pilot of [row] a re-flight: in another group of the round,
+  /// which then opens, or in a drawn group, on its own page.
+  Future<void> _selectReFlight(ScoringRow row) async {
+    final c = _controller!;
+    // The page changes group afterwards, so typed rows are settled first.
+    if (!await _resolveUnsaved() || !mounted) return;
+    final data = c.data!;
+    final round = data.roundByOrdinal(c.round)!;
+    final route = await askReFlyExistingGroup(
+      context,
+      client: c.client,
+      contestId: data.contest.id,
+      assignmentId: row.id,
+    );
+    if (route == null || !mounted) return;
+    if (route == ReFlightRoute.drawnGroup) {
+      context.go(
+        contestReFlightDrawPath(
+          widget.contestId,
+          c.round,
+          c.group,
+          pilot: row.assignment.contestParticipationId.value,
+        ),
+      );
+      return;
+    }
+    final result = await showReFlightMoveDialog(
+      context,
+      client: c.client,
+      data: data,
+      round: round,
+      row: row,
+      onPending: (pending) => _moving = pending,
+    );
+    if (result == null || !mounted) return;
+    await c.refresh();
+    final moved = result.reFlight;
+    if (moved == null || !mounted) return;
+    await _go(round.ordinal, moved.flownGroup);
+    if (!mounted) return;
+    _say(
+      AppLocalizations.of(context)
+          .reFlyMoveDone(row.pilot.name, NextStepText.group(moved.flownGroup)),
+    );
+  }
+
+  /// Cancels [reFlight] after asking. A cancelled re-flight group disappears,
+  /// so the page moves to the group it was flown from.
+  Future<void> _cancelReFlight(ReFlight reFlight) async {
+    final c = _controller!;
+    // The rows of the re-flight go, so typed rows are settled first.
+    if (!await _resolveUnsaved() || !mounted) return;
+    final data = c.data!;
+    final round = data.roundByOrdinal(c.round)!;
+    final words = AppLocalizations.of(context);
+    final moved = reFlight.type == ReFlightType.moveToGroup;
+    final name = words.reFlightDetailLine(
+      NextStepText.group(reFlight.sourceGroup),
+      reFlight.sequence,
+    );
+    final pilot = data.matrix.assignments
+        .where((a) => a.reFlightId == reFlight.id)
+        .map((a) => data.base.pilots[a.contestParticipationId]?.name)
+        .firstOrNull;
+    final cancelled = await showReFlightCancelDialog(
+      context,
+      client: c.client,
+      reFlight: reFlight,
+      body: moved
+          ? words.reFlyCancelMoveBody(
+              pilot ?? '',
+              NextStepText.group(reFlight.flownGroup),
+            )
+          : words.reFlyCancelGroupBody(name),
+      onPending: (pending) => _cancelling = pending,
+    );
+    if (cancelled == null || !mounted) return;
+    final leave = cancelled && !moved && c.group == reFlight.flownGroup;
+    await c.refresh();
+    if (!cancelled || !mounted) return;
+    if (leave) {
+      context.go(
+        contestScoringPath(
+          widget.contestId,
+          round: round.ordinal,
+          group: reFlight.sourceGroup,
+        ),
+      );
+      await c.open(round.ordinal, reFlight.sourceGroup);
+      if (!mounted) return;
+    }
+    _say(words.reFlyCancelDone(name));
   }
 
   Future<void> _save(ScoringRow row) async {
@@ -402,6 +542,20 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
         ].where((h) => h.entries.isNotEmpty).toList(),
         landings: c.data!.landings,
         zoneId: c.data!.contest.timezone,
+      ),
+    );
+  }
+
+  Future<void> _showReFlightDetails(ScoringRow row) {
+    final c = _controller!;
+    final round = c.roundResults;
+    if (round == null) return Future.value();
+    return showDialog<void>(
+      context: context,
+      builder: (context) => ReFlightDetailDialog(
+        pilot: row.pilot.name,
+        detail: ReFlightDetail.of(round, row.assignment.contestParticipationId),
+        decimals: c.data!.base.options?.decimalPlaces ?? 1,
       ),
     );
   }
@@ -662,6 +816,8 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
                     onSaveAll: _saveAll,
                     onMarkAll: _markAll,
                     onGroupHistory: _showGroupHistory,
+                    onReFlyGroup: _reFlyGroup,
+                    onCancelReFlight: _cancelReFlight,
                   ),
                   ScoringContextStrip(controller: c),
                 ],
@@ -801,6 +957,29 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
       findings: c.check?.of(row.id.value).toList() ?? const [],
       theirs: save.kind == RowSaveKind.stale ? c.theirsOf(row.id) : null,
       retireBlocked: c.retireBlocked,
+      reFlyBlocked: data.reFlyRowBlock(
+        data.roundByOrdinal(c.round)!,
+        c.group,
+        row,
+      ),
+      movedFrom: switch (data.movedFrom(row.assignment)) {
+        null => null,
+        final source => scoringGroupName(
+          AppLocalizations.of(context),
+          data,
+          data.roundByOrdinal(c.round)!,
+          source.group,
+        ),
+      },
+      reFlight: ReFlightRowView.of(
+        words: AppLocalizations.of(context),
+        data: data,
+        round: data.roundByOrdinal(c.round)!,
+        row: row,
+        results: c.roundResults,
+        onGo: (group) => _go(c.round, group),
+        onCancel: _cancelReFlight,
+      ),
       markSkip: row.isAutomaticUnconfirmed
           ? c.confirmAutomaticSkip(row)
           : c.markOfficialSkip(row),
@@ -818,6 +997,10 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
         onDiscard: () => _discardScore(row),
         onRetire: () => _retire(row),
         onReinstate: () => _reinstate(row),
+        onSelectReFlight: () => _selectReFlight(row),
+        onReFlightDetails: row.reFlight == null
+            ? null
+            : () => _showReFlightDetails(row),
       ),
     );
   }

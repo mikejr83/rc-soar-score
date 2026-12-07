@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soar_score_api/soar_score_api.dart';
+import 'package:soar_score_data/soar_score_data.dart' show SoarScoreDatabase;
 import 'package:soar_score_core/soar_score_core.dart'
     show
         AdminLock,
@@ -17,7 +18,6 @@ import 'package:soar_score_core/soar_score_core.dart'
         SystemLandingTables,
         SystemRoles;
 import 'package:soar_score_contest/server/embedded_server.dart';
-import 'package:soar_score_data/soar_score_data.dart' show SoarScoreDatabase;
 
 void main() {
   late Directory tempDir;

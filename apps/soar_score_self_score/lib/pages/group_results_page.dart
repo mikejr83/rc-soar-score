@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import '../data/self_score_scope.dart';
 import '../models/group_results.dart';
 import '../l10n/app_localizations.dart';
+import '../l10n/re_flight_labels.dart';
+import '../models/pilot_round.dart';
 import '../router.dart';
 import '../widgets/group_result_tile.dart';
 import '../widgets/loadable_scaffold.dart';
@@ -18,6 +20,7 @@ class GroupResultsPage extends StatelessWidget {
     required this.contestId,
     required this.pilotId,
     required this.roundId,
+    this.flight,
     this.now,
     super.key,
   });
@@ -25,6 +28,10 @@ class GroupResultsPage extends StatelessWidget {
   final String contestId;
   final String pilotId;
   final String roundId;
+
+  /// The flight of the round whose group is shown: 1 is the original, a
+  /// re-flight is higher. Null shows the group of the flight that counts.
+  final int? flight;
   final DateTime Function()? now;
 
   @override
@@ -44,10 +51,15 @@ class GroupResultsPage extends StatelessWidget {
         contestId,
         pilotId,
         int.tryParse(roundId) ?? 0,
+        flight: flight,
       ),
-      reloadKey: (repository, contestId, pilotId, roundId),
+      reloadKey: (repository, contestId, pilotId, roundId, flight),
       appBar: (context, data) => SelfScoreAppBar(
-        title: data == null ? 'Group results' : 'Group ${data.group} results',
+        title: data == null
+            ? 'Group results'
+            : data.isReFlightGroup
+            ? '${AppLocalizations.of(context).reFlightGroupHeading(data.sourceGroup!, data.reFlightNumber!)} results'
+            : 'Group ${data.group} results',
         contextLine: data == null
             ? null
             : '${data.contestName} · Round ${data.round}',
@@ -148,6 +160,15 @@ class GroupResultsPage extends StatelessWidget {
               ],
             ),
           ),
+          if (data.hasIndicators) ...[
+            const SizedBox(height: 16),
+            for (final indicator in RoundIndicator.values)
+              if (data.rows.any((row) => row.indicator == indicator))
+                Text(
+                  AppLocalizations.of(context).indicatorLegend(indicator),
+                  style: theme.textTheme.bodySmall?.copyWith(color: muted),
+                ),
+          ],
           const SizedBox(height: 16),
           if (data.preliminary)
             PreliminaryNote(

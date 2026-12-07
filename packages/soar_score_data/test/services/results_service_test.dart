@@ -119,7 +119,7 @@ void _tests(Backend backend) {
           closeTo(raw[i] / 540 * 1000, 0.05),
           reason: 'pilot $i',
         );
-        expect(standing.calculationVersion, 'f5j-1');
+        expect(standing.calculationVersion, 'f5j-2');
       }
       expect([for (final s in read.standings) s.place], [1, 2, 3, 4]);
     });
@@ -189,6 +189,12 @@ void _tests(Backend backend) {
       ))!;
       final config = (await repository.contestConfigurationRevisionRepository
           .latestForContest(contestId))!;
+      // A re-flight is flown in a group of its own, after the round's groups.
+      final reFlightGroup =
+          (await repository.matrixAssignmentRepository.listLiveForRound(
+            source.scheduledRoundId,
+          )).map((a) => a.group).reduce((a, b) => a > b ? a : b) +
+          1;
       core.MutationMetadata metadata(String id) => core.MutationMetadata(
         clientMutationId: id,
         authority: core.Authority.director,
@@ -202,12 +208,12 @@ void _tests(Backend backend) {
           creditedRoundId: source.creditedRoundId,
           sourceRoundId: source.scheduledRoundId,
           sourceGroup: source.group,
-          type: core.ReFlightType.moveToGroup,
+          type: core.ReFlightType.reflyEntireGroup,
           sequence: 1,
           status: core.ReFlightStatus.readyToFly,
           reason: 'Interference',
           scheduledRoundId: source.scheduledRoundId,
-          flownGroup: source.group,
+          flownGroup: reFlightGroup,
           configRevisionId: config.id,
           createdBy: actor,
           createdAt: now,
@@ -223,7 +229,7 @@ void _tests(Backend backend) {
         contestParticipationId: source.contestParticipationId,
         scheduledRoundId: source.scheduledRoundId,
         creditedRoundId: source.creditedRoundId,
-        group: source.group,
+        group: reFlightGroup,
         flightSequence: 2,
         assignmentType: core.AssignmentType.reflight,
         sourceAssignmentId: source.id,
@@ -245,13 +251,28 @@ void _tests(Backend backend) {
         ),
         metadata: metadata('reflight-slot'),
       );
+      // The pilot claims the re-flight, so its score replaces the original.
+      await repository.reFlightParticipantRepository.save(
+        core.ReFlightParticipant(
+          id: core.Id.create(),
+          contestId: contestId,
+          reFlightId: reflight.id,
+          contestParticipationId: source.contestParticipationId,
+          role: core.ReFlightParticipantRole.awarded,
+          drawPosition: 1,
+          assignmentId: flight.id,
+        ),
+        metadata: metadata('reflight-claim'),
+      );
       await enter(MatrixSlot(flight.id, source.contestParticipationId), 500);
       await results.recalculate(contestId);
       final before = await results.round(contestId, 1);
       expect(
         before.flights
             .singleWhere(
-              (f) => f.participationId == source.contestParticipationId,
+              (f) =>
+                  f.participationId == source.contestParticipationId &&
+                  f.result.isSelected,
             )
             .result
             .rawPoints,
@@ -274,7 +295,9 @@ void _tests(Backend backend) {
       expect(
         round.flights
             .singleWhere(
-              (f) => f.participationId == source.contestParticipationId,
+              (f) =>
+                  f.participationId == source.contestParticipationId &&
+                  f.result.isSelected,
             )
             .result
             .rawPoints,

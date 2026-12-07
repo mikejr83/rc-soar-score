@@ -27,6 +27,9 @@ class ParticipantGroupRowDto {
     this.roundScore,
     this.zeroReason,
     this.reviewPending = false,
+    this.counts = true,
+    this.indicator,
+    this.reFlightGranted = false,
   });
 
   factory ParticipantGroupRowDto.fromJson(Map<String, dynamic> json) =>
@@ -54,6 +57,17 @@ class ParticipantGroupRowDto {
   final String? zeroReason;
   final bool reviewPending;
 
+  /// False when the pilot's round score is another flight of the round, so
+  /// this flight is struck through and greyed.
+  final bool counts;
+
+  /// The footer indicator of the round score, when a re-flight is involved.
+  final ParticipantRoundIndicator? indicator;
+
+  /// The pilot claimed a re-flight of this flight: the row reads "Re-Flight
+  /// granted to pilot" in place of the score pieces.
+  final bool reFlightGranted;
+
   Map<String, dynamic> toJson() => _$ParticipantGroupRowDtoToJson(this);
 }
 
@@ -73,6 +87,9 @@ class ParticipantGroupResultsDto {
     required this.rows,
     this.pendingReviewAffectsPlacement = false,
     this.scoresBecomeOfficial,
+    this.flight = 1,
+    this.reFlightNumber,
+    this.sourceGroup,
   });
 
   factory ParticipantGroupResultsDto.fromJson(Map<String, dynamic> json) =>
@@ -95,6 +112,14 @@ class ParticipantGroupResultsDto {
   /// a rule this client does not know.
   @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
   final OfficializationMode? scoresBecomeOfficial;
+
+  /// The flight of the pilot (1 for the original) whose group this is.
+  final int flight;
+
+  /// Set when the group is a group of its own of a draw or whole-group
+  /// re-flight: its heading reads "Group {sourceGroup} Re-Flight {number}".
+  final int? reFlightNumber;
+  final String? sourceGroup;
 
   Map<String, dynamic> toJson() => _$ParticipantGroupResultsDtoToJson(this);
 }

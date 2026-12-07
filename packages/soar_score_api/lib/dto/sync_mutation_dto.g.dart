@@ -45,6 +45,13 @@ SyncMutationDto _$SyncMutationDtoFromJson(Map<String, dynamic> json) =>
               const IdConverter().fromJson,
             ),
           ),
+          aggregateId: $checkedConvert(
+            'aggregate_id',
+            (v) => _$JsonConverterFromJson<String, Id>(
+              v,
+              const IdConverter().fromJson,
+            ),
+          ),
         );
         return val;
       },
@@ -55,6 +62,7 @@ SyncMutationDto _$SyncMutationDtoFromJson(Map<String, dynamic> json) =>
         'clientTime': 'client_time',
         'baseRevision': 'base_revision',
         'dependsOnMutationId': 'depends_on_mutation_id',
+        'aggregateId': 'aggregate_id',
       },
     );
 
@@ -69,6 +77,10 @@ Map<String, dynamic> _$SyncMutationDtoToJson(SyncMutationDto instance) =>
       'client_time': instance.clientTime.toIso8601String(),
       'depends_on_mutation_id': _$JsonConverterToJson<String, Id>(
         instance.dependsOnMutationId,
+        const IdConverter().toJson,
+      ),
+      'aggregate_id': _$JsonConverterToJson<String, Id>(
+        instance.aggregateId,
         const IdConverter().toJson,
       ),
       'payload': instance.payload,

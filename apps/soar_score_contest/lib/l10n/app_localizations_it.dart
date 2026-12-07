@@ -12,6 +12,16 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
+  String matrixReFlightGroupLabel(String letter, int number) {
+    return 'Gruppo $letter, rivolo $number';
+  }
+
+  @override
+  String matrixReFlightGroupName(String letter, int number) {
+    return '$letter, rivolo $number';
+  }
+
+  @override
   String get aboutHeading => 'Informazioni';
 
   @override
@@ -4952,6 +4962,761 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get reFlightDetailClaimed => 'Re-volo richiesto';
+
+  @override
+  String get reFlightDetailCounts => 'Conta per la manche';
+
+  @override
+  String get reFlightDetailFlightsHeading => 'Voli di questa manche';
+
+  @override
+  String reFlightDetailLine(String source, int number) {
+    return 'Gruppo $source, Re-volo $number';
+  }
+
+  @override
+  String get reFlightDetailNoFlights =>
+      'Nessun volo di questo pilota ha ancora un risultato.';
+
+  @override
+  String get reFlightDetailNotClaimed => 'Non ha richiesto il re-volo';
+
+  @override
+  String get reFlightDetailNotCounted => 'Non conta';
+
+  @override
+  String reFlightDetailOriginalFlight(String group) {
+    return 'Gruppo $group, volo originale';
+  }
+
+  @override
+  String get reFlightDetailPilotClaimed => 'A questo pilota è stato concesso';
+
+  @override
+  String reFlightDetailReFlight(String group) {
+    return 'Gruppo $group, re-volo';
+  }
+
+  @override
+  String get reFlightDetailReFlightsHeading => 'Re-voli di questa manche';
+
+  @override
+  String reFlightDetailScore(String score) {
+    return '$score nel proprio gruppo';
+  }
+
+  @override
+  String reFlightDetailTitle(int round, String pilot) {
+    return 'Risultato della manche $round, $pilot';
+  }
+
+  @override
+  String reFlightGroupName(String source, int number) {
+    return '$source, Re-Flight $number';
+  }
+
+  @override
+  String get reFlightStatusCancelled => 'annullato';
+
+  @override
+  String get reFlightStatusFinalized => 'volato';
+
+  @override
+  String get reFlightStatusPending => 'in fase di organizzazione';
+
+  @override
+  String get reFlightStatusReady => 'pronto per il volo';
+
+  @override
+  String reFlightTypeMoveToGroup(String group) {
+    return 'spostato nel Gruppo $group';
+  }
+
+  @override
+  String reFlightTypeRandomDraw(String group) {
+    return 'sorteggio casuale, volato come Gruppo $group';
+  }
+
+  @override
+  String reFlightTypeReflyGroup(String group) {
+    return 'intero gruppo rivolato come Gruppo $group';
+  }
+
+  @override
+  String get reFlyAlreadyNote => 'Già ripetuto da questo gruppo';
+
+  @override
+  String get reFlyBack => 'Torna al punteggio';
+
+  @override
+  String reFlyBandBetterText(String pilot, String name, int round) {
+    return '$pilot vola anche in $name. Il migliore dei due punteggi è il punteggio della manche $round.';
+  }
+
+  @override
+  String get reFlyBandBetterTitle => 'Il migliore di due voli';
+
+  @override
+  String get reFlyBandCounts => 'Conta';
+
+  @override
+  String reFlyBandFlightText(String pilot, int round, String other) {
+    return 'Questo volo è il punteggio di $pilot per la manche $round. Il volo di $other non conta.';
+  }
+
+  @override
+  String reFlyBandGo(String name) {
+    return 'Vai a $name';
+  }
+
+  @override
+  String get reFlyBandGrantedTitle => 'Ripetizione concessa';
+
+  @override
+  String get reFlyBandNotCounted => 'Non conta';
+
+  @override
+  String get reFlyBandNotFlown => 'Non ancora volato';
+
+  @override
+  String reFlyBandOriginalText(
+    String pilot,
+    String where,
+    int round,
+    String here,
+  ) {
+    return '$pilot vola di nuovo in $where. Quel volo è il punteggio della manche $round; questo volo di $here non conta.';
+  }
+
+  @override
+  String get reFlyBandWaiting => 'In attesa';
+
+  @override
+  String get reFlyBlockedNoGrant =>
+      'Attiva \'Ripetizione concessa\' per almeno un pilota.';
+
+  @override
+  String get reFlyBlockedNoReason => 'Inserisci un motivo.';
+
+  @override
+  String get reFlyCancelConfirm => 'Annulla ripetizione';
+
+  @override
+  String reFlyCancelDone(String name) {
+    return '$name annullata. Contano i punteggi originali.';
+  }
+
+  @override
+  String get reFlyCancelFailedTitle => 'La ripetizione non è stata annullata';
+
+  @override
+  String reFlyCancelGroupBody(String name) {
+    return '$name viene annullata e il gruppo scompare. Torna a contare il punteggio originale di ogni pilota. L’annullamento resta nella cronologia.';
+  }
+
+  @override
+  String get reFlyCancelKeep => 'Mantieni ripetizione';
+
+  @override
+  String get reFlyCancelMenu => 'Annulla ripetizione…';
+
+  @override
+  String reFlyCancelMoveBody(String pilot, String group) {
+    return 'Lo spostamento di $pilot nel gruppo $group viene annullato e quel volo scompare. Torna a contare il volo originale. L’annullamento resta nella cronologia.';
+  }
+
+  @override
+  String get reFlyCancelNoteFinalized =>
+      'Le ripetizioni concluse non si possono annullare qui';
+
+  @override
+  String get reFlyCancelNoteFollowUp =>
+      'Segue una ripetizione successiva. Annulla prima quella';
+
+  @override
+  String get reFlyCancelNoteScores =>
+      'In questa ripetizione ci sono punteggi inseriti';
+
+  @override
+  String get reFlyCancelPending => 'Annullamento della ripetizione in corso.';
+
+  @override
+  String get reFlyCancelReason => 'Ripetizione annullata';
+
+  @override
+  String get reFlyCancelTitle => 'Annullare questa ripetizione?';
+
+  @override
+  String get reFlyChipFinalized => 'Conclusa';
+
+  @override
+  String get reFlyChipPending => 'In preparazione';
+
+  @override
+  String get reFlyChipReady => 'Pronta al volo';
+
+  @override
+  String get reFlyCountsSemantic => 'Conta come punteggio della manche';
+
+  @override
+  String get reFlyCreate => 'Crea gruppo';
+
+  @override
+  String reFlyCreated(String group) {
+    return '$group creato. È pronto per volare.';
+  }
+
+  @override
+  String get reFlyDialogBody =>
+      'È possibile eseguire una ripetizione di questo gruppo con la partecipazione attuale. I punteggi originali vengono mantenuti e il punteggio finale della manche per il pilota sarà il migliore dei due. I punteggi non inseriti verranno conteggiati come zero. Selezionare \'No\' se si deve eseguire una ripetizione con sorteggio casuale. Selezionare il pulsante \'Annulla\' e usare il menu azioni sulla riga di un pilota per spostare singoli piloti in un gruppo successivo.';
+
+  @override
+  String get reFlyDialogNo => 'No';
+
+  @override
+  String get reFlyDialogTitle => 'Ripetere l\'intero gruppo?';
+
+  @override
+  String get reFlyDialogYes => 'Sì';
+
+  @override
+  String get reFlyDrawAccepts => 'Accetta';
+
+  @override
+  String reFlyDrawAddedRandom(String name) {
+    return '$name aggiunto a caso. Scegli Accetta o Rifiuta.';
+  }
+
+  @override
+  String reFlyDrawAddedSearch(String name) {
+    return '$name aggiunto, Ripetizione concessa.';
+  }
+
+  @override
+  String reFlyDrawBlockedChoice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count piloti devono fare una scelta.',
+      one: '1 pilota deve fare una scelta.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reFlyDrawBlockedDeviation => 'Spunta prima “Lo capisco”.';
+
+  @override
+  String get reFlyDrawBlockedGrant =>
+      'Segna almeno un pilota come Ripetizione concessa.';
+
+  @override
+  String reFlyDrawBlockedPilot(String name, String reason) {
+    return '$name: $reason';
+  }
+
+  @override
+  String get reFlyDrawBlockedSmall => 'Conferma il gruppo più piccolo.';
+
+  @override
+  String get reFlyDrawBlockedTwo => 'Aggiungi almeno 2 piloti.';
+
+  @override
+  String get reFlyDrawCannotGrant => 'Non può essere concessa una ripetizione';
+
+  @override
+  String reFlyDrawChoiceFor(String name) {
+    return 'Scelta per $name';
+  }
+
+  @override
+  String reFlyDrawCount(int count, int size) {
+    return '$count di $size posti occupati';
+  }
+
+  @override
+  String reFlyDrawDeclinedCount(int count) {
+    return '$count rifiutati, non conteggiati';
+  }
+
+  @override
+  String get reFlyDrawDeclines => 'Rifiuta';
+
+  @override
+  String reFlyDrawDevBody(String name, String group) {
+    return 'Anche spostare $name nel Gruppo $group concederebbe una ripetizione in questa manche, senza estrarre altri piloti.';
+  }
+
+  @override
+  String get reFlyDrawDevConfirm =>
+      'Lo capisco, crea un gruppo di ripetizione invece';
+
+  @override
+  String get reFlyDrawDevTitle => 'Spostare il pilota era l\'opzione preferita';
+
+  @override
+  String get reFlyDrawEmptyBody =>
+      'Trova ciascuno di loro sopra. Quindi usa Aggiungi casuale per completare il gruppo con piloti estratti a caso.';
+
+  @override
+  String get reFlyDrawEmptyTitle =>
+      'Aggiungi i piloti a cui è stata concessa una ripetizione';
+
+  @override
+  String reFlyDrawEyebrow(int round) {
+    return 'Manche $round · Ripetizione per sorteggio';
+  }
+
+  @override
+  String reFlyDrawFailedBody(String reason) {
+    return '$reason Niente è stato salvato e il tuo gruppo è stato mantenuto qui. Verificalo e riprova.';
+  }
+
+  @override
+  String get reFlyDrawFull => 'Il gruppo è pieno';
+
+  @override
+  String get reFlyDrawHowRandom => 'Aggiunto a caso';
+
+  @override
+  String get reFlyDrawHowRow => 'Dal menu della riga';
+
+  @override
+  String get reFlyDrawHowSearch => 'Aggiunto tramite ricerca';
+
+  @override
+  String reFlyDrawIntro(int round) {
+    return 'Aggiungi i piloti a cui è stata concessa una ripetizione, quindi completa il gruppo con piloti estratti a sorte. Chi ha la ripetizione concessa ottiene il risultato della ripetizione; gli altri mantengono il migliore dei due punteggi. Il gruppo viene aggiunto alla fine della manche $round.';
+  }
+
+  @override
+  String get reFlyDrawLarger => 'Gruppo più grande';
+
+  @override
+  String get reFlyDrawListTitle => 'Piloti in questa ripetizione';
+
+  @override
+  String get reFlyDrawListed => 'Già elencato';
+
+  @override
+  String get reFlyDrawMinNone =>
+      'Un gruppo di ripetizione richiede almeno 2 piloti.';
+
+  @override
+  String get reFlyDrawMinOne =>
+      'Un gruppo di ripetizione richiede almeno 2 piloti. Aggiungine uno in più o usa Aggiungi casuale.';
+
+  @override
+  String get reFlyDrawMixed =>
+      'Vola in una ripetizione diversa da quella dei piloti già scelti';
+
+  @override
+  String reFlyDrawNoMatch(String query) {
+    return 'Nessun pilota corrisponde a “$query”.';
+  }
+
+  @override
+  String get reFlyDrawNotFlying => 'Non vola in questa manche';
+
+  @override
+  String get reFlyDrawNoteChoose =>
+      'Scegli Accetta o Rifiuta per questo pilota.';
+
+  @override
+  String get reFlyDrawNoteDeclined =>
+      'Rifiutato. Resta elencato, non conta per la dimensione del gruppo e Aggiungi casuale non selezionerà più questo pilota.';
+
+  @override
+  String get reFlyDrawOfflineBody =>
+      'Puoi comunque creare il gruppo. Viene salvato su questo dispositivo e sincronizzato quando sei di nuovo online.';
+
+  @override
+  String get reFlyDrawOfflineTitle => 'Sei offline';
+
+  @override
+  String reFlyDrawOriginal(String group) {
+    return 'Gruppo originale: Gruppo $group';
+  }
+
+  @override
+  String get reFlyDrawOtherDraw =>
+      'Un altro sorteggio per questo pilota è in corso';
+
+  @override
+  String get reFlyDrawOverBody =>
+      'Gli altri piloti sono ritirati, già elencati o compagni di squadra di piloti già elencati.';
+
+  @override
+  String reFlyDrawOverTitle(int count) {
+    return 'Solo $count piloti possono volare in questo gruppo.';
+  }
+
+  @override
+  String get reFlyDrawRandom => 'Aggiungi casuale';
+
+  @override
+  String get reFlyDrawRandomFull =>
+      'Il gruppo è pieno. Rimuovi un pilota o ingrandisci il gruppo per aggiungerne altri.';
+
+  @override
+  String get reFlyDrawRandomHelp =>
+      'Aggiunge un pilota alla volta, estratto tra i piloti non presenti in questo gruppo. Non seleziona mai piloti ritirati, compagni di squadra di piloti già elencati o chi ha rifiutato.';
+
+  @override
+  String get reFlyDrawRandomNone => 'Non ci sono più piloti da estrarre.';
+
+  @override
+  String get reFlyDrawRedrawBody =>
+      'I piloti estraibili sono cambiati. Quelli aggiunti a caso sono stati rimossi, tranne chi ha la ripetizione concessa o ha rifiutato. Usa di nuovo Aggiungi casuale.';
+
+  @override
+  String get reFlyDrawRedrawTitle =>
+      'I piloti estratti a caso sono stati rimossi';
+
+  @override
+  String reFlyDrawRemove(String name) {
+    return 'Rimuovi $name';
+  }
+
+  @override
+  String reFlyDrawRemoved(String name) {
+    return '$name rimosso.';
+  }
+
+  @override
+  String get reFlyDrawRetired => 'Ritirato';
+
+  @override
+  String get reFlyDrawSearchHint => 'Trova un pilota per nome o numero';
+
+  @override
+  String get reFlyDrawSearchLabel =>
+      'Trova un pilota a cui concedere una ripetizione';
+
+  @override
+  String reFlyDrawShortTitle(int count, int size) {
+    return '$count posti su $size sono occupati.';
+  }
+
+  @override
+  String get reFlyDrawShow => 'Mostra';
+
+  @override
+  String reFlyDrawSizeHelp(int round, int median, int max) {
+    return 'Mediana della manche $round: $median · la competizione consente fino a $max';
+  }
+
+  @override
+  String get reFlyDrawSizeLabel => 'Dimensione del gruppo';
+
+  @override
+  String reFlyDrawSizeNote(int recommended, int size) {
+    return 'La dimensione del gruppo della disciplina è $recommended. Questo gruppo di ripetizione avrà $size posti.';
+  }
+
+  @override
+  String reFlyDrawSmallConfirm(int count, int size) {
+    return 'Crea un gruppo di $count invece di $size';
+  }
+
+  @override
+  String reFlyDrawSmallTitle(int count, int recommended) {
+    return 'Questo gruppo avrà $count piloti, meno della dimensione del gruppo di $recommended.';
+  }
+
+  @override
+  String get reFlyDrawSmaller => 'Gruppo più piccolo';
+
+  @override
+  String reFlyDrawTeammate(String names) {
+    return 'Compagno di squadra di $names';
+  }
+
+  @override
+  String get reFlyEarlierBody =>
+      'Un tentativo precedente ha raggiunto il server. Le modifiche successive non sono state salvate. Controlla il gruppo nella pagina dei punteggi.';
+
+  @override
+  String get reFlyEarlierOpen => 'Apri il gruppo';
+
+  @override
+  String get reFlyEarlierTitle => 'Il gruppo è già stato creato';
+
+  @override
+  String get reFlyEarlierUnreadBody =>
+      'Un tentativo precedente ha raggiunto il server e le modifiche successive non sono state salvate. Non è ancora stato possibile leggere il gruppo. Riprova.';
+
+  @override
+  String get reFlyExistingBody =>
+      'Questo pilota deve ricevere una ripetizione in un gruppo imminente? Seleziona \'No\' se il pilota deve ricevere una ripetizione in un gruppo formato tramite sorteggio casuale.';
+
+  @override
+  String get reFlyExistingTitle => 'Ripetere in un gruppo esistente?';
+
+  @override
+  String reFlyFailedBody(String reason) {
+    return '$reason Niente è stato salvato. Ricarica la pagina di punteggio per vedere gli ultimi punteggi, poi riprova.';
+  }
+
+  @override
+  String get reFlyFailedTitle => 'Il gruppo di ripetizione non è stato creato';
+
+  @override
+  String reFlyGrantedCount(int granted, int total) {
+    return '$granted di $total Ripetizione concessa';
+  }
+
+  @override
+  String get reFlyGrantedLabel => 'Ripetizione concessa';
+
+  @override
+  String reFlyGrantedSemantic(String pilot) {
+    return 'Ripetizione concessa a $pilot';
+  }
+
+  @override
+  String get reFlyGroupMenu => 'Ripeti gruppo…';
+
+  @override
+  String get reFlyKeepEditing => 'Continua a modificare';
+
+  @override
+  String get reFlyLeave => 'Lascia';
+
+  @override
+  String get reFlyLeaveBody => 'Le tue scelte su questa pagina andranno perse.';
+
+  @override
+  String get reFlyLeaveTitle => 'Lasciare senza creare il gruppo?';
+
+  @override
+  String get reFlyLoadFailed => 'Impossibile caricare il gruppo';
+
+  @override
+  String get reFlyLoading => 'Caricamento del gruppo…';
+
+  @override
+  String get reFlyMarkAccepted => 'Accettato · il migliore di 2';
+
+  @override
+  String get reFlyMarkGranted => 'Ripetizione concessa';
+
+  @override
+  String reFlyMoveBody(String name, int round) {
+    return '$name volerà di nuovo nel gruppo che scegli, all\'interno della manche $round. Vengono elencati solo i gruppi che non hanno ancora volato.';
+  }
+
+  @override
+  String get reFlyMoveConfirm => 'Sposta il pilota';
+
+  @override
+  String reFlyMoveDone(String name, String group) {
+    return '$name spostato nel Gruppo $group per una ripetizione.';
+  }
+
+  @override
+  String get reFlyMoveEarlierTitle => 'Il pilota è già stato spostato';
+
+  @override
+  String get reFlyMoveFailedTitle => 'Il pilota non è stato spostato';
+
+  @override
+  String reFlyMoveFull(int count, int max) {
+    return 'Completo: $count di $max posti occupati';
+  }
+
+  @override
+  String get reFlyMoveGroupLabel => 'Gruppo';
+
+  @override
+  String reFlyMoveGroupOption(String group) {
+    return 'Gruppo $group';
+  }
+
+  @override
+  String get reFlyMoveHelp =>
+      'I gruppi contrassegnati come Non ideale possono comunque essere selezionati.';
+
+  @override
+  String get reFlyMoveLaneLabel => 'Corsia';
+
+  @override
+  String get reFlyMoveLoadFailed => 'Impossibile caricare i gruppi';
+
+  @override
+  String get reFlyMoveLoading => 'Ricerca dei gruppi';
+
+  @override
+  String reFlyMoveNone(String name) {
+    return 'Nessun gruppo in questa manche può accogliere $name per una ripetizione.';
+  }
+
+  @override
+  String get reFlyMoveNotIdeal => 'Non ideale';
+
+  @override
+  String reFlyMovePlaces(int count, int max) {
+    return '$count di $max posti occupati · non ha ancora volato';
+  }
+
+  @override
+  String get reFlyMoveReason => 'Ripetizione concessa';
+
+  @override
+  String reFlyMoveTeammate(String names) {
+    return 'Compagno di squadra in questo gruppo: $names';
+  }
+
+  @override
+  String get reFlyMoveTitle => 'Seleziona il gruppo';
+
+  @override
+  String reFlyMoveWhy(String reason) {
+    return 'Non ideale: $reason';
+  }
+
+  @override
+  String reFlyMovedMark(String group) {
+    return 'Ripetizione dal Gruppo $group';
+  }
+
+  @override
+  String get reFlyNoteAdminLocked => 'Sblocca prima l\'amministrazione';
+
+  @override
+  String get reFlyNoteAllReFlown =>
+      'Ogni pilota di questo gruppo ha già ripetuto il volo';
+
+  @override
+  String get reFlyNoteCompleted => 'Questa gara è completata';
+
+  @override
+  String get reFlyNoteLocked => 'Sblocca prima il gruppo o la manche';
+
+  @override
+  String get reFlyNoteNotFlown => 'Questo gruppo non ha ancora volato';
+
+  @override
+  String get reFlyNoteScoresLocked => 'Sblocca prima i punteggi dei piloti';
+
+  @override
+  String reFlyPilotNumberSub(int number, String group) {
+    return '#$number · Gruppo originale: Gruppo $group';
+  }
+
+  @override
+  String reFlyPilotSub(String group) {
+    return 'Gruppo originale: Gruppo $group';
+  }
+
+  @override
+  String reFlyPilotsHeading(String group) {
+    return 'Piloti del Gruppo $group';
+  }
+
+  @override
+  String get reFlyReasonHelp =>
+      'Conservato con la ripetizione nella cronologia dei punteggi. Puoi lasciarlo così com\'è.';
+
+  @override
+  String get reFlyReasonLabel => 'Motivo';
+
+  @override
+  String get reFlyReload => 'Ricarica pagina di punteggio';
+
+  @override
+  String get reFlyRetiredNote =>
+      'Ritirato, quindi non può essere concessa la ripetizione';
+
+  @override
+  String reFlyRowFliesIn(String name) {
+    return 'Vola in $name';
+  }
+
+  @override
+  String reFlyRowFliesInRound(String group) {
+    return 'Vola nel gruppo $group in questa manche';
+  }
+
+  @override
+  String get reFlyRowMenu => 'Seleziona per la ripetizione…';
+
+  @override
+  String get reFlyRowNotEditable => 'Non modificabile qui';
+
+  @override
+  String get reFlyRowNoteGranted => 'Ripetizione già concessa';
+
+  @override
+  String get reFlyRowNoteScoreLocked => 'Sblocca prima il punteggio del pilota';
+
+  @override
+  String get reFlyScoreLockedNote =>
+      'Punteggio bloccato. Sbloccalo per concedere una ripetizione';
+
+  @override
+  String get reFlySelectionTitle => 'Selezione gruppo ripetizione';
+
+  @override
+  String get reFlyStillCreating =>
+      'Il gruppo è ancora in fase di creazione. Attendi il completamento.';
+
+  @override
+  String get reFlyStillMoving =>
+      'Il pilota è ancora in fase di spostamento. Attendi che l\'operazione si completi.';
+
+  @override
+  String reFlyStripDraw(String group) {
+    return 'Ripetizione sorteggiata per il gruppo $group';
+  }
+
+  @override
+  String reFlyStripIncludes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Include $count ripetizioni',
+      one: 'Include 1 ripetizione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reFlyStripReason(String reason) {
+    return 'Motivo: $reason';
+  }
+
+  @override
+  String reFlyStripWhole(String group) {
+    return 'Ripetizione dell’intero gruppo $group';
+  }
+
+  @override
+  String get reFlyTryAgain => 'Riprova';
+
+  @override
+  String get reFlyUnavailableTitle => 'Questo gruppo non può essere ripetuto';
+
+  @override
+  String reFlyUnreachableBody(String reason) {
+    return '$reason Le tue scelte sono conservate. Riprova.';
+  }
+
+  @override
+  String reFlyWholeEyebrow(int round, String group) {
+    return 'Manche $round · Ripetizione intero gruppo di Gruppo $group';
+  }
+
+  @override
+  String reFlyWholeIntro(String group) {
+    return 'Tutti i piloti del Gruppo $group volano di nuovo in un nuovo gruppo subito dopo. Attiva \'Ripetizione concessa\' per ogni pilota che l\'ha ricevuta: otterranno il risultato della ripetizione. Tutti gli altri mantengono il migliore dei loro due punteggi.';
+  }
+
+  @override
+  String get reFlyWholeReason => 'Ripeti intero gruppo';
+
+  @override
   String refreshSemanticsLabel(String status) {
     return 'Aggiorna: $status';
   }
@@ -5824,6 +6589,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get scoreNoTeam => 'Nessuna squadra';
 
   @override
+  String scoreNotCountedSemantic(String score) {
+    return '$score, non conta per la manche';
+  }
+
+  @override
   String get scoreOpenForEntry => 'Aperto per l\'inserimento';
 
   @override
@@ -5940,6 +6710,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get scoreRawLabel => 'Punteggio grezzo';
 
   @override
+  String get scoreReFlightDetailsMenu => 'Dettagli del re-volo';
+
+  @override
+  String get scoreReFlightGranted => 'Re-volo concesso al pilota';
+
+  @override
   String get scoreRefresh => 'Aggiorna';
 
   @override
@@ -6025,6 +6801,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get scoreRoundScored => 'Manche completata';
+
+  @override
+  String scoreRowNotCounted(String pilot) {
+    return '$pilot: questo volo non conta per la manche';
+  }
 
   @override
   String scoreSaveAllZeroBody(int count, String pilots) {
@@ -6209,14 +6990,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get scoreToolbarPrevRound => 'Manche precedente';
-
-  @override
-  String get scoreToolbarReflightGroup =>
-      'Ripetizione gruppo · Release successiva';
-
-  @override
-  String get scoreToolbarReflightRound =>
-      'Ripetizione manche · Release successiva';
 
   @override
   String scoreToolbarRoundChoice(int ordinal) {
@@ -6523,6 +7296,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get shellCrumbNewContest => 'Nuova gara';
 
   @override
+  String get shellCrumbReFlight => 'Rivolo';
+
+  @override
   String get shellExpandNav => 'Espandi navigazione';
 
   @override
@@ -6640,6 +7416,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get standingsClaimantSemantic =>
+      'punteggio come richiedente di un re-volo';
+
+  @override
   String get standingsColClass => 'Classe';
 
   @override
@@ -6723,12 +7503,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get standingsFromRound => 'Dalla manche';
 
   @override
+  String get standingsImprovedSemantic =>
+      'migliorato perché il re-volo è stato conteggiato';
+
+  @override
   String standingsIndicator(int start, int end, String rounds) {
     return 'Piloti da $start a $end · $rounds';
   }
 
   @override
   String get standingsIndicatorPenalty => ' + Penalità';
+
+  @override
+  String get standingsKeyClaimant =>
+      '† = punteggio come richiedente di un re-volo';
 
   @override
   String get standingsKeyDropped => '* = manche eliminata (ombreggiata)';
@@ -6743,6 +7531,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get standingsKeyHeading => 'Legenda';
+
+  @override
+  String get standingsKeyImproved =>
+      '‡ = punteggio migliorato perché il re-volo è stato conteggiato';
 
   @override
   String get standingsKeyNoScore => '— = nessun punteggio';

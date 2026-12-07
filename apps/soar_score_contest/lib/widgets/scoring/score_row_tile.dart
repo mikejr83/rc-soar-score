@@ -12,10 +12,12 @@ import '../../services/scoring/scoring_row.dart';
 import '../../services/scoring/time_entry.dart';
 import '../matrix/matrix_colors.dart';
 import '../matrix/team_badge.dart';
+import 'menu_label.dart';
 import 'score_entry_panel.dart';
 import 'focus_step.dart';
 import '../../services/scoring/score_grid_options.dart';
 import 'score_grid_columns.dart';
+import 're_flight_row_view.dart';
 import 'status_chips.dart';
 
 /// What a row's buttons do; the page owns the controller, the row only asks.
@@ -33,6 +35,8 @@ class ScoreRowActions {
     required this.onDiscard,
     required this.onRetire,
     required this.onReinstate,
+    required this.onSelectReFlight,
+    this.onReFlightDetails,
   });
 
   final VoidCallback onActivate;
@@ -57,6 +61,13 @@ class ScoreRowActions {
 
   /// Takes a retirement back, after asking.
   final VoidCallback onReinstate;
+
+  /// Starts awarding the pilot a re-flight.
+  final VoidCallback onSelectReFlight;
+
+  /// Opens the pilot's round with its re-flights; `null` when the pilot has
+  /// no re-flight in this round.
+  final VoidCallback? onReFlightDetails;
 }
 
 /// One pilot of the group: a grid row under the table heading. Time and
@@ -83,6 +94,9 @@ class ScoreRowTile extends StatefulWidget {
     this.theirs,
     this.focusField,
     this.retireBlocked,
+    this.reFlyBlocked,
+    this.movedFrom,
+    this.reFlight,
     this.markSkip,
   });
 
@@ -120,6 +134,17 @@ class ScoreRowTile extends StatefulWidget {
 
   /// Why the pilot cannot be retired or reinstated now, or null.
   final String? retireBlocked;
+
+  /// Why the pilot cannot be selected for a re-flight now, or null.
+  final ReFlyRowBlock? reFlyBlocked;
+
+  /// The name of the group the pilot was moved from for this re-flight, or
+  /// null for any other flight.
+  final String? movedFrom;
+
+  /// What the row shows about the re-flight its flight takes part in, or
+  /// null.
+  final ReFlightRowView? reFlight;
 
   /// Why Mark official cannot be used on this row now, or null when it can
   /// (see `ScoringController.markOfficialSkip`).
@@ -281,6 +306,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
       widget.block != null ||
       widget.row.isLocked ||
       widget.row.retired ||
+      widget.row.isClaimedOriginal ||
       widget.row.isAdoptionPending;
 
   // Cells.
@@ -703,6 +729,8 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     String value,
     bool dirty, {
     String? caption,
+    bool struckThrough = false,
+    bool counted = false,
   }) {
     final theme = Theme.of(context);
     // A value is right aligned; "–" is centered.
@@ -713,14 +741,47 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
       style: theme.textTheme.titleMedium?.copyWith(
         fontWeight: FontWeight.w500,
         fontFeatures: const [FontFeature.tabularFigures()],
-        color: dirty ? theme.colorScheme.onSurfaceVariant : null,
+        // A flight that is not the pilot's round score is greyed and struck
+        // through, so the state never rests on colour alone.
+        color: dirty || struckThrough
+            ? theme.colorScheme.onSurfaceVariant
+            : null,
         fontStyle: preview ? FontStyle.italic : null,
+        decoration: struckThrough ? TextDecoration.lineThrough : null,
       ),
     );
+    if (struckThrough && hasValue) {
+      number = Semantics(
+        label: AppLocalizations.of(context).scoreNotCountedSemantic(value),
+        excludeSemantics: true,
+        child: number,
+      );
+    }
     if (preview) {
       number = Tooltip(
         message: AppLocalizations.of(context).scorePreviewTooltip,
         child: number,
+      );
+    }
+    if (counted && hasValue) {
+      // The one of two flights that counts: a check as well as the number.
+      final meaning = AppLocalizations.of(context).reFlyCountsSemantic;
+      number = Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Tooltip(
+            message: meaning,
+            child: Icon(
+              Icons.check_circle,
+              key: ValueKey(_k('counts')),
+              size: 16,
+              color: theme.colorScheme.primary,
+              semanticLabel: meaning,
+            ),
+          ),
+          const SizedBox(width: 4),
+          Flexible(child: number),
+        ],
       );
     }
     return Padding(
@@ -1087,6 +1148,17 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     );
   }
 
+  String? _reFlyNote(AppLocalizations words) => switch (widget.reFlyBlocked) {
+    ReFlyRowBlock.contestCompleted => words.reFlyNoteCompleted,
+    ReFlyRowBlock.administrationLocked => words.reFlyNoteAdminLocked,
+    ReFlyRowBlock.locked => words.reFlyNoteLocked,
+    ReFlyRowBlock.retired => words.reFlyRetiredNote,
+    ReFlyRowBlock.alreadyGranted => words.reFlyRowNoteGranted,
+    ReFlyRowBlock.notFlown => words.reFlyNoteNotFlown,
+    ReFlyRowBlock.scoreLocked => words.reFlyRowNoteScoreLocked,
+    null => null,
+  };
+
   Widget _menuCell(BuildContext context) {
     final row = widget.row;
     final words = AppLocalizations.of(context);
@@ -1103,6 +1175,9 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
           icon: const Icon(Icons.more_vert),
           onSelected: (value) => switch (value) {
             'history' => widget.actions.onHistory(),
+            'select-reflight' => widget.actions.onSelectReFlight(),
+            'cancel-reflight' => widget.reFlight?.onCancel?.call(),
+            'reflight' => widget.actions.onReFlightDetails?.call(),
             'discard' => widget.actions.onDiscard(),
             'retire' => widget.actions.onRetire(),
             'reinstate' => widget.actions.onReinstate(),
@@ -1114,7 +1189,39 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
               value: 'history',
               child: Text(words.scoreHistoryMenu),
             ),
+            if (widget.actions.onReFlightDetails != null)
+              PopupMenuItem<String>(
+                key: const ValueKey('menu-reflight'),
+                value: 'reflight',
+                child: Text(words.scoreReFlightDetailsMenu),
+              ),
+            PopupMenuItem<String>(
+              key: const ValueKey('menu-select-reflight'),
+              value: 'select-reflight',
+              enabled: widget.reFlyBlocked == null,
+              child: MenuLabel(
+                label: words.reFlyRowMenu,
+                note: _reFlyNote(words),
+                noteKey: const ValueKey('menu-select-reflight-note'),
+                locked:
+                    widget.reFlyBlocked == ReFlyRowBlock.locked ||
+                    widget.reFlyBlocked == ReFlyRowBlock.scoreLocked,
+              ),
+            ),
+            if (widget.reFlight case final view? when view.offersCancel)
+              PopupMenuItem<String>(
+                key: const ValueKey('menu-row-cancel-reflight'),
+                value: 'cancel-reflight',
+                enabled: view.onCancel != null,
+                child: MenuLabel(
+                  label: words.reFlyCancelMenu,
+                  note: view.cancelNote,
+                  noteKey: const ValueKey('menu-row-cancel-reflight-note'),
+                  locked: view.cancelNoteLocked,
+                ),
+              ),
             if (row.isEntered &&
+                !row.isClaimedOriginal &&
                 !row.retired &&
                 !row.isLocked &&
                 widget.block == null)
@@ -1185,6 +1292,10 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     final theme = Theme.of(context);
     final words = AppLocalizations.of(context);
     final row = widget.row;
+    final struck =
+        !widget.draft.isDirty &&
+        !(row.reFlight?.granted ?? false) &&
+        (row.reFlight?.struckThrough ?? false);
     final sub = [
       if (widget.grid.showTeams && row.team != null) row.team!.name,
       if (row.pilot.number != null && widget.grid.idLabel != 'No.')
@@ -1211,6 +1322,8 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
                   style: theme.textTheme.bodyLarge?.copyWith(
                     fontSize: 15,
                     fontWeight: widget.active ? FontWeight.bold : null,
+                    color: struck ? theme.colorScheme.onSurfaceVariant : null,
+                    decoration: struck ? TextDecoration.lineThrough : null,
                   ),
                 ),
                 if (sub.isNotEmpty)
@@ -1220,12 +1333,165 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
+                if (widget.reFlight case ReFlightRowView(
+                  :final mark?,
+                  :final markIcon?,
+                ))
+                  Row(
+                    key: ValueKey(_k('refly-mark')),
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        markIcon,
+                        size: 14,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const SizedBox(width: 4),
+                      Flexible(
+                        child: Text(mark, style: theme.textTheme.bodySmall),
+                      ),
+                    ],
+                  ),
+                if (widget.movedFrom case final from?)
+                  Row(
+                    key: ValueKey(_k('moved-from')),
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.replay,
+                        size: 14,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const SizedBox(width: 4),
+                      Flexible(
+                        child: Text(
+                          words.reFlyMovedMark(from),
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ),
+                    ],
+                  ),
               ],
             ),
           ),
         ],
       ),
     );
+  }
+
+  /// What a claimant's original flight shows in place of its score pieces.
+  Widget _claimBox(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final words = AppLocalizations.of(context);
+    return Padding(
+      padding: EdgeInsets.only(top: _cellTop == 0 ? 0 : 4),
+      child: Container(
+        key: ValueKey(_k('claimed')),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.replay, size: 20, color: scheme.primary),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    words.scoreReFlightGranted,
+                    style: theme.textTheme.titleSmall,
+                  ),
+                  if (widget.reFlight?.claimWhere case final where?)
+                    Text(where, style: theme.textTheme.bodySmall),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Tooltip(
+              message: words.reFlyRowNotEditable,
+              child: Icon(
+                Icons.edit_off,
+                size: 18,
+                color: scheme.onSurfaceVariant,
+                semanticLabel: words.reFlyRowNotEditable,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// The row of a claimant's original flight: the pilot and the claim, and
+  /// the status only while a score or a submission is held for the flight.
+  Widget _claimedGrid({
+    required Widget lane,
+    required Widget pilot,
+    required Widget box,
+    required Widget? status,
+    required Widget menu,
+  }) {
+    const gap = SizedBox(width: ScoreGridColumns.gap);
+    switch (widget.mode) {
+      case ScoreGridMode.wide:
+        final values =
+            ScoreGridColumns.time +
+            ScoreGridColumns.height +
+            ScoreGridColumns.land +
+            ScoreGridColumns.raw +
+            ScoreGridColumns.group +
+            ScoreGridColumns.pen +
+            ScoreGridColumns.ind +
+            6 * ScoreGridColumns.gap;
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (widget.grid.showId) ...[
+              SizedBox(width: ScoreGridColumns.lane, child: lane),
+              gap,
+            ],
+            Expanded(child: pilot),
+            gap,
+            SizedBox(
+              width: status == null
+                  ? values + ScoreGridColumns.gap + ScoreGridColumns.stat
+                  : values,
+              child: box,
+            ),
+            if (status != null) ...[
+              gap,
+              SizedBox(width: ScoreGridColumns.stat, child: status),
+            ],
+            gap,
+            SizedBox(width: ScoreGridColumns.menu, child: menu),
+          ],
+        );
+      case ScoreGridMode.medium:
+      case ScoreGridMode.compact:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (widget.grid.showId) ...[
+                  SizedBox(width: 40, child: lane),
+                  gap,
+                ],
+                Expanded(child: pilot),
+                SizedBox(width: 44, child: menu),
+              ],
+            ),
+            const SizedBox(height: 4),
+            box,
+            if (status != null) ...[const SizedBox(height: 4), status],
+          ],
+        );
+    }
   }
 
   // Layout.
@@ -1242,7 +1508,17 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     // entry fields only in the compact card.
     final labels = widget.mode != ScoreGridMode.wide;
     final fieldLabels = widget.mode == ScoreGridMode.compact;
-    final rawValue = dirty ? widget.preview : saved?.rawPoints;
+    final granted = widget.row.reFlight?.granted ?? false;
+    // A flight that is not the pilot's round score reads as such across the
+    // whole row (scores, pilot, row description); its controls stay usable.
+    final notCounted =
+        !dirty && !granted && (widget.row.reFlight?.struckThrough ?? false);
+    // The original of a claimant reads "granted" in place of its score.
+    final rawValue = dirty
+        ? widget.preview
+        : granted
+        ? null
+        : saved?.rawPoints;
     final groupValue = dirty ? null : saved?.groupScore;
     String number(double? v) => v == null ? '–' : v.toStringAsFixed(1);
 
@@ -1262,13 +1538,17 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
       caption: dirty && rawValue == null && !d.isBlank && !_readOnly
           ? words.scoreIncomplete
           : null,
+      struckThrough: notCounted,
     );
     final grp = _numberCell(
       context,
       words.scoreGroupLabel,
       labels,
-      number(groupValue),
+      granted && !dirty ? '–' : number(groupValue),
       dirty,
+      caption: granted && !dirty ? words.scoreReFlightGranted : null,
+      struckThrough: notCounted,
+      counted: !dirty && widget.reFlight?.counts == true,
     );
     final pen = _penaltyCell(context, labels);
     final ind = _indicatorCell(context, labels);
@@ -1281,7 +1561,8 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     const gap = SizedBox(width: ScoreGridColumns.gap);
     const vgap = SizedBox(height: 4);
 
-    final Widget grid = switch (widget.mode) {
+    final claimed = widget.row.isClaimedOriginal;
+    final Widget values = switch (widget.mode) {
       ScoreGridMode.wide => Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1420,12 +1701,30 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
       ),
     };
 
+    final grid = claimed
+        ? _claimedGrid(
+            lane: lane,
+            pilot: pilot,
+            box: _claimBox(context),
+            status: widget.row.countsAsScored ? stat : null,
+            menu: menu,
+          )
+        : values;
+
     final active = widget.active;
+    final view = widget.reFlight;
+    final spoken = [
+      widget.row.pilot.name,
+      _statusWord(dirty),
+      if (claimed) words.scoreReFlightGranted,
+      ?view?.mark,
+      if (view?.counts == true) words.reFlyCountsSemantic,
+    ].join(', ');
     return FocusTraversalGroup(
       policy: OrderedTraversalPolicy(),
       child: Semantics(
         container: true,
-        label: '${widget.row.pilot.name}, ${_statusWord(dirty)}',
+        label: spoken,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: widget.actions.onActivate,
@@ -1441,6 +1740,10 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
                   ? (Theme.of(context).brightness == Brightness.dark
                         ? const Color(0xFF14283A)
                         : const Color(0xFFE4EFF8))
+                  // A flight that is not the pilot's round score is greyed across
+                  // the row; its controls stay usable.
+                  : notCounted
+                  ? scheme.surfaceContainerHighest.withValues(alpha: 0.6)
                   : null,
               border: active
                   ? Border.symmetric(
@@ -1450,7 +1753,15 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
             ),
             child: Column(
               children: [
-                grid,
+                notCounted
+                    ? Semantics(
+                        container: true,
+                        label: words.scoreRowNotCounted(widget.row.pilot.name),
+                        child: grid,
+                      )
+                    : grid,
+                if (active && view != null)
+                  ReFlightBand(view: view, rowKey: _k),
                 if (active)
                   ScoreEntryPanel(
                     row: widget.row,

@@ -11,10 +11,13 @@ import 'package:soar_score_contest/api_client_provider.dart';
 import 'package:soar_score_contest/app_sync_provider.dart';
 import 'package:soar_score_contest/l10n/app_localization_delegates.dart';
 import 'package:soar_score_contest/l10n/app_localizations.dart';
+import 'package:soar_score_contest/pages/contest/re_flight_draw_page.dart';
+import 'package:soar_score_contest/pages/contest/re_flight_page.dart';
 import 'package:soar_score_contest/pages/contest/scoring_page.dart';
 import 'package:soar_score_contest/router.dart';
 import 'package:soar_score_contest/services/sync/app_sync.dart';
 import 'package:soar_score_contest/widgets/contest_scope.dart';
+import 'package:soar_score_contest/widgets/unsaved_changes_guard.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import 'matrix_test_support.dart';
@@ -26,6 +29,8 @@ Id _sid(String kind, int n) =>
     Id.parse('019c0000-0000-7000-8000-$kind${n.toString().padLeft(8, '0')}');
 
 /// The assignment id of [pilot] (1 to 4) in [round] of the drawn matrix.
+Id scoringParticipationId(int pilot) => _sid('0001', pilot);
+
 Id scoringAssignmentId(int round, int pilot) =>
     _sid('0004', round * 100 + pilot);
 
@@ -70,6 +75,245 @@ class ScoringServer {
 
   final MatrixServer matrixServer;
   final Map<Id, OfficialScore> _score;
+
+  /// Slots whose score is locked on its own.
+  final Set<Id> lockedScores = {};
+
+  /// The bodies of the whole-group re-fly requests received.
+  final reFlyRequests = <Map<String, dynamic>>[];
+
+  /// Answers a re-fly request with this status and the server's refusal.
+  int reFlyStatus = 201;
+
+  /// When set, a re-fly request waits for this before it is answered.
+  Completer<void>? holdReFly;
+
+  /// What `GET /re-flights/draw-context` answers: pilots 1 and 2 fly group
+  /// A of round 1 and pilots 3 and 4 group B.
+  ReFlightDrawContextView drawContext = ReFlightDrawContextView(
+    recommendedSize: 2,
+    maximumSize: 4,
+    pilots: [
+      for (var n = 1; n <= 4; n++)
+        ReFlightDrawPilotView(
+          participationId: scoringParticipationId(n),
+          group: n <= 2 ? 1 : 2,
+        ),
+    ],
+  );
+
+  /// The bodies of the draws received.
+  final drawRequests = <Map<String, dynamic>>[];
+
+  /// Answers a draw with this status and the server's refusal.
+  int drawStatus = 201;
+
+  /// Stores the next drawn group but loses the answer.
+  bool loseDrawResponse = false;
+
+  /// The ids of the re-flights asked to be cancelled.
+  final cancelRequests = <String>[];
+
+  /// Answers a cancel request with this status and the server's refusal.
+  int cancelStatus = 200;
+
+  /// Whether reading the contest's re-flights fails as without a connection.
+  bool reFlightsUnreadable = false;
+
+  /// As [loseDrawResponse], for the next move and the next whole group.
+  bool loseMoveResponse = false;
+  bool loseReFlyResponse = false;
+
+  /// As the server answers a repeated re-flight id: the stored one for the
+  /// same request, and a refusal for a changed one. Null for a new id.
+  http.Response? _repeated(
+    Map<String, dynamic> body,
+    List<Map<String, dynamic>> requests,
+  ) {
+    final stored = matrixServer.reFlights
+        .where((r) => r.id.value == body['id'])
+        .firstOrNull;
+    if (stored == null) return null;
+    if (jsonEncode(body) == jsonEncode(requests.first)) {
+      return _json(stored.toJson(), 201);
+    }
+    return _json({
+      'error': {
+        'code': 'already_created',
+        'message': 'an earlier request created this re-flight',
+      },
+    }, 409);
+  }
+
+  /// When set, a draw waits for this before it is answered.
+  Completer<void>? holdDraw;
+
+  /// What `GET /re-flights/move-targets` answers.
+  List<ReFlightMoveTargetView> moveTargets = const [
+    ReFlightMoveTargetView(
+      group: 2,
+      fit: ReFlightMoveFit.open,
+      pilots: 2,
+      capacity: 3,
+    ),
+  ];
+
+  /// The bodies of the move requests received.
+  final moveRequests = <Map<String, dynamic>>[];
+
+  /// Answers a move request with this status and the server's refusal.
+  int moveStatus = 201;
+
+  /// When set, a move request waits for this before it is answered.
+  Completer<void>? holdMove;
+
+  /// Adds a ready re-flight that moves [pilot] of round [round] into
+  /// [group]: its record and the pilot's flight there.
+  ReFlight seedMove(int round, int pilot, int group, {Id? id, int? lane}) {
+    final matrix = matrixServer.matrix!;
+    final source = matrix.assignments.firstWhere(
+      (a) => a.id == scoringAssignmentId(round, pilot),
+    );
+    final reFlight = ReFlight(
+      id: id ?? Id.create(),
+      contestId: source.contestId,
+      creditedRoundId: source.creditedRoundId,
+      sourceRoundId: source.scheduledRoundId,
+      sourceGroup: source.group,
+      type: ReFlightType.moveToGroup,
+      sequence: 1,
+      status: ReFlightStatus.readyToFly,
+      reason: 'Re-flight granted',
+      scheduledRoundId: source.scheduledRoundId,
+      flownGroup: group,
+      configRevisionId: _setBy,
+      createdBy: _setBy,
+      createdAt: DateTime.utc(2026, 10, 17, 16),
+      groupFinalizedBy: _setBy,
+      groupFinalizedAt: DateTime.utc(2026, 10, 17, 16),
+    );
+    matrixServer.reFlights.add(reFlight);
+    matrixServer.claimants[reFlight.id] = {source.contestParticipationId};
+    matrixServer.matrix = CurrentMatrix(
+      revision: matrix.revision,
+      rounds: matrix.rounds,
+      groups: matrix.groups,
+      assignments: [
+        ...matrix.assignments,
+        MatrixAssignment(
+          id: Id.create(),
+          contestId: source.contestId,
+          matrixRevisionId: source.matrixRevisionId,
+          contestParticipationId: source.contestParticipationId,
+          scheduledRoundId: source.scheduledRoundId,
+          creditedRoundId: source.creditedRoundId,
+          group: group,
+          lane: lane,
+          flightSequence: source.flightSequence + 1,
+          assignmentType: AssignmentType.reflight,
+          sourceAssignmentId: source.id,
+          reFlightId: reFlight.id,
+          actorId: _setBy,
+          reason: reFlight.reason,
+          createdAt: DateTime.utc(2026, 10, 17, 16),
+        ),
+      ],
+    );
+    return reFlight;
+  }
+
+  /// Adds a ready re-flight of [group] of round [round] to the contest: its
+  /// record, its group and one flight for every pilot of the group, of whom
+  /// [claimants] (participations) were granted it.
+  ReFlight seedReFlight(
+    int round,
+    int group, {
+    Id? id,
+    Set<Id>? claimants,
+    ReFlightStatus status = ReFlightStatus.readyToFly,
+    String reason = 'Re-fly whole group',
+  }) {
+    final matrix = matrixServer.matrix!;
+    final target = matrix.rounds.firstWhere((r) => r.ordinal == round);
+    final earlier = matrixServer.reFlights.where(
+      (r) => r.scheduledRoundId == target.id,
+    );
+    final flown = target.groupCount + earlier.length + 1;
+    final cancelled = status == ReFlightStatus.cancelled;
+    final reFlight = ReFlight(
+      id: id ?? Id.create(),
+      contestId: target.contestId,
+      creditedRoundId: target.id,
+      sourceRoundId: target.id,
+      sourceGroup: group,
+      type: ReFlightType.reflyEntireGroup,
+      sequence: earlier.where((r) => r.sourceGroup == group).length + 1,
+      status: status,
+      reason: reason,
+      scheduledRoundId: target.id,
+      flownGroup: flown,
+      configRevisionId: _setBy,
+      createdBy: _setBy,
+      createdAt: DateTime.utc(2026, 10, 17, 16),
+      groupFinalizedBy: _setBy,
+      groupFinalizedAt: DateTime.utc(2026, 10, 17, 16),
+      finalizedBy: status == ReFlightStatus.finalized ? _setBy : null,
+      finalizedAt: status == ReFlightStatus.finalized
+          ? DateTime.utc(2026, 10, 17, 17)
+          : null,
+      cancelledBy: cancelled ? _setBy : null,
+      cancelledAt: cancelled ? DateTime.utc(2026, 10, 17, 17) : null,
+      cancelReason: cancelled ? 'Withdrawn' : null,
+    );
+    matrixServer.reFlights.add(reFlight);
+    if (claimants != null) matrixServer.claimants[reFlight.id] = claimants;
+    final sources = [
+      for (final a in matrix.assignments)
+        if (a.scheduledRoundId == target.id &&
+            a.group == group &&
+            (claimants == null || a.supersededByAssignmentId == null))
+          a,
+    ];
+    matrixServer.matrix = CurrentMatrix(
+      revision: matrix.revision,
+      rounds: matrix.rounds,
+      groups: [
+        ...matrix.groups,
+        RoundGroup(
+          id: Id.create(),
+          contestId: target.contestId,
+          roundId: target.id,
+          groupNumber: flown,
+        ),
+      ],
+      assignments: [
+        ...matrix.assignments,
+        for (final source in sources)
+          MatrixAssignment(
+            id: Id.create(),
+            contestId: source.contestId,
+            matrixRevisionId: source.matrixRevisionId,
+            contestParticipationId: source.contestParticipationId,
+            scheduledRoundId: target.id,
+            creditedRoundId: target.id,
+            group: flown,
+            lane: source.lane,
+            flightSequence: source.flightSequence + 1,
+            assignmentType: AssignmentType.reflight,
+            sourceAssignmentId: source.id,
+            reFlightId: reFlight.id,
+            actorId: _setBy,
+            reason: reason,
+            createdAt: DateTime.utc(2026, 10, 17, 16),
+          ),
+      ],
+    );
+    return reFlight;
+  }
+
+  /// The calculated results served for a round, by ordinal; a round without
+  /// an entry answers "not calculated" as before.
+  final Map<int, RoundResults> roundResults = {};
 
   /// When set, every read answers with this status instead of the data.
   int? readFailure;
@@ -611,6 +855,10 @@ class ScoringServer {
       scoreRevision: score?.scoreRevision ?? 0,
       currentAttemptId: score?.scoreAttemptId,
       reviewClosedScoreRevision: _confirmed[assignmentId],
+      lockedBy: lockedScores.contains(assignmentId) ? _setBy : null,
+      lockedAt: lockedScores.contains(assignmentId)
+          ? DateTime.utc(2026, 10, 17, 15)
+          : null,
     );
   }
 
@@ -720,6 +968,8 @@ class ScoringServer {
       return answer;
     }
     if (request.method == 'GET' && path.contains('/results/rounds/')) {
+      final served = roundResults[int.tryParse(path.split('/').last)];
+      if (served != null) return _json(served.toJson());
       return _json({
         'error': {'code': 'not_calculated', 'message': 'none'},
       }, 400);
@@ -836,6 +1086,149 @@ class ScoringServer {
       final (status, answer) = _enter(assignmentId, body);
       return _json(answer, status);
     }
+    if (reFlightsUnreadable &&
+        request.method == 'GET' &&
+        path.endsWith('/re-flights')) {
+      throw http.ClientException('offline', request.url);
+    }
+    final cancel = RegExp(r'/re-flights/([^/]+)/cancel$').firstMatch(path);
+    if (request.method == 'POST' && cancel != null) {
+      cancelRequests.add(cancel.group(1)!);
+      if (offlineOnEntry) {
+        throw http.ClientException('offline', request.url);
+      }
+      if (cancelStatus != 200) {
+        return _json({
+          'error': {'code': 'has_scores', 'message': 'a flight has a score'},
+        }, cancelStatus);
+      }
+      final at = matrixServer.reFlights.indexWhere(
+        (r) => r.id.value == cancel.group(1),
+      );
+      final cancelled = ReFlight.fromJson({
+        ...matrixServer.reFlights[at].toJson(),
+        'status': 'Cancelled',
+        'cancelled_by': _setBy.value,
+        'cancelled_at': '2026-10-17T17:00:00.000Z',
+        'cancel_reason': 'Re-flight cancelled',
+      });
+      matrixServer.reFlights[at] = cancelled;
+      return _json(cancelled.toJson());
+    }
+    if (request.method == 'GET' && path.endsWith('/re-flights/draw-context')) {
+      return _json(drawContext.toJson());
+    }
+    if (request.method == 'POST' && path.endsWith('/re-flights/draw')) {
+      final body = jsonDecode(request.body) as Map<String, dynamic>;
+      drawRequests.add(body);
+      await holdDraw?.future;
+      if (offlineOnEntry) {
+        throw http.ClientException('offline', request.url);
+      }
+      final repeated = _repeated(body, drawRequests);
+      if (repeated != null) return repeated;
+      if (drawStatus != 201) {
+        return _json({
+          'error': {
+            'code': 'draw_changed',
+            'message': 'the pilots who can be drawn changed',
+          },
+        }, drawStatus);
+      }
+      final round = matrixServer.matrix!.rounds.firstWhere(
+        (r) => r.id.value == body['round_id'],
+      );
+      final reFlight = seedReFlight(
+        round.ordinal,
+        1,
+        id: Id.parse(body['id'] as String),
+        reason: body['reason'] as String,
+      );
+      if (loseDrawResponse) {
+        loseDrawResponse = false;
+        throw http.ClientException('connection lost', request.url);
+      }
+      return _json(reFlight.toJson(), 201);
+    }
+    if (request.method == 'GET' && path.endsWith('/re-flights/move-targets')) {
+      return _json({
+        'targets': [for (final target in moveTargets) target.toJson()],
+      });
+    }
+    if (request.method == 'POST' && path.endsWith('/re-flights/move')) {
+      final body = jsonDecode(request.body) as Map<String, dynamic>;
+      moveRequests.add(body);
+      await holdMove?.future;
+      if (offlineOnEntry) {
+        throw http.ClientException('offline', request.url);
+      }
+      final repeated = _repeated(body, moveRequests);
+      if (repeated != null) return repeated;
+      if (moveStatus != 201) {
+        return _json({
+          'error': {
+            'code': 'group_already_flown',
+            'message': 'group 2 has flown',
+          },
+        }, moveStatus);
+      }
+      final source = matrixServer.matrix!.assignments.firstWhere(
+        (a) => a.id.value == body['source_assignment_id'],
+      );
+      final round = matrixServer.matrix!.rounds.firstWhere(
+        (r) => r.id == source.scheduledRoundId,
+      );
+      final pilot = [
+        1,
+        2,
+        3,
+        4,
+      ].firstWhere((n) => scoringAssignmentId(round.ordinal, n) == source.id);
+      final reFlight = seedMove(
+        round.ordinal,
+        pilot,
+        body['target_group'] as int,
+        id: Id.parse(body['id'] as String),
+        lane: body['lane'] as int?,
+      );
+      if (loseMoveResponse) {
+        loseMoveResponse = false;
+        throw http.ClientException('connection lost', request.url);
+      }
+      return _json(reFlight.toJson(), 201);
+    }
+    if (request.method == 'POST' && path.endsWith('/re-flights/group')) {
+      final body = jsonDecode(request.body) as Map<String, dynamic>;
+      reFlyRequests.add(body);
+      await holdReFly?.future;
+      if (offlineOnEntry) {
+        throw http.ClientException('offline', request.url);
+      }
+      final repeated = _repeated(body, reFlyRequests);
+      if (repeated != null) return repeated;
+      if (reFlyStatus != 201) {
+        return _json({
+          'error': {
+            'code': 'group_locked',
+            'message': 'group 1 is locked; unlock it first',
+          },
+        }, reFlyStatus);
+      }
+      final round = matrixServer.matrix!.rounds.firstWhere(
+        (r) => r.id.value == body['round_id'],
+      );
+      final reFlight = seedReFlight(
+        round.ordinal,
+        body['group'] as int,
+        id: Id.parse(body['id'] as String),
+        reason: body['reason'] as String,
+      );
+      if (loseReFlyResponse) {
+        loseReFlyResponse = false;
+        throw http.ClientException('connection lost', request.url);
+      }
+      return _json(reFlight.toJson(), 201);
+    }
     return matrixServer.handle(request);
   }
 }
@@ -860,6 +1253,9 @@ Future<void> pumpScoringPage(
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  final reFlightGuard = UnsavedChangesGuard();
+  final scoringGuard = UnsavedChangesGuard();
+  final drawGuard = UnsavedChangesGuard();
   final router = GoRouter(
     initialLocation: contestScoringPath(
       matrixContestId,
@@ -875,6 +1271,7 @@ Future<void> pumpScoringPage(
               contestId: matrixContestId,
               round: int.tryParse(state.uri.queryParameters['round'] ?? ''),
               group: int.tryParse(state.uri.queryParameters['group'] ?? ''),
+              guard: scoringGuard,
             ),
           );
           final framed = railWidth == 0
@@ -894,6 +1291,33 @@ Future<void> pumpScoringPage(
                   child: framed,
                 );
         },
+        onExit: (context, state) => scoringGuard.confirmLeave(),
+      ),
+      GoRoute(
+        path: '${contestScoringPath(matrixContestId)}/re-flight',
+        builder: (context, state) => Scaffold(
+          body: ContestReFlightPage(
+            contestId: matrixContestId,
+            round: int.tryParse(state.uri.queryParameters['round'] ?? ''),
+            group: int.tryParse(state.uri.queryParameters['group'] ?? ''),
+            guard: reFlightGuard,
+          ),
+        ),
+        onExit: (context, state) => reFlightGuard.confirmLeave(),
+      ),
+      GoRoute(
+        path: '${contestScoringPath(matrixContestId)}/re-flight/draw',
+        builder: (context, state) => Scaffold(
+          body: ContestReFlightDrawPage(
+            contestId: matrixContestId,
+            round: int.tryParse(state.uri.queryParameters['round'] ?? ''),
+            group: int.tryParse(state.uri.queryParameters['group'] ?? ''),
+            pilot: state.uri.queryParameters['pilot'],
+            guard: drawGuard,
+            newSeed: () => 7,
+          ),
+        ),
+        onExit: (context, state) => drawGuard.confirmLeave(),
       ),
       GoRoute(
         path: contestMatrixPath(matrixContestId),

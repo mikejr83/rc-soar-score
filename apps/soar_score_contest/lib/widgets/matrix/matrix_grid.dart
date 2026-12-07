@@ -3,7 +3,7 @@ import 'package:two_dimensional_scrollables/two_dimensional_scrollables.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../../services/matrix/draw_form_check.dart';
+import 'grid_row_name.dart';
 import '../../services/matrix/matrix_grid_model.dart';
 import '../../services/matrix/team_marker.dart';
 import 'pilot_row_tile.dart';
@@ -113,7 +113,7 @@ class _MatrixGridState extends State<MatrixGrid> {
     var most = 1;
     var hidden = false;
     for (final round in widget.model.rounds) {
-      final slots = round.groups[group];
+      final slots = round.slotsAt(group);
       final shown = slots.where(_visible).length;
       most = shown > most ? shown : most;
       hidden = hidden || shown < slots.length;
@@ -136,7 +136,7 @@ class _MatrixGridState extends State<MatrixGrid> {
     final border = BorderSide(color: scheme.outlineVariant);
 
     Widget label(int g) {
-      final sizes = [for (final round in model.rounds) round.groups[g].length];
+      final sizes = [for (final round in model.rounds) round.slotsAt(g).length];
       final size = sizes.isEmpty ? 0 : sizes.reduce((a, b) => a > b ? a : b);
       final mixed = sizes.any((n) => n != size);
       return Container(
@@ -146,7 +146,7 @@ class _MatrixGridState extends State<MatrixGrid> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              l10n.matrixGroupLabel(DrawFormCheck.groupLetter(g)),
+              model.rows[g].heading(l10n),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
@@ -165,7 +165,7 @@ class _MatrixGridState extends State<MatrixGrid> {
     }
 
     Widget cell(GridRound round, int g) {
-      final slots = round.groups[g];
+      final slots = round.slotsAt(g);
       final shown = slots.where(_visible).toList();
       final hidden = slots.length - shown.length;
       return Container(
@@ -174,7 +174,7 @@ class _MatrixGridState extends State<MatrixGrid> {
           container: true,
           label: l10n.matrixGridCellSemantics(
             round.ordinal,
-            DrawFormCheck.groupLetter(g),
+            model.rows[g].name(l10n),
             slots.length,
           ),
           child: Column(
@@ -191,7 +191,7 @@ class _MatrixGridState extends State<MatrixGrid> {
                     matched: slot.pilot.matches(widget.query),
                     showLane: model.hasLanes,
                     round: round.ordinal,
-                    group: DrawFormCheck.groupLetter(g),
+                    group: model.rows[g].name(l10n),
                     textScale: _scale,
                     onTap: () => widget.onSelect(slot.pilot.participationId),
                     onMove: widget.onMove == null || slot.assignmentId == null

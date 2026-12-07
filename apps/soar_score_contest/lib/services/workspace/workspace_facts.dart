@@ -1,3 +1,4 @@
+import 'package:soar_score_api/soar_score_api.dart';
 import 'package:equatable/equatable.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
@@ -64,6 +65,7 @@ class WorkspaceFacts extends Equatable {
   factory WorkspaceFacts.derive({
     required MatrixPageData data,
     ContestScores? scores,
+    ReFlightList reFlights = const ReFlightList(reFlights: []),
     List<LandingTableView>? landingTables,
     PublicationFacts publication = PublicationFacts.unknown,
     TransitionFacts transitions = TransitionFacts.unknown,
@@ -95,6 +97,23 @@ class WorkspaceFacts extends Equatable {
                 RoundStatus.cancelled)
           assignment,
     ];
+
+    final claims = (
+      cancelled: {
+        for (final reFlight in reFlights.reFlights)
+          if (reFlight.status == ReFlightStatus.cancelled) reFlight.id,
+      },
+      // The flights granted away: nothing waits for them without a score.
+      excused: {
+        for (final a in assignments)
+          if (reFlights.claimants[a.reFlightId]?.contains(
+                a.contestParticipationId,
+              ) ??
+              false)
+            ?a.sourceAssignmentId,
+      },
+    );
+    assignments.removeWhere((a) => claims.cancelled.contains(a.reFlightId));
 
     final sizes = <(Id, int), int>{};
     for (final assignment in assignments) {
@@ -193,6 +212,7 @@ class WorkspaceFacts extends Equatable {
               sizes,
               placeholders,
               participations,
+              claims.excused,
             ),
       frontierGroup: frontierScore == null
           ? null
@@ -203,6 +223,7 @@ class WorkspaceFacts extends Equatable {
               sizes,
               placeholders,
               participations,
+              claims.excused,
             ),
       scoreCount: scores == null
           ? 0
@@ -375,6 +396,7 @@ class WorkspaceFacts extends Equatable {
     Map<(Id, int), int> sizes,
     Map<Id, ScorePlaceholder> placeholders,
     Map<Id, ContestParticipation> participations,
+    Set<Id> excused,
   ) {
     final (score, assignment) = latest;
     final roundId = assignment.scheduledRoundId;
@@ -387,6 +409,7 @@ class WorkspaceFacts extends Equatable {
       ),
       placeholders: placeholders,
       participations: participations,
+      excused: excused,
     );
     final laterGroups = [
       for (final key in sizes.keys)

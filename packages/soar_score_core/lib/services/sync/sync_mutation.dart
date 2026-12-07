@@ -13,6 +13,7 @@ class SyncMutation {
     required this.payload,
     this.baseRevision,
     this.dependsOnMutationId,
+    this.aggregateId,
   });
 
   final Id id;
@@ -23,6 +24,11 @@ class SyncMutation {
   final Authority authority;
   final DateTime clientTime;
   final Id? dependsOnMutationId;
+
+  /// The operation this mutation belongs to. The mutations of one request
+  /// that share it are decided together: all accepted or none, and they
+  /// reach other installations as one aggregate.
+  final Id? aggregateId;
 
   /// A `VersionedPayload` as JSON.
   final Map<String, Object?> payload;

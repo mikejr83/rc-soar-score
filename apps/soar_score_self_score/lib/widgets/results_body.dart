@@ -46,6 +46,7 @@ class _ResultsBodyState extends State<ResultsBody> {
     final snapshot = data.snapshot;
     final round = snapshot.round;
     final isLatest = data.isLatest;
+    final lines = _teams ? snapshot.teams : snapshot.pilots;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -175,7 +176,7 @@ class _ResultsBodyState extends State<ResultsBody> {
         const SizedBox(height: 8),
         StandingsTable(
           nameHeader: _teams ? 'Team' : 'Pilot',
-          rows: _rows(_teams ? snapshot.teams : snapshot.pilots),
+          rows: _rows(lines),
         ),
         const SizedBox(height: 16),
         if (data.preliminary)

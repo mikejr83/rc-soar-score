@@ -428,6 +428,108 @@ void main() {
       expect(rig.gateway.exchanges.last.firstUpload, isNull);
     });
   });
+
+  test(
+    'an operation is never split across exchanges by the mutation limit',
+    () async {
+      final rig = Rig(maxMutations: 3);
+      final operation = idN(9000);
+      rig.store.mutations
+        ..add(mutation(1))
+        ..add(mutation(2))
+        ..add(mutation(3, aggregate: operation))
+        ..add(mutation(4, aggregate: operation))
+        ..add(mutation(5, aggregate: operation));
+      rig.gateway.onExchange = acceptAll();
+
+      await rig.engine.syncScope(scope);
+
+      final sent = [
+        for (final r in rig.gateway.exchanges.skip(1))
+          [for (final m in r.mutations) m.clientMutationId],
+      ];
+      expect(sent, [
+        ['m-1', 'm-2'],
+        ['m-3', 'm-4', 'm-5'],
+      ]);
+    },
+  );
+
+  test('an operation that cannot fit in one exchange is held whole', () async {
+    final rig = Rig(maxMutations: 2);
+    final operation = idN(9000);
+    rig.store.mutations
+      ..add(mutation(1))
+      ..add(mutation(2, aggregate: operation))
+      ..add(mutation(3, aggregate: operation))
+      ..add(mutation(4, aggregate: operation));
+    rig.gateway.onExchange = acceptAll();
+
+    await rig.engine.syncScope(scope);
+
+    final sent = {
+      for (final r in rig.gateway.exchanges)
+        for (final m in r.mutations) m.clientMutationId,
+    };
+    expect(sent, {'m-1'});
+    expect([
+      for (final m in rig.store.mutations.where((m) => m.aggregateId != null))
+        m.reasonCode,
+    ], everyElement('payload_too_large'));
+  });
+
+  test(
+    'an operation is never split across exchanges by the byte limit',
+    () async {
+      final payload = {'note': 'x' * 200};
+      final probe = Rig();
+      final envelope = utf8
+          .encode(
+            jsonEncode(
+              SyncExchangeRequest(
+                protocolVersion: 1,
+                schemaVersion: 1,
+                installationId: installationId,
+                scope: SyncScopeDto.contest(contestId),
+                lastAcknowledgedSequence: 0,
+                firstUpload: 'open',
+              ).toJson(),
+            ),
+          )
+          .length;
+      final each = utf8
+          .encode(
+            jsonEncode(
+              mutationToDtoForTest(
+                mutation(2, payload: payload, aggregate: idN(9000)),
+              ),
+            ),
+          )
+          .length;
+      probe.engine.dispose();
+      // Room for three records and their commas, not four.
+      final maxBytes = envelope + exchangeEnvelopeMargin + 3 * each + 2 + 4;
+      final rig = Rig(maxBytes: maxBytes);
+      final operation = idN(9000);
+      rig.store.mutations
+        ..add(mutation(1, payload: payload))
+        ..add(mutation(2, payload: payload, aggregate: operation))
+        ..add(mutation(3, payload: payload, aggregate: operation))
+        ..add(mutation(4, payload: payload, aggregate: operation));
+      rig.gateway.onExchange = acceptAll();
+
+      await rig.engine.syncScope(scope);
+
+      final sent = [
+        for (final r in rig.gateway.exchanges.skip(1))
+          [for (final m in r.mutations) m.clientMutationId],
+      ];
+      expect(sent, [
+        ['m-1'],
+        ['m-2', 'm-3', 'm-4'],
+      ]);
+    },
+  );
 }
 
 Map<String, Object?> mutationToDtoForTest(MutationRecord m) => SyncMutationDto(
@@ -439,5 +541,6 @@ Map<String, Object?> mutationToDtoForTest(MutationRecord m) => SyncMutationDto(
   authority: m.authority,
   clientTime: m.clientTime,
   dependsOnMutationId: m.dependsOnMutationId,
+  aggregateId: m.aggregateId,
   payload: m.payload,
 ).toJson();

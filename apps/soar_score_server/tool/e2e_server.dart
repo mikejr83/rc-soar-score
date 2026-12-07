@@ -16,6 +16,7 @@ import 'package:soar_score_core/soar_score_core.dart'
         MutationMetadata,
         ParticipantAccess,
         ProtectedCredential,
+        ReFlightService,
         ReviewRequest,
         ScoreAttempt,
         ScorePlaceholder,
@@ -99,6 +100,13 @@ const e2eInvitationSecret = 'e2e-invitation-secret-at-least-32-bytes-long';
 /// the answer says how many were adopted. Test-only, like the rest of this
 /// server.
 ///
+/// `POST /__e2e/director-reflight` awards a re-flight of a whole group the way
+/// the contest app's director does (`ReFlightService.reflyGroup`, acting as the
+/// Local account). The body is `{"contest_id", "round", "group",
+/// "participation_ids"}`: the pilots of that group who are awarded it. There is
+/// no REST route for it yet, so a journey that needs a re-flight asks here.
+/// Test-only, like the rest of this server.
+///
 /// With `--profile server` the server also has a pilot account, Penny Pilot
 /// (registered, verified email [e2ePilotEmail], no contests), which a request
 /// acts as when it sends `Authorization: Bearer e2e-pilot` ([e2ePilotToken]);
@@ -163,6 +171,7 @@ Future<void> main(List<String> args) async {
       .addMiddleware(_unfinishedScoreWrite(repository, localAccountId))
       .addMiddleware(_pilotReview(repository))
       .addMiddleware(_directorAdopt(repository, localAccountId))
+      .addMiddleware(_directorReFlight(repository, localAccountId))
       .addMiddleware(
         pilotId == null
             ? (inner) => inner
@@ -515,6 +524,40 @@ Middleware _pilotReview(Repository repository) =>
         metadata: metadata(),
       );
       return Response(201, body: 'The review request is stored.');
+    };
+
+/// See `POST /__e2e/director-reflight` in the library comment.
+Middleware _directorReFlight(Repository repository, Id accountId) =>
+    (inner) => (request) async {
+      if (request.method != 'POST' ||
+          request.url.path != '__e2e/director-reflight') {
+        return inner(request);
+      }
+      final body =
+          jsonDecode(await request.readAsString()) as Map<String, dynamic>;
+      final contestId = Id.parse(body['contest_id'] as String);
+      final ordinal = body['round'] as int;
+      final round = (await repository.roundRepository.listForContest(contestId))
+          .firstWhere((r) => r.isCurrent && r.ordinal == ordinal);
+      final reFlight = await ReFlightService(repository).reflyGroup(
+        contestId,
+        id: Id.create(),
+        roundId: round.id,
+        group: body['group'] as int,
+        awardedParticipationIds: {
+          for (final id in body['participation_ids'] as List)
+            Id.parse(id as String),
+        },
+        reason: 'E2E re-flight',
+        actorId: accountId,
+        metadata: MutationMetadata(
+          clientMutationId: 'e2e-reflight-${Id.create().value}',
+          authority: Authority.director,
+          clientTime: DateTime.now().toUtc(),
+          actorId: accountId,
+        ),
+      );
+      return Response(201, body: reFlight.id.value);
     };
 
 /// See `POST /__e2e/director-adopt` in the library comment.

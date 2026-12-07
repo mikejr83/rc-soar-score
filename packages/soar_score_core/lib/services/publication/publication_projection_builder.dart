@@ -1,8 +1,6 @@
 import 'dart:math';
 
 import '../../enums/lifecycle_state.dart';
-import '../../enums/re_flight_status.dart';
-import '../../enums/re_flight_type.dart';
 import '../../enums/role_type.dart';
 import '../../enums/score_field_kind.dart';
 import '../../enums/score_field_type.dart';
@@ -11,6 +9,7 @@ import '../../errors/entity_not_found_error.dart';
 import '../../models/contest/contest.dart';
 import '../../models/discipline/discipline_score_field.dart';
 import '../../models/id.dart';
+import '../../models/matrix/matrix_assignment.dart';
 import '../../models/matrix/matrix_revision.dart';
 import '../../models/matrix/round.dart';
 import '../../models/participants/contest_participation.dart';
@@ -21,9 +20,13 @@ import '../../models/results/participation_standing.dart';
 import '../../models/results/team_standing.dart';
 import '../../models/shared/shared.dart';
 import '../../repositories/repository.dart';
+import '../../scoring/recalculation/round_flight_selection.dart';
 import '../contest_activity.dart';
+import '../reflight_claims.dart';
 import '../results_service.dart';
+import '../round_flight_result.dart';
 import 'publication_build.dart';
+import 'publication_re_flights.dart';
 
 /// Builds the public snapshot of a contest.
 ///
@@ -106,7 +109,7 @@ class PublicationProjectionBuilder {
             .toList()
           ..sort((a, b) => a.ordinal.compareTo(b.ordinal));
     final teams = await _teams(contestId, keyOf);
-    final reFlights = await _publishedReFlights(contestId);
+    final reFlights = await PublicationReFlights.load(repository, contestId);
 
     final projection = PublicationProjection(
       id: _newId(),
@@ -125,7 +128,7 @@ class PublicationProjectionBuilder {
       ),
       participants: [for (final p in pilots) p.entry(teams.keyByPilot[p.key])],
       teams: teams.entries,
-      matrixInfo: await _matrixInfo(matrix, rounds, keyOf, reFlights),
+      matrixInfo: await _matrixInfo(rounds, keyOf, reFlights),
       scores: await _scores(contestId, rounds, keyOf, scoreFields, reFlights),
       standings: await _standings(contestId, keyOf, teams.keyById),
       calculationMetadata: await _metadata(
@@ -281,49 +284,51 @@ class PublicationProjectionBuilder {
     return _Teams(entries, keyById, keyByPilot);
   }
 
+  /// The draw as the public sees it. Each assignment carries the re-flight
+  /// number (#457), what the flight is (`flight_kind`), its `flight_sequence`
+  /// in the round, whether the pilot `claimed` the re-flight it belongs to,
+  /// and `granted` when it is the flight a claimed re-flight re-flies. Each
+  /// round lists its re-flights, whatever their state, in `re_flights`.
   Future<Map<String, Object?>> _matrixInfo(
-    MatrixRevision matrix,
     List<Round> rounds,
     Map<Id, String> keyOf,
-    Map<Id, int> reFlights,
+    PublicationReFlights reFlights,
   ) async => {
     'rounds': [
-      for (final round in rounds)
-        {
-          'round': round.ordinal,
-          'group_count': round.groupCount,
-          'assignments': [
-            for (final a
-                in await repository.matrixAssignmentRepository.listLiveForRound(
-                  round.id,
-                ))
-              if (keyOf[a.contestParticipationId] != null)
-                {
-                  'pilot_key': keyOf[a.contestParticipationId],
-                  'group': a.group,
-                  'lane': a.lane,
-                  're_flight': reFlights[a.reFlightId],
-                },
-          ],
-        },
+      for (final round in rounds) await _matrixRound(round, keyOf, reFlights),
     ],
   };
 
-  /// The re-flights the public sees, by id, with their sequence number: those
-  /// that re-fly a group (a whole group again, or a drawn group) whose group
-  /// the director has finalized (`ReadyToFly`, `Finalized`). A proposed or
-  /// still-forming re-flight, and a cancelled one, carry no number. A pilot
-  /// moved into another group flies as part of it, so a move carries no
-  /// marker (#457).
-  Future<Map<Id, int>> _publishedReFlights(Id contestId) async => {
-    for (final reFlight in await repository.reFlightRepository.listForContest(
-      contestId,
-    ))
-      if (reFlight.type != ReFlightType.moveToGroup &&
-          (reFlight.status == ReFlightStatus.readyToFly ||
-              reFlight.status == ReFlightStatus.finalized))
-        reFlight.id: reFlight.sequence,
-  };
+  Future<Map<String, Object?>> _matrixRound(
+    Round round,
+    Map<Id, String> keyOf,
+    PublicationReFlights reFlights,
+  ) async {
+    final live = reFlights.claims.standing(
+      await repository.matrixAssignmentRepository.listLiveForRound(round.id),
+    );
+    final granted = reFlights.claims.excusedSources(live);
+    return {
+      'round': round.ordinal,
+      'group_count': round.groupCount,
+      'group_order': reFlights.groupOrder(round),
+      'assignments': [
+        for (final a in live)
+          if (keyOf[a.contestParticipationId] != null)
+            {
+              'pilot_key': keyOf[a.contestParticipationId],
+              'group': a.group,
+              'lane': a.lane,
+              're_flight': reFlights.number(a.reFlightId),
+              'flight_kind': reFlights.kindOf(a),
+              'flight_sequence': a.flightSequence,
+              'claimed': reFlights.claims.isClaimed(a),
+              'granted': granted.contains(a.id),
+            },
+      ],
+      're_flights': reFlights.listing(round.id, keyOf),
+    };
+  }
 
   /// The score fields whose raw values are published: what the scorer enters
   /// or flags, as figures the site can label. A landing is an id into the
@@ -342,12 +347,21 @@ class PublicationProjectionBuilder {
   /// Each entry carries `raw_components`: the official score's values for the
   /// [fields], by field key, so the site can show flight time and the other
   /// raw inputs. A field the scorer left out is absent.
+  ///
+  /// A pilot who flew a round more than once has an entry for every flight
+  /// (#1085), each with its own `group_score`, normalized in its own group.
+  /// `selected` says the flight is the pilot's round score, and `selection`
+  /// why it is or is not (`only`, `claimed_re_flight`, `higher_score`,
+  /// `replaced_by_claim`, `awaiting_claim`, `lower_score`). `claimed` says
+  /// the pilot was awarded the re-flight the entry belongs to. The flight a
+  /// claimed re-flight re-flies is `granted`: published, with no score
+  /// pieces, even when it was never scored.
   Future<List<Object?>> _scores(
     Id contestId,
     List<Round> rounds,
     Map<Id, String> keyOf,
     List<DisciplineScoreField> fields,
-    Map<Id, int> reFlights,
+    PublicationReFlights reFlights,
   ) async {
     final assignmentOfPlaceholder = {
       for (final placeholder
@@ -356,22 +370,41 @@ class PublicationProjectionBuilder {
           ))
         placeholder.id: placeholder.assignmentId,
     };
-    final reFlightOfAssignment = {
-      for (final round in rounds)
-        for (final a
-            in await repository.matrixAssignmentRepository.listLiveForRound(
-              round.id,
-            ))
-          a.id: reFlights[a.reFlightId],
-    };
+    final claims = reFlights.claims;
     final official = <Id, Map<String, Object?>>{};
     final entries = <Object?>[];
     for (final round in rounds) {
-      for (final flight in (await _results.round(
-        contestId,
-        round.ordinal,
-      )).flights) {
-        if (keyOf[flight.participationId] == null) continue;
+      final live = claims.standing(
+        await repository.matrixAssignmentRepository.listLiveForRound(round.id),
+      );
+      final assignments = {for (final a in live) a.id: a};
+      final granted = claims.excusedSources(live);
+      final flights = [
+        for (final flight in (await _results.round(
+          contestId,
+          round.ordinal,
+        )).flights)
+          if (keyOf[flight.participationId] != null) flight,
+      ];
+      MatrixAssignment? assignmentOf(RoundFlightResult flight) =>
+          assignments[assignmentOfPlaceholder[flight
+              .result
+              .scorePlaceholderId]];
+      final scored = {for (final flight in flights) ?assignmentOf(flight)?.id};
+      // The newest claimed re-flight a pilot has no score for yet holds the
+      // round score back.
+      final pending = <Id, int>{};
+      for (final a in live) {
+        if (scored.contains(a.id) || !claims.isClaimed(a)) continue;
+        final seen = pending[a.contestParticipationId] ?? 0;
+        if (a.flightSequence > seen) {
+          pending[a.contestParticipationId] = a.flightSequence;
+        }
+      }
+      final reasons = _selectionReasons(flights, assignmentOf, pending, claims);
+      for (final flight in flights) {
+        final assignment = assignmentOf(flight);
+        final isGranted = assignment != null && granted.contains(assignment.id);
         final placeholderId = flight.result.scorePlaceholderId;
         final components = official[placeholderId] ??=
             (await repository.officialScoreRepository.currentForPlaceholder(
@@ -381,25 +414,111 @@ class PublicationProjectionBuilder {
         entries.add({
           'round': round.ordinal,
           'group': flight.group,
-          're_flight':
-              reFlightOfAssignment[assignmentOfPlaceholder[placeholderId]],
+          're_flight': reFlights.number(assignment?.reFlightId),
+          'flight_kind': assignment == null
+              ? 'original'
+              : reFlights.kindOf(assignment),
+          'flight_sequence': assignment?.flightSequence ?? 1,
+          'claimed': assignment != null && claims.isClaimed(assignment),
+          'granted': isGranted,
           'pilot_key': keyOf[flight.participationId],
-          'outcome': flight.result.outcome.name,
-          'raw_points': flight.result.rawPoints,
-          'landing_points': flight.result.landingPoints,
-          'penalty_points': flight.result.flightPenaltyPoints,
-          'group_score': flight.result.groupScore,
+          // A granted flight shows no score pieces (#1085).
+          'outcome': isGranted ? null : flight.result.outcome.name,
+          'raw_points': isGranted ? null : flight.result.rawPoints,
+          'landing_points': isGranted ? null : flight.result.landingPoints,
+          'penalty_points': isGranted
+              ? null
+              : flight.result.flightPenaltyPoints,
+          'group_score': isGranted ? null : flight.result.groupScore,
           'selected': flight.result.isSelected,
+          'selection': reasons[flight.result.scorePlaceholderId],
           'preliminary': flight.result.isPreliminary,
           'raw_components': {
-            for (final field in fields)
-              if (components[field.fieldKey] != null)
-                field.fieldKey: components[field.fieldKey],
+            if (!isGranted)
+              for (final field in fields)
+                if (components[field.fieldKey] != null)
+                  field.fieldKey: components[field.fieldKey],
           },
+        });
+      }
+      // A granted flight that was never scored still reads "re-flight
+      // granted".
+      for (final a in live) {
+        if (!granted.contains(a.id) ||
+            scored.contains(a.id) ||
+            keyOf[a.contestParticipationId] == null) {
+          continue;
+        }
+        entries.add({
+          'round': round.ordinal,
+          'group': a.group,
+          're_flight': reFlights.number(a.reFlightId),
+          'flight_kind': reFlights.kindOf(a),
+          'flight_sequence': a.flightSequence,
+          'claimed': claims.isClaimed(a),
+          'granted': true,
+          'pilot_key': keyOf[a.contestParticipationId],
+          'outcome': null,
+          'raw_points': null,
+          'landing_points': null,
+          'penalty_points': null,
+          'group_score': null,
+          'selected': false,
+          'selection': pending.containsKey(a.contestParticipationId)
+              ? 'awaiting_claim'
+              : 'replaced_by_claim',
+          'preliminary': false,
+          'raw_components': <String, Object?>{},
         });
       }
     }
     return entries;
+  }
+
+  /// Why each stored flight of a round does or does not count, by score
+  /// placeholder: the engine's own rule applied to the stored group scores,
+  /// so the reason is never a second opinion. [pending] is, by pilot, the
+  /// sequence of the newest claimed re-flight with no score yet, which holds
+  /// the round score back.
+  ///
+  /// When the reasons do not agree with the stored `selected` flags (a
+  /// retired pilot's pending claim, say) the flags win and the claim is left
+  /// out.
+  Map<Id, String> _selectionReasons(
+    List<RoundFlightResult> flights,
+    MatrixAssignment? Function(RoundFlightResult) assignmentOf,
+    Map<Id, int> pending,
+    ReflightClaims claims,
+  ) {
+    final byPilot = <Id, List<RoundFlightResult>>{};
+    for (final flight in flights) {
+      byPilot.putIfAbsent(flight.participationId, () => []).add(flight);
+    }
+    final reasons = <Id, String>{};
+    for (final MapEntry(key: pilot, value: group) in byPilot.entries) {
+      List<F5jSelectionReason> reasonsOf(int? pendingSequence) =>
+          selectRoundFlight([
+            for (final flight in group)
+              F5jFlightCandidate(
+                flightSequence: assignmentOf(flight)?.flightSequence ?? 1,
+                groupScore: flight.result.groupScore,
+                claimed:
+                    assignmentOf(flight) != null &&
+                    claims.isClaimed(assignmentOf(flight)!),
+              ),
+          ], pendingClaimSequence: pendingSequence);
+      bool agrees(List<F5jSelectionReason> list) => [
+        for (var i = 0; i < group.length; i++)
+          selectionCounts(list[i]) == group[i].result.isSelected,
+      ].every((ok) => ok);
+
+      var list = reasonsOf(pending[pilot]);
+      if (!agrees(list)) list = reasonsOf(null);
+      for (var i = 0; i < group.length; i++) {
+        reasons[group[i].result.scorePlaceholderId] = selectionName(list[i]);
+      }
+    }
+    return reasons;
   }
 
   Future<Map<String, Object?>> _standings(

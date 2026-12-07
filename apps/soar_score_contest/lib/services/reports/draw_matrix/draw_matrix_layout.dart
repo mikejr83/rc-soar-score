@@ -34,10 +34,14 @@ final class DrawMatrixGroupRow extends DrawMatrixItem {
   const DrawMatrixGroupRow({
     required this.label,
     required this.size,
+    this.reFlight,
     this.continued = false,
   });
 
   final String label;
+
+  /// The re-flight's number for its source group; null for an ordinary group.
+  final int? reFlight;
   final int size;
   final bool continued;
 }
@@ -179,6 +183,7 @@ class DrawMatrixLayout {
             : 0.0;
         final groupRow = DrawMatrixGroupRow(
           label: group.label,
+          reFlight: group.reFlight,
           size: group.pilots.length,
         );
         if (used + roundHeight + groupHeight > capacity && table.isNotEmpty) {
@@ -209,6 +214,7 @@ class DrawMatrixLayout {
             push(
               DrawMatrixGroupRow(
                 label: group.label,
+                reFlight: group.reFlight,
                 size: group.pilots.length,
                 continued: true,
               ),

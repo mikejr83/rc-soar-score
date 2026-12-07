@@ -64,6 +64,87 @@ class MutationProcessor {
 
   static final _contestStatesOpenToMerge = {'Created', 'Configuring'};
 
+  /// Decides the mutations of one operation (they share an aggregate id) as a
+  /// unit: all are accepted in one transaction, or none is.
+  ///
+  /// The first mutation that is not accepted rolls the others back. It is
+  /// recorded as rejected, with its own reason, and so is every other member
+  /// (`dependency_failed`), so a retry of the request is answered the same
+  /// way and no member stays pending to be sent again as a smaller operation.
+  /// Nothing of a refused operation is ever visible to a pull, a
+  /// recalculation or a publication. [group] is in request order.
+  Future<List<MutationResult>> processAggregate(
+    ExchangeContext ctx,
+    List<SyncMutation> group,
+  ) async {
+    if (group.length == 1) return [await process(ctx, group.single)];
+    final pointers = ctx.conflicts.length;
+    final publicChange = ctx.publicContestChange;
+    final results = <MutationResult>[];
+    int? failedAt;
+    try {
+      await _store.transaction((tx) async {
+        for (final m in group) {
+          final result = await process(ctx, m);
+          results.add(result);
+          if (result.outcome != MutationOutcome.accepted) {
+            failedAt = results.length - 1;
+            throw const _OperationRefused();
+          }
+        }
+      });
+      return results;
+    } on _OperationRefused {
+      // Rolled back: forget what the members did to the request's state.
+      ctx.conflicts.length = pointers;
+      ctx.publicContestChange = publicChange;
+    }
+    final at = failedAt!;
+    final failure = results[at];
+    final culprit = group[at];
+    final culpritCode = failure.outcome == MutationOutcome.skipped
+        ? SyncReasonCode.dependencyFailed.code
+        : failure.reasonCode ?? SyncReasonCode.invalidPayload.code;
+    // Every record of the operation is refused and recorded, so none of them
+    // stays pending on the client to be sent again as a smaller operation. A
+    // retry meets the refusals recorded the first time and keeps them.
+    final decided = await _store.transaction((tx) async {
+      final refused = <MutationResult>[];
+      for (var i = 0; i < group.length; i++) {
+        final m = group[i];
+        final prior = await tx.findMutation(ctx.scope, m.clientMutationId);
+        if (prior != null) {
+          refused.add(
+            MutationResult(
+              clientMutationId: m.clientMutationId,
+              outcome: prior.outcome,
+              reasonCode: prior.reasonCode,
+            ),
+          );
+          continue;
+        }
+        refused.add(
+          await _log.reject(
+            tx,
+            ctx,
+            m,
+            i == at ? culpritCode : SyncReasonCode.dependencyFailed.code,
+            i == at
+                ? 'Refused with the rest of its operation: it was not '
+                      'accepted, so none of it was.'
+                : 'Refused because ${culprit.clientMutationId}, part of the '
+                      'same operation, was not accepted.',
+          ),
+        );
+      }
+      return refused;
+    });
+    for (var i = 0; i < group.length; i++) {
+      ctx.decided[group[i].id] = decided[i];
+    }
+    return decided;
+  }
+
   Future<MutationResult> process(ExchangeContext ctx, SyncMutation m) async {
     final dependency = ctx.decided[m.dependsOnMutationId];
     if (dependency != null && dependency.failed) {
@@ -120,6 +201,43 @@ class MutationProcessor {
     }
     ctx.decided[m.id] = result;
     return result;
+  }
+
+  /// Why the lane of the assignment [entity] is not free, or null. Rows
+  /// superseded by a move (including the one [supersedes] names) and rows of a
+  /// cancelled re-flight hold no lane.
+  Future<String?> _laneProblem(
+    SyncAcceptorTransaction tx,
+    Id id,
+    Map<String, Object?> entity, {
+    String? supersedes,
+  }) async {
+    Future<bool> cancelled(Object? reFlightId) async {
+      if (reFlightId is! String) return false;
+      final reFlight = await tx.findEntity('ReFlight', Id.parse(reFlightId));
+      return reFlight?['status'] == 'Cancelled';
+    }
+
+    if (await cancelled(entity['re_flight_id'])) return null;
+    final round = entity['scheduled_round_id'];
+    if (round is! String) return null;
+    for (final other in await tx.findEntitiesWhere(
+      'MatrixAssignment',
+      'scheduled_round_id',
+      Id.parse(round),
+    )) {
+      if (other['id'] == id.value ||
+          other['id'] == supersedes ||
+          other['group'] != entity['group'] ||
+          other['lane'] != entity['lane'] ||
+          other['superseded_by_assignment_id'] != null ||
+          await cancelled(other['re_flight_id'])) {
+        continue;
+      }
+      return 'Lane ${entity['lane']} of group ${entity['group']} is taken by '
+          'another pilot.';
+    }
+    return null;
   }
 
   Future<MutationResult> _decide(
@@ -277,6 +395,31 @@ class MutationProcessor {
     if (links && !payload.isDelete) {
       final problem = await _links.targetProblem(tx, ctx, payload.entity);
       if (problem != null) return reject(problem.$1, problem.$2);
+    }
+
+    if (!payload.isDelete &&
+        m.entityType == 'MatrixAssignment' &&
+        payload.entity['lane'] != null &&
+        payload.entity['superseded_by_assignment_id'] == null &&
+        scope is ContestScopeKey &&
+        !continuingUpload &&
+        ctx.createdContestId != scope.contestId) {
+      // No unique index covers a re-flight's lane (a cancelled re-flight gives
+      // its lane back, and its status is on another row), so a live
+      // assignment that takes a lane, of any type, is checked here against
+      // the re-flight rows too, under the contest's database-backed gate,
+      // which every re-flight writer takes: concurrent servers cannot both
+      // take a lane.
+      await tx.lockContestScores(scope.contestId);
+      final taken = await _laneProblem(
+        tx,
+        m.entityId,
+        payload.entity,
+        supersedes: payload.supersedes,
+      );
+      if (taken != null) {
+        return reject(SyncReasonCode.uniqueViolation, taken);
+      }
     }
 
     final scoreWrite = const {
@@ -453,6 +596,15 @@ class MutationProcessor {
         currentRevision: current,
       );
       return result;
+    }
+
+    // The server finalized a re-flight whose last score it had just accepted,
+    // and the client's own finalization (made on the revision before) now
+    // arrives, perhaps in a later batch. They are the same transition: the
+    // stored row already says it, so the client's copy is answered with it.
+    if (s.m.entityType == 'ReFlight' &&
+        _isEquivalentFinalization(entity, stored)) {
+      return _acceptStored(s, stored);
     }
 
     final snapshot = await _snapshotAt(s, base);
@@ -928,6 +1080,25 @@ class MutationProcessor {
 
   /// [entity] without what the service stores differently from what a client
   /// sends: a landing table travels with its entries, which are separate rows.
+  /// Whether [submitted] is a re-flight finalization that [stored] already
+  /// holds: both are `Finalized` and differ in nothing but who finalized it,
+  /// when, and the revision. Any other difference is a real change and takes
+  /// the ordinary merge.
+  bool _isEquivalentFinalization(
+    Map<String, Object?> submitted,
+    Map<String, Object?> stored,
+  ) {
+    if (submitted['status'] != 'Finalized' || stored['status'] != 'Finalized') {
+      return false;
+    }
+    const finalizedOnly = {'revision', 'finalized_by', 'finalized_at'};
+    Map<String, Object?> rest(Map<String, Object?> e) => {
+      for (final entry in e.entries)
+        if (!finalizedOnly.contains(entry.key)) entry.key: entry.value,
+    };
+    return jsonEquals(rest(submitted), rest(stored));
+  }
+
   Map<String, Object?> _comparable(Map<String, Object?> entity) => {
     for (final e in entity.entries)
       if (e.key != 'results') e.key: e.value,
@@ -958,4 +1129,9 @@ class _Step {
   final Map<String, Object?>? stored;
   final Map<String, Object?>? contest;
   final bool initialUploadHistory;
+}
+
+/// Thrown inside an operation's transaction to roll it back.
+class _OperationRefused implements Exception {
+  const _OperationRefused();
 }

@@ -25,10 +25,16 @@ class _Repository extends SampleSelfScoreRepository {
   Future<GroupResults> groupResults(
     String contestId,
     String pilotId,
-    int round,
-  ) async {
+    int round, {
+    int? flight,
+  }) async {
     await _read();
-    final data = await super.groupResults(contestId, pilotId, round);
+    final data = await super.groupResults(
+      contestId,
+      pilotId,
+      round,
+      flight: flight,
+    );
     return GroupResults(
       contestName: 'Fetch $calls',
       round: data.round,

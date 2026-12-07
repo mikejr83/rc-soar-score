@@ -8,6 +8,8 @@ import 'package:soar_score_contest/services/reports/draw_matrix/draw_matrix_opti
 import 'package:soar_score_contest/services/reports/draw_matrix/draw_matrix_style.dart';
 
 import '../../../support/draw_matrix_support.dart';
+import '../../../support/matrix_test_support.dart';
+import '../../../support/workspace_facts_support.dart';
 
 const _body = Size(720, 860);
 
@@ -302,5 +304,28 @@ void main() {
     expect(short, 1);
     expect(long, greaterThan(1));
     expect(DrawMatrixLayout.measuredLines('', 80, 14.67), 1);
+  });
+
+  test('a round without a re-flight prints no heading for it', () {
+    final (:matrix, :reFlight) = drawnMatrixWithReFlight();
+    final layout = plan(
+      DrawMatrixData.of(workspaceData(matrix: matrix, reFlights: [reFlight])),
+    );
+    // Group headings in order, each under its round's header.
+    final headings = <(int, String, int?)>[];
+    var round = 0;
+    for (final item in items(layout)) {
+      if (item is DrawMatrixRoundRow && !item.continued) round = item.ordinal;
+      if (item is DrawMatrixGroupRow && !item.continued) {
+        headings.add((round, item.label, item.reFlight));
+      }
+    }
+    expect(headings, [
+      (1, 'A', null),
+      (1, 'A', 1),
+      (1, 'B', null),
+      (2, 'A', null),
+      (2, 'B', null),
+    ]);
   });
 }

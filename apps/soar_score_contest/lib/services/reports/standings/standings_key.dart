@@ -1,3 +1,5 @@
+import 'package:soar_score_core/soar_score_core.dart';
+
 import '../../../l10n/app_localizations.dart';
 import 'standings_layout.dart';
 import 'standings_table.dart';
@@ -14,8 +16,12 @@ abstract final class StandingsKey {
     required Map<int, String> partialRounds,
   }) {
     final options = table.options;
+    final marks = table.marksIn(page.rounds);
     return [
       l10n.standingsKeyDropped,
+      // A re-flight mark is explained on the pages that show it.
+      if (marks.contains(RoundScoreMark.claimant)) l10n.standingsKeyClaimant,
+      if (marks.contains(RoundScoreMark.improved)) l10n.standingsKeyImproved,
       l10n.standingsKeyNoScore,
       for (final round in page.rounds)
         if (partialRounds[round] case final partial?)

@@ -342,9 +342,23 @@ class StubMatrixAssignmentRepository implements MatrixAssignmentRepository {
 class StubReFlightParticipantRepository
     implements ReFlightParticipantRepository {
   @override
+  Future<List<ReFlightParticipant>> listForContest(Id contestId) async =>
+      const [];
+
+  @override
   Future<List<ReFlightParticipant>> listForParticipation(
     Id contestParticipationId,
   ) async => const [];
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw UnimplementedError('${invocation.memberName} is not stubbed');
+}
+
+/// Re-flights: none, in every handler test that asks.
+class StubReFlightRepository implements ReFlightRepository {
+  @override
+  Future<List<ReFlight>> listForContest(Id contestId) async => const [];
 
   @override
   dynamic noSuchMethod(Invocation invocation) =>

@@ -25,6 +25,7 @@ class SyncMutationDto {
     required this.payload,
     this.baseRevision,
     this.dependsOnMutationId,
+    this.aggregateId,
   });
 
   factory SyncMutationDto.fromJson(Map<String, dynamic> json) =>
@@ -42,6 +43,11 @@ class SyncMutationDto {
 
   /// The mutation this one depends on; it appears earlier in the request.
   final Id? dependsOnMutationId;
+
+  /// The operation this mutation belongs to: the mutations of a request that
+  /// share it are decided together, all accepted or none. Absent for a
+  /// mutation that stands alone.
+  final Id? aggregateId;
 
   final Map<String, Object?> payload;
 

@@ -11,6 +11,7 @@ SyncMutationDto mutationToDto(MutationRecord mutation) => SyncMutationDto(
   authority: mutation.authority,
   clientTime: mutation.clientTime,
   dependsOnMutationId: mutation.dependsOnMutationId,
+  aggregateId: mutation.aggregateId,
   payload: mutation.payload,
 );
 

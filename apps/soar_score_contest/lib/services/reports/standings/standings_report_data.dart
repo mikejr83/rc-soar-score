@@ -37,8 +37,10 @@ class StandingsReportData {
   /// The standings as of the report's last round.
   final ContestResults results;
 
-  /// The selected flight of each shown round: round ordinal, then pilot.
-  final Map<int, Map<Id, FlightResult>> flights;
+  /// The selected flight of each shown round: round ordinal, then pilot. It
+  /// says whether the flight is a re-flight and whether the pilot claimed it,
+  /// which the `†` and `‡` marks come from.
+  final Map<int, Map<Id, RoundFlightResult>> flights;
 
   /// Flight details by round and pilot; empty when not asked for.
   final Map<int, Map<Id, FlightDetail>> details;
@@ -73,14 +75,14 @@ class StandingsReportData {
           if (slot.officialScore != null)
             slot.placeholder.id: slot.officialScore!.components,
     };
-    final flights = <int, Map<Id, FlightResult>>{};
+    final flights = <int, Map<Id, RoundFlightResult>>{};
     final details = <int, Map<Id, FlightDetail>>{};
     for (var i = 0; i < rounds.length; i++) {
       final round = report.roundResults![i];
-      final byPilot = <Id, FlightResult>{};
+      final byPilot = <Id, RoundFlightResult>{};
       for (final flight in round.flights) {
         if (flight.result.isSelected) {
-          byPilot[flight.participationId] = flight.result;
+          byPilot[flight.participationId] = flight;
         }
       }
       flights[rounds[i]] = byPilot;
@@ -88,8 +90,8 @@ class StandingsReportData {
         details[rounds[i]] = {
           for (final entry in byPilot.entries)
             entry.key: _detail(
-              entry.value,
-              components[entry.value.scorePlaceholderId],
+              entry.value.result,
+              components[entry.value.result.scorePlaceholderId],
             ),
         };
       }

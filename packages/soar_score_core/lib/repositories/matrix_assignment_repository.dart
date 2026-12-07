@@ -20,7 +20,9 @@ abstract interface class MatrixAssignmentRepository {
     Id contestParticipationId,
   );
 
-  /// The assignments scheduled in [roundId] that no move has replaced.
+  /// The assignments scheduled in [roundId] that no move has replaced and
+  /// that do not belong to a cancelled re-flight (a cancelled re-flight is
+  /// ignored everywhere; its rows stay stored).
   Future<List<MatrixAssignment>> listLiveForRound(Id roundId);
 
   /// Stores a new [assignment].

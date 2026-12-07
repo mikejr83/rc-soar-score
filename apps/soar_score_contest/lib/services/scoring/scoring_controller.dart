@@ -1,3 +1,4 @@
+import 'dart:async' show unawaited;
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -40,6 +41,10 @@ class ScoringController extends ChangeNotifier {
 
   /// Calculated flights of the group in view, by participation id.
   Map<Id, FlightResult> results = const {};
+
+  /// The calculated flights and re-flights of the round in view; `null`
+  /// before they are read or when they cannot be.
+  RoundResults? roundResults;
 
   final Map<Id, ScoreRowDraft> _drafts = {};
   final Map<Id, RowSave> _saves = {};
@@ -242,7 +247,7 @@ class ScoringController extends ChangeNotifier {
 
   void _clampGroup() {
     final current = data?.roundByOrdinal(round);
-    if (current != null && (group < 1 || group > current.groupCount)) {
+    if (current != null && !data!.groupNumbers(current).contains(group)) {
       group = 1;
     }
   }
@@ -250,6 +255,7 @@ class ScoringController extends ChangeNotifier {
   Future<void> _loadResults() async {
     try {
       final loaded = await client.roundResults(contestId, round);
+      roundResults = loaded;
       results = {
         for (final flight in loaded.flights)
           if (flight.group == group) flight.participationId: flight.result,
@@ -257,6 +263,7 @@ class ScoringController extends ChangeNotifier {
     } on Object {
       // Results are an extra: the page works without them.
       results = const {};
+      roundResults = null;
     }
   }
 
@@ -268,7 +275,12 @@ class ScoringController extends ChangeNotifier {
     final loaded = data;
     final current = currentRound;
     if (loaded == null || current == null) return const [];
-    return loaded.rowsOf(current, group, results: results);
+    return loaded.rowsOf(
+      current,
+      group,
+      results: results,
+      roundResults: roundResults,
+    );
   }
 
   EntryBlock? get block {
@@ -474,6 +486,11 @@ class ScoringController extends ChangeNotifier {
     _theirs.remove(row.id);
     // The row no longer removes a penalty, so its reason is done with.
     _clearRemovalReason(row.id);
+    // The contest finalizes a re-flight itself when its last flight becomes
+    // official, which the save's answer does not tell: read it again.
+    if (data!.reFlights.any((r) => r.status == ReFlightStatus.readyToFly)) {
+      unawaited(refreshAfterSync());
+    }
   }
 
   /// The authority of the values [row] holds before an adoption: the waiting
@@ -1569,7 +1586,7 @@ class ScoringController extends ChangeNotifier {
 
   void runCheck() {
     final inputs = <CheckInput>[];
-    for (final row in rows.where((r) => !r.isMissed)) {
+    for (final row in rows.where((r) => r.isCounted)) {
       final draft = _drafts[row.id];
       final components = draft?.components ?? row.formComponents;
       // A waiting submission with no values (its attempt not loaded) is not

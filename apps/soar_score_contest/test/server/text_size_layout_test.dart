@@ -87,6 +87,31 @@ void main() {
           randomSeed: 42,
         ),
       );
+      // The re-flight page opens only for a group that has flown, so it has a
+      // contest of its own: the other pages keep one that has no scores.
+      final flownId = await seedMatrixContest(client);
+      final flown = await client.drawMatrix(
+        flownId,
+        DrawMatrixRequest(
+          id: Id.create(),
+          rounds: 1,
+          groupsPerRound: 3,
+          randomSeed: 42,
+        ),
+      );
+      await client.enterScore(
+        flownId,
+        flown.assignments.firstWhere((a) => a.group == 1).id,
+        const EnterScoreRequest(
+          clientMutationId: 'layout-score',
+          baseScoreRevision: 0,
+          components: {
+            'time_flown': 540,
+            'launch_height': 45,
+            'landing': 'points_50',
+          },
+        ),
+      );
       final id = contestId.value;
       final routes = {
         'contests': homePath,
@@ -96,6 +121,16 @@ void main() {
         'contest participants': contestParticipantsPath(id),
         'matrix': contestMatrixPath(id),
         'scoring': contestScoringPath(id, round: 1, group: 1),
+        're-flight selection': contestReFlightPath(flownId.value, 1, 1),
+        'drawn re-flight': contestReFlightDrawPath(
+          flownId.value,
+          1,
+          1,
+          pilot: flown.assignments
+              .firstWhere((a) => a.group == 1)
+              .contestParticipationId
+              .value,
+        ),
         'reports': contestReportsPath(id),
         'pilot scoring cards': contestReportPath(id, ReportKind.cards),
         'sync': contestSyncPath(id),
@@ -153,6 +188,20 @@ void main() {
             for (var i = 0; i < 20; i++) {
               await Future<void>.delayed(const Duration(milliseconds: 50));
               await tester.pump();
+            }
+            if (name == 're-flight selection') {
+              expect(
+                find.byKey(const ValueKey('refly-reason')),
+                findsOneWidget,
+                reason: 'The selection page must load before checking layout',
+              );
+            }
+            if (name == 'drawn re-flight') {
+              expect(
+                find.byKey(const ValueKey('draw-random')),
+                findsOneWidget,
+                reason: 'The draw page must load before checking layout',
+              );
             }
             if (name == 'publication') {
               expect(

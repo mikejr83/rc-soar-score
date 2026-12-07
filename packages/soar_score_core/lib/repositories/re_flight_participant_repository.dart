@@ -9,6 +9,9 @@ abstract interface class ReFlightParticipantRepository {
   /// The participants of [reFlightId], in the order they were created.
   Future<List<ReFlightParticipant>> listForReFlight(Id reFlightId);
 
+  /// The participants of every re-flight of [contestId], in one read.
+  Future<List<ReFlightParticipant>> listForContest(Id contestId);
+
   /// The re-flight parts of [contestParticipationId], in the order they were
   /// created.
   Future<List<ReFlightParticipant>> listForParticipation(

@@ -35,6 +35,14 @@ class ApiFailure {
   /// The server's own message when it sent one.
   final String message;
 
+  /// [message] ending as a sentence, so more text can follow it.
+  String get sentence {
+    final trimmed = message.trim();
+    if (trimmed.isEmpty) return trimmed;
+    final capital = trimmed[0].toUpperCase() + trimmed.substring(1);
+    return RegExp(r'[.!?]$').hasMatch(capital) ? capital : '$capital.';
+  }
+
   /// Whether sending the same request again can succeed.
   bool get retryable => kind == ApiFailureKind.unavailable;
 

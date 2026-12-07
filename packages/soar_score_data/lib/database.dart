@@ -194,19 +194,6 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
     },
   );
 
-  /// Version 4 permits moved re-flights alongside the original flight.
-  Future<void> _upgradeVersion3To4() => transaction(() async {
-    await customStatement(
-      'DROP INDEX IF EXISTS matrix_assignments_live_participation',
-    );
-    await customStatement(
-      'CREATE UNIQUE INDEX matrix_assignments_live_participation ON '
-      'matrix_assignments (contest_participation_id, credited_round_id) '
-      "WHERE superseded_by_assignment_id IS NULL AND flight_sequence = 1 "
-      "AND assignment_type IN ('Original', 'Moved', 'LateAdd')",
-    );
-  });
-
   /// Version 1 to 2, as released in 0.1.0-alpha.7. Frozen: a shipped
   /// version's step is never edited; later changes go in the next step.
   Future<void> _upgradeVersion1To2(Migrator m) async {
@@ -235,6 +222,31 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       if (keysWereOn) await customStatement('PRAGMA foreign_keys = ON');
     }
   }
+
+  /// Version 3 to 4 rebuilds two `matrix_assignments` indexes from
+  /// [customIndexes]; safe to repeat:
+  /// - the live-participation index covers flight sequence 1 only, so a
+  ///   discarded flight's re-flight can sit beside the original;
+  /// - the live-lane index leaves out `Reflight` rows, so a cancelled
+  ///   re-flight gives its lanes back while its rows stay.
+  Future<void> _upgradeVersion3To4() => transaction(() async {
+    final lookup = executor.dialect == SqlDialect.sqlite
+        ? "SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'matrix_assignments'"
+        : "SELECT 1 AS x FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'matrix_assignments'";
+    if ((await customSelect(lookup).get()).isEmpty) return;
+    const rebuilt = [
+      'matrix_assignments_live_lane',
+      'matrix_assignments_live_participation',
+    ];
+    for (final name in rebuilt) {
+      await customStatement('DROP INDEX IF EXISTS $name');
+    }
+    for (final sql in customIndexes['matrix_assignments']!) {
+      if (rebuilt.any((name) => sql.contains('INDEX $name '))) {
+        await customStatement(sql);
+      }
+    }
+  });
 
   /// Version 2 to 3 (participant accounts, #545): `accounts.profile_refreshed_at`
   /// and the participant-link indexes. One transaction; both steps are

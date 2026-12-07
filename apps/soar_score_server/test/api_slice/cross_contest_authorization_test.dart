@@ -95,6 +95,66 @@ void _tests(SliceBackend backend) {
     );
     await api.expectForeignDenied(
       outsider,
+      'GET',
+      '/contests/$_contestId/re-flights',
+    );
+    await api.expectForeignDenied(
+      outsider,
+      'POST',
+      '/contests/$_contestId/re-flights/group',
+      body: {
+        'id': '019c0000-0000-7000-8000-000000000601',
+        'round_id': '019c0000-0000-7000-8000-000000000602',
+        'group': 1,
+        'awarded_participation_ids': ['019c0000-0000-7000-8000-000000000603'],
+        'reason': 'Mid-air',
+      },
+    );
+    await api.expectForeignDenied(
+      outsider,
+      'POST',
+      '/contests/$_contestId/re-flights'
+          '/019c0000-0000-7000-8000-000000000601/cancel',
+      body: {'reason': 'Mid-air'},
+    );
+    await api.expectForeignDenied(
+      outsider,
+      'GET',
+      '/contests/$_contestId/re-flights/move-targets'
+          '?assignment_id=019c0000-0000-7000-8000-000000000604',
+    );
+    await api.expectForeignDenied(
+      outsider,
+      'POST',
+      '/contests/$_contestId/re-flights/move',
+      body: {
+        'id': '019c0000-0000-7000-8000-000000000605',
+        'source_assignment_id': '019c0000-0000-7000-8000-000000000604',
+        'target_group': 2,
+        'reason': 'Mid-air',
+      },
+    );
+    await api.expectForeignDenied(
+      outsider,
+      'GET',
+      '/contests/$_contestId/re-flights/draw-context'
+          '?round_id=019c0000-0000-7000-8000-000000000602',
+    );
+    await api.expectForeignDenied(
+      outsider,
+      'POST',
+      '/contests/$_contestId/re-flights/draw',
+      body: {
+        'id': '019c0000-0000-7000-8000-000000000606',
+        'round_id': '019c0000-0000-7000-8000-000000000602',
+        'history': <Object>[],
+        'seed': 1,
+        'requested_group_size': 2,
+        'reason': 'Mid-air',
+      },
+    );
+    await api.expectForeignDenied(
+      outsider,
       'POST',
       '/contests/$_contestId/matrix/draws',
       body: {

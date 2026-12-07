@@ -1236,6 +1236,49 @@
       "loadFailed": {
         "message": "The contest could not be loaded: {message}",
         "tryAgain": "Try again"
+      },
+      "reflights": {
+        "sectionTitle": "Re-flights, round {round}",
+        "everyTitle": "Every re-flight of the round",
+        "label": "Group {sourceGroup}, re-flight {sequence}",
+        "flownIn": "{label} (flown in group {group})",
+        "moved": "Group {group} (moved)",
+        "group": "Group {group}",
+        "granted": "Re-Flight granted to pilot",
+        "normalized": "{score} normalized",
+        "claimedMark": "(claimed)",
+        "flownInGroup": "flown in group {group}",
+        "claimedBy": "Claimed by {names}",
+        "type": {
+          "wholeGroup": "Whole group again",
+          "drawn": "Drawn group",
+          "move": "Move to a later group",
+          "other": "Other"
+        },
+        "status": {
+          "pending": "Pending: being formed",
+          "ready": "Group set: flights to fly or score",
+          "finalized": "Finalized",
+          "cancelled": "Cancelled"
+        },
+        "selection": {
+          "only": "Counts: the pilot's only flight of the round",
+          "claimed_re_flight": "Counts: the pilot claimed this re-flight",
+          "higher_score": "Counts: the higher normalized score of the pilot's flights",
+          "replaced_by_claim": "Does not count: replaced by the re-flight the pilot claimed",
+          "awaiting_claim": "Does not count yet: the pilot's round score waits for the re-flight they claimed",
+          "lower_score": "Does not count: another flight of the round scored higher",
+          "counts": "Counts",
+          "notCounts": "Does not count"
+        },
+        "mark": {
+          "claimed": "claimed re-flight",
+          "improved": "improved by a re-flight"
+        },
+        "legend": {
+          "claimed": "Claimed re-flight: the pilot's round score is the score of the re-flight they were awarded.",
+          "improved": "Improved by a re-flight: the pilot did not claim it, and its score was higher than the original flight's."
+        }
       }
     }
   },

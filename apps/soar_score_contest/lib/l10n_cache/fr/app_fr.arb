@@ -4069,6 +4069,30 @@
   "@matrixFaiId": {
     "description": "Label of the FAI ID column option."
   },
+  "matrixReFlightGroupLabel": "Groupe {letter}, revol {number}",
+  "@matrixReFlightGroupLabel": {
+    "description": "Heading of a re-flight group in the matrix: the group it re-flies and its re-flight number.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixReFlightGroupName": "{letter}, revol {number}",
+  "@matrixReFlightGroupName": {
+    "description": "Short name of a re-flight group in the matrix, for spoken labels and places: the group it re-flies and its re-flight number.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "matrixNationalId": "ID national",
   "@matrixNationalId": {
     "description": "Label of the National ID column option."
@@ -7196,14 +7220,6 @@
   "scoreToolbarGroupHistory": "Historique du groupe",
   "@scoreToolbarGroupHistory": {
     "description": "Group menu item that opens the group history."
-  },
-  "scoreToolbarReflightGroup": "Re-vol du groupe · Version ultérieure",
-  "@scoreToolbarReflightGroup": {
-    "description": "Disabled group menu action for a group re-flight."
-  },
-  "scoreToolbarReflightRound": "Re-vol de la manche · Version ultérieure",
-  "@scoreToolbarReflightRound": {
-    "description": "Disabled group menu action for a round re-flight."
   },
   "scoreToolbarFirstRound": "Première manche",
   "@scoreToolbarFirstRound": {
@@ -12505,5 +12521,1219 @@
         "type": "String"
       }
     }
+  },
+  "standingsClaimantSemantic": "score en tant que demandeur d'un vol de remplacement",
+  "@standingsClaimantSemantic": {
+    "description": "Accessibility text added to a round cell marked with the dagger."
+  },
+  "standingsImprovedSemantic": "amélioré car le vol de remplacement a été comptabilisé",
+  "@standingsImprovedSemantic": {
+    "description": "Accessibility text added to a round cell marked with the double dagger."
+  },
+  "scoreReFlightGranted": "Re-vol autorisé au pilote",
+  "@scoreReFlightGranted": {
+    "description": "Shown in place of the score of a flight whose pilot was awarded a re-flight of it."
+  },
+  "scoreNotCountedSemantic": "{score}, ne compte pas pour le tour",
+  "@scoreNotCountedSemantic": {
+    "description": "Accessibility label of a struck-through group score of a flight that is not the pilot's round score.",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreRowNotCounted": "{pilot} : ce vol ne compte pas pour le tour",
+  "@scoreRowNotCounted": {
+    "description": "Accessibility description of a whole scoring row whose flight is not the pilot's round score.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreReFlightDetailsMenu": "Détails du vol de reprise",
+  "@scoreReFlightDetailsMenu": {
+    "description": "Row menu item that opens the pilot's round with its re-flights."
+  },
+  "reFlightDetailTitle": "Résultat du tour {round}, {pilot}",
+  "@reFlightDetailTitle": {
+    "description": "Title of the re-flight detail view.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlightDetailFlightsHeading": "Vols de ce tour",
+  "@reFlightDetailFlightsHeading": {
+    "description": "Heading over the pilot's flights in the re-flight detail view."
+  },
+  "reFlightDetailOriginalFlight": "Groupe {group}, vol original",
+  "@reFlightDetailOriginalFlight": {
+    "description": "A pilot's first flight of the round in the re-flight detail view.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlightDetailReFlight": "Groupe {group}, vol de reprise",
+  "@reFlightDetailReFlight": {
+    "description": "A pilot's re-flight in the re-flight detail view.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlightDetailScore": "{score} dans son propre groupe",
+  "@reFlightDetailScore": {
+    "description": "The normalized score of one flight, which is normalized in its own group.",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlightDetailCounts": "Compteurs du tour",
+  "@reFlightDetailCounts": {
+    "description": "This flight supplies the pilot's round score."
+  },
+  "reFlightDetailNotCounted": "Non compté",
+  "@reFlightDetailNotCounted": {
+    "description": "This flight does not supply the pilot's round score."
+  },
+  "reFlightDetailClaimed": "Vol de remplacement réclamé",
+  "@reFlightDetailClaimed": {
+    "description": "The pilot was awarded this re-flight."
+  },
+  "reFlightDetailNotClaimed": "N'a pas réclamé le vol de remplacement",
+  "@reFlightDetailNotClaimed": {
+    "description": "The pilot flew this re-flight without being awarded it."
+  },
+  "reFlightDetailNoFlights": "Aucun vol de ce pilote n'a encore de résultat.",
+  "@reFlightDetailNoFlights": {
+    "description": "The re-flight detail view when none of the pilot's flights has a calculated result."
+  },
+  "reFlightDetailReFlightsHeading": "Re-vols de ce tour",
+  "@reFlightDetailReFlightsHeading": {
+    "description": "Heading over the round's re-flights in the re-flight detail view."
+  },
+  "reFlightDetailLine": "Groupe {source}, Re-vol {number}",
+  "@reFlightDetailLine": {
+    "description": "Names a re-flight by its source group and re-flight number.",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlightTypeMoveToGroup": "déplacé dans le groupe {group}",
+  "@reFlightTypeMoveToGroup": {
+    "description": "A move-to-group re-flight and the group it flies in.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlightTypeReflyGroup": "le groupe entier est rejoué en tant que groupe {group}",
+  "@reFlightTypeReflyGroup": {
+    "description": "A whole-group re-flight and the group it flies as.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlightTypeRandomDraw": "tirage au sort, vol en tant que groupe {group}",
+  "@reFlightTypeRandomDraw": {
+    "description": "A random draw re-flight and the group it flies as.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlightStatusPending": "en cours d'organisation",
+  "@reFlightStatusPending": {
+    "description": "A re-flight that is not yet ready to fly."
+  },
+  "reFlightStatusReady": "prêt à voler",
+  "@reFlightStatusReady": {
+    "description": "A re-flight whose group is set and has not flown."
+  },
+  "reFlightStatusFinalized": "volé",
+  "@reFlightStatusFinalized": {
+    "description": "A re-flight whose flights are all scored."
+  },
+  "reFlightStatusCancelled": "annulé",
+  "@reFlightStatusCancelled": {
+    "description": "A cancelled re-flight, ignored in results."
+  },
+  "reFlightDetailPilotClaimed": "Ce pilote a été récompensé pour cela",
+  "@reFlightDetailPilotClaimed": {
+    "description": "In the re-flight list: the pilot of the detail view claimed this re-flight."
+  },
+  "standingsKeyClaimant": "† = score en tant que demandeur d'un vol de remplacement",
+  "@standingsKeyClaimant": {
+    "description": "Key line for the dagger on a round score the pilot received as the claimant of a re-flight."
+  },
+  "standingsKeyImproved": "‡ = score amélioré car le vol de remplacement a été comptabilisé",
+  "@standingsKeyImproved": {
+    "description": "Key line for the double dagger on a round score of a pilot who did not claim the re-flight and whose round score improved because the re-flight score was higher."
+  },
+  "reFlightGroupName": "{source}, Re-vol {number}",
+  "@reFlightGroupName": {
+    "description": "Name of a re-flight group, shown after the word Group, such as \"B, Re-Flight 1\".",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyGroupMenu": "Re-voler le groupe…",
+  "@reFlyGroupMenu": {
+    "description": "Group menu item on the scoring page that starts a re-flight of the whole group."
+  },
+  "reFlyNoteLocked": "Déverrouillez d'abord le groupe ou la manche",
+  "@reFlyNoteLocked": {
+    "description": "Note under the disabled re-fly menu item when the group or round is locked."
+  },
+  "reFlyNoteAdminLocked": "Déverrouillez d'abord l'administration",
+  "@reFlyNoteAdminLocked": {
+    "description": "Note under the disabled re-fly menu item when contest administration is locked."
+  },
+  "reFlyNoteCompleted": "Cette compétition est terminée",
+  "@reFlyNoteCompleted": {
+    "description": "Note under the disabled re-fly menu item when the contest is completed."
+  },
+  "reFlyNoteNotFlown": "Ce groupe n'a pas encore volé",
+  "@reFlyNoteNotFlown": {
+    "description": "Note under the disabled re-fly menu item when no pilot of the group has a score."
+  },
+  "reFlyNoteAllReFlown": "Tous les pilotes de ce groupe ont déjà effectué un re-vol",
+  "@reFlyNoteAllReFlown": {
+    "description": "Note under the disabled re-fly menu item when no pilot of the group can be granted another re-flight from it."
+  },
+  "reFlyDialogTitle": "Re-voler tout le groupe ?",
+  "@reFlyDialogTitle": {
+    "description": "Title of the question asked before re-flying a group."
+  },
+  "reFlyDialogBody": "Un re-vol de ce groupe, tel qu'il se présente actuellement, peut être effectué. Les scores originaux sont conservés et le score final de la manche pour le pilote sera le meilleur des deux. Les scores non saisis seront comptés comme zéro. Sélectionnez « Non » si un re-vol par tirage au sort doit être effectué. Sélectionnez le bouton « Annuler » et utilisez le menu d'actions sur la ligne d'un pilote pour déplacer des pilotes individuels vers un groupe ultérieur.",
+  "@reFlyDialogBody": {
+    "description": "Body of the question asked before re-flying a group. Wording fixed by the design brief."
+  },
+  "reFlyDialogYes": "Oui",
+  "@reFlyDialogYes": {
+    "description": "Button that confirms re-flying the whole group."
+  },
+  "reFlySelectionTitle": "Sélection du groupe de re-vol",
+  "@reFlySelectionTitle": {
+    "description": "Title of the page that sets up a re-flight group."
+  },
+  "reFlyWholeEyebrow": "Manche {round} · Re-vol du groupe entier du Groupe {group}",
+  "@reFlyWholeEyebrow": {
+    "description": "Line above the title of the whole-group re-flight page.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyWholeIntro": "Tous les membres du Groupe {group} volent à nouveau dans un nouveau groupe juste après celui-ci. Activez « Re-vol accordé » pour chaque pilote qui en a bénéficié : ils obtiendront le résultat du re-vol. Tous les autres conservent le meilleur de leurs deux scores.",
+  "@reFlyWholeIntro": {
+    "description": "Explanation on the whole-group re-flight page.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyPilotsHeading": "Pilotes du Groupe {group}",
+  "@reFlyPilotsHeading": {
+    "description": "Heading of the pilot list on the whole-group re-flight page.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyGrantedCount": "{granted} sur {total} Re-vol accordé",
+  "@reFlyGrantedCount": {
+    "description": "How many pilots of the group are granted the re-flight.",
+    "placeholders": {
+      "granted": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyGrantedLabel": "Re-vol accordé",
+  "@reFlyGrantedLabel": {
+    "description": "Label of the switch that grants a pilot the re-flight."
+  },
+  "reFlyGrantedSemantic": "Re-vol accordé à {pilot}",
+  "@reFlyGrantedSemantic": {
+    "description": "Spoken label of the switch that grants a pilot the re-flight.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyPilotNumberSub": "#{number} · Groupe d'origine : Groupe {group}",
+  "@reFlyPilotNumberSub": {
+    "description": "Line under a pilot name on the re-flight page, with the pilot number.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyPilotSub": "Groupe d'origine : Groupe {group}",
+  "@reFlyPilotSub": {
+    "description": "Line under a pilot name on the re-flight page when the pilot has no number.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyRetiredNote": "Retiré, donc aucun re-vol ne peut être accordé",
+  "@reFlyRetiredNote": {
+    "description": "Why the switch of a retired pilot is disabled."
+  },
+  "reFlyAlreadyNote": "Déjà re-volé depuis ce groupe",
+  "@reFlyAlreadyNote": {
+    "description": "Why the switch of a pilot who was already re-flown is disabled."
+  },
+  "reFlyReasonLabel": "Raison",
+  "@reFlyReasonLabel": {
+    "description": "Label of the re-flight reason field."
+  },
+  "reFlyReasonHelp": "Conservé avec le re-vol dans l'historique des scores. Vous pouvez le laisser tel quel.",
+  "@reFlyReasonHelp": {
+    "description": "Help under the re-flight reason field."
+  },
+  "reFlyWholeReason": "Re-vol du groupe entier",
+  "@reFlyWholeReason": {
+    "description": "Reason filled in for a whole-group re-flight."
+  },
+  "reFlyBlockedNoGrant": "Activez « Re-vol accordé » pour au moins un pilote.",
+  "@reFlyBlockedNoGrant": {
+    "description": "Why Create group is disabled when no pilot is granted the re-flight."
+  },
+  "reFlyBlockedNoReason": "Saisissez une raison.",
+  "@reFlyBlockedNoReason": {
+    "description": "Why Create group is disabled when the reason is empty."
+  },
+  "reFlyCreate": "Créer le groupe",
+  "@reFlyCreate": {
+    "description": "Button that creates the re-flight group."
+  },
+  "reFlyCreated": "{group} créé. Il est prêt à voler.",
+  "@reFlyCreated": {
+    "description": "Message after a re-flight group is created. The group is its full name, such as \"Group B, Re-Flight 1\".",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyFailedTitle": "Le groupe de re-vol n'a pas été créé",
+  "@reFlyFailedTitle": {
+    "description": "Title of the banner shown when the server refuses to create the group."
+  },
+  "reFlyFailedBody": "{reason} Rien n'a été enregistré. Rechargez la page de notation pour voir les derniers scores, puis réessayez.",
+  "@reFlyFailedBody": {
+    "description": "Body of the banner shown when the server refuses to create the group. The reason is a full sentence from the server.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyUnreachableBody": "{reason} Vos choix sont conservés. Réessayez.",
+  "@reFlyUnreachableBody": {
+    "description": "Body of the banner shown when the server could not be reached while creating the group. The reason is a full sentence.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyReload": "Recharger la page de notation",
+  "@reFlyReload": {
+    "description": "Banner button that returns to the scoring page."
+  },
+  "reFlyTryAgain": "Réessayer",
+  "@reFlyTryAgain": {
+    "description": "Banner button that sends the create request again."
+  },
+  "reFlyLeaveTitle": "Quitter sans créer le groupe ?",
+  "@reFlyLeaveTitle": {
+    "description": "Title of the question when leaving the re-flight page with choices made."
+  },
+  "reFlyLeaveBody": "Vos choix sur cette page seront perdus.",
+  "@reFlyLeaveBody": {
+    "description": "Body of the question when leaving the re-flight page with choices made."
+  },
+  "reFlyKeepEditing": "Continuer à modifier",
+  "@reFlyKeepEditing": {
+    "description": "Button that stays on the re-flight page."
+  },
+  "reFlyLeave": "Quitter",
+  "@reFlyLeave": {
+    "description": "Button that leaves the re-flight page and drops the choices."
+  },
+  "reFlyUnavailableTitle": "Ce groupe ne peut pas être re-volé",
+  "@reFlyUnavailableTitle": {
+    "description": "Title shown when the re-flight page is opened for a group that cannot be re-flown."
+  },
+  "reFlyBack": "Retour à la notation",
+  "@reFlyBack": {
+    "description": "Button that returns to the scoring page."
+  },
+  "reFlyLoading": "Chargement du groupe…",
+  "@reFlyLoading": {
+    "description": "Spoken while the re-flight page loads."
+  },
+  "reFlyLoadFailed": "Le groupe n'a pas pu être chargé",
+  "@reFlyLoadFailed": {
+    "description": "Title when the re-flight page cannot load."
+  },
+  "shellCrumbReFlight": "Re-vol",
+  "@shellCrumbReFlight": {
+    "description": "Breadcrumb of the Re-Flight Group Selection page."
+  },
+  "reFlyNoteScoresLocked": "Déverrouillez d'abord les scores des pilotes",
+  "@reFlyNoteScoresLocked": {
+    "description": "Note under the disabled re-fly menu item when every pilot who could be granted a re-flight has a locked score."
+  },
+  "reFlyScoreLockedNote": "Score verrouillé. Déverrouillez-le pour accorder un re-vol",
+  "@reFlyScoreLockedNote": {
+    "description": "Why the switch of a pilot with a locked score is disabled."
+  },
+  "reFlyStillCreating": "Le groupe est toujours en cours de création. Attendez qu'il soit terminé.",
+  "@reFlyStillCreating": {
+    "description": "Message when the director tries to leave the re-flight page or close the app while Create group has not finished."
+  },
+  "reFlyRowNoteScoreLocked": "Déverrouiller d'abord le score du pilote",
+  "@reFlyRowNoteScoreLocked": {
+    "description": "Note under the disabled item when this pilot’s score is locked."
+  },
+  "reFlyMoveTitle": "Sélectionner le groupe",
+  "@reFlyMoveTitle": {
+    "description": "Title of the dialog that moves a pilot into another group to fly again."
+  },
+  "reFlyMoveBody": "{name} volera à nouveau dans le groupe de votre choix, au sein du tour {round}. Seuls les groupes qui n'ont pas encore volé sont listés.",
+  "@reFlyMoveBody": {
+    "description": "Body of the move dialog. The name is the pilot.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyMoveGroupLabel": "Groupe",
+  "@reFlyMoveGroupLabel": {
+    "description": "Label of the group choice in the move dialog."
+  },
+  "reFlyMoveGroupOption": "Groupe {group}",
+  "@reFlyMoveGroupOption": {
+    "description": "A group offered in the move dialog. The group is its letter.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyMoveLaneLabel": "Couloir",
+  "@reFlyMoveLaneLabel": {
+    "description": "Label of the lane choice in the move dialog."
+  },
+  "reFlyMovePlaces": "{count} sur {max} places occupées · n'a pas volé",
+  "@reFlyMovePlaces": {
+    "description": "Under a group that can take the pilot: how full it is.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyMoveNotIdeal": "Pas idéal",
+  "@reFlyMoveNotIdeal": {
+    "description": "Mark of a group that can be chosen but is full or has a teammate of the pilot."
+  },
+  "reFlyMoveWhy": "Pas idéal : {reason}",
+  "@reFlyMoveWhy": {
+    "description": "Why a group is not ideal.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyMoveFull": "Complet : {count} sur {max} places occupées",
+  "@reFlyMoveFull": {
+    "description": "Reason a group is not ideal: no open place.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyMoveTeammate": "Coéquipier dans ce groupe : {names}",
+  "@reFlyMoveTeammate": {
+    "description": "Reason a group is not ideal: pilots of the same team fly in it. Names are comma separated.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyMoveHelp": "Les groupes marqués « Pas idéal » peuvent tout de même être choisis.",
+  "@reFlyMoveHelp": {
+    "description": "Help under the group choice in the move dialog."
+  },
+  "reFlyMoveConfirm": "Déplacer le pilote",
+  "@reFlyMoveConfirm": {
+    "description": "Button that moves the pilot into the chosen group."
+  },
+  "reFlyMoveLoading": "Recherche des groupes",
+  "@reFlyMoveLoading": {
+    "description": "Spoken label while the move dialog reads the groups."
+  },
+  "reFlyMoveLoadFailed": "Les groupes n'ont pas pu être chargés",
+  "@reFlyMoveLoadFailed": {
+    "description": "Shown in the move dialog when the groups cannot be read."
+  },
+  "reFlyMoveFailedTitle": "Le pilote n'a pas été déplacé",
+  "@reFlyMoveFailedTitle": {
+    "description": "Title of the error when a move fails."
+  },
+  "reFlyStillMoving": "Le déplacement du pilote est toujours en cours. Attendez qu'il se termine.",
+  "@reFlyStillMoving": {
+    "description": "Message when the director tries to leave the scoring page or close the app while a move has not finished."
+  },
+  "reFlyRowMenu": "Sélectionner pour un re-vol…",
+  "@reFlyRowMenu": {
+    "description": "Item of a pilot row menu on the scoring page that starts awarding that pilot a re-flight."
+  },
+  "reFlyRowNoteGranted": "Re-vol déjà accordé",
+  "@reFlyRowNoteGranted": {
+    "description": "Note under the disabled item when another flight already re-flies this one."
+  },
+  "reFlyMoveDone": "{name} a été déplacé vers le groupe {group} pour un re-vol.",
+  "@reFlyMoveDone": {
+    "description": "Message after the move. The name is the pilot, the group its letter.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyMoveNone": "Aucun groupe dans ce tour ne peut accueillir {name} pour un re-vol.",
+  "@reFlyMoveNone": {
+    "description": "Shown in the move dialog when there is no group to choose. The name is the pilot.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyMovedMark": "Re-vol depuis le groupe {group}",
+  "@reFlyMovedMark": {
+    "description": "Mark on the row of a pilot moved into a group to fly again. The group is the letter or name of the group they came from.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyMoveReason": "Re-vol accordé",
+  "@reFlyMoveReason": {
+    "description": "Reason stored with a re-flight that moves a pilot into another group."
+  },
+  "reFlyDialogNo": "Non",
+  "@reFlyDialogNo": {
+    "description": "Button answering No to a re-flight question."
+  },
+  "reFlyDrawSizeLabel": "Taille du groupe",
+  "@reFlyDrawSizeLabel": {
+    "description": "Label of the group size choice."
+  },
+  "reFlyDrawSizeHelp": "Médiane de la manche {round} : {median} · la compétition autorise jusqu'à {max}",
+  "@reFlyDrawSizeHelp": {
+    "description": "Under the group size: the usual and the largest size.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "median": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyDrawSmaller": "Groupe plus petit",
+  "@reFlyDrawSmaller": {
+    "description": "Tooltip of the button that lowers the group size."
+  },
+  "reFlyDrawLarger": "Groupe plus grand",
+  "@reFlyDrawLarger": {
+    "description": "Tooltip of the button that raises the group size."
+  },
+  "reFlyDrawOverTitle": "Seuls {count} pilotes peuvent voler dans ce groupe.",
+  "@reFlyDrawOverTitle": {
+    "description": "Shown when the chosen group size cannot be filled.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyDrawOverBody": "Les autres pilotes sont retirés, déjà listés ou coéquipiers de pilotes déjà listés.",
+  "@reFlyDrawOverBody": {
+    "description": "Why a group size cannot be filled."
+  },
+  "reFlyDrawSmallTitle": "Ce groupe aura {count} pilotes, moins que la taille du groupe de {recommended}.",
+  "@reFlyDrawSmallTitle": {
+    "description": "Shown when the group has fewer pilots than the usual size.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "recommended": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyDrawSmallConfirm": "Créer un groupe de {count} au lieu de {size}",
+  "@reFlyDrawSmallConfirm": {
+    "description": "Checkbox confirming a smaller re-flight group.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyDrawCount": "{count} sur {size} places remplies",
+  "@reFlyDrawCount": {
+    "description": "How full the re-flight group is.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyDrawDeclinedCount": "{count} refusés, non comptés",
+  "@reFlyDrawDeclinedCount": {
+    "description": "How many listed pilots declined.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyDrawSearchHint": "Trouver un pilote par nom ou numéro",
+  "@reFlyDrawSearchHint": {
+    "description": "Hint of the pilot search."
+  },
+  "reFlyDrawNoMatch": "Aucun pilote ne correspond à « {query} ».",
+  "@reFlyDrawNoMatch": {
+    "description": "Shown when the search finds nobody.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyDrawTeammate": "Coéquipier de {names}",
+  "@reFlyDrawTeammate": {
+    "description": "On a search result: listed pilots of the same team. Names are comma separated.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyDrawListed": "Déjà listé",
+  "@reFlyDrawListed": {
+    "description": "Why a search result cannot be added."
+  },
+  "reFlyDrawRetired": "Retiré",
+  "@reFlyDrawRetired": {
+    "description": "Why a pilot cannot be granted a re-flight."
+  },
+  "reFlyDrawFull": "Le groupe est complet",
+  "@reFlyDrawFull": {
+    "description": "Why a search result cannot be added."
+  },
+  "reFlyDrawNotFlying": "Ne vole pas cette manche",
+  "@reFlyDrawNotFlying": {
+    "description": "Why a pilot cannot be granted a re-flight."
+  },
+  "reFlyDrawOtherDraw": "Un autre tirage au sort pour ce pilote est en cours",
+  "@reFlyDrawOtherDraw": {
+    "description": "Why a pilot cannot be granted a re-flight."
+  },
+  "reFlyDrawRandom": "Ajouter aléatoirement",
+  "@reFlyDrawRandom": {
+    "description": "Button that draws one pilot into the group."
+  },
+  "reFlyDrawRandomHelp": "Ajoute un pilote à la fois, tiré parmi les pilotes non présents dans ce groupe. Ne choisit jamais les pilotes retirés, les coéquipiers de pilotes déjà listés, ou ceux qui ont refusé.",
+  "@reFlyDrawRandomHelp": {
+    "description": "Explains the Add Random button."
+  },
+  "reFlyDrawRandomFull": "Le groupe est complet. Retirez un pilote ou agrandissez le groupe pour en ajouter.",
+  "@reFlyDrawRandomFull": {
+    "description": "Why Add Random is off."
+  },
+  "reFlyDrawRandomNone": "Il ne reste aucun pilote à tirer.",
+  "@reFlyDrawRandomNone": {
+    "description": "Why Add Random is off."
+  },
+  "reFlyDrawEmptyBody": "Trouvez-les ci-dessus. Utilisez ensuite « Ajouter aléatoirement » pour compléter le groupe avec des pilotes tirés au sort.",
+  "@reFlyDrawEmptyBody": {
+    "description": "Text shown while no pilot is listed."
+  },
+  "reFlyDrawOriginal": "Groupe d'origine : Groupe {group}",
+  "@reFlyDrawOriginal": {
+    "description": "Under a listed pilot: the group they flew in. The group is its letter.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyDrawHowRandom": "Ajouté aléatoirement",
+  "@reFlyDrawHowRandom": {
+    "description": "Under a listed pilot: drawn by Add Random."
+  },
+  "reFlyDrawHowRow": "Depuis le menu de la ligne",
+  "@reFlyDrawHowRow": {
+    "description": "Under a listed pilot: selected on the scoring page."
+  },
+  "reFlyDrawHowSearch": "Ajouté par recherche",
+  "@reFlyDrawHowSearch": {
+    "description": "Under a listed pilot: found with the search."
+  },
+  "reFlyDrawAccepts": "Accepte",
+  "@reFlyDrawAccepts": {
+    "description": "Choice: the pilot flies in the re-flight group without being granted it."
+  },
+  "reFlyDrawDeclines": "Refuse",
+  "@reFlyDrawDeclines": {
+    "description": "Choice: the pilot declines to fly in the re-flight group."
+  },
+  "reFlyDrawChoiceFor": "Choix pour {name}",
+  "@reFlyDrawChoiceFor": {
+    "description": "Spoken label of the choices of a listed pilot.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyDrawRemove": "Retirer {name}",
+  "@reFlyDrawRemove": {
+    "description": "Tooltip of the button that removes a listed pilot.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyDrawNoteDeclined": "Refusé. Reste listé, ne compte pas dans la taille du groupe, et « Ajouter aléatoirement » ne choisira plus ce pilote.",
+  "@reFlyDrawNoteDeclined": {
+    "description": "Under a listed pilot who declined."
+  },
+  "reFlyDrawNoteChoose": "Choisissez « Accepte » ou « Refuse » pour ce pilote.",
+  "@reFlyDrawNoteChoose": {
+    "description": "Under a pilot just drawn."
+  },
+  "reFlyDrawAddedRandom": "{name} ajouté aléatoirement. Choisissez « Accepte » ou « Refuse ».",
+  "@reFlyDrawAddedRandom": {
+    "description": "Spoken after Add Random.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyDrawRemoved": "{name} retiré.",
+  "@reFlyDrawRemoved": {
+    "description": "Spoken after a pilot is removed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyDrawBlockedTwo": "Ajoutez au moins 2 pilotes.",
+  "@reFlyDrawBlockedTwo": {
+    "description": "Why Create group is off."
+  },
+  "reFlyDrawBlockedChoice": "{count, plural, =1{1 pilote doit faire un choix.} other{{count} pilotes doivent faire un choix.}}",
+  "@reFlyDrawBlockedChoice": {
+    "description": "Why Create group is off.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyDrawBlockedSmall": "Confirmez le groupe plus petit.",
+  "@reFlyDrawBlockedSmall": {
+    "description": "Why Create group is off."
+  },
+  "reFlyDrawBlockedDeviation": "Cochez d'abord « Je comprends ».",
+  "@reFlyDrawBlockedDeviation": {
+    "description": "Why Create group is off."
+  },
+  "reFlyDrawShow": "Afficher",
+  "@reFlyDrawShow": {
+    "description": "Button that scrolls to what blocks Create group."
+  },
+  "reFlyDrawDevTitle": "Déplacer le pilote était l'option préférée",
+  "@reFlyDrawDevTitle": {
+    "description": "Title of the notice that a move was possible."
+  },
+  "reFlyDrawOfflineTitle": "Vous êtes hors ligne",
+  "@reFlyDrawOfflineTitle": {
+    "description": "Title of the notice on the draw page without a connection."
+  },
+  "reFlyDrawOfflineBody": "Vous pouvez toujours créer le groupe. Il est enregistré sur cet appareil et synchronisé lorsque vous serez de nouveau en ligne.",
+  "@reFlyDrawOfflineBody": {
+    "description": "Body of the notice on the draw page without a connection."
+  },
+  "reFlyExistingTitle": "Re-voler dans un groupe existant ?",
+  "@reFlyExistingTitle": {
+    "description": "Title of the question asked before a pilot is given a re-flight."
+  },
+  "reFlyExistingBody": "Ce pilote doit-il avoir un re-vol dans un groupe à venir ? Choisissez « Non » s’il doit avoir un re-vol dans un groupe complété par tirage au sort.",
+  "@reFlyExistingBody": {
+    "description": "Body of the question asked before a pilot is given a re-flight."
+  },
+  "reFlyDrawEyebrow": "Tour {round} · Re-vol par tirage au sort",
+  "@reFlyDrawEyebrow": {
+    "description": "Line above the title of the page that puts together a drawn re-flight group.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyDrawIntro": "Ajoutez les pilotes qui ont un re-vol accordé, puis complétez le groupe avec des pilotes tirés au sort. Les pilotes avec un re-vol accordé obtiennent le résultat du re-vol ; les autres gardent le meilleur de leurs deux scores. Le groupe est ajouté à la fin du tour {round}.",
+  "@reFlyDrawIntro": {
+    "description": "Introduction of the draw page.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyDrawSizeNote": "La taille de groupe de la discipline est {recommended}. Ce groupe de re-vol aura {size} places.",
+  "@reFlyDrawSizeNote": {
+    "description": "Shown when the chosen size differs from the usual one.",
+    "placeholders": {
+      "recommended": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyDrawListTitle": "Pilotes de ce re-vol",
+  "@reFlyDrawListTitle": {
+    "description": "Heading of the list of pilots on the draw page."
+  },
+  "reFlyDrawSearchLabel": "Trouver un pilote pour lui accorder un re-vol",
+  "@reFlyDrawSearchLabel": {
+    "description": "Label of the pilot search on the draw page."
+  },
+  "reFlyDrawCannotGrant": "Impossible d’accorder un re-vol",
+  "@reFlyDrawCannotGrant": {
+    "description": "Why a pilot cannot be granted a re-flight, when no better reason is known."
+  },
+  "reFlyDrawMixed": "Vole dans un autre re-vol que les pilotes déjà retenus",
+  "@reFlyDrawMixed": {
+    "description": "Why a pilot cannot be granted this re-flight."
+  },
+  "reFlyDrawEmptyTitle": "Ajoutez les pilotes qui ont un re-vol accordé",
+  "@reFlyDrawEmptyTitle": {
+    "description": "Title shown while no pilot is listed."
+  },
+  "reFlyDrawAddedSearch": "{name} ajouté, Re-vol accordé.",
+  "@reFlyDrawAddedSearch": {
+    "description": "Spoken after a pilot is added with the search.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyDrawMinNone": "Un groupe de re-vol nécessite au moins 2 pilotes.",
+  "@reFlyDrawMinNone": {
+    "description": "Shown while no pilot is counted."
+  },
+  "reFlyDrawMinOne": "Un groupe de re-vol nécessite au moins 2 pilotes. Ajoutez-en un ou utilisez « Ajouter aléatoirement ».",
+  "@reFlyDrawMinOne": {
+    "description": "Shown while one pilot is counted."
+  },
+  "reFlyDrawBlockedGrant": "Marquez au moins un pilote « Re-vol accordé ».",
+  "@reFlyDrawBlockedGrant": {
+    "description": "Why Create group is off."
+  },
+  "reFlyDrawDevBody": "Déplacer {name} dans le groupe {group} donnerait aussi un re-vol dans ce tour, sans tirer de pilotes supplémentaires.",
+  "@reFlyDrawDevBody": {
+    "description": "Body of the notice that a move was possible.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyDrawDevConfirm": "Je comprends, créer plutôt un groupe de re-vol",
+  "@reFlyDrawDevConfirm": {
+    "description": "Checkbox acknowledging the deviation."
+  },
+  "reFlyDrawFailedBody": "{reason} Rien n'a été enregistré et votre groupe est conservé ici. Vérifiez-le et réessayez.",
+  "@reFlyDrawFailedBody": {
+    "description": "Error on the draw page after the server refused to create the group.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyDrawRedrawTitle": "Les pilotes tirés au hasard ont été retirés",
+  "@reFlyDrawRedrawTitle": {
+    "description": "Title of the notice after drawn pilots had to be removed."
+  },
+  "reFlyDrawBlockedPilot": "{name} : {reason}",
+  "@reFlyDrawBlockedPilot": {
+    "description": "Why Create group is off: a listed pilot and what is wrong with them.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyDrawRedrawBody": "Les pilotes pouvant être tirés au sort ont changé. Ceux ajoutés au hasard ont été retirés, sauf s’ils ont un re-vol accordé ou ont refusé. Utilisez à nouveau « Ajouter aléatoirement ».",
+  "@reFlyDrawRedrawBody": {
+    "description": "Body of the notice after drawn pilots had to be removed."
+  },
+  "reFlyDrawShortTitle": "{count} places sur {size} sont remplies.",
+  "@reFlyDrawShortTitle": {
+    "description": "Shown when a re-flight group has fewer pilots than the places asked for.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyEarlierTitle": "Le groupe a déjà été créé",
+  "@reFlyEarlierTitle": {
+    "description": "Shown on a re-flight page when an earlier try had stored the group."
+  },
+  "reFlyEarlierBody": "Une tentative précédente a atteint le serveur. Vos modifications ultérieures n’ont pas été enregistrées. Vérifiez le groupe sur la page de saisie des scores.",
+  "@reFlyEarlierBody": {
+    "description": "Explains why the changed re-flight could not be saved."
+  },
+  "reFlyEarlierOpen": "Ouvrir le groupe",
+  "@reFlyEarlierOpen": {
+    "description": "Button that opens the re-flight group an earlier try stored."
+  },
+  "reFlyMoveEarlierTitle": "Le pilote a déjà été déplacé",
+  "@reFlyMoveEarlierTitle": {
+    "description": "Title of the move dialog when an earlier try had already moved the pilot."
+  },
+  "reFlyEarlierUnreadBody": "Une tentative précédente a atteint le serveur et vos modifications ultérieures n’ont pas été enregistrées. Le groupe n’a pas encore pu être lu. Réessayez.",
+  "@reFlyEarlierUnreadBody": {
+    "description": "Shown when an earlier try had stored the re-flight but it cannot be read now."
+  },
+  "reFlyCancelMenu": "Annuler le re-vol…",
+  "@reFlyCancelMenu": {
+    "description": "Menu item that cancels a re-flight."
+  },
+  "reFlyCancelTitle": "Annuler ce re-vol ?",
+  "@reFlyCancelTitle": {
+    "description": "Title of the dialog that confirms cancelling a re-flight."
+  },
+  "reFlyCancelGroupBody": "{name} est annulé et son groupe disparaît. Le score d’origine de chaque pilote compte de nouveau. L’annulation est conservée dans l’historique.",
+  "@reFlyCancelGroupBody": {
+    "description": "What cancelling a re-flight group does. The name is such as \"Group B, Re-Flight 1\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyCancelMoveBody": "Le déplacement de {pilot} vers le groupe {group} est annulé et ce vol disparaît. Le vol d’origine compte de nouveau. L’annulation est conservée dans l’historique.",
+  "@reFlyCancelMoveBody": {
+    "description": "What cancelling a re-flight by moving a pilot does.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyCancelKeep": "Conserver le re-vol",
+  "@reFlyCancelKeep": {
+    "description": "Closes the cancel dialog without cancelling."
+  },
+  "reFlyCancelConfirm": "Annuler le re-vol",
+  "@reFlyCancelConfirm": {
+    "description": "Button that cancels the re-flight."
+  },
+  "reFlyCancelReason": "Re-vol annulé",
+  "@reFlyCancelReason": {
+    "description": "Reason stored with a cancelled re-flight."
+  },
+  "reFlyCancelDone": "{name} annulé. Les scores d’origine comptent.",
+  "@reFlyCancelDone": {
+    "description": "Message after a re-flight is cancelled.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyCancelFailedTitle": "Le re-vol n’a pas été annulé",
+  "@reFlyCancelFailedTitle": {
+    "description": "Title shown when cancelling a re-flight fails."
+  },
+  "reFlyCancelPending": "Annulation du re-vol en cours.",
+  "@reFlyCancelPending": {
+    "description": "Said while a cancellation waits for its answer."
+  },
+  "reFlyCancelNoteFinalized": "Les re-vols terminés ne peuvent pas être annulés ici",
+  "@reFlyCancelNoteFinalized": {
+    "description": "Why Cancel re-flight is off."
+  },
+  "reFlyCancelNoteScores": "Des scores sont saisis dans ce re-vol",
+  "@reFlyCancelNoteScores": {
+    "description": "Why Cancel re-flight is off."
+  },
+  "reFlyCancelNoteFollowUp": "Un re-vol ultérieur suit. Annulez-le d’abord",
+  "@reFlyCancelNoteFollowUp": {
+    "description": "Why Cancel re-flight is off."
+  },
+  "reFlyStripWhole": "Re-vol de tout le groupe {group}",
+  "@reFlyStripWhole": {
+    "description": "Status line of a re-flight group that re-flies a whole group.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyStripDraw": "Re-vol tiré au sort pour le groupe {group}",
+  "@reFlyStripDraw": {
+    "description": "Status line of a re-flight group put together by a draw.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyStripReason": "Motif : {reason}",
+  "@reFlyStripReason": {
+    "description": "The reason a re-flight was awarded.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyStripIncludes": "{count, plural, =1{Comprend 1 re-vol} other{Comprend {count} re-vols}}",
+  "@reFlyStripIncludes": {
+    "description": "Status line of a regular group that pilots were moved into for a re-flight.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyChipReady": "Prêt à voler",
+  "@reFlyChipReady": {
+    "description": "Chip of a re-flight group that waits to be flown."
+  },
+  "reFlyChipFinalized": "Terminé",
+  "@reFlyChipFinalized": {
+    "description": "Chip of a re-flight group whose flights are all official."
+  },
+  "reFlyChipPending": "En préparation",
+  "@reFlyChipPending": {
+    "description": "Chip of a re-flight group that is not yet ready."
+  },
+  "reFlyRowFliesIn": "Vole dans {name}",
+  "@reFlyRowFliesIn": {
+    "description": "On a claimant’s original row: the re-flight group they fly in.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyRowFliesInRound": "Vole dans le groupe {group} pendant cette manche",
+  "@reFlyRowFliesInRound": {
+    "description": "On a moved claimant’s original row.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyRowNotEditable": "Non modifiable ici",
+  "@reFlyRowNotEditable": {
+    "description": "Tooltip on a claimant’s original row."
+  },
+  "reFlyMarkGranted": "Re-vol accordé",
+  "@reFlyMarkGranted": {
+    "description": "Under a pilot in a re-flight group who was granted the re-flight."
+  },
+  "reFlyMarkAccepted": "Accepté · meilleur des 2",
+  "@reFlyMarkAccepted": {
+    "description": "Under a pilot in a re-flight group who keeps the better of two scores."
+  },
+  "reFlyBandGrantedTitle": "Re-vol accordé",
+  "@reFlyBandGrantedTitle": {
+    "description": "Title of the re-flight block for a pilot granted a re-flight."
+  },
+  "reFlyBandOriginalText": "{pilot} vole de nouveau dans {where}. Ce vol donne le score de la manche {round} ; ce vol de {here} ne compte pas.",
+  "@reFlyBandOriginalText": {
+    "description": "Re-flight block on a claimant’s original row.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "where": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      },
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyBandFlightText": "Ce vol donne le score de {pilot} pour la manche {round}. Le vol de {other} ne compte pas.",
+  "@reFlyBandFlightText": {
+    "description": "Re-flight block on the flight a pilot was granted.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyBandBetterTitle": "Meilleur des deux vols",
+  "@reFlyBandBetterTitle": {
+    "description": "Title of the re-flight block for a pilot who keeps the better score."
+  },
+  "reFlyBandBetterText": "{pilot} vole aussi dans {name}. Le meilleur des deux scores donne le score de la manche {round}.",
+  "@reFlyBandBetterText": {
+    "description": "Re-flight block for a pilot who keeps the better of two scores.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlyBandGo": "Aller à {name}",
+  "@reFlyBandGo": {
+    "description": "Button that opens the group a claimant flies in.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlyBandCounts": "Compte",
+  "@reFlyBandCounts": {
+    "description": "A flight that supplies the round score."
+  },
+  "reFlyBandNotCounted": "Ne compte pas",
+  "@reFlyBandNotCounted": {
+    "description": "A flight that does not supply the round score."
+  },
+  "reFlyBandWaiting": "En attente",
+  "@reFlyBandWaiting": {
+    "description": "A flown flight whose comparison waits for the other."
+  },
+  "reFlyBandNotFlown": "Pas encore volé",
+  "@reFlyBandNotFlown": {
+    "description": "A flight of a re-flight without a score."
+  },
+  "reFlyCountsSemantic": "Compte comme score de la manche",
+  "@reFlyCountsSemantic": {
+    "description": "Label of the check beside the score that counts."
   }
 }

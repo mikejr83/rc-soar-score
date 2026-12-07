@@ -939,8 +939,10 @@ void _tests(SliceBackend backend) {
         final reflightSlot = await repository.scorePlaceholderRepository
             .findForAssignment(flightId);
         expect(reflightSlot!.scoreRevision, 1);
+        // Once both flights are scored nothing is owed, so the default is
+        // the original; the re-flight's group is asked for by its flight.
         final (scoredGroupStatus, scoredGroup) = await get(
-          '/rounds/1/group-results',
+          '/rounds/1/group-results?flight=2',
         );
         expect(scoredGroupStatus, 200, reason: '$scoredGroup');
         expect(scoredGroup['group'], 'B');
@@ -993,8 +995,10 @@ void _tests(SliceBackend backend) {
             metadata: metadata.forPart(to.value),
           );
         }
+        // Two empty flights are offered in the order they are flown: the
+        // original, then the re-flight.
         final (_, firstEntry) = await get('/rounds/1/entry');
-        expect(firstEntry['assignment_id'], emptyReflight.value);
+        expect(firstEntry['assignment_id'], emptyOriginal.value);
         final (firstStatus, firstScore) = await submit(
           1,
           mutation: 'two-empty-first',
@@ -1002,7 +1006,7 @@ void _tests(SliceBackend backend) {
         expect(firstStatus, 201, reason: '$firstScore');
         expect(firstScore['next_round'], 1);
         final (_, secondEntry) = await get('/rounds/1/entry');
-        expect(secondEntry['assignment_id'], emptyOriginal.value);
+        expect(secondEntry['assignment_id'], emptyReflight.value);
         final (secondStatus, secondScore) = await submit(
           1,
           mutation: 'two-empty-second',
@@ -1010,7 +1014,7 @@ void _tests(SliceBackend backend) {
         expect(secondStatus, 201, reason: '$secondScore');
         expect(secondScore['next_round'], 2);
         final (resetGroupStatus, resetGroup) = await get(
-          '/rounds/1/group-results',
+          '/rounds/1/group-results?flight=2',
         );
         expect(resetGroupStatus, 200, reason: '$resetGroup');
         expect(resetGroup['group'], 'B');

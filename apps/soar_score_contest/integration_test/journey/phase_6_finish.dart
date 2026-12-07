@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
+import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_contest/widgets/reports/standings/standings_table_view.dart';
 
 import '../support/interact.dart'
@@ -242,6 +243,27 @@ Future<void> runFinishPhase(Journey journey, JourneyContext data) async {
       }
       // The retired pilot has no score in the round they left.
       expect(worst.cells[data.rounds]?.score ?? 0, 0);
+
+      // Round 1 holds a re-flown group (phase 5): its claimant's round score
+      // is the re-flight's, marked and explained by the key. A pilot who did
+      // not claim it may also have improved: the group is normalized again,
+      // and phase 5 corrected one of its original flights, so the originals
+      // and the re-flight are not on the same scale. Whether a ‡ shows is
+      // therefore the data's; the key must follow the marks.
+      final words = AppLocalizationsEn();
+      expect(find.textContaining('†'), findsWidgets);
+      expect(find.text(words.standingsKeyClaimant), findsOneWidget);
+      final improved = find.byWidgetPredicate(
+        (w) =>
+            w is Text &&
+            ((w.data ?? '').contains('‡') ||
+                (w.textSpan?.toPlainText().contains('‡') ?? false)) &&
+            w.data != words.standingsKeyImproved,
+      );
+      expect(
+        find.text(words.standingsKeyImproved),
+        improved.evaluate().isEmpty ? findsNothing : findsOneWidget,
+      );
 
       // An option adds its column at once.
       await tapVisible(

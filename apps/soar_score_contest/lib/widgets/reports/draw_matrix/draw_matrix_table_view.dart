@@ -162,7 +162,9 @@ class DrawMatrixTableView extends StatelessWidget {
           ),
           child: Text.rich(
             TextSpan(
-              text: l10n.matrixGroupRow(row.label),
+              text: row.reFlight == null
+                  ? l10n.matrixGroupRow(row.label)
+                  : l10n.matrixReFlightGroupLabel(row.label, row.reFlight!),
               children: [
                 TextSpan(
                   text:

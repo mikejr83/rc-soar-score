@@ -809,5 +809,134 @@
   "accountBackToContests": "Back to contests",
   "@accountBackToContests": {
     "description": "Tooltip of the back arrow on the account page."
+  },
+  "reFlightCardMove": "Re-Flight granted; flying Group {group}",
+  "@reFlightCardMove": {
+    "description": "Card text on the pilot overview for the pilot awarded a re-flight that is flown by moving to a later group of the same round. {group} is the letter of the group they fly.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlightCardClaimed": "Re-Flight granted for Group {group}",
+  "@reFlightCardClaimed": {
+    "description": "Card text on the pilot overview for the pilot awarded a re-flight of a drawn group or of the whole group. {group} is the letter of the group that is re-flown.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlightCardSelected": "Selected for re-flight of Group {group}.",
+  "@reFlightCardSelected": {
+    "description": "Card text on the pilot overview for a pilot who flies a re-flight group without having been awarded the re-flight. {group} is the letter of the group that is re-flown.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlightGroupHeading": "Group {group} Re-Flight {number}",
+  "@reFlightGroupHeading": {
+    "description": "Heading of a group of its own that flies a re-flight: the re-flown group and the re-flight's number.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "reFlightGroupName": "Group {group}",
+  "@reFlightGroupName": {
+    "description": "Heading of an ordinary group a pilot flies a re-flight in.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlightChip": "Re-Flight",
+  "@reFlightChip": {
+    "description": "Short label of a flight that is a re-flight, on the pilot overview and the score entry page."
+  },
+  "reFlightGrantedChip": "Re-Flight granted",
+  "@reFlightGrantedChip": {
+    "description": "Status chip of an original flight that the pilot was granted a re-flight of: it does not have to be scored."
+  },
+  "reFlightEntryNotice": "This flight is a re-flight. Enter its score the way you would for any round.",
+  "@reFlightEntryNotice": {
+    "description": "Note on the score entry page when the flight is a re-flight."
+  },
+  "reFlightPendingNote": "The group for the re-flight is still being arranged. Your director will tell you when to fly it.",
+  "@reFlightPendingNote": {
+    "description": "Note on the pilot overview under a granted re-flight whose group does not exist yet (a draw in progress)."
+  },
+  "viewResults": "View Results",
+  "@viewResults": {
+    "description": "Button on the pilot overview under a group of a round that has a re-flight; opens the results of that group."
+  },
+  "viewResultsSemantics": "View results of {group}",
+  "@viewResultsSemantics": {
+    "description": "Screen reader label of a View Results button; {group} names the group, such as Group B or Group B Re-Flight 1.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlightRoundScore": "Round score {score}",
+  "@reFlightRoundScore": {
+    "description": "The pilot's round score on a round with a re-flight.",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlightRoundScorePreliminary": "Round score {score} (preliminary)",
+  "@reFlightRoundScorePreliminary": {
+    "description": "The pilot's round score on a round with a re-flight while it rests on scores that are not official yet.",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "reFlightGrantedToPilot": "Re-Flight granted to pilot",
+  "@reFlightGrantedToPilot": {
+    "description": "Shown in the group results in place of the score pieces for a flight the pilot was granted a re-flight of."
+  },
+  "reFlightNotCounted": "This flight does not count: the pilot's round score is another flight.",
+  "@reFlightNotCounted": {
+    "description": "Note under a flight in the group results that the pilot's round score does not use (shown struck through)."
+  },
+  "roundIndicatorClaimedLegend": "† Re-flight result: the pilot claimed the re-flight and its score is the round score.",
+  "@roundIndicatorClaimedLegend": {
+    "description": "Legend of the dagger indicator under the standings and the group results."
+  },
+  "roundIndicatorImprovedLegend": "‡ Improved by a re-flight: the pilot did not claim it, and the re-flight score was higher and counted.",
+  "@roundIndicatorImprovedLegend": {
+    "description": "Legend of the double dagger indicator under the standings and the group results."
+  },
+  "roundIndicatorClaimedSemantics": "Re-flight result, rounds {rounds}",
+  "@roundIndicatorClaimedSemantics": {
+    "description": "Screen reader label of the dagger next to a score in the standings; {rounds} lists the round numbers.",
+    "placeholders": {
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "roundIndicatorImprovedSemantics": "Improved by a re-flight, rounds {rounds}",
+  "@roundIndicatorImprovedSemantics": {
+    "description": "Screen reader label of the double dagger next to a score in the standings; {rounds} lists the round numbers.",
+    "placeholders": {
+      "rounds": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -17,6 +17,7 @@ import 'package:soar_score_api_handlers/handlers/directory_entry_handlers.dart';
 import 'package:soar_score_api_handlers/handlers/directory_lookup_handlers.dart';
 import 'package:soar_score_api_handlers/handlers/landing_table_handlers.dart';
 import 'package:soar_score_api_handlers/handlers/matrix_handlers.dart';
+import 'package:soar_score_api_handlers/handlers/re_flight_handlers.dart';
 import 'package:soar_score_api_handlers/handlers/models_handlers.dart';
 import 'package:soar_score_api_handlers/handlers/invitation_handlers.dart';
 import 'package:soar_score_api_handlers/handlers/participant_handlers.dart';
@@ -113,6 +114,7 @@ createHandlers(
     recalculation: recalculation,
     promotionIntents: promotionIntents,
   );
+  addReFlightRoutes(router, repository, recalculation: recalculation);
   addScoreRoutes(
     router,
     repository,

@@ -640,4 +640,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountBackToContests => 'Back to contests';
+
+  @override
+  String reFlightCardMove(String group) {
+    return 'Re-Flight granted; flying Group $group';
+  }
+
+  @override
+  String reFlightCardClaimed(String group) {
+    return 'Re-Flight granted for Group $group';
+  }
+
+  @override
+  String reFlightCardSelected(String group) {
+    return 'Selected for re-flight of Group $group.';
+  }
+
+  @override
+  String reFlightGroupHeading(String group, int number) {
+    return 'Group $group Re-Flight $number';
+  }
+
+  @override
+  String reFlightGroupName(String group) {
+    return 'Group $group';
+  }
+
+  @override
+  String get reFlightChip => 'Re-Flight';
+
+  @override
+  String get reFlightGrantedChip => 'Re-Flight granted';
+
+  @override
+  String get reFlightEntryNotice =>
+      'This flight is a re-flight. Enter its score the way you would for any round.';
+
+  @override
+  String get reFlightPendingNote =>
+      'The group for the re-flight is still being arranged. Your director will tell you when to fly it.';
+
+  @override
+  String get viewResults => 'View Results';
+
+  @override
+  String viewResultsSemantics(String group) {
+    return 'View results of $group';
+  }
+
+  @override
+  String reFlightRoundScore(String score) {
+    return 'Round score $score';
+  }
+
+  @override
+  String reFlightRoundScorePreliminary(String score) {
+    return 'Round score $score (preliminary)';
+  }
+
+  @override
+  String get reFlightGrantedToPilot => 'Re-Flight granted to pilot';
+
+  @override
+  String get reFlightNotCounted =>
+      'This flight does not count: the pilot\'s round score is another flight.';
+
+  @override
+  String get roundIndicatorClaimedLegend =>
+      '† Re-flight result: the pilot claimed the re-flight and its score is the round score.';
+
+  @override
+  String get roundIndicatorImprovedLegend =>
+      '‡ Improved by a re-flight: the pilot did not claim it, and the re-flight score was higher and counted.';
+
+  @override
+  String roundIndicatorClaimedSemantics(String rounds) {
+    return 'Re-flight result, rounds $rounds';
+  }
+
+  @override
+  String roundIndicatorImprovedSemantics(String rounds) {
+    return 'Improved by a re-flight, rounds $rounds';
+  }
 }

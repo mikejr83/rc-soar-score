@@ -232,6 +232,33 @@ class SeededContest {
   }
 
   /// Moves the E2E server's invitation clock forward.
+  /// The director awards [names] (pilots of [group] in [round]) a re-flight
+  /// of the whole group, through the E2E server's hook (there is no REST route
+  /// for it).
+  Future<void> awardReFlight(
+    List<String> names, {
+    required int round,
+    required int group,
+  }) async {
+    final response = await http.post(
+      Uri.parse(
+        '${const String.fromEnvironment('SOAR_SCORE_API_BASE_URL')}'
+        '/__e2e/director-reflight',
+      ),
+      body: jsonEncode({
+        'contest_id': id,
+        'round': round,
+        'group': group,
+        'participation_ids': [for (final n in names) participations[n]],
+      }),
+    );
+    if (response.statusCode != 201) {
+      throw StateError(
+        'director-reflight answered ${response.statusCode}: ${response.body}',
+      );
+    }
+  }
+
   Future<void> advanceClock(int hours) async {
     final response = await http.post(
       Uri.parse(

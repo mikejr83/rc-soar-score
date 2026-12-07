@@ -30,7 +30,7 @@
 | `participants`             | JSON        | No       | null    | One entry per pilot: `pilot_key` and non-identifying display data (class, number, team key). Names and other identifying details are never embedded; they live in PublicationParticipant           |
 | `teams`                    | JSON        | No       | null    | Team display data when teams are used: team key, name, member `pilot_key` list                                                                                                                     |
 | `matrix_info`              | JSON        | No       | null    | Rounds, groups, lanes, and each pilot's assignments                                                                                                                                                |
-| `scores`                   | JSON        | No       | null    | Round scores per pilot. Each entry carries `raw_components`: the official score's values for the discipline's published score fields (see `calculation_metadata.score_fields`), keyed by field key |
+| `scores`                   | JSON        | No       | null    | Round scores per pilot. Each entry carries `raw_components`: the official score's values for the discipline's published score fields (see `calculation_metadata.score_fields`), keyed by field key. A pilot who flew a round more than once has an entry for every flight; see [Re-flights in the projection](#re-flights-in-the-projection) |
 | `standings`                | JSON        | No       | null    | Overall scores and placing for pilots and teams after each completed round, so the site can show them as of any round                                                                              |
 | `calculation_metadata`     | JSON        | No       | null    | Calculation metadata and provenance needed to explain the displayed results, including `score_fields` (key, name, type, unit and precision of each published raw component)                        |
 | `published_at`             | timestamptz | Yes      | -       | When the projection was published                                                                                                                                                                  |
@@ -68,3 +68,32 @@
 - A successful publish updates the parent PublicationIdentity's `published_at` (first publish only) and `current_projection_id`
 - Atomicity guarantees: the projection is never partially visible to readers
 - Idempotent under identical source revisions and request: republishing with no changes yields an equivalent projection and the same acknowledgement
+
+## Re-flights in the projection
+
+The re-flight keys are additive and optional: a projection published before they existed has none, and a reader that does not know them still reads the earlier shape. The rules are in [`reflights.md`](../../business-requirements/flight-group-management/reflights.md).
+
+Every entry of `scores` also carries:
+
+| Key | Meaning |
+| --- | --- |
+| `flight_kind` | `original`, `re_flight` (a re-flown or drawn group), or `move_to_group` (the claimant of a move flies in a later group of the round) |
+| `flight_sequence` | The flight's order within the round: the original is 1, a re-flight takes the next number |
+| `claimed` | The pilot was awarded the re-flight this flight belongs to (the claimant) |
+| `granted` | This is the flight a claimed re-flight re-flies. Published as "re-flight granted": `outcome`, `raw_points`, `landing_points`, `penalty_points` and `group_score` are null and `raw_components` is empty. A granted flight that was never scored still has an entry |
+| `selected` | This flight is the pilot's round score (exactly one flight per pilot and round, none while a claimed re-flight has no score) |
+| `selection` | Why it is or is not selected: `only`, `claimed_re_flight`, `higher_score`, `replaced_by_claim`, `awaiting_claim`, `lower_score` |
+
+Each flight's `group_score` is normalized in its own group. Both flights of a non-claimant are published, the original staying in its original group. `re_flight` keeps its #457 meaning (the sequence of a re-flown or drawn group whose group is final) and is null for a move.
+
+Each `matrix_info.rounds[]` assignment carries `flight_kind`, `flight_sequence`, `claimed` and `granted` with the same meanings, and each round carries `group_order`, the group numbers of the round in the order they are listed (a re-flight group where it is flown: after the group it re-flies, after the re-flight it follows, a random draw last), and `re_flights`, one row per re-flight of the round in any state:
+
+| Key | Meaning |
+| --- | --- |
+| `sequence`, `source_group` | The re-flight number for the source group, and the group it re-flies |
+| `type` | `refly_entire_group`, `random_draw` or `move_to_group` |
+| `group` | The group it is flown in once the group is final (`ready`, `finalized`); null while `pending` or `cancelled` |
+| `status` | `pending` (being formed or drawn), `ready` (group final, flights to fly or score), `finalized`, `cancelled` |
+| `claimants` | Pilot keys of the pilots awarded the re-flight |
+
+A pilot's overall round indicator is derived from the selected flight: `†` when it is `claimed`; `‡` when it is not the pilot's original flight, not `claimed`, and `selection` is `higher_score`.

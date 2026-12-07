@@ -17,6 +17,10 @@ class ReFlightParticipantRepository extends DriftRepository
       _store.whereId('re_flight_id', reFlightId, orderBy: 'id');
 
   @override
+  Future<List<core.ReFlightParticipant>> listForContest(core.Id contestId) =>
+      _store.whereId('contest_id', contestId, orderBy: 'id');
+
+  @override
   Future<List<core.ReFlightParticipant>> listForParticipation(
     core.Id contestParticipationId,
   ) => _store.whereId(

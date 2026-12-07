@@ -1,11 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
+import '../l10n/re_flight_labels.dart';
 import '../models/pilot_round.dart';
 import 'status_chip.dart';
 
 /// One round on the pilot overview: the draw, who entered the score, the
 /// status, and Enter (next round only) or View (scored rounds).
+///
+/// A round the pilot was granted or selected for a re-flight of also lists
+/// each re-flight with its own card text, group and buttons, and the round
+/// score once one counts.
 class PilotRoundCard extends StatelessWidget {
   const PilotRoundCard({
     required this.round,
@@ -13,6 +18,9 @@ class PilotRoundCard extends StatelessWidget {
     required this.onEnter,
     required this.onView,
     required this.onFlightResults,
+    this.onEnterReFlight,
+    this.onViewReFlight,
+    this.onReFlightResults,
     super.key,
   });
 
@@ -24,60 +32,52 @@ class PilotRoundCard extends StatelessWidget {
   final VoidCallback onView;
 
   /// Opens the group results; offered once a score was entered for the round.
+  /// On a round with a re-flight it opens the original group's results.
   final VoidCallback onFlightResults;
+
+  /// Open a re-flight's score entry, its entered score and its group's
+  /// results.
+  final ValueChanged<PilotReFlight>? onEnterReFlight;
+  final ValueChanged<PilotReFlight>? onViewReFlight;
+  final ValueChanged<PilotReFlight>? onReFlightResults;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final muted = scheme.onSurfaceVariant;
+    final l10n = AppLocalizations.of(context);
     final status = round.status;
-    final isNext = status == PilotRoundStatus.nextToScore;
-    final note = switch (status) {
-      PilotRoundStatus.upcoming =>
-        'Score round $nextRound first. Rounds open in order.',
-      PilotRoundStatus.locked =>
-        round.unavailableReason ?? 'This round is locked.',
-      PilotRoundStatus.retired => 'You retired from this round.',
-      _ => null,
-    };
+    final hasReFlights = round.reFlights.isNotEmpty;
+    // A flight a claimed re-flight replaces is not owed, so it is neither
+    // next nor waiting for an earlier round.
+    final granted =
+        round.replacedByReFlight && status == PilotRoundStatus.upcoming;
+    // Another flight of the round is the one to score next.
+    final isNext = status == PilotRoundStatus.nextToScore && !granted;
+    final note = granted
+        ? null
+        : switch (status) {
+            PilotRoundStatus.upcoming =>
+              'Score round $nextRound first. Rounds open in order.',
+            PilotRoundStatus.locked =>
+              round.unavailableReason ?? 'This round is locked.',
+            PilotRoundStatus.retired => 'You retired from this round.',
+            _ => null,
+          };
     final dimmed = note != null;
     // A score was entered for the group once the round is submitted or waits
     // for review.
     final hasScore =
         status == PilotRoundStatus.submitted ||
         status == PilotRoundStatus.pendingReview;
-    final chip = switch (status) {
-      PilotRoundStatus.submitted => const StatusChip(
-        label: 'Submitted',
-        icon: Icons.send_outlined,
-      ),
-      PilotRoundStatus.pendingReview => const StatusChip(
-        label: 'Pending review',
-        icon: Icons.rate_review_outlined,
-      ),
-      PilotRoundStatus.nextToScore => const StatusChip(
-        label: 'Next to score',
-        icon: Icons.edit_outlined,
-        // Outlined, not filled: a filled chip looked like the Enter button.
-        style: StatusChipStyle.outlined,
-      ),
-      PilotRoundStatus.upcoming => const StatusChip(
-        label: 'Not open yet',
-        icon: Icons.schedule,
-        style: StatusChipStyle.quiet,
-      ),
-      PilotRoundStatus.locked => const StatusChip(
-        label: 'Locked',
-        icon: Icons.lock_outline,
-        style: StatusChipStyle.quiet,
-      ),
-      PilotRoundStatus.retired => const StatusChip(
-        label: 'Retired',
-        icon: Icons.flag_outlined,
-        style: StatusChipStyle.quiet,
-      ),
-    };
+    final chip = granted
+        ? StatusChip(
+            label: l10n.reFlightGrantedChip,
+            icon: Icons.replay,
+            style: StatusChipStyle.tonal,
+          )
+        : statusChipOf(status);
     final draw = [
       'Group ${round.group}',
       if (round.lane != null) 'Lane ${round.lane}',
@@ -86,14 +86,18 @@ class PilotRoundCard extends StatelessWidget {
             ? 'Entered by you'
             : 'Entered by ${round.enteredBy}',
     ].join(' · ');
+    // The original group's results, offered on a round with a re-flight even
+    // when the pilot has no score of their own to show.
+    final showOriginalResults = hasScore || (hasReFlights && !isNext);
+    final anyNext = isNext || round.reFlights.any(_isNext);
     return Opacity(
       opacity: dimmed ? 0.8 : 1,
       child: Card(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(
-            color: isNext ? scheme.onSurface : scheme.outlineVariant,
-            width: isNext ? 2 : 1,
+            color: anyNext ? scheme.onSurface : scheme.outlineVariant,
+            width: anyNext ? 2 : 1,
           ),
         ),
         child: Padding(
@@ -136,34 +140,59 @@ class PilotRoundCard extends StatelessWidget {
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      OutlinedButton.icon(
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: const Size(0, 44),
-                          side: BorderSide(color: scheme.onSurface, width: 1.5),
+                      if (!granted)
+                        _OutlinedAction(
+                          onPressed: onView,
+                          icon: Icons.visibility_outlined,
+                          label: 'View',
                         ),
-                        onPressed: onView,
-                        icon: const Icon(Icons.visibility_outlined, size: 20),
-                        label: const Text('View'),
-                      ),
-                      if (hasScore)
-                        OutlinedButton.icon(
-                          style: OutlinedButton.styleFrom(
-                            minimumSize: const Size(0, 44),
-                            side: BorderSide(
-                              color: scheme.onSurface,
-                              width: 1.5,
-                            ),
-                          ),
+                      if (showOriginalResults)
+                        _OutlinedAction(
                           onPressed: onFlightResults,
-                          icon: const Icon(
-                            Icons.leaderboard_outlined,
-                            size: 20,
-                          ),
-                          label: Text(
-                            AppLocalizations.of(context).flightResults,
-                          ),
+                          icon: Icons.leaderboard_outlined,
+                          label: hasReFlights
+                              ? l10n.viewResults
+                              : l10n.flightResults,
+                          semanticLabel: hasReFlights
+                              ? l10n.viewResultsSemantics(
+                                  'Group ${round.group}',
+                                )
+                              : null,
                         ),
                     ],
+                  ),
+              ],
+              for (final reFlight in round.reFlights)
+                _ReFlightTile(
+                  reFlight: reFlight,
+                  onEnter: onEnterReFlight,
+                  onView: onViewReFlight,
+                  onResults: onReFlightResults,
+                ),
+              if (round.roundScore case final score?) ...[
+                const SizedBox(height: 10),
+                Semantics(
+                  label: round.roundIndicator == null
+                      ? null
+                      : l10n.indicatorSemantics(round.roundIndicator!, [
+                          round.number,
+                        ]),
+                  child: Text(
+                    [
+                      if (round.roundScorePreliminary)
+                        l10n.reFlightRoundScorePreliminary(score)
+                      else
+                        l10n.reFlightRoundScore(score),
+                      if (round.roundIndicator case final indicator?)
+                        indicator.symbol,
+                    ].join(' '),
+                    style: theme.textTheme.titleMedium,
+                  ),
+                ),
+                if (round.roundIndicator case final indicator?)
+                  Text(
+                    l10n.indicatorLegend(indicator),
+                    style: theme.textTheme.bodySmall?.copyWith(color: muted),
                   ),
               ],
             ],
@@ -172,4 +201,190 @@ class PilotRoundCard extends StatelessWidget {
       ),
     );
   }
+
+  static bool _isNext(PilotReFlight reFlight) =>
+      reFlight.status == PilotRoundStatus.nextToScore;
 }
+
+/// One re-flight of a round: what it is, where it flies, and what the pilot
+/// can do with it.
+class _ReFlightTile extends StatelessWidget {
+  const _ReFlightTile({
+    required this.reFlight,
+    required this.onEnter,
+    required this.onView,
+    required this.onResults,
+  });
+
+  final PilotReFlight reFlight;
+  final ValueChanged<PilotReFlight>? onEnter;
+  final ValueChanged<PilotReFlight>? onView;
+  final ValueChanged<PilotReFlight>? onResults;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final muted = scheme.onSurfaceVariant;
+    final l10n = AppLocalizations.of(context);
+    final status = reFlight.status;
+    final isNext = status == PilotRoundStatus.nextToScore;
+    final group = [
+      if (reFlight.group != null) l10n.reFlightGroup(reFlight),
+      if (reFlight.lane != null) 'Lane ${reFlight.lane}',
+      if (reFlight.enteredBy != null)
+        reFlight.enteredBy == 'you'
+            ? 'Entered by you'
+            : 'Entered by ${reFlight.enteredBy}',
+    ].join(' · ');
+    return Container(
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.only(left: 10),
+      decoration: BoxDecoration(
+        border: Border(left: BorderSide(color: scheme.primary, width: 3)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.reFlightCard(reFlight),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              if (status != null) ...[
+                const SizedBox(width: 8),
+                statusChipOf(status),
+              ],
+            ],
+          ),
+          if (group.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(group, style: theme.textTheme.bodyMedium),
+          ],
+          if (!reFlight.hasFlight) ...[
+            const SizedBox(height: 4),
+            Text(
+              l10n.reFlightPendingNote,
+              style: theme.textTheme.bodySmall?.copyWith(color: muted),
+            ),
+          ] else ...[
+            if (status == PilotRoundStatus.upcoming) ...[
+              const SizedBox(height: 4),
+              Text(
+                'Score the flights before it first. Flights open in order.',
+                style: theme.textTheme.bodySmall?.copyWith(color: muted),
+              ),
+            ],
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                if (isNext)
+                  FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(0, 48),
+                    ),
+                    onPressed: onEnter == null
+                        ? null
+                        : () => onEnter!(reFlight),
+                    icon: const Icon(Icons.edit_outlined, size: 20),
+                    label: const Text('Enter'),
+                  ),
+                if (reFlight.hasScore)
+                  _OutlinedAction(
+                    onPressed: onView == null ? null : () => onView!(reFlight),
+                    icon: Icons.visibility_outlined,
+                    label: 'View',
+                  ),
+                // The group exists once the re-flight has one, so either
+                // group's results can be opened before it is flown.
+                _OutlinedAction(
+                  onPressed: onResults == null
+                      ? null
+                      : () => onResults!(reFlight),
+                  icon: Icons.leaderboard_outlined,
+                  label: l10n.viewResults,
+                  semanticLabel: l10n.viewResultsSemantics(
+                    l10n.reFlightGroup(reFlight),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _OutlinedAction extends StatelessWidget {
+  const _OutlinedAction({
+    required this.onPressed,
+    required this.icon,
+    required this.label,
+    this.semanticLabel,
+  });
+
+  final VoidCallback? onPressed;
+  final IconData icon;
+  final String label;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      label: semanticLabel,
+      excludeSemantics: semanticLabel != null,
+      button: true,
+      child: OutlinedButton.icon(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(0, 44),
+          side: BorderSide(color: scheme.onSurface, width: 1.5),
+        ),
+        onPressed: onPressed,
+        icon: Icon(icon, size: 20),
+        label: Text(label),
+      ),
+    );
+  }
+}
+
+/// The chip that says where a flight stands.
+StatusChip statusChipOf(PilotRoundStatus status) => switch (status) {
+  PilotRoundStatus.submitted => const StatusChip(
+    label: 'Submitted',
+    icon: Icons.send_outlined,
+  ),
+  PilotRoundStatus.pendingReview => const StatusChip(
+    label: 'Pending review',
+    icon: Icons.rate_review_outlined,
+  ),
+  PilotRoundStatus.nextToScore => const StatusChip(
+    label: 'Next to score',
+    icon: Icons.edit_outlined,
+    // Outlined, not filled: a filled chip looked like the Enter button.
+    style: StatusChipStyle.outlined,
+  ),
+  PilotRoundStatus.upcoming => const StatusChip(
+    label: 'Not open yet',
+    icon: Icons.schedule,
+    style: StatusChipStyle.quiet,
+  ),
+  PilotRoundStatus.locked => const StatusChip(
+    label: 'Locked',
+    icon: Icons.lock_outline,
+    style: StatusChipStyle.quiet,
+  ),
+  PilotRoundStatus.retired => const StatusChip(
+    label: 'Retired',
+    icon: Icons.flag_outlined,
+    style: StatusChipStyle.quiet,
+  ),
+};
