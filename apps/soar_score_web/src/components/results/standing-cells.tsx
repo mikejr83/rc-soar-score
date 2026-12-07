@@ -115,12 +115,18 @@ export function PilotCells({
           >
             {score === undefined ? (
               isRetiredRound(row, r) ? (
-                <span title={t("retired.title")}>
+                <span title={t("retired.title")} className={dropped ? styles.struck : undefined}>
                   {formatScore(0)}
+                  {dropped && (
+                    <span aria-hidden="true" className={styles.droppedMark}>
+                      *
+                    </span>
+                  )}
                   <span aria-hidden="true" className={styles.droppedMark}>
                     {retiredSymbol}
                   </span>
                   <span className="visually-hidden"> {t("retired.sr")}</span>
+                  {dropped && <span className="visually-hidden"> {t("dropped.sr")}</span>}
                 </span>
               ) : (
                 "-"

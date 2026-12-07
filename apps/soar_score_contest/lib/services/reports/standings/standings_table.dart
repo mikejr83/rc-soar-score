@@ -108,7 +108,9 @@ class StandingsTable {
       for (final round in rounds) {
         final flight = data.flights[round]?[pilot.participationId];
         final detailsOfRound = showDetails ? data.details[round] : null;
-        final retired = pilot.retiredBy(round);
+        // Retired only where nothing was scored: a score kept in a round the
+        // director later moved the retirement to still counts, with its marks.
+        final retired = flight == null && pilot.retiredBy(round);
         // A round after retirement is a plain zero without a flight behind it.
         final score = flight?.result.groupScore ?? (retired ? 0.0 : null);
         cells[round] = StandingsCell(

@@ -227,12 +227,12 @@ class ScoreExportSource {
       final pilot = pilots[standing.contestParticipationId]!;
       final cells = <int, ExportStandingsCell>{};
       for (final round in rounds) {
-        final retired = pilot.retiredBy(round);
+        // Retired only where nothing was scored: a kept score still counts.
+        final kept = selectedOf[round]?[pilot.participationId];
+        final retired = kept == null && pilot.retiredBy(round);
         // A round after retirement is a plain zero without a flight behind it.
         cells[round] = ExportStandingsCell(
-          score:
-              selectedOf[round]?[pilot.participationId] ??
-              (retired ? 0.0 : null),
+          score: kept ?? (retired ? 0.0 : null),
           dropped: standing.droppedRounds.contains(round),
           retired: retired,
         );

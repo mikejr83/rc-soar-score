@@ -257,6 +257,29 @@ void main() {
     expect(lee.cells[1]?.retired, isFalse);
     expect(lee.cells[2]?.retired, isTrue);
 
+    // A score kept in the retirement round is not retired: it counts as it
+    // was scored.
+    final kept = ScoreExportSource.of(
+      ReportData(
+        contest: retired.contest,
+        configuration: config,
+        participations: retired.participations,
+        participants: retired.participants,
+        teams: retired.teams,
+        teamMemberships: retired.teamMemberships,
+        scores: scores,
+        results: fixture.standings[2]!,
+        roundResults: [fixture.roundResults[1]!, fixture.roundResults[2]!],
+      ),
+      ScoreExportOptions.of(filters, facts),
+    );
+    final keptLee = kept.standings.singleWhere(
+      (r) => r.pilot.participationId == participationId(3),
+    );
+    expect(keptLee.cells[2]?.score, 700);
+    expect(keptLee.cells[2]?.retired, isFalse);
+    expect(kept.flights.any((f) => f.retired), isFalse);
+
     // Flight details: a row for the retired round, none for flown rounds the
     // pilot was not in, with the retired marker.
     final rows = source.flights
