@@ -8,12 +8,17 @@ import '../repositories/mutation_metadata.dart';
 /// What a retirement event says happened.
 enum PilotRetirementKind { retire, reinstate }
 
+/// Who made the retirement change. A change a person made through the
+/// director's tools has no mark in its text and reads as [director].
+enum PilotRetirementActor { director, pilot, helper }
+
 /// The pilot and round named by a retirement event.
 class PilotRetirementRef {
   const PilotRetirementRef({
     required this.kind,
     required this.round,
     this.pilot,
+    this.by = PilotRetirementActor.director,
   });
 
   final PilotRetirementKind kind;
@@ -24,6 +29,9 @@ class PilotRetirementRef {
   /// The round the pilot retires from; for a reinstatement, the round they
   /// had retired from.
   final int round;
+
+  /// Who retired or reinstated the pilot.
+  final PilotRetirementActor by;
 }
 
 /// The audit event of a pilot retiring or being reinstated.
@@ -31,7 +39,9 @@ class PilotRetirementRef {
 /// It is a `StateTransition` event on the `ContestParticipation`; the effect
 /// travels in `reason` as `retire: pilot 12; from round 3`,
 /// `retire: pilot 12; from round 2 → 4` (the round moved) or
-/// `reinstate: pilot 12; was retired from round 3`. Contest director actions
+/// `reinstate: pilot 12; was retired from round 3`. A retirement the pilot or
+/// a helper made through the self-scoring routes ends with `; by pilot` or
+/// `; by helper`; the director's carries no mark. Contest director actions
 /// use the same action with a `ContestAction` name in front, which this text
 /// never matches.
 abstract final class PilotRetirementAudit {
@@ -43,6 +53,7 @@ abstract final class PilotRetirementAudit {
     required ContestParticipation after,
     required MutationMetadata metadata,
     required DateTime at,
+    PilotRetirementActor by = PilotRetirementActor.director,
   }) {
     final was = before.retiredAtRound;
     final now = after.retiredAtRound;
@@ -50,11 +61,12 @@ abstract final class PilotRetirementAudit {
     final pilot = after.participantNumber == null
         ? ''
         : 'pilot ${after.participantNumber}; ';
+    final mark = by == PilotRetirementActor.director ? '' : '; by ${by.name}';
     final reason = now == null
-        ? 'reinstate: ${pilot}was retired from round $was'
+        ? 'reinstate: ${pilot}was retired from round $was$mark'
         : was == null
-        ? 'retire: ${pilot}from round $now'
-        : 'retire: ${pilot}from round $was → $now';
+        ? 'retire: ${pilot}from round $now$mark'
+        : 'retire: ${pilot}from round $was → $now$mark';
     return AuditEvent(
       id: id,
       entityType: after.entityType,
@@ -93,7 +105,11 @@ abstract final class PilotRetirementAudit {
     if (rounds == null) return null;
     final round = rounds.group(2) ?? rounds.group(1)!;
     final pilot = RegExp(r'pilot (\d+)').firstMatch(reason)?.group(1);
+    final by = RegExp(r'; by (pilot|helper)$').firstMatch(reason)?.group(1);
     return PilotRetirementRef(
+      by: by == null
+          ? PilotRetirementActor.director
+          : PilotRetirementActor.values.byName(by),
       kind: kind,
       round: int.parse(round),
       pilot: pilot == null ? null : int.parse(pilot),
