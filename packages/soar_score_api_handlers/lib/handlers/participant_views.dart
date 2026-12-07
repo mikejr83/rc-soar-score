@@ -51,7 +51,9 @@ participantContext(Repository repository, ParticipantAccess access) async {
         profile?.lastName,
       ].whereType<String>().join(' '),
       pilotNumber: access.participation.participantNumber,
-      role: 'pilot',
+      // A helper's own session answers as the helper; the pilot a helper acts
+      // for is named in the route, never here.
+      role: access.isHelper && access.actor == null ? 'helper' : 'pilot',
       teamName: teamName,
     ),
   );

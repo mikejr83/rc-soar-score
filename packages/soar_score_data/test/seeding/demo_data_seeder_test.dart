@@ -174,8 +174,18 @@ void _tests(Backend backend) {
     );
     expect(
       await repository.teamMembershipRepository.listForContest(team.id),
-      hasLength(12),
+      hasLength(13),
     );
+    // The first helper is on the first team, the second on none.
+    final helpers =
+        (await repository.contestParticipationRepository.listForContest(
+          team.id,
+        )).where((p) => p.isHelper).toList();
+    expect(helpers, hasLength(2));
+    final onTeam = (await repository.teamMembershipRepository.listForContest(
+      team.id,
+    )).map((m) => m.contestParticipationId).toSet();
+    expect(helpers.where((h) => onTeam.contains(h.id)), hasLength(1));
   });
 
   test('is idempotent', () async {

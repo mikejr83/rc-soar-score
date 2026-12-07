@@ -123,6 +123,7 @@ class DemoContestPlan {
       disciplineProfileId: core.SystemDisciplineProfiles.f5jId,
       finalState: core.LifecycleState.running,
       pilots: 12,
+      helpers: 2,
       teamSize: 3,
       rounds: 6,
       groupsPerRound: 3,
