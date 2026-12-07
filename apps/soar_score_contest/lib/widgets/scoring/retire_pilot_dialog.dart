@@ -62,6 +62,9 @@ class _RetireDialogState extends State<_RetireDialog> {
     final suggested = impact.suggestedRound;
     return AlertDialog(
       key: const ValueKey('retire-dialog'),
+      // A pilot with many entries lists them all: the content scrolls and the
+      // buttons stay in view.
+      scrollable: true,
       title: Text(
         reinstating
             ? words.scoreReinstateTitle(impact.pilot)
