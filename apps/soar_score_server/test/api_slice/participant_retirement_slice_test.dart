@@ -364,6 +364,69 @@ void _tests(SliceBackend backend) {
     expect((await stored()).retiredAtRound, isNull);
   });
 
+  Future<void> reinstate() async {
+    final before = await stored();
+    await api.expectOk(
+      'PUT',
+      '/contests/$_contestId/participations/${_participationId(1)}',
+      body: {
+        'base_revision': before.revision,
+        'role_id': core.SystemRoles.pilotId.value,
+        'retired_at_round': null,
+      },
+    );
+  }
+
+  group('a request id accepted before', () {
+    test('replayed after reinstatement changes nothing', () async {
+      expect((await retire('M')).$1, 201);
+      await reinstate();
+      final revision = (await stored()).revision;
+      final events = (await retirementEvents()).length;
+
+      final (status, body) = await retire('M');
+      expect(status, 200, reason: '$body');
+      expect(body['changed'], isFalse);
+      expect(body['retired'], isFalse);
+      expect(body['retirement_round'], 1);
+      expect(body['recalculation_warning'], isNull);
+      expect((await stored()).retiredAtRound, isNull);
+      expect((await stored()).revision, revision);
+      expect(await retirementEvents(), hasLength(events));
+    });
+
+    test('stays tied to its first outcome when rule R has moved', () async {
+      expect((await retire('M')).$1, 201);
+      await reinstate();
+      await directorEnters(3);
+      final (status, body) = await retire('M');
+      expect(status, 200, reason: '$body');
+      expect(body['changed'], isFalse);
+      expect(body['retirement_round'], 1);
+      expect((await stored()).retiredAtRound, isNull);
+    });
+
+    test('a new id after reinstatement retires at the current rule', () async {
+      expect((await retire('M')).$1, 201);
+      await reinstate();
+      await directorEnters(3);
+      final (status, body) = await retire('N');
+      expect(status, 201, reason: '$body');
+      expect(body['retirement_round'], 4);
+      expect((await stored()).retiredAtRound, 4);
+      expect(await retirementEvents(), hasLength(3));
+    });
+
+    test('an id used by another operation is a mutation conflict', () async {
+      expect((await submit(1, 'M')).$1, 201);
+      final (status, body) = await retire('M');
+      expect(status, 409, reason: '$body');
+      expect((body['error']! as Map)['code'], 'mutation_conflict');
+      expect((await stored()).retiredAtRound, isNull);
+      expect(await retirementEvents(), isEmpty);
+    });
+  });
+
   test('a retirement recalculates the results of a scored contest', () async {
     await directorEnters(1);
     final (status, body) = await retire();

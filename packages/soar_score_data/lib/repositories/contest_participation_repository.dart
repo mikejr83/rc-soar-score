@@ -1,6 +1,7 @@
 import 'package:soar_score_core/soar_score_core.dart' as core;
 
 import '../schema/table_group.dart';
+import '../sync/drift_sync_acceptor_store.dart' show asConstraintError;
 import '../sync/unscored_matrix_rows.dart';
 import 'audit_event_repository.dart';
 import 'drift_repository.dart';
@@ -97,11 +98,19 @@ class ContestParticipationRepository extends DriftRepository
     core.ContestParticipation participation, {
     required core.MutationMetadata metadata,
     core.AuditEvent? audit,
-  }) => unitOfWork.run((context) async {
-    final saved = await context.save(participation, metadata: metadata);
-    if (audit != null) await _audits.append(audit);
-    return saved;
-  });
+  }) async {
+    try {
+      return await unitOfWork.run((context) async {
+        final saved = await context.save(participation, metadata: metadata);
+        if (audit != null) await _audits.append(audit);
+        return saved;
+      });
+    } on Object catch (error) {
+      // A reused client mutation id is a unique-rule break the service can
+      // answer (a participant's retirement request).
+      throw asConstraintError(error) ?? error;
+    }
+  }
 
   @override
   Future<({core.ContestParticipation participation, int matrixRowsRemoved})>

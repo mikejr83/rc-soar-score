@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
+
 import '../enums/admin_lock.dart';
 import '../enums/authority.dart';
 import '../enums/lifecycle_state.dart';
@@ -5,6 +9,7 @@ import '../enums/scoring_access.dart';
 import '../enums/score_placeholder_state.dart';
 import '../errors/contest_state_error.dart';
 import '../errors/entity_not_found_error.dart';
+import '../errors/sync_constraint_error.dart';
 import '../models/contest/contest.dart';
 import '../models/id.dart';
 import '../models/participants/contest_participation.dart';
@@ -59,16 +64,11 @@ class ParticipantRetirement {
 /// Only contests on the server can be reached this way (the routes need an
 /// invitation), which is what limits self-retirement to synced contests.
 class ParticipantRetirementService {
-  ParticipantRetirementService(
-    this.repository, {
-    DateTime Function()? clock,
-    Id Function()? newId,
-  }) : _clock = clock ?? DateTime.now,
-       _newId = newId ?? Id.create;
+  ParticipantRetirementService(this.repository, {DateTime Function()? clock})
+    : _clock = clock ?? DateTime.now;
 
   final Repository repository;
   final DateTime Function() _clock;
-  final Id Function() _newId;
 
   /// What retiring would do now, writing nothing. Reports why it is not
   /// possible in [ParticipantRetirement.unavailable] instead of throwing.
@@ -92,25 +92,45 @@ class ParticipantRetirementService {
   }) => repository.officialScoreRepository.withContestGate(
     access.contestId,
     () async {
+      // A request id that was accepted before is answered from what it
+      // recorded, whatever the pilot's state is now (the director may have
+      // reinstated them since): it never retires the pilot a second time.
+      final eventId = eventIdFor(access.contestId, clientMutationId);
+      final earlier = await repository.auditEventRepository.findById(eventId);
       final state = await _read(access);
+      if (earlier != null) {
+        final ref = PilotRetirementAudit.parse(earlier);
+        if (ref == null ||
+            ref.kind != PilotRetirementKind.retire ||
+            earlier.entityId != access.participationId) {
+          throw _reused();
+        }
+        return state.describe(null, replayRound: ref.round);
+      }
       final refusal = _refusal(state, access);
       if (state.participation.isRetired) return state.describe(null);
       if (refusal != null) throw _error(refusal);
       final now = _clock();
       final updated = state.participation.withRetiredAtRound(state.rule);
       final audit = PilotRetirementAudit.event(
-        id: _newId(),
+        id: eventId,
         before: state.participation,
         after: updated,
         metadata: _metadata(access, clientMutationId, sourceDevice, now, by),
         at: now,
         by: by,
       );
-      await repository.contestParticipationRepository.save(
-        updated,
-        metadata: _metadata(access, clientMutationId, sourceDevice, now, by),
-        audit: audit,
-      );
+      try {
+        await repository.contestParticipationRepository.save(
+          updated,
+          metadata: _metadata(access, clientMutationId, sourceDevice, now, by),
+          audit: audit,
+        );
+      } on SyncConstraintError catch (error) {
+        // The id is taken by another operation of the contest.
+        if (error.kind != SyncConstraintKind.unique) rethrow;
+        throw _reused();
+      }
       return state.describe(null, changed: true);
     },
   );
@@ -193,6 +213,31 @@ class ParticipantRetirementService {
     return null;
   }
 
+  ContestStateError _reused() => ContestStateError(
+    'mutation_conflict',
+    'this request id was already used for a different request',
+  );
+
+  /// The audit event id of the retirement made by request [clientMutationId]
+  /// in [contestId]: derived from both, so the stored event is the durable
+  /// record that the request was accepted. Shaped like a UUIDv7.
+  static Id eventIdFor(Id contestId, String clientMutationId) {
+    final bytes = sha256
+        .convert(
+          utf8.encode('pilot-retirement|${contestId.value}|$clientMutationId'),
+        )
+        .bytes
+        .sublist(0, 16);
+    bytes[6] = (bytes[6] & 0x0f) | 0x70;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    final hex = [for (final b in bytes) b.toRadixString(16).padLeft(2, '0')]
+        .join();
+    return Id.parse(
+      '${hex.substring(0, 8)}-${hex.substring(8, 12)}-${hex.substring(12, 16)}-'
+      '${hex.substring(16, 20)}-${hex.substring(20)}',
+    );
+  }
+
   ContestStateError _error(String code) =>
       ContestStateError(code, switch (code) {
         'scoring_closed' => 'the contest is closed to participant changes',
@@ -217,13 +262,17 @@ class _State {
   final int? lastEntryRound;
   final int rule;
 
-  ParticipantRetirement describe(String? unavailable, {bool changed = false}) =>
-      ParticipantRetirement(
-        retirementRound: participation.retiredAtRound ?? rule,
-        alreadyRetired: participation.isRetired && !changed,
-        lastEntryRound: lastEntryRound,
-        roundCount: roundCount,
-        unavailable: participation.isRetired ? null : unavailable,
-        changed: changed,
-      );
+  /// [replayRound] is the round an earlier accepted request recorded.
+  ParticipantRetirement describe(
+    String? unavailable, {
+    bool changed = false,
+    int? replayRound,
+  }) => ParticipantRetirement(
+    retirementRound: replayRound ?? participation.retiredAtRound ?? rule,
+    alreadyRetired: participation.isRetired && !changed,
+    lastEntryRound: lastEntryRound,
+    roundCount: roundCount,
+    unavailable: participation.isRetired ? null : unavailable,
+    changed: changed,
+  );
 }
