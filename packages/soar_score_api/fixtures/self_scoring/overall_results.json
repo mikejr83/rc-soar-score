@@ -1,4 +1,4 @@
-{"as_of_round": 1, "latest_round": 2, "held_at_round": 1, "preliminary": true, "your_place": 2, "your_score": 962.5, "team_standings": null, "scores_become_official": "EndOfRound","standings":[
+{"as_of_round": 1, "latest_round": 2, "held_at_round": 1, "preliminary": true, "your_place": 2, "your_score": 962.5, "team_standings": [{"place": 1, "team_name": "Team B", "score": 1900.0, "is_your_team": false, "tied": false}, {"place": 2, "team_name": "Team A", "score": 1862.5, "is_your_team": true, "tied": false}], "scores_become_official": "EndOfRound","standings":[
 {"place": 1, "pilot_name": "Pat Lee", "pilot_number": 5, "score": 1000.0, "is_you": false, "tied": false},
 {"place": 2, "pilot_name": "Alex Rivera", "pilot_number": 7, "score": 962.5, "is_you": true, "tied": false},
 {"place": 3, "pilot_name": "Jo Patel", "pilot_number": 11, "score": 900.0, "is_you": false, "tied": false}
