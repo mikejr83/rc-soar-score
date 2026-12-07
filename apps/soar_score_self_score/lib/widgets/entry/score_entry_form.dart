@@ -781,10 +781,10 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
                 widget.contestId,
                 widget.pilotId,
                 '${widget.data.round}',
-                // A re-flight's results are those of its own group.
-                flight: widget.data.reFlight == null
-                    ? null
-                    : widget.data.flight,
+                // The results are those of the group of the flight being
+                // viewed, the original's too: without it the counting
+                // flight's group is shown, which a re-flight can make another.
+                flight: widget.data.flight,
               ),
             ),
             child: Text(l10n.seeGroupResults),

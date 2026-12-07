@@ -53,6 +53,7 @@ class _Server {
       '/api/v1/self-scoring/rounds/2/entry' => _json(
         _fixture('entry_context_reflight'),
       ),
+      '/api/v1/self-scoring/rounds/1/entry' => _json(_scoredEntry(flight)),
       '/api/v1/self-scoring/rounds/1/group-results' =>
         flight == '1'
             ? _json(_fixture('group_results_original_with_reflight'))
@@ -60,6 +61,44 @@ class _Server {
       _ => http.Response('{}', 404),
     };
   }
+}
+
+/// The entry context of a round 1 flight that is already official: flight 1
+/// is the original, any other a re-flight.
+Map<String, Object?> _scoredEntry(String? flight) {
+  final context = _fixture('entry_context');
+  final reFlight = flight != null && flight != '1';
+  return {
+    ...context,
+    'round': 1,
+    'group': 'A',
+    'state': 'official',
+    'score_revision': 1,
+    'flight': reFlight ? 2 : 1,
+    're_flight': reFlight
+        ? {
+            ..._fixture('entry_context_reflight')['re_flight']! as Map,
+            'state': 'official',
+            'is_next_to_score': false,
+          }
+        : null,
+    'submitted_score': {
+      'assignment_id': context['assignment_id'],
+      'round': 1,
+      'state': 'official',
+      'revision': 1,
+      'components': {
+        'time_flown': 590,
+        'launch_height': 100,
+        'landing': 'good_50',
+      },
+      'entered_by': 'Director',
+      'entered_at': '2026-10-17T16:00:00Z',
+      'flight_score': 900.0,
+      'raw_score': 640.0,
+      'round_score': 1000.0,
+    },
+  };
 }
 
 ApiSelfScoreRepository _repository(_Server server) {
@@ -405,6 +444,46 @@ void main() {
         find.textContaining('Round 2 · Group A Re-Flight 1'),
         findsOneWidget,
       );
+    });
+  });
+
+  group('the group results button of a scored flight', () {
+    Future<void> openResults(
+      WidgetTester tester,
+      _Server server,
+      int flight,
+    ) async {
+      await _pump(
+        tester,
+        server,
+        scoreEntryPath(_contest, _pilot, '1', flight: flight),
+      );
+      final button = find.text('See group results');
+      await tester.ensureVisible(button);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('keeps the original flight, which a re-flight may outscore', (
+      tester,
+    ) async {
+      final server = _Server();
+      await openResults(tester, server, 1);
+      final asked = server.asked
+          .where((u) => u.path.endsWith('/rounds/1/group-results'))
+          .single;
+      expect(asked.queryParameters, containsPair('flight', '1'));
+      expect(find.text('Group A results'), findsOneWidget);
+    });
+
+    testWidgets('keeps the re-flight', (tester) async {
+      final server = _Server();
+      await openResults(tester, server, 2);
+      final asked = server.asked
+          .where((u) => u.path.endsWith('/rounds/1/group-results'))
+          .single;
+      expect(asked.queryParameters, containsPair('flight', '2'));
+      expect(find.text('Group A Re-Flight 1 results'), findsOneWidget);
     });
   });
 
