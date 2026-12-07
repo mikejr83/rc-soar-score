@@ -2892,7 +2892,7 @@ abstract class AppLocalizations {
   /// **'Turn on teams to invite helpers.'**
   String get invitationsHelperTeamsOff;
 
-  /// Reason the invitations menu is off: the selection holds no pilot.
+  /// Reason the invitations menu is off: the selection holds no pilot or helper.
   ///
   /// In en, this message translates to:
   /// **'Only pilots and helpers get invitations.'**
