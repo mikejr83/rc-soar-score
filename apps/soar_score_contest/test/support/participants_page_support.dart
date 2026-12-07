@@ -329,6 +329,9 @@ class ParticipantsServer {
         'participants': [for (final p in _profiles) p.toJson()],
       });
     }
+    if (path.endsWith('/re-flights')) {
+      return _json({'re_flights': [], 'claimants': {}});
+    }
     if (path.endsWith('/team-memberships')) {
       return _json({
         'team_memberships': [for (final m in _memberships) m.toJson()],

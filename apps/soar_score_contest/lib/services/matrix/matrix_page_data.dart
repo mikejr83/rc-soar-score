@@ -80,7 +80,7 @@ class MatrixPageData {
       client.teams(id),
       client.teamMemberships(id),
       client.matrix(id),
-      _reFlights(client, id),
+      client.reFlights(id),
     ]);
     return (contest) => MatrixPageData(
       contest: contest,
@@ -92,16 +92,6 @@ class MatrixPageData {
       matrix: results[5]! as CurrentMatrix,
       reFlights: results[6]! as List<ReFlight>,
     );
-  }
-
-  /// The re-flights label and place the matrix's re-flight groups; without
-  /// them the matrix still shows its groups, so a failed read is not fatal.
-  static Future<List<ReFlight>> _reFlights(ApiClient client, Id id) async {
-    try {
-      return await client.reFlights(id);
-    } on Object {
-      return const [];
-    }
   }
 
   /// The latest saved configuration, or `null` when none is saved yet.

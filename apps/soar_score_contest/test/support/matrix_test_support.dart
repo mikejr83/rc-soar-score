@@ -241,6 +241,9 @@ class MatrixServer {
   /// The contest's re-flights, as `GET /re-flights` serves them.
   final List<ReFlight> reFlights = [];
 
+  /// When not 200, reading the re-flights fails with this status.
+  int reFlightsStatus = 200;
+
   /// Who was granted each re-flight, by re-flight id.
   final claimants = <Id, Set<Id>>{};
 
@@ -368,6 +371,9 @@ class MatrixServer {
     }
     final path = request.url.path;
     if (!offline && request.method == 'GET' && path.endsWith('/re-flights')) {
+      if (reFlightsStatus != 200) {
+        return _json({'error': 'unavailable'}, reFlightsStatus);
+      }
       return _json({
         're_flights': [for (final reFlight in reFlights) reFlight.toJson()],
         'claimants': {
