@@ -31,6 +31,11 @@ class SubmissionReviewController extends ChangeNotifier {
   Map<Id, WaitingSubmissionDto> _waiting = const {};
   List<SubmissionConflictDto> _pending = const [];
   final Set<Id> _acknowledging = {};
+
+  /// Conflicts acknowledged here. A read that started before the
+  /// acknowledgement may still answer them as pending, so they are left out
+  /// of every read's result.
+  final Set<Id> _acknowledged = {};
   bool _disposed = false;
   bool _reading = false;
   bool _readAgain = false;
@@ -86,8 +91,10 @@ class SubmissionReviewController extends ChangeNotifier {
         contestId,
         pendingOnly: true,
       );
-      _pending = [...conflicts.conflicts]
-        ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
+      _pending = [
+        for (final c in conflicts.conflicts)
+          if (!_acknowledged.contains(c.id)) c,
+      ]..sort((a, b) => a.createdAt.compareTo(b.createdAt));
       available = true;
     } on ApiException catch (error) {
       if (_isNotKept(error)) {
@@ -117,6 +124,7 @@ class SubmissionReviewController extends ChangeNotifier {
     notifyListeners();
     try {
       await client.acknowledgeSubmissionConflict(contestId, conflict.id);
+      _acknowledged.add(conflict.id);
       _pending = [
         for (final c in _pending)
           if (c.id != conflict.id) c,

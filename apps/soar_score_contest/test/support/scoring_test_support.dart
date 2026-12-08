@@ -92,6 +92,10 @@ class ScoringServer {
 
   /// How many acknowledge requests arrived, and a gate that holds them.
   int acknowledgeRequests = 0;
+
+  /// Holds the next conflicts read after it was computed, so an answer can
+  /// arrive late.
+  Completer<void>? holdConflictsAnswer;
   Completer<void>? holdAcknowledge;
 
   /// Slots whose score is locked on its own.
@@ -915,6 +919,16 @@ class ScoringServer {
         );
       }
       if (request.method == 'GET' && path.endsWith('/submissions/conflicts')) {
+        final late = holdConflictsAnswer;
+        holdConflictsAnswer = null;
+        final answer = SubmissionConflictsDto(
+          contestId: matrixServer.contest.id,
+          conflicts: [...submissionConflicts],
+        ).toJson();
+        if (late != null) {
+          await late.future;
+          return _json(answer);
+        }
         return _json(
           SubmissionConflictsDto(
             contestId: matrixServer.contest.id,
