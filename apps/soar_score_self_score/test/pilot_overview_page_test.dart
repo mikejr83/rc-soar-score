@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -30,8 +32,12 @@ class _CountingRepository extends SampleSelfScoreRepository {
     return preview;
   }
 
+  /// When set, `retire()` waits for it.
+  Completer<void>? retireGate;
+
   @override
   Future<PilotRetirement> retire() async {
+    await retireGate?.future;
     if (retireFails != null) throw retireFails!;
     retired++;
     return preview;
@@ -234,6 +240,49 @@ void main() {
       expect(repository.retired, 1);
       expect(find.text('Retire from this contest?'), findsNothing);
       expect(repository.loads, 2);
+    });
+
+    testWidgets('the dialog stays while the request is out, then reloads', (
+      tester,
+    ) async {
+      final repository = _CountingRepository()..retireGate = Completer();
+      await _pump(tester, repository);
+      await openDialog(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Retire'));
+      await tester.pump();
+
+      // Tap on the barrier.
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
+      expect(find.text('Retire from this contest?'), findsOneWidget);
+      // System back.
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Retire from this contest?'), findsOneWidget);
+
+      repository.retireGate!.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Retire from this contest?'), findsNothing);
+      expect(repository.retired, 1);
+      expect(repository.loads, 2);
+    });
+
+    testWidgets('a failed request can be dismissed again', (tester) async {
+      final repository = _CountingRepository()
+        ..retireGate = Completer()
+        ..retireFails = const SelfScoreLoadException('Offline.');
+      await _pump(tester, repository);
+      await openDialog(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Retire'));
+      await tester.pump();
+      repository.retireGate!.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Offline.'), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Retire from this contest?'), findsNothing);
+      expect(repository.loads, 1);
     });
 
     testWidgets('cancelling retires nobody', (tester) async {

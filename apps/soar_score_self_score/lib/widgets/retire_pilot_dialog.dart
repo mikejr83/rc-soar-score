@@ -31,6 +31,10 @@ class _RetirePilotDialogState extends State<RetirePilotDialog> {
   bool _busy = true;
   bool _started = false;
 
+  /// The retire request is out. The dialog cannot be dismissed meanwhile, so
+  /// a success always reaches the page that opened it.
+  bool _sending = false;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -66,22 +70,27 @@ class _RetirePilotDialogState extends State<RetirePilotDialog> {
     final navigator = Navigator.of(context);
     setState(() {
       _busy = true;
+      _sending = true;
       _error = null;
     });
     try {
       await repository.retire();
+      // Let the route pop, whatever dismissed it before.
+      _sending = false;
       if (mounted) navigator.pop(true);
     } on RetirementRefusedException catch (error) {
       if (!mounted) return;
       setState(() {
         _refused = error.reason;
         _busy = false;
+        _sending = false;
       });
     } on SelfScoreLoadException catch (error) {
       if (!mounted) return;
       setState(() {
         _error = error.message;
         _busy = false;
+        _sending = false;
       });
     }
   }
@@ -117,38 +126,43 @@ class _RetirePilotDialogState extends State<RetirePilotDialog> {
         blocked == null &&
         !preview.retired &&
         _error == null;
-    return AlertDialog(
-      title: Text(l10n.retireDialogTitle),
-      content: body == null
-          ? const SizedBox(
-              height: 48,
-              child: Center(child: CircularProgressIndicator()),
-            )
-          : Semantics(liveRegion: true, child: Text(body)),
-      actions: [
-        TextButton(
-          onPressed: _busy ? null : () => Navigator.of(context).pop(false),
-          child: Text(
-            canConfirm || _error != null
-                ? l10n.retireDialogCancel
-                : l10n.retireDialogClose,
-          ),
-        ),
-        if (_error != null)
-          FilledButton(
-            onPressed: _busy ? null : (preview == null ? _load : _confirm),
-            child: Text(l10n.retireDialogTryAgain),
-          )
-        else if (canConfirm)
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: Theme.of(context).colorScheme.error,
-              foregroundColor: Theme.of(context).colorScheme.onError,
+    return PopScope(
+      // Neither the barrier nor the back button closes the dialog while the
+      // request is out.
+      canPop: !_sending,
+      child: AlertDialog(
+        title: Text(l10n.retireDialogTitle),
+        content: body == null
+            ? const SizedBox(
+                height: 48,
+                child: Center(child: CircularProgressIndicator()),
+              )
+            : Semantics(liveRegion: true, child: Text(body)),
+        actions: [
+          TextButton(
+            onPressed: _busy ? null : () => Navigator.of(context).pop(false),
+            child: Text(
+              canConfirm || _error != null
+                  ? l10n.retireDialogCancel
+                  : l10n.retireDialogClose,
             ),
-            onPressed: _busy ? null : _confirm,
-            child: Text(l10n.retireDialogConfirm),
           ),
-      ],
+          if (_error != null)
+            FilledButton(
+              onPressed: _busy ? null : (preview == null ? _load : _confirm),
+              child: Text(l10n.retireDialogTryAgain),
+            )
+          else if (canConfirm)
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: Theme.of(context).colorScheme.error,
+                foregroundColor: Theme.of(context).colorScheme.onError,
+              ),
+              onPressed: _busy ? null : _confirm,
+              child: Text(l10n.retireDialogConfirm),
+            ),
+        ],
+      ),
     );
   }
 }
