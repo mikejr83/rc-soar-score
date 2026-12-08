@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../../l10n/app_localizations.dart';
@@ -13,6 +14,7 @@ import '../../../services/new_contest/draft_participant.dart';
 import '../../../services/new_contest/draft_validation.dart';
 import '../../../services/new_contest/participant_rules.dart';
 import '../../../services/participants/directory_pilot_source.dart';
+import '../../../services/participants/directory_updates.dart';
 import '../../../services/participants/participant_candidate.dart';
 import '../../../services/participants/pilot_models_backend.dart';
 import '../../../services/participants/participant_option.dart';
@@ -44,6 +46,7 @@ class ParticipantsStep extends StatefulWidget {
     required this.narrow,
     this.onMessage,
     this.remote,
+    this.updates,
   });
 
   final ContestDraft draft;
@@ -57,6 +60,10 @@ class ParticipantsStep extends StatefulWidget {
   final ValueChanged<String>? onMessage;
   final RemoteParticipantSearch? remote;
 
+  /// The directory update checks, for tests; when null, the step builds its
+  /// own from the signed-in director's clients.
+  final DirectoryUpdates? updates;
+
   @override
   State<ParticipantsStep> createState() => _ParticipantsStepState();
 }
@@ -69,17 +76,54 @@ class _ParticipantsStepState extends State<ParticipantsStep> {
   List<ParticipantProfile>? _profiles;
   List<Role> _roles = [SystemRoles.pilot];
   DirectoryPilotSource? _directory;
+  DirectoryUpdates? _updates;
+  Set<String> _remoteIds = const {};
+  List<
+    ({
+      DraftParticipant participant,
+      ParticipantProfile profile,
+      DirectoryMatchDto match,
+    })
+  >
+  _updatable = [];
+  bool _rateLimited = false;
+  Id? _checkedOffline;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _directory = directorySourceOf(context, _directory);
+    _updates = widget.updates ?? directoryUpdatesOf(context);
+    if (_updates != null) unawaited(_refreshRemoteIds());
   }
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+  }
+
+  @override
+  void didUpdateWidget(ParticipantsStep oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!oldWidget.offline && widget.offline) {
+      // Going offline: the checks stop, the banner stays until the next
+      // online pass, and the profiles are remembered.
+      _checkedOffline = _draft.participants
+          .where(
+            (p) =>
+                _updatable.any((u) => u.participant.profileId == p.profileId),
+          )
+          .map((p) => p.profileId)
+          .cast<Id>()
+          .firstOrNull;
+    } else if (oldWidget.offline &&
+        !widget.offline &&
+        _updates != null &&
+        _checkedOffline != null) {
+      _checkedOffline = null;
+      unawaited(_autoCheck());
+    }
   }
 
   @override
@@ -121,6 +165,114 @@ class _ParticipantsStepState extends State<ParticipantsStep> {
     } on Object {
       // Without the role list every new participant is a Pilot.
     }
+    if (_updates != null) {
+      await _refreshRemoteIds();
+      await _autoCheck();
+    }
+  }
+
+  /// The profile ids this device knows to be copies of a directory entry,
+  /// for the Local/Remote labels; empty when there is no directory.
+  Future<void> _refreshRemoteIds() async {
+    final updates = _updates;
+    if (updates == null) {
+      _remoteIds = const {};
+      return;
+    }
+    final directory = _directory;
+    final ids = await DirectoryUpdates.remoteProfileIds(
+      updates.store ?? directory?.store,
+      updates.accountId,
+    );
+    if (mounted) setState(() => _remoteIds = ids);
+  }
+
+  /// Checks every draft participant this device knows to be a directory copy
+  /// and collects the ones whose listed entry carries newer details.
+  Future<void> _autoCheck() async {
+    final updates = _updates;
+    if (updates == null) return;
+    final profiles = _profiles;
+    if (profiles == null) return;
+    var changed = false;
+    var rateLimited = false;
+    final next =
+        <
+          ({
+            DraftParticipant participant,
+            ParticipantProfile profile,
+            DirectoryMatchDto match,
+          })
+        >[];
+    for (final participant in _draft.participants) {
+      final profileId = participant.profileId;
+      final known = await updates.entryIdForProfile(profileId);
+      if (known == null) continue;
+      final profile = profiles.firstWhere(
+        (p) => p.id == profileId,
+        orElse: () => profiles.first,
+      );
+      final result = await updates.check(profile);
+      if (!mounted) return;
+      if (result is DirectoryCheckResultUpdated) {
+        next.add((
+          participant: participant,
+          profile: profile,
+          match: result.match,
+        ));
+        changed = true;
+      } else if (result is DirectoryCheckResultRateLimited) {
+        rateLimited = true;
+      }
+    }
+    if (changed || rateLimited != _rateLimited) {
+      setState(() {
+        _updatable = next;
+        _rateLimited = rateLimited;
+      });
+    }
+  }
+
+  /// Takes the listed [match]'s details into the draft's [participant],
+  /// keeping the profile's own email. The banner link stays until this
+  /// succeeds; a refused update reports the copy failure and keeps it too.
+  Future<void> _applyDirectoryUpdate(
+    DraftParticipant participant,
+    ParticipantProfile profile,
+    DirectoryMatchDto match,
+  ) async {
+    final updates = _updates;
+    if (updates == null) return;
+    try {
+      final linked = await updates.entryIdForProfile(profile.id) != null;
+      final updated = await updates.apply(profile, match, linked: linked);
+      if (!mounted) return;
+      // The draft holds its own copy of the name and email; refresh it so
+      // the table and the created contest show the updated details.
+      _update(
+        participant.copyWith(
+          name: '${updated.firstName} ${updated.lastName}',
+          email: updated.email,
+        ),
+      );
+      setState(() {
+        _profiles = [
+          for (final p in _profiles ?? const <ParticipantProfile>[])
+            p.id == updated.id ? updated : p,
+        ];
+        _updatable = [
+          for (final u in _updatable)
+            if (u.participant.profileId != participant.profileId) u,
+        ];
+      });
+      // No existing message fits "details updated"; the banner leaving is
+      // the confirmation.
+    } on ApiHttpError {
+      if (!mounted) return;
+      widget.onMessage?.call(
+        AppLocalizations.of(context).directoryCopyFailed(participant.name),
+      );
+    }
   }
 
   /// Copies a pilot the directory found into the director's list, then adds
@@ -138,7 +290,10 @@ class _ParticipantsStepState extends State<ParticipantsStep> {
           profile,
         ],
       );
-      _add(DraftParticipant.fromProfile(profile));
+      _add(
+        DraftParticipant.fromProfile(profile, source: ParticipantSource.remote),
+      );
+      unawaited(_refreshRemoteIds());
       widget.onMessage?.call(
         AppLocalizations.of(context).wizardAddedAsPilotShort(candidate.name),
       );
@@ -149,6 +304,10 @@ class _ParticipantsStepState extends State<ParticipantsStep> {
       );
     }
   }
+
+  /// The Local/Remote chips are shown only when a directory is available:
+  /// one of the signed-in director's own update checks, or its search.
+  bool get _labelsVisible => _updates != null || _directory != null;
 
   ContestDraft get _draft => widget.draft;
 
@@ -300,6 +459,26 @@ class _ParticipantsStepState extends State<ParticipantsStep> {
     final l10n = AppLocalizations.of(context);
     final draft = _draft;
     final banners = <Widget>[];
+    if (_updates != null && (_updatable.isNotEmpty || _rateLimited)) {
+      banners.add(
+        WizardBanner(
+          key: const ValueKey('banner-directory-update'),
+          tone: WizardBannerTone.warning,
+          icon: Icons.cloud_sync_outlined,
+          title: l10n.directoryUpdateBannerTitle,
+          body: _rateLimited ? l10n.searchDirectoryRateLimited : null,
+          links: [
+            for (final u in _updatable)
+              WizardBannerLink(
+                text: l10n.directoryUsePilotDetailsOf(u.participant.name),
+                onTap: () => unawaited(
+                  _applyDirectoryUpdate(u.participant, u.profile, u.match),
+                ),
+              ),
+          ],
+        ),
+      );
+    }
     final needing = draft.participantsNeedingFixes;
     if (needing.isNotEmpty) {
       final n = needing.length;
@@ -561,7 +740,11 @@ class _ParticipantsStepState extends State<ParticipantsStep> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (final participant in rows) ...[
-                    ParticipantCard(editing: editing, participant: participant),
+                    ParticipantCard(
+                      editing: editing,
+                      participant: participant,
+                      remoteIds: _labelsVisible ? _remoteIds : null,
+                    ),
                     const SizedBox(height: 8),
                   ],
                 ],
@@ -572,6 +755,7 @@ class _ParticipantsStepState extends State<ParticipantsStep> {
               editing: editing,
               rows: rows,
               onToggleAll: () => _toggleAll(rows),
+              remoteIds: _labelsVisible ? _remoteIds : null,
             ),
           const SizedBox(height: 12),
           Row(

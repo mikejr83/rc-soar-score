@@ -7,7 +7,8 @@ Thin executable that wires dependencies, starts the shelf_io server, and exposes
 - `lib/main.dart` — entry point; parse flags, wire, call `shelf_io.serve`
 - `lib/server.dart` — startup, dependency injection, port binding
 - `lib/auth/` — Auth0 token verification (JWKS) and the `/userinfo` profile source
-- `tool/e2e_server.dart` — test-only server for the web E2E tests: SQLite, demo data, **no token checks**. Never deploy it. With `--profile server` it also has a pilot account (Penny Pilot, verified email): a request with `Authorization: Bearer e2e-pilot` acts as it, any other as the director, and `POST /__e2e/pilot-account-link` (`tool/e2e_pilot_account.dart`) puts it in front of a participation as an "Is this you?" candidate or a confirmed link, for the signed-in self-scoring journeys (#546).
+- `tool/e2e_server.dart` — test-only server for the web E2E tests: SQLite, demo data, **no token checks**. Never deploy it. With `--profile server` it also has a pilot account (Penny Pilot, verified email): a request with `Authorization: Bearer e2e-pilot` acts as it, any other as the director, and `POST /__e2e/pilot-account-link` (`tool/e2e_pilot_account.dart`) puts it in front of a participation as an "Is this you?" candidate or a confirmed link, for the signed-in self-scoring journeys (#546). With `--publishing` the native profile gains the directory tables and the two listed pilots of `tool/e2e_directory.dart`, so the contest lifecycle journey's directory lookups, copies and refreshes answer as a hosted server would; `POST /__e2e/directory-update` changes one pilot's club or city for the "newer details" offer.
+- `tool/e2e_directory.dart` — the two listed directory pilots the `--publishing` E2E server seeds (Wren Voss, Remy Osei).
 - `lib/handler.dart` — wires `soar_score_api_handlers` to the repositories
 
 ## Boundaries

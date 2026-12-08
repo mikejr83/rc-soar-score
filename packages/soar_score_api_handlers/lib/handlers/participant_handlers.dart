@@ -16,6 +16,7 @@ import 'health_handler.dart';
 import 'invitation_handlers.dart' show defaultSelfScoringBaseUrl;
 import 'participant_score_handlers.dart';
 import 'participant_results_views.dart';
+import 'participant_team_views.dart';
 import 'participant_views.dart';
 import 'request_body.dart';
 
@@ -143,6 +144,32 @@ Handler buildParticipantHandler(
     ..get('/overview', (Request request) async {
       final access = requireParticipant(request).access;
       final overview = await participantOverview(repository, access);
+      return jsonResponse(overview.toJson())
+          .change(headers: {'cache-control': 'no-store'});
+    })
+    ..get('/team', (Request request) async {
+      final access = requireParticipant(request).access;
+      resultsLimiter.check(access.guestAccountId.toString());
+      // Only a helper acting for their own team, while teams are enabled: a
+      // pilot, or a helper without exactly one team, gets the answer of an
+      // unknown route.
+      final teamId = access.isHelper
+          ? await requireService().helperTeam(
+              access.contest,
+              access.actingParticipation,
+            )
+          : null;
+      final overview = teamId == null
+          ? null
+          : await participantTeamOverview(repository, access, teamId);
+      if (overview == null) {
+        return errorResponse(
+          404,
+          'not_found',
+          'Not found.',
+          requestId: requestIdOf(request),
+        );
+      }
       return jsonResponse(overview.toJson())
           .change(headers: {'cache-control': 'no-store'});
     })

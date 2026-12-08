@@ -280,6 +280,9 @@ Future<ParticipantOverallResultsDto?> participantOverallResults(
   }
   lines.sort((a, b) => a.place.compareTo(b.place));
   final you = lines.where((l) => l.isYou).firstOrNull;
+  final teams = calculation.revision.config.coreOptions.teamsEnabled
+      ? await _teamStandings(repository, access, round)
+      : null;
   return ParticipantOverallResultsDto(
     asOfRound: round,
     latestRound: latest,
@@ -287,12 +290,63 @@ Future<ParticipantOverallResultsDto?> participantOverallResults(
     // scored round is clamped to it.
     heldAtRound: held == null ? null : (held < latest ? held : latest),
     preliminary:
-        standing.ranking.isPreliminary || calculation.isPreliminaryAsOf(round),
+        standing.ranking.isPreliminary ||
+        calculation.isPreliminaryAsOf(round) ||
+        (teams?.preliminary ?? false),
     yourPlace: you?.place,
     yourScore: you?.score,
+    teamStandings: teams?.lines,
     scoresBecomeOfficial:
         calculation.revision.config.coreOptions.scoresBecomeOfficial,
     standings: lines,
+  );
+}
+
+/// The stored team standings as of [round] (#1123), best place first.
+///
+/// They are stored per round, so the hidden-results cap needs no new
+/// calculation: the caller passes the already capped round. Every
+/// participant sees the same table; [ParticipantTeamStandingDto.isYourTeam]
+/// marks the viewer's own team. `preliminary` is true while any team's
+/// standing is.
+Future<({List<ParticipantTeamStandingDto> lines, bool preliminary})>
+_teamStandings(
+  Repository repository,
+  ParticipantAccess access,
+  int round,
+) async {
+  final standings = await repository.teamStandingRepository.listAsOfRound(
+    access.contestId,
+    round,
+  );
+  final teams = {
+    for (final team in await repository.teamRepository.listForContest(
+      access.contestId,
+    ))
+      team.id: team,
+  };
+  final ownTeams = {
+    for (final membership
+        in await repository.teamMembershipRepository.listForContest(
+          access.contestId,
+        ))
+      if (membership.contestParticipationId == access.participation.id)
+        membership.teamId,
+  };
+  final lines = <ParticipantTeamStandingDto>[
+    for (final standing in standings)
+      if (teams[standing.teamId] case final team?)
+        ParticipantTeamStandingDto(
+          place: standing.place,
+          teamName: team.name,
+          score: standing.teamScore,
+          isYourTeam: ownTeams.contains(standing.teamId),
+          tied: standing.isTied,
+        ),
+  ]..sort((a, b) => a.place.compareTo(b.place));
+  return (
+    lines: lines,
+    preliminary: standings.any((standing) => standing.isPreliminary),
   );
 }
 

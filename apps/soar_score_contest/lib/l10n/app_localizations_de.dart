@@ -12,16 +12,6 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
-  String matrixReFlightGroupLabel(String letter, int number) {
-    return 'Gruppe $letter, Wiederholungsflug $number';
-  }
-
-  @override
-  String matrixReFlightGroupName(String letter, int number) {
-    return '$letter, Wiederholungsflug $number';
-  }
-
-  @override
   String get aboutHeading => 'Über';
 
   @override
@@ -1849,6 +1839,30 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get directoryKeepMyDetails => 'Meine Daten beibehalten';
+
+  @override
+  String directoryListedNotice(String name) {
+    return '$name ist im Pilotenverzeichnis aufgeführt';
+  }
+
+  @override
+  String get directoryUpdateBannerTitle => 'Neuere Daten im Pilotenverzeichnis';
+
+  @override
+  String directoryUpdateNotice(String name) {
+    return '$name hat neuere Daten im Pilotenverzeichnis';
+  }
+
+  @override
+  String get directoryUsePilotDetails => 'Pilotendaten verwenden';
+
+  @override
+  String directoryUsePilotDetailsOf(String name) {
+    return 'Daten von $name verwenden';
+  }
+
+  @override
   String get discardRecoveryConfirm => 'Eintrag abbrechen und verwerfen';
 
   @override
@@ -1895,6 +1909,17 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get drawRunningNote =>
       'Sie können die Auslosung abbrechen. Es ändert sich nichts, bis sie abgeschlossen ist.';
+
+  @override
+  String get editorDirectoryRetry => 'Erneut versuchen';
+
+  @override
+  String get editorDirectoryUnavailable =>
+      'Remote-Matching ist derzeit nicht verfügbar';
+
+  @override
+  String get editorDirectoryUnavailableBody =>
+      'Es wurden nur Ihre lokalen Profile überprüft. Das Speichern ist nicht betroffen.';
 
   @override
   String get exportContestButton => 'Exportieren…';
@@ -3374,6 +3399,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String matrixReFlightGroupLabel(String letter, int number) {
+    return 'Gruppe $letter, Wiederholung $number';
+  }
+
+  @override
+  String matrixReFlightGroupName(String letter, int number) {
+    return '$letter, Wiederholung $number';
+  }
+
+  @override
   String get matrixReasonHint => 'Wird in der Matrixhistorie gespeichert';
 
   @override
@@ -4221,6 +4256,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get participantsFaiNumber => 'FAI-Nummer';
 
   @override
+  String get participantsLabelLocal => 'Lokal';
+
+  @override
+  String get participantsLabelRemote => 'Remote';
+
+  @override
   String get participantsLoadFailed =>
       'Teilnehmer konnten nicht geladen werden.';
 
@@ -4232,6 +4273,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get participantsNoMatch => 'Keine passenden Teilnehmer.';
+
+  @override
+  String get participantsRefreshDetails => 'Aktualisieren';
+
+  @override
+  String participantsRefreshDetailsTooltip(String name) {
+    return 'Details von $name im Pilotenverzeichnis prüfen';
+  }
 
   @override
   String get participantsSearchHint =>

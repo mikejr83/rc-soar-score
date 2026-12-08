@@ -4069,7 +4069,7 @@
   "@matrixFaiId": {
     "description": "Label of the FAI ID column option."
   },
-  "matrixReFlightGroupLabel": "Gruppe {letter}, Wiederholungsflug {number}",
+  "matrixReFlightGroupLabel": "Gruppe {letter}, Wiederholung {number}",
   "@matrixReFlightGroupLabel": {
     "description": "Heading of a re-flight group in the matrix: the group it re-flies and its re-flight number.",
     "placeholders": {
@@ -4081,7 +4081,7 @@
       }
     }
   },
-  "matrixReFlightGroupName": "{letter}, Wiederholungsflug {number}",
+  "matrixReFlightGroupName": "{letter}, Wiederholung {number}",
   "@matrixReFlightGroupName": {
     "description": "Short name of a re-flight group in the matrix, for spoken labels and places: the group it re-flies and its re-flight number.",
     "placeholders": {
@@ -5972,14 +5972,6 @@
   "invitationsOnlyPilots": "Nur Piloten und Helfer erhalten Einladungen.",
   "@invitationsOnlyPilots": {
     "description": "Reason the invitations menu is off: the selection holds no pilot or helper."
-  },
-  "invitationsHelperNeedsTeam": "Fügen Sie diesen Helfer einem Team hinzu, um eine Einladung zu senden.",
-  "@invitationsHelperNeedsTeam": {
-    "description": "Why Send invitations is off for a helper who is on no team."
-  },
-  "invitationsHelperTeamsOff": "Aktivieren Sie Teams, um Helfer einzuladen.",
-  "@invitationsHelperTeamsOff": {
-    "description": "Why Send invitations is off for a helper when teams are not enabled."
   },
   "invitationsNotReady": "Einladungen werden noch geladen.",
   "@invitationsNotReady": {
@@ -13743,6 +13735,86 @@
   "reFlyCountsSemantic": "Zählt als Wertung des Durchgangs",
   "@reFlyCountsSemantic": {
     "description": "Label of the check beside the score that counts."
+  },
+  "editorDirectoryUnavailable": "Remote-Matching ist derzeit nicht verfügbar",
+  "@editorDirectoryUnavailable": {
+    "description": "Title of the directory-unavailable note in the participant editor."
+  },
+  "editorDirectoryUnavailableBody": "Es wurden nur Ihre lokalen Profile überprüft. Das Speichern ist nicht betroffen.",
+  "@editorDirectoryUnavailableBody": {
+    "description": "Body of the directory-unavailable note in the participant editor."
+  },
+  "editorDirectoryRetry": "Erneut versuchen",
+  "@editorDirectoryRetry": {
+    "description": "Action on the directory-unavailable note that retries the remote match."
+  },
+  "participantsLabelLocal": "Lokal",
+  "@participantsLabelLocal": {
+    "description": "A profile that is only in the director's list."
+  },
+  "participantsLabelRemote": "Remote",
+  "@participantsLabelRemote": {
+    "description": "A profile that matches a pilot directory entry."
+  },
+  "participantsRefreshDetails": "Aktualisieren",
+  "@participantsRefreshDetails": {
+    "description": "Action to re-check the selected participant's directory details."
+  },
+  "participantsRefreshDetailsTooltip": "Details von {name} im Pilotenverzeichnis prüfen",
+  "@participantsRefreshDetailsTooltip": {
+    "description": "Tooltip for the refresh action.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryUsePilotDetails": "Pilotendaten verwenden",
+  "@directoryUsePilotDetails": {
+    "description": "The one tap that adopts the pilot's details from the directory entry."
+  },
+  "directoryUsePilotDetailsOf": "Daten von {name} verwenden",
+  "@directoryUsePilotDetailsOf": {
+    "description": "The one tap naming a participant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryKeepMyDetails": "Meine Daten beibehalten",
+  "@directoryKeepMyDetails": {
+    "description": "Declining the directory update."
+  },
+  "directoryListedNotice": "{name} ist im Pilotenverzeichnis aufgeführt",
+  "@directoryListedNotice": {
+    "description": "Notice for a listed entry.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryUpdateNotice": "{name} hat neuere Daten im Pilotenverzeichnis",
+  "@directoryUpdateNotice": {
+    "description": "Notice for newer details.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryUpdateBannerTitle": "Neuere Daten im Pilotenverzeichnis",
+  "@directoryUpdateBannerTitle": {
+    "description": "Banner title."
+  },
+  "invitationsHelperNeedsTeam": "Fügen Sie diesen Helfer einem Team hinzu, um eine Einladung zu senden.",
+  "@invitationsHelperNeedsTeam": {
+    "description": "Why Send invitations is off for a helper who is on no team."
+  },
+  "invitationsHelperTeamsOff": "Aktivieren Sie Teams, um Helfer einzuladen.",
+  "@invitationsHelperTeamsOff": {
+    "description": "Why Send invitations is off for a helper when teams are not enabled."
   },
   "participantActionRegenerate": "Einladungs-URL neu erzeugen",
   "@participantActionRegenerate": {

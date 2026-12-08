@@ -31,4 +31,18 @@ void main() {
     expect(normalizeCountry(' united states '), 'United States');
     expect(normalizeCountry('Narnia'), 'Narnia');
   });
+
+  test('an alias, IOC code, or mixed-case spelling uses the list spelling', () {
+    expect(normalizeCountry('usa'), 'United States');
+    expect(normalizeCountry('uk'), 'United Kingdom');
+    expect(normalizeCountry('GER'), 'Germany');
+    expect(normalizeCountry('Gbr'), 'United Kingdom');
+    expect(normalizeCountry('UnItEd StAtEs'), 'United States');
+    expect(normalizeCountry('  USA  '), 'United States');
+  });
+
+  test('unknown or empty text is returned trimmed', () {
+    expect(normalizeCountry('Narnia'), 'Narnia');
+    expect(normalizeCountry('   '), '');
+  });
 }

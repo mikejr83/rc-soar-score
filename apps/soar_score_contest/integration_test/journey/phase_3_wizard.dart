@@ -1,6 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_contest/services/new_contest/copy_mode.dart';
+import 'package:soar_score_contest/widgets/participants/participant_source_label.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../support/interact.dart';
@@ -47,23 +50,20 @@ Future<void> runWizardPhase(Journey journey, JourneyContext data) async {
       await addWizardPilot(tester, name);
     }
     // A person created inside the wizard.
-    final person = data.wizardPerson;
-    await tapVisible(tester, find.byKey(const ValueKey('add-participant-new')));
-    await pumpUntilFound(tester, find.byKey(const ValueKey('first-name')));
-    await enterIn(
-      tester,
-      find.byKey(const ValueKey('first-name')),
-      person.first,
-    );
-    await enterIn(tester, find.byKey(const ValueKey('last-name')), person.last);
-    await enterIn(tester, find.byKey(const ValueKey('email')), person.email);
-    final save = find.byKey(const ValueKey('save-participant'));
-    await tapVisible(tester, save);
-    await pumpUntilGone(tester, save);
-    await pumpUntilFound(
-      tester,
-      find.text('${person.first} ${person.last} is added as Pilot.'),
-    );
+    await _addWizardPilotNew(tester, data.wizardPerson);
+    // The directory pilot is in the roster on both targets: the web build
+    // finds the listed pilot by their FAI number and adds them from the
+    // directory; the native build creates them, as no local profile exists.
+    final directory = data.directoryPilot;
+    if (kIsWeb) {
+      await _directorySearchAddsPilot(
+        tester,
+        directory,
+        data.directoryPilotFai,
+      );
+    } else {
+      await _addWizardPilotNew(tester, directory);
+    }
     await _directorySearchFindsNobody(tester);
     await wizardPrimary(tester);
   });
@@ -391,10 +391,63 @@ final Finder _modelsButton = find.byWidgetPredicate(
   description: 'a pilot models button',
 );
 
+/// Opens the wizard's add-participant editor, fills first name, last name
+/// and email, saves, and waits for the "added as Pilot" note.
+Future<void> _addWizardPilotNew(WidgetTester tester, Person person) async {
+  await tapVisible(tester, find.byKey(const ValueKey('add-participant-new')));
+  await pumpUntilFound(tester, find.byKey(const ValueKey('first-name')));
+  await enterIn(tester, find.byKey(const ValueKey('first-name')), person.first);
+  await enterIn(tester, find.byKey(const ValueKey('last-name')), person.last);
+  await enterIn(tester, find.byKey(const ValueKey('email')), person.email);
+  final save = find.byKey(const ValueKey('save-participant'));
+  await tapVisible(tester, save);
+  await pumpUntilGone(tester, save);
+  await pumpUntilFound(
+    tester,
+    find.text('${person.first} ${person.last} is added as Pilot.'),
+  );
+}
+
+/// The web build's directory search finds the listed pilot by their FAI
+/// number and adds them as a Pilot from the directory, where their row
+/// shows the Remote source label.
+Future<void> _directorySearchAddsPilot(
+  WidgetTester tester,
+  Person pilot,
+  String fai,
+) async {
+  final words = AppLocalizationsEn();
+  final name = '${pilot.first} ${pilot.last}';
+  final search = find.descendant(
+    of: find.byKey(const ValueKey('participant-search')),
+    matching: find.byType(TextField),
+  );
+  // The typed FAI number is an ID: the search waits for the typing to
+  // pause, then looks it up in the directory.
+  await enterIn(tester, search, fai);
+  final result = find.widgetWithText(ListTile, name);
+  await pumpUntilFound(tester, result);
+  // The result comes from the directory, not from the director's profiles.
+  expect(
+    find.descendant(of: result, matching: find.text(words.searchRemote)),
+    findsOneWidget,
+  );
+  await tapVisible(tester, result);
+  await pumpUntilFound(tester, find.text(words.wizardAddedAsPilotShort(name)));
+  // The added row is a directory copy, so it shows the Remote label.
+  await pumpUntilFound(
+    tester,
+    find.byWidgetPredicate(
+      (w) =>
+          w is ParticipantSourceLabel &&
+          w.label == words.participantsLabelRemote,
+      description: 'Remote source label',
+    ),
+  );
+}
+
 /// An FAI number nobody listed is looked up in the directory and finds
-/// nothing: no result appears and the search still works afterwards. (The
-/// journey's server answers as the installation's Local account, which
-/// cannot use the directory, so this also covers a refused lookup.)
+/// nothing: no result appears and the search still works afterwards.
 Future<void> _directorySearchFindsNobody(WidgetTester tester) async {
   final search = find.descendant(
     of: find.byKey(const ValueKey('participant-search')),

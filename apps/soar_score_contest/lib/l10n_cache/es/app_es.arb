@@ -5973,14 +5973,6 @@
   "@invitationsOnlyPilots": {
     "description": "Reason the invitations menu is off: the selection holds no pilot or helper."
   },
-  "invitationsHelperNeedsTeam": "Añada a este ayudante a un equipo para enviarle una invitación.",
-  "@invitationsHelperNeedsTeam": {
-    "description": "Why Send invitations is off for a helper who is on no team."
-  },
-  "invitationsHelperTeamsOff": "Active los equipos para invitar a ayudantes.",
-  "@invitationsHelperTeamsOff": {
-    "description": "Why Send invitations is off for a helper when teams are not enabled."
-  },
   "invitationsNotReady": "Las invitaciones aún se están cargando.",
   "@invitationsNotReady": {
     "description": "Reason the invitations menu is off until the invitations were read."
@@ -13743,6 +13735,86 @@
   "reFlyCountsSemantic": "Cuenta como puntuación de la ronda",
   "@reFlyCountsSemantic": {
     "description": "Label of the check beside the score that counts."
+  },
+  "editorDirectoryUnavailable": "La coincidencia remota no está disponible en este momento",
+  "@editorDirectoryUnavailable": {
+    "description": "Title of the directory-unavailable note in the participant editor."
+  },
+  "editorDirectoryUnavailableBody": "Solo se verificaron tus perfiles locales. El guardado no se ve afectado.",
+  "@editorDirectoryUnavailableBody": {
+    "description": "Body of the directory-unavailable note in the participant editor."
+  },
+  "editorDirectoryRetry": "Reintentar",
+  "@editorDirectoryRetry": {
+    "description": "Action on the directory-unavailable note that retries the remote match."
+  },
+  "participantsLabelLocal": "Local",
+  "@participantsLabelLocal": {
+    "description": "A profile that is only in the director's list."
+  },
+  "participantsLabelRemote": "Remoto",
+  "@participantsLabelRemote": {
+    "description": "A profile that matches a pilot directory entry."
+  },
+  "participantsRefreshDetails": "Actualizar",
+  "@participantsRefreshDetails": {
+    "description": "Action to re-check the selected participant's directory details."
+  },
+  "participantsRefreshDetailsTooltip": "Consultar los detalles de {name} en el directorio de pilotos",
+  "@participantsRefreshDetailsTooltip": {
+    "description": "Tooltip for the refresh action.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryUsePilotDetails": "Usar los datos del piloto",
+  "@directoryUsePilotDetails": {
+    "description": "The one tap that adopts the pilot's details from the directory entry."
+  },
+  "directoryUsePilotDetailsOf": "Usar los datos de {name}",
+  "@directoryUsePilotDetailsOf": {
+    "description": "The one tap naming a participant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryKeepMyDetails": "Mantener mis datos",
+  "@directoryKeepMyDetails": {
+    "description": "Declining the directory update."
+  },
+  "directoryListedNotice": "{name} está listado en el directorio de pilotos",
+  "@directoryListedNotice": {
+    "description": "Notice for a listed entry.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryUpdateNotice": "{name} tiene datos más recientes en el directorio de pilotos",
+  "@directoryUpdateNotice": {
+    "description": "Notice for newer details.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryUpdateBannerTitle": "Datos más recientes en el directorio de pilotos",
+  "@directoryUpdateBannerTitle": {
+    "description": "Banner title."
+  },
+  "invitationsHelperNeedsTeam": "Añada a este ayudante a un equipo para enviarle una invitación.",
+  "@invitationsHelperNeedsTeam": {
+    "description": "Why Send invitations is off for a helper who is on no team."
+  },
+  "invitationsHelperTeamsOff": "Active los equipos para invitar a ayudantes.",
+  "@invitationsHelperTeamsOff": {
+    "description": "Why Send invitations is off for a helper when teams are not enabled."
   },
   "participantActionRegenerate": "Regenerar URL de invitación",
   "@participantActionRegenerate": {

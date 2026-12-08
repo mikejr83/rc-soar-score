@@ -539,7 +539,8 @@ class ReportViewerController extends ChangeNotifier {
       'num',
       'cls',
     },
-    ReportKind.sheet: {},
+    // The round range (`from`, `to`) stays out, as for every report.
+    ReportKind.sheet: {'ret', 'pre', 'club', 'team', 'num', 'cls', 'val'},
     ReportKind.cards: {'ret', 'pre', 'up', 'mg'},
   };
 
