@@ -689,7 +689,7 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
         tester,
         data,
         2,
-        skip: {'Tess Valdez'},
+        skip: {'Tess Valdez', ?retiredWithWaiting},
       );
       expect(scored, hasLength(2));
       await pumpUntilFound(tester, find.text('Saved 2 rows.'));
@@ -716,7 +716,7 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
           data,
           3,
           1,
-          skip: {'Tess Valdez'},
+          skip: {'Tess Valdez', ?retiredWithWaiting},
         ),
         round: 3,
         timeFlown: 480,
@@ -763,7 +763,7 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
           data,
           3,
           1,
-          skip: {'Tess Valdez'},
+          skip: {'Tess Valdez', ?retiredWithWaiting},
         ),
         round: 3,
         timeFlown: 470,
@@ -836,7 +836,10 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
       final seen = <String>[];
       for (var g = 1; g <= data.groupsPerRound; g++) {
         await openRoundGroup(tester, 3, g);
-        final open = await openRowNames(tester, skip: {'Tess Valdez'});
+        final open = await openRowNames(
+          tester,
+          skip: {'Tess Valdez', ?retiredWithWaiting},
+        );
         seen.add('group $g: built ${builtRowNames(tester)}, open $open');
         if (open.length > inGroup.length) {
           inGroup = open;
