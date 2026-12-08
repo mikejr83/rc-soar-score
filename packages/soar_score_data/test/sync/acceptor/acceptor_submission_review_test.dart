@@ -582,6 +582,78 @@ void _tests(Backend backend) {
       expect(seen.competing.components, isNull);
     });
 
+    Future<core.Id> keepPayloads(
+      Map<String, Object?> accepted,
+      Map<String, Object?> competing,
+    ) async {
+      final record = core.ConflictRecord(
+        id: core.Id.create(),
+        contestId: contestId,
+        entityType: 'OfficialScore',
+        entityId: core.Id.create(),
+        acceptedMutationId: mutationB,
+        competingMutationId: mutationA,
+        reasonCode: 'director_over_participant',
+        requiresAction: false,
+        resolution: core.ConflictResolution.automatic,
+        createdAt: DateTime.utc(2026, 10, 14, 11),
+        acceptedPayload: accepted,
+        competingPayload: competing,
+      );
+      await harness.serverRepository.syncAcceptorStore.transaction(
+        (tx) => tx.saveConflict(record),
+      );
+      return record.id;
+    }
+
+    test('a payload with its own components is not trusted when it names '
+        "another contest's attempt", () async {
+      final foreign = await foreignAttempt();
+      final seen = await read(
+        await keepPayloads(
+          {
+            'score_attempt_id': foreign.id.value,
+            'components': {'time_flown': 123},
+            'score_revision': 4,
+          },
+          {
+            'contest_id': foreign.contestId.value,
+            'components': {'time_flown': 123},
+          },
+        ),
+      );
+
+      for (final side in [seen.accepted, seen.competing]) {
+        expect(side.components, isNull);
+        expect(side.scoreRevision, isNull);
+        expect(side.actorParticipationId, isNull);
+        expect(side.actorName, isNull);
+      }
+    });
+
+    test(
+      "a same-contest official score keeps the payload's components",
+      () async {
+        final seen = await read(
+          await keepPayloads(
+            {
+              'contest_id': contestId.value,
+              'components': {'time_flown': 540},
+              'score_revision': 4,
+            },
+            {
+              'contest_id': contestId.value,
+              'components': {'time_flown': 500},
+            },
+          ),
+        );
+
+        expect(seen.accepted.components, {'time_flown': 540});
+        expect(seen.accepted.scoreRevision, 4);
+        expect(seen.competing.components, {'time_flown': 500});
+      },
+    );
+
     test('an attempt of this contest still supplies its components', () async {
       final own = (await harness.server.stores.of('ScoreAttempt').all())
           .cast<core.ScoreAttempt>()

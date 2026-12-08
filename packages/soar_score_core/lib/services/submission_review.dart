@@ -396,11 +396,20 @@ class SubmissionReview {
     final found = attemptId == null
         ? null
         : await tx.findEntity('ScoreAttempt', attemptId);
-    // A stored payload is not trusted to name only this contest's attempt.
-    final attempt = found?['contest_id'] == contestId.value ? found : null;
+    // A stored payload is not trusted to stay inside the contest: one that
+    // names another contest, or an attempt of another contest, gives no
+    // values and no attribution.
+    final ownContest = contestId.value;
+    final outOfScope =
+        (payload['contest_id'] != null &&
+            payload['contest_id'] != ownContest) ||
+        (found != null && found['contest_id'] != ownContest);
+    final attempt = outOfScope ? null : found;
     Map<String, Object?>? components;
     final direct = payload['components'];
-    if (direct is Map) {
+    if (outOfScope) {
+      components = null;
+    } else if (direct is Map) {
       components = Map<String, Object?>.from(direct);
     } else {
       final raw = attempt?['raw_components'];
@@ -413,7 +422,7 @@ class SubmissionReview {
     // participation; a director who also flies or redeemed a link is not
     // the pilot on the director's own score.
     Id? participation;
-    if (_isParticipantEntry(authority)) {
+    if (!outOfScope && _isParticipantEntry(authority)) {
       if (invitation != null) {
         participation = names.participationOfInvitation(invitation);
       } else {
@@ -433,7 +442,7 @@ class SubmissionReview {
       at: mutation?.serverAcceptanceTime ?? mutation?.clientTime,
       sourceDevice: mutation?.sourceDevice,
       components: components,
-      scoreRevision: revision is int ? revision : null,
+      scoreRevision: !outOfScope && revision is int ? revision : null,
       payload: payload,
     );
   }
