@@ -2203,7 +2203,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie sind offline, daher können Einladungen jetzt nicht gesendet werden.';
 
   @override
-  String get invitationsOnlyPilots => 'Nur Piloten erhalten Einladungen.';
+  String get invitationsHelperNeedsTeam =>
+      'Fügen Sie diesen Helfer einem Team hinzu, um eine Einladung zu senden.';
+
+  @override
+  String get invitationsHelperTeamsOff =>
+      'Aktivieren Sie Teams, um Helfer einzuladen.';
+
+  @override
+  String get invitationsOnlyPilots =>
+      'Nur Piloten und Helfer erhalten Einladungen.';
 
   @override
   String get invitationsOpenCards => 'Pilotenkarten öffnen';

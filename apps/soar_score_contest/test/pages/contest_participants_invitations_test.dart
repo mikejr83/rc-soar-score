@@ -266,6 +266,73 @@ void main() {
     expect(send.onPressed, isNull);
   });
 
+  testWidgets('a helper on a team is sent an invitation', (tester) async {
+    final source = FakePilotInvitationSource();
+    PilotInvitationSources.current = source;
+    await pumpParticipantsPage(tester, ParticipantsServer(helperOnTeam: true));
+    await tester.tap(_check(5));
+    await tester.pumpAndSettle();
+
+    await _openMenu(tester);
+    final send = tester.widget<MenuItemButton>(
+      find.byKey(const ValueKey('invitations-send')),
+    );
+    expect(send.onPressed, isNotNull);
+    send.onPressed!();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('cards-send-confirm')));
+    await tester.pumpAndSettle();
+    expect(source.sent, [
+      [personParticipationId(5)],
+    ]);
+  });
+
+  testWidgets('a helper without a team says to add one', (tester) async {
+    PilotInvitationSources.current = FakePilotInvitationSource();
+    await pumpParticipantsPage(tester, ParticipantsServer());
+    await tester.tap(_check(5));
+    await tester.pumpAndSettle();
+
+    await _openMenu(tester);
+    final send = tester.widget<MenuItemButton>(
+      find.byKey(const ValueKey('invitations-send')),
+    );
+    expect(send.onPressed, isNull);
+    expect(
+      find.byWidgetPredicate(
+        (w) =>
+            w is Tooltip &&
+            (w.message ?? '').contains(
+              'Add this helper to a team to send an invitation.',
+            ),
+      ),
+      findsWidgets,
+    );
+  });
+
+  testWidgets('a team typed for a helper is not saved, so no invitation', (
+    tester,
+  ) async {
+    PilotInvitationSources.current = FakePilotInvitationSource();
+    await pumpParticipantsPage(tester, ParticipantsServer());
+    await tester.enterText(
+      find.descendant(
+        of: find.byKey(ValueKey('team-${personParticipationId(5).value}')),
+        matching: find.byType(TextField),
+      ),
+      'Flying Gators',
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(_check(5));
+    await tester.pumpAndSettle();
+
+    await _openMenu(tester);
+    final send = tester.widget<MenuItemButton>(
+      find.byKey(const ValueKey('invitations-send')),
+    );
+    expect(send.onPressed, isNull);
+  });
+
   testWidgets('Copy link copies the one selected pilot’s link', (tester) async {
     final link = 'https://x.test/${personParticipationId(1).value}';
     PilotInvitationSources.current = FakePilotInvitationSource(

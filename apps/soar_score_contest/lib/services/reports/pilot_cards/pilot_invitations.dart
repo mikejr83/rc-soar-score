@@ -10,6 +10,19 @@ import 'package:soar_score_core/soar_score_core.dart';
 bool canHaveInvitation(ContestParticipation participation) =>
     participation.roleType == RoleType.pilot;
 
+/// Whether the Participants list may offer an invitation for [participation]:
+/// a pilot, or a helper who has a team while teams are enabled. A helper's
+/// link works only with exactly one team, and the server refuses it
+/// otherwise; this only keeps the action from being offered. Helpers never
+/// get pilot cards.
+bool canHaveListInvitation(
+  ContestParticipation participation, {
+  required bool teamsEnabled,
+  required bool hasTeam,
+}) =>
+    canHaveInvitation(participation) ||
+    (participation.isHelper && teamsEnabled && hasTeam);
+
 /// What the last send did for one pilot's email. The link is issued whatever
 /// this says: it only tells the director whether to pass the link on another
 /// way. `accepted` means the mail service took the message, not that the
