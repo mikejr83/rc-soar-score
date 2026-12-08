@@ -13,6 +13,7 @@ import 'package:soar_score_contest/services/matrix/matrix_page_data.dart';
 import 'package:soar_score_contest/services/reports/draw_matrix/draw_matrix_data.dart';
 import 'package:soar_score_contest/services/reports/draw_matrix/draw_matrix_options.dart';
 import 'package:soar_score_contest/services/reports/report_kind.dart';
+import 'package:soar_score_contest/services/reports/scoring_sheet/scoring_sheet_options.dart';
 import 'package:soar_score_contest/services/reports/reports_facts.dart';
 import 'package:soar_score_contest/services/reports/viewer/page_setup.dart';
 import 'package:soar_score_contest/services/reports/viewer/report_options_store.dart';
@@ -20,6 +21,7 @@ import 'package:soar_score_contest/services/reports/viewer/report_print_result.d
 import 'package:soar_score_contest/services/reports/viewer/report_spec.dart';
 import 'package:soar_score_contest/services/reports/viewer/report_view_params.dart';
 import 'package:soar_score_contest/widgets/reports/draw_matrix/draw_matrix_controls.dart';
+import 'package:soar_score_contest/widgets/reports/scoring_sheet/scoring_sheet_controls.dart';
 import 'package:soar_score_contest/widgets/reports/viewer/report_definition.dart';
 import 'package:soar_score_ui_storage/soar_score_ui_storage.dart';
 
@@ -961,6 +963,100 @@ void main() {
       );
       expect(tester.widget<SwitchListTile>(compact).value, isTrue);
     });
+
+    testWidgets('the Scoring Sheet remembers its option choices', (
+      tester,
+    ) async {
+      final uiStore = BackendLocalUiStore(MemoryLocalUiBackend());
+      await pumpWithStore(
+        tester,
+        uiStore,
+        const _SheetDefinition(),
+        report: ReportKind.sheet,
+      );
+      expect(_option(tester, 'Club'), isFalse);
+
+      await tester.tap(find.widgetWithText(CheckboxListTile, 'Club'));
+      await tester.pumpAndSettle();
+      expect(
+        await ReportOptionsStore(uiStore, 'local').load('sheet'),
+        {'club': '1'},
+      );
+
+      // A fresh view on the same store starts with the stored choice.
+      await tester.pumpWidget(const SizedBox());
+      await pumpWithStore(
+        tester,
+        uiStore,
+        const _SheetDefinition(),
+        report: ReportKind.sheet,
+      );
+      expect(_option(tester, 'Club'), isTrue);
+    });
+
+    testWidgets('the Scoring Sheet does not remember the round range', (
+      tester,
+    ) async {
+      final uiStore = BackendLocalUiStore(MemoryLocalUiBackend());
+      await pumpWithStore(
+        tester,
+        uiStore,
+        const _SheetDefinition(),
+        report: ReportKind.sheet,
+      );
+      // The default range is every drawn round: 1 to 2.
+      expect(_dropdown(tester, 'To round'), '2');
+
+      await _choose(tester, 'To round', 'Round 1');
+      expect(_dropdown(tester, 'To round'), '1');
+
+      // A fresh view reverts to the default range: the range is never stored.
+      await tester.pumpWidget(const SizedBox());
+      await pumpWithStore(
+        tester,
+        uiStore,
+        const _SheetDefinition(),
+        report: ReportKind.sheet,
+      );
+      expect(_dropdown(tester, 'To round'), '2');
+      expect(
+        await ReportOptionsStore(uiStore, 'local').load('sheet'),
+        isEmpty,
+      );
+    });
+
+    testWidgets(
+      'resetting the report options brings the sheet back to its defaults',
+      (tester) async {
+        final uiStore = BackendLocalUiStore(MemoryLocalUiBackend());
+        await ReportOptionsStore(
+          uiStore,
+          'local',
+        ).set('sheet', {'club': '1', 'val': '0'});
+        await pumpWithStore(
+          tester,
+          uiStore,
+          const _SheetDefinition(),
+          report: ReportKind.sheet,
+        );
+        // The stored choices are in force before anything is touched.
+        expect(_option(tester, 'Club'), isTrue);
+        expect(_option(tester, 'Validated'), isFalse);
+
+        await tester.tap(find.byKey(const ValueKey('viewer-overflow')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Reset filters and options'));
+        await tester.pumpAndSettle();
+
+        // The sheet is back on its defaults and the stored options are gone.
+        expect(_option(tester, 'Club'), isFalse);
+        expect(_option(tester, 'Validated'), isTrue);
+        expect(
+          await ReportOptionsStore(uiStore, 'local').load('sheet'),
+          isEmpty,
+        );
+      },
+    );
   });
 }
 
@@ -1012,9 +1108,54 @@ class _MatrixDefinition extends ReportDefinition {
   );
 }
 
+/// The real Scoring Sheet's controls, without its data, so its option
+/// controls are in the panel. No data is read, so the round range and options
+/// are exercised through the viewer alone.
+class _SheetDefinition extends ReportDefinition {
+  const _SheetDefinition();
+
+  @override
+  ReportKind get kind => ReportKind.sheet;
+
+  @override
+  Map<String, String> defaultFilters(ReportsFacts facts) =>
+      ScoringSheetOptions.defaults(facts);
+
+  @override
+  ReportCheck check(Map<String, String> filters, ReportsFacts facts) =>
+      ScoringSheetOptions.of(filters, facts).check();
+
+  @override
+  String filterSummary(Map<String, String> filters, ReportsFacts facts) =>
+      ScoringSheetOptions.of(filters, facts).summary;
+
+  @override
+  List<ReportControlGroup> controls(ReportControlsContext context) =>
+      scoringSheetControls(
+        context,
+        ScoringSheetOptions.of(context.filters, context.facts),
+        null,
+        context.setup.width,
+      );
+
+  @override
+  ReportDocument build(ReportPageContext context) => ReportDocument(
+    title: 'Official Scoring - ${context.facts.contest.name}',
+    subtitle: 'No matrix to show',
+    pages: const [SizedBox.shrink()],
+  );
+}
+
 /// The value of the checkbox with [label] in the options panel.
 bool _option(WidgetTester tester, String label) => tester
     .widget<CheckboxListTile>(find.widgetWithText(CheckboxListTile, label))
     .value!;
+
+/// The chosen value of the dropdown labelled [label].
+String _dropdown(WidgetTester tester, String label) => tester
+    .widget<DropdownButtonFormField<String>>(
+      find.widgetWithText(DropdownButtonFormField<String>, label),
+    )
+    .initialValue!;
 
 String _contestName(WidgetTester tester) => matrixContest().name;
