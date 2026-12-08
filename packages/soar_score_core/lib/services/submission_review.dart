@@ -366,10 +366,12 @@ class SubmissionReview {
     Map<String, Object?> accepted,
     Map<String, Object?> competing,
   ) async {
-    for (final payload in [accepted, competing]) {
+    // The competing payload is the participant's, so it takes precedence when
+    // both resolve. A payload that does not resolve never stops the other
+    // from supplying the metadata, so the order of the sides does not matter.
+    for (final payload in [competing, accepted]) {
       final source = await _placeholderSource(tx, contestId, names, payload);
       if (source.verified != null) return source.verified;
-      if (source.named) return null;
     }
     return null;
   }

@@ -721,6 +721,60 @@ void _tests(Backend backend) {
       }
     });
 
+    group('conflict metadata with one invalid source', () {
+      Future<Map<String, Object?>> bad() async => {
+        'contest_id': contestId.value,
+        'score_placeholder_id': core.Id.create().value,
+        'components': {'time_flown': 1},
+      };
+
+      Future<Map<String, Object?>> good(int time) async => {
+        'contest_id': contestId.value,
+        'score_placeholder_id': (await placeholderOf()).value,
+        'components': {'time_flown': time},
+        'score_revision': 4,
+      };
+
+      for (final badFirst in [true, false]) {
+        test('comes from the valid side when the '
+            '${badFirst ? 'accepted' : 'competing'} side is invalid', () async {
+          final own = await placeholderRowOf();
+          final seen = await read(
+            await keepPayloads(
+              badFirst ? await bad() : await good(540),
+              badFirst ? await good(500) : await bad(),
+            ),
+          );
+
+          expect(seen.assignmentId, own.assignmentId);
+          expect(seen.participationId, own.contestParticipationId);
+          expect(seen.pilotName, isNotNull);
+          final valid = badFirst ? seen.competing : seen.accepted;
+          final invalid = badFirst ? seen.accepted : seen.competing;
+          expect(valid.components, {'time_flown': badFirst ? 500 : 540});
+          expect(invalid.components, isNull);
+        });
+      }
+
+      test('stays empty when both sides are invalid', () async {
+        final seen = await read(await keepPayloads(await bad(), await bad()));
+
+        expect(seen.assignmentId, isNull);
+        expect(seen.participationId, isNull);
+      });
+
+      test('comes from the competing side when both are valid', () async {
+        final own = await placeholderRowOf();
+        final seen = await read(
+          await keepPayloads(await good(540), await good(500)),
+        );
+
+        expect(seen.assignmentId, own.assignmentId);
+        expect(seen.accepted.components, {'time_flown': 540});
+        expect(seen.competing.components, {'time_flown': 500});
+      });
+    });
+
     group('a placeholder-shaped payload', () {
       Map<String, Object?> shaped(
         core.Id assignment,
