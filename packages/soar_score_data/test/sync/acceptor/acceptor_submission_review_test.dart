@@ -775,6 +775,94 @@ void _tests(Backend backend) {
       });
     });
 
+    group('a stored placeholder', () {
+      /// Rewrites a stored placeholder with [changes], as a stale row would be.
+      Future<void> corrupt(
+        core.ScorePlaceholder row,
+        Map<String, Object?> changes,
+      ) => harness.serverRepository.syncAcceptorStore.transaction(
+        (tx) => tx.writeEntity('ScorePlaceholder', {
+          ...row.toJson(),
+          'revision': row.revision + 1,
+          ...changes,
+        }),
+      );
+
+      Future<core.SubmissionConflict> readVia(
+        core.Id placeholder, {
+        core.Id? attempt,
+      }) async => read(
+        await keepPayloads(
+          {
+            'score_placeholder_id': placeholder.value,
+            'score_attempt_id': ?attempt?.value,
+            'components': {'time_flown': 540},
+            'score_revision': 4,
+          },
+          {
+            'score_placeholder_id': placeholder.value,
+            'score_attempt_id': ?attempt?.value,
+            'components': {'time_flown': 500},
+          },
+        ),
+      );
+
+      void expectUntrusted(core.SubmissionConflict seen) {
+        for (final side in [seen.accepted, seen.competing]) {
+          expect(side.components, isNull);
+          expect(side.scoreRevision, isNull);
+          expect(side.actorParticipationId, isNull);
+        }
+        expect(seen.assignmentId, isNull);
+        expect(seen.participationId, isNull);
+        expect(seen.pilotName, isNull);
+      }
+
+      test('claiming this contest with another contest\'s assignment and '
+          'participation is not trusted', () async {
+        await foreignAttempt();
+        final other = await placeholderRowOf(foreign: true);
+        await corrupt(other, {'contest_id': contestId.value});
+
+        expectUntrusted(await readVia(other.id));
+      });
+
+      test('with a participation of another contest is not trusted', () async {
+        await foreignAttempt();
+        final own = await placeholderRowOf();
+        final other = await placeholderRowOf(foreign: true);
+        await corrupt(own, {
+          'contest_participation_id': other.contestParticipationId.value,
+        });
+
+        expectUntrusted(await readVia(own.id));
+      });
+
+      test('that is inconsistent is not trusted even beside this contest\'s '
+          'attempt', () async {
+        final attempt = (await harness.server.stores.of('ScoreAttempt').all())
+            .cast<core.ScoreAttempt>()
+            .firstWhere((a) => a.contestId == contestId);
+        await foreignAttempt();
+        final own = await placeholderRowOf();
+        final other = await placeholderRowOf(foreign: true);
+        await corrupt(own, {
+          'contest_participation_id': other.contestParticipationId.value,
+        });
+
+        expectUntrusted(await readVia(own.id, attempt: attempt.id));
+      });
+
+      test('that is consistent is trusted', () async {
+        final own = await placeholderRowOf();
+        final seen = await readVia(own.id);
+
+        expect(seen.accepted.components, {'time_flown': 540});
+        expect(seen.assignmentId, own.assignmentId);
+        expect(seen.participationId, own.contestParticipationId);
+      });
+    });
+
     group('a placeholder-shaped payload', () {
       Map<String, Object?> shaped(
         core.Id assignment,

@@ -389,24 +389,39 @@ class SubmissionReview {
   ) async {
     if (payload.containsKey('assignment_id') &&
         payload.containsKey('contest_participation_id')) {
-      final assignmentId = _id(payload['assignment_id']);
-      final participationId = _id(payload['contest_participation_id']);
-      final assignment = assignmentId == null
-          ? null
-          : await _repository.matrixAssignmentRepository.findById(assignmentId);
       final ok =
           payload['contest_id'] == contestId.value &&
-          assignment != null &&
-          assignment.contestId == contestId &&
-          participationId != null &&
-          names.has(participationId);
+          await _relationsInContest(contestId, names, payload);
       return (verified: ok ? payload : null, named: true);
     }
     final id = _id(payload['score_placeholder_id']);
     if (id == null) return (verified: null, named: false);
     final found = await tx.findEntity('ScorePlaceholder', id);
-    final ok = found != null && found['contest_id'] == contestId.value;
+    final ok =
+        found != null &&
+        found['contest_id'] == contestId.value &&
+        await _relationsInContest(contestId, names, found);
     return (verified: ok ? found : null, named: true);
+  }
+
+  /// Whether the placeholder's assignment and participation both exist in
+  /// [contestId].
+  Future<bool> _relationsInContest(
+    Id contestId,
+    _Names names,
+    Map<String, Object?> placeholder,
+  ) async {
+    final assignmentId = _id(placeholder['assignment_id']);
+    final participationId = _id(placeholder['contest_participation_id']);
+    if (assignmentId == null ||
+        participationId == null ||
+        !names.has(participationId)) {
+      return false;
+    }
+    final assignment = await _repository.matrixAssignmentRepository.findById(
+      assignmentId,
+    );
+    return assignment != null && assignment.contestId == contestId;
   }
 
   Future<SubmissionConflictSide> _side(
