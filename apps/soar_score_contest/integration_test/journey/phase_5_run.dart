@@ -338,8 +338,19 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
     'Round 2: the first group is scored, two pilots with a penalty',
     () => inContest(() async {
       await openRoundGroup(tester, 2, 1);
-      await scoreOpenRows(tester, data, penalties: _penalised);
-      expectGroupScored(tester);
+      // Tess retires from round 3 later and, on the web run, has a pilot's
+      // waiting entry in round 2 (see the step that scores the rest), so she
+      // is left for it.
+      await scoreOpenRows(
+        tester,
+        data,
+        penalties: _penalised,
+        skip: {'Tess Valdez'},
+      );
+      expectGroupScored(
+        tester,
+        open: await rowOf(tester, 'Tess Valdez') == null ? 0 : 1,
+      );
     }),
     timeout: _longStep,
   );
@@ -561,47 +572,29 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
     }),
   );
 
-  // A pilot whose round 2 entry waits for the director while they are retired
-  // from round 3 (web run only: the native run has no pilot submissions).
-  String? retiredWithWaiting;
+  // Tess retires from round 3 later. On the web run her round 2 entry is a
+  // pilot's waiting entry, which the director decides after the retirement
+  // (the native run has no pilot submissions and scores her like the rest).
+  var tessWaiting = false;
   await journey.step(
     'Round 2: the rest of the round is scored',
     () => inContest(() async {
       if (kIsWeb) {
-        retiredWithWaiting = await submitAsPilot(
+        await submitAsPilot(
           contestName: data.contestName,
-          // The draw decides who still has no round 2 score: the first pilot
-          // in the list who has none submits. Penalised pilots and Tess are
-          // left out, later steps need them scored.
-          candidates: [
-            for (final name in data.pilotNames)
-              if (!_penalised.containsKey(name) && name != 'Tess Valdez') name,
-          ],
+          candidates: const ['Tess Valdez'],
           round: 2,
           timeFlown: 460,
         );
+        tessWaiting = true;
       }
       await scoreRound(
         tester,
         data,
         2,
         penalties: _penalised,
-        waiting: {?retiredWithWaiting},
+        waiting: tessWaiting ? const {'Tess Valdez'} : const {},
       );
-      if (retiredWithWaiting != null) {
-        // Retired from round 3, so the waiting round 2 entry is a round the
-        // pilot flew.
-        final name = retiredWithWaiting!;
-        await openGroupOf(tester, data, 3, name);
-        final row = (await rowOf(tester, name))!;
-        await tapVisible(tester, _key('row-menu-${row.id.value}'));
-        await pumpUntilFound(tester, _key('menu-retire'));
-        await tapVisible(tester, _key('menu-retire'));
-        await pumpUntilFound(tester, _key('retire-dialog'));
-        expect(find.byKey(const ValueKey('retire-stranded')), findsNothing);
-        await tapVisible(tester, _key('retire-confirm'));
-        await pumpUntilFound(tester, find.text('Retired from round 3'));
-      }
     }),
     timeout: _longStep,
   );
@@ -689,7 +682,7 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
         tester,
         data,
         2,
-        skip: {'Tess Valdez', ?retiredWithWaiting},
+        skip: {'Tess Valdez'},
       );
       expect(scored, hasLength(2));
       await pumpUntilFound(tester, find.text('Saved 2 rows.'));
@@ -716,7 +709,7 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
           data,
           3,
           1,
-          skip: {'Tess Valdez', ?retiredWithWaiting},
+          skip: {'Tess Valdez'},
         ),
         round: 3,
         timeFlown: 480,
@@ -763,7 +756,7 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
           data,
           3,
           1,
-          skip: {'Tess Valdez', ?retiredWithWaiting},
+          skip: {'Tess Valdez'},
         ),
         round: 3,
         timeFlown: 470,
@@ -836,10 +829,7 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
       final seen = <String>[];
       for (var g = 1; g <= data.groupsPerRound; g++) {
         await openRoundGroup(tester, 3, g);
-        final open = await openRowNames(
-          tester,
-          skip: {'Tess Valdez', ?retiredWithWaiting},
-        );
+        final open = await openRowNames(tester, skip: {'Tess Valdez'});
         seen.add('group $g: built ${builtRowNames(tester)}, open $open');
         if (open.length > inGroup.length) {
           inGroup = open;
@@ -1118,24 +1108,24 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
       await tapVisible(tester, _key('retire-cancel'));
       await pumpUntilGone(tester, _key('retire-dialog'));
 
-      // The pilot retired from round 3 with a waiting round 2 entry (web
-      // run): Mark official still adopts it, as it is before the retirement.
-      final waitingName = retiredWithWaiting;
-      if (waitingName != null) {
-        await openGroupOf(tester, data, 2, waitingName);
-        final hers = (await rowOf(tester, waitingName))!;
-        expect(hers.retired, isFalse);
+      // Tess retired from round 3 with a waiting round 2 entry (web run):
+      // Mark official still adopts it, as it is before the retirement. The
+      // native run scored her round 2 with the rest, so it only checks that.
+      const retired = 'Tess Valdez';
+      await openGroupOf(tester, data, 2, retired);
+      final hers = (await rowOf(tester, retired))!;
+      expect(hers.retired, isFalse);
+      if (tessWaiting) {
         expect(hers.status, RowStatus.submitted);
         await tapVisible(tester, _key('score-mark-official-${hers.id.value}'));
         for (var i = 0; i < 30; i++) {
-          if ((await rowOf(tester, waitingName))?.status ==
-              RowStatus.official) {
+          if ((await rowOf(tester, retired))?.status == RowStatus.official) {
             break;
           }
           await tester.pump(const Duration(seconds: 1));
         }
-        expect((await rowOf(tester, waitingName))!.status, RowStatus.official);
       }
+      expect((await rowOf(tester, retired))!.status, RowStatus.official);
     }),
     timeout: _longStep,
   );

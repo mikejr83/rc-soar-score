@@ -206,10 +206,11 @@ Future<List<String>> scoreOpenRows(
   JourneyContext data, {
   int? only,
   Map<String, int> penalties = const {},
+  Set<String> skip = const {},
 }) async {
   final scored = <String>[];
   while (only == null || scored.length < only) {
-    final next = await _firstOpenRow(tester);
+    final next = await _firstOpenRow(tester, skip: skip);
     if (next == null) {
       break;
     }
@@ -330,10 +331,14 @@ Future<List<String>> scoreOpenRowsTogether(
 /// The first built row that has no score and is not retired. A list builds
 /// only the rows near the screen, so the table is scrolled once to reach the
 /// rest before the group counts as done.
-Future<ScoringRow?> _firstOpenRow(WidgetTester tester) async {
+Future<ScoringRow?> _firstOpenRow(
+  WidgetTester tester, {
+  Set<String> skip = const {},
+}) async {
   ScoringRow? open() {
     for (final tile in _built(tester)) {
-      if (tile.row.status == RowStatus.notEntered) {
+      if (tile.row.status == RowStatus.notEntered &&
+          !skip.contains(tile.row.pilot.name)) {
         return tile.row;
       }
     }
@@ -350,11 +355,11 @@ Future<ScoringRow?> _firstOpenRow(WidgetTester tester) async {
   var lower = open();
   await tester.drag(table, const Offset(0, 2000));
   await tester.pump(const Duration(milliseconds: 300));
-  if (lower == null && _entered(tester) < _total(tester)) {
+  if (lower == null && _entered(tester) + skip.length < _total(tester)) {
     // The strip says a pilot has no entry yet, but none is built: an open
     // row (a pilot's waiting entry opens as a form) is tall and can push the
     // rest of the list far down, so walk the whole list for the row.
-    final names = await openRowNames(tester);
+    final names = await openRowNames(tester, skip: skip);
     lower = names.isEmpty ? null : await rowOf(tester, names.first);
     await tester.drag(table, const Offset(0, 4000));
     await tester.pump(const Duration(milliseconds: 300));
@@ -415,6 +420,7 @@ Future<void> scoreRound(
 void expectGroupScored(
   WidgetTester tester, {
   int waiting = 0,
+  int open = 0,
   String detail = '',
 }) {
   final counts = RegExp(r'^(\d+) of (\d+) entered · (\d+) official$');
@@ -427,10 +433,14 @@ void expectGroupScored(
       .toList();
   expect(texts, hasLength(1), reason: 'the strip shows one count');
   final m = texts.single;
-  expect(m[1], m[2], reason: 'every pilot is entered; $detail');
+  expect(
+    int.parse(m[1]!),
+    int.parse(m[2]!) - open,
+    reason: 'every pilot but $open left open is entered; $detail',
+  );
   expect(
     int.parse(m[3]!),
-    int.parse(m[2]!) - waiting,
+    int.parse(m[2]!) - open - waiting,
     reason: 'every score is official but $waiting waiting; $detail',
   );
 }
