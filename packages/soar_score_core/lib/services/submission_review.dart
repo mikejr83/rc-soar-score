@@ -231,15 +231,12 @@ class SubmissionReview {
             !names.has(placeholder.contestParticipationId)) {
           continue;
         }
-        final actor = _isParticipantEntry(attempt.authority)
-            ? names.actorOf(attempt.invitationId, attempt.actorId) ??
-                  (attempt.invitationId == null
-                      ? _selfScored(
-                          attempt.authority,
-                          placeholder.contestParticipationId,
-                        )
-                      : null)
-            : null;
+        final actor = names.attribute(
+          authority: attempt.authority,
+          invitationId: attempt.invitationId,
+          accountId: attempt.actorId,
+          subject: placeholder.contestParticipationId,
+        );
         result.add(
           WaitingSubmission(
             attemptId: attempt.id,
@@ -270,11 +267,6 @@ class SubmissionReview {
     });
     return result;
   }
-
-  /// A pilot's own entry is by the pilot when no invitation names someone
-  /// else (a native installation holds no invitations).
-  Id? _selfScored(Authority authority, Id participationId) =>
-      authority == Authority.participant ? participationId : null;
 
   /// The silent conflict records of [contestId], oldest first, with both
   /// values resolved. Acknowledged records are included; the caller filters.
@@ -504,24 +496,19 @@ class SubmissionReview {
     }
     final actor = mutation?.actorId;
     final authority = mutation?.authority;
-    final invitation = _id(attempt?['invitation_id']);
-    final invitationMalformed =
-        attempt?['invitation_id'] != null && invitation == null;
-    // Only an entry made as a participant or helper stands for a
-    // participation; a director who also flies or redeemed a link is not
-    // the pilot on the director's own score.
-    Id? participation;
-    if (trusted && _isParticipantEntry(authority)) {
-      if (invitationMalformed) {
-        participation = null;
-      } else if (invitation != null) {
-        participation = names.participationOfInvitation(invitation);
-      } else {
-        participation =
-            (actor == null ? null : names.participationOfAccount(actor)) ??
-            (authority == Authority.participant ? subject : null);
-      }
-    }
+    final rawInvitation = attempt?['invitation_id'];
+    final invitation = _id(rawInvitation);
+    // The same attribution rule as the waiting list, against this side's own
+    // placeholder.
+    final participation = trusted
+        ? names.attribute(
+            authority: authority,
+            invitationId: invitation,
+            invitationMalformed: rawInvitation != null && invitation == null,
+            accountId: actor,
+            subject: _id(source.placeholder?['contest_participation_id']),
+          )
+        : null;
     final revision = payload['score_revision'];
     return SubmissionConflictSide(
       authority: authority,
@@ -589,6 +576,8 @@ class _Names {
     try {
       for (final invitation
           in await repository.invitationRepository.listForContest(contestId)) {
+        // An invitation naming no participation of this contest is unresolved.
+        if (!names.containsKey(invitation.contestParticipationId)) continue;
         byInvitation[invitation.id] = invitation.contestParticipationId;
         final account = invitation.redeemedByAccountId;
         if (account != null) {
@@ -616,11 +605,44 @@ class _Names {
   String? nameOfOrNull(Id? participationId) =>
       participationId == null ? null : _names[participationId];
 
-  /// The participation the entry came through, when the invitation or the
-  /// account says so.
-  Id? actorOf(Id? invitationId, Id accountId) => invitationId == null
-      ? participationOfAccount(accountId)
-      : participationOfInvitation(invitationId);
+  /// The participation an entry stands for, or null when it cannot be said.
+  ///
+  /// Only an entry made as a participant or helper stands for a
+  /// participation; a director who also flies or redeemed a link is not the
+  /// pilot on the director's own score. The entry's invitation says which; the
+  /// account is only a fallback for an entry with no invitation, and only when
+  /// it holds exactly one. An invitation that is malformed, unknown or not one
+  /// of the contest's never falls back to the account. A participant enters
+  /// for themselves, so an invitation of someone else than the [subject] is
+  /// contradictory and names nobody. A helper may enter for another pilot
+  /// (#147), so the helper's own participation is kept and the subject may
+  /// differ.
+  Id? attribute({
+    required Authority? authority,
+    required Id? invitationId,
+    bool invitationMalformed = false,
+    required Id? accountId,
+    required Id? subject,
+  }) {
+    if (!SubmissionReview._isParticipantEntry(authority)) return null;
+    final Id? who;
+    if (invitationMalformed) {
+      who = null;
+    } else if (invitationId != null) {
+      who = participationOfInvitation(invitationId);
+    } else {
+      who =
+          (accountId == null ? null : participationOfAccount(accountId)) ??
+          (authority == Authority.participant ? subject : null);
+    }
+    if (who != null &&
+        authority == Authority.participant &&
+        subject != null &&
+        who != subject) {
+      return null;
+    }
+    return who;
+  }
 
   /// The participation of an invitation, or null when it is not one of the
   /// contest's.

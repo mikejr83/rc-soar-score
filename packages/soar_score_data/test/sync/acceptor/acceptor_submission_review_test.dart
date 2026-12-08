@@ -405,15 +405,22 @@ void _tests(Backend backend) {
             );
         // The director's own account redeemed one pilot's link; the
         // participant's account redeemed another's.
-        await redeemed(participations[0], directorActor);
-        await redeemed(participations[1], participantActor);
+        final subject = await placeholderRowOf();
+        final other = participations.firstWhere(
+          (p) => p.id != subject.contestParticipationId,
+        );
+        final pilot = participations.firstWhere(
+          (p) => p.id == subject.contestParticipationId,
+        );
+        await redeemed(other, directorActor);
+        await redeemed(pilot, participantActor);
         final seen = await read(await keep(mutations: [mA(), mB()]));
 
         expect(seen.accepted.authority, core.Authority.director);
         expect(seen.accepted.actorId, directorActor);
         expect(seen.accepted.actorParticipationId, isNull);
         expect(seen.accepted.actorName, isNull);
-        expect(seen.competing.actorParticipationId, participations[1].id);
+        expect(seen.competing.actorParticipationId, pilot.id);
         expect(seen.competing.actorName, isNotEmpty);
       },
     );
@@ -479,9 +486,22 @@ void _tests(Backend backend) {
           .serverRepository
           .contestParticipationRepository
           .listForContest(contestId);
-      // The later row would win an account map; the entries must not.
-      final second = await redeemedLink(participations[1], helper);
-      final first = await redeemedLink(participations[0], helper);
+      // The later row would win an account map; the entries must not. The
+      // participant's link is the placeholder's pilot's; the helper's is
+      // another pilot's, and a helper may enter for someone else.
+      final templateAttempt =
+          (await harness.server.stores.of('ScoreAttempt').all())
+              .cast<core.ScoreAttempt>()
+              .first;
+      final subject = (await harness.server.stores.of('ScorePlaceholder').all())
+          .cast<core.ScorePlaceholder>()
+          .firstWhere((p) => p.id == templateAttempt.scorePlaceholderId);
+      final mine = participations.firstWhere(
+        (p) => p.id == subject.contestParticipationId,
+      );
+      final others = participations.firstWhere((p) => p.id != mine.id);
+      final second = await redeemedLink(mine, helper);
+      final first = await redeemedLink(others, helper);
       final forFirst = await attemptUnder(first, helper, core.Authority.helper);
       final forSecond = await attemptUnder(
         second,
@@ -499,8 +519,8 @@ void _tests(Backend backend) {
         ),
       );
 
-      expect(seen.competing.actorParticipationId, participations[0].id);
-      expect(seen.accepted.actorParticipationId, participations[1].id);
+      expect(seen.competing.actorParticipationId, others.id);
+      expect(seen.accepted.actorParticipationId, mine.id);
       expect(
         seen.competing.actorName,
         isNot(seen.accepted.actorName),
@@ -1176,6 +1196,116 @@ void _tests(Backend backend) {
         expectUnresolved(bad.accepted);
         expectUnresolved(bad.competing);
         expect(bad.assignmentId, isNull);
+      });
+    });
+
+    group('invitation attribution', () {
+      Future<core.ScorePlaceholder> subjectOfTemplate() async {
+        final template = (await harness.server.stores.of('ScoreAttempt').all())
+            .cast<core.ScoreAttempt>()
+            .first;
+        return (await harness.server.stores.of('ScorePlaceholder').all())
+            .cast<core.ScorePlaceholder>()
+            .firstWhere((p) => p.id == template.scorePlaceholderId);
+      }
+
+      Future<core.ContestParticipation> pilotOtherThan(core.Id subject) async =>
+          (await harness.serverRepository.contestParticipationRepository
+                  .listForContest(contestId))
+              .firstWhere((p) => p.id != subject);
+
+      Future<core.SubmissionConflict> viaLink(
+        core.ContestParticipation pilot,
+        core.Authority authority,
+      ) async {
+        final account = core.Id.create();
+        final link = await redeemedLink(pilot, account);
+        final attempt = await attemptUnder(link, account, authority);
+        return read(
+          await keep(
+            mutations: [
+              entryBy(mutationA, scoreA, authority, account, 910),
+              mB(),
+            ],
+            competingAttempt: attempt,
+          ),
+        );
+      }
+
+      test('a participant link of another pilot names nobody', () async {
+        final subject = await subjectOfTemplate();
+        final other = await pilotOtherThan(subject.contestParticipationId);
+
+        final seen = await viaLink(other, core.Authority.participant);
+
+        expect(seen.competing.actorParticipationId, isNull);
+        expect(seen.competing.actorName, isNull);
+        expect(seen.competing.components, isNotNull);
+      });
+
+      test(
+        'a helper link of another pilot names the helper\'s pilot',
+        () async {
+          final subject = await subjectOfTemplate();
+          final other = await pilotOtherThan(subject.contestParticipationId);
+
+          final seen = await viaLink(other, core.Authority.helper);
+
+          expect(seen.competing.actorParticipationId, other.id);
+          expect(seen.competing.components, isNotNull);
+        },
+      );
+
+      test(
+        'a participant link of the subject pilot names that pilot',
+        () async {
+          final subject = await subjectOfTemplate();
+          final pilot =
+              (await harness.serverRepository.contestParticipationRepository
+                      .listForContest(contestId))
+                  .firstWhere((p) => p.id == subject.contestParticipationId);
+
+          final seen = await viaLink(pilot, core.Authority.participant);
+
+          expect(seen.competing.actorParticipationId, pilot.id);
+        },
+      );
+
+      test('an invitation naming a participation of another contest names '
+          'nobody and does not fall back to the account', () async {
+        await foreignAttempt();
+        final foreign = await placeholderRowOf(foreign: true);
+        final account = core.Id.create();
+        final link = await harness.serverRepository.invitationRepository.save(
+          core.Invitation(
+            id: core.Id.create(),
+            contestId: contestId,
+            contestParticipationId: foreign.contestParticipationId,
+            protectedCredential: core.ProtectedCredential('hash-foreign'),
+            issuedBy: harness.account,
+            issuedAt: DateTime.utc(2026, 10, 1),
+            redeemedByAccountId: account,
+            clientMutationId: 'issue-foreign',
+          ),
+        );
+        final attempt = await attemptUnder(
+          link,
+          account,
+          core.Authority.helper,
+        );
+        final seen = await read(
+          await keep(
+            mutations: [
+              entryBy(mutationA, scoreA, core.Authority.helper, account, 910),
+              mB(),
+            ],
+            competingAttempt: attempt,
+          ),
+        );
+
+        expect(seen.competing.actorParticipationId, isNull);
+        expect(seen.competing.actorName, isNull);
+        expect(seen.competing.components, isNotNull);
       });
     });
 
