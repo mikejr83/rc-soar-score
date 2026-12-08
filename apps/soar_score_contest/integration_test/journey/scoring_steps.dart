@@ -359,17 +359,41 @@ Future<void> scoreRound(
   JourneyContext data,
   int round, {
   Map<String, int> penalties = const {},
+  Set<String> waiting = const {},
 }) async {
   for (var group = 1; group <= data.groupsPerRound; group++) {
     await openRoundGroup(tester, round, group);
-    await scoreOpenRows(tester, data, penalties: penalties);
-    expectGroupScored(tester);
+    if (waiting.isNotEmpty) {
+      // The waiting entries arrived after the page was read: load it again.
+      await tapVisible(tester, find.text('Refresh'));
+      await tester.pump(const Duration(seconds: 2));
+    }
+    final scored = await scoreOpenRows(tester, data, penalties: penalties);
+    // A pilot's waiting entry is entered, not official: the director has not
+    // decided it, so the rows named in [waiting] are left alone.
+    var left = 0;
+    for (final name in waiting) {
+      if (await rowOf(tester, name) != null) left++;
+    }
+    expectGroupScored(
+      tester,
+      waiting: left,
+      detail:
+          'round $round group $group scored $scored; rows '
+          '${[for (final t in _built(tester)) '${t.row.pilot.name} ${t.row.status}']}',
+    );
   }
-  await pumpUntilFound(tester, find.text('Round scored'));
+  if (waiting.isEmpty) {
+    await pumpUntilFound(tester, find.text('Round scored'));
+  }
 }
 
 /// Checks the strip counts every pilot of the group as entered and official.
-void expectGroupScored(WidgetTester tester) {
+void expectGroupScored(
+  WidgetTester tester, {
+  int waiting = 0,
+  String detail = '',
+}) {
   final counts = RegExp(r'^(\d+) of (\d+) entered · (\d+) official$');
   final texts = tester
       .widgetList<Text>(find.byType(Text))
@@ -380,8 +404,12 @@ void expectGroupScored(WidgetTester tester) {
       .toList();
   expect(texts, hasLength(1), reason: 'the strip shows one count');
   final m = texts.single;
-  expect(m[1], m[2], reason: 'every pilot is entered');
-  expect(m[3], m[2], reason: 'every score is official');
+  expect(m[1], m[2], reason: 'every pilot is entered; $detail');
+  expect(
+    int.parse(m[3]!),
+    int.parse(m[2]!) - waiting,
+    reason: 'every score is official but $waiting waiting; $detail',
+  );
 }
 
 /// Opens the history of the row of [name] from its row menu.

@@ -561,10 +561,41 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
     }),
   );
 
+  // A pilot whose round 2 entry waits for the director while they are retired
+  // from round 3 (web run only: the native run has no pilot submissions).
+  String? retiredWithWaiting;
   await journey.step(
     'Round 2: the rest of the round is scored',
     () => inContest(() async {
-      await scoreRound(tester, data, 2, penalties: _penalised);
+      if (kIsWeb) {
+        retiredWithWaiting = await submitAsPilot(
+          contestName: data.contestName,
+          candidates: const ['Quentin Shaw', 'Nadia Petrov', 'Milo Okafor'],
+          round: 2,
+          timeFlown: 460,
+        );
+      }
+      await scoreRound(
+        tester,
+        data,
+        2,
+        penalties: _penalised,
+        waiting: {?retiredWithWaiting},
+      );
+      if (retiredWithWaiting != null) {
+        // Retired from round 3, so the waiting round 2 entry is a round the
+        // pilot flew.
+        final name = retiredWithWaiting!;
+        await openGroupOf(tester, data, 3, name);
+        final row = (await rowOf(tester, name))!;
+        await tapVisible(tester, _key('row-menu-${row.id.value}'));
+        await pumpUntilFound(tester, _key('menu-retire'));
+        await tapVisible(tester, _key('menu-retire'));
+        await pumpUntilFound(tester, _key('retire-dialog'));
+        expect(find.byKey(const ValueKey('retire-stranded')), findsNothing);
+        await tapVisible(tester, _key('retire-confirm'));
+        await pumpUntilFound(tester, find.text('Retired from round 3'));
+      }
     }),
     timeout: _longStep,
   );
@@ -1078,16 +1109,24 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
       await tapVisible(tester, _key('retire-cancel'));
       await pumpUntilGone(tester, _key('retire-dialog'));
 
-      // Tess retired from round 3: her round 2 score is before that, so the
-      // row is not retired and the score stays official. (A waiting entry
-      // before a retirement round being adopted by Mark official and Mark all
-      // is covered by scoring_mark_official_test.dart: the journey scores
-      // round 2 whole, so it has no waiting entry there.)
-      const retired = 'Tess Valdez';
-      await openGroupOf(tester, data, 2, retired);
-      final hers = (await rowOf(tester, retired))!;
-      expect(hers.retired, isFalse);
-      expect(hers.status, RowStatus.official);
+      // The pilot retired from round 3 with a waiting round 2 entry (web
+      // run): Mark official still adopts it, as it is before the retirement.
+      final waitingName = retiredWithWaiting;
+      if (waitingName != null) {
+        await openGroupOf(tester, data, 2, waitingName);
+        final hers = (await rowOf(tester, waitingName))!;
+        expect(hers.retired, isFalse);
+        expect(hers.status, RowStatus.submitted);
+        await tapVisible(tester, _key('score-mark-official-${hers.id.value}'));
+        for (var i = 0; i < 30; i++) {
+          if ((await rowOf(tester, waitingName))?.status ==
+              RowStatus.official) {
+            break;
+          }
+          await tester.pump(const Duration(seconds: 1));
+        }
+        expect((await rowOf(tester, waitingName))!.status, RowStatus.official);
+      }
     }),
     timeout: _longStep,
   );
