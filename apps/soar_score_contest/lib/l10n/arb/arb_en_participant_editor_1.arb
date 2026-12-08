@@ -274,5 +274,17 @@
   "participantEditorReviewReload": "Reload their version",
   "@participantEditorReviewReload": {
     "description": "Review action that reloads the stored version."
+  },
+  "editorDirectoryUnavailable": "Remote matching is unavailable right now",
+  "@editorDirectoryUnavailable": {
+    "description": "Title of the directory-unavailable note in the participant editor."
+  },
+  "editorDirectoryUnavailableBody": "Only your local profiles were checked. Saving is not affected.",
+  "@editorDirectoryUnavailableBody": {
+    "description": "Body of the directory-unavailable note in the participant editor."
+  },
+  "editorDirectoryRetry": "Try again",
+  "@editorDirectoryRetry": {
+    "description": "Action on the directory-unavailable note that retries the remote match."
   }
 }

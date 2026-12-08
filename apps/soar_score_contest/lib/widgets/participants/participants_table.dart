@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../services/new_contest/draft_participant.dart';
 import '../../services/participants/participant_option.dart';
 import '../../services/participants/participant_row.dart';
 import 'participant_cells.dart';
 import 'participant_editing.dart';
 import 'participant_row_note_view.dart';
+import 'participant_source_label.dart';
 
 /// A table column: its header, minimum width, share of extra width and
 /// cell.
@@ -29,6 +31,7 @@ class ParticipantsTable extends StatelessWidget {
     required this.onToggleAll,
     this.selectable = true,
     this.actionsOf,
+    this.remoteIds,
   });
 
   final ParticipantEditing editing;
@@ -44,8 +47,32 @@ class ParticipantsTable extends StatelessWidget {
   /// Optional row actions; omitted by the new-contest wizard.
   final Widget Function(ParticipantRow row)? actionsOf;
 
+  /// The profile ids this device knows to be copies of a directory entry;
+  /// present when a directory is available, null when there is none.
+  final Set<String>? remoteIds;
+
   static const double _gap = 8;
   static const double _padding = 12;
+
+  /// The Local/Remote chip beside the name, or none when there is no
+  /// directory ([remoteIds] is null).
+  Widget _sourceLabel(BuildContext context, ParticipantCells cells) {
+    final l10n = AppLocalizations.of(context);
+    final participant = cells.participant;
+    final remote =
+        participant is DraftParticipant &&
+            participant.source == ParticipantSource.remote ||
+        (remoteIds?.contains(participant.rowId) ?? false);
+    return ClipRect(
+      child: ParticipantSourceLabel(
+        key: ValueKey('participant-source-${participant.rowId}'),
+        icon: remote ? Icons.public_outlined : Icons.home_outlined,
+        label: remote
+            ? l10n.participantsLabelRemote
+            : l10n.participantsLabelLocal,
+      ),
+    );
+  }
 
   List<_Column> _columns(AppLocalizations l10n) => [
     // The number is the first thing a director reads about a pilot, so it
@@ -57,18 +84,28 @@ class ParticipantsTable extends StatelessWidget {
         0,
         (context, cells) => cells.number(context),
       ),
-    _Column(
-      l10n.participantColumnName,
-      130,
-      1.4,
-      (context, cells) => Row(
-        children: [
-          cells.avatar(context),
-          const SizedBox(width: 10),
-          Expanded(child: cells.nameBlock(context)),
-        ],
-      ),
-    ),
+    _Column(l10n.participantColumnName, 130, 1.4, (context, cells) {
+      final label = remoteIds == null ? null : _sourceLabel(context, cells);
+      return IntrinsicWidth(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            cells.avatar(context),
+            const SizedBox(width: 10),
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  cells.nameBlock(context),
+                  if (label != null) ...[const SizedBox(height: 4), label],
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }),
     _Column(
       l10n.participantColumnEmail,
       170,

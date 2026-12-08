@@ -3,6 +3,7 @@ import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../widgets/api_error_text.dart';
+import 'directory_updates.dart';
 import 'participant_countries.dart';
 import 'participant_field.dart';
 import 'participant_field_rules.dart';
@@ -78,7 +79,7 @@ class ParticipantEditorController extends ChangeNotifier {
   ParticipantEditorController({
     required this.client,
     this.participantId,
-    this.remoteMatchingUnavailable = false,
+    this.directory,
     this.managedFields = const {},
     this.forContest,
   }) : phase = participantId == null ? EditorPhase.idle : EditorPhase.loading;
@@ -92,9 +93,9 @@ class ParticipantEditorController extends ChangeNotifier {
   /// The profile to edit, or null to create one.
   final Id? participantId;
 
-  /// True when matching against the online records is not possible, so the
-  /// email lookup only covers this device.
-  final bool remoteMatchingUnavailable;
+  /// The directory update checks for the signed-in director, or null when
+  /// there is no remote directory to match against.
+  final DirectoryUpdates? directory;
 
   /// Fields owned by the participant's own account, shown read-only.
   final Set<ParticipantField> managedFields;
@@ -121,6 +122,21 @@ class ParticipantEditorController extends ChangeNotifier {
 
   /// The profile whose email matches the one typed (add mode).
   ParticipantProfile? match;
+
+  /// The last directory update check: null when not run or not applicable.
+  DirectoryCheckResult? directoryCheck;
+
+  /// The directory entry the director is being offered to take.
+  DirectoryMatchDto? directoryMatch;
+
+  /// The director took the offered entry's details.
+  bool directoryApplied = false;
+
+  /// The entry whose details were taken, kept for the save (add mode).
+  DirectoryMatchDto? _appliedEntry;
+
+  /// The text of a failed directory link or apply, for the page to snackbar.
+  String? directoryError;
 
   /// Why the load or the last save failed, in the server's words.
   String? error;
@@ -185,8 +201,16 @@ class ParticipantEditorController extends ChangeNotifier {
       error = _text(e);
       loadError = e;
       phase = EditorPhase.loadFailed;
+      notifyListeners();
+      return;
     }
     notifyListeners();
+    final updates = directory;
+    if (updates == null) {
+      return;
+    }
+    final outcome = await updates.check(loaded!);
+    _setDirectoryCheck(outcome);
   }
 
   void _adopt(ParticipantFormValues stored) {
@@ -241,11 +265,30 @@ class ParticipantEditorController extends ChangeNotifier {
       return;
     }
     match = found;
-    emailCheck = remoteMatchingUnavailable
-        ? EmailCheck.localOnly
-        : found == null
-        ? EmailCheck.clear
-        : EmailCheck.found;
+    emailCheck = found == null ? EmailCheck.clear : EmailCheck.found;
+    notifyListeners();
+    final updates = directory;
+    if (updates == null) {
+      return;
+    }
+    final outcome = await updates.checkTyped(
+      firstName: values[ParticipantField.firstName],
+      lastName: values[ParticipantField.lastName],
+      email: asked,
+      faiNumber: values[ParticipantField.faiNumber],
+      nationalOrgId: values[ParticipantField.nationalOrgId],
+    );
+    if (values[ParticipantField.email] != asked) {
+      return;
+    }
+    _setDirectoryCheck(outcome);
+  }
+
+  void _setDirectoryCheck(DirectoryCheckResult outcome) {
+    directoryCheck = outcome;
+    directoryMatch = outcome is DirectoryCheckResultUpdated
+        ? outcome.match
+        : null;
     notifyListeners();
   }
 
@@ -366,20 +409,44 @@ class ParticipantEditorController extends ChangeNotifier {
     return _afterSave(another: another);
   }
 
-  SaveOutcome _afterSave({required bool another}) {
+  Future<SaveOutcome> _afterSave({required bool another}) async {
     final result = saved!;
-    if (creating && another) {
-      final kept = keepClubAndLocation ? keptValuesOf(values) : null;
-      final fresh = kept ?? const ParticipantFormValues();
-      keptFrom = kept != null && hasKeptValues(kept) ? values.fullName : null;
-      _adopt(fresh);
-      emailCheck = EmailCheck.none;
-      match = null;
-      phase = EditorPhase.idle;
-      notifyListeners();
-      return SaveOutcome.savedAnother;
-    }
-    if (!creating) {
+    if (creating) {
+      final updates = directory;
+      final match = directoryMatch ?? _appliedEntry;
+      if (updates != null) {
+        if (match != null) {
+          await updates.recordEntryForProfile(match.entryId, result.id);
+        }
+        if (directoryApplied && match != null) {
+          try {
+            await updates.hostedClient.copyDirectoryEntry(
+              DirectoryCopyRequest(
+                entryId: match.entryId,
+                profileId: result.id,
+              ),
+            );
+          } on Object catch (e) {
+            directoryError = _text(e);
+          }
+        }
+      }
+      directoryCheck = null;
+      directoryMatch = null;
+      directoryApplied = false;
+      _appliedEntry = null;
+      if (another) {
+        final kept = keepClubAndLocation ? keptValuesOf(values) : null;
+        final fresh = kept ?? const ParticipantFormValues();
+        keptFrom = kept != null && hasKeptValues(kept) ? values.fullName : null;
+        _adopt(fresh);
+        emailCheck = EmailCheck.none;
+        this.match = null;
+        phase = EditorPhase.idle;
+        notifyListeners();
+        return SaveOutcome.savedAnother;
+      }
+    } else {
       loaded = result;
     }
     baseline = values;
@@ -473,6 +540,89 @@ class ParticipantEditorController extends ChangeNotifier {
   Future<SaveOutcome> retrySave() {
     phase = EditorPhase.idle;
     return save(another: _pendingAnother);
+  }
+
+  /// Takes the offered directory entry's details. The email is never changed.
+  Future<void> useDirectoryDetails() async {
+    final match = directoryMatch;
+    final updates = directory;
+    if (match == null || updates == null) {
+      return;
+    }
+    final profile = loaded;
+    if (profile == null) {
+      directoryApplied = true;
+      _appliedEntry = match;
+      _applyEntryFields(match);
+      _clearDirectoryOffer();
+      return;
+    }
+    final linked = await updates.entryIdForProfile(profile.id) != null;
+    try {
+      final result = await updates.apply(profile, match, linked: linked);
+      loaded = result;
+      _applyEntryFields(match);
+      baseline = ParticipantFormValues.fromProfile(result);
+      _clearDirectoryOffer();
+    } on ApiHttpError catch (e) {
+      if (e.error?.code == 'stale_revision') {
+        await _conflict(e);
+        _clearDirectoryOffer();
+        return;
+      }
+      directoryError = _text(e);
+    } on Object catch (e) {
+      directoryError = _text(e);
+    }
+  }
+
+  /// Declines the offered directory entry; nothing changes.
+  void declineDirectoryDetails() => _clearDirectoryOffer();
+
+  /// Re-runs the directory part of the check for the current mode.
+  Future<void> retryDirectoryCheck() async {
+    final updates = directory;
+    if (updates == null) {
+      return;
+    }
+    final outcome = creating
+        ? await updates.checkTyped(
+            firstName: values[ParticipantField.firstName],
+            lastName: values[ParticipantField.lastName],
+            email: values[ParticipantField.email],
+            faiNumber: values[ParticipantField.faiNumber],
+            nationalOrgId: values[ParticipantField.nationalOrgId],
+          )
+        : await updates.check(loaded!);
+    _setDirectoryCheck(outcome);
+  }
+
+  /// Fills the form fields the entry has, leaving the typed values where the
+  /// entry has nothing and never touching the email.
+  void _applyEntryFields(DirectoryMatchDto entry) {
+    for (final MapEntry<ParticipantField, String?> e in {
+      ParticipantField.firstName: entry.firstName,
+      ParticipantField.lastName: entry.lastName,
+      ParticipantField.club: entry.club,
+      ParticipantField.faiNumber: entry.faiNumber,
+      ParticipantField.nationalOrgId: entry.nationalOrgId,
+      ParticipantField.city: entry.city,
+      ParticipantField.state: entry.state,
+      ParticipantField.country: entry.country,
+    }.entries) {
+      final trimmed = e.value?.trim();
+      if (trimmed == null || trimmed.isEmpty) {
+        continue;
+      }
+      values = values.withField(e.key, trimmed);
+    }
+    notifyListeners();
+  }
+
+  void _clearDirectoryOffer() {
+    directoryCheck = null;
+    directoryMatch = null;
+    notifyListeners();
   }
 
   void toggleKeep({required bool keep}) {

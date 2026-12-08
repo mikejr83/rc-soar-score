@@ -67,12 +67,15 @@ class DraftParticipant implements ParticipantRow {
   }
 
   /// A participant for one of the director's own [profile]s, as a Pilot.
-  factory DraftParticipant.fromProfile(ParticipantProfile profile) =>
-      DraftParticipant(
-        profileId: profile.id,
-        name: '${profile.firstName} ${profile.lastName}',
-        email: profile.email,
-      );
+  factory DraftParticipant.fromProfile(
+    ParticipantProfile profile, {
+    ParticipantSource source = ParticipantSource.local,
+  }) => DraftParticipant(
+    profileId: profile.id,
+    name: '${profile.firstName} ${profile.lastName}',
+    email: profile.email,
+    source: source,
+  );
 
   DraftParticipant copyWith({
     Role? role,
