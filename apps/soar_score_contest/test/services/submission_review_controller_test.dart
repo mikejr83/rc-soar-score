@@ -42,7 +42,7 @@ void main() {
     final late = Completer<void>();
     server.holdConflictsAnswer = late;
     final refresh = controller.load();
-    await Future<void>.delayed(Duration.zero);
+    await server.conflictsAnswerHeld.future;
     expect(await controller.acknowledge(controller.pending.single), isTrue);
     late.complete();
     await refresh;

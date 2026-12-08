@@ -96,6 +96,9 @@ class ScoringServer {
   /// Holds the next conflicts read after it was computed, so an answer can
   /// arrive late.
   Completer<void>? holdConflictsAnswer;
+
+  /// Completes once a held conflicts answer is captured and waiting.
+  final conflictsAnswerHeld = Completer<void>();
   Completer<void>? holdAcknowledge;
 
   /// Slots whose score is locked on its own.
@@ -926,6 +929,7 @@ class ScoringServer {
           conflicts: [...submissionConflicts],
         ).toJson();
         if (late != null) {
+          if (!conflictsAnswerHeld.isCompleted) conflictsAnswerHeld.complete();
           await late.future;
           return _json(answer);
         }
