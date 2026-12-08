@@ -56,10 +56,24 @@ class JourneyContext {
     email: 'tess.valdez@e2e.example',
   );
 
-  /// The full names of everyone who flies in [contestName].
+  /// The listed directory pilot the wizard adds from the directory search
+  /// (phase 3); the E2E server seeds them (see `tool/e2e_directory.dart`).
+  final Person directoryPilot = (
+    first: 'Remy',
+    last: 'Osei',
+    email: 'remy.osei@example.com',
+  );
+
+  /// The FAI number [directoryPilot] is listed under.
+  final String directoryPilotFai = 'FAI-4158692';
+
+  /// The full names of everyone who flies in [contestName]. The wizard's own
+  /// person stays last, because the finish phase reads the last name as the
+  /// one who retires.
   List<String> get pilotNames => [
     for (final p in roster.take(rosterPilots)) '${p.first} ${p.last}',
     ...demoPilots,
+    '${directoryPilot.first} ${directoryPilot.last}',
     '${wizardPerson.first} ${wizardPerson.last}',
   ];
 

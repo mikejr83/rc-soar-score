@@ -3,6 +3,7 @@ import 'package:soar_score_contest/l10n/app_localizations.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import 'participant_search.dart';
+import 'participants/participant_source_label.dart';
 
 /// A circular avatar showing the initials of [profile].
 class ParticipantAvatar extends StatelessWidget {
@@ -37,6 +38,7 @@ class ParticipantListPane extends StatelessWidget {
     required this.selectedId,
     required this.highlight,
     required this.onSelect,
+    this.remoteIds,
   });
 
   /// Every participant, already sorted.
@@ -46,6 +48,10 @@ class ParticipantListPane extends StatelessWidget {
   final Id? selectedId;
   final bool highlight;
   final ValueChanged<ParticipantProfile> onSelect;
+
+  /// The profile id values known to be directory matches; when non-null each
+  /// row shows a Local or Remote chip, and when null no chips are shown.
+  final Set<String>? remoteIds;
 
   @override
   Widget build(BuildContext context) {
@@ -117,6 +123,19 @@ class ParticipantListPane extends StatelessWidget {
                       subtitle: email == null || email.isEmpty
                           ? null
                           : Text(email),
+                      trailing: remoteIds == null
+                          ? null
+                          : ParticipantSourceLabel(
+                              key: ValueKey(
+                                'participant-label-${profile.id.value}',
+                              ),
+                              icon: remoteIds!.contains(profile.id.value)
+                                  ? Icons.public_outlined
+                                  : Icons.home_outlined,
+                              label: remoteIds!.contains(profile.id.value)
+                                  ? l10n.participantsLabelRemote
+                                  : l10n.participantsLabelLocal,
+                            ),
                       onTap: () => onSelect(profile),
                     );
                   },

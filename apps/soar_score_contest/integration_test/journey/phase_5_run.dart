@@ -1173,6 +1173,10 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
           count: early.length,
           timeFlown: 430,
         );
+        // Leave the page so the row reads the submission fresh: an open page
+        // would not know about it.
+        await goToMainPage(tester);
+        await openContest(tester, data.contestName);
       }
       // Before the last flight arrives nothing may be official: an early
       // entry still waits.

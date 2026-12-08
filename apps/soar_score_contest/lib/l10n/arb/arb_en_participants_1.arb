@@ -134,5 +134,26 @@
   "participantsTableLabel": "Contest participants",
   "@participantsTableLabel": {
     "description": "Accessibility label for the contest participants list."
+  },
+  "participantsLabelLocal": "Local",
+  "@participantsLabelLocal": {
+    "description": "A profile that is only in the director's list."
+  },
+  "participantsLabelRemote": "Remote",
+  "@participantsLabelRemote": {
+    "description": "A profile that matches a pilot directory entry."
+  },
+  "participantsRefreshDetails": "Refresh",
+  "@participantsRefreshDetails": {
+    "description": "Action to re-check the selected participant's directory details."
+  },
+  "participantsRefreshDetailsTooltip": "Check {name}'s details in the pilot directory",
+  "@participantsRefreshDetailsTooltip": {
+    "description": "Tooltip for the refresh action.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

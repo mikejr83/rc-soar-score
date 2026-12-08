@@ -16,12 +16,18 @@ class ParticipantDetailPane extends StatelessWidget {
     required this.onEdit,
     required this.onDelete,
     this.onBack,
+    this.onRefresh,
+    this.refreshTooltip,
   });
 
   final ParticipantProfile profile;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
   final VoidCallback? onBack;
+  final VoidCallback? onRefresh;
+
+  /// The tooltip of the refresh action, already built with the localizations.
+  final String? refreshTooltip;
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +64,13 @@ class ParticipantDetailPane extends StatelessWidget {
                 ],
               ),
             ),
+            if (onRefresh != null)
+              IconButton(
+                key: const ValueKey('participant-refresh'),
+                tooltip: refreshTooltip,
+                icon: const Icon(Icons.refresh),
+                onPressed: onRefresh,
+              ),
             FilledButton.tonalIcon(
               key: const ValueKey('edit-participant'),
               onPressed: onEdit,
