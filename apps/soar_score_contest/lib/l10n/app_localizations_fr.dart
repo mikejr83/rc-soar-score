@@ -10157,4 +10157,60 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Suggestion ignorée. Elle réapparaîtra si 48 heures supplémentaires passent sans scores.';
+
+  @override
+  String get participantActionRegenerate => 'Régénérer l’URL d’invitation';
+
+  @override
+  String invitationsRegenerateTitle(String name) {
+    return 'Régénérer le lien de $name ?';
+  }
+
+  @override
+  String get invitationsRegenerateBody =>
+      'L’ancien lien cesse de fonctionner immédiatement, de même que tout code QR ou e-mail qui le contient, et quiconque l’utilise est déconnecté de l’auto-notation. Un nouveau lien est créé, mais il n’est pas envoyé par e-mail. Utilisez « Envoyer les invitations » pour l’envoyer et réimprimez la carte du pilote si vous l’aviez imprimée.';
+
+  @override
+  String get invitationsRegenerateConfirm => 'Régénérer';
+
+  @override
+  String invitationsRegeneratedSnack(String name) {
+    return 'Nouveau lien créé pour $name. L’ancien lien ne fonctionne plus. Utilisez « Envoyer les invitations » pour envoyer le nouveau.';
+  }
+
+  @override
+  String invitationsRegeneratedNotLoadedSnack(String name) {
+    return 'Nouveau lien créé pour $name, mais la liste n’a pas pu être rechargée. Rechargez la page pour le voir. L’ancien lien ne fonctionne plus.';
+  }
+
+  @override
+  String get invitationsRegenerateFailedSnack =>
+      'Le lien n’a pas pu être régénéré. L’ancien lien fonctionne toujours. Réessayez.';
+
+  @override
+  String invitationsRegenerateUncertainSnack(String name) {
+    return 'Aucune réponse pour $name. Le lien a peut-être déjà été remplacé, l’ancien ne fonctionne donc peut-être plus. Choisissez à nouveau Régénérer pour obtenir le lien actuel.';
+  }
+
+  @override
+  String get invitationsLinkUncertain =>
+      'Le lien de ce pilote vient peut-être d’être remplacé. Régénérez-le pour obtenir le lien actuel.';
+
+  @override
+  String get invitationsLinkUnavailable =>
+      'Le lien de ce pilote ne peut pas être affiché pour l’instant. Régénérez-le pour en obtenir un nouveau.';
+
+  @override
+  String invitationsRegenerateConflictSnack(String name) {
+    return 'Le lien de $name vient d’être modifié par quelqu’un d’autre, rien n’a donc été remplacé ici. La liste affiche maintenant le lien actuel.';
+  }
+
+  @override
+  String invitationsRegenerateConflictNotLoadedSnack(String name) {
+    return 'Le lien de $name vient d’être modifié par quelqu’un d’autre, rien n’a donc été remplacé ici. La liste n’a pas pu être rechargée ; rechargez la page pour voir le lien actuel.';
+  }
+
+  @override
+  String get invitationsLinkStale =>
+      'Le lien de ce pilote a été modifié par quelqu’un d’autre. Rechargez la page pour voir le lien actuel.';
 }

@@ -13743,5 +13743,87 @@
   "workspaceSuggestionDismissed": "Sugerencia descartada. Volverá si pasan otras 48 horas sin puntuaciones.",
   "@workspaceSuggestionDismissed": {
     "description": "Snackbar after dismissing a completion suggestion."
+  },
+  "participantActionRegenerate": "Regenerar URL de invitación",
+  "@participantActionRegenerate": {
+    "description": "Participant menu action that replaces one pilot’s invitation URL with a new one."
+  },
+  "invitationsRegenerateTitle": "¿Regenerar el enlace de {name}?",
+  "@invitationsRegenerateTitle": {
+    "description": "Title of the dialog that confirms regenerating a pilot’s invitation link.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsRegenerateBody": "El enlace anterior deja de funcionar de inmediato, igual que cualquier código QR o correo que lo contenga, y quien lo use cierra sesión en la autopuntuación. Se crea un enlace nuevo, pero no se envía por correo. Usa «Enviar invitaciones» para enviarlo y vuelve a imprimir la tarjeta del piloto si la imprimiste.",
+  "@invitationsRegenerateBody": {
+    "description": "What regenerating a pilot’s invitation link does."
+  },
+  "invitationsRegenerateConfirm": "Regenerar",
+  "@invitationsRegenerateConfirm": {
+    "description": "Confirm button of the regenerate link dialog."
+  },
+  "invitationsRegeneratedSnack": "Enlace nuevo creado para {name}. El enlace anterior ya no funciona. Usa «Enviar invitaciones» para enviar el nuevo.",
+  "@invitationsRegeneratedSnack": {
+    "description": "Snack bar after a pilot’s invitation link was regenerated.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsRegeneratedNotLoadedSnack": "Enlace nuevo creado para {name}, pero no se pudo recargar la lista. Recarga la página para verlo. El enlace anterior ya no funciona.",
+  "@invitationsRegeneratedNotLoadedSnack": {
+    "description": "Snack bar after a link was regenerated but the invitations could not be read back.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsRegenerateFailedSnack": "No se pudo regenerar el enlace. El enlace anterior sigue funcionando. Inténtalo de nuevo.",
+  "@invitationsRegenerateFailedSnack": {
+    "description": "Snack bar when regenerating a pilot’s invitation link failed."
+  },
+  "invitationsRegenerateUncertainSnack": "No llegó respuesta para {name}. Puede que el enlace ya se haya reemplazado, así que el anterior quizá no funcione. Elige Regenerar de nuevo para obtener el enlace actual.",
+  "@invitationsRegenerateUncertainSnack": {
+    "description": "Snack bar when the answer to regenerating a pilot’s link was lost.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsLinkUncertain": "El enlace de este piloto puede haberse reemplazado hace un momento. Regenera de nuevo para obtener el actual.",
+  "@invitationsLinkUncertain": {
+    "description": "Reason Copy and Send are off for a pilot whose regeneration answer was lost."
+  },
+  "invitationsLinkUnavailable": "El enlace de este piloto no se puede mostrar ahora. Regéneralo para obtener uno nuevo.",
+  "@invitationsLinkUnavailable": {
+    "description": "Reason Copy is off for a pilot whose invitation exists but whose link cannot be rebuilt."
+  },
+  "invitationsRegenerateConflictSnack": "El enlace de {name} acaba de ser cambiado por otra persona, así que aquí no se reemplazó nada. La lista muestra ahora el enlace actual.",
+  "@invitationsRegenerateConflictSnack": {
+    "description": "Snack bar when another request replaced a pilot’s link first and the list was reloaded.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsRegenerateConflictNotLoadedSnack": "El enlace de {name} acaba de ser cambiado por otra persona, así que aquí no se reemplazó nada. No se pudo recargar la lista; recarga la página para ver el enlace actual.",
+  "@invitationsRegenerateConflictNotLoadedSnack": {
+    "description": "Snack bar when another request replaced a pilot’s link first and the list could not be reloaded.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsLinkStale": "El enlace de este piloto fue cambiado por otra persona. Recarga la página para ver el actual.",
+  "@invitationsLinkStale": {
+    "description": "Reason Copy and Send are off for a pilot whose link was replaced by another request and could not be reloaded."
   }
 }

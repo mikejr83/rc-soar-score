@@ -10020,4 +10020,60 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Suggestion dismissed. It returns if another 48 hours pass without scores.';
+
+  @override
+  String get participantActionRegenerate => 'Regenerate invitation URL';
+
+  @override
+  String invitationsRegenerateTitle(String name) {
+    return 'Regenerate the link for $name?';
+  }
+
+  @override
+  String get invitationsRegenerateBody =>
+      'The old link stops working at once: so do any QR code or email that carries it, and anyone using it is signed out of self-scoring. A new link is created, but it is not emailed. Use Send invitations to send it, and reprint the pilot card if you printed it.';
+
+  @override
+  String get invitationsRegenerateConfirm => 'Regenerate';
+
+  @override
+  String invitationsRegeneratedSnack(String name) {
+    return 'New link created for $name. The old link no longer works. Use Send invitations to send the new one.';
+  }
+
+  @override
+  String invitationsRegeneratedNotLoadedSnack(String name) {
+    return 'New link created for $name, but the list could not be reloaded. Reload the page to see it. The old link no longer works.';
+  }
+
+  @override
+  String get invitationsRegenerateFailedSnack =>
+      'The link could not be regenerated. The old link still works. Try again.';
+
+  @override
+  String invitationsRegenerateUncertainSnack(String name) {
+    return 'No answer came back for $name. The link may already have been replaced, so the old one may not work. Choose Regenerate again to get the current link.';
+  }
+
+  @override
+  String get invitationsLinkUncertain =>
+      'This pilot’s link may have just been replaced. Regenerate again to get the current one.';
+
+  @override
+  String get invitationsLinkUnavailable =>
+      'This pilot’s link can’t be shown now. Regenerate it to get a new one.';
+
+  @override
+  String invitationsRegenerateConflictSnack(String name) {
+    return '$name’s link was just changed by someone else, so nothing was replaced here. The list now shows the current link.';
+  }
+
+  @override
+  String invitationsRegenerateConflictNotLoadedSnack(String name) {
+    return '$name’s link was just changed by someone else, so nothing was replaced here. The list could not be reloaded; reload the page to see the current link.';
+  }
+
+  @override
+  String get invitationsLinkStale =>
+      'This pilot’s link was changed by someone else. Reload the page to see the current one.';
 }

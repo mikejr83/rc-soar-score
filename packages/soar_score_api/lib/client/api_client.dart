@@ -908,6 +908,23 @@ class ApiClient {
     );
   }
 
+  /// `POST /api/v1/contests/{id}/invitations/regenerate` — replaces the
+  /// active invitation of one participation with a new link. The old link and
+  /// any guest session made from it stop working at once. Sends no email.
+  /// Repeating the same request id returns the same new link.
+  Future<ContestInvitationDto> regenerateInvitation(
+    Id id,
+    RegenerateInvitationRequest request,
+  ) async {
+    final uri = _resolve('/api/v1/contests/${id.value}/invitations/regenerate');
+    final response = await _send('POST', uri, body: request.toJson());
+    return _decode<ContestInvitationDto>(
+      response,
+      uri,
+      ContestInvitationDto.fromJson,
+    );
+  }
+
   /// `POST /api/v1/contests/{id}/invitations/email` — emails the active
   /// invitation link of each pilot in [request] that has an address (#790).
   ///

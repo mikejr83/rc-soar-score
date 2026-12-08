@@ -132,6 +132,34 @@ Map<String, dynamic> _$IssueInvitationsRequestToJson(
       .toList(),
 };
 
+RegenerateInvitationRequest _$RegenerateInvitationRequestFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate(
+  'RegenerateInvitationRequest',
+  json,
+  ($checkedConvert) {
+    final val = RegenerateInvitationRequest(
+      requestId: $checkedConvert('request_id', (v) => v as String),
+      participationId: $checkedConvert(
+        'participation_id',
+        (v) => const IdConverter().fromJson(v as String),
+      ),
+    );
+    return val;
+  },
+  fieldKeyMap: const {
+    'requestId': 'request_id',
+    'participationId': 'participation_id',
+  },
+);
+
+Map<String, dynamic> _$RegenerateInvitationRequestToJson(
+  RegenerateInvitationRequest instance,
+) => <String, dynamic>{
+  'request_id': instance.requestId,
+  'participation_id': const IdConverter().toJson(instance.participationId),
+};
+
 IssueInvitationsResponse _$IssueInvitationsResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('IssueInvitationsResponse', json, ($checkedConvert) {
