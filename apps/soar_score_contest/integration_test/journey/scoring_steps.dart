@@ -344,14 +344,36 @@ Future<ScoringRow?> _firstOpenRow(WidgetTester tester) async {
   if (first != null) {
     return first;
   }
-  // An open row (a pilot's waiting entry opens as a form) is tall, so the
-  // rest of the list can be far below: walk the whole list for a row.
-  final names = await openRowNames(tester);
-  final lower = names.isEmpty ? null : await rowOf(tester, names.first);
   final table = find.byKey(const ValueKey('score-table'));
-  await tester.drag(table, const Offset(0, 4000));
+  await tester.drag(table, const Offset(0, -600));
   await tester.pump(const Duration(milliseconds: 300));
+  var lower = open();
+  await tester.drag(table, const Offset(0, 2000));
+  await tester.pump(const Duration(milliseconds: 300));
+  if (lower == null && _entered(tester) < _total(tester)) {
+    // The strip says a pilot has no entry yet, but none is built: an open
+    // row (a pilot's waiting entry opens as a form) is tall and can push the
+    // rest of the list far down, so walk the whole list for the row.
+    final names = await openRowNames(tester);
+    lower = names.isEmpty ? null : await rowOf(tester, names.first);
+    await tester.drag(table, const Offset(0, 4000));
+    await tester.pump(const Duration(milliseconds: 300));
+  }
   return lower;
+}
+
+int _entered(WidgetTester tester) => _stripNumber(tester, 1);
+
+int _total(WidgetTester tester) => _stripNumber(tester, 2);
+
+int _stripNumber(WidgetTester tester, int group) {
+  for (final text in tester.widgetList<Text>(find.byType(Text))) {
+    final match = _stripCount.firstMatch(text.data ?? '');
+    if (match != null) {
+      return int.parse(match[group]!);
+    }
+  }
+  fail('The group strip is not on screen.');
 }
 
 /// Scores every group of [round] completely and checks the strip says so.
