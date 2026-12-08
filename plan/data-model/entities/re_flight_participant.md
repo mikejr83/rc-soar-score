@@ -29,7 +29,7 @@
 | `notification_state`       | enum        | Yes      | NotRequired | `NotRequired`, `Pending` (queued, for example while offline), `Delivered`, or `Failed`                                                                                           |
 | `notified_at`              | timestamptz | No       | -           | When the notification was delivered                                                                                                                                              |
 | `acknowledged_at`          | timestamptz | No       | -           | When the pilot acknowledged it                                                                                                                                                   |
-| `assignment_id`            | UUIDv7      | No       | -           | FK MatrixAssignment (type `Reflight`) created for this pilot when the group was finalized                                                                                        |
+| `assignment_id`            | UUIDv7      | No       | -           | FK MatrixAssignment (type `Reflight`) created for this pilot when the group was finalized; repointed to the replacement `Reflight` row when the flight is moved or its score is discarded                                                                                        |
 | `revision`                 | int         | Yes      | 0           | Row-level counter for optimistic locking                                                                                                                                         |
 
 ## Invariants and Constraints

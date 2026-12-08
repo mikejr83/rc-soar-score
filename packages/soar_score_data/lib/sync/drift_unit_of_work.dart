@@ -281,14 +281,17 @@ class _Context implements core.WriteContext {
   @override
   Future<core.MatrixAssignment> moveAssignment(
     core.MatrixAssignment moved, {
+    core.Id? replaces,
     required core.MutationMetadata metadata,
   }) async {
-    final sourceId = moved.sourceAssignmentId;
-    if (moved.assignmentType != core.AssignmentType.moved || sourceId == null) {
+    final sourceId = replaces ?? moved.sourceAssignmentId;
+    if ((moved.assignmentType != core.AssignmentType.moved &&
+            moved.assignmentType != core.AssignmentType.reflight) ||
+        sourceId == null) {
       throw ArgumentError.value(
         moved,
         'moved',
-        'must be a Moved assignment with a source assignment',
+        'must be a Moved or Reflight assignment with a source assignment',
       );
     }
     final source = await _uow._stores.of('MatrixAssignment').findJson(sourceId);

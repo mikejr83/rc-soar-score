@@ -75,16 +75,19 @@ abstract interface class WriteContext {
     required MutationMetadata metadata,
   });
 
-  /// Stores [moved], an assignment of type `Moved`, and sets
-  /// `superseded_by_assignment_id` on the assignment it moves from, which is
-  /// its `sourceAssignmentId`. One `MutationRecord` covers both.
+  /// Stores [moved], an assignment of type `Moved` (or `Reflight`, for a
+  /// replaced re-flight flight), and sets `superseded_by_assignment_id` on
+  /// the assignment it replaces, which is [replaces], or its
+  /// `sourceAssignmentId` when [replaces] is null. One `MutationRecord`
+  /// covers both.
   ///
   /// This is the only update an assignment ever gets. It throws an
-  /// `AlreadySupersededError` if the source was already moved, and an
-  /// `ArgumentError` if [moved] is not a `Moved` assignment or its source is
-  /// not stored.
+  /// `AlreadySupersededError` if the replaced row was already moved, and an
+  /// `ArgumentError` if [moved] is neither a `Moved` nor a `Reflight`
+  /// assignment or the replaced row is not stored.
   Future<MatrixAssignment> moveAssignment(
     MatrixAssignment moved, {
+    Id? replaces,
     required MutationMetadata metadata,
   });
 }

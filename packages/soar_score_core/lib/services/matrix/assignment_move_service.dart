@@ -2,6 +2,7 @@ import '../../enums/admin_lock.dart';
 import '../../enums/assignment_type.dart';
 import '../../enums/existing_score_handling.dart';
 import '../../enums/lifecycle_state.dart';
+import '../../enums/re_flight_status.dart';
 import '../../enums/round_status.dart';
 import '../../enums/score_placeholder_state.dart';
 import '../../errors/contest_state_error.dart';
@@ -10,6 +11,7 @@ import '../../models/contest/contest.dart';
 import '../../models/id.dart';
 import '../../models/matrix/current_matrix.dart';
 import '../../models/matrix/matrix_assignment.dart';
+import '../../models/matrix/re_flight_participant.dart';
 import '../../models/matrix/round.dart';
 import '../../models/scores/score_placeholder.dart';
 import '../../repositories/already_stored_error.dart';
@@ -112,8 +114,13 @@ class AssignmentMoveService {
         sourceId,
       );
       final targetRoundId = scheduledRoundId ?? original?.scheduledRoundId;
+      // A replaced re-flight flight keeps the source it re-flies, so the
+      // replacement is found through the row it replaced.
+      final replacesSource =
+          stored.sourceAssignmentId == sourceId ||
+          original?.supersededByAssignmentId == id;
       if (stored.contestId != contestId ||
-          stored.sourceAssignmentId != sourceId ||
+          !replacesSource ||
           stored.group != group ||
           stored.lane != lane ||
           stored.scheduledRoundId != targetRoundId ||
@@ -278,6 +285,34 @@ class AssignmentMoveService {
       overrideLocks: overrideLocks,
     );
 
+    // A replaced re-flight flight stays a re-flight flight: same re-flight,
+    // same flight re-flown, and its participant follows the new row.
+    final reFlightId = source.assignmentType == AssignmentType.reflight
+        ? source.reFlightId
+        : null;
+    ReFlightParticipant? repointed;
+    if (reFlightId != null) {
+      final reFlight = await repository.reFlightRepository.findById(reFlightId);
+      if (reFlight == null ||
+          reFlight.isCancelled ||
+          reFlight.status == ReFlightStatus.finalized) {
+        throw ContestStateError(
+          're_flight_closed',
+          'this flight belongs to a re-flight that is '
+              '${reFlight == null || reFlight.isCancelled ? 'cancelled' : 'finalized'}'
+              ' and can no longer change',
+        );
+      }
+      for (final participant
+          in await repository.reFlightParticipantRepository.listForReFlight(
+            reFlightId,
+          )) {
+        if (participant.assignmentId == source.id) {
+          repointed = participant.withAssignment(id);
+        }
+      }
+    }
+
     final moved = MatrixAssignment(
       id: id,
       contestId: contestId,
@@ -288,8 +323,13 @@ class AssignmentMoveService {
       group: group,
       lane: lane,
       flightSequence: source.flightSequence,
-      assignmentType: AssignmentType.moved,
-      sourceAssignmentId: source.id,
+      assignmentType: reFlightId == null
+          ? AssignmentType.moved
+          : AssignmentType.reflight,
+      sourceAssignmentId: reFlightId == null
+          ? source.id
+          : source.sourceAssignmentId,
+      reFlightId: reFlightId,
       actorId: actorId,
       reason: reason.trim(),
       existingScoreHandling: scored
@@ -306,6 +346,8 @@ class AssignmentMoveService {
         contestParticipationId: source.contestParticipationId,
         assignmentId: id,
       ),
+      replaces: source.id,
+      repointed: repointed,
       metadata: metadata,
     );
     return MatrixService(repository).current(contestId);

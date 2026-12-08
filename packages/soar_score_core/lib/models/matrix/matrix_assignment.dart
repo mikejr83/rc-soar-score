@@ -51,8 +51,10 @@ class MatrixAssignment extends Equatable implements AppendOnly {
         'is Reset',
       );
     }
-    if (reset && assignmentType != AssignmentType.moved) {
-      throw ArgumentError('only a Moved row can reset a score');
+    if (reset &&
+        assignmentType != AssignmentType.moved &&
+        assignmentType != AssignmentType.reflight) {
+      throw ArgumentError('only a Moved or Reflight row can reset a score');
     }
     if (resetScoreRevision != null) {
       requireNonNegative(resetScoreRevision!, 'resetScoreRevision');
@@ -122,7 +124,12 @@ class MatrixAssignment extends Equatable implements AppendOnly {
 
   final AssignmentType assignmentType;
 
-  /// The row a `Moved` or `Reflight` row replaces or re-flies.
+  /// The row a `Moved` row replaces or a `Reflight` row re-flies.
+  ///
+  /// A `Reflight` row that replaces another `Reflight` row (a moved or
+  /// discarded re-flight flight) keeps the source of the row it replaces, so
+  /// it still names the flight being re-flown; `supersededByAssignmentId` of
+  /// the old row names the replacement.
   final Id? sourceAssignmentId;
 
   /// The re-flight that created a `Reflight` row.

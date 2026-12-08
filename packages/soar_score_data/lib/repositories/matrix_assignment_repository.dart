@@ -68,13 +68,25 @@ class MatrixAssignmentRepository extends DriftRepository
   Future<core.MatrixAssignment> move(
     core.MatrixAssignment moved, {
     required core.ScorePlaceholder placeholder,
+    core.Id? replaces,
+    core.ReFlightParticipant? repointed,
     required core.MutationMetadata metadata,
   }) => unitOfWork.run((context) async {
-    final stored = await context.moveAssignment(moved, metadata: metadata);
+    final stored = await context.moveAssignment(
+      moved,
+      replaces: replaces,
+      metadata: metadata,
+    );
     await context.save(
       placeholder,
       metadata: metadata.forPart(placeholder.id.value),
     );
+    if (repointed != null) {
+      await context.save(
+        repointed,
+        metadata: metadata.forPart(repointed.id.value),
+      );
+    }
     return stored;
   });
 
