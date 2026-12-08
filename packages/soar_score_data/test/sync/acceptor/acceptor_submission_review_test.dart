@@ -949,6 +949,122 @@ void _tests(Backend backend) {
       });
     });
 
+    group('the waiting list', () {
+      Future<void> write(
+        core.ScorePlaceholder row,
+        Map<String, Object?> more,
+      ) => harness.serverRepository.syncAcceptorStore.transaction(
+        (tx) => tx.writeEntity('ScorePlaceholder', {
+          ...row.toJson(),
+          'revision': row.revision + 1,
+          ...more,
+        }),
+      );
+
+      Future<core.ScoreAttempt> templateAttempt() async =>
+          (await harness.server.stores.of('ScoreAttempt').all())
+              .cast<core.ScoreAttempt>()
+              .firstWhere((a) => a.contestId == contestId);
+
+      Future<core.Id> attemptFor(
+        core.Id placeholder, {
+        core.Id? contest,
+        Map<String, Object?> more = const {},
+      }) async {
+        final template = await templateAttempt();
+        final id = core.Id.create();
+        await harness.server.stores.of('ScoreAttempt').upsertJson({
+          ...template.toJson(),
+          'id': id.value,
+          'score_placeholder_id': placeholder.value,
+          if (contest != null) 'contest_id': contest.value,
+          'client_mutation_id': 'attempt-${id.value}',
+          ...more,
+        });
+        return id;
+      }
+
+      Future<List<core.ScorePlaceholder>> ownPlaceholders() async =>
+          (await harness.server.stores.of('ScorePlaceholder').all())
+              .cast<core.ScorePlaceholder>()
+              .where((p) => p.contestId == contestId)
+              .toList();
+
+      Future<List<core.WaitingSubmission>> waiting() =>
+          core.SubmissionReview(harness.serverRepository).waiting(contestId);
+
+      test('lists a same-contest submission with all its fields', () async {
+        final template = await templateAttempt();
+        final own = (await ownPlaceholders()).firstWhere(
+          (p) => p.id == template.scorePlaceholderId,
+        );
+        await write(own, {'state': 'Submitted'});
+
+        final list = await waiting();
+
+        expect(list.single.assignmentId, own.assignmentId);
+        expect(list.single.subjectParticipationId, own.contestParticipationId);
+        expect(list.single.components, template.rawComponents);
+        expect(list.single.actorId, template.actorId);
+      });
+
+      test(
+        'omits an attempt of another contest named for a local placeholder',
+        () async {
+          final other = await foreignAttempt();
+          final own = (await ownPlaceholders()).first;
+          await write(own, {'state': 'Submitted'});
+          await attemptFor(own.id, contest: other.contestId);
+
+          expect(await waiting(), isEmpty);
+        },
+      );
+
+      test('omits a placeholder with a foreign participation and keeps its '
+          'neighbour', () async {
+        final other = await foreignAttempt();
+        final foreign =
+            (await harness.server.stores.of('ScorePlaceholder').all())
+                .cast<core.ScorePlaceholder>()
+                .firstWhere((p) => p.contestId == other.contestId);
+        final mine = await ownPlaceholders();
+        final bad = mine[0];
+        final good = mine[1];
+        await write(bad, {
+          'state': 'Submitted',
+          'contest_participation_id': foreign.contestParticipationId.value,
+        });
+        await write(good, {'state': 'Submitted'});
+        final goodAttempt = await attemptFor(good.id);
+
+        final list = await waiting();
+
+        expect(list.map((w) => w.attemptId), [goodAttempt]);
+      });
+
+      test(
+        'shows no pilot for an invitation that is not this contest\'s',
+        () async {
+          final own = (await ownPlaceholders()).first;
+          await write(own, {'state': 'Submitted'});
+          final foreignInvitation = core.Id.create();
+          final id = await attemptFor(
+            own.id,
+            more: {
+              'authority': 'Participant',
+              'invitation_id': foreignInvitation.value,
+            },
+          );
+
+          final list = await waiting();
+
+          expect(list.single.attemptId, id);
+          expect(list.single.actorParticipationId, isNull);
+          expect(list.single.actorName, isNull);
+        },
+      );
+    });
+
     group('a placeholder-shaped payload', () {
       Map<String, Object?> shaped(
         core.Id assignment,

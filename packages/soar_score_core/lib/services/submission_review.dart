@@ -214,6 +214,16 @@ class SubmissionReview {
         final placeholder = placeholders[assignment.id];
         final attempt = placeholder == null ? null : attempts[placeholder.id];
         if (placeholder == null || attempt == null) continue;
+        // Only a complete, same-contest source is listed: the attempt and
+        // placeholder belong to this contest and to each other, and the
+        // assignment and participation are the contest's own.
+        if (placeholder.contestId != contestId ||
+            assignment.contestId != contestId ||
+            attempt.contestId != contestId ||
+            attempt.scorePlaceholderId != placeholder.id ||
+            !names.has(placeholder.contestParticipationId)) {
+          continue;
+        }
         final actor = _isParticipantEntry(attempt.authority)
             ? names.actorOf(attempt.invitationId, attempt.actorId) ??
                   (attempt.invitationId == null
