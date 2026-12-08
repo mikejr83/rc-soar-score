@@ -201,4 +201,191 @@ void main() {
     expect(pilot.next?.round, 1);
     expect(pilot.upSlot?.round, 2);
   });
+
+  group('empty groups', () {
+    test('an empty group directly after the latest scored one: Up next', () {
+      // Group 1 scored; group 2 is empty; Rob is in group 3.
+      final result = calculateTeamOverview(
+        slots: slots(
+          {
+            rob: [(1, 3)],
+            other: [(1, 1), (1, 3)],
+          },
+          scoredPilots: {(other, 1, 1)},
+        ),
+        groups: [(1, 1), (1, 2), (1, 3)],
+        team: [TeamOverviewPilotInput(pilotId: rob)],
+      );
+      expect(of(result, rob).indicator, TeamPilotIndicator.upNext);
+      expect(result.noFurtherFlightDrawn, isFalse);
+    });
+
+    test('consecutive empty groups across a round boundary', () {
+      // Round 1 has groups 1-2 (scored), round 2 has groups 1-3 with 1 and 2
+      // empty. Rob is in 2/3.
+      final result = calculateTeamOverview(
+        slots: slots(
+          {
+            rob: [(2, 3)],
+            other: [(1, 1), (1, 2), (2, 3)],
+          },
+          scoredPilots: {(other, 1, 1), (other, 1, 2)},
+        ),
+        groups: [(1, 1), (1, 2), (2, 1), (2, 2), (2, 3)],
+        team: [TeamOverviewPilotInput(pilotId: rob)],
+      );
+      expect(of(result, rob).indicator, TeamPilotIndicator.upNext);
+    });
+
+    test('leading empty groups with nothing scored: Up next', () {
+      final result = calculateTeamOverview(
+        slots: slots({
+          rob: [(1, 3)],
+          other: [(1, 3)],
+        }),
+        groups: [(1, 1), (1, 2), (1, 3)],
+        team: [TeamOverviewPilotInput(pilotId: rob)],
+      );
+      expect(of(result, rob).indicator, TeamPilotIndicator.upNext);
+    });
+
+    test('Up next stays the first team group after an empty one', () {
+      // Group 2 is empty and directly after the scored group 1, so
+      // Joe in group 3 is Up next and Amy in 4 is not.
+      final result = calculateTeamOverview(
+        slots: slots(
+          {
+            joe: [(1, 3)],
+            amy: [(1, 4)],
+            other: [(1, 1), (1, 3), (1, 4)],
+          },
+          scoredPilots: {(other, 1, 1)},
+        ),
+        groups: [(1, 1), (1, 2), (1, 3), (1, 4)],
+        team: [
+          TeamOverviewPilotInput(pilotId: joe),
+          TeamOverviewPilotInput(pilotId: amy),
+        ],
+      );
+      expect(of(result, joe).indicator, TeamPilotIndicator.upNext);
+      expect(of(result, amy).indicator, TeamPilotIndicator.none);
+    });
+  });
+
+  group('teamOverviewSlots', () {
+    final contest = Id.create();
+    final revision = Id.create();
+    final scheduled = Id.create();
+    final reFlight = Id.create();
+
+    MatrixAssignment assignment(
+      Id pilot,
+      int group, {
+      AssignmentType type = AssignmentType.original,
+      Id? source,
+      Id? reFlightId,
+    }) => MatrixAssignment(
+      id: Id.create(),
+      contestId: contest,
+      matrixRevisionId: revision,
+      contestParticipationId: pilot,
+      scheduledRoundId: scheduled,
+      creditedRoundId: scheduled,
+      group: group,
+      assignmentType: type,
+      sourceAssignmentId: source,
+      reFlightId: reFlightId,
+      reason: type == AssignmentType.original ? null : 'test',
+      actorId: Id.create(),
+      createdAt: DateTime.utc(2026, 12, 8),
+    );
+
+    List<TeamOverviewSlot> build(
+      List<MatrixAssignment> live,
+      ReflightClaims claims, {
+      Set<Id> scored = const {},
+    }) => teamOverviewSlots(
+      round: 1,
+      live: live,
+      claims: claims,
+      hasScore: (a) => scored.contains(a.id),
+    );
+
+    test('re-flight rows are not slots; the claimed source is not owed', () {
+      final robOriginal = assignment(rob, 1);
+      final joeOriginal = assignment(joe, 1);
+      final robReFlight = assignment(
+        rob,
+        2,
+        type: AssignmentType.reflight,
+        source: robOriginal.id,
+        reFlightId: reFlight,
+      );
+      final slots = build([
+        robOriginal,
+        joeOriginal,
+        robReFlight,
+      ], ReflightClaims(claimants: {(reFlight, rob)}));
+      // Rob (claimant) owes nothing here; Joe still owes his original.
+      expect(slots.map((s) => s.pilotId), [joe]);
+      final result = calculateTeamOverview(
+        slots: slots,
+        team: [
+          TeamOverviewPilotInput(pilotId: rob),
+          TeamOverviewPilotInput(pilotId: joe),
+        ],
+      );
+      expect(of(result, rob).next, isNull);
+      expect(of(result, rob).indicator, TeamPilotIndicator.none);
+      expect(of(result, joe).next?.group, 1);
+      expect(of(result, joe).indicator, TeamPilotIndicator.upNow);
+    });
+
+    test('an excused source that has a score stays a scored slot', () {
+      final robOriginal = assignment(rob, 1);
+      final robReFlight = assignment(
+        rob,
+        2,
+        type: AssignmentType.reflight,
+        source: robOriginal.id,
+        reFlightId: reFlight,
+      );
+      final slots = build(
+        [robOriginal, robReFlight],
+        ReflightClaims(claimants: {(reFlight, rob)}),
+        scored: {robOriginal.id},
+      );
+      expect(slots, hasLength(1));
+      expect(slots.single.hasScore, isTrue);
+    });
+
+    test('a cancelled re-flight excuses nothing', () {
+      final robOriginal = assignment(rob, 1);
+      final robReFlight = assignment(
+        rob,
+        2,
+        type: AssignmentType.reflight,
+        source: robOriginal.id,
+        reFlightId: reFlight,
+      );
+      final slots = build([
+        robOriginal,
+        robReFlight,
+      ], ReflightClaims(cancelled: {reFlight}));
+      expect(slots, hasLength(1));
+      expect(slots.single.pilotId, rob);
+      expect(slots.single.hasScore, isFalse);
+    });
+
+    test('a moved assignment is a normal flight', () {
+      final moved = assignment(
+        rob,
+        2,
+        type: AssignmentType.moved,
+        source: Id.create(),
+      );
+      final slots = build([moved], ReflightClaims.none);
+      expect(slots.single.group, 2);
+    });
+  });
 }

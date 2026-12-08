@@ -48,29 +48,36 @@ Future<ParticipantTeamOverviewDto?> participantTeamOverview(
     ))
       p.assignmentId: p,
   };
-  // Re-flight groups are not considered by the rule.
+  // Every group of the matrix, empty ones too, so the order is the matrix's.
+  final currentRounds = {for (final round in rounds) round.id: round.ordinal};
+  final groups = [
+    for (final group in await repository.roundGroupRepository.listForContest(
+      access.contestId,
+    ))
+      if (currentRounds[group.roundId] case final ordinal?)
+        (ordinal, group.groupNumber),
+  ];
+  final claims = await ReflightClaims.load(repository, access.contestId);
   final slots = <TeamOverviewSlot>[];
   for (final round in rounds) {
-    for (final assignment
-        in await repository.matrixAssignmentRepository.listLiveForRound(
+    slots.addAll(
+      teamOverviewSlots(
+        round: round.ordinal,
+        live: await repository.matrixAssignmentRepository.listLiveForRound(
           round.id,
-        )) {
-      if (assignment.assignmentType == AssignmentType.reflight) continue;
-      final placeholder = placeholders[assignment.id];
-      slots.add(
-        TeamOverviewSlot(
-          round: round.ordinal,
-          group: assignment.group,
-          lane: assignment.lane,
-          pilotId: assignment.contestParticipationId,
-          hasScore: placeholder != null && placeholder.scoreRevision > 0,
         ),
-      );
-    }
+        claims: claims,
+        hasScore: (assignment) {
+          final placeholder = placeholders[assignment.id];
+          return placeholder != null && placeholder.scoreRevision > 0;
+        },
+      ),
+    );
   }
 
   final result = calculateTeamOverview(
     slots: slots,
+    groups: groups,
     team: [
       for (final p in pilots)
         TeamOverviewPilotInput(pilotId: p.id, retiredAtRound: p.retiredAtRound),

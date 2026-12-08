@@ -1,4 +1,7 @@
+import '../enums/assignment_type.dart';
 import '../models/id.dart';
+import '../models/matrix/matrix_assignment.dart';
+import 'reflight_claims.dart';
 
 /// Where a pilot of the helper's team stands in the running order. Just
 /// flown is separate ([TeamOverviewPilotResult.justFlown]): a pilot can be
@@ -123,9 +126,15 @@ class TeamOverviewResult {
 /// 4. A retired pilot (from that round on) or a pilot whose flight already has
 ///    a score is skipped.
 /// 5. A team pilot in the latest scored group without a score is Just flown.
+///
+/// [groups] are the matrix's groups as (round, group), including any group
+/// with no live assignment (emptied by moves): an empty group still counts in
+/// the order, so a team pilot after it is Up next, not Up now. Groups that
+/// hold a slot are added to [groups], so it may be left out of a test.
 TeamOverviewResult calculateTeamOverview({
   required List<TeamOverviewSlot> slots,
   required List<TeamOverviewPilotInput> team,
+  Iterable<(int, int)> groups = const [],
 }) {
   final teamIds = {for (final pilot in team) pilot.pilotId};
   final retiredAt = {
@@ -138,7 +147,7 @@ TeamOverviewResult calculateTeamOverview({
 
   // The drawn groups in matrix order.
   final groupKeys =
-      {for (final slot in slots) (slot.round, slot.group)}.toList()
+      {...groups, for (final slot in slots) (slot.round, slot.group)}.toList()
         ..sort((a, b) {
           final byRound = a.$1.compareTo(b.$1);
           return byRound != 0 ? byRound : a.$2.compareTo(b.$2);
@@ -263,4 +272,33 @@ TeamOverviewResult calculateTeamOverview({
         ),
     ],
   );
+}
+
+/// The flights of one round for [calculateTeamOverview], from its live
+/// assignments (round ordinal [round]).
+///
+/// Re-flight rows are left out, since the rule does not consider re-flight
+/// groups. A flight a claimed re-flight replaces is excused from scoring: it
+/// is left out unless it has a score, so it is never owed, and the claimant's
+/// re-flight is not in the walk. A cancelled re-flight excuses nothing.
+List<TeamOverviewSlot> teamOverviewSlots({
+  required int round,
+  required Iterable<MatrixAssignment> live,
+  required ReflightClaims claims,
+  required bool Function(MatrixAssignment) hasScore,
+}) {
+  final standing = claims.standing(live);
+  final excused = claims.excusedSources(standing);
+  return [
+    for (final assignment in standing)
+      if (assignment.assignmentType != AssignmentType.reflight &&
+          (hasScore(assignment) || !excused.contains(assignment.id)))
+        TeamOverviewSlot(
+          round: round,
+          group: assignment.group,
+          lane: assignment.lane,
+          pilotId: assignment.contestParticipationId,
+          hasScore: hasScore(assignment),
+        ),
+  ];
 }
