@@ -791,5 +791,133 @@ void main() {
         isNotNull,
       );
     });
+
+    String? copiedText;
+    void captureClipboard(WidgetTester tester) {
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          if (call.method == 'Clipboard.setData') {
+            copiedText = (call.arguments as Map)['text'] as String?;
+          }
+          return null;
+        },
+      );
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          null,
+        ),
+      );
+    }
+
+    Future<void> confirmRegenerate(WidgetTester tester) async {
+      await _openMenu(tester);
+      await tester.tap(find.byKey(const ValueKey('invitations-regenerate')));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey('invitations-regenerate-confirm')),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    MenuItemButton menuItem(WidgetTester tester, String key) =>
+        tester.widget<MenuItemButton>(find.byKey(ValueKey(key)));
+
+    testWidgets('a failed read-back never offers the link just ended', (
+      tester,
+    ) async {
+      captureClipboard(tester);
+      final source = FakePilotInvitationSource(
+        links: {id: 'https://x.test/$id'},
+      );
+      PilotInvitationSources.current = source;
+      await pumpParticipantsPage(tester, ParticipantsServer());
+      await tester.tap(_check(1));
+      await tester.pumpAndSettle();
+      source.failReads = true;
+      await confirmRegenerate(tester);
+
+      expect(find.textContaining('could not be reloaded'), findsOne);
+      // The answer carried the new link, so that is what Copy gives.
+      await _openMenu(tester);
+      await tester.tap(find.byKey(const ValueKey('invitations-copy')));
+      await tester.pumpAndSettle();
+      expect(copiedText, 'https://x.test/$id/2');
+      expect(source.regenerated, hasLength(1));
+      expect(source.sent, isEmpty);
+    });
+
+    testWidgets('losing to another request reloads the winner’s link', (
+      tester,
+    ) async {
+      captureClipboard(tester);
+      final source = FakePilotInvitationSource(
+        links: {id: 'https://x.test/$id'},
+      )..conflictNextRegenerate = true;
+      PilotInvitationSources.current = source;
+      await pumpParticipantsPage(tester, ParticipantsServer());
+      await tester.tap(_check(1));
+      await tester.pumpAndSettle();
+      await confirmRegenerate(tester);
+
+      expect(find.textContaining('changed by someone else'), findsOne);
+      expect(find.textContaining('old link still works'), findsNothing);
+      await _openMenu(tester);
+      await tester.tap(find.byKey(const ValueKey('invitations-copy')));
+      await tester.pumpAndSettle();
+      expect(copiedText, 'https://x.test/$id/other');
+      expect(source.regenerated, isEmpty);
+      expect(source.sent, isEmpty);
+    });
+
+    testWidgets('a lost race with no reload leaves the old link unusable', (
+      tester,
+    ) async {
+      final source = FakePilotInvitationSource(
+        links: {id: 'https://x.test/$id'},
+      )..conflictNextRegenerate = true;
+      PilotInvitationSources.current = source;
+      await pumpParticipantsPage(tester, ParticipantsServer());
+      await tester.tap(_check(1));
+      await tester.pumpAndSettle();
+      source.failReads = true;
+      await confirmRegenerate(tester);
+
+      expect(find.textContaining('reload the page'), findsOne);
+      expect(find.textContaining('old link still works'), findsNothing);
+      await _openMenu(tester);
+      expect(menuItem(tester, 'invitations-copy').onPressed, isNull);
+      expect(menuItem(tester, 'invitations-send').onPressed, isNull);
+
+      // Once the invitations can be read again, the winner's link is usable.
+      source.failReads = false;
+      await tester.tap(find.byKey(const ValueKey('invitations-regenerate')));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey('invitations-regenerate-confirm')),
+      );
+      await tester.pumpAndSettle();
+      await _openMenu(tester);
+      expect(menuItem(tester, 'invitations-copy').onPressed, isNotNull);
+    });
+
+    testWidgets('an invitation ended by the other request has no link', (
+      tester,
+    ) async {
+      final source =
+          FakePilotInvitationSource(links: {id: 'https://x.test/$id'})
+            ..conflictNextRegenerate = true
+            ..conflictLeavesLink = false;
+      PilotInvitationSources.current = source;
+      await pumpParticipantsPage(tester, ParticipantsServer());
+      await tester.tap(_check(1));
+      await tester.pumpAndSettle();
+      await confirmRegenerate(tester);
+
+      await _openMenu(tester);
+      expect(menuItem(tester, 'invitations-copy').onPressed, isNull);
+      expect(source.regenerated, isEmpty);
+    });
   });
 }

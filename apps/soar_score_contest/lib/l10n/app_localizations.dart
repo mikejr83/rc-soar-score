@@ -15242,6 +15242,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This pilot’s link can’t be shown now. Regenerate it to get a new one.'**
   String get invitationsLinkUnavailable;
+
+  /// Snack bar when another request replaced a pilot’s link first and the list was reloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s link was just changed by someone else, so nothing was replaced here. The list now shows the current link.'**
+  String invitationsRegenerateConflictSnack(String name);
+
+  /// Snack bar when another request replaced a pilot’s link first and the list could not be reloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s link was just changed by someone else, so nothing was replaced here. The list could not be reloaded; reload the page to see the current link.'**
+  String invitationsRegenerateConflictNotLoadedSnack(String name);
+
+  /// Reason Copy and Send are off for a pilot whose link was replaced by another request and could not be reloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'This pilot’s link was changed by someone else. Reload the page to see the current one.'**
+  String get invitationsLinkStale;
 }
 
 class _AppLocalizationsDelegate

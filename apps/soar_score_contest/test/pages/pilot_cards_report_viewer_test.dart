@@ -73,12 +73,12 @@ class _FakeInvitations implements PilotInvitationSource {
   }
 
   @override
-  Future<void> regenerate(
+  Future<String> regenerate(
     ApiClient client,
     Id contestId,
     Id participation,
     String requestId,
-  ) => Future.value();
+  ) => Future.value('https://soar.example/i/new');
 }
 
 Future<void> _pump(

@@ -10172,4 +10172,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get invitationsLinkUnavailable =>
       'El enlace de este piloto no se puede mostrar ahora. Regéneralo para obtener uno nuevo.';
+
+  @override
+  String invitationsRegenerateConflictSnack(String name) {
+    return 'El enlace de $name acaba de ser cambiado por otra persona, así que aquí no se reemplazó nada. La lista muestra ahora el enlace actual.';
+  }
+
+  @override
+  String invitationsRegenerateConflictNotLoadedSnack(String name) {
+    return 'El enlace de $name acaba de ser cambiado por otra persona, así que aquí no se reemplazó nada. No se pudo recargar la lista; recarga la página para ver el enlace actual.';
+  }
+
+  @override
+  String get invitationsLinkStale =>
+      'El enlace de este piloto fue cambiado por otra persona. Recarga la página para ver el actual.';
 }

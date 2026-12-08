@@ -70,7 +70,7 @@ class StubPilotInvitationSource implements PilotInvitationSource {
   }
 
   @override
-  Future<void> regenerate(
+  Future<String> regenerate(
     ApiClient client,
     Id contestId,
     Id participation,
@@ -79,5 +79,6 @@ class StubPilotInvitationSource implements PilotInvitationSource {
     regenerated.add(participation.value);
     _links[participation.value] =
         '${linkFor(participation)}?v=${regenerated.length + 1}';
+    return _links[participation.value]!;
   }
 }

@@ -13803,5 +13803,27 @@
   "invitationsLinkUnavailable": "Le lien de ce pilote ne peut pas être affiché pour l’instant. Régénérez-le pour en obtenir un nouveau.",
   "@invitationsLinkUnavailable": {
     "description": "Reason Copy is off for a pilot whose invitation exists but whose link cannot be rebuilt."
+  },
+  "invitationsRegenerateConflictSnack": "Le lien de {name} vient d’être modifié par quelqu’un d’autre, rien n’a donc été remplacé ici. La liste affiche maintenant le lien actuel.",
+  "@invitationsRegenerateConflictSnack": {
+    "description": "Snack bar when another request replaced a pilot’s link first and the list was reloaded.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsRegenerateConflictNotLoadedSnack": "Le lien de {name} vient d’être modifié par quelqu’un d’autre, rien n’a donc été remplacé ici. La liste n’a pas pu être rechargée ; rechargez la page pour voir le lien actuel.",
+  "@invitationsRegenerateConflictNotLoadedSnack": {
+    "description": "Snack bar when another request replaced a pilot’s link first and the list could not be reloaded.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsLinkStale": "Le lien de ce pilote a été modifié par quelqu’un d’autre. Rechargez la page pour voir le lien actuel.",
+  "@invitationsLinkStale": {
+    "description": "Reason Copy and Send are off for a pilot whose link was replaced by another request and could not be reloaded."
   }
 }

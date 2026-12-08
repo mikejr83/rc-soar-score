@@ -356,6 +356,9 @@ Future<bool> regenerateInvitationGuarded(
     RegenerateOutcome.uncertain => l10n.invitationsRegenerateUncertainSnack(
       name,
     ),
+    RegenerateOutcome.conflict => l10n.invitationsRegenerateConflictSnack(name),
+    RegenerateOutcome.conflictNotLoaded =>
+      l10n.invitationsRegenerateConflictNotLoadedSnack(name),
   });
   return outcome == RegenerateOutcome.replaced;
 }

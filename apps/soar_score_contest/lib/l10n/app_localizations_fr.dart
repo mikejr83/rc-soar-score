@@ -10199,4 +10199,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get invitationsLinkUnavailable =>
       'Le lien de ce pilote ne peut pas être affiché pour l’instant. Régénérez-le pour en obtenir un nouveau.';
+
+  @override
+  String invitationsRegenerateConflictSnack(String name) {
+    return 'Le lien de $name vient d’être modifié par quelqu’un d’autre, rien n’a donc été remplacé ici. La liste affiche maintenant le lien actuel.';
+  }
+
+  @override
+  String invitationsRegenerateConflictNotLoadedSnack(String name) {
+    return 'Le lien de $name vient d’être modifié par quelqu’un d’autre, rien n’a donc été remplacé ici. La liste n’a pas pu être rechargée ; rechargez la page pour voir le lien actuel.';
+  }
+
+  @override
+  String get invitationsLinkStale =>
+      'Le lien de ce pilote a été modifié par quelqu’un d’autre. Rechargez la page pour voir le lien actuel.';
 }

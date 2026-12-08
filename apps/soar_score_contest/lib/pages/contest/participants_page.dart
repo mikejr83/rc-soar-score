@@ -264,6 +264,7 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
     // page knows, so that link is neither copied nor sent until a retry
     // settles it.
     final uncertain = pilots.any(session.regenerationUncertain);
+    final stale = pilots.any(session.linkStale);
     final sendReason =
         unavailable ??
         (targets.isEmpty
@@ -272,10 +273,12 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
             ? _noInvitableReason(l10n, targets, teamsOn)
             : uncertain
             ? l10n.invitationsLinkUncertain
+            : stale
+            ? l10n.invitationsLinkStale
             : null);
     // Copy needs exactly one row, and it must be a pilot.
     final oneRow = targets.length == 1 && pilots.length == 1;
-    final link = oneRow && !uncertain
+    final link = oneRow && !uncertain && !stale
         ? session.invitations.linkOf(pilots.single)
         : null;
     final copyReason = !oneRow
@@ -284,6 +287,8 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
               : l10n.invitationsSelectOne)
         : uncertain
         ? l10n.invitationsLinkUncertain
+        : stale
+        ? l10n.invitationsLinkStale
         : link == null
         ? (session.invitations.hasActive(pilots.single)
               ? l10n.invitationsLinkUnavailable

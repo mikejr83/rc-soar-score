@@ -45,6 +45,7 @@ class FakePilotInvitationSource implements PilotInvitationSource {
   @override
   Future<PilotInvitations> read(ApiClient client, Id contestId) async {
     await readGate?.future;
+    if (failReads) return const PilotInvitations(loadFailed: true);
     if (failReadAfterSend && _sentOnce) {
       return const PilotInvitations(loadFailed: true);
     }
@@ -77,7 +78,7 @@ class FakePilotInvitationSource implements PilotInvitationSource {
   }
 
   @override
-  Future<void> regenerate(
+  Future<String> regenerate(
     ApiClient client,
     Id contestId,
     Id participation,
@@ -89,6 +90,26 @@ class FakePilotInvitationSource implements PilotInvitationSource {
         'refused',
         statusCode: 409,
         body: '',
+        requestUri: Uri.parse('https://x.test/regenerate'),
+      );
+    }
+    if (conflictNextRegenerate) {
+      // Another client replaced the link first (or ended it, with no link).
+      conflictNextRegenerate = false;
+      if (conflictLeavesLink) {
+        links = {
+          ...links,
+          participation.value: 'https://x.test/${participation.value}/other',
+        };
+      } else {
+        links = {...links}..remove(participation.value);
+      }
+      throw ApiHttpError(
+        'conflict',
+        statusCode: 409,
+        body:
+            '{"error":{"code":"invitation_changed","message":"changed",'
+            '"requestId":"r"}}',
         requestUri: Uri.parse('https://x.test/regenerate'),
       );
     }
@@ -106,6 +127,7 @@ class FakePilotInvitationSource implements PilotInvitationSource {
       loseNextRegenerateAnswer = false;
       throw StateError('the answer was lost');
     }
+    return links[participation.value]!;
   }
 
   /// The request ids each regenerate call carried, in order.
@@ -114,4 +136,13 @@ class FakePilotInvitationSource implements PilotInvitationSource {
 
   /// The next regenerate takes effect, then fails as a lost answer would.
   bool loseNextRegenerateAnswer = false;
+
+  /// The next regenerate loses to another client's replacement: the server
+  /// answers 409 `invitation_changed`. [conflictLeavesLink] says whether that
+  /// other client left a new link or ended the invitation.
+  bool conflictNextRegenerate = false;
+  bool conflictLeavesLink = true;
+
+  /// Reads fail while this is set (a failed read-back after a mutation).
+  bool failReads = false;
 }

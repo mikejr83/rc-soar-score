@@ -10187,4 +10187,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get invitationsLinkUnavailable =>
       'Der Link dieses Piloten kann gerade nicht angezeigt werden. Erzeuge ihn neu, um einen neuen zu erhalten.';
+
+  @override
+  String invitationsRegenerateConflictSnack(String name) {
+    return 'Der Link von $name wurde gerade von jemand anderem geändert, daher wurde hier nichts ersetzt. Die Liste zeigt jetzt den aktuellen Link.';
+  }
+
+  @override
+  String invitationsRegenerateConflictNotLoadedSnack(String name) {
+    return 'Der Link von $name wurde gerade von jemand anderem geändert, daher wurde hier nichts ersetzt. Die Liste konnte nicht neu geladen werden; lade die Seite neu, um den aktuellen Link zu sehen.';
+  }
+
+  @override
+  String get invitationsLinkStale =>
+      'Der Link dieses Piloten wurde von jemand anderem geändert. Lade die Seite neu, um den aktuellen zu sehen.';
 }

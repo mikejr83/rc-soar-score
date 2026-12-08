@@ -51,13 +51,14 @@ class _Source implements PilotInvitationSource {
   }
 
   @override
-  Future<void> regenerate(
+  Future<String> regenerate(
     ApiClient client,
     Id contestId,
     Id participation,
     String requestId,
   ) async {
-    links[participation.value] = 'https://x.test/${participation.value}/2';
+    return links[participation.value] =
+        'https://x.test/${participation.value}/2';
   }
 }
 

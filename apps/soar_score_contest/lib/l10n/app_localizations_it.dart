@@ -10164,4 +10164,18 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get invitationsLinkUnavailable =>
       'Il collegamento di questo pilota non può essere mostrato ora. Rigeneralo per ottenerne uno nuovo.';
+
+  @override
+  String invitationsRegenerateConflictSnack(String name) {
+    return 'Il collegamento di $name è stato appena cambiato da qualcun altro, quindi qui non è stato sostituito nulla. L’elenco mostra ora quello attuale.';
+  }
+
+  @override
+  String invitationsRegenerateConflictNotLoadedSnack(String name) {
+    return 'Il collegamento di $name è stato appena cambiato da qualcun altro, quindi qui non è stato sostituito nulla. Non è stato possibile ricaricare l’elenco; ricarica la pagina per vedere quello attuale.';
+  }
+
+  @override
+  String get invitationsLinkStale =>
+      'Il collegamento di questo pilota è stato cambiato da qualcun altro. Ricarica la pagina per vedere quello attuale.';
 }

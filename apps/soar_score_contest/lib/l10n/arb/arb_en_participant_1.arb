@@ -344,5 +344,45 @@
       "fr": "Le lien de ce pilote ne peut pas être affiché pour l’instant. Régénérez-le pour en obtenir un nouveau.",
       "it": "Il collegamento di questo pilota non può essere mostrato ora. Rigeneralo per ottenerne uno nuovo."
     }
+  },
+  "invitationsRegenerateConflictSnack": "{name}’s link was just changed by someone else, so nothing was replaced here. The list now shows the current link.",
+  "@invitationsRegenerateConflictSnack": {
+    "description": "Snack bar when another request replaced a pilot’s link first and the list was reloaded.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Der Link von {name} wurde gerade von jemand anderem geändert, daher wurde hier nichts ersetzt. Die Liste zeigt jetzt den aktuellen Link.",
+      "es": "El enlace de {name} acaba de ser cambiado por otra persona, así que aquí no se reemplazó nada. La lista muestra ahora el enlace actual.",
+      "fr": "Le lien de {name} vient d’être modifié par quelqu’un d’autre, rien n’a donc été remplacé ici. La liste affiche maintenant le lien actuel.",
+      "it": "Il collegamento di {name} è stato appena cambiato da qualcun altro, quindi qui non è stato sostituito nulla. L’elenco mostra ora quello attuale."
+    }
+  },
+  "invitationsRegenerateConflictNotLoadedSnack": "{name}’s link was just changed by someone else, so nothing was replaced here. The list could not be reloaded; reload the page to see the current link.",
+  "@invitationsRegenerateConflictNotLoadedSnack": {
+    "description": "Snack bar when another request replaced a pilot’s link first and the list could not be reloaded.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Der Link von {name} wurde gerade von jemand anderem geändert, daher wurde hier nichts ersetzt. Die Liste konnte nicht neu geladen werden; lade die Seite neu, um den aktuellen Link zu sehen.",
+      "es": "El enlace de {name} acaba de ser cambiado por otra persona, así que aquí no se reemplazó nada. No se pudo recargar la lista; recarga la página para ver el enlace actual.",
+      "fr": "Le lien de {name} vient d’être modifié par quelqu’un d’autre, rien n’a donc été remplacé ici. La liste n’a pas pu être rechargée ; rechargez la page pour voir le lien actuel.",
+      "it": "Il collegamento di {name} è stato appena cambiato da qualcun altro, quindi qui non è stato sostituito nulla. Non è stato possibile ricaricare l’elenco; ricarica la pagina per vedere quello attuale."
+    }
+  },
+  "invitationsLinkStale": "This pilot’s link was changed by someone else. Reload the page to see the current one.",
+  "@invitationsLinkStale": {
+    "description": "Reason Copy and Send are off for a pilot whose link was replaced by another request and could not be reloaded.",
+    "x-translations": {
+      "de": "Der Link dieses Piloten wurde von jemand anderem geändert. Lade die Seite neu, um den aktuellen zu sehen.",
+      "es": "El enlace de este piloto fue cambiado por otra persona. Recarga la página para ver el actual.",
+      "fr": "Le lien de ce pilote a été modifié par quelqu’un d’autre. Rechargez la page pour voir le lien actuel.",
+      "it": "Il collegamento di questo pilota è stato cambiato da qualcun altro. Ricarica la pagina per vedere quello attuale."
+    }
   }
 }

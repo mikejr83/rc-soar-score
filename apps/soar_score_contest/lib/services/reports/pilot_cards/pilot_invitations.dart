@@ -163,6 +163,26 @@ class PilotInvitations {
 
   bool has(Id participation) => links.containsKey(participation.value);
 
+  /// These invitations with [participation]'s link replaced by [link]: what a
+  /// regeneration answered, so the page never has to fall back on the link it
+  /// just ended. The old email status belonged to the old invitation.
+  PilotInvitations withLink(Id participation, String link) {
+    final stillHidden = {...unreproducible}..remove(participation.value);
+    return PilotInvitations(
+      links: {...links, participation.value: link},
+      unreproducible: stillHidden,
+      emailStatus: {...emailStatus}..remove(participation.value),
+      synchronized: synchronized,
+      sendUnavailable:
+          sendUnavailable == SendUnavailable.linksUnreproducible &&
+              stillHidden.isEmpty
+          ? null
+          : sendUnavailable,
+      sendUnavailableReason: sendUnavailableReason,
+      loadFailed: loadFailed,
+    );
+  }
+
   /// Whether [participation] has an active invitation, shown or not.
   bool hasActive(Id participation) =>
       links.containsKey(participation.value) ||
@@ -191,8 +211,8 @@ abstract interface class PilotInvitationSource {
   /// Replaces the link of [participation] with a new one. The old link stops
   /// working at once. Sends no email. Asking again with the same [requestId]
   /// returns the result of the first ask instead of replacing the link again.
-  /// Throws when it could not be done.
-  Future<void> regenerate(
+  /// Answers the new link. Throws when it could not be done.
+  Future<String> regenerate(
     ApiClient client,
     Id contestId,
     Id participation,
@@ -217,7 +237,7 @@ class UnavailablePilotInvitationSource implements PilotInvitationSource {
   ) => Future.error(StateError('Sending invitations is not available.'));
 
   @override
-  Future<void> regenerate(
+  Future<String> regenerate(
     ApiClient client,
     Id contestId,
     Id participation,
@@ -342,19 +362,20 @@ class ApiPilotInvitationSource implements PilotInvitationSource {
   }
 
   @override
-  Future<void> regenerate(
+  Future<String> regenerate(
     ApiClient client,
     Id contestId,
     Id participation,
     String requestId,
   ) async {
-    await client.regenerateInvitation(
+    final answer = await client.regenerateInvitation(
       contestId,
       RegenerateInvitationRequest(
         requestId: requestId,
         participationId: participation,
       ),
     );
+    return answer.link;
   }
 
   static InvitationEmailKind _kindOf(EmailInvitationResultDto result) =>
@@ -381,6 +402,14 @@ enum RegenerateOutcome {
 
   /// The answer did not arrive, so the link may or may not have been replaced.
   uncertain,
+
+  /// Another request replaced the link first. Nothing was replaced here, and
+  /// the invitations were read again.
+  conflict,
+
+  /// As [conflict], but the invitations could not be read again, so the
+  /// link this session knows stays unusable.
+  conflictNotLoaded,
 }
 
 /// Where sending invitations from the report stands.
@@ -480,27 +509,56 @@ class PilotInvitationSession extends ChangeNotifier {
   /// replacing the link a second time. Cleared once the outcome is known.
   final Map<String, String> _regenerateIds = {};
 
+  /// Participations whose link another request replaced (the server answered
+  /// `invitation_changed`) and whose current link has not been read yet.
+  final Set<String> _stale = {};
+
   /// Whether the last regeneration of [participation] may have replaced its
   /// link without the answer arriving. Until it is resolved the link this
   /// session knows may be dead, so it must not be copied or sent.
   bool regenerationUncertain(Id participation) =>
       _regenerateIds.containsKey(participation.value);
 
+  /// Whether the link this session knows for [participation] was replaced by
+  /// another request and the current one has not been read yet.
+  bool linkStale(Id participation) => _stale.contains(participation.value);
+
   /// Replaces the link of [participation] and reads the invitations again.
   ///
   /// The server refusing the request leaves the old link working
   /// ([RegenerateOutcome.rejected]). A lost or unreadable answer leaves it
   /// unknown ([RegenerateOutcome.uncertain]): asking again reuses the same
-  /// request id and gets the result of the first ask.
+  /// request id and gets the result of the first ask. A request that lost to
+  /// another one ([RegenerateOutcome.conflict]) means the link this session
+  /// knows is dead, so the invitations are read again and that link stays
+  /// unusable until they are.
   Future<RegenerateOutcome> regenerate(Id participation) async {
     if (sending) {
       return RegenerateOutcome.rejected;
     }
     final requestId = _regenerateIds[participation.value] ?? Id.create().value;
     _set(InvitationPhase.sending);
+    final String link;
     try {
-      await source.regenerate(client, contestId, participation, requestId);
+      link = await source.regenerate(
+        client,
+        contestId,
+        participation,
+        requestId,
+      );
     } on Object catch (error) {
+      if (error is ApiHttpError && error.error?.code == 'invitation_changed') {
+        _regenerateIds.remove(participation.value);
+        _stale.add(participation.value);
+        final read = await _load(
+          InvitationPhase.idle,
+          InvitationPhase.sentNotLoaded,
+        );
+        if (read) _stale.remove(participation.value);
+        return read
+            ? RegenerateOutcome.conflict
+            : RegenerateOutcome.conflictNotLoaded;
+      }
       final refused =
           error is ApiHttpError &&
           error.statusCode >= 400 &&
@@ -522,6 +580,10 @@ class PilotInvitationSession extends ChangeNotifier {
       return refused ? RegenerateOutcome.rejected : RegenerateOutcome.uncertain;
     }
     _regenerateIds.remove(participation.value);
+    _stale.remove(participation.value);
+    // The answer carries the new link: use it now, so a failed read-back
+    // below can never leave the link just ended on offer.
+    _invitations = _invitations.withLink(participation, link);
     await _load(InvitationPhase.idle, InvitationPhase.sentNotLoaded);
     return RegenerateOutcome.replaced;
   }
