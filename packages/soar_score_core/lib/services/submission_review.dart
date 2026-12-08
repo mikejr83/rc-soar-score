@@ -215,7 +215,13 @@ class SubmissionReview {
         final attempt = placeholder == null ? null : attempts[placeholder.id];
         if (placeholder == null || attempt == null) continue;
         final actor = _isParticipantEntry(attempt.authority)
-            ? names.actorOf(attempt.invitationId, attempt.actorId)
+            ? names.actorOf(attempt.invitationId, attempt.actorId) ??
+                  (attempt.invitationId == null
+                      ? _selfScored(
+                          attempt.authority,
+                          placeholder.contestParticipationId,
+                        )
+                      : null)
             : null;
         result.add(
           WaitingSubmission(
@@ -229,19 +235,8 @@ class SubmissionReview {
             state: placeholder.state,
             authority: attempt.authority,
             actorId: attempt.actorId,
-            actorParticipationId:
-                actor ??
-                _selfScored(
-                  attempt.authority,
-                  placeholder.contestParticipationId,
-                ),
-            actorName: names.nameOfOrNull(
-              actor ??
-                  _selfScored(
-                    attempt.authority,
-                    placeholder.contestParticipationId,
-                  ),
-            ),
+            actorParticipationId: actor,
+            actorName: names.nameOfOrNull(actor),
             enteredAt: attempt.acceptedAt,
             components: attempt.rawComponents,
             sourceDevice: attempt.sourceDevice,
@@ -381,32 +376,41 @@ class SubmissionReview {
     Map<String, Object?> payload,
     Id? subject,
   ) async {
+    // The attempt behind the value says which invitation the entry came
+    // through; that is the attribution. The account is only a fallback for
+    // an entry with no invitation, and only when it names one participation.
+    final attemptId =
+        _id(payload['score_attempt_id']) ?? _id(payload['current_attempt_id']);
+    final attempt = attemptId == null
+        ? null
+        : await tx.findEntity('ScoreAttempt', attemptId);
     Map<String, Object?>? components;
     final direct = payload['components'];
     if (direct is Map) {
       components = Map<String, Object?>.from(direct);
     } else {
-      final attemptId = _id(payload['current_attempt_id']);
-      final attempt = attemptId == null
-          ? null
-          : await tx.findEntity('ScoreAttempt', attemptId);
       final raw = attempt?['raw_components'];
       if (raw is Map) components = Map<String, Object?>.from(raw);
     }
     final actor = mutation?.actorId;
+    final authority = mutation?.authority;
+    final invitation = _id(attempt?['invitation_id']);
     // Only an entry made as a participant or helper stands for a
     // participation; a director who also flies or redeemed a link is not
     // the pilot on the director's own score.
-    final byInvitation =
-        actor == null || !_isParticipantEntry(mutation?.authority)
-        ? null
-        : names.participationOfAccount(actor);
-    final participation =
-        byInvitation ??
-        (mutation?.authority == Authority.participant ? subject : null);
+    Id? participation;
+    if (_isParticipantEntry(authority)) {
+      if (invitation != null) {
+        participation = names.participationOfInvitation(invitation);
+      } else {
+        participation =
+            (actor == null ? null : names.participationOfAccount(actor)) ??
+            (authority == Authority.participant ? subject : null);
+      }
+    }
     final revision = payload['score_revision'];
     return SubmissionConflictSide(
-      authority: mutation?.authority,
+      authority: authority,
       actorId: actor,
       actorParticipationId: participation,
       actorName: participation == null
@@ -433,7 +437,7 @@ class _Names {
 
   final Map<Id, String> _names;
   final Map<Id, Id> _byInvitation;
-  final Map<Id, Id> _byAccount;
+  final Map<Id, Set<Id>> _byAccount;
 
   static Future<_Names> load(Repository repository, Id contestId) async {
     final participations = await repository.contestParticipationRepository
@@ -446,14 +450,16 @@ class _Names {
         p.id: _name(profiles[p.participantProfileId]),
     };
     final byInvitation = <Id, Id>{};
-    final byAccount = <Id, Id>{};
+    final byAccount = <Id, Set<Id>>{};
     try {
       for (final invitation
           in await repository.invitationRepository.listForContest(contestId)) {
         byInvitation[invitation.id] = invitation.contestParticipationId;
         final account = invitation.redeemedByAccountId;
         if (account != null) {
-          byAccount[account] = invitation.contestParticipationId;
+          byAccount
+              .putIfAbsent(account, () => {})
+              .add(invitation.contestParticipationId);
         }
       }
     } on BackendOnlyError {
@@ -475,9 +481,18 @@ class _Names {
 
   /// The participation the entry came through, when the invitation or the
   /// account says so.
-  Id? actorOf(Id? invitationId, Id accountId) =>
-      (invitationId == null ? null : _byInvitation[invitationId]) ??
-      _byAccount[accountId];
+  Id? actorOf(Id? invitationId, Id accountId) => invitationId == null
+      ? participationOfAccount(accountId)
+      : participationOfInvitation(invitationId);
 
-  Id? participationOfAccount(Id accountId) => _byAccount[accountId];
+  /// The participation of an invitation, or null when it is not one of the
+  /// contest's.
+  Id? participationOfInvitation(Id invitationId) => _byInvitation[invitationId];
+
+  /// The participation the account redeemed, only when it redeemed exactly
+  /// one; an account that holds several does not say which an entry was for.
+  Id? participationOfAccount(Id accountId) {
+    final held = _byAccount[accountId];
+    return held != null && held.length == 1 ? held.single : null;
+  }
 }

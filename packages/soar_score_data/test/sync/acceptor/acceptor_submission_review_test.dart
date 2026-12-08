@@ -290,7 +290,11 @@ void _tests(Backend backend) {
       outcome: core.MutationOutcome.accepted,
     );
 
-    Future<core.Id> keep({required List<core.MutationRecord> mutations}) async {
+    Future<core.Id> keep({
+      required List<core.MutationRecord> mutations,
+      core.Id? acceptedAttempt,
+      core.Id? competingAttempt,
+    }) async {
       final conflict = core.ConflictRecord(
         id: core.Id.create(),
         contestId: contestId,
@@ -304,11 +308,13 @@ void _tests(Backend backend) {
         createdAt: DateTime.utc(2026, 10, 14, 11),
         acceptedPayload: {
           'id': scoreB.value,
+          'score_attempt_id': ?acceptedAttempt?.value,
           'score_revision': 3,
           'components': {'time_flown': 540},
         },
         competingPayload: {
           'id': scoreA.value,
+          'score_attempt_id': ?competingAttempt?.value,
           'score_revision': 3,
           'components': {'time_flown': 500},
         },
@@ -394,6 +400,119 @@ void _tests(Backend backend) {
         expect(seen.competing.actorName, isNotEmpty);
       },
     );
+
+    Future<core.Invitation> redeemedLink(
+      core.ContestParticipation p,
+      core.Id account,
+    ) => harness.serverRepository.invitationRepository.save(
+      core.Invitation(
+        id: core.Id.create(),
+        contestId: contestId,
+        contestParticipationId: p.id,
+        protectedCredential: core.ProtectedCredential('hash-${p.id.value}'),
+        issuedBy: harness.account,
+        issuedAt: DateTime.utc(2026, 10, 1),
+        redeemedByAccountId: account,
+        clientMutationId: 'issue-${p.id.value}',
+      ),
+    );
+
+    Future<core.Id> attemptUnder(
+      core.Invitation invitation,
+      core.Id account,
+      core.Authority authority,
+    ) async {
+      final template = (await harness.server.stores.of('ScoreAttempt').all())
+          .cast<core.ScoreAttempt>()
+          .first
+          .toJson();
+      final id = core.Id.create();
+      await harness.server.stores.of('ScoreAttempt').upsertJson({
+        ...template,
+        'id': id.value,
+        'actor_id': account.value,
+        'authority': authority == core.Authority.helper
+            ? 'Helper'
+            : 'Participant',
+        'invitation_id': invitation.id.value,
+        'client_mutation_id': 'attempt-${id.value}',
+      });
+      return id;
+    }
+
+    core.MutationRecord entryBy(
+      core.Id id,
+      core.Id entity,
+      core.Authority authority,
+      core.Id account,
+      int sequence,
+    ) => record(
+      id,
+      entity,
+      authority,
+      account,
+      DateTime.utc(2026, 10, 14, 9),
+      sequence: sequence,
+    );
+
+    test('one account holding two links is told apart by the entry\'s own '
+        'invitation', () async {
+      final helper = core.Id.create();
+      final participations = await harness
+          .serverRepository
+          .contestParticipationRepository
+          .listForContest(contestId);
+      // The later row would win an account map; the entries must not.
+      final second = await redeemedLink(participations[1], helper);
+      final first = await redeemedLink(participations[0], helper);
+      final forFirst = await attemptUnder(first, helper, core.Authority.helper);
+      final forSecond = await attemptUnder(
+        second,
+        helper,
+        core.Authority.participant,
+      );
+      final seen = await read(
+        await keep(
+          mutations: [
+            entryBy(mutationA, scoreA, core.Authority.helper, helper, 910),
+            entryBy(mutationB, scoreB, core.Authority.participant, helper, 911),
+          ],
+          competingAttempt: forFirst,
+          acceptedAttempt: forSecond,
+        ),
+      );
+
+      expect(seen.competing.actorParticipationId, participations[0].id);
+      expect(seen.accepted.actorParticipationId, participations[1].id);
+      expect(
+        seen.competing.actorName,
+        isNot(seen.accepted.actorName),
+        reason: 'two different pilots',
+      );
+    });
+
+    test('an account holding two links with no attempt to say which names '
+        'neither', () async {
+      final helper = core.Id.create();
+      final participations = await harness
+          .serverRepository
+          .contestParticipationRepository
+          .listForContest(contestId);
+      await redeemedLink(participations[0], helper);
+      await redeemedLink(participations[1], helper);
+      final seen = await read(
+        await keep(
+          mutations: [
+            entryBy(mutationA, scoreA, core.Authority.helper, helper, 910),
+            mB(),
+          ],
+        ),
+      );
+
+      expect(seen.competing.actorId, helper);
+      expect(seen.competing.actorParticipationId, isNull);
+      expect(seen.competing.actorName, isNull);
+    });
 
     test('a mutation that is not stored leaves only its side bare', () async {
       final seen = await read(await keep(mutations: [mB()]));
