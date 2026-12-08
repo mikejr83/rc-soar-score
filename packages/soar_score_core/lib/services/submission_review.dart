@@ -5,6 +5,7 @@ import '../enums/score_placeholder_state.dart';
 import '../errors/backend_only_error.dart';
 import '../models/id.dart';
 import '../models/participants/contest_participation.dart';
+import '../models/scores/score_attempt.dart';
 import '../models/sync/conflict_record.dart';
 import '../models/sync/mutation_record.dart';
 import '../repositories/repository.dart';
@@ -199,12 +200,15 @@ class SubmissionReview {
           placeholder.assignmentId: placeholder,
     };
     if (placeholders.isEmpty) return const [];
-    // Only this contest's own attempts are read, so a stray attempt of
-    // another contest can neither be listed nor hide a valid one.
-    final attempts = await _repository.scoreAttemptRepository
-        .latestForPlaceholdersInContest(contestId, [
-          for (final p in placeholders.values) p.id,
-        ]);
+    // The current attempt is the placeholder's own pointer, never inferred
+    // from attempt id order; a missing pointer or attempt leaves the
+    // placeholder unresolved and it is not listed.
+    final currentIds = <Id>{
+      for (final p in placeholders.values) ?p.currentAttemptId,
+    };
+    final attempts = currentIds.isEmpty
+        ? const <Id, ScoreAttempt>{}
+        : await _repository.scoreAttemptRepository.findByIds(currentIds);
     final rounds =
         (await _repository.roundRepository.listForContest(contestId))
             .where((round) => round.isCurrent)
@@ -216,7 +220,8 @@ class SubmissionReview {
           .listLiveForRound(round.id);
       for (final assignment in live) {
         final placeholder = placeholders[assignment.id];
-        final attempt = placeholder == null ? null : attempts[placeholder.id];
+        final pointer = placeholder?.currentAttemptId;
+        final attempt = pointer == null ? null : attempts[pointer];
         if (placeholder == null || attempt == null) continue;
         // Defensive read validation, the same invariant as `_resolveSource`:
         // only a complete, same-contest source is listed: the attempt and

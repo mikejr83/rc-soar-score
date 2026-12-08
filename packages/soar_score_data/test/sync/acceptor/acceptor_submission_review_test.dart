@@ -1050,23 +1050,15 @@ void _tests(Backend backend) {
                   .toList();
           final bad = mine[0];
           final good = mine[1];
-          Future<void> submit(core.ScorePlaceholder row, [core.Id? pilot]) =>
-              harness.serverRepository.syncAcceptorStore.transaction(
-                (tx) => tx.writeEntity('ScorePlaceholder', {
-                  ...row.toJson(),
-                  'revision': row.revision + 1,
-                  'state': 'Submitted',
-                  if (pilot != null) 'contest_participation_id': pilot.value,
-                }),
-              );
-          await submit(bad, await otherPilot(bad));
-          await submit(good);
           final template =
               (await harness.server.stores.of('ScoreAttempt').all())
                   .cast<core.ScoreAttempt>()
                   .firstWhere((a) => a.contestId == contestId)
                   .toJson();
-          for (final row in [bad, good]) {
+          Future<void> submit(
+            core.ScorePlaceholder row, [
+            core.Id? pilot,
+          ]) async {
             final id = core.Id.create();
             await harness.server.stores.of('ScoreAttempt').upsertJson({
               ...template,
@@ -1074,7 +1066,19 @@ void _tests(Backend backend) {
               'score_placeholder_id': row.id.value,
               'client_mutation_id': 'attempt-${id.value}',
             });
+            await harness.serverRepository.syncAcceptorStore.transaction(
+              (tx) => tx.writeEntity('ScorePlaceholder', {
+                ...row.toJson(),
+                'revision': row.revision + 1,
+                'state': 'Submitted',
+                'current_attempt_id': id.value,
+                if (pilot != null) 'contest_participation_id': pilot.value,
+              }),
+            );
           }
+
+          await submit(bad, await otherPilot(bad));
+          await submit(good);
 
           final list = await core.SubmissionReview(harness.serverRepository)
               .waiting(contestId);
@@ -1321,6 +1325,18 @@ void _tests(Backend backend) {
         }),
       );
 
+      /// Puts [row] in the submitted state with [current] as its current
+      /// attempt.
+      Future<void> submit(
+        core.ScorePlaceholder row,
+        core.Id? current, [
+        Map<String, Object?> more = const {},
+      ]) => write(row, {
+        'state': 'Submitted',
+        'current_attempt_id': current?.value,
+        ...more,
+      });
+
       Future<core.ScoreAttempt> templateAttempt() async =>
           (await harness.server.stores.of('ScoreAttempt').all())
               .cast<core.ScoreAttempt>()
@@ -1350,15 +1366,20 @@ void _tests(Backend backend) {
               .where((p) => p.contestId == contestId)
               .toList();
 
+      Future<core.ScorePlaceholder> templatePlaceholder() async {
+        final template = await templateAttempt();
+        return (await ownPlaceholders()).firstWhere(
+          (p) => p.id == template.scorePlaceholderId,
+        );
+      }
+
       Future<List<core.WaitingSubmission>> waiting() =>
           core.SubmissionReview(harness.serverRepository).waiting(contestId);
 
       test('lists a same-contest submission with all its fields', () async {
         final template = await templateAttempt();
-        final own = (await ownPlaceholders()).firstWhere(
-          (p) => p.id == template.scorePlaceholderId,
-        );
-        await write(own, {'state': 'Submitted'});
+        final own = await templatePlaceholder();
+        await submit(own, template.id);
 
         final list = await waiting();
 
@@ -1366,33 +1387,64 @@ void _tests(Backend backend) {
         expect(list.single.subjectParticipationId, own.contestParticipationId);
         expect(list.single.components, template.rawComponents);
         expect(list.single.actorId, template.actorId);
+        expect(list.single.attemptId, template.id);
+      });
+
+      for (final pointToNewer in [false, true]) {
+        test('follows the current-attempt pointer to the '
+            '${pointToNewer ? 'newer' : 'older'} attempt', () async {
+          final template = await templateAttempt();
+          final own = await templatePlaceholder();
+          final newer = await attemptFor(
+            own.id,
+            more: {
+              'raw_components': {...template.rawComponents, 'time_flown': 111},
+            },
+          );
+          await submit(own, pointToNewer ? newer : template.id);
+
+          final list = await waiting();
+
+          expect(list.single.attemptId, pointToNewer ? newer : template.id);
+          expect(
+            list.single.components['time_flown'],
+            pointToNewer ? 111 : template.rawComponents['time_flown'],
+          );
+        });
+      }
+
+      test('omits a placeholder with no current attempt', () async {
+        final own = await templatePlaceholder();
+        await submit(own, null);
+
+        expect(await waiting(), isEmpty);
+      });
+
+      test('omits a pointer at an attempt of another contest', () async {
+        final other = await foreignAttempt();
+        final own = await templatePlaceholder();
+        await submit(own, other.id);
+
+        expect(await waiting(), isEmpty);
+      });
+
+      test('omits a pointer at another placeholder\'s attempt', () async {
+        final template = await templateAttempt();
+        final mine = await ownPlaceholders();
+        final own = mine.firstWhere((p) => p.id != template.scorePlaceholderId);
+        await submit(own, template.id);
+
+        expect(await waiting(), isEmpty);
       });
 
       test(
-        'omits an attempt of another contest named for a local placeholder',
+        'keeps the pointed attempt a newer foreign attempt would shadow',
         () async {
           final other = await foreignAttempt();
           final template = await templateAttempt();
-          final own = (await ownPlaceholders()).firstWhere(
-            (p) => p.id != template.scorePlaceholderId,
-          );
-          await write(own, {'state': 'Submitted'});
+          final own = await templatePlaceholder();
           await attemptFor(own.id, contest: other.contestId);
-
-          expect(await waiting(), isEmpty);
-        },
-      );
-
-      test(
-        'keeps a valid attempt a newer foreign attempt would shadow',
-        () async {
-          final other = await foreignAttempt();
-          final template = await templateAttempt();
-          final own = (await ownPlaceholders()).firstWhere(
-            (p) => p.id == template.scorePlaceholderId,
-          );
-          await write(own, {'state': 'Submitted'});
-          await attemptFor(own.id, contest: other.contestId);
+          await submit(own, template.id);
 
           final list = await waiting();
 
@@ -1400,6 +1452,24 @@ void _tests(Backend backend) {
           expect(list.single.components, template.rawComponents);
         },
       );
+
+      test('keeps a neighbour whose own attempt another placeholder\'s '
+          'history surrounds', () async {
+        final template = await templateAttempt();
+        final mine = await ownPlaceholders();
+        final own = mine.firstWhere((p) => p.id == template.scorePlaceholderId);
+        final neighbour = mine.firstWhere((p) => p.id != own.id);
+        final later = await attemptFor(neighbour.id);
+        await submit(own, template.id);
+        await submit(neighbour, later);
+
+        final list = await waiting();
+
+        expect(
+          {for (final w in list) w.assignmentId: w.attemptId},
+          {own.assignmentId: template.id, neighbour.assignmentId: later},
+        );
+      });
 
       test('omits a placeholder with a foreign participation and keeps its '
           'neighbour', () async {
@@ -1411,31 +1481,104 @@ void _tests(Backend backend) {
         final mine = await ownPlaceholders();
         final bad = mine[0];
         final good = mine[1];
-        await write(bad, {
-          'state': 'Submitted',
+        final badAttempt = await attemptFor(bad.id);
+        final goodAttempt = await attemptFor(good.id);
+        await submit(bad, badAttempt, {
           'contest_participation_id': foreign.contestParticipationId.value,
         });
-        await write(good, {'state': 'Submitted'});
-        final goodAttempt = await attemptFor(good.id);
+        await submit(good, goodAttempt);
 
         final list = await waiting();
 
         expect(list.map((w) => w.attemptId), [goodAttempt]);
       });
 
+      test('a participant link of another pilot names nobody, a helper link '
+          'keeps the helper\'s pilot', () async {
+        final own = await templatePlaceholder();
+        final other =
+            (await harness.serverRepository.contestParticipationRepository
+                    .listForContest(contestId))
+                .firstWhere((p) => p.id != own.contestParticipationId);
+        final account = core.Id.create();
+        final link = await redeemedLink(other, account);
+        final asParticipant = await attemptFor(
+          own.id,
+          more: {
+            'authority': 'Participant',
+            'actor_id': account.value,
+            'invitation_id': link.id.value,
+          },
+        );
+        await submit(own, asParticipant);
+
+        final first = (await waiting()).single;
+        expect(first.attemptId, asParticipant);
+        expect(first.actorParticipationId, isNull);
+        expect(first.components, isNotNull);
+
+        final asHelper = await attemptFor(
+          own.id,
+          more: {
+            'authority': 'Helper',
+            'actor_id': account.value,
+            'invitation_id': link.id.value,
+          },
+        );
+        await submit(own, asHelper);
+        final second = (await waiting()).single;
+        expect(second.attemptId, asHelper);
+        expect(second.actorParticipationId, other.id);
+      });
+
+      test(
+        'keeps the distinct invitations of one account\'s two links',
+        () async {
+          final mine = await ownPlaceholders();
+          final pilots = await harness
+              .serverRepository
+              .contestParticipationRepository
+              .listForContest(contestId);
+          final account = core.Id.create();
+          final linkA = await redeemedLink(pilots[0], account);
+          final linkB = await redeemedLink(pilots[1], account);
+          for (final (placeholder, link) in [
+            (mine[0], linkA),
+            (mine[1], linkB),
+          ]) {
+            final attempt = await attemptFor(
+              placeholder.id,
+              more: {
+                'authority': 'Helper',
+                'actor_id': account.value,
+                'invitation_id': link.id.value,
+              },
+            );
+            await submit(placeholder, attempt);
+          }
+
+          final list = await waiting();
+
+          expect(list, hasLength(2));
+          expect(
+            {for (final w in list) w.assignmentId: w.invitationId},
+            {mine[0].assignmentId: linkA.id, mine[1].assignmentId: linkB.id},
+          );
+        },
+      );
+
       test(
         'shows no pilot for an invitation that is not this contest\'s',
         () async {
           final own = (await ownPlaceholders()).first;
-          await write(own, {'state': 'Submitted'});
-          final foreignInvitation = core.Id.create();
           final id = await attemptFor(
             own.id,
             more: {
               'authority': 'Participant',
-              'invitation_id': foreignInvitation.value,
+              'invitation_id': core.Id.create().value,
             },
           );
+          await submit(own, id);
 
           final list = await waiting();
 

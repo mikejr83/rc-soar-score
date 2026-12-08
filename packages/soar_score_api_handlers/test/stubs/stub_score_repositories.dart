@@ -35,17 +35,6 @@ class StubScoreAttemptRepository implements ScoreAttemptRepository {
   };
 
   @override
-  Future<Map<Id, ScoreAttempt>> latestForPlaceholdersInContest(
-    Id contestId,
-    Iterable<Id> scorePlaceholderIds,
-  ) async => {
-    for (final id in scorePlaceholderIds)
-      id: ?(await listForPlaceholder(id))
-          .where((a) => a.contestId == contestId)
-          .lastOrNull,
-  };
-
-  @override
   Future<Map<Id, ScoreAttempt>> findByIds(Iterable<Id> ids) async => {
     for (final attempt in stored)
       if (ids.contains(attempt.id)) attempt.id: attempt,
