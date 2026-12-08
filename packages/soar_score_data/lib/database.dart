@@ -165,7 +165,7 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       tablesFor(profile, allTables);
 
   /// The schema version this build creates and upgrades to.
-  static const int currentSchemaVersion = 4;
+  static const int currentSchemaVersion = 5;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -183,14 +183,15 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       }
     },
     onUpgrade: (m, from, to) async {
-      if (from < 1 || to != 4 || from >= to) {
+      if (from < 1 || to != 5 || from >= to) {
         throw UnsupportedError(
           'Schema upgrade from $from to $to is not supported.',
         );
       }
       if (from == 1) await _upgradeVersion1To2(m);
       if (from <= 2) await _upgradeVersion2To3();
-      await _upgradeVersion3To4();
+      if (from <= 3) await _upgradeVersion3To4();
+      await _upgradeVersion4To5();
     },
   );
 
@@ -245,6 +246,30 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       if (rebuilt.any((name) => sql.contains('INDEX $name '))) {
         await customStatement(sql);
       }
+    }
+  });
+
+  /// Version 4 to 5 (director view of submissions, #1128): adds
+  /// `conflict_records.acknowledged_at` and `acknowledged_by`, null for every
+  /// existing record (nothing was reviewed yet). One transaction; idempotent.
+  Future<void> _upgradeVersion4To5() => transaction(() async {
+    final sqlite = executor.dialect == SqlDialect.sqlite;
+    final table = sqlite
+        ? "SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'conflict_records'"
+        : "SELECT 1 AS x FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'conflict_records'";
+    if ((await customSelect(table).get()).isEmpty) return;
+    for (final column in ['acknowledged_at', 'acknowledged_by']) {
+      final has = sqlite
+          ? await customSelect(
+              "SELECT 1 AS x FROM pragma_table_info('conflict_records') WHERE name = '$column'",
+            ).get()
+          : await customSelect(
+              "SELECT 1 AS x FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'conflict_records' AND column_name = '$column'",
+            ).get();
+      if (has.isNotEmpty) continue;
+      await customStatement(
+        'ALTER TABLE conflict_records ADD COLUMN $column TEXT NULL',
+      );
     }
   });
 

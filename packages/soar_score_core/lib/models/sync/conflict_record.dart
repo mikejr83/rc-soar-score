@@ -32,6 +32,8 @@ class ConflictRecord extends Equatable implements SyncScoped {
     required this.createdAt,
     this.resolvedAt,
     this.resolvedBy,
+    DateTime? acknowledgedAt,
+    this.acknowledgedBy,
     Map<String, Object?>? acceptedPayload,
     Map<String, Object?>? competingPayload,
     this.entityRevision,
@@ -41,6 +43,7 @@ class ConflictRecord extends Equatable implements SyncScoped {
        competingPayload = competingPayload == null
            ? null
            : Map.unmodifiable(competingPayload),
+       acknowledgedAt = acknowledgedAt?.toUtc(),
        entityType = requireNotBlank(entityType, 'entityType'),
        reasonCode = requireNotBlank(reasonCode, 'reasonCode') {
     requireExactlyOneScope(
@@ -50,6 +53,17 @@ class ConflictRecord extends Equatable implements SyncScoped {
     if (!requiresAction && resolution != ConflictResolution.automatic) {
       throw ArgumentError(
         'a silent record (requires_action false) must be resolved Automatic',
+      );
+    }
+    if ((acknowledgedAt == null) != (acknowledgedBy == null)) {
+      throw ArgumentError(
+        'acknowledged_at and acknowledged_by are set together',
+      );
+    }
+    if (acknowledgedAt != null && requiresAction) {
+      throw ArgumentError(
+        'only a silent record is acknowledged; a conflict that needs action '
+        'is resolved',
       );
     }
     if (resolution == ConflictResolution.pending &&
@@ -94,6 +108,40 @@ class ConflictRecord extends Equatable implements SyncScoped {
   /// The account that resolved it, for a manual resolution.
   final Id? resolvedBy;
 
+  /// When the director marked a silent record reviewed, and who. Both null
+  /// until then; never set on a conflict that needs action (those are
+  /// resolved). Acknowledging keeps the record.
+  final DateTime? acknowledgedAt;
+  final Id? acknowledgedBy;
+
+  /// Whether the director has reviewed this silent record.
+  bool get isAcknowledged => acknowledgedAt != null;
+
+  /// This record, marked reviewed by [by] at [at].
+  ConflictRecord acknowledged({required Id by, required DateTime at}) =>
+      ConflictRecord(
+        id: id,
+        contestId: contestId,
+        ownerAccountId: ownerAccountId,
+        entityType: entityType,
+        entityId: entityId,
+        acceptedMutationId: acceptedMutationId,
+        competingMutationId: competingMutationId,
+        reasonCode: reasonCode,
+        reason: reason,
+        requiresAction: requiresAction,
+        resolution: resolution,
+        resolutionChoice: resolutionChoice,
+        createdAt: createdAt,
+        resolvedAt: resolvedAt,
+        resolvedBy: resolvedBy,
+        acknowledgedAt: at,
+        acknowledgedBy: by,
+        acceptedPayload: acceptedPayload,
+        competingPayload: competingPayload,
+        entityRevision: entityRevision,
+      );
+
   /// The entity state the service applied; null while no change has been
   /// applied. Kept with the record so the side-by-side view needs no lookup.
   final Map<String, Object?>? acceptedPayload;
@@ -128,6 +176,8 @@ class ConflictRecord extends Equatable implements SyncScoped {
     createdAt,
     resolvedAt,
     resolvedBy,
+    acknowledgedAt,
+    acknowledgedBy,
     acceptedPayload,
     competingPayload,
     entityRevision,

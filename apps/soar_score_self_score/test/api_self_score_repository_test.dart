@@ -591,7 +591,7 @@ void main() {
     },
   );
 
-  test('overall results keep the held round and have no teams', () async {
+  test('overall results keep the held round and carry the teams', () async {
     final results = await _repository(_fixtures).results('c');
     expect(results.heldRound, 1);
     expect(results.latestRound, 2);
@@ -600,7 +600,13 @@ void main() {
     expect(results.snapshot.score, '962.5');
     expect(results.snapshot.pilots.map((p) => p.place), ['1', '2', '3']);
     expect(results.snapshot.pilots[1].isYou, isTrue);
-    expect(results.snapshot.teams, isEmpty);
+    expect(
+      [
+        for (final t in results.snapshot.teams)
+          (t.place, t.name, t.score, t.isYou),
+      ],
+      [('1', 'Team B', '1,900', false), ('2', 'Team A', '1,862.5', true)],
+    );
   });
 
   test('a lost session asks for the link again', () async {
