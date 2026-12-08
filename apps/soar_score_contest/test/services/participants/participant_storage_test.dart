@@ -32,8 +32,7 @@ void main() {
     expect(normalizeCountry('Narnia'), 'Narnia');
   });
 
-  test('an alias, IOC code, or mixed-case spelling uses the list spelling',
-      () {
+  test('an alias, IOC code, or mixed-case spelling uses the list spelling', () {
     expect(normalizeCountry('usa'), 'United States');
     expect(normalizeCountry('uk'), 'United Kingdom');
     expect(normalizeCountry('GER'), 'Germany');
