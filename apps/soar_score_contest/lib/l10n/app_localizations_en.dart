@@ -6684,6 +6684,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String scoreRetireChoiceHeading(int round) {
+    return 'Retiring from round $round:';
+  }
+
+  @override
   String scoreRetireInstead(int round) {
     return 'Retire from round $round instead';
   }

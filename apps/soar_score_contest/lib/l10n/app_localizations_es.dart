@@ -6753,6 +6753,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String scoreRetireChoiceHeading(int round) {
+    return 'Retirar desde la ronda $round:';
+  }
+
+  @override
   String scoreRetireInstead(int round) {
     return 'Retirar desde la ronda $round en su lugar';
   }

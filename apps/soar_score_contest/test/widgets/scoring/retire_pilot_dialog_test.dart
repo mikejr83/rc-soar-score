@@ -7,14 +7,25 @@ import 'package:soar_score_contest/widgets/scoring/retire_pilot_dialog.dart';
 RetireImpact _impact({int? suggested = 22, int entries = 20}) => RetireImpact(
   pilot: 'Bo Ray',
   fromRound: 1,
-  changes: const [],
+  changes: const [
+    RoundCountChange(ordinal: 1, before: 4, after: 3),
+    RoundCountChange(ordinal: 2, before: 4, after: 3),
+  ],
   keptScores: entries,
   reinstating: false,
   stranded: [
     for (var i = 1; i <= entries; i++)
       StrandedEntry(round: i, group: 1, waiting: i.isEven),
   ],
-  suggestedRound: suggested,
+  alternative: suggested == null
+      ? null
+      : RetireImpact(
+          pilot: 'Bo Ray',
+          fromRound: suggested,
+          changes: const [RoundCountChange(ordinal: 22, before: 4, after: 3)],
+          keptScores: 0,
+          reinstating: false,
+        ),
 );
 
 Future<List<int>> _open(
@@ -59,6 +70,25 @@ Finder get _scrollable => find.descendant(
 );
 
 void main() {
+  testWidgets('each choice shows its own round count changes', (tester) async {
+    await _open(tester, _impact(entries: 1, suggested: 2));
+    // The recommended choice (round 2) and the chosen round (1) each have a
+    // heading followed by their lines.
+    expect(find.text('Retiring from round 2:'), findsOneWidget);
+    expect(find.text('Retiring from round 1:'), findsOneWidget);
+    final recommended = tester.getTopLeft(find.text('Retiring from round 2:'));
+    final chosen = tester.getTopLeft(find.text('Retiring from round 1:'));
+    final own = tester.getTopLeft(
+      find.text('Round 22 counts 3 flights instead of 4.'),
+    );
+    final first = tester.getTopLeft(
+      find.text('Round 1 counts 3 flights instead of 4.'),
+    );
+    expect(own.dy, greaterThan(recommended.dy));
+    expect(own.dy, lessThan(chosen.dy));
+    expect(first.dy, greaterThan(chosen.dy));
+  });
+
   for (final scale in [1.0, 2.0]) {
     testWidgets('a long entry list scrolls to its end at text scale $scale', (
       tester,
@@ -67,7 +97,7 @@ void main() {
       expect(tester.takeException(), isNull);
 
       await tester.scrollUntilVisible(
-        find.textContaining('Retiring from round 22'),
+        find.text('Retiring from round 1:'),
         200,
         scrollable: _scrollable,
       );

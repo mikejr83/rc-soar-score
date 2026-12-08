@@ -1062,7 +1062,7 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
   );
   await journey.step(
     'Round 2: the retire dialog names entries a retirement would leave behind, '
-    'and a waiting entry before a retirement round is marked official',
+    'and an entry before a retirement round stays official',
     () => inContest(() async {
       // The first pilot has entries in every round, so retiring them from
       // round 2 would leave the round 2 and 3 entries in rounds they are
@@ -1078,22 +1078,16 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
       await tapVisible(tester, _key('retire-cancel'));
       await pumpUntilGone(tester, _key('retire-dialog'));
 
-      // Tess retired from round 3: a waiting entry of hers in round 2 is
-      // still marked official by Mark official.
+      // Tess retired from round 3: her round 2 score is before that, so the
+      // row is not retired and the score stays official. (A waiting entry
+      // before a retirement round being adopted by Mark official and Mark all
+      // is covered by scoring_mark_official_test.dart: the journey scores
+      // round 2 whole, so it has no waiting entry there.)
       const retired = 'Tess Valdez';
       await openGroupOf(tester, data, 2, retired);
       final hers = (await rowOf(tester, retired))!;
       expect(hers.retired, isFalse);
-      if (hers.status == RowStatus.submitted) {
-        await tapVisible(tester, _key('score-mark-official-${hers.id.value}'));
-        for (var i = 0; i < 30; i++) {
-          if ((await rowOf(tester, retired))?.status == RowStatus.official) {
-            break;
-          }
-          await tester.pump(const Duration(seconds: 1));
-        }
-      }
-      expect((await rowOf(tester, retired))!.status, RowStatus.official);
+      expect(hers.status, RowStatus.official);
     }),
     timeout: _longStep,
   );

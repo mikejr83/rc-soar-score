@@ -53,12 +53,23 @@ class _RetireDialogState extends State<_RetireDialog> {
     }
   }
 
+  /// The round-count changes of [impact], or that there are none.
+  List<Widget> _effects(AppLocalizations words, RetireImpact impact) {
+    final lines = impact.changeLines;
+    return [
+      if (lines.isEmpty)
+        Text(words.scoreRetireNoChanges)
+      else
+        for (final line in lines) Text(line),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
     final impact = widget.impact;
     final reinstating = impact.reinstating;
-    final lines = impact.changeLines;
+    final alternative = impact.alternative;
     final suggested = impact.suggestedRound;
     return AlertDialog(
       key: const ValueKey('retire-dialog'),
@@ -76,27 +87,26 @@ class _RetireDialogState extends State<_RetireDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              reinstating
-                  ? words.scoreReinstateBody(impact.pilot, impact.fromRound)
-                  : words.scoreRetireBody(impact.pilot, impact.fromRound),
-            ),
-            const SizedBox(height: 12),
-            if (lines.isEmpty)
-              Text(words.scoreRetireNoChanges)
-            else
-              for (final line in lines) Text(line),
-            if (impact.keptScores > 0) ...[
-              const SizedBox(height: 8),
+            if (alternative == null) ...[
               Text(
-                words.scoreRetireKeptScores(
-                  impact.keptScores,
-                  impact.fromRound,
-                ),
+                reinstating
+                    ? words.scoreReinstateBody(impact.pilot, impact.fromRound)
+                    : words.scoreRetireBody(impact.pilot, impact.fromRound),
               ),
+              const SizedBox(height: 12),
+              ..._effects(words, impact),
+              if (impact.keptScores > 0) ...[
+                const SizedBox(height: 8),
+                Text(
+                  words.scoreRetireKeptScores(
+                    impact.keptScores,
+                    impact.fromRound,
+                  ),
+                ),
+              ],
             ],
             if (impact.stranded.isNotEmpty) ...[
-              const SizedBox(height: 12),
+              if (alternative == null) const SizedBox(height: 12),
               Text(
                 words.scoreRetireStranded(impact.pilot, impact.fromRound),
                 key: const ValueKey('retire-stranded'),
@@ -109,10 +119,23 @@ class _RetireDialogState extends State<_RetireDialog> {
                     entry.waiting ? 'waiting' : 'official',
                   ),
                 ),
-              if (suggested != null) ...[
-                const SizedBox(height: 4),
-                Text(words.scoreRetireStrandedHint(suggested)),
-              ],
+            ],
+            if (alternative != null) ...[
+              const SizedBox(height: 12),
+              // What each choice does, so the recommended one is not judged
+              // by the numbers of the other.
+              Text(
+                words.scoreRetireChoiceHeading(alternative.fromRound),
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+              Text(words.scoreRetireStrandedHint(alternative.fromRound)),
+              ..._effects(words, alternative),
+              const SizedBox(height: 12),
+              Text(
+                words.scoreRetireChoiceHeading(impact.fromRound),
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+              ..._effects(words, impact),
             ],
             if (_error != null) ...[
               const SizedBox(height: 12),

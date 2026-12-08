@@ -7925,6 +7925,20 @@
       "it": "Ritira comunque dal turno {round}"
     }
   },
+  "@scoreRetireChoiceHeading": {
+    "description": "Heading of one choice in the retire dialog, followed by what that choice does to the round counts.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Ausscheiden ab Runde {round}:",
+      "es": "Retirar desde la ronda {round}:",
+      "fr": "Retrait à partir du tour {round} :",
+      "it": "Ritiro dal turno {round}:"
+    }
+  },
   "@scoreRetireInstead": {
     "description": "Default button of the retire dialog that retires from the round after the pilot's last entry.",
     "placeholders": {
@@ -13325,6 +13339,7 @@
   "scoreReinstateTitle": "Reinstate {pilot}?",
   "scoreReinstated": "{pilot} reinstated.",
   "scoreRetireAnyway": "Retire from round {round} anyway",
+  "scoreRetireChoiceHeading": "Retiring from round {round}:",
   "scoreRetireInstead": "Retire from round {round} instead",
   "scoreRetireStranded": "{pilot} already has entries from round {round} on, so they would be retired before them:",
   "scoreRetireStrandedEntry": "Round {round}, group {group}: {state, select, waiting{waiting for you} other{official}}",

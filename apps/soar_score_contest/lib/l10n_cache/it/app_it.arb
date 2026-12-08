@@ -7324,6 +7324,21 @@
       "it": "Ritira comunque dal turno {round}"
     }
   },
+  "scoreRetireChoiceHeading": "Ritiro dal turno {round}:",
+  "@scoreRetireChoiceHeading": {
+    "description": "Heading of one choice in the retire dialog, followed by what that choice does to the round counts.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Ausscheiden ab Runde {round}:",
+      "es": "Retirar desde la ronda {round}:",
+      "fr": "Retrait à partir du tour {round} :",
+      "it": "Ritiro dal turno {round}:"
+    }
+  },
   "scoreRetireInstead": "Ritira invece dal turno {round}",
   "@scoreRetireInstead": {
     "description": "Default button of the retire dialog that retires from the round after the pilot's last entry.",

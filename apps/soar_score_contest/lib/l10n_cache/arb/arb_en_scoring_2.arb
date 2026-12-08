@@ -99,5 +99,20 @@
       "fr": "Un retrait à partir du tour {round} conserve toutes les saisies des tours que le pilote a volés.",
       "it": "Il ritiro dal turno {round} conserva ogni inserimento dei turni volati dal pilota."
     }
+  },
+  "scoreRetireChoiceHeading": "Retiring from round {round}:",
+  "@scoreRetireChoiceHeading": {
+    "description": "Heading of one choice in the retire dialog, followed by what that choice does to the round counts.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Ausscheiden ab Runde {round}:",
+      "es": "Retirar desde la ronda {round}:",
+      "fr": "Retrait à partir du tour {round} :",
+      "it": "Ritiro dal turno {round}:"
+    }
   }
 }

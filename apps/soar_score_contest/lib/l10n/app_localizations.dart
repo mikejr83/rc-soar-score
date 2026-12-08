@@ -9838,6 +9838,12 @@ abstract class AppLocalizations {
   /// **'Retire from round {round} anyway'**
   String scoreRetireAnyway(int round);
 
+  /// Heading of one choice in the retire dialog, followed by what that choice does to the round counts.
+  ///
+  /// In en, this message translates to:
+  /// **'Retiring from round {round}:'**
+  String scoreRetireChoiceHeading(int round);
+
   /// Default button of the retire dialog that retires from the round after the pilot's last entry.
   ///
   /// In en, this message translates to:

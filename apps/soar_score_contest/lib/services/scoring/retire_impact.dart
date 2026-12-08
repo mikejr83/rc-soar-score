@@ -1,3 +1,5 @@
+import 'dart:math' show max;
+
 import 'package:soar_score_core/soar_score_core.dart';
 
 import 'scoring_page_data.dart';
@@ -44,7 +46,7 @@ class RetireImpact {
     required this.keptScores,
     required this.reinstating,
     this.stranded = const [],
-    this.suggestedRound,
+    this.alternative,
   });
 
   /// The impact of retiring the pilot of [row] from [fromRound] on.
@@ -69,10 +71,13 @@ class RetireImpact {
     ScoringRow row,
     int fromRound, {
     required bool reinstating,
+    bool withAlternative = true,
   }) {
     final changes = <RoundCountChange>[];
     var kept = 0;
-    final entryRounds = <int>[];
+    // The last round any entry is in, by the round it is scheduled in (where
+    // the page closes it for a retired pilot) or credited to (rule R).
+    var lastEntryRound = 0;
     final stranded = <StrandedEntry>[];
     final ordinalById = {for (final r in data.rounds) r.id: r.ordinal};
     for (final round in data.rounds) {
@@ -84,8 +89,9 @@ class RetireImpact {
           }
           final credited =
               ordinalById[r.assignment.creditedRoundId] ?? round.ordinal;
-          entryRounds.add(credited);
-          if (!reinstating && credited >= fromRound) {
+          final last = max(credited, round.ordinal);
+          if (last > lastEntryRound) lastEntryRound = last;
+          if (!reinstating && last >= fromRound) {
             stranded.add(
               StrandedEntry(
                 round: round.ordinal,
@@ -97,7 +103,7 @@ class RetireImpact {
         }
       }
     }
-    final suggested = PilotRetirementRule.roundAfterLastEntry(entryRounds);
+    final suggested = PilotRetirementRule.roundAfterLastEntry([lastEntryRound]);
     for (final round in data.rounds) {
       if (round.ordinal < fromRound) continue;
       final rows = [
@@ -139,8 +145,17 @@ class RetireImpact {
       reinstating: reinstating,
       stranded: stranded,
       // Retiring after the last round is not possible: no round is left.
-      suggestedRound: stranded.isNotEmpty && suggested <= data.rounds.length
-          ? suggested
+      alternative:
+          withAlternative &&
+              stranded.isNotEmpty &&
+              suggested <= data.rounds.length
+          ? RetireImpact._of(
+              data,
+              row,
+              suggested,
+              reinstating: false,
+              withAlternative: false,
+            )
           : null,
     );
   }
@@ -158,9 +173,13 @@ class RetireImpact {
   /// retire the pilot after them. Empty when the choice is fine.
   final List<StrandedEntry> stranded;
 
-  /// Rule R's round (the round after the pilot's last entry) when the choice
-  /// strands entries and a round is left to retire from, else null.
-  final int? suggestedRound;
+  /// The impact of retiring from rule R's round (the round after the pilot's
+  /// last entry) instead, when this choice strands entries and a round is
+  /// left to retire from, else null.
+  final RetireImpact? alternative;
+
+  /// Rule R's round, or null when there is no alternative.
+  int? get suggestedRound => alternative?.fromRound;
 
   /// "Round 3 counts 5 flights instead of 6."
   List<String> get changeLines => [
