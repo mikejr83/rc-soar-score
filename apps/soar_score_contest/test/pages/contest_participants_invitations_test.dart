@@ -919,5 +919,47 @@ void main() {
       expect(menuItem(tester, 'invitations-copy').onPressed, isNull);
       expect(source.regenerated, isEmpty);
     });
+
+    for (final status in [401, 403]) {
+      testWidgets('a $status on the retry keeps the doubt and the id', (
+        tester,
+      ) async {
+        captureClipboard(tester);
+        final source = FakePilotInvitationSource(
+          links: {id: 'https://x.test/$id'},
+        )..loseNextRegenerateAnswer = true;
+        PilotInvitationSources.current = source;
+        await pumpParticipantsPage(tester, ParticipantsServer());
+        await tester.tap(_check(1));
+        await tester.pumpAndSettle();
+        await confirmRegenerate(tester);
+        expect(find.textContaining('may already have been replaced'), findsOne);
+
+        // The retry is refused before it reaches the service.
+        source.refuseNextRegenerateStatus = status;
+        await confirmRegenerate(tester);
+        expect(find.textContaining('old link still works'), findsNothing);
+        expect(find.textContaining('may already have been replaced'), findsOne);
+        await _openMenu(tester);
+        expect(menuItem(tester, 'invitations-copy').onPressed, isNull);
+        expect(menuItem(tester, 'invitations-send').onPressed, isNull);
+
+        // Authorization recovers: the same id is replayed, one replacement.
+        await tester.tap(find.byKey(const ValueKey('invitations-regenerate')));
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey('invitations-regenerate-confirm')),
+        );
+        await tester.pumpAndSettle();
+        expect(source.requestIds, hasLength(2));
+        expect(source.requestIds.first, source.requestIds.last);
+        expect(source.regenerated, hasLength(1));
+        expect(source.sent, isEmpty);
+        await _openMenu(tester);
+        await tester.tap(find.byKey(const ValueKey('invitations-copy')));
+        await tester.pumpAndSettle();
+        expect(copiedText, 'https://x.test/$id/2');
+      });
+    }
   });
 }

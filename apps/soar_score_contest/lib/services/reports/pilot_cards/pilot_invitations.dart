@@ -536,6 +536,9 @@ class PilotInvitationSession extends ChangeNotifier {
     if (sending) {
       return RegenerateOutcome.rejected;
     }
+    // A retry of an ask whose answer was lost: the first ask may have
+    // committed, so nothing the retry is told can clear the doubt.
+    final retrying = _regenerateIds.containsKey(participation.value);
     final requestId = _regenerateIds[participation.value] ?? Id.create().value;
     _set(InvitationPhase.sending);
     final String link;
@@ -565,7 +568,10 @@ class PilotInvitationSession extends ChangeNotifier {
           error.statusCode < 500 &&
           error.statusCode != 408 &&
           error.statusCode != 429;
-      if (refused) {
+      // A refusal of the first ask means nothing changed. A refusal of a
+      // retry (a sign-in that expired, say) says nothing about the first
+      // ask, so the id and the doubt stay until a retry gets through.
+      if (refused && !retrying) {
         _regenerateIds.remove(participation.value);
       } else {
         _regenerateIds[participation.value] = requestId;
@@ -577,7 +583,9 @@ class PilotInvitationSession extends ChangeNotifier {
               : InvitationPhase.idle,
         );
       }
-      return refused ? RegenerateOutcome.rejected : RegenerateOutcome.uncertain;
+      return refused && !retrying
+          ? RegenerateOutcome.rejected
+          : RegenerateOutcome.uncertain;
     }
     _regenerateIds.remove(participation.value);
     _stale.remove(participation.value);

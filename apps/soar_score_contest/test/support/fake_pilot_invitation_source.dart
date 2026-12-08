@@ -84,6 +84,17 @@ class FakePilotInvitationSource implements PilotInvitationSource {
     Id participation,
     String requestId,
   ) async {
+    if (refuseNextRegenerateStatus != null) {
+      // Refused before the service: nothing is applied or replayed.
+      final status = refuseNextRegenerateStatus!;
+      refuseNextRegenerateStatus = null;
+      throw ApiHttpError(
+        'refused',
+        statusCode: status,
+        body: '',
+        requestUri: Uri.parse('https://x.test/regenerate'),
+      );
+    }
     if (failRegenerate) {
       // The server refuses: nothing changed.
       throw ApiHttpError(
@@ -142,6 +153,9 @@ class FakePilotInvitationSource implements PilotInvitationSource {
   /// other client left a new link or ended the invitation.
   bool conflictNextRegenerate = false;
   bool conflictLeavesLink = true;
+
+  /// The next regenerate is refused with this status before it is applied.
+  int? refuseNextRegenerateStatus;
 
   /// Reads fail while this is set (a failed read-back after a mutation).
   bool failReads = false;
