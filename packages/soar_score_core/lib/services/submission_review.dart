@@ -396,14 +396,36 @@ class SubmissionReview {
     final found = attemptId == null
         ? null
         : await tx.findEntity('ScoreAttempt', attemptId);
-    // A stored payload is not trusted to stay inside the contest: one that
-    // names another contest, or an attempt of another contest, gives no
-    // values and no attribution.
+    // A stored payload is trusted only once a source entity of this contest
+    // is resolved: a same-contest attempt, or a same-contest placeholder (or
+    // a placeholder-shaped payload of this contest). A payload that names
+    // another contest, a foreign or unknown placeholder, or a foreign
+    // attempt, or that names no source at all, gives no values and no
+    // attribution.
     final ownContest = contestId.value;
+    final attemptVerified = found != null && found['contest_id'] == ownContest;
+    final placeholderId = _id(payload['score_placeholder_id']);
+    var placeholderVerified = false;
+    var placeholderRejected = false;
+    if (payload.containsKey('assignment_id') &&
+        payload.containsKey('contest_participation_id')) {
+      placeholderVerified = payload['contest_id'] == ownContest;
+      placeholderRejected = !placeholderVerified;
+    } else if (placeholderId != null) {
+      final placeholder = await tx.findEntity(
+        'ScorePlaceholder',
+        placeholderId,
+      );
+      placeholderVerified =
+          placeholder != null && placeholder['contest_id'] == ownContest;
+      placeholderRejected = !placeholderVerified;
+    }
     final outOfScope =
         (payload['contest_id'] != null &&
             payload['contest_id'] != ownContest) ||
-        (found != null && found['contest_id'] != ownContest);
+        (found != null && !attemptVerified) ||
+        placeholderRejected ||
+        !(attemptVerified || placeholderVerified);
     final attempt = outOfScope ? null : found;
     Map<String, Object?>? components;
     final direct = payload['components'];

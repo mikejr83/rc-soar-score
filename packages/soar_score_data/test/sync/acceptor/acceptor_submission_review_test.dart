@@ -291,11 +291,19 @@ void _tests(Backend backend) {
       outcome: core.MutationOutcome.accepted,
     );
 
+    /// A placeholder of the contest under review, or of another contest.
+    Future<core.Id> placeholderOf({bool foreign = false}) async =>
+        (await harness.server.stores.of('ScorePlaceholder').all())
+            .cast<core.ScorePlaceholder>()
+            .firstWhere((p) => (p.contestId == contestId) != foreign)
+            .id;
+
     Future<core.Id> keep({
       required List<core.MutationRecord> mutations,
       core.Id? acceptedAttempt,
       core.Id? competingAttempt,
     }) async {
+      final source = await placeholderOf();
       final conflict = core.ConflictRecord(
         id: core.Id.create(),
         contestId: contestId,
@@ -309,12 +317,14 @@ void _tests(Backend backend) {
         createdAt: DateTime.utc(2026, 10, 14, 11),
         acceptedPayload: {
           'id': scoreB.value,
+          'score_placeholder_id': source.value,
           'score_attempt_id': ?acceptedAttempt?.value,
           'score_revision': 3,
           'components': {'time_flown': 540},
         },
         competingPayload: {
           'id': scoreA.value,
+          'score_placeholder_id': source.value,
           'score_attempt_id': ?competingAttempt?.value,
           'score_revision': 3,
           'components': {'time_flown': 500},
@@ -638,11 +648,13 @@ void _tests(Backend backend) {
           await keepPayloads(
             {
               'contest_id': contestId.value,
+              'score_placeholder_id': (await placeholderOf()).value,
               'components': {'time_flown': 540},
               'score_revision': 4,
             },
             {
               'contest_id': contestId.value,
+              'score_placeholder_id': (await placeholderOf()).value,
               'components': {'time_flown': 500},
             },
           ),
@@ -653,6 +665,55 @@ void _tests(Backend backend) {
         expect(seen.competing.components, {'time_flown': 500});
       },
     );
+
+    test('direct components with no source entity are not trusted', () async {
+      final seen = await read(
+        await keepPayloads(
+          {
+            'contest_id': contestId.value,
+            'components': {'time_flown': 540},
+            'score_revision': 4,
+          },
+          {
+            'components': {'time_flown': 500},
+            'score_revision': 4,
+            'score_attempt_id': core.Id.create().value,
+          },
+        ),
+      );
+
+      for (final side in [seen.accepted, seen.competing]) {
+        expect(side.components, isNull);
+        expect(side.scoreRevision, isNull);
+        expect(side.actorParticipationId, isNull);
+        expect(side.actorName, isNull);
+      }
+    });
+
+    test("a placeholder of another contest is not trusted even when the "
+        'payload names this contest', () async {
+      await foreignAttempt();
+      final seen = await read(
+        await keepPayloads(
+          {
+            'contest_id': contestId.value,
+            'score_placeholder_id': (await placeholderOf(foreign: true)).value,
+            'components': {'time_flown': 540},
+            'score_revision': 4,
+          },
+          {
+            'score_placeholder_id': (await placeholderOf(foreign: true)).value,
+            'components': {'time_flown': 500},
+          },
+        ),
+      );
+
+      for (final side in [seen.accepted, seen.competing]) {
+        expect(side.components, isNull);
+        expect(side.scoreRevision, isNull);
+        expect(side.actorParticipationId, isNull);
+      }
+    });
 
     test('an attempt of this contest still supplies its components', () async {
       final own = (await harness.server.stores.of('ScoreAttempt').all())

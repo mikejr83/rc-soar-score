@@ -211,6 +211,12 @@ void _tests(SliceBackend backend) {
   });
 
   test('a kept submission is listed, acknowledged once and stays', () async {
+    final sourcePlaceholder = (await _placeholder(
+      repository,
+      assignments,
+      rounds,
+      1,
+    )).id;
     final record = core.ConflictRecord(
       id: core.Id.create(),
       contestId: core.Id.parse(_contestId),
@@ -221,8 +227,12 @@ void _tests(SliceBackend backend) {
       requiresAction: false,
       resolution: core.ConflictResolution.automatic,
       createdAt: DateTime.utc(2026, 10, 17, 15),
-      acceptedPayload: {'components': _goodScore},
+      acceptedPayload: {
+        'score_placeholder_id': sourcePlaceholder.value,
+        'components': _goodScore,
+      },
       competingPayload: {
+        'score_placeholder_id': sourcePlaceholder.value,
         'components': {..._goodScore, 'time_flown': 500},
       },
     );
