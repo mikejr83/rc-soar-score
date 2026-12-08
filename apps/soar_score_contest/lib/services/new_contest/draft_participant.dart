@@ -78,14 +78,16 @@ class DraftParticipant implements ParticipantRow {
   );
 
   DraftParticipant copyWith({
+    String? name,
+    String? email,
     Role? role,
     String? classification,
     String? team,
     List<ModelEntry>? models,
   }) => DraftParticipant(
     profileId: profileId,
-    name: name,
-    email: email,
+    name: name ?? this.name,
+    email: email ?? this.email,
     emailVisible: emailVisible,
     source: source,
     roleId: role?.id ?? roleId,

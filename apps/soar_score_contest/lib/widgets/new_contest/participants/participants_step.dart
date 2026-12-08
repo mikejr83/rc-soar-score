@@ -247,6 +247,14 @@ class _ParticipantsStepState extends State<ParticipantsStep> {
       final linked = await updates.entryIdForProfile(profile.id) != null;
       final updated = await updates.apply(profile, match, linked: linked);
       if (!mounted) return;
+      // The draft holds its own copy of the name and email; refresh it so
+      // the table and the created contest show the updated details.
+      _update(
+        participant.copyWith(
+          name: '${updated.firstName} ${updated.lastName}',
+          email: updated.email,
+        ),
+      );
       setState(() {
         _profiles = [
           for (final p in _profiles ?? const <ParticipantProfile>[])

@@ -27,10 +27,15 @@ const _localId = '019c0000-0000-7000-8000-0000000000c1';
 const _remoteId = '019c0000-0000-7000-8000-0000000000c2';
 const _entryId = '019c0000-0000-7000-8000-0000000000a1';
 
-Map<String, Object?> _match({String? city, String? fai, String? club}) => {
+Map<String, Object?> _match({
+  String? city,
+  String? fai,
+  String? club,
+  String? last,
+}) => {
   'entry_id': _entryId,
   'first_name': 'Dana',
-  'last_name': 'Remote',
+  'last_name': last ?? 'Remote',
   'club': club ?? 'Soar Club',
   'fai_number': fai ?? 'F1234',
   'national_org_id': null,
@@ -373,6 +378,37 @@ void main() {
     // The profile keeps its own email, never the entry's.
     expect(body['email'], 'dana@club.org');
     expect(_banner(), findsNothing);
+  });
+
+  testWidgets('using the directory details refreshes the draft participant, '
+      'not only the profile', (tester) async {
+    final l10n = AppLocalizationsEn();
+    final remote = _profile(_remoteId, 'Dana', 'Remote');
+    final updates = FakeUpdates(
+      checkResult: DirectoryCheckResult.updated(_dto(_match(last: 'Renamed'))),
+    );
+    final draft = _draftAtStep4([DraftParticipant.fromProfile(remote)]);
+    final store = ContestDraftStore();
+    await store.update(draft);
+    ContestDraft current = draft;
+    await pumpStep(
+      tester,
+      profiles: [remote],
+      draft: draft,
+      onChanged: (d) {
+        current = d;
+        store.update(d);
+      },
+      updates: updates,
+    );
+
+    await tester.tap(
+      _bannerLink(l10n.directoryUsePilotDetailsOf('Dana Remote')),
+    );
+    await tester.pumpAndSettle();
+
+    expect(current.participants.single.name, 'Dana Renamed');
+    expect(current.participants.single.email, 'dana@club.org');
   });
 
   testWidgets('a rate-limited check shows the rate-limit line beside the '
