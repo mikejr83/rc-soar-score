@@ -49,14 +49,10 @@ Future<ParticipantTeamOverviewDto?> participantTeamOverview(
       p.assignmentId: p,
   };
   // Every group of the matrix, empty ones too, so the order is the matrix's.
-  final currentRounds = {for (final round in rounds) round.id: round.ordinal};
-  final groups = [
-    for (final group in await repository.roundGroupRepository.listForContest(
-      access.contestId,
-    ))
-      if (currentRounds[group.roundId] case final ordinal?)
-        (ordinal, group.groupNumber),
-  ];
+  final groups = teamOverviewGroups(
+    rounds,
+    await repository.roundGroupRepository.listForContest(access.contestId),
+  );
   final claims = await ReflightClaims.load(repository, access.contestId);
   final slots = <TeamOverviewSlot>[];
   for (final round in rounds) {

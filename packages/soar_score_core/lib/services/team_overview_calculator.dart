@@ -1,6 +1,8 @@
 import '../enums/assignment_type.dart';
 import '../models/id.dart';
 import '../models/matrix/matrix_assignment.dart';
+import '../models/matrix/round.dart';
+import '../models/matrix/round_group.dart';
 import 'reflight_claims.dart';
 
 /// Where a pilot of the helper's team stands in the running order. Just
@@ -300,5 +302,23 @@ List<TeamOverviewSlot> teamOverviewSlots({
           pilotId: assignment.contestParticipationId,
           hasScore: hasScore(assignment),
         ),
+  ];
+}
+
+/// The regular groups of [rounds] as (round, group), empty ones included.
+///
+/// A re-flight group is stored after the regular groups of its round
+/// (`groupNumber` above `groupCount`); the rule ignores them, so they are
+/// left out, or an empty one would sit in the walk between rounds.
+List<(int, int)> teamOverviewGroups(
+  Iterable<Round> rounds,
+  Iterable<RoundGroup> groups,
+) {
+  final byId = {for (final round in rounds) round.id: round};
+  return [
+    for (final group in groups)
+      if (byId[group.roundId] case final round?
+          when group.groupNumber <= round.groupCount)
+        (round.ordinal, group.groupNumber),
   ];
 }

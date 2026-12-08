@@ -388,4 +388,60 @@ void main() {
       expect(slots.single.group, 2);
     });
   });
+
+  group('teamOverviewGroups', () {
+    final contest = Id.create();
+    final revision = Id.create();
+    Round round(int ordinal, int groupCount) => Round(
+      id: Id.create(),
+      contestId: contest,
+      matrixRevisionId: revision,
+      ordinal: ordinal,
+      groupCount: groupCount,
+    );
+    RoundGroup group(Round round, int number) => RoundGroup(
+      id: Id.create(),
+      contestId: contest,
+      roundId: round.id,
+      groupNumber: number,
+    );
+
+    test(
+      'a re-flight group after the last regular group is not in the walk',
+      () {
+        final r1 = round(1, 2);
+        final r2 = round(2, 2);
+        // Round 1 has regular groups 1-2 and an empty re-flight group 3.
+        final all = [
+          group(r1, 1),
+          group(r1, 2),
+          group(r1, 3),
+          group(r2, 1),
+          group(r2, 2),
+        ];
+        final groups = teamOverviewGroups([r1, r2], all);
+        expect(groups, [(1, 1), (1, 2), (2, 1), (2, 2)]);
+        // Round 1 is scored; Rob is first in round 2: Up now, as the
+        // re-flight group is not between them.
+        final result = calculateTeamOverview(
+          slots: slots(
+            {
+              rob: [(2, 1)],
+              other: [(1, 1), (1, 2), (2, 1)],
+            },
+            scoredPilots: {(other, 1, 1), (other, 1, 2)},
+          ),
+          groups: groups,
+          team: [TeamOverviewPilotInput(pilotId: rob)],
+        );
+        expect(of(result, rob).indicator, TeamPilotIndicator.upNow);
+      },
+    );
+
+    test('empty regular groups are kept', () {
+      final r1 = round(1, 3);
+      final groups = teamOverviewGroups([r1], [group(r1, 1), group(r1, 2)]);
+      expect(groups, [(1, 1), (1, 2)]);
+    });
+  });
 }
