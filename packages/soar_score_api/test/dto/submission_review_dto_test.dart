@@ -46,4 +46,47 @@ void main() {
     expect(back.competing.actorName, 'Pat Lee');
     expect(back.acknowledgedAt, isNull);
   });
+
+  group('a waiting submission', () {
+    WaitingSubmission waiting({Id? invitation}) => WaitingSubmission(
+      attemptId: Id.create(),
+      assignmentId: Id.create(),
+      roundId: Id.create(),
+      round: 1,
+      group: 1,
+      subjectParticipationId: Id.create(),
+      subjectName: 'Pat Lee',
+      state: ScorePlaceholderState.submitted,
+      authority: Authority.helper,
+      actorId: Id.create(),
+      enteredAt: DateTime.utc(2026, 10, 14, 9),
+      components: const {'time_flown': 540},
+      invitationId: invitation,
+    );
+
+    test('keeps the invitation it came through', () {
+      final invitation = Id.create();
+      final json = WaitingSubmissionDto.from(waiting(invitation: invitation))
+          .toJson();
+
+      expect(json['invitation_id'], invitation.value);
+      expect(
+        WaitingSubmissionDto.fromJson(Map<String, dynamic>.from(json))
+            .invitationId,
+        invitation,
+      );
+    });
+
+    test('has a null invitation when it came through none', () {
+      final json = WaitingSubmissionDto.from(waiting()).toJson();
+
+      expect(json.containsKey('invitation_id'), isTrue);
+      expect(json['invitation_id'], isNull);
+      expect(
+        WaitingSubmissionDto.fromJson(Map<String, dynamic>.from(json))
+            .invitationId,
+        isNull,
+      );
+    });
+  });
 }

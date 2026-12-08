@@ -31,6 +31,7 @@ class WaitingSubmissionDto {
     this.actorParticipationId,
     this.actorName,
     this.sourceDevice,
+    this.invitationId,
   });
 
   factory WaitingSubmissionDto.from(WaitingSubmission s) =>
@@ -50,6 +51,7 @@ class WaitingSubmissionDto {
         enteredAt: s.enteredAt,
         components: s.components,
         sourceDevice: s.sourceDevice,
+        invitationId: s.invitationId,
       );
 
   factory WaitingSubmissionDto.fromJson(Map<String, dynamic> json) =>
@@ -70,6 +72,10 @@ class WaitingSubmissionDto {
   final DateTime enteredAt;
   final Map<String, Object?> components;
   final String? sourceDevice;
+
+  /// The opaque id of the invitation the entry came through, or `null` for an
+  /// entry made without one. Never a credential.
+  final Id? invitationId;
 
   Map<String, dynamic> toJson() => _$WaitingSubmissionDtoToJson(this);
 }

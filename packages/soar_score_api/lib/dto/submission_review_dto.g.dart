@@ -61,6 +61,13 @@ WaitingSubmissionDto _$WaitingSubmissionDtoFromJson(
       ),
       actorName: $checkedConvert('actor_name', (v) => v as String?),
       sourceDevice: $checkedConvert('source_device', (v) => v as String?),
+      invitationId: $checkedConvert(
+        'invitation_id',
+        (v) => _$JsonConverterFromJson<String, Id>(
+          v,
+          const IdConverter().fromJson,
+        ),
+      ),
     );
     return val;
   },
@@ -75,6 +82,7 @@ WaitingSubmissionDto _$WaitingSubmissionDtoFromJson(
     'actorParticipationId': 'actor_participation_id',
     'actorName': 'actor_name',
     'sourceDevice': 'source_device',
+    'invitationId': 'invitation_id',
   },
 );
 
@@ -101,6 +109,10 @@ Map<String, dynamic> _$WaitingSubmissionDtoToJson(
   'entered_at': const UtcTimestampConverter().toJson(instance.enteredAt),
   'components': instance.components,
   'source_device': instance.sourceDevice,
+  'invitation_id': _$JsonConverterToJson<String, Id>(
+    instance.invitationId,
+    const IdConverter().toJson,
+  ),
 };
 
 const _$ScorePlaceholderStateEnumMap = {

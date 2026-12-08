@@ -44,6 +44,7 @@ void _tests(SliceBackend backend) {
   late core.InvitationService service;
   late Handler handler;
   late String token;
+  late core.Id invitationId;
   late int matrixRevision;
   late List<Map<String, Object?>> rounds;
   late List<Map<String, Object?>> assignments;
@@ -139,6 +140,7 @@ void _tests(SliceBackend backend) {
       issuedBy: api.director,
       clientMutationId: 'issue-1',
     );
+    invitationId = issued.invitation.id;
     token = (await service.resolve(issued.credential)).sessionToken;
   });
   tearDown(() => api.close());
@@ -187,6 +189,11 @@ void _tests(SliceBackend backend) {
       expect(entry['state'], 'Submitted');
       expect(entry['entered_at'], isNotNull);
       expect(entry['components'], _goodScore);
+      expect(entry['invitation_id'], invitationId.value);
+      for (final key in entry.keys) {
+        expect(key, isNot(contains('credential')));
+        expect(key, isNot(contains('token')));
+      }
     },
   );
 
