@@ -55,6 +55,23 @@ class ScoreAttemptRepository extends DriftRepository
   }
 
   @override
+  Future<Map<core.Id, core.ScoreAttempt>> latestForPlaceholdersInContest(
+    core.Id contestId,
+    Iterable<core.Id> scorePlaceholderIds,
+  ) async {
+    final attempts = await _store.whereIdIn(
+      'score_placeholder_id',
+      scorePlaceholderIds,
+    );
+    // Ids are time-ordered (UUIDv7), as in listForPlaceholder.
+    attempts.sort((a, b) => a.id.value.compareTo(b.id.value));
+    return {
+      for (final attempt in attempts)
+        if (attempt.contestId == contestId) attempt.scorePlaceholderId: attempt,
+    };
+  }
+
+  @override
   Future<Map<core.Id, core.ScoreAttempt>> findByIds(
     Iterable<core.Id> ids,
   ) async => {

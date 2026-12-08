@@ -1012,11 +1012,32 @@ void _tests(Backend backend) {
         'omits an attempt of another contest named for a local placeholder',
         () async {
           final other = await foreignAttempt();
-          final own = (await ownPlaceholders()).first;
+          final template = await templateAttempt();
+          final own = (await ownPlaceholders()).firstWhere(
+            (p) => p.id != template.scorePlaceholderId,
+          );
           await write(own, {'state': 'Submitted'});
           await attemptFor(own.id, contest: other.contestId);
 
           expect(await waiting(), isEmpty);
+        },
+      );
+
+      test(
+        'keeps a valid attempt a newer foreign attempt would shadow',
+        () async {
+          final other = await foreignAttempt();
+          final template = await templateAttempt();
+          final own = (await ownPlaceholders()).firstWhere(
+            (p) => p.id == template.scorePlaceholderId,
+          );
+          await write(own, {'state': 'Submitted'});
+          await attemptFor(own.id, contest: other.contestId);
+
+          final list = await waiting();
+
+          expect(list.single.attemptId, template.id);
+          expect(list.single.components, template.rawComponents);
         },
       );
 

@@ -29,6 +29,14 @@ abstract interface class ScoreAttemptRepository {
     Iterable<Id> scorePlaceholderIds,
   );
 
+  /// Like [latestForPlaceholders], but only attempts of [contestId] count: an
+  /// attempt of another contest that names one of the placeholders never
+  /// shadows the contest's own newest attempt or enters the result.
+  Future<Map<Id, ScoreAttempt>> latestForPlaceholdersInContest(
+    Id contestId,
+    Iterable<Id> scorePlaceholderIds,
+  );
+
   /// The attempts with the given [ids], by id, in one read. Unknown ids are
   /// left out.
   Future<Map<Id, ScoreAttempt>> findByIds(Iterable<Id> ids);

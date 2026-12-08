@@ -255,6 +255,26 @@ void _tests(Backend backend) {
       expect(byId[older.id], older);
     });
 
+    test(
+      'latestForPlaceholdersInContest ignores other contests\' attempts',
+      () async {
+        final own = attemptAt(open);
+        await repo.append(own, metadata: metadata());
+
+        final inContest = await repo.latestForPlaceholdersInContest(
+          own.contestId,
+          [open.id],
+        );
+        final elsewhere = await repo.latestForPlaceholdersInContest(
+          core.Id.create(),
+          [open.id],
+        );
+
+        expect(inContest[open.id], own);
+        expect(elsewhere, isEmpty);
+      },
+    );
+
     test('latestForPlaceholder is null without attempts', () async {
       expect(await repo.latestForPlaceholder(open.id), isNull);
       expect(await repo.listForPlaceholder(open.id), isEmpty);

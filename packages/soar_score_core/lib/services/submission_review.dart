@@ -199,8 +199,12 @@ class SubmissionReview {
           placeholder.assignmentId: placeholder,
     };
     if (placeholders.isEmpty) return const [];
+    // Only this contest's own attempts are read, so a stray attempt of
+    // another contest can neither be listed nor hide a valid one.
     final attempts = await _repository.scoreAttemptRepository
-        .latestForPlaceholders([for (final p in placeholders.values) p.id]);
+        .latestForPlaceholdersInContest(contestId, [
+          for (final p in placeholders.values) p.id,
+        ]);
     final rounds =
         (await _repository.roundRepository.listForContest(contestId))
             .where((round) => round.isCurrent)
@@ -214,7 +218,8 @@ class SubmissionReview {
         final placeholder = placeholders[assignment.id];
         final attempt = placeholder == null ? null : attempts[placeholder.id];
         if (placeholder == null || attempt == null) continue;
-        // Only a complete, same-contest source is listed: the attempt and
+        // Defensive read validation, the same invariant as `_resolveSource`:
+        // only a complete, same-contest source is listed: the attempt and
         // placeholder belong to this contest and to each other, and the
         // assignment and participation are the contest's own.
         if (placeholder.contestId != contestId ||
