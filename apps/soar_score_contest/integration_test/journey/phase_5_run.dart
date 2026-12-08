@@ -1092,7 +1092,7 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
   );
   await journey.step(
     'Round 2: the retire dialog names entries a retirement would leave behind, '
-    'and an entry before a retirement round stays official',
+    'and a waiting entry before a retirement round is marked official',
     () => inContest(() async {
       // The first pilot has entries in every round, so retiring them from
       // round 2 would leave the round 2 and 3 entries in rounds they are
