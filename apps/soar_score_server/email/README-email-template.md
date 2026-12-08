@@ -128,7 +128,9 @@ The mailer must HTML-escape every value before it fills it in. The template does
 | `{{link}}`         | VML button `href`, HTML button `href`, fallback URL text | Full `https` URL, always present. It is secret, so it appears nowhere else: not in alt text, comments, tracking or hidden fields.                                                                                                                 |
 | `{{logoUrl}}`      | Header band `<img src>`                                  | The hosted compact dark lockup, `https://rcsoarscore.com/brand/rc-soar-score-lockup-dark-compact-480.png` (480 × 118px, 13 KB, transparent). It is the same for every email.                                                                      |
 
-The subject (`Your scoring link for {{contestName}}`, with `[TEST] ` in redirect mode), the From address and the absence of a Reply-To are message headers set by the mailer. They are not part of these files.
+The subject (`Your scoring link for {{contestName}}`, or `Your helper link for {{contestName}}` for a helper, with `[TEST] ` in redirect mode), the From address and the absence of a Reply-To are message headers set by the mailer. They are not part of these files.
+
+A helper's invitation uses the same files. Four values change with the recipient: `{{subject}}` (the `<title>`), `{{preheader}}`, `{{enteredIn}}` ("You are entered in" or "You are a helper in") and `{{linkIntro}}` (the sentence before the button). The mailer fills them, so the English for a pilot is unchanged.
 
 ## Visible strings (for translation, #1028)
 

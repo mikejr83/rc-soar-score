@@ -97,6 +97,33 @@ void main() {
     expect(canHaveInvitation(participation(role: RoleType.nonFlier)), isFalse);
   });
 
+  test('a helper is offered an invitation only with teams on and a team', () {
+    ContestParticipation of({required bool helper, bool pilot = false}) =>
+        ContestParticipation(
+          id: lee,
+          contestId: contest,
+          participantProfileId: lee,
+          roleId: helper ? SystemRoles.helperId : SystemRoles.pilotId,
+          roleName: helper ? 'Helper' : 'Pilot',
+          roleType: pilot ? RoleType.pilot : RoleType.nonFlier,
+          scoringUuid: ScoringUuid.create(),
+        );
+    bool offered(
+      ContestParticipation p, {
+      required bool teams,
+      required bool team,
+    }) => canHaveListInvitation(p, teamsEnabled: teams, hasTeam: team);
+    final helper = of(helper: true);
+    expect(offered(helper, teams: true, team: true), isTrue);
+    expect(offered(helper, teams: true, team: false), isFalse);
+    expect(offered(helper, teams: false, team: true), isFalse);
+    expect(
+      offered(of(helper: false, pilot: true), teams: false, team: false),
+      isTrue,
+    );
+    expect(offered(of(helper: false), teams: true, team: true), isFalse);
+  });
+
   test('a contest the server does not have is not synchronized', () async {
     final read = await source.read(
       clientFor((_) => error(404, 'not_found')),

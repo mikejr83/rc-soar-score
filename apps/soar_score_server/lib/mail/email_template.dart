@@ -66,6 +66,10 @@ class InvitationTemplates {
     'dateLine',
     'link',
     'logoUrl',
+    'subject',
+    'preheader',
+    'enteredIn',
+    'linkIntro',
   };
 
   static const htmlFile = 'invitation-email.html';

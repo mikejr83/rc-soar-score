@@ -21,7 +21,7 @@ class SesInvitationMailer implements InvitationMailer {
       MailMessage(
         to: [mail.to],
         replyTo: const [],
-        subject: 'Your scoring link for ${mail.contestName}',
+        subject: invitationSubject(mail),
         text: invitationMailText(mail, _templates),
         html: invitationMailHtml(mail, _templates),
       ),
@@ -57,9 +57,25 @@ String invitationMailText(InvitationMail mail, InvitationTemplates templates) =>
 String invitationMailHtml(InvitationMail mail, InvitationTemplates templates) =>
     templates.html.fill(_values(mail), escape: escapeHtml);
 
+/// The subject line: a helper's mail says whose scores the link is for.
+String invitationSubject(InvitationMail mail) => mail.helper
+    ? 'Your helper link for ${mail.contestName}'
+    : 'Your scoring link for ${mail.contestName}';
+
 Map<String, String> _values(InvitationMail mail) {
   final dates = invitationDateLine(mail);
+  final name = mail.contestName.trim();
   return {
+    'subject': invitationSubject(mail),
+    'preheader': mail.helper
+        ? 'Your personal link to enter and review scores for the pilots on '
+              'your team in $name.'
+        : 'Your personal link to enter and review your scores for $name.',
+    'enteredIn': mail.helper ? 'You are a helper in' : 'You are entered in',
+    'linkIntro': mail.helper
+        ? 'Use this personal link to enter and review scores for the pilots '
+              'on your team:'
+        : 'Use this personal link to enter and review your scores:',
     'contestName': mail.contestName.trim(),
     'pilotName': mail.pilotName.trim(),
     'locationLine': mail.location.isEmpty

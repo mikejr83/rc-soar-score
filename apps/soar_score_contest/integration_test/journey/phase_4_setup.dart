@@ -565,7 +565,106 @@ Future<void> runSetupPhase(Journey journey, JourneyContext data) async {
           await tapVisible(tester, find.text('Copy invitation URL'));
           await pumpUntilFound(tester, find.textContaining('copied'));
           expect(stub.issuingSends, 1);
+
+          // Regenerate replaces the pilot's link after a confirmation and
+          // emails nothing: the director sends the new link with Send
+          // invitations.
+          final before = stub.emailsSent.length;
+          await tapVisible(
+            tester,
+            find.descendant(of: row, matching: find.byIcon(Icons.more_vert)),
+          );
+          await pumpUntilFound(tester, find.text('Regenerate invitation URL'));
+          await tapVisible(tester, find.text('Regenerate invitation URL'));
+          await pumpUntilFound(tester, _key('invitations-regenerate-dialog'));
+          expect(find.textContaining('stops working at once'), findsOneWidget);
+          await tapVisible(tester, _key('invitations-regenerate-cancel'));
+          expect(stub.regenerated, isEmpty);
+          await tapVisible(
+            tester,
+            find.descendant(of: row, matching: find.byIcon(Icons.more_vert)),
+          );
+          await pumpUntilFound(tester, find.text('Regenerate invitation URL'));
+          await tapVisible(tester, find.text('Regenerate invitation URL'));
+          await pumpUntilFound(tester, _key('invitations-regenerate-dialog'));
+          await tapVisible(tester, _key('invitations-regenerate-confirm'));
+          await pumpUntilFound(
+            tester,
+            find.textContaining('The old link no longer works'),
+          );
+          expect(stub.regenerated, hasLength(1));
+          expect(stub.emailsSent.length, before);
+          expect(stub.issuingSends, 1);
         });
+      } finally {
+        PilotInvitationSources.current = original;
+      }
+    },
+  );
+  await journey.step(
+    'Participants: a helper on a team is sent an invitation, a helper '
+    'without a team is not',
+    () async {
+      final original = PilotInvitationSources.current;
+      final stub = StubPilotInvitationSource();
+      PilotInvitationSources.current = stub;
+      try {
+        // The demo contest with teams: its first helper is on Team 1 and
+        // its second helper is on no team.
+        await goToMainPage(tester);
+        await openContest(tester, 'Mountain States Team F5J');
+
+        // The workspace card sends to the helper on a team with the pilots,
+        // and leaves the helper without a team out.
+        await tapRail(tester, 'Workspace');
+        await pumpUntilFound(tester, _key('workspace-invitations-send'));
+        await tapVisible(tester, _key('workspace-invitations-send'));
+        await pumpUntilFound(tester, _key('cards-send-dialog'));
+        final listed = tester.widget<Text>(_key('cards-send-names')).data!;
+        expect(listed, contains('Riley Sato'));
+        expect(listed, isNot(contains('Sage Tran')));
+        await tapVisible(tester, _key('cards-send-confirm'));
+        await pumpUntilFound(tester, _key('invitations-result-dialog'));
+        await tapVisible(tester, _key('invitations-result-close'));
+        await pumpUntilFound(tester, _key('invitations-snackbar'));
+        expect(stub.issuingSends, 1);
+
+        await tapRail(tester, 'Participants');
+        await pumpUntilFound(tester, _key('participants-table'));
+        Future<void> select(String name) async {
+          await pumpUntilFound(tester, find.text(name));
+          await tapVisible(
+            tester,
+            find.byWidgetPredicate(
+              (w) => w is Checkbox && w.semanticLabel == 'Select $name',
+            ),
+          );
+        }
+
+        MenuItemButton send() =>
+            tester.widget<MenuItemButton>(_key('invitations-send'));
+
+        // The helper without a team: the action is off.
+        await select('Sage Tran');
+        await tapVisible(tester, _key('invitations-menu'));
+        expect(send().onPressed, isNull);
+        await tapVisible(tester, _key('invitations-menu'));
+        await select('Sage Tran');
+
+        // The helper on a team: Send invitations issues a link.
+        await select('Riley Sato');
+        await tapVisible(tester, _key('invitations-menu'));
+        expect(send().onPressed, isNotNull);
+        send().onPressed!();
+        await pumpUntilFound(tester, _key('cards-send-dialog'));
+        await tapVisible(tester, _key('cards-send-confirm'));
+        // The stand-in knows no addresses, so the helper is listed as not
+        // emailed; the link was issued all the same.
+        await pumpUntilFound(tester, _key('invitations-result-dialog'));
+        expect(find.text('Riley Sato'), findsWidgets);
+        await tapVisible(tester, _key('invitations-result-close'));
+        await pumpUntilFound(tester, _key('invitations-snackbar'));
+        expect(stub.issuingSends, 1);
       } finally {
         PilotInvitationSources.current = original;
       }

@@ -257,6 +257,128 @@ class InvitationService {
     return access.withSubject(pilot);
   }
 
+  /// Replaces the active invitation of [participationId] with a new one and
+  /// returns the new link.
+  ///
+  /// The old row becomes Replaced and the new one carries the next revision
+  /// and `replacesInvitationId`, in one transaction with an
+  /// `InvitationReplaced` audit event (reason `regenerate`). The old link
+  /// stops opening at once and a guest session made from it fails
+  /// [authorize] on its next request, because the revision no longer
+  /// matches. Nothing is emailed: the director sends the new link
+  /// themselves.
+  ///
+  /// Idempotent by [clientMutationId]: a retry returns the same new link with
+  /// `created` false. Works even when the old link can no longer be
+  /// reproduced.
+  Future<IssuedInvitation> regenerate({
+    required Id contestId,
+    required Id participationId,
+    required Id issuedBy,
+    required String clientMutationId,
+  }) async {
+    final contest = await repository.contestRepository.findById(contestId);
+    if (contest == null) {
+      throw EntityNotFoundError(entityType: 'Contest', entityId: contestId);
+    }
+    final participation = await repository.contestParticipationRepository
+        .findById(participationId);
+    if (participation == null || participation.contestId != contestId) {
+      throw EntityNotFoundError(
+        entityType: 'ContestParticipation',
+        entityId: participationId,
+      );
+    }
+    final earlier = await repository.invitationRepository
+        .findByClientMutationId(
+          contestId: contestId,
+          clientMutationId: clientMutationId,
+        );
+    if (earlier != null) {
+      if (earlier.contestParticipationId != participationId ||
+          earlier.replacesInvitationId == null) {
+        throw ContestStateError(
+          'client_mutation_reused',
+          'that request id was already used for another request',
+        );
+      }
+      return _issued(earlier, created: false);
+    }
+    final check = issuability(contest);
+    if (!check.canIssue) throw ContestStateError(check.code!, check.reason!);
+    final old = await repository.invitationRepository
+        .findActiveForParticipation(participationId);
+    if (old == null) {
+      throw ContestStateError(
+        'no_active_invitation',
+        'this participant has no invitation to regenerate; send invitations '
+            'first',
+      );
+    }
+    final now = _clock().toUtc();
+    final id = _newId();
+    final revision = old.invitationRevision + 1;
+    final credential = codec.credentialFor(id, revision);
+    final replacement = Invitation(
+      id: id,
+      contestId: contestId,
+      contestParticipationId: participationId,
+      type: old.type,
+      protectedCredential: codec.protect(credential),
+      invitationRevision: revision,
+      audience: old.audience,
+      issuedBy: issuedBy,
+      issuedAt: now,
+      expiresAt: old.expiresAt,
+      replacesInvitationId: old.id,
+      clientMutationId: clientMutationId,
+    );
+    final audit = AuditEvent(
+      id: _newId(),
+      entityType: 'Invitation',
+      entityId: id,
+      contestId: contestId,
+      action: AuditAction.invitationReplaced,
+      actorId: issuedBy,
+      authority: Authority.director,
+      resultingRevision: revision,
+      serverTimestamp: now,
+      reason: 'regenerate: replaces ${old.id.value}',
+    );
+    final applied = await repository.invitationRepository.replaceActive(
+      old.id,
+      endedAt: now,
+      replacement: replacement,
+      audit: audit,
+    );
+    if (!applied) {
+      // Another request ended the invitation first. Only a request with this
+      // very mutation id is a replay of ours; a different request won the
+      // race, and answering with its link as ours would leave no stored
+      // record to replay, so a retry would replace the link a second time.
+      final replay = await repository.invitationRepository
+          .findByClientMutationId(
+            contestId: contestId,
+            clientMutationId: clientMutationId,
+          );
+      if (replay != null &&
+          replay.contestParticipationId == participationId &&
+          replay.replacesInvitationId != null) {
+        return _issued(replay, created: false);
+      }
+      throw ContestStateError(
+        'invitation_changed',
+        'this invitation was just replaced or ended by another request; '
+            'reload the invitations and try again',
+      );
+    }
+    return IssuedInvitation(
+      invitation: replacement,
+      credential: credential,
+      created: true,
+    );
+  }
+
   /// Whether invitations can be issued for [contest] now, and the reason
   /// (a stable code with text) when they cannot.
   ///
@@ -451,8 +573,7 @@ class InvitationService {
       throw ContestStateError(
         'invitation_link_unavailable',
         'the invitation secret changed after this invitation was issued, so '
-            'its link cannot be reproduced; regenerating it is not available '
-            'yet (#791)',
+            'its link cannot be reproduced; regenerate it to get a new link',
       );
     }
     return IssuedInvitation(

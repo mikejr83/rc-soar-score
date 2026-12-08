@@ -109,4 +109,18 @@ abstract interface class InvitationRepository {
     List<Invitation> invitations,
     List<AuditEvent> audits,
   );
+
+  /// Ends the active invitation [replacedId] (state Replaced, [endedAt]
+  /// recorded) and stores [replacement] and [audit] in the same transaction.
+  ///
+  /// The old row changes only when it is still Active at that moment; its
+  /// redeemer and usage times are left as they are. Returns false, and writes
+  /// nothing, when it is no longer Active (another request replaced or ended
+  /// it first).
+  Future<bool> replaceActive(
+    Id replacedId, {
+    required DateTime endedAt,
+    required Invitation replacement,
+    required AuditEvent audit,
+  });
 }

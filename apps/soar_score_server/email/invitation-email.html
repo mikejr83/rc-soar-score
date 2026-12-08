@@ -13,7 +13,7 @@
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
-<title>Your scoring link for {{contestName}}</title>
+<title>{{subject}}</title>
 <!--[if mso]>
 <xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml>
 <![endif]-->
@@ -68,7 +68,7 @@
      Inbox preview text. Change only the sentence in the first <div>.
      The second <div> pads the preview so body text does not leak in.
      ================================================================ -->
-<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">Your personal link to enter and review your scores for {{contestName}}.</div>
+<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">{{preheader}}</div>
 <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
 <!-- SHELL: PAGE (paper background, full width) -->
 <table role="presentation" class="ss-page" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f3f2f2" style="width:100%;background-color:#f3f2f2;">
@@ -125,7 +125,7 @@
 <!-- BLOCK: PARAGRAPH (entry sentence) -->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr>
-<td class="ss-text ss-plain" style="padding:0 0 16px 0;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.55;color:#201e1d;word-wrap:break-word;overflow-wrap:break-word;">You are entered in <strong style="font-weight:700;">{{contestName}}</strong>{{locationLine}}{{dateLine}}.</td>
+<td class="ss-text ss-plain" style="padding:0 0 16px 0;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.55;color:#201e1d;word-wrap:break-word;overflow-wrap:break-word;">{{enteredIn}} <strong style="font-weight:700;">{{contestName}}</strong>{{locationLine}}{{dateLine}}.</td>
 </tr>
 </table>
 <!-- BLOCK: PARAGRAPH END -->
@@ -133,7 +133,7 @@
 <!-- BLOCK: PARAGRAPH (lead-in to the button) -->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr>
-<td class="ss-text" style="padding:0 0 20px 0;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.55;color:#201e1d;">Use this personal link to enter and review your scores:</td>
+<td class="ss-text" style="padding:0 0 20px 0;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.55;color:#201e1d;">{{linkIntro}}</td>
 </tr>
 </table>
 <!-- BLOCK: PARAGRAPH END -->

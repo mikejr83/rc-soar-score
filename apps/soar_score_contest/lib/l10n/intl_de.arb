@@ -2800,9 +2800,9 @@
   },
   "invitationsOffline": "Sie sind offline, daher können Einladungen jetzt nicht gesendet werden.",
   "@invitationsOnlyPilots": {
-    "description": "Reason the invitations menu is off: the selection holds no pilot."
+    "description": "Reason the invitations menu is off: the selection holds no pilot or helper."
   },
-  "invitationsOnlyPilots": "Nur Piloten erhalten Einladungen.",
+  "invitationsOnlyPilots": "Nur Piloten und Helfer erhalten Einladungen.",
   "invitationsOpenCards": "Pilotenkarten öffnen",
   "@invitationsOpenCards": {
     "description": "Button on the workspace invitations card that opens the pilot cards report."
@@ -13807,5 +13807,95 @@
   "workspaceSuggestionDismissed": "Vorschlag abgelehnt. Er erscheint wieder, wenn weitere 48 Stunden ohne Wertungen vergehen.",
   "@workspaceSuggestionDismissed": {
     "description": "Snackbar after dismissing a completion suggestion."
+  },
+  "invitationsHelperNeedsTeam": "Fügen Sie diesen Helfer einem Team hinzu, um eine Einladung zu senden.",
+  "@invitationsHelperNeedsTeam": {
+    "description": "Why Send invitations is off for a helper who is on no team."
+  },
+  "invitationsHelperTeamsOff": "Aktivieren Sie Teams, um Helfer einzuladen.",
+  "@invitationsHelperTeamsOff": {
+    "description": "Why Send invitations is off for a helper when teams are not enabled."
+  },
+  "participantActionRegenerate": "Einladungs-URL neu erzeugen",
+  "@participantActionRegenerate": {
+    "description": "Participant menu action that replaces one pilot’s invitation URL with a new one."
+  },
+  "invitationsRegenerateTitle": "Link für {name} neu erzeugen?",
+  "@invitationsRegenerateTitle": {
+    "description": "Title of the dialog that confirms regenerating a pilot’s invitation link.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsRegenerateBody": "Der alte Link funktioniert sofort nicht mehr, ebenso jeder QR-Code und jede E-Mail, die ihn enthält; wer ihn benutzt, wird aus der Selbstwertung abgemeldet. Ein neuer Link wird erstellt, aber nicht per E-Mail verschickt. Verschicke ihn mit „Einladungen senden“ und drucke die Pilotenkarte neu, falls du sie gedruckt hast.",
+  "@invitationsRegenerateBody": {
+    "description": "What regenerating a pilot’s invitation link does."
+  },
+  "invitationsRegenerateConfirm": "Neu erzeugen",
+  "@invitationsRegenerateConfirm": {
+    "description": "Confirm button of the regenerate link dialog."
+  },
+  "invitationsRegeneratedSnack": "Neuer Link für {name} erstellt. Der alte Link funktioniert nicht mehr. Verschicke den neuen mit „Einladungen senden“.",
+  "@invitationsRegeneratedSnack": {
+    "description": "Snack bar after a pilot’s invitation link was regenerated.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsRegeneratedNotLoadedSnack": "Neuer Link für {name} erstellt, aber die Liste konnte nicht neu geladen werden. Lade die Seite neu, um ihn zu sehen. Der alte Link funktioniert nicht mehr.",
+  "@invitationsRegeneratedNotLoadedSnack": {
+    "description": "Snack bar after a link was regenerated but the invitations could not be read back.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsRegenerateFailedSnack": "Der Link konnte nicht neu erzeugt werden. Der alte Link funktioniert weiterhin. Versuche es erneut.",
+  "@invitationsRegenerateFailedSnack": {
+    "description": "Snack bar when regenerating a pilot’s invitation link failed."
+  },
+  "invitationsRegenerateUncertainSnack": "Für {name} kam keine Antwort. Der Link wurde möglicherweise schon ersetzt, der alte funktioniert also eventuell nicht mehr. Wähle erneut „Neu erzeugen“, um den aktuellen Link zu erhalten.",
+  "@invitationsRegenerateUncertainSnack": {
+    "description": "Snack bar when the answer to regenerating a pilot’s link was lost.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsLinkUncertain": "Der Link dieses Piloten wurde möglicherweise gerade ersetzt. Erzeuge ihn erneut, um den aktuellen zu erhalten.",
+  "@invitationsLinkUncertain": {
+    "description": "Reason Copy and Send are off for a pilot whose regeneration answer was lost."
+  },
+  "invitationsLinkUnavailable": "Der Link dieses Piloten kann gerade nicht angezeigt werden. Erzeuge ihn neu, um einen neuen zu erhalten.",
+  "@invitationsLinkUnavailable": {
+    "description": "Reason Copy is off for a pilot whose invitation exists but whose link cannot be rebuilt."
+  },
+  "invitationsRegenerateConflictSnack": "Der Link von {name} wurde gerade von jemand anderem geändert, daher wurde hier nichts ersetzt. Die Liste zeigt jetzt den aktuellen Link.",
+  "@invitationsRegenerateConflictSnack": {
+    "description": "Snack bar when another request replaced a pilot’s link first and the list was reloaded.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsRegenerateConflictNotLoadedSnack": "Der Link von {name} wurde gerade von jemand anderem geändert, daher wurde hier nichts ersetzt. Die Liste konnte nicht neu geladen werden; lade die Seite neu, um den aktuellen Link zu sehen.",
+  "@invitationsRegenerateConflictNotLoadedSnack": {
+    "description": "Snack bar when another request replaced a pilot’s link first and the list could not be reloaded.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitationsLinkStale": "Der Link dieses Piloten wurde von jemand anderem geändert. Lade die Seite neu, um den aktuellen zu sehen.",
+  "@invitationsLinkStale": {
+    "description": "Reason Copy and Send are off for a pilot whose link was replaced by another request and could not be reloaded."
   }
 }
