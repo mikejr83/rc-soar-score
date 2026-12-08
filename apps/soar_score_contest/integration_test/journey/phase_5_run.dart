@@ -570,7 +570,13 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
       if (kIsWeb) {
         retiredWithWaiting = await submitAsPilot(
           contestName: data.contestName,
-          candidates: const ['Quentin Shaw', 'Nadia Petrov', 'Milo Okafor'],
+          // The draw decides who still has no round 2 score: the first pilot
+          // in the list who has none submits. Penalised pilots and Tess are
+          // left out, later steps need them scored.
+          candidates: [
+            for (final name in data.pilotNames)
+              if (!_penalised.containsKey(name) && name != 'Tess Valdez') name,
+          ],
           round: 2,
           timeFlown: 460,
         );
