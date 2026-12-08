@@ -310,12 +310,18 @@ class SubmissionReview {
         record.competingMutationId,
         competing,
       );
-      final placeholder = await _placeholderOf(tx, accepted, competing);
+      final placeholder = await _placeholderOf(
+        tx,
+        contestId,
+        accepted,
+        competing,
+      );
       final participationId = _id(placeholder?['contest_participation_id']);
       final assignmentId = _id(placeholder?['assignment_id']);
-      final assignment = assignmentId == null
+      final found = assignmentId == null
           ? null
           : await _repository.matrixAssignmentRepository.findById(assignmentId);
+      final assignment = found?.contestId == contestId ? found : null;
       final round = assignment == null
           ? null
           : rounds[assignment.scheduledRoundId];
@@ -324,6 +330,7 @@ class SubmissionReview {
           record: record,
           accepted: await _side(
             tx,
+            contestId,
             names,
             acceptedMutation,
             accepted,
@@ -331,6 +338,7 @@ class SubmissionReview {
           ),
           competing: await _side(
             tx,
+            contestId,
             names,
             competingMutation,
             competing,
@@ -352,18 +360,21 @@ class SubmissionReview {
 
   Future<Map<String, Object?>?> _placeholderOf(
     SyncAcceptorTransaction tx,
+    Id contestId,
     Map<String, Object?> accepted,
     Map<String, Object?> competing,
   ) async {
     for (final payload in [accepted, competing]) {
       if (payload.containsKey('assignment_id') &&
           payload.containsKey('contest_participation_id')) {
-        return payload;
+        return payload['contest_id'] == contestId.value ? payload : null;
       }
       final id = _id(payload['score_placeholder_id']);
       if (id != null) {
         final found = await tx.findEntity('ScorePlaceholder', id);
-        if (found != null) return found;
+        if (found != null && found['contest_id'] == contestId.value) {
+          return found;
+        }
       }
     }
     return null;
@@ -371,6 +382,7 @@ class SubmissionReview {
 
   Future<SubmissionConflictSide> _side(
     SyncAcceptorTransaction tx,
+    Id contestId,
     _Names names,
     MutationRecord? mutation,
     Map<String, Object?> payload,
@@ -381,9 +393,11 @@ class SubmissionReview {
     // an entry with no invitation, and only when it names one participation.
     final attemptId =
         _id(payload['score_attempt_id']) ?? _id(payload['current_attempt_id']);
-    final attempt = attemptId == null
+    final found = attemptId == null
         ? null
         : await tx.findEntity('ScoreAttempt', attemptId);
+    // A stored payload is not trusted to name only this contest's attempt.
+    final attempt = found?['contest_id'] == contestId.value ? found : null;
     Map<String, Object?>? components;
     final direct = payload['components'];
     if (direct is Map) {

@@ -7,6 +7,7 @@ import 'package:test/test.dart';
 
 import '../../support/acceptor_harness.dart';
 import '../../support/backends.dart';
+import '../../support/drawn_contest.dart';
 import '../../support/fixtures.dart';
 
 void main() => forEachBackend(_tests);
@@ -512,6 +513,107 @@ void _tests(Backend backend) {
       expect(seen.competing.actorId, helper);
       expect(seen.competing.actorParticipationId, isNull);
       expect(seen.competing.actorName, isNull);
+    });
+
+    /// An attempt (with raw components) that belongs to another contest.
+    Future<core.ScoreAttempt> foreignAttempt() async {
+      final other = await drawnContest(
+        harness.clientRepository,
+        harness.account,
+        mutationPrefix: 'other',
+      );
+      await harness.uploadAll(other);
+      final matrix = await MatrixService(harness.clientRepository)
+          .current(other);
+      final round = matrix.rounds.firstWhere((r) => r.ordinal == 1);
+      final slotB = matrix.assignments
+          .firstWhere((a) => a.scheduledRoundId == round.id)
+          .id;
+      await ScoresService(harness.clientRepository).enterOfficialScore(
+        other,
+        slotB,
+        clientMutationId: 'entry-other',
+        baseScoreRevision: 0,
+        components: const {
+          'time_flown': 123,
+          'launch_height': 99,
+          'landing': 'points_50',
+        },
+        actorId: harness.account,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'entry-other',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 14),
+          actorId: harness.account,
+        ),
+      );
+      await harness.exchange(
+        core.ContestScopeKey(other),
+        mutations: await harness.outbox(core.ContestScopeKey(other)),
+      );
+      return (await harness.server.stores.of('ScoreAttempt').all())
+          .cast<core.ScoreAttempt>()
+          .firstWhere((a) => a.contestId == other);
+    }
+
+    test("a payload cannot borrow another contest's attempt", () async {
+      final foreign = await foreignAttempt();
+      final record = core.ConflictRecord(
+        id: core.Id.create(),
+        contestId: contestId,
+        entityType: 'ScorePlaceholder',
+        entityId: core.Id.create(),
+        acceptedMutationId: mutationB,
+        competingMutationId: mutationA,
+        reasonCode: 'director_over_participant',
+        requiresAction: false,
+        resolution: core.ConflictResolution.automatic,
+        createdAt: DateTime.utc(2026, 10, 14, 11),
+        acceptedPayload: {'score_attempt_id': foreign.id.value},
+        competingPayload: {'current_attempt_id': foreign.id.value},
+      );
+      await harness.serverRepository.syncAcceptorStore.transaction(
+        (tx) => tx.saveConflict(record),
+      );
+
+      final seen = await read(record.id);
+
+      expect(seen.accepted.components, isNull);
+      expect(seen.competing.components, isNull);
+    });
+
+    test('an attempt of this contest still supplies its components', () async {
+      final own = (await harness.server.stores.of('ScoreAttempt').all())
+          .cast<core.ScoreAttempt>()
+          .firstWhere((a) => a.contestId == contestId);
+      final record = core.ConflictRecord(
+        id: core.Id.create(),
+        contestId: contestId,
+        entityType: 'ScorePlaceholder',
+        entityId: core.Id.create(),
+        acceptedMutationId: mutationB,
+        competingMutationId: mutationA,
+        reasonCode: 'director_over_participant',
+        requiresAction: false,
+        resolution: core.ConflictResolution.automatic,
+        createdAt: DateTime.utc(2026, 10, 14, 11),
+        acceptedPayload: {'current_attempt_id': own.id.value},
+        competingPayload: {'current_attempt_id': own.id.value},
+      );
+      await harness.serverRepository.syncAcceptorStore.transaction(
+        (tx) => tx.saveConflict(record),
+      );
+
+      final seen = await read(record.id);
+
+      expect(seen.competing.components, own.rawComponents);
+    });
+
+    test('a record that names no attempt stays well formed', () async {
+      final seen = await read(await keep(mutations: [mA(), mB()]));
+
+      expect(seen.accepted.components, {'time_flown': 540});
+      expect(seen.record.isAcknowledged, isFalse);
     });
 
     test('a mutation that is not stored leaves only its side bare', () async {
