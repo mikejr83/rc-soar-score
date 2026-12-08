@@ -313,6 +313,7 @@ class SubmissionReview {
       final placeholder = await _placeholderOf(
         tx,
         contestId,
+        names,
         accepted,
         competing,
       );
@@ -361,23 +362,49 @@ class SubmissionReview {
   Future<Map<String, Object?>?> _placeholderOf(
     SyncAcceptorTransaction tx,
     Id contestId,
+    _Names names,
     Map<String, Object?> accepted,
     Map<String, Object?> competing,
   ) async {
     for (final payload in [accepted, competing]) {
-      if (payload.containsKey('assignment_id') &&
-          payload.containsKey('contest_participation_id')) {
-        return payload['contest_id'] == contestId.value ? payload : null;
-      }
-      final id = _id(payload['score_placeholder_id']);
-      if (id != null) {
-        final found = await tx.findEntity('ScorePlaceholder', id);
-        if (found != null && found['contest_id'] == contestId.value) {
-          return found;
-        }
-      }
+      final source = await _placeholderSource(tx, contestId, names, payload);
+      if (source.verified != null) return source.verified;
+      if (source.named) return null;
     }
     return null;
+  }
+
+  /// The placeholder a payload stands on, resolved inside [contestId]: the
+  /// stored placeholder it names, or a placeholder-shaped payload whose
+  /// assignment and participation both exist in the contest. [named] says the
+  /// payload names a placeholder at all; `verified` is null when what it names
+  /// does not resolve inside the contest.
+  Future<({Map<String, Object?>? verified, bool named})> _placeholderSource(
+    SyncAcceptorTransaction tx,
+    Id contestId,
+    _Names names,
+    Map<String, Object?> payload,
+  ) async {
+    if (payload.containsKey('assignment_id') &&
+        payload.containsKey('contest_participation_id')) {
+      final assignmentId = _id(payload['assignment_id']);
+      final participationId = _id(payload['contest_participation_id']);
+      final assignment = assignmentId == null
+          ? null
+          : await _repository.matrixAssignmentRepository.findById(assignmentId);
+      final ok =
+          payload['contest_id'] == contestId.value &&
+          assignment != null &&
+          assignment.contestId == contestId &&
+          participationId != null &&
+          names.has(participationId);
+      return (verified: ok ? payload : null, named: true);
+    }
+    final id = _id(payload['score_placeholder_id']);
+    if (id == null) return (verified: null, named: false);
+    final found = await tx.findEntity('ScorePlaceholder', id);
+    final ok = found != null && found['contest_id'] == contestId.value;
+    return (verified: ok ? found : null, named: true);
   }
 
   Future<SubmissionConflictSide> _side(
@@ -404,22 +431,9 @@ class SubmissionReview {
     // attribution.
     final ownContest = contestId.value;
     final attemptVerified = found != null && found['contest_id'] == ownContest;
-    final placeholderId = _id(payload['score_placeholder_id']);
-    var placeholderVerified = false;
-    var placeholderRejected = false;
-    if (payload.containsKey('assignment_id') &&
-        payload.containsKey('contest_participation_id')) {
-      placeholderVerified = payload['contest_id'] == ownContest;
-      placeholderRejected = !placeholderVerified;
-    } else if (placeholderId != null) {
-      final placeholder = await tx.findEntity(
-        'ScorePlaceholder',
-        placeholderId,
-      );
-      placeholderVerified =
-          placeholder != null && placeholder['contest_id'] == ownContest;
-      placeholderRejected = !placeholderVerified;
-    }
+    final source = await _placeholderSource(tx, contestId, names, payload);
+    final placeholderVerified = source.verified != null;
+    final placeholderRejected = source.named && !placeholderVerified;
     final outOfScope =
         (payload['contest_id'] != null &&
             payload['contest_id'] != ownContest) ||
@@ -518,6 +532,8 @@ class _Names {
     final text = '${profile.firstName} ${profile.lastName}'.trim();
     return text;
   }
+
+  bool has(Id participationId) => _names.containsKey(participationId);
 
   String nameOf(Id participationId) => _names[participationId] ?? '';
 

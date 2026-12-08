@@ -291,6 +291,12 @@ void _tests(Backend backend) {
       outcome: core.MutationOutcome.accepted,
     );
 
+    Future<core.ScorePlaceholder> placeholderRowOf({
+      bool foreign = false,
+    }) async => (await harness.server.stores.of('ScorePlaceholder').all())
+        .cast<core.ScorePlaceholder>()
+        .firstWhere((p) => (p.contestId == contestId) != foreign);
+
     /// A placeholder of the contest under review, or of another contest.
     Future<core.Id> placeholderOf({bool foreign = false}) async =>
         (await harness.server.stores.of('ScorePlaceholder').all())
@@ -713,6 +719,88 @@ void _tests(Backend backend) {
         expect(side.scoreRevision, isNull);
         expect(side.actorParticipationId, isNull);
       }
+    });
+
+    group('a placeholder-shaped payload', () {
+      Map<String, Object?> shaped(
+        core.Id assignment,
+        core.Id participation, {
+        int time = 540,
+      }) => {
+        'contest_id': contestId.value,
+        'assignment_id': assignment.value,
+        'contest_participation_id': participation.value,
+        'components': {'time_flown': time},
+        'score_revision': 4,
+      };
+
+      void expectUntrusted(core.SubmissionConflict seen) {
+        for (final side in [seen.accepted, seen.competing]) {
+          expect(side.components, isNull);
+          expect(side.scoreRevision, isNull);
+          expect(side.actorParticipationId, isNull);
+        }
+        expect(seen.assignmentId, isNull);
+        expect(seen.participationId, isNull);
+        expect(seen.pilotName, isNull);
+      }
+
+      test('with ids of another contest is not trusted', () async {
+        await foreignAttempt();
+        final other = await placeholderRowOf(foreign: true);
+        final seen = await read(
+          await keepPayloads(
+            shaped(other.assignmentId, other.contestParticipationId),
+            shaped(other.assignmentId, other.contestParticipationId, time: 1),
+          ),
+        );
+
+        expectUntrusted(seen);
+      });
+
+      test('with ids that do not exist is not trusted', () async {
+        final seen = await read(
+          await keepPayloads(
+            shaped(core.Id.create(), core.Id.create()),
+            shaped(core.Id.create(), core.Id.create(), time: 1),
+          ),
+        );
+
+        expectUntrusted(seen);
+      });
+
+      test('with one local and one foreign id is not trusted', () async {
+        await foreignAttempt();
+        final own = await placeholderRowOf();
+        final other = await placeholderRowOf(foreign: true);
+        final seen = await read(
+          await keepPayloads(
+            shaped(own.assignmentId, other.contestParticipationId),
+            shaped(other.assignmentId, own.contestParticipationId),
+          ),
+        );
+
+        expectUntrusted(seen);
+      });
+
+      test(
+        'with this contest\'s assignment and participation is trusted',
+        () async {
+          final own = await placeholderRowOf();
+          final seen = await read(
+            await keepPayloads(
+              shaped(own.assignmentId, own.contestParticipationId),
+              shaped(own.assignmentId, own.contestParticipationId, time: 500),
+            ),
+          );
+
+          expect(seen.accepted.components, {'time_flown': 540});
+          expect(seen.competing.components, {'time_flown': 500});
+          expect(seen.accepted.scoreRevision, 4);
+          expect(seen.assignmentId, own.assignmentId);
+          expect(seen.participationId, own.contestParticipationId);
+        },
+      );
     });
 
     test('an attempt of this contest still supplies its components', () async {
