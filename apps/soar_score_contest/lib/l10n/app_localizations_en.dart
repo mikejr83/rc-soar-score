@@ -12,16 +12,6 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String matrixReFlightGroupLabel(String letter, int number) {
-    return 'Group $letter, re-flight $number';
-  }
-
-  @override
-  String matrixReFlightGroupName(String letter, int number) {
-    return '$letter, re-flight $number';
-  }
-
-  @override
   String get aboutHeading => 'About';
 
   @override
@@ -1834,6 +1824,31 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get directoryKeepMyDetails => 'Keep my details';
+
+  @override
+  String directoryListedNotice(String name) {
+    return '$name is listed in the pilot directory';
+  }
+
+  @override
+  String get directoryUpdateBannerTitle =>
+      'Newer details in the pilot directory';
+
+  @override
+  String directoryUpdateNotice(String name) {
+    return '$name has newer details in the pilot directory';
+  }
+
+  @override
+  String get directoryUsePilotDetails => 'Use pilot\'s details';
+
+  @override
+  String directoryUsePilotDetailsOf(String name) {
+    return 'Use $name\'s details';
+  }
+
+  @override
   String get discardRecoveryConfirm => 'Cancel entry and discard';
 
   @override
@@ -1878,6 +1893,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get drawRunningNote =>
       'You can cancel the draw. Nothing changes until it finishes.';
+
+  @override
+  String get editorDirectoryRetry => 'Try again';
+
+  @override
+  String get editorDirectoryUnavailable =>
+      'Remote matching is unavailable right now';
+
+  @override
+  String get editorDirectoryUnavailableBody =>
+      'Only your local profiles were checked. Saving is not affected.';
 
   @override
   String get exportContestButton => 'Export…';
@@ -3332,6 +3358,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String matrixReFlightGroupLabel(String letter, int number) {
+    return 'Group $letter, re-flight $number';
+  }
+
+  @override
+  String matrixReFlightGroupName(String letter, int number) {
+    return '$letter, re-flight $number';
+  }
+
+  @override
   String get matrixReasonHint => 'Kept in the matrix history';
 
   @override
@@ -4171,6 +4207,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get participantsFaiNumber => 'FAI number';
 
   @override
+  String get participantsLabelLocal => 'Local';
+
+  @override
+  String get participantsLabelRemote => 'Remote';
+
+  @override
   String get participantsLoadFailed => 'Participants could not be loaded.';
 
   @override
@@ -4181,6 +4223,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get participantsNoMatch => 'No participants match.';
+
+  @override
+  String get participantsRefreshDetails => 'Refresh';
+
+  @override
+  String participantsRefreshDetailsTooltip(String name) {
+    return 'Check $name\'s details in the pilot directory';
+  }
 
   @override
   String get participantsSearchHint =>

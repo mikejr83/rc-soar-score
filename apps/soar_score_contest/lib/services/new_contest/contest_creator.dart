@@ -48,7 +48,8 @@ class CreationIds {
 /// that already happened are skipped, so retrying after a failure is safe.
 ///
 /// A model typed in the wizard is added to the person's profile (so a later
-/// contest can pick it) and entered for the pilot. Remote profiles can't be added until remote search exists.
+/// contest can pick it) and entered for the pilot. A pilot copied from the
+/// directory flies like any other; their models are not entered.
 class ContestCreator {
   ContestCreator(this.client);
 
@@ -212,8 +213,7 @@ class ContestCreator {
     final classes = draft.has(ParticipantOption.classes);
     final added = <String, Id>{...existing};
     for (final participant in draft.participants) {
-      if (participant.source == ParticipantSource.remote ||
-          existing.containsKey(participant.profileId.value)) {
+      if (existing.containsKey(participant.profileId.value)) {
         continue;
       }
       final pilot = draft.isScoring(participant);

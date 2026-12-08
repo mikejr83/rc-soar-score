@@ -1,13 +1,55 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:soar_score_contest/l10n/app_localizations_en.dart';
+import 'package:soar_score_contest/widgets/participants/participant_source_label.dart';
 
 import '../support/interact.dart';
 import '../support/launch_app.dart';
 import '../support/participant_extras.dart';
 import '../support/participant_form.dart';
+import '../support/pump_until_gone.dart';
 import 'competition_import_step.dart';
 import 'journey.dart';
 import 'pilot_import_step.dart';
+
+/// `SOAR_SCORE_API_BASE_URL` names the web test server the directory hooks
+/// live on; it is empty on the native build, where these steps do not run.
+const String _apiBase = String.fromEnvironment('SOAR_SCORE_API_BASE_URL');
+
+/// The listed directory pilot the editor adds by email (web only). The E2E
+/// server seeds them and their listed entry (see
+/// `apps/soar_score_server/tool/e2e_directory.dart`); the
+/// `POST /__e2e/directory-update` hook changes their club and city.
+const _directoryPilot = (
+  first: 'Wren',
+  last: 'Voss',
+  email: 'wren.voss@example.com',
+  club: 'Summit Soaring',
+  city: 'Fort Lupton',
+  state: 'CO',
+  fai: 'FAI-3071245',
+);
+
+String get _directoryPilotName =>
+    '${_directoryPilot.first} ${_directoryPilot.last}';
+
+/// Asks the web test server to change the seeded pilot's club and city in the
+/// pilot directory, so a director who already took their details sees the
+/// "newer details" offer. Web only; the step that calls it is `webOnly`.
+Future<void> _directoryUpdate({
+  required String club,
+  required String city,
+}) async {
+  final response = await http.post(
+    Uri.parse('$_apiBase/__e2e/directory-update'),
+    headers: const {'content-type': 'application/json'},
+    body: jsonEncode({'pilot': 'a', 'club': club, 'city': city}),
+  );
+  expect(response.statusCode, 200);
+}
 
 /// Phase 2: the participants manager and editor, ending with a roster of new
 /// people the wizard uses later.
@@ -44,6 +86,29 @@ Future<void> runParticipantsPhase(Journey journey, JourneyContext data) async {
   await journey.step(
     'Delete asks first',
     () => inManager(() => _deleteAsksFirst(tester)),
+  );
+  await journey.step(
+    'A directory pilot is added from the editor and shows Remote (web)',
+    () => inManager(() => _addDirectoryPilot(tester)),
+    webOnly: true,
+  );
+  await journey.step(
+    'Newer directory details are offered in a banner (web)',
+    () => _directoryUpdateBanner(
+      tester,
+      club: 'Highline Soaring',
+      city: 'Greeley',
+    ),
+    webOnly: true,
+  );
+  await journey.step(
+    'The detail pane refresh offers the next update (web)',
+    () => _directoryRefreshUpdate(
+      tester,
+      club: 'Columbine Soaring',
+      city: 'Pueblo West',
+    ),
+    webOnly: true,
   );
   await journey.step(
     'Pilots are imported and source changes reviewed (native)',
@@ -262,4 +327,130 @@ Future<void> _deleteAsksFirst(WidgetTester tester) async {
   );
   await pumpUntilFound(tester, find.text('No participants match.'));
   expect(participantRow('E2E Deleteme'), findsNothing);
+}
+
+/// The manager list pane's chip that marks a participant as a directory copy.
+Finder _remoteSourceLabel() => find.byWidgetPredicate(
+  (w) =>
+      w is ParticipantSourceLabel &&
+      w.label == AppLocalizationsEn().participantsLabelRemote,
+  description: 'Remote source label',
+);
+
+/// The editor finds the listed pilot by the typed email, the director takes
+/// the pilot's details, and the saved participant shows as Remote. Web only:
+/// the web build signs in as a director and the directory lives on the test
+/// server; the native build is signed out and has no directory.
+Future<void> _addDirectoryPilot(WidgetTester tester) async {
+  final words = AppLocalizationsEn();
+  await fillNewParticipant(
+    tester,
+    first: _directoryPilot.first,
+    last: _directoryPilot.last,
+    email: _directoryPilot.email,
+  );
+  // Leaving the email field runs the directory check for the typed keys.
+  await tapVisible(tester, editorField('Club'));
+  await pumpUntilFound(tester, find.byKey(const ValueKey('directory-notice')));
+  expect(
+    find.text(words.directoryListedNotice(_directoryPilotName)),
+    findsOneWidget,
+  );
+
+  // Take the pilot's details; the typed email is never changed.
+  await tapVisible(
+    tester,
+    find.widgetWithText(FilledButton, words.directoryUsePilotDetails),
+  );
+  await pumpUntilFound(tester, find.text(_directoryPilot.club));
+  expect(
+    tester
+        .widget<TextField>(find.byKey(const ValueKey('email')))
+        .controller!
+        .text,
+    _directoryPilot.email,
+  );
+  await saveParticipant(tester);
+
+  // The saved participant is a directory copy, so the list marks it Remote.
+  await searchParticipants(tester, _directoryPilotName);
+  await pumpUntilFound(tester, participantRow(_directoryPilotName));
+  await pumpUntilFound(tester, _remoteSourceLabel());
+}
+
+/// The seeded pilot's listed entry changes, and the manager offers the newer
+/// details in a banner that the director accepts. Web only.
+Future<void> _directoryUpdateBanner(
+  WidgetTester tester, {
+  required String club,
+  required String city,
+}) async {
+  final words = AppLocalizationsEn();
+  await _directoryUpdate(club: club, city: city);
+
+  // Coming back to the manager re-checks the linked profile against the
+  // directory; the changed entry shows in the banner.
+  await goToMainPage(tester);
+  await openParticipantsManager(tester);
+  await pumpUntilFound(
+    tester,
+    find.byKey(const ValueKey('directory-update-banner')),
+  );
+  expect(find.text(words.directoryUpdateBannerTitle), findsOneWidget);
+
+  final use = find.widgetWithText(
+    TextButton,
+    words.directoryUsePilotDetailsOf(_directoryPilotName),
+  );
+  await pumpUntilFound(tester, use);
+  await tapVisible(tester, use);
+
+  // The update is applied: the banner leaves and the details are the new ones.
+  await pumpUntilGone(
+    tester,
+    find.byKey(const ValueKey('directory-update-banner')),
+  );
+  await selectParticipant(tester, _directoryPilotName);
+  expect(find.text(club), findsWidgets);
+  expect(find.text(city), findsWidgets);
+}
+
+/// The seeded pilot's listed entry changes again, and the detail pane's
+/// refresh offers the newer details. Web only.
+Future<void> _directoryRefreshUpdate(
+  WidgetTester tester, {
+  required String club,
+  required String city,
+}) async {
+  final words = AppLocalizationsEn();
+
+  // Open the manager and the detail pane before the entry changes, so there
+  // is no banner to confuse this step's own.
+  await goToMainPage(tester);
+  await openParticipantsManager(tester);
+  await selectParticipant(tester, _directoryPilotName);
+
+  // The entry changes while the detail pane is open.
+  await _directoryUpdate(club: club, city: city);
+
+  // The detail pane's refresh re-checks the pilot and offers the update.
+  await tapVisible(tester, find.byKey(const ValueKey('participant-refresh')));
+  await pumpUntilFound(
+    tester,
+    find.byKey(const ValueKey('directory-update-banner')),
+  );
+  expect(find.text(words.directoryUpdateBannerTitle), findsOneWidget);
+
+  final use = find.widgetWithText(
+    TextButton,
+    words.directoryUsePilotDetailsOf(_directoryPilotName),
+  );
+  await pumpUntilFound(tester, use);
+  await tapVisible(tester, use);
+  await pumpUntilGone(
+    tester,
+    find.byKey(const ValueKey('directory-update-banner')),
+  );
+  expect(find.text(club), findsWidgets);
+  expect(find.text(city), findsWidgets);
 }
