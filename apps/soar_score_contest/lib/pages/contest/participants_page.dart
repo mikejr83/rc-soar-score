@@ -234,13 +234,22 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
         count: 0,
       );
     }
+    final teamsOn =
+        _controller?.options.contains(ParticipantOption.teams) ?? false;
+    bool invitable(StoredParticipant row) => canHaveListInvitation(
+      row.participation,
+      teamsEnabled: teamsOn,
+      // Only a saved membership counts: a team typed in the list is not on
+      // the server until Save, and the server refuses a helper without one.
+      hasTeam: row.membershipId != null,
+    );
     final pilots = [
       for (final row in targets)
-        if (canHaveInvitation(row.participation)) row.participation.id,
+        if (invitable(row)) row.participation.id,
     ];
     final names = <String, String>{
       for (final row in targets)
-        if (canHaveInvitation(row.participation))
+        if (invitable(row))
           row.participation.id.value: [
             row.profile.firstName,
             row.profile.lastName,
@@ -260,7 +269,7 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
         (targets.isEmpty
             ? l10n.invitationsSelectPilots
             : pilots.isEmpty
-            ? l10n.invitationsOnlyPilots
+            ? _noInvitableReason(l10n, targets, teamsOn)
             : uncertain
             ? l10n.invitationsLinkUncertain
             : null);
@@ -270,7 +279,9 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
         ? session.invitations.linkOf(pilots.single)
         : null;
     final copyReason = !oneRow
-        ? (forRow ? l10n.invitationsOnlyPilots : l10n.invitationsSelectOne)
+        ? (forRow
+              ? _noInvitableReason(l10n, targets, teamsOn)
+              : l10n.invitationsSelectOne)
         : uncertain
         ? l10n.invitationsLinkUncertain
         : link == null
@@ -293,7 +304,9 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
                   ? null
                   : sendUnavailableText(l10n, current));
     final regenerateReason = !oneRow
-        ? (forRow ? l10n.invitationsOnlyPilots : l10n.invitationsSelectOne)
+        ? (forRow
+              ? _noInvitableReason(l10n, targets, teamsOn)
+              : l10n.invitationsSelectOne)
         : regenerateBlock ??
               (uncertain || current.hasActive(pilots.single)
                   ? null
@@ -314,6 +327,20 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
       regenerateReason: regenerateReason,
       count: pilots.length,
     );
+  }
+
+  /// Why none of [targets] can have an invitation: a helper needs teams on
+  /// and a team, anyone else who is not a pilot gets none.
+  String _noInvitableReason(
+    AppLocalizations l10n,
+    List<StoredParticipant> targets,
+    bool teamsOn,
+  ) {
+    final helper = targets.any((row) => row.participation.isHelper);
+    if (!helper) return l10n.invitationsOnlyPilots;
+    return teamsOn
+        ? l10n.invitationsHelperNeedsTeam
+        : l10n.invitationsHelperTeamsOff;
   }
 
   Future<void> _copyLink(String link) async {

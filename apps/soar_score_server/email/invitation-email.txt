@@ -2,9 +2,9 @@
 
 Hello {{pilotName}},
 
-You are entered in {{contestName}}{{locationLine}}{{dateLine}}.
+{{enteredIn}} {{contestName}}{{locationLine}}{{dateLine}}.
 
-Use this personal link to enter and review your scores:
+{{linkIntro}}
 
 {{link}}
 

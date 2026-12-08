@@ -2295,8 +2295,32 @@
   "@invitationsOffline": {
     "description": "Reason invitations cannot be sent: the device is offline."
   },
+  "@invitationsHelperNeedsTeam": {
+    "description": "Why Send invitations is off for a helper who is on no team.",
+    "x-translations": {
+      "de": "Fügen Sie diesen Helfer einem Team hinzu, um eine Einladung zu senden.",
+      "es": "Añada a este ayudante a un equipo para enviarle una invitación.",
+      "fr": "Ajoutez cet assistant à une équipe pour lui envoyer une invitation.",
+      "it": "Aggiungi questo assistente a una squadra per inviargli un invito."
+    }
+  },
+  "@invitationsHelperTeamsOff": {
+    "description": "Why Send invitations is off for a helper when teams are not enabled.",
+    "x-translations": {
+      "de": "Aktivieren Sie Teams, um Helfer einzuladen.",
+      "es": "Active los equipos para invitar a ayudantes.",
+      "fr": "Activez les équipes pour inviter des assistants.",
+      "it": "Attiva le squadre per invitare gli assistenti."
+    }
+  },
   "@invitationsOnlyPilots": {
-    "description": "Reason the invitations menu is off: the selection holds no pilot."
+    "description": "Reason the invitations menu is off: the selection holds no pilot or helper.",
+    "x-translations": {
+      "de": "Nur Piloten und Helfer erhalten Einladungen.",
+      "es": "Solo los pilotos y los ayudantes reciben invitaciones.",
+      "fr": "Seuls les pilotes et les assistants reçoivent des invitations.",
+      "it": "Solo i piloti e gli assistenti ricevono inviti."
+    }
   },
   "@invitationsOpenCards": {
     "description": "Button on the workspace invitations card that opens the pilot cards report."
@@ -12090,7 +12114,9 @@
   "invitationsNoPilots": "Add pilots to the contest to send invitations.",
   "invitationsNotReady": "Invitations are still loading.",
   "invitationsOffline": "You’re offline, so invitations can’t be sent now.",
-  "invitationsOnlyPilots": "Only pilots get invitations.",
+  "invitationsHelperNeedsTeam": "Add this helper to a team to send an invitation.",
+  "invitationsHelperTeamsOff": "Turn on teams to invite helpers.",
+  "invitationsOnlyPilots": "Only pilots and helpers get invitations.",
   "invitationsOpenCards": "Open pilot cards",
   "invitationsResultClose": "Close",
   "invitationsResultLead": "The links and QR codes are ready. Copy these pilots' links or print their cards to hand them over.",

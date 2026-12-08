@@ -2883,10 +2883,22 @@ abstract class AppLocalizations {
   /// **'You’re offline, so invitations can’t be sent now.'**
   String get invitationsOffline;
 
-  /// Reason the invitations menu is off: the selection holds no pilot.
+  /// Why Send invitations is off for a helper who is on no team.
   ///
   /// In en, this message translates to:
-  /// **'Only pilots get invitations.'**
+  /// **'Add this helper to a team to send an invitation.'**
+  String get invitationsHelperNeedsTeam;
+
+  /// Why Send invitations is off for a helper when teams are not enabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on teams to invite helpers.'**
+  String get invitationsHelperTeamsOff;
+
+  /// Reason the invitations menu is off: the selection holds no pilot or helper.
+  ///
+  /// In en, this message translates to:
+  /// **'Only pilots and helpers get invitations.'**
   String get invitationsOnlyPilots;
 
   /// Button on the workspace invitations card that opens the pilot cards report.

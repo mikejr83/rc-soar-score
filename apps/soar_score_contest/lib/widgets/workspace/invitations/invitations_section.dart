@@ -7,6 +7,7 @@ import '../../../api_client_provider.dart';
 import '../../../connectivity_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../router.dart';
+import '../../../services/matrix/matrix_page_data.dart';
 import '../../../services/reports/pilot_cards/pilot_invitations.dart';
 import '../../../services/reports/report_kind.dart';
 import '../../../services/reports/report_launcher.dart';
@@ -29,6 +30,10 @@ class InvitationsSection extends StatefulWidget {
 class _InvitationsSectionState extends State<InvitationsSection> {
   PilotInvitationSession? _session;
   List<Id> _pilots = const [];
+
+  /// Helpers on a team while teams are on: invited with the pilots, but not
+  /// counted in the pilots' QR code coverage and given no cards.
+  List<Id> _helpers = const [];
   InvitationNames _names = const {};
   bool _loading = true;
   bool _failed = false;
@@ -76,6 +81,23 @@ class _InvitationsSectionState extends State<InvitationsSection> {
     }
     try {
       final participations = await client.participations(widget.contest.id);
+      // A helper can be invited only with teams on and a team of their own.
+      final configuration = await MatrixPageData.latestConfiguration(
+        client,
+        widget.contest.id,
+      );
+      final teamsOn = configuration?.config.coreOptions.teamsEnabled ?? false;
+      final onTeam = teamsOn
+          ? {
+              for (final m in await client.teamMemberships(widget.contest.id))
+                m.contestParticipationId,
+            }
+          : const <Id>{};
+      bool invitable(ContestParticipation p) => canHaveListInvitation(
+        p,
+        teamsEnabled: teamsOn,
+        hasTeam: onTeam.contains(p.id),
+      );
       // The send dialogs name the pilots who need their link passed on, so
       // sending waits until the names are known: a failed lookup shows the
       // card's retry instead.
@@ -104,10 +126,13 @@ class _InvitationsSectionState extends State<InvitationsSection> {
           for (final p in participations)
             if (canHaveInvitation(p)) p.id,
         ];
+        _helpers = [
+          for (final p in participations)
+            if (p.isHelper && invitable(p)) p.id,
+        ];
         _names = {
           for (final p in participations)
-            if (canHaveInvitation(p) &&
-                profiles[p.participantProfileId.value] != null)
+            if (invitable(p) && profiles[p.participantProfileId.value] != null)
               p.id.value: profiles[p.participantProfileId.value]!,
         };
         _session = session..addListener(_changed);
@@ -149,9 +174,10 @@ class _InvitationsSectionState extends State<InvitationsSection> {
     final missing = session == null
         ? const <Id>[]
         : [
-            for (final id in _pilots)
+            for (final id in [..._pilots, ..._helpers])
               if (!session.has(id)) id,
           ];
+    final missingPilots = missing.where(_pilots.contains).length;
     final reason = session == null
         ? null
         : invitationsUnavailableText(
@@ -166,17 +192,17 @@ class _InvitationsSectionState extends State<InvitationsSection> {
       text = l10n.invitationsLoadFailed;
     } else if (_pilots.isEmpty) {
       text = l10n.invitationsNoPilots;
-    } else if (missing.isEmpty) {
+    } else if (missingPilots == 0) {
       text = l10n.invitationsCoverageAll(_pilots.length);
     } else {
       text = l10n.invitationsCoverage(
-        _pilots.length - missing.length,
+        _pilots.length - missingPilots,
         _pilots.length,
       );
     }
     // Pilots without a link get one and an email; once everyone has a link the
     // button sends to all of them again.
-    final targets = missing.isNotEmpty ? missing : _pilots;
+    final targets = missing.isNotEmpty ? missing : [..._pilots, ..._helpers];
     final canSend =
         session != null &&
         !session.sending &&
