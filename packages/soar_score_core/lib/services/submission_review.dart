@@ -413,6 +413,17 @@ class SubmissionReview {
       return found;
     }
 
+    // A source that is named but is not an identifier is an unresolved
+    // source, not an absent one, so another reference cannot stand in.
+    for (final key in const [
+      'score_placeholder_id',
+      'score_attempt_id',
+      'current_attempt_id',
+    ]) {
+      if (payload[key] != null && _id(payload[key]) == null) {
+        return _Source.none;
+      }
+    }
     final namedPlaceholder = _id(payload['score_placeholder_id']);
     final attemptId =
         _id(payload['score_attempt_id']) ?? _id(payload['current_attempt_id']);
@@ -490,12 +501,16 @@ class SubmissionReview {
     final actor = mutation?.actorId;
     final authority = mutation?.authority;
     final invitation = _id(attempt?['invitation_id']);
+    final invitationMalformed =
+        attempt?['invitation_id'] != null && invitation == null;
     // Only an entry made as a participant or helper stands for a
     // participation; a director who also flies or redeemed a link is not
     // the pilot on the director's own score.
     Id? participation;
     if (trusted && _isParticipantEntry(authority)) {
-      if (invitation != null) {
+      if (invitationMalformed) {
+        participation = null;
+      } else if (invitation != null) {
         participation = names.participationOfInvitation(invitation);
       } else {
         participation =
@@ -522,7 +537,16 @@ class SubmissionReview {
   static bool _isParticipantEntry(Authority? authority) =>
       authority == Authority.participant || authority == Authority.helper;
 
-  static Id? _id(Object? value) => value is String ? Id.parse(value) : null;
+  /// Reads an identifier out of stored (untrusted) data: a value that is
+  /// missing or not an identifier is unresolved, never an error.
+  static Id? _id(Object? value) {
+    if (value is! String) return null;
+    try {
+      return Id.parse(value);
+    } on ArgumentError {
+      return null;
+    }
+  }
 }
 
 /// The verified, same-contest source of a conflict side: the placeholder

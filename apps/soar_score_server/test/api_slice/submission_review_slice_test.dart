@@ -272,6 +272,58 @@ void _tests(SliceBackend backend) {
     );
   });
 
+  test('malformed stored ids give safe null fields, not an error', () async {
+    final placeholder = await _placeholder(repository, assignments, rounds, 1);
+    core.ConflictRecord conflict(
+      Map<String, Object?> a,
+      Map<String, Object?> c,
+    ) => core.ConflictRecord(
+      id: core.Id.create(),
+      contestId: core.Id.parse(_contestId),
+      entityType: 'OfficialScore',
+      entityId: core.Id.create(),
+      competingMutationId: core.Id.create(),
+      reasonCode: 'director_over_participant',
+      requiresAction: false,
+      resolution: core.ConflictResolution.automatic,
+      createdAt: DateTime.utc(2026, 10, 17, 15),
+      acceptedPayload: a,
+      competingPayload: c,
+    );
+    final good = {
+      'score_placeholder_id': placeholder.id.value,
+      'components': _goodScore,
+    };
+    final bad = conflict(
+      {'score_attempt_id': 'not-an-id', 'components': _goodScore},
+      {'score_placeholder_id': 42, 'components': _goodScore},
+    );
+    final ok = conflict(good, good);
+    await repository.syncAcceptorStore.transaction((tx) async {
+      await tx.saveConflict(bad);
+      await tx.saveConflict(ok);
+    });
+    final base = '/contests/$_contestId/submissions/conflicts';
+
+    final listed = ((await api.expectOk('GET', base))['conflicts']! as List)
+        .cast<Map<String, Object?>>();
+
+    expect(listed, hasLength(2));
+    final byId = {for (final c in listed) c['id']: c};
+    final safe = byId[bad.id.value]!;
+    expect((safe['accepted']! as Map)['components'], isNull);
+    expect((safe['competing']! as Map)['components'], isNull);
+    expect(safe['assignment_id'], isNull);
+    expect((byId[ok.id.value]!['accepted']! as Map)['components'], _goodScore);
+
+    // A malformed id in the URL is still a request error.
+    final response = await api.send(
+      'GET',
+      '/contests/not-an-id/submissions/conflicts',
+    );
+    expect(response.status, anyOf(400, 404));
+  });
+
   test('acknowledging an unknown record is a 404', () async {
     await api.expectOk(
       'POST',

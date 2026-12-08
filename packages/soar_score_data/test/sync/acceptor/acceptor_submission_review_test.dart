@@ -949,6 +949,112 @@ void _tests(Backend backend) {
       });
     });
 
+    group('malformed stored identifiers', () {
+      Map<String, Object?> valid(Map<String, Object?> more) => {
+        'components': {'time_flown': 500},
+        'score_revision': 4,
+        ...more,
+      };
+
+      void expectUnresolved(core.SubmissionConflictSide side) {
+        expect(side.components, isNull);
+        expect(side.scoreRevision, isNull);
+        expect(side.actorParticipationId, isNull);
+        expect(side.actorName, isNull);
+      }
+
+      for (final key in [
+        'score_attempt_id',
+        'current_attempt_id',
+        'score_placeholder_id',
+      ]) {
+        test(
+          'in $key leave that side unresolved and the other intact',
+          () async {
+            final own = await placeholderRowOf();
+            final seen = await read(
+              await keepPayloads(
+                valid({'score_placeholder_id': own.id.value, key: 'not-an-id'}),
+                valid({'score_placeholder_id': own.id.value}),
+              ),
+            );
+
+            expectUnresolved(seen.accepted);
+            expect(seen.competing.components, {'time_flown': 500});
+            expect(seen.assignmentId, own.assignmentId);
+          },
+        );
+      }
+
+      for (final key in ['assignment_id', 'contest_participation_id']) {
+        test(
+          'in a placeholder-shaped $key leave that side unresolved',
+          () async {
+            final own = await placeholderRowOf();
+            final seen = await read(
+              await keepPayloads(
+                valid({
+                  'contest_id': contestId.value,
+                  'assignment_id': own.assignmentId.value,
+                  'contest_participation_id': own.contestParticipationId.value,
+                  key: 'not-an-id',
+                }),
+                valid({'score_placeholder_id': own.id.value}),
+              ),
+            );
+
+            expectUnresolved(seen.accepted);
+            expect(seen.competing.components, {'time_flown': 500});
+          },
+        );
+      }
+
+      test('in a non-string id are unresolved, not an error', () async {
+        final own = await placeholderRowOf();
+        final seen = await read(
+          await keepPayloads(
+            valid({'score_placeholder_id': 42}),
+            valid({'score_placeholder_id': own.id.value}),
+          ),
+        );
+
+        expectUnresolved(seen.accepted);
+        expect(seen.competing.components, {'time_flown': 500});
+      });
+
+      test('in one record do not hide the valid records', () async {
+        final own = await placeholderRowOf();
+        await keepPayloads(
+          valid({'score_placeholder_id': 'garbage'}),
+          valid({'score_attempt_id': 'garbage'}),
+        );
+        await keepPayloads(
+          valid({'score_placeholder_id': own.id.value}),
+          valid({'score_placeholder_id': own.id.value}),
+        );
+
+        final list = await harness.service.submissionConflicts(
+          accountId: harness.account,
+          contestId: contestId,
+        );
+
+        // The seeded conflict, the malformed one and the valid one.
+        expect(list, hasLength(3));
+        expect(
+          list.where((c) => c.accepted.components != null),
+          hasLength(2),
+          reason: 'the seeded and the valid record still resolve',
+        );
+        final bad = list.firstWhere(
+          (c) =>
+              c.accepted.components == null && c.competing.components == null,
+        );
+        expectUnresolved(bad.accepted);
+        expectUnresolved(bad.competing);
+        expect(bad.assignmentId, isNull);
+      });
+    });
+
     group('the waiting list', () {
       Future<void> write(
         core.ScorePlaceholder row,
