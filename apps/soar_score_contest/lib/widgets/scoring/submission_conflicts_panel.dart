@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_api/soar_score_api.dart';
+import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../services/preferences/director_time.dart';
@@ -16,9 +17,13 @@ class SubmissionConflictsPanel extends StatelessWidget {
     super.key,
     required this.controller,
     required this.groupName,
+    this.landings = const [],
   });
 
   final SubmissionReviewController controller;
+
+  /// The contest's landing results, to show a landing by its label.
+  final List<LandingResult> landings;
 
   /// What follows "group" for a conflict's group of a round.
   final String Function(int round, int group) groupName;
@@ -96,7 +101,10 @@ class SubmissionConflictsPanel extends StatelessWidget {
   ) {
     final yours = conflict.accepted.components;
     final theirs = conflict.competing;
-    final values = ScoreComponentsText.describe(theirs.components ?? const {});
+    final values = ScoreComponentsText.describe(
+      theirs.components ?? const {},
+      landings: landings,
+    );
     final at = theirs.at ?? conflict.createdAt;
     final who = theirs.actorName;
     final busy = controller.isAcknowledging(conflict.id);
@@ -125,7 +133,7 @@ class SubmissionConflictsPanel extends StatelessWidget {
                 if (yours != null)
                   Text(
                     words.submissionConflictYours(
-                      ScoreComponentsText.describe(yours),
+                      ScoreComponentsText.describe(yours, landings: landings),
                     ),
                   ),
                 Text(

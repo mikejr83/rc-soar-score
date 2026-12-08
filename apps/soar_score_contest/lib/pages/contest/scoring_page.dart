@@ -836,6 +836,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
                   if (_submissions case final submissions?)
                     SubmissionConflictsPanel(
                       controller: submissions,
+                      landings: c.data!.landings,
                       groupName: (round, group) {
                         final target = c.data!.roundByOrdinal(round);
                         return target == null

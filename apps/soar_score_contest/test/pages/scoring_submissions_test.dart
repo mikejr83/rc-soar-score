@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_api/soar_score_api.dart';
@@ -33,7 +35,12 @@ WaitingSubmissionDto _waiting(int pilot, {String? actor = 'Sam Lee'}) =>
       components: _flight,
     );
 
-SubmissionConflictDto _conflict(int pilot, {Id? id}) => SubmissionConflictDto(
+SubmissionConflictDto _conflict(
+  int pilot, {
+  Id? id,
+  Map<String, Object?> yours = _flight,
+  Map<String, Object?> theirs = _theirs,
+}) => SubmissionConflictDto(
   id: id ?? _id(100 + pilot),
   reasonCode: 'director_over_participant',
   createdAt: DateTime.utc(2026, 10, 17, 16),
@@ -42,11 +49,11 @@ SubmissionConflictDto _conflict(int pilot, {Id? id}) => SubmissionConflictDto(
   group: 1,
   participationId: scoringParticipationId(pilot),
   pilotName: 'Pilot $pilot',
-  accepted: const SubmissionConflictSideDto(components: _flight),
+  accepted: SubmissionConflictSideDto(components: yours),
   competing: SubmissionConflictSideDto(
     actorName: 'Sam Lee',
     at: DateTime.utc(2026, 10, 17, 15, 45),
-    components: _theirs,
+    components: theirs,
   ),
 );
 
@@ -161,5 +168,73 @@ void main() {
 
     expect(_key('submission-conflicts-ack-failed'), findsOneWidget);
     expect(_key('submission-conflict-${conflict.id.value}'), findsOneWidget);
+  });
+
+  testWidgets('both values show landings by their label, not their key', (
+    tester,
+  ) async {
+    final first = scoringAssignmentId(1, 1);
+    final server = ScoringServer()
+      ..submissionReview = true
+      ..seedScore(first, _flight)
+      ..submissionConflicts.add(
+        _conflict(
+          1,
+          yours: {..._flight, 'landing': 'within_1m'},
+          theirs: {..._theirs, 'landing': 'within_5m'},
+        ),
+      );
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+
+    expect(find.textContaining('Within 1 m'), findsOneWidget);
+    expect(find.textContaining('Within 5 m'), findsOneWidget);
+    expect(find.textContaining('within_1m'), findsNothing);
+    expect(find.textContaining('within_5m'), findsNothing);
+  });
+
+  testWidgets('acknowledging again after a failure works', (tester) async {
+    final first = scoringAssignmentId(1, 1);
+    final conflict = _conflict(1);
+    final server = ScoringServer()
+      ..submissionReview = true
+      ..acknowledgeStatus = 500
+      ..seedScore(first, _flight)
+      ..submissionConflicts.add(conflict);
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+
+    await tester.tap(_key('submission-conflict-ack-${conflict.id.value}'));
+    await tester.pumpAndSettle();
+    expect(_key('submission-conflicts-ack-failed'), findsOneWidget);
+
+    server.acknowledgeStatus = 200;
+    await tester.tap(_key('submission-conflict-ack-${conflict.id.value}'));
+    await tester.pumpAndSettle();
+
+    expect(server.acknowledgeRequests, 2);
+    expect(_key('submission-conflicts-panel'), findsNothing);
+  });
+
+  testWidgets('a second tap while the request is out sends nothing', (
+    tester,
+  ) async {
+    final first = scoringAssignmentId(1, 1);
+    final conflict = _conflict(1);
+    final gate = Completer<void>();
+    final server = ScoringServer()
+      ..submissionReview = true
+      ..holdAcknowledge = gate
+      ..seedScore(first, _flight)
+      ..submissionConflicts.add(conflict);
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+
+    final button = _key('submission-conflict-ack-${conflict.id.value}');
+    await tester.tap(button);
+    await tester.pump();
+    await tester.tap(button, warnIfMissed: false);
+    await tester.pump();
+    gate.complete();
+    await tester.pumpAndSettle();
+
+    expect(server.acknowledgeRequests, 1);
   });
 }

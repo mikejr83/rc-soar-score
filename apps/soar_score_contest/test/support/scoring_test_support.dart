@@ -90,6 +90,10 @@ class ScoringServer {
   /// Answers the acknowledge route with this status and a refusal.
   int acknowledgeStatus = 200;
 
+  /// How many acknowledge requests arrived, and a gate that holds them.
+  int acknowledgeRequests = 0;
+  Completer<void>? holdAcknowledge;
+
   /// Slots whose score is locked on its own.
   final Set<Id> lockedScores = {};
 
@@ -922,6 +926,8 @@ class ScoringServer {
         );
       }
       if (request.method == 'POST' && path.endsWith('/acknowledge')) {
+        acknowledgeRequests++;
+        await holdAcknowledge?.future;
         if (acknowledgeStatus != 200) {
           return _json({
             'error': {'code': 'internal_error', 'message': 'Try again.'},
