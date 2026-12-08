@@ -6742,6 +6742,40 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String scoreRetireAnyway(int round) {
+    return 'Ritira comunque dal turno $round';
+  }
+
+  @override
+  String scoreRetireChoiceHeading(int round) {
+    return 'Ritiro dal turno $round:';
+  }
+
+  @override
+  String scoreRetireInstead(int round) {
+    return 'Ritira invece dal turno $round';
+  }
+
+  @override
+  String scoreRetireStranded(String pilot, int round) {
+    return '$pilot ha già inserimenti dal turno $round in poi e verrebbe quindi ritirato prima di essi:';
+  }
+
+  @override
+  String scoreRetireStrandedEntry(int round, int group, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'waiting': 'in attesa di te',
+      'other': 'ufficiale',
+    });
+    return 'Turno $round, gruppo $group: $_temp0';
+  }
+
+  @override
+  String scoreRetireStrandedHint(int round) {
+    return 'Il ritiro dal turno $round conserva ogni inserimento dei turni volati dal pilota.';
+  }
+
+  @override
   String scoreRetireBody(String pilot, int round) {
     return '$pilot si ritira dalla manche $round in poi. I suoi voli non punteggiati da allora non sono mancanti e l\'inserimento dei punteggi è chiuso per lui.';
   }

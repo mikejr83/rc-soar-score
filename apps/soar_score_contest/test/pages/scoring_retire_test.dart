@@ -126,6 +126,62 @@ void main() {
     expect(find.text('Required'), findsNothing);
   });
 
+  testWidgets('entries in the round or later offer rule R as the default', (
+    tester,
+  ) async {
+    final server = ScoringServer()
+      ..seedScore(scoringAssignmentId(1, 2), {
+        'time_flown': 480,
+        'launch_height': 150,
+      });
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+
+    await _openMenuItem(tester, 1, 2, 'menu-retire');
+
+    expect(find.byKey(const ValueKey('retire-stranded')), findsOneWidget);
+    expect(find.text('Round 1, group 1: official'), findsOneWidget);
+    expect(find.text('Retire from round 2 instead'), findsOneWidget);
+    expect(find.text('Retire from round 1 anyway'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('retire-instead')));
+    await tester.pumpAndSettle();
+
+    final update = server.matrixServer.participationUpdates.single;
+    expect((update['body'] as Map)['retired_at_round'], 2);
+    expect(find.text('Bo Ray retired from round 2.'), findsOneWidget);
+  });
+
+  testWidgets('the director can keep the round chosen anyway', (tester) async {
+    final server = ScoringServer()
+      ..seedScore(scoringAssignmentId(1, 2), {
+        'time_flown': 480,
+        'launch_height': 150,
+      });
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+
+    await _openMenuItem(tester, 1, 2, 'menu-retire');
+    await tester.tap(find.byKey(const ValueKey('retire-confirm')));
+    await tester.pumpAndSettle();
+
+    final update = server.matrixServer.participationUpdates.single;
+    expect((update['body'] as Map)['retired_at_round'], 1);
+  });
+
+  testWidgets('no entry from the round on means no warning', (tester) async {
+    final server = ScoringServer()
+      ..seedScore(scoringAssignmentId(1, 1), {
+        'time_flown': 480,
+        'launch_height': 150,
+      });
+    await pumpScoringPage(tester, server, round: 2, group: 1);
+
+    await _openMenuItem(tester, 2, 1, 'menu-retire');
+
+    expect(find.byKey(const ValueKey('retire-stranded')), findsNothing);
+    expect(find.byKey(const ValueKey('retire-instead')), findsNothing);
+    expect(find.byKey(const ValueKey('retire-confirm')), findsOneWidget);
+  });
+
   testWidgets('the dialog says which scores stay', (tester) async {
     final server = ScoringServer();
     server.seedScore(scoringAssignmentId(2, 1), {

@@ -9832,6 +9832,42 @@ abstract class AppLocalizations {
   /// **'{pilot} reinstated.'**
   String scoreReinstated(String pilot);
 
+  /// Button of the retire dialog that keeps the round the director chose although entries exist from it on.
+  ///
+  /// In en, this message translates to:
+  /// **'Retire from round {round} anyway'**
+  String scoreRetireAnyway(int round);
+
+  /// Heading of one choice in the retire dialog, followed by what that choice does to the round counts.
+  ///
+  /// In en, this message translates to:
+  /// **'Retiring from round {round}:'**
+  String scoreRetireChoiceHeading(int round);
+
+  /// Default button of the retire dialog that retires from the round after the pilot's last entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retire from round {round} instead'**
+  String scoreRetireInstead(int round);
+
+  /// Warning of the retire dialog: the pilot has entries in the chosen round or later.
+  ///
+  /// In en, this message translates to:
+  /// **'{pilot} already has entries from round {round} on, so they would be retired before them:'**
+  String scoreRetireStranded(String pilot, int round);
+
+  /// One entry the retire dialog names: its round, group and whether it is official or waiting for the director.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round}, group {group}: {state, select, waiting{waiting for you} other{official}}'**
+  String scoreRetireStrandedEntry(int round, int group, String state);
+
+  /// Line of the retire dialog naming the round that keeps every entry in a round the pilot flew.
+  ///
+  /// In en, this message translates to:
+  /// **'Retiring from round {round} keeps every entry in a round the pilot flew.'**
+  String scoreRetireStrandedHint(int round);
+
   /// Body of the retire dialog.
   ///
   /// In en, this message translates to:

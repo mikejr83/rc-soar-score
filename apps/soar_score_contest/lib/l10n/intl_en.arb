@@ -7911,6 +7911,99 @@
       }
     }
   },
+  "@scoreRetireAnyway": {
+    "description": "Button of the retire dialog that keeps the round the director chose although entries exist from it on.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Trotzdem ab Runde {round} ausscheiden lassen",
+      "es": "Retirar igualmente desde la ronda {round}",
+      "fr": "Retirer quand même à partir du tour {round}",
+      "it": "Ritira comunque dal turno {round}"
+    }
+  },
+  "@scoreRetireChoiceHeading": {
+    "description": "Heading of one choice in the retire dialog, followed by what that choice does to the round counts.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Ausscheiden ab Runde {round}:",
+      "es": "Retirar desde la ronda {round}:",
+      "fr": "Retrait à partir du tour {round} :",
+      "it": "Ritiro dal turno {round}:"
+    }
+  },
+  "@scoreRetireInstead": {
+    "description": "Default button of the retire dialog that retires from the round after the pilot's last entry.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Stattdessen ab Runde {round} ausscheiden lassen",
+      "es": "Retirar desde la ronda {round} en su lugar",
+      "fr": "Retirer plutôt à partir du tour {round}",
+      "it": "Ritira invece dal turno {round}"
+    }
+  },
+  "@scoreRetireStranded": {
+    "description": "Warning of the retire dialog: the pilot has entries in the chosen round or later.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "{pilot} hat bereits Einträge ab Runde {round}, würde also vor ihnen ausscheiden:",
+      "es": "{pilot} ya tiene entradas desde la ronda {round}, así que se retiraría antes de ellas:",
+      "fr": "{pilot} a déjà des saisies à partir du tour {round} et serait donc retiré avant elles :",
+      "it": "{pilot} ha già inserimenti dal turno {round} in poi e verrebbe quindi ritirato prima di essi:"
+    }
+  },
+  "@scoreRetireStrandedEntry": {
+    "description": "One entry the retire dialog names: its round, group and whether it is official or waiting for the director.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Runde {round}, Gruppe {group}: {state, select, waiting{wartet auf Sie} other{offiziell}}",
+      "es": "Ronda {round}, grupo {group}: {state, select, waiting{esperando su decisión} other{oficial}}",
+      "fr": "Tour {round}, groupe {group} : {state, select, waiting{en attente de votre décision} other{officiel}}",
+      "it": "Turno {round}, gruppo {group}: {state, select, waiting{in attesa di te} other{ufficiale}}"
+    }
+  },
+  "@scoreRetireStrandedHint": {
+    "description": "Line of the retire dialog naming the round that keeps every entry in a round the pilot flew.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Ein Ausscheiden ab Runde {round} behält jeden Eintrag in einer Runde, die der Pilot geflogen ist.",
+      "es": "Retirar desde la ronda {round} conserva todas las entradas de rondas que el piloto voló.",
+      "fr": "Un retrait à partir du tour {round} conserve toutes les saisies des tours que le pilote a volés.",
+      "it": "Il ritiro dal turno {round} conserva ogni inserimento dei turni volati dal pilota."
+    }
+  },
   "@scoreRetireBody": {
     "description": "Body of the retire dialog.",
     "placeholders": {
@@ -13251,6 +13344,12 @@
   "scoreReinstateMenu": "Reinstate pilot (retired from round {round})",
   "scoreReinstateTitle": "Reinstate {pilot}?",
   "scoreReinstated": "{pilot} reinstated.",
+  "scoreRetireAnyway": "Retire from round {round} anyway",
+  "scoreRetireChoiceHeading": "Retiring from round {round}:",
+  "scoreRetireInstead": "Retire from round {round} instead",
+  "scoreRetireStranded": "{pilot} already has entries from round {round} on, so they would be retired before them:",
+  "scoreRetireStrandedEntry": "Round {round}, group {group}: {state, select, waiting{waiting for you} other{official}}",
+  "scoreRetireStrandedHint": "Retiring from round {round} keeps every entry in a round the pilot flew.",
   "scoreRetireBody": "{pilot} retires from round {round} on. Their unscored flights from then on are not missing, and score entry is closed for them.",
   "scoreRetireButton": "Retire pilot",
   "scoreRetireKeptScores": "{count, plural, =1{1 score already entered from round {round} on stays and still counts.} other{{count} scores already entered from round {round} on stay and still count.}}",
