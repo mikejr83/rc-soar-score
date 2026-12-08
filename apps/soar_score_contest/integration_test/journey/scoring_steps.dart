@@ -344,15 +344,11 @@ Future<ScoringRow?> _firstOpenRow(WidgetTester tester) async {
   if (first != null) {
     return first;
   }
-  final table = find.byKey(const ValueKey('score-table'));
   // An open row (a pilot's waiting entry opens as a form) is tall, so the
-  // rest of the list can be more than one step down.
-  ScoringRow? lower;
-  for (var step = 0; step < 4 && lower == null; step++) {
-    await tester.drag(table, const Offset(0, -600));
-    await tester.pump(const Duration(milliseconds: 300));
-    lower = open();
-  }
+  // rest of the list can be far below: walk the whole list for a row.
+  final names = await openRowNames(tester);
+  final lower = names.isEmpty ? null : await rowOf(tester, names.first);
+  final table = find.byKey(const ValueKey('score-table'));
   await tester.drag(table, const Offset(0, 4000));
   await tester.pump(const Duration(milliseconds: 300));
   return lower;
