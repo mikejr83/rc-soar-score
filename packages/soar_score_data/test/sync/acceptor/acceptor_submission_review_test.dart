@@ -949,6 +949,130 @@ void _tests(Backend backend) {
       });
     });
 
+    group('a placeholder and assignment naming different pilots', () {
+      Future<core.Id> otherPilot(core.ScorePlaceholder of) async =>
+          (await harness.serverRepository.contestParticipationRepository
+                  .listForContest(contestId))
+              .firstWhere((p) => p.id != of.contestParticipationId)
+              .id;
+
+      Future<void> disagree(core.ScorePlaceholder row, core.Id pilot) =>
+          harness.serverRepository.syncAcceptorStore.transaction(
+            (tx) => tx.writeEntity('ScorePlaceholder', {
+              ...row.toJson(),
+              'revision': row.revision + 1,
+              'contest_participation_id': pilot.value,
+            }),
+          );
+
+      void expectUntrusted(core.SubmissionConflict seen) {
+        for (final side in [seen.accepted, seen.competing]) {
+          expect(side.components, isNull);
+          expect(side.scoreRevision, isNull);
+          expect(side.actorParticipationId, isNull);
+        }
+        expect(seen.assignmentId, isNull);
+        expect(seen.participationId, isNull);
+        expect(seen.pilotName, isNull);
+      }
+
+      Map<String, Object?> payload(Map<String, Object?> ids) => {
+        ...ids,
+        'components': {'time_flown': 540},
+        'score_revision': 4,
+      };
+
+      test('is not trusted as a stored placeholder', () async {
+        final own = await placeholderRowOf();
+        await disagree(own, await otherPilot(own));
+        final ids = {'score_placeholder_id': own.id.value};
+
+        expectUntrusted(
+          await read(await keepPayloads(payload(ids), payload(ids))),
+        );
+      });
+
+      test('is not trusted as a placeholder-shaped payload', () async {
+        final own = await placeholderRowOf();
+        final ids = {
+          'contest_id': contestId.value,
+          'assignment_id': own.assignmentId.value,
+          'contest_participation_id': (await otherPilot(own)).value,
+        };
+
+        expectUntrusted(
+          await read(await keepPayloads(payload(ids), payload(ids))),
+        );
+      });
+
+      test('is not trusted through an attempt either', () async {
+        final attempt = (await harness.server.stores.of('ScoreAttempt').all())
+            .cast<core.ScoreAttempt>()
+            .firstWhere((a) => a.contestId == contestId);
+        final own = (await harness.server.stores.of('ScorePlaceholder').all())
+            .cast<core.ScorePlaceholder>()
+            .firstWhere((p) => p.id == attempt.scorePlaceholderId);
+        await disagree(own, await otherPilot(own));
+        final ids = {'score_attempt_id': attempt.id.value};
+
+        expectUntrusted(
+          await read(await keepPayloads(payload(ids), payload(ids))),
+        );
+      });
+
+      test(
+        'is omitted from the waiting list beside a valid neighbour',
+        () async {
+          final mine =
+              (await harness.server.stores.of('ScorePlaceholder').all())
+                  .cast<core.ScorePlaceholder>()
+                  .where((p) => p.contestId == contestId)
+                  .toList();
+          final bad = mine[0];
+          final good = mine[1];
+          Future<void> submit(core.ScorePlaceholder row, [core.Id? pilot]) =>
+              harness.serverRepository.syncAcceptorStore.transaction(
+                (tx) => tx.writeEntity('ScorePlaceholder', {
+                  ...row.toJson(),
+                  'revision': row.revision + 1,
+                  'state': 'Submitted',
+                  if (pilot != null) 'contest_participation_id': pilot.value,
+                }),
+              );
+          await submit(bad, await otherPilot(bad));
+          await submit(good);
+          final template =
+              (await harness.server.stores.of('ScoreAttempt').all())
+                  .cast<core.ScoreAttempt>()
+                  .firstWhere((a) => a.contestId == contestId)
+                  .toJson();
+          for (final row in [bad, good]) {
+            final id = core.Id.create();
+            await harness.server.stores.of('ScoreAttempt').upsertJson({
+              ...template,
+              'id': id.value,
+              'score_placeholder_id': row.id.value,
+              'client_mutation_id': 'attempt-${id.value}',
+            });
+          }
+
+          final list = await core.SubmissionReview(harness.serverRepository)
+              .waiting(contestId);
+
+          expect(list.map((w) => w.assignmentId), [good.assignmentId]);
+        },
+      );
+
+      test('consistent ids stay trusted', () async {
+        final own = await placeholderRowOf();
+        final ids = {'score_placeholder_id': own.id.value};
+        final seen = await read(await keepPayloads(payload(ids), payload(ids)));
+
+        expect(seen.accepted.components, {'time_flown': 540});
+        expect(seen.participationId, own.contestParticipationId);
+      });
+    });
+
     group('malformed stored identifiers', () {
       Map<String, Object?> valid(Map<String, Object?> more) => {
         'components': {'time_flown': 500},

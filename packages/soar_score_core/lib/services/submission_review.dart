@@ -224,6 +224,8 @@ class SubmissionReview {
         // assignment and participation are the contest's own.
         if (placeholder.contestId != contestId ||
             assignment.contestId != contestId ||
+            assignment.contestParticipationId !=
+                placeholder.contestParticipationId ||
             attempt.contestId != contestId ||
             attempt.scorePlaceholderId != placeholder.id ||
             !names.has(placeholder.contestParticipationId)) {
@@ -456,7 +458,7 @@ class SubmissionReview {
   }
 
   /// Whether the placeholder's assignment and participation both exist in
-  /// [contestId].
+  /// [contestId] and name the same participation.
   Future<bool> _relationsInContest(
     Id contestId,
     _Names names,
@@ -472,7 +474,9 @@ class SubmissionReview {
     final assignment = await _repository.matrixAssignmentRepository.findById(
       assignmentId,
     );
-    return assignment != null && assignment.contestId == contestId;
+    return assignment != null &&
+        assignment.contestId == contestId &&
+        assignment.contestParticipationId == participationId;
   }
 
   SubmissionConflictSide _side(
