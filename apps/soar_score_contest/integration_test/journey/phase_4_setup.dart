@@ -583,6 +583,22 @@ Future<void> runSetupPhase(Journey journey, JourneyContext data) async {
         // its second helper is on no team.
         await goToMainPage(tester);
         await openContest(tester, 'Mountain States Team F5J');
+
+        // The workspace card sends to the helper on a team with the pilots,
+        // and leaves the helper without a team out.
+        await tapRail(tester, 'Workspace');
+        await pumpUntilFound(tester, _key('workspace-invitations-send'));
+        await tapVisible(tester, _key('workspace-invitations-send'));
+        await pumpUntilFound(tester, _key('cards-send-dialog'));
+        final listed = tester.widget<Text>(_key('cards-send-names')).data!;
+        expect(listed, contains('Riley Sato'));
+        expect(listed, isNot(contains('Sage Tran')));
+        await tapVisible(tester, _key('cards-send-confirm'));
+        await pumpUntilFound(tester, _key('invitations-result-dialog'));
+        await tapVisible(tester, _key('invitations-result-close'));
+        await pumpUntilFound(tester, _key('invitations-snackbar'));
+        expect(stub.issuingSends, 1);
+
         await tapRail(tester, 'Participants');
         await pumpUntilFound(tester, _key('participants-table'));
         Future<void> select(String name) async {
