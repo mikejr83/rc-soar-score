@@ -46,6 +46,41 @@ void main() {
     templates = await InvitationTemplates.load(Directory('email'));
   });
 
+  group('a helper\'s mail', () {
+    InvitationMail helper() => InvitationMail(
+      to: 'sam@example.com',
+      pilotName: 'Sam Helper',
+      contestName: 'Spring Open',
+      contestStart: DateTime.utc(2026, 10, 17, 14),
+      contestEnd: DateTime.utc(2026, 10, 18, 3),
+      timeZone: 'America/Denver',
+      location: const [],
+      link: _link,
+      helper: true,
+    );
+
+    test('is worded for a helper in both parts and the subject', () {
+      final text = invitationMailText(helper(), templates);
+      expect(text, contains('You are a helper in Spring Open'));
+      expect(text, contains('scores for the pilots on your team'));
+      expect(text, isNot(contains('You are entered in')));
+      expect(text, contains(_link));
+      final html = invitationMailHtml(helper(), templates);
+      expect(html, contains('You are a helper in'));
+      expect(html, contains('<title>Your helper link for Spring Open</title>'));
+      expect(html, isNot(contains('You are entered in')));
+      expect(html, isNot(contains('{{')));
+      expect(invitationSubject(helper()), 'Your helper link for Spring Open');
+    });
+
+    test('a pilot\'s mail keeps its wording', () {
+      final text = invitationMailText(_mail(), templates);
+      expect(text, contains('You are entered in Spring Open'));
+      expect(text, contains('enter and review your scores:'));
+      expect(invitationSubject(_mail()), 'Your scoring link for Spring Open');
+    });
+  });
+
   group('plain text', () {
     test('writes the link and the contest in the contest\'s own zone', () {
       final text = invitationMailText(_mail(), templates);
