@@ -551,6 +551,84 @@ abstract class AppLocalizations {
   /// **'Retire pilot'**
   String get retirePilot;
 
+  /// Title of the dialog in which a pilot confirms retiring.
+  ///
+  /// In en, this message translates to:
+  /// **'Retire from this contest?'**
+  String get retireDialogTitle;
+
+  /// What retiring does when the pilot has scores in earlier rounds. round is the round the retirement starts at, previous the round before it.
+  ///
+  /// In en, this message translates to:
+  /// **'Your retirement starts at round {round}. Your scores up to round {previous} stay and count. Round {round} and the rounds after it are retired: no score is expected, and each counts as 0. Entry will be locked. The contest director can reinstate you.'**
+  String retireDialogBody(int round, int previous);
+
+  /// What retiring does when the pilot has no scores yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your retirement starts at round 1. You have no scores yet, so every round is retired: no score is expected, and each counts as 0. Entry will be locked. The contest director can reinstate you.'**
+  String get retireDialogBodyNoScores;
+
+  /// Shown instead of the confirmation when the pilot is already retired. round is the round the retirement starts at.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already retired from round {round}.'**
+  String retireDialogAlreadyRetired(int round);
+
+  /// Retiring refused: the contest is complete or locked, or scoring is not open to pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'Scoring is closed for this contest, so you cannot retire now.'**
+  String get retireDialogClosed;
+
+  /// Retiring refused: the contest has no draw yet.
+  ///
+  /// In en, this message translates to:
+  /// **'This contest is not taking scores yet, so you cannot retire now.'**
+  String get retireDialogNotAvailable;
+
+  /// Retiring refused: the pilot has an entry in every round.
+  ///
+  /// In en, this message translates to:
+  /// **'Every round already has an entry, so there is nothing left to retire from.'**
+  String get retireDialogNoRoundsLeft;
+
+  /// Button that confirms retiring.
+  ///
+  /// In en, this message translates to:
+  /// **'Retire'**
+  String get retireDialogConfirm;
+
+  /// Button that closes the retire dialog without retiring.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get retireDialogCancel;
+
+  /// Button that closes the retire dialog when there is nothing to confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get retireDialogClose;
+
+  /// Button in the retire dialog that repeats a request that failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retireDialogTryAgain;
+
+  /// Chip on the pilot overview of a retired pilot. round is the round the retirement starts at.
+  ///
+  /// In en, this message translates to:
+  /// **'Retired from round {round}'**
+  String scoringRetired(int round);
+
+  /// Chip on the pilot overview of a retired pilot when the round is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Retired'**
+  String get scoringRetiredPlain;
+
   /// Note under the results: a pilot's own scores are preliminary; used when the contest's official-score rule is unknown.
   ///
   /// In en, this message translates to:

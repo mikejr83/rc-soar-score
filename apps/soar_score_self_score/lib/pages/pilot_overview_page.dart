@@ -12,6 +12,7 @@ import '../router.dart';
 import '../widgets/connection_indicator.dart';
 import '../widgets/loadable_scaffold.dart';
 import '../widgets/pilot_round_card.dart';
+import '../widgets/retire_pilot_dialog.dart';
 import '../widgets/self_score_app_bar.dart';
 import '../widgets/status_chip.dart';
 
@@ -27,30 +28,10 @@ class PilotOverviewPage extends StatelessWidget {
   final String contestId;
   final String pilotId;
 
-  Future<void> _confirmRetire(BuildContext context, String name) async {
-    final retire = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text('Retire $name?'),
-        content: const Text(
-          'Future and unscored rounds count as zero, and score entry will '
-          'be locked. The contest director can reinstate the pilot.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Retire pilot'),
-          ),
-        ],
-      ),
-    );
-    if (retire == true && context.mounted) {
-      _notYet(context, 'Retiring a pilot is not connected yet (#146).');
-    }
+  Future<void> _confirmRetire(BuildContext context) async {
+    final retired = await showRetirePilotDialog(context);
+    // The overview reloads so it shows the retired state.
+    if (retired) scoreChanges.value++;
   }
 
   /// Copies the pilot's own invitation link. The server rebuilds it for the
@@ -129,10 +110,6 @@ class PilotOverviewPage extends StatelessWidget {
     );
   }
 
-  void _notYet(BuildContext context, String message) =>
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(message)));
-
   @override
   Widget build(BuildContext context) {
     final repository = context.repository;
@@ -170,7 +147,10 @@ class PilotOverviewPage extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _AccessChip(access: data.access),
+                _AccessChip(
+                  access: data.access,
+                  retiredFrom: data.retiredFromRound,
+                ),
                 Text(
                   '${data.rounds.length} rounds',
                   style: theme.textTheme.bodyMedium?.copyWith(color: muted),
@@ -198,16 +178,17 @@ class PilotOverviewPage extends StatelessWidget {
               label: Text(l10n.currentResults),
             ),
             const SizedBox(height: 8),
-            OutlinedButton.icon(
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(44),
-                foregroundColor: theme.colorScheme.error,
-                side: BorderSide(color: theme.colorScheme.error),
+            if (data.access != ScoringAccess.retired)
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(44),
+                  foregroundColor: theme.colorScheme.error,
+                  side: BorderSide(color: theme.colorScheme.error),
+                ),
+                onPressed: () => _confirmRetire(context),
+                icon: const Icon(Icons.person_off_outlined, size: 20),
+                label: Text(l10n.retirePilot),
               ),
-              onPressed: () => _confirmRetire(context, data.pilotName),
-              icon: const Icon(Icons.person_off_outlined, size: 20),
-              label: Text(l10n.retirePilot),
-            ),
           ],
         ),
       ),
@@ -217,9 +198,12 @@ class PilotOverviewPage extends StatelessWidget {
 
 /// The contest-level scoring state, from the server's access answer.
 class _AccessChip extends StatelessWidget {
-  const _AccessChip({required this.access});
+  const _AccessChip({required this.access, this.retiredFrom});
 
   final ScoringAccess access;
+
+  /// The round a retired pilot's retirement starts at, when known.
+  final int? retiredFrom;
 
   @override
   Widget build(BuildContext context) {
@@ -237,6 +221,13 @@ class _AccessChip extends StatelessWidget {
       ScoringAccess.closed => StatusChip(
         label: l10n.scoringClosed,
         icon: Icons.lock_outline,
+        style: StatusChipStyle.quiet,
+      ),
+      ScoringAccess.retired => StatusChip(
+        label: retiredFrom == null
+            ? l10n.scoringRetiredPlain
+            : l10n.scoringRetired(retiredFrom!),
+        icon: Icons.person_off_outlined,
         style: StatusChipStyle.quiet,
       ),
       ScoringAccess.completed => StatusChip(
