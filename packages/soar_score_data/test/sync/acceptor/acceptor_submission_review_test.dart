@@ -358,6 +358,43 @@ void _tests(Backend backend) {
       expect(seen.accepted.components, {'time_flown': 540});
     });
 
+    test(
+      'a director who redeemed a pilot link is not named as the pilot',
+      () async {
+        final participations = await harness
+            .serverRepository
+            .contestParticipationRepository
+            .listForContest(contestId);
+        Future<void> redeemed(core.ContestParticipation p, core.Id account) =>
+            harness.serverRepository.invitationRepository.save(
+              core.Invitation(
+                id: core.Id.create(),
+                contestId: contestId,
+                contestParticipationId: p.id,
+                protectedCredential: core.ProtectedCredential(
+                  'hash-${p.id.value}',
+                ),
+                issuedBy: harness.account,
+                issuedAt: DateTime.utc(2026, 10, 1),
+                redeemedByAccountId: account,
+                clientMutationId: 'issue-${p.id.value}',
+              ),
+            );
+        // The director's own account redeemed one pilot's link; the
+        // participant's account redeemed another's.
+        await redeemed(participations[0], directorActor);
+        await redeemed(participations[1], participantActor);
+        final seen = await read(await keep(mutations: [mA(), mB()]));
+
+        expect(seen.accepted.authority, core.Authority.director);
+        expect(seen.accepted.actorId, directorActor);
+        expect(seen.accepted.actorParticipationId, isNull);
+        expect(seen.accepted.actorName, isNull);
+        expect(seen.competing.actorParticipationId, participations[1].id);
+        expect(seen.competing.actorName, isNotEmpty);
+      },
+    );
+
     test('a mutation that is not stored leaves only its side bare', () async {
       final seen = await read(await keep(mutations: [mB()]));
 

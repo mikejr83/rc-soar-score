@@ -214,7 +214,9 @@ class SubmissionReview {
         final placeholder = placeholders[assignment.id];
         final attempt = placeholder == null ? null : attempts[placeholder.id];
         if (placeholder == null || attempt == null) continue;
-        final actor = names.actorOf(attempt.invitationId, attempt.actorId);
+        final actor = _isParticipantEntry(attempt.authority)
+            ? names.actorOf(attempt.invitationId, attempt.actorId)
+            : null;
         result.add(
           WaitingSubmission(
             attemptId: attempt.id,
@@ -392,7 +394,11 @@ class SubmissionReview {
       if (raw is Map) components = Map<String, Object?>.from(raw);
     }
     final actor = mutation?.actorId;
-    final byInvitation = actor == null
+    // Only an entry made as a participant or helper stands for a
+    // participation; a director who also flies or redeemed a link is not
+    // the pilot on the director's own score.
+    final byInvitation =
+        actor == null || !_isParticipantEntry(mutation?.authority)
         ? null
         : names.participationOfAccount(actor);
     final participation =
@@ -413,6 +419,9 @@ class SubmissionReview {
       payload: payload,
     );
   }
+
+  static bool _isParticipantEntry(Authority? authority) =>
+      authority == Authority.participant || authority == Authority.helper;
 
   static Id? _id(Object? value) => value is String ? Id.parse(value) : null;
 }
