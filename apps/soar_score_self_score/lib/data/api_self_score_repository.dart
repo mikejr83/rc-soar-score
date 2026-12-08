@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:soar_score_api/soar_score_api.dart';
 
@@ -15,6 +16,7 @@ import '../models/link_candidate.dart';
 import '../models/own_directory.dart';
 import '../models/past_contests.dart';
 import '../models/pilot_overview.dart';
+import '../models/pilot_retirement.dart';
 import '../models/pilot_round.dart';
 import '../models/results_snapshot.dart';
 import '../models/results_view.dart';
@@ -511,6 +513,72 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
       _read(() async => (await _client.participantInvitationLink()).link);
 
   @override
+  Future<PilotRetirement> retirementPreview() => _read(
+    () async => _retirement(await _client.participantRetirementPreview()),
+  );
+
+  @override
+  Future<PilotRetirement> retire() async => _retirement(
+    await _read(() async {
+      try {
+        return await _client.retireParticipant(
+          RetireParticipantRequest(clientMutationId: _retireMutationId()),
+        );
+      } on ApiHttpError catch (error) {
+        final reason = _refusalOf(_codeOf(error));
+        if (error.statusCode == 409 && reason != null) {
+          throw RetirementRefusedException(reason, _refusalText(reason));
+        }
+        rethrow;
+      }
+    }),
+  );
+
+  static RetirementUnavailable? _refusalOf(String? code) => switch (code) {
+    ParticipantRetirementCodes.scoringNotAvailable =>
+      RetirementUnavailable.notAvailable,
+    ParticipantRetirementCodes.noRoundsLeft =>
+      RetirementUnavailable.noRoundsLeft,
+    ParticipantRetirementCodes.scoringClosed ||
+    'contest_completed' ||
+    'contest_locked' => RetirementUnavailable.scoringClosed,
+    _ => null,
+  };
+
+  static String _refusalText(RetirementUnavailable reason) => switch (reason) {
+    RetirementUnavailable.scoringClosed =>
+      'Scoring is closed for this contest, so you cannot retire now.',
+    RetirementUnavailable.notAvailable =>
+      'This contest is not taking scores yet, so you cannot retire now.',
+    RetirementUnavailable.noRoundsLeft =>
+      'Every round already has an entry, so there is nothing to retire from.',
+  };
+
+  PilotRetirement _retirement(ParticipantRetirementDto dto) => PilotRetirement(
+    round: dto.retirementRound,
+    roundCount: dto.roundCount,
+    retired: dto.retired,
+    unavailable: _unavailable(dto.unavailable),
+  );
+
+  static RetirementUnavailable? _unavailable(String? code) => switch (code) {
+    null => null,
+    ParticipantRetirementCodes.scoringNotAvailable =>
+      RetirementUnavailable.notAvailable,
+    ParticipantRetirementCodes.noRoundsLeft =>
+      RetirementUnavailable.noRoundsLeft,
+    _ => RetirementUnavailable.scoringClosed,
+  };
+
+  // The server answers a repeat from the stored retirement, so the id only
+  // has to be unique. The random bound is a literal: `1 << 32` is 0 in a
+  // browser build.
+  static final _random = Random();
+  static String _retireMutationId() =>
+      'retire-${DateTime.now().microsecondsSinceEpoch}-'
+      '${_random.nextInt(0x100000000)}';
+
+  @override
   Future<PilotOverview> pilotOverview(String contestId, String pilotId) =>
       _read(() async => _overview(await _client.participantOverview()));
 
@@ -526,6 +594,7 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
         'open' => ScoringAccess.open,
         'not_open' || 'not_started' => ScoringAccess.notStarted,
         'contest_completed' => ScoringAccess.completed,
+        'retired' => ScoringAccess.retired,
         // Any other refusal is closed to the pilot.
         _ => ScoringAccess.closed,
       },

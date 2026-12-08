@@ -1,7 +1,7 @@
 import 'pilot_round.dart';
 
 /// Whether the contest takes scores now. Decided by the server.
-enum ScoringAccess { open, notStarted, closed, completed }
+enum ScoringAccess { open, notStarted, closed, completed, retired }
 
 /// Everything the pilot overview shows for one pilot.
 class PilotOverview {
@@ -35,4 +35,13 @@ class PilotOverview {
         orElse: () => rounds.last,
       )
       .number;
+
+  /// The round the pilot's retirement starts at: the first retired round.
+  /// Null when the pilot is not retired.
+  int? get retiredFromRound {
+    for (final round in rounds) {
+      if (round.status == PilotRoundStatus.retired) return round.number;
+    }
+    return null;
+  }
 }
