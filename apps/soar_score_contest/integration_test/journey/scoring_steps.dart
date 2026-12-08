@@ -345,10 +345,15 @@ Future<ScoringRow?> _firstOpenRow(WidgetTester tester) async {
     return first;
   }
   final table = find.byKey(const ValueKey('score-table'));
-  await tester.drag(table, const Offset(0, -600));
-  await tester.pump(const Duration(milliseconds: 300));
-  final lower = open();
-  await tester.drag(table, const Offset(0, 2000));
+  // An open row (a pilot's waiting entry opens as a form) is tall, so the
+  // rest of the list can be more than one step down.
+  ScoringRow? lower;
+  for (var step = 0; step < 4 && lower == null; step++) {
+    await tester.drag(table, const Offset(0, -600));
+    await tester.pump(const Duration(milliseconds: 300));
+    lower = open();
+  }
+  await tester.drag(table, const Offset(0, 4000));
   await tester.pump(const Duration(milliseconds: 300));
   return lower;
 }
