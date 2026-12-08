@@ -323,14 +323,14 @@ void _tests(Backend backend) {
         createdAt: DateTime.utc(2026, 10, 14, 11),
         acceptedPayload: {
           'id': scoreB.value,
-          'score_placeholder_id': source.value,
+          if (acceptedAttempt == null) 'score_placeholder_id': source.value,
           'score_attempt_id': ?acceptedAttempt?.value,
           'score_revision': 3,
           'components': {'time_flown': 540},
         },
         competingPayload: {
           'id': scoreA.value,
-          'score_placeholder_id': source.value,
+          if (competingAttempt == null) 'score_placeholder_id': source.value,
           'score_attempt_id': ?competingAttempt?.value,
           'score_revision': 3,
           'components': {'time_flown': 500},
@@ -860,6 +860,92 @@ void _tests(Backend backend) {
         expect(seen.accepted.components, {'time_flown': 540});
         expect(seen.assignmentId, own.assignmentId);
         expect(seen.participationId, own.contestParticipationId);
+      });
+    });
+
+    group('an attempt and a placeholder together', () {
+      void expectNothing(core.SubmissionConflict seen) {
+        for (final side in [seen.accepted, seen.competing]) {
+          expect(side.components, isNull);
+          expect(side.scoreRevision, isNull);
+          expect(side.actorParticipationId, isNull);
+          expect(side.actorName, isNull);
+        }
+        expect(seen.assignmentId, isNull);
+        expect(seen.roundId, isNull);
+        expect(seen.participationId, isNull);
+        expect(seen.pilotName, isNull);
+      }
+
+      Future<core.ScoreAttempt> ownAttempt() async =>
+          (await harness.server.stores.of('ScoreAttempt').all())
+              .cast<core.ScoreAttempt>()
+              .firstWhere((a) => a.contestId == contestId);
+
+      Map<String, Object?> payload(Map<String, Object?> ids) => {
+        ...ids,
+        'components': {'time_flown': 540},
+        'score_revision': 4,
+      };
+
+      test('that agree are trusted', () async {
+        final attempt = await ownAttempt();
+        final own = await placeholderRowOf();
+        final ids = {
+          'score_attempt_id': attempt.id.value,
+          'score_placeholder_id': attempt.scorePlaceholderId.value,
+        };
+        final seen = await read(await keepPayloads(payload(ids), payload(ids)));
+
+        expect(seen.accepted.components, {'time_flown': 540});
+        expect(seen.assignmentId, isNotNull);
+        expect(own.contestId, contestId);
+      });
+
+      test('are not combined with a foreign placeholder', () async {
+        await foreignAttempt();
+        final attempt = await ownAttempt();
+        final other = await placeholderRowOf(foreign: true);
+        final ids = {
+          'score_attempt_id': attempt.id.value,
+          'score_placeholder_id': other.id.value,
+        };
+
+        expectNothing(
+          await read(await keepPayloads(payload(ids), payload(ids))),
+        );
+      });
+
+      test('that name different placeholders are not trusted', () async {
+        final attempt = await ownAttempt();
+        final placeholders =
+            (await harness.server.stores.of('ScorePlaceholder').all())
+                .cast<core.ScorePlaceholder>()
+                .where(
+                  (p) =>
+                      p.contestId == contestId &&
+                      p.id != attempt.scorePlaceholderId,
+                );
+        final ids = {
+          'score_attempt_id': attempt.id.value,
+          'score_placeholder_id': placeholders.first.id.value,
+        };
+
+        expectNothing(
+          await read(await keepPayloads(payload(ids), payload(ids))),
+        );
+      });
+
+      test('with an attempt that does not exist are not trusted', () async {
+        final own = await placeholderRowOf();
+        final ids = {
+          'score_attempt_id': core.Id.create().value,
+          'score_placeholder_id': own.id.value,
+        };
+
+        expectNothing(
+          await read(await keepPayloads(payload(ids), payload(ids))),
+        );
       });
     });
 

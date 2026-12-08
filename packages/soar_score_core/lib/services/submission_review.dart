@@ -310,13 +310,23 @@ class SubmissionReview {
         record.competingMutationId,
         competing,
       );
-      final placeholder = await _placeholderOf(
+      final acceptedSource = await _resolveSource(
         tx,
         contestId,
         names,
         accepted,
+      );
+      final competingSource = await _resolveSource(
+        tx,
+        contestId,
+        names,
         competing,
       );
+      // The competing payload is the participant's, so its source takes
+      // precedence when both resolve; an unresolved side never hides the
+      // other, so the order of the sides does not matter.
+      final placeholder =
+          competingSource.placeholder ?? acceptedSource.placeholder;
       final participationId = _id(placeholder?['contest_participation_id']);
       final assignmentId = _id(placeholder?['assignment_id']);
       final found = assignmentId == null
@@ -329,20 +339,18 @@ class SubmissionReview {
       result.add(
         SubmissionConflict(
           record: record,
-          accepted: await _side(
-            tx,
-            contestId,
+          accepted: _side(
             names,
             acceptedMutation,
             accepted,
+            acceptedSource,
             participationId,
           ),
-          competing: await _side(
-            tx,
-            contestId,
+          competing: _side(
             names,
             competingMutation,
             competing,
+            competingSource,
             participationId,
           ),
           assignmentId: assignmentId,
@@ -359,49 +367,66 @@ class SubmissionReview {
     return result;
   }
 
-  Future<Map<String, Object?>?> _placeholderOf(
-    SyncAcceptorTransaction tx,
-    Id contestId,
-    _Names names,
-    Map<String, Object?> accepted,
-    Map<String, Object?> competing,
-  ) async {
-    // The competing payload is the participant's, so it takes precedence when
-    // both resolve. A payload that does not resolve never stops the other
-    // from supplying the metadata, so the order of the sides does not matter.
-    for (final payload in [competing, accepted]) {
-      final source = await _placeholderSource(tx, contestId, names, payload);
-      if (source.verified != null) return source.verified;
-    }
-    return null;
-  }
-
-  /// The placeholder a payload stands on, resolved inside [contestId]: the
-  /// stored placeholder it names, or a placeholder-shaped payload whose
-  /// assignment and participation both exist in the contest. [named] says the
-  /// payload names a placeholder at all; `verified` is null when what it names
-  /// does not resolve inside the contest.
-  Future<({Map<String, Object?>? verified, bool named})> _placeholderSource(
+  /// Resolves the one source a payload stands on, inside [contestId]. A
+  /// conflict side may expose values, revision, attribution or conflict
+  /// metadata only from a complete, same-contest source graph; anything
+  /// else gives [_Source.none].
+  ///
+  /// In order: the attempt named by `score_attempt_id`/`current_attempt_id`
+  /// (its placeholder must resolve too, and agree with any placeholder the
+  /// payload also names); the stored placeholder named by
+  /// `score_placeholder_id`; a placeholder-shaped payload whose own assignment
+  /// and participation resolve. A named source that does not resolve is never
+  /// replaced by another one.
+  Future<_Source> _resolveSource(
     SyncAcceptorTransaction tx,
     Id contestId,
     _Names names,
     Map<String, Object?> payload,
   ) async {
-    if (payload.containsKey('assignment_id') &&
-        payload.containsKey('contest_participation_id')) {
-      final ok =
-          payload['contest_id'] == contestId.value &&
-          await _relationsInContest(contestId, names, payload);
-      return (verified: ok ? payload : null, named: true);
+    final ownContest = contestId.value;
+    final claimed = payload['contest_id'];
+    if (claimed != null && claimed != ownContest) return _Source.none;
+
+    Future<Map<String, Object?>?> placeholder(Id id) async {
+      final found = await tx.findEntity('ScorePlaceholder', id);
+      if (found == null ||
+          found['contest_id'] != ownContest ||
+          !await _relationsInContest(contestId, names, found)) {
+        return null;
+      }
+      return found;
     }
-    final id = _id(payload['score_placeholder_id']);
-    if (id == null) return (verified: null, named: false);
-    final found = await tx.findEntity('ScorePlaceholder', id);
-    final ok =
-        found != null &&
-        found['contest_id'] == contestId.value &&
-        await _relationsInContest(contestId, names, found);
-    return (verified: ok ? found : null, named: true);
+
+    final namedPlaceholder = _id(payload['score_placeholder_id']);
+    final attemptId =
+        _id(payload['score_attempt_id']) ?? _id(payload['current_attempt_id']);
+    if (attemptId != null) {
+      final attempt = await tx.findEntity('ScoreAttempt', attemptId);
+      if (attempt == null || attempt['contest_id'] != ownContest) {
+        return _Source.none;
+      }
+      final ofAttempt = _id(attempt['score_placeholder_id']);
+      if (ofAttempt == null ||
+          (namedPlaceholder != null && namedPlaceholder != ofAttempt)) {
+        return _Source.none;
+      }
+      final resolved = await placeholder(ofAttempt);
+      return resolved == null
+          ? _Source.none
+          : _Source(placeholder: resolved, attempt: attempt);
+    }
+    if (namedPlaceholder != null) {
+      final resolved = await placeholder(namedPlaceholder);
+      return resolved == null ? _Source.none : _Source(placeholder: resolved);
+    }
+    if (payload.containsKey('assignment_id') &&
+        payload.containsKey('contest_participation_id') &&
+        claimed == ownContest &&
+        await _relationsInContest(contestId, names, payload)) {
+      return _Source(placeholder: payload);
+    }
+    return _Source.none;
   }
 
   /// Whether the placeholder's assignment and participation both exist in
@@ -424,49 +449,28 @@ class SubmissionReview {
     return assignment != null && assignment.contestId == contestId;
   }
 
-  Future<SubmissionConflictSide> _side(
-    SyncAcceptorTransaction tx,
-    Id contestId,
+  SubmissionConflictSide _side(
     _Names names,
     MutationRecord? mutation,
     Map<String, Object?> payload,
+    _Source source,
     Id? subject,
-  ) async {
+  ) {
+    // Nothing from a payload is shown unless its source resolved.
+    final trusted = source.placeholder != null;
     // The attempt behind the value says which invitation the entry came
     // through; that is the attribution. The account is only a fallback for
     // an entry with no invitation, and only when it names one participation.
-    final attemptId =
-        _id(payload['score_attempt_id']) ?? _id(payload['current_attempt_id']);
-    final found = attemptId == null
-        ? null
-        : await tx.findEntity('ScoreAttempt', attemptId);
-    // A stored payload is trusted only once a source entity of this contest
-    // is resolved: a same-contest attempt, or a same-contest placeholder (or
-    // a placeholder-shaped payload of this contest). A payload that names
-    // another contest, a foreign or unknown placeholder, or a foreign
-    // attempt, or that names no source at all, gives no values and no
-    // attribution.
-    final ownContest = contestId.value;
-    final attemptVerified = found != null && found['contest_id'] == ownContest;
-    final source = await _placeholderSource(tx, contestId, names, payload);
-    final placeholderVerified = source.verified != null;
-    final placeholderRejected = source.named && !placeholderVerified;
-    final outOfScope =
-        (payload['contest_id'] != null &&
-            payload['contest_id'] != ownContest) ||
-        (found != null && !attemptVerified) ||
-        placeholderRejected ||
-        !(attemptVerified || placeholderVerified);
-    final attempt = outOfScope ? null : found;
+    final attempt = source.attempt;
     Map<String, Object?>? components;
-    final direct = payload['components'];
-    if (outOfScope) {
-      components = null;
-    } else if (direct is Map) {
-      components = Map<String, Object?>.from(direct);
-    } else {
+    if (trusted) {
+      final direct = payload['components'];
       final raw = attempt?['raw_components'];
-      if (raw is Map) components = Map<String, Object?>.from(raw);
+      if (direct is Map) {
+        components = Map<String, Object?>.from(direct);
+      } else if (raw is Map) {
+        components = Map<String, Object?>.from(raw);
+      }
     }
     final actor = mutation?.actorId;
     final authority = mutation?.authority;
@@ -475,7 +479,7 @@ class SubmissionReview {
     // participation; a director who also flies or redeemed a link is not
     // the pilot on the director's own score.
     Id? participation;
-    if (!outOfScope && _isParticipantEntry(authority)) {
+    if (trusted && _isParticipantEntry(authority)) {
       if (invitation != null) {
         participation = names.participationOfInvitation(invitation);
       } else {
@@ -495,7 +499,7 @@ class SubmissionReview {
       at: mutation?.serverAcceptanceTime ?? mutation?.clientTime,
       sourceDevice: mutation?.sourceDevice,
       components: components,
-      scoreRevision: !outOfScope && revision is int ? revision : null,
+      scoreRevision: trusted && revision is int ? revision : null,
       payload: payload,
     );
   }
@@ -504,6 +508,18 @@ class SubmissionReview {
       authority == Authority.participant || authority == Authority.helper;
 
   static Id? _id(Object? value) => value is String ? Id.parse(value) : null;
+}
+
+/// The verified, same-contest source of a conflict side: the placeholder
+/// (its assignment and participation both in the contest) and, when the
+/// payload named one, the attempt that belongs to it.
+class _Source {
+  const _Source({this.placeholder, this.attempt});
+
+  static const none = _Source();
+
+  final Map<String, Object?>? placeholder;
+  final Map<String, Object?>? attempt;
 }
 
 /// Names of the contest's participations and the accounts and invitations
