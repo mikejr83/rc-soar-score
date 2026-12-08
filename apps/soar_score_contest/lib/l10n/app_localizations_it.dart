@@ -6139,6 +6139,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get scoreConfirming => 'Conferma in corso…';
 
   @override
+  String get scoreConflictChip => 'Conflitto';
+
+  @override
+  String get scoreConflictTooltip =>
+      'Un pilota o un aiutante ha inserito un punteggio diverso per questo volo. Il suo prevale. Controllalo in Conflitti di inserimento.';
+
+  @override
   String scoreCumulativePenalty(int count) {
     return '$count totale';
   }
@@ -6181,6 +6188,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get scoreEnterHint =>
       'Invio passa avanti. Invio sulla penalità salva e apre il pilota successivo.';
+
+  @override
+  String scoreEnteredAt(String time) {
+    return 'Inserito $time';
+  }
+
+  @override
+  String scoreEnteredBy(String name, String time) {
+    return 'Inserito da $name · $time';
+  }
 
   @override
   String get scoreFixToSave => 'Correggi per salvare';
@@ -7787,6 +7804,46 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get storageStatusUnavailable => 'Non disponibile';
+
+  @override
+  String get submissionConflictAcknowledge => 'Conferma';
+
+  @override
+  String get submissionConflictAcknowledgeTooltip =>
+      'Segna come controllato. L\'inserimento resta conservato nel registro.';
+
+  @override
+  String submissionConflictTheirs(String name, String time, String values) {
+    return 'Inserito da $name · $time: $values';
+  }
+
+  @override
+  String submissionConflictTheirsUnknown(String time, String values) {
+    return 'Inserimento di pilota o aiutante · $time: $values';
+  }
+
+  @override
+  String submissionConflictWhere(String pilot, int round, String group) {
+    return '$pilot · Round $round, gruppo $group';
+  }
+
+  @override
+  String submissionConflictYours(String values) {
+    return 'Il tuo punteggio: $values';
+  }
+
+  @override
+  String get submissionConflictsIntro =>
+      'Un pilota o un aiutante ha inserito per questi voli un punteggio diverso dal tuo. Il tuo prevale. Conferma ciascuno dopo averlo controllato; resta conservato nel registro.';
+
+  @override
+  String get submissionConflictsLoadFailed =>
+      'Non è stato possibile leggere i conflitti di inserimento.';
+
+  @override
+  String submissionConflictsTitle(int count) {
+    return 'Conflitti di inserimento ($count)';
+  }
 
   @override
   String get syncBack => 'Indietro';

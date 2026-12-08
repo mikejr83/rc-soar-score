@@ -76,6 +76,20 @@ class ScoringServer {
   final MatrixServer matrixServer;
   final Map<Id, OfficialScore> _score;
 
+  /// What the submission review routes answer (#1129). Left empty, the
+  /// routes answer 409 `backend_only` like an installation's own service.
+  bool submissionReview = false;
+
+  /// With [submissionReview], whether conflict records are kept; an
+  /// installation reads waiting submissions but answers `backend_only` here.
+  bool conflictsKept = true;
+  final waitingSubmissions = <WaitingSubmissionDto>[];
+  final submissionConflicts = <SubmissionConflictDto>[];
+  final acknowledgedConflicts = <Id>[];
+
+  /// Answers the acknowledge route with this status and a refusal.
+  int acknowledgeStatus = 200;
+
   /// Slots whose score is locked on its own.
   final Set<Id> lockedScores = {};
 
@@ -880,6 +894,45 @@ class ScoringServer {
         'code': failure == 403 ? 'forbidden' : 'unavailable',
         'message': 'Not available.',
       }, failure);
+    }
+    if (path.contains('/submissions/')) {
+      if (!submissionReview ||
+          (!conflictsKept && !path.endsWith('/submissions/waiting'))) {
+        return _json({
+          'error': {'code': 'backend_only', 'message': 'Hosted service only.'},
+        }, 409);
+      }
+      if (request.method == 'GET' && path.endsWith('/submissions/waiting')) {
+        return _json(
+          WaitingSubmissionsDto(
+            contestId: matrixServer.contest.id,
+            submissions: waitingSubmissions,
+          ).toJson(),
+        );
+      }
+      if (request.method == 'GET' && path.endsWith('/submissions/conflicts')) {
+        return _json(
+          SubmissionConflictsDto(
+            contestId: matrixServer.contest.id,
+            conflicts: [
+              for (final c in submissionConflicts)
+                if (!acknowledgedConflicts.contains(c.id)) c,
+            ],
+          ).toJson(),
+        );
+      }
+      if (request.method == 'POST' && path.endsWith('/acknowledge')) {
+        if (acknowledgeStatus != 200) {
+          return _json({
+            'error': {'code': 'internal_error', 'message': 'Try again.'},
+          }, acknowledgeStatus);
+        }
+        final id = Id.parse(path.split('/')[path.split('/').length - 2]);
+        acknowledgedConflicts.add(id);
+        return _json(
+          submissionConflicts.firstWhere((c) => c.id == id).toJson(),
+        );
+      }
     }
     if (request.method == 'GET' && path.endsWith('/landing-tables')) {
       if (noLandingTable) return _json({'landing_tables': []});

@@ -1,0 +1,186 @@
+{
+  "@@locale": "en",
+  "scoreEnteredBy": "Entered by {name} · {time}",
+  "@scoreEnteredBy": {
+    "description": "Line on a score row that waits for the director: who entered it and when.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Eingegeben von {name} · {time}",
+      "es": "Introducido por {name} · {time}",
+      "fr": "Saisi par {name} · {time}",
+      "it": "Inserito da {name} · {time}"
+    }
+  },
+  "scoreEnteredAt": "Entered {time}",
+  "@scoreEnteredAt": {
+    "description": "Line on a waiting score row when the service does not know who entered it.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Eingegeben {time}",
+      "es": "Introducido {time}",
+      "fr": "Saisi {time}",
+      "it": "Inserito {time}"
+    }
+  },
+  "scoreConflictChip": "Conflict",
+  "@scoreConflictChip": {
+    "description": "Indicator chip on a score row that has a participant entry the director's score won over, not yet acknowledged.",
+    "x-translations": {
+      "de": "Konflikt",
+      "es": "Conflicto",
+      "fr": "Conflit",
+      "it": "Conflitto"
+    }
+  },
+  "scoreConflictTooltip": "A pilot or helper entered a different score for this flight. Yours stands. Review it in Submission conflicts.",
+  "@scoreConflictTooltip": {
+    "description": "Tooltip of the Conflict chip.",
+    "x-translations": {
+      "de": "Ein Pilot oder Helfer hat für diesen Flug eine andere Wertung eingegeben. Ihre bleibt bestehen. Prüfen Sie sie unter Eingabekonflikte.",
+      "es": "Un piloto o ayudante introdujo otra puntuación para este vuelo. La suya prevalece. Revísela en Conflictos de entradas.",
+      "fr": "Un pilote ou un assistant a saisi un autre score pour ce vol. Le vôtre prévaut. Vérifiez-le dans Conflits de saisies.",
+      "it": "Un pilota o un aiutante ha inserito un punteggio diverso per questo volo. Il suo prevale. Controllalo in Conflitti di inserimento."
+    }
+  },
+  "submissionConflictsTitle": "Submission conflicts ({count})",
+  "@submissionConflictsTitle": {
+    "description": "Title of the Scoring page card that lists pilot entries the director's score won over.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Eingabekonflikte ({count})",
+      "es": "Conflictos de entradas ({count})",
+      "fr": "Conflits de saisies ({count})",
+      "it": "Conflitti di inserimento ({count})"
+    }
+  },
+  "submissionConflictsIntro": "A pilot or helper entered a different score for these flights than yours. Yours stands. Acknowledge each one once you have looked at it; it is kept in the record.",
+  "@submissionConflictsIntro": {
+    "description": "Explanation under the title of the submission conflicts card.",
+    "x-translations": {
+      "de": "Ein Pilot oder Helfer hat für diese Flüge eine andere Wertung eingegeben als Sie. Ihre bleibt bestehen. Bestätigen Sie jeden Eintrag, sobald Sie ihn geprüft haben; er bleibt im Protokoll erhalten.",
+      "es": "Un piloto o ayudante introdujo para estos vuelos una puntuación distinta de la suya. La suya prevalece. Confirme cada una cuando la haya revisado; se conserva en el registro.",
+      "fr": "Un pilote ou un assistant a saisi pour ces vols un score différent du vôtre. Le vôtre prévaut. Confirmez chaque entrée une fois examinée ; elle reste conservée dans l'historique.",
+      "it": "Un pilota o un aiutante ha inserito per questi voli un punteggio diverso dal tuo. Il tuo prevale. Conferma ciascuno dopo averlo controllato; resta conservato nel registro."
+    }
+  },
+  "submissionConflictWhere": "{pilot} · Round {round}, group {group}",
+  "@submissionConflictWhere": {
+    "description": "Heading of one entry of the submission conflicts card.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "{pilot} · Runde {round}, Gruppe {group}",
+      "es": "{pilot} · Ronda {round}, grupo {group}",
+      "fr": "{pilot} · Manche {round}, groupe {group}",
+      "it": "{pilot} · Round {round}, gruppo {group}"
+    }
+  },
+  "submissionConflictYours": "Your score: {values}",
+  "@submissionConflictYours": {
+    "description": "Line of a submission conflict with the value that stands.",
+    "placeholders": {
+      "values": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Ihre Wertung: {values}",
+      "es": "Su puntuación: {values}",
+      "fr": "Votre score : {values}",
+      "it": "Il tuo punteggio: {values}"
+    }
+  },
+  "submissionConflictTheirs": "Entered by {name} · {time}: {values}",
+  "@submissionConflictTheirs": {
+    "description": "Line of a submission conflict with the participant's kept value.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "values": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Eingegeben von {name} · {time}: {values}",
+      "es": "Introducido por {name} · {time}: {values}",
+      "fr": "Saisi par {name} · {time} : {values}",
+      "it": "Inserito da {name} · {time}: {values}"
+    }
+  },
+  "submissionConflictTheirsUnknown": "Pilot or helper entry · {time}: {values}",
+  "@submissionConflictTheirsUnknown": {
+    "description": "Line of a submission conflict when the service does not know who entered it.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "values": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Eingabe von Pilot oder Helfer · {time}: {values}",
+      "es": "Entrada de piloto o ayudante · {time}: {values}",
+      "fr": "Saisie du pilote ou de l'assistant · {time} : {values}",
+      "it": "Inserimento di pilota o aiutante · {time}: {values}"
+    }
+  },
+  "submissionConflictAcknowledge": "Acknowledge",
+  "@submissionConflictAcknowledge": {
+    "description": "Button that marks a submission conflict as reviewed.",
+    "x-translations": {
+      "de": "Bestätigen",
+      "es": "Confirmar",
+      "fr": "Confirmer",
+      "it": "Conferma"
+    }
+  },
+  "submissionConflictAcknowledgeTooltip": "Mark as reviewed. The entry is kept in the record.",
+  "@submissionConflictAcknowledgeTooltip": {
+    "description": "Tooltip of the Acknowledge button.",
+    "x-translations": {
+      "de": "Als geprüft markieren. Der Eintrag bleibt im Protokoll erhalten.",
+      "es": "Marcar como revisado. La entrada se conserva en el registro.",
+      "fr": "Marquer comme examiné. L'entrée reste conservée dans l'historique.",
+      "it": "Segna come controllato. L'inserimento resta conservato nel registro."
+    }
+  },
+  "submissionConflictsLoadFailed": "The submission conflicts could not be read.",
+  "@submissionConflictsLoadFailed": {
+    "description": "Message on the Scoring page when the submission conflicts could not be loaded.",
+    "x-translations": {
+      "de": "Die Eingabekonflikte konnten nicht gelesen werden.",
+      "es": "No se pudieron leer los conflictos de entradas.",
+      "fr": "Les conflits de saisies n'ont pas pu être lus.",
+      "it": "Non è stato possibile leggere i conflitti di inserimento."
+    }
+  }
+}

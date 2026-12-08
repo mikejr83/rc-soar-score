@@ -14,7 +14,9 @@ import '../../services/scoring/row_save.dart';
 import '../../services/scoring/score_check.dart';
 import '../../services/scoring/score_preview.dart';
 import '../../services/scoring/scoring_controller.dart';
+import '../../services/preferences/director_time.dart';
 import '../../services/scoring/scoring_row.dart';
+import '../../services/scoring/submission_review_controller.dart';
 import '../../services/sync/app_sync.dart';
 import '../../services/workspace/next_step/next_step_text.dart';
 import '../../widgets/contest_scope.dart';
@@ -32,6 +34,7 @@ import '../../widgets/scoring/score_grid_columns.dart';
 import '../../widgets/scoring/score_row_tile.dart';
 import '../../widgets/scoring/scoring_context_strip.dart';
 import '../../widgets/scoring/scoring_toolbar.dart';
+import '../../widgets/scoring/submission_conflicts_panel.dart';
 import '../../widgets/scoring/confirm_zeros_dialog.dart';
 import '../../widgets/scoring/re_flight_row_view.dart';
 import '../../widgets/scoring/refly_cancel_dialog.dart';
@@ -74,6 +77,7 @@ class ContestScoringPage extends StatefulWidget {
 
 class _ContestScoringPageState extends State<ContestScoringPage> {
   ScoringController? _controller;
+  SubmissionReviewController? _submissions;
   String? _focusRow;
   String? _focusField;
   final Map<String, Id> _discardIds = {};
@@ -112,6 +116,11 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
       round: widget.round,
       group: widget.group,
     )..addListener(_changed);
+    // Who entered what, and the entries the director's score won over (#1129).
+    // Its own controller: it never holds up or fails the scoring rows.
+    _submissions = SubmissionReviewController(client: client, contestId: id)
+      ..addListener(_changed);
+    unawaited(_submissions!.load());
     widget.guard?.attach(
       _confirmLeave,
       hasChanges: () => _moving || (_controller?.hasUnsaved ?? false),
@@ -157,6 +166,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     unawaited(_syncSubscription?.cancel());
     widget.guard?.detach(_confirmLeave);
     _controller?.dispose();
+    _submissions?.dispose();
     super.dispose();
   }
 
@@ -758,7 +768,10 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
   @override
   Widget build(BuildContext context) => ReloadOnSync.contest(
     contestId: widget.contestId,
-    onSynced: () => unawaited(_controller?.refreshAfterSync()),
+    onSynced: () {
+      unawaited(_controller?.refreshAfterSync());
+      unawaited(_submissions?.load());
+    },
     child: _scaffold(context),
   );
 
@@ -820,6 +833,16 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
                     onCancelReFlight: _cancelReFlight,
                   ),
                   ScoringContextStrip(controller: c),
+                  if (_submissions case final submissions?)
+                    SubmissionConflictsPanel(
+                      controller: submissions,
+                      groupName: (round, group) {
+                        final target = c.data!.roundByOrdinal(round);
+                        return target == null
+                            ? NextStepText.group(group)
+                            : scoringGroupName(words, c.data!, target, group);
+                      },
+                    ),
                 ],
               ),
             ),
@@ -917,6 +940,20 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     );
   }
 
+  /// "Entered by Sam · 10/8/2026 14:31 CEST" for a waiting submission whose
+  /// entry the service knows, else null.
+  String? _enteredBy(ScoringRow row) {
+    if (!row.hasPendingSubmission) return null;
+    final waiting = _submissions?.waitingFor(row.id);
+    if (waiting == null) return null;
+    final words = AppLocalizations.of(context);
+    final at = DirectorTime.of(context)(waiting.enteredAt);
+    final name = waiting.actorName;
+    return name == null
+        ? words.scoreEnteredAt(at)
+        : words.scoreEnteredBy(name, at);
+  }
+
   Widget _tile(
     ScoringController c,
     ScoringRow row,
@@ -984,6 +1021,8 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
           ? c.confirmAutomaticSkip(row)
           : c.markOfficialSkip(row),
       focusField: _focusRow == row.id.value ? _focusField : null,
+      enteredBy: _enteredBy(row),
+      hasConflict: _submissions?.hasConflict(row.id) ?? false,
       actions: ScoreRowActions(
         onActivate: () => c.activate(row.id),
         onSave: () => _save(row),
