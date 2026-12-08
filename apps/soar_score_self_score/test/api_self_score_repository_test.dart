@@ -609,6 +609,15 @@ void main() {
     );
   });
 
+  test('overall results of a contest without teams carry none', () async {
+    final body = jsonDecode(_fixture('overall_results')) as Map<String, dynamic>
+      ..remove('team_standings');
+    final results = await _repository((_) => _json(jsonEncode(body)))
+        .results('c');
+    expect(results.snapshot.teams, isEmpty);
+    expect(results.snapshot.pilots, isNotEmpty);
+  });
+
   test('a lost session asks for the link again', () async {
     final repository = _repository(
       (_) => _json(
