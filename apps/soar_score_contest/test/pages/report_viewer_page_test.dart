@@ -978,10 +978,9 @@ void main() {
 
       await tester.tap(find.widgetWithText(CheckboxListTile, 'Club'));
       await tester.pumpAndSettle();
-      expect(
-        await ReportOptionsStore(uiStore, 'local').load('sheet'),
-        {'club': '1'},
-      );
+      expect(await ReportOptionsStore(uiStore, 'local').load('sheet'), {
+        'club': '1',
+      });
 
       // A fresh view on the same store starts with the stored choice.
       await tester.pumpWidget(const SizedBox());
@@ -1019,10 +1018,7 @@ void main() {
         report: ReportKind.sheet,
       );
       expect(_dropdown(tester, 'To round'), '2');
-      expect(
-        await ReportOptionsStore(uiStore, 'local').load('sheet'),
-        isEmpty,
-      );
+      expect(await ReportOptionsStore(uiStore, 'local').load('sheet'), isEmpty);
     });
 
     testWidgets(
