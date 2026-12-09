@@ -302,6 +302,8 @@ export class PublishedContest {
   private readonly flights = new Map<number, JsonMap[]>();
   /** The group of each pilot's original flight in each round, by `round:pilotKey`, from the draw. */
   private readonly drawnGroupOf = new Map<string, number>();
+  /** Every live assignment of a round (originals, re-flights, moves), for who is drawn into which group. */
+  private readonly assignmentsOf = new Map<number, { pilotKey: string; group: number; reflight?: number }[]>();
   private readonly standings = new Map<number, JsonMap[]>();
   private readonly teams: JsonMap[];
   private readonly teamStandings = new Map<number, JsonMap[]>();
@@ -323,8 +325,12 @@ export class PublishedContest {
     }
     for (const r of (dto.matrix?.rounds as JsonMap[] | undefined) ?? []) {
       for (const a of (r.assignments as JsonMap[] | undefined) ?? []) {
-        // Only the original draw: a re-flight or move is a later flight, not the round's group.
         if (typeof a.pilot_key !== "string" || typeof a.group !== "number") continue;
+        const rf = typeof a.re_flight === "number" && a.re_flight > 0 ? a.re_flight : undefined;
+        const list = this.assignmentsOf.get(num(r.round)) ?? [];
+        list.push({ pilotKey: a.pilot_key, group: a.group, reflight: rf });
+        this.assignmentsOf.set(num(r.round), list);
+        // Only the original draw links the overall cell: a re-flight or move is a later flight.
         if (a.flight_kind !== undefined && a.flight_kind !== "original") continue;
         this.drawnGroupOf.set(`${num(r.round)}:${a.pilot_key}`, a.group);
       }
@@ -491,15 +497,22 @@ export class PublishedContest {
    * have many reasons, so that row carries no explanation (#1019).
    */
   private addUnflownRows(round: number, groups: Map<string, FlightGroup>): void {
-    for (const [key, group] of this.drawnGroupOf) {
-      const at = key.indexOf(":");
-      if (Number(key.slice(0, at)) !== round) continue;
-      const pilotKey = key.slice(at + 1);
-      if (this.flights.get(round)?.some((f) => str(f.pilot_key) === pilotKey)) continue;
+    for (const { pilotKey, group, reflight } of this.assignmentsOf.get(round) ?? []) {
+      const flown = (this.flights.get(round) ?? []).some(
+        (f) =>
+          str(f.pilot_key) === pilotKey &&
+          num(f.group) === group &&
+          (typeof f.re_flight === "number" && f.re_flight > 0 ? f.re_flight : undefined) === reflight,
+      );
+      if (flown) continue;
       const retiredAt = this.participants.get(pilotKey)?.retired_at_round;
-      const id = `${group}:0`;
+      const id = `${group}:${reflight ?? 0}`;
       let g = groups.get(id);
-      if (!g) groups.set(id, (g = { round, group, flights: [] }));
+      if (!g) {
+        const sourceGroup = reflight === undefined ? undefined : this.sourceGroups.get(`${round}:${reflight}:${group}`);
+        const drawn = reflight !== undefined && this.drawnGroups.has(`${round}:${reflight}:${group}`);
+        groups.set(id, (g = { round, group, reflight, sourceGroup, drawn, flights: [] }));
+      }
       (g.unflown ??= []).push({
         pilotKey,
         name: this.pilotLabel(pilotKey),

@@ -96,10 +96,15 @@ function GroupLink({
   row: PilotStandingRow;
   children: ReactNode;
 }) {
+  const t = useTranslations("results.contest");
   if (!row.drawnRounds.has(round)) return <>{children}</>;
   return (
     <Link href={contestFlightGroupsPath(contestId, round, row.pilotKey)} className={styles.scoreLink}>
       {children}
+      <span className="visually-hidden">
+        {" "}
+        {pilotName(row)}, {t("round.number", { round })}
+      </span>
     </Link>
   );
 }

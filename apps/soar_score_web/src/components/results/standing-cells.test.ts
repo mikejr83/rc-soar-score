@@ -98,7 +98,8 @@ test("a round missed without retiring keeps a plain dash that links to the drawn
   const row = new PublishedContest(dto).rowsAsOf(3).find((r) => r.lastName === "Baker")!;
   const [, , , , , , r2] = cells(render(row));
   expect(r2).toContain("/rounds/2/flight-groups?pilot=baker");
-  expect(r2).toContain(">-</a>");
+  expect(r2).toContain(">-<");
+  expect(r2).toContain("Baker, Round 2");
   expect(r2).not.toContain(">R<");
   expect(r2).not.toContain("retired");
 });

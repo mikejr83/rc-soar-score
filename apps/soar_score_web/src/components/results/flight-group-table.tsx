@@ -114,7 +114,7 @@ export function FlightGroupTable({
                 return (
                   <tr
                     key={`${f.pilotKey}-granted-${f.sequence}`}
-                    id={rowId}
+                    id={highlighted ? flightRowId(group, f.pilotKey) : undefined}
                     className={highlighted ? styles.highlight : undefined}
                     aria-current={highlighted ? "true" : undefined}
                   >

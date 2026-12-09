@@ -362,4 +362,19 @@ describe("retired pilots in the flight groups (#1019)", () => {
     expect(contest.flightGroupsOf(2).every((g) => !g.unflown?.length)).toBe(true);
     expect(contest.rowsAsOf(3).find((r) => r.pilotKey === "baker")!.drawnRounds.size).toBe(0);
   });
+
+  test("a pilot with only a re-flight score still gets a row in their original group; a flown group gets none", () => {
+    const dto = fakePublication();
+    const round3 = (dto.matrix!.rounds as Record<string, unknown>[]).find((x) => x.round === 3)!;
+    round3.assignments = [
+      { pilot_key: "waters", group: 2, re_flight: null, flight_kind: "original" },
+      { pilot_key: "waters", group: 2, re_flight: 1, flight_kind: "re_flight" },
+      { pilot_key: "smith", group: 1, re_flight: null, flight_kind: "original" },
+    ];
+    dto.scores = (dto.scores ?? []).filter((x) => !(x.pilot_key === "waters" && x.round === 3 && x.granted === true));
+    const groups = new PublishedContest(dto).flightGroupsOf(3);
+    expect(groups.find((g) => g.group === 2 && g.reflight === undefined)?.unflown?.map((r) => r.pilotKey)).toEqual(["waters"]);
+    expect(groups.every((g) => !(g.group === 2 && g.reflight === 1 && g.unflown?.length))).toBe(true);
+    expect(groups.find((g) => g.group === 1)?.unflown).toBeUndefined();
+  });
 });
