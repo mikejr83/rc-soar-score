@@ -59,6 +59,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String invitationHelperBody(String contest) {
+    return 'You are helping your team in $contest. Continue to see your team\'s pilots and enter scores for them. You can come back through the same link at any time.';
+  }
+
+  @override
+  String helperPilotHint(String pilot) {
+    return 'You are entering scores for $pilot. Score a round in the order it is listed.';
+  }
+
+  @override
+  String get continueAsHelper => 'Continue';
+
+  @override
   String get continueAsGuest => 'Continue as guest';
 
   @override
@@ -160,6 +173,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String scoreEnteredByLine(String name) {
     return 'Entered by $name';
+  }
+
+  @override
+  String get enteredByYou => 'Entered by you';
+
+  @override
+  String enteredByYouAt(String time) {
+    return 'Entered by you at $time';
+  }
+
+  @override
+  String enteredByNameAt(String name, String time) {
+    return 'Entered by $name at $time';
   }
 
   @override

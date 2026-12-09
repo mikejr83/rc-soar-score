@@ -176,6 +176,24 @@ abstract class AppLocalizations {
   /// **'You are scoring for {contest}. Continue as a guest to enter your scores. You can come back through the same link at any time.'**
   String invitationBody(String contest);
 
+  /// Explains what a helper's invitation link does. Placeholder is the contest name.
+  ///
+  /// In en, this message translates to:
+  /// **'You are helping your team in {contest}. Continue to see your team\'s pilots and enter scores for them. You can come back through the same link at any time.'**
+  String invitationHelperBody(String contest);
+
+  /// Hint on a pilot's overview when a helper has opened it. Placeholder is the pilot's name.
+  ///
+  /// In en, this message translates to:
+  /// **'You are entering scores for {pilot}. Score a round in the order it is listed.'**
+  String helperPilotHint(String pilot);
+
+  /// Primary button on the invitation page for a helper's link.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueAsHelper;
+
   /// Primary button on the invitation page.
   ///
   /// In en, this message translates to:
@@ -331,6 +349,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Entered by {name}'**
   String scoreEnteredByLine(String name);
+
+  /// On a round card: the person entered this score themselves.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered by you'**
+  String get enteredByYou;
+
+  /// On a round card: the person entered this score themselves, at a time of day.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered by you at {time}'**
+  String enteredByYouAt(String time);
+
+  /// Who entered a stored score, and at what time of day.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered by {name} at {time}'**
+  String enteredByNameAt(String name, String time);
 
   /// Shown after the server accepted the score but gave no calculated value.
   ///

@@ -235,7 +235,10 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
   final hasScore =
       flight.state != ParticipantScoreState.notEntered &&
       flight.state != ParticipantScoreState.draft;
+  final pilot = (await participantContext(repository, access)).participant;
   return ParticipantEntryContextDto(
+    pilotName: pilot.pilotName,
+    pilotNumber: pilot.pilotNumber,
     submittedScore: hasScore
         ? await _submittedScore(repository, access, flight)
         : null,

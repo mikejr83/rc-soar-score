@@ -64,6 +64,28 @@
       "contest": {"type": "String"}
     }
   },
+  "invitationHelperBody": "You are helping your team in {contest}. Continue to see your team's pilots and enter scores for them. You can come back through the same link at any time.",
+  "@invitationHelperBody": {
+    "description": "Explains what a helper's invitation link does. Placeholder is the contest name.",
+    "placeholders": {
+      "contest": {
+        "type": "String"
+      }
+    }
+  },
+  "helperPilotHint": "You are entering scores for {pilot}. Score a round in the order it is listed.",
+  "@helperPilotHint": {
+    "description": "Hint on a pilot's overview when a helper has opened it. Placeholder is the pilot's name.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "continueAsHelper": "Continue",
+  "@continueAsHelper": {
+    "description": "Primary button on the invitation page for a helper's link."
+  },
   "continueAsGuest": "Continue as guest",
   "@continueAsGuest": {
     "description": "Primary button on the invitation page."
@@ -202,6 +224,31 @@
     "description": "Who entered the stored score.",
     "placeholders": {
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "enteredByYou": "Entered by you",
+  "@enteredByYou": {
+    "description": "On a round card: the person entered this score themselves."
+  },
+  "enteredByYouAt": "Entered by you at {time}",
+  "@enteredByYouAt": {
+    "description": "On a round card: the person entered this score themselves, at a time of day.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enteredByNameAt": "Entered by {name} at {time}",
+  "@enteredByNameAt": {
+    "description": "Who entered a stored score, and at what time of day.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
         "type": "String"
       }
     }

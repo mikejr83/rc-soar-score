@@ -334,8 +334,10 @@ Future<ResolveInvitationResponse> _resolution(
   return (sequence: sequence, invalid: false);
 }
 
-/// The first path segments of the routes about a pilot.
-const _pilotRoutes = {'overview', 'rounds', 'results'};
+/// The first path segments of the routes about a pilot. `results` is not one:
+/// the contest's standings are the same for everyone, so a helper reads them
+/// as themselves (their own team is the one marked), and with a subject too.
+const _pilotRoutes = {'overview', 'rounds'};
 
 /// Routes a helper session to a pilot of their team, and keeps the routes
 /// about a pilot to the session that owns them.

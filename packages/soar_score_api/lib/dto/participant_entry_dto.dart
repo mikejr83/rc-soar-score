@@ -122,6 +122,8 @@ class ParticipantEntryContextDto {
     this.submittedScore,
     this.flight = 1,
     this.reFlight,
+    this.pilotName,
+    this.pilotNumber,
   });
 
   factory ParticipantEntryContextDto.fromJson(Map<String, dynamic> json) =>
@@ -161,6 +163,11 @@ class ParticipantEntryContextDto {
 
   /// Set when the flight is a re-flight, so the entry screen can say so.
   final ParticipantReFlightDto? reFlight;
+
+  /// The pilot the entry is for. For a helper's session this is the pilot the
+  /// helper acts for, not the helper. Null from a server that does not say.
+  final String? pilotName;
+  final int? pilotNumber;
 
   Map<String, dynamic> toJson() => _$ParticipantEntryContextDtoToJson(this);
 }

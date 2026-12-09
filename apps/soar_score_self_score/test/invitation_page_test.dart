@@ -350,8 +350,10 @@ class _BlockedSlot implements StringSlot {
   void clear() => throw StateError('blocked');
 }
 
-class _HelperLinkRepository extends SampleSelfScoreRepository {
-  _HelperLinkRepository();
+class _RoleLinkRepository extends SampleSelfScoreRepository {
+  _RoleLinkRepository(this.role);
+
+  final String role;
 
   @override
   Future<GuestSession> acceptInvitation(String credential) async {
@@ -362,7 +364,7 @@ class _HelperLinkRepository extends SampleSelfScoreRepository {
       pilotId: session.pilotId,
       pilotName: session.pilotName,
       token: session.token,
-      role: 'helper',
+      role: role,
       expiresAt: session.expiresAt,
     );
   }
@@ -442,7 +444,7 @@ void _securityTests() {
     await _pump(
       tester,
       store: MemoryGuestSessionStore(),
-      repository: _HelperLinkRepository(),
+      repository: _RoleLinkRepository('director'),
     );
     router.go(invitationPath('sample-link'));
     await tester.pumpAndSettle();
@@ -451,21 +453,56 @@ void _securityTests() {
     expect(find.text('Continue as guest'), findsNothing);
   });
 
-  testWidgets('a stored helper session never routes to a pilot page', (
+  testWidgets('a helper link continues to the team page, with no account', (
     tester,
   ) async {
-    final store = MemoryGuestSessionStore()
-      ..write(
-        GuestSession(
-          contestId: 'spring-open',
-          contestName: 'Spring Open',
-          pilotId: 'helper-1',
-          pilotName: 'Helper',
-          token: 't',
-          role: 'helper',
-          expiresAt: DateTime.utc(2099),
-        ),
-      );
+    final store = MemoryGuestSessionStore();
+    await _pump(
+      tester,
+      store: store,
+      repository: _RoleLinkRepository('helper'),
+    );
+    router.go(invitationPath('sample-link'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('helping your team'), findsOneWidget);
+    expect(find.text('Sign in'), findsNothing);
+    expect(find.text('Create account'), findsNothing);
+    await tester.tap(find.byKey(const Key('helper-continue')));
+    await tester.pumpAndSettle();
+
+    expect(store.read()?.role, 'helper');
+    expect(
+      router.routeInformationProvider.value.uri.path,
+      '/contests/spring-open/team',
+    );
+  });
+
+  GuestSession stored(String role) => GuestSession(
+    contestId: 'spring-open',
+    contestName: 'Spring Open',
+    pilotId: 'helper-1',
+    pilotName: 'Helper',
+    token: 't',
+    role: role,
+    expiresAt: DateTime.utc(2099),
+  );
+
+  testWidgets('a stored helper session opens any pilot page', (tester) async {
+    final store = MemoryGuestSessionStore()..write(stored('helper'));
+    await _pump(tester, store: store);
+    router.go('/contests/spring-open/pilots/pilot-2');
+    await tester.pumpAndSettle();
+    expect(
+      router.routeInformationProvider.value.uri.path,
+      '/contests/spring-open/pilots/pilot-2',
+    );
+  });
+
+  testWidgets('a stored session of another role never routes to a pilot page', (
+    tester,
+  ) async {
+    final store = MemoryGuestSessionStore()..write(stored('director'));
     await _pump(tester, store: store);
     router.go('/contests/spring-open/pilots/helper-1');
     await tester.pumpAndSettle();

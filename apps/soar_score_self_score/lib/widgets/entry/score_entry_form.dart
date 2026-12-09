@@ -13,6 +13,7 @@ import '../../models/entry_context.dart';
 import '../../models/landing_result.dart';
 import '../../models/score_submission.dart';
 import '../../router.dart';
+import '../../services/entered_by_label.dart';
 import '../../services/flight_time_input.dart';
 import '../../services/score_components.dart';
 import '../../session/guest_session_scope.dart';
@@ -438,7 +439,8 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
       if (details.roundScore case final value?) l10n.scoreRoundLine(value),
       if (details.cumulativePenalty case final value?)
         l10n.scorePenaltyLine(value),
-      if (details.enteredBy case final name?) l10n.scoreEnteredByLine(name),
+      if (details.enteredBy case final name?)
+        enteredByLabel(l10n, name, details.enteredAt, isYou: false),
     ];
   }
 
