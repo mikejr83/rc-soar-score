@@ -764,12 +764,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teamRetiredNote => 'Not flying. Future rounds count as zero.';
 
   @override
-  String get teamNoScoreYet => 'No score entered yet for this flight.';
-
-  @override
-  String get teamEnterScore => 'Enter score';
-
-  @override
   String get teamIndicatorsNote =>
       'These labels use entered scores, so they can lag what is happening on the field.';
 
@@ -791,5 +785,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String teamStandingsHeld(int round) {
     return 'Standings are held at round $round while the director hides results.';
+  }
+
+  @override
+  String teamNoScoreYetFor(String flight) {
+    return 'No score entered yet for $flight.';
+  }
+
+  @override
+  String teamEnterScoreFor(String flight) {
+    return 'Enter score for $flight';
   }
 }

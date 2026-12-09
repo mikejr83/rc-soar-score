@@ -61,9 +61,7 @@
   "@invitationBody": {
     "description": "Explains what the invitation link does. Placeholder is the contest name.",
     "placeholders": {
-      "contest": {
-        "type": "String"
-      }
+      "contest": {"type": "String"}
     }
   },
   "continueAsGuest": "Continue as guest",
@@ -86,9 +84,7 @@
   "@invitationClaimBody": {
     "description": "Explains the invitation page to a signed-in pilot. Placeholder is the contest name.",
     "placeholders": {
-      "contest": {
-        "type": "String"
-      }
+      "contest": {"type": "String"}
     }
   },
   "continueAsName": "Continue as {name}",
@@ -602,9 +598,7 @@
   "@isThisYouContest": {
     "description": "One contest line of the Is this you card.",
     "placeholders": {
-      "contest": {
-        "type": "String"
-      },
+      "contest": {"type": "String"},
       "dates": {
         "type": "String"
       }
@@ -1007,14 +1001,6 @@
   "@teamRetiredNote": {
     "description": "Line on a retired team pilot."
   },
-  "teamNoScoreYet": "No score entered yet for this flight.",
-  "@teamNoScoreYet": {
-    "description": "Line on a just-flown team pilot."
-  },
-  "teamEnterScore": "Enter score",
-  "@teamEnterScore": {
-    "description": "Button on a just-flown team pilot that opens the score form."
-  },
   "teamIndicatorsNote": "These labels use entered scores, so they can lag what is happening on the field.",
   "@teamIndicatorsNote": {
     "description": "Note under the team pilot list."
@@ -1045,6 +1031,24 @@
     "placeholders": {
       "round": {
         "type": "int"
+      }
+    }
+  },
+  "teamNoScoreYetFor": "No score entered yet for {flight}.",
+  "@teamNoScoreYetFor": {
+    "description": "Line on a just-flown team pilot. The flight is the one that needs a score, for example \"Round 3 · Group A · Lane 2\".",
+    "placeholders": {
+      "flight": {
+        "type": "String"
+      }
+    }
+  },
+  "teamEnterScoreFor": "Enter score for {flight}",
+  "@teamEnterScoreFor": {
+    "description": "Button on a just-flown team pilot that opens the score form. The flight is the one that needs a score.",
+    "placeholders": {
+      "flight": {
+        "type": "String"
       }
     }
   }

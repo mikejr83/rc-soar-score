@@ -539,23 +539,24 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
     final upGroup = pilot.upGroup;
     final nextRound = pilot.nextRound;
     final nextGroup = pilot.nextGroup;
-    final TeamFlight? flight = retired
+    final TeamFlight? nextFlight =
+        retired || nextRound == null || nextGroup == null
         ? null
-        : upRound != null && upGroup != null
-        ? TeamFlight(round: upRound, group: upGroup, lane: pilot.upLane)
-        : nextRound != null && nextGroup != null
-        ? TeamFlight(round: nextRound, group: nextGroup, lane: pilot.nextLane)
-        : null;
+        : TeamFlight(round: nextRound, group: nextGroup, lane: pilot.nextLane);
+    final TeamFlight? upFlight = retired || upRound == null || upGroup == null
+        ? null
+        : TeamFlight(round: upRound, group: upGroup, lane: pilot.upLane);
+    final justFlown = pilot.justFlown && !retired;
     return TeamPilot(
       id: pilot.participationId.toString(),
       name: pilot.pilotName,
       number: pilot.pilotNumber,
       state: state,
-      flight: flight,
-      justFlown: pilot.justFlown && !retired,
-      needsScoreRound: pilot.justFlown && !retired && nextRound != null
-          ? '$nextRound'
-          : null,
+      flight: upFlight ?? nextFlight,
+      justFlown: justFlown,
+      // The flight that needs the score is the next one to score, which is
+      // not the up flight when the pilot is both.
+      scoreFlight: justFlown ? nextFlight : null,
     );
   }
 

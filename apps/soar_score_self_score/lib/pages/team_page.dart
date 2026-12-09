@@ -56,13 +56,14 @@ class TeamPage extends StatelessWidget {
               justFlown: pilot.justFlown,
               state: pilot.state,
               onTap: () => context.push(pilotPath(contestId, pilot.id)),
-              onEnterScore: pilot.needsScoreRound == null
+              scoreFlight: pilot.scoreFlight,
+              onEnterScore: pilot.scoreFlight == null
                   ? null
                   : () => context.push(
                       scoreEntryPath(
                         contestId,
                         pilot.id,
-                        pilot.needsScoreRound!,
+                        '${pilot.scoreFlight!.round}',
                       ),
                     ),
             ),

@@ -21,7 +21,7 @@ class TeamPilot {
     required this.state,
     this.flight,
     this.justFlown = false,
-    this.needsScoreRound,
+    this.scoreFlight,
   });
 
   final String id;
@@ -39,6 +39,7 @@ class TeamPilot {
   /// of [state]: a pilot can be up next and just flown.
   final bool justFlown;
 
-  /// For a just-flown pilot with no score: the round that needs one.
-  final String? needsScoreRound;
+  /// For a just-flown pilot with no score: the flight that needs one. It can
+  /// differ from [flight] when the pilot is also up now or up next.
+  final TeamFlight? scoreFlight;
 }

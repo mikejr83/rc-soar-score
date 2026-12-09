@@ -168,7 +168,7 @@ class SampleSelfScoreRepository implements SelfScoreRepository {
           state: TeamPilotState.scheduled,
           justFlown: true,
           flight: TeamFlight(round: 3, group: 'A', lane: 2),
-          needsScoreRound: '3',
+          scoreFlight: TeamFlight(round: 3, group: 'A', lane: 2),
         ),
         TeamPilot(
           id: '21',

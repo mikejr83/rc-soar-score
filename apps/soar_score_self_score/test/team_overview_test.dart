@@ -7,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 import 'package:soar_score_self_score/data/api_self_score_repository.dart';
+import 'package:soar_score_self_score/data/self_score_repository.dart';
 import 'package:soar_score_self_score/data/self_score_scope.dart';
 import 'package:soar_score_self_score/l10n/app_localizations.dart';
 import 'package:soar_score_self_score/models/guest_session.dart';
@@ -93,9 +94,15 @@ ParticipantTeamOverviewDto _dto({
   ],
 );
 
-ApiSelfScoreRepository _repository(ParticipantTeamOverviewDto dto) {
-  final sessions = MemoryGuestSessionStore()
-    ..write(
+ApiSelfScoreRepository _repository(
+  ParticipantTeamOverviewDto dto, {
+  String? body,
+  int status = 200,
+  bool signedIn = true,
+}) {
+  final sessions = MemoryGuestSessionStore();
+  if (signedIn) {
+    sessions.write(
       GuestSession(
         contestId: 'c',
         contestName: 'Summer Heater 2026',
@@ -106,14 +113,15 @@ ApiSelfScoreRepository _repository(ParticipantTeamOverviewDto dto) {
         expiresAt: DateTime.utc(2099),
       ),
     );
+  }
   return ApiSelfScoreRepository(
     ApiClient(
       baseUrl: Uri.parse('http://localhost:8080'),
       httpClient: MockClient((request) async {
         expect(request.url.path, '/api/v1/self-scoring/team');
         return http.Response(
-          jsonEncode(dto.toJson()),
-          200,
+          body ?? jsonEncode(dto.toJson()),
+          status,
           headers: {'content-type': 'application/json; charset=utf-8'},
         );
       }),
@@ -138,14 +146,17 @@ void main() {
     expect(upNow.flight!.round, 4);
     expect(upNow.flight!.lane, 2);
     expect(upNow.justFlown, isFalse);
-    expect(upNow.needsScoreRound, isNull);
+    expect(upNow.scoreFlight, isNull);
     // Up next and just flown at once: the up flight is shown, the score is
     // asked for the earlier one.
     expect(both.state, TeamPilotState.upNext);
     expect(both.flight!.group, 'C');
     expect(both.flight!.lane, isNull);
     expect(both.justFlown, isTrue);
-    expect(both.needsScoreRound, '3');
+    expect(both.scoreFlight!.round, 3);
+    expect(both.scoreFlight!.group, 'A');
+    expect(both.scoreFlight!.lane, 1);
+    expect(gone.scoreFlight, isNull);
     expect(gone.state, TeamPilotState.retired);
     expect(gone.flight, isNull);
     expect(gone.number, isNull);
@@ -155,7 +166,11 @@ void main() {
     expect(overview.standings.last.isYou, isTrue);
   });
 
-  Future<void> pump(WidgetTester tester, ParticipantTeamOverviewDto dto) async {
+  Future<void> pump(
+    WidgetTester tester,
+    ParticipantTeamOverviewDto dto, {
+    void Function(String round)? onScoreEntry,
+  }) async {
     // Tall enough that the lazy list builds every row.
     tester.view.physicalSize = const Size(800, 3000);
     tester.view.devicePixelRatio = 1;
@@ -165,6 +180,13 @@ void main() {
         GoRoute(
           path: '/',
           builder: (context, state) => const TeamPage(contestId: 'c'),
+        ),
+        GoRoute(
+          path: '/contests/:contestId/pilots/:pilotId/rounds/:round',
+          builder: (context, state) {
+            onScoreEntry?.call(state.pathParameters['round']!);
+            return const SizedBox();
+          },
         ),
       ],
     );
@@ -207,5 +229,108 @@ void main() {
     await pump(tester, _dto(held: 2, preliminary: true));
     expect(find.byKey(const ValueKey('team-standings-held')), findsOneWidget);
     expect(find.byKey(const ValueKey('preliminary-note')), findsOneWidget);
+  });
+
+  test(
+    'a pilot with nothing left and no number maps without a flight',
+    () async {
+      final dto = ParticipantTeamOverviewDto(
+        teamName: 'Team A',
+        noFurtherFlightDrawn: true,
+        standingsAsOfRound: 0,
+        preliminary: false,
+        standings: const [],
+        pilots: [
+          TeamOverviewPilotDto(
+            participationId: Id.parse(_a),
+            pilotName: 'Done',
+            indicator: TeamPilotIndicator.none,
+            isRetired: false,
+            justFlown: false,
+          ),
+        ],
+      );
+      final overview = await _repository(dto).teamOverview('c');
+      expect(overview.noFurtherFlightDrawn, isTrue);
+      expect(overview.standings, isEmpty);
+      final pilot = overview.pilots.single;
+      expect(pilot.state, TeamPilotState.scheduled);
+      expect(pilot.flight, isNull);
+      expect(pilot.number, isNull);
+      expect(pilot.justFlown, isFalse);
+    },
+  );
+
+  test('a retired pilot who just flown is not asked for a score', () async {
+    final dto = _dto();
+    final retired = TeamOverviewPilotDto(
+      participationId: Id.parse(_a),
+      pilotName: 'Gone',
+      indicator: TeamPilotIndicator.upNow,
+      isRetired: true,
+      justFlown: true,
+      nextRound: 2,
+      nextGroup: 'A',
+      upRound: 3,
+      upGroup: 'A',
+    );
+    final overview = await _repository(
+      ParticipantTeamOverviewDto(
+        teamName: dto.teamName,
+        pilots: [retired],
+        noFurtherFlightDrawn: false,
+        standings: dto.standings,
+        standingsAsOfRound: 3,
+        preliminary: false,
+      ),
+    ).teamOverview('c');
+    final pilot = overview.pilots.single;
+    expect(pilot.state, TeamPilotState.retired);
+    expect(pilot.flight, isNull);
+    expect(pilot.justFlown, isFalse);
+    expect(pilot.scoreFlight, isNull);
+  });
+
+  test('without a session the page is told the session ended', () async {
+    await expectLater(
+      _repository(_dto(), signedIn: false).teamOverview('c'),
+      throwsA(isA<SessionEndedException>()),
+    );
+  });
+
+  test('a 401 ends the session, a malformed body is a load error', () async {
+    await expectLater(
+      _repository(_dto(), body: '{}', status: 401).teamOverview('c'),
+      throwsA(isA<SessionEndedException>()),
+    );
+    await expectLater(
+      _repository(_dto(), body: '{"team_name": 3}').teamOverview('c'),
+      throwsA(
+        isA<SelfScoreLoadException>().having(
+          (e) => e is SessionEndedException,
+          'session ended',
+          isFalse,
+        ),
+      ),
+    );
+  });
+
+  testWidgets('Enter score names the flight that needs the score', (
+    tester,
+  ) async {
+    final opened = <String>[];
+    await pump(tester, _dto(), onScoreEntry: opened.add);
+    // "Both" is up next in Round 4 Group C but needs a score for Round 3
+    // Group A: the prompt and the tap must say and go to Round 3.
+    expect(find.text('Round 4 · Group C'), findsOneWidget);
+    expect(
+      find.text('No score entered yet for Round 3 · Group A · Lane 1.'),
+      findsOneWidget,
+    );
+    final button = find.text('Enter score for Round 3 · Group A · Lane 1');
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(opened, ['3']);
   });
 }

@@ -1352,18 +1352,6 @@ abstract class AppLocalizations {
   /// **'Not flying. Future rounds count as zero.'**
   String get teamRetiredNote;
 
-  /// Line on a just-flown team pilot.
-  ///
-  /// In en, this message translates to:
-  /// **'No score entered yet for this flight.'**
-  String get teamNoScoreYet;
-
-  /// Button on a just-flown team pilot that opens the score form.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter score'**
-  String get teamEnterScore;
-
   /// Note under the team pilot list.
   ///
   /// In en, this message translates to:
@@ -1405,6 +1393,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Standings are held at round {round} while the director hides results.'**
   String teamStandingsHeld(int round);
+
+  /// Line on a just-flown team pilot. The flight is the one that needs a score, for example "Round 3 · Group A · Lane 2".
+  ///
+  /// In en, this message translates to:
+  /// **'No score entered yet for {flight}.'**
+  String teamNoScoreYetFor(String flight);
+
+  /// Button on a just-flown team pilot that opens the score form. The flight is the one that needs a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter score for {flight}'**
+  String teamEnterScoreFor(String flight);
 }
 
 class _AppLocalizationsDelegate

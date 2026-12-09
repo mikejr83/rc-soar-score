@@ -12,6 +12,7 @@ class TeamPilotTile extends StatelessWidget {
     required this.flight,
     this.justFlown = false,
     required this.state,
+    this.scoreFlight,
     this.onEnterScore,
     this.onTap,
     super.key,
@@ -29,6 +30,10 @@ class TeamPilotTile extends StatelessWidget {
 
   /// Opens the pilot overview.
   final VoidCallback? onTap;
+
+  /// The flight a just-flown pilot still needs a score for. Named on the
+  /// score prompt because it can differ from [flight].
+  final TeamFlight? scoreFlight;
 
   /// Shown on a just-flown pilot that has no score yet.
   final VoidCallback? onEnterScore;
@@ -65,11 +70,7 @@ class TeamPilotTile extends StatelessWidget {
           style: StatusChipStyle.tonal,
         ),
     ].nonNulls.toList();
-    final flightLine = flight == null
-        ? null
-        : flight!.lane == null
-        ? l10n.teamFlightSlotNoLane(flight!.round, flight!.group)
-        : l10n.teamFlightSlot(flight!.round, flight!.group, flight!.lane!);
+    final flightLine = flight == null ? null : teamFlightLabel(l10n, flight!);
     return Opacity(
       opacity: retired ? 0.7 : 1,
       child: Card(
@@ -127,10 +128,10 @@ class TeamPilotTile extends StatelessWidget {
                   )
                 else if (flightLine != null)
                   Text(flightLine, style: theme.textTheme.bodyMedium),
-                if (onEnterScore != null) ...[
+                if (onEnterScore != null && scoreFlight != null) ...[
                   const SizedBox(height: 6),
                   Text(
-                    l10n.teamNoScoreYet,
+                    l10n.teamNoScoreYetFor(teamFlightLabel(l10n, scoreFlight!)),
                     style: theme.textTheme.bodySmall?.copyWith(color: muted),
                   ),
                   const SizedBox(height: 8),
@@ -141,7 +142,11 @@ class TeamPilotTile extends StatelessWidget {
                     ),
                     onPressed: onEnterScore,
                     icon: const Icon(Icons.edit_outlined, size: 20),
-                    label: Text(l10n.teamEnterScore),
+                    label: Text(
+                      l10n.teamEnterScoreFor(
+                        teamFlightLabel(l10n, scoreFlight!),
+                      ),
+                    ),
                   ),
                 ],
               ],
@@ -152,3 +157,9 @@ class TeamPilotTile extends StatelessWidget {
     );
   }
 }
+
+/// A flight as "Round 3 · Group A · Lane 2" (no lane part when it has none).
+String teamFlightLabel(AppLocalizations l10n, TeamFlight flight) =>
+    flight.lane == null
+    ? l10n.teamFlightSlotNoLane(flight.round, flight.group)
+    : l10n.teamFlightSlot(flight.round, flight.group, flight.lane!);
