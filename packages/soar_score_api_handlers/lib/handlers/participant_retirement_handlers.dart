@@ -6,6 +6,7 @@ import 'package:soar_score_core/soar_score_core.dart';
 import '../auth/participant_principal.dart';
 import 'health_handler.dart';
 import 'request_body.dart';
+import 'retirement_recalculation.dart';
 
 /// The pilot's own retirement, added to the guest-session router of the
 /// participant routes (`/api/v1/self-scoring`):
@@ -58,9 +59,10 @@ void addParticipantRetirementRoutes(
     // of a first outcome after the pilot was reinstated adds no work.
     String? warning;
     if (done.changed || done.alreadyRetired) {
-      warning = await recalculationService.recalculateAfterEntry(
+      warning = await recalculateAfterRetirement(
+        repository,
+        recalculationService,
         principal.access.contestId,
-        cause: 'a retirement change',
       );
     }
     return _json(_dto(done, warning), done.changed ? 201 : 200);

@@ -464,14 +464,51 @@ void _tests(SliceBackend backend) {
   });
 
   group('the recalculation after a retirement', () {
-    test('runs even when the contest has no live score', () async {
+    test('runs when a discarded score left standings behind', () async {
+      await directorEnters(1);
+      final stored = await repository.participationStandingRepository
+          .listForContest(core.Id.parse(_contestId));
+      expect(stored, isNotEmpty);
+      final results = countRecalculations();
+      final slot = assignments.singleWhere(
+        (a) =>
+            a['scheduled_round_id'] == rounds[0]['id'] &&
+            a['contest_participation_id'] == _participationId(1),
+      );
+      await api.expectOk(
+        'POST',
+        '/contests/$_contestId/matrix/assignments/${slot['id']}/moves',
+        status: 201,
+        body: {
+          'id': core.Id.create().value,
+          'group': slot['group'],
+          'lane': slot['lane'],
+          'reason': core.discardScoreReason,
+          'expected_score_revision': 1,
+        },
+      );
+      // The discard cleared the results; put the earlier standings back, as
+      // when the discard's own recalculation had failed.
+      await repository.participationStandingRepository.replaceForContest(
+        core.Id.parse(_contestId),
+        stored,
+      );
+      final before = results.calls;
+      final (status, body) = await retire();
+      expect(status, 201, reason: '$body');
+      expect(results.calls, greaterThan(before));
+    });
+
+    test('is skipped for a contest with no score or result', () async {
       final results = countRecalculations();
       final (status, body) = await retire();
       expect(status, 201, reason: '$body');
-      expect(results.calls, 1);
+      expect(body['recalculation_warning'], isNull);
+      expect(results.calls, 0);
     });
 
     test('is retried by a repeat of a failed retirement', () async {
+      await directorEnters(1);
       final results = countRecalculations(failures: 2);
       final (first, firstBody) = await retire();
       expect(first, 201, reason: '$firstBody');
@@ -488,6 +525,7 @@ void _tests(SliceBackend backend) {
     });
 
     test('is not repeated for a replay after reinstatement', () async {
+      await directorEnters(1);
       final results = countRecalculations();
       expect((await retire('M')).$1, 201);
       await reinstate();

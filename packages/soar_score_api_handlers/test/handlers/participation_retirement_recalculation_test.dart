@@ -80,7 +80,7 @@ void main() {
     expect(recalculations, hasLength(1));
   });
 
-  test('a retirement recalculates a contest with no live score', () async {
+  test('a retirement skips a contest with no score or result', () async {
     final api = HandlerHarness(
       _owner,
       recalculation: RecalculationService(RefusingResults(recalculations)),
@@ -88,9 +88,8 @@ void main() {
     await drawnContest(api);
 
     await retire(api);
-    expect(recalculations, hasLength(1));
     await retire(api, round: null);
-    expect(recalculations, hasLength(2));
+    expect(recalculations, isEmpty);
   });
 
   test('a class change on a contest with no live score does not', () async {

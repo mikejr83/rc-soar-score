@@ -331,7 +331,7 @@ void main() {
       expect((await api.errorOf(response))['code'], 'stale_revision');
     });
 
-    test('a retirement recalculates even with no score left', () async {
+    test('a contest with no score has nothing to recalculate', () async {
       await add();
 
       final response = await api.send(
@@ -341,7 +341,8 @@ void main() {
       );
 
       expect(response.statusCode, 200);
-      expect(recalculations, hasLength(1));
+      expect(recalculations, isEmpty);
+      expect((await api.json(response))['recalculation_warning'], isNull);
     });
 
     test('a retirement on a non-flier is a 400', () async {
