@@ -125,12 +125,15 @@ void addParticipationRoutes(
         (before.retiredAtRound != participation.retiredAtRound ||
             before.roleId != participation.roleId ||
             before.classification != participation.classification)) {
-      warning = await recalculateIfScored(
-        contestId,
-        cause: before.retiredAtRound != participation.retiredAtRound
-            ? 'a retirement change'
-            : 'a participant change',
-      );
+      // A retirement change always recalculates: discarded scores can leave
+      // stored standings that still need to move. Only a role or
+      // classification change may skip a contest with no live score.
+      warning = before.retiredAtRound != participation.retiredAtRound
+          ? await recalculationService.recalculateAfterEntry(
+              contestId,
+              cause: 'a retirement change',
+            )
+          : await recalculateIfScored(contestId, cause: 'a participant change');
     }
     return jsonResponse(
       ParticipationUpdateResult(

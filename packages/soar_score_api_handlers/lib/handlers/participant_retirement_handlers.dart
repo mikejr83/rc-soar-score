@@ -20,8 +20,8 @@ import 'request_body.dart';
 ///   with the stored retirement (200), so a repeat is harmless. A refusal is
 ///   409 with the code in [ParticipantRetirementCodes].
 ///
-/// A new retirement recalculates the results of a scored contest, like the
-/// director's.
+/// A new retirement, and a repeat for a pilot already retired, recalculate the
+/// results, like the director's change; a repeat retries a failed first run.
 ///
 /// Every entry the pilot made, official or waiting, stays valid. Entry for
 /// the retirement round or later is refused by the existing `pilot_retired`
@@ -33,7 +33,6 @@ void addParticipantRetirementRoutes(
   RecalculationService? recalculation,
 }) {
   final retirements = ParticipantRetirementService(repository, clock: clock);
-  final scores = ScoresService(repository, clock: clock);
   final recalculationService =
       recalculation ?? RecalculationService.automatic(repository);
 
@@ -54,17 +53,15 @@ void addParticipantRetirementRoutes(
     // The retired rounds count as 0 and the group scores move, as when the
     // director retires a pilot. The retirement is stored first; a failed
     // recalculation leaves the results stale and is reported.
+    // A repeat for a pilot who is still retired recalculates too, so a first
+    // request whose recalculation failed is finished by the retry. A replay
+    // of a first outcome after the pilot was reinstated adds no work.
     String? warning;
-    if (done.changed) {
-      final all = await scores.list(principal.access.contestId);
-      if (all.slots.any(
-        (slot) => slot.officialScore != null || slot.pendingAttempt != null,
-      )) {
-        warning = await recalculationService.recalculateAfterEntry(
-          principal.access.contestId,
-          cause: 'a retirement change',
-        );
-      }
+    if (done.changed || done.alreadyRetired) {
+      warning = await recalculationService.recalculateAfterEntry(
+        principal.access.contestId,
+        cause: 'a retirement change',
+      );
     }
     return _json(_dto(done, warning), done.changed ? 201 : 200);
   });

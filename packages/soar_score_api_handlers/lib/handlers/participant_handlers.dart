@@ -73,6 +73,7 @@ Handler buildParticipantHandler(
   Set<String> allowedOrigins = const {},
   DateTime Function()? clock,
   String selfScoringBaseUrl = defaultSelfScoringBaseUrl,
+  RecalculationService? recalculation,
 }) {
   final now = clock ?? DateTime.now;
   final limits = throttle ?? InvitationThrottle();
@@ -232,7 +233,12 @@ Handler buildParticipantHandler(
     });
 
   addParticipantScoreRoutes(session, repository, clock: clock);
-  addParticipantRetirementRoutes(session, repository, clock: clock);
+  addParticipantRetirementRoutes(
+    session,
+    repository,
+    clock: clock,
+    recalculation: recalculation,
+  );
 
   // Ends the session in this browser: removes the cookie. Needs no valid
   // session (a dead cookie must be removable); a cookie write still has to

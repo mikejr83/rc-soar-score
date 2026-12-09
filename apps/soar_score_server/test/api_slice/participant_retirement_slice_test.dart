@@ -24,6 +24,21 @@ const _goodScore = {
   'landing': 'points_50',
 };
 
+/// Fails the first [failures] recalculations, then works; counts every call.
+class _CountingResults extends core.ResultsService {
+  _CountingResults(super.repository, {this.failures = 0});
+
+  final int failures;
+  int calls = 0;
+
+  @override
+  Future<core.ContestResults> recalculate(core.Id contestId) {
+    calls++;
+    if (calls <= failures) throw StateError('transient failure');
+    return super.recalculate(contestId);
+  }
+}
+
 /// A pilot's own retirement over a real database, the way the self-scoring
 /// app calls it: JSON over `/self-scoring/retirement` with the guest session
 /// of an invitation link (#1119).
@@ -144,6 +159,18 @@ void _tests(SliceBackend backend) {
     token = (await service.resolve(issued.credential)).sessionToken;
   });
   tearDown(() => api.close());
+
+  /// Serves the routes with a results service that fails [failures] times.
+  _CountingResults countRecalculations({int failures = 0}) {
+    final results = _CountingResults(repository, failures: failures);
+    handler = createServerHandler(
+      api.database,
+      authMiddleware: fixedPrincipal(Principal(accountId: api.director)),
+      invitationSecret: _secret,
+      recalculation: core.RecalculationService(results),
+    );
+    return results;
+  }
 
   Future<(int, Map<String, Object?>)> call(
     String method,
@@ -434,5 +461,42 @@ void _tests(SliceBackend backend) {
     expect(body['recalculation_warning'], isNull);
     final results = await api.expectOk('GET', '/contests/$_contestId/results');
     expect(results, isNotEmpty);
+  });
+
+  group('the recalculation after a retirement', () {
+    test('runs even when the contest has no live score', () async {
+      final results = countRecalculations();
+      final (status, body) = await retire();
+      expect(status, 201, reason: '$body');
+      expect(results.calls, 1);
+    });
+
+    test('is retried by a repeat of a failed retirement', () async {
+      final results = countRecalculations(failures: 2);
+      final (first, firstBody) = await retire();
+      expect(first, 201, reason: '$firstBody');
+      expect(firstBody['recalculation_warning'], isNotNull);
+
+      for (final id in ['r-1', 'r-2']) {
+        final calls = results.calls;
+        final (status, body) = await retire(id);
+        expect(status, 200, reason: '$body');
+        expect(body['changed'], isFalse);
+        expect(results.calls, calls + 1);
+        expect(body['recalculation_warning'], isNull);
+      }
+    });
+
+    test('is not repeated for a replay after reinstatement', () async {
+      final results = countRecalculations();
+      expect((await retire('M')).$1, 201);
+      await reinstate();
+      final calls = results.calls;
+
+      final (status, body) = await retire('M');
+      expect(status, 200, reason: '$body');
+      expect(body['retired'], isFalse);
+      expect(results.calls, calls);
+    });
   });
 }

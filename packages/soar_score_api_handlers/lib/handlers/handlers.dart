@@ -151,6 +151,7 @@ createHandlers(
       trustedProxySecret: trustedProxySecret,
       allowedOrigins: corsAllowedOrigins,
       selfScoringBaseUrl: selfScoringBaseUrl,
+      recalculation: recalculation,
     ),
   );
 }
