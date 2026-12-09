@@ -864,6 +864,33 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
     timeout: _longStep,
   );
 
+  // #1129: a waiting entry says when it was entered. The E2E hook's guest is
+  // not a person the service can name, so the line is the time only; the
+  // naming and the conflict card are covered by the widget tests, since this
+  // installation profile keeps no conflict records to make one from.
+  await journey.step(
+    'Round 3: a waiting pilot entry says when it was entered',
+    () => inContest(() async {
+      final pilot = waiting.first;
+      await openGroupOf(tester, data, 3, pilot);
+      final row = (await rowOf(tester, pilot))!;
+      final line = _key('score-entered-by-${row.id.value}');
+      await pumpUntilFound(tester, line);
+      expect(tester.widget<Text>(line).data, startsWith('Entered '));
+      // No conflict record exists, so no card and no badge.
+      expect(_key('submission-conflicts-panel'), findsNothing);
+      expect(_key('score-indicator-conflict-${row.id.value}'), findsNothing);
+      // The row opens filled in, so leaving asks about it: discard, as above.
+      await tapRail(tester, 'Workspace');
+      await tester.pump(const Duration(seconds: 1));
+      if (find.text('Unsaved scores').evaluate().isNotEmpty) {
+        await tapVisible(tester, find.text('Discard'));
+      }
+      await pumpUntilFound(tester, _key('activity-card'));
+    }),
+    webOnly: true,
+  );
+
   await journey.step(
     'Round 3: Mark official accepts a waiting pilot entry from its row',
     () => inContest(() async {

@@ -6085,6 +6085,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scoreConfirming => 'Confirming…';
 
   @override
+  String get scoreConflictChip => 'Conflict';
+
+  @override
+  String get scoreConflictTooltip =>
+      'A pilot or helper entered a different score for this flight. Yours stands. Review it in Submission conflicts.';
+
+  @override
   String scoreCumulativePenalty(int count) {
     return '$count total';
   }
@@ -6126,6 +6133,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scoreEnterHint =>
       'Enter moves on. Enter on the penalty saves and opens the next pilot.';
+
+  @override
+  String scoreEnteredAt(String time) {
+    return 'Entered $time';
+  }
+
+  @override
+  String scoreEnteredBy(String name, String time) {
+    return 'Entered by $name · $time';
+  }
 
   @override
   String get scoreFixToSave => 'Fix to save';
@@ -7718,6 +7735,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storageStatusUnavailable => 'Unavailable';
+
+  @override
+  String get submissionConflictAcknowledge => 'Acknowledge';
+
+  @override
+  String get submissionConflictAcknowledgeTooltip =>
+      'Mark as reviewed. The entry is kept in the record.';
+
+  @override
+  String submissionConflictTheirs(String name, String time, String values) {
+    return 'Entered by $name · $time: $values';
+  }
+
+  @override
+  String submissionConflictTheirsUnknown(String time, String values) {
+    return 'Pilot or helper entry · $time: $values';
+  }
+
+  @override
+  String submissionConflictWhere(String pilot, int round, String group) {
+    return '$pilot · Round $round, group $group';
+  }
+
+  @override
+  String submissionConflictYours(String values) {
+    return 'Your score: $values';
+  }
+
+  @override
+  String get submissionConflictsIntro =>
+      'A pilot or helper entered a different score for these flights than yours. Yours stands. Acknowledge each one once you have looked at it; it is kept in the record.';
+
+  @override
+  String get submissionConflictsLoadFailed =>
+      'The submission conflicts could not be read.';
+
+  @override
+  String submissionConflictsTitle(int count) {
+    return 'Submission conflicts ($count)';
+  }
 
   @override
   String get syncBack => 'Back';
