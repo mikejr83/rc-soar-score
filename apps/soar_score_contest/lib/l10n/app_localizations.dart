@@ -102,18 +102,6 @@ abstract class AppLocalizations {
     Locale('it'),
   ];
 
-  /// Heading of a re-flight group in the matrix: the group it re-flies and its re-flight number.
-  ///
-  /// In en, this message translates to:
-  /// **'Group {letter}, re-flight {number}'**
-  String matrixReFlightGroupLabel(String letter, int number);
-
-  /// Short name of a re-flight group in the matrix, for spoken labels and places: the group it re-flies and its re-flight number.
-  ///
-  /// In en, this message translates to:
-  /// **'{letter}, re-flight {number}'**
-  String matrixReFlightGroupName(String letter, int number);
-
   /// Heading of the Settings card with the version, licences and legal links.
   ///
   /// In en, this message translates to:
@@ -2480,6 +2468,42 @@ abstract class AppLocalizations {
   /// **'Could not add {name} from the directory. Try again.'**
   String directoryCopyFailed(String name);
 
+  /// Declining the directory update.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my details'**
+  String get directoryKeepMyDetails;
+
+  /// Notice for a listed entry.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is listed in the pilot directory'**
+  String directoryListedNotice(String name);
+
+  /// Banner title.
+  ///
+  /// In en, this message translates to:
+  /// **'Newer details in the pilot directory'**
+  String get directoryUpdateBannerTitle;
+
+  /// Notice for newer details.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has newer details in the pilot directory'**
+  String directoryUpdateNotice(String name);
+
+  /// The one tap that adopts the pilot's details from the directory entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Use pilot\'s details'**
+  String get directoryUsePilotDetails;
+
+  /// The one tap naming a participant.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {name}\'s details'**
+  String directoryUsePilotDetailsOf(String name);
+
   /// Confirm cancelling an unfinished entry and discarding the score.
   ///
   /// In en, this message translates to:
@@ -2557,6 +2581,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can cancel the draw. Nothing changes until it finishes.'**
   String get drawRunningNote;
+
+  /// Action on the directory-unavailable note that retries the remote match.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get editorDirectoryRetry;
+
+  /// Title of the directory-unavailable note in the participant editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote matching is unavailable right now'**
+  String get editorDirectoryUnavailable;
+
+  /// Body of the directory-unavailable note in the participant editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your local profiles were checked. Saving is not affected.'**
+  String get editorDirectoryUnavailableBody;
 
   /// Button on the contest detail pane that exports the contest to a file.
   ///
@@ -4653,6 +4695,18 @@ abstract class AppLocalizations {
   /// **'{place} · L{lane}'**
   String matrixPlaceLane(String place, int lane);
 
+  /// Heading of a re-flight group in the matrix: the group it re-flies and its re-flight number.
+  ///
+  /// In en, this message translates to:
+  /// **'Group {letter}, re-flight {number}'**
+  String matrixReFlightGroupLabel(String letter, int number);
+
+  /// Short name of a re-flight group in the matrix, for spoken labels and places: the group it re-flies and its re-flight number.
+  ///
+  /// In en, this message translates to:
+  /// **'{letter}, re-flight {number}'**
+  String matrixReFlightGroupName(String letter, int number);
+
   /// Hint of the reason field.
   ///
   /// In en, this message translates to:
@@ -6015,6 +6069,18 @@ abstract class AppLocalizations {
   /// **'FAI number'**
   String get participantsFaiNumber;
 
+  /// A profile that is only in the director's list.
+  ///
+  /// In en, this message translates to:
+  /// **'Local'**
+  String get participantsLabelLocal;
+
+  /// A profile that matches a pilot directory entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote'**
+  String get participantsLabelRemote;
+
   /// Error title when participants fail to load.
   ///
   /// In en, this message translates to:
@@ -6038,6 +6104,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No participants match.'**
   String get participantsNoMatch;
+
+  /// Action to re-check the selected participant's directory details.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get participantsRefreshDetails;
+
+  /// Tooltip for the refresh action.
+  ///
+  /// In en, this message translates to:
+  /// **'Check {name}\'s details in the pilot directory'**
+  String participantsRefreshDetailsTooltip(String name);
 
   /// Search field hint.
   ///
@@ -8968,6 +9046,18 @@ abstract class AppLocalizations {
   /// **'Confirming…'**
   String get scoreConfirming;
 
+  /// Indicator chip on a score row that has a participant entry the director's score won over, not yet acknowledged.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict'**
+  String get scoreConflictChip;
+
+  /// Tooltip of the Conflict chip.
+  ///
+  /// In en, this message translates to:
+  /// **'A pilot or helper entered a different score for this flight. Yours stands. Review it in Submission conflicts.'**
+  String get scoreConflictTooltip;
+
   /// Penalty cell value for a cumulative penalty.
   ///
   /// In en, this message translates to:
@@ -9033,6 +9123,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter moves on. Enter on the penalty saves and opens the next pilot.'**
   String get scoreEnterHint;
+
+  /// Line on a waiting score row when the service does not know who entered it.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered {time}'**
+  String scoreEnteredAt(String time);
+
+  /// Line on a score row that waits for the director: who entered it and when.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered by {name} · {time}'**
+  String scoreEnteredBy(String name, String time);
 
   /// Red line under the status chip of a row the director left with a mistake that blocks saving it.
   ///
@@ -11493,6 +11595,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unavailable'**
   String get storageStatusUnavailable;
+
+  /// Button that marks a submission conflict as reviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Acknowledge'**
+  String get submissionConflictAcknowledge;
+
+  /// Tooltip of the Acknowledge button.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as reviewed. The entry is kept in the record.'**
+  String get submissionConflictAcknowledgeTooltip;
+
+  /// Line of a submission conflict with the participant's kept value.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered by {name} · {time}: {values}'**
+  String submissionConflictTheirs(String name, String time, String values);
+
+  /// Line of a submission conflict when the service does not know who entered it.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot or helper entry · {time}: {values}'**
+  String submissionConflictTheirsUnknown(String time, String values);
+
+  /// Heading of one entry of the submission conflicts card.
+  ///
+  /// In en, this message translates to:
+  /// **'{pilot} · Round {round}, group {group}'**
+  String submissionConflictWhere(String pilot, int round, String group);
+
+  /// Line of a submission conflict with the value that stands.
+  ///
+  /// In en, this message translates to:
+  /// **'Your score: {values}'**
+  String submissionConflictYours(String values);
+
+  /// Explanation under the title of the submission conflicts card.
+  ///
+  /// In en, this message translates to:
+  /// **'A pilot or helper entered a different score for these flights than yours. Yours stands. Acknowledge each one once you have looked at it; it is kept in the record.'**
+  String get submissionConflictsIntro;
+
+  /// Message on the Scoring page when the submission conflicts could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'The submission conflicts could not be read.'**
+  String get submissionConflictsLoadFailed;
+
+  /// Title of the Scoring page card that lists pilot entries the director's score won over.
+  ///
+  /// In en, this message translates to:
+  /// **'Submission conflicts ({count})'**
+  String submissionConflictsTitle(int count);
 
   /// Button to cancel editing in the conflict dialog.
   ///

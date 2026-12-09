@@ -4069,7 +4069,7 @@
   "@matrixFaiId": {
     "description": "Label of the FAI ID column option."
   },
-  "matrixReFlightGroupLabel": "Groupe {letter}, revol {number}",
+  "matrixReFlightGroupLabel": "Groupe {letter}, vol {number}",
   "@matrixReFlightGroupLabel": {
     "description": "Heading of a re-flight group in the matrix: the group it re-flies and its re-flight number.",
     "placeholders": {
@@ -4081,7 +4081,7 @@
       }
     }
   },
-  "matrixReFlightGroupName": "{letter}, revol {number}",
+  "matrixReFlightGroupName": "{letter}, vol {number}",
   "@matrixReFlightGroupName": {
     "description": "Short name of a re-flight group in the matrix, for spoken labels and places: the group it re-flies and its re-flight number.",
     "placeholders": {
@@ -13842,5 +13842,182 @@
   "reFlyCountsSemantic": "Compte comme score de la manche",
   "@reFlyCountsSemantic": {
     "description": "Label of the check beside the score that counts."
+  },
+  "scoreEnteredBy": "Saisi par {name} · {time}",
+  "@scoreEnteredBy": {
+    "description": "Line on a score row that waits for the director: who entered it and when.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreEnteredAt": "Saisi {time}",
+  "@scoreEnteredAt": {
+    "description": "Line on a waiting score row when the service does not know who entered it.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreConflictChip": "Conflit",
+  "@scoreConflictChip": {
+    "description": "Indicator chip on a score row that has a participant entry the director's score won over, not yet acknowledged."
+  },
+  "scoreConflictTooltip": "Un pilote ou un assistant a saisi un autre score pour ce vol. Le vôtre prévaut. Vérifiez-le dans Conflits de saisies.",
+  "@scoreConflictTooltip": {
+    "description": "Tooltip of the Conflict chip."
+  },
+  "submissionConflictsTitle": "Conflits de saisies ({count})",
+  "@submissionConflictsTitle": {
+    "description": "Title of the Scoring page card that lists pilot entries the director's score won over.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "submissionConflictsIntro": "Un pilote ou un assistant a saisi pour ces vols un score différent du vôtre. Le vôtre prévaut. Confirmez chaque entrée une fois examinée ; elle reste conservée dans l'historique.",
+  "@submissionConflictsIntro": {
+    "description": "Explanation under the title of the submission conflicts card."
+  },
+  "submissionConflictWhere": "{pilot} · Manche {round}, groupe {group}",
+  "@submissionConflictWhere": {
+    "description": "Heading of one entry of the submission conflicts card.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "submissionConflictYours": "Votre score : {values}",
+  "@submissionConflictYours": {
+    "description": "Line of a submission conflict with the value that stands.",
+    "placeholders": {
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "submissionConflictTheirs": "Saisi par {name} · {time} : {values}",
+  "@submissionConflictTheirs": {
+    "description": "Line of a submission conflict with the participant's kept value.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "submissionConflictTheirsUnknown": "Saisie du pilote ou de l'assistant · {time} : {values}",
+  "@submissionConflictTheirsUnknown": {
+    "description": "Line of a submission conflict when the service does not know who entered it.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "submissionConflictAcknowledge": "Confirmer",
+  "@submissionConflictAcknowledge": {
+    "description": "Button that marks a submission conflict as reviewed."
+  },
+  "submissionConflictAcknowledgeTooltip": "Marquer comme examiné. L'entrée reste conservée dans l'historique.",
+  "@submissionConflictAcknowledgeTooltip": {
+    "description": "Tooltip of the Acknowledge button."
+  },
+  "submissionConflictsLoadFailed": "Les conflits de saisies n'ont pas pu être lus.",
+  "@submissionConflictsLoadFailed": {
+    "description": "Message on the Scoring page when the submission conflicts could not be loaded."
+  },
+  "editorDirectoryUnavailable": "La correspondance à distance n'est pas disponible pour le moment",
+  "@editorDirectoryUnavailable": {
+    "description": "Title of the directory-unavailable note in the participant editor."
+  },
+  "editorDirectoryUnavailableBody": "Seuls vos profils locaux ont été vérifiés. L'enregistrement n'est pas affecté.",
+  "@editorDirectoryUnavailableBody": {
+    "description": "Body of the directory-unavailable note in the participant editor."
+  },
+  "editorDirectoryRetry": "Réessayer",
+  "@editorDirectoryRetry": {
+    "description": "Action on the directory-unavailable note that retries the remote match."
+  },
+  "participantsLabelLocal": "Local",
+  "@participantsLabelLocal": {
+    "description": "A profile that is only in the director's list."
+  },
+  "participantsLabelRemote": "À distance",
+  "@participantsLabelRemote": {
+    "description": "A profile that matches a pilot directory entry."
+  },
+  "participantsRefreshDetails": "Actualiser",
+  "@participantsRefreshDetails": {
+    "description": "Action to re-check the selected participant's directory details."
+  },
+  "participantsRefreshDetailsTooltip": "Vérifier les détails de {name} dans l'annuaire des pilotes",
+  "@participantsRefreshDetailsTooltip": {
+    "description": "Tooltip for the refresh action.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryUsePilotDetails": "Utiliser les détails du pilote",
+  "@directoryUsePilotDetails": {
+    "description": "The one tap that adopts the pilot's details from the directory entry."
+  },
+  "directoryUsePilotDetailsOf": "Utiliser les détails de {name}",
+  "@directoryUsePilotDetailsOf": {
+    "description": "The one tap naming a participant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryKeepMyDetails": "Conserver mes détails",
+  "@directoryKeepMyDetails": {
+    "description": "Declining the directory update."
+  },
+  "directoryListedNotice": "{name} est répertorié dans l'annuaire des pilotes",
+  "@directoryListedNotice": {
+    "description": "Notice for a listed entry.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryUpdateNotice": "{name} a des détails plus récents dans l'annuaire des pilotes",
+  "@directoryUpdateNotice": {
+    "description": "Notice for newer details.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryUpdateBannerTitle": "Détails plus récents dans l'annuaire des pilotes",
+  "@directoryUpdateBannerTitle": {
+    "description": "Banner title."
   }
 }

@@ -310,6 +310,28 @@ void main() {
     });
   });
 
+  group('a flight of a finalized re-flight', () {
+    testWidgets('offers no discard, while an open one does', (tester) async {
+      for (final (status, offered) in [
+        (ReFlightStatus.finalized, false),
+        (ReFlightStatus.readyToFly, true),
+      ]) {
+        final (server, reFlight) = _whole(status: status);
+        final flight = _flightOf(server, reFlight, 2);
+        server.seedScore(flight, _score);
+        await pumpScoringPage(tester, server, round: 1, group: 3);
+        await _rowMenu(tester, flight);
+
+        expect(
+          _key('menu-discard-score'),
+          offered ? findsOneWidget : findsNothing,
+        );
+        await tester.tapAt(const Offset(5, 5));
+        await tester.pumpAndSettle();
+      }
+    });
+  });
+
   group('a pilot who keeps the better of two flights', () {
     /// Both flights of pilot 2 calculated; the second did better.
     ScoringServer calculated() {

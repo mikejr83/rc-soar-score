@@ -112,10 +112,12 @@ class SectionNav extends StatelessWidget {
                                 color: _markColor(scheme, mark.kind),
                               ),
                               const SizedBox(width: 4),
-                              Text(
-                                mark.text,
-                                style: theme.textTheme.labelMedium?.copyWith(
-                                  color: _markColor(scheme, mark.kind),
+                              Flexible(
+                                child: Text(
+                                  mark.text,
+                                  style: theme.textTheme.labelMedium?.copyWith(
+                                    color: _markColor(scheme, mark.kind),
+                                  ),
                                 ),
                               ),
                             ],

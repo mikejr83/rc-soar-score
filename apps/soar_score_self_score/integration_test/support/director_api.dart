@@ -313,7 +313,8 @@ Future<SeededContest> seedContest({
       'base_revision_number': 0,
       'discipline_profile_id': _f5jProfileId,
       'config': {
-        'core': <String, Object?>{},
+        // Two pilots count per team (#1123).
+        'core': <String, Object?>{'teams_enabled': true, 'team_pilot_count': 2},
         'discipline': {'working_time': 600},
       },
     },
@@ -344,6 +345,28 @@ Future<SeededContest> seedContest({
       },
     );
     participations[pilots[i]] = participationId;
+  }
+  // Teams of two, in seeding order: the first two pilots are team A.
+  for (var t = 0; t * 2 < pilots.length; t++) {
+    final teamId = _uuid(0x7400 + t);
+    await api.call(
+      'POST',
+      '/contests/$contestId/teams',
+      status: 201,
+      body: {'id': teamId, 'name': 'Team ${String.fromCharCode(65 + t)}'},
+    );
+    for (var m = t * 2; m < t * 2 + 2 && m < pilots.length; m++) {
+      await api.call(
+        'POST',
+        '/contests/$contestId/team-memberships',
+        status: 201,
+        body: {
+          'id': _uuid(0x7500 + m),
+          'team_id': teamId,
+          'contest_participation_id': participations[pilots[m]],
+        },
+      );
+    }
   }
   final draw = await api.call(
     'POST',

@@ -19,7 +19,11 @@ void main() {
         publishingEnabled: true,
       );
       addTearDown(database.close);
-      final director = await seedE2eDatabase(database, serverProfile: false);
+      final director = await seedE2eDatabase(
+        database,
+        serverProfile: false,
+        publishingEnabled: true,
+      );
       final repository = Repository(database);
       final contests = await repository.contestRepository.getAll();
       final contest = contests.firstWhere(

@@ -12,6 +12,12 @@ The service accepts clients with the same schema version only. Deploy the upgrad
 
 ## Version 4 upgrade and release compatibility
 
-Version 4 rebuilds two `matrix_assignments` indexes in one transactional step. The live participation index covers flight sequence 1 only, so a reset re-flight can sit beside its original flight. The live lane index leaves out `Reflight` rows, so a cancelled re-flight keeps its rows but gives its lanes back; the re-flight service checks re-flight lanes itself inside the contest gate. The migration preserves assignments, attempts and score history. Version 4 snapshots are frozen baselines for subsequent changes. Contest imports accept versions 1 through 4.
+Version 4 rebuilds two `matrix_assignments` indexes in one transactional step. The live participation index covers flight sequence 1 only, so a reset re-flight can sit beside its original flight. The live lane index leaves out `Reflight` rows, so a cancelled re-flight keeps its rows but gives its lanes back; the re-flight service checks re-flight lanes itself inside the contest gate. The migration preserves assignments, attempts and score history. Version 4 snapshots are frozen baselines for subsequent changes. Contest imports accept versions 1 through 4 (before version 5).
 
 Release notes must call out that clients and server must upgrade together. The service accepts only clients on the same schema version, so a version 3 installation cannot sync with a version 4 server until upgraded. Upgrade existing databases through the migration.
+
+## Version 5 upgrade and release compatibility
+
+Version 5 adds `conflict_records.acknowledged_at` and `acknowledged_by` (both nullable text, null for every existing record) in one transactional step, so the director can mark a silent record of a kept participant submission reviewed (#792, #1128). Nothing else changes; existing rows are preserved. Version 5 snapshots are frozen baselines for subsequent changes. Contest imports accept versions 1 through 5; files of older versions read the new columns as null.
+
+Release notes must call out that clients and server must upgrade together: a version 4 installation cannot sync with a version 5 server until upgraded.

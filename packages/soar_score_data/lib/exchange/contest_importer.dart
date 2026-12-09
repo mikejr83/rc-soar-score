@@ -187,6 +187,8 @@ class ContestImporter {
       'review_closed_score_revision': null,
     },
     'official_scores': {'selection_origin': 'Manual'},
+    // Version 5: no silent record of an older file was reviewed.
+    'conflict_records': {'acknowledged_at': null, 'acknowledged_by': null},
   };
 
   static final _tableSpecs = {
@@ -307,8 +309,8 @@ class ContestImporter {
         'This file format (${header.formatVersion}) is not supported.',
       ),
     if (header.schemaVersion != _db.schemaVersion &&
-        !((_db.schemaVersion == 4 &&
-            header.schemaVersion <= 3 &&
+        !((_db.schemaVersion == 5 &&
+            header.schemaVersion <= 4 &&
             header.schemaVersion >= 1)))
       ImportRefusal(
         'schema_mismatch',

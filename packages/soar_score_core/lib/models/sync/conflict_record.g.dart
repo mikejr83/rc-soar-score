@@ -50,6 +50,14 @@ ConflictRecord _$ConflictRecordFromJson(Map<String, dynamic> json) =>
         json['resolved_by'],
         const IdConverter().fromJson,
       ),
+      acknowledgedAt: _$JsonConverterFromJson<String, DateTime>(
+        json['acknowledged_at'],
+        const UtcTimestampConverter().fromJson,
+      ),
+      acknowledgedBy: _$JsonConverterFromJson<String, Id>(
+        json['acknowledged_by'],
+        const IdConverter().fromJson,
+      ),
       acceptedPayload: json['accepted_payload'] as Map<String, dynamic>?,
       competingPayload: json['competing_payload'] as Map<String, dynamic>?,
       entityRevision: (json['entity_revision'] as num?)?.toInt(),
@@ -88,6 +96,14 @@ Map<String, dynamic> _$ConflictRecordToJson(ConflictRecord instance) =>
       ),
       'resolved_by': _$JsonConverterToJson<String, Id>(
         instance.resolvedBy,
+        const IdConverter().toJson,
+      ),
+      'acknowledged_at': _$JsonConverterToJson<String, DateTime>(
+        instance.acknowledgedAt,
+        const UtcTimestampConverter().toJson,
+      ),
+      'acknowledged_by': _$JsonConverterToJson<String, Id>(
+        instance.acknowledgedBy,
         const IdConverter().toJson,
       ),
       'accepted_payload': instance.acceptedPayload,

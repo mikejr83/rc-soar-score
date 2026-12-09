@@ -12,16 +12,6 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String matrixReFlightGroupLabel(String letter, int number) {
-    return 'Grupo $letter, re-vuelo $number';
-  }
-
-  @override
-  String matrixReFlightGroupName(String letter, int number) {
-    return '$letter, re-vuelo $number';
-  }
-
-  @override
   String get aboutHeading => 'Acerca de';
 
   @override
@@ -1847,6 +1837,31 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get directoryKeepMyDetails => 'Mantener mis datos';
+
+  @override
+  String directoryListedNotice(String name) {
+    return '$name está listado en el directorio de pilotos';
+  }
+
+  @override
+  String get directoryUpdateBannerTitle =>
+      'Datos más recientes en el directorio de pilotos';
+
+  @override
+  String directoryUpdateNotice(String name) {
+    return '$name tiene datos más recientes en el directorio de pilotos';
+  }
+
+  @override
+  String get directoryUsePilotDetails => 'Usar los datos del piloto';
+
+  @override
+  String directoryUsePilotDetailsOf(String name) {
+    return 'Usar los datos de $name';
+  }
+
+  @override
   String get discardRecoveryConfirm => 'Cancelar entrada y descartar';
 
   @override
@@ -1891,6 +1906,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get drawRunningNote =>
       'Puedes cancelar el sorteo. Nada cambiará hasta que termine.';
+
+  @override
+  String get editorDirectoryRetry => 'Reintentar';
+
+  @override
+  String get editorDirectoryUnavailable =>
+      'La coincidencia remota no está disponible en este momento';
+
+  @override
+  String get editorDirectoryUnavailableBody =>
+      'Solo se verificaron tus perfiles locales. El guardado no se ve afectado.';
 
   @override
   String get exportContestButton => 'Exportar…';
@@ -3360,6 +3386,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String matrixReFlightGroupLabel(String letter, int number) {
+    return 'Grupo $letter, re-vuelo $number';
+  }
+
+  @override
+  String matrixReFlightGroupName(String letter, int number) {
+    return '$letter, re-vuelo $number';
+  }
+
+  @override
   String get matrixReasonHint => 'Guardado en el historial de la matriz';
 
   @override
@@ -4207,6 +4243,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get participantsFaiNumber => 'Número FAI';
 
   @override
+  String get participantsLabelLocal => 'Local';
+
+  @override
+  String get participantsLabelRemote => 'Remoto';
+
+  @override
   String get participantsLoadFailed =>
       'No se pudieron cargar los participantes.';
 
@@ -4218,6 +4260,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get participantsNoMatch => 'Ningún participante coincide.';
+
+  @override
+  String get participantsRefreshDetails => 'Actualizar';
+
+  @override
+  String participantsRefreshDetailsTooltip(String name) {
+    return 'Consultar los detalles de $name en el directorio de pilotos';
+  }
 
   @override
   String get participantsSearchHint =>
@@ -6146,6 +6196,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get scoreConfirming => 'Confirmando…';
 
   @override
+  String get scoreConflictChip => 'Conflicto';
+
+  @override
+  String get scoreConflictTooltip =>
+      'Un piloto o ayudante introdujo otra puntuación para este vuelo. La suya prevalece. Revísela en Conflictos de entradas.';
+
+  @override
   String scoreCumulativePenalty(int count) {
     return '$count total';
   }
@@ -6189,6 +6246,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get scoreEnterHint =>
       'Enter avanza. Enter en la penalización guarda y abre al siguiente piloto.';
+
+  @override
+  String scoreEnteredAt(String time) {
+    return 'Introducido $time';
+  }
+
+  @override
+  String scoreEnteredBy(String name, String time) {
+    return 'Introducido por $name · $time';
+  }
 
   @override
   String get scoreFixToSave => 'Corregir para guardar';
@@ -7835,6 +7902,46 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get storageStatusUnavailable => 'No disponible';
+
+  @override
+  String get submissionConflictAcknowledge => 'Confirmar';
+
+  @override
+  String get submissionConflictAcknowledgeTooltip =>
+      'Marcar como revisado. La entrada se conserva en el registro.';
+
+  @override
+  String submissionConflictTheirs(String name, String time, String values) {
+    return 'Introducido por $name · $time: $values';
+  }
+
+  @override
+  String submissionConflictTheirsUnknown(String time, String values) {
+    return 'Entrada de piloto o ayudante · $time: $values';
+  }
+
+  @override
+  String submissionConflictWhere(String pilot, int round, String group) {
+    return '$pilot · Ronda $round, grupo $group';
+  }
+
+  @override
+  String submissionConflictYours(String values) {
+    return 'Su puntuación: $values';
+  }
+
+  @override
+  String get submissionConflictsIntro =>
+      'Un piloto o ayudante introdujo para estos vuelos una puntuación distinta de la suya. La suya prevalece. Confirme cada una cuando la haya revisado; se conserva en el registro.';
+
+  @override
+  String get submissionConflictsLoadFailed =>
+      'No se pudieron leer los conflictos de entradas.';
+
+  @override
+  String submissionConflictsTitle(int count) {
+    return 'Conflictos de entradas ($count)';
+  }
 
   @override
   String get syncBack => 'Atrás';

@@ -3,6 +3,7 @@ import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_api_handlers/auth/principal.dart';
+import 'package:soar_score_api_handlers/handlers/submission_review_handlers.dart';
 import 'package:soar_score_api_handlers/handlers/contest_authorization.dart';
 import 'package:soar_score_api_handlers/handlers/health_handler.dart';
 import 'package:soar_score_api_handlers/handlers/request_body.dart';
@@ -50,6 +51,8 @@ void addSyncRoutes(
     // A synced change republishes as the contest's update mode calls for.
     publicUpdates: publishingEnabled ? PublicUpdateService(repository) : null,
   );
+
+  addSubmissionReviewRoutes(router, repository, acceptor);
 
   router.get(
     '/sync/info',

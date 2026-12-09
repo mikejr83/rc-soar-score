@@ -76,6 +76,40 @@ class ScoringServer {
   final MatrixServer matrixServer;
   final Map<Id, OfficialScore> _score;
 
+  /// What the submission review routes answer (#1129). Left empty, the
+  /// routes answer 409 `backend_only` like an installation's own service.
+  bool submissionReview = false;
+
+  /// With [submissionReview], whether conflict records are kept; an
+  /// installation reads waiting submissions but answers `backend_only` here.
+  bool conflictsKept = true;
+  final waitingSubmissions = <WaitingSubmissionDto>[];
+  final submissionConflicts = <SubmissionConflictDto>[];
+  final acknowledgedConflicts = <Id>[];
+
+  /// Answers the acknowledge route with this status and a refusal.
+  int acknowledgeStatus = 200;
+
+  /// How many acknowledge requests arrived, and a gate that holds them.
+  int acknowledgeRequests = 0;
+
+  /// Holds the next conflicts read after it was computed, so an answer can
+  /// arrive late.
+  Completer<void>? holdConflictsAnswer;
+
+  /// Completes once a held conflicts answer is captured and waiting.
+  final conflictsAnswerHeld = Completer<void>();
+  Completer<void>? holdAcknowledge;
+
+  /// Holds the next waiting-submissions read, and completes
+  /// [waitingAnswerHeld] once it is captured.
+  Completer<void>? holdWaitingAnswer;
+  final waitingAnswerHeld = Completer<void>();
+
+  /// Fail the waiting-submissions or the conflicts read on its own.
+  bool failWaitingRead = false;
+  bool failConflictsRead = false;
+
   /// Slots whose score is locked on its own.
   final Set<Id> lockedScores = {};
 
@@ -880,6 +914,76 @@ class ScoringServer {
         'code': failure == 403 ? 'forbidden' : 'unavailable',
         'message': 'Not available.',
       }, failure);
+    }
+    if (path.contains('/submissions/')) {
+      if (!submissionReview ||
+          (!conflictsKept && !path.endsWith('/submissions/waiting'))) {
+        return _json({
+          'error': {'code': 'backend_only', 'message': 'Hosted service only.'},
+        }, 409);
+      }
+      if (request.method == 'GET' && path.endsWith('/submissions/waiting')) {
+        final late = holdWaitingAnswer;
+        holdWaitingAnswer = null;
+        if (late != null) {
+          if (!waitingAnswerHeld.isCompleted) waitingAnswerHeld.complete();
+          await late.future;
+        }
+        if (failWaitingRead) {
+          return _json({
+            'code': 'unavailable',
+            'message': 'Not available.',
+          }, 503);
+        }
+        return _json(
+          WaitingSubmissionsDto(
+            contestId: matrixServer.contest.id,
+            submissions: waitingSubmissions,
+          ).toJson(),
+        );
+      }
+      if (request.method == 'GET' && path.endsWith('/submissions/conflicts')) {
+        if (failConflictsRead) {
+          return _json({
+            'code': 'unavailable',
+            'message': 'Not available.',
+          }, 503);
+        }
+        final late = holdConflictsAnswer;
+        holdConflictsAnswer = null;
+        final answer = SubmissionConflictsDto(
+          contestId: matrixServer.contest.id,
+          conflicts: [...submissionConflicts],
+        ).toJson();
+        if (late != null) {
+          if (!conflictsAnswerHeld.isCompleted) conflictsAnswerHeld.complete();
+          await late.future;
+          return _json(answer);
+        }
+        return _json(
+          SubmissionConflictsDto(
+            contestId: matrixServer.contest.id,
+            conflicts: [
+              for (final c in submissionConflicts)
+                if (!acknowledgedConflicts.contains(c.id)) c,
+            ],
+          ).toJson(),
+        );
+      }
+      if (request.method == 'POST' && path.endsWith('/acknowledge')) {
+        acknowledgeRequests++;
+        await holdAcknowledge?.future;
+        if (acknowledgeStatus != 200) {
+          return _json({
+            'error': {'code': 'internal_error', 'message': 'Try again.'},
+          }, acknowledgeStatus);
+        }
+        final id = Id.parse(path.split('/')[path.split('/').length - 2]);
+        acknowledgedConflicts.add(id);
+        return _json(
+          submissionConflicts.firstWhere((c) => c.id == id).toJson(),
+        );
+      }
     }
     if (request.method == 'GET' && path.endsWith('/landing-tables')) {
       if (noLandingTable) return _json({'landing_tables': []});

@@ -81,6 +81,7 @@ const accountColumnsGuestsNeverHold = <String, String>{
   'conflict_records.owner_account_id':
       'names the owning director or installation owner, never a guest',
   'conflict_records.resolved_by': 'written by a director, never by a guest',
+  'conflict_records.acknowledged_by': 'written by a director, never by a guest',
   'tombstones.owner_account_id':
       'names the owning director or installation owner, never a guest',
   'audit_events.owner_account_id':

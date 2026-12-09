@@ -8,11 +8,13 @@ import '../widgets/contest_scope.dart';
 import '../api_client_provider.dart';
 import '../app_sync_provider.dart';
 import '../router.dart';
+import '../services/participants/directory_updates.dart';
 import '../services/participants/participant_editor_controller.dart';
 import '../services/participants/participant_field.dart';
 import '../services/participants/participant_storage.dart';
 import '../services/sync/app_sync_state.dart';
 import '../widgets/page_states/page_states.dart';
+import '../widgets/participant_editor/directory_notice_panel.dart';
 import '../widgets/participant_editor/duplicate_decision_panel.dart';
 import '../widgets/participant_editor/editor_action_bar.dart';
 import '../widgets/participant_editor/editor_banner.dart';
@@ -21,6 +23,7 @@ import '../widgets/participant_editor/editor_skeleton.dart';
 import '../widgets/participant_editor/participant_form_sections.dart';
 import '../widgets/participant_editor/review_differences_panel.dart';
 import '../widgets/participant_editor/validation_summary.dart';
+import '../widgets/participants/directory_source.dart';
 import '../widgets/unsaved_changes_guard.dart';
 
 /// Creates or edits one reusable participant profile
@@ -43,7 +46,7 @@ class ParticipantEditorPage extends StatefulWidget {
     this.onDone,
     this.onCancel,
     this.onSavedAnother,
-    this.remoteMatchingUnavailable = false,
+    this.directory,
     this.managedFields = const {},
   });
 
@@ -64,9 +67,10 @@ class ParticipantEditorPage extends StatefulWidget {
   /// caller can add it too; the editor stays open for the next one.
   final ValueChanged<ParticipantProfile>? onSavedAnother;
 
-  /// Show that matching against online records failed, so the email check
-  /// covered this device only (#247; no remote source yet).
-  final bool remoteMatchingUnavailable;
+  /// The directory update checks for this editor. Null means: resolve them
+  /// from the session (signed-out, no hosted client, or offline yields
+  /// none); tests may pass their own.
+  final DirectoryUpdates? directory;
 
   /// Fields owned by the participant's own account, shown read-only
   /// (#247; no owned profiles yet).
@@ -125,7 +129,7 @@ class _ParticipantEditorPageState extends State<ParticipantEditorPage> {
     _controller = ParticipantEditorController(
       client: client,
       participantId: id == null ? null : Id.parse(id),
-      remoteMatchingUnavailable: widget.remoteMatchingUnavailable,
+      directory: widget.directory ?? directoryUpdatesOf(context),
       managedFields: widget.managedFields,
       forContest: ContestScope.maybeOf(context)?.contest?.id,
     )..addListener(_syncTexts);
@@ -179,6 +183,7 @@ class _ParticipantEditorPageState extends State<ParticipantEditorPage> {
       case SaveOutcome.needsDecision:
         _decisionFocus.requestFocus();
       case SaveOutcome.saved:
+        _snackDirectoryError();
         _leave(_c.saved);
       case SaveOutcome.savedAnother:
         final saved = _c.saved!;
@@ -203,6 +208,16 @@ class _ParticipantEditorPageState extends State<ParticipantEditorPage> {
   void _snack(String text) =>
       ScaffoldMessenger.maybeOf(context)
           ?.showSnackBar(SnackBar(content: Text(text)));
+
+  /// Shows the failure of a directory link or apply once, then clears it.
+  void _snackDirectoryError() {
+    final error = _c.directoryError;
+    if (error == null) {
+      return;
+    }
+    _c.directoryError = null;
+    _snack(error);
+  }
 
   /// Returns to where the editor was opened from, with [profile] when one
   /// was saved or chosen.
@@ -449,6 +464,7 @@ class _ParticipantEditorPageState extends State<ParticipantEditorPage> {
                 ),
                 const SizedBox(height: 20),
               ],
+              ..._directoryNotices(c, words),
               if (c.keptFrom != null) ...[
                 _keptNotice(),
                 const SizedBox(height: 20),
@@ -481,6 +497,60 @@ class _ParticipantEditorPageState extends State<ParticipantEditorPage> {
         ),
       ),
     );
+  }
+
+  List<Widget> _directoryNotices(
+    ParticipantEditorController c,
+    AppLocalizations words,
+  ) {
+    final check = c.directoryCheck;
+    if (check == null) {
+      return const [];
+    }
+    final name =
+        (check is DirectoryCheckResultUpdated) && c.directoryMatch != null
+        ? '${c.directoryMatch!.firstName} ${c.directoryMatch!.lastName}'
+        : '';
+    return [
+      if (check is DirectoryCheckResultUpdated) ...[
+        DirectoryNoticePanel(
+          key: const ValueKey('directory-notice'),
+          title: c.creating
+              ? words.directoryListedNotice(name)
+              : words.directoryUpdateNotice(name),
+          useLabel: words.directoryUsePilotDetails,
+          keepLabel: words.directoryKeepMyDetails,
+          onUse: () async {
+            await c.useDirectoryDetails();
+            if (mounted) {
+              _snackDirectoryError();
+            }
+          },
+          onKeep: c.declineDirectoryDetails,
+        ),
+        const SizedBox(height: 20),
+      ],
+      if (check is DirectoryCheckResultRateLimited ||
+          check is DirectoryCheckResultUnavailable) ...[
+        EditorBanner(
+          key: const ValueKey('directory-unavailable'),
+          icon: Icons.cloud_off_outlined,
+          title: check is DirectoryCheckResultRateLimited
+              ? words.searchDirectoryRateLimited
+              : words.editorDirectoryUnavailable,
+          body: words.editorDirectoryUnavailableBody,
+          kind: PageBannerKind.status,
+          actions: [
+            EditorBannerAction(
+              words.editorDirectoryRetry,
+              c.retryDirectoryCheck,
+              key: const ValueKey('directory-unavailable-retry'),
+            ),
+          ],
+        ),
+        const SizedBox(height: 20),
+      ],
+    ];
   }
 
   Widget _staleBanner() {

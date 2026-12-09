@@ -4,9 +4,11 @@ import '../../l10n/app_localizations.dart';
 import '../../services/participants/participant_option.dart';
 import '../../services/participants/participant_row.dart';
 import '../../services/participants/participant_row_style.dart';
+import '../../services/new_contest/draft_participant.dart';
 import 'participant_cells.dart';
 import 'participant_editing.dart';
 import 'participant_row_note_view.dart';
+import 'participant_source_label.dart';
 
 /// One participant as a stacked card, for narrow windows: name, email and
 /// status on top, then a labelled field for each enabled column.
@@ -17,6 +19,7 @@ class ParticipantCard extends StatelessWidget {
     required this.participant,
     this.selectable = true,
     this.actions,
+    this.remoteIds,
   });
 
   final ParticipantEditing editing;
@@ -26,7 +29,36 @@ class ParticipantCard extends StatelessWidget {
   /// Optional actions beside the status, matching the wide table.
   final Widget? actions;
 
+  /// The profile ids this device knows to be copies of a directory entry;
+  /// present when a directory is available, null when there is none.
+  final Set<String>? remoteIds;
+
   static const double _minFieldWidth = 170;
+
+  /// Whether this row's profile came from the directory: the wizard's own
+  /// [DraftParticipant.source], or the device's knowledge in [remoteIds].
+  ///
+  /// The manager's stored participation carries its own source; read it the
+  /// same way once it exists.
+  bool get _isRemote {
+    final row = participant;
+    return row is DraftParticipant && row.source == ParticipantSource.remote;
+  }
+
+  /// The Local/Remote chip under the name, or none when there is no
+  /// directory ([remoteIds] is null).
+  Widget _sourceLabel(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final remote =
+        _isRemote || (remoteIds?.contains(participant.rowId) ?? false);
+    return ParticipantSourceLabel(
+      key: ValueKey('participant-source-${participant.rowId}'),
+      icon: remote ? Icons.public_outlined : Icons.home_outlined,
+      label: remote
+          ? l10n.participantsLabelRemote
+          : l10n.participantsLabelLocal,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -140,6 +172,10 @@ class ParticipantCard extends StatelessWidget {
                       if (actions != null) ...[
                         const SizedBox(height: 4),
                         cells.status(context),
+                      ],
+                      if (remoteIds != null) ...[
+                        const SizedBox(height: 4),
+                        _sourceLabel(context),
                       ],
                     ],
                   ),

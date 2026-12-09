@@ -1,6 +1,7 @@
 import '../models/id.dart';
 import '../models/matrix/matrix_assignment.dart';
 import '../models/participants/contest_participation.dart';
+import '../models/matrix/re_flight_participant.dart';
 import '../models/scores/score_placeholder.dart';
 import 'mutation_metadata.dart';
 
@@ -33,14 +34,19 @@ abstract interface class MatrixAssignmentRepository {
     required MutationMetadata metadata,
   });
 
-  /// Stores [moved], an assignment of type `Moved`, and marks the assignment
-  /// it moves from as replaced, together with the empty score [placeholder]
-  /// of [moved], in one transaction.
+  /// Stores [moved], an assignment of type `Moved` (or `Reflight`, when it
+  /// replaces a re-flight flight), and marks the assignment it moves from as
+  /// replaced, together with the empty score [placeholder] of [moved], in one
+  /// transaction. The replaced row is [replaces], or `moved.sourceAssignmentId`
+  /// when null. A [repointed] participant, the re-flight participant whose
+  /// flight [moved] replaces, is saved in the same transaction.
   ///
   /// Throws an `AlreadySupersededError` if the source was already moved.
   Future<MatrixAssignment> move(
     MatrixAssignment moved, {
     required ScorePlaceholder placeholder,
+    Id? replaces,
+    ReFlightParticipant? repointed,
     required MutationMetadata metadata,
   });
 

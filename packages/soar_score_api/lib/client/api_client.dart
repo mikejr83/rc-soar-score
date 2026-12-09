@@ -20,6 +20,7 @@ import '../dto/claim_local_account_request.dart';
 import '../dto/contest_action_request.dart';
 import '../dto/contest_archive_dto.dart';
 import '../dto/contest_invitations_dto.dart';
+import '../dto/submission_review_dto.dart';
 import '../dto/create_contest_request.dart';
 import '../dto/create_landing_table_request.dart';
 import '../dto/create_participant_request.dart';
@@ -956,6 +957,57 @@ class ApiClient {
       response,
       uri,
       EmailInvitationsResponse.fromJson,
+    );
+  }
+
+  /// `GET /api/v1/contests/{id}/submissions/waiting` — the pilot submissions
+  /// still waiting for the director, with who entered each and when (#1128).
+  Future<WaitingSubmissionsDto> waitingSubmissions(Id id) async {
+    final uri = _resolve('/api/v1/contests/${id.value}/submissions/waiting');
+    final response = await _send('GET', uri);
+    return _decode<WaitingSubmissionsDto>(
+      response,
+      uri,
+      WaitingSubmissionsDto.fromJson,
+    );
+  }
+
+  /// `GET /api/v1/contests/{id}/submissions/conflicts` — the participant
+  /// submissions that lost to the director's score and were kept, with both
+  /// values. With [pendingOnly] the acknowledged ones are left out. The
+  /// installation's own service answers 409 `backend_only`.
+  Future<SubmissionConflictsDto> submissionConflicts(
+    Id id, {
+    bool pendingOnly = false,
+  }) async {
+    final uri = _resolve(
+      '/api/v1/contests/${id.value}/submissions/conflicts'
+      '${pendingOnly ? '?pending=true' : ''}',
+    );
+    final response = await _send('GET', uri);
+    return _decode<SubmissionConflictsDto>(
+      response,
+      uri,
+      SubmissionConflictsDto.fromJson,
+    );
+  }
+
+  /// `POST /api/v1/contests/{id}/submissions/conflicts/{conflictId}/acknowledge`
+  /// — marks a kept submission reviewed. The record stays; repeating the
+  /// request changes nothing.
+  Future<SubmissionConflictDto> acknowledgeSubmissionConflict(
+    Id id,
+    Id conflictId,
+  ) async {
+    final uri = _resolve(
+      '/api/v1/contests/${id.value}/submissions/conflicts/'
+      '${conflictId.value}/acknowledge',
+    );
+    final response = await _send('POST', uri);
+    return _decode<SubmissionConflictDto>(
+      response,
+      uri,
+      SubmissionConflictDto.fromJson,
     );
   }
 
