@@ -140,6 +140,63 @@ void main() {
       expect(_requested, ['/api/v1/self-scoring/results']);
     });
 
+    for (final (role, expected) in [
+      ('pilot', 'you'),
+      ('helper', 'Alex Rivera'),
+    ]) {
+      test(
+        'the pilot\'s own entry reads "$expected" in a $role session',
+        () async {
+          final overview = await _repository(
+            (request) => _json(_fixture('participant_overview_reflight')),
+            role: role,
+          ).pilotOverview('c', _subjectId);
+          final authors = [
+            for (final round in overview.rounds) ...[
+              round.enteredBy,
+              for (final reFlight in round.reFlights) reFlight.enteredBy,
+            ],
+          ];
+          // Rounds and re-flights alike: the pilot's own entry is "you" only
+          // for the pilot; another author keeps the name the server sent.
+          expect(authors, contains(expected));
+          expect(authors, contains('Director'));
+          expect(authors.contains('you'), role == 'pilot');
+          expect(authors.contains('Alex Rivera'), role == 'helper');
+        },
+      );
+    }
+
+    test(
+      'an entry for a pilot with no number does not take the helper\'s',
+      () async {
+        final entry =
+            jsonDecode(_fixture('entry_context')) as Map<String, Object?>
+              ..['pilot_name'] = 'Sam Ortiz'
+              ..['pilot_number'] = null;
+        final context = await _repository(
+          (_) => _json(jsonEncode(entry)),
+          role: 'helper',
+        ).entryContext('c', _subjectId, 2);
+        expect(context.pilotName, 'Sam Ortiz');
+        expect(context.pilotNumber, isNull);
+      },
+    );
+
+    test(
+      'an entry answer without the pilot keeps the session\'s name and number',
+      () async {
+        final entry =
+            jsonDecode(_fixture('entry_context')) as Map<String, Object?>
+              ..remove('pilot_name')
+              ..remove('pilot_number');
+        final context = await _repository((_) => _json(jsonEncode(entry)))
+            .entryContext('c', 'p', 2);
+        expect(context.pilotName, 'Alex Rivera');
+        expect(context.pilotNumber, 7);
+      },
+    );
+
     test('a pilot\'s session never uses the pilot routes', () async {
       await _repository(_fixtures).pilotOverview('c', _subjectId);
       expect(_requested, ['/api/v1/self-scoring/overview']);

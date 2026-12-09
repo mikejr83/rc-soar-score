@@ -576,12 +576,15 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
       );
 
   PilotOverview _overview(ParticipantOverviewDto dto) {
-    final you = dto.participant.pilotName;
+    final pilot = dto.participant.pilotName;
+    // Only a pilot's own session calls their entry "you". A helper sees the
+    // author the server names, the pilot's name included.
+    final you = _isHelper ? null : pilot;
     final open = dto.access.code == 'open';
     return PilotOverview(
       contestName: dto.contest.name,
       teamName: dto.participant.teamName,
-      pilotName: you,
+      pilotName: pilot,
       pilotNumber: dto.participant.pilotNumber,
       access: switch (dto.access.code) {
         'open' => ScoringAccess.open,
@@ -619,9 +622,9 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
   static DateTime? _enteredAt(DateTime? at) =>
       at == null || at.millisecondsSinceEpoch <= 0 ? null : at;
 
-  static String? _enteredBy(String? name, String you) => switch (name) {
+  static String? _enteredBy(String? name, String? you) => switch (name) {
     null => null,
-    _ when name == you => 'you',
+    _ when you != null && name == you => 'you',
     _ => name,
   };
 
@@ -634,7 +637,7 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
 
   PilotReFlight _reFlight(
     ParticipantReFlightDto dto, {
-    required String you,
+    required String? you,
     required bool scoringOpen,
   }) => PilotReFlight(
     kind: switch (dto.type) {
@@ -721,12 +724,17 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
           ? null
           : _reFlight(
               entry.reFlight!,
-              you: entry.pilotName ?? session.pilotName,
+              you: _isHelper ? null : session.pilotName,
               scoringOpen: true,
             ),
       // A helper's session names the pilot they act for in the answer.
       pilotName: entry.pilotName ?? session.pilotName,
-      pilotNumber: entry.pilotNumber ?? session.pilotNumber,
+      // The answer names the pilot the entry is for, so its number, null
+      // included, is theirs; only an answer without the subject falls back to
+      // the session's own.
+      pilotNumber: entry.pilotName != null
+          ? entry.pilotNumber
+          : session.pilotNumber,
       round: entry.round,
       roundCount: entry.roundCount,
       lastOpenRound: entry.lastOpenRound,
@@ -763,11 +771,13 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
     );
   });
 
+  bool get _isHelper => _sessions.read()?.role == 'helper';
+
   /// The pilot a helper's session acts for, named in the page address; null
   /// for a pilot's own session, whose requests need no subject. The server
   /// checks the helper's team on every request.
   Id? _subject(String pilotId) {
-    if (_sessions.read()?.role != 'helper') return null;
+    if (!_isHelper) return null;
     try {
       return Id.parse(pilotId);
     } on ArgumentError {
