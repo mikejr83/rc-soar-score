@@ -261,5 +261,198 @@ void _tests(Backend backend) {
         ),
       );
     });
+
+    Future<core.ContestStateError> refused(Future<Object?> attempt) async {
+      try {
+        await attempt;
+      } on core.ContestStateError catch (error) {
+        return error;
+      }
+      fail('expected a ContestStateError');
+    }
+
+    Future<void> lockScore(core.MatrixAssignment flight) async {
+      final placeholder = (await repository.scorePlaceholderRepository
+          .findForAssignment(flight.id))!;
+      await repository.scorePlaceholderRepository.save(
+        core.ScorePlaceholder.fromJson({
+          ...placeholder.toJson(),
+          'locked_by': actor.value,
+          'locked_at': now.toIso8601String(),
+        }),
+        metadata: meta(),
+      );
+    }
+
+    Future<void> moveFlight(
+      core.MatrixAssignment flight, {
+      required core.Id id,
+      required int group,
+      String reason = 'Moved',
+      int? expectedScoreRevision,
+    }) => AssignmentMoveService(repository, clock: () => now).move(
+      contestId,
+      flight.id,
+      id: id,
+      group: group,
+      reason: reason,
+      expectedScoreRevision: expectedScoreRevision,
+      actorId: actor,
+      metadata: meta(),
+    );
+
+    for (final closed in ['finalized', 'cancelled']) {
+      test('a $closed re-flight reports re_flight_closed before any other '
+          'rule', () async {
+        final (reFlightId, flights) = await refly();
+        final flight = flights.first;
+        if (closed == 'finalized') {
+          for (final f in flights) {
+            await enter(f.id, 500);
+          }
+        } else {
+          await reFlights.cancel(
+            contestId,
+            reFlightId,
+            reason: 'Withdrawn',
+            actorId: actor,
+            metadata: meta(),
+          );
+        }
+        await lockScore(flight);
+        final revision =
+            (await repository.scorePlaceholderRepository.findForAssignment(
+              flight.id,
+            ))!.scoreRevision;
+
+        // A stale revision, a locked score, and a move into a group the
+        // pilot already flies in: each would fail on its own.
+        for (final attempt in <Future<Object?>>[
+          moveFlight(
+            flight,
+            id: core.Id.create(),
+            group: flight.group,
+            expectedScoreRevision: revision + 5,
+          ),
+          moveFlight(
+            flight,
+            id: core.Id.create(),
+            group: flight.group,
+            expectedScoreRevision: revision,
+          ),
+          moveFlight(flight, id: core.Id.create(), group: 1),
+        ]) {
+          expect((await refused(attempt)).code, 're_flight_closed');
+        }
+        // Nothing was written.
+        expect(
+          (await repository.matrixAssignmentRepository.findById(flight.id))!
+              .supersededByAssignmentId,
+          isNull,
+        );
+      });
+    }
+
+    test('a replay with another destination or reason is refused and does '
+        'not repoint the participant', () async {
+      final (reFlightId, flights) = await refly();
+      final flight = flights.first;
+      final replacement = core.Id.create();
+      await enter(flight.id, 500);
+      final revision =
+          (await repository.scorePlaceholderRepository.findForAssignment(
+            flight.id,
+          ))!.scoreRevision;
+      await moveFlight(
+        flight,
+        id: replacement,
+        group: flight.group,
+        reason: 'Wrong entry',
+        expectedScoreRevision: revision,
+      );
+
+      await expectLater(
+        moveFlight(
+          flight,
+          id: replacement,
+          group: flight.group,
+          reason: 'Another reason',
+          expectedScoreRevision: revision,
+        ),
+        throwsA(isA<core.AlreadyStoredError>()),
+      );
+      final participants = await repository.reFlightParticipantRepository
+          .listForReFlight(reFlightId);
+      expect(
+        participants
+            .singleWhere(
+              (p) => p.contestParticipationId == flight.contestParticipationId,
+            )
+            .assignmentId,
+        replacement,
+      );
+    });
+
+    test('a flight replaced twice keeps its source, supersedes only the '
+        'previous row and the participant follows the latest', () async {
+      final (reFlightId, flights) = await refly();
+      final first = flights.first;
+      final rows = <core.MatrixAssignment>[first];
+      for (var i = 0; i < 2; i++) {
+        final current = rows.last;
+        await enter(current.id, 500);
+        rows.add(await discard(current));
+      }
+
+      expect(rows.map((r) => r.sourceAssignmentId).toSet(), {
+        first.sourceAssignmentId,
+      });
+      expect(rows.map((r) => r.reFlightId).toSet(), {reFlightId});
+      for (var i = 0; i < 2; i++) {
+        expect(
+          (await repository.matrixAssignmentRepository.findById(rows[i].id))!
+              .supersededByAssignmentId,
+          rows[i + 1].id,
+        );
+      }
+      expect(
+        (await repository.matrixAssignmentRepository.findById(rows.last.id))!
+            .supersededByAssignmentId,
+        isNull,
+      );
+      final participant =
+          (await repository.reFlightParticipantRepository.listForReFlight(
+            reFlightId,
+          )).singleWhere(
+            (p) => p.contestParticipationId == first.contestParticipationId,
+          );
+      expect(participant.assignmentId, rows.last.id);
+      expect(await flightsOf(reFlightId), hasLength(4));
+    });
+
+    test('cancelling a re-flight whose flight was replaced cancels the '
+        'replacement too', () async {
+      final (reFlightId, flights) = await refly();
+      final pilot = firstRound[0].participationId;
+      final claimant = flights.firstWhere(
+        (a) => a.contestParticipationId == pilot,
+      );
+      await enter(claimant.id, 400);
+      final replacement = await discard(claimant);
+      // The re-flight now holds a scored-then-discarded flight; nothing is
+      // scored on the replacement, so the cancel goes through.
+      await reFlights.cancel(
+        contestId,
+        reFlightId,
+        reason: 'Withdrawn',
+        actorId: actor,
+        metadata: meta(),
+      );
+
+      expect(await flightsOf(reFlightId), isEmpty);
+      final claims = await core.ReflightClaims.load(repository, contestId);
+      expect(claims.isCancelled(replacement), isTrue);
+      expect(claims.claimantsOf(reFlightId), isEmpty);
+    });
   });
 }

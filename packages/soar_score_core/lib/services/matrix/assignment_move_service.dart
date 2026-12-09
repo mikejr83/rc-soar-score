@@ -163,6 +163,36 @@ class AssignmentMoveService {
             'assignment',
       );
     }
+    // Closed re-flights are immutable: this is the first business rule
+    // checked, before any slot, score or lock validation.
+    // A replaced re-flight flight stays a re-flight flight: same re-flight,
+    // same flight re-flown, and its participant follows the new row.
+    final reFlightId = source.assignmentType == AssignmentType.reflight
+        ? source.reFlightId
+        : null;
+    ReFlightParticipant? repointed;
+    if (reFlightId != null) {
+      final reFlight = await repository.reFlightRepository.findById(reFlightId);
+      if (reFlight == null ||
+          reFlight.isCancelled ||
+          reFlight.status == ReFlightStatus.finalized) {
+        throw ContestStateError(
+          're_flight_closed',
+          'this flight belongs to a re-flight that is '
+              '${reFlight == null || reFlight.isCancelled ? 'cancelled' : 'finalized'}'
+              ' and can no longer change',
+        );
+      }
+      for (final participant
+          in await repository.reFlightParticipantRepository.listForReFlight(
+            reFlightId,
+          )) {
+        if (participant.assignmentId == source.id) {
+          repointed = participant.withAssignment(id);
+        }
+      }
+    }
+
     final rounds = {
       for (final round in await repository.roundRepository.listForContest(
         contestId,
@@ -284,34 +314,6 @@ class AssignmentMoveService {
       group: group,
       overrideLocks: overrideLocks,
     );
-
-    // A replaced re-flight flight stays a re-flight flight: same re-flight,
-    // same flight re-flown, and its participant follows the new row.
-    final reFlightId = source.assignmentType == AssignmentType.reflight
-        ? source.reFlightId
-        : null;
-    ReFlightParticipant? repointed;
-    if (reFlightId != null) {
-      final reFlight = await repository.reFlightRepository.findById(reFlightId);
-      if (reFlight == null ||
-          reFlight.isCancelled ||
-          reFlight.status == ReFlightStatus.finalized) {
-        throw ContestStateError(
-          're_flight_closed',
-          'this flight belongs to a re-flight that is '
-              '${reFlight == null || reFlight.isCancelled ? 'cancelled' : 'finalized'}'
-              ' and can no longer change',
-        );
-      }
-      for (final participant
-          in await repository.reFlightParticipantRepository.listForReFlight(
-            reFlightId,
-          )) {
-        if (participant.assignmentId == source.id) {
-          repointed = participant.withAssignment(id);
-        }
-      }
-    }
 
     final moved = MatrixAssignment(
       id: id,

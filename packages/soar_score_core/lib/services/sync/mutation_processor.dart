@@ -709,6 +709,25 @@ class MutationProcessor {
               acceptedEntity: source,
             );
           }
+          // A flight of a closed re-flight is immutable, whatever the client
+          // thought when it made the move.
+          if (source['assignment_type'] == 'Reflight') {
+            final reFlight = await s.tx.findEntity(
+              'ReFlight',
+              Id.parse(source['re_flight_id']! as String),
+            );
+            final status = reFlight?['status'];
+            if (status == 'Finalized' || status == 'Cancelled') {
+              return _conflict(
+                s,
+                SyncReasonCode.locked,
+                'The re-flight of this flight is ${status.toString().toLowerCase()} '
+                'and can no longer change.',
+                null,
+                acceptedEntity: source,
+              );
+            }
+          }
           final expectedScoreRevision = entity['reset_score_revision'] as int?;
           if (expectedScoreRevision != null && !s.initialUploadHistory) {
             final placeholders = await s.tx.findEntitiesWhere(
