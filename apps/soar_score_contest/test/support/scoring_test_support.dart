@@ -101,6 +101,15 @@ class ScoringServer {
   final conflictsAnswerHeld = Completer<void>();
   Completer<void>? holdAcknowledge;
 
+  /// Holds the next waiting-submissions read, and completes
+  /// [waitingAnswerHeld] once it is captured.
+  Completer<void>? holdWaitingAnswer;
+  final waitingAnswerHeld = Completer<void>();
+
+  /// Fail the waiting-submissions or the conflicts read on its own.
+  bool failWaitingRead = false;
+  bool failConflictsRead = false;
+
   /// Slots whose score is locked on its own.
   final Set<Id> lockedScores = {};
 
@@ -914,6 +923,18 @@ class ScoringServer {
         }, 409);
       }
       if (request.method == 'GET' && path.endsWith('/submissions/waiting')) {
+        final late = holdWaitingAnswer;
+        holdWaitingAnswer = null;
+        if (late != null) {
+          if (!waitingAnswerHeld.isCompleted) waitingAnswerHeld.complete();
+          await late.future;
+        }
+        if (failWaitingRead) {
+          return _json({
+            'code': 'unavailable',
+            'message': 'Not available.',
+          }, 503);
+        }
         return _json(
           WaitingSubmissionsDto(
             contestId: matrixServer.contest.id,
@@ -922,6 +943,12 @@ class ScoringServer {
         );
       }
       if (request.method == 'GET' && path.endsWith('/submissions/conflicts')) {
+        if (failConflictsRead) {
+          return _json({
+            'code': 'unavailable',
+            'message': 'Not available.',
+          }, 503);
+        }
         final late = holdConflictsAnswer;
         holdConflictsAnswer = null;
         final answer = SubmissionConflictsDto(

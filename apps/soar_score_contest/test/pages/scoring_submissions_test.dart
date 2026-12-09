@@ -237,4 +237,78 @@ void main() {
 
     expect(server.acknowledgeRequests, 1);
   });
+
+  group('each read answers on its own', () {
+    ScoringServer server({
+      required bool waitingFails,
+      required bool conflictsFail,
+    }) {
+      final first = scoringAssignmentId(1, 1);
+      return ScoringServer()
+        ..submissionReview = true
+        ..failWaitingRead = waitingFails
+        ..failConflictsRead = conflictsFail
+        ..seedPendingSubmission(first, _flight)
+        ..waitingSubmissions.add(_waiting(1))
+        ..submissionConflicts.add(_conflict(1));
+    }
+
+    final first = scoringAssignmentId(1, 1);
+
+    testWidgets('both answer: entered-by text and the conflict', (
+      tester,
+    ) async {
+      await pumpScoringPage(
+        tester,
+        server(waitingFails: false, conflictsFail: false),
+        round: 1,
+        group: 1,
+      );
+      expect(_key('score-entered-by-${first.value}'), findsOneWidget);
+      expect(_key('submission-conflicts-panel'), findsOneWidget);
+      expect(_key('submission-conflicts-load-failed'), findsNothing);
+    });
+
+    testWidgets('only the waiting read fails: the panel does not say so', (
+      tester,
+    ) async {
+      await pumpScoringPage(
+        tester,
+        server(waitingFails: true, conflictsFail: false),
+        round: 1,
+        group: 1,
+      );
+      expect(_key('score-entered-by-${first.value}'), findsNothing);
+      expect(_key('submission-conflicts-panel'), findsOneWidget);
+      expect(find.text(_l10n.submissionConflictsTitle(1)), findsOneWidget);
+      expect(_key('submission-conflicts-load-failed'), findsNothing);
+    });
+
+    testWidgets('only the conflicts read fails: the panel says so', (
+      tester,
+    ) async {
+      await pumpScoringPage(
+        tester,
+        server(waitingFails: false, conflictsFail: true),
+        round: 1,
+        group: 1,
+      );
+      expect(_key('score-entered-by-${first.value}'), findsOneWidget);
+      expect(_key('submission-conflicts-panel'), findsOneWidget);
+      expect(_key('submission-conflicts-load-failed'), findsOneWidget);
+    });
+
+    testWidgets('both fail: no entered-by text, the panel says so', (
+      tester,
+    ) async {
+      await pumpScoringPage(
+        tester,
+        server(waitingFails: true, conflictsFail: true),
+        round: 1,
+        group: 1,
+      );
+      expect(_key('score-entered-by-${first.value}'), findsNothing);
+      expect(_key('submission-conflicts-load-failed'), findsOneWidget);
+    });
+  });
 }

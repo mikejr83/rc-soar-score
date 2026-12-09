@@ -22,8 +22,13 @@ class SubmissionReviewController extends ChangeNotifier {
   bool available = true;
   bool loading = false;
 
-  /// The failure of the last read, or null. Scoring is never blocked by it.
-  ApiFailure? loadFailure;
+  /// The failure of the last conflicts read, or null. Scoring is never
+  /// blocked by it, and a failed waiting read does not set it.
+  ApiFailure? conflictLoadFailure;
+
+  /// The failure of the last waiting-submissions read, or null. Only the
+  /// score rows' entered-by text depends on that read.
+  ApiFailure? waitingLoadFailure;
 
   /// The failure of the last acknowledge, or null.
   ApiFailure? acknowledgeFailure;
@@ -73,19 +78,31 @@ class SubmissionReviewController extends ChangeNotifier {
   Future<void> _readOnce() async {
     loading = true;
     notifyListeners();
-    ApiFailure? failure;
     // Two reads that stand alone: an installation can tell who entered a
-    // waiting score from its own data, yet keeps no conflict records.
+    // waiting score from its own data, yet keeps no conflict records. Each
+    // lands as soon as it is answered, so a slow one never holds the other.
+    await Future.wait([_readWaiting(), _readConflicts()]);
+    loading = false;
+    notifyListeners();
+  }
+
+  Future<void> _readWaiting() async {
     try {
       final waiting = await client.waitingSubmissions(contestId);
       _waiting = {for (final s in waiting.submissions) s.assignmentId: s};
+      waitingLoadFailure = null;
     } on ApiException catch (error) {
       if (_isNotKept(error)) {
         _waiting = const {};
+        waitingLoadFailure = null;
       } else {
-        failure = ApiFailure.of(error);
+        waitingLoadFailure = ApiFailure.of(error);
       }
     }
+    notifyListeners();
+  }
+
+  Future<void> _readConflicts() async {
     try {
       final conflicts = await client.submissionConflicts(
         contestId,
@@ -96,16 +113,16 @@ class SubmissionReviewController extends ChangeNotifier {
           if (!_acknowledged.contains(c.id)) c,
       ]..sort((a, b) => a.createdAt.compareTo(b.createdAt));
       available = true;
+      conflictLoadFailure = null;
     } on ApiException catch (error) {
       if (_isNotKept(error)) {
         available = false;
         _pending = const [];
+        conflictLoadFailure = null;
       } else {
-        failure ??= ApiFailure.of(error);
+        conflictLoadFailure = ApiFailure.of(error);
       }
     }
-    loadFailure = failure;
-    loading = false;
     notifyListeners();
   }
 

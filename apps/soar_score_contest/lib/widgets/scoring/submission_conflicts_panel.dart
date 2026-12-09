@@ -36,7 +36,7 @@ class SubmissionConflictsPanel extends StatelessWidget {
       final words = AppLocalizations.of(context);
       final theme = Theme.of(context);
       final pending = controller.pending;
-      if (pending.isEmpty && controller.loadFailure == null) {
+      if (pending.isEmpty && controller.conflictLoadFailure == null) {
         return const SizedBox.shrink();
       }
       final time = DirectorTime.of(context);
@@ -53,7 +53,7 @@ class SubmissionConflictsPanel extends StatelessWidget {
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
           expandedCrossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (controller.loadFailure != null)
+            if (controller.conflictLoadFailure != null)
               Padding(
                 key: const ValueKey('submission-conflicts-load-failed'),
                 padding: const EdgeInsets.only(bottom: 8),
