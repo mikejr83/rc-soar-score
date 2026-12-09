@@ -59,6 +59,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String invitationHelperBody(String contest) {
+    return 'You are helping your team in $contest. Continue to see your team\'s pilots and enter scores for them. You can come back through the same link at any time.';
+  }
+
+  @override
+  String helperPilotHint(String pilot) {
+    return 'You are entering scores for $pilot. Score a round in the order it is listed.';
+  }
+
+  @override
+  String get continueAsHelper => 'Continue';
+
+  @override
   String get continueAsGuest => 'Continue as guest';
 
   @override
@@ -160,6 +173,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String scoreEnteredByLine(String name) {
     return 'Entered by $name';
+  }
+
+  @override
+  String get enteredByYou => 'Entered by you';
+
+  @override
+  String enteredByYouAt(String time) {
+    return 'Entered by you at $time';
+  }
+
+  @override
+  String enteredByNameAt(String name, String time) {
+    return 'Entered by $name at $time';
   }
 
   @override
@@ -770,5 +796,79 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String roundIndicatorImprovedSemantics(String rounds) {
     return 'Improved by a re-flight, rounds $rounds';
+  }
+
+  @override
+  String get teamOverviewTitle => 'Team overview';
+
+  @override
+  String get teamOverviewIntro =>
+      'Your pilots. Who flies next, and who needs a score.';
+
+  @override
+  String get teamPilotsHeading => 'Pilots';
+
+  @override
+  String teamPilotNumber(int number) {
+    return 'Pilot $number';
+  }
+
+  @override
+  String teamFlightSlot(int round, String group, int lane) {
+    return 'Round $round · Group $group · Lane $lane';
+  }
+
+  @override
+  String teamFlightSlotNoLane(int round, String group) {
+    return 'Round $round · Group $group';
+  }
+
+  @override
+  String get teamUpNow => 'Up now';
+
+  @override
+  String get teamUpNext => 'Up next';
+
+  @override
+  String get teamJustFlown => 'Just flown';
+
+  @override
+  String get teamRetired => 'Retired';
+
+  @override
+  String get teamRetiredNote => 'Not flying. Future rounds count as zero.';
+
+  @override
+  String get teamIndicatorsNote =>
+      'These labels use entered scores, so they can lag what is happening on the field.';
+
+  @override
+  String get teamNoFurtherFlight => 'No further flight is drawn for your team.';
+
+  @override
+  String get teamStandingsHeading => 'Team standings';
+
+  @override
+  String get teamColumn => 'Team';
+
+  @override
+  String get teamYourTeam => '(your team)';
+
+  @override
+  String get teamSeeAllResults => 'See all results';
+
+  @override
+  String teamStandingsHeld(int round) {
+    return 'Standings are held at round $round while the director hides results.';
+  }
+
+  @override
+  String teamNoScoreYetFor(String flight) {
+    return 'No score entered yet for $flight.';
+  }
+
+  @override
+  String teamEnterScoreFor(String flight) {
+    return 'Enter score for $flight';
   }
 }

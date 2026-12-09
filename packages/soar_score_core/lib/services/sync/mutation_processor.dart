@@ -1082,6 +1082,7 @@ class MutationProcessor {
 
   bool _byParticipant(MutationRecord record) =>
       record.authority == Authority.participant ||
+      record.authority == Authority.helper ||
       record.authority == Authority.system;
 
   Map<String, Object?>? _highest(

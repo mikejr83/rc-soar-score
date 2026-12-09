@@ -61,6 +61,7 @@ class PilotReFlight {
     this.lane,
     this.status,
     this.enteredBy,
+    this.enteredAt,
   });
 
   final ReFlightKind kind;
@@ -85,6 +86,9 @@ class PilotReFlight {
   final PilotRoundStatus? status;
   final String? enteredBy;
 
+  /// When the score was entered; null before one exists.
+  final DateTime? enteredAt;
+
   /// A flight the pilot can open: it has a group and a flight number.
   bool get hasFlight => group != null && flight != null;
 
@@ -106,6 +110,7 @@ class PilotRound {
     this.lane,
     required this.status,
     this.enteredBy,
+    this.enteredAt,
     this.unavailableReason,
     this.replacedByReFlight = false,
     this.reFlights = const [],
@@ -121,6 +126,9 @@ class PilotRound {
 
   /// Who entered the score: `You` or a name. Null before a score exists.
   final String? enteredBy;
+
+  /// When the score was entered; null before one exists.
+  final DateTime? enteredAt;
 
   /// Why a [PilotRoundStatus.locked] round cannot be scored, in the server's
   /// words, when it says. Null otherwise.

@@ -11,4 +11,5 @@
 "landing_table":[
 {"id":"good_50","label":"Good","points":50,"description":"Within 1 m"},
 {"id":"fair_30","label":"Fair","points":30,"description":"1 to 5 m"},
-{"id":"off_0","label":"Off","points":0,"description":null}]}
+{"id":"off_0","label":"Off","points":0,"description":null}],
+"pilot_name":"Alex Rivera","pilot_number":7}

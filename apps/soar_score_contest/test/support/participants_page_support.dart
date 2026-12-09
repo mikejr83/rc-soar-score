@@ -64,11 +64,12 @@ class ParticipantsServer {
     this.withScores = false,
     int pilots = 4,
     this.retiredPilot,
+    bool helperOnTeam = false,
   }) : contest = matrixContest(state: state, lock: lock) {
     for (var n = 1; n <= _people.length; n++) {
       if (n <= 4 && n > pilots) continue;
       _participations.add(_participation(n));
-      final team = _people[n - 1].$4;
+      final team = n == 5 && helperOnTeam ? 'Flying Gators' : _people[n - 1].$4;
       if (team.isNotEmpty) {
         final teamId = _teamIdOf(team);
         _memberships.add(

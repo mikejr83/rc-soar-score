@@ -71,6 +71,14 @@ class _FakeInvitations implements PilotInvitationSource {
     _invited.addAll(participations.map((id) => id.value));
     return const InvitationEmailReport.none();
   }
+
+  @override
+  Future<String> regenerate(
+    ApiClient client,
+    Id contestId,
+    Id participation,
+    String requestId,
+  ) => Future.value('https://soar.example/i/new');
 }
 
 Future<void> _pump(

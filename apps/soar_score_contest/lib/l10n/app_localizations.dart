@@ -2922,10 +2922,22 @@ abstract class AppLocalizations {
   /// **'You’re offline, so invitations can’t be sent now.'**
   String get invitationsOffline;
 
-  /// Reason the invitations menu is off: the selection holds no pilot.
+  /// Why Send invitations is off for a helper who is on no team.
   ///
   /// In en, this message translates to:
-  /// **'Only pilots get invitations.'**
+  /// **'Add this helper to a team to send an invitation.'**
+  String get invitationsHelperNeedsTeam;
+
+  /// Why Send invitations is off for a helper when teams are not enabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on teams to invite helpers.'**
+  String get invitationsHelperTeamsOff;
+
+  /// Reason the invitations menu is off: the selection holds no pilot or helper.
+  ///
+  /// In en, this message translates to:
+  /// **'Only pilots and helpers get invitations.'**
   String get invitationsOnlyPilots;
 
   /// Button on the workspace invitations card that opens the pilot cards report.
@@ -15374,6 +15386,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Suggestion dismissed. It returns if another 48 hours pass without scores.'**
   String get workspaceSuggestionDismissed;
+
+  /// Participant menu action that replaces one pilot’s invitation URL with a new one.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate invitation URL'**
+  String get participantActionRegenerate;
+
+  /// Title of the dialog that confirms regenerating a pilot’s invitation link.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate the link for {name}?'**
+  String invitationsRegenerateTitle(String name);
+
+  /// What regenerating a pilot’s invitation link does.
+  ///
+  /// In en, this message translates to:
+  /// **'The old link stops working at once: so do any QR code or email that carries it, and anyone using it is signed out of self-scoring. A new link is created, but it is not emailed. Use Send invitations to send it, and reprint the pilot card if you printed it.'**
+  String get invitationsRegenerateBody;
+
+  /// Confirm button of the regenerate link dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate'**
+  String get invitationsRegenerateConfirm;
+
+  /// Snack bar after a pilot’s invitation link was regenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'New link created for {name}. The old link no longer works. Use Send invitations to send the new one.'**
+  String invitationsRegeneratedSnack(String name);
+
+  /// Snack bar after a link was regenerated but the invitations could not be read back.
+  ///
+  /// In en, this message translates to:
+  /// **'New link created for {name}, but the list could not be reloaded. Reload the page to see it. The old link no longer works.'**
+  String invitationsRegeneratedNotLoadedSnack(String name);
+
+  /// Snack bar when regenerating a pilot’s invitation link failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The link could not be regenerated. The old link still works. Try again.'**
+  String get invitationsRegenerateFailedSnack;
+
+  /// Snack bar when the answer to regenerating a pilot’s link was lost.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came back for {name}. The link may already have been replaced, so the old one may not work. Choose Regenerate again to get the current link.'**
+  String invitationsRegenerateUncertainSnack(String name);
+
+  /// Reason Copy and Send are off for a pilot whose regeneration answer was lost.
+  ///
+  /// In en, this message translates to:
+  /// **'This pilot’s link may have just been replaced. Regenerate again to get the current one.'**
+  String get invitationsLinkUncertain;
+
+  /// Reason Copy is off for a pilot whose invitation exists but whose link cannot be rebuilt.
+  ///
+  /// In en, this message translates to:
+  /// **'This pilot’s link can’t be shown now. Regenerate it to get a new one.'**
+  String get invitationsLinkUnavailable;
+
+  /// Snack bar when another request replaced a pilot’s link first and the list was reloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s link was just changed by someone else, so nothing was replaced here. The list now shows the current link.'**
+  String invitationsRegenerateConflictSnack(String name);
+
+  /// Snack bar when another request replaced a pilot’s link first and the list could not be reloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s link was just changed by someone else, so nothing was replaced here. The list could not be reloaded; reload the page to see the current link.'**
+  String invitationsRegenerateConflictNotLoadedSnack(String name);
+
+  /// Reason Copy and Send are off for a pilot whose link was replaced by another request and could not be reloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'This pilot’s link was changed by someone else. Reload the page to see the current one.'**
+  String get invitationsLinkStale;
 }
 
 class _AppLocalizationsDelegate

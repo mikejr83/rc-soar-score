@@ -68,8 +68,10 @@ class ContestParticipantsPage extends StatefulWidget {
 typedef _InvitationActions = ({
   VoidCallback? send,
   VoidCallback? copy,
+  VoidCallback? regenerate,
   String? sendReason,
   String? copyReason,
+  String? regenerateReason,
   int count,
 });
 
@@ -196,6 +198,21 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
     }
   }
 
+  Future<void> _regenerateInvitation(Id pilot, String name) async {
+    final session = _invitations;
+    if (session == null) return;
+    _sendingInvitations = true;
+    try {
+      await regenerateInvitationGuarded(context, session, pilot, name: name);
+    } finally {
+      _sendingInvitations = false;
+      if (_invitationsRefreshDeferred && mounted) {
+        _invitationsRefreshDeferred = false;
+        unawaited(_refreshInvitations());
+      }
+    }
+  }
+
   /// What the invitation actions offer for [targets] now. A row menu passes
   /// its one row; the selection bar passes every selected row.
   _InvitationActions _invitationMenu(
@@ -210,18 +227,29 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
       return (
         send: null,
         copy: null,
+        regenerate: null,
         sendReason: reason,
         copyReason: reason,
+        regenerateReason: reason,
         count: 0,
       );
     }
+    final teamsOn =
+        _controller?.options.contains(ParticipantOption.teams) ?? false;
+    bool invitable(StoredParticipant row) => canHaveListInvitation(
+      row.participation,
+      teamsEnabled: teamsOn,
+      // Only a saved membership counts: a team typed in the list is not on
+      // the server until Save, and the server refuses a helper without one.
+      hasTeam: row.membershipId != null,
+    );
     final pilots = [
       for (final row in targets)
-        if (canHaveInvitation(row.participation)) row.participation.id,
+        if (invitable(row)) row.participation.id,
     ];
     final names = <String, String>{
       for (final row in targets)
-        if (canHaveInvitation(row.participation))
+        if (invitable(row))
           row.participation.id.value: [
             row.profile.firstName,
             row.profile.lastName,
@@ -232,29 +260,92 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
       session.invitations,
       unreachable: invitationsUnreachableText(context, l10n),
     );
+    // A regeneration whose answer was lost may have replaced the link this
+    // page knows, so that link is neither copied nor sent until a retry
+    // settles it.
+    final uncertain = pilots.any(session.regenerationUncertain);
+    final stale = pilots.any(session.linkStale);
     final sendReason =
         unavailable ??
         (targets.isEmpty
             ? l10n.invitationsSelectPilots
             : pilots.isEmpty
-            ? l10n.invitationsOnlyPilots
+            ? _noInvitableReason(l10n, targets, teamsOn)
+            : uncertain
+            ? l10n.invitationsLinkUncertain
+            : stale
+            ? l10n.invitationsLinkStale
             : null);
     // Copy needs exactly one row, and it must be a pilot.
     final oneRow = targets.length == 1 && pilots.length == 1;
-    final link = oneRow ? session.invitations.linkOf(pilots.single) : null;
+    final link = oneRow && !uncertain && !stale
+        ? session.invitations.linkOf(pilots.single)
+        : null;
     final copyReason = !oneRow
-        ? (forRow ? l10n.invitationsOnlyPilots : l10n.invitationsSelectOne)
+        ? (forRow
+              ? _noInvitableReason(l10n, targets, teamsOn)
+              : l10n.invitationsSelectOne)
+        : uncertain
+        ? l10n.invitationsLinkUncertain
+        : stale
+        ? l10n.invitationsLinkStale
         : link == null
-        ? l10n.invitationsNoLinkYet
+        ? (session.invitations.hasActive(pilots.single)
+              ? l10n.invitationsLinkUnavailable
+              : l10n.invitationsNoLinkYet)
         : null;
     final canSend = sendReason == null && !session.sending && !saving;
+    // Regenerating replaces an active invitation, so it needs one row with
+    // one, whether or not its link can be shown (a changed server secret
+    // hides it, and regenerating is how it comes back), and it stays open
+    // while an earlier regeneration is unsettled so the retry can settle it.
+    // Only the app's "links unreproducible" notice is set aside: the other
+    // reasons still apply.
+    final current = session.invitations;
+    final regenerateBlock = !current.synchronized
+        ? l10n.pilotCardsReminderUnsynced
+        : invitationsUnreachableText(context, l10n) ??
+              (current.sendUnavailable == SendUnavailable.linksUnreproducible
+                  ? null
+                  : sendUnavailableText(l10n, current));
+    final regenerateReason = !oneRow
+        ? (forRow
+              ? _noInvitableReason(l10n, targets, teamsOn)
+              : l10n.invitationsSelectOne)
+        : regenerateBlock ??
+              (uncertain || current.hasActive(pilots.single)
+                  ? null
+                  : l10n.invitationsNoLinkYet);
+    final canRegenerate =
+        regenerateReason == null && !session.sending && !saving;
     return (
       send: canSend ? () => _sendInvitations(pilots, names) : null,
       copy: link == null ? null : () => _copyLink(link),
+      regenerate: canRegenerate
+          ? () => _regenerateInvitation(
+              pilots.single,
+              names[pilots.single.value]!,
+            )
+          : null,
       sendReason: sendReason,
       copyReason: copyReason,
+      regenerateReason: regenerateReason,
       count: pilots.length,
     );
+  }
+
+  /// Why none of [targets] can have an invitation: a helper needs teams on
+  /// and a team, anyone else who is not a pilot gets none.
+  String _noInvitableReason(
+    AppLocalizations l10n,
+    List<StoredParticipant> targets,
+    bool teamsOn,
+  ) {
+    final helper = targets.any((row) => row.participation.isHelper);
+    if (!helper) return l10n.invitationsOnlyPilots;
+    return teamsOn
+        ? l10n.invitationsHelperNeedsTeam
+        : l10n.invitationsHelperTeamsOff;
   }
 
   Future<void> _copyLink(String link) async {
@@ -751,8 +842,12 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
       sendCount: invitation.count,
       onSend: invitation.send,
       onCopy: invitation.copy,
+      onRegenerate: invitation.regenerate,
       sendReason: invitation.sendReason,
       copyReason: targets.length == 1 ? invitation.copyReason : null,
+      regenerateReason: targets.length == 1
+          ? invitation.regenerateReason
+          : null,
     );
   }
 
@@ -766,8 +861,10 @@ class _ContestParticipantsPageState extends State<ContestParticipantsPage> {
       count: 1,
       onSend: invitation.send,
       onCopy: invitation.copy,
+      onRegenerate: invitation.regenerate,
       sendReason: invitation.sendReason,
       copyReason: invitation.copyReason,
+      regenerateReason: invitation.regenerateReason,
       onRemove: canRemove ? () => _removeParticipants({row.rowId}) : null,
       removeReason: canRemove
           ? null

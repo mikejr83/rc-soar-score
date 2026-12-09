@@ -14,6 +14,11 @@ const _withEmailProfile = '019c0000-0000-7000-8000-000000000101';
 const _withEmailPart = '019c0000-0000-7000-8000-000000000201';
 const _noEmailProfile = '019c0000-0000-7000-8000-000000000102';
 const _noEmailPart = '019c0000-0000-7000-8000-000000000202';
+const _helperProfile = '019c0000-0000-7000-8000-000000000103';
+const _helperPart = '019c0000-0000-7000-8000-000000000203';
+const _lonelyHelperProfile = '019c0000-0000-7000-8000-000000000104';
+const _lonelyHelperPart = '019c0000-0000-7000-8000-000000000204';
+const _helperAddress = 'sam.helper@example.com';
 const _secret = 'a-test-secret-that-is-at-least-32-bytes-long';
 const _address = 'alex.rivera@example.com';
 
@@ -130,7 +135,11 @@ void _tests(SliceBackend backend) {
         'base_revision_number': 0,
         'discipline_profile_id': core.SystemDisciplineProfiles.f5jId.value,
         'config': {
-          'core': <String, Object?>{},
+          'core': <String, Object?>{
+            'teams_enabled': true,
+            'team_pilot_count': 2,
+            'roles_enabled': true,
+          },
           'discipline': {'working_time': 600},
         },
       },
@@ -161,12 +170,60 @@ void _tests(SliceBackend backend) {
         },
       );
     }
+    for (final (profile, participation, first, mail) in [
+      (_helperProfile, _helperPart, 'Sam', _helperAddress),
+      (_lonelyHelperProfile, _lonelyHelperPart, 'Lee', _helperAddress),
+    ]) {
+      await api.expectOk(
+        'POST',
+        '/participants',
+        status: 201,
+        body: {
+          'id': profile,
+          'first_name': first,
+          'last_name': 'Helper',
+          'email': mail,
+        },
+      );
+      await api.expectOk(
+        'POST',
+        '/contests/$_contestId/participations',
+        status: 201,
+        body: {
+          'id': participation,
+          'participant_profile_id': profile,
+          'role_id': core.SystemRoles.helperId.value,
+        },
+      );
+    }
+    final repository = Repository(api.database);
+    final teams = core.TeamsService(repository);
+    final contest = core.Id.parse(_contestId);
+    core.MutationMetadata metadata(String id) => core.MutationMetadata(
+      clientMutationId: id,
+      authority: core.Authority.director,
+      clientTime: DateTime.utc(2026, 10, 17, 15),
+      actorId: api.director,
+    );
+    await teams.createTeam(
+      contest,
+      id: core.Id.parse('019c0000-0000-7000-8000-000000000301'),
+      name: 'A',
+      metadata: metadata('team-1'),
+    );
+    await teams.addMember(
+      contest,
+      id: core.Id.parse('019c0000-0000-7000-8000-000000000302'),
+      teamId: core.Id.parse('019c0000-0000-7000-8000-000000000301'),
+      participationId: core.Id.parse(_helperPart),
+      metadata: metadata('member-1'),
+    );
     final (status, _) = await call(
       'POST',
       '/contests/$_contestId/invitations',
       {
         'request_id': 'issue-1',
-        'participation_ids': [_withEmailPart, _noEmailPart],
+        'participation_ids': [_withEmailPart, _noEmailPart, _helperPart],
       },
     );
     expect(status, 200);
@@ -201,6 +258,51 @@ void _tests(SliceBackend backend) {
       (i) => i['participation_id'] == _noEmailPart,
     );
     expect(blake['email_status'], isNull);
+  });
+
+  test('emails an eligible helper with helper wording, and skips a helper '
+      'with no invitation', () async {
+    final (status, body) = await email('send-1', [
+      _withEmailPart,
+      _helperPart,
+      _lonelyHelperPart,
+    ]);
+    expect(status, 200);
+    expect(resultFor(body, _withEmailPart)['status'], 'accepted');
+    expect(resultFor(body, _helperPart)['status'], 'accepted');
+    expect(resultFor(body, _lonelyHelperPart)['skipped'], 'no_invitation');
+
+    expect(mailer.sent, hasLength(2));
+    final pilot = mailer.sent.singleWhere((m) => m.to == _address);
+    final helper = mailer.sent.singleWhere((m) => m.to == _helperAddress);
+    expect(pilot.helper, isFalse);
+    expect(helper.helper, isTrue);
+    expect(helper.pilotName, 'Sam Helper');
+    expect(helper.link, isNot(pilot.link));
+
+    // Replaying the request id sends nothing and reports the stored outcome.
+    final (_, again) = await email('send-1', [_helperPart]);
+    expect(mailer.sent, hasLength(2));
+    expect(resultFor(again, _helperPart)['repeated'], isTrue);
+  });
+
+  test('a helper who left every team is not emailed', () async {
+    final stored = await Repository(api.database).teamMembershipRepository
+        .listForContest(core.Id.parse(_contestId));
+    final teams = core.TeamsService(Repository(api.database));
+    await teams.removeMember(
+      core.Id.parse(_contestId),
+      stored.single.id,
+      metadata: core.MutationMetadata(
+        clientMutationId: 'leave',
+        authority: core.Authority.director,
+        clientTime: DateTime.utc(2026, 10, 17, 16),
+        actorId: api.director,
+      ),
+    );
+    final (_, body) = await email('send-2', [_helperPart]);
+    expect(resultFor(body, _helperPart)['skipped'], 'no_invitation');
+    expect(mailer.sent, isEmpty);
   });
 
   test(

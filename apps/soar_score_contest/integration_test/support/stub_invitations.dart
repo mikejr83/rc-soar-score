@@ -30,6 +30,9 @@ class StubPilotInvitationSource implements PilotInvitationSource {
 
   final Map<String, String> _statuses = {};
 
+  /// The participations whose link was regenerated, in order.
+  final regenerated = <String>[];
+
   static String linkFor(Id participation) =>
       'https://score.example.test/invitations/${participation.value}';
 
@@ -64,5 +67,18 @@ class StubPilotInvitationSource implements PilotInvitationSource {
       if (mailAnswer == InvitationEmailKind.emailed) emailsSent.add(id.value);
     }
     return InvitationEmailReport(kinds: kinds);
+  }
+
+  @override
+  Future<String> regenerate(
+    ApiClient client,
+    Id contestId,
+    Id participation,
+    String requestId,
+  ) async {
+    regenerated.add(participation.value);
+    _links[participation.value] =
+        '${linkFor(participation)}?v=${regenerated.length + 1}';
+    return _links[participation.value]!;
   }
 }

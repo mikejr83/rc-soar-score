@@ -112,18 +112,24 @@ Future<String> _pilotName(
 
 ParticipantScoreDto _scoreDto(ParticipantSubmission stored, String pilotName) {
   final byPilot = stored.authority == Authority.participant;
+  final byHelper = stored.authority == Authority.helper;
   return ParticipantScoreDto(
     assignmentId: stored.assignmentId,
     round: stored.round,
     // The pilot's own score is the preliminary "submitted" one; once the
     // director entered or corrected it, or the contest accepted it on its
     // own, it is "official".
-    state: byPilot && !stored.isOfficial
+    state: (byPilot || byHelper) && !stored.isOfficial
         ? ParticipantScoreState.submitted
         : ParticipantScoreState.official,
     revision: stored.revision,
     components: stored.components,
-    enteredBy: byPilot ? pilotName : 'Director',
+    // A helper is named by role, as everywhere else the pilot sees it.
+    enteredBy: byPilot
+        ? pilotName
+        : byHelper
+        ? 'Helper'
+        : 'Director',
     enteredAt: stored.enteredAt,
     flightScore: stored.calculated.rawScore,
     rawScore: stored.calculated.rawScore,

@@ -53,6 +53,7 @@ export 'dto/participant_overview_dto.dart';
 export 'dto/participant_results_dto.dart';
 export 'dto/participant_retirement_dto.dart';
 export 'dto/participant_submit_dto.dart';
+export 'dto/participant_team_overview_dto.dart';
 export 'dto/public_publication_dto.dart';
 export 'dto/public_publication_summary_dto.dart';
 export 'dto/publication_history_entry_dto.dart';

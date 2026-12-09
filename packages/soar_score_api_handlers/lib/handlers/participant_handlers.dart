@@ -17,6 +17,7 @@ import 'invitation_handlers.dart' show defaultSelfScoringBaseUrl;
 import 'participant_retirement_handlers.dart';
 import 'participant_score_handlers.dart';
 import 'participant_results_views.dart';
+import 'participant_team_views.dart';
 import 'participant_views.dart';
 import 'request_body.dart';
 
@@ -154,6 +155,32 @@ Handler buildParticipantHandler(
       return jsonResponse(overview.toJson())
           .change(headers: {'cache-control': 'no-store'});
     })
+    ..get('/team', (Request request) async {
+      final access = requireParticipant(request).access;
+      resultsLimiter.check(access.guestAccountId.toString());
+      // Only a helper acting for their own team, while teams are enabled: a
+      // pilot, or a helper without exactly one team, gets the answer of an
+      // unknown route.
+      final teamId = access.isHelper
+          ? await requireService().helperTeam(
+              access.contest,
+              access.actingParticipation,
+            )
+          : null;
+      final overview = teamId == null
+          ? null
+          : await participantTeamOverview(repository, access, teamId);
+      if (overview == null) {
+        return errorResponse(
+          404,
+          'not_found',
+          'Not found.',
+          requestId: requestIdOf(request),
+        );
+      }
+      return jsonResponse(overview.toJson())
+          .change(headers: {'cache-control': 'no-store'});
+    })
     ..get('/rounds/<round>/entry', (Request request, String round) async {
       final access = requireParticipant(request).access;
       final ordinal = int.tryParse(round);
@@ -266,7 +293,7 @@ Handler buildParticipantHandler(
             'this server does not issue invitations',
           )
         : guestSessionAuth(service, allowedOrigins: allowedOrigins)(
-            session.call,
+            _withPilotSubject(service, session.call),
           ),
   );
   return router.call;
@@ -319,4 +346,59 @@ Future<ResolveInvitationResponse> _resolution(
   final sequence = values.length == 1 ? int.tryParse(values.single) : null;
   if (sequence == null || sequence < 1) return (sequence: null, invalid: true);
   return (sequence: sequence, invalid: false);
+}
+
+/// The first path segments of the routes about a pilot. `results` is not one:
+/// the contest's standings are the same for everyone, so a helper reads them
+/// as themselves (their own team is the one marked), and with a subject too.
+const _pilotRoutes = {'overview', 'rounds'};
+
+/// Routes a helper session to a pilot of their team, and keeps the routes
+/// about a pilot to the session that owns them.
+///
+/// `/pilots/{participationId}/...` repeats the pilot routes for a helper's
+/// session, acting for that pilot ([InvitationService.accessForSubject]). The
+/// pilot's own routes answer a helper, and `/pilots/...` answers a pilot's
+/// own session, with the same 404 as a pilot that does not exist, so a helper
+/// learns nothing about pilots outside their team.
+Handler _withPilotSubject(InvitationService service, Handler inner) =>
+    (request) async {
+      final access = requireParticipant(request).access;
+      final segments = request.url.pathSegments;
+      Response notFound() => errorResponse(
+        404,
+        'not_found',
+        'Not found.',
+        requestId: requestIdOf(request),
+      );
+      if (segments.isNotEmpty && segments.first == 'pilots') {
+        if (!access.isHelper || segments.length < 3) return notFound();
+        final pilotId = _parseId(segments[1]);
+        final subject = pilotId == null
+            ? null
+            : await service.accessForSubject(access, pilotId);
+        if (subject == null) return notFound();
+        return inner(
+          request.change(
+            path: 'pilots/${segments[1]}',
+            context: {
+              participantPrincipalContextKey: ParticipantPrincipal(subject),
+            },
+          ),
+        );
+      }
+      if (access.isHelper &&
+          segments.isNotEmpty &&
+          _pilotRoutes.contains(segments.first)) {
+        return notFound();
+      }
+      return inner(request);
+    };
+
+Id? _parseId(String value) {
+  try {
+    return Id.parse(value);
+  } on Object {
+    return null;
+  }
 }

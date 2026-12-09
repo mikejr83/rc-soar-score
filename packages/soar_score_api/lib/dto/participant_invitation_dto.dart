@@ -98,7 +98,7 @@ class ParticipantLinkDto {
   final String pilotName;
   final int? pilotNumber;
 
-  /// `pilot` in the first release; `helper` arrives with teams.
+  /// `pilot`, or `helper` for a helper's own session.
   final String role;
   final String? teamName;
 

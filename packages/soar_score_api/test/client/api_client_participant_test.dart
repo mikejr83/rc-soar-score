@@ -55,6 +55,58 @@ void main() {
     expect(jsonDecode(seen.body), containsPair('credential', 'abc'));
   });
 
+  test('participantTeamOverview GETs /team with the session token', () async {
+    final client = clientFor(
+      (_) => http.Response(
+        jsonEncode({
+          'team_name': 'Team A',
+          'pilots': [
+            {
+              'participation_id': '01900000-0000-7000-8000-000000000001',
+              'pilot_name': 'Zoe',
+              'pilot_number': 3,
+              'indicator': 'upNext',
+              'is_retired': false,
+              'just_flown': true,
+              'next_round': 2,
+              'next_group': 'A',
+              'next_lane': 1,
+              'up_round': 3,
+              'up_group': 'B',
+              'up_lane': null,
+            },
+          ],
+          'no_further_flight_drawn': false,
+          'standings': [
+            {
+              'place': 1,
+              'team_name': 'Team A',
+              'score': 1000,
+              'is_your_team': true,
+              'tied': false,
+            },
+          ],
+          'standings_as_of_round': 2,
+          'held_at_round': null,
+          'preliminary': true,
+        }),
+        200,
+        headers: jsonHeaders,
+      ),
+      tokenProvider: () async => 'session-1',
+    );
+
+    final answer = await client.participantTeamOverview();
+
+    expect(seen.method, 'GET');
+    expect(seen.url.path, '/api/v1/self-scoring/team');
+    expect(seen.headers['authorization'], 'Bearer session-1');
+    expect(answer.teamName, 'Team A');
+    expect(answer.pilots.single.justFlown, isTrue);
+    expect(answer.pilots.single.indicator, TeamPilotIndicator.upNext);
+    expect(answer.standings.single.isYourTeam, isTrue);
+  });
+
   test(
     'the retirement preview GETs and retire POSTs without a round',
     () async {

@@ -2223,7 +2223,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Sei offline, quindi gli inviti non possono essere inviati ora.';
 
   @override
-  String get invitationsOnlyPilots => 'Solo i piloti ricevono le invitazioni.';
+  String get invitationsHelperNeedsTeam =>
+      'Aggiungi questo assistente a una squadra per inviargli un invito.';
+
+  @override
+  String get invitationsHelperTeamsOff =>
+      'Attiva le squadre per invitare gli assistenti.';
+
+  @override
+  String get invitationsOnlyPilots =>
+      'Solo i piloti e gli assistenti ricevono inviti.';
 
   @override
   String get invitationsOpenCards => 'Apri carte dei piloti';
@@ -10261,4 +10270,60 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Suggerimento ignorato. Tornerà se altre 48 ore passano senza punteggi.';
+
+  @override
+  String get participantActionRegenerate => 'Rigenera URL di invito';
+
+  @override
+  String invitationsRegenerateTitle(String name) {
+    return 'Rigenerare il collegamento di $name?';
+  }
+
+  @override
+  String get invitationsRegenerateBody =>
+      'Il vecchio collegamento smette di funzionare subito, come ogni codice QR o e-mail che lo contiene, e chi lo usa viene disconnesso dall’autopunteggio. Viene creato un nuovo collegamento, ma non viene inviato per e-mail. Usa «Invia inviti» per inviarlo e ristampa la scheda del pilota se l’avevi stampata.';
+
+  @override
+  String get invitationsRegenerateConfirm => 'Rigenera';
+
+  @override
+  String invitationsRegeneratedSnack(String name) {
+    return 'Nuovo collegamento creato per $name. Il vecchio non funziona più. Usa «Invia inviti» per inviare quello nuovo.';
+  }
+
+  @override
+  String invitationsRegeneratedNotLoadedSnack(String name) {
+    return 'Nuovo collegamento creato per $name, ma non è stato possibile ricaricare l’elenco. Ricarica la pagina per vederlo. Il vecchio non funziona più.';
+  }
+
+  @override
+  String get invitationsRegenerateFailedSnack =>
+      'Non è stato possibile rigenerare il collegamento. Il vecchio funziona ancora. Riprova.';
+
+  @override
+  String invitationsRegenerateUncertainSnack(String name) {
+    return 'Nessuna risposta per $name. Il collegamento potrebbe essere già stato sostituito, quindi il vecchio potrebbe non funzionare. Scegli di nuovo Rigenera per ottenere quello attuale.';
+  }
+
+  @override
+  String get invitationsLinkUncertain =>
+      'Il collegamento di questo pilota potrebbe essere stato appena sostituito. Rigeneralo per ottenere quello attuale.';
+
+  @override
+  String get invitationsLinkUnavailable =>
+      'Il collegamento di questo pilota non può essere mostrato ora. Rigeneralo per ottenerne uno nuovo.';
+
+  @override
+  String invitationsRegenerateConflictSnack(String name) {
+    return 'Il collegamento di $name è stato appena cambiato da qualcun altro, quindi qui non è stato sostituito nulla. L’elenco mostra ora quello attuale.';
+  }
+
+  @override
+  String invitationsRegenerateConflictNotLoadedSnack(String name) {
+    return 'Il collegamento di $name è stato appena cambiato da qualcun altro, quindi qui non è stato sostituito nulla. Non è stato possibile ricaricare l’elenco; ricarica la pagina per vedere quello attuale.';
+  }
+
+  @override
+  String get invitationsLinkStale =>
+      'Il collegamento di questo pilota è stato cambiato da qualcun altro. Ricarica la pagina per vedere quello attuale.';
 }

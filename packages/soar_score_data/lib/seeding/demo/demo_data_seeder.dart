@@ -201,7 +201,10 @@ class DemoDataSeeder {
     }
   }
 
-  /// Consecutive pilots form a team, named for the team's number.
+  /// Consecutive pilots form a team, named for the team's number. The first
+  /// helper joins the first team, so the demo has a helper who can act for
+  /// pilots; any other helper stays off every team, which shows the helper
+  /// who has no team.
   Future<void> _addTeams(
     DemoContestPlan plan,
     Map<int, core.Id> participations,
@@ -226,6 +229,16 @@ class DemoDataSeeder {
           metadata: _metadata(),
         );
       }
+    }
+    final helper = DemoPilot.roster.length - plan.helpers;
+    if (plan.helpers > 0) {
+      await service.addMember(
+        contestId,
+        id: DemoIds.membership(plan.number, helper),
+        teamId: DemoIds.team(plan.number, 0),
+        participationId: participations[helper]!,
+        metadata: _metadata(),
+      );
     }
   }
 

@@ -9,10 +9,13 @@ import 'package:soar_score_self_score/data/score_changes.dart';
 import 'package:soar_score_self_score/data/self_score_repository.dart';
 import 'package:soar_score_self_score/data/self_score_scope.dart';
 import 'package:soar_score_self_score/l10n/app_localization_delegates.dart';
+import 'package:soar_score_self_score/models/guest_session.dart';
 import 'package:soar_score_self_score/models/pilot_overview.dart';
 import 'package:soar_score_self_score/models/pilot_retirement.dart';
 import 'package:soar_score_self_score/models/pilot_round.dart';
 import 'package:soar_score_self_score/pages/pilot_overview_page.dart';
+import 'package:soar_score_self_score/session/guest_session_scope.dart';
+import 'package:soar_score_self_score/session/guest_session_store.dart';
 
 /// Counts loads and can drop the team.
 class _CountingRepository extends SampleSelfScoreRepository {
@@ -63,16 +66,40 @@ class _CountingRepository extends SampleSelfScoreRepository {
   }
 }
 
-Future<void> _pump(WidgetTester tester, _CountingRepository repository) async {
+Future<void> _pump(
+  WidgetTester tester,
+  _CountingRepository repository, {
+  String? role,
+}) async {
   tester.view.physicalSize = const Size(800, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  final store = MemoryGuestSessionStore();
+  if (role != null) {
+    store.write(
+      GuestSession(
+        contestId: SampleData.contestId,
+        contestName: 'Spring Open',
+        pilotId: '99',
+        pilotName: 'Helper',
+        token: 't',
+        role: role,
+        expiresAt: DateTime.utc(2099),
+      ),
+    );
+  }
   await tester.pumpWidget(
-    SelfScoreScope(
-      repository: repository,
-      child: const MaterialApp(
-        localizationsDelegates: appLocalizationDelegates,
-        home: PilotOverviewPage(contestId: SampleData.contestId, pilotId: '12'),
+    GuestSessionScope(
+      store: store,
+      child: SelfScoreScope(
+        repository: repository,
+        child: const MaterialApp(
+          localizationsDelegates: appLocalizationDelegates,
+          home: PilotOverviewPage(
+            contestId: SampleData.contestId,
+            pilotId: '12',
+          ),
+        ),
       ),
     ),
   );
@@ -85,6 +112,24 @@ void main() {
   testWidgets('a pilot on a team can go back to the team', (tester) async {
     await _pump(tester, _CountingRepository());
     expect(find.byTooltip('Back to pilots'), findsOneWidget);
+  });
+
+  testWidgets('a helper can go back to the pilots, even for a pilot with no '
+      'team', (tester) async {
+    await _pump(tester, _CountingRepository(team: false), role: 'helper');
+    expect(find.byTooltip('Back to pilots'), findsOneWidget);
+  });
+
+  testWidgets('a helper cannot retire the pilot or copy their link', (
+    tester,
+  ) async {
+    await _pump(tester, _CountingRepository(), role: 'helper');
+    expect(find.text('Retire pilot'), findsNothing);
+    expect(find.widgetWithText(FilledButton, 'Results'), findsOneWidget);
+    expect(find.textContaining('You are entering scores for'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.pumpAndSettle();
+    expect(find.text('Copy invitation link'), findsNothing);
   });
 
   testWidgets('a pilot without a team has no way back to a team', (

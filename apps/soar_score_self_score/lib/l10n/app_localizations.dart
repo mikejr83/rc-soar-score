@@ -3,7 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -78,7 +78,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,7 +87,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -175,6 +178,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are scoring for {contest}. Continue as a guest to enter your scores. You can come back through the same link at any time.'**
   String invitationBody(String contest);
+
+  /// Explains what a helper's invitation link does. Placeholder is the contest name.
+  ///
+  /// In en, this message translates to:
+  /// **'You are helping your team in {contest}. Continue to see your team\'s pilots and enter scores for them. You can come back through the same link at any time.'**
+  String invitationHelperBody(String contest);
+
+  /// Hint on a pilot's overview when a helper has opened it. Placeholder is the pilot's name.
+  ///
+  /// In en, this message translates to:
+  /// **'You are entering scores for {pilot}. Score a round in the order it is listed.'**
+  String helperPilotHint(String pilot);
+
+  /// Primary button on the invitation page for a helper's link.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueAsHelper;
 
   /// Primary button on the invitation page.
   ///
@@ -331,6 +352,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Entered by {name}'**
   String scoreEnteredByLine(String name);
+
+  /// On a round card: the person entered this score themselves.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered by you'**
+  String get enteredByYou;
+
+  /// On a round card: the person entered this score themselves, at a time of day.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered by you at {time}'**
+  String enteredByYouAt(String time);
+
+  /// Who entered a stored score, and at what time of day.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered by {name} at {time}'**
+  String enteredByNameAt(String name, String time);
 
   /// Shown after the server accepted the score but gave no calculated value.
   ///
@@ -1363,6 +1402,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Improved by a re-flight, rounds {rounds}'**
   String roundIndicatorImprovedSemantics(String rounds);
+
+  /// Title of the helper page that lists the helper's team and its standing.
+  ///
+  /// In en, this message translates to:
+  /// **'Team overview'**
+  String get teamOverviewTitle;
+
+  /// Line under the team name on the team overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pilots. Who flies next, and who needs a score.'**
+  String get teamOverviewIntro;
+
+  /// Heading of the list of team pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilots'**
+  String get teamPilotsHeading;
+
+  /// Pilot number under a name on the team overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot {number}'**
+  String teamPilotNumber(int number);
+
+  /// A flight on the team overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round} · Group {group} · Lane {lane}'**
+  String teamFlightSlot(int round, String group, int lane);
+
+  /// A flight on the team overview when the group has no lanes.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round} · Group {group}'**
+  String teamFlightSlotNoLane(int round, String group);
+
+  /// Chip on a team pilot who is flying now, by entered scores.
+  ///
+  /// In en, this message translates to:
+  /// **'Up now'**
+  String get teamUpNow;
+
+  /// Chip on a team pilot who flies next, by entered scores.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next'**
+  String get teamUpNext;
+
+  /// Chip on a team pilot who flew in the latest scored group and has no score yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Just flown'**
+  String get teamJustFlown;
+
+  /// Chip on a retired team pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'Retired'**
+  String get teamRetired;
+
+  /// Line on a retired team pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'Not flying. Future rounds count as zero.'**
+  String get teamRetiredNote;
+
+  /// Note under the team pilot list.
+  ///
+  /// In en, this message translates to:
+  /// **'These labels use entered scores, so they can lag what is happening on the field.'**
+  String get teamIndicatorsNote;
+
+  /// Shown when no team pilot has another flight in the draw.
+  ///
+  /// In en, this message translates to:
+  /// **'No further flight is drawn for your team.'**
+  String get teamNoFurtherFlight;
+
+  /// Heading of the standings of all teams.
+  ///
+  /// In en, this message translates to:
+  /// **'Team standings'**
+  String get teamStandingsHeading;
+
+  /// Name column header of the team standings.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get teamColumn;
+
+  /// Marks the helper's own team in the team standings.
+  ///
+  /// In en, this message translates to:
+  /// **'(your team)'**
+  String get teamYourTeam;
+
+  /// Button on the team overview that opens the results page.
+  ///
+  /// In en, this message translates to:
+  /// **'See all results'**
+  String get teamSeeAllResults;
+
+  /// Note under the team standings when overall results are hidden after a round.
+  ///
+  /// In en, this message translates to:
+  /// **'Standings are held at round {round} while the director hides results.'**
+  String teamStandingsHeld(int round);
+
+  /// Line on a just-flown team pilot. The flight is the one that needs a score, for example "Round 3 · Group A · Lane 2".
+  ///
+  /// In en, this message translates to:
+  /// **'No score entered yet for {flight}.'**
+  String teamNoScoreYetFor(String flight);
+
+  /// Button on a just-flown team pilot that opens the score form. The flight is the one that needs a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter score for {flight}'**
+  String teamEnterScoreFor(String flight);
 }
 
 class _AppLocalizationsDelegate

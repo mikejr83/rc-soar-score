@@ -91,6 +91,7 @@ class InvitationMail {
     required this.location,
     required this.link,
     this.locale = 'en-US',
+    this.helper = false,
   });
 
   final String to;
@@ -109,6 +110,10 @@ class InvitationMail {
   /// The locale the dates are written in (a supported BCP 47 tag): the
   /// pilot's account preference, else the contest country's, else the default.
   final String locale;
+
+  /// True for a helper's invitation: the same kind of link, worded for a
+  /// helper who enters scores for the pilots of their team.
+  final bool helper;
 }
 
 /// The answer to [InvitationMailer.send].
@@ -140,7 +145,7 @@ enum InvitationEmailSkip {
   /// secret changed since it was issued).
   linkUnavailable,
 
-  /// Only pilots are invited so far.
+  /// Only pilots and helpers are invited.
   notPilot,
 }
 
@@ -423,7 +428,7 @@ class InvitationEmailService {
         continue;
       }
       final participation = participations[id]!;
-      if (participation.roleType != RoleType.pilot) {
+      if (participation.roleType != RoleType.pilot && !participation.isHelper) {
         results.add(
           InvitationEmailResult.skipped(id, InvitationEmailSkip.notPilot),
         );
@@ -438,6 +443,15 @@ class InvitationEmailService {
                 ? InvitationEmailSkip.linkUnavailable
                 : InvitationEmailSkip.noInvitation,
           ),
+        );
+        continue;
+      }
+      // A helper's link works only while teams are on and they are on exactly
+      // one team: without that there is nothing to send them.
+      if (participation.isHelper &&
+          await invitations.helperTeam(contest, participation) == null) {
+        results.add(
+          InvitationEmailResult.skipped(id, InvitationEmailSkip.noInvitation),
         );
         continue;
       }
@@ -459,6 +473,7 @@ class InvitationEmailService {
           address: address,
           requestId: requestId,
           requestedBy: requestedBy,
+          helper: participation.isHelper,
         ),
       );
     }
@@ -488,6 +503,7 @@ class InvitationEmailService {
     required String address,
     required String requestId,
     required Id requestedBy,
+    required bool helper,
   }) async {
     final invitation = issued.invitation;
     final participationId = invitation.contestParticipationId;
@@ -581,6 +597,7 @@ class InvitationEmailService {
               if (part != null && part.trim().isNotEmpty) part.trim(),
           ],
           link: linkFor(issued.credential),
+          helper: helper,
           locale: CountryLocale.resolve(
             preferred: await _preferredLocale(profile.id),
             country: contest.country,

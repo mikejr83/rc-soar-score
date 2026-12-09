@@ -266,4 +266,30 @@ class InvitationRepository extends DriftRepository
       await _audits.append(audit);
     }
   });
+
+  @override
+  Future<bool> replaceActive(
+    core.Id replacedId, {
+    required DateTime endedAt,
+    required core.Invitation replacement,
+    required core.AuditEvent audit,
+  }) => db.transaction(() async {
+    final stamp = const core.UtcTimestampConverter().toJson(endedAt.toUtc());
+    final changed = await db.customUpdate(
+      portableSql(
+        db,
+        "UPDATE invitations SET state = 'Replaced', revoked_at = ? "
+        "WHERE id = ? AND state = 'Active'",
+      ),
+      variables: [Variable<String>(stamp), Variable<String>(replacedId.value)],
+      updates: {
+        db.allTables.firstWhere((t) => t.actualTableName == 'invitations'),
+      },
+      updateKind: UpdateKind.update,
+    );
+    if (changed == 0) return false;
+    await _store.upsertJson(_store.encode(replacement));
+    await _audits.append(audit);
+    return true;
+  });
 }

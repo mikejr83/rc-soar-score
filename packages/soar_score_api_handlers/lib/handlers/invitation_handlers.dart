@@ -106,6 +106,31 @@ void addInvitationRoutes(
     ).change(headers: {'cache-control': 'no-store'});
   });
 
+  router.post('/contests/<id>/invitations/regenerate', (
+    Request request,
+    String id,
+  ) async {
+    final principal = requirePrincipal(request);
+    final contestId = Id.parse(id);
+    await requireContestDirector(request, repository, contestId);
+    final invitations = requireService();
+    final body = await readJsonBody(
+      request,
+      RegenerateInvitationRequest.fromJson,
+    );
+    if (body.requestId.trim().isEmpty) {
+      throw ArgumentError('send a request id');
+    }
+    final issued = await invitations.regenerate(
+      contestId: contestId,
+      participationId: body.participationId,
+      issuedBy: principal.accountId,
+      clientMutationId: body.requestId.trim(),
+    );
+    return jsonResponse(dto(issued).toJson())
+        .change(headers: {'cache-control': 'no-store'});
+  });
+
   router.post('/contests/<id>/invitations/email', (
     Request request,
     String id,

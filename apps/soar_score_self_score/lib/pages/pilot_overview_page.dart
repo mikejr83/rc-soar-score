@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../models/pilot_overview.dart';
 import '../models/pilot_round.dart';
 import '../router.dart';
+import '../session/guest_session_scope.dart';
 import '../widgets/connection_indicator.dart';
 import '../widgets/loadable_scaffold.dart';
 import '../widgets/pilot_round_card.dart';
@@ -116,6 +117,9 @@ class PilotOverviewPage extends StatelessWidget {
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurfaceVariant;
     final l10n = AppLocalizations.of(context);
+    // A helper acts for the pilot: no retiring, no copying the pilot's own
+    // link, and Back goes to the team's pilots.
+    final isHelper = context.guestSessions.read()?.role == 'helper';
     // A score accepted while this page sits under the entry form changes what
     // it shows, so the count reloads it.
     return ValueListenableBuilder<int>(
@@ -133,13 +137,15 @@ class PilotOverviewPage extends StatelessWidget {
               ? null
               : [data.contestName, ?data.teamName].join(' · '),
           // Only a pilot on a team has a team overview to go back to.
-          onBack: data?.teamName == null
+          onBack: data?.teamName == null && !isHelper
               ? null
               : () => context.go(teamPath(contestId)),
           backLabel: l10n.backToPilots,
           actions: const [ConnectionIndicator()],
           showAccount: false,
-          onCopyInvitationLink: () => _copyInvitationLink(context),
+          onCopyInvitationLink: isHelper
+              ? null
+              : () => _copyInvitationLink(context),
         ),
         builder: (context, data) => ListView(
           padding: const EdgeInsets.all(16),
@@ -159,8 +165,10 @@ class PilotOverviewPage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'Find your group and lane for each round. Score a round in the '
-              'order it is listed.',
+              isHelper
+                  ? l10n.helperPilotHint(data.pilotName)
+                  : 'Find your group and lane for each round. Score a round in '
+                        'the order it is listed.',
               style: theme.textTheme.bodyMedium?.copyWith(color: muted),
             ),
             const SizedBox(height: 12),
@@ -177,8 +185,9 @@ class PilotOverviewPage extends StatelessWidget {
               icon: const Icon(Icons.leaderboard_outlined, size: 20),
               label: Text(l10n.currentResults),
             ),
-            const SizedBox(height: 8),
-            if (data.access != ScoringAccess.retired)
+            // Helpers never retire a pilot.
+            if (!isHelper && data.access != ScoringAccess.retired) ...[
+              const SizedBox(height: 8),
               OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size.fromHeight(44),
@@ -189,6 +198,7 @@ class PilotOverviewPage extends StatelessWidget {
                 icon: const Icon(Icons.person_off_outlined, size: 20),
                 label: Text(l10n.retirePilot),
               ),
+            ],
           ],
         ),
       ),

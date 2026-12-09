@@ -111,6 +111,30 @@ class IssueInvitationsRequest {
   Map<String, dynamic> toJson() => _$IssueInvitationsRequestToJson(this);
 }
 
+/// Body of `POST /api/v1/contests/{id}/invitations/regenerate`: replace the
+/// active invitation of one participation with a new link. [requestId] makes
+/// a retry return the same new link.
+@JsonSerializable(
+  checked: true,
+  fieldRename: FieldRename.snake,
+  includeIfNull: true,
+)
+@IdConverter()
+class RegenerateInvitationRequest {
+  const RegenerateInvitationRequest({
+    required this.requestId,
+    required this.participationId,
+  });
+
+  factory RegenerateInvitationRequest.fromJson(Map<String, dynamic> json) =>
+      _$RegenerateInvitationRequestFromJson(json);
+
+  final String requestId;
+  final Id participationId;
+
+  Map<String, dynamic> toJson() => _$RegenerateInvitationRequestToJson(this);
+}
+
 /// Answer of `POST /api/v1/contests/{id}/invitations`: how many were newly
 /// issued, and every requested participation's invitation.
 @JsonSerializable(
