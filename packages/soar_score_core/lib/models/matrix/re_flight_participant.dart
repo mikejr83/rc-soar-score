@@ -81,6 +81,26 @@ class ReFlightParticipant extends Equatable implements Synchronizable {
   @override
   final int revision;
 
+  /// This participant pointing at [assignmentId] instead, with every other
+  /// field kept (a moved or discarded re-flight flight replaces its row).
+  ReFlightParticipant withAssignment(Id assignmentId) => ReFlightParticipant(
+    id: id,
+    contestId: contestId,
+    reFlightId: reFlightId,
+    contestParticipationId: contestParticipationId,
+    role: role,
+    excludedReason: excludedReason,
+    drawPosition: drawPosition,
+    response: response,
+    respondedBy: respondedBy,
+    respondedAt: respondedAt,
+    notificationState: notificationState,
+    notifiedAt: notifiedAt,
+    acknowledgedAt: acknowledgedAt,
+    assignmentId: assignmentId,
+    revision: revision,
+  );
+
   @override
   String get entityType => 'ReFlightParticipant';
 

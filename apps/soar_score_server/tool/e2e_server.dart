@@ -15,6 +15,7 @@ import 'package:soar_score_core/soar_score_core.dart'
         InvitationService,
         MutationMetadata,
         ParticipantAccess,
+        ParticipantDirectoryEntry,
         ProtectedCredential,
         ReFlightService,
         ReviewRequest,
@@ -28,6 +29,7 @@ import 'package:soar_score_core/soar_score_core.dart'
 import 'package:soar_score_data/soar_score_data.dart';
 
 import 'e2e_database.dart';
+import 'e2e_directory.dart';
 import 'e2e_pilot_account.dart';
 
 /// The secret the E2E server signs invitation links with. Public on purpose:
@@ -51,6 +53,10 @@ const e2eInvitationSecret = 'e2e-invitation-secret-at-least-32-bytes-long';
 /// exist only on the hosted server.
 /// `--publishing` adds the backend tables to the native profile as well, while
 /// keeping its Local account and demo data for the contest lifecycle journey.
+/// The journey's server then acts as a signed-in registered director (the
+/// Local account's id), owns the demo data, and holds the two listed
+/// directory pilots of `tool/e2e_directory.dart`, so the directory lookups,
+/// copies and refreshes answer as a real hosted server would.
 ///
 /// Without `--database` it uses a new temporary file, deleted on exit. It
 /// prints `E2E_SERVER_READY <port>` once it listens; `scripts/e2e` waits for
@@ -68,8 +74,14 @@ const e2eInvitationSecret = 'e2e-invitation-secret-at-least-32-bytes-long';
 /// rest of this server.
 /// `POST /__e2e/unfinished-score-write` stores an incomplete correction for
 /// the assignment named by `assignment_id`, to exercise discard recovery.
-/// The native-profile hosted fixture answers directory lookups with an empty
-/// result because its database omits the directory tables.
+/// Without `--publishing` the native profile's database omits the directory
+/// tables, so the fixture answers directory lookups with an empty result.
+///
+/// `POST /__e2e/directory-update` changes one of the seeded directory
+/// pilots' club and city (`{"pilot": "a" | "b"}`, with optional `club` and
+/// `city`), so a journey that took the pilot's details can see the "newer
+/// details" offer after the entry changed. The answer is the updated entry.
+/// Test-only, like the rest of this server.
 ///
 /// `POST /__e2e/pilot-submission` stores a pilot's own score the way the
 /// self-scoring app's submission does (a preliminary `ScoreAttempt`; the row
@@ -142,8 +154,14 @@ Future<void> main(List<String> args) async {
   final localAccountId = await seedE2eDatabase(
     database,
     serverProfile: serverProfile,
+    publishingEnabled: publishingEnabled,
   );
   final repository = Repository(database);
+  // The native profile with publishing on holds the listed directory pilots
+  // the journey's directory steps exercise.
+  final directoryPilots = publishingEnabled
+      ? await seedE2eDirectoryPilots(repository)
+      : const <String, Id>{};
 
   final clock = _AdvanceableClock();
   // Only the service gets the advanceable clock: link and guest session
@@ -164,7 +182,11 @@ Future<void> main(List<String> args) async {
       .addMiddleware(_cors())
       .addMiddleware(_journeyLog())
       .addMiddleware(_failNextWrite())
-      .addMiddleware(serverProfile ? (inner) => inner : _emptyDirectory())
+      .addMiddleware(
+        serverProfile || publishingEnabled
+            ? (inner) => inner
+            : _emptyDirectory(),
+      )
       .addMiddleware(_syncRevision(localAccountId))
       .addMiddleware(_advanceClock(clock))
       .addMiddleware(_pilotSubmission(repository))
@@ -172,6 +194,7 @@ Future<void> main(List<String> args) async {
       .addMiddleware(_pilotReview(repository))
       .addMiddleware(_directorAdopt(repository, localAccountId))
       .addMiddleware(_directorReFlight(repository, localAccountId))
+      .addMiddleware(_directoryUpdate(repository, directoryPilots))
       .addMiddleware(
         pilotId == null
             ? (inner) => inner
@@ -225,7 +248,8 @@ String? _option(List<String> args, String name) {
   return i >= 0 && i + 1 < args.length ? args[i + 1] : null;
 }
 
-/// The hosted test server has no directory entries in the native profile.
+/// The native profile without `--publishing` has no directory tables, so a
+/// lookup that reached them would fail; answer empty instead.
 Middleware _emptyDirectory() =>
     (inner) => (request) async {
       if (request.method == 'POST' &&
@@ -559,6 +583,51 @@ Middleware _directorReFlight(Repository repository, Id accountId) =>
       );
       return Response(201, body: reFlight.id.value);
     };
+
+/// See `POST /__e2e/directory-update` in the library comment.
+Middleware _directoryUpdate(Repository repository, Map<String, Id> pilots) {
+  return (inner) => (request) async {
+    if (request.method != 'POST' ||
+        request.url.path != '__e2e/directory-update') {
+      return inner(request);
+    }
+    final body =
+        jsonDecode(await request.readAsString()) as Map<String, dynamic>;
+    final entryId = pilots[body['pilot'] as String? ?? 'a'];
+    final entry = entryId == null
+        ? null
+        : await repository.participantDirectoryEntryRepository.findById(
+            entryId,
+          );
+    if (entry == null) {
+      return Response.badRequest(
+        body: 'pilot must be one of the seeded directory pilots.',
+      );
+    }
+    final now = DateTime.now().toUtc();
+    final updated = ParticipantDirectoryEntry(
+      id: entry.id,
+      accountId: entry.accountId,
+      firstName: entry.firstName,
+      lastName: entry.lastName,
+      club: (body['club'] as String?) ?? entry.club,
+      faiNumber: entry.faiNumber,
+      nationalOrgId: entry.nationalOrgId,
+      city: (body['city'] as String?) ?? entry.city,
+      state: entry.state,
+      country: entry.country,
+      isListed: entry.isListed,
+      emailVisibleToDirectors: entry.emailVisibleToDirectors,
+      createdAt: entry.createdAt,
+      updatedAt: now,
+    );
+    await repository.participantDirectoryEntryRepository.save(updated);
+    return Response.ok(
+      jsonEncode(updated.toJson()),
+      headers: {'content-type': 'application/json'},
+    );
+  };
+}
 
 /// See `POST /__e2e/director-adopt` in the library comment.
 Middleware _directorAdopt(Repository repository, Id accountId) =>

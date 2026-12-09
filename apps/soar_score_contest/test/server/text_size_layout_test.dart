@@ -118,6 +118,7 @@ void main() {
         'workspace': contestWorkspacePath(id),
         'publication': contestPublicationPath(id),
         'configuration': contestConfigurationPath(id),
+        'configuration (scored)': contestConfigurationPath(flownId.value),
         'contest participants': contestParticipantsPath(id),
         'matrix': contestMatrixPath(id),
         'scoring': contestScoringPath(id, round: 1, group: 1),

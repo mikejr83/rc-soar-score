@@ -117,5 +117,44 @@
   "searchDirectoryLookup": "Look up in the directory by exact email, FAI number or national ID",
   "@searchDirectoryLookup": {
     "description": "Tooltip of the button that looks the typed text up in the pilot directory on purpose."
+  },
+  "directoryUsePilotDetails": "Use pilot's details",
+  "@directoryUsePilotDetails": {
+    "description": "The one tap that adopts the pilot's details from the directory entry."
+  },
+  "directoryUsePilotDetailsOf": "Use {name}'s details",
+  "@directoryUsePilotDetailsOf": {
+    "description": "The one tap naming a participant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryKeepMyDetails": "Keep my details",
+  "@directoryKeepMyDetails": {
+    "description": "Declining the directory update."
+  },
+  "directoryListedNotice": "{name} is listed in the pilot directory",
+  "@directoryListedNotice": {
+    "description": "Notice for a listed entry.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryUpdateNotice": "{name} has newer details in the pilot directory",
+  "@directoryUpdateNotice": {
+    "description": "Notice for newer details.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryUpdateBannerTitle": "Newer details in the pilot directory",
+  "@directoryUpdateBannerTitle": {
+    "description": "Banner title."
   }
 }

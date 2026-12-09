@@ -25,19 +25,25 @@ class E2eDatabase extends SoarScoreDatabase {
 Future<core.Id> seedE2eDatabase(
   E2eDatabase database, {
   required bool serverProfile,
+  required bool publishingEnabled,
 }) async {
   await SystemDataSeeder(database).seed();
   final repository = Repository(database);
   final director = serverProfile
       ? core.Id.create()
       : await LocalAccountRepository(database).ensure();
-  if (database.profile == DatabaseProfile.server) {
+  if (serverProfile || publishingEnabled) {
+    // The API principal is a registered director: the directory endpoints
+    // require one, and the native profile's Local account id is the
+    // director's, so the web journey acts as a signed-in director.
     final now = DateTime.now().toUtc();
     await repository.accountRepository.save(
       core.Account(
         id: director,
         firstName: 'Dana',
         lastName: 'Director',
+        email: serverProfile ? null : 'dana.director@example.com',
+        emailVerified: !serverProfile,
         kind: core.AccountKind.registered,
         createdAt: now,
         updatedAt: now,

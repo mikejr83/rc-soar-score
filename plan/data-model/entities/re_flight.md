@@ -76,7 +76,7 @@
   - `MoveToGroup` and `ReflyEntireGroup` go from `Proposed` straight to `ReadyToFly`
   - `RandomDraw` goes `Proposed`, `DrawPending`, `AwaitingResponses`, `ReadyToFly`
   - `ReadyToFly` is the group being finalized and its assignments created
-  - `Finalized` closes the outcome. A finalized re-flight is immutable
+  - `Finalized` closes the outcome. A finalized re-flight is immutable: its flights cannot be moved or have their scores discarded
   - A re-flight can be cancelled at any point before `Finalized`. Cancellation never removes historical scores or responses. Once any of its flights has a score it requires an authorized correction, and a finalized re-flight is immutable. The row is kept as `Cancelled` and ignored everywhere (results, completeness, publication of groups), so cancelling looks like an undo
   - A re-flight is finalized automatically once all of its flights are official (scored and accepted under the contest's officialization option)
 - Offers, responses, and notifications are optional in the first release. They are modelled here so they can be added without changing the structure
@@ -112,3 +112,5 @@ The re-flight service (`MoveToGroup` and `ReflyEntireGroup`) creates a re-flight
 - Every response, decline, and director override is recorded on ReFlightParticipant and audited
 - Offline operation never blocks creating, scoring, or finalizing a re-flight. Pending notifications are delivered when connectivity returns
 - All changes that create the re-flight's assignments and placeholders happen in one transaction
+
+- **Moves and discards keep the link:** moving a flight of a re-flight, or discarding its score (a same-slot reset), replaces the row with a new `Reflight` row of the same re-flight and source, and repoints the pilot's `ReFlightParticipant.assignment_id`. The claim, the group's flights and results are unchanged by the replacement; only the replaced score no longer counts.

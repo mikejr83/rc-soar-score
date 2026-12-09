@@ -4069,7 +4069,7 @@
   "@matrixFaiId": {
     "description": "Label of the FAI ID column option."
   },
-  "matrixReFlightGroupLabel": "Groupe {letter}, revol {number}",
+  "matrixReFlightGroupLabel": "Groupe {letter}, vol {number}",
   "@matrixReFlightGroupLabel": {
     "description": "Heading of a re-flight group in the matrix: the group it re-flies and its re-flight number.",
     "placeholders": {
@@ -4081,7 +4081,7 @@
       }
     }
   },
-  "matrixReFlightGroupName": "{letter}, revol {number}",
+  "matrixReFlightGroupName": "{letter}, vol {number}",
   "@matrixReFlightGroupName": {
     "description": "Short name of a re-flight group in the matrix, for spoken labels and places: the group it re-flies and its re-flight number.",
     "placeholders": {
@@ -13840,5 +13840,77 @@
   "submissionConflictsLoadFailed": "Les conflits de saisies n'ont pas pu être lus.",
   "@submissionConflictsLoadFailed": {
     "description": "Message on the Scoring page when the submission conflicts could not be loaded."
+  },
+  "editorDirectoryUnavailable": "La correspondance à distance n'est pas disponible pour le moment",
+  "@editorDirectoryUnavailable": {
+    "description": "Title of the directory-unavailable note in the participant editor."
+  },
+  "editorDirectoryUnavailableBody": "Seuls vos profils locaux ont été vérifiés. L'enregistrement n'est pas affecté.",
+  "@editorDirectoryUnavailableBody": {
+    "description": "Body of the directory-unavailable note in the participant editor."
+  },
+  "editorDirectoryRetry": "Réessayer",
+  "@editorDirectoryRetry": {
+    "description": "Action on the directory-unavailable note that retries the remote match."
+  },
+  "participantsLabelLocal": "Local",
+  "@participantsLabelLocal": {
+    "description": "A profile that is only in the director's list."
+  },
+  "participantsLabelRemote": "À distance",
+  "@participantsLabelRemote": {
+    "description": "A profile that matches a pilot directory entry."
+  },
+  "participantsRefreshDetails": "Actualiser",
+  "@participantsRefreshDetails": {
+    "description": "Action to re-check the selected participant's directory details."
+  },
+  "participantsRefreshDetailsTooltip": "Vérifier les détails de {name} dans l'annuaire des pilotes",
+  "@participantsRefreshDetailsTooltip": {
+    "description": "Tooltip for the refresh action.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryUsePilotDetails": "Utiliser les détails du pilote",
+  "@directoryUsePilotDetails": {
+    "description": "The one tap that adopts the pilot's details from the directory entry."
+  },
+  "directoryUsePilotDetailsOf": "Utiliser les détails de {name}",
+  "@directoryUsePilotDetailsOf": {
+    "description": "The one tap naming a participant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryKeepMyDetails": "Conserver mes détails",
+  "@directoryKeepMyDetails": {
+    "description": "Declining the directory update."
+  },
+  "directoryListedNotice": "{name} est répertorié dans l'annuaire des pilotes",
+  "@directoryListedNotice": {
+    "description": "Notice for a listed entry.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryUpdateNotice": "{name} a des détails plus récents dans l'annuaire des pilotes",
+  "@directoryUpdateNotice": {
+    "description": "Notice for newer details.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directoryUpdateBannerTitle": "Détails plus récents dans l'annuaire des pilotes",
+  "@directoryUpdateBannerTitle": {
+    "description": "Banner title."
   }
 }

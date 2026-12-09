@@ -1962,6 +1962,39 @@
       }
     }
   },
+  "@directoryKeepMyDetails": {
+    "description": "Declining the directory update."
+  },
+  "@directoryListedNotice": {
+    "description": "Notice for a listed entry.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@directoryUpdateBannerTitle": {
+    "description": "Banner title."
+  },
+  "@directoryUpdateNotice": {
+    "description": "Notice for newer details.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@directoryUsePilotDetails": {
+    "description": "The one tap that adopts the pilot's details from the directory entry."
+  },
+  "@directoryUsePilotDetailsOf": {
+    "description": "The one tap naming a participant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "@discardRecoveryConfirm": {
     "description": "Confirm cancelling an unfinished entry and discarding the score."
   },
@@ -2011,6 +2044,15 @@
   },
   "@drawRunningNote": {
     "description": "Hint beside the progress of a running draw."
+  },
+  "@editorDirectoryRetry": {
+    "description": "Action on the directory-unavailable note that retries the remote match."
+  },
+  "@editorDirectoryUnavailable": {
+    "description": "Title of the directory-unavailable note in the participant editor."
+  },
+  "@editorDirectoryUnavailableBody": {
+    "description": "Body of the directory-unavailable note in the participant editor."
   },
   "@exportContestButton": {
     "description": "Button on the contest detail pane that exports the contest to a file."
@@ -3669,7 +3711,6 @@
       }
     }
   },
-  "matrixReFlightGroupLabel": "Group {letter}, re-flight {number}",
   "@matrixReFlightGroupLabel": {
     "description": "Heading of a re-flight group in the matrix: the group it re-flies and its re-flight number.",
     "placeholders": {
@@ -3681,7 +3722,6 @@
       }
     }
   },
-  "matrixReFlightGroupName": "{letter}, re-flight {number}",
   "@matrixReFlightGroupName": {
     "description": "Short name of a re-flight group in the matrix, for spoken labels and places: the group it re-flies and its re-flight number.",
     "placeholders": {
@@ -4657,6 +4697,12 @@
   "@participantsFaiNumber": {
     "description": "Label for the FAI number field."
   },
+  "@participantsLabelLocal": {
+    "description": "A profile that is only in the director's list."
+  },
+  "@participantsLabelRemote": {
+    "description": "A profile that matches a pilot directory entry."
+  },
   "@participantsLoadFailed": {
     "description": "Error title when participants fail to load."
   },
@@ -4668,6 +4714,17 @@
   },
   "@participantsNoMatch": {
     "description": "Empty state when search has no results."
+  },
+  "@participantsRefreshDetails": {
+    "description": "Action to re-check the selected participant's directory details."
+  },
+  "@participantsRefreshDetailsTooltip": {
+    "description": "Tooltip for the refresh action.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "@participantsSearchHint": {
     "description": "Search field hint."
@@ -12197,6 +12254,12 @@
   "delistDialogReasonLabel": "Reason (optional)",
   "delistDialogTitle": "Request delisting?",
   "directoryCopyFailed": "Could not add {name} from the directory. Try again.",
+  "directoryKeepMyDetails": "Keep my details",
+  "directoryListedNotice": "{name} is listed in the pilot directory",
+  "directoryUpdateBannerTitle": "Newer details in the pilot directory",
+  "directoryUpdateNotice": "{name} has newer details in the pilot directory",
+  "directoryUsePilotDetails": "Use pilot's details",
+  "directoryUsePilotDetailsOf": "Use {name}'s details",
   "discardRecoveryConfirm": "Cancel entry and discard",
   "discardRecoveryFailed": "The discard could not be requested. Refresh and try again.",
   "discardRecoveryMessage": "An unfinished score entry is preventing this score from being discarded. Cancel that entry and discard the score? If the rest of the entry arrives later, it will be recorded as a conflict.",
@@ -12210,6 +12273,9 @@
   "drawProgress": "Drawing the matrix: {percent}% (seed {seed} of {seedCount})",
   "drawProgressStarting": "Starting the draw…",
   "drawRunningNote": "You can cancel the draw. Nothing changes until it finishes.",
+  "editorDirectoryRetry": "Try again",
+  "editorDirectoryUnavailable": "Remote matching is unavailable right now",
+  "editorDirectoryUnavailableBody": "Only your local profiles were checked. Saving is not affected.",
   "exportContestButton": "Export…",
   "exportDialogDescription": "Saves the whole contest to a .rcsoar file, for support or as a backup. Nothing is sent anywhere.",
   "exportDialogTitle": "Export {name}",
@@ -12554,6 +12620,8 @@
   "matrixPilotsOnce": "{count} pilots, each once",
   "matrixPlace": "R{round} · {group}",
   "matrixPlaceLane": "{place} · L{lane}",
+  "matrixReFlightGroupLabel": "Group {letter}, re-flight {number}",
+  "matrixReFlightGroupName": "{letter}, re-flight {number}",
   "matrixReasonHint": "Kept in the matrix history",
   "matrixReasonLabel": "Reason (optional)",
   "matrixRedrawAction": "Redraw rounds",
@@ -12781,10 +12849,14 @@
   "participantsEmptyText": "Add people you’ve saved before, or create a new one.",
   "participantsEmptyTitle": "No participants yet",
   "participantsFaiNumber": "FAI number",
+  "participantsLabelLocal": "Local",
+  "participantsLabelRemote": "Remote",
   "participantsLoadFailed": "Participants could not be loaded.",
   "participantsLoading": "Loading participants",
   "participantsNationalOrgId": "National organization ID",
   "participantsNoMatch": "No participants match.",
+  "participantsRefreshDetails": "Refresh",
+  "participantsRefreshDetailsTooltip": "Check {name}'s details in the pilot directory",
   "participantsSearchHint": "Search by name, email, FAI number or national ID",
   "participantsSectionContact": "Contact",
   "participantsSectionIdentification": "Identification",

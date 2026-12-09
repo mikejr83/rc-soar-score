@@ -284,9 +284,13 @@ class StubMatrixAssignmentRepository implements MatrixAssignmentRepository {
   Future<MatrixAssignment> move(
     MatrixAssignment moved, {
     required ScorePlaceholder placeholder,
+    Id? replaces,
+    ReFlightParticipant? repointed,
     required MutationMetadata metadata,
   }) async {
-    final index = stored.indexWhere((a) => a.id == moved.sourceAssignmentId);
+    final index = stored.indexWhere(
+      (a) => a.id == (replaces ?? moved.sourceAssignmentId),
+    );
     stored[index] = MatrixAssignment.fromJson({
       ...stored[index].toJson(),
       'superseded_by_assignment_id': moved.id.value,
