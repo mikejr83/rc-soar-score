@@ -1794,6 +1794,6 @@ void _tests(Backend backend) {
       );
       expect((await audits()).length, auditsBefore + 1);
     },
-    skip: backend == Backend.postgres ? false : 'needs two connections',
+    skip: backend == Backend.postgres ? null : 'needs two connections',
   );
 }
