@@ -307,3 +307,59 @@ describe("retired pilots (#1122)", () => {
     expect(rows.every((r) => !isRetiredRound(r, 3))).toBe(true);
   });
 });
+
+describe("retired pilots in the flight groups (#1019)", () => {
+  /** Baker retires from round 2: no scores after round 1, drawn into group 1 in rounds 1 to 3. */
+  function withRetiredBaker(retiredAt: number | null = 2) {
+    const dto = fakePublication();
+    const baker = dto.participants!.find((p) => p.pilot_key === "baker")!;
+    baker.retired_at_round = retiredAt;
+    dto.scores = (dto.scores ?? []).filter((x) => !(x.pilot_key === "baker" && Number(x.round) >= (retiredAt ?? 2)));
+    const rounds = dto.matrix!.rounds as Record<string, unknown>[];
+    for (let r = 1; r <= 3; r++) {
+      let round = rounds.find((x) => x.round === r);
+      if (!round) rounds.push((round = { round: r }));
+      round.assignments = [{ pilot_key: "baker", group: 1, re_flight: null, flight_kind: "original" }];
+    }
+    return new PublishedContest(dto, new Date(Date.UTC(2026, 9, 12)));
+  }
+
+  test("a retired pilot is listed in their drawn group, from the round they retired", () => {
+    const contest = withRetiredBaker();
+    expect(contest.flightGroupsOf(1).every((g) => !g.unflown?.length)).toBe(true);
+    const round2 = contest.flightGroupsOf(2);
+    expect(round2.find((g) => g.group === 1)?.unflown?.map((r) => [r.pilotKey, r.retiredAtRound])).toEqual([["baker", 2]]);
+    expect(contest.flightGroupsOf(3).find((g) => g.group === 1)?.unflown?.[0].pilotKey).toBe("baker");
+  });
+
+  test("a retired row adds no flight and leaves the flown scores alone", () => {
+    const groups = withRetiredBaker().flightGroupsOf(2);
+    const group = groups.find((g) => g.group === 1)!;
+    expect(group.flights.some((f) => f.pilotKey === "baker")).toBe(false);
+  });
+
+  test("a retirement in round 1 lists the pilot in the first round's group", () => {
+    const contest = withRetiredBaker(1);
+    expect(contest.flightGroupsOf(1).find((g) => g.group === 1)?.unflown?.[0].retiredAtRound).toBe(1);
+  });
+
+  test("a drawn pilot without a score who has not retired is listed with no retirement", () => {
+    const contest = withRetiredBaker(null);
+    const group = contest.flightGroupsOf(2).find((g) => g.group === 1)!;
+    expect(group.unflown?.map((r) => [r.pilotKey, r.retiredAtRound])).toEqual([["baker", undefined]]);
+  });
+
+  test("overall rows know which rounds the pilot was drawn into", () => {
+    const row = withRetiredBaker().rowsAsOf(3).find((r) => r.pilotKey === "baker")!;
+    expect([...row.drawnRounds]).toEqual([1, 2, 3]);
+  });
+
+  test("a retired pilot with no draw for the round has no group to list or link", () => {
+    const dto = fakePublication();
+    dto.participants!.find((p) => p.pilot_key === "baker")!.retired_at_round = 2;
+    dto.scores = (dto.scores ?? []).filter((x) => !(x.pilot_key === "baker" && Number(x.round) >= 2));
+    const contest = new PublishedContest(dto);
+    expect(contest.flightGroupsOf(2).every((g) => !g.unflown?.length)).toBe(true);
+    expect(contest.rowsAsOf(3).find((r) => r.pilotKey === "baker")!.drawnRounds.size).toBe(0);
+  });
+});

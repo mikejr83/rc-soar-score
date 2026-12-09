@@ -1220,7 +1220,10 @@
         "reflightTitle": "Gruppe {group}, Neuflug {reflight}",
         "replaced": "Durch einen Neuflug ersetzt",
         "replacedSr": "(durch einen Neuflug ersetzt)",
-        "flagYes": "ja"
+        "flagYes": "ja",
+        "retired": "Zurückgezogen",
+        "retiredThisRound": "In dieser Runde zurückgezogen",
+        "retiredInRound": "In Runde {round} zurückgezogen"
       },
       "pilotWithheld": "Pilot nicht genannt",
       "notFound": {

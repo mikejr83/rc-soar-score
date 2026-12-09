@@ -165,6 +165,34 @@ export function FlightGroupTable({
                 </tr>
               );
             })}
+            {group.unflown?.map((r) => {
+              const highlighted = r.pilotKey === highlightPilotKey;
+              return (
+                <tr
+                  key={`${r.pilotKey}-unflown`}
+                  id={highlighted ? flightRowId(group, r.pilotKey) : undefined}
+                  className={highlighted ? styles.highlight : undefined}
+                  aria-current={highlighted ? "true" : undefined}
+                >
+                  <td className={`${styles.sticky} ${styles.stickyEdge}`} style={{ left: 0, fontWeight: 600 }}>
+                    {r.name || t("pilotWithheld")}
+                  </td>
+                  <td>{r.country}</td>
+                  <td colSpan={2 + (raw ? 1 : 0) + (hasLanding ? 1 : 0) + details.length + 1} className={styles.granted}>
+                    {r.retiredAtRound === undefined ? (
+                      "-"
+                    ) : (
+                      <>
+                        <span className="pill">{t("flightGroups.retired")}</span>{" "}
+                        {r.retiredAtRound === group.round
+                          ? t("flightGroups.retiredThisRound")
+                          : t("flightGroups.retiredInRound", { round: r.retiredAtRound })}
+                      </>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

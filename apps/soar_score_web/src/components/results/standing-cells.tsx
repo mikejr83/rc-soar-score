@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
@@ -79,6 +80,30 @@ export function PilotHeaderCells({
   );
 }
 
+/**
+ * The cell of a round without a score: a link to the group the pilot was
+ * drawn into, like a flown score. Without a draw for the round there is no
+ * group, so the content stands alone (#1019).
+ */
+function GroupLink({
+  contestId,
+  round,
+  row,
+  children,
+}: {
+  contestId: string;
+  round: number;
+  row: PilotStandingRow;
+  children: ReactNode;
+}) {
+  if (!row.drawnRounds.has(round)) return <>{children}</>;
+  return (
+    <Link href={contestFlightGroupsPath(contestId, round, row.pilotKey)} className={styles.scoreLink}>
+      {children}
+    </Link>
+  );
+}
+
 export function PilotCells({
   row,
   contestId,
@@ -114,23 +139,25 @@ export function PilotCells({
             title={dropped ? t("dropped.title") : undefined}
           >
             {score === undefined ? (
-              isRetiredRound(row, r) ? (
-                <span title={t("retired.title")} className={dropped ? styles.struck : undefined}>
-                  {formatScore(0)}
-                  {dropped && (
+              <GroupLink contestId={contestId} round={r} row={row}>
+                {isRetiredRound(row, r) ? (
+                  <span title={t("retired.title")} className={dropped ? styles.struck : undefined}>
+                    {formatScore(0)}
+                    {dropped && (
+                      <span aria-hidden="true" className={styles.droppedMark}>
+                        *
+                      </span>
+                    )}
                     <span aria-hidden="true" className={styles.droppedMark}>
-                      *
+                      {retiredSymbol}
                     </span>
-                  )}
-                  <span aria-hidden="true" className={styles.droppedMark}>
-                    {retiredSymbol}
+                    <span className="visually-hidden"> {t("retired.sr")}</span>
+                    {dropped && <span className="visually-hidden"> {t("dropped.sr")}</span>}
                   </span>
-                  <span className="visually-hidden"> {t("retired.sr")}</span>
-                  {dropped && <span className="visually-hidden"> {t("dropped.sr")}</span>}
-                </span>
-              ) : (
-                "-"
-              )
+                ) : (
+                  "-"
+                )}
+              </GroupLink>
             ) : (
               <Link
                 href={contestFlightGroupsPath(contestId, r, row.pilotKey)}
