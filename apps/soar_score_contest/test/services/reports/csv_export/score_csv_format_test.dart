@@ -191,6 +191,61 @@ void main() {
       expect(rows[1].last, null);
     });
 
+    test('a retired round is its 0 with an R, a missed round is empty', () {
+      final rows = OverallResultsFormat(options()).build(
+        source(
+          standings: [
+            ExportStandingsRow(
+              place: 1,
+              pilot: _bo,
+              total: 800,
+              raw: 800,
+              penalty: 0,
+              percentage: 100,
+              cells: {
+                1: const ExportStandingsCell(score: 800),
+                2: const ExportStandingsCell(score: 0, retired: true),
+              },
+            ),
+            ExportStandingsRow(
+              place: 2,
+              pilot: _ann,
+              total: 800,
+              raw: 800,
+              penalty: 0,
+              percentage: 100,
+              cells: {
+                1: const ExportStandingsCell(score: 800),
+                2: const ExportStandingsCell(),
+              },
+            ),
+            ExportStandingsRow(
+              place: 3,
+              pilot: _ann,
+              total: 800,
+              raw: 800,
+              penalty: 0,
+              percentage: 100,
+              cells: {
+                1: const ExportStandingsCell(score: 0, retired: true),
+                2: const ExportStandingsCell(
+                  score: 0,
+                  retired: true,
+                  dropped: true,
+                ),
+              },
+            ),
+          ],
+        ),
+      );
+      final r1 = col(rows, 'R1');
+      final r2 = col(rows, 'R2');
+      expect(rows[1][r2], 'R0.0');
+      expect(rows[2][r2], null);
+      expect(rows[3][r1], 'R0.0');
+      expect(rows[3][r2], '*R0.0');
+    });
+
     test('numbers use the contest decimals', () {
       final rows = OverallResultsFormat(options()).build(
         source(
@@ -392,6 +447,63 @@ void main() {
         '1750.0',
       ]);
     });
+
+    test(
+      'a retired round has its own row marked Retired; a missed one has none',
+      () {
+        final retiredRows = FlightDetailsFormat(options()).build(
+          source(
+            flights: [
+              ExportFlightRow(
+                pilot: _bo,
+                round: 1,
+                group: 'A',
+                raw: 800,
+                roundScore: 800,
+                selected: true,
+                place: 1,
+                total: 800,
+              ),
+              ExportFlightRow(
+                pilot: _ann,
+                round: 1,
+                group: '',
+                roundScore: 0,
+                raw: null,
+                selected: false,
+                place: 2,
+                total: 0,
+                retired: true,
+              ),
+            ],
+          ),
+        );
+        final status = col(retiredRows, 'Status');
+        expect(status, retiredRows.first.length - 1);
+        expect(retiredRows[1][status], null);
+        expect(retiredRows[2][status], 'Retired');
+        expect(retiredRows[2][col(retiredRows, 'Group')], '');
+        expect(retiredRows[2][col(retiredRows, 'Round score')], '0.0');
+        expect(retiredRows[2][col(retiredRows, 'Selected')], 'No');
+
+        // With nobody retired the column is not there.
+        final plain = FlightDetailsFormat(options()).build(
+          source(
+            flights: [
+              ExportFlightRow(
+                pilot: _bo,
+                round: 1,
+                group: 'A',
+                raw: 800,
+                roundScore: 800,
+                selected: true,
+              ),
+            ],
+          ),
+        );
+        expect(col(plain, 'Status'), -1);
+      },
+    );
 
     test('the height column is always present, empty when not recorded', () {
       final rows = FlightDetailsFormat(options())

@@ -6746,6 +6746,40 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String scoreRetireAnyway(int round) {
+    return 'Retire from round $round anyway';
+  }
+
+  @override
+  String scoreRetireChoiceHeading(int round) {
+    return 'Retiring from round $round:';
+  }
+
+  @override
+  String scoreRetireInstead(int round) {
+    return 'Retire from round $round instead';
+  }
+
+  @override
+  String scoreRetireStranded(String pilot, int round) {
+    return '$pilot already has entries from round $round on, so they would be retired before them:';
+  }
+
+  @override
+  String scoreRetireStrandedEntry(int round, int group, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'waiting': 'waiting for you',
+      'other': 'official',
+    });
+    return 'Round $round, group $group: $_temp0';
+  }
+
+  @override
+  String scoreRetireStrandedHint(int round) {
+    return 'Retiring from round $round keeps every entry in a round the pilot flew.';
+  }
+
+  @override
   String scoreRetireBody(String pilot, int round) {
     return '$pilot retires from round $round on. Their unscored flights from then on are not missing, and score entry is closed for them.';
   }
@@ -7539,6 +7573,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get standingsKeyNoScore => '— = no score';
+
+  @override
+  String get standingsKeyRetired =>
+      'R = retired: counts as 0, no flight expected';
+
+  @override
+  String get standingsRetiredSemantic => 'retired, counts as 0';
 
   @override
   String standingsKeyPartial(int round, String partial) {

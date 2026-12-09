@@ -71,7 +71,7 @@ export function TeamResultsTable({
         </tbody>
       </table>
     </div>
-    <ResultsLegend rows={teams.flatMap((team) => team.pilots)} />
+    <ResultsLegend rows={teams.flatMap((team) => team.pilots)} round={round} />
     </>
   );
 }

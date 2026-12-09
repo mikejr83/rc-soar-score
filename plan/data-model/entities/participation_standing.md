@@ -37,7 +37,7 @@
 - (`contest_participation_id`, `as_of_round`) is unique
 - Only pilots have standings. Non-fliers never do
 - Everything here is derived and recomputable. It is never an input, and numeric values are exact decimals, never floating point
-- A round the pilot did not fly counts as a zero. A retired round and a round with no assignment credited to it are evaluated as zeros by the calculation without any record, and a retired pilot's zeros are excluded from group normalization
+- A round the pilot did not fly counts as a zero. A retired round (at or after `retired_at_round`) and a round with no assignment credited to it are evaluated as zeros by the calculation without any record. A retired zero is eligible to be the dropped round, ranks like any other zero and never makes `is_preliminary` true; a round before `retired_at_round` with no score is a missed zero and does make it true. Publications and exports carry the pilot's retirement round so a reader can tell the two apart, and a retired pilot's zeros are excluded from group normalization
 - The percentage of the winning score shown on screen is computed from `overall_score` and the leader's `overall_score`, and is not stored
 - Pipeline order: selected round scores, dropped rounds, cumulative penalties, overall score, then ranking
 - A standing is stale when its stamps differ from the current configuration revision, matrix revision, or calculation version, and is recomputed before it is shown as official

@@ -288,6 +288,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retirePilot => 'Retire pilot';
 
   @override
+  String get retireDialogTitle => 'Retire from this contest?';
+
+  @override
+  String retireDialogBody(int round, int previous) {
+    return 'Your retirement starts at round $round. Your scores up to round $previous stay and count. Round $round and the rounds after it are retired: no score is expected, and each counts as 0. Entry will be locked. The contest director can reinstate you.';
+  }
+
+  @override
+  String get retireDialogBodyNoScores =>
+      'Your retirement starts at round 1. You have no scores yet, so every round is retired: no score is expected, and each counts as 0. Entry will be locked. The contest director can reinstate you.';
+
+  @override
+  String retireDialogAlreadyRetired(int round) {
+    return 'You are already retired from round $round.';
+  }
+
+  @override
+  String get retireDialogClosed =>
+      'Scoring is closed for this contest, so you cannot retire now.';
+
+  @override
+  String get retireDialogNotAvailable =>
+      'This contest is not taking scores yet, so you cannot retire now.';
+
+  @override
+  String get retireDialogNoRoundsLeft =>
+      'Every round already has an entry, so there is nothing left to retire from.';
+
+  @override
+  String get retireDialogConfirm => 'Retire';
+
+  @override
+  String get retireDialogCancel => 'Cancel';
+
+  @override
+  String get retireDialogClose => 'Close';
+
+  @override
+  String get retireDialogTryAgain => 'Try again';
+
+  @override
+  String scoringRetired(int round) {
+    return 'Retired from round $round';
+  }
+
+  @override
+  String get scoringRetiredPlain => 'Retired';
+
+  @override
   String get preliminaryNoteGeneral =>
       'Scores are preliminary until the contest makes them official. Until then they can change.';
 

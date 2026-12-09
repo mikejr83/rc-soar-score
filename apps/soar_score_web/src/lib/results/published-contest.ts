@@ -97,7 +97,17 @@ export interface PilotStandingRow {
   roundMarks: Map<number, RoundMark>;
   droppedRounds: Set<number>;
   penaltyTotal: number;
+  /**
+   * The first round the pilot did not fly because they retired; absent when
+   * they have not. From that round on the round counts as 0 and is retired,
+   * not missed, so it never makes the standing preliminary.
+   */
+  retiredAtRound?: number;
 }
+
+/** True when `round` is at or after the row's retirement round. */
+export const isRetiredRound = (row: Pick<PilotStandingRow, "retiredAtRound">, round: number) =>
+  row.retiredAtRound !== undefined && round >= row.retiredAtRound;
 
 export interface TeamStandingRow {
   teamKey: string;
@@ -355,6 +365,7 @@ export class PublishedContest {
     const key = str(p.pilot_key);
     const details = this.details(key);
     const overall = num(p.overall_score);
+    const retiredAt = this.participants.get(key)?.retired_at_round;
     const roundScores = new Map<number, number>();
     const roundMarks = new Map<number, RoundMark>();
     for (let r = 1; r <= round; r++) {
@@ -377,6 +388,7 @@ export class PublishedContest {
       roundMarks,
       droppedRounds: new Set(((p.dropped_rounds as number[] | undefined) ?? []).map(Number)),
       penaltyTotal: num(p.penalty_total),
+      retiredAtRound: typeof retiredAt === "number" ? retiredAt : undefined,
     };
   }
 

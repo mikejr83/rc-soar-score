@@ -1551,10 +1551,10 @@ class ScoringController extends ChangeNotifier {
     return null;
   }
 
-  /// Retires the pilot of [row] from the round in view on. Throws the API
-  /// error when the server refuses; the page shows it.
-  Future<void> retire(ScoringRow row) =>
-      _setRetirement(row, retiredAtRound: round);
+  /// Retires the pilot of [row] from [round] on, by default the round in
+  /// view. Throws the API error when the server refuses; the page shows it.
+  Future<void> retire(ScoringRow row, {int? round}) =>
+      _setRetirement(row, retiredAtRound: round ?? this.round);
 
   /// Takes back the retirement of the pilot of [row].
   Future<void> reinstate(ScoringRow row) =>
@@ -1574,8 +1574,14 @@ class ScoringController extends ChangeNotifier {
         retiredAtRound: retiredAtRound,
       ),
     );
-    _drafts[row.id]?.resetTo(row.savedComponents, shown: _shown(row));
-    _saves.remove(row.id);
+    // A retirement from a later round leaves this flight open: what the
+    // director typed stays. One that closes it (this round or an earlier one)
+    // and reinstating drop the draft, as the refresh would show another row.
+    final stillOpen = retiredAtRound != null && retiredAtRound > round;
+    if (!stillOpen) {
+      _drafts[row.id]?.resetTo(row.savedComponents, shown: _shown(row));
+      _saves.remove(row.id);
+    }
     await refresh();
     // refresh() does not touch the notice, so it shows after the reload.
     recalculationWarning = updated.recalculationWarning;

@@ -6815,6 +6815,40 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String scoreRetireAnyway(int round) {
+    return 'Retirar igualmente desde la ronda $round';
+  }
+
+  @override
+  String scoreRetireChoiceHeading(int round) {
+    return 'Retirar desde la ronda $round:';
+  }
+
+  @override
+  String scoreRetireInstead(int round) {
+    return 'Retirar desde la ronda $round en su lugar';
+  }
+
+  @override
+  String scoreRetireStranded(String pilot, int round) {
+    return '$pilot ya tiene entradas desde la ronda $round, así que se retiraría antes de ellas:';
+  }
+
+  @override
+  String scoreRetireStrandedEntry(int round, int group, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'waiting': 'esperando su decisión',
+      'other': 'oficial',
+    });
+    return 'Ronda $round, grupo $group: $_temp0';
+  }
+
+  @override
+  String scoreRetireStrandedHint(int round) {
+    return 'Retirar desde la ronda $round conserva todas las entradas de rondas que el piloto voló.';
+  }
+
+  @override
   String scoreRetireBody(String pilot, int round) {
     return '$pilot se retira desde la ronda $round en adelante. Sus vuelos sin puntuar desde entonces no faltan y la entrada de puntuaciones está cerrada para ellos.';
   }
@@ -7613,6 +7647,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get standingsKeyNoScore => '— = sin puntuación';
+
+  @override
+  String get standingsKeyRetired =>
+      'R = retirado: cuenta como 0, no se espera vuelo';
+
+  @override
+  String get standingsRetiredSemantic => 'retirado, cuenta como 0';
 
   @override
   String standingsKeyPartial(int round, String partial) {

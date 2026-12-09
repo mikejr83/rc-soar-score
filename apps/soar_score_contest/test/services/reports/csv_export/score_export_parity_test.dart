@@ -253,5 +253,40 @@ void main() {
     expect(lee.cells[1]?.score, 700); // round 1 flew
     expect(lee.cells[2]?.score, 0.0); // round 2 is zeroed (retired)
     expect(lee.cells[2]?.dropped, isFalse);
+    // The zero is marked retired, so a reader can tell it from a flown zero.
+    expect(lee.cells[1]?.retired, isFalse);
+    expect(lee.cells[2]?.retired, isTrue);
+
+    // A score kept in the retirement round is not retired: it counts as it
+    // was scored.
+    final kept = ScoreExportSource.of(
+      ReportData(
+        contest: retired.contest,
+        configuration: config,
+        participations: retired.participations,
+        participants: retired.participants,
+        teams: retired.teams,
+        teamMemberships: retired.teamMemberships,
+        scores: scores,
+        results: fixture.standings[2]!,
+        roundResults: [fixture.roundResults[1]!, fixture.roundResults[2]!],
+      ),
+      ScoreExportOptions.of(filters, facts),
+    );
+    final keptLee = kept.standings.singleWhere(
+      (r) => r.pilot.participationId == participationId(3),
+    );
+    expect(keptLee.cells[2]?.score, 700);
+    expect(keptLee.cells[2]?.retired, isFalse);
+    expect(kept.flights.any((f) => f.retired), isFalse);
+
+    // Flight details: a row for the retired round, none for flown rounds the
+    // pilot was not in, with the retired marker.
+    final rows = source.flights
+        .where((f) => f.pilot.participationId == participationId(3))
+        .toList();
+    expect(rows.where((f) => f.retired).map((f) => f.round), [2]);
+    expect(rows.singleWhere((f) => f.retired).roundScore, 0);
+    expect(rows.where((f) => !f.retired).map((f) => f.round), [1]);
   });
 }

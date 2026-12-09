@@ -5,6 +5,7 @@ import 'package:soar_score_api_handlers/auth/principal.dart';
 import 'package:soar_score_api_handlers/handlers/contest_authorization.dart';
 import 'package:soar_score_api_handlers/handlers/health_handler.dart';
 import 'package:soar_score_api_handlers/handlers/request_body.dart';
+import 'package:soar_score_api_handlers/handlers/retirement_recalculation.dart';
 import 'package:soar_score_api_handlers/handlers/write_metadata.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
@@ -125,12 +126,17 @@ void addParticipationRoutes(
         (before.retiredAtRound != participation.retiredAtRound ||
             before.roleId != participation.roleId ||
             before.classification != participation.classification)) {
-      warning = await recalculateIfScored(
-        contestId,
-        cause: before.retiredAtRound != participation.retiredAtRound
-            ? 'a retirement change'
-            : 'a participant change',
-      );
+      // A retirement change recalculates while stored standings exist, even
+      // with no live score left (discarded scores can leave standings that
+      // still need to move). Only a role or classification change skips a
+      // contest with no live score.
+      warning = before.retiredAtRound != participation.retiredAtRound
+          ? await recalculateAfterRetirement(
+              repository,
+              recalculationService,
+              contestId,
+            )
+          : await recalculateIfScored(contestId, cause: 'a participant change');
     }
     return jsonResponse(
       ParticipationUpdateResult(

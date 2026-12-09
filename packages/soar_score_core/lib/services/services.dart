@@ -16,6 +16,8 @@ export 'contest_activity.dart';
 export 'contest_lifecycle.dart';
 export 'contest_transition_audit.dart';
 export 'pilot_retirement_audit.dart';
+export 'pilot_retirement_rule.dart';
+export 'participant_retirement_service.dart';
 export 'score_correction_audit.dart';
 export 'contests_service.dart';
 export 'discipline_config_validator.dart';

@@ -718,12 +718,12 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     final done = await confirmRetirement(
       context,
       impact: impact,
-      apply: () => c.retire(row),
+      apply: (round) => c.retire(row, round: round),
     );
-    if (done && mounted) {
+    if (done != null && mounted) {
       _say(
         AppLocalizations.of(context)
-            .scoreRetiredFromRound(row.pilot.name, c.round),
+            .scoreRetiredFromRound(row.pilot.name, done),
       );
     }
   }
@@ -734,9 +734,9 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     final done = await confirmRetirement(
       context,
       impact: impact,
-      apply: () => c.reinstate(row),
+      apply: (_) => c.reinstate(row),
     );
-    if (done && mounted) {
+    if (done != null && mounted) {
       _say(AppLocalizations.of(context).scoreReinstated(row.pilot.name));
     }
   }

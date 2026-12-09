@@ -42,6 +42,7 @@ import '../dto/move_re_flight_request.dart';
 import '../dto/participant_entry_dto.dart';
 import '../dto/participant_invitation_dto.dart';
 import '../dto/participant_overview_dto.dart';
+import '../dto/participant_retirement_dto.dart';
 import '../dto/participant_results_dto.dart';
 import '../dto/participant_submit_dto.dart';
 import '../dto/promote_group_request.dart';
@@ -225,6 +226,35 @@ class ApiClient {
       response,
       uri,
       SubmitParticipantScoreResponse.fromJson,
+    );
+  }
+
+  /// `GET /api/v1/self-scoring/retirement` — what retiring would do for the
+  /// pilot of the session: the round it starts at (rule R) and why it is not
+  /// possible, if so. Writes nothing.
+  Future<ParticipantRetirementDto> participantRetirementPreview() async {
+    final uri = _resolve('/api/v1/self-scoring/retirement');
+    final response = await _send('GET', uri);
+    return _decode<ParticipantRetirementDto>(
+      response,
+      uri,
+      ParticipantRetirementDto.fromJson,
+    );
+  }
+
+  /// `POST /api/v1/self-scoring/retirement` — retires the pilot of the
+  /// session from the round the server works out. A repeat answers the stored
+  /// retirement. A refusal is an [ApiHttpError] (`contest_completed`,
+  /// `contest_locked`, `scoring_not_available`, `no_rounds_left`).
+  Future<ParticipantRetirementDto> retireParticipant(
+    RetireParticipantRequest request,
+  ) async {
+    final uri = _resolve('/api/v1/self-scoring/retirement');
+    final response = await _send('POST', uri, body: request.toJson());
+    return _decode<ParticipantRetirementDto>(
+      response,
+      uri,
+      ParticipantRetirementDto.fromJson,
     );
   }
 

@@ -7,6 +7,7 @@ import '../models/link_candidate.dart';
 import '../models/own_directory.dart';
 import '../models/past_contests.dart';
 import '../models/pilot_overview.dart';
+import '../models/pilot_retirement.dart';
 import '../models/results_view.dart';
 import '../models/score_submission.dart';
 import '../models/team_overview.dart';
@@ -103,6 +104,13 @@ class AccountCannotLinkException implements Exception {
   String toString() => 'The account cannot be linked to this pilot.';
 }
 
+/// The server refused to retire the pilot.
+class RetirementRefusedException extends SelfScoreLoadException {
+  const RetirementRefusedException(this.reason, super.message);
+
+  final RetirementUnavailable reason;
+}
+
 /// Everything the self-scoring pages read. Pages depend on this and not on
 /// the API client, so the API-backed version can replace the sample one
 /// without touching a page. Each method throws [SelfScoreLoadException] when
@@ -132,6 +140,17 @@ abstract interface class SelfScoreRepository {
   /// The signed-in pilot's own invitation link, to copy to another device.
   /// Never log it. Throws [SelfScoreLoadException] when it cannot be had.
   Future<String> invitationLink();
+
+  /// What retiring the pilot of the session would do: the round the
+  /// retirement starts at (decided by the server) and why it is not possible,
+  /// if so. Writes nothing. Throws [SelfScoreLoadException].
+  Future<PilotRetirement> retirementPreview();
+
+  /// Retires the pilot of the session from the round [retirementPreview]
+  /// named. Repeating it answers the stored retirement. Throws
+  /// [RetirementRefusedException] when the server refuses and
+  /// [SelfScoreLoadException] when it could not be reached.
+  Future<PilotRetirement> retire();
 
   /// The contests the signed-in person reaches through their linked pilots.
   /// Throws [SignedOutException] when the server no longer accepts the

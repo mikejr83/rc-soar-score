@@ -1208,6 +1208,11 @@
         "sr": "(manche supprimée)",
         "key": "<star>*</star> Manche supprimée : ombrée pour indiquer qu'elle ne compte pas dans le score."
       },
+      "retired": {
+        "title": "Manche de retrait",
+        "sr": "(retiré, compte pour 0)",
+        "key": "Manche de retrait : le pilote s'était retiré, elle compte donc pour 0."
+      },
       "flightGroups": {
         "group": "Groupe",
         "groupTitle": "Groupe {group}",

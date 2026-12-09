@@ -34,6 +34,10 @@ void main() {
   _roundTrips('entry_context_reflight', ParticipantEntryContextDto.fromJson);
   _roundTrips('submit_request', SubmitParticipantScoreRequest.fromJson);
   _roundTrips('submit_response', SubmitParticipantScoreResponse.fromJson);
+  _roundTrips('retire_request', RetireParticipantRequest.fromJson);
+  _roundTrips('retirement_preview', ParticipantRetirementDto.fromJson);
+  _roundTrips('retirement', ParticipantRetirementDto.fromJson);
+  _roundTrips('retirement_no_entry', ParticipantRetirementDto.fromJson);
   _roundTrips('error_score_already_submitted', ParticipantErrorDto.fromJson);
   _roundTrips('error_validation_failed', ParticipantErrorDto.fromJson);
   _roundTrips('error_invalid_invitation', ParticipantErrorDto.fromJson);
