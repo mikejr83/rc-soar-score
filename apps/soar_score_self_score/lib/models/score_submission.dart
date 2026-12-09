@@ -39,6 +39,7 @@ class ScoreDetails {
     this.roundScore,
     this.cumulativePenalty,
     this.enteredBy,
+    this.enteredAt,
   });
 
   /// True once the contest director has made the score official. Until then
@@ -48,6 +49,9 @@ class ScoreDetails {
   final String? roundScore;
   final String? cumulativePenalty;
   final String? enteredBy;
+
+  /// When the score was entered; null when the server did not say.
+  final DateTime? enteredAt;
 }
 
 /// What the server answered to a [ScoreSubmission].

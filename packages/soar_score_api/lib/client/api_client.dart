@@ -179,10 +179,19 @@ class ApiClient {
     );
   }
 
+  /// The path the participant routes live under: the session's own, or, for a
+  /// helper acting for a pilot of their team, that pilot's.
+  static String _selfScoringBase(Id? pilotId) => pilotId == null
+      ? '/api/v1/self-scoring'
+      : '/api/v1/self-scoring/pilots/${pilotId.value}';
+
   /// `GET /api/v1/self-scoring/overview` — the signed-in participant's
   /// rounds, groups and score states. Needs the guest session token.
-  Future<ParticipantOverviewDto> participantOverview() async {
-    final uri = _resolve('/api/v1/self-scoring/overview');
+  ///
+  /// A helper's session names the pilot it acts for with [pilotId]
+  /// (`/self-scoring/pilots/{id}/overview`); a pilot's session leaves it out.
+  Future<ParticipantOverviewDto> participantOverview({Id? pilotId}) async {
+    final uri = _resolve('${_selfScoringBase(pilotId)}/overview');
     final response = await _send('GET', uri);
     return _decode<ParticipantOverviewDto>(
       response,
@@ -198,8 +207,9 @@ class ApiClient {
   Future<ParticipantEntryContextDto> participantEntryContext(
     int round, {
     int? flight,
+    Id? pilotId,
   }) async {
-    final uri = _resolve('/api/v1/self-scoring/rounds/$round/entry')
+    final uri = _resolve('${_selfScoringBase(pilotId)}/rounds/$round/entry')
         .replace(queryParameters: {if (flight != null) 'flight': '$flight'});
     final response = await _send('GET', uri);
     return _decode<ParticipantEntryContextDto>(
@@ -216,9 +226,10 @@ class ApiClient {
   /// `validation_failed`, `scoring_closed`, ...).
   Future<SubmitParticipantScoreResponse> submitParticipantScore(
     int round,
-    SubmitParticipantScoreRequest request,
-  ) async {
-    final uri = _resolve('/api/v1/self-scoring/rounds/$round/scores');
+    SubmitParticipantScoreRequest request, {
+    Id? pilotId,
+  }) async {
+    final uri = _resolve('${_selfScoringBase(pilotId)}/rounds/$round/scores');
     final response = await _send('POST', uri, body: request.toJson());
     return _decode<SubmitParticipantScoreResponse>(
       response,
@@ -233,9 +244,11 @@ class ApiClient {
   Future<ParticipantGroupResultsDto> participantGroupResults(
     int round, {
     int? flight,
+    Id? pilotId,
   }) async {
-    final uri = _resolve('/api/v1/self-scoring/rounds/$round/group-results')
-        .replace(queryParameters: {if (flight != null) 'flight': '$flight'});
+    final uri = _resolve(
+      '${_selfScoringBase(pilotId)}/rounds/$round/group-results',
+    ).replace(queryParameters: {if (flight != null) 'flight': '$flight'});
     final response = await _send('GET', uri);
     return _decode<ParticipantGroupResultsDto>(
       response,
@@ -248,9 +261,10 @@ class ApiClient {
   /// standings as of [asOfRound], or the latest round when null.
   Future<ParticipantOverallResultsDto> participantOverallResults({
     int? asOfRound,
+    Id? pilotId,
   }) async {
     final uri = _resolve(
-      '/api/v1/self-scoring/results',
+      '${_selfScoringBase(pilotId)}/results',
     ).replace(queryParameters: {if (asOfRound != null) 'round': '$asOfRound'});
     final response = await _send('GET', uri);
     return _decode<ParticipantOverallResultsDto>(

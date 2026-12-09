@@ -45,7 +45,12 @@ class _InvitationPageState extends State<InvitationPage> {
 
   void _continueAsGuest(GuestSession session) {
     context.guestSessions.write(session);
-    context.pushReplacement(pilotPath(session.contestId, session.pilotId));
+    // A helper has no pilot of their own: they start at their team.
+    context.pushReplacement(
+      session.role == 'helper'
+          ? teamPath(session.contestId)
+          : pilotPath(session.contestId, session.pilotId),
+    );
   }
 
   /// Claims the link for the signed-in account. The guest entries stay with
@@ -98,7 +103,9 @@ class _InvitationPageState extends State<InvitationPage> {
               future: _future,
               builder: (context, snapshot) {
                 final session = snapshot.data;
-                if (session != null && session.role != 'pilot') {
+                if (session != null &&
+                    session.role != 'pilot' &&
+                    session.role != 'helper') {
                   // A link for another role: this release has no page for it,
                   // and it is not treated as a pilot.
                   return const _UnsupportedRole();
@@ -209,7 +216,9 @@ class _WelcomeState extends State<_Welcome> {
     final scheme = theme.colorScheme;
     final auth = context.auth;
     final session = widget.session;
-    final signedIn = auth.isSignedIn;
+    // A helper link is a guest link: no account to claim it with.
+    final isHelper = session.role == 'helper';
+    final signedIn = auth.isSignedIn && !isHelper;
     final name = auth.displayName;
     final failure = _failure;
     return ListView(
@@ -229,7 +238,9 @@ class _WelcomeState extends State<_Welcome> {
         ),
         const SizedBox(height: 12),
         Text(
-          signedIn
+          isHelper
+              ? l10n.invitationHelperBody(session.contestName)
+              : signedIn
               ? l10n.invitationClaimBody(session.contestName)
               : l10n.invitationBody(session.contestName),
           style: theme.textTheme.bodyLarge?.copyWith(
@@ -237,7 +248,16 @@ class _WelcomeState extends State<_Welcome> {
           ),
         ),
         const SizedBox(height: 32),
-        if (signedIn) ...[
+        if (isHelper)
+          FilledButton(
+            key: const Key('helper-continue'),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(56),
+            ),
+            onPressed: widget.onContinue,
+            child: Text(l10n.continueAsHelper),
+          )
+        else if (signedIn) ...[
           // Signed in: the primary choice keeps the pilot's scores, including
           // any entered as a guest, with the account.
           FilledButton(

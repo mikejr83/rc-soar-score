@@ -144,6 +144,8 @@ ParticipantEntryContextDto _$ParticipantEntryContextDtoFromJson(
             ? null
             : ParticipantReFlightDto.fromJson(v as Map<String, dynamic>),
       ),
+      pilotName: $checkedConvert('pilot_name', (v) => v as String?),
+      pilotNumber: $checkedConvert('pilot_number', (v) => (v as num?)?.toInt()),
     );
     return val;
   },
@@ -159,6 +161,8 @@ ParticipantEntryContextDto _$ParticipantEntryContextDtoFromJson(
     'allowsMotorRestart': 'allows_motor_restart',
     'submittedScore': 'submitted_score',
     'reFlight': 're_flight',
+    'pilotName': 'pilot_name',
+    'pilotNumber': 'pilot_number',
   },
 );
 
@@ -182,6 +186,8 @@ Map<String, dynamic> _$ParticipantEntryContextDtoToJson(
   'submitted_score': instance.submittedScore,
   'flight': instance.flight,
   're_flight': instance.reFlight,
+  'pilot_name': instance.pilotName,
+  'pilot_number': instance.pilotNumber,
 };
 
 const _$ParticipantScoreStateEnumMap = {

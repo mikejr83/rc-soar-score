@@ -95,8 +95,8 @@ final router = GoRouter(
       builder: (context, state) => const ContestsPage(),
       routes: [
         // The contest entry route sends a pilot to their pilot overview. A
-        // guest session names the pilot; everyone else goes to the team
-        // overview until accounts and helpers exist.
+        // pilot's guest session names the pilot; a helper, and anyone without
+        // a session, goes to the team page.
         GoRoute(
           path: ':contestId',
           redirect: (context, state) {
@@ -139,8 +139,12 @@ final router = GoRouter(
                 final session = context.guestSessions.read();
                 final contestId = state.pathParameters['contestId']!;
                 final pilotId = state.pathParameters['pilotId']!;
-                // Only pilot sessions exist in the first field release. Any
-                // other role has no pilot page and goes through contest entry.
+                // A helper opens any pilot of their team from the team page;
+                // the server checks the team on every read, so a hand-edited
+                // address shows nothing of another team.
+                if (session != null && session.role == 'helper') return null;
+                // Any other role than pilot has no pilot page and goes
+                // through contest entry.
                 if (session != null && session.role != 'pilot') {
                   return contestPath(contestId);
                 }

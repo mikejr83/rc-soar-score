@@ -8,6 +8,10 @@ const String _apiBase = String.fromEnvironment('SOAR_SCORE_API_BASE_URL');
 /// ones the server's own slice tests use.
 const _f5jProfileId = '019a3c4a-8f2a-7b1c-9d4e-6f5a3b2c2b01';
 const _pilotRoleId = '019c0000-0000-7000-8000-000000000030';
+const _helperRoleId = '019c0000-0000-7000-8000-000000000032';
+
+/// The helper the journey seeds, on the team of the last two pilots.
+const helperName = 'Hank Helper';
 
 /// The director's side, called straight on the API of the E2E server (which
 /// acts as the Local account for every request), so the journey sets a
@@ -52,9 +56,14 @@ class SeededContest {
     required this.participations,
     required this.rounds,
     required this.assignments,
+    required this.helperLink,
   });
 
   final String id;
+
+  /// The seeded helper's invitation link (the helper is on the team of the
+  /// last two pilots).
+  final String helperLink;
 
   /// Invitation link per pilot name.
   final Map<String, String> links;
@@ -169,6 +178,9 @@ class SeededContest {
 
   /// The credential in [name]'s link (the last path segment).
   String credentialOf(String name) => Uri.parse(links[name]!).pathSegments.last;
+
+  /// The credential in the helper's link.
+  String get helperCredential => Uri.parse(helperLink).pathSegments.last;
 
   /// Offers the E2E server's seeded pilot account [name]'s profile as an "Is
   /// this you?" match (`state: 'candidate'`), or links it (`'confirmed'`).
@@ -379,6 +391,36 @@ Future<SeededContest> seedContest({
       'random_seed': 7,
     },
   );
+  // A helper on the last team, added after the draw so the draw is the
+  // pilots' alone.
+  final helperProfileId = _uuid(0x7150);
+  final helperParticipationId = _uuid(0x7250);
+  await api.call(
+    'POST',
+    '/participants',
+    status: 201,
+    body: {'id': helperProfileId, 'first_name': 'Hank', 'last_name': 'Helper'},
+  );
+  await api.call(
+    'POST',
+    '/contests/$contestId/participations',
+    status: 201,
+    body: {
+      'id': helperParticipationId,
+      'participant_profile_id': helperProfileId,
+      'role_id': _helperRoleId,
+    },
+  );
+  await api.call(
+    'POST',
+    '/contests/$contestId/team-memberships',
+    status: 201,
+    body: {
+      'id': _uuid(0x7550),
+      'team_id': _uuid(0x7400 + (pilots.length - 1) ~/ 2),
+      'contest_participation_id': helperParticipationId,
+    },
+  );
   final contest = await api.call('GET', '/contests/$contestId');
   await api.call(
     'POST',
@@ -393,6 +435,14 @@ Future<SeededContest> seedContest({
       'participation_ids': participations.values.toList(),
     },
   );
+  final helperIssued = await api.call(
+    'POST',
+    '/contests/$contestId/invitations',
+    body: {
+      'request_id': 'e2e-invitations-helper-1',
+      'participation_ids': [helperParticipationId],
+    },
+  );
   final byParticipation = {
     for (final i in issued['invitations']! as List)
       (i as Map)['participation_id'] as String: i['link'] as String,
@@ -404,6 +454,9 @@ Future<SeededContest> seedContest({
     participations: participations,
     rounds: (draw['rounds']! as List).cast<Map<String, Object?>>(),
     assignments: (draw['assignments']! as List).cast<Map<String, Object?>>(),
+    helperLink:
+        ((helperIssued['invitations']! as List).single as Map)['link']
+            as String,
     links: {
       for (final e in participations.entries) e.key: byParticipation[e.value]!,
     },

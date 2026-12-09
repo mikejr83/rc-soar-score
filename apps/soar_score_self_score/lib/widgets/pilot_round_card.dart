@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/re_flight_labels.dart';
 import '../models/pilot_round.dart';
+import '../services/entered_by_label.dart';
 import 'status_chip.dart';
 
 /// One round on the pilot overview: the draw, who entered the score, the
@@ -82,9 +83,7 @@ class PilotRoundCard extends StatelessWidget {
       'Group ${round.group}',
       if (round.lane != null) 'Lane ${round.lane}',
       if (round.enteredBy != null)
-        round.enteredBy == 'you'
-            ? 'Entered by you'
-            : 'Entered by ${round.enteredBy}',
+        enteredByLabel(l10n, round.enteredBy!, round.enteredAt),
     ].join(' · ');
     // The original group's results, offered on a round with a re-flight even
     // when the pilot has no score of their own to show.
@@ -233,9 +232,7 @@ class _ReFlightTile extends StatelessWidget {
       if (reFlight.group != null) l10n.reFlightGroup(reFlight),
       if (reFlight.lane != null) 'Lane ${reFlight.lane}',
       if (reFlight.enteredBy != null)
-        reFlight.enteredBy == 'you'
-            ? 'Entered by you'
-            : 'Entered by ${reFlight.enteredBy}',
+        enteredByLabel(l10n, reFlight.enteredBy!, reFlight.enteredAt),
     ].join(' · ');
     return Container(
       margin: const EdgeInsets.only(top: 12),

@@ -358,6 +358,22 @@ void _tests(SliceBackend backend) {
       expect(group, 200, reason: '$groupBody');
     });
 
+    test('the entry names the pilot the helper acts for', () async {
+      final (status, body) = await call(
+        'GET',
+        '/pilots/${_participationId(2)}/rounds/1/entry',
+        helperToken,
+      );
+      expect(status, 200, reason: '$body');
+      expect(body['pilot_name'], isNotEmpty);
+      final (_, otherBody) = await call(
+        'GET',
+        '/pilots/${_participationId(1)}/rounds/1/entry',
+        helperToken,
+      );
+      expect(otherBody['pilot_name'], isNot(body['pilot_name']));
+    });
+
     test('a pilot outside the team answers like an unknown pilot', () async {
       final outside = await call(
         'GET',
@@ -383,7 +399,8 @@ void _tests(SliceBackend backend) {
 
     test('the pilot routes are not the helper\'s own', () async {
       expect((await call('GET', '/overview', helperToken)).$1, 404);
-      expect((await call('GET', '/results', helperToken)).$1, 404);
+      // The standings are the contest's, read as the helper.
+      expect((await call('GET', '/results', helperToken)).$1, 200);
       expect((await call('GET', '/session', helperToken)).$1, 200);
     });
 
