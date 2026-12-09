@@ -49,4 +49,32 @@ void main() {
       expect(generated.center.dx, closeTo(page.center.dx, 0.5));
     });
   }
+
+  // The left, generated and status texts must sit on the same line: the
+  // generated time used to float above the other two columns.
+  for (final status in [
+    ResultStatus.preliminary,
+    ResultStatus.official,
+  ]) {
+    testWidgets('the footer columns sit on the same line ($status)', (
+      tester,
+    ) async {
+      await _pump(tester, status: status);
+      final left = tester.getRect(find.text('Draw Matrix · Page 1 of 12'));
+      final generated = tester.getRect(
+        find.text('Generated 23 Oct 2026, 17:40'),
+      );
+      // "PRELIMINARY" also appears in the header stamp (size 18); the footer
+      // status word is the size-10 one.
+      final statusWord =
+          status == ResultStatus.official ? 'OFFICIAL' : 'PRELIMINARY';
+      final statusText = tester.getRect(
+        find.byWidgetPredicate(
+          (w) => w is Text && w.data == statusWord && w.style?.fontSize == 10,
+        ),
+      );
+      expect(generated.top, closeTo(left.top, 0.5));
+      expect(statusText.top, closeTo(left.top, 0.5));
+    });
+  }
 }
