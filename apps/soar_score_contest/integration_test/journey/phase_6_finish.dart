@@ -241,8 +241,10 @@ Future<void> runFinishPhase(Journey journey, JourneyContext data) async {
         expect(rows[i].place, greaterThanOrEqualTo(rows[i - 1].place));
         expect(rows[i].total, lessThanOrEqualTo(rows[i - 1].total));
       }
-      // The retired pilot has no score in the round they left.
-      expect(worst.cells[data.rounds]?.score ?? 0, 0);
+      // The retired pilot has no flight in the round they left: it counts as
+      // 0 and is marked retired, not shown as a missing score.
+      expect(worst.cells[data.rounds]?.score, 0);
+      expect(worst.cells[data.rounds]?.retired, isTrue);
 
       // Round 1 holds a re-flown group (phase 5): its claimant's round score
       // is the re-flight's, marked and explained by the key. A pilot who did
@@ -253,6 +255,8 @@ Future<void> runFinishPhase(Journey journey, JourneyContext data) async {
       final words = AppLocalizationsEn();
       expect(find.textContaining('†'), findsWidgets);
       expect(find.text(words.standingsKeyClaimant), findsOneWidget);
+      // The retired round carries R and its key line.
+      expect(find.text(words.standingsKeyRetired), findsOneWidget);
       final improved = find.byWidgetPredicate(
         (w) =>
             w is Text &&

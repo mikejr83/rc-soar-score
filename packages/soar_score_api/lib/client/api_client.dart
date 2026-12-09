@@ -20,6 +20,7 @@ import '../dto/claim_local_account_request.dart';
 import '../dto/contest_action_request.dart';
 import '../dto/contest_archive_dto.dart';
 import '../dto/contest_invitations_dto.dart';
+import '../dto/submission_review_dto.dart';
 import '../dto/create_contest_request.dart';
 import '../dto/create_landing_table_request.dart';
 import '../dto/create_participant_request.dart';
@@ -41,6 +42,7 @@ import '../dto/move_re_flight_request.dart';
 import '../dto/participant_entry_dto.dart';
 import '../dto/participant_invitation_dto.dart';
 import '../dto/participant_overview_dto.dart';
+import '../dto/participant_retirement_dto.dart';
 import '../dto/participant_results_dto.dart';
 import '../dto/participant_submit_dto.dart';
 import '../dto/participant_team_overview_dto.dart';
@@ -249,6 +251,35 @@ class ApiClient {
       response,
       uri,
       SubmitParticipantScoreResponse.fromJson,
+    );
+  }
+
+  /// `GET /api/v1/self-scoring/retirement` — what retiring would do for the
+  /// pilot of the session: the round it starts at (rule R) and why it is not
+  /// possible, if so. Writes nothing.
+  Future<ParticipantRetirementDto> participantRetirementPreview() async {
+    final uri = _resolve('/api/v1/self-scoring/retirement');
+    final response = await _send('GET', uri);
+    return _decode<ParticipantRetirementDto>(
+      response,
+      uri,
+      ParticipantRetirementDto.fromJson,
+    );
+  }
+
+  /// `POST /api/v1/self-scoring/retirement` — retires the pilot of the
+  /// session from the round the server works out. A repeat answers the stored
+  /// retirement. A refusal is an [ApiHttpError] (`contest_completed`,
+  /// `contest_locked`, `scoring_not_available`, `no_rounds_left`).
+  Future<ParticipantRetirementDto> retireParticipant(
+    RetireParticipantRequest request,
+  ) async {
+    final uri = _resolve('/api/v1/self-scoring/retirement');
+    final response = await _send('POST', uri, body: request.toJson());
+    return _decode<ParticipantRetirementDto>(
+      response,
+      uri,
+      ParticipantRetirementDto.fromJson,
     );
   }
 
@@ -971,6 +1002,57 @@ class ApiClient {
       response,
       uri,
       EmailInvitationsResponse.fromJson,
+    );
+  }
+
+  /// `GET /api/v1/contests/{id}/submissions/waiting` — the pilot submissions
+  /// still waiting for the director, with who entered each and when (#1128).
+  Future<WaitingSubmissionsDto> waitingSubmissions(Id id) async {
+    final uri = _resolve('/api/v1/contests/${id.value}/submissions/waiting');
+    final response = await _send('GET', uri);
+    return _decode<WaitingSubmissionsDto>(
+      response,
+      uri,
+      WaitingSubmissionsDto.fromJson,
+    );
+  }
+
+  /// `GET /api/v1/contests/{id}/submissions/conflicts` — the participant
+  /// submissions that lost to the director's score and were kept, with both
+  /// values. With [pendingOnly] the acknowledged ones are left out. The
+  /// installation's own service answers 409 `backend_only`.
+  Future<SubmissionConflictsDto> submissionConflicts(
+    Id id, {
+    bool pendingOnly = false,
+  }) async {
+    final uri = _resolve(
+      '/api/v1/contests/${id.value}/submissions/conflicts'
+      '${pendingOnly ? '?pending=true' : ''}',
+    );
+    final response = await _send('GET', uri);
+    return _decode<SubmissionConflictsDto>(
+      response,
+      uri,
+      SubmissionConflictsDto.fromJson,
+    );
+  }
+
+  /// `POST /api/v1/contests/{id}/submissions/conflicts/{conflictId}/acknowledge`
+  /// — marks a kept submission reviewed. The record stays; repeating the
+  /// request changes nothing.
+  Future<SubmissionConflictDto> acknowledgeSubmissionConflict(
+    Id id,
+    Id conflictId,
+  ) async {
+    final uri = _resolve(
+      '/api/v1/contests/${id.value}/submissions/conflicts/'
+      '${conflictId.value}/acknowledge',
+    );
+    final response = await _send('POST', uri);
+    return _decode<SubmissionConflictDto>(
+      response,
+      uri,
+      SubmissionConflictDto.fromJson,
     );
   }
 

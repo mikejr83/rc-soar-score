@@ -9,19 +9,21 @@ import '../support/pilot_session.dart';
 import 'journey.dart';
 import 'phase_2_invitation.dart';
 
-/// Phase 7: a helper acts for a pilot of their team. The helper opens their
+/// Phase 8: a helper acts for a pilot of their team. The helper opens their
 /// own link (a guest link, no account), lands on the team page, opens a
 /// pilot, enters a score for them, and the pilot sees who entered it.
-Future<void> phase7Helper(
+Future<void> phase8Helper(
   WidgetTester tester,
   Journey journey,
   SeededContest contest,
 ) async {
-  // The last two pilots are the helper's team; the last one was linked to an
-  // account in phase 2, so the one before it is entered for.
-  final pilot = contest.pilotNames[contest.pilotNames.length - 2];
+  // The last two pilots are the helper's team. The one before the last
+  // retired in phase 7 (entry is locked), so the last pilot is entered for:
+  // the pilot's round 1 is already scored, so the helper enters their re-flight
+  // (phase 6).
+  final pilot = contest.pilotNames.last;
   final pilotId = contest.participations[pilot]!;
-  await journey.phase(7, 'A helper enters a score for a pilot', () async {
+  await journey.phase(8, 'A helper enters a score for a pilot', () async {
     await journey.step('The helper link has no account to claim it', () async {
       await openPath(tester, invitationPath(contest.helperCredential));
       await pumpUntilFound(tester, find.text('Hello, $helperName'));
@@ -44,7 +46,7 @@ Future<void> phase7Helper(
       () async {
         await pumpUntilFound(tester, find.text('Team overview'));
         // Nadia and Owen are Team B, the helper's team: only they are listed.
-        final mate = contest.pilotNames.last;
+        final mate = contest.pilotNames[contest.pilotNames.length - 2];
         await pumpUntilFound(tester, find.text(pilot));
         expect(find.text(mate), findsOneWidget);
         expect(find.text(contest.pilotNames.first), findsNothing);
@@ -81,20 +83,24 @@ Future<void> phase7Helper(
         expect(find.widgetWithText(FilledButton, 'Results'), findsOneWidget);
       },
     );
-    await journey.step('The helper enters round 1 for the pilot', () async {
-      await tapVisible(tester, find.text('Enter'));
-      await pumpUntilFound(tester, find.text('Time flown'));
-      // The entry is for the pilot, not for the helper.
-      expect(find.textContaining(pilot), findsWidgets);
-      await fillEntry(tester);
-      await tapVisible(tester, find.text('Submit score'));
-      await pumpUntilFound(tester, find.textContaining('Score: '));
-      expect(find.textContaining('Entered by Helper'), findsOneWidget);
-    });
+    await journey.step(
+      'The helper enters the open re-flight for the pilot',
+      () async {
+        await tapVisible(tester, find.text('Enter'));
+        await pumpUntilFound(tester, find.text('Time flown'));
+        // The entry is for the pilot, not for the helper.
+        expect(find.textContaining(pilot), findsWidgets);
+        await fillEntry(tester);
+        await tapVisible(tester, find.text('Submit score'));
+        await pumpUntilFound(tester, find.textContaining('Score: '));
+        expect(find.textContaining('Entered by Helper'), findsOneWidget);
+      },
+    );
     await journey.step('The overview says the helper entered it', () async {
       await openPath(tester, pilotPath(contest.id, pilotId));
       await pumpUntilFound(tester, find.text('2 rounds'));
-      expect(find.text('Submitted'), findsOneWidget);
+      // Round 1 (entered by the director) and the re-flight the helper entered.
+      expect(find.text('Submitted'), findsNWidgets(2));
       expect(find.textContaining('Entered by Helper'), findsOneWidget);
     });
     await journey.step(
@@ -109,16 +115,14 @@ Future<void> phase7Helper(
         expect(find.text('2 rounds'), findsNothing);
       },
     );
+    await journey.step('The pilot sees the helper\'s entry on their link', () async {
+      await signInAs(tester, contest, pilot);
+      // Round 1 (entered by the director) and the re-flight the helper entered.
+      expect(find.text('Submitted'), findsNWidgets(2));
+      expect(find.textContaining('Entered by Helper'), findsOneWidget);
+    });
     await journey.step(
-      'The pilot sees the helper\'s entry on their link',
-      () async {
-        await signInAs(tester, contest, pilot);
-        expect(find.text('Submitted'), findsOneWidget);
-        expect(find.textContaining('Entered by Helper'), findsOneWidget);
-      },
-    );
-    await journey.step(
-      'The first pilot is signed in again for phase 8',
+      'The first pilot is signed in again for phase 9',
       () async {
         await signInAs(tester, contest, contest.pilotNames[0]);
       },

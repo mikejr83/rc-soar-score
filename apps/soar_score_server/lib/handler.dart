@@ -7,7 +7,8 @@ import 'package:soar_score_core/soar_score_core.dart'
         InvitationEmailService,
         InvitationMailer,
         InvitationService,
-        PromotionIntentPolicy;
+        PromotionIntentPolicy,
+        RecalculationService;
 import 'package:soar_score_data/soar_score_data.dart';
 
 import 'mail/ses_feedback/ses_feedback_handler.dart'
@@ -61,6 +62,7 @@ Handler createServerHandler(
   Handler Function(InvitationDeliveryFeedback feedback)? sesFeedbackHandler,
   InvitationMailer? invitationMailer,
   int? invitationEmailLimit,
+  RecalculationService? recalculation,
 }) {
   final repository = Repository(database);
   final invitations = invitationSecret == null
@@ -81,6 +83,7 @@ Handler createServerHandler(
     repository: repository,
     authMiddleware: authMiddleware,
     publishingEnabled: true,
+    recalculation: recalculation,
     promotionIntents: promotionIntents,
     selfScoringBaseUrl: selfScoringBaseUrl ?? defaultSelfScoringBaseUrl,
     corsAllowedOrigins: corsAllowedOrigins,

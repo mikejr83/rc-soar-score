@@ -338,8 +338,19 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
     'Round 2: the first group is scored, two pilots with a penalty',
     () => inContest(() async {
       await openRoundGroup(tester, 2, 1);
-      await scoreOpenRows(tester, data, penalties: _penalised);
-      expectGroupScored(tester);
+      // Tess retires from round 3 later and, on the web run, has a pilot's
+      // waiting entry in round 2 (see the step that scores the rest), so she
+      // is left for it.
+      await scoreOpenRows(
+        tester,
+        data,
+        penalties: _penalised,
+        skip: {'Tess Valdez'},
+      );
+      expectGroupScored(
+        tester,
+        open: await rowOf(tester, 'Tess Valdez') == null ? 0 : 1,
+      );
     }),
     timeout: _longStep,
   );
@@ -561,10 +572,29 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
     }),
   );
 
+  // Tess retires from round 3 later. On the web run her round 2 entry is a
+  // pilot's waiting entry, which the director decides after the retirement
+  // (the native run has no pilot submissions and scores her like the rest).
+  var tessWaiting = false;
   await journey.step(
     'Round 2: the rest of the round is scored',
     () => inContest(() async {
-      await scoreRound(tester, data, 2, penalties: _penalised);
+      if (kIsWeb) {
+        await submitAsPilot(
+          contestName: data.contestName,
+          candidates: const ['Tess Valdez'],
+          round: 2,
+          timeFlown: 460,
+        );
+        tessWaiting = true;
+      }
+      await scoreRound(
+        tester,
+        data,
+        2,
+        penalties: _penalised,
+        waiting: tessWaiting ? const {'Tess Valdez'} : const {},
+      );
     }),
     timeout: _longStep,
   );
@@ -864,6 +894,33 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
     timeout: _longStep,
   );
 
+  // #1129: a waiting entry says when it was entered. The E2E hook's guest is
+  // not a person the service can name, so the line is the time only; the
+  // naming and the conflict card are covered by the widget tests, since this
+  // installation profile keeps no conflict records to make one from.
+  await journey.step(
+    'Round 3: a waiting pilot entry says when it was entered',
+    () => inContest(() async {
+      final pilot = waiting.first;
+      await openGroupOf(tester, data, 3, pilot);
+      final row = (await rowOf(tester, pilot))!;
+      final line = _key('score-entered-by-${row.id.value}');
+      await pumpUntilFound(tester, line);
+      expect(tester.widget<Text>(line).data, startsWith('Entered '));
+      // No conflict record exists, so no card and no badge.
+      expect(_key('submission-conflicts-panel'), findsNothing);
+      expect(_key('score-indicator-conflict-${row.id.value}'), findsNothing);
+      // The row opens filled in, so leaving asks about it: discard, as above.
+      await tapRail(tester, 'Workspace');
+      await tester.pump(const Duration(seconds: 1));
+      if (find.text('Unsaved scores').evaluate().isNotEmpty) {
+        await tapVisible(tester, find.text('Discard'));
+      }
+      await pumpUntilFound(tester, _key('activity-card'));
+    }),
+    webOnly: true,
+  );
+
   await journey.step(
     'Round 3: Mark official accepts a waiting pilot entry from its row',
     () => inContest(() async {
@@ -1059,6 +1116,45 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
         PilotInvitationSources.current = original;
       }
     }),
+  );
+  await journey.step(
+    'Round 2: the retire dialog names entries a retirement would leave behind, '
+    'and a waiting entry before a retirement round is marked official',
+    () => inContest(() async {
+      // The first pilot has entries in every round, so retiring them from
+      // round 2 would leave the round 2 and 3 entries in rounds they are
+      // retired from: the dialog says so. Nothing is changed here.
+      final pilot = data.pilotNames.first;
+      await openGroupOf(tester, data, 2, pilot);
+      final row = (await rowOf(tester, pilot))!;
+      await tapVisible(tester, _key('row-menu-${row.id.value}'));
+      await pumpUntilFound(tester, _key('menu-retire'));
+      await tapVisible(tester, _key('menu-retire'));
+      await pumpUntilFound(tester, _key('retire-dialog'));
+      expect(find.byKey(const ValueKey('retire-stranded')), findsOneWidget);
+      await tapVisible(tester, _key('retire-cancel'));
+      await pumpUntilGone(tester, _key('retire-dialog'));
+
+      // Tess retired from round 3 with a waiting round 2 entry (web run):
+      // Mark official still adopts it, as it is before the retirement. The
+      // native run scored her round 2 with the rest, so it only checks that.
+      const retired = 'Tess Valdez';
+      await openGroupOf(tester, data, 2, retired);
+      final hers = (await rowOf(tester, retired))!;
+      expect(hers.retired, isFalse);
+      if (tessWaiting) {
+        expect(hers.status, RowStatus.submitted);
+        await tapVisible(tester, _key('score-mark-official-${hers.id.value}'));
+        for (var i = 0; i < 30; i++) {
+          if ((await rowOf(tester, retired))?.status == RowStatus.official) {
+            break;
+          }
+          await tester.pump(const Duration(seconds: 1));
+        }
+      }
+      expect((await rowOf(tester, retired))!.status, RowStatus.official);
+    }),
+    timeout: _longStep,
   );
   // The re-flight is cancelled again: while it stands its group would hold the
   // contest open until its flights are scored.

@@ -192,7 +192,31 @@ void main() {
       );
       final fox = table.rows.firstWhere((r) => r.pilot.lastName == 'Fox');
       expect(fox.cells[2]!.score, 0);
+      expect(fox.cells[2]!.retired, isTrue);
+      expect(fox.cells[1]!.retired, isFalse);
+      expect(table.hasRetiredIn([1]), isFalse);
+      expect(table.hasRetiredIn([1, 2]), isTrue);
       expect(StandingsFormat(1).round(0), '0');
+    });
+
+    test('a score kept in a round retirement was moved onto still counts, '
+        'unmarked', () {
+      final retired = factsOf(
+        fixture,
+        participations: matrixParticipations(retired: {3: 2}),
+      );
+      final table = StandingsTable.build(
+        facts: retired,
+        options: StandingsOptions.of(
+          StandingsOptions.defaults(retired),
+          retired,
+        ),
+        data: _data(fixture),
+      );
+      final fox = table.rows.firstWhere((r) => r.pilot.lastName == 'Fox');
+      expect(fox.cells[2]!.score, 700);
+      expect(fox.cells[2]!.retired, isFalse);
+      expect(table.hasRetiredIn([1, 2]), isFalse);
     });
 
     test('flight details are carried only when asked for', () {

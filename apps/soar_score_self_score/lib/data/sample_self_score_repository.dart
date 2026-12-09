@@ -8,6 +8,7 @@ import '../models/link_candidate.dart';
 import '../models/own_directory.dart';
 import '../models/past_contests.dart';
 import '../models/pilot_overview.dart';
+import '../models/pilot_retirement.dart';
 import '../models/pilot_round.dart';
 import '../models/results_view.dart';
 import '../models/score_submission.dart';
@@ -198,6 +199,23 @@ class SampleSelfScoreRepository implements SelfScoreRepository {
   @override
   Future<String> invitationLink() async =>
       'https://score.rcsoarscore.com/invitations/sample';
+
+  @override
+  Future<PilotRetirement> retirementPreview() async => PilotRetirement(
+    round: SampleData.pilotRounds.length ~/ 2 + 1,
+    roundCount: SampleData.pilotRounds.length,
+  );
+
+  @override
+  Future<PilotRetirement> retire() async {
+    // The sample keeps no state: the demo pilot stays on the overview.
+    final preview = await retirementPreview();
+    return PilotRetirement(
+      round: preview.round,
+      roundCount: preview.roundCount,
+      retired: true,
+    );
+  }
 
   @override
   Future<PilotOverview> pilotOverview(String contestId, String pilotId) async {

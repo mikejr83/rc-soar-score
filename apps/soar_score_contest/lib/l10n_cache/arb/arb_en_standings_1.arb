@@ -276,6 +276,14 @@
   "@standingsKeyNoScore": {
     "description": "Key line for a no-score cell."
   },
+  "standingsKeyRetired": "R = retired: counts as 0, no flight expected",
+  "@standingsKeyRetired": {
+    "description": "Key line for a round the pilot had retired by: it counts as 0 and no flight was expected."
+  },
+  "standingsRetiredSemantic": "retired, counts as 0",
+  "@standingsRetiredSemantic": {
+    "description": "Accessibility label added to a round score of a pilot who had retired by that round."
+  },
   "standingsKeyTied": "Tied pilots share a rank",
   "@standingsKeyTied": {
     "description": "Key line when pilots are tied."

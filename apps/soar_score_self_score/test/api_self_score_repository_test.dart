@@ -13,6 +13,7 @@ import 'package:soar_score_self_score/models/group_result_row.dart';
 import 'package:soar_score_self_score/models/guest_session.dart';
 import 'package:soar_score_self_score/models/officialization_policy.dart';
 import 'package:soar_score_self_score/models/pilot_overview.dart';
+import 'package:soar_score_self_score/models/pilot_retirement.dart';
 import 'package:soar_score_self_score/models/pilot_round.dart';
 import 'package:soar_score_self_score/models/score_submission.dart';
 import 'package:soar_score_self_score/services/score_format.dart';
@@ -1147,5 +1148,104 @@ void main() {
         throwsA(isA<SignedOutException>()),
       );
     });
+  });
+
+  group('retirement', () {
+    Map<String, dynamic> preview({String? unavailable, bool retired = false}) =>
+        (jsonDecode(_fixture('retirement')) as Map<String, dynamic>)
+          ..['retired'] = retired
+          ..['unavailable'] = unavailable;
+
+    test('the preview names the round the server computed', () async {
+      final repository = _repository((request) {
+        expect(request.method, 'GET');
+        return _json(jsonEncode(preview()));
+      });
+      final answer = await repository.retirementPreview();
+      expect(answer.round, 4);
+      expect(answer.roundCount, 8);
+      expect(answer.retired, isFalse);
+      expect(answer.unavailable, isNull);
+    });
+
+    test('a preview carries the reason retiring is not possible', () async {
+      for (final (code, reason) in [
+        ('scoring_closed', RetirementUnavailable.scoringClosed),
+        ('scoring_not_available', RetirementUnavailable.notAvailable),
+        ('no_rounds_left', RetirementUnavailable.noRoundsLeft),
+      ]) {
+        final repository = _repository(
+          (_) => _json(jsonEncode(preview(unavailable: code))),
+        );
+        expect((await repository.retirementPreview()).unavailable, reason);
+      }
+    });
+
+    test('retire POSTs a mutation id and no round', () async {
+      late Map<String, dynamic> sent;
+      final repository = _repository((request) {
+        expect(request.method, 'POST');
+        sent = jsonDecode(request.body) as Map<String, dynamic>;
+        return _json(jsonEncode(preview(retired: true)), 201);
+      });
+      final answer = await repository.retire();
+      expect(answer.retired, isTrue);
+      expect(sent.keys, ['client_mutation_id']);
+      expect(sent['client_mutation_id'], isNotEmpty);
+    });
+
+    test('a refusal is a RetirementRefusedException with its reason', () async {
+      for (final (code, reason) in [
+        ('scoring_closed', RetirementUnavailable.scoringClosed),
+        ('contest_completed', RetirementUnavailable.scoringClosed),
+        ('scoring_not_available', RetirementUnavailable.notAvailable),
+        ('no_rounds_left', RetirementUnavailable.noRoundsLeft),
+      ]) {
+        final repository = _repository(
+          (_) => _json(jsonEncode({'code': code, 'message': 'raw'}), 409),
+        );
+        await expectLater(
+          repository.retire(),
+          throwsA(
+            isA<RetirementRefusedException>().having(
+              (e) => e.reason,
+              'reason',
+              reason,
+            ),
+          ),
+        );
+      }
+    });
+
+    test('another failure stays a plain load failure', () async {
+      final repository = _repository(
+        (_) => _json(jsonEncode({'code': 'mutation_conflict'}), 409),
+      );
+      await expectLater(
+        repository.retire(),
+        throwsA(
+          isA<SelfScoreLoadException>().having(
+            (e) => e is RetirementRefusedException,
+            'refused',
+            isFalse,
+          ),
+        ),
+      );
+    });
+
+    test(
+      'a retired pilot reads as retired, from the first retired round',
+      () async {
+        final body = jsonDecode(
+          _fixture('participant_overview'),
+        ) as Map<String, dynamic>;
+        body['access'] = {'code': 'retired', 'message': 'raw words'};
+        (body['rounds'] as List)[2]['state'] = 'retired';
+        final overview = await _repository((_) => _json(jsonEncode(body)))
+            .pilotOverview('c', 'p');
+        expect(overview.access, ScoringAccess.retired);
+        expect(overview.retiredFromRound, 3);
+      },
+    );
   });
 }

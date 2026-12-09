@@ -9,6 +9,7 @@ import {
   detailKeys,
   groupTitle,
   hasRawComponents,
+  isRetiredRound,
   headerStatus,
   selectionKey,
 } from "./published-contest";
@@ -284,5 +285,25 @@ describe("re-flights (#1085)", () => {
     expect([baker.group, baker.sourceGroup, baker.reflight]).toEqual([3, 1, 1]);
     expect([adams.group, adams.sourceGroup, adams.reflight]).toEqual([4, 2, 1]);
     expect([baker.sourceGroup, baker.reflight]).toEqual([1, 1]);
+  });
+});
+
+describe("retired pilots (#1122)", () => {
+  test("a pilot's retirement round is carried onto the standing row; a round from it on is retired, earlier ones are not", () => {
+    const dto = fakePublication();
+    const baker = dto.participants!.find((p) => p.pilot_key === "baker")!;
+    baker.retired_at_round = 2;
+    const rows = new PublishedContest(dto).rowsAsOf(3);
+    const row = rows.find((r) => r.lastName === "Baker")!;
+    expect(row.retiredAtRound).toBe(2);
+    expect(isRetiredRound(row, 1)).toBe(false);
+    expect(isRetiredRound(row, 2)).toBe(true);
+    expect(isRetiredRound(row, 3)).toBe(true);
+    expect(rows.filter((r) => r !== row).every((r) => r.retiredAtRound === undefined)).toBe(true);
+  });
+
+  test("a pilot who has not retired has no retired round", () => {
+    const rows = new PublishedContest(fakePublication()).rowsAsOf(3);
+    expect(rows.every((r) => !isRetiredRound(r, 3))).toBe(true);
   });
 });

@@ -80,6 +80,38 @@ void main() {
     expect(recalculations, hasLength(1));
   });
 
+  test('a retirement skips a contest with no score or result', () async {
+    final api = HandlerHarness(
+      _owner,
+      recalculation: RecalculationService(RefusingResults(recalculations)),
+    );
+    await drawnContest(api);
+
+    await retire(api);
+    await retire(api, round: null);
+    expect(recalculations, isEmpty);
+  });
+
+  test('a class change on a contest with no live score does not', () async {
+    final api = HandlerHarness(
+      _owner,
+      recalculation: RecalculationService(RefusingResults(recalculations)),
+    );
+    await drawnContest(api);
+
+    final response = await api.send(
+      'PUT',
+      '/contests/$_contestId/participations/${matrixTestParticipationId(2)}',
+      body: {
+        'base_revision': await revisionOf(api),
+        'classification': 'Expert',
+      },
+    );
+
+    expect(response.statusCode, 200);
+    expect(recalculations, isEmpty);
+  });
+
   test('a class change recalculates the results too', () async {
     final api = await scoredContest(
       RecalculationService(RefusingResults(recalculations)),

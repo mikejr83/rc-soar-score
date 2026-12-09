@@ -9058,6 +9058,18 @@ abstract class AppLocalizations {
   /// **'Confirming…'**
   String get scoreConfirming;
 
+  /// Indicator chip on a score row that has a participant entry the director's score won over, not yet acknowledged.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict'**
+  String get scoreConflictChip;
+
+  /// Tooltip of the Conflict chip.
+  ///
+  /// In en, this message translates to:
+  /// **'A pilot or helper entered a different score for this flight. Yours stands. Review it in Submission conflicts.'**
+  String get scoreConflictTooltip;
+
   /// Penalty cell value for a cumulative penalty.
   ///
   /// In en, this message translates to:
@@ -9123,6 +9135,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter moves on. Enter on the penalty saves and opens the next pilot.'**
   String get scoreEnterHint;
+
+  /// Line on a waiting score row when the service does not know who entered it.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered {time}'**
+  String scoreEnteredAt(String time);
+
+  /// Line on a score row that waits for the director: who entered it and when.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered by {name} · {time}'**
+  String scoreEnteredBy(String name, String time);
 
   /// Red line under the status chip of a row the director left with a mistake that blocks saving it.
   ///
@@ -9921,6 +9945,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{pilot} reinstated.'**
   String scoreReinstated(String pilot);
+
+  /// Button of the retire dialog that keeps the round the director chose although entries exist from it on.
+  ///
+  /// In en, this message translates to:
+  /// **'Retire from round {round} anyway'**
+  String scoreRetireAnyway(int round);
+
+  /// Heading of one choice in the retire dialog, followed by what that choice does to the round counts.
+  ///
+  /// In en, this message translates to:
+  /// **'Retiring from round {round}:'**
+  String scoreRetireChoiceHeading(int round);
+
+  /// Default button of the retire dialog that retires from the round after the pilot's last entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retire from round {round} instead'**
+  String scoreRetireInstead(int round);
+
+  /// Warning of the retire dialog: the pilot has entries in the chosen round or later.
+  ///
+  /// In en, this message translates to:
+  /// **'{pilot} already has entries from round {round} on, so they would be retired before them:'**
+  String scoreRetireStranded(String pilot, int round);
+
+  /// One entry the retire dialog names: its round, group and whether it is official or waiting for the director.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round}, group {group}: {state, select, waiting{waiting for you} other{official}}'**
+  String scoreRetireStrandedEntry(int round, int group, String state);
+
+  /// Line of the retire dialog naming the round that keeps every entry in a round the pilot flew.
+  ///
+  /// In en, this message translates to:
+  /// **'Retiring from round {round} keeps every entry in a round the pilot flew.'**
+  String scoreRetireStrandedHint(int round);
 
   /// Body of the retire dialog.
   ///
@@ -11164,6 +11224,18 @@ abstract class AppLocalizations {
   /// **'— = no score'**
   String get standingsKeyNoScore;
 
+  /// Key line for a round the pilot had retired by: it counts as 0 and no flight was expected.
+  ///
+  /// In en, this message translates to:
+  /// **'R = retired: counts as 0, no flight expected'**
+  String get standingsKeyRetired;
+
+  /// Accessibility label added to a round score of a pilot who had retired by that round.
+  ///
+  /// In en, this message translates to:
+  /// **'retired, counts as 0'**
+  String get standingsRetiredSemantic;
+
   /// Key line for a partly scored round.
   ///
   /// In en, this message translates to:
@@ -11535,6 +11607,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unavailable'**
   String get storageStatusUnavailable;
+
+  /// Button that marks a submission conflict as reviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Acknowledge'**
+  String get submissionConflictAcknowledge;
+
+  /// Tooltip of the Acknowledge button.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as reviewed. The entry is kept in the record.'**
+  String get submissionConflictAcknowledgeTooltip;
+
+  /// Line of a submission conflict with the participant's kept value.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered by {name} · {time}: {values}'**
+  String submissionConflictTheirs(String name, String time, String values);
+
+  /// Line of a submission conflict when the service does not know who entered it.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot or helper entry · {time}: {values}'**
+  String submissionConflictTheirsUnknown(String time, String values);
+
+  /// Heading of one entry of the submission conflicts card.
+  ///
+  /// In en, this message translates to:
+  /// **'{pilot} · Round {round}, group {group}'**
+  String submissionConflictWhere(String pilot, int round, String group);
+
+  /// Line of a submission conflict with the value that stands.
+  ///
+  /// In en, this message translates to:
+  /// **'Your score: {values}'**
+  String submissionConflictYours(String values);
+
+  /// Explanation under the title of the submission conflicts card.
+  ///
+  /// In en, this message translates to:
+  /// **'A pilot or helper entered a different score for these flights than yours. Yours stands. Acknowledge each one once you have looked at it; it is kept in the record.'**
+  String get submissionConflictsIntro;
+
+  /// Message on the Scoring page when the submission conflicts could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'The submission conflicts could not be read.'**
+  String get submissionConflictsLoadFailed;
+
+  /// Title of the Scoring page card that lists pilot entries the director's score won over.
+  ///
+  /// In en, this message translates to:
+  /// **'Submission conflicts ({count})'**
+  String submissionConflictsTitle(int count);
 
   /// Button to cancel editing in the conflict dialog.
   ///

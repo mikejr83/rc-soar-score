@@ -118,10 +118,22 @@ abstract interface class SyncAcceptorTransaction {
 
   Future<ConflictRecord?> findConflict(Id id);
 
+  /// Like [findConflict], and on PostgreSQL holds the row until the
+  /// transaction ends, so a decision based on it cannot be overtaken by
+  /// another connection's.
+  Future<ConflictRecord?> findConflictForUpdate(Id id);
+
   Future<void> saveConflict(ConflictRecord conflict);
 
   /// Conflicts of [scope] the director still has to decide.
   Future<List<ConflictRecord>> conflictsNeedingAction(SyncScopeKey scope);
+
+  /// The silent records of [scope] (`requires_action` false) with
+  /// [reasonCode], oldest first. Acknowledged ones are included.
+  Future<List<ConflictRecord>> silentConflicts(
+    SyncScopeKey scope, {
+    required String reasonCode,
+  });
 
   Future<void> appendAudit(AuditEvent event);
 }

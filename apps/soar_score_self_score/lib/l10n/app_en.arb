@@ -400,6 +400,76 @@
   "@retirePilot": {
     "description": "Button at the bottom of the pilot overview that starts retiring the pilot."
   },
+  "retireDialogTitle": "Retire from this contest?",
+  "@retireDialogTitle": {
+    "description": "Title of the dialog in which a pilot confirms retiring."
+  },
+  "retireDialogBody": "Your retirement starts at round {round}. Your scores up to round {previous} stay and count. Round {round} and the rounds after it are retired: no score is expected, and each counts as 0. Entry will be locked. The contest director can reinstate you.",
+  "@retireDialogBody": {
+    "description": "What retiring does when the pilot has scores in earlier rounds. round is the round the retirement starts at, previous the round before it.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "previous": {
+        "type": "int"
+      }
+    }
+  },
+  "retireDialogBodyNoScores": "Your retirement starts at round 1. You have no scores yet, so every round is retired: no score is expected, and each counts as 0. Entry will be locked. The contest director can reinstate you.",
+  "@retireDialogBodyNoScores": {
+    "description": "What retiring does when the pilot has no scores yet."
+  },
+  "retireDialogAlreadyRetired": "You are already retired from round {round}.",
+  "@retireDialogAlreadyRetired": {
+    "description": "Shown instead of the confirmation when the pilot is already retired. round is the round the retirement starts at.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "retireDialogClosed": "Scoring is closed for this contest, so you cannot retire now.",
+  "@retireDialogClosed": {
+    "description": "Retiring refused: the contest is complete or locked, or scoring is not open to pilots."
+  },
+  "retireDialogNotAvailable": "This contest is not taking scores yet, so you cannot retire now.",
+  "@retireDialogNotAvailable": {
+    "description": "Retiring refused: the contest has no draw yet."
+  },
+  "retireDialogNoRoundsLeft": "Every round already has an entry, so there is nothing left to retire from.",
+  "@retireDialogNoRoundsLeft": {
+    "description": "Retiring refused: the pilot has an entry in every round."
+  },
+  "retireDialogConfirm": "Retire",
+  "@retireDialogConfirm": {
+    "description": "Button that confirms retiring."
+  },
+  "retireDialogCancel": "Cancel",
+  "@retireDialogCancel": {
+    "description": "Button that closes the retire dialog without retiring."
+  },
+  "retireDialogClose": "Close",
+  "@retireDialogClose": {
+    "description": "Button that closes the retire dialog when there is nothing to confirm."
+  },
+  "retireDialogTryAgain": "Try again",
+  "@retireDialogTryAgain": {
+    "description": "Button in the retire dialog that repeats a request that failed."
+  },
+  "scoringRetired": "Retired from round {round}",
+  "@scoringRetired": {
+    "description": "Chip on the pilot overview of a retired pilot. round is the round the retirement starts at.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoringRetiredPlain": "Retired",
+  "@scoringRetiredPlain": {
+    "description": "Chip on the pilot overview of a retired pilot when the round is not known."
+  },
   "preliminaryNoteGeneral": "Scores are preliminary until the contest makes them official. Until then they can change.",
   "@preliminaryNoteGeneral": {
     "description": "Note under the results: a pilot's own scores are preliminary; used when the contest's official-score rule is unknown."

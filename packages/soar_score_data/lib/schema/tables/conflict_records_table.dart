@@ -25,6 +25,10 @@ class ConflictRecords extends Table {
   TextColumn get resolvedAt => text().nullable()();
   TextColumn get resolvedBy => text().nullable()();
 
+  /// When and by whom the director marked a silent record reviewed (v5).
+  TextColumn get acknowledgedAt => text().nullable()();
+  TextColumn get acknowledgedBy => text().nullable()();
+
   /// JSON: the entity state the service applied, and the colliding mutation's.
   TextColumn get acceptedPayload => text().nullable()();
   TextColumn get competingPayload => text().nullable()();

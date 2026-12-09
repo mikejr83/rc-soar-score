@@ -7309,6 +7309,105 @@
       }
     }
   },
+  "scoreRetireAnyway": "Retirar igualmente desde la ronda {round}",
+  "@scoreRetireAnyway": {
+    "description": "Button of the retire dialog that keeps the round the director chose although entries exist from it on.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Trotzdem ab Runde {round} ausscheiden lassen",
+      "es": "Retirar igualmente desde la ronda {round}",
+      "fr": "Retirer quand même à partir du tour {round}",
+      "it": "Ritira comunque dal turno {round}"
+    }
+  },
+  "scoreRetireChoiceHeading": "Retirar desde la ronda {round}:",
+  "@scoreRetireChoiceHeading": {
+    "description": "Heading of one choice in the retire dialog, followed by what that choice does to the round counts.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Ausscheiden ab Runde {round}:",
+      "es": "Retirar desde la ronda {round}:",
+      "fr": "Retrait à partir du tour {round} :",
+      "it": "Ritiro dal turno {round}:"
+    }
+  },
+  "scoreRetireInstead": "Retirar desde la ronda {round} en su lugar",
+  "@scoreRetireInstead": {
+    "description": "Default button of the retire dialog that retires from the round after the pilot's last entry.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Stattdessen ab Runde {round} ausscheiden lassen",
+      "es": "Retirar desde la ronda {round} en su lugar",
+      "fr": "Retirer plutôt à partir du tour {round}",
+      "it": "Ritira invece dal turno {round}"
+    }
+  },
+  "scoreRetireStranded": "{pilot} ya tiene entradas desde la ronda {round}, así que se retiraría antes de ellas:",
+  "@scoreRetireStranded": {
+    "description": "Warning of the retire dialog: the pilot has entries in the chosen round or later.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "{pilot} hat bereits Einträge ab Runde {round}, würde also vor ihnen ausscheiden:",
+      "es": "{pilot} ya tiene entradas desde la ronda {round}, así que se retiraría antes de ellas:",
+      "fr": "{pilot} a déjà des saisies à partir du tour {round} et serait donc retiré avant elles :",
+      "it": "{pilot} ha già inserimenti dal turno {round} in poi e verrebbe quindi ritirato prima di essi:"
+    }
+  },
+  "scoreRetireStrandedEntry": "Ronda {round}, grupo {group}: {state, select, waiting{esperando su decisión} other{oficial}}",
+  "@scoreRetireStrandedEntry": {
+    "description": "One entry the retire dialog names: its round, group and whether it is official or waiting for the director.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Runde {round}, Gruppe {group}: {state, select, waiting{wartet auf Sie} other{offiziell}}",
+      "es": "Ronda {round}, grupo {group}: {state, select, waiting{esperando su decisión} other{oficial}}",
+      "fr": "Tour {round}, groupe {group} : {state, select, waiting{en attente de votre décision} other{officiel}}",
+      "it": "Turno {round}, gruppo {group}: {state, select, waiting{in attesa di te} other{ufficiale}}"
+    }
+  },
+  "scoreRetireStrandedHint": "Retirar desde la ronda {round} conserva todas las entradas de rondas que el piloto voló.",
+  "@scoreRetireStrandedHint": {
+    "description": "Line of the retire dialog naming the round that keeps every entry in a round the pilot flew.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Ein Ausscheiden ab Runde {round} behält jeden Eintrag in einer Runde, die der Pilot geflogen ist.",
+      "es": "Retirar desde la ronda {round} conserva todas las entradas de rondas que el piloto voló.",
+      "fr": "Un retrait à partir du tour {round} conserve toutes les saisies des tours que le pilote a volés.",
+      "it": "Il ritiro dal turno {round} conserva ogni inserimento dei turni volati dal pilota."
+    }
+  },
   "scoreRetireBody": "{pilot} se retira desde la ronda {round} en adelante. Sus vuelos sin puntuar desde entonces no faltan y la entrada de puntuaciones está cerrada para ellos.",
   "@scoreRetireBody": {
     "description": "Body of the retire dialog.",
@@ -11442,6 +11541,14 @@
   "@standingsKeyNoScore": {
     "description": "Key line for a no-score cell."
   },
+  "standingsKeyRetired": "R = retirado: cuenta como 0, no se espera vuelo",
+  "@standingsKeyRetired": {
+    "description": "Key line for a round the pilot had retired by: it counts as 0 and no flight was expected."
+  },
+  "standingsRetiredSemantic": "retirado, cuenta como 0",
+  "@standingsRetiredSemantic": {
+    "description": "Accessibility label added to a round score of a pilot who had retired by that round."
+  },
   "standingsKeyPartial": "R{round} parcial: {partial}",
   "@standingsKeyPartial": {
     "description": "Key line for a partly scored round.",
@@ -13735,6 +13842,111 @@
   "reFlyCountsSemantic": "Cuenta como puntuación de la ronda",
   "@reFlyCountsSemantic": {
     "description": "Label of the check beside the score that counts."
+  },
+  "scoreEnteredBy": "Introducido por {name} · {time}",
+  "@scoreEnteredBy": {
+    "description": "Line on a score row that waits for the director: who entered it and when.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreEnteredAt": "Introducido {time}",
+  "@scoreEnteredAt": {
+    "description": "Line on a waiting score row when the service does not know who entered it.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreConflictChip": "Conflicto",
+  "@scoreConflictChip": {
+    "description": "Indicator chip on a score row that has a participant entry the director's score won over, not yet acknowledged."
+  },
+  "scoreConflictTooltip": "Un piloto o ayudante introdujo otra puntuación para este vuelo. La suya prevalece. Revísela en Conflictos de entradas.",
+  "@scoreConflictTooltip": {
+    "description": "Tooltip of the Conflict chip."
+  },
+  "submissionConflictsTitle": "Conflictos de entradas ({count})",
+  "@submissionConflictsTitle": {
+    "description": "Title of the Scoring page card that lists pilot entries the director's score won over.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "submissionConflictsIntro": "Un piloto o ayudante introdujo para estos vuelos una puntuación distinta de la suya. La suya prevalece. Confirme cada una cuando la haya revisado; se conserva en el registro.",
+  "@submissionConflictsIntro": {
+    "description": "Explanation under the title of the submission conflicts card."
+  },
+  "submissionConflictWhere": "{pilot} · Ronda {round}, grupo {group}",
+  "@submissionConflictWhere": {
+    "description": "Heading of one entry of the submission conflicts card.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "submissionConflictYours": "Su puntuación: {values}",
+  "@submissionConflictYours": {
+    "description": "Line of a submission conflict with the value that stands.",
+    "placeholders": {
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "submissionConflictTheirs": "Introducido por {name} · {time}: {values}",
+  "@submissionConflictTheirs": {
+    "description": "Line of a submission conflict with the participant's kept value.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "submissionConflictTheirsUnknown": "Entrada de piloto o ayudante · {time}: {values}",
+  "@submissionConflictTheirsUnknown": {
+    "description": "Line of a submission conflict when the service does not know who entered it.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "submissionConflictAcknowledge": "Confirmar",
+  "@submissionConflictAcknowledge": {
+    "description": "Button that marks a submission conflict as reviewed."
+  },
+  "submissionConflictAcknowledgeTooltip": "Marcar como revisado. La entrada se conserva en el registro.",
+  "@submissionConflictAcknowledgeTooltip": {
+    "description": "Tooltip of the Acknowledge button."
+  },
+  "submissionConflictsLoadFailed": "No se pudieron leer los conflictos de entradas.",
+  "@submissionConflictsLoadFailed": {
+    "description": "Message on the Scoring page when the submission conflicts could not be loaded."
   },
   "editorDirectoryUnavailable": "La coincidencia remota no está disponible en este momento",
   "@editorDirectoryUnavailable": {

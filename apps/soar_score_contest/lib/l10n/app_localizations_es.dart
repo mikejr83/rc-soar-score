@@ -6205,6 +6205,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get scoreConfirming => 'Confirmando…';
 
   @override
+  String get scoreConflictChip => 'Conflicto';
+
+  @override
+  String get scoreConflictTooltip =>
+      'Un piloto o ayudante introdujo otra puntuación para este vuelo. La suya prevalece. Revísela en Conflictos de entradas.';
+
+  @override
   String scoreCumulativePenalty(int count) {
     return '$count total';
   }
@@ -6248,6 +6255,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get scoreEnterHint =>
       'Enter avanza. Enter en la penalización guarda y abre al siguiente piloto.';
+
+  @override
+  String scoreEnteredAt(String time) {
+    return 'Introducido $time';
+  }
+
+  @override
+  String scoreEnteredBy(String name, String time) {
+    return 'Introducido por $name · $time';
+  }
 
   @override
   String get scoreFixToSave => 'Corregir para guardar';
@@ -6804,6 +6821,40 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String scoreReinstated(String pilot) {
     return '$pilot reinstaurado.';
+  }
+
+  @override
+  String scoreRetireAnyway(int round) {
+    return 'Retirar igualmente desde la ronda $round';
+  }
+
+  @override
+  String scoreRetireChoiceHeading(int round) {
+    return 'Retirar desde la ronda $round:';
+  }
+
+  @override
+  String scoreRetireInstead(int round) {
+    return 'Retirar desde la ronda $round en su lugar';
+  }
+
+  @override
+  String scoreRetireStranded(String pilot, int round) {
+    return '$pilot ya tiene entradas desde la ronda $round, así que se retiraría antes de ellas:';
+  }
+
+  @override
+  String scoreRetireStrandedEntry(int round, int group, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'waiting': 'esperando su decisión',
+      'other': 'oficial',
+    });
+    return 'Ronda $round, grupo $group: $_temp0';
+  }
+
+  @override
+  String scoreRetireStrandedHint(int round) {
+    return 'Retirar desde la ronda $round conserva todas las entradas de rondas que el piloto voló.';
   }
 
   @override
@@ -7607,6 +7658,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get standingsKeyNoScore => '— = sin puntuación';
 
   @override
+  String get standingsKeyRetired =>
+      'R = retirado: cuenta como 0, no se espera vuelo';
+
+  @override
+  String get standingsRetiredSemantic => 'retirado, cuenta como 0';
+
+  @override
   String standingsKeyPartial(int round, String partial) {
     return 'R$round parcial: $partial';
   }
@@ -7853,6 +7911,46 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get storageStatusUnavailable => 'No disponible';
+
+  @override
+  String get submissionConflictAcknowledge => 'Confirmar';
+
+  @override
+  String get submissionConflictAcknowledgeTooltip =>
+      'Marcar como revisado. La entrada se conserva en el registro.';
+
+  @override
+  String submissionConflictTheirs(String name, String time, String values) {
+    return 'Introducido por $name · $time: $values';
+  }
+
+  @override
+  String submissionConflictTheirsUnknown(String time, String values) {
+    return 'Entrada de piloto o ayudante · $time: $values';
+  }
+
+  @override
+  String submissionConflictWhere(String pilot, int round, String group) {
+    return '$pilot · Ronda $round, grupo $group';
+  }
+
+  @override
+  String submissionConflictYours(String values) {
+    return 'Su puntuación: $values';
+  }
+
+  @override
+  String get submissionConflictsIntro =>
+      'Un piloto o ayudante introdujo para estos vuelos una puntuación distinta de la suya. La suya prevalece. Confirme cada una cuando la haya revisado; se conserva en el registro.';
+
+  @override
+  String get submissionConflictsLoadFailed =>
+      'No se pudieron leer los conflictos de entradas.';
+
+  @override
+  String submissionConflictsTitle(int count) {
+    return 'Conflictos de entradas ($count)';
+  }
 
   @override
   String get syncBack => 'Atrás';

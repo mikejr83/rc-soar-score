@@ -44,7 +44,7 @@ export function OverallResultsTable({
           </tbody>
         </table>
       </div>
-      <ResultsLegend rows={rows} />
+      <ResultsLegend rows={rows} round={round} />
     </>
   );
 }

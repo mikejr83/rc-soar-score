@@ -307,6 +307,39 @@ void main() {
     );
   });
 
+  group('retired pilots', () {
+    testWidgets('a retired round is a marked 0 with a key, not a dash', (
+      tester,
+    ) async {
+      server.inner.retirements[3] = 2;
+      fixture.roundResults[2] = RoundResults(
+        ordinal: 2,
+        flights: fixture.roundResults[2]!.flights.where(
+          (f) => f.participationId != participationId(3),
+        ),
+      );
+      await _pump(tester, server);
+
+      expect(_text('0R'), findsOneWidget);
+      expect(
+        _text('R = retired: counts as 0, no flight expected'),
+        findsOneWidget,
+      );
+      expect(
+        find.bySemanticsLabel(RegExp(r'^0, retired, counts as 0$')),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a contest without retirements has no R key line', (
+      tester,
+    ) async {
+      await _pump(tester, server);
+
+      expect(find.textContaining('R = retired'), findsNothing);
+    });
+  });
+
   group('re-flights', () {
     testWidgets('marks the claimant and the improved score, with a key', (
       tester,

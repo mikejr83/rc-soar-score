@@ -6218,6 +6218,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scoreConfirming => 'Confirmation…';
 
   @override
+  String get scoreConflictChip => 'Conflit';
+
+  @override
+  String get scoreConflictTooltip =>
+      'Un pilote ou un assistant a saisi un autre score pour ce vol. Le vôtre prévaut. Vérifiez-le dans Conflits de saisies.';
+
+  @override
   String scoreCumulativePenalty(int count) {
     return '$count total';
   }
@@ -6260,6 +6267,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get scoreEnterHint =>
       'Entrée passe à la suite. Entrée sur la pénalité enregistre et ouvre le pilote suivant.';
+
+  @override
+  String scoreEnteredAt(String time) {
+    return 'Saisi $time';
+  }
+
+  @override
+  String scoreEnteredBy(String name, String time) {
+    return 'Saisi par $name · $time';
+  }
 
   @override
   String get scoreFixToSave => 'Corriger pour enregistrer';
@@ -6819,6 +6836,40 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String scoreReinstated(String pilot) {
     return '$pilot réintégré.';
+  }
+
+  @override
+  String scoreRetireAnyway(int round) {
+    return 'Retirer quand même à partir du tour $round';
+  }
+
+  @override
+  String scoreRetireChoiceHeading(int round) {
+    return 'Retrait à partir du tour $round :';
+  }
+
+  @override
+  String scoreRetireInstead(int round) {
+    return 'Retirer plutôt à partir du tour $round';
+  }
+
+  @override
+  String scoreRetireStranded(String pilot, int round) {
+    return '$pilot a déjà des saisies à partir du tour $round et serait donc retiré avant elles :';
+  }
+
+  @override
+  String scoreRetireStrandedEntry(int round, int group, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'waiting': 'en attente de votre décision',
+      'other': 'officiel',
+    });
+    return 'Tour $round, groupe $group : $_temp0';
+  }
+
+  @override
+  String scoreRetireStrandedHint(int round) {
+    return 'Un retrait à partir du tour $round conserve toutes les saisies des tours que le pilote a volés.';
   }
 
   @override
@@ -7635,6 +7686,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get standingsKeyNoScore => '— = pas de score';
 
   @override
+  String get standingsKeyRetired =>
+      'R = retiré : compte pour 0, aucun vol attendu';
+
+  @override
+  String get standingsRetiredSemantic => 'retiré, compte pour 0';
+
+  @override
   String standingsKeyPartial(int round, String partial) {
     return 'M$round partiel : $partial';
   }
@@ -7882,6 +7940,46 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get storageStatusUnavailable => 'Indisponible';
+
+  @override
+  String get submissionConflictAcknowledge => 'Confirmer';
+
+  @override
+  String get submissionConflictAcknowledgeTooltip =>
+      'Marquer comme examiné. L\'entrée reste conservée dans l\'historique.';
+
+  @override
+  String submissionConflictTheirs(String name, String time, String values) {
+    return 'Saisi par $name · $time : $values';
+  }
+
+  @override
+  String submissionConflictTheirsUnknown(String time, String values) {
+    return 'Saisie du pilote ou de l\'assistant · $time : $values';
+  }
+
+  @override
+  String submissionConflictWhere(String pilot, int round, String group) {
+    return '$pilot · Manche $round, groupe $group';
+  }
+
+  @override
+  String submissionConflictYours(String values) {
+    return 'Votre score : $values';
+  }
+
+  @override
+  String get submissionConflictsIntro =>
+      'Un pilote ou un assistant a saisi pour ces vols un score différent du vôtre. Le vôtre prévaut. Confirmez chaque entrée une fois examinée ; elle reste conservée dans l\'historique.';
+
+  @override
+  String get submissionConflictsLoadFailed =>
+      'Les conflits de saisies n\'ont pas pu être lus.';
+
+  @override
+  String submissionConflictsTitle(int count) {
+    return 'Conflits de saisies ($count)';
+  }
 
   @override
   String get syncBack => 'Retour';

@@ -98,6 +98,8 @@ class ScoreRowTile extends StatefulWidget {
     this.movedFrom,
     this.reFlight,
     this.markSkip,
+    this.enteredBy,
+    this.hasConflict = false,
   });
 
   final ScoringRow row;
@@ -149,6 +151,14 @@ class ScoreRowTile extends StatefulWidget {
   /// Why Mark official cannot be used on this row now, or null when it can
   /// (see `ScoringController.markOfficialSkip`).
   final MarkOfficialSkip? markSkip;
+
+  /// Who entered the waiting submission and when ("Entered by Sam · 10:42"),
+  /// or null when the row has none or the service did not say (#1129).
+  final String? enteredBy;
+
+  /// Whether a participant entry the director's score won over waits to be
+  /// acknowledged for this flight (#1129).
+  final bool hasConflict;
 
   @override
   State<ScoreRowTile> createState() => _ScoreRowTileState();
@@ -930,6 +940,18 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
             dense: true,
           ),
         ),
+      if (widget.hasConflict)
+        Tooltip(
+          message: words.scoreConflictTooltip,
+          child: StatusChip(
+            key: ValueKey(_k('indicator-conflict')),
+            icon: Icons.compare_arrows,
+            label: words.scoreConflictChip,
+            background: scheme.errorContainer,
+            foreground: scheme.onErrorContainer,
+            dense: true,
+          ),
+        ),
       if (row.hasOpenReview)
         Tooltip(
           message: words.scoreReviewTooltip,
@@ -962,6 +984,17 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
                 padding: EdgeInsets.only(top: i == 0 ? 0 : 4),
                 child: chip,
               ),
+          if (widget.enteredBy case final enteredBy?)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                enteredBy,
+                key: ValueKey(_k('entered-by')),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -1159,6 +1192,13 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     null => null,
   };
 
+  /// Whether [row] is a flight of a finalized re-flight, which can no longer
+  /// change, so its score cannot be discarded.
+  bool _inFinalizedReFlight(ScoringRow row) =>
+      row.assignment.reFlightId != null &&
+      row.link?.reFlight.id == row.assignment.reFlightId &&
+      row.link?.reFlight.status == ReFlightStatus.finalized;
+
   Widget _menuCell(BuildContext context) {
     final row = widget.row;
     final words = AppLocalizations.of(context);
@@ -1224,6 +1264,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
                 !row.isClaimedOriginal &&
                 !row.retired &&
                 !row.isLocked &&
+                !_inFinalizedReFlight(row) &&
                 widget.block == null)
               PopupMenuItem<String>(
                 key: const ValueKey('menu-discard-score'),

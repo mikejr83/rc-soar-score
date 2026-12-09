@@ -99,8 +99,15 @@ class AcceptorHarness {
       );
 
   /// Builds a drawn F5J contest in the client's outbox.
-  Future<core.Id> drawContestOnClient() =>
-      drawnContest(clientRepository, account);
+  Future<core.Id> drawContestOnClient({
+    int pilots = 4,
+    int groupsPerRound = 1,
+  }) => drawnContest(
+    clientRepository,
+    account,
+    pilots: pilots,
+    groupsPerRound: groupsPerRound,
+  );
 
   /// The client's pending mutations of [scope] in an order the server can
   /// apply (parents before children).

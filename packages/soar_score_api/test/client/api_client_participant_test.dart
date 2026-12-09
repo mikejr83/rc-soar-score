@@ -107,6 +107,26 @@ void main() {
     expect(answer.standings.single.isYourTeam, isTrue);
   });
 
+  test(
+    'the retirement preview GETs and retire POSTs without a round',
+    () async {
+      final client = clientFor((request) => fixture('retirement'));
+
+      final preview = await client.participantRetirementPreview();
+      expect(seen.method, 'GET');
+      expect(seen.url.path, '/api/v1/self-scoring/retirement');
+      expect(preview.retirementRound, 4);
+
+      final done = await client.retireParticipant(
+        const RetireParticipantRequest(clientMutationId: 'retire-1'),
+      );
+      expect(seen.method, 'POST');
+      expect(seen.url.path, '/api/v1/self-scoring/retirement');
+      expect(jsonDecode(seen.body), {'client_mutation_id': 'retire-1'});
+      expect(done.retired, isTrue);
+    },
+  );
+
   test('a cookie session has no token in the body', () async {
     final client = clientFor(
       (_) => fixture('resolve_invitation_response_cookie'),

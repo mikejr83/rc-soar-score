@@ -33,6 +33,13 @@ class ReportPilot {
 
   bool get isRetired => retiredAtRound != null;
 
+  /// The pilot had retired by [round]: the round is from the retirement round
+  /// on, so it counts as 0 and is not a missed round.
+  bool retiredBy(int round) {
+    final at = retiredAtRound;
+    return at != null && round >= at;
+  }
+
   /// "Elena Vargas"; a single name stands as it is.
   String get givenSurname => [
     firstName.trim(),

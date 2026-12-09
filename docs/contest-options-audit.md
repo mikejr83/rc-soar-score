@@ -24,15 +24,15 @@ These change standings, so each has a test in `test/scoring/recalculation/option
 
 ## Structural options
 
-| Key                  | Honoured by                                                                                 | Test                                                                     | Status                   |
-| -------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------ |
-| `teams_enabled`      | draw (`matrix_service.dart`), results (teams only ranked when present), configuration rules | `contest_configuration_rules_test.dart`, `matrix_handlers_test.dart`     | Honoured                 |
-| `team_protection`    | draw (`matrix_service.dart`, `matrix_redraw_service.dart`)                                  | `matrix_handlers_test.dart`, `matrix_moves_handlers_test.dart`           | Honoured                 |
-| `roles_enabled`      | configuration rules only (locked while running). No participant or scoring screen reads it  | `contest_configuration_rules_test.dart`                                  | Stored only              |
-| `draw_mode`          | draw (`matrix_draw_builder.dart`, `matrix_service.dart`)                                    | `matrix_handlers_test.dart`, `contest_configuration_rules_test.dart`     | Honoured                 |
-| `preliminary_rounds` | validation, matrix page and config drift check (app). Not used by the draw itself           | `core_options_test.dart`                                                 | Honoured in the app only |
-| `lane_mode`          | draw (`basic_draw.dart`, `draw_engine.dart`, `matrix_slot_rules.dart`)                      | `matrix_moves_handlers_test.dart`, `matrix_late_adds_handlers_test.dart` | Honoured                 |
-| `lane_count`         | nowhere. Not implemented                                                                    | none                                                                     | Missing, #256            |
+| Key                  | Honoured by                                                                                                                                                        | Test                                                                                                                                | Status        |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| `teams_enabled`      | draw (`matrix_service.dart`), results (teams only ranked when present), configuration rules                                                                        | `contest_configuration_rules_test.dart`, `matrix_handlers_test.dart`                                                                | Honoured      |
+| `team_protection`    | draw (`matrix_service.dart`, `matrix_redraw_service.dart`)                                                                                                         | `matrix_handlers_test.dart`, `matrix_moves_handlers_test.dart`                                                                      | Honoured      |
+| `roles_enabled`      | configuration rules only (locked while running). No participant or scoring screen reads it                                                                         | `contest_configuration_rules_test.dart`                                                                                             | Stored only   |
+| `draw_mode`          | draw (`matrix_draw_builder.dart`, `matrix_service.dart`)                                                                                                           | `matrix_handlers_test.dart`, `contest_configuration_rules_test.dart`                                                                | Honoured      |
+| `preliminary_rounds` | validation and config rules, draw (`matrix_service.dart`) and redraw (`matrix_redraw_service.dart`) for `SeededManOnMan`, matrix page and config drift check (app) | `core_options_test.dart`, `matrix_seeded_rounds_test.dart` (soar_score_data), `matrix_handlers_test.dart` (soar_score_api_handlers) | Honoured      |
+| `lane_mode`          | draw (`basic_draw.dart`, `draw_engine.dart`, `matrix_slot_rules.dart`)                                                                                             | `matrix_moves_handlers_test.dart`, `matrix_late_adds_handlers_test.dart`                                                            | Honoured      |
+| `lane_count`         | nowhere. Not implemented                                                                                                                                           | none                                                                                                                                | Missing, #256 |
 
 ## Presentation options
 
@@ -59,10 +59,10 @@ Classes, models, participant numbers, roles and teams are the options above. Par
 
 Follow-up issues are linked here once filed.
 
-| Gap                                                                      | Milestone                   | Issue |
-| ------------------------------------------------------------------------ | --------------------------- | ----- |
-| `lane_count` not implemented                                             | Disciplines, draw, accounts | #256  |
-| Results service runs F5J only                                            | Disciplines, draw, accounts | #472  |
-| `roles_enabled`, `classes_enabled`, `models_enabled` stored but not used | Disciplines, draw, accounts | #473  |
-| `review_requests_enabled` not read by the review request flow            | Disciplines, draw, accounts | #474  |
-| `preliminary_rounds` not read by the draw (only by the app)              | Disciplines, draw, accounts | #475  |
+| Gap                                                                                                 | Milestone                   | Issue |
+| --------------------------------------------------------------------------------------------------- | --------------------------- | ----- |
+| `lane_count` not implemented                                                                        | Disciplines, draw, accounts | #256  |
+| Results service runs F5J only                                                                       | Disciplines, draw, accounts | #472  |
+| `roles_enabled`, `classes_enabled`, `models_enabled` stored but not used                            | Disciplines, draw, accounts | #473  |
+| `review_requests_enabled` not read by the review request flow                                       | Disciplines, draw, accounts | #474  |
+| `preliminary_rounds` gap closed: the draw and redraw read it (see `matrix_seeded_rounds_test.dart`) | Disciplines, draw, accounts | #475  |
