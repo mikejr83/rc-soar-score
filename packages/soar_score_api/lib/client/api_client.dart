@@ -43,6 +43,7 @@ import '../dto/participant_invitation_dto.dart';
 import '../dto/participant_overview_dto.dart';
 import '../dto/participant_results_dto.dart';
 import '../dto/participant_submit_dto.dart';
+import '../dto/participant_team_overview_dto.dart';
 import '../dto/promote_group_request.dart';
 import '../dto/promote_score_request.dart';
 import '../dto/public_publication_dto.dart';
@@ -188,6 +189,19 @@ class ApiClient {
       response,
       uri,
       ParticipantOverviewDto.fromJson,
+    );
+  }
+
+  /// `GET /api/v1/self-scoring/team` — a helper's team: its pilots with
+  /// Up now, Up next and Just flown indicators, and every team's standing.
+  /// Answers 404 for a pilot session or a helper without exactly one team.
+  Future<ParticipantTeamOverviewDto> participantTeamOverview() async {
+    final uri = _resolve('/api/v1/self-scoring/team');
+    final response = await _send('GET', uri);
+    return _decode<ParticipantTeamOverviewDto>(
+      response,
+      uri,
+      ParticipantTeamOverviewDto.fromJson,
     );
   }
 

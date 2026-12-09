@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:soar_score_api/soar_score_api.dart';
+import 'package:soar_score_core/soar_score_core.dart' show TeamPilotIndicator;
 
 import '../auth/auth_session.dart';
 import '../models/account_link.dart';
@@ -20,6 +21,7 @@ import '../models/results_snapshot.dart';
 import '../models/results_view.dart';
 import '../models/score_submission.dart';
 import '../models/team_overview.dart';
+import '../models/team_pilot.dart';
 import '../services/flight_time_input.dart';
 import '../services/score_format.dart';
 import '../session/guest_session_store.dart';
@@ -500,11 +502,63 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
   }
 
   @override
-  Future<TeamOverview> teamOverview(String contestId) async =>
-      throw const SelfScoreLoadException(
-        'The team overview is coming soon. Use the link from your contest '
-        'director.',
-      );
+  Future<TeamOverview> teamOverview(String contestId) => _read(() async {
+    final dto = await _client.participantTeamOverview();
+    final session = _session();
+    return TeamOverview(
+      contestName: session.contestName,
+      teamName: dto.teamName,
+      pilots: [for (final pilot in dto.pilots) _teamPilot(pilot)],
+      standings: [
+        for (final team in dto.standings)
+          StandingLine(
+            place: team.tied ? '${team.place}=' : '${team.place}',
+            name: team.teamName,
+            score: ScoreFormat.score(team.score),
+            isYou: team.isYourTeam,
+            tied: team.tied,
+          ),
+      ],
+      noFurtherFlightDrawn: dto.noFurtherFlightDrawn,
+      preliminary: dto.preliminary,
+      heldAtRound: dto.heldAtRound,
+    );
+  });
+
+  TeamPilot _teamPilot(TeamOverviewPilotDto pilot) {
+    final retired = pilot.isRetired;
+    final state = retired
+        ? TeamPilotState.retired
+        : switch (pilot.indicator) {
+            TeamPilotIndicator.upNow => TeamPilotState.upNow,
+            TeamPilotIndicator.upNext => TeamPilotState.upNext,
+            TeamPilotIndicator.none => TeamPilotState.scheduled,
+          };
+    // The flight behind the indicator, else the next one to score.
+    final upRound = pilot.upRound;
+    final upGroup = pilot.upGroup;
+    final nextRound = pilot.nextRound;
+    final nextGroup = pilot.nextGroup;
+    final TeamFlight? nextFlight =
+        retired || nextRound == null || nextGroup == null
+        ? null
+        : TeamFlight(round: nextRound, group: nextGroup, lane: pilot.nextLane);
+    final TeamFlight? upFlight = retired || upRound == null || upGroup == null
+        ? null
+        : TeamFlight(round: upRound, group: upGroup, lane: pilot.upLane);
+    final justFlown = pilot.justFlown && !retired;
+    return TeamPilot(
+      id: pilot.participationId.toString(),
+      name: pilot.pilotName,
+      number: pilot.pilotNumber,
+      state: state,
+      flight: upFlight ?? nextFlight,
+      justFlown: justFlown,
+      // The flight that needs the score is the next one to score, which is
+      // not the up flight when the pilot is both.
+      scoreFlight: justFlown ? nextFlight : null,
+    );
+  }
 
   @override
   Future<String> invitationLink() =>
