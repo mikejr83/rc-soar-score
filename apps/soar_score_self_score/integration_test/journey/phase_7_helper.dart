@@ -40,6 +40,33 @@ Future<void> phase7Helper(
       }
     });
     await journey.step(
+      'The team page lists the helper\'s team (#548)',
+      () async {
+        await pumpUntilFound(tester, find.text('Team overview'));
+        // Nadia and Owen are Team B, the helper's team: only they are listed.
+        final mate = contest.pilotNames.last;
+        await pumpUntilFound(tester, find.text(pilot));
+        expect(find.text(mate), findsOneWidget);
+        expect(find.text(contest.pilotNames.first), findsNothing);
+        expect(find.text('Team B'), findsWidgets);
+        expect(find.textContaining('use entered scores'), findsOneWidget);
+        // Standings of every team, the helper's own marked.
+        await scrollTo(tester, find.text('Team standings'));
+        expect(find.text('Team standings'), findsOneWidget);
+      },
+    );
+    await journey.step(
+      'A team pilot opens from the team page (#548)',
+      () async {
+        await tapVisible(tester, find.text(pilot));
+        await pumpUntilFound(tester, find.text('2 rounds'));
+        expect(
+          find.textContaining('You are entering scores for $pilot'),
+          findsOneWidget,
+        );
+      },
+    );
+    await journey.step(
       'A pilot of the team opens as the pilot\'s page',
       () async {
         await openPath(tester, pilotPath(contest.id, pilotId));
