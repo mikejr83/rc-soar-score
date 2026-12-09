@@ -938,5 +938,114 @@
         "type": "String"
       }
     }
+  },
+  "teamOverviewTitle": "Team overview",
+  "@teamOverviewTitle": {
+    "description": "Title of the helper page that lists the helper's team and its standing."
+  },
+  "teamOverviewIntro": "Your pilots. Who flies next, and who needs a score.",
+  "@teamOverviewIntro": {
+    "description": "Line under the team name on the team overview."
+  },
+  "teamPilotsHeading": "Pilots",
+  "@teamPilotsHeading": {
+    "description": "Heading of the list of team pilots."
+  },
+  "teamPilotNumber": "Pilot {number}",
+  "@teamPilotNumber": {
+    "description": "Pilot number under a name on the team overview.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "teamFlightSlot": "Round {round} · Group {group} · Lane {lane}",
+  "@teamFlightSlot": {
+    "description": "A flight on the team overview.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      },
+      "lane": {
+        "type": "int"
+      }
+    }
+  },
+  "teamFlightSlotNoLane": "Round {round} · Group {group}",
+  "@teamFlightSlotNoLane": {
+    "description": "A flight on the team overview when the group has no lanes.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "teamUpNow": "Up now",
+  "@teamUpNow": {
+    "description": "Chip on a team pilot who is flying now, by entered scores."
+  },
+  "teamUpNext": "Up next",
+  "@teamUpNext": {
+    "description": "Chip on a team pilot who flies next, by entered scores."
+  },
+  "teamJustFlown": "Just flown",
+  "@teamJustFlown": {
+    "description": "Chip on a team pilot who flew in the latest scored group and has no score yet."
+  },
+  "teamRetired": "Retired",
+  "@teamRetired": {
+    "description": "Chip on a retired team pilot."
+  },
+  "teamRetiredNote": "Not flying. Future rounds count as zero.",
+  "@teamRetiredNote": {
+    "description": "Line on a retired team pilot."
+  },
+  "teamNoScoreYet": "No score entered yet for this flight.",
+  "@teamNoScoreYet": {
+    "description": "Line on a just-flown team pilot."
+  },
+  "teamEnterScore": "Enter score",
+  "@teamEnterScore": {
+    "description": "Button on a just-flown team pilot that opens the score form."
+  },
+  "teamIndicatorsNote": "These labels use entered scores, so they can lag what is happening on the field.",
+  "@teamIndicatorsNote": {
+    "description": "Note under the team pilot list."
+  },
+  "teamNoFurtherFlight": "No further flight is drawn for your team.",
+  "@teamNoFurtherFlight": {
+    "description": "Shown when no team pilot has another flight in the draw."
+  },
+  "teamStandingsHeading": "Team standings",
+  "@teamStandingsHeading": {
+    "description": "Heading of the standings of all teams."
+  },
+  "teamColumn": "Team",
+  "@teamColumn": {
+    "description": "Name column header of the team standings."
+  },
+  "teamYourTeam": "(your team)",
+  "@teamYourTeam": {
+    "description": "Marks the helper's own team in the team standings."
+  },
+  "teamSeeAllResults": "See all results",
+  "@teamSeeAllResults": {
+    "description": "Button on the team overview that opens the results page."
+  },
+  "teamStandingsHeld": "Standings are held at round {round} while the director hides results.",
+  "@teamStandingsHeld": {
+    "description": "Note under the team standings when overall results are hidden after a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
   }
 }

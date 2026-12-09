@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/app_localizations.dart';
 import '../models/team_pilot.dart';
 import 'status_chip.dart';
 
@@ -8,7 +9,8 @@ class TeamPilotTile extends StatelessWidget {
   const TeamPilotTile({
     required this.name,
     required this.pilotNumber,
-    required this.slot,
+    required this.flight,
+    this.justFlown = false,
     required this.state,
     this.onEnterScore,
     this.onTap,
@@ -16,8 +18,13 @@ class TeamPilotTile extends StatelessWidget {
   });
 
   final String name;
-  final int pilotNumber;
-  final String slot;
+  final int? pilotNumber;
+
+  /// The flight to show under the name; null when retired or none is left.
+  final TeamFlight? flight;
+
+  /// Adds the Just flown chip next to the up indicator.
+  final bool justFlown;
   final TeamPilotState state;
 
   /// Opens the pilot overview.
@@ -28,32 +35,41 @@ class TeamPilotTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final retired = state == TeamPilotState.retired;
     final muted = scheme.onSurfaceVariant;
-    final chip = switch (state) {
-      TeamPilotState.upNow => const StatusChip(
-        label: 'Up now',
-        icon: Icons.play_circle_outline,
-        style: StatusChipStyle.filled,
-      ),
-      TeamPilotState.upNext => const StatusChip(
-        label: 'Up next',
-        icon: Icons.schedule,
-      ),
-      TeamPilotState.justFlown => const StatusChip(
-        label: 'Just flown',
-        icon: Icons.edit_note,
-        style: StatusChipStyle.tonal,
-      ),
-      TeamPilotState.retired => const StatusChip(
-        label: 'Retired',
-        icon: Icons.person_off_outlined,
-        style: StatusChipStyle.quiet,
-      ),
-      TeamPilotState.scheduled => null,
-    };
+    final chips = [
+      switch (state) {
+        TeamPilotState.upNow => StatusChip(
+          label: l10n.teamUpNow,
+          icon: Icons.play_circle_outline,
+          style: StatusChipStyle.filled,
+        ),
+        TeamPilotState.upNext => StatusChip(
+          label: l10n.teamUpNext,
+          icon: Icons.schedule,
+        ),
+        TeamPilotState.retired => StatusChip(
+          label: l10n.teamRetired,
+          icon: Icons.person_off_outlined,
+          style: StatusChipStyle.quiet,
+        ),
+        TeamPilotState.scheduled => null,
+      },
+      if (justFlown && !retired)
+        StatusChip(
+          label: l10n.teamJustFlown,
+          icon: Icons.edit_note,
+          style: StatusChipStyle.tonal,
+        ),
+    ].nonNulls.toList();
+    final flightLine = flight == null
+        ? null
+        : flight!.lane == null
+        ? l10n.teamFlightSlotNoLane(flight!.round, flight!.group)
+        : l10n.teamFlightSlot(flight!.round, flight!.group, flight!.lane!);
     return Opacity(
       opacity: retired ? 0.7 : 1,
       child: Card(
@@ -89,31 +105,32 @@ class TeamPilotTile extends StatelessWidget {
                               color: retired ? muted : null,
                             ),
                           ),
-                          Text(
-                            'Pilot $pilotNumber',
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: muted,
+                          if (pilotNumber != null)
+                            Text(
+                              l10n.teamPilotNumber(pilotNumber!),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: muted,
+                              ),
                             ),
-                          ),
                         ],
                       ),
                     ),
-                    ?chip,
+                    Wrap(spacing: 6, runSpacing: 4, children: chips),
                     if (onTap != null) Icon(Icons.chevron_right, color: muted),
                   ],
                 ),
                 const SizedBox(height: 6),
                 if (retired)
                   Text(
-                    'Not flying. Future rounds count as zero.',
+                    l10n.teamRetiredNote,
                     style: theme.textTheme.bodySmall?.copyWith(color: muted),
                   )
-                else
-                  Text(slot, style: theme.textTheme.bodyMedium),
+                else if (flightLine != null)
+                  Text(flightLine, style: theme.textTheme.bodyMedium),
                 if (onEnterScore != null) ...[
                   const SizedBox(height: 6),
                   Text(
-                    'No score entered yet for this flight.',
+                    l10n.teamNoScoreYet,
                     style: theme.textTheme.bodySmall?.copyWith(color: muted),
                   ),
                   const SizedBox(height: 8),
@@ -124,7 +141,7 @@ class TeamPilotTile extends StatelessWidget {
                     ),
                     onPressed: onEnterScore,
                     icon: const Icon(Icons.edit_outlined, size: 20),
-                    label: const Text('Enter score'),
+                    label: Text(l10n.teamEnterScore),
                   ),
                 ],
               ],

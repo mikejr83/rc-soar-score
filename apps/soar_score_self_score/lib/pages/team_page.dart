@@ -2,11 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../data/self_score_scope.dart';
+import '../l10n/app_localizations.dart';
 import '../models/results_snapshot.dart';
 import '../models/team_overview.dart';
 import '../router.dart';
 import '../widgets/connection_indicator.dart';
 import '../widgets/loadable_scaffold.dart';
+import '../widgets/preliminary_note.dart';
 import '../widgets/self_score_app_bar.dart';
 import '../widgets/standings_table.dart';
 import '../widgets/team_pilot_tile.dart';
@@ -20,6 +22,7 @@ class TeamPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final repository = context.repository;
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurfaceVariant;
@@ -27,10 +30,10 @@ class TeamPage extends StatelessWidget {
       load: () => repository.teamOverview(contestId),
       reloadKey: (repository, contestId),
       appBar: (context, data) => SelfScoreAppBar(
-        title: 'Team overview',
+        title: l10n.teamOverviewTitle,
         contextLine: data?.contestName,
         onBack: () => context.go(contestsPath),
-        backLabel: 'Back to Contests',
+        backLabel: l10n.accountBackToContests,
         actions: const [ConnectionIndicator()],
       ),
       builder: (context, data) => ListView(
@@ -39,17 +42,18 @@ class TeamPage extends StatelessWidget {
           Text(data.teamName, style: theme.textTheme.headlineMedium),
           const SizedBox(height: 4),
           Text(
-            'Your pilots. Who flies next, and who needs a score.',
+            l10n.teamOverviewIntro,
             style: theme.textTheme.bodyMedium?.copyWith(color: muted),
           ),
           const SizedBox(height: 16),
-          Text('Pilots', style: theme.textTheme.titleLarge),
+          Text(l10n.teamPilotsHeading, style: theme.textTheme.titleLarge),
           const SizedBox(height: 8),
           for (final pilot in data.pilots) ...[
             TeamPilotTile(
               name: pilot.name,
               pilotNumber: pilot.number,
-              slot: pilot.slot,
+              flight: pilot.flight,
+              justFlown: pilot.justFlown,
               state: pilot.state,
               onTap: () => context.push(pilotPath(contestId, pilot.id)),
               onEnterScore: pilot.needsScoreRound == null
@@ -64,6 +68,14 @@ class TeamPage extends StatelessWidget {
             ),
             const SizedBox(height: 8),
           ],
+          if (data.noFurtherFlightDrawn) ...[
+            Text(
+              l10n.teamNoFurtherFlight,
+              key: const ValueKey('team-no-further-flight'),
+              style: theme.textTheme.bodyLarge,
+            ),
+            const SizedBox(height: 8),
+          ],
           const SizedBox(height: 2),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -72,8 +84,7 @@ class TeamPage extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'These labels use entered scores, so they can lag what is '
-                  'happening on the field.',
+                  l10n.teamIndicatorsNote,
                   style: theme.textTheme.bodyMedium?.copyWith(color: muted),
                 ),
               ),
@@ -86,12 +97,27 @@ class TeamPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Team standings', style: theme.textTheme.titleLarge),
+                  Text(
+                    l10n.teamStandingsHeading,
+                    style: theme.textTheme.titleLarge,
+                  ),
                   const SizedBox(height: 8),
                   StandingsTable(
-                    nameHeader: 'Team',
-                    rows: [for (final line in data.standings) _row(line)],
+                    nameHeader: l10n.teamColumn,
+                    rows: [for (final line in data.standings) _row(line, l10n)],
                   ),
+                  if (data.heldAtRound != null) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n.teamStandingsHeld(data.heldAtRound!),
+                      key: const ValueKey('team-standings-held'),
+                      style: theme.textTheme.bodyMedium?.copyWith(color: muted),
+                    ),
+                  ],
+                  if (data.preliminary) ...[
+                    const SizedBox(height: 8),
+                    const PreliminaryNote(policy: null, showReviewHold: false),
+                  ],
                 ],
               ),
             ),
@@ -99,19 +125,19 @@ class TeamPage extends StatelessWidget {
           const SizedBox(height: 16),
           OutlinedButton(
             onPressed: () => context.push(resultsPath(contestId)),
-            child: const Text('See all results'),
+            child: Text(l10n.teamSeeAllResults),
           ),
         ],
       ),
     );
   }
 
-  StandingsRow _row(StandingLine line) => StandingsRow(
+  StandingsRow _row(StandingLine line, AppLocalizations l10n) => StandingsRow(
     place: line.place,
     name: line.name,
     score: line.score,
     isYou: line.isYou,
-    youLabel: '(your team)',
+    youLabel: l10n.teamYourTeam,
     tied: line.tied,
   );
 }

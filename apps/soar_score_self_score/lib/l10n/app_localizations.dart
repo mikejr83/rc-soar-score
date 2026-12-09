@@ -1285,6 +1285,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Improved by a re-flight, rounds {rounds}'**
   String roundIndicatorImprovedSemantics(String rounds);
+
+  /// Title of the helper page that lists the helper's team and its standing.
+  ///
+  /// In en, this message translates to:
+  /// **'Team overview'**
+  String get teamOverviewTitle;
+
+  /// Line under the team name on the team overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pilots. Who flies next, and who needs a score.'**
+  String get teamOverviewIntro;
+
+  /// Heading of the list of team pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilots'**
+  String get teamPilotsHeading;
+
+  /// Pilot number under a name on the team overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot {number}'**
+  String teamPilotNumber(int number);
+
+  /// A flight on the team overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round} · Group {group} · Lane {lane}'**
+  String teamFlightSlot(int round, String group, int lane);
+
+  /// A flight on the team overview when the group has no lanes.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round} · Group {group}'**
+  String teamFlightSlotNoLane(int round, String group);
+
+  /// Chip on a team pilot who is flying now, by entered scores.
+  ///
+  /// In en, this message translates to:
+  /// **'Up now'**
+  String get teamUpNow;
+
+  /// Chip on a team pilot who flies next, by entered scores.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next'**
+  String get teamUpNext;
+
+  /// Chip on a team pilot who flew in the latest scored group and has no score yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Just flown'**
+  String get teamJustFlown;
+
+  /// Chip on a retired team pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'Retired'**
+  String get teamRetired;
+
+  /// Line on a retired team pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'Not flying. Future rounds count as zero.'**
+  String get teamRetiredNote;
+
+  /// Line on a just-flown team pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'No score entered yet for this flight.'**
+  String get teamNoScoreYet;
+
+  /// Button on a just-flown team pilot that opens the score form.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter score'**
+  String get teamEnterScore;
+
+  /// Note under the team pilot list.
+  ///
+  /// In en, this message translates to:
+  /// **'These labels use entered scores, so they can lag what is happening on the field.'**
+  String get teamIndicatorsNote;
+
+  /// Shown when no team pilot has another flight in the draw.
+  ///
+  /// In en, this message translates to:
+  /// **'No further flight is drawn for your team.'**
+  String get teamNoFurtherFlight;
+
+  /// Heading of the standings of all teams.
+  ///
+  /// In en, this message translates to:
+  /// **'Team standings'**
+  String get teamStandingsHeading;
+
+  /// Name column header of the team standings.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get teamColumn;
+
+  /// Marks the helper's own team in the team standings.
+  ///
+  /// In en, this message translates to:
+  /// **'(your team)'**
+  String get teamYourTeam;
+
+  /// Button on the team overview that opens the results page.
+  ///
+  /// In en, this message translates to:
+  /// **'See all results'**
+  String get teamSeeAllResults;
+
+  /// Note under the team standings when overall results are hidden after a round.
+  ///
+  /// In en, this message translates to:
+  /// **'Standings are held at round {round} while the director hides results.'**
+  String teamStandingsHeld(int round);
 }
 
 class _AppLocalizationsDelegate

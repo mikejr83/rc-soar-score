@@ -1,5 +1,16 @@
 /// Where a team pilot stands in the running order.
-enum TeamPilotState { upNow, upNext, justFlown, retired, scheduled }
+enum TeamPilotState { upNow, upNext, retired, scheduled }
+
+/// A flight named by round, group letter and lane.
+class TeamFlight {
+  const TeamFlight({required this.round, required this.group, this.lane});
+
+  final int round;
+  final String group;
+
+  /// Null when the group has no lanes.
+  final int? lane;
+}
 
 /// One pilot on the team overview.
 class TeamPilot {
@@ -8,17 +19,25 @@ class TeamPilot {
     required this.name,
     required this.number,
     required this.state,
-    this.slot = '',
+    this.flight,
+    this.justFlown = false,
     this.needsScoreRound,
   });
 
   final String id;
   final String name;
-  final int number;
+
+  /// Null when the contest gives pilots no number.
+  final int? number;
   final TeamPilotState state;
 
-  /// Round, group and lane of the next flight; empty when retired.
-  final String slot;
+  /// The flight that makes the pilot up now or up next, else the next flight
+  /// still to score. Null when retired or nothing is left.
+  final TeamFlight? flight;
+
+  /// In the latest scored group with no score of their own yet. Independent
+  /// of [state]: a pilot can be up next and just flown.
+  final bool justFlown;
 
   /// For a just-flown pilot with no score: the round that needs one.
   final String? needsScoreRound;

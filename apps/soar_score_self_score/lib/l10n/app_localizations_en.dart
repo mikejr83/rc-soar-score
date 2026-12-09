@@ -722,4 +722,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String roundIndicatorImprovedSemantics(String rounds) {
     return 'Improved by a re-flight, rounds $rounds';
   }
+
+  @override
+  String get teamOverviewTitle => 'Team overview';
+
+  @override
+  String get teamOverviewIntro =>
+      'Your pilots. Who flies next, and who needs a score.';
+
+  @override
+  String get teamPilotsHeading => 'Pilots';
+
+  @override
+  String teamPilotNumber(int number) {
+    return 'Pilot $number';
+  }
+
+  @override
+  String teamFlightSlot(int round, String group, int lane) {
+    return 'Round $round · Group $group · Lane $lane';
+  }
+
+  @override
+  String teamFlightSlotNoLane(int round, String group) {
+    return 'Round $round · Group $group';
+  }
+
+  @override
+  String get teamUpNow => 'Up now';
+
+  @override
+  String get teamUpNext => 'Up next';
+
+  @override
+  String get teamJustFlown => 'Just flown';
+
+  @override
+  String get teamRetired => 'Retired';
+
+  @override
+  String get teamRetiredNote => 'Not flying. Future rounds count as zero.';
+
+  @override
+  String get teamNoScoreYet => 'No score entered yet for this flight.';
+
+  @override
+  String get teamEnterScore => 'Enter score';
+
+  @override
+  String get teamIndicatorsNote =>
+      'These labels use entered scores, so they can lag what is happening on the field.';
+
+  @override
+  String get teamNoFurtherFlight => 'No further flight is drawn for your team.';
+
+  @override
+  String get teamStandingsHeading => 'Team standings';
+
+  @override
+  String get teamColumn => 'Team';
+
+  @override
+  String get teamYourTeam => '(your team)';
+
+  @override
+  String get teamSeeAllResults => 'See all results';
+
+  @override
+  String teamStandingsHeld(int round) {
+    return 'Standings are held at round $round while the director hides results.';
+  }
 }
