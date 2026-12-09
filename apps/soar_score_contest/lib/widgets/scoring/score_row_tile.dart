@@ -1159,6 +1159,13 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     null => null,
   };
 
+  /// Whether [row] is a flight of a finalized re-flight, which can no longer
+  /// change, so its score cannot be discarded.
+  bool _inFinalizedReFlight(ScoringRow row) =>
+      row.assignment.reFlightId != null &&
+      row.link?.reFlight.id == row.assignment.reFlightId &&
+      row.link?.reFlight.status == ReFlightStatus.finalized;
+
   Widget _menuCell(BuildContext context) {
     final row = widget.row;
     final words = AppLocalizations.of(context);
@@ -1224,6 +1231,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
                 !row.isClaimedOriginal &&
                 !row.retired &&
                 !row.isLocked &&
+                !_inFinalizedReFlight(row) &&
                 widget.block == null)
               PopupMenuItem<String>(
                 key: const ValueKey('menu-discard-score'),

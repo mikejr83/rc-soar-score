@@ -182,7 +182,8 @@ void _tests(Backend backend) {
       },
     );
 
-    test('discarding a scored reflight restores the original result', () async {
+    test('a scored reflight of a finalized re-flight cannot be discarded, so '
+        'the claim keeps its result', () async {
       await scoreRoundOne();
       final source = (await repository.matrixAssignmentRepository.findById(
         firstRound.last.assignmentId,
@@ -279,19 +280,29 @@ void _tests(Backend backend) {
         450,
       );
 
-      await AssignmentMoveService(repository).move(
-        contestId,
-        flight.id,
-        id: core.Id.create(),
-        group: flight.group,
-        reason: 'Discarded by the contest director.',
-        expectedScoreRevision: 1,
-        actorId: actor,
-        metadata: metadata('discard-reflight'),
+      // Scoring the only flight finalized the re-flight, and a finalized
+      // re-flight is immutable: the discard is refused.
+      await expectLater(
+        AssignmentMoveService(repository).move(
+          contestId,
+          flight.id,
+          id: core.Id.create(),
+          group: flight.group,
+          reason: 'Discarded by the contest director.',
+          expectedScoreRevision: 1,
+          actorId: actor,
+          metadata: metadata('discard-reflight'),
+        ),
+        throwsA(
+          isA<core.ContestStateError>().having(
+            (e) => e.code,
+            'code',
+            're_flight_closed',
+          ),
+        ),
       );
-      final after = await results.recalculate(contestId);
+      await results.recalculate(contestId);
       final round = await results.round(contestId, 1);
-      expect(round.flights, hasLength(4));
       expect(
         round.flights
             .singleWhere(
@@ -301,15 +312,7 @@ void _tests(Backend backend) {
             )
             .result
             .rawPoints,
-        540,
-      );
-      expect(
-        after.standings
-            .singleWhere(
-              (s) => s.contestParticipationId == source.contestParticipationId,
-            )
-            .overallScore,
-        closeTo(1000, 0.05),
+        450,
       );
     });
 
