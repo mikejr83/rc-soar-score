@@ -3,13 +3,20 @@ import 'dart:convert';
 import 'package:logging/logging.dart';
 
 import '../../enums/conflict_resolution_choice.dart';
+import '../../enums/audit_action.dart';
+import '../../enums/audit_outcome.dart';
 import '../../enums/authority.dart';
+import '../../enums/sync_reason_code.dart';
+import '../../errors/contest_state_error.dart';
+import '../../errors/entity_not_found_error.dart';
+import '../submission_review.dart';
 import '../../enums/mutation_outcome.dart';
 import '../../errors/forbidden_error.dart';
 import '../../errors/sync_refusal.dart';
 import '../../models/id.dart';
 import '../../models/shared/versioned_payload.dart';
 import '../../repositories/recorded_score.dart';
+import '../../models/sync/conflict_record.dart';
 import '../../models/sync/installation.dart';
 import '../../models/sync/mutation_record.dart';
 import '../../models/sync/sync_cursor.dart';
@@ -225,6 +232,105 @@ class SyncAcceptorService {
     required Id conflictId,
   }) async {
     await _resolver.find(conflictId, accountId: accountId);
+  }
+
+  /// The silent conflict records of [contestId] (a participant's submission
+  /// that lost to the director's score and was kept), oldest first. With
+  /// [pendingOnly] the acknowledged ones are left out.
+  ///
+  /// Throws a [ForbiddenError] unless [accountId] directs the contest.
+  Future<List<SubmissionConflict>> submissionConflicts({
+    required Id accountId,
+    required Id contestId,
+    bool pendingOnly = false,
+  }) async {
+    final conflicts = await _store.transaction((tx) async {
+      await _requireScopeAccess(tx, ContestScopeKey(contestId), accountId);
+      return SubmissionReview(_repository).conflicts(
+        tx,
+        contestId,
+        reasonCode: SyncReasonCode.directorOverParticipant.code,
+      );
+    });
+    return [
+      for (final c in conflicts)
+        if (!pendingOnly || !c.record.isAcknowledged) c,
+    ];
+  }
+
+  /// Marks the silent record [conflictId] of [contestId] reviewed by
+  /// [accountId]. The record is kept; the change reaches every installation
+  /// of the contest as a new version of it, and the decision is audited as a
+  /// `ConflictRejected` event (the director let the accepted value stand)
+  /// with the reason prefix `acknowledge:`.
+  ///
+  /// Repeating it changes nothing and audits nothing more. Throws an
+  /// [EntityNotFoundError] for an unknown record or one of another contest,
+  /// a [ForbiddenError] unless [accountId] directs the contest, and a
+  /// [ContestStateError] (`not_acknowledgeable`) for a record that is not a
+  /// silent submission record.
+  Future<ConflictRecord> acknowledgeConflict({
+    required Id accountId,
+    required Id contestId,
+    required Id conflictId,
+  }) {
+    final scope = ContestScopeKey(contestId);
+    return _locks.run(
+      scope,
+      () => _store.transaction((tx) async {
+        await _requireScopeAccess(tx, scope, accountId);
+        // The in-memory lock covers this instance only. Take the scope's
+        // database lock first (the order an exchange takes them in), then
+        // the row, so a retry on another replica waits and then sees the
+        // acknowledgement instead of writing its own.
+        await tx.highestSequence(scope);
+        final conflict = await tx.findConflictForUpdate(conflictId);
+        if (conflict == null || conflict.contestId != contestId) {
+          throw EntityNotFoundError(
+            entityType: 'ConflictRecord',
+            entityId: conflictId,
+          );
+        }
+        if (conflict.requiresAction ||
+            conflict.reasonCode !=
+                SyncReasonCode.directorOverParticipant.code) {
+          throw ContestStateError(
+            'not_acknowledgeable',
+            'only a kept participant submission is acknowledged; a conflict '
+                'that needs a decision is resolved',
+          );
+        }
+        if (conflict.isAcknowledged) return conflict;
+        final now = _clock();
+        final acknowledged = conflict.acknowledged(by: accountId, at: now);
+        final ctx = ExchangeContext(
+          scope: scope,
+          accountId: accountId,
+          clock: _clock,
+          newId: _newId,
+        );
+        await tx.saveConflict(acknowledged);
+        await _log.emit(tx, ctx, acknowledged);
+        await _log.appendAudit(
+          tx,
+          ctx,
+          SyncMutation(
+            id: _newId(),
+            clientMutationId: 'acknowledge:${conflict.id.value}',
+            entityType: conflict.entityType,
+            entityId: conflict.entityId,
+            baseRevision: conflict.entityRevision,
+            authority: Authority.director,
+            clientTime: now,
+            payload: const {},
+          ),
+          AuditAction.conflictRejected,
+          AuditOutcome.success,
+          reason: 'acknowledge: ${conflict.reasonCode}',
+        );
+        return acknowledged;
+      }),
+    );
   }
 
   /// Ends the open first upload of [scope], when [installationId] holds it:

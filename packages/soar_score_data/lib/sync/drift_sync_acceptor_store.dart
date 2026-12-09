@@ -363,6 +363,14 @@ class _DriftSyncAcceptorTransaction implements core.SyncAcceptorTransaction {
   }
 
   @override
+  Future<core.ConflictRecord?> findConflictForUpdate(core.Id id) async {
+    final rows = await _conflicts.where('id = ?', [
+      Variable<String>(id.value),
+    ], forUpdate: true);
+    return rows.isEmpty ? null : core.ConflictRecord.fromJson(rows.single);
+  }
+
+  @override
   Future<void> saveConflict(core.ConflictRecord conflict) =>
       _conflicts.upsert(conflict.toJson());
 
@@ -374,6 +382,24 @@ class _DriftSyncAcceptorTransaction implements core.SyncAcceptorTransaction {
     final rows = await _conflicts.where(
       "requires_action = ? AND resolution = 'Pending' AND $column = ?",
       [Variable<bool>(true), Variable<String>(id)],
+      orderBy: 'created_at, id',
+    );
+    return [for (final row in rows) core.ConflictRecord.fromJson(row)];
+  }
+
+  @override
+  Future<List<core.ConflictRecord>> silentConflicts(
+    core.SyncScopeKey scope, {
+    required String reasonCode,
+  }) async {
+    final (column, id) = _scopeColumn(scope);
+    final rows = await _conflicts.where(
+      'requires_action = ? AND reason_code = ? AND $column = ?',
+      [
+        Variable<bool>(false),
+        Variable<String>(reasonCode),
+        Variable<String>(id),
+      ],
       orderBy: 'created_at, id',
     );
     return [for (final row in rows) core.ConflictRecord.fromJson(row)];

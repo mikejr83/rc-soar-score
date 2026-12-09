@@ -13736,6 +13736,111 @@
   "@reFlyCountsSemantic": {
     "description": "Label of the check beside the score that counts."
   },
+  "scoreEnteredBy": "Eingegeben von {name} · {time}",
+  "@scoreEnteredBy": {
+    "description": "Line on a score row that waits for the director: who entered it and when.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreEnteredAt": "Eingegeben {time}",
+  "@scoreEnteredAt": {
+    "description": "Line on a waiting score row when the service does not know who entered it.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreConflictChip": "Konflikt",
+  "@scoreConflictChip": {
+    "description": "Indicator chip on a score row that has a participant entry the director's score won over, not yet acknowledged."
+  },
+  "scoreConflictTooltip": "Ein Pilot oder Helfer hat für diesen Flug eine andere Wertung eingegeben. Ihre bleibt bestehen. Prüfen Sie sie unter Eingabekonflikte.",
+  "@scoreConflictTooltip": {
+    "description": "Tooltip of the Conflict chip."
+  },
+  "submissionConflictsTitle": "Eingabekonflikte ({count})",
+  "@submissionConflictsTitle": {
+    "description": "Title of the Scoring page card that lists pilot entries the director's score won over.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "submissionConflictsIntro": "Ein Pilot oder Helfer hat für diese Flüge eine andere Wertung eingegeben als Sie. Ihre bleibt bestehen. Bestätigen Sie jeden Eintrag, sobald Sie ihn geprüft haben; er bleibt im Protokoll erhalten.",
+  "@submissionConflictsIntro": {
+    "description": "Explanation under the title of the submission conflicts card."
+  },
+  "submissionConflictWhere": "{pilot} · Runde {round}, Gruppe {group}",
+  "@submissionConflictWhere": {
+    "description": "Heading of one entry of the submission conflicts card.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "submissionConflictYours": "Ihre Wertung: {values}",
+  "@submissionConflictYours": {
+    "description": "Line of a submission conflict with the value that stands.",
+    "placeholders": {
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "submissionConflictTheirs": "Eingegeben von {name} · {time}: {values}",
+  "@submissionConflictTheirs": {
+    "description": "Line of a submission conflict with the participant's kept value.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "submissionConflictTheirsUnknown": "Eingabe von Pilot oder Helfer · {time}: {values}",
+  "@submissionConflictTheirsUnknown": {
+    "description": "Line of a submission conflict when the service does not know who entered it.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "submissionConflictAcknowledge": "Bestätigen",
+  "@submissionConflictAcknowledge": {
+    "description": "Button that marks a submission conflict as reviewed."
+  },
+  "submissionConflictAcknowledgeTooltip": "Als geprüft markieren. Der Eintrag bleibt im Protokoll erhalten.",
+  "@submissionConflictAcknowledgeTooltip": {
+    "description": "Tooltip of the Acknowledge button."
+  },
+  "submissionConflictsLoadFailed": "Die Eingabekonflikte konnten nicht gelesen werden.",
+  "@submissionConflictsLoadFailed": {
+    "description": "Message on the Scoring page when the submission conflicts could not be loaded."
+  },
   "editorDirectoryUnavailable": "Remote-Matching ist derzeit nicht verfügbar",
   "@editorDirectoryUnavailable": {
     "description": "Title of the directory-unavailable note in the participant editor."

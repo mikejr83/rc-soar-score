@@ -6196,6 +6196,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get scoreConfirming => 'Confirmando…';
 
   @override
+  String get scoreConflictChip => 'Conflicto';
+
+  @override
+  String get scoreConflictTooltip =>
+      'Un piloto o ayudante introdujo otra puntuación para este vuelo. La suya prevalece. Revísela en Conflictos de entradas.';
+
+  @override
   String scoreCumulativePenalty(int count) {
     return '$count total';
   }
@@ -6239,6 +6246,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get scoreEnterHint =>
       'Enter avanza. Enter en la penalización guarda y abre al siguiente piloto.';
+
+  @override
+  String scoreEnteredAt(String time) {
+    return 'Introducido $time';
+  }
+
+  @override
+  String scoreEnteredBy(String name, String time) {
+    return 'Introducido por $name · $time';
+  }
 
   @override
   String get scoreFixToSave => 'Corregir para guardar';
@@ -7844,6 +7861,46 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get storageStatusUnavailable => 'No disponible';
+
+  @override
+  String get submissionConflictAcknowledge => 'Confirmar';
+
+  @override
+  String get submissionConflictAcknowledgeTooltip =>
+      'Marcar como revisado. La entrada se conserva en el registro.';
+
+  @override
+  String submissionConflictTheirs(String name, String time, String values) {
+    return 'Introducido por $name · $time: $values';
+  }
+
+  @override
+  String submissionConflictTheirsUnknown(String time, String values) {
+    return 'Entrada de piloto o ayudante · $time: $values';
+  }
+
+  @override
+  String submissionConflictWhere(String pilot, int round, String group) {
+    return '$pilot · Ronda $round, grupo $group';
+  }
+
+  @override
+  String submissionConflictYours(String values) {
+    return 'Su puntuación: $values';
+  }
+
+  @override
+  String get submissionConflictsIntro =>
+      'Un piloto o ayudante introdujo para estos vuelos una puntuación distinta de la suya. La suya prevalece. Confirme cada una cuando la haya revisado; se conserva en el registro.';
+
+  @override
+  String get submissionConflictsLoadFailed =>
+      'No se pudieron leer los conflictos de entradas.';
+
+  @override
+  String submissionConflictsTitle(int count) {
+    return 'Conflictos de entradas ($count)';
+  }
 
   @override
   String get syncBack => 'Atrás';

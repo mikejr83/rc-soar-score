@@ -8396,6 +8396,14 @@
       }
     }
   },
+  "scoreConflictChip": "Conflitto",
+  "@scoreConflictChip": {
+    "description": "Indicator chip on a score row that has a participant entry the director's score won over, not yet acknowledged."
+  },
+  "scoreConflictTooltip": "Un pilota o un aiutante ha inserito un punteggio diverso per questo volo. Il suo prevale. Controllalo in Conflitti di inserimento.",
+  "@scoreConflictTooltip": {
+    "description": "Tooltip of the Conflict chip."
+  },
   "@scoreCumulativePenaltyTitle": {
     "description": "Title of the cumulative penalty card."
   },
@@ -8460,6 +8468,27 @@
   "scoreFixToSave": "Correggi per salvare",
   "@scoreFixToSave": {
     "description": "Red line under the status chip of a row the director left with a mistake that blocks saving it."
+  },
+  "scoreEnteredAt": "Inserito {time}",
+  "@scoreEnteredAt": {
+    "description": "Line on a waiting score row when the service does not know who entered it.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreEnteredBy": "Inserito da {name} · {time}",
+  "@scoreEnteredBy": {
+    "description": "Line on a score row that waits for the director: who entered it and when.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
   },
   "scoreFlagLateLanding": "Atterraggio tardivo",
   "@scoreFlagLateLanding": {
@@ -10661,6 +10690,82 @@
   "syncBack": "Indietro",
   "@syncBack": {
     "description": "Button to cancel editing in the conflict dialog."
+  },
+  "submissionConflictAcknowledge": "Conferma",
+  "@submissionConflictAcknowledge": {
+    "description": "Button that marks a submission conflict as reviewed."
+  },
+  "submissionConflictAcknowledgeTooltip": "Segna come controllato. L'inserimento resta conservato nel registro.",
+  "@submissionConflictAcknowledgeTooltip": {
+    "description": "Tooltip of the Acknowledge button."
+  },
+  "submissionConflictTheirs": "Inserito da {name} · {time}: {values}",
+  "@submissionConflictTheirs": {
+    "description": "Line of a submission conflict with the participant's kept value.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "submissionConflictTheirsUnknown": "Inserimento di pilota o aiutante · {time}: {values}",
+  "@submissionConflictTheirsUnknown": {
+    "description": "Line of a submission conflict when the service does not know who entered it.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "submissionConflictWhere": "{pilot} · Round {round}, gruppo {group}",
+  "@submissionConflictWhere": {
+    "description": "Heading of one entry of the submission conflicts card.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "submissionConflictYours": "Il tuo punteggio: {values}",
+  "@submissionConflictYours": {
+    "description": "Line of a submission conflict with the value that stands.",
+    "placeholders": {
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "submissionConflictsIntro": "Un pilota o un aiutante ha inserito per questi voli un punteggio diverso dal tuo. Il tuo prevale. Conferma ciascuno dopo averlo controllato; resta conservato nel registro.",
+  "@submissionConflictsIntro": {
+    "description": "Explanation under the title of the submission conflicts card."
+  },
+  "submissionConflictsLoadFailed": "Non è stato possibile leggere i conflitti di inserimento.",
+  "@submissionConflictsLoadFailed": {
+    "description": "Message on the Scoring page when the submission conflicts could not be loaded."
+  },
+  "submissionConflictsTitle": "Conflitti di inserimento ({count})",
+  "@submissionConflictsTitle": {
+    "description": "Title of the Scoring page card that lists pilot entries the director's score won over.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "@syncChecking": {
     "description": "Loading text in the sync details card."
