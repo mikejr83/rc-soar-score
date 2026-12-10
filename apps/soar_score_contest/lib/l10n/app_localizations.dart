@@ -15566,6 +15566,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Have a list of pilots? Import them from a CSV file.'**
   String get participantsEmptyImportHint;
+
+  /// Offer on the finished CSV pilot import to look the imported pilots up in the pilot directory.
+  ///
+  /// In en, this message translates to:
+  /// **'Some of these pilots may already have an RC Soar Score account. You can look for them in the pilot directory and link them. Only pilots who chose to be listed are found.'**
+  String get pilotAccountsOffer;
+
+  /// Button that looks the imported pilots up in the pilot directory.
+  ///
+  /// In en, this message translates to:
+  /// **'Find pilot accounts'**
+  String get pilotAccountsFindButton;
+
+  /// Shown while the imported pilots are looked up in the pilot directory.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking in the pilot directory…'**
+  String get pilotAccountsSearching;
+
+  /// Shown while the chosen pilot accounts are linked.
+  ///
+  /// In en, this message translates to:
+  /// **'Linking pilot accounts…'**
+  String get pilotAccountsLinking;
+
+  /// Shown when the directory search found no pilot account for the imported pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'No listed pilot account matched.'**
+  String get pilotAccountsNoneFound;
+
+  /// Heading above the pilot accounts the directory search found.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot accounts found: {count}'**
+  String pilotAccountsFoundHeading(int count);
+
+  /// Explains what linking a found pilot account does.
+  ///
+  /// In en, this message translates to:
+  /// **'Linking connects the pilot’s account to your pilot entry. Your pilot’s details are not changed.'**
+  String get pilotAccountsFoundHint;
+
+  /// Button that links the chosen pilot accounts; count is how many are ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Link {count} selected'**
+  String pilotAccountsLinkButton(int count);
+
+  /// Result after linking pilot accounts; count is how many were linked.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked: {count}.'**
+  String pilotAccountsLinked(int count);
+
+  /// Result after linking pilot accounts; count is how many failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not link: {count}. They may no longer be listed. You can try again.'**
+  String pilotAccountsLinkFailed(int count);
+
+  /// Shown when the server refuses more directory requests; count is how many pilots are left.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests for now. Not done yet: {count}. Try again in a few minutes.'**
+  String pilotAccountsRateLimited(int count);
+
+  /// Shown when some imported pilots were not looked up because the directory failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked yet: {count}.'**
+  String pilotAccountsNotChecked(int count);
+
+  /// Button that continues a directory search that stopped early.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the rest'**
+  String get pilotAccountsCheckRest;
+
+  /// Note on pilots the directory search did not look up.
+  ///
+  /// In en, this message translates to:
+  /// **'Not looked up: {count} (no email, FAI number or national ID, or already linked).'**
+  String pilotAccountsSkipped(int count);
+
+  /// Shown when the pilot directory could not be reached.
+  ///
+  /// In en, this message translates to:
+  /// **'The pilot directory could not be reached. Try again later.'**
+  String get pilotAccountsUnavailable;
 }
 
 class _AppLocalizationsDelegate

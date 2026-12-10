@@ -43,3 +43,28 @@ produces a "maybe the same person" that you decide on. A pilot who appears
 twice in the file is flagged. Updating a participant never changes a name or
 the detail it was matched on, a value in the file replaces the stored one, and
 a blank never clears anything. Importing the same file again changes nothing.
+
+## Finding pilot accounts (optional)
+
+When you are signed in and online, the finished import offers **Find pilot
+accounts**. Nothing is looked up until you press it.
+
+- It asks the pilot directory about each pilot just added or updated that has
+  an email, FAI number or national ID, and is not already linked. The
+  directory only answers for pilots who chose **Let contest directors find
+  me**, and only for an exact email, FAI number or national ID. A pilot who is
+  not listed looks exactly like a pilot with no account, so you never learn
+  that an account exists unless its pilot made it findable.
+- A listed pilot counts as the same person only when their full name is also
+  the same. If two listed pilots fit one row, or one listed pilot fits two
+  rows, none of them is offered.
+- You choose which accounts to link; they start ticked. Linking connects the
+  pilot's account to your pilot entry. It does not change your entry. If the
+  pilot later changes their details, you are offered the new details the usual
+  way.
+- The directory limits how many lookups one account can make (60 every ten
+  minutes). A file near the 200 pilot limit can reach it. The step then stops,
+  says how many pilots are left, and **Check the rest** continues a few
+  minutes later.
+- Offline or signed out, the step does not appear. You can still find pilots
+  one at a time from the participant editor.

@@ -10410,4 +10410,67 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get participantsEmptyImportHint =>
       'Hai un elenco di piloti? Importalo da un file CSV.';
+
+  @override
+  String get pilotAccountsOffer =>
+      'Alcuni di questi piloti potrebbero già avere un account RC Soar Score. Puoi cercarli nell’elenco dei piloti e collegarli. Vengono trovati solo i piloti che hanno scelto di essere elencati.';
+
+  @override
+  String get pilotAccountsFindButton => 'Cerca account dei piloti';
+
+  @override
+  String get pilotAccountsSearching => 'Ricerca nell’elenco dei piloti…';
+
+  @override
+  String get pilotAccountsLinking => 'Collegamento degli account dei piloti…';
+
+  @override
+  String get pilotAccountsNoneFound =>
+      'Nessun account di pilota elencato corrisponde.';
+
+  @override
+  String pilotAccountsFoundHeading(int count) {
+    return 'Account di piloti trovati: $count';
+  }
+
+  @override
+  String get pilotAccountsFoundHint =>
+      'Il collegamento unisce l’account del pilota alla tua scheda pilota. I dati del tuo pilota non cambiano.';
+
+  @override
+  String pilotAccountsLinkButton(int count) {
+    return 'Collega $count selezionati';
+  }
+
+  @override
+  String pilotAccountsLinked(int count) {
+    return 'Collegati: $count.';
+  }
+
+  @override
+  String pilotAccountsLinkFailed(int count) {
+    return 'Impossibile collegare: $count. Potrebbero non essere più elencati. Puoi riprovare.';
+  }
+
+  @override
+  String pilotAccountsRateLimited(int count) {
+    return 'Troppe richieste per ora. Ancora da fare: $count. Riprova tra qualche minuto.';
+  }
+
+  @override
+  String pilotAccountsNotChecked(int count) {
+    return 'Non ancora controllati: $count.';
+  }
+
+  @override
+  String get pilotAccountsCheckRest => 'Controlla il resto';
+
+  @override
+  String pilotAccountsSkipped(int count) {
+    return 'Non cercati: $count (senza email, numero FAI o ID nazionale, oppure già collegati).';
+  }
+
+  @override
+  String get pilotAccountsUnavailable =>
+      'Impossibile raggiungere l’elenco dei piloti. Riprova più tardi.';
 }

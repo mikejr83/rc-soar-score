@@ -10446,4 +10446,67 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get participantsEmptyImportHint =>
       'Vous avez une liste de pilotes ? Importez-la depuis un fichier CSV.';
+
+  @override
+  String get pilotAccountsOffer =>
+      'Certains de ces pilotes ont peut-être déjà un compte RC Soar Score. Vous pouvez les chercher dans l’annuaire des pilotes et les lier. Seuls les pilotes qui ont choisi d’y figurer sont trouvés.';
+
+  @override
+  String get pilotAccountsFindButton => 'Chercher des comptes de pilotes';
+
+  @override
+  String get pilotAccountsSearching => 'Recherche dans l’annuaire des pilotes…';
+
+  @override
+  String get pilotAccountsLinking => 'Liaison des comptes de pilotes…';
+
+  @override
+  String get pilotAccountsNoneFound =>
+      'Aucun compte de pilote répertorié ne correspond.';
+
+  @override
+  String pilotAccountsFoundHeading(int count) {
+    return 'Comptes de pilotes trouvés : $count';
+  }
+
+  @override
+  String get pilotAccountsFoundHint =>
+      'La liaison relie le compte du pilote à votre fiche de pilote. Les informations de votre pilote ne sont pas modifiées.';
+
+  @override
+  String pilotAccountsLinkButton(int count) {
+    return 'Lier $count sélectionnés';
+  }
+
+  @override
+  String pilotAccountsLinked(int count) {
+    return 'Liés : $count.';
+  }
+
+  @override
+  String pilotAccountsLinkFailed(int count) {
+    return 'Liaison impossible : $count. Ils ne sont peut-être plus répertoriés. Vous pouvez réessayer.';
+  }
+
+  @override
+  String pilotAccountsRateLimited(int count) {
+    return 'Trop de requêtes pour le moment. Restants : $count. Réessayez dans quelques minutes.';
+  }
+
+  @override
+  String pilotAccountsNotChecked(int count) {
+    return 'Pas encore vérifiés : $count.';
+  }
+
+  @override
+  String get pilotAccountsCheckRest => 'Vérifier le reste';
+
+  @override
+  String pilotAccountsSkipped(int count) {
+    return 'Non recherchés : $count (sans e-mail, numéro FAI ni identifiant national, ou déjà liés).';
+  }
+
+  @override
+  String get pilotAccountsUnavailable =>
+      'L’annuaire des pilotes est inaccessible. Réessayez plus tard.';
 }

@@ -2,7 +2,7 @@ import 'package:soar_score_core/soar_score_core.dart'
     show Account, AccountKind, Id, ParticipantDirectoryEntry;
 import 'package:soar_score_data/soar_score_data.dart' show Repository;
 
-/// The two directory pilots the directory updates journeys exercise (#651):
+/// The directory pilots the directory updates journeys exercise (#651):
 /// listed entries owned by registered accounts, seeded only for the native
 /// profile with `--publishing`, where the directory tables exist.
 ///
@@ -30,7 +30,21 @@ const e2eDirectoryPilotB = (
   country: 'US',
 );
 
-/// Creates the two registered pilots and their listed directory entries,
+/// The pilot the CSV pilot import's "Find pilot accounts" step finds by its
+/// email (#1154). The journey's CSV file lists them, so nothing else adds
+/// them to the director's pilot list.
+const e2eDirectoryPilotC = (
+  email: 'iris.lund@example.com',
+  first: 'Iris',
+  last: 'Lund',
+  club: 'Pine Ridge Soaring',
+  fai: 'FAI-5120934',
+  city: 'Salida',
+  state: 'CO',
+  country: 'US',
+);
+
+/// Creates the registered pilots and their listed directory entries,
 /// and answers each entry's id under its `pilot` key, for the
 /// `POST /__e2e/directory-update` hook.
 Future<Map<String, Id>> seedE2eDirectoryPilots(Repository repository) async {
@@ -97,6 +111,16 @@ Future<Map<String, Id>> seedE2eDirectoryPilots(Repository repository) async {
       city: e2eDirectoryPilotB.city,
       state: e2eDirectoryPilotB.state,
       country: e2eDirectoryPilotB.country,
+    ),
+    'c': await pilot(
+      email: e2eDirectoryPilotC.email,
+      first: e2eDirectoryPilotC.first,
+      last: e2eDirectoryPilotC.last,
+      club: e2eDirectoryPilotC.club,
+      fai: e2eDirectoryPilotC.fai,
+      city: e2eDirectoryPilotC.city,
+      state: e2eDirectoryPilotC.state,
+      country: e2eDirectoryPilotC.country,
     ),
   };
 }

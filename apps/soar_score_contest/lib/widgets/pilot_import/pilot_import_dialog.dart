@@ -4,8 +4,10 @@ import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../api_client_provider.dart';
 import '../../l10n/app_localizations.dart';
+import '../../services/pilot_import/pilot_account_finder.dart';
 import '../../services/pilot_import/pilot_import.dart';
 import '../api_error_text.dart';
+import '../participants/directory_source.dart';
 import '../settings/about_setting.dart'
     show AboutSetting, ExternalLinkOpener, openInBrowser;
 
@@ -44,10 +46,18 @@ Future<bool> importPilots(
       },
     );
   }
+  final accounts = source == PilotImportSource.csv
+      ? directoryUpdatesOf(context)
+      : null;
   final changed = await showDialog<bool>(
     context: context,
     barrierDismissible: false,
-    builder: (_) => PilotImportDialog(controller: controller),
+    builder: (_) => PilotImportDialog(
+      controller: controller,
+      // The directory step is for a CSV import of a signed-in director who
+      // is online.
+      accountFinder: accounts == null ? null : PilotAccountFinder(accounts),
+    ),
   );
   controller.dispose();
   return changed ?? false;
@@ -59,9 +69,14 @@ class PilotImportDialog extends StatefulWidget {
     super.key,
     required this.controller,
     this.opener = openInBrowser,
+    this.accountFinder,
   });
 
   final PilotImportController controller;
+
+  /// Finds pilot accounts for the pilots a CSV import saved, or null when
+  /// the director cannot use the directory (signed out or offline).
+  final PilotAccountFinder? accountFinder;
 
   /// Opens the schema and template links; replaced in tests.
   final ExternalLinkOpener opener;
@@ -72,6 +87,32 @@ class PilotImportDialog extends StatefulWidget {
 
 class _PilotImportDialogState extends State<PilotImportDialog> {
   PilotImportController get _c => widget.controller;
+
+  PilotAccountStep? _accounts;
+
+  /// The "Find pilot accounts" step, made once the import is saved.
+  PilotAccountStep? get _accountStep {
+    final finder = widget.accountFinder;
+    final outcome = _c.outcome;
+    if (_accounts != null || finder == null || outcome == null) {
+      return _accounts;
+    }
+    final step = PilotAccountStep(
+      finder: finder,
+      profiles: [...outcome.added, ...outcome.updated],
+    );
+    if (!step.offered) return null;
+    step.addListener(() {
+      if (mounted) setState(() {});
+    });
+    return _accounts = step;
+  }
+
+  @override
+  void dispose() {
+    _accounts?.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -180,7 +221,8 @@ class _PilotImportDialogState extends State<PilotImportDialog> {
 
   Widget _done(AppLocalizations l10n) {
     final o = _c.outcome!;
-    return Text(
+    final accounts = _accountStep;
+    final result = Text(
       l10n.pilotImportDone(
         o.added.length,
         o.updated.length,
@@ -188,6 +230,16 @@ class _PilotImportDialogState extends State<PilotImportDialog> {
         o.skipped,
       ),
       key: const ValueKey('pilot-import-result'),
+    );
+    if (accounts == null) return result;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        result,
+        const SizedBox(height: 16),
+        PilotAccountsPanel(step: accounts),
+      ],
     );
   }
 
@@ -250,10 +302,12 @@ class _PilotImportDialogState extends State<PilotImportDialog> {
           ),
         ];
       case PilotImportStep.done:
+        final accounts = _accounts;
         return [
           FilledButton(
             key: const ValueKey('pilot-import-done'),
-            onPressed: close,
+            // A request to the directory finishes first.
+            onPressed: accounts != null && accounts.busy ? null : close,
             child: Text(l10n.pilotImportDoneButton),
           ),
         ];
@@ -679,4 +733,146 @@ class _MaybeRow extends StatelessWidget {
 
   static String _name(ParticipantProfile? p) =>
       p == null ? '?' : '${p.firstName} ${p.lastName}';
+}
+
+/// The optional "Find pilot accounts" step on the done screen of a CSV
+/// import: an offer, the accounts found with a choice each, and the outcome
+/// of linking them.
+class PilotAccountsPanel extends StatelessWidget {
+  const PilotAccountsPanel({super.key, required this.step});
+
+  final PilotAccountStep step;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: step,
+    builder: (context, _) {
+      final l10n = AppLocalizations.of(context);
+      return Column(
+        key: const ValueKey('pilot-accounts'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: switch (step.stage) {
+          PilotAccountStage.offer => [
+            Text(l10n.pilotAccountsOffer),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              key: const ValueKey('pilot-accounts-find'),
+              onPressed: step.search,
+              icon: const Icon(Icons.person_search_outlined, size: 18),
+              label: Text(l10n.pilotAccountsFindButton),
+            ),
+          ],
+          PilotAccountStage.searching => [_busy(l10n.pilotAccountsSearching)],
+          PilotAccountStage.linking => [_busy(l10n.pilotAccountsLinking)],
+          PilotAccountStage.found ||
+          PilotAccountStage.linked => _found(context, l10n),
+        },
+      );
+    },
+  );
+
+  static Widget _busy(String label) => Row(
+    children: [
+      const SizedBox(
+        width: 20,
+        height: 20,
+        child: CircularProgressIndicator(strokeWidth: 3),
+      ),
+      const SizedBox(width: 12),
+      Expanded(child: Text(label)),
+    ],
+  );
+
+  List<Widget> _found(BuildContext context, AppLocalizations l10n) {
+    final small = Theme.of(context).textTheme.bodySmall;
+    final error = TextStyle(color: Theme.of(context).colorScheme.error);
+    final result = step.linkResult;
+    final matches = step.matches;
+    return [
+      if (result != null && result.linked.isNotEmpty)
+        Text(
+          l10n.pilotAccountsLinked(result.linked.length),
+          key: const ValueKey('pilot-accounts-linked'),
+        ),
+      if (result != null && result.failed.isNotEmpty)
+        Text(
+          l10n.pilotAccountsLinkFailed(result.failed.length),
+          key: const ValueKey('pilot-accounts-link-failed'),
+          style: error,
+        ),
+      if (result != null && result.notTried.isNotEmpty)
+        Text(
+          l10n.pilotAccountsRateLimited(result.notTried.length),
+          key: const ValueKey('pilot-accounts-link-limited'),
+          style: error,
+        ),
+      if (step.unavailable)
+        Text(
+          l10n.pilotAccountsUnavailable,
+          key: const ValueKey('pilot-accounts-unavailable'),
+          style: error,
+        )
+      else if (matches.isEmpty && (result == null || result.linked.isEmpty))
+        Text(
+          l10n.pilotAccountsNoneFound,
+          key: const ValueKey('pilot-accounts-none'),
+        ),
+      if (matches.isNotEmpty) ...[
+        Text(
+          l10n.pilotAccountsFoundHeading(matches.length),
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+        Text(l10n.pilotAccountsFoundHint, style: small),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: 260),
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              for (final m in matches)
+                CheckboxListTile(
+                  key: ValueKey('pilot-accounts-row-${m.profile.id.value}'),
+                  controlAffinity: ListTileControlAffinity.leading,
+                  dense: true,
+                  value: step.isChosen(m),
+                  onChanged: (v) => step.choose(m, chosen: v == true),
+                  title: Text('${m.profile.firstName} ${m.profile.lastName}'),
+                  subtitle: Text(
+                    [
+                      ?m.entry.club,
+                      ?m.entry.city,
+                      ?m.entry.country,
+                    ].where((s) => s.isNotEmpty).join(' · '),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        FilledButton(
+          key: const ValueKey('pilot-accounts-link'),
+          onPressed: step.chosenCount == 0 ? null : step.link,
+          child: Text(l10n.pilotAccountsLinkButton(step.chosenCount)),
+        ),
+      ],
+      if (step.skipped > 0)
+        Text(
+          l10n.pilotAccountsSkipped(step.skipped),
+          key: const ValueKey('pilot-accounts-skipped'),
+          style: small,
+        ),
+      if (step.notChecked > 0) ...[
+        Text(
+          step.rateLimited
+              ? l10n.pilotAccountsRateLimited(step.notChecked)
+              : l10n.pilotAccountsNotChecked(step.notChecked),
+          key: const ValueKey('pilot-accounts-not-checked'),
+          style: error,
+        ),
+        TextButton(
+          key: const ValueKey('pilot-accounts-check-rest'),
+          onPressed: step.search,
+          child: Text(l10n.pilotAccountsCheckRest),
+        ),
+      ],
+    ];
+  }
 }

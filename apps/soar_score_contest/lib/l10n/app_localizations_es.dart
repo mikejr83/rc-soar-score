@@ -10417,4 +10417,67 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get participantsEmptyImportHint =>
       '¿Tiene una lista de pilotos? Impórtela desde un archivo CSV.';
+
+  @override
+  String get pilotAccountsOffer =>
+      'Es posible que algunos de estos pilotos ya tengan una cuenta de RC Soar Score. Puede buscarlos en el directorio de pilotos y vincularlos. Solo se encuentran los pilotos que eligieron aparecer en la lista.';
+
+  @override
+  String get pilotAccountsFindButton => 'Buscar cuentas de pilotos';
+
+  @override
+  String get pilotAccountsSearching => 'Buscando en el directorio de pilotos…';
+
+  @override
+  String get pilotAccountsLinking => 'Vinculando cuentas de pilotos…';
+
+  @override
+  String get pilotAccountsNoneFound =>
+      'Ninguna cuenta de piloto de la lista coincide.';
+
+  @override
+  String pilotAccountsFoundHeading(int count) {
+    return 'Cuentas de pilotos encontradas: $count';
+  }
+
+  @override
+  String get pilotAccountsFoundHint =>
+      'Al vincular, la cuenta del piloto se conecta con su ficha de piloto. Los datos de su piloto no cambian.';
+
+  @override
+  String pilotAccountsLinkButton(int count) {
+    return 'Vincular $count seleccionados';
+  }
+
+  @override
+  String pilotAccountsLinked(int count) {
+    return 'Vinculados: $count.';
+  }
+
+  @override
+  String pilotAccountsLinkFailed(int count) {
+    return 'No se pudo vincular: $count. Puede que ya no figuren en la lista. Puede intentarlo de nuevo.';
+  }
+
+  @override
+  String pilotAccountsRateLimited(int count) {
+    return 'Demasiadas solicitudes por ahora. Pendientes: $count. Inténtelo de nuevo en unos minutos.';
+  }
+
+  @override
+  String pilotAccountsNotChecked(int count) {
+    return 'Aún sin comprobar: $count.';
+  }
+
+  @override
+  String get pilotAccountsCheckRest => 'Comprobar el resto';
+
+  @override
+  String pilotAccountsSkipped(int count) {
+    return 'Sin buscar: $count (sin correo, número FAI ni ID nacional, o ya vinculados).';
+  }
+
+  @override
+  String get pilotAccountsUnavailable =>
+      'No se pudo acceder al directorio de pilotos. Inténtelo de nuevo más tarde.';
 }

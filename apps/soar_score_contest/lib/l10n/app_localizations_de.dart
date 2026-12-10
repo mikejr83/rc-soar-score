@@ -10434,4 +10434,68 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get participantsEmptyImportHint =>
       'Haben Sie eine Pilotenliste? Importieren Sie sie aus einer CSV-Datei.';
+
+  @override
+  String get pilotAccountsOffer =>
+      'Einige dieser Piloten haben vielleicht schon ein RC-Soar-Score-Konto. Sie können sie im Pilotenverzeichnis suchen und verknüpfen. Es werden nur Piloten gefunden, die sich haben auflisten lassen.';
+
+  @override
+  String get pilotAccountsFindButton => 'Pilotenkonten suchen';
+
+  @override
+  String get pilotAccountsSearching =>
+      'Das Pilotenverzeichnis wird durchsucht …';
+
+  @override
+  String get pilotAccountsLinking => 'Pilotenkonten werden verknüpft …';
+
+  @override
+  String get pilotAccountsNoneFound =>
+      'Es wurde kein aufgelistetes Pilotenkonto gefunden.';
+
+  @override
+  String pilotAccountsFoundHeading(int count) {
+    return 'Gefundene Pilotenkonten: $count';
+  }
+
+  @override
+  String get pilotAccountsFoundHint =>
+      'Beim Verknüpfen wird das Konto des Piloten mit Ihrem Piloteneintrag verbunden. Die Angaben Ihres Piloten werden nicht geändert.';
+
+  @override
+  String pilotAccountsLinkButton(int count) {
+    return '$count ausgewählte verknüpfen';
+  }
+
+  @override
+  String pilotAccountsLinked(int count) {
+    return 'Verknüpft: $count.';
+  }
+
+  @override
+  String pilotAccountsLinkFailed(int count) {
+    return 'Nicht verknüpft: $count. Möglicherweise sind sie nicht mehr aufgelistet. Sie können es erneut versuchen.';
+  }
+
+  @override
+  String pilotAccountsRateLimited(int count) {
+    return 'Vorerst zu viele Anfragen. Noch nicht erledigt: $count. Versuchen Sie es in einigen Minuten erneut.';
+  }
+
+  @override
+  String pilotAccountsNotChecked(int count) {
+    return 'Noch nicht geprüft: $count.';
+  }
+
+  @override
+  String get pilotAccountsCheckRest => 'Den Rest prüfen';
+
+  @override
+  String pilotAccountsSkipped(int count) {
+    return 'Nicht gesucht: $count (keine E-Mail, FAI-Nummer oder nationale ID, oder bereits verknüpft).';
+  }
+
+  @override
+  String get pilotAccountsUnavailable =>
+      'Das Pilotenverzeichnis ist nicht erreichbar. Versuchen Sie es später erneut.';
 }

@@ -14894,5 +14894,190 @@
       "fr": "Vous avez une liste de pilotes ? Importez-la depuis un fichier CSV.",
       "it": "Hai un elenco di piloti? Importalo da un file CSV."
     }
+  },
+  "pilotAccountsOffer": "Some of these pilots may already have an RC Soar Score account. You can look for them in the pilot directory and link them. Only pilots who chose to be listed are found.",
+  "@pilotAccountsOffer": {
+    "description": "Offer on the finished CSV pilot import to look the imported pilots up in the pilot directory.",
+    "x-translations": {
+      "de": "Einige dieser Piloten haben vielleicht schon ein RC-Soar-Score-Konto. Sie können sie im Pilotenverzeichnis suchen und verknüpfen. Es werden nur Piloten gefunden, die sich haben auflisten lassen.",
+      "es": "Es posible que algunos de estos pilotos ya tengan una cuenta de RC Soar Score. Puede buscarlos en el directorio de pilotos y vincularlos. Solo se encuentran los pilotos que eligieron aparecer en la lista.",
+      "fr": "Certains de ces pilotes ont peut-être déjà un compte RC Soar Score. Vous pouvez les chercher dans l’annuaire des pilotes et les lier. Seuls les pilotes qui ont choisi d’y figurer sont trouvés.",
+      "it": "Alcuni di questi piloti potrebbero già avere un account RC Soar Score. Puoi cercarli nell’elenco dei piloti e collegarli. Vengono trovati solo i piloti che hanno scelto di essere elencati."
+    }
+  },
+  "pilotAccountsFindButton": "Find pilot accounts",
+  "@pilotAccountsFindButton": {
+    "description": "Button that looks the imported pilots up in the pilot directory.",
+    "x-translations": {
+      "de": "Pilotenkonten suchen",
+      "es": "Buscar cuentas de pilotos",
+      "fr": "Chercher des comptes de pilotes",
+      "it": "Cerca account dei piloti"
+    }
+  },
+  "pilotAccountsSearching": "Looking in the pilot directory…",
+  "@pilotAccountsSearching": {
+    "description": "Shown while the imported pilots are looked up in the pilot directory.",
+    "x-translations": {
+      "de": "Das Pilotenverzeichnis wird durchsucht …",
+      "es": "Buscando en el directorio de pilotos…",
+      "fr": "Recherche dans l’annuaire des pilotes…",
+      "it": "Ricerca nell’elenco dei piloti…"
+    }
+  },
+  "pilotAccountsLinking": "Linking pilot accounts…",
+  "@pilotAccountsLinking": {
+    "description": "Shown while the chosen pilot accounts are linked.",
+    "x-translations": {
+      "de": "Pilotenkonten werden verknüpft …",
+      "es": "Vinculando cuentas de pilotos…",
+      "fr": "Liaison des comptes de pilotes…",
+      "it": "Collegamento degli account dei piloti…"
+    }
+  },
+  "pilotAccountsNoneFound": "No listed pilot account matched.",
+  "@pilotAccountsNoneFound": {
+    "description": "Shown when the directory search found no pilot account for the imported pilots.",
+    "x-translations": {
+      "de": "Es wurde kein aufgelistetes Pilotenkonto gefunden.",
+      "es": "Ninguna cuenta de piloto de la lista coincide.",
+      "fr": "Aucun compte de pilote répertorié ne correspond.",
+      "it": "Nessun account di pilota elencato corrisponde."
+    }
+  },
+  "pilotAccountsFoundHeading": "Pilot accounts found: {count}",
+  "@pilotAccountsFoundHeading": {
+    "description": "Heading above the pilot accounts the directory search found.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Gefundene Pilotenkonten: {count}",
+      "es": "Cuentas de pilotos encontradas: {count}",
+      "fr": "Comptes de pilotes trouvés : {count}",
+      "it": "Account di piloti trovati: {count}"
+    }
+  },
+  "pilotAccountsFoundHint": "Linking connects the pilot’s account to your pilot entry. Your pilot’s details are not changed.",
+  "@pilotAccountsFoundHint": {
+    "description": "Explains what linking a found pilot account does.",
+    "x-translations": {
+      "de": "Beim Verknüpfen wird das Konto des Piloten mit Ihrem Piloteneintrag verbunden. Die Angaben Ihres Piloten werden nicht geändert.",
+      "es": "Al vincular, la cuenta del piloto se conecta con su ficha de piloto. Los datos de su piloto no cambian.",
+      "fr": "La liaison relie le compte du pilote à votre fiche de pilote. Les informations de votre pilote ne sont pas modifiées.",
+      "it": "Il collegamento unisce l’account del pilota alla tua scheda pilota. I dati del tuo pilota non cambiano."
+    }
+  },
+  "pilotAccountsLinkButton": "Link {count} selected",
+  "@pilotAccountsLinkButton": {
+    "description": "Button that links the chosen pilot accounts; count is how many are ticked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "{count} ausgewählte verknüpfen",
+      "es": "Vincular {count} seleccionados",
+      "fr": "Lier {count} sélectionnés",
+      "it": "Collega {count} selezionati"
+    }
+  },
+  "pilotAccountsLinked": "Linked: {count}.",
+  "@pilotAccountsLinked": {
+    "description": "Result after linking pilot accounts; count is how many were linked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Verknüpft: {count}.",
+      "es": "Vinculados: {count}.",
+      "fr": "Liés : {count}.",
+      "it": "Collegati: {count}."
+    }
+  },
+  "pilotAccountsLinkFailed": "Could not link: {count}. They may no longer be listed. You can try again.",
+  "@pilotAccountsLinkFailed": {
+    "description": "Result after linking pilot accounts; count is how many failed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Nicht verknüpft: {count}. Möglicherweise sind sie nicht mehr aufgelistet. Sie können es erneut versuchen.",
+      "es": "No se pudo vincular: {count}. Puede que ya no figuren en la lista. Puede intentarlo de nuevo.",
+      "fr": "Liaison impossible : {count}. Ils ne sont peut-être plus répertoriés. Vous pouvez réessayer.",
+      "it": "Impossibile collegare: {count}. Potrebbero non essere più elencati. Puoi riprovare."
+    }
+  },
+  "pilotAccountsRateLimited": "Too many requests for now. Not done yet: {count}. Try again in a few minutes.",
+  "@pilotAccountsRateLimited": {
+    "description": "Shown when the server refuses more directory requests; count is how many pilots are left.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Vorerst zu viele Anfragen. Noch nicht erledigt: {count}. Versuchen Sie es in einigen Minuten erneut.",
+      "es": "Demasiadas solicitudes por ahora. Pendientes: {count}. Inténtelo de nuevo en unos minutos.",
+      "fr": "Trop de requêtes pour le moment. Restants : {count}. Réessayez dans quelques minutes.",
+      "it": "Troppe richieste per ora. Ancora da fare: {count}. Riprova tra qualche minuto."
+    }
+  },
+  "pilotAccountsNotChecked": "Not checked yet: {count}.",
+  "@pilotAccountsNotChecked": {
+    "description": "Shown when some imported pilots were not looked up because the directory failed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Noch nicht geprüft: {count}.",
+      "es": "Aún sin comprobar: {count}.",
+      "fr": "Pas encore vérifiés : {count}.",
+      "it": "Non ancora controllati: {count}."
+    }
+  },
+  "pilotAccountsCheckRest": "Check the rest",
+  "@pilotAccountsCheckRest": {
+    "description": "Button that continues a directory search that stopped early.",
+    "x-translations": {
+      "de": "Den Rest prüfen",
+      "es": "Comprobar el resto",
+      "fr": "Vérifier le reste",
+      "it": "Controlla il resto"
+    }
+  },
+  "pilotAccountsSkipped": "Not looked up: {count} (no email, FAI number or national ID, or already linked).",
+  "@pilotAccountsSkipped": {
+    "description": "Note on pilots the directory search did not look up.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Nicht gesucht: {count} (keine E-Mail, FAI-Nummer oder nationale ID, oder bereits verknüpft).",
+      "es": "Sin buscar: {count} (sin correo, número FAI ni ID nacional, o ya vinculados).",
+      "fr": "Non recherchés : {count} (sans e-mail, numéro FAI ni identifiant national, ou déjà liés).",
+      "it": "Non cercati: {count} (senza email, numero FAI o ID nazionale, oppure già collegati)."
+    }
+  },
+  "pilotAccountsUnavailable": "The pilot directory could not be reached. Try again later.",
+  "@pilotAccountsUnavailable": {
+    "description": "Shown when the pilot directory could not be reached.",
+    "x-translations": {
+      "de": "Das Pilotenverzeichnis ist nicht erreichbar. Versuchen Sie es später erneut.",
+      "es": "No se pudo acceder al directorio de pilotos. Inténtelo de nuevo más tarde.",
+      "fr": "L’annuaire des pilotes est inaccessible. Réessayez plus tard.",
+      "it": "Impossibile raggiungere l’elenco dei piloti. Riprova più tardi."
+    }
   }
 }

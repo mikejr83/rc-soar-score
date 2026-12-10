@@ -10307,4 +10307,66 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get participantsEmptyImportHint =>
       'Have a list of pilots? Import them from a CSV file.';
+
+  @override
+  String get pilotAccountsOffer =>
+      'Some of these pilots may already have an RC Soar Score account. You can look for them in the pilot directory and link them. Only pilots who chose to be listed are found.';
+
+  @override
+  String get pilotAccountsFindButton => 'Find pilot accounts';
+
+  @override
+  String get pilotAccountsSearching => 'Looking in the pilot directory…';
+
+  @override
+  String get pilotAccountsLinking => 'Linking pilot accounts…';
+
+  @override
+  String get pilotAccountsNoneFound => 'No listed pilot account matched.';
+
+  @override
+  String pilotAccountsFoundHeading(int count) {
+    return 'Pilot accounts found: $count';
+  }
+
+  @override
+  String get pilotAccountsFoundHint =>
+      'Linking connects the pilot’s account to your pilot entry. Your pilot’s details are not changed.';
+
+  @override
+  String pilotAccountsLinkButton(int count) {
+    return 'Link $count selected';
+  }
+
+  @override
+  String pilotAccountsLinked(int count) {
+    return 'Linked: $count.';
+  }
+
+  @override
+  String pilotAccountsLinkFailed(int count) {
+    return 'Could not link: $count. They may no longer be listed. You can try again.';
+  }
+
+  @override
+  String pilotAccountsRateLimited(int count) {
+    return 'Too many requests for now. Not done yet: $count. Try again in a few minutes.';
+  }
+
+  @override
+  String pilotAccountsNotChecked(int count) {
+    return 'Not checked yet: $count.';
+  }
+
+  @override
+  String get pilotAccountsCheckRest => 'Check the rest';
+
+  @override
+  String pilotAccountsSkipped(int count) {
+    return 'Not looked up: $count (no email, FAI number or national ID, or already linked).';
+  }
+
+  @override
+  String get pilotAccountsUnavailable =>
+      'The pilot directory could not be reached. Try again later.';
 }
