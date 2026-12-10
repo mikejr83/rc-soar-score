@@ -26,7 +26,9 @@ class PilotAccountSearch {
     this.unavailable = false,
   });
 
-  /// The pilots a listed account was found for, one account each.
+  /// The pilots a listed account was found for. An account can appear for
+  /// more than one pilot; [PilotAccountStep] withdraws those across all
+  /// searches of an import, since a rate limit can split them.
   final List<PilotAccountMatch> matches;
 
   /// The pilots left unchecked because the server refused more lookups
@@ -148,18 +150,9 @@ class PilotAccountFinder {
         }
       }
     }
-    // One account matched by two pilots says nothing about which is which.
-    final byEntry = <String, int>{};
-    for (final m in found) {
-      byEntry.update(m.entry.entryId.value, (n) => n + 1, ifAbsent: () => 1);
-    }
-    final matches = [
-      for (final m in found)
-        if (byEntry[m.entry.entryId.value] == 1) m,
-    ];
     final left = {...retry, ...todo.sublist(reached)};
     return PilotAccountSearch(
-      matches: matches,
+      matches: found,
       notChecked: [
         for (final p in todo)
           if (left.contains(p)) p,

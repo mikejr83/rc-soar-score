@@ -178,14 +178,6 @@ void main() {
     expect((await finder().search([pat])).matches, isEmpty);
   });
 
-  test('one account found for two pilots is offered for neither', () async {
-    final a = _pilot('Pat', 'Pilot', email: 'a@example.com');
-    final b = _pilot('Pat', 'Pilot', email: 'b@example.com');
-    byValue['a@example.com'] = [_listed(1, 'Pat', 'Pilot')];
-    byValue['b@example.com'] = [_listed(1, 'Pat', 'Pilot')];
-    expect((await finder().search([a, b])).matches, isEmpty);
-  });
-
   test(
     'pilots without a key or already known as linked are not asked',
     () async {
@@ -331,6 +323,41 @@ void main() {
         expect(step.matches.single.profile, b);
       },
     );
+
+    test('an account two pilots resolve to is offered for neither', () async {
+      final a = _pilot('Pat', 'Pilot', email: 'a@example.com');
+      final b = _pilot('Pat', 'Pilot', email: 'b@example.com');
+      byValue['a@example.com'] = [_listed(1, 'Pat', 'Pilot')];
+      byValue['b@example.com'] = [_listed(1, 'Pat', 'Pilot')];
+      final step = PilotAccountStep(finder: finder(), profiles: [a, b]);
+      addTearDown(step.dispose);
+      await step.search();
+      expect(step.matches, isEmpty);
+    });
+
+    // Three same-name pilots on one account, split by a rate limit after
+    // `first` lookups: 1 + 2 and 2 + 1.
+    for (final first in [1, 2]) {
+      test('three pilots on one account stay ambiguous across a split '
+          'of $first + ${3 - first}', () async {
+        final pilots = [
+          for (final c in ['a', 'b', 'c'])
+            _pilot('Pat', 'Pilot', email: '$c@example.com'),
+        ];
+        for (final p in pilots) {
+          byValue[p.email!] = [_listed(1, 'Pat', 'Pilot')];
+        }
+        final step = PilotAccountStep(finder: finder(), profiles: pilots);
+        addTearDown(step.dispose);
+        lookupsBeforeLimit = first;
+        await step.search();
+        expect(step.rateLimited, isTrue);
+        lookupsBeforeLimit = -1;
+        await step.search();
+        expect(step.matches, isEmpty);
+        expect(step.chosenCount, 0);
+      });
+    }
 
     test(
       'an account two pilots resolve to is withdrawn across searches',
