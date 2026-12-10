@@ -14221,5 +14221,100 @@
   "participantsEmptyImportHint": "Hai un elenco di piloti? Importalo da un file CSV.",
   "@participantsEmptyImportHint": {
     "description": "Hint under the empty participants list that points to the CSV pilot import."
+  },
+  "pilotAccountsOffer": "Alcuni di questi piloti potrebbero già avere un account RC Soar Score. Puoi cercarli nell’elenco dei piloti e collegarli. Vengono trovati solo i piloti che hanno scelto di essere elencati.",
+  "@pilotAccountsOffer": {
+    "description": "Offer on the finished CSV pilot import to look the imported pilots up in the pilot directory."
+  },
+  "pilotAccountsFindButton": "Cerca account dei piloti",
+  "@pilotAccountsFindButton": {
+    "description": "Button that looks the imported pilots up in the pilot directory."
+  },
+  "pilotAccountsSearching": "Ricerca nell’elenco dei piloti…",
+  "@pilotAccountsSearching": {
+    "description": "Shown while the imported pilots are looked up in the pilot directory."
+  },
+  "pilotAccountsLinking": "Collegamento degli account dei piloti…",
+  "@pilotAccountsLinking": {
+    "description": "Shown while the chosen pilot accounts are linked."
+  },
+  "pilotAccountsNoneFound": "Nessun account di pilota elencato corrisponde.",
+  "@pilotAccountsNoneFound": {
+    "description": "Shown when the directory search found no pilot account for the imported pilots."
+  },
+  "pilotAccountsFoundHeading": "Account di piloti trovati: {count}",
+  "@pilotAccountsFoundHeading": {
+    "description": "Heading above the pilot accounts the directory search found.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsFoundHint": "Il collegamento unisce l’account del pilota alla tua scheda pilota. I dati del tuo pilota non cambiano.",
+  "@pilotAccountsFoundHint": {
+    "description": "Explains what linking a found pilot account does."
+  },
+  "pilotAccountsLinkButton": "Collega {count} selezionati",
+  "@pilotAccountsLinkButton": {
+    "description": "Button that links the chosen pilot accounts; count is how many are ticked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsLinked": "Collegati: {count}.",
+  "@pilotAccountsLinked": {
+    "description": "Result after linking pilot accounts; count is how many were linked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsLinkFailed": "Impossibile collegare: {count}. Potrebbero non essere più elencati. Puoi riprovare.",
+  "@pilotAccountsLinkFailed": {
+    "description": "Result after linking pilot accounts; count is how many failed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsRateLimited": "Troppe richieste per ora. Ancora da fare: {count}. Riprova tra qualche minuto.",
+  "@pilotAccountsRateLimited": {
+    "description": "Shown when the server refuses more directory requests; count is how many pilots are left.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsNotChecked": "Non ancora controllati: {count}.",
+  "@pilotAccountsNotChecked": {
+    "description": "Shown when some imported pilots were not looked up because the directory failed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsCheckRest": "Controlla il resto",
+  "@pilotAccountsCheckRest": {
+    "description": "Button that continues a directory search that stopped early."
+  },
+  "pilotAccountsSkipped": "Non cercati: {count} (senza email, numero FAI o ID nazionale, oppure già collegati).",
+  "@pilotAccountsSkipped": {
+    "description": "Note on pilots the directory search did not look up.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsUnavailable": "Impossibile raggiungere l’elenco dei piloti. Riprova più tardi.",
+  "@pilotAccountsUnavailable": {
+    "description": "Shown when the pilot directory could not be reached."
   }
 }

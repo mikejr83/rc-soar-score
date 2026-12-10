@@ -88,6 +88,7 @@ class FakePilotImportStore implements PilotImportStore, PilotImportLinkStore {
               id: s.newProfileId,
               first: s.match.draft.firstName,
               last: s.match.draft.lastName,
+              email: s.match.draft.email,
             ),
           );
         case PilotImportChoice.update:

@@ -14221,5 +14221,100 @@
   "participantsEmptyImportHint": "¿Tiene una lista de pilotos? Impórtela desde un archivo CSV.",
   "@participantsEmptyImportHint": {
     "description": "Hint under the empty participants list that points to the CSV pilot import."
+  },
+  "pilotAccountsOffer": "Es posible que algunos de estos pilotos ya tengan una cuenta de RC Soar Score. Puede buscarlos en el directorio de pilotos y vincularlos. Solo se encuentran los pilotos que eligieron aparecer en la lista.",
+  "@pilotAccountsOffer": {
+    "description": "Offer on the finished CSV pilot import to look the imported pilots up in the pilot directory."
+  },
+  "pilotAccountsFindButton": "Buscar cuentas de pilotos",
+  "@pilotAccountsFindButton": {
+    "description": "Button that looks the imported pilots up in the pilot directory."
+  },
+  "pilotAccountsSearching": "Buscando en el directorio de pilotos…",
+  "@pilotAccountsSearching": {
+    "description": "Shown while the imported pilots are looked up in the pilot directory."
+  },
+  "pilotAccountsLinking": "Vinculando cuentas de pilotos…",
+  "@pilotAccountsLinking": {
+    "description": "Shown while the chosen pilot accounts are linked."
+  },
+  "pilotAccountsNoneFound": "Ninguna cuenta de piloto de la lista coincide.",
+  "@pilotAccountsNoneFound": {
+    "description": "Shown when the directory search found no pilot account for the imported pilots."
+  },
+  "pilotAccountsFoundHeading": "Cuentas de pilotos encontradas: {count}",
+  "@pilotAccountsFoundHeading": {
+    "description": "Heading above the pilot accounts the directory search found.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsFoundHint": "Al vincular, la cuenta del piloto se conecta con su ficha de piloto. Los datos de su piloto no cambian.",
+  "@pilotAccountsFoundHint": {
+    "description": "Explains what linking a found pilot account does."
+  },
+  "pilotAccountsLinkButton": "Vincular {count} seleccionados",
+  "@pilotAccountsLinkButton": {
+    "description": "Button that links the chosen pilot accounts; count is how many are ticked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsLinked": "Vinculados: {count}.",
+  "@pilotAccountsLinked": {
+    "description": "Result after linking pilot accounts; count is how many were linked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsLinkFailed": "No se pudo vincular: {count}. Puede que ya no figuren en la lista. Puede intentarlo de nuevo.",
+  "@pilotAccountsLinkFailed": {
+    "description": "Result after linking pilot accounts; count is how many failed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsRateLimited": "Demasiadas solicitudes por ahora. Pendientes: {count}. Inténtelo de nuevo en unos minutos.",
+  "@pilotAccountsRateLimited": {
+    "description": "Shown when the server refuses more directory requests; count is how many pilots are left.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsNotChecked": "Aún sin comprobar: {count}.",
+  "@pilotAccountsNotChecked": {
+    "description": "Shown when some imported pilots were not looked up because the directory failed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsCheckRest": "Comprobar el resto",
+  "@pilotAccountsCheckRest": {
+    "description": "Button that continues a directory search that stopped early."
+  },
+  "pilotAccountsSkipped": "Sin buscar: {count} (sin correo, número FAI ni ID nacional, o ya vinculados).",
+  "@pilotAccountsSkipped": {
+    "description": "Note on pilots the directory search did not look up.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsUnavailable": "No se pudo acceder al directorio de pilotos. Inténtelo de nuevo más tarde.",
+  "@pilotAccountsUnavailable": {
+    "description": "Shown when the pilot directory could not be reached."
   }
 }
