@@ -42,6 +42,7 @@ export 'dto/promote_score_request.dart';
 export 'dto/enter_scores_request.dart';
 export 'dto/health_dto.dart';
 export 'dto/import_gliderscore_request.dart';
+export 'dto/import_pilots_request.dart';
 export 'dto/local_account_claim_dto.dart';
 export 'dto/late_add_request.dart';
 export 'dto/matrix_revision_summary.dart';
