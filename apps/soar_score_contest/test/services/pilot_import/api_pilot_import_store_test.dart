@@ -113,6 +113,48 @@ void main() {
     expect(sent[1]['expected_revision'], 3);
   });
 
+  test(
+    'only a Maybe-list link asks the server to keep registration numbers',
+    () async {
+      final s = store();
+      final target = Id.create();
+      answer = (_) =>
+          json({'added': <Object>[], 'updated': <Object>[], 'unchanged': 0});
+      PilotMatch of(PilotMatchKind kind, {bool remembered = false}) =>
+          PilotMatch(
+            draft: ann,
+            kind: kind,
+            candidateIds: [target],
+            candidateRevisions: {target: 3},
+            remembered: remembered,
+          );
+      await s.apply(
+        [
+          for (final m in [
+            of(PilotMatchKind.likely),
+            of(PilotMatchKind.exact),
+            of(PilotMatchKind.exact, remembered: true),
+          ])
+            PilotImportSelection(
+              match: m,
+              choice: PilotImportChoice.update,
+              targetProfileId: target,
+            ),
+        ],
+        reviewedRevisions: {target: 3},
+      );
+      final sent =
+          (jsonDecode(requests.single.body)
+                  as Map<String, dynamic>)['selections']
+              as List<dynamic>;
+      expect(sent.map((e) => e['keep_registration_numbers']), [
+        true,
+        false,
+        false,
+      ]);
+    },
+  );
+
   test('a review that changed is a PilotImportReviewChangedError', () async {
     for (final code in ['import_review_changed', 'stale_revision']) {
       final s = store();

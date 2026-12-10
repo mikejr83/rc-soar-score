@@ -62,6 +62,10 @@ ImportPilotSelection _$ImportPilotSelectionFromJson(
         'expected_revision',
         (v) => (v as num?)?.toInt(),
       ),
+      keepRegistrationNumbers: $checkedConvert(
+        'keep_registration_numbers',
+        (v) => v as bool? ?? false,
+      ),
     );
     return val;
   },
@@ -69,6 +73,7 @@ ImportPilotSelection _$ImportPilotSelectionFromJson(
     'newProfileId': 'new_profile_id',
     'targetProfileId': 'target_profile_id',
     'expectedRevision': 'expected_revision',
+    'keepRegistrationNumbers': 'keep_registration_numbers',
   },
 );
 
@@ -85,6 +90,7 @@ Map<String, dynamic> _$ImportPilotSelectionToJson(
     const IdConverter().toJson,
   ),
   'expected_revision': instance.expectedRevision,
+  'keep_registration_numbers': instance.keepRegistrationNumbers,
   'pilot': instance.pilot.toJson(),
 };
 

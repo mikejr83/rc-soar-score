@@ -119,6 +119,12 @@ class ConflictResolver {
     final scope = conflict.contestId != null
         ? ContestScopeKey(conflict.contestId!) as SyncScopeKey
         : DirectorScopeKey(conflict.ownerAccountId!);
+    // A decision about a participant writes the director's list: take its lock
+    // before anything is read, as every other writer of the list does.
+    if (conflict.entityType == 'ParticipantProfile' &&
+        conflict.ownerAccountId != null) {
+      await tx.lockParticipantOwner(conflict.ownerAccountId!);
+    }
     final prior = await tx.findMutation(scope, clientMutationId);
     if (prior != null) return replayDecision(tx, prior);
 

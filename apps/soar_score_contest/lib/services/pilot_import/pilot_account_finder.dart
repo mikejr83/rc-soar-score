@@ -185,8 +185,10 @@ class PilotAccountFinder {
     Object? failure;
     var answered = false;
     // Every identifier the pilot has is asked, so two identifiers that point
-    // at different accounts are noticed instead of the first one winning.
+    // at different accounts are noticed instead of the first one winning. The
+    // accounts of every successful lookup are kept, the ambiguous ones too.
     final distinct = <String, DirectoryMatchDto>{};
+    var ambiguous = false;
     for (final key in _keys) {
       final value = _value(profile, key);
       if (value == null) continue;
@@ -212,17 +214,14 @@ class PilotAccountFinder {
           if (_adopts(profile, entry)) entry,
       ];
       // Two listed pilots of the profile's name (a shared ID) are offered to
-      // no one.
-      if (adopted.length > 1) {
-        // The accounts it fits still count against other pilots' matches.
-        return _Lookup(answered: true, contested: adopted);
-      }
+      // no one, but both still count against other pilots' matches.
+      if (adopted.length > 1) ambiguous = true;
       for (final entry in adopted) {
         distinct[entry.entryId.value] = entry;
       }
     }
     // Identifiers that disagree on the account: offered to no one.
-    if (distinct.length > 1) {
+    if (ambiguous || distinct.length > 1) {
       return _Lookup(answered: true, contested: distinct.values.toList());
     }
     // An identifier that could not be asked may name a different account, so
@@ -254,12 +253,13 @@ class PilotAccountFinder {
     return !(entry.sharedKey && differ);
   }
 
-  /// A country as one comparable text: a code or alias ("USA") and its
-  /// name ("United States") are the same country.
+  /// A country as one comparable text: a name ("United States"), an alias
+  /// ("USA"), an IOC code or the ISO two-letter code ("US") are the same
+  /// country.
   static String? _country(String? text) {
     final trimmed = text?.trim();
     if (trimmed == null || trimmed.isEmpty) return null;
-    return (resolveCountryName(trimmed) ?? trimmed).toLowerCase();
+    return CountryLocale.codeFor(trimmed) ?? trimmed.toLowerCase();
   }
 
   /// Links the pilot accounts of [matches] to the director's entries, one

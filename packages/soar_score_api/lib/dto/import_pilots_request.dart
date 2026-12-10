@@ -57,6 +57,7 @@ class ImportPilotSelection {
     this.newProfileId,
     this.targetProfileId,
     this.expectedRevision,
+    this.keepRegistrationNumbers = false,
   });
 
   factory ImportPilotSelection.fromJson(Map<String, dynamic> json) =>
@@ -73,6 +74,12 @@ class ImportPilotSelection {
 
   /// For `update`: the revision of the target the review saw.
   final int? expectedRevision;
+
+  /// For `update`: the pilot was linked from the "maybe the same person" list,
+  /// so an FAI number or national ID the target already has is kept and only
+  /// a missing one is filled in.
+  @JsonKey(defaultValue: false)
+  final bool keepRegistrationNumbers;
 
   final ImportedPilot pilot;
 

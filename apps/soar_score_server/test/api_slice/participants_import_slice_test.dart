@@ -132,6 +132,60 @@ void _tests(SliceBackend backend) {
     expect(updated.city, 'Boulder');
   });
 
+  for (final keep in [true, false]) {
+    test('an update ${keep ? 'linked from the maybe list keeps' : 'replaces'} '
+        'a stored FAI number', () async {
+      final first = await api.send(
+        'POST',
+        _path,
+        body: {
+          'selections': [
+            {
+              'choice': 'add',
+              'new_profile_id': core.Id.create().value,
+              'pilot': {
+                'first_name': 'Ann',
+                'last_name': 'Pilot',
+                'fai_number': 'F1',
+              },
+            },
+          ],
+          'reviewed_revisions': <String, int>{},
+        },
+      );
+      final existing = core.ParticipantProfile.fromJson(
+        (first.body['added']! as List).single as Map<String, Object?>,
+      );
+
+      final response = await api.send(
+        'POST',
+        _path,
+        body: {
+          'selections': [
+            {
+              'choice': 'update',
+              'target_profile_id': existing.id.value,
+              'expected_revision': existing.revision,
+              'keep_registration_numbers': keep,
+              'pilot': {
+                'first_name': 'Ann',
+                'last_name': 'Pilot',
+                'fai_number': 'F2',
+                'club': 'New Club',
+              },
+            },
+          ],
+          'reviewed_revisions': {existing.id.value: existing.revision},
+        },
+      );
+
+      expect(response.status, 200);
+      final updated = (await stored()).single;
+      expect(updated.club, 'New Club');
+      expect(updated.faiNumber, keep ? 'F1' : 'F2');
+    });
+  }
+
   test('a participant that changed since the review is a 409', () async {
     final first = await api.send(
       'POST',

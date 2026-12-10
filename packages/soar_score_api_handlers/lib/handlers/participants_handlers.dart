@@ -182,7 +182,9 @@ List<PilotImportSelection> _importSelections(ImportPilotsRequest request) {
         }
         selections.add(
           PilotImportSelection(
-            match: _match(draft, [target]),
+            match: selection.keepRegistrationNumbers
+                ? _maybeMatch(draft, [target])
+                : _match(draft, [target]),
             choice: PilotImportChoice.update,
             targetProfileId: target,
             expectedRevision: selection.expectedRevision,
@@ -198,6 +200,13 @@ List<PilotImportSelection> _importSelections(ImportPilotsRequest request) {
 PilotMatch _match(PilotDraft draft, List<Id> candidates) => PilotMatch(
   draft: draft,
   kind: candidates.isEmpty ? PilotMatchKind.newPilot : PilotMatchKind.exact,
+  candidateIds: candidates,
+);
+
+/// A pilot the director linked from the "maybe the same person" list.
+PilotMatch _maybeMatch(PilotDraft draft, List<Id> candidates) => PilotMatch(
+  draft: draft,
+  kind: PilotMatchKind.likely,
   candidateIds: candidates,
 );
 

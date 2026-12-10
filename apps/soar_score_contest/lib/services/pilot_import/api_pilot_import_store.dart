@@ -91,6 +91,12 @@ class ApiPilotImportStore implements PilotImportStore {
       expectedRevision: isAdd
           ? null
           : s.expectedRevision ?? s.match.candidateRevisions[target],
+      // Same rule as the native service: a pilot the director linked from the
+      // Maybe list keeps the registration numbers already stored.
+      keepRegistrationNumbers:
+          !isAdd &&
+          s.match.defaultAction == PilotImportAction.ask &&
+          !s.match.remembered,
       pilot: ImportedPilot(
         firstName: draft.firstName,
         lastName: draft.lastName,

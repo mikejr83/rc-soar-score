@@ -214,6 +214,36 @@ void main() {
     expect(result.matches, hasLength(1));
   });
 
+  test('US and United States are the same country for a shared ID', () async {
+    final pat = _pilot(
+      'Pat',
+      'Pilot',
+      email: 'pat@example.com',
+      country: 'United States',
+    );
+    byValue['pat@example.com'] = [
+      _listed(1, 'Pat', 'Pilot', country: 'US', shared: true),
+      _listed(2, 'Pat', 'Pilot', country: 'USA', shared: true),
+    ];
+    final result = await finder().search([pat]);
+    expect(result.matches, isEmpty);
+    expect(result.contested, hasLength(2));
+  });
+
+  test('an account found by email still counts when a later key is '
+      'ambiguous', () async {
+    final a = _pilot('Pat', 'Pilot', email: 'a@example.com');
+    final b = _pilot('Pat', 'Pilot', email: 'b@example.com', fai: 'F1');
+    byValue['a@example.com'] = [_listed(1, 'Pat', 'Pilot')];
+    byValue['b@example.com'] = [_listed(1, 'Pat', 'Pilot')];
+    byValue['F1'] = [_listed(2, 'Pat', 'Pilot'), _listed(3, 'Pat', 'Pilot')];
+    final step = PilotAccountStep(finder: finder(), profiles: [a, b]);
+    addTearDown(step.dispose);
+    await step.search();
+    expect(step.matches, isEmpty);
+    expect(step.chosenCount, 0);
+  });
+
   test('another name on the listed entry is not the pilot', () async {
     final pat = _pilot('Pat', 'Pilot', email: 'pat@example.com');
     byValue['pat@example.com'] = [_listed(1, 'Sam', 'Someone')];
