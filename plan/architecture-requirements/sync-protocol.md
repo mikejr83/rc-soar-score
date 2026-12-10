@@ -281,6 +281,7 @@ One list, shared by server and client, defined in `soar_score_core`:
 | `stale_source`              | Rejected           | The promotion's source is no longer the slot's current submission or official score |
 | `unsupported_operation`     | Rejected           | The service does not know the operation or its version                              |
 | `operation_mismatch`        | Rejected           | The operation id was used before with a different payload                           |
+| `pilot_limit_reached`       | Rejected           | A new pilot would take the director's list past 300 pilots (updates and deletes are never refused) |
 | `not_link_manager`          | Rejected           | Another installation manages the director's remembered GliderScore pilot links      |
 
 **Remembered pilot links.** The first installation to write a `PilotImportLink` of a director manages the links. The service rejects link saves and deletes from any other installation with `not_link_manager`, whether live or queued, except the deletion of links that went with a deleted participant. Decisions and the service's own changes are never refused. A director's choice on an existing disagreement (`unique_violation`) may name another participant (`merged` with `participant_profile_id`), which is checked when the decision is saved.

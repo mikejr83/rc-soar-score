@@ -77,6 +77,15 @@ class _Context implements core.WriteContext {
     final stored = await store.findJson(entity.id);
     final storedRevision = stored?['revision'] as int?;
     _requireFresh(entity, storedRevision);
+    if (stored == null && entity is core.ParticipantProfile) {
+      final held = await store.whereId(
+        'owner_account_id',
+        entity.ownerAccountId,
+      );
+      if (held.length >= core.maxPilotsPerDirector) {
+        throw core.PilotLimitError(count: held.length);
+      }
+    }
 
     final json = store.encode(entity);
     json['revision'] = storedRevision == null

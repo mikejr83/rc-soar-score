@@ -17,6 +17,7 @@ export 'errors/sync_constraint_error.dart';
 export 'errors/sync_payload_error.dart';
 export 'errors/sync_refusal.dart';
 export 'errors/glider_score_import_error.dart';
+export 'errors/pilot_limit_error.dart';
 export 'errors/unknown_scoring_profile_error.dart';
 export 'errors/unsupported_entity_type_error.dart';
 export 'import/glider_score_import_runner.dart';
