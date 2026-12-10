@@ -26,7 +26,8 @@ enum SyncReasonCode {
   payloadTooLarge('payload_too_large'),
   staleSource('stale_source'),
   unsupportedOperation('unsupported_operation'),
-  operationMismatch('operation_mismatch');
+  operationMismatch('operation_mismatch'),
+  pilotLimitReached('pilot_limit_reached');
 
   const SyncReasonCode(this.code);
 

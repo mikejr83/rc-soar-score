@@ -68,3 +68,8 @@ phone numbers, usual class and usual model. Pilots whose last name starts with
 - _The import did not work_: the message says why (for example the file is not
   a GliderScore database or is damaged). Send the file and the message so it
   can be looked at, after checking it holds nothing you cannot share.
+- _Your pilot list is full_: a director can hold at most 300 pilots. Any
+  import that would take the list past 300 is refused as a whole and nothing is
+  saved. Remove pilots you no longer need, then import again. Adding a single
+  pilot, copying one from the directory and syncing pilots created offline
+  follow the same limit.

@@ -3,6 +3,7 @@ import '../../enums/audit_action.dart';
 import '../../enums/authority.dart';
 import '../../enums/tombstone_status.dart';
 import '../../enums/mutation_outcome.dart';
+import '../../errors/pilot_limit_error.dart';
 import '../../errors/sync_constraint_error.dart';
 import '../../errors/sync_payload_error.dart';
 import '../../models/id.dart';
@@ -542,6 +543,25 @@ class MutationProcessor {
           SyncReasonCode.staleBase.code,
           'The ${s.m.entityType} is not stored, so revision $base is unknown.',
         );
+      }
+      if (s.m.entityType == 'ParticipantProfile') {
+        final owner = entity['owner_account_id'];
+        if (owner is String) {
+          final held = await s.tx.findEntitiesWhere(
+            'ParticipantProfile',
+            'owner_account_id',
+            Id.parse(owner),
+          );
+          if (held.length >= maxPilotsPerDirector) {
+            return _log.reject(
+              s.tx,
+              s.ctx,
+              s.m,
+              SyncReasonCode.pilotLimitReached.code,
+              pilotLimitMessage,
+            );
+          }
+        }
       }
       final created = {...entity, 'revision': entity['revision'] ?? 1};
       return _store_(s, created);
