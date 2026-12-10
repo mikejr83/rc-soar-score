@@ -64,6 +64,12 @@ class CsvPilotReader {
       return _refused(PilotImportWarning.csvEmpty);
     }
 
+    // A quote that is never closed would swallow every row after it into one
+    // cell, so the file is refused instead of previewed with rows missing.
+    if (_endsInsideQuotes(content)) {
+      return _refused(PilotImportWarning.csvUnreadable);
+    }
+
     final List<List<dynamic>> rows;
     try {
       rows = CsvDecoder(
@@ -245,6 +251,16 @@ class CsvPilotReader {
       if (!quoted && i + 1 < content.length) starts.add(line);
     }
     return starts;
+  }
+
+  /// Whether a quoted cell is still open at the end of [content]. An escaped
+  /// quote (two in a row) toggles twice, so only the parity matters.
+  static bool _endsInsideQuotes(String content) {
+    var quoted = false;
+    for (var i = 0; i < content.length; i++) {
+      if (content[i] == '"') quoted = !quoted;
+    }
+    return quoted;
   }
 
   /// The delimiter of the first line: comma, semicolon or tab, whichever

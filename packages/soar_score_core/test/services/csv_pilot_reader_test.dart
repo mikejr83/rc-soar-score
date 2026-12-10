@@ -30,6 +30,16 @@ void main() {
     expect(p.sourcePilotNo, isNull);
   });
 
+  test('refuses a file with a quoted cell that is never closed', () {
+    final draft = reader.read(
+      'first_name,last_name,club\n'
+      'Ann,Smith,"Soar Club\n'
+      'Bob,Jones,Other\n',
+    );
+    expect(draft.pilots, isEmpty);
+    expect(codes(draft), contains(PilotImportWarning.csvUnreadable));
+  });
+
   test('accepts a byte order mark, CRLF, quotes and blank lines', () {
     final draft = reader.read(
       '﻿first_name,last_name,club\r\n'

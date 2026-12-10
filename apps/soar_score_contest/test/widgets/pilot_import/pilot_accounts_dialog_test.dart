@@ -23,6 +23,7 @@ void main() {
   late List<String> lookedUp;
   late List<String> copied;
   late bool directoryDown;
+  late int answerLookups; // lookups answered before a 429; -1 = all
 
   const file =
       'first_name,last_name,email\n'
@@ -44,6 +45,11 @@ void main() {
           final body = jsonDecode(request.body) as Map<String, Object?>;
           if (request.url.path.endsWith('/directory/lookups')) {
             lookedUp.add(body['value']! as String);
+            if (answerLookups >= 0 && lookedUp.length > answerLookups) {
+              return json({
+                'error': {'code': 'rate_limited', 'message': 'slow'},
+              }, 429);
+            }
             if (directoryDown) {
               return json({
                 'error': {'code': 'x', 'message': 'x'},
@@ -93,6 +99,7 @@ void main() {
     lookedUp = [];
     copied = [];
     directoryDown = false;
+    answerLookups = -1;
   });
 
   Future<void> importFile(
@@ -171,6 +178,30 @@ void main() {
     final link = tester.widget<FilledButton>(key('pilot-accounts-link'));
     expect(link.onPressed, isNull);
     expect(copied, isEmpty);
+  });
+
+  testWidgets('linking waits until every pilot has been checked', (
+    tester,
+  ) async {
+    answerLookups = 1;
+    await importFile(tester, accountFinder: finder());
+    await tester.tap(key('pilot-accounts-find'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pat Pilot'), findsOneWidget);
+    expect(key('pilot-accounts-not-checked'), findsOneWidget);
+    expect(
+      tester.widget<FilledButton>(key('pilot-accounts-link')).onPressed,
+      isNull,
+    );
+
+    answerLookups = -1;
+    await tester.tap(key('pilot-accounts-check-rest'));
+    await tester.pumpAndSettle();
+    expect(key('pilot-accounts-not-checked'), findsNothing);
+    expect(
+      tester.widget<FilledButton>(key('pilot-accounts-link')).onPressed,
+      isNotNull,
+    );
   });
 
   testWidgets('says when the directory cannot be reached', (tester) async {

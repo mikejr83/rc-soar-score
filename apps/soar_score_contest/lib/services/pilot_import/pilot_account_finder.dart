@@ -166,6 +166,9 @@ class PilotAccountFinder {
   Future<_Lookup> _lookUp(ParticipantProfile profile) async {
     Object? failure;
     var answered = false;
+    // Every identifier the pilot has is asked, so two identifiers that point
+    // at different accounts are noticed instead of the first one winning.
+    final distinct = <String, DirectoryMatchDto>{};
     for (final key in _keys) {
       final value = _value(profile, key);
       if (value == null) continue;
@@ -187,25 +190,29 @@ class PilotAccountFinder {
         for (final entry in response.results)
           if (_adopts(profile, entry)) entry,
       ];
-      if (adopted.isEmpty) continue;
       // Two listed pilots of the profile's name (a shared ID) are offered to
       // no one.
       if (adopted.length > 1) {
         return const _Lookup(answered: true);
       }
-      final entry = adopted.single;
-      final copied = entry.copiedProfileId;
-      if (copied != null) {
-        // Already a copy of this director's: known from another device, so
-        // this device learns it, and nothing is offered.
-        if (copied == profile.id) {
-          await updates.recordEntryForProfile(entry.entryId, profile.id);
-        }
-        return const _Lookup(answered: true);
+      for (final entry in adopted) {
+        distinct[entry.entryId.value] = entry;
       }
-      return _Lookup(answered: true, entry: entry);
     }
-    return _Lookup(answered: answered, failure: failure);
+    // Identifiers that disagree on the account: offered to no one.
+    if (distinct.length > 1) return const _Lookup(answered: true);
+    if (distinct.isEmpty) return _Lookup(answered: answered, failure: failure);
+    final entry = distinct.values.single;
+    final copied = entry.copiedProfileId;
+    if (copied != null) {
+      // Already a copy of this director's: known from another device, so
+      // this device learns it, and nothing is offered.
+      if (copied == profile.id) {
+        await updates.recordEntryForProfile(entry.entryId, profile.id);
+      }
+      return const _Lookup(answered: true);
+    }
+    return _Lookup(answered: true, entry: entry);
   }
 
   /// A listed entry is the pilot's when the full names are the same, and

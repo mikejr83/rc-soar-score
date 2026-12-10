@@ -849,7 +849,11 @@ class PilotAccountsPanel extends StatelessWidget {
         ),
         FilledButton(
           key: const ValueKey('pilot-accounts-link'),
-          onPressed: step.chosenCount == 0 ? null : step.link,
+          // Held back until every row is checked: an account that fits two
+          // rows is withheld only once both have been looked up.
+          onPressed: step.chosenCount == 0 || step.notChecked > 0
+              ? null
+              : step.link,
           child: Text(l10n.pilotAccountsLinkButton(step.chosenCount)),
         ),
       ],

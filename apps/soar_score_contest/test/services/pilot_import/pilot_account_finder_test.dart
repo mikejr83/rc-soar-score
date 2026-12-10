@@ -136,11 +136,22 @@ void main() {
     expect(result.rateLimited, isFalse);
   });
 
-  test('the search stops at the first key that finds the pilot', () async {
+  test('every key is asked, and one account found twice is offered', () async {
     final pat = _pilot('Pat', 'Pilot', email: 'pat@example.com', fai: 'F1');
     byValue['pat@example.com'] = [_listed(1, 'Pat', 'Pilot')];
-    await finder().search([pat]);
-    expect(lookups.map((l) => l.key), ['email']);
+    byValue['F1'] = [_listed(1, 'Pat', 'Pilot')];
+    final result = await finder().search([pat]);
+    expect(lookups.map((l) => l.key), ['email', 'fai_number']);
+    expect(result.matches, hasLength(1));
+  });
+
+  test('keys that point at different accounts offer none', () async {
+    final pat = _pilot('Pat', 'Pilot', email: 'pat@example.com', fai: 'F1');
+    byValue['pat@example.com'] = [_listed(1, 'Pat', 'Pilot')];
+    byValue['F1'] = [_listed(2, 'Pat', 'Pilot')];
+    final result = await finder().search([pat]);
+    expect(result.matches, isEmpty);
+    expect(result.notChecked, isEmpty);
   });
 
   test('a pilot the email does not find is asked by the other keys', () async {
