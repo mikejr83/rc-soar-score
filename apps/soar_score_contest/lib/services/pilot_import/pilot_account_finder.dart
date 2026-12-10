@@ -30,8 +30,9 @@ class PilotAccountSearch {
   final List<PilotAccountMatch> matches;
 
   /// The pilots left unchecked because the server refused more lookups
-  /// ([rateLimited]) or could not be reached ([unavailable]). Searching them
-  /// again later continues where this stopped.
+  /// ([rateLimited]) or a lookup failed ([unavailable] when the directory
+  /// answered nothing). Searching them again later continues where this
+  /// stopped.
   final List<ParticipantProfile> notChecked;
 
   /// How many pilots were not looked up at all: they hold no email, FAI
@@ -118,9 +119,12 @@ class PilotAccountFinder {
       }
     }
     final found = <PilotAccountMatch>[];
+    // Pilots a lookup failed for (or was cut short for) are checked again by
+    // the next search, not taken for pilots without an account.
+    final retry = <ParticipantProfile>[];
     var rateLimited = false;
     var answered = false;
-    Object? failure;
+    var unavailable = false;
     var reached = 0;
     for (; reached < todo.length; reached++) {
       final profile = todo[reached];
@@ -130,10 +134,18 @@ class PilotAccountFinder {
         break;
       }
       if (outcome.answered) answered = true;
-      if (outcome.failure != null) failure = outcome.failure;
       final entry = outcome.entry;
       if (entry != null) {
         found.add(PilotAccountMatch(profile: profile, entry: entry));
+      } else if (outcome.failure != null) {
+        retry.add(profile);
+        // A directory that has answered nothing yet is down: stop here
+        // instead of asking it for every other pilot.
+        if (!answered) {
+          unavailable = true;
+          reached++;
+          break;
+        }
       }
     }
     // One account matched by two pilots says nothing about which is which.
@@ -145,15 +157,16 @@ class PilotAccountFinder {
       for (final m in found)
         if (byEntry[m.entry.entryId.value] == 1) m,
     ];
-    final notChecked = todo.sublist(reached);
+    final left = {...retry, ...todo.sublist(reached)};
     return PilotAccountSearch(
       matches: matches,
-      notChecked: notChecked,
+      notChecked: [
+        for (final p in todo)
+          if (left.contains(p)) p,
+      ],
       skipped: skipped,
       rateLimited: rateLimited,
-      // Nothing could be asked at all: the directory cannot be reached.
-      unavailable:
-          !rateLimited && failure != null && !answered && todo.isNotEmpty,
+      unavailable: unavailable,
     );
   }
 
@@ -185,7 +198,7 @@ class PilotAccountFinder {
       // Two listed pilots of the profile's name (a shared ID) are offered to
       // no one.
       if (adopted.length > 1) {
-        return _Lookup(answered: true, failure: failure);
+        return const _Lookup(answered: true);
       }
       final entry = adopted.single;
       final copied = entry.copiedProfileId;
@@ -195,7 +208,7 @@ class PilotAccountFinder {
         if (copied == profile.id) {
           await updates.recordEntryForProfile(entry.entryId, profile.id);
         }
-        return _Lookup(answered: true, failure: failure);
+        return const _Lookup(answered: true);
       }
       return _Lookup(answered: true, entry: entry);
     }
@@ -298,6 +311,13 @@ class PilotAccountStep extends ChangeNotifier {
   final List<PilotAccountMatch> _matches = [];
   List<PilotAccountMatch> get matches => List.unmodifiable(_matches);
 
+  /// Directory entry id -> the pilot it was offered for, kept across
+  /// searches (also for linked ones) so an account two pilots of one import
+  /// resolve to is offered for neither, even when a rate limit split their
+  /// lookups.
+  final Map<String, Id> _holders = {};
+  final Set<String> _ambiguous = {};
+
   final Set<Id> _chosen = {};
   bool isChosen(PilotAccountMatch m) => _chosen.contains(m.profile.id);
   int get chosenCount => _chosen.length;
@@ -345,9 +365,24 @@ class PilotAccountStep extends ChangeNotifier {
     final result = await finder.search(_todo);
     if (_disposed) return;
     for (final m in result.matches) {
+      final entry = m.entry.entryId.value;
+      final holder = _holders[entry];
+      if (holder != null && holder != m.profile.id) {
+        // Another pilot of this import already resolved to this account (in
+        // this search or an earlier one): neither is known to be the pilot.
+        _ambiguous.add(entry);
+        continue;
+      }
+      _holders[entry] = m.profile.id;
       _matches.add(m);
       _chosen.add(m.profile.id);
     }
+    // Withdraw what an account found twice had offered, unless it is linked.
+    _matches.removeWhere((m) {
+      final withdrawn = _ambiguous.contains(m.entry.entryId.value);
+      if (withdrawn) _chosen.remove(m.profile.id);
+      return withdrawn;
+    });
     _todo = result.notChecked;
     _notChecked = result.notChecked;
     _skipped += result.skipped;
