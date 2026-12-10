@@ -18,7 +18,7 @@ Start from the [template](pilots-template.csv).
   import does not use are ignored, and the review lists them.
 - At most **200 pilots** and **256 KB** per file. A larger file is refused
   before the review; split it and import the parts.
-- Blank rows are ignored.
+- Blank rows are ignored. Rows in the review and its warnings are numbered by the line of the file they start on, as a text editor shows it (the header is usually line 1).
 
 | Column        | Required | Participant field | Notes                                                                    |
 | ------------- | -------- | ----------------- | ------------------------------------------------------------------------ |

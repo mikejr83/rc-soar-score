@@ -20,8 +20,9 @@ class PilotDraft {
   /// GliderScore's `PilotNo`, the pilot's key in that file. Not stored.
   final int? sourcePilotNo;
 
-  /// For a CSV file: the row the pilot came from, counting the header as row
-  /// 1. Null for GliderScore, whose pilots are told apart by [sourcePilotNo].
+  /// For a CSV file: the row the pilot came from, which is the line of the
+  /// file its record starts on (the header is usually line 1), so it matches
+  /// a text editor even after blank lines or a cell that spans lines. Null for GliderScore, whose pilots are told apart by [sourcePilotNo].
   final int? sourceRow;
 
   final String firstName;
@@ -51,7 +52,7 @@ class SkippedPilot {
 
   final int? sourcePilotNo;
 
-  /// The CSV row that was skipped, counting the header as row 1.
+  /// The line of the CSV file the skipped record starts on.
   final int? sourceRow;
 
   /// A stable code: [PilotImportWarning.missingName],
@@ -119,7 +120,7 @@ class PilotImportWarning {
   final String code;
   final int? sourcePilotNo;
 
-  /// The CSV row the warning is about, counting the header as row 1.
+  /// The line of the CSV file the record the warning is about starts on.
   final int? sourceRow;
 
   /// The raw value or a short note, for the review step.
