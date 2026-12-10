@@ -45,7 +45,8 @@ export function ContestView({ view, round, pilotKey }: { view: View; round?: num
   const shown = round ?? contest?.latestRound;
   useEffect(() => {
     if (view !== "flightGroups" || !pilotKey || !contest || shown === undefined) return;
-    const group = contest.flightGroupsOf(shown).find((g) => g.flights.some((f) => f.isSelected && f.pilotKey === pilotKey));
+    const group = contest.flightGroupsOf(shown).find((g) => g.flights.some((f) => f.isSelected && f.pilotKey === pilotKey) || g.unflown?.some((r) => r.pilotKey === pilotKey)) ??
+      contest.flightGroupsOf(shown).find((g) => g.flights.some((f) => f.isGranted && f.pilotKey === pilotKey));
     if (!group) return;
     document.getElementById(flightRowId(group, pilotKey))?.scrollIntoView({ block: "center" });
   }, [view, pilotKey, contest, shown]);

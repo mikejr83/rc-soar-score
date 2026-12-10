@@ -103,6 +103,8 @@ export interface PilotStandingRow {
    * not missed, so it never makes the standing preliminary.
    */
   retiredAtRound?: number;
+  /** The rounds up to the selected one in which the pilot was drawn into an original flight group (#1019). */
+  drawnRounds: Set<number>;
 }
 
 /** True when `round` is at or after the row's retirement round. */
@@ -166,6 +168,16 @@ export interface FlightGroup {
   /** A drawn re-flight group: it follows every other group of the round, whatever its source. */
   drawn?: boolean;
   flights: FlightScoreRow[];
+  /** Pilots drawn into this group who have no flight in it: retired, or without a score for another reason (#1019). */
+  unflown?: UnflownGroupRow[];
+}
+
+/** A drawn pilot's row in a flight group without a score; `retiredAtRound` is set when they had retired by the round. */
+export interface UnflownGroupRow {
+  pilotKey: string;
+  name: string;
+  country: string;
+  retiredAtRound?: number;
 }
 
 /** The pilot's display name; empty when the director withheld it (the view supplies the translated fallback). */
@@ -288,6 +300,10 @@ export class PublishedContest {
   /** The group numbers of each round in the order they are listed, where the projection says. */
   private readonly groupOrders = new Map<number, number[]>();
   private readonly flights = new Map<number, JsonMap[]>();
+  /** The group of each pilot's original flight in each round, by `round:pilotKey`, from the draw. */
+  private readonly drawnGroupOf = new Map<string, number>();
+  /** Every live assignment of a round (originals, re-flights, moves), for who is drawn into which group. */
+  private readonly assignmentsOf = new Map<number, { pilotKey: string; group: number; reflight?: number }[]>();
   private readonly standings = new Map<number, JsonMap[]>();
   private readonly teams: JsonMap[];
   private readonly teamStandings = new Map<number, JsonMap[]>();
@@ -308,6 +324,16 @@ export class PublishedContest {
       list.push(s);
     }
     for (const r of (dto.matrix?.rounds as JsonMap[] | undefined) ?? []) {
+      for (const a of (r.assignments as JsonMap[] | undefined) ?? []) {
+        if (typeof a.pilot_key !== "string" || typeof a.group !== "number") continue;
+        const rf = typeof a.re_flight === "number" && a.re_flight > 0 ? a.re_flight : undefined;
+        const list = this.assignmentsOf.get(num(r.round)) ?? [];
+        list.push({ pilotKey: a.pilot_key, group: a.group, reflight: rf });
+        this.assignmentsOf.set(num(r.round), list);
+        // Only the original draw links the overall cell: a re-flight or move is a later flight.
+        if (a.flight_kind !== undefined && a.flight_kind !== "original") continue;
+        this.drawnGroupOf.set(`${num(r.round)}:${a.pilot_key}`, a.group);
+      }
       if (Array.isArray(r.group_order)) this.groupOrders.set(num(r.round), (r.group_order as unknown[]).map(num));
       const list = r.re_flights;
       if (!Array.isArray(list)) continue;
@@ -368,7 +394,9 @@ export class PublishedContest {
     const retiredAt = this.participants.get(key)?.retired_at_round;
     const roundScores = new Map<number, number>();
     const roundMarks = new Map<number, RoundMark>();
+    const drawnRounds = new Set<number>();
     for (let r = 1; r <= round; r++) {
+      if (this.drawnGroupOf.has(`${r}:${key}`)) drawnRounds.add(r);
       const counted = this.scores.get(`${r}:${key}`);
       if (typeof counted?.group_score === "number") roundScores.set(r, counted.group_score);
       const mark = counted && roundMarkOf(counted);
@@ -389,6 +417,7 @@ export class PublishedContest {
       droppedRounds: new Set(((p.dropped_rounds as number[] | undefined) ?? []).map(Number)),
       penaltyTotal: num(p.penalty_total),
       retiredAtRound: typeof retiredAt === "number" ? retiredAt : undefined,
+      drawnRounds,
     };
   }
 
@@ -436,6 +465,7 @@ export class PublishedContest {
       }
       g.flights.push(this.flight(f));
     }
+    this.addUnflownRows(round, groups);
     // Best score first; a flight with no score pieces ("Re-Flight granted") last.
     const order = (f: FlightScoreRow) => (f.isGranted ? -1 : f.groupScore);
     // The projection's own order keeps a chain of re-flights after its
@@ -454,7 +484,42 @@ export class PublishedContest {
             (a.drawn ? 0 : (a.reflight ?? 0) - (b.reflight ?? 0)) ||
             a.group - b.group,
       )
-      .map((g) => ({ ...g, flights: g.flights.sort((a, b) => order(b) - order(a)) }));
+      .map((g) => ({
+        ...g,
+        flights: g.flights.sort((a, b) => order(b) - order(a)),
+        unflown: g.unflown?.sort((a, b) => a.name.localeCompare(b.name)),
+      }));
+  }
+
+  /**
+   * Lists every pilot drawn into a group of `round` who has no flight in it.
+   * One who had retired is marked as such; any other missing score could
+   * have many reasons, so that row carries no explanation (#1019).
+   */
+  private addUnflownRows(round: number, groups: Map<string, FlightGroup>): void {
+    for (const { pilotKey, group, reflight } of this.assignmentsOf.get(round) ?? []) {
+      const flown = (this.flights.get(round) ?? []).some(
+        (f) =>
+          str(f.pilot_key) === pilotKey &&
+          num(f.group) === group &&
+          (typeof f.re_flight === "number" && f.re_flight > 0 ? f.re_flight : undefined) === reflight,
+      );
+      if (flown) continue;
+      const retiredAt = this.participants.get(pilotKey)?.retired_at_round;
+      const id = `${group}:${reflight ?? 0}`;
+      let g = groups.get(id);
+      if (!g) {
+        const sourceGroup = reflight === undefined ? undefined : this.sourceGroups.get(`${round}:${reflight}:${group}`);
+        const drawn = reflight !== undefined && this.drawnGroups.has(`${round}:${reflight}:${group}`);
+        groups.set(id, (g = { round, group, reflight, sourceGroup, drawn, flights: [] }));
+      }
+      (g.unflown ??= []).push({
+        pilotKey,
+        name: this.pilotLabel(pilotKey),
+        country: str(this.details(pilotKey).country),
+        retiredAtRound: typeof retiredAt === "number" && round >= retiredAt ? retiredAt : undefined,
+      });
+    }
   }
 
   /** The re-flights of `round` in every state, by number: what the detail view lists. */

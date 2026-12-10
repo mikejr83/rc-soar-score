@@ -1220,7 +1220,10 @@
         "reflightTitle": "Group {group}, re-flight {reflight}",
         "replaced": "Replaced by a re-flight",
         "replacedSr": "(replaced by a re-flight)",
-        "flagYes": "yes"
+        "flagYes": "yes",
+        "retired": "Retired",
+        "retiredThisRound": "Retired this round",
+        "retiredInRound": "Retired in round {round}"
       },
       "pilotWithheld": "Pilot withheld",
       "notFound": {
