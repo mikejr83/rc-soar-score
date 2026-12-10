@@ -254,37 +254,32 @@ class _Footer extends StatelessWidget {
               // The two sides share the room equally, so the generated time
               // sits in the middle of the page whatever the sides say.
               Expanded(
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: reportName,
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                        TextSpan(
-                          text:
-                              ' · '
-                              '${l10n.viewerPageOf(pageNumber, pageCount)}',
-                        ),
-                      ],
-                    ),
-                    style: small,
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: reportName,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      TextSpan(
+                        text:
+                            ' · '
+                            '${l10n.viewerPageOf(pageNumber, pageCount)}',
+                      ),
+                    ],
                   ),
+                  style: small,
                 ),
               ),
               Text(generated, textAlign: TextAlign.center, style: small),
               Expanded(
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: statusWord == null
-                      ? const SizedBox.shrink()
-                      : Text(
-                          statusWord!,
-                          style: small.copyWith(fontWeight: FontWeight.w700),
-                        ),
-                ),
+                child: statusWord == null
+                    ? const SizedBox.shrink()
+                    : Text(
+                        statusWord!,
+                        textAlign: TextAlign.right,
+                        style: small.copyWith(fontWeight: FontWeight.w700),
+                      ),
               ),
             ],
           ),
