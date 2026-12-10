@@ -68,16 +68,22 @@ class CsvPilotReader {
     try {
       rows = CsvDecoder(
         fieldDelimiter: _delimiter(content),
-        skipEmptyLines: true,
+        skipEmptyLines: false,
       ).convert(content);
     } on Object {
       return _refused(PilotImportWarning.csvUnreadable);
     }
-    // A row of only empty cells (",,,") is as empty as a blank line.
+    // With empty lines kept, there is one record per line except where a
+    // quoted cell spans lines; the scan gives each record's real position.
+    final starts = _recordStartLines(content);
+    // A record of only empty cells (",,,") is as empty as a blank line. Each
+    // record that is kept carries the line it starts on.
     final lines = <(int, List<String>)>[];
     for (var i = 0; i < rows.length; i++) {
       final cells = [for (final c in rows[i]) c?.toString().trim() ?? ''];
-      if (cells.any((c) => c.isNotEmpty)) lines.add((i + 1, cells));
+      if (cells.any((c) => c.isNotEmpty)) {
+        lines.add((starts.length == rows.length ? starts[i] : i + 1, cells));
+      }
     }
     if (lines.isEmpty) return _refused(PilotImportWarning.csvEmpty);
 
@@ -216,6 +222,30 @@ class CsvPilotReader {
   /// A FAI or national number; `0` (as in GliderScore files) means none.
   static String? _registration(String? text) =>
       text == null || RegExp(r'^0+$').hasMatch(text) ? null : text;
+
+  /// The line (1-based) each record of [content] starts on, so a warning can
+  /// name a row the director finds in a text editor. A quoted cell that spans
+  /// lines moves the next record down by those lines; `\r\n`, `\n` and a lone
+  /// `\r` each end one line.
+  static List<int> _recordStartLines(String content) {
+    final starts = <int>[1];
+    var line = 1;
+    var quoted = false;
+    for (var i = 0; i < content.length; i++) {
+      final ch = content[i];
+      if (ch == '"') {
+        quoted = !quoted;
+        continue;
+      }
+      if (ch != '\n' && ch != '\r') continue;
+      // Every line break advances the line, in quotes or not, and CRLF is
+      // one; only a break outside quotes ends a record.
+      if (ch == '\r' && i + 1 < content.length && content[i + 1] == '\n') i++;
+      line++;
+      if (!quoted && i + 1 < content.length) starts.add(line);
+    }
+    return starts;
+  }
 
   /// The delimiter of the first line: comma, semicolon or tab, whichever
   /// occurs most outside quotes; a comma when none does.
