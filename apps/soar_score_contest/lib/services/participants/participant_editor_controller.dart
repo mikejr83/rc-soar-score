@@ -175,8 +175,8 @@ class ParticipantEditorController extends ChangeNotifier {
   Map<ParticipantField, String> get attention =>
       submitted ? attentionNow : const {};
 
-  /// The profile's email is missing (a profile made elsewhere).
-  bool get missingEmail => !creating && (loaded?.email ?? '').trim().isEmpty;
+  /// The email is blank, so the editor warns why it is useful.
+  bool get emailMissing => values[ParticipantField.email].trim().isEmpty;
 
   bool get blocked => const {
     EditorPhase.duplicate,
@@ -235,14 +235,16 @@ class ParticipantEditorController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Marks [field] visited. In add mode, leaving a valid email looks for an
-  /// existing profile so a match is mentioned before saving.
+  /// Marks [field] visited. In add mode, leaving a non-blank, valid email
+  /// looks for an existing profile so a match is mentioned before saving.
   void leave(ParticipantField field) {
     touched.add(field);
     notifyListeners();
+    final email = values[ParticipantField.email];
     if (field == ParticipantField.email &&
         creating &&
-        participantFieldError(field, values[field]) == null) {
+        email.trim().isNotEmpty &&
+        participantFieldError(field, email) == null) {
       checkEmail();
     }
   }
@@ -314,18 +316,21 @@ class ParticipantEditorController extends ChangeNotifier {
       return SaveOutcome.invalid;
     }
     if (creating) {
-      phase = EditorPhase.saving;
-      notifyListeners();
-      try {
-        match = await _findByEmail(values[ParticipantField.email]);
-      } on Object catch (e) {
-        return _failed(e);
-      }
-      if (match != null) {
-        _pendingAnother = another;
-        phase = EditorPhase.duplicate;
+      final email = values[ParticipantField.email].trim();
+      if (email.isNotEmpty) {
+        phase = EditorPhase.saving;
         notifyListeners();
-        return SaveOutcome.needsDecision;
+        try {
+          match = await _findByEmail(email);
+        } on Object catch (e) {
+          return _failed(e);
+        }
+        if (match != null) {
+          _pendingAnother = another;
+          phase = EditorPhase.duplicate;
+          notifyListeners();
+          return SaveOutcome.needsDecision;
+        }
       }
     }
     return _commit(another: another);
@@ -370,7 +375,7 @@ class ParticipantEditorController extends ChangeNotifier {
             id: Id.create(),
             firstName: v[ParticipantField.firstName].trim(),
             lastName: v[ParticipantField.lastName].trim(),
-            email: v[ParticipantField.email].trim(),
+            email: v.optional(ParticipantField.email),
             club: v.optional(ParticipantField.club),
             faiNumber: v.optional(ParticipantField.faiNumber),
             nationalOrgId: v.optional(ParticipantField.nationalOrgId),
@@ -387,7 +392,7 @@ class ParticipantEditorController extends ChangeNotifier {
             baseRevision: loaded!.revision,
             firstName: v[ParticipantField.firstName].trim(),
             lastName: v[ParticipantField.lastName].trim(),
-            email: v[ParticipantField.email].trim(),
+            email: v.optional(ParticipantField.email),
             club: v.optional(ParticipantField.club),
             faiNumber: v.optional(ParticipantField.faiNumber),
             nationalOrgId: v.optional(ParticipantField.nationalOrgId),

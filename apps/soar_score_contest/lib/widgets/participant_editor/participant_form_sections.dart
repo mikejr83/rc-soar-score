@@ -156,10 +156,13 @@ class ParticipantFormSections extends StatelessWidget {
         )
       else if (spec.help != null)
         EditorMessage(Icons.info_outline, spec.help!),
-      if (isEmail && controller.missingEmail && error == null)
+      if (isEmail && controller.emailMissing && error == null && !readOnly)
         EditorMessage(
           Icons.mail_outline,
-          'No email on file. Add an email to save.',
+          'Without an email, they can’t get a self-scoring invitation by '
+          'email (a QR code or link works too), and the app can’t match '
+          'them to their account or a participant directory entry. You '
+          'can still save without one.',
           color: warning,
           bold: true,
         ),

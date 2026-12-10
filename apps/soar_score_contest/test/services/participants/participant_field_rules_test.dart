@@ -4,7 +4,7 @@ import 'package:soar_score_contest/services/participants/participant_field_rules
 import 'package:soar_score_contest/services/participants/participant_form_values.dart';
 
 void main() {
-  test('names and email are required, other fields are free', () {
+  test('names are required; a blank email passes', () {
     expect(
       participantFieldError(ParticipantField.firstName, ' '),
       'Enter a first name',
@@ -13,7 +13,8 @@ void main() {
       participantFieldError(ParticipantField.lastName, ''),
       'Enter a last name',
     );
-    expect(participantFieldError(ParticipantField.email, ''), 'Enter an email');
+    expect(participantFieldError(ParticipantField.email, ''), isNull);
+    expect(participantFieldError(ParticipantField.email, '   '), isNull);
     expect(participantFieldError(ParticipantField.club, ''), isNull);
     expect(participantFieldError(ParticipantField.country, ''), isNull);
   });
@@ -47,6 +48,15 @@ void main() {
     expect(participantErrors(values, skip: {ParticipantField.email}).keys, [
       ParticipantField.lastName,
     ]);
+    expect(
+      participantErrors(
+        const ParticipantFormValues({
+          ParticipantField.firstName: 'Ada',
+          ParticipantField.lastName: 'Lovelace',
+        }),
+      ),
+      isEmpty,
+    );
   });
 
   test('maskEmail keeps the first letter and the domain', () {

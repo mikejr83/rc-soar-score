@@ -14,10 +14,7 @@ String? participantFieldError(ParticipantField field, String value) {
     case ParticipantField.lastName:
       return text.isEmpty ? 'Enter a last name' : null;
     case ParticipantField.email:
-      if (text.isEmpty) {
-        return 'Enter an email';
-      }
-      return _emailShape.hasMatch(text)
+      return text.isEmpty || _emailShape.hasMatch(text)
           ? null
           : 'Enter an email like name@example.com';
     default:

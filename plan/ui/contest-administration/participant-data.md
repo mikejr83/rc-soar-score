@@ -4,7 +4,7 @@ The participant editor manages a director-owned reusable participant record. It 
 
 ## Fields
 
-Required fields are first name, last name, and email. Optional fields are club, FAI number, national organization ID, city, state/province, and country. Email is always marked private and is used for matching only; it is never included in a public contest projection.
+Required fields are first name and last name. Optional fields are email, club, FAI number, national organization ID, city, state/province, and country. Email is always marked private and is used for matching only; it is never included in a public contest projection. When the email is blank, the editor warns, without blocking the save, that the participant can't be sent a self-scoring invitation by email (a QR code or link works instead) and can't be matched to their account or a participant directory entry.
 
 A participant profile is always the director's own editable copy. A pilot's account never changes it, so no field is read-only because of an account. Contest-specific class, role, team and number are edited on the contest participant row, not on the reusable profile. A profile also lists the person's models, which can be added or edited from the profile or from a contest participant row; the models a pilot enters in a contest are snapshotted on the row.
 

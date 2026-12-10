@@ -36,6 +36,14 @@ const _directoryPilot = (
 String get _directoryPilotName =>
     '${_directoryPilot.first} ${_directoryPilot.last}';
 
+/// The editor's advisory shown while the email is blank: saving goes
+/// through, but the person can't be invited or matched without it.
+const String _noEmailWarning =
+    'Without an email, they can’t get a self-scoring invitation by '
+    'email (a QR code or link works too), and the app can’t match '
+    'them to their account or a participant directory entry. You '
+    'can still save without one.';
+
 /// Asks the web test server to change the seeded pilot's club and city in the
 /// pilot directory, so a director who already took their details sees the
 /// "newer details" offer. Web only; the step that calls it is `webOnly`.
@@ -86,6 +94,10 @@ Future<void> runParticipantsPhase(Journey journey, JourneyContext data) async {
   await journey.step(
     'Delete asks first',
     () => inManager(() => _deleteAsksFirst(tester)),
+  );
+  await journey.step(
+    'A participant can be saved without an email',
+    () => inManager(() => _saveWithoutEmail(tester)),
   );
   await journey.step(
     'A directory pilot is added from the editor and shows Remote (web)',
@@ -327,6 +339,33 @@ Future<void> _deleteAsksFirst(WidgetTester tester) async {
   );
   await pumpUntilFound(tester, find.text('No participants match.'));
   expect(participantRow('E2E Deleteme'), findsNothing);
+}
+
+/// A participant can be saved without an email. The editor warns why an
+/// email is useful, but the save goes through and the saved profile shows
+/// no email.
+Future<void> _saveWithoutEmail(WidgetTester tester) async {
+  await tapVisible(tester, find.byKey(const ValueKey('add-participant')));
+  await pumpUntilFound(tester, find.byKey(const ValueKey('first-name')));
+  await enterIn(tester, find.byKey(const ValueKey('first-name')), 'E2E');
+  await enterIn(tester, find.byKey(const ValueKey('last-name')), 'Noemail');
+
+  // The blank email warns without blocking and looks for no duplicate.
+  expect(find.text(_noEmailWarning), findsOneWidget);
+  expect(find.text('Checking for an existing participant…'), findsNothing);
+
+  await saveParticipant(tester);
+
+  await searchParticipants(tester, 'E2E Noemail');
+  final row = participantRow('E2E Noemail');
+  await pumpUntilFound(tester, row);
+  await selectParticipant(tester, 'E2E Noemail');
+  // The contact section shows the label with no email value.
+  expect(
+    find.text(AppLocalizationsEn().participantsEmailPrivate),
+    findsOneWidget,
+  );
+  expect(find.text('—'), findsWidgets);
 }
 
 /// The manager list pane's chip that marks a participant as a directory copy.

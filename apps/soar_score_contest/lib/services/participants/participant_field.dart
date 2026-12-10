@@ -15,7 +15,7 @@ enum ParticipantField {
   final String label;
 
   /// Fields the profile cannot be saved without.
-  bool get required => this == firstName || this == lastName || this == email;
+  bool get required => this == firstName || this == lastName;
 }
 
 /// A group of fields shown together in the editor.
