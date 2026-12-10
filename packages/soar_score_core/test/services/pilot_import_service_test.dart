@@ -261,6 +261,32 @@ void main() {
     expect(outcome.updated.single.faiNumber, 'F1');
   });
 
+  test(
+    'an approved update of a remembered pilot replaces the number',
+    () async {
+      final existing = _profile(fai: 'F1');
+      repo.stored[existing.id] = existing;
+      final link = PilotImportLink(
+        id: Id.create(),
+        ownerAccountId: _owner,
+        sourcePilotNo: 1,
+        participantProfileId: existing.id,
+        sourceValues: PilotImportMatcher.sourceValues(_draft(fai: 'F1')),
+        createdAt: _earlier,
+        updatedAt: _earlier,
+      );
+      final match = matcher
+          .match([_draft(fai: 'F2')], [existing], links: [link])
+          .single;
+      expect(match.remembered, isTrue);
+      expect(match.defaultAction, PilotImportAction.ask);
+      final outcome = await service.apply(_owner, [
+        PilotImportSelection(match: match, choice: PilotImportChoice.update),
+      ], metadata: _metadata());
+      expect(outcome.updated.single.faiNumber, 'F2');
+    },
+  );
+
   test('an update that cannot name its profile is refused', () async {
     final a = _profile(email: 'e@x.test', first: 'A', last: 'A');
     final b = _profile(email: 'e@x.test', first: 'B', last: 'B');

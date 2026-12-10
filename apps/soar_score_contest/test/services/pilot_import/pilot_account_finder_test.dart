@@ -194,6 +194,26 @@ void main() {
     },
   );
 
+  test('a value longer than the directory accepts is not asked', () async {
+    final long = 'N' * 255;
+    final pat = _pilot('Pat', 'Pilot', email: 'pat@example.com');
+    final lee = ParticipantProfile(
+      id: Id.create(),
+      ownerAccountId: Id.create(),
+      firstName: 'Lee',
+      lastName: 'Long',
+      nationalOrgId: long,
+      createdAt: DateTime.utc(2026, 12),
+      updatedAt: DateTime.utc(2026, 12),
+    );
+    byValue['pat@example.com'] = [_listed(1, 'Pat', 'Pilot')];
+    final result = await finder().search([pat, lee]);
+    expect(lookups.map((l) => l.value), ['pat@example.com']);
+    expect(result.skipped, 1);
+    expect(result.notChecked, isEmpty);
+    expect(result.matches, hasLength(1));
+  });
+
   test('another name on the listed entry is not the pilot', () async {
     final pat = _pilot('Pat', 'Pilot', email: 'pat@example.com');
     byValue['pat@example.com'] = [_listed(1, 'Sam', 'Someone')];

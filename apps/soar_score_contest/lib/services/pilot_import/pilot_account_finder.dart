@@ -81,14 +81,17 @@ class PilotAccountLinkResult {
 /// newer details are offered later by the usual directory update notice.
 ///
 /// The server limits how many lookups an account can make, so the search
-/// tries the email first, stops at the first key that finds the pilot, and
-/// reports the pilots it did not reach.
+/// tries the email first, asks every key a pilot has (two keys that name
+/// different accounts offer none), and reports the pilots it did not reach.
 class PilotAccountFinder {
   PilotAccountFinder(this.updates);
 
   final DirectoryUpdates updates;
 
   ApiClient get _hosted => updates.hostedClient;
+
+  /// The longest value the directory's lookup accepts.
+  static const maxKeyLength = 254;
 
   static const _keys = [
     DirectoryLookupKeyDto.email,
@@ -103,7 +106,12 @@ class PilotAccountFinder {
       DirectoryLookupKeyDto.nationalOrgId => p.nationalOrgId,
     };
     final text = raw?.trim();
-    return text == null || text.isEmpty ? null : text;
+    // A value the directory refuses for ever (too long) is not asked: asking
+    // again could never succeed, and the pilot would stay unchecked. Such a
+    // pilot counts among those not looked up.
+    return text == null || text.isEmpty || text.length > maxKeyLength
+        ? null
+        : text;
   }
 
   /// Whether [profile] holds a key the directory can be asked about.
@@ -189,6 +197,9 @@ class PilotAccountFinder {
         );
       } on ApiHttpError catch (e) {
         if (e.statusCode == 429) return const _Lookup.rateLimited();
+        // The directory refuses this value for ever: asking again cannot
+        // help, so it is left out instead of kept for a retry.
+        if (e.statusCode == 400) continue;
         failure = e;
         continue;
       } on Object catch (e) {

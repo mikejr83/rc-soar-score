@@ -127,12 +127,15 @@ class PilotImportService {
           }
           // A pilot matched on the name alone was linked by the director's
           // say-so: that never replaces a registration number already stored.
+          // A remembered pilot (an exact match with changed details) keeps
+          // the explicit Update the director approved in the review.
           final merged = merge(
             current,
             selection.match.draft,
             now,
             keepRegistrationNumbers:
-                selection.match.defaultAction == PilotImportAction.ask,
+                selection.match.defaultAction == PilotImportAction.ask &&
+                !selection.match.remembered,
           );
           if (merged == null) {
             unchanged++;
