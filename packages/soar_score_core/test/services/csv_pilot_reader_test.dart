@@ -41,7 +41,52 @@ void main() {
     expect(draft.pilots.map((p) => p.lastName), ['Smith, Jr.', 'Jones']);
     expect(draft.pilots.first.club, 'Club "A"');
     expect(draft.pilots.last.club, isNull);
-    expect(draft.pilots.last.sourceRow, 3);
+    expect(draft.pilots.last.sourceRow, 5);
+  });
+
+  group('row numbers are the lines the records start on', () {
+    const pad = '\n\n,,\n \n';
+
+    test('after blank lines and empty records', () {
+      final draft = reader.read(
+        'first_name,last_name\nAnn,Smith$pad${'Bob,Jones\n'}',
+      );
+      expect(draft.pilots.map((p) => p.sourceRow), [2, 6]);
+    });
+
+    test('for a skipped row', () {
+      final draft = reader.read(
+        'first_name,last_name\nAnn,Smith$pad${'Bob,\n'}',
+      );
+      expect(draft.skipped.single.sourceRow, 6);
+    });
+
+    test('for an invalid email and a duplicate', () {
+      final draft = reader.read(
+        'first_name,last_name,email\nAnn,Smith,a@x.com$pad'
+        'Ann,Smith,a@x.com\nBob,Lee,bad\n',
+      );
+      expect(draft.pilots[1].sourceRow, 6);
+      expect(draft.pilots[2].warnings.single.sourceRow, 7);
+      final matches = const PilotImportMatcher().match(draft.pilots, const []);
+      expect(matches[1].duplicateOfSourceRow, 2);
+    });
+
+    test('after a quoted cell that spans lines (CRLF and a BOM)', () {
+      final draft = reader.read(
+        '\uFEFFfirst_name,last_name,club\r\n'
+        'Ann,Smith,"North\r\nField"\r\n'
+        '\r\n'
+        'Bob,Jones,\r\n',
+      );
+      expect(draft.pilots.map((p) => p.sourceRow), [2, 5]);
+      expect(draft.pilots.first.club, 'North\r\nField');
+    });
+
+    test('with a lone carriage return as the line ending', () {
+      final draft = reader.read('first_name,last_name\rAnn,Smith\r\rBob,Lee');
+      expect(draft.pilots.map((p) => p.sourceRow), [2, 4]);
+    });
   });
 
   test('detects semicolon and tab delimiters', () {
