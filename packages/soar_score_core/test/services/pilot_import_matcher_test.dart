@@ -296,12 +296,14 @@ void main() {
   });
 
   group('country comparison', () {
-    test('a country alias and full name that share a code are not a change',
-        () {
-      final p = _profile(email: 'a@x.test', country: 'United States');
-      final m = one(_draft(email: 'a@x.test', country: 'USA'), [p]);
-      expect(m.isUnchanged, isTrue);
-    });
+    test(
+      'a country alias and full name that share a code are not a change',
+      () {
+        final p = _profile(email: 'a@x.test', country: 'United States');
+        final m = one(_draft(email: 'a@x.test', country: 'USA'), [p]);
+        expect(m.isUnchanged, isTrue);
+      },
+    );
 
     test('an IOC code and full name that share a code are not a change', () {
       final p = _profile(email: 'a@x.test', country: 'Germany');
@@ -312,10 +314,7 @@ void main() {
     test('two different countries are a change', () {
       final p = _profile(email: 'a@x.test', country: 'France');
       final m = one(_draft(email: 'a@x.test', country: 'Italy'), [p]);
-      expect(
-        {for (final c in m.changes) c.field: c.to},
-        {'country': 'Italy'},
-      );
+      expect({for (final c in m.changes) c.field: c.to}, {'country': 'Italy'});
     });
 
     test('two unknown country strings are a change', () {
