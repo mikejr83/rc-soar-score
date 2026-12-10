@@ -117,6 +117,14 @@ void main() {
     expect(draft.droppedFieldCounts, {'phone': 2, 'notes': 1});
   });
 
+  test('a repeated unused header is listed and counted once', () {
+    final draft = reader.read(
+      'first_name,last_name,phone,phone\nA,B,555,555b\n',
+    );
+    expect(draft.warnings.single.detail, 'phone');
+    expect(draft.droppedFieldCounts, {'phone': 1});
+  });
+
   test('refuses an empty file, a missing required column and no rows', () {
     expect(codes(reader.read('')), [PilotImportWarning.csvEmpty]);
     expect(codes(reader.read('\n ,, \n')), [PilotImportWarning.csvEmpty]);
