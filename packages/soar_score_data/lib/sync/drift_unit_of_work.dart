@@ -6,6 +6,7 @@ import '../schema/database_profile.dart';
 import 'assignment_markers.dart';
 import 'entity_stores.dart';
 import 'mutation_payload.dart';
+import 'participant_owner_lock.dart';
 import 'contest_gate.dart';
 import 'pending_announcements.dart';
 import 'scope_sequence.dart';
@@ -73,6 +74,9 @@ class _Context implements core.WriteContext {
     T entity, {
     required core.MutationMetadata metadata,
   }) async {
+    if (entity is core.ParticipantProfile) {
+      await lockParticipantOwner(_uow._db, entity.ownerAccountId);
+    }
     final store = _uow._stores.of(entity.entityType);
     final stored = await store.findJson(entity.id);
     final storedRevision = stored?['revision'] as int?;
@@ -123,6 +127,9 @@ class _Context implements core.WriteContext {
     core.Synchronizable entity, {
     required core.MutationMetadata metadata,
   }) async {
+    if (entity is core.ParticipantProfile) {
+      await lockParticipantOwner(_uow._db, entity.ownerAccountId);
+    }
     final store = _uow._stores.of(entity.entityType);
     final stored = await store.findJson(entity.id);
     if (stored == null) return;
