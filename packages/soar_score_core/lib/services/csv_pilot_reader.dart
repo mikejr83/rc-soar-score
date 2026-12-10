@@ -85,8 +85,10 @@ class CsvPilotReader {
     }
 
     final known = {...requiredColumns, ...optionalColumns};
+    // Each unused name once, in file order: a repeated header is read from its
+    // first column only, like every other column.
     final unknown = [
-      for (final h in header)
+      for (final h in <String>{...header})
         if (h.isNotEmpty && !known.contains(h)) h,
     ];
     final index = <String, int>{};
