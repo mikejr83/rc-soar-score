@@ -179,6 +179,21 @@ void main() {
     expect(result.contested, hasLength(2));
   });
 
+  test(
+    'an email match with a failed FAI lookup is kept to check again',
+    () async {
+      final pat = _pilot('Pat', 'Pilot', email: 'pat@example.com', fai: 'F1');
+      byValue['pat@example.com'] = [_listed(1, 'Pat', 'Pilot')];
+      failValues = {'F1'};
+      final result = await finder().search([pat]);
+      expect(result.matches, isEmpty);
+      expect(result.notChecked, [pat]);
+      failValues = {};
+      final again = await finder().search([pat]);
+      expect(again.matches, hasLength(1));
+    },
+  );
+
   test('another name on the listed entry is not the pilot', () async {
     final pat = _pilot('Pat', 'Pilot', email: 'pat@example.com');
     byValue['pat@example.com'] = [_listed(1, 'Sam', 'Someone')];

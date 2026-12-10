@@ -214,7 +214,11 @@ class PilotAccountFinder {
     if (distinct.length > 1) {
       return _Lookup(answered: true, contested: distinct.values.toList());
     }
-    if (distinct.isEmpty) return _Lookup(answered: answered, failure: failure);
+    // An identifier that could not be asked may name a different account, so
+    // nothing is offered yet: the pilot is kept to check again.
+    if (distinct.isEmpty || failure != null) {
+      return _Lookup(answered: answered, failure: failure);
+    }
     final entry = distinct.values.single;
     final copied = entry.copiedProfileId;
     if (copied != null) {
