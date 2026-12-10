@@ -41,6 +41,9 @@ class FakePilotImportStore implements PilotImportStore, PilotImportLinkStore {
 
   List<ParticipantProfile> profiles;
   List<PilotImportLink> links = [];
+
+  @override
+  Set<PilotImportSource> sources = PilotImportSource.values.toSet();
   @override
   Future<List<PilotImportLink>> existingLinks() async => links;
 

@@ -14109,5 +14109,117 @@
   "invitationsLinkStale": "Le lien de ce pilote a été modifié par quelqu’un d’autre. Rechargez la page pour voir le lien actuel.",
   "@invitationsLinkStale": {
     "description": "Reason Copy and Send are off for a pilot whose link was replaced by another request and could not be reloaded."
+  },
+  "pilotImportCsvButton": "Importer des pilotes depuis un CSV…",
+  "@pilotImportCsvButton": {
+    "description": "Button on the Participants page that imports pilots from a CSV file."
+  },
+  "pilotImportCsvTitle": "Importer des pilotes depuis un CSV",
+  "@pilotImportCsvTitle": {
+    "description": "Title of the dialog that imports pilots from a CSV file."
+  },
+  "pilotImportCsvIntro": "Choisissez un fichier CSV avec un pilote par ligne. Le fichier est lu ici et vous vérifiez les pilotes avant que quoi que ce soit soit enregistré.",
+  "@pilotImportCsvIntro": {
+    "description": "Explains the CSV pilot import before a file is chosen."
+  },
+  "pilotImportCsvSchemaLink": "Comment formater le fichier",
+  "@pilotImportCsvSchemaLink": {
+    "description": "Link to the page that describes the columns of the pilot CSV file."
+  },
+  "pilotImportCsvTemplateLink": "Télécharger le modèle",
+  "@pilotImportCsvTemplateLink": {
+    "description": "Link that downloads an example pilot CSV file."
+  },
+  "pilotImportCsvLinkFailed": "Le lien n’a pas pu être ouvert.",
+  "@pilotImportCsvLinkFailed": {
+    "description": "Shown when the browser could not open a link in the CSV import dialog."
+  },
+  "pilotImportCsvMaybeHint": "Lier ajoute au participant choisi les informations manquantes du fichier. Les noms et les numéros d’enregistrement ne sont jamais écrasés.",
+  "@pilotImportCsvMaybeHint": {
+    "description": "Explains the Link choice for pilots who might already be participants, in a CSV import."
+  },
+  "pilotImportCsvDuplicateOfRow": "Ressemble au pilote de la ligne {row}.",
+  "@pilotImportCsvDuplicateOfRow": {
+    "description": "Marks a CSV pilot who looks like another pilot earlier in the same file.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotImportCsvSkippedRows": "{count, plural, =1{La ligne {rows} n’a pas de prénom ou de nom et a été ignorée.} other{Les lignes {rows} n’ont pas de prénom ou de nom et ont été ignorées.}}",
+  "@pilotImportCsvSkippedRows": {
+    "description": "Says which CSV rows were left out for a missing name.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotImportCsvBadEmails": "{count, plural, =1{L’adresse e-mail de la ligne {rows} n’est pas valide et a été laissée vide.} other{Les adresses e-mail des lignes {rows} ne sont pas valides et ont été laissées vides.}}",
+  "@pilotImportCsvBadEmails": {
+    "description": "Says which CSV rows had an invalid email address that was left blank.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotImportCsvUnusedColumns": "Colonnes non utilisées : {columns}.",
+  "@pilotImportCsvUnusedColumns": {
+    "description": "Lists the CSV columns the pilot import ignores.",
+    "placeholders": {
+      "columns": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotImportCsvEmpty": "Le fichier est vide. Ajoutez une ligne d’en-tête et un pilote par ligne.",
+  "@pilotImportCsvEmpty": {
+    "description": "Shown when the CSV file has no rows."
+  },
+  "pilotImportCsvMissingColumn": "Il manque dans la ligne d’en-tête : {columns}.",
+  "@pilotImportCsvMissingColumn": {
+    "description": "Shown when the CSV file lacks a required column; the placeholder names the columns.",
+    "placeholders": {
+      "columns": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotImportCsvTooManyRows": "Le fichier contient {count} pilotes, mais un import en accepte au plus {max}. Scindez le fichier et importez les parties.",
+  "@pilotImportCsvTooManyRows": {
+    "description": "Shown when the CSV file has more pilots than one import accepts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotImportCsvTooLarge": "Le fichier dépasse {kb} Ko. Scindez le fichier et importez les parties.",
+  "@pilotImportCsvTooLarge": {
+    "description": "Shown when the CSV file is bigger than one import accepts.",
+    "placeholders": {
+      "kb": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotImportCsvUnreadable": "Le fichier n’a pas pu être lu comme du texte UTF-8. Enregistrez-le en CSV (UTF-8) et réessayez.",
+  "@pilotImportCsvUnreadable": {
+    "description": "Shown when the CSV file is not valid UTF-8 text."
+  },
+  "participantsEmptyImportHint": "Vous avez une liste de pilotes ? Importez-la depuis un fichier CSV.",
+  "@participantsEmptyImportHint": {
+    "description": "Hint under the empty participants list that points to the CSV pilot import."
   }
 }

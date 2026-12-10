@@ -49,6 +49,54 @@ void main() {
     });
   });
 
+  group('CSV pilot import', () {
+    tearDown(() => PilotImportStore.current = null);
+
+    testWidgets('is offered beside GliderScore, with a hint when empty', (
+      tester,
+    ) async {
+      PilotImportStore.current = FakePilotImportStore(const []);
+      final client = clientFor(
+        (_) async => json({'participants': <Object?>[]}),
+      );
+      await tester.pumpWidget(participantsApp(client));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('import-pilots')), findsOneWidget);
+      expect(find.byKey(const ValueKey('import-pilots-csv')), findsOneWidget);
+      expect(find.text(l10n.pilotImportCsvButton), findsOneWidget);
+      expect(find.text(l10n.participantsEmptyImportHint), findsOneWidget);
+    });
+
+    testWidgets('is the only import where the store reads CSV only', (
+      tester,
+    ) async {
+      PilotImportStore.current = FakePilotImportStore(const [])
+        ..sources = {PilotImportSource.csv};
+      final client = clientFor(
+        (_) async => json({
+          'participants': [profile('Ada', 'Lovelace').toJson()],
+        }),
+      );
+      await tester.pumpWidget(participantsApp(client));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('import-pilots')), findsNothing);
+      expect(find.byKey(const ValueKey('import-pilots-csv')), findsOneWidget);
+    });
+
+    testWidgets('has no CSV button or hint without a store', (tester) async {
+      final client = clientFor(
+        (_) async => json({'participants': <Object?>[]}),
+      );
+      await tester.pumpWidget(participantsApp(client));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('import-pilots-csv')), findsNothing);
+      expect(find.text(l10n.participantsEmptyImportHint), findsNothing);
+    });
+  });
+
   testWidgets('lists the participants the API returns', (tester) async {
     final client = clientFor(
       (_) async => json({

@@ -37,5 +37,219 @@
       "fr": "Activez les équipes pour inviter des assistants.",
       "it": "Attiva le squadre per invitare gli assistenti."
     }
+  },
+  "pilotImportCsvButton": "Import pilots from CSV…",
+  "@pilotImportCsvButton": {
+    "description": "Button on the Participants page that imports pilots from a CSV file.",
+    "x-translations": {
+      "de": "Piloten aus CSV importieren…",
+      "es": "Importar pilotos desde CSV…",
+      "fr": "Importer des pilotes depuis un CSV…",
+      "it": "Importa piloti da CSV…"
+    }
+  },
+  "pilotImportCsvTitle": "Import pilots from CSV",
+  "@pilotImportCsvTitle": {
+    "description": "Title of the dialog that imports pilots from a CSV file.",
+    "x-translations": {
+      "de": "Piloten aus CSV importieren",
+      "es": "Importar pilotos desde CSV",
+      "fr": "Importer des pilotes depuis un CSV",
+      "it": "Importa piloti da CSV"
+    }
+  },
+  "pilotImportCsvIntro": "Choose a CSV file with one pilot per row. The file is read here and you review the pilots before anything is saved.",
+  "@pilotImportCsvIntro": {
+    "description": "Explains the CSV pilot import before a file is chosen.",
+    "x-translations": {
+      "de": "Wählen Sie eine CSV-Datei mit einem Piloten pro Zeile. Die Datei wird hier gelesen, und Sie prüfen die Piloten, bevor etwas gespeichert wird.",
+      "es": "Elija un archivo CSV con un piloto por fila. El archivo se lee aquí y usted revisa los pilotos antes de guardar nada.",
+      "fr": "Choisissez un fichier CSV avec un pilote par ligne. Le fichier est lu ici et vous vérifiez les pilotes avant que quoi que ce soit soit enregistré.",
+      "it": "Scegli un file CSV con un pilota per riga. Il file viene letto qui e controlli i piloti prima che venga salvato qualcosa."
+    }
+  },
+  "pilotImportCsvSchemaLink": "How to format the file",
+  "@pilotImportCsvSchemaLink": {
+    "description": "Link to the page that describes the columns of the pilot CSV file.",
+    "x-translations": {
+      "de": "So formatieren Sie die Datei",
+      "es": "Cómo dar formato al archivo",
+      "fr": "Comment formater le fichier",
+      "it": "Come formattare il file"
+    }
+  },
+  "pilotImportCsvTemplateLink": "Download the template",
+  "@pilotImportCsvTemplateLink": {
+    "description": "Link that downloads an example pilot CSV file.",
+    "x-translations": {
+      "de": "Vorlage herunterladen",
+      "es": "Descargar la plantilla",
+      "fr": "Télécharger le modèle",
+      "it": "Scarica il modello"
+    }
+  },
+  "pilotImportCsvLinkFailed": "The link could not be opened.",
+  "@pilotImportCsvLinkFailed": {
+    "description": "Shown when the browser could not open a link in the CSV import dialog.",
+    "x-translations": {
+      "de": "Der Link konnte nicht geöffnet werden.",
+      "es": "No se pudo abrir el enlace.",
+      "fr": "Le lien n’a pas pu être ouvert.",
+      "it": "Impossibile aprire il link."
+    }
+  },
+  "pilotImportCsvMaybeHint": "Link adds missing details from the file to the participant you pick. Names and registration numbers are never overwritten.",
+  "@pilotImportCsvMaybeHint": {
+    "description": "Explains the Link choice for pilots who might already be participants, in a CSV import.",
+    "x-translations": {
+      "de": "Verknüpfen ergänzt fehlende Angaben aus der Datei beim gewählten Teilnehmer. Namen und Registrierungsnummern werden nie überschrieben.",
+      "es": "Vincular añade al participante elegido los datos que faltan del archivo. Los nombres y los números de registro nunca se sobrescriben.",
+      "fr": "Lier ajoute au participant choisi les informations manquantes du fichier. Les noms et les numéros d’enregistrement ne sont jamais écrasés.",
+      "it": "Collega aggiunge al partecipante scelto i dettagli mancanti del file. Nomi e numeri di registrazione non vengono mai sovrascritti."
+    }
+  },
+  "pilotImportCsvDuplicateOfRow": "Looks like the pilot in row {row}.",
+  "@pilotImportCsvDuplicateOfRow": {
+    "description": "Marks a CSV pilot who looks like another pilot earlier in the same file.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Sieht aus wie der Pilot in Zeile {row}.",
+      "es": "Parece el piloto de la fila {row}.",
+      "fr": "Ressemble au pilote de la ligne {row}.",
+      "it": "Sembra il pilota della riga {row}."
+    }
+  },
+  "pilotImportCsvSkippedRows": "{count, plural, =1{Row {rows} has no first or last name and was left out.} other{Rows {rows} have no first or last name and were left out.}}",
+  "@pilotImportCsvSkippedRows": {
+    "description": "Says which CSV rows were left out for a missing name.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "{count, plural, =1{Zeile {rows} hat keinen Vor- oder Nachnamen und wurde ausgelassen.} other{Die Zeilen {rows} haben keinen Vor- oder Nachnamen und wurden ausgelassen.}}",
+      "es": "{count, plural, =1{La fila {rows} no tiene nombre o apellido y se omitió.} other{Las filas {rows} no tienen nombre o apellido y se omitieron.}}",
+      "fr": "{count, plural, =1{La ligne {rows} n’a pas de prénom ou de nom et a été ignorée.} other{Les lignes {rows} n’ont pas de prénom ou de nom et ont été ignorées.}}",
+      "it": "{count, plural, =1{La riga {rows} non ha nome o cognome ed è stata esclusa.} other{Le righe {rows} non hanno nome o cognome e sono state escluse.}}"
+    }
+  },
+  "pilotImportCsvBadEmails": "{count, plural, =1{The email address in row {rows} is not valid and was left blank.} other{The email addresses in rows {rows} are not valid and were left blank.}}",
+  "@pilotImportCsvBadEmails": {
+    "description": "Says which CSV rows had an invalid email address that was left blank.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "{count, plural, =1{Die E-Mail-Adresse in Zeile {rows} ist ungültig und wurde leer gelassen.} other{Die E-Mail-Adressen in den Zeilen {rows} sind ungültig und wurden leer gelassen.}}",
+      "es": "{count, plural, =1{El correo de la fila {rows} no es válido y se dejó en blanco.} other{Los correos de las filas {rows} no son válidos y se dejaron en blanco.}}",
+      "fr": "{count, plural, =1{L’adresse e-mail de la ligne {rows} n’est pas valide et a été laissée vide.} other{Les adresses e-mail des lignes {rows} ne sont pas valides et ont été laissées vides.}}",
+      "it": "{count, plural, =1{L’indirizzo email della riga {rows} non è valido ed è stato lasciato vuoto.} other{Gli indirizzi email delle righe {rows} non sono validi e sono stati lasciati vuoti.}}"
+    }
+  },
+  "pilotImportCsvUnusedColumns": "Columns not used: {columns}.",
+  "@pilotImportCsvUnusedColumns": {
+    "description": "Lists the CSV columns the pilot import ignores.",
+    "placeholders": {
+      "columns": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Nicht verwendete Spalten: {columns}.",
+      "es": "Columnas no utilizadas: {columns}.",
+      "fr": "Colonnes non utilisées : {columns}.",
+      "it": "Colonne non utilizzate: {columns}."
+    }
+  },
+  "pilotImportCsvEmpty": "The file is empty. Add a header row and one pilot per row.",
+  "@pilotImportCsvEmpty": {
+    "description": "Shown when the CSV file has no rows.",
+    "x-translations": {
+      "de": "Die Datei ist leer. Fügen Sie eine Kopfzeile und einen Piloten pro Zeile hinzu.",
+      "es": "El archivo está vacío. Añada una fila de encabezado y un piloto por fila.",
+      "fr": "Le fichier est vide. Ajoutez une ligne d’en-tête et un pilote par ligne.",
+      "it": "Il file è vuoto. Aggiungi una riga di intestazione e un pilota per riga."
+    }
+  },
+  "pilotImportCsvMissingColumn": "The header row is missing: {columns}.",
+  "@pilotImportCsvMissingColumn": {
+    "description": "Shown when the CSV file lacks a required column; the placeholder names the columns.",
+    "placeholders": {
+      "columns": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "In der Kopfzeile fehlt: {columns}.",
+      "es": "Falta en la fila de encabezado: {columns}.",
+      "fr": "Il manque dans la ligne d’en-tête : {columns}.",
+      "it": "Nella riga di intestazione manca: {columns}."
+    }
+  },
+  "pilotImportCsvTooManyRows": "The file has {count} pilots, but one import takes at most {max}. Split the file and import the parts.",
+  "@pilotImportCsvTooManyRows": {
+    "description": "Shown when the CSV file has more pilots than one import accepts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Die Datei enthält {count} Piloten, ein Import nimmt aber höchstens {max}. Teilen Sie die Datei und importieren Sie die Teile.",
+      "es": "El archivo tiene {count} pilotos, pero una importación admite como máximo {max}. Divida el archivo e importe las partes.",
+      "fr": "Le fichier contient {count} pilotes, mais un import en accepte au plus {max}. Scindez le fichier et importez les parties.",
+      "it": "Il file contiene {count} piloti, ma un’importazione ne accetta al massimo {max}. Dividi il file e importa le parti."
+    }
+  },
+  "pilotImportCsvTooLarge": "The file is larger than {kb} KB. Split the file and import the parts.",
+  "@pilotImportCsvTooLarge": {
+    "description": "Shown when the CSV file is bigger than one import accepts.",
+    "placeholders": {
+      "kb": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Die Datei ist größer als {kb} KB. Teilen Sie die Datei und importieren Sie die Teile.",
+      "es": "El archivo supera los {kb} KB. Divida el archivo e importe las partes.",
+      "fr": "Le fichier dépasse {kb} Ko. Scindez le fichier et importez les parties.",
+      "it": "Il file supera {kb} KB. Dividi il file e importa le parti."
+    }
+  },
+  "pilotImportCsvUnreadable": "The file could not be read as UTF-8 text. Save it as CSV (UTF-8) and try again.",
+  "@pilotImportCsvUnreadable": {
+    "description": "Shown when the CSV file is not valid UTF-8 text.",
+    "x-translations": {
+      "de": "Die Datei konnte nicht als UTF-8-Text gelesen werden. Speichern Sie sie als CSV (UTF-8) und versuchen Sie es erneut.",
+      "es": "No se pudo leer el archivo como texto UTF-8. Guárdelo como CSV (UTF-8) e inténtelo de nuevo.",
+      "fr": "Le fichier n’a pas pu être lu comme du texte UTF-8. Enregistrez-le en CSV (UTF-8) et réessayez.",
+      "it": "Impossibile leggere il file come testo UTF-8. Salvalo come CSV (UTF-8) e riprova."
+    }
+  },
+  "participantsEmptyImportHint": "Have a list of pilots? Import them from a CSV file.",
+  "@participantsEmptyImportHint": {
+    "description": "Hint under the empty participants list that points to the CSV pilot import.",
+    "x-translations": {
+      "de": "Haben Sie eine Pilotenliste? Importieren Sie sie aus einer CSV-Datei.",
+      "es": "¿Tiene una lista de pilotos? Impórtela desde un archivo CSV.",
+      "fr": "Vous avez une liste de pilotes ? Importez-la depuis un fichier CSV.",
+      "it": "Hai un elenco di piloti? Importalo da un file CSV."
+    }
   }
 }
