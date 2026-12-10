@@ -103,6 +103,7 @@ class CsvPilotReader {
 
     final pilots = <PilotDraft>[];
     final skipped = <SkippedPilot>[];
+    final dropped = <String, int>{};
     for (final (row, cells) in dataLines) {
       final first = cell(cells, 'first_name');
       final last = cell(cells, 'last_name');
@@ -117,6 +118,13 @@ class CsvPilotReader {
         continue;
       }
       final warnings = <PilotImportWarning>[];
+
+      // Only values of pilots that are imported count as left out.
+      for (final column in unknown) {
+        if (cell(cells, column) != null) {
+          dropped[column] = (dropped[column] ?? 0) + 1;
+        }
+      }
 
       var email = cell(cells, 'email');
       if (email != null && !_emailPattern.hasMatch(email)) {
@@ -167,7 +175,7 @@ class CsvPilotReader {
       pilots: pilots,
       skipped: skipped,
       excludedTestUsers: 0,
-      droppedFieldCounts: {for (final u in unknown) u: dataLines.length},
+      droppedFieldCounts: dropped,
       warnings: [
         if (unknown.isNotEmpty)
           PilotImportWarning(

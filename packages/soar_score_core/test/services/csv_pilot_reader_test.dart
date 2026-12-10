@@ -105,6 +105,18 @@ void main() {
     expect(draft.pilots, hasLength(1));
   });
 
+  test('counts only populated values of imported pilots as left out', () {
+    final draft = reader.read(
+      'first_name,last_name,phone,notes,fax\n'
+      'A,B,555,,\n'
+      'C,D,,hi,\n'
+      'E,,999,x,\n'
+      'F,G,777,,\n',
+    );
+    expect(draft.warnings.single.detail, 'phone, notes, fax');
+    expect(draft.droppedFieldCounts, {'phone': 2, 'notes': 1});
+  });
+
   test('refuses an empty file, a missing required column and no rows', () {
     expect(codes(reader.read('')), [PilotImportWarning.csvEmpty]);
     expect(codes(reader.read('\n ,, \n')), [PilotImportWarning.csvEmpty]);
