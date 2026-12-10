@@ -6,6 +6,11 @@ class _FakeProfiles implements ParticipantProfileRepository {
   final List<String> mutationIds = [];
   Id? failOn;
 
+  /// Runs inside [saveAll] before its own review check: a change here lands
+  /// after the service's early check and before the write, like a concurrent
+  /// request would.
+  Future<void> Function()? beforeWrite;
+
   @override
   Future<ParticipantProfile?> findById(Id id) async => stored[id];
 
@@ -55,7 +60,10 @@ class _FakeProfiles implements ParticipantProfileRepository {
   Future<List<ParticipantProfile>> saveAll(
     List<ParticipantProfile> profiles, {
     required MutationMetadata metadata,
+    ReviewedParticipants? reviewed,
   }) async {
+    await beforeWrite?.call();
+    reviewed?.check(await listForOwner(reviewed.ownerAccountId));
     final before = Map<Id, ParticipantProfile>.of(stored);
     final idsBefore = mutationIds.length;
     try {
@@ -444,6 +452,86 @@ void main() {
         reviewedRevisions: reviewed,
       );
     }
+
+    group('a change between the early check and the write', () {
+      test('an edit refuses the import and stores nothing', () async {
+        final a = await repo.save(_profile(), metadata: _metadata('seed'));
+        final reviewed = snapshot();
+        repo.beforeWrite = () async {
+          repo.beforeWrite = null;
+          await repo.save(
+            ParticipantProfile.fromJson({...a.toJson(), 'club': 'Edited'}),
+            metadata: _metadata('edit'),
+          );
+        };
+        await expectLater(
+          runReviewed([_draft(first: 'Bea', last: 'Birch')], reviewed),
+          throwsA(isA<PilotImportReviewChangedError>()),
+        );
+        expect(repo.stored, hasLength(1));
+      });
+
+      test('an addition refuses the import and stores nothing', () async {
+        await repo.save(_profile(), metadata: _metadata('seed'));
+        final reviewed = snapshot();
+        repo.beforeWrite = () async {
+          repo.beforeWrite = null;
+          await repo.save(
+            _profile(first: 'Late', last: 'Arrival'),
+            metadata: _metadata('late'),
+          );
+        };
+        await expectLater(
+          runReviewed([_draft(first: 'Bea', last: 'Birch')], reviewed),
+          throwsA(isA<PilotImportReviewChangedError>()),
+        );
+        expect(repo.stored, hasLength(2));
+        expect(
+          repo.stored.values.map((p) => p.firstName),
+          isNot(contains('Bea')),
+        );
+      });
+
+      test('a removal refuses the import and stores nothing', () async {
+        final a = await repo.save(_profile(), metadata: _metadata('seed'));
+        final reviewed = snapshot();
+        repo.beforeWrite = () async {
+          repo.beforeWrite = null;
+          await repo.delete(a.id, metadata: _metadata('gone'));
+        };
+        await expectLater(
+          runReviewed([_draft(first: 'Bea', last: 'Birch')], reviewed),
+          throwsA(isA<PilotImportReviewChangedError>()),
+        );
+        expect(repo.stored, isEmpty);
+      });
+
+      test('with no change the import goes through, and a retry adds '
+          'nothing twice', () async {
+        await repo.save(_profile(), metadata: _metadata('seed'));
+        final matches = matcher.match([
+          _draft(first: 'Bea', last: 'Birch'),
+        ], repo.stored.values.toList());
+        final selections = [
+          for (final m in matches) PilotImportSelection.defaultFor(m),
+        ];
+        final reviewed = snapshot();
+        await service.apply(
+          _owner,
+          selections,
+          metadata: _metadata(),
+          reviewedRevisions: reviewed,
+        );
+        final again = await service.apply(
+          _owner,
+          selections,
+          metadata: _metadata('op-2'),
+          reviewedRevisions: reviewed,
+        );
+        expect(again.added, isEmpty);
+        expect(repo.stored, hasLength(2));
+      });
+    });
 
     test('an unchanged list is applied', () async {
       final a = await repo.save(_profile(), metadata: _metadata('seed'));
