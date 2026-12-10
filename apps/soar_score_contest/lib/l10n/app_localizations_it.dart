@@ -10326,4 +10326,88 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get invitationsLinkStale =>
       'Il collegamento di questo pilota è stato cambiato da qualcun altro. Ricarica la pagina per vedere quello attuale.';
+
+  @override
+  String get pilotImportCsvButton => 'Importa piloti da CSV…';
+
+  @override
+  String get pilotImportCsvTitle => 'Importa piloti da CSV';
+
+  @override
+  String get pilotImportCsvIntro =>
+      'Scegli un file CSV con un pilota per riga. Il file viene letto qui e controlli i piloti prima che venga salvato qualcosa.';
+
+  @override
+  String get pilotImportCsvSchemaLink => 'Come formattare il file';
+
+  @override
+  String get pilotImportCsvTemplateLink => 'Scarica il modello';
+
+  @override
+  String get pilotImportCsvLinkFailed => 'Impossibile aprire il link.';
+
+  @override
+  String get pilotImportCsvMaybeHint =>
+      'Collega aggiunge al partecipante scelto i dettagli mancanti del file. Nomi e numeri di registrazione non vengono mai sovrascritti.';
+
+  @override
+  String pilotImportCsvDuplicateOfRow(int row) {
+    return 'Sembra il pilota della riga $row.';
+  }
+
+  @override
+  String pilotImportCsvSkippedRows(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Le righe $rows non hanno nome o cognome e sono state escluse.',
+      one: 'La riga $rows non ha nome o cognome ed è stata esclusa.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pilotImportCsvBadEmails(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Gli indirizzi email delle righe $rows non sono validi e sono stati lasciati vuoti.',
+      one:
+          'L’indirizzo email della riga $rows non è valido ed è stato lasciato vuoto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pilotImportCsvUnusedColumns(String columns) {
+    return 'Colonne non utilizzate: $columns.';
+  }
+
+  @override
+  String get pilotImportCsvEmpty =>
+      'Il file è vuoto. Aggiungi una riga di intestazione e un pilota per riga.';
+
+  @override
+  String pilotImportCsvMissingColumn(String columns) {
+    return 'Nella riga di intestazione manca: $columns.';
+  }
+
+  @override
+  String pilotImportCsvTooManyRows(int count, int max) {
+    return 'Il file contiene $count piloti, ma un’importazione ne accetta al massimo $max. Dividi il file e importa le parti.';
+  }
+
+  @override
+  String pilotImportCsvTooLarge(int kb) {
+    return 'Il file supera $kb KB. Dividi il file e importa le parti.';
+  }
+
+  @override
+  String get pilotImportCsvUnreadable =>
+      'Impossibile leggere il file come testo UTF-8. Salvalo come CSV (UTF-8) e riprova.';
+
+  @override
+  String get participantsEmptyImportHint =>
+      'Hai un elenco di piloti? Importalo da un file CSV.';
 }

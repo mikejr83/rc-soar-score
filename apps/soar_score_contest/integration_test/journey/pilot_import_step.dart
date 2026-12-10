@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soar_score_contest/l10n/app_localizations_en.dart';
@@ -147,6 +149,77 @@ Future<void> importPilotsFromGliderScore(
   await pickChoice(1, l10n.pilotImportChoiceUpdate(name));
   await tapVisible(tester, _key('pilot-import-confirm'));
   await pumpUntilFound(tester, _key('pilot-import-result'));
+  await tapVisible(tester, _key('pilot-import-done'));
+  await pumpUntilGone(tester, _key('pilot-import-dialog'));
+}
+
+/// Imports pilots from a CSV file into the participants manager, twice.
+/// Native only for now: the web build saves through the API, which comes
+/// with the web import store.
+///
+/// The file chooser is replaced because a journey cannot drive the system
+/// dialog; reading, the review, saving and the list are the real thing.
+Future<void> importPilotsFromCsv(
+  WidgetTester tester,
+  JourneyContext data,
+) async {
+  final l10n = AppLocalizationsEn();
+  final zoe = data.roster.first;
+  const newPilot = (first: 'Cora', last: 'Csvtest');
+  const csvEmail = 'cora.csvtest@e2e.example';
+
+  final original = CsvPilotFiles.current;
+  addTearDown(() => CsvPilotFiles.current = original);
+  CsvPilotFiles.current = CsvPilotFiles(
+    choose: () async => CsvPilotFile(
+      name: 'pilots.csv',
+      readBytes: () async => utf8.encode(
+        'first_name,last_name,email,club,country\n'
+        '${newPilot.first},${newPilot.last},$csvEmail,E2E CSV Club,USA\n'
+        // The same person as a participant the journey made, found by email.
+        '${zoe.first},${zoe.last},${zoe.email},,\n'
+        // No first name: left out, and the review says which row.
+        ',Nameless,,,\n',
+      ),
+    ),
+  );
+
+  await goToMainPage(tester);
+  await openParticipantsManager(tester);
+
+  // First import: one new pilot, one already there with nothing new.
+  await tapVisible(tester, _key('import-pilots-csv'));
+  await pumpUntilFound(tester, _key('pilot-import-choose-file'));
+  expect(find.text(l10n.pilotImportCsvIntro), findsOneWidget);
+  await tapVisible(tester, _key('pilot-import-choose-file'));
+  await pumpUntilFound(tester, _key('pilot-import-confirm'));
+  expect(find.text(l10n.pilotImportNewHeading(1)), findsOneWidget);
+  expect(find.text(l10n.pilotImportUpdateHeading(1)), findsOneWidget);
+  expect(find.text(l10n.pilotImportCsvSkippedRows(1, '4')), findsOneWidget);
+  await tapVisible(tester, _key('pilot-import-confirm'));
+  await pumpUntilFound(tester, _key('pilot-import-result'));
+  expect(find.text(l10n.pilotImportDone(1, 0, 1, 0)), findsOneWidget);
+  await tapVisible(tester, _key('pilot-import-done'));
+  await pumpUntilGone(tester, _key('pilot-import-dialog'));
+
+  final name = '${newPilot.first} ${newPilot.last}';
+  await searchParticipants(tester, name);
+  final row = participantRow(name);
+  await pumpUntilFound(tester, row);
+  await tapVisible(tester, row);
+  await pumpUntilFound(tester, find.text(csvEmail));
+  expect(find.text('E2E CSV Club'), findsWidgets);
+
+  // Second import of the same file: nobody is added twice.
+  await tapVisible(tester, _key('import-pilots-csv'));
+  await pumpUntilFound(tester, _key('pilot-import-choose-file'));
+  await tapVisible(tester, _key('pilot-import-choose-file'));
+  await pumpUntilFound(tester, _key('pilot-import-confirm'));
+  expect(find.text(l10n.pilotImportNewHeading(1)), findsNothing);
+  expect(find.text(l10n.pilotImportUpdateHeading(2)), findsOneWidget);
+  await tapVisible(tester, _key('pilot-import-confirm'));
+  await pumpUntilFound(tester, _key('pilot-import-result'));
+  expect(find.text(l10n.pilotImportDone(0, 0, 2, 0)), findsOneWidget);
   await tapVisible(tester, _key('pilot-import-done'));
   await pumpUntilGone(tester, _key('pilot-import-dialog'));
 }
