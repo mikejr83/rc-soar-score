@@ -249,17 +249,23 @@ class PilotAccountFinder {
     if (!DirectoryUpdates.nameMatches(profile, entry)) return false;
     final a = _country(profile.country);
     final b = _country(entry.country);
+    // Only two countries both recognised, and different, tell pilots apart: a
+    // value that cannot be read reliably never excludes an account.
     final differ = a != null && b != null && a != b;
     return !(entry.sharedKey && differ);
   }
 
-  /// A country as one comparable text: a name ("United States"), an alias
-  /// ("USA"), an IOC code or the ISO two-letter code ("US") are the same
-  /// country.
+  /// A country as one comparable value: a name ("United States"), an alias
+  /// ("USA"), an IOC code ("HUN") or the ISO two-letter code ("US") are the
+  /// same country. Null when the text is blank or no table knows the country.
   static String? _country(String? text) {
     final trimmed = text?.trim();
     if (trimmed == null || trimmed.isEmpty) return null;
-    return CountryLocale.codeFor(trimmed) ?? trimmed.toLowerCase();
+    final name = resolveCountryName(trimmed) ?? trimmed;
+    final code = CountryLocale.codeFor(trimmed) ?? CountryLocale.codeFor(name);
+    if (code != null) return code;
+    // Known to the import's country list but not to the locale list.
+    return resolveCountryName(trimmed) == null ? null : name.toLowerCase();
   }
 
   /// Links the pilot accounts of [matches] to the director's entries, one

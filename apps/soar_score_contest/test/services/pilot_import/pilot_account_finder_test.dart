@@ -244,6 +244,36 @@ void main() {
     expect(step.chosenCount, 0);
   });
 
+  test('HUN and Hungary are the same country for a shared ID', () async {
+    final pat = _pilot(
+      'Pat',
+      'Pilot',
+      email: 'pat@example.com',
+      country: 'Hungary',
+    );
+    byValue['pat@example.com'] = [
+      _listed(1, 'Pat', 'Pilot', country: 'HUN', shared: true),
+      _listed(2, 'Pat', 'Pilot', shared: true),
+    ];
+    final result = await finder().search([pat]);
+    expect(result.matches, isEmpty);
+    expect(result.contested, hasLength(2));
+  });
+
+  test('a country no list knows never excludes an account', () async {
+    final pat = _pilot(
+      'Pat',
+      'Pilot',
+      email: 'pat@example.com',
+      country: 'Narnia',
+    );
+    byValue['pat@example.com'] = [
+      _listed(1, 'Pat', 'Pilot', country: 'Atlantis', shared: true),
+    ];
+    final result = await finder().search([pat]);
+    expect(result.matches, hasLength(1));
+  });
+
   test('another name on the listed entry is not the pilot', () async {
     final pat = _pilot('Pat', 'Pilot', email: 'pat@example.com');
     byValue['pat@example.com'] = [_listed(1, 'Sam', 'Someone')];
