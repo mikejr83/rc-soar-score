@@ -13,6 +13,12 @@ Map<String, dynamic> _body(http.Request request) =>
 
 final _l10n = AppLocalizationsEn();
 
+const String _emailWarning =
+    'Without an email, they can’t get a self-scoring invitation by '
+    'email (a QR code or link works too), and the app can’t match '
+    'them to their account or a participant directory entry. You '
+    'can still save without one.';
+
 void main() {
   testWidgets('a pristine add form cannot be saved', (tester) async {
     useTallWindow(tester);
@@ -212,21 +218,93 @@ void main() {
     expect(_body(put)['last_name'], 'King');
   });
 
-  testWidgets('an existing profile without an email asks for one', (
+  testWidgets('an existing profile without an email warns and saves', (
     tester,
   ) async {
     useTallWindow(tester);
+    final requests = <http.Request>[];
     final existing = profile('Ada', 'Lovelace');
     final json0 = existing.toJson()..remove('email');
-    final client = clientFor((_) async => json(json0));
+    final client = clientFor((_) async => json(json0), requests: requests);
 
     await tester.pumpWidget(
       participantsApp(client, initial: participantPath(existing.id.value)),
     );
     await tester.pumpAndSettle();
 
+    expect(find.text(_emailWarning), findsOneWidget);
+
+    await enterField(tester, 'club', 'E2E Club');
+    await saveEditor(tester);
+
+    final put = requests.singleWhere((r) => r.method == 'PUT');
+    expect(_body(put)['email'], isNull);
+    expect(_body(put)['club'], 'E2E Club');
+  });
+
+  testWidgets('a blank email warns and still saves', (tester) async {
+    useTallWindow(tester);
+    final requests = <http.Request>[];
+    final client = clientFor((request) async {
+      if (request.method == 'POST') {
+        final body = profile('Ada', 'Lovelace').toJson()..remove('email');
+        return json(body, 201);
+      }
+      return json({'participants': []});
+    }, requests: requests);
+
+    await tester.pumpWidget(
+      participantsApp(client, initial: newParticipantPath),
+    );
+    await tester.pumpAndSettle();
+
+    await enterField(tester, 'first-name', 'Ada');
+    await enterField(tester, 'last-name', 'Lovelace');
+
+    expect(find.text(_emailWarning), findsOneWidget);
+    expect(find.text('Checking for an existing participant…'), findsNothing);
+
+    await saveEditor(tester);
+
+    final post = requests.singleWhere((r) => r.method == 'POST');
+    final body = _body(post);
+    expect(body['email'], isNull);
+    expect(body['first_name'], 'Ada');
+    expect(body['last_name'], 'Lovelace');
+    expect(find.text('No participants yet.'), findsOneWidget);
+  });
+
+  testWidgets('leaving a blank email does not look for a duplicate', (
+    tester,
+  ) async {
+    useTallWindow(tester);
+    final requests = <http.Request>[];
+    final client = clientFor(
+      (_) async => json({'participants': []}),
+      requests: requests,
+    );
+
+    await tester.pumpWidget(
+      participantsApp(client, initial: newParticipantPath),
+    );
+    await tester.pumpAndSettle();
+
+    await enterField(tester, 'first-name', 'Ada');
+    await enterField(tester, 'last-name', 'Lovelace');
+    await leaveField(tester, 'email');
+
+    // A blank email looks for nothing.
+    expect(requests, isEmpty);
+    expect(find.text('Checking for an existing participant…'), findsNothing);
+    expect(find.text('No existing participant uses this email.'), findsNothing);
+
+    // A real email still checks.
+    await enterField(tester, 'email', 'ada@example.com');
+    await leaveField(tester, 'email');
+
+    expect(requests, hasLength(1));
     expect(
-      find.text('No email on file. Add an email to save.'),
+      find.text('No existing participant uses this email.'),
       findsOneWidget,
     );
   });

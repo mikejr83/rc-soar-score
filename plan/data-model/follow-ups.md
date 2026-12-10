@@ -66,7 +66,6 @@ Where to look for the new rules:
 
 ### `contest-administration/participant-data.md`
 
-- Email is optional, not required. It is private and used for matching with FAI number and national organization ID, never name.
 - Remove the rule that shared profiles are read-only. A profile is always the director's own and is never shared. Replace it with the directory pull and refresh.
 
 ### `contest-administration/offline-ui.md`

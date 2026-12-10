@@ -857,6 +857,9 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
         round: 3,
         timeFlown: 495,
       );
+      // A snackbar left by an earlier step can still cover the status bar's
+      // Refresh on the web run.
+      await pumpUntilGone(tester, find.byType(SnackBar));
       // The status bar's Refresh loads the page again, as the poll does when
       // pilots' scores arrive: an untouched form follows the reload.
       await tapVisible(tester, find.text('Refresh'));
@@ -1008,6 +1011,9 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
       // The director's "mark official" for everything left (a review is
       // superseded with the adoption); the page follows the next Refresh.
       await adoptPendingAsDirector(contestName: data.contestName, round: 3);
+      // A snackbar left by an earlier step can still cover the status bar's
+      // Refresh on the web run.
+      await pumpUntilGone(tester, find.byType(SnackBar));
       for (final name in waiting) {
         await openGroupOf(tester, data, 3, name);
         for (var i = 0; i < 30; i++) {

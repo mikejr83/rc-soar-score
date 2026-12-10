@@ -461,7 +461,10 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
   }
 
   Future<void> _saveAll() async {
-    final saved = await _saveAllWithRemovals();
+    // Saving the group saves what the director typed; a pilot's submission
+    // left as it came is not adopted here. Making a waiting entry official is
+    // the separate "Mark official" / "Mark all valid rows" action.
+    final saved = await _saveAllWithRemovals(editedOnly: true);
     if (!mounted || saved == 0) return;
     final words = AppLocalizations.of(context);
     _say(words.scoreSavedRows(saved));
