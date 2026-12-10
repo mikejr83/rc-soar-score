@@ -10361,4 +10361,152 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get invitationsLinkStale =>
       'Le lien de ce pilote a été modifié par quelqu’un d’autre. Rechargez la page pour voir le lien actuel.';
+
+  @override
+  String get pilotImportCsvButton => 'Importer des pilotes depuis un CSV…';
+
+  @override
+  String get pilotImportCsvTitle => 'Importer des pilotes depuis un CSV';
+
+  @override
+  String get pilotImportCsvIntro =>
+      'Choisissez un fichier CSV avec un pilote par ligne. Le fichier est lu ici et vous vérifiez les pilotes avant que quoi que ce soit soit enregistré.';
+
+  @override
+  String get pilotImportCsvSchemaLink => 'Comment formater le fichier';
+
+  @override
+  String get pilotImportCsvTemplateLink => 'Télécharger le modèle';
+
+  @override
+  String get pilotImportCsvLinkFailed => 'Le lien n’a pas pu être ouvert.';
+
+  @override
+  String get pilotImportCsvMaybeHint =>
+      'Lier ajoute au participant choisi les informations manquantes du fichier. Les noms et les numéros d’enregistrement ne sont jamais écrasés.';
+
+  @override
+  String pilotImportCsvDuplicateOfRow(int row) {
+    return 'Ressemble au pilote de la ligne $row.';
+  }
+
+  @override
+  String pilotImportCsvSkippedRows(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Les lignes $rows n’ont pas de prénom ou de nom et ont été ignorées.',
+      one: 'La ligne $rows n’a pas de prénom ou de nom et a été ignorée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pilotImportCsvBadEmails(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Les adresses e-mail des lignes $rows ne sont pas valides et ont été laissées vides.',
+      one:
+          'L’adresse e-mail de la ligne $rows n’est pas valide et a été laissée vide.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pilotImportCsvUnusedColumns(String columns) {
+    return 'Colonnes non utilisées : $columns.';
+  }
+
+  @override
+  String get pilotImportCsvEmpty =>
+      'Le fichier est vide. Ajoutez une ligne d’en-tête et un pilote par ligne.';
+
+  @override
+  String pilotImportCsvMissingColumn(String columns) {
+    return 'Il manque dans la ligne d’en-tête : $columns.';
+  }
+
+  @override
+  String pilotImportCsvTooManyRows(int count, int max) {
+    return 'Le fichier contient $count pilotes, mais un import en accepte au plus $max. Scindez le fichier et importez les parties.';
+  }
+
+  @override
+  String pilotImportCsvTooLarge(int kb) {
+    return 'Le fichier dépasse $kb Ko. Scindez le fichier et importez les parties.';
+  }
+
+  @override
+  String get pilotImportCsvUnreadable =>
+      'Le fichier n’a pas pu être lu comme du texte UTF-8. Enregistrez-le en CSV (UTF-8) et réessayez.';
+
+  @override
+  String get participantsEmptyImportHint =>
+      'Vous avez une liste de pilotes ? Importez-la depuis un fichier CSV.';
+
+  @override
+  String get pilotAccountsOffer =>
+      'Certains de ces pilotes ont peut-être déjà un compte RC Soar Score. Vous pouvez les chercher dans l’annuaire des pilotes et les lier. Seuls les pilotes qui ont choisi d’y figurer sont trouvés.';
+
+  @override
+  String get pilotAccountsFindButton => 'Chercher des comptes de pilotes';
+
+  @override
+  String get pilotAccountsSearching => 'Recherche dans l’annuaire des pilotes…';
+
+  @override
+  String get pilotAccountsLinking => 'Liaison des comptes de pilotes…';
+
+  @override
+  String get pilotAccountsNoneFound =>
+      'Aucun compte de pilote répertorié ne correspond.';
+
+  @override
+  String pilotAccountsFoundHeading(int count) {
+    return 'Comptes de pilotes trouvés : $count';
+  }
+
+  @override
+  String get pilotAccountsFoundHint =>
+      'La liaison relie le compte du pilote à votre fiche de pilote. Les informations de votre pilote ne sont pas modifiées.';
+
+  @override
+  String pilotAccountsLinkButton(int count) {
+    return 'Lier $count sélectionnés';
+  }
+
+  @override
+  String pilotAccountsLinked(int count) {
+    return 'Liés : $count.';
+  }
+
+  @override
+  String pilotAccountsLinkFailed(int count) {
+    return 'Liaison impossible : $count. Ils ne sont peut-être plus répertoriés. Vous pouvez réessayer.';
+  }
+
+  @override
+  String pilotAccountsRateLimited(int count) {
+    return 'Trop de requêtes pour le moment. Restants : $count. Réessayez dans quelques minutes.';
+  }
+
+  @override
+  String pilotAccountsNotChecked(int count) {
+    return 'Pas encore vérifiés : $count.';
+  }
+
+  @override
+  String get pilotAccountsCheckRest => 'Vérifier le reste';
+
+  @override
+  String pilotAccountsSkipped(int count) {
+    return 'Non recherchés : $count (sans e-mail, numéro FAI ni identifiant national, ou déjà liés).';
+  }
+
+  @override
+  String get pilotAccountsUnavailable =>
+      'L’annuaire des pilotes est inaccessible. Réessayez plus tard.';
 }

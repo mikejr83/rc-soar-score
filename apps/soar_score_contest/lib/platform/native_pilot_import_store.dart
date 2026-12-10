@@ -12,6 +12,10 @@ class NativePilotImportStore implements PilotImportStore, PilotImportLinkStore {
     : clock = clock ?? DateTime.now;
 
   final EmbeddedServer _server;
+
+  @override
+  Set<PilotImportSource> get sources => PilotImportSource.values.toSet();
+
   Map<core.Id, int>? _reviewedLinks;
 
   /// The time of a change.

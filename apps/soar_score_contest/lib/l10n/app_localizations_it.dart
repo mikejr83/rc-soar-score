@@ -10326,4 +10326,151 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get invitationsLinkStale =>
       'Il collegamento di questo pilota è stato cambiato da qualcun altro. Ricarica la pagina per vedere quello attuale.';
+
+  @override
+  String get pilotImportCsvButton => 'Importa piloti da CSV…';
+
+  @override
+  String get pilotImportCsvTitle => 'Importa piloti da CSV';
+
+  @override
+  String get pilotImportCsvIntro =>
+      'Scegli un file CSV con un pilota per riga. Il file viene letto qui e controlli i piloti prima che venga salvato qualcosa.';
+
+  @override
+  String get pilotImportCsvSchemaLink => 'Come formattare il file';
+
+  @override
+  String get pilotImportCsvTemplateLink => 'Scarica il modello';
+
+  @override
+  String get pilotImportCsvLinkFailed => 'Impossibile aprire il link.';
+
+  @override
+  String get pilotImportCsvMaybeHint =>
+      'Collega aggiunge al partecipante scelto i dettagli mancanti del file. Nomi e numeri di registrazione non vengono mai sovrascritti.';
+
+  @override
+  String pilotImportCsvDuplicateOfRow(int row) {
+    return 'Sembra il pilota della riga $row.';
+  }
+
+  @override
+  String pilotImportCsvSkippedRows(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Le righe $rows non hanno nome o cognome e sono state escluse.',
+      one: 'La riga $rows non ha nome o cognome ed è stata esclusa.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pilotImportCsvBadEmails(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Gli indirizzi email delle righe $rows non sono validi e sono stati lasciati vuoti.',
+      one:
+          'L’indirizzo email della riga $rows non è valido ed è stato lasciato vuoto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pilotImportCsvUnusedColumns(String columns) {
+    return 'Colonne non utilizzate: $columns.';
+  }
+
+  @override
+  String get pilotImportCsvEmpty =>
+      'Il file è vuoto. Aggiungi una riga di intestazione e un pilota per riga.';
+
+  @override
+  String pilotImportCsvMissingColumn(String columns) {
+    return 'Nella riga di intestazione manca: $columns.';
+  }
+
+  @override
+  String pilotImportCsvTooManyRows(int count, int max) {
+    return 'Il file contiene $count piloti, ma un’importazione ne accetta al massimo $max. Dividi il file e importa le parti.';
+  }
+
+  @override
+  String pilotImportCsvTooLarge(int kb) {
+    return 'Il file supera $kb KB. Dividi il file e importa le parti.';
+  }
+
+  @override
+  String get pilotImportCsvUnreadable =>
+      'Impossibile leggere il file come testo UTF-8. Salvalo come CSV (UTF-8) e riprova.';
+
+  @override
+  String get participantsEmptyImportHint =>
+      'Hai un elenco di piloti? Importalo da un file CSV.';
+
+  @override
+  String get pilotAccountsOffer =>
+      'Alcuni di questi piloti potrebbero già avere un account RC Soar Score. Puoi cercarli nell’elenco dei piloti e collegarli. Vengono trovati solo i piloti che hanno scelto di essere elencati.';
+
+  @override
+  String get pilotAccountsFindButton => 'Cerca account dei piloti';
+
+  @override
+  String get pilotAccountsSearching => 'Ricerca nell’elenco dei piloti…';
+
+  @override
+  String get pilotAccountsLinking => 'Collegamento degli account dei piloti…';
+
+  @override
+  String get pilotAccountsNoneFound =>
+      'Nessun account di pilota elencato corrisponde.';
+
+  @override
+  String pilotAccountsFoundHeading(int count) {
+    return 'Account di piloti trovati: $count';
+  }
+
+  @override
+  String get pilotAccountsFoundHint =>
+      'Il collegamento unisce l’account del pilota alla tua scheda pilota. I dati del tuo pilota non cambiano.';
+
+  @override
+  String pilotAccountsLinkButton(int count) {
+    return 'Collega $count selezionati';
+  }
+
+  @override
+  String pilotAccountsLinked(int count) {
+    return 'Collegati: $count.';
+  }
+
+  @override
+  String pilotAccountsLinkFailed(int count) {
+    return 'Impossibile collegare: $count. Potrebbero non essere più elencati. Puoi riprovare.';
+  }
+
+  @override
+  String pilotAccountsRateLimited(int count) {
+    return 'Troppe richieste per ora. Ancora da fare: $count. Riprova tra qualche minuto.';
+  }
+
+  @override
+  String pilotAccountsNotChecked(int count) {
+    return 'Non ancora controllati: $count.';
+  }
+
+  @override
+  String get pilotAccountsCheckRest => 'Controlla il resto';
+
+  @override
+  String pilotAccountsSkipped(int count) {
+    return 'Non cercati: $count (senza email, numero FAI o ID nazionale, oppure già collegati).';
+  }
+
+  @override
+  String get pilotAccountsUnavailable =>
+      'Impossibile raggiungere l’elenco dei piloti. Riprova più tardi.';
 }

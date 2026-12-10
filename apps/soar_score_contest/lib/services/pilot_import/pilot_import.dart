@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/foundation.dart';
 import 'package:soar_score_api/soar_score_api.dart' show ApiClient;
@@ -13,13 +15,27 @@ class PilotImportFailure implements Exception {
   String toString() => message;
 }
 
-/// Where the director's participants are read and saved for a GliderScore
-/// pilot import. The native build has it; the web build holds no local
-/// participants and has none.
+/// What a pilot import reads its pilots from.
+enum PilotImportSource {
+  /// A GliderScore database (`.mdb`), read through the API of this
+  /// installation. Native only.
+  gliderScore,
+
+  /// An RC Soar Score pilot CSV file, read in the app.
+  csv,
+}
+
+/// Where the director's participants are read and saved for a pilot import.
+/// The native build saves in its own database; the web build saves through
+/// the API, which the web store of the CSV import provides.
 abstract class PilotImportStore {
   /// The store of this build, or `null` when it has none. A test swaps in
   /// its own.
   static PilotImportStore? current;
+
+  /// The sources this store can import. A web store reads CSV files only,
+  /// since a GliderScore database cannot be read there.
+  Set<PilotImportSource> get sources;
 
   /// The participants the director has now.
   Future<List<ParticipantProfile>> existing();
@@ -87,6 +103,55 @@ Future<String?> _systemChoose() async {
   return file?.path;
 }
 
+/// A CSV file the director chose: its name, and a way to read its bytes.
+class CsvPilotFile {
+  const CsvPilotFile({required this.name, required this.readBytes});
+
+  final String name;
+
+  /// The bytes of the file, at most [CsvPilotReader.maxBytes] + 1 of them: a
+  /// longer file is refused as too large, so the rest is never read.
+  final Future<List<int>> Function() readBytes;
+}
+
+/// The system file dialog the CSV import uses. A journey cannot drive it, so
+/// it swaps in a recorder.
+class CsvPilotFiles {
+  const CsvPilotFiles({required this.choose});
+
+  /// The chooser; answers the file, or `null` when the director cancelled.
+  final Future<CsvPilotFile?> Function() choose;
+
+  static CsvPilotFiles current = const CsvPilotFiles(choose: _systemChooseCsv);
+}
+
+Future<CsvPilotFile?> _systemChooseCsv() async {
+  final file = await openFile(
+    acceptedTypeGroups: const [
+      XTypeGroup(
+        label: 'CSV',
+        extensions: ['csv', 'txt'],
+        mimeTypes: ['text/csv', 'text/plain'],
+        uniformTypeIdentifiers: [
+          'public.comma-separated-values-text',
+          'public.plain-text',
+        ],
+      ),
+    ],
+  );
+  if (file == null) return null;
+  return CsvPilotFile(
+    name: file.name,
+    readBytes: () async {
+      final bytes = BytesBuilder(copy: false);
+      await for (final chunk in file.openRead(0, CsvPilotReader.maxBytes + 1)) {
+        bytes.add(chunk);
+      }
+      return bytes.takeBytes();
+    },
+  );
+}
+
 /// What reading a file found: the pilots, and how each relates to the
 /// participants the director already has.
 class PilotImportReview {
@@ -134,24 +199,43 @@ enum PilotImportStep {
 /// The state of one pilot import: choose a file, read it, review, save.
 ///
 /// Holds no widgets, so it is tested on its own. [readFile] reads the pilots
-/// of a `.mdb` through the API.
+/// of a `.mdb` through the API. A [PilotImportController.csv] reads a CSV
+/// file in the app instead.
 class PilotImportController extends ChangeNotifier {
   PilotImportController({
     required this.store,
-    required this.readFile,
+    required Future<GliderScoreImportResult> Function(String path)
+    this.readFile,
     GliderScoreFiles? files,
     this.pilotFilter,
-  }) : _files = files ?? GliderScoreFiles.current;
+  }) : source = PilotImportSource.gliderScore,
+       _files = files ?? GliderScoreFiles.current,
+       _csvFiles = null;
+
+  /// An import of a pilot CSV file. Nothing is remembered between imports:
+  /// a CSV has no stable pilot key, so a repeat import finds the same
+  /// participants by email, FAI number or national ID.
+  PilotImportController.csv({required this.store, CsvPilotFiles? files})
+    : source = PilotImportSource.csv,
+      readFile = null,
+      pilotFilter = null,
+      _files = null,
+      _csvFiles = files ?? CsvPilotFiles.current;
+
+  /// What the pilots are read from.
+  final PilotImportSource source;
 
   /// When set, only the pilots it accepts are reviewed. The competition
   /// import uses it to review just the pilots of the competitions it chose.
   final bool Function(PilotDraft pilot)? pilotFilter;
 
   final PilotImportStore store;
-  final Future<GliderScoreImportResult> Function(String path) readFile;
-  final GliderScoreFiles _files;
+  final Future<GliderScoreImportResult> Function(String path)? readFile;
+  final GliderScoreFiles? _files;
+  final CsvPilotFiles? _csvFiles;
 
   static const _mapper = GliderScorePilotMapper();
+  static const _csvReader = CsvPilotReader();
   static const _matcher = PilotImportMatcher();
 
   PilotImportStep _step = PilotImportStep.idle;
@@ -161,6 +245,7 @@ class PilotImportController extends ChangeNotifier {
   String? get fileName => _fileName;
 
   GliderScoreImportResult? _result;
+  PilotImportDraft? _csvDraft;
   PilotImportReview? _review;
   PilotImportReview? get review => _review;
 
@@ -215,14 +300,15 @@ class PilotImportController extends ChangeNotifier {
 
   /// True when nothing was read yet, so a failure can be retried by choosing
   /// a file again.
-  bool get canChooseAgain => _result == null;
+  bool get canChooseAgain => _result == null && _csvDraft == null;
 
   /// Asks for a file and reads it. Returns false when the director cancelled
   /// the chooser.
   Future<bool> chooseAndRead() async {
+    if (source == PilotImportSource.csv) return _chooseAndReadCsv();
     final String? path;
     try {
-      path = await _files.choose();
+      path = await _files!.choose();
     } on Object catch (e) {
       _fail(e);
       return true;
@@ -235,10 +321,24 @@ class PilotImportController extends ChangeNotifier {
     return true;
   }
 
+  Future<bool> _chooseAndReadCsv() async {
+    try {
+      final file = await _csvFiles!.choose();
+      if (file == null) return false;
+      _fileName = file.name;
+      _set(PilotImportStep.reading);
+      _csvDraft = _csvReader.readBytes(await file.readBytes());
+      await _prepare();
+    } on Object catch (e) {
+      _fail(e);
+    }
+    return true;
+  }
+
   Future<void> _read(String path) async {
     _set(PilotImportStep.reading);
     try {
-      _result = await readFile(path);
+      _result = await readFile!(path);
       await _prepare();
     } on Object catch (e) {
       _fail(e);
@@ -262,11 +362,12 @@ class PilotImportController extends ChangeNotifier {
   }
 
   Future<void> _prepare() async {
-    final result = _result!;
-    final draft = _mapper.map(result);
+    final csv = source == PilotImportSource.csv;
+    final draft = csv ? _csvDraft! : _mapper.map(_result!);
     final existing = await store.existing();
     final linkStore = store;
-    final linked = linkStore is PilotImportLinkStore
+    // A CSV import has no remembered links to read, hold or manage.
+    final linked = !csv && linkStore is PilotImportLinkStore
         ? linkStore as PilotImportLinkStore
         : null;
     _managedElsewhere = linked != null && await linked.linksManagedElsewhere();
@@ -307,7 +408,7 @@ class PilotImportController extends ChangeNotifier {
   /// file, after a participant changed under it. With no file read yet (the
   /// chooser failed) it asks for a file again.
   Future<void> reviewAgain() async {
-    if (_result == null) {
+    if (_result == null && _csvDraft == null) {
       await chooseAndRead();
       return;
     }
@@ -373,7 +474,9 @@ class PilotImportController extends ChangeNotifier {
     try {
       // Management can change while the review is open: check it again
       // before anything is saved.
-      final linked = store is PilotImportLinkStore
+      final linked =
+          source == PilotImportSource.gliderScore &&
+              store is PilotImportLinkStore
           ? store as PilotImportLinkStore
           : null;
       if (linked != null && !_oneTime && await linked.linksManagedElsewhere()) {
@@ -385,7 +488,7 @@ class PilotImportController extends ChangeNotifier {
         reviewedRevisions: {
           for (final p in _review!.existing) p.id: p.revision,
         },
-        rememberLinks: !_oneTime,
+        rememberLinks: source == PilotImportSource.gliderScore && !_oneTime,
       );
       _set(PilotImportStep.done);
     } on Object catch (e) {

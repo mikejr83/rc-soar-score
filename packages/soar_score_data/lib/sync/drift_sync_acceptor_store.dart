@@ -8,6 +8,7 @@ import '../schema/tables/conflict_records_table.dart';
 import 'assignment_markers.dart';
 import 'contest_gate.dart';
 import 'entity_stores.dart';
+import 'participant_owner_lock.dart' as participant_lock;
 import 'scope_sequence.dart';
 import 'sql_placeholders.dart';
 import 'table_mapper.dart';
@@ -93,6 +94,10 @@ class _DriftSyncAcceptorTransaction implements core.SyncAcceptorTransaction {
         )
         .get();
   });
+
+  @override
+  Future<void> lockParticipantOwner(core.Id ownerAccountId) =>
+      participant_lock.lockParticipantOwner(_db, ownerAccountId);
 
   // Installations and activations --------------------------------------
 

@@ -1,7 +1,10 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_contest/services/pilot_import/pilot_import.dart';
+import 'package:soar_score_contest/widgets/participants/participant_source_label.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../support/interact.dart';
@@ -149,4 +152,141 @@ Future<void> importPilotsFromGliderScore(
   await pumpUntilFound(tester, _key('pilot-import-result'));
   await tapVisible(tester, _key('pilot-import-done'));
   await pumpUntilGone(tester, _key('pilot-import-dialog'));
+}
+
+/// Imports pilots from a CSV file into the participants manager, twice.
+/// Runs on both builds: native saves locally, web through the API.
+///
+/// The file chooser is replaced because a journey cannot drive the system
+/// dialog; reading, the review, saving and the list are the real thing.
+Future<void> importPilotsFromCsv(
+  WidgetTester tester,
+  JourneyContext data,
+) async {
+  final l10n = AppLocalizationsEn();
+  final zoe = data.roster.first;
+  const newPilot = (first: 'Cora', last: 'Csvtest');
+  const csvEmail = 'cora.csvtest@e2e.example';
+
+  final original = CsvPilotFiles.current;
+  addTearDown(() => CsvPilotFiles.current = original);
+  CsvPilotFiles.current = CsvPilotFiles(
+    choose: () async => CsvPilotFile(
+      name: 'pilots.csv',
+      readBytes: () async => utf8.encode(
+        'first_name,last_name,email,club,country\n'
+        '${newPilot.first},${newPilot.last},$csvEmail,E2E CSV Club,USA\n'
+        // The same person as a participant the journey made, found by email.
+        '${zoe.first},${zoe.last},${zoe.email},,\n'
+        // No first name: left out, and the review says which row.
+        ',Nameless,,,\n',
+      ),
+    ),
+  );
+
+  await goToMainPage(tester);
+  await openParticipantsManager(tester);
+
+  // First import: one new pilot, one already there with nothing new.
+  await tapVisible(tester, _key('import-pilots-csv'));
+  await pumpUntilFound(tester, _key('pilot-import-choose-file'));
+  expect(find.text(l10n.pilotImportCsvIntro), findsOneWidget);
+  await tapVisible(tester, _key('pilot-import-choose-file'));
+  await pumpUntilFound(tester, _key('pilot-import-confirm'));
+  expect(find.text(l10n.pilotImportNewHeading(1)), findsOneWidget);
+  expect(find.text(l10n.pilotImportUpdateHeading(1)), findsOneWidget);
+  expect(find.text(l10n.pilotImportCsvSkippedRows(1, '4')), findsOneWidget);
+  await tapVisible(tester, _key('pilot-import-confirm'));
+  await pumpUntilFound(tester, _key('pilot-import-result'));
+  expect(find.text(l10n.pilotImportDone(1, 0, 1, 0)), findsOneWidget);
+  await tapVisible(tester, _key('pilot-import-done'));
+  await pumpUntilGone(tester, _key('pilot-import-dialog'));
+
+  final name = '${newPilot.first} ${newPilot.last}';
+  await searchParticipants(tester, name);
+  final row = participantRow(name);
+  await pumpUntilFound(tester, row);
+  await tapVisible(tester, row);
+  await pumpUntilFound(tester, find.text(csvEmail));
+  expect(find.text('E2E CSV Club'), findsWidgets);
+
+  // Second import of the same file: nobody is added twice.
+  await tapVisible(tester, _key('import-pilots-csv'));
+  await pumpUntilFound(tester, _key('pilot-import-choose-file'));
+  await tapVisible(tester, _key('pilot-import-choose-file'));
+  await pumpUntilFound(tester, _key('pilot-import-confirm'));
+  expect(find.text(l10n.pilotImportNewHeading(1)), findsNothing);
+  expect(find.text(l10n.pilotImportUpdateHeading(2)), findsOneWidget);
+  await tapVisible(tester, _key('pilot-import-confirm'));
+  await pumpUntilFound(tester, _key('pilot-import-result'));
+  expect(find.text(l10n.pilotImportDone(0, 0, 2, 0)), findsOneWidget);
+  await tapVisible(tester, _key('pilot-import-done'));
+  await pumpUntilGone(tester, _key('pilot-import-dialog'));
+}
+
+/// Imports pilots from a CSV file, then finds the pilot account of one of
+/// them in the pilot directory and links it. Web only: the web build signs in
+/// as a director and the test server lists the directory pilot (see
+/// `apps/soar_score_server/tool/e2e_directory.dart`); the native build is
+/// signed out and has no directory.
+Future<void> importPilotsAndFindAccounts(
+  WidgetTester tester,
+  JourneyContext data,
+) async {
+  final l10n = AppLocalizationsEn();
+  const listed = (first: 'Iris', last: 'Lund', email: 'iris.lund@example.com');
+  const unlisted = (first: 'Nora', last: 'Notlisted');
+
+  final original = CsvPilotFiles.current;
+  addTearDown(() => CsvPilotFiles.current = original);
+  CsvPilotFiles.current = CsvPilotFiles(
+    choose: () async => CsvPilotFile(
+      name: 'pilots-with-accounts.csv',
+      readBytes: () async => utf8.encode(
+        'first_name,last_name,email\n'
+        '${listed.first},${listed.last},${listed.email}\n'
+        // Has an email, but no listed pilot account holds it.
+        '${unlisted.first},${unlisted.last},nora.notlisted@e2e.example\n',
+      ),
+    ),
+  );
+
+  await goToMainPage(tester);
+  await openParticipantsManager(tester);
+  await tapVisible(tester, _key('import-pilots-csv'));
+  await pumpUntilFound(tester, _key('pilot-import-choose-file'));
+  await tapVisible(tester, _key('pilot-import-choose-file'));
+  await pumpUntilFound(tester, _key('pilot-import-confirm'));
+  await tapVisible(tester, _key('pilot-import-confirm'));
+  await pumpUntilFound(tester, _key('pilot-import-result'));
+  expect(find.text(l10n.pilotImportDone(2, 0, 0, 0)), findsOneWidget);
+
+  // The step is an offer: nothing is looked up until the director asks.
+  expect(find.text(l10n.pilotAccountsOffer), findsOneWidget);
+  await tapVisible(tester, _key('pilot-accounts-find'));
+  await pumpUntilFound(tester, _key('pilot-accounts-link'));
+  expect(find.text(l10n.pilotAccountsFoundHeading(1)), findsOneWidget);
+  expect(find.text('${listed.first} ${listed.last}'), findsWidgets);
+  expect(find.text('${unlisted.first} ${unlisted.last}'), findsNothing);
+
+  await tapVisible(tester, _key('pilot-accounts-link'));
+  await pumpUntilFound(tester, _key('pilot-accounts-linked'));
+  expect(find.text(l10n.pilotAccountsLinked(1)), findsOneWidget);
+  await tapVisible(tester, _key('pilot-import-done'));
+  await pumpUntilGone(tester, _key('pilot-import-dialog'));
+
+  // The linked pilot is a directory copy, so the list marks them Remote; the
+  // other stays Local.
+  final name = '${listed.first} ${listed.last}';
+  await searchParticipants(tester, name);
+  await pumpUntilFound(tester, participantRow(name));
+  await pumpUntilFound(
+    tester,
+    find.byWidgetPredicate(
+      (w) =>
+          w is ParticipantSourceLabel &&
+          w.label == l10n.participantsLabelRemote,
+      description: 'Remote source label',
+    ),
+  );
 }

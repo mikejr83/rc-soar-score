@@ -41,6 +41,9 @@ class FakePilotImportStore implements PilotImportStore, PilotImportLinkStore {
 
   List<ParticipantProfile> profiles;
   List<PilotImportLink> links = [];
+
+  @override
+  Set<PilotImportSource> sources = PilotImportSource.values.toSet();
   @override
   Future<List<PilotImportLink>> existingLinks() async => links;
 
@@ -85,6 +88,7 @@ class FakePilotImportStore implements PilotImportStore, PilotImportLinkStore {
               id: s.newProfileId,
               first: s.match.draft.firstName,
               last: s.match.draft.lastName,
+              email: s.match.draft.email,
             ),
           );
         case PilotImportChoice.update:

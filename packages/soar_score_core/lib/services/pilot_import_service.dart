@@ -3,27 +3,18 @@ import '../models/id.dart';
 import '../models/imports/pilot_import_draft.dart';
 import '../models/imports/pilot_import_outcome.dart';
 import '../models/imports/pilot_import_link.dart';
+import '../models/imports/pilot_import_match.dart';
 import '../models/participants/participant_profile.dart';
 import '../repositories/already_stored_error.dart';
 import '../repositories/mutation_metadata.dart';
 import '../repositories/participant_profile_repository.dart';
+import '../repositories/reviewed_participants.dart';
 import '../repositories/pilot_import_link_repository.dart';
 import '../repositories/stale_revision_error.dart';
 import 'pilot_import_matcher.dart';
 
-/// The participants differ from the list the import was reviewed against:
-/// one was added, removed or edited, whether or not the import touches it.
-class PilotImportReviewChangedError extends Error {
-  PilotImportReviewChangedError(this.changedIds);
-
-  /// The participants that were added, removed or changed since the review.
-  final List<Id> changedIds;
-
-  @override
-  String toString() =>
-      'PilotImportReviewChangedError: ${changedIds.length} participant(s) '
-      'changed since the review';
-}
+export '../repositories/reviewed_participants.dart'
+    show PilotImportReviewChangedError;
 
 /// An import touches a pilot whose link is still being decided: two devices
 /// linked it differently and the director has not chosen in Account sync.
@@ -134,7 +125,18 @@ class PilotImportService {
               storedRevision: current.revision,
             );
           }
-          final merged = merge(current, selection.match.draft, now);
+          // A pilot matched on the name alone was linked by the director's
+          // say-so: that never replaces a registration number already stored.
+          // A remembered pilot (an exact match with changed details) keeps
+          // the explicit Update the director approved in the review.
+          final merged = merge(
+            current,
+            selection.match.draft,
+            now,
+            keepRegistrationNumbers:
+                selection.match.defaultAction == PilotImportAction.ask &&
+                !selection.match.remembered,
+          );
           if (merged == null) {
             unchanged++;
             continue;
@@ -164,7 +166,19 @@ class PilotImportService {
           )
         : toSave.isEmpty
         ? const <ParticipantProfile>[]
-        : await profiles.saveAll(toSave, metadata: metadata);
+        : await profiles.saveAll(
+            toSave,
+            metadata: metadata,
+            // Checked again inside the write's own transaction, so a change
+            // between the check above and the write is not missed.
+            reviewed: reviewedRevisions == null
+                ? null
+                : ReviewedParticipants(
+                    ownerAccountId: ownerAccountId,
+                    revisions: reviewedRevisions,
+                    expectedNew: addedIdsOfSelections(selections),
+                  ),
+          );
     return PilotImportOutcome(
       added: [
         for (final p in saved)
@@ -244,36 +258,32 @@ class PilotImportService {
     List<PilotImportSelection> selections,
     Map<Id, int> reviewed,
   ) async {
-    // A profile an earlier try of this same import stored is expected.
-    final ours = {
-      for (final s in selections)
-        if (s.choice == PilotImportChoice.add) s.newProfileId,
-    };
-    final stored = {
-      for (final p in await profiles.listForOwner(ownerAccountId))
-        p.id: p.revision,
-    };
-    final changed = <Id>[
-      for (final entry in stored.entries)
-        if (reviewed[entry.key] != entry.value && !ours.contains(entry.key))
-          entry.key,
-      for (final id in reviewed.keys)
-        if (!stored.containsKey(id)) id,
-    ];
-    if (changed.isNotEmpty) {
-      throw PilotImportReviewChangedError(changed);
-    }
+    ReviewedParticipants(
+      ownerAccountId: ownerAccountId,
+      revisions: reviewed,
+      expectedNew: addedIdsOfSelections(selections),
+    ).check(await profiles.listForOwner(ownerAccountId));
   }
+
+  /// The ids the [selections] add; one already stored is what an earlier try
+  /// of the same import left, which is expected.
+  static Set<Id> addedIdsOfSelections(List<PilotImportSelection> selections) =>
+      {
+        for (final s in selections)
+          if (s.choice == PilotImportChoice.add) s.newProfileId,
+      };
 
   /// [existing] with the non-blank values of [draft] applied, or null when it
   /// already holds them all. Names are never changed and a blank value never
   /// clears one. Values that are equal after normalising (case, spaces) are
-  /// left as they are.
+  /// left as they are. With [keepRegistrationNumbers], an FAI number or
+  /// national ID already stored is kept, and only a missing one is filled in.
   static ParticipantProfile? merge(
     ParticipantProfile existing,
     PilotDraft draft,
-    DateTime now,
-  ) {
+    DateTime now, {
+    bool keepRegistrationNumbers = false,
+  }) {
     var changed = false;
 
     String? pick(
@@ -304,12 +314,13 @@ class PilotImportService {
     bool sameNumber(String a, String b) =>
         PilotImportMatcher.normalizeNumber(a) ==
         PilotImportMatcher.normalizeNumber(b);
-    final fai = pick(existing.faiNumber, draft.faiNumber, same: sameNumber);
-    final org = pick(
-      existing.nationalOrgId,
-      draft.nationalOrgId,
-      same: sameNumber,
-    );
+    bool has(String? v) => v != null && v.trim().isNotEmpty;
+    final fai = keepRegistrationNumbers && has(existing.faiNumber)
+        ? existing.faiNumber
+        : pick(existing.faiNumber, draft.faiNumber, same: sameNumber);
+    final org = keepRegistrationNumbers && has(existing.nationalOrgId)
+        ? existing.nationalOrgId
+        : pick(existing.nationalOrgId, draft.nationalOrgId, same: sameNumber);
     final club = pick(existing.club, draft.club);
     final city = pick(existing.city, draft.city);
     final state = pick(existing.state, draft.state);

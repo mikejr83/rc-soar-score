@@ -14109,5 +14109,212 @@
   "invitationsLinkStale": "Il collegamento di questo pilota è stato cambiato da qualcun altro. Ricarica la pagina per vedere quello attuale.",
   "@invitationsLinkStale": {
     "description": "Reason Copy and Send are off for a pilot whose link was replaced by another request and could not be reloaded."
+  },
+  "pilotImportCsvButton": "Importa piloti da CSV…",
+  "@pilotImportCsvButton": {
+    "description": "Button on the Participants page that imports pilots from a CSV file."
+  },
+  "pilotImportCsvTitle": "Importa piloti da CSV",
+  "@pilotImportCsvTitle": {
+    "description": "Title of the dialog that imports pilots from a CSV file."
+  },
+  "pilotImportCsvIntro": "Scegli un file CSV con un pilota per riga. Il file viene letto qui e controlli i piloti prima che venga salvato qualcosa.",
+  "@pilotImportCsvIntro": {
+    "description": "Explains the CSV pilot import before a file is chosen."
+  },
+  "pilotImportCsvSchemaLink": "Come formattare il file",
+  "@pilotImportCsvSchemaLink": {
+    "description": "Link to the page that describes the columns of the pilot CSV file."
+  },
+  "pilotImportCsvTemplateLink": "Scarica il modello",
+  "@pilotImportCsvTemplateLink": {
+    "description": "Link that downloads an example pilot CSV file."
+  },
+  "pilotImportCsvLinkFailed": "Impossibile aprire il link.",
+  "@pilotImportCsvLinkFailed": {
+    "description": "Shown when the browser could not open a link in the CSV import dialog."
+  },
+  "pilotImportCsvMaybeHint": "Collega aggiunge al partecipante scelto i dettagli mancanti del file. Nomi e numeri di registrazione non vengono mai sovrascritti.",
+  "@pilotImportCsvMaybeHint": {
+    "description": "Explains the Link choice for pilots who might already be participants, in a CSV import."
+  },
+  "pilotImportCsvDuplicateOfRow": "Sembra il pilota della riga {row}.",
+  "@pilotImportCsvDuplicateOfRow": {
+    "description": "Marks a CSV pilot who looks like another pilot earlier in the same file.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotImportCsvSkippedRows": "{count, plural, =1{La riga {rows} non ha nome o cognome ed è stata esclusa.} other{Le righe {rows} non hanno nome o cognome e sono state escluse.}}",
+  "@pilotImportCsvSkippedRows": {
+    "description": "Says which CSV rows were left out for a missing name.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotImportCsvBadEmails": "{count, plural, =1{L’indirizzo email della riga {rows} non è valido ed è stato lasciato vuoto.} other{Gli indirizzi email delle righe {rows} non sono validi e sono stati lasciati vuoti.}}",
+  "@pilotImportCsvBadEmails": {
+    "description": "Says which CSV rows had an invalid email address that was left blank.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotImportCsvUnusedColumns": "Colonne non utilizzate: {columns}.",
+  "@pilotImportCsvUnusedColumns": {
+    "description": "Lists the CSV columns the pilot import ignores.",
+    "placeholders": {
+      "columns": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotImportCsvEmpty": "Il file è vuoto. Aggiungi una riga di intestazione e un pilota per riga.",
+  "@pilotImportCsvEmpty": {
+    "description": "Shown when the CSV file has no rows."
+  },
+  "pilotImportCsvMissingColumn": "Nella riga di intestazione manca: {columns}.",
+  "@pilotImportCsvMissingColumn": {
+    "description": "Shown when the CSV file lacks a required column; the placeholder names the columns.",
+    "placeholders": {
+      "columns": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotImportCsvTooManyRows": "Il file contiene {count} piloti, ma un’importazione ne accetta al massimo {max}. Dividi il file e importa le parti.",
+  "@pilotImportCsvTooManyRows": {
+    "description": "Shown when the CSV file has more pilots than one import accepts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotImportCsvTooLarge": "Il file supera {kb} KB. Dividi il file e importa le parti.",
+  "@pilotImportCsvTooLarge": {
+    "description": "Shown when the CSV file is bigger than one import accepts.",
+    "placeholders": {
+      "kb": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotImportCsvUnreadable": "Impossibile leggere il file come testo UTF-8. Salvalo come CSV (UTF-8) e riprova.",
+  "@pilotImportCsvUnreadable": {
+    "description": "Shown when the CSV file is not valid UTF-8 text."
+  },
+  "participantsEmptyImportHint": "Hai un elenco di piloti? Importalo da un file CSV.",
+  "@participantsEmptyImportHint": {
+    "description": "Hint under the empty participants list that points to the CSV pilot import."
+  },
+  "pilotAccountsOffer": "Alcuni di questi piloti potrebbero già avere un account RC Soar Score. Puoi cercarli nell’elenco dei piloti e collegarli. Vengono trovati solo i piloti che hanno scelto di essere elencati.",
+  "@pilotAccountsOffer": {
+    "description": "Offer on the finished CSV pilot import to look the imported pilots up in the pilot directory."
+  },
+  "pilotAccountsFindButton": "Cerca account dei piloti",
+  "@pilotAccountsFindButton": {
+    "description": "Button that looks the imported pilots up in the pilot directory."
+  },
+  "pilotAccountsSearching": "Ricerca nell’elenco dei piloti…",
+  "@pilotAccountsSearching": {
+    "description": "Shown while the imported pilots are looked up in the pilot directory."
+  },
+  "pilotAccountsLinking": "Collegamento degli account dei piloti…",
+  "@pilotAccountsLinking": {
+    "description": "Shown while the chosen pilot accounts are linked."
+  },
+  "pilotAccountsNoneFound": "Nessun account di pilota elencato corrisponde.",
+  "@pilotAccountsNoneFound": {
+    "description": "Shown when the directory search found no pilot account for the imported pilots."
+  },
+  "pilotAccountsFoundHeading": "Account di piloti trovati: {count}",
+  "@pilotAccountsFoundHeading": {
+    "description": "Heading above the pilot accounts the directory search found.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsFoundHint": "Il collegamento unisce l’account del pilota alla tua scheda pilota. I dati del tuo pilota non cambiano.",
+  "@pilotAccountsFoundHint": {
+    "description": "Explains what linking a found pilot account does."
+  },
+  "pilotAccountsLinkButton": "Collega {count} selezionati",
+  "@pilotAccountsLinkButton": {
+    "description": "Button that links the chosen pilot accounts; count is how many are ticked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsLinked": "Collegati: {count}.",
+  "@pilotAccountsLinked": {
+    "description": "Result after linking pilot accounts; count is how many were linked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsLinkFailed": "Impossibile collegare: {count}. Potrebbero non essere più elencati. Puoi riprovare.",
+  "@pilotAccountsLinkFailed": {
+    "description": "Result after linking pilot accounts; count is how many failed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsRateLimited": "Troppe richieste per ora. Ancora da fare: {count}. Riprova tra qualche minuto.",
+  "@pilotAccountsRateLimited": {
+    "description": "Shown when the server refuses more directory requests; count is how many pilots are left.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsNotChecked": "Non ancora controllati: {count}.",
+  "@pilotAccountsNotChecked": {
+    "description": "Shown when some imported pilots were not looked up because the directory failed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsCheckRest": "Controlla il resto",
+  "@pilotAccountsCheckRest": {
+    "description": "Button that continues a directory search that stopped early."
+  },
+  "pilotAccountsSkipped": "Non cercati: {count} (senza email, numero FAI o ID nazionale, oppure già collegati).",
+  "@pilotAccountsSkipped": {
+    "description": "Note on pilots the directory search did not look up.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pilotAccountsUnavailable": "Impossibile raggiungere l’elenco dei piloti. Riprova più tardi.",
+  "@pilotAccountsUnavailable": {
+    "description": "Shown when the pilot directory could not be reached."
   }
 }

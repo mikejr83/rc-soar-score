@@ -7,6 +7,7 @@ import '../database.dart';
 import 'assignment_markers.dart';
 import 'current_attempt_pointer.dart';
 import 'entity_stores.dart';
+import 'participant_owner_lock.dart';
 import 'sql_placeholders.dart';
 import 'table_mapper.dart';
 
@@ -57,6 +58,20 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
     }
     final store = _stores.of(change.entityType);
     return _db.transaction<bool>(() async {
+      if (change.entityType == 'ParticipantProfile') {
+        // The director's list changes: take its lock first. A delete names no
+        // owner, so it comes from the stored row (an owner never changes).
+        final Object? owner;
+        if (change.isDelete) {
+          final row = await store.findJson(change.entityId);
+          owner = row == null ? null : row['owner_account_id'];
+        } else {
+          owner = change.payload['owner_account_id'];
+        }
+        if (owner is String) {
+          await lockParticipantOwner(_db, core.Id.parse(owner));
+        }
+      }
       final stored = await store.findJson(change.entityId);
       if (change.isDelete) {
         if (stored == null) return false;

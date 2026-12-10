@@ -69,6 +69,7 @@ int _retrySeconds(Duration wait) {
 /// - `ParticipantLinkError`: 409 `already_linked`, 404 `link_not_found`,
 ///   403 `profile_not_owned`
 /// - `GliderScoreImportError`: its own status (503, 404, 415, 422) and code
+/// - `PilotImportReviewChangedError`: 409 `import_review_changed`
 /// - `StaleRevisionError`, `AlreadyStoredError`, `AlreadySupersededError`,
 ///   `ContestStateError`, `BackendOnlyError` (code `backend_only`): 409
 /// - `InvitationAccessError`: 404 for a link, 401 for a guest session
@@ -144,6 +145,16 @@ Middleware errorMappingMiddleware() =>
         return handledError(request, 409, 'backend_only', '$e');
       } on ContestStateError catch (e) {
         return handledError(request, 409, e.code, e.message);
+      } on PilotImportReviewChangedError {
+        // The ids of the changed participants are not sent: the director
+        // reviews the list again.
+        return handledError(
+          request,
+          409,
+          'import_review_changed',
+          'The participants changed after the import was reviewed; '
+              'review it again.',
+        );
       } on StaleRevisionError catch (e) {
         return handledError(request, 409, 'stale_revision', '$e');
       } on AlreadyStoredError catch (e) {

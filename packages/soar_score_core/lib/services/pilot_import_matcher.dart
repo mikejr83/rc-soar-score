@@ -41,6 +41,7 @@ class PilotImportMatcher {
             candidateIds: const [],
             candidateRevisions: const {},
             duplicateOfSourcePilotNo: duplicateOf?.sourcePilotNo,
+            duplicateOfSourceRow: duplicateOf?.sourceRow,
             linkReview: true,
           ),
         );
@@ -90,6 +91,7 @@ class PilotImportMatcher {
             conflict: identifierConflict,
             changes: _changes(draft, profile, PilotMatchRule.name),
             duplicateOfSourcePilotNo: duplicateOf?.sourcePilotNo,
+            duplicateOfSourceRow: duplicateOf?.sourceRow,
             remembered: true,
             sourceChanged: changed,
             sourceChanges: sourceChanges,
@@ -122,6 +124,7 @@ class PilotImportMatcher {
               ? _changes(draft, found.profiles.single, found.rule!)
               : const [],
           duplicateOfSourcePilotNo: duplicateOf?.sourcePilotNo,
+          duplicateOfSourceRow: duplicateOf?.sourceRow,
         ),
       );
     }

@@ -128,6 +128,15 @@ Future<void> runParticipantsPhase(Journey journey, JourneyContext data) async {
     nativeOnly: true,
   );
   await journey.step(
+    'Pilots are imported from a CSV file, twice',
+    () => importPilotsFromCsv(tester, data),
+  );
+  await journey.step(
+    'Pilot accounts are found for imported pilots and linked (web)',
+    () => importPilotsAndFindAccounts(tester, data),
+    webOnly: true,
+  );
+  await journey.step(
     'Competitions are imported as contests, twice (native)',
     () => importCompetitionsFromGliderScore(tester, data),
     nativeOnly: true,

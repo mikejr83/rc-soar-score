@@ -85,6 +85,11 @@ class MutationProcessor {
     int? failedAt;
     try {
       await _store.transaction((tx) async {
+        // Before any member records a mutation: a director's participant
+        // list is locked first, then the scope's log, as every other writer.
+        if (group.any((m) => m.entityType == 'ParticipantProfile')) {
+          await _lockParticipants(tx, ctx);
+        }
         for (final m in group) {
           final result = await process(ctx, m);
           results.add(result);
@@ -241,11 +246,24 @@ class MutationProcessor {
     return null;
   }
 
+  Future<void> _lockParticipants(
+    SyncAcceptorTransaction tx,
+    ExchangeContext ctx,
+  ) async {
+    final owner = ctx.scope.ownerAccountIdOrNull;
+    if (owner != null) await tx.lockParticipantOwner(owner);
+  }
+
   Future<MutationResult> _decide(
     SyncAcceptorTransaction tx,
     ExchangeContext ctx,
     SyncMutation m,
   ) async {
+    // A participant write takes the director's participant-list lock before
+    // anything is counted or compared, and keeps it to the commit, so an
+    // import or another sync cannot slip a profile in between the pilot-limit
+    // count and this write.
+    if (m.entityType == 'ParticipantProfile') await _lockParticipants(tx, ctx);
     final prior = await tx.findMutation(ctx.scope, m.clientMutationId);
     if (prior != null && prior.outcome != MutationOutcome.pending) {
       return replayDecision(tx, prior);

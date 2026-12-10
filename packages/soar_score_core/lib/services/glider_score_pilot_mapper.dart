@@ -200,19 +200,5 @@ class GliderScorePilotMapper {
     return value is String ? int.tryParse(value.trim()) : null;
   }
 
-  /// The English name for a GliderScore code, or [text] when it already is a
-  /// known name; null when it is neither.
-  static String? _country(String text) {
-    final byCode = gliderScoreCountryNames[text.toUpperCase()];
-    if (byCode != null) {
-      return byCode;
-    }
-    final lower = text.toLowerCase();
-    for (final name in gliderScoreCountryNames.values) {
-      if (name.toLowerCase() == lower) {
-        return name;
-      }
-    }
-    return null;
-  }
+  static String? _country(String text) => resolveCountryName(text);
 }
