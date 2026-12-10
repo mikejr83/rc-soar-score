@@ -63,6 +63,7 @@ void main() {
   late int lookupsBeforeLimit; // lookups answered before a 429
   late Map<String, int> copyStatus; // entry id -> status to answer with
   late LocalUiStore store;
+  late Set<String> failValues; // lookup values answered with 503
 
   PilotAccountFinder finder() => PilotAccountFinder(
     DirectoryUpdates(
@@ -87,10 +88,10 @@ void main() {
                 'error': {'code': 'rate_limited', 'message': 'slow'},
               }, 429);
             }
-            if (lookupStatus != 0) {
+            if (lookupStatus != 0 || failValues.contains(body['value'])) {
               return json({
                 'error': {'code': 'boom', 'message': 'boom'},
-              }, lookupStatus);
+              }, lookupStatus == 0 ? 503 : lookupStatus);
             }
             return json({'results': byValue[body['value']] ?? const []}, 200);
           }
@@ -119,6 +120,7 @@ void main() {
     copies = [];
     byValue = {};
     lookupStatus = 0;
+    failValues = {};
     lookupsBeforeLimit = -1;
     copyStatus = {};
     store = BackendLocalUiStore(MemoryLocalUiBackend());
@@ -236,12 +238,32 @@ void main() {
     expect(rest.rateLimited, isFalse);
   });
 
-  test('a directory that cannot be reached is unavailable', () async {
-    lookupStatus = 503;
-    final pat = _pilot('Pat', 'Pilot', email: 'pat@example.com');
-    final result = await finder().search([pat]);
-    expect(result.unavailable, isTrue);
-    expect(result.matches, isEmpty);
+  test(
+    'a directory that cannot be reached is unavailable and retried',
+    () async {
+      lookupStatus = 503;
+      final pilots = [
+        for (var i = 0; i < 3; i++)
+          _pilot('P$i', 'Pilot', email: 'p$i@example.com'),
+      ];
+      final result = await finder().search(pilots);
+      expect(result.unavailable, isTrue);
+      expect(result.matches, isEmpty);
+      // It stops after the first failure and keeps every pilot to check again.
+      expect(lookups, hasLength(1));
+      expect(result.notChecked, pilots);
+    },
+  );
+
+  test('a pilot whose lookup failed is kept to check again', () async {
+    final a = _pilot('Ann', 'Pilot', email: 'a@example.com');
+    final b = _pilot('Bea', 'Pilot', email: 'b@example.com');
+    byValue['a@example.com'] = [_listed(1, 'Ann', 'Pilot')];
+    failValues.add('b@example.com');
+    final result = await finder().search([a, b]);
+    expect(result.matches.single.profile, a);
+    expect(result.notChecked, [b]);
+    expect(result.unavailable, isFalse);
   });
 
   group('linking', () {
@@ -307,6 +329,26 @@ void main() {
         expect(copies, hasLength(1));
         // The one left out stays on offer.
         expect(step.matches.single.profile, b);
+      },
+    );
+
+    test(
+      'an account two pilots resolve to is withdrawn across searches',
+      () async {
+        final a = _pilot('Pat', 'Pilot', email: 'a@example.com');
+        final b = _pilot('Pat', 'Pilot', email: 'b@example.com');
+        byValue['a@example.com'] = [_listed(1, 'Pat', 'Pilot')];
+        byValue['b@example.com'] = [_listed(1, 'Pat', 'Pilot')];
+        final step = PilotAccountStep(finder: finder(), profiles: [a, b]);
+        addTearDown(step.dispose);
+        lookupsBeforeLimit = 1;
+        await step.search();
+        expect(step.rateLimited, isTrue);
+        expect(step.matches.single.profile, a);
+        lookupsBeforeLimit = -1;
+        await step.search();
+        expect(step.matches, isEmpty);
+        expect(step.chosenCount, 0);
       },
     );
 
