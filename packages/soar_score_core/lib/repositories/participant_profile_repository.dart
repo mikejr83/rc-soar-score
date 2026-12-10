@@ -1,6 +1,7 @@
 import '../models/id.dart';
 import '../models/participants/participant_profile.dart';
 import 'mutation_metadata.dart';
+import 'reviewed_participants.dart';
 
 /// Abstract persistence contract for [ParticipantProfile]s.
 abstract interface class ParticipantProfileRepository {
@@ -33,9 +34,14 @@ abstract interface class ParticipantProfileRepository {
   /// failure on any of them stores none. Each profile is written with
   /// `metadata.forPart(profile.id.value)`. Returns the profiles as stored, in
   /// order.
+  ///
+  /// With [reviewed], the owner's profiles are compared with it in the same
+  /// transaction before anything is written; a difference throws a
+  /// `PilotImportReviewChangedError` and stores none.
   Future<List<ParticipantProfile>> saveAll(
     List<ParticipantProfile> profiles, {
     required MutationMetadata metadata,
+    ReviewedParticipants? reviewed,
   });
 
   /// Deletes the profile with [id]; returns whether a row was removed.

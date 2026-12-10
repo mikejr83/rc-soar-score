@@ -56,7 +56,9 @@ class StubParticipantProfileRepository implements ParticipantProfileRepository {
   Future<List<ParticipantProfile>> saveAll(
     List<ParticipantProfile> profiles, {
     required MutationMetadata metadata,
+    ReviewedParticipants? reviewed,
   }) async {
+    reviewed?.check(await listForOwner(reviewed.ownerAccountId));
     final before = Map<Id, ParticipantProfile>.of(this.profiles);
     final savedBefore = savedWith.length;
     try {
