@@ -34,6 +34,11 @@ void main() {
   test('the default zone follows the country, else the device', () {
     expect(TimeZones.effective(null, ' Italy '), 'Europe/Rome');
     expect(TimeZones.effective('Asia/Tokyo', 'Italy'), 'Asia/Tokyo');
+    expect(TimeZones.effective(null, 'UK'), 'Europe/London');
+    expect(TimeZones.effective(null, 'great britain'), 'Europe/London');
+    expect(TimeZones.effective(null, 'Deutschland'), 'Europe/Berlin');
+    expect(TimeZones.effective(null, 'GER'), 'Europe/Berlin');
+    expect(TimeZones.effective(null, 'United States'), TimeZones.device());
     expect(TimeZones.effective(null, 'Atlantis'), TimeZones.device());
   });
 

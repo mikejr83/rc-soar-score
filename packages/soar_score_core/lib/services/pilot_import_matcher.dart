@@ -2,6 +2,7 @@ import '../models/imports/pilot_import_draft.dart';
 import '../models/imports/pilot_import_match.dart';
 import '../models/imports/pilot_import_link.dart';
 import '../models/participants/participant_profile.dart';
+import '../preferences/country_locale.dart';
 
 /// Matches drafted pilots against a director's existing participants.
 ///
@@ -269,6 +270,11 @@ class PilotImportMatcher {
         normalizeEmail(a) == normalizeEmail(b);
     bool sameNumber(String a, String b) =>
         normalizeNumber(a) == normalizeNumber(b);
+    bool sameCountry(String a, String b) {
+      final codeA = CountryLocale.codeFor(a);
+      final codeB = CountryLocale.codeFor(b);
+      return (codeA != null && codeB != null) ? codeA == codeB : a == b;
+    }
 
     if (rule != PilotMatchRule.email) {
       check('email', draft.email, profile.email, same: sameEmail);
@@ -287,7 +293,7 @@ class PilotImportMatcher {
     check('club', draft.club, profile.club);
     check('city', draft.city, profile.city);
     check('state', draft.state, profile.state);
-    check('country', draft.country, profile.country);
+    check('country', draft.country, profile.country, same: sameCountry);
     return changes;
   }
 

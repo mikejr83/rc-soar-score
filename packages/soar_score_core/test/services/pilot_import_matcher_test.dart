@@ -295,6 +295,38 @@ void main() {
     });
   });
 
+  group('country comparison', () {
+    test(
+      'a country alias and full name that share a code are not a change',
+      () {
+        final p = _profile(email: 'a@x.test', country: 'United States');
+        final m = one(_draft(email: 'a@x.test', country: 'USA'), [p]);
+        expect(m.isUnchanged, isTrue);
+      },
+    );
+
+    test('an IOC code and full name that share a code are not a change', () {
+      final p = _profile(email: 'a@x.test', country: 'Germany');
+      final m = one(_draft(email: 'a@x.test', country: 'GER'), [p]);
+      expect(m.isUnchanged, isTrue);
+    });
+
+    test('two different countries are a change', () {
+      final p = _profile(email: 'a@x.test', country: 'France');
+      final m = one(_draft(email: 'a@x.test', country: 'Italy'), [p]);
+      expect({for (final c in m.changes) c.field: c.to}, {'country': 'Italy'});
+    });
+
+    test('two unknown country strings are a change', () {
+      final p = _profile(email: 'a@x.test', country: 'Atlantis');
+      final m = one(_draft(email: 'a@x.test', country: 'Neverland'), [p]);
+      expect(
+        {for (final c in m.changes) c.field: c.to},
+        {'country': 'Neverland'},
+      );
+    });
+  });
+
   group('duplicates in the file', () {
     test('a second draft of the same person is flagged and asks', () {
       final matches = matcher.match([
