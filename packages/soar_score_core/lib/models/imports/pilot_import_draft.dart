@@ -6,6 +6,7 @@ class PilotDraft {
     required this.sourcePilotNo,
     required this.firstName,
     required this.lastName,
+    this.sourceRow,
     this.email,
     this.faiNumber,
     this.nationalOrgId,
@@ -18,6 +19,10 @@ class PilotDraft {
 
   /// GliderScore's `PilotNo`, the pilot's key in that file. Not stored.
   final int? sourcePilotNo;
+
+  /// For a CSV file: the row the pilot came from, counting the header as row
+  /// 1. Null for GliderScore, whose pilots are told apart by [sourcePilotNo].
+  final int? sourceRow;
 
   final String firstName;
   final String lastName;
@@ -38,9 +43,16 @@ class PilotDraft {
 
 /// Why a pilot was left out of the draft.
 class SkippedPilot {
-  const SkippedPilot({required this.sourcePilotNo, required this.reason});
+  const SkippedPilot({
+    required this.sourcePilotNo,
+    required this.reason,
+    this.sourceRow,
+  });
 
   final int? sourcePilotNo;
+
+  /// The CSV row that was skipped, counting the header as row 1.
+  final int? sourceRow;
 
   /// A stable code: [PilotImportWarning.missingName],
   /// [PilotImportWarning.missingNumber] or
@@ -50,7 +62,12 @@ class SkippedPilot {
 
 /// Something the director should know about a pilot or the file.
 class PilotImportWarning {
-  const PilotImportWarning(this.code, {this.sourcePilotNo, this.detail});
+  const PilotImportWarning(
+    this.code, {
+    this.sourcePilotNo,
+    this.sourceRow,
+    this.detail,
+  });
 
   /// Neither a first nor a last name; the pilot is skipped.
   static const missingName = 'pilot_missing_name';
@@ -80,8 +97,30 @@ class PilotImportWarning {
   /// The `Pilots` table was larger than the import's row budget.
   static const rowsTruncated = 'rows_truncated';
 
+  /// The CSV file has no rows at all, or no header row.
+  static const csvEmpty = 'csv_empty';
+
+  /// The CSV header lacks a required column; [detail] names the columns.
+  static const csvMissingColumn = 'csv_missing_column';
+
+  /// The CSV has more data rows than one import accepts; [detail] is the
+  /// number of rows found.
+  static const csvTooManyRows = 'csv_too_many_rows';
+
+  /// The CSV is larger than one import accepts.
+  static const csvTooLarge = 'csv_too_large';
+
+  /// The CSV could not be read as delimited text.
+  static const csvUnreadable = 'csv_unreadable';
+
+  /// The CSV has columns this import does not use; [detail] lists them.
+  static const csvUnknownColumns = 'csv_unknown_columns';
+
   final String code;
   final int? sourcePilotNo;
+
+  /// The CSV row the warning is about, counting the header as row 1.
+  final int? sourceRow;
 
   /// The raw value or a short note, for the review step.
   final String? detail;

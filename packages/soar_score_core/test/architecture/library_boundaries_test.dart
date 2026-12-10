@@ -9,6 +9,7 @@ const _allowedImports = {
   'dart:convert',
   'dart:math',
   'package:crypto/crypto.dart',
+  'package:csv/csv.dart',
   'package:equatable/equatable.dart',
   'package:intl/intl.dart',
   'package:json_annotation/json_annotation.dart',

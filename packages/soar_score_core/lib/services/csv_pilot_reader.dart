@@ -1,0 +1,215 @@
+import 'dart:convert';
+
+import 'package:csv/csv.dart';
+
+import '../import/glider_score_countries.dart';
+import '../models/imports/pilot_import_draft.dart';
+
+/// Turns the text of an RC Soar Score pilot CSV file into a
+/// [PilotImportDraft] for the director to review.
+///
+/// The schema is published in `docs/import-pilots-from-csv.md`. Pure: no I/O,
+/// and odd input produces warnings, never an exception. A file that cannot be
+/// used at all (empty, a required column missing, over a limit) returns no
+/// pilots and one file-level warning.
+class CsvPilotReader {
+  const CsvPilotReader();
+
+  /// The most data rows (not counting the header) one import accepts.
+  static const maxRows = 200;
+
+  /// The largest file, in bytes of UTF-8, one import accepts.
+  static const maxBytes = 256 * 1024;
+
+  /// Header names the import reads, after [normalizeHeader].
+  static const requiredColumns = ['first_name', 'last_name'];
+  static const optionalColumns = [
+    'email',
+    'fai_number',
+    'national_id',
+    'club',
+    'city',
+    'state',
+    'country',
+  ];
+
+  static final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
+  /// A header cell lower-cased, with spaces and hyphens read as underscores.
+  static String normalizeHeader(String header) =>
+      header.trim().toLowerCase().replaceAll(RegExp(r'[\s-]+'), '_');
+
+  PilotImportDraft read(String text) {
+    if (utf8.encode(text).length > maxBytes) {
+      return _refused(PilotImportWarning.csvTooLarge);
+    }
+    final content = text.startsWith('﻿') ? text.substring(1) : text;
+    if (content.trim().isEmpty) {
+      return _refused(PilotImportWarning.csvEmpty);
+    }
+
+    final List<List<dynamic>> rows;
+    try {
+      rows = CsvDecoder(
+        fieldDelimiter: _delimiter(content),
+        skipEmptyLines: true,
+      ).convert(content);
+    } on Object {
+      return _refused(PilotImportWarning.csvUnreadable);
+    }
+    // A row of only empty cells (",,,") is as empty as a blank line.
+    final lines = <(int, List<String>)>[];
+    for (var i = 0; i < rows.length; i++) {
+      final cells = [for (final c in rows[i]) c?.toString().trim() ?? ''];
+      if (cells.any((c) => c.isNotEmpty)) lines.add((i + 1, cells));
+    }
+    if (lines.isEmpty) return _refused(PilotImportWarning.csvEmpty);
+
+    final header = [for (final c in lines.first.$2) normalizeHeader(c)];
+    final missing = [
+      for (final c in requiredColumns)
+        if (!header.contains(c)) c,
+    ];
+    if (missing.isNotEmpty) {
+      return _refused(
+        PilotImportWarning.csvMissingColumn,
+        detail: missing.join(', '),
+      );
+    }
+    final dataLines = lines.skip(1).toList();
+    if (dataLines.length > maxRows) {
+      return _refused(
+        PilotImportWarning.csvTooManyRows,
+        detail: '${dataLines.length}',
+      );
+    }
+
+    final known = {...requiredColumns, ...optionalColumns};
+    final unknown = [
+      for (final h in header)
+        if (h.isNotEmpty && !known.contains(h)) h,
+    ];
+    final index = <String, int>{};
+    for (var i = 0; i < header.length; i++) {
+      // The first of two columns with the same name wins.
+      index.putIfAbsent(header[i], () => i);
+    }
+
+    String? cell(List<String> cells, String column) {
+      final i = index[column];
+      if (i == null || i >= cells.length) return null;
+      return cells[i].isEmpty ? null : cells[i];
+    }
+
+    final pilots = <PilotDraft>[];
+    final skipped = <SkippedPilot>[];
+    for (final (row, cells) in dataLines) {
+      final first = cell(cells, 'first_name');
+      final last = cell(cells, 'last_name');
+      if (first == null || last == null) {
+        skipped.add(
+          SkippedPilot(
+            sourcePilotNo: null,
+            sourceRow: row,
+            reason: PilotImportWarning.missingName,
+          ),
+        );
+        continue;
+      }
+      final warnings = <PilotImportWarning>[];
+
+      var email = cell(cells, 'email');
+      if (email != null && !_emailPattern.hasMatch(email)) {
+        warnings.add(
+          PilotImportWarning(
+            PilotImportWarning.emailInvalid,
+            sourceRow: row,
+            detail: email,
+          ),
+        );
+        email = null;
+      }
+
+      final rawCountry = cell(cells, 'country');
+      String? country;
+      if (rawCountry != null) {
+        country = resolveCountryName(rawCountry);
+        if (country == null) {
+          warnings.add(
+            PilotImportWarning(
+              PilotImportWarning.countryUnknown,
+              sourceRow: row,
+              detail: rawCountry,
+            ),
+          );
+        }
+      }
+
+      pilots.add(
+        PilotDraft(
+          sourcePilotNo: null,
+          sourceRow: row,
+          firstName: first,
+          lastName: last,
+          email: email,
+          faiNumber: _registration(cell(cells, 'fai_number')),
+          nationalOrgId: _registration(cell(cells, 'national_id')),
+          club: cell(cells, 'club'),
+          city: cell(cells, 'city'),
+          state: cell(cells, 'state'),
+          country: country,
+          warnings: warnings,
+        ),
+      );
+    }
+
+    return PilotImportDraft(
+      pilots: pilots,
+      skipped: skipped,
+      excludedTestUsers: 0,
+      droppedFieldCounts: {for (final u in unknown) u: dataLines.length},
+      warnings: [
+        if (unknown.isNotEmpty)
+          PilotImportWarning(
+            PilotImportWarning.csvUnknownColumns,
+            detail: unknown.join(', '),
+          ),
+      ],
+    );
+  }
+
+  static PilotImportDraft _refused(String code, {String? detail}) =>
+      PilotImportDraft(
+        pilots: const [],
+        skipped: const [],
+        excludedTestUsers: 0,
+        droppedFieldCounts: const {},
+        warnings: [PilotImportWarning(code, detail: detail)],
+      );
+
+  /// A FAI or national number; `0` (as in GliderScore files) means none.
+  static String? _registration(String? text) =>
+      text == null || RegExp(r'^0+$').hasMatch(text) ? null : text;
+
+  /// The delimiter of the first line: comma, semicolon or tab, whichever
+  /// occurs most outside quotes; a comma when none does.
+  static String _delimiter(String content) {
+    final counts = {',': 0, ';': 0, '\t': 0};
+    var quoted = false;
+    for (final unit in content.runes) {
+      final ch = String.fromCharCode(unit);
+      if (ch == '"') {
+        quoted = !quoted;
+      } else if (!quoted && (ch == '\n' || ch == '\r')) {
+        if (counts.values.any((n) => n > 0)) break;
+      } else if (!quoted && counts.containsKey(ch)) {
+        counts[ch] = counts[ch]! + 1;
+      }
+    }
+    var best = ',';
+    for (final e in counts.entries) {
+      if (e.value > counts[best]!) best = e.key;
+    }
+    return best;
+  }
+}

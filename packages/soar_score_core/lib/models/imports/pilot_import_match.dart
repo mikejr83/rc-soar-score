@@ -47,6 +47,7 @@ class PilotMatch {
     this.conflict = false,
     this.changes = const [],
     this.duplicateOfSourcePilotNo,
+    this.duplicateOfSourceRow,
     this.remembered = false,
     this.linkReview = false,
     this.sourceChanged = false,
@@ -79,6 +80,9 @@ class PilotMatch {
   /// same rules.
   final int? duplicateOfSourcePilotNo;
 
+  /// The same, for a CSV file: the row of the earlier pilot.
+  final int? duplicateOfSourceRow;
+
   /// This candidate was explicitly linked during an earlier import.
   final bool remembered;
 
@@ -93,7 +97,8 @@ class PilotMatch {
   /// Normalized source details changed since the link was last confirmed.
   final List<PilotFieldChange> sourceChanges;
 
-  bool get isDuplicateInFile => duplicateOfSourcePilotNo != null;
+  bool get isDuplicateInFile =>
+      duplicateOfSourcePilotNo != null || duplicateOfSourceRow != null;
 
   /// True for an exact match with nothing to change.
   bool get isUnchanged => kind == PilotMatchKind.exact && changes.isEmpty;
