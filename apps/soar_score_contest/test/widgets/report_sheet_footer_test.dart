@@ -52,10 +52,7 @@ void main() {
 
   // The left, generated and status texts must sit on the same line: the
   // generated time used to float above the other two columns.
-  for (final status in [
-    ResultStatus.preliminary,
-    ResultStatus.official,
-  ]) {
+  for (final status in [ResultStatus.preliminary, ResultStatus.official]) {
     testWidgets('the footer columns sit on the same line ($status)', (
       tester,
     ) async {
@@ -66,8 +63,9 @@ void main() {
       );
       // "PRELIMINARY" also appears in the header stamp (size 18); the footer
       // status word is the size-10 one.
-      final statusWord =
-          status == ResultStatus.official ? 'OFFICIAL' : 'PRELIMINARY';
+      final statusWord = status == ResultStatus.official
+          ? 'OFFICIAL'
+          : 'PRELIMINARY';
       final statusText = tester.getRect(
         find.byWidgetPredicate(
           (w) => w is Text && w.data == statusWord && w.style?.fontSize == 10,
