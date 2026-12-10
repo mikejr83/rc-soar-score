@@ -237,13 +237,12 @@ class CsvPilotReader {
         quoted = !quoted;
         continue;
       }
-      final crlf =
-          ch == '\r' && i + 1 < content.length && content[i + 1] == '\n';
-      if (ch == '\n' || (ch == '\r' && !quoted)) {
-        if (crlf && !quoted) i++;
-        line++;
-        if (!quoted && i + 1 < content.length) starts.add(line);
-      }
+      if (ch != '\n' && ch != '\r') continue;
+      // Every line break advances the line, in quotes or not, and CRLF is
+      // one; only a break outside quotes ends a record.
+      if (ch == '\r' && i + 1 < content.length && content[i + 1] == '\n') i++;
+      line++;
+      if (!quoted && i + 1 < content.length) starts.add(line);
     }
     return starts;
   }
