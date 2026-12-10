@@ -83,6 +83,15 @@ void main() {
       expect(draft.pilots.first.club, 'North\r\nField');
     });
 
+    test('after a quoted cell with a lone carriage return', () {
+      final draft = reader.read(
+        'first_name,last_name,club\rAnn,Smith,"North\rField"\rBob,\rCy,Lee,x',
+      );
+      expect(draft.pilots.map((p) => p.sourceRow), [2, 5]);
+      expect(draft.skipped.single.sourceRow, 4);
+      expect(draft.pilots.first.club, 'North\rField');
+    });
+
     test('with a lone carriage return as the line ending', () {
       final draft = reader.read('first_name,last_name\rAnn,Smith\r\rBob,Lee');
       expect(draft.pilots.map((p) => p.sourceRow), [2, 4]);
