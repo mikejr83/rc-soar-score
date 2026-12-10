@@ -34,6 +34,7 @@ import '../dto/enter_score_request.dart';
 import '../dto/enter_scores_request.dart';
 import '../dto/health_dto.dart';
 import '../dto/import_gliderscore_request.dart';
+import '../dto/import_pilots_request.dart';
 import '../dto/local_account_claim_dto.dart';
 import '../dto/late_add_request.dart';
 import '../dto/matrix_revision_summary.dart';
@@ -459,6 +460,22 @@ class ApiClient {
         for (final item in json['participants'] as List<dynamic>)
           ParticipantProfile.fromJson(item as Map<String, dynamic>),
       ],
+    );
+  }
+
+  /// `POST /api/v1/participants/import` — saves the pilots of a reviewed
+  /// import file in one transaction: new profiles and updates of existing
+  /// ones. Nothing is saved when any part is refused: a 409
+  /// `import_review_changed` (a participant changed since the review) or
+  /// `stale_revision`, a 400 for an invalid pilot or more than
+  /// [ImportPilotsRequest.maxSelections] pilots.
+  Future<ImportPilotsResponse> importPilots(ImportPilotsRequest request) async {
+    final uri = _resolve('/api/v1/participants/import');
+    final response = await _send('POST', uri, body: request.toJson());
+    return _decode<ImportPilotsResponse>(
+      response,
+      uri,
+      ImportPilotsResponse.fromJson,
     );
   }
 

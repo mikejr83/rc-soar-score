@@ -154,8 +154,7 @@ Future<void> importPilotsFromGliderScore(
 }
 
 /// Imports pilots from a CSV file into the participants manager, twice.
-/// Native only for now: the web build saves through the API, which comes
-/// with the web import store.
+/// Runs on both builds: native saves locally, web through the API.
 ///
 /// The file chooser is replaced because a journey cannot drive the system
 /// dialog; reading, the review, saving and the list are the real thing.

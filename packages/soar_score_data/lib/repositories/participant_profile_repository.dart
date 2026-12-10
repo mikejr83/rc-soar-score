@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart' show Variable;
 import 'package:soar_score_core/soar_score_core.dart' as core;
 
+import '../sync/participant_owner_lock.dart';
 import 'drift_repository.dart';
 
 /// Participant profiles in the database.
@@ -42,7 +43,14 @@ class ParticipantProfileRepository extends DriftRepository
   Future<List<core.ParticipantProfile>> saveAll(
     List<core.ParticipantProfile> profiles, {
     required core.MutationMetadata metadata,
+    core.ReviewedParticipants? reviewed,
   }) => unitOfWork.run((context) async {
+    if (reviewed != null) {
+      // Writers of this director's list take the same lock (the unit of
+      // work), so the list cannot change between this check and the writes.
+      await lockParticipantOwner(db, reviewed.ownerAccountId);
+      reviewed.check(await listForOwner(reviewed.ownerAccountId));
+    }
     final saved = <core.ParticipantProfile>[];
     for (final profile in profiles) {
       saved.add(

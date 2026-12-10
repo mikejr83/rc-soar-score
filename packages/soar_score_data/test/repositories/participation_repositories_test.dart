@@ -131,6 +131,66 @@ void _tests(Backend backend) {
       expect(await repo.findById(fresh.id), isNull);
     });
 
+    group('saveAll with a reviewed list', () {
+      late core.Id owner;
+      late Map<core.Id, int> reviewed;
+
+      setUp(() async {
+        owner = examples.first.ownerAccountId;
+        reviewed = {
+          for (final p in await repo.listForOwner(owner)) p.id: p.revision,
+        };
+      });
+
+      core.ReviewedParticipants review() =>
+          core.ReviewedParticipants(ownerAccountId: owner, revisions: reviewed);
+
+      test('an unchanged list is written', () async {
+        final fresh = freshProfile('ReviewedOk');
+
+        await repo.saveAll([fresh], metadata: metadata(), reviewed: review());
+
+        expect(await repo.findById(fresh.id), isNotNull);
+      });
+
+      test('an edit, addition or removal since the review stores nothing, '
+          'all-or-nothing', () async {
+        final fresh = freshProfile('ReviewedRefused');
+        final edited = core.ParticipantProfile.fromJson({
+          ...(await repo.findById(examples.first.id))!.toJson(),
+          'club': 'Edited since review',
+        });
+        await repo.save(edited, metadata: metadata());
+        await expectLater(
+          repo.saveAll([fresh], metadata: metadata(), reviewed: review()),
+          throwsA(isA<core.PilotImportReviewChangedError>()),
+        );
+
+        // Review again, then a participant appears.
+        reviewed = {
+          for (final p in await repo.listForOwner(owner)) p.id: p.revision,
+        };
+        final late = freshProfile('ReviewedLate');
+        await repo.save(late, metadata: metadata());
+        await expectLater(
+          repo.saveAll([fresh], metadata: metadata(), reviewed: review()),
+          throwsA(isA<core.PilotImportReviewChangedError>()),
+        );
+
+        // Review again, then one is removed.
+        reviewed = {
+          for (final p in await repo.listForOwner(owner)) p.id: p.revision,
+        };
+        await repo.delete(late.id, metadata: metadata());
+        await expectLater(
+          repo.saveAll([fresh], metadata: metadata(), reviewed: review()),
+          throwsA(isA<core.PilotImportReviewChangedError>()),
+        );
+
+        expect(await repo.findById(fresh.id), isNull);
+      });
+    });
+
     test(
       'a GliderScore pilot import adds, updates and re-imports cleanly',
       () async {

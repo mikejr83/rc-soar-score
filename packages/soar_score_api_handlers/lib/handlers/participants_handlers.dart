@@ -16,6 +16,8 @@ import 'package:soar_score_core/soar_score_core.dart';
 /// - `GET /contests/{id}/participants` reads only the profiles of the
 ///   people in one contest (the director's, like the other contest reads)
 /// - `POST /participants` creates a profile owned by the request's principal
+/// - `POST /participants/import` saves the pilots of a reviewed import file
+///   (new profiles and updates) in one transaction
 /// - `PUT /participants/{id}` replaces its details
 /// - `DELETE /participants/{id}` deletes a profile that is in no contest
 ///
@@ -73,6 +75,30 @@ void addParticipantRoutes(Router router, Repository repository) {
     return jsonResponse(profile.toJson(), statusCode: 201);
   });
 
+  router.post('/participants/import', (Request request) async {
+    final principal = requirePrincipal(request);
+    final body = await readJsonBody(request, ImportPilotsRequest.fromJson);
+    final selections = _importSelections(body);
+
+    final outcome =
+        await PilotImportService(repository.participantProfileRepository).apply(
+          principal.accountId,
+          selections,
+          reviewedRevisions: {
+            for (final entry in body.reviewedRevisions.entries)
+              Id.parse(entry.key): entry.value,
+          },
+          metadata: writeMetadata(principal),
+        );
+    return jsonResponse(
+      ImportPilotsResponse(
+        added: outcome.added,
+        updated: outcome.updated,
+        unchanged: outcome.unchanged,
+      ).toJson(),
+    );
+  });
+
   router.put('/participants/<id>', (Request request, String id) async {
     final principal = requirePrincipal(request);
     final profileId = Id.parse(id);
@@ -107,4 +133,75 @@ void addParticipantRoutes(Router router, Repository repository) {
     );
     return Response(204);
   });
+}
+
+/// The service's selections for [request], after checking what the service
+/// does not: the size of the import and the shape of each selection.
+List<PilotImportSelection> _importSelections(ImportPilotsRequest request) {
+  final count = request.selections.length;
+  if (count == 0) {
+    throw ArgumentError('The import has no pilots.');
+  }
+  if (count > ImportPilotsRequest.maxSelections) {
+    throw ArgumentError(
+      'An import takes at most ${ImportPilotsRequest.maxSelections} pilots.',
+    );
+  }
+  final selections = <PilotImportSelection>[];
+  for (final selection in request.selections) {
+    final pilot = selection.pilot;
+    final draft = PilotDraft(
+      sourcePilotNo: null,
+      firstName: pilot.firstName.trim(),
+      lastName: pilot.lastName.trim(),
+      email: _blankToNull(pilot.email),
+      faiNumber: _blankToNull(pilot.faiNumber),
+      nationalOrgId: _blankToNull(pilot.nationalOrgId),
+      club: _blankToNull(pilot.club),
+      city: _blankToNull(pilot.city),
+      state: _blankToNull(pilot.state),
+      country: _blankToNull(pilot.country),
+    );
+    switch (selection.choice) {
+      case 'add':
+        final id = selection.newProfileId;
+        if (id == null) {
+          throw ArgumentError('An added pilot needs "new_profile_id".');
+        }
+        selections.add(
+          PilotImportSelection(
+            match: _match(draft, const []),
+            choice: PilotImportChoice.add,
+            newProfileId: id,
+          ),
+        );
+      case 'update':
+        final target = selection.targetProfileId;
+        if (target == null) {
+          throw ArgumentError('An updated pilot needs "target_profile_id".');
+        }
+        selections.add(
+          PilotImportSelection(
+            match: _match(draft, [target]),
+            choice: PilotImportChoice.update,
+            targetProfileId: target,
+            expectedRevision: selection.expectedRevision,
+          ),
+        );
+      default:
+        throw ArgumentError('"choice" must be "add" or "update".');
+    }
+  }
+  return selections;
+}
+
+PilotMatch _match(PilotDraft draft, List<Id> candidates) => PilotMatch(
+  draft: draft,
+  kind: candidates.isEmpty ? PilotMatchKind.newPilot : PilotMatchKind.exact,
+  candidateIds: candidates,
+);
+
+String? _blankToNull(String? value) {
+  final trimmed = value?.trim();
+  return trimmed == null || trimmed.isEmpty ? null : trimmed;
 }

@@ -5,6 +5,8 @@ import 'package:soar_score_ui_storage/soar_score_ui_storage.dart';
 
 import '../auth/auth_session.dart';
 import '../auth/auth_session_factory.dart';
+import '../services/pilot_import/api_pilot_import_store.dart';
+import '../services/pilot_import/pilot_import.dart';
 import '../services/preferences/preferences_controller.dart';
 import '../services/sync/app_sync.dart';
 import '../services/sync/revision_app_sync.dart';
@@ -114,11 +116,10 @@ class WebBootstrap extends AppBootstrap {
     // the first frame, so the router starts with the right signed-in state.
     final auth = createAuthSession();
     await auth.restore();
-    final bootstrap = WebBootstrap(
-      ApiClient(baseUrl: baseUrl, tokenProvider: auth.accessToken),
-      auth,
-      await openLocalUiStore(),
-    );
+    final client = ApiClient(baseUrl: baseUrl, tokenProvider: auth.accessToken);
+    // The browser saves a CSV pilot import through the API.
+    PilotImportStore.current = ApiPilotImportStore(client);
+    final bootstrap = WebBootstrap(client, auth, await openLocalUiStore());
     // The activity lists tell the signed-in director's own events from
     // others' by the account id the audit trail records, which only the
     // service knows.
