@@ -15464,6 +15464,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This pilot’s link was changed by someone else. Reload the page to see the current one.'**
   String get invitationsLinkStale;
+
+  /// Button on the Participants page that imports pilots from a CSV file.
+  ///
+  /// In en, this message translates to:
+  /// **'Import pilots from CSV…'**
+  String get pilotImportCsvButton;
+
+  /// Title of the dialog that imports pilots from a CSV file.
+  ///
+  /// In en, this message translates to:
+  /// **'Import pilots from CSV'**
+  String get pilotImportCsvTitle;
+
+  /// Explains the CSV pilot import before a file is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a CSV file with one pilot per row. The file is read here and you review the pilots before anything is saved.'**
+  String get pilotImportCsvIntro;
+
+  /// Link to the page that describes the columns of the pilot CSV file.
+  ///
+  /// In en, this message translates to:
+  /// **'How to format the file'**
+  String get pilotImportCsvSchemaLink;
+
+  /// Link that downloads an example pilot CSV file.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the template'**
+  String get pilotImportCsvTemplateLink;
+
+  /// Shown when the browser could not open a link in the CSV import dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'The link could not be opened.'**
+  String get pilotImportCsvLinkFailed;
+
+  /// Explains the Link choice for pilots who might already be participants, in a CSV import.
+  ///
+  /// In en, this message translates to:
+  /// **'Link adds missing details from the file to the participant you pick. Names and registration numbers are never overwritten.'**
+  String get pilotImportCsvMaybeHint;
+
+  /// Marks a CSV pilot who looks like another pilot earlier in the same file.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks like the pilot in row {row}.'**
+  String pilotImportCsvDuplicateOfRow(int row);
+
+  /// Says which CSV rows were left out for a missing name.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Row {rows} has no first or last name and was left out.} other{Rows {rows} have no first or last name and were left out.}}'**
+  String pilotImportCsvSkippedRows(int count, String rows);
+
+  /// Says which CSV rows had an invalid email address that was left blank.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The email address in row {rows} is not valid and was left blank.} other{The email addresses in rows {rows} are not valid and were left blank.}}'**
+  String pilotImportCsvBadEmails(int count, String rows);
+
+  /// Lists the CSV columns the pilot import ignores.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns not used: {columns}.'**
+  String pilotImportCsvUnusedColumns(String columns);
+
+  /// Shown when the CSV file has no rows.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is empty. Add a header row and one pilot per row.'**
+  String get pilotImportCsvEmpty;
+
+  /// Shown when the CSV file lacks a required column; the placeholder names the columns.
+  ///
+  /// In en, this message translates to:
+  /// **'The header row is missing: {columns}.'**
+  String pilotImportCsvMissingColumn(String columns);
+
+  /// Shown when the CSV file has more pilots than one import accepts.
+  ///
+  /// In en, this message translates to:
+  /// **'The file has {count} pilots, but one import takes at most {max}. Split the file and import the parts.'**
+  String pilotImportCsvTooManyRows(int count, int max);
+
+  /// Shown when the CSV file is bigger than one import accepts.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is larger than {kb} KB. Split the file and import the parts.'**
+  String pilotImportCsvTooLarge(int kb);
+
+  /// Shown when the CSV file is not valid UTF-8 text.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be read as UTF-8 text. Save it as CSV (UTF-8) and try again.'**
+  String get pilotImportCsvUnreadable;
+
+  /// Hint under the empty participants list that points to the CSV pilot import.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a list of pilots? Import them from a CSV file.'**
+  String get participantsEmptyImportHint;
 }
 
 class _AppLocalizationsDelegate

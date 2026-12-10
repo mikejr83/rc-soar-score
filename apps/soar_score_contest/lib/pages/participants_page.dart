@@ -96,30 +96,48 @@ class _ParticipantsPageState extends State<ParticipantsPage> {
     });
   }
 
-  Future<void> _importPilots() async {
-    final changed = await importPilots(context);
+  Future<void> _importPilots(PilotImportSource source) async {
+    final changed = await importPilots(context, source: source);
     if (changed && mounted) {
       _reload();
     }
   }
 
-  Widget _importButton() => TextButton.icon(
-    key: const ValueKey('import-pilots'),
-    onPressed: _importPilots,
-    icon: const Icon(Icons.file_upload_outlined, size: 18),
-    label: Text(AppLocalizations.of(context).pilotImportButton),
-  );
+  /// The pilot imports this build offers: GliderScore on native only, CSV
+  /// wherever a pilot import store is.
+  Set<PilotImportSource> get _importSources =>
+      PilotImportStore.current?.sources ?? const {};
 
-  /// [body] with the import action above it, where this build has one.
+  List<Widget> _importButtons() {
+    final l10n = AppLocalizations.of(context);
+    return [
+      if (_importSources.contains(PilotImportSource.gliderScore))
+        TextButton.icon(
+          key: const ValueKey('import-pilots'),
+          onPressed: () => _importPilots(PilotImportSource.gliderScore),
+          icon: const Icon(Icons.file_upload_outlined, size: 18),
+          label: Text(l10n.pilotImportButton),
+        ),
+      if (_importSources.contains(PilotImportSource.csv))
+        TextButton.icon(
+          key: const ValueKey('import-pilots-csv'),
+          onPressed: () => _importPilots(PilotImportSource.csv),
+          icon: const Icon(Icons.table_chart_outlined, size: 18),
+          label: Text(l10n.pilotImportCsvButton),
+        ),
+    ];
+  }
+
+  /// [body] with the import actions above it, where this build has any.
   Widget _withImport(Widget body) {
-    if (PilotImportStore.current == null) return body;
+    if (_importSources.isEmpty) return body;
     return Column(
       children: [
         Align(
           alignment: Alignment.centerRight,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-            child: _importButton(),
+            child: Wrap(spacing: 8, children: _importButtons()),
           ),
         ),
         Expanded(child: body),
@@ -297,7 +315,12 @@ class _ParticipantsPageState extends State<ParticipantsPage> {
         }
         if (all.isEmpty) {
           return _withImport(
-            PageStateView.empty(title: l10n.participantsEmpty),
+            PageStateView.empty(
+              title: l10n.participantsEmpty,
+              body: _importSources.contains(PilotImportSource.csv)
+                  ? l10n.participantsEmptyImportHint
+                  : null,
+            ),
           );
         }
         final hasDirectory =

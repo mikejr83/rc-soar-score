@@ -6,25 +6,44 @@ import '../../api_client_provider.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/pilot_import/pilot_import.dart';
 import '../api_error_text.dart';
+import '../settings/about_setting.dart'
+    show AboutSetting, ExternalLinkOpener, openInBrowser;
 
-/// Imports pilots from a GliderScore database into the director's
-/// participants: choose the file, review what was found, then save.
+/// Where the CSV pilot file format is described, and its template.
+const pilotCsvSchemaUrl =
+    '${AboutSetting.sourceCodeUrl}/blob/master/docs/import-pilots-from-csv.md';
+const pilotCsvTemplateUrl =
+    '${AboutSetting.sourceCodeUrl}/raw/master/docs/pilots-template.csv';
+
+/// Imports pilots from a [source] into the director's participants: choose the
+/// file, review what was found, then save. A GliderScore database is read
+/// through the API; a CSV file is read in the app.
 ///
 /// Returns true when participants were added or updated, so the caller can
-/// reload its list. Does nothing when the build has no pilot import.
-Future<bool> importPilots(BuildContext context) async {
+/// reload its list. Does nothing when the build has no pilot import for the
+/// source.
+Future<bool> importPilots(
+  BuildContext context, {
+  PilotImportSource source = PilotImportSource.gliderScore,
+}) async {
   final store = PilotImportStore.current;
-  final client = apiClientOf(context);
-  if (store == null || client == null) return false;
-  final controller = PilotImportController(
-    store: store,
-    readFile: (path) {
-      final read = GliderScoreFiles.current.read;
-      return read != null
-          ? read(client, path)
-          : client.importGliderScore(path, tables: const ['Pilots']);
-    },
-  );
+  if (store == null || !store.sources.contains(source)) return false;
+  final PilotImportController controller;
+  if (source == PilotImportSource.csv) {
+    controller = PilotImportController.csv(store: store);
+  } else {
+    final client = apiClientOf(context);
+    if (client == null) return false;
+    controller = PilotImportController(
+      store: store,
+      readFile: (path) {
+        final read = GliderScoreFiles.current.read;
+        return read != null
+            ? read(client, path)
+            : client.importGliderScore(path, tables: const ['Pilots']);
+      },
+    );
+  }
   final changed = await showDialog<bool>(
     context: context,
     barrierDismissible: false,
@@ -36,9 +55,16 @@ Future<bool> importPilots(BuildContext context) async {
 
 /// The pilot import dialog; [controller] holds the state.
 class PilotImportDialog extends StatefulWidget {
-  const PilotImportDialog({super.key, required this.controller});
+  const PilotImportDialog({
+    super.key,
+    required this.controller,
+    this.opener = openInBrowser,
+  });
 
   final PilotImportController controller;
+
+  /// Opens the schema and template links; replaced in tests.
+  final ExternalLinkOpener opener;
 
   @override
   State<PilotImportDialog> createState() => _PilotImportDialogState();
@@ -50,6 +76,9 @@ class _PilotImportDialogState extends State<PilotImportDialog> {
   @override
   void initState() {
     super.initState();
+    // A CSV import waits on its explanation and a Choose file button: a
+    // browser only opens its file dialog for a click.
+    if (_c.source == PilotImportSource.csv) return;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final chosen = await _c.chooseAndRead();
       if (!chosen && mounted) Navigator.of(context).pop(false);
@@ -69,7 +98,11 @@ class _PilotImportDialogState extends State<PilotImportDialog> {
       final l10n = AppLocalizations.of(context);
       return AlertDialog(
         key: const ValueKey('pilot-import-dialog'),
-        title: Text(l10n.pilotImportTitle),
+        title: Text(
+          _c.source == PilotImportSource.csv
+              ? l10n.pilotImportCsvTitle
+              : l10n.pilotImportTitle,
+        ),
         content: SizedBox(width: 640, child: _content(context, l10n)),
         actions: _actions(context, l10n),
       );
@@ -78,7 +111,10 @@ class _PilotImportDialogState extends State<PilotImportDialog> {
 
   Widget _content(BuildContext context, AppLocalizations l10n) =>
       switch (_c.step) {
-        PilotImportStep.idle => _busy(l10n.pilotImportChoosing),
+        PilotImportStep.idle =>
+          _c.source == PilotImportSource.csv
+              ? _csvIntro(context, l10n)
+              : _busy(l10n.pilotImportChoosing),
         PilotImportStep.reading => _busy(
           l10n.pilotImportReading(_c.fileName ?? ''),
         ),
@@ -87,6 +123,45 @@ class _PilotImportDialogState extends State<PilotImportDialog> {
         PilotImportStep.done => _done(l10n),
         PilotImportStep.failed => _failed(l10n),
       };
+
+  /// What a CSV import is, and where its file format is described.
+  Widget _csvIntro(BuildContext context, AppLocalizations l10n) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(l10n.pilotImportCsvIntro, key: const ValueKey('pilot-import-intro')),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 8,
+        children: [
+          TextButton.icon(
+            key: const ValueKey('pilot-import-schema-link'),
+            onPressed: () => _open(pilotCsvSchemaUrl),
+            icon: const Icon(Icons.description_outlined, size: 18),
+            label: Text(l10n.pilotImportCsvSchemaLink),
+          ),
+          TextButton.icon(
+            key: const ValueKey('pilot-import-template-link'),
+            onPressed: () => _open(pilotCsvTemplateUrl),
+            icon: const Icon(Icons.download_outlined, size: 18),
+            label: Text(l10n.pilotImportCsvTemplateLink),
+          ),
+        ],
+      ),
+    ],
+  );
+
+  Future<void> _open(String url) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final failed = AppLocalizations.of(context).pilotImportCsvLinkFailed;
+    var opened = false;
+    try {
+      opened = await widget.opener(Uri.parse(url));
+    } on Object {
+      opened = false;
+    }
+    if (!opened) messenger.showSnackBar(SnackBar(content: Text(failed)));
+  }
 
   Widget _busy(String label) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 24),
@@ -142,6 +217,15 @@ class _PilotImportDialogState extends State<PilotImportDialog> {
     void close() => Navigator.of(context).pop(_saved);
     switch (_c.step) {
       case PilotImportStep.idle:
+        if (_c.source != PilotImportSource.csv) return const [];
+        return [
+          TextButton(onPressed: close, child: Text(l10n.cancelButton)),
+          FilledButton(
+            key: const ValueKey('pilot-import-choose-file'),
+            onPressed: _c.chooseAndRead,
+            child: Text(l10n.pilotImportChooseButton),
+          ),
+        ];
       case PilotImportStep.reading:
       case PilotImportStep.applying:
         return const [];
@@ -216,14 +300,15 @@ class PilotImportReviewList extends StatelessWidget {
         news.add(i);
       }
     }
-    final notes = _notes(context, l10n, draft);
+    final csv = controller.source == PilotImportSource.csv;
+    final notes = _notes(context, l10n, draft, csv: csv);
     if (review.matches.isEmpty) {
       return Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            l10n.pilotImportNoPilots,
+            (csv ? _csvRefusal(l10n, draft) : null) ?? l10n.pilotImportNoPilots,
             key: const ValueKey('pilot-import-empty'),
           ),
           ...notes,
@@ -241,7 +326,7 @@ class PilotImportReviewList extends StatelessWidget {
           if (maybes.isNotEmpty) ...[
             _heading(context, l10n.pilotImportMaybeHeading(maybes.length)),
             Text(
-              l10n.pilotImportMaybeHint,
+              csv ? l10n.pilotImportCsvMaybeHint : l10n.pilotImportMaybeHint,
               key: const ValueKey('pilot-import-maybe-hint'),
               style: Theme.of(context).textTheme.bodySmall,
             ),
@@ -295,12 +380,74 @@ class PilotImportReviewList extends StatelessWidget {
     child: Text(text, style: Theme.of(context).textTheme.titleSmall),
   );
 
+  /// Why a CSV file was refused outright, or null when it was readable.
+  static String? _csvRefusal(AppLocalizations l10n, PilotImportDraft draft) {
+    for (final w in draft.warnings) {
+      switch (w.code) {
+        case PilotImportWarning.csvEmpty:
+          return l10n.pilotImportCsvEmpty;
+        case PilotImportWarning.csvMissingColumn:
+          return l10n.pilotImportCsvMissingColumn(w.detail ?? '');
+        case PilotImportWarning.csvTooManyRows:
+          return l10n.pilotImportCsvTooManyRows(
+            int.tryParse(w.detail ?? '') ?? 0,
+            CsvPilotReader.maxRows,
+          );
+        case PilotImportWarning.csvTooLarge:
+          return l10n.pilotImportCsvTooLarge(CsvPilotReader.maxBytes ~/ 1024);
+        case PilotImportWarning.csvUnreadable:
+          return l10n.pilotImportCsvUnreadable;
+      }
+    }
+    return null;
+  }
+
+  /// Row numbers for a sentence: the first few, then an ellipsis.
+  static String _rows(Iterable<int?> rows) {
+    final list = [for (final r in rows) ?r];
+    final shown = list.take(10).join(', ');
+    return list.length > 10 ? '$shown, …' : shown;
+  }
+
   List<Widget> _notes(
     BuildContext context,
     AppLocalizations l10n,
-    PilotImportDraft draft,
-  ) {
+    PilotImportDraft draft, {
+    bool csv = false,
+  }) {
     final style = Theme.of(context).textTheme.bodySmall;
+    if (csv) {
+      final badEmails = [
+        for (final p in draft.pilots)
+          for (final w in p.warnings)
+            if (w.code == PilotImportWarning.emailInvalid) w.sourceRow,
+      ];
+      final noCountry = draft.pilots
+          .where((p) => p.warnings.any((w) => w.code.startsWith('country_')))
+          .length;
+      final unused = [
+        for (final w in draft.warnings)
+          if (w.code == PilotImportWarning.csvUnknownColumns) w.detail ?? '',
+      ];
+      final lines = <String>[
+        if (draft.skipped.isNotEmpty)
+          l10n.pilotImportCsvSkippedRows(
+            draft.skipped.length,
+            _rows(draft.skipped.map((s) => s.sourceRow)),
+          ),
+        if (badEmails.isNotEmpty)
+          l10n.pilotImportCsvBadEmails(badEmails.length, _rows(badEmails)),
+        if (noCountry > 0) l10n.pilotImportCountryNote(noCountry),
+        for (final columns in unused) l10n.pilotImportCsvUnusedColumns(columns),
+      ];
+      return [
+        for (final line in lines)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(line, style: style),
+          ),
+      ];
+    }
     final skipped = draft.skipped.length;
     final noCountry = draft.pilots
         .where((p) => p.warnings.any((w) => w.code.startsWith('country_')))
@@ -362,7 +509,7 @@ class _CheckRow extends StatelessWidget {
     final selection = controller.selections[index];
     final match = selection.match;
     final draft = match.draft;
-    final no = draft.sourcePilotNo;
+    final no = draft.sourcePilotNo ?? draft.sourceRow;
     final exact = match.kind == PilotMatchKind.exact;
     final included = selection.choice != PilotImportChoice.skip;
     final details = _details(draft);
@@ -424,7 +571,7 @@ class _MaybeRow extends StatelessWidget {
     final match = selection.match;
     final draft = match.draft;
     final review = controller.review!;
-    final no = draft.sourcePilotNo;
+    final no = draft.sourcePilotNo ?? draft.sourceRow;
     final current = switch (selection.choice) {
       PilotImportChoice.skip => _skip,
       PilotImportChoice.add => _add,
@@ -439,7 +586,10 @@ class _MaybeRow extends StatelessWidget {
       if (match.sourceChanged) l10n.pilotImportSourceChanged,
       if (match.linkReview) l10n.pilotImportLinkReview,
       if (match.conflict) l10n.pilotImportConflict,
-      if (match.isDuplicateInFile) l10n.pilotImportDuplicateInFile,
+      if (match.duplicateOfSourceRow != null)
+        l10n.pilotImportCsvDuplicateOfRow(match.duplicateOfSourceRow!)
+      else if (match.isDuplicateInFile)
+        l10n.pilotImportDuplicateInFile,
       for (final change in match.sourceChanges)
         l10n.pilotImportSourceFieldChange(
           _fieldName(l10n, change.field),

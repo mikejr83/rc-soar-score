@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:soar_score_core/soar_score_core.dart';
 import 'package:test/test.dart';
 
@@ -148,5 +150,19 @@ void main() {
   test('refuses a file over the size limit', () {
     final big = 'first_name,last_name\nA,${'x' * CsvPilotReader.maxBytes}\n';
     expect(codes(reader.read(big)), [PilotImportWarning.csvTooLarge]);
+  });
+
+  test('reads bytes as UTF-8 and refuses oversized or invalid bytes', () {
+    final ok = reader.readBytes(
+      utf8.encode('first_name,last_name\nZoë,Müller\n'),
+    );
+    expect(ok.pilots.single.firstName, 'Zoë');
+    expect(
+      codes(reader.readBytes(List.filled(CsvPilotReader.maxBytes + 1, 65))),
+      [PilotImportWarning.csvTooLarge],
+    );
+    expect(codes(reader.readBytes([0xff, 0xfe, 0x41])), [
+      PilotImportWarning.csvUnreadable,
+    ]);
   });
 }

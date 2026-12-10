@@ -10224,4 +10224,87 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get invitationsLinkStale =>
       'This pilot’s link was changed by someone else. Reload the page to see the current one.';
+
+  @override
+  String get pilotImportCsvButton => 'Import pilots from CSV…';
+
+  @override
+  String get pilotImportCsvTitle => 'Import pilots from CSV';
+
+  @override
+  String get pilotImportCsvIntro =>
+      'Choose a CSV file with one pilot per row. The file is read here and you review the pilots before anything is saved.';
+
+  @override
+  String get pilotImportCsvSchemaLink => 'How to format the file';
+
+  @override
+  String get pilotImportCsvTemplateLink => 'Download the template';
+
+  @override
+  String get pilotImportCsvLinkFailed => 'The link could not be opened.';
+
+  @override
+  String get pilotImportCsvMaybeHint =>
+      'Link adds missing details from the file to the participant you pick. Names and registration numbers are never overwritten.';
+
+  @override
+  String pilotImportCsvDuplicateOfRow(int row) {
+    return 'Looks like the pilot in row $row.';
+  }
+
+  @override
+  String pilotImportCsvSkippedRows(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rows $rows have no first or last name and were left out.',
+      one: 'Row $rows has no first or last name and was left out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pilotImportCsvBadEmails(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The email addresses in rows $rows are not valid and were left blank.',
+      one: 'The email address in row $rows is not valid and was left blank.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pilotImportCsvUnusedColumns(String columns) {
+    return 'Columns not used: $columns.';
+  }
+
+  @override
+  String get pilotImportCsvEmpty =>
+      'The file is empty. Add a header row and one pilot per row.';
+
+  @override
+  String pilotImportCsvMissingColumn(String columns) {
+    return 'The header row is missing: $columns.';
+  }
+
+  @override
+  String pilotImportCsvTooManyRows(int count, int max) {
+    return 'The file has $count pilots, but one import takes at most $max. Split the file and import the parts.';
+  }
+
+  @override
+  String pilotImportCsvTooLarge(int kb) {
+    return 'The file is larger than $kb KB. Split the file and import the parts.';
+  }
+
+  @override
+  String get pilotImportCsvUnreadable =>
+      'The file could not be read as UTF-8 text. Save it as CSV (UTF-8) and try again.';
+
+  @override
+  String get participantsEmptyImportHint =>
+      'Have a list of pilots? Import them from a CSV file.';
 }

@@ -39,6 +39,22 @@ class CsvPilotReader {
   static String normalizeHeader(String header) =>
       header.trim().toLowerCase().replaceAll(RegExp(r'[\s-]+'), '_');
 
+  /// Reads a file's bytes: UTF-8 text, as [read], with a file over [maxBytes]
+  /// or one that is not valid UTF-8 refused. A caller may stop reading at
+  /// `maxBytes + 1` bytes, which is enough to refuse an oversized file.
+  PilotImportDraft readBytes(List<int> bytes) {
+    if (bytes.length > maxBytes) {
+      return _refused(PilotImportWarning.csvTooLarge);
+    }
+    final String text;
+    try {
+      text = utf8.decode(bytes);
+    } on FormatException {
+      return _refused(PilotImportWarning.csvUnreadable);
+    }
+    return read(text);
+  }
+
   PilotImportDraft read(String text) {
     if (utf8.encode(text).length > maxBytes) {
       return _refused(PilotImportWarning.csvTooLarge);
