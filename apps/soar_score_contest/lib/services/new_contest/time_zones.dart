@@ -10,23 +10,21 @@ import 'package:soar_score_core/soar_score_core.dart';
 abstract final class TimeZones {
   static const String utc = 'UTC';
 
-  /// Countries with a single zone, by lower-case name, for the default.
+  /// Countries with a single zone, by ISO 3166-1 alpha-2 code, for the default.
   static const Map<String, String> _byCountry = {
-    'italy': 'Europe/Rome',
-    'spain': 'Europe/Madrid',
-    'germany': 'Europe/Berlin',
-    'france': 'Europe/Paris',
-    'netherlands': 'Europe/Amsterdam',
-    'switzerland': 'Europe/Zurich',
-    'austria': 'Europe/Vienna',
-    'poland': 'Europe/Warsaw',
-    'united kingdom': 'Europe/London',
-    'uk': 'Europe/London',
-    'great britain': 'Europe/London',
-    'china': 'Asia/Shanghai',
-    'japan': 'Asia/Tokyo',
-    'new zealand': 'Pacific/Auckland',
-    'south africa': 'Africa/Johannesburg',
+    'IT': 'Europe/Rome',
+    'ES': 'Europe/Madrid',
+    'DE': 'Europe/Berlin',
+    'FR': 'Europe/Paris',
+    'NL': 'Europe/Amsterdam',
+    'CH': 'Europe/Zurich',
+    'AT': 'Europe/Vienna',
+    'PL': 'Europe/Warsaw',
+    'GB': 'Europe/London',
+    'CN': 'Asia/Shanghai',
+    'JP': 'Asia/Tokyo',
+    'NZ': 'Pacific/Auckland',
+    'ZA': 'Africa/Johannesburg',
   };
 
   static const Map<String, String> _byName = {
@@ -102,5 +100,5 @@ abstract final class TimeZones {
   /// The zone to use for a contest: the [chosen] one, else the single zone of
   /// [country] when we know it, else this device's.
   static String effective(String? chosen, String country) =>
-      chosen ?? _byCountry[country.trim().toLowerCase()] ?? device();
+      chosen ?? _byCountry[CountryLocale.codeFor(country)] ?? device();
 }
