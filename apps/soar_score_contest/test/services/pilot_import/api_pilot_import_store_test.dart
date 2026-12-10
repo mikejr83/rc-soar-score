@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_contest/services/pilot_import/api_pilot_import_store.dart';
+import 'package:soar_score_contest/services/pilot_import/pilot_import.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../support/pilot_import_fakes.dart';
@@ -50,6 +51,10 @@ void main() {
     email: 'ann@example.com',
     club: 'Front Range',
   );
+
+  test('a browser store imports CSV files only', () {
+    expect(store().sources, {PilotImportSource.csv});
+  });
 
   test('existing reads the director\'s participants through the API', () async {
     final s = store();

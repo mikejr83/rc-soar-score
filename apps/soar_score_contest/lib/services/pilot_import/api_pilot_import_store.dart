@@ -14,6 +14,10 @@ class ApiPilotImportStore implements PilotImportStore {
 
   final ApiClient _client;
 
+  /// A browser cannot read a GliderScore database; only CSV files are read.
+  @override
+  Set<PilotImportSource> get sources => const {PilotImportSource.csv};
+
   @override
   Future<List<ParticipantProfile>> existing() => _client.participants();
 
