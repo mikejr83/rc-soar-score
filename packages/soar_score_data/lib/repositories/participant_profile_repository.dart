@@ -68,6 +68,10 @@ class ParticipantProfileRepository extends DriftRepository
       unitOfWork.run((context) async {
         final profile = await _store.find(id);
         if (profile == null) return false;
+        // The owner lock comes before the first mutation record (the links'),
+        // the order every writer of the list keeps, so overlapping imports
+        // and deletes of one director cannot deadlock.
+        await lockParticipantOwner(db, profile.ownerAccountId);
         final links = await store<core.PilotImportLink>('PilotImportLink')
             .whereId('participant_profile_id', id);
         for (final link in links) {

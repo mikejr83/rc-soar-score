@@ -247,6 +247,20 @@ void main() {
     },
   );
 
+  test('linking a likely match keeps a stored registration number', () async {
+    final existing = _profile(fai: 'F1');
+    repo.stored[existing.id] = existing;
+    final match = matcher
+        .match([_draft(club: 'Club', fai: 'F2')], [existing])
+        .single;
+    expect(match.kind, PilotMatchKind.likely);
+    final outcome = await service.apply(_owner, [
+      PilotImportSelection(match: match, choice: PilotImportChoice.update),
+    ], metadata: _metadata());
+    expect(outcome.updated.single.club, 'Club');
+    expect(outcome.updated.single.faiNumber, 'F1');
+  });
+
   test('an update that cannot name its profile is refused', () async {
     final a = _profile(email: 'e@x.test', first: 'A', last: 'A');
     final b = _profile(email: 'e@x.test', first: 'B', last: 'B');

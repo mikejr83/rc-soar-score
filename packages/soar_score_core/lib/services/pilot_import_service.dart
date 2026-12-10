@@ -3,6 +3,7 @@ import '../models/id.dart';
 import '../models/imports/pilot_import_draft.dart';
 import '../models/imports/pilot_import_outcome.dart';
 import '../models/imports/pilot_import_link.dart';
+import '../models/imports/pilot_import_match.dart';
 import '../models/participants/participant_profile.dart';
 import '../repositories/already_stored_error.dart';
 import '../repositories/mutation_metadata.dart';
@@ -124,7 +125,15 @@ class PilotImportService {
               storedRevision: current.revision,
             );
           }
-          final merged = merge(current, selection.match.draft, now);
+          // A pilot matched on the name alone was linked by the director's
+          // say-so: that never replaces a registration number already stored.
+          final merged = merge(
+            current,
+            selection.match.draft,
+            now,
+            keepRegistrationNumbers:
+                selection.match.defaultAction == PilotImportAction.ask,
+          );
           if (merged == null) {
             unchanged++;
             continue;
@@ -264,12 +273,14 @@ class PilotImportService {
   /// [existing] with the non-blank values of [draft] applied, or null when it
   /// already holds them all. Names are never changed and a blank value never
   /// clears one. Values that are equal after normalising (case, spaces) are
-  /// left as they are.
+  /// left as they are. With [keepRegistrationNumbers], an FAI number or
+  /// national ID already stored is kept, and only a missing one is filled in.
   static ParticipantProfile? merge(
     ParticipantProfile existing,
     PilotDraft draft,
-    DateTime now,
-  ) {
+    DateTime now, {
+    bool keepRegistrationNumbers = false,
+  }) {
     var changed = false;
 
     String? pick(
@@ -300,12 +311,13 @@ class PilotImportService {
     bool sameNumber(String a, String b) =>
         PilotImportMatcher.normalizeNumber(a) ==
         PilotImportMatcher.normalizeNumber(b);
-    final fai = pick(existing.faiNumber, draft.faiNumber, same: sameNumber);
-    final org = pick(
-      existing.nationalOrgId,
-      draft.nationalOrgId,
-      same: sameNumber,
-    );
+    bool has(String? v) => v != null && v.trim().isNotEmpty;
+    final fai = keepRegistrationNumbers && has(existing.faiNumber)
+        ? existing.faiNumber
+        : pick(existing.faiNumber, draft.faiNumber, same: sameNumber);
+    final org = keepRegistrationNumbers && has(existing.nationalOrgId)
+        ? existing.nationalOrgId
+        : pick(existing.nationalOrgId, draft.nationalOrgId, same: sameNumber);
     final club = pick(existing.club, draft.club);
     final city = pick(existing.city, draft.city);
     final state = pick(existing.state, draft.state);

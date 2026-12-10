@@ -29,6 +29,11 @@ abstract interface class SyncAcceptorTransaction {
   /// Serializes a score reset with other score writers for this contest.
   Future<void> lockContestScores(Id contestId);
 
+  /// Serializes writers of one director's list of participant profiles (this
+  /// acceptor, hosted writes and imports), for the rest of the transaction.
+  /// Take it before the scope's log is written.
+  Future<void> lockParticipantOwner(Id ownerAccountId);
+
   Future<Installation?> findInstallation(Id id);
 
   /// Reads the installation and, on PostgreSQL, holds its row until the

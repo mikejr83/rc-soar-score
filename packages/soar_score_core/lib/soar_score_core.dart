@@ -20,6 +20,7 @@ export 'errors/glider_score_import_error.dart';
 export 'errors/pilot_limit_error.dart';
 export 'errors/unknown_scoring_profile_error.dart';
 export 'errors/unsupported_entity_type_error.dart';
+export 'import/glider_score_countries.dart' show resolveCountryName;
 export 'import/glider_score_import_runner.dart';
 export 'import/stable_hash.dart';
 export 'logging/log_setup.dart';

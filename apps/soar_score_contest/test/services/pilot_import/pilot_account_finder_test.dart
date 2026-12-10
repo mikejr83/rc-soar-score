@@ -162,6 +162,23 @@ void main() {
     expect(result.matches, hasLength(1));
   });
 
+  test('USA and United States are the same country for a shared ID', () async {
+    final pat = _pilot(
+      'Pat',
+      'Pilot',
+      email: 'pat@example.com',
+      country: 'United States',
+    );
+    byValue['pat@example.com'] = [
+      _listed(1, 'Pat', 'Pilot', country: 'USA', shared: true),
+      _listed(2, 'Pat', 'Pilot', country: 'United States', shared: true),
+    ];
+    final result = await finder().search([pat]);
+    // Both candidates stay in the ambiguity check, so none is offered.
+    expect(result.matches, isEmpty);
+    expect(result.contested, hasLength(2));
+  });
+
   test('another name on the listed entry is not the pilot', () async {
     final pat = _pilot('Pat', 'Pilot', email: 'pat@example.com');
     byValue['pat@example.com'] = [_listed(1, 'Sam', 'Someone')];
@@ -344,6 +361,22 @@ void main() {
       addTearDown(step.dispose);
       await step.search();
       expect(step.matches, isEmpty);
+    });
+
+    test('an ambiguous row still counts against an account another row '
+        'resolved to', () async {
+      final a = _pilot('Pat', 'Pilot', email: 'a@example.com');
+      final b = _pilot('Pat', 'Pilot', email: 'b@example.com');
+      byValue['a@example.com'] = [_listed(1, 'Pat', 'Pilot')];
+      byValue['b@example.com'] = [
+        _listed(1, 'Pat', 'Pilot'),
+        _listed(2, 'Pat', 'Pilot'),
+      ];
+      final step = PilotAccountStep(finder: finder(), profiles: [a, b]);
+      addTearDown(step.dispose);
+      await step.search();
+      expect(step.matches, isEmpty);
+      expect(step.chosenCount, 0);
     });
 
     // Three same-name pilots on one account, split by a rate limit after

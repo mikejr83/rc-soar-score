@@ -56,6 +56,8 @@ phone numbers, usual class and usual model. Pilots whose last name starts with
 - A value in the file replaces the participant's value. A blank in the file
   never clears anything.
 - Names are never changed, and neither is the detail the pilot was matched on.
+  When you link a "maybe the same person", a registration number the
+  participant already has is kept too; it is only filled in when missing.
 - Importing the same file again changes nothing and adds nobody twice.
 - If you edit a participant while the review is open, nothing is saved and you
   are asked to review again, so an import never overwrites a newer edit.

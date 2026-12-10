@@ -42,7 +42,9 @@ import: by email, then FAI number, then national ID. A name alone only ever
 produces a "maybe the same person" that you decide on. A pilot who appears
 twice in the file is flagged. Updating a participant never changes a name or
 the detail it was matched on, a value in the file replaces the stored one, and
-a blank never clears anything. Importing the same file again changes nothing.
+a blank never clears anything. When you link a "maybe the same person", an
+FAI number or national ID the participant already has is never replaced, only
+filled in when missing. Importing the same file again changes nothing.
 
 ## Finding pilot accounts (optional)
 

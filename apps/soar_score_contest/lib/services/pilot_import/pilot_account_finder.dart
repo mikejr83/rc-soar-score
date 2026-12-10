@@ -20,6 +20,7 @@ class PilotAccountMatch {
 class PilotAccountSearch {
   const PilotAccountSearch({
     required this.matches,
+    this.contested = const [],
     required this.notChecked,
     required this.skipped,
     this.rateLimited = false,
@@ -30,6 +31,10 @@ class PilotAccountSearch {
   /// more than one pilot; [PilotAccountStep] withdraws those across all
   /// searches of an import, since a rate limit can split them.
   final List<PilotAccountMatch> matches;
+
+  /// Accounts a pilot fits among several, so it is offered none of them. They
+  /// still count against another pilot that resolved to one of them.
+  final List<PilotAccountMatch> contested;
 
   /// The pilots left unchecked because the server refused more lookups
   /// ([rateLimited]) or a lookup failed ([unavailable] when the directory
@@ -121,6 +126,7 @@ class PilotAccountFinder {
       }
     }
     final found = <PilotAccountMatch>[];
+    final contested = <PilotAccountMatch>[];
     // Pilots a lookup failed for (or was cut short for) are checked again by
     // the next search, not taken for pilots without an account.
     final retry = <ParticipantProfile>[];
@@ -136,6 +142,9 @@ class PilotAccountFinder {
         break;
       }
       if (outcome.answered) answered = true;
+      for (final candidate in outcome.contested) {
+        contested.add(PilotAccountMatch(profile: profile, entry: candidate));
+      }
       final entry = outcome.entry;
       if (entry != null) {
         found.add(PilotAccountMatch(profile: profile, entry: entry));
@@ -153,6 +162,7 @@ class PilotAccountFinder {
     final left = {...retry, ...todo.sublist(reached)};
     return PilotAccountSearch(
       matches: found,
+      contested: contested,
       notChecked: [
         for (final p in todo)
           if (left.contains(p)) p,
@@ -193,14 +203,17 @@ class PilotAccountFinder {
       // Two listed pilots of the profile's name (a shared ID) are offered to
       // no one.
       if (adopted.length > 1) {
-        return const _Lookup(answered: true);
+        // The accounts it fits still count against other pilots' matches.
+        return _Lookup(answered: true, contested: adopted);
       }
       for (final entry in adopted) {
         distinct[entry.entryId.value] = entry;
       }
     }
     // Identifiers that disagree on the account: offered to no one.
-    if (distinct.length > 1) return const _Lookup(answered: true);
+    if (distinct.length > 1) {
+      return _Lookup(answered: true, contested: distinct.values.toList());
+    }
     if (distinct.isEmpty) return _Lookup(answered: answered, failure: failure);
     final entry = distinct.values.single;
     final copied = entry.copiedProfileId;
@@ -220,11 +233,18 @@ class PilotAccountFinder {
   /// only thing it rests on: the countries must not differ.
   static bool _adopts(ParticipantProfile profile, DirectoryMatchDto entry) {
     if (!DirectoryUpdates.nameMatches(profile, entry)) return false;
-    final a = profile.country?.trim().toLowerCase();
-    final b = entry.country?.trim().toLowerCase();
-    final differ =
-        a != null && b != null && a.isNotEmpty && b.isNotEmpty && a != b;
+    final a = _country(profile.country);
+    final b = _country(entry.country);
+    final differ = a != null && b != null && a != b;
     return !(entry.sharedKey && differ);
+  }
+
+  /// A country as one comparable text: a code or alias ("USA") and its
+  /// name ("United States") are the same country.
+  static String? _country(String? text) {
+    final trimmed = text?.trim();
+    if (trimmed == null || trimmed.isEmpty) return null;
+    return (resolveCountryName(trimmed) ?? trimmed).toLowerCase();
   }
 
   /// Links the pilot accounts of [matches] to the director's entries, one
@@ -263,19 +283,27 @@ class PilotAccountFinder {
 }
 
 class _Lookup {
-  const _Lookup({this.entry, this.failure, this.answered = false})
-    : rateLimited = false;
+  const _Lookup({
+    this.entry,
+    this.failure,
+    this.answered = false,
+    this.contested = const [],
+  }) : rateLimited = false;
 
   const _Lookup.rateLimited()
     : entry = null,
       failure = null,
       answered = false,
+      contested = const [],
       rateLimited = true;
 
   final DirectoryMatchDto? entry;
   final Object? failure;
   final bool answered;
   final bool rateLimited;
+
+  /// Accounts the pilot fits but is offered none of, because it fits several.
+  final List<DirectoryMatchDto> contested;
 }
 
 /// Where the "Find pilot accounts" step is.
@@ -364,6 +392,12 @@ class PilotAccountStep extends ChangeNotifier {
     _set(PilotAccountStage.searching);
     final result = await finder.search(_todo);
     if (_disposed) return;
+    for (final m in result.contested) {
+      final entry = m.entry.entryId.value;
+      final holder = _holders[entry];
+      if (holder != null && holder != m.profile.id) _ambiguous.add(entry);
+      _holders.putIfAbsent(entry, () => m.profile.id);
+    }
     for (final m in result.matches) {
       final entry = m.entry.entryId.value;
       final holder = _holders[entry];

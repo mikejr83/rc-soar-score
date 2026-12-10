@@ -35,6 +35,9 @@ class _ReceiptFailureTransaction implements core.SyncAcceptorTransaction {
     core.Id id,
   ) => inner.decidedMutationsFor(scope, type, id);
   @override
+  Future<void> lockParticipantOwner(core.Id ownerAccountId) =>
+      inner.lockParticipantOwner(ownerAccountId);
+  @override
   Future<core.Installation?> findInstallationForUpdate(core.Id id) =>
       inner.findInstallationForUpdate(id);
   @override
