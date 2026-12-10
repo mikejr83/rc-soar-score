@@ -40,7 +40,7 @@ void main() {
     expect(tester.widget<SwitchListTile>(compact).value, isTrue);
 
     // The reset on the Settings page clears every report's options.
-    await tapVisible(tester, find.byKey(const ValueKey('viewer-back')));
+    await tapVisible(tester, find.byKey(viewerLeadKey()));
     await pumpUntilFound(tester, find.text('Reports are built from'));
     await openSettings(tester);
     await tester.ensureVisible(

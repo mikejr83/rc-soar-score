@@ -392,6 +392,9 @@ Future<void> scoreRound(
   for (var group = 1; group <= data.groupsPerRound; group++) {
     await openRoundGroup(tester, round, group);
     if (waiting.isNotEmpty) {
+      // A snackbar left by an earlier step (for example the results "Undo")
+      // can still be sitting over the status bar's Refresh on the web run.
+      await pumpUntilGone(tester, find.byType(SnackBar));
       // The waiting entries arrived after the page was read: load it again.
       await tapVisible(tester, find.text('Refresh'));
       await tester.pump(const Duration(seconds: 2));
