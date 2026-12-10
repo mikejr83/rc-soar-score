@@ -211,3 +211,20 @@ const Map<String, String> gliderScoreCountryNames = <String, String>{
   'ZAM': 'Zambia',
   'ZIM': 'Zimbabwe',
 };
+
+/// The English country name for [text], which is a GliderScore (IOC style)
+/// code or already a known English name; null when it is neither. Case is
+/// ignored.
+String? resolveCountryName(String text) {
+  final byCode = gliderScoreCountryNames[text.toUpperCase()];
+  if (byCode != null) {
+    return byCode;
+  }
+  final lower = text.toLowerCase();
+  for (final name in gliderScoreCountryNames.values) {
+    if (name.toLowerCase() == lower) {
+      return name;
+    }
+  }
+  return null;
+}
