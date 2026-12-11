@@ -260,21 +260,17 @@ class ReviewService {
             assignment.scheduledRoundId,
           );
     // The route names the round a flight is credited to, which a late add
-    // flown later can differ from its scheduled round. Fall back to the
-    // scheduled round when the flight is no longer one of the pilot's.
+    // flown later can differ from its scheduled round. The stored assignment
+    // keeps it even after a move or a discard replaced the flight.
     final credited = assignment == null
         ? null
-        : (await _scores._participantFlights(access)).flights
-              .where((f) => f.assignment.id == assignment.id)
-              .firstOrNull
-              ?.round
-              .ordinal;
+        : await repository.roundRepository.findById(assignment.creditedRoundId);
     if (placeholder == null ||
         assignment == null ||
         scheduled == null ||
         earlier.contestId != access.contestId ||
         placeholder.contestParticipationId != access.participationId ||
-        (credited ?? scheduled.ordinal) != round ||
+        (credited?.ordinal ?? scheduled.ordinal) != round ||
         (flight != null && assignment.flightSequence != flight) ||
         earlier.requesterId != access.guestAccountId ||
         earlier.participantMessage != message ||

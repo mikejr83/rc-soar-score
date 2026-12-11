@@ -536,6 +536,27 @@ void _tests(SliceBackend backend) {
       expect(state.$2['unavailable_code'], 'review_closed');
     });
 
+    test(
+      'a retry of an accepted request is answered after scoring closes',
+      () async {
+        await open();
+        await submit(1, 1);
+        final first = await review(1);
+        expect(first.$1, 201);
+        await contestAction('closeScoring');
+        final again = await review(1);
+        expect(again.$1, 200, reason: '${again.$2}');
+        expect(
+          (again.$2['review']! as Map)['id'],
+          (first.$2['review']! as Map)['id'],
+        );
+        // A new request is still refused.
+        expect(code(await review(1, mutation: 'r-2')), 'scoring_closed');
+        await contestAction('lock');
+        expect((await review(1)).$1, 200);
+      },
+    );
+
     test('a contest closed to participants refuses the request', () async {
       await open();
       await submit(1, 1);
@@ -841,60 +862,80 @@ void _tests(SliceBackend backend) {
     });
   });
 
-  test(
-    'a retry is answered for a late add credited to an earlier round',
-    () async {
-      await open(groups: 2);
-      await api.expectOk(
-        'POST',
-        '/participants',
-        status: 201,
-        body: {'id': _profileId(5), 'first_name': 'Late', 'last_name': 'X'},
-      );
-      await api.expectOk(
-        'POST',
-        '/contests/$_contestId/participations',
-        status: 201,
-        body: {
-          'id': _participationId(5),
-          'participant_profile_id': _profileId(5),
-          'role_id': core.SystemRoles.pilotId.value,
-        },
-      );
-      await api.expectOk(
-        'POST',
-        '/contests/$_contestId/matrix/late-adds',
-        status: 201,
-        body: {
-          'id': '019c0000-0000-7000-8000-000000000a01',
-          'contest_participation_id': _participationId(5),
-          'scheduled_round_id': rounds[1]['id'],
-          'credited_round_id': rounds[0]['id'],
-          'group': 1,
-          'reason': 'Joined late',
-        },
-      );
-      matrixRevision =
-          (await repository.matrixRevisionRepository.latestForContest(
-            core.Id.parse(_contestId),
-          ))!.revisionNumber;
-      final issued = await service.issue(
-        contestId: core.Id.parse(_contestId),
-        participationId: core.Id.parse(_participationId(5)),
-        issuedBy: api.director,
-        clientMutationId: 'issue-5',
-      );
-      tokens[5] = (await service.resolve(issued.credential)).sessionToken;
+  test('a retry is answered for a late add credited to an earlier round', () async {
+    await open(groups: 2);
+    await api.expectOk(
+      'POST',
+      '/participants',
+      status: 201,
+      body: {'id': _profileId(5), 'first_name': 'Late', 'last_name': 'X'},
+    );
+    await api.expectOk(
+      'POST',
+      '/contests/$_contestId/participations',
+      status: 201,
+      body: {
+        'id': _participationId(5),
+        'participant_profile_id': _profileId(5),
+        'role_id': core.SystemRoles.pilotId.value,
+      },
+    );
+    await api.expectOk(
+      'POST',
+      '/contests/$_contestId/matrix/late-adds',
+      status: 201,
+      body: {
+        'id': '019c0000-0000-7000-8000-000000000a01',
+        'contest_participation_id': _participationId(5),
+        'scheduled_round_id': rounds[1]['id'],
+        'credited_round_id': rounds[0]['id'],
+        'group': 1,
+        'reason': 'Joined late',
+      },
+    );
+    matrixRevision =
+        (await repository.matrixRevisionRepository.latestForContest(
+          core.Id.parse(_contestId),
+        ))!.revisionNumber;
+    final issued = await service.issue(
+      contestId: core.Id.parse(_contestId),
+      participationId: core.Id.parse(_participationId(5)),
+      issuedBy: api.director,
+      clientMutationId: 'issue-5',
+    );
+    tokens[5] = (await service.resolve(issued.credential)).sessionToken;
 
-      expect((await submit(5, 1)).$1, 201);
-      final first = await review(1, session: 5);
-      expect(first.$1, 201, reason: '${first.$2}');
-      final again = await review(1, session: 5);
-      expect(again.$1, 200, reason: '${again.$2}');
-      expect(
-        (again.$2['review']! as Map)['id'],
-        (first.$2['review']! as Map)['id'],
-      );
-    },
-  );
+    expect((await submit(5, 1)).$1, 201);
+    final first = await review(1, session: 5);
+    expect(first.$1, 201, reason: '${first.$2}');
+    final again = await review(1, session: 5);
+    expect(again.$1, 200, reason: '${again.$2}');
+    expect(
+      (again.$2['review']! as Map)['id'],
+      (first.$2['review']! as Map)['id'],
+    );
+
+    // A director move replaces the flight with a new assignment; the retry is
+    // still the request that was accepted.
+    final slot = (await repository.scorePlaceholderRepository.findForAssignment(
+      core.Id.parse('019c0000-0000-7000-8000-000000000a01'),
+    ))!;
+    await api.expectOk(
+      'POST',
+      '/contests/$_contestId/matrix/assignments/${slot.assignmentId.value}/moves',
+      status: 201,
+      body: {
+        'id': '019c0000-0000-7000-8000-000000000a02',
+        'group': 1,
+        'reason': 'Moved to group 1',
+        'expected_score_revision': slot.scoreRevision,
+      },
+    );
+    final moved = await review(1, session: 5);
+    expect(moved.$1, 200, reason: '${moved.$2}');
+    expect(
+      (moved.$2['review']! as Map)['id'],
+      (first.$2['review']! as Map)['id'],
+    );
+  });
 }

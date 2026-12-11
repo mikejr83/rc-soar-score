@@ -294,9 +294,11 @@ Handler buildParticipantHandler(
             'invitations_not_available',
             'this server does not issue invitations',
           )
-        : guestSessionAuth(service, allowedOrigins: allowedOrigins)(
-            _withPilotSubject(service, session.call),
-          ),
+        : guestSessionAuth(
+            service,
+            allowedOrigins: allowedOrigins,
+            gatedByService: _isReviewRequest,
+          )(_withPilotSubject(service, session.call)),
   );
   return router.call;
 }
@@ -348,6 +350,18 @@ Future<ResolveInvitationResponse> _resolution(
   final sequence = values.length == 1 ? int.tryParse(values.single) : null;
   if (sequence == null || sequence < 1) return (sequence: null, invalid: true);
   return (sequence: sequence, invalid: false);
+}
+
+/// `POST .../rounds/{round}/review`, for a pilot or for a helper under
+/// `/pilots/{id}`. The review service checks scoring access itself, after it
+/// looks up a request it accepted earlier.
+bool _isReviewRequest(Request request) {
+  if (request.method != 'POST') return false;
+  final segments = request.url.pathSegments;
+  final rest = segments.isNotEmpty && segments.first == 'pilots'
+      ? segments.skip(2).toList()
+      : segments;
+  return rest.length == 3 && rest[0] == 'rounds' && rest[2] == 'review';
 }
 
 /// The first path segments of the routes about a pilot. `results` is not one:
