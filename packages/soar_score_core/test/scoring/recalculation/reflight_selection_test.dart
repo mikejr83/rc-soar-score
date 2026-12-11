@@ -11,11 +11,13 @@ F5jFlightEntry fly(
   num time, {
   int sequence = 1,
   bool claimed = false,
+  double penalty = 0,
 }) => F5jFlightEntry(
   pilotId: id,
   components: {'time_flown': time, 'launch_height': 1},
   flightSequence: sequence,
   claimed: claimed,
+  cumulativePenalty: penalty,
 );
 
 F5jRecalculation run(
@@ -383,6 +385,56 @@ void main() {
         ]),
         throwsArgumentError,
       );
+    });
+
+    test(
+      'a penalty on a superseded flight still counts in the round total',
+      () {
+        // b is the claimant, so the re-flight (group maximum 580, 1000)
+        // replaces b's original (833.3), which carries the penalty.
+        final result = run([
+          [
+            [fly('a', 600), fly('b', 500, penalty: 100)],
+            [
+              fly('a', 560, sequence: 2),
+              fly('b', 580, sequence: 2, claimed: true),
+            ],
+            [fly('c', 400)],
+          ],
+        ]);
+
+        expect(flightOf(result, 'b', 1).selected, isFalse);
+        expect(flightOf(result, 'b', 2).selected, isTrue);
+        final totals = result.standings.last.totals;
+        final a = totals.singleWhere((t) => t.pilotId == 'a');
+        final b = totals.singleWhere((t) => t.pilotId == 'b');
+        // a keeps the original (1000 > 965.5) and has no penalty.
+        expect(a.penaltyTotal, 0);
+        expect(a.overallScore, 1000);
+        // b takes the re-flight (1000) minus the penalty on its original.
+        expect(b.penaltyTotal, 100);
+        expect(b.overallScore, 900);
+      },
+    );
+
+    test('penalties on every flight of a pilot\'s round are summed', () {
+      // a did not claim and keeps the original (1000 > 892.9); the
+      // penalties on both of a's flights count for the round.
+      final result = run([
+        [
+          [fly('a', 600, penalty: 100), fly('b', 500)],
+          [fly('a', 500, sequence: 2, penalty: 50), fly('c', 560)],
+          [fly('d', 400)],
+        ],
+      ]);
+
+      expect(flightOf(result, 'a', 1).selected, isTrue);
+      expect(flightOf(result, 'a', 2).selected, isFalse);
+      final a = result.standings.last.totals.singleWhere(
+        (t) => t.pilotId == 'a',
+      );
+      expect(a.penaltyTotal, 150);
+      expect(a.overallScore, 850);
     });
   });
 }
