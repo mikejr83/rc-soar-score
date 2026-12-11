@@ -140,7 +140,7 @@ void _tests(Backend backend) {
           closeTo(raw[i] / 540 * 1000, 0.05),
           reason: 'pilot $i',
         );
-        expect(standing.calculationVersion, 'f5j-2');
+        expect(standing.calculationVersion, 'f5j-3');
       }
       expect([for (final s in read.standings) s.place], [1, 2, 3, 4]);
     });
@@ -167,7 +167,10 @@ void _tests(Backend backend) {
       expect(leader.place, 4);
       expect(runnerUp.place, 1);
       expect(
-        [for (final standing in read.standings) standing.contestParticipationId],
+        [
+          for (final standing in read.standings)
+            standing.contestParticipationId,
+        ],
         [
           firstRound[2].participationId,
           firstRound[1].participationId,

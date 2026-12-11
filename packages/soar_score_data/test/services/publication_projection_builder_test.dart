@@ -139,7 +139,7 @@ void _tests(Backend backend) {
       expect(projection.publishedBy, actor);
       expect(projection.clientMutationId, 'm-1');
       expect(projection.disciplineType, core.DisciplineType.f5j);
-      expect(projection.calculationVersion, 'f5j-2');
+      expect(projection.calculationVersion, 'f5j-3');
       expect(projection.configRevision, 1);
       expect(projection.contestIdentity['name'], 'Spring Open');
       expect(projection.contestIdentity['timezone'], 'America/Denver');
