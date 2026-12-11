@@ -4,6 +4,7 @@ import 'package:equatable/equatable.dart';
 ///
 /// Values keep full precision; nothing here is rounded.
 class PilotRound extends Equatable {
+  /// Builds a pilot's pre-group round; point values must be non-negative.
   PilotRound({
     required this.pilotId,
     this.flightPoints = 0,
@@ -22,8 +23,13 @@ class PilotRound extends Equatable {
     }
   }
 
+  /// The id of the pilot.
   final String pilotId;
+
+  /// Points earned for the flight.
   final double flightPoints;
+
+  /// The landing bonus awarded for the flight.
   final double landingBonus;
 
   /// Discipline penalties and any flight penalty, deducted from the score.
@@ -40,6 +46,7 @@ class PilotRound extends Equatable {
 
   static double _floorAtZero(double value) => value < 0 ? 0 : value;
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [
     pilotId,
