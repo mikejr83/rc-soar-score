@@ -118,13 +118,24 @@ class F5jOptions extends Equatable {
     );
   }
 
+  /// Duration scoring: points per second, working time in seconds, and the
+  /// number of fractional-second digits recorded.
   final DurationRules duration;
+
+  /// The reference launch height in meters.
   final num referenceLaunchHeight;
+  /// Points deducted per meter at or below the reference height.
   final double minorPenaltyPerMeter;
+
+  /// Points deducted per meter above the reference height.
   final double majorPenaltyPerMeter;
+
+  /// How a motor restart is handled.
   final F5jMotorRestartMode motorRestartMode;
+  /// How the flight feeds into the group score.
   final GroupScoreOptions groupScore;
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [
     duration,
