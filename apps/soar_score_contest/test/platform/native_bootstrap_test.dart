@@ -14,6 +14,12 @@ void main() {
     addTearDown(() => root.delete(recursive: true));
   });
 
+  test('without SOAR_SCORE_DEMO there is no fault injection', () {
+    expect(NativeBootstrap.demo, isFalse);
+    expect(NativeBootstrap.e2eFaults, isFalse);
+    expect(NativeBootstrap.failNextWrite, isNull);
+  });
+
   test(
     'databasePath uses and creates an overridden local data directory',
     () async {

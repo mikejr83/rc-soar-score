@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
 import 'package:integration_test/integration_test.dart';
 
+import 'support/fail_next_write.dart';
 import 'support/interact.dart';
 import 'support/launch_app.dart';
 
@@ -12,22 +12,18 @@ Finder _landingRow(String name) =>
 
 Finder _key(String key) => find.byKey(ValueKey(key));
 
-/// Web mode only. The failure comes from `POST /__e2e/fail-next-write` on the
-/// test server (`apps/soar_score_server/tool/e2e_server.dart`), which the
-/// Windows build does not use: its embedded server is the real one and gets
-/// no fault hook. The Retry and Dismiss paths are covered on every target by
-/// the landing editor widget tests.
+/// A save fails once, keeps everything entered, and Retry saves it. Only how
+/// the failure is armed differs by target (`support/fail_next_write.dart`):
+/// the web run asks its test server, the Windows run arms its own embedded
+/// server and needs `--dart-define=SOAR_SCORE_E2E_FAULTS=true`, which the
+/// `scripts/e2e-contest` scripts pass. The Retry and Dismiss paths are also
+/// covered by the landing editor widget tests.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-
-  const apiBase = String.fromEnvironment('SOAR_SCORE_API_BASE_URL');
 
   testWidgets('a failed save keeps the values and Retry saves once', (
     tester,
   ) async {
-    if (apiBase.isEmpty) {
-      return; // No test server to inject the failure: native build.
-    }
     await openMainPage(tester);
     await tapRail(tester, 'Landings');
     await pumpUntilFound(tester, _key('new-landing'));
@@ -38,8 +34,7 @@ void main() {
     await enterIn(tester, _key('entry-points-0'), '20');
 
     // The next write fails once.
-    final armed = await http.post(Uri.parse('$apiBase/__e2e/fail-next-write'));
-    expect(armed.statusCode, 200);
+    await armFailNextWrite();
 
     await tapVisible(tester, _key('save-landing'));
     await pumpUntilFound(tester, _key('save-error'));

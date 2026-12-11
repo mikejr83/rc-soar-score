@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:logging/logging.dart';
-import 'package:shelf/shelf.dart' show Pipeline, Response;
+import 'package:shelf/shelf.dart' show Middleware, Pipeline, Response;
 import 'package:shelf/shelf_io.dart' as shelf_io;
 
 import 'package:soar_score_api_handlers/soar_score_api_handlers.dart';
@@ -36,6 +36,7 @@ class EmbeddedServer {
     this._databasePath, {
     required this.seedDemo,
     this.drawRunner,
+    this.extraMiddleware,
   });
 
   final String _databasePath;
@@ -46,6 +47,10 @@ class EmbeddedServer {
   /// Where matrix draws run; null is the API's default, an isolate of their
   /// own.
   final core.DrawRunner? drawRunner;
+
+  /// Runs on every request that passed `embeddedGuard`, before the API; null
+  /// adds nothing.
+  final Middleware? extraMiddleware;
   late HttpServer _server;
 
   /// The per-launch bearer secret, held in memory only. The app's own client
@@ -330,9 +335,13 @@ class EmbeddedServer {
       drawRunner: drawRunner,
       promotionIntents: promotionIntents,
     );
-    final guarded = Pipeline()
+    var pipeline = const Pipeline()
         .addMiddleware(_inFlight.middleware)
-        .addMiddleware(embeddedGuard(secret: secret, port: () => port))
+        .addMiddleware(embeddedGuard(secret: secret, port: () => port));
+    if (extraMiddleware case final extra?) {
+      pipeline = pipeline.addMiddleware(extra);
+    }
+    final guarded = pipeline
         .addMiddleware(
           profileMismatchGuard(runOperation: runProfileOperation<Response>),
         )
@@ -384,15 +393,20 @@ class EmbeddedServer {
 /// [drawRunner] replaces where matrix draws run (the E2E builds slow them
 /// down so a journey can cancel one); by default each draw runs on an isolate
 /// of its own, so a long draw never freezes the app.
+///
+/// [extraMiddleware] sits between the guard and the API (the E2E builds fail a
+/// write there, see `FailNextWrite`); by default there is none.
 Future<EmbeddedServer> startEmbeddedServer(
   String databasePath, {
   bool seedDemo = false,
   core.DrawRunner? drawRunner,
+  Middleware? extraMiddleware,
 }) async {
   final server = EmbeddedServer._(
     databasePath,
     seedDemo: seedDemo,
     drawRunner: drawRunner,
+    extraMiddleware: extraMiddleware,
   );
   await server.initializeDatabase();
   await server.initialize();

@@ -201,6 +201,7 @@ for file in "${files[@]}"; do
   e2e_args=(--dart-define=SOAR_SCORE_DEMO=true --dart-define=SOAR_SCORE_DEMO_RESET=true)
   [ "$(basename "$file")" = "signed_out_landing_journey_test.dart" ] && e2e_args+=(--dart-define=SOAR_SCORE_E2E_SIGNED_OUT=true)
   [ "$(basename "$file")" = "matrix_draw_cancel_test.dart" ] && e2e_args+=(--dart-define=SOAR_SCORE_E2E_SLOW_DRAW=true)
+  [ "$(basename "$file")" = "save_failure_retry_test.dart" ] && e2e_args+=(--dart-define=SOAR_SCORE_E2E_FAULTS=true)
   flutter test "$file" -d "$device" "${e2e_args[@]}" ${hosted_args[@]+"${hosted_args[@]}"} ${stop_after[@]+"${stop_after[@]}"} ${extra[@]+"${extra[@]}"} || status=1
   if [ -n "$hosted_pid" ]; then kill "$hosted_pid" 2>/dev/null || true; wait "$hosted_pid" 2>/dev/null || true; fi
   [ -z "$hosted_log" ] || rm -f "$hosted_log"

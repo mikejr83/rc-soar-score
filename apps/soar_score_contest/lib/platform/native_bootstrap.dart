@@ -17,6 +17,7 @@ import 'package:soar_score_contest/platform/web_bootstrap.dart'
 import '../auth/auth_session.dart';
 import '../auth/auth_session_factory.dart';
 import '../server/embedded_server.dart';
+import '../server/fail_next_write.dart';
 import '../server/profile_access.dart';
 import '../services/startup/startup_mode.dart';
 import '../services/startup/startup_splash_control.dart';
@@ -216,6 +217,18 @@ class NativeBootstrap extends AppBootstrap {
   static const bool slowDraws =
       demo && bool.fromEnvironment('SOAR_SCORE_E2E_SLOW_DRAW');
 
+  /// Whether an end-to-end journey can make a save fail:
+  /// `--dart-define=SOAR_SCORE_E2E_FAULTS=true`, demo builds only, so never in
+  /// a release build.
+  static const bool e2eFaults =
+      demo && bool.fromEnvironment('SOAR_SCORE_E2E_FAULTS');
+
+  /// The switch a journey arms to fail the next write; null unless
+  /// [e2eFaults].
+  static final FailNextWrite? failNextWrite = e2eFaults
+      ? FailNextWrite()
+      : null;
+
   /// Starts the embedded API server and returns the client for it.
   static Future<AppBootstrap> start() async {
     const String rawUrl = String.fromEnvironment('SOAR_SCORE_API_BASE_URL');
@@ -234,6 +247,7 @@ class NativeBootstrap extends AppBootstrap {
       drawRunner: slowDraws
           ? const DelayedDrawRunner(IsolateDrawRunner())
           : null,
+      extraMiddleware: failNextWrite?.middleware,
     );
     _logger.info('Embedded API server listening on ${server.baseUrl}');
     ContestExchange.current = NativeContestExchange(

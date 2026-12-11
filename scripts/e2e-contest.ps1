@@ -178,6 +178,9 @@ try {
         if ($testFile.Name -eq 'matrix_draw_cancel_test.dart') {
             $flutterArgs += '--dart-define=SOAR_SCORE_E2E_SLOW_DRAW=true'
         }
+        if ($testFile.Name -eq 'save_failure_retry_test.dart') {
+            $flutterArgs += '--dart-define=SOAR_SCORE_E2E_FAULTS=true'
+        }
         # The app reads as offline when the hosted server it reports to does
         # not answer its health check, and the Reports page then will not
         # offer to send invitations. The Windows run has no hosted server, so

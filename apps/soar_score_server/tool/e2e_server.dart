@@ -71,7 +71,8 @@ const e2eInvitationSecret = 'e2e-invitation-secret-at-least-32-bytes-long';
 /// `POST /__e2e/fail-next-write` makes the next write (any method but GET,
 /// HEAD and OPTIONS) answer 503 once, so a journey can check what the app
 /// does when a save fails and then succeeds on Retry. Test-only, like the
-/// rest of this server.
+/// rest of this server. The Windows run does the same inside the app
+/// (`FailNextWrite` in `soar_score_contest`).
 /// `POST /__e2e/unfinished-score-write` stores an incomplete correction for
 /// the assignment named by `assignment_id`, to exercise discard recovery.
 /// Without `--publishing` the native profile's database omits the directory
