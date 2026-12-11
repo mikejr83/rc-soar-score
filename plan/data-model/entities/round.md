@@ -62,3 +62,10 @@
 - Mutations: creation with the matrix revision, `status` changes (lock, unlock, cancel), and the single write-once supersession update
 - Each `status` change records an AuditEvent with the actor, reason, and base revision, and increments `revision`
 - Superseded rounds are retained for history and reproducibility
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/matrix/round.dart`](../../../packages/soar_score_core/lib/models/matrix/round.dart)
+- [`packages/soar_score_core/lib/repositories/round_repository.dart`](../../../packages/soar_score_core/lib/repositories/round_repository.dart)
+- [`packages/soar_score_data/lib/repositories/round_repository.dart`](../../../packages/soar_score_data/lib/repositories/round_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/rounds_table.dart`](../../../packages/soar_score_data/lib/schema/tables/rounds_table.dart)

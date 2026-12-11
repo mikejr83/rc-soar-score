@@ -77,3 +77,12 @@ Completion closes participant scoring and prevents new participation or matrix c
 - Configuration changes follow lifecycle mutability rules and create new revisions
 - Sync cursor tracks installation-to-installation synchronization positions
 - Sync operations validate revision numbers to prevent stale updates
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/contest/contest.dart`](../../../packages/soar_score_core/lib/models/contest/contest.dart)
+- [`packages/soar_score_core/lib/repositories/contest_repository.dart`](../../../packages/soar_score_core/lib/repositories/contest_repository.dart)
+- [`packages/soar_score_core/test/models/contest/contest_test.dart`](../../../packages/soar_score_core/test/models/contest/contest_test.dart)
+- [`packages/soar_score_data/lib/contests_table.dart`](../../../packages/soar_score_data/lib/contests_table.dart)
+- [`packages/soar_score_data/lib/repositories/contest_repository.dart`](../../../packages/soar_score_data/lib/repositories/contest_repository.dart)
+- [`packages/soar_score_data/test/repositories/contest_repository_test.dart`](../../../packages/soar_score_data/test/repositories/contest_repository_test.dart)

@@ -1,6 +1,6 @@
 # Application Page Map
 
-This document maps user-facing page names to routes and source files across the Soar Score applications. Use it to locate implementation entry points. For detailed contest-app behavior and component relationships, see `contest-app-architecture.md`. For score lifecycle invariants, see `scoring-lifecycle.md`.
+This document maps user-facing page names to routes and source files across the Soar Score applications. Use it to locate implementation entry points. For detailed contest-app behavior and component relationships, see [contest-app-architecture.md](contest-app-architecture.md). For score lifecycle invariants, see [scoring-lifecycle.md](scoring-lifecycle.md).
 
 When someone refers to a page by name, use this table. Paths below are all in `apps/`; routes are defined in each app's `lib/router.dart` (go_router), and the contest app's route constants and path helpers live at the top of that file.
 
@@ -49,18 +49,18 @@ A Next.js app (App Router, TypeScript; ADR 0005), not Flutter: marketing and inf
 
 The contest views share `results/contests/[contestId]/layout.tsx`, a client provider that loads the publication once per contest, so moving between views or rounds keeps the loaded contest. Parsed models live in `src/lib/results/` (`published-contest.ts`, `contest-summary.ts`, `contest-filters.ts`, `paths.ts`); components never read the raw projection maps. The flight-group table reads the `raw_components` (#456) and `re_flight` (#457) score keys; the server emits both, and the site tolerates payloads that lack them. Re-flight display rules are in `plan/business-requirements/flight-group-management/reflights.md`.
 
-Documentation, help and support (spec: `plan/ui/public-site/docs-help.md`, `support.md`) share `docs/layout.tsx` (sidebar navigation from `src/components/docs/topics.ts`). Content is draft copy pending #165 and carries a note saying so.
+Documentation, help and support (spec: [`docs-help.md`](../../plan/ui/public-site/docs-help.md), [`support.md`](../../plan/ui/public-site/support.md)) share `src/app/[locale]/docs/layout.tsx` (sidebar navigation from `apps/soar_score_web/src/components/docs/topics.ts`). Content is draft copy pending #165 and carries a note saying so.
 
-| Name people use                                    | Route                                       | Source (`src/app/[locale]/`)                           |
+| Name people use                                    | Route                                       | Source (`apps/soar_score_web/src/app/[locale]/`)       |
 | -------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------ |
-| Docs landing, help landing                         | `/docs` (`/help` redirects here)            | `docs/page.tsx`                                        |
-| Contest Director Getting Started, competition help | `/docs/getting-started-contests`            | `docs/getting-started-contests/page.tsx`               |
-| Help Me Enter My Score, participant scoring help   | `/docs/participant-scoring`                 | `docs/participant-scoring/page.tsx`                    |
-| F5J score entry quick reference                    | `/docs/participant-scoring/disciplines/f5j` | `docs/participant-scoring/disciplines/f5j/page.tsx`    |
-| I Need An Account?, user account help              | `/docs/user-accounts`                       | `docs/user-accounts/page.tsx`                          |
-| Finding Contests and Results, public contests help | `/docs/contests-and-scores`                 | `docs/contests-and-scores/page.tsx`                    |
-| Docs not found (any unknown route under `/docs`)   | `/docs/not-found`                           | `docs/not-found/page.tsx` (`docs/[...rest]` redirects) |
-| Support, request support                           | `/support`                                  | `support/page.tsx`, `src/components/support/`          |
+| Docs landing, help landing                         | `/docs` (`/help` redirects here)            | `src/app/[locale]/docs/page.tsx`                       |
+| Contest Director Getting Started, competition help | `/docs/getting-started-contests`            | `src/app/[locale]/docs/getting-started-contests/page.tsx` |
+| Help Me Enter My Score, participant scoring help   | `/docs/participant-scoring`                 | `src/app/[locale]/docs/participant-scoring/page.tsx`   |
+| F5J score entry quick reference                    | `/docs/participant-scoring/disciplines/f5j` | `src/app/[locale]/docs/participant-scoring/disciplines/f5j/page.tsx` |
+| I Need An Account?, user account help              | `/docs/user-accounts`                       | `src/app/[locale]/docs/user-accounts/page.tsx`         |
+| Finding Contests and Results, public contests help | `/docs/contests-and-scores`                 | `src/app/[locale]/docs/contests-and-scores/page.tsx`   |
+| Docs not found (any unknown route under `/docs`)   | `/docs/not-found`                           | `src/app/[locale]/docs/not-found/page.tsx` (`docs/[...rest]` redirects) |
+| Support, request support                           | `/support`                                  | `src/app/[locale]/support/page.tsx`, `src/components/support/` |
 
 ## Self-scoring app (`soar_score_self_score`)
 

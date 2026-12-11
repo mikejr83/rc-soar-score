@@ -42,3 +42,9 @@ Created at registration or when a user attaches another login to their account. 
 
 - Creation and deletion are recorded in application logs
 - Not synced
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/accounts/account_identity.dart`](../../../packages/soar_score_core/lib/models/accounts/account_identity.dart)
+- [`packages/soar_score_core/lib/repositories/account_identity_repository.dart`](../../../packages/soar_score_core/lib/repositories/account_identity_repository.dart)
+- [`packages/soar_score_data/lib/repositories/account_identity_repository.dart`](../../../packages/soar_score_data/lib/repositories/account_identity_repository.dart)

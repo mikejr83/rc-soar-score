@@ -57,3 +57,10 @@ No state machine; created once and mutable throughout. It is created when the di
 - Mutations tracked via revision counter for optimistic concurrency
 - Create and update operations are idempotent up to revision
 - Profile updates are read by contest participations, which hold no copy of identity details
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/participants/participant_profile.dart`](../../../packages/soar_score_core/lib/models/participants/participant_profile.dart)
+- [`packages/soar_score_core/lib/repositories/participant_profile_repository.dart`](../../../packages/soar_score_core/lib/repositories/participant_profile_repository.dart)
+- [`packages/soar_score_data/lib/repositories/participant_profile_repository.dart`](../../../packages/soar_score_data/lib/repositories/participant_profile_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/participant_profiles_table.dart`](../../../packages/soar_score_data/lib/schema/tables/participant_profiles_table.dart)

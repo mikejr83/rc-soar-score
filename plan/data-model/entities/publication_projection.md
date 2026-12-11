@@ -97,3 +97,11 @@ Each `matrix_info.rounds[]` assignment carries `flight_kind`, `flight_sequence`,
 | `claimants` | Pilot keys of the pilots awarded the re-flight |
 
 A pilot's overall round indicator is derived from the selected flight: `†` when it is `claimed`; `‡` when it is not the pilot's original flight, not `claimed`, and `selection` is `higher_score`.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/publication/publication_projection.dart`](../../../packages/soar_score_core/lib/models/publication/publication_projection.dart)
+- [`packages/soar_score_core/lib/repositories/publication_projection_repository.dart`](../../../packages/soar_score_core/lib/repositories/publication_projection_repository.dart)
+- [`packages/soar_score_core/test/models/publication/publication_projection_test.dart`](../../../packages/soar_score_core/test/models/publication/publication_projection_test.dart)
+- [`packages/soar_score_data/lib/repositories/publication_projection_repository.dart`](../../../packages/soar_score_data/lib/repositories/publication_projection_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/publication_projections_table.dart`](../../../packages/soar_score_data/lib/schema/tables/publication_projections_table.dart)

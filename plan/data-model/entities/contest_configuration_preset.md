@@ -47,3 +47,10 @@ Created when a director saves a configuration as a preset. Edited or deleted by 
 
 - Changes use revision-based optimistic concurrency
 - Deleting a preset creates a tombstone
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/contest/contest_configuration_preset.dart`](../../../packages/soar_score_core/lib/models/contest/contest_configuration_preset.dart)
+- [`packages/soar_score_core/lib/repositories/contest_configuration_preset_repository.dart`](../../../packages/soar_score_core/lib/repositories/contest_configuration_preset_repository.dart)
+- [`packages/soar_score_data/lib/repositories/contest_configuration_preset_repository.dart`](../../../packages/soar_score_data/lib/repositories/contest_configuration_preset_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/contest_configuration_presets_table.dart`](../../../packages/soar_score_data/lib/schema/tables/contest_configuration_presets_table.dart)

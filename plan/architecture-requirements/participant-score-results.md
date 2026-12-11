@@ -14,3 +14,10 @@ This document defines the participant-visible group results and contest placemen
 6. When teams are enabled, the participant results view must include the team standings for every participant, not only helpers. Team standings follow the same rules as individual standings: they are calculated, marked preliminary while incomplete, and held at the recorded round while the director is hiding overall results.
 7. A helper viewing a pilot's group results and placement must receive exactly what the pilot would receive. The service must derive the view from the pilot, not the helper.
 8. The overall results view must show only the individual group scores needed for a phone layout and, when the contest results are public, the link to the contest on the public site.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/services/results_service.dart`](../../packages/soar_score_core/lib/services/results_service.dart)
+- [`packages/soar_score_api_handlers/lib/handlers/participant_results_views.dart`](../../packages/soar_score_api_handlers/lib/handlers/participant_results_views.dart)
+- [`apps/soar_score_self_score/lib/pages/group_results_page.dart`](../../apps/soar_score_self_score/lib/pages/group_results_page.dart)
+- [`apps/soar_score_self_score/lib/pages/results_page.dart`](../../apps/soar_score_self_score/lib/pages/results_page.dart)

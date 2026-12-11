@@ -71,3 +71,9 @@ Created `Pending` on the client when a change is made. The service sets the outc
 
 - Written by the service when it decides a change. The client keeps its own `Pending` rows until acknowledged
 - Idempotent for repeated submissions of the same `client_mutation_id`
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/sync/mutation_record.dart`](../../../packages/soar_score_core/lib/models/sync/mutation_record.dart)
+- [`packages/soar_score_core/test/models/sync/mutation_record_test.dart`](../../../packages/soar_score_core/test/models/sync/mutation_record_test.dart)
+- [`packages/soar_score_data/lib/schema/tables/mutation_records_table.dart`](../../../packages/soar_score_data/lib/schema/tables/mutation_records_table.dart)

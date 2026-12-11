@@ -20,3 +20,8 @@ The detailed entities are maintained in the [`data`](data/README.md) folder:
 - [`Synchronization and audit`](data/synchronization-and-audit.md)
 
 The folder README defines the relationship summary, cross-cutting invariants, and the physical schema and architectural decisions.
+
+## Implementation & Tests
+
+- [`packages/soar_score_data/lib/database.dart`](../../packages/soar_score_data/lib/database.dart)
+- [`packages/soar_score_data/schema_snapshots/README.md`](../../packages/soar_score_data/schema_snapshots/README.md)

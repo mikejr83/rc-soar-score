@@ -43,3 +43,10 @@
 
 - Mutation through revision-based optimistic concurrency
 - Adding or removing members does not retroactively change existing scores
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/teams/team.dart`](../../../packages/soar_score_core/lib/models/teams/team.dart)
+- [`packages/soar_score_core/lib/repositories/team_repository.dart`](../../../packages/soar_score_core/lib/repositories/team_repository.dart)
+- [`packages/soar_score_data/lib/repositories/team_repository.dart`](../../../packages/soar_score_data/lib/repositories/team_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/teams_table.dart`](../../../packages/soar_score_data/lib/schema/tables/teams_table.dart)

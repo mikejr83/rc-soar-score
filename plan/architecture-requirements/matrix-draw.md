@@ -280,3 +280,9 @@ Each matrix revision stores:
 - `createdBy`: Actor identity.
 - `fairnessSummary`: JSON object containing matchup histogram, max duplicates, lane standard deviation, and quality score.
 - `rounds`: Array of rounds with group and lane assignments.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/services/matrix/acceptance_table.dart`](../../packages/soar_score_core/lib/services/matrix/acceptance_table.dart)
+- [`packages/soar_score_api_handlers/lib/handlers/matrix_handlers.dart`](../../packages/soar_score_api_handlers/lib/handlers/matrix_handlers.dart)
+- [`packages/soar_score_api_handlers/lib/handlers/re_flight_handlers.dart`](../../packages/soar_score_api_handlers/lib/handlers/re_flight_handlers.dart)

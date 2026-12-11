@@ -59,3 +59,11 @@
 
 - Each new revision is a mutation with an AuditEvent. Old revisions are never deleted
 - Two installations that edit independent settings are merged by key; incompatible edits of the same setting surface as a conflict
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/contest/contest_configuration_revision.dart`](../../../packages/soar_score_core/lib/models/contest/contest_configuration_revision.dart)
+- [`packages/soar_score_core/lib/repositories/contest_configuration_revision_repository.dart`](../../../packages/soar_score_core/lib/repositories/contest_configuration_revision_repository.dart)
+- [`packages/soar_score_data/lib/repositories/contest_configuration_revision_repository.dart`](../../../packages/soar_score_data/lib/repositories/contest_configuration_revision_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/contest_configuration_revisions_table.dart`](../../../packages/soar_score_data/lib/schema/tables/contest_configuration_revisions_table.dart)
+- [`packages/soar_score_data/test/repositories/contest_configuration_revision_repository_test.dart`](../../../packages/soar_score_data/test/repositories/contest_configuration_revision_repository_test.dart)

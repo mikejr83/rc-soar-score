@@ -56,3 +56,12 @@
 
 - Director data: synchronizes through the director's stream, whatever the stamped entity is, and the contest's and participations' rows travel in a `.rcsoar` export with the contest; profile rows do not, they stay with the director's participants list
 - Mutation through revision-based optimistic concurrency
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/imports/import_provenance.dart`](../../../packages/soar_score_core/lib/models/imports/import_provenance.dart)
+- [`packages/soar_score_core/lib/repositories/import_provenance_repository.dart`](../../../packages/soar_score_core/lib/repositories/import_provenance_repository.dart)
+- [`packages/soar_score_core/test/models/imports/import_provenance_test.dart`](../../../packages/soar_score_core/test/models/imports/import_provenance_test.dart)
+- [`packages/soar_score_data/lib/repositories/import_provenance_repository.dart`](../../../packages/soar_score_data/lib/repositories/import_provenance_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/import_provenance_table.dart`](../../../packages/soar_score_data/lib/schema/tables/import_provenance_table.dart)
+- [`packages/soar_score_data/test/repositories/import_provenance_repository_test.dart`](../../../packages/soar_score_data/test/repositories/import_provenance_repository_test.dart)

@@ -30,11 +30,13 @@ Documents in the sub-folder `business-requirements` define the operations and fu
 
 - [`accounts.md`](business-requirements/accounts.md) - Details how user accounts are used within the system.
 - [`contest-configuration.md`](business-requirements/contest-configuration.md) - This contains the business requirements around configuring a soaring contest.
+- [`contest-documents.md`](business-requirements/contest-documents.md) - Requirements for contest documents and printable reports.
 - [`contest-phases.md`](business-requirements/contest-phases.md) - A document containing the conceptual phases of a contest.
 - [`contest-draw.md`](business-requirements/contest-draw.md) - The business requirements around organizing pilots into the groups within each round of the contest.
 - [`contest-official-scoring.md`](business-requirements/contest-official-scoring.md) - The business requirements for official score entry and administration.
 - [`contest-self-scoring.md`](business-requirements/contest-self-scoring.md) - The business requirements around how pilots or helpers enter scores during a contest and how they interact with the applications.
 - [`contests.md`](business-requirements/contests.md) - A high-level overview of what a contest is and how they are run.
+- [`director-score-entry.md`](business-requirements/director-score-entry.md) - Director score entry workflows and rules.
 - [`managing-system.md`](business-requirements/managing-system.md) - The business requirements for managing the system data available to a contest director.
 - [`score-review-requests.md`](business-requirements/score-review-requests.md) - The business requirements for requesting and managing score reviews.
 
@@ -76,6 +78,18 @@ These documents describe the overall solution and the release scope.
 - [`application-plan.md`](application-plan.md) - Overall application scope, personas, and solution areas.
 
 The overall flow of a contest from its description, to its creation and configuration, through to participants interaction are described over the two documents `contests.md` and `contest-phases.md`. The first document provides the basics of terminology usage and purpose and the second document walks through the conceptual phases of the contest.
+
+## Roadmaps
+
+- [`roadmaps/online-f5j-hosted-app-and-self-scoring.md`](roadmaps/online-f5j-hosted-app-and-self-scoring.md) - Milestone roadmap for the hosted F5J app and self-scoring.
+- [`roadmaps/public-site-launch.md`](roadmaps/public-site-launch.md) - Public site launch readiness and milestone 8 work.
+- [`roadmaps/long-term-goals.md`](roadmaps/long-term-goals.md) - Longer-term product and platform goals beyond MVP.
+
+## Research
+
+- [`research/gliderscore-mdb-import/findings.md`](research/gliderscore-mdb-import/findings.md) - Empirical findings from analysing reference GliderScore `.mdb` data.
+- [`research/gliderscore-mdb-import/mapping-plan.md`](research/gliderscore-mdb-import/mapping-plan.md) - GliderScore-to-Soar Score data mapping specification.
+- [`research/gliderscore-mdb-import/backend-plan.md`](research/gliderscore-mdb-import/backend-plan.md) - Backend import architecture and persistence plan.
 
 ## Work Tracking
 

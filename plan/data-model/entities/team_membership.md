@@ -46,3 +46,10 @@
 
 - Mutation through revision-based optimistic concurrency
 - Adding or removing non-flier members does not retroactively change existing scores
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/teams/team_membership.dart`](../../../packages/soar_score_core/lib/models/teams/team_membership.dart)
+- [`packages/soar_score_core/lib/repositories/team_membership_repository.dart`](../../../packages/soar_score_core/lib/repositories/team_membership_repository.dart)
+- [`packages/soar_score_data/lib/repositories/team_membership_repository.dart`](../../../packages/soar_score_data/lib/repositories/team_membership_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/team_memberships_table.dart`](../../../packages/soar_score_data/lib/schema/tables/team_memberships_table.dart)

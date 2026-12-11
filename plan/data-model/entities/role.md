@@ -46,3 +46,11 @@
 - Director-owned roles synchronize with the director's data. System roles synchronize down to every client
 - Mutation through revision-based optimistic concurrency
 - Role changes do not retroactively change a participation's `role_name` or `role_type`
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/participants/role.dart`](../../../packages/soar_score_core/lib/models/participants/role.dart)
+- [`packages/soar_score_core/lib/repositories/role_repository.dart`](../../../packages/soar_score_core/lib/repositories/role_repository.dart)
+- [`packages/soar_score_data/lib/repositories/role_repository.dart`](../../../packages/soar_score_data/lib/repositories/role_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/roles_table.dart`](../../../packages/soar_score_data/lib/schema/tables/roles_table.dart)
+- [`packages/soar_score_data/test/repositories/role_repository_test.dart`](../../../packages/soar_score_data/test/repositories/role_repository_test.dart)

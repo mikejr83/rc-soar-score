@@ -75,3 +75,11 @@ Official   -> InReview  -> Official
 - Mutations are side effects of accepting an attempt, opening or deciding a review request, or creating an official score. Each is recorded through the triggering entity's AuditEvent and MutationRecord
 - `score_revision` increments only on accepted attempts and new official score versions. `revision` increments on every change to the row
 - Clients treat the placeholder as a server-owned summary: they submit attempts and review requests, and the state is recomputed when those are accepted
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/scores/score_placeholder.dart`](../../../packages/soar_score_core/lib/models/scores/score_placeholder.dart)
+- [`packages/soar_score_core/lib/repositories/score_placeholder_repository.dart`](../../../packages/soar_score_core/lib/repositories/score_placeholder_repository.dart)
+- [`packages/soar_score_core/test/models/scores/score_placeholder_test.dart`](../../../packages/soar_score_core/test/models/scores/score_placeholder_test.dart)
+- [`packages/soar_score_data/lib/repositories/score_placeholder_repository.dart`](../../../packages/soar_score_data/lib/repositories/score_placeholder_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/score_placeholders_table.dart`](../../../packages/soar_score_data/lib/schema/tables/score_placeholders_table.dart)

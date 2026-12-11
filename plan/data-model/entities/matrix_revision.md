@@ -1,6 +1,6 @@
 # MatrixRevision
 
-**Relationship to architecture-requirements:** `plan/architecture-requirements/data/matrix-and-assignments.md`, `plan/architecture-requirements/data/matrix-draw.md`  
+**Relationship to architecture-requirements:** [`matrix-and-assignments.md`](../../architecture-requirements/data/matrix-and-assignments.md), [`matrix-draw.md`](../../architecture-requirements/matrix-draw.md)  
 **Purpose:** Records one draw of the flight matrix: which rounds it covers, the settings and inputs the draw used, the seed and engine version needed to reproduce it, the fairness result, and who created and finalized it. A new draw never overwrites an earlier revision. A revision either extends the matrix with new rounds or replaces unscored rounds from some round to the end of the contest.  
 **Identifier:** `id` (UUIDv7)  
 **Parent entity:** Contest  
@@ -73,3 +73,11 @@
 - Two clients finalizing at the same time are resolved first-write-wins through the standard conflict process
 - Draws are deterministic, so a duplicate draw created offline can be detected by comparing inputs, configuration, seed, and engine version
 - Idempotent: re-querying the latest finalized revision always returns the same revision
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/matrix/matrix_revision.dart`](../../../packages/soar_score_core/lib/models/matrix/matrix_revision.dart)
+- [`packages/soar_score_core/lib/repositories/matrix_revision_repository.dart`](../../../packages/soar_score_core/lib/repositories/matrix_revision_repository.dart)
+- [`packages/soar_score_core/test/models/matrix/matrix_revision_test.dart`](../../../packages/soar_score_core/test/models/matrix/matrix_revision_test.dart)
+- [`packages/soar_score_data/lib/repositories/matrix_revision_repository.dart`](../../../packages/soar_score_data/lib/repositories/matrix_revision_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/matrix_revisions_table.dart`](../../../packages/soar_score_data/lib/schema/tables/matrix_revisions_table.dart)
