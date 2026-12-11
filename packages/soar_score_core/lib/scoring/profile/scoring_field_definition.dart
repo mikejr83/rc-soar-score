@@ -7,6 +7,8 @@ import '../../enums/score_field_type.dart';
 ///
 /// Field ids and meanings are immutable within a rules version.
 class ScoringFieldDefinition extends Equatable {
+  /// Builds a field definition; rejects blank ids, bad bounds, and enumeration
+  /// constraints on non-enumeration types.
   ScoringFieldDefinition({
     required this.id,
     required this.label,
@@ -40,7 +42,10 @@ class ScoringFieldDefinition extends Equatable {
   /// Stable identifier, used as the key of the field in a component set.
   final String id;
 
+  /// Human-facing label shown to contest staff.
   final String label;
+
+  /// The kind of value the field holds.
   final ScoreFieldType type;
 
   /// Whether the field is entered, a status flag, or derived by the engine.
@@ -52,8 +57,10 @@ class ScoringFieldDefinition extends Equatable {
   /// Maximum number of decimal places for numeric fields.
   final int? precision;
 
-  /// Inclusive bounds for numeric fields.
+  /// Inclusive lower bound for numeric fields.
   final num? min;
+
+  /// Inclusive upper bound for numeric fields.
   final num? max;
 
   /// Required whenever the field is accepted in a submission.
@@ -69,6 +76,7 @@ class ScoringFieldDefinition extends Equatable {
   /// Derived fields are computed by the engine and never submitted.
   bool get acceptedInSubmission => kind != ScoreFieldKind.derived;
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [
     id,
