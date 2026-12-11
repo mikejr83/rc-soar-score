@@ -179,6 +179,8 @@ class F5jResultsInput {
                 pilotId: participation.id.value,
                 components: components,
                 landingBonus: await landing.bonusOf(components),
+                cumulativePenalty:
+                    (components['cumulative_penalty'] as int? ?? 0).toDouble(),
                 retired: retired,
                 flightSequence: assignment.flightSequence,
                 claimed: claims.isClaimed(assignment),
