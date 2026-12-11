@@ -10,6 +10,10 @@ import 'ui_account.dart';
 /// user's identity-provider id, or [localUiAccountId] while signed out.
 final _logger = Logger('AuthUiAccount');
 
+/// The [UiAccount] and [AuditActorSource] of a build with no local account
+/// (web): the signed-in user's identity-provider id, or [localUiAccountId]
+/// while signed out, plus the account id the audit trail records for that
+/// user.
 class AuthUiAccount extends ChangeNotifier
     implements UiAccount, AuditActorSource {
   AuthUiAccount(this._auth, {this.lookupActor}) : _id = _idFor(_auth) {

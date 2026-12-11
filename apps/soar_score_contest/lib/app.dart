@@ -34,6 +34,10 @@ import 'storage_provider.dart';
 import 'services/new_contest/contest_draft_store.dart';
 import 'services/new_contest/local_ui_draft_persistence.dart';
 
+/// The contest app's root widget: the router, the theming and localization,
+/// and every app-scoped controller — [bootstrap], [connectivity], [storage],
+/// the theme, text size, hidden areas and preferences — each exposed to the
+/// tree through its own inherited provider.
 class SoarScoreContestApp extends StatefulWidget {
   const SoarScoreContestApp({
     super.key,

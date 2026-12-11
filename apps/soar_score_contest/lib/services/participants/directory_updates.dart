@@ -24,20 +24,27 @@ sealed class DirectoryCheckResult {
       DirectoryCheckResultUnavailable(error);
 }
 
+/// The result of [DirectoryCheckResult.none]: nothing newer than the profile.
 class DirectoryCheckResultNone extends DirectoryCheckResult {
   const DirectoryCheckResultNone();
 }
 
+/// The result of [DirectoryCheckResult.updated]: [match] carries newer details
+/// the director may take.
 class DirectoryCheckResultUpdated extends DirectoryCheckResult {
   const DirectoryCheckResultUpdated(this.match);
 
   final DirectoryMatchDto match;
 }
 
+/// The result of [DirectoryCheckResult.rateLimited]: the server refused the
+/// lookup (too many, 429).
 class DirectoryCheckResultRateLimited extends DirectoryCheckResult {
   const DirectoryCheckResultRateLimited();
 }
 
+/// The result of [DirectoryCheckResult.unavailable]: the check failed with
+/// [error].
 class DirectoryCheckResultUnavailable extends DirectoryCheckResult {
   const DirectoryCheckResultUnavailable(this.error);
 

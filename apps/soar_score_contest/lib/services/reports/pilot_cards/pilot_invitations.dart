@@ -115,6 +115,9 @@ enum SendUnavailable {
   notInThisVersion,
 }
 
+/// The invitations a contest has issued and their send state: the known link
+/// by pilot, the links that can no longer be shown, the latest email status,
+/// whether the contest has synchronized, and why sending is unavailable now.
 class PilotInvitations {
   const PilotInvitations({
     this.links = const {},
@@ -161,6 +164,7 @@ class PilotInvitations {
   bool get cannotSend =>
       sendUnavailable != null || sendUnavailableReason != null;
 
+  /// Whether the known link for [participation] is available to show.
   bool has(Id participation) => links.containsKey(participation.value);
 
   /// These invitations with [participation]'s link replaced by [link]: what a
@@ -188,6 +192,8 @@ class PilotInvitations {
       links.containsKey(participation.value) ||
       unreproducible.contains(participation.value);
 
+  /// The invitation link for [participation], or `null` when it has none or
+  /// its link cannot be shown.
   String? linkOf(Id participation) => links[participation.value];
 }
 

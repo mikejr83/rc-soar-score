@@ -365,6 +365,8 @@ class NativeBootstrap extends AppBootstrap {
 /// `main.dart`'s conditional import).
 Future<AppBootstrap> start() => NativeBootstrap.start();
 
+/// Quits the application: ends the process on the native build, the
+/// counterpart of [start].
 void quitApplication() => exit(0);
 
 /// What the startup splash shows, or `null` when it is off: switched off in

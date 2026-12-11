@@ -200,6 +200,7 @@ class ReFlightStatusChip extends StatelessWidget {
   }
 }
 
+/// The icon that goes with [state]'s word in the completeness pickers.
 IconData completenessIcon(CompletenessState state) => switch (state) {
   CompletenessState.empty => Icons.radio_button_unchecked,
   CompletenessState.partial => Icons.timelapse,

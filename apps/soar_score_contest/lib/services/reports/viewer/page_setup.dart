@@ -42,6 +42,7 @@ enum PaperSize {
   }
 }
 
+/// The orientation of a printed report's pages.
 enum PageOrientation {
   portrait('Portrait'),
   landscape('Landscape');

@@ -8,6 +8,7 @@ import '../app_version_label.dart';
 /// Opens [uri] in the browser, naming the page in a snackbar when it fails.
 typedef ExternalLinkOpener = Future<bool> Function(Uri uri);
 
+/// Opens [uri] in the system browser; the default [ExternalLinkOpener].
 Future<bool> openInBrowser(Uri uri) =>
     launchUrl(uri, mode: LaunchMode.externalApplication);
 

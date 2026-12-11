@@ -14,6 +14,8 @@ enum ShellScope {
   contest,
 }
 
+/// The [ShellScope] the shell shows for [path] — system when the path names
+/// no contest.
 ShellScope shellScopeFor(String path) =>
     contestIdFor(path) == null ? ShellScope.system : ShellScope.contest;
 

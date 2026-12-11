@@ -17,6 +17,7 @@ class SettingNote {
   final String? text;
 }
 
+/// The tone of a [SettingNote]: info, warning or error.
 enum SettingNoteTone { info, warning, error }
 
 /// One setting in a wizard card: its label and description, whether it is

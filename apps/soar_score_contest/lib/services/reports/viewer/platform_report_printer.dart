@@ -81,8 +81,11 @@ class PlatformReportPrinter implements ReportPrinter {
   static String fileNameFor(String title) => FileName.named(title, 'pdf');
 }
 
+/// Lays out a built PDF for its print job and answers whether it printed.
 typedef PrintDialog = Future<bool> Function(ReportPrintJob job, Uint8List pdf);
 
+/// Saves a built PDF and answers the name of the file written, or `null` when
+/// the director cancelled.
 typedef SavePdfFile = Future<String?> Function(String fileName, Uint8List pdf);
 
 Future<bool> _layoutPdf(ReportPrintJob job, Uint8List pdf) =>

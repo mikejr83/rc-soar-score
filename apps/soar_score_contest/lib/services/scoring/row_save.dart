@@ -34,6 +34,9 @@ class PromotionTarget {
   final bool confirm;
 }
 
+/// A scoring row's current save state, and for a failed or refused
+/// [promotion] the details — [target], [changed] and [needsRefresh] — that
+/// Retry and the row reconcile against.
 class RowSave {
   const RowSave(
     this.kind, {
