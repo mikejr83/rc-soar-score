@@ -5,6 +5,8 @@ import 'l10n/app_localization_delegates.dart';
 import 'l10n/app_localizations.dart';
 import 'router.dart';
 
+/// The app's root widget: the [MaterialApp] with the brand theme,
+/// localizations and [router].
 class SelfScoreApp extends StatelessWidget {
   const SelfScoreApp({super.key});
 
