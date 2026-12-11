@@ -329,6 +329,9 @@ class SyncLog {
     aggregateId: mutation.aggregateId,
   );
 
+  /// Records the domain [AuditEvent] of [mutation]'s decision beside its
+  /// log record: its [action] and [outcome], and its [resultingRevision]
+  /// when the entity's revision moved.
   Future<void> appendAudit(
     SyncAcceptorTransaction tx,
     ExchangeContext ctx,

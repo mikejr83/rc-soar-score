@@ -52,6 +52,9 @@ class MutationProcessor {
   /// Decides `ScorePromotion` intents; without it they are refused as an
   /// operation this service does not implement.
   final PromotionOperation? promotion;
+
+  /// Decides `DiscardScore` receipts; without it they are refused as an
+  /// operation this service does not implement.
   final DiscardOperation? discard;
   final PilotLinkCollisions _links;
 
@@ -151,6 +154,9 @@ class MutationProcessor {
     return decided;
   }
 
+  /// Decides [m] alone. A mutation whose dependency failed is skipped
+  /// without deciding it, and a promotion or discard receipt goes to its own
+  /// operation, which never takes the generic director-wins path.
   Future<MutationResult> process(ExchangeContext ctx, SyncMutation m) async {
     final dependency = ctx.decided[m.dependsOnMutationId];
     if (dependency != null && dependency.failed) {

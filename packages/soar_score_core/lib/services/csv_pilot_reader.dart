@@ -55,6 +55,8 @@ class CsvPilotReader {
     return read(text);
   }
 
+  /// Reads [text] as a pilot CSV: the file-level checks first, then each
+  /// row, whose problems become per-row warnings.
   PilotImportDraft read(String text) {
     if (utf8.encode(text).length > maxBytes) {
       return _refused(PilotImportWarning.csvTooLarge);

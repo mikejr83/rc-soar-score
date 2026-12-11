@@ -63,6 +63,10 @@ class ConflictResolver {
         return conflict;
       });
 
+  /// Decides conflict [conflictId] for [accountId] with [choice]; a retry
+  /// under the same [clientMutationId] returns the first decision.
+  /// [payload] is the data the choice applies: the merged values of a
+  /// `merged` decision, the chosen profile of a link review.
   Future<MutationResult> resolve({
     required Id accountId,
     required Id conflictId,

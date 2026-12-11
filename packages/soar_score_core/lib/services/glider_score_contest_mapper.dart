@@ -184,6 +184,7 @@ class GliderScoreContestMapper {
   /// with the reason in [skippedClasses].
   final Map<String, ClassMapper> classMappers;
 
+  /// The mapper for the file's `Pilots` table, shared by every class.
   final GliderScorePilotMapper pilotMapper;
 
   /// The GliderScore versions the mapping was checked against.
@@ -915,6 +916,8 @@ class GliderScoreContestMapper {
     return t.isEmpty ? null : t;
   }
 
+  /// [value] as a number: as-is when it is one, else its trimmed text
+  /// parsed; null when it is neither.
   static num? number(Object? value) {
     if (value is num) {
       return value;

@@ -47,16 +47,16 @@ import 'sync_mutation.dart';
 import 'sync_scope_ids.dart';
 import 'sync_versions.dart';
 
-/// The server side of the sync protocol: takes an installation's unsent
-/// mutations, decides each, and answers with what changed since its cursor.
-///
-/// Specified in `plan/architecture-requirements/sync-protocol.md`. The
-/// service is domain logic; the routes only translate to and from the wire.
 final _logger = Logger('SyncAcceptor');
 
 /// The most records of one aggregate a page may add past its size.
 const _aggregateLimit = 1000;
 
+/// The server side of the sync protocol: takes an installation's unsent
+/// mutations, decides each, and answers with what changed since its cursor.
+///
+/// Specified in `plan/architecture-requirements/sync-protocol.md`. The
+/// service is domain logic; the routes only translate to and from the wire.
 class SyncAcceptorService {
   SyncAcceptorService(
     this._repository, {

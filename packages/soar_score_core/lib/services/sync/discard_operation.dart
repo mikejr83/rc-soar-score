@@ -31,6 +31,15 @@ class DiscardOperation {
   final Repository _repository;
   final SyncLog _log;
 
+  /// Decides [m], the receipt of a director's `discard_score`, and answers
+  /// it.
+  ///
+  /// A decided receipt is answered from its record: a retry with the same
+  /// payload is replayed, and one with another payload is refused as
+  /// `operation_mismatch`. The discard applies by moving the assignment to a
+  /// fresh one under the contest's score gate, a still-pending score write
+  /// turns it into a conflict the director reviews, and a request that names
+  /// that conflict recovers from it and closes it.
   Future<MutationResult> decide(ExchangeContext ctx, SyncMutation m) async {
     final scope = ctx.scope;
     if (scope is! ContestScopeKey) {

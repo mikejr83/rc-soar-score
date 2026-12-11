@@ -231,6 +231,8 @@ class F5jResultsInput {
     );
   }
 
+  /// The recalculation engine's input: the pilots, the rounds with their
+  /// entered flights, the pilots' retirement rounds, and the teams.
   final F5jContestInput input;
 
   /// Every flight that has an official score.
