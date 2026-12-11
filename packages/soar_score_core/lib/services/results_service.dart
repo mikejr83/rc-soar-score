@@ -313,6 +313,7 @@ class ResultsService {
                 ? flight.flight.landingBonus
                 : null,
             flightPenaltyPoints: flight.flight.flightPenalty,
+            cumulativePenalty: slot.components['cumulative_penalty'] as int?,
             groupScore: flight.group.groupScore,
             isSelected: flight.selected,
             isPreliminary: built.incompleteGroups.contains((

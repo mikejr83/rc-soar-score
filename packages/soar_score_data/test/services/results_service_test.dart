@@ -64,6 +64,27 @@ void _tests(Backend backend) {
           ),
         );
 
+    Future<void> enterPenalty(MatrixSlot slot, int seconds, int penalty) =>
+        scores.enterOfficialScore(
+          contestId,
+          slot.assignmentId,
+          clientMutationId: 'entry-${mutations++}',
+          baseScoreRevision: 0,
+          components: {
+            'time_flown': seconds,
+            'launch_height': 200,
+            'landing': 'points_50',
+            'cumulative_penalty': penalty,
+          },
+          actorId: actor,
+          metadata: core.MutationMetadata(
+            clientMutationId: 'meta-${mutations++}',
+            authority: core.Authority.director,
+            clientTime: now,
+            actorId: actor,
+          ),
+        );
+
     // Raw scores are time + 50 (landing) - 100 (height penalty).
     const times = [500, 540, 580, 590];
 
@@ -119,9 +140,54 @@ void _tests(Backend backend) {
           closeTo(raw[i] / 540 * 1000, 0.05),
           reason: 'pilot $i',
         );
-        expect(standing.calculationVersion, 'f5j-2');
+        expect(standing.calculationVersion, 'f5j-3');
       }
       expect([for (final s in read.standings) s.place], [1, 2, 3, 4]);
+    });
+
+    test('a cumulative penalty is counted in the standings and stored on the flight', () async {
+      // The leader (raw 540, group 1000) takes a penalty large enough to
+      // drop them below the runner-up.
+      await enter(firstRound[0], times[0]);
+      await enter(firstRound[1], times[1]);
+      await enter(firstRound[2], times[2]);
+      await enterPenalty(firstRound[3], times[3], 400);
+
+      final read = await results.recalculate(contestId);
+      expect(read.standings, hasLength(4));
+      final byPilot = {
+        for (final standing in read.standings)
+          standing.contestParticipationId: standing,
+      };
+      final leader = byPilot[firstRound[3].participationId]!;
+      final runnerUp = byPilot[firstRound[2].participationId]!;
+      expect(leader.penaltyTotal, 400);
+      expect(runnerUp.penaltyTotal, 0);
+      // The penalty drops the leader to last, behind the three others.
+      expect(leader.place, 4);
+      expect(runnerUp.place, 1);
+      expect(
+        [
+          for (final standing in read.standings)
+            standing.contestParticipationId,
+        ],
+        [
+          firstRound[2].participationId,
+          firstRound[1].participationId,
+          firstRound[0].participationId,
+          firstRound[3].participationId,
+        ],
+      );
+
+      final round = await results.round(contestId, 1);
+      final leaderFlight = round.flights.singleWhere(
+        (f) => f.participationId == firstRound[3].participationId,
+      );
+      final otherFlight = round.flights.singleWhere(
+        (f) => f.participationId == firstRound[0].participationId,
+      );
+      expect(leaderFlight.result.cumulativePenalty, 400);
+      expect(otherFlight.result.cumulativePenalty, isNull);
     });
 
     test('the flights of a round are listed with their group', () async {

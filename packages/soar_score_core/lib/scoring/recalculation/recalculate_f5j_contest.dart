@@ -83,6 +83,10 @@ F5jRecalculation recalculateF5jContest(
     }
     // Then one flight counts for each pilot's round (the re-flight rule).
     for (final MapEntry(key: pilotId, value: pilotFlights) in flown.entries) {
+      final roundPenalty = pilotFlights.fold<double>(
+        0,
+        (sum, f) => sum + f.entry.cumulativePenalty,
+      );
       final reasons = selectRoundFlight([
         for (final f in pilotFlights)
           F5jFlightCandidate(
@@ -104,7 +108,7 @@ F5jRecalculation recalculateF5jContest(
               groupScore: f.group.groupScore,
               rawScore: f.result.rawScore,
               nonDroppable: f.result.nonDroppable,
-              cumulativePenalty: f.entry.cumulativePenalty,
+              cumulativePenalty: roundPenalty,
               underReview: f.entry.underReview,
             ),
           );
