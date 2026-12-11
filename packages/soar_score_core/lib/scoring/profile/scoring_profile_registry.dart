@@ -7,6 +7,7 @@ import 'scoring_profile.dart';
 /// A profile is selected only from a contest's stored discipline and rules
 /// version, never from labels or fields in a score submission.
 class ScoringProfileRegistry {
+  /// Creates a registry; any [profiles] are registered immediately.
   ScoringProfileRegistry([Iterable<ScoringProfile> profiles = const []]) {
     profiles.forEach(register);
   }
