@@ -75,6 +75,7 @@ bash scripts/e2e-contest.sh -d web -f save_failure_retry_test.dart -- --name 'Re
 - `-Device` / `-d` or `--device` selects the Flutter device.
 - `-File` (alias for `-TestFileName`) / `-f` or `--file` selects an integration test by filename. Omit it to run all files.
 - PowerShell's `-Name` filters test names. Bash forwards arguments after `--` to Flutter.
+- `save_failure_retry_test.dart` makes one save fail. A web run asks the E2E server to do it; a native run builds the app with `--dart-define=SOAR_SCORE_E2E_FAULTS=true`, which the scripts add for that file and a release build ignores.
 
 ### [e2e-score.ps1](./e2e-score.ps1) / [e2e-score.sh](./e2e-score.sh) — PowerShell + Bash
 
