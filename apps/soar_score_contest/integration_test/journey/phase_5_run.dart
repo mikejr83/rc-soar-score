@@ -1226,6 +1226,43 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
     timeout: _longStep,
   );
 
+  // A pilot who flew a re-flight still has one row for the round on a card.
+  await journey.step(
+    'Reports: a Pilot Scoring Card has one row per round, re-flights included',
+    () => inContest(() async {
+      await tapRail(tester, 'Reports');
+      await pumpUntilFound(tester, find.text('Reports are built from'));
+      await tapVisible(tester, _key('report-open-cards'));
+      await pumpUntilFound(tester, _key('cards-summary'));
+      final rows = <String>[
+        for (final element
+            in find
+                .byWidgetPredicate(
+                  (w) =>
+                      w.key is ValueKey<String> &&
+                      (w.key! as ValueKey<String>).value.startsWith(
+                        'card-row-',
+                      ),
+                )
+                .evaluate())
+          (element.widget.key! as ValueKey<String>).value,
+      ];
+      expect(rows, isNotEmpty);
+      // The key is the pilot and the round: a re-flown round would show twice.
+      expect(rows.toSet(), hasLength(rows.length));
+      // No pilot has more rows than the contest has rounds.
+      final perPilot = <String, int>{};
+      for (final row in rows) {
+        final pilot = row.substring(0, row.lastIndexOf('-'));
+        perPilot[pilot] = (perPilot[pilot] ?? 0) + 1;
+      }
+      expect(perPilot.values, everyElement(lessThanOrEqualTo(data.rounds)));
+      await tapVisible(tester, find.byKey(viewerLeadKey()));
+      await pumpUntilGone(tester, find.byKey(viewerLeadKey()));
+      await pumpUntilFound(tester, find.text('Reports are built from'));
+    }),
+  );
+
   await journey.step(
     'Round 3: the contest accepts the last entries itself, the director '
     'confirms one',

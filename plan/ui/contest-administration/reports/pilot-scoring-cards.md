@@ -63,6 +63,8 @@ These cards should be designed such that they can fit into quadrants of a standa
 
 **Pre-fill** - If scores have been entered then this becomes a enabled. It is not set by default. When it is set the score components will be prefilled into the cards where they're available.
 
+**Re-flights** - A pilot has one row per round. When a re-flight stands for the round the row shows the re-flight's group and lane; with Pre-fill set and the re-flight finalized it shows the group and scores of the flight the pilot's round score comes from (the claimant's re-flight, otherwise the higher normalized flight). A cancelled re-flight is ignored.
+
 ## Filtering
 
 The user should be able to select a range of rounds to print. The default is to show/print all rounds. The user should also be able to select which pilots they want to show/print. By default all pilots are shown.
