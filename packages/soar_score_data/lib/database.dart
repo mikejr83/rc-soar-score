@@ -288,7 +288,7 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       'requester_kind':
           "TEXT NOT NULL DEFAULT 'Account' CHECK (requester_kind IN "
           "(${reviewRequesterKindValues.map((v) => "'$v'").join(', ')}))",
-      'invitation_id': 'TEXT NULL',
+      'invitation_id': "TEXT NULL CHECK ((requester_kind = 'Account') = (invitation_id IS NULL))",
       'client_mutation_id': 'TEXT NULL',
     };
     for (final MapEntry(key: column, value: definition) in columns.entries) {

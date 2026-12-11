@@ -56,6 +56,22 @@ void main() {
       expect(make().toJson()['invitation_id'], isNull);
     });
 
+    test('an account requester with an invitation is refused', () {
+      expect(
+        () => ReviewRequest(
+          id: exampleId(1),
+          contestId: exampleId(2),
+          scorePlaceholderId: exampleId(3),
+          proposedComponents: const {},
+          requesterId: exampleId(4),
+          invitationId: exampleId(5),
+          baseScoreRevision: 1,
+          requestedAt: t0,
+        ),
+        throwsArgumentError,
+      );
+    });
+
     test('a guest requester without an invitation is refused', () {
       expect(
         () => ReviewRequest(

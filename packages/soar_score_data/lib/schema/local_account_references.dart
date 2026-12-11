@@ -25,7 +25,7 @@ const localAccountReferences = <String, List<String>>{
   'score_placeholders': ['locked_by'],
   'score_attempts': ['actor_id'],
   'official_scores': ['set_by'],
-  'review_requests': ['decision_actor_id'],
+  'review_requests': ['requester_id', 'decision_actor_id'],
   'invitations': ['issued_by', 'redeemed_by_account_id'],
   'mutation_records': ['owner_account_id', 'actor_id'],
   'conflict_records': ['owner_account_id', 'resolved_by', 'acknowledged_by'],

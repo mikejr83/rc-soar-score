@@ -30991,6 +30991,9 @@ class $ReviewRequestsTable extends ReviewRequests
     'invitation_id',
     aliasedName,
     true,
+    check: () => const CustomExpression<bool>(
+      "(requester_kind = 'Account') = (invitation_id IS NULL)",
+    ),
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
@@ -31380,7 +31383,7 @@ class ReviewRequestData extends DataClass
   /// `Account`, `GuestPilot` or `GuestHelper` (v6).
   final String requesterKind;
 
-  /// The invitation a guest requester used (v6); null for an account.
+  /// The invitation a guest requester used (v6); set exactly when the requester is a guest.
   final String? invitationId;
 
   /// The caller's retry key, unique per contest (v6); null before v6.

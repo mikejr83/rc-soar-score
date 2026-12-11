@@ -46,8 +46,11 @@ class ReviewRequest extends Equatable implements Synchronizable {
     if (clientMutationId != null) {
       requireNotBlank(clientMutationId!, 'clientMutationId');
     }
-    if (requesterKind != ReviewRequesterKind.account && invitationId == null) {
-      throw ArgumentError('a guest requester names the invitation it used');
+    if ((requesterKind == ReviewRequesterKind.account) !=
+        (invitationId == null)) {
+      throw ArgumentError(
+        'invitation_id is set exactly when the requester is a guest',
+      );
     }
     _checkDecision();
     requireNonNegative(revision, 'revision');

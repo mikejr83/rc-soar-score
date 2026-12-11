@@ -91,6 +91,26 @@ void _tests(Backend backend) {
     );
   });
 
+  test('the database refuses an invitation that does not match the kind', () async {
+    for (final (kind, invitation) in [
+      ('Account', 'invitation-1'),
+      ('GuestPilot', null),
+    ]) {
+      await expectLater(
+        inst.db.customStatement(
+          'INSERT INTO review_requests (id, contest_id, score_placeholder_id, '
+          'proposed_components, requester_id, requester_kind, invitation_id, '
+          'base_score_revision, requested_at, state, revision) VALUES '
+          "('${core.Id.create().value}', '${first.contestId.value}', "
+          "'${first.scorePlaceholderId.value}', '{}', 'pilot', '$kind', "
+          "${invitation == null ? 'NULL' : "'$invitation'"}, 1, "
+          "'2026-01-01T00:00:00Z', 'Superseded', 0)",
+        ),
+        throwsA(anything),
+      );
+    }
+  });
+
   test('a guest requester must name its invitation', () {
     expect(
       () => core.ReviewRequest.fromJson({

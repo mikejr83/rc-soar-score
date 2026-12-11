@@ -22,8 +22,12 @@ class ReviewRequests extends Table {
       .withDefault(const Constant('Account'))
       .check(requesterKind.isIn(reviewRequesterKindValues))();
 
-  /// The invitation a guest requester used (v6); null for an account.
-  TextColumn get invitationId => text().nullable()();
+  /// The invitation a guest requester used (v6); set exactly when the requester is a guest.
+  TextColumn get invitationId => text().nullable().check(
+    const CustomExpression<bool>(
+      "(requester_kind = 'Account') = (invitation_id IS NULL)",
+    ),
+  )();
 
   /// The caller's retry key, unique per contest (v6); null before v6.
   TextColumn get clientMutationId => text().nullable()();
