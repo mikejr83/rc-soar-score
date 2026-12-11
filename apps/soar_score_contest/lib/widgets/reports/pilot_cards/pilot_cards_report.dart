@@ -142,6 +142,12 @@ class PilotCardsReport extends DataReportDefinition<PilotCardsData> {
         scores: page.scores,
         landings: page.landings,
         settings: page.settings,
+        reFlights: page.reFlights,
+        counted: await PilotCardsData.loadCounted(
+          request.client,
+          request.contestId,
+          page,
+        ),
         invitations: PilotInvitationSession(
           source: invitationSource,
           client: request.publicationClient,
@@ -214,7 +220,7 @@ class PilotCardsReport extends DataReportDefinition<PilotCardsData> {
     var anyUnofficial = false;
     if (prefill) {
       for (final pilot in selected) {
-        for (final row in data.rowsOf(pilot.participationId)) {
+        for (final row in data.rowsOf(pilot.participationId, prefill: true)) {
           final score = row.score;
           if (score != null && rounds.contains(row.round)) {
             through = through == null || row.round > through
@@ -246,7 +252,10 @@ class PilotCardsReport extends DataReportDefinition<PilotCardsData> {
             insets: geometry.insetsOf(index),
             pilot: selected[n],
             rows: [
-              for (final row in data.rowsOf(selected[n].participationId))
+              for (final row in data.rowsOf(
+                selected[n].participationId,
+                prefill: prefill,
+              ))
                 if (rounds.contains(row.round)) row,
             ],
             columns: columns,
