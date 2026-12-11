@@ -13,17 +13,22 @@ import 'f3j_zero_reason.dart';
 /// Field keys and option keys follow
 /// `plan/data-model/examples/disciplines/f3j.md`.
 class F3jProfile extends ScoringProfile {
+  /// Creates the official F3J profile.
   F3jProfile();
 
   /// The fixed late landing penalty. It is a rule, not a contest option.
   static const latePenaltyPoints = 30.0;
 
+  /// The discipline this profile implements.
   @override
   DisciplineType get discipline => DisciplineType.f3j;
 
+  /// The F3J rules version implemented by this profile.
   @override
   int get rulesVersion => 1;
 
+  /// Official F3J defaults: working time in seconds, points per second of
+  /// flight, and fractional-second digits.
   @override
   Map<String, Object?> get defaultOptions => const {
     'working_time': 600,
@@ -34,6 +39,8 @@ class F3jProfile extends ScoringProfile {
     'decimal_places': 1,
   };
 
+  /// The score fields for an F3J flight: time flown in seconds and a whole-point
+  /// flight penalty.
   @override
   final List<ScoringFieldDefinition> fields = List.unmodifiable([
     ScoringFieldDefinition(
