@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 
 /// A pilot's contest total as of a round, with the dropped-round decision.
 class ContestTotal extends Equatable {
+  /// Builds a pilot's contest total; [droppedRounds] must be ascending.
   ContestTotal({
     required this.pilotId,
     required this.asOfRound,
@@ -15,7 +16,10 @@ class ContestTotal extends Equatable {
     required this.isPreliminary,
   }) : droppedRounds = List.unmodifiable(droppedRounds);
 
+  /// The id of the pilot.
   final String pilotId;
+
+  /// The round through which the total is computed.
   final int asOfRound;
 
   /// The sum of every round score up to the round, before drops and
@@ -47,6 +51,7 @@ class ContestTotal extends Equatable {
   /// True while a round up to the as-of round has no score or an open review.
   final bool isPreliminary;
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [
     pilotId,
