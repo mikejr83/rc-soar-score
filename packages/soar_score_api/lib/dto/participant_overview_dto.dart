@@ -20,6 +20,7 @@ enum ParticipantScoreState {
   retired,
 }
 
+/// Whether the pilot of the session may submit scores now, and why not.
 @JsonSerializable(
   checked: true,
   fieldRename: FieldRename.snake,

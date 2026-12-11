@@ -77,7 +77,11 @@ class CreateRandomDrawRequest {
   final int seed;
   final int requestedGroupSize;
   final String reason;
+  /// True when the requested group size could not be met and the director
+  /// confirmed the exception.
   final bool sizeExceptionConfirmed;
+  /// True when the director chose a method other than the discipline's
+  /// preferred one while it was achievable, and acknowledged the deviation.
   final bool deviationAcknowledged;
 
   Map<String, dynamic> toJson() => _$CreateRandomDrawRequestToJson(this);
