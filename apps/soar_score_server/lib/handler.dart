@@ -15,8 +15,13 @@ import 'mail/ses_feedback/ses_feedback_handler.dart'
     show unavailableSesFeedbackHandler;
 import 'support/support_wiring.dart';
 
+/// The server's identity name, reported in the `/health` payload.
 const String serverName = 'soar_score_server';
+
+/// The human-facing server display name.
 const String serverDisplayName = 'Soar Score API Server';
+
+/// The API server version, reported in the `/health` payload.
 const String serverVersion = '0.1.0';
 
 /// Builds the top-level [Handler] for the deployed API server.
