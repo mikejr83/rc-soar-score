@@ -43,6 +43,22 @@ import 'package:soar_score_api_handlers/handlers/import_handlers.dart';
   Handler publicHandler,
   Handler participantHandler,
 })
+/// Assembles the handler set the API serves.
+///
+/// Wires every domain's route function (the `add*Routes` functions in this
+/// folder) onto one [Router] and returns the four handlers the server uses:
+/// - `healthHandler` — the public `GET /health` payload (see
+///   `health_handler.dart`);
+/// - `apiHandler` — the `/api/v1` routes; the caller applies the common
+///   request-id, logging and error middleware around it;
+/// - `publicHandler` — the sign-in-free reads and publications at `/public`;
+/// - `participantHandler` — the self-scoring guest routes at
+///   `/api/v1/self-scoring`.
+///
+/// [repository] is the data store the routes read and write through. The
+/// optional services are wired in only when provided; an automatic
+/// [RecalculationService] and an in-memory [InvitationThrottle] apply when
+/// they are omitted.
 createHandlers(
   String name,
   String displayName,
