@@ -55,6 +55,72 @@ void _tests(Backend backend) {
     expect(await repo.listForScorePlaceholder(core.Id.create()), isEmpty);
   });
 
+  test('examples read as account requests with no retry key', () {
+    expect(first.requesterKind, core.ReviewRequesterKind.account);
+    expect(first.invitationId, isNull);
+    expect(first.clientMutationId, isNull);
+  });
+
+  test('stores a guest requester and its retry key', () async {
+    final invitation = core.Id.create();
+    final guest = core.ReviewRequest.fromJson({
+      ...openRequest().toJson(),
+      'requester_kind': 'GuestHelper',
+      'invitation_id': invitation.value,
+      'client_mutation_id': 'retry-1',
+    });
+    final saved = await repo.save(guest, metadata: metadata());
+    final found = await repo.findById(saved.id);
+    expect(found?.requesterKind, core.ReviewRequesterKind.guestHelper);
+    expect(found?.invitationId, invitation);
+    expect(found?.clientMutationId, 'retry-1');
+  });
+
+  test('a retry key is unique within a contest', () async {
+    final invitation = core.Id.create().value;
+    core.ReviewRequest withKey(String state) => core.ReviewRequest.fromJson({
+      ...openRequest(state: state).toJson(),
+      'requester_kind': 'GuestPilot',
+      'invitation_id': invitation,
+      'client_mutation_id': 'retry-1',
+    });
+    await repo.save(withKey('Superseded'), metadata: metadata());
+    await expectLater(
+      repo.save(withKey('Superseded'), metadata: metadata()),
+      throwsA(anything),
+    );
+  });
+
+  test('the database refuses an invitation that does not match the kind', () async {
+    for (final (kind, invitation) in [
+      ('Account', 'invitation-1'),
+      ('GuestPilot', null),
+    ]) {
+      await expectLater(
+        inst.db.customStatement(
+          'INSERT INTO review_requests (id, contest_id, score_placeholder_id, '
+          'proposed_components, requester_id, requester_kind, invitation_id, '
+          'base_score_revision, requested_at, state, revision) VALUES '
+          "('${core.Id.create().value}', '${first.contestId.value}', "
+          "'${first.scorePlaceholderId.value}', '{}', 'pilot', '$kind', "
+          "${invitation == null ? 'NULL' : "'$invitation'"}, 1, "
+          "'2026-01-01T00:00:00Z', 'Superseded', 0)",
+        ),
+        throwsA(anything),
+      );
+    }
+  });
+
+  test('a guest requester must name its invitation', () {
+    expect(
+      () => core.ReviewRequest.fromJson({
+        ...first.toJson(),
+        'requester_kind': 'GuestPilot',
+      }),
+      throwsArgumentError,
+    );
+  });
+
   test('finds the open request of a score', () async {
     expect(
       await repo.findOpenForScorePlaceholder(first.scorePlaceholderId),

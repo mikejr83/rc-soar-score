@@ -395,6 +395,9 @@ void _tests(SliceBackend backend) {
         scorePlaceholderId: placeholder.id,
         proposedComponents: {..._goodScore, 'time_flown': 560},
         requesterId: api.director,
+        requesterKind: core.ReviewRequesterKind.guestPilot,
+        invitationId: core.Id.create(),
+        clientMutationId: 'retry-1',
         baseScoreRevision: 1,
         requestedAt: DateTime.utc(2026, 10, 17, 15),
       ),
@@ -411,6 +414,9 @@ void _tests(SliceBackend backend) {
     expect(stored.decisionActorId, api.director);
     expect(stored.decisionMessage, core.supersededByOfficialSelectionReason);
     expect(stored.resultingAttemptId, isNull);
+    expect(stored.requesterKind, core.ReviewRequesterKind.guestPilot);
+    expect(stored.invitationId, review.invitationId);
+    expect(stored.clientMutationId, 'retry-1');
     expect(stored.proposedComponents['time_flown'], 560);
     expect(
       await repository.reviewRequestRepository.findOpenForScorePlaceholder(

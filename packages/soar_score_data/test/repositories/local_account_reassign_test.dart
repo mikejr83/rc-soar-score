@@ -230,7 +230,7 @@ void _tests(Backend backend) {
 
   test('every account column is reassigned or exempt', skip: skip, () async {
     final accountLike = RegExp(
-      r'(account_id|actor_id|_by$|^owner_account_id$|actor)',
+      r'(account_id|actor_id|_by$|^owner_account_id$|actor|requester)',
     );
     final listed = {
       for (final MapEntry(key: table, value: columns)
@@ -276,4 +276,5 @@ const _notAccounts = {
   'discipline_profiles.superseded_by', // a profile version
   'matrix_assignments.superseded_by_assignment_id', // an assignment
   'rounds.superseded_by_round_id', // a round
+  'review_requests.requester_kind', // a kind label, not an account
 };

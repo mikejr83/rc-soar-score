@@ -21,3 +21,9 @@ Release notes must call out that clients and server must upgrade together. The s
 Version 5 adds `conflict_records.acknowledged_at` and `acknowledged_by` (both nullable text, null for every existing record) in one transactional step, so the director can mark a silent record of a kept participant submission reviewed (#792, #1128). Nothing else changes; existing rows are preserved. Version 5 snapshots are frozen baselines for subsequent changes. Contest imports accept versions 1 through 5; files of older versions read the new columns as null.
 
 Release notes must call out that clients and server must upgrade together: a version 4 installation cannot sync with a version 5 server until upgraded.
+
+## Version 6 upgrade and release compatibility
+
+Version 6 adds `review_requests.requester_kind` (`Account` for every existing row), `invitation_id` and `client_mutation_id` (both null for existing rows) and a unique index on `(contest_id, client_mutation_id)` where the key is set, in one transactional step. Guest pilots and helpers can then be recorded as requesters, and a retried request is idempotent (#145, #1170). Existing rows are preserved. Version 6 lives on `feature/score-reviews` and is not part of the release that ships without score reviews; re-check the number when it merges to master. Contest imports accept versions 1 through 6; older files read the new columns as `Account` and null.
+
+Release notes must call out that clients and server must upgrade together: a version 5 installation cannot sync with a version 6 server until upgraded (426).

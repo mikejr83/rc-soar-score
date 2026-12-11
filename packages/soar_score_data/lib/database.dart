@@ -165,7 +165,7 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       tablesFor(profile, allTables);
 
   /// The schema version this build creates and upgrades to.
-  static const int currentSchemaVersion = 5;
+  static const int currentSchemaVersion = 6;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -183,7 +183,7 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       }
     },
     onUpgrade: (m, from, to) async {
-      if (from < 1 || to != 5 || from >= to) {
+      if (from < 1 || to != 6 || from >= to) {
         throw UnsupportedError(
           'Schema upgrade from $from to $to is not supported.',
         );
@@ -191,7 +191,8 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       if (from == 1) await _upgradeVersion1To2(m);
       if (from <= 2) await _upgradeVersion2To3();
       if (from <= 3) await _upgradeVersion3To4();
-      await _upgradeVersion4To5();
+      if (from <= 4) await _upgradeVersion4To5();
+      await _upgradeVersion5To6();
     },
   );
 
@@ -270,6 +271,43 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       await customStatement(
         'ALTER TABLE conflict_records ADD COLUMN $column TEXT NULL',
       );
+    }
+  });
+
+  /// Version 5 to 6 (score review requests, #1170): adds
+  /// `review_requests.requester_kind` (`Account` for every existing row),
+  /// `invitation_id` and `client_mutation_id` (null for existing rows), and
+  /// the unique retry-key index. One transaction; idempotent.
+  Future<void> _upgradeVersion5To6() => transaction(() async {
+    final sqlite = executor.dialect == SqlDialect.sqlite;
+    final table = sqlite
+        ? "SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'review_requests'"
+        : "SELECT 1 AS x FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'review_requests'";
+    if ((await customSelect(table).get()).isEmpty) return;
+    final columns = {
+      'requester_kind':
+          "TEXT NOT NULL DEFAULT 'Account' CHECK (requester_kind IN "
+          "(${reviewRequesterKindValues.map((v) => "'$v'").join(', ')}))",
+      'invitation_id': "TEXT NULL CHECK ((requester_kind = 'Account') = (invitation_id IS NULL))",
+      'client_mutation_id': 'TEXT NULL',
+    };
+    for (final MapEntry(key: column, value: definition) in columns.entries) {
+      final has = sqlite
+          ? await customSelect(
+              "SELECT 1 AS x FROM pragma_table_info('review_requests') WHERE name = '$column'",
+            ).get()
+          : await customSelect(
+              "SELECT 1 AS x FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'review_requests' AND column_name = '$column'",
+            ).get();
+      if (has.isNotEmpty) continue;
+      await customStatement(
+        'ALTER TABLE review_requests ADD COLUMN $column $definition',
+      );
+    }
+    for (final sql in customIndexes['review_requests']!) {
+      if (sql.contains('review_requests_client_mutation')) {
+        await customStatement(sql);
+      }
     }
   });
 

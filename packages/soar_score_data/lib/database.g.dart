@@ -30970,6 +30970,44 @@ class $ReviewRequestsTable extends ReviewRequests
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _requesterKindMeta = const VerificationMeta(
+    'requesterKind',
+  );
+  @override
+  late final GeneratedColumn<String> requesterKind = GeneratedColumn<String>(
+    'requester_kind',
+    aliasedName,
+    false,
+    check: () => requesterKind.isIn(reviewRequesterKindValues),
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('Account'),
+  );
+  static const VerificationMeta _invitationIdMeta = const VerificationMeta(
+    'invitationId',
+  );
+  @override
+  late final GeneratedColumn<String> invitationId = GeneratedColumn<String>(
+    'invitation_id',
+    aliasedName,
+    true,
+    check: () => const CustomExpression<bool>(
+      "(requester_kind = 'Account') = (invitation_id IS NULL)",
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _clientMutationIdMeta = const VerificationMeta(
+    'clientMutationId',
+  );
+  @override
+  late final GeneratedColumn<String> clientMutationId = GeneratedColumn<String>(
+    'client_mutation_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _baseScoreRevisionMeta = const VerificationMeta(
     'baseScoreRevision',
   );
@@ -31069,6 +31107,9 @@ class $ReviewRequestsTable extends ReviewRequests
     proposedComponents,
     participantMessage,
     requesterId,
+    requesterKind,
+    invitationId,
+    clientMutationId,
     baseScoreRevision,
     requestedAt,
     state,
@@ -31144,6 +31185,33 @@ class $ReviewRequestsTable extends ReviewRequests
       );
     } else if (isInserting) {
       context.missing(_requesterIdMeta);
+    }
+    if (data.containsKey('requester_kind')) {
+      context.handle(
+        _requesterKindMeta,
+        requesterKind.isAcceptableOrUnknown(
+          data['requester_kind']!,
+          _requesterKindMeta,
+        ),
+      );
+    }
+    if (data.containsKey('invitation_id')) {
+      context.handle(
+        _invitationIdMeta,
+        invitationId.isAcceptableOrUnknown(
+          data['invitation_id']!,
+          _invitationIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('client_mutation_id')) {
+      context.handle(
+        _clientMutationIdMeta,
+        clientMutationId.isAcceptableOrUnknown(
+          data['client_mutation_id']!,
+          _clientMutationIdMeta,
+        ),
+      );
     }
     if (data.containsKey('base_score_revision')) {
       context.handle(
@@ -31250,6 +31318,18 @@ class $ReviewRequestsTable extends ReviewRequests
         DriftSqlType.string,
         data['${effectivePrefix}requester_id'],
       )!,
+      requesterKind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}requester_kind'],
+      )!,
+      invitationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}invitation_id'],
+      ),
+      clientMutationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}client_mutation_id'],
+      ),
       baseScoreRevision: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}base_score_revision'],
@@ -31299,6 +31379,15 @@ class ReviewRequestData extends DataClass
   final String proposedComponents;
   final String? participantMessage;
   final String requesterId;
+
+  /// `Account`, `GuestPilot` or `GuestHelper` (v6).
+  final String requesterKind;
+
+  /// The invitation a guest requester used (v6); set exactly when the requester is a guest.
+  final String? invitationId;
+
+  /// The caller's retry key, unique per contest (v6); null before v6.
+  final String? clientMutationId;
   final int baseScoreRevision;
   final String requestedAt;
   final String state;
@@ -31314,6 +31403,9 @@ class ReviewRequestData extends DataClass
     required this.proposedComponents,
     this.participantMessage,
     required this.requesterId,
+    required this.requesterKind,
+    this.invitationId,
+    this.clientMutationId,
     required this.baseScoreRevision,
     required this.requestedAt,
     required this.state,
@@ -31334,6 +31426,13 @@ class ReviewRequestData extends DataClass
       map['participant_message'] = Variable<String>(participantMessage);
     }
     map['requester_id'] = Variable<String>(requesterId);
+    map['requester_kind'] = Variable<String>(requesterKind);
+    if (!nullToAbsent || invitationId != null) {
+      map['invitation_id'] = Variable<String>(invitationId);
+    }
+    if (!nullToAbsent || clientMutationId != null) {
+      map['client_mutation_id'] = Variable<String>(clientMutationId);
+    }
     map['base_score_revision'] = Variable<int>(baseScoreRevision);
     map['requested_at'] = Variable<String>(requestedAt);
     map['state'] = Variable<String>(state);
@@ -31363,6 +31462,13 @@ class ReviewRequestData extends DataClass
           ? const Value.absent()
           : Value(participantMessage),
       requesterId: Value(requesterId),
+      requesterKind: Value(requesterKind),
+      invitationId: invitationId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(invitationId),
+      clientMutationId: clientMutationId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(clientMutationId),
       baseScoreRevision: Value(baseScoreRevision),
       requestedAt: Value(requestedAt),
       state: Value(state),
@@ -31400,6 +31506,9 @@ class ReviewRequestData extends DataClass
         json['participantMessage'],
       ),
       requesterId: serializer.fromJson<String>(json['requesterId']),
+      requesterKind: serializer.fromJson<String>(json['requesterKind']),
+      invitationId: serializer.fromJson<String?>(json['invitationId']),
+      clientMutationId: serializer.fromJson<String?>(json['clientMutationId']),
       baseScoreRevision: serializer.fromJson<int>(json['baseScoreRevision']),
       requestedAt: serializer.fromJson<String>(json['requestedAt']),
       state: serializer.fromJson<String>(json['state']),
@@ -31422,6 +31531,9 @@ class ReviewRequestData extends DataClass
       'proposedComponents': serializer.toJson<String>(proposedComponents),
       'participantMessage': serializer.toJson<String?>(participantMessage),
       'requesterId': serializer.toJson<String>(requesterId),
+      'requesterKind': serializer.toJson<String>(requesterKind),
+      'invitationId': serializer.toJson<String?>(invitationId),
+      'clientMutationId': serializer.toJson<String?>(clientMutationId),
       'baseScoreRevision': serializer.toJson<int>(baseScoreRevision),
       'requestedAt': serializer.toJson<String>(requestedAt),
       'state': serializer.toJson<String>(state),
@@ -31440,6 +31552,9 @@ class ReviewRequestData extends DataClass
     String? proposedComponents,
     Value<String?> participantMessage = const Value.absent(),
     String? requesterId,
+    String? requesterKind,
+    Value<String?> invitationId = const Value.absent(),
+    Value<String?> clientMutationId = const Value.absent(),
     int? baseScoreRevision,
     String? requestedAt,
     String? state,
@@ -31457,6 +31572,11 @@ class ReviewRequestData extends DataClass
         ? participantMessage.value
         : this.participantMessage,
     requesterId: requesterId ?? this.requesterId,
+    requesterKind: requesterKind ?? this.requesterKind,
+    invitationId: invitationId.present ? invitationId.value : this.invitationId,
+    clientMutationId: clientMutationId.present
+        ? clientMutationId.value
+        : this.clientMutationId,
     baseScoreRevision: baseScoreRevision ?? this.baseScoreRevision,
     requestedAt: requestedAt ?? this.requestedAt,
     state: state ?? this.state,
@@ -31488,6 +31608,15 @@ class ReviewRequestData extends DataClass
       requesterId: data.requesterId.present
           ? data.requesterId.value
           : this.requesterId,
+      requesterKind: data.requesterKind.present
+          ? data.requesterKind.value
+          : this.requesterKind,
+      invitationId: data.invitationId.present
+          ? data.invitationId.value
+          : this.invitationId,
+      clientMutationId: data.clientMutationId.present
+          ? data.clientMutationId.value
+          : this.clientMutationId,
       baseScoreRevision: data.baseScoreRevision.present
           ? data.baseScoreRevision.value
           : this.baseScoreRevision,
@@ -31520,6 +31649,9 @@ class ReviewRequestData extends DataClass
           ..write('proposedComponents: $proposedComponents, ')
           ..write('participantMessage: $participantMessage, ')
           ..write('requesterId: $requesterId, ')
+          ..write('requesterKind: $requesterKind, ')
+          ..write('invitationId: $invitationId, ')
+          ..write('clientMutationId: $clientMutationId, ')
           ..write('baseScoreRevision: $baseScoreRevision, ')
           ..write('requestedAt: $requestedAt, ')
           ..write('state: $state, ')
@@ -31540,6 +31672,9 @@ class ReviewRequestData extends DataClass
     proposedComponents,
     participantMessage,
     requesterId,
+    requesterKind,
+    invitationId,
+    clientMutationId,
     baseScoreRevision,
     requestedAt,
     state,
@@ -31559,6 +31694,9 @@ class ReviewRequestData extends DataClass
           other.proposedComponents == this.proposedComponents &&
           other.participantMessage == this.participantMessage &&
           other.requesterId == this.requesterId &&
+          other.requesterKind == this.requesterKind &&
+          other.invitationId == this.invitationId &&
+          other.clientMutationId == this.clientMutationId &&
           other.baseScoreRevision == this.baseScoreRevision &&
           other.requestedAt == this.requestedAt &&
           other.state == this.state &&
@@ -31576,6 +31714,9 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
   final Value<String> proposedComponents;
   final Value<String?> participantMessage;
   final Value<String> requesterId;
+  final Value<String> requesterKind;
+  final Value<String?> invitationId;
+  final Value<String?> clientMutationId;
   final Value<int> baseScoreRevision;
   final Value<String> requestedAt;
   final Value<String> state;
@@ -31592,6 +31733,9 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
     this.proposedComponents = const Value.absent(),
     this.participantMessage = const Value.absent(),
     this.requesterId = const Value.absent(),
+    this.requesterKind = const Value.absent(),
+    this.invitationId = const Value.absent(),
+    this.clientMutationId = const Value.absent(),
     this.baseScoreRevision = const Value.absent(),
     this.requestedAt = const Value.absent(),
     this.state = const Value.absent(),
@@ -31609,6 +31753,9 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
     required String proposedComponents,
     this.participantMessage = const Value.absent(),
     required String requesterId,
+    this.requesterKind = const Value.absent(),
+    this.invitationId = const Value.absent(),
+    this.clientMutationId = const Value.absent(),
     required int baseScoreRevision,
     required String requestedAt,
     required String state,
@@ -31633,6 +31780,9 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
     Expression<String>? proposedComponents,
     Expression<String>? participantMessage,
     Expression<String>? requesterId,
+    Expression<String>? requesterKind,
+    Expression<String>? invitationId,
+    Expression<String>? clientMutationId,
     Expression<int>? baseScoreRevision,
     Expression<String>? requestedAt,
     Expression<String>? state,
@@ -31651,6 +31801,9 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
       if (proposedComponents != null) 'proposed_components': proposedComponents,
       if (participantMessage != null) 'participant_message': participantMessage,
       if (requesterId != null) 'requester_id': requesterId,
+      if (requesterKind != null) 'requester_kind': requesterKind,
+      if (invitationId != null) 'invitation_id': invitationId,
+      if (clientMutationId != null) 'client_mutation_id': clientMutationId,
       if (baseScoreRevision != null) 'base_score_revision': baseScoreRevision,
       if (requestedAt != null) 'requested_at': requestedAt,
       if (state != null) 'state': state,
@@ -31671,6 +31824,9 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
     Value<String>? proposedComponents,
     Value<String?>? participantMessage,
     Value<String>? requesterId,
+    Value<String>? requesterKind,
+    Value<String?>? invitationId,
+    Value<String?>? clientMutationId,
     Value<int>? baseScoreRevision,
     Value<String>? requestedAt,
     Value<String>? state,
@@ -31688,6 +31844,9 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
       proposedComponents: proposedComponents ?? this.proposedComponents,
       participantMessage: participantMessage ?? this.participantMessage,
       requesterId: requesterId ?? this.requesterId,
+      requesterKind: requesterKind ?? this.requesterKind,
+      invitationId: invitationId ?? this.invitationId,
+      clientMutationId: clientMutationId ?? this.clientMutationId,
       baseScoreRevision: baseScoreRevision ?? this.baseScoreRevision,
       requestedAt: requestedAt ?? this.requestedAt,
       state: state ?? this.state,
@@ -31720,6 +31879,15 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
     }
     if (requesterId.present) {
       map['requester_id'] = Variable<String>(requesterId.value);
+    }
+    if (requesterKind.present) {
+      map['requester_kind'] = Variable<String>(requesterKind.value);
+    }
+    if (invitationId.present) {
+      map['invitation_id'] = Variable<String>(invitationId.value);
+    }
+    if (clientMutationId.present) {
+      map['client_mutation_id'] = Variable<String>(clientMutationId.value);
     }
     if (baseScoreRevision.present) {
       map['base_score_revision'] = Variable<int>(baseScoreRevision.value);
@@ -31760,6 +31928,9 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
           ..write('proposedComponents: $proposedComponents, ')
           ..write('participantMessage: $participantMessage, ')
           ..write('requesterId: $requesterId, ')
+          ..write('requesterKind: $requesterKind, ')
+          ..write('invitationId: $invitationId, ')
+          ..write('clientMutationId: $clientMutationId, ')
           ..write('baseScoreRevision: $baseScoreRevision, ')
           ..write('requestedAt: $requestedAt, ')
           ..write('state: $state, ')
@@ -71627,6 +71798,9 @@ typedef $$ReviewRequestsTableCreateCompanionBuilder =
       required String proposedComponents,
       Value<String?> participantMessage,
       required String requesterId,
+      Value<String> requesterKind,
+      Value<String?> invitationId,
+      Value<String?> clientMutationId,
       required int baseScoreRevision,
       required String requestedAt,
       required String state,
@@ -71645,6 +71819,9 @@ typedef $$ReviewRequestsTableUpdateCompanionBuilder =
       Value<String> proposedComponents,
       Value<String?> participantMessage,
       Value<String> requesterId,
+      Value<String> requesterKind,
+      Value<String?> invitationId,
+      Value<String?> clientMutationId,
       Value<int> baseScoreRevision,
       Value<String> requestedAt,
       Value<String> state,
@@ -71752,6 +71929,21 @@ class $$ReviewRequestsTableFilterComposer
 
   ColumnFilters<String> get requesterId => $composableBuilder(
     column: $table.requesterId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get requesterKind => $composableBuilder(
+    column: $table.requesterKind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get invitationId => $composableBuilder(
+    column: $table.invitationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get clientMutationId => $composableBuilder(
+    column: $table.clientMutationId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -71889,6 +72081,21 @@ class $$ReviewRequestsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get requesterKind => $composableBuilder(
+    column: $table.requesterKind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get invitationId => $composableBuilder(
+    column: $table.invitationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get clientMutationId => $composableBuilder(
+    column: $table.clientMutationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get baseScoreRevision => $composableBuilder(
     column: $table.baseScoreRevision,
     builder: (column) => ColumnOrderings(column),
@@ -72018,6 +72225,21 @@ class $$ReviewRequestsTableAnnotationComposer
 
   GeneratedColumn<String> get requesterId => $composableBuilder(
     column: $table.requesterId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get requesterKind => $composableBuilder(
+    column: $table.requesterKind,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get invitationId => $composableBuilder(
+    column: $table.invitationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get clientMutationId => $composableBuilder(
+    column: $table.clientMutationId,
     builder: (column) => column,
   );
 
@@ -72163,6 +72385,9 @@ class $$ReviewRequestsTableTableManager
                 Value<String> proposedComponents = const Value.absent(),
                 Value<String?> participantMessage = const Value.absent(),
                 Value<String> requesterId = const Value.absent(),
+                Value<String> requesterKind = const Value.absent(),
+                Value<String?> invitationId = const Value.absent(),
+                Value<String?> clientMutationId = const Value.absent(),
                 Value<int> baseScoreRevision = const Value.absent(),
                 Value<String> requestedAt = const Value.absent(),
                 Value<String> state = const Value.absent(),
@@ -72179,6 +72404,9 @@ class $$ReviewRequestsTableTableManager
                 proposedComponents: proposedComponents,
                 participantMessage: participantMessage,
                 requesterId: requesterId,
+                requesterKind: requesterKind,
+                invitationId: invitationId,
+                clientMutationId: clientMutationId,
                 baseScoreRevision: baseScoreRevision,
                 requestedAt: requestedAt,
                 state: state,
@@ -72197,6 +72425,9 @@ class $$ReviewRequestsTableTableManager
                 required String proposedComponents,
                 Value<String?> participantMessage = const Value.absent(),
                 required String requesterId,
+                Value<String> requesterKind = const Value.absent(),
+                Value<String?> invitationId = const Value.absent(),
+                Value<String?> clientMutationId = const Value.absent(),
                 required int baseScoreRevision,
                 required String requestedAt,
                 required String state,
@@ -72213,6 +72444,9 @@ class $$ReviewRequestsTableTableManager
                 proposedComponents: proposedComponents,
                 participantMessage: participantMessage,
                 requesterId: requesterId,
+                requesterKind: requesterKind,
+                invitationId: invitationId,
+                clientMutationId: clientMutationId,
                 baseScoreRevision: baseScoreRevision,
                 requestedAt: requestedAt,
                 state: state,

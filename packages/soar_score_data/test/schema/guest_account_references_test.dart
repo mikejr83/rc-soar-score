@@ -10,6 +10,7 @@ import '../support/fixtures.dart';
 const _notAccounts = {
   're_flight_participants.responded_by', // a role, not an account
   'discipline_profiles.superseded_by', // a discipline profile, not an account
+  'review_requests.requester_kind', // a kind label, not an account
 };
 
 void main() => forEachBackend(_tests);

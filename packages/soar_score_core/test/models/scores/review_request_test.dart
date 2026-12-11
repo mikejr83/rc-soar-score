@@ -37,6 +37,57 @@ void main() {
       expect(r.syncScope, SyncScope.contest);
     });
 
+    test('a guest requester round trips with its invitation and retry key', () {
+      final r = ReviewRequest(
+        id: exampleId(1),
+        contestId: exampleId(2),
+        scorePlaceholderId: exampleId(3),
+        proposedComponents: const {'time_flown': 550},
+        requesterId: exampleId(4),
+        requesterKind: ReviewRequesterKind.guestPilot,
+        invitationId: exampleId(5),
+        clientMutationId: 'retry-1',
+        baseScoreRevision: 1,
+        requestedAt: t0,
+      );
+      expect(r.toJson()['requester_kind'], 'GuestPilot');
+      expect(ReviewRequest.fromJson(r.toJson()), r);
+      expect(make().requesterKind, ReviewRequesterKind.account);
+      expect(make().toJson()['invitation_id'], isNull);
+    });
+
+    test('an account requester with an invitation is refused', () {
+      expect(
+        () => ReviewRequest(
+          id: exampleId(1),
+          contestId: exampleId(2),
+          scorePlaceholderId: exampleId(3),
+          proposedComponents: const {},
+          requesterId: exampleId(4),
+          invitationId: exampleId(5),
+          baseScoreRevision: 1,
+          requestedAt: t0,
+        ),
+        throwsArgumentError,
+      );
+    });
+
+    test('a guest requester without an invitation is refused', () {
+      expect(
+        () => ReviewRequest(
+          id: exampleId(1),
+          contestId: exampleId(2),
+          scorePlaceholderId: exampleId(3),
+          proposedComponents: const {},
+          requesterId: exampleId(4),
+          requesterKind: ReviewRequesterKind.guestHelper,
+          baseScoreRevision: 1,
+          requestedAt: t0,
+        ),
+        throwsArgumentError,
+      );
+    });
+
     test('state values use their documented text', () {
       for (final text in [
         'Submitted',
