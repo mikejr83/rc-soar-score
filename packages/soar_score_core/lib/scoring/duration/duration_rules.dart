@@ -6,6 +6,8 @@ import 'time_precision.dart';
 
 /// Time-to-points rules shared by the duration disciplines.
 class DurationRules extends Equatable {
+  /// Builds time-to-points rules; working time must be positive and
+  /// [timeDecimals] must be 0 to 3.
   DurationRules({
     this.pointsPerSecond = 1,
     required this.workingTimeSeconds,
@@ -22,6 +24,7 @@ class DurationRules extends Equatable {
     }
   }
 
+  /// Points awarded for each second flown.
   final double pointsPerSecond;
 
   /// The working time cap: a flown time may never reach it.
@@ -60,6 +63,7 @@ class DurationRules extends Equatable {
     return pointsPerSecond * seconds;
   }
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [
     pointsPerSecond,
