@@ -411,7 +411,11 @@ extension PromoteSubmissionService on ScoresService {
       contestId: current.contestId,
       contestParticipationId: current.contestParticipationId,
       assignmentId: current.assignmentId,
-      state: current.state,
+      // Closing an open review (the slot was held `InReview`) returns the
+      // slot to the official state its accepted score stands in.
+      state: current.state == ScorePlaceholderState.inReview
+          ? ScorePlaceholderState.official
+          : current.state,
       scoreRevision: current.scoreRevision,
       currentAttemptId: current.currentAttemptId,
       lockedBy: current.lockedBy,

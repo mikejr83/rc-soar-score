@@ -17,6 +17,7 @@ class ParticipantAccess extends Equatable {
     required this.contest,
     required this.readOnly,
     this.actor,
+    this.signedIn = false,
   });
 
   /// The account that acts, and is recorded as the actor: the invitation's
@@ -33,6 +34,10 @@ class ParticipantAccess extends Equatable {
   /// team.
   final ContestParticipation participation;
   final Contest contest;
+
+  /// True when the session is a signed-in account linked to the pilot, not a
+  /// guest on the invitation link.
+  final bool signedIn;
 
   /// The helper acting for [participation], once a subject is chosen; null
   /// when the participant acts for themselves.
@@ -57,6 +62,7 @@ class ParticipantAccess extends Equatable {
         contest: contest,
         readOnly: readOnly,
         actor: actingParticipation,
+        signedIn: signedIn,
       );
 
   /// True in the 24 hours after the contest completes, when the participant
@@ -74,6 +80,7 @@ class ParticipantAccess extends Equatable {
     contest,
     readOnly,
     actor,
+    signedIn,
   ];
 }
 

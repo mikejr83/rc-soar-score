@@ -7,6 +7,7 @@ import '../enums/admin_lock.dart';
 import '../enums/audit_action.dart';
 import '../enums/audit_outcome.dart';
 import '../enums/review_request_state.dart';
+import '../enums/review_requester_kind.dart';
 import '../enums/round_status.dart';
 import '../enums/authority.dart';
 import '../enums/discipline_type.dart';
@@ -14,6 +15,7 @@ import '../enums/existing_score_handling.dart';
 import '../enums/lifecycle_state.dart';
 import '../enums/officialization_mode.dart';
 import '../enums/score_placeholder_state.dart';
+import '../enums/scoring_access.dart';
 import '../enums/selection_origin.dart';
 import '../errors/contest_state_error.dart';
 import '../errors/entity_not_found_error.dart';
@@ -44,6 +46,7 @@ import 'calculated_flight.dart';
 import 'contest_scores.dart';
 import 'invitations/participant_access.dart';
 import 'participant_flights.dart';
+import 'participant_review.dart';
 import 'participant_submission.dart';
 import 'landing_bonus.dart';
 import 'results_service.dart';
@@ -57,6 +60,7 @@ part 'scores_service_automatic.dart';
 part 'scores_service_bulk.dart';
 part 'scores_service_participant.dart';
 part 'scores_service_promotion.dart';
+part 'scores_service_review.dart';
 
 final _logger = Logger('ScoresService');
 
@@ -476,10 +480,22 @@ class ScoresService {
       lockedAt: placeholder.lockedAt,
       revision: placeholder.revision,
     );
+    // A director's entry replaces the score an open review was made on, so
+    // the review closes with it.
+    final (:superseded, :audits) = await _supersedeOpenReviews(
+      placeholder,
+      actorId: actorId,
+      metadata: metadata,
+      now: now,
+      sourceAttemptId: attempt.id,
+      officialScoreId: official.id,
+    );
     final entry = RecordedScore(
       attempt: attempt,
       officialScore: official,
       placeholder: updated,
+      supersededReviews: superseded,
+      reviewAudits: audits,
       contest: moveContest && contest.lifecycleState == LifecycleState.ready
           ? contest.copyWithState(
               lifecycleState: LifecycleState.running,

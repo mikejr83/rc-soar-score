@@ -17,6 +17,12 @@ import 'participant_principal.dart';
 /// A request that changes something (anything but GET and HEAD) is also
 /// checked for scoring access, lock and completion.
 ///
+/// A write that [gatedByService] names is not checked for scoring access, lock
+/// and completion here: its service applies that gate itself after looking up
+/// a request it already accepted, so a retry after the contest closed can
+/// still recover its answer. The session, the helper scoping and the cookie
+/// check below still apply to it.
+///
 /// A write authenticated by the cookie must also pass [requireCookieWriteIsSameSite]
 /// (a bearer token needs no such check: a forged request cannot add it).
 ///
@@ -25,6 +31,7 @@ import 'participant_principal.dart';
 Handler Function(Handler) guestSessionAuth(
   InvitationService service, {
   Set<String> allowedOrigins = const {},
+  bool Function(Request request)? gatedByService,
 }) =>
     (inner) => (request) async {
       final bearer = _bearerToken(request);
@@ -49,7 +56,10 @@ Handler Function(Handler) guestSessionAuth(
       }
       final ParticipantAccess access;
       try {
-        access = await service.authorize(token, write: write);
+        access = await service.authorize(
+          token,
+          write: write && !(gatedByService?.call(request) ?? false),
+        );
       } on InvitationAccessError {
         return unauthorized();
       }
