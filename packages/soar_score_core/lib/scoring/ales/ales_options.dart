@@ -89,8 +89,11 @@ class AlesOptions extends Equatable {
 
   /// Target-time scoring; the over-flight limit is the default one minute.
   final TargetTimeRules targetTime;
+
+  /// How the flight feeds into the group score.
   final GroupScoreOptions groupScore;
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [targetTime, groupScore];
 }
