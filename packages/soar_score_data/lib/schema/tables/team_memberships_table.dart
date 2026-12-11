@@ -8,7 +8,10 @@ import 'teams_table.dart';
 @DataClassName('TeamMembershipData')
 class TeamMemberships extends Table {
   TextColumn get id => text()();
+  /// The team the membership is for.
   TextColumn get teamId => text().references(Teams, #id)();
+
+  /// The participation the membership is for.
   TextColumn get contestParticipationId =>
       text().references(ContestParticipations, #id)();
   TextColumn get contestId =>

@@ -8,12 +8,25 @@ class DisciplineValidations extends Table {
   TextColumn get id => text()();
   TextColumn get disciplineProfileId =>
       text().references(DisciplineProfiles, #id)();
+  /// The fields the validation spans, as JSON.
   TextColumn get fieldKeys => text()();
+
+  /// The kind of constraint.
   TextColumn get constraintType => text()();
+
+  /// The validation's description, when set.
   TextColumn get description => text().nullable()();
+
+  /// The rounds or states the validation applies to, as JSON.
   TextColumn get appliesTo => text().nullable()();
+
+  /// The message shown when it fails, when set.
   TextColumn get message => text().nullable()();
+
+  /// The validation's order in the list.
   IntColumn get displayOrder => integer()();
+
+  /// The UTC instant the validation was created.
   TextColumn get createdAt => text()();
 
   @override

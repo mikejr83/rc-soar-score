@@ -17,13 +17,28 @@ class ScoreAttempts extends Table {
   TextColumn get configRevisionId =>
       text().references(ContestConfigurationRevisions, #id)();
   TextColumn get matrixRevisionId => text().references(MatrixRevisions, #id)();
+  /// The raw score components as JSON, keyed like the discipline profile.
   TextColumn get rawComponents => text()();
+
+  /// The account that made the attempt.
   TextColumn get actorId => text()();
+
+  /// The authority the attempt was made under.
   TextColumn get authority => text().check(authority.isIn(authorityValues))();
+
+  /// The invitation the attempt came through, for a guest, or null.
   TextColumn get invitationId => text().nullable()();
+
+  /// The device the attempt came from, when known.
   TextColumn get sourceDevice => text().nullable()();
+
+  /// The idempotency key of the request that stored the attempt.
   TextColumn get clientMutationId => text()();
+
+  /// The score revision the attempt was based on.
   IntColumn get baseScoreRevision => integer()();
+
+  /// The UTC instant the attempt was accepted.
   TextColumn get acceptedAt => text()();
 
   @override

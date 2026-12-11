@@ -11,17 +11,32 @@ class ContestConfigurationRevisions extends Table {
   TextColumn get id => text()();
   TextColumn get contestId =>
       text().references(Contests, #id, onDelete: KeyAction.cascade)();
+  /// The configuration revision number, from 1.
   IntColumn get revisionNumber => integer()();
+
+  /// The discipline profile the configuration uses.
   TextColumn get disciplineProfileId =>
       text().references(DisciplineProfiles, #id)();
+
+  /// The preset the configuration came from, or null.
   TextColumn get sourcePresetId => text()
       .references(ContestConfigurationPresets, #id, onDelete: KeyAction.setNull)
       .nullable()();
+
+  /// The configuration settings as JSON.
   TextColumn get config => text()();
+
+  /// The landing table the configuration uses, or null.
   TextColumn get landingTableId =>
       text().references(LandingTables, #id).nullable()();
+
+  /// The account that created the revision.
   TextColumn get createdBy => text()();
+
+  /// Notes on the change, when set.
   TextColumn get notes => text().nullable()();
+
+  /// The UTC instant the revision was created.
   TextColumn get createdAt => text()();
 
   @override
