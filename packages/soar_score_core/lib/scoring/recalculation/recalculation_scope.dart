@@ -4,9 +4,16 @@ import 'config_change.dart';
 
 /// What triggered a recalculation.
 enum RecalculationReason {
+  /// A scoring-affecting contest option changed.
   configChange,
+
+  /// The matrix or a round's assignments changed.
   matrixChange,
+
+  /// An official score changed.
   scoreChange,
+
+  /// The calculation version changed.
   calculationVersionChange,
 }
 
@@ -52,17 +59,20 @@ class RecalculationScope extends Equatable {
           1,
         );
 
+  /// What triggered the recalculation.
   final RecalculationReason reason;
 
   /// The first round to recompute; 1 means everything.
   final int fromRound;
 
+  /// True when every round from 1 on is recomputed.
   bool get isFull => fromRound == 1;
 
   static void _checkRound(int round) {
     if (round < 1) throw ArgumentError.value(round, 'round', 'starts at 1');
   }
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [reason, fromRound];
 }
