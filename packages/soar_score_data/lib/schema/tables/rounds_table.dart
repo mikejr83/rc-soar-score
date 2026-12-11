@@ -11,8 +11,13 @@ class Rounds extends Table {
   TextColumn get contestId =>
       text().references(Contests, #id, onDelete: KeyAction.cascade)();
   TextColumn get matrixRevisionId => text().references(MatrixRevisions, #id)();
+  /// The round ordinal, starting at 1.
   IntColumn get ordinal => integer()();
+
+  /// The number of groups flown for the round.
   IntColumn get groupCount => integer()();
+
+  /// The round's status, e.g. scheduled, running, or complete.
   TextColumn get status => text().check(status.isIn(roundStatusValues))();
   // Deferred: a redraw marks the old round before it inserts the new one,
   // because the unique index on live ordinals would otherwise see both.
