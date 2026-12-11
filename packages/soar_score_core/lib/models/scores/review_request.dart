@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import '../../enums/review_request_state.dart';
+import '../../enums/review_requester_kind.dart';
 import '../id.dart';
 import '../shared/shared.dart';
 import 'score_components.dart';
@@ -23,6 +24,9 @@ class ReviewRequest extends Equatable implements Synchronizable {
     required Map<String, Object?> proposedComponents,
     this.participantMessage,
     required this.requesterId,
+    this.requesterKind = ReviewRequesterKind.account,
+    this.invitationId,
+    this.clientMutationId,
     required this.baseScoreRevision,
     required DateTime requestedAt,
     this.state = ReviewRequestState.submitted,
@@ -39,6 +43,12 @@ class ReviewRequest extends Equatable implements Synchronizable {
     }
     requireValidPenalties(proposedComponents);
     requireNonNegative(baseScoreRevision, 'baseScoreRevision');
+    if (clientMutationId != null) {
+      requireNotBlank(clientMutationId!, 'clientMutationId');
+    }
+    if (requesterKind != ReviewRequesterKind.account && invitationId == null) {
+      throw ArgumentError('a guest requester names the invitation it used');
+    }
     _checkDecision();
     requireNonNegative(revision, 'revision');
   }
@@ -83,6 +93,17 @@ class ReviewRequest extends Equatable implements Synchronizable {
   final String? participantMessage;
   final Id requesterId;
 
+  /// Whether [requesterId] is an account or a guest on an invitation link.
+  @JsonKey(defaultValue: ReviewRequesterKind.account)
+  final ReviewRequesterKind requesterKind;
+
+  /// The invitation a guest requester used; null for an account.
+  final Id? invitationId;
+
+  /// The caller's retry key, unique within the contest. Null for requests
+  /// made before schema version 6.
+  final String? clientMutationId;
+
   /// The score revision at the time of the request.
   final int baseScoreRevision;
 
@@ -119,6 +140,9 @@ class ReviewRequest extends Equatable implements Synchronizable {
     proposedComponents,
     participantMessage,
     requesterId,
+    requesterKind,
+    invitationId,
+    clientMutationId,
     baseScoreRevision,
     requestedAt,
     state,

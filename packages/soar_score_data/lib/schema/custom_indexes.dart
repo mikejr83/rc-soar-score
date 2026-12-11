@@ -139,6 +139,10 @@ const customIndexes = <String, List<String>>{
     // requester_id).
     'CREATE INDEX IF NOT EXISTS review_requests_requester ON '
         'review_requests (requester_id)',
+    // A retry carries the same key (v6); legacy rows have none.
+    'CREATE UNIQUE INDEX IF NOT EXISTS review_requests_client_mutation ON '
+        'review_requests (contest_id, client_mutation_id) '
+        'WHERE client_mutation_id IS NOT NULL',
   ],
   'roles': [
     // System roles (no owner) share one namespace, so a missing owner counts

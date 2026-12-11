@@ -211,6 +211,9 @@ const reviewRequestStateValues = [
   'Superseded',
 ];
 
+/// `ReviewRequesterKind`.
+const reviewRequesterKindValues = ['Account', 'GuestPilot', 'GuestHelper'];
+
 /// `RoundStatus`.
 const roundStatusValues = ['Open', 'Locked', 'Cancelled'];
 
@@ -303,6 +306,7 @@ const enumValueLists = {
   'ReFlightType': reFlightTypeValues,
   'ResponseActor': responseActorValues,
   'ReviewRequestState': reviewRequestStateValues,
+  'ReviewRequesterKind': reviewRequesterKindValues,
   'RoundStatus': roundStatusValues,
   'ScorePlaceholderState': scorePlaceholderStateValues,
   'SelectionOrigin': selectionOriginValues,

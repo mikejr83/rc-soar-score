@@ -16,6 +16,17 @@ ReviewRequest _$ReviewRequestFromJson(Map<String, dynamic> json) =>
       proposedComponents: json['proposed_components'] as Map<String, dynamic>,
       participantMessage: json['participant_message'] as String?,
       requesterId: const IdConverter().fromJson(json['requester_id'] as String),
+      requesterKind:
+          $enumDecodeNullable(
+            _$ReviewRequesterKindEnumMap,
+            json['requester_kind'],
+          ) ??
+          ReviewRequesterKind.account,
+      invitationId: _$JsonConverterFromJson<String, Id>(
+        json['invitation_id'],
+        const IdConverter().fromJson,
+      ),
+      clientMutationId: json['client_mutation_id'] as String?,
       baseScoreRevision: (json['base_score_revision'] as num).toInt(),
       requestedAt: const UtcTimestampConverter().fromJson(
         json['requested_at'] as String,
@@ -50,6 +61,12 @@ Map<String, dynamic> _$ReviewRequestToJson(
   'proposed_components': instance.proposedComponents,
   'participant_message': instance.participantMessage,
   'requester_id': const IdConverter().toJson(instance.requesterId),
+  'requester_kind': _$ReviewRequesterKindEnumMap[instance.requesterKind]!,
+  'invitation_id': _$JsonConverterToJson<String, Id>(
+    instance.invitationId,
+    const IdConverter().toJson,
+  ),
+  'client_mutation_id': instance.clientMutationId,
   'base_score_revision': instance.baseScoreRevision,
   'requested_at': const UtcTimestampConverter().toJson(instance.requestedAt),
   'state': _$ReviewRequestStateEnumMap[instance.state]!,
@@ -69,6 +86,17 @@ Map<String, dynamic> _$ReviewRequestToJson(
   'revision': instance.revision,
 };
 
+const _$ReviewRequesterKindEnumMap = {
+  ReviewRequesterKind.account: 'Account',
+  ReviewRequesterKind.guestPilot: 'GuestPilot',
+  ReviewRequesterKind.guestHelper: 'GuestHelper',
+};
+
+Value? _$JsonConverterFromJson<Json, Value>(
+  Object? json,
+  Value? Function(Json json) fromJson,
+) => json == null ? null : fromJson(json as Json);
+
 const _$ReviewRequestStateEnumMap = {
   ReviewRequestState.submitted: 'Submitted',
   ReviewRequestState.underReview: 'UnderReview',
@@ -76,11 +104,6 @@ const _$ReviewRequestStateEnumMap = {
   ReviewRequestState.rejected: 'Rejected',
   ReviewRequestState.superseded: 'Superseded',
 };
-
-Value? _$JsonConverterFromJson<Json, Value>(
-  Object? json,
-  Value? Function(Json json) fromJson,
-) => json == null ? null : fromJson(json as Json);
 
 Json? _$JsonConverterToJson<Json, Value>(
   Value? value,
