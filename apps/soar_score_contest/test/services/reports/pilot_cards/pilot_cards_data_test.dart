@@ -1,0 +1,195 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:soar_score_api/soar_score_api.dart';
+import 'package:soar_score_contest/services/reports/pilot_cards/pilot_cards_data.dart';
+import 'package:soar_score_contest/services/reports/pilot_cards/pilot_invitations.dart';
+import 'package:soar_score_contest/services/scoring/score_entry_settings.dart';
+import 'package:soar_score_core/soar_score_core.dart';
+
+import '../../../support/matrix_test_support.dart';
+import '../../../support/workspace_facts_support.dart';
+
+final _actor = Id.parse('019c0000-0000-7000-8000-0000000000b1');
+final _reFlightId = Id.parse('019c0000-0000-7000-8000-000000000501');
+final _roundOne = Id.parse('019c0000-0000-7000-8000-000200000001');
+
+/// The fixture's rounds ({1,2} {3,4} in round 1) with a re-flight in group C
+/// of round 1 for [reFlightPilot], who is scored in the original group when
+/// [scoredOriginal] and in the re-flight group when [scoredReFlight].
+PilotCardsData _cards({
+  ReFlightStatus status = ReFlightStatus.readyToFly,
+  ReFlightType type = ReFlightType.reflyEntireGroup,
+  bool scoredOriginal = false,
+  bool scoredReFlight = false,
+  Map<(int, String), CountedFlight> counted = const {},
+  bool withReFlight = true,
+  int reFlightPilot = 1,
+}) {
+  final base = drawnMatrix(lanes: true);
+  final original = base.assignments.firstWhere(
+    (a) => a.id == assignmentId(1, reFlightPilot),
+  );
+  final again = MatrixAssignment(
+    id: Id.parse('019c0000-0000-7000-8000-000400009001'),
+    contestId: contestId,
+    matrixRevisionId: original.matrixRevisionId,
+    contestParticipationId: participationId(reFlightPilot),
+    scheduledRoundId: _roundOne,
+    creditedRoundId: _roundOne,
+    group: 3,
+    lane: 1,
+    flightSequence: 2,
+    assignmentType: AssignmentType.reflight,
+    sourceAssignmentId: original.id,
+    reFlightId: _reFlightId,
+    reason: 'Re-flight granted',
+    actorId: _actor,
+    createdAt: DateTime.utc(2026, 9),
+  );
+  final matrix = CurrentMatrix(
+    revision: base.revision,
+    rounds: base.rounds,
+    groups: base.groups,
+    assignments: [...base.assignments, if (withReFlight) again],
+  );
+  final slots = [
+    for (final a in matrix.assignments)
+      scoreSlot(
+        a,
+        setAt:
+            (a.id == original.id && scoredOriginal) ||
+                (a.id == again.id && scoredReFlight)
+            ? at(1)
+            : null,
+      ),
+  ];
+  final proposed = status == ReFlightStatus.proposed;
+  final reFlight = ReFlight(
+    id: _reFlightId,
+    contestId: contestId,
+    creditedRoundId: _roundOne,
+    sourceRoundId: _roundOne,
+    sourceGroup: 1,
+    type: type,
+    status: status,
+    reason: 'Re-flight granted',
+    scheduledRoundId: _roundOne,
+    flownGroup: 3,
+    configRevisionId: Id.create(),
+    createdBy: _actor,
+    createdAt: DateTime.utc(2026, 9),
+    groupFinalizedBy: proposed ? null : _actor,
+    groupFinalizedAt: proposed ? null : DateTime.utc(2026, 9),
+    finalizedBy: status == ReFlightStatus.finalized ? _actor : null,
+    finalizedAt: status == ReFlightStatus.finalized
+        ? DateTime.utc(2026, 9)
+        : null,
+    cancelledBy: status == ReFlightStatus.cancelled ? _actor : null,
+    cancelledAt: status == ReFlightStatus.cancelled
+        ? DateTime.utc(2026, 9)
+        : null,
+    cancelReason: status == ReFlightStatus.cancelled ? 'Undone' : null,
+  );
+  return PilotCardsData.of(
+    page: workspaceData(matrix: matrix),
+    scores: ContestScores(slots: slots, rounds: const []),
+    landings: const [],
+    settings: ScoreEntrySettings.fromDiscipline(null),
+    invitations: PilotInvitationSession(
+      source: const UnavailablePilotInvitationSource(),
+      client: ApiClient(baseUrl: Uri.parse('http://localhost:8085')),
+      contestId: contestId,
+      initial: const PilotInvitations(),
+    ),
+    reFlights: withReFlight ? [reFlight] : const [],
+    counted: counted,
+  );
+}
+
+/// A pilot's rows as (round, group, has a score).
+List<(int, String, bool)> _rows(
+  PilotCardsData data,
+  int pilot, {
+  required bool prefill,
+}) => [
+  for (final row in data.rowsOf(participationId(pilot), prefill: prefill))
+    (row.round, row.group, row.score != null),
+];
+
+void main() {
+  test('a pilot without a re-flight has one row per round', () {
+    expect(_rows(_cards(withReFlight: false), 1, prefill: false), [
+      (1, 'A', false),
+      (2, 'A', false),
+    ]);
+  });
+
+  test('a blank card shows the re-flight group once for the round', () {
+    expect(_rows(_cards(), 1, prefill: false), [
+      (1, 'C', false),
+      (2, 'A', false),
+    ]);
+  });
+
+  test('a pilot who is not in the re-flight is unchanged', () {
+    final data = _cards();
+    expect(_rows(data, 2, prefill: false), [(1, 'A', false), (2, 'B', false)]);
+    expect(_rows(data, 3, prefill: true), [(1, 'B', false), (2, 'A', false)]);
+  });
+
+  test('a pending re-flight shows its group with the scores printed', () {
+    // The original flight has a score, but the re-flight is not final.
+    expect(_rows(_cards(scoredOriginal: true), 1, prefill: true), [
+      (1, 'C', false),
+      (2, 'A', false),
+    ]);
+  });
+
+  test('a scored pending re-flight prints its own score', () {
+    final data = _cards(scoredOriginal: true, scoredReFlight: true);
+    expect(_rows(data, 1, prefill: true).first, (1, 'C', true));
+  });
+
+  test('a finalized re-flight shows where the round score comes from', () {
+    final key = (1, participationId(1).value);
+    final reFlightCounts = _cards(
+      status: ReFlightStatus.finalized,
+      scoredOriginal: true,
+      scoredReFlight: true,
+      counted: {key: (group: 3, sequence: 2)},
+    );
+    expect(_rows(reFlightCounts, 1, prefill: true).first, (1, 'C', true));
+
+    final originalCounts = _cards(
+      status: ReFlightStatus.finalized,
+      scoredOriginal: true,
+      scoredReFlight: true,
+      counted: {key: (group: 1, sequence: 1)},
+    );
+    expect(_rows(originalCounts, 1, prefill: true).first, (1, 'A', true));
+    // A blank card still shows the re-flight group.
+    expect(_rows(originalCounts, 1, prefill: false).first, (1, 'C', true));
+  });
+
+  test('a non-claimant whose original is higher prints the original', () {
+    final data = _cards(
+      status: ReFlightStatus.finalized,
+      reFlightPilot: 2,
+      scoredOriginal: true,
+      scoredReFlight: true,
+      counted: {(1, participationId(2).value): (group: 1, sequence: 1)},
+    );
+    expect(_rows(data, 2, prefill: true).first, (1, 'A', true));
+  });
+
+  test('a cancelled re-flight is ignored', () {
+    expect(_rows(_cards(status: ReFlightStatus.cancelled), 1, prefill: false), [
+      (1, 'A', false),
+      (2, 'A', false),
+    ]);
+  });
+
+  test('a move re-flight gives one row for the round too', () {
+    final data = _cards(type: ReFlightType.moveToGroup);
+    expect(_rows(data, 1, prefill: false), [(1, 'C', false), (2, 'A', false)]);
+  });
+}
