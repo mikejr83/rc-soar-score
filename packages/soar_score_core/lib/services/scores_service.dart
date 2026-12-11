@@ -15,6 +15,7 @@ import '../enums/existing_score_handling.dart';
 import '../enums/lifecycle_state.dart';
 import '../enums/officialization_mode.dart';
 import '../enums/score_placeholder_state.dart';
+import '../enums/scoring_access.dart';
 import '../enums/selection_origin.dart';
 import '../errors/contest_state_error.dart';
 import '../errors/entity_not_found_error.dart';
@@ -479,10 +480,22 @@ class ScoresService {
       lockedAt: placeholder.lockedAt,
       revision: placeholder.revision,
     );
+    // A director's entry replaces the score an open review was made on, so
+    // the review closes with it.
+    final (:superseded, :audits) = await _supersedeOpenReviews(
+      placeholder,
+      actorId: actorId,
+      metadata: metadata,
+      now: now,
+      sourceAttemptId: attempt.id,
+      officialScoreId: official.id,
+    );
     final entry = RecordedScore(
       attempt: attempt,
       officialScore: official,
       placeholder: updated,
+      supersededReviews: superseded,
+      reviewAudits: audits,
       contest: moveContest && contest.lifecycleState == LifecycleState.ready
           ? contest.copyWithState(
               lifecycleState: LifecycleState.running,

@@ -77,7 +77,11 @@ void _tests(SliceBackend backend) {
   /// Opens the contest: three pilots and a helper, two rounds. [policy] is
   /// the "scores become official" rule (null = manual), [reviews] the
   /// director's review switch.
-  Future<void> open({String? policy, bool reviews = true}) async {
+  Future<void> open({
+    String? policy,
+    bool reviews = true,
+    int groups = 1,
+  }) async {
     api = await SliceClient.open(backend);
     repository = Repository(api.database);
     scores = core.ScoresService(repository);
@@ -171,7 +175,7 @@ void _tests(SliceBackend backend) {
       body: {
         'id': '019c0000-0000-7000-8000-000000000532',
         'rounds': 2,
-        'groups_per_round': 1,
+        'groups_per_round': groups,
         'random_seed': 7,
       },
     );
@@ -667,4 +671,230 @@ void _tests(SliceBackend backend) {
       );
     });
   });
+
+  group('after the first request', () {
+    Future<core.ReviewRequest> onlyReview(int round, int pilot) async =>
+        (await reviewsOf(round, pilot)).single;
+
+    test(
+      'closed participant scoring shows in the state, with the review',
+      () async {
+        await open();
+        await submit(1, 1);
+        await review(1, message: 'Please check.');
+        await contestAction('closeScoring');
+        final state = await call('GET', '/rounds/1/review', 1);
+        expect(state.$1, 200);
+        expect(state.$2['available'], isFalse);
+        expect(state.$2['unavailable_code'], 'scoring_closed');
+        expect(state.$2['score_revision'], 1);
+        expect(state.$2['components'], _score);
+        expect((state.$2['review']! as Map)['status'], 'submitted');
+      },
+    );
+
+    test('a locked group keeps the score and review visible', () async {
+      await open();
+      await submit(1, 1);
+      await review(1);
+      final group = (await repository.roundGroupRepository.listForRound(
+        core.Id.parse(rounds[0]['id']! as String),
+      )).single;
+      await repository.roundGroupRepository.save(
+        core.RoundGroup(
+          id: group.id,
+          contestId: group.contestId,
+          roundId: group.roundId,
+          groupNumber: group.groupNumber,
+          status: core.GroupStatus.locked,
+          lockedBy: api.director,
+          lockedAt: DateTime.now().toUtc(),
+          revision: group.revision,
+        ),
+        metadata: director('lock-group'),
+      );
+      final state = await call('GET', '/rounds/1/review', 1);
+      expect(state.$1, 200, reason: '${state.$2}');
+      expect(state.$2['available'], isFalse);
+      expect(state.$2['score_revision'], 1);
+      expect(state.$2['components'], _score);
+      expect((state.$2['review']! as Map)['status'], 'submitted');
+      expect(state.$2['unavailable_code'], 'review_already_open');
+    });
+
+    test('a locked group with no request says it is locked', () async {
+      await open();
+      await submit(1, 1);
+      final group = (await repository.roundGroupRepository.listForRound(
+        core.Id.parse(rounds[0]['id']! as String),
+      )).single;
+      await repository.roundGroupRepository.save(
+        core.RoundGroup(
+          id: group.id,
+          contestId: group.contestId,
+          roundId: group.roundId,
+          groupNumber: group.groupNumber,
+          status: core.GroupStatus.locked,
+          lockedBy: api.director,
+          lockedAt: DateTime.now().toUtc(),
+          revision: group.revision,
+        ),
+        metadata: director('lock-group'),
+      );
+      final state = await call('GET', '/rounds/1/review', 1);
+      expect(state.$2['available'], isFalse);
+      expect(state.$2['unavailable_code'], 'group_locked');
+      expect(state.$2['score_revision'], 1);
+      expect(state.$2['components'], _score);
+      expect(code(await review(1)), 'group_locked');
+    });
+
+    test('a director correction closes the open review', () async {
+      await open();
+      await submit(1, 1);
+      await review(1);
+      final slot = await placeholderOf(1, 1);
+      await scores.enterOfficialScore(
+        core.Id.parse(_contestId),
+        slot.assignmentId,
+        clientMutationId: 'fix-1',
+        baseScoreRevision: slot.scoreRevision,
+        components: _proposal,
+        reason: 'Checked the log',
+        actorId: api.director,
+        metadata: director('fix-1'),
+      );
+      expect(
+        (await onlyReview(1, 1)).state,
+        core.ReviewRequestState.superseded,
+      );
+      expect(
+        (await placeholderOf(1, 1)).state,
+        core.ScorePlaceholderState.official,
+      );
+      final state = await call('GET', '/rounds/1/review', 1);
+      expect(state.$2['unavailable_code'], 'review_closed');
+      expect((state.$2['review']! as Map)['status'], 'superseded');
+      final events = await repository.auditEventRepository.listForContest(
+        core.Id.parse(_contestId),
+        action: core.AuditAction.scoreReview,
+      );
+      expect(events, hasLength(2));
+    });
+
+    test('a bulk director entry closes the open review', () async {
+      await open();
+      await submit(1, 1);
+      await review(1);
+      final slot = await placeholderOf(1, 1);
+      final outcomes = await scores.enterOfficialScores(
+        core.Id.parse(_contestId),
+        [
+          core.BulkScoreEntry(
+            assignmentId: slot.assignmentId,
+            clientMutationId: 'bulk-1',
+            baseScoreRevision: slot.scoreRevision,
+            components: _proposal,
+            reason: 'Checked the log',
+          ),
+        ],
+        actorId: api.director,
+        metadata: director('bulk-1'),
+      );
+      expect(outcomes, hasLength(1));
+      expect(
+        (await onlyReview(1, 1)).state,
+        core.ReviewRequestState.superseded,
+      );
+      expect(
+        (await placeholderOf(1, 1)).state,
+        core.ScorePlaceholderState.official,
+      );
+    });
+
+    test('confirming an accepted score returns the slot to official', () async {
+      await open(policy: 'EndOfRound');
+      await submit(1, 1);
+      await submit(2, 1);
+      await submit(3, 1);
+      await review(1, base: (await placeholderOf(1, 1)).scoreRevision);
+      final slot = await placeholderOf(1, 1);
+      expect(slot.state, core.ScorePlaceholderState.inReview);
+      await scores.promoteSubmission(
+        core.Id.parse(_contestId),
+        slot.assignmentId,
+        sourceAttemptId: slot.currentAttemptId!,
+        expectedScoreRevision: slot.scoreRevision,
+        actorId: api.director,
+        metadata: director('confirm-1'),
+      );
+      expect(
+        (await onlyReview(1, 1)).state,
+        core.ReviewRequestState.superseded,
+      );
+      expect(
+        (await placeholderOf(1, 1)).state,
+        core.ScorePlaceholderState.official,
+      );
+      final state = await call('GET', '/rounds/1/review', 1);
+      expect(state.$2['unavailable_code'], 'review_closed');
+    });
+  });
+
+  test(
+    'a retry is answered for a late add credited to an earlier round',
+    () async {
+      await open(groups: 2);
+      await api.expectOk(
+        'POST',
+        '/participants',
+        status: 201,
+        body: {'id': _profileId(5), 'first_name': 'Late', 'last_name': 'X'},
+      );
+      await api.expectOk(
+        'POST',
+        '/contests/$_contestId/participations',
+        status: 201,
+        body: {
+          'id': _participationId(5),
+          'participant_profile_id': _profileId(5),
+          'role_id': core.SystemRoles.pilotId.value,
+        },
+      );
+      await api.expectOk(
+        'POST',
+        '/contests/$_contestId/matrix/late-adds',
+        status: 201,
+        body: {
+          'id': '019c0000-0000-7000-8000-000000000a01',
+          'contest_participation_id': _participationId(5),
+          'scheduled_round_id': rounds[1]['id'],
+          'credited_round_id': rounds[0]['id'],
+          'group': 1,
+          'reason': 'Joined late',
+        },
+      );
+      matrixRevision =
+          (await repository.matrixRevisionRepository.latestForContest(
+            core.Id.parse(_contestId),
+          ))!.revisionNumber;
+      final issued = await service.issue(
+        contestId: core.Id.parse(_contestId),
+        participationId: core.Id.parse(_participationId(5)),
+        issuedBy: api.director,
+        clientMutationId: 'issue-5',
+      );
+      tokens[5] = (await service.resolve(issued.credential)).sessionToken;
+
+      expect((await submit(5, 1)).$1, 201);
+      final first = await review(1, session: 5);
+      expect(first.$1, 201, reason: '${first.$2}');
+      final again = await review(1, session: 5);
+      expect(again.$1, 200, reason: '${again.$2}');
+      expect(
+        (again.$2['review']! as Map)['id'],
+        (first.$2['review']! as Map)['id'],
+      );
+    },
+  );
 }

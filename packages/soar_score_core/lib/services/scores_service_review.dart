@@ -259,12 +259,22 @@ class ReviewService {
         : await repository.roundRepository.findById(
             assignment.scheduledRoundId,
           );
+    // The route names the round a flight is credited to, which a late add
+    // flown later can differ from its scheduled round. Fall back to the
+    // scheduled round when the flight is no longer one of the pilot's.
+    final credited = assignment == null
+        ? null
+        : (await _scores._participantFlights(access)).flights
+              .where((f) => f.assignment.id == assignment.id)
+              .firstOrNull
+              ?.round
+              .ordinal;
     if (placeholder == null ||
         assignment == null ||
         scheduled == null ||
         earlier.contestId != access.contestId ||
         placeholder.contestParticipationId != access.participationId ||
-        scheduled.ordinal != round ||
+        (credited ?? scheduled.ordinal) != round ||
         (flight != null && assignment.flightSequence != flight) ||
         earlier.requesterId != access.guestAccountId ||
         earlier.participantMessage != message ||
@@ -280,6 +290,9 @@ class ReviewService {
 
   /// The flight's slot with what a review of it starts from, the latest
   /// request on it and the reason a new one is refused, if any.
+  ///
+  /// A refusal never hides the score and review: a locked or closed flight
+  /// still answers what stands on it.
   Future<_ReviewTarget> _find(
     ParticipantAccess access,
     Contest contest,
@@ -287,13 +300,34 @@ class ReviewService {
     int round,
     int? flight,
   ) async {
-    final _Slot slot;
-    try {
-      slot = await _scores._participantSlot(access, round, flight);
-    } on ContestStateError catch (error) {
-      return _ReviewTarget(refusal: error);
+    final flights = await _scores._participantFlights(access);
+    final found = flights.find(round, sequence: flight);
+    if (found == null || found.placeholder == null) {
+      throw EntityNotFoundError(
+        entityType: 'Round',
+        entityId: access.participationId,
+      );
     }
-    final placeholder = slot.placeholder;
+    var placeholder = found.placeholder!;
+    ContestStateError? refusal;
+    // The slot guard (locked round or group, moved or retired pilot, ...).
+    // It also takes the slot for update; when it refuses, the flight's own
+    // read of the slot stands in.
+    if (flight != null && !found.canBeSubmitted && !found.hasScore) {
+      refusal = ContestStateError(
+        'flight_replaced',
+        'a re-flight replaces this flight; score the re-flight',
+      );
+    } else {
+      try {
+        placeholder = (await _scores._requireSlot(
+          access.contestId,
+          found.assignment.id,
+        )).placeholder;
+      } on ContestStateError catch (error) {
+        refusal = error;
+      }
+    }
     final reviews = await repository.reviewRequestRepository
         .listForScorePlaceholder(placeholder.id);
     final official = await repository.officialScoreRepository
@@ -309,8 +343,13 @@ class ReviewService {
         : attempt?.rawComponents;
     final latest = reviews.isEmpty ? null : reviews.last;
 
-    ContestStateError? refusal;
-    if (!context.revision.config.coreOptions.reviewRequestsEnabled) {
+    // The same reasons as the request, in the order a request meets them.
+    if (_closedToParticipants(access, contest)) {
+      refusal = ContestStateError(
+        'scoring_closed',
+        'the contest is closed to participant changes',
+      );
+    } else if (!context.revision.config.coreOptions.reviewRequestsEnabled) {
       refusal = ContestStateError(
         'review_requests_disabled',
         'the director does not take score review requests in this contest',
@@ -323,6 +362,8 @@ class ReviewService {
     } else if (reviews.any((r) => r.isOpen) ||
         placeholder.state == ScorePlaceholderState.inReview) {
       refusal = _alreadyOpen();
+    } else if (refusal != null) {
+      // A locked or moved slot, kept from above.
     } else if (placeholder.isLocked) {
       refusal = ContestStateError(
         'score_locked',
@@ -347,6 +388,14 @@ class ReviewService {
       refusal: refusal,
     );
   }
+
+  /// True when participants cannot change anything now: the same reasons the
+  /// session layer refuses a write for.
+  bool _closedToParticipants(ParticipantAccess access, Contest contest) =>
+      access.readOnly ||
+      contest.lifecycleState == LifecycleState.completed ||
+      contest.adminLock == AdminLock.locked ||
+      contest.scoringAccess != ScoringAccess.open;
 
   ContestStateError _alreadyOpen() => ContestStateError(
     'review_already_open',

@@ -219,6 +219,11 @@ class OfficialScoreRepository extends DriftRepository
         'the score is revision ${score.scoreRevision}',
       );
     }
+    for (final review in entry.supersededReviews) {
+      if (review.scorePlaceholderId != placeholder.id) {
+        throw ArgumentError('a superseded review is not the slot\'s');
+      }
+    }
   }
 
   Future<core.RecordedScore> _storeEntry(
@@ -241,14 +246,23 @@ class OfficialScoreRepository extends DriftRepository
             contest,
             metadata: metadata.forPart(contest.id.value),
           );
+    final reviews = <core.ReviewRequest>[
+      for (final review in entry.supersededReviews)
+        await context.save(review, metadata: metadata.forPart(review.id.value)),
+    ];
     final audit = entry.audit;
     if (audit != null) await _audits.append(audit);
+    for (final reviewAudit in entry.reviewAudits) {
+      await _audits.append(reviewAudit);
+    }
     return core.RecordedScore(
       attempt: entry.attempt,
       officialScore: score,
       placeholder: saved,
       contest: savedContest,
       audit: audit,
+      supersededReviews: reviews,
+      reviewAudits: entry.reviewAudits,
     );
   }
 }
