@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 
 /// Contest options that shape the contest total.
 class ContestTotalOptions extends Equatable {
+  /// Builds drop options; at most two ascending drop rounds of 1 or more.
   ContestTotalOptions({List<int> dropAfterRounds = const []})
     : dropAfterRounds = List.unmodifiable(dropAfterRounds) {
     if (this.dropAfterRounds.length > 2) {
@@ -27,6 +28,7 @@ class ContestTotalOptions extends Equatable {
   /// drops a second once round 8 is complete. Empty means no drops.
   final List<int> dropAfterRounds;
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [dropAfterRounds];
 }
