@@ -11,26 +11,60 @@ import '../enum_values.dart';
 @DataClassName('MutationRecordData')
 class MutationRecords extends Table {
   TextColumn get id => text()();
+  /// The contest the mutation is in, when it is one.
   TextColumn get contestId => text().nullable()();
+
+  /// The account the mutation belongs to, when it is one.
   TextColumn get ownerAccountId => text().nullable()();
+
+  /// The mutation's position in its scope's log, when it has one.
   IntColumn get sequence => integer().nullable()();
+
+  /// The kind of entity the mutation changes.
   TextColumn get entityType => text()();
+
+  /// The entity the mutation changes.
   TextColumn get entityId => text()();
+
+  /// The revision the mutation was based on, when it has one.
   IntColumn get baseRevision => integer().nullable()();
+
+  /// The client's idempotency key for the request.
   TextColumn get clientMutationId => text()();
+
+  /// The account that made the mutation, when one did.
   TextColumn get actorId => text().nullable()();
+
+  /// The authority the mutation was made under.
   TextColumn get authority => text().check(authority.isIn(authorityValues))();
+
+  /// The installation the mutation came from, when it was one.
   TextColumn get sourceInstallationId => text().nullable()();
+
+  /// The device the mutation came from, when known.
   TextColumn get sourceDevice => text().nullable()();
+
+  /// The client's UTC instant the mutation was made.
   TextColumn get clientTime => text()();
+
+  /// The server's UTC instant the mutation was accepted, or null.
   TextColumn get serverAcceptanceTime => text().nullable()();
+
+  /// The server's UTC instant the mutation was rejected, or null.
   TextColumn get serverRejectionTime => text().nullable()();
 
   /// A `VersionedPayload` as JSON text.
   TextColumn get payload => text()();
+  /// Whether the mutation was accepted or rejected.
   TextColumn get outcome => text().check(outcome.isIn(mutationOutcomeValues))();
+
+  /// The code of the outcome, when set.
   TextColumn get reasonCode => text().nullable()();
+
+  /// The message on the outcome, when set.
   TextColumn get errorMessage => text().nullable()();
+
+  /// The mutation this one depends on, when it has one.
   TextColumn get dependsOnMutationId => text().nullable()();
 
   /// Groups the records one operation wrote (a score promotion); pages of

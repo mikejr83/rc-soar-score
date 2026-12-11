@@ -15,8 +15,11 @@ class LocalSyncPositions extends Table {
   /// system-data stream.
   TextColumn get scopeId => text()();
 
+  /// The sequence position the installation last synced to.
   IntColumn get lastSyncedSequence =>
       integer().withDefault(const Constant(0))();
+
+  /// The UTC instant the position last synced, or null.
   TextColumn get lastSyncedAt => text().nullable()();
 
   @override

@@ -7,13 +7,28 @@ import 'accounts_table.dart';
 @DataClassName('InstallationData')
 class Installations extends Table {
   TextColumn get id => text()();
+  /// The account that owns the installation.
   TextColumn get ownerAccountId => text().references(Accounts, #id)();
+
+  /// The installation's label.
   TextColumn get label => text()();
+
+  /// The installation's platform.
   TextColumn get platform => text().check(platform.isIn(platformValues))();
+
+  /// The UTC instant the installation was created.
   TextColumn get createdAt => text()();
+
+  /// The UTC instant the installation was last seen, or null.
   TextColumn get lastSeenAt => text().nullable()();
+
+  /// The UTC instant the installation last synced, or null.
   TextColumn get lastSyncAt => text().nullable()();
+
+  /// The installation's system-data sequence position.
   IntColumn get systemDataSeq => integer()();
+
+  /// The UTC instant the installation was revoked, or null.
   TextColumn get revokedAt => text().nullable()();
 
   @override
