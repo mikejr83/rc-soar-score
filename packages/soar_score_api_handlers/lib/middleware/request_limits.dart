@@ -14,6 +14,7 @@ class PayloadTooLargeError implements Exception {
   /// The limit that was exceeded.
   final int maxBytes;
 
+  /// The error message.
   String get message =>
       'The request body is larger than the $maxBytes bytes this route takes.';
 
@@ -49,7 +50,10 @@ class RequestRateLimiter {
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
+  /// The most requests a key may make in one window.
   final int maxRequests;
+
+  /// The fixed window each key's budget resets over.
   final Duration window;
 
   /// Most keys remembered; expired ones are dropped first when it is hit.

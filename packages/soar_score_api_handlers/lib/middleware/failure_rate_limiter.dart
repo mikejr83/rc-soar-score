@@ -14,7 +14,10 @@ class FailureRateLimiter {
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
+  /// The failed attempts that block a key.
   final int maxFailures;
+
+  /// How long a blocked key stays blocked.
   final Duration window;
 
   /// Most keys remembered; expired ones are dropped first when it is hit.
