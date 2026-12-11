@@ -42,3 +42,11 @@ Visible to the owning director and to the installation. The "last synchronized" 
 ## Audit and Synchronization
 
 Written only by the service when it acknowledges a synchronization. Recording the same position again is idempotent. Not synced to other installations.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/sync/sync_cursor.dart`](../../../packages/soar_score_core/lib/models/sync/sync_cursor.dart)
+- [`packages/soar_score_core/lib/repositories/sync_cursor_repository.dart`](../../../packages/soar_score_core/lib/repositories/sync_cursor_repository.dart)
+- [`packages/soar_score_core/test/models/sync/sync_cursor_test.dart`](../../../packages/soar_score_core/test/models/sync/sync_cursor_test.dart)
+- [`packages/soar_score_data/lib/repositories/sync_cursor_repository.dart`](../../../packages/soar_score_data/lib/repositories/sync_cursor_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/sync_cursors_table.dart`](../../../packages/soar_score_data/lib/schema/tables/sync_cursors_table.dart)

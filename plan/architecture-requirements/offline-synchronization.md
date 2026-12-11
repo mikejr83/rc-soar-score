@@ -121,3 +121,10 @@ Two modes:
 Import rewrites only the records read from the file, in memory, before inserting. The claim of a Local account, which rewrites a whole database, is not used and does not touch inspection owners.
 
 **Left for later tickets:** activating or reclaiming an installation for a contest, merging or replacing an existing contest from an export, server-side export and import endpoints, invitations and publication references in the export, the app log in the export, and forking an import to a new contest id.
+
+## Implementation & Tests
+
+- [`packages/soar_score_sync/lib/src/sync_engine.dart`](../../packages/soar_score_sync/lib/src/sync_engine.dart)
+- [`packages/soar_score_sync/lib/src/sync_scheduler.dart`](../../packages/soar_score_sync/lib/src/sync_scheduler.dart)
+- [`packages/soar_score_core/lib/services/sync/accepted_change.dart`](../../packages/soar_score_core/lib/services/sync/accepted_change.dart)
+- [`packages/soar_score_data/lib/repositories/sync_cursor_repository.dart`](../../packages/soar_score_data/lib/repositories/sync_cursor_repository.dart)

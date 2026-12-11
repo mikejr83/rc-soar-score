@@ -33,3 +33,9 @@ Re-flight groups are not considered by this rule.
 Group 3 of round 4 has one accepted score. Rob flew in group 3 and has no score; he is marked just flown. Joe is in group 4, which is directly after, so he is Up now. Amy is not in group 5. She is in the first group of round 5, which is drawn, so she is Up next.
 
 If the first drawn team group is group 6, the response has no Up now pilots and the pilots in group 6 are Up next.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/services/team_overview_calculator.dart`](../../packages/soar_score_core/lib/services/team_overview_calculator.dart)
+- [`packages/soar_score_api_handlers/lib/handlers/participant_team_views.dart`](../../packages/soar_score_api_handlers/lib/handlers/participant_team_views.dart)
+- [`apps/soar_score_self_score/lib/pages/team_page.dart`](../../apps/soar_score_self_score/lib/pages/team_page.dart)

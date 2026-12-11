@@ -47,3 +47,11 @@ Registered, used, and optionally revoked. Never deleted, because mutations and a
 
 - Registration and revocation are recorded in application logs and as AuditEvents when they affect a contest
 - Not synced
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/sync/installation.dart`](../../../packages/soar_score_core/lib/models/sync/installation.dart)
+- [`packages/soar_score_core/lib/repositories/installation_repository.dart`](../../../packages/soar_score_core/lib/repositories/installation_repository.dart)
+- [`packages/soar_score_core/test/models/sync/installation_test.dart`](../../../packages/soar_score_core/test/models/sync/installation_test.dart)
+- [`packages/soar_score_data/lib/repositories/installation_repository.dart`](../../../packages/soar_score_data/lib/repositories/installation_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/installations_table.dart`](../../../packages/soar_score_data/lib/schema/tables/installations_table.dart)

@@ -112,3 +112,11 @@ The review request was approved and the proposed scores become the current offic
 ### Rejected
 
 The review request was rejected. The proposed score changes are not applied. The current official score remains authoritative, and the rejection is an explicit director decision that closes review for it.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/services/scores_service.dart`](../../packages/soar_score_core/lib/services/scores_service.dart)
+- [`packages/soar_score_core/lib/services/scores_service_automatic.dart`](../../packages/soar_score_core/lib/services/scores_service_automatic.dart)
+- [`packages/soar_score_core/lib/services/scores_service_promotion.dart`](../../packages/soar_score_core/lib/services/scores_service_promotion.dart)
+- [`packages/soar_score_core/lib/services/score_history.dart`](../../packages/soar_score_core/lib/services/score_history.dart)
+- [`packages/soar_score_core/lib/services/submission_review.dart`](../../packages/soar_score_core/lib/services/submission_review.dart)

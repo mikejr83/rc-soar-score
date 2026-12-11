@@ -45,3 +45,11 @@ A participant with an account can reach the same participant link without openin
 ## Related requirements
 
 Participant score entry and synchronization are defined in [participant-score-entry.md](participant-score-entry.md). Participant score reviews and retirement are defined in [participant-score-review.md](participant-score-review.md). Participant-visible results are defined in [participant-score-results.md](participant-score-results.md). The helper team overview is defined in [participant-team-overview.md](participant-team-overview.md).
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/services/invitations/invitation_service.dart`](../../packages/soar_score_core/lib/services/invitations/invitation_service.dart)
+- [`packages/soar_score_core/lib/services/invitations/invitation_codec.dart`](../../packages/soar_score_core/lib/services/invitations/invitation_codec.dart)
+- [`packages/soar_score_core/lib/services/invitations/invitation_email_service.dart`](../../packages/soar_score_core/lib/services/invitations/invitation_email_service.dart)
+- [`packages/soar_score_api_handlers/lib/handlers/invitation_handlers.dart`](../../packages/soar_score_api_handlers/lib/handlers/invitation_handlers.dart)
+- [`apps/soar_score_self_score/lib/pages/invitation_page.dart`](../../apps/soar_score_self_score/lib/pages/invitation_page.dart)

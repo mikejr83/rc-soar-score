@@ -136,3 +136,10 @@ The status the public site and participants see is a display rule worked out eac
 5. Completion closes participant scoring and prevents future matrix or participation changes.
 6. Public projections never become the source of truth. Publishing always identifies the private contest revision and preserves publication history.
 7. Deleting a contest removes the director's working data and never removes its published record, other than clearing the record's link to the contest. Hiding results never changes stored scores or the lifecycle.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/services/contest_lifecycle.dart`](../../packages/soar_score_core/lib/services/contest_lifecycle.dart)
+- [`packages/soar_score_core/lib/services/contests_service.dart`](../../packages/soar_score_core/lib/services/contests_service.dart)
+- [`packages/soar_score_core/lib/services/contest_transition_audit.dart`](../../packages/soar_score_core/lib/services/contest_transition_audit.dart)
+- [`packages/soar_score_api_handlers/lib/handlers/contests_handlers.dart`](../../packages/soar_score_api_handlers/lib/handlers/contests_handlers.dart)

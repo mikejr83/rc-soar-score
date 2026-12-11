@@ -326,3 +326,10 @@ Responses are scoped to the authenticated director's authorized data. Participan
 ## Errors
 
 Transport-level errors use the standard API error shape. Auth failures return `401` (client reports "token expired" and refreshes), unavailable scopes `403`, server faults `5xx` (client reports "server error" and retries with backoff). Mutation-level problems are never HTTP errors: they appear in `results` so one bad mutation never fails the batch.
+
+## Implementation & Tests
+
+- [`packages/soar_score_sync/lib/src/api_client_sync_gateway.dart`](../../packages/soar_score_sync/lib/src/api_client_sync_gateway.dart)
+- [`packages/soar_score_sync/lib/src/outbox_batches.dart`](../../packages/soar_score_sync/lib/src/outbox_batches.dart)
+- [`packages/soar_score_sync/lib/src/outbox_order.dart`](../../packages/soar_score_sync/lib/src/outbox_order.dart)
+- [`packages/soar_score_core/lib/services/sync/accepted_change.dart`](../../packages/soar_score_core/lib/services/sync/accepted_change.dart)

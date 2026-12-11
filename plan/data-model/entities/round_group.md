@@ -53,3 +53,10 @@ The director locks a group, typically once its scores are official, and may unlo
 - Contest data, synchronized through the contest stream
 - Each lock and unlock is an audited state change that increments `revision`, with the actor, base revision, and reason
 - Creation happens in the transaction that creates the round, or that finalizes a re-flight group
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/matrix/round_group.dart`](../../../packages/soar_score_core/lib/models/matrix/round_group.dart)
+- [`packages/soar_score_core/lib/repositories/round_group_repository.dart`](../../../packages/soar_score_core/lib/repositories/round_group_repository.dart)
+- [`packages/soar_score_data/lib/repositories/round_group_repository.dart`](../../../packages/soar_score_data/lib/repositories/round_group_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/round_groups_table.dart`](../../../packages/soar_score_data/lib/schema/tables/round_groups_table.dart)

@@ -57,3 +57,11 @@ Created when the re-flight is proposed (awarded pilots) or when the pool and dra
 - Every response, decline, manual director override, and notification outcome is recorded and audited
 - Offers, responses, and notifications are optional in the first release; the columns default to `NotRequired`
 - Pending notifications are delivered when connectivity returns
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/matrix/re_flight_participant.dart`](../../../packages/soar_score_core/lib/models/matrix/re_flight_participant.dart)
+- [`packages/soar_score_core/lib/repositories/re_flight_participant_repository.dart`](../../../packages/soar_score_core/lib/repositories/re_flight_participant_repository.dart)
+- [`packages/soar_score_core/test/models/matrix/re_flight_participant_test.dart`](../../../packages/soar_score_core/test/models/matrix/re_flight_participant_test.dart)
+- [`packages/soar_score_data/lib/repositories/re_flight_participant_repository.dart`](../../../packages/soar_score_data/lib/repositories/re_flight_participant_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/re_flight_participants_table.dart`](../../../packages/soar_score_data/lib/schema/tables/re_flight_participants_table.dart)

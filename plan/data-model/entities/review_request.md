@@ -66,3 +66,12 @@ Submitted | UnderReview -> Superseded (if an official edits the score or marks i
 - `base_score_revision` supports optimistic locking on the score
 - If a score is superseded, its pending reviews are also superseded
 - Approved reviews create a score revision through separate audit entries
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/scores/review_request.dart`](../../../packages/soar_score_core/lib/models/scores/review_request.dart)
+- [`packages/soar_score_core/lib/repositories/review_request_repository.dart`](../../../packages/soar_score_core/lib/repositories/review_request_repository.dart)
+- [`packages/soar_score_core/test/models/scores/review_request_test.dart`](../../../packages/soar_score_core/test/models/scores/review_request_test.dart)
+- [`packages/soar_score_data/lib/repositories/review_request_repository.dart`](../../../packages/soar_score_data/lib/repositories/review_request_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/review_requests_table.dart`](../../../packages/soar_score_data/lib/schema/tables/review_requests_table.dart)
+- [`packages/soar_score_data/test/repositories/review_request_repository_test.dart`](../../../packages/soar_score_data/test/repositories/review_request_repository_test.dart)

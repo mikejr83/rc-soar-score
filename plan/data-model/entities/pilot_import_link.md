@@ -16,3 +16,11 @@
 | `revision`                 | Revision used for synchronization and stale-write detection.                                      |
 
 The link is director-scoped and travels through the director synchronization stream. Participant deletion removes active links through the synchronized unit of work. One installation manages a director's links (the first to write one); the service refuses link writes from any other installation with `not_link_manager`, queued writes included. A disagreement that already exists is a `ConflictRecord` (`unique_violation`) the director decides in Account sync, replaced whenever either link changes, so a decision always refers to the comparison that was shown; a link whose participant was deleted is refused or removed. Historical import provenance remains separate. Distinguishing a transferred database from an independent database on another computer is deferred.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/imports/pilot_import_link.dart`](../../../packages/soar_score_core/lib/models/imports/pilot_import_link.dart)
+- [`packages/soar_score_core/lib/repositories/pilot_import_link_repository.dart`](../../../packages/soar_score_core/lib/repositories/pilot_import_link_repository.dart)
+- [`packages/soar_score_data/lib/repositories/pilot_import_link_repository.dart`](../../../packages/soar_score_data/lib/repositories/pilot_import_link_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/pilot_import_links_table.dart`](../../../packages/soar_score_data/lib/schema/tables/pilot_import_links_table.dart)
+- [`packages/soar_score_data/test/repositories/pilot_import_link_repository_test.dart`](../../../packages/soar_score_data/test/repositories/pilot_import_link_repository_test.dart)

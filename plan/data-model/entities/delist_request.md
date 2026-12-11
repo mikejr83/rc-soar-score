@@ -63,3 +63,11 @@ pending -> approved | denied | withdrawn
 - Creation, withdrawal, and every decision record an AuditEvent tied to the publication (`publication_id`), which survives deletion of the contest
 - The decision is immutable once made
 - Not synced
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/publication/delist_request.dart`](../../../packages/soar_score_core/lib/models/publication/delist_request.dart)
+- [`packages/soar_score_core/lib/repositories/delist_request_repository.dart`](../../../packages/soar_score_core/lib/repositories/delist_request_repository.dart)
+- [`packages/soar_score_core/test/models/publication/delist_request_test.dart`](../../../packages/soar_score_core/test/models/publication/delist_request_test.dart)
+- [`packages/soar_score_data/lib/repositories/delist_request_repository.dart`](../../../packages/soar_score_data/lib/repositories/delist_request_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/delist_requests_table.dart`](../../../packages/soar_score_data/lib/schema/tables/delist_requests_table.dart)

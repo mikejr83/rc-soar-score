@@ -77,3 +77,11 @@
 - Every creation records an AuditEvent with the actor, authority, and reason. For a move, the source row holds the previous group, lane, and round slot, and a reset also records the score revision that was cleared
 - Offline moves that collide on a lane are resolved through the standard conflict process, since the unique constraint rejects the second write
 - Placeholders are created in the transaction that finalizes the matrix revision (`Original` rows) or that creates the row (`Moved`, `Reflight`), so a finalized current assignment always has exactly one
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/matrix/matrix_assignment.dart`](../../../packages/soar_score_core/lib/models/matrix/matrix_assignment.dart)
+- [`packages/soar_score_core/lib/repositories/matrix_assignment_repository.dart`](../../../packages/soar_score_core/lib/repositories/matrix_assignment_repository.dart)
+- [`packages/soar_score_core/test/models/matrix/matrix_assignment_test.dart`](../../../packages/soar_score_core/test/models/matrix/matrix_assignment_test.dart)
+- [`packages/soar_score_data/lib/repositories/matrix_assignment_repository.dart`](../../../packages/soar_score_data/lib/repositories/matrix_assignment_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/matrix_assignments_table.dart`](../../../packages/soar_score_data/lib/schema/tables/matrix_assignments_table.dart)

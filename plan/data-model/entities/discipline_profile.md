@@ -59,3 +59,12 @@ Drafted -> Published -> (optional) superseded by new version
 - Published profiles are immutable; no mutation idempotency concerns.
 - A new version creates a new profile entity; old versions are unchanged.
 - All profile transitions (Published, superseded) record profile type, version, author, and server timestamp.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/discipline/discipline_profile.dart`](../../../packages/soar_score_core/lib/models/discipline/discipline_profile.dart)
+- [`packages/soar_score_core/lib/repositories/discipline_profile_repository.dart`](../../../packages/soar_score_core/lib/repositories/discipline_profile_repository.dart)
+- [`packages/soar_score_core/test/models/discipline/discipline_profile_test.dart`](../../../packages/soar_score_core/test/models/discipline/discipline_profile_test.dart)
+- [`packages/soar_score_data/lib/repositories/discipline_profile_repository.dart`](../../../packages/soar_score_data/lib/repositories/discipline_profile_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/discipline_profiles_table.dart`](../../../packages/soar_score_data/lib/schema/tables/discipline_profiles_table.dart)
+- [`packages/soar_score_data/test/repositories/discipline_profile_repository_test.dart`](../../../packages/soar_score_data/test/repositories/discipline_profile_repository_test.dart)

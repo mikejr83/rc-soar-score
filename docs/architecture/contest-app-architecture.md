@@ -1,15 +1,15 @@
 # Contest App Architecture
 
 This document records implementation-level architecture and behavior for
-`apps/soar_score_contest`. It complements the route index in
-`page-map.md`; it is not a replacement for the business and architecture
-requirements under `./plan`.
+[`apps/soar_score_contest`](../../apps/soar_score_contest/README.md). It complements the route index in
+[page-map.md](page-map.md); it is not a replacement for the business and architecture
+requirements under [`plan/`](../../plan/INDEX.md).
 
 Use this document when investigating contest-app navigation, page behavior,
 shared widgets, services, reports, participants, workspace behavior, or sync.
 
 The score domain lifecycle and its transactional invariants are documented in
-`scoring-lifecycle.md`.
+[scoring-lifecycle.md](scoring-lifecycle.md).
 
 ## Detailed Page and Component Notes
 

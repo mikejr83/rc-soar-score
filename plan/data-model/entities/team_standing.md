@@ -50,3 +50,10 @@ Recomputed by the calculator whenever a counted pilot's standing changes. Supers
 ## Audit and Synchronization
 
 - Written only by the calculator. Other clients receive team standings read-only, and they are never merged
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/results/team_standing.dart`](../../../packages/soar_score_core/lib/models/results/team_standing.dart)
+- [`packages/soar_score_core/lib/repositories/team_standing_repository.dart`](../../../packages/soar_score_core/lib/repositories/team_standing_repository.dart)
+- [`packages/soar_score_data/lib/repositories/team_standing_repository.dart`](../../../packages/soar_score_data/lib/repositories/team_standing_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/team_standings_table.dart`](../../../packages/soar_score_data/lib/schema/tables/team_standings_table.dart)

@@ -32,6 +32,14 @@ Prompts handed to a design tool to produce visual designs, kept in [`briefs/`](b
 - [`briefs/scoring.md`](briefs/scoring.md) - Design prompt for the scoring screen (official score entry for one group).
 - [`briefs/workspace.md`](briefs/workspace.md) - Design prompt for the contest workspace (overview, next step, progress, and contest controls).
 
+## Design analysis
+
+Point-in-time implementation analyses (October 2026) mapping workspace brief sections to the codebase:
+
+- [`design-analysis/ContestControlsAnalysis.md`](design-analysis/ContestControlsAnalysis.md) - Contest controls (state actions) analysis.
+- [`design-analysis/ProgressWidgetAnalysis.md`](design-analysis/ProgressWidgetAnalysis.md) - Progress widget analysis.
+- [`design-analysis/SetupChecklistAnalysis.md`](design-analysis/SetupChecklistAnalysis.md) - Setup checklist analysis.
+
 ## Technology and visual rules
 
 The application should be built to Material 3 standards.

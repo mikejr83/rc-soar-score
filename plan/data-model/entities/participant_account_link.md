@@ -52,3 +52,10 @@
 - Creating, confirming, and ending a link are recorded in application logs and, where they affect a publication, as publication events
 - Creating a link is idempotent for the same (`participant_profile_id`, `account_id`) pair
 - Not synced. The installation learns only what it needs through the directory pull
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/accounts/participant_account_link.dart`](../../../packages/soar_score_core/lib/models/accounts/participant_account_link.dart)
+- [`packages/soar_score_core/lib/repositories/participant_account_link_repository.dart`](../../../packages/soar_score_core/lib/repositories/participant_account_link_repository.dart)
+- [`packages/soar_score_data/lib/repositories/participant_account_link_repository.dart`](../../../packages/soar_score_data/lib/repositories/participant_account_link_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/participant_account_links_table.dart`](../../../packages/soar_score_data/lib/schema/tables/participant_account_links_table.dart)
