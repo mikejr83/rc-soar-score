@@ -17,5 +17,9 @@ abstract final class SyncCapabilities {
   /// Adopts a stored participant submission as the official score, guarded by
   /// its source and score revision (version 1).
   static const String promoteScore = 'promote_score';
+
+  /// Clears an entered score on a synchronized installation: the service
+  /// resets the assignment in place, retaining attempts and official versions,
+  /// guarded by its score revision (version 1).
   static const String discardScore = 'discard_score';
 }
