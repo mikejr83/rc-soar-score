@@ -903,6 +903,7 @@ class InvitationService {
       participation: checked.participation,
       contest: checked.contest,
       readOnly: checked.readOnly,
+      signedIn: !isGuest,
     );
   }
 

@@ -127,6 +127,36 @@ void main() {
     },
   );
 
+  test(
+    'the review state GETs and a review request POSTs, with a pilot',
+    () async {
+      final client = clientFor((request) => fixture('review_state'));
+      final state = await client.participantReview(3, flight: 2);
+      expect(seen.method, 'GET');
+      expect(seen.url.path, '/api/v1/self-scoring/rounds/3/review');
+      expect(seen.url.queryParameters, {'flight': '2'});
+      expect(state.available, isTrue);
+      expect(state.scoreRevision, 1);
+
+      final pilot = Id.create();
+      final answering = clientFor((request) => fixture('review_response', 201));
+      final done = await answering.requestParticipantReview(
+        3,
+        RequestParticipantReviewRequest.fromJson(
+          jsonDecode(_fixture('review_request')) as Map<String, dynamic>,
+        ),
+        pilotId: pilot,
+      );
+      expect(seen.method, 'POST');
+      expect(
+        seen.url.path,
+        '/api/v1/self-scoring/pilots/${pilot.value}/rounds/3/review',
+      );
+      expect(jsonDecode(seen.body)['client_mutation_id'], 'review-8b21f0');
+      expect(done.review.status, ParticipantReviewStatus.submitted);
+    },
+  );
+
   test('a cookie session has no token in the body', () async {
     final client = clientFor(
       (_) => fixture('resolve_invitation_response_cookie'),

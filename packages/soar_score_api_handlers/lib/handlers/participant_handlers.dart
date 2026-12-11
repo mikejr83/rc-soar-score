@@ -15,6 +15,7 @@ import '../middleware/request_limits.dart';
 import 'health_handler.dart';
 import 'invitation_handlers.dart' show defaultSelfScoringBaseUrl;
 import 'participant_retirement_handlers.dart';
+import 'participant_review_handlers.dart';
 import 'participant_score_handlers.dart';
 import 'participant_results_views.dart';
 import 'participant_team_views.dart';
@@ -260,6 +261,7 @@ Handler buildParticipantHandler(
     });
 
   addParticipantScoreRoutes(session, repository, clock: clock);
+  addParticipantReviewRoutes(session, repository, clock: clock);
   addParticipantRetirementRoutes(
     session,
     repository,

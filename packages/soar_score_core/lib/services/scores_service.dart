@@ -7,6 +7,7 @@ import '../enums/admin_lock.dart';
 import '../enums/audit_action.dart';
 import '../enums/audit_outcome.dart';
 import '../enums/review_request_state.dart';
+import '../enums/review_requester_kind.dart';
 import '../enums/round_status.dart';
 import '../enums/authority.dart';
 import '../enums/discipline_type.dart';
@@ -44,6 +45,7 @@ import 'calculated_flight.dart';
 import 'contest_scores.dart';
 import 'invitations/participant_access.dart';
 import 'participant_flights.dart';
+import 'participant_review.dart';
 import 'participant_submission.dart';
 import 'landing_bonus.dart';
 import 'results_service.dart';
@@ -57,6 +59,7 @@ part 'scores_service_automatic.dart';
 part 'scores_service_bulk.dart';
 part 'scores_service_participant.dart';
 part 'scores_service_promotion.dart';
+part 'scores_service_review.dart';
 
 final _logger = Logger('ScoresService');
 

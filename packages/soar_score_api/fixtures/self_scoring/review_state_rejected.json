@@ -1,0 +1,26 @@
+{
+  "round": 3,
+  "score_revision": 2,
+  "components": {
+    "time_flown": 540,
+    "launch_height": 45,
+    "landing": "good_50"
+  },
+  "available": false,
+  "unavailable_code": "review_closed",
+  "review": {
+    "id": "0194f3a2-7b1c-7d0e-9a4b-5c6d7e8f9a0b",
+    "status": "rejected",
+    "components": {
+      "time_flown": 545,
+      "launch_height": 45,
+      "landing": "good_50"
+    },
+    "message": "I misread my timer by five seconds.",
+    "base_score_revision": 1,
+    "requested_by": "helper",
+    "requested_at": "2026-12-11T15:20:00.000Z",
+    "decided_at": "2026-12-11T15:31:00.000Z",
+    "decision_message": "The flight log shows 540 seconds."
+  }
+}

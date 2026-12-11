@@ -44,6 +44,7 @@ import '../dto/participant_entry_dto.dart';
 import '../dto/participant_invitation_dto.dart';
 import '../dto/participant_overview_dto.dart';
 import '../dto/participant_retirement_dto.dart';
+import '../dto/participant_review_dto.dart';
 import '../dto/participant_results_dto.dart';
 import '../dto/participant_submit_dto.dart';
 import '../dto/participant_team_overview_dto.dart';
@@ -252,6 +253,46 @@ class ApiClient {
       response,
       uri,
       SubmitParticipantScoreResponse.fromJson,
+    );
+  }
+
+  /// `GET /api/v1/self-scoring/rounds/{round}/review` — where the review of
+  /// the pilot's flight in [round] stands and whether one can be requested.
+  /// [flight] names a re-flight; [pilotId] is the pilot a helper acts for.
+  Future<ParticipantReviewDto> participantReview(
+    int round, {
+    int? flight,
+    Id? pilotId,
+  }) async {
+    final base = _selfScoringBase(pilotId);
+    final uri = _resolve(
+      '$base/rounds/$round/review${flight == null ? '' : '?flight=$flight'}',
+    );
+    final response = await _send('GET', uri);
+    return _decode<ParticipantReviewDto>(
+      response,
+      uri,
+      ParticipantReviewDto.fromJson,
+    );
+  }
+
+  /// `POST /api/v1/self-scoring/rounds/{round}/review` — asks the director to
+  /// review the score of the pilot's flight in [round]. Repeating the same
+  /// `client_mutation_id` returns the first answer. A refusal is an
+  /// [ApiHttpError] (`review_requests_disabled`, `review_already_open`,
+  /// `review_closed`, `score_locked`, `score_changed`, `no_change`,
+  /// `validation_failed`, ...).
+  Future<RequestParticipantReviewResponse> requestParticipantReview(
+    int round,
+    RequestParticipantReviewRequest request, {
+    Id? pilotId,
+  }) async {
+    final uri = _resolve('${_selfScoringBase(pilotId)}/rounds/$round/review');
+    final response = await _send('POST', uri, body: request.toJson());
+    return _decode<RequestParticipantReviewResponse>(
+      response,
+      uri,
+      RequestParticipantReviewResponse.fromJson,
     );
   }
 

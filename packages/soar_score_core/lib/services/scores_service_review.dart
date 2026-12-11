@@ -1,0 +1,387 @@
+part of 'scores_service.dart';
+
+/// The longest explanation a participant can send with a review request.
+const int reviewMessageMaxLength = 500;
+
+/// The participant's side of score reviews: asking for a review of a score
+/// the pilot or a helper entered, and reading where it stands.
+///
+/// A request is a proposal beside the score; it changes no score. It moves
+/// the slot to `InReview`, which holds automatic acceptance of that one score
+/// until a director decides (a later step).
+class ReviewService {
+  ReviewService(
+    this.repository, {
+    DateTime Function()? clock,
+    Id Function()? newId,
+  }) : _scores = ScoresService(repository, clock: clock, newId: newId),
+       _clock = clock ?? DateTime.now,
+       _newId = newId ?? Id.create;
+
+  final Repository repository;
+  final ScoresService _scores;
+  final DateTime Function() _clock;
+  final Id Function() _newId;
+
+  /// Asks for a review of the score on the flight of [access] in [round].
+  ///
+  /// The pilot and the slot come from [access] and the current matrix, never
+  /// from the request. [baseScoreRevision] is the revision of the score the
+  /// participant saw; the proposal replaces the whole component set of that
+  /// score. A repeat of [clientMutationId] with the same proposal returns the
+  /// first answer ([ReviewRequestResult.replayed]); with another it is a
+  /// `mutation_conflict`.
+  ///
+  /// Throws a [ContestStateError] with `review_requests_disabled` (the
+  /// contest does not take reviews), `score_locked`, `group_locked`,
+  /// `round_locked` or `contest_locked`, `review_closed` (a director decided
+  /// the score), `review_not_available` (the flight has no score yet) or
+  /// `review_already_open`; and a [ParticipantSubmissionRefusal] for a proposal
+  /// with a rejected or invalid field (the cumulative penalty is never
+  /// accepted), one that changes no value (`no_change`), a score that moved
+  /// since it was read (`score_changed`) or a reused mutation id.
+  Future<ReviewRequestResult> request(
+    ParticipantAccess access,
+    int round, {
+    required String clientMutationId,
+    required int baseScoreRevision,
+    required Map<String, Object?> components,
+    String? message,
+    int? flight,
+  }) => repository.officialScoreRepository.withContestGate(
+    access.contestId,
+    () => _request(
+      access,
+      round,
+      clientMutationId: clientMutationId,
+      baseScoreRevision: baseScoreRevision,
+      components: components,
+      message: message,
+      flight: flight,
+    ),
+  );
+
+  /// Where the review of the flight of [access] in [round] stands: the latest
+  /// request on it and whether another can be made now. Reads only.
+  ///
+  /// Throws an [EntityNotFoundError] when the pilot has no flight in [round].
+  Future<ParticipantReviewState> state(
+    ParticipantAccess access,
+    int round, {
+    int? flight,
+  }) async {
+    if (!access.hasPilotSubject) {
+      throw ArgumentError('a helper session needs a pilot to act for');
+    }
+    final contest = await _scores._requireContest(access.contestId);
+    final context = await _scores._configuration(contest);
+    final found = await _find(access, contest, context, round, flight);
+    return ParticipantReviewState(
+      round: round,
+      scoreRevision: found.placeholder?.scoreRevision ?? 0,
+      components: found.current ?? const {},
+      unavailableCode: found.refusal?.code,
+      review: found.latest,
+    );
+  }
+
+  Future<ReviewRequestResult> _request(
+    ParticipantAccess access,
+    int round, {
+    required String clientMutationId,
+    required int baseScoreRevision,
+    required Map<String, Object?> components,
+    String? message,
+    int? flight,
+  }) async {
+    if (!access.hasPilotSubject) {
+      throw ArgumentError('a helper session needs a pilot to act for');
+    }
+    final text = _messageOf(message);
+    final contest = await _scores._requireContest(access.contestId);
+    final context = await _scores._configuration(contest);
+
+    // A repeat is answered before the current score is looked at: a decision
+    // or a lock since the first request must not turn an accepted request
+    // into a failure.
+    final earlier = await repository.reviewRequestRepository
+        .findByClientMutationId(contest.id, clientMutationId);
+    if (earlier != null) {
+      return _replay(access, round, earlier, components, text, flight);
+    }
+
+    final found = await _find(access, contest, context, round, flight);
+    final refusal = found.refusal;
+    if (refusal != null) throw refusal;
+    final placeholder = found.placeholder!;
+    if (placeholder.scoreRevision != baseScoreRevision) {
+      throw ParticipantSubmissionRefusal(
+        409,
+        'score_changed',
+        'the score changed since you opened it; reload it',
+      );
+    }
+
+    final fieldErrors = _scores._participantFieldErrors(context, components);
+    if (fieldErrors.isNotEmpty) {
+      throw ParticipantSubmissionRefusal(
+        400,
+        'validation_failed',
+        'the proposal has fields that are missing or not allowed',
+        fieldErrors: fieldErrors,
+      );
+    }
+    try {
+      await _scores._calculate(context, components);
+    } on ScoringValidationError catch (error) {
+      throw ParticipantSubmissionRefusal(
+        400,
+        'validation_failed',
+        'the proposal has fields that are missing or not allowed',
+        fieldErrors: _scores._issueFieldErrors(error.issues),
+      );
+    }
+    if (_scores._sameComponents(found.current!, components)) {
+      throw ParticipantSubmissionRefusal(
+        400,
+        'no_change',
+        'the proposal changes no value of the score',
+      );
+    }
+
+    final now = _clock();
+    final kind = access.signedIn
+        ? ReviewRequesterKind.account
+        : access.isHelper
+        ? ReviewRequesterKind.guestHelper
+        : ReviewRequesterKind.guestPilot;
+    final review = ReviewRequest(
+      id: _newId(),
+      contestId: contest.id,
+      scorePlaceholderId: placeholder.id,
+      proposedComponents: components,
+      participantMessage: text,
+      requesterId: access.guestAccountId,
+      requesterKind: kind,
+      invitationId: access.signedIn ? null : access.invitation.id,
+      clientMutationId: clientMutationId,
+      baseScoreRevision: placeholder.scoreRevision,
+      requestedAt: now,
+      state: ReviewRequestState.submitted,
+    );
+    final held = ScorePlaceholder(
+      id: placeholder.id,
+      contestId: placeholder.contestId,
+      contestParticipationId: placeholder.contestParticipationId,
+      assignmentId: placeholder.assignmentId,
+      state: ScorePlaceholderState.inReview,
+      scoreRevision: placeholder.scoreRevision,
+      currentAttemptId: placeholder.currentAttemptId,
+      lockedBy: placeholder.lockedBy,
+      lockedAt: placeholder.lockedAt,
+      reviewClosedScoreRevision: placeholder.reviewClosedScoreRevision,
+      revision: placeholder.revision,
+    );
+    final authority = ParticipantScoresService._authorityOf(access);
+    final metadata = MutationMetadata(
+      clientMutationId: clientMutationId,
+      authority: authority,
+      clientTime: now,
+      actorId: access.guestAccountId,
+    );
+    final pilot = access.participation.participantNumber;
+    final audit = AuditEvent(
+      id: _newId(),
+      entityType: review.entityType,
+      entityId: review.id,
+      contestId: contest.id,
+      action: AuditAction.scoreReview,
+      actorId: access.guestAccountId,
+      authority: authority,
+      baseRevision: 0,
+      resultingRevision: 1,
+      serverTimestamp: now,
+      clientTimestamp: now,
+      reason:
+          'review requested: ${pilot == null ? '' : 'pilot $pilot; '}'
+          'round $round; by ${reviewRequesterLabel(kind)}',
+      outcome: AuditOutcome.success,
+    );
+    try {
+      final stored = await repository.reviewRequestRepository.recordRequest(
+        review,
+        held,
+        audit: audit,
+        metadata: metadata,
+      );
+      return ReviewRequestResult(stored);
+    } on SyncConstraintError catch (error) {
+      if (error.kind != SyncConstraintKind.unique) rethrow;
+      // A concurrent request with the same id stored first: this one is a
+      // repeat of it. Otherwise another request holds the score.
+      final winner = await repository.reviewRequestRepository
+          .findByClientMutationId(contest.id, clientMutationId);
+      if (winner != null) {
+        return _replay(access, round, winner, components, text, flight);
+      }
+      throw _alreadyOpen();
+    } on StaleRevisionError {
+      // The score changed (a decision, a submission, another request) after
+      // it was read.
+      throw ParticipantSubmissionRefusal(
+        409,
+        'score_changed',
+        'the score changed since you opened it; reload it',
+      );
+    }
+  }
+
+  /// The first answer to [earlier]'s mutation id: it must be this pilot's own
+  /// request for [round] with the same proposal, else the id was reused.
+  Future<ReviewRequestResult> _replay(
+    ParticipantAccess access,
+    int round,
+    ReviewRequest earlier,
+    Map<String, Object?> components,
+    String? message,
+    int? flight,
+  ) async {
+    final placeholder = await repository.scorePlaceholderRepository.findById(
+      earlier.scorePlaceholderId,
+    );
+    final assignment = placeholder == null
+        ? null
+        : await repository.matrixAssignmentRepository.findById(
+            placeholder.assignmentId,
+          );
+    final scheduled = assignment == null
+        ? null
+        : await repository.roundRepository.findById(
+            assignment.scheduledRoundId,
+          );
+    if (placeholder == null ||
+        assignment == null ||
+        scheduled == null ||
+        earlier.contestId != access.contestId ||
+        placeholder.contestParticipationId != access.participationId ||
+        scheduled.ordinal != round ||
+        (flight != null && assignment.flightSequence != flight) ||
+        earlier.requesterId != access.guestAccountId ||
+        earlier.participantMessage != message ||
+        !_scores._sameComponents(earlier.proposedComponents, components)) {
+      throw ParticipantSubmissionRefusal(
+        409,
+        'mutation_conflict',
+        'this request id was already used for a different request',
+      );
+    }
+    return ReviewRequestResult(earlier, replayed: true);
+  }
+
+  /// The flight's slot with what a review of it starts from, the latest
+  /// request on it and the reason a new one is refused, if any.
+  Future<_ReviewTarget> _find(
+    ParticipantAccess access,
+    Contest contest,
+    _Configuration context,
+    int round,
+    int? flight,
+  ) async {
+    final _Slot slot;
+    try {
+      slot = await _scores._participantSlot(access, round, flight);
+    } on ContestStateError catch (error) {
+      return _ReviewTarget(refusal: error);
+    }
+    final placeholder = slot.placeholder;
+    final reviews = await repository.reviewRequestRepository
+        .listForScorePlaceholder(placeholder.id);
+    final official = await repository.officialScoreRepository
+        .currentForPlaceholder(placeholder.id);
+    final attempt = placeholder.currentAttemptId == null
+        ? null
+        : (await repository.scoreAttemptRepository.findByIds([
+            placeholder.currentAttemptId!,
+          ])).values.firstOrNull;
+    final current =
+        official != null && official.scoreRevision == placeholder.scoreRevision
+        ? official.components
+        : attempt?.rawComponents;
+    final latest = reviews.isEmpty ? null : reviews.last;
+
+    ContestStateError? refusal;
+    if (!context.revision.config.coreOptions.reviewRequestsEnabled) {
+      refusal = ContestStateError(
+        'review_requests_disabled',
+        'the director does not take score review requests in this contest',
+      );
+    } else if (placeholder.scoreRevision == 0 || current == null) {
+      refusal = ContestStateError(
+        'review_not_available',
+        'this flight has no score to review yet',
+      );
+    } else if (reviews.any((r) => r.isOpen) ||
+        placeholder.state == ScorePlaceholderState.inReview) {
+      refusal = _alreadyOpen();
+    } else if (placeholder.isLocked) {
+      refusal = ContestStateError(
+        'score_locked',
+        'this score is locked; ask the director',
+      );
+    } else if (placeholder.isReviewClosed(official)) {
+      refusal = ContestStateError(
+        'review_closed',
+        'the director has decided this score; it cannot be reviewed',
+      );
+    } else {
+      try {
+        _scores._requireScoringAllowed(contest);
+      } on ContestStateError catch (error) {
+        refusal = error;
+      }
+    }
+    return _ReviewTarget(
+      placeholder: placeholder,
+      current: current,
+      latest: latest,
+      refusal: refusal,
+    );
+  }
+
+  ContestStateError _alreadyOpen() => ContestStateError(
+    'review_already_open',
+    'a review of this score is already waiting for the director',
+  );
+
+  /// The message trimmed to null when blank. Throws a refusal for one over
+  /// [reviewMessageMaxLength] characters.
+  String? _messageOf(String? message) {
+    final text = message?.trim();
+    if (text == null || text.isEmpty) return null;
+    if (text.runes.length > reviewMessageMaxLength) {
+      throw ParticipantSubmissionRefusal(
+        400,
+        'validation_failed',
+        'the message is too long',
+        fieldErrors: const [SubmissionFieldError('message', 'out_of_range')],
+      );
+    }
+    return text;
+  }
+}
+
+class _ReviewTarget {
+  const _ReviewTarget({
+    this.placeholder,
+    this.current,
+    this.latest,
+    this.refusal,
+  });
+
+  final ScorePlaceholder? placeholder;
+
+  /// The components of the score that stands on the slot now.
+  final Map<String, Object?>? current;
+  final ReviewRequest? latest;
+  final ContestStateError? refusal;
+}

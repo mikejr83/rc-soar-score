@@ -38,6 +38,11 @@ void main() {
   _roundTrips('retirement_preview', ParticipantRetirementDto.fromJson);
   _roundTrips('retirement', ParticipantRetirementDto.fromJson);
   _roundTrips('retirement_no_entry', ParticipantRetirementDto.fromJson);
+  _roundTrips('review_request', RequestParticipantReviewRequest.fromJson);
+  _roundTrips('review_response', RequestParticipantReviewResponse.fromJson);
+  _roundTrips('review_state', ParticipantReviewDto.fromJson);
+  _roundTrips('review_state_rejected', ParticipantReviewDto.fromJson);
+  _roundTrips('error_review_already_open', ParticipantErrorDto.fromJson);
   _roundTrips('error_score_already_submitted', ParticipantErrorDto.fromJson);
   _roundTrips('error_validation_failed', ParticipantErrorDto.fromJson);
   _roundTrips('error_invalid_invitation', ParticipantErrorDto.fromJson);
