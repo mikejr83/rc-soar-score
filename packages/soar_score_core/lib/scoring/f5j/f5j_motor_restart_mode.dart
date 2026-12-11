@@ -12,7 +12,9 @@ enum F5jMotorRestartMode {
   /// it is not enforcement of the physical contest rule.
   notAllowed('not_allowed');
 
+  /// Creates a motor restart mode from its stored [json] value.
   const F5jMotorRestartMode(this.json);
 
+  /// The stored text in `plan/data-model/examples/disciplines/f5j.md`.
   final String json;
 }
