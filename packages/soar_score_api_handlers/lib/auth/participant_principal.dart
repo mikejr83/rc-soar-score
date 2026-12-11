@@ -16,11 +16,19 @@ const String participantPrincipalContextKey = 'soar_score.participant';
 class ParticipantPrincipal extends Equatable {
   const ParticipantPrincipal(this.access);
 
+  /// The invitation access this request acts through.
   final ParticipantAccess access;
 
+  /// The guest account that opened the invitation.
   Id get guestAccountId => access.guestAccountId;
+
+  /// The contest the participation is in.
   Id get contestId => access.contestId;
+
+  /// The participation this request acts through.
   Id get participationId => access.participationId;
+
+  /// The invitation the guest opened.
   Id get invitationId => access.invitation.id;
 
   /// The metadata for a score the guest submits: authority Participant (Helper
