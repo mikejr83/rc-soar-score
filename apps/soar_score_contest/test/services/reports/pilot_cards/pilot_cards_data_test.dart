@@ -215,6 +215,18 @@ void main() {
     expect(data.unavailableRounds, {1});
   });
 
+  test('a finalized re-flight with no counted flight prints no score', () {
+    // Fresh results select nothing while a later re-flight is pending.
+    final data = _cards(
+      status: ReFlightStatus.finalized,
+      scoredOriginal: true,
+      scoredReFlight: true,
+    );
+    expect(_rows(data, 1, prefill: true).first, (1, 'C', false));
+    expect(data.unavailableRounds, {1});
+    expect(_rows(data, 3, prefill: true), [(1, 'B', false), (2, 'A', false)]);
+  });
+
   test('a cancelled re-flight is ignored', () {
     expect(_rows(_cards(status: ReFlightStatus.cancelled), 1, prefill: false), [
       (1, 'A', false),

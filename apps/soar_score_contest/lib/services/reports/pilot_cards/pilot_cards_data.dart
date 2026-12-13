@@ -186,6 +186,9 @@ class PilotCardsData {
         final latest = list.last;
         blank.putIfAbsent(pilot, () => []).add(rowOf(round, latest));
         var source = latest;
+        // A finalized re-flight's pilot has a counted flight in fresh
+        // results; none means the results moved on (another re-flight was
+        // granted since the scores were read).
         var known = true;
         final reFlight = byReFlight[latest.reFlightId];
         final finalized = reFlight?.status == ReFlightStatus.finalized;
@@ -204,6 +207,8 @@ class PilotCardsData {
           // corrected: print only a score that is the one counted.
           final printed = slots[source.id]?.officialScore?.id;
           known = flight.scoreId == null || printed == flight.scoreId;
+        } else if (finalized) {
+          known = false;
         }
         var row = rowOf(round, source);
         if (finalized && (staleRounds.contains(round) || !known)) {
