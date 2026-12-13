@@ -157,7 +157,7 @@ void main() {
       status: ReFlightStatus.finalized,
       scoredOriginal: true,
       scoredReFlight: true,
-      counted: {key: (group: 3, sequence: 2)},
+      counted: {key: (group: 3, sequence: 2, scoreId: null)},
     );
     expect(_rows(reFlightCounts, 1, prefill: true).first, (1, 'C', true));
 
@@ -165,7 +165,7 @@ void main() {
       status: ReFlightStatus.finalized,
       scoredOriginal: true,
       scoredReFlight: true,
-      counted: {key: (group: 1, sequence: 1)},
+      counted: {key: (group: 1, sequence: 1, scoreId: null)},
     );
     expect(_rows(originalCounts, 1, prefill: true).first, (1, 'A', true));
     // A blank card still shows the re-flight group.
@@ -178,7 +178,9 @@ void main() {
       reFlightPilot: 2,
       scoredOriginal: true,
       scoredReFlight: true,
-      counted: {(1, participationId(2).value): (group: 1, sequence: 1)},
+      counted: {
+        (1, participationId(2).value): (group: 1, sequence: 1, scoreId: null),
+      },
     );
     expect(_rows(data, 2, prefill: true).first, (1, 'A', true));
   });
@@ -194,6 +196,23 @@ void main() {
     expect(data.unavailableRounds, {1});
     // A blank card is not affected.
     expect(_rows(data, 1, prefill: false).first, (1, 'C', true));
+  });
+
+  test('a counted flight from another score revision prints no score', () {
+    final data = _cards(
+      status: ReFlightStatus.finalized,
+      scoredOriginal: true,
+      scoredReFlight: true,
+      counted: {
+        (1, participationId(1).value): (
+          group: 1,
+          sequence: 1,
+          scoreId: Id.create(),
+        ),
+      },
+    );
+    expect(_rows(data, 1, prefill: true).first, (1, 'C', false));
+    expect(data.unavailableRounds, {1});
   });
 
   test('a cancelled re-flight is ignored', () {

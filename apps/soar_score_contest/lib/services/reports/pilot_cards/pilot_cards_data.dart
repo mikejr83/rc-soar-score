@@ -48,8 +48,9 @@ class CardRow {
 }
 
 /// The flight of a round the engine counted for a pilot: its group and the
-/// pilot's flight number in the round.
-typedef CountedFlight = ({int group, int sequence});
+/// pilot's flight number in the round, and the official score the result was
+/// calculated from.
+typedef CountedFlight = ({int group, int sequence, Id? scoreId});
 
 /// The counted flights read for the rounds with a finalized re-flight, and the
 /// rounds whose stored results are stale: a score was corrected and the
@@ -114,6 +115,7 @@ class PilotCardsData {
           counted[(ordinal, flight.participationId.value)] = (
             group: flight.group,
             sequence: flight.flightSequence,
+            scoreId: flight.result.officialScoreId,
           );
         }
       }
@@ -184,9 +186,11 @@ class PilotCardsData {
         final latest = list.last;
         blank.putIfAbsent(pilot, () => []).add(rowOf(round, latest));
         var source = latest;
+        var known = true;
         final reFlight = byReFlight[latest.reFlightId];
+        final finalized = reFlight?.status == ReFlightStatus.finalized;
         final flight = counted[(round, pilot)];
-        if (reFlight?.status == ReFlightStatus.finalized && flight != null) {
+        if (finalized && flight != null) {
           source =
               list
                   .where(
@@ -196,13 +200,20 @@ class PilotCardsData {
                   )
                   .firstOrNull ??
               latest;
+          // The result was calculated from a score that may since have been
+          // corrected: print only a score that is the one counted.
+          final printed = slots[source.id]?.officialScore?.id;
+          known = flight.scoreId == null || printed == flight.scoreId;
         }
         var row = rowOf(round, source);
-        if (reFlight?.status == ReFlightStatus.finalized &&
-            staleRounds.contains(round)) {
+        if (finalized && (staleRounds.contains(round) || !known)) {
           // Which flight counts is not known until the results are
           // recalculated: show the re-flight's group, with no score.
-          row = CardRow(round: round, group: row.group, lane: row.lane);
+          row = CardRow(
+            round: round,
+            group: rowOf(round, latest).group,
+            lane: latest.lane,
+          );
           unavailable.add(round);
         }
         scored.putIfAbsent(pilot, () => []).add(row);
