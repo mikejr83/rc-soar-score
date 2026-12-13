@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -253,6 +255,18 @@ void main() {
       expect(_rows(data, 1, prefill: true).first, (1, 'C', false));
     },
   );
+
+  test('a stalled round-results read gives up after the deadline', () async {
+    final client = ApiClient(
+      baseUrl: Uri.parse('http://localhost:8085'),
+      httpClient: MockClient((_) => Completer<http.Response>().future),
+    );
+    final counted = await PilotCardsData.loadCountedRounds(client, contestId, [
+      1,
+      2,
+    ], timeout: const Duration(milliseconds: 20));
+    expect(counted.staleRounds, {1, 2});
+  });
 
   test('a cancelled re-flight is ignored', () {
     expect(_rows(_cards(status: ReFlightStatus.cancelled), 1, prefill: false), [

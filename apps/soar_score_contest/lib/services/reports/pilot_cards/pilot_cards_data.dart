@@ -103,25 +103,30 @@ class PilotCardsData {
     ScoringPageData page,
   ) => loadCountedRounds(client, contestId, roundsToCount(page));
 
-  /// Reads the counted flights of [rounds]. A round whose results cannot be
-  /// read counts as unavailable like a stale one, so the cards still print:
-  /// blank, and with the scores of the other rounds.
+  /// Reads the counted flights of [rounds], all at once. A round whose
+  /// results cannot be read, or not within [timeout], counts as unavailable
+  /// like a stale one, so a slow or failing read never holds the cards back:
+  /// they print blank, and with the scores of the other rounds.
   static Future<CountedFlights> loadCountedRounds(
     ApiClient client,
     Id contestId,
-    List<int> rounds,
-  ) async {
+    List<int> rounds, {
+    Duration timeout = const Duration(seconds: 10),
+  }) async {
     final counted = <(int, String), CountedFlight>{};
     final stale = <int>{};
-    for (final ordinal in rounds) {
-      final RoundResults results;
-      try {
-        results = await client.roundResults(contestId, ordinal);
-      } on Object {
-        stale.add(ordinal);
-        continue;
-      }
-      if (results.isStale) {
+    final read = await Future.wait([
+      for (final ordinal in rounds)
+        client
+            .roundResults(contestId, ordinal)
+            .timeout(timeout)
+            .then<RoundResults?>((results) => results)
+            .catchError((Object _) => null),
+    ]);
+    for (var i = 0; i < rounds.length; i++) {
+      final ordinal = rounds[i];
+      final results = read[i];
+      if (results == null || results.isStale) {
         stale.add(ordinal);
         continue;
       }
