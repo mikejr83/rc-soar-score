@@ -101,11 +101,26 @@ class PilotCardsData {
     ApiClient client,
     Id contestId,
     ScoringPageData page,
+  ) => loadCountedRounds(client, contestId, roundsToCount(page));
+
+  /// Reads the counted flights of [rounds]. A round whose results cannot be
+  /// read counts as unavailable like a stale one, so the cards still print:
+  /// blank, and with the scores of the other rounds.
+  static Future<CountedFlights> loadCountedRounds(
+    ApiClient client,
+    Id contestId,
+    List<int> rounds,
   ) async {
     final counted = <(int, String), CountedFlight>{};
     final stale = <int>{};
-    for (final ordinal in roundsToCount(page)) {
-      final results = await client.roundResults(contestId, ordinal);
+    for (final ordinal in rounds) {
+      final RoundResults results;
+      try {
+        results = await client.roundResults(contestId, ordinal);
+      } on Object {
+        stale.add(ordinal);
+        continue;
+      }
       if (results.isStale) {
         stale.add(ordinal);
         continue;

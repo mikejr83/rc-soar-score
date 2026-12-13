@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_contest/services/reports/pilot_cards/pilot_cards_data.dart';
 import 'package:soar_score_contest/services/reports/pilot_cards/pilot_invitations.dart';
@@ -226,6 +228,31 @@ void main() {
     expect(data.unavailableRounds, {1});
     expect(_rows(data, 3, prefill: true), [(1, 'B', false), (2, 'A', false)]);
   });
+
+  test(
+    'a round whose results cannot be read is unavailable, not fatal',
+    () async {
+      final client = ApiClient(
+        baseUrl: Uri.parse('http://localhost:8085'),
+        httpClient: MockClient((_) async => http.Response('{}', 500)),
+      );
+      final counted = await PilotCardsData.loadCountedRounds(
+        client,
+        contestId,
+        [1],
+      );
+      expect(counted.staleRounds, {1});
+      expect(counted.flights, isEmpty);
+      final data = _cards(
+        status: ReFlightStatus.finalized,
+        scoredOriginal: true,
+        scoredReFlight: true,
+        staleRounds: counted.staleRounds,
+      );
+      expect(_rows(data, 1, prefill: false).first, (1, 'C', true));
+      expect(_rows(data, 1, prefill: true).first, (1, 'C', false));
+    },
+  );
 
   test('a cancelled re-flight is ignored', () {
     expect(_rows(_cards(status: ReFlightStatus.cancelled), 1, prefill: false), [

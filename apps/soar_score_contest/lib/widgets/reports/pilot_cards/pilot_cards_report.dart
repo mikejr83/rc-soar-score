@@ -202,9 +202,10 @@ class PilotCardsReport extends DataReportDefinition<PilotCardsData> {
         icon: Icons.sync_problem,
         lead: 'Scores not printed for round ${affected.join(', ')}.',
         text:
-            'A re-flight counts there and the results are being recalculated, '
-            'so which flight counts is not known yet. Open the report again '
-            'in a moment; blank cards are not affected.',
+            'A re-flight counts there and which flight counts could not be '
+            'confirmed (the results are being recalculated or could not be '
+            'read). Open the report again in a moment; blank cards are not '
+            'affected.',
         key: const ValueKey('cards-banner-stale'),
       ),
     ];
