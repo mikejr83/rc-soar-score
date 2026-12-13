@@ -229,10 +229,16 @@ class OfficialScoreRepository extends DriftRepository
   Future<core.RecordedScore> _storeEntry(
     core.WriteContext context,
     core.RecordedScore entry,
-    core.MutationMetadata metadata,
+    core.MutationMetadata given,
   ) async {
     final score = entry.officialScore;
     final placeholder = entry.placeholder;
+    // A correction that closes reviews is one aggregate with them, so a pull
+    // never returns the corrected score with its review still open.
+    final metadata =
+        entry.supersededReviews.isEmpty || given.aggregateId != null
+        ? given
+        : given.inAggregate(core.Id.create());
     await context.append(entry.attempt, metadata: metadata);
     await context.append(score, metadata: metadata.forPart(score.id.value));
     final saved = await context.save(

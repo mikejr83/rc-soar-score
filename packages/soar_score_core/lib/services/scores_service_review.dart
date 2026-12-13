@@ -107,7 +107,15 @@ class ReviewService {
     final earlier = await repository.reviewRequestRepository
         .findByClientMutationId(contest.id, clientMutationId);
     if (earlier != null) {
-      return _replay(access, round, earlier, components, text, flight);
+      return _replay(
+        access,
+        round,
+        earlier,
+        baseScoreRevision,
+        components,
+        text,
+        flight,
+      );
     }
 
     final found = await _find(access, contest, context, round, flight);
@@ -222,7 +230,15 @@ class ReviewService {
       final winner = await repository.reviewRequestRepository
           .findByClientMutationId(contest.id, clientMutationId);
       if (winner != null) {
-        return _replay(access, round, winner, components, text, flight);
+        return _replay(
+          access,
+          round,
+          winner,
+          baseScoreRevision,
+          components,
+          text,
+          flight,
+        );
       }
       throw _alreadyOpen();
     } on StaleRevisionError {
@@ -237,11 +253,12 @@ class ReviewService {
   }
 
   /// The first answer to [earlier]'s mutation id: it must be this pilot's own
-  /// request for [round] with the same proposal, else the id was reused.
+  /// request for [round] with the same base revision and proposal, else the id was reused.
   Future<ReviewRequestResult> _replay(
     ParticipantAccess access,
     int round,
     ReviewRequest earlier,
+    int baseScoreRevision,
     Map<String, Object?> components,
     String? message,
     int? flight,
@@ -273,6 +290,7 @@ class ReviewService {
         (credited?.ordinal ?? scheduled.ordinal) != round ||
         (flight != null && assignment.flightSequence != flight) ||
         earlier.requesterId != access.guestAccountId ||
+        earlier.baseScoreRevision != baseScoreRevision ||
         earlier.participantMessage != message ||
         !_scores._sameComponents(earlier.proposedComponents, components)) {
       throw ParticipantSubmissionRefusal(

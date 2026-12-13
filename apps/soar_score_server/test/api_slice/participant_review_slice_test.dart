@@ -353,6 +353,15 @@ void _tests(SliceBackend backend) {
       expect(await reviewsOf(1, 1), hasLength(1));
     });
 
+    test('a reused key with another base revision is a conflict', () async {
+      await submit(1, 1);
+      await review(1);
+      final reused = await review(1, base: 2);
+      expect(reused.$1, 409);
+      expect(code(reused), 'mutation_conflict');
+      expect(await reviewsOf(1, 1), hasLength(1));
+    });
+
     test('refuses a second open request on the flight', () async {
       await submit(1, 1);
       await review(1);
@@ -801,6 +810,22 @@ void _tests(SliceBackend backend) {
         action: core.AuditAction.scoreReview,
       );
       expect(events, hasLength(2));
+
+      // The corrected score and the closed review share one sync aggregate,
+      // so a pull page never separates them.
+      final rows = await api.database
+          .customSelect(
+            'SELECT entity_type, aggregate_id FROM mutation_records '
+            "WHERE entity_type IN ('OfficialScore', 'ReviewRequest') "
+            "AND authority = 'Director'",
+          )
+          .get();
+      final byType = {
+        for (final row in rows)
+          row.read<String>('entity_type'): row.read<String?>('aggregate_id'),
+      };
+      expect(byType['OfficialScore'], isNotNull);
+      expect(byType['ReviewRequest'], byType['OfficialScore']);
     });
 
     test('a bulk director entry closes the open review', () async {
