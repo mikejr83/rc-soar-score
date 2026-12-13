@@ -363,6 +363,14 @@ class ReviewService {
         'scoring_closed',
         'the contest is closed to participant changes',
       );
+    } else if (access.participation.retiredAtRound != null) {
+      // The slot guard only looks at retirement as of the flight's own round;
+      // a pilot who retired from a later round takes no new review either.
+      // Their scores and reviews stay readable.
+      refusal = ContestStateError(
+        'pilot_retired',
+        'the pilot has retired, so no review can be requested',
+      );
     } else if (!context.revision.config.coreOptions.reviewRequestsEnabled) {
       refusal = ContestStateError(
         'review_requests_disabled',

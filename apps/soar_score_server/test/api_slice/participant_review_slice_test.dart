@@ -566,6 +566,46 @@ void _tests(SliceBackend backend) {
       },
     );
 
+    test(
+      'a retired pilot takes no new review but keeps what was accepted',
+      () async {
+        await open();
+        await submit(1, 1);
+        await submit(2, 1);
+        final first = await review(1);
+        expect(first.$1, 201);
+        // Both retire from round 2; round 1 is still a scored, eligible flight.
+        for (final pilot in [1, 2]) {
+          final retire = await call(
+            'POST',
+            '/retirement',
+            pilot,
+            body: {'client_mutation_id': 'retire-$pilot'},
+          );
+          expect(retire.$1, anyOf(200, 201), reason: '${retire.$2}');
+        }
+
+        final state = await call('GET', '/rounds/1/review', 2);
+        expect(state.$2['available'], isFalse);
+        expect(state.$2['unavailable_code'], 'pilot_retired');
+        expect(state.$2['components'], _score);
+        final answer = await review(1, session: 2, mutation: 'r-2');
+        expect(answer.$1, 409);
+        expect(code(answer), 'pilot_retired');
+        expect(await reviewsOf(1, 2), isEmpty);
+        expect(
+          (await placeholderOf(1, 2)).state,
+          core.ScorePlaceholderState.submitted,
+        );
+
+        // The request accepted before retiring stays readable and repeatable.
+        final again = await review(1);
+        expect(again.$1, 200);
+        final old = await call('GET', '/rounds/1/review', 1);
+        expect((old.$2['review']! as Map)['status'], 'submitted');
+      },
+    );
+
     test('a contest closed to participants refuses the request', () async {
       await open();
       await submit(1, 1);
