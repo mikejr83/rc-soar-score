@@ -16,6 +16,7 @@ import '../../../services/reports/viewer/page_setup.dart';
 import '../../../services/reports/viewer/report_spec.dart';
 import '../../../services/scoring/scoring_page_data.dart';
 import '../viewer/report_definition.dart';
+import '../viewer/viewer_banner.dart';
 import 'pilot_card_view.dart';
 import 'pilot_cards_controls.dart';
 import 'pilot_cards_dialogs.dart';
@@ -136,6 +137,11 @@ class PilotCardsReport extends DataReportDefinition<PilotCardsData> {
     } on Object {
       invitations = const PilotInvitations(loadFailed: true);
     }
+    final counted = await PilotCardsData.loadCounted(
+      request.client,
+      request.contestId,
+      page,
+    );
     return ReportLoaded(
       PilotCardsData.of(
         page: page.base,
@@ -143,11 +149,8 @@ class PilotCardsReport extends DataReportDefinition<PilotCardsData> {
         landings: page.landings,
         settings: page.settings,
         reFlights: page.reFlights,
-        counted: await PilotCardsData.loadCounted(
-          request.client,
-          request.contestId,
-          page,
-        ),
+        counted: counted.flights,
+        staleRounds: counted.staleRounds,
         invitations: PilotInvitationSession(
           source: invitationSource,
           client: request.publicationClient,
@@ -178,6 +181,34 @@ class PilotCardsReport extends DataReportDefinition<PilotCardsData> {
     subtitle: 'No cards to show',
     pages: const [SizedBox.shrink()],
   );
+
+  /// With the scores printed, a round whose counted flight is not known yet
+  /// prints no score; say so until the results are recalculated.
+  List<ReportBanner> _staleBanners(
+    PilotCardsData data,
+    List<int> rounds,
+    bool prefill,
+  ) {
+    final affected = [
+      for (final round in rounds)
+        if (data.unavailableRounds.contains(round)) round,
+    ];
+    if (!prefill || affected.isEmpty) {
+      return const [];
+    }
+    return [
+      ReportBanner(
+        kind: ViewerBannerKind.info,
+        icon: Icons.sync_problem,
+        lead: 'Scores not printed for round ${affected.join(', ')}.',
+        text:
+            'A re-flight counts there and the results are being recalculated, '
+            'so which flight counts is not known yet. Open the report again '
+            'in a moment; blank cards are not affected.',
+        key: const ValueKey('cards-banner-stale'),
+      ),
+    ];
+  }
 
   @override
   ReportDocument buildWith(ReportPageContext context, PilotCardsData data) {
@@ -296,13 +327,16 @@ class PilotCardsReport extends DataReportDefinition<PilotCardsData> {
       title: 'Pilot Scoring Cards - ${facts.contest.name}',
       subtitle: contestLine,
       pages: pages.isEmpty ? const [SizedBox.shrink()] : pages,
-      banners: invitationBanners(
-        l10n: context.l10n,
-        session: session,
-        selected: invitable,
-        missing: missing,
-        online: context.online,
-      ),
+      banners: [
+        ..._staleBanners(data, rounds, prefill),
+        ...invitationBanners(
+          l10n: context.l10n,
+          session: session,
+          selected: invitable,
+          missing: missing,
+          online: context.online,
+        ),
+      ],
       beforePrint: (buildContext) async {
         // Sent but not loaded back: the cards lack codes the invitations
         // already have. Printing now would offer to send them again.

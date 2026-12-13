@@ -21,6 +21,7 @@ PilotCardsData _cards({
   bool scoredOriginal = false,
   bool scoredReFlight = false,
   Map<(int, String), CountedFlight> counted = const {},
+  Set<int> staleRounds = const {},
   bool withReFlight = true,
   int reFlightPilot = 1,
 }) {
@@ -102,6 +103,7 @@ PilotCardsData _cards({
     ),
     reFlights: withReFlight ? [reFlight] : const [],
     counted: counted,
+    staleRounds: staleRounds,
   );
 }
 
@@ -179,6 +181,19 @@ void main() {
       counted: {(1, participationId(2).value): (group: 1, sequence: 1)},
     );
     expect(_rows(data, 2, prefill: true).first, (1, 'A', true));
+  });
+
+  test('stale results leave the scored row blank, not another flight', () {
+    final data = _cards(
+      status: ReFlightStatus.finalized,
+      scoredOriginal: true,
+      scoredReFlight: true,
+      staleRounds: {1},
+    );
+    expect(_rows(data, 1, prefill: true).first, (1, 'C', false));
+    expect(data.unavailableRounds, {1});
+    // A blank card is not affected.
+    expect(_rows(data, 1, prefill: false).first, (1, 'C', true));
   });
 
   test('a cancelled re-flight is ignored', () {

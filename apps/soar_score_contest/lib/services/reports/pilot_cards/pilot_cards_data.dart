@@ -51,6 +51,17 @@ class CardRow {
 /// pilot's flight number in the round.
 typedef CountedFlight = ({int group, int sequence});
 
+/// The counted flights read for the rounds with a finalized re-flight, and the
+/// rounds whose stored results are stale: a score was corrected and the
+/// recalculation has not stored its result yet, so which flight counts is not
+/// known for them.
+class CountedFlights {
+  const CountedFlights({this.flights = const {}, this.staleRounds = const {}});
+
+  final Map<(int, String), CountedFlight> flights;
+  final Set<int> staleRounds;
+}
+
 /// What the cards are built from: each pilot's drawn flights with the scores
 /// entered so far, and the invitations. Read once; the round range, pilots and
 /// options are applied to it without another read.
@@ -63,6 +74,7 @@ class PilotCardsData {
   PilotCardsData({
     required this.rowsByPilot,
     Map<String, List<CardRow>>? scoredRowsByPilot,
+    this.unavailableRounds = const {},
     required this.hasLanes,
     required this.motorRestart,
     required this.invitations,
@@ -84,14 +96,19 @@ class PilotCardsData {
 
   /// Reads the counted flight of each pilot in the rounds of
   /// [roundsToCount], from the results the engine stored.
-  static Future<Map<(int, String), CountedFlight>> loadCounted(
+  static Future<CountedFlights> loadCounted(
     ApiClient client,
     Id contestId,
     ScoringPageData page,
   ) async {
     final counted = <(int, String), CountedFlight>{};
+    final stale = <int>{};
     for (final ordinal in roundsToCount(page)) {
       final results = await client.roundResults(contestId, ordinal);
+      if (results.isStale) {
+        stale.add(ordinal);
+        continue;
+      }
       for (final flight in results.flights) {
         if (flight.result.isSelected) {
           counted[(ordinal, flight.participationId.value)] = (
@@ -101,13 +118,14 @@ class PilotCardsData {
         }
       }
     }
-    return counted;
+    return CountedFlights(flights: counted, staleRounds: stale);
   }
 
   /// Reads [page]'s current matrix with [scores]; [landings] turn a landing
   /// choice into its points. [counted] says which flight counts for a pilot
   /// in a round whose re-flight is finalized, by round ordinal and
-  /// participation id.
+  /// participation id; a round in [staleRounds] has no known counted flight,
+  /// so a card with the scores printed leaves its row blank.
   factory PilotCardsData.of({
     required MatrixPageData page,
     required ContestScores scores,
@@ -116,6 +134,7 @@ class PilotCardsData {
     required PilotInvitationSession invitations,
     List<ReFlight> reFlights = const [],
     Map<(int, String), CountedFlight> counted = const {},
+    Set<int> staleRounds = const {},
   }) {
     // A flight counts toward the round it is credited to, which is where a
     // re-flight flown in another round shows.
@@ -155,6 +174,7 @@ class PilotCardsData {
       lane: assignment.lane,
       score: scoreOf(slots[assignment.id], points),
     );
+    final unavailable = <int>{};
     final blank = <String, List<CardRow>>{};
     final scored = <String, List<CardRow>>{};
     for (final MapEntry(key: pilot, value: byRound) in flights.entries) {
@@ -177,7 +197,15 @@ class PilotCardsData {
                   .firstOrNull ??
               latest;
         }
-        scored.putIfAbsent(pilot, () => []).add(rowOf(round, source));
+        var row = rowOf(round, source);
+        if (reFlight?.status == ReFlightStatus.finalized &&
+            staleRounds.contains(round)) {
+          // Which flight counts is not known until the results are
+          // recalculated: show the re-flight's group, with no score.
+          row = CardRow(round: round, group: row.group, lane: row.lane);
+          unavailable.add(round);
+        }
+        scored.putIfAbsent(pilot, () => []).add(row);
       }
     }
     for (final list in [...blank.values, ...scored.values]) {
@@ -186,6 +214,7 @@ class PilotCardsData {
     return PilotCardsData(
       rowsByPilot: blank,
       scoredRowsByPilot: scored,
+      unavailableRounds: unavailable,
       hasLanes: lanes,
       motorRestart: settings.restartsAllowed,
       invitations: invitations,
@@ -195,6 +224,10 @@ class PilotCardsData {
   /// A pilot's rows by participation id, in round order, as a blank card
   /// shows them.
   final Map<String, List<CardRow>> rowsByPilot;
+
+  /// Rounds whose scored rows are left blank because the counted flight is
+  /// not known yet (stale results).
+  final Set<int> unavailableRounds;
 
   /// The same rows as a card with the scores printed shows them.
   final Map<String, List<CardRow>> scoredRowsByPilot;
