@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -266,6 +267,38 @@ void main() {
       2,
     ], timeout: const Duration(milliseconds: 20));
     expect(counted.staleRounds, {1, 2});
+  });
+
+  test('only the failed and the stalled rounds are unavailable', () async {
+    final late = Completer<http.Response>();
+    final client = ApiClient(
+      baseUrl: Uri.parse('http://localhost:8085'),
+      httpClient: MockClient((request) {
+        if (request.url.path.endsWith('/rounds/1')) {
+          return Future.value(
+            http.Response(
+              jsonEncode(RoundResults(ordinal: 1).toJson()),
+              200,
+              headers: const {'content-type': 'application/json'},
+            ),
+          );
+        }
+        if (request.url.path.endsWith('/rounds/2')) {
+          return Future.value(http.Response('{}', 500));
+        }
+        return late.future;
+      }),
+    );
+    final counted = await PilotCardsData.loadCountedRounds(client, contestId, [
+      1,
+      2,
+      3,
+    ], timeout: const Duration(milliseconds: 20));
+    expect(counted.staleRounds, {2, 3});
+    // A reply that arrives after the deadline changes nothing.
+    late.complete(http.Response('{}', 200));
+    await Future<void>.delayed(Duration.zero);
+    expect(counted.staleRounds, {2, 3});
   });
 
   test('a cancelled re-flight is ignored', () {
