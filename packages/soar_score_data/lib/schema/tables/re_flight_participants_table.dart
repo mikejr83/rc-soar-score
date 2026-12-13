@@ -15,20 +15,39 @@ class ReFlightParticipants extends Table {
   TextColumn get reFlightId => text().references(ReFlights, #id)();
   TextColumn get contestParticipationId =>
       text().references(ContestParticipations, #id)();
+  /// The participant's role, e.g. a flier or excluded.
   TextColumn get role =>
       text().check(role.isIn(reFlightParticipantRoleValues))();
+
+  /// Why the participant is excluded, when they are.
   TextColumn get excludedReason =>
       text().nullable().check(excludedReason.isIn(excludedReasonValues))();
+
+  /// The participant's position in a drawn group, or null.
   IntColumn get drawPosition => integer().nullable()();
+
+  /// The participant's response to the re-flight.
   TextColumn get response =>
       text().check(response.isIn(reFlightResponseValues))();
+
+  /// Who recorded the response, or null.
   TextColumn get respondedBy =>
       text().nullable().check(respondedBy.isIn(responseActorValues))();
+
+  /// The UTC instant the response was recorded, or null.
   TextColumn get respondedAt => text().nullable()();
+
+  /// Whether the participant has been notified.
   TextColumn get notificationState =>
       text().check(notificationState.isIn(notificationStateValues))();
+
+  /// The UTC instant the participant was notified, or null.
   TextColumn get notifiedAt => text().nullable()();
+
+  /// The UTC instant the participant acknowledged, or null.
   TextColumn get acknowledgedAt => text().nullable()();
+
+  /// The assignment the participant's re-flight flight is, or null.
   TextColumn get assignmentId =>
       text().nullable().references(MatrixAssignments, #id)();
   IntColumn get revision => integer().withDefault(const Constant(0))();

@@ -7,9 +7,16 @@ import 'landing_tables_table.dart';
 class LandingResults extends Table {
   TextColumn get id => text()();
   TextColumn get landingTableId => text().references(LandingTables, #id)();
+  /// The landing key, e.g. the distance band or landing type.
   TextColumn get entryKey => text()();
+
+  /// The text shown for the entry.
   TextColumn get displayValue => text()();
+
+  /// The points the landing is worth.
   IntColumn get pointValue => integer()();
+
+  /// The entry's position in the table, from 1.
   IntColumn get ordinalPosition => integer()();
 
   @override

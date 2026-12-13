@@ -7,14 +7,31 @@ import '../enum_values.dart';
 @DataClassName('TombstoneData')
 class Tombstones extends Table {
   TextColumn get id => text()();
+  /// The contest the deleted entity was in, when it was one.
   TextColumn get contestId => text().nullable()();
+
+  /// The account the deleted entity belonged to, when it was one.
   TextColumn get ownerAccountId => text().nullable()();
+
+  /// The kind of entity that was deleted.
   TextColumn get entityType => text()();
+
+  /// The entity that was deleted.
   TextColumn get entityId => text()();
+
+  /// The tombstone's status.
   TextColumn get status => text().check(status.isIn(tombstoneStatusValues))();
+
+  /// The UTC instant the entity was deleted.
   TextColumn get deletedAt => text()();
+
+  /// The UTC instant the last installation acknowledged the deletion, or null.
   TextColumn get acknowledgedAt => text().nullable()();
+
+  /// The UTC instant after which the tombstone may be purged, or null.
   TextColumn get purgeAfter => text().nullable()();
+
+  /// The reason the entity was deleted, when set.
   TextColumn get deletionReason => text().nullable()();
 
   @override

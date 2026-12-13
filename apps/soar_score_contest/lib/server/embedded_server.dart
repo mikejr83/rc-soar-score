@@ -19,8 +19,11 @@ import 'switchable_promotion_policy.dart';
 
 final _logger = Logger('EmbeddedServer');
 
+/// The name the API reports for the embedded (offline) server.
 const String embeddedServerName = 'soar_score_contest';
+/// The human-readable display name the API reports for the embedded server.
 const String embeddedServerDisplayName = 'Soar Score Contest (Offline)';
+/// The version the API reports for the embedded server.
 const String embeddedServerVersion = '0.1.0';
 
 /// An in-process instance of the Soar Score API served by the Windows build

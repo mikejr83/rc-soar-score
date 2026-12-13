@@ -14,7 +14,10 @@ class DelayedDrawRunner implements DrawRunner {
     this.delay = const Duration(seconds: 4),
   });
 
+  /// The runner that actually draws, after the delay.
   final DrawRunner inner;
+
+  /// How long each draw is held before it starts.
   final Duration delay;
 
   static const Duration _step = Duration(milliseconds: 100);

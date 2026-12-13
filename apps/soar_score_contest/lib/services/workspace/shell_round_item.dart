@@ -50,4 +50,6 @@ class ShellRoundItem extends Equatable {
   List<Object?> get props => [kind, round, total, group];
 }
 
+/// Whether a round in the shell's round list has started, is in progress or
+/// is finished.
 enum ShellRoundKind { notStarted, inProgress, finished }

@@ -210,8 +210,12 @@ abstract interface class SelfScoreRepository {
   /// sent.
   Future<void> endAccountLink(String linkId);
 
+  /// The team overview the session sees at [contestId]: the team its pilot is
+  /// on, marked `isYou`, which a helper reads for the team they act for.
   Future<TeamOverview> teamOverview(String contestId);
 
+  /// The overview of the pilot [pilotId] in [contestId]: the pilot's own
+  /// rounds, or a helper's view of the team pilot they act for.
   Future<PilotOverview> pilotOverview(String contestId, String pilotId);
 
   /// What the form for [round] needs. [flight] names a re-flight of the

@@ -52,6 +52,7 @@ class ScoreFieldDto {
   Map<String, dynamic> toJson() => _$ScoreFieldDtoToJson(this);
 }
 
+/// One selectable value of a score field, such as a landing choice.
 @JsonSerializable(
   checked: true,
   fieldRename: FieldRename.snake,

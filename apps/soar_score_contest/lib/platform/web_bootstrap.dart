@@ -132,6 +132,7 @@ class WebBootstrap extends AppBootstrap {
 /// `main.dart`'s conditional import).
 Future<AppBootstrap> start() => WebBootstrap.start();
 
+/// Quits the application; a no-op on web, which has no process to end.
 void quitApplication() {}
 
 /// The web build has no local database to build, so it shows no splash.

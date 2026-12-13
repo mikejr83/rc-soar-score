@@ -7,6 +7,9 @@ import '../public_site.dart';
 Future<bool> _openExternal(Uri uri) =>
     launchUrl(uri, mode: LaunchMode.externalApplication);
 
+/// Shown when the platform bootstrap fails before the app can start: the
+/// reason, a retry, and — on the native build, where there is a process to
+/// end — a link to support and a way to quit.
 class BootstrapFailurePage extends StatefulWidget {
   const BootstrapFailurePage({
     required this.error,

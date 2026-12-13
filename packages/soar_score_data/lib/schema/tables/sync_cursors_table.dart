@@ -7,12 +7,23 @@ import 'installations_table.dart';
 @DataClassName('SyncCursorData')
 class SyncCursors extends Table {
   TextColumn get id => text()();
+  /// The installation the cursor is for.
   TextColumn get installationId => text().references(Installations, #id)();
+
+  /// The contest the cursor is for, when it is one.
   TextColumn get contestId => text().nullable()();
+
+  /// The account the cursor is for, when it is one.
   TextColumn get ownerAccountId =>
       text().nullable().references(Accounts, #id)();
+
+  /// The sequence position the installation last synced to.
   IntColumn get lastSyncedSequence => integer()();
+
+  /// The UTC instant the cursor last synced, or null.
   TextColumn get lastSyncedAt => text().nullable()();
+
+  /// The UTC instant the cursor was last updated.
   TextColumn get updatedAt => text()();
 
   @override

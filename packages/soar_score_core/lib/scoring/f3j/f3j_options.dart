@@ -86,9 +86,14 @@ class F3jOptions extends Equatable {
     );
   }
 
+  /// Duration scoring: points per second, working time in seconds, and the
+  /// number of fractional-second digits recorded.
   final DurationRules duration;
+
+  /// How the flight feeds into the group score.
   final GroupScoreOptions groupScore;
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [duration, groupScore];
 }

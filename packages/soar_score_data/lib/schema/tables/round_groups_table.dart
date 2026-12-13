@@ -11,9 +11,16 @@ class RoundGroups extends Table {
   TextColumn get contestId =>
       text().references(Contests, #id, onDelete: KeyAction.cascade)();
   TextColumn get roundId => text().references(Rounds, #id)();
+  /// The group's number within the round, from 1.
   IntColumn get groupNumber => integer()();
+
+  /// The group's status, e.g. open or locked.
   TextColumn get status => text().check(status.isIn(groupStatusValues))();
+
+  /// The account holding the group lock, or null.
   TextColumn get lockedBy => text().nullable()();
+
+  /// The UTC instant the lock was taken, or null.
   TextColumn get lockedAt => text().nullable()();
   IntColumn get revision => integer().withDefault(const Constant(0))();
 

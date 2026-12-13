@@ -14,11 +14,22 @@ class OfficialScores extends Table {
   TextColumn get scorePlaceholderId =>
       text().references(ScorePlaceholders, #id)();
   TextColumn get scoreAttemptId => text().references(ScoreAttempts, #id)();
+  /// The official-score revision number, starting at 1.
   IntColumn get scoreRevision => integer()();
+
+  /// The JSON of the official score components, keyed like the discipline
+  /// profile.
   TextColumn get components => text()();
+
+  /// The UTC instant the official score was set.
   TextColumn get setAt => text()();
+
+  /// The account that set the score, or null when set automatically.
   TextColumn get setBy => text().nullable()();
+  /// The reason the official score was set.
   TextColumn get reason => text()();
+
+  /// Whether the score was selected `Manual`ly or `Automatic`ally.
   TextColumn get selectionOrigin => text()
       .withDefault(const Constant('Manual'))
       .check(selectionOrigin.isIn(selectionOriginValues))();

@@ -2,6 +2,8 @@ import 'package:equatable/equatable.dart';
 
 /// A pilot's selected score for one round, as input to the contest total.
 class RoundScore extends Equatable {
+  /// Builds one round's score; [round] must be at least 1 and point values
+  /// must not be negative.
   RoundScore({
     required this.round,
     required this.groupScore,
@@ -54,6 +56,7 @@ class RoundScore extends Equatable {
   /// An open review makes the total preliminary.
   final bool underReview;
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [
     round,

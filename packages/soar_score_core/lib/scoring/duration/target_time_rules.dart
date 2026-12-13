@@ -10,6 +10,8 @@ import 'time_precision.dart';
 /// scores as if the same number of seconds had been flown under it, so 602 s
 /// on a 600 s target scores like 598 s. The result never drops below zero.
 class TargetTimeRules extends Equatable {
+  /// Builds target-time rules; [targetTimeSeconds] must be positive,
+  /// [timeDecimals] 0 to 3, and [overflightLimitSeconds] non-negative.
   TargetTimeRules({
     this.pointsPerSecond = 1,
     required this.targetTimeSeconds,
@@ -33,7 +35,10 @@ class TargetTimeRules extends Equatable {
     }
   }
 
+  /// Points awarded for each second flown.
   final double pointsPerSecond;
+
+  /// The target time in seconds the task is flown to.
   final double targetTimeSeconds;
 
   /// Decimal places kept for a flown time, 0 to 3.
@@ -87,6 +92,7 @@ class TargetTimeRules extends Equatable {
     if (issues.isNotEmpty) throw ScoringValidationError(issues);
   }
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [
     pointsPerSecond,

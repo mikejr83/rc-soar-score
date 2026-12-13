@@ -6,8 +6,13 @@ import 'accounts_table.dart';
 @DataClassName('AccountPublicProfileData')
 class AccountPublicProfiles extends Table {
   TextColumn get id => text()();
+  /// The account the profile belongs to, or null.
   TextColumn get accountId => text().nullable().references(Accounts, #id)();
+
+  /// The profile's display name.
   TextColumn get displayName => text()();
+
+  /// The UTC instant the profile was created.
   TextColumn get createdAt => text()();
 
   @override

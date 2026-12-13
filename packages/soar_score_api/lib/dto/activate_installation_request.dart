@@ -20,6 +20,8 @@ class ActivateInstallationRequest {
       _$ActivateInstallationRequestFromJson(json);
 
   final Id installationId;
+  /// Why the installation is being given the authority: an [ActivationKind]
+  /// value.
   final ActivationKind kind;
 
   Map<String, dynamic> toJson() => _$ActivateInstallationRequestToJson(this);

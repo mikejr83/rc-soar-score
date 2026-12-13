@@ -11,17 +11,38 @@ class ReviewRequests extends Table {
   TextColumn get id => text()();
   TextColumn get contestId =>
       text().references(Contests, #id, onDelete: KeyAction.cascade)();
+  /// The score placeholder the request is for.
   TextColumn get scorePlaceholderId =>
       text().references(ScorePlaceholders, #id)();
+
+  /// The proposed score components as JSON.
   TextColumn get proposedComponents => text()();
+
+  /// The message the participant included, when set.
   TextColumn get participantMessage => text().nullable()();
+
+  /// The account that requested the review.
   TextColumn get requesterId => text()();
+
+  /// The score revision the request was based on.
   IntColumn get baseScoreRevision => integer()();
+
+  /// The UTC instant the request was made.
   TextColumn get requestedAt => text()();
+
+  /// The request's state, for example submitted or decided.
   TextColumn get state => text().check(state.isIn(reviewRequestStateValues))();
+
+  /// The account that decided the request, or null.
   TextColumn get decisionActorId => text().nullable()();
+
+  /// The UTC instant the decision was made, or null.
   TextColumn get decisionTime => text().nullable()();
+
+  /// The message on the decision, when set.
   TextColumn get decisionMessage => text().nullable()();
+
+  /// The attempt the request produced, when one does.
   TextColumn get resultingAttemptId =>
       text().nullable().references(ScoreAttempts, #id)();
   IntColumn get revision => integer().withDefault(const Constant(0))();

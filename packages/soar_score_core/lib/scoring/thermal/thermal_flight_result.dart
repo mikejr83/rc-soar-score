@@ -6,6 +6,8 @@ import 'thermal_zero_reason.dart';
 
 /// The calculated result of one Thermal Duration flight, with its audit values.
 class ThermalFlightResult extends Equatable {
+  /// Builds a Thermal flight result. All point values are in points;
+  /// [zeroReasons] is empty for an ordinary zero.
   ThermalFlightResult({
     required this.outcome,
     List<ThermalZeroReason> zeroReasons = const [],
@@ -49,6 +51,7 @@ class ThermalFlightResult extends Equatable {
     retired: retired,
   );
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [
     outcome,

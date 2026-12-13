@@ -16,8 +16,13 @@ abstract class DriftRepository {
     unitOfWork = DriftUnitOfWork(db, this.stores);
   }
 
+  /// The database the repository reads and writes through.
   final SoarScoreDatabase db;
+
+  /// The entity stores; shared when passed, otherwise built from [db].
   final EntityStores stores;
+
+  /// The unit of work, bound to [db] and [stores].
   late final core.UnitOfWork unitOfWork;
 
   /// The store of [entityType], as the entity class [T].

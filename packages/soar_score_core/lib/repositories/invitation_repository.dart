@@ -52,13 +52,13 @@ abstract interface class InvitationRepository {
   /// Every invitation of [contestId], oldest first by id.
   Future<List<Invitation>> listForContest(Id contestId);
 
-  /// Stores [invitation], replacing the stored one with the same id. The
-  /// database refuses a second active invitation for a participation, a
-  /// repeated revision, and a repeated client mutation id.
   /// When the latest invitation of each of [contestIds] was issued, in one
   /// read. A contest with no invitation is absent from the map.
   Future<Map<Id, DateTime>> latestIssuedAtForContests(Iterable<Id> contestIds);
 
+  /// Stores [invitation], replacing the stored one with the same id. The
+  /// database refuses a second active invitation for a participation, a
+  /// repeated revision, and a repeated client mutation id.
   Future<Invitation> save(Invitation invitation);
 
   /// Records that [invitationId] was opened by [newRedeemer] at [usedAt], when

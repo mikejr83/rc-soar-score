@@ -27,12 +27,14 @@ enum F5jSelectionReason {
 
 /// One flight a pilot flew for a round, after its own group's normalization.
 class F5jFlightCandidate {
+  /// Builds one flight candidate.
   const F5jFlightCandidate({
     required this.flightSequence,
     required this.groupScore,
     required this.claimed,
   });
 
+  /// The order the flight was flown, 1-based within the round.
   final int flightSequence;
 
   /// The normalized score in the flight's own group.

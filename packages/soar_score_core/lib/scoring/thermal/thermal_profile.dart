@@ -15,11 +15,14 @@ import 'thermal_zero_reason.dart';
 /// Field keys and option keys follow
 /// `plan/data-model/examples/disciplines/thermal.md`.
 class ThermalProfile extends ScoringProfile {
+  /// Creates the official Thermal Duration profile.
   ThermalProfile();
 
+  /// The discipline this profile implements.
   @override
   DisciplineType get discipline => DisciplineType.thermalDuration;
 
+  /// The Thermal Duration rules version implemented by this profile.
   @override
   int get rulesVersion => 1;
 
@@ -35,6 +38,8 @@ class ThermalProfile extends ScoringProfile {
     'decimal_places': 0,
   };
 
+  /// The score fields for a Thermal flight: time flown in seconds and a
+  /// whole-point flight penalty.
   @override
   final List<ScoringFieldDefinition> fields = List.unmodifiable([
     ScoringFieldDefinition(

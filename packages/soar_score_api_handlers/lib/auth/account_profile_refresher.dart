@@ -32,8 +32,13 @@ class AccountProfileRefresher {
   /// No account is asked more often than this, verified or not.
   static const minInterval = Duration(minutes: 10);
 
+  /// The account store.
   final AccountRepository accounts;
+
+  /// The source of the identity provider's profile.
   final UserProfileSource profiles;
+
+  /// How long a profile fetch may take.
   final Duration timeout;
   final DateTime Function() _now;
 

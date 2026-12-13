@@ -34,8 +34,13 @@ class AccountPrincipalResolver {
              now: now,
            );
 
+  /// The account store.
   final AccountRepository accounts;
+
+  /// The identity-to-account store.
   final AccountIdentityRepository identities;
+
+  /// The source of the identity provider's profile.
   final UserProfileSource profiles;
   final DateTime Function() _now;
   final AccountProfileRefresher _refresher;

@@ -6,10 +6,17 @@ import '../enum_values.dart';
 @DataClassName('LandingTableData')
 class LandingTables extends Table {
   TextColumn get id => text()();
+  /// The account that owns the table, or null for a built-in one.
   TextColumn get ownerAccountId => text().nullable()();
+
+  /// The table's name.
   TextColumn get name => text()();
+
+  /// The unit the table's inputs are in, e.g. meters.
   TextColumn get inputUnit =>
       text().check(inputUnit.isIn(landingInputUnitValues))();
+
+  /// The UTC instant the table was created.
   TextColumn get createdAt => text()();
 
   @override

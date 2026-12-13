@@ -11,6 +11,8 @@ enum CompletenessState {
   final String label;
 }
 
+/// How far a group or round is scored: its [state] and the counts of [total],
+/// [entered] and [official] flights.
 class Completeness {
   const Completeness._(this.state, this.total, this.entered, this.official);
 

@@ -5,6 +5,7 @@ import '../../enums/rounding_mode.dart';
 
 /// Contest options that shape the group score.
 class GroupScoreOptions extends Equatable {
+  /// Builds group score options; [decimalPlaces] must be 0 to 3.
   GroupScoreOptions({
     this.mode = GroupScoreMode.normalized,
     this.roundingMode = RoundingMode.round,
@@ -19,10 +20,16 @@ class GroupScoreOptions extends Equatable {
     }
   }
 
+  /// How the group score is computed for the discipline.
   final GroupScoreMode mode;
+
+  /// How the final group score is rounded.
   final RoundingMode roundingMode;
+
+  /// Decimal places kept on the final group score.
   final int decimalPlaces;
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [mode, roundingMode, decimalPlaces];
 }

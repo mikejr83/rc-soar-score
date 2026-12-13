@@ -35,6 +35,8 @@ abstract class AuditActorSource {
   String? get auditActorId;
 }
 
+/// Lets [auditActorId] be read from any [UiAccount]: the account's own [id]
+/// when the storage id is the audit actor id (native).
 extension UiAccountAuditActor on UiAccount {
   /// The id the audit trail records as this account's actor. For an account
   /// whose storage id is that id (native), [UiAccount.id].

@@ -76,8 +76,11 @@ class SectionStatus {
   ];
 }
 
+/// What a section's marks tell the director: errors, unsaved changes and
+/// settings the contest's state has fixed.
 enum SectionMarkKind { error, unsaved, fixed }
 
+/// One word-and-icon mark in a section's [SectionStatus.marks] row.
 class SectionMark {
   const SectionMark({
     required this.kind,

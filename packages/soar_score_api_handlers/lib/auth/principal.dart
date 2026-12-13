@@ -19,7 +19,10 @@ class Principal extends Equatable {
     this.alsoVisibleOwners = const {},
   });
 
+  /// The account the request acts as.
   final Id accountId;
+
+  /// The authority the request acts under, for example `director`.
   final Authority authority;
 
   /// Owners, besides [accountId], whose data the lists of the director's own

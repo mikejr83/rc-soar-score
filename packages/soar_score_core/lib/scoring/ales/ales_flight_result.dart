@@ -6,6 +6,8 @@ import 'ales_zero_reason.dart';
 
 /// The calculated result of one ALES flight, with its audit values.
 class AlesFlightResult extends Equatable {
+  /// Builds an ALES flight result. All point values are in points;
+  /// [zeroReasons] is empty for an ordinary zero.
   AlesFlightResult({
     required this.outcome,
     List<AlesZeroReason> zeroReasons = const [],
@@ -49,6 +51,7 @@ class AlesFlightResult extends Equatable {
     retired: retired,
   );
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [
     outcome,

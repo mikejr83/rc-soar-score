@@ -17,14 +17,20 @@ import 'f5j_zero_reason.dart';
 /// Field keys and option keys follow
 /// `plan/data-model/examples/disciplines/f5j.md`.
 class F5jProfile extends ScoringProfile {
+  /// Creates the official F5J profile.
   F5jProfile();
 
+  /// The discipline this profile implements.
   @override
   DisciplineType get discipline => DisciplineType.f5j;
 
+  /// The F5J rules version implemented by this profile.
   @override
   int get rulesVersion => 1;
 
+  /// Official F5J defaults: working time in seconds, points per second of
+  /// flight, reference launch height in meters, and the minor/major per-meter
+  /// height penalties.
   @override
   Map<String, Object?> get defaultOptions => const {
     'working_time': 600,
@@ -39,6 +45,8 @@ class F5jProfile extends ScoringProfile {
     'decimal_places': 1,
   };
 
+  /// The score fields for an F5J flight: time flown in seconds, launch
+  /// height in meters, and whole-point flight and cumulative penalties.
   @override
   final List<ScoringFieldDefinition> fields = List.unmodifiable([
     ScoringFieldDefinition(

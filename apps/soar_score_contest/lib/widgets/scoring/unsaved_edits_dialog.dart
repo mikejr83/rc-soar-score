@@ -5,6 +5,8 @@ import '../../l10n/app_localizations.dart';
 /// What the director chose when leaving a group with unsaved rows.
 enum UnsavedChoice { save, discard, stay }
 
+/// Asks the director to save, discard or stay when leaving a group with
+/// [rows] unsaved rows; with [closingApp], the wording is for closing the app.
 Future<UnsavedChoice> askUnsavedEdits(
   BuildContext context, {
   required int rows,
