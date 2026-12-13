@@ -18,6 +18,7 @@ import '../../repositories/already_stored_error.dart';
 import '../../repositories/mutation_metadata.dart';
 import '../../repositories/repository.dart';
 import '../../repositories/stale_revision_error.dart';
+import '../review_supersession.dart';
 import 'matrix_service.dart';
 import 'matrix_slot_rules.dart';
 
@@ -340,6 +341,19 @@ class AssignmentMoveService {
       resetScoreRevision: scored ? sourcePlaceholder.scoreRevision : null,
       createdAt: _clock(),
     );
+    // The move replaces the score an open review was made on.
+    final reviews = sourcePlaceholder == null
+        ? null
+        : await supersedeOpenReviews(
+            repository,
+            sourcePlaceholder,
+            actorId: actorId,
+            metadata: metadata,
+            now: moved.createdAt,
+            newId: _newId,
+            code: 'superseded_by_move',
+            detail: {'assignment_id': id.value},
+          );
     await repository.matrixAssignmentRepository.move(
       moved,
       placeholder: ScorePlaceholder(
@@ -350,6 +364,8 @@ class AssignmentMoveService {
       ),
       replaces: source.id,
       repointed: repointed,
+      supersededReviews: reviews?.superseded ?? const [],
+      audits: reviews?.audits ?? const [],
       metadata: metadata,
     );
     return MatrixService(repository).current(contestId);

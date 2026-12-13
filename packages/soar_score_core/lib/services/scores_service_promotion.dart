@@ -307,61 +307,19 @@ extension PromoteSubmissionService on ScoresService {
     required DateTime now,
     required Id sourceAttemptId,
     required Id officialScoreId,
-  }) async {
-    final superseded = <ReviewRequest>[];
-    final audits = <AuditEvent>[];
-    for (final review
-        in await repository.reviewRequestRepository.listForScorePlaceholder(
-          placeholder.id,
-        )) {
-      if (!review.isOpen) continue;
-      superseded.add(
-        ReviewRequest(
-          id: review.id,
-          contestId: review.contestId,
-          scorePlaceholderId: review.scorePlaceholderId,
-          proposedComponents: review.proposedComponents,
-          participantMessage: review.participantMessage,
-          requesterId: review.requesterId,
-          requesterKind: review.requesterKind,
-          invitationId: review.invitationId,
-          clientMutationId: review.clientMutationId,
-          baseScoreRevision: review.baseScoreRevision,
-          requestedAt: review.requestedAt,
-          state: ReviewRequestState.superseded,
-          decisionActorId: actorId,
-          decisionTime: now,
-          decisionMessage: supersededByOfficialSelectionReason,
-          revision: review.revision,
-        ),
-      );
-      audits.add(
-        AuditEvent(
-          id: _newId(),
-          entityType: review.entityType,
-          entityId: review.id,
-          contestId: placeholder.contestId,
-          action: AuditAction.scoreReview,
-          actorId: actorId,
-          authority: Authority.director,
-          installationId: metadata.sourceInstallationId,
-          device: metadata.sourceDevice,
-          baseRevision: review.revision,
-          resultingRevision: review.revision + 1,
-          serverTimestamp: now,
-          clientTimestamp: metadata.clientTime,
-          reason: jsonEncode({
-            'v': 1,
-            'code': supersededByOfficialSelectionReason,
-            'source_attempt_id': sourceAttemptId.value,
-            'official_score_id': officialScoreId.value,
-          }),
-          outcome: AuditOutcome.success,
-        ),
-      );
-    }
-    return (superseded: superseded, audits: audits);
-  }
+  }) => supersedeOpenReviews(
+    repository,
+    placeholder,
+    actorId: actorId,
+    metadata: metadata,
+    now: now,
+    newId: _newId,
+    code: supersededByOfficialSelectionReason,
+    detail: {
+      'source_attempt_id': sourceAttemptId.value,
+      'official_score_id': officialScoreId.value,
+    },
+  );
 
   /// A director's confirmation of an automatically accepted score: the
   /// request names the submission the contest already made official. Review

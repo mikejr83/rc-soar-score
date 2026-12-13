@@ -363,8 +363,12 @@ class ReviewService {
         'scoring_closed',
         'the contest is closed to participant changes',
       );
-    } else if (access.participation.retiredAtRound != null) {
-      // The slot guard only looks at retirement as of the flight's own round;
+    } else if ((await repository.contestParticipationRepository.findById(
+          access.participationId,
+        ))?.retiredAtRound !=
+        null) {
+      // Read under the gate, not from the access loaded before it. The slot
+      // guard only looks at retirement as of the flight's own round;
       // a pilot who retired from a later round takes no new review either.
       // Their scores and reviews stay readable.
       refusal = ContestStateError(

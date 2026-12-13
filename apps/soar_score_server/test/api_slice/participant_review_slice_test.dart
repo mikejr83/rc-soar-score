@@ -606,6 +606,38 @@ void _tests(SliceBackend backend) {
       },
     );
 
+    test('a retirement committed after the session was read still refuses', () async {
+      await open();
+      await submit(1, 1);
+      await submit(2, 1);
+      // Read the access before the pilot retires, as a request in flight does.
+      final stale = await service.authorize(tokens[2]!);
+      final retire = await call(
+        'POST',
+        '/retirement',
+        2,
+        body: {'client_mutation_id': 'retire-2'},
+      );
+      expect(retire.$1, anyOf(200, 201), reason: '${retire.$2}');
+      await expectLater(
+        core.ReviewService(repository).request(
+          stale,
+          1,
+          clientMutationId: 'stale-1',
+          baseScoreRevision: 1,
+          components: _score,
+        ),
+        throwsA(
+          isA<core.ContestStateError>().having(
+            (e) => e.code,
+            'code',
+            'pilot_retired',
+          ),
+        ),
+      );
+      expect(await reviewsOf(1, 2), isEmpty);
+    });
+
     test('a contest closed to participants refuses the request', () async {
       await open();
       await submit(1, 1);
@@ -1001,6 +1033,14 @@ void _tests(SliceBackend backend) {
     expect(
       (moved.$2['review']! as Map)['id'],
       (first.$2['review']! as Map)['id'],
+    );
+    // The move replaced the score the review was made on, so it is closed.
+    expect((moved.$2['review']! as Map)['status'], 'superseded');
+    expect(
+      (await repository.reviewRequestRepository.listForScorePlaceholder(
+        slot.id,
+      )).single.state,
+      core.ReviewRequestState.superseded,
     );
   });
 }

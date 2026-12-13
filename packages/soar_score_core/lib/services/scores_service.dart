@@ -54,6 +54,7 @@ import 'score_correction_audit.dart';
 import 'score_entry_result.dart';
 import 'score_history.dart';
 import 'reflight_claims.dart';
+import 'review_supersession.dart';
 import 'matrix/re_flight_service.dart';
 
 part 'scores_service_automatic.dart';
