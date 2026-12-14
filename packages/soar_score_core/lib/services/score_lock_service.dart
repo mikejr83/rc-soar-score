@@ -38,6 +38,8 @@ class LockOutcome extends Equatable {
     required this.changed,
     required this.groups,
     required this.scores,
+    required this.targetId,
+    required this.revision,
     this.dryRun = false,
   });
 
@@ -53,6 +55,8 @@ class LockOutcome extends Equatable {
     changed: json['changed']! as bool,
     groups: json['groups']! as int,
     scores: json['scores']! as int,
+    targetId: Id.parse(json['target_id']! as String),
+    revision: json['revision']! as int,
     dryRun: json['dry_run'] as bool? ?? false,
   );
 
@@ -71,6 +75,13 @@ class LockOutcome extends Equatable {
   final bool changed;
   final int groups;
   final int scores;
+
+  /// The round, group or placeholder the lock is on.
+  final Id targetId;
+
+  /// The target's `revision` after this request (as stored now for a dry run
+  /// or a request that changed nothing), to send as `expected_revision`.
+  final int revision;
   final bool dryRun;
 
   Map<String, Object?> toJson() => {
@@ -82,6 +93,8 @@ class LockOutcome extends Equatable {
     'changed': changed,
     'groups': groups,
     'scores': scores,
+    'target_id': targetId.value,
+    'revision': revision,
     'dry_run': dryRun,
   };
 
@@ -95,6 +108,8 @@ class LockOutcome extends Equatable {
     changed,
     groups,
     scores,
+    targetId,
+    revision,
     dryRun,
   ];
 }
@@ -218,6 +233,8 @@ class ScoreLockService {
           changed: changed,
           groups: groups.length,
           scores: slotsOf(groups.map((g) => g.groupNumber)),
+          targetId: round.id,
+          revision: changed && !dryRun ? round.revision + 1 : round.revision,
           dryRun: dryRun,
         );
         if (!changed || dryRun) return outcome;
@@ -275,6 +292,8 @@ class ScoreLockService {
           changed: changed,
           groups: 1,
           scores: slotsOf([group]),
+          targetId: stored.id,
+          revision: changed && !dryRun ? stored.revision + 1 : stored.revision,
           dryRun: dryRun,
         );
         if (!changed || dryRun) return outcome;
@@ -330,6 +349,10 @@ class ScoreLockService {
           changed: changed,
           groups: 1,
           scores: 1,
+          targetId: placeholder.id,
+          revision: changed && !dryRun
+              ? placeholder.revision + 1
+              : placeholder.revision,
           dryRun: dryRun,
         );
         if (!changed || dryRun) return outcome;

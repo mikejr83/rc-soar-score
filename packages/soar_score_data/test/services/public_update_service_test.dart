@@ -216,6 +216,92 @@ void _tests(Backend backend) {
       },
     );
 
+    Future<void> completeContest() async {
+      final contests = ContestsService(repository);
+      final running = await contests.getContest(contestId);
+      await contests.applyAction(
+        contestId,
+        core.ContestAction.complete,
+        baseRevision: running.revision,
+        metadata: metadata('complete'),
+      );
+    }
+
+    /// A director's correction through a lock or after completion.
+    Future<PublishResult?> correct(
+      MatrixSlot slot,
+      int seconds, {
+      required int base,
+      required String mutation,
+    }) async {
+      await ScoresService(repository, clock: () => now).enterOfficialScore(
+        contestId,
+        slot.assignmentId,
+        clientMutationId: mutation,
+        baseScoreRevision: base,
+        components: {
+          'time_flown': seconds,
+          'launch_height': 200,
+          'landing': 'points_50',
+        },
+        reason: 'late protest',
+        correctLocked: true,
+        actorId: actor,
+        metadata: metadata('correct'),
+      );
+      await results.recalculate(contestId);
+      now = now.add(const Duration(minutes: 1));
+      return updates.afterScoreEntry(
+        contestId,
+        assignmentId: slot.assignmentId,
+        entryMutationId: mutation,
+      );
+    }
+
+    test('RoundCompletion publishes a correction after completion even in an '
+        'incomplete round', () async {
+      await publishFirst();
+      await enter(round1.first, 500);
+      expect(await projections(), hasLength(1));
+      await completeContest();
+
+      final corrected = await correct(
+        round1.first,
+        590,
+        base: 1,
+        mutation: 'fix-1',
+      );
+
+      expect(corrected, isNotNull);
+      expect(corrected!.view.current!.projectionRevision, 2);
+      // The same mutation again publishes nothing new.
+      final again = await updates.afterScoreEntry(
+        contestId,
+        assignmentId: round1.first.assignmentId,
+        entryMutationId: 'fix-1',
+      );
+      expect(again!.created, isFalse);
+      expect(await projections(), hasLength(2));
+    });
+
+    test('RoundCompletion still waits in a running contest, and Manual '
+        'needs an explicit publish after completion', () async {
+      await publishFirst();
+      await enter(round1.first, 500);
+      // Running, round 1 incomplete: a correction waits.
+      expect(
+        await correct(round1.first, 590, base: 1, mutation: 'fix-run'),
+        isNull,
+      );
+      await useMode(core.PublicUpdateMode.manual);
+      await completeContest();
+      expect(
+        await correct(round1.first, 595, base: 2, mutation: 'fix-manual'),
+        isNull,
+      );
+      expect(await projections(), hasLength(1));
+    });
+
     test('Manual never publishes after an entry', () async {
       await useMode(core.PublicUpdateMode.manual);
       await publishFirst();

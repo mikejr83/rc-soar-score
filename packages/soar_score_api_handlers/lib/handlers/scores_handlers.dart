@@ -14,6 +14,23 @@ import 'package:soar_score_core/soar_score_core.dart';
 
 final _logger = Logger('Scores');
 
+/// The publish key of an unlock: the same for a repeat of a request that
+/// changed nothing since, new once an acceptance made scores official.
+Future<String> _unlockPublishKey(
+  Repository repository,
+  Id contestId,
+  LockOutcome outcome,
+) async {
+  var progress = 0;
+  for (final placeholder
+      in await repository.scorePlaceholderRepository.listForContest(
+        contestId,
+      )) {
+    progress += placeholder.scoreRevision;
+  }
+  return 'unlock-${outcome.targetId.value}-${outcome.revision}-$progress';
+}
+
 /// The score routes (all inside `/api/v1`):
 ///
 /// - `GET /contests/{id}/scores` is every score slot of the current matrix
@@ -154,11 +171,12 @@ void addScoreRoutes(
       actorId: principal.accountId,
       metadata: metadata,
     );
-    if (!lock && outcome.changed && !outcome.dryRun) {
+    if (!lock && !outcome.dryRun) {
       // A submission held back by the lock may be due now: run the same
       // acceptance, recalculation and public update as after an entry. The
-      // unlock is stored either way; a failure here is logged, and the next
-      // scoring event repeats it.
+      // unlock is stored either way. This runs for a repeated unlock too (it
+      // changes nothing itself), so a request whose acceptance failed can be
+      // sent again; the work is idempotent.
       try {
         await recalculationService.recalculateAfterEntry(
           contestId,
@@ -174,7 +192,11 @@ void addScoreRoutes(
             await publicUpdates.afterScoreEntry(
               contestId,
               assignmentId: slot,
-              entryMutationId: 'unlock-${metadata.clientMutationId}',
+              entryMutationId: await _unlockPublishKey(
+                repository,
+                contestId,
+                outcome,
+              ),
             );
           }
         }

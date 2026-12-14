@@ -588,6 +588,103 @@ void _tests(SliceBackend backend) {
         expect(await officialOf(1, 1), isNotNull);
       });
 
+      /// The routes with an acceptance step that fails [failures] times.
+      Handler failingAcceptance(int failures) {
+        var left = failures;
+        final scores = core.ScoresService(repository);
+        return createServerHandler(
+          api.database,
+          authMiddleware: fixedPrincipal(Principal(accountId: api.director)),
+          invitationSecret: _secret,
+          recalculation: core.RecalculationService(
+            core.ResultsService(repository),
+            officialize: (contestId) async {
+              if (left-- > 0) throw StateError('acceptance failed');
+              return scores.officializeAndRecalculate(contestId);
+            },
+          ),
+        );
+      }
+
+      Future<Map<String, Object?>> unlockVia(
+        Handler routes,
+        Map<String, Object?> body,
+      ) async {
+        final response = await routes(
+          Request(
+            'POST',
+            Uri.parse('http://localhost/api/v1/contests/$_contestId/locks'),
+            body: jsonEncode({'action': 'unlock', ...body}),
+          ),
+        );
+        final text = await response.readAsString();
+        expect(response.statusCode, 200, reason: text);
+        return jsonDecode(text) as Map<String, Object?>;
+      }
+
+      test('a repeated unlock recovers a failed acceptance', () async {
+        await completeRoundAround(scoreScope(1));
+        expect(await officialOf(1, 1), isNull);
+        final routes = failingAcceptance(1);
+
+        final first = await unlockVia(routes, scoreScope(1));
+        expect(first['changed'], isTrue);
+        expect((await placeholder(slotOf(1, 1))).isLocked, isFalse);
+        expect(await officialOf(1, 1), isNull, reason: 'acceptance failed');
+
+        // The response may have been lost: the same request again.
+        final again = await unlockVia(routes, scoreScope(1));
+        expect(again['changed'], isFalse);
+        final official = (await officialOf(1, 1))!;
+        expect(official.selectionOrigin, core.SelectionOrigin.automatic);
+        final stored = await placeholder(slotOf(1, 1));
+        expect(
+          await repository.officialScoreRepository.listForPlaceholder(
+            stored.id,
+          ),
+          hasLength(1),
+        );
+        // A third repeat adds nothing, and the lock was audited once.
+        await unlockVia(routes, scoreScope(1));
+        expect(
+          (await placeholder(slotOf(1, 1))).scoreRevision,
+          stored.scoreRevision,
+        );
+        expect(
+          (await audits()).where((e) => e.reason!.startsWith('unlock: ')),
+          hasLength(1),
+        );
+      });
+
+      test('a group unlock accepts only the slots no lock covers', () async {
+        final group = slotOf(1, 1)['group'];
+        final mates = [
+          for (final p in [1, 2, 3, 4])
+            if (slotOf(1, p)['group'] == group) p,
+        ];
+        expect(mates.length, greaterThan(1));
+        for (final pilot in mates) {
+          await submit(pilot, 1);
+        }
+        final scope = {
+          'scope': 'group',
+          'round_id': rounds[0]['id'],
+          'group': group,
+        };
+        await lock({'action': 'lock', ...scope});
+        await lock({'action': 'lock', ...scoreScope(mates.last)});
+        for (final pilot in [1, 2, 3, 4].where((p) => !mates.contains(p))) {
+          await submit(pilot, 1);
+        }
+        final routes = failingAcceptance(1);
+        await unlockVia(routes, scope);
+        await unlockVia(routes, scope);
+        for (final pilot in mates.take(mates.length - 1)) {
+          expect(await officialOf(1, pilot), isNotNull);
+        }
+        expect(await officialOf(1, mates.last), isNull);
+      });
+
       test('an unlock before the round is complete accepts nothing', () async {
         await submit(1, 1);
         await lock({'action': 'lock', ...scoreScope(1)});

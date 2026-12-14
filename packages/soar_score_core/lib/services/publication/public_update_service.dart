@@ -86,7 +86,10 @@ class PublicUpdateService {
     final mode = await _modeOf(contestId);
     if (mode == null || mode == PublicUpdateMode.manual) return null;
     if (mode == PublicUpdateMode.roundCompletion &&
+        !await _isCompleted(contestId) &&
         !await _roundIsComplete(contestId, assignmentId)) {
+      // A completed contest's final results are public whatever the round:
+      // a correction after completion must reach them.
       return null;
     }
     try {
@@ -131,6 +134,11 @@ class PublicUpdateService {
       rethrow;
     }
   }
+
+  Future<bool> _isCompleted(Id contestId) async =>
+      (await repository.contestRepository.findById(contestId))
+          ?.lifecycleState ==
+      LifecycleState.completed;
 
   /// Entity types whose change alters what the public site shows.
   static const _publicTypes = {
