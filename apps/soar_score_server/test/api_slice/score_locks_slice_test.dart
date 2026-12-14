@@ -688,6 +688,76 @@ void _tests(SliceBackend backend) {
         expect(await officialOf(1, mates.last), isNull);
       });
 
+      test(
+        'a refresh that raced the unlock cannot hide the promoted score',
+        () async {
+          await completeRoundAround(scoreScope(1));
+          final contest = await api.expectOk('GET', '/contests/$_contestId');
+          final published = await api.expectOk(
+            'POST',
+            '/contests/$_contestId/publication',
+            status: 201,
+            body: {
+              'client_mutation_id': 'publish-1',
+              'source_contest_revision': contest['revision'],
+            },
+          );
+          final publicationId = core.Id.parse(
+            published['publication_id']! as String,
+          );
+          // The unlock releases the slot but its acceptance fails once.
+          final routes = failingAcceptance(1);
+          await unlockVia(routes, scoreScope(1));
+          expect(await officialOf(1, 1), isNull);
+          // A refresh builds from data without the held score and is stamped
+          // later than the score will be made official.
+          final refreshed =
+              await core.PublicationService(
+                repository,
+                clock: () =>
+                    DateTime.now().toUtc().add(const Duration(hours: 1)),
+              ).publish(
+                core.Id.parse(_contestId),
+                actorId: api.director,
+                authority: core.Authority.director,
+                clientMutationId: 'refresh-late',
+                sourceContestRevision:
+                    (await api.expectOk(
+                          'GET',
+                          '/contests/$_contestId',
+                        ))['revision']!
+                        as int,
+              );
+          expect(
+            (refreshed.view.current!.scores ?? const []).length,
+            3,
+            reason: 'the held score is not in this projection',
+          );
+
+          await unlockVia(routes, scoreScope(1));
+          final official = (await officialOf(1, 1))!;
+          expect(
+            official.setAt.isBefore(refreshed.view.current!.publishedAt),
+            isTrue,
+          );
+          final public = await api.publicGet('/publications/$publicationId');
+          expect((public.body['scores']! as List).length, 4);
+
+          // The same unlock again writes nothing new.
+          final count =
+              (await repository.publicationProjectionRepository
+                      .listForPublication(publicationId))
+                  .length;
+          await unlockVia(routes, scoreScope(1));
+          expect(
+            (await repository.publicationProjectionRepository
+                    .listForPublication(publicationId))
+                .length,
+            count,
+          );
+        },
+      );
+
       test('the returned revision serves the next lock write', () async {
         await completeRoundAround(scoreScope(1));
         final done = await unlock(scoreScope(1));

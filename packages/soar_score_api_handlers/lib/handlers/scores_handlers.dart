@@ -14,10 +14,15 @@ import 'package:soar_score_core/soar_score_core.dart';
 
 final _logger = Logger('Scores');
 
-/// Whether a score the unlock covers became official after the contest's
-/// latest public projection was built: the unlock (or a repeat of it after a
-/// failed publish) has something to publish. An unlock that accepted nothing
-/// leaves the public projection alone, whatever other rounds hold.
+/// Whether the unlock may owe a public update: a score it covers was made
+/// official automatically after the target was last locked, which is what a
+/// lock holds back. An unlock of a target that was never locked, or that
+/// released nothing, owes nothing and leaves the public projection alone,
+/// whatever other rounds hold.
+///
+/// This does not say whether the projection already has the score: the
+/// publish key does (see [_unlockPublishKey]; a repeat finds its projection
+/// and writes nothing), so a refresh that raced the unlock cannot hide it.
 Future<bool> _publicationBehind(
   Repository repository,
   Id contestId,
@@ -26,9 +31,18 @@ Future<bool> _publicationBehind(
   final identity = await repository.publicationIdentityRepository
       .findForContest(contestId);
   if (identity == null) return false;
-  final latest = await repository.publicationProjectionRepository
-      .latestForPublication(identity.id);
-  if (latest == null) return false;
+  DateTime? lockedAt;
+  for (final event in await repository.auditEventRepository.listForContest(
+    contestId,
+    action: AuditAction.stateTransition,
+  )) {
+    if (event.entityId == outcome.targetId &&
+        (event.reason ?? '').startsWith('lock: ') &&
+        (lockedAt == null || event.serverTimestamp.isAfter(lockedAt))) {
+      lockedAt = event.serverTimestamp;
+    }
+  }
+  if (lockedAt == null) return false;
   final Iterable<Id> placeholders;
   if (outcome.scope == LockScope.score) {
     placeholders = [outcome.targetId];
@@ -56,7 +70,11 @@ Future<bool> _publicationBehind(
   }
   final officials = await repository.officialScoreRepository
       .currentForPlaceholders(placeholders);
-  return officials.values.any((o) => o.setAt.isAfter(latest.publishedAt));
+  return officials.values.any(
+    (o) =>
+        o.selectionOrigin == SelectionOrigin.automatic &&
+        o.setAt.isAfter(lockedAt!),
+  );
 }
 
 /// The publish key of an unlock: the same for a repeat of a request that
