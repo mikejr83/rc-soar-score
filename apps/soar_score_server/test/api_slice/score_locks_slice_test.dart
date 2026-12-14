@@ -53,7 +53,7 @@ void _tests(SliceBackend backend) {
     );
   }
 
-  Future<void> open({String? policy}) async {
+  Future<void> open({String? policy, String? mode}) async {
     api = await SliceClient.open(backend);
     repository = Repository(api.database);
     await api.expectOk(
@@ -76,7 +76,10 @@ void _tests(SliceBackend backend) {
         'base_revision_number': 0,
         'discipline_profile_id': core.SystemDisciplineProfiles.f5jId.value,
         'config': {
-          'core': <String, Object?>{'scores_become_official': ?policy},
+          'core': <String, Object?>{
+            'scores_become_official': ?policy,
+            'public_update_mode': ?mode,
+          },
           'discipline': {'working_time': 600},
         },
       },
@@ -483,7 +486,7 @@ void _tests(SliceBackend backend) {
     }
 
     group('End of Round', () {
-      setUp(() => open(policy: 'EndOfRound'));
+      setUp(() => open(policy: 'EndOfRound', mode: 'Automatic'));
 
       test('a score lock held a submission back until it is lifted', () async {
         await completeRoundAround(scoreScope(1));
@@ -683,6 +686,82 @@ void _tests(SliceBackend backend) {
           expect(await officialOf(1, pilot), isNotNull);
         }
         expect(await officialOf(1, mates.last), isNull);
+      });
+
+      test('the returned revision serves the next lock write', () async {
+        await completeRoundAround(scoreScope(1));
+        final done = await unlock(scoreScope(1));
+        expect(await officialOf(1, 1), isNotNull);
+        final stored = await placeholder(slotOf(1, 1));
+        expect(done.body['revision'], stored.revision);
+
+        final relock = await lock({
+          'action': 'lock',
+          ...scoreScope(1),
+          'expected_revision': done.body['revision'],
+        });
+        expect(relock.status, 200, reason: '${relock.body}');
+        expect(relock.body['changed'], isTrue);
+        expect((await placeholder(slotOf(1, 1))).isLocked, isTrue);
+      });
+
+      test('a replayed unlock publishes the promoted score once', () async {
+        await completeRoundAround(scoreScope(1));
+        final contest = await api.expectOk('GET', '/contests/$_contestId');
+        // Round 1 is complete apart from the held slot, so the contest
+        // publishes under Automatic.
+        final published = await api.expectOk(
+          'POST',
+          '/contests/$_contestId/publication',
+          status: 201,
+          body: {
+            'client_mutation_id': 'publish-1',
+            'source_contest_revision': contest['revision'],
+          },
+        );
+        final publicationId = core.Id.parse(
+          published['publication_id']! as String,
+        );
+        Future<int> published_() async =>
+            (await repository.publicationProjectionRepository
+                    .listForPublication(publicationId))
+                .length;
+        final before = await published_();
+
+        final first = await unlock(scoreScope(1));
+        expect(first.body['changed'], isTrue);
+        expect(await officialOf(1, 1), isNotNull);
+        final afterFirst = await published_();
+        expect(afterFirst, before + 1);
+        final public = await api.publicGet('/publications/$publicationId');
+        expect((public.body['scores']! as List).length, 4);
+
+        final revisions =
+            (await repository.officialScoreRepository.listForPlaceholder(
+              (await placeholder(slotOf(1, 1))).id,
+            )).length;
+        final again = await unlock(scoreScope(1));
+        expect(again.body['changed'], isFalse);
+        expect(again.body['revision'], first.body['revision']);
+        expect(await published_(), afterFirst);
+        expect(
+          (await repository.officialScoreRepository.listForPlaceholder(
+            (await placeholder(slotOf(1, 1))).id,
+          )).length,
+          revisions,
+        );
+
+        // A genuine later change is published again.
+        await lock({'action': 'lock', ...scoreScope(1)});
+        await enter(
+          slotOf(1, 1),
+          base: 1,
+          reason: 'fix',
+          correct: true,
+          mutation: 'fix',
+        );
+        await unlock(scoreScope(1));
+        expect(await published_(), greaterThan(afterFirst));
       });
 
       test('an unlock before the round is complete accepts nothing', () async {

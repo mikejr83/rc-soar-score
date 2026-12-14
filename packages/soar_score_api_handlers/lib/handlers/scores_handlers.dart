@@ -156,20 +156,25 @@ void addScoreRoutes(
     );
     _logger.fine('${body.action} ${body.scope} in contest $id');
     final metadata = writeMetadata(principal);
-    final outcome = await locks.apply(
-      contestId,
-      lock: lock,
-      scope: scope,
-      roundId: body.roundId == null ? null : Id.parse(body.roundId!),
-      group: body.group,
-      assignmentId: body.assignmentId == null
-          ? null
-          : Id.parse(body.assignmentId!),
-      reason: body.reason,
-      expectedRevision: body.expectedRevision,
+    Future<LockOutcome> applyLock({required bool dryRun, int? expected}) =>
+        locks.apply(
+          contestId,
+          lock: lock,
+          scope: scope,
+          roundId: body.roundId == null ? null : Id.parse(body.roundId!),
+          group: body.group,
+          assignmentId: body.assignmentId == null
+              ? null
+              : Id.parse(body.assignmentId!),
+          reason: body.reason,
+          expectedRevision: expected,
+          dryRun: dryRun,
+          actorId: principal.accountId,
+          metadata: metadata,
+        );
+    var outcome = await applyLock(
       dryRun: body.dryRun,
-      actorId: principal.accountId,
-      metadata: metadata,
+      expected: body.expectedRevision,
     );
     if (!lock && !outcome.dryRun) {
       // A submission held back by the lock may be due now: run the same
@@ -181,6 +186,12 @@ void addScoreRoutes(
         await recalculationService.recalculateAfterEntry(
           contestId,
           cause: 'an unlock',
+        );
+        // The acceptance may have moved the score's own revision, so the
+        // answer and the publish key use what is stored now. A dry run of the
+        // same unlock reads it without writing.
+        outcome = outcome.withRevision(
+          (await applyLock(dryRun: true)).revision,
         );
         if (publishingEnabled) {
           final slot =

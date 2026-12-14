@@ -84,6 +84,23 @@ class LockOutcome extends Equatable {
   final int revision;
   final bool dryRun;
 
+  /// This outcome with [revision] as the target's stored revision, for when
+  /// something else changed the target after the request (an automatic
+  /// acceptance that followed an unlock).
+  LockOutcome withRevision(int revision) => LockOutcome(
+    lock: lock,
+    scope: scope,
+    round: round,
+    group: group,
+    assignmentId: assignmentId,
+    changed: changed,
+    groups: groups,
+    scores: scores,
+    targetId: targetId,
+    revision: revision,
+    dryRun: dryRun,
+  );
+
   Map<String, Object?> toJson() => {
     'action': lock ? 'lock' : 'unlock',
     'scope': scope.name,
