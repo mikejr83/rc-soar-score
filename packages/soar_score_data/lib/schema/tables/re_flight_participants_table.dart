@@ -15,6 +15,7 @@ class ReFlightParticipants extends Table {
   TextColumn get reFlightId => text().references(ReFlights, #id)();
   TextColumn get contestParticipationId =>
       text().references(ContestParticipations, #id)();
+
   /// The participant's role, e.g. a flier or excluded.
   TextColumn get role =>
       text().check(role.isIn(reFlightParticipantRoleValues))();

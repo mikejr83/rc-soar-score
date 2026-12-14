@@ -7,6 +7,7 @@ import 'publication_identities_table.dart';
 @DataClassName('PublicationParticipantData')
 class PublicationParticipants extends Table {
   TextColumn get id => text()();
+
   /// The publication the participant is in.
   TextColumn get publicationId =>
       text().references(PublicationIdentities, #id)();

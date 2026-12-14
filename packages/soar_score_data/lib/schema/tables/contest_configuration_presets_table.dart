@@ -7,6 +7,7 @@ import 'landing_tables_table.dart';
 @DataClassName('ContestConfigurationPresetData')
 class ContestConfigurationPresets extends Table {
   TextColumn get id => text()();
+
   /// The account that owns the preset.
   TextColumn get ownerAccountId => text()();
 

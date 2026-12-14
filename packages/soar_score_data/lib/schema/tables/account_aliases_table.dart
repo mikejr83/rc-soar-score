@@ -9,6 +9,7 @@ import 'accounts_table.dart';
 @DataClassName('AccountAliasData')
 class AccountAliases extends Table {
   TextColumn get id => text()();
+
   /// The registered account the alias stands for.
   TextColumn get accountId => text().references(Accounts, #id)();
 

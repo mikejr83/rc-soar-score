@@ -11,6 +11,7 @@ class ContestConfigurationRevisions extends Table {
   TextColumn get id => text()();
   TextColumn get contestId =>
       text().references(Contests, #id, onDelete: KeyAction.cascade)();
+
   /// The configuration revision number, from 1.
   IntColumn get revisionNumber => integer()();
 

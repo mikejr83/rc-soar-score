@@ -7,6 +7,7 @@ import '../enum_values.dart';
 @DataClassName('AuditEventData')
 class AuditEvents extends Table {
   TextColumn get id => text()();
+
   /// The kind of entity the event is about.
   TextColumn get entityType => text()();
 

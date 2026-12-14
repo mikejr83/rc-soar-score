@@ -11,6 +11,7 @@ class ReviewRequests extends Table {
   TextColumn get id => text()();
   TextColumn get contestId =>
       text().references(Contests, #id, onDelete: KeyAction.cascade)();
+
   /// The score placeholder the request is for.
   TextColumn get scorePlaceholderId =>
       text().references(ScorePlaceholders, #id)();

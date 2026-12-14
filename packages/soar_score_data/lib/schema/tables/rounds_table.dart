@@ -11,6 +11,7 @@ class Rounds extends Table {
   TextColumn get contestId =>
       text().references(Contests, #id, onDelete: KeyAction.cascade)();
   TextColumn get matrixRevisionId => text().references(MatrixRevisions, #id)();
+
   /// The round ordinal, starting at 1.
   IntColumn get ordinal => integer()();
 

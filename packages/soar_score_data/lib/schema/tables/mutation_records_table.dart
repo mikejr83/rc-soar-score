@@ -11,6 +11,7 @@ import '../enum_values.dart';
 @DataClassName('MutationRecordData')
 class MutationRecords extends Table {
   TextColumn get id => text()();
+
   /// The contest the mutation is in, when it is one.
   TextColumn get contestId => text().nullable()();
 
@@ -55,6 +56,7 @@ class MutationRecords extends Table {
 
   /// A `VersionedPayload` as JSON text.
   TextColumn get payload => text()();
+
   /// Whether the mutation was accepted or rejected.
   TextColumn get outcome => text().check(outcome.isIn(mutationOutcomeValues))();
 

@@ -8,6 +8,7 @@ class DisciplineValidations extends Table {
   TextColumn get id => text()();
   TextColumn get disciplineProfileId =>
       text().references(DisciplineProfiles, #id)();
+
   /// The fields the validation spans, as JSON.
   TextColumn get fieldKeys => text()();
 

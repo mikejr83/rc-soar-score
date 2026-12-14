@@ -14,6 +14,7 @@ class OfficialScores extends Table {
   TextColumn get scorePlaceholderId =>
       text().references(ScorePlaceholders, #id)();
   TextColumn get scoreAttemptId => text().references(ScoreAttempts, #id)();
+
   /// The official-score revision number, starting at 1.
   IntColumn get scoreRevision => integer()();
 
@@ -26,6 +27,7 @@ class OfficialScores extends Table {
 
   /// The account that set the score, or null when set automatically.
   TextColumn get setBy => text().nullable()();
+
   /// The reason the official score was set.
   TextColumn get reason => text()();
 

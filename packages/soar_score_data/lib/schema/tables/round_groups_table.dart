@@ -11,6 +11,7 @@ class RoundGroups extends Table {
   TextColumn get contestId =>
       text().references(Contests, #id, onDelete: KeyAction.cascade)();
   TextColumn get roundId => text().references(Rounds, #id)();
+
   /// The group's number within the round, from 1.
   IntColumn get groupNumber => integer()();
 

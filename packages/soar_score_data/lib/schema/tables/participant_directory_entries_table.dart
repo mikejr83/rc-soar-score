@@ -6,6 +6,7 @@ import 'accounts_table.dart';
 @DataClassName('ParticipantDirectoryEntryData')
 class ParticipantDirectoryEntries extends Table {
   TextColumn get id => text()();
+
   /// The account the entry is for.
   TextColumn get accountId => text().references(Accounts, #id)();
 

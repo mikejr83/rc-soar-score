@@ -8,6 +8,7 @@ import 'installations_table.dart';
 @DataClassName('InstallationActivationData')
 class InstallationActivations extends Table {
   TextColumn get id => text()();
+
   /// The contest the activation is for.
   TextColumn get contestId => text()();
 

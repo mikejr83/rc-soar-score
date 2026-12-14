@@ -6,6 +6,7 @@ import 'accounts_table.dart';
 @DataClassName('AccountIdentityData')
 class AccountIdentities extends Table {
   TextColumn get id => text()();
+
   /// The account the identity belongs to.
   TextColumn get accountId => text().references(Accounts, #id)();
 

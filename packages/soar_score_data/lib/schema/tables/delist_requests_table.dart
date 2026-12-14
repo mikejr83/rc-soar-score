@@ -8,6 +8,7 @@ import 'publication_identities_table.dart';
 @DataClassName('DelistRequestData')
 class DelistRequests extends Table {
   TextColumn get id => text()();
+
   /// The publication the request is for.
   TextColumn get publicationId =>
       text().references(PublicationIdentities, #id)();

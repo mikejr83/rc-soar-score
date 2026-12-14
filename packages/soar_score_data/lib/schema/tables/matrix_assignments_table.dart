@@ -18,6 +18,7 @@ class MatrixAssignments extends Table {
       text().references(ContestParticipations, #id)();
   TextColumn get scheduledRoundId => text().references(Rounds, #id)();
   TextColumn get creditedRoundId => text().references(Rounds, #id)();
+
   /// The group the pilot flies in.
   IntColumn get group => integer()();
 
@@ -26,6 +27,7 @@ class MatrixAssignments extends Table {
 
   /// The order the flight takes in its group, from 1.
   IntColumn get flightSequence => integer()();
+
   /// Whether the assignment is `Original`, `Moved`, or `Reflight`.
   TextColumn get assignmentType =>
       text().check(assignmentType.isIn(assignmentTypeValues))();
@@ -41,6 +43,7 @@ class MatrixAssignments extends Table {
   TextColumn get supersededByAssignmentId => text().nullable().customConstraint(
     'NULL REFERENCES matrix_assignments (id) DEFERRABLE INITIALLY DEFERRED',
   )();
+
   /// The account that made the change.
   TextColumn get actorId => text()();
 

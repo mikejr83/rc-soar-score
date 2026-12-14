@@ -9,6 +9,7 @@ import 'package:drift/drift.dart';
 @DataClassName('ImportProvenanceData')
 class ImportProvenances extends Table {
   TextColumn get id => text()();
+
   /// The account the stamp belongs to.
   TextColumn get ownerAccountId => text()();
 

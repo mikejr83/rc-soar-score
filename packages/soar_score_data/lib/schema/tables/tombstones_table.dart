@@ -7,6 +7,7 @@ import '../enum_values.dart';
 @DataClassName('TombstoneData')
 class Tombstones extends Table {
   TextColumn get id => text()();
+
   /// The contest the deleted entity was in, when it was one.
   TextColumn get contestId => text().nullable()();
 

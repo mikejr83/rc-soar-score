@@ -7,6 +7,7 @@ import 'landing_tables_table.dart';
 @DataClassName('DisciplineProfileData')
 class DisciplineProfiles extends Table {
   TextColumn get id => text()();
+
   /// The discipline, e.g. `F5J`, `F3J`, `ALES`, or `ThermalDuration`.
   TextColumn get type => text().check(type.isIn(disciplineTypeValues))();
 

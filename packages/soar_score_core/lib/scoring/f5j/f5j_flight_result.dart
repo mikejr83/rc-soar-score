@@ -36,6 +36,7 @@ class F5jFlightResult extends Equatable {
 
   /// The landing bonus awarded; zero after a late landing or a forced zero.
   final double landingBonus;
+
   /// Points deducted for launch height above the reference height.
   final double heightPenalty;
 

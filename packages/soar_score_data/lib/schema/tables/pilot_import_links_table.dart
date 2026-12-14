@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 @DataClassName('PilotImportLinkData')
 class PilotImportLinks extends Table {
   TextColumn get id => text()();
+
   /// The account the import link belongs to.
   TextColumn get ownerAccountId => text()();
 

@@ -7,6 +7,7 @@ import 'accounts_table.dart';
 @DataClassName('InstallationData')
 class Installations extends Table {
   TextColumn get id => text()();
+
   /// The account that owns the installation.
   TextColumn get ownerAccountId => text().references(Accounts, #id)();
 

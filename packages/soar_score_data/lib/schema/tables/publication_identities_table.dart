@@ -8,6 +8,7 @@ import 'account_public_profiles_table.dart';
 @DataClassName('PublicationIdentityData')
 class PublicationIdentities extends Table {
   TextColumn get id => text()();
+
   /// The contest the identity is for, or null.
   TextColumn get contestId => text().nullable().references(
     Contests,

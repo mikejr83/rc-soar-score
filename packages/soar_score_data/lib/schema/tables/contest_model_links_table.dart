@@ -10,6 +10,7 @@ class ContestModelLinks extends Table {
   TextColumn get id => text()();
   TextColumn get contestId =>
       text().references(Contests, #id, onDelete: KeyAction.cascade)();
+
   /// The participation the model link is for.
   TextColumn get contestParticipationId =>
       text().references(ContestParticipations, #id)();

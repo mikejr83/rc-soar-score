@@ -113,6 +113,7 @@ class F5jContestInput extends Equatable {
 
   /// The pilots who fly, in the order totals and places are listed.
   final List<String> pilotIds;
+
   /// The completed rounds in any order.
   final List<F5jRoundInput> rounds;
 

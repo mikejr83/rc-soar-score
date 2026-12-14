@@ -7,6 +7,7 @@ import 'landing_tables_table.dart';
 class LandingResults extends Table {
   TextColumn get id => text()();
   TextColumn get landingTableId => text().references(LandingTables, #id)();
+
   /// The landing key, e.g. the distance band or landing type.
   TextColumn get entryKey => text()();
 

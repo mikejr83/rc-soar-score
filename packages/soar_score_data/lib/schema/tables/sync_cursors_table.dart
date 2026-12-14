@@ -7,6 +7,7 @@ import 'installations_table.dart';
 @DataClassName('SyncCursorData')
 class SyncCursors extends Table {
   TextColumn get id => text()();
+
   /// The installation the cursor is for.
   TextColumn get installationId => text().references(Installations, #id)();
 

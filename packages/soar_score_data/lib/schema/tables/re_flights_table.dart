@@ -13,6 +13,7 @@ class ReFlights extends Table {
       text().references(Contests, #id, onDelete: KeyAction.cascade)();
   TextColumn get creditedRoundId => text().references(Rounds, #id)();
   TextColumn get sourceRoundId => text().references(Rounds, #id)();
+
   /// The group the original flights came from.
   IntColumn get sourceGroup => integer()();
 
@@ -57,6 +58,7 @@ class ReFlights extends Table {
   TextColumn get algorithmVersion => text().nullable()();
   TextColumn get configRevisionId =>
       text().references(ContestConfigurationRevisions, #id)();
+
   /// The account that created the re-flight.
   TextColumn get createdBy => text()();
 

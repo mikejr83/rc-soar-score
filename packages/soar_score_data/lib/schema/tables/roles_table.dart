@@ -6,6 +6,7 @@ import '../enum_values.dart';
 @DataClassName('RoleData')
 class Roles extends Table {
   TextColumn get id => text()();
+
   /// The account that owns the role, or null for a built-in one.
   TextColumn get ownerAccountId => text().nullable()();
 

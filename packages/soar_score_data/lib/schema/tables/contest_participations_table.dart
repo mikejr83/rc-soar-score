@@ -11,6 +11,7 @@ class ContestParticipations extends Table {
   TextColumn get id => text()();
   TextColumn get contestId =>
       text().references(Contests, #id, onDelete: KeyAction.cascade)();
+
   /// The pilot profile this participation is for.
   TextColumn get participantProfileId =>
       text().references(ParticipantProfiles, #id)();

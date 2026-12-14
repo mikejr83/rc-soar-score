@@ -6,6 +6,7 @@ import '../enum_values.dart';
 @DataClassName('AccountData')
 class Accounts extends Table {
   TextColumn get id => text()();
+
   /// The account's first name.
   TextColumn get firstName => text()();
 

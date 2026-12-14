@@ -21,8 +21,10 @@ final _logger = Logger('EmbeddedServer');
 
 /// The name the API reports for the embedded (offline) server.
 const String embeddedServerName = 'soar_score_contest';
+
 /// The human-readable display name the API reports for the embedded server.
 const String embeddedServerDisplayName = 'Soar Score Contest (Offline)';
+
 /// The version the API reports for the embedded server.
 const String embeddedServerVersion = '0.1.0';
 

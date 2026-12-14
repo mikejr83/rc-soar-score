@@ -7,6 +7,7 @@ import 'accounts_table.dart';
 @DataClassName('ParticipantAccountLinkData')
 class ParticipantAccountLinks extends Table {
   TextColumn get id => text()();
+
   /// The participant profile the link is for.
   TextColumn get participantProfileId => text()();
 

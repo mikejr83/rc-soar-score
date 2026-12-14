@@ -6,6 +6,7 @@ import '../enum_values.dart';
 @DataClassName('ConflictRecordData')
 class ConflictRecords extends Table {
   TextColumn get id => text()();
+
   /// The contest the conflict is in, when it is one.
   TextColumn get contestId => text().nullable()();
 

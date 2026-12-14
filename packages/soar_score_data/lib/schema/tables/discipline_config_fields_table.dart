@@ -9,6 +9,7 @@ class DisciplineConfigFields extends Table {
   TextColumn get id => text()();
   TextColumn get disciplineProfileId =>
       text().references(DisciplineProfiles, #id)();
+
   /// The field's stable key within the profile.
   TextColumn get fieldKey => text()();
 

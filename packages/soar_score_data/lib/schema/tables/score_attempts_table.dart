@@ -17,6 +17,7 @@ class ScoreAttempts extends Table {
   TextColumn get configRevisionId =>
       text().references(ContestConfigurationRevisions, #id)();
   TextColumn get matrixRevisionId => text().references(MatrixRevisions, #id)();
+
   /// The raw score components as JSON, keyed like the discipline profile.
   TextColumn get rawComponents => text()();
 

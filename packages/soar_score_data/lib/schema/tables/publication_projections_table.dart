@@ -8,6 +8,7 @@ import 'publication_identities_table.dart';
 @DataClassName('PublicationProjectionData')
 class PublicationProjections extends Table {
   TextColumn get id => text()();
+
   /// The publication the projection is for.
   TextColumn get publicationId =>
       text().references(PublicationIdentities, #id)();

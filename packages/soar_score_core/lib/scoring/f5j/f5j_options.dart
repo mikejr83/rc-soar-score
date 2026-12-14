@@ -124,6 +124,7 @@ class F5jOptions extends Equatable {
 
   /// The reference launch height in meters.
   final num referenceLaunchHeight;
+
   /// Points deducted per meter at or below the reference height.
   final double minorPenaltyPerMeter;
 
@@ -132,6 +133,7 @@ class F5jOptions extends Equatable {
 
   /// How a motor restart is handled.
   final F5jMotorRestartMode motorRestartMode;
+
   /// How the flight feeds into the group score.
   final GroupScoreOptions groupScore;
 

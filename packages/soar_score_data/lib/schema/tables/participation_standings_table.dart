@@ -13,6 +13,7 @@ class ParticipationStandings extends Table {
       text().references(Contests, #id, onDelete: KeyAction.cascade)();
   TextColumn get contestParticipationId =>
       text().references(ContestParticipations, #id)();
+
   /// The round the standing is as of.
   IntColumn get asOfRound => integer()();
 

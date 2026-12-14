@@ -14,6 +14,7 @@ class ScorePlaceholders extends Table {
   TextColumn get contestParticipationId =>
       text().references(ContestParticipations, #id)();
   TextColumn get assignmentId => text().references(MatrixAssignments, #id)();
+
   /// The placeholder's state, e.g. not entered, entered, or official.
   TextColumn get state =>
       text().check(state.isIn(scorePlaceholderStateValues))();

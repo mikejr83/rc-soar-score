@@ -9,6 +9,7 @@ class DisciplineRules extends Table {
   TextColumn get id => text()();
   TextColumn get disciplineProfileId =>
       text().references(DisciplineProfiles, #id)();
+
   /// The rule's stable key within the profile.
   TextColumn get ruleKey => text()();
 

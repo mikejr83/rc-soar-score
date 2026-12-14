@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 @DataClassName('ModelCatalogData')
 class ModelCatalogs extends Table {
   TextColumn get id => text()();
+
   /// The account the catalog belongs to.
   TextColumn get ownerAccountId => text()();
 

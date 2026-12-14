@@ -21,6 +21,7 @@ class FlightResults extends Table {
   TextColumn get contestParticipationId =>
       text().references(ContestParticipations, #id)();
   TextColumn get creditedRoundId => text().references(Rounds, #id)();
+
   /// The flight outcome: `scored` or `zero`.
   TextColumn get outcome => text().check(outcome.isIn(flightOutcomeValues))();
 
@@ -32,6 +33,7 @@ class FlightResults extends Table {
 
   /// The flight penalty in points, or null when none was applied.
   RealColumn get flightPenaltyPoints => real().nullable()();
+
   /// Cumulative whole-point penalties on the pilot's flights in the round, or
   /// null.
   IntColumn get cumulativePenalty => integer().nullable()();
@@ -47,6 +49,7 @@ class FlightResults extends Table {
   TextColumn get configRevisionId =>
       text().references(ContestConfigurationRevisions, #id)();
   TextColumn get matrixRevisionId => text().references(MatrixRevisions, #id)();
+
   /// The calculation logic version this result was computed with.
   TextColumn get calculationVersion => text()();
 

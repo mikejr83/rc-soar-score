@@ -9,6 +9,7 @@ class DisciplineFormulas extends Table {
   TextColumn get id => text()();
   TextColumn get disciplineProfileId =>
       text().references(DisciplineProfiles, #id)();
+
   /// The formula's stable key within the profile.
   TextColumn get formulaKey => text()();
 

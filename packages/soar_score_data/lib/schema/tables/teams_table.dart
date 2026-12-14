@@ -8,6 +8,7 @@ class Teams extends Table {
   TextColumn get id => text()();
   TextColumn get contestId =>
       text().references(Contests, #id, onDelete: KeyAction.cascade)();
+
   /// The team's name.
   TextColumn get name => text()();
 

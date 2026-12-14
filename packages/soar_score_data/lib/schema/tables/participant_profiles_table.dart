@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 @DataClassName('ParticipantProfileData')
 class ParticipantProfiles extends Table {
   TextColumn get id => text()();
+
   /// The account that owns the profile.
   TextColumn get ownerAccountId => text()();
 
