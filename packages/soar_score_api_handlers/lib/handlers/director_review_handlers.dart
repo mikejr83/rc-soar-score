@@ -92,18 +92,19 @@ void addDirectorReviewRoutes(
         );
       }
       if (publishingEnabled) {
-        // The key follows the score that stands, so a retry that releases a
-        // held submission the first pass did not publishes it again.
-        final standing = await repository.officialScoreRepository
-            .currentForPlaceholder(result.placeholder.id);
+        // The key follows the state being published, not the decision: the
+        // pass that follows may accept other submissions, and a retry that
+        // finally does so must publish again. A repeat that changes nothing
+        // keeps its key, so it publishes once.
+        final latest = (await repository.officialScoreRepository
+            .latestSetAtForContests({contestId}))[contestId];
         try {
           await publicUpdates.afterScoreEntry(
             contestId,
             assignmentId: result.placeholder.assignmentId,
             entryMutationId:
-                result.officialScore?.id.value ??
-                standing?.id.value ??
-                'review-${result.review.id.value}',
+                'review-${result.review.id.value}-'
+                '${latest?.microsecondsSinceEpoch ?? 0}',
           );
         } on Object catch (error, stackTrace) {
           _logger.warning(
