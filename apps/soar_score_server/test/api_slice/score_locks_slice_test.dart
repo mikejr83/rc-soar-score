@@ -1,6 +1,10 @@
+import 'dart:convert';
+
+import 'package:shelf/shelf.dart';
 import 'package:soar_score_api_handlers/soar_score_api_handlers.dart';
 import 'package:soar_score_core/soar_score_core.dart' as core;
 import 'package:soar_score_data/soar_score_data.dart';
+import 'package:soar_score_server/handler.dart';
 import 'package:test/test.dart';
 
 import 'slice_client.dart';
@@ -11,6 +15,8 @@ String _two(int n) => n.toString().padLeft(2, '0');
 String _profileId(int n) => '019c0000-0000-7000-8000-00000000a5${_two(n)}';
 String _participationId(int n) =>
     '019c0000-0000-7000-8000-00000000b5${_two(n)}';
+
+const _secret = 'a-test-secret-that-is-at-least-32-bytes-long';
 
 const _score = {'time_flown': 540, 'launch_height': 45, 'landing': 'points_50'};
 
@@ -34,8 +40,20 @@ void _tests(SliceBackend backend) {
   late core.Repository repository;
   late List<Map<String, Object?>> rounds;
   late List<Map<String, Object?>> assignments;
+  late Handler handler;
+  late int matrixRevision;
+  final tokens = <int, String>{};
 
-  setUp(() async {
+  Future<void> contestAction(String action) async {
+    final contest = await api.expectOk('GET', '/contests/$_contestId');
+    await api.expectOk(
+      'POST',
+      '/contests/$_contestId/actions',
+      body: {'action': action, 'base_revision': contest['revision']},
+    );
+  }
+
+  Future<void> open({String? policy}) async {
     api = await SliceClient.open(backend);
     repository = Repository(api.database);
     await api.expectOk(
@@ -58,7 +76,7 @@ void _tests(SliceBackend backend) {
         'base_revision_number': 0,
         'discipline_profile_id': core.SystemDisciplineProfiles.f5jId.value,
         'config': {
-          'core': <String, Object?>{},
+          'core': <String, Object?>{'scores_become_official': ?policy},
           'discipline': {'working_time': 600},
         },
       },
@@ -94,18 +112,32 @@ void _tests(SliceBackend backend) {
     );
     rounds = (matrix['rounds']! as List).cast<Map<String, Object?>>();
     assignments = (matrix['assignments']! as List).cast<Map<String, Object?>>();
-  });
+    matrixRevision =
+        (await repository.matrixRevisionRepository.latestForContest(
+          core.Id.parse(_contestId),
+        ))!.revisionNumber;
+    handler = createServerHandler(
+      api.database,
+      authMiddleware: fixedPrincipal(Principal(accountId: api.director)),
+      invitationSecret: _secret,
+    );
+    final invitations = core.InvitationService(
+      repository,
+      core.InvitationCodec.fromText(_secret),
+    );
+    await contestAction('openScoring');
+    for (var n = 1; n <= 4; n++) {
+      final issued = await invitations.issue(
+        contestId: core.Id.parse(_contestId),
+        participationId: core.Id.parse(_participationId(n)),
+        issuedBy: api.director,
+        clientMutationId: 'issue-$n',
+      );
+      tokens[n] = (await invitations.resolve(issued.credential)).sessionToken;
+    }
+  }
 
   tearDown(() => api.close());
-
-  Future<void> contestAction(String action) async {
-    final contest = await api.expectOk('GET', '/contests/$_contestId');
-    await api.expectOk(
-      'POST',
-      '/contests/$_contestId/actions',
-      body: {'action': action, 'base_revision': contest['revision']},
-    );
-  }
 
   Map<String, Object?> slot(int round, int index) =>
       (assignments
@@ -154,7 +186,7 @@ void _tests(SliceBackend backend) {
       )).where((e) => e.entityType != 'Contest').toList();
 
   group('a score lock', () {
-    setUp(() => contestAction('openScoring'));
+    setUp(open);
 
     test('refuses entry, and unlocking lets entry through', () async {
       final target = slot(1, 0);
@@ -246,7 +278,7 @@ void _tests(SliceBackend backend) {
   });
 
   group('a group or round lock', () {
-    setUp(() => contestAction('openScoring'));
+    setUp(open);
 
     test('the dry run names the scope and stores nothing', () async {
       final preview = await lock({
@@ -316,7 +348,7 @@ void _tests(SliceBackend backend) {
 
   group('the contest administration lock', () {
     test('refuses lock changes until it is unlocked', () async {
-      await contestAction('openScoring');
+      await open();
       await contestAction('lock');
       final response = await lock({
         'action': 'lock',
@@ -329,7 +361,7 @@ void _tests(SliceBackend backend) {
   });
 
   group('an authorised correction', () {
-    setUp(() => contestAction('openScoring'));
+    setUp(open);
 
     test('goes through a lock, keeps it and is audited', () async {
       final target = slot(1, 0);
@@ -394,6 +426,190 @@ void _tests(SliceBackend backend) {
         mutation: 'y',
       );
       expect(corrected.status, 201, reason: '${corrected.body}');
+    });
+  });
+
+  group('automatic acceptance after an unlock', () {
+    Future<void> submit(int pilot, int round) async {
+      final response = await handler(
+        Request(
+          'POST',
+          Uri.parse(
+            'http://localhost/api/v1/self-scoring/rounds/$round/scores',
+          ),
+          body: jsonEncode({
+            'client_mutation_id': 'm-$pilot-$round',
+            'matrix_revision': matrixRevision,
+            'components': _score,
+          }),
+          headers: {'authorization': 'Bearer ${tokens[pilot]}'},
+        ),
+      );
+      final text = await response.readAsString();
+      expect(response.statusCode, anyOf(200, 201), reason: text);
+    }
+
+    Map<String, Object?> slotOf(int round, int pilot) =>
+        assignments.singleWhere(
+          (a) =>
+              a['scheduled_round_id'] == rounds[round - 1]['id'] &&
+              a['contest_participation_id'] == _participationId(pilot),
+        );
+
+    Future<core.OfficialScore?> officialOf(int round, int pilot) async =>
+        repository.officialScoreRepository.currentForPlaceholder(
+          (await placeholder(slotOf(round, pilot))).id,
+        );
+
+    Future<SliceResponse> unlock(Map<String, Object?> body) =>
+        lock({'action': 'unlock', ...body});
+
+    Map<String, Object?> scoreScope(int pilot) => {
+      'scope': 'score',
+      'assignment_id': idOf(slotOf(1, pilot)),
+    };
+
+    /// Pilot 1 submits and is locked, then every other slot of round 1
+    /// arrives, so the round completes with pilot 1 held back.
+    Future<void> completeRoundAround(
+      Map<String, Object?> hold, {
+      int target = 1,
+    }) async {
+      await submit(target, 1);
+      expect((await lock({'action': 'lock', ...hold})).status, 200);
+      for (final pilot in [1, 2, 3, 4].where((p) => p != target)) {
+        await submit(pilot, 1);
+      }
+    }
+
+    group('End of Round', () {
+      setUp(() => open(policy: 'EndOfRound'));
+
+      test('a score lock held a submission back until it is lifted', () async {
+        await completeRoundAround(scoreScope(1));
+        expect(await officialOf(1, 1), isNull);
+        expect(await officialOf(1, 2), isNotNull);
+
+        final dry = await unlock({...scoreScope(1), 'dry_run': true});
+        expect(dry.body['changed'], isTrue);
+        expect(await officialOf(1, 1), isNull);
+
+        final done = await unlock(scoreScope(1));
+        expect(done.status, 200, reason: '${done.body}');
+        expect(done.body['changed'], isTrue);
+        final official = (await officialOf(1, 1))!;
+        expect(official.selectionOrigin, core.SelectionOrigin.automatic);
+        final attempt = (await repository.scoreAttemptRepository.findById(
+          official.scoreAttemptId,
+        ))!;
+        expect(attempt.authority, core.Authority.participant);
+        final revision = (await placeholder(slotOf(1, 1))).scoreRevision;
+
+        // A repeat changes nothing and adds no second revision.
+        final again = await unlock(scoreScope(1));
+        expect(again.body['changed'], isFalse);
+        expect((await placeholder(slotOf(1, 1))).scoreRevision, revision);
+      });
+
+      test('a group lock held the group back', () async {
+        final group = slotOf(1, 1)['group'];
+        final mates = [
+          for (final p in [1, 2, 3, 4])
+            if (slotOf(1, p)['group'] == group) p,
+        ];
+        // The locked group takes no more scores, so its pilots submit first.
+        for (final pilot in mates) {
+          await submit(pilot, 1);
+        }
+        final scope = {
+          'scope': 'group',
+          'round_id': rounds[0]['id'],
+          'group': group,
+        };
+        await lock({'action': 'lock', ...scope});
+        for (final pilot in [1, 2, 3, 4].where((p) => !mates.contains(p))) {
+          await submit(pilot, 1);
+        }
+        expect(await officialOf(1, 1), isNull);
+        final done = await unlock(scope);
+        expect(done.body['changed'], isTrue);
+        for (final pilot in mates) {
+          expect(await officialOf(1, pilot), isNotNull);
+        }
+      });
+
+      test('a round lock held every slot back', () async {
+        await submit(1, 1);
+        await lock({
+          'action': 'lock',
+          'scope': 'round',
+          'round_id': rounds[0]['id'],
+        });
+        for (final pilot in [2, 3, 4]) {
+          // The locked round refuses participant scores too.
+          final response = await handler(
+            Request(
+              'POST',
+              Uri.parse('http://localhost/api/v1/self-scoring/rounds/1/scores'),
+              body: jsonEncode({
+                'client_mutation_id': 'x-$pilot',
+                'matrix_revision': matrixRevision,
+                'components': _score,
+              }),
+              headers: {'authorization': 'Bearer ${tokens[pilot]}'},
+            ),
+          );
+          expect(response.statusCode, 409);
+        }
+        final done = await unlock({
+          'scope': 'round',
+          'round_id': rounds[0]['id'],
+        });
+        expect(done.body['changed'], isTrue);
+        // Round 1 is not complete: nothing is official yet.
+        expect(await officialOf(1, 1), isNull);
+      });
+
+      test('an overlapping lock keeps the slot pending', () async {
+        await completeRoundAround(scoreScope(1));
+        await lock({
+          'action': 'lock',
+          'scope': 'group',
+          'round_id': rounds[0]['id'],
+          'group': slotOf(1, 1)['group'],
+        });
+        await unlock(scoreScope(1));
+        expect(await officialOf(1, 1), isNull, reason: 'group still locked');
+        await unlock({
+          'scope': 'group',
+          'round_id': rounds[0]['id'],
+          'group': slotOf(1, 1)['group'],
+        });
+        expect(await officialOf(1, 1), isNotNull);
+      });
+
+      test('an unlock before the round is complete accepts nothing', () async {
+        await submit(1, 1);
+        await lock({'action': 'lock', ...scoreScope(1)});
+        await submit(2, 1);
+        await unlock(scoreScope(1));
+        expect(await officialOf(1, 1), isNull);
+        expect(await officialOf(1, 2), isNull);
+      });
+    });
+
+    group('Manual', () {
+      setUp(() => open(policy: 'Manual'));
+
+      test('an unlock never makes a submission official', () async {
+        await submit(1, 1);
+        await lock({'action': 'lock', ...scoreScope(1)});
+        for (final pilot in [2, 3, 4]) {
+          await submit(pilot, 1);
+        }
+        await unlock(scoreScope(1));
+        expect(await officialOf(1, 1), isNull);
+      });
     });
   });
 }

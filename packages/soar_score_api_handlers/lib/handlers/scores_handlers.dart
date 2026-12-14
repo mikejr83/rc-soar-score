@@ -77,7 +77,9 @@ final _logger = Logger('Scores');
 ///   same request is safe);
 /// - `POST /contests/{id}/locks` locks or unlocks one score, group or round
 ///   (body `action`, `scope`, `round_id`, `group`, `assignment_id`, optional
-///   `reason`, `expected_revision` and `dry_run`; 200). The answer says how
+///   `reason`, `expected_revision` and `dry_run`; 200). A committed
+///   unlock then runs the automatic acceptance, recalculation and public update
+///   like an entry does, so a held-back submission is accepted when due. The answer says how
 ///   many groups and scores the scope covers and whether anything changed;
 ///   with `dry_run` nothing is stored. A lock on a level blocks every score
 ///   below it; asking for the state a target already has changes nothing.
@@ -136,6 +138,7 @@ void addScoreRoutes(
       orElse: () => throw ArgumentError('the scope is score, group or round'),
     );
     _logger.fine('${body.action} ${body.scope} in contest $id');
+    final metadata = writeMetadata(principal);
     final outcome = await locks.apply(
       contestId,
       lock: lock,
@@ -149,8 +152,40 @@ void addScoreRoutes(
       expectedRevision: body.expectedRevision,
       dryRun: body.dryRun,
       actorId: principal.accountId,
-      metadata: writeMetadata(principal),
+      metadata: metadata,
     );
+    if (!lock && outcome.changed && !outcome.dryRun) {
+      // A submission held back by the lock may be due now: run the same
+      // acceptance, recalculation and public update as after an entry. The
+      // unlock is stored either way; a failure here is logged, and the next
+      // scoring event repeats it.
+      try {
+        await recalculationService.recalculateAfterEntry(
+          contestId,
+          cause: 'an unlock',
+        );
+        if (publishingEnabled) {
+          final slot =
+              outcome.assignmentId ??
+              (await repository.matrixAssignmentRepository.listLiveForRound(
+                Id.parse(body.roundId!),
+              )).firstOrNull?.id;
+          if (slot != null) {
+            await publicUpdates.afterScoreEntry(
+              contestId,
+              assignmentId: slot,
+              entryMutationId: 'unlock-${metadata.clientMutationId}',
+            );
+          }
+        }
+      } on Object catch (error, stackTrace) {
+        _logger.warning(
+          'Acceptance or public update after an unlock failed',
+          error,
+          stackTrace,
+        );
+      }
+    }
     return jsonResponse(outcome.toJson());
   });
 
