@@ -8,6 +8,7 @@ import 'package:test/test.dart';
 
 import '../../support/acceptor_harness.dart';
 import '../../support/backends.dart';
+import '../../support/fixtures.dart' show metadata;
 
 class _ReceiptFailureStore implements core.SyncAcceptorStore {
   _ReceiptFailureStore(this.inner);
@@ -99,6 +100,71 @@ void _tests(Backend backend) {
     'reason': 'Moved to the later round',
     'created_at': '2026-10-14T16:00:00Z',
   };
+
+  test(
+    'a synced move closes the open review of the score it replaces',
+    () async {
+      final slot = (await harness.server.stores.of('ScorePlaceholder').all())
+          .cast<core.ScorePlaceholder>()
+          .firstWhere((p) => p.assignmentId == source.id);
+      final review = core.ReviewRequest.fromJson({
+        'id': core.Id.create().value,
+        'contest_id': contestId.value,
+        'score_placeholder_id': slot.id.value,
+        'proposed_components': {'time_flown': 540},
+        'participant_message': 'Please check',
+        'requester_id': harness.account.value,
+        'requester_kind': 'Account',
+        'client_mutation_id': 'review-1',
+        'base_score_revision': slot.scoreRevision,
+        'requested_at': '2026-10-14T15:00:00Z',
+        'state': 'Submitted',
+        'revision': 0,
+      });
+      await harness.serverRepository.reviewRequestRepository.save(
+        review,
+        metadata: metadata(),
+      );
+      final before = await harness.serverRepository.reviewRequestRepository
+          .listOpenForContest(contestId);
+      expect(before.map((r) => r.id), [review.id]);
+
+      final moved = moveOf(source);
+      final out = await harness.exchange(
+        scope,
+        mutations: [
+          harness.save('MatrixAssignment', moved, supersedes: source.id.value),
+        ],
+      );
+      expect(out.results.single.outcome, core.MutationOutcome.accepted);
+
+      final closed = await harness.serverRepository.reviewRequestRepository
+          .findById(review.id);
+      expect(closed!.state, core.ReviewRequestState.superseded);
+      expect(closed.revision, before.single.revision + 1);
+      expect(
+        await harness.serverRepository.reviewRequestRepository
+            .listOpenForContest(contestId),
+        isEmpty,
+      );
+      // The review's change precedes the move's in the stream and reaches the
+      // other installations.
+      final pulled = await harness.exchange(
+        scope,
+        installation: harness.installationA,
+        after: out.results.single.sequence! - 2,
+      );
+      expect(
+        pulled.changes.where(
+          (c) =>
+              c.entityType == 'ReviewRequest' &&
+              c.entityId == review.id &&
+              c.payload['state'] == 'Superseded',
+        ),
+        hasLength(1),
+      );
+    },
+  );
 
   test(
     'marks the old assignment and sends both to the other installation',

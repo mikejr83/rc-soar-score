@@ -1,4 +1,10 @@
+import 'dart:convert';
+
 import '../../enums/activation_kind.dart';
+import '../../enums/audit_outcome.dart';
+import '../../enums/review_request_state.dart';
+import '../../models/scores/review_request.dart';
+import '../../models/sync/audit_event.dart';
 import '../../enums/audit_action.dart';
 import '../../enums/authority.dart';
 import '../../enums/tombstone_status.dart';
@@ -791,9 +797,93 @@ class MutationProcessor {
             s.m.entityId,
             (s.ctx.scope as ContestScopeKey).contestId,
           );
+          await _supersedeReviewsOfMovedSlot(s, sourceId);
         }
     }
     return _store_(s, entity);
+  }
+
+  /// Closes the open reviews of the score a synced move replaces.
+  ///
+  /// The installation may have queued the move before it pulled a review the
+  /// server accepted, and a review changes no score revision, so the move
+  /// passes every other check. Each review is closed in this transaction, in
+  /// the move's aggregate, with an audit event, as a director's move on the
+  /// server does.
+  Future<void> _supersedeReviewsOfMovedSlot(_Step s, Id sourceId) async {
+    final placeholders = await s.tx.findEntitiesWhere(
+      'ScorePlaceholder',
+      'assignment_id',
+      sourceId,
+    );
+    if (placeholders.isEmpty) return;
+    final placeholderId = Id.parse(placeholders.single['id']! as String);
+    final now = s.ctx.clock();
+    for (final stored in await s.tx.findEntitiesWhere(
+      'ReviewRequest',
+      'score_placeholder_id',
+      placeholderId,
+    )) {
+      final review = ReviewRequest.fromJson(stored);
+      if (!review.isOpen) continue;
+      final closed = ReviewRequest(
+        id: review.id,
+        contestId: review.contestId,
+        scorePlaceholderId: review.scorePlaceholderId,
+        proposedComponents: review.proposedComponents,
+        participantMessage: review.participantMessage,
+        requesterId: review.requesterId,
+        requesterKind: review.requesterKind,
+        invitationId: review.invitationId,
+        clientMutationId: review.clientMutationId,
+        baseScoreRevision: review.baseScoreRevision,
+        requestedAt: review.requestedAt,
+        state: ReviewRequestState.superseded,
+        decisionActorId: s.ctx.accountId,
+        decisionTime: now,
+        decisionMessage: 'superseded_by_move',
+        revision: review.revision + 1,
+      );
+      final json = closed.toJson();
+      await s.tx.writeEntity('ReviewRequest', json);
+      final sequence = await s.tx.highestSequence(s.ctx.scope) + 1;
+      await s.tx.recordMutation(
+        MutationRecord(
+          id: s.ctx.newId(),
+          contestId: s.ctx.scope.contestIdOrNull,
+          sequence: sequence,
+          entityType: 'ReviewRequest',
+          entityId: review.id,
+          baseRevision: review.revision,
+          clientMutationId: 'server:${s.ctx.newId().value}',
+          actorId: s.ctx.accountId,
+          authority: Authority.system,
+          clientTime: now,
+          serverAcceptanceTime: now,
+          payload: MutationPayload.save(json).toJson(),
+          outcome: MutationOutcome.accepted,
+          aggregateId: s.m.aggregateId,
+        ),
+      );
+      await s.tx.appendAudit(
+        AuditEvent(
+          id: s.ctx.newId(),
+          entityType: 'ReviewRequest',
+          entityId: review.id,
+          contestId: s.ctx.scope.contestIdOrNull,
+          action: AuditAction.scoreReview,
+          actorId: s.ctx.accountId,
+          authority: s.m.authority,
+          installationId: s.ctx.installationId,
+          baseRevision: review.revision,
+          resultingRevision: closed.revision,
+          serverTimestamp: now,
+          clientTimestamp: s.m.clientTime,
+          reason: jsonEncode({'v': 1, 'code': 'superseded_by_move'}),
+          outcome: AuditOutcome.success,
+        ),
+      );
+    }
   }
 
   /// A director's official score collides with one stored for the same
