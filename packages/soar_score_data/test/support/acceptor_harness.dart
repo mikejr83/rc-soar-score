@@ -102,11 +102,13 @@ class AcceptorHarness {
   Future<core.Id> drawContestOnClient({
     int pilots = 4,
     int groupsPerRound = 1,
+    Map<String, Object?> coreOptions = const {},
   }) => drawnContest(
     clientRepository,
     account,
     pilots: pilots,
     groupsPerRound: groupsPerRound,
+    coreOptions: coreOptions,
   );
 
   /// The client's pending mutations of [scope] in an order the server can

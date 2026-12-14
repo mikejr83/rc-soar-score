@@ -921,6 +921,31 @@ class MutationProcessor {
     }
   }
 
+  /// A slot a director's installation advances to a newer score revision
+  /// replaces the score any open review was made on, whichever way the
+  /// installation sent it: an outbox written before corrections were grouped
+  /// sends the official score and the slot in separate exchanges, and a
+  /// review can open in between.
+  Future<void> _closeReviewsOfAdvancedSlot(
+    _Step s,
+    Map<String, Object?> entity,
+  ) async {
+    if (s.m.entityType != 'ScorePlaceholder' ||
+        s.m.authority == Authority.participant ||
+        s.initialUploadHistory) {
+      return;
+    }
+    final before = s.stored?['score_revision'] as int? ?? 0;
+    final after = entity['score_revision'] as int? ?? 0;
+    if (after <= before) return;
+    await _closeOpenReviews(
+      s,
+      s.m.entityId,
+      supersededByOfficialSelectionReason,
+      detail: {'score_revision': after},
+    );
+  }
+
   /// A director's new official score (a correction or an entry, single or
   /// bulk) replaces the score any open review was made on. The installation
   /// cannot know of a review opened after its last pull, and opening one
@@ -1087,6 +1112,7 @@ class MutationProcessor {
     Map<String, Object?> entity, {
     Id? recordId,
   }) async {
+    await _closeReviewsOfAdvancedSlot(s, entity);
     await s.tx.writeEntity(s.m.entityType, entity);
     final audit = switch (s.m.entityType) {
       'ScoreAttempt' => AuditAction.scoreAttempt,

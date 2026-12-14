@@ -113,6 +113,11 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
       }
       final json = {...change.payload}..remove('supersedes');
       if (store.hasRevision) json['revision'] = change.revision;
+      // The canonical row is already stored: no write, so no observer is
+      // told of a change that was none.
+      if (refreshesSupersession && store.decode(json) == store.decode(stored)) {
+        return false;
+      }
       if (change.entityType == 'PilotImportLink' && stored == null) {
         final incoming = core.PilotImportLink.fromJson(json);
         final links = await _stores

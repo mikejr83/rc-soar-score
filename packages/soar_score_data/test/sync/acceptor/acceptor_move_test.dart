@@ -83,7 +83,9 @@ void _tests(Backend backend) {
       backend,
       recalculation: RecalculationService.automatic,
     );
-    contestId = await harness.drawContestOnClient();
+    contestId = await harness.drawContestOnClient(
+      coreOptions: const {'review_requests_enabled': true},
+    );
     scope = core.ContestScopeKey(contestId);
     await harness.uploadAll(contestId);
     source =
@@ -341,6 +343,201 @@ void _tests(Backend backend) {
       await receiver.close();
     },
   );
+
+  // An outbox written before corrections were grouped: the same records,
+  // sent as separate operations.
+  SyncMutation ungrouped(SyncMutation m) => SyncMutation(
+    id: m.id,
+    clientMutationId: m.clientMutationId,
+    entityType: m.entityType,
+    entityId: m.entityId,
+    baseRevision: m.baseRevision,
+    authority: m.authority,
+    clientTime: m.clientTime,
+    dependsOnMutationId: m.dependsOnMutationId,
+    payload: m.payload,
+  );
+
+  for (final bulk in [false, true]) {
+    test('a legacy ${bulk ? 'bulk entry' : 'correction'} sent in pieces never '
+        'leaves a review open on the replaced score', () async {
+      final target = (await assignments()).first;
+      await scoreOnClient(target, 'score-1');
+      final server = harness.serverRepository;
+      // The score stands as one the contest accepted automatically, which a
+      // participant may ask to have reviewed.
+      final standing = (await server.officialScoreRepository
+          .currentForPlaceholder(
+            (await server.scorePlaceholderRepository.findForAssignment(
+              target.id,
+            ))!.id,
+          ))!;
+      await harness.server.stores.of('OfficialScore').upsertJson({
+        ...standing.toJson(),
+        'selection_origin': 'Automatic',
+        'set_by': null,
+      });
+      await ContestsService(server).applyAction(
+        contestId,
+        core.ContestAction.openScoring,
+        baseRevision: (await server.contestRepository.findById(contestId))!
+            .revision,
+        metadata: meta('open', DateTime.utc(2026, 10, 14, 8, 30)),
+      );
+      final invitations = InvitationService(
+        server,
+        core.InvitationCodec.fromText(
+          'a-test-secret-that-is-at-least-32-bytes-long',
+        ),
+      );
+      final issued = await invitations.issue(
+        contestId: contestId,
+        participationId: target.contestParticipationId,
+        issuedBy: harness.account,
+        clientMutationId: 'issue-1',
+      );
+      final access = (await invitations.resolve(issued.credential)).access;
+      final round =
+          (await harness.server.stores
+                  .of('Round')
+                  .findJson(target.scheduledRoundId))!['ordinal']!
+              as int;
+      Future<core.ReviewRequestResult> ask(String id) =>
+          ReviewService(server).request(
+            access,
+            round,
+            clientMutationId: id,
+            baseScoreRevision: 1,
+            components: const {'time_flown': 580, 'launch_height': 200},
+            message: 'Please check',
+          );
+
+      // A real request, accepted before the correction arrives.
+      final first = await ask('review-1');
+      expect(first.replayed, isFalse);
+      final slot = (await server.scorePlaceholderRepository.findForAssignment(
+        target.id,
+      ))!;
+      expect(slot.state, core.ScorePlaceholderState.inReview);
+
+      const corrected = {'time_flown': 560, 'launch_height': 200};
+      final time = DateTime.utc(2026, 10, 14, 9);
+      if (bulk) {
+        await ScoresService(harness.clientRepository).enterOfficialScores(
+          contestId,
+          [
+            core.BulkScoreEntry(
+              assignmentId: target.id,
+              clientMutationId: 'fix-1',
+              baseScoreRevision: 1,
+              components: corrected,
+              reason: 'Timing fix',
+            ),
+          ],
+          actorId: harness.account,
+          metadata: meta('bulk-1', time),
+        );
+      } else {
+        await ScoresService(harness.clientRepository).enterOfficialScore(
+          contestId,
+          target.id,
+          clientMutationId: 'fix-1',
+          baseScoreRevision: 1,
+          components: corrected,
+          reason: 'Timing fix',
+          actorId: harness.account,
+          metadata: meta('fix-1', time),
+        );
+      }
+      final legacy = [
+        for (final m in await harness.outbox(scope)) ungrouped(m),
+      ];
+      final scoreParts = [
+        for (final m in legacy)
+          if (m.entityType != 'ScorePlaceholder') m,
+      ];
+      final slotPart = [
+        for (final m in legacy)
+          if (m.entityType == 'ScorePlaceholder') m,
+      ];
+      expect(slotPart, hasLength(1));
+
+      // The official score arrives alone.
+      final one = await harness.exchange(scope, mutations: scoreParts);
+      expect(
+        one.results.map((r) => r.outcome),
+        everyElement(core.MutationOutcome.accepted),
+      );
+      final reviews = server.reviewRequestRepository;
+      expect(await reviews.listOpenForContest(contestId), isEmpty);
+
+      // A participant asks for a review of the revision the slot still
+      // holds: refused, while the score has moved ahead of the slot.
+      await expectLater(
+        ask('review-2'),
+        throwsA(
+          isA<core.ContestStateError>().having(
+            (e) => e.code,
+            'code',
+            'score_changed',
+          ),
+        ),
+      );
+      // A request that slipped in some other way (an older service) is
+      // closed when the slot advances.
+      final held = (await server.scorePlaceholderRepository.findForAssignment(
+        target.id,
+      ))!;
+      await reviews.recordRequest(
+        core.ReviewRequest.fromJson({
+          ...first.review.toJson(),
+          'id': core.Id.create().value,
+          'client_mutation_id': 'review-3',
+          'state': 'Submitted',
+          'decision_actor_id': null,
+          'decision_time': null,
+          'decision_message': null,
+          'revision': 0,
+        }),
+        core.ScorePlaceholder.fromJson({...held.toJson(), 'state': 'InReview'}),
+        metadata: core.MutationMetadata(
+          clientMutationId: 'review-3',
+          authority: core.Authority.participant,
+          clientTime: DateTime.utc(2026, 10, 14, 8, 45),
+        ),
+      );
+      expect(await reviews.listOpenForContest(contestId), hasLength(1));
+
+      // The slot arrives in a later exchange.
+      final two = await harness.exchange(scope, mutations: slotPart);
+      expect(
+        two.results.map((r) => r.outcome),
+        everyElement(core.MutationOutcome.accepted),
+      );
+      final after = (await server.scorePlaceholderRepository.findForAssignment(
+        target.id,
+      ))!;
+      final official = await server.officialScoreRepository
+          .currentForPlaceholder(after.id);
+      expect(after.scoreRevision, 2);
+      expect(official!.scoreRevision, 2);
+      expect(await reviews.listOpenForContest(contestId), isEmpty);
+
+      // The accepted request still answers with its own id, closed.
+      final replay = await ask('review-1');
+      expect(replay.replayed, isTrue);
+      expect(replay.review.id, first.review.id);
+      expect(replay.review.state, core.ReviewRequestState.superseded);
+
+      // Sending everything again adds no write and no audit.
+      final audits = await harness.server.count('audit_events');
+      final records = await harness.serverMutationCount();
+      await harness.exchange(scope, mutations: scoreParts);
+      await harness.exchange(scope, mutations: slotPart);
+      expect(await harness.server.count('audit_events'), audits);
+      expect(await harness.serverMutationCount(), records);
+    });
+  }
 
   for (final bulk in [false, true]) {
     test('a native ${bulk ? 'bulk entry' : 'correction'} is one aggregate with '

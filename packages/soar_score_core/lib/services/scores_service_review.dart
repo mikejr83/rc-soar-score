@@ -385,6 +385,16 @@ class ReviewService {
         'review_not_available',
         'this flight has no score to review yet',
       );
+    } else if (official != null &&
+        official.scoreRevision > placeholder.scoreRevision) {
+      // A director's correction reached the service in pieces (an older
+      // installation sends the official score and the slot in separate
+      // exchanges): the slot has yet to advance to the score that stands.
+      // A review of the old revision would be left open on a replaced score.
+      refusal = ContestStateError(
+        'score_changed',
+        'the score is being updated; refresh and try again',
+      );
     } else if (reviews.any((r) => r.isOpen) ||
         placeholder.state == ScorePlaceholderState.inReview) {
       refusal = _alreadyOpen();
