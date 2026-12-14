@@ -14,6 +14,51 @@ import 'package:soar_score_core/soar_score_core.dart';
 
 final _logger = Logger('Scores');
 
+/// Whether a score the unlock covers became official after the contest's
+/// latest public projection was built: the unlock (or a repeat of it after a
+/// failed publish) has something to publish. An unlock that accepted nothing
+/// leaves the public projection alone, whatever other rounds hold.
+Future<bool> _publicationBehind(
+  Repository repository,
+  Id contestId,
+  LockOutcome outcome,
+) async {
+  final identity = await repository.publicationIdentityRepository
+      .findForContest(contestId);
+  if (identity == null) return false;
+  final latest = await repository.publicationProjectionRepository
+      .latestForPublication(identity.id);
+  if (latest == null) return false;
+  final Iterable<Id> placeholders;
+  if (outcome.scope == LockScope.score) {
+    placeholders = [outcome.targetId];
+  } else {
+    final round = outcome.scope == LockScope.round
+        ? await repository.roundRepository.findById(outcome.targetId)
+        : await repository.roundRepository.findById(
+            (await repository.roundGroupRepository.findById(outcome.targetId))!
+                .roundId,
+          );
+    final assignments = [
+      for (final a
+          in await repository.matrixAssignmentRepository.listLiveForRound(
+            round!.id,
+          ))
+        if (outcome.group == null || a.group == outcome.group) a.id,
+    ];
+    placeholders = [
+      for (final p
+          in await repository.scorePlaceholderRepository.listForAssignments(
+            assignments,
+          ))
+        p.id,
+    ];
+  }
+  final officials = await repository.officialScoreRepository
+      .currentForPlaceholders(placeholders);
+  return officials.values.any((o) => o.setAt.isAfter(latest.publishedAt));
+}
+
 /// The publish key of an unlock: the same for a repeat of a request that
 /// changed nothing since, new once an acceptance made scores official.
 Future<String> _unlockPublishKey(
@@ -193,7 +238,8 @@ void addScoreRoutes(
         outcome = outcome.withRevision(
           (await applyLock(dryRun: true)).revision,
         );
-        if (publishingEnabled) {
+        if (publishingEnabled &&
+            await _publicationBehind(repository, contestId, outcome)) {
           final slot =
               outcome.assignmentId ??
               (await repository.matrixAssignmentRepository.listLiveForRound(

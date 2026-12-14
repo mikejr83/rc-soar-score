@@ -753,15 +753,18 @@ void _tests(SliceBackend backend) {
 
         // A genuine later change is published again.
         await lock({'action': 'lock', ...scoreScope(1)});
-        await enter(
+        final fixed = await enter(
           slotOf(1, 1),
-          base: 1,
+          base: (await placeholder(slotOf(1, 1))).scoreRevision,
           reason: 'fix',
           correct: true,
           mutation: 'fix',
         );
-        await unlock(scoreScope(1));
+        expect(fixed.status, 201, reason: '${fixed.body}');
         expect(await published_(), greaterThan(afterFirst));
+        final afterFix = await published_();
+        await unlock(scoreScope(1));
+        expect(await published_(), afterFix, reason: 'nothing new to publish');
       });
 
       test('an unlock before the round is complete accepts nothing', () async {
@@ -771,6 +774,67 @@ void _tests(SliceBackend backend) {
         await unlock(scoreScope(1));
         expect(await officialOf(1, 1), isNull);
         expect(await officialOf(1, 2), isNull);
+      });
+    });
+
+    group('Round completion publishing', () {
+      setUp(() => open(mode: 'RoundCompletion'));
+
+      Future<core.Id> publishAfterRoundOne() async {
+        for (var i = 0; i < 4; i++) {
+          expect((await enter(slot(1, i), mutation: 'r1-$i')).status, 201);
+        }
+        final contest = await api.expectOk('GET', '/contests/$_contestId');
+        final published = await api.expectOk(
+          'POST',
+          '/contests/$_contestId/publication',
+          status: 201,
+          body: {
+            'client_mutation_id': 'publish-1',
+            'source_contest_revision': contest['revision'],
+          },
+        );
+        return core.Id.parse(published['publication_id']! as String);
+      }
+
+      test('a no-op unlock publishes nothing, so a later round stays '
+          'private until it is complete', () async {
+        final publication = await publishAfterRoundOne();
+        Future<int> count() async =>
+            (await repository.publicationProjectionRepository
+                    .listForPublication(publication))
+                .length;
+        final before = await count();
+        expect((await enter(slot(2, 0), mutation: 'r2-0')).status, 201);
+        expect(await count(), before, reason: 'round 2 is incomplete');
+
+        for (final body in [
+          {'scope': 'score', 'assignment_id': idOf(slot(1, 0))},
+          {
+            'scope': 'group',
+            'round_id': rounds[0]['id'],
+            'group': slot(1, 0)['group'],
+          },
+          {'scope': 'round', 'round_id': rounds[0]['id']},
+        ]) {
+          final answer = await lock({'action': 'unlock', ...body});
+          expect(answer.status, 200, reason: '${answer.body}');
+          expect(answer.body['changed'], isFalse);
+          expect(await count(), before, reason: '${body['scope']}');
+        }
+        final public = await api.publicGet('/publications/$publication');
+        expect(
+          (public.body['scores']! as List).where(
+            (e) => (e as Map)['round'] == 2,
+          ),
+          isEmpty,
+        );
+
+        // Completing round 2 still publishes it.
+        for (var i = 1; i < 4; i++) {
+          await enter(slot(2, i), mutation: 'r2-$i');
+        }
+        expect(await count(), before + 1);
       });
     });
 
