@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
-import '../../../l10n/app_localizations.dart';
-
 import '../../../services/reports/pilot_cards/card_columns.dart';
 import '../../../services/reports/pilot_cards/card_geometry.dart';
 import '../../../services/reports/pilot_cards/card_sheet_decision.dart';
@@ -18,7 +16,6 @@ import '../../../services/reports/viewer/page_setup.dart';
 import '../../../services/reports/viewer/report_spec.dart';
 import '../../../services/scoring/scoring_page_data.dart';
 import '../viewer/report_definition.dart';
-import '../viewer/viewer_banner.dart';
 import 'pilot_card_view.dart';
 import 'pilot_cards_controls.dart';
 import 'pilot_cards_dialogs.dart';
