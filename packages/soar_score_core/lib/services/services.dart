@@ -10,6 +10,7 @@ export 'contest_details.dart';
 export 'contest_results.dart';
 export 'contest_scores.dart';
 export 'participant_flights.dart';
+export 'director_review.dart';
 export 'participant_review.dart';
 export 'review_supersession.dart';
 export 'participant_submission.dart';
