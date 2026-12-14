@@ -710,6 +710,79 @@ void _tests(SliceBackend backend) {
     });
   });
 
+  group('when the official score arrives ahead of the placeholder', () {
+    setUp(() => open());
+
+    Future<core.ReviewRequest> aheadOfSlot() async {
+      expect((await submit(1, 1)).$1, 201);
+      final submitted = await placeholderOf(1, 1);
+      expect((await review(1, base: submitted.scoreRevision)).$1, 201);
+      final slot = await placeholderOf(1, 1);
+      final attempt = (await repository.scoreAttemptRepository.findById(
+        slot.currentAttemptId!,
+      ))!;
+      // The official row arrives before its placeholder update.
+      await repository.officialScoreRepository.append(
+        core.OfficialScore(
+          id: core.Id.parse('019c0000-0000-7000-8000-000000009851'),
+          contestId: slot.contestId,
+          scorePlaceholderId: slot.id,
+          scoreAttemptId: attempt.id,
+          scoreRevision: slot.scoreRevision + 1,
+          components: attempt.rawComponents,
+          setAt: DateTime.utc(2026, 10, 17, 17),
+          setBy: api.director,
+          reason: 'test: official score arrived before placeholder',
+        ),
+        metadata: director('official-ahead'),
+      );
+      return onlyReview(1, 1);
+    }
+
+    for (final outcome in ['approve', 'reject', 'supersede']) {
+      test('$outcome returns score_changed without writing', () async {
+        final pending = await aheadOfSlot();
+        final slot = await placeholderOf(1, 1);
+        final officials = repository.officialScoreRepository;
+        final beforeOfficials = await officials.listForPlaceholder(slot.id);
+        final beforeAudits = await auditCount('review ');
+
+        final answer = await decide(pending, outcome);
+        expect(answer.status, 409, reason: '${answer.body}');
+        expect(errorCode(answer), 'score_changed');
+        expect((await onlyReview(1, 1)).isOpen, isTrue);
+        expect(await placeholderOf(1, 1), slot);
+        expect(await officials.listForPlaceholder(slot.id), beforeOfficials);
+        expect(await auditCount('review '), beforeAudits);
+      });
+    }
+
+    test('once the slot catches up the request is stale', () async {
+      final pending = await aheadOfSlot();
+      final slot = await placeholderOf(1, 1);
+      await repository.scorePlaceholderRepository.save(
+        core.ScorePlaceholder(
+          id: slot.id,
+          contestId: slot.contestId,
+          contestParticipationId: slot.contestParticipationId,
+          assignmentId: slot.assignmentId,
+          state: core.ScorePlaceholderState.official,
+          scoreRevision: slot.scoreRevision + 1,
+          currentAttemptId: slot.currentAttemptId,
+          revision: slot.revision,
+        ),
+        metadata: director('catch-up'),
+      );
+      final standing = (await officialOf(1, 1))!;
+      for (final outcome in ['approve', 'reject']) {
+        final refused = await decide(pending, outcome);
+        expect(errorCode(refused), 'review_stale');
+      }
+      expect((await decide(pending, 'supersede')).status, 201);
+      expect(await officialOf(1, 1), standing);
+    });
+  });
+
   group('an unknown review', () {
     setUp(() => open());
 

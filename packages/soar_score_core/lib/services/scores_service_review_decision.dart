@@ -164,6 +164,16 @@ class DirectorReviewService {
         'this score is locked; unlock it to decide the review',
       );
     }
+    final newest = await repository.officialScoreRepository
+        .currentForPlaceholder(placeholder.id);
+    if (newest != null && newest.scoreRevision > placeholder.scoreRevision) {
+      // A director's score reached the service in pieces (the official score
+      // before its slot update): decide once the slot has caught up.
+      throw ContestStateError(
+        'score_changed',
+        'the score is being updated; refresh and try again',
+      );
+    }
     if (review.baseScoreRevision != placeholder.scoreRevision &&
         outcome != ReviewDecisionOutcome.supersede) {
       throw ContestStateError(
