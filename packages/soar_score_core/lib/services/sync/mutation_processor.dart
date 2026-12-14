@@ -21,6 +21,7 @@ import '../../enums/sync_reason_code.dart';
 import '../../repositories/recorded_score.dart';
 import '../../repositories/sync_acceptor_store.dart';
 import '../../repositories/sync_scope_key.dart';
+import '../scores_service.dart' show supersededByOfficialSelectionReason;
 import 'exchange_context.dart';
 import 'sync_exchange.dart';
 import 'field_merge.dart';
@@ -618,6 +619,14 @@ class MutationProcessor {
     }
 
     // The change was made on an older revision than the one stored.
+    //
+    // The server closed the review itself when it accepted the move or the
+    // correction that replaced its score; the installation's own copy of the
+    // same transition follows in the aggregate on the revision before.
+    if (s.m.entityType == 'ReviewRequest' &&
+        _isEquivalentSupersession(entity, stored)) {
+      return _acceptStored(s, stored);
+    }
     final latest = await _latestAccepted(s, stored);
     if (_directorPrecedence.contains(s.m.entityType) &&
         s.m.authority == Authority.director &&
@@ -671,6 +680,18 @@ class MutationProcessor {
       acceptedMutation: latest,
     );
   }
+
+  /// Whether [submitted] closes a review as the stored row already says: both
+  /// `Superseded`, for the same reason. The decision time differs by clock
+  /// and is not part of the transition.
+  bool _isEquivalentSupersession(
+    Map<String, Object?> submitted,
+    Map<String, Object?> stored,
+  ) =>
+      submitted['state'] == 'Superseded' &&
+      stored['state'] == 'Superseded' &&
+      submitted['decision_message'] != null &&
+      submitted['decision_message'] == stored['decision_message'];
 
   bool _mayMerge(_Step s) {
     if (!SyncEntityCatalog.fixedAfterConfiguration.contains(s.m.entityType)) {
@@ -730,6 +751,7 @@ class MutationProcessor {
         if (number <= newest) {
           return _officialScoreCollision(s, latest!, newest);
         }
+        await _closeReviewsOfDirectorScore(s, entity);
       case 'MatrixAssignment':
         final supersedes = s.payload.supersedes;
         if (supersedes != null) {
@@ -817,7 +839,24 @@ class MutationProcessor {
       sourceId,
     );
     if (placeholders.isEmpty) return;
-    final placeholderId = Id.parse(placeholders.single['id']! as String);
+    await _closeOpenReviews(
+      s,
+      Id.parse(placeholders.single['id']! as String),
+      'superseded_by_move',
+    );
+  }
+
+  /// Closes the open reviews of [placeholderId] as `Superseded` for [code],
+  /// each with a sync change (in the aggregate of the mutation being decided)
+  /// and an audit event. The installation's own copy of the same transition
+  /// arrives later in the aggregate and is answered with this one
+  /// ([_isEquivalentSupersession]).
+  Future<void> _closeOpenReviews(
+    _Step s,
+    Id placeholderId,
+    String code, {
+    Map<String, Object?> detail = const {},
+  }) async {
     final now = s.ctx.clock();
     for (final stored in await s.tx.findEntitiesWhere(
       'ReviewRequest',
@@ -841,7 +880,7 @@ class MutationProcessor {
         state: ReviewRequestState.superseded,
         decisionActorId: s.ctx.accountId,
         decisionTime: now,
-        decisionMessage: 'superseded_by_move',
+        decisionMessage: code,
         revision: review.revision + 1,
       );
       final json = closed.toJson();
@@ -879,11 +918,30 @@ class MutationProcessor {
           resultingRevision: closed.revision,
           serverTimestamp: now,
           clientTimestamp: s.m.clientTime,
-          reason: jsonEncode({'v': 1, 'code': 'superseded_by_move'}),
+          reason: jsonEncode({'v': 1, 'code': code, ...detail}),
           outcome: AuditOutcome.success,
         ),
       );
     }
+  }
+
+  /// A director's new official score (a correction or an entry, single or
+  /// bulk) replaces the score any open review was made on. The installation
+  /// cannot know of a review opened after its last pull, and opening one
+  /// changes no score revision, so the server closes them here.
+  ///
+  /// Not for a first upload, which carries the contest's history as it was.
+  Future<void> _closeReviewsOfDirectorScore(
+    _Step s,
+    Map<String, Object?> score,
+  ) async {
+    if (s.m.authority != Authority.director || s.initialUploadHistory) return;
+    await _closeOpenReviews(
+      s,
+      Id.parse(score['score_placeholder_id']! as String),
+      supersededByOfficialSelectionReason,
+      detail: {'official_score_id': score['id']},
+    );
   }
 
   /// A director's official score collides with one stored for the same
@@ -905,6 +963,7 @@ class MutationProcessor {
         by != null &&
         _byParticipant(by)) {
       final renumbered = {...s.payload.entity, 'score_revision': newest + 1};
+      await _closeReviewsOfDirectorScore(s, renumbered);
       final recordId = s.ctx.newId();
       final result = await _store_(s, renumbered, recordId: recordId);
       await _log.silentRecord(

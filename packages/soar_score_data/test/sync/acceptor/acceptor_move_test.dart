@@ -166,6 +166,196 @@ void _tests(Backend backend) {
     },
   );
 
+  core.MutationMetadata meta(String id, DateTime time) => core.MutationMetadata(
+    clientMutationId: id,
+    authority: core.Authority.director,
+    clientTime: time,
+    actorId: harness.account,
+  );
+
+  /// The director's installation scores [assignment] and uploads it.
+  Future<void> scoreOnClient(
+    core.MatrixAssignment assignment,
+    String id,
+  ) async {
+    await ScoresService(harness.clientRepository).enterOfficialScore(
+      contestId,
+      assignment.id,
+      clientMutationId: id,
+      baseScoreRevision: 0,
+      components: const {'time_flown': 540, 'launch_height': 200},
+      actorId: harness.account,
+      metadata: meta(id, DateTime.utc(2026, 10, 14, 8)),
+    );
+    final sent = await harness.outbox(scope);
+    final out = await harness.exchange(scope, mutations: sent);
+    await harness.acknowledge(sent, out.results);
+  }
+
+  /// A pilot's open review of the score on [assignment], stored on the server.
+  Future<core.ReviewRequest> reviewOnServer(
+    core.MatrixAssignment assignment,
+    String id,
+  ) async {
+    final slot = (await harness.serverRepository.scorePlaceholderRepository
+        .findForAssignment(assignment.id))!;
+    return harness.serverRepository.reviewRequestRepository.save(
+      core.ReviewRequest.fromJson({
+        'id': core.Id.create().value,
+        'contest_id': contestId.value,
+        'score_placeholder_id': slot.id.value,
+        'proposed_components': {'time_flown': 560},
+        'participant_message': 'Please check',
+        'requester_id': harness.account.value,
+        'requester_kind': 'Account',
+        'client_mutation_id': id,
+        'base_score_revision': slot.scoreRevision,
+        'requested_at': '2026-10-14T15:00:00Z',
+        'state': 'Submitted',
+        'revision': 0,
+      }),
+      metadata: metadata(),
+    );
+  }
+
+  Future<List<core.MatrixAssignment>> assignments() async =>
+      (await harness.server.stores.of('MatrixAssignment').all())
+          .cast<core.MatrixAssignment>();
+
+  test(
+    'a native move after the review was pulled syncs, closing it once',
+    () async {
+      await scoreOnClient(source, 'score-1');
+      final review = await reviewOnServer(source, 'review-1');
+      // The director's installation pulls the open review.
+      await harness.client.applier.apply(
+        core.ReplicatedChange(
+          scope: scope,
+          sequence: await harness.server.count('mutation_records'),
+          entityType: 'ReviewRequest',
+          entityId: review.id,
+          revision: review.revision,
+          payload: (await harness.stored('ReviewRequest', review.id))!,
+          isDelete: false,
+        ),
+      );
+
+      final slot = (await harness.clientRepository.scorePlaceholderRepository
+          .findForAssignment(source.id))!;
+      await AssignmentMoveService(
+        harness.clientRepository,
+        clock: () => DateTime.utc(2026, 10, 14, 9),
+      ).move(
+        contestId,
+        source.id,
+        id: core.Id.create(),
+        group: source.group,
+        lane: source.lane,
+        reason: core.discardScoreReason,
+        expectedScoreRevision: slot.scoreRevision,
+        actorId: harness.account,
+        metadata: meta('move-1', DateTime.utc(2026, 10, 14, 9)),
+      );
+      final sent = await harness.outbox(scope);
+      expect(sent.map((m) => m.entityType), contains('ReviewRequest'));
+
+      final out = await harness.exchange(scope, mutations: sent);
+      expect(
+        out.results.map((r) => r.outcome),
+        everyElement(core.MutationOutcome.accepted),
+      );
+      final closed = (await harness.serverRepository.reviewRequestRepository
+          .findByClientMutationId(contestId, 'review-1'))!;
+      expect(closed.id, review.id);
+      expect(closed.state, core.ReviewRequestState.superseded);
+      // The server's decision stands, and it is written once.
+      expect(closed.decisionTime!.isAfter(DateTime.utc(2026, 10, 15)), isTrue);
+      final audits = await harness.server.count('audit_events');
+      final records = await harness.serverMutationCount();
+
+      final again = await harness.exchange(scope, mutations: sent);
+      expect(
+        again.results.map((r) => r.outcome),
+        everyElement(core.MutationOutcome.accepted),
+      );
+      expect(await harness.server.count('audit_events'), audits);
+      expect(await harness.serverMutationCount(), records);
+      expect(
+        (await harness.serverRepository.reviewRequestRepository
+            .listOpenForContest(contestId)),
+        isEmpty,
+      );
+    },
+  );
+
+  for (final bulk in [false, true]) {
+    test(
+      'a native ${bulk ? 'bulk entry' : 'correction'} closes a review it never '
+      'saw',
+      () async {
+        final target = (await assignments()).first;
+        await scoreOnClient(target, 'score-1');
+        final review = await reviewOnServer(target, 'review-1');
+        final slot = (await harness.serverRepository.scorePlaceholderRepository
+            .findForAssignment(target.id))!;
+
+        // The correction is made on the installation before it pulls.
+        final time = DateTime.utc(2026, 10, 14, 9);
+        const corrected = {'time_flown': 560, 'launch_height': 200};
+        if (bulk) {
+          final outcomes = await ScoresService(harness.clientRepository)
+              .enterOfficialScores(
+                contestId,
+                [
+                  core.BulkScoreEntry(
+                    assignmentId: target.id,
+                    clientMutationId: 'fix-1',
+                    baseScoreRevision: slot.scoreRevision,
+                    components: corrected,
+                    reason: 'Timing fix',
+                  ),
+                ],
+                actorId: harness.account,
+                metadata: meta('bulk-1', time),
+              );
+          expect(outcomes.single.statusCode, 201);
+        } else {
+          await ScoresService(harness.clientRepository).enterOfficialScore(
+            contestId,
+            target.id,
+            clientMutationId: 'fix-1',
+            baseScoreRevision: slot.scoreRevision,
+            components: corrected,
+            reason: 'Timing fix',
+            actorId: harness.account,
+            metadata: meta('fix-1', time),
+          );
+        }
+        final sent = await harness.outbox(scope);
+        final out = await harness.exchange(scope, mutations: sent);
+        expect(
+          out.results.map((r) => r.outcome),
+          everyElement(core.MutationOutcome.accepted),
+        );
+
+        final closed = (await harness.serverRepository.reviewRequestRepository
+            .findByClientMutationId(contestId, 'review-1'))!;
+        expect(closed.id, review.id);
+        expect(closed.state, core.ReviewRequestState.superseded);
+        expect(
+          await harness.serverRepository.reviewRequestRepository
+              .listOpenForContest(contestId),
+          isEmpty,
+        );
+        final audits = await harness.server.count('audit_events');
+        final records = await harness.serverMutationCount();
+        await harness.exchange(scope, mutations: sent);
+        expect(await harness.server.count('audit_events'), audits);
+        expect(await harness.serverMutationCount(), records);
+      },
+    );
+  }
+
   test(
     'marks the old assignment and sends both to the other installation',
     () async {
