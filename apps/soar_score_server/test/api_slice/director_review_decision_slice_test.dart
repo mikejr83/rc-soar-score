@@ -783,6 +783,124 @@ void _tests(SliceBackend backend) {
     });
   });
 
+  group('a repeated decision after a correction', () {
+    Future<void> correct(int pilot) async {
+      final slot = await placeholderOf(1, pilot);
+      final answer = await api.send(
+        'POST',
+        '/contests/$_contestId/assignments/${slot.assignmentId.value}/scores',
+        body: {
+          'client_mutation_id': 'dir-after-review-$pilot',
+          'base_score_revision': slot.scoreRevision,
+          'components': {..._score, 'time_flown': 500},
+          'reason': 'Corrected at the field',
+        },
+      );
+      expect(answer.status, 201, reason: '${answer.body}');
+    }
+
+    Future<void> expectOriginal(
+      core.ReviewRequest pending,
+      String decision,
+      SliceResponse first,
+      core.OfficialScore newer,
+    ) async {
+      final audits = await auditCount('review ');
+      final retry = await decide(pending, decision);
+      expect(retry.status, 200, reason: '${retry.body}');
+      expect(retry.body['replayed'], isTrue);
+      expect(retry.body['official_score_id'], first.body['official_score_id']);
+      expect(retry.body['score_revision'], first.body['score_revision']);
+      expect(await officialOf(1, 1), newer);
+      expect(await auditCount('review '), audits);
+    }
+
+    test('answers an approval with its own score', () async {
+      await open();
+      await submit(1, 1);
+      await review(1);
+      final pending = await onlyReview(1, 1);
+      final first = await decide(pending, 'approve');
+      expect(first.body['official_score_id'], isNotNull);
+      await correct(1);
+      final newer = (await officialOf(1, 1))!;
+      expect(newer.scoreRevision, 3);
+      await expectOriginal(pending, 'approve', first, newer);
+    });
+
+    test('answers a rejection that made a submission official', () async {
+      await open();
+      await submit(1, 1);
+      await review(1);
+      final pending = await onlyReview(1, 1);
+      final first = await decide(pending, 'reject');
+      expect(first.body['official_score_id'], isNotNull);
+      await correct(1);
+      await expectOriginal(pending, 'reject', first, (await officialOf(1, 1))!);
+    });
+
+    test('answers a rejection that only closed review', () async {
+      await open(policy: 'EndOfRound');
+      await submit(1, 1);
+      await submit(2, 1);
+      await submit(3, 1);
+      final base = (await placeholderOf(1, 1)).scoreRevision;
+      await review(1, base: base);
+      final pending = await onlyReview(1, 1);
+      final first = await decide(pending, 'reject');
+      expect(first.body['official_score_id'], isNull);
+      expect(first.body['score_revision'], base);
+      await correct(1);
+      await expectOriginal(pending, 'reject', first, (await officialOf(1, 1))!);
+    });
+  });
+
+  group('superseding a held submission', () {
+    test('releases an eligible EndOfRound score', () async {
+      await open(policy: 'EndOfRound');
+      await submit(1, 1);
+      await submit(2, 1);
+      final slot = await placeholderOf(1, 1);
+      expect((await review(1, base: slot.scoreRevision)).$1, 201);
+      final pending = await onlyReview(1, 1);
+
+      await submit(3, 1);
+      final otherBefore = await officialOf(1, 2);
+      expect(otherBefore, isNotNull, reason: 'the round is eligible');
+      expect(await officialOf(1, 1), isNull, reason: 'the review holds P1');
+
+      final result = await decide(pending, 'supersede');
+      expect(result.status, 201, reason: '${result.body}');
+      expect(result.body['state'], 'Superseded');
+      final released = await officialOf(1, 1);
+      expect(released, isNotNull, reason: 'no further score entry is needed');
+      expect(released!.components, _score);
+      expect(released.selectionOrigin, core.SelectionOrigin.automatic);
+      expect(await officialOf(1, 2), otherBefore);
+      expect(await auditCount('review superseded: '), 1);
+
+      final retry = await decide(pending, 'supersede');
+      expect(retry.status, 200);
+      expect(await officialOf(1, 1), released);
+      expect(await auditCount('review superseded: '), 1);
+    });
+
+    test('keeps a submission waiting while the round is incomplete', () async {
+      await open(policy: 'EndOfRound');
+      await submit(1, 1);
+      await submit(2, 1);
+      await review(1);
+      await decide(await onlyReview(1, 1), 'supersede');
+      expect(await officialOf(1, 1), isNull);
+      expect(
+        (await placeholderOf(1, 1)).state,
+        core.ScorePlaceholderState.submitted,
+      );
+      await submit(3, 1);
+      expect(await officialOf(1, 1), isNotNull);
+    });
+  });
+
   group('an unknown review', () {
     setUp(() => open());
 

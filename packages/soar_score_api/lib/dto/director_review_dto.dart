@@ -156,7 +156,7 @@ class DecideReviewResponse {
         decisionMessage: result.review.state == ReviewRequestState.rejected
             ? result.review.decisionMessage
             : null,
-        scoreRevision: result.placeholder.scoreRevision,
+        scoreRevision: result.scoreRevision,
         officialScoreId: result.officialScore?.id,
         replayed: result.replayed,
       );

@@ -86,12 +86,17 @@ class ReviewDecisionResult extends Equatable {
   const ReviewDecisionResult({
     required this.review,
     required this.placeholder,
+    required this.scoreRevision,
     this.officialScore,
     this.replayed = false,
   });
 
   final ReviewRequest review;
   final ScorePlaceholder placeholder;
+
+  /// The revision of the score that stood after the decision. For a repeat it
+  /// is the one the decision left, whatever has been entered since.
+  final int scoreRevision;
 
   /// The official score the decision stored: a new version for an approval,
   /// or for a rejection of a submission that was not official yet.
@@ -102,5 +107,11 @@ class ReviewDecisionResult extends Equatable {
   bool get changedScore => officialScore != null;
 
   @override
-  List<Object?> get props => [review, placeholder, officialScore, replayed];
+  List<Object?> get props => [
+    review,
+    placeholder,
+    scoreRevision,
+    officialScore,
+    replayed,
+  ];
 }

@@ -73,7 +73,10 @@ void addDirectorReviewRoutes(
       actorId: principal.accountId,
       metadata: writeMetadata(principal),
     );
-    if (result.changedScore) {
+    // Superseding releases a submission the review held, which automatic
+    // officialization may now accept, so it runs the pass too.
+    final releases = body.decision == ReviewDecisionOutcome.supersede;
+    if (result.changedScore || releases) {
       // A replay finishes what a request that stopped after the decision may
       // have missed.
       final warning = await recalculationService.recalculateAfterEntry(
@@ -89,7 +92,9 @@ void addDirectorReviewRoutes(
           await publicUpdates.afterScoreEntry(
             contestId,
             assignmentId: result.placeholder.assignmentId,
-            entryMutationId: result.officialScore!.id.value,
+            entryMutationId:
+                result.officialScore?.id.value ??
+                'review-${result.review.id.value}',
           );
         } on Object catch (error, stackTrace) {
           _logger.warning(

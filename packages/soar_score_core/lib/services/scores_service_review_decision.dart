@@ -293,6 +293,7 @@ class DirectorReviewService {
     return ReviewDecisionResult(
       review: stored.supersededReviews.single,
       placeholder: stored.placeholder,
+      scoreRevision: stored.officialScore.scoreRevision,
       officialScore: stored.officialScore,
     );
   }
@@ -335,6 +336,7 @@ class DirectorReviewService {
       return ReviewDecisionResult(
         review: stored.supersededReviews.single,
         placeholder: stored.placeholder,
+        scoreRevision: stored.placeholder.scoreRevision,
       );
     }
     // A submission the director has not made official: rejecting the change
@@ -378,6 +380,7 @@ class DirectorReviewService {
     return ReviewDecisionResult(
       review: stored.supersededReviews.single,
       placeholder: stored.placeholder,
+      scoreRevision: stored.officialScore.scoreRevision,
       officialScore: stored.officialScore,
     );
   }
@@ -412,7 +415,11 @@ class DirectorReviewService {
       audits: [_audit(slot, decided, 'superseded', now, metadata, note)],
       metadata: metadata,
     );
-    return ReviewDecisionResult(review: stored, placeholder: updated);
+    return ReviewDecisionResult(
+      review: stored,
+      placeholder: updated,
+      scoreRevision: updated.scoreRevision,
+    );
   }
 
   /// The answer to a review that is decided already: the same decision is a
@@ -445,18 +452,35 @@ class DirectorReviewService {
         entityId: review.scorePlaceholderId,
       );
     }
-    final official = await repository.officialScoreRepository
-        .currentForPlaceholder(placeholder.id);
+    // The score this decision made, from the slot's history: a correction
+    // entered since is a newer score, not part of the answer.
+    OfficialScore? made;
+    final history = await repository.officialScoreRepository.listForPlaceholder(
+      placeholder.id,
+    );
+    if (review.state == ReviewRequestState.approved) {
+      made = history
+          .where((o) => o.scoreAttemptId == review.resultingAttemptId)
+          .firstOrNull;
+    } else if (review.state == ReviewRequestState.rejected) {
+      made = history
+          .where(
+            (o) =>
+                o.selectionOrigin == SelectionOrigin.reviewDecision &&
+                o.reason == directorRejectedReviewReason &&
+                o.scoreRevision == review.baseScoreRevision + 1,
+          )
+          .firstOrNull;
+    }
     return ReviewDecisionResult(
       review: review,
       placeholder: placeholder,
-      officialScore:
-          official != null &&
-              official.selectionOrigin == SelectionOrigin.reviewDecision &&
-              official.scoreRevision == placeholder.scoreRevision &&
-              outcome != ReviewDecisionOutcome.supersede
-          ? official
-          : null,
+      scoreRevision:
+          made?.scoreRevision ??
+          (review.state == ReviewRequestState.superseded
+              ? placeholder.scoreRevision
+              : review.baseScoreRevision),
+      officialScore: made,
       replayed: true,
     );
   }
