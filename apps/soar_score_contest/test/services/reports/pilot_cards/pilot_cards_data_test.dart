@@ -5,7 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:soar_score_api/soar_score_api.dart';
+import 'package:soar_score_contest/l10n/app_localizations_de.dart';
+import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_contest/services/reports/pilot_cards/pilot_cards_data.dart';
+import 'package:soar_score_contest/widgets/reports/pilot_cards/pilot_cards_dialogs.dart';
 import 'package:soar_score_contest/services/reports/pilot_cards/pilot_invitations.dart';
 import 'package:soar_score_contest/services/scoring/score_entry_settings.dart';
 import 'package:soar_score_core/soar_score_core.dart';
@@ -198,7 +201,7 @@ void main() {
       staleRounds: {1},
     );
     expect(_rows(data, 1, prefill: true).first, (1, 'C', false));
-    expect(data.unavailableRounds, {1});
+    expect(data.unavailableRounds([participationId(1)], [1, 2]), [1]);
     // A blank card is not affected.
     expect(_rows(data, 1, prefill: false).first, (1, 'C', true));
   });
@@ -217,7 +220,7 @@ void main() {
       },
     );
     expect(_rows(data, 1, prefill: true).first, (1, 'C', false));
-    expect(data.unavailableRounds, {1});
+    expect(data.unavailableRounds([participationId(1)], [1, 2]), [1]);
   });
 
   test('a finalized re-flight with no counted flight prints no score', () {
@@ -228,7 +231,7 @@ void main() {
       scoredReFlight: true,
     );
     expect(_rows(data, 1, prefill: true).first, (1, 'C', false));
-    expect(data.unavailableRounds, {1});
+    expect(data.unavailableRounds([participationId(1)], [1, 2]), [1]);
     expect(_rows(data, 3, prefill: true), [(1, 'B', false), (2, 'A', false)]);
   });
 
@@ -299,6 +302,60 @@ void main() {
     late.complete(http.Response('{}', 200));
     await Future<void>.delayed(Duration.zero);
     expect(counted.staleRounds, {2, 3});
+  });
+
+  group('the score-omission banner', () {
+    // Pilot 1 is in the re-flight whose counted flight is not known; pilot 2
+    // is not, so a card of pilot 2 prints its scores.
+    final data = _cards(
+      status: ReFlightStatus.finalized,
+      scoredOriginal: true,
+      scoredReFlight: true,
+      staleRounds: {1},
+    );
+    final a = participationId(1);
+    final b = participationId(2);
+
+    List<String> leads(List<Id> pilots, List<int> rounds, bool prefill) => [
+      for (final banner in unavailableScoreBanners(
+        l10n: AppLocalizationsEn(),
+        data: data,
+        participations: pilots,
+        rounds: rounds,
+        prefill: prefill,
+      ))
+        banner.lead,
+    ];
+
+    test('covers only the cards and rounds being printed', () {
+      expect(leads([b], [1, 2], true), isEmpty);
+      expect(leads([a], [1, 2], true), ['Scores not printed for round 1.']);
+      expect(leads([a, b], [1, 2], true), ['Scores not printed for round 1.']);
+      expect(leads([a], [2], true), isEmpty);
+      expect(leads([a], [1, 2], false), isEmpty);
+      // Blank cards keep the re-flight assignment either way.
+      expect(_rows(data, 1, prefill: false).first, (1, 'C', true));
+    });
+
+    test('is localized and names every affected round', () {
+      final banner = unavailableScoreBanners(
+        l10n: AppLocalizationsDe(),
+        data: data,
+        participations: [a],
+        rounds: [1],
+        prefill: true,
+      ).single;
+      expect(banner.lead, 'Punkte für Runde 1 nicht gedruckt.');
+      expect(banner.text, AppLocalizationsDe().cardsScoresNotPrintedText);
+      expect(
+        AppLocalizationsEn().cardsScoresNotPrintedLead(2, '1, 3'),
+        'Scores not printed for rounds 1, 3.',
+      );
+      expect(
+        AppLocalizationsDe().cardsScoresNotPrintedLead(2, '1, 3'),
+        'Punkte für die Runden 1, 3 nicht gedruckt.',
+      );
+    });
   });
 
   test('a cancelled re-flight is ignored', () {

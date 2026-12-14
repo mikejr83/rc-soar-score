@@ -35,6 +35,7 @@ class CardRow {
     required this.group,
     this.lane,
     this.score,
+    this.scoreUnavailable = false,
   });
 
   final int round;
@@ -45,6 +46,9 @@ class CardRow {
 
   /// The score entered for the flight, or `null`.
   final CardScore? score;
+
+  /// The row's score is left out because which flight counts is not known.
+  final bool scoreUnavailable;
 }
 
 /// The flight of a round the engine counted for a pilot: its group and the
@@ -75,7 +79,6 @@ class PilotCardsData {
   PilotCardsData({
     required this.rowsByPilot,
     Map<String, List<CardRow>>? scoredRowsByPilot,
-    this.unavailableRounds = const {},
     required this.hasLanes,
     required this.motorRestart,
     required this.invitations,
@@ -196,7 +199,6 @@ class PilotCardsData {
       lane: assignment.lane,
       score: scoreOf(slots[assignment.id], points),
     );
-    final unavailable = <int>{};
     final blank = <String, List<CardRow>>{};
     final scored = <String, List<CardRow>>{};
     for (final MapEntry(key: pilot, value: byRound) in flights.entries) {
@@ -238,8 +240,8 @@ class PilotCardsData {
             round: round,
             group: rowOf(round, latest).group,
             lane: latest.lane,
+            scoreUnavailable: true,
           );
-          unavailable.add(round);
         }
         scored.putIfAbsent(pilot, () => []).add(row);
       }
@@ -250,7 +252,6 @@ class PilotCardsData {
     return PilotCardsData(
       rowsByPilot: blank,
       scoredRowsByPilot: scored,
-      unavailableRounds: unavailable,
       hasLanes: lanes,
       motorRestart: settings.restartsAllowed,
       invitations: invitations,
@@ -260,10 +261,6 @@ class PilotCardsData {
   /// A pilot's rows by participation id, in round order, as a blank card
   /// shows them.
   final Map<String, List<CardRow>> rowsByPilot;
-
-  /// Rounds whose scored rows are left blank because the counted flight is
-  /// not known yet (stale results).
-  final Set<int> unavailableRounds;
 
   /// The same rows as a card with the scores printed shows them.
   final Map<String, List<CardRow>> scoredRowsByPilot;
@@ -275,6 +272,21 @@ class PilotCardsData {
 
   /// The rows of [participation]; with [prefill] the rows of a card that
   /// prints the scores.
+  /// The rounds among [rounds] where a card of [participations] with the
+  /// scores printed leaves a score out because which flight counts is not
+  /// known, in round order.
+  List<int> unavailableRounds(
+    Iterable<Id> participations,
+    Iterable<int> rounds,
+  ) {
+    final shown = rounds.toSet();
+    return <int>{
+      for (final participation in participations)
+        for (final row in scoredRowsByPilot[participation.value] ?? const [])
+          if (row.scoreUnavailable && shown.contains(row.round)) row.round,
+    }.toList()..sort();
+  }
+
   List<CardRow> rowsOf(Id participation, {required bool prefill}) =>
       (prefill ? scoredRowsByPilot : rowsByPilot)[participation.value] ??
       const [];

@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
+import '../../../l10n/app_localizations.dart';
+
 import '../../../services/reports/pilot_cards/card_columns.dart';
 import '../../../services/reports/pilot_cards/card_geometry.dart';
 import '../../../services/reports/pilot_cards/card_sheet_decision.dart';
@@ -182,35 +184,6 @@ class PilotCardsReport extends DataReportDefinition<PilotCardsData> {
     pages: const [SizedBox.shrink()],
   );
 
-  /// With the scores printed, a round whose counted flight is not known yet
-  /// prints no score; say so until the results are recalculated.
-  List<ReportBanner> _staleBanners(
-    PilotCardsData data,
-    List<int> rounds,
-    bool prefill,
-  ) {
-    final affected = [
-      for (final round in rounds)
-        if (data.unavailableRounds.contains(round)) round,
-    ];
-    if (!prefill || affected.isEmpty) {
-      return const [];
-    }
-    return [
-      ReportBanner(
-        kind: ViewerBannerKind.info,
-        icon: Icons.sync_problem,
-        lead: 'Scores not printed for round ${affected.join(', ')}.',
-        text:
-            'A re-flight counts there and which flight counts could not be '
-            'confirmed (the results are being recalculated or could not be '
-            'read). Open the report again in a moment; blank cards are not '
-            'affected.',
-        key: const ValueKey('cards-banner-stale'),
-      ),
-    ];
-  }
-
   @override
   ReportDocument buildWith(ReportPageContext context, PilotCardsData data) {
     final facts = context.facts;
@@ -329,7 +302,13 @@ class PilotCardsReport extends DataReportDefinition<PilotCardsData> {
       subtitle: contestLine,
       pages: pages.isEmpty ? const [SizedBox.shrink()] : pages,
       banners: [
-        ..._staleBanners(data, rounds, prefill),
+        ...unavailableScoreBanners(
+          l10n: context.l10n,
+          data: data,
+          participations: [for (final pilot in selected) pilot.participationId],
+          rounds: rounds,
+          prefill: prefill,
+        ),
         ...invitationBanners(
           l10n: context.l10n,
           session: session,
