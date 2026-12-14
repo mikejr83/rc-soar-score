@@ -23,6 +23,20 @@ final _roundOne = Id.parse('019c0000-0000-7000-8000-000200000001');
 /// The fixture's rounds ({1,2} {3,4} in round 1) with a re-flight in group C
 /// of round 1 for [reFlightPilot], who is scored in the original group when
 /// [scoredOriginal] and in the re-flight group when [scoredReFlight].
+typedef _Parts = ({
+  CurrentMatrix matrix,
+  List<ScoreSlot> slots,
+  List<ReFlight> reFlights,
+  MatrixAssignment original,
+  MatrixAssignment again,
+});
+
+/// The score id the slot of [assignment] carries.
+Id? _officialIdOf(_Parts parts, MatrixAssignment assignment) => parts.slots
+    .firstWhere((s) => s.placeholder.assignmentId == assignment.id)
+    .officialScore
+    ?.id;
+
 PilotCardsData _cards({
   ReFlightStatus status = ReFlightStatus.readyToFly,
   ReFlightType type = ReFlightType.reflyEntireGroup,
@@ -30,6 +44,26 @@ PilotCardsData _cards({
   bool scoredReFlight = false,
   Map<(int, String), CountedFlight> counted = const {},
   Set<int> staleRounds = const {},
+  bool withReFlight = true,
+  int reFlightPilot = 1,
+}) => _assemble(
+  _parts(
+    status: status,
+    type: type,
+    scoredOriginal: scoredOriginal,
+    scoredReFlight: scoredReFlight,
+    withReFlight: withReFlight,
+    reFlightPilot: reFlightPilot,
+  ),
+  counted: counted,
+  staleRounds: staleRounds,
+);
+
+_Parts _parts({
+  ReFlightStatus status = ReFlightStatus.readyToFly,
+  ReFlightType type = ReFlightType.reflyEntireGroup,
+  bool scoredOriginal = false,
+  bool scoredReFlight = false,
   bool withReFlight = true,
   int reFlightPilot = 1,
 }) {
@@ -98,9 +132,23 @@ PilotCardsData _cards({
         : null,
     cancelReason: status == ReFlightStatus.cancelled ? 'Undone' : null,
   );
+  return (
+    matrix: matrix,
+    slots: slots,
+    reFlights: withReFlight ? [reFlight] : const [],
+    original: original,
+    again: again,
+  );
+}
+
+PilotCardsData _assemble(
+  _Parts parts, {
+  Map<(int, String), CountedFlight> counted = const {},
+  Set<int> staleRounds = const {},
+}) {
   return PilotCardsData.of(
-    page: workspaceData(matrix: matrix),
-    scores: ContestScores(slots: slots, rounds: const []),
+    page: workspaceData(matrix: parts.matrix),
+    scores: ContestScores(slots: parts.slots, rounds: const []),
     landings: const [],
     settings: ScoreEntrySettings.fromDiscipline(null),
     invitations: PilotInvitationSession(
@@ -109,7 +157,7 @@ PilotCardsData _cards({
       contestId: contestId,
       initial: const PilotInvitations(),
     ),
-    reFlights: withReFlight ? [reFlight] : const [],
+    reFlights: parts.reFlights,
     counted: counted,
     staleRounds: staleRounds,
   );
@@ -273,6 +321,39 @@ void main() {
   });
 
   test('only the failed and the stalled rounds are unavailable', () async {
+    final parts = _parts(
+      status: ReFlightStatus.finalized,
+      scoredOriginal: true,
+      scoredReFlight: true,
+    );
+    // Round 1 counts the re-flight, with the score the cards would print.
+    final counting = RoundResults(
+      ordinal: 1,
+      flights: [
+        RoundFlightResult(
+          group: 3,
+          flightSequence: 2,
+          reFlightId: _reFlightId,
+          claimed: true,
+          result: FlightResult(
+            id: Id.create(),
+            contestId: contestId,
+            scorePlaceholderId: Id.create(),
+            officialScoreId: _officialIdOf(parts, parts.again)!,
+            contestParticipationId: participationId(1),
+            creditedRoundId: _roundOne,
+            outcome: FlightOutcome.scored,
+            rawPoints: 1000,
+            groupScore: 1000,
+            isPreliminary: false,
+            configRevisionId: Id.create(),
+            matrixRevisionId: Id.create(),
+            calculationVersion: 'test',
+            computedAt: DateTime.utc(2026, 9),
+          ),
+        ),
+      ],
+    );
     final late = Completer<http.Response>();
     final client = ApiClient(
       baseUrl: Uri.parse('http://localhost:8085'),
@@ -280,7 +361,7 @@ void main() {
         if (request.url.path.endsWith('/rounds/1')) {
           return Future.value(
             http.Response(
-              jsonEncode(RoundResults(ordinal: 1).toJson()),
+              jsonEncode(counting.toJson()),
               200,
               headers: const {'content-type': 'application/json'},
             ),
@@ -298,9 +379,37 @@ void main() {
       3,
     ], timeout: const Duration(milliseconds: 20));
     expect(counted.staleRounds, {2, 3});
+    final data = _assemble(
+      parts,
+      counted: counted.flights,
+      staleRounds: counted.staleRounds,
+    );
+    final scored = data.rowsOf(participationId(1), prefill: true);
+    final blank = data.rowsOf(participationId(1), prefill: false);
+    // The successful round prints exactly the counted flight and its score.
+    expect(
+      (scored.first.round, scored.first.group, scored.first.lane),
+      (1, 'C', 1),
+    );
+    expect(scored.first.score, isNotNull);
+    expect(scored.first.scoreUnavailable, isFalse);
+    // The other rounds have no re-flight: their rows are unchanged.
+    expect(_rows(data, 1, prefill: true).last, (2, 'A', false));
+    expect(
+      [for (final row in blank) (row.round, row.group, row.lane)],
+      [(1, 'C', 1), (2, 'A', 1)],
+    );
     // A reply that arrives after the deadline changes nothing.
-    late.complete(http.Response('{}', 200));
+    final before = _rows(data, 1, prefill: true);
+    late.complete(
+      http.Response(
+        jsonEncode(RoundResults(ordinal: 3).toJson()),
+        200,
+        headers: const {'content-type': 'application/json'},
+      ),
+    );
     await Future<void>.delayed(Duration.zero);
+    expect(_rows(data, 1, prefill: true), before);
     expect(counted.staleRounds, {2, 3});
   });
 
@@ -335,6 +444,31 @@ void main() {
       expect(leads([a], [1, 2], false), isEmpty);
       // Blank cards keep the re-flight assignment either way.
       expect(_rows(data, 1, prefill: false).first, (1, 'C', true));
+    });
+
+    test('the helper passes the count and the filtered rounds on', () {
+      // Two rounds of one pilot are unavailable.
+      final two = PilotCardsData(
+        rowsByPilot: const {},
+        scoredRowsByPilot: {
+          a.value: [
+            for (final round in [1, 3])
+              CardRow(round: round, group: 'C', scoreUnavailable: true),
+          ],
+        },
+        hasLanes: false,
+        motorRestart: false,
+        invitations: data.invitations,
+      );
+      String lead(List<int> rounds) => unavailableScoreBanners(
+        l10n: AppLocalizationsDe(),
+        data: two,
+        participations: [a],
+        rounds: rounds,
+        prefill: true,
+      ).single.lead;
+      expect(lead([1, 2, 3]), 'Punkte für die Runden 1, 3 nicht gedruckt.');
+      expect(lead([2, 3]), 'Punkte für Runde 3 nicht gedruckt.');
     });
 
     test('is localized and names every affected round', () {
