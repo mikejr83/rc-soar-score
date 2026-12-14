@@ -66,4 +66,26 @@ void main() {
 
     expect(store.values['$_schemeKey|URL Protocol'], '');
   });
+
+  test('recognises an installed package by its WindowsApps folder', () {
+    expect(
+      isPackagedExecutable(
+        r'C:\Program Files\WindowsApps\LaminarStack.RCSoarScore_1.1.57.0'
+        r'_x64__abc\soar_score_contest.exe',
+      ),
+      isTrue,
+    );
+    expect(
+      isPackagedExecutable(r'D:\windowsapps\pkg\soar_score_contest.exe'),
+      isTrue,
+    );
+  });
+
+  test('a zip or development build is not a package', () {
+    expect(isPackagedExecutable(exe), isFalse);
+    expect(
+      isPackagedExecutable(r'C:\MyWindowsApps\soar_score_contest.exe'),
+      isFalse,
+    );
+  });
 }
