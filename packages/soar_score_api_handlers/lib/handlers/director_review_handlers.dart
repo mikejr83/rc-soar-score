@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
 import 'package:logging/logging.dart';
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
@@ -92,19 +95,18 @@ void addDirectorReviewRoutes(
         );
       }
       if (publishingEnabled) {
-        // The key follows the state being published, not the decision: the
-        // pass that follows may accept other submissions, and a retry that
-        // finally does so must publish again. A repeat that changes nothing
-        // keeps its key, so it publishes once.
-        final latest = (await repository.officialScoreRepository
-            .latestSetAtForContests({contestId}))[contestId];
         try {
+          // The key follows the state being published, not the decision: the
+          // pass that follows may accept other submissions, and a retry that
+          // finally does so must publish again. A repeat that changes nothing
+          // keeps its key, so it publishes once. The token covers every slot's
+          // revision, which advances with each stored change whatever its
+          // timestamp.
+          final token = await _scoreStateToken(repository, contestId);
           await publicUpdates.afterScoreEntry(
             contestId,
             assignmentId: result.placeholder.assignmentId,
-            entryMutationId:
-                'review-${result.review.id.value}-'
-                '${latest?.microsecondsSinceEpoch ?? 0}',
+            entryMutationId: 'review-${result.review.id.value}-$token',
           );
         } on Object catch (error, stackTrace) {
           _logger.warning(
@@ -121,4 +123,15 @@ void addDirectorReviewRoutes(
       statusCode: result.replayed ? 200 : 201,
     );
   });
+}
+
+/// A short token of the revisions of every score slot of [contestId]: equal
+/// while no score changed, different after any change.
+Future<String> _scoreStateToken(Repository repository, Id contestId) async {
+  final slots = await repository.scorePlaceholderRepository.listForContest(
+    contestId,
+  );
+  final parts = [for (final slot in slots) '${slot.id.value}:${slot.revision}']
+    ..sort();
+  return sha1.convert(utf8.encode(parts.join(','))).toString().substring(0, 16);
 }
