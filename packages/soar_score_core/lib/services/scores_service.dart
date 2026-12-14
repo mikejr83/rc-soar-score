@@ -87,6 +87,10 @@ class ScoresService {
        _newId = newId ?? Id.create,
        _promotionIntents = promotionIntents ?? const NoPromotionIntents();
 
+  /// Starts the reason of an authorised correction of a locked score (or of a
+  /// score in a completed contest).
+  static const String lockedCorrectionPrefix = 'Locked score corrected: ';
+
   /// The reason stored with a first entry that gives none.
   static const String defaultReason = 'Entered by the director';
 
@@ -163,6 +167,11 @@ class ScoresService {
           placeholders: placeholders,
           participations: participations,
           excused: claims.excusedSources(live),
+          lockedGroups: [
+            for (final group
+                in await repository.roundGroupRepository.listForRound(round.id))
+              if (group.isLocked) group.groupNumber,
+          ],
         ),
       );
       for (final assignment in live) {
@@ -328,6 +337,7 @@ class ScoresService {
     required int baseScoreRevision,
     required Map<String, Object?> components,
     String? reason,
+    bool correctLocked = false,
     required Id actorId,
     required MutationMetadata metadata,
   }) => repository.officialScoreRepository.withContestGate(
@@ -339,6 +349,7 @@ class ScoresService {
       baseScoreRevision: baseScoreRevision,
       components: components,
       reason: reason,
+      correctLocked: correctLocked,
       actorId: actorId,
       metadata: metadata,
     ),
@@ -351,6 +362,7 @@ class ScoresService {
     required int baseScoreRevision,
     required Map<String, Object?> components,
     String? reason,
+    required bool correctLocked,
     required Id actorId,
     required MutationMetadata metadata,
   }) async {
@@ -367,6 +379,7 @@ class ScoresService {
       actorId: actorId,
       metadata: metadata,
       moveContest: true,
+      correctLocked: correctLocked,
     );
     final replay = prepared.replay;
     if (replay != null) {
@@ -401,6 +414,7 @@ class ScoresService {
     required Id actorId,
     required MutationMetadata metadata,
     required bool moveContest,
+    bool correctLocked = false,
     Authority authority = Authority.director,
     Id? invitationId,
     String? sourceDevice,
@@ -414,13 +428,25 @@ class ScoresService {
       );
     }
 
-    _requireScoringAllowed(contest);
-    final slot = await _requireSlot(contestId, assignmentId);
+    _requireScoringAllowed(contest, allowCompleted: correctLocked);
+    final slot = await _requireSlot(
+      contestId,
+      assignmentId,
+      ignoreLocks: correctLocked,
+    );
     final placeholder = slot.placeholder;
     if (authority == Authority.director) {
       await _requireNoPendingPromotion(contestId, assignmentId);
     }
-    if (placeholder.isLocked) {
+    // An authorised correction goes through a lock (or a completed contest)
+    // and leaves every lock in place. It only counts as one when something
+    // was in the way.
+    final overridesLock =
+        correctLocked &&
+        (placeholder.isLocked ||
+            slot.lockedAbove ||
+            contest.lifecycleState == LifecycleState.completed);
+    if (placeholder.isLocked && !correctLocked) {
       throw ContestStateError(
         'score_locked',
         'this score is locked; unlock it to change it',
@@ -435,10 +461,12 @@ class ScoresService {
       );
     }
     final isCorrection = placeholder.scoreRevision > 0;
-    final trimmed = reason?.trim();
-    if (isCorrection && (trimmed == null || trimmed.isEmpty)) {
+    var trimmed = reason?.trim();
+    if ((isCorrection || overridesLock) &&
+        (trimmed == null || trimmed.isEmpty)) {
       throw ArgumentError('a reason is required to correct a score');
     }
+    if (overridesLock) trimmed = '$lockedCorrectionPrefix$trimmed';
 
     final calculated = await _calculate(context, components);
     final now = _clock();
@@ -503,7 +531,7 @@ class ScoresService {
               updatedAt: now,
             )
           : null,
-      audit: isCorrection
+      audit: isCorrection || overridesLock
           ? ScoreCorrectionAudit.event(
               id: _newId(),
               attempt: attempt,
@@ -584,7 +612,7 @@ class ScoresService {
     if (pending != null) throw _promotionPending();
   }
 
-  void _requireScoringAllowed(Contest contest) {
+  void _requireScoringAllowed(Contest contest, {bool allowCompleted = false}) {
     if (contest.adminLock == AdminLock.locked) {
       throw ContestStateError(
         'contest_locked',
@@ -592,7 +620,9 @@ class ScoresService {
       );
     }
     if (contest.lifecycleState != LifecycleState.ready &&
-        contest.lifecycleState != LifecycleState.running) {
+        contest.lifecycleState != LifecycleState.running &&
+        !(allowCompleted &&
+            contest.lifecycleState == LifecycleState.completed)) {
       throw ContestStateError(
         'scoring_not_available',
         'scores can be entered once the matrix is drawn and until the '
@@ -635,7 +665,11 @@ class ScoresService {
     ),
   );
 
-  Future<_Slot> _requireSlot(Id contestId, Id assignmentId) async {
+  Future<_Slot> _requireSlot(
+    Id contestId,
+    Id assignmentId, {
+    bool ignoreLocks = false,
+  }) async {
     final assignment = await repository.matrixAssignmentRepository.findById(
       assignmentId,
     );
@@ -676,14 +710,17 @@ class ScoresService {
         'the assignment belongs to a round that is no longer current',
       );
     }
-    if (round.status == RoundStatus.locked) {
-      throw ContestStateError(
-        'round_locked',
-        'round ${round.ordinal} is locked; unlock it first',
-      );
-    }
     final groups = await repository.roundGroupRepository.listForRound(round.id);
-    if (groups.any((g) => g.groupNumber == assignment.group && g.isLocked)) {
+    final lockedAbove =
+        round.status == RoundStatus.locked ||
+        groups.any((g) => g.groupNumber == assignment.group && g.isLocked);
+    if (lockedAbove && !ignoreLocks) {
+      if (round.status == RoundStatus.locked) {
+        throw ContestStateError(
+          'round_locked',
+          'round ${round.ordinal} is locked; unlock it first',
+        );
+      }
       throw ContestStateError(
         'group_locked',
         'group ${assignment.group} is locked; unlock it first',
@@ -710,6 +747,7 @@ class ScoresService {
       placeholder,
       round: round.ordinal,
       pilotNumber: participation?.participantNumber,
+      lockedAbove: lockedAbove,
     );
   }
 
@@ -800,6 +838,7 @@ class _Slot {
     this.placeholder, {
     required this.round,
     this.pilotNumber,
+    this.lockedAbove = false,
   });
 
   final MatrixAssignment assignment;
@@ -809,4 +848,7 @@ class _Slot {
   final int round;
 
   final int? pilotNumber;
+
+  /// Whether the slot's round or group is locked.
+  final bool lockedAbove;
 }

@@ -15,6 +15,7 @@ void main() {
       'base_score_revision': 1,
       'components': {'time_flown': 540, 'launch_height': 200},
       'reason': 'Timer misread',
+      'correct_locked': false,
     });
   });
 

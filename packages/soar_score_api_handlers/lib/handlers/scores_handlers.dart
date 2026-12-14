@@ -75,6 +75,17 @@ final _logger = Logger('Scores');
 ///   deadlock is a 503 `contest_busy` with `retry-after` and nothing kept
 ///   (every route here that takes the gate answers it so, and a repeat of the
 ///   same request is safe);
+/// - `POST /contests/{id}/locks` locks or unlocks one score, group or round
+///   (body `action`, `scope`, `round_id`, `group`, `assignment_id`, optional
+///   `reason`, `expected_revision` and `dry_run`; 200). The answer says how
+///   many groups and scores the scope covers and whether anything changed;
+///   with `dry_run` nothing is stored. A lock on a level blocks every score
+///   below it; asking for the state a target already has changes nothing.
+///   409 `contest_locked` while the contest's administration lock is on,
+///   `round_not_current`, `assignment_superseded`, `stale_revision`. An
+///   entry (`POST .../scores`) with `correct_locked` and a reason goes
+///   through a locked score, group or round or a completed contest, adds a
+///   revision, audits it and leaves the locks in place;
 /// - `GET /contests/{id}/assignments/{assignmentId}/scores/history` is every
 ///   submission to a slot, oldest first: the official revisions with their
 ///   reasons, and the attempts that never became official.
@@ -101,12 +112,46 @@ void addScoreRoutes(
   final recalculationService =
       recalculation ?? RecalculationService.automatic(repository);
   final publicUpdates = PublicUpdateService(repository);
+  final locks = ScoreLockService(repository);
 
   router.get('/contests/<id>/scores', (Request request, String id) async {
     final contestId = Id.parse(id);
     await requireContestDirector(request, repository, contestId);
     final scores = await service.list(contestId);
     return jsonResponse(scores.toJson());
+  });
+
+  router.post('/contests/<id>/locks', (Request request, String id) async {
+    final principal = requirePrincipal(request);
+    final contestId = Id.parse(id);
+    await requireContestDirector(request, repository, contestId);
+    final body = await readJsonBody(request, LockRequest.fromJson);
+    final lock = switch (body.action) {
+      'lock' => true,
+      'unlock' => false,
+      _ => throw ArgumentError('the action is lock or unlock'),
+    };
+    final scope = LockScope.values.firstWhere(
+      (s) => s.name == body.scope,
+      orElse: () => throw ArgumentError('the scope is score, group or round'),
+    );
+    _logger.fine('${body.action} ${body.scope} in contest $id');
+    final outcome = await locks.apply(
+      contestId,
+      lock: lock,
+      scope: scope,
+      roundId: body.roundId == null ? null : Id.parse(body.roundId!),
+      group: body.group,
+      assignmentId: body.assignmentId == null
+          ? null
+          : Id.parse(body.assignmentId!),
+      reason: body.reason,
+      expectedRevision: body.expectedRevision,
+      dryRun: body.dryRun,
+      actorId: principal.accountId,
+      metadata: writeMetadata(principal),
+    );
+    return jsonResponse(outcome.toJson());
   });
 
   router.get('/contests/<id>/assignments/<assignmentId>/scores/history', (
@@ -351,6 +396,7 @@ void addScoreRoutes(
       baseScoreRevision: body.baseScoreRevision,
       components: body.components,
       reason: body.reason,
+      correctLocked: body.correctLocked,
       actorId: principal.accountId,
       metadata: writeMetadata(principal),
     );

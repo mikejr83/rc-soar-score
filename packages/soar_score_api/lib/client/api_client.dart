@@ -31,6 +31,7 @@ import '../dto/directory_lookup_dto.dart';
 import '../dto/draw_matrix_request.dart';
 import '../dto/draw_status_dto.dart';
 import '../dto/enter_score_request.dart';
+import '../dto/lock_request.dart';
 import '../dto/enter_scores_request.dart';
 import '../dto/health_dto.dart';
 import '../dto/import_gliderscore_request.dart';
@@ -1556,6 +1557,16 @@ class ApiClient {
     );
     final response = await _send('POST', uri, body: request.toJson());
     return _decode<ScoreEntryResult>(response, uri, ScoreEntryResult.fromJson);
+  }
+
+  /// `POST /api/v1/contests/{id}/locks` — locks or unlocks one score, group
+  /// or round, or (with `dry_run`) says what it would change. Refusals are
+  /// [ApiHttpError]s: 409 `contest_locked`, `round_not_current`,
+  /// `assignment_superseded` or `stale_revision`, 404 for an unknown target.
+  Future<LockOutcome> changeLock(Id contestId, LockRequest request) async {
+    final uri = _resolve('/api/v1/contests/${contestId.value}/locks');
+    final response = await _send('POST', uri, body: request.toJson());
+    return _decode<LockOutcome>(response, uri, LockOutcome.fromJson);
   }
 
   /// `POST /api/v1/contests/{id}/assignments/{assignmentId}/scores/official`
