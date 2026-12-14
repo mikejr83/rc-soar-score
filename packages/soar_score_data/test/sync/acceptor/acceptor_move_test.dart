@@ -8,7 +8,7 @@ import 'package:test/test.dart';
 
 import '../../support/acceptor_harness.dart';
 import '../../support/backends.dart';
-import '../../support/fixtures.dart' show metadata;
+import '../../support/fixtures.dart' show Installation, metadata;
 
 class _ReceiptFailureStore implements core.SyncAcceptorStore {
   _ReceiptFailureStore(this.inner);
@@ -285,10 +285,191 @@ void _tests(Backend backend) {
             .listOpenForContest(contestId)),
         isEmpty,
       );
+
+      // The originating installation and another replica end with the
+      // server's row, the server's decision time included.
+      await harness.acknowledge(sent, out.results);
+      final canonical = (await harness.stored('ReviewRequest', review.id))!;
+      Future<void> expectCanonical(Installation replica) async {
+        final row = (await replica.stores
+            .of('ReviewRequest')
+            .findJson(review.id))!;
+        for (final key in [
+          'id',
+          'revision',
+          'state',
+          'decision_time',
+          'decision_actor_id',
+          'decision_message',
+        ]) {
+          expect(row[key], canonical[key], reason: key);
+        }
+      }
+
+      final pull = await harness.exchange(
+        scope,
+        installation: harness.installationA,
+      );
+      await harness.applyChanges(harness.client, scope, [
+        for (final c in pull.changes)
+          if (c.entityType == 'ReviewRequest') c,
+      ]);
+      await expectCanonical(harness.client);
+
+      final receiver = await harness.openReceiver();
+      final people = await harness.exchange(
+        core.DirectorScopeKey(harness.account),
+      );
+      await harness.applyChanges(
+        receiver,
+        core.DirectorScopeKey(harness.account),
+        people.changes,
+      );
+      final everything = await harness.exchange(scope);
+      await harness.applyChanges(receiver, scope, everything.changes);
+      await expectCanonical(receiver);
+
+      // Pulling and applying again changes nothing, and the aggregate sent
+      // again writes no second audit.
+      await harness.applyChanges(harness.client, scope, [
+        for (final c in pull.changes)
+          if (c.entityType == 'ReviewRequest') c,
+      ]);
+      await harness.exchange(scope, mutations: sent);
+      await expectCanonical(harness.client);
+      expect(await harness.server.count('audit_events'), audits);
+      await receiver.close();
     },
   );
 
   for (final bulk in [false, true]) {
+    test('a native ${bulk ? 'bulk entry' : 'correction'} is one aggregate with '
+        'its placeholder and closes a review the server alone holds', () async {
+      final target = (await assignments()).first;
+      await scoreOnClient(target, 'score-1');
+      final slot = (await harness.serverRepository.scorePlaceholderRepository
+          .findForAssignment(target.id))!;
+      // A participant's request, as the service records it: the review, and
+      // the slot held in review, on the score the director is correcting.
+      final review = core.ReviewRequest.fromJson({
+        'id': core.Id.create().value,
+        'contest_id': contestId.value,
+        'score_placeholder_id': slot.id.value,
+        'proposed_components': {'time_flown': 560},
+        'participant_message': 'Please check',
+        'requester_id': harness.account.value,
+        'requester_kind': 'Account',
+        'client_mutation_id': 'review-1',
+        'base_score_revision': slot.scoreRevision,
+        'requested_at': '2026-10-14T15:00:00Z',
+        'state': 'Submitted',
+        'revision': 0,
+      });
+      await harness.serverRepository.reviewRequestRepository.recordRequest(
+        review,
+        core.ScorePlaceholder.fromJson({...slot.toJson(), 'state': 'InReview'}),
+        metadata: core.MutationMetadata(
+          clientMutationId: 'review-1',
+          authority: core.Authority.participant,
+          clientTime: DateTime.utc(2026, 10, 14, 8, 30),
+        ),
+      );
+
+      // The installation has not pulled it, so its correction knows no review.
+      const corrected = {'time_flown': 560, 'launch_height': 200};
+      final time = DateTime.utc(2026, 10, 14, 9);
+      if (bulk) {
+        final outcomes = await ScoresService(harness.clientRepository)
+            .enterOfficialScores(
+              contestId,
+              [
+                core.BulkScoreEntry(
+                  assignmentId: target.id,
+                  clientMutationId: 'fix-1',
+                  baseScoreRevision: slot.scoreRevision,
+                  components: corrected,
+                  reason: 'Timing fix',
+                ),
+              ],
+              actorId: harness.account,
+              metadata: meta('bulk-1', time),
+            );
+        expect(outcomes.single.statusCode, 201);
+      } else {
+        await ScoresService(harness.clientRepository).enterOfficialScore(
+          contestId,
+          target.id,
+          clientMutationId: 'fix-1',
+          baseScoreRevision: slot.scoreRevision,
+          components: corrected,
+          reason: 'Timing fix',
+          actorId: harness.account,
+          metadata: meta('fix-1', time),
+        );
+      }
+      final sent = await harness.outbox(scope);
+      expect(sent.map((m) => m.entityType), isNot(contains('ReviewRequest')));
+      // The attempt, the official score and the placeholder go together, so
+      // the service never holds the new score under the old placeholder.
+      final together = [
+        for (final m in sent)
+          if ({
+            'ScoreAttempt',
+            'OfficialScore',
+            'ScorePlaceholder',
+          }.contains(m.entityType))
+            m,
+      ];
+      expect(together.map((m) => m.entityType).toSet(), {
+        'ScoreAttempt',
+        'OfficialScore',
+        'ScorePlaceholder',
+      });
+      expect(together.map((m) => m.aggregateId).toSet(), hasLength(1));
+      expect(together.first.aggregateId, isNotNull);
+
+      final out = await harness.exchange(scope, mutations: sent);
+      expect(
+        out.results.map((r) => r.outcome),
+        everyElement(core.MutationOutcome.accepted),
+      );
+      final after = (await harness.serverRepository.scorePlaceholderRepository
+          .findForAssignment(target.id))!;
+      final official = await harness.serverRepository.officialScoreRepository
+          .currentForPlaceholder(after.id);
+      expect(after.scoreRevision, slot.scoreRevision + 1);
+      expect(official!.scoreRevision, after.scoreRevision);
+      expect(after.state, isNot(core.ScorePlaceholderState.inReview));
+      final closed = (await harness.serverRepository.reviewRequestRepository
+          .findByClientMutationId(contestId, 'review-1'))!;
+      expect(closed.id, review.id);
+      expect(closed.state, core.ReviewRequestState.superseded);
+      expect(
+        await harness.serverRepository.reviewRequestRepository
+            .listOpenForContest(contestId),
+        isEmpty,
+      );
+      // The closing travels with the correction, in its aggregate.
+      await harness.register(harness.installationB, 'Phone');
+      final pulled = await harness.exchange(
+        scope,
+        installation: harness.installationB,
+      );
+      final aggregate = pulled.changes
+          .firstWhere(
+            (c) =>
+                c.entityType == 'OfficialScore' &&
+                c.payload['score_revision'] == slot.scoreRevision + 1,
+          )
+          .aggregateId;
+      expect(
+        pulled.changes
+            .where((c) => c.entityType == 'ReviewRequest')
+            .map((c) => c.aggregateId),
+        contains(aggregate),
+      );
+    });
+
     test(
       'a native ${bulk ? 'bulk entry' : 'correction'} closes a review it never '
       'saw',

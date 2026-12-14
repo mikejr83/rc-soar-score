@@ -77,3 +77,15 @@ supersedeOpenReviews(
   }
   return (superseded: superseded, audits: audits);
 }
+
+/// Whether the stored review row [a] and the review row [b] are the same
+/// supersession: both `Superseded`, for the same reason.
+///
+/// Who decided and when differ by clock (a director's installation and the
+/// service each close a review the same move or correction replaced), and are
+/// not part of the transition. Whichever the service stored stands.
+bool isSameReviewSupersession(Map<String, Object?> a, Map<String, Object?> b) =>
+    a['state'] == 'Superseded' &&
+    b['state'] == 'Superseded' &&
+    a['decision_message'] != null &&
+    a['decision_message'] == b['decision_message'];

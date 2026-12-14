@@ -21,6 +21,7 @@ import '../../enums/sync_reason_code.dart';
 import '../../repositories/recorded_score.dart';
 import '../../repositories/sync_acceptor_store.dart';
 import '../../repositories/sync_scope_key.dart';
+import '../review_supersession.dart';
 import '../scores_service.dart' show supersededByOfficialSelectionReason;
 import 'exchange_context.dart';
 import 'sync_exchange.dart';
@@ -681,17 +682,12 @@ class MutationProcessor {
     );
   }
 
-  /// Whether [submitted] closes a review as the stored row already says: both
-  /// `Superseded`, for the same reason. The decision time differs by clock
-  /// and is not part of the transition.
+  /// Whether [submitted] closes a review as the stored row already says (see
+  /// [isSameReviewSupersession]).
   bool _isEquivalentSupersession(
     Map<String, Object?> submitted,
     Map<String, Object?> stored,
-  ) =>
-      submitted['state'] == 'Superseded' &&
-      stored['state'] == 'Superseded' &&
-      submitted['decision_message'] != null &&
-      submitted['decision_message'] == stored['decision_message'];
+  ) => isSameReviewSupersession(stored, submitted);
 
   bool _mayMerge(_Step s) {
     if (!SyncEntityCatalog.fixedAfterConfiguration.contains(s.m.entityType)) {

@@ -233,10 +233,12 @@ class OfficialScoreRepository extends DriftRepository
   ) async {
     final score = entry.officialScore;
     final placeholder = entry.placeholder;
-    // A correction that closes reviews is one aggregate with them, so a pull
-    // never returns the corrected score with its review still open.
-    final metadata =
-        entry.supersededReviews.isEmpty || given.aggregateId != null
+    // An entry is one aggregate (attempt, official score, placeholder and any
+    // review it closes), also when it closes none: the service takes the
+    // records of an aggregate together under the contest gate, so a review
+    // opened on the replaced score cannot slip in between them, and a pull
+    // never returns the score with its review still open.
+    final metadata = given.aggregateId != null
         ? given
         : given.inAggregate(core.Id.create());
     await context.append(entry.attempt, metadata: metadata);

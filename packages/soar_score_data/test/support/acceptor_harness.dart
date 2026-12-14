@@ -122,16 +122,23 @@ class AcceptorHarness {
       final aggregate = m.aggregateId;
       if (aggregate != null) firstOfAggregate.putIfAbsent(aggregate, () => i);
     }
-    // A later change of an entity such as these follows its block.
-    final ofAggregates = {
-      for (final (_, m) in indexed)
-        if (m.aggregateId != null) m.entityId,
-    };
+    // A later change of an entity such as these follows its block; the
+    // change that created it, before the block began, does not.
+    final ofAggregates = <core.Id, int>{};
+    for (final (_, m) in indexed) {
+      final aggregate = m.aggregateId;
+      if (aggregate == null) continue;
+      final first = firstOfAggregate[aggregate]!;
+      final known = ofAggregates[m.entityId];
+      if (known == null || first < known) ofAggregates[m.entityId] = first;
+    }
     final block = _rank('MatrixAssignment');
     (int, int, int) key((int, core.MutationRecord) e) {
       final aggregate = e.$2.aggregateId;
       return aggregate == null
-          ? ofAggregates.contains(e.$2.entityId)
+          ? ofAggregates.containsKey(e.$2.entityId) &&
+                    (_rank(e.$2.entityType) >= block ||
+                        ofAggregates[e.$2.entityId]! <= e.$1)
                 ? (block, e.$1, 0)
                 : (_rank(e.$2.entityType), e.$1, 0)
           : (
