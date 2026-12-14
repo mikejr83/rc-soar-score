@@ -429,6 +429,20 @@
   "@cardsScanToEnter": {
     "description": "Caption beside the card's QR code."
   },
+  "@cardsScoresNotPrintedLead": {
+    "description": "Lead of the banner above Pre-fill cards when the score of a re-flown round is left blank. rounds is the list of round numbers, for example 1, 3.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "@cardsScoresNotPrintedText": {
+    "description": "Text of the banner above Pre-fill cards when the score of a re-flown round is left blank."
+  },
   "@cardsSearchPilots": {
     "description": "Hint of the pilot picker search."
   },
@@ -2302,8 +2316,53 @@
       }
     }
   },
+  "@invitationsHelperNeedsTeam": {
+    "description": "Why Send invitations is off for a helper who is on no team.",
+    "x-translations": {
+      "de": "Fügen Sie diesen Helfer einem Team hinzu, um eine Einladung zu senden.",
+      "es": "Añada a este ayudante a un equipo para enviarle una invitación.",
+      "fr": "Ajoutez cet assistant à une équipe pour lui envoyer une invitation.",
+      "it": "Aggiungi questo assistente a una squadra per inviargli un invito."
+    }
+  },
+  "@invitationsHelperTeamsOff": {
+    "description": "Why Send invitations is off for a helper when teams are not enabled.",
+    "x-translations": {
+      "de": "Aktivieren Sie Teams, um Helfer einzuladen.",
+      "es": "Active los equipos para invitar a ayudantes.",
+      "fr": "Activez les équipes pour inviter des assistants.",
+      "it": "Attiva le squadre per invitare gli assistenti."
+    }
+  },
   "@invitationsLinkCopied": {
     "description": "Snack bar after a pilot's invitation link was copied."
+  },
+  "@invitationsLinkStale": {
+    "description": "Reason Copy and Send are off for a pilot whose link was replaced by another request and could not be reloaded.",
+    "x-translations": {
+      "de": "Der Link dieses Piloten wurde von jemand anderem geändert. Lade die Seite neu, um den aktuellen zu sehen.",
+      "es": "El enlace de este piloto fue cambiado por otra persona. Recarga la página para ver el actual.",
+      "fr": "Le lien de ce pilote a été modifié par quelqu’un d’autre. Rechargez la page pour voir le lien actuel.",
+      "it": "Il collegamento di questo pilota è stato cambiato da qualcun altro. Ricarica la pagina per vedere quello attuale."
+    }
+  },
+  "@invitationsLinkUnavailable": {
+    "description": "Reason Copy is off for a pilot whose invitation exists but whose link cannot be rebuilt.",
+    "x-translations": {
+      "de": "Der Link dieses Piloten kann gerade nicht angezeigt werden. Erzeuge ihn neu, um einen neuen zu erhalten.",
+      "es": "El enlace de este piloto no se puede mostrar ahora. Regéneralo para obtener uno nuevo.",
+      "fr": "Le lien de ce pilote ne peut pas être affiché pour l’instant. Régénérez-le pour en obtenir un nouveau.",
+      "it": "Il collegamento di questo pilota non può essere mostrato ora. Rigeneralo per ottenerne uno nuovo."
+    }
+  },
+  "@invitationsLinkUncertain": {
+    "description": "Reason Copy and Send are off for a pilot whose regeneration answer was lost.",
+    "x-translations": {
+      "de": "Der Link dieses Piloten wurde möglicherweise gerade ersetzt. Erzeuge ihn erneut, um den aktuellen zu erhalten.",
+      "es": "El enlace de este piloto puede haberse reemplazado hace un momento. Regenera de nuevo para obtener el actual.",
+      "fr": "Le lien de ce pilote vient peut-être d’être remplacé. Régénérez-le pour obtenir le lien actuel.",
+      "it": "Il collegamento di questo pilota potrebbe essere stato appena sostituito. Rigeneralo per ottenere quello attuale."
+    }
   },
   "@invitationsLoadFailed": {
     "description": "Shown when the workspace invitations card could not load."
@@ -2337,24 +2396,6 @@
   "@invitationsOffline": {
     "description": "Reason invitations cannot be sent: the device is offline."
   },
-  "@invitationsHelperNeedsTeam": {
-    "description": "Why Send invitations is off for a helper who is on no team.",
-    "x-translations": {
-      "de": "Fügen Sie diesen Helfer einem Team hinzu, um eine Einladung zu senden.",
-      "es": "Añada a este ayudante a un equipo para enviarle una invitación.",
-      "fr": "Ajoutez cet assistant à une équipe pour lui envoyer une invitation.",
-      "it": "Aggiungi questo assistente a una squadra per inviargli un invito."
-    }
-  },
-  "@invitationsHelperTeamsOff": {
-    "description": "Why Send invitations is off for a helper when teams are not enabled.",
-    "x-translations": {
-      "de": "Aktivieren Sie Teams, um Helfer einzuladen.",
-      "es": "Active los equipos para invitar a ayudantes.",
-      "fr": "Activez les équipes pour inviter des assistants.",
-      "it": "Attiva le squadre per invitare gli assistenti."
-    }
-  },
   "@invitationsOnlyPilots": {
     "description": "Reason the invitations menu is off: the selection holds no pilot or helper.",
     "x-translations": {
@@ -2366,6 +2407,117 @@
   },
   "@invitationsOpenCards": {
     "description": "Button on the workspace invitations card that opens the pilot cards report."
+  },
+  "@invitationsRegenerateBody": {
+    "description": "What regenerating a pilot’s invitation link does.",
+    "x-translations": {
+      "de": "Der alte Link funktioniert sofort nicht mehr, ebenso jeder QR-Code und jede E-Mail, die ihn enthält; wer ihn benutzt, wird aus der Selbstwertung abgemeldet. Ein neuer Link wird erstellt, aber nicht per E-Mail verschickt. Verschicke ihn mit „Einladungen senden“ und drucke die Pilotenkarte neu, falls du sie gedruckt hast.",
+      "es": "El enlace anterior deja de funcionar de inmediato, igual que cualquier código QR o correo que lo contenga, y quien lo use cierra sesión en la autopuntuación. Se crea un enlace nuevo, pero no se envía por correo. Usa «Enviar invitaciones» para enviarlo y vuelve a imprimir la tarjeta del piloto si la imprimiste.",
+      "fr": "L’ancien lien cesse de fonctionner immédiatement, de même que tout code QR ou e-mail qui le contient, et quiconque l’utilise est déconnecté de l’auto-notation. Un nouveau lien est créé, mais il n’est pas envoyé par e-mail. Utilisez « Envoyer les invitations » pour l’envoyer et réimprimez la carte du pilote si vous l’aviez imprimée.",
+      "it": "Il vecchio collegamento smette di funzionare subito, come ogni codice QR o e-mail che lo contiene, e chi lo usa viene disconnesso dall’autopunteggio. Viene creato un nuovo collegamento, ma non viene inviato per e-mail. Usa «Invia inviti» per inviarlo e ristampa la scheda del pilota se l’avevi stampata."
+    }
+  },
+  "@invitationsRegenerateConfirm": {
+    "description": "Confirm button of the regenerate link dialog.",
+    "x-translations": {
+      "de": "Neu erzeugen",
+      "es": "Regenerar",
+      "fr": "Régénérer",
+      "it": "Rigenera"
+    }
+  },
+  "@invitationsRegenerateConflictNotLoadedSnack": {
+    "description": "Snack bar when another request replaced a pilot’s link first and the list could not be reloaded.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Der Link von {name} wurde gerade von jemand anderem geändert, daher wurde hier nichts ersetzt. Die Liste konnte nicht neu geladen werden; lade die Seite neu, um den aktuellen Link zu sehen.",
+      "es": "El enlace de {name} acaba de ser cambiado por otra persona, así que aquí no se reemplazó nada. No se pudo recargar la lista; recarga la página para ver el enlace actual.",
+      "fr": "Le lien de {name} vient d’être modifié par quelqu’un d’autre, rien n’a donc été remplacé ici. La liste n’a pas pu être rechargée ; rechargez la page pour voir le lien actuel.",
+      "it": "Il collegamento di {name} è stato appena cambiato da qualcun altro, quindi qui non è stato sostituito nulla. Non è stato possibile ricaricare l’elenco; ricarica la pagina per vedere quello attuale."
+    }
+  },
+  "@invitationsRegenerateConflictSnack": {
+    "description": "Snack bar when another request replaced a pilot’s link first and the list was reloaded.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Der Link von {name} wurde gerade von jemand anderem geändert, daher wurde hier nichts ersetzt. Die Liste zeigt jetzt den aktuellen Link.",
+      "es": "El enlace de {name} acaba de ser cambiado por otra persona, así que aquí no se reemplazó nada. La lista muestra ahora el enlace actual.",
+      "fr": "Le lien de {name} vient d’être modifié par quelqu’un d’autre, rien n’a donc été remplacé ici. La liste affiche maintenant le lien actuel.",
+      "it": "Il collegamento di {name} è stato appena cambiato da qualcun altro, quindi qui non è stato sostituito nulla. L’elenco mostra ora quello attuale."
+    }
+  },
+  "@invitationsRegenerateFailedSnack": {
+    "description": "Snack bar when regenerating a pilot’s invitation link failed.",
+    "x-translations": {
+      "de": "Der Link konnte nicht neu erzeugt werden. Der alte Link funktioniert weiterhin. Versuche es erneut.",
+      "es": "No se pudo regenerar el enlace. El enlace anterior sigue funcionando. Inténtalo de nuevo.",
+      "fr": "Le lien n’a pas pu être régénéré. L’ancien lien fonctionne toujours. Réessayez.",
+      "it": "Non è stato possibile rigenerare il collegamento. Il vecchio funziona ancora. Riprova."
+    }
+  },
+  "@invitationsRegenerateTitle": {
+    "description": "Title of the dialog that confirms regenerating a pilot’s invitation link.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Link für {name} neu erzeugen?",
+      "es": "¿Regenerar el enlace de {name}?",
+      "fr": "Régénérer le lien de {name} ?",
+      "it": "Rigenerare il collegamento di {name}?"
+    }
+  },
+  "@invitationsRegenerateUncertainSnack": {
+    "description": "Snack bar when the answer to regenerating a pilot’s link was lost.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Für {name} kam keine Antwort. Der Link wurde möglicherweise schon ersetzt, der alte funktioniert also eventuell nicht mehr. Wähle erneut „Neu erzeugen“, um den aktuellen Link zu erhalten.",
+      "es": "No llegó respuesta para {name}. Puede que el enlace ya se haya reemplazado, así que el anterior quizá no funcione. Elige Regenerar de nuevo para obtener el enlace actual.",
+      "fr": "Aucune réponse pour {name}. Le lien a peut-être déjà été remplacé, l’ancien ne fonctionne donc peut-être plus. Choisissez à nouveau Régénérer pour obtenir le lien actuel.",
+      "it": "Nessuna risposta per {name}. Il collegamento potrebbe essere già stato sostituito, quindi il vecchio potrebbe non funzionare. Scegli di nuovo Rigenera per ottenere quello attuale."
+    }
+  },
+  "@invitationsRegeneratedNotLoadedSnack": {
+    "description": "Snack bar after a link was regenerated but the invitations could not be read back.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Neuer Link für {name} erstellt, aber die Liste konnte nicht neu geladen werden. Lade die Seite neu, um ihn zu sehen. Der alte Link funktioniert nicht mehr.",
+      "es": "Enlace nuevo creado para {name}, pero no se pudo recargar la lista. Recarga la página para verlo. El enlace anterior ya no funciona.",
+      "fr": "Nouveau lien créé pour {name}, mais la liste n’a pas pu être rechargée. Rechargez la page pour le voir. L’ancien lien ne fonctionne plus.",
+      "it": "Nuovo collegamento creato per {name}, ma non è stato possibile ricaricare l’elenco. Ricarica la pagina per vederlo. Il vecchio non funziona più."
+    }
+  },
+  "@invitationsRegeneratedSnack": {
+    "description": "Snack bar after a pilot’s invitation link was regenerated.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Neuer Link für {name} erstellt. Der alte Link funktioniert nicht mehr. Verschicke den neuen mit „Einladungen senden“.",
+      "es": "Enlace nuevo creado para {name}. El enlace anterior ya no funciona. Usa «Enviar invitaciones» para enviar el nuevo.",
+      "fr": "Nouveau lien créé pour {name}. L’ancien lien ne fonctionne plus. Utilisez « Envoyer les invitations » pour envoyer le nouveau.",
+      "it": "Nuovo collegamento creato per {name}. Il vecchio non funziona più. Usa «Invia inviti» per inviare quello nuovo."
+    }
   },
   "@invitationsResultClose": {
     "description": "Button that closes the send result dialog."
@@ -4254,6 +4406,15 @@
   "@participantActionCopy": {
     "description": "Participant menu action that copies one pilot’s invitation URL."
   },
+  "@participantActionRegenerate": {
+    "description": "Participant menu action that replaces one pilot’s invitation URL with a new one.",
+    "x-translations": {
+      "de": "Einladungs-URL neu erzeugen",
+      "es": "Regenerar URL de invitación",
+      "fr": "Régénérer l’URL d’invitation",
+      "it": "Rigenera URL di invito"
+    }
+  },
   "@participantActionRemove": {
     "description": "Participant row menu action that removes this participant from the contest."
   },
@@ -4712,6 +4873,15 @@
   "@participantsEmpty": {
     "description": "Empty state when no participants exist."
   },
+  "@participantsEmptyImportHint": {
+    "description": "Hint under the empty participants list that points to the CSV pilot import.",
+    "x-translations": {
+      "de": "Haben Sie eine Pilotenliste? Importieren Sie sie aus einer CSV-Datei.",
+      "es": "¿Tiene una lista de pilotos? Impórtela desde un archivo CSV.",
+      "fr": "Vous avez une liste de pilotes ? Importez-la depuis un fichier CSV.",
+      "it": "Hai un elenco di piloti? Importalo da un file CSV."
+    }
+  },
   "@participantsEmptyText": {
     "description": "Text under the empty participants state."
   },
@@ -4770,6 +4940,176 @@
   },
   "@participantsTitle": {
     "description": "Title of the Participants page list pane."
+  },
+  "@pilotAccountsCheckRest": {
+    "description": "Button that continues a directory search that stopped early.",
+    "x-translations": {
+      "de": "Den Rest prüfen",
+      "es": "Comprobar el resto",
+      "fr": "Vérifier le reste",
+      "it": "Controlla il resto"
+    }
+  },
+  "@pilotAccountsFindButton": {
+    "description": "Button that looks the imported pilots up in the pilot directory.",
+    "x-translations": {
+      "de": "Pilotenkonten suchen",
+      "es": "Buscar cuentas de pilotos",
+      "fr": "Chercher des comptes de pilotes",
+      "it": "Cerca account dei piloti"
+    }
+  },
+  "@pilotAccountsFoundHeading": {
+    "description": "Heading above the pilot accounts the directory search found.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Gefundene Pilotenkonten: {count}",
+      "es": "Cuentas de pilotos encontradas: {count}",
+      "fr": "Comptes de pilotes trouvés : {count}",
+      "it": "Account di piloti trovati: {count}"
+    }
+  },
+  "@pilotAccountsFoundHint": {
+    "description": "Explains what linking a found pilot account does.",
+    "x-translations": {
+      "de": "Beim Verknüpfen wird das Konto des Piloten mit Ihrem Piloteneintrag verbunden. Die Angaben Ihres Piloten werden nicht geändert.",
+      "es": "Al vincular, la cuenta del piloto se conecta con su ficha de piloto. Los datos de su piloto no cambian.",
+      "fr": "La liaison relie le compte du pilote à votre fiche de pilote. Les informations de votre pilote ne sont pas modifiées.",
+      "it": "Il collegamento unisce l’account del pilota alla tua scheda pilota. I dati del tuo pilota non cambiano."
+    }
+  },
+  "@pilotAccountsLinkButton": {
+    "description": "Button that links the chosen pilot accounts; count is how many are ticked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "{count} ausgewählte verknüpfen",
+      "es": "Vincular {count} seleccionados",
+      "fr": "Lier {count} sélectionnés",
+      "it": "Collega {count} selezionati"
+    }
+  },
+  "@pilotAccountsLinkFailed": {
+    "description": "Result after linking pilot accounts; count is how many failed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Nicht verknüpft: {count}. Möglicherweise sind sie nicht mehr aufgelistet. Sie können es erneut versuchen.",
+      "es": "No se pudo vincular: {count}. Puede que ya no figuren en la lista. Puede intentarlo de nuevo.",
+      "fr": "Liaison impossible : {count}. Ils ne sont peut-être plus répertoriés. Vous pouvez réessayer.",
+      "it": "Impossibile collegare: {count}. Potrebbero non essere più elencati. Puoi riprovare."
+    }
+  },
+  "@pilotAccountsLinked": {
+    "description": "Result after linking pilot accounts; count is how many were linked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Verknüpft: {count}.",
+      "es": "Vinculados: {count}.",
+      "fr": "Liés : {count}.",
+      "it": "Collegati: {count}."
+    }
+  },
+  "@pilotAccountsLinking": {
+    "description": "Shown while the chosen pilot accounts are linked.",
+    "x-translations": {
+      "de": "Pilotenkonten werden verknüpft …",
+      "es": "Vinculando cuentas de pilotos…",
+      "fr": "Liaison des comptes de pilotes…",
+      "it": "Collegamento degli account dei piloti…"
+    }
+  },
+  "@pilotAccountsNoneFound": {
+    "description": "Shown when the directory search found no pilot account for the imported pilots.",
+    "x-translations": {
+      "de": "Es wurde kein aufgelistetes Pilotenkonto gefunden.",
+      "es": "Ninguna cuenta de piloto de la lista coincide.",
+      "fr": "Aucun compte de pilote répertorié ne correspond.",
+      "it": "Nessun account di pilota elencato corrisponde."
+    }
+  },
+  "@pilotAccountsNotChecked": {
+    "description": "Shown when some imported pilots were not looked up because the directory failed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Noch nicht geprüft: {count}.",
+      "es": "Aún sin comprobar: {count}.",
+      "fr": "Pas encore vérifiés : {count}.",
+      "it": "Non ancora controllati: {count}."
+    }
+  },
+  "@pilotAccountsOffer": {
+    "description": "Offer on the finished CSV pilot import to look the imported pilots up in the pilot directory.",
+    "x-translations": {
+      "de": "Einige dieser Piloten haben vielleicht schon ein RC-Soar-Score-Konto. Sie können sie im Pilotenverzeichnis suchen und verknüpfen. Es werden nur Piloten gefunden, die sich haben auflisten lassen.",
+      "es": "Es posible que algunos de estos pilotos ya tengan una cuenta de RC Soar Score. Puede buscarlos en el directorio de pilotos y vincularlos. Solo se encuentran los pilotos que eligieron aparecer en la lista.",
+      "fr": "Certains de ces pilotes ont peut-être déjà un compte RC Soar Score. Vous pouvez les chercher dans l’annuaire des pilotes et les lier. Seuls les pilotes qui ont choisi d’y figurer sont trouvés.",
+      "it": "Alcuni di questi piloti potrebbero già avere un account RC Soar Score. Puoi cercarli nell’elenco dei piloti e collegarli. Vengono trovati solo i piloti che hanno scelto di essere elencati."
+    }
+  },
+  "@pilotAccountsRateLimited": {
+    "description": "Shown when the server refuses more directory requests; count is how many pilots are left.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Vorerst zu viele Anfragen. Noch nicht erledigt: {count}. Versuchen Sie es in einigen Minuten erneut.",
+      "es": "Demasiadas solicitudes por ahora. Pendientes: {count}. Inténtelo de nuevo en unos minutos.",
+      "fr": "Trop de requêtes pour le moment. Restants : {count}. Réessayez dans quelques minutes.",
+      "it": "Troppe richieste per ora. Ancora da fare: {count}. Riprova tra qualche minuto."
+    }
+  },
+  "@pilotAccountsSearching": {
+    "description": "Shown while the imported pilots are looked up in the pilot directory.",
+    "x-translations": {
+      "de": "Das Pilotenverzeichnis wird durchsucht …",
+      "es": "Buscando en el directorio de pilotos…",
+      "fr": "Recherche dans l’annuaire des pilotes…",
+      "it": "Ricerca nell’elenco dei piloti…"
+    }
+  },
+  "@pilotAccountsSkipped": {
+    "description": "Note on pilots the directory search did not look up.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Nicht gesucht: {count} (keine E-Mail, FAI-Nummer oder nationale ID, oder bereits verknüpft).",
+      "es": "Sin buscar: {count} (sin correo, número FAI ni ID nacional, o ya vinculados).",
+      "fr": "Non recherchés : {count} (sans e-mail, numéro FAI ni identifiant national, ou déjà liés).",
+      "it": "Non cercati: {count} (senza email, numero FAI o ID nazionale, oppure già collegati)."
+    }
+  },
+  "@pilotAccountsUnavailable": {
+    "description": "Shown when the pilot directory could not be reached.",
+    "x-translations": {
+      "de": "Das Pilotenverzeichnis ist nicht erreichbar. Versuchen Sie es später erneut.",
+      "es": "No se pudo acceder al directorio de pilotos. Inténtelo de nuevo más tarde.",
+      "fr": "L’annuaire des pilotes est inaccessible. Réessayez plus tard.",
+      "it": "Impossibile raggiungere l’elenco dei piloti. Riprova più tardi."
+    }
   },
   "@pilotCardsCancel": {
     "description": "Cancel button of the pilot cards dialogs."
@@ -4968,6 +5308,194 @@
       "count": {
         "type": "int"
       }
+    }
+  },
+  "@pilotImportCsvBadEmails": {
+    "description": "Says which CSV rows had an invalid email address that was left blank.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "{count, plural, =1{Die E-Mail-Adresse in Zeile {rows} ist ungültig und wurde leer gelassen.} other{Die E-Mail-Adressen in den Zeilen {rows} sind ungültig und wurden leer gelassen.}}",
+      "es": "{count, plural, =1{El correo de la fila {rows} no es válido y se dejó en blanco.} other{Los correos de las filas {rows} no son válidos y se dejaron en blanco.}}",
+      "fr": "{count, plural, =1{L’adresse e-mail de la ligne {rows} n’est pas valide et a été laissée vide.} other{Les adresses e-mail des lignes {rows} ne sont pas valides et ont été laissées vides.}}",
+      "it": "{count, plural, =1{L’indirizzo email della riga {rows} non è valido ed è stato lasciato vuoto.} other{Gli indirizzi email delle righe {rows} non sono validi e sono stati lasciati vuoti.}}"
+    }
+  },
+  "@pilotImportCsvButton": {
+    "description": "Button on the Participants page that imports pilots from a CSV file.",
+    "x-translations": {
+      "de": "Piloten aus CSV importieren…",
+      "es": "Importar pilotos desde CSV…",
+      "fr": "Importer des pilotes depuis un CSV…",
+      "it": "Importa piloti da CSV…"
+    }
+  },
+  "@pilotImportCsvDuplicateOfRow": {
+    "description": "Marks a CSV pilot who looks like another pilot earlier in the same file.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Sieht aus wie der Pilot in Zeile {row}.",
+      "es": "Parece el piloto de la fila {row}.",
+      "fr": "Ressemble au pilote de la ligne {row}.",
+      "it": "Sembra il pilota della riga {row}."
+    }
+  },
+  "@pilotImportCsvEmpty": {
+    "description": "Shown when the CSV file has no rows.",
+    "x-translations": {
+      "de": "Die Datei ist leer. Fügen Sie eine Kopfzeile und einen Piloten pro Zeile hinzu.",
+      "es": "El archivo está vacío. Añada una fila de encabezado y un piloto por fila.",
+      "fr": "Le fichier est vide. Ajoutez une ligne d’en-tête et un pilote par ligne.",
+      "it": "Il file è vuoto. Aggiungi una riga di intestazione e un pilota per riga."
+    }
+  },
+  "@pilotImportCsvIntro": {
+    "description": "Explains the CSV pilot import before a file is chosen.",
+    "x-translations": {
+      "de": "Wählen Sie eine CSV-Datei mit einem Piloten pro Zeile. Die Datei wird hier gelesen, und Sie prüfen die Piloten, bevor etwas gespeichert wird.",
+      "es": "Elija un archivo CSV con un piloto por fila. El archivo se lee aquí y usted revisa los pilotos antes de guardar nada.",
+      "fr": "Choisissez un fichier CSV avec un pilote par ligne. Le fichier est lu ici et vous vérifiez les pilotes avant que quoi que ce soit soit enregistré.",
+      "it": "Scegli un file CSV con un pilota per riga. Il file viene letto qui e controlli i piloti prima che venga salvato qualcosa."
+    }
+  },
+  "@pilotImportCsvLinkFailed": {
+    "description": "Shown when the browser could not open a link in the CSV import dialog.",
+    "x-translations": {
+      "de": "Der Link konnte nicht geöffnet werden.",
+      "es": "No se pudo abrir el enlace.",
+      "fr": "Le lien n’a pas pu être ouvert.",
+      "it": "Impossibile aprire il link."
+    }
+  },
+  "@pilotImportCsvMaybeHint": {
+    "description": "Explains the Link choice for pilots who might already be participants, in a CSV import.",
+    "x-translations": {
+      "de": "Verknüpfen ergänzt fehlende Angaben aus der Datei beim gewählten Teilnehmer. Namen und Registrierungsnummern werden nie überschrieben.",
+      "es": "Vincular añade al participante elegido los datos que faltan del archivo. Los nombres y los números de registro nunca se sobrescriben.",
+      "fr": "Lier ajoute au participant choisi les informations manquantes du fichier. Les noms et les numéros d’enregistrement ne sont jamais écrasés.",
+      "it": "Collega aggiunge al partecipante scelto i dettagli mancanti del file. Nomi e numeri di registrazione non vengono mai sovrascritti."
+    }
+  },
+  "@pilotImportCsvMissingColumn": {
+    "description": "Shown when the CSV file lacks a required column; the placeholder names the columns.",
+    "placeholders": {
+      "columns": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "In der Kopfzeile fehlt: {columns}.",
+      "es": "Falta en la fila de encabezado: {columns}.",
+      "fr": "Il manque dans la ligne d’en-tête : {columns}.",
+      "it": "Nella riga di intestazione manca: {columns}."
+    }
+  },
+  "@pilotImportCsvSchemaLink": {
+    "description": "Link to the page that describes the columns of the pilot CSV file.",
+    "x-translations": {
+      "de": "So formatieren Sie die Datei",
+      "es": "Cómo dar formato al archivo",
+      "fr": "Comment formater le fichier",
+      "it": "Come formattare il file"
+    }
+  },
+  "@pilotImportCsvSkippedRows": {
+    "description": "Says which CSV rows were left out for a missing name.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "{count, plural, =1{Zeile {rows} hat keinen Vor- oder Nachnamen und wurde ausgelassen.} other{Die Zeilen {rows} haben keinen Vor- oder Nachnamen und wurden ausgelassen.}}",
+      "es": "{count, plural, =1{La fila {rows} no tiene nombre o apellido y se omitió.} other{Las filas {rows} no tienen nombre o apellido y se omitieron.}}",
+      "fr": "{count, plural, =1{La ligne {rows} n’a pas de prénom ou de nom et a été ignorée.} other{Les lignes {rows} n’ont pas de prénom ou de nom et ont été ignorées.}}",
+      "it": "{count, plural, =1{La riga {rows} non ha nome o cognome ed è stata esclusa.} other{Le righe {rows} non hanno nome o cognome e sono state escluse.}}"
+    }
+  },
+  "@pilotImportCsvTemplateLink": {
+    "description": "Link that downloads an example pilot CSV file.",
+    "x-translations": {
+      "de": "Vorlage herunterladen",
+      "es": "Descargar la plantilla",
+      "fr": "Télécharger le modèle",
+      "it": "Scarica il modello"
+    }
+  },
+  "@pilotImportCsvTitle": {
+    "description": "Title of the dialog that imports pilots from a CSV file.",
+    "x-translations": {
+      "de": "Piloten aus CSV importieren",
+      "es": "Importar pilotos desde CSV",
+      "fr": "Importer des pilotes depuis un CSV",
+      "it": "Importa piloti da CSV"
+    }
+  },
+  "@pilotImportCsvTooLarge": {
+    "description": "Shown when the CSV file is bigger than one import accepts.",
+    "placeholders": {
+      "kb": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Die Datei ist größer als {kb} KB. Teilen Sie die Datei und importieren Sie die Teile.",
+      "es": "El archivo supera los {kb} KB. Divida el archivo e importe las partes.",
+      "fr": "Le fichier dépasse {kb} Ko. Scindez le fichier et importez les parties.",
+      "it": "Il file supera {kb} KB. Dividi il file e importa le parti."
+    }
+  },
+  "@pilotImportCsvTooManyRows": {
+    "description": "Shown when the CSV file has more pilots than one import accepts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Die Datei enthält {count} Piloten, ein Import nimmt aber höchstens {max}. Teilen Sie die Datei und importieren Sie die Teile.",
+      "es": "El archivo tiene {count} pilotos, pero una importación admite como máximo {max}. Divida el archivo e importe las partes.",
+      "fr": "Le fichier contient {count} pilotes, mais un import en accepte au plus {max}. Scindez le fichier et importez les parties.",
+      "it": "Il file contiene {count} piloti, ma un’importazione ne accetta al massimo {max}. Dividi il file e importa le parti."
+    }
+  },
+  "@pilotImportCsvUnreadable": {
+    "description": "Shown when the CSV file is not valid UTF-8 text.",
+    "x-translations": {
+      "de": "Die Datei konnte nicht als UTF-8-Text gelesen werden. Speichern Sie sie als CSV (UTF-8) und versuchen Sie es erneut.",
+      "es": "No se pudo leer el archivo como texto UTF-8. Guárdelo como CSV (UTF-8) e inténtelo de nuevo.",
+      "fr": "Le fichier n’a pas pu être lu comme du texte UTF-8. Enregistrez-le en CSV (UTF-8) et réessayez.",
+      "it": "Impossibile leggere il file come testo UTF-8. Salvalo come CSV (UTF-8) e riprova."
+    }
+  },
+  "@pilotImportCsvUnusedColumns": {
+    "description": "Lists the CSV columns the pilot import ignores.",
+    "placeholders": {
+      "columns": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Nicht verwendete Spalten: {columns}.",
+      "es": "Columnas no utilizadas: {columns}.",
+      "fr": "Colonnes non utilisées : {columns}.",
+      "it": "Colonne non utilizzate: {columns}."
     }
   },
   "@pilotImportDone": {
@@ -8055,6 +8583,20 @@
       "it": "Ritira comunque dal turno {round}"
     }
   },
+  "@scoreRetireBody": {
+    "description": "Body of the retire dialog.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreRetireButton": {
+    "description": "Button that retires the pilot."
+  },
   "@scoreRetireChoiceHeading": {
     "description": "Heading of one choice in the retire dialog, followed by what that choice does to the round counts.",
     "placeholders": {
@@ -8082,6 +8624,23 @@
       "fr": "Retirer plutôt à partir du tour {round}",
       "it": "Ritira invece dal turno {round}"
     }
+  },
+  "@scoreRetireKeptScores": {
+    "description": "Line of the retire dialog naming scores that stay.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreRetireMenu": {
+    "description": "Row menu action that retires the pilot."
+  },
+  "@scoreRetireNoChanges": {
+    "description": "Line of the retire dialog when no round count changes."
   },
   "@scoreRetireStranded": {
     "description": "Warning of the retire dialog: the pilot has entries in the chosen round or later.",
@@ -8133,37 +8692,6 @@
       "fr": "Un retrait à partir du tour {round} conserve toutes les saisies des tours que le pilote a volés.",
       "it": "Il ritiro dal turno {round} conserva ogni inserimento dei turni volati dal pilota."
     }
-  },
-  "@scoreRetireBody": {
-    "description": "Body of the retire dialog.",
-    "placeholders": {
-      "pilot": {
-        "type": "String"
-      },
-      "round": {
-        "type": "int"
-      }
-    }
-  },
-  "@scoreRetireButton": {
-    "description": "Button that retires the pilot."
-  },
-  "@scoreRetireKeptScores": {
-    "description": "Line of the retire dialog naming scores that stay.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "round": {
-        "type": "int"
-      }
-    }
-  },
-  "@scoreRetireMenu": {
-    "description": "Row menu action that retires the pilot."
-  },
-  "@scoreRetireNoChanges": {
-    "description": "Line of the retire dialog when no round count changes."
   },
   "@scoreRetireTitle": {
     "description": "Title of the retire dialog.",
@@ -9031,12 +9559,6 @@
   "@standingsKeyNoScore": {
     "description": "Key line for a no-score cell."
   },
-  "@standingsKeyRetired": {
-    "description": "Key line for a round the pilot had retired by: it counts as 0 and no flight was expected."
-  },
-  "@standingsRetiredSemantic": {
-    "description": "Accessibility label added to a round score of a pilot who had retired by that round."
-  },
   "@standingsKeyPartial": {
     "description": "Key line for a partly scored round.",
     "placeholders": {
@@ -9056,6 +9578,9 @@
   },
   "@standingsKeyRaw": {
     "description": "Key line for the raw column."
+  },
+  "@standingsKeyRetired": {
+    "description": "Key line for a round the pilot had retired by: it counts as 0 and no flight was expected."
   },
   "@standingsKeyRoundsNone": {
     "description": "Rounds text when the page holds no round set."
@@ -9147,6 +9672,9 @@
   },
   "@standingsRawHelp": {
     "description": "Help for the raw score column option."
+  },
+  "@standingsRetiredSemantic": {
+    "description": "Accessibility label added to a round score of a pilot who had retired by that round."
   },
   "@standingsReviewChip": {
     "description": "Screen-only chip beside a pilot with an open review."
@@ -12085,6 +12613,8 @@
   "cardsRoundsNotFour": "{rounds} rounds don’t fit four to a page; using two. Four holds up to {max}.",
   "cardsRowsUnderEight": "Rows would be under 8 mm",
   "cardsScanToEnter": "Scan to enter scores",
+  "cardsScoresNotPrintedLead": "{count, plural, =1{Scores not printed for round {rounds}.} other{Scores not printed for rounds {rounds}.}}",
+  "cardsScoresNotPrintedText": "A re-flight counts there and which flight counts could not be confirmed (the results are being recalculated or could not be read). Open the report again in a moment; blank cards are not affected.",
   "cardsSearchPilots": "Search pilots",
   "cardsSelectAll": "Select all",
   "cardsSelectNone": "Select none",
@@ -12439,7 +12969,12 @@
   "invitationsCopyFailed": "The link could not be copied.",
   "invitationsCoverage": "{have} of {total, plural, =1{1 pilot has} other{{total} pilots have}} a QR code. Sending creates the rest and emails the pilots who have an address.",
   "invitationsCoverageAll": "{total, plural, =1{The pilot has} other{All {total} pilots have}} a QR code. Print the pilot cards to hand them out, or send again to email the link again.",
+  "invitationsHelperNeedsTeam": "Add this helper to a team to send an invitation.",
+  "invitationsHelperTeamsOff": "Turn on teams to invite helpers.",
   "invitationsLinkCopied": "Link copied.",
+  "invitationsLinkStale": "This pilot’s link was changed by someone else. Reload the page to see the current one.",
+  "invitationsLinkUnavailable": "This pilot’s link can’t be shown now. Regenerate it to get a new one.",
+  "invitationsLinkUncertain": "This pilot’s link may have just been replaced. Regenerate again to get the current one.",
   "invitationsLoadFailed": "The invitations could not be loaded. Check the connection and retry.",
   "invitationsLoading": "Loading invitations…",
   "invitationsMenu": "Invitations",
@@ -12449,10 +12984,17 @@
   "invitationsNoPilots": "Add pilots to the contest to send invitations.",
   "invitationsNotReady": "Invitations are still loading.",
   "invitationsOffline": "You’re offline, so invitations can’t be sent now.",
-  "invitationsHelperNeedsTeam": "Add this helper to a team to send an invitation.",
-  "invitationsHelperTeamsOff": "Turn on teams to invite helpers.",
   "invitationsOnlyPilots": "Only pilots and helpers get invitations.",
   "invitationsOpenCards": "Open pilot cards",
+  "invitationsRegenerateBody": "The old link stops working at once: so do any QR code or email that carries it, and anyone using it is signed out of self-scoring. A new link is created, but it is not emailed. Use Send invitations to send it, and reprint the pilot card if you printed it.",
+  "invitationsRegenerateConfirm": "Regenerate",
+  "invitationsRegenerateConflictNotLoadedSnack": "{name}’s link was just changed by someone else, so nothing was replaced here. The list could not be reloaded; reload the page to see the current link.",
+  "invitationsRegenerateConflictSnack": "{name}’s link was just changed by someone else, so nothing was replaced here. The list now shows the current link.",
+  "invitationsRegenerateFailedSnack": "The link could not be regenerated. The old link still works. Try again.",
+  "invitationsRegenerateTitle": "Regenerate the link for {name}?",
+  "invitationsRegenerateUncertainSnack": "No answer came back for {name}. The link may already have been replaced, so the old one may not work. Choose Regenerate again to get the current link.",
+  "invitationsRegeneratedNotLoadedSnack": "New link created for {name}, but the list could not be reloaded. Reload the page to see it. The old link no longer works.",
+  "invitationsRegeneratedSnack": "New link created for {name}. The old link no longer works. Use Send invitations to send the new one.",
   "invitationsResultClose": "Close",
   "invitationsResultLead": "The links and QR codes are ready. Copy these pilots' links or print their cards to hand them over.",
   "invitationsResultLimit": "Hourly limit of emails reached. Send again later",
@@ -12854,6 +13396,7 @@
   "panelsResetDone": "Panels are back to their defaults.",
   "panelsResetSaveFailed": "The reset could not be saved. It applies until you close the app.",
   "participantActionCopy": "Copy invitation URL",
+  "participantActionRegenerate": "Regenerate invitation URL",
   "participantActionRemove": "Remove",
   "participantActionSend": "Send invitation",
   "participantActions": "Participant actions",
@@ -12971,6 +13514,7 @@
   "participantsEdit": "Edit",
   "participantsEmailPrivate": "Email (private, used for matching only)",
   "participantsEmpty": "No participants yet.",
+  "participantsEmptyImportHint": "Have a list of pilots? Import them from a CSV file.",
   "participantsEmptyText": "Add people you’ve saved before, or create a new one.",
   "participantsEmptyTitle": "No participants yet",
   "participantsFaiNumber": "FAI number",
@@ -12989,6 +13533,21 @@
   "participantsState": "State/province",
   "participantsTableLabel": "Contest participants",
   "participantsTitle": "Participants",
+  "pilotAccountsCheckRest": "Check the rest",
+  "pilotAccountsFindButton": "Find pilot accounts",
+  "pilotAccountsFoundHeading": "Pilot accounts found: {count}",
+  "pilotAccountsFoundHint": "Linking connects the pilot’s account to your pilot entry. Your pilot’s details are not changed.",
+  "pilotAccountsLinkButton": "Link {count} selected",
+  "pilotAccountsLinkFailed": "Could not link: {count}. They may no longer be listed. You can try again.",
+  "pilotAccountsLinked": "Linked: {count}.",
+  "pilotAccountsLinking": "Linking pilot accounts…",
+  "pilotAccountsNoneFound": "No listed pilot account matched.",
+  "pilotAccountsNotChecked": "Not checked yet: {count}.",
+  "pilotAccountsOffer": "Some of these pilots may already have an RC Soar Score account. You can look for them in the pilot directory and link them. Only pilots who chose to be listed are found.",
+  "pilotAccountsRateLimited": "Too many requests for now. Not done yet: {count}. Try again in a few minutes.",
+  "pilotAccountsSearching": "Looking in the pilot directory…",
+  "pilotAccountsSkipped": "Not looked up: {count} (no email, FAI number or national ID, or already linked).",
+  "pilotAccountsUnavailable": "The pilot directory could not be reached. Try again later.",
   "pilotCardsCancel": "Cancel",
   "pilotCardsDismiss": "Dismiss",
   "pilotCardsFailedLead": "QR codes could not be created.",
@@ -13041,6 +13600,22 @@
   "pilotImportConfirm": "Import",
   "pilotImportConflict": "Their email and registration numbers match different people in your list.",
   "pilotImportCountryNote": "{count, plural, =1{1 pilot has no recognised country.} other{{count} pilots have no recognised country.}}",
+  "pilotImportCsvBadEmails": "{count, plural, =1{The email address in row {rows} is not valid and was left blank.} other{The email addresses in rows {rows} are not valid and were left blank.}}",
+  "pilotImportCsvButton": "Import pilots from CSV…",
+  "pilotImportCsvDuplicateOfRow": "Looks like the pilot in row {row}.",
+  "pilotImportCsvEmpty": "The file is empty. Add a header row and one pilot per row.",
+  "pilotImportCsvIntro": "Choose a CSV file with one pilot per row. The file is read here and you review the pilots before anything is saved.",
+  "pilotImportCsvLinkFailed": "The link could not be opened.",
+  "pilotImportCsvMaybeHint": "Link adds missing details from the file to the participant you pick. Names and registration numbers are never overwritten.",
+  "pilotImportCsvMissingColumn": "The header row is missing: {columns}.",
+  "pilotImportCsvSchemaLink": "How to format the file",
+  "pilotImportCsvSkippedRows": "{count, plural, =1{Row {rows} has no first or last name and was left out.} other{Rows {rows} have no first or last name and were left out.}}",
+  "pilotImportCsvTemplateLink": "Download the template",
+  "pilotImportCsvTitle": "Import pilots from CSV",
+  "pilotImportCsvTooLarge": "The file is larger than {kb} KB. Split the file and import the parts.",
+  "pilotImportCsvTooManyRows": "The file has {count} pilots, but one import takes at most {max}. Split the file and import the parts.",
+  "pilotImportCsvUnreadable": "The file could not be read as UTF-8 text. Save it as CSV (UTF-8) and try again.",
+  "pilotImportCsvUnusedColumns": "Columns not used: {columns}.",
   "pilotImportDone": "Added {added}, updated {updated}, unchanged {unchanged}, left out {skipped}.",
   "pilotImportDoneButton": "Done",
   "pilotImportDroppedDetails": "Not imported, because participants have no place for them: {columns}.",
@@ -13617,16 +14192,16 @@
   "scoreReinstateTitle": "Reinstate {pilot}?",
   "scoreReinstated": "{pilot} reinstated.",
   "scoreRetireAnyway": "Retire from round {round} anyway",
-  "scoreRetireChoiceHeading": "Retiring from round {round}:",
-  "scoreRetireInstead": "Retire from round {round} instead",
-  "scoreRetireStranded": "{pilot} already has entries from round {round} on, so they would be retired before them:",
-  "scoreRetireStrandedEntry": "Round {round}, group {group}: {state, select, waiting{waiting for you} other{official}}",
-  "scoreRetireStrandedHint": "Retiring from round {round} keeps every entry in a round the pilot flew.",
   "scoreRetireBody": "{pilot} retires from round {round} on. Their unscored flights from then on are not missing, and score entry is closed for them.",
   "scoreRetireButton": "Retire pilot",
+  "scoreRetireChoiceHeading": "Retiring from round {round}:",
+  "scoreRetireInstead": "Retire from round {round} instead",
   "scoreRetireKeptScores": "{count, plural, =1{1 score already entered from round {round} on stays and still counts.} other{{count} scores already entered from round {round} on stay and still count.}}",
   "scoreRetireMenu": "Retire pilot from this round on",
   "scoreRetireNoChanges": "No round count changes.",
+  "scoreRetireStranded": "{pilot} already has entries from round {round} on, so they would be retired before them:",
+  "scoreRetireStrandedEntry": "Round {round}, group {group}: {state, select, waiting{waiting for you} other{official}}",
+  "scoreRetireStrandedHint": "Retiring from round {round} keeps every entry in a round the pilot flew.",
   "scoreRetireTitle": "Retire {pilot}?",
   "scoreRetiredFromRound": "{pilot} retired from round {round}.",
   "scoreRetiredNote": "Retired from round {round}",
@@ -13829,12 +14404,11 @@
   "standingsKeyHeading": "Key",
   "standingsKeyImproved": "‡ = score improved because the re-flight counted",
   "standingsKeyNoScore": "— = no score",
-  "standingsKeyRetired": "R = retired: counts as 0, no flight expected",
-  "standingsRetiredSemantic": "retired, counts as 0",
   "standingsKeyPartial": "R{round} partial: {partial}",
   "standingsKeyPct": "Pct = total as % of the winner",
   "standingsKeyPenalty": "Penalty: deducted from the total, not dropped",
   "standingsKeyRaw": "Raw = total plus dropped rounds",
+  "standingsKeyRetired": "R = retired: counts as 0, no flight expected",
   "standingsKeyRoundsNone": "No rounds",
   "standingsKeyRoundsPenalty": "Penalty",
   "standingsKeyRoundsRange": "Rounds {from} to {to}",
@@ -13856,6 +14430,7 @@
   "standingsRankCell": "Rank {place}",
   "standingsRaw": "Raw score",
   "standingsRawHelp": "Total plus the dropped rounds. Not the score of each round.",
+  "standingsRetiredSemantic": "retired, counts as 0",
   "standingsReviewChip": "Review",
   "standingsReviewChipSemantic": "Screen only. Review open.",
   "standingsRoundColumn": "R{round}",
@@ -14520,564 +15095,5 @@
   "workspaceSectionNextStep": "Next step",
   "workspaceSectionProgress": "Round progress",
   "workspaceStatusTitle": "Status",
-  "workspaceSuggestionDismissed": "Suggestion dismissed. It returns if another 48 hours pass without scores.",
-  "participantActionRegenerate": "Regenerate invitation URL",
-  "@participantActionRegenerate": {
-    "description": "Participant menu action that replaces one pilot’s invitation URL with a new one.",
-    "x-translations": {
-      "de": "Einladungs-URL neu erzeugen",
-      "es": "Regenerar URL de invitación",
-      "fr": "Régénérer l’URL d’invitation",
-      "it": "Rigenera URL di invito"
-    }
-  },
-  "invitationsRegenerateTitle": "Regenerate the link for {name}?",
-  "@invitationsRegenerateTitle": {
-    "description": "Title of the dialog that confirms regenerating a pilot’s invitation link.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    },
-    "x-translations": {
-      "de": "Link für {name} neu erzeugen?",
-      "es": "¿Regenerar el enlace de {name}?",
-      "fr": "Régénérer le lien de {name} ?",
-      "it": "Rigenerare il collegamento di {name}?"
-    }
-  },
-  "invitationsRegenerateBody": "The old link stops working at once: so do any QR code or email that carries it, and anyone using it is signed out of self-scoring. A new link is created, but it is not emailed. Use Send invitations to send it, and reprint the pilot card if you printed it.",
-  "@invitationsRegenerateBody": {
-    "description": "What regenerating a pilot’s invitation link does.",
-    "x-translations": {
-      "de": "Der alte Link funktioniert sofort nicht mehr, ebenso jeder QR-Code und jede E-Mail, die ihn enthält; wer ihn benutzt, wird aus der Selbstwertung abgemeldet. Ein neuer Link wird erstellt, aber nicht per E-Mail verschickt. Verschicke ihn mit „Einladungen senden“ und drucke die Pilotenkarte neu, falls du sie gedruckt hast.",
-      "es": "El enlace anterior deja de funcionar de inmediato, igual que cualquier código QR o correo que lo contenga, y quien lo use cierra sesión en la autopuntuación. Se crea un enlace nuevo, pero no se envía por correo. Usa «Enviar invitaciones» para enviarlo y vuelve a imprimir la tarjeta del piloto si la imprimiste.",
-      "fr": "L’ancien lien cesse de fonctionner immédiatement, de même que tout code QR ou e-mail qui le contient, et quiconque l’utilise est déconnecté de l’auto-notation. Un nouveau lien est créé, mais il n’est pas envoyé par e-mail. Utilisez « Envoyer les invitations » pour l’envoyer et réimprimez la carte du pilote si vous l’aviez imprimée.",
-      "it": "Il vecchio collegamento smette di funzionare subito, come ogni codice QR o e-mail che lo contiene, e chi lo usa viene disconnesso dall’autopunteggio. Viene creato un nuovo collegamento, ma non viene inviato per e-mail. Usa «Invia inviti» per inviarlo e ristampa la scheda del pilota se l’avevi stampata."
-    }
-  },
-  "invitationsRegenerateConfirm": "Regenerate",
-  "@invitationsRegenerateConfirm": {
-    "description": "Confirm button of the regenerate link dialog.",
-    "x-translations": {
-      "de": "Neu erzeugen",
-      "es": "Regenerar",
-      "fr": "Régénérer",
-      "it": "Rigenera"
-    }
-  },
-  "invitationsRegeneratedSnack": "New link created for {name}. The old link no longer works. Use Send invitations to send the new one.",
-  "@invitationsRegeneratedSnack": {
-    "description": "Snack bar after a pilot’s invitation link was regenerated.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    },
-    "x-translations": {
-      "de": "Neuer Link für {name} erstellt. Der alte Link funktioniert nicht mehr. Verschicke den neuen mit „Einladungen senden“.",
-      "es": "Enlace nuevo creado para {name}. El enlace anterior ya no funciona. Usa «Enviar invitaciones» para enviar el nuevo.",
-      "fr": "Nouveau lien créé pour {name}. L’ancien lien ne fonctionne plus. Utilisez « Envoyer les invitations » pour envoyer le nouveau.",
-      "it": "Nuovo collegamento creato per {name}. Il vecchio non funziona più. Usa «Invia inviti» per inviare quello nuovo."
-    }
-  },
-  "invitationsRegeneratedNotLoadedSnack": "New link created for {name}, but the list could not be reloaded. Reload the page to see it. The old link no longer works.",
-  "@invitationsRegeneratedNotLoadedSnack": {
-    "description": "Snack bar after a link was regenerated but the invitations could not be read back.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    },
-    "x-translations": {
-      "de": "Neuer Link für {name} erstellt, aber die Liste konnte nicht neu geladen werden. Lade die Seite neu, um ihn zu sehen. Der alte Link funktioniert nicht mehr.",
-      "es": "Enlace nuevo creado para {name}, pero no se pudo recargar la lista. Recarga la página para verlo. El enlace anterior ya no funciona.",
-      "fr": "Nouveau lien créé pour {name}, mais la liste n’a pas pu être rechargée. Rechargez la page pour le voir. L’ancien lien ne fonctionne plus.",
-      "it": "Nuovo collegamento creato per {name}, ma non è stato possibile ricaricare l’elenco. Ricarica la pagina per vederlo. Il vecchio non funziona più."
-    }
-  },
-  "invitationsRegenerateFailedSnack": "The link could not be regenerated. The old link still works. Try again.",
-  "@invitationsRegenerateFailedSnack": {
-    "description": "Snack bar when regenerating a pilot’s invitation link failed.",
-    "x-translations": {
-      "de": "Der Link konnte nicht neu erzeugt werden. Der alte Link funktioniert weiterhin. Versuche es erneut.",
-      "es": "No se pudo regenerar el enlace. El enlace anterior sigue funcionando. Inténtalo de nuevo.",
-      "fr": "Le lien n’a pas pu être régénéré. L’ancien lien fonctionne toujours. Réessayez.",
-      "it": "Non è stato possibile rigenerare il collegamento. Il vecchio funziona ancora. Riprova."
-    }
-  },
-  "invitationsRegenerateUncertainSnack": "No answer came back for {name}. The link may already have been replaced, so the old one may not work. Choose Regenerate again to get the current link.",
-  "@invitationsRegenerateUncertainSnack": {
-    "description": "Snack bar when the answer to regenerating a pilot’s link was lost.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    },
-    "x-translations": {
-      "de": "Für {name} kam keine Antwort. Der Link wurde möglicherweise schon ersetzt, der alte funktioniert also eventuell nicht mehr. Wähle erneut „Neu erzeugen“, um den aktuellen Link zu erhalten.",
-      "es": "No llegó respuesta para {name}. Puede que el enlace ya se haya reemplazado, así que el anterior quizá no funcione. Elige Regenerar de nuevo para obtener el enlace actual.",
-      "fr": "Aucune réponse pour {name}. Le lien a peut-être déjà été remplacé, l’ancien ne fonctionne donc peut-être plus. Choisissez à nouveau Régénérer pour obtenir le lien actuel.",
-      "it": "Nessuna risposta per {name}. Il collegamento potrebbe essere già stato sostituito, quindi il vecchio potrebbe non funzionare. Scegli di nuovo Rigenera per ottenere quello attuale."
-    }
-  },
-  "invitationsLinkUncertain": "This pilot’s link may have just been replaced. Regenerate again to get the current one.",
-  "@invitationsLinkUncertain": {
-    "description": "Reason Copy and Send are off for a pilot whose regeneration answer was lost.",
-    "x-translations": {
-      "de": "Der Link dieses Piloten wurde möglicherweise gerade ersetzt. Erzeuge ihn erneut, um den aktuellen zu erhalten.",
-      "es": "El enlace de este piloto puede haberse reemplazado hace un momento. Regenera de nuevo para obtener el actual.",
-      "fr": "Le lien de ce pilote vient peut-être d’être remplacé. Régénérez-le pour obtenir le lien actuel.",
-      "it": "Il collegamento di questo pilota potrebbe essere stato appena sostituito. Rigeneralo per ottenere quello attuale."
-    }
-  },
-  "invitationsLinkUnavailable": "This pilot’s link can’t be shown now. Regenerate it to get a new one.",
-  "@invitationsLinkUnavailable": {
-    "description": "Reason Copy is off for a pilot whose invitation exists but whose link cannot be rebuilt.",
-    "x-translations": {
-      "de": "Der Link dieses Piloten kann gerade nicht angezeigt werden. Erzeuge ihn neu, um einen neuen zu erhalten.",
-      "es": "El enlace de este piloto no se puede mostrar ahora. Regéneralo para obtener uno nuevo.",
-      "fr": "Le lien de ce pilote ne peut pas être affiché pour l’instant. Régénérez-le pour en obtenir un nouveau.",
-      "it": "Il collegamento di questo pilota non può essere mostrato ora. Rigeneralo per ottenerne uno nuovo."
-    }
-  },
-  "invitationsRegenerateConflictSnack": "{name}’s link was just changed by someone else, so nothing was replaced here. The list now shows the current link.",
-  "@invitationsRegenerateConflictSnack": {
-    "description": "Snack bar when another request replaced a pilot’s link first and the list was reloaded.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    },
-    "x-translations": {
-      "de": "Der Link von {name} wurde gerade von jemand anderem geändert, daher wurde hier nichts ersetzt. Die Liste zeigt jetzt den aktuellen Link.",
-      "es": "El enlace de {name} acaba de ser cambiado por otra persona, así que aquí no se reemplazó nada. La lista muestra ahora el enlace actual.",
-      "fr": "Le lien de {name} vient d’être modifié par quelqu’un d’autre, rien n’a donc été remplacé ici. La liste affiche maintenant le lien actuel.",
-      "it": "Il collegamento di {name} è stato appena cambiato da qualcun altro, quindi qui non è stato sostituito nulla. L’elenco mostra ora quello attuale."
-    }
-  },
-  "invitationsRegenerateConflictNotLoadedSnack": "{name}’s link was just changed by someone else, so nothing was replaced here. The list could not be reloaded; reload the page to see the current link.",
-  "@invitationsRegenerateConflictNotLoadedSnack": {
-    "description": "Snack bar when another request replaced a pilot’s link first and the list could not be reloaded.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    },
-    "x-translations": {
-      "de": "Der Link von {name} wurde gerade von jemand anderem geändert, daher wurde hier nichts ersetzt. Die Liste konnte nicht neu geladen werden; lade die Seite neu, um den aktuellen Link zu sehen.",
-      "es": "El enlace de {name} acaba de ser cambiado por otra persona, así que aquí no se reemplazó nada. No se pudo recargar la lista; recarga la página para ver el enlace actual.",
-      "fr": "Le lien de {name} vient d’être modifié par quelqu’un d’autre, rien n’a donc été remplacé ici. La liste n’a pas pu être rechargée ; rechargez la page pour voir le lien actuel.",
-      "it": "Il collegamento di {name} è stato appena cambiato da qualcun altro, quindi qui non è stato sostituito nulla. Non è stato possibile ricaricare l’elenco; ricarica la pagina per vedere quello attuale."
-    }
-  },
-  "invitationsLinkStale": "This pilot’s link was changed by someone else. Reload the page to see the current one.",
-  "@invitationsLinkStale": {
-    "description": "Reason Copy and Send are off for a pilot whose link was replaced by another request and could not be reloaded.",
-    "x-translations": {
-      "de": "Der Link dieses Piloten wurde von jemand anderem geändert. Lade die Seite neu, um den aktuellen zu sehen.",
-      "es": "El enlace de este piloto fue cambiado por otra persona. Recarga la página para ver el actual.",
-      "fr": "Le lien de ce pilote a été modifié par quelqu’un d’autre. Rechargez la page pour voir le lien actuel.",
-      "it": "Il collegamento di questo pilota è stato cambiato da qualcun altro. Ricarica la pagina per vedere quello attuale."
-    }
-  },
-  "pilotImportCsvButton": "Import pilots from CSV…",
-  "@pilotImportCsvButton": {
-    "description": "Button on the Participants page that imports pilots from a CSV file.",
-    "x-translations": {
-      "de": "Piloten aus CSV importieren…",
-      "es": "Importar pilotos desde CSV…",
-      "fr": "Importer des pilotes depuis un CSV…",
-      "it": "Importa piloti da CSV…"
-    }
-  },
-  "pilotImportCsvTitle": "Import pilots from CSV",
-  "@pilotImportCsvTitle": {
-    "description": "Title of the dialog that imports pilots from a CSV file.",
-    "x-translations": {
-      "de": "Piloten aus CSV importieren",
-      "es": "Importar pilotos desde CSV",
-      "fr": "Importer des pilotes depuis un CSV",
-      "it": "Importa piloti da CSV"
-    }
-  },
-  "pilotImportCsvIntro": "Choose a CSV file with one pilot per row. The file is read here and you review the pilots before anything is saved.",
-  "@pilotImportCsvIntro": {
-    "description": "Explains the CSV pilot import before a file is chosen.",
-    "x-translations": {
-      "de": "Wählen Sie eine CSV-Datei mit einem Piloten pro Zeile. Die Datei wird hier gelesen, und Sie prüfen die Piloten, bevor etwas gespeichert wird.",
-      "es": "Elija un archivo CSV con un piloto por fila. El archivo se lee aquí y usted revisa los pilotos antes de guardar nada.",
-      "fr": "Choisissez un fichier CSV avec un pilote par ligne. Le fichier est lu ici et vous vérifiez les pilotes avant que quoi que ce soit soit enregistré.",
-      "it": "Scegli un file CSV con un pilota per riga. Il file viene letto qui e controlli i piloti prima che venga salvato qualcosa."
-    }
-  },
-  "pilotImportCsvSchemaLink": "How to format the file",
-  "@pilotImportCsvSchemaLink": {
-    "description": "Link to the page that describes the columns of the pilot CSV file.",
-    "x-translations": {
-      "de": "So formatieren Sie die Datei",
-      "es": "Cómo dar formato al archivo",
-      "fr": "Comment formater le fichier",
-      "it": "Come formattare il file"
-    }
-  },
-  "pilotImportCsvTemplateLink": "Download the template",
-  "@pilotImportCsvTemplateLink": {
-    "description": "Link that downloads an example pilot CSV file.",
-    "x-translations": {
-      "de": "Vorlage herunterladen",
-      "es": "Descargar la plantilla",
-      "fr": "Télécharger le modèle",
-      "it": "Scarica il modello"
-    }
-  },
-  "pilotImportCsvLinkFailed": "The link could not be opened.",
-  "@pilotImportCsvLinkFailed": {
-    "description": "Shown when the browser could not open a link in the CSV import dialog.",
-    "x-translations": {
-      "de": "Der Link konnte nicht geöffnet werden.",
-      "es": "No se pudo abrir el enlace.",
-      "fr": "Le lien n’a pas pu être ouvert.",
-      "it": "Impossibile aprire il link."
-    }
-  },
-  "pilotImportCsvMaybeHint": "Link adds missing details from the file to the participant you pick. Names and registration numbers are never overwritten.",
-  "@pilotImportCsvMaybeHint": {
-    "description": "Explains the Link choice for pilots who might already be participants, in a CSV import.",
-    "x-translations": {
-      "de": "Verknüpfen ergänzt fehlende Angaben aus der Datei beim gewählten Teilnehmer. Namen und Registrierungsnummern werden nie überschrieben.",
-      "es": "Vincular añade al participante elegido los datos que faltan del archivo. Los nombres y los números de registro nunca se sobrescriben.",
-      "fr": "Lier ajoute au participant choisi les informations manquantes du fichier. Les noms et les numéros d’enregistrement ne sont jamais écrasés.",
-      "it": "Collega aggiunge al partecipante scelto i dettagli mancanti del file. Nomi e numeri di registrazione non vengono mai sovrascritti."
-    }
-  },
-  "pilotImportCsvDuplicateOfRow": "Looks like the pilot in row {row}.",
-  "@pilotImportCsvDuplicateOfRow": {
-    "description": "Marks a CSV pilot who looks like another pilot earlier in the same file.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      }
-    },
-    "x-translations": {
-      "de": "Sieht aus wie der Pilot in Zeile {row}.",
-      "es": "Parece el piloto de la fila {row}.",
-      "fr": "Ressemble au pilote de la ligne {row}.",
-      "it": "Sembra il pilota della riga {row}."
-    }
-  },
-  "pilotImportCsvSkippedRows": "{count, plural, =1{Row {rows} has no first or last name and was left out.} other{Rows {rows} have no first or last name and were left out.}}",
-  "@pilotImportCsvSkippedRows": {
-    "description": "Says which CSV rows were left out for a missing name.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "rows": {
-        "type": "String"
-      }
-    },
-    "x-translations": {
-      "de": "{count, plural, =1{Zeile {rows} hat keinen Vor- oder Nachnamen und wurde ausgelassen.} other{Die Zeilen {rows} haben keinen Vor- oder Nachnamen und wurden ausgelassen.}}",
-      "es": "{count, plural, =1{La fila {rows} no tiene nombre o apellido y se omitió.} other{Las filas {rows} no tienen nombre o apellido y se omitieron.}}",
-      "fr": "{count, plural, =1{La ligne {rows} n’a pas de prénom ou de nom et a été ignorée.} other{Les lignes {rows} n’ont pas de prénom ou de nom et ont été ignorées.}}",
-      "it": "{count, plural, =1{La riga {rows} non ha nome o cognome ed è stata esclusa.} other{Le righe {rows} non hanno nome o cognome e sono state escluse.}}"
-    }
-  },
-  "pilotImportCsvBadEmails": "{count, plural, =1{The email address in row {rows} is not valid and was left blank.} other{The email addresses in rows {rows} are not valid and were left blank.}}",
-  "@pilotImportCsvBadEmails": {
-    "description": "Says which CSV rows had an invalid email address that was left blank.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "rows": {
-        "type": "String"
-      }
-    },
-    "x-translations": {
-      "de": "{count, plural, =1{Die E-Mail-Adresse in Zeile {rows} ist ungültig und wurde leer gelassen.} other{Die E-Mail-Adressen in den Zeilen {rows} sind ungültig und wurden leer gelassen.}}",
-      "es": "{count, plural, =1{El correo de la fila {rows} no es válido y se dejó en blanco.} other{Los correos de las filas {rows} no son válidos y se dejaron en blanco.}}",
-      "fr": "{count, plural, =1{L’adresse e-mail de la ligne {rows} n’est pas valide et a été laissée vide.} other{Les adresses e-mail des lignes {rows} ne sont pas valides et ont été laissées vides.}}",
-      "it": "{count, plural, =1{L’indirizzo email della riga {rows} non è valido ed è stato lasciato vuoto.} other{Gli indirizzi email delle righe {rows} non sono validi e sono stati lasciati vuoti.}}"
-    }
-  },
-  "pilotImportCsvUnusedColumns": "Columns not used: {columns}.",
-  "@pilotImportCsvUnusedColumns": {
-    "description": "Lists the CSV columns the pilot import ignores.",
-    "placeholders": {
-      "columns": {
-        "type": "String"
-      }
-    },
-    "x-translations": {
-      "de": "Nicht verwendete Spalten: {columns}.",
-      "es": "Columnas no utilizadas: {columns}.",
-      "fr": "Colonnes non utilisées : {columns}.",
-      "it": "Colonne non utilizzate: {columns}."
-    }
-  },
-  "pilotImportCsvEmpty": "The file is empty. Add a header row and one pilot per row.",
-  "@pilotImportCsvEmpty": {
-    "description": "Shown when the CSV file has no rows.",
-    "x-translations": {
-      "de": "Die Datei ist leer. Fügen Sie eine Kopfzeile und einen Piloten pro Zeile hinzu.",
-      "es": "El archivo está vacío. Añada una fila de encabezado y un piloto por fila.",
-      "fr": "Le fichier est vide. Ajoutez une ligne d’en-tête et un pilote par ligne.",
-      "it": "Il file è vuoto. Aggiungi una riga di intestazione e un pilota per riga."
-    }
-  },
-  "pilotImportCsvMissingColumn": "The header row is missing: {columns}.",
-  "@pilotImportCsvMissingColumn": {
-    "description": "Shown when the CSV file lacks a required column; the placeholder names the columns.",
-    "placeholders": {
-      "columns": {
-        "type": "String"
-      }
-    },
-    "x-translations": {
-      "de": "In der Kopfzeile fehlt: {columns}.",
-      "es": "Falta en la fila de encabezado: {columns}.",
-      "fr": "Il manque dans la ligne d’en-tête : {columns}.",
-      "it": "Nella riga di intestazione manca: {columns}."
-    }
-  },
-  "pilotImportCsvTooManyRows": "The file has {count} pilots, but one import takes at most {max}. Split the file and import the parts.",
-  "@pilotImportCsvTooManyRows": {
-    "description": "Shown when the CSV file has more pilots than one import accepts.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    },
-    "x-translations": {
-      "de": "Die Datei enthält {count} Piloten, ein Import nimmt aber höchstens {max}. Teilen Sie die Datei und importieren Sie die Teile.",
-      "es": "El archivo tiene {count} pilotos, pero una importación admite como máximo {max}. Divida el archivo e importe las partes.",
-      "fr": "Le fichier contient {count} pilotes, mais un import en accepte au plus {max}. Scindez le fichier et importez les parties.",
-      "it": "Il file contiene {count} piloti, ma un’importazione ne accetta al massimo {max}. Dividi il file e importa le parti."
-    }
-  },
-  "pilotImportCsvTooLarge": "The file is larger than {kb} KB. Split the file and import the parts.",
-  "@pilotImportCsvTooLarge": {
-    "description": "Shown when the CSV file is bigger than one import accepts.",
-    "placeholders": {
-      "kb": {
-        "type": "int"
-      }
-    },
-    "x-translations": {
-      "de": "Die Datei ist größer als {kb} KB. Teilen Sie die Datei und importieren Sie die Teile.",
-      "es": "El archivo supera los {kb} KB. Divida el archivo e importe las partes.",
-      "fr": "Le fichier dépasse {kb} Ko. Scindez le fichier et importez les parties.",
-      "it": "Il file supera {kb} KB. Dividi il file e importa le parti."
-    }
-  },
-  "pilotImportCsvUnreadable": "The file could not be read as UTF-8 text. Save it as CSV (UTF-8) and try again.",
-  "@pilotImportCsvUnreadable": {
-    "description": "Shown when the CSV file is not valid UTF-8 text.",
-    "x-translations": {
-      "de": "Die Datei konnte nicht als UTF-8-Text gelesen werden. Speichern Sie sie als CSV (UTF-8) und versuchen Sie es erneut.",
-      "es": "No se pudo leer el archivo como texto UTF-8. Guárdelo como CSV (UTF-8) e inténtelo de nuevo.",
-      "fr": "Le fichier n’a pas pu être lu comme du texte UTF-8. Enregistrez-le en CSV (UTF-8) et réessayez.",
-      "it": "Impossibile leggere il file come testo UTF-8. Salvalo come CSV (UTF-8) e riprova."
-    }
-  },
-  "participantsEmptyImportHint": "Have a list of pilots? Import them from a CSV file.",
-  "@participantsEmptyImportHint": {
-    "description": "Hint under the empty participants list that points to the CSV pilot import.",
-    "x-translations": {
-      "de": "Haben Sie eine Pilotenliste? Importieren Sie sie aus einer CSV-Datei.",
-      "es": "¿Tiene una lista de pilotos? Impórtela desde un archivo CSV.",
-      "fr": "Vous avez une liste de pilotes ? Importez-la depuis un fichier CSV.",
-      "it": "Hai un elenco di piloti? Importalo da un file CSV."
-    }
-  },
-  "pilotAccountsOffer": "Some of these pilots may already have an RC Soar Score account. You can look for them in the pilot directory and link them. Only pilots who chose to be listed are found.",
-  "@pilotAccountsOffer": {
-    "description": "Offer on the finished CSV pilot import to look the imported pilots up in the pilot directory.",
-    "x-translations": {
-      "de": "Einige dieser Piloten haben vielleicht schon ein RC-Soar-Score-Konto. Sie können sie im Pilotenverzeichnis suchen und verknüpfen. Es werden nur Piloten gefunden, die sich haben auflisten lassen.",
-      "es": "Es posible que algunos de estos pilotos ya tengan una cuenta de RC Soar Score. Puede buscarlos en el directorio de pilotos y vincularlos. Solo se encuentran los pilotos que eligieron aparecer en la lista.",
-      "fr": "Certains de ces pilotes ont peut-être déjà un compte RC Soar Score. Vous pouvez les chercher dans l’annuaire des pilotes et les lier. Seuls les pilotes qui ont choisi d’y figurer sont trouvés.",
-      "it": "Alcuni di questi piloti potrebbero già avere un account RC Soar Score. Puoi cercarli nell’elenco dei piloti e collegarli. Vengono trovati solo i piloti che hanno scelto di essere elencati."
-    }
-  },
-  "pilotAccountsFindButton": "Find pilot accounts",
-  "@pilotAccountsFindButton": {
-    "description": "Button that looks the imported pilots up in the pilot directory.",
-    "x-translations": {
-      "de": "Pilotenkonten suchen",
-      "es": "Buscar cuentas de pilotos",
-      "fr": "Chercher des comptes de pilotes",
-      "it": "Cerca account dei piloti"
-    }
-  },
-  "pilotAccountsSearching": "Looking in the pilot directory…",
-  "@pilotAccountsSearching": {
-    "description": "Shown while the imported pilots are looked up in the pilot directory.",
-    "x-translations": {
-      "de": "Das Pilotenverzeichnis wird durchsucht …",
-      "es": "Buscando en el directorio de pilotos…",
-      "fr": "Recherche dans l’annuaire des pilotes…",
-      "it": "Ricerca nell’elenco dei piloti…"
-    }
-  },
-  "pilotAccountsLinking": "Linking pilot accounts…",
-  "@pilotAccountsLinking": {
-    "description": "Shown while the chosen pilot accounts are linked.",
-    "x-translations": {
-      "de": "Pilotenkonten werden verknüpft …",
-      "es": "Vinculando cuentas de pilotos…",
-      "fr": "Liaison des comptes de pilotes…",
-      "it": "Collegamento degli account dei piloti…"
-    }
-  },
-  "pilotAccountsNoneFound": "No listed pilot account matched.",
-  "@pilotAccountsNoneFound": {
-    "description": "Shown when the directory search found no pilot account for the imported pilots.",
-    "x-translations": {
-      "de": "Es wurde kein aufgelistetes Pilotenkonto gefunden.",
-      "es": "Ninguna cuenta de piloto de la lista coincide.",
-      "fr": "Aucun compte de pilote répertorié ne correspond.",
-      "it": "Nessun account di pilota elencato corrisponde."
-    }
-  },
-  "pilotAccountsFoundHeading": "Pilot accounts found: {count}",
-  "@pilotAccountsFoundHeading": {
-    "description": "Heading above the pilot accounts the directory search found.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    },
-    "x-translations": {
-      "de": "Gefundene Pilotenkonten: {count}",
-      "es": "Cuentas de pilotos encontradas: {count}",
-      "fr": "Comptes de pilotes trouvés : {count}",
-      "it": "Account di piloti trovati: {count}"
-    }
-  },
-  "pilotAccountsFoundHint": "Linking connects the pilot’s account to your pilot entry. Your pilot’s details are not changed.",
-  "@pilotAccountsFoundHint": {
-    "description": "Explains what linking a found pilot account does.",
-    "x-translations": {
-      "de": "Beim Verknüpfen wird das Konto des Piloten mit Ihrem Piloteneintrag verbunden. Die Angaben Ihres Piloten werden nicht geändert.",
-      "es": "Al vincular, la cuenta del piloto se conecta con su ficha de piloto. Los datos de su piloto no cambian.",
-      "fr": "La liaison relie le compte du pilote à votre fiche de pilote. Les informations de votre pilote ne sont pas modifiées.",
-      "it": "Il collegamento unisce l’account del pilota alla tua scheda pilota. I dati del tuo pilota non cambiano."
-    }
-  },
-  "pilotAccountsLinkButton": "Link {count} selected",
-  "@pilotAccountsLinkButton": {
-    "description": "Button that links the chosen pilot accounts; count is how many are ticked.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    },
-    "x-translations": {
-      "de": "{count} ausgewählte verknüpfen",
-      "es": "Vincular {count} seleccionados",
-      "fr": "Lier {count} sélectionnés",
-      "it": "Collega {count} selezionati"
-    }
-  },
-  "pilotAccountsLinked": "Linked: {count}.",
-  "@pilotAccountsLinked": {
-    "description": "Result after linking pilot accounts; count is how many were linked.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    },
-    "x-translations": {
-      "de": "Verknüpft: {count}.",
-      "es": "Vinculados: {count}.",
-      "fr": "Liés : {count}.",
-      "it": "Collegati: {count}."
-    }
-  },
-  "pilotAccountsLinkFailed": "Could not link: {count}. They may no longer be listed. You can try again.",
-  "@pilotAccountsLinkFailed": {
-    "description": "Result after linking pilot accounts; count is how many failed.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    },
-    "x-translations": {
-      "de": "Nicht verknüpft: {count}. Möglicherweise sind sie nicht mehr aufgelistet. Sie können es erneut versuchen.",
-      "es": "No se pudo vincular: {count}. Puede que ya no figuren en la lista. Puede intentarlo de nuevo.",
-      "fr": "Liaison impossible : {count}. Ils ne sont peut-être plus répertoriés. Vous pouvez réessayer.",
-      "it": "Impossibile collegare: {count}. Potrebbero non essere più elencati. Puoi riprovare."
-    }
-  },
-  "pilotAccountsRateLimited": "Too many requests for now. Not done yet: {count}. Try again in a few minutes.",
-  "@pilotAccountsRateLimited": {
-    "description": "Shown when the server refuses more directory requests; count is how many pilots are left.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    },
-    "x-translations": {
-      "de": "Vorerst zu viele Anfragen. Noch nicht erledigt: {count}. Versuchen Sie es in einigen Minuten erneut.",
-      "es": "Demasiadas solicitudes por ahora. Pendientes: {count}. Inténtelo de nuevo en unos minutos.",
-      "fr": "Trop de requêtes pour le moment. Restants : {count}. Réessayez dans quelques minutes.",
-      "it": "Troppe richieste per ora. Ancora da fare: {count}. Riprova tra qualche minuto."
-    }
-  },
-  "pilotAccountsNotChecked": "Not checked yet: {count}.",
-  "@pilotAccountsNotChecked": {
-    "description": "Shown when some imported pilots were not looked up because the directory failed.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    },
-    "x-translations": {
-      "de": "Noch nicht geprüft: {count}.",
-      "es": "Aún sin comprobar: {count}.",
-      "fr": "Pas encore vérifiés : {count}.",
-      "it": "Non ancora controllati: {count}."
-    }
-  },
-  "pilotAccountsCheckRest": "Check the rest",
-  "@pilotAccountsCheckRest": {
-    "description": "Button that continues a directory search that stopped early.",
-    "x-translations": {
-      "de": "Den Rest prüfen",
-      "es": "Comprobar el resto",
-      "fr": "Vérifier le reste",
-      "it": "Controlla il resto"
-    }
-  },
-  "pilotAccountsSkipped": "Not looked up: {count} (no email, FAI number or national ID, or already linked).",
-  "@pilotAccountsSkipped": {
-    "description": "Note on pilots the directory search did not look up.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    },
-    "x-translations": {
-      "de": "Nicht gesucht: {count} (keine E-Mail, FAI-Nummer oder nationale ID, oder bereits verknüpft).",
-      "es": "Sin buscar: {count} (sin correo, número FAI ni ID nacional, o ya vinculados).",
-      "fr": "Non recherchés : {count} (sans e-mail, numéro FAI ni identifiant national, ou déjà liés).",
-      "it": "Non cercati: {count} (senza email, numero FAI o ID nazionale, oppure già collegati)."
-    }
-  },
-  "pilotAccountsUnavailable": "The pilot directory could not be reached. Try again later.",
-  "@pilotAccountsUnavailable": {
-    "description": "Shown when the pilot directory could not be reached.",
-    "x-translations": {
-      "de": "Das Pilotenverzeichnis ist nicht erreichbar. Versuchen Sie es später erneut.",
-      "es": "No se pudo acceder al directorio de pilotos. Inténtelo de nuevo más tarde.",
-      "fr": "L’annuaire des pilotes est inaccessible. Réessayez plus tard.",
-      "it": "Impossibile raggiungere l’elenco dei piloti. Riprova più tardi."
-    }
-  }
+  "workspaceSuggestionDismissed": "Suggestion dismissed. It returns if another 48 hours pass without scores."
 }

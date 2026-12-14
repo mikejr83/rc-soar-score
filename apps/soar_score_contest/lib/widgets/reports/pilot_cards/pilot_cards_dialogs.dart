@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../../services/reports/pilot_cards/pilot_cards_data.dart';
 import '../../../services/reports/pilot_cards/pilot_invitations.dart';
 import '../../../services/reports/report_pilot.dart';
 import '../../invitations/send_invitations_flow.dart';
@@ -105,6 +107,36 @@ Future<bool> remindAboutMissingQr({
     case null:
       return false;
   }
+}
+
+/// With the scores printed, a round whose counted flight is not known yet
+/// prints no score; this says so for the cards being printed only: the
+/// [participations] shown, in the [rounds] shown.
+List<ReportBanner> unavailableScoreBanners({
+  required AppLocalizations l10n,
+  required PilotCardsData data,
+  required List<Id> participations,
+  required List<int> rounds,
+  required bool prefill,
+}) {
+  final affected = prefill
+      ? data.unavailableRounds(participations, rounds)
+      : const <int>[];
+  if (affected.isEmpty) {
+    return const [];
+  }
+  return [
+    ReportBanner(
+      kind: ViewerBannerKind.info,
+      icon: Icons.sync_problem,
+      lead: l10n.cardsScoresNotPrintedLead(
+        affected.length,
+        affected.join(', '),
+      ),
+      text: l10n.cardsScoresNotPrintedText,
+      key: const ValueKey('cards-banner-stale'),
+    ),
+  ];
 }
 
 /// The banners the invitations add above the cards, for the report document.
