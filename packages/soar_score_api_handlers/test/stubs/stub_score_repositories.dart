@@ -193,3 +193,21 @@ class StubOfficialScoreRepository implements OfficialScoreRepository {
   dynamic noSuchMethod(Invocation invocation) =>
       throw UnimplementedError('${invocation.memberName} is not stubbed');
 }
+
+/// Review requests in memory. Handler tests that do not file reviews see an
+/// empty list; every other call is refused so a test that needs more says so.
+class StubReviewRequestRepository implements ReviewRequestRepository {
+  final List<ReviewRequest> stored = [];
+
+  @override
+  Future<List<ReviewRequest>> listForScorePlaceholder(
+    Id scorePlaceholderId,
+  ) async => [
+    for (final review in stored)
+      if (review.scorePlaceholderId == scorePlaceholderId) review,
+  ];
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw UnimplementedError('${invocation.memberName} is not stubbed');
+}

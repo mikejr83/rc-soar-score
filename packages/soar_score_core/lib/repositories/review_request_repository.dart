@@ -1,5 +1,7 @@
 import '../models/id.dart';
 import '../models/scores/review_request.dart';
+import '../models/scores/score_placeholder.dart';
+import '../models/sync/audit_event.dart';
 import 'mutation_metadata.dart';
 
 /// Abstract persistence contract for [ReviewRequest]s.
@@ -22,6 +24,26 @@ abstract interface class ReviewRequestRepository {
   /// The requests of [contestId] still waiting on a decision, oldest first
   /// by id.
   Future<List<ReviewRequest>> listOpenForContest(Id contestId);
+
+  /// The request of [contestId] made with [clientMutationId], or `null`.
+  Future<ReviewRequest?> findByClientMutationId(
+    Id contestId,
+    String clientMutationId,
+  );
+
+  /// Stores a new open [request], the [placeholder] moved to `InReview` and
+  /// the [audit] event of the request, all or none.
+  ///
+  /// [placeholder] is stored at the revision it was read at, so a score
+  /// changed in between throws a `StaleRevisionError`. Throws a
+  /// `SyncConstraintError` (unique) when the score already has an open
+  /// request or [request]'s client mutation id was used in the contest.
+  Future<ReviewRequest> recordRequest(
+    ReviewRequest request,
+    ScorePlaceholder placeholder, {
+    AuditEvent? audit,
+    required MutationMetadata metadata,
+  });
 
   /// Inserts [request], or updates the stored row with the same id.
   ///

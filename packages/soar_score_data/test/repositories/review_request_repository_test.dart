@@ -199,4 +199,142 @@ void _tests(Backend backend) {
       throwsA(isA<core.EntityNotFoundError>()),
     );
   });
+
+  group('recordRequest', () {
+    late core.ScorePlaceholder slot;
+    final invitation = core.Id.create();
+
+    setUp(() async {
+      slot = (await Repository(inst.db).scorePlaceholderRepository
+          .findById(first.scorePlaceholderId))!;
+    });
+
+    core.ScorePlaceholder held() => core.ScorePlaceholder(
+      id: slot.id,
+      contestId: slot.contestId,
+      contestParticipationId: slot.contestParticipationId,
+      assignmentId: slot.assignmentId,
+      state: core.ScorePlaceholderState.inReview,
+      scoreRevision: slot.scoreRevision,
+      currentAttemptId: slot.currentAttemptId,
+      lockedBy: slot.lockedBy,
+      lockedAt: slot.lockedAt,
+      reviewClosedScoreRevision: slot.reviewClosedScoreRevision,
+      revision: slot.revision,
+    );
+
+    core.ReviewRequest guestRequest(String key) => core.ReviewRequest.fromJson({
+      ...openRequest().toJson(),
+      'requester_kind': 'GuestPilot',
+      'invitation_id': invitation.value,
+      'client_mutation_id': key,
+    });
+
+    core.AuditEvent audit(core.ReviewRequest request) => core.AuditEvent(
+      id: core.Id.create(),
+      entityType: request.entityType,
+      entityId: request.id,
+      contestId: request.contestId,
+      action: core.AuditAction.scoreReview,
+      authority: core.Authority.participant,
+      serverTimestamp: DateTime.utc(2026, 12, 11),
+      reason: 'review requested: round 1; by pilot',
+    );
+
+    test('stores the request, the held score and the audit event', () async {
+      final request = guestRequest('rr-1');
+      final events = await inst.count('audit_events');
+      final stored = await repo.recordRequest(
+        request,
+        held(),
+        audit: audit(request),
+        metadata: metadata(),
+      );
+
+      expect(await repo.findById(stored.id), stored);
+      expect(
+        (await Repository(inst.db).scorePlaceholderRepository
+                .findById(slot.id))!
+            .state,
+        core.ScorePlaceholderState.inReview,
+      );
+      expect(await inst.count('audit_events'), events + 1);
+      expect(
+        await repo.findByClientMutationId(first.contestId, 'rr-1'),
+        stored,
+      );
+      expect(
+        await repo.findByClientMutationId(first.contestId, 'other'),
+        isNull,
+      );
+      expect(
+        await repo.findByClientMutationId(core.Id.create(), 'rr-1'),
+        isNull,
+      );
+    });
+
+    test('a refused request leaves no held score and no audit', () async {
+      await repo.save(openRequest(), metadata: metadata());
+      final events = await inst.count('audit_events');
+      final request = guestRequest('rr-2');
+
+      await expectLater(
+        repo.recordRequest(
+          request,
+          held(),
+          audit: audit(request),
+          metadata: metadata(),
+        ),
+        throwsA(
+          isA<core.SyncConstraintError>().having(
+            (e) => e.kind,
+            'kind',
+            core.SyncConstraintKind.unique,
+          ),
+        ),
+      );
+
+      expect(await repo.findById(request.id), isNull);
+      expect(
+        (await Repository(inst.db).scorePlaceholderRepository
+                .findById(slot.id))!
+            .state,
+        slot.state,
+      );
+      expect(await inst.count('audit_events'), events);
+    });
+
+    test('a stale score is refused whole', () async {
+      final request = guestRequest('rr-3');
+      final stale = core.ScorePlaceholder(
+        id: slot.id,
+        contestId: slot.contestId,
+        contestParticipationId: slot.contestParticipationId,
+        assignmentId: slot.assignmentId,
+        state: core.ScorePlaceholderState.inReview,
+        scoreRevision: slot.scoreRevision,
+        currentAttemptId: slot.currentAttemptId,
+        revision: slot.revision + 5,
+      );
+      await expectLater(
+        repo.recordRequest(request, stale, metadata: metadata()),
+        throwsA(isA<core.StaleRevisionError>()),
+      );
+      expect(await repo.findById(request.id), isNull);
+    });
+
+    test('refuses a score that is not the request\'s', () async {
+      final request = guestRequest('rr-4');
+      final other = core.ScorePlaceholder(
+        id: core.Id.create(),
+        contestId: slot.contestId,
+        contestParticipationId: slot.contestParticipationId,
+        assignmentId: slot.assignmentId,
+      );
+      await expectLater(
+        repo.recordRequest(request, other, metadata: metadata()),
+        throwsA(isA<ArgumentError>()),
+      );
+    });
+  });
 }

@@ -1,0 +1,8 @@
+{
+  "code": "review_already_open",
+  "message": "a review of this score is already waiting for the director",
+  "request_id": "req-4d2e",
+  "accepted_score": null,
+  "next_operation": null,
+  "field_errors": []
+}

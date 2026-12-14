@@ -18,6 +18,8 @@ class RecordedScore {
     required this.placeholder,
     this.contest,
     this.audit,
+    this.supersededReviews = const [],
+    this.reviewAudits = const [],
   });
 
   final ScoreAttempt attempt;
@@ -32,6 +34,13 @@ class RecordedScore {
   /// The audit event of a correction, stored in the same transaction, or null
   /// for a first entry (which is not audited).
   final AuditEvent? audit;
+
+  /// Reviews that were open on the slot, already in state `Superseded`: the
+  /// entry replaces the score they were made on.
+  final List<ReviewRequest> supersededReviews;
+
+  /// The audit events of [supersededReviews].
+  final List<AuditEvent> reviewAudits;
 }
 
 /// A stored participant submission adopted as the official score: the new

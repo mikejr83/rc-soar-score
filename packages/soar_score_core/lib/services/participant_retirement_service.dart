@@ -176,6 +176,7 @@ class ParticipantRetirementService {
         participation: participation,
         contest: contest,
         readOnly: access.readOnly,
+        signedIn: access.signedIn,
       ),
       rounds: rounds,
     );

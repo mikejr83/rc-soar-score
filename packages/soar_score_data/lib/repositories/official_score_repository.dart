@@ -219,15 +219,28 @@ class OfficialScoreRepository extends DriftRepository
         'the score is revision ${score.scoreRevision}',
       );
     }
+    for (final review in entry.supersededReviews) {
+      if (review.scorePlaceholderId != placeholder.id) {
+        throw ArgumentError('a superseded review is not the slot\'s');
+      }
+    }
   }
 
   Future<core.RecordedScore> _storeEntry(
     core.WriteContext context,
     core.RecordedScore entry,
-    core.MutationMetadata metadata,
+    core.MutationMetadata given,
   ) async {
     final score = entry.officialScore;
     final placeholder = entry.placeholder;
+    // An entry is one aggregate (attempt, official score, placeholder and any
+    // review it closes), also when it closes none: the service takes the
+    // records of an aggregate together under the contest gate, so a review
+    // opened on the replaced score cannot slip in between them, and a pull
+    // never returns the score with its review still open.
+    final metadata = given.aggregateId != null
+        ? given
+        : given.inAggregate(core.Id.create());
     await context.append(entry.attempt, metadata: metadata);
     await context.append(score, metadata: metadata.forPart(score.id.value));
     final saved = await context.save(
@@ -241,14 +254,23 @@ class OfficialScoreRepository extends DriftRepository
             contest,
             metadata: metadata.forPart(contest.id.value),
           );
+    final reviews = <core.ReviewRequest>[
+      for (final review in entry.supersededReviews)
+        await context.save(review, metadata: metadata.forPart(review.id.value)),
+    ];
     final audit = entry.audit;
     if (audit != null) await _audits.append(audit);
+    for (final reviewAudit in entry.reviewAudits) {
+      await _audits.append(reviewAudit);
+    }
     return core.RecordedScore(
       attempt: entry.attempt,
       officialScore: score,
       placeholder: saved,
       contest: savedContest,
       audit: audit,
+      supersededReviews: reviews,
+      reviewAudits: entry.reviewAudits,
     );
   }
 }

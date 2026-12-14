@@ -1,0 +1,17 @@
+{
+  "review": {
+    "id": "0194f3a2-7b1c-7d0e-9a4b-5c6d7e8f9a0b",
+    "status": "submitted",
+    "components": {
+      "time_flown": 545,
+      "launch_height": 45,
+      "landing": "good_50"
+    },
+    "message": "I misread my timer by five seconds.",
+    "base_score_revision": 1,
+    "requested_by": "pilot",
+    "requested_at": "2026-12-11T15:20:00.000Z",
+    "decided_at": null,
+    "decision_message": null
+  }
+}

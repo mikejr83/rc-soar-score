@@ -95,13 +95,29 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
         return true;
       }
       final storedRevision = stored?['revision'] as int?;
+      // The one equal-revision change that is taken: the service closed a
+      // review the director's installation had closed itself, for the same
+      // reason and on the same revision. The service's decision time and
+      // actor stand. A newer local change has a higher revision and is
+      // never overwritten.
+      final refreshesSupersession =
+          change.entityType == 'ReviewRequest' &&
+          stored != null &&
+          storedRevision == change.revision &&
+          core.isSameReviewSupersession(stored, change.payload);
       if (store.hasRevision &&
           storedRevision != null &&
-          storedRevision >= change.revision) {
+          storedRevision >= change.revision &&
+          !refreshesSupersession) {
         return false;
       }
       final json = {...change.payload}..remove('supersedes');
       if (store.hasRevision) json['revision'] = change.revision;
+      // The canonical row is already stored: no write, so no observer is
+      // told of a change that was none.
+      if (refreshesSupersession && store.decode(json) == store.decode(stored)) {
+        return false;
+      }
       if (change.entityType == 'PilotImportLink' && stored == null) {
         final incoming = core.PilotImportLink.fromJson(json);
         final links = await _stores
@@ -124,7 +140,7 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
       // A store with revisions only gets here for a newer one, which is a
       // change. Without revisions an identical payload (a replayed page) is
       // written again and must be told apart by what the rows hold.
-      var changed = store.hasRevision;
+      var changed = store.hasRevision && !refreshesSupersession;
       if (change.entityType == 'MatrixAssignment' && supersedes is String) {
         // A move marks the old row first, so it leaves the unique index on
         // live assignments before the new row enters it.
