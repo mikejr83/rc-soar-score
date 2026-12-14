@@ -29,9 +29,8 @@ final _logger = Logger('DirectorReviews');
 /// `supersede`), `score_locked`, `group_locked`, `round_locked`,
 /// `contest_locked`, `scoring_not_available`, `promotion_pending`.
 ///
-/// Decisions are made on the service. A review is a participant request on a
-/// hosted contest, so there is nothing to decide in a contest that does not
-/// sync.
+/// Decisions are made on the hosted service only: the decision route answers
+/// 409 `backend_only` on an installation.
 void addDirectorReviewRoutes(
   Router router,
   Repository repository, {
@@ -63,6 +62,11 @@ void addDirectorReviewRoutes(
     final principal = requirePrincipal(request);
     final contestId = Id.parse(id);
     await requireContestDirector(request, repository, contestId);
+    // A decision is made on the hosted service: an installation (the
+    // embedded Windows server) has no link tables, so this answers 409
+    // `backend_only` there, and a decision made offline can never conflict
+    // with the hosted one on the next sync.
+    await repository.participantAccountLinkRepository.findById(Id.create());
     final body = await readJsonBody(request, DecideReviewRequest.fromJson);
     _logger.fine('Deciding review $reviewId of contest $id: ${body.decision}');
     final result = await reviews.decide(
@@ -88,12 +92,17 @@ void addDirectorReviewRoutes(
         );
       }
       if (publishingEnabled) {
+        // The key follows the score that stands, so a retry that releases a
+        // held submission the first pass did not publishes it again.
+        final standing = await repository.officialScoreRepository
+            .currentForPlaceholder(result.placeholder.id);
         try {
           await publicUpdates.afterScoreEntry(
             contestId,
             assignmentId: result.placeholder.assignmentId,
             entryMutationId:
                 result.officialScore?.id.value ??
+                standing?.id.value ??
                 'review-${result.review.id.value}',
           );
         } on Object catch (error, stackTrace) {

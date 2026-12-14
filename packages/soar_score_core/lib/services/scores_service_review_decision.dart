@@ -399,7 +399,10 @@ class DirectorReviewService {
       ReviewRequestState.superseded,
       actorId: actorId,
       now: now,
-      message: reviewSupersededByDirectorCode,
+      // The code, then the score revision the slot stood at, so a repeat
+      // answers with it even after the slot moved on.
+      message:
+          '$reviewSupersededByDirectorCode@${slot.placeholder.scoreRevision}',
     );
     // The slot goes back to what it was before the request: official when an
     // official score stands, otherwise waiting for the director.
@@ -435,7 +438,10 @@ class DirectorReviewService {
         review.state == ReviewRequestState.rejected,
       ReviewDecisionOutcome.supersede =>
         review.state == ReviewRequestState.superseded &&
-            review.decisionMessage == reviewSupersededByDirectorCode,
+            (review.decisionMessage?.startsWith(
+                  '$reviewSupersededByDirectorCode@',
+                ) ??
+                false),
     };
     if (!same) {
       throw ContestStateError(
@@ -478,7 +484,8 @@ class DirectorReviewService {
       scoreRevision:
           made?.scoreRevision ??
           (review.state == ReviewRequestState.superseded
-              ? placeholder.scoreRevision
+              ? int.tryParse(review.decisionMessage?.split('@').last ?? '') ??
+                    placeholder.scoreRevision
               : review.baseScoreRevision),
       officialScore: made,
       replayed: true,

@@ -881,8 +881,63 @@ void _tests(SliceBackend backend) {
 
       final retry = await decide(pending, 'supersede');
       expect(retry.status, 200);
+      expect(retry.body['replayed'], isTrue);
+      expect(retry.body['score_revision'], result.body['score_revision']);
+      expect(retry.body['official_score_id'], result.body['official_score_id']);
       expect(await officialOf(1, 1), released);
       expect(await auditCount('review superseded: '), 1);
+    });
+
+    test('releases the score into the public results', () async {
+      await open(policy: 'EndOfRound');
+      await submit(1, 1);
+      await submit(2, 1);
+      final slot = await placeholderOf(1, 1);
+      await review(1, base: slot.scoreRevision);
+      final contest = await api.expectOk('GET', '/contests/$_contestId');
+      final published = await api.expectOk(
+        'POST',
+        '/contests/$_contestId/publication',
+        status: 201,
+        body: {
+          'client_mutation_id': 'publish-1',
+          'source_contest_revision': contest['revision'],
+        },
+      );
+      final path = '/publications/${published['publication_id']}';
+      await submit(3, 1);
+      Future<int> publicScores() async =>
+          ((await api.publicGet(path)).body['scores']! as List).length;
+      expect(await publicScores(), lessThan(3));
+
+      await decide(await onlyReview(1, 1), 'supersede');
+      expect(await publicScores(), 3, reason: 'the released score is public');
+    });
+
+    test('a repeat after a correction keeps the first revision', () async {
+      await open();
+      await submit(1, 1);
+      await review(1);
+      final pending = await onlyReview(1, 1);
+      final first = await decide(pending, 'supersede');
+      expect(first.status, 201);
+      final slot = await placeholderOf(1, 1);
+      final entered = await api.send(
+        'POST',
+        '/contests/$_contestId/assignments/${slot.assignmentId.value}/scores',
+        body: {
+          'client_mutation_id': 'dir-after-supersede',
+          'base_score_revision': slot.scoreRevision,
+          'components': _proposal,
+          'reason': 'Entered at the field',
+        },
+      );
+      expect(entered.status, 201, reason: '${entered.body}');
+      final audits = await auditCount('review ');
+      final retry = await decide(pending, 'supersede');
+      expect(retry.status, 200);
+      expect(retry.body['score_revision'], first.body['score_revision']);
+      expect(await auditCount('review '), audits);
     });
 
     test('keeps a submission waiting while the round is incomplete', () async {
