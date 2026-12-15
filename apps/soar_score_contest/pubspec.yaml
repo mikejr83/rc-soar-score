@@ -1,6 +1,6 @@
 name: soar_score_contest
 resolution: workspace
-description: Soar Score contest management app (Flutter web).
+description: RC Soar Score contest management app.
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -75,6 +75,8 @@ dependencies:
   printing: ^5.15.1
   qr: ^3.0.2
   file_selector: ^1.1.0
+  ffi: ^2.2.0
+  win32: ^6.4.0
 
 dev_dependencies:
   test: ^1.26.0
@@ -97,6 +99,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  msix: ^3.18.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -172,3 +175,19 @@ smart_arb_translator:
   local_llm_reasoning_effort: none
   parallel_translations: 1
   local_llm_profile: openai_chat_json
+
+# Microsoft Store package: `dart run msix:create` from this folder (#225).
+# `identity_name`, `publisher` and `publisher_display_name` must match the
+# product identity page in Partner Center.
+msix_config:
+  display_name: RC Soar Score
+  publisher_display_name: Laminar Stack
+  identity_name: LaminarStack.RCSoarScore
+  publisher: CN=BC056288-939B-43A1-8956-5C9CAAE242A6
+  logo_path: windows/msix/logo.png
+  trim_logo: false
+  capabilities: internetClient
+  languages: en-us, de-de, es-es, fr-fr, it-it
+  # Must match Auth0Config.defaultWindowsScheme.
+  protocol_activation: com.soarscore.contest
+  store: true
