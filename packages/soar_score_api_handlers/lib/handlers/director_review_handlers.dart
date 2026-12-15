@@ -104,11 +104,12 @@ void addDirectorReviewRoutes(
           'Recalculation warning after deciding review $reviewId: $warning',
         );
       }
-      // A repeat changes nothing, so it publishes nothing: the first
-      // request published its own state, and the contest-wide projection
-      // would otherwise expose a score of another round the contest's update
-      // mode withholds. Recovery after a failed publish is #1187.
-      if (publishingEnabled && !result.replayed) {
+      // Publish for the official scores this request changed, and nothing
+      // else: a decision that wrote none (a closed review, a repeat) leaves
+      // the public results alone, since the contest-wide projection would
+      // otherwise expose a score of another round the update mode withholds.
+      // Recovery after a failed publish is #1187.
+      if (publishingEnabled) {
         try {
           // The key follows the state being published, not the decision: the
           // pass that follows may accept other submissions, and a retry that
@@ -122,7 +123,10 @@ void addDirectorReviewRoutes(
           // the pass can accept scores in other rounds than the decision's:
           // ask for each round the pass changed until one publishes.
           final assignments = <Id>{
-            result.placeholder.assignmentId,
+            // The reviewed flight, when the decision itself wrote its score.
+            if (!result.replayed && result.officialScore != null)
+              result.placeholder.assignmentId,
+            // Scores the acceptance pass of this request made official.
             ...await _changedAssignments(repository, contestId, before),
           };
           final tried = <Id>{};
