@@ -161,13 +161,14 @@ void _tests(SliceBackend backend) {
     String? reason,
     bool correct = false,
     String mutation = 'm',
+    Map<String, Object?> components = _score,
   }) => api.send(
     'POST',
     '/contests/$_contestId/assignments/${idOf(assignment)}/scores',
     body: {
       'client_mutation_id': mutation,
       'base_score_revision': base,
-      'components': _score,
+      'components': components,
       'reason': ?reason,
       if (correct) 'correct_locked': true,
     },
@@ -847,6 +848,108 @@ void _tests(SliceBackend backend) {
         await unlock(scoreScope(1));
         expect(await published_(), afterFix, reason: 'nothing new to publish');
       });
+
+      Future<void> replayAfterCorrection({required bool roundScope}) async {
+        final group = slotOf(1, 1)['group'];
+        final mates = [
+          for (final p in [1, 2, 3, 4])
+            if (slotOf(1, p)['group'] == group) p,
+        ];
+        late final Map<String, Object?> scope;
+        late final int other;
+        if (roundScope) {
+          scope = {'scope': 'round', 'round_id': rounds[0]['id']};
+          await submit(1, 1);
+          for (var i = 0; i < 4; i++) {
+            if (slot(1, i)['contest_participation_id'] != _participationId(1)) {
+              expect((await enter(slot(1, i), mutation: 'd-$i')).status, 201);
+            }
+          }
+          await lock({'action': 'lock', ...scope});
+          other = 2;
+        } else {
+          scope = {
+            'scope': 'group',
+            'round_id': rounds[0]['id'],
+            'group': group,
+          };
+          expect(mates.length, greaterThan(1));
+          for (final pilot in mates) {
+            await submit(pilot, 1);
+          }
+          await lock({'action': 'lock', ...scope});
+          for (final pilot in [1, 2, 3, 4].where((p) => !mates.contains(p))) {
+            await submit(pilot, 1);
+          }
+          other = mates.firstWhere((p) => p != 1);
+        }
+        final contest = await api.expectOk('GET', '/contests/$_contestId');
+        final published = await api.expectOk(
+          'POST',
+          '/contests/$_contestId/publication',
+          status: 201,
+          body: {
+            'client_mutation_id': 'publish-1',
+            'source_contest_revision': contest['revision'],
+          },
+        );
+        final publication = core.Id.parse(
+          published['publication_id']! as String,
+        );
+        Future<int> count() async =>
+            (await repository.publicationProjectionRepository
+                    .listForPublication(publication))
+                .length;
+        Future<Map<String, Object?>> public() async =>
+            (await api.publicGet('/publications/$publication')).body;
+
+        // The unlock makes slot A official automatically and publishes it.
+        final first = await unlock(scope);
+        expect(first.body['changed'], isTrue, reason: '${first.body}');
+        expect(await officialOf(1, 1), isNotNull);
+        expect((await public())['scores'], hasLength(4));
+
+        // A director corrects another covered slot B: its own publication.
+        final corrected = await enter(
+          slotOf(1, other),
+          base: (await placeholder(slotOf(1, other))).scoreRevision,
+          reason: 'stopwatch error',
+          components: {..._score, 'time_flown': 500},
+          mutation: 'fix-b',
+        );
+        expect(corrected.status, 201, reason: '${corrected.body}');
+        final afterFix = await count();
+        final shown = (await public())['scores']! as List;
+        expect(
+          shown.where(
+            (e) => ((e as Map)['raw_components'] as Map)['time_flown'] == 500,
+          ),
+          isNotEmpty,
+          reason: 'the correction is public',
+        );
+        expect(shown, hasLength(4), reason: 'A is still public');
+        final revisionA = (await placeholder(slotOf(1, 1))).scoreRevision;
+        final revisionB = (await placeholder(slotOf(1, other))).scoreRevision;
+
+        final replay = await unlock(scope);
+        expect(replay.status, 200, reason: '${replay.body}');
+        expect(replay.body['changed'], isFalse);
+        expect(await count(), afterFix, reason: 'the replay writes nothing');
+        expect((await placeholder(slotOf(1, 1))).scoreRevision, revisionA);
+        expect((await placeholder(slotOf(1, other))).scoreRevision, revisionB);
+      }
+
+      test(
+        'a replayed group unlock stays idempotent after a covered '
+        'correction',
+        () => replayAfterCorrection(roundScope: false),
+      );
+
+      test(
+        'a replayed round unlock stays idempotent after a covered '
+        'correction',
+        () => replayAfterCorrection(roundScope: true),
+      );
 
       test('an unlock before the round is complete accepts nothing', () async {
         await submit(1, 1);

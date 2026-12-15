@@ -60,6 +60,24 @@ Future<bool> _publicationBehind(
   final identity = await repository.publicationIdentityRepository
       .findForContest(contestId);
   if (identity == null) return false;
+  final lockedAt = await _lastLockAt(repository, contestId, outcome);
+  if (lockedAt == null) return false;
+  final placeholders = await _coveredPlaceholders(repository, outcome);
+  final officials = await repository.officialScoreRepository
+      .currentForPlaceholders(placeholders);
+  return officials.values.any(
+    (o) =>
+        o.selectionOrigin == SelectionOrigin.automatic &&
+        o.setAt.isAfter(lockedAt),
+  );
+}
+
+/// When the unlock's target was last locked, or null if it never was.
+Future<DateTime?> _lastLockAt(
+  Repository repository,
+  Id contestId,
+  LockOutcome outcome,
+) async {
   DateTime? lockedAt;
   for (final event in await repository.auditEventRepository.listForContest(
     contestId,
@@ -71,36 +89,45 @@ Future<bool> _publicationBehind(
       lockedAt = event.serverTimestamp;
     }
   }
-  if (lockedAt == null) return false;
-  final placeholders = await _coveredPlaceholders(repository, outcome);
-  final officials = await repository.officialScoreRepository
-      .currentForPlaceholders(placeholders);
-  return officials.values.any(
-    (o) =>
-        o.selectionOrigin == SelectionOrigin.automatic &&
-        o.setAt.isAfter(lockedAt!),
-  );
+  return lockedAt;
 }
 
 /// The publish key of an unlock: the same for a repeat of a request that
-/// changed nothing in the slots it covers, new once an acceptance made scores
-/// official there.
+/// released nothing new, new once an acceptance made scores official in the
+/// slots it covers.
+///
+/// The key names the scores the lock held back and acceptance made official
+/// (the first automatic official score of each covered slot after the last
+/// lock), read from the score history. A later correction of any covered
+/// slot, even of one of those, adds a score but never changes which scores
+/// the unlock released, so replaying the unlock after it finds its projection
+/// instead of appending another.
 Future<String> _unlockPublishKey(
   Repository repository,
   Id contestId,
   LockOutcome outcome,
 ) async {
-  // Only the covered slots count, so scoring elsewhere never makes a replay
-  // of this unlock look new.
-  var progress = 0;
-  final covered = (await _coveredPlaceholders(repository, outcome)).toSet();
-  for (final placeholder
-      in await repository.scorePlaceholderRepository.listForContest(
-        contestId,
-      )) {
-    if (covered.contains(placeholder.id)) progress += placeholder.scoreRevision;
+  final lockedAt = await _lastLockAt(repository, contestId, outcome);
+  final released = <String>[];
+  if (lockedAt != null) {
+    for (final placeholder in await _coveredPlaceholders(repository, outcome)) {
+      final history =
+          (await repository.officialScoreRepository.listForPlaceholder(
+                placeholder,
+              ))
+              .where(
+                (o) =>
+                    o.selectionOrigin == SelectionOrigin.automatic &&
+                    o.setAt.isAfter(lockedAt),
+              )
+              .toList()
+            ..sort((a, b) => a.setAt.compareTo(b.setAt));
+      if (history.isNotEmpty) released.add(history.first.id.value);
+    }
   }
-  return 'unlock-${outcome.targetId.value}-${outcome.revision}-$progress';
+  released.sort();
+  return 'unlock-${outcome.targetId.value}-${outcome.revision}-'
+      '${sha256.convert(utf8.encode(released.join(','))).toString()}';
 }
 
 /// The score routes (all inside `/api/v1`):

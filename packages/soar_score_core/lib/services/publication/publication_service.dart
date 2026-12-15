@@ -14,6 +14,7 @@ import '../../models/publication/publication_projection.dart';
 import '../../models/shared/shared.dart';
 import '../../models/sync/audit_event.dart';
 import '../../repositories/repository.dart';
+import 'publication_build.dart';
 import 'publication_projection_builder.dart';
 import 'publication_view.dart';
 
@@ -31,6 +32,10 @@ import 'publication_view.dart';
 typedef HoldBack = Future<Set<int>> Function(PublicationProjection? latest);
 
 class PublicationService {
+  /// The most times a build is repeated because a round became incomplete
+  /// while it was built.
+  static const _holdBackRebuilds = 3;
+
   PublicationService(
     this.repository, {
     PublicationProjectionBuilder? builder,
@@ -226,20 +231,34 @@ class PublicationService {
             existing.id,
           );
     final now = _clock();
-    final heldBackRounds = holdBack == null
+    // The holdback is decided from the scoring state at one moment and the
+    // projection reads the results at another, so a discard between them
+    // could expose a round that stopped being complete. Decide again after
+    // the build, and build once more with every round either decision held
+    // back, until a build is made under a decision that still holds.
+    var heldBackRounds = holdBack == null
         ? const <int>{}
         : await holdBack(latest);
-    final built = await _guardBuild(
-      () => _builder.build(
-        contestId: contest.id,
-        publicationId: publicationId,
-        projectionRevision: (latest?.projectionRevision ?? 0) + 1,
-        clientMutationId: clientMutationId,
-        publishedBy: publishedBy,
-        heldBackRounds: heldBackRounds,
-      ),
-      refuse,
-    );
+    late PublicationBuild built;
+    for (var attempt = 0; ; attempt++) {
+      built = await _guardBuild(
+        () => _builder.build(
+          contestId: contest.id,
+          publicationId: publicationId,
+          projectionRevision: (latest?.projectionRevision ?? 0) + 1,
+          clientMutationId: clientMutationId,
+          publishedBy: publishedBy,
+          heldBackRounds: heldBackRounds,
+        ),
+        refuse,
+      );
+      if (holdBack == null) break;
+      final after = await holdBack(latest);
+      if (heldBackRounds.containsAll(after) || attempt >= _holdBackRebuilds) {
+        break;
+      }
+      heldBackRounds = {...heldBackRounds, ...after};
+    }
     final identity = PublicationIdentity(
       id: publicationId,
       contestId: contest.id,

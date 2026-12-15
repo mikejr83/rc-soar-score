@@ -616,6 +616,77 @@ void _tests(Backend backend) {
       });
     }
 
+    test('a discard that races the holdback decision keeps a never-published '
+        'round private', () async {
+      await publishFirst();
+      for (final slot in round1) {
+        await enter(slot, 500);
+      }
+      for (final slot in round2.take(round2.length - 1)) {
+        expect(await enter(slot, 450), isNull);
+      }
+      // The last round 2 score completes the round; its own follow-up has
+      // not stored a publication yet.
+      await ScoresService(repository, clock: () => now).enterOfficialScore(
+        contestId,
+        round2.last.assignmentId,
+        clientMutationId: 'last-r2',
+        baseScoreRevision: 0,
+        components: const {
+          'time_flown': 450,
+          'launch_height': 200,
+          'landing': 'points_50',
+        },
+        actorId: actor,
+        metadata: metadata('last'),
+      );
+      await results.recalculate(contestId);
+      final before = (await projections()).length;
+      expect(scoreRounds(await latestProjection()), {1});
+
+      final racing = _RefreshingPublication(
+        repository,
+        clock: () => now,
+        afterRead: true,
+        race: () async {
+          // The round 2 decision saw a complete round; now a discard makes
+          // it incomplete and the results are recalculated, with the
+          // publication identity untouched.
+          final source = (await repository.matrixAssignmentRepository.findById(
+            round2.first.assignmentId,
+          ))!;
+          await AssignmentMoveService(repository).move(
+            contestId,
+            source.id,
+            id: core.Id.create(),
+            group: source.group,
+            lane: source.lane,
+            reason: 'Discarded by the contest director.',
+            expectedScoreRevision: 1,
+            actorId: actor,
+            metadata: metadata('discard'),
+          );
+          await results.recalculate(contestId);
+        },
+      );
+      updates = PublicUpdateService(
+        repository,
+        publication: racing,
+        clock: () => now,
+      );
+      final published = await enter(round1.first, 590, base: 1);
+
+      expect(published, isNotNull);
+      expect(
+        (await projections()).length,
+        before + 1,
+        reason: 'the rebuild is one publication',
+      );
+      final latest = await latestProjection();
+      expect(scoreRounds(latest), {1}, reason: 'round 2 never became public');
+      expect(standingRounds(latest).every((r) => r < 2), isTrue);
+    });
+
     test(
       'without a refresh an unpublished incomplete round stays private',
       () async {
