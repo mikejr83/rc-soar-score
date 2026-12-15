@@ -38,8 +38,8 @@ class AlesProfile extends ScoringProfile {
     'decimal_places': 1,
   };
 
-  /// The score fields for an ALES flight: time flown in seconds and a
-  /// whole-point flight penalty.
+  /// The score fields for an ALES flight: time flown in seconds and
+  /// whole-point flight and cumulative penalties.
   @override
   final List<ScoringFieldDefinition> fields = List.unmodifiable([
     ScoringFieldDefinition(
@@ -76,6 +76,12 @@ class AlesProfile extends ScoringProfile {
     ScoringFieldDefinition(
       id: 'flight_penalty',
       label: 'Flight Penalty',
+      type: ScoreFieldType.int,
+      min: 0,
+    ),
+    ScoringFieldDefinition(
+      id: 'cumulative_penalty',
+      label: 'Cumulative Penalty',
       type: ScoreFieldType.int,
       min: 0,
     ),

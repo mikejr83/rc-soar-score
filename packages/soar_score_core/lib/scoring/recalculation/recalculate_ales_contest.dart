@@ -67,10 +67,23 @@ AlesRecalculation recalculateAlesContest(
             landingBonus: entry.landingBonus,
           ),
       ];
-      final entries = calculateGroupScores([
-        for (var i = 0; i < group.length; i++)
-          results[i].toPilotRound(group[i].pilotId, retired: group[i].retired),
-      ], groupOptions);
+      final allZeroRaw = results.every((r) => r.rawScore == 0);
+      final entries = allZeroRaw
+          ? [
+              for (var i = 0; i < group.length; i++)
+                GroupScoreEntry(
+                  pilotId: group[i].pilotId,
+                  rawScore: results[i].rawScore,
+                  groupScore: 0,
+                ),
+            ]
+          : calculateGroupScores([
+              for (var i = 0; i < group.length; i++)
+                results[i].toPilotRound(
+                  group[i].pilotId,
+                  retired: group[i].retired,
+                ),
+            ], groupOptions);
       for (var i = 0; i < group.length; i++) {
         final pilotId = group[i].pilotId;
         if (!scoresByPilot.containsKey(pilotId)) {

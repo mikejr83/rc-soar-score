@@ -217,11 +217,7 @@ void main() {
         AlesRoundInput(
           round: 1,
           groups: [
-            [
-              flight('a', 477, 30),
-              flight('b', 483, 25),
-              flight('c', 470, 50),
-            ],
+            [flight('a', 477, 30), flight('b', 483, 25), flight('c', 470, 50)],
           ],
         ),
       ],
@@ -329,22 +325,20 @@ void main() {
         () => singleFlight({'time_flown': 660.1}, options: fractional),
         throwsA(isA<ScoringValidationError>()),
       );
-      final result = singleFlight(
-        {'time_flown': 660.1, 'overflight_gt_one_min': true},
-        options: fractional,
-      );
-      expect(
-        result.flights.single.flight.zeroReasons,
-        [AlesZeroReason.overflightOverOneMinute],
-      );
+      final result = singleFlight({
+        'time_flown': 660.1,
+        'overflight_gt_one_min': true,
+      }, options: fractional);
+      expect(result.flights.single.flight.zeroReasons, [
+        AlesZeroReason.overflightOverOneMinute,
+      ]);
     });
 
     test('the flag is rejected at and under the limit', () {
       for (final time in const [659, 660]) {
         expect(
-          () => singleFlight(
-            {'time_flown': time, 'overflight_gt_one_min': true},
-          ),
+          () =>
+              singleFlight({'time_flown': time, 'overflight_gt_one_min': true}),
           throwsA(isA<ScoringValidationError>()),
         );
       }
@@ -359,7 +353,9 @@ void main() {
             rounds: [
               AlesRoundInput(
                 round: 1,
-                groups: [[flight('a', 500, 0), zeroed]],
+                groups: [
+                  [flight('a', 500, 0), zeroed],
+                ],
               ),
             ],
           ),
@@ -371,15 +367,15 @@ void main() {
       for (final (components, reason) in const [
         (
           {'time_flown': 500, 'motor_restart': true},
-          AlesZeroReason.motorRestart
+          AlesZeroReason.motorRestart,
         ),
         (
           {'time_flown': 400, 'out_of_bounds': true},
-          AlesZeroReason.outOfBounds
+          AlesZeroReason.outOfBounds,
         ),
         (
           {'time_flown': 700, 'overflight_gt_one_min': true},
-          AlesZeroReason.overflightOverOneMinute
+          AlesZeroReason.overflightOverOneMinute,
         ),
       ]) {
         final result = twoFlights(
@@ -457,5 +453,39 @@ void main() {
     expect(flight.flightPenalty, 150);
     expect(flight.rawScore, 0);
     expect(result.flights.single.group.groupScore, 0);
+  });
+
+  test('a group with every raw score zero scores zero in Time mode', () {
+    final result = run(
+      AlesContestInput(
+        pilotIds: ['a', 'b'],
+        rounds: [
+          AlesRoundInput(
+            round: 1,
+            groups: [
+              [
+                AlesFlightEntry(
+                  pilotId: 'a',
+                  components: {'time_flown': 100, 'flight_penalty': 150},
+                  landingBonus: 10,
+                ),
+                AlesFlightEntry(
+                  pilotId: 'b',
+                  components: {'time_flown': 120, 'flight_penalty': 170},
+                  landingBonus: 20,
+                ),
+              ],
+            ],
+          ),
+        ],
+      ),
+    );
+    // Both flights floor at a zero raw score, so the whole group scores
+    // zero: Time mode adds the landing after normalizing, and the rules
+    // forbid that when every raw score is zero.
+    for (final f in result.flights) {
+      expect(f.flight.rawScore, 0);
+      expect(f.group.groupScore, 0);
+    }
   });
 }
