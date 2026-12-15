@@ -1249,6 +1249,25 @@ void _tests(SliceBackend backend) {
       expect(await pendingRounds(), isEmpty);
     });
 
+    test('survives a score entered while the publish is held', () async {
+      final pending = await reviewedRound();
+      final held = repository.pauseOnce(GatedOperation.publish);
+      final deciding = decide(pending, 'approve');
+      await held.reached;
+      // The decision's publish has built from the scores it read; this one
+      // changes round 2 meanwhile and publishes on its own.
+      expect((await enter(2, 2)).status, 201);
+      held.release();
+      expect((await deciding).status, 201);
+
+      expect(await publicScores(), contains('"time_flown":545'));
+      expect(await pendingRounds(), isEmpty);
+      // Another repeat has nothing left to publish.
+      final published = await projections();
+      expect((await decide(pending, 'approve')).status, 200);
+      expect(await projections(), published);
+    });
+
     test('keeps an incomplete round pending until it completes', () async {
       final pending = await reviewedRound();
       expect((await enter(2, 2)).status, 201);
