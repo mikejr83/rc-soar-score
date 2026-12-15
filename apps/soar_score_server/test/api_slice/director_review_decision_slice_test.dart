@@ -956,6 +956,58 @@ void _tests(SliceBackend backend) {
     });
   });
 
+  group('a replayed decision', () {
+    test('leaves another incomplete round unpublished', () async {
+      await open(policy: 'EndOfRound');
+      await submit(1, 1);
+      await submit(2, 1);
+      await submit(3, 1);
+      final base = (await placeholderOf(1, 1)).scoreRevision;
+      expect((await review(1, base: base)).$1, 201);
+      final pending = await onlyReview(1, 1);
+      final contest = await api.expectOk('GET', '/contests/$_contestId');
+      final published = await api.expectOk(
+        'POST',
+        '/contests/$_contestId/publication',
+        status: 201,
+        body: {
+          'client_mutation_id': 'publish-1',
+          'source_contest_revision': contest['revision'],
+        },
+      );
+      final path = '/publications/${published['publication_id']}';
+      Future<String> publicScores() async =>
+          jsonEncode((await api.publicGet(path)).body['scores']);
+
+      final first = await decide(pending, 'approve');
+      expect(first.status, 201, reason: '${first.body}');
+      final afterDecision = await publicScores();
+      expect(afterDecision, contains('"time_flown":545'));
+
+      // A director's score in round 2, which is still incomplete, is not
+      // published.
+      final later = await placeholderOf(2, 1);
+      final entered = await api.send(
+        'POST',
+        '/contests/$_contestId/assignments/${later.assignmentId.value}/scores',
+        body: {
+          'client_mutation_id': 'dir-round-2',
+          'base_score_revision': later.scoreRevision,
+          'components': _score,
+        },
+      );
+      expect(entered.status, 201, reason: '${entered.body}');
+      expect(await publicScores(), afterDecision);
+
+      final replay = await decide(pending, 'approve');
+      expect(replay.status, 200);
+      expect(replay.body['replayed'], isTrue);
+      expect(replay.body['official_score_id'], first.body['official_score_id']);
+      expect(replay.body['score_revision'], first.body['score_revision']);
+      expect(await publicScores(), afterDecision);
+    });
+  });
+
   group('an unknown review', () {
     setUp(() => open());
 

@@ -104,7 +104,11 @@ void addDirectorReviewRoutes(
           'Recalculation warning after deciding review $reviewId: $warning',
         );
       }
-      if (publishingEnabled) {
+      // A repeat changes nothing, so it publishes nothing: the first
+      // request published its own state, and the contest-wide projection
+      // would otherwise expose a score of another round the contest's update
+      // mode withholds. Recovery after a failed publish is #1187.
+      if (publishingEnabled && !result.replayed) {
         try {
           // The key follows the state being published, not the decision: the
           // pass that follows may accept other submissions, and a retry that
