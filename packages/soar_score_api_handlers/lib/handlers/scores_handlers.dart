@@ -43,79 +43,17 @@ Future<List<Id>> _coveredPlaceholders(
   ];
 }
 
-/// Whether the unlock may owe a public update: a score it covers was made
-/// official automatically after the target was last locked, which is what a
-/// lock holds back. An unlock of a target that was never locked, or that
-/// released nothing, owes nothing and leaves the public projection alone,
-/// whatever other rounds hold.
-///
-/// This does not say whether the projection already has the score: the
-/// publish key does (see [_unlockPublishKey]; a repeat finds its projection
-/// and writes nothing), so a refresh that raced the unlock cannot hide it.
-Future<bool> _publicationBehind(
+/// The ids of the current official scores of [placeholders].
+Future<Set<Id>> _officialIds(
   Repository repository,
-  Id contestId,
-  LockOutcome outcome,
-) async {
-  final identity = await repository.publicationIdentityRepository
-      .findForContest(contestId);
-  if (identity == null) return false;
-  final lockedAt = await _lastLockAt(repository, contestId, outcome);
-  if (lockedAt == null) return false;
-  final placeholders = await _coveredPlaceholders(repository, outcome);
-  final officials = await repository.officialScoreRepository
-      .currentForPlaceholders(placeholders);
-  return officials.values.any(
-    (o) =>
-        o.selectionOrigin == SelectionOrigin.automatic &&
-        o.setAt.isAfter(lockedAt),
-  );
-}
-
-/// When the unlock's target was last locked, or null if it never was.
-Future<DateTime?> _lastLockAt(
-  Repository repository,
-  Id contestId,
-  LockOutcome outcome,
-) async {
-  DateTime? lockedAt;
-  for (final event in await repository.auditEventRepository.listForContest(
-    contestId,
-    action: AuditAction.stateTransition,
-  )) {
-    if (event.entityId == outcome.targetId &&
-        ScoreLockService.isLockEvent(event) &&
-        (lockedAt == null || event.serverTimestamp.isAfter(lockedAt))) {
-      lockedAt = event.serverTimestamp;
-    }
-  }
-  return lockedAt;
-}
-
-/// The publish key of an unlock: the unlock's own audit event, which a
-/// repeat of the request does not replace, so a repeat finds the projection
-/// its first run stored and writes nothing, whatever was entered or released
-/// in the slots it covers since. A later lock and unlock is a new event and a
-/// new key. Null when the target has no unlock event.
-Future<String?> _unlockPublishKey(
-  Repository repository,
-  Id contestId,
-  LockOutcome outcome,
-) async {
-  AuditEvent? latest;
-  for (final event in await repository.auditEventRepository.listForContest(
-    contestId,
-    action: AuditAction.stateTransition,
-  )) {
-    if (event.entityId == outcome.targetId &&
-        ScoreLockService.isUnlockEvent(event) &&
-        (latest == null ||
-            event.serverTimestamp.isAfter(latest.serverTimestamp))) {
-      latest = event;
-    }
-  }
-  return latest == null ? null : 'unlock-${latest.id.value}';
-}
+  List<Id> placeholders,
+) async => {
+  for (final o
+      in (await repository.officialScoreRepository.currentForPlaceholders(
+        placeholders,
+      )).values)
+    o.id,
+};
 
 /// The score routes (all inside `/api/v1`):
 ///
@@ -270,6 +208,8 @@ void addScoreRoutes(
       // changes nothing itself), so a request whose acceptance failed can be
       // sent again; the work is idempotent.
       try {
+        final covered = await _coveredPlaceholders(repository, outcome);
+        final before = await _officialIds(repository, covered);
         final warning = await recalculationService.recalculateAfterEntry(
           contestId,
           cause: 'an unlock',
@@ -279,30 +219,55 @@ void addScoreRoutes(
         // stale without throwing.
         if (warning != null) outcome = outcome.withFollowUpFailed();
         // The acceptance may have moved the score's own revision, so the
-        // answer and the publish key use what is stored now. A dry run of the
-        // same unlock reads it without writing.
+        // answer uses what is stored now. A dry run of the same unlock reads
+        // it without writing.
         outcome = outcome.withRevision(
           (await applyLock(dryRun: true)).revision,
         );
-        // Nothing is published from a follow-up that failed: a repeat of the
-        // request runs it again and publishes under the same key.
-        final publishKey = outcome.followUpFailed
-            ? null
-            : await _unlockPublishKey(repository, contestId, outcome);
-        if (publishingEnabled &&
-            publishKey != null &&
-            await _publicationBehind(repository, contestId, outcome)) {
-          final slot =
-              outcome.assignmentId ??
-              (await repository.matrixAssignmentRepository.listLiveForRound(
-                Id.parse(body.roundId!),
-              )).firstOrNull?.id;
-          if (slot != null) {
-            await publicUpdates.afterScoreEntry(
+        // What this request made official, and nothing another unlock or an
+        // ordinary acceptance did before or after it, is what the unlock
+        // released. That is recorded once on the unlock, so a repeat of the
+        // request owes the public update only for its own release.
+        final unlockEvent = await ScoreLockService.latestUnlock(
+          repository,
+          contestId,
+          outcome.targetId,
+        );
+        if (unlockEvent != null) {
+          final released =
+              (await repository.officialScoreRepository.currentForPlaceholders(
+                covered,
+              )).values.any(
+                (o) =>
+                    o.selectionOrigin == SelectionOrigin.automatic &&
+                    !before.contains(o.id),
+              );
+          if (released) {
+            await locks.recordRelease(
               contestId,
-              assignmentId: slot,
-              entryMutationId: publishKey,
+              unlockEvent,
+              actorId: principal.accountId,
+              metadata: metadata,
             );
+          }
+          // Nothing is published from a follow-up that failed: a repeat of
+          // the request runs it again and publishes under the same key, the
+          // unlock's own event, which a repeat does not replace.
+          if (publishingEnabled &&
+              !outcome.followUpFailed &&
+              await locks.releaseRecorded(contestId, unlockEvent)) {
+            final slot =
+                outcome.assignmentId ??
+                (await repository.matrixAssignmentRepository.listLiveForRound(
+                  Id.parse(body.roundId!),
+                )).firstOrNull?.id;
+            if (slot != null) {
+              await publicUpdates.afterScoreEntry(
+                contestId,
+                assignmentId: slot,
+                entryMutationId: 'unlock-${unlockEvent.id.value}',
+              );
+            }
           }
         }
       } on Object catch (error, stackTrace) {

@@ -754,6 +754,83 @@ void _tests(SliceBackend backend) {
         });
       }
 
+      test('a replayed group unlock that released nothing publishes nothing '
+          'after a nested unlock released the score', () async {
+        final group = slotOf(1, 1)['group'];
+        final mates = [
+          for (final p in [1, 2, 3, 4])
+            if (slotOf(1, p)['group'] == group) p,
+        ];
+        expect(mates.length, greaterThan(1));
+        final b = mates.last;
+        // The group's other slots are official; B is its only pending score.
+        for (final pilot in mates.where((p) => p != b)) {
+          expect(
+            (await enter(slotOf(1, pilot), mutation: 'd-$pilot')).status,
+            201,
+          );
+        }
+        await submit(b, 1);
+        final scope = {
+          'scope': 'group',
+          'round_id': rounds[0]['id'],
+          'group': group,
+        };
+        await lock({'action': 'lock', ...scope});
+        await lock({'action': 'lock', ...scoreScope(b)});
+        for (final pilot in [1, 2, 3, 4].where((p) => !mates.contains(p))) {
+          await submit(pilot, 1);
+        }
+        final contest = await api.expectOk('GET', '/contests/$_contestId');
+        final published = await api.expectOk(
+          'POST',
+          '/contests/$_contestId/publication',
+          status: 201,
+          body: {
+            'client_mutation_id': 'publish-1',
+            'source_contest_revision': contest['revision'],
+          },
+        );
+        final publication = core.Id.parse(
+          published['publication_id']! as String,
+        );
+        Future<int> count() async =>
+            (await repository.publicationProjectionRepository
+                    .listForPublication(publication))
+                .length;
+        Future<int> auditCount() async =>
+            (await repository.auditEventRepository.listForContest(
+              core.Id.parse(_contestId),
+            )).length;
+        final beforeUnlock = await count();
+
+        final first = await unlock(scope);
+        expect(first.status, 200, reason: '${first.body}');
+        expect(first.body['changed'], isTrue);
+        expect((await placeholder(slotOf(1, b))).isLocked, isTrue);
+        expect(await officialOf(1, b), isNull);
+        expect(await count(), beforeUnlock, reason: 'nothing was released');
+
+        final nested = await unlock(scoreScope(b));
+        expect(nested.body['changed'], isTrue, reason: '${nested.body}');
+        expect(await officialOf(1, b), isNotNull);
+        final shown =
+            ((await api.publicGet('/publications/$publication')).body['scores']!
+                    as List)
+                .cast<Map>();
+        expect(shown, hasLength(4));
+        final baseline = await count();
+        final audits = await auditCount();
+        final revisionB = (await placeholder(slotOf(1, b))).scoreRevision;
+
+        final replay = await unlock(scope);
+        expect(replay.status, 200, reason: '${replay.body}');
+        expect(replay.body['changed'], isFalse);
+        expect(await count(), baseline);
+        expect(await auditCount(), audits, reason: 'the replay audits nothing');
+        expect((await placeholder(slotOf(1, b))).scoreRevision, revisionB);
+      });
+
       /// The routes with a results recalculation that fails or is refused.
       Handler flakyRecalculation(_FlakyResults results) => createServerHandler(
         api.database,
