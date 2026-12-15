@@ -120,15 +120,6 @@ void addDirectorReviewRoutes(
           final assignments = <Id>{
             result.placeholder.assignmentId,
             ...await _changedAssignments(repository, contestId, before),
-            // A repeat has no change of its own to compare, but the request it
-            // repeats may have made scores official in other rounds whose
-            // publication failed: those are the scores set since the decision.
-            if (result.replayed)
-              ...await _setSince(
-                repository,
-                contestId,
-                result.review.decisionTime,
-              ),
           };
           final tried = <Id>{};
           for (final assignmentId in assignments) {
@@ -194,24 +185,5 @@ Future<List<Id>> _changedAssignments(
   return [
     for (final slot in (await _slotsOf(repository, contestId)).values)
       if (before[slot.id]?.revision != slot.revision) slot.assignmentId,
-  ];
-}
-
-/// The assignments whose current official score was set at or after [since].
-Future<List<Id>> _setSince(
-  Repository repository,
-  Id contestId,
-  DateTime? since,
-) async {
-  if (since == null) return const [];
-  final slots = await repository.scorePlaceholderRepository.listForContest(
-    contestId,
-  );
-  final current = await repository.officialScoreRepository
-      .currentForPlaceholders([for (final slot in slots) slot.id]);
-  return [
-    for (final slot in slots)
-      if (current[slot.id] case final score? when !score.setAt.isBefore(since))
-        slot.assignmentId,
   ];
 }
