@@ -573,7 +573,7 @@ class _FailingService extends PublicationService {
   Future<PublishResult?> publishAutomatically(
     core.Id contestId, {
     required String clientMutationId,
-    Set<int> heldBackRounds = const {},
+    HoldBack? holdBack,
   }) {
     if (_owner.failures > 0) {
       _owner.failures--;
@@ -582,7 +582,7 @@ class _FailingService extends PublicationService {
     return super.publishAutomatically(
       contestId,
       clientMutationId: clientMutationId,
-      heldBackRounds: heldBackRounds,
+      holdBack: holdBack,
     );
   }
 }

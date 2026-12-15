@@ -10,6 +10,7 @@ import '../../models/contest/core_options.dart';
 import '../../models/contest/contest.dart';
 import '../../models/id.dart';
 import '../../models/publication/publication_identity.dart';
+import '../../models/publication/publication_projection.dart';
 import '../../models/sync/audit_event.dart';
 import '../../repositories/recorded_score.dart';
 import '../../repositories/repository.dart';
@@ -102,7 +103,7 @@ class PublicUpdateService {
           return await _publication.publishAutomatically(
             contestId,
             clientMutationId: 'auto-$entryMutationId',
-            heldBackRounds: await _heldBackRounds(contestId, identity, mode),
+            holdBack: (latest) => _heldBackRounds(contestId, latest, mode),
           );
         } on ContestStateError {
           rethrow;
@@ -155,15 +156,13 @@ class PublicUpdateService {
   /// shows everything.
   Future<Set<int>> _heldBackRounds(
     Id contestId,
-    PublicationIdentity identity,
+    PublicationProjection? latest,
     PublicUpdateMode mode,
   ) async {
     if (mode != PublicUpdateMode.roundCompletion ||
         await _isCompleted(contestId)) {
       return const {};
     }
-    final latest = await repository.publicationProjectionRepository
-        .latestForPublication(identity.id);
     final public = <int>{
       for (final score in latest?.scores ?? const <Object?>[])
         if (score is Map && score['round'] is int) score['round'] as int,
@@ -273,7 +272,7 @@ class PublicUpdateService {
           return await _publication.publishAutomatically(
             contestId,
             clientMutationId: 'auto-sync-$exchangeMutationId',
-            heldBackRounds: await _heldBackRounds(contestId, identity, mode),
+            holdBack: (latest) => _heldBackRounds(contestId, latest, mode),
           );
         } on ContestStateError {
           rethrow;

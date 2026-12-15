@@ -10,6 +10,7 @@ import '../../models/accounts/account_public_profile.dart';
 import '../../models/contest/contest.dart';
 import '../../models/id.dart';
 import '../../models/publication/publication_identity.dart';
+import '../../models/publication/publication_projection.dart';
 import '../../models/shared/shared.dart';
 import '../../models/sync/audit_event.dart';
 import '../../repositories/repository.dart';
@@ -25,6 +26,10 @@ import 'publication_view.dart';
 /// already succeeded, which changes and records nothing.
 ///
 /// Hosted server only: publications are backend only data.
+/// Decides which rounds an automatic publish keeps private, given the
+/// projection it replaces.
+typedef HoldBack = Future<Set<int>> Function(PublicationProjection? latest);
+
 class PublicationService {
   PublicationService(
     this.repository, {
@@ -151,12 +156,14 @@ class PublicationService {
   /// (audited as refused) when the contest cannot be published right now,
   /// for example because its results are stale.
   ///
-  /// [heldBackRounds] are round ordinals kept out of the projection (see
-  /// [PublicationProjectionBuilder.build]).
+  /// [holdBack] decides the round ordinals kept out of the projection (see
+  /// [PublicationProjectionBuilder.build]) from the projection this publish
+  /// replaces, read with the identity revision the write is checked against,
+  /// so a concurrent publish makes the write stale instead of being hidden.
   Future<PublishResult?> publishAutomatically(
     Id contestId, {
     required String clientMutationId,
-    Set<int> heldBackRounds = const {},
+    HoldBack? holdBack,
   }) async {
     final contest = await _requireContest(contestId);
     final existing = await repository.publicationIdentityRepository
@@ -194,7 +201,7 @@ class PublicationService {
       clientMutationId: clientMutationId,
       sourceRevision: contest.revision,
       refuse: refuse,
-      heldBackRounds: heldBackRounds,
+      holdBack: holdBack,
     );
   }
 
@@ -210,7 +217,7 @@ class PublicationService {
     required String clientMutationId,
     required int sourceRevision,
     required Future<Never> Function(Object error, String code) refuse,
-    Set<int> heldBackRounds = const {},
+    HoldBack? holdBack,
   }) async {
     final publicationId = existing?.id ?? _newId();
     final latest = existing == null
@@ -219,6 +226,9 @@ class PublicationService {
             existing.id,
           );
     final now = _clock();
+    final heldBackRounds = holdBack == null
+        ? const <int>{}
+        : await holdBack(latest);
     final built = await _guardBuild(
       () => _builder.build(
         contestId: contest.id,

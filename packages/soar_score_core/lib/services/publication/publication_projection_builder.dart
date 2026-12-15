@@ -555,7 +555,7 @@ class PublicationProjectionBuilder {
     final rounds = {
       ...pilotRows.map((s) => s.asOfRound),
       ...teamRows.map((s) => s.asOfRound),
-    }.where((round) => !heldBackRounds.contains(round)).toList()..sort();
+    }.where((round) => !_isHeldBack(round, heldBackRounds)).toList()..sort();
     return {
       'rounds': [
         for (final round in rounds)
@@ -575,6 +575,12 @@ class PublicationProjectionBuilder {
       ],
     };
   }
+
+  /// Cumulative standings from the first held-back round on include that
+  /// round's scores, so they stay private too.
+  static bool _isHeldBack(int asOfRound, Set<int> heldBackRounds) =>
+      heldBackRounds.isNotEmpty &&
+      asOfRound >= heldBackRounds.reduce((a, b) => a < b ? a : b);
 
   /// The `as_of_round` the public site may show: the calculation's, lowered
   /// to the round before the first held-back one.

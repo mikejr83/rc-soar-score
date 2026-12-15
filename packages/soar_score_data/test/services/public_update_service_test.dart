@@ -478,6 +478,158 @@ void _tests(Backend backend) {
       expect(await projections(), hasLength(3));
     });
 
+    Future<List<MatrixSlot>> slotsOfRound(int ordinal) async {
+      final matrix = await MatrixService(repository).current(contestId);
+      final round = matrix.rounds.firstWhere((r) => r.ordinal == ordinal);
+      return [
+        for (final a in matrix.assignments)
+          if (a.scheduledRoundId == round.id)
+            MatrixSlot(a.id, a.contestParticipationId),
+      ];
+    }
+
+    Future<core.PublicationProjection> latestProjection() async =>
+        (await repository.publicationProjectionRepository.latestForPublication(
+          publicationId,
+        ))!;
+
+    List<int> standingRounds(core.PublicationProjection projection) => [
+      for (final round in (projection.standings!['rounds']! as List))
+        (round as Map)['as_of_round']! as int,
+    ];
+
+    Set<int> scoreRounds(core.PublicationProjection projection) => {
+      for (final score in projection.scores!) (score! as Map)['round']! as int,
+    };
+
+    for (final rounds in [3, 4]) {
+      test('held-back rounds stay out of later cumulative standings '
+          '($rounds rounds)', () async {
+        contestId = await drawnContest(
+          repository,
+          actor,
+          rounds: rounds,
+          mutationPrefix: 'long-$rounds',
+        );
+        await publishFirst();
+        var seconds = 500;
+        for (final slot in round1) {
+          await enter(slot, seconds++);
+        }
+        expect((await projections()), hasLength(2), reason: 'round 1 public');
+        // One distinctive round 2 score; the other round 2 slots are empty.
+        expect(await enter(round2.first, 300), isNull);
+        // The last round completes and publishes.
+        for (final slot in await slotsOfRound(rounds)) {
+          await enter(slot, seconds++);
+        }
+        final shown = await latestProjection();
+        expect(shown.projectionRevision, 3);
+        expect(scoreRounds(shown), {1, rounds});
+        expect(standingRounds(shown), isNotEmpty);
+        expect(standingRounds(shown).every((r) => r < 2), isTrue);
+        expect(shown.calculationMetadata!['as_of_round'], 1);
+
+        // Changing only the hidden score changes nothing public.
+        expect(await enter(round2.first, 100, base: 1), isNull);
+        expect((await latestProjection()).projectionRevision, 3);
+
+        // Completing the hidden rounds lets the standings catch up.
+        for (var round = 2; round < rounds; round++) {
+          for (final slot in await slotsOfRound(round)) {
+            if (round == 2 && slot.assignmentId == round2.first.assignmentId)
+              continue;
+            await enter(slot, seconds++);
+          }
+        }
+        final caughtUp = await latestProjection();
+        expect(scoreRounds(caughtUp), {for (var r = 1; r <= rounds; r++) r});
+        expect(standingRounds(caughtUp), contains(rounds));
+        expect(caughtUp.calculationMetadata!['as_of_round'], rounds);
+      });
+    }
+
+    for (final afterRead in [false, true]) {
+      test('a director refresh ${afterRead ? 'after' : 'before'} the '
+          'automatic publish reads the revision keeps both changes', () async {
+        await publishFirst();
+        for (final slot in round1) {
+          await enter(slot, 500);
+        }
+        // A private partial round 2 score.
+        expect(await enter(round2.first, 400), isNull);
+        final before = (await projections()).length;
+
+        final racing = _RefreshingPublication(
+          repository,
+          clock: () => now,
+          afterRead: afterRead,
+          race: () async {
+            await publishing.publish(
+              contestId,
+              actorId: actor,
+              authority: core.Authority.director,
+              clientMutationId: 'refresh-${mutations++}',
+              sourceContestRevision:
+                  (await repository.contestRepository.findById(contestId))!
+                      .revision,
+            );
+          },
+        );
+        updates = PublicUpdateService(
+          repository,
+          publication: racing,
+          clock: () => now,
+        );
+        final published = await enter(
+          round1.first,
+          590,
+          base: 1,
+          mutation: 'fix-race',
+        );
+
+        expect(published, isNotNull);
+        final latest = await latestProjection();
+        expect(scoreRounds(latest), {1, 2}, reason: 'the refresh stays');
+        final changed = [
+          for (final score in latest.scores!)
+            if ((score! as Map)['round'] == 1 &&
+                (score as Map)['raw_components'] != null)
+              score['raw_components'],
+        ];
+        expect(changed, isNotEmpty);
+        expect(
+          (await projections()).length,
+          before + (afterRead ? 2 : 2),
+          reason: 'the refresh and the automatic publish',
+        );
+        expect(racing.reads, afterRead ? 2 : 1);
+
+        // The same trigger again writes nothing.
+        final again = await updates.afterScoreEntry(
+          contestId,
+          assignmentId: round1.first.assignmentId,
+          entryMutationId: 'fix-race',
+        );
+        expect(again!.created, isFalse);
+        expect((await projections()).length, before + 2);
+      });
+    }
+
+    test(
+      'without a refresh an unpublished incomplete round stays private',
+      () async {
+        await publishFirst();
+        for (final slot in round1) {
+          await enter(slot, 500);
+        }
+        expect(await enter(round2.first, 400), isNull);
+        final published = await enter(round1.first, 590, base: 1);
+        expect(published, isNotNull);
+        expect(scoreRounds(await latestProjection()), {1});
+      },
+    );
+
     test('a retried entry publishes once', () async {
       await useMode(core.PublicUpdateMode.automatic);
       await publishFirst();
@@ -684,7 +836,7 @@ class _FailingPublication extends PublicationService {
   Future<PublishResult?> publishAutomatically(
     core.Id contestId, {
     required String clientMutationId,
-    Set<int> heldBackRounds = const {},
+    HoldBack? holdBack,
   }) => throw StateError('the database went away');
 }
 
@@ -704,7 +856,7 @@ class _RacingPublication extends PublicationService {
   Future<PublishResult?> publishAutomatically(
     core.Id contestId, {
     required String clientMutationId,
-    Set<int> heldBackRounds = const {},
+    HoldBack? holdBack,
   }) async {
     calls++;
     if (calls == 1) {
@@ -714,7 +866,52 @@ class _RacingPublication extends PublicationService {
     return super.publishAutomatically(
       contestId,
       clientMutationId: clientMutationId,
-      heldBackRounds: heldBackRounds,
+      holdBack: holdBack,
+    );
+  }
+}
+
+/// A publication service whose first automatic publish is overtaken by a
+/// director refresh: before it reads the publication revision, or (with
+/// [afterRead]) after its build read the replaced projection. The overtaken
+/// write fails as stale, as the repository does.
+class _RefreshingPublication extends PublicationService {
+  _RefreshingPublication(
+    super.repository, {
+    required this.race,
+    required this.afterRead,
+    required DateTime Function() clock,
+  }) : super(clock: clock);
+
+  final Future<void> Function() race;
+  final bool afterRead;
+  int reads = 0;
+  var _raced = false;
+
+  @override
+  Future<PublishResult?> publishAutomatically(
+    core.Id contestId, {
+    required String clientMutationId,
+    HoldBack? holdBack,
+  }) async {
+    reads++;
+    if (!_raced && !afterRead) {
+      _raced = true;
+      await race();
+    }
+    return super.publishAutomatically(
+      contestId,
+      clientMutationId: clientMutationId,
+      holdBack: holdBack == null || !afterRead
+          ? holdBack
+          : (latest) async {
+              final held = await holdBack(latest);
+              if (!_raced) {
+                _raced = true;
+                await race();
+              }
+              return held;
+            },
     );
   }
 }
