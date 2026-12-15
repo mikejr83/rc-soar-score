@@ -1,8 +1,31 @@
 import 'package:logging/logging.dart';
+import 'package:win32/win32.dart';
 
 import 'registry_store.dart';
 
 final _logger = Logger('UrlSchemeRegistrar');
+
+/// The registrar this process needs, or `null` for the packaged (MSIX) app. Its
+/// manifest registers the scheme, and its registry writes are private to it.
+///
+/// [packageIdentity] returns the error code of `GetCurrentPackageFullName`.
+/// Only a result that confirms an identity skips the registrar.
+UrlSchemeRegistrar? urlSchemeRegistrarFor({
+  required int Function() packageIdentity,
+  required RegistryStore store,
+  required String scheme,
+  required String executablePath,
+}) {
+  final result = packageIdentity();
+  if (result == ERROR_SUCCESS || result == ERROR_INSUFFICIENT_BUFFER) {
+    return null;
+  }
+  return UrlSchemeRegistrar(
+    store: store,
+    scheme: scheme,
+    executablePath: executablePath,
+  );
+}
 
 /// Registers the app's custom URL scheme for the current Windows user, so the
 /// browser's sign-in callback (`<scheme>://callback`) starts, or is forwarded

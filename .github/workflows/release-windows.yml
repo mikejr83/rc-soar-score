@@ -1,9 +1,11 @@
-name: Release Windows alpha
+name: Release Windows Package
 
 # Builds the offline contest app for Windows when a GitHub release is published
 # (for example tag `v0.1.0-alpha.1`, created in the GitHub UI) and attaches the
 # zip to that release. Manual runs build the folder and upload it as a workflow
-# artifact only, as a dry run. The Deploy workflow starts on the same event.
+# artifact only, as a dry run. Every run also builds the unsigned Microsoft Store
+# package (.msix) and keeps it as a workflow artifact; it is uploaded to Partner
+# Center by hand. The Deploy workflow starts on the same event.
 on:
   release:
     types: [published]
@@ -22,7 +24,7 @@ env:
 
 jobs:
   windows-zip:
-    name: Windows zip
+    name: Package Windows MSIX
     runs-on: windows-latest
     permissions:
       contents: write
@@ -43,6 +45,15 @@ jobs:
           $core = $full -replace '[-+].*$', ''
           "full=$full" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "core=$core" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          # The Store package version (#225). The Store needs a first part
+          # above 0, a fourth part of 0 and a higher version for every
+          # submission, so it is (major + 1).minor.<run number>.0.
+          if ($core -notmatch '^(\d+)\.(\d+)\.\d+$') {
+            throw "Version '$full' is not major.minor.patch"
+          }
+          $msix = "$([int]$Matches[1] + 1).$([int]$Matches[2]).$env:GITHUB_RUN_NUMBER.0"
+          "msix=$msix" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "Store package version: $msix"
 
       - name: Install Flutter
         uses: subosito/flutter-action@v2
@@ -135,3 +146,25 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         # The release already exists (it triggered this run), so only upload.
         run: gh release upload "$GITHUB_REF_NAME" "$ZIP" --clobber --repo "$GITHUB_REPOSITORY"
+
+      # The Store package (#225). It comes after the zip is attached, so a
+      # packaging failure cannot keep the zip off the release. It reuses the
+      # build above; identity and logo are in msix_config in the app's pubspec.
+      # The package is unsigned: the Store signs it after upload.
+      - name: Build the Store package
+        working-directory: apps/soar_score_contest
+        shell: pwsh
+        run: |
+          Copy-Item ../../THIRD_PARTY_NOTICES.txt build/windows/x64/runner/Release/
+          dart run msix:create --build-windows false `
+            --version "${{ steps.version.outputs.msix }}" `
+            --output-path ../../msix-out `
+            --output-name "soar-score-contest-${{ steps.version.outputs.full }}"
+          if ($LASTEXITCODE -ne 0) { throw 'msix:create failed' }
+
+      - name: Keep the Store package as a workflow artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: soar-score-contest-store-${{ steps.version.outputs.msix }}
+          path: msix-out/*.msix
+          if-no-files-found: error
