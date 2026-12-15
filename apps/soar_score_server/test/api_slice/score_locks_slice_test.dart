@@ -671,6 +671,147 @@ void _tests(SliceBackend backend) {
         );
       });
 
+      /// A group unlock releases A while a nested lock holds B back; B is
+      /// released on its own, optionally corrected, and the group unlock is
+      /// sent again.
+      Future<void> replayAfterNestedUnlock({required bool correctB}) async {
+        final group = slotOf(1, 1)['group'];
+        final mates = [
+          for (final p in [1, 2, 3, 4])
+            if (slotOf(1, p)['group'] == group) p,
+        ];
+        expect(mates.length, greaterThan(1));
+        final scope = {
+          'scope': 'group',
+          'round_id': rounds[0]['id'],
+          'group': group,
+        };
+        final b = mates.last;
+        for (final pilot in mates) {
+          await submit(pilot, 1);
+        }
+        await lock({'action': 'lock', ...scope});
+        await lock({'action': 'lock', ...scoreScope(b)});
+        for (final pilot in [1, 2, 3, 4].where((p) => !mates.contains(p))) {
+          await submit(pilot, 1);
+        }
+        final contest = await api.expectOk('GET', '/contests/$_contestId');
+        final published = await api.expectOk(
+          'POST',
+          '/contests/$_contestId/publication',
+          status: 201,
+          body: {
+            'client_mutation_id': 'publish-1',
+            'source_contest_revision': contest['revision'],
+          },
+        );
+        final publication = core.Id.parse(
+          published['publication_id']! as String,
+        );
+        Future<int> count() async =>
+            (await repository.publicationProjectionRepository
+                    .listForPublication(publication))
+                .length;
+
+        // The outer unlock releases A; B stays held by its own lock.
+        final first = await unlock(scope);
+        expect(first.body['changed'], isTrue, reason: '${first.body}');
+        expect(await officialOf(1, 1), isNotNull);
+        expect(await officialOf(1, b), isNull);
+        final afterOuter = await count();
+
+        // B's own unlock releases and publishes B.
+        final nested = await unlock(scoreScope(b));
+        expect(nested.body['changed'], isTrue, reason: '${nested.body}');
+        expect(await officialOf(1, b), isNotNull);
+        expect(await count(), greaterThan(afterOuter));
+        if (correctB) {
+          final corrected = await enter(
+            slotOf(1, b),
+            base: (await placeholder(slotOf(1, b))).scoreRevision,
+            reason: 'stopwatch error',
+            components: {..._score, 'time_flown': 500},
+            mutation: 'fix-b',
+          );
+          expect(corrected.status, 201, reason: '${corrected.body}');
+        }
+        final baseline = await count();
+        final revisionA = (await placeholder(slotOf(1, 1))).scoreRevision;
+        final revisionB = (await placeholder(slotOf(1, b))).scoreRevision;
+
+        final replay = await unlock(scope);
+        expect(replay.status, 200, reason: '${replay.body}');
+        expect(replay.body['changed'], isFalse);
+        expect(await count(), baseline, reason: 'the replay writes nothing');
+        expect((await placeholder(slotOf(1, 1))).scoreRevision, revisionA);
+        expect((await placeholder(slotOf(1, b))).scoreRevision, revisionB);
+      }
+
+      for (final correctB in [false, true]) {
+        test('a replayed group unlock stays idempotent after a nested '
+            'unlock${correctB ? ' and a correction' : ''}', () {
+          return replayAfterNestedUnlock(correctB: correctB);
+        });
+      }
+
+      /// The routes with a results recalculation that fails or is refused.
+      Handler flakyRecalculation(_FlakyResults results) => createServerHandler(
+        api.database,
+        authMiddleware: fixedPrincipal(Principal(accountId: api.director)),
+        invitationSecret: _secret,
+        recalculation: core.RecalculationService(results),
+      );
+
+      test('a failed recalculation after an unlock is reported, and a repeat '
+          'clears it', () async {
+        await enter(slot(1, 0));
+        final target = {'scope': 'score', 'assignment_id': idOf(slot(1, 0))};
+        await lock({'action': 'lock', ...target});
+        final results = _FlakyResults(repository, failures: 2);
+        final routes = flakyRecalculation(results);
+
+        final first = await unlockVia(routes, target);
+        expect(first['changed'], isTrue);
+        expect(first['warning'], 'follow_up_failed');
+        expect((await placeholder(slot(1, 0))).isLocked, isFalse);
+        expect(results.calls, 2, reason: 'one retry');
+
+        final again = await unlockVia(routes, target);
+        expect(again['changed'], isFalse);
+        expect(again.containsKey('warning'), isFalse);
+        expect(
+          (await audits()).where((e) => e.reason!.startsWith('unlock score: ')),
+          hasLength(1),
+        );
+      });
+
+      test(
+        'a recalculation that succeeds on its retry is not reported',
+        () async {
+          await enter(slot(1, 0));
+          final target = {'scope': 'score', 'assignment_id': idOf(slot(1, 0))};
+          await lock({'action': 'lock', ...target});
+          final results = _FlakyResults(repository, failures: 1);
+          final first = await unlockVia(flakyRecalculation(results), target);
+          expect(first['changed'], isTrue);
+          expect(first.containsKey('warning'), isFalse);
+          expect(results.calls, 2);
+        },
+      );
+
+      test('a refused recalculation is reported without a retry', () async {
+        await enter(slot(1, 0));
+        final target = {'scope': 'score', 'assignment_id': idOf(slot(1, 0))};
+        await lock({'action': 'lock', ...target});
+        final results = _FlakyResults(repository, failures: 1, refuse: true);
+        final first = await unlockVia(flakyRecalculation(results), target);
+        expect(first['changed'], isTrue);
+        expect(first['warning'], 'follow_up_failed');
+        expect(results.calls, 1, reason: 'a refusal is not retried');
+        final again = await unlockVia(flakyRecalculation(results), target);
+        expect(again.containsKey('warning'), isFalse);
+      });
+
       test('a group unlock accepts only the slots no lock covers', () async {
         final group = slotOf(1, 1)['group'];
         final mates = [
@@ -1171,4 +1312,30 @@ void _tests(SliceBackend backend) {
       });
     });
   });
+}
+
+/// A results service whose recalculation fails (or is refused) [failures]
+/// times, then works.
+class _FlakyResults extends core.ResultsService {
+  _FlakyResults(
+    super.repository, {
+    required this.failures,
+    this.refuse = false,
+  });
+
+  int failures;
+  final bool refuse;
+  int calls = 0;
+
+  @override
+  Future<core.ContestResults> recalculate(core.Id contestId) {
+    calls++;
+    if (failures > 0) {
+      failures--;
+      throw refuse
+          ? core.ContestStateError('refused', 'refused for the test')
+          : StateError('recalculation failed');
+    }
+    return super.recalculate(contestId);
+  }
 }

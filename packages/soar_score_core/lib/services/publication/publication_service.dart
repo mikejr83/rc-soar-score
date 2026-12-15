@@ -254,8 +254,15 @@ class PublicationService {
       );
       if (holdBack == null) break;
       final after = await holdBack(latest);
-      if (heldBackRounds.containsAll(after) || attempt >= _holdBackRebuilds) {
-        break;
+      if (heldBackRounds.containsAll(after)) break;
+      if (attempt >= _holdBackRebuilds) {
+        // Never store a build made under a holdback that no longer holds: it
+        // could show a round that stopped being complete. The caller's retry
+        // decides again from the current data.
+        throw StateError(
+          'the rounds to hold back kept changing while the projection was '
+          'built',
+        );
       }
       heldBackRounds = {...heldBackRounds, ...after};
     }

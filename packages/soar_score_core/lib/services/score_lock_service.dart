@@ -195,6 +195,10 @@ class ScoreLockService {
   static bool isLockEvent(AuditEvent event) =>
       RegExp(r'^lock (score|group|round): ').hasMatch(event.reason ?? '');
 
+  /// Whether [event] records an unlock written by this service.
+  static bool isUnlockEvent(AuditEvent event) =>
+      RegExp(r'^unlock (score|group|round): ').hasMatch(event.reason ?? '');
+
   final Repository repository;
   final DateTime Function() _clock;
   final Id Function() _newId;

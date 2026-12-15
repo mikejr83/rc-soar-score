@@ -687,6 +687,90 @@ void _tests(Backend backend) {
       expect(standingRounds(latest).every((r) => r < 2), isTrue);
     });
 
+    test('an exhausted holdback rebuild stores nothing and a stable retry '
+        'publishes', () async {
+      contestId = await drawnContest(
+        repository,
+        actor,
+        rounds: 5,
+        mutationPrefix: 'five',
+      );
+      await publishFirst();
+      for (final slot in round1) {
+        await enter(slot, 500);
+      }
+      // Rounds 2 to 5 complete without a publication of their own.
+      final later = <int, List<MatrixSlot>>{};
+      for (var round = 2; round <= 5; round++) {
+        later[round] = await slotsOfRound(round);
+        for (final slot in later[round]!) {
+          await ScoresService(repository, clock: () => now).enterOfficialScore(
+            contestId,
+            slot.assignmentId,
+            clientMutationId: 'quiet-$round-${slot.assignmentId.value}',
+            baseScoreRevision: 0,
+            components: const {
+              'time_flown': 450,
+              'launch_height': 200,
+              'landing': 'points_50',
+            },
+            actorId: actor,
+            metadata: metadata('quiet'),
+          );
+        }
+      }
+      await results.recalculate(contestId);
+      final before = (await projections()).length;
+      expect(scoreRounds(await latestProjection()), {1});
+
+      Future<void> discard(int round) async {
+        final source = (await repository.matrixAssignmentRepository.findById(
+          later[round]!.first.assignmentId,
+        ))!;
+        await AssignmentMoveService(repository).move(
+          contestId,
+          source.id,
+          id: core.Id.create(),
+          group: source.group,
+          lane: source.lane,
+          reason: 'Discarded by the contest director.',
+          expectedScoreRevision: 1,
+          actorId: actor,
+          metadata: metadata('discard-$round'),
+        );
+        await results.recalculate(contestId);
+      }
+
+      // Another round loses a score after each holdback decision, on every
+      // build of the first attempt.
+      var historyAtRetry = -1;
+      Set<int> roundsAtRetry = {};
+      final racing = _SequencedRacePublication(
+        repository,
+        clock: () => now,
+        races: [for (var round = 2; round <= 5; round++) () => discard(round)],
+        beforeCall: (call) async {
+          if (call == 2) {
+            historyAtRetry = (await projections()).length;
+            roundsAtRetry = scoreRounds(await latestProjection());
+          }
+        },
+      );
+      updates = PublicUpdateService(
+        repository,
+        publication: racing,
+        clock: () => now,
+      );
+      final published = await enter(round1.first, 590, base: 1);
+
+      expect(racing.calls, 2, reason: 'the failed attempt and its retry');
+      expect(historyAtRetry, before, reason: 'the exhausted build stored none');
+      expect(roundsAtRetry, {1});
+      expect(published, isNotNull);
+      expect((await projections()).length, before + 1);
+      expect(scoreRounds(await latestProjection()), {1});
+    });
+
     test(
       'without a refresh an unpublished incomplete round stays private',
       () async {
@@ -981,6 +1065,42 @@ class _RefreshingPublication extends PublicationService {
                 _raced = true;
                 await race();
               }
+              return held;
+            },
+    );
+  }
+}
+
+/// A publication service that runs one of [races] after each holdback
+/// decision, as concurrent scoring changes would, and tells [beforeCall] the
+/// number of each automatic publish it is asked for.
+class _SequencedRacePublication extends PublicationService {
+  _SequencedRacePublication(
+    super.repository, {
+    required this.races,
+    required this.beforeCall,
+    required DateTime Function() clock,
+  }) : super(clock: clock);
+
+  final List<Future<void> Function()> races;
+  final Future<void> Function(int call) beforeCall;
+  int calls = 0;
+
+  @override
+  Future<PublishResult?> publishAutomatically(
+    core.Id contestId, {
+    required String clientMutationId,
+    HoldBack? holdBack,
+  }) async {
+    await beforeCall(++calls);
+    return super.publishAutomatically(
+      contestId,
+      clientMutationId: clientMutationId,
+      holdBack: holdBack == null
+          ? null
+          : (latest) async {
+              final held = await holdBack(latest);
+              if (races.isNotEmpty) await races.removeAt(0)();
               return held;
             },
     );

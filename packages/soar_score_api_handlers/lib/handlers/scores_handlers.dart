@@ -92,42 +92,29 @@ Future<DateTime?> _lastLockAt(
   return lockedAt;
 }
 
-/// The publish key of an unlock: the same for a repeat of a request that
-/// released nothing new, new once an acceptance made scores official in the
-/// slots it covers.
-///
-/// The key names the scores the lock held back and acceptance made official
-/// (the first automatic official score of each covered slot after the last
-/// lock), read from the score history. A later correction of any covered
-/// slot, even of one of those, adds a score but never changes which scores
-/// the unlock released, so replaying the unlock after it finds its projection
-/// instead of appending another.
-Future<String> _unlockPublishKey(
+/// The publish key of an unlock: the unlock's own audit event, which a
+/// repeat of the request does not replace, so a repeat finds the projection
+/// its first run stored and writes nothing, whatever was entered or released
+/// in the slots it covers since. A later lock and unlock is a new event and a
+/// new key. Null when the target has no unlock event.
+Future<String?> _unlockPublishKey(
   Repository repository,
   Id contestId,
   LockOutcome outcome,
 ) async {
-  final lockedAt = await _lastLockAt(repository, contestId, outcome);
-  final released = <String>[];
-  if (lockedAt != null) {
-    for (final placeholder in await _coveredPlaceholders(repository, outcome)) {
-      final history =
-          (await repository.officialScoreRepository.listForPlaceholder(
-                placeholder,
-              ))
-              .where(
-                (o) =>
-                    o.selectionOrigin == SelectionOrigin.automatic &&
-                    o.setAt.isAfter(lockedAt),
-              )
-              .toList()
-            ..sort((a, b) => a.setAt.compareTo(b.setAt));
-      if (history.isNotEmpty) released.add(history.first.id.value);
+  AuditEvent? latest;
+  for (final event in await repository.auditEventRepository.listForContest(
+    contestId,
+    action: AuditAction.stateTransition,
+  )) {
+    if (event.entityId == outcome.targetId &&
+        ScoreLockService.isUnlockEvent(event) &&
+        (latest == null ||
+            event.serverTimestamp.isAfter(latest.serverTimestamp))) {
+      latest = event;
     }
   }
-  released.sort();
-  return 'unlock-${outcome.targetId.value}-${outcome.revision}-'
-      '${sha256.convert(utf8.encode(released.join(','))).toString()}';
+  return latest == null ? null : 'unlock-${latest.id.value}';
 }
 
 /// The score routes (all inside `/api/v1`):
@@ -283,18 +270,27 @@ void addScoreRoutes(
       // changes nothing itself), so a request whose acceptance failed can be
       // sent again; the work is idempotent.
       try {
-        await recalculationService.recalculateAfterEntry(
+        final warning = await recalculationService.recalculateAfterEntry(
           contestId,
           cause: 'an unlock',
           onAcceptanceFailure: (_) => outcome = outcome.withFollowUpFailed(),
         );
+        // A recalculation that failed or was refused leaves the results
+        // stale without throwing.
+        if (warning != null) outcome = outcome.withFollowUpFailed();
         // The acceptance may have moved the score's own revision, so the
         // answer and the publish key use what is stored now. A dry run of the
         // same unlock reads it without writing.
         outcome = outcome.withRevision(
           (await applyLock(dryRun: true)).revision,
         );
+        // Nothing is published from a follow-up that failed: a repeat of the
+        // request runs it again and publishes under the same key.
+        final publishKey = outcome.followUpFailed
+            ? null
+            : await _unlockPublishKey(repository, contestId, outcome);
         if (publishingEnabled &&
+            publishKey != null &&
             await _publicationBehind(repository, contestId, outcome)) {
           final slot =
               outcome.assignmentId ??
@@ -305,11 +301,7 @@ void addScoreRoutes(
             await publicUpdates.afterScoreEntry(
               contestId,
               assignmentId: slot,
-              entryMutationId: await _unlockPublishKey(
-                repository,
-                contestId,
-                outcome,
-              ),
+              entryMutationId: publishKey,
             );
           }
         }
