@@ -84,6 +84,16 @@ void addDirectorReviewRoutes(
     // officialization may now accept, so it runs the pass too.
     final releases = body.decision == ReviewDecisionOutcome.supersede;
     if (result.changedScore || releases) {
+      // The slots as the decision left them, to tell which ones the pass that
+      // follows changes (best effort: it only widens the public update).
+      Map<Id, ScorePlaceholder>? before;
+      if (publishingEnabled) {
+        try {
+          before = await _slotsOf(repository, contestId);
+        } on Object catch (error, stackTrace) {
+          _logger.warning('Reading the slots failed', error, stackTrace);
+        }
+      }
       // A replay finishes what a request that stopped after the decision may
       // have missed.
       final warning = await recalculationService.recalculateAfterEntry(
@@ -103,11 +113,22 @@ void addDirectorReviewRoutes(
           // revision, which advances with each stored change whatever its
           // timestamp.
           final token = await _scoreStateToken(repository, contestId);
-          await publicUpdates.afterScoreEntry(
-            contestId,
-            assignmentId: result.placeholder.assignmentId,
-            entryMutationId: 'review-${result.review.id.value}-$token',
-          );
+          final key = 'review-${result.review.id.value}-$token';
+          // Under round-completion updates a round decides for itself, and
+          // the pass can accept scores in other rounds than the decision's:
+          // ask for each round the pass changed until one publishes.
+          final assignments = <Id>{
+            result.placeholder.assignmentId,
+            ...await _changedAssignments(repository, contestId, before),
+          };
+          for (final assignmentId in assignments) {
+            final published = await publicUpdates.afterScoreEntry(
+              contestId,
+              assignmentId: assignmentId,
+              entryMutationId: key,
+            );
+            if (published != null) break;
+          }
         } on Object catch (error, stackTrace) {
           _logger.warning(
             'Public update after a review decision failed; the last '
@@ -134,4 +155,28 @@ Future<String> _scoreStateToken(Repository repository, Id contestId) async {
   final parts = [for (final slot in slots) '${slot.id.value}:${slot.revision}']
     ..sort();
   return sha1.convert(utf8.encode(parts.join(','))).toString().substring(0, 16);
+}
+
+Future<Map<Id, ScorePlaceholder>> _slotsOf(
+  Repository repository,
+  Id contestId,
+) async => {
+  for (final slot in await repository.scorePlaceholderRepository.listForContest(
+    contestId,
+  ))
+    slot.id: slot,
+};
+
+/// The assignments whose slot changed since [before], or none when [before]
+/// is unknown.
+Future<List<Id>> _changedAssignments(
+  Repository repository,
+  Id contestId,
+  Map<Id, ScorePlaceholder>? before,
+) async {
+  if (before == null) return const [];
+  return [
+    for (final slot in (await _slotsOf(repository, contestId)).values)
+      if (before[slot.id]?.revision != slot.revision) slot.assignmentId,
+  ];
 }
