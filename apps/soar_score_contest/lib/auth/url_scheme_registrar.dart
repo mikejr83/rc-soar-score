@@ -1,16 +1,31 @@
 import 'package:logging/logging.dart';
+import 'package:win32/win32.dart';
 
 import 'registry_store.dart';
 
 final _logger = Logger('UrlSchemeRegistrar');
 
-/// Whether [executablePath] belongs to an installed MSIX package (the
-/// Microsoft Store build). Windows installs those under a `WindowsApps` folder,
-/// on whichever drive holds them. The package manifest registers the URL scheme,
-/// and a packaged app's registry writes are private to it, so the app must not
-/// register the scheme itself.
-bool isPackagedExecutable(String executablePath) =>
-    executablePath.toLowerCase().contains(r'\windowsapps\');
+/// The registrar this process needs, or `null` for the packaged (MSIX) app. Its
+/// manifest registers the scheme, and its registry writes are private to it.
+///
+/// [packageIdentity] returns the error code of `GetCurrentPackageFullName`.
+/// Only a result that confirms an identity skips the registrar.
+UrlSchemeRegistrar? urlSchemeRegistrarFor({
+  required int Function() packageIdentity,
+  required RegistryStore store,
+  required String scheme,
+  required String executablePath,
+}) {
+  final result = packageIdentity();
+  if (result == ERROR_SUCCESS || result == ERROR_INSUFFICIENT_BUFFER) {
+    return null;
+  }
+  return UrlSchemeRegistrar(
+    store: store,
+    scheme: scheme,
+    executablePath: executablePath,
+  );
+}
 
 /// Registers the app's custom URL scheme for the current Windows user, so the
 /// browser's sign-in callback (`<scheme>://callback`) starts, or is forwarded

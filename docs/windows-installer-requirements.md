@@ -78,7 +78,7 @@ Root: HKCU; Subkey: "Software\Classes\com.soarscore.contest"; ValueType: string;
 Root: HKCU; Subkey: "Software\Classes\com.soarscore.contest\shell\open\command"; ValueType: string; ValueData: """{app}\soar_score_contest.exe"" ""%1"""
 ```
 
-An MSIX package declares the same thing in its manifest instead of the registry (`uap:Protocol Name="com.soarscore.contest"`, set by `protocol_activation` in the app's `msix_config`) and registers it at install time. The packaged app does not write the registry keys: it recognises itself by running from a `WindowsApps` folder.
+An MSIX package declares the same thing in its manifest instead of the registry (`uap:Protocol Name="com.soarscore.contest"`, set by `protocol_activation` in the app's `msix_config`) and registers it at install time. The packaged app does not write the registry keys: it recognises itself by its Windows package identity (`GetCurrentPackageFullName`), not by its folder, so a ZIP extracted under a folder named `WindowsApps` still registers the scheme.
 
 ### 3. Remove the registration on uninstall
 

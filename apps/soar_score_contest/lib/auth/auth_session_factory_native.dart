@@ -6,6 +6,7 @@ import 'auth_config.dart';
 import 'auth_session.dart';
 import 'e2e_mode.dart';
 import 'e2e_signed_out_session.dart';
+import 'package_identity.dart';
 import 'url_scheme_registrar.dart';
 import 'win32_registry_store.dart';
 
@@ -23,9 +24,9 @@ AuthSession createAuthSession() {
       port: Auth0Config.windowsCallbackPort,
       appScheme: config.windowsScheme,
     ),
-    urlSchemeRegistrar:
-        Platform.isWindows && !isPackagedExecutable(Platform.resolvedExecutable)
-        ? UrlSchemeRegistrar(
+    urlSchemeRegistrar: Platform.isWindows
+        ? urlSchemeRegistrarFor(
+            packageIdentity: currentPackageIdentityResult,
             store: const Win32RegistryStore(),
             scheme: config.windowsScheme,
             executablePath: Platform.resolvedExecutable,
