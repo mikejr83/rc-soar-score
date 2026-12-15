@@ -9,6 +9,7 @@ import '../models/scores/score_placeholder.dart';
 import '../repositories/repository.dart';
 import '../scoring/recalculation/f5j_contest_input.dart';
 import '../scoring/standings/team_entry.dart';
+import 'contest_results_input.dart';
 import 'landing_bonus.dart';
 import 'reflight_claims.dart';
 
@@ -63,7 +64,7 @@ class ScoredSlot {
 /// alike, each in its own group. The engine normalizes each group separately
 /// and then chooses the one flight that counts for the pilot's round (see
 /// `selectRoundFlight`); this class does not pick between flights.
-class F5jResultsInput {
+class F5jResultsInput implements ContestResultsInput {
   F5jResultsInput._({
     required this.input,
     required this.scored,
@@ -238,18 +239,23 @@ class F5jResultsInput {
   final F5jContestInput input;
 
   /// Every flight that has an official score.
+  @override
   final List<ScoredSlot> scored;
 
   /// The latest round with a score; the standings run up to it.
+  @override
   final int completedRounds;
 
   /// Rounds (by ordinal) with a flight that is not scored yet.
+  @override
   final Set<int> incompleteRounds;
 
   /// Groups, as (round ordinal, group number), with a flight not scored yet.
+  @override
   final Set<(int, int)> incompleteGroups;
 
   /// Whether a standing as of [round] counts a round with missing scores.
+  @override
   bool isIncompleteAsOf(int round) =>
       incompleteRounds.any((ordinal) => ordinal <= round);
 }

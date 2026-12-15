@@ -50,6 +50,7 @@ class DemoScoreSeeder {
           contestId,
           assignment.id,
           DemoFlight.of(
+            discipline: plan.discipline,
             contest: plan.number,
             round: round.ordinal,
             index: index,

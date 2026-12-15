@@ -685,6 +685,7 @@ class ContestImportRepository extends DriftRepository
               .whereId('landing_table_id', configuration.landingTableId!);
     final comparison = const core.GliderScoreRestoreComparison().check(
       restore.flights,
+      discipline: profile.profile.type,
       overrides: configuration.config.discipline,
       landingPoints: {
         for (final r in results) r.entryKey: r.pointValue.toDouble(),

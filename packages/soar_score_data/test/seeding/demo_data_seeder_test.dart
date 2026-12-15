@@ -27,7 +27,7 @@ void _tests(Backend backend) {
   };
 
   test('builds a contest in every lifecycle state', () async {
-    expect(await seeder.seed(), 5);
+    expect(await seeder.seed(), 6);
 
     final contests = await contestsByName();
     expect(contests.values.map((c) => c.lifecycleState).toSet(), {
@@ -45,6 +45,10 @@ void _tests(Backend backend) {
     expect(
       contests['Mountain States Team F5J']!.scoringAccess,
       core.ScoringAccess.open,
+    );
+    expect(
+      contests['Winter ALES Classic']!.lifecycleState,
+      core.LifecycleState.completed,
     );
   });
 

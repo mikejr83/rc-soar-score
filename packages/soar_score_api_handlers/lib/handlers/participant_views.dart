@@ -214,19 +214,25 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
   final revision = await repository.contestConfigurationRevisionRepository
       .latestForContest(access.contestId);
   if (revision == null) return null;
-  final disciplineProfile = await repository.disciplineProfileRepository
-      .findById(revision.disciplineProfileId);
-  if (disciplineProfile?.profile.type != DisciplineType.f5j) {
-    // Score entry is F5J only so far, as on the director's route.
-    throw ContestStateError(
-      'discipline_not_supported',
-      'self-scoring is not available for this discipline yet',
-    );
+  // Score entry is F5J and ALES only so far, as on the director's route.
+  final profile = await resolveContestProfile(
+    repository,
+    revision,
+    notSupported: (name) => 'self-scoring is not available for this '
+        'discipline yet',
+  );
+  final bool allowsRestart;
+  final int fractionalSeconds;
+  if (profile is AlesProfile) {
+    // ALES has no motor-restart option: a restart is always allowed.
+    final options = profile.options(revision.config.discipline);
+    allowsRestart = true;
+    fractionalSeconds = options.targetTime.timeDecimals;
+  } else {
+    final options = (profile as F5jProfile).options(revision.config.discipline);
+    allowsRestart = options.motorRestartMode != F5jMotorRestartMode.notAllowed;
+    fractionalSeconds = options.duration.timeDecimals;
   }
-  final profile = F5jProfile();
-  final options = profile.options(revision.config.discipline);
-  final allowsRestart =
-      options.motorRestartMode != F5jMotorRestartMode.notAllowed;
   final table = revision.landingTableId == null
       ? null
       : await repository.landingTableRepository.findById(
@@ -272,7 +278,7 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
         if (field.acceptedInSubmission &&
             field.id != 'cumulative_penalty' &&
             (allowsRestart || field.id != 'motor_restart'))
-          _field(field, fractionalSeconds: options.duration.timeDecimals),
+          _field(field, fractionalSeconds: fractionalSeconds),
     ],
     landingTable: [
       for (final result in table?.results ?? const <LandingResult>[])

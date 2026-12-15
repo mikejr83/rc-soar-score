@@ -6,12 +6,16 @@ import '../models/contest/core_options.dart';
 import '../models/id.dart';
 import '../models/matrix/round.dart';
 import '../repositories/repository.dart';
-import '../scoring/recalculation/f5j_recalculation.dart';
+import '../scoring/recalculation/recalculate_ales_contest.dart';
 import '../scoring/recalculation/recalculate_f5j_contest.dart';
+import '../scoring/recalculation/recalculation_view.dart';
+import 'ales_results_input.dart';
+import 'contest_results_input.dart';
 import 'f5j_results_input.dart';
 import 'results_service.dart';
+import 'scoring_profile_resolver.dart';
 
-/// The F5J results of a contest as a participant sees them: official scores
+/// The results of a contest as a participant sees them: official scores
 /// plus pilots' submitted attempts, calculated now.
 class PreliminaryCalculation {
   const PreliminaryCalculation({
@@ -27,10 +31,10 @@ class PreliminaryCalculation {
   final List<Round> rounds;
 
   /// The flights that counted, with the attempts they came from.
-  final F5jResultsInput input;
+  final ContestResultsInput input;
 
   /// Null while no round has a score.
-  final F5jRecalculation? recalculation;
+  final RecalculationView? recalculation;
 
   /// The latest round with a score.
   int get latestRound => input.completedRounds;
@@ -54,7 +58,8 @@ class PreliminaryResultsService {
   final Repository repository;
 
   /// Throws an [EntityNotFoundError] for an unknown contest and a
-  /// [ContestStateError] when the contest is not configured or not F5J.
+  /// [ContestStateError] when the contest is not configured or not a
+  /// supported discipline.
   Future<PreliminaryCalculation> calculate(Id contestId) async {
     if (await repository.contestRepository.findById(contestId) == null) {
       throw EntityNotFoundError(entityType: 'Contest', entityId: contestId);
@@ -67,44 +72,76 @@ class PreliminaryResultsService {
         'the contest has no configuration yet',
       );
     }
-    final profile = await repository.disciplineProfileRepository.findById(
-      revision.disciplineProfileId,
+    final profile = await resolveContestProfile(
+      repository,
+      revision,
+      notSupported: (_) => 'results are not available for this discipline yet',
     );
-    if (profile?.profile.type != DisciplineType.f5j) {
-      throw ContestStateError(
-        'discipline_not_supported',
-        'results are not available for this discipline yet',
-      );
-    }
+    final discipline = profile.discipline;
     final rounds =
         (await repository.roundRepository.listForContest(contestId))
             .where((round) => round.isCurrent)
             .toList()
           ..sort((a, b) => a.ordinal.compareTo(b.ordinal));
     final options = CoreOptions.fromMap(revision.config.core);
-    final input = await F5jResultsInput.build(
-      repository,
-      contestId: contestId,
-      revision: revision,
-      rounds: rounds,
-      participations: await repository.contestParticipationRepository
-          .listForContest(contestId),
-      teamsEnabled: false,
-      includePreliminaryAttempts: true,
-    );
+    final participations =
+        await repository.contestParticipationRepository.listForContest(
+          contestId,
+        );
+    ContestResultsInput input;
+    RecalculationView? recalculation;
+    switch (discipline) {
+      case DisciplineType.f5j:
+        final f5j = await F5jResultsInput.build(
+          repository,
+          contestId: contestId,
+          revision: revision,
+          rounds: rounds,
+          participations: participations,
+          teamsEnabled: false,
+          includePreliminaryAttempts: true,
+        );
+        input = f5j;
+        recalculation = f5j.completedRounds == 0
+            ? null
+            : recalculateF5jContest(
+                f5j.input,
+                options: ResultsService.engineOptions(revision),
+                completedRounds: f5j.completedRounds,
+                dropAfterRounds: options.dropAfterRounds,
+                tieBreakerEnabled: options.tiebreakerEnabled,
+              );
+      case DisciplineType.ales:
+        final ales = await AlesResultsInput.build(
+          repository,
+          contestId: contestId,
+          revision: revision,
+          rounds: rounds,
+          participations: participations,
+          teamsEnabled: false,
+          includePreliminaryAttempts: true,
+        );
+        input = ales;
+        recalculation = ales.completedRounds == 0
+            ? null
+            : recalculateAlesContest(
+                ales.input,
+                options: ResultsService.engineOptions(revision),
+                completedRounds: ales.completedRounds,
+                dropAfterRounds: options.dropAfterRounds,
+                tieBreakerEnabled: options.tiebreakerEnabled,
+              );
+      default:
+        throw ContestStateError(
+          'discipline_not_supported',
+          'results are not available for this discipline yet',
+        );
+    }
     return PreliminaryCalculation(
       revision: revision,
       rounds: rounds,
       input: input,
-      recalculation: input.completedRounds == 0
-          ? null
-          : recalculateF5jContest(
-              input.input,
-              options: ResultsService.engineOptions(revision),
-              completedRounds: input.completedRounds,
-              dropAfterRounds: options.dropAfterRounds,
-              tieBreakerEnabled: options.tiebreakerEnabled,
-            ),
+      recalculation: recalculation,
     );
   }
 }

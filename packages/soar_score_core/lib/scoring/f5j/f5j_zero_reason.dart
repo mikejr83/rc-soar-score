@@ -1,7 +1,9 @@
+import '../recalculation/recalculation_view.dart';
+
 /// A reportable reason a flight scored zero.
 ///
 /// [code] matches the `zero_reason_code` of the profile's score fields.
-enum F5jZeroReason {
+enum F5jZeroReason implements RecalcZeroReason {
   /// The pilot restarted the motor.
   motorRestart('motor_restart'),
 
@@ -15,5 +17,6 @@ enum F5jZeroReason {
   const F5jZeroReason(this.code);
 
   /// The `zero_reason_code` of the profile's score fields.
+  @override
   final String code;
 }
