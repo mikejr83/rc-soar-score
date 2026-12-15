@@ -93,10 +93,22 @@ class PublicUpdateService {
       return null;
     }
     try {
-      return await _publication.publishAutomatically(
-        contestId,
-        clientMutationId: 'auto-$entryMutationId',
-      );
+      // A manual publish can win the revision race while this one builds
+      // (it may have read the data before the score was stored), so a
+      // failure that may pass rebuilds from the current data under the same
+      // key and tries once more, as a synced change does.
+      for (var attempt = 1; ; attempt++) {
+        try {
+          return await _publication.publishAutomatically(
+            contestId,
+            clientMutationId: 'auto-$entryMutationId',
+          );
+        } on ContestStateError {
+          rethrow;
+        } on Object {
+          if (attempt >= _syncPublishAttempts) rethrow;
+        }
+      }
     } on ContestStateError {
       // Already audited as refused by the publication service.
       rethrow;

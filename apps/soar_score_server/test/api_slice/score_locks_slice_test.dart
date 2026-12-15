@@ -913,6 +913,130 @@ void _tests(SliceBackend backend) {
       });
     });
 
+    group('Round completion with End of Round', () {
+      setUp(() => open(policy: 'EndOfRound', mode: 'RoundCompletion'));
+
+      Future<void> replayStaysInItsRound(Map<String, Object?> scope) async {
+        // Pilot 1's score is held by [scope] while the rest of round 1
+        // arrives; a publication exists before the unlock.
+        final group = slotOf(1, 1)['group'];
+        final mates = [
+          for (final p in [1, 2, 3, 4])
+            if (slotOf(1, p)['group'] == group) p,
+        ];
+        if (scope['scope'] == 'score') {
+          await completeRoundAround(scope);
+        } else {
+          for (final pilot in mates) {
+            await submit(pilot, 1);
+          }
+          await lock({'action': 'lock', ...scope});
+          for (final pilot in [1, 2, 3, 4].where((p) => !mates.contains(p))) {
+            await submit(pilot, 1);
+          }
+        }
+        final contest = await api.expectOk('GET', '/contests/$_contestId');
+        final published = await api.expectOk(
+          'POST',
+          '/contests/$_contestId/publication',
+          status: 201,
+          body: {
+            'client_mutation_id': 'publish-1',
+            'source_contest_revision': contest['revision'],
+          },
+        );
+        final publication = core.Id.parse(
+          published['publication_id']! as String,
+        );
+        Future<int> count() async =>
+            (await repository.publicationProjectionRepository
+                    .listForPublication(publication))
+                .length;
+        final before = await count();
+
+        final first = await lock({'action': 'unlock', ...scope});
+        expect(first.body['changed'], isTrue, reason: '${first.body}');
+        expect(await officialOf(1, 1), isNotNull);
+        expect(await count(), before + 1);
+        final afterUnlock = await count();
+
+        // One round 2 score: private, since round 2 is incomplete.
+        expect((await enter(slot(2, 0), mutation: 'r2-0')).status, 201);
+        expect(await count(), afterUnlock);
+
+        final replay = await lock({'action': 'unlock', ...scope});
+        expect(replay.status, 200, reason: '${replay.body}');
+        expect(replay.body['changed'], isFalse);
+        expect(await count(), afterUnlock, reason: 'replay writes nothing');
+        final public = await api.publicGet('/publications/$publication');
+        expect(
+          (public.body['scores']! as List).where(
+            (e) => (e as Map)['round'] == 2,
+          ),
+          isEmpty,
+        );
+
+        // Completing round 2 still publishes it.
+        for (var i = 1; i < 4; i++) {
+          await enter(slot(2, i), mutation: 'r2-$i');
+        }
+        expect(await count(), afterUnlock + 1);
+      }
+
+      test('a replayed score unlock stays out of a later round', () async {
+        await replayStaysInItsRound({
+          'scope': 'score',
+          'assignment_id': idOf(slotOf(1, 1)),
+        });
+      });
+
+      test('a replayed group unlock stays out of a later round', () async {
+        await replayStaysInItsRound({
+          'scope': 'group',
+          'round_id': rounds[0]['id'],
+          'group': slotOf(1, 1)['group'],
+        });
+      });
+
+      test('a replayed round unlock stays out of a later round', () async {
+        // A round lock refuses submissions too, so the round fills by
+        // director entry before the lock and only pilot 1's is held.
+        await submit(1, 1);
+        for (var i = 0; i < 4; i++) {
+          if (slot(1, i)['contest_participation_id'] != _participationId(1)) {
+            expect((await enter(slot(1, i), mutation: 'd-$i')).status, 201);
+          }
+        }
+        final scope = {'scope': 'round', 'round_id': rounds[0]['id']};
+        await lock({'action': 'lock', ...scope});
+        final contest = await api.expectOk('GET', '/contests/$_contestId');
+        final published = await api.expectOk(
+          'POST',
+          '/contests/$_contestId/publication',
+          status: 201,
+          body: {
+            'client_mutation_id': 'publish-1',
+            'source_contest_revision': contest['revision'],
+          },
+        );
+        final publication = core.Id.parse(
+          published['publication_id']! as String,
+        );
+        Future<int> count() async =>
+            (await repository.publicationProjectionRepository
+                    .listForPublication(publication))
+                .length;
+        await lock({'action': 'unlock', ...scope});
+        expect(await officialOf(1, 1), isNotNull);
+        final afterUnlock = await count();
+        expect((await enter(slot(2, 0), mutation: 'r2-0')).status, 201);
+        expect(await count(), afterUnlock);
+        final replay = await lock({'action': 'unlock', ...scope});
+        expect(replay.body['changed'], isFalse);
+        expect(await count(), afterUnlock);
+      });
+    });
+
     group('Manual', () {
       setUp(() => open(policy: 'Manual'));
 

@@ -14,6 +14,35 @@ import 'package:soar_score_core/soar_score_core.dart';
 
 final _logger = Logger('Scores');
 
+/// The placeholders an unlock covers: the slot, or the slots of the group or
+/// round.
+Future<List<Id>> _coveredPlaceholders(
+  Repository repository,
+  LockOutcome outcome,
+) async {
+  if (outcome.scope == LockScope.score) return [outcome.targetId];
+  final round = outcome.scope == LockScope.round
+      ? await repository.roundRepository.findById(outcome.targetId)
+      : await repository.roundRepository.findById(
+          (await repository.roundGroupRepository.findById(outcome.targetId))!
+              .roundId,
+        );
+  final assignments = [
+    for (final a
+        in await repository.matrixAssignmentRepository.listLiveForRound(
+          round!.id,
+        ))
+      if (outcome.group == null || a.group == outcome.group) a.id,
+  ];
+  return [
+    for (final p
+        in await repository.scorePlaceholderRepository.listForAssignments(
+          assignments,
+        ))
+      p.id,
+  ];
+}
+
 /// Whether the unlock may owe a public update: a score it covers was made
 /// official automatically after the target was last locked, which is what a
 /// lock holds back. An unlock of a target that was never locked, or that
@@ -43,31 +72,7 @@ Future<bool> _publicationBehind(
     }
   }
   if (lockedAt == null) return false;
-  final Iterable<Id> placeholders;
-  if (outcome.scope == LockScope.score) {
-    placeholders = [outcome.targetId];
-  } else {
-    final round = outcome.scope == LockScope.round
-        ? await repository.roundRepository.findById(outcome.targetId)
-        : await repository.roundRepository.findById(
-            (await repository.roundGroupRepository.findById(outcome.targetId))!
-                .roundId,
-          );
-    final assignments = [
-      for (final a
-          in await repository.matrixAssignmentRepository.listLiveForRound(
-            round!.id,
-          ))
-        if (outcome.group == null || a.group == outcome.group) a.id,
-    ];
-    placeholders = [
-      for (final p
-          in await repository.scorePlaceholderRepository.listForAssignments(
-            assignments,
-          ))
-        p.id,
-    ];
-  }
+  final placeholders = await _coveredPlaceholders(repository, outcome);
   final officials = await repository.officialScoreRepository
       .currentForPlaceholders(placeholders);
   return officials.values.any(
@@ -78,18 +83,22 @@ Future<bool> _publicationBehind(
 }
 
 /// The publish key of an unlock: the same for a repeat of a request that
-/// changed nothing since, new once an acceptance made scores official.
+/// changed nothing in the slots it covers, new once an acceptance made scores
+/// official there.
 Future<String> _unlockPublishKey(
   Repository repository,
   Id contestId,
   LockOutcome outcome,
 ) async {
+  // Only the covered slots count, so scoring elsewhere never makes a replay
+  // of this unlock look new.
   var progress = 0;
+  final covered = (await _coveredPlaceholders(repository, outcome)).toSet();
   for (final placeholder
       in await repository.scorePlaceholderRepository.listForContest(
         contestId,
       )) {
-    progress += placeholder.scoreRevision;
+    if (covered.contains(placeholder.id)) progress += placeholder.scoreRevision;
   }
   return 'unlock-${outcome.targetId.value}-${outcome.revision}-$progress';
 }
@@ -240,6 +249,7 @@ void addScoreRoutes(
       dryRun: body.dryRun,
       expected: body.expectedRevision,
     );
+    var warning = false;
     if (!lock && !outcome.dryRun) {
       // A submission held back by the lock may be due now: run the same
       // acceptance, recalculation and public update as after an entry. The
@@ -282,9 +292,15 @@ void addScoreRoutes(
           error,
           stackTrace,
         );
+        warning = true;
       }
     }
-    return jsonResponse(outcome.toJson());
+    return jsonResponse({
+      ...outcome.toJson(),
+      // The unlock is stored; the follow-up failed and a repeat of the same
+      // request runs it again.
+      if (warning) 'warning': 'follow_up_failed',
+    });
   });
 
   router.get('/contests/<id>/assignments/<assignmentId>/scores/history', (

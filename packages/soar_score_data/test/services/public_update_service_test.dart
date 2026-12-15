@@ -425,6 +425,59 @@ void _tests(Backend backend) {
       },
     );
 
+    test('an entry publish that loses the revision race rebuilds and '
+        'publishes once more', () async {
+      await useMode(core.PublicUpdateMode.automatic);
+      await publishFirst();
+      final racing = _RacingPublication(
+        repository,
+        clock: () => now,
+        race: () async {
+          // A manual refresh wins the revision while this publish builds.
+          await publishing.publish(
+            contestId,
+            actorId: actor,
+            authority: core.Authority.director,
+            clientMutationId: 'refresh-${mutations++}',
+            sourceContestRevision: (await repository.contestRepository.findById(
+              contestId,
+            ))!.revision,
+          );
+        },
+      );
+      final racingUpdates = PublicUpdateService(
+        repository,
+        publication: racing,
+        clock: () => now,
+      );
+      await ScoresService(repository, clock: () => now).enterOfficialScore(
+        contestId,
+        round1.first.assignmentId,
+        clientMutationId: 'race-entry',
+        baseScoreRevision: 0,
+        components: const {
+          'time_flown': 500,
+          'launch_height': 200,
+          'landing': 'points_50',
+        },
+        actorId: actor,
+        metadata: metadata('race'),
+      );
+      await results.recalculate(contestId);
+
+      final published = await racingUpdates.afterScoreEntry(
+        contestId,
+        assignmentId: round1.first.assignmentId,
+        entryMutationId: 'race-entry',
+      );
+
+      expect(racing.calls, 2);
+      expect(published!.created, isTrue);
+      expect(published.view.current!.scores, hasLength(1));
+      // First publish, the winning refresh, and the retry after it.
+      expect(await projections(), hasLength(3));
+    });
+
     test('a retried entry publishes once', () async {
       await useMode(core.PublicUpdateMode.automatic);
       await publishFirst();
@@ -632,4 +685,33 @@ class _FailingPublication extends PublicationService {
     core.Id contestId, {
     required String clientMutationId,
   }) => throw StateError('the database went away');
+}
+
+/// A publication service whose first automatic publish loses a race: [race]
+/// runs (a manual publish) and the call then fails as a stale revision does.
+class _RacingPublication extends PublicationService {
+  _RacingPublication(
+    super.repository, {
+    required this.race,
+    required DateTime Function() clock,
+  }) : super(clock: clock);
+
+  final Future<void> Function() race;
+  int calls = 0;
+
+  @override
+  Future<PublishResult?> publishAutomatically(
+    core.Id contestId, {
+    required String clientMutationId,
+  }) async {
+    calls++;
+    if (calls == 1) {
+      await race();
+      throw StateError('stale publication revision');
+    }
+    return super.publishAutomatically(
+      contestId,
+      clientMutationId: clientMutationId,
+    );
+  }
 }
