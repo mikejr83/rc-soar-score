@@ -30,6 +30,7 @@ import 'package:soar_score_api_handlers/handlers/public_publication_handlers.dar
 import 'package:soar_score_api_handlers/handlers/publication_handlers.dart';
 import 'package:soar_score_api_handlers/handlers/report_data_handlers.dart';
 import 'package:soar_score_api_handlers/handlers/results_handlers.dart';
+import 'package:soar_score_api_handlers/handlers/director_review_handlers.dart';
 import 'package:soar_score_api_handlers/handlers/scores_handlers.dart';
 import 'package:soar_score_api_handlers/handlers/sync_handlers.dart';
 import 'package:soar_score_api_handlers/handlers/teams_handlers.dart';
@@ -121,6 +122,12 @@ createHandlers(
     publishingEnabled: publishingEnabled,
     recalculation: recalculation,
     promotionIntents: promotionIntents,
+  );
+  addDirectorReviewRoutes(
+    router,
+    repository,
+    publishingEnabled: publishingEnabled,
+    recalculation: recalculation,
   );
   addResultsRoutes(router, repository);
   addReportDataRoutes(router, repository);

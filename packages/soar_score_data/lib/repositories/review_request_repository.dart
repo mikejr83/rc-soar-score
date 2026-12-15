@@ -91,6 +91,39 @@ class ReviewRequestRepository extends DriftRepository
   }
 
   @override
+  Future<core.ReviewRequest> recordDecision(
+    core.ReviewRequest review,
+    core.ScorePlaceholder placeholder, {
+    List<core.AuditEvent> audits = const [],
+    required core.MutationMetadata metadata,
+  }) {
+    if (placeholder.id != review.scorePlaceholderId ||
+        placeholder.contestId != review.contestId) {
+      throw ArgumentError('the placeholder is not the review\'s');
+    }
+    if (review.isOpen) {
+      throw ArgumentError('a decision closes the review');
+    }
+    final grouped = metadata.aggregateId == null
+        ? metadata.inAggregate(core.Id.create())
+        : metadata;
+    return unitOfWork.run((context) async {
+      final saved = await context.save(
+        review,
+        metadata: grouped.forPart(review.id.value),
+      );
+      await context.save(
+        placeholder,
+        metadata: grouped.forPart(placeholder.id.value),
+      );
+      for (final audit in audits) {
+        await _audits.append(audit);
+      }
+      return saved;
+    });
+  }
+
+  @override
   Future<core.ReviewRequest> save(
     core.ReviewRequest request, {
     required core.MutationMetadata metadata,
