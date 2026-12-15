@@ -17,6 +17,7 @@ import '../../models/sync/audit_event.dart';
 import '../../repositories/publication_pending_repository.dart';
 import '../../repositories/recorded_score.dart';
 import '../../repositories/repository.dart';
+import '../recalculation/recalculation_service.dart';
 import '../scores_service.dart';
 import 'publication_projection_builder.dart';
 import 'publication_service.dart';
@@ -60,6 +61,7 @@ class PublicUpdateService {
     this.repository, {
     PublicationService? publication,
     ScoresService? scores,
+    this.recalculation,
     DateTime Function()? clock,
     Id Function()? newId,
   }) : _publication = publication ?? PublicationService(repository),
@@ -68,6 +70,11 @@ class PublicUpdateService {
        _newId = newId ?? Id.create;
 
   final Repository repository;
+
+  /// Recalculates a contest's standings before [recoverAll] publishes it: a
+  /// crash between a score's commit and its recalculation leaves them stale,
+  /// and a stale projection is refused. Null leaves them as they are.
+  final RecalculationService? recalculation;
   final PublicationService _publication;
   final ScoresService _scores;
   final DateTime Function() _clock;
@@ -180,6 +187,10 @@ class PublicUpdateService {
         in await repository.publicationPendingRepository
             .contestsWithPending()) {
       try {
+        await recalculation?.recalculateAfterEntry(
+          contestId,
+          cause: 'startup recovery of a public update',
+        );
         if (await recoverPending(contestId, retryKey: 'startup') != null) {
           published++;
         }

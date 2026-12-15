@@ -15,8 +15,10 @@ class PendingPublication {
   /// The round the changed score is flown in.
   final Id roundId;
 
-  /// How many times the round was marked; a publish clears only the version
-  /// it read, so a change made while it built stays pending.
+  /// The generation of the mark: it grows with every mark of the round and
+  /// is never reused after the row is deleted, so it identifies one pending
+  /// state (a publish clears only the generation it read, and keys its
+  /// publication by it).
   final int version;
 
   final DateTime markedAt;

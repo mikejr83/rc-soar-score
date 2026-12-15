@@ -38,21 +38,31 @@ void _tests(Backend backend) {
 
       final marked = await store.listForContest(contestId);
       expect(marked, hasLength(1));
-      expect(marked.single.version, 1);
       expect(marked.single.markedAt, at);
       expect(await store.contestsWithPending(), [contestId]);
     });
 
     test('counts each mark of a round', () async {
       await store.markForPlaceholder(placeholderId, at);
+      final first = (await store.listForContest(contestId)).single;
       await store.markForPlaceholder(
         placeholderId,
         at.add(const Duration(minutes: 1)),
       );
 
       final marked = (await store.listForContest(contestId)).single;
-      expect(marked.version, 2);
+      expect(marked.version, greaterThan(first.version));
       expect(marked.markedAt, at.add(const Duration(minutes: 1)));
+    });
+
+    test('never reuses a generation after the row was cleared', () async {
+      await store.markForPlaceholder(placeholderId, at);
+      final first = await store.listForContest(contestId);
+      await store.clear(contestId, first);
+      // Marked again with the same score time: still another generation.
+      await store.markForPlaceholder(placeholderId, at);
+      final second = (await store.listForContest(contestId)).single;
+      expect(second.version, isNot(first.single.version));
     });
 
     test('marks nothing for a contest that was never published', () async {

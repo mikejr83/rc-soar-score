@@ -51,6 +51,9 @@ void _tests(SliceBackend backend) {
   late core.InvitationService service;
   // Whether the next automatic acceptance pass fails (one pass, then it works).
   var failAcceptancePass = false;
+  // Whether recalculations after a request do nothing (a crash between a
+  // score's commit and its recalculation).
+  var skipRecalculation = false;
   late Handler handler;
   late int matrixRevision;
   late List<Map<String, Object?>> rounds;
@@ -87,6 +90,7 @@ void _tests(SliceBackend backend) {
     api = await SliceClient.open(backend);
     repository = GatedRepository(api.database);
     failAcceptancePass = false;
+    skipRecalculation = false;
     service = core.InvitationService(
       repository,
       core.InvitationCodec.fromText(_secret),
@@ -96,8 +100,9 @@ void _tests(SliceBackend backend) {
       authMiddleware: fixedPrincipal(Principal(accountId: api.director)),
       invitationSecret: _secret,
       repository: repository,
-      recalculation: core.RecalculationService(
+      recalculation: _SkippableRecalculation(
         core.ResultsService(repository),
+        skip: () => skipRecalculation,
         officialize: (contestId) async {
           if (failAcceptancePass) {
             failAcceptancePass = false;
@@ -1105,15 +1110,22 @@ void _tests(SliceBackend backend) {
         entry.roundId.value,
     ];
 
-    Future<SliceResponse> enter(int round, int pilot) async {
+    Future<SliceResponse> enter(
+      int round,
+      int pilot, {
+      Map<String, Object?> components = _score,
+      String? mutation,
+      String? reason,
+    }) async {
       final slot = await placeholderOf(round, pilot);
       return api.send(
         'POST',
         '/contests/$_contestId/assignments/${slot.assignmentId.value}/scores',
         body: {
-          'client_mutation_id': 'dir-$round-$pilot',
+          'client_mutation_id': mutation ?? 'dir-$round-$pilot',
           'base_score_revision': slot.scoreRevision,
-          'components': _score,
+          'components': components,
+          'reason': ?reason,
         },
       );
     }
@@ -1268,6 +1280,59 @@ void _tests(SliceBackend backend) {
       expect(await projections(), published);
     });
 
+    test('a second correction of a round is published after the first '
+        'was recovered', () async {
+      final pending = await reviewedRound();
+      repository.failOnce(GatedOperation.publish);
+      expect((await decide(pending, 'approve')).status, 201);
+      expect((await decide(pending, 'approve')).status, 200);
+      expect(await pendingRounds(), isEmpty);
+
+      // The next correction in the same round starts a new pending state,
+      // never the key of the one that was published.
+      repository.failOnce(GatedOperation.publish);
+      final corrected = await enter(
+        1,
+        2,
+        components: {..._score, 'time_flown': 550},
+        mutation: 'correct-2',
+        reason: 'Timer misread',
+      );
+      expect(corrected.status, 201, reason: '${corrected.body}');
+      expect(await publicScores(), isNot(contains('"time_flown":550')));
+      expect(await pendingRounds(), hasLength(1));
+
+      expect((await decide(pending, 'approve')).status, 200);
+      expect(await publicScores(), contains('"time_flown":550'));
+      expect(await pendingRounds(), isEmpty);
+    });
+
+    test('is published at the start of the server after a crash before '
+        'the recalculation', () async {
+      final pending = await reviewedRound();
+      skipRecalculation = true;
+      // The decision's own publish is refused: the standings are stale.
+      expect((await decide(pending, 'approve')).status, 201);
+      skipRecalculation = false;
+      expect(await pendingRounds(), hasLength(1));
+
+      // The standings are stale: publishing alone is refused.
+      expect(
+        await core.PublicUpdateService(repository).recoverAll(),
+        0,
+        reason: 'a stale projection is not published',
+      );
+      expect(await publicScores(), isNot(contains('"time_flown":545')));
+
+      final published = await core.PublicUpdateService(
+        repository,
+        recalculation: core.RecalculationService.automatic(repository),
+      ).recoverAll();
+      expect(published, 1);
+      expect(await publicScores(), contains('"time_flown":545'));
+      expect(await pendingRounds(), isEmpty);
+    });
+
     test('keeps an incomplete round pending until it completes', () async {
       final pending = await reviewedRound();
       expect((await enter(2, 2)).status, 201);
@@ -1341,4 +1406,23 @@ void _tests(SliceBackend backend) {
       expect(answer.status, 404);
     });
   });
+}
+
+/// A recalculation service a test can switch off, as if the request died
+/// between a score's commit and its recalculation.
+class _SkippableRecalculation extends core.RecalculationService {
+  _SkippableRecalculation(
+    super.results, {
+    super.officialize,
+    required this.skip,
+  });
+
+  final bool Function() skip;
+
+  @override
+  Future<String?> recalculateAfterEntry(
+    core.Id contestId, {
+    String cause = 'a score entry',
+  }) async =>
+      skip() ? 'skipped' : super.recalculateAfterEntry(contestId, cause: cause);
 }

@@ -181,8 +181,11 @@ Future<void> _recoverOfficialization(SoarScoreDatabase database) async {
   // Then the public updates a run left pending (#1187): after the pass above,
   // so what it accepted is published with the rest.
   try {
-    final published = await PublicUpdateService(Repository(database))
-        .recoverAll();
+    final repository = Repository(database);
+    final published = await PublicUpdateService(
+      repository,
+      recalculation: RecalculationService.automatic(repository),
+    ).recoverAll();
     _logger.info('Pending public updates published for $published contests.');
   } on Object catch (error, stackTrace) {
     _logger.warning('Public update recovery failed', error, stackTrace);

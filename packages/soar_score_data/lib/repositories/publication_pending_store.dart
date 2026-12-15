@@ -27,16 +27,18 @@ class PublicationPendingStore implements core.PublicationPendingRepository {
         _db,
         'INSERT INTO publication_pending_updates '
         '(contest_id, round_id, version, marked_at) '
-        'SELECT h.contest_id, a.scheduled_round_id, 1, ? '
+        'SELECT h.contest_id, a.scheduled_round_id, ?, ? '
         'FROM score_placeholders h '
         'JOIN matrix_assignments a ON a.id = h.assignment_id '
         'JOIN publication_identities p ON p.contest_id = h.contest_id '
         'WHERE h.id = ? '
         'ON CONFLICT (contest_id, round_id) DO UPDATE SET '
-        'version = publication_pending_updates.version + 1, '
+        'version = CASE WHEN excluded.version > '
+        'publication_pending_updates.version THEN excluded.version '
+        'ELSE publication_pending_updates.version + 1 END, '
         'marked_at = excluded.marked_at',
       ),
-      [_iso(at), placeholderId.value],
+      [_generation(), _iso(at), placeholderId.value],
     );
   }
 
@@ -111,4 +113,10 @@ class PublicationPendingStore implements core.PublicationPendingRepository {
   );
 
   static String _iso(DateTime at) => at.toUtc().toIso8601String();
+
+  /// A new mark's generation: the current time in microseconds, so the generation of
+  /// a row deleted by a publish is never reached again by a later mark of the
+  /// same round (a repeated one would reuse the publication key of the
+  /// earlier state). A mark of an existing row goes past its generation.
+  static int _generation() => DateTime.now().toUtc().microsecondsSinceEpoch;
 }

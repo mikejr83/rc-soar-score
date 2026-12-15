@@ -19,7 +19,8 @@ class PublicationPendingUpdates extends Table {
   /// only leaves a stale entry that the next publish clears.
   TextColumn get roundId => text()();
 
-  /// How many times the round was marked; at least 1.
+  /// The generation of the latest mark (microseconds since the epoch, raised
+  /// by one for a mark in the same microsecond); never reused after a delete.
   IntColumn get version => integer()();
 
   /// When the round was last marked, UTC, ISO 8601 with milliseconds.
