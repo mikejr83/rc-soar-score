@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
 import 'package:logging/logging.dart';
 
 import '../../enums/audit_action.dart';
@@ -11,6 +14,7 @@ import '../../models/contest/contest.dart';
 import '../../models/id.dart';
 import '../../models/publication/publication_identity.dart';
 import '../../models/sync/audit_event.dart';
+import '../../repositories/publication_pending_repository.dart';
 import '../../repositories/recorded_score.dart';
 import '../../repositories/repository.dart';
 import '../scores_service.dart';
@@ -87,7 +91,9 @@ class PublicUpdateService {
     if (mode == null || mode == PublicUpdateMode.manual) return null;
     if (mode == PublicUpdateMode.roundCompletion &&
         !await _roundIsComplete(contestId, assignmentId)) {
-      return null;
+      // This round is not due, but an earlier score change in another round
+      // whose publish failed may be: the next write recovers it.
+      return recoverPending(contestId, retryKey: entryMutationId);
     }
     try {
       return await _publication.publishAutomatically(
@@ -101,6 +107,106 @@ class PublicUpdateService {
       await _auditFailure(contestId, identity.id, entryMutationId);
       rethrow;
     }
+  }
+
+  /// Publishes what the contest's pending marker says is behind: the rounds
+  /// whose official scores changed since the public projection last showed
+  /// them (the score write sets the marker, a successful publish clears it).
+  ///
+  /// This is the retry path of every automatic update (#1187): it needs no
+  /// round or score of its own, so a request that repeats, any later write
+  /// and the startup pass ([recoverAll]) all reach it. By the update mode:
+  /// Automatic publishes any pending round; RoundCompletion publishes once a
+  /// pending round is complete, or the contest is completed, and leaves the
+  /// rest marked; Manual never (the director's publish clears the marker).
+  ///
+  /// Returns the publish, or null when nothing is pending or the mode, the
+  /// contest's publication state or an incomplete round say not to. [retryKey]
+  /// names the request, for the audit of a failure; the publish key follows
+  /// the marked state, so a retry of the same state publishes once. A failed
+  /// publish is audited and thrown for the caller to log; the marker stays.
+  Future<PublishResult?> recoverPending(
+    Id contestId, {
+    String retryKey = 'recovery',
+  }) async {
+    final pending = await repository.publicationPendingRepository
+        .listForContest(contestId);
+    if (pending.isEmpty) return null;
+    final identity = await repository.publicationIdentityRepository
+        .findForContest(contestId);
+    if (identity == null) return null;
+    final mode = await _modeOf(contestId);
+    if (mode == null || mode == PublicUpdateMode.manual) return null;
+    if (mode == PublicUpdateMode.roundCompletion &&
+        !await _anyRoundDue(contestId, pending)) {
+      return null;
+    }
+    final state = sha1
+        .convert(
+          utf8.encode(
+            ([
+              for (final entry in pending)
+                '${entry.roundId.value}:${entry.version}',
+            ]..sort()).join(','),
+          ),
+        )
+        .toString()
+        .substring(0, 16);
+    try {
+      final result = await _publication.publishAutomatically(
+        contestId,
+        clientMutationId: 'auto-pending-${contestId.value}-$state',
+      );
+      // A repeat of a publish whose clearing failed finds its projection and
+      // stores nothing, so clear here too (a no-op after a stored publish).
+      if (result != null && !result.created) {
+        await repository.publicationPendingRepository.clear(contestId, pending);
+      }
+      return result;
+    } on ContestStateError {
+      rethrow;
+    } on Object {
+      await _auditFailure(contestId, identity.id, retryKey);
+      rethrow;
+    }
+  }
+
+  /// Recovers every contest that has a pending marker, for the server's
+  /// start (a request that died after its commit marked its rounds and never
+  /// published). A failure is logged and does not stop the others.
+  Future<int> recoverAll() async {
+    var published = 0;
+    for (final contestId
+        in await repository.publicationPendingRepository
+            .contestsWithPending()) {
+      try {
+        if (await recoverPending(contestId, retryKey: 'startup') != null) {
+          published++;
+        }
+      } on Object catch (error, stackTrace) {
+        _logger.warning(
+          'Recovering the public update of $contestId failed',
+          error,
+          stackTrace,
+        );
+      }
+    }
+    return published;
+  }
+
+  /// Whether a round of [pending] is complete, or the contest is completed
+  /// (the end of its last round).
+  Future<bool> _anyRoundDue(
+    Id contestId,
+    List<PendingPublication> pending,
+  ) async {
+    final contest = await repository.contestRepository.findById(contestId);
+    if (contest?.lifecycleState == LifecycleState.completed) return true;
+    final due = {for (final entry in pending) entry.roundId};
+    final scores = await _scores.list(contestId);
+    return scores.rounds.any(
+      (round) => due.contains(round.roundId) && round.isComplete,
+    );
   }
 
   /// Publishes after the contest was completed, so the public projection

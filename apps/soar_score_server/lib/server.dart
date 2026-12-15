@@ -163,8 +163,9 @@ Future<RunningServer> startServer(
 }
 
 /// Repeats the automatic officialization the last run may have left unfinished
-/// (see [ScoresService.recoverAutomaticOfficialization]). It runs beside the
-/// first requests and never fails the server.
+/// (see [ScoresService.recoverAutomaticOfficialization]) and the public
+/// updates it left pending ([PublicUpdateService.recoverAll]). It runs beside
+/// the first requests and never fails the server.
 Future<void> _recoverOfficialization(SoarScoreDatabase database) async {
   try {
     final changed = await ScoresService(Repository(database))
@@ -176,6 +177,15 @@ Future<void> _recoverOfficialization(SoarScoreDatabase database) async {
       error,
       stackTrace,
     );
+  }
+  // Then the public updates a run left pending (#1187): after the pass above,
+  // so what it accepted is published with the rest.
+  try {
+    final published = await PublicUpdateService(Repository(database))
+        .recoverAll();
+    _logger.info('Pending public updates published for $published contests.');
+  } on Object catch (error, stackTrace) {
+    _logger.warning('Public update recovery failed', error, stackTrace);
   }
 }
 

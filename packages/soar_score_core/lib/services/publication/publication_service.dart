@@ -1,3 +1,5 @@
+import 'package:logging/logging.dart';
+
 import '../../enums/audit_action.dart';
 import '../../enums/audit_outcome.dart';
 import '../../enums/authority.dart';
@@ -12,9 +14,12 @@ import '../../models/id.dart';
 import '../../models/publication/publication_identity.dart';
 import '../../models/shared/shared.dart';
 import '../../models/sync/audit_event.dart';
+import '../../repositories/publication_pending_repository.dart';
 import '../../repositories/repository.dart';
 import 'publication_projection_builder.dart';
 import 'publication_view.dart';
+
+final _logger = Logger('Publication');
 
 /// Publishes a contest and manages who can see the publication.
 ///
@@ -213,6 +218,10 @@ class PublicationService {
             existing.id,
           );
     final now = _clock();
+    // What is marked pending before the build is in the projection (it reads
+    // the same committed scores), so a successful publish clears exactly it;
+    // a score written while the build runs stays marked (#1187).
+    final pending = await _pendingBeforeBuild(contest.id);
     final built = await _guardBuild(
       () => _builder.build(
         contestId: contest.id,
@@ -253,10 +262,47 @@ class PublicationService {
         resultingRevision: built.projection.projectionRevision,
       ),
     );
+    await _clearPending(contest.id, pending);
     return PublishResult(
       view: PublicationView(identity: stored, current: built.projection),
       created: true,
     );
+  }
+
+  /// The rounds marked as having unpublished score changes, read before a
+  /// build. Best effort: the marker never blocks a publish.
+  Future<List<PendingPublication>> _pendingBeforeBuild(Id contestId) async {
+    try {
+      return await repository.publicationPendingRepository.listForContest(
+        contestId,
+      );
+    } on Object catch (error, stackTrace) {
+      _logger.warning(
+        'Could not read the pending public updates of $contestId',
+        error,
+        stackTrace,
+      );
+      return const [];
+    }
+  }
+
+  /// Clears what [seen] marked, now that a projection that shows it is
+  /// stored. A failure leaves the marker, so one more publish (which the
+  /// same retry key makes a no-op) clears it.
+  Future<void> _clearPending(
+    Id contestId,
+    List<PendingPublication> seen,
+  ) async {
+    if (seen.isEmpty) return;
+    try {
+      await repository.publicationPendingRepository.clear(contestId, seen);
+    } on Object catch (error, stackTrace) {
+      _logger.warning(
+        'Could not clear the pending public updates of $contestId',
+        error,
+        stackTrace,
+      );
+    }
   }
 
   /// Records a refused attempt, then throws [error].

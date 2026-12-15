@@ -1,5 +1,46 @@
+import 'dart:async';
+
 import 'package:soar_score_core/soar_score_core.dart' as core;
 import 'package:soar_score_data/soar_score_data.dart';
+
+/// The operations of [GatedRepository] that a test can fail or pause with
+/// [GatedRepository.failOnce] and [GatedRepository.pauseOnce].
+abstract final class GatedOperation {
+  /// The write of a publication (projection, identity, audit; one transaction).
+  static const publish = 'publish';
+
+  /// The write of an official score with its attempt and slot (a director's
+  /// entry or the approval of a review), before it is stored.
+  static const recordEntry = 'recordEntry';
+
+  /// The write of an official score that adopts a submission (promotion, the
+  /// automatic acceptance pass, a rejection that makes it official).
+  static const recordPromotion = 'recordPromotion';
+
+  /// A write of a score slot.
+  static const saveSlot = 'saveSlot';
+
+  /// The lookups of the standing official score of one or more slots.
+  static const currentOfficial = 'currentOfficial';
+
+  /// The listing of the slots of a contest.
+  static const listSlots = 'listSlots';
+}
+
+/// A pause set by [GatedRepository.pauseOnce]: the code under test stops at
+/// the operation until [release]; [reached] completes when it is there.
+class OperationPause {
+  final _reached = Completer<void>();
+  final _release = Completer<void>();
+
+  /// Completes when the operation has been reached and is held.
+  Future<void> get reached => _reached.future;
+
+  /// Lets the held operation go on.
+  void release() {
+    if (!_release.isCompleted) _release.complete();
+  }
+}
 
 /// A [Repository] whose invitation redemptions and link claims can be paused
 /// by a test, to place two requests exactly where a race would.
@@ -20,6 +61,49 @@ class GatedRepository extends Repository {
 
   /// Runs before a regeneration's conditional replacement is written.
   Future<void> Function()? beforeReplace;
+
+  final _once = <String, Future<void> Function()>{};
+
+  /// Makes the next [operation] (a [GatedOperation]) throw [error] instead
+  /// of running, once: the request that reaches it fails, the next one does
+  /// not.
+  void failOnce(String operation, [Object? error]) {
+    _once[operation] = () async =>
+        throw error ?? StateError('injected failure at $operation');
+  }
+
+  /// Holds the next [operation] (a [GatedOperation]) until the returned
+  /// pause is released, once, so a test can run another request in between.
+  OperationPause pauseOnce(String operation) {
+    final pause = OperationPause();
+    _once[operation] = () async {
+      pause._reached.complete();
+      await pause._release.future;
+    };
+    return pause;
+  }
+
+  /// Runs the one-shot hook of [operation], if a test set one.
+  Future<void> hit(String operation) async {
+    final hook = _once.remove(operation);
+    if (hook != null) await hook();
+  }
+
+  late final _official = _GatedOfficialScores(
+    super.officialScoreRepository,
+    this,
+  );
+  late final _slots = _GatedSlots(super.scorePlaceholderRepository, this);
+  late final _publisher = _GatedPublisher(super.publicationPublisher, this);
+
+  @override
+  core.OfficialScoreRepository get officialScoreRepository => _official;
+
+  @override
+  core.ScorePlaceholderRepository get scorePlaceholderRepository => _slots;
+
+  @override
+  core.PublicationPublisher get publicationPublisher => _publisher;
 
   late final _invitations = _GatedInvitations(super.invitationRepository, this);
   late final _links = _GatedLinks(super.participantAccountLinkRepository, this);
@@ -219,4 +303,152 @@ class _GatedLinks implements core.ParticipantAccountLinkRepository {
   @override
   Future<core.ParticipantAccountLink> save(core.ParticipantAccountLink link) =>
       _real.save(link);
+}
+
+class _GatedPublisher implements core.PublicationPublisher {
+  _GatedPublisher(this._real, this._gate);
+
+  final core.PublicationPublisher _real;
+  final GatedRepository _gate;
+
+  @override
+  Future<core.PublicationIdentity> publish({
+    required core.PublicationIdentity identity,
+    required Iterable<core.PublicationParticipant> participants,
+    required core.PublicationProjection projection,
+    required core.AuditEvent attempt,
+  }) async {
+    await _gate.hit(GatedOperation.publish);
+    return _real.publish(
+      identity: identity,
+      participants: participants,
+      projection: projection,
+      attempt: attempt,
+    );
+  }
+}
+
+class _GatedSlots implements core.ScorePlaceholderRepository {
+  _GatedSlots(this._real, this._gate);
+
+  final core.ScorePlaceholderRepository _real;
+  final GatedRepository _gate;
+
+  @override
+  Future<core.ScorePlaceholder?> findById(core.Id id) => _real.findById(id);
+
+  @override
+  Future<core.ScorePlaceholder?> findForAssignment(core.Id assignmentId) =>
+      _real.findForAssignment(assignmentId);
+
+  @override
+  Future<core.ScorePlaceholder?> findForAssignmentForUpdate(
+    core.Id assignmentId,
+  ) => _real.findForAssignmentForUpdate(assignmentId);
+
+  @override
+  Future<List<core.ScorePlaceholder>> listForContest(core.Id contestId) async {
+    await _gate.hit(GatedOperation.listSlots);
+    return _real.listForContest(contestId);
+  }
+
+  @override
+  Future<List<core.ScorePlaceholder>> listForParticipation(
+    core.Id contestParticipationId,
+  ) => _real.listForParticipation(contestParticipationId);
+
+  @override
+  Future<List<core.ScorePlaceholder>> listForAssignments(
+    Iterable<core.Id> assignmentIds,
+  ) => _real.listForAssignments(assignmentIds);
+
+  @override
+  Future<core.ScorePlaceholder> save(
+    core.ScorePlaceholder placeholder, {
+    required core.MutationMetadata metadata,
+  }) async {
+    await _gate.hit(GatedOperation.saveSlot);
+    return _real.save(placeholder, metadata: metadata);
+  }
+
+  @override
+  Future<bool> delete(core.Id id, {required core.MutationMetadata metadata}) =>
+      _real.delete(id, metadata: metadata);
+}
+
+class _GatedOfficialScores implements core.OfficialScoreRepository {
+  _GatedOfficialScores(this._real, this._gate);
+
+  final core.OfficialScoreRepository _real;
+  final GatedRepository _gate;
+
+  @override
+  Future<core.OfficialScore?> findById(core.Id id) => _real.findById(id);
+
+  @override
+  Future<T> withContestGate<T>(core.Id contestId, Future<T> Function() body) =>
+      _real.withContestGate(contestId, body);
+
+  @override
+  Future<List<core.OfficialScore>> listForPlaceholder(
+    core.Id scorePlaceholderId,
+  ) => _real.listForPlaceholder(scorePlaceholderId);
+
+  @override
+  Future<core.OfficialScore?> currentForPlaceholder(
+    core.Id scorePlaceholderId,
+  ) async {
+    await _gate.hit(GatedOperation.currentOfficial);
+    return _real.currentForPlaceholder(scorePlaceholderId);
+  }
+
+  @override
+  Future<Map<core.Id, core.OfficialScore>> currentForPlaceholders(
+    Iterable<core.Id> scorePlaceholderIds,
+  ) async {
+    await _gate.hit(GatedOperation.currentOfficial);
+    return _real.currentForPlaceholders(scorePlaceholderIds);
+  }
+
+  @override
+  Future<Map<core.Id, DateTime>> latestSetAtForContests(
+    Iterable<core.Id> contestIds,
+  ) => _real.latestSetAtForContests(contestIds);
+
+  @override
+  Future<core.OfficialScore> append(
+    core.OfficialScore score, {
+    required core.MutationMetadata metadata,
+  }) => _real.append(score, metadata: metadata);
+
+  @override
+  Future<core.OfficialScore> recordOfficial(
+    core.OfficialScore score,
+    core.ScorePlaceholder placeholder, {
+    required core.MutationMetadata metadata,
+  }) => _real.recordOfficial(score, placeholder, metadata: metadata);
+
+  @override
+  Future<core.PromotedScore> recordPromotion(
+    core.PromotedScore promotion, {
+    required core.MutationMetadata metadata,
+  }) async {
+    await _gate.hit(GatedOperation.recordPromotion);
+    return _real.recordPromotion(promotion, metadata: metadata);
+  }
+
+  @override
+  Future<core.RecordedScore> recordEntry(
+    core.RecordedScore entry, {
+    required core.MutationMetadata metadata,
+  }) async {
+    await _gate.hit(GatedOperation.recordEntry);
+    return _real.recordEntry(entry, metadata: metadata);
+  }
+
+  @override
+  Future<List<core.RecordedScore>> recordEntries(
+    List<core.RecordedScore> entries, {
+    required core.MutationMetadata metadata,
+  }) => _real.recordEntries(entries, metadata: metadata);
 }

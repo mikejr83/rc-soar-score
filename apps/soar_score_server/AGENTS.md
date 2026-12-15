@@ -48,3 +48,9 @@ Thin executable that wires dependencies, starts the shelf_io server, and exposes
 ## Email
 
 Invitation email sends the HTML and plain-text templates in `email/` (see `email/README-email-template.md`). They are read at startup from `email/` beside `lib/` (beside `bin/` in the container image); keep the Dockerfile copy in step when adding templates.
+
+## Pending public updates and test seams (#1187)
+
+A score that becomes official marks its round in `publication_pending_updates` (service-only), in the transaction that writes it (`OfficialScoreRepository.recordEntry`/`recordPromotion`), when the contest has a publication. A publish deletes the rows it read before building. `PublicUpdateService.recoverPending` publishes what the update mode allows (RoundCompletion: a pending round that is complete, or a completed contest; Manual: never); the review decision route, an entry in an incomplete round and `recoverAll` at server start call it, so a failed automatic publish needs no new score. A route that makes scores official needs no publish logic of its own beyond calling it.
+
+Slice tests inject faults with `GatedRepository.failOnce`/`pauseOnce` (`GatedOperation.publish`, `recordEntry`, `recordPromotion`, `saveSlot`, `currentOfficial`, `listSlots`), pass it as `createServerHandler(repository:)`, make it the client's stack with `SliceClient.useHandler`, and fail only the automatic acceptance pass with a `RecalculationService(officialize: ...)` passed as `recalculation:` (see `director_review_decision_slice_test.dart`).
