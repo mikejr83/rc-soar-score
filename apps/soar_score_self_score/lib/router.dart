@@ -10,6 +10,7 @@ import 'pages/home_page.dart';
 import 'pages/invitation_page.dart';
 import 'pages/pilot_overview_page.dart';
 import 'pages/results_page.dart';
+import 'pages/review_page.dart';
 import 'pages/score_entry_page.dart';
 import 'pages/team_page.dart';
 import 'session/guest_session_scope.dart';
@@ -50,6 +51,16 @@ String scoreEntryPath(
   String roundId, {
   int? flight,
 }) => '${_roundPath(contestId, pilotId, roundId)}${_flightQuery(flight)}';
+
+/// The review request page of a flight (#1174): the form that asks the
+/// director to review the stored score, or the request already sent.
+String reviewPath(
+  String contestId,
+  String pilotId,
+  String roundId, {
+  int? flight,
+}) =>
+    '${_roundPath(contestId, pilotId, roundId)}/review${_flightQuery(flight)}';
 
 /// Group results for a round. Not in the spec's route table; the spec shows
 /// them under score entry, and this gives them an address. A round with a
@@ -158,6 +169,18 @@ final router = GoRouter(
                 pilotId: state.pathParameters['pilotId']!,
               ),
               routes: [
+                GoRoute(
+                  path: 'rounds/:roundId/review',
+                  // Beside the round's page, not under it: the entry page
+                  // must not stay in the stack under the review, or it would
+                  // keep the review card it read before the request.
+                  builder: (context, state) => ReviewPage(
+                    contestId: state.pathParameters['contestId']!,
+                    pilotId: state.pathParameters['pilotId']!,
+                    roundId: state.pathParameters['roundId']!,
+                    flight: _flightOf(state),
+                  ),
+                ),
                 GoRoute(
                   path: 'rounds/:roundId',
                   builder: (context, state) => ScoreEntryPage(

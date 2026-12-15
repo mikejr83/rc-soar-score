@@ -1,0 +1,622 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../data/score_changes.dart';
+import '../../data/self_score_repository.dart';
+import '../../data/self_score_scope.dart';
+import '../../l10n/app_localizations.dart';
+import '../../models/entry_context.dart';
+import '../../models/landing_result.dart';
+import '../../models/score_review.dart';
+import '../../router.dart';
+import '../../services/f5j_values.dart';
+import '../../services/flight_time_input.dart';
+import '../../session/guest_session_scope.dart';
+import '../entry/changed_label.dart';
+import '../entry/entry_number_field.dart';
+import '../entry/entry_toggle_row.dart';
+import '../landing_control.dart';
+import 'review_status_card.dart';
+
+/// The review request of one flight (#1174): the score's form prefilled with
+/// the stored values, where the pilot (or a helper) changes what looks wrong
+/// and sends it to the director.
+///
+/// It has four looks. With no request and a review available it is editable,
+/// and Send stays off until a value differs from the score as entered. With an
+/// open request it is read-only with a marker on each value that differs, and
+/// says the score is under review. A decided request shows the decision, the
+/// director's message when it was rejected, and the values asked for. With no
+/// request and none available it says why and shows the score.
+class ReviewForm extends StatefulWidget {
+  const ReviewForm({
+    required this.contestId,
+    required this.pilotId,
+    required this.data,
+    required this.review,
+    required this.onReload,
+    super.key,
+  });
+
+  final String contestId;
+  final String pilotId;
+  final EntryContext data;
+  final ScoreReview review;
+
+  /// Loads the page's data again, after a refusal that says the score or its
+  /// review changed.
+  final VoidCallback onReload;
+
+  @override
+  State<ReviewForm> createState() => _ReviewFormState();
+}
+
+enum _Phase { editing, sending, queued, sent }
+
+class _ReviewFormState extends State<ReviewForm> {
+  final _time = TextEditingController();
+  final _height = TextEditingController();
+  final _penalty = TextEditingController(text: '0');
+  final _message = TextEditingController();
+
+  LandingResult? _landing;
+  bool _lateLanding = false;
+  bool _motorRestart = false;
+  bool _outOfBounds = false;
+  bool _noAltitude = false;
+
+  _Phase _phase = _Phase.editing;
+
+  /// The id of the send in flight; a retry reuses it so the server never
+  /// stores the request twice.
+  String? _mutationId;
+  Timer? _retryTimer;
+
+  /// The request the server holds: the one the page loaded, or the one this
+  /// page just sent.
+  ScoreReviewRequest? _request;
+
+  /// Why the last send was refused, and whether looking again can help.
+  String? _refusal;
+  bool _refusalNeedsReload = false;
+
+  /// The score as entered, in the form's terms.
+  late final F5jValues _baseline;
+  final _bannerKey = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    _baseline = F5jValues.fromComponents(widget.review.components);
+    _request = widget.review.request;
+    final onView = _request;
+    // The form starts from the score as entered; a request on view shows its
+    // own values and note instead.
+    if (onView != null && !_editable) {
+      _load(F5jValues.fromComponents(onView.components));
+      _message.text = onView.message ?? '';
+    } else {
+      _load(_baseline);
+    }
+  }
+
+  /// Whether the pilot can write a request now: a review is available and none
+  /// is open or just sent.
+  bool get _editable =>
+      widget.review.available &&
+      !(_request?.isOpen ?? false) &&
+      _phase != _Phase.sent;
+
+  void _load(F5jValues values) {
+    final seconds = values.seconds;
+    _time.text = seconds == null ? '' : FlightTimeInput.typed(seconds);
+    _height.text = values.height == null ? '' : '${values.height}';
+    _penalty.text = '${values.penalty}';
+    _lateLanding = values.lateLanding;
+    _motorRestart = values.motorRestart && widget.data.allowsMotorRestart;
+    _outOfBounds = values.outOfBounds;
+    _noAltitude = values.noAltitude;
+    _landing = [
+      for (final option in widget.data.landingTable)
+        if (option.id == values.landingId) option,
+    ].firstOrNull;
+  }
+
+  @override
+  void dispose() {
+    _retryTimer?.cancel();
+    _time.dispose();
+    _height.dispose();
+    _penalty.dispose();
+    _message.dispose();
+    super.dispose();
+  }
+
+  bool get _zeroed => _outOfBounds || _motorRestart || _noAltitude;
+  FlightTimeInput get _timeInput => FlightTimeInput.parse(_time.text);
+  int? get _heightValue => int.tryParse(_height.text.trim());
+  int? get _penaltyValue => int.tryParse(_penalty.text.trim());
+
+  String? get _heightError {
+    if (_zeroed || _height.text.trim().isEmpty) return null;
+    final value = _heightValue;
+    return value == null || value <= 0
+        ? 'Enter whole metres above zero.'
+        : null;
+  }
+
+  String? get _penaltyError =>
+      _penalty.text.trim().isNotEmpty && (_penaltyValue ?? -1) < 0
+      ? 'Enter whole points, zero or more.'
+      : null;
+
+  /// What the form holds now.
+  F5jValues get _values => F5jValues(
+    seconds: _timeInput.seconds,
+    height: _heightValue,
+    landingId: _landing?.id,
+    lateLanding: _lateLanding,
+    motorRestart: _motorRestart,
+    outOfBounds: _outOfBounds,
+    noAltitude: _noAltitude,
+    penalty: _penaltyValue ?? 0,
+  );
+
+  /// The values the markers compare with the score as entered: the form's
+  /// while editing, the request's when read-only.
+  F5jValues get _shown => _editable
+      ? _values
+      : F5jValues.fromComponents(
+          _request?.components ?? widget.review.components,
+        );
+
+  bool get _hasChange => !mapEquals(_values.components, _baseline.components);
+
+  bool get _valid {
+    if (_penaltyValue == null || _penaltyError != null) return false;
+    if (_zeroed) return true;
+    if (!_timeInput.isValid) return false;
+    if ((_heightValue ?? 0) <= 0) return false;
+    return _lateLanding || _landing != null;
+  }
+
+  bool get _canSend =>
+      _editable && _phase == _Phase.editing && _hasChange && _valid;
+
+  /// Markers show where the request differs from the score as entered. A
+  /// request that was approved has become the score, so it has none.
+  bool get _showMarkers => switch (_request?.status) {
+    null => _editable,
+    ReviewStatus.open || ReviewStatus.rejected => true,
+    ReviewStatus.approved || ReviewStatus.superseded => _editable,
+  };
+
+  void _update(VoidCallback change) => setState(() {
+    _refusal = null;
+    change();
+  });
+
+  void _setZeroing({bool? outOfBounds, bool? motorRestart, bool? noAltitude}) {
+    _update(() {
+      _outOfBounds = outOfBounds ?? _outOfBounds;
+      _motorRestart = motorRestart ?? _motorRestart;
+      _noAltitude = noAltitude ?? _noAltitude;
+      if (_zeroed) {
+        _time.clear();
+        _height.clear();
+        _landing = null;
+      }
+    });
+  }
+
+  void _submit() {
+    if (!_canSend) return;
+    _mutationId = newReviewMutationId(widget.pilotId, widget.data.round);
+    setState(() {
+      _refusal = null;
+      _phase = _Phase.sending;
+    });
+    _send();
+  }
+
+  /// The proposal being sent, frozen at the first attempt so a retry sends the
+  /// same values under the same id.
+  Map<String, Object?>? _sending;
+  String? _sendingMessage;
+
+  Future<void> _send() async {
+    final id = _mutationId;
+    if (id == null) return;
+    _retryTimer?.cancel();
+    final sessions = context.guestSessions;
+    final repository = context.repository;
+    final components = _sending ??= _values.components;
+    final message = _sendingMessage ??= _message.text.trim().isEmpty
+        ? null
+        : _message.text.trim();
+    try {
+      final result = await repository.requestReview(
+        ReviewSubmission(
+          contestId: widget.contestId,
+          pilotId: widget.pilotId,
+          round: widget.data.round,
+          flight: widget.data.flight,
+          clientMutationId: id,
+          baseScoreRevision: widget.review.scoreRevision,
+          components: components,
+          message: message,
+        ),
+      );
+      if (!mounted) return;
+      switch (result) {
+        case ReviewAccepted(:final request):
+          scoreChanges.value++;
+          setState(() {
+            _phase = _Phase.sent;
+            _request = request;
+            _mutationId = null;
+            _sending = null;
+            _sendingMessage = null;
+          });
+          _scrollToBanner();
+        case ReviewRefused(:final code):
+          if (code == 'session_invalid') {
+            sessions.clear();
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) context.go(homePath);
+            });
+          }
+          setState(() {
+            _phase = _Phase.editing;
+            _mutationId = null;
+            _sending = null;
+            _sendingMessage = null;
+            _refusal = _refusalText(code);
+            _refusalNeedsReload = _reloadHelps(code);
+          });
+          _scrollToBanner();
+      }
+    } on SelfScoreOfflineException {
+      if (!mounted) return;
+      setState(() => _phase = _Phase.queued);
+      _scrollToBanner();
+      _retryTimer = Timer(const Duration(seconds: 10), () {
+        if (mounted && _phase == _Phase.queued) {
+          setState(() => _phase = _Phase.sending);
+          _send();
+        }
+      });
+    } on SelfScoreLoadException catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _phase = _Phase.editing;
+        _mutationId = null;
+        _sending = null;
+        _sendingMessage = null;
+        _refusal = error.message;
+        _refusalNeedsReload = false;
+      });
+      _scrollToBanner();
+    }
+  }
+
+  void _scrollToBanner() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = _bannerKey.currentContext;
+      if (!mounted || target == null || !target.mounted) return;
+      Scrollable.ensureVisible(
+        target,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 200),
+      );
+    });
+  }
+
+  /// Codes after which the score or its review is no longer what the page
+  /// showed, so loading them again is the next step.
+  static bool _reloadHelps(String code) => const {
+    'score_changed',
+    'review_already_open',
+    'review_closed',
+    'score_locked',
+    'group_locked',
+    'round_locked',
+    'contest_locked',
+    'review_requests_disabled',
+  }.contains(code);
+
+  String _refusalText(String code) {
+    final l10n = AppLocalizations.of(context);
+    return switch (code) {
+      'review_requests_disabled' => l10n.reviewRefusedDisabled,
+      'review_already_open' => l10n.reviewRefusedOpen,
+      'review_closed' => l10n.reviewRefusedClosed,
+      'score_locked' ||
+      'group_locked' ||
+      'round_locked' ||
+      'contest_locked' => l10n.reviewRefusedLocked,
+      'score_changed' => l10n.reviewRefusedChanged,
+      'no_change' => l10n.reviewRefusedNoChange,
+      'validation_failed' => l10n.reviewRefusedValidation,
+      'scoring_closed' => l10n.reviewRefusedClosedScoring,
+      'session_invalid' => l10n.reviewRefusedSession,
+      _ => l10n.reviewRefusedOther,
+    };
+  }
+
+  String _unavailableText(AppLocalizations l10n) =>
+      switch (widget.review.unavailable) {
+        ReviewUnavailable.disabled => l10n.reviewRefusedDisabled,
+        ReviewUnavailable.locked => l10n.reviewRefusedLocked,
+        ReviewUnavailable.closed => l10n.reviewRefusedClosed,
+        _ => l10n.reviewUnavailableNotice,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context);
+    final editable = _editable && _phase == _Phase.editing;
+    final shown = _shown;
+    final baseline = _baseline;
+    bool changed(bool Function(F5jValues a, F5jValues b) differs) =>
+        _showMarkers && differs(shown, baseline);
+    final timeSeconds = _timeInput.seconds;
+    final request = _request;
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        if (request != null)
+          ReviewStatusCard(key: _bannerKey, request: request)
+        else if (!widget.review.available)
+          ReviewNoticeCard(text: _unavailableText(l10n)),
+        if (request != null || !widget.review.available)
+          const SizedBox(height: 16),
+        if (_editable) ...[
+          Text(l10n.reviewFormIntro, style: theme.textTheme.bodyMedium),
+          const SizedBox(height: 16),
+        ],
+        if (_refusal case final text?) ...[
+          Semantics(
+            liveRegion: true,
+            child: Card(
+              color: scheme.errorContainer,
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.error_outline,
+                          color: scheme.onErrorContainer,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            text,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: scheme.onErrorContainer,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (_refusalNeedsReload) ...[
+                      const SizedBox(height: 8),
+                      TextButton(
+                        onPressed: widget.onReload,
+                        child: Text(l10n.reviewReload),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
+        if (_phase == _Phase.queued) ...[
+          Semantics(
+            key: _bannerKey,
+            liveRegion: true,
+            child: Card(
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.reviewQueuedTitle,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      l10n.reviewQueuedBody,
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: 10),
+                    OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(48),
+                      ),
+                      onPressed: () {
+                        setState(() => _phase = _Phase.sending);
+                        _send();
+                      },
+                      child: Text(l10n.reviewRetryNow),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
+        EntryNumberField(
+          label: 'Time flown',
+          controller: _time,
+          enabled: editable && !_zeroed,
+          allowDecimal: true,
+          changed: changed((a, b) => a.seconds != b.seconds),
+          onChanged: (_) => _update(() {}),
+          errorText: editable ? _timeInput.error : null,
+          hint: timeSeconds == null
+              ? 'Type 630 for 6:30. Type 630.4 for 6:30.4.'
+              : 'Reads as ${FlightTimeInput.format(timeSeconds)}.',
+        ),
+        const SizedBox(height: 18),
+        EntryNumberField(
+          label: 'Launch height (m)',
+          controller: _height,
+          enabled: editable && !_zeroed,
+          changed: changed((a, b) => a.height != b.height),
+          onChanged: (_) => _update(() {}),
+          errorText: editable ? _heightError : null,
+          hint: _zeroed
+              ? 'The flight scores zero, so no height is needed.'
+              : 'Whole metres. Zero is not valid.',
+        ),
+        const SizedBox(height: 18),
+        ChangedLabel(
+          label: 'Landing',
+          changed: changed((a, b) => a.landingId != b.landingId),
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 6),
+        LandingControl(
+          table: widget.data.landingTable,
+          selected: _landing,
+          disabledReason: !editable
+              ? (_phase == _Phase.editing ? '' : 'Waiting to send.')
+              : _zeroed
+              ? 'The flight scores zero, so landing is not scored.'
+              : _lateLanding
+              ? 'Late landing is on, so landing is cleared.'
+              : null,
+          onChanged: (value) => _update(() => _landing = value),
+        ),
+        const SizedBox(height: 18),
+        EntryToggleRow(
+          label: 'Late landing',
+          changed: changed((a, b) => a.lateLanding != b.lateLanding),
+          value: _lateLanding,
+          onChanged: editable && !_zeroed
+              ? (value) => _update(() {
+                  _lateLanding = value;
+                  if (value) _landing = null;
+                })
+              : null,
+        ),
+        if (widget.data.allowsMotorRestart)
+          EntryToggleRow(
+            label: 'Motor restart',
+            hint: 'Time, height and landing are zeroed.',
+            changed: changed((a, b) => a.motorRestart != b.motorRestart),
+            value: _motorRestart,
+            onChanged: editable
+                ? (value) => _setZeroing(motorRestart: value)
+                : null,
+          ),
+        EntryToggleRow(
+          label: 'Out of bounds',
+          hint: 'Landed more than 75 m from the marker.',
+          changed: changed((a, b) => a.outOfBounds != b.outOfBounds),
+          value: _outOfBounds,
+          onChanged: editable
+              ? (value) => _setZeroing(outOfBounds: value)
+              : null,
+        ),
+        EntryToggleRow(
+          label: 'No altitude recorded',
+          hint: 'Time, height and landing are zeroed.',
+          changed: changed((a, b) => a.noAltitude != b.noAltitude),
+          value: _noAltitude,
+          onChanged: editable
+              ? (value) => _setZeroing(noAltitude: value)
+              : null,
+        ),
+        const SizedBox(height: 18),
+        EntryNumberField(
+          label: 'Flight penalty (points)',
+          controller: _penalty,
+          enabled: editable,
+          changed: changed((a, b) => a.penalty != b.penalty),
+          onChanged: (_) => _update(() {}),
+          errorText: editable ? _penaltyError : null,
+          hint:
+              'For an infraction on this flight, such as flying outside '
+              'your group. Dropped if this round is dropped.',
+        ),
+        const SizedBox(height: 18),
+        if (_editable || (request?.message?.isNotEmpty ?? false)) ...[
+          Text(
+            l10n.reviewMessageLabel,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 6),
+          TextField(
+            controller: _message,
+            enabled: editable,
+            maxLength: 500,
+            maxLines: 4,
+            minLines: 2,
+            decoration: InputDecoration(
+              hintText: l10n.reviewMessageHint,
+              border: const OutlineInputBorder(),
+            ),
+            onChanged: (_) => _update(() {}),
+          ),
+          const SizedBox(height: 12),
+        ],
+        if (_editable) ...[
+          FilledButton(
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(56),
+              textStyle: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            onPressed: _canSend ? _submit : null,
+            child: Text(
+              _phase == _Phase.editing ? l10n.reviewSubmit : l10n.reviewSending,
+            ),
+          ),
+          if (!_hasChange) ...[
+            const SizedBox(height: 8),
+            Text(
+              l10n.reviewNoChangeHint,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ],
+      ],
+    );
+  }
+}
+
+final _random = Random();
+
+/// A fresh id for one review request attempt. The random bound is a literal:
+/// `1 << 32` is 0 in a browser build.
+@visibleForTesting
+String newReviewMutationId(String pilotId, int round, {Random? random}) =>
+    'review-$pilotId-$round-${DateTime.now().microsecondsSinceEpoch}-'
+    '${(random ?? _random).nextInt(0x100000000)}';

@@ -871,4 +871,164 @@ class AppLocalizationsEn extends AppLocalizations {
   String teamEnterScoreFor(String flight) {
     return 'Enter score for $flight';
   }
+
+  @override
+  String get reviewRequestAction => 'Request review';
+
+  @override
+  String get reviewViewAction => 'View review request';
+
+  @override
+  String get reviewSectionTitle => 'Review';
+
+  @override
+  String get reviewSectionIntro =>
+      'If something in this score looks wrong, you can ask the contest director to review it. Your score stays as entered until the director decides.';
+
+  @override
+  String get reviewPageTitle => 'Request a review';
+
+  @override
+  String get reviewBackToScore => 'Back to the score';
+
+  @override
+  String get reviewFormIntro =>
+      'The form starts from the score as entered. Change the values you think are wrong, and add a note for the director. Send is available once a value changes.';
+
+  @override
+  String get reviewMessageLabel => 'Message to the director (optional)';
+
+  @override
+  String get reviewMessageHint =>
+      'Say what you think is wrong. At most 500 characters.';
+
+  @override
+  String get reviewSubmit => 'Send review request';
+
+  @override
+  String get reviewSending => 'Sending your request';
+
+  @override
+  String get reviewNoChangeHint => 'Change a value to send a request.';
+
+  @override
+  String get reviewQueuedTitle => 'Not sent yet';
+
+  @override
+  String get reviewQueuedBody =>
+      'Your request is waiting on this page and has not reached the director. It will send again when the connection is back. Keep this page open, or try now.';
+
+  @override
+  String get reviewRetryNow => 'Try again now';
+
+  @override
+  String get reviewChangedMarker => 'Changed';
+
+  @override
+  String reviewChangedSemantics(String label) {
+    return '$label, changed';
+  }
+
+  @override
+  String get reviewPendingTitle => 'Review requested';
+
+  @override
+  String get reviewPendingBody =>
+      'The director has not decided yet. Your score stays as entered until then, and the values below are what was asked for.';
+
+  @override
+  String reviewRequestedBy(String by) {
+    String _temp0 = intl.Intl.selectLogic(by, {
+      'helper': 'Requested by a helper',
+      'other': 'Requested by the pilot',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String reviewYourMessage(String message) {
+    return 'Message: $message';
+  }
+
+  @override
+  String get reviewApprovedTitle => 'Review approved';
+
+  @override
+  String get reviewApprovedBody =>
+      'The director accepted the new values. They are now the official score.';
+
+  @override
+  String get reviewRejectedTitle => 'Review rejected';
+
+  @override
+  String get reviewRejectedBody => 'The director kept the score as it was.';
+
+  @override
+  String reviewDirectorMessage(String message) {
+    return 'Message from the director: $message';
+  }
+
+  @override
+  String get reviewSupersededTitle => 'Review closed';
+
+  @override
+  String get reviewSupersededBody =>
+      'The director settled this score another way, so the request was closed.';
+
+  @override
+  String get reviewValuesTitle => 'Values asked for';
+
+  @override
+  String get reviewRefusedDisabled =>
+      'The contest director does not take review requests in this contest.';
+
+  @override
+  String get reviewRefusedOpen =>
+      'A review of this score is already waiting for the director.';
+
+  @override
+  String get reviewRefusedClosed =>
+      'The director already decided this score, so it cannot be reviewed.';
+
+  @override
+  String get reviewRefusedLocked =>
+      'This score is locked. Ask your contest director.';
+
+  @override
+  String get reviewRefusedChanged =>
+      'The score changed since you opened this page. Go back to the score and look at it again.';
+
+  @override
+  String get reviewRefusedNoChange =>
+      'Nothing is different from the score as entered. Change a value first.';
+
+  @override
+  String get reviewRefusedValidation =>
+      'Check your values. The request was not sent.';
+
+  @override
+  String get reviewRefusedClosedScoring =>
+      'Scoring is closed for this flight. Ask your contest director.';
+
+  @override
+  String get reviewRefusedSession =>
+      'Your session has ended. Open your invitation link again.';
+
+  @override
+  String get reviewRefusedOther =>
+      'The request was not accepted. Ask your contest director.';
+
+  @override
+  String get reviewUnavailableNotice =>
+      'A review cannot be requested for this flight now.';
+
+  @override
+  String get standingsReviewPending => 'Review pending';
+
+  @override
+  String get standingsReviewPendingLegend =>
+      'A pilot marked Review pending has a score under review. The standings use the score as entered until the review is decided.';
+
+  @override
+  String get reviewReload => 'Look at the score again';
 }

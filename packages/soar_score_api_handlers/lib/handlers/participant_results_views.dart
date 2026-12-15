@@ -259,6 +259,14 @@ Future<ParticipantOverallResultsDto?> participantOverallResults(
       if (participations[place.pilotId] case final participation?)
         participation.participantProfileId,
   ]);
+  // Pilots with a score held by an open review, in this round or an earlier
+  // one: their standing rests on the score as entered.
+  final reviewPending = {
+    for (final slot in calculation.input.scored)
+      if (slot.round.ordinal <= round &&
+          slot.placeholder.state == ScorePlaceholderState.inReview)
+        slot.assignment.contestParticipationId.value,
+  };
   final lines = <ParticipantStandingDto>[];
   for (final place in standing.ranking.places) {
     final participation = participations[place.pilotId];
@@ -275,6 +283,7 @@ Future<ParticipantOverallResultsDto?> participantOverallResults(
         score: scores[place.pilotId] ?? 0,
         isYou: participation.id == access.participation.id,
         tied: place.isTied,
+        reviewPending: reviewPending.contains(place.pilotId),
       ),
     );
   }

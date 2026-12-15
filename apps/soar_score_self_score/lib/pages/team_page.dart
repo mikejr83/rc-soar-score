@@ -140,5 +140,6 @@ class TeamPage extends StatelessWidget {
     isYou: line.isYou,
     youLabel: l10n.teamYourTeam,
     tied: line.tied,
+    reviewPending: line.reviewPending,
   );
 }
