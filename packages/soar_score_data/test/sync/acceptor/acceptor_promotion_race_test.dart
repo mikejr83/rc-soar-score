@@ -52,6 +52,7 @@ class _CountingRecalculation extends RecalculationService {
   Future<String?> recalculateAfterEntry(
     core.Id contestId, {
     String cause = 'a score entry',
+    void Function(Object)? onAcceptanceFailure,
   }) async {
     runs++;
     return null;
