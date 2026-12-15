@@ -19,9 +19,14 @@ class PublicationPendingUpdates extends Table {
   /// only leaves a stale entry that the next publish clears.
   TextColumn get roundId => text()();
 
-  /// The generation of the latest mark (microseconds since the epoch, raised
-  /// by one for a mark in the same microsecond); never reused after a delete.
+  /// How many times the round was marked (1 for the first). Rows are kept
+  /// after a publish, so this only grows and a version is never reused: the
+  /// publication key of a pending state can never repeat.
   IntColumn get version => integer()();
+
+  /// The version a publish has shown; the round is pending while [version]
+  /// is greater.
+  IntColumn get publishedVersion => integer().withDefault(const Constant(0))();
 
   /// When the round was last marked, UTC, ISO 8601 with milliseconds.
   TextColumn get markedAt => text()();
@@ -30,5 +35,7 @@ class PublicationPendingUpdates extends Table {
   Set<Column> get primaryKey => {contestId, roundId};
 
   @override
-  List<String> get customConstraints => ['CHECK (version >= 1)'];
+  List<String> get customConstraints => [
+    'CHECK (version >= 1 AND published_version >= 0 AND published_version <= version)',
+  ];
 }

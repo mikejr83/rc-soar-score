@@ -21885,6 +21885,18 @@ class $PublicationPendingUpdatesTable extends PublicationPendingUpdates
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _publishedVersionMeta = const VerificationMeta(
+    'publishedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> publishedVersion = GeneratedColumn<int>(
+    'published_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   static const VerificationMeta _markedAtMeta = const VerificationMeta(
     'markedAt',
   );
@@ -21897,7 +21909,13 @@ class $PublicationPendingUpdatesTable extends PublicationPendingUpdates
     requiredDuringInsert: true,
   );
   @override
-  List<GeneratedColumn> get $columns => [contestId, roundId, version, markedAt];
+  List<GeneratedColumn> get $columns => [
+    contestId,
+    roundId,
+    version,
+    publishedVersion,
+    markedAt,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -21934,6 +21952,15 @@ class $PublicationPendingUpdatesTable extends PublicationPendingUpdates
     } else if (isInserting) {
       context.missing(_versionMeta);
     }
+    if (data.containsKey('published_version')) {
+      context.handle(
+        _publishedVersionMeta,
+        publishedVersion.isAcceptableOrUnknown(
+          data['published_version']!,
+          _publishedVersionMeta,
+        ),
+      );
+    }
     if (data.containsKey('marked_at')) {
       context.handle(
         _markedAtMeta,
@@ -21966,6 +21993,10 @@ class $PublicationPendingUpdatesTable extends PublicationPendingUpdates
         DriftSqlType.int,
         data['${effectivePrefix}version'],
       )!,
+      publishedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}published_version'],
+      )!,
       markedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}marked_at'],
@@ -21987,8 +22018,14 @@ class PublicationPendingUpdateData extends DataClass
   /// only leaves a stale entry that the next publish clears.
   final String roundId;
 
-  /// How many times the round was marked; at least 1.
+  /// How many times the round was marked (1 for the first). Rows are kept
+  /// after a publish, so this only grows and a version is never reused: the
+  /// publication key of a pending state can never repeat.
   final int version;
+
+  /// The version a publish has shown; the round is pending while [version]
+  /// is greater.
+  final int publishedVersion;
 
   /// When the round was last marked, UTC, ISO 8601 with milliseconds.
   final String markedAt;
@@ -21996,6 +22033,7 @@ class PublicationPendingUpdateData extends DataClass
     required this.contestId,
     required this.roundId,
     required this.version,
+    required this.publishedVersion,
     required this.markedAt,
   });
   @override
@@ -22004,6 +22042,7 @@ class PublicationPendingUpdateData extends DataClass
     map['contest_id'] = Variable<String>(contestId);
     map['round_id'] = Variable<String>(roundId);
     map['version'] = Variable<int>(version);
+    map['published_version'] = Variable<int>(publishedVersion);
     map['marked_at'] = Variable<String>(markedAt);
     return map;
   }
@@ -22013,6 +22052,7 @@ class PublicationPendingUpdateData extends DataClass
       contestId: Value(contestId),
       roundId: Value(roundId),
       version: Value(version),
+      publishedVersion: Value(publishedVersion),
       markedAt: Value(markedAt),
     );
   }
@@ -22026,6 +22066,7 @@ class PublicationPendingUpdateData extends DataClass
       contestId: serializer.fromJson<String>(json['contestId']),
       roundId: serializer.fromJson<String>(json['roundId']),
       version: serializer.fromJson<int>(json['version']),
+      publishedVersion: serializer.fromJson<int>(json['publishedVersion']),
       markedAt: serializer.fromJson<String>(json['markedAt']),
     );
   }
@@ -22036,6 +22077,7 @@ class PublicationPendingUpdateData extends DataClass
       'contestId': serializer.toJson<String>(contestId),
       'roundId': serializer.toJson<String>(roundId),
       'version': serializer.toJson<int>(version),
+      'publishedVersion': serializer.toJson<int>(publishedVersion),
       'markedAt': serializer.toJson<String>(markedAt),
     };
   }
@@ -22044,11 +22086,13 @@ class PublicationPendingUpdateData extends DataClass
     String? contestId,
     String? roundId,
     int? version,
+    int? publishedVersion,
     String? markedAt,
   }) => PublicationPendingUpdateData(
     contestId: contestId ?? this.contestId,
     roundId: roundId ?? this.roundId,
     version: version ?? this.version,
+    publishedVersion: publishedVersion ?? this.publishedVersion,
     markedAt: markedAt ?? this.markedAt,
   );
   PublicationPendingUpdateData copyWithCompanion(
@@ -22058,6 +22102,9 @@ class PublicationPendingUpdateData extends DataClass
       contestId: data.contestId.present ? data.contestId.value : this.contestId,
       roundId: data.roundId.present ? data.roundId.value : this.roundId,
       version: data.version.present ? data.version.value : this.version,
+      publishedVersion: data.publishedVersion.present
+          ? data.publishedVersion.value
+          : this.publishedVersion,
       markedAt: data.markedAt.present ? data.markedAt.value : this.markedAt,
     );
   }
@@ -22068,13 +22115,15 @@ class PublicationPendingUpdateData extends DataClass
           ..write('contestId: $contestId, ')
           ..write('roundId: $roundId, ')
           ..write('version: $version, ')
+          ..write('publishedVersion: $publishedVersion, ')
           ..write('markedAt: $markedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(contestId, roundId, version, markedAt);
+  int get hashCode =>
+      Object.hash(contestId, roundId, version, publishedVersion, markedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -22082,6 +22131,7 @@ class PublicationPendingUpdateData extends DataClass
           other.contestId == this.contestId &&
           other.roundId == this.roundId &&
           other.version == this.version &&
+          other.publishedVersion == this.publishedVersion &&
           other.markedAt == this.markedAt);
 }
 
@@ -22090,12 +22140,14 @@ class PublicationPendingUpdatesCompanion
   final Value<String> contestId;
   final Value<String> roundId;
   final Value<int> version;
+  final Value<int> publishedVersion;
   final Value<String> markedAt;
   final Value<int> rowid;
   const PublicationPendingUpdatesCompanion({
     this.contestId = const Value.absent(),
     this.roundId = const Value.absent(),
     this.version = const Value.absent(),
+    this.publishedVersion = const Value.absent(),
     this.markedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -22103,6 +22155,7 @@ class PublicationPendingUpdatesCompanion
     required String contestId,
     required String roundId,
     required int version,
+    this.publishedVersion = const Value.absent(),
     required String markedAt,
     this.rowid = const Value.absent(),
   }) : contestId = Value(contestId),
@@ -22113,6 +22166,7 @@ class PublicationPendingUpdatesCompanion
     Expression<String>? contestId,
     Expression<String>? roundId,
     Expression<int>? version,
+    Expression<int>? publishedVersion,
     Expression<String>? markedAt,
     Expression<int>? rowid,
   }) {
@@ -22120,6 +22174,7 @@ class PublicationPendingUpdatesCompanion
       if (contestId != null) 'contest_id': contestId,
       if (roundId != null) 'round_id': roundId,
       if (version != null) 'version': version,
+      if (publishedVersion != null) 'published_version': publishedVersion,
       if (markedAt != null) 'marked_at': markedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -22129,6 +22184,7 @@ class PublicationPendingUpdatesCompanion
     Value<String>? contestId,
     Value<String>? roundId,
     Value<int>? version,
+    Value<int>? publishedVersion,
     Value<String>? markedAt,
     Value<int>? rowid,
   }) {
@@ -22136,6 +22192,7 @@ class PublicationPendingUpdatesCompanion
       contestId: contestId ?? this.contestId,
       roundId: roundId ?? this.roundId,
       version: version ?? this.version,
+      publishedVersion: publishedVersion ?? this.publishedVersion,
       markedAt: markedAt ?? this.markedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -22153,6 +22210,9 @@ class PublicationPendingUpdatesCompanion
     if (version.present) {
       map['version'] = Variable<int>(version.value);
     }
+    if (publishedVersion.present) {
+      map['published_version'] = Variable<int>(publishedVersion.value);
+    }
     if (markedAt.present) {
       map['marked_at'] = Variable<String>(markedAt.value);
     }
@@ -22168,6 +22228,7 @@ class PublicationPendingUpdatesCompanion
           ..write('contestId: $contestId, ')
           ..write('roundId: $roundId, ')
           ..write('version: $version, ')
+          ..write('publishedVersion: $publishedVersion, ')
           ..write('markedAt: $markedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -62630,6 +62691,7 @@ typedef $$PublicationPendingUpdatesTableCreateCompanionBuilder =
       required String contestId,
       required String roundId,
       required int version,
+      Value<int> publishedVersion,
       required String markedAt,
       Value<int> rowid,
     });
@@ -62638,6 +62700,7 @@ typedef $$PublicationPendingUpdatesTableUpdateCompanionBuilder =
       Value<String> contestId,
       Value<String> roundId,
       Value<int> version,
+      Value<int> publishedVersion,
       Value<String> markedAt,
       Value<int> rowid,
     });
@@ -62692,6 +62755,11 @@ class $$PublicationPendingUpdatesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<int> get publishedVersion => $composableBuilder(
+    column: $table.publishedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get markedAt => $composableBuilder(
     column: $table.markedAt,
     builder: (column) => ColumnFilters(column),
@@ -62740,6 +62808,11 @@ class $$PublicationPendingUpdatesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get publishedVersion => $composableBuilder(
+    column: $table.publishedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get markedAt => $composableBuilder(
     column: $table.markedAt,
     builder: (column) => ColumnOrderings(column),
@@ -62783,6 +62856,11 @@ class $$PublicationPendingUpdatesTableAnnotationComposer
 
   GeneratedColumn<int> get version =>
       $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<int> get publishedVersion => $composableBuilder(
+    column: $table.publishedVersion,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get markedAt =>
       $composableBuilder(column: $table.markedAt, builder: (column) => column);
@@ -62856,12 +62934,14 @@ class $$PublicationPendingUpdatesTableTableManager
                 Value<String> contestId = const Value.absent(),
                 Value<String> roundId = const Value.absent(),
                 Value<int> version = const Value.absent(),
+                Value<int> publishedVersion = const Value.absent(),
                 Value<String> markedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PublicationPendingUpdatesCompanion(
                 contestId: contestId,
                 roundId: roundId,
                 version: version,
+                publishedVersion: publishedVersion,
                 markedAt: markedAt,
                 rowid: rowid,
               ),
@@ -62870,12 +62950,14 @@ class $$PublicationPendingUpdatesTableTableManager
                 required String contestId,
                 required String roundId,
                 required int version,
+                Value<int> publishedVersion = const Value.absent(),
                 required String markedAt,
                 Value<int> rowid = const Value.absent(),
               }) => PublicationPendingUpdatesCompanion.insert(
                 contestId: contestId,
                 roundId: roundId,
                 version: version,
+                publishedVersion: publishedVersion,
                 markedAt: markedAt,
                 rowid: rowid,
               ),

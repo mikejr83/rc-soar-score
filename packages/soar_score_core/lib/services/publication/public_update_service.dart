@@ -81,8 +81,10 @@ class PublicUpdateService {
   final Id Function() _newId;
 
   /// Publishes after the score of [assignmentId] was entered, if the update
-  /// mode calls for it. [entryMutationId] is the score entry's client
-  /// mutation id, so a retried entry publishes once.
+  /// mode calls for it: the entry's commit marked its round, so this is
+  /// [recoverPending] (it also publishes what an earlier failed publish left,
+  /// and a retried entry whose publish already happened publishes nothing).
+  /// [entryMutationId] names the request in the audit of a failure.
   ///
   /// Returns the publish, or null when the mode, the contest's publication
   /// state or an incomplete round says not to.
@@ -90,31 +92,11 @@ class PublicUpdateService {
     Id contestId, {
     required Id assignmentId,
     required String entryMutationId,
-  }) async {
-    final identity = await repository.publicationIdentityRepository
-        .findForContest(contestId);
-    if (identity == null) return null;
-    final mode = await _modeOf(contestId);
-    if (mode == null || mode == PublicUpdateMode.manual) return null;
-    if (mode == PublicUpdateMode.roundCompletion &&
-        !await _roundIsComplete(contestId, assignmentId)) {
-      // This round is not due, but an earlier score change in another round
-      // whose publish failed may be: the next write recovers it.
-      return recoverPending(contestId, retryKey: entryMutationId);
-    }
-    try {
-      return await _publication.publishAutomatically(
-        contestId,
-        clientMutationId: 'auto-$entryMutationId',
-      );
-    } on ContestStateError {
-      // Already audited as refused by the publication service.
-      rethrow;
-    } on Object {
-      await _auditFailure(contestId, identity.id, entryMutationId);
-      rethrow;
-    }
-  }
+  }) => recoverPending(
+    contestId,
+    retryKey: entryMutationId,
+    requestAssignmentId: assignmentId,
+  );
 
   /// Publishes what the contest's pending marker says is behind: the rounds
   /// whose official scores changed since the public projection last showed
@@ -124,8 +106,13 @@ class PublicUpdateService {
   /// round or score of its own, so a request that repeats, any later write
   /// and the startup pass ([recoverAll]) all reach it. By the update mode:
   /// Automatic publishes any pending round; RoundCompletion publishes once a
-  /// pending round is complete, or the contest is completed, and leaves the
-  /// rest marked; Manual never (the director's publish clears the marker).
+  /// request's own round ([requestAssignmentId], the score a request changed)
+  /// is complete, or every pending round is (or the contest is completed): a
+  /// projection shows every official score, so a retry with no round of its
+  /// own, or from a score in an incomplete round, publishes nothing while a
+  /// pending round is incomplete; all stay marked and the round that
+  /// completes publishes them together. Manual never (the director's publish
+  /// clears the marker).
   ///
   /// Returns the publish, or null when nothing is pending or the mode, the
   /// contest's publication state or an incomplete round say not to. [retryKey]
@@ -135,6 +122,7 @@ class PublicUpdateService {
   Future<PublishResult?> recoverPending(
     Id contestId, {
     String retryKey = 'recovery',
+    Id? requestAssignmentId,
   }) async {
     final pending = await repository.publicationPendingRepository
         .listForContest(contestId);
@@ -145,7 +133,8 @@ class PublicUpdateService {
     final mode = await _modeOf(contestId);
     if (mode == null || mode == PublicUpdateMode.manual) return null;
     if (mode == PublicUpdateMode.roundCompletion &&
-        !await _anyRoundDue(contestId, pending)) {
+        !await _requestRoundIsDue(contestId, requestAssignmentId, pending) &&
+        !await _allRoundsDue(contestId, pending)) {
       return null;
     }
     final state = sha1
@@ -205,18 +194,48 @@ class PublicUpdateService {
     return published;
   }
 
-  /// Whether a round of [pending] is complete, or the contest is completed
-  /// (the end of its last round).
-  Future<bool> _anyRoundDue(
+  /// Whether the round of [assignmentId], the score a request changed, is
+  /// pending and complete: the request is then the trigger of RoundCompletion,
+  /// as a score entry that completes its round always was. A request whose
+  /// round has nothing pending (it changed no score, or its publish already
+  /// happened) triggers nothing.
+  Future<bool> _requestRoundIsDue(
+    Id contestId,
+    Id? assignmentId,
+    List<PendingPublication> pending,
+  ) async {
+    if (assignmentId == null) return false;
+    final assignment = await repository.matrixAssignmentRepository.findById(
+      assignmentId,
+    );
+    if (assignment == null ||
+        !pending.any((entry) => entry.roundId == assignment.scheduledRoundId)) {
+      return false;
+    }
+    final scores = await _scores.list(contestId);
+    return scores.rounds
+        .where((round) => round.roundId == assignment.scheduledRoundId)
+        .any((round) => round.isComplete);
+  }
+
+  /// Whether every round of [pending] is complete, or the contest is
+  /// completed (the end of its last round). A round that no longer exists
+  /// counts as complete.
+  Future<bool> _allRoundsDue(
     Id contestId,
     List<PendingPublication> pending,
   ) async {
     final contest = await repository.contestRepository.findById(contestId);
     if (contest?.lifecycleState == LifecycleState.completed) return true;
-    final due = {for (final entry in pending) entry.roundId};
     final scores = await _scores.list(contestId);
-    return scores.rounds.any(
-      (round) => due.contains(round.roundId) && round.isComplete,
+    final complete = {
+      for (final round in scores.rounds)
+        if (round.isComplete) round.roundId,
+    };
+    final known = {for (final round in scores.rounds) round.roundId};
+    return pending.every(
+      (entry) =>
+          complete.contains(entry.roundId) || !known.contains(entry.roundId),
     );
   }
 
@@ -431,17 +450,6 @@ class PublicUpdateService {
         .latestForContest(contestId);
     if (revision == null) return null;
     return CoreOptions.fromMap(revision.config.core).publicUpdateMode;
-  }
-
-  Future<bool> _roundIsComplete(Id contestId, Id assignmentId) async {
-    final assignment = await repository.matrixAssignmentRepository.findById(
-      assignmentId,
-    );
-    if (assignment == null) return false;
-    final scores = await _scores.list(contestId);
-    return scores.rounds
-        .where((round) => round.roundId == assignment.scheduledRoundId)
-        .any((round) => round.isComplete);
   }
 
   /// An error that is not a refusal (the database, say) leaves no audit

@@ -15,10 +15,9 @@ class PendingPublication {
   /// The round the changed score is flown in.
   final Id roundId;
 
-  /// The generation of the mark: it grows with every mark of the round and
-  /// is never reused after the row is deleted, so it identifies one pending
-  /// state (a publish clears only the generation it read, and keys its
-  /// publication by it).
+  /// How many times the round was marked. It only grows (a publish keeps the
+  /// row and records what it showed), so it identifies one pending state: a
+  /// publish clears only the version it read, and keys its publication by it.
   final int version;
 
   final DateTime markedAt;
@@ -40,8 +39,8 @@ abstract interface class PublicationPendingRepository {
   /// The marked rounds of [contestId], by round id.
   Future<List<PendingPublication>> listForContest(Id contestId);
 
-  /// Removes the entries in [seen] whose version is still the one seen (a
-  /// round marked again since stays). Returns how many were removed.
+  /// Marks the entries in [seen] as published, if their version is still the
+  /// one seen (a round marked again since stays pending). Returns how many.
   Future<int> clear(Id contestId, Iterable<PendingPublication> seen);
 
   /// The contests that have a marker, for recovery at startup.

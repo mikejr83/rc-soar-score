@@ -1183,16 +1183,56 @@ void _tests(SliceBackend backend) {
       expect(await pendingRounds(), isEmpty);
     });
 
-    test('is recovered by the next score entry of another round', () async {
+    test('is recovered by the entry that completes the next round, and the '
+        'next round stays private until then', () async {
       final pending = await reviewedRound();
       repository.failOnce(GatedOperation.publish);
       expect((await decide(pending, 'approve')).status, 201);
-      expect(await publicScores(), isNot(contains('"time_flown":545')));
+      final before = await publicScores();
+      expect(before, isNot(contains('"time_flown":545')));
 
-      // Round 2 is incomplete, so the entry publishes nothing for itself; it
-      // recovers the decision's round all the same.
+      // The first score of round 2 would reach the public standings with the
+      // recovery of round 1: both wait for round 2 to complete.
+      expect(
+        (await enter(2, 1, components: {..._score, 'time_flown': 551})).status,
+        201,
+      );
       expect((await enter(2, 2)).status, 201);
-      expect(await publicScores(), contains('"time_flown":545'));
+      expect(await publicScores(), before);
+      expect(await pendingRounds(), hasLength(2));
+
+      expect((await enter(2, 3)).status, 201);
+      final after = await publicScores();
+      expect(after, contains('"time_flown":545'));
+      expect(after, contains('"time_flown":551'));
+      expect(await pendingRounds(), isEmpty);
+    });
+
+    test('of a score entry is not repeated by a replay of the entry after '
+        'startup recovery', () async {
+      await reviewedRound();
+      repository.failOnce(GatedOperation.publish);
+      final entry = await enter(
+        1,
+        2,
+        components: {..._score, 'time_flown': 550},
+        mutation: 'correct-2',
+        reason: 'Timer misread',
+      );
+      expect(entry.status, 201, reason: '${entry.body}');
+      expect(await pendingRounds(), hasLength(1));
+
+      expect(await core.PublicUpdateService(repository).recoverAll(), 1);
+      final published = await projections();
+      final replay = await enter(
+        1,
+        2,
+        components: {..._score, 'time_flown': 550},
+        mutation: 'correct-2',
+        reason: 'Timer misread',
+      );
+      expect(replay.status, anyOf(200, 201), reason: '${replay.body}');
+      expect(await projections(), published);
       expect(await pendingRounds(), isEmpty);
     });
 
@@ -1266,13 +1306,22 @@ void _tests(SliceBackend backend) {
       final held = repository.pauseOnce(GatedOperation.publish);
       final deciding = decide(pending, 'approve');
       await held.reached;
-      // The decision's publish has built from the scores it read; this one
-      // changes round 2 meanwhile and publishes on its own.
-      expect((await enter(2, 2)).status, 201);
+      // The decision's publish has built from the scores it read; a
+      // correction of the same round arrives meanwhile and publishes on its
+      // own.
+      final corrected = await enter(
+        1,
+        2,
+        components: {..._score, 'time_flown': 550},
+        mutation: 'correct-2',
+        reason: 'Timer misread',
+      );
+      expect(corrected.status, 201, reason: '${corrected.body}');
       held.release();
       expect((await deciding).status, 201);
 
       expect(await publicScores(), contains('"time_flown":545'));
+      expect(await publicScores(), contains('"time_flown":550'));
       expect(await pendingRounds(), isEmpty);
       // Another repeat has nothing left to publish.
       final published = await projections();

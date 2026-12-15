@@ -107,6 +107,7 @@ void addDirectorReviewRoutes(
         await updates.recoverPending(
           contestId,
           retryKey: 'review-${result.review.id.value}',
+          requestAssignmentId: result.placeholder.assignmentId,
         );
       } on Object catch (error, stackTrace) {
         _logger.warning(

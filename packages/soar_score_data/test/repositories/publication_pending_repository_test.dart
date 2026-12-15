@@ -55,14 +55,14 @@ void _tests(Backend backend) {
       expect(marked.markedAt, at.add(const Duration(minutes: 1)));
     });
 
-    test('never reuses a generation after the row was cleared', () async {
+    test('never reuses a version after the round was cleared', () async {
       await store.markForPlaceholder(placeholderId, at);
       final first = await store.listForContest(contestId);
       await store.clear(contestId, first);
-      // Marked again with the same score time: still another generation.
+      // Marked again with the same score time: still another version.
       await store.markForPlaceholder(placeholderId, at);
       final second = (await store.listForContest(contestId)).single;
-      expect(second.version, isNot(first.single.version));
+      expect(second.version, greaterThan(first.single.version));
     });
 
     test('marks nothing for a contest that was never published', () async {

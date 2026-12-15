@@ -350,8 +350,10 @@ void _tests(Backend backend) {
         entryMutationId: 'same',
       );
 
-      expect(again!.created, isFalse);
-      expect(again.view.current!.id, first!.view.current!.id);
+      // The first request's publish cleared its marker: nothing is left to
+      // publish, and the retry adds no projection.
+      expect(first, isNotNull);
+      expect(again, isNull);
       expect(await projections(), hasLength(2));
     });
 

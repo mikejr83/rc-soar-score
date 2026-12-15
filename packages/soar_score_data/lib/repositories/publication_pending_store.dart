@@ -26,19 +26,17 @@ class PublicationPendingStore implements core.PublicationPendingRepository {
       portableSql(
         _db,
         'INSERT INTO publication_pending_updates '
-        '(contest_id, round_id, version, marked_at) '
-        'SELECT h.contest_id, a.scheduled_round_id, ?, ? '
+        '(contest_id, round_id, version, published_version, marked_at) '
+        'SELECT h.contest_id, a.scheduled_round_id, 1, 0, ? '
         'FROM score_placeholders h '
         'JOIN matrix_assignments a ON a.id = h.assignment_id '
         'JOIN publication_identities p ON p.contest_id = h.contest_id '
         'WHERE h.id = ? '
         'ON CONFLICT (contest_id, round_id) DO UPDATE SET '
-        'version = CASE WHEN excluded.version > '
-        'publication_pending_updates.version THEN excluded.version '
-        'ELSE publication_pending_updates.version + 1 END, '
+        'version = publication_pending_updates.version + 1, '
         'marked_at = excluded.marked_at',
       ),
-      [_generation(), _iso(at), placeholderId.value],
+      [_iso(at), placeholderId.value],
     );
   }
 
@@ -53,7 +51,7 @@ class PublicationPendingStore implements core.PublicationPendingRepository {
             _db,
             'SELECT contest_id, round_id, version, marked_at '
             'FROM publication_pending_updates WHERE contest_id = ? '
-            'ORDER BY round_id',
+            'AND version > published_version ORDER BY round_id',
           ),
           variables: [Variable<String>(contestId.value)],
         )
@@ -74,9 +72,10 @@ class PublicationPendingStore implements core.PublicationPendingRepository {
             .customSelect(
               portableSql(
                 _db,
-                'DELETE FROM publication_pending_updates '
+                'UPDATE publication_pending_updates '
+                'SET published_version = version '
                 'WHERE contest_id = ? AND round_id = ? AND version = ? '
-                'RETURNING round_id',
+                'AND published_version < version RETURNING round_id',
               ),
               variables: [
                 Variable<String>(contestId.value),
@@ -97,7 +96,7 @@ class PublicationPendingStore implements core.PublicationPendingRepository {
     final rows = await _db
         .customSelect(
           'SELECT DISTINCT contest_id FROM publication_pending_updates '
-          'ORDER BY contest_id',
+          'WHERE version > published_version ORDER BY contest_id',
         )
         .get();
     return [
@@ -113,10 +112,4 @@ class PublicationPendingStore implements core.PublicationPendingRepository {
   );
 
   static String _iso(DateTime at) => at.toUtc().toIso8601String();
-
-  /// A new mark's generation: the current time in microseconds, so the generation of
-  /// a row deleted by a publish is never reached again by a later mark of the
-  /// same round (a repeated one would reuse the publication key of the
-  /// earlier state). A mark of an existing row goes past its generation.
-  static int _generation() => DateTime.now().toUtc().microsecondsSinceEpoch;
 }
