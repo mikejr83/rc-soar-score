@@ -150,9 +150,13 @@ class PublicationService {
   /// path never creates a publication. Throws a [ContestStateError]
   /// (audited as refused) when the contest cannot be published right now,
   /// for example because its results are stale.
+  ///
+  /// [heldBackRounds] are round ordinals kept out of the projection (see
+  /// [PublicationProjectionBuilder.build]).
   Future<PublishResult?> publishAutomatically(
     Id contestId, {
     required String clientMutationId,
+    Set<int> heldBackRounds = const {},
   }) async {
     final contest = await _requireContest(contestId);
     final existing = await repository.publicationIdentityRepository
@@ -190,6 +194,7 @@ class PublicationService {
       clientMutationId: clientMutationId,
       sourceRevision: contest.revision,
       refuse: refuse,
+      heldBackRounds: heldBackRounds,
     );
   }
 
@@ -205,6 +210,7 @@ class PublicationService {
     required String clientMutationId,
     required int sourceRevision,
     required Future<Never> Function(Object error, String code) refuse,
+    Set<int> heldBackRounds = const {},
   }) async {
     final publicationId = existing?.id ?? _newId();
     final latest = existing == null
@@ -220,6 +226,7 @@ class PublicationService {
         projectionRevision: (latest?.projectionRevision ?? 0) + 1,
         clientMutationId: clientMutationId,
         publishedBy: publishedBy,
+        heldBackRounds: heldBackRounds,
       ),
       refuse,
     );

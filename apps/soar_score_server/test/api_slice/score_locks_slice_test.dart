@@ -960,15 +960,21 @@ void _tests(SliceBackend backend) {
                 .length;
         final before = await count();
 
+        // One round 2 score is official privately before the unlock.
+        expect((await enter(slot(2, 0), mutation: 'r2-0')).status, 201);
+        expect(await count(), before, reason: 'round 2 is incomplete');
+
         final first = await lock({'action': 'unlock', ...scope});
         expect(first.body['changed'], isTrue, reason: '${first.body}');
         expect(await officialOf(1, 1), isNotNull);
         expect(await count(), before + 1);
         final afterUnlock = await count();
 
-        // One round 2 score: private, since round 2 is incomplete.
-        expect((await enter(slot(2, 0), mutation: 'r2-0')).status, 201);
-        expect(await count(), afterUnlock);
+        // The unlocked score is public; the incomplete round 2 is not.
+        final afterPublic = await api.publicGet('/publications/$publication');
+        final shown = (afterPublic.body['scores']! as List).cast<Map>();
+        expect(shown.where((e) => e['round'] == 1), hasLength(4));
+        expect(shown.where((e) => e['round'] == 2), isEmpty);
 
         final replay = await lock({'action': 'unlock', ...scope});
         expect(replay.status, 200, reason: '${replay.body}');
@@ -1032,11 +1038,16 @@ void _tests(SliceBackend backend) {
             (await repository.publicationProjectionRepository
                     .listForPublication(publication))
                 .length;
+        expect((await enter(slot(2, 0), mutation: 'r2-0')).status, 201);
         await lock({'action': 'unlock', ...scope});
         expect(await officialOf(1, 1), isNotNull);
         final afterUnlock = await count();
-        expect((await enter(slot(2, 0), mutation: 'r2-0')).status, 201);
-        expect(await count(), afterUnlock);
+        final shown =
+            ((await api.publicGet('/publications/$publication')).body['scores']!
+                    as List)
+                .cast<Map>();
+        expect(shown.where((e) => e['round'] == 1), hasLength(4));
+        expect(shown.where((e) => e['round'] == 2), isEmpty);
         final replay = await lock({'action': 'unlock', ...scope});
         expect(replay.body['changed'], isFalse);
         expect(await count(), afterUnlock);

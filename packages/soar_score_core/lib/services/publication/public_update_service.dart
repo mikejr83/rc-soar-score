@@ -102,6 +102,7 @@ class PublicUpdateService {
           return await _publication.publishAutomatically(
             contestId,
             clientMutationId: 'auto-$entryMutationId',
+            heldBackRounds: await _heldBackRounds(contestId, identity, mode),
           );
         } on ContestStateError {
           rethrow;
@@ -145,6 +146,33 @@ class PublicUpdateService {
       await _auditFailure(contestId, identity.id, 'complete-$revision');
       rethrow;
     }
+  }
+
+  /// The rounds a RoundCompletion publish keeps private: those not complete
+  /// and not public yet, so a publish for one round's change (an unlock, a
+  /// held submission) does not reveal scores of a round still being flown.
+  /// A round that is already public stays public, and a completed contest
+  /// shows everything.
+  Future<Set<int>> _heldBackRounds(
+    Id contestId,
+    PublicationIdentity identity,
+    PublicUpdateMode mode,
+  ) async {
+    if (mode != PublicUpdateMode.roundCompletion ||
+        await _isCompleted(contestId)) {
+      return const {};
+    }
+    final latest = await repository.publicationProjectionRepository
+        .latestForPublication(identity.id);
+    final public = <int>{
+      for (final score in latest?.scores ?? const <Object?>[])
+        if (score is Map && score['round'] is int) score['round'] as int,
+    };
+    final scores = await _scores.list(contestId);
+    return {
+      for (final round in scores.rounds)
+        if (!round.isComplete && !public.contains(round.ordinal)) round.ordinal,
+    };
   }
 
   Future<bool> _isCompleted(Id contestId) async =>
@@ -245,6 +273,7 @@ class PublicUpdateService {
           return await _publication.publishAutomatically(
             contestId,
             clientMutationId: 'auto-sync-$exchangeMutationId',
+            heldBackRounds: await _heldBackRounds(contestId, identity, mode),
           );
         } on ContestStateError {
           rethrow;

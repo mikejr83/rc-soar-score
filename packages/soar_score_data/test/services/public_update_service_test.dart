@@ -684,6 +684,7 @@ class _FailingPublication extends PublicationService {
   Future<PublishResult?> publishAutomatically(
     core.Id contestId, {
     required String clientMutationId,
+    Set<int> heldBackRounds = const {},
   }) => throw StateError('the database went away');
 }
 
@@ -703,6 +704,7 @@ class _RacingPublication extends PublicationService {
   Future<PublishResult?> publishAutomatically(
     core.Id contestId, {
     required String clientMutationId,
+    Set<int> heldBackRounds = const {},
   }) async {
     calls++;
     if (calls == 1) {
@@ -712,6 +714,7 @@ class _RacingPublication extends PublicationService {
     return super.publishAutomatically(
       contestId,
       clientMutationId: clientMutationId,
+      heldBackRounds: heldBackRounds,
     );
   }
 }
