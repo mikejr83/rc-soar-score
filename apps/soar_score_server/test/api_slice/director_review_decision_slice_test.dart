@@ -1201,6 +1201,13 @@ void _tests(SliceBackend backend) {
       expect(await publicScores(), before);
       expect(await pendingRounds(), hasLength(2));
 
+      // Neither a replay of the approval nor the startup pass publishes
+      // while round 2 is partly scored.
+      expect((await decide(pending, 'approve')).status, 200);
+      expect(await core.PublicUpdateService(repository).recoverAll(), 0);
+      expect(await publicScores(), before);
+      expect(await pendingRounds(), hasLength(2));
+
       expect((await enter(2, 3)).status, 201);
       final after = await publicScores();
       expect(after, contains('"time_flown":545'));
@@ -1301,32 +1308,24 @@ void _tests(SliceBackend backend) {
       expect(await pendingRounds(), isEmpty);
     });
 
-    test('survives a score entered while the publish is held', () async {
+    test('two recoveries at once publish the state once', () async {
       final pending = await reviewedRound();
-      final held = repository.pauseOnce(GatedOperation.publish);
-      final deciding = decide(pending, 'approve');
-      await held.reached;
-      // The decision's publish has built from the scores it read; a
-      // correction of the same round arrives meanwhile and publishes on its
-      // own.
-      final corrected = await enter(
-        1,
-        2,
-        components: {..._score, 'time_flown': 550},
-        mutation: 'correct-2',
-        reason: 'Timer misread',
-      );
-      expect(corrected.status, 201, reason: '${corrected.body}');
-      held.release();
-      expect((await deciding).status, 201);
-
-      expect(await publicScores(), contains('"time_flown":545'));
-      expect(await publicScores(), contains('"time_flown":550'));
-      expect(await pendingRounds(), isEmpty);
-      // Another repeat has nothing left to publish.
+      repository.failOnce(GatedOperation.publish);
+      expect((await decide(pending, 'approve')).status, 201);
       final published = await projections();
-      expect((await decide(pending, 'approve')).status, 200);
-      expect(await projections(), published);
+
+      final updates = core.PublicUpdateService(repository);
+      final held = repository.pauseOnce(GatedOperation.publish);
+      final first = updates.recoverPending(core.Id.parse(_contestId));
+      await held.reached;
+      // The second waits for the contest's gate, then finds nothing left.
+      final second = updates.recoverPending(core.Id.parse(_contestId));
+      held.release();
+      final results = [await first, await second];
+
+      expect(results.whereType<core.PublishResult>(), hasLength(1));
+      expect(await projections(), published + 1);
+      expect(await pendingRounds(), isEmpty);
     });
 
     test('a second correction of a round is published after the first '

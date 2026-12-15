@@ -256,8 +256,16 @@ void _tests(Backend backend) {
       expect(await enter(round2.first, 500), isNull);
       expect(await projections(), hasLength(2));
 
-      final corrected = await enter(round1.first, 595, base: 1);
-      expect(corrected!.view.current!.projectionRevision, 3);
+      // A correction in the complete round 1 waits for round 2: a projection
+      // shows every official score, and round 2 is partly entered.
+      expect(await enter(round1.first, 595, base: 1), isNull);
+      expect(await projections(), hasLength(2));
+
+      PublishResult? published;
+      for (var i = 1; i < round2.length; i++) {
+        published = await enter(round2[i], 500 + i) ?? published;
+      }
+      expect(published!.view.current!.projectionRevision, 3);
     });
 
     test(
