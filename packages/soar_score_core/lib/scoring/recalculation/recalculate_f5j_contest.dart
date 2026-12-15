@@ -95,6 +95,7 @@ F5jRecalculation recalculateF5jContest(
             claimed: f.entry.claimed,
           ),
       ], pendingClaimSequence: round.pendingClaims[pilotId]);
+      var selectedAny = false;
       for (var i = 0; i < pilotFlights.length; i++) {
         final f = pilotFlights[i];
         final selected =
@@ -102,6 +103,7 @@ F5jRecalculation recalculateF5jContest(
             reasons[i] == F5jSelectionReason.claimedReflight ||
             reasons[i] == F5jSelectionReason.higherScore;
         if (selected) {
+          selectedAny = true;
           scoresByPilot[pilotId]!.add(
             RoundScore(
               round: round.round,
@@ -126,6 +128,20 @@ F5jRecalculation recalculateF5jContest(
             ),
           );
         }
+      }
+      if (!selectedAny) {
+        // The round waits for the pilot's unscored re-flight: the penalty
+        // stays in the total because penalties survive a re-flight, and the
+        // zero round keeps the standing preliminary as before.
+        scoresByPilot[pilotId]!.add(
+          RoundScore(
+            round: round.round,
+            groupScore: 0,
+            rawScore: 0,
+            cumulativePenalty: roundPenalty,
+            underReview: true,
+          ),
+        );
       }
     }
   }

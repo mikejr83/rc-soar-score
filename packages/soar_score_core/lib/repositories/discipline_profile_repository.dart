@@ -17,9 +17,12 @@ abstract interface class DisciplineProfileRepository {
   /// Stores a system [profile] and its child rows in one transaction, so a
   /// profile is complete or absent.
   ///
-  /// Idempotent: returns `false` and changes nothing when a profile with the
-  /// same id is already stored, `true` when it was added. System data is
-  /// seeded, so no mutation is recorded. Throws a `StateError`, storing
-  /// nothing, when the profile's default landing table is not stored.
+  /// Returns `true` when the profile row was added, `false` when a profile
+  /// with the same id was already stored; either way, any of the profile's
+  /// child rows that are not stored yet are added, so an installation that
+  /// seeded an earlier version of the shipped data gains rows shipped later,
+  /// and stored rows are never rewritten. System data is seeded, so no
+  /// mutation is recorded. Throws a `StateError`, storing nothing, when the
+  /// profile's default landing table is not stored.
   Future<bool> installSystemProfile(DisciplineProfileWithRules profile);
 }

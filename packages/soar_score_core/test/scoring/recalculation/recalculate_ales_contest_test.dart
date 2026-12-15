@@ -488,4 +488,40 @@ void main() {
       expect(f.group.groupScore, 0);
     }
   });
+
+  test('the all-zero check ignores retired pilots', () {
+    final result = run(
+      AlesContestInput(
+        pilotIds: ['a', 'b'],
+        rounds: [
+          AlesRoundInput(
+            round: 1,
+            groups: [
+              [
+                AlesFlightEntry(
+                  pilotId: 'a',
+                  components: {'time_flown': 500},
+                  retired: true,
+                ),
+                AlesFlightEntry(
+                  pilotId: 'b',
+                  components: {'time_flown': 100, 'flight_penalty': 150},
+                  landingBonus: 10,
+                ),
+              ],
+            ],
+          ),
+        ],
+      ),
+    );
+    // a is retired and keeps its 500 raw score; b's 100 flight points less
+    // the 150 penalty floor at a zero raw score. The group has no eligible
+    // nonzero raw score, so it scores zero.
+    final a = result.flights.singleWhere((f) => f.pilotId == 'a');
+    expect(a.flight.rawScore, 500);
+    expect(a.group.groupScore, 0);
+    final b = result.flights.singleWhere((f) => f.pilotId == 'b');
+    expect(b.flight.rawScore, 0);
+    expect(b.group.groupScore, 0);
+  });
 }

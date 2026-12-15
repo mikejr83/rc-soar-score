@@ -67,7 +67,13 @@ AlesRecalculation recalculateAlesContest(
             landingBonus: entry.landingBonus,
           ),
       ];
-      final allZeroRaw = results.every((r) => r.rawScore == 0);
+      // The zero-raw rule follows the group's eligibility: a retired pilot's
+      // retained raw score does not stop a group of zero-eligible pilots from
+      // scoring zero.
+      final allZeroRaw = [
+        for (var i = 0; i < group.length; i++)
+          if (!group[i].retired) results[i].rawScore,
+      ].every((s) => s == 0);
       final entries = allZeroRaw
           ? [
               for (var i = 0; i < group.length; i++)
@@ -108,6 +114,7 @@ AlesRecalculation recalculateAlesContest(
             claimed: f.entry.claimed,
           ),
       ], pendingClaimSequence: round.pendingClaims[pilotId]);
+      var selectedAny = false;
       for (var i = 0; i < pilotFlights.length; i++) {
         final f = pilotFlights[i];
         final selected =
@@ -115,6 +122,7 @@ AlesRecalculation recalculateAlesContest(
             reasons[i] == F5jSelectionReason.claimedReflight ||
             reasons[i] == F5jSelectionReason.higherScore;
         if (selected) {
+          selectedAny = true;
           scoresByPilot[pilotId]!.add(
             RoundScore(
               round: round.round,
@@ -139,6 +147,20 @@ AlesRecalculation recalculateAlesContest(
             ),
           );
         }
+      }
+      if (!selectedAny) {
+        // The round waits for the pilot's unscored re-flight: the penalty
+        // stays in the total because penalties survive a re-flight, and the
+        // zero round keeps the standing preliminary as before.
+        scoresByPilot[pilotId]!.add(
+          RoundScore(
+            round: round.round,
+            groupScore: 0,
+            rawScore: 0,
+            cumulativePenalty: roundPenalty,
+            underReview: true,
+          ),
+        );
       }
     }
   }

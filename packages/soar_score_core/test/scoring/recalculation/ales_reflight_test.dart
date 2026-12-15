@@ -277,6 +277,46 @@ void main() {
       expect(total(scored, 'a'), 600);
     });
 
+    test('a pending claim keeps the round penalty in the provisional total',
+        () {
+          final result = recalculateAlesContest(
+            AlesContestInput(
+              pilotIds: ['a', 'b', 'c', 'd'],
+              rounds: [
+                AlesRoundInput(
+                  round: 1,
+                  groups: [
+                    [fly('a', 600), fly('b', 500), fly('c', 400), fly('d', 300)],
+                  ],
+                ),
+                AlesRoundInput(
+                  round: 2,
+                  groups: [
+                    [fly('a', 500, penalty: 100), fly('b', 450)],
+                  ],
+                  pendingClaims: {'a': 2},
+                ),
+              ],
+            ),
+            options: alesOptions,
+            completedRounds: 2,
+          );
+
+          // a's round 1 is 1000 (the group maximum); round 2 waits for the
+          // unscored re-flight and counts zero, but the 100 penalty on the
+          // round still counts.
+          final a = result.standings.last.totals
+              .singleWhere((t) => t.pilotId == 'a');
+          expect(a.penaltyTotal, 100);
+          expect(a.overallScore, 900);
+          expect(a.isPreliminary, isTrue);
+
+          final pending = result.flights
+              .singleWhere((f) => f.pilotId == 'a' && f.round == 2);
+          expect(pending.selected, isFalse);
+          expect(pending.selection, F5jSelectionReason.awaitingClaim);
+        });
+
     test('two flights of one pilot with the same sequence are refused', () {
       expect(
         () => run([
