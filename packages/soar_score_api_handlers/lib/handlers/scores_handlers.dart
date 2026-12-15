@@ -249,7 +249,6 @@ void addScoreRoutes(
       dryRun: body.dryRun,
       expected: body.expectedRevision,
     );
-    var warning = false;
     if (!lock && !outcome.dryRun) {
       // A submission held back by the lock may be due now: run the same
       // acceptance, recalculation and public update as after an entry. The
@@ -260,6 +259,7 @@ void addScoreRoutes(
         await recalculationService.recalculateAfterEntry(
           contestId,
           cause: 'an unlock',
+          onAcceptanceFailure: (_) => outcome = outcome.withFollowUpFailed(),
         );
         // The acceptance may have moved the score's own revision, so the
         // answer and the publish key use what is stored now. A dry run of the
@@ -292,15 +292,13 @@ void addScoreRoutes(
           error,
           stackTrace,
         );
-        warning = true;
+        outcome = outcome.withFollowUpFailed();
       }
     }
-    return jsonResponse({
-      ...outcome.toJson(),
-      // The unlock is stored; the follow-up failed and a repeat of the same
-      // request runs it again.
-      if (warning) 'warning': 'follow_up_failed',
-    });
+    // [LockOutcome.followUpFailed] puts `warning: follow_up_failed` on the
+    // answer: the unlock is stored and a repeat of the same request runs the
+    // follow-up again.
+    return jsonResponse(outcome.toJson());
   });
 
   router.get('/contests/<id>/assignments/<assignmentId>/scores/history', (

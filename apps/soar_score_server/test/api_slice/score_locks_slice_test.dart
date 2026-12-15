@@ -638,11 +638,17 @@ void _tests(SliceBackend backend) {
         final first = await unlockVia(routes, scoreScope(1));
         expect(first['changed'], isTrue);
         expect((await placeholder(slotOf(1, 1))).isLocked, isFalse);
+        expect(
+          first['warning'],
+          'follow_up_failed',
+          reason: 'acceptance failed',
+        );
         expect(await officialOf(1, 1), isNull, reason: 'acceptance failed');
 
         // The response may have been lost: the same request again.
         final again = await unlockVia(routes, scoreScope(1));
         expect(again['changed'], isFalse);
+        expect(again.containsKey('warning'), isFalse);
         final official = (await officialOf(1, 1))!;
         expect(official.selectionOrigin, core.SelectionOrigin.automatic);
         final stored = await placeholder(slotOf(1, 1));

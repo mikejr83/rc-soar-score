@@ -41,6 +41,7 @@ class LockOutcome extends Equatable {
     required this.targetId,
     required this.revision,
     this.dryRun = false,
+    this.followUpFailed = false,
   });
 
   factory LockOutcome.fromJson(Map<String, Object?> json) => LockOutcome(
@@ -58,6 +59,7 @@ class LockOutcome extends Equatable {
     targetId: Id.parse(json['target_id']! as String),
     revision: json['revision']! as int,
     dryRun: json['dry_run'] as bool? ?? false,
+    followUpFailed: json['warning'] == followUpFailedWarning,
   );
 
   /// True for a lock, false for an unlock.
@@ -84,6 +86,14 @@ class LockOutcome extends Equatable {
   final int revision;
   final bool dryRun;
 
+  /// The `warning` an answer carries when the lock change is stored but the
+  /// follow-up (automatic acceptance, recalculation, public update) failed.
+  static const String followUpFailedWarning = 'follow_up_failed';
+
+  /// The unlock is stored, but its follow-up failed: sending the same request
+  /// again runs it. Never set for a lock or a dry run.
+  final bool followUpFailed;
+
   /// This outcome with [revision] as the target's stored revision, for when
   /// something else changed the target after the request (an automatic
   /// acceptance that followed an unlock).
@@ -99,6 +109,23 @@ class LockOutcome extends Equatable {
     targetId: targetId,
     revision: revision,
     dryRun: dryRun,
+    followUpFailed: followUpFailed,
+  );
+
+  /// This outcome marked as having a failed follow-up.
+  LockOutcome withFollowUpFailed() => LockOutcome(
+    lock: lock,
+    scope: scope,
+    round: round,
+    group: group,
+    assignmentId: assignmentId,
+    changed: changed,
+    groups: groups,
+    scores: scores,
+    targetId: targetId,
+    revision: revision,
+    dryRun: dryRun,
+    followUpFailed: true,
   );
 
   Map<String, Object?> toJson() => {
@@ -113,6 +140,7 @@ class LockOutcome extends Equatable {
     'target_id': targetId.value,
     'revision': revision,
     'dry_run': dryRun,
+    if (followUpFailed) 'warning': followUpFailedWarning,
   };
 
   @override
@@ -128,6 +156,7 @@ class LockOutcome extends Equatable {
     targetId,
     revision,
     dryRun,
+    followUpFailed,
   ];
 }
 
