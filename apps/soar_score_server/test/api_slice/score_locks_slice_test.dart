@@ -227,10 +227,15 @@ void _tests(SliceBackend backend) {
       expect((await placeholder(target)).isLocked, isFalse);
       expect((await enter(target, mutation: 'again')).status, 201);
 
+      // The contest's activity list reads a `lock:` or `unlock:` reason as a
+      // contest action: these must not be mistaken for one.
+      for (final event in await audits()) {
+        expect(core.ContestTransitionAudit.actionOf(event), isNull);
+      }
       final events = (await audits()).map((e) => e.reason!).toList();
       expect(events, hasLength(2), reason: 'a repeat is not audited');
-      expect(events.where((e) => e.startsWith('lock: ')), hasLength(1));
-      expect(events.where((e) => e.startsWith('unlock: ')), hasLength(1));
+      expect(events.where((e) => e.startsWith('lock score: ')), hasLength(1));
+      expect(events.where((e) => e.startsWith('unlock score: ')), hasLength(1));
       expect(events.join('|'), contains('protest filed'));
       expect(events.join('|'), contains('resolved'));
     });
@@ -654,7 +659,7 @@ void _tests(SliceBackend backend) {
           stored.scoreRevision,
         );
         expect(
-          (await audits()).where((e) => e.reason!.startsWith('unlock: ')),
+          (await audits()).where((e) => e.reason!.startsWith('unlock score: ')),
           hasLength(1),
         );
       });

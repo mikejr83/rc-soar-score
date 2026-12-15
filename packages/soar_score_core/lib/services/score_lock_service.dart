@@ -142,7 +142,9 @@ class LockOutcome extends Equatable {
 ///
 /// Each change and the audit event that names it are stored in one
 /// transaction. The audit event reuses `StateTransition`, with the reason
-/// `lock: ...` or `unlock: ...`, the scope and the director's reason. Asking
+/// `lock round: ...`, `unlock group: ...` and so on, then the director's
+/// note. The text before the colon is never a contest action name, so the
+/// contest's own lock events (`lock: ...`) stay distinct. Asking
 /// for the state the target already has stores nothing.
 ///
 /// Throws:
@@ -159,6 +161,10 @@ class ScoreLockService {
     Id Function()? newId,
   }) : _clock = clock ?? DateTime.now,
        _newId = newId ?? Id.create;
+
+  /// Whether [event] records a lock (not an unlock) written by this service.
+  static bool isLockEvent(AuditEvent event) =>
+      RegExp(r'^lock (score|group|round): ').hasMatch(event.reason ?? '');
 
   final Repository repository;
   final DateTime Function() _clock;
@@ -281,7 +287,7 @@ class ScoreLockService {
           entityId: round.id,
           revision: round.revision,
           text:
-              '${lock ? 'lock' : 'unlock'}: round ${round.ordinal}; '
+              '${lock ? 'lock' : 'unlock'} round: round ${round.ordinal}; '
               '${outcome.groups} groups, ${outcome.scores} scores',
           reason: reason,
           actorId: actorId,
@@ -340,7 +346,7 @@ class ScoreLockService {
           entityId: stored.id,
           revision: stored.revision,
           text:
-              '${lock ? 'lock' : 'unlock'}: round ${round.ordinal}, '
+              '${lock ? 'lock' : 'unlock'} group: round ${round.ordinal}, '
               'group $group; ${outcome.scores} scores',
           reason: reason,
           actorId: actorId,
@@ -405,7 +411,7 @@ class ScoreLockService {
           entityId: placeholder.id,
           revision: placeholder.revision,
           text:
-              '${lock ? 'lock' : 'unlock'}: '
+              '${lock ? 'lock' : 'unlock'} score: '
               '${pilot == null ? '' : 'pilot $pilot; '}'
               'round ${round.ordinal}, group ${assignment.group}',
           reason: reason,

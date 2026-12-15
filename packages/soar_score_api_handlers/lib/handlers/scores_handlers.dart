@@ -37,7 +37,7 @@ Future<bool> _publicationBehind(
     action: AuditAction.stateTransition,
   )) {
     if (event.entityId == outcome.targetId &&
-        (event.reason ?? '').startsWith('lock: ') &&
+        ScoreLockService.isLockEvent(event) &&
         (lockedAt == null || event.serverTimestamp.isAfter(lockedAt))) {
       lockedAt = event.serverTimestamp;
     }
@@ -157,11 +157,12 @@ Future<String> _unlockPublishKey(
 ///   same request is safe);
 /// - `POST /contests/{id}/locks` locks or unlocks one score, group or round
 ///   (body `action`, `scope`, `round_id`, `group`, `assignment_id`, optional
-///   `reason`, `expected_revision` and `dry_run`; 200). A committed
-///   unlock then runs the automatic acceptance, recalculation and public update
-///   like an entry does, so a held-back submission is accepted when due. The answer says how
-///   many groups and scores the scope covers and whether anything changed;
-///   with `dry_run` nothing is stored. A lock on a level blocks every score
+///   `reason`, `expected_revision` and `dry_run`; 200). The answer says how
+///   many groups and scores the scope covers, whether anything changed, and
+///   the target's `target_id` and `revision`; with `dry_run` nothing is
+///   stored. A committed unlock (a repeat too) then runs the automatic
+///   acceptance, recalculation and, when a held-back score was accepted, the
+///   public update, so a held-back submission is accepted when due. A lock on a level blocks every score
 ///   below it; asking for the state a target already has changes nothing.
 ///   409 `contest_locked` while the contest's administration lock is on,
 ///   `round_not_current`, `assignment_superseded`, `stale_revision`. An
