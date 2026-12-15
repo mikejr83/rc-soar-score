@@ -27,7 +27,7 @@ void _tests(Backend backend) {
   };
 
   test('builds a contest in every lifecycle state', () async {
-    expect(await seeder.seed(), 6);
+    expect(await seeder.seed(), 8);
 
     final contests = await contestsByName();
     expect(contests.values.map((c) => c.lifecycleState).toSet(), {
@@ -49,6 +49,18 @@ void _tests(Backend backend) {
     expect(
       contests['Winter ALES Classic']!.lifecycleState,
       core.LifecycleState.completed,
+    );
+    expect(
+      contests['High Plains ALES Sprint']!.lifecycleState,
+      core.LifecycleState.running,
+    );
+    expect(
+      contests['High Plains ALES Sprint']!.scoringAccess,
+      core.ScoringAccess.open,
+    );
+    expect(
+      contests['Sawtooth ALES Classic']!.lifecycleState,
+      core.LifecycleState.configuring,
     );
   });
 
@@ -159,6 +171,10 @@ void _tests(Backend backend) {
       contests['Club Thermal Fun Fly']!.id,
     );
     expect(configuring.rounds, isEmpty);
+    expect(
+      (await matrix.current(contests['Sawtooth ALES Classic']!.id)).rounds,
+      isEmpty,
+    );
   });
 
   test('adds participants, helpers and teams', () async {

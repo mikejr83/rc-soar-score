@@ -117,9 +117,9 @@ void _tests(Backend backend) {
     expect(results.isStale, isFalse);
   });
 
-  test('only the running contest has pending submissions', () async {
+  test('only the running contests have pending submissions', () async {
     for (final contest in contests.values) {
-      if (contest.name == 'Mountain States Team F5J') continue;
+      if (contest.lifecycleState == core.LifecycleState.running) continue;
       expect(
         await repository.reviewRequestRepository.listOpenForContest(contest.id),
         isEmpty,
