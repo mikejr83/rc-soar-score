@@ -435,6 +435,9 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
 
       // A running contest shows what needs attention and no checklist.
       expect(_key('attention-card'), findsOneWidget);
+      // No pilot has asked for a review yet: no row, and the list still read.
+      // The row with a request needs a participant who can ask (#1174, #1175).
+      expect(_key('attention-link-reviewRequests'), findsNothing);
       expect(_key('setup-checklist-card'), findsNothing);
       expect(_key('activity-card'), findsOneWidget);
 

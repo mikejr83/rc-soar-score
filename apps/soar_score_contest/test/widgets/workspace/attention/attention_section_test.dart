@@ -2,16 +2,36 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soar_score_contest/router.dart';
+import 'package:soar_score_contest/services/workspace/attention/needs_attention.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../../support/matrix_test_support.dart';
 import '../../../support/next_step_widget_support.dart';
 import '../../../support/workspace_facts_support.dart';
 
+Map<String, Object?> _review(CurrentMatrix matrix, {required int round}) => {
+  'id': '019c0000-0000-7000-8000-0000000009${round.toString().padLeft(2, '0')}',
+  'assignment_id': matrix.assignments.first.id.value,
+  'round': round,
+  'group': 1,
+  'flight': 1,
+  'pilot_number': 7,
+  'requested_by': 'pilot',
+  'requested_at': '2026-10-17T15:00:00.000Z',
+  'message': null,
+  'proposed_components': <String, Object?>{},
+  'current_components': <String, Object?>{},
+  'score_revision': 1,
+  'base_score_revision': 1,
+  'stale': false,
+};
+
 WorkspaceServer _server(
   Map<(int, int), DateTime> scored, {
   LifecycleState state = LifecycleState.running,
   int scoresStatus = 200,
+  List<int> reviewRounds = const [],
+  int reviewsStatus = 200,
 }) {
   final matrix = drawnMatrix();
   return WorkspaceServer(
@@ -20,6 +40,8 @@ WorkspaceServer _server(
     matrix: matrix,
     scores: scoresFor(matrix, scored),
     scoresStatus: scoresStatus,
+    reviews: [for (final round in reviewRounds) _review(matrix, round: round)],
+    reviewsStatus: reviewsStatus,
   );
 }
 
@@ -62,6 +84,35 @@ void main() {
     await pumpWorkspace(tester, _server({(1, 1): at(0)}));
 
     expect(find.text('Nothing needs attention'), findsOneWidget);
+  });
+
+  testWidgets('an open review request is listed and the link opens Scoring', (
+    tester,
+  ) async {
+    await pumpWorkspace(tester, _server({(1, 1): at(0)}, reviewRounds: [2]));
+
+    expect(find.text('1 review request is open'), findsOneWidget);
+    expect(find.text('Nothing needs attention'), findsNothing);
+
+    await tester.tap(
+      find.byKey(const ValueKey('attention-link-reviewRequests')),
+    );
+    await tester.pumpAndSettle();
+
+    final router = GoRouter.of(tester.element(find.text('Scoring stub')));
+    expect(
+      router.state.uri.toString(),
+      contestScoringPath(matrixContestId, round: 2),
+    );
+  });
+
+  testWidgets('an unreadable review list does not read as all clear', (
+    tester,
+  ) async {
+    await pumpWorkspace(tester, _server({(1, 1): at(0)}, reviewsStatus: 500));
+
+    expect(find.text('Nothing needs attention'), findsNothing);
+    expect(find.text(NeedsAttention.incompleteText), findsWidgets);
   });
 
   testWidgets('unavailable scores do not read as all clear', (tester) async {

@@ -31,6 +31,8 @@ class WorkspaceServer {
     CurrentMatrix? matrix,
     this.scores,
     this.scoresStatus = 200,
+    this.reviews = const [],
+    this.reviewsStatus = 200,
   }) : contest = _contest(state, lock, access),
        inner = MatrixServer(configuration: configuration, matrix: matrix);
 
@@ -38,6 +40,10 @@ class WorkspaceServer {
   final MatrixServer inner;
   ContestScores? scores;
   int scoresStatus;
+
+  /// The open review requests `GET /contests/{id}/reviews` answers.
+  List<Map<String, Object?>> reviews;
+  int reviewsStatus;
 
   /// When not 404, reading the publication fails with this status.
   int publicationStatus = 404;
@@ -289,6 +295,11 @@ class WorkspaceServer {
       return current != null
           ? _json(current)
           : _coded(publicationStatus, publicationReadCode);
+    }
+    if (request.method == 'GET' && path.endsWith('/reviews')) {
+      return reviewsStatus == 200
+          ? _json({'contest_id': matrixContestId, 'reviews': reviews})
+          : _error(reviewsStatus, 'Reviews failed.');
     }
     if (path.endsWith('/contests/$matrixContestId')) {
       contestReads++;

@@ -42,6 +42,7 @@ abstract final class WorkspaceFactsLoader {
       _landingTables(client, unavailable),
       _audit(client, publicationClient ?? client, contest, actingAccountId),
       _reFlights(client, id),
+      _reviews(publicationClient ?? client, id, unavailable),
     ]);
     final audit = results[4]! as _AuditFacts;
     return WorkspaceFacts.derive(
@@ -52,6 +53,7 @@ abstract final class WorkspaceFactsLoader {
       transitions: audit.transitions,
       activity: audit.activity,
       reFlights: results[5]! as ReFlightList,
+      reviews: results[6]! as List<DirectorReviewDto>,
       unavailable: unavailable,
       isOffline: isOffline,
     );
@@ -65,6 +67,29 @@ abstract final class WorkspaceFactsLoader {
     } on Object {
       return const ReFlightList(reFlights: []);
     }
+  }
+
+  /// The open review requests, read from the service that holds them: the
+  /// hosted one, as for the publication. A director who is signed out (401)
+  /// or whose contest has not synced yet (404) has none there, which is not a
+  /// failed read; any other failure marks the reviews unavailable.
+  static Future<List<DirectorReviewDto>> _reviews(
+    ApiClient client,
+    Id id,
+    Set<WorkspaceFactSource> unavailable,
+  ) async {
+    try {
+      return (await client.directorReviews(id)).reviews;
+    } on ApiHttpError catch (error) {
+      if (error.statusCode == 401 || error.statusCode == 404) {
+        return const [];
+      }
+      _logger.warning('Could not read the open reviews of $id', error);
+    } on Object catch (error) {
+      _logger.warning('Could not read the open reviews of $id', error);
+    }
+    unavailable.add(WorkspaceFactSource.reviews);
+    return const [];
   }
 
   static Future<ContestScores?> _scores(

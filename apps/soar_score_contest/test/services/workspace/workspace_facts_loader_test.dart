@@ -30,6 +30,7 @@ Future<WorkspaceFacts> _load({
   int publicationStatus = 404,
   String publicationErrorCode = 'x',
   int landingTablesStatus = 200,
+  int reviewsStatus = 200,
   Map<String, Object?> publication = const {},
   bool offline = false,
   List<String>? requests,
@@ -82,6 +83,13 @@ Future<WorkspaceFacts> _load({
             : _json({
                 'error': {'code': 'boom', 'message': 'Broken.'},
               }, landingTablesStatus);
+      }
+      if (path.endsWith('/reviews')) {
+        return reviewsStatus == 200
+            ? _json({'contest_id': matrixContestId, 'reviews': <Object>[]})
+            : _json({
+                'error': {'code': 'boom', 'message': 'Broken.'},
+              }, reviewsStatus);
       }
       if (path.endsWith('/publication')) {
         return _json(
@@ -146,10 +154,11 @@ void main() {
         publicationClient: hosted(hostedRequests, 200),
       );
       final hostedUris = hostedRequests.map(Uri.parse).toList();
-      // The hosted client is asked for the publication and its events only.
+      // The hosted client is asked for the publication, its events and the
+      // open reviews, which it holds.
       expect(
         hostedUris.map((uri) => uri.path.split('/').skip(5).join('/')),
-        unorderedEquals(['publication', 'audit-events']),
+        unorderedEquals(['publication', 'audit-events', 'reviews']),
       );
       final hostedAudit = hostedUris.singleWhere(
         (uri) => uri.path.endsWith('/audit-events'),
@@ -194,6 +203,24 @@ void main() {
     expect(facts.publication.visibility, PublicationVisibility.unlisted);
     expect(facts.isOffline, isTrue);
   });
+
+  test('a failed review read is listed, not read as no requests', () async {
+    final facts = await _load(reviewsStatus: 500);
+    expect(facts.unavailable, {WorkspaceFactSource.reviews});
+    expect(facts.openReviews, isEmpty);
+    expect(facts.hasMatrix, isTrue);
+  });
+
+  test(
+    'a signed-out or unsynced contest has no reviews, not a failed read',
+    () async {
+      for (final status in [401, 404]) {
+        final facts = await _load(reviewsStatus: status);
+        expect(facts.unavailable, isEmpty, reason: '$status');
+        expect(facts.openReviews, isEmpty);
+      }
+    },
+  );
 
   test('a failed scores read is listed and the rest still loads', () async {
     final facts = await _load(scoresStatus: 500);
