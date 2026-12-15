@@ -154,6 +154,16 @@ class ScoresService {
         intent.assignmentId: intent,
     };
     final claims = await ReflightClaims.load(repository, contestId);
+    // One read for every round's locked groups (the statement budget of the
+    // score list allows none per round).
+    final lockedGroupsOf = <Id, List<int>>{};
+    for (final group in await repository.roundGroupRepository.listForContest(
+      contestId,
+    )) {
+      if (group.isLocked) {
+        (lockedGroupsOf[group.roundId] ??= []).add(group.groupNumber);
+      }
+    }
     final slots = <ScoreSlot>[];
     final progress = <RoundProgress>[];
     for (final round in rounds) {
@@ -167,11 +177,7 @@ class ScoresService {
           placeholders: placeholders,
           participations: participations,
           excused: claims.excusedSources(live),
-          lockedGroups: [
-            for (final group
-                in await repository.roundGroupRepository.listForRound(round.id))
-              if (group.isLocked) group.groupNumber,
-          ],
+          lockedGroups: lockedGroupsOf[round.id] ?? const [],
         ),
       );
       for (final assignment in live) {
