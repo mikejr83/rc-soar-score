@@ -86,10 +86,10 @@ void addDirectorReviewRoutes(
     if (result.changedScore || releases) {
       // The slots as the decision left them, to tell which ones the pass that
       // follows changes (best effort: it only widens the public update).
-      Map<Id, ScorePlaceholder>? before;
+      Map<Id, Id>? before;
       if (publishingEnabled) {
         try {
-          before = await _slotsOf(repository, contestId);
+          before = await _officialsOf(repository, contestId);
         } on Object catch (error, stackTrace) {
           _logger.warning('Reading the slots failed', error, stackTrace);
         }
@@ -172,26 +172,33 @@ Future<String> _scoreStateToken(Repository repository, Id contestId) async {
   return sha1.convert(utf8.encode(parts.join(','))).toString().substring(0, 16);
 }
 
-Future<Map<Id, ScorePlaceholder>> _slotsOf(
-  Repository repository,
-  Id contestId,
-) async => {
-  for (final slot in await repository.scorePlaceholderRepository.listForContest(
+/// The id of the official score now standing on each slot of [contestId], by
+/// slot id: what tells a score made official from any other write to a slot
+/// (a review opened on it, say).
+Future<Map<Id, Id>> _officialsOf(Repository repository, Id contestId) async {
+  final slots = await repository.scorePlaceholderRepository.listForContest(
     contestId,
-  ))
-    slot.id: slot,
-};
+  );
+  final current = await repository.officialScoreRepository
+      .currentForPlaceholders([for (final slot in slots) slot.id]);
+  return {for (final entry in current.entries) entry.key: entry.value.id};
+}
 
-/// The assignments whose slot changed since [before], or none when [before]
-/// is unknown.
+/// The assignments whose standing official score is not the one in [before],
+/// or none when [before] is unknown.
 Future<List<Id>> _changedAssignments(
   Repository repository,
   Id contestId,
-  Map<Id, ScorePlaceholder>? before,
+  Map<Id, Id>? before,
 ) async {
   if (before == null) return const [];
+  final after = await _officialsOf(repository, contestId);
+  final slots = await repository.scorePlaceholderRepository.listForContest(
+    contestId,
+  );
   return [
-    for (final slot in (await _slotsOf(repository, contestId)).values)
-      if (before[slot.id]?.revision != slot.revision) slot.assignmentId,
+    for (final slot in slots)
+      if (after[slot.id] != null && after[slot.id] != before[slot.id])
+        slot.assignmentId,
   ];
 }
