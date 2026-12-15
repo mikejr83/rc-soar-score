@@ -48,7 +48,7 @@ void main() {
     expect(_key('score-indicator-pilot-entry-${first.value}'), findsOneWidget);
   });
 
-  testWidgets('the Review indicator stays hidden until review exists', (
+  testWidgets('the Review indicator shows a slot that is in review', (
     tester,
   ) async {
     final first = scoringAssignmentId(1, 1);
@@ -56,7 +56,17 @@ void main() {
       ..seedPendingSubmission(first, _flight, inReview: true);
     await pumpScoringPage(tester, server, round: 1, group: 1);
 
-    expect(find.text('Review'), findsNothing);
+    expect(find.text(_l10n.scoreReviewChip), findsOneWidget);
+    expect(_key('score-indicator-review-${first.value}'), findsOneWidget);
+  });
+
+  testWidgets('a slot that is not in review has no Review indicator', (
+    tester,
+  ) async {
+    final first = scoringAssignmentId(1, 1);
+    final server = ScoringServer()..seedPendingSubmission(first, _flight);
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+
     expect(_key('score-indicator-review-${first.value}'), findsNothing);
   });
 

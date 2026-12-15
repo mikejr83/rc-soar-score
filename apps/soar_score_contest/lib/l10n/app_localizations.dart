@@ -3,7 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
@@ -82,7 +82,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -90,7 +91,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -8740,6 +8743,180 @@ abstract class AppLocalizations {
   /// **'results hiding'**
   String get resultsCardWhat;
 
+  /// Message when the review was decided elsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'This request was already decided another way. The list is refreshed.'**
+  String get reviewAlreadyDecided;
+
+  /// Button that approves a review request and makes the proposed score official.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get reviewApprove;
+
+  /// Tooltip of the Approve button of the review dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the proposed score official.'**
+  String get reviewApproveTooltip;
+
+  /// Snackbar after the director approved a review request.
+  ///
+  /// In en, this message translates to:
+  /// **'Review approved. The proposed score is official.'**
+  String get reviewApproved;
+
+  /// Technical line of the review dialog: the score version the request was made on and the one that stands now.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on score version {base}; the score is now at version {current}.'**
+  String reviewBaseRevision(int base, int current);
+
+  /// Tooltip of the Review chip on a score row.
+  ///
+  /// In en, this message translates to:
+  /// **'A review request is pending. Select to decide it.'**
+  String get reviewChipTooltip;
+
+  /// Button that closes a review request whose score has changed since.
+  ///
+  /// In en, this message translates to:
+  /// **'Close request'**
+  String get reviewClose;
+
+  /// Tooltip of the Close request button of the review dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the request without changing the score.'**
+  String get reviewCloseTooltip;
+
+  /// Snackbar after the director closed a review request.
+  ///
+  /// In en, this message translates to:
+  /// **'Review request closed.'**
+  String get reviewClosedSnack;
+
+  /// Label of the score that stands now in the review dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Score now'**
+  String get reviewCurrentLabel;
+
+  /// Helper text of the director's message field in the review dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'The pilot reads it when you reject the request.'**
+  String get reviewDecisionMessageHelper;
+
+  /// Label of the director's message field in the review dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message to the pilot (optional)'**
+  String get reviewDecisionMessageLabel;
+
+  /// Title of the dialog in which the director decides a review request.
+  ///
+  /// In en, this message translates to:
+  /// **'Review request · {pilot}'**
+  String reviewDialogTitle(String pilot);
+
+  /// Line under the review dialog title: the round and group of the flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round}, {group}'**
+  String reviewDialogWhere(int round, String group);
+
+  /// Message when the list of review requests could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'The review requests could not be read.'**
+  String get reviewLoadFailed;
+
+  /// Note in the review dialog when the score is locked.
+  ///
+  /// In en, this message translates to:
+  /// **'This score is locked. Unlock it to decide the request.'**
+  String get reviewLockedNote;
+
+  /// Heading above the requester's message in the review dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Message from the requester'**
+  String get reviewMessageHeading;
+
+  /// Message when the director's app has no hosted service to decide a review on.
+  ///
+  /// In en, this message translates to:
+  /// **'Review requests are decided on the hosted service. Connect to it and try again.'**
+  String get reviewNeedsHostedService;
+
+  /// Shown as the current score of a review when no official score exists yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is official yet.'**
+  String get reviewNoCurrentScore;
+
+  /// Snackbar when the director opens a review that was decided or closed meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'That review request is no longer open. The list is refreshed.'**
+  String get reviewNoLongerOpen;
+
+  /// Message when the score moved while the director decided.
+  ///
+  /// In en, this message translates to:
+  /// **'The score changed in the meantime. Close the request to keep the current score.'**
+  String get reviewNowStale;
+
+  /// Label of the score the pilot proposes in the review dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed score'**
+  String get reviewProposedLabel;
+
+  /// Button that rejects a review request and keeps the current score.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get reviewReject;
+
+  /// Tooltip of the Reject button of the review dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the current score and tell the pilot.'**
+  String get reviewRejectTooltip;
+
+  /// Snackbar after the director rejected a review request.
+  ///
+  /// In en, this message translates to:
+  /// **'Review rejected. The score stands.'**
+  String get reviewRejected;
+
+  /// Who asked for the review and when, when a helper did.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested by the pilot\'s helper · {time}'**
+  String reviewRequestedByHelper(String time);
+
+  /// Who asked for the review and when, when the pilot did.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested by the pilot · {time}'**
+  String reviewRequestedByPilot(String time);
+
+  /// Note in the review dialog when the pilot has retired.
+  ///
+  /// In en, this message translates to:
+  /// **'This pilot has retired. The decision still applies to this flight.'**
+  String get reviewRetiredNote;
+
+  /// Note in the review dialog when the score moved after the request.
+  ///
+  /// In en, this message translates to:
+  /// **'The score changed after this request was made, so it can no longer be approved or rejected. Close the request to keep the current score.'**
+  String get reviewStaleNote;
+
   /// Tooltip for the back button.
   ///
   /// In en, this message translates to:
@@ -10041,12 +10218,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Review'**
   String get scoreReviewChip;
-
-  /// Tooltip of the Review chip.
-  ///
-  /// In en, this message translates to:
-  /// **'A review request is pending. The review panel comes in a later release.'**
-  String get scoreReviewTooltip;
 
   /// Context strip chip: some, not all, scores of the round are in.
   ///

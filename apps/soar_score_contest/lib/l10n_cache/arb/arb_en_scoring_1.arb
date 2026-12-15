@@ -87,10 +87,6 @@
   "@scoreFixToSave": {
     "description": "Red line under the status chip of a row the director left with a mistake that blocks saving it."
   },
-  "scoreReviewTooltip": "A review request is pending. The review panel comes in a later release.",
-  "@scoreReviewTooltip": {
-    "description": "Tooltip of the Review chip."
-  },
   "scoreMarkAllSkipEdited": "{count, plural, one{1 row with unsaved edits is left out.} other{{count} rows with unsaved edits are left out.}}",
   "@scoreMarkAllSkipEdited": {
     "description": "Part of the Mark all dialog and result.",

@@ -104,7 +104,7 @@ void main() {
     expect(_row(c, 1).isPilotEntry, isFalse);
   });
 
-  test('review stays hidden until review decisions exist', () async {
+  test('a slot in review has an open review', () async {
     final server = ScoringServer()
       ..seedPendingSubmission(
         scoringAssignmentId(1, 1),
@@ -113,6 +113,7 @@ void main() {
       );
     final c = await _open(server);
 
-    expect(_row(c, 1).hasOpenReview, isFalse);
+    expect(_row(c, 1).hasOpenReview, isTrue);
+    expect(_row(c, 2).hasOpenReview, isFalse);
   });
 }

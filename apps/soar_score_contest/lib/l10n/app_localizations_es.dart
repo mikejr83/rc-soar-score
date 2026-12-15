@@ -6004,6 +6004,117 @@ class AppLocalizationsEs extends AppLocalizations {
   String get resultsCardWhat => 'ocultamiento de resultados';
 
   @override
+  String get reviewAlreadyDecided =>
+      'Esta solicitud ya se decidió de otra manera. La lista se ha actualizado.';
+
+  @override
+  String get reviewApprove => 'Aprobar';
+
+  @override
+  String get reviewApproveTooltip => 'Hacer oficial la puntuación propuesta.';
+
+  @override
+  String get reviewApproved =>
+      'Revisión aprobada. La puntuación propuesta es oficial.';
+
+  @override
+  String reviewBaseRevision(int base, int current) {
+    return 'Basada en la versión $base de la puntuación; ahora está en la versión $current.';
+  }
+
+  @override
+  String get reviewChipTooltip =>
+      'Hay una solicitud de revisión pendiente. Selecciona para decidirla.';
+
+  @override
+  String get reviewClose => 'Cerrar solicitud';
+
+  @override
+  String get reviewCloseTooltip =>
+      'Cerrar la solicitud sin cambiar la puntuación.';
+
+  @override
+  String get reviewClosedSnack => 'Solicitud de revisión cerrada.';
+
+  @override
+  String get reviewCurrentLabel => 'Puntuación actual';
+
+  @override
+  String get reviewDecisionMessageHelper =>
+      'El piloto lo lee si rechazas la solicitud.';
+
+  @override
+  String get reviewDecisionMessageLabel =>
+      'Tu mensaje para el piloto (opcional)';
+
+  @override
+  String reviewDialogTitle(String pilot) {
+    return 'Solicitud de revisión · $pilot';
+  }
+
+  @override
+  String reviewDialogWhere(int round, String group) {
+    return 'Ronda $round, $group';
+  }
+
+  @override
+  String get reviewLoadFailed =>
+      'No se pudieron leer las solicitudes de revisión.';
+
+  @override
+  String get reviewLockedNote =>
+      'Esta puntuación está bloqueada. Desbloquéala para decidir la solicitud.';
+
+  @override
+  String get reviewMessageHeading => 'Mensaje del solicitante';
+
+  @override
+  String get reviewNeedsHostedService =>
+      'Las solicitudes de revisión se deciden en el servicio alojado. Conéctate a él e inténtalo de nuevo.';
+
+  @override
+  String get reviewNoCurrentScore => 'Todavía no hay nada oficial.';
+
+  @override
+  String get reviewNoLongerOpen =>
+      'Esa solicitud de revisión ya no está abierta. La lista se ha actualizado.';
+
+  @override
+  String get reviewNowStale =>
+      'La puntuación cambió entretanto. Cierra la solicitud para conservar la puntuación actual.';
+
+  @override
+  String get reviewProposedLabel => 'Puntuación propuesta';
+
+  @override
+  String get reviewReject => 'Rechazar';
+
+  @override
+  String get reviewRejectTooltip =>
+      'Mantener la puntuación actual e informar al piloto.';
+
+  @override
+  String get reviewRejected => 'Revisión rechazada. La puntuación se mantiene.';
+
+  @override
+  String reviewRequestedByHelper(String time) {
+    return 'Solicitada por el ayudante del piloto · $time';
+  }
+
+  @override
+  String reviewRequestedByPilot(String time) {
+    return 'Solicitada por el piloto · $time';
+  }
+
+  @override
+  String get reviewRetiredNote =>
+      'Este piloto se ha retirado. La decisión sigue aplicándose a este vuelo.';
+
+  @override
+  String get reviewStaleNote =>
+      'La puntuación cambió después de esta solicitud, por lo que ya no se puede aprobar ni rechazar. Cierra la solicitud para conservar la puntuación actual.';
+
+  @override
   String get rolesBackToRoles => 'Volver a roles';
 
   @override
@@ -6904,10 +7015,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scoreReviewChip => 'Revisión';
-
-  @override
-  String get scoreReviewTooltip =>
-      'Hay una solicitud de revisión pendiente. El panel de revisión llegará en una versión posterior.';
 
   @override
   String get scoreRoundInProgress => 'Ronda en curso';

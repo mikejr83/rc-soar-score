@@ -1,0 +1,306 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:soar_score_api/soar_score_api.dart';
+import 'package:soar_score_core/soar_score_core.dart';
+
+import '../../l10n/app_localizations.dart';
+import '../../services/preferences/director_time.dart';
+import '../../services/scoring/director_review_controller.dart';
+import '../../services/scoring/score_components_text.dart';
+
+/// What the director did in the review dialog: the decision, and how the
+/// service answered. `null` from [showReviewDecisionDialog] is a cancel.
+typedef ReviewDialogResult = ({
+  ReviewDecisionOutcome decision,
+  ReviewDecisionStatus result,
+});
+
+/// The most the director's message may hold, as on the service.
+const reviewMessageLimit = 500;
+
+/// Opens the dialog in which the director decides [review]: the score now
+/// beside the proposed one, the requester's message, and Approve / Reject with
+/// a message back. A request whose score moved since can only be closed.
+/// A locked score cannot be decided until it is unlocked.
+///
+/// The dialog sends the decision itself through [controller], so a refusal is
+/// shown in it and the director can try again. It returns once the decision
+/// was made, or the review turned out not to be open any more.
+Future<ReviewDialogResult?> showReviewDecisionDialog(
+  BuildContext context, {
+  required DirectorReviewController controller,
+  required DirectorReviewDto review,
+  required String pilotName,
+  required String groupName,
+  required List<LandingResult> landings,
+  required bool locked,
+  required bool retired,
+}) => showDialog<ReviewDialogResult>(
+  context: context,
+  builder: (context) => ReviewDecisionDialog(
+    controller: controller,
+    review: review,
+    pilotName: pilotName,
+    groupName: groupName,
+    landings: landings,
+    locked: locked,
+    retired: retired,
+  ),
+);
+
+class ReviewDecisionDialog extends StatefulWidget {
+  const ReviewDecisionDialog({
+    super.key,
+    required this.controller,
+    required this.review,
+    required this.pilotName,
+    required this.groupName,
+    required this.landings,
+    required this.locked,
+    required this.retired,
+  });
+
+  final DirectorReviewController controller;
+  final DirectorReviewDto review;
+  final String pilotName;
+
+  /// What follows "Round N," for the flight: "group A".
+  final String groupName;
+  final List<LandingResult> landings;
+  final bool locked;
+  final bool retired;
+
+  @override
+  State<ReviewDecisionDialog> createState() => _ReviewDecisionDialogState();
+}
+
+class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
+  final _message = TextEditingController();
+  bool _busy = false;
+  String? _error;
+
+  /// The service said the score moved while the dialog was open.
+  bool _staleNow = false;
+
+  bool get _stale => widget.review.stale || _staleNow;
+
+  @override
+  void dispose() {
+    _message.dispose();
+    super.dispose();
+  }
+
+  Future<void> _decide(ReviewDecisionOutcome decision) async {
+    final words = AppLocalizations.of(context);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final result = await widget.controller.decide(
+      widget.review,
+      decision,
+      message: _message.text,
+    );
+    if (!mounted) return;
+    switch (result) {
+      case ReviewDecisionStatus.decided || ReviewDecisionStatus.notOpen:
+        Navigator.of(context).pop((decision: decision, result: result));
+      case ReviewDecisionStatus.stale:
+        setState(() {
+          _busy = false;
+          _staleNow = true;
+          _error = words.reviewNowStale;
+        });
+      case ReviewDecisionStatus.hostedOnly:
+        setState(() {
+          _busy = false;
+          _error = words.reviewNeedsHostedService;
+        });
+      case ReviewDecisionStatus.failed:
+        setState(() {
+          _busy = false;
+          _error =
+              widget.controller.decisionFailure?.sentence ??
+              words.reviewLoadFailed;
+        });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final words = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final review = widget.review;
+    final time = DirectorTime.of(context);
+    final requestedAt = time(review.requestedAt);
+    final proposed = ScoreComponentsText.describe(
+      review.proposedComponents,
+      landings: widget.landings,
+    );
+    final current = review.currentComponents.isEmpty
+        ? words.reviewNoCurrentScore
+        : ScoreComponentsText.describe(
+            review.currentComponents,
+            landings: widget.landings,
+          );
+    final message = review.message?.trim();
+    final canDecide = !_busy && !widget.locked;
+    return AlertDialog(
+      key: const ValueKey('review-dialog'),
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(words.reviewDialogTitle(widget.pilotName)),
+          Text(
+            words.reviewDialogWhere(review.round, widget.groupName),
+            style: theme.textTheme.bodyMedium,
+          ),
+        ],
+      ),
+      content: SizedBox(
+        width: 480,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                review.requestedBy == 'helper'
+                    ? words.reviewRequestedByHelper(requestedAt)
+                    : words.reviewRequestedByPilot(requestedAt),
+                key: const ValueKey('review-requested-by'),
+                style: theme.textTheme.bodySmall,
+              ),
+              const SizedBox(height: 12),
+              _labelled(
+                theme,
+                words.reviewCurrentLabel,
+                current,
+                const ValueKey('review-current'),
+              ),
+              const SizedBox(height: 8),
+              _labelled(
+                theme,
+                words.reviewProposedLabel,
+                proposed,
+                const ValueKey('review-proposed'),
+              ),
+              if (message != null && message.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text(
+                  words.reviewMessageHeading,
+                  style: theme.textTheme.labelMedium,
+                ),
+                Text(
+                  message,
+                  key: const ValueKey('review-participant-message'),
+                ),
+              ],
+              if (_stale) ...[
+                const SizedBox(height: 12),
+                Text(
+                  words.reviewStaleNote,
+                  key: const ValueKey('review-stale-note'),
+                ),
+                Text(
+                  words.reviewBaseRevision(
+                    review.baseScoreRevision,
+                    review.scoreRevision,
+                  ),
+                  key: const ValueKey('review-base-revision'),
+                  style: theme.textTheme.bodySmall,
+                ),
+              ],
+              if (widget.locked) ...[
+                const SizedBox(height: 12),
+                Text(
+                  words.reviewLockedNote,
+                  key: const ValueKey('review-locked-note'),
+                  style: TextStyle(color: theme.colorScheme.error),
+                ),
+              ],
+              if (widget.retired) ...[
+                const SizedBox(height: 12),
+                Text(
+                  words.reviewRetiredNote,
+                  key: const ValueKey('review-retired-note'),
+                ),
+              ],
+              const SizedBox(height: 16),
+              TextField(
+                key: const ValueKey('review-decision-message'),
+                controller: _message,
+                enabled: !_busy,
+                maxLength: reviewMessageLimit,
+                maxLines: 3,
+                minLines: 1,
+                decoration: InputDecoration(
+                  labelText: words.reviewDecisionMessageLabel,
+                  helperText: words.reviewDecisionMessageHelper,
+                  helperMaxLines: 2,
+                ),
+              ),
+              if (_error case final error?)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(
+                    error,
+                    key: const ValueKey('review-error'),
+                    style: TextStyle(color: theme.colorScheme.error),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          key: const ValueKey('review-cancel'),
+          onPressed: _busy ? null : () => Navigator.of(context).pop(),
+          child: Text(words.cancelButton),
+        ),
+        if (_stale)
+          Tooltip(
+            message: words.reviewCloseTooltip,
+            child: FilledButton(
+              key: const ValueKey('review-supersede'),
+              onPressed: canDecide
+                  ? () => _decide(ReviewDecisionOutcome.supersede)
+                  : null,
+              child: Text(words.reviewClose),
+            ),
+          )
+        else ...[
+          Tooltip(
+            message: words.reviewRejectTooltip,
+            child: OutlinedButton(
+              key: const ValueKey('review-reject'),
+              onPressed: canDecide
+                  ? () => _decide(ReviewDecisionOutcome.reject)
+                  : null,
+              child: Text(words.reviewReject),
+            ),
+          ),
+          Tooltip(
+            message: words.reviewApproveTooltip,
+            child: FilledButton(
+              key: const ValueKey('review-approve'),
+              onPressed: canDecide
+                  ? () => _decide(ReviewDecisionOutcome.approve)
+                  : null,
+              child: Text(words.reviewApprove),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _labelled(ThemeData theme, String label, String value, Key key) =>
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: theme.textTheme.labelMedium),
+          Text(value, key: key, style: theme.textTheme.bodyLarge),
+        ],
+      );
+}

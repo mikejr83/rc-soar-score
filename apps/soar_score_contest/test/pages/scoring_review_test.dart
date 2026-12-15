@@ -1,0 +1,259 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:soar_score_api/soar_score_api.dart';
+import 'package:soar_score_contest/l10n/app_localizations_en.dart';
+import 'package:soar_score_core/soar_score_core.dart';
+
+import '../support/scoring_test_support.dart';
+
+final _l10n = AppLocalizationsEn();
+
+const _current = {'time_flown': 540, 'launch_height': 120};
+const _proposed = {'time_flown': 600, 'launch_height': 120};
+
+Id _id(int n) =>
+    Id.parse('019c0000-0000-7000-8000-000e${n.toString().padLeft(8, '0')}');
+
+Finder _key(String key) => find.byKey(ValueKey(key));
+
+DirectorReviewDto _review(
+  int pilot, {
+  bool stale = false,
+  String? message = 'My timer read longer.',
+  String requestedBy = 'pilot',
+}) => DirectorReviewDto(
+  id: _id(pilot),
+  assignmentId: scoringAssignmentId(1, pilot),
+  round: 1,
+  group: 1,
+  flight: 1,
+  pilotNumber: pilot,
+  requestedBy: requestedBy,
+  requestedAt: DateTime.utc(2026, 10, 17, 15, 30),
+  message: message,
+  proposedComponents: _proposed,
+  currentComponents: _current,
+  scoreRevision: stale ? 2 : 1,
+  baseScoreRevision: 1,
+  stale: stale,
+);
+
+/// A server with pilot 1's score official and a review open on it.
+ScoringServer _server({DirectorReviewDto? review}) {
+  final first = scoringAssignmentId(1, 1);
+  return ScoringServer()
+    ..seedScore(first, _current)
+    ..seedReviewOverScore(first)
+    ..openReviews = [review ?? _review(1)];
+}
+
+Future<void> _openDialog(WidgetTester tester) async {
+  final first = scoringAssignmentId(1, 1);
+  await tester.tap(_key('score-indicator-review-open-${first.value}'));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets('the Review chip opens the request with both scores', (
+    tester,
+  ) async {
+    final server = _server();
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    expect(_key('review-dialog'), findsOneWidget);
+    expect(find.text(_l10n.reviewDialogTitle('Ann Lee')), findsOneWidget);
+    expect(tester.widget<Text>(_key('review-current')).data, contains('9:00'));
+    expect(
+      tester.widget<Text>(_key('review-proposed')).data,
+      contains('10:00'),
+    );
+    expect(find.text('My timer read longer.'), findsOneWidget);
+    expect(
+      tester.widget<Text>(_key('review-requested-by')).data,
+      startsWith('Requested by the pilot · '),
+    );
+    expect(_key('review-stale-note'), findsNothing);
+    expect(_key('review-approve'), findsOneWidget);
+    expect(_key('review-reject'), findsOneWidget);
+  });
+
+  testWidgets('approving sends the decision and says so', (tester) async {
+    final server = _server();
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    await tester.tap(_key('review-approve'));
+    await tester.pumpAndSettle();
+
+    expect(server.reviewDecisions, hasLength(1));
+    expect(server.reviewDecisions.single['decision'], 'approve');
+    expect(_key('review-dialog'), findsNothing);
+    expect(find.text(_l10n.reviewApproved), findsOneWidget);
+    // The chip is gone: the slot left InReview and shows the new score.
+    expect(
+      _key('score-indicator-review-${scoringAssignmentId(1, 1).value}'),
+      findsNothing,
+    );
+  });
+
+  testWidgets('rejecting sends the message for the pilot', (tester) async {
+    final server = _server();
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    await tester.enterText(
+      _key('review-decision-message'),
+      '  Timer checked. ',
+    );
+    await tester.tap(_key('review-reject'));
+    await tester.pumpAndSettle();
+
+    expect(server.reviewDecisions.single['decision'], 'reject');
+    expect(server.reviewDecisions.single['message'], 'Timer checked.');
+    expect(find.text(_l10n.reviewRejected), findsOneWidget);
+  });
+
+  testWidgets('a stale request can only be closed', (tester) async {
+    final server = _server(review: _review(1, stale: true));
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    expect(_key('review-stale-note'), findsOneWidget);
+    expect(_key('review-base-revision'), findsOneWidget);
+    expect(_key('review-approve'), findsNothing);
+    expect(_key('review-reject'), findsNothing);
+
+    await tester.tap(_key('review-supersede'));
+    await tester.pumpAndSettle();
+
+    expect(server.reviewDecisions.single['decision'], 'supersede');
+    expect(find.text(_l10n.reviewClosedSnack), findsOneWidget);
+  });
+
+  testWidgets('a score that moved while deciding turns into close only', (
+    tester,
+  ) async {
+    final server = _server()
+      ..reviewDecisionStatus = 409
+      ..reviewDecisionCode = 'review_stale';
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    await tester.tap(_key('review-approve'));
+    await tester.pumpAndSettle();
+
+    expect(_key('review-dialog'), findsOneWidget);
+    expect(find.text(_l10n.reviewNowStale), findsOneWidget);
+    expect(_key('review-approve'), findsNothing);
+    expect(_key('review-supersede'), findsOneWidget);
+  });
+
+  testWidgets('a locked score cannot be decided', (tester) async {
+    final server = _server();
+    server.lockedScores.add(scoringAssignmentId(1, 1));
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    expect(_key('review-locked-note'), findsOneWidget);
+    expect(
+      tester.widget<FilledButton>(_key('review-approve')).onPressed,
+      isNull,
+    );
+    expect(
+      tester.widget<OutlinedButton>(_key('review-reject')).onPressed,
+      isNull,
+    );
+  });
+
+  testWidgets('a refusal is shown and the dialog stays open', (tester) async {
+    final server = _server()
+      ..reviewDecisionStatus = 409
+      ..reviewDecisionCode = 'group_locked';
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    await tester.tap(_key('review-approve'));
+    await tester.pumpAndSettle();
+
+    expect(_key('review-error'), findsOneWidget);
+    expect(_key('review-dialog'), findsOneWidget);
+    expect(
+      tester.widget<FilledButton>(_key('review-approve')).onPressed,
+      isNotNull,
+    );
+  });
+
+  testWidgets('a request decided another way closes the dialog and says so', (
+    tester,
+  ) async {
+    final server = _server()
+      ..reviewDecisionStatus = 409
+      ..reviewDecisionCode = 'review_decided';
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    await tester.tap(_key('review-reject'));
+    await tester.pumpAndSettle();
+
+    expect(_key('review-dialog'), findsNothing);
+    expect(find.text(_l10n.reviewAlreadyDecided), findsOneWidget);
+  });
+
+  testWidgets(
+    'an installation says reviews are decided on the hosted service',
+    (tester) async {
+      final server = _server();
+      server.reviewDecisionStatus = 409;
+      server.reviewDecisionCode = 'backend_only';
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _openDialog(tester);
+
+      await tester.tap(_key('review-approve'));
+      await tester.pumpAndSettle();
+
+      expect(find.text(_l10n.reviewNeedsHostedService), findsOneWidget);
+      expect(_key('review-dialog'), findsOneWidget);
+    },
+  );
+
+  testWidgets('a helper request says so', (tester) async {
+    final server = _server(review: _review(1, requestedBy: 'helper'));
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    expect(
+      tester.widget<Text>(_key('review-requested-by')).data,
+      startsWith("Requested by the pilot's helper · "),
+    );
+  });
+
+  testWidgets('Cancel closes the dialog without a decision', (tester) async {
+    final server = _server();
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    await tester.tap(_key('review-cancel'));
+    await tester.pumpAndSettle();
+
+    expect(_key('review-dialog'), findsNothing);
+    expect(server.reviewDecisions, isEmpty);
+  });
+
+  testWidgets('a service without reviews leaves the chip inert', (
+    tester,
+  ) async {
+    final first = scoringAssignmentId(1, 1);
+    final server = ScoringServer()
+      ..seedScore(first, _current)
+      ..seedReviewOverScore(first);
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+
+    expect(_key('score-indicator-review-${first.value}'), findsOneWidget);
+    await _openDialog(tester);
+
+    expect(_key('review-dialog'), findsNothing);
+    expect(find.text(_l10n.reviewLoadFailed), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}

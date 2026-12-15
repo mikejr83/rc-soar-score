@@ -1005,11 +1005,58 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
     webOnly: true,
   );
 
+  // #1173: the Review chip of the held-back row opens the request; approving
+  // it makes the pilot's proposed score official. The E2E server runs with
+  // publishing on in this journey, so the hosted-only decision route answers.
+  await journey.step(
+    'Round 3: the director approves the pilot review from its row',
+    () => inContest(() async {
+      final reviewed = waiting.last;
+      await openGroupOf(tester, data, 3, reviewed);
+      final row = (await rowOf(tester, reviewed))!;
+      final chip = _key('score-indicator-review-${row.id.value}');
+      await pumpUntilFound(tester, chip);
+
+      await tapVisible(
+        tester,
+        _key('score-indicator-review-open-${row.id.value}'),
+      );
+      await pumpUntilFound(tester, _key('review-dialog'));
+      // The request names what the pilot asked for (8:15) and its message.
+      expect(
+        tester.widget<Text>(_key('review-proposed')).data,
+        contains('8:15'),
+      );
+      expect(find.text('My timer read longer.'), findsOneWidget);
+      expect(_key('review-stale-note'), findsNothing);
+
+      await tapVisible(tester, _key('review-approve'));
+      await pumpUntilGone(tester, _key('review-dialog'));
+      await pumpUntilFound(
+        tester,
+        find.text(AppLocalizationsEn().reviewApproved),
+      );
+
+      // The proposed score is official and the held-back chip is gone.
+      var saved = (await rowOf(tester, reviewed))!;
+      for (var i = 0; i < 30 && saved.status != RowStatus.official; i++) {
+        await tester.pump(const Duration(seconds: 1));
+        saved = (await rowOf(tester, reviewed))!;
+      }
+      expect(saved.status, RowStatus.official);
+      expect(saved.slot!.officialScore!.components['time_flown'], 495);
+      expect(saved.hasOpenReview, isFalse);
+      expect(chip, findsNothing);
+      await leaveGroupDiscardingPending(tester);
+    }),
+    webOnly: true,
+  );
+
   await journey.step(
     'Round 3: what is still pending is adopted so the round can be completed',
     () => inContest(() async {
-      // The director's "mark official" for everything left (a review is
-      // superseded with the adoption); the page follows the next Refresh.
+      // The director's "mark official" for everything left; the page follows
+      // the next Refresh.
       await adoptPendingAsDirector(contestName: data.contestName, round: 3);
       // A snackbar left by an earlier step can still cover the status bar's
       // Refresh on the web run.

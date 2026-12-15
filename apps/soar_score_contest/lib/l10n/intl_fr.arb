@@ -9396,10 +9396,6 @@
     "description": "Indicator chip on a score row whose review request waits for the director. Hidden until review decisions exist."
   },
   "scoreReviewChip": "Examen",
-  "@scoreReviewTooltip": {
-    "description": "Tooltip of the Review chip."
-  },
-  "scoreReviewTooltip": "Une demande d'examen est en attente. Le panneau d'examen sera disponible dans une version ultérieure.",
   "@scoreRoundInProgress": {
     "description": "Context strip chip: some, not all, scores of the round are in."
   },
@@ -14316,5 +14312,152 @@
   "pilotAccountsUnavailable": "L’annuaire des pilotes est inaccessible. Réessayez plus tard.",
   "@pilotAccountsUnavailable": {
     "description": "Shown when the pilot directory could not be reached."
+  },
+  "reviewAlreadyDecided": "Cette demande a déjà été tranchée autrement. La liste est actualisée.",
+  "@reviewAlreadyDecided": {
+    "description": "Message when the review was decided elsewhere."
+  },
+  "reviewApprove": "Approuver",
+  "@reviewApprove": {
+    "description": "Button that approves a review request and makes the proposed score official."
+  },
+  "reviewApproveTooltip": "Rendre officiel le score proposé.",
+  "@reviewApproveTooltip": {
+    "description": "Tooltip of the Approve button of the review dialog."
+  },
+  "reviewApproved": "Révision approuvée. Le score proposé est officiel.",
+  "@reviewApproved": {
+    "description": "Snackbar after the director approved a review request."
+  },
+  "reviewBaseRevision": "Basée sur la version {base} du score ; le score est maintenant à la version {current}.",
+  "@reviewBaseRevision": {
+    "description": "Technical line of the review dialog: the score version the request was made on and the one that stands now.",
+    "placeholders": {
+      "base": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewChipTooltip": "Une demande de révision est en attente. Sélectionnez pour statuer.",
+  "@reviewChipTooltip": {
+    "description": "Tooltip of the Review chip on a score row."
+  },
+  "reviewClose": "Fermer la demande",
+  "@reviewClose": {
+    "description": "Button that closes a review request whose score has changed since."
+  },
+  "reviewCloseTooltip": "Fermer la demande sans modifier le score.",
+  "@reviewCloseTooltip": {
+    "description": "Tooltip of the Close request button of the review dialog."
+  },
+  "reviewClosedSnack": "Demande de révision fermée.",
+  "@reviewClosedSnack": {
+    "description": "Snackbar after the director closed a review request."
+  },
+  "reviewCurrentLabel": "Score actuel",
+  "@reviewCurrentLabel": {
+    "description": "Label of the score that stands now in the review dialog."
+  },
+  "reviewDecisionMessageHelper": "Le pilote le lit si vous rejetez la demande.",
+  "@reviewDecisionMessageHelper": {
+    "description": "Helper text of the director's message field in the review dialog."
+  },
+  "reviewDecisionMessageLabel": "Votre message au pilote (facultatif)",
+  "@reviewDecisionMessageLabel": {
+    "description": "Label of the director's message field in the review dialog."
+  },
+  "reviewDialogTitle": "Demande de révision · {pilot}",
+  "@reviewDialogTitle": {
+    "description": "Title of the dialog in which the director decides a review request.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewDialogWhere": "Manche {round}, {group}",
+  "@reviewDialogWhere": {
+    "description": "Line under the review dialog title: the round and group of the flight.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewLoadFailed": "Les demandes de révision n'ont pas pu être lues.",
+  "@reviewLoadFailed": {
+    "description": "Message when the list of review requests could not be loaded."
+  },
+  "reviewLockedNote": "Ce score est verrouillé. Déverrouillez-le pour statuer sur la demande.",
+  "@reviewLockedNote": {
+    "description": "Note in the review dialog when the score is locked."
+  },
+  "reviewMessageHeading": "Message du demandeur",
+  "@reviewMessageHeading": {
+    "description": "Heading above the requester's message in the review dialog."
+  },
+  "reviewNeedsHostedService": "Les demandes de révision sont tranchées sur le service hébergé. Connectez-vous-y et réessayez.",
+  "@reviewNeedsHostedService": {
+    "description": "Message when the director's app has no hosted service to decide a review on."
+  },
+  "reviewNoCurrentScore": "Rien n'est encore officiel.",
+  "@reviewNoCurrentScore": {
+    "description": "Shown as the current score of a review when no official score exists yet."
+  },
+  "reviewNoLongerOpen": "Cette demande de révision n'est plus ouverte. La liste est actualisée.",
+  "@reviewNoLongerOpen": {
+    "description": "Snackbar when the director opens a review that was decided or closed meanwhile."
+  },
+  "reviewNowStale": "Le score a changé entre-temps. Fermez la demande pour conserver le score actuel.",
+  "@reviewNowStale": {
+    "description": "Message when the score moved while the director decided."
+  },
+  "reviewProposedLabel": "Score proposé",
+  "@reviewProposedLabel": {
+    "description": "Label of the score the pilot proposes in the review dialog."
+  },
+  "reviewReject": "Rejeter",
+  "@reviewReject": {
+    "description": "Button that rejects a review request and keeps the current score."
+  },
+  "reviewRejectTooltip": "Conserver le score actuel et en informer le pilote.",
+  "@reviewRejectTooltip": {
+    "description": "Tooltip of the Reject button of the review dialog."
+  },
+  "reviewRejected": "Révision rejetée. Le score est maintenu.",
+  "@reviewRejected": {
+    "description": "Snackbar after the director rejected a review request."
+  },
+  "reviewRequestedByHelper": "Demandée par l'assistant du pilote · {time}",
+  "@reviewRequestedByHelper": {
+    "description": "Who asked for the review and when, when a helper did.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewRequestedByPilot": "Demandée par le pilote · {time}",
+  "@reviewRequestedByPilot": {
+    "description": "Who asked for the review and when, when the pilot did.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewRetiredNote": "Ce pilote a abandonné. La décision s'applique toujours à ce vol.",
+  "@reviewRetiredNote": {
+    "description": "Note in the review dialog when the pilot has retired."
+  },
+  "reviewStaleNote": "Le score a changé après cette demande ; elle ne peut plus être approuvée ni rejetée. Fermez la demande pour conserver le score actuel.",
+  "@reviewStaleNote": {
+    "description": "Note in the review dialog when the score moved after the request."
   }
 }
