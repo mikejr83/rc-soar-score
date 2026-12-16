@@ -847,6 +847,45 @@ void main() {
       expect(find.text('Changed'), findsNothing);
     });
 
+    testWidgets('superseded and locked: read-only, with the changes marked', (
+      tester,
+    ) async {
+      await _openReview(
+        tester,
+        _Repository(
+          review: _request(
+            ReviewStatus.superseded,
+            components: const {
+              'time_flown': 570,
+              'launch_height': 50,
+              'landing': 'good',
+            },
+          ),
+          unavailable: ReviewUnavailable.locked,
+        ),
+      );
+      expect(find.text('Send review request'), findsNothing);
+      expect(
+        tester.widget<TextField>(find.byType(TextField).at(0)).enabled,
+        isFalse,
+      );
+      // Time and height differ from the stored score; landing does not.
+      expect(find.text('Changed'), findsNWidgets(2));
+    });
+
+    testWidgets('superseded and locked, unchanged: nothing is marked', (
+      tester,
+    ) async {
+      await _openReview(
+        tester,
+        _Repository(
+          review: _request(ReviewStatus.superseded, components: _stored),
+          unavailable: ReviewUnavailable.locked,
+        ),
+      );
+      expect(find.text('Changed'), findsNothing);
+    });
+
     testWidgets('superseded: closed, and a new request can be written', (
       tester,
     ) async {

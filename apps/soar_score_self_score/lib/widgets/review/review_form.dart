@@ -228,8 +228,12 @@ class _ReviewFormState extends State<ReviewForm> {
   /// request that was approved has become the score, so it has none.
   bool get _showMarkers => switch (_request?.status) {
     null => _editable,
-    ReviewStatus.open || ReviewStatus.rejected => true,
-    ReviewStatus.approved || ReviewStatus.superseded => _editable,
+    // A superseded request that cannot be replaced (the score is locked) is
+    // read-only, and its proposal differs from the score as entered.
+    ReviewStatus.open ||
+    ReviewStatus.rejected ||
+    ReviewStatus.superseded => true,
+    ReviewStatus.approved => _editable,
   };
 
   void _update(VoidCallback change) => setState(() {
