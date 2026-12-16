@@ -31,7 +31,12 @@ class AttentionSection extends StatelessWidget {
       builder: (context, sync, summary, syncing) => NeedsAttentionCard(
         attention: NeedsAttention.of(
           facts,
-          sources: [...NeedsAttention.defaultSources, SyncSource(summary)],
+          sources: [
+            ...NeedsAttention.sourcesFor(
+              localOnly: summary?.localOnly ?? false,
+            ),
+            SyncSource(summary),
+          ],
         ),
         onRetry: scope.reloadFacts,
         onOpen: (item) {

@@ -7,9 +7,14 @@ import 'attention_source.dart';
 /// counts them; the link opens the Scoring page at the earliest round with an
 /// open request. Deciding the last request of a round removes it from the row.
 ///
-/// A review list that could not be read is unavailable, never "none".
+/// A review list that could not be read is unavailable, never "none", except
+/// for a contest that is [localOnly] (no account behind it): it never reaches
+/// the service, so there is nothing to read and no request can exist.
 class ReviewRequestsSource implements AttentionSource {
-  const ReviewRequestsSource();
+  const ReviewRequestsSource({this.localOnly = false});
+
+  /// True when the contest's sync summary says it has no account behind it.
+  final bool localOnly;
 
   /// How many pilots the detail names before it says "and N more".
   static const int namedPilots = 3;
@@ -17,7 +22,9 @@ class ReviewRequestsSource implements AttentionSource {
   @override
   AttentionResult read(WorkspaceFacts facts) {
     if (facts.unavailable.contains(WorkspaceFactSource.reviews)) {
-      return const AttentionResult.unavailable();
+      return localOnly
+          ? const AttentionResult()
+          : const AttentionResult.unavailable();
     }
     final open = facts.openReviews;
     if (open.isEmpty) {

@@ -211,16 +211,17 @@ void main() {
     expect(facts.hasMatrix, isTrue);
   });
 
-  test(
-    'a signed-out or unsynced contest has no reviews, not a failed read',
-    () async {
-      for (final status in [401, 404]) {
-        final facts = await _load(reviewsStatus: status);
-        expect(facts.unavailable, isEmpty, reason: '$status');
-        expect(facts.openReviews, isEmpty);
-      }
-    },
-  );
+  test('a contest the service does not know has no reviews', () async {
+    final facts = await _load(reviewsStatus: 404);
+    expect(facts.unavailable, isEmpty);
+    expect(facts.openReviews, isEmpty);
+  });
+
+  test('a 401 on the review read is unavailable, not no reviews', () async {
+    final facts = await _load(reviewsStatus: 401);
+    expect(facts.unavailable, {WorkspaceFactSource.reviews});
+    expect(facts.openReviews, isEmpty);
+  });
 
   test('a failed scores read is listed and the rest still loads', () async {
     final facts = await _load(scoresStatus: 500);

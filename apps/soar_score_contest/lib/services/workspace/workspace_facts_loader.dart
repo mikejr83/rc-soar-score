@@ -70,9 +70,12 @@ abstract final class WorkspaceFactsLoader {
   }
 
   /// The open review requests, read from the service that holds them: the
-  /// hosted one, as for the publication. A director who is signed out (401)
-  /// or whose contest has not synced yet (404) has none there, which is not a
-  /// failed read; any other failure marks the reviews unavailable.
+  /// hosted one, as for the publication. A contest the service does not know
+  /// yet (404) has none there. A 401 is unavailable, not "none": the service
+  /// answers it before it looks, and a token that could not be renewed leaves
+  /// a director signed in. A contest that is local only is told apart by the
+  /// sync summary, which `ReviewRequestsSource` reads. Any other failure also
+  /// marks the reviews unavailable.
   static Future<List<DirectorReviewDto>> _reviews(
     ApiClient client,
     Id id,
@@ -81,7 +84,7 @@ abstract final class WorkspaceFactsLoader {
     try {
       return (await client.directorReviews(id)).reviews;
     } on ApiHttpError catch (error) {
-      if (error.statusCode == 401 || error.statusCode == 404) {
+      if (error.statusCode == 404) {
         return const [];
       }
       _logger.warning('Could not read the open reviews of $id', error);

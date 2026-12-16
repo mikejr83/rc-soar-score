@@ -19,6 +19,12 @@ class NeedsAttention extends Equatable {
     ReviewRequestsSource(),
   ];
 
+  /// The default sources for a contest whose sync summary says [localOnly].
+  static List<AttentionSource> sourcesFor({bool localOnly = false}) => [
+    const MissingScoresSource(),
+    ReviewRequestsSource(localOnly: localOnly),
+  ];
+
   /// The words under "Nothing needs attention".
   static const String emptyTitle = 'Nothing needs attention';
   static const String emptyText =

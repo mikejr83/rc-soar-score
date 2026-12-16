@@ -126,6 +126,14 @@ void main() {
     expect(result.items, isEmpty);
   });
 
+  test('an unread list of a local-only contest adds no row and no warning', () {
+    final result = const ReviewRequestsSource(localOnly: true)
+        .read(_facts(const [], unavailable: {WorkspaceFactSource.reviews}));
+
+    expect(result.available, isTrue);
+    expect(result.items, isEmpty);
+  });
+
   test('the list is not all clear with an open request or an unread list', () {
     final matrix = drawnMatrix();
     final open = NeedsAttention.of(
