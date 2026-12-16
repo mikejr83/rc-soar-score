@@ -2,6 +2,7 @@ import 'package:logging/logging.dart';
 import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
+import '../exchange/contest_exchange.dart';
 import '../matrix/matrix_page_data.dart';
 import 'activity/activity_facts.dart';
 import 'publication_facts.dart';
@@ -42,7 +43,7 @@ abstract final class WorkspaceFactsLoader {
       _landingTables(client, unavailable),
       _audit(client, publicationClient ?? client, contest, actingAccountId),
       _reFlights(client, id),
-      _reviews(publicationClient ?? client, id, unavailable),
+      _reviews(publicationClient ?? client, contest, unavailable),
     ]);
     final audit = results[4]! as _AuditFacts;
     return WorkspaceFacts.derive(
@@ -73,14 +74,30 @@ abstract final class WorkspaceFactsLoader {
   /// hosted one, as for the publication. A contest the service does not know
   /// yet (404) has none there. A 401 is unavailable, not "none": the service
   /// answers it before it looks, and a token that could not be renewed leaves
-  /// a director signed in. A contest that is local only is told apart by the
-  /// sync summary, which `ReviewRequestsSource` reads. Any other failure also
-  /// marks the reviews unavailable.
+  /// a director signed in; nothing on the device tells a contest that was
+  /// never hosted from one that cannot be reached now, so there is no
+  /// exception. Any other failure also marks the reviews unavailable.
+  ///
+  /// A contest imported for inspection is a frozen copy that keeps the
+  /// original contest id: the hosted service would answer for the live
+  /// contest, whose reviews the copy does not hold. It reads none, and the
+  /// reviews are not marked unavailable.
   static Future<List<DirectorReviewDto>> _reviews(
     ApiClient client,
-    Id id,
+    Contest contest,
     Set<WorkspaceFactSource> unavailable,
   ) async {
+    final id = contest.id;
+    try {
+      final exchange = ContestExchange.current;
+      if (exchange != null &&
+          (await exchange.inspectionContests()).contains(id)) {
+        return const [];
+      }
+    } on Object catch (error) {
+      // Unreadable markers: read the reviews, a failure shows as unavailable.
+      _logger.warning('Could not tell if $id is an inspection copy', error);
+    }
     try {
       return (await client.directorReviews(id)).reviews;
     } on ApiHttpError catch (error) {

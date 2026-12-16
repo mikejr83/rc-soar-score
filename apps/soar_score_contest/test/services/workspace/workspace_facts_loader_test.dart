@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:soar_score_api/soar_score_api.dart';
+import 'package:soar_score_contest/services/exchange/contest_exchange.dart';
 import 'package:soar_score_contest/services/workspace/activity/activity_entry.dart';
 import 'package:soar_score_contest/services/workspace/activity/activity_facts.dart';
 import 'package:soar_score_contest/services/workspace/publication_facts.dart';
@@ -116,6 +117,21 @@ Future<WorkspaceFacts> _load({
   );
 }
 
+/// An exchange that only knows which contests are inspection copies.
+class _InspectionExchange implements ContestExchange {
+  _InspectionExchange(this.ids);
+
+  final Set<String> ids;
+
+  @override
+  Future<Set<Id>> inspectionContests() async => {
+    for (final i in ids) Id.parse(i),
+  };
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void main() {
   test('loads the facts without fetching the contest again', () async {
     final requests = <String>[];
@@ -216,6 +232,33 @@ void main() {
     expect(facts.unavailable, isEmpty);
     expect(facts.openReviews, isEmpty);
   });
+
+  test(
+    'an inspection copy reads no live reviews and is not unavailable',
+    () async {
+      ContestExchange.current = _InspectionExchange({matrixContestId});
+      addTearDown(() => ContestExchange.current = null);
+      final requests = <String>[];
+
+      final facts = await _load(reviewsStatus: 500, requests: requests);
+
+      expect(requests.where((path) => path.endsWith('/reviews')), isEmpty);
+      expect(facts.unavailable, isEmpty);
+      expect(facts.openReviews, isEmpty);
+    },
+  );
+
+  test(
+    'a contest that is not an inspection copy still reads its reviews',
+    () async {
+      ContestExchange.current = _InspectionExchange({Id.create().value});
+      addTearDown(() => ContestExchange.current = null);
+
+      final facts = await _load(reviewsStatus: 500);
+
+      expect(facts.unavailable, {WorkspaceFactSource.reviews});
+    },
+  );
 
   test('a 401 on the review read is unavailable, not no reviews', () async {
     final facts = await _load(reviewsStatus: 401);
