@@ -12,6 +12,10 @@ import '../../services/scoring/score_components_text.dart';
 typedef ReviewDialogResult = ({
   ReviewDecisionOutcome decision,
   ReviewDecisionStatus result,
+
+  /// Whether the decision was made but the public update after it failed and
+  /// stays pending on the service (#1187).
+  bool publicUpdatePending,
 });
 
 /// The most the director's message may hold, as on the service.
@@ -103,7 +107,11 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
     if (!mounted) return;
     switch (result) {
       case ReviewDecisionStatus.decided || ReviewDecisionStatus.notOpen:
-        Navigator.of(context).pop((decision: decision, result: result));
+        Navigator.of(context).pop((
+          decision: decision,
+          result: result,
+          publicUpdatePending: widget.controller.publicUpdateWarning != null,
+        ));
       case ReviewDecisionStatus.stale:
         setState(() {
           _busy = false;

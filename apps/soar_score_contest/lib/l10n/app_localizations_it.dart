@@ -6079,6 +6079,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reviewProposedLabel => 'Punteggio proposto';
 
   @override
+  String get reviewPublicUpdatePending =>
+      'L\'aggiornamento pubblico non è riuscito e verrà ritentato; i risultati pubblici potrebbero restare indietro per un po\'.';
+
+  @override
   String get reviewReject => 'Respingi';
 
   @override

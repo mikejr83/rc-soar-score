@@ -8875,6 +8875,12 @@ abstract class AppLocalizations {
   /// **'Proposed score'**
   String get reviewProposedLabel;
 
+  /// Added to the snackbar after a review decision when the update of the public results failed and stays pending on the service.
+  ///
+  /// In en, this message translates to:
+  /// **'The public update failed and will be retried; public results may lag for a while.'**
+  String get reviewPublicUpdatePending;
+
   /// Button that rejects a review request and keeps the current score.
   ///
   /// In en, this message translates to:

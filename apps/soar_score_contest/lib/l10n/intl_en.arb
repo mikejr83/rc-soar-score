@@ -7325,6 +7325,15 @@
       "it": "Punteggio proposto"
     }
   },
+  "@reviewPublicUpdatePending": {
+    "description": "Added to the snackbar after a review decision when the update of the public results failed and stays pending on the service.",
+    "x-translations": {
+      "de": "Die öffentliche Aktualisierung ist fehlgeschlagen und wird erneut versucht; die öffentlichen Ergebnisse können kurz zurückliegen.",
+      "es": "La actualización pública falló y se reintentará; los resultados públicos pueden ir un poco por detrás.",
+      "fr": "La mise à jour publique a échoué et sera retentée ; les résultats publics peuvent avoir un peu de retard.",
+      "it": "L'aggiornamento pubblico non è riuscito e verrà ritentato; i risultati pubblici potrebbero restare indietro per un po'."
+    }
+  },
   "@reviewReject": {
     "description": "Button that rejects a review request and keeps the current score.",
     "x-translations": {
@@ -13726,6 +13735,7 @@
   "reviewNoLongerOpen": "That review request is no longer open. The list is refreshed.",
   "reviewNowStale": "The score changed in the meantime. Close the request to keep the current score.",
   "reviewProposedLabel": "Proposed score",
+  "reviewPublicUpdatePending": "The public update failed and will be retried; public results may lag for a while.",
   "reviewReject": "Reject",
   "reviewRejectTooltip": "Keep the current score and tell the pilot.",
   "reviewRejected": "Review rejected. The score stands.",

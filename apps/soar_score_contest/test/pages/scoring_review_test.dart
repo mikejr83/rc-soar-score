@@ -97,6 +97,22 @@ void main() {
     );
   });
 
+  testWidgets('a failed public update is said after the decision', (
+    tester,
+  ) async {
+    final server = _server()..reviewPublicUpdateWarning = 'publish failed';
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    await tester.tap(_key('review-approve'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('${_l10n.reviewApproved} ${_l10n.reviewPublicUpdatePending}'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('rejecting sends the message for the pilot', (tester) async {
     final server = _server();
     await pumpScoringPage(tester, server, round: 1, group: 1);

@@ -45,6 +45,10 @@ class DirectorReviewController extends ChangeNotifier {
   /// null.
   ApiFailure? decisionFailure;
 
+  /// The notice of the last decision whose public update failed and stays
+  /// pending on the service (#1187), or null.
+  String? publicUpdateWarning;
+
   Map<Id, DirectorReviewDto> _byAssignment = const {};
   final Set<Id> _deciding = {};
 
@@ -117,10 +121,11 @@ class DirectorReviewController extends ChangeNotifier {
   }) async {
     if (!_deciding.add(review.id)) return ReviewDecisionStatus.failed;
     decisionFailure = null;
+    publicUpdateWarning = null;
     notifyListeners();
     try {
       final trimmed = message?.trim();
-      await client.decideReview(
+      final answer = await client.decideReview(
         contestId,
         review.id,
         DecideReviewRequest(
@@ -128,6 +133,7 @@ class DirectorReviewController extends ChangeNotifier {
           message: trimmed == null || trimmed.isEmpty ? null : trimmed,
         ),
       );
+      publicUpdateWarning = answer.publicUpdateWarning;
       _decided.add(review.id);
       _byAssignment = {
         for (final e in _byAssignment.entries)

@@ -14422,6 +14422,10 @@
   "@reviewProposedLabel": {
     "description": "Label of the score the pilot proposes in the review dialog."
   },
+  "reviewPublicUpdatePending": "L'aggiornamento pubblico non è riuscito e verrà ritentato; i risultati pubblici potrebbero restare indietro per un po'.",
+  "@reviewPublicUpdatePending": {
+    "description": "Added to the snackbar after a review decision when the update of the public results failed and stays pending on the service."
+  },
   "reviewReject": "Respingi",
   "@reviewReject": {
     "description": "Button that rejects a review request and keeps the current score."

@@ -612,12 +612,17 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     await c.refresh();
     if (!mounted) return;
     final done = AppLocalizations.of(context);
-    _snack(switch ((outcome.result, outcome.decision)) {
+    final said = switch ((outcome.result, outcome.decision)) {
       (ReviewDecisionStatus.notOpen, _) => done.reviewAlreadyDecided,
       (_, ReviewDecisionOutcome.approve) => done.reviewApproved,
       (_, ReviewDecisionOutcome.reject) => done.reviewRejected,
       (_, ReviewDecisionOutcome.supersede) => done.reviewClosedSnack,
-    });
+    };
+    _snack(
+      outcome.publicUpdatePending
+          ? '$said ${done.reviewPublicUpdatePending}'
+          : said,
+    );
   }
 
   void _snack(String text) {

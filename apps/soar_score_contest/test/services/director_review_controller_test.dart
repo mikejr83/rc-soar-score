@@ -87,6 +87,27 @@ void main() {
     },
   );
 
+  test('the public update warning of a decision is kept', () async {
+    final server = ScoringServer()
+      ..openReviews = [_review(1), _review(2)]
+      ..reviewPublicUpdateWarning = 'publish failed';
+    final controller = _controller(server);
+    await controller.load();
+
+    await controller.decide(
+      controller.open.first,
+      ReviewDecisionOutcome.approve,
+    );
+    expect(controller.publicUpdateWarning, 'publish failed');
+
+    server.reviewPublicUpdateWarning = null;
+    await controller.decide(
+      controller.open.single,
+      ReviewDecisionOutcome.reject,
+    );
+    expect(controller.publicUpdateWarning, isNull);
+  });
+
   test('refusals are sorted for the page', () async {
     for (final (code, status, expected) in [
       ('review_decided', 409, ReviewDecisionStatus.notOpen),

@@ -119,6 +119,9 @@ class ScoringServer {
 
   /// Answers a decision with this status and [reviewDecisionCode].
   int reviewDecisionStatus = 201;
+
+  /// Sent as `public_update_warning` with a successful decision.
+  String? reviewPublicUpdateWarning;
   String reviewDecisionCode = 'internal_error';
 
   /// Slots whose score is locked on its own.
@@ -1051,6 +1054,7 @@ class ScoringServer {
             },
             scoreRevision: review.scoreRevision + 1,
             replayed: false,
+            publicUpdateWarning: reviewPublicUpdateWarning,
           ).toJson(),
           201,
         );

@@ -6098,6 +6098,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reviewProposedLabel => 'Vorgeschlagene Wertung';
 
   @override
+  String get reviewPublicUpdatePending =>
+      'Die öffentliche Aktualisierung ist fehlgeschlagen und wird erneut versucht; die öffentlichen Ergebnisse können kurz zurückliegen.';
+
+  @override
   String get reviewReject => 'Ablehnen';
 
   @override
