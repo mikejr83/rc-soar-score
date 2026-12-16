@@ -25,6 +25,10 @@ abstract final class GatedOperation {
 
   /// The listing of the slots of a contest.
   static const listSlots = 'listSlots';
+
+  /// The write of a contest's calculated results (flights and standings),
+  /// after the calculation read its inputs.
+  static const storeResults = 'storeResults';
 }
 
 /// A pause set by [GatedRepository.pauseOnce]: the code under test stops at
@@ -95,6 +99,7 @@ class GatedRepository extends Repository {
   );
   late final _slots = _GatedSlots(super.scorePlaceholderRepository, this);
   late final _publisher = _GatedPublisher(super.publicationPublisher, this);
+  late final _results = _GatedResults(super.resultsRepository, this);
 
   @override
   core.OfficialScoreRepository get officialScoreRepository => _official;
@@ -104,6 +109,9 @@ class GatedRepository extends Repository {
 
   @override
   core.PublicationPublisher get publicationPublisher => _publisher;
+
+  @override
+  core.ResultsRepository get resultsRepository => _results;
 
   late final _invitations = _GatedInvitations(super.invitationRepository, this);
   late final _links = _GatedLinks(super.participantAccountLinkRepository, this);
@@ -325,6 +333,24 @@ class _GatedPublisher implements core.PublicationPublisher {
       projection: projection,
       attempt: attempt,
     );
+  }
+}
+
+class _GatedResults implements core.ResultsRepository {
+  _GatedResults(this._real, this._gate);
+
+  final core.ResultsRepository _real;
+  final GatedRepository _gate;
+
+  @override
+  Future<void> replaceResultsForContest(
+    core.Id contestId,
+    Iterable<core.FlightResult> flights,
+    Iterable<core.ParticipationStanding> standings,
+    Iterable<core.TeamStanding> teams,
+  ) async {
+    await _gate.hit(GatedOperation.storeResults);
+    return _real.replaceResultsForContest(contestId, flights, standings, teams);
   }
 }
 

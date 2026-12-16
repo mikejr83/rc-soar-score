@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:soar_score_api/soar_score_api.dart';
+import 'package:soar_score_contest/services/exchange/contest_exchange.dart';
 import 'package:soar_score_contest/services/workspace/activity/activity_entry.dart';
 import 'package:soar_score_contest/services/workspace/activity/activity_facts.dart';
 import 'package:soar_score_contest/services/workspace/publication_facts.dart';
@@ -30,6 +31,7 @@ Future<WorkspaceFacts> _load({
   int publicationStatus = 404,
   String publicationErrorCode = 'x',
   int landingTablesStatus = 200,
+  int reviewsStatus = 200,
   Map<String, Object?> publication = const {},
   bool offline = false,
   List<String>? requests,
@@ -83,6 +85,13 @@ Future<WorkspaceFacts> _load({
                 'error': {'code': 'boom', 'message': 'Broken.'},
               }, landingTablesStatus);
       }
+      if (path.endsWith('/reviews')) {
+        return reviewsStatus == 200
+            ? _json({'contest_id': matrixContestId, 'reviews': <Object>[]})
+            : _json({
+                'error': {'code': 'boom', 'message': 'Broken.'},
+              }, reviewsStatus);
+      }
       if (path.endsWith('/publication')) {
         return _json(
           publicationStatus == 200
@@ -106,6 +115,25 @@ Future<WorkspaceFacts> _load({
     isOffline: offline,
     actingAccountId: actingAccountId,
   );
+}
+
+/// An exchange that only knows which contests are inspection copies.
+class _InspectionExchange implements ContestExchange {
+  _InspectionExchange(this.ids, {this.fails = false});
+
+  final Set<String> ids;
+  final bool fails;
+
+  @override
+  Future<Set<Id>> inspectionContests() async {
+    if (fails) {
+      throw StateError('markers unreadable');
+    }
+    return {for (final i in ids) Id.parse(i)};
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 void main() {
@@ -146,10 +174,11 @@ void main() {
         publicationClient: hosted(hostedRequests, 200),
       );
       final hostedUris = hostedRequests.map(Uri.parse).toList();
-      // The hosted client is asked for the publication and its events only.
+      // The hosted client is asked for the publication, its events and the
+      // open reviews, which it holds.
       expect(
         hostedUris.map((uri) => uri.path.split('/').skip(5).join('/')),
-        unorderedEquals(['publication', 'audit-events']),
+        unorderedEquals(['publication', 'audit-events', 'reviews']),
       );
       final hostedAudit = hostedUris.singleWhere(
         (uri) => uri.path.endsWith('/audit-events'),
@@ -193,6 +222,74 @@ void main() {
     );
     expect(facts.publication.visibility, PublicationVisibility.unlisted);
     expect(facts.isOffline, isTrue);
+  });
+
+  test('a failed review read is listed, not read as no requests', () async {
+    final facts = await _load(reviewsStatus: 500);
+    expect(facts.unavailable, {WorkspaceFactSource.reviews});
+    expect(facts.openReviews, isEmpty);
+    expect(facts.hasMatrix, isTrue);
+  });
+
+  test('a contest the service does not know has no reviews', () async {
+    final facts = await _load(reviewsStatus: 404);
+    expect(facts.unavailable, isEmpty);
+    expect(facts.openReviews, isEmpty);
+  });
+
+  test(
+    'an inspection copy reads no live reviews and is not unavailable',
+    () async {
+      ContestExchange.current = _InspectionExchange({matrixContestId});
+      addTearDown(() => ContestExchange.current = null);
+      final requests = <String>[];
+
+      final facts = await _load(reviewsStatus: 500, requests: requests);
+
+      expect(requests.where((path) => path.endsWith('/reviews')), isEmpty);
+      expect(facts.unavailable, isEmpty);
+      expect(facts.openReviews, isEmpty);
+    },
+  );
+
+  test(
+    'a contest that is not an inspection copy still reads its reviews',
+    () async {
+      ContestExchange.current = _InspectionExchange({Id.create().value});
+      addTearDown(() => ContestExchange.current = null);
+
+      final facts = await _load(reviewsStatus: 500);
+
+      expect(facts.unavailable, {WorkspaceFactSource.reviews});
+    },
+  );
+
+  test('unreadable inspection markers make no hosted review read', () async {
+    ContestExchange.current = _InspectionExchange({}, fails: true);
+    addTearDown(() => ContestExchange.current = null);
+    final requests = <String>[];
+
+    final facts = await _load(requests: requests);
+
+    expect(requests.where((path) => path.endsWith('/reviews')), isEmpty);
+    expect(facts.unavailable, {WorkspaceFactSource.reviews});
+    expect(facts.openReviews, isEmpty);
+  });
+
+  test('a normal contest makes exactly one hosted review read', () async {
+    ContestExchange.current = _InspectionExchange({});
+    addTearDown(() => ContestExchange.current = null);
+    final requests = <String>[];
+
+    await _load(requests: requests);
+
+    expect(requests.where((path) => path.endsWith('/reviews')), hasLength(1));
+  });
+
+  test('a 401 on the review read is unavailable, not no reviews', () async {
+    final facts = await _load(reviewsStatus: 401);
+    expect(facts.unavailable, {WorkspaceFactSource.reviews});
+    expect(facts.openReviews, isEmpty);
   });
 
   test('a failed scores read is listed and the rest still loads', () async {

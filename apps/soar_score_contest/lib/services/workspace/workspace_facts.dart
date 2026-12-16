@@ -12,6 +12,7 @@ import '../matrix/round_progress_view.dart';
 import 'activity/activity_facts.dart';
 import 'current_group_facts.dart';
 import 'latest_score.dart';
+import 'open_review_fact.dart';
 import 'participant_number_range.dart';
 import 'publication_facts.dart';
 import 'transition_facts.dart';
@@ -52,6 +53,7 @@ class WorkspaceFacts extends Equatable {
     required this.publication,
     required this.transitions,
     required this.activity,
+    required this.openReviews,
     required this.unavailable,
     required this.isOffline,
   });
@@ -70,6 +72,7 @@ class WorkspaceFacts extends Equatable {
     PublicationFacts publication = PublicationFacts.unknown,
     TransitionFacts transitions = TransitionFacts.unknown,
     ActivityFacts activity = ActivityFacts.none,
+    List<DirectorReviewDto> reviews = const [],
     Set<WorkspaceFactSource> unavailable = const {},
     bool isOffline = false,
   }) {
@@ -249,6 +252,11 @@ class WorkspaceFacts extends Equatable {
       publication: publication,
       transitions: transitions,
       activity: activity,
+      openReviews: OpenReviewFact.listOf(
+        reviews,
+        assignments: matrix.assignments,
+        pilots: data.pilots,
+      ),
       unavailable: Set.unmodifiable(unavailable),
       isOffline: isOffline,
     );
@@ -285,6 +293,7 @@ class WorkspaceFacts extends Equatable {
           publication: publication,
           transitions: transitions,
           activity: activity,
+          openReviews: openReviews,
           unavailable: unavailable,
           isOffline: isOffline,
         );
@@ -506,6 +515,10 @@ class WorkspaceFacts extends Equatable {
   /// The newest audit events as lines for the recent-activity card.
   final ActivityFacts activity;
 
+  /// The open score review requests, in round, group, pilot order; empty
+  /// when none are open or when the read failed (see [unavailable]).
+  final List<OpenReviewFact> openReviews;
+
   /// Secondary reads that failed.
   final Set<WorkspaceFactSource> unavailable;
   final bool isOffline;
@@ -553,6 +566,7 @@ class WorkspaceFacts extends Equatable {
     publication,
     transitions,
     activity,
+    openReviews,
     unavailable,
     isOffline,
   ];

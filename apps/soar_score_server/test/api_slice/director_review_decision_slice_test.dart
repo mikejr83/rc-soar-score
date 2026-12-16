@@ -1613,6 +1613,12 @@ class _SkippableRecalculation extends core.RecalculationService {
   Future<String?> recalculateAfterEntry(
     core.Id contestId, {
     String cause = 'a score entry',
-  }) async =>
-      skip() ? 'skipped' : super.recalculateAfterEntry(contestId, cause: cause);
+    void Function(Object)? onAcceptanceFailure,
+  }) async => skip()
+      ? 'skipped'
+      : super.recalculateAfterEntry(
+          contestId,
+          cause: cause,
+          onAcceptanceFailure: onAcceptanceFailure,
+        );
 }

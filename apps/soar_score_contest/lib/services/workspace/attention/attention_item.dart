@@ -1,7 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-/// The kinds of row the needs-attention list can show. The review and sync
-/// rows arrive with their own tickets (#375, #376).
+/// The kinds of row the needs-attention list can show.
 enum AttentionKind { missingScores, reviewRequests, rejectedSync }
 
 /// One row of the needs-attention list: a count, what it is, the detail and
