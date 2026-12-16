@@ -37,6 +37,7 @@ class ScoreRowActions {
     required this.onReinstate,
     required this.onSelectReFlight,
     this.onReFlightDetails,
+    this.onLock,
   });
 
   final VoidCallback onActivate;
@@ -68,6 +69,10 @@ class ScoreRowActions {
   /// Opens the pilot's round with its re-flights; `null` when the pilot has
   /// no re-flight in this round.
   final VoidCallback? onReFlightDetails;
+
+  /// Locks or unlocks this score, after asking; `null` for a flight with no
+  /// score slot.
+  final VoidCallback? onLock;
 }
 
 /// One pilot of the group: a grid row under the table heading. Time and
@@ -94,6 +99,7 @@ class ScoreRowTile extends StatefulWidget {
     this.theirs,
     this.focusField,
     this.retireBlocked,
+    this.lockBlocked,
     this.reFlyBlocked,
     this.movedFrom,
     this.reFlight,
@@ -136,6 +142,10 @@ class ScoreRowTile extends StatefulWidget {
 
   /// Why the pilot cannot be retired or reinstated now, or null.
   final String? retireBlocked;
+
+  /// Why this score's own lock cannot be changed now (the words the menu
+  /// shows), or null.
+  final String? lockBlocked;
 
   /// Why the pilot cannot be selected for a re-flight now, or null.
   final ReFlyRowBlock? reFlyBlocked;
@@ -1221,6 +1231,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
             'discard' => widget.actions.onDiscard(),
             'retire' => widget.actions.onRetire(),
             'reinstate' => widget.actions.onReinstate(),
+            'lock' => widget.actions.onLock?.call(),
             _ => null,
           },
           itemBuilder: (context) => [
@@ -1284,6 +1295,20 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
                 value: 'reinstate',
                 enabled: blocked == null,
                 child: Text(blocked ?? words.scoreReinstateMenu(round)),
+              ),
+            if (widget.actions.onLock != null)
+              PopupMenuItem<String>(
+                key: const ValueKey('menu-lock-score'),
+                value: 'lock',
+                enabled: widget.lockBlocked == null,
+                child: MenuLabel(
+                  label: row.slot?.placeholder.isLocked ?? false
+                      ? words.scoreUnlockMenuScore
+                      : words.scoreLockMenuScore,
+                  note: widget.lockBlocked,
+                  noteKey: const ValueKey('menu-lock-score-note'),
+                  locked: widget.lockBlocked != null,
+                ),
               ),
             PopupMenuItem<String>(
               enabled: false,

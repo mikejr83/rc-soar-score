@@ -12,6 +12,7 @@ import '../../router.dart';
 import '../../services/scoring/pilot_history.dart';
 import '../../services/scoring/row_save.dart';
 import '../../services/scoring/score_check.dart';
+import '../../services/scoring/score_lock_target.dart';
 import '../../services/scoring/score_preview.dart';
 import '../../services/scoring/scoring_controller.dart';
 import '../../services/preferences/director_time.dart';
@@ -26,6 +27,7 @@ import '../../widgets/scoring/group_name.dart';
 import '../../widgets/scoring/penalty_removal_dialog.dart';
 import '../../widgets/scoring/retire_pilot_dialog.dart';
 import '../../widgets/scoring/score_check_panel.dart';
+import '../../widgets/scoring/score_lock_dialog.dart';
 import '../../widgets/scoring/scoring_refresh_failed_banner.dart';
 import '../../widgets/scoring/re_flight_detail_dialog.dart';
 import '../../widgets/scoring/score_history_dialog.dart';
@@ -700,6 +702,27 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     }
   }
 
+  /// Asks, then locks or unlocks [target]; the confirmation names what it
+  /// covers and the controller reads the page again after it.
+  Future<void> _changeLock(ScoreLockTarget target) async {
+    final c = _controller!;
+    final outcome = await showScoreLockDialog(
+      context,
+      controller: c,
+      target: target,
+    );
+    if (outcome == null || !mounted) return;
+    final words = AppLocalizations.of(context);
+    _say(switch ((outcome.scope, outcome.lock)) {
+      (LockScope.score, true) => words.scoreLockDoneScore,
+      (LockScope.score, false) => words.scoreUnlockDoneScore,
+      (LockScope.group, true) => words.scoreLockDoneGroup,
+      (LockScope.group, false) => words.scoreUnlockDoneGroup,
+      (LockScope.round, true) => words.scoreLockDoneRound,
+      (LockScope.round, false) => words.scoreUnlockDoneRound,
+    });
+  }
+
   Future<void> _showGroupHistory() {
     final c = _controller!;
     final words = AppLocalizations.of(context);
@@ -834,6 +857,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
                     onGroupHistory: _showGroupHistory,
                     onReFlyGroup: _reFlyGroup,
                     onCancelReFlight: _cancelReFlight,
+                    onLock: _changeLock,
                   ),
                   ScoringContextStrip(controller: c),
                   if (_submissions case final submissions?)
@@ -998,6 +1022,13 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
       findings: c.check?.of(row.id.value).toList() ?? const [],
       theirs: save.kind == RowSaveKind.stale ? c.theirsOf(row.id) : null,
       retireBlocked: c.retireBlocked,
+      lockBlocked: switch (c.scoreLockBlocked(row)) {
+        null => null,
+        LockBlock.administrationLocked => AppLocalizations.of(
+          context,
+        ).scoreLockNoteAdmin,
+        _ => AppLocalizations.of(context).scoreLockNoteUnsavedRow,
+      },
       reFlyBlocked: data.reFlyRowBlock(
         data.roundByOrdinal(c.round)!,
         c.group,
@@ -1039,6 +1070,9 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
         onHistory: () => _showHistory(row),
         onDiscard: () => _discardScore(row),
         onRetire: () => _retire(row),
+        onLock: c.scoreLockTarget(row) == null
+            ? null
+            : () => _changeLock(c.scoreLockTarget(row)!),
         onReinstate: () => _reinstate(row),
         onSelectReFlight: () => _selectReFlight(row),
         onReFlightDetails: row.reFlight == null

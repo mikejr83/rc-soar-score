@@ -8,6 +8,7 @@ import 'package:soar_score_core/soar_score_core.dart';
 import 'pilot_history.dart';
 import 'row_save.dart';
 import 'score_check.dart';
+import 'score_lock_target.dart';
 import 'score_row_draft.dart';
 import 'scoring_page_data.dart';
 import 'scoring_row.dart';
@@ -1542,6 +1543,92 @@ class ScoringController extends ChangeNotifier {
       'Administration locked: unlock to change retirement',
     _ => null,
   };
+
+  // Locks (ticket 151).
+
+  /// Why locks cannot be changed now, or null. The service refuses every lock
+  /// change while the contest's administration lock is on.
+  LockBlock? get lockBlocked => data?.contest.adminLock == AdminLock.locked
+      ? LockBlock.administrationLocked
+      : null;
+
+  /// Why the group in view cannot be locked or unlocked, or null. Unsaved
+  /// input would be refused as locked once the group is, so it is saved or
+  /// discarded first.
+  LockBlock? get groupLockBlocked =>
+      lockBlocked ?? (unsavedCount > 0 ? LockBlock.unsavedRows : null);
+
+  /// Why [row]'s score cannot be locked or unlocked, or null.
+  LockBlock? scoreLockBlocked(ScoringRow row) =>
+      lockBlocked ?? (hasUnsavedInput(row) ? LockBlock.unsavedRow : null);
+
+  /// The group in view as a lock target, or null before the data is read.
+  ScoreLockTarget? get groupLockTarget {
+    final round = currentRound;
+    final stored = round == null ? null : data!.groupOf(round, group);
+    if (round == null || stored == null) return null;
+    return ScoreLockTarget(
+      scope: LockScope.group,
+      isLocked: stored.isLocked,
+      round: round.ordinal,
+      roundId: round.id,
+      group: group,
+    );
+  }
+
+  /// The round in view as a lock target, or null before the data is read.
+  ScoreLockTarget? get roundLockTarget {
+    final round = currentRound;
+    if (round == null) return null;
+    return ScoreLockTarget(
+      scope: LockScope.round,
+      isLocked: round.status == RoundStatus.locked,
+      round: round.ordinal,
+      roundId: round.id,
+    );
+  }
+
+  /// [row]'s own score as a lock target, or null for a flight with no score
+  /// slot.
+  ScoreLockTarget? scoreLockTarget(ScoringRow row) {
+    final round = currentRound;
+    final slot = row.slot;
+    if (round == null || slot == null) return null;
+    return ScoreLockTarget(
+      scope: LockScope.score,
+      isLocked: slot.placeholder.isLocked,
+      round: round.ordinal,
+      roundId: round.id,
+      group: row.assignment.group,
+      assignmentId: row.assignment.id,
+      pilot: row.pilot.name,
+    );
+  }
+
+  /// Asks what [target] would change, storing nothing: the counts the
+  /// confirmation names and the revision to send back.
+  Future<LockOutcome> previewLock(ScoreLockTarget target) =>
+      client.changeLock(contestId, target.request(dryRun: true));
+
+  /// Locks or unlocks [target] and reads the scores again, so the rows,
+  /// strip and menus show it. [expectedRevision] is the revision a
+  /// [previewLock] read. A refusal is thrown as it came; the page is read
+  /// again either way, because a refusal such as a stale revision means
+  /// something else changed the target.
+  Future<LockOutcome> changeLock(
+    ScoreLockTarget target, {
+    String? reason,
+    int? expectedRevision,
+  }) async {
+    try {
+      return await client.changeLock(
+        contestId,
+        target.request(reason: reason, expectedRevision: expectedRevision),
+      );
+    } finally {
+      await refreshAfterSync();
+    }
+  }
 
   ContestParticipation? _participation(Id id) {
     for (final p
