@@ -140,7 +140,7 @@ void _tests(Backend backend) {
           closeTo(raw[i] / 540 * 1000, 0.05),
           reason: 'pilot $i',
         );
-        expect(standing.calculationVersion, 'f5j-3');
+        expect(standing.calculationVersion, 'f5j-4');
       }
       expect([for (final s in read.standings) s.place], [1, 2, 3, 4]);
     });

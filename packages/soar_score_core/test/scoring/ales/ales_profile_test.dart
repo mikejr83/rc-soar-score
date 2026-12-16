@@ -77,6 +77,18 @@ void main() {
       }
       expect(codes({'overflight_gt_one_min': true}), isEmpty);
     });
+
+    test('a non-integer cumulative penalty is rejected', () {
+      expect(codes({'cumulative_penalty': 1.5}), ['wrong_type']);
+    });
+
+    test('the cumulative penalty has the tri-state contract', () {
+      expect(codes({}), isEmpty);
+      for (final value in <int>[0, 25]) {
+        expect(codes({'cumulative_penalty': value}), isEmpty, reason: '$value');
+      }
+      expect(codes({'cumulative_penalty': -1}), ['out_of_range']);
+    });
   });
 
   group('zero reasons', () {

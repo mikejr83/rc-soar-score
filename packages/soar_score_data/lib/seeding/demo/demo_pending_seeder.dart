@@ -54,6 +54,7 @@ class DemoPendingSeeder {
           index == first + plan.pendingSlots - 1 && plan.reviewedSlots > 0;
       final guest = DemoIds.guest(plan.number, index);
       final components = DemoFlight.of(
+        discipline: plan.discipline,
         contest: plan.number,
         round: round.ordinal,
         index: index,

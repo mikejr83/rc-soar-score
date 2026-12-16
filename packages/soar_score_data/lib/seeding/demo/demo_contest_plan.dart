@@ -88,6 +88,23 @@ class DemoContestPlan {
 
   bool get scored => scoredRounds > 0 || partialSlots > 0;
 
+  /// The discipline the plan scores, resolved from the profile's id.
+  core.DisciplineType get discipline {
+    if (disciplineProfileId == core.SystemDisciplineProfiles.f5jId) {
+      return core.DisciplineType.f5j;
+    }
+    if (disciplineProfileId == core.SystemDisciplineProfiles.alesId) {
+      return core.DisciplineType.ales;
+    }
+    if (disciplineProfileId == core.SystemDisciplineProfiles.f3jId) {
+      return core.DisciplineType.f3j;
+    }
+    if (disciplineProfileId == core.SystemDisciplineProfiles.thermalId) {
+      return core.DisciplineType.thermalDuration;
+    }
+    throw StateError('No shipped discipline for $disciplineProfileId');
+  }
+
   /// The contests the demo database holds, one for each lifecycle state.
   static final List<DemoContestPlan> all = [
     DemoContestPlan(
@@ -179,6 +196,57 @@ class DemoContestPlan {
       disciplineProfileId: core.SystemDisciplineProfiles.f3jId,
       finalState: core.LifecycleState.created,
       configured: false,
+    ),
+    DemoContestPlan(
+      number: 6,
+      name: 'Winter ALES Classic',
+      start: DateTime.utc(2026, 11, 21, 15),
+      end: DateTime.utc(2026, 11, 22, 22),
+      city: 'Golden',
+      state: 'CO',
+      disciplineProfileId: core.SystemDisciplineProfiles.alesId,
+      finalState: core.LifecycleState.completed,
+      pilots: 8,
+      rounds: 5,
+      groupsPerRound: 2,
+      scoredRounds: 5,
+      reFlights: [
+        DemoReFlight(type: core.ReFlightType.randomDraw, round: 2, group: 2),
+        DemoReFlight(
+          type: core.ReFlightType.reflyEntireGroup,
+          round: 4,
+          group: 2,
+          claimants: 2,
+        ),
+      ],
+    ),
+    DemoContestPlan(
+      number: 7,
+      name: 'High Plains ALES Sprint',
+      start: DateTime.utc(2026, 12, 12, 15),
+      end: DateTime.utc(2026, 12, 13, 22),
+      city: 'Denver',
+      state: 'CO',
+      disciplineProfileId: core.SystemDisciplineProfiles.alesId,
+      finalState: core.LifecycleState.running,
+      pilots: 10,
+      rounds: 6,
+      groupsPerRound: 2,
+      scoredRounds: 4,
+      partialSlots: 4,
+      pendingSlots: 3,
+      reviewedSlots: 1,
+    ),
+    DemoContestPlan(
+      number: 8,
+      name: 'Sawtooth ALES Classic',
+      start: DateTime.utc(2027, 1, 23, 15),
+      end: DateTime.utc(2027, 1, 24, 22),
+      city: 'Boulder',
+      state: 'CO',
+      disciplineProfileId: core.SystemDisciplineProfiles.alesId,
+      finalState: core.LifecycleState.configuring,
+      pilots: 6,
     ),
   ];
 }

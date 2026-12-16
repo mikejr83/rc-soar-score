@@ -1,5 +1,7 @@
+import '../enums/discipline_type.dart';
 import '../models/imports/contest_import_plan.dart';
 import '../models/imports/restore_plan.dart';
+import '../scoring/ales/ales_profile.dart';
 import '../scoring/f5j/f5j_profile.dart';
 
 /// The outcome of recalculating every restored flight.
@@ -36,15 +38,40 @@ class GliderScoreRestoreComparison {
   /// How many differing flights the result lists.
   static const listed = 5;
 
-  /// Recalculates [flights]. [overrides] are the contest's discipline
-  /// options; [landingPoints] gives the points of each landing entry key of
-  /// the pinned landing table.
+  /// Recalculates [flights] with the profile of [discipline]. [overrides] are
+  /// the contest's discipline options; [landingPoints] gives the points of
+  /// each landing entry key of the pinned landing table.
+  ///
+  /// Throws an [ArgumentError] when no scoring profile is implemented for
+  /// [discipline] yet; the gate has no contest to refuse, so it does not
+  /// throw a state error.
   RestoreComparisonResult check(
     List<RestoredFlight> flights, {
+    required DisciplineType discipline,
     required Map<String, Object?> overrides,
     required Map<String, double> landingPoints,
   }) {
-    final profile = F5jProfile();
+    // One profile for the gate; a flight's raw score is read through it.
+    final double Function(Map<String, Object?> components, double landingBonus)
+    rawScore;
+    switch (discipline) {
+      case DisciplineType.f5j:
+        final f5j = F5jProfile();
+        rawScore = (components, bonus) => f5j
+            .calculate(components, overrides: overrides, landingBonus: bonus)
+            .rawScore;
+      case DisciplineType.ales:
+        final ales = AlesProfile();
+        rawScore = (components, bonus) => ales
+            .calculate(components, overrides: overrides, landingBonus: bonus)
+            .rawScore;
+      default:
+        throw ArgumentError.value(
+          discipline,
+          'discipline',
+          'no scoring profile is implemented for it yet',
+        );
+    }
     var checked = 0;
     var count = 0;
     final listedMismatches = <RestoreMismatch>[];
@@ -60,13 +87,7 @@ class GliderScoreRestoreComparison {
         if (bonus == null) {
           error = 'landing "$entry" is not in the landing table';
         } else {
-          actual = profile
-              .calculate(
-                flight.components,
-                overrides: overrides,
-                landingBonus: bonus,
-              )
-              .rawScore;
+          actual = rawScore(flight.components, bonus);
         }
       } on Object catch (e) {
         error = '$e';
