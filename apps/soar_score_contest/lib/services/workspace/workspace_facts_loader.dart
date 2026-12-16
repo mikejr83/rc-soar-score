@@ -81,7 +81,8 @@ abstract final class WorkspaceFactsLoader {
   /// A contest imported for inspection is a frozen copy that keeps the
   /// original contest id: the hosted service would answer for the live
   /// contest, whose reviews the copy does not hold. It reads none, and the
-  /// reviews are not marked unavailable.
+  /// reviews are not marked unavailable. When the markers cannot be read the
+  /// read is skipped and the reviews are unavailable.
   static Future<List<DirectorReviewDto>> _reviews(
     ApiClient client,
     Contest contest,
@@ -95,8 +96,11 @@ abstract final class WorkspaceFactsLoader {
         return const [];
       }
     } on Object catch (error) {
-      // Unreadable markers: read the reviews, a failure shows as unavailable.
+      // Not knowing whether this is a frozen copy, the live reviews of its id
+      // must not be shown as its own: read none, and say they are unknown.
       _logger.warning('Could not tell if $id is an inspection copy', error);
+      unavailable.add(WorkspaceFactSource.reviews);
+      return const [];
     }
     try {
       return (await client.directorReviews(id)).reviews;

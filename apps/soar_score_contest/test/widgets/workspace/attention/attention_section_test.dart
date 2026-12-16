@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soar_score_contest/router.dart';
+import 'package:soar_score_contest/services/exchange/contest_exchange.dart';
 import 'package:soar_score_contest/services/workspace/attention/needs_attention.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
@@ -43,6 +44,21 @@ WorkspaceServer _server(
     reviews: [for (final round in reviewRounds) _review(matrix, round: round)],
     reviewsStatus: reviewsStatus,
   );
+}
+
+/// An exchange that only knows which contests are inspection copies.
+class _InspectionExchange implements ContestExchange {
+  _InspectionExchange(this.ids);
+
+  final Set<String> ids;
+
+  @override
+  Future<Set<Id>> inspectionContests() async => {
+    for (final id in ids) Id.parse(id),
+  };
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 void main() {
@@ -113,6 +129,67 @@ void main() {
 
     expect(find.text('Nothing needs attention'), findsNothing);
     expect(find.text(NeedsAttention.incompleteText), findsWidgets);
+  });
+
+  for (final (status, clear) in [
+    (200, true),
+    (404, true),
+    (401, false),
+    (500, false),
+  ]) {
+    testWidgets('a $status review read '
+        '${clear ? 'is all clear' : 'is unavailable with Retry'}', (
+      tester,
+    ) async {
+      await pumpWorkspace(
+        tester,
+        _server({(1, 1): at(0)}, reviewsStatus: status),
+      );
+
+      expect(
+        find.text('Nothing needs attention'),
+        clear ? findsOneWidget : findsNothing,
+      );
+      expect(
+        find.byKey(const ValueKey('attention-retry')),
+        clear ? findsNothing : findsWidgets,
+      );
+    });
+  }
+
+  testWidgets('Retry after a failed review read shows the pending review', (
+    tester,
+  ) async {
+    final server = _server({(1, 1): at(0)}, reviewsStatus: 401);
+    await pumpWorkspace(tester, server);
+    expect(find.text('Nothing needs attention'), findsNothing);
+
+    server.reviewsStatus = 200;
+    server.reviews = [_review(drawnMatrix(), round: 2)];
+    await tester.tap(find.byKey(const ValueKey('attention-retry')).first);
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byKey(const ValueKey('attention-link-reviewRequests')),
+    );
+    await tester.pumpAndSettle();
+
+    final router = GoRouter.of(tester.element(find.text('Scoring stub')));
+    expect(
+      router.state.uri.toString(),
+      contestScoringPath(matrixContestId, round: 2),
+    );
+  });
+
+  testWidgets('an inspection copy shows no live review row', (tester) async {
+    ContestExchange.current = _InspectionExchange({matrixContestId});
+    addTearDown(() => ContestExchange.current = null);
+
+    await pumpWorkspace(tester, _server({(1, 1): at(0)}, reviewRounds: [2]));
+
+    expect(
+      find.byKey(const ValueKey('attention-link-reviewRequests')),
+      findsNothing,
+    );
   });
 
   testWidgets('unavailable scores do not read as all clear', (tester) async {

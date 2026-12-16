@@ -119,14 +119,18 @@ Future<WorkspaceFacts> _load({
 
 /// An exchange that only knows which contests are inspection copies.
 class _InspectionExchange implements ContestExchange {
-  _InspectionExchange(this.ids);
+  _InspectionExchange(this.ids, {this.fails = false});
 
   final Set<String> ids;
+  final bool fails;
 
   @override
-  Future<Set<Id>> inspectionContests() async => {
-    for (final i in ids) Id.parse(i),
-  };
+  Future<Set<Id>> inspectionContests() async {
+    if (fails) {
+      throw StateError('markers unreadable');
+    }
+    return {for (final i in ids) Id.parse(i)};
+  }
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -259,6 +263,28 @@ void main() {
       expect(facts.unavailable, {WorkspaceFactSource.reviews});
     },
   );
+
+  test('unreadable inspection markers make no hosted review read', () async {
+    ContestExchange.current = _InspectionExchange({}, fails: true);
+    addTearDown(() => ContestExchange.current = null);
+    final requests = <String>[];
+
+    final facts = await _load(requests: requests);
+
+    expect(requests.where((path) => path.endsWith('/reviews')), isEmpty);
+    expect(facts.unavailable, {WorkspaceFactSource.reviews});
+    expect(facts.openReviews, isEmpty);
+  });
+
+  test('a normal contest makes exactly one hosted review read', () async {
+    ContestExchange.current = _InspectionExchange({});
+    addTearDown(() => ContestExchange.current = null);
+    final requests = <String>[];
+
+    await _load(requests: requests);
+
+    expect(requests.where((path) => path.endsWith('/reviews')), hasLength(1));
+  });
 
   test('a 401 on the review read is unavailable, not no reviews', () async {
     final facts = await _load(reviewsStatus: 401);
