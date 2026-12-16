@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 
 import '../enums/flight_outcome.dart';
 import '../scoring/ales/ales_flight_result.dart';
+import '../scoring/f3j/f3j_flight_result.dart';
 import '../scoring/f5j/f5j_flight_result.dart';
 
 /// What the scoring engine made of one flight's components: the points that
@@ -30,6 +31,20 @@ class CalculatedFlight extends Equatable {
     lateLanding: result.lateLanding,
     zeroReasons: [for (final reason in result.zeroReasons) reason.code],
   );
+
+  /// An F3J flight result: F3J has no launch height penalty, so it stays
+  /// zero; the late landing penalty is in the flight's raw score.
+  factory CalculatedFlight.fromF3j(F3jFlightResult result) =>
+      CalculatedFlight(
+        outcome: result.outcome,
+        rawScore: result.rawScore,
+        flightPoints: result.flightPoints,
+        landingBonus: result.landingBonus,
+        heightPenalty: 0,
+        flightPenalty: result.flightPenalty,
+        lateLanding: result.lateLanding,
+        zeroReasons: [for (final reason in result.zeroReasons) reason.code],
+      );
 
   /// An ALES flight result: ALES has no launch height penalty or late
   /// landing, so both stay zero.

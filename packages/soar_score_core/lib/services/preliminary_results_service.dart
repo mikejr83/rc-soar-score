@@ -7,10 +7,12 @@ import '../models/id.dart';
 import '../models/matrix/round.dart';
 import '../repositories/repository.dart';
 import '../scoring/recalculation/recalculate_ales_contest.dart';
+import '../scoring/recalculation/recalculate_f3j_contest.dart';
 import '../scoring/recalculation/recalculate_f5j_contest.dart';
 import '../scoring/recalculation/recalculation_view.dart';
 import 'ales_results_input.dart';
 import 'contest_results_input.dart';
+import 'f3j_results_input.dart';
 import 'f5j_results_input.dart';
 import 'results_service.dart';
 import 'scoring_profile_resolver.dart';
@@ -108,6 +110,26 @@ class PreliminaryResultsService {
                 f5j.input,
                 options: ResultsService.engineOptions(revision),
                 completedRounds: f5j.completedRounds,
+                dropAfterRounds: options.dropAfterRounds,
+                tieBreakerEnabled: options.tiebreakerEnabled,
+              );
+      case DisciplineType.f3j:
+        final f3j = await F3jResultsInput.build(
+          repository,
+          contestId: contestId,
+          revision: revision,
+          rounds: rounds,
+          participations: participations,
+          teamsEnabled: false,
+          includePreliminaryAttempts: true,
+        );
+        input = f3j;
+        recalculation = f3j.completedRounds == 0
+            ? null
+            : recalculateF3jContest(
+                f3j.input,
+                options: ResultsService.engineOptions(revision),
+                completedRounds: f3j.completedRounds,
                 dropAfterRounds: options.dropAfterRounds,
                 tieBreakerEnabled: options.tiebreakerEnabled,
               );

@@ -2,10 +2,11 @@ import 'package:equatable/equatable.dart';
 
 import '../../enums/flight_outcome.dart';
 import '../group/pilot_round.dart';
+import '../recalculation/recalculation_view.dart';
 import 'f3j_zero_reason.dart';
 
 /// The calculated result of one F3J flight, with its audit values.
-class F3jFlightResult extends Equatable {
+class F3jFlightResult extends Equatable implements RecalcFlightResult {
   /// Builds an F3J flight result. All point values are in points;
   /// [zeroReasons] is empty for an ordinary zero.
   F3jFlightResult({
@@ -20,9 +21,11 @@ class F3jFlightResult extends Equatable {
 
   /// `zero` for a forced zero or a blank score, otherwise `scored`. A scored
   /// flight can still have a raw score of zero when the penalties exceed it.
+  @override
   final FlightOutcome outcome;
 
   /// Why the flight scored zero; empty for an ordinary zero.
+  @override
   final List<F3jZeroReason> zeroReasons;
 
   /// True when the pilot landed after the round ended.
@@ -32,15 +35,18 @@ class F3jFlightResult extends Equatable {
   final double flightPoints;
 
   /// The landing bonus awarded; zero after a late landing or a forced zero.
+  @override
   final double landingBonus;
 
   /// The fixed late landing penalty; zero for any other flight.
   final double latePenalty;
 
   /// The flight penalty entered with the score.
+  @override
   final double flightPenalty;
 
   /// Flight points plus bonus less both penalties, never below zero.
+  @override
   double get rawScore {
     final score = flightPoints + landingBonus - latePenalty - flightPenalty;
     return score < 0 ? 0 : score;

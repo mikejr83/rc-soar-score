@@ -2,6 +2,7 @@ import '../enums/discipline_type.dart';
 import '../models/imports/contest_import_plan.dart';
 import '../models/imports/restore_plan.dart';
 import '../scoring/ales/ales_profile.dart';
+import '../scoring/f3j/f3j_profile.dart';
 import '../scoring/f5j/f5j_profile.dart';
 
 /// The outcome of recalculating every restored flight.
@@ -58,6 +59,11 @@ class GliderScoreRestoreComparison {
       case DisciplineType.f5j:
         final f5j = F5jProfile();
         rawScore = (components, bonus) => f5j
+            .calculate(components, overrides: overrides, landingBonus: bonus)
+            .rawScore;
+      case DisciplineType.f3j:
+        final f3j = F3jProfile();
+        rawScore = (components, bonus) => f3j
             .calculate(components, overrides: overrides, landingBonus: bonus)
             .rawScore;
       case DisciplineType.ales:

@@ -1,15 +1,16 @@
 import 'package:soar_score_core/soar_score_core.dart';
 
 /// The raw score of typed values, worked out here so the director sees it
-/// before saving. The preview follows the contest's discipline: F5J and ALES
-/// score differently, and other disciplines have no preview. The server is
-/// the authority: a saved value replaces this.
+/// before saving. The preview follows the contest's discipline: F5J, F3J
+/// and ALES score differently, and other disciplines have no preview. The
+/// server is the authority: a saved value replaces this.
 ///
 /// [disciplineType] is the contest's discipline. Omitting it, or giving
 /// [DisciplineType.f5j], scores with the F5J profile exactly as before.
-/// [DisciplineType.ales] scores with the ALES profile, which has no launch
-/// height, so its preview uses the same time and landing components. Any
-/// other discipline returns null: the preview cannot be worked out.
+/// [DisciplineType.ales] scores with the ALES profile and [DisciplineType.f3j]
+/// with the F3J profile; neither has a launch height, so their previews use
+/// the same time and landing components. Any other discipline returns null:
+/// the preview cannot be worked out.
 ///
 /// Returns null when the values do not make a valid flight yet.
 double? previewRawScore(
@@ -19,7 +20,22 @@ double? previewRawScore(
   DisciplineType? disciplineType,
 }) {
   if (disciplineType != null && disciplineType != DisciplineType.f5j) {
-    if (disciplineType != DisciplineType.ales) return null;
+    final double Function(Map<String, Object?> components, double bonus) score;
+    if (disciplineType == DisciplineType.ales) {
+      score = (components, bonus) => AlesProfile().calculate(
+        components,
+        overrides: discipline,
+        landingBonus: bonus,
+      ).rawScore;
+    } else if (disciplineType == DisciplineType.f3j) {
+      score = (components, bonus) => F3jProfile().calculate(
+        components,
+        overrides: discipline,
+        landingBonus: bonus,
+      ).rawScore;
+    } else {
+      return null;
+    }
     try {
       var bonus = 0.0;
       final key = components['landing'];
@@ -28,12 +44,7 @@ double? previewRawScore(
           if (landing.entryKey == key) bonus = landing.pointValue.toDouble();
         }
       }
-      final flight = AlesProfile().calculate(
-        components,
-        overrides: discipline,
-        landingBonus: bonus,
-      );
-      return flight.rawScore;
+      return score(components, bonus);
     } on Object {
       return null;
     }

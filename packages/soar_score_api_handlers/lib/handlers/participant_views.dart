@@ -214,7 +214,7 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
   final revision = await repository.contestConfigurationRevisionRepository
       .latestForContest(access.contestId);
   if (revision == null) return null;
-  // Score entry is F5J and ALES only so far, as on the director's route.
+  // Score entry is F5J, F3J and ALES only so far, as on the director's route.
   final profile = await resolveContestProfile(
     repository,
     revision,
@@ -228,6 +228,11 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
     final options = profile.options(revision.config.discipline);
     allowsRestart = true;
     fractionalSeconds = options.targetTime.timeDecimals;
+  } else if (profile is F3jProfile) {
+    // F3J has no motor-restart option: a restart is never allowed.
+    final options = profile.options(revision.config.discipline);
+    allowsRestart = false;
+    fractionalSeconds = options.duration.timeDecimals;
   } else {
     final options = (profile as F5jProfile).options(revision.config.discipline);
     allowsRestart = options.motorRestartMode != F5jMotorRestartMode.notAllowed;

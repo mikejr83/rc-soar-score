@@ -5,6 +5,7 @@ import '../errors/unknown_scoring_profile_error.dart';
 import '../models/contest/contest_configuration_revision.dart';
 import '../repositories/repository.dart';
 import '../scoring/ales/ales_profile.dart';
+import '../scoring/f3j/f3j_profile.dart';
 import '../scoring/f5j/f5j_profile.dart';
 import '../scoring/profile/scoring_profile.dart';
 import '../scoring/profile/scoring_profile_registry.dart';
@@ -38,7 +39,7 @@ Future<ScoringProfile> resolveContestProfile(
       entityId: revision.disciplineProfileId,
     );
   }
-  final registry = ScoringProfileRegistry([F5jProfile(), AlesProfile()]);
+  final registry = ScoringProfileRegistry([F5jProfile(), F3jProfile(), AlesProfile()]);
   try {
     return registry.resolve(stored.profile.type, stored.profile.version);
   } on UnknownScoringProfileError {
@@ -55,6 +56,7 @@ Future<ScoringProfile> resolveContestProfile(
 /// mapping with no contest to be in a state, like the other scoring rules.
 String calculationVersionFor(DisciplineType discipline) => switch (discipline) {
   DisciplineType.f5j => f5jCalculationVersion,
+  DisciplineType.f3j => f3jCalculationVersion,
   DisciplineType.ales => alesCalculationVersion,
   _ => throw ArgumentError.value(
       discipline,

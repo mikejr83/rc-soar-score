@@ -27,7 +27,7 @@ void _tests(Backend backend) {
   };
 
   test('builds a contest in every lifecycle state', () async {
-    expect(await seeder.seed(), 8);
+    expect(await seeder.seed(), 10);
 
     final contests = await contestsByName();
     expect(contests.values.map((c) => c.lifecycleState).toSet(), {
@@ -60,7 +60,24 @@ void _tests(Backend backend) {
     );
     expect(
       contests['Sawtooth ALES Classic']!.lifecycleState,
+      core.LifecycleState.created,
+    );
+    // The three F3J contests hold one of each scoring-relevant state.
+    expect(
+      contests['Spring F3J Challenge']!.lifecycleState,
       core.LifecycleState.configuring,
+    );
+    expect(
+      contests['Wasatch F3J Sprint']!.lifecycleState,
+      core.LifecycleState.running,
+    );
+    expect(
+      contests['Wasatch F3J Sprint']!.scoringAccess,
+      core.ScoringAccess.open,
+    );
+    expect(
+      contests['Sedona F3J Classic']!.lifecycleState,
+      core.LifecycleState.completed,
     );
   });
 
