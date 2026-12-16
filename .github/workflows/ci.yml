@@ -108,7 +108,7 @@ jobs:
       actions: write
     services:
       postgres:
-        image: postgres:17
+        image: public.ecr.aws/docker/library/postgres:17
         env:
           POSTGRES_PASSWORD: dev
         ports:
