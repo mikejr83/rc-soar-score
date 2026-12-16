@@ -13,6 +13,7 @@ import '../../models/contest/core_options.dart';
 import '../../models/contest/contest.dart';
 import '../../models/id.dart';
 import '../../models/publication/publication_identity.dart';
+import '../../models/publication/publication_projection.dart';
 import '../../models/sync/audit_event.dart';
 import '../../repositories/contest_busy_error.dart';
 import '../../repositories/publication_pending_repository.dart';
@@ -58,6 +59,13 @@ bool publicContestChanged(
 /// delisted, is left alone. A failed publish is audited and thrown for the
 /// caller to log; the score entry it follows is already stored.
 class PublicUpdateService {
+  /// The notice a response carries when the public update after a write
+  /// failed: the write stands, the public results are behind, and the update
+  /// stays pending (#1187).
+  static const pendingWarning =
+      'The public results could not be updated and are behind. The update '
+      'stays pending and is retried.';
+
   PublicUpdateService(
     this.repository, {
     PublicationService? publication,
@@ -102,17 +110,18 @@ class PublicUpdateService {
   /// This is the retry path of every automatic update (#1187): it needs no
   /// round or score of its own, so a request that repeats, any later write
   /// and the startup pass ([recoverAll]) all reach it. By the update mode:
-  /// Automatic publishes any pending round; RoundCompletion publishes once
-  /// every pending round is complete (or the contest is completed): a
-  /// projection shows every official score, so while a pending round is
-  /// incomplete nothing is published, all stay marked, and the round that
-  /// completes publishes them together. Manual never (the director's publish
-  /// clears the marker).
+  /// Automatic publishes any pending round; RoundCompletion publishes the
+  /// pending rounds that are complete, already public or in a completed
+  /// contest, and the projection keeps every other round private (its scores
+  /// and the cumulative standings from it on), so a complete round never
+  /// waits for an incomplete one and an incomplete one is never shown. A
+  /// withheld round stays marked until a publish shows it. Manual never (the
+  /// director's publish clears the marker).
   ///
   /// The marker, the eligibility check, the projection and the clearing run
   /// under the contest's score gate, so no score is written between them and
   /// two recoveries run one after the other: the second finds nothing left.
-  /// The publish key follows the marked versions it publishes.
+  /// The publish key follows the marked versions it shows.
   ///
   /// Returns the publish, or null when nothing is pending or the mode, the
   /// contest's publication state or an incomplete round say not to. [retryKey]
@@ -165,15 +174,19 @@ class PublicUpdateService {
     if (identity == null) return null;
     final mode = await _modeOf(contestId);
     if (mode == null || mode == PublicUpdateMode.manual) return null;
-    if (mode == PublicUpdateMode.roundCompletion &&
-        !await _allRoundsDue(contestId, pending)) {
-      return null;
-    }
+    final latest = await repository.publicationProjectionRepository
+        .latestForPublication(identity.id);
+    // Rounds the projection would keep private (RoundCompletion: neither
+    // complete nor public yet). A pending round among them stays marked and
+    // does not by itself make a publish due; one that is shown does.
+    final held = await _heldBackRounds(contestId, latest, mode);
+    final shown = await _shownPending(contestId, pending, held);
+    if (shown.isEmpty) return null;
     final state = sha1
         .convert(
           utf8.encode(
             ([
-              for (final entry in pending)
+              for (final entry in shown)
                 '${entry.roundId.value}:${entry.version}',
             ]..sort()).join(','),
           ),
@@ -183,13 +196,32 @@ class PublicUpdateService {
     final result = await _publication.publishAutomatically(
       contestId,
       clientMutationId: 'auto-pending-${contestId.value}-$state',
+      holdBack: (latest) => _heldBackRounds(contestId, latest, mode),
     );
     // A repeat of a publish whose clearing failed finds its projection and
     // stores nothing, so clear here too (a no-op after a stored publish).
     if (result != null && !result.created) {
-      await repository.publicationPendingRepository.clear(contestId, pending);
+      await repository.publicationPendingRepository.clear(contestId, shown);
     }
     return result;
+  }
+
+  /// The entries of [pending] whose round a publish under [held] shows. A
+  /// round that no longer exists counts as shown, so it is cleared.
+  Future<List<PendingPublication>> _shownPending(
+    Id contestId,
+    List<PendingPublication> pending,
+    Set<int> held,
+  ) async {
+    if (held.isEmpty) return pending;
+    final scores = await _scores.list(contestId);
+    final ordinalOf = {
+      for (final round in scores.rounds) round.roundId: round.ordinal,
+    };
+    return [
+      for (final entry in pending)
+        if (!held.contains(ordinalOf[entry.roundId])) entry,
+    ];
   }
 
   /// Recovers every contest that has a pending marker, for the server's
@@ -219,26 +251,34 @@ class PublicUpdateService {
     return published;
   }
 
-  /// Whether every round of [pending] is complete, or the contest is
-  /// completed (the end of its last round). A round that no longer exists
-  /// counts as complete.
-  Future<bool> _allRoundsDue(
+  /// The rounds a RoundCompletion publish keeps private: those not complete
+  /// and not public yet, so a publish for one round's change does not reveal
+  /// scores of a round still being flown. A round that is already public stays
+  /// public, and a completed contest shows everything.
+  Future<Set<int>> _heldBackRounds(
     Id contestId,
-    List<PendingPublication> pending,
+    PublicationProjection? latest,
+    PublicUpdateMode mode,
   ) async {
-    final contest = await repository.contestRepository.findById(contestId);
-    if (contest?.lifecycleState == LifecycleState.completed) return true;
-    final scores = await _scores.list(contestId);
-    final complete = {
-      for (final round in scores.rounds)
-        if (round.isComplete) round.roundId,
+    if (mode != PublicUpdateMode.roundCompletion ||
+        await _isCompleted(contestId)) {
+      return const {};
+    }
+    final public = <int>{
+      for (final score in latest?.scores ?? const <Object?>[])
+        if (score is Map && score['round'] is int) score['round'] as int,
     };
-    final known = {for (final round in scores.rounds) round.roundId};
-    return pending.every(
-      (entry) =>
-          complete.contains(entry.roundId) || !known.contains(entry.roundId),
-    );
+    final scores = await _scores.list(contestId);
+    return {
+      for (final round in scores.rounds)
+        if (!round.isComplete && !public.contains(round.ordinal)) round.ordinal,
+    };
   }
+
+  Future<bool> _isCompleted(Id contestId) async =>
+      (await repository.contestRepository.findById(contestId))
+          ?.lifecycleState ==
+      LifecycleState.completed;
 
   /// Publishes after the contest was completed, so the public projection
   /// carries the Completed status. [revision] is the completed contest's
@@ -362,6 +402,7 @@ class PublicUpdateService {
           return await _publication.publishAutomatically(
             contestId,
             clientMutationId: 'auto-sync-$exchangeMutationId',
+            holdBack: (latest) => _heldBackRounds(contestId, latest, mode),
           );
         } on ContestStateError {
           rethrow;

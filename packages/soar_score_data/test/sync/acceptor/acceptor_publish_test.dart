@@ -573,6 +573,7 @@ class _FailingService extends PublicationService {
   Future<PublishResult?> publishAutomatically(
     core.Id contestId, {
     required String clientMutationId,
+    HoldBack? holdBack,
   }) {
     if (_owner.failures > 0) {
       _owner.failures--;

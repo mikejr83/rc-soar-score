@@ -167,6 +167,10 @@ DecideReviewResponse _$DecideReviewResponseFromJson(
           const IdConverter().fromJson,
         ),
       ),
+      publicUpdateWarning: $checkedConvert(
+        'public_update_warning',
+        (v) => v as String?,
+      ),
     );
     return val;
   },
@@ -175,6 +179,7 @@ DecideReviewResponse _$DecideReviewResponseFromJson(
     'decidedAt': 'decided_at',
     'decisionMessage': 'decision_message',
     'officialScoreId': 'official_score_id',
+    'publicUpdateWarning': 'public_update_warning',
   },
 );
 
@@ -194,6 +199,7 @@ Map<String, dynamic> _$DecideReviewResponseToJson(
     const IdConverter().toJson,
   ),
   'replayed': instance.replayed,
+  'public_update_warning': instance.publicUpdateWarning,
 };
 
 const _$ReviewRequestStateEnumMap = {

@@ -102,6 +102,7 @@ void addDirectorReviewRoutes(
     // made them pending, and publishes nothing when none is: a repeat that
     // changed nothing leaves the public results alone, and one that follows
     // a failed publish finishes it (#1187).
+    String? publicUpdateWarning;
     if (publishingEnabled) {
       try {
         await updates.recoverPending(
@@ -115,10 +116,14 @@ void addDirectorReviewRoutes(
           error,
           stackTrace,
         );
+        publicUpdateWarning = PublicUpdateService.pendingWarning;
       }
     }
     return jsonResponse(
-      DecideReviewResponse.from(result).toJson(),
+      DecideReviewResponse.from(
+        result,
+        publicUpdateWarning: publicUpdateWarning,
+      ).toJson(),
       statusCode: result.replayed ? 200 : 201,
     );
   });

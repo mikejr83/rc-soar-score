@@ -156,6 +156,7 @@ void addScoreRoutes(
     );
 
     String? warning;
+    String? publicWarning;
     // A replayed entry counts too: the request that stored it may have
     // stopped before the recalculation or the publish, so a repeat finishes
     // them (the publish key makes an unchanged repeat publish once).
@@ -190,6 +191,7 @@ void addScoreRoutes(
             error,
             stackTrace,
           );
+          publicWarning = PublicUpdateService.pendingWarning;
         }
       }
     }
@@ -197,6 +199,7 @@ void addScoreRoutes(
       EnterScoresResult(
         results: outcomes,
         recalculationWarning: warning,
+        publicUpdateWarning: publicWarning,
       ).toJson(),
     );
   });
@@ -259,6 +262,9 @@ void addScoreRoutes(
           'projection stays public',
           error,
           stackTrace,
+        );
+        entry = entry.withPublicUpdateWarning(
+          PublicUpdateService.pendingWarning,
         );
       }
     }
@@ -387,6 +393,9 @@ void addScoreRoutes(
           'stays public',
           error,
           stackTrace,
+        );
+        result = result.withPublicUpdateWarning(
+          PublicUpdateService.pendingWarning,
         );
       }
     }
