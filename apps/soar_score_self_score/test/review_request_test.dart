@@ -376,6 +376,39 @@ void main() {
       expect(row('No altitude recorded').value, isTrue);
     });
 
+    testWidgets('a zero reason shows late landing cleared before sending', (
+      tester,
+    ) async {
+      final repository = _Repository(
+        answers: [
+          ReviewAccepted(
+            _request(
+              ReviewStatus.open,
+              components: const {'no_altitude_recorded': true},
+            ),
+          ),
+        ],
+      )..stored = const {'time_flown': 540, 'late_landing': true};
+      await _openReview(tester, repository);
+      final late = find.widgetWithText(SwitchListTile, 'Late landing');
+      expect(tester.widget<SwitchListTile>(late).value, isTrue);
+
+      await tester.tap(
+        find.widgetWithText(SwitchListTile, 'No altitude recorded'),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.widget<SwitchListTile>(late).value, isFalse);
+      // The change marker sits in the Late landing row itself.
+      expect(
+        find.descendant(of: late, matching: find.text('Changed')),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.text('Send review request'));
+      await tester.pumpAndSettle();
+      expect(repository.sent.single.components, {'no_altitude_recorded': true});
+    });
+
     testWidgets('turning a reason off leaves the others alone', (tester) async {
       final repository = _Repository()..stored = const {'out_of_bounds': true};
       await _openReview(tester, repository);

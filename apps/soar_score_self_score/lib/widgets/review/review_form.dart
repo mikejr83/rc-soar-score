@@ -254,6 +254,7 @@ class _ReviewFormState extends State<ReviewForm> {
         _time.clear();
         _height.clear();
         _landing = null;
+        _lateLanding = false;
       }
     });
   }
