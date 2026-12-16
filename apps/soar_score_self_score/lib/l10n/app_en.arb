@@ -1360,5 +1360,14 @@
   "reviewReload": "Look at the score again",
   "@reviewReload": {
     "description": "Button on the review page that loads the score and its review again after a refusal."
+  },
+  "reviewNoteTooLong": "The note is too long. Keep it to {max} characters or fewer.",
+  "@reviewNoteTooLong": {
+    "description": "Shown beside the note field of the review request form when the note is over the limit.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
   }
 }

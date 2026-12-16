@@ -322,7 +322,10 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
       if (transient) throw const SelfScoreOfflineException(_unreachable);
       // A refusal without a code is still a refusal: sending it again with
       // the same id would only be refused again.
-      return ReviewRefused(code: _codeOf(error) ?? 'review_refused');
+      return ReviewRefused(
+        code: _codeOf(error) ?? 'review_refused',
+        fields: {for (final e in refusal?.fieldErrors ?? const []) e.field},
+      );
     } on ApiException {
       // Network failure or an answer that could not be read: the request may
       // or may not be stored, and sending it again with the same id is safe.

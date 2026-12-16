@@ -125,7 +125,11 @@ class ReviewAccepted extends ReviewResult {
 /// The server refused the request; nothing was stored. [code] is one of
 /// `ParticipantReviewCodes` or a shared participant code.
 class ReviewRefused extends ReviewResult {
-  const ReviewRefused({required this.code});
+  const ReviewRefused({required this.code, this.fields = const {}});
 
   final String code;
+
+  /// The request fields the server named in a `validation_failed` answer, such
+  /// as `message`.
+  final Set<String> fields;
 }

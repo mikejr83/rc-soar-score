@@ -11,6 +11,7 @@ import 'package:soar_score_self_score/models/entry_context.dart';
 import 'package:soar_score_self_score/models/score_review.dart';
 import 'package:soar_score_self_score/pages/review_page.dart';
 import 'package:soar_score_self_score/pages/score_entry_page.dart';
+import 'package:soar_score_self_score/widgets/review/review_form.dart';
 import 'package:soar_score_self_score/session/guest_session_scope.dart';
 import 'package:soar_score_self_score/session/guest_session_store.dart';
 import 'package:soar_score_self_score/session/key_value_store.dart';
@@ -109,9 +110,10 @@ ScoreReviewRequest _request(
 Future<void> _pump(
   WidgetTester tester,
   Widget home,
-  SelfScoreRepository repo,
-) async {
-  tester.view.physicalSize = const Size(800, 2400);
+  SelfScoreRepository repo, {
+  Size size = const Size(800, 2400),
+}) async {
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final router = GoRouter(
@@ -156,7 +158,11 @@ Future<void> _pump(
   await tester.pumpAndSettle();
 }
 
-Future<void> _openReview(WidgetTester tester, _Repository repository) => _pump(
+Future<void> _openReview(
+  WidgetTester tester,
+  _Repository repository, {
+  Size size = const Size(800, 2400),
+}) => _pump(
   tester,
   const ReviewPage(
     contestId: SampleData.contestId,
@@ -164,7 +170,53 @@ Future<void> _openReview(WidgetTester tester, _Repository repository) => _pump(
     roundId: '4',
   ),
   repository,
+  size: size,
 );
+
+/// A phone: the review form does not fit, so its lazy list unmounts what is
+/// scrolled away.
+const _phone = Size(390, 700);
+
+/// Scrolls to Send, changes the time and taps Send on a phone-size screen.
+Future<void> _sendOnPhone(WidgetTester tester) async {
+  await tester.enterText(find.byType(TextField).at(0), '930');
+  await tester.pumpAndSettle();
+  final send = find.text('Send review request');
+  await tester.dragUntilVisible(
+    send,
+    find.byType(Scrollable).first,
+    const Offset(0, -200),
+  );
+  await tester.tap(send);
+  await tester.pumpAndSettle();
+}
+
+/// Whether [finder] is on screen and can take a tap, with no scrolling.
+bool _reachable(WidgetTester tester, Finder finder) =>
+    finder.hitTestable().evaluate().isNotEmpty;
+
+/// Note lengths shared by the form and the API rule (code points of the
+/// trimmed note; `reviewMessageMaxLength` on the server).
+final _noteCases = <(String, String, bool)>[
+  ('499 letters', 'a' * 499, false),
+  ('500 letters', 'a' * 500, false),
+  ('501 letters', 'a' * 501, true),
+  // A decomposed é is two code points and one grapheme.
+  ('499 letters and a decomposed é', '${'a' * 499}e\u0301', true),
+  ('498 letters and a decomposed é', '${'a' * 498}e\u0301', false),
+  // A family emoji is five code points and one grapheme.
+  (
+    '495 letters and a family emoji',
+    '${'a' * 495}\u{1F468}\u200D\u{1F469}\u200D\u{1F467}',
+    false,
+  ),
+  (
+    '496 letters and a family emoji',
+    '${'a' * 496}\u{1F468}\u200D\u{1F469}\u200D\u{1F467}',
+    true,
+  ),
+  ('500 letters and trailing spaces', '${'a' * 500}   ', false),
+];
 
 Future<void> _openEntry(WidgetTester tester, _Repository repository) => _pump(
   tester,
@@ -217,6 +269,136 @@ void main() {
       await _openEntry(tester, _ThrowingRepository());
       expect(find.text('Time flown'), findsOneWidget);
       expect(find.text('Request review'), findsNothing);
+    });
+  });
+
+  group('the note length', () {
+    for (final (name, note, tooLong) in _noteCases) {
+      test('the rule counts $name as ${tooLong ? 'too long' : 'fine'}', () {
+        expect(reviewNoteTooLong(note), tooLong);
+      });
+
+      testWidgets('the form treats $name like the API', (tester) async {
+        final repository = _Repository(
+          answers: [ReviewAccepted(_request(ReviewStatus.open))],
+        );
+        await _openReview(tester, repository);
+        await tester.enterText(find.byType(TextField).at(0), '930');
+        await tester.enterText(find.byType(TextField).at(3), note);
+        await tester.pumpAndSettle();
+        expect(
+          find.textContaining('The note is too long'),
+          tooLong ? findsOneWidget : findsNothing,
+        );
+        expect(_sendButton(tester).onPressed, tooLong ? isNull : isNotNull);
+        if (!tooLong) {
+          await tester.tap(find.text('Send review request'));
+          await tester.pumpAndSettle();
+          expect(repository.sent.single.message, note.trim());
+        }
+      });
+    }
+
+    testWidgets('a note the server refuses is explained beside its field', (
+      tester,
+    ) async {
+      final repository = _Repository(
+        answers: [
+          const ReviewRefused(code: 'validation_failed', fields: {'message'}),
+        ],
+      );
+      await _openReview(tester, repository);
+      await tester.enterText(find.byType(TextField).at(0), '930');
+      await tester.enterText(find.byType(TextField).at(3), 'fine here');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Send review request'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('The note is too long'), findsOneWidget);
+      expect(
+        find.text('Check your values. The request was not sent.'),
+        findsNothing,
+      );
+      // Editing the note clears the server's word.
+      await tester.enterText(find.byType(TextField).at(3), 'fine');
+      await tester.pumpAndSettle();
+      expect(find.textContaining('The note is too long'), findsNothing);
+    });
+  });
+
+  group('on a phone-size screen', () {
+    testWidgets('a lost connection leaves Try again now in reach', (
+      tester,
+    ) async {
+      final repository = _Repository(
+        answers: [
+          const SelfScoreOfflineException('offline'),
+          ReviewAccepted(_request(ReviewStatus.open)),
+        ],
+      );
+      await _openReview(tester, repository, size: _phone);
+      await _sendOnPhone(tester);
+      expect(_reachable(tester, find.text('Try again now')), isTrue);
+
+      await tester.tap(find.text('Try again now'));
+      await tester.pumpAndSettle();
+      expect(repository.sent, hasLength(2));
+      expect(
+        repository.sent.first.clientMutationId,
+        repository.sent.last.clientMutationId,
+      );
+      expect(_reachable(tester, find.text('Review requested')), isTrue);
+    });
+
+    testWidgets('a changed score leaves the reload action in reach', (
+      tester,
+    ) async {
+      final repository = _Repository(
+        answers: [const ReviewRefused(code: 'score_changed')],
+      );
+      await _openReview(tester, repository, size: _phone);
+      await _sendOnPhone(tester);
+      expect(_reachable(tester, find.text('Look at the score again')), isTrue);
+
+      // Reloading shows the new revision, and the next request carries it.
+      repository
+        ..revision = 8
+        ..stored = const {
+          'time_flown': 560,
+          'launch_height': 45,
+          'landing': 'good',
+        }
+        ..answers.add(ReviewAccepted(_request(ReviewStatus.open)));
+      await tester.tap(find.text('Look at the score again'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).at(0), '930');
+      await tester.pumpAndSettle();
+      await tester.dragUntilVisible(
+        find.text('Send review request'),
+        find.byType(Scrollable).first,
+        const Offset(0, -200),
+      );
+      await tester.tap(find.text('Send review request'));
+      await tester.pumpAndSettle();
+      expect(repository.sent.last.baseScoreRevision, 8);
+      expect(repository.sent.last.components['time_flown'], 570);
+    });
+
+    testWidgets('a plain refusal is in view', (tester) async {
+      final repository = _Repository(
+        answers: [const ReviewRefused(code: 'review_closed')],
+      );
+      await _openReview(tester, repository, size: _phone);
+      await _sendOnPhone(tester);
+      expect(_reachable(tester, find.byIcon(Icons.error_outline)), isTrue);
+    });
+
+    testWidgets('an accepted request shows its status card', (tester) async {
+      final repository = _Repository(
+        answers: [ReviewAccepted(_request(ReviewStatus.open))],
+      );
+      await _openReview(tester, repository, size: _phone);
+      await _sendOnPhone(tester);
+      expect(_reachable(tester, find.text('Review requested')), isTrue);
     });
   });
 

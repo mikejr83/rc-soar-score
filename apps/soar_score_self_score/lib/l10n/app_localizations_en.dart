@@ -1031,4 +1031,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewReload => 'Look at the score again';
+
+  @override
+  String reviewNoteTooLong(int max) {
+    return 'The note is too long. Keep it to $max characters or fewer.';
+  }
 }

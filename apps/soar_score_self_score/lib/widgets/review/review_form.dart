@@ -2,8 +2,11 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show MaxLengthEnforcement;
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:soar_score_core/soar_score_core.dart'
+    show reviewMessageMaxLength;
 
 import '../../data/score_changes.dart';
 import '../../data/self_score_repository.dart';
@@ -97,6 +100,12 @@ class _ReviewFormState extends State<ReviewForm> {
   /// notice (both can be on screen together, so they need their own keys).
   final _statusKey = GlobalKey();
   final _queuedKey = GlobalKey();
+  final _refusalKey = GlobalKey();
+  final _noteKey = GlobalKey();
+  final _scroll = ScrollController();
+
+  /// Fields the server named in its last refusal; cleared when edited.
+  Set<String> _refusedFields = const {};
 
   @override
   void initState() {
@@ -145,6 +154,7 @@ class _ReviewFormState extends State<ReviewForm> {
     _height.dispose();
     _penalty.dispose();
     _message.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -193,7 +203,10 @@ class _ReviewFormState extends State<ReviewForm> {
 
   bool get _hasChange => !mapEquals(_values.components, _baseline.components);
 
+  bool get _noteTooLong => reviewNoteTooLong(_message.text);
+
   bool get _valid {
+    if (_noteTooLong) return false;
     if (_penaltyValue == null || _penaltyError != null) return false;
     if (_zeroed) return true;
     if (!_timeInput.isValid) return false;
@@ -280,7 +293,7 @@ class _ReviewFormState extends State<ReviewForm> {
             _sendingMessage = null;
           });
           _scrollTo(_statusKey);
-        case ReviewRefused(:final code):
+        case ReviewRefused(:final code, :final fields):
           if (code == 'session_invalid') {
             sessions.clear();
             WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -292,9 +305,20 @@ class _ReviewFormState extends State<ReviewForm> {
             _mutationId = null;
             _sending = null;
             _sendingMessage = null;
-            _refusal = _refusalText(code);
+            _refusedFields = fields;
+            // A note the server refused is explained beside its field.
+            final onlyNote =
+                code == 'validation_failed' &&
+                fields.length == 1 &&
+                fields.contains('message');
+            _refusal = onlyNote ? null : _refusalText(code);
             _refusalNeedsReload = _reloadHelps(code);
           });
+          if (_refusal == null) {
+            _scrollTo(_noteKey, top: false);
+          } else {
+            _scrollTo(_refusalKey);
+          }
       }
     } on SelfScoreOfflineException {
       if (!mounted) return;
@@ -316,19 +340,28 @@ class _ReviewFormState extends State<ReviewForm> {
         _refusal = error.message;
         _refusalNeedsReload = false;
       });
+      _scrollTo(_refusalKey);
     }
   }
 
-  void _scrollTo(GlobalKey key) {
+  /// Brings an outcome into view. The list builds lazily and the outcome
+  /// cards sit above the fields, so a pilot who has just tapped Send is far
+  /// from them: go to the top first so the list builds the card, then settle
+  /// on it. [top] false is for a target near the Send button, already built.
+  void _scrollTo(GlobalKey key, {bool top = true}) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final target = key.currentContext;
-      if (!mounted || target == null || !target.mounted) return;
-      Scrollable.ensureVisible(
-        target,
-        duration: MediaQuery.disableAnimationsOf(context)
-            ? Duration.zero
-            : const Duration(milliseconds: 200),
-      );
+      if (!mounted) return;
+      if (top && _scroll.hasClients) _scroll.jumpTo(0);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final target = key.currentContext;
+        if (!mounted || target == null || !target.mounted) return;
+        Scrollable.ensureVisible(
+          target,
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 200),
+        );
+      });
     });
   }
 
@@ -385,6 +418,7 @@ class _ReviewFormState extends State<ReviewForm> {
     final timeSeconds = _timeInput.seconds;
     final request = _request;
     return ListView(
+      controller: _scroll,
       padding: const EdgeInsets.all(16),
       children: [
         if (request != null)
@@ -399,6 +433,7 @@ class _ReviewFormState extends State<ReviewForm> {
         ],
         if (_refusal case final text?) ...[
           Semantics(
+            key: _refusalKey,
             liveRegion: true,
             child: Card(
               color: scheme.errorContainer,
@@ -585,16 +620,35 @@ class _ReviewFormState extends State<ReviewForm> {
           ),
           const SizedBox(height: 6),
           TextField(
+            key: _noteKey,
             controller: _message,
             enabled: editable,
-            maxLength: 500,
+            // The server counts Unicode code points, not the grapheme
+            // clusters the field counts, so the limit is checked here.
+            maxLength: reviewMessageMaxLength,
+            maxLengthEnforcement: MaxLengthEnforcement.none,
+            buildCounter:
+                (
+                  context, {
+                  required currentLength,
+                  required isFocused,
+                  required maxLength,
+                }) => Text(
+                  '${_message.text.trim().runes.length}/$reviewMessageMaxLength',
+                  style: _noteTooLong ? TextStyle(color: scheme.error) : null,
+                ),
             maxLines: 4,
             minLines: 2,
             decoration: InputDecoration(
               hintText: l10n.reviewMessageHint,
               border: const OutlineInputBorder(),
+              errorText:
+                  editable &&
+                      (_noteTooLong || _refusedFields.contains('message'))
+                  ? l10n.reviewNoteTooLong(reviewMessageMaxLength)
+                  : null,
             ),
-            onChanged: (_) => _update(() {}),
+            onChanged: (_) => _update(() => _refusedFields = const {}),
           ),
           const SizedBox(height: 12),
         ],
@@ -626,6 +680,13 @@ class _ReviewFormState extends State<ReviewForm> {
     );
   }
 }
+
+/// Whether a note is over the limit, counted as the server counts it: Unicode
+/// code points of the trimmed text, not the grapheme clusters a text field
+/// counts.
+@visibleForTesting
+bool reviewNoteTooLong(String note) =>
+    note.trim().runes.length > reviewMessageMaxLength;
 
 final _random = Random();
 

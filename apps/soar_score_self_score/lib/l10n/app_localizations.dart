@@ -1780,6 +1780,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Look at the score again'**
   String get reviewReload;
+
+  /// Shown beside the note field of the review request form when the note is over the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'The note is too long. Keep it to {max} characters or fewer.'**
+  String reviewNoteTooLong(int max);
 }
 
 class _AppLocalizationsDelegate

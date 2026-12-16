@@ -175,6 +175,20 @@ void main() {
       expect((result as ReviewRefused).code, 'review_already_open');
     });
 
+    test('a validation refusal carries the fields the server named', () async {
+      final result = await _repository(
+        (_) => _json({
+          'code': 'validation_failed',
+          'message': 'the message is too long',
+          'field_errors': [
+            {'field': 'message', 'code': 'out_of_range'},
+          ],
+        }, 400),
+      ).requestReview(_submission);
+      expect((result as ReviewRefused).code, 'validation_failed');
+      expect(result.fields, {'message'});
+    });
+
     test('a refusal with no code is still a refusal', () async {
       final result = await _repository((_) => http.Response('Bad request', 400))
           .requestReview(_submission);
