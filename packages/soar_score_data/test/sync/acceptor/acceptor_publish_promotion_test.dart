@@ -272,12 +272,17 @@ class _GatedRecalculation extends RecalculationService {
   Future<String?> recalculateAfterEntry(
     core.Id contestId, {
     String cause = 'a score entry',
+    void Function(Object)? onAcceptanceFailure,
   }) async {
     if (armed) {
       armed = false;
       reached.complete();
       await release.future;
     }
-    return super.recalculateAfterEntry(contestId, cause: cause);
+    return super.recalculateAfterEntry(
+      contestId,
+      cause: cause,
+      onAcceptanceFailure: onAcceptanceFailure,
+    );
   }
 }

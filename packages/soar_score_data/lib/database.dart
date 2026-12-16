@@ -46,6 +46,7 @@ import 'schema/tables/publication_projections_table.dart';
 import 'schema/tables/publication_participants_table.dart';
 import 'schema/tables/delist_requests_table.dart';
 import 'schema/tables/invitations_table.dart';
+import 'schema/tables/publication_pending_updates_table.dart';
 import 'schema/tables/request_throttles_table.dart';
 import 'schema/tables/matrix_revisions_table.dart';
 import 'schema/tables/rounds_table.dart';
@@ -112,6 +113,7 @@ part 'database.g.dart';
     PublicationParticipants,
     DelistRequests,
     RequestThrottles,
+    PublicationPendingUpdates,
     Invitations,
     MatrixRevisions,
     Rounds,
@@ -192,7 +194,7 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       if (from <= 2) await _upgradeVersion2To3();
       if (from <= 3) await _upgradeVersion3To4();
       if (from <= 4) await _upgradeVersion4To5();
-      await _upgradeVersion5To6();
+      await _upgradeVersion5To6(m);
     },
   );
 
@@ -277,8 +279,13 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
   /// Version 5 to 6 (score review requests, #1170): adds
   /// `review_requests.requester_kind` (`Account` for every existing row),
   /// `invitation_id` and `client_mutation_id` (null for existing rows), and
-  /// the unique retry-key index. One transaction; idempotent.
-  Future<void> _upgradeVersion5To6() => transaction(() async {
+  /// the unique retry-key index. On the server profile it also creates
+  /// `publication_pending_updates` (#1187), the service-only markers of
+  /// public updates that failed. One transaction; idempotent.
+  Future<void> _upgradeVersion5To6(Migrator m) => transaction(() async {
+    if (profileTables.contains(publicationPendingUpdates)) {
+      await m.createTable(publicationPendingUpdates);
+    }
     final sqlite = executor.dialect == SqlDialect.sqlite;
     final table = sqlite
         ? "SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'review_requests'"

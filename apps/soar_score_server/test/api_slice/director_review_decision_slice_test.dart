@@ -7,6 +7,7 @@ import 'package:soar_score_data/soar_score_data.dart';
 import 'package:soar_score_server/handler.dart';
 import 'package:test/test.dart';
 
+import 'gated_repository.dart';
 import 'slice_client.dart';
 
 const _contestId = '019c0000-0000-7000-8000-000000000031';
@@ -46,8 +47,13 @@ void main() {
 
 void _tests(SliceBackend backend) {
   late SliceClient api;
-  late core.Repository repository;
+  late GatedRepository repository;
   late core.InvitationService service;
+  // Whether the next automatic acceptance pass fails (one pass, then it works).
+  var failAcceptancePass = false;
+  // Whether recalculations after a request do nothing (a crash between a
+  // score's commit and its recalculation).
+  var skipRecalculation = false;
   late Handler handler;
   late int matrixRevision;
   late List<Map<String, Object?>> rounds;
@@ -82,7 +88,9 @@ void _tests(SliceBackend backend) {
     int groups = 1,
   }) async {
     api = await SliceClient.open(backend);
-    repository = Repository(api.database);
+    repository = GatedRepository(api.database);
+    failAcceptancePass = false;
+    skipRecalculation = false;
     service = core.InvitationService(
       repository,
       core.InvitationCodec.fromText(_secret),
@@ -91,7 +99,21 @@ void _tests(SliceBackend backend) {
       api.database,
       authMiddleware: fixedPrincipal(Principal(accountId: api.director)),
       invitationSecret: _secret,
+      repository: repository,
+      recalculation: _SkippableRecalculation(
+        core.ResultsService(repository),
+        skip: () => skipRecalculation,
+        officialize: (contestId) async {
+          if (failAcceptancePass) {
+            failAcceptancePass = false;
+            throw StateError('injected failure of the acceptance pass');
+          }
+          return core.ScoresService(repository)
+              .officializeAndRecalculate(contestId);
+        },
+      ),
     );
+    api.useHandler(handler);
     await api.expectOk(
       'POST',
       '/contests',
@@ -1052,6 +1074,516 @@ void _tests(SliceBackend backend) {
     });
   });
 
+  group('a failed public update', () {
+    late String path;
+
+    Future<void> publishContest() async {
+      final contest = await api.expectOk('GET', '/contests/$_contestId');
+      final published = await api.expectOk(
+        'POST',
+        '/contests/$_contestId/publication',
+        status: 201,
+        body: {
+          'client_mutation_id': 'publish-1',
+          'source_contest_revision': contest['revision'],
+        },
+      );
+      path = '/publications/${published['publication_id']}';
+    }
+
+    Future<String> publicScores() async =>
+        jsonEncode((await api.publicGet(path)).body['scores']);
+
+    Future<int> projections() async {
+      final identity = await repository.publicationIdentityRepository
+          .findForContest(core.Id.parse(_contestId));
+      return (await repository.publicationProjectionRepository
+              .listForPublication(identity!.id))
+          .length;
+    }
+
+    Future<List<String>> pendingRounds() async => [
+      for (final entry
+          in await repository.publicationPendingRepository.listForContest(
+            core.Id.parse(_contestId),
+          ))
+        entry.roundId.value,
+    ];
+
+    Future<SliceResponse> enter(
+      int round,
+      int pilot, {
+      Map<String, Object?> components = _score,
+      String? mutation,
+      String? reason,
+    }) async {
+      final slot = await placeholderOf(round, pilot);
+      return api.send(
+        'POST',
+        '/contests/$_contestId/assignments/${slot.assignmentId.value}/scores',
+        body: {
+          'client_mutation_id': mutation ?? 'dir-$round-$pilot',
+          'base_score_revision': slot.scoreRevision,
+          'components': components,
+          'reason': ?reason,
+        },
+      );
+    }
+
+    /// Round 1 complete and official, a review open on pilot 1's score,
+    /// the contest published.
+    Future<core.ReviewRequest> reviewedRound() async {
+      await open(policy: 'EndOfRound');
+      await submit(1, 1);
+      await submit(2, 1);
+      await submit(3, 1);
+      final base = (await placeholderOf(1, 1)).scoreRevision;
+      expect((await review(1, base: base)).$1, 201);
+      await publishContest();
+      return onlyReview(1, 1);
+    }
+
+    test('is retried by a repeat of the decision', () async {
+      final pending = await reviewedRound();
+      final before = await publicScores();
+      repository.failOnce(GatedOperation.publish);
+
+      final first = await decide(pending, 'approve');
+      expect(first.status, 201, reason: 'the decision stands: ${first.body}');
+      expect(await publicScores(), before, reason: 'the publish failed');
+      expect(await pendingRounds(), hasLength(1));
+
+      final replay = await decide(pending, 'approve');
+      expect(replay.status, 200);
+      expect(await publicScores(), contains('"time_flown":545'));
+      expect(await pendingRounds(), isEmpty);
+    });
+
+    test('a repeat with nothing new publishes nothing', () async {
+      final pending = await reviewedRound();
+      expect((await decide(pending, 'approve')).status, 201);
+      final published = await projections();
+      final audits = await auditCount('review ');
+      final versions =
+          (await repository.officialScoreRepository.listForPlaceholder(
+            (await placeholderOf(1, 1)).id,
+          )).length;
+
+      for (var n = 0; n < 2; n++) {
+        expect((await decide(pending, 'approve')).status, 200);
+      }
+      expect(await projections(), published);
+      expect(await auditCount('review '), audits);
+      expect(
+        (await repository.officialScoreRepository.listForPlaceholder(
+          (await placeholderOf(1, 1)).id,
+        )).length,
+        versions,
+      );
+      expect(await pendingRounds(), isEmpty);
+    });
+
+    test('is recovered by the next entry without showing the partly scored '
+        'round 2', () async {
+      final pending = await reviewedRound();
+      repository.failOnce(GatedOperation.publish);
+      expect((await decide(pending, 'approve')).status, 201);
+      final before = await publicScores();
+      expect(before, isNot(contains('"time_flown":545')));
+
+      // The first score of round 2 recovers round 1, which is complete; round
+      // 2 stays private and marked until it completes.
+      expect(
+        (await enter(2, 1, components: {..._score, 'time_flown': 551})).status,
+        201,
+      );
+      final recovered = await publicScores();
+      expect(recovered, contains('"time_flown":545'));
+      expect(recovered, isNot(contains('"time_flown":551')));
+      expect(await pendingRounds(), hasLength(1));
+      expect((await enter(2, 2)).status, 201);
+      expect(await publicScores(), recovered);
+
+      // Neither a replay of the approval nor the startup pass publishes
+      // while round 2 is partly scored.
+      final published = await projections();
+      expect((await decide(pending, 'approve')).status, 200);
+      expect(await core.PublicUpdateService(repository).recoverAll(), 0);
+      expect(await projections(), published);
+      expect(await pendingRounds(), hasLength(1));
+
+      expect((await enter(2, 3)).status, 201);
+      expect(await publicScores(), contains('"time_flown":551'));
+      expect(await pendingRounds(), isEmpty);
+    });
+
+    test(
+      'is reported in the response, and a repeat reports it recovered',
+      () async {
+        final pending = await reviewedRound();
+        repository.failOnce(GatedOperation.publish);
+        final first = await decide(pending, 'approve');
+        expect(first.status, 201);
+        expect(first.body['public_update_warning'], isNotNull);
+
+        final replay = await decide(pending, 'approve');
+        expect(replay.status, 200);
+        expect(replay.body['public_update_warning'], isNull);
+        expect(await pendingRounds(), isEmpty);
+      },
+    );
+
+    test('of a score entry is reported in the response', () async {
+      await reviewedRound();
+      expect((await enter(2, 1)).status, 201);
+      expect((await enter(2, 2)).status, 201);
+      // The entry that completes round 2 is the one that publishes.
+      repository.failOnce(GatedOperation.publish);
+      final entry = await enter(2, 3);
+      expect(entry.status, 201);
+      expect(entry.body['public_update_warning'], isNotNull);
+      expect(await pendingRounds(), hasLength(1));
+    });
+
+    test(
+      'a complete round 2 publishes while an unpublished, incomplete '
+      'round 1 stays private, and round 1 follows when it completes',
+      () async {
+        await open(policy: 'EndOfRound');
+        // Published before any score: round 1 was never public.
+        await publishContest();
+        await submit(1, 1);
+        await review(1, base: (await placeholderOf(1, 1)).scoreRevision);
+        // Pilot 2 is official, pilot 3 has no score: round 1 is incomplete.
+        expect((await enter(1, 2)).status, 201);
+        expect(await pendingRounds(), hasLength(1));
+
+        for (final pilot in [1, 2, 3]) {
+          expect((await enter(2, pilot)).status, 201);
+        }
+        final shown = await publicScores();
+        expect('"round":2'.allMatches(shown), hasLength(3));
+        expect(shown, isNot(contains('"round":1')));
+        // The standings after round 1 and later include round 1's scores.
+        final standings = (await api.publicGet(path)).body['standings'] as Map;
+        expect(standings['rounds'], isEmpty);
+        expect(await pendingRounds(), hasLength(1), reason: 'round 1 waits');
+
+        // Pilot 3's entry completes round 1 (pilot 1's submission counts as
+        // entered): round 1 follows, with the scores that are official.
+        expect((await enter(1, 3)).status, 201);
+        final both = await publicScores();
+        expect('"round":1'.allMatches(both), hasLength(2));
+        expect('"round":2'.allMatches(both), hasLength(3));
+        expect(await pendingRounds(), isEmpty);
+
+        final pending = await onlyReview(1, 1);
+        expect((await decide(pending, 'supersede')).status, 201);
+        expect('"round":1'.allMatches(await publicScores()), hasLength(3));
+        expect(await pendingRounds(), isEmpty);
+      },
+    );
+
+    test(
+      'a score write that cannot be marked pending is rolled back',
+      () async {
+        await reviewedRound();
+        // The marker table is the pending work's only home.
+        await api.database.customStatement(
+          'DROP TABLE publication_pending_updates',
+        );
+        final entry = await enter(2, 1);
+        expect(entry.status, greaterThanOrEqualTo(500));
+        expect(await officialOf(2, 1), isNull);
+      },
+    );
+
+    test('a manual publish during a recovery waits for it and loses '
+        'nothing', () async {
+      final pending = await reviewedRound();
+      repository.failOnce(GatedOperation.publish);
+      expect((await decide(pending, 'approve')).status, 201);
+
+      final contest = await api.expectOk('GET', '/contests/$_contestId');
+      final updates = core.PublicUpdateService(repository);
+      final held = repository.pauseOnce(GatedOperation.publish);
+      final recovery = updates.recoverPending(core.Id.parse(_contestId));
+      await held.reached;
+      // The director's publish needs the contest's score gate, which the
+      // recovery holds while it builds: it runs after, not between.
+      final manual = api.send(
+        'POST',
+        '/contests/$_contestId/publication',
+        body: {
+          'client_mutation_id': 'publish-2',
+          'source_contest_revision': contest['revision'],
+        },
+      );
+      held.release();
+      expect(await recovery, isNotNull);
+      expect((await manual).status, 201);
+
+      expect(await publicScores(), contains('"time_flown":545'));
+      expect(await pendingRounds(), isEmpty);
+    });
+
+    test('a score written while the first publication builds is marked '
+        'pending, not lost', () async {
+      await open(policy: 'EndOfRound');
+      final contest = await api.expectOk('GET', '/contests/$_contestId');
+      final held = repository.pauseOnce(GatedOperation.publish);
+      final first = api.send(
+        'POST',
+        '/contests/$_contestId/publication',
+        body: {
+          'client_mutation_id': 'publish-1',
+          'source_contest_revision': contest['revision'],
+        },
+      );
+      await held.reached;
+      // The projection is built and no publication exists yet: the score
+      // request has to wait for the publish, so it finds the publication and
+      // marks its round pending.
+      final entry = enter(1, 1);
+      // Give an unguarded score write the time to commit while the publish
+      // is held; the gate keeps it waiting.
+      await Future.any([
+        entry,
+        Future<void>.delayed(const Duration(milliseconds: 300)),
+      ]);
+      held.release();
+      expect((await first).status, 201);
+      expect((await entry).status, 201);
+      expect(await pendingRounds(), hasLength(1));
+    });
+
+    test('of a score entry is not repeated by a replay of the entry after '
+        'startup recovery', () async {
+      await reviewedRound();
+      repository.failOnce(GatedOperation.publish);
+      final entry = await enter(
+        1,
+        2,
+        components: {..._score, 'time_flown': 550},
+        mutation: 'correct-2',
+        reason: 'Timer misread',
+      );
+      expect(entry.status, 201, reason: '${entry.body}');
+      expect(await pendingRounds(), hasLength(1));
+
+      expect(await core.PublicUpdateService(repository).recoverAll(), 1);
+      final published = await projections();
+      final replay = await enter(
+        1,
+        2,
+        components: {..._score, 'time_flown': 550},
+        mutation: 'correct-2',
+        reason: 'Timer misread',
+      );
+      expect(replay.status, anyOf(200, 201), reason: '${replay.body}');
+      expect(await projections(), published);
+      expect(await pendingRounds(), isEmpty);
+    });
+
+    test('of two rounds is recovered by one replay', () async {
+      final pending = await reviewedRound();
+      repository.failOnce(GatedOperation.publish);
+      expect((await decide(pending, 'approve')).status, 201);
+      expect(await pendingRounds(), hasLength(1));
+
+      // Round 2 completes, and every publish it triggers fails too.
+      for (final pilot in [1, 2, 3]) {
+        repository.failOnce(GatedOperation.publish);
+        expect((await enter(2, pilot)).status, 201);
+      }
+      expect(await pendingRounds(), hasLength(2));
+      expect(await publicScores(), isNot(contains('"time_flown":545')));
+
+      expect((await decide(pending, 'approve')).status, 200);
+      final after = await publicScores();
+      expect(after, contains('"time_flown":545'));
+      expect('"round":2'.allMatches(after), hasLength(3));
+      expect(await pendingRounds(), isEmpty);
+    });
+
+    /// Round 1 complete except pilot 1, whose submission waits behind an
+    /// open review; the contest is published.
+    Future<core.ReviewRequest> heldRound() async {
+      await open(policy: 'EndOfRound');
+      await submit(1, 1);
+      await review(1, base: (await placeholderOf(1, 1)).scoreRevision);
+      await submit(2, 1);
+      await submit(3, 1);
+      expect(await officialOf(1, 1), isNull);
+      await publishContest();
+      return onlyReview(1, 1);
+    }
+
+    test('after an acceptance pass that failed is recovered by a replay whose '
+        'own pass promotes the score', () async {
+      final pending = await heldRound();
+      failAcceptancePass = true;
+      final first = await decide(pending, 'supersede');
+      expect(first.status, 201, reason: '${first.body}');
+      expect(await officialOf(1, 1), isNull, reason: 'the pass failed');
+      expect(await pendingRounds(), isEmpty);
+
+      final replay = await decide(pending, 'supersede');
+      expect(replay.status, 200);
+      expect(await officialOf(1, 1), isNotNull);
+      expect(await publicScores(), contains('"round":1'));
+      expect('"round":1'.allMatches(await publicScores()), hasLength(3));
+      expect(await pendingRounds(), isEmpty);
+    });
+
+    test('after a promotion by the pass is recovered by a replay', () async {
+      final pending = await heldRound();
+      final before = await publicScores();
+      repository.failOnce(GatedOperation.publish);
+      expect((await decide(pending, 'supersede')).status, 201);
+      expect(await officialOf(1, 1), isNotNull);
+      expect(await publicScores(), before);
+      expect(await pendingRounds(), hasLength(1));
+
+      expect((await decide(pending, 'supersede')).status, 200);
+      expect(await publicScores(), isNot(before));
+      expect(await pendingRounds(), isEmpty);
+    });
+
+    test('two recoveries at once publish the state once', () async {
+      final pending = await reviewedRound();
+      repository.failOnce(GatedOperation.publish);
+      expect((await decide(pending, 'approve')).status, 201);
+      final published = await projections();
+
+      final updates = core.PublicUpdateService(repository);
+      final held = repository.pauseOnce(GatedOperation.publish);
+      final first = updates.recoverPending(core.Id.parse(_contestId));
+      await held.reached;
+      // The second waits for the contest's gate, then finds nothing left.
+      final second = updates.recoverPending(core.Id.parse(_contestId));
+      held.release();
+      final results = [await first, await second];
+
+      expect(results.whereType<core.PublishResult>(), hasLength(1));
+      expect(await projections(), published + 1);
+      expect(await pendingRounds(), isEmpty);
+    });
+
+    test('a second correction of a round is published after the first '
+        'was recovered', () async {
+      final pending = await reviewedRound();
+      repository.failOnce(GatedOperation.publish);
+      expect((await decide(pending, 'approve')).status, 201);
+      expect((await decide(pending, 'approve')).status, 200);
+      expect(await pendingRounds(), isEmpty);
+
+      // The next correction in the same round starts a new pending state,
+      // never the key of the one that was published.
+      repository.failOnce(GatedOperation.publish);
+      final corrected = await enter(
+        1,
+        2,
+        components: {..._score, 'time_flown': 550},
+        mutation: 'correct-2',
+        reason: 'Timer misread',
+      );
+      expect(corrected.status, 201, reason: '${corrected.body}');
+      expect(await publicScores(), isNot(contains('"time_flown":550')));
+      expect(await pendingRounds(), hasLength(1));
+
+      expect((await decide(pending, 'approve')).status, 200);
+      expect(await publicScores(), contains('"time_flown":550'));
+      expect(await pendingRounds(), isEmpty);
+    });
+
+    test('is published at the start of the server after a crash before '
+        'the recalculation', () async {
+      final pending = await reviewedRound();
+      skipRecalculation = true;
+      // The decision's own publish is refused: the standings are stale.
+      expect((await decide(pending, 'approve')).status, 201);
+      skipRecalculation = false;
+      expect(await pendingRounds(), hasLength(1));
+
+      // The standings are stale: publishing alone is refused.
+      expect(
+        await core.PublicUpdateService(repository).recoverAll(),
+        0,
+        reason: 'a stale projection is not published',
+      );
+      expect(await publicScores(), isNot(contains('"time_flown":545')));
+
+      final published = await core.PublicUpdateService(
+        repository,
+        recalculation: core.RecalculationService.automatic(repository),
+      ).recoverAll();
+      expect(published, 1);
+      expect(await publicScores(), contains('"time_flown":545'));
+      expect(await pendingRounds(), isEmpty);
+    });
+
+    test('keeps an incomplete round pending until it completes', () async {
+      final pending = await reviewedRound();
+      expect((await enter(2, 2)).status, 201);
+      final before = await publicScores();
+      expect(await pendingRounds(), hasLength(1));
+
+      // Nothing of round 1 is pending, round 2 is incomplete: a repeat of a
+      // decision (here a rejection of the other kind) leaves it alone.
+      expect((await decide(pending, 'reject')).status, 201);
+      expect(await publicScores(), before);
+      expect(await pendingRounds(), hasLength(1));
+
+      expect((await enter(2, 1)).status, 201);
+      expect(await publicScores(), before, reason: 'round 2 is not complete');
+      expect((await enter(2, 3)).status, 201);
+      expect(await publicScores(), isNot(before));
+      expect(await pendingRounds(), isEmpty);
+    });
+
+    test('is published at the start of the server', () async {
+      final pending = await reviewedRound();
+      repository.failOnce(GatedOperation.publish);
+      expect((await decide(pending, 'approve')).status, 201);
+      expect(await pendingRounds(), hasLength(1));
+
+      final published = await core.PublicUpdateService(repository).recoverAll();
+      expect(published, 1);
+      expect(await publicScores(), contains('"time_flown":545'));
+      expect(await pendingRounds(), isEmpty);
+      expect(await core.PublicUpdateService(repository).recoverAll(), 0);
+    });
+
+    test('is left alone in Manual mode', () async {
+      final pending = await reviewedRound();
+      final configuration = await api.expectOk(
+        'GET',
+        '/contests/$_contestId/configuration',
+      );
+      final core_ = Map<String, Object?>.from(
+        (configuration['config']! as Map)['core']! as Map,
+      );
+      await api.expectOk(
+        'POST',
+        '/contests/$_contestId/configuration',
+        status: 201,
+        body: {
+          'base_revision_number': configuration['revision_number'],
+          'discipline_profile_id': core.SystemDisciplineProfiles.f5jId.value,
+          'config': {
+            'core': {...core_, 'public_update_mode': 'Manual'},
+            'discipline': (configuration['config']! as Map)['discipline'],
+          },
+        },
+      );
+      final before = await publicScores();
+      expect((await decide(pending, 'approve')).status, 201);
+      expect(await publicScores(), before);
+      expect(await pendingRounds(), hasLength(1));
+    });
+  });
+
   group('an unknown review', () {
     setUp(() => open());
 
@@ -1064,4 +1596,29 @@ void _tests(SliceBackend backend) {
       expect(answer.status, 404);
     });
   });
+}
+
+/// A recalculation service a test can switch off, as if the request died
+/// between a score's commit and its recalculation.
+class _SkippableRecalculation extends core.RecalculationService {
+  _SkippableRecalculation(
+    super.results, {
+    super.officialize,
+    required this.skip,
+  });
+
+  final bool Function() skip;
+
+  @override
+  Future<String?> recalculateAfterEntry(
+    core.Id contestId, {
+    String cause = 'a score entry',
+    void Function(Object)? onAcceptanceFailure,
+  }) async => skip()
+      ? 'skipped'
+      : super.recalculateAfterEntry(
+          contestId,
+          cause: cause,
+          onAcceptanceFailure: onAcceptanceFailure,
+        );
 }

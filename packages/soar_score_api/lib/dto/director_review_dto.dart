@@ -146,20 +146,24 @@ class DecideReviewResponse {
     this.decidedAt,
     this.decisionMessage,
     this.officialScoreId,
+    this.publicUpdateWarning,
   });
 
-  factory DecideReviewResponse.from(ReviewDecisionResult result) =>
-      DecideReviewResponse(
-        id: result.review.id,
-        state: result.review.state,
-        decidedAt: result.review.decisionTime,
-        decisionMessage: result.review.state == ReviewRequestState.rejected
-            ? result.review.decisionMessage
-            : null,
-        scoreRevision: result.scoreRevision,
-        officialScoreId: result.officialScore?.id,
-        replayed: result.replayed,
-      );
+  factory DecideReviewResponse.from(
+    ReviewDecisionResult result, {
+    String? publicUpdateWarning,
+  }) => DecideReviewResponse(
+    id: result.review.id,
+    state: result.review.state,
+    decidedAt: result.review.decisionTime,
+    decisionMessage: result.review.state == ReviewRequestState.rejected
+        ? result.review.decisionMessage
+        : null,
+    scoreRevision: result.scoreRevision,
+    officialScoreId: result.officialScore?.id,
+    replayed: result.replayed,
+    publicUpdateWarning: publicUpdateWarning,
+  );
 
   factory DecideReviewResponse.fromJson(Map<String, dynamic> json) =>
       _$DecideReviewResponseFromJson(json);
@@ -177,6 +181,10 @@ class DecideReviewResponse {
   /// The official score the decision made, when it made one.
   final Id? officialScoreId;
   final bool replayed;
+
+  /// The notice that the public update after the decision failed and stays
+  /// pending (#1187), or null.
+  final String? publicUpdateWarning;
 
   Map<String, dynamic> toJson() => _$DecideReviewResponseToJson(this);
 }

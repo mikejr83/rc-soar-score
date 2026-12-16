@@ -50,6 +50,7 @@ void main() {
           'score_revision': 2,
           'official_score_id': null,
           'replayed': false,
+          'public_update_warning': 'The public results are behind.',
         }),
         201,
         headers: headers,
@@ -75,5 +76,6 @@ void main() {
     expect(answer.state, ReviewRequestState.rejected);
     expect(answer.decisionMessage, 'Log shows 540.');
     expect(answer.replayed, isFalse);
+    expect(answer.publicUpdateWarning, 'The public results are behind.');
   });
 }

@@ -283,7 +283,9 @@ void _size(
 // Measured 2026-11-10 after batching (xtra-large 100x8 / large 50x15):
 // scores 16 / 23, stored results 9-11, pilot group results 33 / 40, overall
 // 30 / 37. Before batching the same reads ran 760-2,030 statements.
-int _budgetScores(int rounds) => rounds + 12;
+// Locks (#151): the scores read takes the contest's locked groups in one
+// read for all rounds, hence +1.
+int _budgetScores(int rounds) => rounds + 13;
 const _budgetStored = 14;
 int _budgetPilotResults(int rounds) => rounds + 28;
 const _budgetContestParticipants = 6;
@@ -294,13 +296,15 @@ const _budgetContestParticipants = 6;
 // round, as the separate per-round endpoint does (#841 narrows that).
 // Re-flights (#752): the scores and matrix reads each read the contest's
 // re-flights once, one statement each (more only with a re-flight), hence +2.
-int _budgetReportFacts(int rounds) => rounds + 40;
+// Locks (#151): one more read of the locked groups in the scores read, +1.
+int _budgetReportFacts(int rounds) => rounds + 41;
 // The stale check reads the re-flights (one statement) for each stored-result
 // read the standings make, hence +2 (#752). Each round's results also read
 // the contest's re-flights once (one statement; the participants only when a
 // re-flight credits the round) for the claimed and pending re-flights the
-// director results show (#1084), hence 13 per round.
-int _budgetReportStandings(int rounds) => rounds * 13 + 22;
+// director results show (#1084), hence 13 per round. The scores read's one
+// locked-groups read (#151) adds 1.
+int _budgetReportStandings(int rounds) => rounds * 13 + 23;
 
 /// Creates the contest, its [pilots] and the draw through the API, then
 /// writes the scores straight to the tables. Returns the first pilot's

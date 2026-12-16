@@ -278,6 +278,7 @@ void main() {
           },
         ],
         'recalculation_warning': 'results are stale',
+        'public_update_warning': 'The public results are behind.',
       }),
     );
 
@@ -315,5 +316,58 @@ void main() {
     expect(answer.results[1].statusCode, 409);
     expect(answer.results[1].code, 'stale_revision');
     expect(answer.recalculationWarning, 'results are stale');
+    expect(answer.publicUpdateWarning, 'The public results are behind.');
+  });
+
+  group('changeLock', () {
+    final target = Id.parse('019c0000-0000-7000-8000-000000000066');
+    Map<String, Object?> answer({bool dry = false, String? warning}) => {
+      'action': 'unlock',
+      'scope': 'score',
+      'round': 1,
+      'group': 1,
+      'assignment_id': assignmentId.value,
+      'changed': true,
+      'groups': 1,
+      'scores': 1,
+      'target_id': target.value,
+      'revision': 4,
+      'dry_run': dry,
+      'warning': ?warning,
+    };
+    const request = LockRequest(action: 'unlock', scope: 'score');
+
+    test(
+      'exposes a follow-up that failed after the unlock was stored',
+      () async {
+        final client = clientFor(
+          (_) => body(answer(warning: 'follow_up_failed')),
+        );
+
+        final outcome = await client.changeLock(contestId, request);
+
+        expect(seen.method, 'POST');
+        expect(seen.url.path, '/api/v1/contests/${contestId.value}/locks');
+        expect(outcome.changed, isTrue);
+        expect(outcome.revision, 4);
+        expect(outcome.followUpFailed, isTrue);
+      },
+    );
+
+    test(
+      'reports no failed follow-up on a clean answer or a dry run',
+      () async {
+        final clean = await clientFor((_) => body(answer()))
+            .changeLock(contestId, request);
+        final dry = await clientFor((_) => body(answer(dry: true))).changeLock(
+          contestId,
+          const LockRequest(action: 'unlock', scope: 'score', dryRun: true),
+        );
+
+        expect(clean.followUpFailed, isFalse);
+        expect(dry.followUpFailed, isFalse);
+        expect(dry.dryRun, isTrue);
+      },
+    );
   });
 }
