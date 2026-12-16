@@ -11,6 +11,7 @@ import '../models/pilot_overview.dart';
 import '../models/pilot_retirement.dart';
 import '../models/pilot_round.dart';
 import '../models/results_view.dart';
+import '../models/score_review.dart';
 import '../models/score_submission.dart';
 import '../models/team_overview.dart';
 import '../models/team_pilot.dart';
@@ -60,6 +61,39 @@ class SampleSelfScoreRepository implements SelfScoreRepository {
   Future<SubmitResult> submitScore(ScoreSubmission submission) async {
     _requireContest(submission.contestId);
     return const ScoreAccepted(flightScore: '863');
+  }
+
+  @override
+  Future<ScoreReview> scoreReview(
+    String contestId,
+    String pilotId,
+    int round, {
+    int flight = 1,
+  }) async {
+    _requireContest(contestId);
+    return ScoreReview(
+      scoreRevision: 1,
+      components: {
+        'time_flown': 540,
+        'launch_height': 45,
+        if (landingTable.isNotEmpty) 'landing': landingTable.first.id,
+      },
+      available: true,
+    );
+  }
+
+  @override
+  Future<ReviewResult> requestReview(ReviewSubmission submission) async {
+    _requireContest(submission.contestId);
+    return ReviewAccepted(
+      ScoreReviewRequest(
+        id: 'sample-review',
+        status: ReviewStatus.open,
+        components: submission.components,
+        message: submission.message,
+        requestedBy: 'pilot',
+      ),
+    );
   }
 
   @override

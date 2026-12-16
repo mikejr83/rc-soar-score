@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soar_score_ui/soar_score_ui.dart';
 
+import '../l10n/app_localizations.dart';
 import '../models/results_snapshot.dart';
 import '../models/results_view.dart';
 import '../router.dart';
@@ -34,6 +35,7 @@ class _ResultsBodyState extends State<ResultsBody> {
         isYou: line.isYou,
         youLabel: _teams ? '(your team)' : '(you)',
         tied: line.tied,
+        reviewPending: line.reviewPending,
       ),
   ];
 
@@ -178,6 +180,13 @@ class _ResultsBodyState extends State<ResultsBody> {
           nameHeader: _teams ? 'Team' : 'Pilot',
           rows: _rows(lines),
         ),
+        if (lines.any((line) => line.reviewPending)) ...[
+          const SizedBox(height: 8),
+          Text(
+            AppLocalizations.of(context).standingsReviewPendingLegend,
+            style: theme.textTheme.bodySmall?.copyWith(color: muted),
+          ),
+        ],
         const SizedBox(height: 16),
         if (data.preliminary)
           PreliminaryNote(policy: data.policy, showReviewHold: true),

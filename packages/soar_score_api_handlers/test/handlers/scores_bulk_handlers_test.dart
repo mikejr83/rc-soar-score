@@ -416,8 +416,8 @@ void main() {
       expect((await bulk(api, List.filled(101, one))).statusCode, 400);
     });
 
-    test('takes the contest score gate once for the whole request, then once '
-        'more for the automatic officialization', () async {
+    test('takes the contest score gate once for the whole request, then for '
+        'the automatic officialization and the recalculation', () async {
       final api = HandlerHarness(_owner);
       await drawnContest(api);
 
@@ -428,8 +428,10 @@ void main() {
 
       expect(response.statusCode, 200);
       // One gated write for every entry, then the evaluation that follows
-      // the request.
+      // the request, then the recalculation (serialized under the gate by
+      // #151).
       expect(api.repository.officialScores.gated, [
+        Id.parse(_contestId),
         Id.parse(_contestId),
         Id.parse(_contestId),
       ]);

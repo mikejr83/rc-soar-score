@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_ui/soar_score_ui.dart';
 
+import '../l10n/app_localizations.dart';
+import 'status_chip.dart';
+
 /// One row of a standings table.
 class StandingsRow {
   const StandingsRow({
@@ -10,6 +13,7 @@ class StandingsRow {
     this.isYou = false,
     this.youLabel = '(you)',
     this.tied = false,
+    this.reviewPending = false,
   });
 
   final String place;
@@ -20,6 +24,9 @@ class StandingsRow {
   final bool isYou;
   final String youLabel;
   final bool tied;
+
+  /// The pilot has a score under review; shown as a marker beside the name.
+  final bool reviewPending;
 }
 
 /// Place, name and score, with tabular right-aligned scores. The viewer's row
@@ -89,6 +96,13 @@ class StandingsTable extends StatelessWidget {
                           color: scheme.primary,
                           fontWeight: FontWeight.w600,
                         ),
+                      ),
+                    if (row.reviewPending)
+                      StatusChip(
+                        label: AppLocalizations.of(context)
+                            .standingsReviewPending,
+                        icon: Icons.rate_review_outlined,
+                        style: StatusChipStyle.quiet,
                       ),
                     if (row.tied)
                       Icon(

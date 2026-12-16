@@ -191,6 +191,10 @@ ParticipantStandingDto _$ParticipantStandingDtoFromJson(
       score: $checkedConvert('score', (v) => v as num),
       isYou: $checkedConvert('is_you', (v) => v as bool),
       tied: $checkedConvert('tied', (v) => v as bool? ?? false),
+      reviewPending: $checkedConvert(
+        'review_pending',
+        (v) => v as bool? ?? false,
+      ),
     );
     return val;
   },
@@ -198,6 +202,7 @@ ParticipantStandingDto _$ParticipantStandingDtoFromJson(
     'pilotName': 'pilot_name',
     'pilotNumber': 'pilot_number',
     'isYou': 'is_you',
+    'reviewPending': 'review_pending',
   },
 );
 
@@ -210,6 +215,7 @@ Map<String, dynamic> _$ParticipantStandingDtoToJson(
   'score': instance.score,
   'is_you': instance.isYou,
   'tied': instance.tied,
+  'review_pending': instance.reviewPending,
 };
 
 ParticipantOverallResultsDto _$ParticipantOverallResultsDtoFromJson(

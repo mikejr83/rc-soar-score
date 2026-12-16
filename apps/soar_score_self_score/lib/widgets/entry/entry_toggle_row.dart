@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'changed_label.dart';
+
 /// One on/off flag of the entry form, with an optional explanation.
 class EntryToggleRow extends StatelessWidget {
   const EntryToggleRow({
@@ -7,12 +9,17 @@ class EntryToggleRow extends StatelessWidget {
     required this.value,
     required this.onChanged,
     this.hint,
+    this.changed = false,
     super.key,
   });
 
   final String label;
   final String? hint;
   final bool value;
+
+  /// Marks the value as different from the score as entered (a review
+  /// request).
+  final bool changed;
 
   /// Null makes the row read-only.
   final ValueChanged<bool>? onChanged;
@@ -29,7 +36,11 @@ class EntryToggleRow extends StatelessWidget {
       child: SwitchListTile(
         contentPadding: EdgeInsets.zero,
         minTileHeight: 56,
-        title: Text(label, style: theme.textTheme.bodyLarge),
+        title: ChangedLabel(
+          label: label,
+          changed: changed,
+          style: theme.textTheme.bodyLarge,
+        ),
         subtitle: hint == null
             ? null
             : Text(
