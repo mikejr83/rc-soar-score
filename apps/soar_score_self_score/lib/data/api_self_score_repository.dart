@@ -22,6 +22,7 @@ import '../models/pilot_retirement.dart';
 import '../models/pilot_round.dart';
 import '../models/results_snapshot.dart';
 import '../models/results_view.dart';
+import '../models/score_review.dart';
 import '../models/score_submission.dart';
 import '../models/team_overview.dart';
 import '../models/team_pilot.dart';
@@ -239,6 +240,95 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
     } on ApiException {
       // Network failure or an answer that could not be read: the score may or
       // may not be stored, and sending it again with the same id is safe.
+      throw const SelfScoreOfflineException(_unreachable);
+    }
+  }
+
+  @override
+  Future<ScoreReview> scoreReview(
+    String contestId,
+    String pilotId,
+    int round, {
+    int flight = 1,
+  }) => _read(() async {
+    final dto = await _client.participantReview(
+      round,
+      flight: flight,
+      pilotId: _subject(pilotId),
+    );
+    return ScoreReview(
+      scoreRevision: dto.scoreRevision,
+      components: dto.components,
+      available: dto.available,
+      unavailable: dto.available
+          ? null
+          : _reviewUnavailable(dto.unavailableCode),
+      request: dto.review == null ? null : _reviewRequest(dto.review!),
+    );
+  });
+
+  static ReviewUnavailable _reviewUnavailable(String? code) => switch (code) {
+    ParticipantReviewCodes.reviewRequestsDisabled => ReviewUnavailable.disabled,
+    ParticipantReviewCodes.scoreLocked ||
+    ParticipantReviewCodes.groupLocked ||
+    ParticipantReviewCodes.roundLocked ||
+    ParticipantReviewCodes.contestLocked => ReviewUnavailable.locked,
+    ParticipantReviewCodes.reviewClosed => ReviewUnavailable.closed,
+    ParticipantReviewCodes.reviewNotAvailable => ReviewUnavailable.noScore,
+    _ => ReviewUnavailable.other,
+  };
+
+  static ScoreReviewRequest _reviewRequest(ParticipantReviewRequestDto dto) =>
+      ScoreReviewRequest(
+        id: dto.id,
+        status: switch (dto.status) {
+          ParticipantReviewStatus.submitted ||
+          ParticipantReviewStatus.underReview => ReviewStatus.open,
+          ParticipantReviewStatus.approved => ReviewStatus.approved,
+          ParticipantReviewStatus.rejected => ReviewStatus.rejected,
+          ParticipantReviewStatus.superseded => ReviewStatus.superseded,
+        },
+        components: dto.components,
+        message: dto.message,
+        requestedBy: dto.requestedBy,
+        decisionMessage: dto.decisionMessage,
+      );
+
+  @override
+  Future<ReviewResult> requestReview(ReviewSubmission submission) async {
+    try {
+      final answer = await _client.requestParticipantReview(
+        submission.round,
+        RequestParticipantReviewRequest(
+          clientMutationId: submission.clientMutationId,
+          baseScoreRevision: submission.baseScoreRevision,
+          components: submission.components,
+          message: submission.message,
+          flight: submission.flight,
+        ),
+        pilotId: _subject(submission.pilotId),
+      );
+      return ReviewAccepted(_reviewRequest(answer.review));
+    } on ApiHttpError catch (error) {
+      final refusal = error.participantError;
+      if (error.statusCode == 401 &&
+          refusal?.code != ParticipantErrorCodes.sessionInvalid) {
+        return const ReviewRefused(code: ParticipantErrorCodes.sessionInvalid);
+      }
+      final transient =
+          error.statusCode >= 500 ||
+          error.statusCode == 408 ||
+          error.statusCode == 429;
+      if (transient) throw const SelfScoreOfflineException(_unreachable);
+      // A refusal without a code is still a refusal: sending it again with
+      // the same id would only be refused again.
+      return ReviewRefused(
+        code: _codeOf(error) ?? 'review_refused',
+        fields: {for (final e in refusal?.fieldErrors ?? const []) e.field},
+      );
+    } on ApiException {
+      // Network failure or an answer that could not be read: the request may
+      // or may not be stored, and sending it again with the same id is safe.
       throw const SelfScoreOfflineException(_unreachable);
     }
   }
@@ -952,6 +1042,7 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
                   score: ScoreFormat.score(line.score),
                   isYou: line.isYou,
                   tied: line.tied,
+                  reviewPending: line.reviewPending,
                 ),
             ],
             // Absent in the first field release, which has no teams.
