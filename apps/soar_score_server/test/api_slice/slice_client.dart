@@ -93,6 +93,11 @@ class SliceClient {
     ),
   );
 
+  /// Makes [handler] the stack every request of [director] goes through, for
+  /// a test that builds it with its own repository or services (fault
+  /// injection).
+  void useHandler(Handler handler) => _handlers[director] = handler;
+
   Future<void> close() async {
     await database.close();
     await _drop?.call();

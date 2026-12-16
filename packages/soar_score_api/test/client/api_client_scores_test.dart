@@ -278,6 +278,7 @@ void main() {
           },
         ],
         'recalculation_warning': 'results are stale',
+        'public_update_warning': 'The public results are behind.',
       }),
     );
 
@@ -315,5 +316,6 @@ void main() {
     expect(answer.results[1].statusCode, 409);
     expect(answer.results[1].code, 'stale_revision');
     expect(answer.recalculationWarning, 'results are stale');
+    expect(answer.publicUpdateWarning, 'The public results are behind.');
   });
 }

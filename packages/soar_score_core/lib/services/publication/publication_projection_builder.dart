@@ -63,12 +63,18 @@ class PublicationProjectionBuilder {
   /// [ContestStateError] when the contest has no configuration or finalized
   /// matrix (`nothing_to_publish`), or its results are stale
   /// (`results_stale`).
+  ///
+  /// [heldBackRounds] are round ordinals whose scores and standings stay out
+  /// of the projection (the draw stays), so a publish for another change does
+  /// not reveal a round that is not finished yet; `as_of_round` is lowered to
+  /// the last round before the first held one.
   Future<PublicationBuild> build({
     required Id contestId,
     required Id publicationId,
     required int projectionRevision,
     required String clientMutationId,
     Id? publishedBy,
+    Set<int> heldBackRounds = const {},
   }) async {
     final contest = await repository.contestRepository.findById(contestId);
     if (contest == null) {
@@ -129,11 +135,25 @@ class PublicationProjectionBuilder {
       participants: [for (final p in pilots) p.entry(teams.keyByPilot[p.key])],
       teams: teams.entries,
       matrixInfo: await _matrixInfo(rounds, keyOf, reFlights),
-      scores: await _scores(contestId, rounds, keyOf, scoreFields, reFlights),
-      standings: await _standings(contestId, keyOf, teams.keyById),
+      scores: await _scores(
+        contestId,
+        [
+          for (final round in rounds)
+            if (!heldBackRounds.contains(round.ordinal)) round,
+        ],
+        keyOf,
+        scoreFields,
+        reFlights,
+      ),
+      standings: await _standings(
+        contestId,
+        keyOf,
+        teams.keyById,
+        heldBackRounds,
+      ),
       calculationMetadata: await _metadata(
         contestId,
-        current.asOfRound,
+        _visibleAsOf(current.asOfRound, heldBackRounds),
         scoreFields,
       ),
       publishedAt: _clock(),
@@ -525,6 +545,7 @@ class PublicationProjectionBuilder {
     Id contestId,
     Map<Id, String> keyOf,
     Map<Id, String> teamKey,
+    Set<int> heldBackRounds,
   ) async {
     final pilotRows = await repository.participationStandingRepository
         .listForContest(contestId);
@@ -534,7 +555,7 @@ class PublicationProjectionBuilder {
     final rounds = {
       ...pilotRows.map((s) => s.asOfRound),
       ...teamRows.map((s) => s.asOfRound),
-    }.toList()..sort();
+    }.where((round) => !_isHeldBack(round, heldBackRounds)).toList()..sort();
     return {
       'rounds': [
         for (final round in rounds)
@@ -553,6 +574,20 @@ class PublicationProjectionBuilder {
           },
       ],
     };
+  }
+
+  /// Cumulative standings from the first held-back round on include that
+  /// round's scores, so they stay private too.
+  static bool _isHeldBack(int asOfRound, Set<int> heldBackRounds) =>
+      heldBackRounds.isNotEmpty &&
+      asOfRound >= heldBackRounds.reduce((a, b) => a < b ? a : b);
+
+  /// The `as_of_round` the public site may show: the calculation's, lowered
+  /// to the round before the first held-back one.
+  static int? _visibleAsOf(int? asOfRound, Set<int> heldBackRounds) {
+    if (asOfRound == null || heldBackRounds.isEmpty) return asOfRound;
+    final first = heldBackRounds.reduce((a, b) => a < b ? a : b);
+    return asOfRound < first ? asOfRound : first - 1;
   }
 
   static int _byPlace(Map<String, Object?> a, Map<String, Object?> b) =>

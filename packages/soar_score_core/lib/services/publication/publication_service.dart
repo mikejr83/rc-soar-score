@@ -1,3 +1,5 @@
+import 'package:logging/logging.dart';
+
 import '../../enums/audit_action.dart';
 import '../../enums/audit_outcome.dart';
 import '../../enums/authority.dart';
@@ -10,11 +12,16 @@ import '../../models/accounts/account_public_profile.dart';
 import '../../models/contest/contest.dart';
 import '../../models/id.dart';
 import '../../models/publication/publication_identity.dart';
+import '../../models/publication/publication_projection.dart';
 import '../../models/shared/shared.dart';
 import '../../models/sync/audit_event.dart';
+import '../../repositories/publication_pending_repository.dart';
 import '../../repositories/repository.dart';
+import 'publication_build.dart';
 import 'publication_projection_builder.dart';
 import 'publication_view.dart';
+
+final _logger = Logger('Publication');
 
 /// Publishes a contest and manages who can see the publication.
 ///
@@ -25,7 +32,15 @@ import 'publication_view.dart';
 /// already succeeded, which changes and records nothing.
 ///
 /// Hosted server only: publications are backend only data.
+/// Decides which rounds an automatic publish keeps private, given the
+/// projection it replaces.
+typedef HoldBack = Future<Set<int>> Function(PublicationProjection? latest);
+
 class PublicationService {
+  /// The most times a build is repeated because a round became incomplete
+  /// while it was built.
+  static const _holdBackRebuilds = 3;
+
   PublicationService(
     this.repository, {
     PublicationProjectionBuilder? builder,
@@ -70,6 +85,49 @@ class PublicationService {
         'must not be negative',
       );
     }
+    // The whole publish runs under the contest's score gate: a score written
+    // while the first projection builds would find no publication to mark
+    // pending, and the stored projection would not show it (#1187). A refusal
+    // is audited inside the gate's transaction, which a throw would roll
+    // back, so it is carried out and rethrown after the commit.
+    Object? refusal;
+    StackTrace? refusalTrace;
+    final result = await repository.officialScoreRepository.withContestGate(
+      contestId,
+      () async {
+        try {
+          return await _publishUnderGate(
+            contestId,
+            actorId: actorId,
+            authority: authority,
+            clientMutationId: clientMutationId,
+            sourceContestRevision: sourceContestRevision,
+          );
+        } on ContestStateError catch (error, stackTrace) {
+          refusal = error;
+          refusalTrace = stackTrace;
+        } on ForbiddenError catch (error, stackTrace) {
+          refusal = error;
+          refusalTrace = stackTrace;
+        } on EntityNotFoundError catch (error, stackTrace) {
+          refusal = error;
+          refusalTrace = stackTrace;
+        }
+        return null;
+      },
+    );
+    final refused = refusal;
+    if (refused != null) Error.throwWithStackTrace(refused, refusalTrace!);
+    return result!;
+  }
+
+  Future<PublishResult> _publishUnderGate(
+    Id contestId, {
+    required Id actorId,
+    required Authority authority,
+    required String clientMutationId,
+    required int sourceContestRevision,
+  }) async {
     final contest = await _requireContest(contestId);
     final existing = await repository.publicationIdentityRepository
         .findForContest(contestId);
@@ -150,9 +208,15 @@ class PublicationService {
   /// path never creates a publication. Throws a [ContestStateError]
   /// (audited as refused) when the contest cannot be published right now,
   /// for example because its results are stale.
+  ///
+  /// [holdBack] decides the round ordinals kept out of the projection (see
+  /// [PublicationProjectionBuilder.build]) from the projection this publish
+  /// replaces, read with the identity revision the write is checked against,
+  /// so a concurrent publish makes the write stale instead of being hidden.
   Future<PublishResult?> publishAutomatically(
     Id contestId, {
     required String clientMutationId,
+    HoldBack? holdBack,
   }) async {
     final contest = await _requireContest(contestId);
     final existing = await repository.publicationIdentityRepository
@@ -190,6 +254,7 @@ class PublicationService {
       clientMutationId: clientMutationId,
       sourceRevision: contest.revision,
       refuse: refuse,
+      holdBack: holdBack,
     );
   }
 
@@ -205,6 +270,7 @@ class PublicationService {
     required String clientMutationId,
     required int sourceRevision,
     required Future<Never> Function(Object error, String code) refuse,
+    HoldBack? holdBack,
   }) async {
     final publicationId = existing?.id ?? _newId();
     final latest = existing == null
@@ -213,16 +279,45 @@ class PublicationService {
             existing.id,
           );
     final now = _clock();
-    final built = await _guardBuild(
-      () => _builder.build(
-        contestId: contest.id,
-        publicationId: publicationId,
-        projectionRevision: (latest?.projectionRevision ?? 0) + 1,
-        clientMutationId: clientMutationId,
-        publishedBy: publishedBy,
-      ),
-      refuse,
-    );
+    // What is marked pending before the build is in the projection (it reads
+    // the same committed scores), so a successful publish clears exactly it;
+    // a score written while the build runs stays marked (#1187).
+    final pending = await _pendingBeforeBuild(contest.id);
+    // The holdback is decided from the scoring state at one moment and the
+    // projection reads the results at another, so a discard between them
+    // could expose a round that stopped being complete. Decide again after
+    // the build, and build once more with every round either decision held
+    // back, until a build is made under a decision that still holds.
+    var heldBackRounds = holdBack == null
+        ? const <int>{}
+        : await holdBack(latest);
+    late PublicationBuild built;
+    for (var attempt = 0; ; attempt++) {
+      built = await _guardBuild(
+        () => _builder.build(
+          contestId: contest.id,
+          publicationId: publicationId,
+          projectionRevision: (latest?.projectionRevision ?? 0) + 1,
+          clientMutationId: clientMutationId,
+          publishedBy: publishedBy,
+          heldBackRounds: heldBackRounds,
+        ),
+        refuse,
+      );
+      if (holdBack == null) break;
+      final after = await holdBack(latest);
+      if (heldBackRounds.containsAll(after)) break;
+      if (attempt >= _holdBackRebuilds) {
+        // Never store a build made under a holdback that no longer holds: it
+        // could show a round that stopped being complete. The caller's retry
+        // decides again from the current data.
+        throw StateError(
+          'the rounds to hold back kept changing while the projection was '
+          'built',
+        );
+      }
+      heldBackRounds = {...heldBackRounds, ...after};
+    }
     final identity = PublicationIdentity(
       id: publicationId,
       contestId: contest.id,
@@ -253,10 +348,63 @@ class PublicationService {
         resultingRevision: built.projection.projectionRevision,
       ),
     );
+    await _clearPending(contest.id, pending, heldBackRounds);
     return PublishResult(
       view: PublicationView(identity: stored, current: built.projection),
       created: true,
     );
+  }
+
+  /// The rounds marked as having unpublished score changes, read before a
+  /// build. Best effort: the marker never blocks a publish.
+  Future<List<PendingPublication>> _pendingBeforeBuild(Id contestId) async {
+    try {
+      return await repository.publicationPendingRepository.listForContest(
+        contestId,
+      );
+    } on Object catch (error, stackTrace) {
+      _logger.warning(
+        'Could not read the pending public updates of $contestId',
+        error,
+        stackTrace,
+      );
+      return const [];
+    }
+  }
+
+  /// Clears what [seen] marked for the rounds [heldBackRounds] leaves in, now
+  /// that a projection that shows them is stored. A failure leaves the marker, so one more publish (which the
+  /// same retry key makes a no-op) clears it.
+  Future<void> _clearPending(
+    Id contestId,
+    List<PendingPublication> seen,
+    Set<int> heldBackRounds,
+  ) async {
+    try {
+      // A round the projection held back is not shown yet: it stays marked
+      // until a publish that includes it.
+      var shown = seen;
+      if (heldBackRounds.isNotEmpty && seen.isNotEmpty) {
+        final held = {
+          for (final round in await repository.roundRepository.listForContest(
+            contestId,
+          ))
+            if (heldBackRounds.contains(round.ordinal)) round.id,
+        };
+        shown = [
+          for (final entry in seen)
+            if (!held.contains(entry.roundId)) entry,
+        ];
+      }
+      if (shown.isEmpty) return;
+      await repository.publicationPendingRepository.clear(contestId, shown);
+    } on Object catch (error, stackTrace) {
+      _logger.warning(
+        'Could not clear the pending public updates of $contestId',
+        error,
+        stackTrace,
+      );
+    }
   }
 
   /// Records a refused attempt, then throws [error].
