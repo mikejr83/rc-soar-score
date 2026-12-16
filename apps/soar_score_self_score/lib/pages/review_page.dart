@@ -100,14 +100,11 @@ class _ReviewPageState extends State<ReviewPage> {
           );
         }
         return ReviewForm(
-          // A new load builds a new form from the score and request it read.
-          key: ValueKey((
-            widget.contestId,
-            widget.pilotId,
-            widget.roundId,
-            flight,
-            _generation,
-          )),
+          // Keyed by the loaded answer, not the generation: while a reload
+          // runs the page still shows the previous answer, and a form built
+          // from it must not be reused for the refreshed one (its fields and
+          // baseline would be the old score's under the new revision).
+          key: ObjectKey(review),
           contestId: widget.contestId,
           pilotId: widget.pilotId,
           data: entry,

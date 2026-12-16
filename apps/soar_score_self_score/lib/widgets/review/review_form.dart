@@ -86,7 +86,17 @@ class _ReviewFormState extends State<ReviewForm> {
 
   /// The score as entered, in the form's terms.
   late final F5jValues _baseline;
-  final _bannerKey = GlobalKey();
+
+  /// The time the field was filled with, and the exact seconds behind it. The
+  /// field types tenths only, but a stored time can have more places, so an
+  /// untouched field keeps the stored seconds instead of the rounded text.
+  String _loadedTimeText = '';
+  double? _loadedSeconds;
+
+  /// Where the page scrolls to: the request's status card, and the queued
+  /// notice (both can be on screen together, so they need their own keys).
+  final _statusKey = GlobalKey();
+  final _queuedKey = GlobalKey();
 
   @override
   void initState() {
@@ -114,6 +124,8 @@ class _ReviewFormState extends State<ReviewForm> {
   void _load(F5jValues values) {
     final seconds = values.seconds;
     _time.text = seconds == null ? '' : FlightTimeInput.typed(seconds);
+    _loadedTimeText = _time.text;
+    _loadedSeconds = seconds;
     _height.text = values.height == null ? '' : '${values.height}';
     _penalty.text = '${values.penalty}';
     _lateLanding = values.lateLanding;
@@ -138,6 +150,11 @@ class _ReviewFormState extends State<ReviewForm> {
 
   bool get _zeroed => _outOfBounds || _motorRestart || _noAltitude;
   FlightTimeInput get _timeInput => FlightTimeInput.parse(_time.text);
+
+  /// The time the form holds: the stored seconds while the field is as it was
+  /// filled, else what was typed.
+  double? get _seconds =>
+      _time.text == _loadedTimeText ? _loadedSeconds : _timeInput.seconds;
   int? get _heightValue => int.tryParse(_height.text.trim());
   int? get _penaltyValue => int.tryParse(_penalty.text.trim());
 
@@ -156,7 +173,7 @@ class _ReviewFormState extends State<ReviewForm> {
 
   /// What the form holds now.
   F5jValues get _values => F5jValues(
-    seconds: _timeInput.seconds,
+    seconds: _seconds,
     height: _heightValue,
     landingId: _landing?.id,
     lateLanding: _lateLanding,
@@ -262,7 +279,7 @@ class _ReviewFormState extends State<ReviewForm> {
             _sending = null;
             _sendingMessage = null;
           });
-          _scrollToBanner();
+          _scrollTo(_statusKey);
         case ReviewRefused(:final code):
           if (code == 'session_invalid') {
             sessions.clear();
@@ -278,12 +295,11 @@ class _ReviewFormState extends State<ReviewForm> {
             _refusal = _refusalText(code);
             _refusalNeedsReload = _reloadHelps(code);
           });
-          _scrollToBanner();
       }
     } on SelfScoreOfflineException {
       if (!mounted) return;
       setState(() => _phase = _Phase.queued);
-      _scrollToBanner();
+      _scrollTo(_queuedKey);
       _retryTimer = Timer(const Duration(seconds: 10), () {
         if (mounted && _phase == _Phase.queued) {
           setState(() => _phase = _Phase.sending);
@@ -300,13 +316,12 @@ class _ReviewFormState extends State<ReviewForm> {
         _refusal = error.message;
         _refusalNeedsReload = false;
       });
-      _scrollToBanner();
     }
   }
 
-  void _scrollToBanner() {
+  void _scrollTo(GlobalKey key) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final target = _bannerKey.currentContext;
+      final target = key.currentContext;
       if (!mounted || target == null || !target.mounted) return;
       Scrollable.ensureVisible(
         target,
@@ -373,7 +388,7 @@ class _ReviewFormState extends State<ReviewForm> {
       padding: const EdgeInsets.all(16),
       children: [
         if (request != null)
-          ReviewStatusCard(key: _bannerKey, request: request)
+          ReviewStatusCard(key: _statusKey, request: request)
         else if (!widget.review.available)
           ReviewNoticeCard(text: _unavailableText(l10n)),
         if (request != null || !widget.review.available)
@@ -426,7 +441,7 @@ class _ReviewFormState extends State<ReviewForm> {
         ],
         if (_phase == _Phase.queued) ...[
           Semantics(
-            key: _bannerKey,
+            key: _queuedKey,
             liveRegion: true,
             child: Card(
               child: Padding(

@@ -28,6 +28,8 @@ class _Repository extends SampleSelfScoreRepository {
     : answers = answers ?? [];
 
   ScoreReviewRequest? review;
+  Map<String, Object?> stored = _stored;
+  int revision = 7;
   final List<Object> answers;
   final ReviewUnavailable? unavailable;
   int reads = 0;
@@ -68,8 +70,8 @@ class _Repository extends SampleSelfScoreRepository {
   }) async {
     reads++;
     return ScoreReview(
-      scoreRevision: 7,
-      components: _stored,
+      scoreRevision: revision,
+      components: stored,
       available: unavailable == null && !(review?.isOpen ?? false),
       unavailable: unavailable,
       request: review,
@@ -377,6 +379,74 @@ void main() {
       await tester.tap(find.text('Look at the score again'));
       await tester.pumpAndSettle();
       expect(repository.reads, reads + 1);
+    });
+
+    testWidgets('a stored time with more places than tenths is kept', (
+      tester,
+    ) async {
+      final repository =
+          _Repository(answers: [ReviewAccepted(_request(ReviewStatus.open))])
+            ..stored = {
+              'time_flown': 390.04,
+              'launch_height': 45,
+              'landing': 'good',
+            };
+      await _openReview(tester, repository);
+      // Untouched, the form is the score as entered: nothing to send.
+      expect(_sendButton(tester).onPressed, isNull);
+      // A change to another value keeps the stored time exactly.
+      await tester.tap(find.widgetWithText(SwitchListTile, 'Late landing'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Send review request'));
+      await tester.pumpAndSettle();
+      expect(repository.sent.single.components['time_flown'], 390.04);
+    });
+
+    testWidgets('looking again rebuilds the form from the refreshed score', (
+      tester,
+    ) async {
+      final repository = _Repository(
+        answers: [const ReviewRefused(code: 'score_changed')],
+      );
+      await _openReview(tester, repository);
+      await tester.enterText(find.byType(TextField).at(1), '50');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Send review request'));
+      await tester.pumpAndSettle();
+      // A director's correction changed the time while the form was open.
+      repository
+        ..stored = {'time_flown': 600, 'launch_height': 45, 'landing': 'good'}
+        ..revision = 8;
+      await tester.tap(find.text('Look at the score again'));
+      await tester.pumpAndSettle();
+      // The form shows the new score with nothing changed, not the old
+      // fields under the new revision.
+      expect(
+        tester.widget<TextField>(find.byType(TextField).at(0)).controller!.text,
+        '1000',
+      );
+      expect(
+        tester.widget<TextField>(find.byType(TextField).at(1)).controller!.text,
+        '45',
+      );
+      expect(_sendButton(tester).onPressed, isNull);
+    });
+
+    testWidgets('a queued request beside a closed one shows both', (
+      tester,
+    ) async {
+      final repository = _Repository(
+        review: _request(ReviewStatus.superseded),
+        answers: [const SelfScoreOfflineException('offline')],
+      );
+      await _openReview(tester, repository);
+      await tester.enterText(find.byType(TextField).at(0), '930');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Send review request'));
+      await tester.pumpAndSettle();
+      expect(find.text('Review closed'), findsOneWidget);
+      expect(find.text('Not sent yet'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('a locked score cannot be reviewed', (tester) async {
