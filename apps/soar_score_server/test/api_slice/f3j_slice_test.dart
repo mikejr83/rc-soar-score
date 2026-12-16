@@ -112,8 +112,7 @@ void _tests(SliceBackend backend) {
       },
     );
     rounds = (matrix['rounds']! as List).cast<Map<String, Object?>>();
-    assignments = (matrix['assignments']! as List)
-        .cast<Map<String, Object?>>();
+    assignments = (matrix['assignments']! as List).cast<Map<String, Object?>>();
     expect(rounds, hasLength(3));
     expect(assignments, hasLength(3 * _pilots));
   });
@@ -130,7 +129,9 @@ void _tests(SliceBackend backend) {
     final text = await response.readAsString();
     return (
       response.statusCode,
-      text.isEmpty ? <String, Object?>{} : jsonDecode(text) as Map<String, Object?>,
+      text.isEmpty
+          ? <String, Object?>{}
+          : jsonDecode(text) as Map<String, Object?>,
     );
   }
 
@@ -161,10 +162,7 @@ void _tests(SliceBackend backend) {
           body: {
             'client_mutation_id': 'entry-${mutations++}',
             'base_score_revision': 0,
-            'components': {
-              'time_flown': 600 - n * 10,
-              'landing': 'points_50',
-            },
+            'components': {'time_flown': 600 - n * 10, 'landing': 'points_50'},
           },
         );
       }
@@ -269,43 +267,50 @@ void _tests(SliceBackend backend) {
     expect(updated.body['scores'], hasLength(2 * _pilots - 1));
   });
 
-  test('the entry context carries the F3J form, landing table and rules',
-      () async {
-        final token = await sessionFor(1);
-        final (status, body) = await call('/rounds/2/entry', token: token);
-        expect(status, 200, reason: '$body');
-        expect(body['round'], 2);
-        expect(body['state'], 'not_entered');
-        expect(body['rules_version'], 'f3j-1');
-        expect(body['allows_motor_restart'], isFalse);
+  test(
+    'the entry context carries the F3J form, landing table and rules',
+    () async {
+      final token = await sessionFor(1);
+      final (status, body) = await call('/rounds/2/entry', token: token);
+      expect(status, 200, reason: '$body');
+      expect(body['round'], 2);
+      expect(body['state'], 'not_entered');
+      expect(body['rules_version'], 'f3j-1');
+      expect(body['allows_motor_restart'], isFalse);
 
-        final keys = [
-          for (final f in (body['fields']! as List).cast<Map<String, Object?>>())
-            f['key'],
-        ];
-        expect(
-          keys,
-          containsAll(
-            ['time_flown', 'landing', 'late_landing', 'out_of_bounds', 'flight_penalty'],
-          ),
-        );
-        expect(keys, isNot(contains('launch_height')));
-        expect(keys, isNot(contains('motor_restart')));
-        expect(keys, isNot(contains('cumulative_penalty')));
-        expect(keys, isNot(contains('raw_score')));
-        // F3J advertises the working time as the exclusive cap of time_flown;
-        // non-time fields have no cap.
-        final fields = (body['fields']! as List).cast<Map<String, Object?>>();
-        final timeFlown = fields.singleWhere((f) => f['key'] == 'time_flown');
-        expect(timeFlown['max_exclusive'], 600);
-        final flightPenalty =
-            fields.singleWhere((f) => f['key'] == 'flight_penalty');
-        expect(flightPenalty['max_exclusive'], isNull);
-        final landing = (body['landing_table']! as List)
-            .cast<Map<String, Object?>>();
-        expect(landing.map((l) => l['id']), contains('points_50'));
-        expect(landing.firstWhere((l) => l['id'] == 'points_50')['points'], 50);
-      });
+      final keys = [
+        for (final f in (body['fields']! as List).cast<Map<String, Object?>>())
+          f['key'],
+      ];
+      expect(
+        keys,
+        containsAll([
+          'time_flown',
+          'landing',
+          'late_landing',
+          'out_of_bounds',
+          'flight_penalty',
+        ]),
+      );
+      expect(keys, isNot(contains('launch_height')));
+      expect(keys, isNot(contains('motor_restart')));
+      expect(keys, isNot(contains('cumulative_penalty')));
+      expect(keys, isNot(contains('raw_score')));
+      // F3J advertises the working time as the exclusive cap of time_flown;
+      // non-time fields have no cap.
+      final fields = (body['fields']! as List).cast<Map<String, Object?>>();
+      final timeFlown = fields.singleWhere((f) => f['key'] == 'time_flown');
+      expect(timeFlown['max_exclusive'], 600);
+      final flightPenalty = fields.singleWhere(
+        (f) => f['key'] == 'flight_penalty',
+      );
+      expect(flightPenalty['max_exclusive'], isNull);
+      final landing = (body['landing_table']! as List)
+          .cast<Map<String, Object?>>();
+      expect(landing.map((l) => l['id']), contains('points_50'));
+      expect(landing.firstWhere((l) => l['id'] == 'points_50')['points'], 50);
+    },
+  );
 
   test('an official entry accepts the cumulative penalty and applies it to '
       'the standing', () async {
@@ -358,7 +363,9 @@ void _tests(SliceBackend backend) {
     );
     final standings = (results['standings']! as List)
         .cast<Map<String, Object?>>();
-    final byPilot = {for (final s in standings) s['contest_participation_id']: s};
+    final byPilot = {
+      for (final s in standings) s['contest_participation_id']: s,
+    };
     final penalized = byPilot[_participationId(1)]!;
     final control = byPilot[_participationId(2)]!;
     // The same raw flight; 30 points lower after the penalty.
@@ -413,8 +420,8 @@ void _tests(SliceBackend backend) {
       },
     );
     final publicationId = published['publication_id']! as String;
-    final projection =
-        (await api.publicGet('/publications/$publicationId')).body;
+    final projection = (await api.publicGet('/publications/$publicationId'))
+        .body;
     final scores = (projection['scores']! as List).cast<Map<String, Object?>>();
     final late = scores
         .where((s) => (s['raw_components']! as Map)['time_flown'] == 595)
@@ -424,8 +431,7 @@ void _tests(SliceBackend backend) {
     expect(late['landing_points'], 0);
   });
 
-  test('a late landing awards no landing points in the group result',
-      () async {
+  test('a late landing awards no landing points in the group result', () async {
     final round3 = rounds[2];
     final mySlot = assignments.singleWhere(
       (a) =>

@@ -262,10 +262,8 @@ class ResultsService {
 
     final options = CoreOptions.fromMap(revision.config.core);
     final rounds = await _currentRounds(contestId);
-    final participations =
-        await repository.contestParticipationRepository.listForContest(
-          contestId,
-        );
+    final participations = await repository.contestParticipationRepository
+        .listForContest(contestId);
     ContestResultsInput built;
     RecalculationView calculation;
     switch (discipline) {

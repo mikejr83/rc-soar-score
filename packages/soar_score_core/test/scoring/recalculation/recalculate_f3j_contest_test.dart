@@ -231,9 +231,10 @@ void main() {
           options: {'group_score_mode': 'Raw'},
           completedRounds: 1,
         );
-    final flight = singleFlight(
-      {'time_flown': 595, 'late_landing': true},
-    ).flights.single.flight;
+    final flight = singleFlight({'time_flown': 595, 'late_landing': true})
+        .flights
+        .single
+        .flight;
     expect(flight.outcome, FlightOutcome.scored);
     expect(flight.lateLanding, isTrue);
     expect(flight.flightPoints, 595);
@@ -255,12 +256,11 @@ void main() {
       30,
     );
     expect(
-      singleFlight(
-        {'time_flown': 595, 'late_landing': true, 'flight_penalty': 20},
-      )
-          .flights
-          .single
-          .flightPenalty,
+      singleFlight({
+        'time_flown': 595,
+        'late_landing': true,
+        'flight_penalty': 20,
+      }).flights.single.flightPenalty,
       50,
     );
   });
@@ -308,7 +308,11 @@ void main() {
       final result = twoFlights(
         F3jFlightEntry(
           pilotId: 'b',
-          components: {'time_flown': 595, 'late_landing': true, 'out_of_bounds': true},
+          components: {
+            'time_flown': 595,
+            'late_landing': true,
+            'out_of_bounds': true,
+          },
         ),
       );
       final flight = result.flights.singleWhere((f) => f.pilotId == 'b');
@@ -345,7 +349,12 @@ void main() {
           F3jRoundInput(
             round: 2,
             groups: [
-              [F3jFlightEntry(pilotId: 'a', components: {'out_of_bounds': true})],
+              [
+                F3jFlightEntry(
+                  pilotId: 'a',
+                  components: {'out_of_bounds': true},
+                ),
+              ],
             ],
           ),
           F3jRoundInput(

@@ -39,7 +39,11 @@ Future<ScoringProfile> resolveContestProfile(
       entityId: revision.disciplineProfileId,
     );
   }
-  final registry = ScoringProfileRegistry([F5jProfile(), F3jProfile(), AlesProfile()]);
+  final registry = ScoringProfileRegistry([
+    F5jProfile(),
+    F3jProfile(),
+    AlesProfile(),
+  ]);
   try {
     return registry.resolve(stored.profile.type, stored.profile.version);
   } on UnknownScoringProfileError {
@@ -59,8 +63,8 @@ String calculationVersionFor(DisciplineType discipline) => switch (discipline) {
   DisciplineType.f3j => f3jCalculationVersion,
   DisciplineType.ales => alesCalculationVersion,
   _ => throw ArgumentError.value(
-      discipline,
-      'discipline',
-      'no calculation version is defined for it yet',
-    ),
+    discipline,
+    'discipline',
+    'no calculation version is defined for it yet',
+  ),
 };

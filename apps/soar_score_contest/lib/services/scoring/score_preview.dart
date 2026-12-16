@@ -22,17 +22,13 @@ double? previewRawScore(
   if (disciplineType != null && disciplineType != DisciplineType.f5j) {
     final double Function(Map<String, Object?> components, double bonus) score;
     if (disciplineType == DisciplineType.ales) {
-      score = (components, bonus) => AlesProfile().calculate(
-        components,
-        overrides: discipline,
-        landingBonus: bonus,
-      ).rawScore;
+      score = (components, bonus) => AlesProfile()
+          .calculate(components, overrides: discipline, landingBonus: bonus)
+          .rawScore;
     } else if (disciplineType == DisciplineType.f3j) {
-      score = (components, bonus) => F3jProfile().calculate(
-        components,
-        overrides: discipline,
-        landingBonus: bonus,
-      ).rawScore;
+      score = (components, bonus) => F3jProfile()
+          .calculate(components, overrides: discipline, landingBonus: bonus)
+          .rawScore;
     } else {
       return null;
     }

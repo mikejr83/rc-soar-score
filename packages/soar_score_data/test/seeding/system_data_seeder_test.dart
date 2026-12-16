@@ -132,8 +132,10 @@ void _tests(Backend backend) {
       );
       expect(await counts(), before);
       expect(
-        await SystemDataSeeder(inst.db, sequence: core.SystemSeed.sequence)
-            .seed(),
+        await SystemDataSeeder(
+          inst.db,
+          sequence: core.SystemSeed.sequence,
+        ).seed(),
         SystemSeedOutcome.upToDate,
       );
       expect(
@@ -142,58 +144,62 @@ void _tests(Backend backend) {
       );
     });
 
-    test('a database seeded with an earlier version gains rows shipped later',
-        () async {
-          // The ALES profile shipped earlier without the cumulative_penalty
-          // score field; the current shipped data adds it.
-          final shippedAles = core.SystemDisciplineProfiles.ales;
-          final previousAles = core.DisciplineProfileWithRules(
-            profile: shippedAles.profile,
-            configFields: shippedAles.configFields,
-            validations: shippedAles.validations,
-            formulas: shippedAles.formulas,
-            rules: shippedAles.rules,
-            scoreFields: [
-              for (final field in shippedAles.scoreFields)
-                if (field.fieldKey != 'cumulative_penalty') field,
-            ],
-          );
-          final earlier = [
-            core.SystemDisciplineProfiles.f5j,
-            core.SystemDisciplineProfiles.f3j,
-            previousAles,
-            core.SystemDisciplineProfiles.thermal,
-          ];
+    test(
+      'a database seeded with an earlier version gains rows shipped later',
+      () async {
+        // The ALES profile shipped earlier without the cumulative_penalty
+        // score field; the current shipped data adds it.
+        final shippedAles = core.SystemDisciplineProfiles.ales;
+        final previousAles = core.DisciplineProfileWithRules(
+          profile: shippedAles.profile,
+          configFields: shippedAles.configFields,
+          validations: shippedAles.validations,
+          formulas: shippedAles.formulas,
+          rules: shippedAles.rules,
+          scoreFields: [
+            for (final field in shippedAles.scoreFields)
+              if (field.fieldKey != 'cumulative_penalty') field,
+          ],
+        );
+        final earlier = [
+          core.SystemDisciplineProfiles.f5j,
+          core.SystemDisciplineProfiles.f3j,
+          previousAles,
+          core.SystemDisciplineProfiles.thermal,
+        ];
 
-          final outcome = await SystemDataSeeder(
-            inst.db,
-            profiles: earlier,
-            sequence: 1,
-          ).seed();
-          expect(outcome, SystemSeedOutcome.installed);
+        final outcome = await SystemDataSeeder(
+          inst.db,
+          profiles: earlier,
+          sequence: 1,
+        ).seed();
+        expect(outcome, SystemSeedOutcome.installed);
 
-          final stored = await repository.disciplineProfileRepository
-              .findById(core.SystemDisciplineProfiles.alesId);
-          expect(stored, isNotNull);
+        final stored = await repository.disciplineProfileRepository.findById(
+          core.SystemDisciplineProfiles.alesId,
+        );
+        expect(stored, isNotNull);
+        expect(
+          stored!.scoreFields.map((f) => f.fieldKey),
+          isNot(contains('cumulative_penalty')),
+        );
+
+        await SystemDataSeeder(inst.db).seed();
+
+        expect(
+          await repository.disciplineProfileRepository.findById(
+            core.SystemDisciplineProfiles.alesId,
+          ),
+          core.SystemDisciplineProfiles.ales,
+        );
+        if (inst.hasClientTables) {
           expect(
-            stored!.scoreFields.map((f) => f.fieldKey),
-            isNot(contains('cumulative_penalty')),
+            await inst.syncStore.readCursor(systemScope),
+            core.SystemSeed.sequence,
           );
-
-          await SystemDataSeeder(inst.db).seed();
-
-          expect(
-            await repository.disciplineProfileRepository
-                .findById(core.SystemDisciplineProfiles.alesId),
-            core.SystemDisciplineProfiles.ales,
-          );
-          if (inst.hasClientTables) {
-            expect(
-              await inst.syncStore.readCursor(systemScope),
-              core.SystemSeed.sequence,
-            );
-          }
-        });
+        }
+      },
+    );
 
     test('a failure partway leaves no partial data', () async {
       // The profile names a default table that is not in the data, so the

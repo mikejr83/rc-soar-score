@@ -36,18 +36,17 @@ class CalculatedFlight extends Equatable {
   /// An F3J flight result: F3J has no launch height penalty, so it stays
   /// zero; the late landing deduction is carried in [latePenalty] and is also
   /// folded into the flight's raw score.
-  factory CalculatedFlight.fromF3j(F3jFlightResult result) =>
-      CalculatedFlight(
-        outcome: result.outcome,
-        rawScore: result.rawScore,
-        flightPoints: result.flightPoints,
-        landingBonus: result.landingBonus,
-        heightPenalty: 0,
-        flightPenalty: result.flightPenalty,
-        latePenalty: result.latePenalty,
-        lateLanding: result.lateLanding,
-        zeroReasons: [for (final reason in result.zeroReasons) reason.code],
-      );
+  factory CalculatedFlight.fromF3j(F3jFlightResult result) => CalculatedFlight(
+    outcome: result.outcome,
+    rawScore: result.rawScore,
+    flightPoints: result.flightPoints,
+    landingBonus: result.landingBonus,
+    heightPenalty: 0,
+    flightPenalty: result.flightPenalty,
+    latePenalty: result.latePenalty,
+    lateLanding: result.lateLanding,
+    zeroReasons: [for (final reason in result.zeroReasons) reason.code],
+  );
 
   /// An ALES flight result: ALES has no launch height penalty or late
   /// landing, so both stay zero.

@@ -86,10 +86,8 @@ class PreliminaryResultsService {
             .toList()
           ..sort((a, b) => a.ordinal.compareTo(b.ordinal));
     final options = CoreOptions.fromMap(revision.config.core);
-    final participations =
-        await repository.contestParticipationRepository.listForContest(
-          contestId,
-        );
+    final participations = await repository.contestParticipationRepository
+        .listForContest(contestId);
     ContestResultsInput input;
     RecalculationView? recalculation;
     switch (discipline) {

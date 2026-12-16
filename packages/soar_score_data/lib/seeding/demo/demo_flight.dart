@@ -123,7 +123,8 @@ class DemoFlight {
       (4, 1) => DemoFlight(
         {...ordinary, 'landing': 'points_40'},
         mistaken: {...ordinary, 'landing': 'points_30'},
-        mistakenReason: 'Landing re-scored: the glider touched down in the zone',
+        mistakenReason:
+            'Landing re-scored: the glider touched down in the zone',
       ),
       _ => DemoFlight(ordinary),
     };

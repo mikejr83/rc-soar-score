@@ -218,7 +218,8 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
   final profile = await resolveContestProfile(
     repository,
     revision,
-    notSupported: (name) => 'self-scoring is not available for this '
+    notSupported: (name) =>
+        'self-scoring is not available for this '
         'discipline yet',
   );
   final bool allowsRestart;
@@ -287,11 +288,11 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
         if (field.acceptedInSubmission &&
             field.id != 'cumulative_penalty' &&
             (allowsRestart || field.id != 'motor_restart'))
-           _field(
-             field,
-             fractionalSeconds: fractionalSeconds,
-             timeMaxExclusive: timeMaxExclusive,
-           ),
+          _field(
+            field,
+            fractionalSeconds: fractionalSeconds,
+            timeMaxExclusive: timeMaxExclusive,
+          ),
     ],
     landingTable: [
       for (final result in table?.results ?? const <LandingResult>[])

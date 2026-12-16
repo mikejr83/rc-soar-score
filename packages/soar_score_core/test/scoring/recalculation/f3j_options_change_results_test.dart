@@ -4,11 +4,12 @@ import 'package:test/test.dart';
 /// Proves each Recalculating contest option (plan/data-model/contest-options.md)
 /// changes the results, so an option that is stored but ignored fails here.
 
-F3jFlightEntry flight(String id, num time, {double bonus = 0}) => F3jFlightEntry(
-  pilotId: id,
-  components: {'time_flown': time},
-  landingBonus: bonus,
-);
+F3jFlightEntry flight(String id, num time, {double bonus = 0}) =>
+    F3jFlightEntry(
+      pilotId: id,
+      components: {'time_flown': time},
+      landingBonus: bonus,
+    );
 
 /// Two pilots, two rounds, all under the 600 s working time. Pilot a wins
 /// round 1, b wins round 2, so their Normalized-mode totals tie at 1500

@@ -89,7 +89,8 @@ Future<ParticipantGroupResultsDto?> participantGroupResults(
   // from the revision it loaded. Read it from there instead of resolving the
   // profile again, which would cost an extra profile read on every request.
   final f3j =
-      calculation.revision.disciplineProfileId == SystemDisciplineProfiles.f3jId;
+      calculation.revision.disciplineProfileId ==
+      SystemDisciplineProfiles.f3jId;
   final indicators = roundIndicators(calculation);
 
   final inGroup = <(ContestParticipation, MatrixAssignment)>[

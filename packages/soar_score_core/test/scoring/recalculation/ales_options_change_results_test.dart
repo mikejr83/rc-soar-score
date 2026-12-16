@@ -4,11 +4,12 @@ import 'package:test/test.dart';
 /// Proves each Recalculating contest option (plan/data-model/contest-options.md)
 /// changes the results, so an option that is stored but ignored fails here.
 
-AlesFlightEntry flight(String id, num time, {double bonus = 0}) => AlesFlightEntry(
-  pilotId: id,
-  components: {'time_flown': time},
-  landingBonus: bonus,
-);
+AlesFlightEntry flight(String id, num time, {double bonus = 0}) =>
+    AlesFlightEntry(
+      pilotId: id,
+      components: {'time_flown': time},
+      landingBonus: bonus,
+    );
 
 /// Two pilots, two rounds, all under the 600 s target. Pilot a wins round 1,
 /// b wins round 2, so their Time-mode totals tie at 1500 while a has the
@@ -82,34 +83,36 @@ void main() {
     expect(scores(raw), [700, 650]);
   });
 
-  test('Time and Normalized modes order the group differently with landings',
-      () {
-        // a flies 400 s and lands worth 100; b flies 500 s and lands worth 0.
-        final input = AlesContestInput(
-          pilotIds: ['a', 'b'],
-          rounds: [
-            AlesRoundInput(
-              round: 1,
-              groups: [
-                [flight('a', 400, bonus: 100), flight('b', 500)],
-              ],
-            ),
-          ],
-        );
-        final time = last(input, completedRounds: 1);
-        final normalized = last(
-          input,
-          completedRounds: 1,
-          options: {'group_score_mode': 'Normalized'},
-        );
-        // Time: b's 500 s normalizes to 1000; a scores 400 / 500 * 1000 = 800
-        // then adds the 100 landing: 900. Normalized: the raw scores are both
-        // 500, so they tie at 1000.
-        expect(scores(time), [900, 1000]);
-        expect(time.ranking.placeOf('b')!.place, 1);
-        expect(scores(normalized), [1000, 1000]);
-        expect(normalized.ranking.placeOf('a')!.isTied, isTrue);
-      });
+  test(
+    'Time and Normalized modes order the group differently with landings',
+    () {
+      // a flies 400 s and lands worth 100; b flies 500 s and lands worth 0.
+      final input = AlesContestInput(
+        pilotIds: ['a', 'b'],
+        rounds: [
+          AlesRoundInput(
+            round: 1,
+            groups: [
+              [flight('a', 400, bonus: 100), flight('b', 500)],
+            ],
+          ),
+        ],
+      );
+      final time = last(input, completedRounds: 1);
+      final normalized = last(
+        input,
+        completedRounds: 1,
+        options: {'group_score_mode': 'Normalized'},
+      );
+      // Time: b's 500 s normalizes to 1000; a scores 400 / 500 * 1000 = 800
+      // then adds the 100 landing: 900. Normalized: the raw scores are both
+      // 500, so they tie at 1000.
+      expect(scores(time), [900, 1000]);
+      expect(time.ranking.placeOf('b')!.place, 1);
+      expect(scores(normalized), [1000, 1000]);
+      expect(normalized.ranking.placeOf('a')!.isTied, isTrue);
+    },
+  );
 
   test('rounding_mode changes the group scores', () {
     // 250 / 500 and 400 / 400 are exact; use a ratio that does not divide.
