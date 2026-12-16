@@ -20,6 +20,8 @@ void main() {
     'publicationParticipantRepository':
         'backend-only; needs a server demo (#291)',
     'delistRequestRepository': 'backend-only; needs a server demo (#291)',
+    'publicationPendingRepository':
+        'backend-only operational marker of a failed public update (#1187)',
     'installationRepository': 'backend-only; needs a server demo (#305)',
     'installationActivationRepository':
         'backend-only; needs a server demo (#305)',

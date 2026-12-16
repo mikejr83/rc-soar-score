@@ -56,6 +56,7 @@ class _GatedBuilder extends PublicationProjectionBuilder {
     required int projectionRevision,
     required String clientMutationId,
     core.Id? publishedBy,
+    Set<int> heldBackRounds = const {},
   }) async {
     final result = await super.build(
       contestId: contestId,
@@ -63,6 +64,7 @@ class _GatedBuilder extends PublicationProjectionBuilder {
       projectionRevision: projectionRevision,
       clientMutationId: clientMutationId,
       publishedBy: publishedBy,
+      heldBackRounds: heldBackRounds,
     );
     if (!_gated) {
       _gated = true;
@@ -73,11 +75,12 @@ class _GatedBuilder extends PublicationProjectionBuilder {
   }
 }
 
-/// A manual publish that built from the old configuration wins the store
-/// while a synced configuration edit is publishing: the sync publish must
-/// rebuild, not leave the old configuration public.
+/// Another automatic publish that built from the old configuration wins the
+/// store while a synced configuration edit is publishing: the sync publish
+/// must rebuild, not leave the old configuration public. (The director's own
+/// publish runs under the contest score gate and cannot interleave.)
 void _tests(Backend backend) {
-  test('a manual publish that wins the revision race does not leave the old '
+  test('another publish that wins the revision race does not leave the old '
       'configuration public', () async {
     late _GatedBuilder syncBuilder;
     final harness = await AcceptorHarness.open(
@@ -107,22 +110,14 @@ void _tests(Backend backend) {
     );
 
     final manualBuilder = _GatedBuilder(harness.serverRepository);
-    Future<PublishResult>? manual;
+    Future<PublishResult?>? manual;
     Future<SyncExchangeOutput>? sync;
     try {
-      // The manual publish builds from the old configuration and waits.
-      final startedManual = manual =
-          PublicationService(
-              harness.serverRepository,
-              builder: manualBuilder,
-            ).publish(
-              contestId,
-              actorId: harness.account,
-              authority: core.Authority.director,
-              clientMutationId: 'manual',
-              sourceContestRevision: contest.revision,
-            )
-            ..ignore();
+      // The other publish builds from the old configuration and waits.
+      final startedManual = manual = PublicationService(
+        harness.serverRepository,
+        builder: manualBuilder,
+      ).publishAutomatically(contestId, clientMutationId: 'other')..ignore();
       await readyOrDone(manualBuilder.built.future, startedManual);
 
       // The director's configuration edit syncs; its publish builds and waits.
@@ -151,7 +146,7 @@ void _tests(Backend backend) {
         ..ignore();
       await readyOrDone(syncBuilder.built.future, startedSync);
 
-      // The manual store wins, then the sync publish finds the revision
+      // The other store wins, then the sync publish finds the revision
       // moved.
       manualBuilder.release.complete();
       await startedManual;

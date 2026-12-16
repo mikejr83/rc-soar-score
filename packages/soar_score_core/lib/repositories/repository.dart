@@ -28,6 +28,7 @@ import 'participation_standing_repository.dart';
 import 'audit_event_repository.dart';
 import 'publication_identity_repository.dart';
 import 'publication_participant_repository.dart';
+import 'publication_pending_repository.dart';
 import 'publication_projection_repository.dart';
 import 'publication_publisher.dart';
 import 're_flight_participant_repository.dart';
@@ -108,6 +109,8 @@ abstract interface class Repository {
   PublicationParticipantRepository get publicationParticipantRepository;
 
   PublicationPublisher get publicationPublisher;
+
+  PublicationPendingRepository get publicationPendingRepository;
 
   DelistRequestRepository get delistRequestRepository;
 

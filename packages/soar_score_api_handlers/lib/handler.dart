@@ -8,6 +8,7 @@ import 'package:soar_score_core/repositories/promotion_intent_policy.dart';
 import 'package:soar_score_core/repositories/repository.dart';
 import 'package:soar_score_core/services/invitations/invitation_email_service.dart';
 import 'package:soar_score_core/services/invitations/invitation_service.dart';
+import 'package:soar_score_core/services/publication/public_update_service.dart';
 import 'package:soar_score_core/services/recalculation/recalculation_service.dart';
 import 'package:soar_score_core/services/sync/sync_versions.dart';
 import 'package:soar_score_core/import/glider_score_import_runner.dart';
@@ -100,6 +101,7 @@ Handler buildApiHandler({
   AuthMiddleware? authMiddleware,
   bool publishingEnabled = false,
   RecalculationService? recalculation,
+  PublicUpdateService? publicUpdates,
   GliderScoreImportRunner? gliderScoreImport,
   DrawRunner? drawRunner,
   Set<String> corsAllowedOrigins = const {},
@@ -121,6 +123,7 @@ Handler buildApiHandler({
     schemaRevision: schemaRevision,
     publishingEnabled: publishingEnabled,
     recalculation: recalculation,
+    publicUpdates: publicUpdates,
     syncVersions: SyncVersions.exactly(schemaRevision ?? 1),
     gliderScoreImport: gliderScoreImport,
     drawRunner: drawRunner,

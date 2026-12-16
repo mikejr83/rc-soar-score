@@ -68,7 +68,11 @@ class EnterScoresEntry {
 /// followed the stored entries, or null when it succeeded (or nothing was
 /// stored).
 class EnterScoresResult {
-  const EnterScoresResult({required this.results, this.recalculationWarning});
+  const EnterScoresResult({
+    required this.results,
+    this.recalculationWarning,
+    this.publicUpdateWarning,
+  });
 
   factory EnterScoresResult.fromJson(Map<String, Object?> json) =>
       EnterScoresResult(
@@ -77,13 +81,20 @@ class EnterScoresResult {
             BulkScoreOutcome.fromJson(item! as Map<String, Object?>),
         ],
         recalculationWarning: json['recalculation_warning'] as String?,
+        publicUpdateWarning: json['public_update_warning'] as String?,
       );
 
   final List<BulkScoreOutcome> results;
+
   final String? recalculationWarning;
+
+  /// The notice that the public update after the stored entries failed and
+  /// stays pending (#1187), or null.
+  final String? publicUpdateWarning;
 
   Map<String, Object?> toJson() => {
     'results': [for (final outcome in results) outcome.toJson()],
     'recalculation_warning': recalculationWarning,
+    'public_update_warning': publicUpdateWarning,
   };
 }

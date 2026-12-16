@@ -55,6 +55,7 @@ const tableGroupByName = <String, TableGroup>{
   'publication_participants': TableGroup.backendOnly,
   'delist_requests': TableGroup.backendOnly,
   'request_throttles': TableGroup.backendOnly,
+  'publication_pending_updates': TableGroup.backendOnly,
   'invitations': TableGroup.issued,
   'mutation_records': TableGroup.contest,
   'conflict_records': TableGroup.contest,

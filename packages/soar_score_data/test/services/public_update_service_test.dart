@@ -256,8 +256,26 @@ void _tests(Backend backend) {
       expect(await enter(round2.first, 500), isNull);
       expect(await projections(), hasLength(2));
 
+      // A correction in the complete round 1 publishes while round 2 is
+      // partly entered: the projection keeps round 2 private.
       final corrected = await enter(round1.first, 595, base: 1);
       expect(corrected!.view.current!.projectionRevision, 3);
+      expect(await projections(), hasLength(3));
+      expect(
+        corrected.view.current!.scores!.every((s) => (s! as Map)['round'] == 1),
+        isTrue,
+      );
+
+      // The round that completes shows the entries held back with it.
+      PublishResult? published;
+      for (var i = 1; i < round2.length; i++) {
+        published = await enter(round2[i], 500 + i) ?? published;
+      }
+      expect(published!.view.current!.projectionRevision, 4);
+      expect(
+        published.view.current!.scores!.any((s) => (s! as Map)['round'] == 2),
+        isTrue,
+      );
     });
 
     test(
@@ -350,8 +368,10 @@ void _tests(Backend backend) {
         entryMutationId: 'same',
       );
 
-      expect(again!.created, isFalse);
-      expect(again.view.current!.id, first!.view.current!.id);
+      // The first request's publish cleared its marker: nothing is left to
+      // publish, and the retry adds no projection.
+      expect(first, isNotNull);
+      expect(again, isNull);
       expect(await projections(), hasLength(2));
     });
 
@@ -545,5 +565,6 @@ class _FailingPublication extends PublicationService {
   Future<PublishResult?> publishAutomatically(
     core.Id contestId, {
     required String clientMutationId,
+    HoldBack? holdBack,
   }) => throw StateError('the database went away');
 }
