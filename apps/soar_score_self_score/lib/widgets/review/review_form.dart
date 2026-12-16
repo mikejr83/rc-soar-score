@@ -107,6 +107,13 @@ class _ReviewFormState extends State<ReviewForm> {
   /// Fields the server named in its last refusal; cleared when edited.
   Set<String> _refusedFields = const {};
 
+  /// Who and what the loaded answer is for, taken when the form is built so a
+  /// retry can never send these values under another route's identity.
+  late final String _contestId = widget.contestId;
+  late final String _pilotId = widget.pilotId;
+  late final int _round = widget.data.round;
+  late final int _flight = widget.data.flight;
+
   @override
   void initState() {
     super.initState();
@@ -245,7 +252,7 @@ class _ReviewFormState extends State<ReviewForm> {
 
   void _submit() {
     if (!_canSend) return;
-    _mutationId = newReviewMutationId(widget.pilotId, widget.data.round);
+    _mutationId = newReviewMutationId(_pilotId, _round);
     setState(() {
       _refusal = null;
       _phase = _Phase.sending;
@@ -271,10 +278,10 @@ class _ReviewFormState extends State<ReviewForm> {
     try {
       final result = await repository.requestReview(
         ReviewSubmission(
-          contestId: widget.contestId,
-          pilotId: widget.pilotId,
-          round: widget.data.round,
-          flight: widget.data.flight,
+          contestId: _contestId,
+          pilotId: _pilotId,
+          round: _round,
+          flight: _flight,
           clientMutationId: id,
           baseScoreRevision: widget.review.scoreRevision,
           components: components,

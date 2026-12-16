@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -112,12 +114,13 @@ Future<void> _pump(
   Widget home,
   SelfScoreRepository repo, {
   Size size = const Size(800, 2400),
+  String initialLocation = '/start',
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final router = GoRouter(
-    initialLocation: '/start',
+    initialLocation: initialLocation,
     routes: [
       GoRoute(path: '/start', builder: (context, state) => home),
       GoRoute(
@@ -127,16 +130,15 @@ Future<void> _pump(
           pilotId: state.pathParameters['p']!,
           roundId: state.pathParameters['r']!,
         ),
-        routes: [
-          GoRoute(
-            path: 'review',
-            builder: (context, state) => ReviewPage(
-              contestId: state.pathParameters['c']!,
-              pilotId: state.pathParameters['p']!,
-              roundId: state.pathParameters['r']!,
-            ),
-          ),
-        ],
+      ),
+      // A sibling of the score page, as in the app's router.
+      GoRoute(
+        path: '/contests/:c/pilots/:p/rounds/:r/review',
+        builder: (context, state) => ReviewPage(
+          contestId: state.pathParameters['c']!,
+          pilotId: state.pathParameters['p']!,
+          roundId: state.pathParameters['r']!,
+        ),
       ),
     ],
   );
@@ -232,6 +234,25 @@ FilledButton _sendButton(WidgetTester tester) => tester.widget<FilledButton>(
   find.widgetWithText(FilledButton, 'Send review request'),
 );
 
+/// Holds the review read of one pilot until [release] completes.
+class _HeldRepository extends _Repository {
+  _HeldRepository({required this.heldPilot, super.answers});
+
+  final String heldPilot;
+  final release = Completer<void>();
+
+  @override
+  Future<ScoreReview> scoreReview(
+    String contestId,
+    String pilotId,
+    int round, {
+    int flight = 1,
+  }) async {
+    if (pilotId == heldPilot) await release.future;
+    return super.scoreReview(contestId, pilotId, round, flight: flight);
+  }
+}
+
 void main() {
   setUp(() => scoreChanges.value = 0);
 
@@ -322,6 +343,52 @@ void main() {
       await tester.enterText(find.byType(TextField).at(3), 'fine');
       await tester.pumpAndSettle();
       expect(find.textContaining('The note is too long'), findsNothing);
+    });
+  });
+
+  group('switching pilots', () {
+    testWidgets('a queued retry never goes out under the next pilot', (
+      tester,
+    ) async {
+      final repository = _HeldRepository(
+        heldPilot: '13',
+        answers: [
+          const SelfScoreOfflineException('offline'),
+          ReviewAccepted(_request(ReviewStatus.open)),
+        ],
+      );
+      late BuildContext inside;
+      // Start on pilot 12's review through the route itself, so the switch
+      // below is a change of parameters on the same route.
+      await _pump(
+        tester,
+        const SizedBox(),
+        repository,
+        initialLocation:
+            '/contests/${SampleData.contestId}/pilots/12/rounds/4/review',
+      );
+      inside = tester.element(find.byType(ReviewPage));
+      await tester.enterText(find.byType(TextField).at(0), '930');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Send review request'));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('Not sent yet'), findsOneWidget);
+      expect(repository.sent.single.pilotId, '12');
+
+      // A helper moves straight to the next pilot, whose answer is slow.
+      GoRouter.of(inside)
+          .go('/contests/${SampleData.contestId}/pilots/13/rounds/4/review');
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 11));
+      expect(repository.sent, hasLength(1));
+      expect(find.text('Not sent yet'), findsNothing);
+
+      repository.release.complete();
+      await tester.pumpAndSettle();
+      expect(repository.sent, hasLength(1));
+      expect(_sendButton(tester).onPressed, isNull);
     });
   });
 

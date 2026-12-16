@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import '../data/self_score_repository.dart';
 import '../data/self_score_scope.dart';
 import '../l10n/app_localizations.dart';
 import '../models/entry_context.dart';
@@ -47,6 +48,28 @@ class _ReviewPageState extends State<ReviewPage> {
       widget.roundId,
       flight: widget.flight,
     );
+    // Keyed by the route identity: a direct switch to another pilot's review
+    // (same route, new parameters) must not keep the previous pilot's answer
+    // on screen, with its form and retry timer, while the new one loads.
+    return KeyedSubtree(
+      key: ValueKey((
+        widget.contestId,
+        widget.pilotId,
+        widget.roundId,
+        widget.flight,
+      )),
+      child: _scaffold(context, repository, l10n, round, flight, back),
+    );
+  }
+
+  Widget _scaffold(
+    BuildContext context,
+    SelfScoreRepository repository,
+    AppLocalizations l10n,
+    int round,
+    int flight,
+    String back,
+  ) {
     return LoadableScaffold<(EntryContext, ScoreReview)>(
       load: () async {
         final entry = await repository.entryContext(
