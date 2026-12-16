@@ -4,21 +4,25 @@ import '../workspace_facts.dart';
 import 'attention_item.dart';
 import 'attention_source.dart';
 import 'missing_scores_source.dart';
+import 'review_requests_source.dart';
 
 /// The needs-attention list for one set of facts.
 ///
-/// The empty-state sentence says only what the sources can verify. Until the
-/// review and sync sources exist (#375, #376) that is the scores; each source
-/// that lands widens the sentence.
+/// The empty-state sentence says only what the sources can verify: the scores
+/// and the review requests. Each source that lands widens the sentence.
 class NeedsAttention extends Equatable {
   const NeedsAttention({this.items = const [], this.complete = true});
 
   /// The sources the list reads, in the order their rows appear.
-  static const List<AttentionSource> defaultSources = [MissingScoresSource()];
+  static const List<AttentionSource> defaultSources = [
+    MissingScoresSource(),
+    ReviewRequestsSource(),
+  ];
 
   /// The words under "Nothing needs attention".
   static const String emptyTitle = 'Nothing needs attention';
-  static const String emptyText = 'Every finished round has all its scores.';
+  static const String emptyText =
+      'Every finished round has all its scores and no review requests are open.';
 
   /// Shown instead of the empty state when a source could not be read.
   static const String incompleteText =
