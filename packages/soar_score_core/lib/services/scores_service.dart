@@ -44,6 +44,7 @@ import '../scoring/profile/scoring_issue.dart';
 import 'bulk_score_entry.dart';
 import 'calculated_flight.dart';
 import 'contest_scores.dart';
+import 'director_review.dart';
 import 'invitations/participant_access.dart';
 import 'participant_flights.dart';
 import 'participant_review.dart';
@@ -59,6 +60,7 @@ import 'matrix/re_flight_service.dart';
 
 part 'scores_service_automatic.dart';
 part 'scores_service_bulk.dart';
+part 'scores_service_review_decision.dart';
 part 'scores_service_participant.dart';
 part 'scores_service_promotion.dart';
 part 'scores_service_review.dart';

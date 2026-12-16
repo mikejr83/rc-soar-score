@@ -45,6 +45,19 @@ abstract interface class ReviewRequestRepository {
     required MutationMetadata metadata,
   });
 
+  /// Stores the director's decision on [review] (already in its decided
+  /// state) with [placeholder] in the state the decision leaves the slot in
+  /// and the [audits] of the decision, all or none.
+  ///
+  /// [placeholder] is stored at the revision it was read at, so a score
+  /// changed in between throws a `StaleRevisionError`.
+  Future<ReviewRequest> recordDecision(
+    ReviewRequest review,
+    ScorePlaceholder placeholder, {
+    List<AuditEvent> audits = const [],
+    required MutationMetadata metadata,
+  });
+
   /// Inserts [request], or updates the stored row with the same id.
   ///
   /// Throws a `StaleRevisionError` when it was read at an older revision.

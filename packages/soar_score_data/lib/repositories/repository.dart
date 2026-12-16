@@ -78,6 +78,7 @@ class Repository implements core.Repository {
         stores: stores,
       ),
       publicationPublisher = PublicationPublisher(database, stores: stores),
+      publicationPendingRepository = PublicationPendingStore(database),
       delistRequestRepository = DelistRequestRepository(
         database,
         stores: stores,
@@ -216,6 +217,9 @@ class Repository implements core.Repository {
 
   @override
   final core.PublicationPublisher publicationPublisher;
+
+  @override
+  final core.PublicationPendingRepository publicationPendingRepository;
 
   @override
   final core.DelistRequestRepository delistRequestRepository;

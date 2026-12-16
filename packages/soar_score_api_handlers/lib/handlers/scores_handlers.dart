@@ -14,47 +14,6 @@ import 'package:soar_score_core/soar_score_core.dart';
 
 final _logger = Logger('Scores');
 
-/// The placeholders an unlock covers: the slot, or the slots of the group or
-/// round.
-Future<List<Id>> _coveredPlaceholders(
-  Repository repository,
-  LockOutcome outcome,
-) async {
-  if (outcome.scope == LockScope.score) return [outcome.targetId];
-  final round = outcome.scope == LockScope.round
-      ? await repository.roundRepository.findById(outcome.targetId)
-      : await repository.roundRepository.findById(
-          (await repository.roundGroupRepository.findById(outcome.targetId))!
-              .roundId,
-        );
-  final assignments = [
-    for (final a
-        in await repository.matrixAssignmentRepository.listLiveForRound(
-          round!.id,
-        ))
-      if (outcome.group == null || a.group == outcome.group) a.id,
-  ];
-  return [
-    for (final p
-        in await repository.scorePlaceholderRepository.listForAssignments(
-          assignments,
-        ))
-      p.id,
-  ];
-}
-
-/// The ids of the current official scores of [placeholders].
-Future<Set<Id>> _officialIds(
-  Repository repository,
-  List<Id> placeholders,
-) async => {
-  for (final o
-      in (await repository.officialScoreRepository.currentForPlaceholders(
-        placeholders,
-      )).values)
-    o.id,
-};
-
 /// The score routes (all inside `/api/v1`):
 ///
 /// - `GET /contests/{id}/scores` is every score slot of the current matrix
@@ -208,8 +167,6 @@ void addScoreRoutes(
       // changes nothing itself), so a request whose acceptance failed can be
       // sent again; the work is idempotent.
       try {
-        final covered = await _coveredPlaceholders(repository, outcome);
-        final before = await _officialIds(repository, covered);
         final warning = await recalculationService.recalculateAfterEntry(
           contestId,
           cause: 'an unlock',
@@ -224,51 +181,17 @@ void addScoreRoutes(
         outcome = outcome.withRevision(
           (await applyLock(dryRun: true)).revision,
         );
-        // What this request made official, and nothing another unlock or an
-        // ordinary acceptance did before or after it, is what the unlock
-        // released. That is recorded once on the unlock, so a repeat of the
-        // request owes the public update only for its own release.
-        final unlockEvent = await ScoreLockService.latestUnlock(
-          repository,
-          contestId,
-          outcome.targetId,
-        );
-        if (unlockEvent != null) {
-          final released =
-              (await repository.officialScoreRepository.currentForPlaceholders(
-                covered,
-              )).values.any(
-                (o) =>
-                    o.selectionOrigin == SelectionOrigin.automatic &&
-                    !before.contains(o.id),
-              );
-          if (released) {
-            await locks.recordRelease(
-              contestId,
-              unlockEvent,
-              actorId: principal.accountId,
-              metadata: metadata,
-            );
-          }
-          // Nothing is published from a follow-up that failed: a repeat of
-          // the request runs it again and publishes under the same key, the
-          // unlock's own event, which a repeat does not replace.
-          if (publishingEnabled &&
-              !outcome.followUpFailed &&
-              await locks.releaseRecorded(contestId, unlockEvent)) {
-            final slot =
-                outcome.assignmentId ??
-                (await repository.matrixAssignmentRepository.listLiveForRound(
-                  Id.parse(body.roundId!),
-                )).firstOrNull?.id;
-            if (slot != null) {
-              await publicUpdates.afterScoreEntry(
-                contestId,
-                assignmentId: slot,
-                entryMutationId: 'unlock-${unlockEvent.id.value}',
-              );
-            }
-          }
+        // The acceptance marked the rounds whose official scores it changed,
+        // in the transaction that wrote them (#1187), so the public update
+        // is whatever is pending, whichever request made it so: a repeat of
+        // the unlock publishes what an earlier failed publish left and
+        // nothing else, and an unlock that released nothing publishes
+        // nothing. A failed follow-up publishes nothing; a repeat does.
+        if (publishingEnabled && !outcome.followUpFailed) {
+          await publicUpdates.recoverPending(
+            contestId,
+            retryKey: 'unlock-${outcome.targetId.value}',
+          );
         }
       } on Object catch (error, stackTrace) {
         _logger.warning(
@@ -332,6 +255,7 @@ void addScoreRoutes(
     );
 
     String? warning;
+    String? publicWarning;
     // A replayed entry counts too: the request that stored it may have
     // stopped before the recalculation or the publish, so a repeat finishes
     // them (the publish key makes an unchanged repeat publish once).
@@ -366,6 +290,7 @@ void addScoreRoutes(
             error,
             stackTrace,
           );
+          publicWarning = PublicUpdateService.pendingWarning;
         }
       }
     }
@@ -373,6 +298,7 @@ void addScoreRoutes(
       EnterScoresResult(
         results: outcomes,
         recalculationWarning: warning,
+        publicUpdateWarning: publicWarning,
       ).toJson(),
     );
   });
@@ -435,6 +361,9 @@ void addScoreRoutes(
           'projection stays public',
           error,
           stackTrace,
+        );
+        entry = entry.withPublicUpdateWarning(
+          PublicUpdateService.pendingWarning,
         );
       }
     }
@@ -564,6 +493,9 @@ void addScoreRoutes(
           'stays public',
           error,
           stackTrace,
+        );
+        result = result.withPublicUpdateWarning(
+          PublicUpdateService.pendingWarning,
         );
       }
     }

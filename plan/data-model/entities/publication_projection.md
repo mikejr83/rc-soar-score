@@ -46,6 +46,7 @@
 - Readers always see either the previous complete revision or the new complete revision, never a partial update
 - Content identifies pilots by `pilot_key` only. Participant email, invitation credentials, pending mutations, review details, raw private inputs, and director-only audit data are never included unless a separate requirement permits them
 - `standings` holds the overall results after each completed round. While the publication's results are hidden, the service returns standings only up to `results_hidden_through_round`. The filtering is done by the service, so withheld data never reaches the client
+- An automatic publish in `RoundCompletion` mode leaves out the scores of a round that is not complete and was not public before, and the standings from that round on, because each cumulative standing includes it. The draw stays. See [contest options](../contest-options.md#public-update-mode-and-synced-changes)
 - Redaction of a pilot's details never changes any projection
 - Projections are retained for as long as the publication is. Deleting the source contest does not delete them
 

@@ -11,6 +11,7 @@ export 'contest_results.dart';
 export 'contest_scores.dart';
 export 'score_lock_service.dart';
 export 'participant_flights.dart';
+export 'director_review.dart';
 export 'participant_review.dart';
 export 'review_supersession.dart';
 export 'participant_submission.dart';

@@ -30,9 +30,11 @@ import 'package:soar_score_api_handlers/handlers/public_publication_handlers.dar
 import 'package:soar_score_api_handlers/handlers/publication_handlers.dart';
 import 'package:soar_score_api_handlers/handlers/report_data_handlers.dart';
 import 'package:soar_score_api_handlers/handlers/results_handlers.dart';
+import 'package:soar_score_api_handlers/handlers/director_review_handlers.dart';
 import 'package:soar_score_api_handlers/handlers/scores_handlers.dart';
 import 'package:soar_score_api_handlers/handlers/sync_handlers.dart';
 import 'package:soar_score_api_handlers/handlers/teams_handlers.dart';
+import 'package:soar_score_core/services/publication/public_update_service.dart';
 import 'package:soar_score_core/services/recalculation/recalculation_service.dart';
 import 'package:soar_score_core/import/glider_score_import_runner.dart';
 import 'package:soar_score_api_handlers/handlers/import_handlers.dart';
@@ -51,6 +53,7 @@ createHandlers(
   int? schemaRevision,
   bool publishingEnabled = false,
   RecalculationService? recalculation,
+  PublicUpdateService? publicUpdates,
   SyncVersions? syncVersions,
   GliderScoreImportRunner? gliderScoreImport,
   DrawRunner? drawRunner,
@@ -121,6 +124,13 @@ createHandlers(
     publishingEnabled: publishingEnabled,
     recalculation: recalculation,
     promotionIntents: promotionIntents,
+  );
+  addDirectorReviewRoutes(
+    router,
+    repository,
+    publishingEnabled: publishingEnabled,
+    recalculation: recalculation,
+    publicUpdates: publicUpdates,
   );
   addResultsRoutes(router, repository);
   addReportDataRoutes(router, repository);

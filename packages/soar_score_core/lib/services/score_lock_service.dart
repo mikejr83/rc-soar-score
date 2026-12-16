@@ -195,65 +195,6 @@ class ScoreLockService {
   static bool isLockEvent(AuditEvent event) =>
       RegExp(r'^lock (score|group|round): ').hasMatch(event.reason ?? '');
 
-  /// Whether [event] records an unlock written by this service.
-  static bool isUnlockEvent(AuditEvent event) =>
-      RegExp(r'^unlock (score|group|round): ').hasMatch(event.reason ?? '');
-
-  /// The newest unlock of [targetId], or null if it was never unlocked.
-  static Future<AuditEvent?> latestUnlock(
-    Repository repository,
-    Id contestId,
-    Id targetId,
-  ) async {
-    AuditEvent? latest;
-    for (final event in await repository.auditEventRepository.listForContest(
-      contestId,
-      action: AuditAction.stateTransition,
-    )) {
-      if (event.entityId == targetId &&
-          isUnlockEvent(event) &&
-          (latest == null ||
-              event.serverTimestamp.isAfter(latest.serverTimestamp))) {
-        latest = event;
-      }
-    }
-    return latest;
-  }
-
-  static String _releaseText(AuditEvent unlock) =>
-      'release of unlock ${unlock.id.value}';
-
-  /// Whether [unlock] is recorded as having released scores: submissions it
-  /// accepted that a lock held back. Such an unlock owes a public update, and
-  /// a repeat of its request owes it again if that never happened.
-  Future<bool> releaseRecorded(Id contestId, AuditEvent unlock) async =>
-      (await repository.auditEventRepository.listForContest(
-        contestId,
-        action: AuditAction.stateTransition,
-      )).any((e) => e.reason == _releaseText(unlock));
-
-  /// Records that [unlock] released scores, once. The record is how a repeat
-  /// of the request tells its own release from scores another unlock or an
-  /// ordinary acceptance made official later.
-  Future<void> recordRelease(
-    Id contestId,
-    AuditEvent unlock, {
-    required Id actorId,
-    required MutationMetadata metadata,
-  }) async {
-    if (await releaseRecorded(contestId, unlock)) return;
-    await _audit(
-      contestId,
-      entityType: unlock.entityType,
-      entityId: unlock.entityId,
-      revision: unlock.resultingRevision ?? 0,
-      text: _releaseText(unlock),
-      reason: null,
-      actorId: actorId,
-      metadata: metadata,
-    );
-  }
-
   final Repository repository;
   final DateTime Function() _clock;
   final Id Function() _newId;

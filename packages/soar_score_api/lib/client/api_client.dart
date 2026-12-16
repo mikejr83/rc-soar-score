@@ -45,6 +45,7 @@ import '../dto/participant_entry_dto.dart';
 import '../dto/participant_invitation_dto.dart';
 import '../dto/participant_overview_dto.dart';
 import '../dto/participant_retirement_dto.dart';
+import '../dto/director_review_dto.dart';
 import '../dto/participant_review_dto.dart';
 import '../dto/participant_results_dto.dart';
 import '../dto/participant_submit_dto.dart';
@@ -1112,6 +1113,38 @@ class ApiClient {
       response,
       uri,
       SubmissionConflictDto.fromJson,
+    );
+  }
+
+  /// `GET /api/v1/contests/{id}/reviews` — the open score review requests of
+  /// contest [id], each with the proposed and the current score.
+  Future<DirectorReviewsDto> directorReviews(Id id) async {
+    final uri = _resolve('/api/v1/contests/${id.value}/reviews');
+    final response = await _send('GET', uri);
+    return _decode<DirectorReviewsDto>(
+      response,
+      uri,
+      DirectorReviewsDto.fromJson,
+    );
+  }
+
+  /// `POST /api/v1/contests/{id}/reviews/{reviewId}/decision` — approves,
+  /// rejects or supersedes a review request. Repeating the same decision
+  /// answers the first one. A refusal is an [ApiHttpError] (`review_decided`,
+  /// `review_stale`, `score_locked`, ...).
+  Future<DecideReviewResponse> decideReview(
+    Id id,
+    Id reviewId,
+    DecideReviewRequest request,
+  ) async {
+    final uri = _resolve(
+      '/api/v1/contests/${id.value}/reviews/${reviewId.value}/decision',
+    );
+    final response = await _send('POST', uri, body: request.toJson());
+    return _decode<DecideReviewResponse>(
+      response,
+      uri,
+      DecideReviewResponse.fromJson,
     );
   }
 

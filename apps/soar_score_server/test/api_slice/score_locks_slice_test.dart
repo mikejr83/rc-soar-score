@@ -7,6 +7,7 @@ import 'package:soar_score_data/soar_score_data.dart';
 import 'package:soar_score_server/handler.dart';
 import 'package:test/test.dart';
 
+import 'gated_repository.dart';
 import 'slice_client.dart';
 
 const _contestId = '019c0000-0000-7000-8000-000000000051';
@@ -37,7 +38,7 @@ void main() {
 
 void _tests(SliceBackend backend) {
   late SliceClient api;
-  late core.Repository repository;
+  late GatedRepository repository;
   late List<Map<String, Object?>> rounds;
   late List<Map<String, Object?>> assignments;
   late Handler handler;
@@ -55,7 +56,7 @@ void _tests(SliceBackend backend) {
 
   Future<void> open({String? policy, String? mode}) async {
     api = await SliceClient.open(backend);
-    repository = Repository(api.database);
+    repository = GatedRepository(api.database);
     await api.expectOk(
       'POST',
       '/contests',
@@ -123,7 +124,9 @@ void _tests(SliceBackend backend) {
       api.database,
       authMiddleware: fixedPrincipal(Principal(accountId: api.director)),
       invitationSecret: _secret,
+      repository: repository,
     );
+    api.useHandler(handler);
     final invitations = core.InvitationService(
       repository,
       core.InvitationCodec.fromText(_secret),
@@ -674,7 +677,10 @@ void _tests(SliceBackend backend) {
       /// A group unlock releases A while a nested lock holds B back; B is
       /// released on its own, optionally corrected, and the group unlock is
       /// sent again.
-      Future<void> replayAfterNestedUnlock({required bool correctB}) async {
+      Future<void> replayAfterNestedUnlock({
+        required bool correctB,
+        bool concurrent = false,
+      }) async {
         final group = slotOf(1, 1)['group'];
         final mates = [
           for (final p in [1, 2, 3, 4])
@@ -713,12 +719,41 @@ void _tests(SliceBackend backend) {
                     .listForPublication(publication))
                 .length;
 
+        Future<int> auditCount() async =>
+            (await repository.auditEventRepository.listForContest(
+              core.Id.parse(_contestId),
+            )).length;
+
         // The outer unlock releases A; B stays held by its own lock.
         final first = await unlock(scope);
         expect(first.body['changed'], isTrue, reason: '${first.body}');
         expect(await officialOf(1, 1), isNotNull);
         expect(await officialOf(1, b), isNull);
         final afterOuter = await count();
+
+        if (concurrent) {
+          // The replay of the group unlock is held inside its request while
+          // B's own unlock releases and publishes B.
+          final held = repository.pauseOnce(GatedOperation.currentOfficial);
+          final replayRequest = unlock(scope);
+          await held.reached.timeout(const Duration(seconds: 30));
+          final nested = await unlock(scoreScope(b));
+          expect(nested.body['changed'], isTrue, reason: '${nested.body}');
+          expect(await officialOf(1, b), isNotNull);
+          final afterNested = await count();
+          expect(afterNested, greaterThan(afterOuter));
+          final audits = await auditCount();
+          final revisionB = (await placeholder(slotOf(1, b))).scoreRevision;
+          held.release();
+          final replay = await replayRequest;
+          expect(replay.status, 200, reason: '${replay.body}');
+          expect(replay.body['changed'], isFalse);
+          expect(replay.body.containsKey('warning'), isFalse);
+          expect(await count(), afterNested, reason: 'B stays with its unlock');
+          expect(await auditCount(), audits);
+          expect((await placeholder(slotOf(1, b))).scoreRevision, revisionB);
+          return;
+        }
 
         // B's own unlock releases and publishes B.
         final nested = await unlock(scoreScope(b));
@@ -746,6 +781,11 @@ void _tests(SliceBackend backend) {
         expect((await placeholder(slotOf(1, 1))).scoreRevision, revisionA);
         expect((await placeholder(slotOf(1, b))).scoreRevision, revisionB);
       }
+
+      test('a group unlock replay held in its request does not take B from '
+          'its own unlock', () {
+        return replayAfterNestedUnlock(correctB: false, concurrent: true);
+      });
 
       for (final correctB in [false, true]) {
         test('a replayed group unlock stays idempotent after a nested '
@@ -829,6 +869,102 @@ void _tests(SliceBackend backend) {
         expect(await count(), baseline);
         expect(await auditCount(), audits, reason: 'the replay audits nothing');
         expect((await placeholder(slotOf(1, b))).scoreRevision, revisionB);
+      });
+
+      /// A published contest whose round is due apart from pilot 1's
+      /// submission, held by a score lock: the baseline publication.
+      Future<({core.Id publication, Future<int> Function() count})>
+      publishedWithHeldScore() async {
+        await completeRoundAround(scoreScope(1));
+        final contest = await api.expectOk('GET', '/contests/$_contestId');
+        final published = await api.expectOk(
+          'POST',
+          '/contests/$_contestId/publication',
+          status: 201,
+          body: {
+            'client_mutation_id': 'publish-1',
+            'source_contest_revision': contest['revision'],
+          },
+        );
+        final publication = core.Id.parse(
+          published['publication_id']! as String,
+        );
+        return (
+          publication: publication,
+          count: () async =>
+              (await repository.publicationProjectionRepository
+                      .listForPublication(publication))
+                  .length,
+        );
+      }
+
+      Future<int> pendingMarkers() async =>
+          (await repository.publicationPendingRepository.listForContest(
+            core.Id.parse(_contestId),
+          )).length;
+
+      test('a publication that fails after the unlock released a score is '
+          'finished by the repeat, once', () async {
+        final base = await publishedWithHeldScore();
+        final before = await base.count();
+
+        repository.failOnce(GatedOperation.publish);
+        final first = await unlock(scoreScope(1));
+        expect(first.status, 200, reason: '${first.body}');
+        expect(first.body['changed'], isTrue);
+        expect(first.body['warning'], 'follow_up_failed');
+        expect((await placeholder(slotOf(1, 1))).isLocked, isFalse);
+        expect(await officialOf(1, 1), isNotNull);
+        expect(await base.count(), before, reason: 'nothing was published');
+        expect(await pendingMarkers(), isNonZero, reason: 'the work is owed');
+
+        final again = await unlock(scoreScope(1));
+        expect(again.body['changed'], isFalse);
+        expect(again.body.containsKey('warning'), isFalse);
+        expect(await base.count(), before + 1);
+        expect(await pendingMarkers(), 0);
+        final shown =
+            ((await api.publicGet('/publications/${base.publication}'))
+                    .body['scores']!
+                as List);
+        expect(shown, hasLength(4));
+        final stored = await placeholder(slotOf(1, 1));
+        expect(
+          await repository.officialScoreRepository.listForPlaceholder(
+            stored.id,
+          ),
+          hasLength(1),
+        );
+
+        // Another repeat adds nothing.
+        await unlock(scoreScope(1));
+        expect(await base.count(), before + 1);
+        expect(
+          (await audits()).where((e) => e.reason!.startsWith('unlock score: ')),
+          hasLength(1),
+        );
+      });
+
+      test('a promotion that fails to commit leaves the score pending and '
+          'the repeat promotes and publishes it', () async {
+        final base = await publishedWithHeldScore();
+        final before = await base.count();
+
+        repository.failOnce(GatedOperation.recordPromotion);
+        final first = await unlock(scoreScope(1));
+        expect(first.status, 200, reason: '${first.body}');
+        expect(first.body['changed'], isTrue);
+        expect(first.body['warning'], 'follow_up_failed');
+        expect(await officialOf(1, 1), isNull, reason: 'rolled back whole');
+        expect(await pendingMarkers(), 0, reason: 'no work without a score');
+        expect(await base.count(), before);
+
+        final again = await unlock(scoreScope(1));
+        expect(again.body['changed'], isFalse);
+        expect(again.body.containsKey('warning'), isFalse);
+        expect(await officialOf(1, 1), isNotNull);
+        expect(await base.count(), before + 1);
+        expect(await pendingMarkers(), 0);
       });
 
       /// The routes with a results recalculation that fails or is refused.

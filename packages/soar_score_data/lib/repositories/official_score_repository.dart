@@ -4,6 +4,7 @@ import '../sync/contest_gate.dart';
 import 'audit_event_repository.dart';
 import 'drift_repository.dart';
 import 'latest_timestamps.dart';
+import 'publication_pending_store.dart';
 
 /// Official scores in the database; append-only.
 class OfficialScoreRepository extends DriftRepository
@@ -12,6 +13,7 @@ class OfficialScoreRepository extends DriftRepository
 
   late final _audits = AuditEventRepository(db, stores: stores);
   late final _store = store<core.OfficialScore>('OfficialScore');
+  late final _pending = PublicationPendingStore(db);
 
   @override
   Future<core.OfficialScore?> findById(core.Id id) => _store.find(id);
@@ -130,6 +132,10 @@ class OfficialScoreRepository extends DriftRepository
         placeholder,
         metadata: grouped.forPart(placeholder.id.value),
       );
+      // The public results are behind from this commit on (#1187).
+      if (!promotion.confirmsExisting) {
+        await _pending.markForPlaceholder(placeholder.id, score.setAt);
+      }
       final reviews = <core.ReviewRequest>[
         for (final review in promotion.supersededReviews)
           await context.save(
@@ -247,6 +253,10 @@ class OfficialScoreRepository extends DriftRepository
       placeholder,
       metadata: metadata.forPart(placeholder.id.value),
     );
+    // The public results are behind from this commit on (#1187): the marker
+    // is written with the score, so a request that fails after its commit
+    // cannot lose it.
+    await _pending.markForPlaceholder(placeholder.id, score.setAt);
     final contest = entry.contest;
     final savedContest = contest == null
         ? null
