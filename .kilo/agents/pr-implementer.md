@@ -2,7 +2,7 @@
 description: High-throughput surgical code executor that applies PR revision plans and runs tests.
 mode: primary
 color: "#10B981"
-model: qwen3.8-27b-ista-tuned:latest
+model: ollama-local/qwen3.8-27b-ista-tuned:latest
 temperature: 0.1
 variant: low
 permission:

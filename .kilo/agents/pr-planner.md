@@ -2,7 +2,7 @@
 description: Read-only PR review auditor that analyzes feedback and creates surgical revision plans.
 mode: primary
 color: "#8B5CF6"
-model: qwen3.8-27b-ista-tuned:latest
+model: ollama-local/qwen3.8-27b-ista-tuned:latest
 temperature: 0.2
 variant: xhigh
 permission:
