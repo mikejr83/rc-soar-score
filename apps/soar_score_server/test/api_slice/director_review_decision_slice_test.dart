@@ -1327,6 +1327,36 @@ void _tests(SliceBackend backend) {
       expect(await pendingRounds(), isEmpty);
     });
 
+    test('a score written while the first publication builds is marked '
+        'pending, not lost', () async {
+      await open(policy: 'EndOfRound');
+      final contest = await api.expectOk('GET', '/contests/$_contestId');
+      final held = repository.pauseOnce(GatedOperation.publish);
+      final first = api.send(
+        'POST',
+        '/contests/$_contestId/publication',
+        body: {
+          'client_mutation_id': 'publish-1',
+          'source_contest_revision': contest['revision'],
+        },
+      );
+      await held.reached;
+      // The projection is built and no publication exists yet: the score
+      // request has to wait for the publish, so it finds the publication and
+      // marks its round pending.
+      final entry = enter(1, 1);
+      // Give an unguarded score write the time to commit while the publish
+      // is held; the gate keeps it waiting.
+      await Future.any([
+        entry,
+        Future<void>.delayed(const Duration(milliseconds: 300)),
+      ]);
+      held.release();
+      expect((await first).status, 201);
+      expect((await entry).status, 201);
+      expect(await pendingRounds(), hasLength(1));
+    });
+
     test('of a score entry is not repeated by a replay of the entry after '
         'startup recovery', () async {
       await reviewedRound();

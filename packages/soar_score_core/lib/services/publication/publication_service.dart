@@ -85,6 +85,49 @@ class PublicationService {
         'must not be negative',
       );
     }
+    // The whole publish runs under the contest's score gate: a score written
+    // while the first projection builds would find no publication to mark
+    // pending, and the stored projection would not show it (#1187). A refusal
+    // is audited inside the gate's transaction, which a throw would roll
+    // back, so it is carried out and rethrown after the commit.
+    Object? refusal;
+    StackTrace? refusalTrace;
+    final result = await repository.officialScoreRepository.withContestGate(
+      contestId,
+      () async {
+        try {
+          return await _publishUnderGate(
+            contestId,
+            actorId: actorId,
+            authority: authority,
+            clientMutationId: clientMutationId,
+            sourceContestRevision: sourceContestRevision,
+          );
+        } on ContestStateError catch (error, stackTrace) {
+          refusal = error;
+          refusalTrace = stackTrace;
+        } on ForbiddenError catch (error, stackTrace) {
+          refusal = error;
+          refusalTrace = stackTrace;
+        } on EntityNotFoundError catch (error, stackTrace) {
+          refusal = error;
+          refusalTrace = stackTrace;
+        }
+        return null;
+      },
+    );
+    final refused = refusal;
+    if (refused != null) Error.throwWithStackTrace(refused, refusalTrace!);
+    return result!;
+  }
+
+  Future<PublishResult> _publishUnderGate(
+    Id contestId, {
+    required Id actorId,
+    required Authority authority,
+    required String clientMutationId,
+    required int sourceContestRevision,
+  }) async {
     final contest = await _requireContest(contestId);
     final existing = await repository.publicationIdentityRepository
         .findForContest(contestId);
