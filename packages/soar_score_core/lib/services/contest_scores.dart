@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../enums/authority.dart';
+import '../enums/round_status.dart';
 import '../enums/score_placeholder_state.dart';
 import '../models/id.dart';
 import '../models/matrix/matrix_assignment.dart';
@@ -101,6 +102,8 @@ class RoundProgress extends Equatable {
     required this.ordinal,
     required this.scored,
     required this.total,
+    this.locked = false,
+    this.lockedGroups = const [],
   });
 
   factory RoundProgress.fromJson(Map<String, Object?> json) => RoundProgress(
@@ -108,6 +111,11 @@ class RoundProgress extends Equatable {
     ordinal: json['ordinal']! as int,
     scored: json['scored']! as int,
     total: json['total']! as int,
+    locked: json['locked'] as bool? ?? false,
+    lockedGroups: [
+      for (final group in json['locked_groups'] as List<Object?>? ?? const [])
+        group! as int,
+    ],
   );
 
   /// Counts [round] from its live [assignments].
@@ -123,6 +131,7 @@ class RoundProgress extends Equatable {
     required Map<Id, ScorePlaceholder> placeholders,
     required Map<Id, ContestParticipation> participations,
     Set<Id> excused = const {},
+    Iterable<int> lockedGroups = const [],
   }) {
     var scored = 0;
     var total = 0;
@@ -144,6 +153,8 @@ class RoundProgress extends Equatable {
       ordinal: round.ordinal,
       scored: scored,
       total: total,
+      locked: round.status == RoundStatus.locked,
+      lockedGroups: (lockedGroups.toList()..sort()),
     );
   }
 
@@ -156,6 +167,12 @@ class RoundProgress extends Equatable {
   /// The slots of the round that can still be, or have been, scored.
   final int total;
 
+  /// Whether the round itself is locked.
+  final bool locked;
+
+  /// The numbers of the round's groups that are locked on their own.
+  final List<int> lockedGroups;
+
   bool get isComplete => total > 0 && scored == total;
   bool get isStarted => scored > 0;
 
@@ -164,10 +181,19 @@ class RoundProgress extends Equatable {
     'ordinal': ordinal,
     'scored': scored,
     'total': total,
+    'locked': locked,
+    'locked_groups': lockedGroups,
   };
 
   @override
-  List<Object?> get props => [roundId, ordinal, scored, total];
+  List<Object?> get props => [
+    roundId,
+    ordinal,
+    scored,
+    total,
+    locked,
+    lockedGroups,
+  ];
 }
 
 /// Every score slot of a contest's current matrix, with the progress of each

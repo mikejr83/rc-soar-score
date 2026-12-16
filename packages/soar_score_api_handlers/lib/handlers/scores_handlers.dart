@@ -75,6 +75,20 @@ final _logger = Logger('Scores');
 ///   deadlock is a 503 `contest_busy` with `retry-after` and nothing kept
 ///   (every route here that takes the gate answers it so, and a repeat of the
 ///   same request is safe);
+/// - `POST /contests/{id}/locks` locks or unlocks one score, group or round
+///   (body `action`, `scope`, `round_id`, `group`, `assignment_id`, optional
+///   `reason`, `expected_revision` and `dry_run`; 200). The answer says how
+///   many groups and scores the scope covers, whether anything changed, and
+///   the target's `target_id` and `revision`; with `dry_run` nothing is
+///   stored. A committed unlock (a repeat too) then runs the automatic
+///   acceptance, recalculation and, when a held-back score was accepted, the
+///   public update, so a held-back submission is accepted when due. A lock on a level blocks every score
+///   below it; asking for the state a target already has changes nothing.
+///   409 `contest_locked` while the contest's administration lock is on,
+///   `round_not_current`, `assignment_superseded`, `stale_revision`. An
+///   entry (`POST .../scores`) with `correct_locked` and a reason goes
+///   through a locked score, group or round or a completed contest, adds a
+///   revision, audits it and leaves the locks in place;
 /// - `GET /contests/{id}/assignments/{assignmentId}/scores/history` is every
 ///   submission to a slot, oldest first: the official revisions with their
 ///   reasons, and the attempts that never became official.
@@ -101,12 +115,97 @@ void addScoreRoutes(
   final recalculationService =
       recalculation ?? RecalculationService.automatic(repository);
   final publicUpdates = PublicUpdateService(repository);
+  final locks = ScoreLockService(repository);
 
   router.get('/contests/<id>/scores', (Request request, String id) async {
     final contestId = Id.parse(id);
     await requireContestDirector(request, repository, contestId);
     final scores = await service.list(contestId);
     return jsonResponse(scores.toJson());
+  });
+
+  router.post('/contests/<id>/locks', (Request request, String id) async {
+    final principal = requirePrincipal(request);
+    final contestId = Id.parse(id);
+    await requireContestDirector(request, repository, contestId);
+    final body = await readJsonBody(request, LockRequest.fromJson);
+    final lock = switch (body.action) {
+      'lock' => true,
+      'unlock' => false,
+      _ => throw ArgumentError('the action is lock or unlock'),
+    };
+    final scope = LockScope.values.firstWhere(
+      (s) => s.name == body.scope,
+      orElse: () => throw ArgumentError('the scope is score, group or round'),
+    );
+    _logger.fine('${body.action} ${body.scope} in contest $id');
+    final metadata = writeMetadata(principal);
+    Future<LockOutcome> applyLock({required bool dryRun, int? expected}) =>
+        locks.apply(
+          contestId,
+          lock: lock,
+          scope: scope,
+          roundId: body.roundId == null ? null : Id.parse(body.roundId!),
+          group: body.group,
+          assignmentId: body.assignmentId == null
+              ? null
+              : Id.parse(body.assignmentId!),
+          reason: body.reason,
+          expectedRevision: expected,
+          dryRun: dryRun,
+          actorId: principal.accountId,
+          metadata: metadata,
+        );
+    var outcome = await applyLock(
+      dryRun: body.dryRun,
+      expected: body.expectedRevision,
+    );
+    if (!lock && !outcome.dryRun) {
+      // A submission held back by the lock may be due now: run the same
+      // acceptance, recalculation and public update as after an entry. The
+      // unlock is stored either way. This runs for a repeated unlock too (it
+      // changes nothing itself), so a request whose acceptance failed can be
+      // sent again; the work is idempotent.
+      try {
+        final warning = await recalculationService.recalculateAfterEntry(
+          contestId,
+          cause: 'an unlock',
+          onAcceptanceFailure: (_) => outcome = outcome.withFollowUpFailed(),
+        );
+        // A recalculation that failed or was refused leaves the results
+        // stale without throwing.
+        if (warning != null) outcome = outcome.withFollowUpFailed();
+        // The acceptance may have moved the score's own revision, so the
+        // answer uses what is stored now. A dry run of the same unlock reads
+        // it without writing.
+        outcome = outcome.withRevision(
+          (await applyLock(dryRun: true)).revision,
+        );
+        // The acceptance marked the rounds whose official scores it changed,
+        // in the transaction that wrote them (#1187), so the public update
+        // is whatever is pending, whichever request made it so: a repeat of
+        // the unlock publishes what an earlier failed publish left and
+        // nothing else, and an unlock that released nothing publishes
+        // nothing. A failed follow-up publishes nothing; a repeat does.
+        if (publishingEnabled && !outcome.followUpFailed) {
+          await publicUpdates.recoverPending(
+            contestId,
+            retryKey: 'unlock-${outcome.targetId.value}',
+          );
+        }
+      } on Object catch (error, stackTrace) {
+        _logger.warning(
+          'Acceptance or public update after an unlock failed',
+          error,
+          stackTrace,
+        );
+        outcome = outcome.withFollowUpFailed();
+      }
+    }
+    // [LockOutcome.followUpFailed] puts `warning: follow_up_failed` on the
+    // answer: the unlock is stored and a repeat of the same request runs the
+    // follow-up again.
+    return jsonResponse(outcome.toJson());
   });
 
   router.get('/contests/<id>/assignments/<assignmentId>/scores/history', (
@@ -357,6 +456,7 @@ void addScoreRoutes(
       baseScoreRevision: body.baseScoreRevision,
       components: body.components,
       reason: body.reason,
+      correctLocked: body.correctLocked,
       actorId: principal.accountId,
       metadata: writeMetadata(principal),
     );

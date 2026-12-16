@@ -582,6 +582,7 @@ class _FailingService extends PublicationService {
     return super.publishAutomatically(
       contestId,
       clientMutationId: clientMutationId,
+      holdBack: holdBack,
     );
   }
 }
@@ -597,11 +598,16 @@ class _FailingRecalculation extends RecalculationService {
   Future<String?> recalculateAfterEntry(
     core.Id contestId, {
     String cause = 'a score entry',
+    void Function(Object)? onAcceptanceFailure,
   }) {
     if (failuresLeft > 0) {
       failuresLeft--;
       return Future.value('Recalculation failed after $cause; stale');
     }
-    return super.recalculateAfterEntry(contestId, cause: cause);
+    return super.recalculateAfterEntry(
+      contestId,
+      cause: cause,
+      onAcceptanceFailure: onAcceptanceFailure,
+    );
   }
 }

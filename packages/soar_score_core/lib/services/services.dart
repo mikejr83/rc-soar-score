@@ -9,6 +9,7 @@ export 'contest_configuration_service.dart';
 export 'contest_details.dart';
 export 'contest_results.dart';
 export 'contest_scores.dart';
+export 'score_lock_service.dart';
 export 'participant_flights.dart';
 export 'director_review.dart';
 export 'participant_review.dart';

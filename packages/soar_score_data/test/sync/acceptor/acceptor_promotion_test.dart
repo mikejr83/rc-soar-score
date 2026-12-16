@@ -15,11 +15,16 @@ class _CountingRecalculation extends RecalculationService {
   Future<String?> recalculateAfterEntry(
     core.Id contestId, {
     String cause = 'a score entry',
+    void Function(Object)? onAcceptanceFailure,
   }) async {
     runs++;
     // A real recalculation: the results are current afterwards, so a replay
     // has nothing to finish.
-    return super.recalculateAfterEntry(contestId, cause: cause);
+    return super.recalculateAfterEntry(
+      contestId,
+      cause: cause,
+      onAcceptanceFailure: onAcceptanceFailure,
+    );
   }
 }
 

@@ -37,6 +37,7 @@ export 'dto/re_flight_move_target_view.dart';
 export 'dto/re_fly_group_request.dart';
 export 'dto/draw_status_dto.dart';
 export 'dto/enter_score_request.dart';
+export 'dto/lock_request.dart';
 export 'dto/promote_group_request.dart';
 export 'dto/promote_score_request.dart';
 export 'dto/enter_scores_request.dart';

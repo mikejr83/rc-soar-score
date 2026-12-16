@@ -74,9 +74,14 @@ class RecalculationService {
   ///
   /// [cause] names what triggered it, for the warning and the log (a score
   /// entry by default; a retirement change uses its own).
+  ///
+  /// [onAcceptanceFailure] hears a failed automatic officialization, which is
+  /// otherwise only logged: the recalculation still runs and the evaluation
+  /// repeats on the next trigger.
   Future<String?> recalculateAfterEntry(
     Id contestId, {
     String cause = 'a score entry',
+    void Function(Object error)? onAcceptanceFailure,
   }) async {
     final officialize = this.officialize;
     if (officialize != null) {
@@ -91,6 +96,7 @@ class RecalculationService {
           error,
           stackTrace,
         );
+        onAcceptanceFailure?.call(error);
       }
     }
     return recalculateWithoutOfficialization(contestId, cause: cause);
