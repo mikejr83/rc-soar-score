@@ -84,11 +84,8 @@ void main() {
     await _pump(tester, const NeedsAttention());
 
     expect(find.text('Nothing needs attention'), findsOneWidget);
-    expect(
-      find.text('Every finished round has all its scores.'),
-      findsOneWidget,
-    );
-    expect(find.textContaining('review'), findsNothing);
+    expect(find.text(NeedsAttention.emptyText), findsOneWidget);
+    expect(find.textContaining('review requests are open'), findsOneWidget);
     expect(find.textContaining('synced'), findsNothing);
   });
 

@@ -6,4 +6,8 @@ enum WorkspaceFactSource {
 
   /// The landing tables, read only to name the configuration's table.
   landingTables,
+
+  /// The director's list of open score review requests, read from the
+  /// hosted service.
+  reviews,
 }
