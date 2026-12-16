@@ -441,6 +441,78 @@ void _tests(SliceBackend backend) {
     });
   });
 
+  group('a completed published contest', () {
+    setUp(() => open(mode: 'RoundCompletion'));
+
+    test('takes corrections of official scores, not a first score for an '
+        'empty slot', () async {
+      final scored = slot(1, 0);
+      expect((await enter(scored)).status, 201);
+      final contest = await api.expectOk('GET', '/contests/$_contestId');
+      final published = await api.expectOk(
+        'POST',
+        '/contests/$_contestId/publication',
+        status: 201,
+        body: {
+          'client_mutation_id': 'publish-1',
+          'source_contest_revision': contest['revision'],
+        },
+      );
+      final publication = core.Id.parse(published['publication_id']! as String);
+      Future<int> count() async =>
+          (await repository.publicationProjectionRepository.listForPublication(
+            publication,
+          )).length;
+      await contestAction('complete');
+      final before = await count();
+
+      // A round that was never flown stays that way.
+      final empty = slot(2, 0);
+      final refused = await enter(
+        empty,
+        correct: true,
+        reason: 'late entry',
+        mutation: 'first-score',
+      );
+      expect(code(refused), 'scoring_not_available', reason: '${refused.body}');
+      final stored = await placeholder(empty);
+      expect(stored.scoreRevision, 0);
+      expect(
+        await repository.officialScoreRepository.currentForPlaceholder(
+          stored.id,
+        ),
+        isNull,
+      );
+      expect(await count(), before);
+      final shown =
+          ((await api.publicGet('/publications/$publication')).body['scores']!
+                  as List)
+              .cast<Map>();
+      expect(shown.where((e) => e['round'] == 2), isEmpty);
+
+      // A stale revision is still refused; a correction of the official
+      // score goes through and reaches the public results.
+      final stale = await enter(
+        scored,
+        base: 0,
+        correct: true,
+        reason: 'late protest',
+        mutation: 'stale',
+      );
+      expect(stale.status, 409, reason: '${stale.body}');
+      final corrected = await enter(
+        scored,
+        base: 1,
+        correct: true,
+        reason: 'late protest',
+        components: {..._score, 'time_flown': 500},
+        mutation: 'fix',
+      );
+      expect(corrected.status, 201, reason: '${corrected.body}');
+      expect(await count(), before + 1);
+    });
+  });
+
   group('automatic acceptance after an unlock', () {
     Future<void> submit(int pilot, int round) async {
       final response = await handler(
@@ -719,11 +791,6 @@ void _tests(SliceBackend backend) {
                     .listForPublication(publication))
                 .length;
 
-        Future<int> auditCount() async =>
-            (await repository.auditEventRepository.listForContest(
-              core.Id.parse(_contestId),
-            )).length;
-
         // The outer unlock releases A; B stays held by its own lock.
         final first = await unlock(scope);
         expect(first.body['changed'], isTrue, reason: '${first.body}');
@@ -732,26 +799,33 @@ void _tests(SliceBackend backend) {
         final afterOuter = await count();
 
         if (concurrent) {
-          // The replay of the group unlock is held inside its request while
-          // B's own unlock releases and publishes B.
-          final held = repository.pauseOnce(GatedOperation.currentOfficial);
+          // The replay of the group unlock is held in its recalculation,
+          // which holds the contest's score gate, while B's own unlock runs:
+          // B waits, then releases and publishes B once the replay is done.
+          final held = repository.pauseOnce(GatedOperation.storeResults);
           final replayRequest = unlock(scope);
           await held.reached.timeout(const Duration(seconds: 30));
-          final nested = await unlock(scoreScope(b));
-          expect(nested.body['changed'], isTrue, reason: '${nested.body}');
-          expect(await officialOf(1, b), isNotNull);
-          final afterNested = await count();
-          expect(afterNested, greaterThan(afterOuter));
-          final audits = await auditCount();
-          final revisionB = (await placeholder(slotOf(1, b))).scoreRevision;
+          final nestedRequest = unlock(scoreScope(b));
+          await Future.any([
+            nestedRequest,
+            Future<void>.delayed(const Duration(seconds: 2)),
+          ]);
           held.release();
           final replay = await replayRequest;
+          final nested = await nestedRequest;
           expect(replay.status, 200, reason: '${replay.body}');
           expect(replay.body['changed'], isFalse);
           expect(replay.body.containsKey('warning'), isFalse);
-          expect(await count(), afterNested, reason: 'B stays with its unlock');
-          expect(await auditCount(), audits);
-          expect((await placeholder(slotOf(1, b))).scoreRevision, revisionB);
+          expect(nested.body['changed'], isTrue, reason: '${nested.body}');
+          expect(await officialOf(1, b), isNotNull);
+          // B's score was published by its own unlock and nothing else.
+          expect(await count(), afterOuter + 1);
+          expect(
+            (await repository.publicationPendingRepository.listForContest(
+              core.Id.parse(_contestId),
+            )).length,
+            0,
+          );
           return;
         }
 
@@ -965,6 +1039,53 @@ void _tests(SliceBackend backend) {
         expect(await officialOf(1, 1), isNotNull);
         expect(await base.count(), before + 1);
         expect(await pendingMarkers(), 0);
+      });
+
+      test('an older recalculation cannot replace newer standings, and the '
+          'publication shows the promoted score', () async {
+        final base = await publishedWithHeldScore();
+        final before = await base.count();
+
+        // Request A: an unlock that releases nothing. Its acceptance pass
+        // changes nothing, so it recalculates on its own; it is held after it
+        // read the scores, before it stores the standings.
+        final held = repository.pauseOnce(GatedOperation.storeResults);
+        final older = unlock(scoreScope(2));
+        await held.reached.timeout(const Duration(seconds: 30));
+        // Request B releases the held submission. The calculation holds the
+        // contest's score gate, so B's promotion waits for it.
+        final newer = unlock(scoreScope(1));
+        // Without the gate B would finish here, before A stores its older
+        // standings; with it B is still waiting, so give it a bounded chance
+        // to run and go on either way.
+        await Future.any([
+          newer,
+          Future<void>.delayed(const Duration(seconds: 2)),
+        ]);
+        held.release();
+        final first = await older;
+        final second = await newer;
+
+        expect(first.status, 200, reason: '${first.body}');
+        expect(second.status, 200, reason: '${second.body}');
+        expect(second.body['changed'], isTrue);
+        expect(second.body.containsKey('warning'), isFalse);
+        expect(await officialOf(1, 1), isNotNull);
+        // The stored standings are current, so a publication of them is not
+        // refused as stale and shows the promoted score.
+        final results = await api.expectOk(
+          'GET',
+          '/contests/$_contestId/results',
+        );
+        expect(results['stale'], isFalse);
+        expect(await base.count(), before + 1);
+        expect(await pendingMarkers(), 0);
+        final shown =
+            ((await api.publicGet('/publications/${base.publication}'))
+                        .body['scores']!
+                    as List)
+                .cast<Map>();
+        expect(shown.where((e) => e['round'] == 1), hasLength(4));
       });
 
       /// The routes with a results recalculation that fails or is refused.

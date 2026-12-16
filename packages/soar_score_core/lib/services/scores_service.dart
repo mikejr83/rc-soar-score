@@ -446,6 +446,20 @@ class ScoresService {
     if (authority == Authority.director) {
       await _requireNoPendingPromotion(contestId, assignmentId);
     }
+    // A completed contest takes corrections of scores that are official, not
+    // a first score for a slot that was never scored: that would change the
+    // final results.
+    if (correctLocked &&
+        contest.lifecycleState == LifecycleState.completed &&
+        await repository.officialScoreRepository.currentForPlaceholder(
+              placeholder.id,
+            ) ==
+            null) {
+      throw ContestStateError(
+        'scoring_not_available',
+        'a completed contest takes corrections of official scores only',
+      );
+    }
     // An authorised correction goes through a lock (or a completed contest)
     // and leaves every lock in place. It only counts as one when something
     // was in the way.
