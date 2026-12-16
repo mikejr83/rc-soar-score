@@ -3,7 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -78,7 +78,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,7 +87,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1519,6 +1522,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter score for {flight}'**
   String teamEnterScoreFor(String flight);
+
+  /// Button that opens the review request form for a submitted score.
+  ///
+  /// In en, this message translates to:
+  /// **'Request review'**
+  String get reviewRequestAction;
+
+  /// Button that opens a review request that was already sent.
+  ///
+  /// In en, this message translates to:
+  /// **'View review request'**
+  String get reviewViewAction;
+
+  /// Heading of the review card under a submitted score.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get reviewSectionTitle;
+
+  /// Text above the Request review button.
+  ///
+  /// In en, this message translates to:
+  /// **'If something in this score looks wrong, you can ask the contest director to review it. Your score stays as entered until the director decides.'**
+  String get reviewSectionIntro;
+
+  /// Title of the review request page.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a review'**
+  String get reviewPageTitle;
+
+  /// Back button label on the review request page.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the score'**
+  String get reviewBackToScore;
+
+  /// Explains the review request form.
+  ///
+  /// In en, this message translates to:
+  /// **'The form starts from the score as entered. Change the values you think are wrong, and add a note for the director. Send is available once a value changes.'**
+  String get reviewFormIntro;
+
+  /// Label of the note field on the review request form.
+  ///
+  /// In en, this message translates to:
+  /// **'Message to the director (optional)'**
+  String get reviewMessageLabel;
+
+  /// Hint of the note field on the review request form.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what you think is wrong. At most 500 characters.'**
+  String get reviewMessageHint;
+
+  /// Button that sends a review request.
+  ///
+  /// In en, this message translates to:
+  /// **'Send review request'**
+  String get reviewSubmit;
+
+  /// Shown on the send button while the request is on its way.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending your request'**
+  String get reviewSending;
+
+  /// Shown under the send button until a value is changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Change a value to send a request.'**
+  String get reviewNoChangeHint;
+
+  /// Heading when a review request could not reach the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent yet'**
+  String get reviewQueuedTitle;
+
+  /// Explains a review request that has not reached the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request is waiting on this page and has not reached the director. It will send again when the connection is back. Keep this page open, or try now.'**
+  String get reviewQueuedBody;
+
+  /// Button that sends a waiting review request again.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again now'**
+  String get reviewRetryNow;
+
+  /// Marker next to a value that differs from the score as entered.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed'**
+  String get reviewChangedMarker;
+
+  /// Spoken label of a changed value.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, changed'**
+  String reviewChangedSemantics(String label);
+
+  /// Heading of a review request waiting for the director.
+  ///
+  /// In en, this message translates to:
+  /// **'Review requested'**
+  String get reviewPendingTitle;
+
+  /// Explains an open review request.
+  ///
+  /// In en, this message translates to:
+  /// **'The director has not decided yet. Your score stays as entered until then, and the values below are what was asked for.'**
+  String get reviewPendingBody;
+
+  /// Who sent the review request.
+  ///
+  /// In en, this message translates to:
+  /// **'{by, select, helper{Requested by a helper} other{Requested by the pilot}}'**
+  String reviewRequestedBy(String by);
+
+  /// The note sent with the request.
+  ///
+  /// In en, this message translates to:
+  /// **'Message: {message}'**
+  String reviewYourMessage(String message);
+
+  /// Heading of a review request the director approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Review approved'**
+  String get reviewApprovedTitle;
+
+  /// Explains an approved review request.
+  ///
+  /// In en, this message translates to:
+  /// **'The director accepted the new values. They are now the official score.'**
+  String get reviewApprovedBody;
+
+  /// Heading of a review request the director rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Review rejected'**
+  String get reviewRejectedTitle;
+
+  /// Explains a rejected review request.
+  ///
+  /// In en, this message translates to:
+  /// **'The director kept the score as it was.'**
+  String get reviewRejectedBody;
+
+  /// The director's explanation of a rejection.
+  ///
+  /// In en, this message translates to:
+  /// **'Message from the director: {message}'**
+  String reviewDirectorMessage(String message);
+
+  /// Heading of a review request closed without a decision.
+  ///
+  /// In en, this message translates to:
+  /// **'Review closed'**
+  String get reviewSupersededTitle;
+
+  /// Explains a review request closed without a decision.
+  ///
+  /// In en, this message translates to:
+  /// **'The director settled this score another way, so the request was closed.'**
+  String get reviewSupersededBody;
+
+  /// Heading of the read-only values of a review request.
+  ///
+  /// In en, this message translates to:
+  /// **'Values asked for'**
+  String get reviewValuesTitle;
+
+  /// Shown when review requests are switched off.
+  ///
+  /// In en, this message translates to:
+  /// **'The contest director does not take review requests in this contest.'**
+  String get reviewRefusedDisabled;
+
+  /// Shown when another request is already open.
+  ///
+  /// In en, this message translates to:
+  /// **'A review of this score is already waiting for the director.'**
+  String get reviewRefusedOpen;
+
+  /// Shown when the director decided the score.
+  ///
+  /// In en, this message translates to:
+  /// **'The director already decided this score, so it cannot be reviewed.'**
+  String get reviewRefusedClosed;
+
+  /// Shown when the score, group, round or contest is locked.
+  ///
+  /// In en, this message translates to:
+  /// **'This score is locked. Ask your contest director.'**
+  String get reviewRefusedLocked;
+
+  /// Shown when the score changed under the form.
+  ///
+  /// In en, this message translates to:
+  /// **'The score changed since you opened this page. Go back to the score and look at it again.'**
+  String get reviewRefusedChanged;
+
+  /// Shown when the request changes nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is different from the score as entered. Change a value first.'**
+  String get reviewRefusedNoChange;
+
+  /// Shown when the server refused the values.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your values. The request was not sent.'**
+  String get reviewRefusedValidation;
+
+  /// Shown when scoring is closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Scoring is closed for this flight. Ask your contest director.'**
+  String get reviewRefusedClosedScoring;
+
+  /// Shown when the guest session is no longer valid.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has ended. Open your invitation link again.'**
+  String get reviewRefusedSession;
+
+  /// Shown for any other refusal.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was not accepted. Ask your contest director.'**
+  String get reviewRefusedOther;
+
+  /// Shown on the review page when no request can be made and none exists.
+  ///
+  /// In en, this message translates to:
+  /// **'A review cannot be requested for this flight now.'**
+  String get reviewUnavailableNotice;
+
+  /// Marker on an overall standings row of a pilot with an open review.
+  ///
+  /// In en, this message translates to:
+  /// **'Review pending'**
+  String get standingsReviewPending;
+
+  /// Legend under overall standings with a pending review.
+  ///
+  /// In en, this message translates to:
+  /// **'A pilot marked Review pending has a score under review. The standings use the score as entered until the review is decided.'**
+  String get standingsReviewPendingLegend;
+
+  /// Button on the review page that loads the score and its review again after a refusal.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the score again'**
+  String get reviewReload;
+
+  /// Shown beside the note field of the review request form when the note is over the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'The note is too long. Keep it to {max} characters or fewer.'**
+  String reviewNoteTooLong(int max);
 }
 
 class _AppLocalizationsDelegate

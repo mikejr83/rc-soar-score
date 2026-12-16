@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_ui/soar_score_ui.dart';
 
+import 'changed_label.dart';
+
 /// A labelled numeric entry: large right-aligned tabular figures, with a hint
 /// that turns into the error text when the value is rejected.
 class EntryNumberField extends StatelessWidget {
@@ -12,6 +14,7 @@ class EntryNumberField extends StatelessWidget {
     this.errorText,
     this.enabled = true,
     this.allowDecimal = false,
+    this.changed = false,
     super.key,
   });
 
@@ -21,6 +24,10 @@ class EntryNumberField extends StatelessWidget {
   final String? errorText;
   final bool enabled;
   final bool allowDecimal;
+
+  /// Marks the value as different from the score as entered (a review
+  /// request).
+  final bool changed;
   final ValueChanged<String> onChanged;
 
   @override
@@ -29,8 +36,9 @@ class EntryNumberField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
+        ChangedLabel(
+          label: label,
+          changed: changed,
           style: theme.textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.w600,
           ),

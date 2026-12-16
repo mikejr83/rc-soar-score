@@ -1168,5 +1168,206 @@
         "type": "String"
       }
     }
+  },
+  "reviewRequestAction": "Request review",
+  "@reviewRequestAction": {
+    "description": "Button that opens the review request form for a submitted score."
+  },
+  "reviewViewAction": "View review request",
+  "@reviewViewAction": {
+    "description": "Button that opens a review request that was already sent."
+  },
+  "reviewSectionTitle": "Review",
+  "@reviewSectionTitle": {
+    "description": "Heading of the review card under a submitted score."
+  },
+  "reviewSectionIntro": "If something in this score looks wrong, you can ask the contest director to review it. Your score stays as entered until the director decides.",
+  "@reviewSectionIntro": {
+    "description": "Text above the Request review button."
+  },
+  "reviewPageTitle": "Request a review",
+  "@reviewPageTitle": {
+    "description": "Title of the review request page."
+  },
+  "reviewBackToScore": "Back to the score",
+  "@reviewBackToScore": {
+    "description": "Back button label on the review request page."
+  },
+  "reviewFormIntro": "The form starts from the score as entered. Change the values you think are wrong, and add a note for the director. Send is available once a value changes.",
+  "@reviewFormIntro": {
+    "description": "Explains the review request form."
+  },
+  "reviewMessageLabel": "Message to the director (optional)",
+  "@reviewMessageLabel": {
+    "description": "Label of the note field on the review request form."
+  },
+  "reviewMessageHint": "Say what you think is wrong. At most 500 characters.",
+  "@reviewMessageHint": {
+    "description": "Hint of the note field on the review request form."
+  },
+  "reviewSubmit": "Send review request",
+  "@reviewSubmit": {
+    "description": "Button that sends a review request."
+  },
+  "reviewSending": "Sending your request",
+  "@reviewSending": {
+    "description": "Shown on the send button while the request is on its way."
+  },
+  "reviewNoChangeHint": "Change a value to send a request.",
+  "@reviewNoChangeHint": {
+    "description": "Shown under the send button until a value is changed."
+  },
+  "reviewQueuedTitle": "Not sent yet",
+  "@reviewQueuedTitle": {
+    "description": "Heading when a review request could not reach the server."
+  },
+  "reviewQueuedBody": "Your request is waiting on this page and has not reached the director. It will send again when the connection is back. Keep this page open, or try now.",
+  "@reviewQueuedBody": {
+    "description": "Explains a review request that has not reached the server."
+  },
+  "reviewRetryNow": "Try again now",
+  "@reviewRetryNow": {
+    "description": "Button that sends a waiting review request again."
+  },
+  "reviewChangedMarker": "Changed",
+  "@reviewChangedMarker": {
+    "description": "Marker next to a value that differs from the score as entered."
+  },
+  "reviewChangedSemantics": "{label}, changed",
+  "@reviewChangedSemantics": {
+    "description": "Spoken label of a changed value.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewPendingTitle": "Review requested",
+  "@reviewPendingTitle": {
+    "description": "Heading of a review request waiting for the director."
+  },
+  "reviewPendingBody": "The director has not decided yet. Your score stays as entered until then, and the values below are what was asked for.",
+  "@reviewPendingBody": {
+    "description": "Explains an open review request."
+  },
+  "reviewRequestedBy": "{by, select, helper{Requested by a helper} other{Requested by the pilot}}",
+  "@reviewRequestedBy": {
+    "description": "Who sent the review request.",
+    "placeholders": {
+      "by": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewYourMessage": "Message: {message}",
+  "@reviewYourMessage": {
+    "description": "The note sent with the request.",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewApprovedTitle": "Review approved",
+  "@reviewApprovedTitle": {
+    "description": "Heading of a review request the director approved."
+  },
+  "reviewApprovedBody": "The director accepted the new values. They are now the official score.",
+  "@reviewApprovedBody": {
+    "description": "Explains an approved review request."
+  },
+  "reviewRejectedTitle": "Review rejected",
+  "@reviewRejectedTitle": {
+    "description": "Heading of a review request the director rejected."
+  },
+  "reviewRejectedBody": "The director kept the score as it was.",
+  "@reviewRejectedBody": {
+    "description": "Explains a rejected review request."
+  },
+  "reviewDirectorMessage": "Message from the director: {message}",
+  "@reviewDirectorMessage": {
+    "description": "The director's explanation of a rejection.",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewSupersededTitle": "Review closed",
+  "@reviewSupersededTitle": {
+    "description": "Heading of a review request closed without a decision."
+  },
+  "reviewSupersededBody": "The director settled this score another way, so the request was closed.",
+  "@reviewSupersededBody": {
+    "description": "Explains a review request closed without a decision."
+  },
+  "reviewValuesTitle": "Values asked for",
+  "@reviewValuesTitle": {
+    "description": "Heading of the read-only values of a review request."
+  },
+  "reviewRefusedDisabled": "The contest director does not take review requests in this contest.",
+  "@reviewRefusedDisabled": {
+    "description": "Shown when review requests are switched off."
+  },
+  "reviewRefusedOpen": "A review of this score is already waiting for the director.",
+  "@reviewRefusedOpen": {
+    "description": "Shown when another request is already open."
+  },
+  "reviewRefusedClosed": "The director already decided this score, so it cannot be reviewed.",
+  "@reviewRefusedClosed": {
+    "description": "Shown when the director decided the score."
+  },
+  "reviewRefusedLocked": "This score is locked. Ask your contest director.",
+  "@reviewRefusedLocked": {
+    "description": "Shown when the score, group, round or contest is locked."
+  },
+  "reviewRefusedChanged": "The score changed since you opened this page. Go back to the score and look at it again.",
+  "@reviewRefusedChanged": {
+    "description": "Shown when the score changed under the form."
+  },
+  "reviewRefusedNoChange": "Nothing is different from the score as entered. Change a value first.",
+  "@reviewRefusedNoChange": {
+    "description": "Shown when the request changes nothing."
+  },
+  "reviewRefusedValidation": "Check your values. The request was not sent.",
+  "@reviewRefusedValidation": {
+    "description": "Shown when the server refused the values."
+  },
+  "reviewRefusedClosedScoring": "Scoring is closed for this flight. Ask your contest director.",
+  "@reviewRefusedClosedScoring": {
+    "description": "Shown when scoring is closed."
+  },
+  "reviewRefusedSession": "Your session has ended. Open your invitation link again.",
+  "@reviewRefusedSession": {
+    "description": "Shown when the guest session is no longer valid."
+  },
+  "reviewRefusedOther": "The request was not accepted. Ask your contest director.",
+  "@reviewRefusedOther": {
+    "description": "Shown for any other refusal."
+  },
+  "reviewUnavailableNotice": "A review cannot be requested for this flight now.",
+  "@reviewUnavailableNotice": {
+    "description": "Shown on the review page when no request can be made and none exists."
+  },
+  "standingsReviewPending": "Review pending",
+  "@standingsReviewPending": {
+    "description": "Marker on an overall standings row of a pilot with an open review."
+  },
+  "standingsReviewPendingLegend": "A pilot marked Review pending has a score under review. The standings use the score as entered until the review is decided.",
+  "@standingsReviewPendingLegend": {
+    "description": "Legend under overall standings with a pending review."
+  },
+  "reviewReload": "Look at the score again",
+  "@reviewReload": {
+    "description": "Button on the review page that loads the score and its review again after a refusal."
+  },
+  "reviewNoteTooLong": "The note is too long. Keep it to {max} characters or fewer.",
+  "@reviewNoteTooLong": {
+    "description": "Shown beside the note field of the review request form when the note is over the limit.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
   }
 }

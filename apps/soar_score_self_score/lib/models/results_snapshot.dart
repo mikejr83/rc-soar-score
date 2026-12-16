@@ -6,6 +6,7 @@ class StandingLine {
     required this.score,
     this.isYou = false,
     this.tied = false,
+    this.reviewPending = false,
   });
 
   final String place;
@@ -13,6 +14,10 @@ class StandingLine {
   final String score;
   final bool isYou;
   final bool tied;
+
+  /// The pilot has a score under an open review in this round or an earlier
+  /// one; the standing rests on the score as entered.
+  final bool reviewPending;
 }
 
 /// The overall results as of a round: the viewer's own place and the tables.

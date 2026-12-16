@@ -666,6 +666,44 @@ void _tests(SliceBackend backend) {
       },
     );
 
+    test('a pilot with an open review is flagged in the standings', () async {
+      await submit(1);
+      final (_, before) = await get('/results');
+      expect(
+        (before['standings']! as List).map((l) => (l as Map)['review_pending']),
+        everyElement(false),
+      );
+      final held = await placeholderOf(1, 1);
+      await repository.scorePlaceholderRepository.save(
+        core.ScorePlaceholder(
+          id: held.id,
+          contestId: held.contestId,
+          contestParticipationId: held.contestParticipationId,
+          assignmentId: held.assignmentId,
+          state: core.ScorePlaceholderState.inReview,
+          scoreRevision: held.scoreRevision,
+          currentAttemptId: held.currentAttemptId,
+          revision: held.revision,
+        ),
+        metadata: core.MutationMetadata(
+          clientMutationId: 'review-state-standings',
+          authority: core.Authority.participant,
+          clientTime: DateTime.utc(2026, 10, 17, 15),
+          actorId: api.director,
+        ),
+      );
+      final (status, after) = await get('/results');
+      expect(status, 200, reason: '$after');
+      final standings = (after['standings']! as List)
+          .cast<Map<String, Object?>>();
+      expect(standings.first['pilot_name'], 'P1 X');
+      expect(standings.first['review_pending'], isTrue);
+      expect(
+        standings.skip(1).map((l) => l['review_pending']),
+        everyElement(false),
+      );
+    });
+
     test('an official score replaces the attempt in the group', () async {
       await submit(1);
       final slot = assignments.singleWhere(
