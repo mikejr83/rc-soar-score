@@ -346,6 +346,52 @@ void main() {
     });
   });
 
+  group('zero reasons', () {
+    testWidgets('one at a time, and the read-only form shows what was sent', (
+      tester,
+    ) async {
+      const proposal = {'no_altitude_recorded': true};
+      final repository = _Repository(
+        answers: [
+          ReviewAccepted(_request(ReviewStatus.open, components: proposal)),
+        ],
+      )..stored = const {'out_of_bounds': true};
+      await _openReview(tester, repository);
+      SwitchListTile row(String label) => tester.widget<SwitchListTile>(
+        find.widgetWithText(SwitchListTile, label),
+      );
+      expect(row('Out of bounds').value, isTrue);
+
+      await tester.tap(
+        find.widgetWithText(SwitchListTile, 'No altitude recorded'),
+      );
+      await tester.pumpAndSettle();
+      expect(row('Out of bounds').value, isFalse);
+      expect(row('No altitude recorded').value, isTrue);
+
+      await tester.tap(find.text('Send review request'));
+      await tester.pumpAndSettle();
+      expect(repository.sent.single.components, proposal);
+      expect(row('Out of bounds').value, isFalse);
+      expect(row('No altitude recorded').value, isTrue);
+    });
+
+    testWidgets('turning a reason off leaves the others alone', (tester) async {
+      final repository = _Repository()..stored = const {'out_of_bounds': true};
+      await _openReview(tester, repository);
+      await tester.tap(find.widgetWithText(SwitchListTile, 'Out of bounds'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<SwitchListTile>(
+              find.widgetWithText(SwitchListTile, 'Out of bounds'),
+            )
+            .value,
+        isFalse,
+      );
+    });
+  });
+
   group('switching pilots', () {
     testWidgets('a queued retry never goes out under the next pilot', (
       tester,

@@ -239,6 +239,14 @@ class _ReviewFormState extends State<ReviewForm> {
 
   void _setZeroing({bool? outOfBounds, bool? motorRestart, bool? noAltitude}) {
     _update(() {
+      // One zero reason at a time: the request carries a single reason, so
+      // turning one on replaces the previous one instead of leaving a flag
+      // on that the proposal would drop.
+      if (outOfBounds ?? motorRestart ?? noAltitude ?? false) {
+        _outOfBounds = false;
+        _motorRestart = false;
+        _noAltitude = false;
+      }
       _outOfBounds = outOfBounds ?? _outOfBounds;
       _motorRestart = motorRestart ?? _motorRestart;
       _noAltitude = noAltitude ?? _noAltitude;
@@ -298,6 +306,9 @@ class _ReviewFormState extends State<ReviewForm> {
             _mutationId = null;
             _sending = null;
             _sendingMessage = null;
+            // Read-only now: show what the server holds, not what was typed.
+            _load(F5jValues.fromComponents(request.components));
+            _message.text = request.message ?? '';
           });
           _scrollTo(_statusKey);
         case ReviewRefused(:final code, :final fields):
