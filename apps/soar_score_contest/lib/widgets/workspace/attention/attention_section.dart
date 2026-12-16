@@ -33,7 +33,7 @@ class AttentionSection extends StatelessWidget {
           facts,
           sources: [
             ...NeedsAttention.sourcesFor(
-              localOnly: summary?.localOnly ?? false,
+              neverReachedService: summary?.neverReachedService ?? false,
             ),
             SyncSource(summary),
           ],

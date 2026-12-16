@@ -43,6 +43,11 @@ class SyncScopeSummary extends Equatable {
   /// True for data with no account behind it: it is not backed up.
   final bool localOnly;
 
+  /// True for a contest with no account behind it that has never synced: the
+  /// service never received it, so it holds nothing about it. A contest that
+  /// synced once and is skipped now (a lost session) is not this.
+  bool get neverReachedService => localOnly && lastSyncedAt == null;
+
   /// Rejected changes and conflicts: what the director has to look at.
   int get needsAttention => rejectedChanges + conflicts;
 

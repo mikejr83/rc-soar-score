@@ -126,8 +126,8 @@ void main() {
     expect(result.items, isEmpty);
   });
 
-  test('an unread list of a local-only contest adds no row and no warning', () {
-    final result = const ReviewRequestsSource(localOnly: true)
+  test('an unread list of a contest that never reached the service adds no warning', () {
+    final result = const ReviewRequestsSource(neverReachedService: true)
         .read(_facts(const [], unavailable: {WorkspaceFactSource.reviews}));
 
     expect(result.available, isTrue);

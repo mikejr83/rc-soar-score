@@ -8,13 +8,14 @@ import 'attention_source.dart';
 /// open request. Deciding the last request of a round removes it from the row.
 ///
 /// A review list that could not be read is unavailable, never "none", except
-/// for a contest that is [localOnly] (no account behind it): it never reaches
-/// the service, so there is nothing to read and no request can exist.
+/// for a contest that has [neverReachedService]: no request can exist on a
+/// service that never received the contest. A contest that synced once and
+/// has no sync lease now (a signed-out or expired session) is not that case.
 class ReviewRequestsSource implements AttentionSource {
-  const ReviewRequestsSource({this.localOnly = false});
+  const ReviewRequestsSource({this.neverReachedService = false});
 
-  /// True when the contest's sync summary says it has no account behind it.
-  final bool localOnly;
+  /// True when the contest has no account behind it and has never synced.
+  final bool neverReachedService;
 
   /// How many pilots the detail names before it says "and N more".
   static const int namedPilots = 3;
@@ -22,7 +23,7 @@ class ReviewRequestsSource implements AttentionSource {
   @override
   AttentionResult read(WorkspaceFacts facts) {
     if (facts.unavailable.contains(WorkspaceFactSource.reviews)) {
-      return localOnly
+      return neverReachedService
           ? const AttentionResult()
           : const AttentionResult.unavailable();
     }

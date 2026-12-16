@@ -19,11 +19,13 @@ class NeedsAttention extends Equatable {
     ReviewRequestsSource(),
   ];
 
-  /// The default sources for a contest whose sync summary says [localOnly].
-  static List<AttentionSource> sourcesFor({bool localOnly = false}) => [
-    const MissingScoresSource(),
-    ReviewRequestsSource(localOnly: localOnly),
-  ];
+  /// The default sources; [neverReachedService] is true for a contest with no
+  /// account that has never synced (see [ReviewRequestsSource]).
+  static List<AttentionSource> sourcesFor({bool neverReachedService = false}) =>
+      [
+        const MissingScoresSource(),
+        ReviewRequestsSource(neverReachedService: neverReachedService),
+      ];
 
   /// The words under "Nothing needs attention".
   static const String emptyTitle = 'Nothing needs attention';
