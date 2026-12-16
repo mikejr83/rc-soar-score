@@ -63,9 +63,10 @@ class F3jRoundFlight extends Equatable implements RecalcFlightView {
   @override
   double get landingBonus => flight.landingBonus;
 
-  /// Whole points deducted by a flight penalty.
+  /// Whole points deducted by the flight penalty and the fixed late landing
+  /// penalty.
   @override
-  double get flightPenalty => flight.flightPenalty;
+  double get flightPenalty => flight.flightPenalty + flight.latePenalty;
 
   /// The group score after the single final rounding or truncation.
   @override

@@ -28,6 +28,16 @@ void main() {
       expect(f3j.field('time_flown')!.kind, ScoreFieldKind.input);
       expect(f3j.field('raw_score')!.acceptedInSubmission, isFalse);
     });
+
+    test('the director\'s cumulative penalty is accepted', () {
+      final result = flight({'time_flown': 500, 'cumulative_penalty': 30});
+
+      // The cumulative penalty is applied at round level, not in the flight's
+      // raw score, so the flight keeps its time points.
+      expect(result.outcome, FlightOutcome.scored);
+      expect(result.flightPoints, 500);
+      expect(result.rawScore, 500);
+    });
   });
 
   group('invalid submissions', () {
@@ -73,6 +83,13 @@ void main() {
       expect(issueCodes(() => f3j.options({'working_time': 0})), [
         'invalid_option',
       ]);
+    });
+
+    test('a negative cumulative penalty is rejected', () {
+      expect(
+        issueCodes(() => flight({'time_flown': 500, 'cumulative_penalty': -1})),
+        ['out_of_range'],
+      );
     });
 
     test('a negative landing bonus is rejected', () {

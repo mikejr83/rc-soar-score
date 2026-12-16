@@ -245,6 +245,24 @@ void main() {
       singleFlight({'time_flown': 595}).flights.single.flight.rawScore,
       645,
     );
+    // The recalculation view reports the whole points deducted: the fixed
+    // late landing penalty alone, and it plus any entered flight penalty.
+    expect(
+      singleFlight({'time_flown': 595, 'late_landing': true})
+          .flights
+          .single
+          .flightPenalty,
+      30,
+    );
+    expect(
+      singleFlight(
+        {'time_flown': 595, 'late_landing': true, 'flight_penalty': 20},
+      )
+          .flights
+          .single
+          .flightPenalty,
+      50,
+    );
   });
 
   group('forced zeros', () {

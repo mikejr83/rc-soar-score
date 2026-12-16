@@ -293,9 +293,189 @@ void _tests(SliceBackend backend) {
         expect(keys, isNot(contains('motor_restart')));
         expect(keys, isNot(contains('cumulative_penalty')));
         expect(keys, isNot(contains('raw_score')));
+        // F3J advertises the working time as the exclusive cap of time_flown;
+        // non-time fields have no cap.
+        final fields = (body['fields']! as List).cast<Map<String, Object?>>();
+        final timeFlown = fields.singleWhere((f) => f['key'] == 'time_flown');
+        expect(timeFlown['max_exclusive'], 600);
+        final flightPenalty =
+            fields.singleWhere((f) => f['key'] == 'flight_penalty');
+        expect(flightPenalty['max_exclusive'], isNull);
         final landing = (body['landing_table']! as List)
             .cast<Map<String, Object?>>();
         expect(landing.map((l) => l['id']), contains('points_50'));
         expect(landing.firstWhere((l) => l['id'] == 'points_50')['points'], 50);
       });
+
+  test('an official entry accepts the cumulative penalty and applies it to '
+      'the standing', () async {
+    final round3 = rounds[2];
+    final slot1 = assignments.singleWhere(
+      (a) =>
+          a['scheduled_round_id'] == round3['id'] &&
+          a['contest_participation_id'] == _participationId(1),
+    );
+    final slot2 = assignments.singleWhere(
+      (a) =>
+          a['scheduled_round_id'] == round3['id'] &&
+          a['contest_participation_id'] == _participationId(2),
+    );
+
+    // Before the fix this request failed validation with `unknown_field`.
+    final entered = await api.expectOk(
+      'POST',
+      '/contests/$_contestId/assignments/${slot1['id']}/scores',
+      status: 201,
+      body: {
+        'client_mutation_id': 'f1-penalty',
+        'base_score_revision': 0,
+        'components': {
+          'time_flown': 500,
+          'cumulative_penalty': 30,
+          'landing': 'points_50',
+        },
+      },
+    );
+    // The cumulative penalty is applied at round level, not in the flight's
+    // raw score.
+    expect((entered['calculated']! as Map)['raw_score'], 550);
+
+    // The same flight entered without the penalty is the control.
+    await api.expectOk(
+      'POST',
+      '/contests/$_contestId/assignments/${slot2['id']}/scores',
+      status: 201,
+      body: {
+        'client_mutation_id': 'f1-control',
+        'base_score_revision': 0,
+        'components': {'time_flown': 500, 'landing': 'points_50'},
+      },
+    );
+
+    final results = await api.expectOk(
+      'POST',
+      '/contests/$_contestId/results/recalculation',
+    );
+    final standings = (results['standings']! as List)
+        .cast<Map<String, Object?>>();
+    final byPilot = {for (final s in standings) s['contest_participation_id']: s};
+    final penalized = byPilot[_participationId(1)]!;
+    final control = byPilot[_participationId(2)]!;
+    // The same raw flight; 30 points lower after the penalty.
+    expect(penalized['raw_total'], control['raw_total']);
+    expect(penalized['penalty_total'], 30);
+    expect(control['penalty_total'], 0);
+    expect(
+      (control['overall_score']! as num) - (penalized['overall_score']! as num),
+      closeTo(30, 1e-9),
+    );
+  });
+
+  test('a late landing carries its fixed penalty in the breakdown and '
+      'publication', () async {
+    final round3 = rounds[2];
+    final slot = assignments.singleWhere(
+      (a) =>
+          a['scheduled_round_id'] == round3['id'] &&
+          a['contest_participation_id'] == _participationId(1),
+    );
+    final entered = await api.expectOk(
+      'POST',
+      '/contests/$_contestId/assignments/${slot['id']}/scores',
+      status: 201,
+      body: {
+        'client_mutation_id': 'f2-late',
+        'base_score_revision': 0,
+        'components': {
+          'time_flown': 595,
+          'late_landing': true,
+          'landing': 'points_50',
+        },
+      },
+    );
+    final calculated = entered['calculated']! as Map;
+    expect(calculated['late_penalty'], 30);
+    expect(calculated['flight_penalty'], 0);
+    expect(calculated['landing_bonus'], 0);
+    expect(calculated['raw_score'], 565);
+
+    // Recalculate and publish: the stored and public breakdown now explains
+    // the raw total (595 flight points, 0 landing, 30 late penalty).
+    await api.expectOk('POST', '/contests/$_contestId/results/recalculation');
+    final contest = await api.expectOk('GET', '/contests/$_contestId');
+    final published = await api.expectOk(
+      'POST',
+      '/contests/$_contestId/publication',
+      status: 201,
+      body: {
+        'client_mutation_id': 'f2-publish',
+        'source_contest_revision': contest['revision'],
+      },
+    );
+    final publicationId = published['publication_id']! as String;
+    final projection =
+        (await api.publicGet('/publications/$publicationId')).body;
+    final scores = (projection['scores']! as List).cast<Map<String, Object?>>();
+    final late = scores
+        .where((s) => (s['raw_components']! as Map)['time_flown'] == 595)
+        .single;
+    expect(late['penalty_points'], 30);
+    expect(late['raw_points'], 565);
+    expect(late['landing_points'], 0);
+  });
+
+  test('a late landing awards no landing points in the group result',
+      () async {
+    final round3 = rounds[2];
+    final mySlot = assignments.singleWhere(
+      (a) =>
+          a['scheduled_round_id'] == round3['id'] &&
+          a['contest_participation_id'] == _participationId(1),
+    );
+    // A normally landed flight in the same group is the control.
+    final mateSlot = assignments.firstWhere(
+      (a) =>
+          a['scheduled_round_id'] == round3['id'] &&
+          a['group'] == mySlot['group'] &&
+          a['contest_participation_id'] != _participationId(1),
+    );
+    await api.expectOk(
+      'POST',
+      '/contests/$_contestId/assignments/${mySlot['id']}/scores',
+      status: 201,
+      body: {
+        'client_mutation_id': 'f4-late',
+        'base_score_revision': 0,
+        'components': {
+          'time_flown': 595,
+          'late_landing': true,
+          'landing': 'points_50',
+        },
+      },
+    );
+    await api.expectOk(
+      'POST',
+      '/contests/$_contestId/assignments/${mateSlot['id']}/scores',
+      status: 201,
+      body: {
+        'client_mutation_id': 'f4-control',
+        'base_score_revision': 0,
+        'components': {'time_flown': 500, 'landing': 'points_50'},
+      },
+    );
+    await api.expectOk('POST', '/contests/$_contestId/results/recalculation');
+
+    final token = await sessionFor(1);
+    final (status, body) = await call('/rounds/3/group-results', token: token);
+    expect(status, 200, reason: '$body');
+    final rows = (body['rows']! as List).cast<Map<String, Object?>>();
+    final late = rows.singleWhere((r) => r['is_you'] == true);
+    expect(late['landing_points'], 0);
+    expect(late['raw_score'], 565);
+    // The normally landed flight still shows its landing-table points.
+    final control = rows.singleWhere(
+      (r) => r['is_you'] != true && r['landing_points'] == 50,
+    );
+    expect(control['landing_points'], 50);
+  });
 }

@@ -223,20 +223,24 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
   );
   final bool allowsRestart;
   final int fractionalSeconds;
+  final num? timeMaxExclusive;
   if (profile is AlesProfile) {
     // ALES has no motor-restart option: a restart is always allowed.
     final options = profile.options(revision.config.discipline);
     allowsRestart = true;
     fractionalSeconds = options.targetTime.timeDecimals;
+    timeMaxExclusive = null;
   } else if (profile is F3jProfile) {
     // F3J has no motor-restart option: a restart is never allowed.
     final options = profile.options(revision.config.discipline);
     allowsRestart = false;
     fractionalSeconds = options.duration.timeDecimals;
+    timeMaxExclusive = options.duration.workingTimeSeconds;
   } else {
     final options = (profile as F5jProfile).options(revision.config.discipline);
     allowsRestart = options.motorRestartMode != F5jMotorRestartMode.notAllowed;
     fractionalSeconds = options.duration.timeDecimals;
+    timeMaxExclusive = null;
   }
   final table = revision.landingTableId == null
       ? null
@@ -283,7 +287,11 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
         if (field.acceptedInSubmission &&
             field.id != 'cumulative_penalty' &&
             (allowsRestart || field.id != 'motor_restart'))
-          _field(field, fractionalSeconds: fractionalSeconds),
+           _field(
+             field,
+             fractionalSeconds: fractionalSeconds,
+             timeMaxExclusive: timeMaxExclusive,
+           ),
     ],
     landingTable: [
       for (final result in table?.results ?? const <LandingResult>[])
@@ -350,6 +358,7 @@ Future<ParticipantScoreDto?> _submittedScore(
 ScoreFieldDto _field(
   ScoringFieldDefinition field, {
   required int fractionalSeconds,
+  num? timeMaxExclusive,
 }) => ScoreFieldDto(
   key: field.id,
   label: field.label,
@@ -367,6 +376,7 @@ ScoreFieldDto _field(
       : field.precision,
   min: field.min,
   max: field.max,
+  maxExclusive: field.type == ScoreFieldType.time ? timeMaxExclusive : null,
 );
 
 ParticipantAccessDto _accessOf(ParticipantAccess access) {

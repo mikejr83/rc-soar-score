@@ -7,34 +7,44 @@ part of 'participant_entry_dto.dart';
 // **************************************************************************
 
 ScoreFieldDto _$ScoreFieldDtoFromJson(Map<String, dynamic> json) =>
-    $checkedCreate('ScoreFieldDto', json, ($checkedConvert) {
-      final val = ScoreFieldDto(
-        key: $checkedConvert('key', (v) => v as String),
-        label: $checkedConvert('label', (v) => v as String),
-        type: $checkedConvert('type', (v) => v as String),
-        required: $checkedConvert('required', (v) => v as bool),
-        unit: $checkedConvert('unit', (v) => v as String?),
-        precision: $checkedConvert('precision', (v) => (v as num?)?.toInt()),
-        min: $checkedConvert('min', (v) => v as num?),
-        max: $checkedConvert('max', (v) => v as num?),
-        options: $checkedConvert(
-          'options',
-          (v) =>
-              (v as List<dynamic>?)
-                  ?.map(
-                    (e) =>
-                        ScoreFieldOptionDto.fromJson(e as Map<String, dynamic>),
-                  )
-                  .toList() ??
-              const [],
-        ),
-        dependsOn: $checkedConvert(
-          'depends_on',
-          (v) => v as Map<String, dynamic>? ?? const {},
-        ),
-      );
-      return val;
-    }, fieldKeyMap: const {'dependsOn': 'depends_on'});
+    $checkedCreate(
+      'ScoreFieldDto',
+      json,
+      ($checkedConvert) {
+        final val = ScoreFieldDto(
+          key: $checkedConvert('key', (v) => v as String),
+          label: $checkedConvert('label', (v) => v as String),
+          type: $checkedConvert('type', (v) => v as String),
+          required: $checkedConvert('required', (v) => v as bool),
+          unit: $checkedConvert('unit', (v) => v as String?),
+          precision: $checkedConvert('precision', (v) => (v as num?)?.toInt()),
+          min: $checkedConvert('min', (v) => v as num?),
+          max: $checkedConvert('max', (v) => v as num?),
+          maxExclusive: $checkedConvert('max_exclusive', (v) => v as num?),
+          options: $checkedConvert(
+            'options',
+            (v) =>
+                (v as List<dynamic>?)
+                    ?.map(
+                      (e) => ScoreFieldOptionDto.fromJson(
+                        e as Map<String, dynamic>,
+                      ),
+                    )
+                    .toList() ??
+                const [],
+          ),
+          dependsOn: $checkedConvert(
+            'depends_on',
+            (v) => v as Map<String, dynamic>? ?? const {},
+          ),
+        );
+        return val;
+      },
+      fieldKeyMap: const {
+        'maxExclusive': 'max_exclusive',
+        'dependsOn': 'depends_on',
+      },
+    );
 
 Map<String, dynamic> _$ScoreFieldDtoToJson(ScoreFieldDto instance) =>
     <String, dynamic>{
@@ -46,6 +56,7 @@ Map<String, dynamic> _$ScoreFieldDtoToJson(ScoreFieldDto instance) =>
       'precision': instance.precision,
       'min': instance.min,
       'max': instance.max,
+      'max_exclusive': instance.maxExclusive,
       'options': instance.options,
       'depends_on': instance.dependsOn,
     };
