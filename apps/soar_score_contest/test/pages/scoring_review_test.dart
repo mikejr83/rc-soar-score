@@ -234,6 +234,24 @@ void main() {
     );
   });
 
+  testWidgets('a review the service lists as current can be decided again', (
+    tester,
+  ) async {
+    final server = _server()
+      ..reviewDecisionStatus = 409
+      ..reviewDecisionCode = 'review_stale';
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    // The re-read answers the request as current (stale false).
+    await tester.tap(_key('review-approve'));
+    await tester.pumpAndSettle();
+
+    expect(_key('review-approve'), findsOneWidget);
+    expect(_key('review-supersede'), findsNothing);
+    expect(_key('review-error'), findsNothing);
+  });
+
   testWidgets('a replacement request is not closed from the old dialog', (
     tester,
   ) async {
@@ -312,6 +330,7 @@ void main() {
       ..reviewDecisionCode = 'review_stale';
     await pumpScoringPage(tester, server, round: 1, group: 1);
     await _openDialog(tester);
+    server.openReviews![0] = _review(1, stale: true);
 
     await tester.tap(_key('review-approve'));
     await tester.pumpAndSettle();

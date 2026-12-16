@@ -168,8 +168,10 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
       _busy = false;
       _reloadNeeded = false;
       _review = fresh;
-      _staleNow = true;
-      _error = words.reviewNowStale;
+      // The service decides: a request it now lists as current can be
+      // approved or rejected again, with the values it just sent.
+      _staleNow = fresh.stale;
+      _error = fresh.stale ? words.reviewNowStale : null;
     });
   }
 
