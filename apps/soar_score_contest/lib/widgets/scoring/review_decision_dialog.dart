@@ -79,13 +79,14 @@ class ReviewDecisionDialog extends StatefulWidget {
 
 class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
   final _message = TextEditingController();
+  late DirectorReviewDto _review = widget.review;
   bool _busy = false;
   String? _error;
 
   /// The service said the score moved while the dialog was open.
   bool _staleNow = false;
 
-  bool get _stale => widget.review.stale || _staleNow;
+  bool get _stale => _review.stale || _staleNow;
 
   @override
   void dispose() {
@@ -100,7 +101,7 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
       _error = null;
     });
     final result = await widget.controller.decide(
-      widget.review,
+      _review,
       decision,
       message: _message.text,
     );
@@ -113,8 +114,22 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
           publicUpdatePending: widget.controller.publicUpdateWarning != null,
         ));
       case ReviewDecisionStatus.stale:
+        // Read the review again so the dialog shows the score that closing
+        // the request will keep, not the one it was opened on.
+        await widget.controller.load();
+        if (!mounted) return;
+        final fresh = widget.controller.reviewFor(_review.assignmentId);
+        if (fresh == null) {
+          Navigator.of(context).pop((
+            decision: decision,
+            result: ReviewDecisionStatus.notOpen,
+            publicUpdatePending: false,
+          ));
+          return;
+        }
         setState(() {
           _busy = false;
+          _review = fresh;
           _staleNow = true;
           _error = words.reviewNowStale;
         });
@@ -137,7 +152,7 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
   Widget build(BuildContext context) {
     final words = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final review = widget.review;
+    final review = _review;
     final time = DirectorTime.of(context);
     final requestedAt = time(review.requestedAt);
     final proposed = ScoreComponentsText.describe(
@@ -152,154 +167,159 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
           );
     final message = review.message?.trim();
     final canDecide = !_busy && !widget.locked;
-    return AlertDialog(
-      key: const ValueKey('review-dialog'),
-      title: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(words.reviewDialogTitle(widget.pilotName)),
-          Text(
-            words.reviewDialogWhere(review.round, widget.groupName),
-            style: theme.textTheme.bodyMedium,
-          ),
-        ],
-      ),
-      content: SizedBox(
-        width: 480,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                review.requestedBy == 'helper'
-                    ? words.reviewRequestedByHelper(requestedAt)
-                    : words.reviewRequestedByPilot(requestedAt),
-                key: const ValueKey('review-requested-by'),
-                style: theme.textTheme.bodySmall,
-              ),
-              const SizedBox(height: 12),
-              _labelled(
-                theme,
-                words.reviewCurrentLabel,
-                current,
-                const ValueKey('review-current'),
-              ),
-              const SizedBox(height: 8),
-              _labelled(
-                theme,
-                words.reviewProposedLabel,
-                proposed,
-                const ValueKey('review-proposed'),
-              ),
-              if (message != null && message.isNotEmpty) ...[
-                const SizedBox(height: 12),
+    // The decision is out while busy: closing then would skip the refresh
+    // that follows it, whatever the service decides.
+    return PopScope(
+      canPop: !_busy,
+      child: AlertDialog(
+        key: const ValueKey('review-dialog'),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(words.reviewDialogTitle(widget.pilotName)),
+            Text(
+              words.reviewDialogWhere(review.round, widget.groupName),
+              style: theme.textTheme.bodyMedium,
+            ),
+          ],
+        ),
+        content: SizedBox(
+          width: 480,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
                 Text(
-                  words.reviewMessageHeading,
-                  style: theme.textTheme.labelMedium,
-                ),
-                Text(
-                  message,
-                  key: const ValueKey('review-participant-message'),
-                ),
-              ],
-              if (_stale) ...[
-                const SizedBox(height: 12),
-                Text(
-                  words.reviewStaleNote,
-                  key: const ValueKey('review-stale-note'),
-                ),
-                Text(
-                  words.reviewBaseRevision(
-                    review.baseScoreRevision,
-                    review.scoreRevision,
-                  ),
-                  key: const ValueKey('review-base-revision'),
+                  review.requestedBy == 'helper'
+                      ? words.reviewRequestedByHelper(requestedAt)
+                      : words.reviewRequestedByPilot(requestedAt),
+                  key: const ValueKey('review-requested-by'),
                   style: theme.textTheme.bodySmall,
                 ),
-              ],
-              if (widget.locked) ...[
                 const SizedBox(height: 12),
-                Text(
-                  words.reviewLockedNote,
-                  key: const ValueKey('review-locked-note'),
-                  style: TextStyle(color: theme.colorScheme.error),
+                _labelled(
+                  theme,
+                  words.reviewCurrentLabel,
+                  current,
+                  const ValueKey('review-current'),
                 ),
-              ],
-              if (widget.retired) ...[
-                const SizedBox(height: 12),
-                Text(
-                  words.reviewRetiredNote,
-                  key: const ValueKey('review-retired-note'),
+                const SizedBox(height: 8),
+                _labelled(
+                  theme,
+                  words.reviewProposedLabel,
+                  proposed,
+                  const ValueKey('review-proposed'),
                 ),
-              ],
-              const SizedBox(height: 16),
-              TextField(
-                key: const ValueKey('review-decision-message'),
-                controller: _message,
-                enabled: !_busy,
-                maxLength: reviewMessageLimit,
-                maxLines: 3,
-                minLines: 1,
-                decoration: InputDecoration(
-                  labelText: words.reviewDecisionMessageLabel,
-                  helperText: words.reviewDecisionMessageHelper,
-                  helperMaxLines: 2,
-                ),
-              ),
-              if (_error case final error?)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(
-                    error,
-                    key: const ValueKey('review-error'),
+                if (message != null && message.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    words.reviewMessageHeading,
+                    style: theme.textTheme.labelMedium,
+                  ),
+                  Text(
+                    message,
+                    key: const ValueKey('review-participant-message'),
+                  ),
+                ],
+                if (_stale) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    words.reviewStaleNote,
+                    key: const ValueKey('review-stale-note'),
+                  ),
+                  Text(
+                    words.reviewBaseRevision(
+                      review.baseScoreRevision,
+                      review.scoreRevision,
+                    ),
+                    key: const ValueKey('review-base-revision'),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+                if (widget.locked) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    words.reviewLockedNote,
+                    key: const ValueKey('review-locked-note'),
                     style: TextStyle(color: theme.colorScheme.error),
                   ),
+                ],
+                if (widget.retired) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    words.reviewRetiredNote,
+                    key: const ValueKey('review-retired-note'),
+                  ),
+                ],
+                const SizedBox(height: 16),
+                TextField(
+                  key: const ValueKey('review-decision-message'),
+                  controller: _message,
+                  enabled: !_busy,
+                  maxLength: reviewMessageLimit,
+                  maxLines: 3,
+                  minLines: 1,
+                  decoration: InputDecoration(
+                    labelText: words.reviewDecisionMessageLabel,
+                    helperText: words.reviewDecisionMessageHelper,
+                    helperMaxLines: 2,
+                  ),
                 ),
-            ],
+                if (_error case final error?)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      error,
+                      key: const ValueKey('review-error'),
+                      style: TextStyle(color: theme.colorScheme.error),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
-      ),
-      actions: [
-        TextButton(
-          key: const ValueKey('review-cancel'),
-          onPressed: _busy ? null : () => Navigator.of(context).pop(),
-          child: Text(words.cancelButton),
-        ),
-        if (_stale)
-          Tooltip(
-            message: words.reviewCloseTooltip,
-            child: FilledButton(
-              key: const ValueKey('review-supersede'),
-              onPressed: canDecide
-                  ? () => _decide(ReviewDecisionOutcome.supersede)
-                  : null,
-              child: Text(words.reviewClose),
-            ),
-          )
-        else ...[
-          Tooltip(
-            message: words.reviewRejectTooltip,
-            child: OutlinedButton(
-              key: const ValueKey('review-reject'),
-              onPressed: canDecide
-                  ? () => _decide(ReviewDecisionOutcome.reject)
-                  : null,
-              child: Text(words.reviewReject),
-            ),
+        actions: [
+          TextButton(
+            key: const ValueKey('review-cancel'),
+            onPressed: _busy ? null : () => Navigator.of(context).pop(),
+            child: Text(words.cancelButton),
           ),
-          Tooltip(
-            message: words.reviewApproveTooltip,
-            child: FilledButton(
-              key: const ValueKey('review-approve'),
-              onPressed: canDecide
-                  ? () => _decide(ReviewDecisionOutcome.approve)
-                  : null,
-              child: Text(words.reviewApprove),
+          if (_stale)
+            Tooltip(
+              message: words.reviewCloseTooltip,
+              child: FilledButton(
+                key: const ValueKey('review-supersede'),
+                onPressed: canDecide
+                    ? () => _decide(ReviewDecisionOutcome.supersede)
+                    : null,
+                child: Text(words.reviewClose),
+              ),
+            )
+          else ...[
+            Tooltip(
+              message: words.reviewRejectTooltip,
+              child: OutlinedButton(
+                key: const ValueKey('review-reject'),
+                onPressed: canDecide
+                    ? () => _decide(ReviewDecisionOutcome.reject)
+                    : null,
+                child: Text(words.reviewReject),
+              ),
             ),
-          ),
+            Tooltip(
+              message: words.reviewApproveTooltip,
+              child: FilledButton(
+                key: const ValueKey('review-approve'),
+                onPressed: canDecide
+                    ? () => _decide(ReviewDecisionOutcome.approve)
+                    : null,
+                child: Text(words.reviewApprove),
+              ),
+            ),
+          ],
         ],
-      ],
+      ),
     );
   }
 

@@ -120,6 +120,12 @@ class ScoringServer {
   /// Answers a decision with this status and [reviewDecisionCode].
   int reviewDecisionStatus = 201;
 
+  /// When set, a decision waits for this before it is answered.
+  Completer<void>? holdReviewDecision;
+
+  /// When set, the next review list read waits for this before it is answered.
+  Completer<void>? holdReviewList;
+
   /// Sent as `public_update_warning` with a successful decision.
   String? reviewPublicUpdateWarning;
   String reviewDecisionCode = 'internal_error';
@@ -1019,6 +1025,9 @@ class ScoringServer {
         }, 409);
       }
       if (request.method == 'GET') {
+        final hold = holdReviewList;
+        holdReviewList = null;
+        if (hold != null) await hold.future;
         return _json(
           DirectorReviewsDto(
             contestId: matrixServer.contest.id,
@@ -1029,6 +1038,7 @@ class ScoringServer {
       if (request.method == 'POST' && path.endsWith('/decision')) {
         final body = jsonDecode(request.body) as Map<String, dynamic>;
         reviewDecisions.add({'path': path, ...body});
+        await holdReviewDecision?.future;
         if (reviewDecisionStatus >= 400) {
           return _json({
             'error': {'code': reviewDecisionCode, 'message': 'Refused.'},
@@ -1042,7 +1052,11 @@ class ScoringServer {
         _reviewOverScore.remove(review.assignmentId);
         if (outcome == 'approve') {
           _submitted.remove(review.assignmentId);
-          seedScore(review.assignmentId, review.proposedComponents);
+          seedCorrection(
+            review.assignmentId,
+            review.proposedComponents,
+            'review approved',
+          );
         }
         return _json(
           DecideReviewResponse(

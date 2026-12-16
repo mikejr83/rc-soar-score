@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:soar_score_api/soar_score_api.dart';
@@ -86,6 +88,25 @@ void main() {
       expect(controller.open, isEmpty);
     },
   );
+
+  test('a load asked for during a read waits for that read', () async {
+    final server = ScoringServer()..openReviews = [_review(1)];
+    final controller = _controller(server);
+    final hold = Completer<void>();
+    server.holdReviewList = hold;
+
+    final first = controller.load();
+    var secondDone = false;
+    final second = controller.load().then((_) => secondDone = true);
+    await Future<void>.delayed(Duration.zero);
+    expect(secondDone, isFalse);
+    expect(controller.open, isEmpty);
+
+    hold.complete();
+    await first;
+    await second;
+    expect(controller.open, hasLength(1));
+  });
 
   test('the public update warning of a decision is kept', () async {
     final server = ScoringServer()

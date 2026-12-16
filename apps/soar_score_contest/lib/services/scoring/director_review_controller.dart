@@ -56,7 +56,7 @@ class DirectorReviewController extends ChangeNotifier {
   /// list them as open, so every read leaves them out.
   final Set<Id> _decided = {};
   bool _disposed = false;
-  bool _reading = false;
+  Future<void>? _loop;
   bool _readAgain = false;
 
   /// The open review of the slot of [assignmentId], or null.
@@ -76,20 +76,26 @@ class DirectorReviewController extends ChangeNotifier {
 
   /// Reads the open reviews. One read at a time; a request that comes in
   /// meanwhile asks for one more read after it, so an older answer never lands
-  /// last.
-  Future<void> load() async {
-    if (_reading) {
+  /// last. The returned future completes when the read in flight and the one
+  /// it was asked to repeat are done, so a caller that checks the list after
+  /// it sees an answer, not the empty list of a read still out.
+  Future<void> load() {
+    final running = _loop;
+    if (running != null) {
       _readAgain = true;
-      return;
+      return running;
     }
-    _reading = true;
+    return _loop = _readUntilCurrent();
+  }
+
+  Future<void> _readUntilCurrent() async {
     try {
       do {
         _readAgain = false;
         await _readOnce();
       } while (_readAgain && !_disposed);
     } finally {
-      _reading = false;
+      _loop = null;
     }
   }
 

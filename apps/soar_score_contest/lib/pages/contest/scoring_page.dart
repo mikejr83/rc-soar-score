@@ -584,7 +584,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     final words = AppLocalizations.of(context);
     if (review == null) {
       // Decided or closed meanwhile: the rows catch up with the service.
-      unawaited(c.refresh());
+      unawaited(c.refreshAfterSync());
       _snack(
         reviews.loadFailure == null
             ? words.reviewNoLongerOpen
@@ -609,7 +609,10 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     if (outcome == null || !mounted) return;
     // The official score and the standings moved; the list too.
     unawaited(reviews.load());
-    await c.refresh();
+    // Not a plain refresh: a row whose edits were typed over the score
+    // that was just replaced is marked stale for the director to resolve,
+    // instead of Save writing the old values back.
+    await c.refreshAfterSync();
     if (!mounted) return;
     final done = AppLocalizations.of(context);
     final said = switch ((outcome.result, outcome.decision)) {
