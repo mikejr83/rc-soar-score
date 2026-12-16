@@ -81,6 +81,9 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
   final _message = TextEditingController();
   late DirectorReviewDto _review = widget.review;
   bool _busy = false;
+
+  /// A stale answer arrived and the review could not be read again.
+  bool _reloadNeeded = false;
   String? _error;
 
   /// The service said the score moved while the dialog was open.
@@ -114,25 +117,7 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
           publicUpdatePending: widget.controller.publicUpdateWarning != null,
         ));
       case ReviewDecisionStatus.stale:
-        // Read the review again so the dialog shows the score that closing
-        // the request will keep, not the one it was opened on.
-        await widget.controller.load();
-        if (!mounted) return;
-        final fresh = widget.controller.reviewFor(_review.assignmentId);
-        if (fresh == null) {
-          Navigator.of(context).pop((
-            decision: decision,
-            result: ReviewDecisionStatus.notOpen,
-            publicUpdatePending: false,
-          ));
-          return;
-        }
-        setState(() {
-          _busy = false;
-          _review = fresh;
-          _staleNow = true;
-          _error = words.reviewNowStale;
-        });
+        await _reloadAfterStale(decision);
       case ReviewDecisionStatus.hostedOnly:
         setState(() {
           _busy = false;
@@ -146,6 +131,46 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
               words.reviewLoadFailed;
         });
     }
+  }
+
+  /// The service said the score moved. Read the review again so the dialog
+  /// shows the score that closing the request will keep. Close request stays
+  /// off until that read succeeds, and a replacement request (another id) is
+  /// never closed from here: the original is treated as closed, so the
+  /// replacement can be opened and decided on its own.
+  Future<void> _reloadAfterStale(ReviewDecisionOutcome decision) async {
+    final words = AppLocalizations.of(context);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    await widget.controller.load();
+    if (!mounted) return;
+    if (widget.controller.loadFailure != null) {
+      setState(() {
+        _busy = false;
+        _reloadNeeded = true;
+        _staleNow = true;
+        _error = words.reviewLoadFailed;
+      });
+      return;
+    }
+    final fresh = widget.controller.reviewFor(_review.assignmentId);
+    if (fresh == null || fresh.id != widget.review.id) {
+      Navigator.of(context).pop((
+        decision: decision,
+        result: ReviewDecisionStatus.notOpen,
+        publicUpdatePending: false,
+      ));
+      return;
+    }
+    setState(() {
+      _busy = false;
+      _reloadNeeded = false;
+      _review = fresh;
+      _staleNow = true;
+      _error = words.reviewNowStale;
+    });
   }
 
   @override
@@ -285,12 +310,20 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
             onPressed: _busy ? null : () => Navigator.of(context).pop(),
             child: Text(words.cancelButton),
           ),
+          if (_reloadNeeded)
+            TextButton(
+              key: const ValueKey('review-reload'),
+              onPressed: _busy
+                  ? null
+                  : () => _reloadAfterStale(ReviewDecisionOutcome.supersede),
+              child: Text(words.scoreRefresh),
+            ),
           if (_stale)
             Tooltip(
               message: words.reviewCloseTooltip,
               child: FilledButton(
                 key: const ValueKey('review-supersede'),
-                onPressed: canDecide
+                onPressed: canDecide && !_reloadNeeded
                     ? () => _decide(ReviewDecisionOutcome.supersede)
                     : null,
                 child: Text(words.reviewClose),

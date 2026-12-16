@@ -23,8 +23,9 @@ DirectorReviewDto _review(
   bool stale = false,
   String? message = 'My timer read longer.',
   String requestedBy = 'pilot',
+  int? idNumber,
 }) => DirectorReviewDto(
-  id: _id(pilot),
+  id: _id(idNumber ?? pilot),
   assignmentId: scoringAssignmentId(1, pilot),
   round: 1,
   group: 1,
@@ -186,6 +187,71 @@ void main() {
       tester.widget<Text>(_key('review-base-revision')).data,
       _l10n.reviewBaseRevision(1, 3),
     );
+  });
+
+  testWidgets('Close request stays off until the stale review is read again', (
+    tester,
+  ) async {
+    final server = _server()
+      ..reviewDecisionStatus = 409
+      ..reviewDecisionCode = 'review_stale';
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    server.failNextReads = 1;
+    await tester.tap(_key('review-approve'));
+    await tester.pumpAndSettle();
+
+    expect(find.text(_l10n.reviewLoadFailed), findsOneWidget);
+    expect(
+      tester.widget<FilledButton>(_key('review-supersede')).onPressed,
+      isNull,
+    );
+
+    server.openReviews![0] = DirectorReviewDto(
+      id: _id(1),
+      assignmentId: scoringAssignmentId(1, 1),
+      round: 1,
+      group: 1,
+      flight: 1,
+      pilotNumber: 1,
+      requestedBy: 'pilot',
+      requestedAt: DateTime.utc(2026, 10, 17, 15, 30),
+      proposedComponents: _proposed,
+      currentComponents: const {'time_flown': 570, 'launch_height': 120},
+      scoreRevision: 3,
+      baseScoreRevision: 1,
+      stale: true,
+    );
+    await tester.tap(_key('review-reload'));
+    await tester.pumpAndSettle();
+
+    expect(_key('review-reload'), findsNothing);
+    expect(tester.widget<Text>(_key('review-current')).data, contains('9:30'));
+    expect(
+      tester.widget<FilledButton>(_key('review-supersede')).onPressed,
+      isNotNull,
+    );
+  });
+
+  testWidgets('a replacement request is not closed from the old dialog', (
+    tester,
+  ) async {
+    final server = _server();
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    // Another director closed the request and the pilot filed a new one.
+    server.openReviews![0] = _review(1, idNumber: 9);
+    server
+      ..reviewDecisionStatus = 409
+      ..reviewDecisionCode = 'review_stale';
+    await tester.tap(_key('review-approve'));
+    await tester.pumpAndSettle();
+
+    expect(_key('review-dialog'), findsNothing);
+    expect(find.text(_l10n.reviewAlreadyDecided), findsOneWidget);
+    expect(server.reviewDecisions, hasLength(1));
   });
 
   testWidgets('a failed public update is said after the decision', (
