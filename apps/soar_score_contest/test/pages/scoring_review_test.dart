@@ -272,6 +272,101 @@ void main() {
     expect(server.reviewDecisions, hasLength(1));
   });
 
+  testWidgets('two taps on the chip while the list is read open one dialog', (
+    tester,
+  ) async {
+    final first = scoringAssignmentId(1, 1);
+    final server = _server()..holdReviewList = Completer<void>();
+    final release = server.holdReviewList!;
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+
+    final chip = _key('score-indicator-review-open-${first.value}');
+    await tester.tap(chip);
+    await tester.pump();
+    await tester.tap(chip, warnIfMissed: false);
+    await tester.pump();
+    release.complete();
+    await tester.pumpAndSettle();
+
+    expect(
+      find.byKey(const ValueKey('review-dialog'), skipOffstage: false),
+      findsOneWidget,
+    );
+
+    await tester.tap(_key('review-approve'));
+    await tester.pumpAndSettle();
+
+    expect(server.reviewDecisions, hasLength(1));
+    expect(
+      find.byKey(const ValueKey('review-dialog'), skipOffstage: false),
+      findsNothing,
+    );
+  });
+
+  testWidgets('a failed read and a cancelled dialog leave the chip usable', (
+    tester,
+  ) async {
+    final first = scoringAssignmentId(1, 1);
+    // The first read fails, so the cache is empty when the chip is tapped.
+    final server = _server()..openReviews = null;
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+    expect(_key('review-dialog'), findsNothing);
+
+    server.openReviews = [_review(1)];
+    await _openDialog(tester);
+    expect(_key('review-dialog'), findsOneWidget);
+    await tester.tap(_key('review-cancel'));
+    await tester.pumpAndSettle();
+    expect(_key('review-dialog'), findsNothing);
+
+    await tester.tap(_key('score-indicator-review-open-${first.value}'));
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('review-dialog'), skipOffstage: false),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('the dialog names the ALES overflight zero on the flagged side', (
+    tester,
+  ) async {
+    const reason = 'Overflight by more than one minute (zero score)';
+    for (final flaggedProposed in [true, false]) {
+      final flagged = {'time_flown': 661, 'overflight_gt_one_min': true};
+      const plain = {'time_flown': 600};
+      final review = DirectorReviewDto(
+        id: _id(1),
+        assignmentId: scoringAssignmentId(1, 1),
+        round: 1,
+        group: 1,
+        flight: 1,
+        pilotNumber: 1,
+        requestedBy: 'pilot',
+        requestedAt: DateTime.utc(2026, 10, 17, 15, 30),
+        proposedComponents: flaggedProposed ? flagged : plain,
+        currentComponents: flaggedProposed ? plain : flagged,
+        scoreRevision: 1,
+        baseScoreRevision: 1,
+        stale: false,
+      );
+      final server = _server(review: review);
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _openDialog(tester);
+
+      expect(
+        tester.widget<Text>(_key('review-proposed')).data!.contains(reason),
+        flaggedProposed,
+      );
+      expect(
+        tester.widget<Text>(_key('review-current')).data!.contains(reason),
+        !flaggedProposed,
+      );
+      await tester.tap(_key('review-cancel'));
+      await tester.pumpAndSettle();
+    }
+  });
+
   testWidgets('a failed public update is said after the decision', (
     tester,
   ) async {

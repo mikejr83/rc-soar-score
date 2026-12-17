@@ -572,6 +572,20 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
   /// [row]. The list is read again first when it does not hold the request
   /// yet (it may have been made since the page loaded).
   Future<void> _openReview(ScoringRow row) async {
+    // One at a time: a second tap while the list is read, or while the dialog
+    // is up, would push a second dialog for a request the first decides.
+    if (_reviewOpen) return;
+    _reviewOpen = true;
+    try {
+      await _openReviewOnce(row);
+    } finally {
+      _reviewOpen = false;
+    }
+  }
+
+  bool _reviewOpen = false;
+
+  Future<void> _openReviewOnce(ScoringRow row) async {
     final c = _controller;
     final reviews = _reviews;
     if (c == null || reviews == null || c.data == null) return;
