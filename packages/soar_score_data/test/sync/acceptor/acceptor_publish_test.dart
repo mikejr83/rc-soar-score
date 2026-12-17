@@ -781,6 +781,73 @@ void _tests(Backend backend) {
       expect((await currentProjection()).id, current);
     });
 
+    Future<void> stageHostedTitle(String name) async {
+      final hosted = (await harness.serverRepository.contestRepository.findById(
+        contestId,
+      ))!;
+      await ContestsService(harness.serverRepository).updateContest(
+        contestId,
+        ContestDetails(
+          name: name,
+          host: hosted.host,
+          city: hosted.city,
+          startDateTime: hosted.startDateTime,
+          endDateTime: hosted.endDateTime,
+        ),
+        baseRevision: hosted.revision,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'hosted-${_mutations++}',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 15),
+          actorId: harness.account,
+        ),
+      );
+    }
+
+    Future<Object?> publicTitle() async =>
+        (await currentProjection()).contestIdentity['name'];
+
+    test('a staged hosted title stays out of an exact replay and of a '
+        'leftover marker\'s recovery', () async {
+      await open(core.PublicUpdateMode.automatic);
+      await _saveConfig(
+        harness,
+        contestId,
+        base: await publishedConfigRevision(),
+        options: {
+          'public_update_mode': core.PublicUpdateMode.automatic.json,
+          'drop_after_rounds': [1],
+        },
+      );
+      // The configuration is accepted earlier, its acknowledgment lost.
+      await harness.exchange(scope, mutations: await harness.outbox(scope));
+      final sent = await enter(rounds[0].take(1));
+      await harness.exchange(scope, mutations: sent);
+      final title = await publicTitle();
+      final current = (await currentProjection()).id;
+      final revision = await projectionRevision();
+
+      await stageHostedTitle('Staged Hosted Title');
+      await harness.exchange(scope, mutations: sent);
+
+      expect(
+        (await harness.serverRepository.contestRepository.findById(contestId))!
+            .name,
+        'Staged Hosted Title',
+      );
+      expect(await publicTitle(), title);
+      expect((await currentProjection()).id, current);
+      expect(await projectionRevision(), revision);
+
+      // A marker left by a failed cleanup does not expose it either.
+      await PublicationPendingStore(harness.server.db)
+          .markForAssignment(rounds[0].first, DateTime.utc(2026, 10, 15));
+      await harness.exchange(scope, mutations: sent);
+      expect(await publicTitle(), title);
+      expect((await currentProjection()).id, current);
+      expect(await pending(), isEmpty);
+    });
+
     test('hiding results reaches the publication when the first publishes '
         'failed and the exchange is replayed', () async {
       await open(core.PublicUpdateMode.automatic);
@@ -818,6 +885,34 @@ void _tests(Backend backend) {
       await harness.exchange(scope, mutations: sent);
       expect(await projectionRevision(), revision);
       expect(await hiddenThrough(), isNotNull);
+
+      // Showing the results again, with the same two failures first.
+      final hidden = (await harness.clientRepository.contestRepository.findById(
+        contestId,
+      ))!;
+      await ContestsService(harness.clientRepository).applyAction(
+        contestId,
+        core.ContestAction.showResults,
+        baseRevision: hidden.revision,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'show-${_mutations++}',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 16),
+          actorId: harness.account,
+        ),
+      );
+      final showSent = await harness.outbox(scope);
+      failing.failures = 2;
+      await harness.exchange(scope, mutations: showSent);
+      expect(await hiddenThrough(), isNotNull);
+
+      await harness.exchange(scope, mutations: showSent);
+      expect(await hiddenThrough(), isNull);
+      final shown = await projectionRevision();
+
+      await harness.exchange(scope, mutations: showSent);
+      expect(await projectionRevision(), shown);
+      expect(await hiddenThrough(), isNull);
     });
 
     test('a round RoundCompletion withholds stays pending', () async {
@@ -924,6 +1019,7 @@ class _FailingService extends PublicationService {
     required String clientMutationId,
     HoldBack? holdBack,
     bool skipIfUnchanged = false,
+    bool compareContestIdentity = false,
   }) {
     if (_owner.failures > 0) {
       _owner.failures--;
@@ -933,6 +1029,7 @@ class _FailingService extends PublicationService {
       contestId,
       clientMutationId: clientMutationId,
       skipIfUnchanged: skipIfUnchanged,
+      compareContestIdentity: compareContestIdentity,
       holdBack: holdBack,
     );
   }

@@ -381,6 +381,7 @@ class PublicUpdateService {
     required Set<String> entityTypes,
     Set<Id> assignmentIds = const {},
     bool? publicContestChanged = false,
+    List<Map<String, Object?>> replayedContests = const [],
     required String exchangeMutationId,
   }) async {
     // A Contest write counts only when it changed what the public site
@@ -393,7 +394,8 @@ class PublicUpdateService {
     // A retry has no before and after of its own: the contest counts when it
     // differs from the projection that is public now.
     final contestPublic =
-        publicContestChanged ?? await _contestDiffersFromProjection(identity);
+        publicContestChanged ??
+        await _contestDiffersFromProjection(identity, replayedContests);
     if (!contestPublic) changed.remove('Contest');
     if (changed.isEmpty) return null;
     final mode = await _modeOf(contestId);
@@ -439,6 +441,7 @@ class PublicUpdateService {
                 clientMutationId: 'auto-sync-$exchangeMutationId',
                 holdBack: (latest) => _heldBackRounds(contestId, latest, mode),
                 skipIfUnchanged: publicContestChanged == null,
+                compareContestIdentity: changed.contains('Contest'),
               ) ??
               scorePublish;
         } on ContestStateError {
@@ -491,14 +494,35 @@ class PublicUpdateService {
   /// what the public site shows: its details, how much of the results are
   /// hidden, or becoming Completed. Used by a retried exchange, which cannot
   /// compare the write it replays.
+  ///
+  /// The replayed `Contest` writes in [replayed] are what is judged when the
+  /// retry knows them (a hosted edit staged since is not theirs); with none,
+  /// the live contest.
   Future<bool> _contestDiffersFromProjection(
     PublicationIdentity identity,
+    List<Map<String, Object?>> replayed,
   ) async {
     final contestId = identity.contestId;
     if (contestId == null) return false;
-    final contest = await repository.contestRepository.findById(contestId);
     final currentId = identity.currentProjectionId;
-    if (contest == null || currentId == null) return false;
+    if (currentId == null) return false;
+    final contests = replayed.isEmpty
+        ? [await repository.contestRepository.findById(contestId)]
+        : [for (final json in replayed) Contest.fromJson(json)];
+    for (final contest in contests) {
+      if (contest != null &&
+          await _contestDiffers(identity, contest, currentId)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  Future<bool> _contestDiffers(
+    PublicationIdentity identity,
+    Contest contest,
+    Id currentId,
+  ) async {
     final published = await repository.publicationProjectionRepository.findById(
       currentId,
     );

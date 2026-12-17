@@ -574,6 +574,9 @@ class SyncAcceptorService {
         assignmentIds: await _assignmentsOf(accepted),
         // Null for a retry, which works it out from the contest itself.
         publicContestChanged: fresh.isNotEmpty ? publicContestChanged : null,
+        replayedContests: fresh.isNotEmpty
+            ? const []
+            : _contestPayloads(accepted),
         exchangeMutationId: accepted.last.clientMutationId,
       );
     } on Object catch (error, stackTrace) {
@@ -584,6 +587,23 @@ class SyncAcceptorService {
         stackTrace,
       );
     }
+  }
+
+  /// The `Contest` rows [accepted] wrote, as the retry of an exchange judges
+  /// them against the public projection (not against the live contest, which
+  /// may carry an edit nobody published).
+  List<Map<String, Object?>> _contestPayloads(List<SyncMutation> accepted) {
+    final payloads = <Map<String, Object?>>[];
+    for (final m in accepted) {
+      if (m.entityType != 'Contest') continue;
+      try {
+        final payload = MutationPayload.parse(m.payload);
+        if (!payload.isDelete) payloads.add(payload.entity);
+      } on FormatException {
+        continue; // an accepted mutation is well formed; be defensive anyway
+      }
+    }
+    return payloads;
   }
 
   /// The matrix assignments the score changes of [accepted] belong to: a

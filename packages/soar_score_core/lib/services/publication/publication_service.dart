@@ -218,6 +218,7 @@ class PublicationService {
     required String clientMutationId,
     HoldBack? holdBack,
     bool skipIfUnchanged = false,
+    bool compareContestIdentity = false,
   }) async {
     final contest = await _requireContest(contestId);
     final existing = await repository.publicationIdentityRepository
@@ -257,6 +258,7 @@ class PublicationService {
       refuse: refuse,
       holdBack: holdBack,
       skipIfUnchanged: skipIfUnchanged,
+      compareContestIdentity: compareContestIdentity,
     );
   }
 
@@ -274,6 +276,7 @@ class PublicationService {
     required Future<Never> Function(Object error, String code) refuse,
     HoldBack? holdBack,
     bool skipIfUnchanged = false,
+    bool compareContestIdentity = false,
   }) async {
     final publicationId = existing?.id ?? _newId();
     final latest = existing == null
@@ -327,7 +330,11 @@ class PublicationService {
         existing.resultsHiddenThroughRound ==
             contest.resultsHiddenThroughRound &&
         existing.resultsHiddenAt == contest.resultsHiddenAt &&
-        _samePublicContent(latest, built.projection)) {
+        _samePublicContent(
+          latest,
+          built.projection,
+          withContestIdentity: compareContestIdentity,
+        )) {
       // What the public site shows is already stored (a retry of a change
       // that was published): no duplicate revision (#1193).
       await _clearPending(contest.id, pending, heldBackRounds);
@@ -378,14 +385,20 @@ class PublicationService {
   /// moves the latter), ids, times, publisher and retry key, and the
   /// calculation metadata (its computed-at moves with every recalculation).
   /// The configuration and matrix revisions count: they say which changes
-  /// the projection was built from.
+  /// the projection was built from. The contest's details (name, dates,
+  /// host, place) count only with [withContestIdentity]: a build reads them
+  /// from the live contest, so a title edit staged but not published would
+  /// otherwise look like a change that a retry has to publish.
   static bool _samePublicContent(
     PublicationProjection a,
-    PublicationProjection b,
-  ) {
+    PublicationProjection b, {
+    required bool withContestIdentity,
+  }) {
     Map<String, Object?> content(PublicationProjection p) => {
       for (final entry in p.toJson().entries)
-        if (!_volatileFields.contains(entry.key)) entry.key: entry.value,
+        if (!_volatileFields.contains(entry.key) &&
+            (withContestIdentity || entry.key != 'contest_identity'))
+          entry.key: entry.value,
     };
     return _deepEquals(content(a), content(b));
   }
