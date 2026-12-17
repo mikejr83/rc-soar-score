@@ -40,7 +40,8 @@ Future<void> drawnThermalContest(HandlerHarness api) async {
       'POST',
       '/participants',
       body: {
-        'id': '019c0000-0000-7000-8000-0000000001${n.toString().padLeft(2, '0')}',
+        'id':
+            '019c0000-0000-7000-8000-0000000001${n.toString().padLeft(2, '0')}',
         'first_name': 'P$n',
         'last_name': 'X',
       },
@@ -49,7 +50,8 @@ Future<void> drawnThermalContest(HandlerHarness api) async {
       'POST',
       '/contests/$_contestId/participations',
       body: {
-        'id': '019c0000-0000-7000-8000-0000000002${n.toString().padLeft(2, '0')}',
+        'id':
+            '019c0000-0000-7000-8000-0000000002${n.toString().padLeft(2, '0')}',
         'participant_profile_id':
             '019c0000-0000-7000-8000-0000000001${n.toString().padLeft(2, '0')}',
         'role_id': SystemRoles.pilotId.value,
@@ -89,8 +91,7 @@ void main() {
     body: {
       'client_mutation_id': mutation ?? 'entry-${mutations++}',
       'base_score_revision': base,
-      'components':
-          components ?? {'time_flown': 540, 'landing': 'points_50'},
+      'components': components ?? {'time_flown': 540, 'landing': 'points_50'},
       'reason': ?reason,
     },
   );
@@ -102,8 +103,7 @@ void main() {
       api.json(await api.send('GET', '/contests/$_contestId'));
 
   group('entering a thermal score', () {
-    test('stores it, calculates the flight and starts the contest',
-        () async {
+    test('stores it, calculates the flight and starts the contest', () async {
       await drawnThermalContest(api);
       expect((await contest())['lifecycle_state'], 'Ready');
 
@@ -133,46 +133,46 @@ void main() {
 
       final response = await enter(
         await assignmentOf(1),
-        components: {
-          'time_flown': 540,
-          'cumulative_penalty': 25,
-        },
+        components: {'time_flown': 540, 'cumulative_penalty': 25},
       );
       final body = await api.json(response);
 
       expect(response.statusCode, 201, reason: '$body');
-      expect(
-        (body['official_score']! as Map)['components'],
-        {'time_flown': 540, 'cumulative_penalty': 25},
-      );
+      expect((body['official_score']! as Map)['components'], {
+        'time_flown': 540,
+        'cumulative_penalty': 25,
+      });
     });
 
-    test('a flight penalty larger than the score floors the raw at zero',
-        () async {
-      await drawnThermalContest(api);
+    test(
+      'a flight penalty larger than the score floors the raw at zero',
+      () async {
+        await drawnThermalContest(api);
 
-      final body = await api.json(
-        await enter(await assignmentOf(1), components: {
-          'time_flown': 100,
-          'flight_penalty': 150,
-          'landing': 'points_50',
-        }),
-      );
+        final body = await api.json(
+          await enter(
+            await assignmentOf(1),
+            components: {
+              'time_flown': 100,
+              'flight_penalty': 150,
+              'landing': 'points_50',
+            },
+          ),
+        );
 
-      final calculated = body['calculated']! as Map;
-      expect(calculated['outcome'], 'Scored');
-      expect(calculated['flight_points'], 100);
-      expect(calculated['landing_bonus'], 50);
-      expect(calculated['raw_score'], 0);
-    });
+        final calculated = body['calculated']! as Map;
+        expect(calculated['outcome'], 'Scored');
+        expect(calculated['flight_points'], 100);
+        expect(calculated['landing_bonus'], 50);
+        expect(calculated['raw_score'], 0);
+      },
+    );
 
     test('out of bounds zeroes the flight with its reason', () async {
       await drawnThermalContest(api);
 
       final body = await api.json(
-        await enter(await assignmentOf(1), components: {
-          'out_of_bounds': true,
-        }),
+        await enter(await assignmentOf(1), components: {'out_of_bounds': true}),
       );
 
       final calculated = body['calculated']! as Map;
@@ -215,6 +215,43 @@ void main() {
       expect(api.repository.officialScores.stored, isEmpty);
     });
 
+    test('an over-flight with an omitted time is accepted', () async {
+      await drawnThermalContest(api);
+      final slot = await assignmentOf(1);
+
+      final response = await enter(
+        slot,
+        components: {'overflight_gt_one_min': true},
+      );
+      final body = await api.json(response);
+
+      expect(response.statusCode, 201, reason: '$body');
+      final calculated = body['calculated']! as Map;
+      expect(calculated['outcome'], 'Zero');
+      expect(calculated['zero_reasons'], ['overflight_gt_one_min']);
+      expect(calculated['raw_score'], 0);
+      expect((body['official_score']! as Map)['components'], {
+        'overflight_gt_one_min': true,
+      });
+    });
+
+    test('an over-flight with a zero time is accepted', () async {
+      await drawnThermalContest(api);
+      final slot = await assignmentOf(1);
+
+      final response = await enter(
+        slot,
+        components: {'time_flown': 0, 'overflight_gt_one_min': true},
+      );
+      final body = await api.json(response);
+
+      expect(response.statusCode, 201, reason: '$body');
+      final calculated = body['calculated']! as Map;
+      expect(calculated['outcome'], 'Zero');
+      expect(calculated['zero_reasons'], ['overflight_gt_one_min']);
+      expect(calculated['raw_score'], 0);
+    });
+
     test('a motor restart is a component the discipline refuses', () async {
       await drawnThermalContest(api);
 
@@ -228,8 +265,7 @@ void main() {
       expect(api.repository.officialScores.stored, isEmpty);
     });
 
-    test('a fractional second is rejected at the default precision',
-        () async {
+    test('a fractional second is rejected at the default precision', () async {
       await drawnThermalContest(api);
 
       final response = await enter(
@@ -242,8 +278,7 @@ void main() {
       expect(api.repository.officialScores.stored, isEmpty);
     });
 
-    test('a correction adds the next revision and keeps the first',
-        () async {
+    test('a correction adds the next revision and keeps the first', () async {
       await drawnThermalContest(api);
       final slot = await assignmentOf(1);
       await enter(slot);
@@ -281,10 +316,7 @@ void main() {
 
       final response = await enter(
         await assignmentOf(1),
-        components: {
-          'time_flown': 540,
-          'landing': 'points_101',
-        },
+        components: {'time_flown': 540, 'landing': 'points_101'},
       );
 
       expect(response.statusCode, 400);

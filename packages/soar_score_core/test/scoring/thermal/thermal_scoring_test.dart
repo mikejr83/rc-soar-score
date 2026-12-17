@@ -77,6 +77,22 @@ void main() {
       expect(result.rawScore, 0);
     });
 
+    test('an over-flight with an omitted time is a forced zero', () {
+      final result = flight({'overflight_gt_one_min': true});
+
+      expect(result.outcome, FlightOutcome.zero);
+      expect(result.zeroReasons, [ThermalZeroReason.overflightOverOneMinute]);
+      expect(result.rawScore, 0);
+    });
+
+    test('an over-flight with a zero time is a forced zero', () {
+      final result = flight({'time_flown': 0, 'overflight_gt_one_min': true});
+
+      expect(result.outcome, FlightOutcome.zero);
+      expect(result.zeroReasons, [ThermalZeroReason.overflightOverOneMinute]);
+      expect(result.rawScore, 0);
+    });
+
     test('a blank score is an ordinary zero without a reason', () {
       final result = flight({});
 
