@@ -57,8 +57,8 @@ String calculationVersionFor(DisciplineType discipline) => switch (discipline) {
   DisciplineType.f5j => f5jCalculationVersion,
   DisciplineType.ales => alesCalculationVersion,
   _ => throw ArgumentError.value(
-      discipline,
-      'discipline',
-      'no calculation version is defined for it yet',
-    ),
+    discipline,
+    'discipline',
+    'no calculation version is defined for it yet',
+  ),
 };

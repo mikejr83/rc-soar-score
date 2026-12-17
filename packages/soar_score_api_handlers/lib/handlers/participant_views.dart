@@ -218,7 +218,8 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
   final profile = await resolveContestProfile(
     repository,
     revision,
-    notSupported: (name) => 'self-scoring is not available for this '
+    notSupported: (name) =>
+        'self-scoring is not available for this '
         'discipline yet',
   );
   final bool allowsRestart;
