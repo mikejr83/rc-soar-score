@@ -35,6 +35,13 @@ abstract interface class SyncAcceptorTransaction {
   /// it.
   Future<void> markPublicationPending(Id placeholderId, DateTime at);
 
+  /// As [markPublicationPending], for the round of the assignment
+  /// [assignmentId] (a reset score has no slot of its own to name).
+  Future<void> markPublicationPendingForAssignment(
+    Id assignmentId,
+    DateTime at,
+  );
+
   /// Serializes writers of one director's list of participant profiles (this
   /// acceptor, hosted writes and imports), for the rest of the transaction.
   /// Take it before the scope's log is written.

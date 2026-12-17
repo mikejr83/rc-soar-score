@@ -915,6 +915,69 @@ void _tests(Backend backend) {
       expect(await hiddenThrough(), isNull);
     });
 
+    test('a native discard is marked with the reset, and recovery without '
+        'resending it publishes the reset once', () async {
+      await open(core.PublicUpdateMode.automatic);
+      // A second score keeps standings in the results after the reset.
+      final scores = await enter(rounds[0].take(2));
+      final scored = await harness.exchange(scope, mutations: scores);
+      await harness.acknowledge(scores, scored.results);
+      int scoreCount(core.PublicationProjection p) =>
+          (p.scores ?? const []).length;
+      final withScore = scoreCount(await currentProjection());
+      final revision = await projectionRevision();
+
+      final source = (await harness.serverRepository.matrixAssignmentRepository
+          .findById(rounds[0].first))!;
+      final replacementId = core.Id.create();
+      final oldSlot = (await harness.serverRepository.scorePlaceholderRepository
+          .findForAssignment(source.id))!;
+      final reset = {
+        ...source.toJson(),
+        'id': replacementId.value,
+        'assignment_type': 'Moved',
+        'source_assignment_id': source.id.value,
+        'reason': core.discardScoreReason,
+        'created_at': '2026-10-14T16:00:00Z',
+        'existing_score_handling': 'Reset',
+        'reset_score_revision': 1,
+      };
+      failing.failures = 2;
+      final out = await harness.exchange(
+        scope,
+        mutations: [
+          harness.save('MatrixAssignment', reset, supersedes: source.id.value),
+          harness.save('ScorePlaceholder', {
+            'id': core.Id.create().value,
+            'contest_id': contestId.value,
+            'contest_participation_id': oldSlot.contestParticipationId.value,
+            'assignment_id': replacementId.value,
+          }),
+        ],
+      );
+
+      expect(
+        out.results.map((r) => r.outcome),
+        everyElement(core.MutationOutcome.accepted),
+      );
+      expect(await projectionRevision(), revision);
+      expect(scoreCount(await currentProjection()), withScore);
+      expect(await pending(), hasLength(1));
+
+      // As at the server's start: recalculate, then publish what is marked.
+      final published = await PublicUpdateService(
+        harness.serverRepository,
+        recalculation: RecalculationService(
+          ResultsService(harness.serverRepository),
+        ),
+      ).recoverAll();
+
+      expect(published, 1);
+      expect(await projectionRevision(), revision + 1);
+      expect(scoreCount(await currentProjection()), lessThan(withScore));
+      expect(await pending(), isEmpty);
+    });
+
     test('a round RoundCompletion withholds stays pending', () async {
       await open(core.PublicUpdateMode.roundCompletion);
       final before = await projectionRevision();
