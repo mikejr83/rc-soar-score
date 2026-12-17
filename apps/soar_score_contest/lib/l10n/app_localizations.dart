@@ -15768,7 +15768,7 @@ abstract class AppLocalizations {
   /// Body of the dialog that unlocks one score.
   ///
   /// In en, this message translates to:
-  /// **'This score in round {round}, group {group} can be entered and corrected again. A locked group or round still keeps it closed.'**
+  /// **'Clears this score\'s own lock in round {round}, group {group}. Entry also depends on the group, the round and the contest: if one of them is locked or the contest is completed, entry stays closed.'**
   String scoreUnlockBodyScore(int round, String group);
 
   /// Body of the dialog that locks a group, with the number of scores it covers.
@@ -15780,7 +15780,7 @@ abstract class AppLocalizations {
   /// Body of the dialog that unlocks a group, with the number of scores it covers.
   ///
   /// In en, this message translates to:
-  /// **'{scores, plural, =1{Opens the 1 score in this group for entry again.} other{Opens the {scores} scores in this group for entry again.}} Scores locked on their own stay locked.'**
+  /// **'{scores, plural, =1{Clears this group\'s own lock on its 1 score.} other{Clears this group\'s own lock on its {scores} scores.}} Scores locked on their own stay locked, and entry still depends on the round and the contest.'**
   String scoreUnlockBodyGroup(int scores);
 
   /// Body of the dialog that locks a round, with the numbers of groups and scores it covers.
@@ -15792,7 +15792,7 @@ abstract class AppLocalizations {
   /// Body of the dialog that unlocks a round, with the numbers of groups and scores it covers.
   ///
   /// In en, this message translates to:
-  /// **'Opens {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}} of this round for entry again. Groups and scores locked on their own stay locked.'**
+  /// **'Clears this round\'s lock on {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}}. Groups and scores locked on their own stay locked, and entry still depends on the contest.'**
   String scoreUnlockBodyRound(int groups, int scores);
 
   /// Text of the lock dialog when the target already has the asked state; lock is "lock" or "unlock".
@@ -15896,18 +15896,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.'**
   String get scoreLockCoverageChanged;
-
-  /// Body of the dialog that unlocks a group while its round is locked too.
-  ///
-  /// In en, this message translates to:
-  /// **'Clears this group\'s own lock. The round lock still prevents score entry.'**
-  String get scoreUnlockBodyGroupHeld;
-
-  /// Body of the dialog that unlocks a score while its group or round is locked too.
-  ///
-  /// In en, this message translates to:
-  /// **'Clears this score\'s own lock in round {round}, group {group}. A locked group or round still prevents entry.'**
-  String scoreUnlockBodyScoreHeld(int round, String group);
 }
 
 class _AppLocalizationsDelegate

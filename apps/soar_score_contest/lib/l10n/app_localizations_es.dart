@@ -10563,7 +10563,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String scoreUnlockBodyScore(int round, String group) {
-    return 'Esta puntuación de la ronda $round, grupo $group se puede volver a introducir y corregir. Un grupo o una ronda bloqueados la mantienen cerrada.';
+    return 'Quita el bloqueo propio de esta puntuación en la ronda $round, grupo $group. La entrada también depende del grupo, la ronda y el concurso: si alguno está bloqueado o el concurso está completado, la entrada sigue cerrada.';
   }
 
   @override
@@ -10583,10 +10583,10 @@ class AppLocalizationsEs extends AppLocalizations {
       scores,
       locale: localeName,
       other:
-          'Vuelve a abrir las $scores puntuaciones de este grupo para la entrada.',
-      one: 'Vuelve a abrir la 1 puntuación de este grupo para la entrada.',
+          'Quita el bloqueo propio de este grupo sobre sus $scores puntuaciones.',
+      one: 'Quita el bloqueo propio de este grupo sobre su 1 puntuación.',
     );
-    return '$_temp0 Las puntuaciones bloqueadas por separado siguen bloqueadas.';
+    return '$_temp0 Las puntuaciones bloqueadas por separado siguen bloqueadas, y la entrada sigue dependiendo de la ronda y del concurso.';
   }
 
   @override
@@ -10620,7 +10620,7 @@ class AppLocalizationsEs extends AppLocalizations {
       other: '$scores puntuaciones',
       one: '1 puntuación',
     );
-    return 'Vuelve a abrir $_temp0 y $_temp1 de esta ronda para la entrada. Los grupos y las puntuaciones bloqueados por separado siguen bloqueados.';
+    return 'Quita el bloqueo de esta ronda sobre $_temp0 y $_temp1. Los grupos y las puntuaciones bloqueados por separado siguen bloqueados, y la entrada sigue dependiendo del concurso.';
   }
 
   @override
@@ -10682,13 +10682,4 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get scoreLockCoverageChanged =>
       'Lo que abarca ha cambiado mientras el diálogo estaba abierto. Las cifras de arriba están actualizadas; compruébalas y confirma de nuevo.';
-
-  @override
-  String get scoreUnlockBodyGroupHeld =>
-      'Quita el bloqueo propio de este grupo. El bloqueo de la ronda sigue impidiendo introducir puntuaciones.';
-
-  @override
-  String scoreUnlockBodyScoreHeld(int round, String group) {
-    return 'Quita el bloqueo propio de esta puntuación en la ronda $round, grupo $group. Un grupo o una ronda bloqueados siguen impidiendo la entrada.';
-  }
 }

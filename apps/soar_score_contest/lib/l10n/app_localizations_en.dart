@@ -10451,7 +10451,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String scoreUnlockBodyScore(int round, String group) {
-    return 'This score in round $round, group $group can be entered and corrected again. A locked group or round still keeps it closed.';
+    return 'Clears this score\'s own lock in round $round, group $group. Entry also depends on the group, the round and the contest: if one of them is locked or the contest is completed, entry stays closed.';
   }
 
   @override
@@ -10470,10 +10470,10 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       scores,
       locale: localeName,
-      other: 'Opens the $scores scores in this group for entry again.',
-      one: 'Opens the 1 score in this group for entry again.',
+      other: 'Clears this group\'s own lock on its $scores scores.',
+      one: 'Clears this group\'s own lock on its 1 score.',
     );
-    return '$_temp0 Scores locked on their own stay locked.';
+    return '$_temp0 Scores locked on their own stay locked, and entry still depends on the round and the contest.';
   }
 
   @override
@@ -10507,7 +10507,7 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$scores scores',
       one: '1 score',
     );
-    return 'Opens $_temp0 and $_temp1 of this round for entry again. Groups and scores locked on their own stay locked.';
+    return 'Clears this round\'s lock on $_temp0 and $_temp1. Groups and scores locked on their own stay locked, and entry still depends on the contest.';
   }
 
   @override
@@ -10569,13 +10569,4 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scoreLockCoverageChanged =>
       'What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.';
-
-  @override
-  String get scoreUnlockBodyGroupHeld =>
-      'Clears this group\'s own lock. The round lock still prevents score entry.';
-
-  @override
-  String scoreUnlockBodyScoreHeld(int round, String group) {
-    return 'Clears this score\'s own lock in round $round, group $group. A locked group or round still prevents entry.';
-  }
 }

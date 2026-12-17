@@ -10555,7 +10555,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String scoreUnlockBodyScore(int round, String group) {
-    return 'Questo punteggio della manche $round, gruppo $group può essere di nuovo inserito e corretto. Un gruppo o una manche bloccati lo tengono comunque chiuso.';
+    return 'Rimuove il blocco proprio di questo punteggio nella manche $round, gruppo $group. L’inserimento dipende anche da gruppo, manche e gara: se uno di essi è bloccato o la gara è completata, l’inserimento resta chiuso.';
   }
 
   @override
@@ -10574,10 +10574,11 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       scores,
       locale: localeName,
-      other: 'Riapre all’inserimento i $scores punteggi di questo gruppo.',
-      one: 'Riapre all’inserimento il 1 punteggio di questo gruppo.',
+      other:
+          'Rimuove il blocco proprio di questo gruppo sui suoi $scores punteggi.',
+      one: 'Rimuove il blocco proprio di questo gruppo sul suo 1 punteggio.',
     );
-    return '$_temp0 I punteggi bloccati singolarmente restano bloccati.';
+    return '$_temp0 I punteggi bloccati singolarmente restano bloccati e l’inserimento dipende ancora da manche e gara.';
   }
 
   @override
@@ -10611,7 +10612,7 @@ class AppLocalizationsIt extends AppLocalizations {
       other: '$scores punteggi',
       one: '1 punteggio',
     );
-    return 'Riapre all’inserimento $_temp0 e $_temp1 di questa manche. I gruppi e i punteggi bloccati singolarmente restano bloccati.';
+    return 'Rimuove il blocco di questa manche su $_temp0 e $_temp1. I gruppi e i punteggi bloccati singolarmente restano bloccati e l’inserimento dipende ancora dalla gara.';
   }
 
   @override
@@ -10674,13 +10675,4 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get scoreLockCoverageChanged =>
       'Ciò che copre è cambiato mentre la finestra era aperta. I numeri sopra sono aggiornati; controllali e conferma di nuovo.';
-
-  @override
-  String get scoreUnlockBodyGroupHeld =>
-      'Rimuove il blocco proprio di questo gruppo. Il blocco della manche impedisce ancora l\'inserimento dei punteggi.';
-
-  @override
-  String scoreUnlockBodyScoreHeld(int round, String group) {
-    return 'Rimuove il blocco proprio di questo punteggio nella manche $round, gruppo $group. Un gruppo o una manche bloccati impediscono ancora l\'inserimento.';
-  }
 }

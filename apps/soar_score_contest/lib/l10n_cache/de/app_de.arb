@@ -14438,7 +14438,7 @@
       }
     }
   },
-  "scoreUnlockBodyScore": "Dieser Punktwert in Runde {round}, Gruppe {group} kann wieder eingegeben und korrigiert werden. Eine gesperrte Gruppe oder Runde hält ihn weiterhin geschlossen.",
+  "scoreUnlockBodyScore": "Hebt die eigene Sperre dieses Punktwerts in Runde {round}, Gruppe {group} auf. Die Eingabe hängt auch von Gruppe, Runde und Wettbewerb ab: Ist eines davon gesperrt oder der Wettbewerb abgeschlossen, bleibt die Eingabe geschlossen.",
   "@scoreUnlockBodyScore": {
     "description": "Body of the dialog that unlocks one score.",
     "placeholders": {
@@ -14459,7 +14459,7 @@
       }
     }
   },
-  "scoreUnlockBodyGroup": "{scores, plural, =1{Öffnet den 1 Punktwert dieser Gruppe wieder für die Eingabe.} other{Öffnet die {scores} Punktwerte dieser Gruppe wieder für die Eingabe.}} Einzeln gesperrte Punktwerte bleiben gesperrt.",
+  "scoreUnlockBodyGroup": "{scores, plural, =1{Hebt die eigene Sperre dieser Gruppe für ihren 1 Punktwert auf.} other{Hebt die eigene Sperre dieser Gruppe für ihre {scores} Punktwerte auf.}} Einzeln gesperrte Punktwerte bleiben gesperrt, und die Eingabe hängt weiterhin von Runde und Wettbewerb ab.",
   "@scoreUnlockBodyGroup": {
     "description": "Body of the dialog that unlocks a group, with the number of scores it covers.",
     "placeholders": {
@@ -14480,7 +14480,7 @@
       }
     }
   },
-  "scoreUnlockBodyRound": "Öffnet {groups, plural, =1{1 Gruppe} other{{groups} Gruppen}} und {scores, plural, =1{1 Punktwert} other{{scores} Punktwerte}} dieser Runde wieder für die Eingabe. Einzeln gesperrte Gruppen und Punktwerte bleiben gesperrt.",
+  "scoreUnlockBodyRound": "Hebt die Sperre dieser Runde für {groups, plural, =1{1 Gruppe} other{{groups} Gruppen}} und {scores, plural, =1{1 Punktwert} other{{scores} Punktwerte}} auf. Einzeln gesperrte Gruppen und Punktwerte bleiben gesperrt, und die Eingabe hängt weiterhin vom Wettbewerb ab.",
   "@scoreUnlockBodyRound": {
     "description": "Body of the dialog that unlocks a round, with the numbers of groups and scores it covers.",
     "placeholders": {
@@ -14564,21 +14564,5 @@
   "scoreLockCoverageChanged": "Was gesperrt wird, hat sich geändert, während der Dialog offen war. Die Zahlen oben sind aktualisiert; prüfen Sie sie und bestätigen Sie erneut.",
   "@scoreLockCoverageChanged": {
     "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
-  },
-  "scoreUnlockBodyGroupHeld": "Hebt die eigene Sperre dieser Gruppe auf. Die Sperre der Runde verhindert weiterhin die Eingabe von Punktwerten.",
-  "@scoreUnlockBodyGroupHeld": {
-    "description": "Body of the dialog that unlocks a group while its round is locked too."
-  },
-  "scoreUnlockBodyScoreHeld": "Hebt die eigene Sperre dieses Punktwerts in Runde {round}, Gruppe {group} auf. Eine gesperrte Gruppe oder Runde verhindert weiterhin die Eingabe.",
-  "@scoreUnlockBodyScoreHeld": {
-    "description": "Body of the dialog that unlocks a score while its group or round is locked too.",
-    "placeholders": {
-      "round": {
-        "type": "int"
-      },
-      "group": {
-        "type": "String"
-      }
-    }
   }
 }

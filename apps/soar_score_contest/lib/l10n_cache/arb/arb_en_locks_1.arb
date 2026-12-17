@@ -121,7 +121,7 @@
       }
     }
   },
-  "scoreUnlockBodyScore": "This score in round {round}, group {group} can be entered and corrected again. A locked group or round still keeps it closed.",
+  "scoreUnlockBodyScore": "Clears this score's own lock in round {round}, group {group}. Entry also depends on the group, the round and the contest: if one of them is locked or the contest is completed, entry stays closed.",
   "@scoreUnlockBodyScore": {
     "description": "Body of the dialog that unlocks one score.",
     "placeholders": {
@@ -142,7 +142,7 @@
       }
     }
   },
-  "scoreUnlockBodyGroup": "{scores, plural, =1{Opens the 1 score in this group for entry again.} other{Opens the {scores} scores in this group for entry again.}} Scores locked on their own stay locked.",
+  "scoreUnlockBodyGroup": "{scores, plural, =1{Clears this group's own lock on its 1 score.} other{Clears this group's own lock on its {scores} scores.}} Scores locked on their own stay locked, and entry still depends on the round and the contest.",
   "@scoreUnlockBodyGroup": {
     "description": "Body of the dialog that unlocks a group, with the number of scores it covers.",
     "placeholders": {
@@ -163,7 +163,7 @@
       }
     }
   },
-  "scoreUnlockBodyRound": "Opens {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}} of this round for entry again. Groups and scores locked on their own stay locked.",
+  "scoreUnlockBodyRound": "Clears this round's lock on {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}}. Groups and scores locked on their own stay locked, and entry still depends on the contest.",
   "@scoreUnlockBodyRound": {
     "description": "Body of the dialog that unlocks a round, with the numbers of groups and scores it covers.",
     "placeholders": {
@@ -247,21 +247,5 @@
   "scoreLockCoverageChanged": "What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.",
   "@scoreLockCoverageChanged": {
     "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
-  },
-  "scoreUnlockBodyGroupHeld": "Clears this group's own lock. The round lock still prevents score entry.",
-  "@scoreUnlockBodyGroupHeld": {
-    "description": "Body of the dialog that unlocks a group while its round is locked too."
-  },
-  "scoreUnlockBodyScoreHeld": "Clears this score's own lock in round {round}, group {group}. A locked group or round still prevents entry.",
-  "@scoreUnlockBodyScoreHeld": {
-    "description": "Body of the dialog that unlocks a score while its group or round is locked too.",
-    "placeholders": {
-      "round": {
-        "type": "int"
-      },
-      "group": {
-        "type": "String"
-      }
-    }
   }
 }

@@ -14438,7 +14438,7 @@
       }
     }
   },
-  "scoreUnlockBodyScore": "Ce score de la manche {round}, groupe {group} peut de nouveau être saisi et corrigé. Un groupe ou une manche verrouillé le garde fermé.",
+  "scoreUnlockBodyScore": "Supprime le verrouillage propre de ce score dans la manche {round}, groupe {group}. La saisie dépend aussi du groupe, de la manche et du concours : si l’un est verrouillé ou si le concours est terminé, la saisie reste fermée.",
   "@scoreUnlockBodyScore": {
     "description": "Body of the dialog that unlocks one score.",
     "placeholders": {
@@ -14459,7 +14459,7 @@
       }
     }
   },
-  "scoreUnlockBodyGroup": "{scores, plural, =1{Rouvre à la saisie le 1 score de ce groupe.} other{Rouvre à la saisie les {scores} scores de ce groupe.}} Les scores verrouillés séparément restent verrouillés.",
+  "scoreUnlockBodyGroup": "{scores, plural, =1{Supprime le verrouillage propre de ce groupe sur son 1 score.} other{Supprime le verrouillage propre de ce groupe sur ses {scores} scores.}} Les scores verrouillés séparément restent verrouillés, et la saisie dépend toujours de la manche et du concours.",
   "@scoreUnlockBodyGroup": {
     "description": "Body of the dialog that unlocks a group, with the number of scores it covers.",
     "placeholders": {
@@ -14480,7 +14480,7 @@
       }
     }
   },
-  "scoreUnlockBodyRound": "Rouvre à la saisie {groups, plural, =1{1 groupe} other{{groups} groupes}} et {scores, plural, =1{1 score} other{{scores} scores}} de cette manche. Les groupes et scores verrouillés séparément restent verrouillés.",
+  "scoreUnlockBodyRound": "Supprime le verrouillage de cette manche sur {groups, plural, =1{1 groupe} other{{groups} groupes}} et {scores, plural, =1{1 score} other{{scores} scores}}. Les groupes et scores verrouillés séparément restent verrouillés, et la saisie dépend toujours du concours.",
   "@scoreUnlockBodyRound": {
     "description": "Body of the dialog that unlocks a round, with the numbers of groups and scores it covers.",
     "placeholders": {
@@ -14564,21 +14564,5 @@
   "scoreLockCoverageChanged": "Ce que cela couvre a changé pendant que la boîte de dialogue était ouverte. Les chiffres ci-dessus sont à jour ; vérifiez-les et confirmez à nouveau.",
   "@scoreLockCoverageChanged": {
     "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
-  },
-  "scoreUnlockBodyGroupHeld": "Supprime le verrouillage propre de ce groupe. Le verrouillage de la manche empêche toujours la saisie des scores.",
-  "@scoreUnlockBodyGroupHeld": {
-    "description": "Body of the dialog that unlocks a group while its round is locked too."
-  },
-  "scoreUnlockBodyScoreHeld": "Supprime le verrouillage propre de ce score dans la manche {round}, groupe {group}. Un groupe ou une manche verrouillé empêche toujours la saisie.",
-  "@scoreUnlockBodyScoreHeld": {
-    "description": "Body of the dialog that unlocks a score while its group or round is locked too.",
-    "placeholders": {
-      "round": {
-        "type": "int"
-      },
-      "group": {
-        "type": "String"
-      }
-    }
   }
 }

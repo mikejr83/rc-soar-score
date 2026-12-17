@@ -186,15 +186,9 @@ class _ScoreLockDialogState extends State<ScoreLockDialog> {
     final group = widget.groupName ?? NextStepText.group(t.group ?? 1);
     return switch ((t.scope, t.locks)) {
       (LockScope.score, true) => words.scoreLockBodyScore(t.round, group),
-      (LockScope.score, false) =>
-        t.lockedAbove
-            ? words.scoreUnlockBodyScoreHeld(t.round, group)
-            : words.scoreUnlockBodyScore(t.round, group),
+      (LockScope.score, false) => words.scoreUnlockBodyScore(t.round, group),
       (LockScope.group, true) => words.scoreLockBodyGroup(outcome.scores),
-      (LockScope.group, false) =>
-        t.lockedAbove
-            ? words.scoreUnlockBodyGroupHeld
-            : words.scoreUnlockBodyGroup(outcome.scores),
+      (LockScope.group, false) => words.scoreUnlockBodyGroup(outcome.scores),
       (LockScope.round, true) => words.scoreLockBodyRound(
         outcome.groups,
         outcome.scores,

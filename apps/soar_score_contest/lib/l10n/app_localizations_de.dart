@@ -10580,7 +10580,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String scoreUnlockBodyScore(int round, String group) {
-    return 'Dieser Punktwert in Runde $round, Gruppe $group kann wieder eingegeben und korrigiert werden. Eine gesperrte Gruppe oder Runde hält ihn weiterhin geschlossen.';
+    return 'Hebt die eigene Sperre dieses Punktwerts in Runde $round, Gruppe $group auf. Die Eingabe hängt auch von Gruppe, Runde und Wettbewerb ab: Ist eines davon gesperrt oder der Wettbewerb abgeschlossen, bleibt die Eingabe geschlossen.';
   }
 
   @override
@@ -10600,10 +10600,10 @@ class AppLocalizationsDe extends AppLocalizations {
       scores,
       locale: localeName,
       other:
-          'Öffnet die $scores Punktwerte dieser Gruppe wieder für die Eingabe.',
-      one: 'Öffnet den 1 Punktwert dieser Gruppe wieder für die Eingabe.',
+          'Hebt die eigene Sperre dieser Gruppe für ihre $scores Punktwerte auf.',
+      one: 'Hebt die eigene Sperre dieser Gruppe für ihren 1 Punktwert auf.',
     );
-    return '$_temp0 Einzeln gesperrte Punktwerte bleiben gesperrt.';
+    return '$_temp0 Einzeln gesperrte Punktwerte bleiben gesperrt, und die Eingabe hängt weiterhin von Runde und Wettbewerb ab.';
   }
 
   @override
@@ -10637,7 +10637,7 @@ class AppLocalizationsDe extends AppLocalizations {
       other: '$scores Punktwerte',
       one: '1 Punktwert',
     );
-    return 'Öffnet $_temp0 und $_temp1 dieser Runde wieder für die Eingabe. Einzeln gesperrte Gruppen und Punktwerte bleiben gesperrt.';
+    return 'Hebt die Sperre dieser Runde für $_temp0 und $_temp1 auf. Einzeln gesperrte Gruppen und Punktwerte bleiben gesperrt, und die Eingabe hängt weiterhin vom Wettbewerb ab.';
   }
 
   @override
@@ -10699,13 +10699,4 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get scoreLockCoverageChanged =>
       'Was gesperrt wird, hat sich geändert, während der Dialog offen war. Die Zahlen oben sind aktualisiert; prüfen Sie sie und bestätigen Sie erneut.';
-
-  @override
-  String get scoreUnlockBodyGroupHeld =>
-      'Hebt die eigene Sperre dieser Gruppe auf. Die Sperre der Runde verhindert weiterhin die Eingabe von Punktwerten.';
-
-  @override
-  String scoreUnlockBodyScoreHeld(int round, String group) {
-    return 'Hebt die eigene Sperre dieses Punktwerts in Runde $round, Gruppe $group auf. Eine gesperrte Gruppe oder Runde verhindert weiterhin die Eingabe.';
-  }
 }

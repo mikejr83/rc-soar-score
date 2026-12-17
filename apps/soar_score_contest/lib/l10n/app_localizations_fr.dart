@@ -10592,7 +10592,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String scoreUnlockBodyScore(int round, String group) {
-    return 'Ce score de la manche $round, groupe $group peut de nouveau être saisi et corrigé. Un groupe ou une manche verrouillé le garde fermé.';
+    return 'Supprime le verrouillage propre de ce score dans la manche $round, groupe $group. La saisie dépend aussi du groupe, de la manche et du concours : si l’un est verrouillé ou si le concours est terminé, la saisie reste fermée.';
   }
 
   @override
@@ -10611,10 +10611,11 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       scores,
       locale: localeName,
-      other: 'Rouvre à la saisie les $scores scores de ce groupe.',
-      one: 'Rouvre à la saisie le 1 score de ce groupe.',
+      other:
+          'Supprime le verrouillage propre de ce groupe sur ses $scores scores.',
+      one: 'Supprime le verrouillage propre de ce groupe sur son 1 score.',
     );
-    return '$_temp0 Les scores verrouillés séparément restent verrouillés.';
+    return '$_temp0 Les scores verrouillés séparément restent verrouillés, et la saisie dépend toujours de la manche et du concours.';
   }
 
   @override
@@ -10648,7 +10649,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other: '$scores scores',
       one: '1 score',
     );
-    return 'Rouvre à la saisie $_temp0 et $_temp1 de cette manche. Les groupes et scores verrouillés séparément restent verrouillés.';
+    return 'Supprime le verrouillage de cette manche sur $_temp0 et $_temp1. Les groupes et scores verrouillés séparément restent verrouillés, et la saisie dépend toujours du concours.';
   }
 
   @override
@@ -10711,13 +10712,4 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get scoreLockCoverageChanged =>
       'Ce que cela couvre a changé pendant que la boîte de dialogue était ouverte. Les chiffres ci-dessus sont à jour ; vérifiez-les et confirmez à nouveau.';
-
-  @override
-  String get scoreUnlockBodyGroupHeld =>
-      'Supprime le verrouillage propre de ce groupe. Le verrouillage de la manche empêche toujours la saisie des scores.';
-
-  @override
-  String scoreUnlockBodyScoreHeld(int round, String group) {
-    return 'Supprime le verrouillage propre de ce score dans la manche $round, groupe $group. Un groupe ou une manche verrouillé empêche toujours la saisie.';
-  }
 }

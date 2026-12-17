@@ -12195,20 +12195,6 @@
   "@scoreLockCoverageChanged": {
     "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
   },
-  "@scoreUnlockBodyGroupHeld": {
-    "description": "Body of the dialog that unlocks a group while its round is locked too."
-  },
-  "@scoreUnlockBodyScoreHeld": {
-    "description": "Body of the dialog that unlocks a score while its group or round is locked too.",
-    "placeholders": {
-      "round": {
-        "type": "int"
-      },
-      "group": {
-        "type": "String"
-      }
-    }
-  },
   "aboutHeading": "About",
   "aboutLicencesOnThisDevice": "Licences on this device",
   "aboutLicencesOnThisDeviceHint": "Works without a network connection",
@@ -15320,11 +15306,11 @@
   "scoreLockTitleRound": "Lock round {round}?",
   "scoreUnlockTitleRound": "Unlock round {round}?",
   "scoreLockBodyScore": "Until it is unlocked, nobody can enter, correct, move or review this score in round {round}, group {group}.",
-  "scoreUnlockBodyScore": "This score in round {round}, group {group} can be entered and corrected again. A locked group or round still keeps it closed.",
+  "scoreUnlockBodyScore": "Clears this score's own lock in round {round}, group {group}. Entry also depends on the group, the round and the contest: if one of them is locked or the contest is completed, entry stays closed.",
   "scoreLockBodyGroup": "{scores, plural, =1{Locks the 1 score in this group.} other{Locks the {scores} scores in this group.}} Until it is unlocked, nobody can enter, correct, move or review them.",
-  "scoreUnlockBodyGroup": "{scores, plural, =1{Opens the 1 score in this group for entry again.} other{Opens the {scores} scores in this group for entry again.}} Scores locked on their own stay locked.",
+  "scoreUnlockBodyGroup": "{scores, plural, =1{Clears this group's own lock on its 1 score.} other{Clears this group's own lock on its {scores} scores.}} Scores locked on their own stay locked, and entry still depends on the round and the contest.",
   "scoreLockBodyRound": "Locks {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}} of this round. Until it is unlocked, nobody can enter, correct, move or review them.",
-  "scoreUnlockBodyRound": "Opens {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}} of this round for entry again. Groups and scores locked on their own stay locked.",
+  "scoreUnlockBodyRound": "Clears this round's lock on {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}}. Groups and scores locked on their own stay locked, and entry still depends on the contest.",
   "scoreLockAlready": "{lock, select, lock{It is already locked.} other{It is already unlocked.}} Nothing changes.",
   "scoreLockNoteLabel": "Note (optional)",
   "scoreLockNoteHelp": "Only directors can see this note.",
@@ -15341,7 +15327,5 @@
   "scoreUnlockDoneGroup": "Group unlocked.",
   "scoreLockDoneRound": "Round locked.",
   "scoreUnlockDoneRound": "Round unlocked.",
-  "scoreLockCoverageChanged": "What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.",
-  "scoreUnlockBodyGroupHeld": "Clears this group's own lock. The round lock still prevents score entry.",
-  "scoreUnlockBodyScoreHeld": "Clears this score's own lock in round {round}, group {group}. A locked group or round still prevents entry."
+  "scoreLockCoverageChanged": "What this covers changed while the dialog was open. The counts above are updated; check them and confirm again."
 }
