@@ -2,6 +2,7 @@ import 'package:soar_score_core/soar_score_core.dart' as core;
 
 import 'audit_event_repository.dart';
 import 'drift_repository.dart';
+import 'publication_pending_store.dart';
 
 /// Matrix assignments in the database.
 class MatrixAssignmentRepository extends DriftRepository
@@ -74,6 +75,7 @@ class MatrixAssignmentRepository extends DriftRepository
     core.ReFlightParticipant? repointed,
     List<core.ReviewRequest> supersededReviews = const [],
     List<core.AuditEvent> audits = const [],
+    bool markPublicationPending = false,
     required core.MutationMetadata metadata,
   }) {
     final grouped = supersededReviews.isNotEmpty && metadata.aggregateId == null
@@ -100,6 +102,14 @@ class MatrixAssignmentRepository extends DriftRepository
           repointed,
           metadata: grouped.forPart(repointed.id.value),
         );
+      }
+      if (markPublicationPending) {
+        // The public results are behind from this commit on (#1193).
+        final pending = PublicationPendingStore(db);
+        if (replaces != null) {
+          await pending.markForAssignment(replaces, moved.createdAt);
+        }
+        await pending.markForAssignment(moved.id, moved.createdAt);
       }
       return stored;
     });

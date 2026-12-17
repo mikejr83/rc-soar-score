@@ -614,6 +614,52 @@ void _tests(Backend backend) {
       },
     );
 
+    test('a discard marks its round with the move, and a replay does not '
+        'mark it again', () async {
+      await open(core.PublicUpdateMode.automatic);
+      final source = rounds[0].first;
+      core.MutationMetadata meta(String id) => core.MutationMetadata(
+        clientMutationId: id,
+        authority: core.Authority.director,
+        clientTime: DateTime.utc(2026, 10, 15),
+        actorId: harness.account,
+      );
+      await ScoresService(harness.serverRepository).enterOfficialScore(
+        contestId,
+        source,
+        clientMutationId: 'server-score',
+        baseScoreRevision: 0,
+        components: const {'time_flown': 500, 'launch_height': 200},
+        actorId: harness.account,
+        metadata: meta('server-score'),
+      );
+      final assignment = (await harness
+          .serverRepository
+          .matrixAssignmentRepository
+          .findById(source))!;
+      final replacement = core.Id.create();
+      Future<void> discard() =>
+          AssignmentMoveService(harness.serverRepository).move(
+            contestId,
+            source,
+            id: replacement,
+            group: assignment.group,
+            lane: assignment.lane,
+            reason: core.discardScoreReason,
+            expectedScoreRevision: 1,
+            actorId: harness.account,
+            metadata: meta('discard'),
+          );
+      final beforeVersion = (await pending()).single.version;
+
+      await discard();
+      final marked = (await pending()).single.version;
+      expect(marked, greaterThan(beforeVersion));
+
+      await discard();
+      expect((await pending()).single.version, marked);
+    });
+
     test('a round RoundCompletion withholds stays pending', () async {
       await open(core.PublicUpdateMode.roundCompletion);
       final before = await projectionRevision();

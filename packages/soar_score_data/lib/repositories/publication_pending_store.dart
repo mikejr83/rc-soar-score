@@ -40,7 +40,7 @@ class PublicationPendingStore implements core.PublicationPendingRepository {
     );
   }
 
-  @override
+  /// As [markForPlaceholder], for the round of the assignment [assignmentId].
   Future<void> markForAssignment(core.Id assignmentId, DateTime at) async {
     if (!_available) return;
     await _db.customStatement(

@@ -266,11 +266,6 @@ void addMatrixRoutes(
     if (body.expectedScoreRevision != null) {
       if (publishingEnabled) {
         try {
-          // The move's commit left the public results behind (#1193).
-          await repository.publicationPendingRepository.markForAssignment(
-            Id.parse(assignmentId),
-            DateTime.now(),
-          );
           await PublicUpdateService(repository).afterSync(
             contestId,
             entityTypes: {discardReceiptEntityType},
