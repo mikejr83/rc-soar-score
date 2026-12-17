@@ -132,6 +132,16 @@ void main() {
     expect(facts.entries, isEmpty);
   });
 
+  test('does not list score, group or round lock events (ticket 151)', () {
+    final facts = ActivityFacts.of([
+      _event(t1, reason: 'lock score: pilot 7; round 2, group 1'),
+      _event(t1, reason: 'unlock group: round 2, group 1; 8 scores: protest'),
+      _event(t2, reason: 'lock round: round 2; 3 groups, 24 scores'),
+    ]);
+
+    expect(facts.entries, isEmpty);
+  });
+
   test('orders events stored in the same instant by id, larger first', () {
     final older = _event(
       t1,

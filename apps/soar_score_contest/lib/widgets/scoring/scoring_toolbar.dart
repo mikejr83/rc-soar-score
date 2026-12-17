@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../services/scoring/score_lock_target.dart';
 import '../../services/scoring/scoring_controller.dart';
 import '../../services/workspace/next_step/next_step_text.dart';
 import '../../services/scoring/scoring_page_data.dart';
@@ -25,6 +26,7 @@ class ScoringToolbar extends StatelessWidget {
     required this.onGroupHistory,
     required this.onReFlyGroup,
     required this.onCancelReFlight,
+    required this.onLock,
   });
 
   final ScoringController controller;
@@ -45,6 +47,9 @@ class ScoringToolbar extends StatelessWidget {
 
   /// Cancels the re-flight of the open re-flight group.
   final ValueChanged<ReFlight> onCancelReFlight;
+
+  /// Asks to lock or unlock a group or a round, after the director confirms.
+  final ValueChanged<ScoreLockTarget> onLock;
 
   @override
   Widget build(BuildContext context) {
@@ -71,6 +76,16 @@ class ScoringToolbar extends StatelessWidget {
       ReFlyBlock.notFlown => words.reFlyNoteNotFlown,
       ReFlyBlock.allReFlown => words.reFlyNoteAllReFlown,
       ReFlyBlock.scoresLocked => words.reFlyNoteScoresLocked,
+    };
+    final groupLock = controller.groupLockTarget;
+    final roundLock = controller.roundLockTarget;
+    final groupLockBlocked = controller.groupLockBlocked;
+    final roundLockBlocked = controller.roundLockBlocked;
+    String? lockNote(LockBlock? why) => switch (why) {
+      null => null,
+      LockBlock.administrationLocked => words.scoreLockNoteAdmin,
+      LockBlock.unsavedRows => words.scoreLockNoteUnsavedRows,
+      LockBlock.unsavedRow => words.scoreLockNoteUnsavedRow,
     };
     String groupName(Round r, int g) => scoringGroupName(words, data, r, g);
     final reGroup = round == null
@@ -242,7 +257,9 @@ class ScoringToolbar extends StatelessWidget {
     } else {
       primaryLabel = words.scoreToolbarLock;
       primaryIcon = Icons.lock_outline;
-      primaryTap = null;
+      primaryTap = groupLock == null || groupLockBlocked != null
+          ? null
+          : () => onLock(groupLock);
     }
     final lockHint = block == null && dirty == 0;
 
@@ -297,6 +314,8 @@ class ScoringToolbar extends StatelessWidget {
             if (value == 'group-history') onGroupHistory();
             if (value == 'refly-group') onReFlyGroup();
             if (value == 'cancel-reflight') onCancelReFlight(reGroup!);
+            if (value == 'lock-group') onLock(groupLock!);
+            if (value == 'lock-round') onLock(roundLock!);
           },
           itemBuilder: (context) => [
             CheckedPopupMenuItem<String>(
@@ -309,6 +328,33 @@ class ScoringToolbar extends StatelessWidget {
               key: const ValueKey('menu-group-history'),
               value: 'group-history',
               child: Text(words.scoreToolbarGroupHistory),
+            ),
+            const PopupMenuDivider(),
+            PopupMenuItem<String>(
+              key: const ValueKey('menu-lock-group'),
+              value: 'lock-group',
+              enabled: groupLock != null && groupLockBlocked == null,
+              child: MenuLabel(
+                label: groupLock?.locks ?? true
+                    ? words.scoreLockMenuGroup
+                    : words.scoreUnlockMenuGroup,
+                note: lockNote(groupLockBlocked),
+                noteKey: const ValueKey('menu-lock-group-note'),
+                locked: groupLockBlocked != null,
+              ),
+            ),
+            PopupMenuItem<String>(
+              key: const ValueKey('menu-lock-round'),
+              value: 'lock-round',
+              enabled: roundLock != null && roundLockBlocked == null,
+              child: MenuLabel(
+                label: roundLock?.locks ?? true
+                    ? words.scoreLockMenuRound
+                    : words.scoreUnlockMenuRound,
+                note: lockNote(roundLockBlocked),
+                noteKey: const ValueKey('menu-lock-round-note'),
+                locked: roundLockBlocked != null,
+              ),
             ),
             const PopupMenuDivider(),
             PopupMenuItem<String>(
@@ -362,7 +408,7 @@ class ScoringToolbar extends StatelessWidget {
           onTap: rows.isEmpty ? null : controller.runCheck,
         ),
         Tooltip(
-          message: lockHint ? words.scoreToolbarLockHint : '',
+          message: lockHint ? words.scoreLockToolbarHint : '',
           child: pill(
             key: const ValueKey('score-save-all'),
             icon: primaryIcon,
@@ -438,6 +484,19 @@ class ScoringToolbar extends StatelessWidget {
                         style: theme.textTheme.bodyMedium,
                       ),
                     ),
+                    if (block == EntryBlock.roundLocked && roundLock != null)
+                      TextButton(
+                        key: const ValueKey('score-unlock-round'),
+                        onPressed: () => onLock(roundLock),
+                        child: Text(words.scoreUnlockMenuRound),
+                      )
+                    else if (block == EntryBlock.groupLocked &&
+                        groupLock != null)
+                      TextButton(
+                        key: const ValueKey('score-unlock-group'),
+                        onPressed: () => onLock(groupLock),
+                        child: Text(words.scoreUnlockMenuGroup),
+                      ),
                   ],
                 ),
               ),

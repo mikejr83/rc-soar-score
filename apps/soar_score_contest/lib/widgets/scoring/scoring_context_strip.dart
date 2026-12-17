@@ -29,6 +29,10 @@ class ScoringContextStrip extends StatelessWidget {
     final entered = rows.where((r) => r.isEntered).length;
     final official = rows.where((r) => r.isOfficial).length;
     final dirty = controller.unsavedCount;
+    // Scores locked on their own, which a group or round lock does not show.
+    final lockedScores = controller.rows
+        .where((r) => r.slot?.placeholder.isLocked ?? false)
+        .length;
     final block = controller.block;
     final roundState = round == null
         ? CompletenessState.empty
@@ -92,6 +96,13 @@ class ScoringContextStrip extends StatelessWidget {
               StatusChip(
                 icon: Icons.lock_open,
                 label: words.scoreOpenForEntry,
+                foreground: scheme.onSurface,
+              ),
+            if (lockedScores > 0)
+              StatusChip(
+                key: const ValueKey('scoring-locked-scores'),
+                icon: Icons.lock_outline,
+                label: words.scoreLockedScoresChip(lockedScores),
                 foreground: scheme.onSurface,
               ),
             if (reGroup != null) ReFlightStatusChip(status: reGroup.status),

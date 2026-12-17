@@ -14463,5 +14463,253 @@
   "reviewStaleNote": "Le score a changé après cette demande ; elle ne peut plus être approuvée ni rejetée. Fermez la demande pour conserver le score actuel.",
   "@reviewStaleNote": {
     "description": "Note in the review dialog when the score moved after the request."
+  },
+  "scoreLockMenuScore": "Verrouiller le score",
+  "@scoreLockMenuScore": {
+    "description": "Row menu action that locks one score."
+  },
+  "scoreUnlockMenuScore": "Déverrouiller le score",
+  "@scoreUnlockMenuScore": {
+    "description": "Row menu action that unlocks one locked score."
+  },
+  "scoreLockMenuGroup": "Verrouiller le groupe",
+  "@scoreLockMenuGroup": {
+    "description": "Group menu action that locks the group in view."
+  },
+  "scoreUnlockMenuGroup": "Déverrouiller le groupe",
+  "@scoreUnlockMenuGroup": {
+    "description": "Group menu action and button that unlock the locked group in view."
+  },
+  "scoreLockMenuRound": "Verrouiller la manche",
+  "@scoreLockMenuRound": {
+    "description": "Group menu action that locks the round in view."
+  },
+  "scoreUnlockMenuRound": "Déverrouiller la manche",
+  "@scoreUnlockMenuRound": {
+    "description": "Group menu action and button that unlock the locked round in view."
+  },
+  "scoreLockNoteAdmin": "Administration verrouillée : déverrouillez-la d’abord",
+  "@scoreLockNoteAdmin": {
+    "description": "Reason under a disabled lock action while the contest administration lock is on."
+  },
+  "scoreLockNoteUnsavedRows": "Enregistrez ou abandonnez d’abord les lignes non enregistrées",
+  "@scoreLockNoteUnsavedRows": {
+    "description": "Reason under a disabled group or round lock action while rows have unsaved input."
+  },
+  "scoreLockNoteUnsavedRow": "Enregistrez ou abandonnez d’abord les modifications de cette ligne",
+  "@scoreLockNoteUnsavedRow": {
+    "description": "Reason under a disabled score lock action while the row has unsaved input."
+  },
+  "scoreLockToolbarHint": "Verrouille ce groupe pour que rien n’y soit modifié.",
+  "@scoreLockToolbarHint": {
+    "description": "Tooltip of the Lock button of the scoring toolbar."
+  },
+  "scoreLockedScoresChip": "{count, plural, =1{1 score verrouillé} other{{count} scores verrouillés}}",
+  "@scoreLockedScoresChip": {
+    "description": "Chip of the scoring context strip counting the scores locked on their own in the group.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLockTitleScore": "Verrouiller le score de {pilot} ?",
+  "@scoreLockTitleScore": {
+    "description": "Title of the dialog that locks one score.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreUnlockTitleScore": "Déverrouiller le score de {pilot} ?",
+  "@scoreUnlockTitleScore": {
+    "description": "Title of the dialog that unlocks one score.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreLockTitleGroup": "Verrouiller le groupe {group} de la manche {round} ?",
+  "@scoreLockTitleGroup": {
+    "description": "Title of the dialog that locks a group.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreUnlockTitleGroup": "Déverrouiller le groupe {group} de la manche {round} ?",
+  "@scoreUnlockTitleGroup": {
+    "description": "Title of the dialog that unlocks a group.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLockTitleRound": "Verrouiller la manche {round} ?",
+  "@scoreLockTitleRound": {
+    "description": "Title of the dialog that locks a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreUnlockTitleRound": "Déverrouiller la manche {round} ?",
+  "@scoreUnlockTitleRound": {
+    "description": "Title of the dialog that unlocks a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLockBodyScore": "Tant qu’il n’est pas déverrouillé, personne ne peut saisir, corriger, déplacer ni examiner ce score dans la manche {round}, groupe {group}.",
+  "@scoreLockBodyScore": {
+    "description": "Body of the dialog that locks one score.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreUnlockBodyScore": "Supprime le verrouillage propre de ce score dans la manche {round}, groupe {group}. La saisie dépend aussi du groupe, de la manche et du concours : si l’un est verrouillé ou si le concours est terminé, la saisie reste fermée.",
+  "@scoreUnlockBodyScore": {
+    "description": "Body of the dialog that unlocks one score.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreLockBodyGroup": "{scores, plural, =1{Verrouille le 1 score de ce groupe.} other{Verrouille les {scores} scores de ce groupe.}} Tant que le groupe n’est pas déverrouillé, personne ne peut les saisir, les corriger, les déplacer ni les examiner.",
+  "@scoreLockBodyGroup": {
+    "description": "Body of the dialog that locks a group, with the number of scores it covers.",
+    "placeholders": {
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreUnlockBodyGroup": "{scores, plural, =1{Supprime le verrouillage propre de ce groupe sur son 1 score.} other{Supprime le verrouillage propre de ce groupe sur ses {scores} scores.}} Les scores verrouillés séparément restent verrouillés, et la saisie dépend toujours de la manche et du concours.",
+  "@scoreUnlockBodyGroup": {
+    "description": "Body of the dialog that unlocks a group, with the number of scores it covers.",
+    "placeholders": {
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLockBodyRound": "Verrouille {groups, plural, =1{1 groupe} other{{groups} groupes}} et {scores, plural, =1{1 score} other{{scores} scores}} de cette manche. Tant qu’elle n’est pas déverrouillée, personne ne peut les saisir, les corriger, les déplacer ni les examiner.",
+  "@scoreLockBodyRound": {
+    "description": "Body of the dialog that locks a round, with the numbers of groups and scores it covers.",
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreUnlockBodyRound": "Supprime le verrouillage de cette manche sur {groups, plural, =1{1 groupe} other{{groups} groupes}} et {scores, plural, =1{1 score} other{{scores} scores}}. Les groupes et scores verrouillés séparément restent verrouillés, et la saisie dépend toujours du concours.",
+  "@scoreUnlockBodyRound": {
+    "description": "Body of the dialog that unlocks a round, with the numbers of groups and scores it covers.",
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLockAlready": "{lock, select, lock{C’est déjà verrouillé.} other{C’est déjà déverrouillé.}} Rien ne change.",
+  "@scoreLockAlready": {
+    "description": "Text of the lock dialog when the target already has the asked state; lock is \"lock\" or \"unlock\".",
+    "placeholders": {
+      "lock": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreLockNoteLabel": "Note (facultative)",
+  "@scoreLockNoteLabel": {
+    "description": "Label of the optional note field of the lock dialog."
+  },
+  "scoreLockNoteHelp": "Seuls les directeurs peuvent voir cette note.",
+  "@scoreLockNoteHelp": {
+    "description": "Help text under the note field of the lock dialog."
+  },
+  "scoreLockConfirm": "Verrouiller",
+  "@scoreLockConfirm": {
+    "description": "Confirm button of the dialog that locks."
+  },
+  "scoreUnlockConfirm": "Déverrouiller",
+  "@scoreUnlockConfirm": {
+    "description": "Confirm button of the dialog that unlocks."
+  },
+  "scoreLockClose": "Fermer",
+  "@scoreLockClose": {
+    "description": "Button that closes the lock dialog after an unlock whose follow-up failed."
+  },
+  "scoreLockRetry": "Réessayer",
+  "@scoreLockRetry": {
+    "description": "Button of the lock dialog that sends the request again after a failure."
+  },
+  "scoreLockStale": "Cela a changé pendant que la boîte de dialogue était ouverte. La page affiche maintenant ce qui est enregistré ; réessayez.",
+  "@scoreLockStale": {
+    "description": "Error in the lock dialog when the target was changed by someone else meanwhile."
+  },
+  "scoreLockFailed": "Le verrouillage n’a pas pu être modifié.",
+  "@scoreLockFailed": {
+    "description": "Error in the lock dialog when the server gave no reason."
+  },
+  "scoreLockFollowUpFailed": "Déverrouillé, mais les résultats n’ont pas pu être mis à jour. Réessayez pour terminer.",
+  "@scoreLockFollowUpFailed": {
+    "description": "Warning in the lock dialog when an unlock is stored but its follow-up failed."
+  },
+  "scoreLockDoneScore": "Score verrouillé.",
+  "@scoreLockDoneScore": {
+    "description": "Message after a score was locked."
+  },
+  "scoreUnlockDoneScore": "Score déverrouillé.",
+  "@scoreUnlockDoneScore": {
+    "description": "Message after a score was unlocked."
+  },
+  "scoreLockDoneGroup": "Groupe verrouillé.",
+  "@scoreLockDoneGroup": {
+    "description": "Message after a group was locked."
+  },
+  "scoreUnlockDoneGroup": "Groupe déverrouillé.",
+  "@scoreUnlockDoneGroup": {
+    "description": "Message after a group was unlocked."
+  },
+  "scoreLockDoneRound": "Manche verrouillée.",
+  "@scoreLockDoneRound": {
+    "description": "Message after a round was locked."
+  },
+  "scoreUnlockDoneRound": "Manche déverrouillée.",
+  "@scoreUnlockDoneRound": {
+    "description": "Message after a round was unlocked."
+  },
+  "scoreLockCoverageChanged": "Ce que cela couvre a changé pendant que la boîte de dialogue était ouverte. Les chiffres ci-dessus sont à jour ; vérifiez-les et confirmez à nouveau.",
+  "@scoreLockCoverageChanged": {
+    "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
   }
 }

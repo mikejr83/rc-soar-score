@@ -133,6 +133,30 @@ class ScoringServer {
   /// Slots whose score is locked on its own.
   final Set<Id> lockedScores = {};
 
+  /// The bodies of the lock requests received (dry runs too).
+  final lockRequests = <Map<String, dynamic>>[];
+
+  /// Answers a lock request with this status and [lockCode].
+  int lockStatus = 200;
+  String lockCode = 'contest_locked';
+
+  /// Holds the next lock request that is not a dry run until completed.
+  Completer<void>? holdLock;
+
+  /// Refuses the next lock request that is not a dry run as
+  /// `lock_coverage_changed`.
+  bool lockCoverageChangesOnce = false;
+
+  /// Answers group and round lock requests as `changed: false`, as when
+  /// another session already put the target in the requested state.
+  bool lockUnchanged = false;
+
+  /// The `coverage` of the dry runs and the last one a real request named.
+  String lockCoverage = 'c1';
+
+  /// Makes the next unlock that is not a dry run answer `follow_up_failed`.
+  bool lockFollowUpFailsOnce = false;
+
   /// The bodies of the whole-group re-fly requests received.
   final reFlyRequests = <Map<String, dynamic>>[];
 
@@ -1241,6 +1265,56 @@ class ScoringServer {
       return _json({
         'error': {'code': error['code'], 'message': error['message']},
       }, status);
+    }
+    if (request.method == 'POST' && path.endsWith('/locks')) {
+      final body = jsonDecode(request.body) as Map<String, dynamic>;
+      lockRequests.add(body);
+      // A stale revision is only ever refused to the request that names it.
+      final staleOnly = lockCode == 'stale_revision' && body['dry_run'] == true;
+      if (lockStatus != 200 && !staleOnly) {
+        return _json({
+          'error': {'code': lockCode, 'message': 'Refused.'},
+        }, lockStatus);
+      }
+      final lock = body['action'] == 'lock';
+      final dry = body['dry_run'] == true;
+      if (!dry && holdLock != null) await holdLock!.future;
+      if (!dry && lockCoverageChangesOnce) {
+        lockCoverageChangesOnce = false;
+        lockCoverage = 'c2';
+        return _json({
+          'error': {'code': 'lock_coverage_changed', 'message': 'Changed.'},
+        }, 409);
+      }
+      final scope = body['scope'] as String;
+      final assignmentId = scope == 'score'
+          ? Id.parse(body['assignment_id'] as String)
+          : null;
+      final changed = assignmentId == null
+          ? !lockUnchanged
+          : lockedScores.contains(assignmentId) != lock;
+      if (assignmentId != null && changed && !dry) {
+        lock
+            ? lockedScores.add(assignmentId)
+            : lockedScores.remove(assignmentId);
+      }
+      final warn = !lock && !dry && lockFollowUpFailsOnce;
+      if (warn) lockFollowUpFailsOnce = false;
+      return _json({
+        'action': body['action'],
+        'scope': scope,
+        'round': 1,
+        'group': body['group'] ?? (scope == 'score' ? 1 : null),
+        'assignment_id': assignmentId?.value,
+        'changed': changed,
+        'groups': scope == 'round' ? 2 : 1,
+        'scores': scope == 'score' ? 1 : (scope == 'group' ? 2 : 4),
+        'target_id': _sid('0009', 1).value,
+        'revision': 3,
+        if (scope != 'score') 'coverage': lockCoverage,
+        'dry_run': dry,
+        if (warn) 'warning': 'follow_up_failed',
+      });
     }
     if (request.method == 'POST' && path.endsWith('/scores/bulk')) {
       entryRequests++;

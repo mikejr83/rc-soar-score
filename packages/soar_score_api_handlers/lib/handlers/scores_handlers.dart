@@ -85,7 +85,9 @@ final _logger = Logger('Scores');
 ///   public update, so a held-back submission is accepted when due. A lock on a level blocks every score
 ///   below it; asking for the state a target already has changes nothing.
 ///   409 `contest_locked` while the contest's administration lock is on,
-///   `round_not_current`, `assignment_superseded`, `stale_revision`. An
+///   `round_not_current`, `assignment_superseded`, `stale_revision`,
+///   `lock_coverage_changed` (the group or round now reaches other score
+///   slots than the `expected_coverage` the caller confirmed). An
 ///   entry (`POST .../scores`) with `correct_locked` and a reason goes
 ///   through a locked score, group or round or a completed contest, adds a
 ///   revision, audits it and leaves the locks in place;
@@ -140,25 +142,30 @@ void addScoreRoutes(
     );
     _logger.fine('${body.action} ${body.scope} in contest $id');
     final metadata = writeMetadata(principal);
-    Future<LockOutcome> applyLock({required bool dryRun, int? expected}) =>
-        locks.apply(
-          contestId,
-          lock: lock,
-          scope: scope,
-          roundId: body.roundId == null ? null : Id.parse(body.roundId!),
-          group: body.group,
-          assignmentId: body.assignmentId == null
-              ? null
-              : Id.parse(body.assignmentId!),
-          reason: body.reason,
-          expectedRevision: expected,
-          dryRun: dryRun,
-          actorId: principal.accountId,
-          metadata: metadata,
-        );
+    Future<LockOutcome> applyLock({
+      required bool dryRun,
+      int? expected,
+      String? coverage,
+    }) => locks.apply(
+      contestId,
+      lock: lock,
+      scope: scope,
+      roundId: body.roundId == null ? null : Id.parse(body.roundId!),
+      group: body.group,
+      assignmentId: body.assignmentId == null
+          ? null
+          : Id.parse(body.assignmentId!),
+      reason: body.reason,
+      expectedRevision: expected,
+      expectedCoverage: coverage,
+      dryRun: dryRun,
+      actorId: principal.accountId,
+      metadata: metadata,
+    );
     var outcome = await applyLock(
       dryRun: body.dryRun,
       expected: body.expectedRevision,
+      coverage: body.expectedCoverage,
     );
     if (!lock && !outcome.dryRun) {
       // A submission held back by the lock may be due now: run the same

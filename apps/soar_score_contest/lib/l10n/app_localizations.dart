@@ -15830,6 +15830,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The pilot directory could not be reached. Try again later.'**
   String get pilotAccountsUnavailable;
+
+  /// Row menu action that locks one score.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock score'**
+  String get scoreLockMenuScore;
+
+  /// Row menu action that unlocks one locked score.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock score'**
+  String get scoreUnlockMenuScore;
+
+  /// Group menu action that locks the group in view.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock group'**
+  String get scoreLockMenuGroup;
+
+  /// Group menu action and button that unlock the locked group in view.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock group'**
+  String get scoreUnlockMenuGroup;
+
+  /// Group menu action that locks the round in view.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock round'**
+  String get scoreLockMenuRound;
+
+  /// Group menu action and button that unlock the locked round in view.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock round'**
+  String get scoreUnlockMenuRound;
+
+  /// Reason under a disabled lock action while the contest administration lock is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Administration locked: unlock it first'**
+  String get scoreLockNoteAdmin;
+
+  /// Reason under a disabled group or round lock action while rows have unsaved input.
+  ///
+  /// In en, this message translates to:
+  /// **'Save or discard the unsaved rows first'**
+  String get scoreLockNoteUnsavedRows;
+
+  /// Reason under a disabled score lock action while the row has unsaved input.
+  ///
+  /// In en, this message translates to:
+  /// **'Save or discard this row\'s edits first'**
+  String get scoreLockNoteUnsavedRow;
+
+  /// Tooltip of the Lock button of the scoring toolbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Locks this group so nothing in it can change.'**
+  String get scoreLockToolbarHint;
+
+  /// Chip of the scoring context strip counting the scores locked on their own in the group.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 score locked} other{{count} scores locked}}'**
+  String scoreLockedScoresChip(int count);
+
+  /// Title of the dialog that locks one score.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock {pilot}\'s score?'**
+  String scoreLockTitleScore(String pilot);
+
+  /// Title of the dialog that unlocks one score.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock {pilot}\'s score?'**
+  String scoreUnlockTitleScore(String pilot);
+
+  /// Title of the dialog that locks a group.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock group {group} of round {round}?'**
+  String scoreLockTitleGroup(String group, int round);
+
+  /// Title of the dialog that unlocks a group.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock group {group} of round {round}?'**
+  String scoreUnlockTitleGroup(String group, int round);
+
+  /// Title of the dialog that locks a round.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock round {round}?'**
+  String scoreLockTitleRound(int round);
+
+  /// Title of the dialog that unlocks a round.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock round {round}?'**
+  String scoreUnlockTitleRound(int round);
+
+  /// Body of the dialog that locks one score.
+  ///
+  /// In en, this message translates to:
+  /// **'Until it is unlocked, nobody can enter, correct, move or review this score in round {round}, group {group}.'**
+  String scoreLockBodyScore(int round, String group);
+
+  /// Body of the dialog that unlocks one score.
+  ///
+  /// In en, this message translates to:
+  /// **'Clears this score\'s own lock in round {round}, group {group}. Entry also depends on the group, the round and the contest: if one of them is locked or the contest is completed, entry stays closed.'**
+  String scoreUnlockBodyScore(int round, String group);
+
+  /// Body of the dialog that locks a group, with the number of scores it covers.
+  ///
+  /// In en, this message translates to:
+  /// **'{scores, plural, =1{Locks the 1 score in this group.} other{Locks the {scores} scores in this group.}} Until it is unlocked, nobody can enter, correct, move or review them.'**
+  String scoreLockBodyGroup(int scores);
+
+  /// Body of the dialog that unlocks a group, with the number of scores it covers.
+  ///
+  /// In en, this message translates to:
+  /// **'{scores, plural, =1{Clears this group\'s own lock on its 1 score.} other{Clears this group\'s own lock on its {scores} scores.}} Scores locked on their own stay locked, and entry still depends on the round and the contest.'**
+  String scoreUnlockBodyGroup(int scores);
+
+  /// Body of the dialog that locks a round, with the numbers of groups and scores it covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Locks {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}} of this round. Until it is unlocked, nobody can enter, correct, move or review them.'**
+  String scoreLockBodyRound(int groups, int scores);
+
+  /// Body of the dialog that unlocks a round, with the numbers of groups and scores it covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Clears this round\'s lock on {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}}. Groups and scores locked on their own stay locked, and entry still depends on the contest.'**
+  String scoreUnlockBodyRound(int groups, int scores);
+
+  /// Text of the lock dialog when the target already has the asked state; lock is "lock" or "unlock".
+  ///
+  /// In en, this message translates to:
+  /// **'{lock, select, lock{It is already locked.} other{It is already unlocked.}} Nothing changes.'**
+  String scoreLockAlready(String lock);
+
+  /// Label of the optional note field of the lock dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get scoreLockNoteLabel;
+
+  /// Help text under the note field of the lock dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Only directors can see this note.'**
+  String get scoreLockNoteHelp;
+
+  /// Confirm button of the dialog that locks.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock'**
+  String get scoreLockConfirm;
+
+  /// Confirm button of the dialog that unlocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get scoreUnlockConfirm;
+
+  /// Button that closes the lock dialog after an unlock whose follow-up failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get scoreLockClose;
+
+  /// Button of the lock dialog that sends the request again after a failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get scoreLockRetry;
+
+  /// Error in the lock dialog when the target was changed by someone else meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'This changed while the dialog was open. The page now shows what is stored; try again.'**
+  String get scoreLockStale;
+
+  /// Error in the lock dialog when the server gave no reason.
+  ///
+  /// In en, this message translates to:
+  /// **'The lock could not be changed.'**
+  String get scoreLockFailed;
+
+  /// Warning in the lock dialog when an unlock is stored but its follow-up failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked, but the results could not be brought up to date. Try again to finish.'**
+  String get scoreLockFollowUpFailed;
+
+  /// Message after a score was locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Score locked.'**
+  String get scoreLockDoneScore;
+
+  /// Message after a score was unlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Score unlocked.'**
+  String get scoreUnlockDoneScore;
+
+  /// Message after a group was locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Group locked.'**
+  String get scoreLockDoneGroup;
+
+  /// Message after a group was unlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Group unlocked.'**
+  String get scoreUnlockDoneGroup;
+
+  /// Message after a round was locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Round locked.'**
+  String get scoreLockDoneRound;
+
+  /// Message after a round was unlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Round unlocked.'**
+  String get scoreUnlockDoneRound;
+
+  /// Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown.
+  ///
+  /// In en, this message translates to:
+  /// **'What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.'**
+  String get scoreLockCoverageChanged;
 }
 
 class _AppLocalizationsDelegate

@@ -14463,5 +14463,253 @@
   "reviewStaleNote": "Die Wertung hat sich nach diesem Antrag geändert und kann daher nicht mehr genehmigt oder abgelehnt werden. Schließe den Antrag, um die aktuelle Wertung zu behalten.",
   "@reviewStaleNote": {
     "description": "Note in the review dialog when the score moved after the request."
+  },
+  "scoreLockMenuScore": "Punktwert sperren",
+  "@scoreLockMenuScore": {
+    "description": "Row menu action that locks one score."
+  },
+  "scoreUnlockMenuScore": "Punktwert entsperren",
+  "@scoreUnlockMenuScore": {
+    "description": "Row menu action that unlocks one locked score."
+  },
+  "scoreLockMenuGroup": "Gruppe sperren",
+  "@scoreLockMenuGroup": {
+    "description": "Group menu action that locks the group in view."
+  },
+  "scoreUnlockMenuGroup": "Gruppe entsperren",
+  "@scoreUnlockMenuGroup": {
+    "description": "Group menu action and button that unlock the locked group in view."
+  },
+  "scoreLockMenuRound": "Runde sperren",
+  "@scoreLockMenuRound": {
+    "description": "Group menu action that locks the round in view."
+  },
+  "scoreUnlockMenuRound": "Runde entsperren",
+  "@scoreUnlockMenuRound": {
+    "description": "Group menu action and button that unlock the locked round in view."
+  },
+  "scoreLockNoteAdmin": "Verwaltung gesperrt: Zuerst entsperren",
+  "@scoreLockNoteAdmin": {
+    "description": "Reason under a disabled lock action while the contest administration lock is on."
+  },
+  "scoreLockNoteUnsavedRows": "Zuerst die nicht gespeicherten Zeilen speichern oder verwerfen",
+  "@scoreLockNoteUnsavedRows": {
+    "description": "Reason under a disabled group or round lock action while rows have unsaved input."
+  },
+  "scoreLockNoteUnsavedRow": "Zuerst die Änderungen dieser Zeile speichern oder verwerfen",
+  "@scoreLockNoteUnsavedRow": {
+    "description": "Reason under a disabled score lock action while the row has unsaved input."
+  },
+  "scoreLockToolbarHint": "Sperrt diese Gruppe, sodass nichts darin geändert werden kann.",
+  "@scoreLockToolbarHint": {
+    "description": "Tooltip of the Lock button of the scoring toolbar."
+  },
+  "scoreLockedScoresChip": "{count, plural, =1{1 Punktwert gesperrt} other{{count} Punktwerte gesperrt}}",
+  "@scoreLockedScoresChip": {
+    "description": "Chip of the scoring context strip counting the scores locked on their own in the group.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLockTitleScore": "Punktwert von {pilot} sperren?",
+  "@scoreLockTitleScore": {
+    "description": "Title of the dialog that locks one score.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreUnlockTitleScore": "Punktwert von {pilot} entsperren?",
+  "@scoreUnlockTitleScore": {
+    "description": "Title of the dialog that unlocks one score.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreLockTitleGroup": "Gruppe {group} von Runde {round} sperren?",
+  "@scoreLockTitleGroup": {
+    "description": "Title of the dialog that locks a group.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreUnlockTitleGroup": "Gruppe {group} von Runde {round} entsperren?",
+  "@scoreUnlockTitleGroup": {
+    "description": "Title of the dialog that unlocks a group.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLockTitleRound": "Runde {round} sperren?",
+  "@scoreLockTitleRound": {
+    "description": "Title of the dialog that locks a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreUnlockTitleRound": "Runde {round} entsperren?",
+  "@scoreUnlockTitleRound": {
+    "description": "Title of the dialog that unlocks a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLockBodyScore": "Bis zur Entsperrung kann niemand diesen Punktwert in Runde {round}, Gruppe {group} eingeben, korrigieren, verschieben oder prüfen.",
+  "@scoreLockBodyScore": {
+    "description": "Body of the dialog that locks one score.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreUnlockBodyScore": "Hebt die eigene Sperre dieses Punktwerts in Runde {round}, Gruppe {group} auf. Die Eingabe hängt auch von Gruppe, Runde und Wettbewerb ab: Ist eines davon gesperrt oder der Wettbewerb abgeschlossen, bleibt die Eingabe geschlossen.",
+  "@scoreUnlockBodyScore": {
+    "description": "Body of the dialog that unlocks one score.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreLockBodyGroup": "{scores, plural, =1{Sperrt den 1 Punktwert dieser Gruppe.} other{Sperrt die {scores} Punktwerte dieser Gruppe.}} Bis zur Entsperrung kann niemand sie eingeben, korrigieren, verschieben oder prüfen.",
+  "@scoreLockBodyGroup": {
+    "description": "Body of the dialog that locks a group, with the number of scores it covers.",
+    "placeholders": {
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreUnlockBodyGroup": "{scores, plural, =1{Hebt die eigene Sperre dieser Gruppe für ihren 1 Punktwert auf.} other{Hebt die eigene Sperre dieser Gruppe für ihre {scores} Punktwerte auf.}} Einzeln gesperrte Punktwerte bleiben gesperrt, und die Eingabe hängt weiterhin von Runde und Wettbewerb ab.",
+  "@scoreUnlockBodyGroup": {
+    "description": "Body of the dialog that unlocks a group, with the number of scores it covers.",
+    "placeholders": {
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLockBodyRound": "Sperrt {groups, plural, =1{1 Gruppe} other{{groups} Gruppen}} und {scores, plural, =1{1 Punktwert} other{{scores} Punktwerte}} dieser Runde. Bis zur Entsperrung kann niemand sie eingeben, korrigieren, verschieben oder prüfen.",
+  "@scoreLockBodyRound": {
+    "description": "Body of the dialog that locks a round, with the numbers of groups and scores it covers.",
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreUnlockBodyRound": "Hebt die Sperre dieser Runde für {groups, plural, =1{1 Gruppe} other{{groups} Gruppen}} und {scores, plural, =1{1 Punktwert} other{{scores} Punktwerte}} auf. Einzeln gesperrte Gruppen und Punktwerte bleiben gesperrt, und die Eingabe hängt weiterhin vom Wettbewerb ab.",
+  "@scoreUnlockBodyRound": {
+    "description": "Body of the dialog that unlocks a round, with the numbers of groups and scores it covers.",
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLockAlready": "{lock, select, lock{Es ist bereits gesperrt.} other{Es ist bereits entsperrt.}} Es ändert sich nichts.",
+  "@scoreLockAlready": {
+    "description": "Text of the lock dialog when the target already has the asked state; lock is \"lock\" or \"unlock\".",
+    "placeholders": {
+      "lock": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreLockNoteLabel": "Notiz (optional)",
+  "@scoreLockNoteLabel": {
+    "description": "Label of the optional note field of the lock dialog."
+  },
+  "scoreLockNoteHelp": "Nur Wettbewerbsleiter sehen diese Notiz.",
+  "@scoreLockNoteHelp": {
+    "description": "Help text under the note field of the lock dialog."
+  },
+  "scoreLockConfirm": "Sperren",
+  "@scoreLockConfirm": {
+    "description": "Confirm button of the dialog that locks."
+  },
+  "scoreUnlockConfirm": "Entsperren",
+  "@scoreUnlockConfirm": {
+    "description": "Confirm button of the dialog that unlocks."
+  },
+  "scoreLockClose": "Schließen",
+  "@scoreLockClose": {
+    "description": "Button that closes the lock dialog after an unlock whose follow-up failed."
+  },
+  "scoreLockRetry": "Erneut versuchen",
+  "@scoreLockRetry": {
+    "description": "Button of the lock dialog that sends the request again after a failure."
+  },
+  "scoreLockStale": "Dies wurde geändert, während der Dialog offen war. Die Seite zeigt jetzt den gespeicherten Stand; versuchen Sie es erneut.",
+  "@scoreLockStale": {
+    "description": "Error in the lock dialog when the target was changed by someone else meanwhile."
+  },
+  "scoreLockFailed": "Die Sperre konnte nicht geändert werden.",
+  "@scoreLockFailed": {
+    "description": "Error in the lock dialog when the server gave no reason."
+  },
+  "scoreLockFollowUpFailed": "Entsperrt, aber die Ergebnisse konnten nicht aktualisiert werden. Versuchen Sie es erneut, um abzuschließen.",
+  "@scoreLockFollowUpFailed": {
+    "description": "Warning in the lock dialog when an unlock is stored but its follow-up failed."
+  },
+  "scoreLockDoneScore": "Punktwert gesperrt.",
+  "@scoreLockDoneScore": {
+    "description": "Message after a score was locked."
+  },
+  "scoreUnlockDoneScore": "Punktwert entsperrt.",
+  "@scoreUnlockDoneScore": {
+    "description": "Message after a score was unlocked."
+  },
+  "scoreLockDoneGroup": "Gruppe gesperrt.",
+  "@scoreLockDoneGroup": {
+    "description": "Message after a group was locked."
+  },
+  "scoreUnlockDoneGroup": "Gruppe entsperrt.",
+  "@scoreUnlockDoneGroup": {
+    "description": "Message after a group was unlocked."
+  },
+  "scoreLockDoneRound": "Runde gesperrt.",
+  "@scoreLockDoneRound": {
+    "description": "Message after a round was locked."
+  },
+  "scoreUnlockDoneRound": "Runde entsperrt.",
+  "@scoreUnlockDoneRound": {
+    "description": "Message after a round was unlocked."
+  },
+  "scoreLockCoverageChanged": "Was gesperrt wird, hat sich geändert, während der Dialog offen war. Die Zahlen oben sind aktualisiert; prüfen Sie sie und bestätigen Sie erneut.",
+  "@scoreLockCoverageChanged": {
+    "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
   }
 }
