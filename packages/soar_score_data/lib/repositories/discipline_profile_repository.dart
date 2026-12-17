@@ -28,6 +28,10 @@ class DisciplineProfileRepository extends DriftRepository
   }
 
   @override
+  Future<core.DisciplineProfile?> findHeadById(core.Id id) =>
+      _profiles.find(id);
+
+  @override
   Future<List<core.DisciplineProfileWithRules>> listPublished() async {
     final profiles = [
       for (final profile in await _profiles.all(orderBy: 'type, version, id'))

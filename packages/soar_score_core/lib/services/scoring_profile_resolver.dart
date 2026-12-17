@@ -29,7 +29,7 @@ Future<ScoringProfile> resolveContestProfile(
   ContestConfigurationRevision revision, {
   String Function(String name) notSupported = _resultsNotSupported,
 }) async {
-  final stored = await repository.disciplineProfileRepository.findById(
+  final stored = await repository.disciplineProfileRepository.findHeadById(
     revision.disciplineProfileId,
   );
   if (stored == null) {
@@ -40,11 +40,11 @@ Future<ScoringProfile> resolveContestProfile(
   }
   final registry = ScoringProfileRegistry([F5jProfile(), AlesProfile()]);
   try {
-    return registry.resolve(stored.profile.type, stored.profile.version);
+    return registry.resolve(stored.type, stored.version);
   } on UnknownScoringProfileError {
     throw ContestStateError(
       'discipline_not_supported',
-      notSupported(stored.profile.name),
+      notSupported(stored.name),
     );
   }
 }
