@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_api/soar_score_api.dart';
@@ -54,6 +56,13 @@ Future<void> _openDialog(WidgetTester tester) async {
   final first = scoringAssignmentId(1, 1);
   await tester.tap(_key('score-indicator-review-open-${first.value}'));
   await tester.pumpAndSettle();
+}
+
+class _PopCounter extends NavigatorObserver {
+  int pops = 0;
+
+  @override
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) => pops++;
 }
 
 void main() {
@@ -159,6 +168,45 @@ void main() {
     expect(_key('review-dialog'), findsNothing);
     expect(find.text(_l10n.reviewApproved), findsOneWidget);
   });
+
+  for (final dismissal in ['tap outside', 'Escape']) {
+    testWidgets('$dismissal cannot close the dialog before it rebuilds', (
+      tester,
+    ) async {
+      final server = _server()..holdReviewDecision = Completer<void>();
+      final pops = _PopCounter();
+      await pumpScoringPage(
+        tester,
+        server,
+        round: 1,
+        group: 1,
+        observers: [pops],
+      );
+      await _openDialog(tester);
+      final before = pops.pops;
+
+      // Approve starts the request; no frame runs before the dismissal.
+      tester.widget<FilledButton>(_key('review-approve')).onPressed!();
+      if (dismissal == 'Escape') {
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      } else {
+        await tester.tapAt(const Offset(2, 2));
+      }
+      // Let a route that wrongly started to pop finish its animation.
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(pops.pops, before, reason: 'the dialog route was popped');
+      expect(_key('review-dialog'), findsOneWidget);
+
+      server.holdReviewDecision!.complete();
+      await tester.pumpAndSettle();
+
+      expect(pops.pops, before + 1);
+      expect(server.reviewDecisions, hasLength(1));
+      expect(_key('review-dialog'), findsNothing);
+      expect(find.text(_l10n.reviewApproved), findsOneWidget);
+    });
+  }
 
   testWidgets('a stale answer reloads the review before offering Close', (
     tester,

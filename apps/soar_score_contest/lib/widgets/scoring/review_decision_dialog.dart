@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show ValueListenable, ValueNotifier;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
@@ -82,7 +84,15 @@ class ReviewDecisionDialog extends StatefulWidget {
 class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
   final _message = TextEditingController();
   late DirectorReviewDto _review = widget.review;
-  bool _busy = false;
+
+  /// Whether a decision or reload is out. The route's pop permission follows
+  /// it at once (see [_PopWhileIdle]), not on the next rebuild, so an outside
+  /// tap or Escape cannot close the dialog in between.
+  bool get _busy => !_popGate.canPop.value;
+  final _popGate = _PopWhileIdle();
+  ModalRoute<Object?>? _route;
+
+  void _setBusy(bool busy) => _popGate.canPop.value = !busy;
 
   /// A stale answer arrived and the review could not be read again.
   bool _reloadNeeded = false;
@@ -94,7 +104,20 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
   bool get _stale => _review.stale || _staleNow;
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route != _route) {
+      _route?.unregisterPopEntry(_popGate);
+      _route = route;
+      _route?.registerPopEntry(_popGate);
+    }
+  }
+
+  @override
   void dispose() {
+    _route?.unregisterPopEntry(_popGate);
+    _popGate.canPop.dispose();
     _message.dispose();
     super.dispose();
   }
@@ -105,7 +128,7 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
     if (_busy) return;
     final words = AppLocalizations.of(context);
     setState(() {
-      _busy = true;
+      _setBusy(true);
       _error = null;
     });
     final result = await widget.controller.decide(
@@ -125,12 +148,12 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
         await _reloadAfterStale(decision);
       case ReviewDecisionStatus.hostedOnly:
         setState(() {
-          _busy = false;
+          _setBusy(false);
           _error = words.reviewNeedsHostedService;
         });
       case ReviewDecisionStatus.failed:
         setState(() {
-          _busy = false;
+          _setBusy(false);
           _error =
               widget.controller.decisionFailure?.sentence ??
               words.reviewLoadFailed;
@@ -146,14 +169,14 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
   Future<void> _reloadAfterStale(ReviewDecisionOutcome decision) async {
     final words = AppLocalizations.of(context);
     setState(() {
-      _busy = true;
+      _setBusy(true);
       _error = null;
     });
     await widget.controller.load();
     if (!mounted) return;
     if (widget.controller.loadFailure != null) {
       setState(() {
-        _busy = false;
+        _setBusy(false);
         _reloadNeeded = true;
         _staleNow = true;
         _error = words.reviewLoadFailed;
@@ -170,7 +193,7 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
       return;
     }
     setState(() {
-      _busy = false;
+      _setBusy(false);
       _reloadNeeded = false;
       _review = fresh;
       // The service decides: a request it now lists as current can be
@@ -201,179 +224,176 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
     final canDecide = !_busy && !widget.locked;
     // The decision is out while busy: closing then would skip the refresh
     // that follows it, whatever the service decides.
-    return PopScope(
-      canPop: !_busy,
-      child: AlertDialog(
-        key: const ValueKey('review-dialog'),
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(words.reviewDialogTitle(widget.pilotName)),
-            Text(
-              words.reviewDialogWhere(review.round, widget.groupName),
-              style: theme.textTheme.bodyMedium,
-            ),
-          ],
-        ),
-        content: SizedBox(
-          width: 480,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+    return AlertDialog(
+      key: const ValueKey('review-dialog'),
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(words.reviewDialogTitle(widget.pilotName)),
+          Text(
+            words.reviewDialogWhere(review.round, widget.groupName),
+            style: theme.textTheme.bodyMedium,
+          ),
+        ],
+      ),
+      content: SizedBox(
+        width: 480,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                review.requestedBy == 'helper'
+                    ? words.reviewRequestedByHelper(requestedAt)
+                    : words.reviewRequestedByPilot(requestedAt),
+                key: const ValueKey('review-requested-by'),
+                style: theme.textTheme.bodySmall,
+              ),
+              const SizedBox(height: 12),
+              _labelled(
+                theme,
+                words.reviewCurrentLabel,
+                current,
+                const ValueKey('review-current'),
+              ),
+              const SizedBox(height: 8),
+              _labelled(
+                theme,
+                words.reviewProposedLabel,
+                proposed,
+                const ValueKey('review-proposed'),
+              ),
+              if (message != null && message.isNotEmpty) ...[
+                const SizedBox(height: 12),
                 Text(
-                  review.requestedBy == 'helper'
-                      ? words.reviewRequestedByHelper(requestedAt)
-                      : words.reviewRequestedByPilot(requestedAt),
-                  key: const ValueKey('review-requested-by'),
+                  words.reviewMessageHeading,
+                  style: theme.textTheme.labelMedium,
+                ),
+                Text(
+                  message,
+                  key: const ValueKey('review-participant-message'),
+                ),
+              ],
+              if (_stale) ...[
+                const SizedBox(height: 12),
+                Text(
+                  words.reviewStaleNote,
+                  key: const ValueKey('review-stale-note'),
+                ),
+                Text(
+                  words.reviewBaseRevision(
+                    review.baseScoreRevision,
+                    review.scoreRevision,
+                  ),
+                  key: const ValueKey('review-base-revision'),
                   style: theme.textTheme.bodySmall,
                 ),
+              ],
+              if (widget.locked) ...[
                 const SizedBox(height: 12),
-                _labelled(
-                  theme,
-                  words.reviewCurrentLabel,
-                  current,
-                  const ValueKey('review-current'),
+                Text(
+                  words.reviewLockedNote,
+                  key: const ValueKey('review-locked-note'),
+                  style: TextStyle(color: theme.colorScheme.error),
                 ),
-                const SizedBox(height: 8),
-                _labelled(
-                  theme,
-                  words.reviewProposedLabel,
-                  proposed,
-                  const ValueKey('review-proposed'),
+              ],
+              if (widget.retired) ...[
+                const SizedBox(height: 12),
+                Text(
+                  words.reviewRetiredNote,
+                  key: const ValueKey('review-retired-note'),
                 ),
-                if (message != null && message.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  Text(
-                    words.reviewMessageHeading,
-                    style: theme.textTheme.labelMedium,
-                  ),
-                  Text(
-                    message,
-                    key: const ValueKey('review-participant-message'),
-                  ),
-                ],
-                if (_stale) ...[
-                  const SizedBox(height: 12),
-                  Text(
-                    words.reviewStaleNote,
-                    key: const ValueKey('review-stale-note'),
-                  ),
-                  Text(
-                    words.reviewBaseRevision(
-                      review.baseScoreRevision,
-                      review.scoreRevision,
-                    ),
-                    key: const ValueKey('review-base-revision'),
-                    style: theme.textTheme.bodySmall,
-                  ),
-                ],
-                if (widget.locked) ...[
-                  const SizedBox(height: 12),
-                  Text(
-                    words.reviewLockedNote,
-                    key: const ValueKey('review-locked-note'),
+              ],
+              const SizedBox(height: 16),
+              TextField(
+                key: const ValueKey('review-decision-message'),
+                controller: _message,
+                enabled: !_busy,
+                maxLength: reviewMessageLimit,
+                maxLines: 3,
+                minLines: 1,
+                decoration: InputDecoration(
+                  labelText: words.reviewDecisionMessageLabel,
+                  helperText: words.reviewDecisionMessageHelper,
+                  helperMaxLines: 2,
+                ),
+              ),
+              if (_error case final error?)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(
+                    error,
+                    key: const ValueKey('review-error'),
                     style: TextStyle(color: theme.colorScheme.error),
                   ),
-                ],
-                if (widget.retired) ...[
-                  const SizedBox(height: 12),
-                  Text(
-                    words.reviewRetiredNote,
-                    key: const ValueKey('review-retired-note'),
-                  ),
-                ],
-                const SizedBox(height: 16),
-                TextField(
-                  key: const ValueKey('review-decision-message'),
-                  controller: _message,
-                  enabled: !_busy,
-                  maxLength: reviewMessageLimit,
-                  maxLines: 3,
-                  minLines: 1,
-                  decoration: InputDecoration(
-                    labelText: words.reviewDecisionMessageLabel,
-                    helperText: words.reviewDecisionMessageHelper,
-                    helperMaxLines: 2,
-                  ),
                 ),
-                if (_error case final error?)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Text(
-                      error,
-                      key: const ValueKey('review-error'),
-                      style: TextStyle(color: theme.colorScheme.error),
-                    ),
-                  ),
-              ],
-            ),
+            ],
           ),
         ),
-        actions: [
+      ),
+      actions: [
+        TextButton(
+          key: const ValueKey('review-cancel'),
+          onPressed: _busy
+              ? null
+              : () {
+                  // The live state, not the last frame's: a tap can run
+                  // between starting a decision and the rebuild.
+                  if (_busy) return;
+                  Navigator.of(context).pop();
+                },
+          child: Text(words.cancelButton),
+        ),
+        if (_reloadNeeded)
           TextButton(
-            key: const ValueKey('review-cancel'),
+            key: const ValueKey('review-reload'),
             onPressed: _busy
                 ? null
                 : () {
-                    // The live state, not the last frame's: a tap can run
-                    // between starting a decision and the rebuild.
+                    // The live state: a second tap before the rebuild
+                    // must not start a second read that pops again.
                     if (_busy) return;
-                    Navigator.of(context).pop();
+                    unawaited(
+                      _reloadAfterStale(ReviewDecisionOutcome.supersede),
+                    );
                   },
-            child: Text(words.cancelButton),
+            child: Text(words.scoreRefresh),
           ),
-          if (_reloadNeeded)
-            TextButton(
-              key: const ValueKey('review-reload'),
-              onPressed: _busy
-                  ? null
-                  : () {
-                      // The live state: a second tap before the rebuild
-                      // must not start a second read that pops again.
-                      if (_busy) return;
-                      unawaited(
-                        _reloadAfterStale(ReviewDecisionOutcome.supersede),
-                      );
-                    },
-              child: Text(words.scoreRefresh),
+        if (_stale)
+          Tooltip(
+            message: words.reviewCloseTooltip,
+            child: FilledButton(
+              key: const ValueKey('review-supersede'),
+              onPressed: canDecide && !_reloadNeeded
+                  ? () => _decide(ReviewDecisionOutcome.supersede)
+                  : null,
+              child: Text(words.reviewClose),
             ),
-          if (_stale)
-            Tooltip(
-              message: words.reviewCloseTooltip,
-              child: FilledButton(
-                key: const ValueKey('review-supersede'),
-                onPressed: canDecide && !_reloadNeeded
-                    ? () => _decide(ReviewDecisionOutcome.supersede)
-                    : null,
-                child: Text(words.reviewClose),
-              ),
-            )
-          else ...[
-            Tooltip(
-              message: words.reviewRejectTooltip,
-              child: OutlinedButton(
-                key: const ValueKey('review-reject'),
-                onPressed: canDecide
-                    ? () => _decide(ReviewDecisionOutcome.reject)
-                    : null,
-                child: Text(words.reviewReject),
-              ),
+          )
+        else ...[
+          Tooltip(
+            message: words.reviewRejectTooltip,
+            child: OutlinedButton(
+              key: const ValueKey('review-reject'),
+              onPressed: canDecide
+                  ? () => _decide(ReviewDecisionOutcome.reject)
+                  : null,
+              child: Text(words.reviewReject),
             ),
-            Tooltip(
-              message: words.reviewApproveTooltip,
-              child: FilledButton(
-                key: const ValueKey('review-approve'),
-                onPressed: canDecide
-                    ? () => _decide(ReviewDecisionOutcome.approve)
-                    : null,
-                child: Text(words.reviewApprove),
-              ),
+          ),
+          Tooltip(
+            message: words.reviewApproveTooltip,
+            child: FilledButton(
+              key: const ValueKey('review-approve'),
+              onPressed: canDecide
+                  ? () => _decide(ReviewDecisionOutcome.approve)
+                  : null,
+              child: Text(words.reviewApprove),
             ),
-          ],
+          ),
         ],
-      ),
+      ],
     );
   }
 
@@ -385,4 +405,14 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
           Text(value, key: key, style: theme.textTheme.bodyLarge),
         ],
       );
+}
+
+/// Pop permission for the dialog's route that changes the moment a decision
+/// starts or ends. `PopScope.canPop` only reaches the route when the widget
+/// rebuilds, so an outside tap or Escape could still close the dialog first.
+class _PopWhileIdle extends PopEntry<Object?> {
+  final canPop = ValueNotifier<bool>(true);
+
+  @override
+  ValueListenable<bool> get canPopNotifier => canPop;
 }

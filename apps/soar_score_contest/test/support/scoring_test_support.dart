@@ -1516,6 +1516,9 @@ Future<void> pumpScoringPage(
 
   /// The text size choice as a multiplier (Extra large is 1.5).
   double textScale = 1,
+
+  /// Observers on the router's navigator, to count route pops.
+  List<NavigatorObserver> observers = const [],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -1524,6 +1527,7 @@ Future<void> pumpScoringPage(
   final scoringGuard = UnsavedChangesGuard();
   final drawGuard = UnsavedChangesGuard();
   final router = GoRouter(
+    observers: observers,
     initialLocation: contestScoringPath(
       matrixContestId,
       round: round,
