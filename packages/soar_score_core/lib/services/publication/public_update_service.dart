@@ -402,6 +402,26 @@ class PublicUpdateService {
     if (changed.difference(_scoreTypes).isEmpty) {
       return recoverPending(contestId, retryKey: 'sync-$exchangeMutationId');
     }
+    // An exact retry of an exchange sees every mutation as a replay, so its
+    // types also hold ones the first pass did not count as fresh (a
+    // configuration change accepted earlier, beside a fresh score). Decide
+    // the score part and the unchanged configuration the way the first pass
+    // did, so the retry does not publish a duplicate under another key.
+    PublishResult? scorePublish;
+    if (publicContestChanged == null) {
+      if (changed.intersection(_scoreTypes).isNotEmpty) {
+        scorePublish = await recoverPending(
+          contestId,
+          retryKey: 'sync-$exchangeMutationId',
+        );
+        changed.removeAll(_scoreTypes);
+      }
+      if (changed.contains('ContestConfigurationRevision') &&
+          !await _configurationBehindProjection(identity)) {
+        changed.remove('ContestConfigurationRevision');
+      }
+      if (changed.isEmpty) return scorePublish;
+    }
     if (mode == PublicUpdateMode.roundCompletion &&
         !await _worthPublishing(contestId, changed, assignmentIds)) {
       return null;
@@ -414,10 +434,11 @@ class PublicUpdateService {
       for (var attempt = 1; ; attempt++) {
         try {
           return await _publication.publishAutomatically(
-            contestId,
-            clientMutationId: 'auto-sync-$exchangeMutationId',
-            holdBack: (latest) => _heldBackRounds(contestId, latest, mode),
-          );
+                contestId,
+                clientMutationId: 'auto-sync-$exchangeMutationId',
+                holdBack: (latest) => _heldBackRounds(contestId, latest, mode),
+              ) ??
+              scorePublish;
         } on ContestStateError {
           rethrow;
         } on Object {
@@ -462,6 +483,21 @@ class PublicUpdateService {
     return scores.rounds.any(
       (round) => roundIds.contains(round.roundId) && round.isComplete,
     );
+  }
+
+  /// Whether the contest's latest configuration is newer than the one the
+  /// public projection was built from.
+  Future<bool> _configurationBehindProjection(
+    PublicationIdentity identity,
+  ) async {
+    final latest = await repository.contestConfigurationRevisionRepository
+        .latestForContest(identity.contestId!);
+    final projectionId = identity.currentProjectionId;
+    if (latest == null || projectionId == null) return true;
+    final projection = await repository.publicationProjectionRepository
+        .findById(projectionId);
+    return projection == null ||
+        projection.configRevision < latest.revisionNumber;
   }
 
   /// Whether the contest differs from the projection that is public now in

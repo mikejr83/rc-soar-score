@@ -660,6 +660,32 @@ void _tests(Backend backend) {
       expect((await pending()).single.version, marked);
     });
 
+    test('an exact retry of a batch with an earlier accepted configuration '
+        'beside a fresh score publishes nothing more', () async {
+      await open(core.PublicUpdateMode.automatic);
+      await _saveConfig(
+        harness,
+        contestId,
+        base: await publishedConfigRevision(),
+        options: {
+          'public_update_mode': core.PublicUpdateMode.automatic.json,
+          'drop_after_rounds': [1],
+        },
+      );
+      // The configuration is accepted, but its acknowledgment is lost.
+      await harness.exchange(scope, mutations: await harness.outbox(scope));
+      final sent = await enter(rounds[0].take(1));
+      final before = await projectionRevision();
+
+      final first = await harness.exchange(scope, mutations: sent);
+      expect(first.results.where((r) => r.replayed), isNotEmpty);
+      expect(await projectionRevision(), before + 1);
+
+      final retry = await harness.exchange(scope, mutations: sent);
+      expect(retry.results.every((r) => r.replayed), isTrue);
+      expect(await projectionRevision(), before + 1);
+    });
+
     test('a round RoundCompletion withholds stays pending', () async {
       await open(core.PublicUpdateMode.roundCompletion);
       final before = await projectionRevision();
