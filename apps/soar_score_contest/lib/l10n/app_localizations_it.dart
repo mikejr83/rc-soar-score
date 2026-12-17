@@ -10473,4 +10473,206 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get pilotAccountsUnavailable =>
       'Impossibile raggiungere l’elenco dei piloti. Riprova più tardi.';
+
+  @override
+  String get scoreLockMenuScore => 'Blocca punteggio';
+
+  @override
+  String get scoreUnlockMenuScore => 'Sblocca punteggio';
+
+  @override
+  String get scoreLockMenuGroup => 'Blocca gruppo';
+
+  @override
+  String get scoreUnlockMenuGroup => 'Sblocca gruppo';
+
+  @override
+  String get scoreLockMenuRound => 'Blocca manche';
+
+  @override
+  String get scoreUnlockMenuRound => 'Sblocca manche';
+
+  @override
+  String get scoreLockNoteAdmin => 'Amministrazione bloccata: sbloccala prima';
+
+  @override
+  String get scoreLockNoteUnsavedRows =>
+      'Salva o scarta prima le righe non salvate';
+
+  @override
+  String get scoreLockNoteUnsavedRow =>
+      'Salva o scarta prima le modifiche di questa riga';
+
+  @override
+  String get scoreLockToolbarHint =>
+      'Blocca questo gruppo in modo che nulla possa cambiare.';
+
+  @override
+  String scoreLockedScoresChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count punteggi bloccati',
+      one: '1 punteggio bloccato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scoreLockTitleScore(String pilot) {
+    return 'Bloccare il punteggio di $pilot?';
+  }
+
+  @override
+  String scoreUnlockTitleScore(String pilot) {
+    return 'Sbloccare il punteggio di $pilot?';
+  }
+
+  @override
+  String scoreLockTitleGroup(String group, int round) {
+    return 'Bloccare il gruppo $group della manche $round?';
+  }
+
+  @override
+  String scoreUnlockTitleGroup(String group, int round) {
+    return 'Sbloccare il gruppo $group della manche $round?';
+  }
+
+  @override
+  String scoreLockTitleRound(int round) {
+    return 'Bloccare la manche $round?';
+  }
+
+  @override
+  String scoreUnlockTitleRound(int round) {
+    return 'Sbloccare la manche $round?';
+  }
+
+  @override
+  String scoreLockBodyScore(int round, String group) {
+    return 'Finché non viene sbloccato, nessuno può inserire, correggere, spostare o rivedere questo punteggio nella manche $round, gruppo $group.';
+  }
+
+  @override
+  String scoreUnlockBodyScore(int round, String group) {
+    return 'Rimuove il blocco proprio di questo punteggio nella manche $round, gruppo $group. L’inserimento dipende anche da gruppo, manche e gara: se uno di essi è bloccato o la gara è completata, l’inserimento resta chiuso.';
+  }
+
+  @override
+  String scoreLockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: 'Blocca i $scores punteggi di questo gruppo.',
+      one: 'Blocca il 1 punteggio di questo gruppo.',
+    );
+    return '$_temp0 Finché non viene sbloccato, nessuno può inserirli, correggerli, spostarli o rivederli.';
+  }
+
+  @override
+  String scoreUnlockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other:
+          'Rimuove il blocco proprio di questo gruppo sui suoi $scores punteggi.',
+      one: 'Rimuove il blocco proprio di questo gruppo sul suo 1 punteggio.',
+    );
+    return '$_temp0 I punteggi bloccati singolarmente restano bloccati e l’inserimento dipende ancora da manche e gara.';
+  }
+
+  @override
+  String scoreLockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups gruppi',
+      one: '1 gruppo',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores punteggi',
+      one: '1 punteggio',
+    );
+    return 'Blocca $_temp0 e $_temp1 di questa manche. Finché non viene sbloccata, nessuno può inserirli, correggerli, spostarli o rivederli.';
+  }
+
+  @override
+  String scoreUnlockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups gruppi',
+      one: '1 gruppo',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores punteggi',
+      one: '1 punteggio',
+    );
+    return 'Rimuove il blocco di questa manche su $_temp0 e $_temp1. I gruppi e i punteggi bloccati singolarmente restano bloccati e l’inserimento dipende ancora dalla gara.';
+  }
+
+  @override
+  String scoreLockAlready(String lock) {
+    String _temp0 = intl.Intl.selectLogic(lock, {
+      'lock': 'È già bloccato.',
+      'other': 'È già sbloccato.',
+    });
+    return '$_temp0 Non cambia nulla.';
+  }
+
+  @override
+  String get scoreLockNoteLabel => 'Nota (facoltativa)';
+
+  @override
+  String get scoreLockNoteHelp =>
+      'Solo i direttori possono vedere questa nota.';
+
+  @override
+  String get scoreLockConfirm => 'Blocca';
+
+  @override
+  String get scoreUnlockConfirm => 'Sblocca';
+
+  @override
+  String get scoreLockClose => 'Chiudi';
+
+  @override
+  String get scoreLockRetry => 'Riprova';
+
+  @override
+  String get scoreLockStale =>
+      'Questo è cambiato mentre la finestra era aperta. La pagina mostra ora ciò che è salvato; riprova.';
+
+  @override
+  String get scoreLockFailed => 'Non è stato possibile cambiare il blocco.';
+
+  @override
+  String get scoreLockFollowUpFailed =>
+      'Sbloccato, ma i risultati non si sono potuti aggiornare. Riprova per completare.';
+
+  @override
+  String get scoreLockDoneScore => 'Punteggio bloccata.';
+
+  @override
+  String get scoreUnlockDoneScore => 'Punteggio sbloccata.';
+
+  @override
+  String get scoreLockDoneGroup => 'Gruppo bloccato.';
+
+  @override
+  String get scoreUnlockDoneGroup => 'Gruppo sbloccato.';
+
+  @override
+  String get scoreLockDoneRound => 'Manche bloccata.';
+
+  @override
+  String get scoreUnlockDoneRound => 'Manche sbloccata.';
+
+  @override
+  String get scoreLockCoverageChanged =>
+      'Ciò che copre è cambiato mentre la finestra era aperta. I numeri sopra sono aggiornati; controllali e conferma di nuovo.';
 }

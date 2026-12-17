@@ -10509,4 +10509,207 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get pilotAccountsUnavailable =>
       'L’annuaire des pilotes est inaccessible. Réessayez plus tard.';
+
+  @override
+  String get scoreLockMenuScore => 'Verrouiller le score';
+
+  @override
+  String get scoreUnlockMenuScore => 'Déverrouiller le score';
+
+  @override
+  String get scoreLockMenuGroup => 'Verrouiller le groupe';
+
+  @override
+  String get scoreUnlockMenuGroup => 'Déverrouiller le groupe';
+
+  @override
+  String get scoreLockMenuRound => 'Verrouiller la manche';
+
+  @override
+  String get scoreUnlockMenuRound => 'Déverrouiller la manche';
+
+  @override
+  String get scoreLockNoteAdmin =>
+      'Administration verrouillée : déverrouillez-la d’abord';
+
+  @override
+  String get scoreLockNoteUnsavedRows =>
+      'Enregistrez ou abandonnez d’abord les lignes non enregistrées';
+
+  @override
+  String get scoreLockNoteUnsavedRow =>
+      'Enregistrez ou abandonnez d’abord les modifications de cette ligne';
+
+  @override
+  String get scoreLockToolbarHint =>
+      'Verrouille ce groupe pour que rien n’y soit modifié.';
+
+  @override
+  String scoreLockedScoresChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scores verrouillés',
+      one: '1 score verrouillé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scoreLockTitleScore(String pilot) {
+    return 'Verrouiller le score de $pilot ?';
+  }
+
+  @override
+  String scoreUnlockTitleScore(String pilot) {
+    return 'Déverrouiller le score de $pilot ?';
+  }
+
+  @override
+  String scoreLockTitleGroup(String group, int round) {
+    return 'Verrouiller le groupe $group de la manche $round ?';
+  }
+
+  @override
+  String scoreUnlockTitleGroup(String group, int round) {
+    return 'Déverrouiller le groupe $group de la manche $round ?';
+  }
+
+  @override
+  String scoreLockTitleRound(int round) {
+    return 'Verrouiller la manche $round ?';
+  }
+
+  @override
+  String scoreUnlockTitleRound(int round) {
+    return 'Déverrouiller la manche $round ?';
+  }
+
+  @override
+  String scoreLockBodyScore(int round, String group) {
+    return 'Tant qu’il n’est pas déverrouillé, personne ne peut saisir, corriger, déplacer ni examiner ce score dans la manche $round, groupe $group.';
+  }
+
+  @override
+  String scoreUnlockBodyScore(int round, String group) {
+    return 'Supprime le verrouillage propre de ce score dans la manche $round, groupe $group. La saisie dépend aussi du groupe, de la manche et du concours : si l’un est verrouillé ou si le concours est terminé, la saisie reste fermée.';
+  }
+
+  @override
+  String scoreLockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: 'Verrouille les $scores scores de ce groupe.',
+      one: 'Verrouille le 1 score de ce groupe.',
+    );
+    return '$_temp0 Tant que le groupe n’est pas déverrouillé, personne ne peut les saisir, les corriger, les déplacer ni les examiner.';
+  }
+
+  @override
+  String scoreUnlockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other:
+          'Supprime le verrouillage propre de ce groupe sur ses $scores scores.',
+      one: 'Supprime le verrouillage propre de ce groupe sur son 1 score.',
+    );
+    return '$_temp0 Les scores verrouillés séparément restent verrouillés, et la saisie dépend toujours de la manche et du concours.';
+  }
+
+  @override
+  String scoreLockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups groupes',
+      one: '1 groupe',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores scores',
+      one: '1 score',
+    );
+    return 'Verrouille $_temp0 et $_temp1 de cette manche. Tant qu’elle n’est pas déverrouillée, personne ne peut les saisir, les corriger, les déplacer ni les examiner.';
+  }
+
+  @override
+  String scoreUnlockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups groupes',
+      one: '1 groupe',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores scores',
+      one: '1 score',
+    );
+    return 'Supprime le verrouillage de cette manche sur $_temp0 et $_temp1. Les groupes et scores verrouillés séparément restent verrouillés, et la saisie dépend toujours du concours.';
+  }
+
+  @override
+  String scoreLockAlready(String lock) {
+    String _temp0 = intl.Intl.selectLogic(lock, {
+      'lock': 'C’est déjà verrouillé.',
+      'other': 'C’est déjà déverrouillé.',
+    });
+    return '$_temp0 Rien ne change.';
+  }
+
+  @override
+  String get scoreLockNoteLabel => 'Note (facultative)';
+
+  @override
+  String get scoreLockNoteHelp =>
+      'Seuls les directeurs peuvent voir cette note.';
+
+  @override
+  String get scoreLockConfirm => 'Verrouiller';
+
+  @override
+  String get scoreUnlockConfirm => 'Déverrouiller';
+
+  @override
+  String get scoreLockClose => 'Fermer';
+
+  @override
+  String get scoreLockRetry => 'Réessayer';
+
+  @override
+  String get scoreLockStale =>
+      'Cela a changé pendant que la boîte de dialogue était ouverte. La page affiche maintenant ce qui est enregistré ; réessayez.';
+
+  @override
+  String get scoreLockFailed => 'Le verrouillage n’a pas pu être modifié.';
+
+  @override
+  String get scoreLockFollowUpFailed =>
+      'Déverrouillé, mais les résultats n’ont pas pu être mis à jour. Réessayez pour terminer.';
+
+  @override
+  String get scoreLockDoneScore => 'Score verrouillé.';
+
+  @override
+  String get scoreUnlockDoneScore => 'Score déverrouillé.';
+
+  @override
+  String get scoreLockDoneGroup => 'Groupe verrouillé.';
+
+  @override
+  String get scoreUnlockDoneGroup => 'Groupe déverrouillé.';
+
+  @override
+  String get scoreLockDoneRound => 'Manche verrouillée.';
+
+  @override
+  String get scoreUnlockDoneRound => 'Manche déverrouillée.';
+
+  @override
+  String get scoreLockCoverageChanged =>
+      'Ce que cela couvre a changé pendant que la boîte de dialogue était ouverte. Les chiffres ci-dessus sont à jour ; vérifiez-les et confirmez à nouveau.';
 }

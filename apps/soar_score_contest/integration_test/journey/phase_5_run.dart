@@ -335,6 +335,63 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
   );
 
   await journey.step(
+    'Round 1: a score, a group and a round are locked and unlocked, each after asking',
+    () => inContest(() async {
+      await openRoundGroup(tester, 1, 1);
+      final id = anyRow(tester).id.value;
+      final lockedScores = find.text('1 score locked');
+      Future<void> confirm() async {
+        await pumpUntilFound(tester, _key('score-lock-dialog'));
+        await tapVisible(tester, _key('score-lock-confirm'));
+        await pumpUntilGone(tester, _key('score-lock-dialog'));
+      }
+
+      // A score: cancel changes nothing; lock with a note; unlock.
+      await tapVisible(tester, _key('row-menu-$id'));
+      await tapVisible(tester, _key('menu-lock-score'));
+      await pumpUntilFound(tester, _key('score-lock-note'));
+      await tapVisible(tester, _key('score-lock-cancel'));
+      await pumpUntilGone(tester, _key('score-lock-dialog'));
+      expect(lockedScores, findsNothing);
+
+      await tapVisible(tester, _key('row-menu-$id'));
+      await tapVisible(tester, _key('menu-lock-score'));
+      await pumpUntilFound(tester, _key('score-lock-note'));
+      await enterIn(tester, fieldWithKey('score-lock-note'), 'Protest filed');
+      await confirm();
+      await pumpUntilFound(tester, lockedScores);
+      await tapVisible(tester, _key('row-menu-$id'));
+      await pumpUntilFound(tester, find.text('Unlock score'));
+      await tapVisible(tester, _key('menu-lock-score'));
+      await pumpUntilFound(tester, _key('score-lock-note'));
+      await confirm();
+      await pumpUntilGone(tester, lockedScores);
+
+      // A group: entry closes with the reason, and Unlock group opens it.
+      await tapVisible(tester, _key('group-more'));
+      await tapVisible(tester, _key('menu-lock-group'));
+      await pumpUntilFound(tester, _key('score-lock-note'));
+      await confirm();
+      await pumpUntilFound(tester, find.text('This group is locked.'));
+      await tapVisible(tester, _key('score-unlock-group'));
+      await pumpUntilFound(tester, _key('score-lock-note'));
+      await confirm();
+      await pumpUntilGone(tester, find.text('This group is locked.'));
+
+      // A round, the same way.
+      await tapVisible(tester, _key('group-more'));
+      await tapVisible(tester, _key('menu-lock-round'));
+      await pumpUntilFound(tester, _key('score-lock-note'));
+      await confirm();
+      await pumpUntilFound(tester, find.text('This round is locked.'));
+      await tapVisible(tester, _key('score-unlock-round'));
+      await pumpUntilFound(tester, _key('score-lock-note'));
+      await confirm();
+      await pumpUntilGone(tester, find.text('This round is locked.'));
+    }),
+  );
+
+  await journey.step(
     'Round 2: the first group is scored, two pilots with a penalty',
     () => inContest(() async {
       await openRoundGroup(tester, 2, 1);

@@ -21,6 +21,10 @@ LockRequest _$LockRequestFromJson(Map<String, dynamic> json) => $checkedCreate(
         'expected_revision',
         (v) => (v as num?)?.toInt(),
       ),
+      expectedCoverage: $checkedConvert(
+        'expected_coverage',
+        (v) => v as String?,
+      ),
       dryRun: $checkedConvert('dry_run', (v) => v as bool? ?? false),
     );
     return val;
@@ -29,6 +33,7 @@ LockRequest _$LockRequestFromJson(Map<String, dynamic> json) => $checkedCreate(
     'roundId': 'round_id',
     'assignmentId': 'assignment_id',
     'expectedRevision': 'expected_revision',
+    'expectedCoverage': 'expected_coverage',
     'dryRun': 'dry_run',
   },
 );
@@ -42,5 +47,6 @@ Map<String, dynamic> _$LockRequestToJson(LockRequest instance) =>
       'assignment_id': ?instance.assignmentId,
       'reason': ?instance.reason,
       'expected_revision': ?instance.expectedRevision,
+      'expected_coverage': ?instance.expectedCoverage,
       'dry_run': instance.dryRun,
     };
