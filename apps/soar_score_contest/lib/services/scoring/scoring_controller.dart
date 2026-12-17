@@ -1277,9 +1277,14 @@ class ScoringController extends ChangeNotifier {
         if (answer.recalculationWarning != null) {
           recalculationWarning = answer.recalculationWarning;
         }
-        // The last chunk's answer decides: a later publish recovers the rounds
-        // an earlier one left pending.
-        publicUpdateWarning = answer.publicUpdateWarning;
+        // The service publishes only when the request adopted or replayed a
+        // row, so only such a chunk's answer says whether the public results
+        // are behind: a later publish recovers the rounds an earlier one left
+        // pending, while a chunk that refused every row says nothing and keeps
+        // the notice already shown.
+        if (answer.outcomes.any((o) => o.promotion != null)) {
+          publicUpdateWarning = answer.publicUpdateWarning;
+        }
       } on Object catch (error) {
         final unreachable =
             error is ApiNetworkError ||

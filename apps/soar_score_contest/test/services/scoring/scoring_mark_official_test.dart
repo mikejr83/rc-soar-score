@@ -217,6 +217,48 @@ void main() {
       expect(c.draftOf(_row(c, 2)).heightText, '99');
     });
 
+    test('keeps the public update notice when nothing is adopted', () async {
+      final server = ScoringServer()
+        ..groupPromotePublicUpdateWarning = 'The public results are behind.'
+        ..seedPendingSubmission(first, a);
+      final c = await _open(server);
+      await c.markAllOfficial();
+      expect(c.publicUpdateWarning, isNotNull);
+
+      // A later request that only refuses its row publishes nothing, so its
+      // answer carries no warning and must not clear the one shown.
+      server
+        ..groupPromotePublicUpdateWarning = null
+        ..seedPendingSubmission(second, b)
+        ..promoteFailures[second] = (409, 'stale_revision');
+      await c.refresh();
+      final summary = await c.markAllOfficial();
+
+      expect(server.promoteRequests, 2);
+      expect(summary.official, 0);
+      expect(summary.nothingAccepted, isTrue);
+      expect(c.publicUpdateWarning, isNotNull);
+    });
+
+    test('clears the public update notice when a row is adopted without a '
+        'warning', () async {
+      final server = ScoringServer()
+        ..groupPromotePublicUpdateWarning = 'The public results are behind.'
+        ..seedPendingSubmission(first, a);
+      final c = await _open(server);
+      await c.markAllOfficial();
+      expect(c.publicUpdateWarning, isNotNull);
+
+      server
+        ..groupPromotePublicUpdateWarning = null
+        ..seedPendingSubmission(second, b);
+      await c.refresh();
+      final summary = await c.markAllOfficial();
+
+      expect(summary.adopted, 1);
+      expect(c.publicUpdateWarning, isNull);
+    });
+
     test('holds back a row with an open review', () async {
       final server = ScoringServer()
         ..seedPendingSubmission(third, a, inReview: true)

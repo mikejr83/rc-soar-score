@@ -128,6 +128,45 @@ void main() {
     expect(_key('scoring-public-update-warning'), findsNothing);
   });
 
+  testWidgets('Mark all shows a notice when the public update failed', (
+    tester,
+  ) async {
+    final server = ScoringServer()
+      ..groupPromotePublicUpdateWarning = 'The public results are behind.'
+      ..seedPendingSubmission(scoringAssignmentId(1, 1), _flight)
+      ..seedPendingSubmission(scoringAssignmentId(1, 2), _flight);
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+
+    await tester.tap(_key('score-mark-all-official'));
+    await tester.pumpAndSettle();
+
+    expect(find.text(_l10n.scoreMarkAllDone(2)), findsOneWidget);
+    expect(_key('scoring-public-update-warning'), findsOneWidget);
+    expect(find.text(_l10n.reviewPublicUpdatePending), findsOneWidget);
+
+    await tester.tap(
+      find.descendant(
+        of: _key('scoring-public-update-warning'),
+        matching: find.text(_l10n.commonClose),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(_key('scoring-public-update-warning'), findsNothing);
+  });
+
+  testWidgets('Mark all shows no public update notice when it went well', (
+    tester,
+  ) async {
+    final server = ScoringServer()
+      ..seedPendingSubmission(scoringAssignmentId(1, 1), _flight);
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+
+    await tester.tap(_key('score-mark-all-official'));
+    await tester.pumpAndSettle();
+
+    expect(_key('scoring-public-update-warning'), findsNothing);
+  });
+
   testWidgets('Mark all with every row edited is off and says why', (
     tester,
   ) async {
