@@ -112,6 +112,9 @@ class MemoryDisciplineProfileRepository implements DisciplineProfileRepository {
   Future<DisciplineProfileWithRules?> findById(Id id) async => _all[id];
 
   @override
+  Future<DisciplineProfile?> findHeadById(Id id) async => _all[id]?.profile;
+
+  @override
   Future<List<DisciplineProfileWithRules>> listPublished() async =>
       _all.values.toList();
 

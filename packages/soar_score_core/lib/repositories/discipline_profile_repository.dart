@@ -1,3 +1,4 @@
+import '../models/discipline/discipline_profile.dart';
 import '../models/discipline/discipline_profile_with_rules.dart';
 import '../models/id.dart';
 
@@ -10,6 +11,11 @@ abstract interface class DisciplineProfileRepository {
   /// The profile with [id] and its child rows, or `null` when it is not
   /// stored.
   Future<DisciplineProfileWithRules?> findById(Id id);
+
+  /// The profile row with [id] alone, without its child rows, or `null` when
+  /// it is not stored. One statement, for readers that need only the type,
+  /// version or name.
+  Future<DisciplineProfile?> findHeadById(Id id);
 
   /// Every published profile, by type and version.
   Future<List<DisciplineProfileWithRules>> listPublished();

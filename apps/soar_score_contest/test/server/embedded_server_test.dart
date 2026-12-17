@@ -453,7 +453,7 @@ void main() {
       tokenProvider: () async => second.secret,
     );
     try {
-      expect(seeded, hasLength(5));
+      expect(seeded, hasLength(8));
       expect(await secondClient.contests(), seeded);
     } finally {
       secondClient.close();
