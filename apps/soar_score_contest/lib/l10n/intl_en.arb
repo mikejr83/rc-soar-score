@@ -12192,6 +12192,9 @@
   "@scoreUnlockDoneRound": {
     "description": "Message after a round was unlocked."
   },
+  "@scoreLockCoverageChanged": {
+    "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
+  },
   "aboutHeading": "About",
   "aboutLicencesOnThisDevice": "Licences on this device",
   "aboutLicencesOnThisDeviceHint": "Works without a network connection",
@@ -15323,5 +15326,6 @@
   "scoreLockDoneGroup": "Group locked.",
   "scoreUnlockDoneGroup": "Group unlocked.",
   "scoreLockDoneRound": "Round locked.",
-  "scoreUnlockDoneRound": "Round unlocked."
+  "scoreUnlockDoneRound": "Round unlocked.",
+  "scoreLockCoverageChanged": "What this covers changed while the dialog was open. The counts above are updated; check them and confirm again."
 }

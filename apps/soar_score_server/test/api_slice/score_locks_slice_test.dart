@@ -292,6 +292,84 @@ void _tests(SliceBackend backend) {
   group('a group or round lock', () {
     setUp(open);
 
+    test(
+      'a re-flight awarded after the preview is refused, then locks',
+      () async {
+        final first = slot(1, 0);
+        // The group has flown once another pilot of it has a score.
+        final mate = assignments.firstWhere(
+          (a) =>
+              a['scheduled_round_id'] == rounds[0]['id'] &&
+              a['group'] == first['group'] &&
+              a['id'] != first['id'],
+        );
+        expect((await enter(mate, mutation: 'mate')).status, 201);
+        final preview = await lock({
+          'action': 'lock',
+          'scope': 'round',
+          'round_id': rounds[0]['id'],
+          'dry_run': true,
+        });
+        expect(preview.status, 200);
+        final coverage = preview.body['coverage'] as String;
+
+        // A whole-group re-flight adds a group and its score slots without
+        // touching the round's revision.
+        await core.ReFlightService(repository).reflyGroup(
+          core.Id.parse(_contestId),
+          id: core.Id.create(),
+          roundId: core.Id.parse(rounds[0]['id']! as String),
+          group: first['group']! as int,
+          awardedParticipationIds: {
+            core.Id.parse(first['contest_participation_id']! as String),
+          },
+          reason: 'Interference',
+          actorId: api.director,
+          metadata: core.MutationMetadata(
+            clientMutationId: 'refly-1',
+            authority: core.Authority.director,
+            clientTime: DateTime.utc(2026, 10, 17, 16),
+            actorId: api.director,
+          ),
+        );
+
+        final stale = await lock({
+          'action': 'lock',
+          'scope': 'round',
+          'round_id': rounds[0]['id'],
+          'expected_coverage': coverage,
+        });
+        expect(stale.status, 409);
+        expect(code(stale), 'lock_coverage_changed');
+        final after = await api.expectOk('GET', '/contests/$_contestId/scores');
+        expect(
+          ((after['rounds']! as List).first as Map)['locked'],
+          isFalse,
+          reason: 'the refused attempt locked nothing',
+        );
+
+        final again = await lock({
+          'action': 'lock',
+          'scope': 'round',
+          'round_id': rounds[0]['id'],
+          'dry_run': true,
+        });
+        expect(again.body['coverage'], isNot(coverage));
+        expect(
+          again.body['groups'],
+          greaterThan(preview.body['groups'] as int),
+        );
+        final done = await lock({
+          'action': 'lock',
+          'scope': 'round',
+          'round_id': rounds[0]['id'],
+          'expected_coverage': again.body['coverage'],
+        });
+        expect(done.status, 200);
+        expect(done.body['changed'], isTrue);
+      },
+    );
+
     test('the dry run names the scope and stores nothing', () async {
       final preview = await lock({
         'action': 'lock',

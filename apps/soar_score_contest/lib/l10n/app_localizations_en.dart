@@ -10565,4 +10565,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scoreUnlockDoneRound => 'Round unlocked.';
+
+  @override
+  String get scoreLockCoverageChanged =>
+      'What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.';
 }

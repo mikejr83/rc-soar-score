@@ -10670,4 +10670,8 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get scoreUnlockDoneRound => 'Manche sbloccata.';
+
+  @override
+  String get scoreLockCoverageChanged =>
+      'Ciò che copre è cambiato mentre la finestra era aperta. I numeri sopra sono aggiornati; controllali e conferma di nuovo.';
 }

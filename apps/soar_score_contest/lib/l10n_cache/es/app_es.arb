@@ -14560,5 +14560,9 @@
   "scoreUnlockDoneRound": "Ronda desbloqueada.",
   "@scoreUnlockDoneRound": {
     "description": "Message after a round was unlocked."
+  },
+  "scoreLockCoverageChanged": "Lo que abarca ha cambiado mientras el diálogo estaba abierto. Las cifras de arriba están actualizadas; compruébalas y confirma de nuevo.",
+  "@scoreLockCoverageChanged": {
+    "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
   }
 }

@@ -706,10 +706,19 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
   /// covers and the controller reads the page again after it.
   Future<void> _changeLock(ScoreLockTarget target) async {
     final c = _controller!;
+    final round = c.currentRound;
     final outcome = await showScoreLockDialog(
       context,
       controller: c,
       target: target,
+      groupName: target.group == null || round == null
+          ? null
+          : scoringGroupName(
+              AppLocalizations.of(context),
+              c.data!,
+              round,
+              target.group!,
+            ),
     );
     if (outcome == null || !mounted) return;
     final words = AppLocalizations.of(context);

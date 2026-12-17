@@ -40,6 +40,7 @@ class LockOutcome extends Equatable {
     required this.scores,
     required this.targetId,
     required this.revision,
+    this.coverage,
     this.dryRun = false,
     this.followUpFailed = false,
   });
@@ -58,6 +59,7 @@ class LockOutcome extends Equatable {
     scores: json['scores']! as int,
     targetId: Id.parse(json['target_id']! as String),
     revision: json['revision']! as int,
+    coverage: json['coverage'] as String?,
     dryRun: json['dry_run'] as bool? ?? false,
     followUpFailed: json['warning'] == followUpFailedWarning,
   );
@@ -84,6 +86,12 @@ class LockOutcome extends Equatable {
   /// The target's `revision` after this request (as stored now for a dry run
   /// or a request that changed nothing), to send as `expected_revision`.
   final int revision;
+
+  /// What a group or round lock covers, as a token: which groups and score
+  /// slots. Send it back as `expected_coverage`; a change in between (a
+  /// re-flight, a move) is refused as `lock_coverage_changed`. Null for a
+  /// score.
+  final String? coverage;
   final bool dryRun;
 
   /// The `warning` an answer carries when the lock change is stored but the
@@ -108,6 +116,7 @@ class LockOutcome extends Equatable {
     scores: scores,
     targetId: targetId,
     revision: revision,
+    coverage: coverage,
     dryRun: dryRun,
     followUpFailed: followUpFailed,
   );
@@ -124,6 +133,7 @@ class LockOutcome extends Equatable {
     scores: scores,
     targetId: targetId,
     revision: revision,
+    coverage: coverage,
     dryRun: dryRun,
     followUpFailed: true,
   );
@@ -139,6 +149,7 @@ class LockOutcome extends Equatable {
     'scores': scores,
     'target_id': targetId.value,
     'revision': revision,
+    if (coverage != null) 'coverage': coverage,
     'dry_run': dryRun,
     if (followUpFailed) 'warning': followUpFailedWarning,
   };
@@ -155,6 +166,7 @@ class LockOutcome extends Equatable {
     scores,
     targetId,
     revision,
+    coverage,
     dryRun,
     followUpFailed,
   ];
@@ -208,6 +220,7 @@ class ScoreLockService {
     Id? assignmentId,
     String? reason,
     int? expectedRevision,
+    String? expectedCoverage,
     bool dryRun = false,
     required Id actorId,
     required MutationMetadata metadata,
@@ -222,6 +235,7 @@ class ScoreLockService {
       assignmentId: assignmentId,
       reason: reason?.trim(),
       expectedRevision: expectedRevision,
+      expectedCoverage: expectedCoverage,
       dryRun: dryRun,
       actorId: actorId,
       metadata: metadata,
@@ -237,6 +251,7 @@ class ScoreLockService {
     Id? assignmentId,
     String? reason,
     int? expectedRevision,
+    String? expectedCoverage,
     required bool dryRun,
     required Id actorId,
     required MutationMetadata metadata,
@@ -273,6 +288,32 @@ class ScoreLockService {
         )
         .length;
 
+    // The groups and score slots a lock of [groupNumbers] reaches, as a token
+    // that changes when any of them is added or removed (a whole-group
+    // re-flight adds a group and its slots without touching the round).
+    String coverageOf(Iterable<int> groupNumbers) {
+      final numbers = groupNumbers.toList()..sort();
+      final ids = [
+        for (final a in live)
+          if (numbers.contains(a.group) && placeholders.containsKey(a.id))
+            a.id.value,
+      ]..sort();
+      var hash = 0x811c9dc5;
+      for (final unit in '${numbers.join(',')}|${ids.join(',')}'.codeUnits) {
+        hash = ((hash ^ unit) * 0x01000193) & 0xffffffff;
+      }
+      return '${numbers.length}:${ids.length}:${hash.toRadixString(16)}';
+    }
+
+    void requireCoverage(String coverage) {
+      if (expectedCoverage != null && expectedCoverage != coverage) {
+        throw ContestStateError(
+          'lock_coverage_changed',
+          'what this lock covers changed since it was shown; check it again',
+        );
+      }
+    }
+
     switch (scope) {
       case LockScope.round:
         final changed = lock
@@ -287,9 +328,11 @@ class ScoreLockService {
           scores: slotsOf(groups.map((g) => g.groupNumber)),
           targetId: round.id,
           revision: changed && !dryRun ? round.revision + 1 : round.revision,
+          coverage: coverageOf(groups.map((g) => g.groupNumber)),
           dryRun: dryRun,
         );
         if (!changed || dryRun) return outcome;
+        requireCoverage(outcome.coverage!);
         _requireRevision(
           round.entityType,
           round.id,
@@ -346,9 +389,11 @@ class ScoreLockService {
           scores: slotsOf([group]),
           targetId: stored.id,
           revision: changed && !dryRun ? stored.revision + 1 : stored.revision,
+          coverage: coverageOf([group]),
           dryRun: dryRun,
         );
         if (!changed || dryRun) return outcome;
+        requireCoverage(outcome.coverage!);
         _requireRevision(
           stored.entityType,
           stored.id,

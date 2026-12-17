@@ -243,5 +243,9 @@
   "scoreUnlockDoneRound": "Round unlocked.",
   "@scoreUnlockDoneRound": {
     "description": "Message after a round was unlocked."
+  },
+  "scoreLockCoverageChanged": "What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.",
+  "@scoreLockCoverageChanged": {
+    "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
   }
 }

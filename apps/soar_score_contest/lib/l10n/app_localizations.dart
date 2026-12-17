@@ -15890,6 +15890,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Round unlocked.'**
   String get scoreUnlockDoneRound;
+
+  /// Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown.
+  ///
+  /// In en, this message translates to:
+  /// **'What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.'**
+  String get scoreLockCoverageChanged;
 }
 
 class _AppLocalizationsDelegate

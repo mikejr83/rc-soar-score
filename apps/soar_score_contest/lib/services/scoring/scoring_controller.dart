@@ -1628,18 +1628,23 @@ class ScoringController extends ChangeNotifier {
 
   /// Locks or unlocks [target] and reads the scores again, so the rows,
   /// strip and menus show it. [expectedRevision] is the revision a
-  /// [previewLock] read. A refusal is thrown as it came; the page is read
+  /// [previewLock] read, [expectedCoverage] the coverage it showed. A refusal is thrown as it came; the page is read
   /// again either way, because a refusal such as a stale revision means
   /// something else changed the target.
   Future<LockOutcome> changeLock(
     ScoreLockTarget target, {
     String? reason,
     int? expectedRevision,
+    String? expectedCoverage,
   }) async {
     try {
       return await client.changeLock(
         contestId,
-        target.request(reason: reason, expectedRevision: expectedRevision),
+        target.request(
+          reason: reason,
+          expectedRevision: expectedRevision,
+          expectedCoverage: expectedCoverage,
+        ),
       );
     } finally {
       await refreshAfterSync();

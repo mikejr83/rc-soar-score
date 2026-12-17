@@ -14560,5 +14560,9 @@
   "scoreUnlockDoneRound": "Manche déverrouillée.",
   "@scoreUnlockDoneRound": {
     "description": "Message after a round was unlocked."
+  },
+  "scoreLockCoverageChanged": "Ce que cela couvre a changé pendant que la boîte de dialogue était ouverte. Les chiffres ci-dessus sont à jour ; vérifiez-les et confirmez à nouveau.",
+  "@scoreLockCoverageChanged": {
+    "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
   }
 }

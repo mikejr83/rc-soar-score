@@ -14560,5 +14560,9 @@
   "scoreUnlockDoneRound": "Runde entsperrt.",
   "@scoreUnlockDoneRound": {
     "description": "Message after a round was unlocked."
+  },
+  "scoreLockCoverageChanged": "Was gesperrt wird, hat sich geändert, während der Dialog offen war. Die Zahlen oben sind aktualisiert; prüfen Sie sie und bestätigen Sie erneut.",
+  "@scoreLockCoverageChanged": {
+    "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
   }
 }

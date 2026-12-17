@@ -10695,4 +10695,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreUnlockDoneRound => 'Runde entsperrt.';
+
+  @override
+  String get scoreLockCoverageChanged =>
+      'Was gesperrt wird, hat sich geändert, während der Dialog offen war. Die Zahlen oben sind aktualisiert; prüfen Sie sie und bestätigen Sie erneut.';
 }

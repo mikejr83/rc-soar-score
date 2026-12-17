@@ -10678,4 +10678,8 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scoreUnlockDoneRound => 'Ronda desbloqueada.';
+
+  @override
+  String get scoreLockCoverageChanged =>
+      'Lo que abarca ha cambiado mientras el diálogo estaba abierto. Las cifras de arriba están actualizadas; compruébalas y confirma de nuevo.';
 }

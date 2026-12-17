@@ -120,6 +120,16 @@ class ScoringServer {
   int lockStatus = 200;
   String lockCode = 'contest_locked';
 
+  /// Holds the next lock request that is not a dry run until completed.
+  Completer<void>? holdLock;
+
+  /// Refuses the next lock request that is not a dry run as
+  /// `lock_coverage_changed`.
+  bool lockCoverageChangesOnce = false;
+
+  /// The `coverage` of the dry runs and the last one a real request named.
+  String lockCoverage = 'c1';
+
   /// Makes the next unlock that is not a dry run answer `follow_up_failed`.
   bool lockFollowUpFailsOnce = false;
 
@@ -1175,6 +1185,14 @@ class ScoringServer {
       }
       final lock = body['action'] == 'lock';
       final dry = body['dry_run'] == true;
+      if (!dry && holdLock != null) await holdLock!.future;
+      if (!dry && lockCoverageChangesOnce) {
+        lockCoverageChangesOnce = false;
+        lockCoverage = 'c2';
+        return _json({
+          'error': {'code': 'lock_coverage_changed', 'message': 'Changed.'},
+        }, 409);
+      }
       final scope = body['scope'] as String;
       final assignmentId = scope == 'score'
           ? Id.parse(body['assignment_id'] as String)
@@ -1200,6 +1218,7 @@ class ScoringServer {
         'scores': scope == 'score' ? 1 : (scope == 'group' ? 2 : 4),
         'target_id': _sid('0009', 1).value,
         'revision': 3,
+        if (scope != 'score') 'coverage': lockCoverage,
         'dry_run': dry,
         if (warn) 'warning': 'follow_up_failed',
       });

@@ -58,6 +58,7 @@ class ScoreLockTarget {
   LockRequest request({
     String? reason,
     int? expectedRevision,
+    String? expectedCoverage,
     bool dryRun = false,
   }) => LockRequest(
     action: locks ? 'lock' : 'unlock',
@@ -67,6 +68,7 @@ class ScoreLockTarget {
     assignmentId: scope == LockScope.score ? assignmentId?.value : null,
     reason: (reason == null || reason.trim().isEmpty) ? null : reason.trim(),
     expectedRevision: expectedRevision,
+    expectedCoverage: expectedCoverage,
     dryRun: dryRun,
   );
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_contest/l10n/app_localizations_en.dart';
@@ -236,6 +238,116 @@ void main() {
       await tester.pump();
       await _openGroupMenu(tester);
       expect(find.text(_l10n.scoreLockNoteUnsavedRows), findsNWidgets(2));
+    });
+  });
+  group('review fixes', () {
+    testWidgets('an unlock retry is not sent when the target was relocked', (
+      tester,
+    ) async {
+      final server = ScoringServer()
+        ..lockedScores.add(scoringAssignmentId(1, 1))
+        ..lockFollowUpFailsOnce = true;
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _openRowMenu(tester, 1);
+      await tester.tap(_key('menu-lock-score'));
+      await tester.pumpAndSettle();
+      await _confirm(tester);
+      expect(_key('score-lock-retry'), findsOneWidget);
+
+      // Another session locks it again before Try again.
+      server.lockedScores.add(scoringAssignmentId(1, 1));
+      await tester.tap(_key('score-lock-retry'));
+      await tester.pumpAndSettle();
+
+      expect(_real(server), hasLength(1), reason: 'no second unlock sent');
+      expect(find.text(_l10n.scoreLockStale), findsOneWidget);
+      expect(_key('score-lock-confirm'), findsOneWidget);
+    });
+
+    testWidgets('a pending request cannot be dismissed and keeps its warning', (
+      tester,
+    ) async {
+      final hold = Completer<void>();
+      final server = ScoringServer()
+        ..lockedScores.add(scoringAssignmentId(1, 1))
+        ..lockFollowUpFailsOnce = true
+        ..holdLock = hold;
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _openRowMenu(tester, 1);
+      await tester.tap(_key('menu-lock-score'));
+      await tester.pumpAndSettle();
+      await tester.tap(_key('score-lock-confirm'));
+      await tester.pump();
+
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pump();
+      await tester.binding.handlePopRoute();
+      await tester.pump();
+      expect(_key('score-lock-dialog'), findsOneWidget);
+
+      hold.complete();
+      await tester.pumpAndSettle();
+      expect(find.text(_l10n.scoreLockFollowUpFailed), findsOneWidget);
+      expect(_key('score-lock-retry'), findsOneWidget);
+    });
+
+    testWidgets('a changed coverage is refused and the counts are read again', (
+      tester,
+    ) async {
+      final server = ScoringServer();
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _openGroupMenu(tester);
+      await tester.tap(_key('menu-lock-round'));
+      await tester.pumpAndSettle();
+      server.lockCoverageChangesOnce = true;
+      await _confirm(tester);
+
+      expect(find.text(_l10n.scoreLockCoverageChanged), findsOneWidget);
+      expect(_key('score-lock-dialog'), findsOneWidget);
+      final firstReal = _real(server);
+      expect(firstReal.single['expected_coverage'], 'c1');
+
+      await _confirm(tester);
+      expect(_real(server).last['expected_coverage'], 'c2');
+      expect(_key('score-lock-dialog'), findsNothing);
+    });
+
+    testWidgets('a re-flight group is named as the scoring page names it', (
+      tester,
+    ) async {
+      final server = ScoringServer();
+      server.seedReFlight(
+        1,
+        1,
+        claimants: {scoringParticipationId(1)},
+        status: ReFlightStatus.readyToFly,
+      );
+      await pumpScoringPage(tester, server, round: 1, group: 3);
+      await _openGroupMenu(tester);
+      await tester.tap(_key('menu-lock-group'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          _l10n.scoreLockTitleGroup(_l10n.reFlightGroupName('A', 1), 1),
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(_key('score-lock-cancel'));
+      await tester.pumpAndSettle();
+
+      final flight = server.matrixServer.matrix!.assignments.firstWhere(
+        (a) =>
+            a.group == 3 &&
+            a.contestParticipationId == scoringParticipationId(1),
+      );
+      await tester.tap(_key('row-menu-${flight.id.value}'));
+      await tester.pumpAndSettle();
+      await tester.tap(_key('menu-lock-score'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(_l10n.scoreLockBodyScore(1, _l10n.reFlightGroupName('A', 1))),
+        findsOneWidget,
+      );
     });
   });
 }
