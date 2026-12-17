@@ -146,6 +146,30 @@ void _tests(Backend backend) {
         slot.officialScore!.selectionOrigin,
         core.SelectionOrigin.reviewDecision,
       );
+      // The scored slots were accepted from a pilot's own submission, so a
+      // pilot could have asked for these reviews, and each has its request
+      // event as well as its decision.
+      final first = scores.slots.singleWhere(
+        (s) => s.placeholder.id == approved.scorePlaceholderId,
+      );
+      expect(first.pendingAttempt ?? first.officialScore, isNotNull);
+      final events = await repository.auditEventRepository.listForContest(
+        contest.id,
+        action: core.AuditAction.scoreReview,
+      );
+      final reasons = events.map((e) => e.reason ?? '').toList();
+      expect(
+        reasons.where((r) => r.startsWith('review requested:')),
+        hasLength(2),
+      );
+      expect(
+        reasons.where((r) => r.startsWith('review approved:')),
+        hasLength(1),
+      );
+      expect(
+        reasons.where((r) => r.startsWith('review rejected:')),
+        hasLength(1),
+      );
       final rejected = decided[core.ReviewRequestState.rejected]!;
       expect(rejected.decisionMessage, isNotEmpty);
       final kept = scores.slots.singleWhere(
