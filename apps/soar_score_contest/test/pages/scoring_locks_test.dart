@@ -390,4 +390,37 @@ void main() {
     expect(_real(server).single['scope'], 'group');
     expect(find.textContaining('This contest is completed'), findsWidgets);
   });
+  for (final scope in ['group', 'round']) {
+    testWidgets('an unlock preview that finds the $scope open reads the page', (
+      tester,
+    ) async {
+      final server = ScoringServer(
+        matrix: scope == 'group'
+            ? drawnMatrix(lockedGroups: {(1, 1)})
+            : drawnMatrix(round2Status: RoundStatus.locked),
+      );
+      final round = scope == 'group' ? 1 : 2;
+      await pumpScoringPage(tester, server, round: round, group: 1);
+      final time = find.byKey(
+        ValueKey('score-time-${scoringAssignmentId(round, 1).value}'),
+      );
+      expect(tester.widget<TextField>(time).enabled, isFalse);
+
+      // Another session unlocks it; this page still shows the old state.
+      server.matrixServer.matrix = drawnMatrix();
+      server.lockUnchanged = true;
+      await tester.tap(_key('score-unlock-$scope'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<FilledButton>(_key('score-lock-confirm')).onPressed,
+        isNull,
+      );
+      await tester.tap(_key('score-lock-cancel'));
+      await tester.pumpAndSettle();
+
+      expect(_key('score-unlock-$scope'), findsNothing);
+      expect(tester.widget<TextField>(time).enabled, isTrue);
+      expect(_real(server), isEmpty);
+    });
+  }
 }

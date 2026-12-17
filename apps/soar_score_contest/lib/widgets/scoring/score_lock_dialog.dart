@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_api/soar_score_api.dart' show ApiHttpError;
 import 'package:soar_score_core/soar_score_core.dart';
@@ -90,6 +92,12 @@ class _ScoreLockDialogState extends State<ScoreLockDialog> {
         _preview = outcome;
         _loading = false;
       });
+      // The target already has the requested state: another session changed
+      // it, so the page behind the dialog is stale. Read it again; the
+      // preview itself wrote nothing.
+      if (!outcome.changed && _followUpFailed == null) {
+        unawaited(widget.controller.refreshAfterSync());
+      }
     } on Object catch (error) {
       if (!mounted) return;
       setState(() {

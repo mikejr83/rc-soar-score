@@ -127,6 +127,10 @@ class ScoringServer {
   /// `lock_coverage_changed`.
   bool lockCoverageChangesOnce = false;
 
+  /// Answers group and round lock requests as `changed: false`, as when
+  /// another session already put the target in the requested state.
+  bool lockUnchanged = false;
+
   /// The `coverage` of the dry runs and the last one a real request named.
   String lockCoverage = 'c1';
 
@@ -1198,7 +1202,7 @@ class ScoringServer {
           ? Id.parse(body['assignment_id'] as String)
           : null;
       final changed = assignmentId == null
-          ? true
+          ? !lockUnchanged
           : lockedScores.contains(assignmentId) != lock;
       if (assignmentId != null && changed && !dry) {
         lock
