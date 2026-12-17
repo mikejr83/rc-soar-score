@@ -275,26 +275,34 @@ void main() {
         return _open(server);
       }
 
-      test('does not clear a warning a newer response set', () async {
-        final server = ScoringServer()
-          ..singlePromotePublicUpdateWarning = null
-          ..groupPromotePublicUpdateWarning = 'The public results are behind.';
-        final held = Completer<void>();
-        final c = await overlap(server, held);
+      test(
+        'does not clear a warning when an older response answers clean',
+        () async {
+          final server = ScoringServer()
+            ..singlePromotePublicUpdateWarning = null
+            ..groupPromotePublicUpdateWarning =
+                'The public results are behind.';
+          final held = Completer<void>();
+          final c = await overlap(server, held);
 
-        final single = c.markOfficial(_row(c, 1));
-        await Future<void>.delayed(Duration.zero);
-        final summary = await c.markAllOfficial();
-        expect(summary.adopted, 1);
-        expect(c.publicUpdateWarning, isNotNull);
+          final single = c.markOfficial(_row(c, 1));
+          await Future<void>.delayed(Duration.zero);
+          final summary = await c.markAllOfficial();
+          expect(summary.adopted, 1);
+          expect(c.publicUpdateWarning, isNotNull);
 
-        held.complete();
-        await single;
-        expect(_row(c, 1).status, RowStatus.official);
-        expect(c.publicUpdateWarning, isNotNull);
-      });
+          held.complete();
+          await single;
+          expect(_row(c, 1).status, RowStatus.official);
+          expect(c.publicUpdateWarning, isNotNull);
+        },
+      );
 
-      test('does not bring back a warning a newer response cleared', () async {
+      test('shows a warning an older response carries even after a newer '
+          'one answered clean', () async {
+        // Which request published last is not known to the app, so an
+        // overlapping answer may raise the notice; the next write that does
+        // not overlap another clears it (see the Mark all tests above).
         final server = ScoringServer()
           ..singlePromotePublicUpdateWarning = 'The public results are behind.'
           ..groupPromotePublicUpdateWarning = null;
@@ -310,7 +318,7 @@ void main() {
         held.complete();
         await single;
         expect(_row(c, 1).status, RowStatus.official);
-        expect(c.publicUpdateWarning, isNull);
+        expect(c.publicUpdateWarning, isNotNull);
       });
     });
 
