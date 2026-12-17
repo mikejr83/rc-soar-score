@@ -112,7 +112,10 @@ class DemoReviewSeeder {
         ),
         metadata: _metadata(),
       );
-      // The contest accepted the submission automatically, as the system.
+      // The contest accepted the submission automatically: the score keeps
+      // the automatic origin and no setter, but the mutation carries the
+      // installation's authority, as in the pending seeder, because the
+      // hosted service refuses a system mutation on upload.
       final submitted = (await _repository.scorePlaceholderRepository
           .findForAssignment(assignment.id))!;
       final now = _clock().toUtc();
@@ -143,11 +146,7 @@ class DemoReviewSeeder {
             revision: submitted.revision,
           ),
         ),
-        metadata: core.MutationMetadata(
-          clientMutationId: 'demo/${plan.number}/reviewed/$index/automatic',
-          authority: core.Authority.system,
-          clientTime: now,
-        ),
+        metadata: _metadata(),
       );
 
       final held = (await _repository.scorePlaceholderRepository
