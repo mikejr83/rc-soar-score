@@ -111,7 +111,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(_key('score-lock-dialog'), findsNothing);
       expect(_real(server), hasLength(2));
-      expect(_real(server).last.containsKey('expected_revision'), isFalse);
+      expect(_real(server).last['expected_revision'], 3);
     });
 
     testWidgets('a refusal as stale says so and keeps the dialog', (

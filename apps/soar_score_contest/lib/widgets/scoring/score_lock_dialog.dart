@@ -98,8 +98,9 @@ class _ScoreLockDialogState extends State<ScoreLockDialog> {
       final outcome = await widget.controller.changeLock(
         widget.target,
         reason: _note.text,
-        // A retry of a stored unlock changes nothing, so it names no revision.
-        expectedRevision: _followUpFailed == null ? preview.revision : null,
+        // A retry names the revision the stored unlock answered with, so a
+        // relock made meanwhile is refused as stale, not undone.
+        expectedRevision: _followUpFailed?.revision ?? preview.revision,
       );
       if (!mounted) return;
       if (outcome.followUpFailed) {

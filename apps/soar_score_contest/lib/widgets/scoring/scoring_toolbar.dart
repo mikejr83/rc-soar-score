@@ -80,8 +80,7 @@ class ScoringToolbar extends StatelessWidget {
     final groupLock = controller.groupLockTarget;
     final roundLock = controller.roundLockTarget;
     final groupLockBlocked = controller.groupLockBlocked;
-    // The round menu shares the group's rule: the page in view holds the rows.
-    final roundLockBlocked = groupLockBlocked;
+    final roundLockBlocked = controller.roundLockBlocked;
     String? lockNote(LockBlock? why) => switch (why) {
       null => null,
       LockBlock.administrationLocked => words.scoreLockNoteAdmin,

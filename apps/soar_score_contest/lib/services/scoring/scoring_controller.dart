@@ -1558,6 +1558,22 @@ class ScoringController extends ChangeNotifier {
   LockBlock? get groupLockBlocked =>
       lockBlocked ?? (unsavedCount > 0 ? LockBlock.unsavedRows : null);
 
+  /// Why the round in view cannot be locked or unlocked, or null: typed input
+  /// that is not saved in any group of the round.
+  LockBlock? get roundLockBlocked {
+    final blocked = lockBlocked;
+    if (blocked != null) return blocked;
+    final loaded = data;
+    final current = currentRound;
+    if (loaded == null || current == null) return null;
+    for (final number in loaded.groupNumbers(current)) {
+      if (loaded.rowsOf(current, number).any(hasUnsavedInput)) {
+        return LockBlock.unsavedRows;
+      }
+    }
+    return null;
+  }
+
   /// Why [row]'s score cannot be locked or unlocked, or null.
   LockBlock? scoreLockBlocked(ScoringRow row) =>
       lockBlocked ?? (hasUnsavedInput(row) ? LockBlock.unsavedRow : null);
