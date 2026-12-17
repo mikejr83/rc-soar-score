@@ -539,6 +539,18 @@ class MutationProcessor {
           ctx.publicContestChange = true;
         }
       }
+      final slot = payload.entity['score_placeholder_id'];
+      if (m.entityType == 'OfficialScore' &&
+          !payload.isDelete &&
+          stored == null &&
+          scope is ContestScopeKey &&
+          slot is String) {
+        // The public results are behind from this commit on (#1193): mark the
+        // round in the transaction that wrote the score, so a failed publish
+        // after the exchange is recovered. Only a score this write stored
+        // counts: a resend of a stored one marks nothing.
+        await tx.markPublicationPending(Id.parse(slot), ctx.clock());
+      }
       if (links) {
         // A change to the stored link ends the reviews that compared it.
         await _links.storedLinkChanged(tx, ctx, m.entityId);

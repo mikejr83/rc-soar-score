@@ -41,6 +41,26 @@ class PublicationPendingStore implements core.PublicationPendingRepository {
   }
 
   @override
+  Future<void> markForAssignment(core.Id assignmentId, DateTime at) async {
+    if (!_available) return;
+    await _db.customStatement(
+      portableSql(
+        _db,
+        'INSERT INTO publication_pending_updates '
+        '(contest_id, round_id, version, published_version, marked_at) '
+        'SELECT a.contest_id, a.scheduled_round_id, 1, 0, ? '
+        'FROM matrix_assignments a '
+        'JOIN publication_identities p ON p.contest_id = a.contest_id '
+        'WHERE a.id = ? '
+        'ON CONFLICT (contest_id, round_id) DO UPDATE SET '
+        'version = publication_pending_updates.version + 1, '
+        'marked_at = excluded.marked_at',
+      ),
+      [_iso(at), assignmentId.value],
+    );
+  }
+
+  @override
   Future<List<core.PendingPublication>> listForContest(
     core.Id contestId,
   ) async {

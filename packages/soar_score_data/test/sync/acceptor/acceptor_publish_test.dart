@@ -503,6 +503,149 @@ void _tests(Backend backend) {
     });
   });
 
+  group('synced scores record a pending public update (#1193)', () {
+    late _FailingPublication failing;
+    late List<List<core.Id>> rounds;
+
+    Future<void> open(core.PublicUpdateMode mode) async {
+      failing = _FailingPublication();
+      harness = await AcceptorHarness.open(
+        backend,
+        recalculates: true,
+        publicUpdates: (server) =>
+            PublicUpdateService(server, publication: failing.over(server)),
+      );
+      addTearDown(harness.close);
+      contestId = await harness.drawContestOnClient();
+      scope = core.ContestScopeKey(contestId);
+      await _saveConfig(
+        harness,
+        contestId,
+        base: 1,
+        options: {'public_update_mode': mode.json},
+      );
+      await harness.uploadAll(contestId);
+      await _publishFirst(harness, contestId);
+      final matrix = await MatrixService(harness.clientRepository)
+          .current(contestId);
+      rounds = [
+        for (final ordinal in [1, 2])
+          [
+            for (final a in matrix.assignments)
+              if (a.scheduledRoundId ==
+                  matrix.rounds.firstWhere((r) => r.ordinal == ordinal).id)
+                a.id,
+          ],
+      ];
+    }
+
+    /// Enters scores on the client; returns the batch to send.
+    Future<List<core.SyncMutation>> enter(Iterable<core.Id> assignments) async {
+      for (final id in assignments) {
+        final mutation = 'pending-score-${_mutations++}';
+        await ScoresService(harness.clientRepository).enterOfficialScore(
+          contestId,
+          id,
+          clientMutationId: mutation,
+          baseScoreRevision: 0,
+          components: const {
+            'time_flown': 500,
+            'launch_height': 200,
+            'landing': 'points_50',
+          },
+          actorId: harness.account,
+          metadata: core.MutationMetadata(
+            clientMutationId: mutation,
+            authority: core.Authority.director,
+            clientTime: DateTime.utc(2026, 10, 15),
+            actorId: harness.account,
+          ),
+        );
+      }
+      return harness.outbox(scope);
+    }
+
+    Future<List<core.PendingPublication>> pending() => harness
+        .serverRepository
+        .publicationPendingRepository
+        .listForContest(contestId);
+
+    test('a failed publish after a synced score is recovered by the '
+        'replayed exchange, which then publishes nothing more', () async {
+      await open(core.PublicUpdateMode.automatic);
+      final before = await projectionRevision();
+      final sent = await enter(rounds[0].take(1));
+      failing.failures = 1;
+
+      final first = await harness.exchange(scope, mutations: sent);
+
+      expect(
+        first.results.every((r) => r.outcome == core.MutationOutcome.accepted),
+        isTrue,
+      );
+      expect(await projectionRevision(), before);
+      expect(await pending(), hasLength(1));
+
+      final again = await harness.exchange(scope, mutations: sent);
+      expect(again.results.every((r) => r.replayed), isTrue);
+      expect(await projectionRevision(), before + 1);
+      expect(await pending(), isEmpty);
+
+      await harness.exchange(scope, mutations: sent);
+      expect(await projectionRevision(), before + 1);
+    });
+
+    test(
+      'startup recovery publishes a synced score whose publish failed',
+      () async {
+        await open(core.PublicUpdateMode.automatic);
+        final before = await projectionRevision();
+        final sent = await enter(rounds[0].take(1));
+        failing.failures = 1;
+        await harness.exchange(scope, mutations: sent);
+        expect(await projectionRevision(), before);
+
+        final published = await PublicUpdateService(harness.serverRepository)
+            .recoverAll();
+
+        expect(published, 1);
+        expect(await projectionRevision(), before + 1);
+        expect(await pending(), isEmpty);
+      },
+    );
+
+    test('a round RoundCompletion withholds stays pending', () async {
+      await open(core.PublicUpdateMode.roundCompletion);
+      final before = await projectionRevision();
+
+      final sent = await enter(rounds[0].take(1));
+      await harness.exchange(scope, mutations: sent);
+
+      expect(await projectionRevision(), before);
+      expect(await pending(), hasLength(1));
+    });
+
+    test(
+      'the batch that completes a round publishes and clears the marker',
+      () async {
+        await open(core.PublicUpdateMode.roundCompletion);
+        final before = await projectionRevision();
+        final first = await enter(rounds[0].take(2));
+        await harness.exchange(scope, mutations: first);
+        await harness.acknowledge(
+          first,
+          (await harness.exchange(scope, mutations: first)).results,
+        );
+
+        final rest = await enter(rounds[0].skip(2));
+        await harness.exchange(scope, mutations: rest);
+
+        expect(await projectionRevision(), before + 1);
+        expect(await pending(), isEmpty);
+      },
+    );
+  });
+
   test(
     'without the update service the projection stays as published',
     () async {

@@ -268,6 +268,11 @@ class DiscardOperation {
                 await _log.closeAutomatically(tx, ctx, conflict);
               }
             }
+            // The public results are behind from this commit on (#1193).
+            await tx.markPublicationPendingForAssignment(
+              assignmentId,
+              ctx.clock(),
+            );
             final sequence = await tx.highestSequence(scope) + 1;
             await tx.recordMutation(
               MutationRecord(

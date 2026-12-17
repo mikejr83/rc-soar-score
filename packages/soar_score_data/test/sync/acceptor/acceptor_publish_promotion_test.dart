@@ -101,6 +101,17 @@ void _tests(Backend backend) {
         .listForPublication(identity.id);
   }
 
+  /// Republishes with the rounds the slot belongs to withheld, as a
+  /// RoundCompletion contest's automatic publishes do: a score of an
+  /// incomplete round that is not public yet does not publish (#1193).
+  Future<void> withholdIncompleteRounds() async {
+    await PublicationService(harness.serverRepository).publishAutomatically(
+      contestId,
+      clientMutationId: 'withhold-incomplete',
+      holdBack: (_) async => {5, 6},
+    );
+  }
+
   SyncMutation intent() => SyncMutation(
     id: core.Id.create(),
     clientMutationId: 'promote-1',
@@ -178,6 +189,7 @@ void _tests(Backend backend) {
     'an unpublished hosted title edit does not ride on a later promotion',
     () async {
       await open(core.PublicUpdateMode.roundCompletion);
+      await withholdIncompleteRounds();
       final before = (await projections()).length;
       final hosted = (await harness.serverRepository.contestRepository.findById(
         contestId,
@@ -216,6 +228,7 @@ void _tests(Backend backend) {
       recalculation: (server) =>
           gated = _GatedRecalculation(ResultsService(server)),
     );
+    await withholdIncompleteRounds();
     final before = (await projections()).length;
     gated.armed = true;
 

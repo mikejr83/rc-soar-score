@@ -43,6 +43,12 @@ abstract interface class PublicationPendingRepository {
   /// one seen (a round marked again since stays pending). Returns how many.
   Future<int> clear(Id contestId, Iterable<PendingPublication> seen);
 
+  /// Marks the round of the assignment [assignmentId] as behind the public
+  /// results, when its contest has a publication (a discarded score, which
+  /// has no slot to name). Inside a transaction it joins it; nothing on an
+  /// installation's database.
+  Future<void> markForAssignment(Id assignmentId, DateTime at);
+
   /// The contests that have a marker, for recovery at startup.
   Future<List<Id>> contestsWithPending();
 }

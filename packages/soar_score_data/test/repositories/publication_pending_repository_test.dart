@@ -55,6 +55,33 @@ void _tests(Backend backend) {
       expect(marked.markedAt, at.add(const Duration(minutes: 1)));
     });
 
+    test('marks the same round by assignment as by slot (#1193)', () async {
+      final slot = core.ScorePlaceholder.fromJson(
+        exampleRows('score_placeholder')
+            .firstWhere((row) => row['id'] == placeholderId.value),
+      );
+      await store.markForPlaceholder(placeholderId, at);
+      final bySlot = (await store.listForContest(contestId)).single;
+
+      await store.markForAssignment(slot.assignmentId, at);
+
+      final marked = (await store.listForContest(contestId)).single;
+      expect(marked.roundId, bySlot.roundId);
+      expect(marked.version, bySlot.version + 1);
+    });
+
+    test('marks nothing by assignment for a contest never published', () async {
+      final slot = core.ScorePlaceholder.fromJson(
+        exampleRows('score_placeholder')
+            .firstWhere((row) => row['id'] == placeholderId.value),
+      );
+      await inst.db.customStatement(
+        'UPDATE publication_identities SET contest_id = NULL',
+      );
+      await store.markForAssignment(slot.assignmentId, at);
+      expect(await store.listForContest(contestId), isEmpty);
+    });
+
     test('never reuses a version after the round was cleared', () async {
       await store.markForPlaceholder(placeholderId, at);
       final first = await store.listForContest(contestId);

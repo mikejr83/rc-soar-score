@@ -2,6 +2,7 @@ import 'package:drift/drift.dart' show SqlDialect, Variable;
 import 'package:soar_score_core/soar_score_core.dart' as core;
 
 import '../database.dart';
+import '../repositories/publication_pending_store.dart';
 import '../repositories/unique_violation.dart';
 import '../schema/table_group.dart';
 import '../schema/tables/conflict_records_table.dart';
@@ -94,6 +95,16 @@ class _DriftSyncAcceptorTransaction implements core.SyncAcceptorTransaction {
         )
         .get();
   });
+
+  @override
+  Future<void> markPublicationPending(core.Id placeholderId, DateTime at) =>
+      PublicationPendingStore(_db).markForPlaceholder(placeholderId, at);
+
+  @override
+  Future<void> markPublicationPendingForAssignment(
+    core.Id assignmentId,
+    DateTime at,
+  ) => PublicationPendingStore(_db).markForAssignment(assignmentId, at);
 
   @override
   Future<void> lockParticipantOwner(core.Id ownerAccountId) =>

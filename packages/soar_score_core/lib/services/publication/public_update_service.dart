@@ -360,6 +360,12 @@ class PublicUpdateService {
   /// of its own to judge, so the contest counts when it differs from the
   /// projection that is public now.
   ///
+  /// Changes that are only score changes publish through [recoverPending]
+  /// (#1193): the acceptor marked their rounds when it stored them, so a
+  /// failed publish is retried by a replay of the exchange, the next entry or
+  /// the startup pass, and a round the mode withholds stays marked. The
+  /// update mode's round rule is [recoverPending]'s then, not [assignmentIds].
+  ///
   /// It never creates a publication. [exchangeMutationId] (the last accepted
   /// mutation of the exchange) makes a retried exchange publish once.
   ///
@@ -388,6 +394,14 @@ class PublicUpdateService {
     if (changed.isEmpty) return null;
     final mode = await _modeOf(contestId);
     if (mode == null || mode == PublicUpdateMode.manual) return null;
+    // Score changes alone are what the pending marker tracks (the acceptor
+    // marked their rounds in the transaction that stored them): recover
+    // through the same path as a score entry, so a failed publish is retried
+    // by a replay of the exchange, the next entry or the startup pass, and
+    // an incomplete round stays withheld (#1193).
+    if (changed.difference(_scoreTypes).isEmpty) {
+      return recoverPending(contestId, retryKey: 'sync-$exchangeMutationId');
+    }
     if (mode == PublicUpdateMode.roundCompletion &&
         !await _worthPublishing(contestId, changed, assignmentIds)) {
       return null;
