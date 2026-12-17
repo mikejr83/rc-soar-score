@@ -2,6 +2,7 @@ import 'package:soar_score_core/services/services.dart';
 import 'package:soar_score_core/soar_score_core.dart' as core;
 import 'package:test/test.dart';
 
+import 'package:soar_score_data/repositories/publication_pending_store.dart';
 import 'package:soar_score_data/soar_score_data.dart' show Repository;
 
 import '../../support/acceptor_harness.dart';
@@ -746,6 +747,77 @@ void _tests(Backend backend) {
       final retry = await harness.exchange(scope, mutations: sent);
       expect(retry.results.every((r) => r.replayed), isTrue);
       expect(await projectionRevision(), before + 1);
+    });
+
+    test('a marker left behind by a stored exchange publish is cleared by '
+        'the exact retry without a second revision', () async {
+      await open(core.PublicUpdateMode.automatic);
+      await _saveConfig(
+        harness,
+        contestId,
+        base: await publishedConfigRevision(),
+        options: {
+          'public_update_mode': core.PublicUpdateMode.automatic.json,
+          'drop_after_rounds': [1],
+        },
+      );
+      final sent = await enter(rounds[0].take(1));
+      final before = await projectionRevision();
+      await harness.exchange(scope, mutations: sent);
+      expect(await projectionRevision(), before + 1);
+      final current = (await currentProjection()).id;
+      // The clearing after the stored publish failed: the round is marked
+      // again, as that leaves it.
+      await PublicationPendingStore(harness.server.db)
+          .markForAssignment(rounds[0].first, DateTime.utc(2026, 10, 15));
+      expect(await pending(), hasLength(1));
+
+      await harness.exchange(scope, mutations: sent);
+      expect(await projectionRevision(), before + 1);
+      expect((await currentProjection()).id, current);
+      expect(await pending(), isEmpty);
+
+      await harness.exchange(scope, mutations: sent);
+      expect((await currentProjection()).id, current);
+    });
+
+    test('hiding results reaches the publication when the first publishes '
+        'failed and the exchange is replayed', () async {
+      await open(core.PublicUpdateMode.automatic);
+      // A started round gives hiding its cutoff.
+      final scores = await enter(rounds[0].take(1));
+      final scored = await harness.exchange(scope, mutations: scores);
+      await harness.acknowledge(scores, scored.results);
+      final contest = (await harness.clientRepository.contestRepository
+          .findById(contestId))!;
+      await ContestsService(harness.clientRepository).applyAction(
+        contestId,
+        core.ContestAction.hideResults,
+        baseRevision: contest.revision,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'hide-${_mutations++}',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 15),
+          actorId: harness.account,
+        ),
+      );
+      final sent = await harness.outbox(scope);
+      failing.failures = 2; // the attempt and its one retry
+      await harness.exchange(scope, mutations: sent);
+
+      Future<int?> hiddenThrough() async =>
+          (await harness.serverRepository.publicationIdentityRepository
+                  .findForContest(contestId))!
+              .resultsHiddenThroughRound;
+      expect(await hiddenThrough(), isNull);
+
+      await harness.exchange(scope, mutations: sent);
+      expect(await hiddenThrough(), isNotNull);
+      final revision = await projectionRevision();
+
+      await harness.exchange(scope, mutations: sent);
+      expect(await projectionRevision(), revision);
+      expect(await hiddenThrough(), isNotNull);
     });
 
     test('a round RoundCompletion withholds stays pending', () async {

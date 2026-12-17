@@ -197,6 +197,10 @@ class PublicUpdateService {
       contestId,
       clientMutationId: 'auto-pending-${contestId.value}-$state',
       holdBack: (latest) => _heldBackRounds(contestId, latest, mode),
+      // A marker left behind by a publish that did store its revision (the
+      // clearing failed) finds the same public content: clear it, store
+      // nothing (#1193).
+      skipIfUnchanged: true,
     );
     // A repeat of a publish whose clearing failed finds its projection and
     // stores nothing, so clear here too (a no-op after a stored publish).

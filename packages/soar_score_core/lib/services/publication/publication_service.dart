@@ -324,6 +324,9 @@ class PublicationService {
     if (skipIfUnchanged &&
         existing != null &&
         latest != null &&
+        existing.resultsHiddenThroughRound ==
+            contest.resultsHiddenThroughRound &&
+        existing.resultsHiddenAt == contest.resultsHiddenAt &&
         _samePublicContent(latest, built.projection)) {
       // What the public site shows is already stored (a retry of a change
       // that was published): no duplicate revision (#1193).
