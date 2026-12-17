@@ -98,6 +98,9 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
   }
 
   Future<void> _decide(ReviewDecisionOutcome decision) async {
+    // The first submission keeps the busy state until it finishes: a second
+    // callback before the disabled buttons rebuild must not touch it.
+    if (_busy) return;
     final words = AppLocalizations.of(context);
     setState(() {
       _busy = true;

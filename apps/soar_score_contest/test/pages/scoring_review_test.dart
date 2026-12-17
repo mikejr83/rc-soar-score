@@ -136,8 +136,14 @@ void main() {
     await pumpScoringPage(tester, server, round: 1, group: 1);
     await _openDialog(tester);
 
-    await tester.tap(_key('review-approve'));
+    // Two taps reach the handler before a frame rebuilds the disabled button.
+    final approve = tester.widget<FilledButton>(_key('review-approve'));
+    approve.onPressed!();
+    approve.onPressed!();
     await tester.pump();
+    // The second callback must not free the dialog while the request is out.
+    expect(tester.widget<TextButton>(_key('review-cancel')).onPressed, isNull);
+    expect(_key('review-error'), findsNothing);
     // A click outside the dialog is ignored while the request is out.
     await tester.tapAt(const Offset(2, 2));
     await tester.pumpAndSettle();
@@ -146,6 +152,7 @@ void main() {
     server.holdReviewDecision!.complete();
     await tester.pumpAndSettle();
 
+    expect(server.reviewDecisions, hasLength(1));
     expect(_key('review-dialog'), findsNothing);
     expect(find.text(_l10n.reviewApproved), findsOneWidget);
   });
