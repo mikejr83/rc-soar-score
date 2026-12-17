@@ -269,7 +269,24 @@ class ScoreLockService {
       contestId,
       scope == LockScope.score ? assignment!.scheduledRoundId : roundId,
     );
-    final groups = await repository.roundGroupRepository.listForRound(round.id);
+    // A cancelled re-flight keeps its stored group, but the scoring page no
+    // longer shows it and its flights are not live: it is not covered by a
+    // round lock and cannot be locked on its own.
+    final cancelledGroups = {
+      for (final reFlight
+          in await repository.reFlightRepository.listForScheduledRound(
+            round.id,
+          ))
+        if (reFlight.isCancelled) reFlight.flownGroup,
+    };
+    final groups = [
+      for (final stored in await repository.roundGroupRepository.listForRound(
+        round.id,
+      ))
+        if (stored.groupNumber <= round.groupCount ||
+            !cancelledGroups.contains(stored.groupNumber))
+          stored,
+    ];
     final live = await repository.matrixAssignmentRepository.listLiveForRound(
       round.id,
     );

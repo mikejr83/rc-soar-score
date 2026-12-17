@@ -10674,4 +10674,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get scoreLockCoverageChanged =>
       'Ciò che copre è cambiato mentre la finestra era aperta. I numeri sopra sono aggiornati; controllali e conferma di nuovo.';
+
+  @override
+  String get scoreUnlockBodyGroupHeld =>
+      'Rimuove il blocco proprio di questo gruppo. Il blocco della manche impedisce ancora l\'inserimento dei punteggi.';
+
+  @override
+  String scoreUnlockBodyScoreHeld(int round, String group) {
+    return 'Rimuove il blocco proprio di questo punteggio nella manche $round, gruppo $group. Un gruppo o una manche bloccati impediscono ancora l\'inserimento.';
+  }
 }

@@ -10711,4 +10711,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get scoreLockCoverageChanged =>
       'Ce que cela couvre a changé pendant que la boîte de dialogue était ouverte. Les chiffres ci-dessus sont à jour ; vérifiez-les et confirmez à nouveau.';
+
+  @override
+  String get scoreUnlockBodyGroupHeld =>
+      'Supprime le verrouillage propre de ce groupe. Le verrouillage de la manche empêche toujours la saisie des scores.';
+
+  @override
+  String scoreUnlockBodyScoreHeld(int round, String group) {
+    return 'Supprime le verrouillage propre de ce score dans la manche $round, groupe $group. Un groupe ou une manche verrouillé empêche toujours la saisie.';
+  }
 }

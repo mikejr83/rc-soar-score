@@ -222,6 +222,7 @@ void main() {
       await tester.tap(_key('score-unlock-group'));
       await tester.pumpAndSettle();
       expect(find.text(_l10n.scoreUnlockTitleGroup('A', 1)), findsOneWidget);
+      expect(find.text(_l10n.scoreUnlockBodyGroup(2)), findsOneWidget);
       await _confirm(tester);
       expect(_real(server).single['scope'], 'group');
     });
@@ -350,4 +351,27 @@ void main() {
       );
     });
   });
+  testWidgets(
+    'unlocking a group in a locked round says the round still holds',
+    (tester) async {
+      final server = ScoringServer(
+        matrix: drawnMatrix(
+          round2Status: RoundStatus.locked,
+          lockedGroups: {(2, 1)},
+        ),
+      );
+      await pumpScoringPage(tester, server, round: 2, group: 1);
+      await _openGroupMenu(tester);
+      expect(find.text(_l10n.scoreUnlockMenuGroup), findsOneWidget);
+      await tester.tap(_key('menu-lock-group'));
+      await tester.pumpAndSettle();
+
+      expect(find.text(_l10n.scoreUnlockBodyGroupHeld), findsOneWidget);
+      expect(find.text(_l10n.scoreUnlockBodyGroup(2)), findsNothing);
+      await _confirm(tester);
+      // The round lock is still on, so entry stays closed.
+      expect(find.text('This round is locked.'), findsWidgets);
+      expect(_real(server).single['scope'], 'group');
+    },
+  );
 }

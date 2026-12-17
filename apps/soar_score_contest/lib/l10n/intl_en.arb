@@ -12195,6 +12195,20 @@
   "@scoreLockCoverageChanged": {
     "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
   },
+  "@scoreUnlockBodyGroupHeld": {
+    "description": "Body of the dialog that unlocks a group while its round is locked too."
+  },
+  "@scoreUnlockBodyScoreHeld": {
+    "description": "Body of the dialog that unlocks a score while its group or round is locked too.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
   "aboutHeading": "About",
   "aboutLicencesOnThisDevice": "Licences on this device",
   "aboutLicencesOnThisDeviceHint": "Works without a network connection",
@@ -15327,5 +15341,7 @@
   "scoreUnlockDoneGroup": "Group unlocked.",
   "scoreLockDoneRound": "Round locked.",
   "scoreUnlockDoneRound": "Round unlocked.",
-  "scoreLockCoverageChanged": "What this covers changed while the dialog was open. The counts above are updated; check them and confirm again."
+  "scoreLockCoverageChanged": "What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.",
+  "scoreUnlockBodyGroupHeld": "Clears this group's own lock. The round lock still prevents score entry.",
+  "scoreUnlockBodyScoreHeld": "Clears this score's own lock in round {round}, group {group}. A locked group or round still prevents entry."
 }

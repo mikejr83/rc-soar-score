@@ -10682,4 +10682,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get scoreLockCoverageChanged =>
       'Lo que abarca ha cambiado mientras el diálogo estaba abierto. Las cifras de arriba están actualizadas; compruébalas y confirma de nuevo.';
+
+  @override
+  String get scoreUnlockBodyGroupHeld =>
+      'Quita el bloqueo propio de este grupo. El bloqueo de la ronda sigue impidiendo introducir puntuaciones.';
+
+  @override
+  String scoreUnlockBodyScoreHeld(int round, String group) {
+    return 'Quita el bloqueo propio de esta puntuación en la ronda $round, grupo $group. Un grupo o una ronda bloqueados siguen impidiendo la entrada.';
+  }
 }

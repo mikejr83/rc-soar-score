@@ -15896,6 +15896,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.'**
   String get scoreLockCoverageChanged;
+
+  /// Body of the dialog that unlocks a group while its round is locked too.
+  ///
+  /// In en, this message translates to:
+  /// **'Clears this group\'s own lock. The round lock still prevents score entry.'**
+  String get scoreUnlockBodyGroupHeld;
+
+  /// Body of the dialog that unlocks a score while its group or round is locked too.
+  ///
+  /// In en, this message translates to:
+  /// **'Clears this score\'s own lock in round {round}, group {group}. A locked group or round still prevents entry.'**
+  String scoreUnlockBodyScoreHeld(int round, String group);
 }
 
 class _AppLocalizationsDelegate

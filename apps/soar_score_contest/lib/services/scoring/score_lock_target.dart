@@ -31,6 +31,7 @@ class ScoreLockTarget {
     this.group,
     this.assignmentId,
     this.pilot,
+    this.lockedAbove = false,
   });
 
   final LockScope scope;
@@ -50,6 +51,11 @@ class ScoreLockTarget {
 
   /// The pilot's name, for a score.
   final String? pilot;
+
+  /// Whether a level above the target is locked too (the round, for a group;
+  /// the group or round, for a score), so clearing the target's own lock
+  /// does not open entry.
+  final bool lockedAbove;
 
   /// What a click does: unlock a locked target, lock an unlocked one.
   bool get locks => !isLocked;

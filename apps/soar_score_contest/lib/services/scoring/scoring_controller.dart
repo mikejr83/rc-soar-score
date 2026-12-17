@@ -1589,6 +1589,7 @@ class ScoringController extends ChangeNotifier {
       round: round.ordinal,
       roundId: round.id,
       group: group,
+      lockedAbove: round.status == RoundStatus.locked,
     );
   }
 
@@ -1618,6 +1619,10 @@ class ScoringController extends ChangeNotifier {
       group: row.assignment.group,
       assignmentId: row.assignment.id,
       pilot: row.pilot.name,
+      lockedAbove:
+          round.status == RoundStatus.locked ||
+          data!.groupOf(round, row.assignment.group)?.status ==
+              GroupStatus.locked,
     );
   }
 

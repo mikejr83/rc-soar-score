@@ -10569,4 +10569,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scoreLockCoverageChanged =>
       'What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.';
+
+  @override
+  String get scoreUnlockBodyGroupHeld =>
+      'Clears this group\'s own lock. The round lock still prevents score entry.';
+
+  @override
+  String scoreUnlockBodyScoreHeld(int round, String group) {
+    return 'Clears this score\'s own lock in round $round, group $group. A locked group or round still prevents entry.';
+  }
 }

@@ -14564,5 +14564,21 @@
   "scoreLockCoverageChanged": "Was gesperrt wird, hat sich geändert, während der Dialog offen war. Die Zahlen oben sind aktualisiert; prüfen Sie sie und bestätigen Sie erneut.",
   "@scoreLockCoverageChanged": {
     "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
+  },
+  "scoreUnlockBodyGroupHeld": "Hebt die eigene Sperre dieser Gruppe auf. Die Sperre der Runde verhindert weiterhin die Eingabe von Punktwerten.",
+  "@scoreUnlockBodyGroupHeld": {
+    "description": "Body of the dialog that unlocks a group while its round is locked too."
+  },
+  "scoreUnlockBodyScoreHeld": "Hebt die eigene Sperre dieses Punktwerts in Runde {round}, Gruppe {group} auf. Eine gesperrte Gruppe oder Runde verhindert weiterhin die Eingabe.",
+  "@scoreUnlockBodyScoreHeld": {
+    "description": "Body of the dialog that unlocks a score while its group or round is locked too.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
   }
 }

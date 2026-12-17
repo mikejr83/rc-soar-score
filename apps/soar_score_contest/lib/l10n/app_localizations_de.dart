@@ -10699,4 +10699,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get scoreLockCoverageChanged =>
       'Was gesperrt wird, hat sich geändert, während der Dialog offen war. Die Zahlen oben sind aktualisiert; prüfen Sie sie und bestätigen Sie erneut.';
+
+  @override
+  String get scoreUnlockBodyGroupHeld =>
+      'Hebt die eigene Sperre dieser Gruppe auf. Die Sperre der Runde verhindert weiterhin die Eingabe von Punktwerten.';
+
+  @override
+  String scoreUnlockBodyScoreHeld(int round, String group) {
+    return 'Hebt die eigene Sperre dieses Punktwerts in Runde $round, Gruppe $group auf. Eine gesperrte Gruppe oder Runde verhindert weiterhin die Eingabe.';
+  }
 }

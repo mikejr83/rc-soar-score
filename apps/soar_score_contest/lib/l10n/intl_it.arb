@@ -14564,5 +14564,21 @@
   "scoreLockCoverageChanged": "Ciò che copre è cambiato mentre la finestra era aperta. I numeri sopra sono aggiornati; controllali e conferma di nuovo.",
   "@scoreLockCoverageChanged": {
     "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
+  },
+  "scoreUnlockBodyGroupHeld": "Rimuove il blocco proprio di questo gruppo. Il blocco della manche impedisce ancora l'inserimento dei punteggi.",
+  "@scoreUnlockBodyGroupHeld": {
+    "description": "Body of the dialog that unlocks a group while its round is locked too."
+  },
+  "scoreUnlockBodyScoreHeld": "Rimuove il blocco proprio di questo punteggio nella manche {round}, gruppo {group}. Un gruppo o una manche bloccati impediscono ancora l'inserimento.",
+  "@scoreUnlockBodyScoreHeld": {
+    "description": "Body of the dialog that unlocks a score while its group or round is locked too.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
   }
 }

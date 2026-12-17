@@ -14564,5 +14564,21 @@
   "scoreLockCoverageChanged": "Ce que cela couvre a changé pendant que la boîte de dialogue était ouverte. Les chiffres ci-dessus sont à jour ; vérifiez-les et confirmez à nouveau.",
   "@scoreLockCoverageChanged": {
     "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
+  },
+  "scoreUnlockBodyGroupHeld": "Supprime le verrouillage propre de ce groupe. Le verrouillage de la manche empêche toujours la saisie des scores.",
+  "@scoreUnlockBodyGroupHeld": {
+    "description": "Body of the dialog that unlocks a group while its round is locked too."
+  },
+  "scoreUnlockBodyScoreHeld": "Supprime le verrouillage propre de ce score dans la manche {round}, groupe {group}. Un groupe ou une manche verrouillé empêche toujours la saisie.",
+  "@scoreUnlockBodyScoreHeld": {
+    "description": "Body of the dialog that unlocks a score while its group or round is locked too.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
   }
 }
