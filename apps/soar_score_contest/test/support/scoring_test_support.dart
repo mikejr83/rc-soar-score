@@ -128,6 +128,9 @@ class ScoringServer {
 
   /// Sent as `public_update_warning` with a successful decision.
   String? reviewPublicUpdateWarning;
+
+  /// The `public_update_warning` the group promotion answers with.
+  String? groupPromotePublicUpdateWarning;
   String reviewDecisionCode = 'internal_error';
 
   /// Slots whose score is locked on its own.
@@ -1249,6 +1252,7 @@ class ScoringServer {
           ],
           'not_requested': <String>[],
           'recalculation_warning': null,
+          'public_update_warning': groupPromotePublicUpdateWarning,
         });
       }
       promotedBodies.add(body);

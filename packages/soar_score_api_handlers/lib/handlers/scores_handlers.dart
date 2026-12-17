@@ -435,6 +435,9 @@ void addScoreRoutes(
               error,
               stackTrace,
             );
+            result = result.withPublicUpdateWarning(
+              PublicUpdateService.pendingWarning,
+            );
           }
         }
       }

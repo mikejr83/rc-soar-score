@@ -72,6 +72,18 @@ class ScoringController extends ChangeNotifier {
   /// The notice from the last save that the results are not up to date.
   String? recalculationWarning;
 
+  /// Set when the last write was stored but the update of the public results
+  /// after it failed and stays pending on the service (#1187, #1194). The
+  /// next write that does not carry the warning clears it.
+  String? publicUpdateWarning;
+
+  /// Hides the public update notice.
+  void dismissPublicUpdateWarning() {
+    if (publicUpdateWarning == null) return;
+    publicUpdateWarning = null;
+    notifyListeners();
+  }
+
   bool _disposed = false;
 
   @override
@@ -551,6 +563,7 @@ class ScoringController extends ChangeNotifier {
       _mutationIds.remove(row.id);
       _applySaved(row, result);
       recalculationWarning = result.recalculationWarning;
+      publicUpdateWarning = result.publicUpdateWarning;
       notifyListeners();
       await _loadResults();
       notifyListeners();
@@ -716,7 +729,10 @@ class ScoringController extends ChangeNotifier {
           );
         }
       }
-      if (saved > 0) recalculationWarning = answer.recalculationWarning;
+      if (saved > 0) {
+        recalculationWarning = answer.recalculationWarning;
+        publicUpdateWarning = answer.publicUpdateWarning;
+      }
       if (stale.isNotEmpty) await _markStale(stale);
     } on ApiHttpError catch (error) {
       if (error.statusCode == 404 || error.statusCode == 405) {
@@ -1055,6 +1071,7 @@ class ScoringController extends ChangeNotifier {
       }
       _applySaved(row, adopted.entry, authority: _sourceOf(row));
       recalculationWarning = adopted.entry.recalculationWarning;
+      publicUpdateWarning = adopted.entry.publicUpdateWarning;
       notifyListeners();
       await _loadResults();
       notifyListeners();
@@ -1260,6 +1277,9 @@ class ScoringController extends ChangeNotifier {
         if (answer.recalculationWarning != null) {
           recalculationWarning = answer.recalculationWarning;
         }
+        // The last chunk's answer decides: a later publish recovers the rounds
+        // an earlier one left pending.
+        publicUpdateWarning = answer.publicUpdateWarning;
       } on Object catch (error) {
         final unreachable =
             error is ApiNetworkError ||
