@@ -170,13 +170,15 @@ void _tests(SliceBackend backend) {
       '/contests/$_contestId/actions',
       body: {
         'action': 'openScoring',
-        'base_revision': (await api.expectOk('GET', '/contests/$_contestId'))[
-          'revision'
-        ],
+        'base_revision': (await api.expectOk(
+          'GET',
+          '/contests/$_contestId',
+        ))['revision'],
       },
     );
     return (
-      assignments: (matrix['assignments']! as List).cast<Map<String, Object?>>(),
+      assignments: (matrix['assignments']! as List)
+          .cast<Map<String, Object?>>(),
       matrixRevision: matrixRevision,
     );
   }
@@ -342,8 +344,7 @@ void _tests(SliceBackend backend) {
       },
     );
     rounds = (matrix['rounds']! as List).cast<Map<String, Object?>>();
-    assignments = (matrix['assignments']! as List)
-        .cast<Map<String, Object?>>();
+    assignments = (matrix['assignments']! as List).cast<Map<String, Object?>>();
     repository = Repository(api.database);
     service = core.InvitationService(
       repository,
@@ -381,9 +382,7 @@ void _tests(SliceBackend backend) {
       final response = await handler(
         Request(
           'GET',
-          Uri.parse(
-            'http://localhost/api/v1/self-scoring/rounds/1/entry',
-          ),
+          Uri.parse('http://localhost/api/v1/self-scoring/rounds/1/entry'),
           headers: {'authorization': 'Bearer $token'},
         ),
       );
@@ -424,7 +423,8 @@ void _tests(SliceBackend backend) {
       ),
     );
     expect(response.statusCode, 201);
-    final body = jsonDecode(await response.readAsString()) as Map<String, Object?>;
+    final body =
+        jsonDecode(await response.readAsString()) as Map<String, Object?>;
     final score = body['score']! as Map;
     expect(score['state'], 'submitted');
     expect(score['revision'], 1);
@@ -433,10 +433,10 @@ void _tests(SliceBackend backend) {
     // The entry context now carries the submitted score back.
     final again = await entry();
     expect(again['state'], 'submitted');
-    expect(
-      (again['submitted_score']! as Map)['components'],
-      {'time_flown': 540, 'landing': 'points_50'},
-    );
+    expect((again['submitted_score']! as Map)['components'], {
+      'time_flown': 540,
+      'landing': 'points_50',
+    });
 
     // A pilot's submission stays preliminary; the director enters the official
     // scores, over the pilot's one for round 1.
@@ -476,55 +476,58 @@ void _tests(SliceBackend backend) {
     expect(contest['lifecycle_state'], 'Running');
   });
 
-  test('the EndOfRound policy makes a completed Thermal round official',
-      () async {
-    final drawn = await drawAndOpen(3, officialization: 'EndOfRound');
-    final access = await invitePilots(3);
-    for (var n = 1; n <= 3; n++) {
-      final submit = await selfSubmit(
-        access.handler,
-        access.tokens[n - 1],
-        mutation: 'm-$n',
-        matrixRevision: drawn.matrixRevision,
-        components: {'time_flown': 540 - n * 10, 'landing': 'points_50'},
+  test(
+    'the EndOfRound policy makes a completed Thermal round official',
+    () async {
+      final drawn = await drawAndOpen(3, officialization: 'EndOfRound');
+      final access = await invitePilots(3);
+      for (var n = 1; n <= 3; n++) {
+        final submit = await selfSubmit(
+          access.handler,
+          access.tokens[n - 1],
+          mutation: 'm-$n',
+          matrixRevision: drawn.matrixRevision,
+          components: {'time_flown': 540 - n * 10, 'landing': 'points_50'},
+        );
+        final score = submit['score']! as Map<String, Object?>;
+        // The submission that completes the round is told it is official.
+        expect(score['state'], n < 3 ? 'submitted' : 'official');
+      }
+      // Every score went official on its own, citing the pilot's attempt.
+      final repository = Repository(api.database);
+      for (var n = 1; n <= 3; n++) {
+        final slot = drawn.assignments.singleWhere(
+          (a) => a['contest_participation_id'] == _participationId(n),
+        );
+        final placeholder = (await repository.scorePlaceholderRepository
+            .findForAssignment(core.Id.parse(slot['id']! as String)))!;
+        expect(placeholder.state, core.ScorePlaceholderState.official);
+        final official = (await repository.officialScoreRepository
+            .currentForPlaceholder(placeholder.id))!;
+        expect(official.selectionOrigin, core.SelectionOrigin.automatic);
+        expect(official.reason, core.automaticRoundCompleteReason);
+        expect(official.components, {
+          'time_flown': 540 - n * 10,
+          'landing': 'points_50',
+        });
+        final attempt = (await repository.scoreAttemptRepository.findById(
+          official.scoreAttemptId,
+        ))!;
+        expect(attempt.authority, core.Authority.participant);
+      }
+      // The standings count the accepted scores under the thermal version.
+      final results = await api.expectOk(
+        'POST',
+        '/contests/$_contestId/results/recalculation',
       );
-      final score = submit['score']! as Map<String, Object?>;
-      // The submission that completes the round is told it is official.
-      expect(score['state'], n < 3 ? 'submitted' : 'official');
-    }
-    // Every score went official on its own, citing the pilot's attempt.
-    final repository = Repository(api.database);
-    for (var n = 1; n <= 3; n++) {
-      final slot = drawn.assignments.singleWhere(
-        (a) => a['contest_participation_id'] == _participationId(n),
-      );
-      final placeholder = (await repository.scorePlaceholderRepository
-              .findForAssignment(core.Id.parse(slot['id']! as String)))!;
-      expect(placeholder.state, core.ScorePlaceholderState.official);
-      final official = (await repository.officialScoreRepository
-              .currentForPlaceholder(placeholder.id))!;
-      expect(official.selectionOrigin, core.SelectionOrigin.automatic);
-      expect(official.reason, core.automaticRoundCompleteReason);
-      expect(
-        official.components,
-        {'time_flown': 540 - n * 10, 'landing': 'points_50'},
-      );
-      final attempt = (await repository.scoreAttemptRepository
-              .findById(official.scoreAttemptId))!;
-      expect(attempt.authority, core.Authority.participant);
-    }
-    // The standings count the accepted scores under the thermal version.
-    final results = await api.expectOk(
-      'POST',
-      '/contests/$_contestId/results/recalculation',
-    );
-    final standings = (results['standings']! as List)
-        .cast<Map<String, Object?>>();
-    expect(standings, hasLength(3));
-    for (final s in standings) {
-      expect(s['calculation_version'], 'thermal-1');
-    }
-  });
+      final standings = (results['standings']! as List)
+          .cast<Map<String, Object?>>();
+      expect(standings, hasLength(3));
+      for (final s in standings) {
+        expect(s['calculation_version'], 'thermal-1');
+      }
+    },
+  );
 
   test('the Manual policy leaves Thermal submissions waiting', () async {
     final drawn = await drawAndOpen(3, officialization: 'Manual');
@@ -545,7 +548,7 @@ void _tests(SliceBackend backend) {
         (a) => a['contest_participation_id'] == _participationId(n),
       );
       final placeholder = (await repository.scorePlaceholderRepository
-              .findForAssignment(core.Id.parse(slot['id']! as String)))!;
+          .findForAssignment(core.Id.parse(slot['id']! as String)))!;
       expect(placeholder.state, core.ScorePlaceholderState.submitted);
       expect(
         await repository.officialScoreRepository.currentForPlaceholder(
@@ -589,10 +592,7 @@ void _tests(SliceBackend backend) {
         'reason': 'Checked the logger',
       },
     );
-    await api.expectOk(
-      'POST',
-      '/contests/$_contestId/results/recalculation',
-    );
+    await api.expectOk('POST', '/contests/$_contestId/results/recalculation');
     final published = await api.expectOk(
       'POST',
       '/contests/$_contestId/publication',
@@ -605,11 +605,12 @@ void _tests(SliceBackend backend) {
         ))['revision'],
       },
     );
-    final byLink =
-        await api.publicGet('/publications/${published['publication_id']}');
+    final byLink = await api.publicGet(
+      '/publications/${published['publication_id']}',
+    );
     expect(byLink.status, 200, reason: '${byLink.body}');
-    final scores =
-        (byLink.body['scores']! as List).cast<Map<String, Object?>>();
+    final scores = (byLink.body['scores']! as List)
+        .cast<Map<String, Object?>>();
     // Only the official score is published; the pilots' own attempts are
     // never in the projection.
     expect(scores, hasLength(1));

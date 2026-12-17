@@ -210,8 +210,7 @@ class AlesProfile extends DurationScoringProfile {
     DurationFlightResult result,
     String pilotId, {
     bool retired = false,
-  }) =>
-      (result as AlesFlightResult).toPilotRound(pilotId, retired: retired);
+  }) => (result as AlesFlightResult).toPilotRound(pilotId, retired: retired);
 
   /// If all pilots of a group receive a zero raw score, the points they are
   /// awarded are 0 for the round, whatever the group's score mode
@@ -221,7 +220,9 @@ class AlesProfile extends DurationScoringProfile {
     List<PilotRound> pilots,
     GroupScoreOptions options,
   ) {
-    final allZeroRaw = pilots.where((p) => !p.retired).every((p) => p.rawScore == 0);
+    final allZeroRaw = pilots
+        .where((p) => !p.retired)
+        .every((p) => p.rawScore == 0);
     if (!allZeroRaw) return super.groupScores(pilots, options);
     return [
       for (final p in pilots)

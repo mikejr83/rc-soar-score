@@ -19,11 +19,8 @@ class ScoringProfileRegistry {
   ///
   /// A new duration discipline joins here in its own change; the services
   /// never branch on the discipline themselves.
-  factory ScoringProfileRegistry.standard() => ScoringProfileRegistry([
-    F5jProfile(),
-    AlesProfile(),
-    ThermalProfile(),
-  ]);
+  factory ScoringProfileRegistry.standard() =>
+      ScoringProfileRegistry([F5jProfile(), AlesProfile(), ThermalProfile()]);
 
   final Map<(DisciplineType, int), ScoringProfile> _profiles = {};
 

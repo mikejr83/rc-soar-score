@@ -54,32 +54,27 @@ void _tests(Backend backend) {
       MatrixSlot slot,
       Map<String, Object?> components, {
       int base = 0,
-    }) =>
-        scores.enterOfficialScore(
-          contestId,
-          slot.assignmentId,
-          clientMutationId: 'entry-${mutations++}',
-          baseScoreRevision: base,
-          components: components,
-          reason: base == 0 ? null : 'Timer misread',
-          actorId: actor,
-          metadata: core.MutationMetadata(
-            clientMutationId: 'meta-${mutations++}',
-            authority: core.Authority.director,
-            clientTime: now,
-            actorId: actor,
-          ),
-        );
+    }) => scores.enterOfficialScore(
+      contestId,
+      slot.assignmentId,
+      clientMutationId: 'entry-${mutations++}',
+      baseScoreRevision: base,
+      components: components,
+      reason: base == 0 ? null : 'Timer misread',
+      actorId: actor,
+      metadata: core.MutationMetadata(
+        clientMutationId: 'meta-${mutations++}',
+        authority: core.Authority.director,
+        clientTime: now,
+        actorId: actor,
+      ),
+    );
 
     Future<void> enterTime(MatrixSlot slot, int seconds, {int base = 0}) =>
-        enter(
-          slot,
-          {
-            'time_flown': seconds,
-            'landing': 'points_50',
-          },
-          base: base,
-        );
+        enter(slot, {
+          'time_flown': seconds,
+          'landing': 'points_50',
+        }, base: base);
 
     // Raw scores are time + 50 (landing), normalized to the leader's raw.
     const times = [500, 540, 580, 590];
@@ -151,14 +146,11 @@ void _tests(Backend backend) {
       await enterTime(firstRound[0], times[0]);
       await enterTime(firstRound[1], times[1]);
       await enterTime(firstRound[2], times[2]);
-      await enter(
-        firstRound[3],
-        {
-          'time_flown': times[3],
-          'landing': 'points_50',
-          'cumulative_penalty': 400,
-        },
-      );
+      await enter(firstRound[3], {
+        'time_flown': times[3],
+        'landing': 'points_50',
+        'cumulative_penalty': 400,
+      });
 
       final read = await results.recalculate(contestId);
       final byPilot = {
@@ -229,8 +221,7 @@ void _tests(Backend backend) {
         );
         final previousRunnerUp = standings.standings.singleWhere(
           (standing) =>
-              standing.contestParticipationId ==
-              firstRound[2].participationId,
+              standing.contestParticipationId == firstRound[2].participationId,
         );
         expect(previousRunnerUp.overallScore, closeTo(1000, 0.05));
       },
@@ -300,18 +291,20 @@ void _tests(Backend backend) {
       expect((await results.read(contestId)).isStale, isTrue);
     });
 
-    test('a preliminary calculation reads the round and stores nothing',
-        () async {
-      await scoreRoundOne();
+    test(
+      'a preliminary calculation reads the round and stores nothing',
+      () async {
+        await scoreRoundOne();
 
-      final calculation = await preliminary.calculate(contestId);
+        final calculation = await preliminary.calculate(contestId);
 
-      expect(calculation.input.scored, hasLength(4));
-      expect(calculation.recalculation, isNotNull);
-      expect(calculation.latestRound, 1);
-      // Nothing is persisted: the director's results are still empty.
-      expect((await results.read(contestId)).standings, isEmpty);
-    });
+        expect(calculation.input.scored, hasLength(4));
+        expect(calculation.recalculation, isNotNull);
+        expect(calculation.latestRound, 1);
+        // Nothing is persisted: the director's results are still empty.
+        expect((await results.read(contestId)).standings, isEmpty);
+      },
+    );
 
     test('a round that does not exist is refused', () async {
       await expectLater(
@@ -335,35 +328,36 @@ void _tests(Backend backend) {
       Future<void> expectEntryRejected(
         MatrixSlot slot,
         Map<String, Object?> components,
-      ) =>
-          expectLater(
-            enter(slot, components),
-            throwsA(isA<core.ScoringValidationError>()),
-          );
+      ) => expectLater(
+        enter(slot, components),
+        throwsA(isA<core.ScoringValidationError>()),
+      );
 
-      test('a time more than a minute past the target needs the flag',
-          () async {
-        await expectEntryRejected(firstRound[0], {'time_flown': 665});
-        await enter(firstRound[0], {
-          'time_flown': 665,
-          'overflight_gt_one_min': true,
-        });
-        await results.recalculate(contestId);
-        // The forced zero is stored with its reason.
-        final round = await results.round(contestId, 1);
-        final flight = round.flights.singleWhere(
-          (f) => f.participationId == firstRound[0].participationId,
-        );
-        expect(flight.result.outcome, core.FlightOutcome.zero);
-        expect(flight.result.rawPoints, 0);
-      });
+      test(
+        'a time more than a minute past the target needs the flag',
+        () async {
+          await expectEntryRejected(firstRound[0], {'time_flown': 665});
+          await enter(firstRound[0], {
+            'time_flown': 665,
+            'overflight_gt_one_min': true,
+          });
+          await results.recalculate(contestId);
+          // The forced zero is stored with its reason.
+          final round = await results.round(contestId, 1);
+          final flight = round.flights.singleWhere(
+            (f) => f.participationId == firstRound[0].participationId,
+          );
+          expect(flight.result.outcome, core.FlightOutcome.zero);
+          expect(flight.result.rawPoints, 0);
+        },
+      );
 
       test('the flag is refused at and under the limit', () async {
         for (final time in const [600, 659, 660]) {
-          await expectEntryRejected(
-            firstRound[0],
-            {'time_flown': time, 'overflight_gt_one_min': true},
-          );
+          await expectEntryRejected(firstRound[0], {
+            'time_flown': time,
+            'overflight_gt_one_min': true,
+          });
         }
       });
 
@@ -398,10 +392,12 @@ void _tests(Backend backend) {
         });
       });
 
-      test('a fractional second is rejected at the default precision',
-          () async {
-        await expectEntryRejected(firstRound[0], {'time_flown': 500.5});
-      });
+      test(
+        'a fractional second is rejected at the default precision',
+        () async {
+          await expectEntryRejected(firstRound[0], {'time_flown': 500.5});
+        },
+      );
     });
 
     group('landing table', () {
@@ -409,12 +405,15 @@ void _tests(Backend backend) {
       /// service that would refuse an unknown landing entry.
       Future<void> store(Map<String, Object?> components) async {
         final stores = inst.stores;
-        final revision = (await repository.contestConfigurationRevisionRepository
+        final revision = (await repository
+            .contestConfigurationRevisionRepository
             .latestForContest(contestId))!;
         final matrix = (await repository.matrixRevisionRepository
             .latestForContest(contestId))!;
-        final placeholder = (await repository.scorePlaceholderRepository
-            .listForContest(contestId)).first;
+        final placeholder =
+            (await repository.scorePlaceholderRepository.listForContest(
+              contestId,
+            )).first;
         final attempt = core.ScoreAttempt(
           id: core.Id.create(),
           contestId: contestId,
@@ -465,12 +464,8 @@ void _tests(Backend backend) {
             );
       }
 
-      test('a landing entry the table lacks refuses the calculation',
-          () async {
-        await store({
-          'time_flown': 500,
-          'landing': 'not_a_real_entry',
-        });
+      test('a landing entry the table lacks refuses the calculation', () async {
+        await store({'time_flown': 500, 'landing': 'not_a_real_entry'});
 
         await expectLater(
           preliminary.calculate(contestId),
@@ -483,10 +478,7 @@ void _tests(Backend backend) {
       });
 
       test('a known landing entry scores', () async {
-        await store({
-          'time_flown': 500,
-          'landing': 'points_50',
-        });
+        await store({'time_flown': 500, 'landing': 'points_50'});
         final calculation = await preliminary.calculate(contestId);
         expect(calculation.input.scored, hasLength(1));
         expect(calculation.recalculation, isNotNull);

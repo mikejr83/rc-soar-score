@@ -66,8 +66,7 @@ double? previewHeightPenalty(
 /// duration discipline (or not registered at all).
 DurationScoringProfile? _profile(DisciplineType type) {
   for (final profile in ScoringProfileRegistry.standard().profiles) {
-    if (profile.discipline == type &&
-        profile is DurationScoringProfile) {
+    if (profile.discipline == type && profile is DurationScoringProfile) {
       return profile;
     }
   }

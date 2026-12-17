@@ -73,9 +73,7 @@ Standing last(
   teamPilotCount: teamPilotCount,
 ).standings.last;
 
-List<double> scores(Standing s) => [
-  for (final t in s.totals) t.overallScore,
-];
+List<double> scores(Standing s) => [for (final t in s.totals) t.overallScore];
 
 void main() {
   test('group_score_mode changes the standings', () {
@@ -86,38 +84,40 @@ void main() {
     expect(scores(raw), [700, 650]);
   });
 
-  test('Time and Normalized modes order the group differently with landings',
-      () {
-        // a flies 400 s and lands worth 100; b flies 500 s and lands worth 0.
-        final input = ContestInput(
-          pilotIds: ['a', 'b'],
-          rounds: [
-            RoundInput(
-              round: 1,
-              groups: [
-                [flight('a', 400, bonus: 100), flight('b', 500)],
-              ],
-            ),
-          ],
-        );
-        final time = last(
-          input,
-          completedRounds: 1,
-          options: {'group_score_mode': 'Time'},
-        );
-        final normalized = last(
-          input,
-          completedRounds: 1,
-          options: {'group_score_mode': 'Normalized'},
-        );
-        // Time: b's 500 s normalizes to 1000; a scores 400 / 500 * 1000 = 800
-        // then adds the 100 landing: 900. Normalized: the raw scores are both
-        // 500, so they tie at 1000.
-        expect(scores(time), [900, 1000]);
-        expect(time.ranking.placeOf('b')!.place, 1);
-        expect(scores(normalized), [1000, 1000]);
-        expect(normalized.ranking.placeOf('a')!.isTied, isTrue);
-      });
+  test(
+    'Time and Normalized modes order the group differently with landings',
+    () {
+      // a flies 400 s and lands worth 100; b flies 500 s and lands worth 0.
+      final input = ContestInput(
+        pilotIds: ['a', 'b'],
+        rounds: [
+          RoundInput(
+            round: 1,
+            groups: [
+              [flight('a', 400, bonus: 100), flight('b', 500)],
+            ],
+          ),
+        ],
+      );
+      final time = last(
+        input,
+        completedRounds: 1,
+        options: {'group_score_mode': 'Time'},
+      );
+      final normalized = last(
+        input,
+        completedRounds: 1,
+        options: {'group_score_mode': 'Normalized'},
+      );
+      // Time: b's 500 s normalizes to 1000; a scores 400 / 500 * 1000 = 800
+      // then adds the 100 landing: 900. Normalized: the raw scores are both
+      // 500, so they tie at 1000.
+      expect(scores(time), [900, 1000]);
+      expect(time.ranking.placeOf('b')!.place, 1);
+      expect(scores(normalized), [1000, 1000]);
+      expect(normalized.ranking.placeOf('a')!.isTied, isTrue);
+    },
+  );
 
   test('rounding_mode changes the group scores', () {
     // 250 / 500 and 400 / 400 are exact; use a ratio that does not divide.
@@ -207,43 +207,51 @@ void main() {
     );
     const raw = <String, Object?>{'group_score_mode': 'Raw'};
     expect(
-      scores(last(input, completedRounds: 1, options: {...raw, 'points_per_second': 1})),
+      scores(
+        last(
+          input,
+          completedRounds: 1,
+          options: {...raw, 'points_per_second': 1},
+        ),
+      ),
       [500, 400],
     );
     expect(
-      scores(last(input, completedRounds: 1, options: {...raw, 'points_per_second': 2})),
+      scores(
+        last(
+          input,
+          completedRounds: 1,
+          options: {...raw, 'points_per_second': 2},
+        ),
+      ),
       [1000, 800],
     );
   });
 
   test('fractional_seconds changes what time precision is accepted', () {
-    Recalculation single(num time, int decimals) =>
-        recalculateContest(
-          ContestInput(
-            pilotIds: ['a'],
-            rounds: [
-              RoundInput(
-                round: 1,
-                groups: [
-                  [flight('a', time)],
-                ],
-              ),
+    Recalculation single(num time, int decimals) => recalculateContest(
+      ContestInput(
+        pilotIds: ['a'],
+        rounds: [
+          RoundInput(
+            round: 1,
+            groups: [
+              [flight('a', time)],
             ],
           ),
-          profile: ThermalProfile(),
-          options: {
-            'group_score_mode': 'Raw',
-            'decimal_places': 1,
-            'fractional_seconds': decimals,
-          },
-          completedRounds: 1,
-        );
+        ],
+      ),
+      profile: ThermalProfile(),
+      options: {
+        'group_score_mode': 'Raw',
+        'decimal_places': 1,
+        'fractional_seconds': decimals,
+      },
+      completedRounds: 1,
+    );
     // Half a second is rejected at the default 0 fractional seconds and
     // accepted when the contest allows a decimal.
-    expect(
-      () => single(500.5, 0),
-      throwsA(isA<ScoringValidationError>()),
-    );
+    expect(() => single(500.5, 0), throwsA(isA<ScoringValidationError>()));
     final result = single(500.5, 1);
     expect(result.standings.single.totals.single.overallScore, 500.5);
   });

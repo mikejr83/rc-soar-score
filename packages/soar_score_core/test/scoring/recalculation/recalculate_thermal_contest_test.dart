@@ -266,7 +266,8 @@ void main() {
       // over, inside the one-minute over-flight limit, no flag needed), c
       // 470.
       final flights = {
-        for (final f in result.flights) f.pilotId: f.flight as ThermalFlightResult,
+        for (final f in result.flights)
+          f.pilotId: f.flight as ThermalFlightResult,
       };
       expect(flights['a']!.flightPoints, 477);
       expect(flights['b']!.flightPoints, 477);
@@ -425,7 +426,10 @@ void main() {
 
     test('more decimals than the contest allows are rejected', () {
       expect(
-        () => singleFlight({'time_flown': 540.25}, options: {'fractional_seconds': 1}),
+        () => singleFlight(
+          {'time_flown': 540.25},
+          options: {'fractional_seconds': 1},
+        ),
         throwsA(isA<ScoringValidationError>()),
       );
     });
@@ -442,23 +446,22 @@ void main() {
   });
 
   group('forced zeros', () {
-    Recalculation twoFlights(FlightEntry zeroed) =>
-        recalculateContest(
-          ContestInput(
-            pilotIds: ['a', 'b'],
-            rounds: [
-              RoundInput(
-                round: 1,
-                groups: [
-                  [flight('a', 500, 0), zeroed],
-                ],
-              ),
+    Recalculation twoFlights(FlightEntry zeroed) => recalculateContest(
+      ContestInput(
+        pilotIds: ['a', 'b'],
+        rounds: [
+          RoundInput(
+            round: 1,
+            groups: [
+              [flight('a', 500, 0), zeroed],
             ],
           ),
-          profile: ThermalProfile(),
-          options: const {},
-          completedRounds: 1,
-        );
+        ],
+      ),
+      profile: ThermalProfile(),
+      options: const {},
+      completedRounds: 1,
+    );
 
     test('each status flag alone zeroes the flight and its landing', () {
       for (final (components, reason) in const [
@@ -472,11 +475,7 @@ void main() {
         ),
       ]) {
         final result = twoFlights(
-          FlightEntry(
-            pilotId: 'b',
-            components: components,
-            landingBonus: 30,
-          ),
+          FlightEntry(pilotId: 'b', components: components, landingBonus: 30),
         );
         final flight = result.flights.singleWhere((f) => f.pilotId == 'b');
         expect(flight.flight.outcome, FlightOutcome.zero);
@@ -635,7 +634,9 @@ void main() {
       options: const {},
       completedRounds: 1,
     );
-    final a = result.standings.single.totals.singleWhere((t) => t.pilotId == 'a');
+    final a = result.standings.single.totals.singleWhere(
+      (t) => t.pilotId == 'a',
+    );
     // The group maximum is a (1000); the 200 penalty leaves 800, behind b.
     expect(a.penaltyTotal, 200);
     expect(a.overallScore, 800);
@@ -675,7 +676,9 @@ void main() {
       completedRounds: 2,
     );
     // a's flight keeps its raw score but stays out of the group.
-    final a1 = result.flights.singleWhere((f) => f.pilotId == 'a' && f.round == 1);
+    final a1 = result.flights.singleWhere(
+      (f) => f.pilotId == 'a' && f.round == 1,
+    );
     expect(a1.flight.rawScore, 500);
     expect(a1.group.groupScore, 0);
     expect(
@@ -687,7 +690,9 @@ void main() {
     );
     // Round 2 is after a's retirement: a zero without a record, so the total
     // is not preliminary.
-    final aTotal = result.standings.last.totals.singleWhere((t) => t.pilotId == 'a');
+    final aTotal = result.standings.last.totals.singleWhere(
+      (t) => t.pilotId == 'a',
+    );
     expect(aTotal.overallScore, 0);
     expect(aTotal.isPreliminary, isFalse);
   });

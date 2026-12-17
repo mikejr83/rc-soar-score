@@ -69,17 +69,14 @@ Recalculation recalculateContest(
             landingBonus: entry.landingBonus,
           ),
       ];
-      final entries = profile.groupScores(
-        [
-          for (var i = 0; i < group.length; i++)
-            profile.toPilotRound(
-              results[i],
-              group[i].pilotId,
-              retired: group[i].retired,
-            ),
-        ],
-        groupOptions,
-      );
+      final entries = profile.groupScores([
+        for (var i = 0; i < group.length; i++)
+          profile.toPilotRound(
+            results[i],
+            group[i].pilotId,
+            retired: group[i].retired,
+          ),
+      ], groupOptions);
       for (var i = 0; i < group.length; i++) {
         final pilotId = group[i].pilotId;
         if (!scoresByPilot.containsKey(pilotId)) {

@@ -287,13 +287,13 @@ void main() {
             groups: [
               [FlightEntry(pilotId: 'a', components: components)],
             ],
-           ),
-         ],
-       ),
-       profile: AlesProfile(),
-       options: options,
-       completedRounds: 1,
-     );
+          ),
+        ],
+      ),
+      profile: AlesProfile(),
+      options: options,
+      completedRounds: 1,
+    );
 
     test('flying over the target scores as if the overage flew under it', () {
       final result = singleFlight({'time_flown': 602});
@@ -356,23 +356,22 @@ void main() {
   });
 
   group('forced zeros', () {
-    Recalculation twoFlights(FlightEntry zeroed) =>
-        recalculateContest(
-          ContestInput(
-            pilotIds: ['a', 'b'],
-            rounds: [
-              RoundInput(
-                round: 1,
-                groups: [
-                  [flight('a', 500, 0), zeroed],
-                ],
-              ),
+    Recalculation twoFlights(FlightEntry zeroed) => recalculateContest(
+      ContestInput(
+        pilotIds: ['a', 'b'],
+        rounds: [
+          RoundInput(
+            round: 1,
+            groups: [
+              [flight('a', 500, 0), zeroed],
             ],
           ),
-          profile: AlesProfile(),
-          options: const {},
-          completedRounds: 1,
-        );
+        ],
+      ),
+      profile: AlesProfile(),
+      options: const {},
+      completedRounds: 1,
+    );
 
     test('each status flag alone zeroes the flight and its landing', () {
       for (final (components, reason) in const [
@@ -390,11 +389,7 @@ void main() {
         ),
       ]) {
         final result = twoFlights(
-          FlightEntry(
-            pilotId: 'b',
-            components: components,
-            landingBonus: 30,
-          ),
+          FlightEntry(pilotId: 'b', components: components, landingBonus: 30),
         );
         final flight = result.flights.singleWhere((f) => f.pilotId == 'b');
         expect(flight.flight.outcome, FlightOutcome.zero);
@@ -452,12 +447,12 @@ void main() {
               ],
             ],
           ),
-          ],
-        ),
-        profile: AlesProfile(),
-        options: {'group_score_mode': 'Raw'},
-        completedRounds: 1,
-      );
+        ],
+      ),
+      profile: AlesProfile(),
+      options: {'group_score_mode': 'Raw'},
+      completedRounds: 1,
+    );
     final flight = result.flights.single.flight;
     // 100 flight points plus a 10 landing less a 150 penalty is -40, which
     // the rules floor at zero.

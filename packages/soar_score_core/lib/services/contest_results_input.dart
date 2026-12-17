@@ -26,9 +26,9 @@ class ScoredSlot {
     this.attempt,
     this.claimed = false,
   }) : assert(
-          (officialScore == null) != (attempt == null),
-          'a scored flight has an official score or a preliminary attempt',
-        );
+         (officialScore == null) != (attempt == null),
+         'a scored flight has an official score or a preliminary attempt',
+       );
 
   final Round round;
   final MatrixAssignment assignment;

@@ -71,9 +71,7 @@ Standing last(
   teamPilotCount: teamPilotCount,
 ).standings.last;
 
-List<double> scores(Standing s) => [
-  for (final t in s.totals) t.overallScore,
-];
+List<double> scores(Standing s) => [for (final t in s.totals) t.overallScore];
 
 void main() {
   test('group_score_mode changes the standings', () {

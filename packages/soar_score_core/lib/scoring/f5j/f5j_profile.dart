@@ -276,8 +276,7 @@ class F5jProfile extends DurationScoringProfile {
     DurationFlightResult result,
     String pilotId, {
     bool retired = false,
-  }) =>
-      (result as F5jFlightResult).toPilotRound(pilotId, retired: retired);
+  }) => (result as F5jFlightResult).toPilotRound(pilotId, retired: retired);
 
   @override
   GroupScoreOptions groupScoreOptions(Map<String, Object?> options) =>
@@ -290,8 +289,8 @@ class F5jProfile extends DurationScoringProfile {
   EntryFormHints entryFormHints(Map<String, Object?> overrides) {
     final options = this.options(overrides);
     return EntryFormHints(
-      motorRestartAllowed: options.motorRestartMode !=
-          F5jMotorRestartMode.notAllowed,
+      motorRestartAllowed:
+          options.motorRestartMode != F5jMotorRestartMode.notAllowed,
       timeDecimals: options.duration.timeDecimals,
     );
   }

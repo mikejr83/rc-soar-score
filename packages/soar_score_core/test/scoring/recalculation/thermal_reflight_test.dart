@@ -43,8 +43,7 @@ Recalculation run(
   dropAfterRounds: dropAfterRounds,
 );
 
-RoundFlight flightOf(Recalculation r, String pilot, int sequence) => r
-    .flights
+RoundFlight flightOf(Recalculation r, String pilot, int sequence) => r.flights
     .singleWhere((f) => f.pilotId == pilot && f.flightSequence == sequence);
 
 double total(Recalculation r, String pilot) =>
@@ -281,46 +280,50 @@ void main() {
       expect(total(scored, 'a'), 600);
     });
 
-    test('a pending claim keeps the round penalty in the provisional total',
-        () {
-          final result = recalculateContest(
-            ContestInput(
-              pilotIds: ['a', 'b', 'c', 'd'],
-              rounds: [
-                RoundInput(
-                  round: 1,
-                  groups: [
-                    [fly('a', 600), fly('b', 500), fly('c', 400), fly('d', 300)],
-                  ],
-                ),
-                RoundInput(
-                  round: 2,
-                  groups: [
-                    [fly('a', 500, penalty: 100), fly('b', 450)],
-                  ],
-                  pendingClaims: {'a': 2},
-                ),
-              ],
-            ),
-            profile: ThermalProfile(),
-            options: thermalOptions,
-            completedRounds: 2,
-          );
+    test(
+      'a pending claim keeps the round penalty in the provisional total',
+      () {
+        final result = recalculateContest(
+          ContestInput(
+            pilotIds: ['a', 'b', 'c', 'd'],
+            rounds: [
+              RoundInput(
+                round: 1,
+                groups: [
+                  [fly('a', 600), fly('b', 500), fly('c', 400), fly('d', 300)],
+                ],
+              ),
+              RoundInput(
+                round: 2,
+                groups: [
+                  [fly('a', 500, penalty: 100), fly('b', 450)],
+                ],
+                pendingClaims: {'a': 2},
+              ),
+            ],
+          ),
+          profile: ThermalProfile(),
+          options: thermalOptions,
+          completedRounds: 2,
+        );
 
-          // a's round 1 is 1000 (the group maximum); round 2 waits for the
-          // unscored re-flight and counts zero, but the 100 penalty on the
-          // round still counts.
-          final a = result.standings.last.totals
-              .singleWhere((t) => t.pilotId == 'a');
-          expect(a.penaltyTotal, 100);
-          expect(a.overallScore, 900);
-          expect(a.isPreliminary, isTrue);
+        // a's round 1 is 1000 (the group maximum); round 2 waits for the
+        // unscored re-flight and counts zero, but the 100 penalty on the
+        // round still counts.
+        final a = result.standings.last.totals.singleWhere(
+          (t) => t.pilotId == 'a',
+        );
+        expect(a.penaltyTotal, 100);
+        expect(a.overallScore, 900);
+        expect(a.isPreliminary, isTrue);
 
-          final pending = result.flights
-              .singleWhere((f) => f.pilotId == 'a' && f.round == 2);
-          expect(pending.selected, isFalse);
-          expect(pending.selection, FlightSelectionReason.awaitingClaim);
-        });
+        final pending = result.flights.singleWhere(
+          (f) => f.pilotId == 'a' && f.round == 2,
+        );
+        expect(pending.selected, isFalse);
+        expect(pending.selection, FlightSelectionReason.awaitingClaim);
+      },
+    );
 
     test('two flights of one pilot with the same sequence are refused', () {
       expect(
