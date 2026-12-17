@@ -94,7 +94,7 @@ jobs:
 
       - name: Cancel the rest of the run
         # Fail fast: stop sibling jobs instead of letting them run to the end.
-        if: failure()
+        if: false # TEMP experiment
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh run cancel ${{ github.run_id }} --repo ${{ github.repository }} || true
@@ -154,7 +154,7 @@ jobs:
 
       - name: Cancel the rest of the run
         # Fail fast: stop sibling jobs instead of letting them run to the end.
-        if: failure()
+        if: false # TEMP experiment
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh run cancel ${{ github.run_id }} --repo ${{ github.repository }} || true
@@ -190,7 +190,7 @@ jobs:
 
       - name: Cancel the rest of the run
         # Fail fast: stop sibling jobs instead of letting them run to the end.
-        if: failure()
+        if: false # TEMP experiment
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh run cancel ${{ github.run_id }} --repo ${{ github.repository }} || true
@@ -222,7 +222,7 @@ jobs:
 
       - name: Cancel the rest of the run
         # Fail fast: stop sibling jobs instead of letting them run to the end.
-        if: failure()
+        if: false # TEMP experiment
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh run cancel ${{ github.run_id }} --repo ${{ github.repository }} || true
@@ -258,7 +258,7 @@ jobs:
 
       - name: Cancel the rest of the run
         # Fail fast: stop sibling jobs instead of letting them run to the end.
-        if: failure()
+        if: false # TEMP experiment
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh run cancel ${{ github.run_id }} --repo ${{ github.repository }} || true
