@@ -686,6 +686,68 @@ void _tests(Backend backend) {
       expect(await projectionRevision(), before + 1);
     });
 
+    test('an exact retry after a fresh configuration and score exhausted '
+        'their publishes does not store a second revision', () async {
+      await open(core.PublicUpdateMode.automatic);
+      await _saveConfig(
+        harness,
+        contestId,
+        base: await publishedConfigRevision(),
+        options: {
+          'public_update_mode': core.PublicUpdateMode.automatic.json,
+          'drop_after_rounds': [1],
+        },
+      );
+      final sent = await enter(rounds[0].take(1));
+      final before = await projectionRevision();
+      failing.failures = 2; // the mixed path's attempt and its one retry
+
+      await harness.exchange(scope, mutations: sent);
+      expect(await projectionRevision(), before);
+
+      final retry = await harness.exchange(scope, mutations: sent);
+      expect(retry.results.every((r) => r.replayed), isTrue);
+      expect(await projectionRevision(), before + 1);
+
+      await harness.exchange(scope, mutations: sent);
+      expect(await projectionRevision(), before + 1);
+    });
+
+    test('an exact retry beside an earlier published rename and a fresh '
+        'score does not store a second revision', () async {
+      await open(core.PublicUpdateMode.automatic);
+      final contest = (await harness.clientRepository.contestRepository
+          .findById(contestId))!;
+      await ContestsService(harness.clientRepository).updateContest(
+        contestId,
+        ContestDetails(
+          name: 'Renamed Open',
+          host: contest.host,
+          city: contest.city,
+          startDateTime: contest.startDateTime,
+          endDateTime: contest.endDateTime,
+        ),
+        baseRevision: contest.revision,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'rename-${_mutations++}',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 15),
+          actorId: harness.account,
+        ),
+      );
+      // Accepted and published, but its acknowledgment is lost.
+      await harness.exchange(scope, mutations: await harness.outbox(scope));
+      final sent = await enter(rounds[0].take(1));
+      final before = await projectionRevision();
+
+      await harness.exchange(scope, mutations: sent);
+      expect(await projectionRevision(), before + 1);
+
+      final retry = await harness.exchange(scope, mutations: sent);
+      expect(retry.results.every((r) => r.replayed), isTrue);
+      expect(await projectionRevision(), before + 1);
+    });
+
     test('a round RoundCompletion withholds stays pending', () async {
       await open(core.PublicUpdateMode.roundCompletion);
       final before = await projectionRevision();
@@ -789,6 +851,7 @@ class _FailingService extends PublicationService {
     core.Id contestId, {
     required String clientMutationId,
     HoldBack? holdBack,
+    bool skipIfUnchanged = false,
   }) {
     if (_owner.failures > 0) {
       _owner.failures--;
@@ -797,6 +860,7 @@ class _FailingService extends PublicationService {
     return super.publishAutomatically(
       contestId,
       clientMutationId: clientMutationId,
+      skipIfUnchanged: skipIfUnchanged,
       holdBack: holdBack,
     );
   }

@@ -217,6 +217,7 @@ class PublicationService {
     Id contestId, {
     required String clientMutationId,
     HoldBack? holdBack,
+    bool skipIfUnchanged = false,
   }) async {
     final contest = await _requireContest(contestId);
     final existing = await repository.publicationIdentityRepository
@@ -255,6 +256,7 @@ class PublicationService {
       sourceRevision: contest.revision,
       refuse: refuse,
       holdBack: holdBack,
+      skipIfUnchanged: skipIfUnchanged,
     );
   }
 
@@ -271,6 +273,7 @@ class PublicationService {
     required int sourceRevision,
     required Future<Never> Function(Object error, String code) refuse,
     HoldBack? holdBack,
+    bool skipIfUnchanged = false,
   }) async {
     final publicationId = existing?.id ?? _newId();
     final latest = existing == null
@@ -318,6 +321,18 @@ class PublicationService {
       }
       heldBackRounds = {...heldBackRounds, ...after};
     }
+    if (skipIfUnchanged &&
+        existing != null &&
+        latest != null &&
+        _samePublicContent(latest, built.projection)) {
+      // What the public site shows is already stored (a retry of a change
+      // that was published): no duplicate revision (#1193).
+      await _clearPending(contest.id, pending, heldBackRounds);
+      return PublishResult(
+        view: PublicationView(identity: existing, current: latest),
+        created: false,
+      );
+    }
     final identity = PublicationIdentity(
       id: publicationId,
       contestId: contest.id,
@@ -354,6 +369,48 @@ class PublicationService {
       created: true,
     );
   }
+
+  /// Whether two projections show the public the same thing: everything but
+  /// the projection and contest revision numbers (a private contest change
+  /// moves the latter), ids, times, publisher and retry key, and the
+  /// calculation metadata (its computed-at moves with every recalculation).
+  /// The configuration and matrix revisions count: they say which changes
+  /// the projection was built from.
+  static bool _samePublicContent(
+    PublicationProjection a,
+    PublicationProjection b,
+  ) {
+    Map<String, Object?> content(PublicationProjection p) => {
+      for (final entry in p.toJson().entries)
+        if (!_volatileFields.contains(entry.key)) entry.key: entry.value,
+    };
+    return _deepEquals(content(a), content(b));
+  }
+
+  static bool _deepEquals(Object? a, Object? b) {
+    if (a is Map && b is Map) {
+      return a.length == b.length &&
+          a.keys.every((k) => b.containsKey(k) && _deepEquals(a[k], b[k]));
+    }
+    if (a is List && b is List) {
+      if (a.length != b.length) return false;
+      for (var i = 0; i < a.length; i++) {
+        if (!_deepEquals(a[i], b[i])) return false;
+      }
+      return true;
+    }
+    return a == b;
+  }
+
+  static const _volatileFields = {
+    'id',
+    'projection_revision',
+    'contest_revision',
+    'calculation_metadata',
+    'published_at',
+    'published_by',
+    'client_mutation_id',
+  };
 
   /// The rounds marked as having unpublished score changes, read before a
   /// build. Best effort: the marker never blocks a publish.

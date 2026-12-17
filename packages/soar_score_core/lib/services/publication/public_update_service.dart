@@ -404,9 +404,10 @@ class PublicUpdateService {
     }
     // An exact retry of an exchange sees every mutation as a replay, so its
     // types also hold ones the first pass did not count as fresh (a
-    // configuration change accepted earlier, beside a fresh score). Decide
-    // the score part and the unchanged configuration the way the first pass
-    // did, so the retry does not publish a duplicate under another key.
+    // configuration or roster change accepted earlier, beside a fresh
+    // score). The score part is decided the way the first pass did, and what
+    // is left publishes only when it changes the public projection, so the
+    // retry never stores a duplicate revision under another key.
     PublishResult? scorePublish;
     if (publicContestChanged == null) {
       if (changed.intersection(_scoreTypes).isNotEmpty) {
@@ -415,10 +416,6 @@ class PublicUpdateService {
           retryKey: 'sync-$exchangeMutationId',
         );
         changed.removeAll(_scoreTypes);
-      }
-      if (changed.contains('ContestConfigurationRevision') &&
-          !await _configurationBehindProjection(identity)) {
-        changed.remove('ContestConfigurationRevision');
       }
       if (changed.isEmpty) return scorePublish;
     }
@@ -437,6 +434,7 @@ class PublicUpdateService {
                 contestId,
                 clientMutationId: 'auto-sync-$exchangeMutationId',
                 holdBack: (latest) => _heldBackRounds(contestId, latest, mode),
+                skipIfUnchanged: publicContestChanged == null,
               ) ??
               scorePublish;
         } on ContestStateError {
@@ -483,21 +481,6 @@ class PublicUpdateService {
     return scores.rounds.any(
       (round) => roundIds.contains(round.roundId) && round.isComplete,
     );
-  }
-
-  /// Whether the contest's latest configuration is newer than the one the
-  /// public projection was built from.
-  Future<bool> _configurationBehindProjection(
-    PublicationIdentity identity,
-  ) async {
-    final latest = await repository.contestConfigurationRevisionRepository
-        .latestForContest(identity.contestId!);
-    final projectionId = identity.currentProjectionId;
-    if (latest == null || projectionId == null) return true;
-    final projection = await repository.publicationProjectionRepository
-        .findById(projectionId);
-    return projection == null ||
-        projection.configRevision < latest.revisionNumber;
   }
 
   /// Whether the contest differs from the projection that is public now in
