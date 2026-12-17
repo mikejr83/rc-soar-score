@@ -1,3 +1,4 @@
+import '../enums/score_placeholder_state.dart';
 import '../models/contest/contest_configuration_revision.dart';
 import '../models/id.dart';
 import '../models/matrix/round.dart';
@@ -142,6 +143,9 @@ class F3jResultsInput implements ContestResultsInput {
                 cumulativePenalty:
                     (components['cumulative_penalty'] as int? ?? 0).toDouble(),
                 retired: retired,
+                underReview:
+                    score.attempt != null ||
+                    placeholder.state == ScorePlaceholderState.inReview,
                 flightSequence: assignment.flightSequence,
                 claimed: claims.isClaimed(assignment),
               ),
