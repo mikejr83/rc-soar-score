@@ -138,8 +138,11 @@ void main() {
 
     // Two taps reach the handler before a frame rebuilds the disabled button.
     final approve = tester.widget<FilledButton>(_key('review-approve'));
+    final cancel = tester.widget<TextButton>(_key('review-cancel'));
     approve.onPressed!();
     approve.onPressed!();
+    // Cancel from the same build, before a frame disables it.
+    cancel.onPressed!();
     await tester.pump();
     // The second callback must not free the dialog while the request is out.
     expect(tester.widget<TextButton>(_key('review-cancel')).onPressed, isNull);
@@ -372,6 +375,37 @@ void main() {
       await tester.tap(_key('review-cancel'));
       await tester.pumpAndSettle();
     }
+  });
+
+  testWidgets('two Refresh taps pop the dialog once', (tester) async {
+    final first = scoringAssignmentId(1, 1);
+    final server = _server()
+      ..reviewDecisionStatus = 409
+      ..reviewDecisionCode = 'review_stale';
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    // A stale answer, and the re-read fails: Refresh is offered.
+    server.failNextReads = 1;
+    await tester.tap(_key('review-approve'));
+    await tester.pumpAndSettle();
+    expect(_key('review-reload'), findsOneWidget);
+
+    // The retry is held; both taps come from the same build. When it answers
+    // the request is gone, so the dialog pops once, not the page under it.
+    server.holdReviewList = Completer<void>();
+    final release = server.holdReviewList!;
+    server.openReviews!.clear();
+    final reload = tester.widget<TextButton>(_key('review-reload'));
+    reload.onPressed!();
+    reload.onPressed!();
+    await tester.pump();
+    release.complete();
+    await tester.pumpAndSettle();
+
+    expect(_key('review-dialog'), findsNothing);
+    expect(_key('score-row-${first.value}'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('a failed public update is said after the decision', (

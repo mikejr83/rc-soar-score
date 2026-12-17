@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
@@ -312,7 +314,14 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
         actions: [
           TextButton(
             key: const ValueKey('review-cancel'),
-            onPressed: _busy ? null : () => Navigator.of(context).pop(),
+            onPressed: _busy
+                ? null
+                : () {
+                    // The live state, not the last frame's: a tap can run
+                    // between starting a decision and the rebuild.
+                    if (_busy) return;
+                    Navigator.of(context).pop();
+                  },
             child: Text(words.cancelButton),
           ),
           if (_reloadNeeded)
@@ -320,7 +329,14 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
               key: const ValueKey('review-reload'),
               onPressed: _busy
                   ? null
-                  : () => _reloadAfterStale(ReviewDecisionOutcome.supersede),
+                  : () {
+                      // The live state: a second tap before the rebuild
+                      // must not start a second read that pops again.
+                      if (_busy) return;
+                      unawaited(
+                        _reloadAfterStale(ReviewDecisionOutcome.supersede),
+                      );
+                    },
               child: Text(words.scoreRefresh),
             ),
           if (_stale)
