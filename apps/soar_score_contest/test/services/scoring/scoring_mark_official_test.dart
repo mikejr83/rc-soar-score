@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:soar_score_api/soar_score_api.dart';
@@ -215,6 +217,109 @@ void main() {
       expect(_row(c, 1).status, RowStatus.official);
       expect(_row(c, 2).status, RowStatus.submitted);
       expect(c.draftOf(_row(c, 2)).heightText, '99');
+    });
+
+    test('keeps the public update notice when nothing is adopted', () async {
+      final server = ScoringServer()
+        ..groupPromotePublicUpdateWarning = 'The public results are behind.'
+        ..seedPendingSubmission(first, a);
+      final c = await _open(server);
+      await c.markAllOfficial();
+      expect(c.publicUpdateWarning, isNotNull);
+
+      // A later request that only refuses its row publishes nothing, so its
+      // answer carries no warning and must not clear the one shown.
+      server
+        ..groupPromotePublicUpdateWarning = null
+        ..seedPendingSubmission(second, b)
+        ..promoteFailures[second] = (409, 'stale_revision');
+      await c.refresh();
+      final summary = await c.markAllOfficial();
+
+      expect(server.promoteRequests, 2);
+      expect(summary.official, 0);
+      expect(summary.nothingAccepted, isTrue);
+      expect(c.publicUpdateWarning, isNotNull);
+    });
+
+    test('clears the public update notice when a row is adopted without a '
+        'warning', () async {
+      final server = ScoringServer()
+        ..groupPromotePublicUpdateWarning = 'The public results are behind.'
+        ..seedPendingSubmission(first, a);
+      final c = await _open(server);
+      await c.markAllOfficial();
+      expect(c.publicUpdateWarning, isNotNull);
+
+      server
+        ..groupPromotePublicUpdateWarning = null
+        ..seedPendingSubmission(second, b);
+      await c.refresh();
+      final summary = await c.markAllOfficial();
+
+      expect(summary.adopted, 1);
+      expect(c.publicUpdateWarning, isNull);
+    });
+
+    group('a notice from an older response', () {
+      // Row 1 is marked on its own and its response is held while Mark all
+      // takes the other row, so Mark all's answer arrives first.
+      Future<ScoringController> overlap(
+        ScoringServer server,
+        Completer<void> held,
+      ) async {
+        server
+          ..seedPendingSubmission(first, a)
+          ..seedPendingSubmission(second, b)
+          ..holdNextPromote = held;
+        return _open(server);
+      }
+
+      test(
+        'does not clear a warning when an older response answers clean',
+        () async {
+          final server = ScoringServer()
+            ..singlePromotePublicUpdateWarning = null
+            ..groupPromotePublicUpdateWarning =
+                'The public results are behind.';
+          final held = Completer<void>();
+          final c = await overlap(server, held);
+
+          final single = c.markOfficial(_row(c, 1));
+          await Future<void>.delayed(Duration.zero);
+          final summary = await c.markAllOfficial();
+          expect(summary.adopted, 1);
+          expect(c.publicUpdateWarning, isNotNull);
+
+          held.complete();
+          await single;
+          expect(_row(c, 1).status, RowStatus.official);
+          expect(c.publicUpdateWarning, isNotNull);
+        },
+      );
+
+      test('shows a warning an older response carries even after a newer '
+          'one answered clean', () async {
+        // Which request published last is not known to the app, so an
+        // overlapping answer may raise the notice; the next write that does
+        // not overlap another clears it (see the Mark all tests above).
+        final server = ScoringServer()
+          ..singlePromotePublicUpdateWarning = 'The public results are behind.'
+          ..groupPromotePublicUpdateWarning = null;
+        final held = Completer<void>();
+        final c = await overlap(server, held);
+
+        final single = c.markOfficial(_row(c, 1));
+        await Future<void>.delayed(Duration.zero);
+        final summary = await c.markAllOfficial();
+        expect(summary.adopted, 1);
+        expect(c.publicUpdateWarning, isNull);
+
+        held.complete();
+        await single;
+        expect(_row(c, 1).status, RowStatus.official);
+        expect(c.publicUpdateWarning, isNotNull);
+      });
     });
 
     test('holds back a row with an open review', () async {

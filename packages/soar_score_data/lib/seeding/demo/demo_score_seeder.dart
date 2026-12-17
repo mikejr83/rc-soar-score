@@ -4,6 +4,7 @@ import 'package:soar_score_core/soar_score_core.dart' as core;
 import 'demo_contest_plan.dart';
 import 'demo_flight.dart';
 import 'demo_ids.dart';
+import 'demo_review_seeder.dart';
 
 /// Enters the scores of a demo contest through [services.ScoresService], the
 /// way a director would, then calculates the results.
@@ -44,6 +45,11 @@ class DemoScoreSeeder {
       for (final (index, assignment) in slots.indexed) {
         if (limit != null && index >= limit) {
           break;
+        }
+        // Scored with the reviews: only a pilot's own submission can be
+        // reviewed.
+        if (DemoReviewSeeder.reserves(plan, round.ordinal, index)) {
+          continue;
         }
         await _enter(
           scores,

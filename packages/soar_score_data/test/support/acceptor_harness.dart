@@ -113,8 +113,14 @@ class AcceptorHarness {
 
   /// The client's pending mutations of [scope] in an order the server can
   /// apply (parents before children).
-  Future<List<SyncMutation>> outbox(core.SyncScopeKey scope) async {
+  Future<List<SyncMutation>> outbox(
+    core.SyncScopeKey scope, {
+    bool storedOrder = false,
+  }) async {
     final pending = await client.syncStore.pendingMutations(scope);
+    // The engine sends the outbox oldest first (`inDependencyOrder`); a test
+    // whose records depend on that order asks for it instead of the ranking.
+    if (storedOrder) return [for (final m in pending) toMutation(m)];
     final indexed = [for (var i = 0; i < pending.length; i++) (i, pending[i])];
     // The records of one operation (an aggregate) stay together, as the
     // client wrote them: the block takes the place of its first record among
@@ -224,12 +230,12 @@ class AcceptorHarness {
 
   /// Uploads the director's data, then the contest, from installation A, and
   /// records the answers on the client.
-  Future<void> uploadAll(core.Id contestId) async {
+  Future<void> uploadAll(core.Id contestId, {bool storedOrder = true}) async {
     for (final scope in [
       core.DirectorScopeKey(account),
       core.ContestScopeKey(contestId),
     ]) {
-      final sent = await outbox(scope);
+      final sent = await outbox(scope, storedOrder: storedOrder);
       final out = await exchange(scope, mutations: sent);
       _requireAllAccepted(out);
       await acknowledge(sent, out.results);

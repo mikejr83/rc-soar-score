@@ -990,6 +990,18 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
                         ),
                       ],
                     ),
+                  if (c.publicUpdateWarning != null)
+                    MaterialBanner(
+                      key: const ValueKey('scoring-public-update-warning'),
+                      content: Text(words.reviewPublicUpdatePending),
+                      leading: const Icon(Icons.warning_amber),
+                      actions: [
+                        TextButton(
+                          onPressed: c.dismissPublicUpdateWarning,
+                          child: Text(words.commonClose),
+                        ),
+                      ],
+                    ),
                   if (c.loadError != null)
                     ScoringRefreshFailedBanner(
                       error: c.loadError!,

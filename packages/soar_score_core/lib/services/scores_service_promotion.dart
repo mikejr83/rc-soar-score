@@ -750,6 +750,7 @@ class GroupPromotionResult extends Equatable {
     required this.outcomes,
     required this.notRequested,
     this.recalculationWarning,
+    this.publicUpdateWarning,
   });
 
   factory GroupPromotionResult.fromJson(Map<String, Object?> json) =>
@@ -763,6 +764,7 @@ class GroupPromotionResult extends Equatable {
             Id.parse(id! as String),
         ],
         recalculationWarning: json['recalculation_warning'] as String?,
+        publicUpdateWarning: json['public_update_warning'] as String?,
       );
 
   /// One outcome per requested slot, in request order.
@@ -774,20 +776,40 @@ class GroupPromotionResult extends Equatable {
   /// Set by the caller when the recalculation after the adoptions failed.
   final String? recalculationWarning;
 
+  /// Set by the caller when the public update after the adoptions failed: the
+  /// adoptions stand and the update stays pending (#1187).
+  final String? publicUpdateWarning;
+
   GroupPromotionResult withWarning(String? warning) => GroupPromotionResult(
     outcomes: outcomes,
     notRequested: notRequested,
     recalculationWarning: warning,
+    publicUpdateWarning: publicUpdateWarning,
   );
+
+  /// This result with [publicUpdateWarning] set.
+  GroupPromotionResult withPublicUpdateWarning(String? warning) =>
+      GroupPromotionResult(
+        outcomes: outcomes,
+        notRequested: notRequested,
+        recalculationWarning: recalculationWarning,
+        publicUpdateWarning: warning,
+      );
 
   Map<String, Object?> toJson() => {
     'outcomes': [for (final outcome in outcomes) outcome.toJson()],
     'not_requested': [for (final id in notRequested) id.value],
     'recalculation_warning': recalculationWarning,
+    'public_update_warning': publicUpdateWarning,
   };
 
   @override
-  List<Object?> get props => [outcomes, notRequested, recalculationWarning];
+  List<Object?> get props => [
+    outcomes,
+    notRequested,
+    recalculationWarning,
+    publicUpdateWarning,
+  ];
 }
 
 /// Director adoption of the submissions of one group.

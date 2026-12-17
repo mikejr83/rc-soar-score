@@ -167,6 +167,7 @@ void main() {
         ),
       ],
       notRequested: [Id.parse('019c0000-0000-7000-8000-000000000098')],
+      publicUpdateWarning: 'The public results are behind.',
     );
     final client = clientFor((_) => body(result.toJson(), 200));
     final request = PromoteGroupRequest(
@@ -187,6 +188,7 @@ void main() {
     );
 
     expect(answer, result);
+    expect(answer.publicUpdateWarning, 'The public results are behind.');
     expect(
       seen.url.path,
       '/api/v1/contests/${contestId.value}/rounds/'
