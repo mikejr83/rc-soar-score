@@ -28,12 +28,15 @@ void _tests(Backend backend) {
               .firstWhere((c) => c.name == 'Mountain States Team F5J');
 
       // Throws unless every mutation of both scopes is accepted.
-      await harness.uploadAll(running.id);
+      // In the order the engine sends it (oldest first): the reviewed slots'
+      // submissions come before the scores that adopt them.
+      await harness.uploadAll(running.id, storedOrder: true);
 
       final placeholders =
           (await harness.server.stores.of('ScorePlaceholder').all())
               .cast<core.ScorePlaceholder>()
-              .where((p) => p.contestId == running.id);
+              .where((p) => p.contestId == running.id)
+              .toList();
       expect(
         placeholders.where(
           (p) => p.state == core.ScorePlaceholderState.submitted,
@@ -46,11 +49,43 @@ void _tests(Backend backend) {
         ),
         hasLength(1),
       );
+      // The pending ones, the open review's slot and the two reviewed slots.
       final attempts = (await harness.server.stores.of('ScoreAttempt').all())
           .cast<core.ScoreAttempt>()
           .where((a) => a.authority == core.Authority.participant);
-      expect(attempts, hasLength(4));
-      expect(await harness.server.count('review_requests'), 1);
+      expect(attempts, hasLength(6));
+      // The open request and the two decided ones.
+      expect(await harness.server.count('review_requests'), 3);
+
+      final reviews = (await harness.server.stores.of('ReviewRequest').all())
+          .cast<core.ReviewRequest>()
+          .where((r) => r.contestId == running.id);
+      final approved = reviews.singleWhere(
+        (r) => r.state == core.ReviewRequestState.approved,
+      );
+      final rejected = reviews.singleWhere(
+        (r) => r.state == core.ReviewRequestState.rejected,
+      );
+      final official = (await harness.server.stores.of('OfficialScore').all())
+          .cast<core.OfficialScore>();
+      core.OfficialScore current(core.Id placeholderId) => ([
+        for (final o in official)
+          if (o.scorePlaceholderId == placeholderId) o,
+      ]..sort((a, b) => a.scoreRevision.compareTo(b.scoreRevision))).last;
+
+      // Approved: the proposal became the official score.
+      final adopted = current(approved.scorePlaceholderId);
+      expect(adopted.selectionOrigin, core.SelectionOrigin.reviewDecision);
+      expect(adopted.components, approved.proposedComponents);
+      // Rejected: the original automatic score stands.
+      final kept = current(rejected.scorePlaceholderId);
+      expect(kept.selectionOrigin, core.SelectionOrigin.automatic);
+      expect(kept.components['time_flown'], 480);
+      expect(kept.components, isNot(rejected.proposedComponents));
+      final rejectedSlot = placeholders.singleWhere(
+        (p) => p.id == rejected.scorePlaceholderId,
+      );
+      expect(rejectedSlot.reviewClosedScoreRevision, kept.scoreRevision);
     },
   );
 }

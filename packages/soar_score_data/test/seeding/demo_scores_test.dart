@@ -117,6 +117,66 @@ void _tests(Backend backend) {
     expect(results.isStale, isFalse);
   });
 
+  test(
+    'the running contest holds one approved and one rejected review',
+    () async {
+      final contest = contests['Mountain States Team F5J']!;
+      final scores = await services.ScoresService(repository).list(contest.id);
+      final decided = <core.ReviewRequestState, core.ReviewRequest>{};
+      for (final slot in scores.slots) {
+        final review = await repository.reviewRequestRepository
+            .listForScorePlaceholder(slot.placeholder.id);
+        for (final r in review) {
+          if (!r.isOpen) decided[r.state] = r;
+        }
+      }
+      expect(
+        decided.keys,
+        unorderedEquals([
+          core.ReviewRequestState.approved,
+          core.ReviewRequestState.rejected,
+        ]),
+      );
+      final approved = decided[core.ReviewRequestState.approved]!;
+      final slot = scores.slots.singleWhere(
+        (s) => s.placeholder.id == approved.scorePlaceholderId,
+      );
+      expect(slot.officialScore!.components, approved.proposedComponents);
+      expect(
+        slot.officialScore!.selectionOrigin,
+        core.SelectionOrigin.reviewDecision,
+      );
+      // Each review has its request event as well as its decision.
+      final events = await repository.auditEventRepository.listForContest(
+        contest.id,
+        action: core.AuditAction.scoreReview,
+      );
+      final reasons = events.map((e) => e.reason ?? '').toList();
+      expect(
+        reasons.where((r) => r.startsWith('review requested:')),
+        hasLength(2),
+      );
+      expect(
+        reasons.where((r) => r.startsWith('review approved:')),
+        hasLength(1),
+      );
+      expect(
+        reasons.where((r) => r.startsWith('review rejected:')),
+        hasLength(1),
+      );
+      final rejected = decided[core.ReviewRequestState.rejected]!;
+      expect(rejected.decisionMessage, isNotEmpty);
+      final kept = scores.slots.singleWhere(
+        (s) => s.placeholder.id == rejected.scorePlaceholderId,
+      );
+      expect(kept.placeholder.reviewClosedScoreRevision, isNotNull);
+      expect(
+        kept.officialScore!.components,
+        isNot(rejected.proposedComponents),
+      );
+    },
+  );
+
   test('only the running contest has pending submissions', () async {
     for (final contest in contests.values) {
       if (contest.name == 'Mountain States Team F5J') continue;
