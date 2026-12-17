@@ -1479,6 +1479,7 @@ void _tests(SliceBackend backend) {
           reason: 'fix',
           correct: true,
           mutation: 'fix',
+          components: {..._score, 'time_flown': 500},
         );
         expect(fixed.status, 201, reason: '${fixed.body}');
         expect(await published_(), greaterThan(afterFirst));
