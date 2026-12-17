@@ -3,9 +3,9 @@ import 'package:equatable/equatable.dart';
 import '../standings/team_entry.dart';
 
 /// One pilot's entered flight in a round, as the official score holds it.
-class AlesFlightEntry extends Equatable {
+class FlightEntry extends Equatable {
   /// Builds one entered flight; [components] are kept as given.
-  AlesFlightEntry({
+  FlightEntry({
     required this.pilotId,
     required Map<String, Object?> components,
     this.landingBonus = 0,
@@ -19,7 +19,7 @@ class AlesFlightEntry extends Equatable {
   /// The id of the pilot.
   final String pilotId;
 
-  /// The official score components, keyed like the ALES profile.
+  /// The official score components, keyed like the profile's fields.
   final Map<String, Object?> components;
 
   /// The landing bonus, already resolved to points from the landing table.
@@ -60,15 +60,15 @@ class AlesFlightEntry extends Equatable {
 
 /// The flight groups of one round. A pilot with no entry in any group of a
 /// completed round has not flown it yet.
-class AlesRoundInput extends Equatable {
+class RoundInput extends Equatable {
   /// Builds the flight groups of one round; [groups] are kept as given.
-  AlesRoundInput({
+  RoundInput({
     required this.round,
-    required List<List<AlesFlightEntry>> groups,
+    required List<List<FlightEntry>> groups,
     Map<String, int> pendingClaims = const {},
   }) : pendingClaims = Map.unmodifiable(pendingClaims),
-       groups = List<List<AlesFlightEntry>>.unmodifiable([
-         for (final g in groups) List<AlesFlightEntry>.unmodifiable(g),
+       groups = List<List<FlightEntry>>.unmodifiable([
+         for (final g in groups) List<FlightEntry>.unmodifiable(g),
        ]) {
     if (round < 1) throw ArgumentError.value(round, 'round', 'starts at 1');
   }
@@ -80,7 +80,7 @@ class AlesRoundInput extends Equatable {
   /// is normalized on its own. A pilot may appear in more than one group,
   /// once per flight (the original and its re-flights); the round then counts
   /// one of those flights (see `selectRoundFlight`).
-  final List<List<AlesFlightEntry>> groups;
+  final List<List<FlightEntry>> groups;
 
   /// The pilots awarded a re-flight of this round that has no score yet, by
   /// the flight sequence of that re-flight. Until it is scored, the pilot's
@@ -93,12 +93,12 @@ class AlesRoundInput extends Equatable {
   List<Object?> get props => [round, groups, pendingClaims];
 }
 
-/// Everything the ALES recalculation reads: the immutable official data.
-class AlesContestInput extends Equatable {
+/// Everything the duration recalculation reads: the immutable official data.
+class ContestInput extends Equatable {
   /// Builds the immutable official data; [rounds] must not repeat a round.
-  AlesContestInput({
+  ContestInput({
     required List<String> pilotIds,
-    required List<AlesRoundInput> rounds,
+    required List<RoundInput> rounds,
     Map<String, int> retiredAtRound = const {},
     List<TeamEntry> teams = const [],
   }) : pilotIds = List.unmodifiable(pilotIds),
@@ -115,7 +115,7 @@ class AlesContestInput extends Equatable {
   final List<String> pilotIds;
 
   /// The completed rounds in any order.
-  final List<AlesRoundInput> rounds;
+  final List<RoundInput> rounds;
 
   /// The first round each retired pilot did not fly.
   final Map<String, int> retiredAtRound;

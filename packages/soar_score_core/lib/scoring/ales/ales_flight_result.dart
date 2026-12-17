@@ -2,11 +2,11 @@ import 'package:equatable/equatable.dart';
 
 import '../../enums/flight_outcome.dart';
 import '../group/pilot_round.dart';
-import '../recalculation/recalculation_view.dart';
+import '../profile/duration_scoring_profile.dart';
 import 'ales_zero_reason.dart';
 
 /// The calculated result of one ALES flight, with its audit values.
-class AlesFlightResult extends Equatable implements RecalcFlightResult {
+class AlesFlightResult extends Equatable implements DurationFlightResult {
   /// Builds an ALES flight result. All point values are in points;
   /// [zeroReasons] is empty for an ordinary zero.
   AlesFlightResult({
@@ -27,6 +27,7 @@ class AlesFlightResult extends Equatable implements RecalcFlightResult {
   final List<AlesZeroReason> zeroReasons;
 
   /// Target-time flight points, already floored at zero.
+  @override
   final double flightPoints;
 
   /// The landing bonus awarded; zero after a forced zero.
@@ -39,6 +40,18 @@ class AlesFlightResult extends Equatable implements RecalcFlightResult {
   /// The flight penalty entered with the score.
   @override
   final double flightPenalty;
+
+  /// ALES has no late landing.
+  @override
+  bool get lateLanding => false;
+
+  /// ALES has no launch height penalty.
+  @override
+  double get heightPenalty => 0;
+
+  /// ALES has no non-droppable zero.
+  @override
+  bool get nonDroppable => false;
 
   /// Flight points plus the landing bonus less the flight penalty, never
   /// below zero.

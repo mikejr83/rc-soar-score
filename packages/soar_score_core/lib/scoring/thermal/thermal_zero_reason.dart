@@ -1,7 +1,9 @@
+import '../recalculation/recalculation_view.dart';
+
 /// A reportable reason a Thermal flight scored zero.
 ///
 /// [code] matches the `zero_reason_code` of the profile's score fields.
-enum ThermalZeroReason {
+enum ThermalZeroReason implements RecalcZeroReason {
   /// The pilot flew out of bounds.
   outOfBounds('out_of_bounds'),
 
@@ -12,5 +14,6 @@ enum ThermalZeroReason {
   const ThermalZeroReason(this.code);
 
   /// The `zero_reason_code` of the profile's score fields.
+  @override
   final String code;
 }

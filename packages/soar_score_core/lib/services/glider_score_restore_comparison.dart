@@ -1,8 +1,6 @@
-import '../enums/discipline_type.dart';
 import '../models/imports/contest_import_plan.dart';
 import '../models/imports/restore_plan.dart';
-import '../scoring/ales/ales_profile.dart';
-import '../scoring/f5j/f5j_profile.dart';
+import '../scoring/profile/duration_scoring_profile.dart';
 
 /// The outcome of recalculating every restored flight.
 class RestoreComparisonResult {
@@ -38,40 +36,22 @@ class GliderScoreRestoreComparison {
   /// How many differing flights the result lists.
   static const listed = 5;
 
-  /// Recalculates [flights] with the profile of [discipline]. [overrides] are
-  /// the contest's discipline options; [landingPoints] gives the points of
-  /// each landing entry key of the pinned landing table.
+  /// Recalculates [flights] with the resolved [profile]. [overrides] are the
+  /// contest's discipline options; [landingPoints] gives the points of each
+  /// landing entry key of the pinned landing table.
   ///
-  /// Throws an [ArgumentError] when no scoring profile is implemented for
-  /// [discipline] yet; the gate has no contest to refuse, so it does not
-  /// throw a state error.
+  /// The caller resolves the profile from the contest's stored discipline
+  /// and rules version; a discipline with no scoring profile fails there.
   RestoreComparisonResult check(
     List<RestoredFlight> flights, {
-    required DisciplineType discipline,
+    required DurationScoringProfile profile,
     required Map<String, Object?> overrides,
     required Map<String, double> landingPoints,
   }) {
     // One profile for the gate; a flight's raw score is read through it.
-    final double Function(Map<String, Object?> components, double landingBonus)
-    rawScore;
-    switch (discipline) {
-      case DisciplineType.f5j:
-        final f5j = F5jProfile();
-        rawScore = (components, bonus) => f5j
-            .calculate(components, overrides: overrides, landingBonus: bonus)
-            .rawScore;
-      case DisciplineType.ales:
-        final ales = AlesProfile();
-        rawScore = (components, bonus) => ales
-            .calculate(components, overrides: overrides, landingBonus: bonus)
-            .rawScore;
-      default:
-        throw ArgumentError.value(
-          discipline,
-          'discipline',
-          'no scoring profile is implemented for it yet',
-        );
-    }
+    double rawScore(Map<String, Object?> components, double bonus) => profile
+        .calculate(components, overrides: overrides, landingBonus: bonus)
+        .rawScore;
     var checked = 0;
     var count = 0;
     final listedMismatches = <RestoreMismatch>[];

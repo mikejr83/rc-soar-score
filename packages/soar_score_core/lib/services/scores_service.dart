@@ -9,7 +9,6 @@ import '../enums/audit_outcome.dart';
 import '../enums/review_request_state.dart';
 import '../enums/round_status.dart';
 import '../enums/authority.dart';
-import '../enums/discipline_type.dart';
 import '../enums/existing_score_handling.dart';
 import '../enums/lifecycle_state.dart';
 import '../enums/officialization_mode.dart';
@@ -37,8 +36,7 @@ import '../repositories/recorded_score.dart';
 import '../repositories/repository.dart';
 import '../repositories/contest_busy_error.dart';
 import '../repositories/stale_revision_error.dart';
-import '../scoring/ales/ales_profile.dart';
-import '../scoring/f5j/f5j_profile.dart';
+import '../scoring/profile/duration_scoring_profile.dart';
 import '../scoring/profile/scoring_issue.dart';
 import 'bulk_score_entry.dart';
 import 'calculated_flight.dart';
@@ -73,8 +71,7 @@ final _logger = Logger('ScoresService');
 /// leaves a `ScoreAttempt` audit event naming the pilot and round, stored
 /// with it (see `ScoreCorrectionAudit`). A first entry leaves none.
 ///
-/// F5J and ALES are scored so far; the other disciplines follow the same
-/// path.
+/// Every registered duration discipline scores through the same path.
 class ScoresService {
   ScoresService(
     this.repository, {
@@ -707,22 +704,8 @@ class ScoresService {
         'the contest has no configuration yet',
       );
     }
-    final profile = await repository.disciplineProfileRepository.findById(
-      revision.disciplineProfileId,
-    );
-    if (profile == null) {
-      throw EntityNotFoundError(
-        entityType: 'DisciplineProfile',
-        entityId: revision.disciplineProfileId,
-      );
-    }
-    final type = profile.profile.type;
-    if (type != DisciplineType.f5j && type != DisciplineType.ales) {
-      throw ContestStateError(
-        'discipline_not_supported',
-        'score entry is not available for ${profile.profile.name} yet',
-      );
-    }
+    // The discipline and rules version are validated by the profile
+    // resolution in [_calculate], which uses them as well.
     return _Configuration(revision);
   }
 
@@ -738,6 +721,12 @@ class ScoresService {
       context.revision,
       notSupported: (name) => 'score entry is not available for $name yet',
     );
+    if (profile is! DurationScoringProfile) {
+      throw ContestStateError(
+        'discipline_not_supported',
+        'score entry is not available for this discipline yet',
+      );
+    }
     final options = context.revision.config.discipline;
     profile.validateOrThrow(components);
     final bonus = await resolveLandingBonus(
@@ -745,18 +734,9 @@ class ScoresService {
       context.revision,
       components,
     );
-    return switch (profile) {
-      F5jProfile() => CalculatedFlight.fromF5j(
-        profile.calculate(components, overrides: options, landingBonus: bonus),
-      ),
-      AlesProfile() => CalculatedFlight.fromAles(
-        profile.calculate(components, overrides: options, landingBonus: bonus),
-      ),
-      _ => throw ContestStateError(
-        'discipline_not_supported',
-        'score entry is not available for this discipline yet',
-      ),
-    };
+    return CalculatedFlight.from(
+      profile.calculate(components, overrides: options, landingBonus: bonus),
+    );
   }
 
   Future<Contest> _requireContest(Id contestId) async {

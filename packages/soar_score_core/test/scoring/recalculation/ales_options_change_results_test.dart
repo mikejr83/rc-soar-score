@@ -4,26 +4,25 @@ import 'package:test/test.dart';
 /// Proves each Recalculating contest option (plan/data-model/contest-options.md)
 /// changes the results, so an option that is stored but ignored fails here.
 
-AlesFlightEntry flight(String id, num time, {double bonus = 0}) =>
-    AlesFlightEntry(
-      pilotId: id,
-      components: {'time_flown': time},
-      landingBonus: bonus,
-    );
+FlightEntry flight(String id, num time, {double bonus = 0}) => FlightEntry(
+  pilotId: id,
+  components: {'time_flown': time},
+  landingBonus: bonus,
+);
 
 /// Two pilots, two rounds, all under the 600 s target. Pilot a wins round 1,
 /// b wins round 2, so their Time-mode totals tie at 1500 while a has the
 /// higher raw total.
-AlesContestInput tiedContest() => AlesContestInput(
+ContestInput tiedContest() => ContestInput(
   pilotIds: ['a', 'b'],
   rounds: [
-    AlesRoundInput(
+    RoundInput(
       round: 1,
       groups: [
         [flight('a', 500), flight('b', 250)],
       ],
     ),
-    AlesRoundInput(
+    RoundInput(
       round: 2,
       groups: [
         [flight('a', 200), flight('b', 400)],
@@ -33,10 +32,10 @@ AlesContestInput tiedContest() => AlesContestInput(
 );
 
 /// Three pilots of one team and one outsider flying a single group.
-AlesContestInput teamContest() => AlesContestInput(
+ContestInput teamContest() => ContestInput(
   pilotIds: ['a', 'b', 'c', 'x'],
   rounds: [
-    AlesRoundInput(
+    RoundInput(
       round: 1,
       groups: [
         [
@@ -54,15 +53,16 @@ AlesContestInput teamContest() => AlesContestInput(
   ],
 );
 
-AlesStanding last(
-  AlesContestInput input, {
+Standing last(
+  ContestInput input, {
   Map<String, Object?> options = const {},
   int completedRounds = 2,
   List<int> dropAfterRounds = const [],
   bool tieBreakerEnabled = false,
   int? teamPilotCount,
-}) => recalculateAlesContest(
+}) => recalculateContest(
   input,
+  profile: AlesProfile(),
   options: options,
   completedRounds: completedRounds,
   dropAfterRounds: dropAfterRounds,
@@ -70,9 +70,7 @@ AlesStanding last(
   teamPilotCount: teamPilotCount,
 ).standings.last;
 
-List<double> scores(AlesStanding s) => [
-  for (final t in s.totals) t.overallScore,
-];
+List<double> scores(Standing s) => [for (final t in s.totals) t.overallScore];
 
 void main() {
   test('group_score_mode changes the standings', () {
@@ -87,10 +85,10 @@ void main() {
     'Time and Normalized modes order the group differently with landings',
     () {
       // a flies 400 s and lands worth 100; b flies 500 s and lands worth 0.
-      final input = AlesContestInput(
+      final input = ContestInput(
         pilotIds: ['a', 'b'],
         rounds: [
-          AlesRoundInput(
+          RoundInput(
             round: 1,
             groups: [
               [flight('a', 400, bonus: 100), flight('b', 500)],
@@ -116,10 +114,10 @@ void main() {
 
   test('rounding_mode changes the group scores', () {
     // 250 / 500 and 400 / 400 are exact; use a ratio that does not divide.
-    final input = AlesContestInput(
+    final input = ContestInput(
       pilotIds: ['a', 'b'],
       rounds: [
-        AlesRoundInput(
+        RoundInput(
           round: 1,
           groups: [
             [flight('a', 550), flight('b', 500)],
@@ -138,10 +136,10 @@ void main() {
   });
 
   test('decimal_places changes the group scores', () {
-    final input = AlesContestInput(
+    final input = ContestInput(
       pilotIds: ['a', 'b'],
       rounds: [
-        AlesRoundInput(
+        RoundInput(
           round: 1,
           groups: [
             [flight('a', 550), flight('b', 500)],
@@ -181,7 +179,7 @@ void main() {
   test('team_pilot_count changes the team totals', () {
     final one = last(teamContest(), completedRounds: 1, teamPilotCount: 1);
     final two = last(teamContest(), completedRounds: 1, teamPilotCount: 2);
-    double totalOf(AlesStanding s, String team) =>
+    double totalOf(Standing s, String team) =>
         s.teams.firstWhere((t) => t.teamId == team).total;
     expect(totalOf(one, 't'), 1000);
     expect(totalOf(two, 't'), 1000 + 800);

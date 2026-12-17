@@ -496,10 +496,10 @@ class PublicationProjectionBuilder {
     }
     final reasons = <Id, String>{};
     for (final MapEntry(key: pilot, value: group) in byPilot.entries) {
-      List<F5jSelectionReason> reasonsOf(int? pendingSequence) =>
+      List<FlightSelectionReason> reasonsOf(int? pendingSequence) =>
           selectRoundFlight([
             for (final flight in group)
-              F5jFlightCandidate(
+              FlightCandidate(
                 flightSequence: assignmentOf(flight)?.flightSequence ?? 1,
                 groupScore: flight.result.groupScore,
                 claimed:
@@ -507,7 +507,7 @@ class PublicationProjectionBuilder {
                     claims.isClaimed(assignmentOf(flight)!),
               ),
           ], pendingClaimSequence: pendingSequence);
-      bool agrees(List<F5jSelectionReason> list) => [
+      bool agrees(List<FlightSelectionReason> list) => [
         for (var i = 0; i < group.length; i++)
           selectionCounts(list[i]) == group[i].result.isSelected,
       ].every((ok) => ok);

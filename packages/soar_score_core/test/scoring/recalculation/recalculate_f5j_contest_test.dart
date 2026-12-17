@@ -4,22 +4,22 @@ import 'package:test/test.dart';
 /// A launch height of 1 m costs nothing when the penalty per meter is zero.
 const noPenalty = <String, Object?>{'minor_penalty_per_meter': 0};
 
-F5jFlightEntry flight(String id, num time, double bonus) => F5jFlightEntry(
+FlightEntry flight(String id, num time, double bonus) => FlightEntry(
   pilotId: id,
   components: {'time_flown': time, 'launch_height': 1},
   landingBonus: bonus,
 );
 
-F5jContestInput contest({num aRound2 = 300}) => F5jContestInput(
+ContestInput contest({num aRound2 = 300}) => ContestInput(
   pilotIds: ['a', 'b'],
   rounds: [
-    F5jRoundInput(
+    RoundInput(
       round: 1,
       groups: [
         [flight('a', 500, 50), flight('b', 400, 100)],
       ],
     ),
-    F5jRoundInput(
+    RoundInput(
       round: 2,
       groups: [
         [flight('a', aRound2, 0), flight('b', 450, 50)],
@@ -28,12 +28,13 @@ F5jContestInput contest({num aRound2 = 300}) => F5jContestInput(
   ],
 );
 
-F5jRecalculation run(
-  F5jContestInput input, {
+Recalculation run(
+  ContestInput input, {
   Map<String, Object?> options = noPenalty,
   RecalculationScope? scope,
-}) => recalculateF5jContest(
+}) => recalculateContest(
   input,
+  profile: F5jProfile(),
   options: options,
   completedRounds: 2,
   scope: scope,
@@ -107,10 +108,10 @@ void main() {
   });
 
   test('a pilot who has not flown a round is preliminary', () {
-    final input = F5jContestInput(
+    final input = ContestInput(
       pilotIds: ['a', 'b'],
       rounds: [
-        F5jRoundInput(
+        RoundInput(
           round: 1,
           groups: [
             [flight('a', 500, 0)],
@@ -118,8 +119,9 @@ void main() {
         ),
       ],
     );
-    final totals = recalculateF5jContest(
+    final totals = recalculateContest(
       input,
+      profile: F5jProfile(),
       options: noPenalty,
       completedRounds: 1,
     ).standings.single.totals;
@@ -129,14 +131,15 @@ void main() {
   });
 
   test('drops and teams run through the pipeline', () {
-    final result = recalculateF5jContest(
-      F5jContestInput(
+    final result = recalculateContest(
+      ContestInput(
         pilotIds: ['a', 'b'],
         rounds: contest().rounds,
         teams: [
           TeamEntry(teamId: 't', pilotIds: ['a', 'b']),
         ],
       ),
+      profile: F5jProfile(),
       options: noPenalty,
       completedRounds: 2,
       dropAfterRounds: [2],
@@ -150,11 +153,11 @@ void main() {
 
   test('an unknown pilot in a group is rejected', () {
     expect(
-      () => recalculateF5jContest(
-        F5jContestInput(
+      () => recalculateContest(
+        ContestInput(
           pilotIds: ['a'],
           rounds: [
-            F5jRoundInput(
+            RoundInput(
               round: 1,
               groups: [
                 [flight('a', 500, 0), flight('x', 400, 0)],
@@ -162,6 +165,7 @@ void main() {
             ),
           ],
         ),
+        profile: F5jProfile(),
         options: noPenalty,
         completedRounds: 1,
       ),
@@ -171,11 +175,11 @@ void main() {
 
   test('invalid components fail the whole recalculation', () {
     expect(
-      () => recalculateF5jContest(
-        F5jContestInput(
+      () => recalculateContest(
+        ContestInput(
           pilotIds: ['a'],
           rounds: [
-            F5jRoundInput(
+            RoundInput(
               round: 1,
               groups: [
                 [flight('a', -5, 0)],
@@ -183,6 +187,7 @@ void main() {
             ),
           ],
         ),
+        profile: F5jProfile(),
         options: noPenalty,
         completedRounds: 1,
       ),

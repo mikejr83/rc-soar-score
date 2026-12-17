@@ -148,17 +148,17 @@ class PublicationReFlights {
 }
 
 /// The published name of a selection [reason].
-String selectionName(F5jSelectionReason reason) => switch (reason) {
-  F5jSelectionReason.only => 'only',
-  F5jSelectionReason.claimedReflight => 'claimed_re_flight',
-  F5jSelectionReason.higherScore => 'higher_score',
-  F5jSelectionReason.replacedByClaim => 'replaced_by_claim',
-  F5jSelectionReason.awaitingClaim => 'awaiting_claim',
-  F5jSelectionReason.lowerScore => 'lower_score',
+String selectionName(FlightSelectionReason reason) => switch (reason) {
+  FlightSelectionReason.only => 'only',
+  FlightSelectionReason.claimedReflight => 'claimed_re_flight',
+  FlightSelectionReason.higherScore => 'higher_score',
+  FlightSelectionReason.replacedByClaim => 'replaced_by_claim',
+  FlightSelectionReason.awaitingClaim => 'awaiting_claim',
+  FlightSelectionReason.lowerScore => 'lower_score',
 };
 
 /// Whether [reason] is one of the reasons a flight counts.
-bool selectionCounts(F5jSelectionReason reason) =>
-    reason == F5jSelectionReason.only ||
-    reason == F5jSelectionReason.claimedReflight ||
-    reason == F5jSelectionReason.higherScore;
+bool selectionCounts(FlightSelectionReason reason) =>
+    reason == FlightSelectionReason.only ||
+    reason == FlightSelectionReason.claimedReflight ||
+    reason == FlightSelectionReason.higherScore;

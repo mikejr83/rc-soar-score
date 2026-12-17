@@ -1,14 +1,10 @@
-import '../enums/discipline_type.dart';
 import '../errors/contest_state_error.dart';
 import '../errors/entity_not_found_error.dart';
 import '../errors/unknown_scoring_profile_error.dart';
 import '../models/contest/contest_configuration_revision.dart';
 import '../repositories/repository.dart';
-import '../scoring/ales/ales_profile.dart';
-import '../scoring/f5j/f5j_profile.dart';
 import '../scoring/profile/scoring_profile.dart';
 import '../scoring/profile/scoring_profile_registry.dart';
-import '../scoring/recalculation/calculation_version.dart';
 
 /// The scoring profile for a contest, resolved from the contest's stored
 /// discipline profile row.
@@ -38,9 +34,11 @@ Future<ScoringProfile> resolveContestProfile(
       entityId: revision.disciplineProfileId,
     );
   }
-  final registry = ScoringProfileRegistry([F5jProfile(), AlesProfile()]);
   try {
-    return registry.resolve(stored.type, stored.version);
+    return ScoringProfileRegistry.standard().resolve(
+      stored.type,
+      stored.version,
+    );
   } on UnknownScoringProfileError {
     throw ContestStateError(
       'discipline_not_supported',
@@ -48,17 +46,3 @@ Future<ScoringProfile> resolveContestProfile(
     );
   }
 }
-
-/// The calculation version stamped on the stored results of [discipline].
-///
-/// An [ArgumentError] rather than a [ContestStateError]: this is a pure
-/// mapping with no contest to be in a state, like the other scoring rules.
-String calculationVersionFor(DisciplineType discipline) => switch (discipline) {
-  DisciplineType.f5j => f5jCalculationVersion,
-  DisciplineType.ales => alesCalculationVersion,
-  _ => throw ArgumentError.value(
-    discipline,
-    'discipline',
-    'no calculation version is defined for it yet',
-  ),
-};

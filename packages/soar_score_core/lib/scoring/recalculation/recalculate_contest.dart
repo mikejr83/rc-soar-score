@@ -1,21 +1,16 @@
 import '../../errors/scoring_validation_error.dart';
-import '../ales/ales_flight_result.dart';
-import '../ales/ales_profile.dart';
-import '../group/group_score_calculator.dart';
 import '../group/group_score_entry.dart';
+import '../profile/duration_scoring_profile.dart';
 import '../standings/rank_pilots.dart';
 import '../standings/rank_teams.dart';
 import '../totals/contest_total_calculator.dart';
 import '../totals/contest_total_options.dart';
 import '../totals/pilot_rounds.dart';
 import '../totals/round_score.dart';
-import 'ales_contest_input.dart';
-import 'ales_recalculation.dart';
-import 'calculation_version.dart';
-import 'recalculation_scope.dart';
-import 'round_flight_selection.dart';
+import 'recalculation.dart';
 
-/// Recomputes the ALES results of a contest from its official data.
+/// Recomputes the results of a duration-discipline contest from its official
+/// data.
 ///
 /// The pipeline is the one in `plan/architecture-requirements/
 /// discipline-scoring.md`: flights, group scores, contest totals with drops
@@ -26,17 +21,24 @@ import 'round_flight_selection.dart';
 /// rounds, so they are computed from the raw data and never from stored
 /// results.
 ///
-/// [options] is the resolved profile and core options (for example
-/// `group_score_mode`, `rounding_mode`, `target_time`). [completedRounds] is
-/// the last round whose standing is produced.
+/// [profile] is the resolved scoring profile of the contest, carrying the
+/// stored discipline and rules version; it is the only profile the engine
+/// uses, and the results it stamps carry [DurationScoringProfile
+/// .calculationVersion]. [options] is the resolved profile and core options
+/// (for example `group_score_mode`, `rounding_mode`, `working_time`).
+/// [completedRounds] is the last round whose standing is produced.
 ///
 /// A pilot who flew a round more than once (a re-flight) has every flight
 /// normalized in its own group; the flight that counts is chosen afterwards
 /// (`selectRoundFlight`), so totals, drops and teams see one score per round.
 ///
+/// Discipline scoring rules — the flight calculation, the group-score policy
+/// and the pre-group round — come from [profile]; the engine contains none.
+///
 /// Throws [ScoringValidationError] when an entry's components are invalid.
-AlesRecalculation recalculateAlesContest(
-  AlesContestInput input, {
+Recalculation recalculateContest(
+  ContestInput input, {
+  required DurationScoringProfile profile,
   required Map<String, Object?> options,
   required int completedRounds,
   List<int> dropAfterRounds = const [],
@@ -48,15 +50,15 @@ AlesRecalculation recalculateAlesContest(
   if (completedRounds < 0) {
     throw ArgumentError.value(completedRounds, 'completedRounds');
   }
-  final profile = AlesProfile();
-  final groupOptions = profile.options(options).groupScore;
+  final groupOptions = profile.groupScoreOptions(options);
 
   final scoresByPilot = {for (final id in input.pilotIds) id: <RoundScore>[]};
-  final flights = <AlesRoundFlight>[];
+  final flights = <RoundFlight>[];
 
   final rounds = [...input.rounds]..sort((a, b) => a.round.compareTo(b.round));
   for (final round in rounds) {
-    // Every flight is normalized in its own group, a re-flight group included.
+    // Every flight is normalized in its own group, a re-flight group
+    // included.
     final flown = <String, List<_GroupedFlight>>{};
     for (final group in round.groups) {
       final results = [
@@ -67,29 +69,17 @@ AlesRecalculation recalculateAlesContest(
             landingBonus: entry.landingBonus,
           ),
       ];
-      // The zero-raw rule follows the group's eligibility: a retired pilot's
-      // retained raw score does not stop a group of zero-eligible pilots from
-      // scoring zero.
-      final allZeroRaw = [
-        for (var i = 0; i < group.length; i++)
-          if (!group[i].retired) results[i].rawScore,
-      ].every((s) => s == 0);
-      final entries = allZeroRaw
-          ? [
-              for (var i = 0; i < group.length; i++)
-                GroupScoreEntry(
-                  pilotId: group[i].pilotId,
-                  rawScore: results[i].rawScore,
-                  groupScore: 0,
-                ),
-            ]
-          : calculateGroupScores([
-              for (var i = 0; i < group.length; i++)
-                results[i].toPilotRound(
-                  group[i].pilotId,
-                  retired: group[i].retired,
-                ),
-            ], groupOptions);
+      final entries = profile.groupScores(
+        [
+          for (var i = 0; i < group.length; i++)
+            profile.toPilotRound(
+              results[i],
+              group[i].pilotId,
+              retired: group[i].retired,
+            ),
+        ],
+        groupOptions,
+      );
       for (var i = 0; i < group.length; i++) {
         final pilotId = group[i].pilotId;
         if (!scoresByPilot.containsKey(pilotId)) {
@@ -108,7 +98,7 @@ AlesRecalculation recalculateAlesContest(
       );
       final reasons = selectRoundFlight([
         for (final f in pilotFlights)
-          F5jFlightCandidate(
+          FlightCandidate(
             flightSequence: f.entry.flightSequence,
             groupScore: f.group.groupScore,
             claimed: f.entry.claimed,
@@ -118,9 +108,9 @@ AlesRecalculation recalculateAlesContest(
       for (var i = 0; i < pilotFlights.length; i++) {
         final f = pilotFlights[i];
         final selected =
-            reasons[i] == F5jSelectionReason.only ||
-            reasons[i] == F5jSelectionReason.claimedReflight ||
-            reasons[i] == F5jSelectionReason.higherScore;
+            reasons[i] == FlightSelectionReason.only ||
+            reasons[i] == FlightSelectionReason.claimedReflight ||
+            reasons[i] == FlightSelectionReason.higherScore;
         if (selected) {
           selectedAny = true;
           scoresByPilot[pilotId]!.add(
@@ -128,7 +118,7 @@ AlesRecalculation recalculateAlesContest(
               round: round.round,
               groupScore: f.group.groupScore,
               rawScore: f.result.rawScore,
-              nonDroppable: false,
+              nonDroppable: f.result.nonDroppable,
               cumulativePenalty: roundPenalty,
               underReview: f.entry.underReview,
             ),
@@ -136,7 +126,7 @@ AlesRecalculation recalculateAlesContest(
         }
         if (round.round >= fromRound) {
           flights.add(
-            AlesRoundFlight(
+            RoundFlight(
               round: round.round,
               pilotId: pilotId,
               flightSequence: f.entry.flightSequence,
@@ -175,7 +165,7 @@ AlesRecalculation recalculateAlesContest(
   ];
   final totalOptions = ContestTotalOptions(dropAfterRounds: dropAfterRounds);
 
-  final standings = <AlesStanding>[];
+  final standings = <Standing>[];
   for (var asOf = fromRound; asOf <= completedRounds; asOf++) {
     final totals = [
       for (final pilot in pilots)
@@ -183,7 +173,7 @@ AlesRecalculation recalculateAlesContest(
     ];
     final ranking = rankPilots(totals, tieBreakerEnabled: tieBreakerEnabled);
     standings.add(
-      AlesStanding(
+      Standing(
         asOfRound: asOf,
         totals: totals,
         ranking: ranking,
@@ -199,8 +189,8 @@ AlesRecalculation recalculateAlesContest(
     );
   }
 
-  return AlesRecalculation(
-    calculationVersion: alesCalculationVersion,
+  return Recalculation(
+    calculationVersion: profile.calculationVersion,
     fromRound: fromRound,
     flights: flights,
     standings: standings,
@@ -212,7 +202,7 @@ AlesRecalculation recalculateAlesContest(
 class _GroupedFlight {
   const _GroupedFlight(this.entry, this.result, this.group);
 
-  final AlesFlightEntry entry;
-  final AlesFlightResult result;
+  final FlightEntry entry;
+  final DurationFlightResult result;
   final GroupScoreEntry group;
 }

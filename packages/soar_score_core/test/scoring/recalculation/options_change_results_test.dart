@@ -6,7 +6,7 @@ import 'package:test/test.dart';
 
 const noPenalty = <String, Object?>{'minor_penalty_per_meter': 0};
 
-F5jFlightEntry flight(String id, num time) => F5jFlightEntry(
+FlightEntry flight(String id, num time) => FlightEntry(
   pilotId: id,
   components: {'time_flown': time, 'launch_height': 1},
   landingBonus: 0,
@@ -14,16 +14,16 @@ F5jFlightEntry flight(String id, num time) => F5jFlightEntry(
 
 /// Two pilots, two rounds. Pilot a wins round 1, b wins round 2, so their
 /// normalized totals tie at 1500 while a has the higher raw total.
-F5jContestInput tiedContest() => F5jContestInput(
+ContestInput tiedContest() => ContestInput(
   pilotIds: ['a', 'b'],
   rounds: [
-    F5jRoundInput(
+    RoundInput(
       round: 1,
       groups: [
         [flight('a', 500), flight('b', 250)],
       ],
     ),
-    F5jRoundInput(
+    RoundInput(
       round: 2,
       groups: [
         [flight('a', 200), flight('b', 400)],
@@ -33,10 +33,10 @@ F5jContestInput tiedContest() => F5jContestInput(
 );
 
 /// Three pilots of one team and one outsider flying a single group.
-F5jContestInput teamContest() => F5jContestInput(
+ContestInput teamContest() => ContestInput(
   pilotIds: ['a', 'b', 'c', 'x'],
   rounds: [
-    F5jRoundInput(
+    RoundInput(
       round: 1,
       groups: [
         [
@@ -54,15 +54,16 @@ F5jContestInput teamContest() => F5jContestInput(
   ],
 );
 
-F5jStanding last(
-  F5jContestInput input, {
+Standing last(
+  ContestInput input, {
   Map<String, Object?> options = const {},
   int completedRounds = 2,
   List<int> dropAfterRounds = const [],
   bool tieBreakerEnabled = false,
   int? teamPilotCount,
-}) => recalculateF5jContest(
+}) => recalculateContest(
   input,
+  profile: F5jProfile(),
   options: {...noPenalty, ...options},
   completedRounds: completedRounds,
   dropAfterRounds: dropAfterRounds,
@@ -70,7 +71,7 @@ F5jStanding last(
   teamPilotCount: teamPilotCount,
 ).standings.last;
 
-List<double> scores(F5jStanding s) => [
+List<double> scores(Standing s) => [
   for (final t in s.totals) t.overallScore,
 ];
 
@@ -84,10 +85,10 @@ void main() {
 
   test('rounding_mode changes the group scores', () {
     // 250 / 500 and 400 / 400 are exact; use a ratio that does not divide.
-    final input = F5jContestInput(
+    final input = ContestInput(
       pilotIds: ['a', 'b'],
       rounds: [
-        F5jRoundInput(
+        RoundInput(
           round: 1,
           groups: [
             [flight('a', 550), flight('b', 500)],
@@ -106,10 +107,10 @@ void main() {
   });
 
   test('decimal_places changes the group scores', () {
-    final input = F5jContestInput(
+    final input = ContestInput(
       pilotIds: ['a', 'b'],
       rounds: [
-        F5jRoundInput(
+        RoundInput(
           round: 1,
           groups: [
             [flight('a', 550), flight('b', 500)],
@@ -149,7 +150,7 @@ void main() {
   test('team_pilot_count changes the team totals', () {
     final one = last(teamContest(), completedRounds: 1, teamPilotCount: 1);
     final two = last(teamContest(), completedRounds: 1, teamPilotCount: 2);
-    double totalOf(F5jStanding s, String team) =>
+    double totalOf(Standing s, String team) =>
         s.teams.firstWhere((t) => t.teamId == team).total;
     expect(totalOf(one, 't'), 1000);
     expect(totalOf(two, 't'), 1000 + 800);

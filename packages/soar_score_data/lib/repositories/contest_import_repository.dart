@@ -685,7 +685,7 @@ class ContestImportRepository extends DriftRepository
               .whereId('landing_table_id', configuration.landingTableId!);
     final comparison = const core.GliderScoreRestoreComparison().check(
       restore.flights,
-      discipline: profile.profile.type,
+      profile: _scoringProfileOf(profile),
       overrides: configuration.config.discipline,
       landingPoints: {
         for (final r in results) r.entryKey: r.pointValue.toDouble(),
@@ -1151,6 +1151,25 @@ class _Writes {
     sourceDevice: _base.sourceDevice,
     dependsOnMutationId: _base.dependsOnMutationId,
   );
+}
+
+/// The scoring profile the restore gate checks against, resolved from the
+/// pinned discipline profile.
+core.DurationScoringProfile _scoringProfileOf(
+  core.DisciplineProfileWithRules profile,
+) {
+  final scoring = core.ScoringProfileRegistry.standard().resolve(
+    profile.profile.type,
+    profile.profile.version,
+  );
+  if (scoring is! core.DurationScoringProfile) {
+    throw ArgumentError.value(
+      profile.profile.type,
+      'discipline',
+      'no scoring profile is implemented for it yet',
+    );
+  }
+  return scoring;
 }
 
 /// Thrown inside the restore's transaction to roll it back with a result.

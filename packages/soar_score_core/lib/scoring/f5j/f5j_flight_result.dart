@@ -2,12 +2,12 @@ import 'package:equatable/equatable.dart';
 
 import '../../enums/flight_outcome.dart';
 import '../group/pilot_round.dart';
-import '../recalculation/recalculation_view.dart';
+import '../profile/duration_scoring_profile.dart';
 import 'f5j_motor_restart_mode.dart';
 import 'f5j_zero_reason.dart';
 
 /// The calculated result of one F5J flight, with its audit values.
-class F5jFlightResult extends Equatable implements RecalcFlightResult {
+class F5jFlightResult extends Equatable implements DurationFlightResult {
   /// Builds an F5J flight result. All point values are in points;
   /// [zeroReasons] is empty for an ordinary zero.
   F5jFlightResult({
@@ -32,9 +32,11 @@ class F5jFlightResult extends Equatable implements RecalcFlightResult {
   final List<F5jZeroReason> zeroReasons;
 
   /// True when the pilot landed after the round ended.
+  @override
   final bool lateLanding;
 
   /// Points earned for time flown; zero on a forced zero.
+  @override
   final double flightPoints;
 
   /// The landing bonus awarded; zero after a late landing or a forced zero.
@@ -42,6 +44,7 @@ class F5jFlightResult extends Equatable implements RecalcFlightResult {
   final double landingBonus;
 
   /// Points deducted for launch height above the reference height.
+  @override
   final double heightPenalty;
 
   /// Whole points deducted by a flight penalty.
@@ -52,6 +55,7 @@ class F5jFlightResult extends Equatable implements RecalcFlightResult {
   final F5jMotorRestartMode motorRestartMode;
 
   /// A zero from a motor restart that may never be dropped.
+  @override
   final bool nonDroppable;
 
   /// Flight points plus bonus less both penalties, never below zero.

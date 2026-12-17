@@ -1,15 +1,13 @@
 import 'package:soar_score_core/soar_score_core.dart';
 
 /// The raw score of typed values, worked out here so the director sees it
-/// before saving. The preview follows the contest's discipline: F5J and ALES
-/// score differently, and other disciplines have no preview. The server is
-/// the authority: a saved value replaces this.
+/// before saving. The preview follows the contest's discipline through the
+/// standard registry: any registered duration discipline is previewed, and
+/// any other discipline has no preview. The server is the authority: a saved
+/// value replaces this.
 ///
 /// [disciplineType] is the contest's discipline. Omitting it, or giving
 /// [DisciplineType.f5j], scores with the F5J profile exactly as before.
-/// [DisciplineType.ales] scores with the ALES profile, which has no launch
-/// height, so its preview uses the same time and landing components. Any
-/// other discipline returns null: the preview cannot be worked out.
 ///
 /// Returns null when the values do not make a valid flight yet.
 double? previewRawScore(
@@ -18,26 +16,9 @@ double? previewRawScore(
   required List<LandingResult> landings,
   DisciplineType? disciplineType,
 }) {
-  if (disciplineType != null && disciplineType != DisciplineType.f5j) {
-    if (disciplineType != DisciplineType.ales) return null;
-    try {
-      var bonus = 0.0;
-      final key = components['landing'];
-      if (key != null) {
-        for (final landing in landings) {
-          if (landing.entryKey == key) bonus = landing.pointValue.toDouble();
-        }
-      }
-      final flight = AlesProfile().calculate(
-        components,
-        overrides: discipline,
-        landingBonus: bonus,
-      );
-      return flight.rawScore;
-    } on Object {
-      return null;
-    }
-  }
+  final type = disciplineType ?? DisciplineType.f5j;
+  final profile = _profile(type);
+  if (profile == null) return null;
   try {
     var bonus = 0.0;
     final key = components['landing'];
@@ -46,7 +27,7 @@ double? previewRawScore(
         if (landing.entryKey == key) bonus = landing.pointValue.toDouble();
       }
     }
-    final flight = F5jProfile().calculate(
+    final flight = profile.calculate(
       components,
       overrides: discipline,
       landingBonus: bonus,
@@ -79,4 +60,16 @@ double? previewHeightPenalty(
   } on Object {
     return null;
   }
+}
+
+/// The standard-registry profile for [type], or null when it is not a
+/// duration discipline (or not registered at all).
+DurationScoringProfile? _profile(DisciplineType type) {
+  for (final profile in ScoringProfileRegistry.standard().profiles) {
+    if (profile.discipline == type &&
+        profile is DurationScoringProfile) {
+      return profile;
+    }
+  }
+  return null;
 }
