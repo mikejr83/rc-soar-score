@@ -230,7 +230,7 @@ class AcceptorHarness {
 
   /// Uploads the director's data, then the contest, from installation A, and
   /// records the answers on the client.
-  Future<void> uploadAll(core.Id contestId, {bool storedOrder = false}) async {
+  Future<void> uploadAll(core.Id contestId, {bool storedOrder = true}) async {
     for (final scope in [
       core.DirectorScopeKey(account),
       core.ContestScopeKey(contestId),
