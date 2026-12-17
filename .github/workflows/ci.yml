@@ -106,18 +106,6 @@ jobs:
     permissions:
       contents: read
       actions: write
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_PASSWORD: dev
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
     strategy:
       matrix:
         include:
@@ -133,6 +121,16 @@ jobs:
       POSTGRES_PORT: 5432
     steps:
       - uses: actions/checkout@v7
+
+      - name: Start runner PostgreSQL
+        # Uses the PostgreSQL preinstalled on the runner image: no image pull,
+        # so no Docker Hub rate limit.
+        run: |
+          sudo systemctl start postgresql.service
+          until pg_isready -h localhost -p 5432; do sleep 1; done
+          sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'dev';"
+          psql --version
+          sudo -u postgres psql -tc "select version();"
 
       - name: Install Flutter
         uses: subosito/flutter-action@v2
