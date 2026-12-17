@@ -131,6 +131,13 @@ class ScoringServer {
 
   /// The `public_update_warning` the group promotion answers with.
   String? groupPromotePublicUpdateWarning;
+
+  /// The `public_update_warning` a single Mark official answers with.
+  String? singlePromotePublicUpdateWarning;
+
+  /// Holds the next promote request (single or group) until completed; the
+  /// ones after it are not held.
+  Completer<void>? holdNextPromote;
   String reviewDecisionCode = 'internal_error';
 
   /// Slots whose score is locked on its own.
@@ -1217,6 +1224,9 @@ class ScoringServer {
     if (request.method == 'POST' && path.endsWith('/scores/official')) {
       promoteRequests++;
       await holdPromote?.future;
+      final next = holdNextPromote;
+      holdNextPromote = null;
+      await next?.future;
       if (offlineOnEntry) {
         throw http.ClientException('offline', request.url);
       }
@@ -1263,7 +1273,11 @@ class ScoringServer {
         body['expected_score_revision'] as int,
       );
       if (status == 200 || status == 201 || status == 202) {
-        return _json(answer, status);
+        return _json({
+          ...answer,
+          if (status != 202)
+            'public_update_warning': singlePromotePublicUpdateWarning,
+        }, status);
       }
       final error = (answer['error']! as Map<String, Object?>);
       return _json({

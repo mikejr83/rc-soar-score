@@ -77,6 +77,20 @@ class ScoringController extends ChangeNotifier {
   /// next write that does not carry the warning clears it.
   String? publicUpdateWarning;
 
+  int _warningTickets = 0;
+  int _warningApplied = 0;
+
+  /// Numbers a write in the order it is sent. Answers can arrive in another
+  /// order, and the notice describes the contest, so only the answer of the
+  /// newest write that has come back may set it ([_applyPublicWarning]).
+  int _sendTicket() => ++_warningTickets;
+
+  void _applyPublicWarning(int ticket, String? warning) {
+    if (ticket < _warningApplied) return;
+    _warningApplied = ticket;
+    publicUpdateWarning = warning;
+  }
+
   /// Hides the public update notice.
   void dismissPublicUpdateWarning() {
     if (publicUpdateWarning == null) return;
@@ -550,6 +564,7 @@ class ScoringController extends ChangeNotifier {
       () => Id.create().value,
     );
     try {
+      final ticket = _sendTicket();
       final result = await client.enterScore(
         contestId,
         row.id,
@@ -563,7 +578,7 @@ class ScoringController extends ChangeNotifier {
       _mutationIds.remove(row.id);
       _applySaved(row, result);
       recalculationWarning = result.recalculationWarning;
-      publicUpdateWarning = result.publicUpdateWarning;
+      _applyPublicWarning(ticket, result.publicUpdateWarning);
       notifyListeners();
       await _loadResults();
       notifyListeners();
@@ -694,6 +709,7 @@ class ScoringController extends ChangeNotifier {
     notifyListeners();
     var saved = 0;
     try {
+      final ticket = _sendTicket();
       final answer = await client.enterScores(
         contestId,
         EnterScoresRequest(entries: entries),
@@ -731,7 +747,7 @@ class ScoringController extends ChangeNotifier {
       }
       if (saved > 0) {
         recalculationWarning = answer.recalculationWarning;
-        publicUpdateWarning = answer.publicUpdateWarning;
+        _applyPublicWarning(ticket, answer.publicUpdateWarning);
       }
       if (stale.isNotEmpty) await _markStale(stale);
     } on ApiHttpError catch (error) {
@@ -1051,6 +1067,7 @@ class ScoringController extends ChangeNotifier {
     notifyListeners();
     final readsBefore = _syncReads;
     try {
+      final ticket = _sendTicket();
       final promoted = await client.promoteScore(
         contestId,
         row.id,
@@ -1071,7 +1088,7 @@ class ScoringController extends ChangeNotifier {
       }
       _applySaved(row, adopted.entry, authority: _sourceOf(row));
       recalculationWarning = adopted.entry.recalculationWarning;
-      publicUpdateWarning = adopted.entry.publicUpdateWarning;
+      _applyPublicWarning(ticket, adopted.entry.publicUpdateWarning);
       notifyListeners();
       await _loadResults();
       notifyListeners();
@@ -1219,6 +1236,7 @@ class ScoringController extends ChangeNotifier {
         min(from + PromoteGroupRequest.maxItems, batch.length),
       );
       try {
+        final ticket = _sendTicket();
         final answer = await client.promoteGroup(
           contestId,
           current.id,
@@ -1283,7 +1301,7 @@ class ScoringController extends ChangeNotifier {
         // pending, while a chunk that refused every row says nothing and keeps
         // the notice already shown.
         if (answer.outcomes.any((o) => o.promotion != null)) {
-          publicUpdateWarning = answer.publicUpdateWarning;
+          _applyPublicWarning(ticket, answer.publicUpdateWarning);
         }
       } on Object catch (error) {
         final unreachable =
