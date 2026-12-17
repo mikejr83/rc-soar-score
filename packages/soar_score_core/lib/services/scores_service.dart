@@ -38,6 +38,7 @@ import '../repositories/repository.dart';
 import '../repositories/contest_busy_error.dart';
 import '../repositories/stale_revision_error.dart';
 import '../scoring/ales/ales_profile.dart';
+import '../scoring/f3j/f3j_profile.dart';
 import '../scoring/f5j/f5j_profile.dart';
 import '../scoring/profile/scoring_issue.dart';
 import 'bulk_score_entry.dart';
@@ -717,7 +718,9 @@ class ScoresService {
       );
     }
     final type = profile.profile.type;
-    if (type != DisciplineType.f5j && type != DisciplineType.ales) {
+    if (type != DisciplineType.f5j &&
+        type != DisciplineType.f3j &&
+        type != DisciplineType.ales) {
       throw ContestStateError(
         'discipline_not_supported',
         'score entry is not available for ${profile.profile.name} yet',
@@ -747,6 +750,9 @@ class ScoresService {
     );
     return switch (profile) {
       F5jProfile() => CalculatedFlight.fromF5j(
+        profile.calculate(components, overrides: options, landingBonus: bonus),
+      ),
+      F3jProfile() => CalculatedFlight.fromF3j(
         profile.calculate(components, overrides: options, landingBonus: bonus),
       ),
       AlesProfile() => CalculatedFlight.fromAles(

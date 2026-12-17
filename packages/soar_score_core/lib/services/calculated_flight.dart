@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 
 import '../enums/flight_outcome.dart';
 import '../scoring/ales/ales_flight_result.dart';
+import '../scoring/f3j/f3j_flight_result.dart';
 import '../scoring/f5j/f5j_flight_result.dart';
 
 /// What the scoring engine made of one flight's components: the points that
@@ -16,6 +17,7 @@ class CalculatedFlight extends Equatable {
     this.landingBonus = 0,
     this.heightPenalty = 0,
     this.flightPenalty = 0,
+    this.latePenalty = 0,
     this.lateLanding = false,
     this.zeroReasons = const [],
   });
@@ -27,6 +29,21 @@ class CalculatedFlight extends Equatable {
     landingBonus: result.landingBonus,
     heightPenalty: result.heightPenalty,
     flightPenalty: result.flightPenalty,
+    lateLanding: result.lateLanding,
+    zeroReasons: [for (final reason in result.zeroReasons) reason.code],
+  );
+
+  /// An F3J flight result: F3J has no launch height penalty, so it stays
+  /// zero; the late landing deduction is carried in [latePenalty] and is also
+  /// folded into the flight's raw score.
+  factory CalculatedFlight.fromF3j(F3jFlightResult result) => CalculatedFlight(
+    outcome: result.outcome,
+    rawScore: result.rawScore,
+    flightPoints: result.flightPoints,
+    landingBonus: result.landingBonus,
+    heightPenalty: 0,
+    flightPenalty: result.flightPenalty,
+    latePenalty: result.latePenalty,
     lateLanding: result.lateLanding,
     zeroReasons: [for (final reason in result.zeroReasons) reason.code],
   );
@@ -55,6 +72,7 @@ class CalculatedFlight extends Equatable {
         landingBonus: (json['landing_bonus']! as num).toDouble(),
         heightPenalty: (json['height_penalty']! as num).toDouble(),
         flightPenalty: (json['flight_penalty']! as num).toDouble(),
+        latePenalty: (json['late_penalty'] as num? ?? 0).toDouble(),
         lateLanding: json['late_landing']! as bool,
         zeroReasons: [
           for (final reason in json['zero_reasons']! as List<Object?>)
@@ -75,6 +93,10 @@ class CalculatedFlight extends Equatable {
   final double landingBonus;
   final double heightPenalty;
   final double flightPenalty;
+
+  /// The fixed late landing deduction; zero for every discipline other than
+  /// F3J.
+  final double latePenalty;
   final bool lateLanding;
 
   /// Why the flight scored zero, as the profile's reason codes.
@@ -87,6 +109,7 @@ class CalculatedFlight extends Equatable {
     'landing_bonus': landingBonus,
     'height_penalty': heightPenalty,
     'flight_penalty': flightPenalty,
+    'late_penalty': latePenalty,
     'late_landing': lateLanding,
     'zero_reasons': zeroReasons,
   };
@@ -99,6 +122,7 @@ class CalculatedFlight extends Equatable {
     landingBonus,
     heightPenalty,
     flightPenalty,
+    latePenalty,
     lateLanding,
     zeroReasons,
   ];

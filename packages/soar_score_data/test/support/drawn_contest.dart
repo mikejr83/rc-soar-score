@@ -14,6 +14,7 @@ Future<core.Id> drawnContest(
   int pilots = 4,
   int groupsPerRound = 1,
   Map<String, Object?> coreOptions = const {},
+  core.Id? disciplineProfileId,
   String name = 'Spring Open',
   DateTime? start,
   DateTime? end,
@@ -47,7 +48,8 @@ Future<core.Id> drawnContest(
     contestId,
     ConfigurationInput(
       baseRevisionNumber: 0,
-      disciplineProfileId: core.SystemDisciplineProfiles.f5jId,
+      disciplineProfileId:
+          disciplineProfileId ?? core.SystemDisciplineProfiles.f5jId,
       config: core.ContestConfig(
         core: coreOptions,
         discipline: const {'working_time': 600},

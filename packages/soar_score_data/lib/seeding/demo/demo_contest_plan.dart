@@ -39,9 +39,10 @@ class DemoContestPlan {
   final core.Id disciplineProfileId;
 
   /// The lifecycle state the contest ends in. `Created` has no configuration,
-  /// `Configuring` has participants but no matrix, `Ready` has the drawn
-  /// matrix, `Running` has scores entered and scoring open, `Completed` has every round
-  /// scored and scoring closed.
+  /// `Configuring` has a configuration but no matrix (a fresh wizard contest
+  /// has no participants yet), `Ready` has the drawn matrix, `Running` has
+  /// scores entered and scoring open, `Completed` has every round scored and
+  /// scoring closed.
   final core.LifecycleState finalState;
 
   /// Pilots, taken from the start of the roster.
@@ -186,6 +187,8 @@ class DemoContestPlan {
       pilots: 6,
       models: true,
     ),
+    // A fresh wizard contest: the configuration (discipline) is saved, but
+    // no participant or matrix exists yet.
     DemoContestPlan(
       number: 5,
       name: 'Spring F3J Challenge',
@@ -194,8 +197,7 @@ class DemoContestPlan {
       city: 'Lakewood',
       state: 'CO',
       disciplineProfileId: core.SystemDisciplineProfiles.f3jId,
-      finalState: core.LifecycleState.created,
-      configured: false,
+      finalState: core.LifecycleState.configuring,
     ),
     DemoContestPlan(
       number: 6,
@@ -245,8 +247,48 @@ class DemoContestPlan {
       city: 'Boulder',
       state: 'CO',
       disciplineProfileId: core.SystemDisciplineProfiles.alesId,
-      finalState: core.LifecycleState.configuring,
-      pilots: 6,
+      finalState: core.LifecycleState.created,
+      configured: false,
+    ),
+    DemoContestPlan(
+      number: 9,
+      name: 'Sedona F3J Classic',
+      start: DateTime.utc(2027, 3, 20, 15),
+      end: DateTime.utc(2027, 3, 21, 22),
+      city: 'Grand Junction',
+      state: 'CO',
+      disciplineProfileId: core.SystemDisciplineProfiles.f3jId,
+      finalState: core.LifecycleState.completed,
+      pilots: 8,
+      rounds: 5,
+      groupsPerRound: 2,
+      scoredRounds: 5,
+      reFlights: [
+        DemoReFlight(type: core.ReFlightType.randomDraw, round: 2, group: 2),
+        DemoReFlight(
+          type: core.ReFlightType.reflyEntireGroup,
+          round: 4,
+          group: 2,
+          claimants: 2,
+        ),
+      ],
+    ),
+    DemoContestPlan(
+      number: 10,
+      name: 'Wasatch F3J Sprint',
+      start: DateTime.utc(2026, 12, 15, 15),
+      end: DateTime.utc(2026, 12, 16, 22),
+      city: 'Fort Collins',
+      state: 'CO',
+      disciplineProfileId: core.SystemDisciplineProfiles.f3jId,
+      finalState: core.LifecycleState.running,
+      pilots: 10,
+      rounds: 6,
+      groupsPerRound: 2,
+      scoredRounds: 4,
+      partialSlots: 4,
+      pendingSlots: 3,
+      reviewedSlots: 1,
     ),
   ];
 }

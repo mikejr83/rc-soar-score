@@ -84,6 +84,13 @@ Future<ParticipantGroupResultsDto?> participantGroupResults(
       p.id: p,
   };
   final landing = await _landingResults(repository, calculation.revision);
+  // [PreliminaryResultsService.calculate] already resolved the profile and
+  // threw for an unsupported discipline, so the contest's discipline is known
+  // from the revision it loaded. Read it from there instead of resolving the
+  // profile again, which would cost an extra profile read on every request.
+  final f3j =
+      calculation.revision.disciplineProfileId ==
+      SystemDisciplineProfiles.f3jId;
   final indicators = roundIndicators(calculation);
 
   final inGroup = <(ContestParticipation, MatrixAssignment)>[
@@ -138,7 +145,12 @@ Future<ParticipantGroupResultsDto?> participantGroupResults(
         timeFlownSeconds: seconds is num ? seconds.round() : null,
         launchHeight: height is num ? height : null,
         landing: landingResult?.displayValue ?? landingKey?.toString(),
-        landingPoints: landingResult?.pointValue,
+        // For F3J a late landing awards no bonus even though the pilot's
+        // originally selected landing carried points; show the points the
+        // engine actually awarded, not the table's.
+        landingPoints: f3j && flight != null
+            ? flight.flight.landingBonus.toInt()
+            : landingResult?.pointValue,
         flightScore: flight?.group.groupScore,
         rawScore: flight?.flight.rawScore,
         // The pilot's round score: the flight that counts, whichever group

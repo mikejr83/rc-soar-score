@@ -22,6 +22,7 @@ class ScoreFieldDto {
     this.precision,
     this.min,
     this.max,
+    this.maxExclusive,
     this.options = const [],
     this.dependsOn = const {},
   });
@@ -41,6 +42,10 @@ class ScoreFieldDto {
   final int? precision;
   final num? min;
   final num? max;
+
+  /// An exclusive upper bound: a submitted value must be strictly below it.
+  /// Null when the field has no exclusive cap.
+  final num? maxExclusive;
 
   /// Values for enum-like fields, such as landing choices.
   final List<ScoreFieldOptionDto> options;

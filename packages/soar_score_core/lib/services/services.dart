@@ -74,6 +74,7 @@ export 'publication/publication_view.dart';
 export 'recalculation/recalculation_service.dart';
 export 'ales_results_input.dart';
 export 'contest_results_input.dart';
+export 'f3j_results_input.dart';
 export 'f5j_results_input.dart';
 export 'preliminary_results_service.dart';
 export 'results_service.dart';

@@ -18,11 +18,13 @@ import '../models/results/provenance.dart';
 import '../models/results/team_standing.dart';
 import '../repositories/repository.dart';
 import '../scoring/recalculation/recalculate_ales_contest.dart';
+import '../scoring/recalculation/recalculate_f3j_contest.dart';
 import '../scoring/recalculation/recalculate_f5j_contest.dart';
 import '../scoring/recalculation/recalculation_view.dart';
 import 'ales_results_input.dart';
 import 'contest_results.dart';
 import 'contest_results_input.dart';
+import 'f3j_results_input.dart';
 import 'f5j_results_input.dart';
 import 'reflight_claims.dart';
 import 'round_flight_result.dart';
@@ -39,8 +41,8 @@ import 'scoring_profile_resolver.dart';
 /// The reads flag results as stale when those stamps, or the latest official
 /// score, no longer match.
 ///
-/// F5J and ALES are calculated so far; the other disciplines follow the same
-/// path.
+/// F5J, F3J and ALES are calculated so far; the other disciplines follow the
+/// same path.
 class ResultsService {
   ResultsService(
     this.repository, {
@@ -283,6 +285,28 @@ class ResultsService {
           f5j.input,
           options: _engineOptions(revision),
           completedRounds: f5j.completedRounds,
+          dropAfterRounds: options.dropAfterRounds,
+          tieBreakerEnabled: options.tiebreakerEnabled,
+          teamPilotCount: options.teamPilotCount,
+        );
+      case DisciplineType.f3j:
+        final f3j = await F3jResultsInput.build(
+          repository,
+          contestId: contestId,
+          revision: revision,
+          rounds: rounds,
+          participations: participations,
+          teamsEnabled: options.teamsEnabled,
+        );
+        built = f3j;
+        if (f3j.completedRounds == 0) {
+          await _store(contestId, const [], const [], const []);
+          return read(contest.id);
+        }
+        calculation = recalculateF3jContest(
+          f3j.input,
+          options: _engineOptions(revision),
+          completedRounds: f3j.completedRounds,
           dropAfterRounds: options.dropAfterRounds,
           tieBreakerEnabled: options.tiebreakerEnabled,
           teamPilotCount: options.teamPilotCount,

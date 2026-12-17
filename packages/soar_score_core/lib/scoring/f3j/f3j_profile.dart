@@ -39,8 +39,8 @@ class F3jProfile extends ScoringProfile {
     'decimal_places': 1,
   };
 
-  /// The score fields for an F3J flight: time flown in seconds and a whole-point
-  /// flight penalty.
+  /// The score fields for an F3J flight: time flown in seconds, and whole-point
+  /// flight and cumulative penalties.
   @override
   final List<ScoringFieldDefinition> fields = List.unmodifiable([
     ScoringFieldDefinition(
@@ -73,6 +73,12 @@ class F3jProfile extends ScoringProfile {
     ScoringFieldDefinition(
       id: 'flight_penalty',
       label: 'Flight Penalty',
+      type: ScoreFieldType.int,
+      min: 0,
+    ),
+    ScoringFieldDefinition(
+      id: 'cumulative_penalty',
+      label: 'Cumulative Penalty',
       type: ScoreFieldType.int,
       min: 0,
     ),
