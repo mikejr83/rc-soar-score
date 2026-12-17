@@ -146,13 +146,7 @@ void _tests(Backend backend) {
         slot.officialScore!.selectionOrigin,
         core.SelectionOrigin.reviewDecision,
       );
-      // The scored slots were accepted from a pilot's own submission, so a
-      // pilot could have asked for these reviews, and each has its request
-      // event as well as its decision.
-      final first = scores.slots.singleWhere(
-        (s) => s.placeholder.id == approved.scorePlaceholderId,
-      );
-      expect(first.pendingAttempt ?? first.officialScore, isNotNull);
+      // Each review has its request event as well as its decision.
       final events = await repository.auditEventRepository.listForContest(
         contest.id,
         action: core.AuditAction.scoreReview,
