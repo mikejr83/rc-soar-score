@@ -46,8 +46,6 @@ void main() {
     'importProvenanceRepository':
         'written only by the GliderScore import (#746); the demo is hand-made',
     'invitationRepository': 'backend-only; needs a server demo (#305)',
-    'reviewRequestRepository':
-        'review requests are filed by participants in #145',
   };
 
   /// Repositories the demo fills through a service rather than by name.
