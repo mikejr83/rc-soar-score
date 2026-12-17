@@ -105,10 +105,10 @@ class ScoringRow {
       sourceAuthority == Authority.participant ||
       sourceAuthority == Authority.helper;
 
-  /// Whether a review request waits for the director. Review decisions are
-  /// not built yet (#145), so this is false until they are; the Indicators
-  /// column already knows how to show it.
-  bool get hasOpenReview => false;
+  /// Whether a review request waits for the director: the slot is `InReview`.
+  /// The Indicators column shows it, and its chip opens the decision (#1173).
+  bool get hasOpenReview =>
+      slot?.placeholder.state == ScorePlaceholderState.inReview;
 
   /// Whether the director's Mark official waits to be sent to the service:
   /// the adoption is queued on this device and the service has not decided.

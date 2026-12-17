@@ -1,0 +1,334 @@
+{
+  "@@locale": "en",
+  "reviewDialogTitle": "Review request · {pilot}",
+  "@reviewDialogTitle": {
+    "description": "Title of the dialog in which the director decides a review request.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Prüfungsantrag · {pilot}",
+      "es": "Solicitud de revisión · {pilot}",
+      "fr": "Demande de révision · {pilot}",
+      "it": "Richiesta di revisione · {pilot}"
+    }
+  },
+  "reviewDialogWhere": "Round {round}, {group}",
+  "@reviewDialogWhere": {
+    "description": "Line under the review dialog title: the round and group of the flight.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Runde {round}, {group}",
+      "es": "Ronda {round}, {group}",
+      "fr": "Manche {round}, {group}",
+      "it": "Manche {round}, {group}"
+    }
+  },
+  "reviewRequestedByPilot": "Requested by the pilot · {time}",
+  "@reviewRequestedByPilot": {
+    "description": "Who asked for the review and when, when the pilot did.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Vom Piloten beantragt · {time}",
+      "es": "Solicitada por el piloto · {time}",
+      "fr": "Demandée par le pilote · {time}",
+      "it": "Richiesta dal pilota · {time}"
+    }
+  },
+  "reviewRequestedByHelper": "Requested by the pilot's helper · {time}",
+  "@reviewRequestedByHelper": {
+    "description": "Who asked for the review and when, when a helper did.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Vom Helfer des Piloten beantragt · {time}",
+      "es": "Solicitada por el ayudante del piloto · {time}",
+      "fr": "Demandée par l'assistant du pilote · {time}",
+      "it": "Richiesta dall'aiutante del pilota · {time}"
+    }
+  },
+  "reviewCurrentLabel": "Score now",
+  "@reviewCurrentLabel": {
+    "description": "Label of the score that stands now in the review dialog.",
+    "x-translations": {
+      "de": "Aktuelle Wertung",
+      "es": "Puntuación actual",
+      "fr": "Score actuel",
+      "it": "Punteggio attuale"
+    }
+  },
+  "reviewProposedLabel": "Proposed score",
+  "@reviewProposedLabel": {
+    "description": "Label of the score the pilot proposes in the review dialog.",
+    "x-translations": {
+      "de": "Vorgeschlagene Wertung",
+      "es": "Puntuación propuesta",
+      "fr": "Score proposé",
+      "it": "Punteggio proposto"
+    }
+  },
+  "reviewNoCurrentScore": "Nothing is official yet.",
+  "@reviewNoCurrentScore": {
+    "description": "Shown as the current score of a review when no official score exists yet.",
+    "x-translations": {
+      "de": "Noch nichts ist offiziell.",
+      "es": "Todavía no hay nada oficial.",
+      "fr": "Rien n'est encore officiel.",
+      "it": "Non c'è ancora nulla di ufficiale."
+    }
+  },
+  "reviewMessageHeading": "Message from the requester",
+  "@reviewMessageHeading": {
+    "description": "Heading above the requester's message in the review dialog.",
+    "x-translations": {
+      "de": "Nachricht des Antragstellers",
+      "es": "Mensaje del solicitante",
+      "fr": "Message du demandeur",
+      "it": "Messaggio del richiedente"
+    }
+  },
+  "reviewBaseRevision": "Based on score version {base}; the score is now at version {current}.",
+  "@reviewBaseRevision": {
+    "description": "Technical line of the review dialog: the score version the request was made on and the one that stands now.",
+    "placeholders": {
+      "base": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Basiert auf Wertungsversion {base}; die Wertung hat jetzt Version {current}.",
+      "es": "Basada en la versión {base} de la puntuación; ahora está en la versión {current}.",
+      "fr": "Basée sur la version {base} du score ; le score est maintenant à la version {current}.",
+      "it": "Basata sulla versione {base} del punteggio; ora il punteggio è alla versione {current}."
+    }
+  },
+  "reviewStaleNote": "The score changed after this request was made, so it can no longer be approved or rejected. Close the request to keep the current score.",
+  "@reviewStaleNote": {
+    "description": "Note in the review dialog when the score moved after the request.",
+    "x-translations": {
+      "de": "Die Wertung hat sich nach diesem Antrag geändert und kann daher nicht mehr genehmigt oder abgelehnt werden. Schließe den Antrag, um die aktuelle Wertung zu behalten.",
+      "es": "La puntuación cambió después de esta solicitud, por lo que ya no se puede aprobar ni rechazar. Cierra la solicitud para conservar la puntuación actual.",
+      "fr": "Le score a changé après cette demande ; elle ne peut plus être approuvée ni rejetée. Fermez la demande pour conserver le score actuel.",
+      "it": "Il punteggio è cambiato dopo questa richiesta, quindi non può più essere approvata o respinta. Chiudi la richiesta per mantenere il punteggio attuale."
+    }
+  },
+  "reviewLockedNote": "This score is locked. Unlock it to decide the request.",
+  "@reviewLockedNote": {
+    "description": "Note in the review dialog when the score is locked.",
+    "x-translations": {
+      "de": "Diese Wertung ist gesperrt. Entsperre sie, um über den Antrag zu entscheiden.",
+      "es": "Esta puntuación está bloqueada. Desbloquéala para decidir la solicitud.",
+      "fr": "Ce score est verrouillé. Déverrouillez-le pour statuer sur la demande.",
+      "it": "Questo punteggio è bloccato. Sbloccalo per decidere la richiesta."
+    }
+  },
+  "reviewRetiredNote": "This pilot has retired. The decision still applies to this flight.",
+  "@reviewRetiredNote": {
+    "description": "Note in the review dialog when the pilot has retired.",
+    "x-translations": {
+      "de": "Dieser Pilot ist ausgeschieden. Die Entscheidung gilt weiterhin für diesen Flug.",
+      "es": "Este piloto se ha retirado. La decisión sigue aplicándose a este vuelo.",
+      "fr": "Ce pilote a abandonné. La décision s'applique toujours à ce vol.",
+      "it": "Questo pilota si è ritirato. La decisione vale ancora per questo volo."
+    }
+  },
+  "reviewDecisionMessageLabel": "Your message to the pilot (optional)",
+  "@reviewDecisionMessageLabel": {
+    "description": "Label of the director's message field in the review dialog.",
+    "x-translations": {
+      "de": "Deine Nachricht an den Piloten (optional)",
+      "es": "Tu mensaje para el piloto (opcional)",
+      "fr": "Votre message au pilote (facultatif)",
+      "it": "Il tuo messaggio al pilota (facoltativo)"
+    }
+  },
+  "reviewDecisionMessageHelper": "The pilot reads it when you reject the request.",
+  "@reviewDecisionMessageHelper": {
+    "description": "Helper text of the director's message field in the review dialog.",
+    "x-translations": {
+      "de": "Der Pilot liest sie, wenn du den Antrag ablehnst.",
+      "es": "El piloto lo lee si rechazas la solicitud.",
+      "fr": "Le pilote le lit si vous rejetez la demande.",
+      "it": "Il pilota lo legge se respingi la richiesta."
+    }
+  },
+  "reviewApprove": "Approve",
+  "@reviewApprove": {
+    "description": "Button that approves a review request and makes the proposed score official.",
+    "x-translations": {
+      "de": "Genehmigen",
+      "es": "Aprobar",
+      "fr": "Approuver",
+      "it": "Approva"
+    }
+  },
+  "reviewApproveTooltip": "Make the proposed score official.",
+  "@reviewApproveTooltip": {
+    "description": "Tooltip of the Approve button of the review dialog.",
+    "x-translations": {
+      "de": "Die vorgeschlagene Wertung offiziell machen.",
+      "es": "Hacer oficial la puntuación propuesta.",
+      "fr": "Rendre officiel le score proposé.",
+      "it": "Rendere ufficiale il punteggio proposto."
+    }
+  },
+  "reviewReject": "Reject",
+  "@reviewReject": {
+    "description": "Button that rejects a review request and keeps the current score.",
+    "x-translations": {
+      "de": "Ablehnen",
+      "es": "Rechazar",
+      "fr": "Rejeter",
+      "it": "Respingi"
+    }
+  },
+  "reviewRejectTooltip": "Keep the current score and tell the pilot.",
+  "@reviewRejectTooltip": {
+    "description": "Tooltip of the Reject button of the review dialog.",
+    "x-translations": {
+      "de": "Die aktuelle Wertung behalten und den Piloten informieren.",
+      "es": "Mantener la puntuación actual e informar al piloto.",
+      "fr": "Conserver le score actuel et en informer le pilote.",
+      "it": "Mantenere il punteggio attuale e informare il pilota."
+    }
+  },
+  "reviewClose": "Close request",
+  "@reviewClose": {
+    "description": "Button that closes a review request whose score has changed since.",
+    "x-translations": {
+      "de": "Antrag schließen",
+      "es": "Cerrar solicitud",
+      "fr": "Fermer la demande",
+      "it": "Chiudi la richiesta"
+    }
+  },
+  "reviewCloseTooltip": "Close the request without changing the score.",
+  "@reviewCloseTooltip": {
+    "description": "Tooltip of the Close request button of the review dialog.",
+    "x-translations": {
+      "de": "Den Antrag schließen, ohne die Wertung zu ändern.",
+      "es": "Cerrar la solicitud sin cambiar la puntuación.",
+      "fr": "Fermer la demande sans modifier le score.",
+      "it": "Chiudere la richiesta senza cambiare il punteggio."
+    }
+  },
+  "reviewApproved": "Review approved. The proposed score is official.",
+  "@reviewApproved": {
+    "description": "Snackbar after the director approved a review request.",
+    "x-translations": {
+      "de": "Antrag genehmigt. Die vorgeschlagene Wertung ist offiziell.",
+      "es": "Revisión aprobada. La puntuación propuesta es oficial.",
+      "fr": "Révision approuvée. Le score proposé est officiel.",
+      "it": "Revisione approvata. Il punteggio proposto è ufficiale."
+    }
+  },
+  "reviewRejected": "Review rejected. The score stands.",
+  "@reviewRejected": {
+    "description": "Snackbar after the director rejected a review request.",
+    "x-translations": {
+      "de": "Antrag abgelehnt. Die Wertung bleibt bestehen.",
+      "es": "Revisión rechazada. La puntuación se mantiene.",
+      "fr": "Révision rejetée. Le score est maintenu.",
+      "it": "Revisione respinta. Il punteggio resta valido."
+    }
+  },
+  "reviewClosedSnack": "Review request closed.",
+  "@reviewClosedSnack": {
+    "description": "Snackbar after the director closed a review request.",
+    "x-translations": {
+      "de": "Prüfungsantrag geschlossen.",
+      "es": "Solicitud de revisión cerrada.",
+      "fr": "Demande de révision fermée.",
+      "it": "Richiesta di revisione chiusa."
+    }
+  },
+  "reviewNoLongerOpen": "That review request is no longer open. The list is refreshed.",
+  "@reviewNoLongerOpen": {
+    "description": "Snackbar when the director opens a review that was decided or closed meanwhile.",
+    "x-translations": {
+      "de": "Dieser Prüfungsantrag ist nicht mehr offen. Die Liste wurde aktualisiert.",
+      "es": "Esa solicitud de revisión ya no está abierta. La lista se ha actualizado.",
+      "fr": "Cette demande de révision n'est plus ouverte. La liste est actualisée.",
+      "it": "Quella richiesta di revisione non è più aperta. L'elenco è aggiornato."
+    }
+  },
+  "reviewAlreadyDecided": "This request was already decided another way. The list is refreshed.",
+  "@reviewAlreadyDecided": {
+    "description": "Message when the review was decided elsewhere.",
+    "x-translations": {
+      "de": "Dieser Antrag wurde bereits anders entschieden. Die Liste wurde aktualisiert.",
+      "es": "Esta solicitud ya se decidió de otra manera. La lista se ha actualizado.",
+      "fr": "Cette demande a déjà été tranchée autrement. La liste est actualisée.",
+      "it": "Questa richiesta è già stata decisa in un altro modo. L'elenco è aggiornato."
+    }
+  },
+  "reviewNowStale": "The score changed in the meantime. Close the request to keep the current score.",
+  "@reviewNowStale": {
+    "description": "Message when the score moved while the director decided.",
+    "x-translations": {
+      "de": "Die Wertung hat sich inzwischen geändert. Schließe den Antrag, um die aktuelle Wertung zu behalten.",
+      "es": "La puntuación cambió entretanto. Cierra la solicitud para conservar la puntuación actual.",
+      "fr": "Le score a changé entre-temps. Fermez la demande pour conserver le score actuel.",
+      "it": "Nel frattempo il punteggio è cambiato. Chiudi la richiesta per mantenere il punteggio attuale."
+    }
+  },
+  "reviewNeedsHostedService": "Review requests are decided on the hosted service. Connect to it and try again.",
+  "@reviewNeedsHostedService": {
+    "description": "Message when the director's app has no hosted service to decide a review on.",
+    "x-translations": {
+      "de": "Prüfungsanträge werden auf dem gehosteten Dienst entschieden. Verbinde dich damit und versuche es erneut.",
+      "es": "Las solicitudes de revisión se deciden en el servicio alojado. Conéctate a él e inténtalo de nuevo.",
+      "fr": "Les demandes de révision sont tranchées sur le service hébergé. Connectez-vous-y et réessayez.",
+      "it": "Le richieste di revisione si decidono sul servizio ospitato. Collegati e riprova."
+    }
+  },
+  "reviewLoadFailed": "The review requests could not be read.",
+  "@reviewLoadFailed": {
+    "description": "Message when the list of review requests could not be loaded.",
+    "x-translations": {
+      "de": "Die Prüfungsanträge konnten nicht gelesen werden.",
+      "es": "No se pudieron leer las solicitudes de revisión.",
+      "fr": "Les demandes de révision n'ont pas pu être lues.",
+      "it": "Non è stato possibile leggere le richieste di revisione."
+    }
+  },
+  "reviewChipTooltip": "A review request is pending. Select to decide it.",
+  "@reviewChipTooltip": {
+    "description": "Tooltip of the Review chip on a score row.",
+    "x-translations": {
+      "de": "Ein Prüfungsantrag liegt vor. Auswählen, um zu entscheiden.",
+      "es": "Hay una solicitud de revisión pendiente. Selecciona para decidirla.",
+      "fr": "Une demande de révision est en attente. Sélectionnez pour statuer.",
+      "it": "C'è una richiesta di revisione in sospeso. Seleziona per deciderla."
+    }
+  },
+  "reviewPublicUpdatePending": "The public update failed and will be retried; public results may lag for a while.",
+  "@reviewPublicUpdatePending": {
+    "description": "Added to the snackbar after a review decision when the update of the public results failed and stays pending on the service.",
+    "x-translations": {
+      "de": "Die öffentliche Aktualisierung ist fehlgeschlagen und wird erneut versucht; die öffentlichen Ergebnisse können kurz zurückliegen.",
+      "es": "La actualización pública falló y se reintentará; los resultados públicos pueden ir un poco por detrás.",
+      "fr": "La mise à jour publique a échoué et sera retentée ; les résultats publics peuvent avoir un peu de retard.",
+      "it": "L'aggiornamento pubblico non è riuscito e verrà ritentato; i risultati pubblici potrebbero restare indietro per un po'."
+    }
+  }
+}

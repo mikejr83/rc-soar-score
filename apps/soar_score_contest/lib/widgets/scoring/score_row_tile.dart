@@ -38,6 +38,7 @@ class ScoreRowActions {
     required this.onSelectReFlight,
     this.onReFlightDetails,
     this.onLock,
+    this.onOpenReview,
   });
 
   final VoidCallback onActivate;
@@ -73,6 +74,10 @@ class ScoreRowActions {
   /// Locks or unlocks this score, after asking; `null` for a flight with no
   /// score slot.
   final VoidCallback? onLock;
+
+  /// Opens the review request of the row for the director to decide;
+  /// `null` when the row has none.
+  final VoidCallback? onOpenReview;
 }
 
 /// One pilot of the group: a grid row under the table heading. Time and
@@ -964,14 +969,19 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
         ),
       if (row.hasOpenReview)
         Tooltip(
-          message: words.scoreReviewTooltip,
-          child: StatusChip(
-            key: ValueKey(_k('indicator-review')),
-            icon: Icons.rate_review,
-            label: words.scoreReviewChip,
-            background: scheme.tertiaryContainer,
-            foreground: scheme.onTertiaryContainer,
-            dense: true,
+          message: words.reviewChipTooltip,
+          child: InkWell(
+            key: ValueKey(_k('indicator-review-open')),
+            borderRadius: BorderRadius.circular(11),
+            onTap: widget.actions.onOpenReview,
+            child: StatusChip(
+              key: ValueKey(_k('indicator-review')),
+              icon: Icons.rate_review,
+              label: words.scoreReviewChip,
+              background: scheme.tertiaryContainer,
+              foreground: scheme.onTertiaryContainer,
+              dense: true,
+            ),
           ),
         ),
     ];

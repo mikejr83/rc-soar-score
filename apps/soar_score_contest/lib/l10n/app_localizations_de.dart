@@ -6014,6 +6014,122 @@ class AppLocalizationsDe extends AppLocalizations {
   String get resultsCardWhat => 'Ausblenden der Ergebnisse';
 
   @override
+  String get reviewAlreadyDecided =>
+      'Dieser Antrag wurde bereits anders entschieden. Die Liste wurde aktualisiert.';
+
+  @override
+  String get reviewApprove => 'Genehmigen';
+
+  @override
+  String get reviewApproveTooltip =>
+      'Die vorgeschlagene Wertung offiziell machen.';
+
+  @override
+  String get reviewApproved =>
+      'Antrag genehmigt. Die vorgeschlagene Wertung ist offiziell.';
+
+  @override
+  String reviewBaseRevision(int base, int current) {
+    return 'Basiert auf Wertungsversion $base; die Wertung hat jetzt Version $current.';
+  }
+
+  @override
+  String get reviewChipTooltip =>
+      'Ein Prüfungsantrag liegt vor. Auswählen, um zu entscheiden.';
+
+  @override
+  String get reviewClose => 'Antrag schließen';
+
+  @override
+  String get reviewCloseTooltip =>
+      'Den Antrag schließen, ohne die Wertung zu ändern.';
+
+  @override
+  String get reviewClosedSnack => 'Prüfungsantrag geschlossen.';
+
+  @override
+  String get reviewCurrentLabel => 'Aktuelle Wertung';
+
+  @override
+  String get reviewDecisionMessageHelper =>
+      'Der Pilot liest sie, wenn du den Antrag ablehnst.';
+
+  @override
+  String get reviewDecisionMessageLabel =>
+      'Deine Nachricht an den Piloten (optional)';
+
+  @override
+  String reviewDialogTitle(String pilot) {
+    return 'Prüfungsantrag · $pilot';
+  }
+
+  @override
+  String reviewDialogWhere(int round, String group) {
+    return 'Runde $round, $group';
+  }
+
+  @override
+  String get reviewLoadFailed =>
+      'Die Prüfungsanträge konnten nicht gelesen werden.';
+
+  @override
+  String get reviewLockedNote =>
+      'Diese Wertung ist gesperrt. Entsperre sie, um über den Antrag zu entscheiden.';
+
+  @override
+  String get reviewMessageHeading => 'Nachricht des Antragstellers';
+
+  @override
+  String get reviewNeedsHostedService =>
+      'Prüfungsanträge werden auf dem gehosteten Dienst entschieden. Verbinde dich damit und versuche es erneut.';
+
+  @override
+  String get reviewNoCurrentScore => 'Noch nichts ist offiziell.';
+
+  @override
+  String get reviewNoLongerOpen =>
+      'Dieser Prüfungsantrag ist nicht mehr offen. Die Liste wurde aktualisiert.';
+
+  @override
+  String get reviewNowStale =>
+      'Die Wertung hat sich inzwischen geändert. Schließe den Antrag, um die aktuelle Wertung zu behalten.';
+
+  @override
+  String get reviewProposedLabel => 'Vorgeschlagene Wertung';
+
+  @override
+  String get reviewPublicUpdatePending =>
+      'Die öffentliche Aktualisierung ist fehlgeschlagen und wird erneut versucht; die öffentlichen Ergebnisse können kurz zurückliegen.';
+
+  @override
+  String get reviewReject => 'Ablehnen';
+
+  @override
+  String get reviewRejectTooltip =>
+      'Die aktuelle Wertung behalten und den Piloten informieren.';
+
+  @override
+  String get reviewRejected => 'Antrag abgelehnt. Die Wertung bleibt bestehen.';
+
+  @override
+  String reviewRequestedByHelper(String time) {
+    return 'Vom Helfer des Piloten beantragt · $time';
+  }
+
+  @override
+  String reviewRequestedByPilot(String time) {
+    return 'Vom Piloten beantragt · $time';
+  }
+
+  @override
+  String get reviewRetiredNote =>
+      'Dieser Pilot ist ausgeschieden. Die Entscheidung gilt weiterhin für diesen Flug.';
+
+  @override
+  String get reviewStaleNote =>
+      'Die Wertung hat sich nach diesem Antrag geändert und kann daher nicht mehr genehmigt oder abgelehnt werden. Schließe den Antrag, um die aktuelle Wertung zu behalten.';
+
+  @override
   String get rolesBackToRoles => 'Zurück zu den Rollen';
 
   @override
@@ -6916,10 +7032,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreReviewChip => 'Überprüfung';
-
-  @override
-  String get scoreReviewTooltip =>
-      'Eine Überprüfungsanfrage ist ausstehend. Das Überprüfungspanel wird in einer späteren Version eingeführt.';
 
   @override
   String get scoreRoundInProgress => 'Runde in Bearbeitung';

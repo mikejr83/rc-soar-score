@@ -14842,18 +14842,6 @@
     "glossary": {},
     "algorithmVersion": "structured-resource-v1"
   },
-  "scoreReviewTooltip": {
-    "sourceFingerprint": "61868c8fef993136",
-    "contextFingerprint": "3793cc499104d3b2",
-    "provider": "local_llm",
-    "endpointClass": "http://127.0.0.1",
-    "model": "qwen3.8-27b-ista-translate:latest",
-    "promptVersion": "structured-resource-v1",
-    "sourceTopic": "arb_en_scoring_1.arb",
-    "placeholderMetadata": {},
-    "glossary": {},
-    "algorithmVersion": "structured-resource-v1"
-  },
   "scoresBecomeOfficialLabel": {
     "sourceFingerprint": "74c2d0892a799850",
     "contextFingerprint": "3793cc499104d3b2",

@@ -110,6 +110,26 @@ class ScoringServer {
   bool failWaitingRead = false;
   bool failConflictsRead = false;
 
+  /// What the review routes answer (#1173). Left null, they answer 409
+  /// `backend_only` like an installation's own service.
+  List<DirectorReviewDto>? openReviews;
+
+  /// The decision bodies received, by review id.
+  final reviewDecisions = <Map<String, dynamic>>[];
+
+  /// Answers a decision with this status and [reviewDecisionCode].
+  int reviewDecisionStatus = 201;
+
+  /// When set, a decision waits for this before it is answered.
+  Completer<void>? holdReviewDecision;
+
+  /// When set, the next review list read waits for this before it is answered.
+  Completer<void>? holdReviewList;
+
+  /// Sent as `public_update_warning` with a successful decision.
+  String? reviewPublicUpdateWarning;
+  String reviewDecisionCode = 'internal_error';
+
   /// Slots whose score is locked on its own.
   final Set<Id> lockedScores = {};
 
@@ -768,6 +788,16 @@ class ScoringServer {
   final Set<Id> _submitted = {};
   final Set<Id> _inReview = {};
 
+  /// Slots whose open review sits on top of an official score, which stays
+  /// current while the review is open.
+  final Set<Id> _reviewOverScore = {};
+
+  /// Opens a review on the official score of [assignmentId].
+  void seedReviewOverScore(Id assignmentId) {
+    _inReview.add(assignmentId);
+    _reviewOverScore.add(assignmentId);
+  }
+
   /// The newest waiting submission of the slot, as the service lists it.
   ScoreAttempt? _pendingAttempt(Id assignmentId) {
     // Kept even after an official score, so a test can prove the row's own
@@ -903,10 +933,12 @@ class ScoringServer {
       contestId: contestId,
       contestParticipationId: assignment.contestParticipationId,
       assignmentId: assignmentId,
-      state: score != null
-          ? ScorePlaceholderState.official
-          : _inReview.contains(assignmentId)
+      state:
+          _inReview.contains(assignmentId) &&
+              (score == null || _reviewOverScore.contains(assignmentId))
           ? ScorePlaceholderState.inReview
+          : score != null
+          ? ScorePlaceholderState.official
           : _submitted.contains(assignmentId)
           ? ScorePlaceholderState.submitted
           : ScorePlaceholderState.notEntered,
@@ -1006,6 +1038,63 @@ class ScoringServer {
         acknowledgedConflicts.add(id);
         return _json(
           submissionConflicts.firstWhere((c) => c.id == id).toJson(),
+        );
+      }
+    }
+    if (path.contains('/reviews')) {
+      final reviews = openReviews;
+      if (reviews == null) {
+        return _json({
+          'error': {'code': 'backend_only', 'message': 'Hosted service only.'},
+        }, 409);
+      }
+      if (request.method == 'GET') {
+        final hold = holdReviewList;
+        holdReviewList = null;
+        if (hold != null) await hold.future;
+        return _json(
+          DirectorReviewsDto(
+            contestId: matrixServer.contest.id,
+            reviews: reviews,
+          ).toJson(),
+        );
+      }
+      if (request.method == 'POST' && path.endsWith('/decision')) {
+        final body = jsonDecode(request.body) as Map<String, dynamic>;
+        reviewDecisions.add({'path': path, ...body});
+        await holdReviewDecision?.future;
+        if (reviewDecisionStatus >= 400) {
+          return _json({
+            'error': {'code': reviewDecisionCode, 'message': 'Refused.'},
+          }, reviewDecisionStatus);
+        }
+        final id = Id.parse(path.split('/')[path.split('/').length - 2]);
+        final review = reviews.firstWhere((r) => r.id == id);
+        reviews.removeWhere((r) => r.id == id);
+        final outcome = body['decision'];
+        _inReview.remove(review.assignmentId);
+        _reviewOverScore.remove(review.assignmentId);
+        if (outcome == 'approve') {
+          _submitted.remove(review.assignmentId);
+          seedCorrection(
+            review.assignmentId,
+            review.proposedComponents,
+            'review approved',
+          );
+        }
+        return _json(
+          DecideReviewResponse(
+            id: id,
+            state: switch (outcome) {
+              'approve' => ReviewRequestState.approved,
+              'reject' => ReviewRequestState.rejected,
+              _ => ReviewRequestState.superseded,
+            },
+            scoreRevision: review.scoreRevision + 1,
+            replayed: false,
+            publicUpdateWarning: reviewPublicUpdateWarning,
+          ).toJson(),
+          201,
         );
       }
     }
@@ -1427,6 +1516,9 @@ Future<void> pumpScoringPage(
 
   /// The text size choice as a multiplier (Extra large is 1.5).
   double textScale = 1,
+
+  /// Observers on the router's navigator, to count route pops.
+  List<NavigatorObserver> observers = const [],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -1435,6 +1527,7 @@ Future<void> pumpScoringPage(
   final scoringGuard = UnsavedChangesGuard();
   final drawGuard = UnsavedChangesGuard();
   final router = GoRouter(
+    observers: observers,
     initialLocation: contestScoringPath(
       matrixContestId,
       round: round,

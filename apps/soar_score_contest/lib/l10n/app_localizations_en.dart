@@ -5943,6 +5943,120 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultsCardWhat => 'results hiding';
 
   @override
+  String get reviewAlreadyDecided =>
+      'This request was already decided another way. The list is refreshed.';
+
+  @override
+  String get reviewApprove => 'Approve';
+
+  @override
+  String get reviewApproveTooltip => 'Make the proposed score official.';
+
+  @override
+  String get reviewApproved =>
+      'Review approved. The proposed score is official.';
+
+  @override
+  String reviewBaseRevision(int base, int current) {
+    return 'Based on score version $base; the score is now at version $current.';
+  }
+
+  @override
+  String get reviewChipTooltip =>
+      'A review request is pending. Select to decide it.';
+
+  @override
+  String get reviewClose => 'Close request';
+
+  @override
+  String get reviewCloseTooltip =>
+      'Close the request without changing the score.';
+
+  @override
+  String get reviewClosedSnack => 'Review request closed.';
+
+  @override
+  String get reviewCurrentLabel => 'Score now';
+
+  @override
+  String get reviewDecisionMessageHelper =>
+      'The pilot reads it when you reject the request.';
+
+  @override
+  String get reviewDecisionMessageLabel =>
+      'Your message to the pilot (optional)';
+
+  @override
+  String reviewDialogTitle(String pilot) {
+    return 'Review request · $pilot';
+  }
+
+  @override
+  String reviewDialogWhere(int round, String group) {
+    return 'Round $round, $group';
+  }
+
+  @override
+  String get reviewLoadFailed => 'The review requests could not be read.';
+
+  @override
+  String get reviewLockedNote =>
+      'This score is locked. Unlock it to decide the request.';
+
+  @override
+  String get reviewMessageHeading => 'Message from the requester';
+
+  @override
+  String get reviewNeedsHostedService =>
+      'Review requests are decided on the hosted service. Connect to it and try again.';
+
+  @override
+  String get reviewNoCurrentScore => 'Nothing is official yet.';
+
+  @override
+  String get reviewNoLongerOpen =>
+      'That review request is no longer open. The list is refreshed.';
+
+  @override
+  String get reviewNowStale =>
+      'The score changed in the meantime. Close the request to keep the current score.';
+
+  @override
+  String get reviewProposedLabel => 'Proposed score';
+
+  @override
+  String get reviewPublicUpdatePending =>
+      'The public update failed and will be retried; public results may lag for a while.';
+
+  @override
+  String get reviewReject => 'Reject';
+
+  @override
+  String get reviewRejectTooltip =>
+      'Keep the current score and tell the pilot.';
+
+  @override
+  String get reviewRejected => 'Review rejected. The score stands.';
+
+  @override
+  String reviewRequestedByHelper(String time) {
+    return 'Requested by the pilot\'s helper · $time';
+  }
+
+  @override
+  String reviewRequestedByPilot(String time) {
+    return 'Requested by the pilot · $time';
+  }
+
+  @override
+  String get reviewRetiredNote =>
+      'This pilot has retired. The decision still applies to this flight.';
+
+  @override
+  String get reviewStaleNote =>
+      'The score changed after this request was made, so it can no longer be approved or rejected. Close the request to keep the current score.';
+
+  @override
   String get rolesBackToRoles => 'Back to roles';
 
   @override
@@ -6834,10 +6948,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scoreReviewChip => 'Review';
-
-  @override
-  String get scoreReviewTooltip =>
-      'A review request is pending. The review panel comes in a later release.';
 
   @override
   String get scoreRoundInProgress => 'Round in progress';

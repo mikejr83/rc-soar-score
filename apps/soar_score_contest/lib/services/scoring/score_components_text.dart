@@ -24,6 +24,10 @@ abstract final class ScoreComponentsText {
       ('motor_restart', 'Motor restart'),
       ('out_of_bounds', 'Out of bounds'),
       ('no_altitude_recorded', 'No altitude recorded'),
+      (
+        'overflight_gt_one_min',
+        'Overflight by more than one minute (zero score)',
+      ),
     ]) {
       if (components[key] == true) parts.add(label);
     }
