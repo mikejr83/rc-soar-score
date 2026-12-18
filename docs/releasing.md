@@ -118,7 +118,18 @@ next `-alpha.N`.
 
 The Windows app ships as a zip attached to the release. Installer and signing choices are in #221.
 
-The same workflow run also builds the Microsoft Store package (#225) and keeps it as the workflow artifact `soar-score-contest-store-<version>`. It is unsigned, so it cannot be installed by double-clicking; the Store signs it. Download it from the run and upload it to Partner Center by hand.
+The same workflow run also builds the Microsoft Store package (#225) and keeps it as the workflow artifact `soar-score-contest-store-<version>`. It is unsigned, so it cannot be installed by double-clicking; the Store signs it.
+
+### Store submission
+
+Publishing a **full release** (Pre-release not ticked) also runs the **Upload Store draft** job, which uploads that package to Partner Center as a draft submission. It is deliberately not submitted for certification: open the app's submission in Partner Center, check it, write the "What's new" text from the release notes, and click **Submit**. Pre-releases are not uploaded; take their package from the run and upload it by hand if you ever need to.
+
+- The job runs in the `Production` environment and needs these, set up once:
+  - Secrets: `AZURE_AD_TENANT_ID`, `AZURE_AD_APPLICATION_CLIENT_ID`, `AZURE_AD_APPLICATION_SECRET`, `SELLER_ID`.
+  - Variable: `STORE_PRODUCT_ID`, the product ID on the app's overview page in Partner Center.
+  - The first three come from an app registration in Microsoft Entra ID that has been added under Partner Center > Account settings > User management > Microsoft Entra applications with the **Manager** role. The secret expires; set a reminder to renew it.
+- `msstore publish` deletes any draft that is already open for the app and starts a new one from the last published submission, so finish or submit a draft before publishing the next release. Changes staged in the discarded draft are lost.
+- To retry a failed upload, re-run the failed job from the workflow run. For a pre-release, or when the job did not run, upload the package by hand.
 
 ### Store package version
 

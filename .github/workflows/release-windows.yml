@@ -4,8 +4,10 @@ name: Release Windows Package
 # (for example tag `v0.1.0-alpha.1`, created in the GitHub UI) and attaches the
 # zip to that release. Manual runs build the folder and upload it as a workflow
 # artifact only, as a dry run. Every run also builds the unsigned Microsoft Store
-# package (.msix) and keeps it as a workflow artifact; it is uploaded to Partner
-# Center by hand. The Deploy workflow starts on the same event.
+# package (.msix) and keeps it as a workflow artifact. Publishing a full release
+# (not a pre-release) also uploads that package to Partner Center as a draft
+# submission, which is submitted for certification by hand. The Deploy workflow
+# starts on the same event.
 on:
   release:
     types: [published]
@@ -28,6 +30,8 @@ jobs:
     runs-on: windows-latest
     permissions:
       contents: write
+    outputs:
+      msix: ${{ steps.version.outputs.msix }}
     steps:
       - uses: actions/checkout@v7
 
@@ -168,3 +172,47 @@ jobs:
           name: soar-score-contest-store-${{ steps.version.outputs.msix }}
           path: msix-out/*.msix
           if-no-files-found: error
+
+  # Uploads the Store package to Partner Center as a draft submission (#225).
+  # Only full releases: a release ticked as Pre-release (alpha, beta, rc) stays
+  # on the zip. The draft is not committed, so nothing reaches users until it
+  # is submitted in Partner Center. The credentials and the product ID are in
+  # the Production environment (docs/releasing.md).
+  store-draft:
+    name: Upload Store draft
+    needs: windows-zip
+    if: github.event_name == 'release' && !github.event.release.prerelease
+    runs-on: windows-latest
+    environment: Production
+    permissions:
+      contents: read
+    steps:
+      - name: Download the Store package
+        uses: actions/download-artifact@v8
+        with:
+          name: soar-score-contest-store-${{ needs.windows-zip.outputs.msix }}
+          path: msix-out
+
+      - name: Set up the Microsoft Store CLI
+        uses: microsoft/microsoft-store-apppublisher@v1.4
+
+      - name: Upload the package as a draft submission
+        shell: pwsh
+        env:
+          STORE_TENANT_ID: ${{ secrets.AZURE_AD_TENANT_ID }}
+          STORE_SELLER_ID: ${{ secrets.SELLER_ID }}
+          STORE_CLIENT_ID: ${{ secrets.AZURE_AD_APPLICATION_CLIENT_ID }}
+          STORE_CLIENT_SECRET: ${{ secrets.AZURE_AD_APPLICATION_SECRET }}
+          STORE_PRODUCT_ID: ${{ vars.STORE_PRODUCT_ID }}
+        run: |
+          foreach ($name in 'STORE_TENANT_ID','STORE_SELLER_ID','STORE_CLIENT_ID','STORE_CLIENT_SECRET','STORE_PRODUCT_ID') {
+            if (-not (Get-Item "env:$name" -ErrorAction SilentlyContinue).Value) {
+              throw "$name is not set in the Production environment"
+            }
+          }
+          msstore reconfigure --tenantId $env:STORE_TENANT_ID --sellerId $env:STORE_SELLER_ID --clientId $env:STORE_CLIENT_ID --clientSecret $env:STORE_CLIENT_SECRET
+          if ($LASTEXITCODE -ne 0) { throw 'msstore reconfigure failed' }
+          $msix = (Get-ChildItem msix-out -Filter *.msix | Select-Object -First 1).FullName
+          if (-not $msix) { throw 'The Store package was not downloaded' }
+          msstore publish $msix --appId $env:STORE_PRODUCT_ID --noCommit
+          if ($LASTEXITCODE -ne 0) { throw 'msstore publish failed' }
