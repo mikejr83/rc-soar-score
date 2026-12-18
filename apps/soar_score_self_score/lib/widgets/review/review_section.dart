@@ -9,9 +9,9 @@ import '../status_chip.dart';
 
 /// The review card under a submitted score (#1174): the Request review button
 /// when the director takes requests and the score is open to one, or where a
-/// request stands. It loads on its own, and shows nothing while loading, when
-/// the load fails, and when no review can be requested and none exists, so a
-/// review problem never hides the score.
+/// request stands. It loads on its own: a progress indicator while loading, a
+/// message with Try again when the load fails, and nothing when no review can
+/// be requested and none exists. A failed load never hides the score.
 class ReviewSection extends StatefulWidget {
   const ReviewSection({
     required this.contestId,
@@ -31,7 +31,7 @@ class ReviewSection extends StatefulWidget {
 }
 
 class _ReviewSectionState extends State<ReviewSection> {
-  Future<ScoreReview?>? _review;
+  Future<ScoreReview>? _review;
 
   @override
   void didChangeDependencies() {
@@ -39,31 +39,64 @@ class _ReviewSectionState extends State<ReviewSection> {
     _review ??= _load();
   }
 
-  Future<ScoreReview?> _load() async {
-    try {
-      return await context.repository.scoreReview(
-        widget.contestId,
-        widget.pilotId,
-        widget.round,
-        flight: widget.flight,
-      );
-    } on Object {
-      // ignore: avoid_print
-      return null;
-    }
+  // async, so a repository that throws before returning a future still lands
+  // in the error state.
+  Future<ScoreReview> _load() async => context.repository.scoreReview(
+    widget.contestId,
+    widget.pilotId,
+    widget.round,
+    flight: widget.flight,
+  );
+
+  void _retry() {
+    final next = _load();
+    setState(() {
+      _review = next;
+    });
   }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<ScoreReview?>(
+  Widget build(BuildContext context) => FutureBuilder<ScoreReview>(
     future: _review,
     builder: (context, snapshot) {
-      final review = snapshot.data;
-      if (review == null) return const SizedBox.shrink();
+      final l10n = AppLocalizations.of(context);
+      if (snapshot.connectionState != ConnectionState.done) {
+        return Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: Center(
+            child: CircularProgressIndicator(semanticsLabel: l10n.loading),
+          ),
+        );
+      }
+      if (snapshot.hasError) {
+        return Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l10n.reviewStatusLoadFailed),
+                  const SizedBox(height: 12),
+                  OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(48),
+                    ),
+                    onPressed: _retry,
+                    child: Text(l10n.reviewStatusRetry),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      }
+      final review = snapshot.data!;
       final request = review.request;
       // A decided request is shown until the pilot can ask again.
       if (request == null && !review.available) return const SizedBox.shrink();
       final theme = Theme.of(context);
-      final l10n = AppLocalizations.of(context);
       final open = request?.isOpen ?? false;
       final canRequest = review.available && !open;
       final path = reviewPath(

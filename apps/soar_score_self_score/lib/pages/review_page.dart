@@ -101,8 +101,11 @@ class _ReviewPageState extends State<ReviewPage> {
             : [
                 data.$1.pilotNumber == null
                     ? data.$1.pilotName
-                    : '${data.$1.pilotName}, pilot ${data.$1.pilotNumber}',
-                'Round ${data.$1.round}',
+                    : l10n.reviewContextPilot(
+                        data.$1.pilotName,
+                        data.$1.pilotNumber!,
+                      ),
+                l10n.reviewContextRound(data.$1.round),
               ].join(' · '),
         onBack: () => context.go(back),
         backLabel: l10n.reviewBackToScore,

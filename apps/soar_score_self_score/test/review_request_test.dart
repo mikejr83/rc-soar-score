@@ -115,6 +115,7 @@ Future<void> _pump(
   SelfScoreRepository repo, {
   Size size = const Size(800, 2400),
   String initialLocation = '/start',
+  bool settle = true,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -157,7 +158,11 @@ Future<void> _pump(
       ),
     ),
   );
-  await tester.pumpAndSettle();
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
 }
 
 Future<void> _openReview(
@@ -220,8 +225,13 @@ final _noteCases = <(String, String, bool)>[
   ('500 letters and trailing spaces', '${'a' * 500}   ', false),
 ];
 
-Future<void> _openEntry(WidgetTester tester, _Repository repository) => _pump(
+Future<void> _openEntry(
+  WidgetTester tester,
+  _Repository repository, {
+  bool settle = true,
+}) => _pump(
   tester,
+  settle: settle,
   const ScoreEntryPage(
     contestId: SampleData.contestId,
     pilotId: '12',
@@ -286,10 +296,41 @@ void main() {
       expect(find.text('View review request'), findsOneWidget);
     });
 
-    testWidgets('a failed read leaves the score alone', (tester) async {
+    testWidgets('a failed read leaves the score alone and offers Try again', (
+      tester,
+    ) async {
       await _openEntry(tester, _ThrowingRepository());
       expect(find.text('Time flown'), findsOneWidget);
       expect(find.text('Request review'), findsNothing);
+      expect(
+        find.text(
+          'Could not check whether this score can be reviewed. Check your '
+          'connection and try again.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.widgetWithText(OutlinedButton, 'Try again'), findsOneWidget);
+    });
+
+    testWidgets('Try again loads the review status again', (tester) async {
+      final repository = _FlakyRepository();
+      await _openEntry(tester, repository);
+      expect(find.text('Request review'), findsNothing);
+      await tester.ensureVisible(find.text('Try again'));
+      await tester.tap(find.text('Try again'));
+      await tester.pumpAndSettle();
+      expect(repository.reads, 2);
+      expect(find.text('Try again'), findsNothing);
+      expect(find.text('Request review'), findsOneWidget);
+    });
+
+    testWidgets('shows progress while the status loads', (tester) async {
+      final repository = _HeldRepository(heldPilot: '12');
+      await _openEntry(tester, repository, settle: false);
+      expect(find.byType(CircularProgressIndicator), findsWidgets);
+      repository.release.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Request review'), findsOneWidget);
     });
   });
 
@@ -588,6 +629,24 @@ void main() {
         tester.widget<TextField>(find.byType(TextField).at(0)).controller!.text,
         isEmpty,
       );
+    });
+
+    testWidgets('the header names the pilot and the round', (tester) async {
+      await _openReview(tester, _Repository());
+      expect(find.textContaining(', pilot '), findsOneWidget);
+      expect(find.textContaining('Round 4'), findsOneWidget);
+    });
+
+    testWidgets('invalid height and penalty explain themselves', (
+      tester,
+    ) async {
+      await _openReview(tester, _Repository());
+      await tester.enterText(find.byType(TextField).at(1), '0');
+      await tester.enterText(find.byType(TextField).at(2), '-3');
+      await tester.pumpAndSettle();
+      expect(find.text('Enter whole metres above zero.'), findsOneWidget);
+      expect(find.text('Enter whole points, zero or more.'), findsOneWidget);
+      expect(_sendButton(tester).onPressed, isNull);
     });
 
     testWidgets('an invalid value keeps Send off', (tester) async {
@@ -909,4 +968,21 @@ class _ThrowingRepository extends _Repository {
     int round, {
     int flight = 1,
   }) => throw const SelfScoreLoadException('down');
+}
+
+/// Fails the first review read, then answers.
+class _FlakyRepository extends _Repository {
+  @override
+  Future<ScoreReview> scoreReview(
+    String contestId,
+    String pilotId,
+    int round, {
+    int flight = 1,
+  }) async {
+    if (reads == 0) {
+      reads++;
+      throw const SelfScoreLoadException('down');
+    }
+    return super.scoreReview(contestId, pilotId, round, flight: flight);
+  }
 }

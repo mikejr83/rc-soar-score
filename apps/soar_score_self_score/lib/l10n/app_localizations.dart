@@ -1786,6 +1786,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The note is too long. Keep it to {max} characters or fewer.'**
   String reviewNoteTooLong(int max);
+
+  /// Shown beside the launch height field of the review request form when the value is not a whole number above zero.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter whole metres above zero.'**
+  String get reviewHeightInvalid;
+
+  /// Shown beside the penalty field of the review request form when the value is not a whole number of zero or more.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter whole points, zero or more.'**
+  String get reviewPenaltyInvalid;
+
+  /// Review page header line: the pilot's name and pilot number.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, pilot {number}'**
+  String reviewContextPilot(String name, int number);
+
+  /// Review page header line: the round the review is about.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round}'**
+  String reviewContextRound(int round);
+
+  /// Shown in the review card under a submitted score when its review status could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check whether this score can be reviewed. Check your connection and try again.'**
+  String get reviewStatusLoadFailed;
+
+  /// Button in the review card that loads the review status again.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get reviewStatusRetry;
 }
 
 class _AppLocalizationsDelegate

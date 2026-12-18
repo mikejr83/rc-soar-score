@@ -175,18 +175,14 @@ class _ReviewFormState extends State<ReviewForm> {
   int? get _heightValue => int.tryParse(_height.text.trim());
   int? get _penaltyValue => int.tryParse(_penalty.text.trim());
 
-  String? get _heightError {
-    if (_zeroed || _height.text.trim().isEmpty) return null;
+  bool get _heightInvalid {
+    if (_zeroed || _height.text.trim().isEmpty) return false;
     final value = _heightValue;
-    return value == null || value <= 0
-        ? 'Enter whole metres above zero.'
-        : null;
+    return value == null || value <= 0;
   }
 
-  String? get _penaltyError =>
-      _penalty.text.trim().isNotEmpty && (_penaltyValue ?? -1) < 0
-      ? 'Enter whole points, zero or more.'
-      : null;
+  bool get _penaltyInvalid =>
+      _penalty.text.trim().isNotEmpty && (_penaltyValue ?? -1) < 0;
 
   /// What the form holds now.
   F5jValues get _values => F5jValues(
@@ -214,7 +210,7 @@ class _ReviewFormState extends State<ReviewForm> {
 
   bool get _valid {
     if (_noteTooLong) return false;
-    if (_penaltyValue == null || _penaltyError != null) return false;
+    if (_penaltyValue == null || _penaltyInvalid) return false;
     if (_zeroed) return true;
     if (!_timeInput.isValid) return false;
     if ((_heightValue ?? 0) <= 0) return false;
@@ -555,7 +551,9 @@ class _ReviewFormState extends State<ReviewForm> {
           enabled: editable && !_zeroed,
           changed: changed((a, b) => a.height != b.height),
           onChanged: (_) => _update(() {}),
-          errorText: editable ? _heightError : null,
+          errorText: editable && _heightInvalid
+              ? l10n.reviewHeightInvalid
+              : null,
           hint: _zeroed
               ? 'The flight scores zero, so no height is needed.'
               : 'Whole metres. Zero is not valid.',
@@ -628,7 +626,9 @@ class _ReviewFormState extends State<ReviewForm> {
           enabled: editable,
           changed: changed((a, b) => a.penalty != b.penalty),
           onChanged: (_) => _update(() {}),
-          errorText: editable ? _penaltyError : null,
+          errorText: editable && _penaltyInvalid
+              ? l10n.reviewPenaltyInvalid
+              : null,
           hint:
               'For an infraction on this flight, such as flying outside '
               'your group. Dropped if this round is dropped.',

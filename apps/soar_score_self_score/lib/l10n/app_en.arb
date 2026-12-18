@@ -1369,5 +1369,42 @@
         "type": "int"
       }
     }
+  },
+  "reviewHeightInvalid": "Enter whole metres above zero.",
+  "@reviewHeightInvalid": {
+    "description": "Shown beside the launch height field of the review request form when the value is not a whole number above zero."
+  },
+  "reviewPenaltyInvalid": "Enter whole points, zero or more.",
+  "@reviewPenaltyInvalid": {
+    "description": "Shown beside the penalty field of the review request form when the value is not a whole number of zero or more."
+  },
+  "reviewContextPilot": "{name}, pilot {number}",
+  "@reviewContextPilot": {
+    "description": "Review page header line: the pilot's name and pilot number.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewContextRound": "Round {round}",
+  "@reviewContextRound": {
+    "description": "Review page header line: the round the review is about.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewStatusLoadFailed": "Could not check whether this score can be reviewed. Check your connection and try again.",
+  "@reviewStatusLoadFailed": {
+    "description": "Shown in the review card under a submitted score when its review status could not be loaded."
+  },
+  "reviewStatusRetry": "Try again",
+  "@reviewStatusRetry": {
+    "description": "Button in the review card that loads the review status again."
   }
 }

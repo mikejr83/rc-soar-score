@@ -1036,4 +1036,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String reviewNoteTooLong(int max) {
     return 'The note is too long. Keep it to $max characters or fewer.';
   }
+
+  @override
+  String get reviewHeightInvalid => 'Enter whole metres above zero.';
+
+  @override
+  String get reviewPenaltyInvalid => 'Enter whole points, zero or more.';
+
+  @override
+  String reviewContextPilot(String name, int number) {
+    return '$name, pilot $number';
+  }
+
+  @override
+  String reviewContextRound(int round) {
+    return 'Round $round';
+  }
+
+  @override
+  String get reviewStatusLoadFailed =>
+      'Could not check whether this score can be reviewed. Check your connection and try again.';
+
+  @override
+  String get reviewStatusRetry => 'Try again';
 }
