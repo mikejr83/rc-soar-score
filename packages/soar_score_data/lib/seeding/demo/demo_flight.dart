@@ -25,11 +25,15 @@ class DemoFlight {
   /// plus a cumulative penalty applied in one slot and removed (with a
   /// recorded reason) in another. In ALES: a corrected timer, a flight
   /// penalty, an over-flight of more than a minute past the target and a
-  /// motor restart, both of them scoring zero. In Thermal: a corrected
-  /// timer, a flight penalty, an over-flight deduction just past the
-  /// target, an over-flight of more than a minute and an out-of-bounds
-  /// landing, both scoring zero, plus a cumulative penalty applied in one
-  /// slot and removed (with a recorded reason) in another.
+  /// motor restart, both of them scoring zero. In F3J: a corrected timer, a
+  /// flight penalty, a late landing and an out-of-bounds flight, the last
+  /// of them scoring zero, plus a cumulative penalty applied in one slot and
+  /// removed (with a recorded reason) in another and a landing re-scored
+  /// with a recorded reason. In Thermal: a corrected timer, a flight
+  /// penalty, an over-flight deduction just past the target, an over-flight
+  /// of more than a minute and an out-of-bounds landing, both scoring zero,
+  /// plus a cumulative penalty applied in one slot and removed (with a
+  /// recorded reason) in another.
   static DemoFlight of({
     required core.DisciplineType discipline,
     required int contest,
@@ -39,6 +43,9 @@ class DemoFlight {
     final random = Random(contest * 10007 + round * 101 + index);
     if (discipline == core.DisciplineType.ales) {
       return _ales(random, round, index);
+    }
+    if (discipline == core.DisciplineType.f3j) {
+      return _f3j(random, round, index);
     }
     if (discipline == core.DisciplineType.thermalDuration) {
       return _thermal(random, round, index);
@@ -130,6 +137,47 @@ class DemoFlight {
         {...ordinary, 'cumulative_penalty': 0},
         mistaken: {...ordinary, 'cumulative_penalty': 50},
         mistakenReason: 'Penalty removed: the timer slip was a misread',
+      ),
+      _ => DemoFlight(ordinary),
+    };
+  }
+
+  /// The F3J flight for a slot. The time stays well under the 600 second
+  /// working time, and the landing selects its points straight off the
+  /// standard table, whose lowest entry is 30.
+  static DemoFlight _f3j(Random random, int round, int index) {
+    final landing = 50 - 5 * random.nextInt(5);
+    final ordinary = <String, Object?>{
+      'time_flown': 420 + random.nextInt(170),
+      'landing': 'points_$landing',
+    };
+    return switch ((round, index)) {
+      (1, 0) => DemoFlight(
+        {...ordinary, 'time_flown': 585},
+        mistaken: {...ordinary, 'time_flown': 358},
+      ),
+      (1, 1) => DemoFlight({...ordinary, 'flight_penalty': 20}),
+      // A late landing keeps the flight points, drops the landing bonus and
+      // takes the fixed 30 point penalty; the entry form leaves the landing
+      // unselected for it.
+      (2, 1) => DemoFlight({'time_flown': 595, 'late_landing': true}),
+      // An out-of-bounds flight is a forced zero and records no time or
+      // landing, as the entry form would.
+      (3, 0) => DemoFlight({'out_of_bounds': true}),
+      // A cumulative penalty applied to one slot, removed from another with a
+      // recorded reason. Both in round 3, slots the other cases do not take.
+      (3, 1) => DemoFlight({...ordinary, 'cumulative_penalty': 30}),
+      (3, 2) => DemoFlight(
+        {...ordinary, 'cumulative_penalty': 0},
+        mistaken: {...ordinary, 'cumulative_penalty': 50},
+        mistakenReason: 'Penalty removed: the timer slip was a misread',
+      ),
+      // A landing re-scored with a recorded reason, in round 4, a slot the
+      // other cases do not take.
+      (4, 1) => DemoFlight(
+        {...ordinary, 'landing': 'points_40'},
+        mistaken: {...ordinary, 'landing': 'points_30'},
+        mistakenReason: 'Landing re-scored: the glider touched down in the zone',
       ),
       _ => DemoFlight(ordinary),
     };

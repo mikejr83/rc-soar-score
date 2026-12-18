@@ -27,7 +27,7 @@ void _tests(Backend backend) {
   };
 
   test('builds a contest in every lifecycle state', () async {
-    expect(await seeder.seed(), 10);
+    expect(await seeder.seed(), 13);
 
     final contests = await contestsByName();
     expect(contests.values.map((c) => c.lifecycleState).toSet(), {
@@ -60,6 +60,22 @@ void _tests(Backend backend) {
     );
     expect(
       contests['Sawtooth ALES Classic']!.lifecycleState,
+      core.LifecycleState.configuring,
+    );
+    expect(
+      contests['Summer F3J Classic']!.lifecycleState,
+      core.LifecycleState.completed,
+    );
+    expect(
+      contests['High Plains F3J Sprint']!.lifecycleState,
+      core.LifecycleState.running,
+    );
+    expect(
+      contests['High Plains F3J Sprint']!.scoringAccess,
+      core.ScoringAccess.open,
+    );
+    expect(
+      contests['Sawtooth F3J Classic']!.lifecycleState,
       core.LifecycleState.configuring,
     );
   });
@@ -173,6 +189,10 @@ void _tests(Backend backend) {
     expect(configuring.rounds, isEmpty);
     expect(
       (await matrix.current(contests['Sawtooth ALES Classic']!.id)).rounds,
+      isEmpty,
+    );
+    expect(
+      (await matrix.current(contests['Sawtooth F3J Classic']!.id)).rounds,
       isEmpty,
     );
   });
