@@ -23,7 +23,8 @@ abstract final class DemoConfiguration {
             profile.profile.defaultOptions?['group_score_mode'] ??
             core.GroupScoreMode.normalized.json,
         'rounding_mode': core.RoundingMode.round.json,
-        'decimal_places': profile.profile.defaultOptions?['decimal_places'] ?? 1,
+        'decimal_places':
+            profile.profile.defaultOptions?['decimal_places'] ?? 1,
         'drop_after_rounds': <int>[],
         'tiebreaker_enabled': false,
         'classes_enabled': plan.classes,
