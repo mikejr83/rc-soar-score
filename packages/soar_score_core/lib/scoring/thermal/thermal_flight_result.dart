@@ -45,6 +45,10 @@ class ThermalFlightResult extends Equatable implements DurationFlightResult {
   @override
   bool get lateLanding => false;
 
+  /// Thermal has no late landing penalty.
+  @override
+  double get latePenalty => 0;
+
   /// Thermal has no launch height penalty.
   @override
   double get heightPenalty => 0;

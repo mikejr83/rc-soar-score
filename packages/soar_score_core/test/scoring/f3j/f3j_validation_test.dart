@@ -9,6 +9,11 @@ void main() {
       final registry = ScoringProfileRegistry([f3j]);
 
       expect(registry.resolve(DisciplineType.f3j, 1), same(f3j));
+      // The standard registry the services resolve through ships F3J too.
+      expect(
+        ScoringProfileRegistry.standard().resolve(DisciplineType.f3j, 1),
+        isA<F3jProfile>(),
+      );
     });
 
     test('has the F3J defaults', () {
@@ -27,6 +32,14 @@ void main() {
       expect(f3j.field('out_of_bounds')!.kind, ScoreFieldKind.statusFlag);
       expect(f3j.field('time_flown')!.kind, ScoreFieldKind.input);
       expect(f3j.field('raw_score')!.acceptedInSubmission, isFalse);
+    });
+
+    test('accepts the cumulative penalty as a whole-point field', () {
+      final field = f3j.field('cumulative_penalty')!;
+
+      expect(field.type, ScoreFieldType.int);
+      expect(field.min, 0);
+      expect(field.acceptedInSubmission, isTrue);
     });
   });
 
@@ -80,6 +93,23 @@ void main() {
         () => flight({'time_flown': 1}, landingBonus: -1),
         throwsArgumentError,
       );
+    });
+
+    test('a cumulative penalty of zero or more is accepted', () {
+      expect(
+        flight({'time_flown': 500, 'cumulative_penalty': 0}).rawScore,
+        500,
+      );
+      expect(
+        flight({'time_flown': 500, 'cumulative_penalty': 120}).rawScore,
+        500,
+      );
+    });
+
+    test('a negative cumulative penalty is rejected', () {
+      expect(issueCodes(() => flight({'cumulative_penalty': -1})), [
+        'out_of_range',
+      ]);
     });
   });
 }

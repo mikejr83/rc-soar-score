@@ -43,6 +43,11 @@ class F5jFlightResult extends Equatable implements DurationFlightResult {
   @override
   final double landingBonus;
 
+  /// An F5J late landing costs the landing bonus only, with no point
+  /// deduction.
+  @override
+  double get latePenalty => 0;
+
   /// Points deducted for launch height above the reference height.
   @override
   final double heightPenalty;

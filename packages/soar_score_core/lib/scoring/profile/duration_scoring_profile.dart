@@ -17,6 +17,10 @@ abstract interface class DurationFlightResult implements RecalcFlightResult {
   /// True when the pilot landed after the round ended.
   bool get lateLanding;
 
+  /// Points deducted because the pilot landed after the round ended;
+  /// 0 for the disciplines that have no late landing penalty.
+  double get latePenalty;
+
   /// Points deducted for a launch height above the reference height;
   /// 0 for the disciplines that have no launch height.
   double get heightPenalty;

@@ -5,6 +5,13 @@
 /// stale and is recomputed before it is shown as official.
 const String f5jCalculationVersion = 'f5j-4';
 
+/// The version of the F3J calculation logic, stamped on every stored result.
+///
+/// Bump it by hand whenever a change alters any F3J score, ranking or total
+/// for the same inputs. Every result stamped with an older value is then
+/// stale and is recomputed before it is shown as official.
+const String f3jCalculationVersion = 'f3j-1';
+
 /// The version of the ALES calculation logic, stamped on every stored result.
 ///
 /// Bump it by hand whenever a change alters any ALES score, ranking or total
