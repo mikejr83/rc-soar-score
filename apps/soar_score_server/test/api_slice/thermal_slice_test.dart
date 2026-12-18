@@ -394,7 +394,7 @@ void _tests(SliceBackend backend) {
     // The entry context names the rules version with the discipline's Dart
     // name, as 'f5j-1' does.
     expect(context['rules_version'], 'thermalDuration-1');
-    expect(context['allows_motor_restart'], isTrue);
+    expect(context['allows_motor_restart'], isFalse);
     final fields = (context['fields']! as List).cast<Map<String, Object?>>();
     final keys = {for (final f in fields) f['key']};
     expect(keys, {

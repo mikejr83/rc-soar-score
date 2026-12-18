@@ -79,8 +79,8 @@ class EntryFormHints {
     required this.timeDecimals,
   });
 
-  /// Whether a motor restart may be recorded; null when the discipline has
-  /// no motor-restart concept (the form always allows it).
+  /// Whether a motor restart may be recorded; null when the discipline
+  /// always allows one and has no mode to forbid it.
   final bool? motorRestartAllowed;
 
   /// The number of fractional digits the flight-time field accepts.

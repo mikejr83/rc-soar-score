@@ -236,7 +236,8 @@ class ThermalProfile extends DurationScoringProfile {
   EntryFormHints entryFormHints(Map<String, Object?> overrides) {
     final options = this.options(overrides);
     return EntryFormHints(
-      motorRestartAllowed: null,
+      // Thermal has no motor-restart concept, so the form never offers it.
+      motorRestartAllowed: false,
       timeDecimals: options.targetTime.timeDecimals,
     );
   }
