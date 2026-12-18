@@ -642,6 +642,27 @@ class MutationProcessor {
     final stored = s.stored;
     final base = s.m.baseRevision;
 
+    if (s.m.entityType == 'ReviewRequest') {
+      final refusal = _reviewRequestRefusal(
+        entity,
+        stored,
+        initialUploadHistory: s.initialUploadHistory,
+      );
+      if (refusal != null) {
+        return _log.reject(
+          s.tx,
+          s.ctx,
+          s.m,
+          SyncReasonCode.unsupportedOperation.code,
+          refusal,
+          currentRevision: stored?['revision'] as int?,
+        );
+      }
+      if (stored != null && isSameReviewSupersession(stored, entity)) {
+        return _acceptStored(s, stored);
+      }
+    }
+
     if (stored == null) {
       if (base != null) {
         return _log.reject(
@@ -766,6 +787,69 @@ class MutationProcessor {
 
   /// Whether [submitted] closes a review as the stored row already says (see
   /// [isSameReviewSupersession]).
+  static const _reviewDecisionFields = [
+    'state',
+    'decision_actor_id',
+    'decision_time',
+    'decision_message',
+    'resulting_attempt_id',
+  ];
+
+  static const _reviewLinkageFields = [
+    'contest_id',
+    'score_placeholder_id',
+    'requester_id',
+    'requester_kind',
+    'invitation_id',
+    'client_mutation_id',
+  ];
+
+  /// Why a synced [ReviewRequest] write is refused, or null when it may go on.
+  ///
+  /// Decisions (approve, reject) are made only by the hosted decision service,
+  /// which stores the resulting score in the same transaction. A synced write
+  /// may not make or change one. The one decision an installation does make is
+  /// closing an open review as superseded when its own move or correction
+  /// replaced the score. Who asked, and through which invitation, never
+  /// changes after the request is stored.
+  String? _reviewRequestRefusal(
+    Map<String, Object?> submitted,
+    Map<String, Object?>? stored, {
+    required bool initialUploadHistory,
+  }) {
+    // A contest's first upload carries its whole history, decisions the hosted
+    // service never made included (demo and imported contests).
+    if (initialUploadHistory) return null;
+    final state = submitted['state'];
+    if (stored == null) {
+      if (state != 'Submitted' ||
+          _reviewDecisionFields.skip(1).any((f) => submitted[f] != null)) {
+        return 'A review request is stored undecided; decisions are made '
+            'only through the hosted decision service.';
+      }
+      return null;
+    }
+    for (final field in _reviewLinkageFields) {
+      if (submitted[field] != stored[field]) {
+        return 'The $field of a stored review request never changes.';
+      }
+    }
+    final decisionChanged = _reviewDecisionFields.any(
+      (f) => submitted[f] != stored[f],
+    );
+    if (!decisionChanged) return null;
+    final closesOpenReview =
+        stored['state'] == 'Submitted' &&
+        state == 'Superseded' &&
+        submitted['decision_message'] != null &&
+        submitted['resulting_attempt_id'] == null;
+    if (closesOpenReview || isSameReviewSupersession(stored, submitted)) {
+      return null;
+    }
+    return 'Review decisions are made only through the hosted decision '
+        'service.';
+  }
+
   bool _isEquivalentSupersession(
     Map<String, Object?> submitted,
     Map<String, Object?> stored,
