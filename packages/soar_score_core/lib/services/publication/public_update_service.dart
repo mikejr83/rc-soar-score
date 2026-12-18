@@ -12,7 +12,6 @@ import '../../errors/contest_state_error.dart';
 import '../../models/contest/core_options.dart';
 import '../../models/contest/contest.dart';
 import '../../models/id.dart';
-import '../../models/shared/utc_timestamp.dart';
 import '../../models/publication/publication_projection.dart';
 import '../../models/sync/audit_event.dart';
 import '../../repositories/contest_busy_error.dart';
@@ -226,24 +225,33 @@ class PublicUpdateService {
     return result;
   }
 
-  /// The contest row a pending identity change left, with the live results
-  /// visibility: a hosted Hide or Show Results since is an immediate director
-  /// action that the next publish carries (#1206).
+  /// The live contest with the accepted descriptive fields of a pending
+  /// identity change (name, dates, venue) put on it from [snapshot]: the
+  /// lifecycle state and results visibility stay live, since a hosted Hide or
+  /// Show Results or the first score moving the contest to Running is newer
+  /// than the snapshot (#1206).
   Future<Contest> _acceptedIdentity(
     Id contestId,
     Map<String, Object?> snapshot,
   ) async {
-    final accepted = Contest.fromJson(snapshot);
     final live = await repository.contestRepository.findById(contestId);
-    if (live == null) return accepted;
+    if (live == null) return Contest.fromJson(snapshot);
     return Contest.fromJson({
-      ...snapshot,
-      'results_hidden_through_round': live.resultsHiddenThroughRound,
-      'results_hidden_at': live.resultsHiddenAt == null
-          ? null
-          : formatUtcTimestamp(live.resultsHiddenAt!),
+      ...live.toJson(),
+      for (final key in _descriptiveKeys) key: snapshot[key],
     });
   }
+
+  static const _descriptiveKeys = [
+    'name',
+    'start_date_time',
+    'end_date_time',
+    'timezone',
+    'host',
+    'city',
+    'state',
+    'country',
+  ];
 
   /// The contest as the public site shows it now: the live row with the
   /// published details put back, for a recovery of a change that is not to

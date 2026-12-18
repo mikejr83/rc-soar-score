@@ -1421,6 +1421,42 @@ void _tests(Backend backend) {
       expect(await hiddenThroughNow(), isNull);
     });
 
+    test('recovering an accepted title keeps the live lifecycle state '
+        '(#1206)', () async {
+      await open(core.PublicUpdateMode.automatic);
+      expect(
+        (await currentProjection()).contestIdentity['lifecycle_state'],
+        'Ready',
+      );
+      await renameOnClient('Title B');
+      failing.failures = 1;
+      await harness.exchange(scope, mutations: await harness.outbox(scope));
+      expect(await publicTitle(), isNot('Title B'));
+
+      // The first hosted official score moves the contest to Running.
+      await ScoresService(harness.serverRepository).enterOfficialScore(
+        contestId,
+        rounds[0].first,
+        clientMutationId: 'hosted-score-${_mutations++}',
+        baseScoreRevision: 0,
+        components: const {'time_flown': 500, 'launch_height': 200},
+        actorId: harness.account,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'hosted-score-meta-${_mutations++}',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 15),
+          actorId: harness.account,
+        ),
+      );
+      await ResultsService(harness.serverRepository).recalculate(contestId);
+      await PublicUpdateService(harness.serverRepository)
+          .recoverPending(contestId);
+
+      final shown = await currentProjection();
+      expect(shown.contestIdentity['name'], 'Title B');
+      expect(shown.contestIdentity['lifecycle_state'], 'Running');
+    });
+
     test('a sync whose changes are not public marks nothing (#1206)', () async {
       await open(core.PublicUpdateMode.automatic);
       final before = await projectionRevision();
