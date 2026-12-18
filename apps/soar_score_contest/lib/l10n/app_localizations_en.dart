@@ -12,6 +12,206 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get scoreLockMenuScore => 'Lock score';
+
+  @override
+  String get scoreUnlockMenuScore => 'Unlock score';
+
+  @override
+  String get scoreLockMenuGroup => 'Lock group';
+
+  @override
+  String get scoreUnlockMenuGroup => 'Unlock group';
+
+  @override
+  String get scoreLockMenuRound => 'Lock round';
+
+  @override
+  String get scoreUnlockMenuRound => 'Unlock round';
+
+  @override
+  String get scoreLockNoteAdmin => 'Administration locked: unlock it first';
+
+  @override
+  String get scoreLockNoteUnsavedRows =>
+      'Save or discard the unsaved rows first';
+
+  @override
+  String get scoreLockNoteUnsavedRow =>
+      'Save or discard this row\'s edits first';
+
+  @override
+  String get scoreLockToolbarHint =>
+      'Locks this group so nothing in it can change.';
+
+  @override
+  String scoreLockedScoresChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scores locked',
+      one: '1 score locked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scoreLockTitleScore(String pilot) {
+    return 'Lock $pilot\'s score?';
+  }
+
+  @override
+  String scoreUnlockTitleScore(String pilot) {
+    return 'Unlock $pilot\'s score?';
+  }
+
+  @override
+  String scoreLockTitleGroup(String group, int round) {
+    return 'Lock group $group of round $round?';
+  }
+
+  @override
+  String scoreUnlockTitleGroup(String group, int round) {
+    return 'Unlock group $group of round $round?';
+  }
+
+  @override
+  String scoreLockTitleRound(int round) {
+    return 'Lock round $round?';
+  }
+
+  @override
+  String scoreUnlockTitleRound(int round) {
+    return 'Unlock round $round?';
+  }
+
+  @override
+  String scoreLockBodyScore(int round, String group) {
+    return 'Until it is unlocked, nobody can enter, correct, move or review this score in round $round, group $group.';
+  }
+
+  @override
+  String scoreUnlockBodyScore(int round, String group) {
+    return 'Clears this score\'s own lock in round $round, group $group. Entry also depends on the group, the round and the contest: if one of them is locked or the contest is completed, entry stays closed.';
+  }
+
+  @override
+  String scoreLockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: 'Locks the $scores scores in this group.',
+      one: 'Locks the 1 score in this group.',
+    );
+    return '$_temp0 Until it is unlocked, nobody can enter, correct, move or review them.';
+  }
+
+  @override
+  String scoreUnlockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: 'Clears this group\'s own lock on its $scores scores.',
+      one: 'Clears this group\'s own lock on its 1 score.',
+    );
+    return '$_temp0 Scores locked on their own stay locked, and entry still depends on the round and the contest.';
+  }
+
+  @override
+  String scoreLockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups groups',
+      one: '1 group',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores scores',
+      one: '1 score',
+    );
+    return 'Locks $_temp0 and $_temp1 of this round. Until it is unlocked, nobody can enter, correct, move or review them.';
+  }
+
+  @override
+  String scoreUnlockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups groups',
+      one: '1 group',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores scores',
+      one: '1 score',
+    );
+    return 'Clears this round\'s lock on $_temp0 and $_temp1. Groups and scores locked on their own stay locked, and entry still depends on the contest.';
+  }
+
+  @override
+  String scoreLockAlready(String lock) {
+    String _temp0 = intl.Intl.selectLogic(lock, {
+      'lock': 'It is already locked.',
+      'other': 'It is already unlocked.',
+    });
+    return '$_temp0 Nothing changes.';
+  }
+
+  @override
+  String get scoreLockNoteLabel => 'Note (optional)';
+
+  @override
+  String get scoreLockNoteHelp => 'Only directors can see this note.';
+
+  @override
+  String get scoreLockConfirm => 'Lock';
+
+  @override
+  String get scoreUnlockConfirm => 'Unlock';
+
+  @override
+  String get scoreLockClose => 'Close';
+
+  @override
+  String get scoreLockRetry => 'Try again';
+
+  @override
+  String get scoreLockStale =>
+      'This changed while the dialog was open. The page now shows what is stored; try again.';
+
+  @override
+  String get scoreLockFailed => 'The lock could not be changed.';
+
+  @override
+  String get scoreLockFollowUpFailed =>
+      'Unlocked, but the results could not be brought up to date. Try again to finish.';
+
+  @override
+  String get scoreLockDoneScore => 'Score locked.';
+
+  @override
+  String get scoreUnlockDoneScore => 'Score unlocked.';
+
+  @override
+  String get scoreLockDoneGroup => 'Group locked.';
+
+  @override
+  String get scoreUnlockDoneGroup => 'Group unlocked.';
+
+  @override
+  String get scoreLockDoneRound => 'Round locked.';
+
+  @override
+  String get scoreUnlockDoneRound => 'Round unlocked.';
+
+  @override
+  String get scoreLockCoverageChanged =>
+      'What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.';
+
+  @override
   String get aboutHeading => 'About';
 
   @override
@@ -6159,6 +6359,120 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultsCardWhat => 'results hiding';
 
   @override
+  String get reviewAlreadyDecided =>
+      'This request was already decided another way. The list is refreshed.';
+
+  @override
+  String get reviewApprove => 'Approve';
+
+  @override
+  String get reviewApproveTooltip => 'Make the proposed score official.';
+
+  @override
+  String get reviewApproved =>
+      'Review approved. The proposed score is official.';
+
+  @override
+  String reviewBaseRevision(int base, int current) {
+    return 'Based on score version $base; the score is now at version $current.';
+  }
+
+  @override
+  String get reviewChipTooltip =>
+      'A review request is pending. Select to decide it.';
+
+  @override
+  String get reviewClose => 'Close request';
+
+  @override
+  String get reviewCloseTooltip =>
+      'Close the request without changing the score.';
+
+  @override
+  String get reviewClosedSnack => 'Review request closed.';
+
+  @override
+  String get reviewCurrentLabel => 'Score now';
+
+  @override
+  String get reviewDecisionMessageHelper =>
+      'The pilot reads it when you reject the request.';
+
+  @override
+  String get reviewDecisionMessageLabel =>
+      'Your message to the pilot (optional)';
+
+  @override
+  String reviewDialogTitle(String pilot) {
+    return 'Review request · $pilot';
+  }
+
+  @override
+  String reviewDialogWhere(int round, String group) {
+    return 'Round $round, $group';
+  }
+
+  @override
+  String get reviewLoadFailed => 'The review requests could not be read.';
+
+  @override
+  String get reviewLockedNote =>
+      'This score is locked. Unlock it to decide the request.';
+
+  @override
+  String get reviewMessageHeading => 'Message from the requester';
+
+  @override
+  String get reviewNeedsHostedService =>
+      'Review requests are decided on the hosted service. Connect to it and try again.';
+
+  @override
+  String get reviewNoCurrentScore => 'Nothing is official yet.';
+
+  @override
+  String get reviewNoLongerOpen =>
+      'That review request is no longer open. The list is refreshed.';
+
+  @override
+  String get reviewNowStale =>
+      'The score changed in the meantime. Close the request to keep the current score.';
+
+  @override
+  String get reviewProposedLabel => 'Proposed score';
+
+  @override
+  String get reviewPublicUpdatePending =>
+      'The public update failed and will be retried; public results may lag for a while.';
+
+  @override
+  String get reviewReject => 'Reject';
+
+  @override
+  String get reviewRejectTooltip =>
+      'Keep the current score and tell the pilot.';
+
+  @override
+  String get reviewRejected => 'Review rejected. The score stands.';
+
+  @override
+  String reviewRequestedByHelper(String time) {
+    return 'Requested by the pilot\'s helper · $time';
+  }
+
+  @override
+  String reviewRequestedByPilot(String time) {
+    return 'Requested by the pilot · $time';
+  }
+
+  @override
+  String get reviewRetiredNote =>
+      'This pilot has retired. The decision still applies to this flight.';
+
+  @override
+  String get reviewStaleNote =>
+      'The score changed after this request was made, so it can no longer be approved or rejected. Close the request to keep the current score.';
+
+  @override
   String get rolesBackToRoles => 'Back to roles';
 
   @override
@@ -7050,10 +7364,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scoreReviewChip => 'Review';
-
-  @override
-  String get scoreReviewTooltip =>
-      'A review request is pending. The review panel comes in a later release.';
 
   @override
   String get scoreRoundInProgress => 'Round in progress';

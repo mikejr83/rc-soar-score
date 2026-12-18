@@ -8,6 +8,7 @@ import 'package:soar_score_data/soar_score_data.dart';
 import 'package:soar_score_server/handler.dart';
 import 'package:test/test.dart';
 
+import 'gated_repository.dart';
 import 'slice_client.dart';
 
 const _contestId = '019c0000-0000-7000-8000-000000000030';
@@ -395,6 +396,9 @@ void _tests(SliceBackend backend) {
         scorePlaceholderId: placeholder.id,
         proposedComponents: {..._goodScore, 'time_flown': 560},
         requesterId: api.director,
+        requesterKind: core.ReviewRequesterKind.guestPilot,
+        invitationId: core.Id.create(),
+        clientMutationId: 'retry-1',
         baseScoreRevision: 1,
         requestedAt: DateTime.utc(2026, 10, 17, 15),
       ),
@@ -411,6 +415,9 @@ void _tests(SliceBackend backend) {
     expect(stored.decisionActorId, api.director);
     expect(stored.decisionMessage, core.supersededByOfficialSelectionReason);
     expect(stored.resultingAttemptId, isNull);
+    expect(stored.requesterKind, core.ReviewRequesterKind.guestPilot);
+    expect(stored.invitationId, review.invitationId);
+    expect(stored.clientMutationId, 'retry-1');
     expect(stored.proposedComponents['time_flown'], 560);
     expect(
       await repository.reviewRequestRepository.findOpenForScorePlaceholder(
@@ -751,6 +758,55 @@ void _tests(SliceBackend backend) {
         body: {'items': items},
       );
     }
+
+    test('reports a failed public update, and a repeat recovers it', () async {
+      // All three pilots, so the round is complete and the update publishes
+      // whatever the public update mode is.
+      final one = await submitAs(1);
+      final two = await submitAs(2);
+      final three = await submitAs(3);
+      final gated = GatedRepository(api.database);
+      api.useHandler(
+        createServerHandler(
+          api.database,
+          authMiddleware: fixedPrincipal(Principal(accountId: api.director)),
+          invitationSecret: _secret,
+          repository: gated,
+        ),
+      );
+      final contest = await api.expectOk('GET', '/contests/$_contestId');
+      await api.expectOk(
+        'POST',
+        '/contests/$_contestId/publication',
+        status: 201,
+        body: {
+          'client_mutation_id': 'publish-1',
+          'source_contest_revision': contest['revision'],
+        },
+      );
+      final items = [item(one), item(two), item(three)];
+
+      gated.failOnce(GatedOperation.publish);
+      final first = await promoteGroup(items);
+      expect(first.status, 200, reason: '${first.body}');
+      expect(first.body['public_update_warning'], isNotNull);
+      expect(
+        (await placeholderOf(1, 1)).state,
+        core.ScorePlaceholderState.official,
+        reason: 'the adoption stands',
+      );
+
+      final replay = await promoteGroup(items);
+      expect(replay.status, 200, reason: '${replay.body}');
+      expect(replay.body['public_update_warning'], isNull);
+    });
+
+    test('answers no public update warning when nothing failed', () async {
+      final one = await submitAs(1);
+      final response = await promoteGroup([item(one)]);
+      expect(response.body.containsKey('public_update_warning'), isTrue);
+      expect(response.body['public_update_warning'], isNull);
+    });
 
     test('adopts the named rows and leaves the others alone', () async {
       final one = await submitAs(1);

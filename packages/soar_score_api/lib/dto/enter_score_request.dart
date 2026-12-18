@@ -24,6 +24,7 @@ class EnterScoreRequest {
     required this.baseScoreRevision,
     required this.components,
     this.reason,
+    this.correctLocked = false,
   });
 
   factory EnterScoreRequest.fromJson(Map<String, dynamic> json) =>
@@ -33,6 +34,12 @@ class EnterScoreRequest {
   final int baseScoreRevision;
   final Map<String, Object?> components;
   final String? reason;
+
+  /// An authorised correction (ticket 151): enters through a locked score,
+  /// group or round, or in a completed contest, and leaves the locks in
+  /// place. A reason is then required; the contest's administration lock
+  /// still refuses.
+  final bool correctLocked;
 
   Map<String, dynamic> toJson() => _$EnterScoreRequestToJson(this);
 }

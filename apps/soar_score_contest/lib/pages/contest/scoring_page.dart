@@ -9,9 +9,11 @@ import '../../api_client_provider.dart';
 import '../../app_sync_provider.dart';
 import '../../l10n/app_localizations.dart';
 import '../../router.dart';
+import '../../services/scoring/director_review_controller.dart';
 import '../../services/scoring/pilot_history.dart';
 import '../../services/scoring/row_save.dart';
 import '../../services/scoring/score_check.dart';
+import '../../services/scoring/score_lock_target.dart';
 import '../../services/scoring/score_preview.dart';
 import '../../services/scoring/scoring_controller.dart';
 import '../../services/preferences/director_time.dart';
@@ -25,7 +27,9 @@ import '../../services/scoring/retire_impact.dart';
 import '../../widgets/scoring/group_name.dart';
 import '../../widgets/scoring/penalty_removal_dialog.dart';
 import '../../widgets/scoring/retire_pilot_dialog.dart';
+import '../../widgets/scoring/review_decision_dialog.dart';
 import '../../widgets/scoring/score_check_panel.dart';
+import '../../widgets/scoring/score_lock_dialog.dart';
 import '../../widgets/scoring/scoring_refresh_failed_banner.dart';
 import '../../widgets/scoring/re_flight_detail_dialog.dart';
 import '../../widgets/scoring/score_history_dialog.dart';
@@ -78,6 +82,7 @@ class ContestScoringPage extends StatefulWidget {
 class _ContestScoringPageState extends State<ContestScoringPage> {
   ScoringController? _controller;
   SubmissionReviewController? _submissions;
+  DirectorReviewController? _reviews;
   String? _focusRow;
   String? _focusField;
   final Map<String, Id> _discardIds = {};
@@ -121,6 +126,11 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     _submissions = SubmissionReviewController(client: client, contestId: id)
       ..addListener(_changed);
     unawaited(_submissions!.load());
+    // The open score review requests the director decides (#1173). Its own
+    // controller too: a failed read leaves the rows as they are.
+    _reviews = DirectorReviewController(client: client, contestId: id)
+      ..addListener(_changed);
+    unawaited(_reviews!.load());
     widget.guard?.attach(
       _confirmLeave,
       hasChanges: () => _moving || (_controller?.hasUnsaved ?? false),
@@ -167,6 +177,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     widget.guard?.detach(_confirmLeave);
     _controller?.dispose();
     _submissions?.dispose();
+    _reviews?.dispose();
     super.dispose();
   }
 
@@ -559,6 +570,84 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     );
   }
 
+  /// Opens the dialog in which the director decides the review request of
+  /// [row]. The list is read again first when it does not hold the request
+  /// yet (it may have been made since the page loaded).
+  Future<void> _openReview(ScoringRow row) async {
+    // One at a time: a second tap while the list is read, or while the dialog
+    // is up, would push a second dialog for a request the first decides.
+    if (_reviewOpen) return;
+    _reviewOpen = true;
+    try {
+      await _openReviewOnce(row);
+    } finally {
+      _reviewOpen = false;
+    }
+  }
+
+  bool _reviewOpen = false;
+
+  Future<void> _openReviewOnce(ScoringRow row) async {
+    final c = _controller;
+    final reviews = _reviews;
+    if (c == null || reviews == null || c.data == null) return;
+    var review = reviews.reviewFor(row.id);
+    if (review == null) {
+      await reviews.load();
+      review = reviews.reviewFor(row.id);
+    }
+    if (!mounted) return;
+    final words = AppLocalizations.of(context);
+    if (review == null) {
+      // Decided or closed meanwhile: the rows catch up with the service.
+      unawaited(c.refreshAfterSync());
+      _snack(
+        reviews.loadFailure == null
+            ? words.reviewNoLongerOpen
+            : words.reviewLoadFailed,
+      );
+      return;
+    }
+    final data = c.data!;
+    final round = data.roundByOrdinal(review.round);
+    final outcome = await showReviewDecisionDialog(
+      context,
+      controller: reviews,
+      review: review,
+      pilotName: row.pilot.name,
+      groupName: round == null
+          ? NextStepText.group(review.group)
+          : scoringGroupName(words, data, round, review.group),
+      landings: data.landings,
+      locked: row.isLocked,
+      retired: row.retired,
+    );
+    if (outcome == null || !mounted) return;
+    // The official score and the standings moved; the list too.
+    unawaited(reviews.load());
+    // Not a plain refresh: a row whose edits were typed over the score
+    // that was just replaced is marked stale for the director to resolve,
+    // instead of Save writing the old values back.
+    await c.refreshAfterSync();
+    if (!mounted) return;
+    final done = AppLocalizations.of(context);
+    final said = switch ((outcome.result, outcome.decision)) {
+      (ReviewDecisionStatus.notOpen, _) => done.reviewAlreadyDecided,
+      (_, ReviewDecisionOutcome.approve) => done.reviewApproved,
+      (_, ReviewDecisionOutcome.reject) => done.reviewRejected,
+      (_, ReviewDecisionOutcome.supersede) => done.reviewClosedSnack,
+    };
+    _snack(
+      outcome.publicUpdatePending
+          ? '$said ${done.reviewPublicUpdatePending}'
+          : said,
+    );
+  }
+
+  void _snack(String text) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
   Future<void> _showReFlightDetails(ScoringRow row) {
     final c = _controller!;
     final round = c.roundResults;
@@ -700,6 +789,36 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     }
   }
 
+  /// Asks, then locks or unlocks [target]; the confirmation names what it
+  /// covers and the controller reads the page again after it.
+  Future<void> _changeLock(ScoreLockTarget target) async {
+    final c = _controller!;
+    final round = c.currentRound;
+    final outcome = await showScoreLockDialog(
+      context,
+      controller: c,
+      target: target,
+      groupName: target.group == null || round == null
+          ? null
+          : scoringGroupName(
+              AppLocalizations.of(context),
+              c.data!,
+              round,
+              target.group!,
+            ),
+    );
+    if (outcome == null || !mounted) return;
+    final words = AppLocalizations.of(context);
+    _say(switch ((outcome.scope, outcome.lock)) {
+      (LockScope.score, true) => words.scoreLockDoneScore,
+      (LockScope.score, false) => words.scoreUnlockDoneScore,
+      (LockScope.group, true) => words.scoreLockDoneGroup,
+      (LockScope.group, false) => words.scoreUnlockDoneGroup,
+      (LockScope.round, true) => words.scoreLockDoneRound,
+      (LockScope.round, false) => words.scoreUnlockDoneRound,
+    });
+  }
+
   Future<void> _showGroupHistory() {
     final c = _controller!;
     final words = AppLocalizations.of(context);
@@ -774,6 +893,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     onSynced: () {
       unawaited(_controller?.refreshAfterSync());
       unawaited(_submissions?.load());
+      unawaited(_reviews?.load());
     },
     child: _scaffold(context),
   );
@@ -834,6 +954,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
                     onGroupHistory: _showGroupHistory,
                     onReFlyGroup: _reFlyGroup,
                     onCancelReFlight: _cancelReFlight,
+                    onLock: _changeLock,
                   ),
                   ScoringContextStrip(controller: c),
                   if (_submissions case final submissions?)
@@ -866,6 +987,18 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
                         TextButton(
                           onPressed: c.refresh,
                           child: Text(words.scoreRefresh),
+                        ),
+                      ],
+                    ),
+                  if (c.publicUpdateWarning != null)
+                    MaterialBanner(
+                      key: const ValueKey('scoring-public-update-warning'),
+                      content: Text(words.reviewPublicUpdatePending),
+                      leading: const Icon(Icons.warning_amber),
+                      actions: [
+                        TextButton(
+                          onPressed: c.dismissPublicUpdateWarning,
+                          child: Text(words.commonClose),
                         ),
                       ],
                     ),
@@ -1000,6 +1133,13 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
       findings: c.check?.of(row.id.value).toList() ?? const [],
       theirs: save.kind == RowSaveKind.stale ? c.theirsOf(row.id) : null,
       retireBlocked: c.retireBlocked,
+      lockBlocked: switch (c.scoreLockBlocked(row)) {
+        null => null,
+        LockBlock.administrationLocked => AppLocalizations.of(
+          context,
+        ).scoreLockNoteAdmin,
+        _ => AppLocalizations.of(context).scoreLockNoteUnsavedRow,
+      },
       reFlyBlocked: data.reFlyRowBlock(
         data.roundByOrdinal(c.round)!,
         c.group,
@@ -1041,11 +1181,15 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
         onHistory: () => _showHistory(row),
         onDiscard: () => _discardScore(row),
         onRetire: () => _retire(row),
+        onLock: c.scoreLockTarget(row) == null
+            ? null
+            : () => _changeLock(c.scoreLockTarget(row)!),
         onReinstate: () => _reinstate(row),
         onSelectReFlight: () => _selectReFlight(row),
         onReFlightDetails: row.reFlight == null
             ? null
             : () => _showReFlightDetails(row),
+        onOpenReview: row.hasOpenReview ? () => _openReview(row) : null,
       ),
     );
   }

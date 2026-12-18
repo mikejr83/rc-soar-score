@@ -31,6 +31,8 @@ class WorkspaceServer {
     CurrentMatrix? matrix,
     this.scores,
     this.scoresStatus = 200,
+    this.reviews = const [],
+    this.reviewsStatus = 200,
   }) : contest = _contest(state, lock, access),
        inner = MatrixServer(configuration: configuration, matrix: matrix);
 
@@ -38,6 +40,10 @@ class WorkspaceServer {
   final MatrixServer inner;
   ContestScores? scores;
   int scoresStatus;
+
+  /// The open review requests `GET /contests/{id}/reviews` answers.
+  List<Map<String, Object?>> reviews;
+  int reviewsStatus;
 
   /// When not 404, reading the publication fails with this status.
   int publicationStatus = 404;
@@ -114,6 +120,10 @@ class WorkspaceServer {
   /// When set, the next action is answered with this status and message.
   int? rejectNext;
   String rejectMessage = 'The contest changed.';
+
+  /// When set, every successful action carries it as `public_update_warning`,
+  /// like a server whose public update after the action failed.
+  String? actionPublicUpdateWarning;
 
   /// When set, actions wait for it, so a test can look at the card while one
   /// runs.
@@ -290,6 +300,11 @@ class WorkspaceServer {
           ? _json(current)
           : _coded(publicationStatus, publicationReadCode);
     }
+    if (request.method == 'GET' && path.endsWith('/reviews')) {
+      return reviewsStatus == 200
+          ? _json({'contest_id': matrixContestId, 'reviews': reviews})
+          : _error(reviewsStatus, 'Reviews failed.');
+    }
     if (path.endsWith('/contests/$matrixContestId')) {
       contestReads++;
       if (contestStatus != 200) {
@@ -459,7 +474,10 @@ class WorkspaceServer {
     final json = next.toJson();
     json['revision'] = contest.revision + 1;
     contest = Contest.fromJson(json);
-    return _json(contest.toJson());
+    return _json({
+      ...contest.toJson(),
+      'public_update_warning': ?actionPublicUpdateWarning,
+    });
   }
 }
 

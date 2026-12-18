@@ -5,6 +5,7 @@ import 'demo_configuration.dart';
 import 'demo_contest_plan.dart';
 import 'demo_ids.dart';
 import 'demo_pending_seeder.dart';
+import 'demo_review_seeder.dart';
 import 'demo_pilot.dart';
 import 'demo_re_flight_seeder.dart';
 import 'demo_score_seeder.dart';
@@ -265,17 +266,23 @@ class DemoDataSeeder {
       core.LifecycleState.completed => core.ContestAction.complete,
       _ => null,
     };
-    if (action == null) {
-      return;
+    if (action != null) {
+      final stored = await _repository.contestRepository.findById(
+        DemoIds.contest(plan.number),
+      );
+      await services.ContestsService(_repository, clock: _clock).applyAction(
+        stored!.id,
+        action,
+        baseRevision: stored.revision,
+        metadata: _metadata(),
+      );
     }
-    final stored = await _repository.contestRepository.findById(
-      DemoIds.contest(plan.number),
-    );
-    await services.ContestsService(_repository, clock: _clock).applyAction(
-      stored!.id,
-      action,
-      baseRevision: stored.revision,
-      metadata: _metadata(),
-    );
+    // Decisions need a contest that accepts scores, so they come last.
+    await DemoReviewSeeder(
+      _repository,
+      actorId: _localAccountId,
+      metadata: _metadata,
+      clock: _clock,
+    ).add(plan);
   }
 }

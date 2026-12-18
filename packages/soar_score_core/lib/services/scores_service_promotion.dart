@@ -307,58 +307,19 @@ extension PromoteSubmissionService on ScoresService {
     required DateTime now,
     required Id sourceAttemptId,
     required Id officialScoreId,
-  }) async {
-    final superseded = <ReviewRequest>[];
-    final audits = <AuditEvent>[];
-    for (final review
-        in await repository.reviewRequestRepository.listForScorePlaceholder(
-          placeholder.id,
-        )) {
-      if (!review.isOpen) continue;
-      superseded.add(
-        ReviewRequest(
-          id: review.id,
-          contestId: review.contestId,
-          scorePlaceholderId: review.scorePlaceholderId,
-          proposedComponents: review.proposedComponents,
-          participantMessage: review.participantMessage,
-          requesterId: review.requesterId,
-          baseScoreRevision: review.baseScoreRevision,
-          requestedAt: review.requestedAt,
-          state: ReviewRequestState.superseded,
-          decisionActorId: actorId,
-          decisionTime: now,
-          decisionMessage: supersededByOfficialSelectionReason,
-          revision: review.revision,
-        ),
-      );
-      audits.add(
-        AuditEvent(
-          id: _newId(),
-          entityType: review.entityType,
-          entityId: review.id,
-          contestId: placeholder.contestId,
-          action: AuditAction.scoreReview,
-          actorId: actorId,
-          authority: Authority.director,
-          installationId: metadata.sourceInstallationId,
-          device: metadata.sourceDevice,
-          baseRevision: review.revision,
-          resultingRevision: review.revision + 1,
-          serverTimestamp: now,
-          clientTimestamp: metadata.clientTime,
-          reason: jsonEncode({
-            'v': 1,
-            'code': supersededByOfficialSelectionReason,
-            'source_attempt_id': sourceAttemptId.value,
-            'official_score_id': officialScoreId.value,
-          }),
-          outcome: AuditOutcome.success,
-        ),
-      );
-    }
-    return (superseded: superseded, audits: audits);
-  }
+  }) => supersedeOpenReviews(
+    repository,
+    placeholder,
+    actorId: actorId,
+    metadata: metadata,
+    now: now,
+    newId: _newId,
+    code: supersededByOfficialSelectionReason,
+    detail: {
+      'source_attempt_id': sourceAttemptId.value,
+      'official_score_id': officialScoreId.value,
+    },
+  );
 
   /// A director's confirmation of an automatically accepted score: the
   /// request names the submission the contest already made official. Review
@@ -408,7 +369,11 @@ extension PromoteSubmissionService on ScoresService {
       contestId: current.contestId,
       contestParticipationId: current.contestParticipationId,
       assignmentId: current.assignmentId,
-      state: current.state,
+      // Closing an open review (the slot was held `InReview`) returns the
+      // slot to the official state its accepted score stands in.
+      state: current.state == ScorePlaceholderState.inReview
+          ? ScorePlaceholderState.official
+          : current.state,
       scoreRevision: current.scoreRevision,
       currentAttemptId: current.currentAttemptId,
       lockedBy: current.lockedBy,
@@ -785,6 +750,7 @@ class GroupPromotionResult extends Equatable {
     required this.outcomes,
     required this.notRequested,
     this.recalculationWarning,
+    this.publicUpdateWarning,
   });
 
   factory GroupPromotionResult.fromJson(Map<String, Object?> json) =>
@@ -798,6 +764,7 @@ class GroupPromotionResult extends Equatable {
             Id.parse(id! as String),
         ],
         recalculationWarning: json['recalculation_warning'] as String?,
+        publicUpdateWarning: json['public_update_warning'] as String?,
       );
 
   /// One outcome per requested slot, in request order.
@@ -809,20 +776,40 @@ class GroupPromotionResult extends Equatable {
   /// Set by the caller when the recalculation after the adoptions failed.
   final String? recalculationWarning;
 
+  /// Set by the caller when the public update after the adoptions failed: the
+  /// adoptions stand and the update stays pending (#1187).
+  final String? publicUpdateWarning;
+
   GroupPromotionResult withWarning(String? warning) => GroupPromotionResult(
     outcomes: outcomes,
     notRequested: notRequested,
     recalculationWarning: warning,
+    publicUpdateWarning: publicUpdateWarning,
   );
+
+  /// This result with [publicUpdateWarning] set.
+  GroupPromotionResult withPublicUpdateWarning(String? warning) =>
+      GroupPromotionResult(
+        outcomes: outcomes,
+        notRequested: notRequested,
+        recalculationWarning: recalculationWarning,
+        publicUpdateWarning: warning,
+      );
 
   Map<String, Object?> toJson() => {
     'outcomes': [for (final outcome in outcomes) outcome.toJson()],
     'not_requested': [for (final id in notRequested) id.value],
     'recalculation_warning': recalculationWarning,
+    'public_update_warning': publicUpdateWarning,
   };
 
   @override
-  List<Object?> get props => [outcomes, notRequested, recalculationWarning];
+  List<Object?> get props => [
+    outcomes,
+    notRequested,
+    recalculationWarning,
+    publicUpdateWarning,
+  ];
 }
 
 /// Director adoption of the submissions of one group.

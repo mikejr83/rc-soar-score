@@ -4,6 +4,7 @@ import '../sync/contest_gate.dart';
 import 'audit_event_repository.dart';
 import 'drift_repository.dart';
 import 'latest_timestamps.dart';
+import 'publication_pending_store.dart';
 
 /// Official scores in the database; append-only.
 class OfficialScoreRepository extends DriftRepository
@@ -12,6 +13,7 @@ class OfficialScoreRepository extends DriftRepository
 
   late final _audits = AuditEventRepository(db, stores: stores);
   late final _store = store<core.OfficialScore>('OfficialScore');
+  late final _pending = PublicationPendingStore(db);
 
   @override
   Future<core.OfficialScore?> findById(core.Id id) => _store.find(id);
@@ -130,6 +132,10 @@ class OfficialScoreRepository extends DriftRepository
         placeholder,
         metadata: grouped.forPart(placeholder.id.value),
       );
+      // The public results are behind from this commit on (#1187).
+      if (!promotion.confirmsExisting) {
+        await _pending.markForPlaceholder(placeholder.id, score.setAt);
+      }
       final reviews = <core.ReviewRequest>[
         for (final review in promotion.supersededReviews)
           await context.save(
@@ -219,21 +225,38 @@ class OfficialScoreRepository extends DriftRepository
         'the score is revision ${score.scoreRevision}',
       );
     }
+    for (final review in entry.supersededReviews) {
+      if (review.scorePlaceholderId != placeholder.id) {
+        throw ArgumentError('a superseded review is not the slot\'s');
+      }
+    }
   }
 
   Future<core.RecordedScore> _storeEntry(
     core.WriteContext context,
     core.RecordedScore entry,
-    core.MutationMetadata metadata,
+    core.MutationMetadata given,
   ) async {
     final score = entry.officialScore;
     final placeholder = entry.placeholder;
+    // An entry is one aggregate (attempt, official score, placeholder and any
+    // review it closes), also when it closes none: the service takes the
+    // records of an aggregate together under the contest gate, so a review
+    // opened on the replaced score cannot slip in between them, and a pull
+    // never returns the score with its review still open.
+    final metadata = given.aggregateId != null
+        ? given
+        : given.inAggregate(core.Id.create());
     await context.append(entry.attempt, metadata: metadata);
     await context.append(score, metadata: metadata.forPart(score.id.value));
     final saved = await context.save(
       placeholder,
       metadata: metadata.forPart(placeholder.id.value),
     );
+    // The public results are behind from this commit on (#1187): the marker
+    // is written with the score, so a request that fails after its commit
+    // cannot lose it.
+    await _pending.markForPlaceholder(placeholder.id, score.setAt);
     final contest = entry.contest;
     final savedContest = contest == null
         ? null
@@ -241,14 +264,23 @@ class OfficialScoreRepository extends DriftRepository
             contest,
             metadata: metadata.forPart(contest.id.value),
           );
+    final reviews = <core.ReviewRequest>[
+      for (final review in entry.supersededReviews)
+        await context.save(review, metadata: metadata.forPart(review.id.value)),
+    ];
     final audit = entry.audit;
     if (audit != null) await _audits.append(audit);
+    for (final reviewAudit in entry.reviewAudits) {
+      await _audits.append(reviewAudit);
+    }
     return core.RecordedScore(
       attempt: entry.attempt,
       officialScore: score,
       placeholder: saved,
       contest: savedContest,
       audit: audit,
+      supersededReviews: reviews,
+      reviewAudits: entry.reviewAudits,
     );
   }
 }

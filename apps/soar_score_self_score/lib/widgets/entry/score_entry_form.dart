@@ -19,6 +19,7 @@ import '../../services/score_components.dart';
 import '../../session/guest_session_scope.dart';
 import '../../session/score_draft_store.dart';
 import '../landing_control.dart';
+import '../review/review_section.dart';
 import '../status_chip.dart';
 import 'entry_number_field.dart';
 import 'entry_toggle_row.dart';
@@ -754,6 +755,13 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
             ),
           ),
         ),
+        if (_submitted)
+          ReviewSection(
+            contestId: widget.contestId,
+            pilotId: widget.pilotId,
+            round: widget.data.round,
+            flight: widget.data.flight,
+          ),
         if (!_submitted) ...[
           const SizedBox(height: 16),
           FilledButton(

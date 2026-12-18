@@ -8,6 +8,7 @@ import 'package:soar_score_core/soar_score_core.dart';
 import 'pilot_history.dart';
 import 'row_save.dart';
 import 'score_check.dart';
+import 'score_lock_target.dart';
 import 'score_row_draft.dart';
 import 'scoring_page_data.dart';
 import 'scoring_row.dart';
@@ -70,6 +71,57 @@ class ScoringController extends ChangeNotifier {
 
   /// The notice from the last save that the results are not up to date.
   String? recalculationWarning;
+
+  /// Set when the last write was stored but the update of the public results
+  /// after it failed and stays pending on the service (#1187, #1194). The
+  /// next write that does not carry the warning clears it.
+  String? publicUpdateWarning;
+
+  int _writeTickets = 0;
+  final Set<int> _openWrites = {};
+  final Set<int> _overlappedWrites = {};
+
+  /// Registers a write that is about to be sent. Answers can arrive in another
+  /// order than the service published in, and the notice describes the whole
+  /// contest, so a write that overlapped another one can raise the notice but
+  /// never clear it ([_applyPublicWarning]).
+  int _beginWrite() {
+    final ticket = ++_writeTickets;
+    if (_openWrites.isNotEmpty) {
+      _overlappedWrites
+        ..addAll(_openWrites)
+        ..add(ticket);
+    }
+    _openWrites.add(ticket);
+    return ticket;
+  }
+
+  /// Awaits the answer of the write [ticket] and ends its time in flight.
+  Future<T> _tracked<T>(int ticket, Future<T> answer) async {
+    try {
+      return await answer;
+    } on Object {
+      _overlappedWrites.remove(ticket);
+      rethrow;
+    } finally {
+      _openWrites.remove(ticket);
+    }
+  }
+
+  /// Sets the notice from the answer of the write [ticket]: a warning always
+  /// shows; no warning clears it only when no other write was in flight with
+  /// this one, since a write answered later may have published last and failed.
+  void _applyPublicWarning(int ticket, String? warning) {
+    final overlapped = _overlappedWrites.remove(ticket);
+    if (warning != null || !overlapped) publicUpdateWarning = warning;
+  }
+
+  /// Hides the public update notice.
+  void dismissPublicUpdateWarning() {
+    if (publicUpdateWarning == null) return;
+    publicUpdateWarning = null;
+    notifyListeners();
+  }
 
   bool _disposed = false;
 
@@ -537,19 +589,24 @@ class ScoringController extends ChangeNotifier {
       () => Id.create().value,
     );
     try {
-      final result = await client.enterScore(
-        contestId,
-        row.id,
-        EnterScoreRequest(
-          clientMutationId: mutationId,
-          baseScoreRevision: row.baseRevision,
-          components: draft.components,
-          reason: effectiveReason,
+      final ticket = _beginWrite();
+      final result = await _tracked(
+        ticket,
+        client.enterScore(
+          contestId,
+          row.id,
+          EnterScoreRequest(
+            clientMutationId: mutationId,
+            baseScoreRevision: row.baseRevision,
+            components: draft.components,
+            reason: effectiveReason,
+          ),
         ),
       );
       _mutationIds.remove(row.id);
       _applySaved(row, result);
       recalculationWarning = result.recalculationWarning;
+      _applyPublicWarning(ticket, result.publicUpdateWarning);
       notifyListeners();
       await _loadResults();
       notifyListeners();
@@ -680,9 +737,10 @@ class ScoringController extends ChangeNotifier {
     notifyListeners();
     var saved = 0;
     try {
-      final answer = await client.enterScores(
-        contestId,
-        EnterScoresRequest(entries: entries),
+      final ticket = _beginWrite();
+      final answer = await _tracked(
+        ticket,
+        client.enterScores(contestId, EnterScoresRequest(entries: entries)),
       );
       if (answer.results.length != batch.length) {
         throw StateError(
@@ -715,7 +773,10 @@ class ScoringController extends ChangeNotifier {
           );
         }
       }
-      if (saved > 0) recalculationWarning = answer.recalculationWarning;
+      if (saved > 0) {
+        recalculationWarning = answer.recalculationWarning;
+        _applyPublicWarning(ticket, answer.publicUpdateWarning);
+      }
       if (stale.isNotEmpty) await _markStale(stale);
     } on ApiHttpError catch (error) {
       if (error.statusCode == 404 || error.statusCode == 405) {
@@ -1034,12 +1095,16 @@ class ScoringController extends ChangeNotifier {
     notifyListeners();
     final readsBefore = _syncReads;
     try {
-      final promoted = await client.promoteScore(
-        contestId,
-        row.id,
-        PromoteScoreRequest(
-          sourceAttemptId: attemptId,
-          expectedScoreRevision: row.baseRevision,
+      final ticket = _beginWrite();
+      final promoted = await _tracked(
+        ticket,
+        client.promoteScore(
+          contestId,
+          row.id,
+          PromoteScoreRequest(
+            sourceAttemptId: attemptId,
+            expectedScoreRevision: row.baseRevision,
+          ),
         ),
       );
       final adopted = promoted.adopted;
@@ -1054,6 +1119,7 @@ class ScoringController extends ChangeNotifier {
       }
       _applySaved(row, adopted.entry, authority: _sourceOf(row));
       recalculationWarning = adopted.entry.recalculationWarning;
+      _applyPublicWarning(ticket, adopted.entry.publicUpdateWarning);
       notifyListeners();
       await _loadResults();
       notifyListeners();
@@ -1201,19 +1267,23 @@ class ScoringController extends ChangeNotifier {
         min(from + PromoteGroupRequest.maxItems, batch.length),
       );
       try {
-        final answer = await client.promoteGroup(
-          contestId,
-          current.id,
-          group,
-          PromoteGroupRequest(
-            items: [
-              for (final row in chunk)
-                PromoteGroupItem(
-                  assignmentId: row.id.value,
-                  sourceAttemptId: row.slot!.pendingAttempt!.id.value,
-                  expectedScoreRevision: row.baseRevision,
-                ),
-            ],
+        final ticket = _beginWrite();
+        final answer = await _tracked(
+          ticket,
+          client.promoteGroup(
+            contestId,
+            current.id,
+            group,
+            PromoteGroupRequest(
+              items: [
+                for (final row in chunk)
+                  PromoteGroupItem(
+                    assignmentId: row.id.value,
+                    sourceAttemptId: row.slot!.pendingAttempt!.id.value,
+                    expectedScoreRevision: row.baseRevision,
+                  ),
+              ],
+            ),
           ),
         );
         final byId = {for (final o in answer.outcomes) o.assignmentId: o};
@@ -1258,6 +1328,14 @@ class ScoringController extends ChangeNotifier {
         }
         if (answer.recalculationWarning != null) {
           recalculationWarning = answer.recalculationWarning;
+        }
+        // The service publishes only when the request adopted or replayed a
+        // row, so only such a chunk's answer says whether the public results
+        // are behind: a later publish recovers the rounds an earlier one left
+        // pending, while a chunk that refused every row says nothing and keeps
+        // the notice already shown.
+        if (answer.outcomes.any((o) => o.promotion != null)) {
+          _applyPublicWarning(ticket, answer.publicUpdateWarning);
         }
       } on Object catch (error) {
         final unreachable =
@@ -1542,6 +1620,113 @@ class ScoringController extends ChangeNotifier {
       'Administration locked: unlock to change retirement',
     _ => null,
   };
+
+  // Locks (ticket 151).
+
+  /// Why locks cannot be changed now, or null. The service refuses every lock
+  /// change while the contest's administration lock is on.
+  LockBlock? get lockBlocked => data?.contest.adminLock == AdminLock.locked
+      ? LockBlock.administrationLocked
+      : null;
+
+  /// Why the group in view cannot be locked or unlocked, or null. Unsaved
+  /// input would be refused as locked once the group is, so it is saved or
+  /// discarded first.
+  LockBlock? get groupLockBlocked =>
+      lockBlocked ?? (unsavedCount > 0 ? LockBlock.unsavedRows : null);
+
+  /// Why the round in view cannot be locked or unlocked, or null: typed input
+  /// that is not saved in any group of the round.
+  LockBlock? get roundLockBlocked {
+    final blocked = lockBlocked;
+    if (blocked != null) return blocked;
+    final loaded = data;
+    final current = currentRound;
+    if (loaded == null || current == null) return null;
+    for (final number in loaded.groupNumbers(current)) {
+      if (loaded.rowsOf(current, number).any(hasUnsavedInput)) {
+        return LockBlock.unsavedRows;
+      }
+    }
+    return null;
+  }
+
+  /// Why [row]'s score cannot be locked or unlocked, or null.
+  LockBlock? scoreLockBlocked(ScoringRow row) =>
+      lockBlocked ?? (hasUnsavedInput(row) ? LockBlock.unsavedRow : null);
+
+  /// The group in view as a lock target, or null before the data is read.
+  ScoreLockTarget? get groupLockTarget {
+    final round = currentRound;
+    final stored = round == null ? null : data!.groupOf(round, group);
+    if (round == null || stored == null) return null;
+    return ScoreLockTarget(
+      scope: LockScope.group,
+      isLocked: stored.isLocked,
+      round: round.ordinal,
+      roundId: round.id,
+      group: group,
+    );
+  }
+
+  /// The round in view as a lock target, or null before the data is read.
+  ScoreLockTarget? get roundLockTarget {
+    final round = currentRound;
+    if (round == null) return null;
+    return ScoreLockTarget(
+      scope: LockScope.round,
+      isLocked: round.status == RoundStatus.locked,
+      round: round.ordinal,
+      roundId: round.id,
+    );
+  }
+
+  /// [row]'s own score as a lock target, or null for a flight with no score
+  /// slot.
+  ScoreLockTarget? scoreLockTarget(ScoringRow row) {
+    final round = currentRound;
+    final slot = row.slot;
+    if (round == null || slot == null) return null;
+    return ScoreLockTarget(
+      scope: LockScope.score,
+      isLocked: slot.placeholder.isLocked,
+      round: round.ordinal,
+      roundId: round.id,
+      group: row.assignment.group,
+      assignmentId: row.assignment.id,
+      pilot: row.pilot.name,
+    );
+  }
+
+  /// Asks what [target] would change, storing nothing: the counts the
+  /// confirmation names and the revision to send back.
+  Future<LockOutcome> previewLock(ScoreLockTarget target) =>
+      client.changeLock(contestId, target.request(dryRun: true));
+
+  /// Locks or unlocks [target] and reads the scores again, so the rows,
+  /// strip and menus show it. [expectedRevision] is the revision a
+  /// [previewLock] read, [expectedCoverage] the coverage it showed. A refusal is thrown as it came; the page is read
+  /// again either way, because a refusal such as a stale revision means
+  /// something else changed the target.
+  Future<LockOutcome> changeLock(
+    ScoreLockTarget target, {
+    String? reason,
+    int? expectedRevision,
+    String? expectedCoverage,
+  }) async {
+    try {
+      return await client.changeLock(
+        contestId,
+        target.request(
+          reason: reason,
+          expectedRevision: expectedRevision,
+          expectedCoverage: expectedCoverage,
+        ),
+      );
+    } finally {
+      await refreshAfterSync();
+    }
+  }
 
   ContestParticipation? _participation(Id id) {
     for (final p

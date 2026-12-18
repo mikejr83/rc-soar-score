@@ -25,6 +25,7 @@ class DemoContestPlan {
     this.partialSlots = 0,
     this.pendingSlots = 0,
     this.reviewedSlots = 0,
+    this.decidedReviews = 0,
     this.configured = true,
     this.reFlights = const [],
   });
@@ -76,6 +77,10 @@ class DemoContestPlan {
   /// have an open review request.
   final int pendingSlots;
   final int reviewedSlots;
+
+  /// Reviews of official scores in the first round that the director has
+  /// decided: the first approved, the second rejected, and so on.
+  final int decidedReviews;
 
   /// Whether the contest gets a configuration.
   final bool configured;
@@ -148,6 +153,7 @@ class DemoContestPlan {
       partialSlots: 5,
       pendingSlots: 4,
       reviewedSlots: 1,
+      decidedReviews: 2,
       reFlights: [
         // Round 5 is still being flown: its last group has not flown, which
         // is where a pilot of the first group can be moved to.

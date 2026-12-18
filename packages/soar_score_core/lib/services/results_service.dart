@@ -237,7 +237,16 @@ class ResultsService {
   /// A contest with no matrix yet, or no scores, ends with no results.
   /// Throws a [ContestStateError] when the contest has no configuration or
   /// is not a supported discipline.
-  Future<ContestResults> recalculate(Id contestId) async {
+  ///
+  /// The calculation reads the official scores and writes the results under
+  /// the contest's score gate, so a slower calculation that read older scores
+  /// can never replace the results of a newer one (a score written meanwhile
+  /// waits for it, and the next recalculation sees it).
+  Future<ContestResults> recalculate(Id contestId) => repository
+      .officialScoreRepository
+      .withContestGate(contestId, () => _recalculate(contestId));
+
+  Future<ContestResults> _recalculate(Id contestId) async {
     final contest = await _requireContest(contestId);
     final revision = await repository.contestConfigurationRevisionRepository
         .latestForContest(contestId);

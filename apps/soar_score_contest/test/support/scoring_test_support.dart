@@ -110,8 +110,62 @@ class ScoringServer {
   bool failWaitingRead = false;
   bool failConflictsRead = false;
 
+  /// What the review routes answer (#1173). Left null, they answer 409
+  /// `backend_only` like an installation's own service.
+  List<DirectorReviewDto>? openReviews;
+
+  /// The decision bodies received, by review id.
+  final reviewDecisions = <Map<String, dynamic>>[];
+
+  /// Answers a decision with this status and [reviewDecisionCode].
+  int reviewDecisionStatus = 201;
+
+  /// When set, a decision waits for this before it is answered.
+  Completer<void>? holdReviewDecision;
+
+  /// When set, the next review list read waits for this before it is answered.
+  Completer<void>? holdReviewList;
+
+  /// Sent as `public_update_warning` with a successful decision.
+  String? reviewPublicUpdateWarning;
+
+  /// The `public_update_warning` the group promotion answers with.
+  String? groupPromotePublicUpdateWarning;
+
+  /// The `public_update_warning` a single Mark official answers with.
+  String? singlePromotePublicUpdateWarning;
+
+  /// Holds the next promote request (single or group) until completed; the
+  /// ones after it are not held.
+  Completer<void>? holdNextPromote;
+  String reviewDecisionCode = 'internal_error';
+
   /// Slots whose score is locked on its own.
   final Set<Id> lockedScores = {};
+
+  /// The bodies of the lock requests received (dry runs too).
+  final lockRequests = <Map<String, dynamic>>[];
+
+  /// Answers a lock request with this status and [lockCode].
+  int lockStatus = 200;
+  String lockCode = 'contest_locked';
+
+  /// Holds the next lock request that is not a dry run until completed.
+  Completer<void>? holdLock;
+
+  /// Refuses the next lock request that is not a dry run as
+  /// `lock_coverage_changed`.
+  bool lockCoverageChangesOnce = false;
+
+  /// Answers group and round lock requests as `changed: false`, as when
+  /// another session already put the target in the requested state.
+  bool lockUnchanged = false;
+
+  /// The `coverage` of the dry runs and the last one a real request named.
+  String lockCoverage = 'c1';
+
+  /// Makes the next unlock that is not a dry run answer `follow_up_failed`.
+  bool lockFollowUpFailsOnce = false;
 
   /// The bodies of the whole-group re-fly requests received.
   final reFlyRequests = <Map<String, dynamic>>[];
@@ -744,6 +798,16 @@ class ScoringServer {
   final Set<Id> _submitted = {};
   final Set<Id> _inReview = {};
 
+  /// Slots whose open review sits on top of an official score, which stays
+  /// current while the review is open.
+  final Set<Id> _reviewOverScore = {};
+
+  /// Opens a review on the official score of [assignmentId].
+  void seedReviewOverScore(Id assignmentId) {
+    _inReview.add(assignmentId);
+    _reviewOverScore.add(assignmentId);
+  }
+
   /// The newest waiting submission of the slot, as the service lists it.
   ScoreAttempt? _pendingAttempt(Id assignmentId) {
     // Kept even after an official score, so a test can prove the row's own
@@ -879,10 +943,12 @@ class ScoringServer {
       contestId: contestId,
       contestParticipationId: assignment.contestParticipationId,
       assignmentId: assignmentId,
-      state: score != null
-          ? ScorePlaceholderState.official
-          : _inReview.contains(assignmentId)
+      state:
+          _inReview.contains(assignmentId) &&
+              (score == null || _reviewOverScore.contains(assignmentId))
           ? ScorePlaceholderState.inReview
+          : score != null
+          ? ScorePlaceholderState.official
           : _submitted.contains(assignmentId)
           ? ScorePlaceholderState.submitted
           : ScorePlaceholderState.notEntered,
@@ -982,6 +1048,63 @@ class ScoringServer {
         acknowledgedConflicts.add(id);
         return _json(
           submissionConflicts.firstWhere((c) => c.id == id).toJson(),
+        );
+      }
+    }
+    if (path.contains('/reviews')) {
+      final reviews = openReviews;
+      if (reviews == null) {
+        return _json({
+          'error': {'code': 'backend_only', 'message': 'Hosted service only.'},
+        }, 409);
+      }
+      if (request.method == 'GET') {
+        final hold = holdReviewList;
+        holdReviewList = null;
+        if (hold != null) await hold.future;
+        return _json(
+          DirectorReviewsDto(
+            contestId: matrixServer.contest.id,
+            reviews: reviews,
+          ).toJson(),
+        );
+      }
+      if (request.method == 'POST' && path.endsWith('/decision')) {
+        final body = jsonDecode(request.body) as Map<String, dynamic>;
+        reviewDecisions.add({'path': path, ...body});
+        await holdReviewDecision?.future;
+        if (reviewDecisionStatus >= 400) {
+          return _json({
+            'error': {'code': reviewDecisionCode, 'message': 'Refused.'},
+          }, reviewDecisionStatus);
+        }
+        final id = Id.parse(path.split('/')[path.split('/').length - 2]);
+        final review = reviews.firstWhere((r) => r.id == id);
+        reviews.removeWhere((r) => r.id == id);
+        final outcome = body['decision'];
+        _inReview.remove(review.assignmentId);
+        _reviewOverScore.remove(review.assignmentId);
+        if (outcome == 'approve') {
+          _submitted.remove(review.assignmentId);
+          seedCorrection(
+            review.assignmentId,
+            review.proposedComponents,
+            'review approved',
+          );
+        }
+        return _json(
+          DecideReviewResponse(
+            id: id,
+            state: switch (outcome) {
+              'approve' => ReviewRequestState.approved,
+              'reject' => ReviewRequestState.rejected,
+              _ => ReviewRequestState.superseded,
+            },
+            scoreRevision: review.scoreRevision + 1,
+            replayed: false,
+            publicUpdateWarning: reviewPublicUpdateWarning,
+          ).toJson(),
+          201,
         );
       }
     }
@@ -1101,6 +1224,9 @@ class ScoringServer {
     if (request.method == 'POST' && path.endsWith('/scores/official')) {
       promoteRequests++;
       await holdPromote?.future;
+      final next = holdNextPromote;
+      holdNextPromote = null;
+      await next?.future;
       if (offlineOnEntry) {
         throw http.ClientException('offline', request.url);
       }
@@ -1136,6 +1262,7 @@ class ScoringServer {
           ],
           'not_requested': <String>[],
           'recalculation_warning': null,
+          'public_update_warning': groupPromotePublicUpdateWarning,
         });
       }
       promotedBodies.add(body);
@@ -1146,12 +1273,66 @@ class ScoringServer {
         body['expected_score_revision'] as int,
       );
       if (status == 200 || status == 201 || status == 202) {
-        return _json(answer, status);
+        return _json({
+          ...answer,
+          if (status != 202)
+            'public_update_warning': singlePromotePublicUpdateWarning,
+        }, status);
       }
       final error = (answer['error']! as Map<String, Object?>);
       return _json({
         'error': {'code': error['code'], 'message': error['message']},
       }, status);
+    }
+    if (request.method == 'POST' && path.endsWith('/locks')) {
+      final body = jsonDecode(request.body) as Map<String, dynamic>;
+      lockRequests.add(body);
+      // A stale revision is only ever refused to the request that names it.
+      final staleOnly = lockCode == 'stale_revision' && body['dry_run'] == true;
+      if (lockStatus != 200 && !staleOnly) {
+        return _json({
+          'error': {'code': lockCode, 'message': 'Refused.'},
+        }, lockStatus);
+      }
+      final lock = body['action'] == 'lock';
+      final dry = body['dry_run'] == true;
+      if (!dry && holdLock != null) await holdLock!.future;
+      if (!dry && lockCoverageChangesOnce) {
+        lockCoverageChangesOnce = false;
+        lockCoverage = 'c2';
+        return _json({
+          'error': {'code': 'lock_coverage_changed', 'message': 'Changed.'},
+        }, 409);
+      }
+      final scope = body['scope'] as String;
+      final assignmentId = scope == 'score'
+          ? Id.parse(body['assignment_id'] as String)
+          : null;
+      final changed = assignmentId == null
+          ? !lockUnchanged
+          : lockedScores.contains(assignmentId) != lock;
+      if (assignmentId != null && changed && !dry) {
+        lock
+            ? lockedScores.add(assignmentId)
+            : lockedScores.remove(assignmentId);
+      }
+      final warn = !lock && !dry && lockFollowUpFailsOnce;
+      if (warn) lockFollowUpFailsOnce = false;
+      return _json({
+        'action': body['action'],
+        'scope': scope,
+        'round': 1,
+        'group': body['group'] ?? (scope == 'score' ? 1 : null),
+        'assignment_id': assignmentId?.value,
+        'changed': changed,
+        'groups': scope == 'round' ? 2 : 1,
+        'scores': scope == 'score' ? 1 : (scope == 'group' ? 2 : 4),
+        'target_id': _sid('0009', 1).value,
+        'revision': 3,
+        if (scope != 'score') 'coverage': lockCoverage,
+        'dry_run': dry,
+        if (warn) 'warning': 'follow_up_failed',
+      });
     }
     if (request.method == 'POST' && path.endsWith('/scores/bulk')) {
       entryRequests++;
@@ -1353,6 +1534,9 @@ Future<void> pumpScoringPage(
 
   /// The text size choice as a multiplier (Extra large is 1.5).
   double textScale = 1,
+
+  /// Observers on the router's navigator, to count route pops.
+  List<NavigatorObserver> observers = const [],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -1361,6 +1545,7 @@ Future<void> pumpScoringPage(
   final scoringGuard = UnsavedChangesGuard();
   final drawGuard = UnsavedChangesGuard();
   final router = GoRouter(
+    observers: observers,
     initialLocation: contestScoringPath(
       matrixContestId,
       round: round,

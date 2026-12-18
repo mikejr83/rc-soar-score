@@ -1,0 +1,251 @@
+{
+  "@@locale": "en",
+  "scoreLockMenuScore": "Lock score",
+  "@scoreLockMenuScore": {
+    "description": "Row menu action that locks one score."
+  },
+  "scoreUnlockMenuScore": "Unlock score",
+  "@scoreUnlockMenuScore": {
+    "description": "Row menu action that unlocks one locked score."
+  },
+  "scoreLockMenuGroup": "Lock group",
+  "@scoreLockMenuGroup": {
+    "description": "Group menu action that locks the group in view."
+  },
+  "scoreUnlockMenuGroup": "Unlock group",
+  "@scoreUnlockMenuGroup": {
+    "description": "Group menu action and button that unlock the locked group in view."
+  },
+  "scoreLockMenuRound": "Lock round",
+  "@scoreLockMenuRound": {
+    "description": "Group menu action that locks the round in view."
+  },
+  "scoreUnlockMenuRound": "Unlock round",
+  "@scoreUnlockMenuRound": {
+    "description": "Group menu action and button that unlock the locked round in view."
+  },
+  "scoreLockNoteAdmin": "Administration locked: unlock it first",
+  "@scoreLockNoteAdmin": {
+    "description": "Reason under a disabled lock action while the contest administration lock is on."
+  },
+  "scoreLockNoteUnsavedRows": "Save or discard the unsaved rows first",
+  "@scoreLockNoteUnsavedRows": {
+    "description": "Reason under a disabled group or round lock action while rows have unsaved input."
+  },
+  "scoreLockNoteUnsavedRow": "Save or discard this row's edits first",
+  "@scoreLockNoteUnsavedRow": {
+    "description": "Reason under a disabled score lock action while the row has unsaved input."
+  },
+  "scoreLockToolbarHint": "Locks this group so nothing in it can change.",
+  "@scoreLockToolbarHint": {
+    "description": "Tooltip of the Lock button of the scoring toolbar."
+  },
+  "scoreLockedScoresChip": "{count, plural, =1{1 score locked} other{{count} scores locked}}",
+  "@scoreLockedScoresChip": {
+    "description": "Chip of the scoring context strip counting the scores locked on their own in the group.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLockTitleScore": "Lock {pilot}'s score?",
+  "@scoreLockTitleScore": {
+    "description": "Title of the dialog that locks one score.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreUnlockTitleScore": "Unlock {pilot}'s score?",
+  "@scoreUnlockTitleScore": {
+    "description": "Title of the dialog that unlocks one score.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreLockTitleGroup": "Lock group {group} of round {round}?",
+  "@scoreLockTitleGroup": {
+    "description": "Title of the dialog that locks a group.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreUnlockTitleGroup": "Unlock group {group} of round {round}?",
+  "@scoreUnlockTitleGroup": {
+    "description": "Title of the dialog that unlocks a group.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLockTitleRound": "Lock round {round}?",
+  "@scoreLockTitleRound": {
+    "description": "Title of the dialog that locks a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreUnlockTitleRound": "Unlock round {round}?",
+  "@scoreUnlockTitleRound": {
+    "description": "Title of the dialog that unlocks a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLockBodyScore": "Until it is unlocked, nobody can enter, correct, move or review this score in round {round}, group {group}.",
+  "@scoreLockBodyScore": {
+    "description": "Body of the dialog that locks one score.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreUnlockBodyScore": "Clears this score's own lock in round {round}, group {group}. Entry also depends on the group, the round and the contest: if one of them is locked or the contest is completed, entry stays closed.",
+  "@scoreUnlockBodyScore": {
+    "description": "Body of the dialog that unlocks one score.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreLockBodyGroup": "{scores, plural, =1{Locks the 1 score in this group.} other{Locks the {scores} scores in this group.}} Until it is unlocked, nobody can enter, correct, move or review them.",
+  "@scoreLockBodyGroup": {
+    "description": "Body of the dialog that locks a group, with the number of scores it covers.",
+    "placeholders": {
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreUnlockBodyGroup": "{scores, plural, =1{Clears this group's own lock on its 1 score.} other{Clears this group's own lock on its {scores} scores.}} Scores locked on their own stay locked, and entry still depends on the round and the contest.",
+  "@scoreUnlockBodyGroup": {
+    "description": "Body of the dialog that unlocks a group, with the number of scores it covers.",
+    "placeholders": {
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLockBodyRound": "Locks {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}} of this round. Until it is unlocked, nobody can enter, correct, move or review them.",
+  "@scoreLockBodyRound": {
+    "description": "Body of the dialog that locks a round, with the numbers of groups and scores it covers.",
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreUnlockBodyRound": "Clears this round's lock on {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}}. Groups and scores locked on their own stay locked, and entry still depends on the contest.",
+  "@scoreUnlockBodyRound": {
+    "description": "Body of the dialog that unlocks a round, with the numbers of groups and scores it covers.",
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLockAlready": "{lock, select, lock{It is already locked.} other{It is already unlocked.}} Nothing changes.",
+  "@scoreLockAlready": {
+    "description": "Text of the lock dialog when the target already has the asked state; lock is \"lock\" or \"unlock\".",
+    "placeholders": {
+      "lock": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreLockNoteLabel": "Note (optional)",
+  "@scoreLockNoteLabel": {
+    "description": "Label of the optional note field of the lock dialog."
+  },
+  "scoreLockNoteHelp": "Only directors can see this note.",
+  "@scoreLockNoteHelp": {
+    "description": "Help text under the note field of the lock dialog."
+  },
+  "scoreLockConfirm": "Lock",
+  "@scoreLockConfirm": {
+    "description": "Confirm button of the dialog that locks."
+  },
+  "scoreUnlockConfirm": "Unlock",
+  "@scoreUnlockConfirm": {
+    "description": "Confirm button of the dialog that unlocks."
+  },
+  "scoreLockClose": "Close",
+  "@scoreLockClose": {
+    "description": "Button that closes the lock dialog after an unlock whose follow-up failed."
+  },
+  "scoreLockRetry": "Try again",
+  "@scoreLockRetry": {
+    "description": "Button of the lock dialog that sends the request again after a failure."
+  },
+  "scoreLockStale": "This changed while the dialog was open. The page now shows what is stored; try again.",
+  "@scoreLockStale": {
+    "description": "Error in the lock dialog when the target was changed by someone else meanwhile."
+  },
+  "scoreLockFailed": "The lock could not be changed.",
+  "@scoreLockFailed": {
+    "description": "Error in the lock dialog when the server gave no reason."
+  },
+  "scoreLockFollowUpFailed": "Unlocked, but the results could not be brought up to date. Try again to finish.",
+  "@scoreLockFollowUpFailed": {
+    "description": "Warning in the lock dialog when an unlock is stored but its follow-up failed."
+  },
+  "scoreLockDoneScore": "Score locked.",
+  "@scoreLockDoneScore": {
+    "description": "Message after a score was locked."
+  },
+  "scoreUnlockDoneScore": "Score unlocked.",
+  "@scoreUnlockDoneScore": {
+    "description": "Message after a score was unlocked."
+  },
+  "scoreLockDoneGroup": "Group locked.",
+  "@scoreLockDoneGroup": {
+    "description": "Message after a group was locked."
+  },
+  "scoreUnlockDoneGroup": "Group unlocked.",
+  "@scoreUnlockDoneGroup": {
+    "description": "Message after a group was unlocked."
+  },
+  "scoreLockDoneRound": "Round locked.",
+  "@scoreLockDoneRound": {
+    "description": "Message after a round was locked."
+  },
+  "scoreUnlockDoneRound": "Round unlocked.",
+  "@scoreUnlockDoneRound": {
+    "description": "Message after a round was unlocked."
+  },
+  "scoreLockCoverageChanged": "What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.",
+  "@scoreLockCoverageChanged": {
+    "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
+  }
+}

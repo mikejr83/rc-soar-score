@@ -31,6 +31,7 @@ import '../dto/directory_lookup_dto.dart';
 import '../dto/draw_matrix_request.dart';
 import '../dto/draw_status_dto.dart';
 import '../dto/enter_score_request.dart';
+import '../dto/lock_request.dart';
 import '../dto/enter_scores_request.dart';
 import '../dto/health_dto.dart';
 import '../dto/import_gliderscore_request.dart';
@@ -44,6 +45,8 @@ import '../dto/participant_entry_dto.dart';
 import '../dto/participant_invitation_dto.dart';
 import '../dto/participant_overview_dto.dart';
 import '../dto/participant_retirement_dto.dart';
+import '../dto/director_review_dto.dart';
+import '../dto/participant_review_dto.dart';
 import '../dto/participant_results_dto.dart';
 import '../dto/participant_submit_dto.dart';
 import '../dto/participant_team_overview_dto.dart';
@@ -255,6 +258,46 @@ class ApiClient {
     );
   }
 
+  /// `GET /api/v1/self-scoring/rounds/{round}/review` — where the review of
+  /// the pilot's flight in [round] stands and whether one can be requested.
+  /// [flight] names a re-flight; [pilotId] is the pilot a helper acts for.
+  Future<ParticipantReviewDto> participantReview(
+    int round, {
+    int? flight,
+    Id? pilotId,
+  }) async {
+    final base = _selfScoringBase(pilotId);
+    final uri = _resolve(
+      '$base/rounds/$round/review${flight == null ? '' : '?flight=$flight'}',
+    );
+    final response = await _send('GET', uri);
+    return _decode<ParticipantReviewDto>(
+      response,
+      uri,
+      ParticipantReviewDto.fromJson,
+    );
+  }
+
+  /// `POST /api/v1/self-scoring/rounds/{round}/review` — asks the director to
+  /// review the score of the pilot's flight in [round]. Repeating the same
+  /// `client_mutation_id` returns the first answer. A refusal is an
+  /// [ApiHttpError] (`review_requests_disabled`, `review_already_open`,
+  /// `review_closed`, `score_locked`, `score_changed`, `no_change`,
+  /// `validation_failed`, ...).
+  Future<RequestParticipantReviewResponse> requestParticipantReview(
+    int round,
+    RequestParticipantReviewRequest request, {
+    Id? pilotId,
+  }) async {
+    final uri = _resolve('${_selfScoringBase(pilotId)}/rounds/$round/review');
+    final response = await _send('POST', uri, body: request.toJson());
+    return _decode<RequestParticipantReviewResponse>(
+      response,
+      uri,
+      RequestParticipantReviewResponse.fromJson,
+    );
+  }
+
   /// `GET /api/v1/self-scoring/retirement` — what retiring would do for the
   /// pilot of the session: the round it starts at (rule R) and why it is not
   /// possible, if so. Writes nothing.
@@ -390,13 +433,23 @@ class ApiClient {
 
   /// `POST /api/v1/contests/{id}/actions` — applies a director action such as
   /// completing or locking the contest.
-  Future<Contest> applyContestAction(
+  ///
+  /// The result carries the server's `public_update_warning` when the
+  /// public results update that the action triggered failed.
+  Future<ContestActionResult> applyContestAction(
     Id id,
     ContestActionRequest request,
   ) async {
     final uri = _resolve('/api/v1/contests/${id.value}/actions');
     final response = await _send('POST', uri, body: request.toJson());
-    return _decode<Contest>(response, uri, Contest.fromJson);
+    return _decode<ContestActionResult>(
+      response,
+      uri,
+      (json) => ContestActionResult(
+        contest: Contest.fromJson(json),
+        publicUpdateWarning: json['public_update_warning'] as String?,
+      ),
+    );
   }
 
   /// `GET /api/v1/contests/{id}/configuration` — the latest configuration
@@ -1073,6 +1126,38 @@ class ApiClient {
     );
   }
 
+  /// `GET /api/v1/contests/{id}/reviews` — the open score review requests of
+  /// contest [id], each with the proposed and the current score.
+  Future<DirectorReviewsDto> directorReviews(Id id) async {
+    final uri = _resolve('/api/v1/contests/${id.value}/reviews');
+    final response = await _send('GET', uri);
+    return _decode<DirectorReviewsDto>(
+      response,
+      uri,
+      DirectorReviewsDto.fromJson,
+    );
+  }
+
+  /// `POST /api/v1/contests/{id}/reviews/{reviewId}/decision` — approves,
+  /// rejects or supersedes a review request. Repeating the same decision
+  /// answers the first one. A refusal is an [ApiHttpError] (`review_decided`,
+  /// `review_stale`, `score_locked`, ...).
+  Future<DecideReviewResponse> decideReview(
+    Id id,
+    Id reviewId,
+    DecideReviewRequest request,
+  ) async {
+    final uri = _resolve(
+      '/api/v1/contests/${id.value}/reviews/${reviewId.value}/decision',
+    );
+    final response = await _send('POST', uri, body: request.toJson());
+    return _decode<DecideReviewResponse>(
+      response,
+      uri,
+      DecideReviewResponse.fromJson,
+    );
+  }
+
   /// `POST /api/v1/contests/{id}/participations` — adds one of the caller's
   /// profiles to contest [id].
   ///
@@ -1515,6 +1600,16 @@ class ApiClient {
     );
     final response = await _send('POST', uri, body: request.toJson());
     return _decode<ScoreEntryResult>(response, uri, ScoreEntryResult.fromJson);
+  }
+
+  /// `POST /api/v1/contests/{id}/locks` — locks or unlocks one score, group
+  /// or round, or (with `dry_run`) says what it would change. Refusals are
+  /// [ApiHttpError]s: 409 `contest_locked`, `round_not_current`,
+  /// `assignment_superseded` or `stale_revision`, 404 for an unknown target.
+  Future<LockOutcome> changeLock(Id contestId, LockRequest request) async {
+    final uri = _resolve('/api/v1/contests/${contestId.value}/locks');
+    final response = await _send('POST', uri, body: request.toJson());
+    return _decode<LockOutcome>(response, uri, LockOutcome.fromJson);
   }
 
   /// `POST /api/v1/contests/{id}/assignments/{assignmentId}/scores/official`

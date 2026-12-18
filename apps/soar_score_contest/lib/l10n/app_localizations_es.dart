@@ -12,6 +12,208 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get scoreLockMenuScore => 'Bloquear puntuación';
+
+  @override
+  String get scoreUnlockMenuScore => 'Desbloquear puntuación';
+
+  @override
+  String get scoreLockMenuGroup => 'Bloquear grupo';
+
+  @override
+  String get scoreUnlockMenuGroup => 'Desbloquear grupo';
+
+  @override
+  String get scoreLockMenuRound => 'Bloquear ronda';
+
+  @override
+  String get scoreUnlockMenuRound => 'Desbloquear ronda';
+
+  @override
+  String get scoreLockNoteAdmin =>
+      'Administración bloqueada: desbloquéala primero';
+
+  @override
+  String get scoreLockNoteUnsavedRows =>
+      'Guarda o descarta primero las filas sin guardar';
+
+  @override
+  String get scoreLockNoteUnsavedRow =>
+      'Guarda o descarta primero los cambios de esta fila';
+
+  @override
+  String get scoreLockToolbarHint =>
+      'Bloquea este grupo para que nada en él pueda cambiar.';
+
+  @override
+  String scoreLockedScoresChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count puntuaciones bloqueadas',
+      one: '1 puntuación bloqueada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scoreLockTitleScore(String pilot) {
+    return '¿Bloquear la puntuación de $pilot?';
+  }
+
+  @override
+  String scoreUnlockTitleScore(String pilot) {
+    return '¿Desbloquear la puntuación de $pilot?';
+  }
+
+  @override
+  String scoreLockTitleGroup(String group, int round) {
+    return '¿Bloquear el grupo $group de la ronda $round?';
+  }
+
+  @override
+  String scoreUnlockTitleGroup(String group, int round) {
+    return '¿Desbloquear el grupo $group de la ronda $round?';
+  }
+
+  @override
+  String scoreLockTitleRound(int round) {
+    return '¿Bloquear la ronda $round?';
+  }
+
+  @override
+  String scoreUnlockTitleRound(int round) {
+    return '¿Desbloquear la ronda $round?';
+  }
+
+  @override
+  String scoreLockBodyScore(int round, String group) {
+    return 'Hasta que se desbloquee, nadie puede introducir, corregir, mover ni revisar esta puntuación en la ronda $round, grupo $group.';
+  }
+
+  @override
+  String scoreUnlockBodyScore(int round, String group) {
+    return 'Quita el bloqueo propio de esta puntuación en la ronda $round, grupo $group. La entrada también depende del grupo, la ronda y el concurso: si alguno está bloqueado o el concurso está completado, la entrada sigue cerrada.';
+  }
+
+  @override
+  String scoreLockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: 'Bloquea las $scores puntuaciones de este grupo.',
+      one: 'Bloquea la 1 puntuación de este grupo.',
+    );
+    return '$_temp0 Hasta que se desbloquee, nadie puede introducirlas, corregirlas, moverlas ni revisarlas.';
+  }
+
+  @override
+  String scoreUnlockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other:
+          'Quita el bloqueo propio de este grupo sobre sus $scores puntuaciones.',
+      one: 'Quita el bloqueo propio de este grupo sobre su 1 puntuación.',
+    );
+    return '$_temp0 Las puntuaciones bloqueadas por separado siguen bloqueadas, y la entrada sigue dependiendo de la ronda y del concurso.';
+  }
+
+  @override
+  String scoreLockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups grupos',
+      one: '1 grupo',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores puntuaciones',
+      one: '1 puntuación',
+    );
+    return 'Bloquea $_temp0 y $_temp1 de esta ronda. Hasta que se desbloquee, nadie puede introducirlos, corregirlos, moverlos ni revisarlos.';
+  }
+
+  @override
+  String scoreUnlockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups grupos',
+      one: '1 grupo',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores puntuaciones',
+      one: '1 puntuación',
+    );
+    return 'Quita el bloqueo de esta ronda sobre $_temp0 y $_temp1. Los grupos y las puntuaciones bloqueados por separado siguen bloqueados, y la entrada sigue dependiendo del concurso.';
+  }
+
+  @override
+  String scoreLockAlready(String lock) {
+    String _temp0 = intl.Intl.selectLogic(lock, {
+      'lock': 'Ya está bloqueado.',
+      'other': 'Ya está desbloqueado.',
+    });
+    return '$_temp0 No cambia nada.';
+  }
+
+  @override
+  String get scoreLockNoteLabel => 'Nota (opcional)';
+
+  @override
+  String get scoreLockNoteHelp => 'Solo los directores pueden ver esta nota.';
+
+  @override
+  String get scoreLockConfirm => 'Bloquear';
+
+  @override
+  String get scoreUnlockConfirm => 'Desbloquear';
+
+  @override
+  String get scoreLockClose => 'Cerrar';
+
+  @override
+  String get scoreLockRetry => 'Intentar de nuevo';
+
+  @override
+  String get scoreLockStale =>
+      'Esto cambió mientras el diálogo estaba abierto. La página muestra ahora lo guardado; inténtalo de nuevo.';
+
+  @override
+  String get scoreLockFailed => 'No se pudo cambiar el bloqueo.';
+
+  @override
+  String get scoreLockFollowUpFailed =>
+      'Desbloqueado, pero no se pudieron actualizar los resultados. Inténtalo de nuevo para terminar.';
+
+  @override
+  String get scoreLockDoneScore => 'Puntuación bloqueada.';
+
+  @override
+  String get scoreUnlockDoneScore => 'Puntuación desbloqueada.';
+
+  @override
+  String get scoreLockDoneGroup => 'Grupo bloqueada.';
+
+  @override
+  String get scoreUnlockDoneGroup => 'Grupo desbloqueada.';
+
+  @override
+  String get scoreLockDoneRound => 'Ronda bloqueada.';
+
+  @override
+  String get scoreUnlockDoneRound => 'Ronda desbloqueada.';
+
+  @override
+  String get scoreLockCoverageChanged =>
+      'Lo que abarca ha cambiado mientras el diálogo estaba abierto. Las cifras de arriba están actualizadas; compruébalas y confirma de nuevo.';
+
+  @override
   String get aboutHeading => 'Acerca de';
 
   @override
@@ -6221,6 +6423,121 @@ class AppLocalizationsEs extends AppLocalizations {
   String get resultsCardWhat => 'ocultamiento de resultados';
 
   @override
+  String get reviewAlreadyDecided =>
+      'Esta solicitud ya se decidió de otra manera. La lista se ha actualizado.';
+
+  @override
+  String get reviewApprove => 'Aprobar';
+
+  @override
+  String get reviewApproveTooltip => 'Hacer oficial la puntuación propuesta.';
+
+  @override
+  String get reviewApproved =>
+      'Revisión aprobada. La puntuación propuesta es oficial.';
+
+  @override
+  String reviewBaseRevision(int base, int current) {
+    return 'Basada en la versión $base de la puntuación; ahora está en la versión $current.';
+  }
+
+  @override
+  String get reviewChipTooltip =>
+      'Hay una solicitud de revisión pendiente. Selecciona para decidirla.';
+
+  @override
+  String get reviewClose => 'Cerrar solicitud';
+
+  @override
+  String get reviewCloseTooltip =>
+      'Cerrar la solicitud sin cambiar la puntuación.';
+
+  @override
+  String get reviewClosedSnack => 'Solicitud de revisión cerrada.';
+
+  @override
+  String get reviewCurrentLabel => 'Puntuación actual';
+
+  @override
+  String get reviewDecisionMessageHelper =>
+      'El piloto lo lee si rechazas la solicitud.';
+
+  @override
+  String get reviewDecisionMessageLabel =>
+      'Tu mensaje para el piloto (opcional)';
+
+  @override
+  String reviewDialogTitle(String pilot) {
+    return 'Solicitud de revisión · $pilot';
+  }
+
+  @override
+  String reviewDialogWhere(int round, String group) {
+    return 'Ronda $round, $group';
+  }
+
+  @override
+  String get reviewLoadFailed =>
+      'No se pudieron leer las solicitudes de revisión.';
+
+  @override
+  String get reviewLockedNote =>
+      'Esta puntuación está bloqueada. Desbloquéala para decidir la solicitud.';
+
+  @override
+  String get reviewMessageHeading => 'Mensaje del solicitante';
+
+  @override
+  String get reviewNeedsHostedService =>
+      'Las solicitudes de revisión se deciden en el servicio alojado. Conéctate a él e inténtalo de nuevo.';
+
+  @override
+  String get reviewNoCurrentScore => 'Todavía no hay nada oficial.';
+
+  @override
+  String get reviewNoLongerOpen =>
+      'Esa solicitud de revisión ya no está abierta. La lista se ha actualizado.';
+
+  @override
+  String get reviewNowStale =>
+      'La puntuación cambió entretanto. Cierra la solicitud para conservar la puntuación actual.';
+
+  @override
+  String get reviewProposedLabel => 'Puntuación propuesta';
+
+  @override
+  String get reviewPublicUpdatePending =>
+      'La actualización pública falló y se reintentará; los resultados públicos pueden ir un poco por detrás.';
+
+  @override
+  String get reviewReject => 'Rechazar';
+
+  @override
+  String get reviewRejectTooltip =>
+      'Mantener la puntuación actual e informar al piloto.';
+
+  @override
+  String get reviewRejected => 'Revisión rechazada. La puntuación se mantiene.';
+
+  @override
+  String reviewRequestedByHelper(String time) {
+    return 'Solicitada por el ayudante del piloto · $time';
+  }
+
+  @override
+  String reviewRequestedByPilot(String time) {
+    return 'Solicitada por el piloto · $time';
+  }
+
+  @override
+  String get reviewRetiredNote =>
+      'Este piloto se ha retirado. La decisión sigue aplicándose a este vuelo.';
+
+  @override
+  String get reviewStaleNote =>
+      'La puntuación cambió después de esta solicitud, por lo que ya no se puede aprobar ni rechazar. Cierra la solicitud para conservar la puntuación actual.';
+
+  @override
   String get rolesBackToRoles => 'Volver a roles';
 
   @override
@@ -7121,10 +7438,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scoreReviewChip => 'Revisión';
-
-  @override
-  String get scoreReviewTooltip =>
-      'Hay una solicitud de revisión pendiente. El panel de revisión llegará en una versión posterior.';
 
   @override
   String get scoreRoundInProgress => 'Ronda en curso';

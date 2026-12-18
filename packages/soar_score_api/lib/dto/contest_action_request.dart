@@ -22,3 +22,18 @@ class ContestActionRequest {
 
   Map<String, dynamic> toJson() => _$ContestActionRequestToJson(this);
 }
+
+/// The answer to a contest action: the updated [contest] and, when the
+/// public results update that the action triggered failed and will be
+/// retried, the server's [publicUpdateWarning].
+class ContestActionResult {
+  const ContestActionResult({required this.contest, this.publicUpdateWarning});
+
+  final Contest contest;
+
+  /// Non-null when public results may lag behind the action.
+  final String? publicUpdateWarning;
+
+  /// Whether the public update failed and is pending a retry.
+  bool get publicUpdatePending => publicUpdateWarning != null;
+}

@@ -15,22 +15,25 @@
 
 ## Fields/Properties
 
-| Field                  | Type                   | Required | Default   | Description                                                           |
-| ---------------------- | ---------------------- | -------- | --------- | --------------------------------------------------------------------- |
-| `id`                   | UUIDv7                 | Yes      | -         | Primary key identifying the review request                            |
-| `contest_id`           | UUIDv7                 | Yes      | -         | FK Contest (denormalized; must match the placeholder's contest)       |
-| `score_placeholder_id` | UUIDv7                 | Yes      | -         | FK to the ScorePlaceholder being reviewed                             |
-| `proposed_components`  | Map of Component/Value | Yes      | -         | JSON object mapping each scoring component to its proposed value      |
-| `participant_message`  | String                 | No       | null      | Optional message shared with the director                             |
-| `requester_id`         | UUIDv7                 | Yes      | -         | FK Account of the participant who made the request                    |
-| `base_score_revision`  | Integer                | Yes      | -         | Score revision number at the time of the request                      |
-| `requested_at`         | timestamptz            | Yes      | -         | Time the review request was submitted                                 |
-| `state`                | Enum                   | Yes      | Submitted | `Submitted`, `UnderReview`, `Approved`, `Rejected`, or `Superseded`   |
-| `decision_actor_id`    | UUIDv7                 | No       | null      | FK Account that rendered the decision                                 |
-| `decision_time`        | timestamptz            | No       | null      | Time the decision was made                                            |
-| `decision_message`     | String                 | No       | null      | Rationale for the decision                                            |
-| `resulting_attempt_id` | UUIDv7                 | No       | null      | FK ScoreAttempt created when the request was approved. Null otherwise |
-| `revision`             | Integer                | Yes      | 0         | Row-level sync counter, incremented on every change                   |
+| Field                  | Type                   | Required | Default   | Description                                                                                                 |
+| ---------------------- | ---------------------- | -------- | --------- | ----------------------------------------------------------------------------------------------------------- |
+| `id`                   | UUIDv7                 | Yes      | -         | Primary key identifying the review request                                                                  |
+| `contest_id`           | UUIDv7                 | Yes      | -         | FK Contest (denormalized; must match the placeholder's contest)                                             |
+| `score_placeholder_id` | UUIDv7                 | Yes      | -         | FK to the ScorePlaceholder being reviewed                                                                   |
+| `proposed_components`  | Map of Component/Value | Yes      | -         | JSON object mapping each scoring component to its proposed value                                            |
+| `participant_message`  | String                 | No       | null      | Optional message shared with the director                                                                   |
+| `requester_id`         | UUIDv7                 | Yes      | -         | FK Account of the requester: the participant's account, or the guest account of the invitation link used    |
+| `requester_kind`       | Enum                   | Yes      | Account   | `Account`, `GuestPilot` or `GuestHelper`: who `requester_id` is (v6)                                        |
+| `invitation_id`        | UUIDv7                 | No       | null      | The invitation a guest requester used. Required for `GuestPilot` and `GuestHelper`, null for `Account` (v6) |
+| `client_mutation_id`   | String                 | No       | null      | The caller's retry key, unique within the contest. Null on requests made before schema version 6 (v6)       |
+| `base_score_revision`  | Integer                | Yes      | -         | Score revision number at the time of the request                                                            |
+| `requested_at`         | timestamptz            | Yes      | -         | Time the review request was submitted                                                                       |
+| `state`                | Enum                   | Yes      | Submitted | `Submitted`, `UnderReview`, `Approved`, `Rejected`, or `Superseded`                                         |
+| `decision_actor_id`    | UUIDv7                 | No       | null      | FK Account that rendered the decision                                                                       |
+| `decision_time`        | timestamptz            | No       | null      | Time the decision was made                                                                                  |
+| `decision_message`     | String                 | No       | null      | Rationale for the decision                                                                                  |
+| `resulting_attempt_id` | UUIDv7                 | No       | null      | FK ScoreAttempt created when the request was approved. Null otherwise                                       |
+| `revision`             | Integer                | Yes      | 0         | Row-level sync counter, incremented on every change                                                         |
 
 ## Invariants and Constraints
 
@@ -43,6 +46,8 @@
 - If an official edits or marks a score official while a review is pending, the review is superseded. Superseded reviews are not processed and stay `Superseded`
 - If the underlying official score changed after the request's base revision, the director must explicitly approve, reject, or supersede it. It is never applied or rejected automatically
 - `contest_id` must equal the contest of the referenced placeholder
+- `client_mutation_id` is unique within a contest when present, so a retried request returns the stored one instead of creating a second
+- `invitation_id` is set exactly when `requester_kind` is `GuestPilot` or `GuestHelper`
 
 ## Lifecycle
 

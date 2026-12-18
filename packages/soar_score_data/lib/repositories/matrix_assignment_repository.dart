@@ -1,6 +1,8 @@
 import 'package:soar_score_core/soar_score_core.dart' as core;
 
+import 'audit_event_repository.dart';
 import 'drift_repository.dart';
+import 'publication_pending_store.dart';
 
 /// Matrix assignments in the database.
 class MatrixAssignmentRepository extends DriftRepository
@@ -9,6 +11,7 @@ class MatrixAssignmentRepository extends DriftRepository
 
   late final _store = store<core.MatrixAssignment>('MatrixAssignment');
   late final _reFlights = store<core.ReFlight>('ReFlight');
+  late final _audits = AuditEventRepository(db, stores: stores);
 
   @override
   Future<core.MatrixAssignment?> findById(core.Id id) => _store.find(id);
@@ -70,25 +73,47 @@ class MatrixAssignmentRepository extends DriftRepository
     required core.ScorePlaceholder placeholder,
     core.Id? replaces,
     core.ReFlightParticipant? repointed,
+    List<core.ReviewRequest> supersededReviews = const [],
+    List<core.AuditEvent> audits = const [],
+    bool markPublicationPending = false,
     required core.MutationMetadata metadata,
-  }) => unitOfWork.run((context) async {
-    final stored = await context.moveAssignment(
-      moved,
-      replaces: replaces,
-      metadata: metadata,
-    );
-    await context.save(
-      placeholder,
-      metadata: metadata.forPart(placeholder.id.value),
-    );
-    if (repointed != null) {
-      await context.save(
-        repointed,
-        metadata: metadata.forPart(repointed.id.value),
+  }) {
+    final grouped = supersededReviews.isNotEmpty && metadata.aggregateId == null
+        ? metadata.inAggregate(core.Id.create())
+        : metadata;
+    return unitOfWork.run((context) async {
+      final stored = await context.moveAssignment(
+        moved,
+        replaces: replaces,
+        metadata: grouped,
       );
-    }
-    return stored;
-  });
+      await context.save(
+        placeholder,
+        metadata: grouped.forPart(placeholder.id.value),
+      );
+      for (final review in supersededReviews) {
+        await context.save(review, metadata: grouped.forPart(review.id.value));
+      }
+      for (final audit in audits) {
+        await _audits.append(audit);
+      }
+      if (repointed != null) {
+        await context.save(
+          repointed,
+          metadata: grouped.forPart(repointed.id.value),
+        );
+      }
+      if (markPublicationPending) {
+        // The public results are behind from this commit on (#1193).
+        final pending = PublicationPendingStore(db);
+        if (replaces != null) {
+          await pending.markForAssignment(replaces, moved.createdAt);
+        }
+        await pending.markForAssignment(moved.id, moved.createdAt);
+      }
+      return stored;
+    });
+  }
 
   @override
   Future<core.MatrixAssignment> addLate(

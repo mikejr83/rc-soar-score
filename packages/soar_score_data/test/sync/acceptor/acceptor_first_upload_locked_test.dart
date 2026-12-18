@@ -152,15 +152,22 @@ void _tests(Backend backend) {
       final accepted = await harness.exchange(director, mutations: owned);
       await harness.acknowledge(owned, accepted.results);
       final sent = await harness.outbox(scope);
+      // The engine never splits an operation across requests.
+      var head = 3;
+      while (head < sent.length &&
+          sent[head].aggregateId != null &&
+          sent[head].aggregateId == sent[head - 1].aggregateId) {
+        head++;
+      }
       final first = await harness.exchange(
         scope,
-        mutations: sent.take(3).toList(),
+        mutations: sent.take(head).toList(),
         firstUpload: phase,
       );
       expect(first.results.map((r) => r.outcome).toSet(), {
         core.MutationOutcome.accepted,
       });
-      tail = sent.skip(3).toList();
+      tail = sent.skip(head).toList();
       afterHead = first.serverSequence;
     }
 
@@ -200,8 +207,15 @@ void _tests(Backend backend) {
     test('a change made after the upload began is not history', () async {
       await prepare(core.AdminLock.locked);
       await sendHead(phase: FirstUploadPhase.open);
-      // The Contest row is never subject to the lock rule; take another.
-      final index = tail.indexWhere((m) => m.entityType != 'Contest');
+      // The Contest row is never subject to the lock rule; take another,
+      // One that follows the Contest change that locked the contest, and is
+      // not part of an operation.
+      final locked = tail.lastIndexWhere((m) => m.entityType == 'Contest');
+      final index = tail.indexWhere(
+        (m) => m.entityType != 'Contest' && m.aggregateId == null,
+        locked + 1,
+      );
+      expect(index, isNonNegative);
       final original = tail[index];
       final later = SyncMutation(
         id: original.id,

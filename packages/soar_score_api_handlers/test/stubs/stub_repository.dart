@@ -147,6 +147,11 @@ class StubRepository implements core.Repository {
   @override
   core.ScoreAttemptRepository get scoreAttemptRepository => scoreAttempts;
 
+  final reviewRequests = StubReviewRequestRepository();
+
+  @override
+  core.ReviewRequestRepository get reviewRequestRepository => reviewRequests;
+
   @override
   core.OfficialScoreRepository get officialScoreRepository => officialScores;
 

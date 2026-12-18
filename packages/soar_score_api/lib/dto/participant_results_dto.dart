@@ -138,6 +138,7 @@ class ParticipantStandingDto {
     required this.score,
     required this.isYou,
     this.tied = false,
+    this.reviewPending = false,
   });
 
   factory ParticipantStandingDto.fromJson(Map<String, dynamic> json) =>
@@ -149,6 +150,11 @@ class ParticipantStandingDto {
   final num score;
   final bool isYou;
   final bool tied;
+
+  /// The pilot has a score under an open review request in the round the
+  /// standings are as of, or an earlier one. The standings still use the score
+  /// as it was entered.
+  final bool reviewPending;
 
   Map<String, dynamic> toJson() => _$ParticipantStandingDtoToJson(this);
 }

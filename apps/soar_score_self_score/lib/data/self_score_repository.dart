@@ -9,6 +9,7 @@ import '../models/past_contests.dart';
 import '../models/pilot_overview.dart';
 import '../models/pilot_retirement.dart';
 import '../models/results_view.dart';
+import '../models/score_review.dart';
 import '../models/score_submission.dart';
 import '../models/team_overview.dart';
 
@@ -136,6 +137,22 @@ abstract interface class SelfScoreRepository {
   /// [SelfScoreOfflineException] when the server could not be reached, in
   /// which case the same [ScoreSubmission] can be sent again safely.
   Future<SubmitResult> submitScore(ScoreSubmission submission);
+
+  /// Where the review of the flight stands and whether one can be requested
+  /// (#1174). [flight] names a re-flight; the original is 1. Throws
+  /// [SelfScoreLoadException] when it cannot be had.
+  Future<ScoreReview> scoreReview(
+    String contestId,
+    String pilotId,
+    int round, {
+    int flight = 1,
+  });
+
+  /// Asks the director to review the flight's score. Resolves with what the
+  /// server decided; a refusal is a [ReviewRefused], not an exception. Throws
+  /// [SelfScoreOfflineException] when the server could not be reached, in
+  /// which case the same [ReviewSubmission] can be sent again safely.
+  Future<ReviewResult> requestReview(ReviewSubmission submission);
 
   /// The signed-in pilot's own invitation link, to copy to another device.
   /// Never log it. Throws [SelfScoreLoadException] when it cannot be had.

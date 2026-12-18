@@ -21839,6 +21839,589 @@ class RequestThrottlesCompanion extends UpdateCompanion<RequestThrottleData> {
   }
 }
 
+class $PublicationPendingUpdatesTable extends PublicationPendingUpdates
+    with
+        TableInfo<
+          $PublicationPendingUpdatesTable,
+          PublicationPendingUpdateData
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PublicationPendingUpdatesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _contestIdMeta = const VerificationMeta(
+    'contestId',
+  );
+  @override
+  late final GeneratedColumn<String> contestId = GeneratedColumn<String>(
+    'contest_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES contests (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _roundIdMeta = const VerificationMeta(
+    'roundId',
+  );
+  @override
+  late final GeneratedColumn<String> roundId = GeneratedColumn<String>(
+    'round_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _publishedVersionMeta = const VerificationMeta(
+    'publishedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> publishedVersion = GeneratedColumn<int>(
+    'published_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _identityVersionMeta = const VerificationMeta(
+    'identityVersion',
+  );
+  @override
+  late final GeneratedColumn<int> identityVersion = GeneratedColumn<int>(
+    'identity_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _publishedIdentityVersionMeta =
+      const VerificationMeta('publishedIdentityVersion');
+  @override
+  late final GeneratedColumn<int> publishedIdentityVersion =
+      GeneratedColumn<int>(
+        'published_identity_version',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(0),
+      );
+  static const VerificationMeta _identitySnapshotMeta = const VerificationMeta(
+    'identitySnapshot',
+  );
+  @override
+  late final GeneratedColumn<String> identitySnapshot = GeneratedColumn<String>(
+    'identity_snapshot',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _markedAtMeta = const VerificationMeta(
+    'markedAt',
+  );
+  @override
+  late final GeneratedColumn<String> markedAt = GeneratedColumn<String>(
+    'marked_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    contestId,
+    roundId,
+    version,
+    publishedVersion,
+    identityVersion,
+    publishedIdentityVersion,
+    identitySnapshot,
+    markedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'publication_pending_updates';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PublicationPendingUpdateData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('contest_id')) {
+      context.handle(
+        _contestIdMeta,
+        contestId.isAcceptableOrUnknown(data['contest_id']!, _contestIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_contestIdMeta);
+    }
+    if (data.containsKey('round_id')) {
+      context.handle(
+        _roundIdMeta,
+        roundId.isAcceptableOrUnknown(data['round_id']!, _roundIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_roundIdMeta);
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_versionMeta);
+    }
+    if (data.containsKey('published_version')) {
+      context.handle(
+        _publishedVersionMeta,
+        publishedVersion.isAcceptableOrUnknown(
+          data['published_version']!,
+          _publishedVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('identity_version')) {
+      context.handle(
+        _identityVersionMeta,
+        identityVersion.isAcceptableOrUnknown(
+          data['identity_version']!,
+          _identityVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('published_identity_version')) {
+      context.handle(
+        _publishedIdentityVersionMeta,
+        publishedIdentityVersion.isAcceptableOrUnknown(
+          data['published_identity_version']!,
+          _publishedIdentityVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('identity_snapshot')) {
+      context.handle(
+        _identitySnapshotMeta,
+        identitySnapshot.isAcceptableOrUnknown(
+          data['identity_snapshot']!,
+          _identitySnapshotMeta,
+        ),
+      );
+    }
+    if (data.containsKey('marked_at')) {
+      context.handle(
+        _markedAtMeta,
+        markedAt.isAcceptableOrUnknown(data['marked_at']!, _markedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_markedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {contestId, roundId};
+  @override
+  PublicationPendingUpdateData map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PublicationPendingUpdateData(
+      contestId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}contest_id'],
+      )!,
+      roundId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}round_id'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      publishedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}published_version'],
+      )!,
+      identityVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}identity_version'],
+      )!,
+      publishedIdentityVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}published_identity_version'],
+      )!,
+      identitySnapshot: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}identity_snapshot'],
+      ),
+      markedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}marked_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PublicationPendingUpdatesTable createAlias(String alias) {
+    return $PublicationPendingUpdatesTable(attachedDatabase, alias);
+  }
+}
+
+class PublicationPendingUpdateData extends DataClass
+    implements Insertable<PublicationPendingUpdateData> {
+  final String contestId;
+
+  /// The round the changed score is flown in; no key, since a dropped round
+  /// only leaves a stale entry that the next publish clears.
+  final String roundId;
+
+  /// How many times the round was marked (1 for the first). Rows are kept
+  /// after a publish, so this only grows and a version is never reused: the
+  /// publication key of a pending state can never repeat.
+  final int version;
+
+  /// The version a publish has shown; the round is pending while [version]
+  /// is greater.
+  final int publishedVersion;
+
+  /// For the contest-level entry (the round id is the contest's own id): how
+  /// many times a change to what the contest identity shows (name, dates,
+  /// venue, results visibility, completion) was marked. A publish compares
+  /// the contest identity only while this is greater than
+  /// [publishedIdentityVersion], so a pending roster or matrix change never
+  /// publishes a staged contest edit (#1206).
+  final int identityVersion;
+
+  /// The identity version a publish has shown.
+  final int publishedIdentityVersion;
+
+  /// The contest row (JSON) as the latest sync write that changed the
+  /// contest identity left it, so a recovery publishes the accepted values
+  /// even when a later hosted edit is staged (#1206). Cleared when a publish
+  /// shows that identity change.
+  final String? identitySnapshot;
+
+  /// When the round was last marked, UTC, ISO 8601 with milliseconds.
+  final String markedAt;
+  const PublicationPendingUpdateData({
+    required this.contestId,
+    required this.roundId,
+    required this.version,
+    required this.publishedVersion,
+    required this.identityVersion,
+    required this.publishedIdentityVersion,
+    this.identitySnapshot,
+    required this.markedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['contest_id'] = Variable<String>(contestId);
+    map['round_id'] = Variable<String>(roundId);
+    map['version'] = Variable<int>(version);
+    map['published_version'] = Variable<int>(publishedVersion);
+    map['identity_version'] = Variable<int>(identityVersion);
+    map['published_identity_version'] = Variable<int>(publishedIdentityVersion);
+    if (!nullToAbsent || identitySnapshot != null) {
+      map['identity_snapshot'] = Variable<String>(identitySnapshot);
+    }
+    map['marked_at'] = Variable<String>(markedAt);
+    return map;
+  }
+
+  PublicationPendingUpdatesCompanion toCompanion(bool nullToAbsent) {
+    return PublicationPendingUpdatesCompanion(
+      contestId: Value(contestId),
+      roundId: Value(roundId),
+      version: Value(version),
+      publishedVersion: Value(publishedVersion),
+      identityVersion: Value(identityVersion),
+      publishedIdentityVersion: Value(publishedIdentityVersion),
+      identitySnapshot: identitySnapshot == null && nullToAbsent
+          ? const Value.absent()
+          : Value(identitySnapshot),
+      markedAt: Value(markedAt),
+    );
+  }
+
+  factory PublicationPendingUpdateData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PublicationPendingUpdateData(
+      contestId: serializer.fromJson<String>(json['contestId']),
+      roundId: serializer.fromJson<String>(json['roundId']),
+      version: serializer.fromJson<int>(json['version']),
+      publishedVersion: serializer.fromJson<int>(json['publishedVersion']),
+      identityVersion: serializer.fromJson<int>(json['identityVersion']),
+      publishedIdentityVersion: serializer.fromJson<int>(
+        json['publishedIdentityVersion'],
+      ),
+      identitySnapshot: serializer.fromJson<String?>(json['identitySnapshot']),
+      markedAt: serializer.fromJson<String>(json['markedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'contestId': serializer.toJson<String>(contestId),
+      'roundId': serializer.toJson<String>(roundId),
+      'version': serializer.toJson<int>(version),
+      'publishedVersion': serializer.toJson<int>(publishedVersion),
+      'identityVersion': serializer.toJson<int>(identityVersion),
+      'publishedIdentityVersion': serializer.toJson<int>(
+        publishedIdentityVersion,
+      ),
+      'identitySnapshot': serializer.toJson<String?>(identitySnapshot),
+      'markedAt': serializer.toJson<String>(markedAt),
+    };
+  }
+
+  PublicationPendingUpdateData copyWith({
+    String? contestId,
+    String? roundId,
+    int? version,
+    int? publishedVersion,
+    int? identityVersion,
+    int? publishedIdentityVersion,
+    Value<String?> identitySnapshot = const Value.absent(),
+    String? markedAt,
+  }) => PublicationPendingUpdateData(
+    contestId: contestId ?? this.contestId,
+    roundId: roundId ?? this.roundId,
+    version: version ?? this.version,
+    publishedVersion: publishedVersion ?? this.publishedVersion,
+    identityVersion: identityVersion ?? this.identityVersion,
+    publishedIdentityVersion:
+        publishedIdentityVersion ?? this.publishedIdentityVersion,
+    identitySnapshot: identitySnapshot.present
+        ? identitySnapshot.value
+        : this.identitySnapshot,
+    markedAt: markedAt ?? this.markedAt,
+  );
+  PublicationPendingUpdateData copyWithCompanion(
+    PublicationPendingUpdatesCompanion data,
+  ) {
+    return PublicationPendingUpdateData(
+      contestId: data.contestId.present ? data.contestId.value : this.contestId,
+      roundId: data.roundId.present ? data.roundId.value : this.roundId,
+      version: data.version.present ? data.version.value : this.version,
+      publishedVersion: data.publishedVersion.present
+          ? data.publishedVersion.value
+          : this.publishedVersion,
+      identityVersion: data.identityVersion.present
+          ? data.identityVersion.value
+          : this.identityVersion,
+      publishedIdentityVersion: data.publishedIdentityVersion.present
+          ? data.publishedIdentityVersion.value
+          : this.publishedIdentityVersion,
+      identitySnapshot: data.identitySnapshot.present
+          ? data.identitySnapshot.value
+          : this.identitySnapshot,
+      markedAt: data.markedAt.present ? data.markedAt.value : this.markedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PublicationPendingUpdateData(')
+          ..write('contestId: $contestId, ')
+          ..write('roundId: $roundId, ')
+          ..write('version: $version, ')
+          ..write('publishedVersion: $publishedVersion, ')
+          ..write('identityVersion: $identityVersion, ')
+          ..write('publishedIdentityVersion: $publishedIdentityVersion, ')
+          ..write('identitySnapshot: $identitySnapshot, ')
+          ..write('markedAt: $markedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    contestId,
+    roundId,
+    version,
+    publishedVersion,
+    identityVersion,
+    publishedIdentityVersion,
+    identitySnapshot,
+    markedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PublicationPendingUpdateData &&
+          other.contestId == this.contestId &&
+          other.roundId == this.roundId &&
+          other.version == this.version &&
+          other.publishedVersion == this.publishedVersion &&
+          other.identityVersion == this.identityVersion &&
+          other.publishedIdentityVersion == this.publishedIdentityVersion &&
+          other.identitySnapshot == this.identitySnapshot &&
+          other.markedAt == this.markedAt);
+}
+
+class PublicationPendingUpdatesCompanion
+    extends UpdateCompanion<PublicationPendingUpdateData> {
+  final Value<String> contestId;
+  final Value<String> roundId;
+  final Value<int> version;
+  final Value<int> publishedVersion;
+  final Value<int> identityVersion;
+  final Value<int> publishedIdentityVersion;
+  final Value<String?> identitySnapshot;
+  final Value<String> markedAt;
+  final Value<int> rowid;
+  const PublicationPendingUpdatesCompanion({
+    this.contestId = const Value.absent(),
+    this.roundId = const Value.absent(),
+    this.version = const Value.absent(),
+    this.publishedVersion = const Value.absent(),
+    this.identityVersion = const Value.absent(),
+    this.publishedIdentityVersion = const Value.absent(),
+    this.identitySnapshot = const Value.absent(),
+    this.markedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PublicationPendingUpdatesCompanion.insert({
+    required String contestId,
+    required String roundId,
+    required int version,
+    this.publishedVersion = const Value.absent(),
+    this.identityVersion = const Value.absent(),
+    this.publishedIdentityVersion = const Value.absent(),
+    this.identitySnapshot = const Value.absent(),
+    required String markedAt,
+    this.rowid = const Value.absent(),
+  }) : contestId = Value(contestId),
+       roundId = Value(roundId),
+       version = Value(version),
+       markedAt = Value(markedAt);
+  static Insertable<PublicationPendingUpdateData> custom({
+    Expression<String>? contestId,
+    Expression<String>? roundId,
+    Expression<int>? version,
+    Expression<int>? publishedVersion,
+    Expression<int>? identityVersion,
+    Expression<int>? publishedIdentityVersion,
+    Expression<String>? identitySnapshot,
+    Expression<String>? markedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (contestId != null) 'contest_id': contestId,
+      if (roundId != null) 'round_id': roundId,
+      if (version != null) 'version': version,
+      if (publishedVersion != null) 'published_version': publishedVersion,
+      if (identityVersion != null) 'identity_version': identityVersion,
+      if (publishedIdentityVersion != null)
+        'published_identity_version': publishedIdentityVersion,
+      if (identitySnapshot != null) 'identity_snapshot': identitySnapshot,
+      if (markedAt != null) 'marked_at': markedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PublicationPendingUpdatesCompanion copyWith({
+    Value<String>? contestId,
+    Value<String>? roundId,
+    Value<int>? version,
+    Value<int>? publishedVersion,
+    Value<int>? identityVersion,
+    Value<int>? publishedIdentityVersion,
+    Value<String?>? identitySnapshot,
+    Value<String>? markedAt,
+    Value<int>? rowid,
+  }) {
+    return PublicationPendingUpdatesCompanion(
+      contestId: contestId ?? this.contestId,
+      roundId: roundId ?? this.roundId,
+      version: version ?? this.version,
+      publishedVersion: publishedVersion ?? this.publishedVersion,
+      identityVersion: identityVersion ?? this.identityVersion,
+      publishedIdentityVersion:
+          publishedIdentityVersion ?? this.publishedIdentityVersion,
+      identitySnapshot: identitySnapshot ?? this.identitySnapshot,
+      markedAt: markedAt ?? this.markedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (contestId.present) {
+      map['contest_id'] = Variable<String>(contestId.value);
+    }
+    if (roundId.present) {
+      map['round_id'] = Variable<String>(roundId.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (publishedVersion.present) {
+      map['published_version'] = Variable<int>(publishedVersion.value);
+    }
+    if (identityVersion.present) {
+      map['identity_version'] = Variable<int>(identityVersion.value);
+    }
+    if (publishedIdentityVersion.present) {
+      map['published_identity_version'] = Variable<int>(
+        publishedIdentityVersion.value,
+      );
+    }
+    if (identitySnapshot.present) {
+      map['identity_snapshot'] = Variable<String>(identitySnapshot.value);
+    }
+    if (markedAt.present) {
+      map['marked_at'] = Variable<String>(markedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PublicationPendingUpdatesCompanion(')
+          ..write('contestId: $contestId, ')
+          ..write('roundId: $roundId, ')
+          ..write('version: $version, ')
+          ..write('publishedVersion: $publishedVersion, ')
+          ..write('identityVersion: $identityVersion, ')
+          ..write('publishedIdentityVersion: $publishedIdentityVersion, ')
+          ..write('identitySnapshot: $identitySnapshot, ')
+          ..write('markedAt: $markedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $InvitationsTable extends Invitations
     with TableInfo<$InvitationsTable, InvitationData> {
   @override
@@ -30970,6 +31553,44 @@ class $ReviewRequestsTable extends ReviewRequests
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _requesterKindMeta = const VerificationMeta(
+    'requesterKind',
+  );
+  @override
+  late final GeneratedColumn<String> requesterKind = GeneratedColumn<String>(
+    'requester_kind',
+    aliasedName,
+    false,
+    check: () => requesterKind.isIn(reviewRequesterKindValues),
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('Account'),
+  );
+  static const VerificationMeta _invitationIdMeta = const VerificationMeta(
+    'invitationId',
+  );
+  @override
+  late final GeneratedColumn<String> invitationId = GeneratedColumn<String>(
+    'invitation_id',
+    aliasedName,
+    true,
+    check: () => const CustomExpression<bool>(
+      "(requester_kind = 'Account') = (invitation_id IS NULL)",
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _clientMutationIdMeta = const VerificationMeta(
+    'clientMutationId',
+  );
+  @override
+  late final GeneratedColumn<String> clientMutationId = GeneratedColumn<String>(
+    'client_mutation_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _baseScoreRevisionMeta = const VerificationMeta(
     'baseScoreRevision',
   );
@@ -31069,6 +31690,9 @@ class $ReviewRequestsTable extends ReviewRequests
     proposedComponents,
     participantMessage,
     requesterId,
+    requesterKind,
+    invitationId,
+    clientMutationId,
     baseScoreRevision,
     requestedAt,
     state,
@@ -31144,6 +31768,33 @@ class $ReviewRequestsTable extends ReviewRequests
       );
     } else if (isInserting) {
       context.missing(_requesterIdMeta);
+    }
+    if (data.containsKey('requester_kind')) {
+      context.handle(
+        _requesterKindMeta,
+        requesterKind.isAcceptableOrUnknown(
+          data['requester_kind']!,
+          _requesterKindMeta,
+        ),
+      );
+    }
+    if (data.containsKey('invitation_id')) {
+      context.handle(
+        _invitationIdMeta,
+        invitationId.isAcceptableOrUnknown(
+          data['invitation_id']!,
+          _invitationIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('client_mutation_id')) {
+      context.handle(
+        _clientMutationIdMeta,
+        clientMutationId.isAcceptableOrUnknown(
+          data['client_mutation_id']!,
+          _clientMutationIdMeta,
+        ),
+      );
     }
     if (data.containsKey('base_score_revision')) {
       context.handle(
@@ -31250,6 +31901,18 @@ class $ReviewRequestsTable extends ReviewRequests
         DriftSqlType.string,
         data['${effectivePrefix}requester_id'],
       )!,
+      requesterKind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}requester_kind'],
+      )!,
+      invitationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}invitation_id'],
+      ),
+      clientMutationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}client_mutation_id'],
+      ),
       baseScoreRevision: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}base_score_revision'],
@@ -31299,6 +31962,15 @@ class ReviewRequestData extends DataClass
   final String proposedComponents;
   final String? participantMessage;
   final String requesterId;
+
+  /// `Account`, `GuestPilot` or `GuestHelper` (v6).
+  final String requesterKind;
+
+  /// The invitation a guest requester used (v6); set exactly when the requester is a guest.
+  final String? invitationId;
+
+  /// The caller's retry key, unique per contest (v6); null before v6.
+  final String? clientMutationId;
   final int baseScoreRevision;
   final String requestedAt;
   final String state;
@@ -31314,6 +31986,9 @@ class ReviewRequestData extends DataClass
     required this.proposedComponents,
     this.participantMessage,
     required this.requesterId,
+    required this.requesterKind,
+    this.invitationId,
+    this.clientMutationId,
     required this.baseScoreRevision,
     required this.requestedAt,
     required this.state,
@@ -31334,6 +32009,13 @@ class ReviewRequestData extends DataClass
       map['participant_message'] = Variable<String>(participantMessage);
     }
     map['requester_id'] = Variable<String>(requesterId);
+    map['requester_kind'] = Variable<String>(requesterKind);
+    if (!nullToAbsent || invitationId != null) {
+      map['invitation_id'] = Variable<String>(invitationId);
+    }
+    if (!nullToAbsent || clientMutationId != null) {
+      map['client_mutation_id'] = Variable<String>(clientMutationId);
+    }
     map['base_score_revision'] = Variable<int>(baseScoreRevision);
     map['requested_at'] = Variable<String>(requestedAt);
     map['state'] = Variable<String>(state);
@@ -31363,6 +32045,13 @@ class ReviewRequestData extends DataClass
           ? const Value.absent()
           : Value(participantMessage),
       requesterId: Value(requesterId),
+      requesterKind: Value(requesterKind),
+      invitationId: invitationId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(invitationId),
+      clientMutationId: clientMutationId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(clientMutationId),
       baseScoreRevision: Value(baseScoreRevision),
       requestedAt: Value(requestedAt),
       state: Value(state),
@@ -31400,6 +32089,9 @@ class ReviewRequestData extends DataClass
         json['participantMessage'],
       ),
       requesterId: serializer.fromJson<String>(json['requesterId']),
+      requesterKind: serializer.fromJson<String>(json['requesterKind']),
+      invitationId: serializer.fromJson<String?>(json['invitationId']),
+      clientMutationId: serializer.fromJson<String?>(json['clientMutationId']),
       baseScoreRevision: serializer.fromJson<int>(json['baseScoreRevision']),
       requestedAt: serializer.fromJson<String>(json['requestedAt']),
       state: serializer.fromJson<String>(json['state']),
@@ -31422,6 +32114,9 @@ class ReviewRequestData extends DataClass
       'proposedComponents': serializer.toJson<String>(proposedComponents),
       'participantMessage': serializer.toJson<String?>(participantMessage),
       'requesterId': serializer.toJson<String>(requesterId),
+      'requesterKind': serializer.toJson<String>(requesterKind),
+      'invitationId': serializer.toJson<String?>(invitationId),
+      'clientMutationId': serializer.toJson<String?>(clientMutationId),
       'baseScoreRevision': serializer.toJson<int>(baseScoreRevision),
       'requestedAt': serializer.toJson<String>(requestedAt),
       'state': serializer.toJson<String>(state),
@@ -31440,6 +32135,9 @@ class ReviewRequestData extends DataClass
     String? proposedComponents,
     Value<String?> participantMessage = const Value.absent(),
     String? requesterId,
+    String? requesterKind,
+    Value<String?> invitationId = const Value.absent(),
+    Value<String?> clientMutationId = const Value.absent(),
     int? baseScoreRevision,
     String? requestedAt,
     String? state,
@@ -31457,6 +32155,11 @@ class ReviewRequestData extends DataClass
         ? participantMessage.value
         : this.participantMessage,
     requesterId: requesterId ?? this.requesterId,
+    requesterKind: requesterKind ?? this.requesterKind,
+    invitationId: invitationId.present ? invitationId.value : this.invitationId,
+    clientMutationId: clientMutationId.present
+        ? clientMutationId.value
+        : this.clientMutationId,
     baseScoreRevision: baseScoreRevision ?? this.baseScoreRevision,
     requestedAt: requestedAt ?? this.requestedAt,
     state: state ?? this.state,
@@ -31488,6 +32191,15 @@ class ReviewRequestData extends DataClass
       requesterId: data.requesterId.present
           ? data.requesterId.value
           : this.requesterId,
+      requesterKind: data.requesterKind.present
+          ? data.requesterKind.value
+          : this.requesterKind,
+      invitationId: data.invitationId.present
+          ? data.invitationId.value
+          : this.invitationId,
+      clientMutationId: data.clientMutationId.present
+          ? data.clientMutationId.value
+          : this.clientMutationId,
       baseScoreRevision: data.baseScoreRevision.present
           ? data.baseScoreRevision.value
           : this.baseScoreRevision,
@@ -31520,6 +32232,9 @@ class ReviewRequestData extends DataClass
           ..write('proposedComponents: $proposedComponents, ')
           ..write('participantMessage: $participantMessage, ')
           ..write('requesterId: $requesterId, ')
+          ..write('requesterKind: $requesterKind, ')
+          ..write('invitationId: $invitationId, ')
+          ..write('clientMutationId: $clientMutationId, ')
           ..write('baseScoreRevision: $baseScoreRevision, ')
           ..write('requestedAt: $requestedAt, ')
           ..write('state: $state, ')
@@ -31540,6 +32255,9 @@ class ReviewRequestData extends DataClass
     proposedComponents,
     participantMessage,
     requesterId,
+    requesterKind,
+    invitationId,
+    clientMutationId,
     baseScoreRevision,
     requestedAt,
     state,
@@ -31559,6 +32277,9 @@ class ReviewRequestData extends DataClass
           other.proposedComponents == this.proposedComponents &&
           other.participantMessage == this.participantMessage &&
           other.requesterId == this.requesterId &&
+          other.requesterKind == this.requesterKind &&
+          other.invitationId == this.invitationId &&
+          other.clientMutationId == this.clientMutationId &&
           other.baseScoreRevision == this.baseScoreRevision &&
           other.requestedAt == this.requestedAt &&
           other.state == this.state &&
@@ -31576,6 +32297,9 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
   final Value<String> proposedComponents;
   final Value<String?> participantMessage;
   final Value<String> requesterId;
+  final Value<String> requesterKind;
+  final Value<String?> invitationId;
+  final Value<String?> clientMutationId;
   final Value<int> baseScoreRevision;
   final Value<String> requestedAt;
   final Value<String> state;
@@ -31592,6 +32316,9 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
     this.proposedComponents = const Value.absent(),
     this.participantMessage = const Value.absent(),
     this.requesterId = const Value.absent(),
+    this.requesterKind = const Value.absent(),
+    this.invitationId = const Value.absent(),
+    this.clientMutationId = const Value.absent(),
     this.baseScoreRevision = const Value.absent(),
     this.requestedAt = const Value.absent(),
     this.state = const Value.absent(),
@@ -31609,6 +32336,9 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
     required String proposedComponents,
     this.participantMessage = const Value.absent(),
     required String requesterId,
+    this.requesterKind = const Value.absent(),
+    this.invitationId = const Value.absent(),
+    this.clientMutationId = const Value.absent(),
     required int baseScoreRevision,
     required String requestedAt,
     required String state,
@@ -31633,6 +32363,9 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
     Expression<String>? proposedComponents,
     Expression<String>? participantMessage,
     Expression<String>? requesterId,
+    Expression<String>? requesterKind,
+    Expression<String>? invitationId,
+    Expression<String>? clientMutationId,
     Expression<int>? baseScoreRevision,
     Expression<String>? requestedAt,
     Expression<String>? state,
@@ -31651,6 +32384,9 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
       if (proposedComponents != null) 'proposed_components': proposedComponents,
       if (participantMessage != null) 'participant_message': participantMessage,
       if (requesterId != null) 'requester_id': requesterId,
+      if (requesterKind != null) 'requester_kind': requesterKind,
+      if (invitationId != null) 'invitation_id': invitationId,
+      if (clientMutationId != null) 'client_mutation_id': clientMutationId,
       if (baseScoreRevision != null) 'base_score_revision': baseScoreRevision,
       if (requestedAt != null) 'requested_at': requestedAt,
       if (state != null) 'state': state,
@@ -31671,6 +32407,9 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
     Value<String>? proposedComponents,
     Value<String?>? participantMessage,
     Value<String>? requesterId,
+    Value<String>? requesterKind,
+    Value<String?>? invitationId,
+    Value<String?>? clientMutationId,
     Value<int>? baseScoreRevision,
     Value<String>? requestedAt,
     Value<String>? state,
@@ -31688,6 +32427,9 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
       proposedComponents: proposedComponents ?? this.proposedComponents,
       participantMessage: participantMessage ?? this.participantMessage,
       requesterId: requesterId ?? this.requesterId,
+      requesterKind: requesterKind ?? this.requesterKind,
+      invitationId: invitationId ?? this.invitationId,
+      clientMutationId: clientMutationId ?? this.clientMutationId,
       baseScoreRevision: baseScoreRevision ?? this.baseScoreRevision,
       requestedAt: requestedAt ?? this.requestedAt,
       state: state ?? this.state,
@@ -31720,6 +32462,15 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
     }
     if (requesterId.present) {
       map['requester_id'] = Variable<String>(requesterId.value);
+    }
+    if (requesterKind.present) {
+      map['requester_kind'] = Variable<String>(requesterKind.value);
+    }
+    if (invitationId.present) {
+      map['invitation_id'] = Variable<String>(invitationId.value);
+    }
+    if (clientMutationId.present) {
+      map['client_mutation_id'] = Variable<String>(clientMutationId.value);
     }
     if (baseScoreRevision.present) {
       map['base_score_revision'] = Variable<int>(baseScoreRevision.value);
@@ -31760,6 +32511,9 @@ class ReviewRequestsCompanion extends UpdateCompanion<ReviewRequestData> {
           ..write('proposedComponents: $proposedComponents, ')
           ..write('participantMessage: $participantMessage, ')
           ..write('requesterId: $requesterId, ')
+          ..write('requesterKind: $requesterKind, ')
+          ..write('invitationId: $invitationId, ')
+          ..write('clientMutationId: $clientMutationId, ')
           ..write('baseScoreRevision: $baseScoreRevision, ')
           ..write('requestedAt: $requestedAt, ')
           ..write('state: $state, ')
@@ -39611,6 +40365,8 @@ abstract class _$SoarScoreDatabase extends GeneratedDatabase {
   late final $RequestThrottlesTable requestThrottles = $RequestThrottlesTable(
     this,
   );
+  late final $PublicationPendingUpdatesTable publicationPendingUpdates =
+      $PublicationPendingUpdatesTable(this);
   late final $InvitationsTable invitations = $InvitationsTable(this);
   late final $MatrixRevisionsTable matrixRevisions = $MatrixRevisionsTable(
     this,
@@ -39681,6 +40437,7 @@ abstract class _$SoarScoreDatabase extends GeneratedDatabase {
     publicationParticipants,
     delistRequests,
     requestThrottles,
+    publicationPendingUpdates,
     invitations,
     matrixRevisions,
     rounds,
@@ -39763,6 +40520,15 @@ abstract class _$SoarScoreDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('publication_identities', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'contests',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [
+        TableUpdate('publication_pending_updates', kind: UpdateKind.delete),
+      ],
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
@@ -40047,6 +40813,31 @@ final class $$ContestsTableReferences
 
     final cache = $_typedResult.readTableOrNull(
       _publicationIdentitiesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $PublicationPendingUpdatesTable,
+    List<PublicationPendingUpdateData>
+  >
+  _publicationPendingUpdatesRefsTable(_$SoarScoreDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.publicationPendingUpdates,
+        aliasName: 'contests__id__publication_pending_updates__contest_id',
+      );
+
+  $$PublicationPendingUpdatesTableProcessedTableManager
+  get publicationPendingUpdatesRefs {
+    final manager = $$PublicationPendingUpdatesTableTableManager(
+      $_db,
+      $_db.publicationPendingUpdates,
+    ).filter((f) => f.contestId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _publicationPendingUpdatesRefsTable($_db),
     );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
@@ -40594,6 +41385,33 @@ class $$ContestsTableFilterComposer
               }) => $$PublicationIdentitiesTableFilterComposer(
                 $db: $db,
                 $table: $db.publicationIdentities,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<bool> publicationPendingUpdatesRefs(
+    Expression<bool> Function($$PublicationPendingUpdatesTableFilterComposer f)
+    f,
+  ) {
+    final $$PublicationPendingUpdatesTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.publicationPendingUpdates,
+          getReferencedColumn: (t) => t.contestId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$PublicationPendingUpdatesTableFilterComposer(
+                $db: $db,
+                $table: $db.publicationPendingUpdates,
                 $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
                 joinBuilder: joinBuilder,
                 $removeJoinBuilderFromRootComposer:
@@ -41299,6 +42117,33 @@ class $$ContestsTableAnnotationComposer
     return f(composer);
   }
 
+  Expression<T> publicationPendingUpdatesRefs<T extends Object>(
+    Expression<T> Function($$PublicationPendingUpdatesTableAnnotationComposer a)
+    f,
+  ) {
+    final $$PublicationPendingUpdatesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.publicationPendingUpdates,
+          getReferencedColumn: (t) => t.contestId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$PublicationPendingUpdatesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.publicationPendingUpdates,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
   Expression<T> invitationsRefs<T extends Object>(
     Expression<T> Function($$InvitationsTableAnnotationComposer a) f,
   ) {
@@ -41674,6 +42519,7 @@ class $$ContestsTableTableManager
             bool teamMembershipsRefs,
             bool contestModelLinksRefs,
             bool publicationIdentitiesRefs,
+            bool publicationPendingUpdatesRefs,
             bool invitationsRefs,
             bool matrixRevisionsRefs,
             bool roundsRefs,
@@ -41805,6 +42651,7 @@ class $$ContestsTableTableManager
                 teamMembershipsRefs = false,
                 contestModelLinksRefs = false,
                 publicationIdentitiesRefs = false,
+                publicationPendingUpdatesRefs = false,
                 invitationsRefs = false,
                 matrixRevisionsRefs = false,
                 roundsRefs = false,
@@ -41830,6 +42677,8 @@ class $$ContestsTableTableManager
                     if (teamMembershipsRefs) db.teamMemberships,
                     if (contestModelLinksRefs) db.contestModelLinks,
                     if (publicationIdentitiesRefs) db.publicationIdentities,
+                    if (publicationPendingUpdatesRefs)
+                      db.publicationPendingUpdates,
                     if (invitationsRefs) db.invitations,
                     if (matrixRevisionsRefs) db.matrixRevisions,
                     if (roundsRefs) db.rounds,
@@ -41964,6 +42813,26 @@ class $$ContestsTableTableManager
                                 table,
                                 p0,
                               ).publicationIdentitiesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'contest_id',
+                          typedResults: items,
+                        ),
+                      if (publicationPendingUpdatesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ContestData,
+                          $ContestsTable,
+                          PublicationPendingUpdateData,
+                          $PublicationPendingUpdatesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ContestsTableReferences
+                              ._publicationPendingUpdatesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ContestsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).publicationPendingUpdatesRefs,
                           currentColumn: 'id',
                           referencedColumn: 'contest_id',
                           typedResults: items,
@@ -42275,6 +43144,7 @@ typedef $$ContestsTableProcessedTableManager =
         bool teamMembershipsRefs,
         bool contestModelLinksRefs,
         bool publicationIdentitiesRefs,
+        bool publicationPendingUpdatesRefs,
         bool invitationsRefs,
         bool matrixRevisionsRefs,
         bool roundsRefs,
@@ -62002,6 +62872,417 @@ typedef $$RequestThrottlesTableProcessedTableManager =
       RequestThrottleData,
       PrefetchHooks Function()
     >;
+typedef $$PublicationPendingUpdatesTableCreateCompanionBuilder =
+    PublicationPendingUpdatesCompanion Function({
+      required String contestId,
+      required String roundId,
+      required int version,
+      Value<int> publishedVersion,
+      Value<int> identityVersion,
+      Value<int> publishedIdentityVersion,
+      Value<String?> identitySnapshot,
+      required String markedAt,
+      Value<int> rowid,
+    });
+typedef $$PublicationPendingUpdatesTableUpdateCompanionBuilder =
+    PublicationPendingUpdatesCompanion Function({
+      Value<String> contestId,
+      Value<String> roundId,
+      Value<int> version,
+      Value<int> publishedVersion,
+      Value<int> identityVersion,
+      Value<int> publishedIdentityVersion,
+      Value<String?> identitySnapshot,
+      Value<String> markedAt,
+      Value<int> rowid,
+    });
+
+final class $$PublicationPendingUpdatesTableReferences
+    extends
+        BaseReferences<
+          _$SoarScoreDatabase,
+          $PublicationPendingUpdatesTable,
+          PublicationPendingUpdateData
+        > {
+  $$PublicationPendingUpdatesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ContestsTable _contestIdTable(_$SoarScoreDatabase db) => db.contests
+      .createAlias('publication_pending_updates__contest_id__contests__id');
+
+  $$ContestsTableProcessedTableManager get contestId {
+    final $_column = $_itemColumn<String>('contest_id')!;
+
+    final manager = $$ContestsTableTableManager(
+      $_db,
+      $_db.contests,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_contestIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$PublicationPendingUpdatesTableFilterComposer
+    extends Composer<_$SoarScoreDatabase, $PublicationPendingUpdatesTable> {
+  $$PublicationPendingUpdatesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get roundId => $composableBuilder(
+    column: $table.roundId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get publishedVersion => $composableBuilder(
+    column: $table.publishedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get identityVersion => $composableBuilder(
+    column: $table.identityVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get publishedIdentityVersion => $composableBuilder(
+    column: $table.publishedIdentityVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get identitySnapshot => $composableBuilder(
+    column: $table.identitySnapshot,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get markedAt => $composableBuilder(
+    column: $table.markedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ContestsTableFilterComposer get contestId {
+    final $$ContestsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.contestId,
+      referencedTable: $db.contests,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ContestsTableFilterComposer(
+            $db: $db,
+            $table: $db.contests,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PublicationPendingUpdatesTableOrderingComposer
+    extends Composer<_$SoarScoreDatabase, $PublicationPendingUpdatesTable> {
+  $$PublicationPendingUpdatesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get roundId => $composableBuilder(
+    column: $table.roundId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get publishedVersion => $composableBuilder(
+    column: $table.publishedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get identityVersion => $composableBuilder(
+    column: $table.identityVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get publishedIdentityVersion => $composableBuilder(
+    column: $table.publishedIdentityVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get identitySnapshot => $composableBuilder(
+    column: $table.identitySnapshot,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get markedAt => $composableBuilder(
+    column: $table.markedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ContestsTableOrderingComposer get contestId {
+    final $$ContestsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.contestId,
+      referencedTable: $db.contests,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ContestsTableOrderingComposer(
+            $db: $db,
+            $table: $db.contests,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PublicationPendingUpdatesTableAnnotationComposer
+    extends Composer<_$SoarScoreDatabase, $PublicationPendingUpdatesTable> {
+  $$PublicationPendingUpdatesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get roundId =>
+      $composableBuilder(column: $table.roundId, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<int> get publishedVersion => $composableBuilder(
+    column: $table.publishedVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get identityVersion => $composableBuilder(
+    column: $table.identityVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get publishedIdentityVersion => $composableBuilder(
+    column: $table.publishedIdentityVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get identitySnapshot => $composableBuilder(
+    column: $table.identitySnapshot,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get markedAt =>
+      $composableBuilder(column: $table.markedAt, builder: (column) => column);
+
+  $$ContestsTableAnnotationComposer get contestId {
+    final $$ContestsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.contestId,
+      referencedTable: $db.contests,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ContestsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.contests,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PublicationPendingUpdatesTableTableManager
+    extends
+        RootTableManager<
+          _$SoarScoreDatabase,
+          $PublicationPendingUpdatesTable,
+          PublicationPendingUpdateData,
+          $$PublicationPendingUpdatesTableFilterComposer,
+          $$PublicationPendingUpdatesTableOrderingComposer,
+          $$PublicationPendingUpdatesTableAnnotationComposer,
+          $$PublicationPendingUpdatesTableCreateCompanionBuilder,
+          $$PublicationPendingUpdatesTableUpdateCompanionBuilder,
+          (
+            PublicationPendingUpdateData,
+            $$PublicationPendingUpdatesTableReferences,
+          ),
+          PublicationPendingUpdateData,
+          PrefetchHooks Function({bool contestId})
+        > {
+  $$PublicationPendingUpdatesTableTableManager(
+    _$SoarScoreDatabase db,
+    $PublicationPendingUpdatesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PublicationPendingUpdatesTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$PublicationPendingUpdatesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$PublicationPendingUpdatesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> contestId = const Value.absent(),
+                Value<String> roundId = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<int> publishedVersion = const Value.absent(),
+                Value<int> identityVersion = const Value.absent(),
+                Value<int> publishedIdentityVersion = const Value.absent(),
+                Value<String?> identitySnapshot = const Value.absent(),
+                Value<String> markedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PublicationPendingUpdatesCompanion(
+                contestId: contestId,
+                roundId: roundId,
+                version: version,
+                publishedVersion: publishedVersion,
+                identityVersion: identityVersion,
+                publishedIdentityVersion: publishedIdentityVersion,
+                identitySnapshot: identitySnapshot,
+                markedAt: markedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String contestId,
+                required String roundId,
+                required int version,
+                Value<int> publishedVersion = const Value.absent(),
+                Value<int> identityVersion = const Value.absent(),
+                Value<int> publishedIdentityVersion = const Value.absent(),
+                Value<String?> identitySnapshot = const Value.absent(),
+                required String markedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => PublicationPendingUpdatesCompanion.insert(
+                contestId: contestId,
+                roundId: roundId,
+                version: version,
+                publishedVersion: publishedVersion,
+                identityVersion: identityVersion,
+                publishedIdentityVersion: publishedIdentityVersion,
+                identitySnapshot: identitySnapshot,
+                markedAt: markedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $PublicationPendingUpdatesTable,
+                    PublicationPendingUpdateData
+                  >(table),
+                  $$PublicationPendingUpdatesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({contestId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (contestId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.contestId,
+                        referencedTable:
+                            $$PublicationPendingUpdatesTableReferences
+                                ._contestIdTable(db),
+                        referencedColumn:
+                            $$PublicationPendingUpdatesTableReferences
+                                ._contestIdTable(db)
+                                .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PublicationPendingUpdatesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$SoarScoreDatabase,
+      $PublicationPendingUpdatesTable,
+      PublicationPendingUpdateData,
+      $$PublicationPendingUpdatesTableFilterComposer,
+      $$PublicationPendingUpdatesTableOrderingComposer,
+      $$PublicationPendingUpdatesTableAnnotationComposer,
+      $$PublicationPendingUpdatesTableCreateCompanionBuilder,
+      $$PublicationPendingUpdatesTableUpdateCompanionBuilder,
+      (
+        PublicationPendingUpdateData,
+        $$PublicationPendingUpdatesTableReferences,
+      ),
+      PublicationPendingUpdateData,
+      PrefetchHooks Function({bool contestId})
+    >;
 typedef $$InvitationsTableCreateCompanionBuilder =
     InvitationsCompanion Function({
       required String id,
@@ -71627,6 +72908,9 @@ typedef $$ReviewRequestsTableCreateCompanionBuilder =
       required String proposedComponents,
       Value<String?> participantMessage,
       required String requesterId,
+      Value<String> requesterKind,
+      Value<String?> invitationId,
+      Value<String?> clientMutationId,
       required int baseScoreRevision,
       required String requestedAt,
       required String state,
@@ -71645,6 +72929,9 @@ typedef $$ReviewRequestsTableUpdateCompanionBuilder =
       Value<String> proposedComponents,
       Value<String?> participantMessage,
       Value<String> requesterId,
+      Value<String> requesterKind,
+      Value<String?> invitationId,
+      Value<String?> clientMutationId,
       Value<int> baseScoreRevision,
       Value<String> requestedAt,
       Value<String> state,
@@ -71752,6 +73039,21 @@ class $$ReviewRequestsTableFilterComposer
 
   ColumnFilters<String> get requesterId => $composableBuilder(
     column: $table.requesterId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get requesterKind => $composableBuilder(
+    column: $table.requesterKind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get invitationId => $composableBuilder(
+    column: $table.invitationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get clientMutationId => $composableBuilder(
+    column: $table.clientMutationId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -71889,6 +73191,21 @@ class $$ReviewRequestsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get requesterKind => $composableBuilder(
+    column: $table.requesterKind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get invitationId => $composableBuilder(
+    column: $table.invitationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get clientMutationId => $composableBuilder(
+    column: $table.clientMutationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get baseScoreRevision => $composableBuilder(
     column: $table.baseScoreRevision,
     builder: (column) => ColumnOrderings(column),
@@ -72018,6 +73335,21 @@ class $$ReviewRequestsTableAnnotationComposer
 
   GeneratedColumn<String> get requesterId => $composableBuilder(
     column: $table.requesterId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get requesterKind => $composableBuilder(
+    column: $table.requesterKind,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get invitationId => $composableBuilder(
+    column: $table.invitationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get clientMutationId => $composableBuilder(
+    column: $table.clientMutationId,
     builder: (column) => column,
   );
 
@@ -72163,6 +73495,9 @@ class $$ReviewRequestsTableTableManager
                 Value<String> proposedComponents = const Value.absent(),
                 Value<String?> participantMessage = const Value.absent(),
                 Value<String> requesterId = const Value.absent(),
+                Value<String> requesterKind = const Value.absent(),
+                Value<String?> invitationId = const Value.absent(),
+                Value<String?> clientMutationId = const Value.absent(),
                 Value<int> baseScoreRevision = const Value.absent(),
                 Value<String> requestedAt = const Value.absent(),
                 Value<String> state = const Value.absent(),
@@ -72179,6 +73514,9 @@ class $$ReviewRequestsTableTableManager
                 proposedComponents: proposedComponents,
                 participantMessage: participantMessage,
                 requesterId: requesterId,
+                requesterKind: requesterKind,
+                invitationId: invitationId,
+                clientMutationId: clientMutationId,
                 baseScoreRevision: baseScoreRevision,
                 requestedAt: requestedAt,
                 state: state,
@@ -72197,6 +73535,9 @@ class $$ReviewRequestsTableTableManager
                 required String proposedComponents,
                 Value<String?> participantMessage = const Value.absent(),
                 required String requesterId,
+                Value<String> requesterKind = const Value.absent(),
+                Value<String?> invitationId = const Value.absent(),
+                Value<String?> clientMutationId = const Value.absent(),
                 required int baseScoreRevision,
                 required String requestedAt,
                 required String state,
@@ -72213,6 +73554,9 @@ class $$ReviewRequestsTableTableManager
                 proposedComponents: proposedComponents,
                 participantMessage: participantMessage,
                 requesterId: requesterId,
+                requesterKind: requesterKind,
+                invitationId: invitationId,
+                clientMutationId: clientMutationId,
                 baseScoreRevision: baseScoreRevision,
                 requestedAt: requestedAt,
                 state: state,
@@ -77481,6 +78825,11 @@ class $SoarScoreDatabaseManager {
       $$DelistRequestsTableTableManager(_db, _db.delistRequests);
   $$RequestThrottlesTableTableManager get requestThrottles =>
       $$RequestThrottlesTableTableManager(_db, _db.requestThrottles);
+  $$PublicationPendingUpdatesTableTableManager get publicationPendingUpdates =>
+      $$PublicationPendingUpdatesTableTableManager(
+        _db,
+        _db.publicationPendingUpdates,
+      );
   $$InvitationsTableTableManager get invitations =>
       $$InvitationsTableTableManager(_db, _db.invitations);
   $$MatrixRevisionsTableTableManager get matrixRevisions =>

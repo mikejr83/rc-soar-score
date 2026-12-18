@@ -1,11 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_contest/services/workspace/controls/contest_transition.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../../support/matrix_test_support.dart';
 import '../../../support/next_step_widget_support.dart';
 import '../../../support/workspace_facts_support.dart';
+
+final _pendingText = AppLocalizationsEn().reviewPublicUpdatePending;
 
 Finder _key(String key) => find.byKey(ValueKey(key));
 
@@ -113,6 +116,26 @@ void main() {
       tester.widget<FilledButton>(_key('control-complete')).onPressed,
       isNull,
     );
+  });
+
+  testWidgets('a failed public update is shown with the completion', (
+    tester,
+  ) async {
+    final server = _server(_round(1))
+      ..actionPublicUpdateWarning = 'public update failed';
+    await pumpWorkspace(tester, server);
+    await _openDialog(tester);
+    await tester.tap(_key('complete-dialog-confirm'));
+    await tester.pumpAndSettle();
+
+    // The contest completed, and the director is told public results may lag.
+    expect(server.actions, ['complete']);
+    expect(
+      tester.widget<Text>(_key('status-lifecycle-value')).data,
+      'Completed',
+    );
+    expect(find.text('$completedMessage $_pendingText'), findsOneWidget);
+    expect(find.text(completedMessage), findsNothing);
   });
 
   testWidgets('the next-step card opens the same dialog', (tester) async {

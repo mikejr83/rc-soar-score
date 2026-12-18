@@ -95,6 +95,44 @@ void main() {
     expect(jsonDecode(seen.body), {'action': 'lock', 'base_revision': 4});
   });
 
+  test('applyContestAction returns the contest and no warning', () async {
+    final client = clientFor((_) => ok());
+
+    final result = await client.applyContestAction(
+      contestId,
+      const ContestActionRequest(action: ContestAction.lock, baseRevision: 4),
+    );
+
+    expect(result.contest, contest);
+    expect(result.publicUpdateWarning, isNull);
+    expect(result.publicUpdatePending, isFalse);
+  });
+
+  test('applyContestAction keeps the public update warning', () async {
+    final client = clientFor(
+      (_) => http.Response(
+        jsonEncode({
+          ...contest.toJson(),
+          'public_update_warning': 'The public update failed.',
+        }),
+        200,
+        headers: jsonHeaders,
+      ),
+    );
+
+    final result = await client.applyContestAction(
+      contestId,
+      const ContestActionRequest(
+        action: ContestAction.complete,
+        baseRevision: 4,
+      ),
+    );
+
+    expect(result.contest, contest);
+    expect(result.publicUpdateWarning, 'The public update failed.');
+    expect(result.publicUpdatePending, isTrue);
+  });
+
   test('auditEvents GETs the route with its filters and decodes', () async {
     final event = AuditEvent(
       id: Id.parse('019c0000-0000-7000-8000-000000000031'),

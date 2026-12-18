@@ -21,6 +21,7 @@ class ScoreEntryResult extends Equatable {
     required this.contest,
     required this.calculated,
     this.recalculationWarning,
+    this.publicUpdateWarning,
   });
 
   factory ScoreEntryResult.fromJson(Map<String, Object?> json) =>
@@ -36,6 +37,7 @@ class ScoreEntryResult extends Equatable {
           json['calculated']! as Map<String, Object?>,
         ),
         recalculationWarning: json['recalculation_warning'] as String?,
+        publicUpdateWarning: json['public_update_warning'] as String?,
       );
 
   final OfficialScore officialScore;
@@ -47,12 +49,30 @@ class ScoreEntryResult extends Equatable {
   /// null when it succeeded or was not run.
   final String? recalculationWarning;
 
+  /// A human-readable notice that the public update that followed the entry
+  /// failed (#1187): the score is stored and the public results are behind;
+  /// the update stays pending and the next score entry, a repeat of this
+  /// request or the server's start publishes it. Null when it succeeded, was
+  /// not due or was not attempted.
+  final String? publicUpdateWarning;
+
+  /// This result with [publicUpdateWarning] set.
+  ScoreEntryResult withPublicUpdateWarning(String? warning) => ScoreEntryResult(
+    officialScore: officialScore,
+    placeholder: placeholder,
+    contest: contest,
+    calculated: calculated,
+    recalculationWarning: recalculationWarning,
+    publicUpdateWarning: warning,
+  );
+
   Map<String, Object?> toJson() => {
     'official_score': officialScore.toJson(),
     'placeholder': placeholder.toJson(),
     'contest': contest.toJson(),
     'calculated': calculated.toJson(),
     'recalculation_warning': recalculationWarning,
+    'public_update_warning': publicUpdateWarning,
   };
 
   @override
@@ -62,5 +82,6 @@ class ScoreEntryResult extends Equatable {
     contest,
     calculated,
     recalculationWarning,
+    publicUpdateWarning,
   ];
 }

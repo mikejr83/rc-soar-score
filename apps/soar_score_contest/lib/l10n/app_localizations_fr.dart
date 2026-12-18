@@ -12,6 +12,209 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get scoreLockMenuScore => 'Verrouiller le score';
+
+  @override
+  String get scoreUnlockMenuScore => 'Déverrouiller le score';
+
+  @override
+  String get scoreLockMenuGroup => 'Verrouiller le groupe';
+
+  @override
+  String get scoreUnlockMenuGroup => 'Déverrouiller le groupe';
+
+  @override
+  String get scoreLockMenuRound => 'Verrouiller la manche';
+
+  @override
+  String get scoreUnlockMenuRound => 'Déverrouiller la manche';
+
+  @override
+  String get scoreLockNoteAdmin =>
+      'Administration verrouillée : déverrouillez-la d’abord';
+
+  @override
+  String get scoreLockNoteUnsavedRows =>
+      'Enregistrez ou abandonnez d’abord les lignes non enregistrées';
+
+  @override
+  String get scoreLockNoteUnsavedRow =>
+      'Enregistrez ou abandonnez d’abord les modifications de cette ligne';
+
+  @override
+  String get scoreLockToolbarHint =>
+      'Verrouille ce groupe pour que rien n’y soit modifié.';
+
+  @override
+  String scoreLockedScoresChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scores verrouillés',
+      one: '1 score verrouillé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scoreLockTitleScore(String pilot) {
+    return 'Verrouiller le score de $pilot ?';
+  }
+
+  @override
+  String scoreUnlockTitleScore(String pilot) {
+    return 'Déverrouiller le score de $pilot ?';
+  }
+
+  @override
+  String scoreLockTitleGroup(String group, int round) {
+    return 'Verrouiller le groupe $group de la manche $round ?';
+  }
+
+  @override
+  String scoreUnlockTitleGroup(String group, int round) {
+    return 'Déverrouiller le groupe $group de la manche $round ?';
+  }
+
+  @override
+  String scoreLockTitleRound(int round) {
+    return 'Verrouiller la manche $round ?';
+  }
+
+  @override
+  String scoreUnlockTitleRound(int round) {
+    return 'Déverrouiller la manche $round ?';
+  }
+
+  @override
+  String scoreLockBodyScore(int round, String group) {
+    return 'Tant qu’il n’est pas déverrouillé, personne ne peut saisir, corriger, déplacer ni examiner ce score dans la manche $round, groupe $group.';
+  }
+
+  @override
+  String scoreUnlockBodyScore(int round, String group) {
+    return 'Supprime le verrouillage propre de ce score dans la manche $round, groupe $group. La saisie dépend aussi du groupe, de la manche et du concours : si l’un est verrouillé ou si le concours est terminé, la saisie reste fermée.';
+  }
+
+  @override
+  String scoreLockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: 'Verrouille les $scores scores de ce groupe.',
+      one: 'Verrouille le 1 score de ce groupe.',
+    );
+    return '$_temp0 Tant que le groupe n’est pas déverrouillé, personne ne peut les saisir, les corriger, les déplacer ni les examiner.';
+  }
+
+  @override
+  String scoreUnlockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other:
+          'Supprime le verrouillage propre de ce groupe sur ses $scores scores.',
+      one: 'Supprime le verrouillage propre de ce groupe sur son 1 score.',
+    );
+    return '$_temp0 Les scores verrouillés séparément restent verrouillés, et la saisie dépend toujours de la manche et du concours.';
+  }
+
+  @override
+  String scoreLockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups groupes',
+      one: '1 groupe',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores scores',
+      one: '1 score',
+    );
+    return 'Verrouille $_temp0 et $_temp1 de cette manche. Tant qu’elle n’est pas déverrouillée, personne ne peut les saisir, les corriger, les déplacer ni les examiner.';
+  }
+
+  @override
+  String scoreUnlockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups groupes',
+      one: '1 groupe',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores scores',
+      one: '1 score',
+    );
+    return 'Supprime le verrouillage de cette manche sur $_temp0 et $_temp1. Les groupes et scores verrouillés séparément restent verrouillés, et la saisie dépend toujours du concours.';
+  }
+
+  @override
+  String scoreLockAlready(String lock) {
+    String _temp0 = intl.Intl.selectLogic(lock, {
+      'lock': 'C’est déjà verrouillé.',
+      'other': 'C’est déjà déverrouillé.',
+    });
+    return '$_temp0 Rien ne change.';
+  }
+
+  @override
+  String get scoreLockNoteLabel => 'Note (facultative)';
+
+  @override
+  String get scoreLockNoteHelp =>
+      'Seuls les directeurs peuvent voir cette note.';
+
+  @override
+  String get scoreLockConfirm => 'Verrouiller';
+
+  @override
+  String get scoreUnlockConfirm => 'Déverrouiller';
+
+  @override
+  String get scoreLockClose => 'Fermer';
+
+  @override
+  String get scoreLockRetry => 'Réessayer';
+
+  @override
+  String get scoreLockStale =>
+      'Cela a changé pendant que la boîte de dialogue était ouverte. La page affiche maintenant ce qui est enregistré ; réessayez.';
+
+  @override
+  String get scoreLockFailed => 'Le verrouillage n’a pas pu être modifié.';
+
+  @override
+  String get scoreLockFollowUpFailed =>
+      'Déverrouillé, mais les résultats n’ont pas pu être mis à jour. Réessayez pour terminer.';
+
+  @override
+  String get scoreLockDoneScore => 'Score verrouillé.';
+
+  @override
+  String get scoreUnlockDoneScore => 'Score déverrouillé.';
+
+  @override
+  String get scoreLockDoneGroup => 'Groupe verrouillé.';
+
+  @override
+  String get scoreUnlockDoneGroup => 'Groupe déverrouillé.';
+
+  @override
+  String get scoreLockDoneRound => 'Manche verrouillée.';
+
+  @override
+  String get scoreUnlockDoneRound => 'Manche déverrouillée.';
+
+  @override
+  String get scoreLockCoverageChanged =>
+      'Ce que cela couvre a changé pendant que la boîte de dialogue était ouverte. Les chiffres ci-dessus sont à jour ; vérifiez-les et confirmez à nouveau.';
+
+  @override
   String get aboutHeading => 'À propos';
 
   @override
@@ -6234,6 +6437,120 @@ class AppLocalizationsFr extends AppLocalizations {
   String get resultsCardWhat => 'masquage des résultats';
 
   @override
+  String get reviewAlreadyDecided =>
+      'Cette demande a déjà été tranchée autrement. La liste est actualisée.';
+
+  @override
+  String get reviewApprove => 'Approuver';
+
+  @override
+  String get reviewApproveTooltip => 'Rendre officiel le score proposé.';
+
+  @override
+  String get reviewApproved =>
+      'Révision approuvée. Le score proposé est officiel.';
+
+  @override
+  String reviewBaseRevision(int base, int current) {
+    return 'Basée sur la version $base du score ; le score est maintenant à la version $current.';
+  }
+
+  @override
+  String get reviewChipTooltip =>
+      'Une demande de révision est en attente. Sélectionnez pour statuer.';
+
+  @override
+  String get reviewClose => 'Fermer la demande';
+
+  @override
+  String get reviewCloseTooltip => 'Fermer la demande sans modifier le score.';
+
+  @override
+  String get reviewClosedSnack => 'Demande de révision fermée.';
+
+  @override
+  String get reviewCurrentLabel => 'Score actuel';
+
+  @override
+  String get reviewDecisionMessageHelper =>
+      'Le pilote le lit si vous rejetez la demande.';
+
+  @override
+  String get reviewDecisionMessageLabel =>
+      'Votre message au pilote (facultatif)';
+
+  @override
+  String reviewDialogTitle(String pilot) {
+    return 'Demande de révision · $pilot';
+  }
+
+  @override
+  String reviewDialogWhere(int round, String group) {
+    return 'Manche $round, $group';
+  }
+
+  @override
+  String get reviewLoadFailed =>
+      'Les demandes de révision n\'ont pas pu être lues.';
+
+  @override
+  String get reviewLockedNote =>
+      'Ce score est verrouillé. Déverrouillez-le pour statuer sur la demande.';
+
+  @override
+  String get reviewMessageHeading => 'Message du demandeur';
+
+  @override
+  String get reviewNeedsHostedService =>
+      'Les demandes de révision sont tranchées sur le service hébergé. Connectez-vous-y et réessayez.';
+
+  @override
+  String get reviewNoCurrentScore => 'Rien n\'est encore officiel.';
+
+  @override
+  String get reviewNoLongerOpen =>
+      'Cette demande de révision n\'est plus ouverte. La liste est actualisée.';
+
+  @override
+  String get reviewNowStale =>
+      'Le score a changé entre-temps. Fermez la demande pour conserver le score actuel.';
+
+  @override
+  String get reviewProposedLabel => 'Score proposé';
+
+  @override
+  String get reviewPublicUpdatePending =>
+      'La mise à jour publique a échoué et sera retentée ; les résultats publics peuvent avoir un peu de retard.';
+
+  @override
+  String get reviewReject => 'Rejeter';
+
+  @override
+  String get reviewRejectTooltip =>
+      'Conserver le score actuel et en informer le pilote.';
+
+  @override
+  String get reviewRejected => 'Révision rejetée. Le score est maintenu.';
+
+  @override
+  String reviewRequestedByHelper(String time) {
+    return 'Demandée par l\'assistant du pilote · $time';
+  }
+
+  @override
+  String reviewRequestedByPilot(String time) {
+    return 'Demandée par le pilote · $time';
+  }
+
+  @override
+  String get reviewRetiredNote =>
+      'Ce pilote a abandonné. La décision s\'applique toujours à ce vol.';
+
+  @override
+  String get reviewStaleNote =>
+      'Le score a changé après cette demande ; elle ne peut plus être approuvée ni rejetée. Fermez la demande pour conserver le score actuel.';
+
+  @override
   String get rolesBackToRoles => 'Retour aux rôles';
 
   @override
@@ -7138,10 +7455,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scoreReviewChip => 'Examen';
-
-  @override
-  String get scoreReviewTooltip =>
-      'Une demande d\'examen est en attente. Le panneau d\'examen sera disponible dans une version ultérieure.';
 
   @override
   String get scoreRoundInProgress => 'Manche en cours';

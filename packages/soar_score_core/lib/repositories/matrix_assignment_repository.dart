@@ -2,7 +2,9 @@ import '../models/id.dart';
 import '../models/matrix/matrix_assignment.dart';
 import '../models/participants/contest_participation.dart';
 import '../models/matrix/re_flight_participant.dart';
+import '../models/scores/review_request.dart';
 import '../models/scores/score_placeholder.dart';
+import '../models/sync/audit_event.dart';
 import 'mutation_metadata.dart';
 
 /// Abstract persistence contract for [MatrixAssignment]s.
@@ -39,7 +41,13 @@ abstract interface class MatrixAssignmentRepository {
   /// replaced, together with the empty score [placeholder] of [moved], in one
   /// transaction. The replaced row is [replaces], or `moved.sourceAssignmentId`
   /// when null. A [repointed] participant, the re-flight participant whose
-  /// flight [moved] replaces, is saved in the same transaction.
+  /// flight [moved] replaces, is saved in the same transaction, and so are the
+  /// [supersededReviews] (open reviews of the moved-from score, now closed)
+  /// with their [audits]; those make the write one sync aggregate.
+  ///
+  /// [markPublicationPending] marks the rounds of the source and of the moved
+  /// assignment as behind the public results (#1193), in the same
+  /// transaction: set it when the move clears a score. Backend only.
   ///
   /// Throws an `AlreadySupersededError` if the source was already moved.
   Future<MatrixAssignment> move(
@@ -47,6 +55,9 @@ abstract interface class MatrixAssignmentRepository {
     required ScorePlaceholder placeholder,
     Id? replaces,
     ReFlightParticipant? repointed,
+    List<ReviewRequest> supersededReviews = const [],
+    List<AuditEvent> audits = const [],
+    bool markPublicationPending = false,
     required MutationMetadata metadata,
   });
 

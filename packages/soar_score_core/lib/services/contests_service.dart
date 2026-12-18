@@ -182,6 +182,10 @@ class ContestsService {
       changed,
       metadata: metadata,
       audit: audit,
+      // Completing changes what the public site shows (the Completed
+      // status): mark it in the same transaction, so a publish that fails
+      // or never runs is recovered from the marker (#1187).
+      markPublicationPending: action == ContestAction.complete,
     );
   }
 

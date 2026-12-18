@@ -27,12 +27,19 @@ abstract interface class ContestRepository {
   /// `StaleRevisionError` when [contest] was read at an older revision.
   /// Returns the contest as stored.
   ///
+  /// [markPublicationPending] marks the contest's public results as behind in
+  /// the same transaction (a change to what the contest identity shows, such
+  /// as completion), when the contest has a publication, so a failed publish
+  /// afterwards is recovered from the marker (#1187). A store without the
+  /// marker ignores it.
+  ///
   /// An [audit] event is stored in the same transaction as the contest, so
   /// either both are kept or neither is.
   Future<Contest> save(
     Contest contest, {
     required MutationMetadata metadata,
     AuditEvent? audit,
+    bool markPublicationPending = false,
   });
 
   /// Deletes the contest with [id], recording a tombstone and a mutation;

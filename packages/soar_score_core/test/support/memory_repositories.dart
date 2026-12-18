@@ -27,6 +27,7 @@ class MemoryContestRepository implements ContestRepository {
     Contest contest, {
     required MutationMetadata metadata,
     AuditEvent? audit,
+    bool markPublicationPending = false,
   }) async {
     final current = stored[contest.id];
     if (current != null && current.revision != contest.revision) {

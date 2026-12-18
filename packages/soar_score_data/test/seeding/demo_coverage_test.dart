@@ -20,6 +20,8 @@ void main() {
     'publicationParticipantRepository':
         'backend-only; needs a server demo (#291)',
     'delistRequestRepository': 'backend-only; needs a server demo (#291)',
+    'publicationPendingRepository':
+        'backend-only operational marker of a failed public update (#1187)',
     'installationRepository': 'backend-only; needs a server demo (#305)',
     'installationActivationRepository':
         'backend-only; needs a server demo (#305)',
@@ -44,8 +46,6 @@ void main() {
     'importProvenanceRepository':
         'written only by the GliderScore import (#746); the demo is hand-made',
     'invitationRepository': 'backend-only; needs a server demo (#305)',
-    'reviewRequestRepository':
-        'review requests are filed by participants in #145',
   };
 
   /// Repositories the demo fills through a service rather than by name.

@@ -29,6 +29,33 @@ abstract interface class SyncAcceptorTransaction {
   /// Serializes a score reset with other score writers for this contest.
   Future<void> lockContestScores(Id contestId);
 
+  /// Marks the round of the score slot [placeholderId] as behind the public
+  /// results (#1187), when its contest has a publication, in this
+  /// transaction. An installation's database has no such marker and ignores
+  /// it.
+  Future<void> markPublicationPending(Id placeholderId, DateTime at);
+
+  /// Marks the contest [contestId] as behind the public site for a change
+  /// that is not a score (details, roster, rounds, configuration, matrix),
+  /// when it has a publication, in this transaction (#1206). Stored as the
+  /// pending entry whose round id is the contest's own id. [identity] says the
+  /// change is to what the contest identity shows (details, results
+  /// visibility, completion); [identityContest] is the contest row that write
+  /// stored, kept so a recovery publishes the accepted values (#1206).
+  Future<void> markContestPublicationPending(
+    Id contestId,
+    DateTime at, {
+    bool identity = false,
+    Map<String, Object?>? identityContest,
+  });
+
+  /// As [markPublicationPending], for the round of the assignment
+  /// [assignmentId] (a reset score has no slot of its own to name).
+  Future<void> markPublicationPendingForAssignment(
+    Id assignmentId,
+    DateTime at,
+  );
+
   /// Serializes writers of one director's list of participant profiles (this
   /// acceptor, hosted writes and imports), for the rest of the transaction.
   /// Take it before the scope's log is written.

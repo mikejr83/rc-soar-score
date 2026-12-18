@@ -8,6 +8,7 @@ import 'package:soar_score_core/soar_score_core.dart'
         InvitationMailer,
         InvitationService,
         PromotionIntentPolicy,
+        PublicUpdateService,
         RecalculationService;
 import 'package:soar_score_data/soar_score_data.dart';
 
@@ -47,6 +48,10 @@ const String serverVersion = '0.1.0';
 /// Recording a report needs no sending, so [feedback] is wired whether or not
 /// [invitationMailer] is set.
 ///
+/// [recalculation], [publicUpdates] and [repository] replace the services and
+/// the repository the routes build themselves (tests inject faults through
+/// them).
+///
 /// [supportHandler] serves `POST /public/support`; it defaults to an
 /// unavailable (503) handler so a hosted server without support settings
 /// still serves everything else.
@@ -68,8 +73,10 @@ Handler createServerHandler(
   InvitationMailer? invitationMailer,
   int? invitationEmailLimit,
   RecalculationService? recalculation,
+  PublicUpdateService? publicUpdates,
+  Repository? repository,
 }) {
-  final repository = Repository(database);
+  repository ??= Repository(database);
   final invitations = invitationSecret == null
       ? null
       : InvitationService(
@@ -89,6 +96,7 @@ Handler createServerHandler(
     authMiddleware: authMiddleware,
     publishingEnabled: true,
     recalculation: recalculation,
+    publicUpdates: publicUpdates,
     promotionIntents: promotionIntents,
     selfScoringBaseUrl: selfScoringBaseUrl ?? defaultSelfScoringBaseUrl,
     corsAllowedOrigins: corsAllowedOrigins,

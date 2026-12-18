@@ -35,6 +35,7 @@ class StubContestRepository implements ContestRepository {
     Contest contest, {
     required MutationMetadata metadata,
     AuditEvent? audit,
+    bool markPublicationPending = false,
   }) async {
     final current = _contests[contest.id];
     if (current != null && current.revision != contest.revision) {

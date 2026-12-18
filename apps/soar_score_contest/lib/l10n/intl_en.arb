@@ -5111,6 +5111,46 @@
       "it": "Impossibile raggiungere l’elenco dei piloti. Riprova più tardi."
     }
   },
+  "scoreLockMenuScore": "Lock score",
+  "scoreUnlockMenuScore": "Unlock score",
+  "scoreLockMenuGroup": "Lock group",
+  "scoreUnlockMenuGroup": "Unlock group",
+  "scoreLockMenuRound": "Lock round",
+  "scoreUnlockMenuRound": "Unlock round",
+  "scoreLockNoteAdmin": "Administration locked: unlock it first",
+  "scoreLockNoteUnsavedRows": "Save or discard the unsaved rows first",
+  "scoreLockNoteUnsavedRow": "Save or discard this row's edits first",
+  "scoreLockToolbarHint": "Locks this group so nothing in it can change.",
+  "scoreLockedScoresChip": "{count, plural, =1{1 score locked} other{{count} scores locked}}",
+  "scoreLockTitleScore": "Lock {pilot}'s score?",
+  "scoreUnlockTitleScore": "Unlock {pilot}'s score?",
+  "scoreLockTitleGroup": "Lock group {group} of round {round}?",
+  "scoreUnlockTitleGroup": "Unlock group {group} of round {round}?",
+  "scoreLockTitleRound": "Lock round {round}?",
+  "scoreUnlockTitleRound": "Unlock round {round}?",
+  "scoreLockBodyScore": "Until it is unlocked, nobody can enter, correct, move or review this score in round {round}, group {group}.",
+  "scoreUnlockBodyScore": "Clears this score's own lock in round {round}, group {group}. Entry also depends on the group, the round and the contest: if one of them is locked or the contest is completed, entry stays closed.",
+  "scoreLockBodyGroup": "{scores, plural, =1{Locks the 1 score in this group.} other{Locks the {scores} scores in this group.}} Until it is unlocked, nobody can enter, correct, move or review them.",
+  "scoreUnlockBodyGroup": "{scores, plural, =1{Clears this group's own lock on its 1 score.} other{Clears this group's own lock on its {scores} scores.}} Scores locked on their own stay locked, and entry still depends on the round and the contest.",
+  "scoreLockBodyRound": "Locks {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}} of this round. Until it is unlocked, nobody can enter, correct, move or review them.",
+  "scoreUnlockBodyRound": "Clears this round's lock on {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}}. Groups and scores locked on their own stay locked, and entry still depends on the contest.",
+  "scoreLockAlready": "{lock, select, lock{It is already locked.} other{It is already unlocked.}} Nothing changes.",
+  "scoreLockNoteLabel": "Note (optional)",
+  "scoreLockNoteHelp": "Only directors can see this note.",
+  "scoreLockConfirm": "Lock",
+  "scoreUnlockConfirm": "Unlock",
+  "scoreLockClose": "Close",
+  "scoreLockRetry": "Try again",
+  "scoreLockStale": "This changed while the dialog was open. The page now shows what is stored; try again.",
+  "scoreLockFailed": "The lock could not be changed.",
+  "scoreLockFollowUpFailed": "Unlocked, but the results could not be brought up to date. Try again to finish.",
+  "scoreLockDoneScore": "Score locked.",
+  "scoreUnlockDoneScore": "Score unlocked.",
+  "scoreLockDoneGroup": "Group locked.",
+  "scoreUnlockDoneGroup": "Group unlocked.",
+  "scoreLockDoneRound": "Round locked.",
+  "scoreUnlockDoneRound": "Round unlocked.",
+  "scoreLockCoverageChanged": "What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.",
   "@pilotCardsCancel": {
     "description": "Cancel button of the pilot cards dialogs."
   },
@@ -7634,6 +7674,307 @@
   "@resultsCardWhat": {
     "description": "Names the change in the stale-page banner: Your change to results hiding was not applied."
   },
+  "@reviewAlreadyDecided": {
+    "description": "Message when the review was decided elsewhere.",
+    "x-translations": {
+      "de": "Dieser Antrag wurde bereits anders entschieden. Die Liste wurde aktualisiert.",
+      "es": "Esta solicitud ya se decidió de otra manera. La lista se ha actualizado.",
+      "fr": "Cette demande a déjà été tranchée autrement. La liste est actualisée.",
+      "it": "Questa richiesta è già stata decisa in un altro modo. L'elenco è aggiornato."
+    }
+  },
+  "@reviewApprove": {
+    "description": "Button that approves a review request and makes the proposed score official.",
+    "x-translations": {
+      "de": "Genehmigen",
+      "es": "Aprobar",
+      "fr": "Approuver",
+      "it": "Approva"
+    }
+  },
+  "@reviewApproveTooltip": {
+    "description": "Tooltip of the Approve button of the review dialog.",
+    "x-translations": {
+      "de": "Die vorgeschlagene Wertung offiziell machen.",
+      "es": "Hacer oficial la puntuación propuesta.",
+      "fr": "Rendre officiel le score proposé.",
+      "it": "Rendere ufficiale il punteggio proposto."
+    }
+  },
+  "@reviewApproved": {
+    "description": "Snackbar after the director approved a review request.",
+    "x-translations": {
+      "de": "Antrag genehmigt. Die vorgeschlagene Wertung ist offiziell.",
+      "es": "Revisión aprobada. La puntuación propuesta es oficial.",
+      "fr": "Révision approuvée. Le score proposé est officiel.",
+      "it": "Revisione approvata. Il punteggio proposto è ufficiale."
+    }
+  },
+  "@reviewBaseRevision": {
+    "description": "Technical line of the review dialog: the score version the request was made on and the one that stands now.",
+    "placeholders": {
+      "base": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Basiert auf Wertungsversion {base}; die Wertung hat jetzt Version {current}.",
+      "es": "Basada en la versión {base} de la puntuación; ahora está en la versión {current}.",
+      "fr": "Basée sur la version {base} du score ; le score est maintenant à la version {current}.",
+      "it": "Basata sulla versione {base} del punteggio; ora il punteggio è alla versione {current}."
+    }
+  },
+  "@reviewChipTooltip": {
+    "description": "Tooltip of the Review chip on a score row.",
+    "x-translations": {
+      "de": "Ein Prüfungsantrag liegt vor. Auswählen, um zu entscheiden.",
+      "es": "Hay una solicitud de revisión pendiente. Selecciona para decidirla.",
+      "fr": "Une demande de révision est en attente. Sélectionnez pour statuer.",
+      "it": "C'è una richiesta di revisione in sospeso. Seleziona per deciderla."
+    }
+  },
+  "@reviewClose": {
+    "description": "Button that closes a review request whose score has changed since.",
+    "x-translations": {
+      "de": "Antrag schließen",
+      "es": "Cerrar solicitud",
+      "fr": "Fermer la demande",
+      "it": "Chiudi la richiesta"
+    }
+  },
+  "@reviewCloseTooltip": {
+    "description": "Tooltip of the Close request button of the review dialog.",
+    "x-translations": {
+      "de": "Den Antrag schließen, ohne die Wertung zu ändern.",
+      "es": "Cerrar la solicitud sin cambiar la puntuación.",
+      "fr": "Fermer la demande sans modifier le score.",
+      "it": "Chiudere la richiesta senza cambiare il punteggio."
+    }
+  },
+  "@reviewClosedSnack": {
+    "description": "Snackbar after the director closed a review request.",
+    "x-translations": {
+      "de": "Prüfungsantrag geschlossen.",
+      "es": "Solicitud de revisión cerrada.",
+      "fr": "Demande de révision fermée.",
+      "it": "Richiesta di revisione chiusa."
+    }
+  },
+  "@reviewCurrentLabel": {
+    "description": "Label of the score that stands now in the review dialog.",
+    "x-translations": {
+      "de": "Aktuelle Wertung",
+      "es": "Puntuación actual",
+      "fr": "Score actuel",
+      "it": "Punteggio attuale"
+    }
+  },
+  "@reviewDecisionMessageHelper": {
+    "description": "Helper text of the director's message field in the review dialog.",
+    "x-translations": {
+      "de": "Der Pilot liest sie, wenn du den Antrag ablehnst.",
+      "es": "El piloto lo lee si rechazas la solicitud.",
+      "fr": "Le pilote le lit si vous rejetez la demande.",
+      "it": "Il pilota lo legge se respingi la richiesta."
+    }
+  },
+  "@reviewDecisionMessageLabel": {
+    "description": "Label of the director's message field in the review dialog.",
+    "x-translations": {
+      "de": "Deine Nachricht an den Piloten (optional)",
+      "es": "Tu mensaje para el piloto (opcional)",
+      "fr": "Votre message au pilote (facultatif)",
+      "it": "Il tuo messaggio al pilota (facoltativo)"
+    }
+  },
+  "@reviewDialogTitle": {
+    "description": "Title of the dialog in which the director decides a review request.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Prüfungsantrag · {pilot}",
+      "es": "Solicitud de revisión · {pilot}",
+      "fr": "Demande de révision · {pilot}",
+      "it": "Richiesta di revisione · {pilot}"
+    }
+  },
+  "@reviewDialogWhere": {
+    "description": "Line under the review dialog title: the round and group of the flight.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Runde {round}, {group}",
+      "es": "Ronda {round}, {group}",
+      "fr": "Manche {round}, {group}",
+      "it": "Manche {round}, {group}"
+    }
+  },
+  "@reviewLoadFailed": {
+    "description": "Message when the list of review requests could not be loaded.",
+    "x-translations": {
+      "de": "Die Prüfungsanträge konnten nicht gelesen werden.",
+      "es": "No se pudieron leer las solicitudes de revisión.",
+      "fr": "Les demandes de révision n'ont pas pu être lues.",
+      "it": "Non è stato possibile leggere le richieste di revisione."
+    }
+  },
+  "@reviewLockedNote": {
+    "description": "Note in the review dialog when the score is locked.",
+    "x-translations": {
+      "de": "Diese Wertung ist gesperrt. Entsperre sie, um über den Antrag zu entscheiden.",
+      "es": "Esta puntuación está bloqueada. Desbloquéala para decidir la solicitud.",
+      "fr": "Ce score est verrouillé. Déverrouillez-le pour statuer sur la demande.",
+      "it": "Questo punteggio è bloccato. Sbloccalo per decidere la richiesta."
+    }
+  },
+  "@reviewMessageHeading": {
+    "description": "Heading above the requester's message in the review dialog.",
+    "x-translations": {
+      "de": "Nachricht des Antragstellers",
+      "es": "Mensaje del solicitante",
+      "fr": "Message du demandeur",
+      "it": "Messaggio del richiedente"
+    }
+  },
+  "@reviewNeedsHostedService": {
+    "description": "Message when the director's app has no hosted service to decide a review on.",
+    "x-translations": {
+      "de": "Prüfungsanträge werden auf dem gehosteten Dienst entschieden. Verbinde dich damit und versuche es erneut.",
+      "es": "Las solicitudes de revisión se deciden en el servicio alojado. Conéctate a él e inténtalo de nuevo.",
+      "fr": "Les demandes de révision sont tranchées sur le service hébergé. Connectez-vous-y et réessayez.",
+      "it": "Le richieste di revisione si decidono sul servizio ospitato. Collegati e riprova."
+    }
+  },
+  "@reviewNoCurrentScore": {
+    "description": "Shown as the current score of a review when no official score exists yet.",
+    "x-translations": {
+      "de": "Noch nichts ist offiziell.",
+      "es": "Todavía no hay nada oficial.",
+      "fr": "Rien n'est encore officiel.",
+      "it": "Non c'è ancora nulla di ufficiale."
+    }
+  },
+  "@reviewNoLongerOpen": {
+    "description": "Snackbar when the director opens a review that was decided or closed meanwhile.",
+    "x-translations": {
+      "de": "Dieser Prüfungsantrag ist nicht mehr offen. Die Liste wurde aktualisiert.",
+      "es": "Esa solicitud de revisión ya no está abierta. La lista se ha actualizado.",
+      "fr": "Cette demande de révision n'est plus ouverte. La liste est actualisée.",
+      "it": "Quella richiesta di revisione non è più aperta. L'elenco è aggiornato."
+    }
+  },
+  "@reviewNowStale": {
+    "description": "Message when the score moved while the director decided.",
+    "x-translations": {
+      "de": "Die Wertung hat sich inzwischen geändert. Schließe den Antrag, um die aktuelle Wertung zu behalten.",
+      "es": "La puntuación cambió entretanto. Cierra la solicitud para conservar la puntuación actual.",
+      "fr": "Le score a changé entre-temps. Fermez la demande pour conserver le score actuel.",
+      "it": "Nel frattempo il punteggio è cambiato. Chiudi la richiesta per mantenere il punteggio attuale."
+    }
+  },
+  "@reviewProposedLabel": {
+    "description": "Label of the score the pilot proposes in the review dialog.",
+    "x-translations": {
+      "de": "Vorgeschlagene Wertung",
+      "es": "Puntuación propuesta",
+      "fr": "Score proposé",
+      "it": "Punteggio proposto"
+    }
+  },
+  "@reviewPublicUpdatePending": {
+    "description": "Added to the snackbar after a review decision when the update of the public results failed and stays pending on the service.",
+    "x-translations": {
+      "de": "Die öffentliche Aktualisierung ist fehlgeschlagen und wird erneut versucht; die öffentlichen Ergebnisse können kurz zurückliegen.",
+      "es": "La actualización pública falló y se reintentará; los resultados públicos pueden ir un poco por detrás.",
+      "fr": "La mise à jour publique a échoué et sera retentée ; les résultats publics peuvent avoir un peu de retard.",
+      "it": "L'aggiornamento pubblico non è riuscito e verrà ritentato; i risultati pubblici potrebbero restare indietro per un po'."
+    }
+  },
+  "@reviewReject": {
+    "description": "Button that rejects a review request and keeps the current score.",
+    "x-translations": {
+      "de": "Ablehnen",
+      "es": "Rechazar",
+      "fr": "Rejeter",
+      "it": "Respingi"
+    }
+  },
+  "@reviewRejectTooltip": {
+    "description": "Tooltip of the Reject button of the review dialog.",
+    "x-translations": {
+      "de": "Die aktuelle Wertung behalten und den Piloten informieren.",
+      "es": "Mantener la puntuación actual e informar al piloto.",
+      "fr": "Conserver le score actuel et en informer le pilote.",
+      "it": "Mantenere il punteggio attuale e informare il pilota."
+    }
+  },
+  "@reviewRejected": {
+    "description": "Snackbar after the director rejected a review request.",
+    "x-translations": {
+      "de": "Antrag abgelehnt. Die Wertung bleibt bestehen.",
+      "es": "Revisión rechazada. La puntuación se mantiene.",
+      "fr": "Révision rejetée. Le score est maintenu.",
+      "it": "Revisione respinta. Il punteggio resta valido."
+    }
+  },
+  "@reviewRequestedByHelper": {
+    "description": "Who asked for the review and when, when a helper did.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Vom Helfer des Piloten beantragt · {time}",
+      "es": "Solicitada por el ayudante del piloto · {time}",
+      "fr": "Demandée par l'assistant du pilote · {time}",
+      "it": "Richiesta dall'aiutante del pilota · {time}"
+    }
+  },
+  "@reviewRequestedByPilot": {
+    "description": "Who asked for the review and when, when the pilot did.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Vom Piloten beantragt · {time}",
+      "es": "Solicitada por el piloto · {time}",
+      "fr": "Demandée par le pilote · {time}",
+      "it": "Richiesta dal pilota · {time}"
+    }
+  },
+  "@reviewRetiredNote": {
+    "description": "Note in the review dialog when the pilot has retired.",
+    "x-translations": {
+      "de": "Dieser Pilot ist ausgeschieden. Die Entscheidung gilt weiterhin für diesen Flug.",
+      "es": "Este piloto se ha retirado. La decisión sigue aplicándose a este vuelo.",
+      "fr": "Ce pilote a abandonné. La décision s'applique toujours à ce vol.",
+      "it": "Questo pilota si è ritirato. La decisione vale ancora per questo volo."
+    }
+  },
+  "@reviewStaleNote": {
+    "description": "Note in the review dialog when the score moved after the request.",
+    "x-translations": {
+      "de": "Die Wertung hat sich nach diesem Antrag geändert und kann daher nicht mehr genehmigt oder abgelehnt werden. Schließe den Antrag, um die aktuelle Wertung zu behalten.",
+      "es": "La puntuación cambió después de esta solicitud, por lo que ya no se puede aprobar ni rechazar. Cierra la solicitud para conservar la puntuación actual.",
+      "fr": "Le score a changé après cette demande ; elle ne peut plus être approuvée ni rejetée. Fermez la demande pour conserver le score actuel.",
+      "it": "Il punteggio è cambiato dopo questa richiesta, quindi non può più essere approvata o respinta. Chiudi la richiesta per mantenere il punteggio attuale."
+    }
+  },
   "@rolesBackToRoles": {
     "description": "Tooltip for the back button."
   },
@@ -8725,9 +9066,6 @@
   },
   "@scoreReviewChip": {
     "description": "Indicator chip on a score row whose review request waits for the director. Hidden until review decisions exist."
-  },
-  "@scoreReviewTooltip": {
-    "description": "Tooltip of the Review chip."
   },
   "@scoreRoundInProgress": {
     "description": "Context strip chip: some, not all, scores of the round are in."
@@ -12515,6 +12853,214 @@
   "@workspaceSuggestionDismissed": {
     "description": "Snackbar after dismissing a completion suggestion."
   },
+  "@scoreLockMenuScore": {
+    "description": "Row menu action that locks one score."
+  },
+  "@scoreUnlockMenuScore": {
+    "description": "Row menu action that unlocks one locked score."
+  },
+  "@scoreLockMenuGroup": {
+    "description": "Group menu action that locks the group in view."
+  },
+  "@scoreUnlockMenuGroup": {
+    "description": "Group menu action and button that unlock the locked group in view."
+  },
+  "@scoreLockMenuRound": {
+    "description": "Group menu action that locks the round in view."
+  },
+  "@scoreUnlockMenuRound": {
+    "description": "Group menu action and button that unlock the locked round in view."
+  },
+  "@scoreLockNoteAdmin": {
+    "description": "Reason under a disabled lock action while the contest administration lock is on."
+  },
+  "@scoreLockNoteUnsavedRows": {
+    "description": "Reason under a disabled group or round lock action while rows have unsaved input."
+  },
+  "@scoreLockNoteUnsavedRow": {
+    "description": "Reason under a disabled score lock action while the row has unsaved input."
+  },
+  "@scoreLockToolbarHint": {
+    "description": "Tooltip of the Lock button of the scoring toolbar."
+  },
+  "@scoreLockedScoresChip": {
+    "description": "Chip of the scoring context strip counting the scores locked on their own in the group.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreLockTitleScore": {
+    "description": "Title of the dialog that locks one score.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "@scoreUnlockTitleScore": {
+    "description": "Title of the dialog that unlocks one score.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "@scoreLockTitleGroup": {
+    "description": "Title of the dialog that locks a group.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreUnlockTitleGroup": {
+    "description": "Title of the dialog that unlocks a group.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreLockTitleRound": {
+    "description": "Title of the dialog that locks a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreUnlockTitleRound": {
+    "description": "Title of the dialog that unlocks a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreLockBodyScore": {
+    "description": "Body of the dialog that locks one score.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "@scoreUnlockBodyScore": {
+    "description": "Body of the dialog that unlocks one score.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "@scoreLockBodyGroup": {
+    "description": "Body of the dialog that locks a group, with the number of scores it covers.",
+    "placeholders": {
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreUnlockBodyGroup": {
+    "description": "Body of the dialog that unlocks a group, with the number of scores it covers.",
+    "placeholders": {
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreLockBodyRound": {
+    "description": "Body of the dialog that locks a round, with the numbers of groups and scores it covers.",
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreUnlockBodyRound": {
+    "description": "Body of the dialog that unlocks a round, with the numbers of groups and scores it covers.",
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreLockAlready": {
+    "description": "Text of the lock dialog when the target already has the asked state; lock is \"lock\" or \"unlock\".",
+    "placeholders": {
+      "lock": {
+        "type": "String"
+      }
+    }
+  },
+  "@scoreLockNoteLabel": {
+    "description": "Label of the optional note field of the lock dialog."
+  },
+  "@scoreLockNoteHelp": {
+    "description": "Help text under the note field of the lock dialog."
+  },
+  "@scoreLockConfirm": {
+    "description": "Confirm button of the dialog that locks."
+  },
+  "@scoreUnlockConfirm": {
+    "description": "Confirm button of the dialog that unlocks."
+  },
+  "@scoreLockClose": {
+    "description": "Button that closes the lock dialog after an unlock whose follow-up failed."
+  },
+  "@scoreLockRetry": {
+    "description": "Button of the lock dialog that sends the request again after a failure."
+  },
+  "@scoreLockStale": {
+    "description": "Error in the lock dialog when the target was changed by someone else meanwhile."
+  },
+  "@scoreLockFailed": {
+    "description": "Error in the lock dialog when the server gave no reason."
+  },
+  "@scoreLockFollowUpFailed": {
+    "description": "Warning in the lock dialog when an unlock is stored but its follow-up failed."
+  },
+  "@scoreLockDoneScore": {
+    "description": "Message after a score was locked."
+  },
+  "@scoreUnlockDoneScore": {
+    "description": "Message after a score was unlocked."
+  },
+  "@scoreLockDoneGroup": {
+    "description": "Message after a group was locked."
+  },
+  "@scoreUnlockDoneGroup": {
+    "description": "Message after a group was unlocked."
+  },
+  "@scoreLockDoneRound": {
+    "description": "Message after a round was locked."
+  },
+  "@scoreUnlockDoneRound": {
+    "description": "Message after a round was unlocked."
+  },
+  "@scoreLockCoverageChanged": {
+    "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
+  },
   "aboutHeading": "About",
   "aboutLicencesOnThisDevice": "Licences on this device",
   "aboutLicencesOnThisDeviceHint": "Works without a network connection",
@@ -13990,6 +14536,36 @@
   "resultsCardShownMessage": "Results are visible again.",
   "resultsCardVisible": "Visible",
   "resultsCardWhat": "results hiding",
+  "reviewAlreadyDecided": "This request was already decided another way. The list is refreshed.",
+  "reviewApprove": "Approve",
+  "reviewApproveTooltip": "Make the proposed score official.",
+  "reviewApproved": "Review approved. The proposed score is official.",
+  "reviewBaseRevision": "Based on score version {base}; the score is now at version {current}.",
+  "reviewChipTooltip": "A review request is pending. Select to decide it.",
+  "reviewClose": "Close request",
+  "reviewCloseTooltip": "Close the request without changing the score.",
+  "reviewClosedSnack": "Review request closed.",
+  "reviewCurrentLabel": "Score now",
+  "reviewDecisionMessageHelper": "The pilot reads it when you reject the request.",
+  "reviewDecisionMessageLabel": "Your message to the pilot (optional)",
+  "reviewDialogTitle": "Review request · {pilot}",
+  "reviewDialogWhere": "Round {round}, {group}",
+  "reviewLoadFailed": "The review requests could not be read.",
+  "reviewLockedNote": "This score is locked. Unlock it to decide the request.",
+  "reviewMessageHeading": "Message from the requester",
+  "reviewNeedsHostedService": "Review requests are decided on the hosted service. Connect to it and try again.",
+  "reviewNoCurrentScore": "Nothing is official yet.",
+  "reviewNoLongerOpen": "That review request is no longer open. The list is refreshed.",
+  "reviewNowStale": "The score changed in the meantime. Close the request to keep the current score.",
+  "reviewProposedLabel": "Proposed score",
+  "reviewPublicUpdatePending": "The public update failed and will be retried; public results may lag for a while.",
+  "reviewReject": "Reject",
+  "reviewRejectTooltip": "Keep the current score and tell the pilot.",
+  "reviewRejected": "Review rejected. The score stands.",
+  "reviewRequestedByHelper": "Requested by the pilot's helper · {time}",
+  "reviewRequestedByPilot": "Requested by the pilot · {time}",
+  "reviewRetiredNote": "This pilot has retired. The decision still applies to this flight.",
+  "reviewStaleNote": "The score changed after this request was made, so it can no longer be approved or rejected. Close the request to keep the current score.",
   "rolesBackToRoles": "Back to roles",
   "rolesCount": "{count, plural, =1{1 role} other{{count} roles}}",
   "rolesCreate": "Create",
@@ -14207,7 +14783,6 @@
   "scoreRetiredNote": "Retired from round {round}",
   "scoreRevert": "Revert",
   "scoreReviewChip": "Review",
-  "scoreReviewTooltip": "A review request is pending. The review panel comes in a later release.",
   "scoreRoundInProgress": "Round in progress",
   "scoreRoundNotFlown": "Round not flown",
   "scoreRoundScored": "Round scored",

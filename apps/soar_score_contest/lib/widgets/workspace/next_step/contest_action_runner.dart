@@ -18,6 +18,7 @@ class ContestActionRunner {
     required this.refresh,
     required this.undoLabel,
     required this.refreshLabel,
+    required this.publicUpdatePendingText,
     this.onStale,
   });
 
@@ -29,6 +30,10 @@ class ContestActionRunner {
 
   /// Label of the snackbar's Refresh button.
   final String refreshLabel;
+
+  /// Appended to the success message when the server reports that the
+  /// public results update failed and will be retried.
+  final String publicUpdatePendingText;
 
   /// Loads the contest and the facts again after a change.
   final Future<void> Function() refresh;
@@ -47,9 +52,9 @@ class ContestActionRunner {
     required String done,
     required ContestAction? undo,
   }) async {
-    final Contest updated;
+    final ContestActionResult result;
     try {
-      updated = await client.applyContestAction(
+      result = await client.applyContestAction(
         contest.id,
         ContestActionRequest(action: action, baseRevision: contest.revision),
       );
@@ -57,16 +62,23 @@ class ContestActionRunner {
       _rejected(error, what);
       return null;
     }
+    final updated = result.contest;
     await refresh();
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(done),
+          // A failed public update is not hidden behind a plain success: the
+          // director must know public results may lag.
+          content: Text(
+            result.publicUpdatePending
+                ? '$done $publicUpdatePendingText'
+                : done,
+          ),
           // A snack bar with an action stays until dismissed unless told
           // otherwise; a confirmation is not worth a click to clear.
           persist: false,
-          duration: const Duration(seconds: 8),
+          duration: Duration(seconds: result.publicUpdatePending ? 15 : 8),
           action: undo == null
               ? null
               : SnackBarAction(
