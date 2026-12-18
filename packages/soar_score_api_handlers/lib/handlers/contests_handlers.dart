@@ -134,7 +134,7 @@ void addContestRoutes(
     }
     return jsonResponse({
       ...contest.toJson(),
-      if (publicWarning != null) 'public_update_warning': publicWarning,
+      'public_update_warning': ?publicWarning,
     });
   });
   router.get('/contests/<id>/audit-events', (Request request, String id) async {
