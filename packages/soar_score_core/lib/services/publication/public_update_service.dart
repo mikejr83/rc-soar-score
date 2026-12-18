@@ -12,12 +12,10 @@ import '../../errors/contest_state_error.dart';
 import '../../models/contest/core_options.dart';
 import '../../models/contest/contest.dart';
 import '../../models/id.dart';
-import '../../models/publication/publication_identity.dart';
 import '../../models/publication/publication_projection.dart';
 import '../../models/sync/audit_event.dart';
 import '../../repositories/contest_busy_error.dart';
 import '../../repositories/publication_pending_repository.dart';
-import '../../repositories/recorded_score.dart';
 import '../../repositories/repository.dart';
 import '../recalculation/recalculation_service.dart';
 import '../scores_service.dart';
@@ -193,6 +191,9 @@ class PublicUpdateService {
         )
         .toString()
         .substring(0, 16);
+    final identityChange = shown
+        .where((e) => e.roundId == contestId && e.identityPending)
+        .firstOrNull;
     final result = await _publication.publishAutomatically(
       contestId,
       clientMutationId: 'auto-pending-${contestId.value}-$state',
@@ -201,6 +202,20 @@ class PublicUpdateService {
       // clearing failed) finds the same public content: clear it, store
       // nothing (#1193).
       skipIfUnchanged: true,
+      // A pending change to the contest identity (details, visibility) shows
+      // there, so it must count as a change; other pending changes never
+      // publish a staged contest edit (#1206).
+      compareContestIdentity: identityChange != null,
+      // The accepted values of that change, not the live contest, which may
+      // carry a hosted edit staged since (#1206).
+      identityContest: identityChange?.identitySnapshot != null
+          ? await _acceptedIdentity(
+              contestId,
+              identityChange!.identitySnapshot!,
+            )
+          : identityChange == null
+          ? await _publishedIdentity(contestId, latest)
+          : null,
     );
     // A repeat of a publish whose clearing failed finds its projection and
     // stores nothing, so clear here too (a no-op after a stored publish).
@@ -208,6 +223,61 @@ class PublicUpdateService {
       await repository.publicationPendingRepository.clear(contestId, shown);
     }
     return result;
+  }
+
+  /// The live contest with the accepted descriptive fields of a pending
+  /// identity change (name, dates, venue) put on it from [snapshot]: the
+  /// lifecycle state and results visibility stay live, since a hosted Hide or
+  /// Show Results or the first score moving the contest to Running is newer
+  /// than the snapshot (#1206).
+  Future<Contest> _acceptedIdentity(
+    Id contestId,
+    Map<String, Object?> snapshot,
+  ) async {
+    final live = await repository.contestRepository.findById(contestId);
+    if (live == null) return Contest.fromJson(snapshot);
+    return Contest.fromJson({
+      ...live.toJson(),
+      for (final key in _descriptiveKeys) key: snapshot[key],
+    });
+  }
+
+  static const _descriptiveKeys = [
+    'name',
+    'start_date_time',
+    'end_date_time',
+    'timezone',
+    'host',
+    'city',
+    'state',
+    'country',
+  ];
+
+  /// The contest as the public site shows it now: the live row with the
+  /// published details put back, for a recovery of a change that is not to
+  /// the contest details, so a hosted edit staged since stays private
+  /// (#1206). Results visibility stays live: a hosted Hide or Show Results is
+  /// an immediate director action that the next publish carries. Null when
+  /// nothing is published yet.
+  Future<Contest?> _publishedIdentity(
+    Id contestId,
+    PublicationProjection? latest,
+  ) async {
+    if (latest == null) return null;
+    final live = await repository.contestRepository.findById(contestId);
+    if (live == null) return null;
+    final shown = latest.contestIdentity;
+    return Contest.fromJson({
+      ...live.toJson(),
+      'name': shown['name'],
+      'start_date_time': shown['start'],
+      'end_date_time': shown['end'],
+      'timezone': shown['timezone'],
+      'host': shown['host'],
+      'city': shown['city'],
+      'state': shown['state'],
+      'country': shown['country'],
+    });
   }
 
   /// The entries of [pending] whose round a publish under [held] shows. A
@@ -313,9 +383,11 @@ class PublicUpdateService {
     }
   }
 
-  /// Entity types whose change alters what the public site shows.
-  static const _publicTypes = {
-    'Contest',
+  /// Entity types whose accepted sync change alters what the public site
+  /// shows, other than a score (scores mark their round) and `Contest` (it
+  /// marks only a write that changed what is public). The sync acceptor marks
+  /// the contest pending in the transaction that stores such a change (#1206).
+  static const contestLevelTypes = {
     'ContestParticipation',
     'Team',
     'TeamMembership',
@@ -323,221 +395,29 @@ class PublicUpdateService {
     'RoundGroup',
     'ReFlight',
     'ReFlightParticipant',
-    'ScorePlaceholder',
     'ContestConfigurationRevision',
     'MatrixRevision',
     'MatrixAssignment',
-    'ScoreAttempt',
-    'OfficialScore',
-    promotionReceiptEntityType,
-    discardReceiptEntityType,
   };
 
-  /// Entity types that carry a score change (a native score write queues
-  /// the attempt, the official score and the placeholder together; Mark
-  /// official arrives as a promotion), which the RoundCompletion mode holds
-  /// back until the affected round is complete.
-  static const _scoreTypes = {
-    'ScoreAttempt',
-    'OfficialScore',
-    'ScorePlaceholder',
-    promotionReceiptEntityType,
-    discardReceiptEntityType,
-  };
-
-  /// Publishes after a sync exchange accepted changes of [entityTypes], so a
-  /// change made in the app reaches the public site without a manual publish:
-  /// a configuration change such as dropped rounds, a roster or matrix edit,
-  /// completing the contest, or scores.
+  /// Publishes after a sync exchange stored changes, as the contest's update
+  /// mode calls for. The exchange's own writes marked what is public and
+  /// behind when they were stored (a score marks its round, any other
+  /// public change marks the contest), so this is [recoverPending]: it
+  /// reads only the marker, never the exchange's payloads or the live
+  /// contest, so a replay of an old exchange publishes exactly what is
+  /// still pending (nothing, when an earlier attempt published it) and
+  /// never a later, unpublished edit (#1206).
   ///
-  /// By the update mode: Automatic publishes for any such change;
-  /// RoundCompletion for any change that is not only score changes, and for
-  /// score changes once a round they touch is complete (the same rule as a
-  /// score entry through the API); Manual never. [assignmentIds] are the
-  /// matrix assignments the accepted score changes belong to.
-  /// [publicContestChanged] says an accepted `Contest` write of the exchange
-  /// changed what the public site shows (see [publicContestChanged]: details,
-  /// results visibility, or becoming Completed), decided inside that write.
-  /// Any other `Contest` write (scoring access, the lock, a score's lifecycle
-  /// step) is not public and is ignored before the update mode is looked at.
-  /// Null is for a retried exchange (every result a replay): it has no write
-  /// of its own to judge, so the contest counts when it differs from the
-  /// projection that is public now.
-  ///
-  /// Changes that are only score changes publish through [recoverPending]
-  /// (#1193): the acceptor marked their rounds when it stored them, so a
-  /// failed publish is retried by a replay of the exchange, the next entry or
-  /// the startup pass, and a round the mode withholds stays marked. The
-  /// update mode's round rule is [recoverPending]'s then, not [assignmentIds].
-  ///
-  /// It never creates a publication. [exchangeMutationId] (the last accepted
-  /// mutation of the exchange) makes a retried exchange publish once.
-  ///
-  /// Returns the publish, or null when the mode, the entity types or the
-  /// contest's publication state say not to. A failed publish is audited and
-  /// thrown for the caller to log; the accepted changes are already stored.
+  /// Never creates a publication. [exchangeMutationId] names the exchange in
+  /// the audit of a failure. Returns the publish, or null when nothing is
+  /// pending or the mode or the contest's publication state say not to. A
+  /// failed publish is audited and thrown for the caller to log; the marker
+  /// stays, so a replay, the next entry or the startup pass retries it.
   Future<PublishResult?> afterSync(
     Id contestId, {
-    required Set<String> entityTypes,
-    Set<Id> assignmentIds = const {},
-    bool? publicContestChanged = false,
-    List<Map<String, Object?>> replayedContests = const [],
     required String exchangeMutationId,
-  }) async {
-    // A Contest write counts only when it changed what the public site
-    // shows; scoring access, the lock and a score's lifecycle step do not.
-    final changed = entityTypes.intersection(_publicTypes);
-    if (changed.isEmpty) return null;
-    final identity = await repository.publicationIdentityRepository
-        .findForContest(contestId);
-    if (identity == null) return null;
-    // A retry has no before and after of its own: the contest counts when it
-    // differs from the projection that is public now.
-    final contestPublic =
-        publicContestChanged ??
-        await _contestDiffersFromProjection(identity, replayedContests);
-    if (!contestPublic) changed.remove('Contest');
-    if (changed.isEmpty) return null;
-    final mode = await _modeOf(contestId);
-    if (mode == null || mode == PublicUpdateMode.manual) return null;
-    // Score changes alone are what the pending marker tracks (the acceptor
-    // marked their rounds in the transaction that stored them): recover
-    // through the same path as a score entry, so a failed publish is retried
-    // by a replay of the exchange, the next entry or the startup pass, and
-    // an incomplete round stays withheld (#1193).
-    if (changed.difference(_scoreTypes).isEmpty) {
-      return recoverPending(contestId, retryKey: 'sync-$exchangeMutationId');
-    }
-    // An exact retry of an exchange sees every mutation as a replay, so its
-    // types also hold ones the first pass did not count as fresh (a
-    // configuration or roster change accepted earlier, beside a fresh
-    // score). The score part is decided the way the first pass did, and what
-    // is left publishes only when it changes the public projection, so the
-    // retry never stores a duplicate revision under another key.
-    PublishResult? scorePublish;
-    if (publicContestChanged == null) {
-      if (changed.intersection(_scoreTypes).isNotEmpty) {
-        scorePublish = await recoverPending(
-          contestId,
-          retryKey: 'sync-$exchangeMutationId',
-        );
-        changed.removeAll(_scoreTypes);
-      }
-      if (changed.isEmpty) return scorePublish;
-    }
-    if (mode == PublicUpdateMode.roundCompletion &&
-        !await _worthPublishing(contestId, changed, assignmentIds)) {
-      return null;
-    }
-    try {
-      // A manual publish can win the revision race while this one builds
-      // (it may even have built from the configuration this exchange just
-      // replaced), so a stale publication revision rebuilds from the
-      // current data and tries again, under the same exchange key.
-      for (var attempt = 1; ; attempt++) {
-        try {
-          return await _publication.publishAutomatically(
-                contestId,
-                clientMutationId: 'auto-sync-$exchangeMutationId',
-                holdBack: (latest) => _heldBackRounds(contestId, latest, mode),
-                skipIfUnchanged: publicContestChanged == null,
-                compareContestIdentity: changed.contains('Contest'),
-              ) ??
-              scorePublish;
-        } on ContestStateError {
-          rethrow;
-        } on Object {
-          // A lost revision race, or a failure that may pass: once more.
-          if (attempt >= _syncPublishAttempts) rethrow;
-        }
-      }
-    } on ContestStateError {
-      rethrow;
-    } on Object {
-      await _auditFailure(contestId, identity.id, 'sync-$exchangeMutationId');
-      rethrow;
-    }
-  }
-
-  /// The most times a synced change tries to publish when the publication
-  /// revision moves underneath it or the attempt fails.
-  static const _syncPublishAttempts = 2;
-
-  /// RoundCompletion's rule for a synced batch of [changed] types, which
-  /// holds a `Contest` only when it changed what the public site shows.
-  Future<bool> _worthPublishing(
-    Id contestId,
-    Set<String> changed,
-    Set<Id> assignmentIds,
-  ) async {
-    // Removing an already visible score must reach the public projection
-    // even though it makes its round incomplete.
-    if (changed.contains(discardReceiptEntityType)) return true;
-    if (changed.difference(_scoreTypes).isNotEmpty) return true;
-    final contest = await repository.contestRepository.findById(contestId);
-    if (contest?.lifecycleState == LifecycleState.completed) return true;
-    final roundIds = <Id>{};
-    for (final id in assignmentIds) {
-      final assignment = await repository.matrixAssignmentRepository.findById(
-        id,
-      );
-      if (assignment != null) roundIds.add(assignment.scheduledRoundId);
-    }
-    if (roundIds.isEmpty) return false;
-    final scores = await _scores.list(contestId);
-    return scores.rounds.any(
-      (round) => roundIds.contains(round.roundId) && round.isComplete,
-    );
-  }
-
-  /// Whether the contest differs from the projection that is public now in
-  /// what the public site shows: its details, how much of the results are
-  /// hidden, or becoming Completed. Used by a retried exchange, which cannot
-  /// compare the write it replays.
-  ///
-  /// The replayed `Contest` writes in [replayed] are what is judged when the
-  /// retry knows them (a hosted edit staged since is not theirs); with none,
-  /// the live contest.
-  Future<bool> _contestDiffersFromProjection(
-    PublicationIdentity identity,
-    List<Map<String, Object?>> replayed,
-  ) async {
-    final contestId = identity.contestId;
-    if (contestId == null) return false;
-    final currentId = identity.currentProjectionId;
-    if (currentId == null) return false;
-    final contests = replayed.isEmpty
-        ? [await repository.contestRepository.findById(contestId)]
-        : [for (final json in replayed) Contest.fromJson(json)];
-    for (final contest in contests) {
-      if (contest != null &&
-          await _contestDiffers(identity, contest, currentId)) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  Future<bool> _contestDiffers(
-    PublicationIdentity identity,
-    Contest contest,
-    Id currentId,
-  ) async {
-    final published = await repository.publicationProjectionRepository.findById(
-      currentId,
-    );
-    if (published == null) return false;
-    final now = publicDetailsOf(contest);
-    final shown = {
-      ...PublicationProjectionBuilder.detailFields(contest)
-          .map((key, _) => MapEntry(key, published.contestIdentity[key])),
-      'results_hidden_through_round': identity.resultsHiddenThroughRound,
-      'results_hidden_at': identity.resultsHiddenAt?.toUtc().toIso8601String(),
-    };
-    if (now.entries.any((e) => shown[e.key] != e.value)) return true;
-    return contest.lifecycleState == LifecycleState.completed &&
-        published.contestIdentity['lifecycle_state'] != 'Completed';
-  }
+  }) => recoverPending(contestId, retryKey: 'sync-$exchangeMutationId');
 
   /// The contest fields the public site shows: its details (name, dates,
   /// venue) and how much of the results are hidden. Scoring never changes

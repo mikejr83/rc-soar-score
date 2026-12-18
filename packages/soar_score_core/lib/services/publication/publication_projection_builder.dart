@@ -68,6 +68,10 @@ class PublicationProjectionBuilder {
   /// of the projection (the draw stays), so a publish for another change does
   /// not reveal a round that is not finished yet; `as_of_round` is lowered to
   /// the last round before the first held one.
+  ///
+  /// [identityContest] is the contest row the projection's identity and
+  /// revision are taken from, when they must not follow the live row: the
+  /// accepted sync write a pending identity change recovers (#1206).
   Future<PublicationBuild> build({
     required Id contestId,
     required Id publicationId,
@@ -75,8 +79,11 @@ class PublicationProjectionBuilder {
     required String clientMutationId,
     Id? publishedBy,
     Set<int> heldBackRounds = const {},
+    Contest? identityContest,
   }) async {
-    final contest = await repository.contestRepository.findById(contestId);
+    final contest =
+        identityContest ??
+        await repository.contestRepository.findById(contestId);
     if (contest == null) {
       throw EntityNotFoundError(entityType: 'Contest', entityId: contestId);
     }

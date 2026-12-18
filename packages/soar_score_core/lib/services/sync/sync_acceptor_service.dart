@@ -562,21 +562,17 @@ class SyncAcceptorService {
       if (results[i].outcome != MutationOutcome.accepted) continue;
       (results[i].replayed ? replays : fresh).add(mutations[i]);
     }
-    // Fresh changes decide. An exchange that only answers replays is a retry
-    // of one whose publication may have failed: it publishes again under the
-    // same key, which does nothing when the first attempt succeeded.
-    final accepted = fresh.isNotEmpty ? fresh : replays;
-    if (accepted.isEmpty) return;
+    // Nothing of the exchange is judged here: its writes marked what is
+    // public and behind when they were stored, and a replay publishes what
+    // is still pending (#1206).
+    if (!results.any((r) => r.outcome == MutationOutcome.accepted)) return;
+    final accepted = [
+      for (var i = 0; i < results.length && i < mutations.length; i++)
+        if (results[i].outcome == MutationOutcome.accepted) mutations[i],
+    ];
     try {
       await publicUpdates.afterSync(
         scope.contestId,
-        entityTypes: {for (final m in accepted) m.entityType},
-        assignmentIds: await _assignmentsOf(accepted),
-        // Null for a retry, which works it out from the contest itself.
-        publicContestChanged: fresh.isNotEmpty ? publicContestChanged : null,
-        replayedContests: fresh.isNotEmpty
-            ? const []
-            : _contestPayloads(accepted),
         exchangeMutationId: accepted.last.clientMutationId,
       );
     } on Object catch (error, stackTrace) {
@@ -587,67 +583,6 @@ class SyncAcceptorService {
         stackTrace,
       );
     }
-  }
-
-  /// The `Contest` rows [accepted] wrote, as the retry of an exchange judges
-  /// them against the public projection (not against the live contest, which
-  /// may carry an edit nobody published).
-  List<Map<String, Object?>> _contestPayloads(List<SyncMutation> accepted) {
-    final payloads = <Map<String, Object?>>[];
-    for (final m in accepted) {
-      if (m.entityType != 'Contest') continue;
-      try {
-        final payload = MutationPayload.parse(m.payload);
-        if (!payload.isDelete) payloads.add(payload.entity);
-      } on FormatException {
-        continue; // an accepted mutation is well formed; be defensive anyway
-      }
-    }
-    return payloads;
-  }
-
-  /// The matrix assignments the score changes of [accepted] belong to: a
-  /// placeholder and a promotion intent name theirs, an attempt or official
-  /// score names its placeholder. Deletions and other types name none.
-  Future<Set<Id>> _assignmentsOf(List<SyncMutation> accepted) async {
-    final ids = <Id>{};
-    final lookedUp = <Id>{};
-    for (final m in accepted) {
-      try {
-        if (m.entityType == promotionReceiptEntityType ||
-            m.entityType == discardReceiptEntityType) {
-          final data = VersionedPayload.fromJson(m.payload).data;
-          if (data['assignment_id'] case final String id) ids.add(Id.parse(id));
-          continue;
-        }
-        if (!const {
-          'ScorePlaceholder',
-          'ScoreAttempt',
-          'OfficialScore',
-        }.contains(m.entityType)) {
-          continue;
-        }
-        final payload = MutationPayload.parse(m.payload);
-        if (payload.isDelete) continue;
-        if (m.entityType == 'ScorePlaceholder') {
-          if (payload.entity['assignment_id'] case final String id) {
-            ids.add(Id.parse(id));
-          }
-        } else if (payload.entity['score_placeholder_id']
-            case final String id) {
-          // An attempt and its official score name the same placeholder.
-          final placeholderId = Id.parse(id);
-          if (lookedUp.add(placeholderId)) {
-            final placeholder = await _repository.scorePlaceholderRepository
-                .findById(placeholderId);
-            if (placeholder != null) ids.add(placeholder.assignmentId);
-          }
-        }
-      } on FormatException {
-        continue; // an accepted mutation is well formed; be defensive anyway
-      }
-    }
-    return ids;
   }
 
   Future<SyncExchangeOutput> _pull(

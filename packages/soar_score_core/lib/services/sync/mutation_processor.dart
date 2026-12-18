@@ -33,7 +33,8 @@ import 'mutation_result.dart';
 import 'pilot_link_collisions.dart';
 import 'promotion_operation.dart';
 import 'discard_operation.dart';
-import '../publication/public_update_service.dart' show publicContestChanged;
+import '../publication/public_update_service.dart'
+    show PublicUpdateService, publicContestChanged;
 import 'sync_entity_catalog.dart';
 import 'sync_log.dart';
 import 'sync_mutation.dart';
@@ -458,6 +459,17 @@ class MutationProcessor {
         !payload.isDelete &&
         m.entityType == 'MatrixAssignment' &&
         payload.entity['reset_score_revision'] != null;
+    if (scope is ContestScopeKey &&
+        !scoreWrite &&
+        !scoreReset &&
+        (m.entityType == 'Contest' ||
+            PublicUpdateService.contestLevelTypes.contains(m.entityType))) {
+      // A write the public site may show takes the contest's gate before it
+      // stores and marks, as the gated publish does: a publish that read the
+      // old data cannot clear the marker of a change it did not read (#1206).
+      await tx.lockContestScores(scope.contestId);
+      stored = await tx.findEntity(m.entityType, m.entityId);
+    }
     if ((scoreWrite || scoreReset) && scope is ContestScopeKey) {
       await tx.lockContestScores(scope.contestId);
       // Another gated writer may have committed while this transaction waited.
@@ -533,11 +545,46 @@ class MutationProcessor {
         : await _saveImmutable(step);
 
     if (result.outcome == MutationOutcome.accepted) {
+      var publicContestWrite = false;
+      Map<String, Object?>? acceptedContest;
       if (m.entityType == 'Contest' && !payload.isDelete && stored != null) {
         final after = await tx.findEntity('Contest', m.entityId);
         if (after != null && publicContestChanged(stored, after)) {
           ctx.publicContestChange = true;
+          publicContestWrite = true;
+          acceptedContest = after;
         }
+      }
+      // A score reset that keeps the slot marks its round below instead (the
+      // draw the public site shows is unchanged); one that moves the pilot to
+      // another group or lane changes the draw too.
+      var keepsSlot = false;
+      if (scoreReset && payload.supersedes != null) {
+        final source = await tx.findEntity(
+          'MatrixAssignment',
+          Id.parse(payload.supersedes!),
+        );
+        keepsSlot =
+            source != null &&
+            source['group'] == payload.entity['group'] &&
+            source['lane'] == payload.entity['lane'] &&
+            source['scheduled_round_id'] ==
+                payload.entity['scheduled_round_id'];
+      }
+      if (scope is ContestScopeKey &&
+          (publicContestWrite ||
+              (PublicUpdateService.contestLevelTypes.contains(m.entityType) &&
+                  !(scoreReset && keepsSlot)))) {
+        // A change the public site shows, other than a score: the public
+        // results are behind from this commit on, so mark the contest in the
+        // transaction that stored it (#1206). A replay stores nothing and
+        // never reaches this point, so a retry marks nothing.
+        await tx.markContestPublicationPending(
+          scope.contestId,
+          ctx.clock(),
+          identity: publicContestWrite,
+          identityContest: acceptedContest,
+        );
       }
       final slot = payload.entity['score_placeholder_id'];
       if (m.entityType == 'OfficialScore' &&

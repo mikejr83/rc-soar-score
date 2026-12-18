@@ -12,6 +12,7 @@ import '../../support/overlap_support.dart';
 
 void main() {
   forPostgresOnly(_tests);
+  forPostgresOnly(_gateTests);
 
   test('settling releases the lock and waits for every started operation, '
       'whatever they did', () async {
@@ -143,7 +144,7 @@ void _tests(Backend backend) {
           .publicationProjectionRepository
           .findById(identity.currentProjectionId!))!;
       expect(current.configRevision, 2);
-      expect(current.clientMutationId, 'auto-sync-drop-rounds');
+      expect(current.clientMutationId, startsWith('auto-pending-'));
       expect(current.projectionRevision, 3);
     } finally {
       // Whatever failed above, release the lock and let both operations end
@@ -151,6 +152,125 @@ void _tests(Backend backend) {
       await settleStarted([commit], [manual, sync]);
     }
   });
+}
+
+/// A synced Hide Results write takes the contest's score gate before it
+/// stores and marks, so a gated publish that read the old visibility cannot
+/// clear the marker of a change it did not read (#1206).
+void _gateTests(Backend backend) {
+  test(
+    'a synced visibility change waits for a running gated publish',
+    () async {
+      final harness = await AcceptorHarness.open(
+        backend,
+        recalculates: true,
+        publishes: true,
+      );
+      addTearDown(harness.close);
+      final contestId = await harness.drawContestOnClient();
+      final scope = core.ContestScopeKey(contestId);
+      await harness.uploadAll(contestId);
+      final contest = (await harness.serverRepository.contestRepository
+          .findById(contestId))!;
+      await PublicationService(harness.serverRepository).publish(
+        contestId,
+        actorId: harness.account,
+        authority: core.Authority.director,
+        clientMutationId: 'first',
+        sourceContestRevision: contest.revision,
+      );
+      // A started round gives hiding its cutoff.
+      final assignment = (await MatrixService(
+        harness.clientRepository,
+      ).current(contestId)).assignments.first;
+      await ScoresService(harness.clientRepository).enterOfficialScore(
+        contestId,
+        assignment.id,
+        clientMutationId: 'gate-score',
+        baseScoreRevision: 0,
+        components: const {
+          'time_flown': 500,
+          'launch_height': 200,
+          'landing': 'points_50',
+        },
+        actorId: harness.account,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'gate-score',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 15),
+          actorId: harness.account,
+        ),
+      );
+      final scores = await harness.outbox(scope);
+      final scored = await harness.exchange(scope, mutations: scores);
+      await harness.acknowledge(scores, scored.results);
+      final fresh = (await harness.clientRepository.contestRepository.findById(
+        contestId,
+      ))!;
+      await ContestsService(harness.clientRepository).applyAction(
+        contestId,
+        core.ContestAction.hideResults,
+        baseRevision: fresh.revision,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'gate-hide',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 15),
+          actorId: harness.account,
+        ),
+      );
+      final sent = await harness.outbox(scope);
+
+      final otherDb = SoarScoreDatabase(
+        postgresConfig!.named(harness.server.databaseName!).toPgDatabase(),
+        profile: DatabaseProfile.server,
+      );
+      addTearDown(otherDb.close);
+      final observerDb = SoarScoreDatabase(
+        postgresConfig!.named(harness.server.databaseName!).toPgDatabase(),
+        profile: DatabaseProfile.server,
+      );
+      addTearDown(observerDb.close);
+      late final int gatePid;
+      final held = Completer<void>();
+      final release = Completer<void>();
+      // A gated publish in another session: holds the contest gate.
+      final gated = Repository(otherDb).officialScoreRepository
+          .withContestGate(contestId, () async {
+            gatePid =
+                (await otherDb
+                        .customSelect('SELECT pg_backend_pid() AS pid')
+                        .getSingle())
+                    .read<int>('pid');
+            held.complete();
+            await release.future;
+          });
+      Future<SyncExchangeOutput>? sync;
+      try {
+        await readyOrDone(held.future, gated);
+        final started = sync = harness.exchange(scope, mutations: sent)
+          ..ignore();
+        await _waitUntilBlockedBy(observerDb, gatePid);
+        // The hide has not been stored: it waits for the gate.
+        // (Read from another session: the exchange holds this one.)
+        expect(
+          (await Repository(observerDb).contestRepository.findById(contestId))!
+              .resultsHiddenThroughRound,
+          isNull,
+        );
+        release.complete();
+        await gated;
+        await started;
+      } finally {
+        await settleStarted([release], [gated, sync]);
+      }
+
+      final identity = (await harness
+          .serverRepository
+          .publicationIdentityRepository
+          .findForContest(contestId))!;
+      expect(identity.resultsHiddenThroughRound, isNotNull);
+    },
+  );
 }
 
 /// Polls until a session waits for a lock held by [blockerPid].

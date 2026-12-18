@@ -268,7 +268,6 @@ void addMatrixRoutes(
         try {
           await PublicUpdateService(repository).afterSync(
             contestId,
-            entityTypes: {discardReceiptEntityType},
             exchangeMutationId: 'discard-${body.id.value}',
           );
         } on Object catch (error, stackTrace) {
