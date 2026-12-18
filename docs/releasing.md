@@ -131,6 +131,21 @@ Publishing a **full release** (Pre-release not ticked) also runs the **Upload St
 - `msstore publish` deletes any draft that is already open for the app and starts a new one from the last published submission, so finish or submit a draft before publishing the next release. Changes staged in the discarded draft are lost.
 - To retry a failed upload, re-run the failed job from the workflow run. For a pre-release, or when the job did not run, upload the package by hand.
 
+#### The Store client secret expires after 365 days
+
+`AZURE_AD_APPLICATION_SECRET` was created in December 2026 with a 365-day life, so it stops working in **December 2027**. The exact date is on the app registration's Certificates & secrets page in Entra. Put a reminder in your calendar a few weeks before it.
+
+When it has expired, the **Upload Store draft** job fails at the sign-in step (the error mentions an expired or invalid client secret; Microsoft's code for it is `AADSTS7000222`). The zip and the package artifact are not affected. Renew it:
+
+1. Sign in at [entra.microsoft.com](https://entra.microsoft.com) as `mikeg@rcsoarscore.onmicrosoft.com`. The Gmail account does not work there.
+2. Go to Entra ID > App registrations > All applications, and open the app that was added to Partner Center for Store uploads.
+3. Open Certificates & secrets > Client secrets > New client secret. Set 365 days and add a description with the year, for example `GitHub Store upload 2027`.
+4. Copy the **Value** immediately; it is shown only once. The ID column is not the secret.
+5. In GitHub, go to the repository's Settings > Environments > Production, edit the secret `AZURE_AD_APPLICATION_SECRET` and paste the new value.
+6. Delete the old secret from the Entra page, then re-run the failed job or wait for the next full release.
+
+The tenant ID, client ID and seller ID do not change when the secret is renewed. If the app registration itself was deleted, add a new one in Partner Center (Account settings > User management > Microsoft Entra applications) with the **Manager** role and update all three variables.
+
 ### Store package version
 
 The Store requires a first part above 0, a fourth part of 0, and a higher version for every submission. The Windows workflow therefore computes `(major + 1).minor.<run number>.0`: tag `v0.1.0-alpha.9` built by run 57 is `1.1.57.0`. The patch number and pre-release suffix are dropped, and the version shown inside the app is unchanged.
