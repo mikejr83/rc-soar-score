@@ -328,16 +328,14 @@ class PublicUpdateService {
   /// The rounds a RoundCompletion publish keeps private: those not complete
   /// and not public yet, so a publish for one round's change does not reveal
   /// scores of a round still being flown. A round that is already public stays
-  /// public, and a completed contest shows everything.
+  /// public, whatever the contest's lifecycle: completing a contest does not
+  /// make a round nobody finished public.
   Future<Set<int>> _heldBackRounds(
     Id contestId,
     PublicationProjection? latest,
     PublicUpdateMode mode,
   ) async {
-    if (mode != PublicUpdateMode.roundCompletion ||
-        await _isCompleted(contestId)) {
-      return const {};
-    }
+    if (mode != PublicUpdateMode.roundCompletion) return const {};
     final public = <int>{
       for (final score in latest?.scores ?? const <Object?>[])
         if (score is Map && score['round'] is int) score['round'] as int,
@@ -348,11 +346,6 @@ class PublicUpdateService {
         if (!round.isComplete && !public.contains(round.ordinal)) round.ordinal,
     };
   }
-
-  Future<bool> _isCompleted(Id contestId) async =>
-      (await repository.contestRepository.findById(contestId))
-          ?.lifecycleState ==
-      LifecycleState.completed;
 
   /// Publishes after the contest was completed, so the public projection
   /// carries the Completed status. [revision] is the completed contest's

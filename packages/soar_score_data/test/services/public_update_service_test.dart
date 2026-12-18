@@ -258,8 +258,8 @@ void _tests(Backend backend) {
       );
     }
 
-    test('RoundCompletion publishes a correction after completion even in an '
-        'incomplete round', () async {
+    test('RoundCompletion keeps an incomplete, never-public round private '
+        'after completion', () async {
       await publishFirst();
       await enter(round1.first, 500);
       expect(await projections(), hasLength(1));
@@ -272,16 +272,8 @@ void _tests(Backend backend) {
         mutation: 'fix-1',
       );
 
-      expect(corrected, isNotNull);
-      expect(corrected!.view.current!.projectionRevision, 2);
-      // The same mutation again publishes nothing new.
-      final again = await updates.afterScoreEntry(
-        contestId,
-        assignmentId: round1.first.assignmentId,
-        entryMutationId: 'fix-1',
-      );
-      expect(again, isNull, reason: 'nothing is pending any more');
-      expect(await projections(), hasLength(2));
+      expect(corrected, isNull, reason: 'round 1 was never finished');
+      expect(await projections(), hasLength(1));
     });
 
     test('RoundCompletion still waits in a running contest, and Manual '
