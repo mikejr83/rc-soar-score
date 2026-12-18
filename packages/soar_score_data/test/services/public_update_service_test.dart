@@ -435,7 +435,6 @@ void _tests(Backend backend) {
         await results.recalculate(contestId);
         final published = await updates.afterSync(
           contestId,
-          entityTypes: {core.discardReceiptEntityType},
           exchangeMutationId: 'discard-public',
         );
         expect(published, isNotNull);
@@ -766,34 +765,41 @@ void _tests(Backend backend) {
       expect(await projections(), hasLength(1));
     });
 
+    /// Marks the contest the way the sync acceptor does for a stored change
+    /// that is not a score.
+    Future<void> markContest() =>
+        PublicationPendingStore(inst.db).markForContest(contestId, now);
+
     test('a synced change publishes by mode, once per exchange', () async {
       await publishFirst();
+      // A real public change (the update mode is in the configuration).
+      await useMode(core.PublicUpdateMode.automatic);
+      await markContest();
 
       final config = await updates.afterSync(
         contestId,
-        entityTypes: {'ContestConfigurationRevision'},
         exchangeMutationId: 'm1',
       );
       final retried = await updates.afterSync(
         contestId,
-        entityTypes: {'ContestConfigurationRevision'},
         exchangeMutationId: 'm1',
       );
 
       expect(config!.created, isTrue);
-      expect(retried!.created, isFalse);
+      // The publish cleared the marker: a replay reads nothing pending.
+      expect(retried, isNull);
       expect(await projections(), hasLength(2));
     });
 
     test(
-      'synced scores wait for a complete round in RoundCompletion mode',
+      'a synced score waits for a complete round in RoundCompletion mode',
       () async {
         await publishFirst();
+        final store = PublicationPendingStore(inst.db);
 
+        await store.markForAssignment(round1.first.assignmentId, now);
         final waiting = await updates.afterSync(
           contestId,
-          entityTypes: {'ScoreAttempt', 'OfficialScore'},
-          assignmentIds: {round1.first.assignmentId},
           exchangeMutationId: 'm1',
         );
         for (final slot in round1) {
@@ -801,8 +807,6 @@ void _tests(Backend backend) {
         }
         final complete = await updates.afterSync(
           contestId,
-          entityTypes: {'ScoreAttempt', 'OfficialScore'},
-          assignmentIds: {round1.first.assignmentId},
           exchangeMutationId: 'm2',
         );
 
@@ -814,25 +818,26 @@ void _tests(Backend backend) {
       },
     );
 
-    test('a synced change of an unrelated type or in Manual mode is left '
-        'alone', () async {
-      await publishFirst();
-      final unrelated = await updates.afterSync(
-        contestId,
-        entityTypes: {'ReviewRequest'},
-        exchangeMutationId: 'm1',
-      );
-      await useMode(core.PublicUpdateMode.manual);
-      final manual = await updates.afterSync(
-        contestId,
-        entityTypes: {'ContestConfigurationRevision'},
-        exchangeMutationId: 'm2',
-      );
+    test(
+      'a sync with nothing marked, or in Manual mode, is left alone',
+      () async {
+        await publishFirst();
+        final unmarked = await updates.afterSync(
+          contestId,
+          exchangeMutationId: 'm1',
+        );
+        await useMode(core.PublicUpdateMode.manual);
+        await markContest();
+        final manual = await updates.afterSync(
+          contestId,
+          exchangeMutationId: 'm2',
+        );
 
-      expect(unrelated, isNull);
-      expect(manual, isNull);
-      expect(await projections(), hasLength(1));
-    });
+        expect(unmarked, isNull);
+        expect(manual, isNull);
+        expect(await projections(), hasLength(1));
+      },
+    );
 
     test('a delisted publication is left alone', () async {
       await useMode(core.PublicUpdateMode.automatic);

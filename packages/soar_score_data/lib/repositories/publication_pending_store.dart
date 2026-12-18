@@ -40,6 +40,27 @@ class PublicationPendingStore implements core.PublicationPendingRepository {
     );
   }
 
+  /// Marks the contest itself (a change that is not a score), when it has a
+  /// publication. The entry's round id is the contest's id, which no round
+  /// has, so publishes treat it as shown and always clear it. Joins the
+  /// caller's transaction.
+  Future<void> markForContest(core.Id contestId, DateTime at) async {
+    if (!_available) return;
+    await _db.customStatement(
+      portableSql(
+        _db,
+        'INSERT INTO publication_pending_updates '
+        '(contest_id, round_id, version, published_version, marked_at) '
+        'SELECT p.contest_id, p.contest_id, 1, 0, ? '
+        'FROM publication_identities p WHERE p.contest_id = ? '
+        'ON CONFLICT (contest_id, round_id) DO UPDATE SET '
+        'version = publication_pending_updates.version + 1, '
+        'marked_at = excluded.marked_at',
+      ),
+      [_iso(at), contestId.value],
+    );
+  }
+
   /// As [markForPlaceholder], for the round of the assignment [assignmentId].
   Future<void> markForAssignment(core.Id assignmentId, DateTime at) async {
     if (!_available) return;

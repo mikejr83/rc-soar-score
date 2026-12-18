@@ -33,7 +33,8 @@ import 'mutation_result.dart';
 import 'pilot_link_collisions.dart';
 import 'promotion_operation.dart';
 import 'discard_operation.dart';
-import '../publication/public_update_service.dart' show publicContestChanged;
+import '../publication/public_update_service.dart'
+    show PublicUpdateService, publicContestChanged;
 import 'sync_entity_catalog.dart';
 import 'sync_log.dart';
 import 'sync_mutation.dart';
@@ -533,11 +534,22 @@ class MutationProcessor {
         : await _saveImmutable(step);
 
     if (result.outcome == MutationOutcome.accepted) {
+      var publicContestWrite = false;
       if (m.entityType == 'Contest' && !payload.isDelete && stored != null) {
         final after = await tx.findEntity('Contest', m.entityId);
         if (after != null && publicContestChanged(stored, after)) {
           ctx.publicContestChange = true;
+          publicContestWrite = true;
         }
+      }
+      if (scope is ContestScopeKey &&
+          (publicContestWrite ||
+              PublicUpdateService.contestLevelTypes.contains(m.entityType))) {
+        // A change the public site shows, other than a score: the public
+        // results are behind from this commit on, so mark the contest in the
+        // transaction that stored it (#1206). A replay stores nothing and
+        // never reaches this point, so a retry marks nothing.
+        await tx.markContestPublicationPending(scope.contestId, ctx.clock());
       }
       final slot = payload.entity['score_placeholder_id'];
       if (m.entityType == 'OfficialScore' &&

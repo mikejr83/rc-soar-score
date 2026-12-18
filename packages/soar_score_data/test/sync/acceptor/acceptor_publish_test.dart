@@ -225,7 +225,7 @@ void _tests(Backend backend) {
         },
       );
       final sent = await harness.outbox(scope);
-      failing.failures = 2; // the attempt and its one retry
+      failing.failures = 1; // the one attempt
 
       final first = await harness.exchange(scope, mutations: sent);
       expect(
@@ -701,7 +701,7 @@ void _tests(Backend backend) {
       );
       final sent = await enter(rounds[0].take(1));
       final before = await projectionRevision();
-      failing.failures = 2; // the mixed path's attempt and its one retry
+      failing.failures = 1; // the one attempt
 
       await harness.exchange(scope, mutations: sent);
       expect(await projectionRevision(), before);
@@ -869,7 +869,7 @@ void _tests(Backend backend) {
         ),
       );
       final sent = await harness.outbox(scope);
-      failing.failures = 2; // the attempt and its one retry
+      failing.failures = 1; // the one attempt
       await harness.exchange(scope, mutations: sent);
 
       Future<int?> hiddenThrough() async =>
@@ -902,7 +902,7 @@ void _tests(Backend backend) {
         ),
       );
       final showSent = await harness.outbox(scope);
-      failing.failures = 2;
+      failing.failures = 1;
       await harness.exchange(scope, mutations: showSent);
       expect(await hiddenThrough(), isNotNull);
 
@@ -942,7 +942,7 @@ void _tests(Backend backend) {
         'existing_score_handling': 'Reset',
         'reset_score_revision': 1,
       };
-      failing.failures = 2;
+      failing.failures = 1;
       final out = await harness.exchange(
         scope,
         mutations: [
@@ -976,6 +976,175 @@ void _tests(Backend backend) {
       expect(await projectionRevision(), revision + 1);
       expect(scoreCount(await currentProjection()), lessThan(withScore));
       expect(await pending(), isEmpty);
+    });
+
+    Future<void> renameOnClient(String name) async {
+      final contest = (await harness.clientRepository.contestRepository
+          .findById(contestId))!;
+      await ContestsService(harness.clientRepository).updateContest(
+        contestId,
+        ContestDetails(
+          name: name,
+          host: contest.host,
+          city: contest.city,
+          startDateTime: contest.startDateTime,
+          endDateTime: contest.endDateTime,
+        ),
+        baseRevision: contest.revision,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'rename-${_mutations++}',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 15),
+          actorId: harness.account,
+        ),
+      );
+    }
+
+    test('a replayed exchange publishes nothing of a later staged title, '
+        'whatever its own changes were (#1206)', () async {
+      await open(core.PublicUpdateMode.automatic);
+      final sent = await enter(rounds[0].take(1));
+      // Whatever the batch carries besides the score, none of it was public:
+      // the replay must not judge it against the live contest.
+      await harness.exchange(scope, mutations: sent);
+      final server = harness.serverRepository;
+
+      // The director publishes rename B, then stages rename C.
+      await stageHostedTitle('Title B');
+      final contest = (await server.contestRepository.findById(contestId))!;
+      await PublicationService(server).publish(
+        contestId,
+        actorId: harness.account,
+        authority: core.Authority.director,
+        clientMutationId: 'publish-b',
+        sourceContestRevision: contest.revision,
+      );
+      expect(await publicTitle(), 'Title B');
+      final current = (await currentProjection()).id;
+      final revision = await projectionRevision();
+      await stageHostedTitle('Title C');
+
+      for (var i = 0; i < 2; i++) {
+        final retry = await harness.exchange(scope, mutations: sent);
+        expect(retry.results.every((r) => r.replayed), isTrue);
+        expect(await publicTitle(), 'Title B');
+        expect((await currentProjection()).id, current);
+        expect(await projectionRevision(), revision);
+      }
+      expect(
+        (await server.contestRepository.findById(contestId))!.name,
+        'Title C',
+      );
+    });
+
+    test('hide then show with lost acknowledgments, then a staged title and '
+        'an exact replay of the whole batch, publishes nothing more '
+        '(#1206)', () async {
+      await open(core.PublicUpdateMode.automatic);
+      final scores = await enter(rounds[0].take(1));
+      final scored = await harness.exchange(scope, mutations: scores);
+      await harness.acknowledge(scores, scored.results);
+
+      Future<void> action(core.ContestAction a, int day) async {
+        final c = (await harness.clientRepository.contestRepository.findById(
+          contestId,
+        ))!;
+        await ContestsService(harness.clientRepository).applyAction(
+          contestId,
+          a,
+          baseRevision: c.revision,
+          metadata: core.MutationMetadata(
+            clientMutationId: '${a.name}-${_mutations++}',
+            authority: core.Authority.director,
+            clientTime: DateTime.utc(2026, 10, day),
+            actorId: harness.account,
+          ),
+        );
+      }
+
+      await action(core.ContestAction.hideResults, 15);
+      // Published, acknowledgment lost.
+      await harness.exchange(scope, mutations: await harness.outbox(scope));
+      await action(core.ContestAction.showResults, 16);
+      await harness.exchange(scope, mutations: await harness.outbox(scope));
+      // A fresh score joins the unacknowledged hide and show.
+      await enter(rounds[0].skip(1).take(1));
+      final batch = await harness.outbox(scope);
+      await harness.exchange(scope, mutations: batch);
+      final title = await publicTitle();
+      final current = (await currentProjection()).id;
+      final revision = await projectionRevision();
+
+      await stageHostedTitle('Staged Hosted Title');
+      final retry = await harness.exchange(scope, mutations: batch);
+
+      expect(retry.results.every((r) => r.replayed), isTrue);
+      expect(await publicTitle(), title);
+      expect((await currentProjection()).id, current);
+      expect(await projectionRevision(), revision);
+      expect(await pending(), isEmpty);
+    });
+
+    test('an unpublished synced title edit is recovered once by a replay '
+        '(#1206)', () async {
+      await open(core.PublicUpdateMode.automatic);
+      final title = await publicTitle();
+      final before = await projectionRevision();
+      await renameOnClient('Synced Title');
+      final sent = await harness.outbox(scope);
+      failing.failures = 1;
+
+      await harness.exchange(scope, mutations: sent);
+      expect(await publicTitle(), title);
+      expect(await projectionRevision(), before);
+      expect(await pending(), hasLength(1));
+
+      await harness.exchange(scope, mutations: sent);
+      expect(await publicTitle(), 'Synced Title');
+      expect(await projectionRevision(), before + 1);
+      expect(await pending(), isEmpty);
+
+      await harness.exchange(scope, mutations: sent);
+      expect(await projectionRevision(), before + 1);
+    });
+
+    test('a synced configuration change marks the contest, and startup '
+        'recovery publishes it (#1206)', () async {
+      await open(core.PublicUpdateMode.automatic);
+      final before = await projectionRevision();
+      await _saveConfig(
+        harness,
+        contestId,
+        base: await publishedConfigRevision(),
+        options: {
+          'public_update_mode': core.PublicUpdateMode.automatic.json,
+          'drop_after_rounds': [1],
+        },
+      );
+      failing.failures = 1;
+      await harness.exchange(scope, mutations: await harness.outbox(scope));
+
+      final marked = await pending();
+      expect(marked.single.roundId, contestId);
+      expect(await projectionRevision(), before);
+
+      expect(
+        await PublicUpdateService(harness.serverRepository).recoverAll(),
+        1,
+      );
+      expect(await projectionRevision(), before + 1);
+      expect(await pending(), isEmpty);
+    });
+
+    test('a sync whose changes are not public marks nothing (#1206)', () async {
+      await open(core.PublicUpdateMode.automatic);
+      final before = await projectionRevision();
+      final sent = await enter(rounds[0].take(1));
+      failing.failures = 0;
+      // Marked only by the score itself, never by a lifecycle change.
+      await harness.exchange(scope, mutations: sent);
+      expect(await pending(), isEmpty);
+      expect(await projectionRevision(), before + 1);
     });
 
     test('a round RoundCompletion withholds stays pending', () async {

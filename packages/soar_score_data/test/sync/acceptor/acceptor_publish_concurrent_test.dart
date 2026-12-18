@@ -143,7 +143,7 @@ void _tests(Backend backend) {
           .publicationProjectionRepository
           .findById(identity.currentProjectionId!))!;
       expect(current.configRevision, 2);
-      expect(current.clientMutationId, 'auto-sync-drop-rounds');
+      expect(current.clientMutationId, startsWith('auto-pending-'));
       expect(current.projectionRevision, 3);
     } finally {
       // Whatever failed above, release the lock and let both operations end
