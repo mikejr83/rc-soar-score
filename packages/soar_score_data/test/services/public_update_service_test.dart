@@ -223,8 +223,11 @@ void _tests(Backend backend) {
       expect(again, isNull, reason: 'nothing is pending any more');
       expect(await projections(), hasLength(2));
       expect(
-        await repository.publicationPendingRepository.listForContest(contestId),
+        (await repository.publicationPendingRepository.listForContest(
+          contestId,
+        )).where((e) => e.roundId == contestId),
         isEmpty,
+        reason: 'round 1 was never finished: its marker waits, held back',
       );
     });
 
@@ -262,8 +265,11 @@ void _tests(Backend backend) {
       expect(recovered, 1);
       expect(await projections(), hasLength(2));
       expect(
-        await repository.publicationPendingRepository.listForContest(contestId),
+        (await repository.publicationPendingRepository.listForContest(
+          contestId,
+        )).where((e) => e.roundId == contestId),
         isEmpty,
+        reason: 'round 1 was never finished: its marker waits, held back',
       );
     });
 
@@ -326,6 +332,8 @@ void _tests(Backend backend) {
       await enter(round1.first, 500);
       expect(await projections(), hasLength(1));
       await completeContest();
+      await updates.afterCompletion(contestId, revision: 7);
+      expect(await projections(), hasLength(2), reason: 'the Completed status');
 
       final corrected = await correct(
         round1.first,
@@ -335,7 +343,7 @@ void _tests(Backend backend) {
       );
 
       expect(corrected, isNull, reason: 'round 1 was never finished');
-      expect(await projections(), hasLength(1));
+      expect(await projections(), hasLength(2));
     });
 
     test('RoundCompletion still waits in a running contest, and Manual '
