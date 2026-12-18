@@ -1340,6 +1340,10 @@ class MutationProcessor {
         'The score is locked. Unlock it to change it.',
       );
     }
+    // A locked round or group blocks every score in it (#151), whatever the
+    // slot's own flag says.
+    final containerLock = await _containerLockProblem(tx, placeholder);
+    if (containerLock != null) return containerLock;
     if (m.entityType == 'OfficialScore') {
       final attemptId = entity['score_attempt_id'];
       if (attemptId is! String ||
@@ -1360,6 +1364,42 @@ class MutationProcessor {
         SyncReasonCode.unknownMatrixRevision,
         'The score refers to a matrix revision the service does not have yet.',
       );
+    }
+    return null;
+  }
+
+  Future<_Refusal?> _containerLockProblem(
+    SyncAcceptorTransaction tx,
+    Map<String, Object?> placeholder,
+  ) async {
+    final assignmentId = placeholder['assignment_id'];
+    if (assignmentId is! String) return null;
+    final assignment = await tx.findEntity(
+      'MatrixAssignment',
+      Id.parse(assignmentId),
+    );
+    final roundId = assignment?['scheduled_round_id'];
+    if (assignment == null || roundId is! String) return null;
+    final round = await tx.findEntity('Round', Id.parse(roundId));
+    if (round?['status'] == 'Locked') {
+      return (
+        SyncReasonCode.locked,
+        'The round is locked. Unlock it to change its scores.',
+      );
+    }
+    final groups = await tx.findEntitiesWhere(
+      'RoundGroup',
+      'round_id',
+      Id.parse(roundId),
+    );
+    for (final group in groups) {
+      if (group['group_number'] == assignment['group'] &&
+          group['status'] == 'Locked') {
+        return (
+          SyncReasonCode.locked,
+          'The flight group is locked. Unlock it to change its scores.',
+        );
+      }
     }
     return null;
   }
