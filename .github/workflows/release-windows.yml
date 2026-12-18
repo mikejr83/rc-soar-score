@@ -184,8 +184,14 @@ jobs:
     if: github.event_name == 'release' && !github.event.release.prerelease
     runs-on: windows-latest
     environment: Production
+    # Two releases close together would otherwise race: the second publish
+    # deletes the first one's draft.
+    concurrency:
+      group: store-draft
+    # Listing and downloading the artifact needs actions: read, and declaring
+    # permissions resets every other scope to none. This job checks out nothing.
     permissions:
-      contents: read
+      actions: read
     steps:
       - name: Download the Store package
         uses: actions/download-artifact@v8
