@@ -1,22 +1,22 @@
 import 'package:soar_score_core/soar_score_core.dart';
 import 'package:test/test.dart';
 
-AlesFlightEntry flight(String id, num time, double bonus) => AlesFlightEntry(
+FlightEntry flight(String id, num time, double bonus) => FlightEntry(
   pilotId: id,
   components: {'time_flown': time},
   landingBonus: bonus,
 );
 
-AlesContestInput contest({num aRound2 = 300}) => AlesContestInput(
+ContestInput contest({num aRound2 = 300}) => ContestInput(
   pilotIds: ['a', 'b'],
   rounds: [
-    AlesRoundInput(
+    RoundInput(
       round: 1,
       groups: [
         [flight('a', 500, 50), flight('b', 400, 100)],
       ],
     ),
-    AlesRoundInput(
+    RoundInput(
       round: 2,
       groups: [
         [flight('a', aRound2, 0), flight('b', 450, 50)],
@@ -27,12 +27,13 @@ AlesContestInput contest({num aRound2 = 300}) => AlesContestInput(
 
 /// Runs a contest with the official ALES defaults: a 600 s target, Time
 /// group scoring, 1 decimal.
-AlesRecalculation run(
-  AlesContestInput input, {
+Recalculation run(
+  ContestInput input, {
   Map<String, Object?> options = const {},
   RecalculationScope? scope,
-}) => recalculateAlesContest(
+}) => recalculateContest(
   input,
+  profile: AlesProfile(),
   options: options,
   completedRounds: 2,
   scope: scope,
@@ -109,10 +110,10 @@ void main() {
   });
 
   test('a pilot who has not flown a round is preliminary', () {
-    final input = AlesContestInput(
+    final input = ContestInput(
       pilotIds: ['a', 'b'],
       rounds: [
-        AlesRoundInput(
+        RoundInput(
           round: 1,
           groups: [
             [flight('a', 500, 0)],
@@ -120,8 +121,9 @@ void main() {
         ),
       ],
     );
-    final totals = recalculateAlesContest(
+    final totals = recalculateContest(
       input,
+      profile: AlesProfile(),
       options: const {},
       completedRounds: 1,
     ).standings.single.totals;
@@ -131,14 +133,15 @@ void main() {
   });
 
   test('drops and teams run through the pipeline', () {
-    final result = recalculateAlesContest(
-      AlesContestInput(
+    final result = recalculateContest(
+      ContestInput(
         pilotIds: ['a', 'b'],
         rounds: contest().rounds,
         teams: [
           TeamEntry(teamId: 't', pilotIds: ['a', 'b']),
         ],
       ),
+      profile: AlesProfile(),
       options: const {},
       completedRounds: 2,
       dropAfterRounds: [2],
@@ -155,11 +158,11 @@ void main() {
 
   test('an unknown pilot in a group is rejected', () {
     expect(
-      () => recalculateAlesContest(
-        AlesContestInput(
+      () => recalculateContest(
+        ContestInput(
           pilotIds: ['a'],
           rounds: [
-            AlesRoundInput(
+            RoundInput(
               round: 1,
               groups: [
                 [flight('a', 500, 0), flight('x', 400, 0)],
@@ -167,6 +170,7 @@ void main() {
             ),
           ],
         ),
+        profile: AlesProfile(),
         options: const {},
         completedRounds: 1,
       ),
@@ -175,19 +179,20 @@ void main() {
   });
 
   test('invalid components fail the whole recalculation', () {
-    AlesRecalculation invalid(Map<String, Object?> components) =>
-        recalculateAlesContest(
-          AlesContestInput(
+    Recalculation invalid(Map<String, Object?> components) =>
+        recalculateContest(
+          ContestInput(
             pilotIds: ['a'],
             rounds: [
-              AlesRoundInput(
+              RoundInput(
                 round: 1,
                 groups: [
-                  [AlesFlightEntry(pilotId: 'a', components: components)],
+                  [FlightEntry(pilotId: 'a', components: components)],
                 ],
               ),
             ],
           ),
+          profile: AlesProfile(),
           options: const {},
           completedRounds: 1,
         );
@@ -211,10 +216,10 @@ void main() {
       'decimal_places': 0,
     };
 
-    AlesContestInput exampleContest() => AlesContestInput(
+    ContestInput exampleContest() => ContestInput(
       pilotIds: ['a', 'b', 'c'],
       rounds: [
-        AlesRoundInput(
+        RoundInput(
           round: 1,
           groups: [
             [flight('a', 477, 30), flight('b', 483, 25), flight('c', 470, 50)],
@@ -223,20 +228,23 @@ void main() {
       ],
     );
 
-    Map<String, double> scoresOf(AlesRecalculation result) => {
+    Map<String, double> scoresOf(Recalculation result) => {
       for (final f in result.flights) f.pilotId: f.group.groupScore,
     };
 
     test('Time mode normalizes the flight time, then adds the landing', () {
-      final result = recalculateAlesContest(
+      final result = recalculateContest(
         exampleContest(),
+        profile: AlesProfile(),
         options: exampleOptions,
         completedRounds: 1,
       );
       // Raw flight points: a 477 (under the target), b 480 - 3 = 477 (3 s
       // over, inside the one-minute over-flight limit, no flag needed), c
       // 470.
-      final flights = {for (final f in result.flights) f.pilotId: f.flight};
+      final flights = {
+        for (final f in result.flights) f.pilotId: f.flight as AlesFlightResult,
+      };
       expect(flights['a']!.flightPoints, 477);
       expect(flights['b']!.flightPoints, 477);
       expect(flights['c']!.flightPoints, 470);
@@ -253,8 +261,9 @@ void main() {
     });
 
     test('Normalized mode normalizes flight points plus the landing', () {
-      final result = recalculateAlesContest(
+      final result = recalculateContest(
         exampleContest(),
+        profile: AlesProfile(),
         options: {...exampleOptions, 'group_score_mode': 'Normalized'},
         completedRounds: 1,
       );
@@ -266,28 +275,29 @@ void main() {
   });
 
   group('the over-flight boundary', () {
-    AlesRecalculation singleFlight(
+    Recalculation singleFlight(
       Map<String, Object?> components, {
       Map<String, Object?> options = const {},
-    }) => recalculateAlesContest(
-      AlesContestInput(
+    }) => recalculateContest(
+      ContestInput(
         pilotIds: ['a'],
         rounds: [
-          AlesRoundInput(
+          RoundInput(
             round: 1,
             groups: [
-              [AlesFlightEntry(pilotId: 'a', components: components)],
+              [FlightEntry(pilotId: 'a', components: components)],
             ],
           ),
         ],
       ),
+      profile: AlesProfile(),
       options: options,
       completedRounds: 1,
     );
 
     test('flying over the target scores as if the overage flew under it', () {
       final result = singleFlight({'time_flown': 602});
-      final flight = result.flights.single.flight;
+      final flight = result.flights.single.flight as AlesFlightResult;
       // The rules document: 602 s on a 600 s target earns 598 points.
       expect(flight.flightPoints, 598);
       expect(flight.overflightSeconds, 2);
@@ -295,7 +305,7 @@ void main() {
 
     test('exactly one minute past the target needs no flag', () {
       final result = singleFlight({'time_flown': 660});
-      final flight = result.flights.single.flight;
+      final flight = result.flights.single.flight as AlesFlightResult;
       // 660 s is 60 s past the 600 s target, not more than a minute: the
       // flight scores 660 - 2 * 60 = 540 points.
       expect(flight.outcome, FlightOutcome.scored);
@@ -346,22 +356,22 @@ void main() {
   });
 
   group('forced zeros', () {
-    AlesRecalculation twoFlights(AlesFlightEntry zeroed) =>
-        recalculateAlesContest(
-          AlesContestInput(
-            pilotIds: ['a', 'b'],
-            rounds: [
-              AlesRoundInput(
-                round: 1,
-                groups: [
-                  [flight('a', 500, 0), zeroed],
-                ],
-              ),
+    Recalculation twoFlights(FlightEntry zeroed) => recalculateContest(
+      ContestInput(
+        pilotIds: ['a', 'b'],
+        rounds: [
+          RoundInput(
+            round: 1,
+            groups: [
+              [flight('a', 500, 0), zeroed],
             ],
           ),
-          options: const {},
-          completedRounds: 1,
-        );
+        ],
+      ),
+      profile: AlesProfile(),
+      options: const {},
+      completedRounds: 1,
+    );
 
     test('each status flag alone zeroes the flight and its landing', () {
       for (final (components, reason) in const [
@@ -379,11 +389,7 @@ void main() {
         ),
       ]) {
         final result = twoFlights(
-          AlesFlightEntry(
-            pilotId: 'b',
-            components: components,
-            landingBonus: 30,
-          ),
+          FlightEntry(pilotId: 'b', components: components, landingBonus: 30),
         );
         final flight = result.flights.singleWhere((f) => f.pilotId == 'b');
         expect(flight.flight.outcome, FlightOutcome.zero);
@@ -403,7 +409,7 @@ void main() {
     test('two status flags together are rejected', () {
       expect(
         () => twoFlights(
-          AlesFlightEntry(
+          FlightEntry(
             pilotId: 'b',
             components: {'motor_restart': true, 'out_of_bounds': true},
           ),
@@ -414,7 +420,7 @@ void main() {
 
     test('a blank score is an ordinary zero with no reason', () {
       final result = twoFlights(
-        AlesFlightEntry(pilotId: 'b', components: const {}),
+        FlightEntry(pilotId: 'b', components: const {}),
       );
       final flight = result.flights.singleWhere((f) => f.pilotId == 'b');
       expect(flight.flight.outcome, FlightOutcome.zero);
@@ -425,15 +431,15 @@ void main() {
 
   test('a flight penalty larger than the score floors the raw score at '
       'zero', () {
-    final result = recalculateAlesContest(
-      AlesContestInput(
+    final result = recalculateContest(
+      ContestInput(
         pilotIds: ['a'],
         rounds: [
-          AlesRoundInput(
+          RoundInput(
             round: 1,
             groups: [
               [
-                AlesFlightEntry(
+                FlightEntry(
                   pilotId: 'a',
                   components: {'time_flown': 100, 'flight_penalty': 150},
                   landingBonus: 10,
@@ -443,6 +449,7 @@ void main() {
           ),
         ],
       ),
+      profile: AlesProfile(),
       options: {'group_score_mode': 'Raw'},
       completedRounds: 1,
     );
@@ -455,21 +462,49 @@ void main() {
     expect(result.flights.single.group.groupScore, 0);
   });
 
+  test('the all-zero-raw rule beats Time mode in every mode', () {
+    // A zero-raw flight with a landing bonus offset by a flight penalty:
+    // Time mode would normalize its time score and add the bonus back. The
+    // all-zero-raw rule zeroes the whole group instead, whatever the mode
+    // (`plan/business-requirements/disciplines/ales.md`).
+    final allZero = ContestInput(
+      pilotIds: ['a'],
+      rounds: [
+        RoundInput(
+          round: 1,
+          groups: [
+            [
+              FlightEntry(
+                pilotId: 'a',
+                components: {'time_flown': 100, 'flight_penalty': 150},
+                landingBonus: 10,
+              ),
+            ],
+          ],
+        ),
+      ],
+    );
+    for (final mode in const ['Time', 'Raw', 'Normalized']) {
+      final result = run(allZero, options: {'group_score_mode': mode});
+      expect(result.flights.single.group.groupScore, 0);
+    }
+  });
+
   test('a group with every raw score zero scores zero in Time mode', () {
     final result = run(
-      AlesContestInput(
+      ContestInput(
         pilotIds: ['a', 'b'],
         rounds: [
-          AlesRoundInput(
+          RoundInput(
             round: 1,
             groups: [
               [
-                AlesFlightEntry(
+                FlightEntry(
                   pilotId: 'a',
                   components: {'time_flown': 100, 'flight_penalty': 150},
                   landingBonus: 10,
                 ),
-                AlesFlightEntry(
+                FlightEntry(
                   pilotId: 'b',
                   components: {'time_flown': 120, 'flight_penalty': 170},
                   landingBonus: 20,
@@ -491,19 +526,19 @@ void main() {
 
   test('the all-zero check ignores retired pilots', () {
     final result = run(
-      AlesContestInput(
+      ContestInput(
         pilotIds: ['a', 'b'],
         rounds: [
-          AlesRoundInput(
+          RoundInput(
             round: 1,
             groups: [
               [
-                AlesFlightEntry(
+                FlightEntry(
                   pilotId: 'a',
                   components: {'time_flown': 500},
                   retired: true,
                 ),
-                AlesFlightEntry(
+                FlightEntry(
                   pilotId: 'b',
                   components: {'time_flown': 100, 'flight_penalty': 150},
                   landingBonus: 10,

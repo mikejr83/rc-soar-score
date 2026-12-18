@@ -1,4 +1,3 @@
-import '../enums/discipline_type.dart';
 import '../errors/contest_state_error.dart';
 import '../errors/entity_not_found_error.dart';
 import '../models/contest/contest_configuration_revision.dart';
@@ -6,12 +5,10 @@ import '../models/contest/core_options.dart';
 import '../models/id.dart';
 import '../models/matrix/round.dart';
 import '../repositories/repository.dart';
-import '../scoring/recalculation/recalculate_ales_contest.dart';
-import '../scoring/recalculation/recalculate_f5j_contest.dart';
+import '../scoring/profile/duration_scoring_profile.dart';
+import '../scoring/recalculation/recalculate_contest.dart';
 import '../scoring/recalculation/recalculation_view.dart';
-import 'ales_results_input.dart';
 import 'contest_results_input.dart';
-import 'f5j_results_input.dart';
 import 'results_service.dart';
 import 'scoring_profile_resolver.dart';
 
@@ -77,7 +74,12 @@ class PreliminaryResultsService {
       revision,
       notSupported: (_) => 'results are not available for this discipline yet',
     );
-    final discipline = profile.discipline;
+    if (profile is! DurationScoringProfile) {
+      throw ContestStateError(
+        'discipline_not_supported',
+        'results are not available for this discipline yet',
+      );
+    }
     final rounds =
         (await repository.roundRepository.listForContest(contestId))
             .where((round) => round.isCurrent)
@@ -86,55 +88,25 @@ class PreliminaryResultsService {
     final options = CoreOptions.fromMap(revision.config.core);
     final participations = await repository.contestParticipationRepository
         .listForContest(contestId);
-    ContestResultsInput input;
-    RecalculationView? recalculation;
-    switch (discipline) {
-      case DisciplineType.f5j:
-        final f5j = await F5jResultsInput.build(
-          repository,
-          contestId: contestId,
-          revision: revision,
-          rounds: rounds,
-          participations: participations,
-          teamsEnabled: false,
-          includePreliminaryAttempts: true,
-        );
-        input = f5j;
-        recalculation = f5j.completedRounds == 0
-            ? null
-            : recalculateF5jContest(
-                f5j.input,
-                options: ResultsService.engineOptions(revision),
-                completedRounds: f5j.completedRounds,
-                dropAfterRounds: options.dropAfterRounds,
-                tieBreakerEnabled: options.tiebreakerEnabled,
-              );
-      case DisciplineType.ales:
-        final ales = await AlesResultsInput.build(
-          repository,
-          contestId: contestId,
-          revision: revision,
-          rounds: rounds,
-          participations: participations,
-          teamsEnabled: false,
-          includePreliminaryAttempts: true,
-        );
-        input = ales;
-        recalculation = ales.completedRounds == 0
-            ? null
-            : recalculateAlesContest(
-                ales.input,
-                options: ResultsService.engineOptions(revision),
-                completedRounds: ales.completedRounds,
-                dropAfterRounds: options.dropAfterRounds,
-                tieBreakerEnabled: options.tiebreakerEnabled,
-              );
-      default:
-        throw ContestStateError(
-          'discipline_not_supported',
-          'results are not available for this discipline yet',
-        );
-    }
+    final input = await ContestResultsInput.build(
+      repository,
+      contestId: contestId,
+      revision: revision,
+      rounds: rounds,
+      participations: participations,
+      teamsEnabled: false,
+      includePreliminaryAttempts: true,
+    );
+    final RecalculationView? recalculation = input.completedRounds == 0
+        ? null
+        : recalculateContest(
+            input.input,
+            profile: profile,
+            options: ResultsService.engineOptions(revision),
+            completedRounds: input.completedRounds,
+            dropAfterRounds: options.dropAfterRounds,
+            tieBreakerEnabled: options.tiebreakerEnabled,
+          );
     return PreliminaryCalculation(
       revision: revision,
       rounds: rounds,

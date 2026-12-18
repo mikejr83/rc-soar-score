@@ -1,5 +1,8 @@
 import '../../enums/discipline_type.dart';
 import '../../errors/unknown_scoring_profile_error.dart';
+import '../ales/ales_profile.dart';
+import '../f5j/f5j_profile.dart';
+import '../thermal/thermal_profile.dart';
 import 'scoring_profile.dart';
 
 /// Resolves scoring profiles by discipline and rules version.
@@ -11,6 +14,13 @@ class ScoringProfileRegistry {
   ScoringProfileRegistry([Iterable<ScoringProfile> profiles = const []]) {
     profiles.forEach(register);
   }
+
+  /// The profiles supported by the server today, one per discipline.
+  ///
+  /// A new duration discipline joins here in its own change; the services
+  /// never branch on the discipline themselves.
+  factory ScoringProfileRegistry.standard() =>
+      ScoringProfileRegistry([F5jProfile(), AlesProfile(), ThermalProfile()]);
 
   final Map<(DisciplineType, int), ScoringProfile> _profiles = {};
 

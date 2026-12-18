@@ -7,8 +7,9 @@ void main() {
     for (final discipline in [
       core.DisciplineType.f5j,
       core.DisciplineType.ales,
+      core.DisciplineType.thermalDuration,
     ]) {
-      for (var contest = 1; contest <= 8; contest++) {
+      for (var contest = 1; contest <= 10; contest++) {
         for (var round = 1; round <= 8; round++) {
           for (var index = 0; index < 20; index++) {
             final flight = DemoFlight.of(

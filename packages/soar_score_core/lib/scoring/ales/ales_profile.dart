@@ -3,9 +3,13 @@ import '../../enums/flight_outcome.dart';
 import '../../enums/score_field_kind.dart';
 import '../../enums/score_field_type.dart';
 import '../../errors/scoring_validation_error.dart';
+import '../group/group_score_entry.dart';
+import '../group/group_score_options.dart';
+import '../group/pilot_round.dart';
+import '../profile/duration_scoring_profile.dart';
 import '../profile/scoring_field_definition.dart';
 import '../profile/scoring_issue.dart';
-import '../profile/scoring_profile.dart';
+import '../recalculation/calculation_version.dart';
 import 'ales_flight_result.dart';
 import 'ales_options.dart';
 import 'ales_zero_reason.dart';
@@ -14,7 +18,7 @@ import 'ales_zero_reason.dart';
 ///
 /// Field keys and option keys follow
 /// `plan/data-model/examples/disciplines/ales.md`.
-class AlesProfile extends ScoringProfile {
+class AlesProfile extends DurationScoringProfile {
   /// Creates the official ALES profile.
   AlesProfile();
 
@@ -131,6 +135,7 @@ class AlesProfile extends ScoringProfile {
   /// is more than a minute past the target; the application never derives it.
   /// Anything invalid throws [ScoringValidationError] and nothing is
   /// repaired.
+  @override
   AlesFlightResult calculate(
     Map<String, Object?> components, {
     Map<String, Object?>? overrides,
@@ -199,4 +204,49 @@ class AlesProfile extends ScoringProfile {
   /// The parsed options of a contest's [overrides] over the defaults.
   AlesOptions options([Map<String, Object?>? overrides]) =>
       AlesOptions.fromMap(resolveOptions(overrides));
+
+  @override
+  PilotRound toPilotRound(
+    DurationFlightResult result,
+    String pilotId, {
+    bool retired = false,
+  }) => (result as AlesFlightResult).toPilotRound(pilotId, retired: retired);
+
+  /// If all pilots of a group receive a zero raw score, the points they are
+  /// awarded are 0 for the round, whatever the group's score mode
+  /// (`plan/business-requirements/disciplines/ales.md`).
+  @override
+  List<GroupScoreEntry> groupScores(
+    List<PilotRound> pilots,
+    GroupScoreOptions options,
+  ) {
+    final allZeroRaw = pilots
+        .where((p) => !p.retired)
+        .every((p) => p.rawScore == 0);
+    if (!allZeroRaw) return super.groupScores(pilots, options);
+    return [
+      for (final p in pilots)
+        GroupScoreEntry(
+          pilotId: p.pilotId,
+          rawScore: p.rawScore,
+          groupScore: 0,
+        ),
+    ];
+  }
+
+  @override
+  GroupScoreOptions groupScoreOptions(Map<String, Object?> options) =>
+      this.options(options).groupScore;
+
+  @override
+  String get calculationVersion => alesCalculationVersion;
+
+  @override
+  EntryFormHints entryFormHints(Map<String, Object?> overrides) {
+    final options = this.options(overrides);
+    return EntryFormHints(
+      motorRestartAllowed: null,
+      timeDecimals: options.targetTime.timeDecimals,
+    );
+  }
 }

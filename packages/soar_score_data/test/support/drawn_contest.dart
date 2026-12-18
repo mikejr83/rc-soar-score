@@ -2,10 +2,12 @@ import 'package:soar_score_core/services/services.dart';
 import 'package:soar_score_core/soar_score_core.dart' as core;
 import 'package:soar_score_data/soar_score_data.dart';
 
-/// Creates, configures and draws an F5J contest of [pilots] pilots (four by
-/// default) in [rounds] rounds of [groupsPerRound] groups (one by default),
-/// owned by [actor]. [coreOptions] is the `core` part of
-/// the configuration.
+/// Creates, configures and draws a duration contest of [pilots] pilots (four
+/// by default) in [rounds] rounds of [groupsPerRound] groups (one by default),
+/// owned by [actor]. The discipline is [disciplineProfileId] (F5J by default)
+/// with [disciplineOptions] as the `discipline` part of the configuration
+/// (`working_time` 600 for F5J, empty for the Thermal defaults).
+/// [coreOptions] is the `core` part of the configuration.
 Future<core.Id> drawnContest(
   Repository repository,
   core.Id actor, {
@@ -14,6 +16,8 @@ Future<core.Id> drawnContest(
   int pilots = 4,
   int groupsPerRound = 1,
   Map<String, Object?> coreOptions = const {},
+  core.Id? disciplineProfileId,
+  Map<String, Object?> disciplineOptions = const {'working_time': 600},
   String name = 'Spring Open',
   DateTime? start,
   DateTime? end,
@@ -47,10 +51,11 @@ Future<core.Id> drawnContest(
     contestId,
     ConfigurationInput(
       baseRevisionNumber: 0,
-      disciplineProfileId: core.SystemDisciplineProfiles.f5jId,
+      disciplineProfileId:
+          disciplineProfileId ?? core.SystemDisciplineProfiles.f5jId,
       config: core.ContestConfig(
         core: coreOptions,
-        discipline: const {'working_time': 600},
+        discipline: disciplineOptions,
       ),
     ),
     createdBy: actor,

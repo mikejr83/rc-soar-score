@@ -18,10 +18,11 @@ void main() {
       );
     });
 
-    test('the over-flight flag needs a time flown', () {
-      expect(issueCodes(() => flight({'overflight_gt_one_min': true})), [
-        'required',
-      ]);
+    test('the over-flight flag alone is a valid combination', () {
+      expect(
+        issueCodes(() => flight({'overflight_gt_one_min': true})),
+        isEmpty,
+      );
     });
   });
 

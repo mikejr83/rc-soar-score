@@ -6,13 +6,13 @@ const noPenalty = <String, Object?>{
   'working_time': 1000,
 };
 
-F5jFlightEntry fly(
+FlightEntry fly(
   String id,
   num time, {
   int sequence = 1,
   bool claimed = false,
   double penalty = 0,
-}) => F5jFlightEntry(
+}) => FlightEntry(
   pilotId: id,
   components: {'time_flown': time, 'launch_height': 1},
   flightSequence: sequence,
@@ -20,52 +20,52 @@ F5jFlightEntry fly(
   cumulativePenalty: penalty,
 );
 
-F5jRecalculation run(
-  List<List<List<F5jFlightEntry>>> rounds, {
+Recalculation run(
+  List<List<List<FlightEntry>>> rounds, {
   List<String> pilots = const ['a', 'b', 'c', 'd'],
   List<int> dropAfterRounds = const [],
-}) => recalculateF5jContest(
-  F5jContestInput(
+}) => recalculateContest(
+  ContestInput(
     pilotIds: pilots,
     rounds: [
       for (var i = 0; i < rounds.length; i++)
-        F5jRoundInput(round: i + 1, groups: rounds[i]),
+        RoundInput(round: i + 1, groups: rounds[i]),
     ],
   ),
+  profile: F5jProfile(),
   options: noPenalty,
   completedRounds: rounds.length,
   dropAfterRounds: dropAfterRounds,
 );
 
-F5jRoundFlight flightOf(F5jRecalculation r, String pilot, int sequence) => r
-    .flights
+RoundFlight flightOf(Recalculation r, String pilot, int sequence) => r.flights
     .singleWhere((f) => f.pilotId == pilot && f.flightSequence == sequence);
 
-double total(F5jRecalculation r, String pilot) =>
+double total(Recalculation r, String pilot) =>
     r.standings.last.totals.singleWhere((t) => t.pilotId == pilot).overallScore;
 
 void main() {
   group('selectRoundFlight', () {
-    F5jFlightCandidate c(int seq, double score, {bool claimed = false}) =>
-        F5jFlightCandidate(
+    FlightCandidate c(int seq, double score, {bool claimed = false}) =>
+        FlightCandidate(
           flightSequence: seq,
           groupScore: score,
           claimed: claimed,
         );
 
     test('a single flight counts', () {
-      expect(selectRoundFlight([c(1, 700)]), [F5jSelectionReason.only]);
+      expect(selectRoundFlight([c(1, 700)]), [FlightSelectionReason.only]);
     });
 
     test('a sole claimed re-flight keeps the claim reason', () {
       expect(selectRoundFlight([c(2, 700, claimed: true)]), [
-        F5jSelectionReason.claimedReflight,
+        FlightSelectionReason.claimedReflight,
       ]);
     });
 
     test('nothing counts while the awarded re-flight has no score', () {
       expect(selectRoundFlight([c(1, 900)], pendingClaimSequence: 2), [
-        F5jSelectionReason.awaitingClaim,
+        FlightSelectionReason.awaitingClaim,
       ]);
       // An earlier claim does not matter: the later pending one supersedes.
       expect(
@@ -73,7 +73,10 @@ void main() {
           c(1, 900),
           c(2, 500, claimed: true),
         ], pendingClaimSequence: 3),
-        [F5jSelectionReason.awaitingClaim, F5jSelectionReason.awaitingClaim],
+        [
+          FlightSelectionReason.awaitingClaim,
+          FlightSelectionReason.awaitingClaim,
+        ],
       );
     });
 
@@ -84,34 +87,34 @@ void main() {
           c(3, 500, claimed: true),
         ], pendingClaimSequence: 2),
         [
-          F5jSelectionReason.replacedByClaim,
-          F5jSelectionReason.claimedReflight,
+          FlightSelectionReason.replacedByClaim,
+          FlightSelectionReason.claimedReflight,
         ],
       );
     });
 
     test('a claimant takes the re-flight even when it scored less', () {
       expect(selectRoundFlight([c(1, 900), c(2, 600, claimed: true)]), [
-        F5jSelectionReason.replacedByClaim,
-        F5jSelectionReason.claimedReflight,
+        FlightSelectionReason.replacedByClaim,
+        FlightSelectionReason.claimedReflight,
       ]);
     });
 
     test('a pilot who did not claim keeps the higher score', () {
       expect(selectRoundFlight([c(1, 900), c(2, 600)]), [
-        F5jSelectionReason.higherScore,
-        F5jSelectionReason.lowerScore,
+        FlightSelectionReason.higherScore,
+        FlightSelectionReason.lowerScore,
       ]);
       expect(selectRoundFlight([c(1, 600), c(2, 900)]), [
-        F5jSelectionReason.lowerScore,
-        F5jSelectionReason.higherScore,
+        FlightSelectionReason.lowerScore,
+        FlightSelectionReason.higherScore,
       ]);
     });
 
     test('equal scores go to the flight flown first', () {
       expect(selectRoundFlight([c(2, 800), c(1, 800)]), [
-        F5jSelectionReason.lowerScore,
-        F5jSelectionReason.higherScore,
+        FlightSelectionReason.lowerScore,
+        FlightSelectionReason.higherScore,
       ]);
     });
 
@@ -123,9 +126,9 @@ void main() {
           c(3, 400, claimed: true),
         ]),
         [
-          F5jSelectionReason.replacedByClaim,
-          F5jSelectionReason.replacedByClaim,
-          F5jSelectionReason.claimedReflight,
+          FlightSelectionReason.replacedByClaim,
+          FlightSelectionReason.replacedByClaim,
+          FlightSelectionReason.claimedReflight,
         ],
       );
     });
@@ -134,9 +137,9 @@ void main() {
       expect(
         selectRoundFlight([c(1, 900), c(2, 500, claimed: true), c(3, 700)]),
         [
-          F5jSelectionReason.replacedByClaim,
-          F5jSelectionReason.lowerScore,
-          F5jSelectionReason.higherScore,
+          FlightSelectionReason.replacedByClaim,
+          FlightSelectionReason.lowerScore,
+          FlightSelectionReason.higherScore,
         ],
       );
     });
@@ -176,7 +179,7 @@ void main() {
       expect(flightOf(result, 'b', 1).selected, isFalse);
       expect(
         flightOf(result, 'b', 1).selection,
-        F5jSelectionReason.replacedByClaim,
+        FlightSelectionReason.replacedByClaim,
       );
       expect(flightOf(result, 'a', 1).selected, isTrue);
       expect(flightOf(result, 'a', 2).selected, isFalse);
@@ -289,7 +292,7 @@ void main() {
 
     test('a review changing the original after a re-flight changes the '
         'outcome for a pilot who did not claim', () {
-      List<List<F5jFlightEntry>> groups(num aOriginal) => [
+      List<List<FlightEntry>> groups(num aOriginal) => [
         [fly('a', aOriginal), fly('b', 500)],
         [fly('a', 400, sequence: 2), fly('c', 450, claimed: true)],
         [fly('d', 300)],
@@ -333,12 +336,12 @@ void main() {
 
     test('a pending claim keeps the original out of the round score but '
         'in its group', () {
-      F5jRecalculation withPending(List<F5jFlightEntry> reflightGroup) =>
-          recalculateF5jContest(
-            F5jContestInput(
+      Recalculation withPending(List<FlightEntry> reflightGroup) =>
+          recalculateContest(
+            ContestInput(
               pilotIds: ['a', 'b', 'c', 'd'],
               rounds: [
-                F5jRoundInput(
+                RoundInput(
                   round: 1,
                   groups: [
                     [fly('a', 600), fly('b', 500)],
@@ -349,6 +352,7 @@ void main() {
                 ),
               ],
             ),
+            profile: F5jProfile(),
             options: noPenalty,
             completedRounds: 1,
           );
@@ -359,7 +363,7 @@ void main() {
       expect(flightOf(pending, 'a', 1).selected, isFalse);
       expect(
         flightOf(pending, 'a', 1).selection,
-        F5jSelectionReason.awaitingClaim,
+        FlightSelectionReason.awaitingClaim,
       );
       expect(total(pending, 'a'), 0);
 
@@ -370,7 +374,7 @@ void main() {
       expect(flightOf(scored, 'a', 2).selected, isTrue);
       expect(
         flightOf(scored, 'a', 2).selection,
-        F5jSelectionReason.claimedReflight,
+        FlightSelectionReason.claimedReflight,
       );
       expect(total(scored, 'a'), 600);
     });
@@ -378,17 +382,17 @@ void main() {
     test(
       'a pending claim keeps the round penalty in the provisional total',
       () {
-        final result = recalculateF5jContest(
-          F5jContestInput(
+        final result = recalculateContest(
+          ContestInput(
             pilotIds: ['a', 'b', 'c', 'd'],
             rounds: [
-              F5jRoundInput(
+              RoundInput(
                 round: 1,
                 groups: [
                   [fly('a', 600), fly('b', 500), fly('c', 400), fly('d', 300)],
                 ],
               ),
-              F5jRoundInput(
+              RoundInput(
                 round: 2,
                 groups: [
                   [fly('a', 500, penalty: 100), fly('b', 450)],
@@ -397,6 +401,7 @@ void main() {
               ),
             ],
           ),
+          profile: F5jProfile(),
           options: noPenalty,
           completedRounds: 2,
         );
@@ -415,7 +420,7 @@ void main() {
           (f) => f.pilotId == 'a' && f.round == 2,
         );
         expect(pending.selected, isFalse);
-        expect(pending.selection, F5jSelectionReason.awaitingClaim);
+        expect(pending.selection, FlightSelectionReason.awaitingClaim);
       },
     );
 

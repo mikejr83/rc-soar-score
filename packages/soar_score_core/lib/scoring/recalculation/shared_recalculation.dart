@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
 
 import '../../enums/flight_outcome.dart';
-import '../ales/ales_flight_result.dart';
 import '../group/group_score_entry.dart';
+import '../profile/duration_scoring_profile.dart';
 import '../standings/pilot_ranking.dart';
 import '../standings/team_place.dart';
 import '../totals/contest_total.dart';
@@ -10,16 +10,16 @@ import 'recalculation_view.dart';
 import 'round_flight_selection.dart';
 
 /// One recomputed flight with its group score and whether it counts.
-class AlesRoundFlight extends Equatable implements RecalcFlightView {
+class RoundFlight extends Equatable implements RecalcFlightView {
   /// Builds one recomputed flight.
-  const AlesRoundFlight({
+  const RoundFlight({
     required this.round,
     required this.pilotId,
     this.flightSequence = 1,
     required this.flight,
     required this.group,
     this.selected = true,
-    this.selection = F5jSelectionReason.only,
+    this.selection = FlightSelectionReason.only,
   });
 
   /// The round ordinal.
@@ -37,7 +37,7 @@ class AlesRoundFlight extends Equatable implements RecalcFlightView {
 
   /// The calculated result of the flight.
   @override
-  final AlesFlightResult flight;
+  final DurationFlightResult flight;
 
   /// The score in the flight's own group.
   @override
@@ -49,7 +49,7 @@ class AlesRoundFlight extends Equatable implements RecalcFlightView {
 
   /// Why the flight does or does not count.
   @override
-  final F5jSelectionReason selection;
+  final FlightSelectionReason selection;
 
   /// `zero` for a forced zero or a blank score, otherwise `scored`.
   @override
@@ -85,9 +85,9 @@ class AlesRoundFlight extends Equatable implements RecalcFlightView {
 }
 
 /// The standings as of one completed round.
-class AlesStanding extends Equatable implements RecalcStandingView {
+class Standing extends Equatable implements RecalcStandingView {
   /// Builds the standings as of one completed round.
-  AlesStanding({
+  Standing({
     required this.asOfRound,
     required List<ContestTotal> totals,
     required this.ranking,
@@ -120,13 +120,13 @@ class AlesStanding extends Equatable implements RecalcStandingView {
 ///
 /// The data layer stamps these with the configuration and matrix revisions
 /// they were computed under; [calculationVersion] is stamped here.
-class AlesRecalculation extends Equatable implements RecalculationView {
+class Recalculation extends Equatable implements RecalculationView {
   /// Builds the derived results of a recalculation.
-  AlesRecalculation({
+  Recalculation({
     required this.calculationVersion,
     required this.fromRound,
-    required List<AlesRoundFlight> flights,
-    required List<AlesStanding> standings,
+    required List<RoundFlight> flights,
+    required List<Standing> standings,
   }) : flights = List.unmodifiable(flights),
        standings = List.unmodifiable(standings);
 
@@ -140,11 +140,11 @@ class AlesRecalculation extends Equatable implements RecalculationView {
 
   /// Flights of every round from [fromRound] on, by round, group and pilot.
   @override
-  final List<AlesRoundFlight> flights;
+  final List<RoundFlight> flights;
 
   /// One standing per completed round from [fromRound] on.
   @override
-  final List<AlesStanding> standings;
+  final List<Standing> standings;
 
   /// The values that participate in value equality.
   @override

@@ -9,13 +9,13 @@ const alesOptions = <String, Object?>{
   'group_score_mode': 'Time',
 };
 
-AlesFlightEntry fly(
+FlightEntry fly(
   String id,
   num time, {
   int sequence = 1,
   bool claimed = false,
   double penalty = 0,
-}) => AlesFlightEntry(
+}) => FlightEntry(
   pilotId: id,
   components: {'time_flown': time},
   flightSequence: sequence,
@@ -23,28 +23,28 @@ AlesFlightEntry fly(
   cumulativePenalty: penalty,
 );
 
-AlesRecalculation run(
-  List<List<List<AlesFlightEntry>>> rounds, {
+Recalculation run(
+  List<List<List<FlightEntry>>> rounds, {
   List<String> pilots = const ['a', 'b', 'c', 'd'],
   List<int> dropAfterRounds = const [],
-}) => recalculateAlesContest(
-  AlesContestInput(
+}) => recalculateContest(
+  ContestInput(
     pilotIds: pilots,
     rounds: [
       for (var i = 0; i < rounds.length; i++)
-        AlesRoundInput(round: i + 1, groups: rounds[i]),
+        RoundInput(round: i + 1, groups: rounds[i]),
     ],
   ),
+  profile: AlesProfile(),
   options: alesOptions,
   completedRounds: rounds.length,
   dropAfterRounds: dropAfterRounds,
 );
 
-AlesRoundFlight flightOf(AlesRecalculation r, String pilot, int sequence) => r
-    .flights
+RoundFlight flightOf(Recalculation r, String pilot, int sequence) => r.flights
     .singleWhere((f) => f.pilotId == pilot && f.flightSequence == sequence);
 
-double total(AlesRecalculation r, String pilot) =>
+double total(Recalculation r, String pilot) =>
     r.standings.last.totals.singleWhere((t) => t.pilotId == pilot).overallScore;
 
 void main() {
@@ -77,7 +77,7 @@ void main() {
       expect(flightOf(result, 'b', 1).selected, isFalse);
       expect(
         flightOf(result, 'b', 1).selection,
-        F5jSelectionReason.replacedByClaim,
+        FlightSelectionReason.replacedByClaim,
       );
       expect(flightOf(result, 'a', 1).selected, isTrue);
       expect(flightOf(result, 'a', 2).selected, isFalse);
@@ -191,7 +191,7 @@ void main() {
 
     test('a review changing the original after a re-flight changes the '
         'outcome for a pilot who did not claim', () {
-      List<List<AlesFlightEntry>> groups(num aOriginal) => [
+      List<List<FlightEntry>> groups(num aOriginal) => [
         [fly('a', aOriginal), fly('b', 500)],
         [fly('a', 400, sequence: 2), fly('c', 450, claimed: true)],
         [fly('d', 300)],
@@ -235,12 +235,12 @@ void main() {
 
     test('a pending claim keeps the original out of the round score but '
         'in its group', () {
-      AlesRecalculation withPending(List<AlesFlightEntry> reflightGroup) =>
-          recalculateAlesContest(
-            AlesContestInput(
+      Recalculation withPending(List<FlightEntry> reflightGroup) =>
+          recalculateContest(
+            ContestInput(
               pilotIds: ['a', 'b', 'c', 'd'],
               rounds: [
-                AlesRoundInput(
+                RoundInput(
                   round: 1,
                   groups: [
                     [fly('a', 600), fly('b', 500)],
@@ -251,6 +251,7 @@ void main() {
                 ),
               ],
             ),
+            profile: AlesProfile(),
             options: alesOptions,
             completedRounds: 1,
           );
@@ -261,7 +262,7 @@ void main() {
       expect(flightOf(pending, 'a', 1).selected, isFalse);
       expect(
         flightOf(pending, 'a', 1).selection,
-        F5jSelectionReason.awaitingClaim,
+        FlightSelectionReason.awaitingClaim,
       );
       expect(total(pending, 'a'), 0);
 
@@ -272,7 +273,7 @@ void main() {
       expect(flightOf(scored, 'a', 2).selected, isTrue);
       expect(
         flightOf(scored, 'a', 2).selection,
-        F5jSelectionReason.claimedReflight,
+        FlightSelectionReason.claimedReflight,
       );
       expect(total(scored, 'a'), 600);
     });
@@ -280,17 +281,17 @@ void main() {
     test(
       'a pending claim keeps the round penalty in the provisional total',
       () {
-        final result = recalculateAlesContest(
-          AlesContestInput(
+        final result = recalculateContest(
+          ContestInput(
             pilotIds: ['a', 'b', 'c', 'd'],
             rounds: [
-              AlesRoundInput(
+              RoundInput(
                 round: 1,
                 groups: [
                   [fly('a', 600), fly('b', 500), fly('c', 400), fly('d', 300)],
                 ],
               ),
-              AlesRoundInput(
+              RoundInput(
                 round: 2,
                 groups: [
                   [fly('a', 500, penalty: 100), fly('b', 450)],
@@ -299,6 +300,7 @@ void main() {
               ),
             ],
           ),
+          profile: AlesProfile(),
           options: alesOptions,
           completedRounds: 2,
         );
@@ -317,7 +319,7 @@ void main() {
           (f) => f.pilotId == 'a' && f.round == 2,
         );
         expect(pending.selected, isFalse);
-        expect(pending.selection, F5jSelectionReason.awaitingClaim);
+        expect(pending.selection, FlightSelectionReason.awaitingClaim);
       },
     );
 

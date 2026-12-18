@@ -71,7 +71,7 @@ abstract interface class RecalcFlightView {
   GroupScoreEntry get group;
 
   /// Why the flight does or does not count for the pilot's round.
-  F5jSelectionReason get selection;
+  FlightSelectionReason get selection;
 }
 
 /// The read-only view of the standings as of one completed round, shared

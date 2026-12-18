@@ -214,7 +214,7 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
   final revision = await repository.contestConfigurationRevisionRepository
       .latestForContest(access.contestId);
   if (revision == null) return null;
-  // Score entry is F5J and ALES only so far, as on the director's route.
+  // Score entry follows the resolved profile, as on the director's route.
   final profile = await resolveContestProfile(
     repository,
     revision,
@@ -222,18 +222,11 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
         'self-scoring is not available for this '
         'discipline yet',
   );
-  final bool allowsRestart;
-  final int fractionalSeconds;
-  if (profile is AlesProfile) {
-    // ALES has no motor-restart option: a restart is always allowed.
-    final options = profile.options(revision.config.discipline);
-    allowsRestart = true;
-    fractionalSeconds = options.targetTime.timeDecimals;
-  } else {
-    final options = (profile as F5jProfile).options(revision.config.discipline);
-    allowsRestart = options.motorRestartMode != F5jMotorRestartMode.notAllowed;
-    fractionalSeconds = options.duration.timeDecimals;
-  }
+  final hints = (profile as DurationScoringProfile).entryFormHints(
+    revision.config.discipline,
+  );
+  final allowsRestart = hints.motorRestartAllowed ?? true;
+  final fractionalSeconds = hints.timeDecimals;
   final table = revision.landingTableId == null
       ? null
       : await repository.landingTableRepository.findById(
@@ -314,7 +307,7 @@ Future<ParticipantScoreDto?> _submittedScore(
   final pilotId = access.participation.id.value;
   final result = slot == null
       ? null
-      : (calculation.recalculation?.flights ?? const <F5jRoundFlight>[])
+      : (calculation.recalculation?.flights ?? const <RecalcFlightView>[])
             .where(
               (f) =>
                   f.round == slot.round.ordinal &&

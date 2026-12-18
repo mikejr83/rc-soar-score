@@ -1,5 +1,5 @@
 /// Why a flight does or does not count for its pilot's round score.
-enum F5jSelectionReason {
+enum FlightSelectionReason {
   /// The pilot flew the round once, so the flight counts.
   only,
 
@@ -26,9 +26,9 @@ enum F5jSelectionReason {
 }
 
 /// One flight a pilot flew for a round, after its own group's normalization.
-class F5jFlightCandidate {
+class FlightCandidate {
   /// Builds one flight candidate.
-  const F5jFlightCandidate({
+  const FlightCandidate({
     required this.flightSequence,
     required this.groupScore,
     required this.claimed,
@@ -64,8 +64,8 @@ class F5jFlightCandidate {
 /// one entry that counts, or none while a claim is pending. Throws an
 /// [ArgumentError] when [flights] is empty or two flights share a sequence
 /// number.
-List<F5jSelectionReason> selectRoundFlight(
-  List<F5jFlightCandidate> flights, {
+List<FlightSelectionReason> selectRoundFlight(
+  List<FlightCandidate> flights, {
   int? pendingClaimSequence,
 }) {
   if (flights.isEmpty) {
@@ -86,13 +86,13 @@ List<F5jSelectionReason> selectRoundFlight(
   if (flights.length == 1 && pendingClaimSequence == null) {
     return [
       flights.single.claimed
-          ? F5jSelectionReason.claimedReflight
-          : F5jSelectionReason.only,
+          ? FlightSelectionReason.claimedReflight
+          : FlightSelectionReason.only,
     ];
   }
   final from = claims.isEmpty ? 0 : claims.reduce((a, b) => a > b ? a : b);
   if (pendingClaimSequence != null && pendingClaimSequence == from) {
-    return [for (final _ in flights) F5jSelectionReason.awaitingClaim];
+    return [for (final _ in flights) FlightSelectionReason.awaitingClaim];
   }
   final competing = flights.where((f) => f.flightSequence >= from).toList()
     ..sort((a, b) => a.flightSequence.compareTo(b.flightSequence));
@@ -108,12 +108,12 @@ List<F5jSelectionReason> selectRoundFlight(
   return [
     for (final flight in flights)
       if (flight.flightSequence < from)
-        F5jSelectionReason.replacedByClaim
+        FlightSelectionReason.replacedByClaim
       else if (!identical(flight, winner))
-        F5jSelectionReason.lowerScore
+        FlightSelectionReason.lowerScore
       else if (claimedWin)
-        F5jSelectionReason.claimedReflight
+        FlightSelectionReason.claimedReflight
       else
-        F5jSelectionReason.higherScore,
+        FlightSelectionReason.higherScore,
   ];
 }

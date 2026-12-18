@@ -1,4 +1,3 @@
-import '../enums/discipline_type.dart';
 import '../enums/flight_outcome.dart';
 import '../enums/re_flight_participant_role.dart';
 import '../errors/contest_state_error.dart';
@@ -17,13 +16,11 @@ import '../models/results/participation_standing.dart';
 import '../models/results/provenance.dart';
 import '../models/results/team_standing.dart';
 import '../repositories/repository.dart';
-import '../scoring/recalculation/recalculate_ales_contest.dart';
-import '../scoring/recalculation/recalculate_f5j_contest.dart';
+import '../scoring/profile/duration_scoring_profile.dart';
+import '../scoring/recalculation/recalculate_contest.dart';
 import '../scoring/recalculation/recalculation_view.dart';
-import 'ales_results_input.dart';
 import 'contest_results.dart';
 import 'contest_results_input.dart';
-import 'f5j_results_input.dart';
 import 'reflight_claims.dart';
 import 'round_flight_result.dart';
 import 'round_re_flight.dart';
@@ -39,8 +36,7 @@ import 'scoring_profile_resolver.dart';
 /// The reads flag results as stale when those stamps, or the latest official
 /// score, no longer match.
 ///
-/// F5J and ALES are calculated so far; the other disciplines follow the same
-/// path.
+/// Every registered duration discipline is calculated through the same path.
 class ResultsService {
   ResultsService(
     this.repository, {
@@ -251,7 +247,7 @@ class ResultsService {
         'the contest has no configuration yet',
       );
     }
-    final discipline = await _requireSupported(revision);
+    final profile = await _requireDurationProfile(revision);
     final matrix = await _currentMatrixRevision(contestId);
     if (matrix == null) {
       await _store(contestId, const [], const [], const []);
@@ -262,59 +258,27 @@ class ResultsService {
     final rounds = await _currentRounds(contestId);
     final participations = await repository.contestParticipationRepository
         .listForContest(contestId);
-    ContestResultsInput built;
-    RecalculationView calculation;
-    switch (discipline) {
-      case DisciplineType.f5j:
-        final f5j = await F5jResultsInput.build(
-          repository,
-          contestId: contestId,
-          revision: revision,
-          rounds: rounds,
-          participations: participations,
-          teamsEnabled: options.teamsEnabled,
-        );
-        built = f5j;
-        if (f5j.completedRounds == 0) {
-          await _store(contestId, const [], const [], const []);
-          return read(contest.id);
-        }
-        calculation = recalculateF5jContest(
-          f5j.input,
-          options: _engineOptions(revision),
-          completedRounds: f5j.completedRounds,
-          dropAfterRounds: options.dropAfterRounds,
-          tieBreakerEnabled: options.tiebreakerEnabled,
-          teamPilotCount: options.teamPilotCount,
-        );
-      case DisciplineType.ales:
-        final ales = await AlesResultsInput.build(
-          repository,
-          contestId: contestId,
-          revision: revision,
-          rounds: rounds,
-          participations: participations,
-          teamsEnabled: options.teamsEnabled,
-        );
-        built = ales;
-        if (ales.completedRounds == 0) {
-          await _store(contestId, const [], const [], const []);
-          return read(contest.id);
-        }
-        calculation = recalculateAlesContest(
-          ales.input,
-          options: _engineOptions(revision),
-          completedRounds: ales.completedRounds,
-          dropAfterRounds: options.dropAfterRounds,
-          tieBreakerEnabled: options.tiebreakerEnabled,
-          teamPilotCount: options.teamPilotCount,
-        );
-      default:
-        throw ContestStateError(
-          'discipline_not_supported',
-          'results are not available for this discipline yet',
-        );
+    final built = await ContestResultsInput.build(
+      repository,
+      contestId: contestId,
+      revision: revision,
+      rounds: rounds,
+      participations: participations,
+      teamsEnabled: options.teamsEnabled,
+    );
+    if (built.completedRounds == 0) {
+      await _store(contestId, const [], const [], const []);
+      return read(contest.id);
     }
+    final calculation = recalculateContest(
+      built.input,
+      profile: profile,
+      options: _engineOptions(revision),
+      completedRounds: built.completedRounds,
+      dropAfterRounds: options.dropAfterRounds,
+      tieBreakerEnabled: options.tiebreakerEnabled,
+      teamPilotCount: options.teamPilotCount,
+    );
 
     final now = _clock();
     final stamps = _Stamps(revision.id, matrix.id, calculation, now);
@@ -465,16 +429,22 @@ class ResultsService {
     ...revision.config.discipline,
   };
 
-  /// The discipline of the contest's scoring profile, resolved from the
-  /// stored profile row.
+  /// The contest's duration scoring profile, resolved from the stored
+  /// discipline profile row and checked to be a duration profile.
   ///
-  /// The caller branches on the returned discipline; the profile never comes
-  /// from a label or a field in a submission.
-  Future<DisciplineType> _requireSupported(
+  /// The profile never comes from a label or a field in a submission;
+  /// an unsupported discipline or rules version fails at the resolution.
+  Future<DurationScoringProfile> _requireDurationProfile(
     ContestConfigurationRevision revision,
   ) async {
     final profile = await resolveContestProfile(repository, revision);
-    return profile.discipline;
+    if (profile is! DurationScoringProfile) {
+      throw ContestStateError(
+        'discipline_not_supported',
+        'results are not available for this discipline yet',
+      );
+    }
+    return profile;
   }
 
   Future<bool> _isStale(
@@ -510,7 +480,8 @@ class ResultsService {
   ) async {
     try {
       final profile = await resolveContestProfile(repository, revision);
-      return calculationVersionFor(profile.discipline);
+      if (profile is! DurationScoringProfile) return null;
+      return profile.calculationVersion;
     } on Object {
       return null;
     }
