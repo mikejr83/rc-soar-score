@@ -137,7 +137,7 @@ Publishing a **full release** (Pre-release not ticked) also runs the **Upload St
 
 When it has expired, the **Upload Store draft** job fails at the sign-in step (the error mentions an expired or invalid client secret; Microsoft's code for it is `AADSTS7000222`). The zip and the package artifact are not affected. Renew it:
 
-1. Sign in at [entra.microsoft.com](https://entra.microsoft.com) as `mikeg@rcsoarscore.onmicrosoft.com`. The Gmail account does not work there.
+1. Sign in at [entra.microsoft.com](https://entra.microsoft.com) with your `rcsoarscore.onmicrosoft.com` account. The Gmail account does not work there.
 2. Go to Entra ID > App registrations > All applications, and open the app that was added to Partner Center for Store uploads.
 3. Open Certificates & secrets > Client secrets > New client secret. Set 365 days and add a description with the year, for example `GitHub Store upload 2027`.
 4. Copy the **Value** immediately; it is shown only once. The ID column is not the secret.
