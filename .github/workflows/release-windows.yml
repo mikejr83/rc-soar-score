@@ -199,9 +199,9 @@ jobs:
       - name: Upload the package as a draft submission
         shell: pwsh
         env:
-          STORE_TENANT_ID: ${{ secrets.AZURE_AD_TENANT_ID }}
-          STORE_SELLER_ID: ${{ secrets.SELLER_ID }}
-          STORE_CLIENT_ID: ${{ secrets.AZURE_AD_APPLICATION_CLIENT_ID }}
+          STORE_TENANT_ID: ${{ vars.AZURE_AD_TENANT_ID }}
+          STORE_SELLER_ID: ${{ vars.SELLER_ID }}
+          STORE_CLIENT_ID: ${{ vars.AZURE_AD_APPLICATION_CLIENT_ID }}
           STORE_CLIENT_SECRET: ${{ secrets.AZURE_AD_APPLICATION_SECRET }}
           STORE_PRODUCT_ID: ${{ vars.STORE_PRODUCT_ID }}
         run: |
