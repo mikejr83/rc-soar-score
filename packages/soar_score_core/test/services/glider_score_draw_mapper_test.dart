@@ -179,7 +179,7 @@ void main() {
         if (update) {
           file.writeAsStringSync(actual);
         }
-        expect(actual, file.readAsStringSync());
+        expect(actual, file.readAsStringSync().replaceAll('\r\n', '\n'));
       });
     }
   });
