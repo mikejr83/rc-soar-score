@@ -12,8 +12,6 @@ import '../../errors/contest_state_error.dart';
 import '../../models/contest/core_options.dart';
 import '../../models/contest/contest.dart';
 import '../../models/id.dart';
-import '../../models/publication/publication_identity.dart';
-import '../../models/shared/utc_timestamp.dart';
 import '../../models/publication/publication_projection.dart';
 import '../../models/sync/audit_event.dart';
 import '../../repositories/contest_busy_error.dart';
@@ -213,7 +211,7 @@ class PublicUpdateService {
       identityContest: identityChange?.identitySnapshot != null
           ? Contest.fromJson(identityChange!.identitySnapshot!)
           : identityChange == null
-          ? await _publishedIdentity(contestId, identity, latest)
+          ? await _publishedIdentity(contestId, latest)
           : null,
     );
     // A repeat of a publish whose clearing failed finds its projection and
@@ -225,12 +223,13 @@ class PublicUpdateService {
   }
 
   /// The contest as the public site shows it now: the live row with the
-  /// published details and results visibility put back, for a recovery of a
-  /// change that is not to the contest identity, so a hosted edit staged
-  /// since stays private (#1206). Null when nothing is published yet.
+  /// published details put back, for a recovery of a change that is not to
+  /// the contest details, so a hosted edit staged since stays private
+  /// (#1206). Results visibility stays live: a hosted Hide or Show Results is
+  /// an immediate director action that the next publish carries. Null when
+  /// nothing is published yet.
   Future<Contest?> _publishedIdentity(
     Id contestId,
-    PublicationIdentity identity,
     PublicationProjection? latest,
   ) async {
     if (latest == null) return null;
@@ -247,10 +246,6 @@ class PublicUpdateService {
       'city': shown['city'],
       'state': shown['state'],
       'country': shown['country'],
-      'results_hidden_through_round': identity.resultsHiddenThroughRound,
-      'results_hidden_at': identity.resultsHiddenAt == null
-          ? null
-          : formatUtcTimestamp(identity.resultsHiddenAt!),
     });
   }
 

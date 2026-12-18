@@ -1311,6 +1311,38 @@ void _tests(Backend backend) {
       expect(await pending(), isEmpty);
     });
 
+    test('a hosted Hide Results reaches the next automatic publication '
+        'while the published title stays (#1206)', () async {
+      await open(core.PublicUpdateMode.automatic);
+      final first = await enter(rounds[0].take(1));
+      final done = await harness.exchange(scope, mutations: first);
+      await harness.acknowledge(first, done.results);
+
+      final hosted = (await harness.serverRepository.contestRepository.findById(
+        contestId,
+      ))!;
+      await ContestsService(harness.serverRepository).applyAction(
+        contestId,
+        core.ContestAction.hideResults,
+        baseRevision: hosted.revision,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'hosted-hide-${_mutations++}',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 15),
+          actorId: harness.account,
+        ),
+      );
+
+      final next = await enter(rounds[0].skip(1).take(1));
+      await harness.exchange(scope, mutations: next);
+
+      final identity = (await harness
+          .serverRepository
+          .publicationIdentityRepository
+          .findForContest(contestId))!;
+      expect(identity.resultsHiddenThroughRound, isNotNull);
+    });
+
     test('a sync whose changes are not public marks nothing (#1206)', () async {
       await open(core.PublicUpdateMode.automatic);
       final before = await projectionRevision();
