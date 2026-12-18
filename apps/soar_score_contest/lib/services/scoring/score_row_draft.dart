@@ -343,7 +343,9 @@ class ScoreRowDraft extends ChangeNotifier {
             : seconds;
       }
       final metres = height;
-      if (metres != null) out['launch_height'] = metres;
+      if (settings.hasLaunchHeight && metres != null) {
+        out['launch_height'] = metres;
+      }
       if (landing != null && !lateLanding) out['landing'] = landing;
       if (lateLanding) out['late_landing'] = true;
     }
@@ -417,31 +419,42 @@ class ScoreRowDraft extends ChangeNotifier {
     if (!zeroing) {
       final t = time;
       if (t.error != null) out.add(RowProblem('time_flown', t.error!));
-      if (heightMalformed) {
-        out.add(
-          const RowProblem('launch_height', 'Whole metres only, no decimals.'),
-        );
-      } else if (height != null && height! <= 0) {
-        out.add(
-          const RowProblem(
-            'launch_height',
-            '0 m is not a launch height. Turn on No altitude recorded '
-                'instead.',
-          ),
-        );
-      }
-      if (t.isValid && height == null && !heightMalformed) {
-        out.add(
-          const RowProblem(
-            'launch_height',
-            'Launch height is needed with a time.',
-          ),
-        );
-      }
-      if (height != null && height! > 0 && timeText.trim().isEmpty) {
-        out.add(
-          const RowProblem('time_flown', 'Time flown is needed with a height.'),
-        );
+      // Only F5J records a launch height. The other duration disciplines
+      // score from time and landing, so a height is neither asked for nor
+      // checked here.
+      if (settings.hasLaunchHeight) {
+        if (heightMalformed) {
+          out.add(
+            const RowProblem(
+              'launch_height',
+              'Whole metres only, no decimals.',
+            ),
+          );
+        } else if (height != null && height! <= 0) {
+          out.add(
+            const RowProblem(
+              'launch_height',
+              '0 m is not a launch height. Turn on No altitude recorded '
+                  'instead.',
+            ),
+          );
+        }
+        if (t.isValid && height == null && !heightMalformed) {
+          out.add(
+            const RowProblem(
+              'launch_height',
+              'Launch height is needed with a time.',
+            ),
+          );
+        }
+        if (height != null && height! > 0 && timeText.trim().isEmpty) {
+          out.add(
+            const RowProblem(
+              'time_flown',
+              'Time flown is needed with a height.',
+            ),
+          );
+        }
       }
     }
     if (penaltyMalformed) {
