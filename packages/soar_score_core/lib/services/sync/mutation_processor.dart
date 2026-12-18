@@ -803,15 +803,6 @@ class MutationProcessor {
     'resulting_attempt_id',
   ];
 
-  static const _reviewLinkageFields = [
-    'contest_id',
-    'score_placeholder_id',
-    'requester_id',
-    'requester_kind',
-    'invitation_id',
-    'client_mutation_id',
-  ];
-
   /// Why a synced [ReviewRequest] write is refused, or null when it may go on.
   ///
   /// Decisions (approve, reject) are made only by the hosted decision service,
@@ -835,8 +826,12 @@ class MutationProcessor {
       return 'Review requests are opened only through the hosted review '
           'service.';
     }
-    for (final field in _reviewLinkageFields) {
-      if (submitted[field] != stored[field]) {
+    // Everything the participant wrote, and who asked, is fixed once stored.
+    for (final field in {...stored.keys, ...submitted.keys}) {
+      if (field == 'revision' || _reviewDecisionFields.contains(field)) {
+        continue;
+      }
+      if (!jsonEquals(submitted[field], stored[field])) {
         return 'The $field of a stored review request never changes.';
       }
     }
@@ -1184,6 +1179,18 @@ class MutationProcessor {
 
   Future<MutationResult> _delete(_Step s) async {
     final stored = s.stored;
+    if (s.m.entityType == 'ReviewRequest' && !s.initialUploadHistory) {
+      // A deleted request would leave its slot InReview. Reviews close by
+      // decision or supersession, never by deletion.
+      return _log.reject(
+        s.tx,
+        s.ctx,
+        s.m,
+        SyncReasonCode.unsupportedOperation.code,
+        'A review request is never deleted.',
+        currentRevision: stored?['revision'] as int?,
+      );
+    }
     if (s.kind.shape == SyncEntityShape.appendOnly) {
       // The one append-only deletion: the matrix row of a pilot with no
       // scores who left the contest or stopped flying after the draw.
