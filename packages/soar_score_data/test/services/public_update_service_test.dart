@@ -818,6 +818,58 @@ void _tests(Backend backend) {
       },
     );
 
+    Future<void> stageTitle(String name) async {
+      final hosted = (await repository.contestRepository.findById(contestId))!;
+      await ContestsService(repository, clock: () => now).updateContest(
+        contestId,
+        ContestDetails(
+          name: name,
+          host: hosted.host,
+          city: hosted.city,
+          startDateTime: hosted.startDateTime,
+          endDateTime: hosted.endDateTime,
+        ),
+        baseRevision: hosted.revision,
+        metadata: metadata('title'),
+      );
+    }
+
+    Future<Object?> publicName() async =>
+        (await repository.publicationProjectionRepository.latestForPublication(
+          publicationId,
+        ))!.contestIdentity['name'];
+
+    test('a pending roster or matrix change never publishes a staged title; '
+        'a pending identity change does (#1206)', () async {
+      await useMode(core.PublicUpdateMode.automatic);
+      await publishFirst();
+      final title = await publicName();
+      await markContest();
+      await stageTitle('Staged Title');
+
+      final first = await updates.afterSync(
+        contestId,
+        exchangeMutationId: 'm1',
+      );
+
+      // Nothing public changed: the marker is cleared, no revision stored.
+      expect(first?.created ?? false, isFalse);
+      expect(await publicName(), title);
+      expect(
+        await repository.publicationPendingRepository.listForContest(contestId),
+        isEmpty,
+      );
+
+      await PublicationPendingStore(inst.db)
+          .markForContest(contestId, now, identity: true);
+      final second = await updates.afterSync(
+        contestId,
+        exchangeMutationId: 'm2',
+      );
+      expect(second!.created, isTrue);
+      expect(await publicName(), 'Staged Title');
+    });
+
     test(
       'a sync with nothing marked, or in Manual mode, is left alone',
       () async {
