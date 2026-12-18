@@ -7,8 +7,10 @@ Used by .github/workflows/release-notes.yml; see docs/releasing.md.
 
 Needs GH_TOKEN and GITHUB_REPOSITORY (for the gh CLI) and ANTHROPIC_API_KEY.
 Collects the pull requests merged since the previous release, asks Claude to
-summarise them, and writes the result into the release body below a marker.
-Anything above the marker (a hand-written intro) is kept. If the model call
+summarise them, and writes the result into the release body between markers.
+Order of the body: any hand-written text that comes before GitHub's
+"## What's Changed" list, then the generated notes, then GitHub's list. A re-run
+replaces only the marked block. If the model call
 fails, GitHub's own generated notes are used instead, so a release never ends
 up with empty notes. Standard library only.
 """
@@ -135,6 +137,13 @@ def ask_claude(tag, prev, details):
 def merge_body(existing, generated):
     block = f"{START}\n{generated}\n{END}"
     existing = existing or ""
+    if START not in existing:
+        # First run: insert the notes just before GitHub's own change list so
+        # anything typed ahead of it stays on top. Without a list, append.
+        m = re.search(r"^##\s+What's Changed\b", existing, re.M | re.I)
+        if m:
+            head, tail = existing[: m.start()].strip(), existing[m.start():]
+            return "\n\n".join(p for p in (head, block, tail.strip()) if p)
     if START in existing:
         head = existing.split(START)[0].rstrip()
         tail = existing.split(END, 1)[1].lstrip() if END in existing else ""

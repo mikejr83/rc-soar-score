@@ -71,7 +71,7 @@ into the release body: what's new, new features, fixes, and a "Before you
 update" section.
 
 - The text is placed between `<!-- release-notes:start -->` and
-  `<!-- release-notes:end -->`. Anything you wrote above the marker is kept.
+  `<!-- release-notes:end -->`. The notes are inserted above GitHub's "What's Changed" list and below any text you typed ahead of it. A re-run replaces only the marked block.
   Edit the result freely in the GitHub UI afterwards; do not remove the markers
   if you want a re-run to replace only the generated part.
 - It needs the `ANTHROPIC_API_KEY` secret in the `Production` environment
