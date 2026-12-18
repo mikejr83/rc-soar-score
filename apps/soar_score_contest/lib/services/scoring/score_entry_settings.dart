@@ -7,6 +7,7 @@ class ScoreEntrySettings extends Equatable {
   const ScoreEntrySettings({
     this.workingTimeSeconds = 600,
     this.motorRestartMode = 'allowed',
+    this.timeDecimals = 0,
     this.disciplineType = DisciplineType.f5j,
   });
 
@@ -21,9 +22,13 @@ class ScoreEntrySettings extends Equatable {
   }) {
     final time = discipline?['working_time'];
     final mode = discipline?['motor_restart_mode'];
+    final decimals = discipline?['fractional_seconds'];
     return ScoreEntrySettings(
       workingTimeSeconds: time is num && time > 0 ? time.toInt() : 600,
       motorRestartMode: mode is String ? mode : 'allowed',
+      timeDecimals: decimals is int && decimals >= 0 && decimals <= 3
+          ? decimals
+          : 0,
       disciplineType: disciplineType,
     );
   }
@@ -33,6 +38,11 @@ class ScoreEntrySettings extends Equatable {
   /// `allowed`, `non_droppable` or `not_allowed`.
   final String motorRestartMode;
 
+  /// The most decimal places a typed time may have, from the contest's
+  /// `fractional_seconds` option. Only the target-time disciplines check it;
+  /// the working-time disciplines cap the time instead.
+  final int timeDecimals;
+
   /// The discipline the score fields follow.
   final DisciplineType disciplineType;
 
@@ -40,6 +50,32 @@ class ScoreEntrySettings extends Equatable {
   /// duration disciplines score from time and landing alone, so the editor
   /// must not ask for or submit a height for them.
   bool get hasLaunchHeight => disciplineType == DisciplineType.f5j;
+
+  /// Whether the time field is capped at the working time. F5J and F3J score
+  /// against a working time a flight may not reach; ALES and Thermal score
+  /// against a target time and allow any length, an over-flight being its own
+  /// status.
+  bool get capsWorkingTime =>
+      disciplineType == DisciplineType.f5j ||
+      disciplineType == DisciplineType.f3j;
+
+  /// Whether the form offers a late landing. F5J and F3J score one; ALES and
+  /// Thermal have no such concept.
+  bool get lateLandingAvailable =>
+      disciplineType == DisciplineType.f5j ||
+      disciplineType == DisciplineType.f3j;
+
+  /// Whether the form offers a motor restart. F5J and ALES have one; F3J is
+  /// glide-only and Thermal has no engine.
+  bool get motorRestartAvailable =>
+      disciplineType == DisciplineType.f5j ||
+      disciplineType == DisciplineType.ales;
+
+  /// Whether the form offers the over-flight status. ALES and Thermal score
+  /// a flight of more than a minute past the target with it.
+  bool get overflightAvailable =>
+      disciplineType == DisciplineType.ales ||
+      disciplineType == DisciplineType.thermalDuration;
 
   bool get restartsAllowed => motorRestartMode != 'not_allowed';
   bool get restartsNonDroppable => motorRestartMode == 'non_droppable';
@@ -51,6 +87,7 @@ class ScoreEntrySettings extends Equatable {
   List<Object?> get props => [
     workingTimeSeconds,
     motorRestartMode,
+    timeDecimals,
     disciplineType,
   ];
 }

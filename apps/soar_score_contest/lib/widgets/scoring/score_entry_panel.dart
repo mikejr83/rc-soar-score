@@ -16,8 +16,9 @@ import 'score_row_banners.dart';
 import 'score_row_tile.dart';
 import 'score_toggle_tile.dart';
 
-/// The band under the active row: messages, the landing choice, the four
-/// toggles, the two penalties and Save row. Time and height stay in the row.
+/// The band under the active row: messages, the landing choice, the toggles
+/// the discipline offers, the two penalties and Save row. Time and height
+/// stay in the row.
 class ScoreEntryPanel extends StatelessWidget {
   const ScoreEntryPanel({
     super.key,
@@ -262,21 +263,22 @@ class ScoreEntryPanel extends StatelessWidget {
                 landing.entryKey,
               ),
             ),
-          // Toggles.
+          // Toggles, the ones the discipline scores.
           const SizedBox(height: 14),
           Wrap(
             spacing: 12,
             runSpacing: 10,
             children: [
-              toggle(
-                'late',
-                words.scoreLateLanding,
-                draft.lateLanding,
-                draft.lateLandingOffReason,
-                words.scoreLateLandingNote,
-                draft.setLateLanding,
-              ),
-              if (settings.restartsAllowed)
+              if (settings.lateLandingAvailable)
+                toggle(
+                  'late',
+                  words.scoreLateLanding,
+                  draft.lateLanding,
+                  draft.lateLandingOffReason,
+                  words.scoreLateLandingNote,
+                  draft.setLateLanding,
+                ),
+              if (settings.motorRestartAvailable && settings.restartsAllowed)
                 toggle(
                   'restart',
                   words.scoreMotorRestart,
@@ -287,6 +289,15 @@ class ScoreEntryPanel extends StatelessWidget {
                       : words.scoreMotorRestartZero,
                   draft.setMotorRestart,
                 ),
+              if (settings.overflightAvailable)
+                toggle(
+                  'overflight',
+                  words.scoreOverflight,
+                  draft.overflight,
+                  draft.overflightOffReason,
+                  words.scoreOverflightNote,
+                  draft.setOverflight,
+                ),
               toggle(
                 'oob',
                 words.scoreOutOfBounds,
@@ -295,14 +306,17 @@ class ScoreEntryPanel extends StatelessWidget {
                 words.scoreOutOfBoundsNote,
                 draft.setOutOfBounds,
               ),
-              toggle(
-                'noalt',
-                words.scoreNoAltitude,
-                draft.noAltitude,
-                draft.noAltitudeOffReason,
-                words.scoreNoAltitudeNote,
-                draft.setNoAltitude,
-              ),
+              // Only F5J records a launch height, so only F5J can record its
+              // absence.
+              if (settings.hasLaunchHeight)
+                toggle(
+                  'noalt',
+                  words.scoreNoAltitude,
+                  draft.noAltitude,
+                  draft.noAltitudeOffReason,
+                  words.scoreNoAltitudeNote,
+                  draft.setNoAltitude,
+                ),
             ],
           ),
           // Penalties.

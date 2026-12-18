@@ -693,6 +693,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
       if (d.motorRestart) (Icons.settings, words.scoreFlagMotorRestart),
       if (d.outOfBounds) (Icons.wrong_location, words.scoreFlagOutOfBounds),
       if (d.noAltitude) (Icons.height, words.scoreFlagNoAltitude),
+      if (d.overflight) (Icons.flight, words.scoreFlagOverflight),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

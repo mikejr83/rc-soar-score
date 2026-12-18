@@ -16082,6 +16082,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Suggestion dismissed. It returns if another 48 hours pass without scores.'**
   String get workspaceSuggestionDismissed;
+
+  /// Toggle label for an over-flight of more than one minute past the target time, which scores 0.
+  ///
+  /// In en, this message translates to:
+  /// **'Over-flight > 1 min'**
+  String get scoreOverflight;
+
+  /// Note under the Over-flight toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'More than a minute past the target time. Scores 0.'**
+  String get scoreOverflightNote;
+
+  /// Status chip of an over-flight of more than one minute.
+  ///
+  /// In en, this message translates to:
+  /// **'Over-flight'**
+  String get scoreFlagOverflight;
 }
 
 class _AppLocalizationsDelegate

@@ -14691,5 +14691,17 @@
   "@workspaceSuggestionDismissed": {
     "description": "Snackbar after dismissing a completion suggestion."
   },
-  "workspaceSuggestionDismissed": "Suggestion ignorée. Elle réapparaîtra si 48 heures supplémentaires passent sans scores."
+  "workspaceSuggestionDismissed": "Suggestion ignorée. Elle réapparaîtra si 48 heures supplémentaires passent sans scores.",
+  "scoreOverflight": "Survol > 1 min",
+  "@scoreOverflight": {
+    "description": "Toggle label for an over-flight of more than one minute past the target time, which scores 0."
+  },
+  "scoreOverflightNote": "Plus d'une minute après l'heure cible. Score : 0.",
+  "@scoreOverflightNote": {
+    "description": "Note under the Over-flight toggle."
+  },
+  "scoreFlagOverflight": "Survol",
+  "@scoreFlagOverflight": {
+    "description": "Status chip of an over-flight of more than one minute."
+  }
 }

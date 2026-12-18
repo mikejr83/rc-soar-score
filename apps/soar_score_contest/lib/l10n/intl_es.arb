@@ -14691,5 +14691,17 @@
   "@workspaceSuggestionDismissed": {
     "description": "Snackbar after dismissing a completion suggestion."
   },
-  "workspaceSuggestionDismissed": "Sugerencia descartada. Volverá si pasan otras 48 horas sin puntuaciones."
+  "workspaceSuggestionDismissed": "Sugerencia descartada. Volverá si pasan otras 48 horas sin puntuaciones.",
+  "scoreOverflight": "Sobrevuelo > 1 min",
+  "@scoreOverflight": {
+    "description": "Toggle label for an over-flight of more than one minute past the target time, which scores 0."
+  },
+  "scoreOverflightNote": "Más de un minuto después del tiempo objetivo. Puntúa 0.",
+  "@scoreOverflightNote": {
+    "description": "Note under the Over-flight toggle."
+  },
+  "scoreFlagOverflight": "Sobrevuelo",
+  "@scoreFlagOverflight": {
+    "description": "Status chip of an over-flight of more than one minute."
+  }
 }

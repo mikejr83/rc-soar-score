@@ -10808,4 +10808,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Sugerencia descartada. Volverá si pasan otras 48 horas sin puntuaciones.';
+
+  @override
+  String get scoreOverflight => 'Sobrevuelo > 1 min';
+
+  @override
+  String get scoreOverflightNote =>
+      'Más de un minuto después del tiempo objetivo. Puntúa 0.';
+
+  @override
+  String get scoreFlagOverflight => 'Sobrevuelo';
 }

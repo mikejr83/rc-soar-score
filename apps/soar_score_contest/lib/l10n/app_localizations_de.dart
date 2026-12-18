@@ -10826,4 +10826,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Vorschlag abgelehnt. Er erscheint wieder, wenn weitere 48 Stunden ohne Wertungen vergehen.';
+
+  @override
+  String get scoreOverflight => 'Überflug > 1 Min';
+
+  @override
+  String get scoreOverflightNote =>
+      'Mehr als eine Minute über der Zielzeit. Ergibt 0 Punkte.';
+
+  @override
+  String get scoreFlagOverflight => 'Überflug';
 }

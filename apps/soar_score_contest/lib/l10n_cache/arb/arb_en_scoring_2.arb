@@ -114,5 +114,17 @@
       "fr": "Retrait à partir du tour {round} :",
       "it": "Ritiro dal turno {round}:"
     }
+  },
+  "scoreOverflight": "Over-flight > 1 min",
+  "@scoreOverflight": {
+    "description": "Toggle label for an over-flight of more than one minute past the target time, which scores 0."
+  },
+  "scoreOverflightNote": "More than a minute past the target time. Scores 0.",
+  "@scoreOverflightNote": {
+    "description": "Note under the Over-flight toggle."
+  },
+  "scoreFlagOverflight": "Over-flight",
+  "@scoreFlagOverflight": {
+    "description": "Status chip of an over-flight of more than one minute."
   }
 }
