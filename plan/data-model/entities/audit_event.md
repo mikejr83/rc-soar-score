@@ -61,3 +61,12 @@ N/A (immutable)
 - Audit events are themselves synchronized to the director's installations so they hold the full audit trail for their scope
 - Events are generated on the client for immediate display and by the service for authoritative ordering
 - A change that conflicts with a concurrent change produces an event with outcome `Conflict`
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/sync/audit_event.dart`](../../../packages/soar_score_core/lib/models/sync/audit_event.dart)
+- [`packages/soar_score_core/lib/repositories/audit_event_repository.dart`](../../../packages/soar_score_core/lib/repositories/audit_event_repository.dart)
+- [`packages/soar_score_core/test/models/sync/audit_event_test.dart`](../../../packages/soar_score_core/test/models/sync/audit_event_test.dart)
+- [`packages/soar_score_data/lib/repositories/audit_event_repository.dart`](../../../packages/soar_score_data/lib/repositories/audit_event_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/audit_events_table.dart`](../../../packages/soar_score_data/lib/schema/tables/audit_events_table.dart)
+- [`packages/soar_score_data/test/repositories/audit_event_repository_test.dart`](../../../packages/soar_score_data/test/repositories/audit_event_repository_test.dart)

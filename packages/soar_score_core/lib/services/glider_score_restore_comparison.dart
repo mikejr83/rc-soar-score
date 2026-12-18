@@ -1,6 +1,6 @@
 import '../models/imports/contest_import_plan.dart';
 import '../models/imports/restore_plan.dart';
-import '../scoring/f5j/f5j_profile.dart';
+import '../scoring/profile/duration_scoring_profile.dart';
 
 /// The outcome of recalculating every restored flight.
 class RestoreComparisonResult {
@@ -36,15 +36,22 @@ class GliderScoreRestoreComparison {
   /// How many differing flights the result lists.
   static const listed = 5;
 
-  /// Recalculates [flights]. [overrides] are the contest's discipline
-  /// options; [landingPoints] gives the points of each landing entry key of
-  /// the pinned landing table.
+  /// Recalculates [flights] with the resolved [profile]. [overrides] are the
+  /// contest's discipline options; [landingPoints] gives the points of each
+  /// landing entry key of the pinned landing table.
+  ///
+  /// The caller resolves the profile from the contest's stored discipline
+  /// and rules version; a discipline with no scoring profile fails there.
   RestoreComparisonResult check(
     List<RestoredFlight> flights, {
+    required DurationScoringProfile profile,
     required Map<String, Object?> overrides,
     required Map<String, double> landingPoints,
   }) {
-    final profile = F5jProfile();
+    // One profile for the gate; a flight's raw score is read through it.
+    double rawScore(Map<String, Object?> components, double bonus) => profile
+        .calculate(components, overrides: overrides, landingBonus: bonus)
+        .rawScore;
     var checked = 0;
     var count = 0;
     final listedMismatches = <RestoreMismatch>[];
@@ -60,13 +67,7 @@ class GliderScoreRestoreComparison {
         if (bonus == null) {
           error = 'landing "$entry" is not in the landing table';
         } else {
-          actual = profile
-              .calculate(
-                flight.components,
-                overrides: overrides,
-                landingBonus: bonus,
-              )
-              .rawScore;
+          actual = rawScore(flight.components, bonus);
         }
       } on Object catch (e) {
         error = '$e';

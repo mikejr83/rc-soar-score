@@ -20,7 +20,7 @@ All files describe the same ALES contest, so identifiers line up across files. E
 | Timekeeper              | Jo Park, a `NonFlier`                                                                                           |
 | Teams                   | Boulder Thermals (Sam, Alex) and Longmont Lofters (Riley, Morgan). Taylor flies without a team                  |
 | Contest                 | "Front Range ALES Open", `…0010`, 17-18 October 2026, America/Denver, `Running`                                 |
-| Discipline              | The ALES profile and the 1 m to 10 m landing table (50 down to 5 points) from [ales.md](../disciplines/ales.md) |
+| Discipline              | The ALES profile and the 1 m to 10 m landing table (50 down to 5 points) from [ales.md](../disciplines/ales.md) (see also [f3j.md](../disciplines/f3j.md), [f5j.md](../disciplines/f5j.md), [thermal.md](../disciplines/thermal.md)) |
 | Configuration revision  | `…0070`, `Time` group scoring, 600 s target                                                                     |
 | Matrix                  | Revision `…0080`, 8 rounds, 2 groups per round (3 + 2 pilots), team protection on                               |
 | Round 1                 | Finished and locked. Group 1: Sam, Riley, Taylor. Group 2: Alex, Morgan                                         |

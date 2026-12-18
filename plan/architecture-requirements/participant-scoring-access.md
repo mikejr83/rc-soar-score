@@ -14,3 +14,9 @@ The closed state is useful when helpers record scores on paper and an official v
 ## Open
 
 Scoring is open to participants and authorized helpers through their scoring interface. Completion forces participant scoring closed.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/services/invitations/participant_access.dart`](../../packages/soar_score_core/lib/services/invitations/participant_access.dart)
+- [`packages/soar_score_core/lib/services/invitations/invitation_service.dart`](../../packages/soar_score_core/lib/services/invitations/invitation_service.dart)
+- [`packages/soar_score_api_handlers/lib/handlers/invitation_handlers.dart`](../../packages/soar_score_api_handlers/lib/handlers/invitation_handlers.dart)

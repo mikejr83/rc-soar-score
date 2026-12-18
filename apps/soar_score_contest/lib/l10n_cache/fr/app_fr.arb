@@ -7312,12 +7312,6 @@
       "round": {
         "type": "int"
       }
-    },
-    "x-translations": {
-      "de": "Trotzdem ab Runde {round} ausscheiden lassen",
-      "es": "Retirar igualmente desde la ronda {round}",
-      "fr": "Retirer quand même à partir du tour {round}",
-      "it": "Ritira comunque dal turno {round}"
     }
   },
   "scoreRetireChoiceHeading": "Retrait à partir du tour {round} :",
@@ -7327,12 +7321,6 @@
       "round": {
         "type": "int"
       }
-    },
-    "x-translations": {
-      "de": "Ausscheiden ab Runde {round}:",
-      "es": "Retirar desde la ronda {round}:",
-      "fr": "Retrait à partir du tour {round} :",
-      "it": "Ritiro dal turno {round}:"
     }
   },
   "scoreRetireInstead": "Retirer plutôt à partir du tour {round}",
@@ -7342,12 +7330,6 @@
       "round": {
         "type": "int"
       }
-    },
-    "x-translations": {
-      "de": "Stattdessen ab Runde {round} ausscheiden lassen",
-      "es": "Retirar desde la ronda {round} en su lugar",
-      "fr": "Retirer plutôt à partir du tour {round}",
-      "it": "Ritira invece dal turno {round}"
     }
   },
   "scoreRetireStranded": "{pilot} a déjà des saisies à partir du tour {round} et serait donc retiré avant elles :",
@@ -7360,12 +7342,6 @@
       "round": {
         "type": "int"
       }
-    },
-    "x-translations": {
-      "de": "{pilot} hat bereits Einträge ab Runde {round}, würde also vor ihnen ausscheiden:",
-      "es": "{pilot} ya tiene entradas desde la ronda {round}, así que se retiraría antes de ellas:",
-      "fr": "{pilot} a déjà des saisies à partir du tour {round} et serait donc retiré avant elles :",
-      "it": "{pilot} ha già inserimenti dal turno {round} in poi e verrebbe quindi ritirato prima di essi:"
     }
   },
   "scoreRetireStrandedEntry": "Tour {round}, groupe {group} : {state, select, waiting{en attente de votre décision} other{officiel}}",
@@ -7381,12 +7357,6 @@
       "state": {
         "type": "String"
       }
-    },
-    "x-translations": {
-      "de": "Runde {round}, Gruppe {group}: {state, select, waiting{wartet auf Sie} other{offiziell}}",
-      "es": "Ronda {round}, grupo {group}: {state, select, waiting{esperando su decisión} other{oficial}}",
-      "fr": "Tour {round}, groupe {group} : {state, select, waiting{en attente de votre décision} other{officiel}}",
-      "it": "Turno {round}, gruppo {group}: {state, select, waiting{in attesa di te} other{ufficiale}}"
     }
   },
   "scoreRetireStrandedHint": "Un retrait à partir du tour {round} conserve toutes les saisies des tours que le pilote a volés.",
@@ -7396,12 +7366,6 @@
       "round": {
         "type": "int"
       }
-    },
-    "x-translations": {
-      "de": "Ein Ausscheiden ab Runde {round} behält jeden Eintrag in einer Runde, die der Pilot geflogen ist.",
-      "es": "Retirar desde la ronda {round} conserva todas las entradas de rondas que el piloto voló.",
-      "fr": "Un retrait à partir du tour {round} conserve toutes les saisies des tours que le pilote a volés.",
-      "it": "Il ritiro dal turno {round} conserva ogni inserimento dei turni volati dal pilota."
     }
   },
   "scoreRetireBody": "{pilot} est retiré à partir de la manche {round}. Ses vols non notés à partir de là ne sont pas manquants, et la saisie des scores est fermée pour lui.",
@@ -14711,5 +14675,21 @@
   "scoreLockCoverageChanged": "Ce que cela couvre a changé pendant que la boîte de dialogue était ouverte. Les chiffres ci-dessus sont à jour ; vérifiez-les et confirmez à nouveau.",
   "@scoreLockCoverageChanged": {
     "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
+  },
+  "cardsScoresNotPrintedLead": "{count, plural, =1{Scores non imprimés pour la manche {rounds}.} other{Scores non imprimés pour les manches {rounds}.}}",
+  "@cardsScoresNotPrintedLead": {
+    "description": "Lead of the banner above Pre-fill cards when the score of a re-flown round is left blank. rounds is the list of round numbers, for example 1, 3.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "cardsScoresNotPrintedText": "Un re-vol compte dans cette manche et il n'a pas été possible de confirmer quel vol compte (les résultats sont en cours de recalcul ou n'ont pas pu être lus). Rouvrez le rapport dans un instant ; les cartes vierges ne sont pas concernées.",
+  "@cardsScoresNotPrintedText": {
+    "description": "Text of the banner above Pre-fill cards when the score of a re-flown round is left blank."
   }
 }

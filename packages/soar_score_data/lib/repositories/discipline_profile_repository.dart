@@ -28,6 +28,10 @@ class DisciplineProfileRepository extends DriftRepository
   }
 
   @override
+  Future<core.DisciplineProfile?> findHeadById(core.Id id) =>
+      _profiles.find(id);
+
+  @override
   Future<List<core.DisciplineProfileWithRules>> listPublished() async {
     final profiles = [
       for (final profile in await _profiles.all(orderBy: 'type, version, id'))
@@ -36,7 +40,10 @@ class DisciplineProfileRepository extends DriftRepository
     return [for (final profile in profiles) await _withRules(profile)];
   }
 
-  /// Installs [profile] unless its row exists. Writes the profile and its
+  /// Installs [profile] when its row is not stored, and adds its missing
+  /// child rows even when the row already exists, so an installation that
+  /// seeded an earlier version of the shipped data gains rows shipped later.
+  /// Returns whether the profile row was added. Writes the profile and its
   /// child rows in one transaction, unless the caller is already in one
   /// ([atomic] false).
   @override
@@ -46,7 +53,6 @@ class DisciplineProfileRepository extends DriftRepository
   }) {
     Future<bool> install() async {
       final head = profile.profile;
-      if (await _profiles.findJson(head.id) != null) return false;
       final tableId = head.defaultLandingTableId;
       if (tableId != null && await _landingTables.findJson(tableId) == null) {
         throw StateError(
@@ -54,12 +60,12 @@ class DisciplineProfileRepository extends DriftRepository
           'not installed; install the landing tables first.',
         );
       }
-      // Another transaction may have inserted it since the check above: then
-      // its children are its own, and none of ours are written.
+      // The head may already be stored from an earlier version of the
+      // shipped data: the child inserts below top up whatever is missing
+      // without rewriting stored rows.
       final inserted = await _profiles.insertMissingJson([
         _profiles.encode(head),
       ]);
-      if (inserted == 0) return false;
       await _configFields.insertMissingJson([
         for (final row in profile.configFields) _configFields.encode(row),
       ]);
@@ -75,7 +81,7 @@ class DisciplineProfileRepository extends DriftRepository
       await _rules.insertMissingJson([
         for (final row in profile.rules) _rules.encode(row),
       ]);
-      return true;
+      return inserted > 0;
     }
 
     return atomic ? db.transaction(install) : install();

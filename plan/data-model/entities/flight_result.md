@@ -59,3 +59,11 @@ Created or replaced by the calculator whenever its inputs change: a new official
 - Written only by the calculator: the service, or the active administration installation while offline. Other clients receive results read-only
 - Never merged and never part of a conflict. If two sources disagree, the authority recomputes
 - The service recomputes after it receives changed raw scores and does not trust uploaded results
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/results/flight_result.dart`](../../../packages/soar_score_core/lib/models/results/flight_result.dart)
+- [`packages/soar_score_core/lib/repositories/flight_result_repository.dart`](../../../packages/soar_score_core/lib/repositories/flight_result_repository.dart)
+- [`packages/soar_score_core/test/models/results/flight_result_test.dart`](../../../packages/soar_score_core/test/models/results/flight_result_test.dart)
+- [`packages/soar_score_data/lib/repositories/flight_result_repository.dart`](../../../packages/soar_score_data/lib/repositories/flight_result_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/flight_results_table.dart`](../../../packages/soar_score_data/lib/schema/tables/flight_results_table.dart)

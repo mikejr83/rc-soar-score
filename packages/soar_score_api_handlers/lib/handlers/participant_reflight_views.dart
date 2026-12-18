@@ -76,7 +76,7 @@ Map<(int, String), ParticipantRoundIndicator> roundIndicators(
       indicators[(flight.round, flight.pilotId)] =
           ParticipantRoundIndicator.claimed;
     } else if (slot.assignment.assignmentType == AssignmentType.reflight &&
-        flight.selection == F5jSelectionReason.higherScore) {
+        flight.selection == FlightSelectionReason.higherScore) {
       indicators[(flight.round, flight.pilotId)] =
           ParticipantRoundIndicator.improved;
     }
@@ -92,7 +92,7 @@ double? roundScoreOf(
   String pilotId,
 ) {
   for (final flight
-      in calculation.recalculation?.flights ?? const <F5jRoundFlight>[]) {
+      in calculation.recalculation?.flights ?? const <RecalcFlightView>[]) {
     if (flight.round == round && flight.pilotId == pilotId && flight.selected) {
       return flight.group.groupScore;
     }

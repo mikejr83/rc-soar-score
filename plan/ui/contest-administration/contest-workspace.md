@@ -1,6 +1,6 @@
 # RC Soar Score User Interface - Contest Workspace
 
-The contest workspace is the director's landing page after opening a contest. It shows the contest identity, the independent state values from [overview.md](./overview.md), and navigation to configuration, matrix, scoring, reports, publication, and audit/synchronization details.
+The contest workspace is the director's landing page after opening a contest. It shows the contest identity, the independent state values from [contest-state-and-transitions.md](../../architecture-requirements/contest-state-and-transitions.md), and navigation to configuration, matrix, scoring, reports, publication, and audit/synchronization details.
 
 This page is located at the route: `/contest-administration/contests/:id/workspace`.
 

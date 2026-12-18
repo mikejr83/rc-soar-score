@@ -63,6 +63,10 @@ class StubDisciplineProfileRepository implements DisciplineProfileRepository {
   Future<DisciplineProfileWithRules?> findById(Id id) async => _profiles[id];
 
   @override
+  Future<DisciplineProfile?> findHeadById(Id id) async =>
+      _profiles[id]?.profile;
+
+  @override
   Future<List<DisciplineProfileWithRules>> listPublished() async =>
       _profiles.values.toList();
 

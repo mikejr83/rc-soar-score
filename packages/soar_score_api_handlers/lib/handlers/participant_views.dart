@@ -214,19 +214,19 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
   final revision = await repository.contestConfigurationRevisionRepository
       .latestForContest(access.contestId);
   if (revision == null) return null;
-  final disciplineProfile = await repository.disciplineProfileRepository
-      .findById(revision.disciplineProfileId);
-  if (disciplineProfile?.profile.type != DisciplineType.f5j) {
-    // Score entry is F5J only so far, as on the director's route.
-    throw ContestStateError(
-      'discipline_not_supported',
-      'self-scoring is not available for this discipline yet',
-    );
-  }
-  final profile = F5jProfile();
-  final options = profile.options(revision.config.discipline);
-  final allowsRestart =
-      options.motorRestartMode != F5jMotorRestartMode.notAllowed;
+  // Score entry follows the resolved profile, as on the director's route.
+  final profile = await resolveContestProfile(
+    repository,
+    revision,
+    notSupported: (name) =>
+        'self-scoring is not available for this '
+        'discipline yet',
+  );
+  final hints = (profile as DurationScoringProfile).entryFormHints(
+    revision.config.discipline,
+  );
+  final allowsRestart = hints.motorRestartAllowed ?? true;
+  final fractionalSeconds = hints.timeDecimals;
   final table = revision.landingTableId == null
       ? null
       : await repository.landingTableRepository.findById(
@@ -272,7 +272,7 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
         if (field.acceptedInSubmission &&
             field.id != 'cumulative_penalty' &&
             (allowsRestart || field.id != 'motor_restart'))
-          _field(field, fractionalSeconds: options.duration.timeDecimals),
+          _field(field, fractionalSeconds: fractionalSeconds),
     ],
     landingTable: [
       for (final result in table?.results ?? const <LandingResult>[])
@@ -307,7 +307,7 @@ Future<ParticipantScoreDto?> _submittedScore(
   final pilotId = access.participation.id.value;
   final result = slot == null
       ? null
-      : (calculation.recalculation?.flights ?? const <F5jRoundFlight>[])
+      : (calculation.recalculation?.flights ?? const <RecalcFlightView>[])
             .where(
               (f) =>
                   f.round == slot.round.ordinal &&

@@ -83,20 +83,22 @@ soar-score/
 
 ### Applications (`apps/`)
 
-- [`soar_score_contest`](apps/soar_score_contest/): The contest director's command center. Used to configure contests, manage pilots, execute matrix draws, oversee official scoring, handle disputes, and manage offline/online synchronization. Runs on laptops and tablets (Flutter Web / Windows desktop shell).
-- [`soar_score_web`](apps/soar_score_web/): Public web site (Next.js, TypeScript). Product information, documentation and help, support, and the published contest results.
-- [`soar_score_self_score`](apps/soar_score_self_score/): Lightweight, mobile-optimized Flutter web interface designed for pilots and helpers entering flight scores directly from the field.
-- [`soar_score_server`](apps/soar_score_server/): Dart backend server using [Shelf](https://pub.dev/packages/shelf). Validates Auth0 OIDC JWTs, handles REST API endpoints, orchestrates data sync, and serves public contest projections.
+- [`soar_score_contest`](apps/soar_score_contest/README.md): The contest director's command center. Used to configure contests, manage pilots, execute matrix draws, oversee official scoring, handle disputes, and manage offline/online synchronization. Runs on laptops and tablets (Flutter Web / Windows desktop shell).
+- [`soar_score_web`](apps/soar_score_web/README.md): Public web site (Next.js, TypeScript). Product information, documentation and help, support, and the published contest results.
+- [`soar_score_self_score`](apps/soar_score_self_score/README.md): Lightweight, mobile-optimized Flutter web interface designed for pilots and helpers entering flight scores directly from the field.
+- `soar_score_server` (`apps/soar_score_server/`): Dart backend server using [Shelf](https://pub.dev/packages/shelf). Validates Auth0 OIDC JWTs, handles REST API endpoints, orchestrates data sync, and serves public contest projections.
 
 ### Shared Packages (`packages/`)
 
-- [`soar_score_core`](packages/soar_score_core/): **Pure Dart** domain models, scoring rules, matrix generation algorithms, and abstract repository interfaces. Contains zero UI or platform dependencies so rules execute identically on client and server.
-- [`soar_score_data`](packages/soar_score_data/): Repository implementations supporting both local SQLite (offline via Drift ORM / `sqlite3`) and remote PostgreSQL/HTTP storage.
-- [`soar_score_api`](packages/soar_score_api/): Client HTTP library providing strongly-typed DTOs, JSON serialization, and error handling for frontend Flutter apps.
-- [`soar_score_api_handlers`](packages/soar_score_api_handlers/): Composable Shelf routing table and endpoint handlers shared between the standalone server and the local desktop embedded API.
-- [`soar_score_ui`](packages/soar_score_ui/): Shared Flutter widgets, theme tokens, and Material 3 design elements shared across frontend apps.
-- [`soar_score_sync`](packages/soar_score_sync/): Client sync engine providing pull-first synchronization, outbox push, and write-through scheduling.
-- [`soar_score_ui_storage`](packages/soar_score_ui_storage/): Typed, per-account key-value store for UI-only state with SQLite (native) and IndexedDB (web) backends.
+See [`packages/README.md`](packages/README.md) for the shared package overview.
+
+- [`soar_score_core`](packages/soar_score_core/README.md): **Pure Dart** domain models, scoring rules, matrix generation algorithms, and abstract repository interfaces. Contains zero UI or platform dependencies so rules execute identically on client and server.
+- `soar_score_data` (`packages/soar_score_data/`): Repository implementations supporting both local SQLite (offline via Drift ORM / `sqlite3`) and remote PostgreSQL/HTTP storage.
+- [`soar_score_api`](packages/soar_score_api/README.md): Client HTTP library providing strongly-typed DTOs, JSON serialization, and error handling for frontend Flutter apps.
+- [`soar_score_api_handlers`](packages/soar_score_api_handlers/README.md): Composable Shelf routing table and endpoint handlers shared between the standalone server and the local desktop embedded API.
+- [`soar_score_ui`](packages/soar_score_ui/README.md): Shared Flutter widgets, theme tokens, and Material 3 design elements shared across frontend apps.
+- [`soar_score_sync`](packages/soar_score_sync/README.md): Client sync engine providing pull-first synchronization, outbox push, and write-through scheduling.
+- `soar_score_ui_storage` (`packages/soar_score_ui_storage/`): Typed, per-account key-value store for UI-only state with SQLite (native) and IndexedDB (web) backends.
 
 ### Layer Diagram
 
@@ -141,6 +143,9 @@ The repository contains extensive business and architectural documentation under
   - [Participant Scoring UI](plan/ui/participant-scoring/README.md)
   - [Public Portal UI](plan/ui/public-site/README.md)
 - **[Implementation Plan](plan/implementation-plan.md):** Technology choices, roadmap, and delivery milestones.
+- **[Product & Design Context](PRODUCT.md):** Product scope and positioning, paired with [Design Tokens](DESIGN.md).
+- **[Guides & ADRs](docs/README.md):** Developer setup, deployment, architecture notes, and ADRs.
+- **[Scripts](scripts/README.md) & [GliderScore Importer](tools/gs_importer/README.md):** Local test/E2E runners and Windows `.mdb` helper binaries.
 
 ---
 

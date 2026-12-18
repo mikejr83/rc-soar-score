@@ -18,3 +18,10 @@ This document defines participant-requested score reviews and participant retire
 1. A participant retirement action must be an explicit, idempotent mutation authorized for that participant. A pilot may retire themselves, and a helper may retire a pilot on the helper's team. The service must record the actor who retired the pilot. The director may reinstate a retired pilot.
 2. Once accepted, the participant's future and otherwise unsubmitted rounds must be represented as retired/zero according to contest rules, and new submissions and review requests must be rejected.
 3. Existing scores and read access remain available after retirement.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/services/submission_review.dart`](../../packages/soar_score_core/lib/services/submission_review.dart)
+- [`packages/soar_score_core/lib/services/participant_retirement_service.dart`](../../packages/soar_score_core/lib/services/participant_retirement_service.dart)
+- [`packages/soar_score_api_handlers/lib/handlers/participant_retirement_handlers.dart`](../../packages/soar_score_api_handlers/lib/handlers/participant_retirement_handlers.dart)
+- [`apps/soar_score_self_score/lib/pages/pilot_overview_page.dart`](../../apps/soar_score_self_score/lib/pages/pilot_overview_page.dart)

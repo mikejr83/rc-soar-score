@@ -155,6 +155,7 @@ class DemoReFlightSeeder {
         clientMutationId: 'demo/${plan.number}/reflight/$index/$n',
         baseScoreRevision: 0,
         components: DemoFlight.of(
+          discipline: plan.discipline,
           contest: plan.number,
           round: 20 + spec.round,
           index: n,

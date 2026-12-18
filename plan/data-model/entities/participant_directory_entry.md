@@ -55,3 +55,9 @@ Created when a participant chooses to offer details. Updated by the account hold
 - Creation, changes, listing, and deletion are recorded in application logs
 - A director's copy is recorded in application logs only. There are no director audit events for it yet
 - Not synced
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/accounts/participant_directory_entry.dart`](../../../packages/soar_score_core/lib/models/accounts/participant_directory_entry.dart)
+- [`packages/soar_score_core/lib/repositories/participant_directory_entry_repository.dart`](../../../packages/soar_score_core/lib/repositories/participant_directory_entry_repository.dart)
+- [`packages/soar_score_data/lib/repositories/participant_directory_entry_repository.dart`](../../../packages/soar_score_data/lib/repositories/participant_directory_entry_repository.dart)

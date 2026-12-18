@@ -73,3 +73,13 @@ Deleting a contest does not remove its published record. See [contest-state-and-
 A published record is public record and cannot be removed by its owner directly. The owner, or the account closure flow acting for the owner, raises a delist request, and a system administrator approves or denies it. Approval makes the record `Delisted` and removes it from public access. Denial leaves it unchanged. Permanently purging the content of a delisted record is a separate administrator action. Requests are retained as the record of the decision.
 
 Participants do not delist publications. A participant removes their own identifying details from published results through redaction, which is automatic and needs no approval.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/services/publication/publication_service.dart`](../../packages/soar_score_core/lib/services/publication/publication_service.dart)
+- [`packages/soar_score_core/lib/services/publication/publication_projection_builder.dart`](../../packages/soar_score_core/lib/services/publication/publication_projection_builder.dart)
+- [`packages/soar_score_core/lib/services/publication/public_publication_service.dart`](../../packages/soar_score_core/lib/services/publication/public_publication_service.dart)
+- [`packages/soar_score_core/lib/services/publication/delist_request_service.dart`](../../packages/soar_score_core/lib/services/publication/delist_request_service.dart)
+- [`packages/soar_score_api_handlers/lib/handlers/publication_handlers.dart`](../../packages/soar_score_api_handlers/lib/handlers/publication_handlers.dart)
+- [`packages/soar_score_api_handlers/lib/handlers/public_publication_handlers.dart`](../../packages/soar_score_api_handlers/lib/handlers/public_publication_handlers.dart)
+- [`apps/soar_score_web/src/lib/results/publication.ts`](../../apps/soar_score_web/src/lib/results/publication.ts)

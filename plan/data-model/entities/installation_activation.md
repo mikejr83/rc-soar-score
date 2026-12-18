@@ -53,3 +53,11 @@ The first release allows one open row per contest. Supporting several devices ad
 
 - Every activation and every end is recorded as an `InstallationActivation` AuditEvent with the actor, the installation, and the reason
 - Not synced
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/sync/installation_activation.dart`](../../../packages/soar_score_core/lib/models/sync/installation_activation.dart)
+- [`packages/soar_score_core/lib/repositories/installation_activation_repository.dart`](../../../packages/soar_score_core/lib/repositories/installation_activation_repository.dart)
+- [`packages/soar_score_core/test/models/sync/installation_activation_test.dart`](../../../packages/soar_score_core/test/models/sync/installation_activation_test.dart)
+- [`packages/soar_score_data/lib/repositories/installation_activation_repository.dart`](../../../packages/soar_score_data/lib/repositories/installation_activation_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/installation_activations_table.dart`](../../../packages/soar_score_data/lib/schema/tables/installation_activations_table.dart)

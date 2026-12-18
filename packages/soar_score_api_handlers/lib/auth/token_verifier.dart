@@ -20,6 +20,7 @@ class VerifiedToken {
 class TokenRejectedException implements Exception {
   const TokenRejectedException(this.reason);
 
+  /// The reason the token was refused, for the log.
   final String reason;
 
   @override

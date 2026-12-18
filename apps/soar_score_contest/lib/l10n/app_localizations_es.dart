@@ -12,6 +12,208 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get scoreLockMenuScore => 'Bloquear puntuación';
+
+  @override
+  String get scoreUnlockMenuScore => 'Desbloquear puntuación';
+
+  @override
+  String get scoreLockMenuGroup => 'Bloquear grupo';
+
+  @override
+  String get scoreUnlockMenuGroup => 'Desbloquear grupo';
+
+  @override
+  String get scoreLockMenuRound => 'Bloquear ronda';
+
+  @override
+  String get scoreUnlockMenuRound => 'Desbloquear ronda';
+
+  @override
+  String get scoreLockNoteAdmin =>
+      'Administración bloqueada: desbloquéala primero';
+
+  @override
+  String get scoreLockNoteUnsavedRows =>
+      'Guarda o descarta primero las filas sin guardar';
+
+  @override
+  String get scoreLockNoteUnsavedRow =>
+      'Guarda o descarta primero los cambios de esta fila';
+
+  @override
+  String get scoreLockToolbarHint =>
+      'Bloquea este grupo para que nada en él pueda cambiar.';
+
+  @override
+  String scoreLockedScoresChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count puntuaciones bloqueadas',
+      one: '1 puntuación bloqueada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scoreLockTitleScore(String pilot) {
+    return '¿Bloquear la puntuación de $pilot?';
+  }
+
+  @override
+  String scoreUnlockTitleScore(String pilot) {
+    return '¿Desbloquear la puntuación de $pilot?';
+  }
+
+  @override
+  String scoreLockTitleGroup(String group, int round) {
+    return '¿Bloquear el grupo $group de la ronda $round?';
+  }
+
+  @override
+  String scoreUnlockTitleGroup(String group, int round) {
+    return '¿Desbloquear el grupo $group de la ronda $round?';
+  }
+
+  @override
+  String scoreLockTitleRound(int round) {
+    return '¿Bloquear la ronda $round?';
+  }
+
+  @override
+  String scoreUnlockTitleRound(int round) {
+    return '¿Desbloquear la ronda $round?';
+  }
+
+  @override
+  String scoreLockBodyScore(int round, String group) {
+    return 'Hasta que se desbloquee, nadie puede introducir, corregir, mover ni revisar esta puntuación en la ronda $round, grupo $group.';
+  }
+
+  @override
+  String scoreUnlockBodyScore(int round, String group) {
+    return 'Quita el bloqueo propio de esta puntuación en la ronda $round, grupo $group. La entrada también depende del grupo, la ronda y el concurso: si alguno está bloqueado o el concurso está completado, la entrada sigue cerrada.';
+  }
+
+  @override
+  String scoreLockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: 'Bloquea las $scores puntuaciones de este grupo.',
+      one: 'Bloquea la 1 puntuación de este grupo.',
+    );
+    return '$_temp0 Hasta que se desbloquee, nadie puede introducirlas, corregirlas, moverlas ni revisarlas.';
+  }
+
+  @override
+  String scoreUnlockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other:
+          'Quita el bloqueo propio de este grupo sobre sus $scores puntuaciones.',
+      one: 'Quita el bloqueo propio de este grupo sobre su 1 puntuación.',
+    );
+    return '$_temp0 Las puntuaciones bloqueadas por separado siguen bloqueadas, y la entrada sigue dependiendo de la ronda y del concurso.';
+  }
+
+  @override
+  String scoreLockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups grupos',
+      one: '1 grupo',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores puntuaciones',
+      one: '1 puntuación',
+    );
+    return 'Bloquea $_temp0 y $_temp1 de esta ronda. Hasta que se desbloquee, nadie puede introducirlos, corregirlos, moverlos ni revisarlos.';
+  }
+
+  @override
+  String scoreUnlockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups grupos',
+      one: '1 grupo',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores puntuaciones',
+      one: '1 puntuación',
+    );
+    return 'Quita el bloqueo de esta ronda sobre $_temp0 y $_temp1. Los grupos y las puntuaciones bloqueados por separado siguen bloqueados, y la entrada sigue dependiendo del concurso.';
+  }
+
+  @override
+  String scoreLockAlready(String lock) {
+    String _temp0 = intl.Intl.selectLogic(lock, {
+      'lock': 'Ya está bloqueado.',
+      'other': 'Ya está desbloqueado.',
+    });
+    return '$_temp0 No cambia nada.';
+  }
+
+  @override
+  String get scoreLockNoteLabel => 'Nota (opcional)';
+
+  @override
+  String get scoreLockNoteHelp => 'Solo los directores pueden ver esta nota.';
+
+  @override
+  String get scoreLockConfirm => 'Bloquear';
+
+  @override
+  String get scoreUnlockConfirm => 'Desbloquear';
+
+  @override
+  String get scoreLockClose => 'Cerrar';
+
+  @override
+  String get scoreLockRetry => 'Intentar de nuevo';
+
+  @override
+  String get scoreLockStale =>
+      'Esto cambió mientras el diálogo estaba abierto. La página muestra ahora lo guardado; inténtalo de nuevo.';
+
+  @override
+  String get scoreLockFailed => 'No se pudo cambiar el bloqueo.';
+
+  @override
+  String get scoreLockFollowUpFailed =>
+      'Desbloqueado, pero no se pudieron actualizar los resultados. Inténtalo de nuevo para terminar.';
+
+  @override
+  String get scoreLockDoneScore => 'Puntuación bloqueada.';
+
+  @override
+  String get scoreUnlockDoneScore => 'Puntuación desbloqueada.';
+
+  @override
+  String get scoreLockDoneGroup => 'Grupo bloqueada.';
+
+  @override
+  String get scoreUnlockDoneGroup => 'Grupo desbloqueada.';
+
+  @override
+  String get scoreLockDoneRound => 'Ronda bloqueada.';
+
+  @override
+  String get scoreUnlockDoneRound => 'Ronda desbloqueada.';
+
+  @override
+  String get scoreLockCoverageChanged =>
+      'Lo que abarca ha cambiado mientras el diálogo estaba abierto. Las cifras de arriba están actualizadas; compruébalas y confirma de nuevo.';
+
+  @override
   String get aboutHeading => 'Acerca de';
 
   @override
@@ -447,6 +649,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cardsScanToEnter => 'Escanear para introducir puntuaciones';
+
+  @override
+  String cardsScoresNotPrintedLead(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Puntuaciones no impresas para las rondas $rounds.',
+      one: 'Puntuaciones no impresas para la ronda $rounds.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardsScoresNotPrintedText =>
+      'Allí cuenta un re-vuelo y no se pudo confirmar qué vuelo cuenta (los resultados se están recalculando o no se pudieron leer). Vuelva a abrir el informe en un momento; las tarjetas en blanco no se ven afectadas.';
 
   @override
   String get cardsSearchPilots => 'Buscar pilotos';
@@ -2189,7 +2406,27 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get invitationsHelperNeedsTeam =>
+      'Añada a este ayudante a un equipo para enviarle una invitación.';
+
+  @override
+  String get invitationsHelperTeamsOff =>
+      'Active los equipos para invitar a ayudantes.';
+
+  @override
   String get invitationsLinkCopied => 'Enlace copiado.';
+
+  @override
+  String get invitationsLinkStale =>
+      'El enlace de este piloto fue cambiado por otra persona. Recarga la página para ver el actual.';
+
+  @override
+  String get invitationsLinkUnavailable =>
+      'El enlace de este piloto no se puede mostrar ahora. Regéneralo para obtener uno nuevo.';
+
+  @override
+  String get invitationsLinkUncertain =>
+      'El enlace de este piloto puede haberse reemplazado hace un momento. Regenera de nuevo para obtener el actual.';
 
   @override
   String get invitationsLoadFailed =>
@@ -2225,19 +2462,52 @@ class AppLocalizationsEs extends AppLocalizations {
       'Está sin conexión, por lo que no se pueden enviar invitaciones ahora.';
 
   @override
-  String get invitationsHelperNeedsTeam =>
-      'Añada a este ayudante a un equipo para enviarle una invitación.';
-
-  @override
-  String get invitationsHelperTeamsOff =>
-      'Active los equipos para invitar a ayudantes.';
-
-  @override
   String get invitationsOnlyPilots =>
       'Solo los pilotos y los ayudantes reciben invitaciones.';
 
   @override
   String get invitationsOpenCards => 'Abrir tarjetas de piloto';
+
+  @override
+  String get invitationsRegenerateBody =>
+      'El enlace anterior deja de funcionar de inmediato, igual que cualquier código QR o correo que lo contenga, y quien lo use cierra sesión en la autopuntuación. Se crea un enlace nuevo, pero no se envía por correo. Usa «Enviar invitaciones» para enviarlo y vuelve a imprimir la tarjeta del piloto si la imprimiste.';
+
+  @override
+  String get invitationsRegenerateConfirm => 'Regenerar';
+
+  @override
+  String invitationsRegenerateConflictNotLoadedSnack(String name) {
+    return 'El enlace de $name acaba de ser cambiado por otra persona, así que aquí no se reemplazó nada. No se pudo recargar la lista; recarga la página para ver el enlace actual.';
+  }
+
+  @override
+  String invitationsRegenerateConflictSnack(String name) {
+    return 'El enlace de $name acaba de ser cambiado por otra persona, así que aquí no se reemplazó nada. La lista muestra ahora el enlace actual.';
+  }
+
+  @override
+  String get invitationsRegenerateFailedSnack =>
+      'No se pudo regenerar el enlace. El enlace anterior sigue funcionando. Inténtalo de nuevo.';
+
+  @override
+  String invitationsRegenerateTitle(String name) {
+    return '¿Regenerar el enlace de $name?';
+  }
+
+  @override
+  String invitationsRegenerateUncertainSnack(String name) {
+    return 'No llegó respuesta para $name. Puede que el enlace ya se haya reemplazado, así que el anterior quizá no funcione. Elige Regenerar de nuevo para obtener el enlace actual.';
+  }
+
+  @override
+  String invitationsRegeneratedNotLoadedSnack(String name) {
+    return 'Enlace nuevo creado para $name, pero no se pudo recargar la lista. Recarga la página para verlo. El enlace anterior ya no funciona.';
+  }
+
+  @override
+  String invitationsRegeneratedSnack(String name) {
+    return 'Enlace nuevo creado para $name. El enlace anterior ya no funciona. Usa «Enviar invitaciones» para enviar el nuevo.';
+  }
 
   @override
   String get invitationsResultClose => 'Cerrar';
@@ -3824,6 +4094,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get participantActionCopy => 'Copiar URL de invitación';
 
   @override
+  String get participantActionRegenerate => 'Regenerar URL de invitación';
+
+  @override
   String get participantActionRemove => 'Eliminar';
 
   @override
@@ -4242,6 +4515,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get participantsEmpty => 'Aún no hay participantes.';
 
   @override
+  String get participantsEmptyImportHint =>
+      '¿Tiene una lista de pilotos? Impórtela desde un archivo CSV.';
+
+  @override
   String get participantsEmptyText =>
       'Agrega personas que hayas guardado antes o crea una nueva.';
 
@@ -4299,6 +4576,69 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get participantsTitle => 'Participantes';
+
+  @override
+  String get pilotAccountsCheckRest => 'Comprobar el resto';
+
+  @override
+  String get pilotAccountsFindButton => 'Buscar cuentas de pilotos';
+
+  @override
+  String pilotAccountsFoundHeading(int count) {
+    return 'Cuentas de pilotos encontradas: $count';
+  }
+
+  @override
+  String get pilotAccountsFoundHint =>
+      'Al vincular, la cuenta del piloto se conecta con su ficha de piloto. Los datos de su piloto no cambian.';
+
+  @override
+  String pilotAccountsLinkButton(int count) {
+    return 'Vincular $count seleccionados';
+  }
+
+  @override
+  String pilotAccountsLinkFailed(int count) {
+    return 'No se pudo vincular: $count. Puede que ya no figuren en la lista. Puede intentarlo de nuevo.';
+  }
+
+  @override
+  String pilotAccountsLinked(int count) {
+    return 'Vinculados: $count.';
+  }
+
+  @override
+  String get pilotAccountsLinking => 'Vinculando cuentas de pilotos…';
+
+  @override
+  String get pilotAccountsNoneFound =>
+      'Ninguna cuenta de piloto de la lista coincide.';
+
+  @override
+  String pilotAccountsNotChecked(int count) {
+    return 'Aún sin comprobar: $count.';
+  }
+
+  @override
+  String get pilotAccountsOffer =>
+      'Es posible que algunos de estos pilotos ya tengan una cuenta de RC Soar Score. Puede buscarlos en el directorio de pilotos y vincularlos. Solo se encuentran los pilotos que eligieron aparecer en la lista.';
+
+  @override
+  String pilotAccountsRateLimited(int count) {
+    return 'Demasiadas solicitudes por ahora. Pendientes: $count. Inténtelo de nuevo en unos minutos.';
+  }
+
+  @override
+  String get pilotAccountsSearching => 'Buscando en el directorio de pilotos…';
+
+  @override
+  String pilotAccountsSkipped(int count) {
+    return 'Sin buscar: $count (sin correo, número FAI ni ID nacional, o ya vinculados).';
+  }
+
+  @override
+  String get pilotAccountsUnavailable =>
+      'No se pudo acceder al directorio de pilotos. Inténtelo de nuevo más tarde.';
 
   @override
   String get pilotCardsCancel => 'Cancelar';
@@ -4532,6 +4872,85 @@ class AppLocalizationsEs extends AppLocalizations {
       one: '1 piloto no tiene un país reconocido.',
     );
     return '$_temp0';
+  }
+
+  @override
+  String pilotImportCsvBadEmails(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Los correos de las filas $rows no son válidos y se dejaron en blanco.',
+      one: 'El correo de la fila $rows no es válido y se dejó en blanco.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pilotImportCsvButton => 'Importar pilotos desde CSV…';
+
+  @override
+  String pilotImportCsvDuplicateOfRow(int row) {
+    return 'Parece el piloto de la fila $row.';
+  }
+
+  @override
+  String get pilotImportCsvEmpty =>
+      'El archivo está vacío. Añada una fila de encabezado y un piloto por fila.';
+
+  @override
+  String get pilotImportCsvIntro =>
+      'Elija un archivo CSV con un piloto por fila. El archivo se lee aquí y usted revisa los pilotos antes de guardar nada.';
+
+  @override
+  String get pilotImportCsvLinkFailed => 'No se pudo abrir el enlace.';
+
+  @override
+  String get pilotImportCsvMaybeHint =>
+      'Vincular añade al participante elegido los datos que faltan del archivo. Los nombres y los números de registro nunca se sobrescriben.';
+
+  @override
+  String pilotImportCsvMissingColumn(String columns) {
+    return 'Falta en la fila de encabezado: $columns.';
+  }
+
+  @override
+  String get pilotImportCsvSchemaLink => 'Cómo dar formato al archivo';
+
+  @override
+  String pilotImportCsvSkippedRows(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Las filas $rows no tienen nombre o apellido y se omitieron.',
+      one: 'La fila $rows no tiene nombre o apellido y se omitió.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pilotImportCsvTemplateLink => 'Descargar la plantilla';
+
+  @override
+  String get pilotImportCsvTitle => 'Importar pilotos desde CSV';
+
+  @override
+  String pilotImportCsvTooLarge(int kb) {
+    return 'El archivo supera los $kb KB. Divida el archivo e importe las partes.';
+  }
+
+  @override
+  String pilotImportCsvTooManyRows(int count, int max) {
+    return 'El archivo tiene $count pilotos, pero una importación admite como máximo $max. Divida el archivo e importe las partes.';
+  }
+
+  @override
+  String get pilotImportCsvUnreadable =>
+      'No se pudo leer el archivo como texto UTF-8. Guárdelo como CSV (UTF-8) e inténtelo de nuevo.';
+
+  @override
+  String pilotImportCsvUnusedColumns(String columns) {
+    return 'Columnas no utilizadas: $columns.';
   }
 
   @override
@@ -6944,6 +7363,14 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String scoreRetireBody(String pilot, int round) {
+    return '$pilot se retira desde la ronda $round en adelante. Sus vuelos sin puntuar desde entonces no faltan y la entrada de puntuaciones está cerrada para ellos.';
+  }
+
+  @override
+  String get scoreRetireButton => 'Retirar piloto';
+
+  @override
   String scoreRetireChoiceHeading(int round) {
     return 'Retirar desde la ronda $round:';
   }
@@ -6952,33 +7379,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String scoreRetireInstead(int round) {
     return 'Retirar desde la ronda $round en su lugar';
   }
-
-  @override
-  String scoreRetireStranded(String pilot, int round) {
-    return '$pilot ya tiene entradas desde la ronda $round, así que se retiraría antes de ellas:';
-  }
-
-  @override
-  String scoreRetireStrandedEntry(int round, int group, String state) {
-    String _temp0 = intl.Intl.selectLogic(state, {
-      'waiting': 'esperando su decisión',
-      'other': 'oficial',
-    });
-    return 'Ronda $round, grupo $group: $_temp0';
-  }
-
-  @override
-  String scoreRetireStrandedHint(int round) {
-    return 'Retirar desde la ronda $round conserva todas las entradas de rondas que el piloto voló.';
-  }
-
-  @override
-  String scoreRetireBody(String pilot, int round) {
-    return '$pilot se retira desde la ronda $round en adelante. Sus vuelos sin puntuar desde entonces no faltan y la entrada de puntuaciones está cerrada para ellos.';
-  }
-
-  @override
-  String get scoreRetireButton => 'Retirar piloto';
 
   @override
   String scoreRetireKeptScores(int count, int round) {
@@ -6998,6 +7398,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scoreRetireNoChanges => 'No hay cambios en el número de rondas.';
+
+  @override
+  String scoreRetireStranded(String pilot, int round) {
+    return '$pilot ya tiene entradas desde la ronda $round, así que se retiraría antes de ellas:';
+  }
+
+  @override
+  String scoreRetireStrandedEntry(int round, int group, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'waiting': 'esperando su decisión',
+      'other': 'oficial',
+    });
+    return 'Ronda $round, grupo $group: $_temp0';
+  }
+
+  @override
+  String scoreRetireStrandedHint(int round) {
+    return 'Retirar desde la ronda $round conserva todas las entradas de rondas que el piloto voló.';
+  }
 
   @override
   String scoreRetireTitle(String pilot) {
@@ -7769,13 +8188,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get standingsKeyNoScore => '— = sin puntuación';
 
   @override
-  String get standingsKeyRetired =>
-      'R = retirado: cuenta como 0, no se espera vuelo';
-
-  @override
-  String get standingsRetiredSemantic => 'retirado, cuenta como 0';
-
-  @override
   String standingsKeyPartial(int round, String partial) {
     return 'R$round parcial: $partial';
   }
@@ -7789,6 +8201,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get standingsKeyRaw => 'Bruta = total más rondas descartadas';
+
+  @override
+  String get standingsKeyRetired =>
+      'R = retirado: cuenta como 0, no se espera vuelo';
 
   @override
   String get standingsKeyRoundsNone => 'Sin rondas';
@@ -7866,6 +8282,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get standingsRawHelp =>
       'Total más las rondas descartadas. No es la puntuación de cada ronda.';
+
+  @override
+  String get standingsRetiredSemantic => 'retirado, cuenta como 0';
 
   @override
   String get standingsReviewChip => 'Revisión';
@@ -10389,408 +10808,4 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Sugerencia descartada. Volverá si pasan otras 48 horas sin puntuaciones.';
-
-  @override
-  String get participantActionRegenerate => 'Regenerar URL de invitación';
-
-  @override
-  String invitationsRegenerateTitle(String name) {
-    return '¿Regenerar el enlace de $name?';
-  }
-
-  @override
-  String get invitationsRegenerateBody =>
-      'El enlace anterior deja de funcionar de inmediato, igual que cualquier código QR o correo que lo contenga, y quien lo use cierra sesión en la autopuntuación. Se crea un enlace nuevo, pero no se envía por correo. Usa «Enviar invitaciones» para enviarlo y vuelve a imprimir la tarjeta del piloto si la imprimiste.';
-
-  @override
-  String get invitationsRegenerateConfirm => 'Regenerar';
-
-  @override
-  String invitationsRegeneratedSnack(String name) {
-    return 'Enlace nuevo creado para $name. El enlace anterior ya no funciona. Usa «Enviar invitaciones» para enviar el nuevo.';
-  }
-
-  @override
-  String invitationsRegeneratedNotLoadedSnack(String name) {
-    return 'Enlace nuevo creado para $name, pero no se pudo recargar la lista. Recarga la página para verlo. El enlace anterior ya no funciona.';
-  }
-
-  @override
-  String get invitationsRegenerateFailedSnack =>
-      'No se pudo regenerar el enlace. El enlace anterior sigue funcionando. Inténtalo de nuevo.';
-
-  @override
-  String invitationsRegenerateUncertainSnack(String name) {
-    return 'No llegó respuesta para $name. Puede que el enlace ya se haya reemplazado, así que el anterior quizá no funcione. Elige Regenerar de nuevo para obtener el enlace actual.';
-  }
-
-  @override
-  String get invitationsLinkUncertain =>
-      'El enlace de este piloto puede haberse reemplazado hace un momento. Regenera de nuevo para obtener el actual.';
-
-  @override
-  String get invitationsLinkUnavailable =>
-      'El enlace de este piloto no se puede mostrar ahora. Regéneralo para obtener uno nuevo.';
-
-  @override
-  String invitationsRegenerateConflictSnack(String name) {
-    return 'El enlace de $name acaba de ser cambiado por otra persona, así que aquí no se reemplazó nada. La lista muestra ahora el enlace actual.';
-  }
-
-  @override
-  String invitationsRegenerateConflictNotLoadedSnack(String name) {
-    return 'El enlace de $name acaba de ser cambiado por otra persona, así que aquí no se reemplazó nada. No se pudo recargar la lista; recarga la página para ver el enlace actual.';
-  }
-
-  @override
-  String get invitationsLinkStale =>
-      'El enlace de este piloto fue cambiado por otra persona. Recarga la página para ver el actual.';
-
-  @override
-  String get pilotImportCsvButton => 'Importar pilotos desde CSV…';
-
-  @override
-  String get pilotImportCsvTitle => 'Importar pilotos desde CSV';
-
-  @override
-  String get pilotImportCsvIntro =>
-      'Elija un archivo CSV con un piloto por fila. El archivo se lee aquí y usted revisa los pilotos antes de guardar nada.';
-
-  @override
-  String get pilotImportCsvSchemaLink => 'Cómo dar formato al archivo';
-
-  @override
-  String get pilotImportCsvTemplateLink => 'Descargar la plantilla';
-
-  @override
-  String get pilotImportCsvLinkFailed => 'No se pudo abrir el enlace.';
-
-  @override
-  String get pilotImportCsvMaybeHint =>
-      'Vincular añade al participante elegido los datos que faltan del archivo. Los nombres y los números de registro nunca se sobrescriben.';
-
-  @override
-  String pilotImportCsvDuplicateOfRow(int row) {
-    return 'Parece el piloto de la fila $row.';
-  }
-
-  @override
-  String pilotImportCsvSkippedRows(int count, String rows) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Las filas $rows no tienen nombre o apellido y se omitieron.',
-      one: 'La fila $rows no tiene nombre o apellido y se omitió.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String pilotImportCsvBadEmails(int count, String rows) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'Los correos de las filas $rows no son válidos y se dejaron en blanco.',
-      one: 'El correo de la fila $rows no es válido y se dejó en blanco.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String pilotImportCsvUnusedColumns(String columns) {
-    return 'Columnas no utilizadas: $columns.';
-  }
-
-  @override
-  String get pilotImportCsvEmpty =>
-      'El archivo está vacío. Añada una fila de encabezado y un piloto por fila.';
-
-  @override
-  String pilotImportCsvMissingColumn(String columns) {
-    return 'Falta en la fila de encabezado: $columns.';
-  }
-
-  @override
-  String pilotImportCsvTooManyRows(int count, int max) {
-    return 'El archivo tiene $count pilotos, pero una importación admite como máximo $max. Divida el archivo e importe las partes.';
-  }
-
-  @override
-  String pilotImportCsvTooLarge(int kb) {
-    return 'El archivo supera los $kb KB. Divida el archivo e importe las partes.';
-  }
-
-  @override
-  String get pilotImportCsvUnreadable =>
-      'No se pudo leer el archivo como texto UTF-8. Guárdelo como CSV (UTF-8) e inténtelo de nuevo.';
-
-  @override
-  String get participantsEmptyImportHint =>
-      '¿Tiene una lista de pilotos? Impórtela desde un archivo CSV.';
-
-  @override
-  String get pilotAccountsOffer =>
-      'Es posible que algunos de estos pilotos ya tengan una cuenta de RC Soar Score. Puede buscarlos en el directorio de pilotos y vincularlos. Solo se encuentran los pilotos que eligieron aparecer en la lista.';
-
-  @override
-  String get pilotAccountsFindButton => 'Buscar cuentas de pilotos';
-
-  @override
-  String get pilotAccountsSearching => 'Buscando en el directorio de pilotos…';
-
-  @override
-  String get pilotAccountsLinking => 'Vinculando cuentas de pilotos…';
-
-  @override
-  String get pilotAccountsNoneFound =>
-      'Ninguna cuenta de piloto de la lista coincide.';
-
-  @override
-  String pilotAccountsFoundHeading(int count) {
-    return 'Cuentas de pilotos encontradas: $count';
-  }
-
-  @override
-  String get pilotAccountsFoundHint =>
-      'Al vincular, la cuenta del piloto se conecta con su ficha de piloto. Los datos de su piloto no cambian.';
-
-  @override
-  String pilotAccountsLinkButton(int count) {
-    return 'Vincular $count seleccionados';
-  }
-
-  @override
-  String pilotAccountsLinked(int count) {
-    return 'Vinculados: $count.';
-  }
-
-  @override
-  String pilotAccountsLinkFailed(int count) {
-    return 'No se pudo vincular: $count. Puede que ya no figuren en la lista. Puede intentarlo de nuevo.';
-  }
-
-  @override
-  String pilotAccountsRateLimited(int count) {
-    return 'Demasiadas solicitudes por ahora. Pendientes: $count. Inténtelo de nuevo en unos minutos.';
-  }
-
-  @override
-  String pilotAccountsNotChecked(int count) {
-    return 'Aún sin comprobar: $count.';
-  }
-
-  @override
-  String get pilotAccountsCheckRest => 'Comprobar el resto';
-
-  @override
-  String pilotAccountsSkipped(int count) {
-    return 'Sin buscar: $count (sin correo, número FAI ni ID nacional, o ya vinculados).';
-  }
-
-  @override
-  String get pilotAccountsUnavailable =>
-      'No se pudo acceder al directorio de pilotos. Inténtelo de nuevo más tarde.';
-
-  @override
-  String get scoreLockMenuScore => 'Bloquear puntuación';
-
-  @override
-  String get scoreUnlockMenuScore => 'Desbloquear puntuación';
-
-  @override
-  String get scoreLockMenuGroup => 'Bloquear grupo';
-
-  @override
-  String get scoreUnlockMenuGroup => 'Desbloquear grupo';
-
-  @override
-  String get scoreLockMenuRound => 'Bloquear ronda';
-
-  @override
-  String get scoreUnlockMenuRound => 'Desbloquear ronda';
-
-  @override
-  String get scoreLockNoteAdmin =>
-      'Administración bloqueada: desbloquéala primero';
-
-  @override
-  String get scoreLockNoteUnsavedRows =>
-      'Guarda o descarta primero las filas sin guardar';
-
-  @override
-  String get scoreLockNoteUnsavedRow =>
-      'Guarda o descarta primero los cambios de esta fila';
-
-  @override
-  String get scoreLockToolbarHint =>
-      'Bloquea este grupo para que nada en él pueda cambiar.';
-
-  @override
-  String scoreLockedScoresChip(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count puntuaciones bloqueadas',
-      one: '1 puntuación bloqueada',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String scoreLockTitleScore(String pilot) {
-    return '¿Bloquear la puntuación de $pilot?';
-  }
-
-  @override
-  String scoreUnlockTitleScore(String pilot) {
-    return '¿Desbloquear la puntuación de $pilot?';
-  }
-
-  @override
-  String scoreLockTitleGroup(String group, int round) {
-    return '¿Bloquear el grupo $group de la ronda $round?';
-  }
-
-  @override
-  String scoreUnlockTitleGroup(String group, int round) {
-    return '¿Desbloquear el grupo $group de la ronda $round?';
-  }
-
-  @override
-  String scoreLockTitleRound(int round) {
-    return '¿Bloquear la ronda $round?';
-  }
-
-  @override
-  String scoreUnlockTitleRound(int round) {
-    return '¿Desbloquear la ronda $round?';
-  }
-
-  @override
-  String scoreLockBodyScore(int round, String group) {
-    return 'Hasta que se desbloquee, nadie puede introducir, corregir, mover ni revisar esta puntuación en la ronda $round, grupo $group.';
-  }
-
-  @override
-  String scoreUnlockBodyScore(int round, String group) {
-    return 'Quita el bloqueo propio de esta puntuación en la ronda $round, grupo $group. La entrada también depende del grupo, la ronda y el concurso: si alguno está bloqueado o el concurso está completado, la entrada sigue cerrada.';
-  }
-
-  @override
-  String scoreLockBodyGroup(int scores) {
-    String _temp0 = intl.Intl.pluralLogic(
-      scores,
-      locale: localeName,
-      other: 'Bloquea las $scores puntuaciones de este grupo.',
-      one: 'Bloquea la 1 puntuación de este grupo.',
-    );
-    return '$_temp0 Hasta que se desbloquee, nadie puede introducirlas, corregirlas, moverlas ni revisarlas.';
-  }
-
-  @override
-  String scoreUnlockBodyGroup(int scores) {
-    String _temp0 = intl.Intl.pluralLogic(
-      scores,
-      locale: localeName,
-      other:
-          'Quita el bloqueo propio de este grupo sobre sus $scores puntuaciones.',
-      one: 'Quita el bloqueo propio de este grupo sobre su 1 puntuación.',
-    );
-    return '$_temp0 Las puntuaciones bloqueadas por separado siguen bloqueadas, y la entrada sigue dependiendo de la ronda y del concurso.';
-  }
-
-  @override
-  String scoreLockBodyRound(int groups, int scores) {
-    String _temp0 = intl.Intl.pluralLogic(
-      groups,
-      locale: localeName,
-      other: '$groups grupos',
-      one: '1 grupo',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      scores,
-      locale: localeName,
-      other: '$scores puntuaciones',
-      one: '1 puntuación',
-    );
-    return 'Bloquea $_temp0 y $_temp1 de esta ronda. Hasta que se desbloquee, nadie puede introducirlos, corregirlos, moverlos ni revisarlos.';
-  }
-
-  @override
-  String scoreUnlockBodyRound(int groups, int scores) {
-    String _temp0 = intl.Intl.pluralLogic(
-      groups,
-      locale: localeName,
-      other: '$groups grupos',
-      one: '1 grupo',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      scores,
-      locale: localeName,
-      other: '$scores puntuaciones',
-      one: '1 puntuación',
-    );
-    return 'Quita el bloqueo de esta ronda sobre $_temp0 y $_temp1. Los grupos y las puntuaciones bloqueados por separado siguen bloqueados, y la entrada sigue dependiendo del concurso.';
-  }
-
-  @override
-  String scoreLockAlready(String lock) {
-    String _temp0 = intl.Intl.selectLogic(lock, {
-      'lock': 'Ya está bloqueado.',
-      'other': 'Ya está desbloqueado.',
-    });
-    return '$_temp0 No cambia nada.';
-  }
-
-  @override
-  String get scoreLockNoteLabel => 'Nota (opcional)';
-
-  @override
-  String get scoreLockNoteHelp => 'Solo los directores pueden ver esta nota.';
-
-  @override
-  String get scoreLockConfirm => 'Bloquear';
-
-  @override
-  String get scoreUnlockConfirm => 'Desbloquear';
-
-  @override
-  String get scoreLockClose => 'Cerrar';
-
-  @override
-  String get scoreLockRetry => 'Intentar de nuevo';
-
-  @override
-  String get scoreLockStale =>
-      'Esto cambió mientras el diálogo estaba abierto. La página muestra ahora lo guardado; inténtalo de nuevo.';
-
-  @override
-  String get scoreLockFailed => 'No se pudo cambiar el bloqueo.';
-
-  @override
-  String get scoreLockFollowUpFailed =>
-      'Desbloqueado, pero no se pudieron actualizar los resultados. Inténtalo de nuevo para terminar.';
-
-  @override
-  String get scoreLockDoneScore => 'Puntuación bloqueada.';
-
-  @override
-  String get scoreUnlockDoneScore => 'Puntuación desbloqueada.';
-
-  @override
-  String get scoreLockDoneGroup => 'Grupo bloqueada.';
-
-  @override
-  String get scoreUnlockDoneGroup => 'Grupo desbloqueada.';
-
-  @override
-  String get scoreLockDoneRound => 'Ronda bloqueada.';
-
-  @override
-  String get scoreUnlockDoneRound => 'Ronda desbloqueada.';
-
-  @override
-  String get scoreLockCoverageChanged =>
-      'Lo que abarca ha cambiado mientras el diálogo estaba abierto. Las cifras de arriba están actualizadas; compruébalas y confirma de nuevo.';
 }

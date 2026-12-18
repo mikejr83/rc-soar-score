@@ -47,7 +47,7 @@ this page is the checklist around it.
 4. **Publishing starts three workflows**, nothing else is manual:
    - **Deploy** checks the tag, deploys the API to Fly (and smoke-tests it),
      then the public site and both web apps ([Deploying](deploying.md)).
-   - **Release Windows alpha** builds the Windows zip and attaches it to the
+   - **Release Windows Package** builds the Windows zip and attaches it to the
      release a few minutes later.
    - **Release notes** writes the release notes (below).
 5. **Watch Actions** until all three are green, and wait for the zip to appear
@@ -116,7 +116,14 @@ next `-alpha.N`.
 
 ## Windows distribution
 
-The Windows app ships as a zip attached to the release. Installer and signing
-choices are in #221 and a Microsoft Store listing in #225; neither is part of
-this process yet. When one is added, its build joins the Windows workflow and
-its upload step goes into the checklist above.
+The Windows app ships as a zip attached to the release. Installer and signing choices are in #221.
+
+The same workflow run also builds the Microsoft Store package (#225) and keeps it as the workflow artifact `soar-score-contest-store-<version>`. It is unsigned, so it cannot be installed by double-clicking; the Store signs it. Download it from the run and upload it to Partner Center by hand.
+
+### Store package version
+
+The Store requires a first part above 0, a fourth part of 0, and a higher version for every submission. The Windows workflow therefore computes `(major + 1).minor.<run number>.0`: tag `v0.1.0-alpha.9` built by run 57 is `1.1.57.0`. The patch number and pre-release suffix are dropped, and the version shown inside the app is unchanged.
+
+- Pass it as `dart run msix:create --version <version>`. Without it a local package is versioned from `pubspec.yaml`, which the Store rejects below 1.0.0.
+- A later build of an older minor version gets a lower package version than a newer minor, so the Store will not deliver it over one.
+- Renaming the workflow file, or recreating the workflow, restarts its run number; changing its display name does not. Do not restart it after the first Store submission without changing this rule.

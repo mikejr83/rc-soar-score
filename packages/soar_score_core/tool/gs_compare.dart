@@ -79,6 +79,7 @@ void main(List<String> args) {
       }
       final result = const GliderScoreRestoreComparison().check(
         plan.flights,
+        profile: F5jProfile(),
         overrides: plan.contest.config?.discipline ?? const {},
         landingPoints: _landingPoints(plan.landing),
       );

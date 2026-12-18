@@ -51,3 +51,10 @@
 
 - Mutation through revision-based optimistic concurrency
 - Contest data: synchronizes through the contest stream
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/teams/contest_model_link.dart`](../../../packages/soar_score_core/lib/models/teams/contest_model_link.dart)
+- [`packages/soar_score_core/lib/repositories/contest_model_link_repository.dart`](../../../packages/soar_score_core/lib/repositories/contest_model_link_repository.dart)
+- [`packages/soar_score_data/lib/repositories/contest_model_link_repository.dart`](../../../packages/soar_score_data/lib/repositories/contest_model_link_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/contest_model_links_table.dart`](../../../packages/soar_score_data/lib/schema/tables/contest_model_links_table.dart)

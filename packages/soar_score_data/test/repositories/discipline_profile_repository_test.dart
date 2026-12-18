@@ -78,6 +78,30 @@ void _tests(Backend backend) {
       expect(await repo.findById(f5j.profile.id), f5j);
     });
 
+    test(
+      'installing a shipped profile tops up the children of an earlier install',
+      () async {
+        await installTables();
+        // The profile shipped earlier without the cumulative_penalty score
+        // field; the current shipped data adds it.
+        final previous = core.DisciplineProfileWithRules(
+          profile: f5j.profile,
+          configFields: f5j.configFields,
+          validations: f5j.validations,
+          formulas: f5j.formulas,
+          rules: f5j.rules,
+          scoreFields: [
+            for (final field in f5j.scoreFields)
+              if (field.fieldKey != 'cumulative_penalty') field,
+          ],
+        );
+
+        expect(await repo.installSystemProfile(previous), isTrue);
+        expect(await repo.installSystemProfile(f5j), isFalse);
+        expect(await repo.findById(f5j.profile.id), f5j);
+      },
+    );
+
     test('fails clearly, storing nothing, without the landing table', () async {
       await expectLater(
         repo.installSystemProfile(f5j),

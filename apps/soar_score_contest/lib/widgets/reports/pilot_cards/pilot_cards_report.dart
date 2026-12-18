@@ -136,12 +136,20 @@ class PilotCardsReport extends DataReportDefinition<PilotCardsData> {
     } on Object {
       invitations = const PilotInvitations(loadFailed: true);
     }
+    final counted = await PilotCardsData.loadCounted(
+      request.client,
+      request.contestId,
+      page,
+    );
     return ReportLoaded(
       PilotCardsData.of(
         page: page.base,
         scores: page.scores,
         landings: page.landings,
         settings: page.settings,
+        reFlights: page.reFlights,
+        counted: counted.flights,
+        staleRounds: counted.staleRounds,
         invitations: PilotInvitationSession(
           source: invitationSource,
           client: request.publicationClient,
@@ -214,7 +222,7 @@ class PilotCardsReport extends DataReportDefinition<PilotCardsData> {
     var anyUnofficial = false;
     if (prefill) {
       for (final pilot in selected) {
-        for (final row in data.rowsOf(pilot.participationId)) {
+        for (final row in data.rowsOf(pilot.participationId, prefill: true)) {
           final score = row.score;
           if (score != null && rounds.contains(row.round)) {
             through = through == null || row.round > through
@@ -246,7 +254,10 @@ class PilotCardsReport extends DataReportDefinition<PilotCardsData> {
             insets: geometry.insetsOf(index),
             pilot: selected[n],
             rows: [
-              for (final row in data.rowsOf(selected[n].participationId))
+              for (final row in data.rowsOf(
+                selected[n].participationId,
+                prefill: prefill,
+              ))
                 if (rounds.contains(row.round)) row,
             ],
             columns: columns,
@@ -287,13 +298,22 @@ class PilotCardsReport extends DataReportDefinition<PilotCardsData> {
       title: 'Pilot Scoring Cards - ${facts.contest.name}',
       subtitle: contestLine,
       pages: pages.isEmpty ? const [SizedBox.shrink()] : pages,
-      banners: invitationBanners(
-        l10n: context.l10n,
-        session: session,
-        selected: invitable,
-        missing: missing,
-        online: context.online,
-      ),
+      banners: [
+        ...unavailableScoreBanners(
+          l10n: context.l10n,
+          data: data,
+          participations: [for (final pilot in selected) pilot.participationId],
+          rounds: rounds,
+          prefill: prefill,
+        ),
+        ...invitationBanners(
+          l10n: context.l10n,
+          session: session,
+          selected: invitable,
+          missing: missing,
+          online: context.online,
+        ),
+      ],
       beforePrint: (buildContext) async {
         // Sent but not loaded back: the cards lack codes the invitations
         // already have. Printing now would offer to send them again.

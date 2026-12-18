@@ -59,3 +59,11 @@
 - Redaction records an AuditEvent tied to the publication (`publication_id`), identifying the row by `pilot_key`. The event never contains the redacted details
 - Creation and refresh happen as part of publishing and are covered by the projection's own revision history
 - Not synced
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/publication/publication_participant.dart`](../../../packages/soar_score_core/lib/models/publication/publication_participant.dart)
+- [`packages/soar_score_core/lib/repositories/publication_participant_repository.dart`](../../../packages/soar_score_core/lib/repositories/publication_participant_repository.dart)
+- [`packages/soar_score_core/test/models/publication/publication_participant_test.dart`](../../../packages/soar_score_core/test/models/publication/publication_participant_test.dart)
+- [`packages/soar_score_data/lib/repositories/publication_participant_repository.dart`](../../../packages/soar_score_data/lib/repositories/publication_participant_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/publication_participants_table.dart`](../../../packages/soar_score_data/lib/schema/tables/publication_participants_table.dart)

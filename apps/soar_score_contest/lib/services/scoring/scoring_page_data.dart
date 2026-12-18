@@ -73,10 +73,23 @@ class ScoringPageData {
     this.claimants = const {},
   }) : settings = ScoreEntrySettings.fromDiscipline(
          base.configuration?.config.discipline,
+         disciplineType: _disciplineTypeOf(base.configuration),
        ),
        _slots = {
          for (final slot in scores.slots) slot.placeholder.assignmentId: slot,
        };
+
+  /// The discipline the saved configuration belongs to, from its stored
+  /// profile id; F5J when none is saved or it is not a system profile.
+  static DisciplineType _disciplineTypeOf(
+    ContestConfigurationRevision? configuration,
+  ) {
+    final id = configuration?.disciplineProfileId;
+    for (final profile in SystemDisciplineProfiles.all) {
+      if (profile.profile.id == id) return profile.profile.type;
+    }
+    return DisciplineType.f5j;
+  }
 
   /// Loads the contest, the matrix, the scores and the landing table.
   static Future<ScoringPageData> load(ApiClient client, Id id) async {

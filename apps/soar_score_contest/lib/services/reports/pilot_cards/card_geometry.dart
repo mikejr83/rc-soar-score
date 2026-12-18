@@ -4,6 +4,7 @@ import '../viewer/page_setup.dart';
 /// printed size.
 const double pxPerMm = 96 / 25.4;
 
+/// Millimetres to logical pixels, through [pxPerMm].
 double mmToPx(double mm) => mm * pxPerMm;
 
 /// Points to logical pixels.
@@ -125,6 +126,8 @@ class CardGeometry {
   }
 }
 
+/// The millimetre insets [CardGeometry.insetsOf] gives one card: only the
+/// sides where it meets a cut line.
 class CardInsets {
   const CardInsets({
     required this.top,

@@ -3,8 +3,9 @@ import 'package:equatable/equatable.dart';
 import '../standings/team_entry.dart';
 
 /// One pilot's entered flight in a round, as the official score holds it.
-class F5jFlightEntry extends Equatable {
-  F5jFlightEntry({
+class FlightEntry extends Equatable {
+  /// Builds one entered flight; [components] are kept as given.
+  FlightEntry({
     required this.pilotId,
     required Map<String, Object?> components,
     this.landingBonus = 0,
@@ -15,9 +16,10 @@ class F5jFlightEntry extends Equatable {
     this.claimed = false,
   }) : components = Map.unmodifiable(components);
 
+  /// The id of the pilot.
   final String pilotId;
 
-  /// The official score components, keyed like the F5J profile.
+  /// The official score components, keyed like the profile's fields.
   final Map<String, Object?> components;
 
   /// The landing bonus, already resolved to points from the landing table.
@@ -26,6 +28,8 @@ class F5jFlightEntry extends Equatable {
   /// The pilot retired during this round, so the flight is left out of the
   /// group's normalization.
   final bool retired;
+
+  /// The cumulative penalties on the pilot's flights in this round.
   final double cumulativePenalty;
 
   /// A review request is open, so the total stays preliminary.
@@ -40,6 +44,7 @@ class F5jFlightEntry extends Equatable {
   /// flights before it instead of competing with them.
   final bool claimed;
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [
     pilotId,
@@ -55,25 +60,27 @@ class F5jFlightEntry extends Equatable {
 
 /// The flight groups of one round. A pilot with no entry in any group of a
 /// completed round has not flown it yet.
-class F5jRoundInput extends Equatable {
-  F5jRoundInput({
+class RoundInput extends Equatable {
+  /// Builds the flight groups of one round; [groups] are kept as given.
+  RoundInput({
     required this.round,
-    required List<List<F5jFlightEntry>> groups,
+    required List<List<FlightEntry>> groups,
     Map<String, int> pendingClaims = const {},
   }) : pendingClaims = Map.unmodifiable(pendingClaims),
-       groups = List<List<F5jFlightEntry>>.unmodifiable([
-         for (final g in groups) List<F5jFlightEntry>.unmodifiable(g),
+       groups = List<List<FlightEntry>>.unmodifiable([
+         for (final g in groups) List<FlightEntry>.unmodifiable(g),
        ]) {
     if (round < 1) throw ArgumentError.value(round, 'round', 'starts at 1');
   }
 
+  /// The round ordinal, starting at 1.
   final int round;
 
   /// The groups flown for the round, a re-flight group included. Every group
   /// is normalized on its own. A pilot may appear in more than one group,
   /// once per flight (the original and its re-flights); the round then counts
   /// one of those flights (see `selectRoundFlight`).
-  final List<List<F5jFlightEntry>> groups;
+  final List<List<FlightEntry>> groups;
 
   /// The pilots awarded a re-flight of this round that has no score yet, by
   /// the flight sequence of that re-flight. Until it is scored, the pilot's
@@ -81,15 +88,17 @@ class F5jRoundInput extends Equatable {
   /// none counts for the pilot's round score.
   final Map<String, int> pendingClaims;
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [round, groups, pendingClaims];
 }
 
-/// Everything the F5J recalculation reads: the immutable official data.
-class F5jContestInput extends Equatable {
-  F5jContestInput({
+/// Everything the duration recalculation reads: the immutable official data.
+class ContestInput extends Equatable {
+  /// Builds the immutable official data; [rounds] must not repeat a round.
+  ContestInput({
     required List<String> pilotIds,
-    required List<F5jRoundInput> rounds,
+    required List<RoundInput> rounds,
     Map<String, int> retiredAtRound = const {},
     List<TeamEntry> teams = const [],
   }) : pilotIds = List.unmodifiable(pilotIds),
@@ -104,12 +113,17 @@ class F5jContestInput extends Equatable {
 
   /// The pilots who fly, in the order totals and places are listed.
   final List<String> pilotIds;
-  final List<F5jRoundInput> rounds;
+
+  /// The completed rounds in any order.
+  final List<RoundInput> rounds;
 
   /// The first round each retired pilot did not fly.
   final Map<String, int> retiredAtRound;
+
+  /// The teams and their pilots.
   final List<TeamEntry> teams;
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [pilotIds, rounds, retiredAtRound, teams];
 }

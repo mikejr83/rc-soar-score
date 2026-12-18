@@ -1,21 +1,16 @@
 import '../../errors/scoring_validation_error.dart';
-import '../f5j/f5j_flight_result.dart';
-import '../f5j/f5j_profile.dart';
-import '../group/group_score_calculator.dart';
 import '../group/group_score_entry.dart';
+import '../profile/duration_scoring_profile.dart';
 import '../standings/rank_pilots.dart';
 import '../standings/rank_teams.dart';
 import '../totals/contest_total_calculator.dart';
 import '../totals/contest_total_options.dart';
 import '../totals/pilot_rounds.dart';
 import '../totals/round_score.dart';
-import 'calculation_version.dart';
-import 'f5j_contest_input.dart';
-import 'f5j_recalculation.dart';
-import 'recalculation_scope.dart';
-import 'round_flight_selection.dart';
+import 'recalculation.dart';
 
-/// Recomputes the F5J results of a contest from its official data.
+/// Recomputes the results of a duration-discipline contest from its official
+/// data.
 ///
 /// The pipeline is the one in `plan/architecture-requirements/
 /// discipline-scoring.md`: flights, group scores, contest totals with drops
@@ -26,17 +21,24 @@ import 'round_flight_selection.dart';
 /// rounds, so they are computed from the raw data and never from stored
 /// results.
 ///
-/// [options] is the resolved profile and core options (for example
-/// `group_score_mode`, `rounding_mode`, `working_time`). [completedRounds] is
-/// the last round whose standing is produced.
+/// [profile] is the resolved scoring profile of the contest, carrying the
+/// stored discipline and rules version; it is the only profile the engine
+/// uses, and the results it stamps carry [DurationScoringProfile
+/// .calculationVersion]. [options] is the resolved profile and core options
+/// (for example `group_score_mode`, `rounding_mode`, `working_time`).
+/// [completedRounds] is the last round whose standing is produced.
 ///
 /// A pilot who flew a round more than once (a re-flight) has every flight
 /// normalized in its own group; the flight that counts is chosen afterwards
 /// (`selectRoundFlight`), so totals, drops and teams see one score per round.
 ///
+/// Discipline scoring rules — the flight calculation, the group-score policy
+/// and the pre-group round — come from [profile]; the engine contains none.
+///
 /// Throws [ScoringValidationError] when an entry's components are invalid.
-F5jRecalculation recalculateF5jContest(
-  F5jContestInput input, {
+Recalculation recalculateContest(
+  ContestInput input, {
+  required DurationScoringProfile profile,
   required Map<String, Object?> options,
   required int completedRounds,
   List<int> dropAfterRounds = const [],
@@ -48,15 +50,15 @@ F5jRecalculation recalculateF5jContest(
   if (completedRounds < 0) {
     throw ArgumentError.value(completedRounds, 'completedRounds');
   }
-  final profile = F5jProfile();
-  final groupOptions = profile.options(options).groupScore;
+  final groupOptions = profile.groupScoreOptions(options);
 
   final scoresByPilot = {for (final id in input.pilotIds) id: <RoundScore>[]};
-  final flights = <F5jRoundFlight>[];
+  final flights = <RoundFlight>[];
 
   final rounds = [...input.rounds]..sort((a, b) => a.round.compareTo(b.round));
   for (final round in rounds) {
-    // Every flight is normalized in its own group, a re-flight group included.
+    // Every flight is normalized in its own group, a re-flight group
+    // included.
     final flown = <String, List<_GroupedFlight>>{};
     for (final group in round.groups) {
       final results = [
@@ -67,9 +69,13 @@ F5jRecalculation recalculateF5jContest(
             landingBonus: entry.landingBonus,
           ),
       ];
-      final entries = calculateGroupScores([
+      final entries = profile.groupScores([
         for (var i = 0; i < group.length; i++)
-          results[i].toPilotRound(group[i].pilotId, retired: group[i].retired),
+          profile.toPilotRound(
+            results[i],
+            group[i].pilotId,
+            retired: group[i].retired,
+          ),
       ], groupOptions);
       for (var i = 0; i < group.length; i++) {
         final pilotId = group[i].pilotId;
@@ -83,35 +89,41 @@ F5jRecalculation recalculateF5jContest(
     }
     // Then one flight counts for each pilot's round (the re-flight rule).
     for (final MapEntry(key: pilotId, value: pilotFlights) in flown.entries) {
+      final roundPenalty = pilotFlights.fold<double>(
+        0,
+        (sum, f) => sum + f.entry.cumulativePenalty,
+      );
       final reasons = selectRoundFlight([
         for (final f in pilotFlights)
-          F5jFlightCandidate(
+          FlightCandidate(
             flightSequence: f.entry.flightSequence,
             groupScore: f.group.groupScore,
             claimed: f.entry.claimed,
           ),
       ], pendingClaimSequence: round.pendingClaims[pilotId]);
+      var selectedAny = false;
       for (var i = 0; i < pilotFlights.length; i++) {
         final f = pilotFlights[i];
         final selected =
-            reasons[i] == F5jSelectionReason.only ||
-            reasons[i] == F5jSelectionReason.claimedReflight ||
-            reasons[i] == F5jSelectionReason.higherScore;
+            reasons[i] == FlightSelectionReason.only ||
+            reasons[i] == FlightSelectionReason.claimedReflight ||
+            reasons[i] == FlightSelectionReason.higherScore;
         if (selected) {
+          selectedAny = true;
           scoresByPilot[pilotId]!.add(
             RoundScore(
               round: round.round,
               groupScore: f.group.groupScore,
               rawScore: f.result.rawScore,
               nonDroppable: f.result.nonDroppable,
-              cumulativePenalty: f.entry.cumulativePenalty,
+              cumulativePenalty: roundPenalty,
               underReview: f.entry.underReview,
             ),
           );
         }
         if (round.round >= fromRound) {
           flights.add(
-            F5jRoundFlight(
+            RoundFlight(
               round: round.round,
               pilotId: pilotId,
               flightSequence: f.entry.flightSequence,
@@ -122,6 +134,20 @@ F5jRecalculation recalculateF5jContest(
             ),
           );
         }
+      }
+      if (!selectedAny) {
+        // The round waits for the pilot's unscored re-flight: the penalty
+        // stays in the total because penalties survive a re-flight, and the
+        // zero round keeps the standing preliminary as before.
+        scoresByPilot[pilotId]!.add(
+          RoundScore(
+            round: round.round,
+            groupScore: 0,
+            rawScore: 0,
+            cumulativePenalty: roundPenalty,
+            underReview: true,
+          ),
+        );
       }
     }
   }
@@ -136,7 +162,7 @@ F5jRecalculation recalculateF5jContest(
   ];
   final totalOptions = ContestTotalOptions(dropAfterRounds: dropAfterRounds);
 
-  final standings = <F5jStanding>[];
+  final standings = <Standing>[];
   for (var asOf = fromRound; asOf <= completedRounds; asOf++) {
     final totals = [
       for (final pilot in pilots)
@@ -144,7 +170,7 @@ F5jRecalculation recalculateF5jContest(
     ];
     final ranking = rankPilots(totals, tieBreakerEnabled: tieBreakerEnabled);
     standings.add(
-      F5jStanding(
+      Standing(
         asOfRound: asOf,
         totals: totals,
         ranking: ranking,
@@ -160,8 +186,8 @@ F5jRecalculation recalculateF5jContest(
     );
   }
 
-  return F5jRecalculation(
-    calculationVersion: f5jCalculationVersion,
+  return Recalculation(
+    calculationVersion: profile.calculationVersion,
     fromRound: fromRound,
     flights: flights,
     standings: standings,
@@ -173,7 +199,7 @@ F5jRecalculation recalculateF5jContest(
 class _GroupedFlight {
   const _GroupedFlight(this.entry, this.result, this.group);
 
-  final F5jFlightEntry entry;
-  final F5jFlightResult result;
+  final FlightEntry entry;
+  final DurationFlightResult result;
   final GroupScoreEntry group;
 }

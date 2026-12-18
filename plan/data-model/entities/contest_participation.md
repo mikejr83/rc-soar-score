@@ -71,3 +71,11 @@
 - Mutation through revision-based optimistic concurrency
 - Participant number allocation is idempotent once assigned
 - A participation that has scores (or re-flights) cannot be deleted; the pilot retires instead
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/participants/contest_participation.dart`](../../../packages/soar_score_core/lib/models/participants/contest_participation.dart)
+- [`packages/soar_score_core/lib/repositories/contest_participation_repository.dart`](../../../packages/soar_score_core/lib/repositories/contest_participation_repository.dart)
+- [`packages/soar_score_core/test/models/participants/contest_participation_test.dart`](../../../packages/soar_score_core/test/models/participants/contest_participation_test.dart)
+- [`packages/soar_score_data/lib/repositories/contest_participation_repository.dart`](../../../packages/soar_score_data/lib/repositories/contest_participation_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/contest_participations_table.dart`](../../../packages/soar_score_data/lib/schema/tables/contest_participations_table.dart)

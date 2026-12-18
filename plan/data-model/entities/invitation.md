@@ -84,3 +84,12 @@ Active -> Expired
 - Credentials and message contents are never recorded in the audit trail
 - State transitions are atomic
 - Issuance and revocation are idempotent by `client_mutation_id`
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/scores/invitation.dart`](../../../packages/soar_score_core/lib/models/scores/invitation.dart)
+- [`packages/soar_score_core/lib/repositories/invitation_repository.dart`](../../../packages/soar_score_core/lib/repositories/invitation_repository.dart)
+- [`packages/soar_score_core/test/models/scores/invitation_test.dart`](../../../packages/soar_score_core/test/models/scores/invitation_test.dart)
+- [`packages/soar_score_data/lib/repositories/invitation_repository.dart`](../../../packages/soar_score_data/lib/repositories/invitation_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/invitations_table.dart`](../../../packages/soar_score_data/lib/schema/tables/invitations_table.dart)
+- [`packages/soar_score_data/test/repositories/invitation_repository_test.dart`](../../../packages/soar_score_data/test/repositories/invitation_repository_test.dart)

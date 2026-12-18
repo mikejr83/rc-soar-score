@@ -102,6 +102,246 @@ abstract class AppLocalizations {
     Locale('it'),
   ];
 
+  /// Row menu action that locks one score.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock score'**
+  String get scoreLockMenuScore;
+
+  /// Row menu action that unlocks one locked score.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock score'**
+  String get scoreUnlockMenuScore;
+
+  /// Group menu action that locks the group in view.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock group'**
+  String get scoreLockMenuGroup;
+
+  /// Group menu action and button that unlock the locked group in view.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock group'**
+  String get scoreUnlockMenuGroup;
+
+  /// Group menu action that locks the round in view.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock round'**
+  String get scoreLockMenuRound;
+
+  /// Group menu action and button that unlock the locked round in view.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock round'**
+  String get scoreUnlockMenuRound;
+
+  /// Reason under a disabled lock action while the contest administration lock is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Administration locked: unlock it first'**
+  String get scoreLockNoteAdmin;
+
+  /// Reason under a disabled group or round lock action while rows have unsaved input.
+  ///
+  /// In en, this message translates to:
+  /// **'Save or discard the unsaved rows first'**
+  String get scoreLockNoteUnsavedRows;
+
+  /// Reason under a disabled score lock action while the row has unsaved input.
+  ///
+  /// In en, this message translates to:
+  /// **'Save or discard this row\'s edits first'**
+  String get scoreLockNoteUnsavedRow;
+
+  /// Tooltip of the Lock button of the scoring toolbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Locks this group so nothing in it can change.'**
+  String get scoreLockToolbarHint;
+
+  /// Chip of the scoring context strip counting the scores locked on their own in the group.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 score locked} other{{count} scores locked}}'**
+  String scoreLockedScoresChip(int count);
+
+  /// Title of the dialog that locks one score.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock {pilot}\'s score?'**
+  String scoreLockTitleScore(String pilot);
+
+  /// Title of the dialog that unlocks one score.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock {pilot}\'s score?'**
+  String scoreUnlockTitleScore(String pilot);
+
+  /// Title of the dialog that locks a group.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock group {group} of round {round}?'**
+  String scoreLockTitleGroup(String group, int round);
+
+  /// Title of the dialog that unlocks a group.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock group {group} of round {round}?'**
+  String scoreUnlockTitleGroup(String group, int round);
+
+  /// Title of the dialog that locks a round.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock round {round}?'**
+  String scoreLockTitleRound(int round);
+
+  /// Title of the dialog that unlocks a round.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock round {round}?'**
+  String scoreUnlockTitleRound(int round);
+
+  /// Body of the dialog that locks one score.
+  ///
+  /// In en, this message translates to:
+  /// **'Until it is unlocked, nobody can enter, correct, move or review this score in round {round}, group {group}.'**
+  String scoreLockBodyScore(int round, String group);
+
+  /// Body of the dialog that unlocks one score.
+  ///
+  /// In en, this message translates to:
+  /// **'Clears this score\'s own lock in round {round}, group {group}. Entry also depends on the group, the round and the contest: if one of them is locked or the contest is completed, entry stays closed.'**
+  String scoreUnlockBodyScore(int round, String group);
+
+  /// Body of the dialog that locks a group, with the number of scores it covers.
+  ///
+  /// In en, this message translates to:
+  /// **'{scores, plural, =1{Locks the 1 score in this group.} other{Locks the {scores} scores in this group.}} Until it is unlocked, nobody can enter, correct, move or review them.'**
+  String scoreLockBodyGroup(int scores);
+
+  /// Body of the dialog that unlocks a group, with the number of scores it covers.
+  ///
+  /// In en, this message translates to:
+  /// **'{scores, plural, =1{Clears this group\'s own lock on its 1 score.} other{Clears this group\'s own lock on its {scores} scores.}} Scores locked on their own stay locked, and entry still depends on the round and the contest.'**
+  String scoreUnlockBodyGroup(int scores);
+
+  /// Body of the dialog that locks a round, with the numbers of groups and scores it covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Locks {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}} of this round. Until it is unlocked, nobody can enter, correct, move or review them.'**
+  String scoreLockBodyRound(int groups, int scores);
+
+  /// Body of the dialog that unlocks a round, with the numbers of groups and scores it covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Clears this round\'s lock on {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}}. Groups and scores locked on their own stay locked, and entry still depends on the contest.'**
+  String scoreUnlockBodyRound(int groups, int scores);
+
+  /// Text of the lock dialog when the target already has the asked state; lock is "lock" or "unlock".
+  ///
+  /// In en, this message translates to:
+  /// **'{lock, select, lock{It is already locked.} other{It is already unlocked.}} Nothing changes.'**
+  String scoreLockAlready(String lock);
+
+  /// Label of the optional note field of the lock dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get scoreLockNoteLabel;
+
+  /// Help text under the note field of the lock dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Only directors can see this note.'**
+  String get scoreLockNoteHelp;
+
+  /// Confirm button of the dialog that locks.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock'**
+  String get scoreLockConfirm;
+
+  /// Confirm button of the dialog that unlocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get scoreUnlockConfirm;
+
+  /// Button that closes the lock dialog after an unlock whose follow-up failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get scoreLockClose;
+
+  /// Button of the lock dialog that sends the request again after a failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get scoreLockRetry;
+
+  /// Error in the lock dialog when the target was changed by someone else meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'This changed while the dialog was open. The page now shows what is stored; try again.'**
+  String get scoreLockStale;
+
+  /// Error in the lock dialog when the server gave no reason.
+  ///
+  /// In en, this message translates to:
+  /// **'The lock could not be changed.'**
+  String get scoreLockFailed;
+
+  /// Warning in the lock dialog when an unlock is stored but its follow-up failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked, but the results could not be brought up to date. Try again to finish.'**
+  String get scoreLockFollowUpFailed;
+
+  /// Message after a score was locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Score locked.'**
+  String get scoreLockDoneScore;
+
+  /// Message after a score was unlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Score unlocked.'**
+  String get scoreUnlockDoneScore;
+
+  /// Message after a group was locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Group locked.'**
+  String get scoreLockDoneGroup;
+
+  /// Message after a group was unlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Group unlocked.'**
+  String get scoreUnlockDoneGroup;
+
+  /// Message after a round was locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Round locked.'**
+  String get scoreLockDoneRound;
+
+  /// Message after a round was unlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Round unlocked.'**
+  String get scoreUnlockDoneRound;
+
+  /// Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown.
+  ///
+  /// In en, this message translates to:
+  /// **'What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.'**
+  String get scoreLockCoverageChanged;
+
   /// Heading of the Settings card with the version, licences and legal links.
   ///
   /// In en, this message translates to:
@@ -689,6 +929,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scan to enter scores'**
   String get cardsScanToEnter;
+
+  /// Lead of the banner above Pre-fill cards when the score of a re-flown round is left blank. rounds is the list of round numbers, for example 1, 3.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Scores not printed for round {rounds}.} other{Scores not printed for rounds {rounds}.}}'**
+  String cardsScoresNotPrintedLead(int count, String rounds);
+
+  /// Text of the banner above Pre-fill cards when the score of a re-flown round is left blank.
+  ///
+  /// In en, this message translates to:
+  /// **'A re-flight counts there and which flight counts could not be confirmed (the results are being recalculated or could not be read). Open the report again in a moment; blank cards are not affected.'**
+  String get cardsScoresNotPrintedText;
 
   /// Hint of the pilot picker search.
   ///
@@ -2862,11 +3114,41 @@ abstract class AppLocalizations {
   /// **'{total, plural, =1{The pilot has} other{All {total} pilots have}} a QR code. Print the pilot cards to hand them out, or send again to email the link again.'**
   String invitationsCoverageAll(int total);
 
+  /// Why Send invitations is off for a helper who is on no team.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this helper to a team to send an invitation.'**
+  String get invitationsHelperNeedsTeam;
+
+  /// Why Send invitations is off for a helper when teams are not enabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on teams to invite helpers.'**
+  String get invitationsHelperTeamsOff;
+
   /// Snack bar after a pilot's invitation link was copied.
   ///
   /// In en, this message translates to:
   /// **'Link copied.'**
   String get invitationsLinkCopied;
+
+  /// Reason Copy and Send are off for a pilot whose link was replaced by another request and could not be reloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'This pilot’s link was changed by someone else. Reload the page to see the current one.'**
+  String get invitationsLinkStale;
+
+  /// Reason Copy is off for a pilot whose invitation exists but whose link cannot be rebuilt.
+  ///
+  /// In en, this message translates to:
+  /// **'This pilot’s link can’t be shown now. Regenerate it to get a new one.'**
+  String get invitationsLinkUnavailable;
+
+  /// Reason Copy and Send are off for a pilot whose regeneration answer was lost.
+  ///
+  /// In en, this message translates to:
+  /// **'This pilot’s link may have just been replaced. Regenerate again to get the current one.'**
+  String get invitationsLinkUncertain;
 
   /// Shown when the workspace invitations card could not load.
   ///
@@ -2922,18 +3204,6 @@ abstract class AppLocalizations {
   /// **'You’re offline, so invitations can’t be sent now.'**
   String get invitationsOffline;
 
-  /// Why Send invitations is off for a helper who is on no team.
-  ///
-  /// In en, this message translates to:
-  /// **'Add this helper to a team to send an invitation.'**
-  String get invitationsHelperNeedsTeam;
-
-  /// Why Send invitations is off for a helper when teams are not enabled.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn on teams to invite helpers.'**
-  String get invitationsHelperTeamsOff;
-
   /// Reason the invitations menu is off: the selection holds no pilot or helper.
   ///
   /// In en, this message translates to:
@@ -2945,6 +3215,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open pilot cards'**
   String get invitationsOpenCards;
+
+  /// What regenerating a pilot’s invitation link does.
+  ///
+  /// In en, this message translates to:
+  /// **'The old link stops working at once: so do any QR code or email that carries it, and anyone using it is signed out of self-scoring. A new link is created, but it is not emailed. Use Send invitations to send it, and reprint the pilot card if you printed it.'**
+  String get invitationsRegenerateBody;
+
+  /// Confirm button of the regenerate link dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate'**
+  String get invitationsRegenerateConfirm;
+
+  /// Snack bar when another request replaced a pilot’s link first and the list could not be reloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s link was just changed by someone else, so nothing was replaced here. The list could not be reloaded; reload the page to see the current link.'**
+  String invitationsRegenerateConflictNotLoadedSnack(String name);
+
+  /// Snack bar when another request replaced a pilot’s link first and the list was reloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s link was just changed by someone else, so nothing was replaced here. The list now shows the current link.'**
+  String invitationsRegenerateConflictSnack(String name);
+
+  /// Snack bar when regenerating a pilot’s invitation link failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The link could not be regenerated. The old link still works. Try again.'**
+  String get invitationsRegenerateFailedSnack;
+
+  /// Title of the dialog that confirms regenerating a pilot’s invitation link.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate the link for {name}?'**
+  String invitationsRegenerateTitle(String name);
+
+  /// Snack bar when the answer to regenerating a pilot’s link was lost.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came back for {name}. The link may already have been replaced, so the old one may not work. Choose Regenerate again to get the current link.'**
+  String invitationsRegenerateUncertainSnack(String name);
+
+  /// Snack bar after a link was regenerated but the invitations could not be read back.
+  ///
+  /// In en, this message translates to:
+  /// **'New link created for {name}, but the list could not be reloaded. Reload the page to see it. The old link no longer works.'**
+  String invitationsRegeneratedNotLoadedSnack(String name);
+
+  /// Snack bar after a pilot’s invitation link was regenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'New link created for {name}. The old link no longer works. Use Send invitations to send the new one.'**
+  String invitationsRegeneratedSnack(String name);
 
   /// Button that closes the send result dialog.
   ///
@@ -5361,6 +5685,12 @@ abstract class AppLocalizations {
   /// **'Copy invitation URL'**
   String get participantActionCopy;
 
+  /// Participant menu action that replaces one pilot’s invitation URL with a new one.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate invitation URL'**
+  String get participantActionRegenerate;
+
   /// Participant row menu action that removes this participant from the contest.
   ///
   /// In en, this message translates to:
@@ -6063,6 +6393,12 @@ abstract class AppLocalizations {
   /// **'No participants yet.'**
   String get participantsEmpty;
 
+  /// Hint under the empty participants list that points to the CSV pilot import.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a list of pilots? Import them from a CSV file.'**
+  String get participantsEmptyImportHint;
+
   /// Text under the empty participants state.
   ///
   /// In en, this message translates to:
@@ -6170,6 +6506,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Participants'**
   String get participantsTitle;
+
+  /// Button that continues a directory search that stopped early.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the rest'**
+  String get pilotAccountsCheckRest;
+
+  /// Button that looks the imported pilots up in the pilot directory.
+  ///
+  /// In en, this message translates to:
+  /// **'Find pilot accounts'**
+  String get pilotAccountsFindButton;
+
+  /// Heading above the pilot accounts the directory search found.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot accounts found: {count}'**
+  String pilotAccountsFoundHeading(int count);
+
+  /// Explains what linking a found pilot account does.
+  ///
+  /// In en, this message translates to:
+  /// **'Linking connects the pilot’s account to your pilot entry. Your pilot’s details are not changed.'**
+  String get pilotAccountsFoundHint;
+
+  /// Button that links the chosen pilot accounts; count is how many are ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Link {count} selected'**
+  String pilotAccountsLinkButton(int count);
+
+  /// Result after linking pilot accounts; count is how many failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not link: {count}. They may no longer be listed. You can try again.'**
+  String pilotAccountsLinkFailed(int count);
+
+  /// Result after linking pilot accounts; count is how many were linked.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked: {count}.'**
+  String pilotAccountsLinked(int count);
+
+  /// Shown while the chosen pilot accounts are linked.
+  ///
+  /// In en, this message translates to:
+  /// **'Linking pilot accounts…'**
+  String get pilotAccountsLinking;
+
+  /// Shown when the directory search found no pilot account for the imported pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'No listed pilot account matched.'**
+  String get pilotAccountsNoneFound;
+
+  /// Shown when some imported pilots were not looked up because the directory failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked yet: {count}.'**
+  String pilotAccountsNotChecked(int count);
+
+  /// Offer on the finished CSV pilot import to look the imported pilots up in the pilot directory.
+  ///
+  /// In en, this message translates to:
+  /// **'Some of these pilots may already have an RC Soar Score account. You can look for them in the pilot directory and link them. Only pilots who chose to be listed are found.'**
+  String get pilotAccountsOffer;
+
+  /// Shown when the server refuses more directory requests; count is how many pilots are left.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests for now. Not done yet: {count}. Try again in a few minutes.'**
+  String pilotAccountsRateLimited(int count);
+
+  /// Shown while the imported pilots are looked up in the pilot directory.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking in the pilot directory…'**
+  String get pilotAccountsSearching;
+
+  /// Note on pilots the directory search did not look up.
+  ///
+  /// In en, this message translates to:
+  /// **'Not looked up: {count} (no email, FAI number or national ID, or already linked).'**
+  String pilotAccountsSkipped(int count);
+
+  /// Shown when the pilot directory could not be reached.
+  ///
+  /// In en, this message translates to:
+  /// **'The pilot directory could not be reached. Try again later.'**
+  String get pilotAccountsUnavailable;
 
   /// Cancel button of the pilot cards dialogs.
   ///
@@ -6482,6 +6908,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 pilot has no recognised country.} other{{count} pilots have no recognised country.}}'**
   String pilotImportCountryNote(int count);
+
+  /// Says which CSV rows had an invalid email address that was left blank.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The email address in row {rows} is not valid and was left blank.} other{The email addresses in rows {rows} are not valid and were left blank.}}'**
+  String pilotImportCsvBadEmails(int count, String rows);
+
+  /// Button on the Participants page that imports pilots from a CSV file.
+  ///
+  /// In en, this message translates to:
+  /// **'Import pilots from CSV…'**
+  String get pilotImportCsvButton;
+
+  /// Marks a CSV pilot who looks like another pilot earlier in the same file.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks like the pilot in row {row}.'**
+  String pilotImportCsvDuplicateOfRow(int row);
+
+  /// Shown when the CSV file has no rows.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is empty. Add a header row and one pilot per row.'**
+  String get pilotImportCsvEmpty;
+
+  /// Explains the CSV pilot import before a file is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a CSV file with one pilot per row. The file is read here and you review the pilots before anything is saved.'**
+  String get pilotImportCsvIntro;
+
+  /// Shown when the browser could not open a link in the CSV import dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'The link could not be opened.'**
+  String get pilotImportCsvLinkFailed;
+
+  /// Explains the Link choice for pilots who might already be participants, in a CSV import.
+  ///
+  /// In en, this message translates to:
+  /// **'Link adds missing details from the file to the participant you pick. Names and registration numbers are never overwritten.'**
+  String get pilotImportCsvMaybeHint;
+
+  /// Shown when the CSV file lacks a required column; the placeholder names the columns.
+  ///
+  /// In en, this message translates to:
+  /// **'The header row is missing: {columns}.'**
+  String pilotImportCsvMissingColumn(String columns);
+
+  /// Link to the page that describes the columns of the pilot CSV file.
+  ///
+  /// In en, this message translates to:
+  /// **'How to format the file'**
+  String get pilotImportCsvSchemaLink;
+
+  /// Says which CSV rows were left out for a missing name.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Row {rows} has no first or last name and was left out.} other{Rows {rows} have no first or last name and were left out.}}'**
+  String pilotImportCsvSkippedRows(int count, String rows);
+
+  /// Link that downloads an example pilot CSV file.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the template'**
+  String get pilotImportCsvTemplateLink;
+
+  /// Title of the dialog that imports pilots from a CSV file.
+  ///
+  /// In en, this message translates to:
+  /// **'Import pilots from CSV'**
+  String get pilotImportCsvTitle;
+
+  /// Shown when the CSV file is bigger than one import accepts.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is larger than {kb} KB. Split the file and import the parts.'**
+  String pilotImportCsvTooLarge(int kb);
+
+  /// Shown when the CSV file has more pilots than one import accepts.
+  ///
+  /// In en, this message translates to:
+  /// **'The file has {count} pilots, but one import takes at most {max}. Split the file and import the parts.'**
+  String pilotImportCsvTooManyRows(int count, int max);
+
+  /// Shown when the CSV file is not valid UTF-8 text.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be read as UTF-8 text. Save it as CSV (UTF-8) and try again.'**
+  String get pilotImportCsvUnreadable;
+
+  /// Lists the CSV columns the pilot import ignores.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns not used: {columns}.'**
+  String pilotImportCsvUnusedColumns(String columns);
 
   /// Result of a pilot import.
   ///
@@ -10132,36 +10654,6 @@ abstract class AppLocalizations {
   /// **'Retire from round {round} anyway'**
   String scoreRetireAnyway(int round);
 
-  /// Heading of one choice in the retire dialog, followed by what that choice does to the round counts.
-  ///
-  /// In en, this message translates to:
-  /// **'Retiring from round {round}:'**
-  String scoreRetireChoiceHeading(int round);
-
-  /// Default button of the retire dialog that retires from the round after the pilot's last entry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retire from round {round} instead'**
-  String scoreRetireInstead(int round);
-
-  /// Warning of the retire dialog: the pilot has entries in the chosen round or later.
-  ///
-  /// In en, this message translates to:
-  /// **'{pilot} already has entries from round {round} on, so they would be retired before them:'**
-  String scoreRetireStranded(String pilot, int round);
-
-  /// One entry the retire dialog names: its round, group and whether it is official or waiting for the director.
-  ///
-  /// In en, this message translates to:
-  /// **'Round {round}, group {group}: {state, select, waiting{waiting for you} other{official}}'**
-  String scoreRetireStrandedEntry(int round, int group, String state);
-
-  /// Line of the retire dialog naming the round that keeps every entry in a round the pilot flew.
-  ///
-  /// In en, this message translates to:
-  /// **'Retiring from round {round} keeps every entry in a round the pilot flew.'**
-  String scoreRetireStrandedHint(int round);
-
   /// Body of the retire dialog.
   ///
   /// In en, this message translates to:
@@ -10173,6 +10665,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retire pilot'**
   String get scoreRetireButton;
+
+  /// Heading of one choice in the retire dialog, followed by what that choice does to the round counts.
+  ///
+  /// In en, this message translates to:
+  /// **'Retiring from round {round}:'**
+  String scoreRetireChoiceHeading(int round);
+
+  /// Default button of the retire dialog that retires from the round after the pilot's last entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retire from round {round} instead'**
+  String scoreRetireInstead(int round);
 
   /// Line of the retire dialog naming scores that stay.
   ///
@@ -10191,6 +10695,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No round count changes.'**
   String get scoreRetireNoChanges;
+
+  /// Warning of the retire dialog: the pilot has entries in the chosen round or later.
+  ///
+  /// In en, this message translates to:
+  /// **'{pilot} already has entries from round {round} on, so they would be retired before them:'**
+  String scoreRetireStranded(String pilot, int round);
+
+  /// One entry the retire dialog names: its round, group and whether it is official or waiting for the director.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round}, group {group}: {state, select, waiting{waiting for you} other{official}}'**
+  String scoreRetireStrandedEntry(int round, int group, String state);
+
+  /// Line of the retire dialog naming the round that keeps every entry in a round the pilot flew.
+  ///
+  /// In en, this message translates to:
+  /// **'Retiring from round {round} keeps every entry in a round the pilot flew.'**
+  String scoreRetireStrandedHint(int round);
 
   /// Title of the retire dialog.
   ///
@@ -11398,18 +11920,6 @@ abstract class AppLocalizations {
   /// **'— = no score'**
   String get standingsKeyNoScore;
 
-  /// Key line for a round the pilot had retired by: it counts as 0 and no flight was expected.
-  ///
-  /// In en, this message translates to:
-  /// **'R = retired: counts as 0, no flight expected'**
-  String get standingsKeyRetired;
-
-  /// Accessibility label added to a round score of a pilot who had retired by that round.
-  ///
-  /// In en, this message translates to:
-  /// **'retired, counts as 0'**
-  String get standingsRetiredSemantic;
-
   /// Key line for a partly scored round.
   ///
   /// In en, this message translates to:
@@ -11433,6 +11943,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Raw = total plus dropped rounds'**
   String get standingsKeyRaw;
+
+  /// Key line for a round the pilot had retired by: it counts as 0 and no flight was expected.
+  ///
+  /// In en, this message translates to:
+  /// **'R = retired: counts as 0, no flight expected'**
+  String get standingsKeyRetired;
 
   /// Rounds text when the page holds no round set.
   ///
@@ -11559,6 +12075,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total plus the dropped rounds. Not the score of each round.'**
   String get standingsRawHelp;
+
+  /// Accessibility label added to a round score of a pilot who had retired by that round.
+  ///
+  /// In en, this message translates to:
+  /// **'retired, counts as 0'**
+  String get standingsRetiredSemantic;
 
   /// Screen-only chip beside a pilot with an open review.
   ///
@@ -15560,516 +16082,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Suggestion dismissed. It returns if another 48 hours pass without scores.'**
   String get workspaceSuggestionDismissed;
-
-  /// Participant menu action that replaces one pilot’s invitation URL with a new one.
-  ///
-  /// In en, this message translates to:
-  /// **'Regenerate invitation URL'**
-  String get participantActionRegenerate;
-
-  /// Title of the dialog that confirms regenerating a pilot’s invitation link.
-  ///
-  /// In en, this message translates to:
-  /// **'Regenerate the link for {name}?'**
-  String invitationsRegenerateTitle(String name);
-
-  /// What regenerating a pilot’s invitation link does.
-  ///
-  /// In en, this message translates to:
-  /// **'The old link stops working at once: so do any QR code or email that carries it, and anyone using it is signed out of self-scoring. A new link is created, but it is not emailed. Use Send invitations to send it, and reprint the pilot card if you printed it.'**
-  String get invitationsRegenerateBody;
-
-  /// Confirm button of the regenerate link dialog.
-  ///
-  /// In en, this message translates to:
-  /// **'Regenerate'**
-  String get invitationsRegenerateConfirm;
-
-  /// Snack bar after a pilot’s invitation link was regenerated.
-  ///
-  /// In en, this message translates to:
-  /// **'New link created for {name}. The old link no longer works. Use Send invitations to send the new one.'**
-  String invitationsRegeneratedSnack(String name);
-
-  /// Snack bar after a link was regenerated but the invitations could not be read back.
-  ///
-  /// In en, this message translates to:
-  /// **'New link created for {name}, but the list could not be reloaded. Reload the page to see it. The old link no longer works.'**
-  String invitationsRegeneratedNotLoadedSnack(String name);
-
-  /// Snack bar when regenerating a pilot’s invitation link failed.
-  ///
-  /// In en, this message translates to:
-  /// **'The link could not be regenerated. The old link still works. Try again.'**
-  String get invitationsRegenerateFailedSnack;
-
-  /// Snack bar when the answer to regenerating a pilot’s link was lost.
-  ///
-  /// In en, this message translates to:
-  /// **'No answer came back for {name}. The link may already have been replaced, so the old one may not work. Choose Regenerate again to get the current link.'**
-  String invitationsRegenerateUncertainSnack(String name);
-
-  /// Reason Copy and Send are off for a pilot whose regeneration answer was lost.
-  ///
-  /// In en, this message translates to:
-  /// **'This pilot’s link may have just been replaced. Regenerate again to get the current one.'**
-  String get invitationsLinkUncertain;
-
-  /// Reason Copy is off for a pilot whose invitation exists but whose link cannot be rebuilt.
-  ///
-  /// In en, this message translates to:
-  /// **'This pilot’s link can’t be shown now. Regenerate it to get a new one.'**
-  String get invitationsLinkUnavailable;
-
-  /// Snack bar when another request replaced a pilot’s link first and the list was reloaded.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}’s link was just changed by someone else, so nothing was replaced here. The list now shows the current link.'**
-  String invitationsRegenerateConflictSnack(String name);
-
-  /// Snack bar when another request replaced a pilot’s link first and the list could not be reloaded.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}’s link was just changed by someone else, so nothing was replaced here. The list could not be reloaded; reload the page to see the current link.'**
-  String invitationsRegenerateConflictNotLoadedSnack(String name);
-
-  /// Reason Copy and Send are off for a pilot whose link was replaced by another request and could not be reloaded.
-  ///
-  /// In en, this message translates to:
-  /// **'This pilot’s link was changed by someone else. Reload the page to see the current one.'**
-  String get invitationsLinkStale;
-
-  /// Button on the Participants page that imports pilots from a CSV file.
-  ///
-  /// In en, this message translates to:
-  /// **'Import pilots from CSV…'**
-  String get pilotImportCsvButton;
-
-  /// Title of the dialog that imports pilots from a CSV file.
-  ///
-  /// In en, this message translates to:
-  /// **'Import pilots from CSV'**
-  String get pilotImportCsvTitle;
-
-  /// Explains the CSV pilot import before a file is chosen.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a CSV file with one pilot per row. The file is read here and you review the pilots before anything is saved.'**
-  String get pilotImportCsvIntro;
-
-  /// Link to the page that describes the columns of the pilot CSV file.
-  ///
-  /// In en, this message translates to:
-  /// **'How to format the file'**
-  String get pilotImportCsvSchemaLink;
-
-  /// Link that downloads an example pilot CSV file.
-  ///
-  /// In en, this message translates to:
-  /// **'Download the template'**
-  String get pilotImportCsvTemplateLink;
-
-  /// Shown when the browser could not open a link in the CSV import dialog.
-  ///
-  /// In en, this message translates to:
-  /// **'The link could not be opened.'**
-  String get pilotImportCsvLinkFailed;
-
-  /// Explains the Link choice for pilots who might already be participants, in a CSV import.
-  ///
-  /// In en, this message translates to:
-  /// **'Link adds missing details from the file to the participant you pick. Names and registration numbers are never overwritten.'**
-  String get pilotImportCsvMaybeHint;
-
-  /// Marks a CSV pilot who looks like another pilot earlier in the same file.
-  ///
-  /// In en, this message translates to:
-  /// **'Looks like the pilot in row {row}.'**
-  String pilotImportCsvDuplicateOfRow(int row);
-
-  /// Says which CSV rows were left out for a missing name.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Row {rows} has no first or last name and was left out.} other{Rows {rows} have no first or last name and were left out.}}'**
-  String pilotImportCsvSkippedRows(int count, String rows);
-
-  /// Says which CSV rows had an invalid email address that was left blank.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{The email address in row {rows} is not valid and was left blank.} other{The email addresses in rows {rows} are not valid and were left blank.}}'**
-  String pilotImportCsvBadEmails(int count, String rows);
-
-  /// Lists the CSV columns the pilot import ignores.
-  ///
-  /// In en, this message translates to:
-  /// **'Columns not used: {columns}.'**
-  String pilotImportCsvUnusedColumns(String columns);
-
-  /// Shown when the CSV file has no rows.
-  ///
-  /// In en, this message translates to:
-  /// **'The file is empty. Add a header row and one pilot per row.'**
-  String get pilotImportCsvEmpty;
-
-  /// Shown when the CSV file lacks a required column; the placeholder names the columns.
-  ///
-  /// In en, this message translates to:
-  /// **'The header row is missing: {columns}.'**
-  String pilotImportCsvMissingColumn(String columns);
-
-  /// Shown when the CSV file has more pilots than one import accepts.
-  ///
-  /// In en, this message translates to:
-  /// **'The file has {count} pilots, but one import takes at most {max}. Split the file and import the parts.'**
-  String pilotImportCsvTooManyRows(int count, int max);
-
-  /// Shown when the CSV file is bigger than one import accepts.
-  ///
-  /// In en, this message translates to:
-  /// **'The file is larger than {kb} KB. Split the file and import the parts.'**
-  String pilotImportCsvTooLarge(int kb);
-
-  /// Shown when the CSV file is not valid UTF-8 text.
-  ///
-  /// In en, this message translates to:
-  /// **'The file could not be read as UTF-8 text. Save it as CSV (UTF-8) and try again.'**
-  String get pilotImportCsvUnreadable;
-
-  /// Hint under the empty participants list that points to the CSV pilot import.
-  ///
-  /// In en, this message translates to:
-  /// **'Have a list of pilots? Import them from a CSV file.'**
-  String get participantsEmptyImportHint;
-
-  /// Offer on the finished CSV pilot import to look the imported pilots up in the pilot directory.
-  ///
-  /// In en, this message translates to:
-  /// **'Some of these pilots may already have an RC Soar Score account. You can look for them in the pilot directory and link them. Only pilots who chose to be listed are found.'**
-  String get pilotAccountsOffer;
-
-  /// Button that looks the imported pilots up in the pilot directory.
-  ///
-  /// In en, this message translates to:
-  /// **'Find pilot accounts'**
-  String get pilotAccountsFindButton;
-
-  /// Shown while the imported pilots are looked up in the pilot directory.
-  ///
-  /// In en, this message translates to:
-  /// **'Looking in the pilot directory…'**
-  String get pilotAccountsSearching;
-
-  /// Shown while the chosen pilot accounts are linked.
-  ///
-  /// In en, this message translates to:
-  /// **'Linking pilot accounts…'**
-  String get pilotAccountsLinking;
-
-  /// Shown when the directory search found no pilot account for the imported pilots.
-  ///
-  /// In en, this message translates to:
-  /// **'No listed pilot account matched.'**
-  String get pilotAccountsNoneFound;
-
-  /// Heading above the pilot accounts the directory search found.
-  ///
-  /// In en, this message translates to:
-  /// **'Pilot accounts found: {count}'**
-  String pilotAccountsFoundHeading(int count);
-
-  /// Explains what linking a found pilot account does.
-  ///
-  /// In en, this message translates to:
-  /// **'Linking connects the pilot’s account to your pilot entry. Your pilot’s details are not changed.'**
-  String get pilotAccountsFoundHint;
-
-  /// Button that links the chosen pilot accounts; count is how many are ticked.
-  ///
-  /// In en, this message translates to:
-  /// **'Link {count} selected'**
-  String pilotAccountsLinkButton(int count);
-
-  /// Result after linking pilot accounts; count is how many were linked.
-  ///
-  /// In en, this message translates to:
-  /// **'Linked: {count}.'**
-  String pilotAccountsLinked(int count);
-
-  /// Result after linking pilot accounts; count is how many failed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not link: {count}. They may no longer be listed. You can try again.'**
-  String pilotAccountsLinkFailed(int count);
-
-  /// Shown when the server refuses more directory requests; count is how many pilots are left.
-  ///
-  /// In en, this message translates to:
-  /// **'Too many requests for now. Not done yet: {count}. Try again in a few minutes.'**
-  String pilotAccountsRateLimited(int count);
-
-  /// Shown when some imported pilots were not looked up because the directory failed.
-  ///
-  /// In en, this message translates to:
-  /// **'Not checked yet: {count}.'**
-  String pilotAccountsNotChecked(int count);
-
-  /// Button that continues a directory search that stopped early.
-  ///
-  /// In en, this message translates to:
-  /// **'Check the rest'**
-  String get pilotAccountsCheckRest;
-
-  /// Note on pilots the directory search did not look up.
-  ///
-  /// In en, this message translates to:
-  /// **'Not looked up: {count} (no email, FAI number or national ID, or already linked).'**
-  String pilotAccountsSkipped(int count);
-
-  /// Shown when the pilot directory could not be reached.
-  ///
-  /// In en, this message translates to:
-  /// **'The pilot directory could not be reached. Try again later.'**
-  String get pilotAccountsUnavailable;
-
-  /// Row menu action that locks one score.
-  ///
-  /// In en, this message translates to:
-  /// **'Lock score'**
-  String get scoreLockMenuScore;
-
-  /// Row menu action that unlocks one locked score.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlock score'**
-  String get scoreUnlockMenuScore;
-
-  /// Group menu action that locks the group in view.
-  ///
-  /// In en, this message translates to:
-  /// **'Lock group'**
-  String get scoreLockMenuGroup;
-
-  /// Group menu action and button that unlock the locked group in view.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlock group'**
-  String get scoreUnlockMenuGroup;
-
-  /// Group menu action that locks the round in view.
-  ///
-  /// In en, this message translates to:
-  /// **'Lock round'**
-  String get scoreLockMenuRound;
-
-  /// Group menu action and button that unlock the locked round in view.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlock round'**
-  String get scoreUnlockMenuRound;
-
-  /// Reason under a disabled lock action while the contest administration lock is on.
-  ///
-  /// In en, this message translates to:
-  /// **'Administration locked: unlock it first'**
-  String get scoreLockNoteAdmin;
-
-  /// Reason under a disabled group or round lock action while rows have unsaved input.
-  ///
-  /// In en, this message translates to:
-  /// **'Save or discard the unsaved rows first'**
-  String get scoreLockNoteUnsavedRows;
-
-  /// Reason under a disabled score lock action while the row has unsaved input.
-  ///
-  /// In en, this message translates to:
-  /// **'Save or discard this row\'s edits first'**
-  String get scoreLockNoteUnsavedRow;
-
-  /// Tooltip of the Lock button of the scoring toolbar.
-  ///
-  /// In en, this message translates to:
-  /// **'Locks this group so nothing in it can change.'**
-  String get scoreLockToolbarHint;
-
-  /// Chip of the scoring context strip counting the scores locked on their own in the group.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 score locked} other{{count} scores locked}}'**
-  String scoreLockedScoresChip(int count);
-
-  /// Title of the dialog that locks one score.
-  ///
-  /// In en, this message translates to:
-  /// **'Lock {pilot}\'s score?'**
-  String scoreLockTitleScore(String pilot);
-
-  /// Title of the dialog that unlocks one score.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlock {pilot}\'s score?'**
-  String scoreUnlockTitleScore(String pilot);
-
-  /// Title of the dialog that locks a group.
-  ///
-  /// In en, this message translates to:
-  /// **'Lock group {group} of round {round}?'**
-  String scoreLockTitleGroup(String group, int round);
-
-  /// Title of the dialog that unlocks a group.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlock group {group} of round {round}?'**
-  String scoreUnlockTitleGroup(String group, int round);
-
-  /// Title of the dialog that locks a round.
-  ///
-  /// In en, this message translates to:
-  /// **'Lock round {round}?'**
-  String scoreLockTitleRound(int round);
-
-  /// Title of the dialog that unlocks a round.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlock round {round}?'**
-  String scoreUnlockTitleRound(int round);
-
-  /// Body of the dialog that locks one score.
-  ///
-  /// In en, this message translates to:
-  /// **'Until it is unlocked, nobody can enter, correct, move or review this score in round {round}, group {group}.'**
-  String scoreLockBodyScore(int round, String group);
-
-  /// Body of the dialog that unlocks one score.
-  ///
-  /// In en, this message translates to:
-  /// **'Clears this score\'s own lock in round {round}, group {group}. Entry also depends on the group, the round and the contest: if one of them is locked or the contest is completed, entry stays closed.'**
-  String scoreUnlockBodyScore(int round, String group);
-
-  /// Body of the dialog that locks a group, with the number of scores it covers.
-  ///
-  /// In en, this message translates to:
-  /// **'{scores, plural, =1{Locks the 1 score in this group.} other{Locks the {scores} scores in this group.}} Until it is unlocked, nobody can enter, correct, move or review them.'**
-  String scoreLockBodyGroup(int scores);
-
-  /// Body of the dialog that unlocks a group, with the number of scores it covers.
-  ///
-  /// In en, this message translates to:
-  /// **'{scores, plural, =1{Clears this group\'s own lock on its 1 score.} other{Clears this group\'s own lock on its {scores} scores.}} Scores locked on their own stay locked, and entry still depends on the round and the contest.'**
-  String scoreUnlockBodyGroup(int scores);
-
-  /// Body of the dialog that locks a round, with the numbers of groups and scores it covers.
-  ///
-  /// In en, this message translates to:
-  /// **'Locks {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}} of this round. Until it is unlocked, nobody can enter, correct, move or review them.'**
-  String scoreLockBodyRound(int groups, int scores);
-
-  /// Body of the dialog that unlocks a round, with the numbers of groups and scores it covers.
-  ///
-  /// In en, this message translates to:
-  /// **'Clears this round\'s lock on {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}}. Groups and scores locked on their own stay locked, and entry still depends on the contest.'**
-  String scoreUnlockBodyRound(int groups, int scores);
-
-  /// Text of the lock dialog when the target already has the asked state; lock is "lock" or "unlock".
-  ///
-  /// In en, this message translates to:
-  /// **'{lock, select, lock{It is already locked.} other{It is already unlocked.}} Nothing changes.'**
-  String scoreLockAlready(String lock);
-
-  /// Label of the optional note field of the lock dialog.
-  ///
-  /// In en, this message translates to:
-  /// **'Note (optional)'**
-  String get scoreLockNoteLabel;
-
-  /// Help text under the note field of the lock dialog.
-  ///
-  /// In en, this message translates to:
-  /// **'Only directors can see this note.'**
-  String get scoreLockNoteHelp;
-
-  /// Confirm button of the dialog that locks.
-  ///
-  /// In en, this message translates to:
-  /// **'Lock'**
-  String get scoreLockConfirm;
-
-  /// Confirm button of the dialog that unlocks.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlock'**
-  String get scoreUnlockConfirm;
-
-  /// Button that closes the lock dialog after an unlock whose follow-up failed.
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get scoreLockClose;
-
-  /// Button of the lock dialog that sends the request again after a failure.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again'**
-  String get scoreLockRetry;
-
-  /// Error in the lock dialog when the target was changed by someone else meanwhile.
-  ///
-  /// In en, this message translates to:
-  /// **'This changed while the dialog was open. The page now shows what is stored; try again.'**
-  String get scoreLockStale;
-
-  /// Error in the lock dialog when the server gave no reason.
-  ///
-  /// In en, this message translates to:
-  /// **'The lock could not be changed.'**
-  String get scoreLockFailed;
-
-  /// Warning in the lock dialog when an unlock is stored but its follow-up failed.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlocked, but the results could not be brought up to date. Try again to finish.'**
-  String get scoreLockFollowUpFailed;
-
-  /// Message after a score was locked.
-  ///
-  /// In en, this message translates to:
-  /// **'Score locked.'**
-  String get scoreLockDoneScore;
-
-  /// Message after a score was unlocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Score unlocked.'**
-  String get scoreUnlockDoneScore;
-
-  /// Message after a group was locked.
-  ///
-  /// In en, this message translates to:
-  /// **'Group locked.'**
-  String get scoreLockDoneGroup;
-
-  /// Message after a group was unlocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Group unlocked.'**
-  String get scoreUnlockDoneGroup;
-
-  /// Message after a round was locked.
-  ///
-  /// In en, this message translates to:
-  /// **'Round locked.'**
-  String get scoreLockDoneRound;
-
-  /// Message after a round was unlocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Round unlocked.'**
-  String get scoreUnlockDoneRound;
-
-  /// Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown.
-  ///
-  /// In en, this message translates to:
-  /// **'What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.'**
-  String get scoreLockCoverageChanged;
 }
 
 class _AppLocalizationsDelegate

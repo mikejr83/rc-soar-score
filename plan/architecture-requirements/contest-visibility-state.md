@@ -23,3 +23,9 @@ A delisted record is not viewable by the public. The director cannot set or clea
 ## Hiding overall results
 
 Hiding is not a visibility. It withholds the overall scores and placing of a published contest, and of participant result views, as of a recorded round while the contest continues. It applies to a `Public` or `Unlisted` record alike, and ends as defined in [contest-state-and-transitions.md](contest-state-and-transitions.md).
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/services/publication/publication_service.dart`](../../packages/soar_score_core/lib/services/publication/publication_service.dart)
+- [`packages/soar_score_core/lib/services/publication/public_publication_service.dart`](../../packages/soar_score_core/lib/services/publication/public_publication_service.dart)
+- [`packages/soar_score_api_handlers/lib/handlers/publication_handlers.dart`](../../packages/soar_score_api_handlers/lib/handlers/publication_handlers.dart)

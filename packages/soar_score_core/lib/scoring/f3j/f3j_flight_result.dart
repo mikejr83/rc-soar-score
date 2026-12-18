@@ -6,6 +6,8 @@ import 'f3j_zero_reason.dart';
 
 /// The calculated result of one F3J flight, with its audit values.
 class F3jFlightResult extends Equatable {
+  /// Builds an F3J flight result. All point values are in points;
+  /// [zeroReasons] is empty for an ordinary zero.
   F3jFlightResult({
     required this.outcome,
     List<F3jZeroReason> zeroReasons = const [],
@@ -23,7 +25,10 @@ class F3jFlightResult extends Equatable {
   /// Why the flight scored zero; empty for an ordinary zero.
   final List<F3jZeroReason> zeroReasons;
 
+  /// True when the pilot landed after the round ended.
   final bool lateLanding;
+
+  /// Points earned for time flown.
   final double flightPoints;
 
   /// The landing bonus awarded; zero after a late landing or a forced zero.
@@ -51,6 +56,7 @@ class F3jFlightResult extends Equatable {
     retired: retired,
   );
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [
     outcome,

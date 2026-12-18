@@ -12,6 +12,206 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get scoreLockMenuScore => 'Lock score';
+
+  @override
+  String get scoreUnlockMenuScore => 'Unlock score';
+
+  @override
+  String get scoreLockMenuGroup => 'Lock group';
+
+  @override
+  String get scoreUnlockMenuGroup => 'Unlock group';
+
+  @override
+  String get scoreLockMenuRound => 'Lock round';
+
+  @override
+  String get scoreUnlockMenuRound => 'Unlock round';
+
+  @override
+  String get scoreLockNoteAdmin => 'Administration locked: unlock it first';
+
+  @override
+  String get scoreLockNoteUnsavedRows =>
+      'Save or discard the unsaved rows first';
+
+  @override
+  String get scoreLockNoteUnsavedRow =>
+      'Save or discard this row\'s edits first';
+
+  @override
+  String get scoreLockToolbarHint =>
+      'Locks this group so nothing in it can change.';
+
+  @override
+  String scoreLockedScoresChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scores locked',
+      one: '1 score locked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scoreLockTitleScore(String pilot) {
+    return 'Lock $pilot\'s score?';
+  }
+
+  @override
+  String scoreUnlockTitleScore(String pilot) {
+    return 'Unlock $pilot\'s score?';
+  }
+
+  @override
+  String scoreLockTitleGroup(String group, int round) {
+    return 'Lock group $group of round $round?';
+  }
+
+  @override
+  String scoreUnlockTitleGroup(String group, int round) {
+    return 'Unlock group $group of round $round?';
+  }
+
+  @override
+  String scoreLockTitleRound(int round) {
+    return 'Lock round $round?';
+  }
+
+  @override
+  String scoreUnlockTitleRound(int round) {
+    return 'Unlock round $round?';
+  }
+
+  @override
+  String scoreLockBodyScore(int round, String group) {
+    return 'Until it is unlocked, nobody can enter, correct, move or review this score in round $round, group $group.';
+  }
+
+  @override
+  String scoreUnlockBodyScore(int round, String group) {
+    return 'Clears this score\'s own lock in round $round, group $group. Entry also depends on the group, the round and the contest: if one of them is locked or the contest is completed, entry stays closed.';
+  }
+
+  @override
+  String scoreLockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: 'Locks the $scores scores in this group.',
+      one: 'Locks the 1 score in this group.',
+    );
+    return '$_temp0 Until it is unlocked, nobody can enter, correct, move or review them.';
+  }
+
+  @override
+  String scoreUnlockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: 'Clears this group\'s own lock on its $scores scores.',
+      one: 'Clears this group\'s own lock on its 1 score.',
+    );
+    return '$_temp0 Scores locked on their own stay locked, and entry still depends on the round and the contest.';
+  }
+
+  @override
+  String scoreLockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups groups',
+      one: '1 group',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores scores',
+      one: '1 score',
+    );
+    return 'Locks $_temp0 and $_temp1 of this round. Until it is unlocked, nobody can enter, correct, move or review them.';
+  }
+
+  @override
+  String scoreUnlockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups groups',
+      one: '1 group',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores scores',
+      one: '1 score',
+    );
+    return 'Clears this round\'s lock on $_temp0 and $_temp1. Groups and scores locked on their own stay locked, and entry still depends on the contest.';
+  }
+
+  @override
+  String scoreLockAlready(String lock) {
+    String _temp0 = intl.Intl.selectLogic(lock, {
+      'lock': 'It is already locked.',
+      'other': 'It is already unlocked.',
+    });
+    return '$_temp0 Nothing changes.';
+  }
+
+  @override
+  String get scoreLockNoteLabel => 'Note (optional)';
+
+  @override
+  String get scoreLockNoteHelp => 'Only directors can see this note.';
+
+  @override
+  String get scoreLockConfirm => 'Lock';
+
+  @override
+  String get scoreUnlockConfirm => 'Unlock';
+
+  @override
+  String get scoreLockClose => 'Close';
+
+  @override
+  String get scoreLockRetry => 'Try again';
+
+  @override
+  String get scoreLockStale =>
+      'This changed while the dialog was open. The page now shows what is stored; try again.';
+
+  @override
+  String get scoreLockFailed => 'The lock could not be changed.';
+
+  @override
+  String get scoreLockFollowUpFailed =>
+      'Unlocked, but the results could not be brought up to date. Try again to finish.';
+
+  @override
+  String get scoreLockDoneScore => 'Score locked.';
+
+  @override
+  String get scoreUnlockDoneScore => 'Score unlocked.';
+
+  @override
+  String get scoreLockDoneGroup => 'Group locked.';
+
+  @override
+  String get scoreUnlockDoneGroup => 'Group unlocked.';
+
+  @override
+  String get scoreLockDoneRound => 'Round locked.';
+
+  @override
+  String get scoreUnlockDoneRound => 'Round unlocked.';
+
+  @override
+  String get scoreLockCoverageChanged =>
+      'What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.';
+
+  @override
   String get aboutHeading => 'About';
 
   @override
@@ -444,6 +644,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardsScanToEnter => 'Scan to enter scores';
+
+  @override
+  String cardsScoresNotPrintedLead(int count, String rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Scores not printed for rounds $rounds.',
+      one: 'Scores not printed for round $rounds.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardsScoresNotPrintedText =>
+      'A re-flight counts there and which flight counts could not be confirmed (the results are being recalculated or could not be read). Open the report again in a moment; blank cards are not affected.';
 
   @override
   String get cardsSearchPilots => 'Search pilots';
@@ -2174,7 +2389,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get invitationsHelperNeedsTeam =>
+      'Add this helper to a team to send an invitation.';
+
+  @override
+  String get invitationsHelperTeamsOff => 'Turn on teams to invite helpers.';
+
+  @override
   String get invitationsLinkCopied => 'Link copied.';
+
+  @override
+  String get invitationsLinkStale =>
+      'This pilot’s link was changed by someone else. Reload the page to see the current one.';
+
+  @override
+  String get invitationsLinkUnavailable =>
+      'This pilot’s link can’t be shown now. Regenerate it to get a new one.';
+
+  @override
+  String get invitationsLinkUncertain =>
+      'This pilot’s link may have just been replaced. Regenerate again to get the current one.';
 
   @override
   String get invitationsLoadFailed =>
@@ -2210,18 +2444,52 @@ class AppLocalizationsEn extends AppLocalizations {
       'You’re offline, so invitations can’t be sent now.';
 
   @override
-  String get invitationsHelperNeedsTeam =>
-      'Add this helper to a team to send an invitation.';
-
-  @override
-  String get invitationsHelperTeamsOff => 'Turn on teams to invite helpers.';
-
-  @override
   String get invitationsOnlyPilots =>
       'Only pilots and helpers get invitations.';
 
   @override
   String get invitationsOpenCards => 'Open pilot cards';
+
+  @override
+  String get invitationsRegenerateBody =>
+      'The old link stops working at once: so do any QR code or email that carries it, and anyone using it is signed out of self-scoring. A new link is created, but it is not emailed. Use Send invitations to send it, and reprint the pilot card if you printed it.';
+
+  @override
+  String get invitationsRegenerateConfirm => 'Regenerate';
+
+  @override
+  String invitationsRegenerateConflictNotLoadedSnack(String name) {
+    return '$name’s link was just changed by someone else, so nothing was replaced here. The list could not be reloaded; reload the page to see the current link.';
+  }
+
+  @override
+  String invitationsRegenerateConflictSnack(String name) {
+    return '$name’s link was just changed by someone else, so nothing was replaced here. The list now shows the current link.';
+  }
+
+  @override
+  String get invitationsRegenerateFailedSnack =>
+      'The link could not be regenerated. The old link still works. Try again.';
+
+  @override
+  String invitationsRegenerateTitle(String name) {
+    return 'Regenerate the link for $name?';
+  }
+
+  @override
+  String invitationsRegenerateUncertainSnack(String name) {
+    return 'No answer came back for $name. The link may already have been replaced, so the old one may not work. Choose Regenerate again to get the current link.';
+  }
+
+  @override
+  String invitationsRegeneratedNotLoadedSnack(String name) {
+    return 'New link created for $name, but the list could not be reloaded. Reload the page to see it. The old link no longer works.';
+  }
+
+  @override
+  String invitationsRegeneratedSnack(String name) {
+    return 'New link created for $name. The old link no longer works. Use Send invitations to send the new one.';
+  }
 
   @override
   String get invitationsResultClose => 'Close';
@@ -3791,6 +4059,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get participantActionCopy => 'Copy invitation URL';
 
   @override
+  String get participantActionRegenerate => 'Regenerate invitation URL';
+
+  @override
   String get participantActionRemove => 'Remove';
 
   @override
@@ -4205,6 +4476,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get participantsEmpty => 'No participants yet.';
 
   @override
+  String get participantsEmptyImportHint =>
+      'Have a list of pilots? Import them from a CSV file.';
+
+  @override
   String get participantsEmptyText =>
       'Add people you’ve saved before, or create a new one.';
 
@@ -4261,6 +4536,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get participantsTitle => 'Participants';
+
+  @override
+  String get pilotAccountsCheckRest => 'Check the rest';
+
+  @override
+  String get pilotAccountsFindButton => 'Find pilot accounts';
+
+  @override
+  String pilotAccountsFoundHeading(int count) {
+    return 'Pilot accounts found: $count';
+  }
+
+  @override
+  String get pilotAccountsFoundHint =>
+      'Linking connects the pilot’s account to your pilot entry. Your pilot’s details are not changed.';
+
+  @override
+  String pilotAccountsLinkButton(int count) {
+    return 'Link $count selected';
+  }
+
+  @override
+  String pilotAccountsLinkFailed(int count) {
+    return 'Could not link: $count. They may no longer be listed. You can try again.';
+  }
+
+  @override
+  String pilotAccountsLinked(int count) {
+    return 'Linked: $count.';
+  }
+
+  @override
+  String get pilotAccountsLinking => 'Linking pilot accounts…';
+
+  @override
+  String get pilotAccountsNoneFound => 'No listed pilot account matched.';
+
+  @override
+  String pilotAccountsNotChecked(int count) {
+    return 'Not checked yet: $count.';
+  }
+
+  @override
+  String get pilotAccountsOffer =>
+      'Some of these pilots may already have an RC Soar Score account. You can look for them in the pilot directory and link them. Only pilots who chose to be listed are found.';
+
+  @override
+  String pilotAccountsRateLimited(int count) {
+    return 'Too many requests for now. Not done yet: $count. Try again in a few minutes.';
+  }
+
+  @override
+  String get pilotAccountsSearching => 'Looking in the pilot directory…';
+
+  @override
+  String pilotAccountsSkipped(int count) {
+    return 'Not looked up: $count (no email, FAI number or national ID, or already linked).';
+  }
+
+  @override
+  String get pilotAccountsUnavailable =>
+      'The pilot directory could not be reached. Try again later.';
 
   @override
   String get pilotCardsCancel => 'Cancel';
@@ -4492,6 +4829,85 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 pilot has no recognised country.',
     );
     return '$_temp0';
+  }
+
+  @override
+  String pilotImportCsvBadEmails(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The email addresses in rows $rows are not valid and were left blank.',
+      one: 'The email address in row $rows is not valid and was left blank.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pilotImportCsvButton => 'Import pilots from CSV…';
+
+  @override
+  String pilotImportCsvDuplicateOfRow(int row) {
+    return 'Looks like the pilot in row $row.';
+  }
+
+  @override
+  String get pilotImportCsvEmpty =>
+      'The file is empty. Add a header row and one pilot per row.';
+
+  @override
+  String get pilotImportCsvIntro =>
+      'Choose a CSV file with one pilot per row. The file is read here and you review the pilots before anything is saved.';
+
+  @override
+  String get pilotImportCsvLinkFailed => 'The link could not be opened.';
+
+  @override
+  String get pilotImportCsvMaybeHint =>
+      'Link adds missing details from the file to the participant you pick. Names and registration numbers are never overwritten.';
+
+  @override
+  String pilotImportCsvMissingColumn(String columns) {
+    return 'The header row is missing: $columns.';
+  }
+
+  @override
+  String get pilotImportCsvSchemaLink => 'How to format the file';
+
+  @override
+  String pilotImportCsvSkippedRows(int count, String rows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rows $rows have no first or last name and were left out.',
+      one: 'Row $rows has no first or last name and was left out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pilotImportCsvTemplateLink => 'Download the template';
+
+  @override
+  String get pilotImportCsvTitle => 'Import pilots from CSV';
+
+  @override
+  String pilotImportCsvTooLarge(int kb) {
+    return 'The file is larger than $kb KB. Split the file and import the parts.';
+  }
+
+  @override
+  String pilotImportCsvTooManyRows(int count, int max) {
+    return 'The file has $count pilots, but one import takes at most $max. Split the file and import the parts.';
+  }
+
+  @override
+  String get pilotImportCsvUnreadable =>
+      'The file could not be read as UTF-8 text. Save it as CSV (UTF-8) and try again.';
+
+  @override
+  String pilotImportCsvUnusedColumns(String columns) {
+    return 'Columns not used: $columns.';
   }
 
   @override
@@ -6873,6 +7289,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String scoreRetireBody(String pilot, int round) {
+    return '$pilot retires from round $round on. Their unscored flights from then on are not missing, and score entry is closed for them.';
+  }
+
+  @override
+  String get scoreRetireButton => 'Retire pilot';
+
+  @override
   String scoreRetireChoiceHeading(int round) {
     return 'Retiring from round $round:';
   }
@@ -6881,33 +7305,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String scoreRetireInstead(int round) {
     return 'Retire from round $round instead';
   }
-
-  @override
-  String scoreRetireStranded(String pilot, int round) {
-    return '$pilot already has entries from round $round on, so they would be retired before them:';
-  }
-
-  @override
-  String scoreRetireStrandedEntry(int round, int group, String state) {
-    String _temp0 = intl.Intl.selectLogic(state, {
-      'waiting': 'waiting for you',
-      'other': 'official',
-    });
-    return 'Round $round, group $group: $_temp0';
-  }
-
-  @override
-  String scoreRetireStrandedHint(int round) {
-    return 'Retiring from round $round keeps every entry in a round the pilot flew.';
-  }
-
-  @override
-  String scoreRetireBody(String pilot, int round) {
-    return '$pilot retires from round $round on. Their unscored flights from then on are not missing, and score entry is closed for them.';
-  }
-
-  @override
-  String get scoreRetireButton => 'Retire pilot';
 
   @override
   String scoreRetireKeptScores(int count, int round) {
@@ -6927,6 +7324,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scoreRetireNoChanges => 'No round count changes.';
+
+  @override
+  String scoreRetireStranded(String pilot, int round) {
+    return '$pilot already has entries from round $round on, so they would be retired before them:';
+  }
+
+  @override
+  String scoreRetireStrandedEntry(int round, int group, String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'waiting': 'waiting for you',
+      'other': 'official',
+    });
+    return 'Round $round, group $group: $_temp0';
+  }
+
+  @override
+  String scoreRetireStrandedHint(int round) {
+    return 'Retiring from round $round keeps every entry in a round the pilot flew.';
+  }
 
   @override
   String scoreRetireTitle(String pilot) {
@@ -7693,13 +8109,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get standingsKeyNoScore => '— = no score';
 
   @override
-  String get standingsKeyRetired =>
-      'R = retired: counts as 0, no flight expected';
-
-  @override
-  String get standingsRetiredSemantic => 'retired, counts as 0';
-
-  @override
   String standingsKeyPartial(int round, String partial) {
     return 'R$round partial: $partial';
   }
@@ -7713,6 +8122,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get standingsKeyRaw => 'Raw = total plus dropped rounds';
+
+  @override
+  String get standingsKeyRetired =>
+      'R = retired: counts as 0, no flight expected';
 
   @override
   String get standingsKeyRoundsNone => 'No rounds';
@@ -7789,6 +8202,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get standingsRawHelp =>
       'Total plus the dropped rounds. Not the score of each round.';
+
+  @override
+  String get standingsRetiredSemantic => 'retired, counts as 0';
 
   @override
   String get standingsReviewChip => 'Review';
@@ -10278,405 +10694,4 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Suggestion dismissed. It returns if another 48 hours pass without scores.';
-
-  @override
-  String get participantActionRegenerate => 'Regenerate invitation URL';
-
-  @override
-  String invitationsRegenerateTitle(String name) {
-    return 'Regenerate the link for $name?';
-  }
-
-  @override
-  String get invitationsRegenerateBody =>
-      'The old link stops working at once: so do any QR code or email that carries it, and anyone using it is signed out of self-scoring. A new link is created, but it is not emailed. Use Send invitations to send it, and reprint the pilot card if you printed it.';
-
-  @override
-  String get invitationsRegenerateConfirm => 'Regenerate';
-
-  @override
-  String invitationsRegeneratedSnack(String name) {
-    return 'New link created for $name. The old link no longer works. Use Send invitations to send the new one.';
-  }
-
-  @override
-  String invitationsRegeneratedNotLoadedSnack(String name) {
-    return 'New link created for $name, but the list could not be reloaded. Reload the page to see it. The old link no longer works.';
-  }
-
-  @override
-  String get invitationsRegenerateFailedSnack =>
-      'The link could not be regenerated. The old link still works. Try again.';
-
-  @override
-  String invitationsRegenerateUncertainSnack(String name) {
-    return 'No answer came back for $name. The link may already have been replaced, so the old one may not work. Choose Regenerate again to get the current link.';
-  }
-
-  @override
-  String get invitationsLinkUncertain =>
-      'This pilot’s link may have just been replaced. Regenerate again to get the current one.';
-
-  @override
-  String get invitationsLinkUnavailable =>
-      'This pilot’s link can’t be shown now. Regenerate it to get a new one.';
-
-  @override
-  String invitationsRegenerateConflictSnack(String name) {
-    return '$name’s link was just changed by someone else, so nothing was replaced here. The list now shows the current link.';
-  }
-
-  @override
-  String invitationsRegenerateConflictNotLoadedSnack(String name) {
-    return '$name’s link was just changed by someone else, so nothing was replaced here. The list could not be reloaded; reload the page to see the current link.';
-  }
-
-  @override
-  String get invitationsLinkStale =>
-      'This pilot’s link was changed by someone else. Reload the page to see the current one.';
-
-  @override
-  String get pilotImportCsvButton => 'Import pilots from CSV…';
-
-  @override
-  String get pilotImportCsvTitle => 'Import pilots from CSV';
-
-  @override
-  String get pilotImportCsvIntro =>
-      'Choose a CSV file with one pilot per row. The file is read here and you review the pilots before anything is saved.';
-
-  @override
-  String get pilotImportCsvSchemaLink => 'How to format the file';
-
-  @override
-  String get pilotImportCsvTemplateLink => 'Download the template';
-
-  @override
-  String get pilotImportCsvLinkFailed => 'The link could not be opened.';
-
-  @override
-  String get pilotImportCsvMaybeHint =>
-      'Link adds missing details from the file to the participant you pick. Names and registration numbers are never overwritten.';
-
-  @override
-  String pilotImportCsvDuplicateOfRow(int row) {
-    return 'Looks like the pilot in row $row.';
-  }
-
-  @override
-  String pilotImportCsvSkippedRows(int count, String rows) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Rows $rows have no first or last name and were left out.',
-      one: 'Row $rows has no first or last name and was left out.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String pilotImportCsvBadEmails(int count, String rows) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'The email addresses in rows $rows are not valid and were left blank.',
-      one: 'The email address in row $rows is not valid and was left blank.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String pilotImportCsvUnusedColumns(String columns) {
-    return 'Columns not used: $columns.';
-  }
-
-  @override
-  String get pilotImportCsvEmpty =>
-      'The file is empty. Add a header row and one pilot per row.';
-
-  @override
-  String pilotImportCsvMissingColumn(String columns) {
-    return 'The header row is missing: $columns.';
-  }
-
-  @override
-  String pilotImportCsvTooManyRows(int count, int max) {
-    return 'The file has $count pilots, but one import takes at most $max. Split the file and import the parts.';
-  }
-
-  @override
-  String pilotImportCsvTooLarge(int kb) {
-    return 'The file is larger than $kb KB. Split the file and import the parts.';
-  }
-
-  @override
-  String get pilotImportCsvUnreadable =>
-      'The file could not be read as UTF-8 text. Save it as CSV (UTF-8) and try again.';
-
-  @override
-  String get participantsEmptyImportHint =>
-      'Have a list of pilots? Import them from a CSV file.';
-
-  @override
-  String get pilotAccountsOffer =>
-      'Some of these pilots may already have an RC Soar Score account. You can look for them in the pilot directory and link them. Only pilots who chose to be listed are found.';
-
-  @override
-  String get pilotAccountsFindButton => 'Find pilot accounts';
-
-  @override
-  String get pilotAccountsSearching => 'Looking in the pilot directory…';
-
-  @override
-  String get pilotAccountsLinking => 'Linking pilot accounts…';
-
-  @override
-  String get pilotAccountsNoneFound => 'No listed pilot account matched.';
-
-  @override
-  String pilotAccountsFoundHeading(int count) {
-    return 'Pilot accounts found: $count';
-  }
-
-  @override
-  String get pilotAccountsFoundHint =>
-      'Linking connects the pilot’s account to your pilot entry. Your pilot’s details are not changed.';
-
-  @override
-  String pilotAccountsLinkButton(int count) {
-    return 'Link $count selected';
-  }
-
-  @override
-  String pilotAccountsLinked(int count) {
-    return 'Linked: $count.';
-  }
-
-  @override
-  String pilotAccountsLinkFailed(int count) {
-    return 'Could not link: $count. They may no longer be listed. You can try again.';
-  }
-
-  @override
-  String pilotAccountsRateLimited(int count) {
-    return 'Too many requests for now. Not done yet: $count. Try again in a few minutes.';
-  }
-
-  @override
-  String pilotAccountsNotChecked(int count) {
-    return 'Not checked yet: $count.';
-  }
-
-  @override
-  String get pilotAccountsCheckRest => 'Check the rest';
-
-  @override
-  String pilotAccountsSkipped(int count) {
-    return 'Not looked up: $count (no email, FAI number or national ID, or already linked).';
-  }
-
-  @override
-  String get pilotAccountsUnavailable =>
-      'The pilot directory could not be reached. Try again later.';
-
-  @override
-  String get scoreLockMenuScore => 'Lock score';
-
-  @override
-  String get scoreUnlockMenuScore => 'Unlock score';
-
-  @override
-  String get scoreLockMenuGroup => 'Lock group';
-
-  @override
-  String get scoreUnlockMenuGroup => 'Unlock group';
-
-  @override
-  String get scoreLockMenuRound => 'Lock round';
-
-  @override
-  String get scoreUnlockMenuRound => 'Unlock round';
-
-  @override
-  String get scoreLockNoteAdmin => 'Administration locked: unlock it first';
-
-  @override
-  String get scoreLockNoteUnsavedRows =>
-      'Save or discard the unsaved rows first';
-
-  @override
-  String get scoreLockNoteUnsavedRow =>
-      'Save or discard this row\'s edits first';
-
-  @override
-  String get scoreLockToolbarHint =>
-      'Locks this group so nothing in it can change.';
-
-  @override
-  String scoreLockedScoresChip(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count scores locked',
-      one: '1 score locked',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String scoreLockTitleScore(String pilot) {
-    return 'Lock $pilot\'s score?';
-  }
-
-  @override
-  String scoreUnlockTitleScore(String pilot) {
-    return 'Unlock $pilot\'s score?';
-  }
-
-  @override
-  String scoreLockTitleGroup(String group, int round) {
-    return 'Lock group $group of round $round?';
-  }
-
-  @override
-  String scoreUnlockTitleGroup(String group, int round) {
-    return 'Unlock group $group of round $round?';
-  }
-
-  @override
-  String scoreLockTitleRound(int round) {
-    return 'Lock round $round?';
-  }
-
-  @override
-  String scoreUnlockTitleRound(int round) {
-    return 'Unlock round $round?';
-  }
-
-  @override
-  String scoreLockBodyScore(int round, String group) {
-    return 'Until it is unlocked, nobody can enter, correct, move or review this score in round $round, group $group.';
-  }
-
-  @override
-  String scoreUnlockBodyScore(int round, String group) {
-    return 'Clears this score\'s own lock in round $round, group $group. Entry also depends on the group, the round and the contest: if one of them is locked or the contest is completed, entry stays closed.';
-  }
-
-  @override
-  String scoreLockBodyGroup(int scores) {
-    String _temp0 = intl.Intl.pluralLogic(
-      scores,
-      locale: localeName,
-      other: 'Locks the $scores scores in this group.',
-      one: 'Locks the 1 score in this group.',
-    );
-    return '$_temp0 Until it is unlocked, nobody can enter, correct, move or review them.';
-  }
-
-  @override
-  String scoreUnlockBodyGroup(int scores) {
-    String _temp0 = intl.Intl.pluralLogic(
-      scores,
-      locale: localeName,
-      other: 'Clears this group\'s own lock on its $scores scores.',
-      one: 'Clears this group\'s own lock on its 1 score.',
-    );
-    return '$_temp0 Scores locked on their own stay locked, and entry still depends on the round and the contest.';
-  }
-
-  @override
-  String scoreLockBodyRound(int groups, int scores) {
-    String _temp0 = intl.Intl.pluralLogic(
-      groups,
-      locale: localeName,
-      other: '$groups groups',
-      one: '1 group',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      scores,
-      locale: localeName,
-      other: '$scores scores',
-      one: '1 score',
-    );
-    return 'Locks $_temp0 and $_temp1 of this round. Until it is unlocked, nobody can enter, correct, move or review them.';
-  }
-
-  @override
-  String scoreUnlockBodyRound(int groups, int scores) {
-    String _temp0 = intl.Intl.pluralLogic(
-      groups,
-      locale: localeName,
-      other: '$groups groups',
-      one: '1 group',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      scores,
-      locale: localeName,
-      other: '$scores scores',
-      one: '1 score',
-    );
-    return 'Clears this round\'s lock on $_temp0 and $_temp1. Groups and scores locked on their own stay locked, and entry still depends on the contest.';
-  }
-
-  @override
-  String scoreLockAlready(String lock) {
-    String _temp0 = intl.Intl.selectLogic(lock, {
-      'lock': 'It is already locked.',
-      'other': 'It is already unlocked.',
-    });
-    return '$_temp0 Nothing changes.';
-  }
-
-  @override
-  String get scoreLockNoteLabel => 'Note (optional)';
-
-  @override
-  String get scoreLockNoteHelp => 'Only directors can see this note.';
-
-  @override
-  String get scoreLockConfirm => 'Lock';
-
-  @override
-  String get scoreUnlockConfirm => 'Unlock';
-
-  @override
-  String get scoreLockClose => 'Close';
-
-  @override
-  String get scoreLockRetry => 'Try again';
-
-  @override
-  String get scoreLockStale =>
-      'This changed while the dialog was open. The page now shows what is stored; try again.';
-
-  @override
-  String get scoreLockFailed => 'The lock could not be changed.';
-
-  @override
-  String get scoreLockFollowUpFailed =>
-      'Unlocked, but the results could not be brought up to date. Try again to finish.';
-
-  @override
-  String get scoreLockDoneScore => 'Score locked.';
-
-  @override
-  String get scoreUnlockDoneScore => 'Score unlocked.';
-
-  @override
-  String get scoreLockDoneGroup => 'Group locked.';
-
-  @override
-  String get scoreUnlockDoneGroup => 'Group unlocked.';
-
-  @override
-  String get scoreLockDoneRound => 'Round locked.';
-
-  @override
-  String get scoreUnlockDoneRound => 'Round unlocked.';
-
-  @override
-  String get scoreLockCoverageChanged =>
-      'What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.';
 }

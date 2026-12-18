@@ -53,9 +53,16 @@ class InvitationThrottle {
          clock: clock,
        );
 
+  /// The shared counter store, or null to count in memory only.
   final RequestThrottleStore? store;
+
+  /// The most link-open attempts a caller may make in one window.
   final int maxAttempts;
+
+  /// The failed attempts that block a caller for the rest of the window.
   final int maxFailures;
+
+  /// The fixed window the counters count over.
   final Duration window;
   final List<int> _keySecret;
   final DateTime Function() _clock;

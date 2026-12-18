@@ -258,6 +258,8 @@ class Repository implements core.Repository {
   @override
   final core.PromotionIntentRepository promotionIntentRepository;
 
+  /// The invitation repository, exposed in addition to the core
+  /// [Repository] interface.
   final core.InvitationRepository invitationRepository;
 
   @override
@@ -280,4 +282,5 @@ class Repository implements core.Repository {
   final core.ContestModelLinkRepository contestModelLinkRepository;
 }
 
+/// Builds the full Drift-backed [Repository] on [database].
 Repository createRepository(SoarScoreDatabase database) => Repository(database);

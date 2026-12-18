@@ -67,3 +67,10 @@
 - First successful publish sets `published_at` and `current_projection_id`
 - Subsequent successful publishes update `current_projection_id` only (Projection entities are immutable)
 - Reapplying the same visibility or claim transition is idempotent
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/publication/publication_identity.dart`](../../../packages/soar_score_core/lib/models/publication/publication_identity.dart)
+- [`packages/soar_score_core/lib/repositories/publication_identity_repository.dart`](../../../packages/soar_score_core/lib/repositories/publication_identity_repository.dart)
+- [`packages/soar_score_core/test/models/publication/publication_identity_test.dart`](../../../packages/soar_score_core/test/models/publication/publication_identity_test.dart)
+- [`packages/soar_score_data/lib/repositories/publication_identity_repository.dart`](../../../packages/soar_score_data/lib/repositories/publication_identity_repository.dart)

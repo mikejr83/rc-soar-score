@@ -3,9 +3,13 @@ import '../../enums/flight_outcome.dart';
 import '../../enums/score_field_kind.dart';
 import '../../enums/score_field_type.dart';
 import '../../errors/scoring_validation_error.dart';
+import '../group/group_score_entry.dart';
+import '../group/group_score_options.dart';
+import '../group/pilot_round.dart';
+import '../profile/duration_scoring_profile.dart';
 import '../profile/scoring_field_definition.dart';
 import '../profile/scoring_issue.dart';
-import '../profile/scoring_profile.dart';
+import '../recalculation/calculation_version.dart';
 import 'thermal_flight_result.dart';
 import 'thermal_options.dart';
 import 'thermal_zero_reason.dart';
@@ -14,12 +18,15 @@ import 'thermal_zero_reason.dart';
 ///
 /// Field keys and option keys follow
 /// `plan/data-model/examples/disciplines/thermal.md`.
-class ThermalProfile extends ScoringProfile {
+class ThermalProfile extends DurationScoringProfile {
+  /// Creates the official Thermal Duration profile.
   ThermalProfile();
 
+  /// The discipline this profile implements.
   @override
   DisciplineType get discipline => DisciplineType.thermalDuration;
 
+  /// The Thermal Duration rules version implemented by this profile.
   @override
   int get rulesVersion => 1;
 
@@ -35,6 +42,8 @@ class ThermalProfile extends ScoringProfile {
     'decimal_places': 0,
   };
 
+  /// The score fields for a Thermal flight: time flown in seconds and
+  /// whole-point flight and cumulative penalties.
   @override
   final List<ScoringFieldDefinition> fields = List.unmodifiable([
     ScoringFieldDefinition(
@@ -72,6 +81,12 @@ class ThermalProfile extends ScoringProfile {
       min: 0,
     ),
     ScoringFieldDefinition(
+      id: 'cumulative_penalty',
+      label: 'Cumulative Penalty',
+      type: ScoreFieldType.int,
+      min: 0,
+    ),
+    ScoringFieldDefinition(
       id: 'raw_score',
       label: 'Raw Score',
       type: ScoreFieldType.float,
@@ -83,7 +98,7 @@ class ThermalProfile extends ScoringProfile {
       components[id] == true;
 
   /// Out of bounds and an over-flight of more than a minute are mutually
-  /// exclusive, and the over-flight flag needs a time flown.
+  /// exclusive.
   @override
   List<ScoringIssue> validateCombination(Map<String, Object?> components) {
     final issues = <ScoringIssue>[];
@@ -97,15 +112,6 @@ class ThermalProfile extends ScoringProfile {
         ),
       );
     }
-    if (overflight && components['time_flown'] == null) {
-      issues.add(
-        const ScoringIssue(
-          code: 'required',
-          fieldId: 'time_flown',
-          message: 'Time flown is required with an overflight > 1 min.',
-        ),
-      );
-    }
     return issues;
   }
 
@@ -115,11 +121,14 @@ class ThermalProfile extends ScoringProfile {
   /// defaults. [landingBonus] is the point value of the landing table entry
   /// the pilot selected, which the caller resolves from the stored table.
   ///
-  /// Out of bounds or an over-flight of more than a minute is a forced zero:
-  /// time and landing are ignored and the reason is kept. A blank score is an
-  /// ordinary zero with no reason. The over-flight flag must be set exactly
-  /// when the time is more than a minute past the target. Anything invalid
-  /// throws [ScoringValidationError] and nothing is repaired.
+  /// Out of bounds or an over-flight of more than a minute is a forced zero
+  /// with the reason kept: time and landing are ignored. An over-flight flag
+  /// with an omitted or zero time is a forced zero with the overflight
+  /// reason (time unknown at the cutoff). A blank score is an ordinary zero
+  /// with no reason. The flag must be set exactly when a non-zero time is
+  /// more than a minute past the target. Anything invalid throws
+  /// [ScoringValidationError] and nothing is repaired.
+  @override
   ThermalFlightResult calculate(
     Map<String, Object?> components, {
     Map<String, Object?>? overrides,
@@ -136,7 +145,7 @@ class ThermalProfile extends ScoringProfile {
     final outOfBounds = _flag(components, 'out_of_bounds');
     final overflight = _flag(components, 'overflight_gt_one_min');
 
-    if (time != null && !outOfBounds) {
+    if (time != null && time > 0 && !outOfBounds) {
       final over = rules.isOverflightOverLimit(time);
       if (over != overflight) {
         throw ScoringValidationError([
@@ -186,4 +195,50 @@ class ThermalProfile extends ScoringProfile {
   /// The parsed options of a contest's [overrides] over the defaults.
   ThermalOptions options([Map<String, Object?>? overrides]) =>
       ThermalOptions.fromMap(resolveOptions(overrides));
+
+  @override
+  PilotRound toPilotRound(
+    DurationFlightResult result,
+    String pilotId, {
+    bool retired = false,
+  }) => (result as ThermalFlightResult).toPilotRound(pilotId, retired: retired);
+
+  /// If all pilots of a group receive a zero raw score, the points they are
+  /// awarded are 0 for the round, whatever the group's score mode
+  /// (`plan/business-requirements/disciplines/thermal.md`).
+  @override
+  List<GroupScoreEntry> groupScores(
+    List<PilotRound> pilots,
+    GroupScoreOptions options,
+  ) {
+    final allZeroRaw = pilots
+        .where((p) => !p.retired)
+        .every((p) => p.rawScore == 0);
+    if (!allZeroRaw) return super.groupScores(pilots, options);
+    return [
+      for (final p in pilots)
+        GroupScoreEntry(
+          pilotId: p.pilotId,
+          rawScore: p.rawScore,
+          groupScore: 0,
+        ),
+    ];
+  }
+
+  @override
+  GroupScoreOptions groupScoreOptions(Map<String, Object?> options) =>
+      this.options(options).groupScore;
+
+  @override
+  String get calculationVersion => thermalCalculationVersion;
+
+  @override
+  EntryFormHints entryFormHints(Map<String, Object?> overrides) {
+    final options = this.options(overrides);
+    return EntryFormHints(
+      // Thermal has no motor-restart concept, so the form never offers it.
+      motorRestartAllowed: false,
+      timeDecimals: options.targetTime.timeDecimals,
+    );
+  }
 }

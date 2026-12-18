@@ -48,3 +48,10 @@
 - Mutation through revision-based optimistic concurrency
 - Edits are additive updates; historical integrity is preserved through contest model snapshots
 - Deleting an entry creates a tombstone in the director stream. ContestModelLink snapshots are unaffected
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/teams/model_catalog.dart`](../../../packages/soar_score_core/lib/models/teams/model_catalog.dart)
+- [`packages/soar_score_core/lib/repositories/model_catalog_repository.dart`](../../../packages/soar_score_core/lib/repositories/model_catalog_repository.dart)
+- [`packages/soar_score_data/lib/repositories/model_catalog_repository.dart`](../../../packages/soar_score_data/lib/repositories/model_catalog_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/model_catalogs_table.dart`](../../../packages/soar_score_data/lib/schema/tables/model_catalogs_table.dart)

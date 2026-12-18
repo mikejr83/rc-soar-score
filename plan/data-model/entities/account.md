@@ -80,3 +80,11 @@ A deletion request removes data in the backend only. Data entered by a contest d
 - Account creation, update, archiving, and deletion are recorded in application logs, since account events are not scoped to a contest
 - System administrator actions that affect an account are audited
 - Not synced. The only account an installation holds is its own local account, which is claimed through the backend
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/accounts/account.dart`](../../../packages/soar_score_core/lib/models/accounts/account.dart)
+- [`packages/soar_score_core/lib/repositories/account_repository.dart`](../../../packages/soar_score_core/lib/repositories/account_repository.dart)
+- [`packages/soar_score_core/test/models/accounts/account_test.dart`](../../../packages/soar_score_core/test/models/accounts/account_test.dart)
+- [`packages/soar_score_data/lib/repositories/account_repository.dart`](../../../packages/soar_score_data/lib/repositories/account_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/accounts_table.dart`](../../../packages/soar_score_data/lib/schema/tables/accounts_table.dart)

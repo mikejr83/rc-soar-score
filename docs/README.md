@@ -8,6 +8,12 @@ These documents are licensed under [CC BY 4.0](https://creativecommons.org/licen
 
 - [Architecture decision records](adr/README.md): why the project made its major technical choices, with an index and how to add one.
 
+## Architecture
+
+- [Contest App Architecture](architecture/contest-app-architecture.md): implementation-level architecture and behavior for `apps/soar_score_contest`.
+- [Application Page Map](architecture/page-map.md): user-facing page names mapped to routes and source files across all applications.
+- [Scoring Lifecycle](architecture/scoring-lifecycle.md): how scores become official, re-flights, discards, and transactional invariants.
+
 ## Development setup
 
 - [Environment Setup](environment-setup.md): tools and steps to build, run and test on a development machine.
@@ -33,5 +39,6 @@ These documents are licensed under [CC BY 4.0](https://creativecommons.org/licen
 ## User guides
 
 - [Install the Windows Alpha](install-alpha.md): downloading and running the offline F5J alpha of the contest app.
+- [Import pilots from CSV](import-pilots-from-csv.md): adding pilots from a CSV file (with [template](pilots-template.csv)) to your participants list.
 - [Import pilots from GliderScore](import-pilots-from-gliderscore.md): adding pilots from a GliderScore database to your participants list.
 - [Import competitions from GliderScore](import-competitions-from-gliderscore.md): turning GliderScore competitions into contests, with their draw and scores.

@@ -4,6 +4,8 @@ import 'drift_repository.dart';
 import '../sync/drift_sync_store.dart';
 import '../sync/table_mapper.dart';
 
+/// Confirmed source-pilot import links in the database, plus the pilots
+/// whose links are waiting on a review.
 class PilotImportLinkRepository extends DriftRepository
     implements core.PilotImportLinkRepository {
   PilotImportLinkRepository(super.db, {super.stores});

@@ -1,41 +1,77 @@
 import 'package:equatable/equatable.dart';
 
-import '../f5j/f5j_flight_result.dart';
+import '../../enums/flight_outcome.dart';
 import '../group/group_score_entry.dart';
+import '../profile/duration_scoring_profile.dart';
 import '../standings/pilot_ranking.dart';
 import '../standings/team_place.dart';
 import '../totals/contest_total.dart';
+import 'recalculation_view.dart';
 import 'round_flight_selection.dart';
 
 /// One recomputed flight with its group score and whether it counts.
-class F5jRoundFlight extends Equatable {
-  const F5jRoundFlight({
+class RoundFlight extends Equatable implements RecalcFlightView {
+  /// Builds one recomputed flight.
+  const RoundFlight({
     required this.round,
     required this.pilotId,
     this.flightSequence = 1,
     required this.flight,
     required this.group,
     this.selected = true,
-    this.selection = F5jSelectionReason.only,
+    this.selection = FlightSelectionReason.only,
   });
 
+  /// The round ordinal.
+  @override
   final int round;
+
+  /// The id of the pilot.
+  @override
   final String pilotId;
 
   /// The flight's order within the round: the original is 1, a re-flight
   /// takes the next number.
+  @override
   final int flightSequence;
-  final F5jFlightResult flight;
+
+  /// The calculated result of the flight.
+  @override
+  final DurationFlightResult flight;
 
   /// The score in the flight's own group.
+  @override
   final GroupScoreEntry group;
 
   /// Whether the flight counts for the pilot's round score and totals.
+  @override
   final bool selected;
 
   /// Why the flight does or does not count.
-  final F5jSelectionReason selection;
+  @override
+  final FlightSelectionReason selection;
 
+  /// `zero` for a forced zero or a blank score, otherwise `scored`.
+  @override
+  FlightOutcome get outcome => flight.outcome;
+
+  /// The unrounded raw score of the flight.
+  @override
+  double get rawScore => flight.rawScore;
+
+  /// The landing bonus awarded.
+  @override
+  double get landingBonus => flight.landingBonus;
+
+  /// Whole points deducted by a flight penalty.
+  @override
+  double get flightPenalty => flight.flightPenalty;
+
+  /// The group score after the single final rounding or truncation.
+  @override
+  double get groupScore => group.groupScore;
+
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [
     round,
@@ -49,8 +85,9 @@ class F5jRoundFlight extends Equatable {
 }
 
 /// The standings as of one completed round.
-class F5jStanding extends Equatable {
-  F5jStanding({
+class Standing extends Equatable implements RecalcStandingView {
+  /// Builds the standings as of one completed round.
+  Standing({
     required this.asOfRound,
     required List<ContestTotal> totals,
     required this.ranking,
@@ -58,11 +95,23 @@ class F5jStanding extends Equatable {
   }) : totals = List.unmodifiable(totals),
        teams = List.unmodifiable(teams);
 
+  /// The round through which the standing is computed.
+  @override
   final int asOfRound;
+
+  /// Every pilot's contest total as of the round.
+  @override
   final List<ContestTotal> totals;
+
+  /// The pilot places from the totals.
+  @override
   final PilotRanking ranking;
+
+  /// The team places, when the contest uses teams.
+  @override
   final List<TeamPlace> teams;
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [asOfRound, totals, ranking, teams];
 }
@@ -71,24 +120,33 @@ class F5jStanding extends Equatable {
 ///
 /// The data layer stamps these with the configuration and matrix revisions
 /// they were computed under; [calculationVersion] is stamped here.
-class F5jRecalculation extends Equatable {
-  F5jRecalculation({
+class Recalculation extends Equatable implements RecalculationView {
+  /// Builds the derived results of a recalculation.
+  Recalculation({
     required this.calculationVersion,
     required this.fromRound,
-    required List<F5jRoundFlight> flights,
-    required List<F5jStanding> standings,
+    required List<RoundFlight> flights,
+    required List<Standing> standings,
   }) : flights = List.unmodifiable(flights),
        standings = List.unmodifiable(standings);
 
+  /// The calculation logic version these results were computed with.
+  @override
   final String calculationVersion;
+
+  /// The first round that was recomputed; 1 means everything.
+  @override
   final int fromRound;
 
   /// Flights of every round from [fromRound] on, by round, group and pilot.
-  final List<F5jRoundFlight> flights;
+  @override
+  final List<RoundFlight> flights;
 
   /// One standing per completed round from [fromRound] on.
-  final List<F5jStanding> standings;
+  @override
+  final List<Standing> standings;
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [
     calculationVersion,

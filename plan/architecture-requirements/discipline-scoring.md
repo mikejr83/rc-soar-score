@@ -104,3 +104,12 @@ The service must calculate scores in the following logical order. Each stage mus
 4. F3J tests must cover working-time limits, fractional seconds, late landing without a landing bonus, and the fixed late-landing penalty.
 5. Golden calculation fixtures must record raw inputs, profile and configuration versions, intermediate values where needed for audit, and final values. The service and any offline calculation library must pass the same fixtures.
 6. Property-based or equivalent invariant tests should verify that scores never become negative where the profile forbids it, normalization never divides by zero, rejected inputs do not mutate official data, and recalculation is deterministic.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/scoring/f5j/f5j_profile.dart`](../../packages/soar_score_core/lib/scoring/f5j/f5j_profile.dart)
+- [`packages/soar_score_core/lib/scoring/ales/ales_profile.dart`](../../packages/soar_score_core/lib/scoring/ales/ales_profile.dart)
+- [`packages/soar_score_core/lib/scoring/f3j/f3j_profile.dart`](../../packages/soar_score_core/lib/scoring/f3j/f3j_profile.dart)
+- [`packages/soar_score_core/lib/scoring/group/group_score_calculator.dart`](../../packages/soar_score_core/lib/scoring/group/group_score_calculator.dart)
+- [`packages/soar_score_core/lib/services/recalculation/recalculation_service.dart`](../../packages/soar_score_core/lib/services/recalculation/recalculation_service.dart)
+- [`packages/soar_score_core/lib/services/discipline_config_validator.dart`](../../packages/soar_score_core/lib/services/discipline_config_validator.dart)

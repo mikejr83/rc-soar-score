@@ -69,6 +69,22 @@ void _tests(Backend backend) {
           metadata: meta(),
         );
 
+    Future<void> enterPenalty(MatrixSlot slot, int seconds, int penalty) =>
+        scores.enterOfficialScore(
+          contestId,
+          slot.assignmentId,
+          clientMutationId: 'entry-${mutations++}',
+          baseScoreRevision: 0,
+          components: {
+            'time_flown': seconds,
+            'launch_height': 200,
+            'landing': 'points_50',
+            'cumulative_penalty': penalty,
+          },
+          actorId: actor,
+          metadata: meta(),
+        );
+
     /// Re-flies the whole first group as group 2 (flight sequence [sequence]),
     /// awarding the pilots in [claimants]. Returns the new slots, in pilot
     /// order.
@@ -464,6 +480,42 @@ void _tests(Backend backend) {
       expect(flights, hasLength(4));
       expect(flights.values.every((f) => f.isSelected), isTrue);
       expect((await results.read(contestId)).isPreliminary, isFalse);
+    });
+
+    test('a penalty on a superseded flight counts in the standings and '
+        'stays on its flight', () async {
+      // Pilot 1 is the claimant, so pilot 0 keeps the better of its two
+      // flights (the original, 450 of 540 raw, 833.3).
+      for (var i = 0; i < 4; i++) {
+        await enter(firstRound[i], [500, 540, 580, 590][i]);
+      }
+      final again = await reflyGroup(claimants: {1});
+      await enterPenalty(again[0], 400, 400);
+      await enter(again[1], 590);
+      await enter(again[2], 500);
+      await enter(again[3], 500);
+
+      final flights = await storedFlights();
+      final pilots = [for (final s in firstRound) s.participationId];
+      // The penalty stays on the unselected re-flight.
+      expect(flights[(pilots[0], 1)]!.isSelected, isTrue);
+      expect(flights[(pilots[0], 1)]!.cumulativePenalty, isNull);
+      expect(flights[(pilots[0], 2)]!.isSelected, isFalse);
+      expect(flights[(pilots[0], 2)]!.cumulativePenalty, 400);
+
+      final read = await results.read(contestId);
+      final byPilot = {
+        for (final s in read.standings) s.contestParticipationId: s,
+      };
+      // The unselected flight's penalty still counts for the round.
+      expect(byPilot[pilots[0]]!.penaltyTotal, 400);
+      expect(
+        byPilot[pilots[0]]!.overallScore,
+        closeTo(450 / 540 * 1000 - 400, 1),
+      );
+      expect(byPilot[pilots[1]]!.penaltyTotal, 0);
+      expect(byPilot[pilots[2]]!.penaltyTotal, 0);
+      expect(byPilot[pilots[3]]!.penaltyTotal, 0);
     });
   });
 }

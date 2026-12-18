@@ -7,7 +7,7 @@ import '../models/scores/official_score.dart';
 import '../models/scores/score_attempt.dart';
 import '../models/scores/score_placeholder.dart';
 import '../repositories/repository.dart';
-import '../scoring/recalculation/f5j_contest_input.dart';
+import '../scoring/recalculation/contest_input.dart';
 import '../scoring/standings/team_entry.dart';
 import 'landing_bonus.dart';
 import 'reflight_claims.dart';
@@ -53,8 +53,9 @@ class ScoredSlot {
   int get group => assignment.group;
 }
 
-/// The engine input for a contest, built from the stored official scores,
-/// with what the results need to flag themselves preliminary.
+/// The engine input for a duration-discipline contest, built from the stored
+/// official scores, with what the results need to flag themselves
+/// preliminary.
 ///
 /// Only flights credited to the round they were scheduled in are counted;
 /// a make-up flight credited to another round waits for its own handling.
@@ -63,8 +64,8 @@ class ScoredSlot {
 /// alike, each in its own group. The engine normalizes each group separately
 /// and then chooses the one flight that counts for the pilot's round (see
 /// `selectRoundFlight`); this class does not pick between flights.
-class F5jResultsInput {
-  F5jResultsInput._({
+class ContestResultsInput {
+  ContestResultsInput._({
     required this.input,
     required this.scored,
     required this.completedRounds,
@@ -80,7 +81,7 @@ class F5jResultsInput {
   /// ([ScoredSlot.isPreliminary]). Nothing built that way may be stored: it
   /// exists for the pilot's own views, while official results read official
   /// scores only.
-  static Future<F5jResultsInput> build(
+  static Future<ContestResultsInput> build(
     Repository repository, {
     required Id contestId,
     required ContestConfigurationRevision revision,
@@ -125,12 +126,12 @@ class F5jResultsInput {
     }
 
     final scored = <ScoredSlot>[];
-    final roundInputs = <F5jRoundInput>[];
+    final roundInputs = <RoundInput>[];
     final incompleteRounds = <int>{};
     final incompleteGroups = <(int, int)>{};
     var completedRounds = 0;
     for (final round in rounds) {
-      final groups = <int, List<F5jFlightEntry>>{};
+      final groups = <int, List<FlightEntry>>{};
       final pendingClaims = <String, int>{};
       final live = claims.standing(
         await repository.matrixAssignmentRepository.listLiveForRound(round.id),
@@ -175,10 +176,12 @@ class F5jResultsInput {
         groups
             .putIfAbsent(assignment.group, () => [])
             .add(
-              F5jFlightEntry(
+              FlightEntry(
                 pilotId: participation.id.value,
                 components: components,
                 landingBonus: await landing.bonusOf(components),
+                cumulativePenalty:
+                    (components['cumulative_penalty'] as int? ?? 0).toDouble(),
                 retired: retired,
                 flightSequence: assignment.flightSequence,
                 claimed: claims.isClaimed(assignment),
@@ -189,7 +192,7 @@ class F5jResultsInput {
       completedRounds = round.ordinal;
       final numbers = groups.keys.toList()..sort();
       roundInputs.add(
-        F5jRoundInput(
+        RoundInput(
           round: round.ordinal,
           groups: [for (final number in numbers) groups[number]!],
           pendingClaims: pendingClaims,
@@ -214,8 +217,8 @@ class F5jResultsInput {
       }
     }
 
-    return F5jResultsInput._(
-      input: F5jContestInput(
+    return ContestResultsInput._(
+      input: ContestInput(
         pilotIds: [for (final p in pilots) p.id.value],
         rounds: roundInputs,
         retiredAtRound: {
@@ -231,7 +234,9 @@ class F5jResultsInput {
     );
   }
 
-  final F5jContestInput input;
+  /// The recalculation engine's input: the pilots, the rounds with their
+  /// entered flights, the pilots' retirement rounds, and the teams.
+  final ContestInput input;
 
   /// Every flight that has an official score.
   final List<ScoredSlot> scored;

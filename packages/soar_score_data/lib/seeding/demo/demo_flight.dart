@@ -1,7 +1,9 @@
 import 'dart:math';
 
-/// One flight the demo scores: the F5J components entered for a slot and, for
-/// a corrected score, the wrong entry that came first.
+import 'package:soar_score_core/soar_score_core.dart' as core;
+
+/// One flight the demo scores: the discipline's components entered for a
+/// slot and, for a corrected score, the wrong entry that came first.
 class DemoFlight {
   DemoFlight(this.components, {this.mistaken, this.mistakenReason});
 
@@ -14,19 +16,33 @@ class DemoFlight {
   /// [mistaken] is set and no reason is given.
   final String? mistakenReason;
 
-  /// The flight for slot [index] of round [round] of contest [contest].
+  /// The [discipline]'s flight for slot [index] of round [round] of contest
+  /// [contest].
   ///
   /// Mostly ordinary flights with a deterministic spread; the first rounds
-  /// also carry the cases a director meets: a corrected timer, a flight
-  /// penalty, a late landing and a motor restart that scores zero, plus a
-  /// cumulative penalty applied in one slot and removed (with a recorded
-  /// reason) in another.
+  /// also carry the cases a director meets. In F5J: a corrected timer, a
+  /// flight penalty, a late landing and a motor restart that scores zero,
+  /// plus a cumulative penalty applied in one slot and removed (with a
+  /// recorded reason) in another. In ALES: a corrected timer, a flight
+  /// penalty, an over-flight of more than a minute past the target and a
+  /// motor restart, both of them scoring zero. In Thermal: a corrected
+  /// timer, a flight penalty, an over-flight deduction just past the
+  /// target, an over-flight of more than a minute and an out-of-bounds
+  /// landing, both scoring zero, plus a cumulative penalty applied in one
+  /// slot and removed (with a recorded reason) in another.
   static DemoFlight of({
+    required core.DisciplineType discipline,
     required int contest,
     required int round,
     required int index,
   }) {
     final random = Random(contest * 10007 + round * 101 + index);
+    if (discipline == core.DisciplineType.ales) {
+      return _ales(random, round, index);
+    }
+    if (discipline == core.DisciplineType.thermalDuration) {
+      return _thermal(random, round, index);
+    }
     final landing = 50 - 5 * random.nextInt(6);
     final ordinary = <String, Object?>{
       'time_flown': random.nextInt(4) == 0 ? 599 : 420 + random.nextInt(170),
@@ -51,6 +67,66 @@ class DemoFlight {
       // recorded reason. Both in round 4, slots the other cases do not take.
       (4, 0) => DemoFlight({...ordinary, 'cumulative_penalty': 30}),
       (4, 1) => DemoFlight(
+        {...ordinary, 'cumulative_penalty': 0},
+        mistaken: {...ordinary, 'cumulative_penalty': 50},
+        mistakenReason: 'Penalty removed: the timer slip was a misread',
+      ),
+      _ => DemoFlight(ordinary),
+    };
+  }
+
+  /// The ALES flight for a slot. The time stays around the 600 second
+  /// target, sometimes under it and sometimes slightly over, and the landing
+  /// selects its points straight off the standard table.
+  static DemoFlight _ales(Random random, int round, int index) {
+    final landing = 50 - 5 * random.nextInt(6);
+    final ordinary = <String, Object?>{
+      'time_flown': 540 + random.nextInt(116),
+      'landing': 'points_$landing',
+    };
+    return switch ((round, index)) {
+      (1, 0) => DemoFlight(
+        {...ordinary, 'time_flown': 585},
+        mistaken: {...ordinary, 'time_flown': 358},
+      ),
+      (1, 1) => DemoFlight({...ordinary, 'flight_penalty': 20}),
+      // A flight more than a minute past the target is a forced zero with
+      // the over-flight flag set, as the entry form requires.
+      (2, 1) => DemoFlight({'time_flown': 685, 'overflight_gt_one_min': true}),
+      // A zeroing flight records no time or landing, as the entry form would.
+      (3, 2) => DemoFlight({'motor_restart': true}),
+      _ => DemoFlight(ordinary),
+    };
+  }
+
+  /// The Thermal flight for a slot. The time stays around the 600 second
+  /// target, sometimes under it and sometimes slightly over, and the landing
+  /// selects its points straight off the standard table.
+  static DemoFlight _thermal(Random random, int round, int index) {
+    final landing = 50 - 5 * random.nextInt(6);
+    final ordinary = <String, Object?>{
+      'time_flown': 540 + random.nextInt(116),
+      'landing': 'points_$landing',
+    };
+    return switch ((round, index)) {
+      (1, 0) => DemoFlight(
+        {...ordinary, 'time_flown': 585},
+        mistaken: {...ordinary, 'time_flown': 358},
+      ),
+      (1, 1) => DemoFlight({...ordinary, 'flight_penalty': 20}),
+      // A flight slightly past the target loses the over-flight deduction,
+      // twice the excess seconds, but still scores.
+      (2, 0) => DemoFlight({...ordinary, 'time_flown': 640}),
+      // A flight more than a minute past the target is a forced zero with
+      // the over-flight flag set, as the entry form requires.
+      (2, 1) => DemoFlight({'time_flown': 685, 'overflight_gt_one_min': true}),
+      // An out-of-bounds landing is a forced zero and records no time or
+      // landing, as the entry form would.
+      (3, 0) => DemoFlight({'out_of_bounds': true}),
+      // A cumulative penalty applied to one slot, removed from another with a
+      // recorded reason. Both in round 3, slots the other cases do not take.
+      (3, 1) => DemoFlight({...ordinary, 'cumulative_penalty': 30}),
+      (3, 2) => DemoFlight(
         {...ordinary, 'cumulative_penalty': 0},
         mistaken: {...ordinary, 'cumulative_penalty': 50},
         mistakenReason: 'Penalty removed: the timer slip was a misread',

@@ -7,7 +7,7 @@ This package contains presentational-only widgets with no state or data access l
 ## Packages
 
 - `widgets/` — reusable leaf widgets (e.g., `ScoreCard`)
-- `components/` — larger composite components (cards, tables, forms — to be added)
+- [`components/`](lib/components/README.md) — larger composite components (cards, tables, forms — to be added)
 - `theme/` — shared theme configurations and tokens
 
 ## Key widgets

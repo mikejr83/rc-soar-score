@@ -11,9 +11,13 @@ import 'scoring_issue.dart';
 /// Field ids and meanings never change within a [rulesVersion]; a changed rule
 /// needs a new version so historical scores are not reinterpreted.
 abstract class ScoringProfile {
+  /// Creates an empty profile; concrete profiles override the members.
   const ScoringProfile();
 
+  /// The discipline this profile implements.
   DisciplineType get discipline;
+
+  /// The rules version; field ids are immutable within a version.
   int get rulesVersion;
 
   /// Machine-readable definitions of every input, status and derived field.
@@ -28,6 +32,7 @@ abstract class ScoringProfile {
   List<ScoringIssue> validateCombination(Map<String, Object?> components) =>
       const [];
 
+  /// The definition of the field with [id], or null if none matches.
   ScoringFieldDefinition? field(String id) {
     for (final f in fields) {
       if (f.id == id) return f;

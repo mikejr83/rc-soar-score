@@ -40,3 +40,10 @@ Created when a signed-in user claims an installation's Local account. Never modi
 
 - Creation is recorded in application logs
 - Not synced
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/accounts/account_alias.dart`](../../../packages/soar_score_core/lib/models/accounts/account_alias.dart)
+- [`packages/soar_score_core/lib/repositories/account_alias_repository.dart`](../../../packages/soar_score_core/lib/repositories/account_alias_repository.dart)
+- [`packages/soar_score_data/lib/repositories/account_alias_repository.dart`](../../../packages/soar_score_data/lib/repositories/account_alias_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/account_aliases_table.dart`](../../../packages/soar_score_data/lib/schema/tables/account_aliases_table.dart)

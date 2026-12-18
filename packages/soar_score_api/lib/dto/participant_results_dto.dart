@@ -207,6 +207,7 @@ class ParticipantOverallResultsDto {
   Map<String, dynamic> toJson() => _$ParticipantOverallResultsDtoToJson(this);
 }
 
+/// One line of the overall team standings.
 @JsonSerializable(
   checked: true,
   fieldRename: FieldRename.snake,

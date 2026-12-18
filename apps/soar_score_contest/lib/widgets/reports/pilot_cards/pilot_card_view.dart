@@ -245,6 +245,9 @@ class PilotCardView extends StatelessWidget {
           ),
           for (final row in rows)
             Row(
+              key: ValueKey(
+                'card-row-${pilot.participationId.value}-${row.round}',
+              ),
               mainAxisSize: MainAxisSize.min,
               children: [
                 for (var i = 0; i < columns.length; i++)

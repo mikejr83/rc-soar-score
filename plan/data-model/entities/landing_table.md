@@ -47,3 +47,11 @@
 
 - System tables synchronize down to every client. A director's tables synchronize with that director's data
 - Because tables never change, synchronization only ever adds rows
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/landing/landing_table.dart`](../../../packages/soar_score_core/lib/models/landing/landing_table.dart)
+- [`packages/soar_score_core/lib/repositories/landing_table_repository.dart`](../../../packages/soar_score_core/lib/repositories/landing_table_repository.dart)
+- [`packages/soar_score_data/lib/repositories/landing_table_repository.dart`](../../../packages/soar_score_data/lib/repositories/landing_table_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/landing_tables_table.dart`](../../../packages/soar_score_data/lib/schema/tables/landing_tables_table.dart)
+- [`packages/soar_score_data/test/repositories/landing_table_repository_test.dart`](../../../packages/soar_score_data/test/repositories/landing_table_repository_test.dart)

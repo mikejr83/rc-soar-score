@@ -19,7 +19,7 @@ Follow this procedure sequentially to process reviewer feedback, plan surgical c
     
     > **Prompt to Agent:** "Read `.kilo/pr_context.md` and inspect the referenced files. Analyze the root cause of the review feedback and draft a step-by-step resolution plan. Write the final output strictly to `.kilo/PR_REVISION_PLAN.md`."
     
-    The `@pr-planner` agent will inspect the code base (read-only) and emit `.kilo/PR_REVISION_PLAN.md`.
+    The `pr-planner` agent will inspect the code base (read-only) and emit `.kilo/PR_REVISION_PLAN.md`.
   </Step>
 
   <Step subtitle="Optional Gate" title="Review & Approve Plan">
@@ -34,7 +34,7 @@ Follow this procedure sequentially to process reviewer feedback, plan surgical c
     
     > **Prompt to Agent:** "Read `.kilo/PR_REVISION_PLAN.md` and apply the exact modifications to the listed files. Do not modify files outside the plan. Once edits are applied, run the specified verification suite."
     
-    The `@pr-implementer` agent will make minimal edits and run test commands via `bash`.
+    The `pr-implementer` agent will make minimal edits and run test commands via `bash`.
   </Step>
 
   <Step subtitle="Final Verification" title="Stage Changes & Update PR">

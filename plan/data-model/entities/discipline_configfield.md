@@ -54,3 +54,8 @@ Drafted → Published → (optional) superseded by new version
 
 - All modifications create audit records with field key, value change, author, and timestamp.
 - Published versions create new field rows in the new version; old rows unchanged.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/discipline/discipline_config_field.dart`](../../../packages/soar_score_core/lib/models/discipline/discipline_config_field.dart)
+- [`packages/soar_score_data/lib/schema/tables/discipline_config_fields_table.dart`](../../../packages/soar_score_data/lib/schema/tables/discipline_config_fields_table.dart)

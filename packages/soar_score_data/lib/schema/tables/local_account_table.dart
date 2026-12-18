@@ -31,6 +31,7 @@ class LocalAccount extends Table {
   /// sign-in cannot reach it, even offline.
   TextColumn get linkedSubject => text().nullable()();
 
+  /// The UTC instant the Local account was created.
   TextColumn get createdAt => text()();
 
   @override

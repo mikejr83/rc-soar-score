@@ -37,6 +37,11 @@ import 'package:soar_score_core/soar_score_core.dart';
 /// publication, a delisting or a hiding of results takes to show (#906).
 const publicCacheControl = 'public, max-age=30';
 
+/// Builds the `/public` [Handler] for the sign-in-free reads and
+/// publications described above.
+///
+/// With [enabled] false (the embedded server) both routes answer 409
+/// `publishing_not_available`.
 Handler buildPublicHandler(Repository repository, {required bool enabled}) {
   final service = PublicPublicationService(repository);
   final router = Router();

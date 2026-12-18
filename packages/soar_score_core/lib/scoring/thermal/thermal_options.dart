@@ -86,9 +86,14 @@ class ThermalOptions extends Equatable {
     );
   }
 
+  /// Target-time scoring: points per second, the target time in seconds, and
+  /// the fractional-second digits.
   final TargetTimeRules targetTime;
+
+  /// How the flight feeds into the group score.
   final GroupScoreOptions groupScore;
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [targetTime, groupScore];
 }

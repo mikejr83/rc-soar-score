@@ -982,6 +982,19 @@ Each entry maps the key the scorer selects to the points awarded. The landing "t
     "display_order": 5,
     "is_zero_reason": false,
     "created_at": "2026-09-15T00:00:00Z"
+  },
+  {
+    "id": "019a3c4b-8f2a-7b1c-9d4e-6f5a3b2c3c19",
+    "discipline_profile_id": "019a3c4b-8f2a-7b1c-9d4e-6f5a3b2c3c01",
+    "field_key": "cumulative_penalty",
+    "field_type": "int",
+    "name": "Cumulative Penalty",
+    "description": "Points the director applies by judgement to the total. Tri-state: absent means never applied, a positive value is applied, and 0 means applied then removed. Only the director may apply it; removing one is an official correction with a recorded reason.",
+    "required": false,
+    "validation": { "gte": 0 },
+    "display_order": 6,
+    "is_zero_reason": false,
+    "created_at": "2026-09-15T00:00:00Z"
   }
 ]
 ```

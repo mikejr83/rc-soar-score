@@ -55,3 +55,10 @@ Recomputed by the calculator whenever a flight result, a cumulative penalty, a r
 
 - Written only by the calculator. Other clients receive standings read-only, and they are never merged
 - The service recomputes after it receives changed raw scores and does not trust uploaded standings
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/results/participation_standing.dart`](../../../packages/soar_score_core/lib/models/results/participation_standing.dart)
+- [`packages/soar_score_core/lib/repositories/participation_standing_repository.dart`](../../../packages/soar_score_core/lib/repositories/participation_standing_repository.dart)
+- [`packages/soar_score_data/lib/repositories/participation_standing_repository.dart`](../../../packages/soar_score_data/lib/repositories/participation_standing_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/participation_standings_table.dart`](../../../packages/soar_score_data/lib/schema/tables/participation_standings_table.dart)

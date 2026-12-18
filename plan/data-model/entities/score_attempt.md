@@ -61,3 +61,11 @@ Created once, never modified (append-only)
 - Director corrections create new attempts that never overwrite source history
 - Mutations: creation only (append-only history)
 - Idempotent creation guarded by client_mutation_id
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/scores/score_attempt.dart`](../../../packages/soar_score_core/lib/models/scores/score_attempt.dart)
+- [`packages/soar_score_core/lib/repositories/score_attempt_repository.dart`](../../../packages/soar_score_core/lib/repositories/score_attempt_repository.dart)
+- [`packages/soar_score_core/test/models/scores/score_attempt_test.dart`](../../../packages/soar_score_core/test/models/scores/score_attempt_test.dart)
+- [`packages/soar_score_data/lib/repositories/score_attempt_repository.dart`](../../../packages/soar_score_data/lib/repositories/score_attempt_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/score_attempts_table.dart`](../../../packages/soar_score_data/lib/schema/tables/score_attempts_table.dart)

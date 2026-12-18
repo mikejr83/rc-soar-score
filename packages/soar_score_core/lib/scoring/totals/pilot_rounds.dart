@@ -4,6 +4,7 @@ import 'round_score.dart';
 
 /// Everything the contest total needs about one pilot.
 class PilotRounds extends Equatable {
+  /// Builds a pilot's rounds; [scores] must not repeat a round ordinal.
   PilotRounds({
     required this.pilotId,
     required List<RoundScore> scores,
@@ -18,13 +19,17 @@ class PilotRounds extends Equatable {
     }
   }
 
+  /// The id of the pilot.
   final String pilotId;
+
+  /// The scored rounds the pilot has, in any order.
   final List<RoundScore> scores;
 
   /// The first round the pilot did not fly because they retired. Later rounds
   /// count as zeros with no record. Null when the pilot has not retired.
   final int? retiredAtRound;
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [pilotId, scores, retiredAtRound];
 }

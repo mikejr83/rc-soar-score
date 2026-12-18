@@ -35,11 +35,17 @@ Future<void> runStartPhase(Journey journey, JourneyContext data) async {
 
   await journey.step('Main page lists the demo contests', () async {
     await pumpUntilFound(tester, find.text('Contests'));
-    for (final name in const ['Autumn F5J Classic', 'Club Thermal Fun Fly']) {
-      await pumpUntilFound(
-        tester,
-        find.descendant(of: find.byType(ListTile), matching: find.text(name)),
+    for (final name in const [
+      'Autumn F5J Classic',
+      'Club Thermal Fun Fly',
+      'Winter ALES Classic',
+    ]) {
+      final row = find.descendant(
+        of: find.byType(ListTile),
+        matching: find.text(name),
       );
+      await scrollListTo(tester, row);
+      await pumpUntilFound(tester, row);
     }
   });
 

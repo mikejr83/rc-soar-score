@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 
 /// A team's total and place.
 class TeamPlace extends Equatable {
+  /// Builds a team's total and place.
   TeamPlace({
     required this.teamId,
     required this.place,
@@ -11,6 +12,7 @@ class TeamPlace extends Equatable {
     required this.isPreliminary,
   }) : countedPilotIds = List.unmodifiable(countedPilotIds);
 
+  /// The id of the team.
   final String teamId;
 
   /// Tied teams share a place and the next place is skipped.
@@ -28,6 +30,7 @@ class TeamPlace extends Equatable {
   /// True when any counted pilot's total is preliminary.
   final bool isPreliminary;
 
+  /// The values that participate in value equality.
   @override
   List<Object?> get props => [
     teamId,

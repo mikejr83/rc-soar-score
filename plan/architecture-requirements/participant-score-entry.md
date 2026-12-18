@@ -40,3 +40,10 @@ Invitation issuance and authorization are defined in [self-scoring-invites.md](s
 2. A disconnected participant client may retain drafts and unsent submissions locally, but it must clearly distinguish a locally queued submission from a server-accepted score. It must not display a queued score as official or use it to claim contest completion.
 3. The service must preserve rejected submissions, conflicts, score revisions, review requests, retirement actions, and audit history for the lifetime of the contest. Recovery and synchronization must not discard a participant submission merely because an official value has precedence.
 4. Participant synchronization responses must be limited to changes the invitation holder is authorized to see. Director synchronization may receive the complete audit and conflict records under the director's authority.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/services/scores_service_participant.dart`](../../packages/soar_score_core/lib/services/scores_service_participant.dart)
+- [`packages/soar_score_core/lib/services/participant_submission.dart`](../../packages/soar_score_core/lib/services/participant_submission.dart)
+- [`packages/soar_score_api_handlers/lib/handlers/participant_score_handlers.dart`](../../packages/soar_score_api_handlers/lib/handlers/participant_score_handlers.dart)
+- [`apps/soar_score_self_score/lib/pages/score_entry_page.dart`](../../apps/soar_score_self_score/lib/pages/score_entry_page.dart)

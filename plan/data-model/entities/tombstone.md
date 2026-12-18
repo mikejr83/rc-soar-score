@@ -54,3 +54,9 @@ Pending -> Acknowledged -> removed after purge_after
 - Creating a tombstone is a mutation that is replicated to the server, which acknowledges it
 - Creation is idempotent by (`entity_type`, `entity_id`)
 - Deleting a published contest creates a tombstone like any other deletion. The published record is unaffected
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/sync/tombstone.dart`](../../../packages/soar_score_core/lib/models/sync/tombstone.dart)
+- [`packages/soar_score_core/test/models/sync/tombstone_test.dart`](../../../packages/soar_score_core/test/models/sync/tombstone_test.dart)
+- [`packages/soar_score_data/lib/schema/tables/tombstones_table.dart`](../../../packages/soar_score_data/lib/schema/tables/tombstones_table.dart)

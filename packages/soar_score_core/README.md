@@ -5,10 +5,11 @@ Core domain models, business logic, and the scoring engine for the Soar Score RC
 ## Packages
 
 - `models/` — domain model types (`Contest`, `ContestStatus`, pilots, flights, scores, etc.)
-- `scoring/` — discipline profiles and the scoring engine (ALES, F3J, F5J, Thermal)
-- `disciplines/` — per-discipline rule logic
-- `errors/` — domain error types
+- [`scoring/`](lib/scoring/README.md) — discipline profiles and the scoring engine (ALES, F3J, F5J, Thermal)
+- [`disciplines/`](lib/disciplines/README.md) — per-discipline rule logic
+- [`errors/`](lib/errors/README.md) — domain error types
 - `repositories/` — repository interfaces for the data layer
+- Test fixtures: [`f5j`](test/fixtures/f5j/README.md), [`gliderscore`](test/fixtures/gliderscore/README.md)
 
 ## Key types
 

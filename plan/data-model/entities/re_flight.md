@@ -114,3 +114,11 @@ The re-flight service (`MoveToGroup` and `ReflyEntireGroup`) creates a re-flight
 - All changes that create the re-flight's assignments and placeholders happen in one transaction
 
 - **Moves and discards keep the link:** moving a flight of a re-flight, or discarding its score (a same-slot reset), replaces the row with a new `Reflight` row of the same re-flight and source, and repoints the pilot's `ReFlightParticipant.assignment_id`. The claim, the group's flights and results are unchanged by the replacement; only the replaced score no longer counts.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/matrix/re_flight.dart`](../../../packages/soar_score_core/lib/models/matrix/re_flight.dart)
+- [`packages/soar_score_core/lib/repositories/re_flight_repository.dart`](../../../packages/soar_score_core/lib/repositories/re_flight_repository.dart)
+- [`packages/soar_score_core/test/models/matrix/re_flight_test.dart`](../../../packages/soar_score_core/test/models/matrix/re_flight_test.dart)
+- [`packages/soar_score_data/lib/repositories/re_flight_repository.dart`](../../../packages/soar_score_data/lib/repositories/re_flight_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/re_flights_table.dart`](../../../packages/soar_score_data/lib/schema/tables/re_flights_table.dart)

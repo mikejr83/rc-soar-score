@@ -27,6 +27,8 @@ class StartupSplashApp extends StatelessWidget {
   }
 }
 
+/// The screen shown inside [StartupSplashApp] while the app starts: the
+/// lockup, a progress bar and the status line for the kind of start.
 class StartupSplashPage extends StatelessWidget {
   const StartupSplashPage({super.key, required this.mode});
 
@@ -38,6 +40,7 @@ class StartupSplashPage extends StatelessWidget {
       ? 'assets/brand/rc-soar-score-lockup-dark.png'
       : 'assets/brand/rc-soar-score-lockup-light.png';
 
+  /// The status line for the kind of start [mode] is making.
   static String message(AppLocalizations l10n, StartupMode mode) =>
       switch (mode) {
         StartupMode.initializing => l10n.startupInitializing,

@@ -302,9 +302,11 @@ int _budgetReportFacts(int rounds) => rounds + 41;
 // read the standings make, hence +2 (#752). Each round's results also read
 // the contest's re-flights once (one statement; the participants only when a
 // re-flight credits the round) for the claimed and pending re-flights the
-// director results show (#1084), hence 13 per round. The scores read's one
-// locked-groups read (#151) adds 1.
-int _budgetReportStandings(int rounds) => rounds * 13 + 23;
+// director results show (#1084), hence 13 per round. The stale check also
+// reads the contest's discipline profile row (one statement, not its child
+// rows) to learn the calculation version, hence 14 per round. The scores
+// read's one locked-groups read (#151) adds 1, so 24 fixed.
+int _budgetReportStandings(int rounds) => rounds * 14 + 24;
 
 /// Creates the contest, its [pilots] and the draw through the API, then
 /// writes the scores straight to the tables. Returns the first pilot's

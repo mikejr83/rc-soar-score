@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../enums/flight_outcome.dart';
-import '../scoring/f5j/f5j_flight_result.dart';
+import '../scoring/profile/duration_scoring_profile.dart';
 
 /// What the scoring engine made of one flight's components: the points that
 /// go into a pilot's raw score, before group normalization.
@@ -19,16 +19,19 @@ class CalculatedFlight extends Equatable {
     this.zeroReasons = const [],
   });
 
-  factory CalculatedFlight.fromF5j(F5jFlightResult result) => CalculatedFlight(
-    outcome: result.outcome,
-    rawScore: result.rawScore,
-    flightPoints: result.flightPoints,
-    landingBonus: result.landingBonus,
-    heightPenalty: result.heightPenalty,
-    flightPenalty: result.flightPenalty,
-    lateLanding: result.lateLanding,
-    zeroReasons: [for (final reason in result.zeroReasons) reason.code],
-  );
+  /// The points a duration flight's result makes, before group
+  /// normalization.
+  factory CalculatedFlight.from(DurationFlightResult result) =>
+      CalculatedFlight(
+        outcome: result.outcome,
+        rawScore: result.rawScore,
+        flightPoints: result.flightPoints,
+        landingBonus: result.landingBonus,
+        heightPenalty: result.heightPenalty,
+        flightPenalty: result.flightPenalty,
+        lateLanding: result.lateLanding,
+        zeroReasons: [for (final reason in result.zeroReasons) reason.code],
+      );
 
   factory CalculatedFlight.fromJson(Map<String, Object?> json) =>
       CalculatedFlight(

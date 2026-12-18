@@ -47,3 +47,8 @@ Drafted → Published → (optional) superseded by new version
 
 - All modifications create audit records with validation ID, value changes, author, and timestamp.
 - Published versions create new validation rows in the new version; old rows unchanged.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/discipline/discipline_validation.dart`](../../../packages/soar_score_core/lib/models/discipline/discipline_validation.dart)
+- [`packages/soar_score_data/lib/schema/tables/discipline_validations_table.dart`](../../../packages/soar_score_data/lib/schema/tables/discipline_validations_table.dart)

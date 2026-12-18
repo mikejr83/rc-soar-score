@@ -13,7 +13,8 @@ The [Soar Score](https://soar-score.ai) RC sailplane soaring contest scoring sui
 
 ## Data Layer
 
-- `soar_score_data` — Single data access package built on `drift`. The native offline application opens it against a local SQLite file (Dart FFI bindings to `sqlite3`); the server opens it against PostgreSQL via `drift_postgres`. The executor is chosen at database construction, so the schema, migrations and repositories are shared. Web applications do not use this package; they reach all data through the API.
+- `soar_score_data` — Single data access package built on `drift`. The native offline application opens it against a local SQLite file (Dart FFI bindings to `sqlite3`); the server opens it against PostgreSQL via `drift_postgres`. The executor is chosen at database construction, so the schema, migrations and repositories are shared. Web applications do not use this package; they reach all data through the API. See [schema snapshots](./soar_score_data/schema_snapshots/README.md).
+- `soar_score_ui_storage` — Typed, per-account key-value store for UI-only state (theme, drafts, collapsible panels) with SQLite (native) and IndexedDB (web) backends.
 
 ## Sync Layer
 

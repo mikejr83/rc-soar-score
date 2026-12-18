@@ -1,4 +1,3 @@
-import '../enums/discipline_type.dart';
 import '../enums/flight_outcome.dart';
 import '../enums/re_flight_participant_role.dart';
 import '../errors/contest_state_error.dart';
@@ -17,15 +16,16 @@ import '../models/results/participation_standing.dart';
 import '../models/results/provenance.dart';
 import '../models/results/team_standing.dart';
 import '../repositories/repository.dart';
-import '../scoring/recalculation/calculation_version.dart';
-import '../scoring/recalculation/f5j_recalculation.dart';
-import '../scoring/recalculation/recalculate_f5j_contest.dart';
+import '../scoring/profile/duration_scoring_profile.dart';
+import '../scoring/recalculation/recalculate_contest.dart';
+import '../scoring/recalculation/recalculation_view.dart';
 import 'contest_results.dart';
-import 'f5j_results_input.dart';
+import 'contest_results_input.dart';
 import 'reflight_claims.dart';
 import 'round_flight_result.dart';
 import 'round_re_flight.dart';
 import 'round_results.dart';
+import 'scoring_profile_resolver.dart';
 
 /// Calculates and serves the results of a contest: flight results, pilot
 /// standings and team standings.
@@ -36,7 +36,7 @@ import 'round_results.dart';
 /// The reads flag results as stale when those stamps, or the latest official
 /// score, no longer match.
 ///
-/// Only F5J is calculated so far.
+/// Every registered duration discipline is calculated through the same path.
 class ResultsService {
   ResultsService(
     this.repository, {
@@ -236,7 +236,7 @@ class ResultsService {
   ///
   /// A contest with no matrix yet, or no scores, ends with no results.
   /// Throws a [ContestStateError] when the contest has no configuration or
-  /// is not an F5J contest.
+  /// is not a supported discipline.
   ///
   /// The calculation reads the official scores and writes the results under
   /// the contest's score gate, so a slower calculation that read older scores
@@ -256,7 +256,7 @@ class ResultsService {
         'the contest has no configuration yet',
       );
     }
-    await _requireF5j(revision);
+    final profile = await _requireDurationProfile(revision);
     final matrix = await _currentMatrixRevision(contestId);
     if (matrix == null) {
       await _store(contestId, const [], const [], const []);
@@ -264,22 +264,24 @@ class ResultsService {
     }
 
     final options = CoreOptions.fromMap(revision.config.core);
-    final built = await F5jResultsInput.build(
+    final rounds = await _currentRounds(contestId);
+    final participations = await repository.contestParticipationRepository
+        .listForContest(contestId);
+    final built = await ContestResultsInput.build(
       repository,
       contestId: contestId,
       revision: revision,
-      rounds: await _currentRounds(contestId),
-      participations: await repository.contestParticipationRepository
-          .listForContest(contestId),
+      rounds: rounds,
+      participations: participations,
       teamsEnabled: options.teamsEnabled,
     );
     if (built.completedRounds == 0) {
       await _store(contestId, const [], const [], const []);
       return read(contest.id);
     }
-
-    final calculation = recalculateF5jContest(
+    final calculation = recalculateContest(
       built.input,
+      profile: profile,
       options: _engineOptions(revision),
       completedRounds: built.completedRounds,
       dropAfterRounds: options.dropAfterRounds,
@@ -300,8 +302,8 @@ class ResultsService {
 
   List<FlightResult> _flightResults(
     Id contestId,
-    F5jResultsInput built,
-    F5jRecalculation calculation,
+    ContestResultsInput built,
+    RecalculationView calculation,
     _Stamps stamps,
   ) {
     final slots = {for (final slot in built.scored) _key(slot): slot};
@@ -316,13 +318,14 @@ class ResultsService {
             officialScoreId: slot.officialScore!.id,
             contestParticipationId: slot.assignment.contestParticipationId,
             creditedRoundId: slot.assignment.creditedRoundId,
-            outcome: flight.flight.outcome,
-            rawPoints: flight.flight.rawScore,
-            landingPoints: flight.flight.outcome == FlightOutcome.scored
-                ? flight.flight.landingBonus
+            outcome: flight.outcome,
+            rawPoints: flight.rawScore,
+            landingPoints: flight.outcome == FlightOutcome.scored
+                ? flight.landingBonus
                 : null,
-            flightPenaltyPoints: flight.flight.flightPenalty,
-            groupScore: flight.group.groupScore,
+            flightPenaltyPoints: flight.flightPenalty,
+            cumulativePenalty: slot.components['cumulative_penalty'] as int?,
+            groupScore: flight.groupScore,
             isSelected: flight.selected,
             isPreliminary: built.incompleteGroups.contains((
               flight.round,
@@ -344,8 +347,8 @@ class ResultsService {
 
   List<ParticipationStanding> _standings(
     Id contestId,
-    F5jResultsInput built,
-    F5jRecalculation calculation,
+    ContestResultsInput built,
+    RecalculationView calculation,
     _Stamps stamps,
   ) => [
     for (final standing in calculation.standings)
@@ -378,8 +381,8 @@ class ResultsService {
 
   List<TeamStanding> _teamStandings(
     Id contestId,
-    F5jResultsInput built,
-    F5jRecalculation calculation,
+    ContestResultsInput built,
+    RecalculationView calculation,
     _Stamps stamps,
   ) => [
     for (final standing in calculation.standings)
@@ -435,22 +438,22 @@ class ResultsService {
     ...revision.config.discipline,
   };
 
-  Future<void> _requireF5j(ContestConfigurationRevision revision) async {
-    final profile = await repository.disciplineProfileRepository.findById(
-      revision.disciplineProfileId,
-    );
-    if (profile == null) {
-      throw EntityNotFoundError(
-        entityType: 'DisciplineProfile',
-        entityId: revision.disciplineProfileId,
-      );
-    }
-    if (profile.profile.type != DisciplineType.f5j) {
+  /// The contest's duration scoring profile, resolved from the stored
+  /// discipline profile row and checked to be a duration profile.
+  ///
+  /// The profile never comes from a label or a field in a submission;
+  /// an unsupported discipline or rules version fails at the resolution.
+  Future<DurationScoringProfile> _requireDurationProfile(
+    ContestConfigurationRevision revision,
+  ) async {
+    final profile = await resolveContestProfile(repository, revision);
+    if (profile is! DurationScoringProfile) {
       throw ContestStateError(
         'discipline_not_supported',
-        'results are not available for ${profile.profile.name} yet',
+        'results are not available for this discipline yet',
       );
     }
+    return profile;
   }
 
   Future<bool> _isStale(
@@ -462,17 +465,35 @@ class ResultsService {
         .latestForContest(contest.id);
     final matrix = await _currentMatrixRevision(contest.id);
     if (revision == null || matrix == null) return true;
+    final calculationVersion = await _calculationVersionOf(revision);
+    if (calculationVersion == null) return true;
     if (stamps.isStale(
       ResultStamps(
         configRevisionId: revision.id,
         matrixRevisionId: matrix.id,
-        calculationVersion: f5jCalculationVersion,
+        calculationVersion: calculationVersion,
       ),
     )) {
       return true;
     }
     return await _latestScoreAt(contest.id, after: computedAt) ||
         await _reFlightChangedAfter(contest.id, computedAt);
+  }
+
+  /// The calculation version stamped on the contest's results now, or null
+  /// when the discipline has no calculation yet and the results are stale.
+  /// A contest that is not configured yet never reaches this: its revision
+  /// is null and the results are stale already.
+  Future<String?> _calculationVersionOf(
+    ContestConfigurationRevision revision,
+  ) async {
+    try {
+      final profile = await resolveContestProfile(repository, revision);
+      if (profile is! DurationScoringProfile) return null;
+      return profile.calculationVersion;
+    } on Object {
+      return null;
+    }
   }
 
   /// Whether a re-flight was awarded, had its group finalized or was
@@ -545,7 +566,7 @@ class _Stamps {
   _Stamps(
     this.configRevisionId,
     this.matrixRevisionId,
-    F5jRecalculation c,
+    RecalculationView c,
     this.computedAt,
   ) : calculationVersion = c.calculationVersion;
 

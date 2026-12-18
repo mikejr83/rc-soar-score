@@ -1,6 +1,6 @@
-# Terms of Service (DRAFT for review, not legal advice)
+# Terms of Service
 
-**Effective date:** [to be set at launch]
+**Effective date:** December, 2026
 **Operator:** Laminar Stack, Mike Gardner ("we", "us")
 
 By using the RC Soar Score website, apps or API ("the service") you agree to these terms. If you do not agree, do not use it.
@@ -42,21 +42,21 @@ Enter only your own scores through your invitation, truthfully and as flown. The
 
 Do not: break the law; harass or impersonate others; upload malicious code; scrape the service in a way that degrades it; probe, overload or bypass its security or rate limits; guess invitation links or access other people's data; use the service to publish fake contests or false results; or resell access to the hosted service.
 
-## 7. Your content and our licence
+## 7. Your content and our license
 
-You keep ownership of what you enter. You give us a non-exclusive, worldwide licence to host, process, display and distribute it as needed to run the service, including publishing what the director chooses to publish. Published results are made available to the public without a way to withdraw copies already made.
+You keep ownership of what you enter. You give us a non-exclusive, worldwide license to host, process, display and distribute it as needed to run the service, including publishing what the director chooses to publish. Published results are made available to the public without a way to withdraw copies already made.
 
 ## 8. Reporting and enforcement
 
-Report problems, errors or content concerns through the support page [or email, TBD]. We may suspend or archive accounts, remove content, or refuse service for breaking these terms. Archiving an account keeps its data. You may close your account at any time (see the Privacy Policy).
+Report problems, errors or content concerns through the support page or support@rcsoarscore.com. We may suspend or archive accounts, remove content, or refuse service for breaking these terms. Archiving an account keeps its data. You may close your account at any time (see the Privacy Policy).
 
-## 9. Software licence
+## 9. Software license
 
-The source code is licensed under AGPL-3.0 and the documentation under CC BY 4.0, as stated in the repository. Those licences govern the code and docs. These terms govern use of the hosted service we operate. Name and logo: [trademark note TBD].
+The source code is licensed under AGPL-3.0 and the documentation under CC BY 4.0, as stated in the repository. Those licenses govern the code and docs. These terms govern use of the hosted service we operate.
 
 ## 10. Disclaimers and limits
 
-The service is provided "as is" and "as available", with no warranty of accuracy, availability or fitness for a purpose, including during a live contest. Alpha and test builds especially may contain errors; keep your own scoring backup for contests that matter. To the extent allowed by law, we are not liable for indirect or consequential losses, lost data, or contest disputes, and our total liability is limited to [USD 100 / amount paid, TBD]. Some places do not allow these limits, so they may not apply to you.
+The service is provided "as is" and "as available", with no warranty of accuracy, availability or fitness for a purpose, including during a live contest. Alpha and test builds especially may contain errors; keep your own scoring backup for contests that matter. To the extent allowed by law, we are not liable for indirect or consequential losses, lost data, or contest disputes. Some places do not allow these limits, so they may not apply to you.
 
 ## 11. Changes, ending, governing law
 
@@ -64,4 +64,4 @@ We may update these terms; continued use after the effective date means you acce
 
 ## 12. Contact
 
-[contact email, TBD]
+support@rcsoarscore.com

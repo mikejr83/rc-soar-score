@@ -5,6 +5,7 @@ The document in this folder defines the mobile-first participant score-entry and
 ## Documents
 
 - [`participant-scoring.md`](participant-scoring.md) - Invitation-based participant score entry and review.
+- [`landing-control-decision.md`](landing-control-decision.md) - Decision record for the landing tape/score entry control.
 
 ## Design briefs
 

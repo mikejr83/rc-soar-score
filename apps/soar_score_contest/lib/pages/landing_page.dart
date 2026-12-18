@@ -18,6 +18,9 @@ import 'package:url_launcher/url_launcher.dart';
 import '../widgets/app_window_title.dart';
 import '../widgets/not_wired_up_dialog.dart';
 
+/// The signed-out start screen: the sign-in and continue-offline choice,
+/// gated by the connectivity and identity-provider states. It has no app
+/// shell — the shell is added only once a contest is selected.
 class LandingPage extends StatefulWidget {
   const LandingPage({super.key, this.isWeb = kIsWeb, this.identityCheck});
 

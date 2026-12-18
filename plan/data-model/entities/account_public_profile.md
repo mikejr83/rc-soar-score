@@ -46,3 +46,10 @@ Created on first public use. Updated when the account changes what it makes publ
 
 - Creation, changes, and unlinking are recorded in application logs and as publication events where they affect a publication
 - Lives with the backend and the publication. It is not part of any contest's synced data
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/accounts/account_public_profile.dart`](../../../packages/soar_score_core/lib/models/accounts/account_public_profile.dart)
+- [`packages/soar_score_core/lib/repositories/account_public_profile_repository.dart`](../../../packages/soar_score_core/lib/repositories/account_public_profile_repository.dart)
+- [`packages/soar_score_data/lib/repositories/account_public_profile_repository.dart`](../../../packages/soar_score_data/lib/repositories/account_public_profile_repository.dart)
+- [`packages/soar_score_data/lib/schema/tables/account_public_profiles_table.dart`](../../../packages/soar_score_data/lib/schema/tables/account_public_profiles_table.dart)

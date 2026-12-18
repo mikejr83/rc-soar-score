@@ -44,7 +44,7 @@ Future<ParticipantGroupResultsDto?> participantGroupResults(
   final pilotKey = access.participation.id.value;
   final engineFlights = {
     for (final flight
-        in calculation.recalculation?.flights ?? const <F5jRoundFlight>[])
+        in calculation.recalculation?.flights ?? const <RecalcFlightView>[])
       if (flight.round == roundOrdinal)
         (flight.pilotId, flight.flightSequence): flight,
   };

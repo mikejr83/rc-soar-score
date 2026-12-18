@@ -59,3 +59,9 @@ Visible to the contest's director and their installations. Participants do not s
 ## Audit and Synchronization
 
 Created by the service. The resolution fields are updated as the conflict is settled, and each decision is audited.
+
+## Implementation & Tests
+
+- [`packages/soar_score_core/lib/models/sync/conflict_record.dart`](../../../packages/soar_score_core/lib/models/sync/conflict_record.dart)
+- [`packages/soar_score_core/test/models/sync/conflict_record_test.dart`](../../../packages/soar_score_core/test/models/sync/conflict_record_test.dart)
+- [`packages/soar_score_data/lib/schema/tables/conflict_records_table.dart`](../../../packages/soar_score_data/lib/schema/tables/conflict_records_table.dart)

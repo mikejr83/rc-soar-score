@@ -3,9 +3,12 @@ import '../../enums/flight_outcome.dart';
 import '../../enums/score_field_kind.dart';
 import '../../enums/score_field_type.dart';
 import '../../errors/scoring_validation_error.dart';
+import '../group/group_score_options.dart';
+import '../group/pilot_round.dart';
+import '../profile/duration_scoring_profile.dart';
 import '../profile/scoring_field_definition.dart';
 import '../profile/scoring_issue.dart';
-import '../profile/scoring_profile.dart';
+import '../recalculation/calculation_version.dart';
 import 'f5j_flight_result.dart';
 import 'f5j_height_penalty.dart';
 import 'f5j_motor_restart_mode.dart';
@@ -16,15 +19,21 @@ import 'f5j_zero_reason.dart';
 ///
 /// Field keys and option keys follow
 /// `plan/data-model/examples/disciplines/f5j.md`.
-class F5jProfile extends ScoringProfile {
+class F5jProfile extends DurationScoringProfile {
+  /// Creates the official F5J profile.
   F5jProfile();
 
+  /// The discipline this profile implements.
   @override
   DisciplineType get discipline => DisciplineType.f5j;
 
+  /// The F5J rules version implemented by this profile.
   @override
   int get rulesVersion => 1;
 
+  /// Official F5J defaults: working time in seconds, points per second of
+  /// flight, reference launch height in meters, and the minor/major per-meter
+  /// height penalties.
   @override
   Map<String, Object?> get defaultOptions => const {
     'working_time': 600,
@@ -39,6 +48,8 @@ class F5jProfile extends ScoringProfile {
     'decimal_places': 1,
   };
 
+  /// The score fields for an F5J flight: time flown in seconds, launch
+  /// height in meters, and whole-point flight and cumulative penalties.
   @override
   final List<ScoringFieldDefinition> fields = List.unmodifiable([
     ScoringFieldDefinition(
@@ -186,6 +197,7 @@ class F5jProfile extends ScoringProfile {
   /// zero: time, height and landing are ignored and the reasons are kept.
   /// A blank score is an ordinary zero with no reason. Anything invalid
   /// throws [ScoringValidationError] and nothing is repaired.
+  @override
   F5jFlightResult calculate(
     Map<String, Object?> components, {
     Map<String, Object?>? overrides,
@@ -258,4 +270,28 @@ class F5jProfile extends ScoringProfile {
   /// The parsed options of a contest's [overrides] over the defaults.
   F5jOptions options([Map<String, Object?>? overrides]) =>
       F5jOptions.fromMap(resolveOptions(overrides));
+
+  @override
+  PilotRound toPilotRound(
+    DurationFlightResult result,
+    String pilotId, {
+    bool retired = false,
+  }) => (result as F5jFlightResult).toPilotRound(pilotId, retired: retired);
+
+  @override
+  GroupScoreOptions groupScoreOptions(Map<String, Object?> options) =>
+      this.options(options).groupScore;
+
+  @override
+  String get calculationVersion => f5jCalculationVersion;
+
+  @override
+  EntryFormHints entryFormHints(Map<String, Object?> overrides) {
+    final options = this.options(overrides);
+    return EntryFormHints(
+      motorRestartAllowed:
+          options.motorRestartMode != F5jMotorRestartMode.notAllowed,
+      timeDecimals: options.duration.timeDecimals,
+    );
+  }
 }
