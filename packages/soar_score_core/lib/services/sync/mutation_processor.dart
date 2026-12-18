@@ -658,7 +658,15 @@ class MutationProcessor {
           currentRevision: stored?['revision'] as int?,
         );
       }
-      if (stored != null && isSameReviewSupersession(stored, entity)) {
+      // An installation's copy of the supersession is never stored: the
+      // service closes an open review itself when it accepts the move or
+      // correction that replaced the score, and closes it once. The copy is
+      // answered with the stored row, whichever state that is in.
+      if (stored != null &&
+          !s.initialUploadHistory &&
+          (isSameReviewSupersession(stored, entity) ||
+              (stored['state'] == 'Submitted' &&
+                  entity['state'] == 'Superseded'))) {
         return _acceptStored(s, stored);
       }
     }
@@ -808,10 +816,10 @@ class MutationProcessor {
   ///
   /// Decisions (approve, reject) are made only by the hosted decision service,
   /// which stores the resulting score in the same transaction. A synced write
-  /// may not make or change one. The one decision an installation does make is
-  /// closing an open review as superseded when its own move or correction
-  /// replaced the score. Who asked, and through which invitation, never
-  /// changes after the request is stored.
+  /// may not make or change one, and may not open a request. An installation's
+  /// own supersession of a review is answered with the stored row, never
+  /// stored (see [_saveRevisioned]). Who asked, and through which invitation,
+  /// never changes after the request is stored.
   String? _reviewRequestRefusal(
     Map<String, Object?> submitted,
     Map<String, Object?>? stored, {
@@ -820,14 +828,12 @@ class MutationProcessor {
     // A contest's first upload carries its whole history, decisions the hosted
     // service never made included (demo and imported contests).
     if (initialUploadHistory) return null;
-    final state = submitted['state'];
     if (stored == null) {
-      if (state != 'Submitted' ||
-          _reviewDecisionFields.skip(1).any((f) => submitted[f] != null)) {
-        return 'A review request is stored undecided; decisions are made '
-            'only through the hosted decision service.';
-      }
-      return null;
+      // Requests are opened only by the hosted participant-review service,
+      // which checks who asks and through which invitation. A synced write
+      // could name any slot, requester or invitation.
+      return 'Review requests are opened only through the hosted review '
+          'service.';
     }
     for (final field in _reviewLinkageFields) {
       if (submitted[field] != stored[field]) {
@@ -838,12 +844,11 @@ class MutationProcessor {
       (f) => submitted[f] != stored[f],
     );
     if (!decisionChanged) return null;
-    final closesOpenReview =
-        stored['state'] == 'Submitted' &&
-        state == 'Superseded' &&
-        submitted['decision_message'] != null &&
-        submitted['resulting_attempt_id'] == null;
-    if (closesOpenReview || isSameReviewSupersession(stored, submitted)) {
+    // Both supersession forms are answered with the stored row, not stored.
+    if (isSameReviewSupersession(stored, submitted) ||
+        (stored['state'] == 'Submitted' &&
+            submitted['state'] == 'Superseded' &&
+            submitted['resulting_attempt_id'] == null)) {
       return null;
     }
     return 'Review decisions are made only through the hosted decision '

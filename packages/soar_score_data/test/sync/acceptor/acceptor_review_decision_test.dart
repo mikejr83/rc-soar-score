@@ -74,6 +74,8 @@ void _tests(Backend backend) {
     return out.results.single;
   }
 
+  core.Id idOf(Map<String, Object?> e) => core.Id.parse(e['id']! as String);
+
   Future<Map<String, Object?>> storedOf(core.ReviewRequest r) async =>
       (await harness.stored('ReviewRequest', r.id))!;
 
@@ -164,29 +166,66 @@ void _tests(Backend backend) {
       };
       final result = await send(fresh);
       expect(result.outcome, core.MutationOutcome.rejected);
-      expect(
-        await harness.stored(
-          'ReviewRequest',
-          core.Id.parse(fresh['id']! as String),
-        ),
-        isNull,
-      );
+      expect(await harness.stored('ReviewRequest', idOf(fresh)), isNull);
     });
 
-    test('closing an open review as superseded is still accepted', () async {
-      final review = await reviewOnServer();
-      final before = await storedOf(review);
-      final result = await send({
-        ...before,
-        'state': 'Superseded',
-        'decision_actor_id': harness.account.value,
-        'decision_time': '2026-10-14T16:00:00Z',
-        'decision_message': 'score_moved',
-      }, base: before['revision'] as int);
-      expect(result.outcome, core.MutationOutcome.accepted);
-      final stored = await storedOf(review);
-      expect(stored['state'], 'Superseded');
-    });
+    test(
+      'a synced write cannot open a review, even an undecided one',
+      () async {
+        final review = await reviewOnServer();
+        final base = await storedOf(review);
+        final forged = <Map<String, Object?>>[
+          // On an account's behalf, on a slot that has no request yet.
+          {
+            ...base,
+            'id': core.Id.create().value,
+            'score_placeholder_id': slots[nextSlot].id.value,
+            'client_mutation_id': 'forged-account',
+            'revision': 0,
+          },
+          // As a guest, with an invitation nobody issued.
+          {
+            ...base,
+            'id': core.Id.create().value,
+            'score_placeholder_id': slots[nextSlot].id.value,
+            'client_mutation_id': 'forged-guest',
+            'requester_kind': 'GuestPilot',
+            'invitation_id': core.Id.create().value,
+            'revision': 0,
+          },
+        ];
+        for (final entity in forged) {
+          final result = await send(entity);
+          expect(result.outcome, core.MutationOutcome.rejected);
+          expect(result.reasonCode, 'unsupported_operation');
+          expect(await harness.stored('ReviewRequest', idOf(entity)), isNull);
+        }
+        final open = await harness.serverRepository.reviewRequestRepository
+            .listOpenForContest(contestId);
+        expect(open.map((r) => r.id), [review.id]);
+      },
+    );
+
+    test(
+      'a synced supersession without a replacing change leaves the review open',
+      () async {
+        final review = await reviewOnServer();
+        final before = await storedOf(review);
+        final result = await send({
+          ...before,
+          'state': 'Superseded',
+          'decision_actor_id': harness.account.value,
+          'decision_time': '2026-10-14T16:00:00Z',
+          'decision_message': 'score_moved',
+        }, base: before['revision'] as int);
+        // Answered with the stored row; nothing was closed.
+        expect(result.outcome, core.MutationOutcome.accepted);
+        expect(await storedOf(review), before);
+        final open = await harness.serverRepository.reviewRequestRepository
+            .listOpenForContest(contestId);
+        expect(open.map((r) => r.id), contains(review.id));
+      },
+    );
   });
 
   group('guest review requests keep their invitation', () {
