@@ -197,6 +197,10 @@ class PublicUpdateService {
       contestId,
       clientMutationId: 'auto-pending-${contestId.value}-$state',
       holdBack: (latest) => _heldBackRounds(contestId, latest, mode),
+      // A marker left behind by a publish that did store its revision (the
+      // clearing failed) finds the same public content: clear it, store
+      // nothing (#1193).
+      skipIfUnchanged: true,
     );
     // A repeat of a publish whose clearing failed finds its projection and
     // stores nothing, so clear here too (a no-op after a stored publish).
@@ -360,6 +364,12 @@ class PublicUpdateService {
   /// of its own to judge, so the contest counts when it differs from the
   /// projection that is public now.
   ///
+  /// Changes that are only score changes publish through [recoverPending]
+  /// (#1193): the acceptor marked their rounds when it stored them, so a
+  /// failed publish is retried by a replay of the exchange, the next entry or
+  /// the startup pass, and a round the mode withholds stays marked. The
+  /// update mode's round rule is [recoverPending]'s then, not [assignmentIds].
+  ///
   /// It never creates a publication. [exchangeMutationId] (the last accepted
   /// mutation of the exchange) makes a retried exchange publish once.
   ///
@@ -371,6 +381,7 @@ class PublicUpdateService {
     required Set<String> entityTypes,
     Set<Id> assignmentIds = const {},
     bool? publicContestChanged = false,
+    List<Map<String, Object?>> replayedContests = const [],
     required String exchangeMutationId,
   }) async {
     // A Contest write counts only when it changed what the public site
@@ -383,11 +394,37 @@ class PublicUpdateService {
     // A retry has no before and after of its own: the contest counts when it
     // differs from the projection that is public now.
     final contestPublic =
-        publicContestChanged ?? await _contestDiffersFromProjection(identity);
+        publicContestChanged ??
+        await _contestDiffersFromProjection(identity, replayedContests);
     if (!contestPublic) changed.remove('Contest');
     if (changed.isEmpty) return null;
     final mode = await _modeOf(contestId);
     if (mode == null || mode == PublicUpdateMode.manual) return null;
+    // Score changes alone are what the pending marker tracks (the acceptor
+    // marked their rounds in the transaction that stored them): recover
+    // through the same path as a score entry, so a failed publish is retried
+    // by a replay of the exchange, the next entry or the startup pass, and
+    // an incomplete round stays withheld (#1193).
+    if (changed.difference(_scoreTypes).isEmpty) {
+      return recoverPending(contestId, retryKey: 'sync-$exchangeMutationId');
+    }
+    // An exact retry of an exchange sees every mutation as a replay, so its
+    // types also hold ones the first pass did not count as fresh (a
+    // configuration or roster change accepted earlier, beside a fresh
+    // score). The score part is decided the way the first pass did, and what
+    // is left publishes only when it changes the public projection, so the
+    // retry never stores a duplicate revision under another key.
+    PublishResult? scorePublish;
+    if (publicContestChanged == null) {
+      if (changed.intersection(_scoreTypes).isNotEmpty) {
+        scorePublish = await recoverPending(
+          contestId,
+          retryKey: 'sync-$exchangeMutationId',
+        );
+        changed.removeAll(_scoreTypes);
+      }
+      if (changed.isEmpty) return scorePublish;
+    }
     if (mode == PublicUpdateMode.roundCompletion &&
         !await _worthPublishing(contestId, changed, assignmentIds)) {
       return null;
@@ -400,10 +437,13 @@ class PublicUpdateService {
       for (var attempt = 1; ; attempt++) {
         try {
           return await _publication.publishAutomatically(
-            contestId,
-            clientMutationId: 'auto-sync-$exchangeMutationId',
-            holdBack: (latest) => _heldBackRounds(contestId, latest, mode),
-          );
+                contestId,
+                clientMutationId: 'auto-sync-$exchangeMutationId',
+                holdBack: (latest) => _heldBackRounds(contestId, latest, mode),
+                skipIfUnchanged: publicContestChanged == null,
+                compareContestIdentity: changed.contains('Contest'),
+              ) ??
+              scorePublish;
         } on ContestStateError {
           rethrow;
         } on Object {
@@ -454,14 +494,35 @@ class PublicUpdateService {
   /// what the public site shows: its details, how much of the results are
   /// hidden, or becoming Completed. Used by a retried exchange, which cannot
   /// compare the write it replays.
+  ///
+  /// The replayed `Contest` writes in [replayed] are what is judged when the
+  /// retry knows them (a hosted edit staged since is not theirs); with none,
+  /// the live contest.
   Future<bool> _contestDiffersFromProjection(
     PublicationIdentity identity,
+    List<Map<String, Object?>> replayed,
   ) async {
     final contestId = identity.contestId;
     if (contestId == null) return false;
-    final contest = await repository.contestRepository.findById(contestId);
     final currentId = identity.currentProjectionId;
-    if (contest == null || currentId == null) return false;
+    if (currentId == null) return false;
+    final contests = replayed.isEmpty
+        ? [await repository.contestRepository.findById(contestId)]
+        : [for (final json in replayed) Contest.fromJson(json)];
+    for (final contest in contests) {
+      if (contest != null &&
+          await _contestDiffers(identity, contest, currentId)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  Future<bool> _contestDiffers(
+    PublicationIdentity identity,
+    Contest contest,
+    Id currentId,
+  ) async {
     final published = await repository.publicationProjectionRepository.findById(
       currentId,
     );

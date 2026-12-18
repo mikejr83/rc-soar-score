@@ -36,6 +36,11 @@ class _ReceiptFailureTransaction implements core.SyncAcceptorTransaction {
     core.Id id,
   ) => inner.decidedMutationsFor(scope, type, id);
   @override
+  Future<void> markPublicationPendingForAssignment(
+    core.Id assignmentId,
+    DateTime at,
+  ) => inner.markPublicationPendingForAssignment(assignmentId, at);
+  @override
   Future<void> lockParticipantOwner(core.Id ownerAccountId) =>
       inner.lockParticipantOwner(ownerAccountId);
   @override

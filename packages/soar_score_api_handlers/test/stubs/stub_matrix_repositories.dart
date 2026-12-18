@@ -288,6 +288,7 @@ class StubMatrixAssignmentRepository implements MatrixAssignmentRepository {
     ReFlightParticipant? repointed,
     List<ReviewRequest> supersededReviews = const [],
     List<AuditEvent> audits = const [],
+    bool markPublicationPending = false,
     required MutationMetadata metadata,
   }) async {
     final index = stored.indexWhere(

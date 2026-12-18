@@ -366,6 +366,9 @@ class AssignmentMoveService {
       repointed: repointed,
       supersededReviews: reviews?.superseded ?? const [],
       audits: reviews?.audits ?? const [],
+      // A move that clears a score leaves the public results behind (#1193):
+      // the marker commits with the move, and a replay returned above.
+      markPublicationPending: scored,
       metadata: metadata,
     );
     return MatrixService(repository).current(contestId);

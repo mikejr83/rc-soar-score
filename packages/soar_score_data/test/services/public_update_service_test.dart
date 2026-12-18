@@ -807,7 +807,10 @@ void _tests(Backend backend) {
         );
 
         expect(waiting, isNull);
-        expect(complete!.created, isTrue);
+        // The entry that completed the round already published it and cleared
+        // its marker, so the sync's publish has nothing left to do (#1193).
+        expect(complete, isNull);
+        expect(await projections(), hasLength(2));
       },
     );
 
@@ -879,6 +882,8 @@ class _FailingPublication extends PublicationService {
     core.Id contestId, {
     required String clientMutationId,
     HoldBack? holdBack,
+    bool skipIfUnchanged = false,
+    bool compareContestIdentity = false,
   }) => throw StateError('the database went away');
 }
 
@@ -904,6 +909,8 @@ class _RefreshingPublication extends PublicationService {
     core.Id contestId, {
     required String clientMutationId,
     HoldBack? holdBack,
+    bool skipIfUnchanged = false,
+    bool compareContestIdentity = false,
   }) async {
     reads++;
     if (!_raced && !afterRead) {
@@ -913,6 +920,8 @@ class _RefreshingPublication extends PublicationService {
     return super.publishAutomatically(
       contestId,
       clientMutationId: clientMutationId,
+      skipIfUnchanged: skipIfUnchanged,
+      compareContestIdentity: compareContestIdentity,
       holdBack: holdBack == null || !afterRead
           ? holdBack
           : (latest) async {
@@ -947,11 +956,15 @@ class _SequencedRacePublication extends PublicationService {
     core.Id contestId, {
     required String clientMutationId,
     HoldBack? holdBack,
+    bool skipIfUnchanged = false,
+    bool compareContestIdentity = false,
   }) async {
     await beforeCall(++calls);
     return super.publishAutomatically(
       contestId,
       clientMutationId: clientMutationId,
+      skipIfUnchanged: skipIfUnchanged,
+      compareContestIdentity: compareContestIdentity,
       holdBack: holdBack == null
           ? null
           : (latest) async {

@@ -45,6 +45,10 @@ abstract interface class MatrixAssignmentRepository {
   /// [supersededReviews] (open reviews of the moved-from score, now closed)
   /// with their [audits]; those make the write one sync aggregate.
   ///
+  /// [markPublicationPending] marks the rounds of the source and of the moved
+  /// assignment as behind the public results (#1193), in the same
+  /// transaction: set it when the move clears a score. Backend only.
+  ///
   /// Throws an `AlreadySupersededError` if the source was already moved.
   Future<MatrixAssignment> move(
     MatrixAssignment moved, {
@@ -53,6 +57,7 @@ abstract interface class MatrixAssignmentRepository {
     ReFlightParticipant? repointed,
     List<ReviewRequest> supersededReviews = const [],
     List<AuditEvent> audits = const [],
+    bool markPublicationPending = false,
     required MutationMetadata metadata,
   });
 
