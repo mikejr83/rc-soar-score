@@ -1181,6 +1181,100 @@ void _tests(Backend backend) {
       expect(await projectionRevision(), before + 1);
     });
 
+    test('a synced move that also resets a score marks the draw change, but '
+        'a reset that keeps the slot marks only its round (#1206)', () async {
+      await open(core.PublicUpdateMode.automatic);
+      final scores = await enter(rounds[0].take(2));
+      final scored = await harness.exchange(scope, mutations: scores);
+      await harness.acknowledge(scores, scored.results);
+
+      Future<List<core.SyncMutation>> reset(
+        core.Id assignmentId,
+        int group,
+      ) async {
+        final source = (await harness
+            .serverRepository
+            .matrixAssignmentRepository
+            .findById(assignmentId))!;
+        final replacementId = core.Id.create();
+        final oldSlot = (await harness
+            .serverRepository
+            .scorePlaceholderRepository
+            .findForAssignment(source.id))!;
+        return [
+          harness.save('MatrixAssignment', {
+            ...source.toJson(),
+            'id': replacementId.value,
+            'assignment_type': 'Moved',
+            'source_assignment_id': source.id.value,
+            'group': group,
+            'reason': core.discardScoreReason,
+            'created_at': '2026-10-14T16:00:00Z',
+            'existing_score_handling': 'Reset',
+            'reset_score_revision': 1,
+          }, supersedes: source.id.value),
+          harness.save('ScorePlaceholder', {
+            'id': core.Id.create().value,
+            'contest_id': contestId.value,
+            'contest_participation_id': oldSlot.contestParticipationId.value,
+            'assignment_id': replacementId.value,
+          }),
+        ];
+      }
+
+      failing.failures = 2;
+      final source = (await harness.serverRepository.matrixAssignmentRepository
+          .findById(rounds[0].first))!;
+      // Same slot: only the round is marked.
+      await harness.exchange(
+        scope,
+        mutations: await reset(source.id, source.group),
+      );
+      expect((await pending()).where((e) => e.roundId == contestId), isEmpty);
+      expect(await pending(), isNotEmpty);
+
+      // Another group: the draw changed, so the contest is marked too.
+      final second = rounds[0][1];
+      final other = (await harness.serverRepository.matrixAssignmentRepository
+          .findById(second))!;
+      await harness.exchange(
+        scope,
+        mutations: await reset(other.id, other.group + 1),
+      );
+      expect(
+        (await pending()).where((e) => e.roundId == contestId),
+        hasLength(1),
+      );
+    });
+
+    test('a later staged title does not replace the accepted one when a '
+        'replay recovers it (#1206)', () async {
+      await open(core.PublicUpdateMode.automatic);
+      final scoreSent = await enter(rounds[0].take(1));
+      final scored = await harness.exchange(scope, mutations: scoreSent);
+      await harness.acknowledge(scoreSent, scored.results);
+      final scoreBatch = await enter(rounds[0].skip(1).take(1));
+      await harness.exchange(scope, mutations: scoreBatch);
+
+      await renameOnClient('Title B');
+      final renameSent = await harness.outbox(scope);
+      failing.failures = 1;
+      await harness.exchange(scope, mutations: renameSent);
+      expect(await publicTitle(), isNot('Title B'));
+      await stageHostedTitle('Title C');
+
+      // An older, already published exchange is replayed.
+      await harness.exchange(scope, mutations: scoreBatch);
+
+      expect(await publicTitle(), 'Title B');
+      expect(
+        (await harness.serverRepository.contestRepository.findById(contestId))!
+            .name,
+        'Title C',
+      );
+      expect(await pending(), isEmpty);
+    });
+
     test('a sync whose changes are not public marks nothing (#1206)', () async {
       await open(core.PublicUpdateMode.automatic);
       final before = await projectionRevision();
@@ -1297,6 +1391,7 @@ class _FailingService extends PublicationService {
     HoldBack? holdBack,
     bool skipIfUnchanged = false,
     bool compareContestIdentity = false,
+    core.Contest? identityContest,
   }) {
     if (_owner.failures > 0) {
       _owner.failures--;
@@ -1307,6 +1402,7 @@ class _FailingService extends PublicationService {
       clientMutationId: clientMutationId,
       skipIfUnchanged: skipIfUnchanged,
       compareContestIdentity: compareContestIdentity,
+      identityContest: identityContest,
       holdBack: holdBack,
     );
   }

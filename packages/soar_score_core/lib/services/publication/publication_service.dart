@@ -219,8 +219,9 @@ class PublicationService {
     HoldBack? holdBack,
     bool skipIfUnchanged = false,
     bool compareContestIdentity = false,
+    Contest? identityContest,
   }) async {
-    final contest = await _requireContest(contestId);
+    final contest = identityContest ?? await _requireContest(contestId);
     final existing = await repository.publicationIdentityRepository
         .findForContest(contestId);
     final owner = existing?.ownerPublicProfileId;
@@ -259,6 +260,7 @@ class PublicationService {
       holdBack: holdBack,
       skipIfUnchanged: skipIfUnchanged,
       compareContestIdentity: compareContestIdentity,
+      identityContest: identityContest,
     );
   }
 
@@ -277,6 +279,7 @@ class PublicationService {
     HoldBack? holdBack,
     bool skipIfUnchanged = false,
     bool compareContestIdentity = false,
+    Contest? identityContest,
   }) async {
     final publicationId = existing?.id ?? _newId();
     final latest = existing == null
@@ -307,6 +310,7 @@ class PublicationService {
           clientMutationId: clientMutationId,
           publishedBy: publishedBy,
           heldBackRounds: heldBackRounds,
+          identityContest: identityContest,
         ),
         refuse,
       );

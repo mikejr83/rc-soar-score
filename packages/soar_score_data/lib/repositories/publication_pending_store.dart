@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:soar_score_core/soar_score_core.dart' as core;
 
@@ -52,24 +54,30 @@ class PublicationPendingStore implements core.PublicationPendingRepository {
     core.Id contestId,
     DateTime at, {
     bool identity = false,
+    Map<String, Object?>? identityContest,
   }) async {
     if (!_available) return;
     final step = identity ? 1 : 0;
+    final snapshot = identity && identityContest != null
+        ? jsonEncode(identityContest)
+        : null;
     await _db.customStatement(
       portableSql(
         _db,
         'INSERT INTO publication_pending_updates '
         '(contest_id, round_id, version, published_version, identity_version, '
-        'marked_at) '
-        'SELECT p.contest_id, p.contest_id, 1, 0, $step, ? '
+        'identity_snapshot, marked_at) '
+        'SELECT p.contest_id, p.contest_id, 1, 0, $step, ?, ? '
         'FROM publication_identities p WHERE p.contest_id = ? '
         'ON CONFLICT (contest_id, round_id) DO UPDATE SET '
         'version = publication_pending_updates.version + 1, '
         'identity_version = publication_pending_updates.identity_version '
         '+ $step, '
+        'identity_snapshot = COALESCE(excluded.identity_snapshot, '
+        'publication_pending_updates.identity_snapshot), '
         'marked_at = excluded.marked_at',
       ),
-      [_iso(at), contestId.value],
+      [snapshot, _iso(at), contestId.value],
     );
   }
 
@@ -103,7 +111,7 @@ class PublicationPendingStore implements core.PublicationPendingRepository {
           portableSql(
             _db,
             'SELECT contest_id, round_id, version, marked_at, identity_version, '
-            'published_identity_version '
+            'published_identity_version, identity_snapshot '
             'FROM publication_pending_updates WHERE contest_id = ? '
             'AND version > published_version ORDER BY round_id',
           ),
@@ -128,7 +136,8 @@ class PublicationPendingStore implements core.PublicationPendingRepository {
                 _db,
                 'UPDATE publication_pending_updates '
                 'SET published_version = version, '
-                'published_identity_version = identity_version '
+                'published_identity_version = identity_version, '
+                'identity_snapshot = NULL '
                 'WHERE contest_id = ? AND round_id = ? AND version = ? '
                 'AND published_version < version RETURNING round_id',
               ),
@@ -166,6 +175,10 @@ class PublicationPendingStore implements core.PublicationPendingRepository {
     markedAt: DateTime.parse(row.read<String>('marked_at')).toUtc(),
     identityVersion: row.read<int>('identity_version'),
     publishedIdentityVersion: row.read<int>('published_identity_version'),
+    identitySnapshot: switch (row.read<String?>('identity_snapshot')) {
+      final String json => (jsonDecode(json) as Map).cast<String, Object?>(),
+      null => null,
+    },
   );
 
   static String _iso(DateTime at) => at.toUtc().toIso8601String();

@@ -941,6 +941,7 @@ class _FailingPublication extends PublicationService {
     HoldBack? holdBack,
     bool skipIfUnchanged = false,
     bool compareContestIdentity = false,
+    core.Contest? identityContest,
   }) => throw StateError('the database went away');
 }
 
@@ -968,6 +969,7 @@ class _RefreshingPublication extends PublicationService {
     HoldBack? holdBack,
     bool skipIfUnchanged = false,
     bool compareContestIdentity = false,
+    core.Contest? identityContest,
   }) async {
     reads++;
     if (!_raced && !afterRead) {
@@ -979,6 +981,7 @@ class _RefreshingPublication extends PublicationService {
       clientMutationId: clientMutationId,
       skipIfUnchanged: skipIfUnchanged,
       compareContestIdentity: compareContestIdentity,
+      identityContest: identityContest,
       holdBack: holdBack == null || !afterRead
           ? holdBack
           : (latest) async {
@@ -1015,6 +1018,7 @@ class _SequencedRacePublication extends PublicationService {
     HoldBack? holdBack,
     bool skipIfUnchanged = false,
     bool compareContestIdentity = false,
+    core.Contest? identityContest,
   }) async {
     await beforeCall(++calls);
     return super.publishAutomatically(
@@ -1022,6 +1026,7 @@ class _SequencedRacePublication extends PublicationService {
       clientMutationId: clientMutationId,
       skipIfUnchanged: skipIfUnchanged,
       compareContestIdentity: compareContestIdentity,
+      identityContest: identityContest,
       holdBack: holdBack == null
           ? null
           : (latest) async {

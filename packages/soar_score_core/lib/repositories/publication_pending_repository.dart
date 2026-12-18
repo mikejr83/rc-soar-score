@@ -10,6 +10,7 @@ class PendingPublication {
     required this.markedAt,
     this.identityVersion = 0,
     this.publishedIdentityVersion = 0,
+    this.identitySnapshot,
   });
 
   final Id contestId;
@@ -31,6 +32,10 @@ class PendingPublication {
   /// never published as a side effect of another pending change (#1206).
   final int identityVersion;
   final int publishedIdentityVersion;
+
+  /// The contest row (JSON) the latest identity change left, to publish its
+  /// accepted values (#1206). Null for an entry without one.
+  final Map<String, Object?>? identitySnapshot;
 
   bool get identityPending => identityVersion > publishedIdentityVersion;
 

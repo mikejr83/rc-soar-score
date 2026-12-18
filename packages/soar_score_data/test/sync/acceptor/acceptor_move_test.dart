@@ -40,7 +40,13 @@ class _ReceiptFailureTransaction implements core.SyncAcceptorTransaction {
     core.Id contestId,
     DateTime at, {
     bool identity = false,
-  }) => inner.markContestPublicationPending(contestId, at, identity: identity);
+    Map<String, Object?>? identityContest,
+  }) => inner.markContestPublicationPending(
+    contestId,
+    at,
+    identity: identity,
+    identityContest: identityContest,
+  );
   @override
   Future<void> markPublicationPendingForAssignment(
     core.Id assignmentId,

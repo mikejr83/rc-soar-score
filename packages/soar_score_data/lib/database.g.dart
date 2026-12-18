@@ -21921,6 +21921,17 @@ class $PublicationPendingUpdatesTable extends PublicationPendingUpdates
         requiredDuringInsert: false,
         defaultValue: const Constant(0),
       );
+  static const VerificationMeta _identitySnapshotMeta = const VerificationMeta(
+    'identitySnapshot',
+  );
+  @override
+  late final GeneratedColumn<String> identitySnapshot = GeneratedColumn<String>(
+    'identity_snapshot',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _markedAtMeta = const VerificationMeta(
     'markedAt',
   );
@@ -21940,6 +21951,7 @@ class $PublicationPendingUpdatesTable extends PublicationPendingUpdates
     publishedVersion,
     identityVersion,
     publishedIdentityVersion,
+    identitySnapshot,
     markedAt,
   ];
   @override
@@ -22005,6 +22017,15 @@ class $PublicationPendingUpdatesTable extends PublicationPendingUpdates
         ),
       );
     }
+    if (data.containsKey('identity_snapshot')) {
+      context.handle(
+        _identitySnapshotMeta,
+        identitySnapshot.isAcceptableOrUnknown(
+          data['identity_snapshot']!,
+          _identitySnapshotMeta,
+        ),
+      );
+    }
     if (data.containsKey('marked_at')) {
       context.handle(
         _markedAtMeta,
@@ -22049,6 +22070,10 @@ class $PublicationPendingUpdatesTable extends PublicationPendingUpdates
         DriftSqlType.int,
         data['${effectivePrefix}published_identity_version'],
       )!,
+      identitySnapshot: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}identity_snapshot'],
+      ),
       markedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}marked_at'],
@@ -22090,6 +22115,12 @@ class PublicationPendingUpdateData extends DataClass
   /// The identity version a publish has shown.
   final int publishedIdentityVersion;
 
+  /// The contest row (JSON) as the latest sync write that changed the
+  /// contest identity left it, so a recovery publishes the accepted values
+  /// even when a later hosted edit is staged (#1206). Cleared when a publish
+  /// shows that identity change.
+  final String? identitySnapshot;
+
   /// When the round was last marked, UTC, ISO 8601 with milliseconds.
   final String markedAt;
   const PublicationPendingUpdateData({
@@ -22099,6 +22130,7 @@ class PublicationPendingUpdateData extends DataClass
     required this.publishedVersion,
     required this.identityVersion,
     required this.publishedIdentityVersion,
+    this.identitySnapshot,
     required this.markedAt,
   });
   @override
@@ -22110,6 +22142,9 @@ class PublicationPendingUpdateData extends DataClass
     map['published_version'] = Variable<int>(publishedVersion);
     map['identity_version'] = Variable<int>(identityVersion);
     map['published_identity_version'] = Variable<int>(publishedIdentityVersion);
+    if (!nullToAbsent || identitySnapshot != null) {
+      map['identity_snapshot'] = Variable<String>(identitySnapshot);
+    }
     map['marked_at'] = Variable<String>(markedAt);
     return map;
   }
@@ -22122,6 +22157,9 @@ class PublicationPendingUpdateData extends DataClass
       publishedVersion: Value(publishedVersion),
       identityVersion: Value(identityVersion),
       publishedIdentityVersion: Value(publishedIdentityVersion),
+      identitySnapshot: identitySnapshot == null && nullToAbsent
+          ? const Value.absent()
+          : Value(identitySnapshot),
       markedAt: Value(markedAt),
     );
   }
@@ -22140,6 +22178,7 @@ class PublicationPendingUpdateData extends DataClass
       publishedIdentityVersion: serializer.fromJson<int>(
         json['publishedIdentityVersion'],
       ),
+      identitySnapshot: serializer.fromJson<String?>(json['identitySnapshot']),
       markedAt: serializer.fromJson<String>(json['markedAt']),
     );
   }
@@ -22155,6 +22194,7 @@ class PublicationPendingUpdateData extends DataClass
       'publishedIdentityVersion': serializer.toJson<int>(
         publishedIdentityVersion,
       ),
+      'identitySnapshot': serializer.toJson<String?>(identitySnapshot),
       'markedAt': serializer.toJson<String>(markedAt),
     };
   }
@@ -22166,6 +22206,7 @@ class PublicationPendingUpdateData extends DataClass
     int? publishedVersion,
     int? identityVersion,
     int? publishedIdentityVersion,
+    Value<String?> identitySnapshot = const Value.absent(),
     String? markedAt,
   }) => PublicationPendingUpdateData(
     contestId: contestId ?? this.contestId,
@@ -22175,6 +22216,9 @@ class PublicationPendingUpdateData extends DataClass
     identityVersion: identityVersion ?? this.identityVersion,
     publishedIdentityVersion:
         publishedIdentityVersion ?? this.publishedIdentityVersion,
+    identitySnapshot: identitySnapshot.present
+        ? identitySnapshot.value
+        : this.identitySnapshot,
     markedAt: markedAt ?? this.markedAt,
   );
   PublicationPendingUpdateData copyWithCompanion(
@@ -22193,6 +22237,9 @@ class PublicationPendingUpdateData extends DataClass
       publishedIdentityVersion: data.publishedIdentityVersion.present
           ? data.publishedIdentityVersion.value
           : this.publishedIdentityVersion,
+      identitySnapshot: data.identitySnapshot.present
+          ? data.identitySnapshot.value
+          : this.identitySnapshot,
       markedAt: data.markedAt.present ? data.markedAt.value : this.markedAt,
     );
   }
@@ -22206,6 +22253,7 @@ class PublicationPendingUpdateData extends DataClass
           ..write('publishedVersion: $publishedVersion, ')
           ..write('identityVersion: $identityVersion, ')
           ..write('publishedIdentityVersion: $publishedIdentityVersion, ')
+          ..write('identitySnapshot: $identitySnapshot, ')
           ..write('markedAt: $markedAt')
           ..write(')'))
         .toString();
@@ -22219,6 +22267,7 @@ class PublicationPendingUpdateData extends DataClass
     publishedVersion,
     identityVersion,
     publishedIdentityVersion,
+    identitySnapshot,
     markedAt,
   );
   @override
@@ -22231,6 +22280,7 @@ class PublicationPendingUpdateData extends DataClass
           other.publishedVersion == this.publishedVersion &&
           other.identityVersion == this.identityVersion &&
           other.publishedIdentityVersion == this.publishedIdentityVersion &&
+          other.identitySnapshot == this.identitySnapshot &&
           other.markedAt == this.markedAt);
 }
 
@@ -22242,6 +22292,7 @@ class PublicationPendingUpdatesCompanion
   final Value<int> publishedVersion;
   final Value<int> identityVersion;
   final Value<int> publishedIdentityVersion;
+  final Value<String?> identitySnapshot;
   final Value<String> markedAt;
   final Value<int> rowid;
   const PublicationPendingUpdatesCompanion({
@@ -22251,6 +22302,7 @@ class PublicationPendingUpdatesCompanion
     this.publishedVersion = const Value.absent(),
     this.identityVersion = const Value.absent(),
     this.publishedIdentityVersion = const Value.absent(),
+    this.identitySnapshot = const Value.absent(),
     this.markedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -22261,6 +22313,7 @@ class PublicationPendingUpdatesCompanion
     this.publishedVersion = const Value.absent(),
     this.identityVersion = const Value.absent(),
     this.publishedIdentityVersion = const Value.absent(),
+    this.identitySnapshot = const Value.absent(),
     required String markedAt,
     this.rowid = const Value.absent(),
   }) : contestId = Value(contestId),
@@ -22274,6 +22327,7 @@ class PublicationPendingUpdatesCompanion
     Expression<int>? publishedVersion,
     Expression<int>? identityVersion,
     Expression<int>? publishedIdentityVersion,
+    Expression<String>? identitySnapshot,
     Expression<String>? markedAt,
     Expression<int>? rowid,
   }) {
@@ -22285,6 +22339,7 @@ class PublicationPendingUpdatesCompanion
       if (identityVersion != null) 'identity_version': identityVersion,
       if (publishedIdentityVersion != null)
         'published_identity_version': publishedIdentityVersion,
+      if (identitySnapshot != null) 'identity_snapshot': identitySnapshot,
       if (markedAt != null) 'marked_at': markedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -22297,6 +22352,7 @@ class PublicationPendingUpdatesCompanion
     Value<int>? publishedVersion,
     Value<int>? identityVersion,
     Value<int>? publishedIdentityVersion,
+    Value<String?>? identitySnapshot,
     Value<String>? markedAt,
     Value<int>? rowid,
   }) {
@@ -22308,6 +22364,7 @@ class PublicationPendingUpdatesCompanion
       identityVersion: identityVersion ?? this.identityVersion,
       publishedIdentityVersion:
           publishedIdentityVersion ?? this.publishedIdentityVersion,
+      identitySnapshot: identitySnapshot ?? this.identitySnapshot,
       markedAt: markedAt ?? this.markedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -22336,6 +22393,9 @@ class PublicationPendingUpdatesCompanion
         publishedIdentityVersion.value,
       );
     }
+    if (identitySnapshot.present) {
+      map['identity_snapshot'] = Variable<String>(identitySnapshot.value);
+    }
     if (markedAt.present) {
       map['marked_at'] = Variable<String>(markedAt.value);
     }
@@ -22354,6 +22414,7 @@ class PublicationPendingUpdatesCompanion
           ..write('publishedVersion: $publishedVersion, ')
           ..write('identityVersion: $identityVersion, ')
           ..write('publishedIdentityVersion: $publishedIdentityVersion, ')
+          ..write('identitySnapshot: $identitySnapshot, ')
           ..write('markedAt: $markedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -62819,6 +62880,7 @@ typedef $$PublicationPendingUpdatesTableCreateCompanionBuilder =
       Value<int> publishedVersion,
       Value<int> identityVersion,
       Value<int> publishedIdentityVersion,
+      Value<String?> identitySnapshot,
       required String markedAt,
       Value<int> rowid,
     });
@@ -62830,6 +62892,7 @@ typedef $$PublicationPendingUpdatesTableUpdateCompanionBuilder =
       Value<int> publishedVersion,
       Value<int> identityVersion,
       Value<int> publishedIdentityVersion,
+      Value<String?> identitySnapshot,
       Value<String> markedAt,
       Value<int> rowid,
     });
@@ -62899,6 +62962,11 @@ class $$PublicationPendingUpdatesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get identitySnapshot => $composableBuilder(
+    column: $table.identitySnapshot,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get markedAt => $composableBuilder(
     column: $table.markedAt,
     builder: (column) => ColumnFilters(column),
@@ -62962,6 +63030,11 @@ class $$PublicationPendingUpdatesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get identitySnapshot => $composableBuilder(
+    column: $table.identitySnapshot,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get markedAt => $composableBuilder(
     column: $table.markedAt,
     builder: (column) => ColumnOrderings(column),
@@ -63018,6 +63091,11 @@ class $$PublicationPendingUpdatesTableAnnotationComposer
 
   GeneratedColumn<int> get publishedIdentityVersion => $composableBuilder(
     column: $table.publishedIdentityVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get identitySnapshot => $composableBuilder(
+    column: $table.identitySnapshot,
     builder: (column) => column,
   );
 
@@ -63096,6 +63174,7 @@ class $$PublicationPendingUpdatesTableTableManager
                 Value<int> publishedVersion = const Value.absent(),
                 Value<int> identityVersion = const Value.absent(),
                 Value<int> publishedIdentityVersion = const Value.absent(),
+                Value<String?> identitySnapshot = const Value.absent(),
                 Value<String> markedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PublicationPendingUpdatesCompanion(
@@ -63105,6 +63184,7 @@ class $$PublicationPendingUpdatesTableTableManager
                 publishedVersion: publishedVersion,
                 identityVersion: identityVersion,
                 publishedIdentityVersion: publishedIdentityVersion,
+                identitySnapshot: identitySnapshot,
                 markedAt: markedAt,
                 rowid: rowid,
               ),
@@ -63116,6 +63196,7 @@ class $$PublicationPendingUpdatesTableTableManager
                 Value<int> publishedVersion = const Value.absent(),
                 Value<int> identityVersion = const Value.absent(),
                 Value<int> publishedIdentityVersion = const Value.absent(),
+                Value<String?> identitySnapshot = const Value.absent(),
                 required String markedAt,
                 Value<int> rowid = const Value.absent(),
               }) => PublicationPendingUpdatesCompanion.insert(
@@ -63125,6 +63206,7 @@ class $$PublicationPendingUpdatesTableTableManager
                 publishedVersion: publishedVersion,
                 identityVersion: identityVersion,
                 publishedIdentityVersion: publishedIdentityVersion,
+                identitySnapshot: identitySnapshot,
                 markedAt: markedAt,
                 rowid: rowid,
               ),

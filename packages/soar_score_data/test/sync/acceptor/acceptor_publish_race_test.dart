@@ -57,6 +57,7 @@ class _GatedBuilder extends PublicationProjectionBuilder {
     required String clientMutationId,
     core.Id? publishedBy,
     Set<int> heldBackRounds = const {},
+    core.Contest? identityContest,
   }) async {
     final result = await super.build(
       contestId: contestId,
@@ -65,6 +66,7 @@ class _GatedBuilder extends PublicationProjectionBuilder {
       clientMutationId: clientMutationId,
       publishedBy: publishedBy,
       heldBackRounds: heldBackRounds,
+      identityContest: identityContest,
     );
     if (!_gated) {
       _gated = true;

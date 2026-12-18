@@ -191,6 +191,9 @@ class PublicUpdateService {
         )
         .toString()
         .substring(0, 16);
+    final identityChange = shown
+        .where((e) => e.roundId == contestId && e.identityPending)
+        .firstOrNull;
     final result = await _publication.publishAutomatically(
       contestId,
       clientMutationId: 'auto-pending-${contestId.value}-$state',
@@ -202,9 +205,12 @@ class PublicUpdateService {
       // A pending change to the contest identity (details, visibility) shows
       // there, so it must count as a change; other pending changes never
       // publish a staged contest edit (#1206).
-      compareContestIdentity: shown.any(
-        (e) => e.roundId == contestId && e.identityPending,
-      ),
+      compareContestIdentity: identityChange != null,
+      // The accepted values of that change, not the live contest, which may
+      // carry a hosted edit staged since (#1206).
+      identityContest: identityChange?.identitySnapshot == null
+          ? null
+          : Contest.fromJson(identityChange!.identitySnapshot!),
     );
     // A repeat of a publish whose clearing failed finds its projection and
     // stores nothing, so clear here too (a no-op after a stored publish).

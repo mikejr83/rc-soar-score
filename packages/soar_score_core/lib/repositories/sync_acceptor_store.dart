@@ -40,11 +40,13 @@ abstract interface class SyncAcceptorTransaction {
   /// when it has a publication, in this transaction (#1206). Stored as the
   /// pending entry whose round id is the contest's own id. [identity] says the
   /// change is to what the contest identity shows (details, results
-  /// visibility, completion).
+  /// visibility, completion); [identityContest] is the contest row that write
+  /// stored, kept so a recovery publishes the accepted values (#1206).
   Future<void> markContestPublicationPending(
     Id contestId,
     DateTime at, {
     bool identity = false,
+    Map<String, Object?>? identityContest,
   });
 
   /// As [markPublicationPending], for the round of the assignment

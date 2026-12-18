@@ -40,6 +40,12 @@ class PublicationPendingUpdates extends Table {
   IntColumn get publishedIdentityVersion =>
       integer().withDefault(const Constant(0))();
 
+  /// The contest row (JSON) as the latest sync write that changed the
+  /// contest identity left it, so a recovery publishes the accepted values
+  /// even when a later hosted edit is staged (#1206). Cleared when a publish
+  /// shows that identity change.
+  TextColumn get identitySnapshot => text().nullable()();
+
   /// When the round was last marked, UTC, ISO 8601 with milliseconds.
   TextColumn get markedAt => text()();
 

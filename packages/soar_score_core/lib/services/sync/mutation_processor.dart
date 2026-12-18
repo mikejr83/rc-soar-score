@@ -546,19 +546,35 @@ class MutationProcessor {
 
     if (result.outcome == MutationOutcome.accepted) {
       var publicContestWrite = false;
+      Map<String, Object?>? acceptedContest;
       if (m.entityType == 'Contest' && !payload.isDelete && stored != null) {
         final after = await tx.findEntity('Contest', m.entityId);
         if (after != null && publicContestChanged(stored, after)) {
           ctx.publicContestChange = true;
           publicContestWrite = true;
+          acceptedContest = after;
         }
+      }
+      // A score reset that keeps the slot marks its round below instead (the
+      // draw the public site shows is unchanged); one that moves the pilot to
+      // another group or lane changes the draw too.
+      var keepsSlot = false;
+      if (scoreReset && payload.supersedes != null) {
+        final source = await tx.findEntity(
+          'MatrixAssignment',
+          Id.parse(payload.supersedes!),
+        );
+        keepsSlot =
+            source != null &&
+            source['group'] == payload.entity['group'] &&
+            source['lane'] == payload.entity['lane'] &&
+            source['scheduled_round_id'] ==
+                payload.entity['scheduled_round_id'];
       }
       if (scope is ContestScopeKey &&
           (publicContestWrite ||
               (PublicUpdateService.contestLevelTypes.contains(m.entityType) &&
-                  // A score reset marks its round below instead: it keeps the
-                  // slot, so the draw the public site shows is unchanged.
-                  !scoreReset))) {
+                  !(scoreReset && keepsSlot)))) {
         // A change the public site shows, other than a score: the public
         // results are behind from this commit on, so mark the contest in the
         // transaction that stored it (#1206). A replay stores nothing and
@@ -567,6 +583,7 @@ class MutationProcessor {
           scope.contestId,
           ctx.clock(),
           identity: publicContestWrite,
+          identityContest: acceptedContest,
         );
       }
       final slot = payload.entity['score_placeholder_id'];
