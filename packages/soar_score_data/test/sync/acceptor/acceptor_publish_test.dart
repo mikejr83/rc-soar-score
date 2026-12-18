@@ -1136,6 +1136,51 @@ void _tests(Backend backend) {
       expect(await pending(), isEmpty);
     });
 
+    test('an ordinary synced move marks the contest and recovers once '
+        '(#1206)', () async {
+      await open(core.PublicUpdateMode.automatic);
+      final before = await projectionRevision();
+      final source = (await harness.serverRepository.matrixAssignmentRepository
+          .findById(rounds[0].first))!;
+      final replacementId = core.Id.create();
+      final oldSlot = (await harness.serverRepository.scorePlaceholderRepository
+          .findForAssignment(source.id))!;
+      final moved = {
+        ...source.toJson(),
+        'id': replacementId.value,
+        'assignment_type': 'Moved',
+        'source_assignment_id': source.id.value,
+        'reason': 'Moved by the director',
+        'created_at': '2026-10-14T16:00:00Z',
+        'existing_score_handling': 'None',
+        'group': source.group + 1,
+        'lane': null,
+      };
+      failing.failures = 1;
+      final sent = [
+        harness.save('MatrixAssignment', moved, supersedes: source.id.value),
+        harness.save('ScorePlaceholder', {
+          'id': core.Id.create().value,
+          'contest_id': contestId.value,
+          'contest_participation_id': oldSlot.contestParticipationId.value,
+          'assignment_id': replacementId.value,
+        }),
+      ];
+      final out = await harness.exchange(scope, mutations: sent);
+      expect(
+        out.results.map((r) => r.outcome),
+        everyElement(core.MutationOutcome.accepted),
+      );
+      expect(await projectionRevision(), before);
+      expect((await pending()).single.roundId, contestId);
+
+      await harness.exchange(scope, mutations: sent);
+      expect(await projectionRevision(), before + 1);
+      expect(await pending(), isEmpty);
+      await harness.exchange(scope, mutations: sent);
+      expect(await projectionRevision(), before + 1);
+    });
+
     test('a sync whose changes are not public marks nothing (#1206)', () async {
       await open(core.PublicUpdateMode.automatic);
       final before = await projectionRevision();

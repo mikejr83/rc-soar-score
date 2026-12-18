@@ -28,6 +28,18 @@ class PublicationPendingUpdates extends Table {
   /// is greater.
   IntColumn get publishedVersion => integer().withDefault(const Constant(0))();
 
+  /// For the contest-level entry (the round id is the contest's own id): how
+  /// many times a change to what the contest identity shows (name, dates,
+  /// venue, results visibility, completion) was marked. A publish compares
+  /// the contest identity only while this is greater than
+  /// [publishedIdentityVersion], so a pending roster or matrix change never
+  /// publishes a staged contest edit (#1206).
+  IntColumn get identityVersion => integer().withDefault(const Constant(0))();
+
+  /// The identity version a publish has shown.
+  IntColumn get publishedIdentityVersion =>
+      integer().withDefault(const Constant(0))();
+
   /// When the round was last marked, UTC, ISO 8601 with milliseconds.
   TextColumn get markedAt => text()();
 
@@ -37,5 +49,6 @@ class PublicationPendingUpdates extends Table {
   @override
   List<String> get customConstraints => [
     'CHECK (version >= 1 AND published_version >= 0 AND published_version <= version)',
+    'CHECK (identity_version >= 0 AND published_identity_version >= 0 AND published_identity_version <= identity_version AND identity_version <= version)',
   ];
 }

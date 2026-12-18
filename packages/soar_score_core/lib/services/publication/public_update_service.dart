@@ -199,9 +199,12 @@ class PublicUpdateService {
       // clearing failed) finds the same public content: clear it, store
       // nothing (#1193).
       skipIfUnchanged: true,
-      // A contest-level change (details, visibility) shows in the contest
-      // identity, so it must count as a change (#1206).
-      compareContestIdentity: shown.any((e) => e.roundId == contestId),
+      // A pending change to the contest identity (details, visibility) shows
+      // there, so it must count as a change; other pending changes never
+      // publish a staged contest edit (#1206).
+      compareContestIdentity: shown.any(
+        (e) => e.roundId == contestId && e.identityPending,
+      ),
     );
     // A repeat of a publish whose clearing failed finds its projection and
     // stores nothing, so clear here too (a no-op after a stored publish).
@@ -328,6 +331,7 @@ class PublicUpdateService {
     'ReFlightParticipant',
     'ContestConfigurationRevision',
     'MatrixRevision',
+    'MatrixAssignment',
   };
 
   /// Publishes after a sync exchange stored changes, as the contest's update

@@ -459,6 +459,17 @@ class MutationProcessor {
         !payload.isDelete &&
         m.entityType == 'MatrixAssignment' &&
         payload.entity['reset_score_revision'] != null;
+    if (scope is ContestScopeKey &&
+        !scoreWrite &&
+        !scoreReset &&
+        (m.entityType == 'Contest' ||
+            PublicUpdateService.contestLevelTypes.contains(m.entityType))) {
+      // A write the public site may show takes the contest's gate before it
+      // stores and marks, as the gated publish does: a publish that read the
+      // old data cannot clear the marker of a change it did not read (#1206).
+      await tx.lockContestScores(scope.contestId);
+      stored = await tx.findEntity(m.entityType, m.entityId);
+    }
     if ((scoreWrite || scoreReset) && scope is ContestScopeKey) {
       await tx.lockContestScores(scope.contestId);
       // Another gated writer may have committed while this transaction waited.
@@ -544,12 +555,19 @@ class MutationProcessor {
       }
       if (scope is ContestScopeKey &&
           (publicContestWrite ||
-              PublicUpdateService.contestLevelTypes.contains(m.entityType))) {
+              (PublicUpdateService.contestLevelTypes.contains(m.entityType) &&
+                  // A score reset marks its round below instead: it keeps the
+                  // slot, so the draw the public site shows is unchanged.
+                  !scoreReset))) {
         // A change the public site shows, other than a score: the public
         // results are behind from this commit on, so mark the contest in the
         // transaction that stored it (#1206). A replay stores nothing and
         // never reaches this point, so a retry marks nothing.
-        await tx.markContestPublicationPending(scope.contestId, ctx.clock());
+        await tx.markContestPublicationPending(
+          scope.contestId,
+          ctx.clock(),
+          identity: publicContestWrite,
+        );
       }
       final slot = payload.entity['score_placeholder_id'];
       if (m.entityType == 'OfficialScore' &&

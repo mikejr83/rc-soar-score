@@ -101,8 +101,13 @@ class _DriftSyncAcceptorTransaction implements core.SyncAcceptorTransaction {
       PublicationPendingStore(_db).markForPlaceholder(placeholderId, at);
 
   @override
-  Future<void> markContestPublicationPending(core.Id contestId, DateTime at) =>
-      PublicationPendingStore(_db).markForContest(contestId, at);
+  Future<void> markContestPublicationPending(
+    core.Id contestId,
+    DateTime at, {
+    bool identity = false,
+  }) =>
+      PublicationPendingStore(_db)
+          .markForContest(contestId, at, identity: identity);
 
   @override
   Future<void> markPublicationPendingForAssignment(

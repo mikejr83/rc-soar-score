@@ -38,8 +38,14 @@ abstract interface class SyncAcceptorTransaction {
   /// Marks the contest [contestId] as behind the public site for a change
   /// that is not a score (details, roster, rounds, configuration, matrix),
   /// when it has a publication, in this transaction (#1206). Stored as the
-  /// pending entry whose round id is the contest's own id.
-  Future<void> markContestPublicationPending(Id contestId, DateTime at);
+  /// pending entry whose round id is the contest's own id. [identity] says the
+  /// change is to what the contest identity shows (details, results
+  /// visibility, completion).
+  Future<void> markContestPublicationPending(
+    Id contestId,
+    DateTime at, {
+    bool identity = false,
+  });
 
   /// As [markPublicationPending], for the round of the assignment
   /// [assignmentId] (a reset score has no slot of its own to name).

@@ -8,6 +8,8 @@ class PendingPublication {
     required this.roundId,
     required this.version,
     required this.markedAt,
+    this.identityVersion = 0,
+    this.publishedIdentityVersion = 0,
   });
 
   final Id contestId;
@@ -21,6 +23,16 @@ class PendingPublication {
   final int version;
 
   final DateTime markedAt;
+
+  /// For the contest-level entry: how many of the marks were a change to what
+  /// the contest identity shows (details, visibility, completion), and how
+  /// many a publish has shown. Only a pending identity change makes a publish
+  /// compare the contest identity, so a staged edit that nothing marked is
+  /// never published as a side effect of another pending change (#1206).
+  final int identityVersion;
+  final int publishedIdentityVersion;
+
+  bool get identityPending => identityVersion > publishedIdentityVersion;
 
   @override
   String toString() => 'PendingPublication($roundId v$version)';
