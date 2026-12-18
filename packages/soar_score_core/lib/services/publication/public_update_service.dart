@@ -12,6 +12,7 @@ import '../../errors/contest_state_error.dart';
 import '../../models/contest/core_options.dart';
 import '../../models/contest/contest.dart';
 import '../../models/id.dart';
+import '../../models/shared/utc_timestamp.dart';
 import '../../models/publication/publication_projection.dart';
 import '../../models/sync/audit_event.dart';
 import '../../repositories/contest_busy_error.dart';
@@ -209,7 +210,10 @@ class PublicUpdateService {
       // The accepted values of that change, not the live contest, which may
       // carry a hosted edit staged since (#1206).
       identityContest: identityChange?.identitySnapshot != null
-          ? Contest.fromJson(identityChange!.identitySnapshot!)
+          ? await _acceptedIdentity(
+              contestId,
+              identityChange!.identitySnapshot!,
+            )
           : identityChange == null
           ? await _publishedIdentity(contestId, latest)
           : null,
@@ -220,6 +224,25 @@ class PublicUpdateService {
       await repository.publicationPendingRepository.clear(contestId, shown);
     }
     return result;
+  }
+
+  /// The contest row a pending identity change left, with the live results
+  /// visibility: a hosted Hide or Show Results since is an immediate director
+  /// action that the next publish carries (#1206).
+  Future<Contest> _acceptedIdentity(
+    Id contestId,
+    Map<String, Object?> snapshot,
+  ) async {
+    final accepted = Contest.fromJson(snapshot);
+    final live = await repository.contestRepository.findById(contestId);
+    if (live == null) return accepted;
+    return Contest.fromJson({
+      ...snapshot,
+      'results_hidden_through_round': live.resultsHiddenThroughRound,
+      'results_hidden_at': live.resultsHiddenAt == null
+          ? null
+          : formatUtcTimestamp(live.resultsHiddenAt!),
+    });
   }
 
   /// The contest as the public site shows it now: the live row with the

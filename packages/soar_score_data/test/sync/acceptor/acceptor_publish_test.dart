@@ -1343,6 +1343,84 @@ void _tests(Backend backend) {
       expect(identity.resultsHiddenThroughRound, isNotNull);
     });
 
+    Future<void> hostedAction(core.ContestAction action) async {
+      final hosted = (await harness.serverRepository.contestRepository.findById(
+        contestId,
+      ))!;
+      await ContestsService(harness.serverRepository).applyAction(
+        contestId,
+        action,
+        baseRevision: hosted.revision,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'hosted-${action.name}-${_mutations++}',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 15),
+          actorId: harness.account,
+        ),
+      );
+    }
+
+    Future<int?> hiddenThroughNow() async =>
+        (await harness.serverRepository.publicationIdentityRepository
+                .findForContest(contestId))!
+            .resultsHiddenThroughRound;
+
+    test('recovering an accepted title carries a hosted Hide Results made '
+        'since (#1206)', () async {
+      await open(core.PublicUpdateMode.automatic);
+      final first = await enter(rounds[0].take(1));
+      final done = await harness.exchange(scope, mutations: first);
+      await harness.acknowledge(first, done.results);
+
+      await renameOnClient('Title B');
+      failing.failures = 1;
+      await harness.exchange(scope, mutations: await harness.outbox(scope));
+      expect(await publicTitle(), isNot('Title B'));
+      await hostedAction(core.ContestAction.hideResults);
+
+      await harness.exchange(
+        scope,
+        mutations: await enter(rounds[0].skip(1).take(1)),
+      );
+
+      expect(await publicTitle(), 'Title B');
+      expect(await hiddenThroughNow(), isNotNull);
+    });
+
+    test('recovering an accepted Hide Results carries a hosted Show Results '
+        'made since (#1206)', () async {
+      await open(core.PublicUpdateMode.automatic);
+      final first = await enter(rounds[0].take(1));
+      final done = await harness.exchange(scope, mutations: first);
+      await harness.acknowledge(first, done.results);
+
+      final client = (await harness.clientRepository.contestRepository.findById(
+        contestId,
+      ))!;
+      await ContestsService(harness.clientRepository).applyAction(
+        contestId,
+        core.ContestAction.hideResults,
+        baseRevision: client.revision,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'client-hide-${_mutations++}',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 15),
+          actorId: harness.account,
+        ),
+      );
+      failing.failures = 1;
+      await harness.exchange(scope, mutations: await harness.outbox(scope));
+      expect(await hiddenThroughNow(), isNull);
+      await hostedAction(core.ContestAction.showResults);
+
+      await harness.exchange(
+        scope,
+        mutations: await enter(rounds[0].skip(1).take(1)),
+      );
+
+      expect(await hiddenThroughNow(), isNull);
+    });
+
     test('a sync whose changes are not public marks nothing (#1206)', () async {
       await open(core.PublicUpdateMode.automatic);
       final before = await projectionRevision();
