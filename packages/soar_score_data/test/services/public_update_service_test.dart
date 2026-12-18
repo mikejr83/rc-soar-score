@@ -191,31 +191,6 @@ void _tests(Backend backend) {
       );
     });
 
-    test('completing a published contest publishes it again, once', () async {
-      await publishFirst();
-
-      final first = await updates.afterCompletion(contestId, revision: 7);
-      final again = await updates.afterCompletion(contestId, revision: 7);
-
-      expect(first!.created, isTrue);
-      expect(first.view.current!.projectionRevision, 2);
-      expect(again!.created, isFalse);
-      expect(await projections(), hasLength(2));
-    });
-
-    test(
-      'completing publishes nothing in Manual or when never published',
-      () async {
-        expect(await updates.afterCompletion(contestId, revision: 7), isNull);
-
-        await useMode(core.PublicUpdateMode.manual);
-        await publishFirst();
-
-        expect(await updates.afterCompletion(contestId, revision: 7), isNull);
-        expect(await projections(), hasLength(1));
-      },
-    );
-
     Future<void> completeContest() async {
       final contests = ContestsService(repository);
       final running = await contests.getContest(contestId);
@@ -226,6 +201,93 @@ void _tests(Backend backend) {
         metadata: metadata('complete'),
       );
     }
+
+    test('completing a published contest marks it, and the update publishes '
+        'it again, once', () async {
+      await publishFirst();
+      await enter(round1.first, 500);
+      await completeContest();
+
+      expect(
+        (await repository.publicationPendingRepository.listForContest(
+          contestId,
+        )).where((e) => e.roundId == contestId),
+        hasLength(1),
+        reason: 'the commit that completed the contest marked it',
+      );
+      final first = await updates.afterCompletion(contestId, revision: 7);
+      final again = await updates.afterCompletion(contestId, revision: 7);
+
+      expect(first!.created, isTrue);
+      expect(first.view.current!.projectionRevision, 2);
+      expect(again, isNull, reason: 'nothing is pending any more');
+      expect(await projections(), hasLength(2));
+      expect(
+        await repository.publicationPendingRepository.listForContest(contestId),
+        isEmpty,
+      );
+    });
+
+    test('a failed publish after completion leaves the marker; the next '
+        'recovery publishes the Completed status', () async {
+      await publishFirst();
+      await enter(round1.first, 500);
+      await completeContest();
+      final failing = PublicUpdateService(
+        repository,
+        publication: _FailingPublication(repository),
+        clock: () => now,
+      );
+
+      await expectLater(
+        failing.afterCompletion(contestId, revision: 7),
+        throwsA(isA<StateError>()),
+      );
+
+      expect(await projections(), hasLength(1));
+      expect(
+        (await repository.publicationPendingRepository.listForContest(
+          contestId,
+        )).where((e) => e.roundId == contestId),
+        hasLength(1),
+        reason: 'the failed publish keeps the marker',
+      );
+      final events = await repository.auditEventRepository.listForPublication(
+        publicationId,
+      );
+      expect(events.last.reason, 'publish_failed');
+
+      final recovered = await updates.recoverAll();
+
+      expect(recovered, 1);
+      expect(await projections(), hasLength(2));
+      expect(
+        await repository.publicationPendingRepository.listForContest(contestId),
+        isEmpty,
+      );
+    });
+
+    test('completing a contest that was never published marks nothing and '
+        'publishes nothing', () async {
+      await enter((await _firstRound(repository, contestId)).first, 500);
+      await completeContest();
+      expect(
+        await repository.publicationPendingRepository.listForContest(contestId),
+        isEmpty,
+        reason: 'a contest that was never published has no marker',
+      );
+      expect(await updates.afterCompletion(contestId, revision: 7), isNull);
+    });
+
+    test('completing in Manual publishes nothing', () async {
+      await useMode(core.PublicUpdateMode.manual);
+      await publishFirst();
+      await enter(round1.first, 500);
+      await completeContest();
+
+      expect(await updates.afterCompletion(contestId, revision: 7), isNull);
+      expect(await projections(), hasLength(1));
+    });
 
     /// A director's correction through a lock or after completion.
     Future<PublishResult?> correct(

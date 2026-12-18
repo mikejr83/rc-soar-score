@@ -5,6 +5,7 @@ import '../sync/drift_unit_of_work.dart';
 import '../sync/entity_store.dart';
 import '../sync/entity_stores.dart';
 import 'audit_event_repository.dart';
+import 'publication_pending_store.dart';
 
 /// Backend-agnostic contest repository backed by [SoarScoreDatabase].
 ///
@@ -45,9 +46,19 @@ class ContestRepository implements core.ContestRepository {
     core.Contest contest, {
     required core.MutationMetadata metadata,
     core.AuditEvent? audit,
+    bool markPublicationPending = false,
   }) => _unitOfWork.run((context) async {
     final saved = await context.save(contest, metadata: metadata);
     if (audit != null) await _audits.append(audit);
+    if (markPublicationPending) {
+      // The public results are behind from this commit on (#1187).
+      await PublicationPendingStore(_db).markForContest(
+        saved.id,
+        saved.updatedAt,
+        identity: true,
+        identityContest: saved.toJson(),
+      );
+    }
     return saved;
   });
 

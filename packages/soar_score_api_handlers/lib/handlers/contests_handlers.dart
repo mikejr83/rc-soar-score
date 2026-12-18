@@ -111,9 +111,12 @@ void addContestRoutes(
       baseRevision: body.baseRevision,
       metadata: writeMetadata(principal),
     );
+    String? publicWarning;
     if (publishingEnabled && body.action == ContestAction.complete) {
       // The public site shows the contest as Completed once it republishes.
-      // The contest is completed whatever happens here.
+      // The contest is completed whatever happens here, and its commit marked
+      // the public results as behind, so a failed publish is retried by the
+      // next write, a repeated request or the startup pass (#1187).
       try {
         await publicUpdates.afterCompletion(
           contestId,
@@ -126,9 +129,13 @@ void addContestRoutes(
           error,
           stackTrace,
         );
+        publicWarning = PublicUpdateService.pendingWarning;
       }
     }
-    return jsonResponse(contest.toJson());
+    return jsonResponse({
+      ...contest.toJson(),
+      if (publicWarning != null) 'public_update_warning': publicWarning,
+    });
   });
   router.get('/contests/<id>/audit-events', (Request request, String id) async {
     final contestId = Id.parse(id);

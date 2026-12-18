@@ -19,6 +19,7 @@ class _BusyContests extends ContestRepository {
     core.Contest contest, {
     required core.MutationMetadata metadata,
     core.AuditEvent? audit,
+    bool markPublicationPending = false,
   }) => throw const core.ContestBusyError();
 }
 

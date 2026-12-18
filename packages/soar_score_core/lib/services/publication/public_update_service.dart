@@ -348,33 +348,22 @@ class PublicUpdateService {
   }
 
   /// Publishes after the contest was completed, so the public projection
-  /// carries the Completed status. [revision] is the completed contest's
-  /// revision, so a retried request publishes once.
+  /// carries the Completed status. Completing marked the contest pending in
+  /// the transaction that stored it, so this is [recoverPending]: a failed
+  /// publish leaves the marker for the next write, a repeated request or the
+  /// startup pass, and a repeat of a publish that happened stores nothing.
+  /// [revision] is the completed contest's revision, for the audit of a
+  /// failure.
   ///
   /// Whatever the update mode except Manual publishes: completing is the end
-  /// of the last round. Returns null when the mode or the contest's
-  /// publication state says not to.
+  /// of the last round (a completed contest shows every round). Returns null
+  /// when nothing is pending or the mode or the contest's publication state
+  /// says not to. A failed publish is audited and thrown for the caller to
+  /// log; the completion stands.
   Future<PublishResult?> afterCompletion(
     Id contestId, {
     required int revision,
-  }) async {
-    final identity = await repository.publicationIdentityRepository
-        .findForContest(contestId);
-    if (identity == null) return null;
-    final mode = await _modeOf(contestId);
-    if (mode == null || mode == PublicUpdateMode.manual) return null;
-    try {
-      return await _publication.publishAutomatically(
-        contestId,
-        clientMutationId: 'auto-complete-$revision',
-      );
-    } on ContestStateError {
-      rethrow;
-    } on Object {
-      await _auditFailure(contestId, identity.id, 'complete-$revision');
-      rethrow;
-    }
-  }
+  }) => recoverPending(contestId, retryKey: 'complete-$revision');
 
   /// Entity types whose accepted sync change alters what the public site
   /// shows, other than a score (scores mark their round) and `Contest` (it

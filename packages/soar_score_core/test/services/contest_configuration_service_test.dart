@@ -382,5 +382,11 @@ class _OutdatedContests extends MemoryContestRepository {
     Contest contest, {
     required MutationMetadata metadata,
     AuditEvent? audit,
-  }) => _real.save(contest, metadata: metadata, audit: audit);
+    bool markPublicationPending = false,
+  }) => _real.save(
+    contest,
+    metadata: metadata,
+    audit: audit,
+    markPublicationPending: markPublicationPending,
+  );
 }
