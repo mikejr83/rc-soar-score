@@ -12,6 +12,8 @@ import '../../errors/contest_state_error.dart';
 import '../../models/contest/core_options.dart';
 import '../../models/contest/contest.dart';
 import '../../models/id.dart';
+import '../../models/publication/publication_identity.dart';
+import '../../models/shared/utc_timestamp.dart';
 import '../../models/publication/publication_projection.dart';
 import '../../models/sync/audit_event.dart';
 import '../../repositories/contest_busy_error.dart';
@@ -208,9 +210,11 @@ class PublicUpdateService {
       compareContestIdentity: identityChange != null,
       // The accepted values of that change, not the live contest, which may
       // carry a hosted edit staged since (#1206).
-      identityContest: identityChange?.identitySnapshot == null
-          ? null
-          : Contest.fromJson(identityChange!.identitySnapshot!),
+      identityContest: identityChange?.identitySnapshot != null
+          ? Contest.fromJson(identityChange!.identitySnapshot!)
+          : identityChange == null
+          ? await _publishedIdentity(contestId, identity, latest)
+          : null,
     );
     // A repeat of a publish whose clearing failed finds its projection and
     // stores nothing, so clear here too (a no-op after a stored publish).
@@ -218,6 +222,36 @@ class PublicUpdateService {
       await repository.publicationPendingRepository.clear(contestId, shown);
     }
     return result;
+  }
+
+  /// The contest as the public site shows it now: the live row with the
+  /// published details and results visibility put back, for a recovery of a
+  /// change that is not to the contest identity, so a hosted edit staged
+  /// since stays private (#1206). Null when nothing is published yet.
+  Future<Contest?> _publishedIdentity(
+    Id contestId,
+    PublicationIdentity identity,
+    PublicationProjection? latest,
+  ) async {
+    if (latest == null) return null;
+    final live = await repository.contestRepository.findById(contestId);
+    if (live == null) return null;
+    final shown = latest.contestIdentity;
+    return Contest.fromJson({
+      ...live.toJson(),
+      'name': shown['name'],
+      'start_date_time': shown['start'],
+      'end_date_time': shown['end'],
+      'timezone': shown['timezone'],
+      'host': shown['host'],
+      'city': shown['city'],
+      'state': shown['state'],
+      'country': shown['country'],
+      'results_hidden_through_round': identity.resultsHiddenThroughRound,
+      'results_hidden_at': identity.resultsHiddenAt == null
+          ? null
+          : formatUtcTimestamp(identity.resultsHiddenAt!),
+    });
   }
 
   /// The entries of [pending] whose round a publish under [held] shows. A

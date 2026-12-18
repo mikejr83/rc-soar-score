@@ -1275,6 +1275,42 @@ void _tests(Backend backend) {
       expect(await pending(), isEmpty);
     });
 
+    test('a recovery that stores a new projection for another public change '
+        'keeps the published title (#1206)', () async {
+      await open(core.PublicUpdateMode.automatic);
+      await renameOnClient('Title B');
+      final renameSent = await harness.outbox(scope);
+      final renamed = await harness.exchange(scope, mutations: renameSent);
+      await harness.acknowledge(renameSent, renamed.results);
+      expect(await publicTitle(), 'Title B');
+
+      await _saveConfig(
+        harness,
+        contestId,
+        base: await publishedConfigRevision(),
+        options: {
+          'public_update_mode': core.PublicUpdateMode.automatic.json,
+          'drop_after_rounds': [1],
+        },
+      );
+      final configSent = await harness.outbox(scope);
+      failing.failures = 1;
+      await harness.exchange(scope, mutations: configSent);
+      final before = await projectionRevision();
+      await stageHostedTitle('Title C');
+
+      await harness.exchange(scope, mutations: configSent);
+
+      expect(await projectionRevision(), before + 1);
+      expect(await publicTitle(), 'Title B');
+      expect(
+        (await harness.serverRepository.contestRepository.findById(contestId))!
+            .name,
+        'Title C',
+      );
+      expect(await pending(), isEmpty);
+    });
+
     test('a sync whose changes are not public marks nothing (#1206)', () async {
       await open(core.PublicUpdateMode.automatic);
       final before = await projectionRevision();
