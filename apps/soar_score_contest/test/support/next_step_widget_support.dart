@@ -121,6 +121,10 @@ class WorkspaceServer {
   int? rejectNext;
   String rejectMessage = 'The contest changed.';
 
+  /// When set, every successful action carries it as `public_update_warning`,
+  /// like a server whose public update after the action failed.
+  String? actionPublicUpdateWarning;
+
   /// When set, actions wait for it, so a test can look at the card while one
   /// runs.
   Completer<void>? actionGate;
@@ -470,7 +474,10 @@ class WorkspaceServer {
     final json = next.toJson();
     json['revision'] = contest.revision + 1;
     contest = Contest.fromJson(json);
-    return _json(contest.toJson());
+    return _json({
+      ...contest.toJson(),
+      'public_update_warning': ?actionPublicUpdateWarning,
+    });
   }
 }
 

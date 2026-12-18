@@ -100,6 +100,7 @@ class _ResultsControlCardState extends State<ResultsControlCard> {
         refresh: scope.refresh,
         undoLabel: l10n.workspaceActionUndo,
         refreshLabel: l10n.workspaceActionRefresh,
+        publicUpdatePendingText: l10n.reviewPublicUpdatePending,
         onStale: scope.reportStale,
       ).run(
         widget.contest,

@@ -433,13 +433,23 @@ class ApiClient {
 
   /// `POST /api/v1/contests/{id}/actions` — applies a director action such as
   /// completing or locking the contest.
-  Future<Contest> applyContestAction(
+  ///
+  /// The result carries the server's `public_update_warning` when the
+  /// public results update that the action triggered failed.
+  Future<ContestActionResult> applyContestAction(
     Id id,
     ContestActionRequest request,
   ) async {
     final uri = _resolve('/api/v1/contests/${id.value}/actions');
     final response = await _send('POST', uri, body: request.toJson());
-    return _decode<Contest>(response, uri, Contest.fromJson);
+    return _decode<ContestActionResult>(
+      response,
+      uri,
+      (json) => ContestActionResult(
+        contest: Contest.fromJson(json),
+        publicUpdateWarning: json['public_update_warning'] as String?,
+      ),
+    );
   }
 
   /// `GET /api/v1/contests/{id}/configuration` — the latest configuration

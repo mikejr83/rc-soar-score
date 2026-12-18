@@ -175,13 +175,13 @@ void main() {
         expect(created.lifecycleState, LifecycleState.created);
         expect(await client.contest(id), created);
 
-        final locked = await client.applyContestAction(
+        final locked = (await client.applyContestAction(
           id,
           ContestActionRequest(
             action: ContestAction.lock,
             baseRevision: created.revision,
           ),
-        );
+        )).contest;
         expect(locked.adminLock, AdminLock.locked);
         expect(locked.revision, created.revision + 1);
       } finally {

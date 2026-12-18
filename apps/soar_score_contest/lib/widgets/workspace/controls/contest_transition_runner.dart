@@ -46,6 +46,7 @@ Future<Contest?> runTransition(
     refresh: scope.refresh,
     undoLabel: l10n.workspaceActionUndo,
     refreshLabel: l10n.workspaceActionRefresh,
+    publicUpdatePendingText: l10n.reviewPublicUpdatePending,
     onStale: scope.reportStale,
   );
   return runner.run(
