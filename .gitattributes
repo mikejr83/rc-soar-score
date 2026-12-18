@@ -3,3 +3,7 @@ graphify-out/graph.json merge=graphify
 # The Auth0 SDK files are pinned by a sha384 integrity hash in index.html, so a
 # checkout must never change their line endings (core.autocrlf on Windows).
 apps/*/web/auth0-spa-js-* text eol=lf
+
+# Golden test fixtures are compared against generated text; keep them LF on
+# every platform so a Windows checkout (core.autocrlf) cannot break the tests.
+packages/soar_score_core/test/fixtures/gliderscore/expected/** text eol=lf
