@@ -985,6 +985,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
               draft.height!,
               discipline:
                   data.base.configuration?.config.discipline ?? const {},
+              disciplineType: data.settings.disciplineType,
             )
           : null,
       preview: draft.isDirty
@@ -993,6 +994,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
               discipline:
                   data.base.configuration?.config.discipline ?? const {},
               landings: data.landings,
+              disciplineType: data.settings.disciplineType,
             )
           : null,
       findings: c.check?.of(row.id.value).toList() ?? const [],

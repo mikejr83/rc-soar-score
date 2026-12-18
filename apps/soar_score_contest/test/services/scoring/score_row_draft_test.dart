@@ -1,9 +1,18 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:soar_score_core/soar_score_core.dart';
 import 'package:soar_score_contest/services/scoring/score_entry_settings.dart';
 import 'package:soar_score_contest/services/scoring/score_row_draft.dart';
 
 ScoreRowDraft _draft([Map<String, Object?> saved = const {}]) =>
     ScoreRowDraft(settings: const ScoreEntrySettings(), saved: saved);
+
+ScoreRowDraft _thermal([Map<String, Object?> saved = const {}]) =>
+    ScoreRowDraft(
+      settings: const ScoreEntrySettings(
+        disciplineType: DisciplineType.thermalDuration,
+      ),
+      saved: saved,
+    );
 
 void main() {
   test('builds the request components from typed values', () {
@@ -199,6 +208,38 @@ void main() {
           .restartsAllowed,
       isFalse,
     );
+  });
+
+  group('Thermal duration (no launch height)', () {
+    test('the settings know which disciplines record a height', () {
+      expect(const ScoreEntrySettings().hasLaunchHeight, isTrue);
+      expect(
+        const ScoreEntrySettings(disciplineType: DisciplineType.thermalDuration)
+            .hasLaunchHeight,
+        isFalse,
+      );
+    });
+
+    test('does not require a height with a time', () {
+      final d = _thermal()..setTime('630');
+      expect(d.problems, isEmpty);
+      expect(d.problems.map((p) => p.field), isNot(contains('launch_height')));
+    });
+
+    test('does not submit a height, even one that was typed', () {
+      final d = _thermal()
+        ..setTime('630')
+        ..setHeight('180');
+      expect(d.components, {'time_flown': 390});
+      expect(d.problems, isEmpty);
+    });
+
+    test('a saved time-only flight reads back and is not dirty', () {
+      final d = _thermal({'time_flown': 390});
+      expect(d.timeText, '6:30');
+      expect(d.heightText, isEmpty);
+      expect(d.isDirty, isFalse);
+    });
   });
 
   for (final flag in [
