@@ -266,6 +266,61 @@ void main() {
     expect(_key('score-height-$_id'), findsOneWidget);
   });
 
+  group('keyboard: Time advances to the next field the row has', () {
+    bool focused(WidgetTester tester, String field) => tester
+        .widget<EditableText>(
+          find.descendant(
+            of: _key('score-$field-$_id'),
+            matching: find.byType(EditableText),
+          ),
+        )
+        .focusNode
+        .hasFocus;
+
+    Future<void> next(WidgetTester tester) async {
+      await tester.tap(_key('score-time-$_id'));
+      await tester.pump();
+      await tester.enterText(_key('score-time-$_id'), '9:00');
+      await tester.testTextInput.receiveAction(TextInputAction.next);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('F3J with a late landing goes to Flight penalty', (
+      tester,
+    ) async {
+      final s = ScoringServer(
+        disciplineProfileId: SystemDisciplineProfiles.f3jId,
+      );
+      await pumpScoringPage(tester, s, round: 1, group: 1);
+      await _open(tester);
+      await tester.tap(_key('score-late-$_id'));
+      await tester.pumpAndSettle();
+      await next(tester);
+
+      expect(focused(tester, 'penalty'), isTrue);
+      expect(focused(tester, 'landing'), isFalse);
+    });
+
+    testWidgets('an ordinary F3J row goes to Landing', (tester) async {
+      final s = ScoringServer(
+        disciplineProfileId: SystemDisciplineProfiles.f3jId,
+      );
+      await pumpScoringPage(tester, s, round: 1, group: 1);
+      await _open(tester);
+      await next(tester);
+
+      expect(focused(tester, 'landing'), isTrue);
+    });
+
+    testWidgets('an F5J row goes to Height', (tester) async {
+      await pumpScoringPage(tester, ScoringServer(), round: 1, group: 1);
+      await _open(tester);
+      await next(tester);
+
+      expect(focused(tester, 'height'), isTrue);
+    });
+  });
+
   testWidgets('an F3J late landing saves without a landing', (tester) async {
     final s = ScoringServer(
       disciplineProfileId: SystemDisciplineProfiles.f3jId,
