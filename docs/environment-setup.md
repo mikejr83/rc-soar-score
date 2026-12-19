@@ -259,6 +259,15 @@ Start the server first; the Flutter apps default to
 `http://localhost:8080` and accept an override through
 `--dart-define=SOAR_SCORE_API_BASE_URL=<url>`.
 
+The native contest app tells the API which release it is
+(`X-Client-Version`) and checks at startup that the API still accepts it. A
+local API (`localhost`, `127.0.0.1`) is never checked, since a debug build
+reports the placeholder `0.1.0` from `pubspec.yaml`. To try the app as a
+specific release, for example against a server with `MIN_CLIENT_VERSION` set,
+set `SOAR_SCORE_ACT_AS_VERSION=0.2.0` in the environment or pass
+`--dart-define=SOAR_SCORE_ACT_AS_VERSION=0.2.0`. It also applies to a local
+API, and release builds ignore it.
+
 ```bash
 # API server
 cd apps/soar_score_server
