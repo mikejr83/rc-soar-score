@@ -279,38 +279,6 @@
     "description": "Button on the Recent activity card that opens the full activity page."
   },
   "activityViewAll": "Visualizza tutto",
-  "alphaNoticeAcknowledge": "Comprendo questo e non terrò gli sviluppatori dell'applicazione responsabili.",
-  "@alphaNoticeAcknowledge": {
-    "description": "Label of the checkbox that must be ticked to continue past the alpha warning."
-  },
-  "@alphaNoticeContinue": {
-    "description": "Button that closes the alpha warning once the checkbox is ticked."
-  },
-  "alphaNoticeContinue": "Continua",
-  "@alphaNoticeIntro": {
-    "description": "Opening line of the alpha release warning."
-  },
-  "alphaNoticeIntro": "RC Soar Score è un rilascio iniziale. Ti preghiamo di leggere questo messaggio prima di continuare.",
-  "@alphaNoticeMissing": {
-    "description": "Alpha warning: features that are not finished."
-  },
-  "alphaNoticeMissing": "Funzionalità principali come l'autovalutazione dei piloti e la condivisione dei risultati della gara non sono ancora state completate.",
-  "@alphaNoticePrimary": {
-    "description": "Alpha warning: do not rely on the app alone."
-  },
-  "alphaNoticePrimary": "Il software è ancora in una fase di rilascio iniziale e non dovrebbe essere il tuo metodo principale per il tracciamento di una gara e la valutazione.",
-  "@alphaNoticeScoring": {
-    "description": "Alpha warning: results need manual checking."
-  },
-  "alphaNoticeScoring": "Il sistema di punteggio dovrebbe essere corretto, ma è necessario effettuare controlli manuali.",
-  "@alphaNoticeStorage": {
-    "description": "Alpha warning: contest data may be lost."
-  },
-  "alphaNoticeStorage": "I direttori di gara non dovrebbero aspettarsi che questa applicazione conservi i dati della gara a lungo termine. Il prossimo rilascio potrebbe richiedere il reimpostamento del database.",
-  "alphaNoticeTitle": "Rilascio alfa",
-  "@alphaNoticeTitle": {
-    "description": "Heading of the warning shown each time the app opens in an alpha build."
-  },
   "@appearanceDescription": {
     "description": "Explains the Appearance card on the Settings page."
   },
@@ -12328,6 +12296,21 @@
     "description": "Tooltip of the zoom out button."
   },
   "viewerZoomOut": "Riduci zoom",
+  "@welcomeNoticeAcknowledge": {
+    "description": "Label of the checkbox that must be ticked to continue past the welcome message."
+  },
+  "@welcomeNoticeContinue": {
+    "description": "Button that closes the welcome message once the checkbox is ticked."
+  },
+  "@welcomeNoticeDisclaimer": {
+    "description": "Welcome message: no warranty and no responsibility for contest issues."
+  },
+  "@welcomeNoticeIntro": {
+    "description": "Welcome message: the app is new and feedback is wanted."
+  },
+  "@welcomeNoticeTitle": {
+    "description": "Heading of the welcome message shown when the app opens."
+  },
   "@windowTitleContest": {
     "description": "Window or browser tab title while a contest is selected; app is the application name.",
     "placeholders": {
@@ -12339,6 +12322,11 @@
       }
     }
   },
+  "welcomeNoticeAcknowledge": "Capisco che non c’è alcuna garanzia e che gli sviluppatori non sono responsabili di eventuali problemi nelle gare.",
+  "welcomeNoticeContinue": "Inizia",
+  "welcomeNoticeDisclaimer": "RC Soar Score è fornito «così com’è», senza garanzie di alcun tipo. Gli sviluppatori non possono essere ritenuti responsabili di eventuali problemi in una gara, inclusa la perdita di dati o punteggi errati.",
+  "welcomeNoticeIntro": "Grazie per aver provato RC Soar Score. L’applicazione è ancora molto nuova e il tuo feedback è apprezzato: facci sapere cosa funziona bene e cosa no.",
+  "welcomeNoticeTitle": "Benvenuto in RC Soar Score",
   "windowTitleContest": "{app}: {contest}",
   "wizardAddParticipant": "Aggiungi partecipante",
   "@wizardAddParticipant": {

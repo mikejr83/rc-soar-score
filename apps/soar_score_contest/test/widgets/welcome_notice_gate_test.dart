@@ -4,9 +4,9 @@ import 'package:soar_score_contest/app.dart';
 import 'package:soar_score_contest/l10n/app_localization_delegates.dart';
 import 'package:soar_score_contest/l10n/app_localizations.dart';
 import 'package:soar_score_contest/pages/landing_page.dart';
-import 'package:soar_score_contest/services/alpha_notice/alpha_notice_key.dart';
+import 'package:soar_score_contest/services/welcome_notice/welcome_notice_key.dart';
 import 'package:soar_score_contest/services/ui_account/ui_account.dart';
-import 'package:soar_score_contest/widgets/alpha_notice_gate.dart';
+import 'package:soar_score_contest/widgets/welcome_notice_gate.dart';
 import 'package:soar_score_ui_storage/soar_score_ui_storage.dart';
 
 LocalUiStore _store() => BackendLocalUiStore(MemoryLocalUiBackend());
@@ -20,7 +20,7 @@ Widget _host({
 }) => MaterialApp(
   localizationsDelegates: appLocalizationDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
-  home: AlphaNoticeGate(
+  home: WelcomeNoticeGate(
     enabled: enabled,
     store: store,
     now: now ?? DateTime.now,
@@ -32,7 +32,7 @@ Widget _host({
   ),
 );
 
-final _continue = find.widgetWithText(FilledButton, 'Continue');
+final _continue = find.widgetWithText(FilledButton, 'Get started');
 
 /// Ticks the acknowledgement, scrolling to it first on a short window.
 Future<void> _toggleAcknowledge(WidgetTester tester) async {
@@ -51,33 +51,29 @@ Future<void> _acknowledge(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('shows the warning and blocks the app until acknowledged', (
-    tester,
-  ) async {
-    await tester.pumpWidget(_host(enabled: true));
+  testWidgets(
+    'shows the welcome message and blocks the app until acknowledged',
+    (tester) async {
+      await tester.pumpWidget(_host(enabled: true));
 
-    expect(find.text('Alpha release'), findsOneWidget);
-    expect(
-      find.textContaining('should not expect this application to store'),
-      findsOneWidget,
-    );
-    expect(find.textContaining('manual checks'), findsOneWidget);
-    expect(find.textContaining('pilot self-scoring'), findsOneWidget);
-    expect(find.textContaining('primary method'), findsOneWidget);
-    expect(tester.widget<FilledButton>(_continue).onPressed, isNull);
+      expect(find.text('Welcome to RC Soar Score'), findsOneWidget);
+      expect(find.textContaining('feedback is appreciated'), findsOneWidget);
+      expect(find.textContaining('without warranty'), findsOneWidget);
+      expect(tester.widget<FilledButton>(_continue).onPressed, isNull);
 
-    // The app underneath does not receive taps.
-    await tester.tap(find.text('Behind'), warnIfMissed: false);
+      // The app underneath does not receive taps.
+      await tester.tap(find.text('Behind'), warnIfMissed: false);
 
-    await _toggleAcknowledge(tester);
-    expect(tester.widget<FilledButton>(_continue).onPressed, isNotNull);
+      await _toggleAcknowledge(tester);
+      expect(tester.widget<FilledButton>(_continue).onPressed, isNotNull);
 
-    await tester.tap(_continue);
-    await tester.pump();
+      await tester.tap(_continue);
+      await tester.pump();
 
-    expect(find.text('Alpha release'), findsNothing);
-    expect(find.text('Behind'), findsOneWidget);
-  });
+      expect(find.text('Welcome to RC Soar Score'), findsNothing);
+      expect(find.text('Behind'), findsOneWidget);
+    },
+  );
 
   testWidgets('the checkbox can be cleared again', (tester) async {
     await tester.pumpWidget(_host(enabled: true));
@@ -91,20 +87,20 @@ void main() {
   testWidgets('is not shown when disabled', (tester) async {
     await tester.pumpWidget(_host(enabled: false));
 
-    expect(find.text('Alpha release'), findsNothing);
+    expect(find.text('Welcome to RC Soar Score'), findsNothing);
     expect(find.text('Behind'), findsOneWidget);
   });
 
   testWidgets('returns on the next launch', (tester) async {
     await tester.pumpWidget(_host(enabled: true));
     await _acknowledge(tester);
-    expect(find.text('Alpha release'), findsNothing);
+    expect(find.text('Welcome to RC Soar Score'), findsNothing);
 
     // A new launch is a new app state.
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(_host(enabled: true));
 
-    expect(find.text('Alpha release'), findsOneWidget);
+    expect(find.text('Welcome to RC Soar Score'), findsOneWidget);
   });
 
   group('remembered acknowledgement', () {
@@ -114,7 +110,7 @@ void main() {
         _host(enabled: true, store: store, now: () => _t0),
       );
       await tester.pump();
-      expect(find.text('Alpha release'), findsOneWidget);
+      expect(find.text('Welcome to RC Soar Score'), findsOneWidget);
       await _acknowledge(tester);
 
       await tester.pumpWidget(const SizedBox.shrink());
@@ -127,13 +123,13 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.text('Alpha release'), findsNothing);
+      expect(find.text('Welcome to RC Soar Score'), findsNothing);
       expect(find.text('Behind'), findsOneWidget);
     });
 
     testWidgets('returns after 24 hours', (tester) async {
       final store = _store();
-      await store.set(localUiAccountId, alphaNoticeAcknowledgedKey, _t0);
+      await store.set(localUiAccountId, welcomeNoticeAcknowledgedKey, _t0);
 
       await tester.pumpWidget(
         _host(
@@ -144,7 +140,7 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.text('Alpha release'), findsOneWidget);
+      expect(find.text('Welcome to RC Soar Score'), findsOneWidget);
     });
 
     testWidgets('shows with nothing stored, after a brief cover while '
@@ -152,27 +148,27 @@ void main() {
       await tester.pumpWidget(
         _host(enabled: true, store: _store(), now: () => _t0),
       );
-      expect(find.text('Alpha release'), findsNothing);
+      expect(find.text('Welcome to RC Soar Score'), findsNothing);
       await tester.pump();
-      expect(find.text('Alpha release'), findsOneWidget);
+      expect(find.text('Welcome to RC Soar Score'), findsOneWidget);
     });
 
     testWidgets('does not flash for a recent acknowledgement', (tester) async {
       final store = _store();
-      await store.set(localUiAccountId, alphaNoticeAcknowledgedKey, _t0);
+      await store.set(localUiAccountId, welcomeNoticeAcknowledgedKey, _t0);
 
       await tester.pumpWidget(
         _host(enabled: true, store: store, now: () => _t0),
       );
-      expect(find.text('Alpha release'), findsNothing);
+      expect(find.text('Welcome to RC Soar Score'), findsNothing);
       await tester.pump();
-      expect(find.text('Alpha release'), findsNothing);
+      expect(find.text('Welcome to RC Soar Score'), findsNothing);
       expect(find.text('Behind'), findsOneWidget);
     });
 
     testWidgets('a few seconds of clock jitter still counts', (tester) async {
       final store = _store();
-      await store.set(localUiAccountId, alphaNoticeAcknowledgedKey, _t0);
+      await store.set(localUiAccountId, welcomeNoticeAcknowledgedKey, _t0);
 
       await tester.pumpWidget(
         _host(
@@ -183,7 +179,7 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.text('Alpha release'), findsNothing);
+      expect(find.text('Welcome to RC Soar Score'), findsNothing);
     });
 
     testWidgets('a time in the future counts as not acknowledged', (
@@ -192,7 +188,7 @@ void main() {
       final store = _store();
       await store.set(
         localUiAccountId,
-        alphaNoticeAcknowledgedKey,
+        welcomeNoticeAcknowledgedKey,
         _t0.add(const Duration(days: 2)),
       );
 
@@ -201,17 +197,17 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.text('Alpha release'), findsOneWidget);
+      expect(find.text('Welcome to RC Soar Score'), findsOneWidget);
     });
   });
 
   testWidgets('covers the landing page of the app when opted in', (
     tester,
   ) async {
-    await tester.pumpWidget(const SoarScoreContestApp(alphaNotice: true));
+    await tester.pumpWidget(const SoarScoreContestApp(welcomeNotice: true));
     await tester.pumpAndSettle();
 
-    expect(find.text('Alpha release'), findsOneWidget);
+    expect(find.text('Welcome to RC Soar Score'), findsOneWidget);
     expect(find.text('Sign in').hitTestable(), findsNothing);
 
     await _acknowledge(tester);
@@ -225,7 +221,7 @@ void main() {
     await tester.pumpWidget(const SoarScoreContestApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Alpha release'), findsNothing);
+    expect(find.text('Welcome to RC Soar Score'), findsNothing);
   });
 
   for (final size in const [Size(360, 400), Size(800, 600)]) {
