@@ -8,6 +8,7 @@ abstract final class ScoreComponentsText {
   static String describe(
     Map<String, Object?> components, {
     List<LandingResult> landings = const [],
+    double latePenaltyPoints = 0,
   }) {
     final parts = <String>[];
     final time = components['time_flown'];
@@ -30,6 +31,9 @@ abstract final class ScoreComponentsText {
       ),
     ]) {
       if (components[key] == true) parts.add(label);
+    }
+    if (components['late_landing'] == true && latePenaltyPoints > 0) {
+      parts.add('Late landing penalty ${latePenaltyPoints.toInt()}');
     }
     final penalty = components['flight_penalty'];
     if (penalty is num && penalty > 0) parts.add('Penalty ${penalty.toInt()}');

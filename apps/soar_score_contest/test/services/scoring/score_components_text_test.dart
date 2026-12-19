@@ -26,4 +26,29 @@ void main() {
     final text = ScoreComponentsText.describe(const {'time_flown': 661});
     expect(text, isNot(contains(reason)));
   });
+
+  test('a penalising discipline names the late-landing penalty', () {
+    final text = ScoreComponentsText.describe(const {
+      'time_flown': 540,
+      'late_landing': true,
+    }, latePenaltyPoints: 30);
+    expect(text, contains('Late landing'));
+    expect(text, contains('Late landing penalty 30'));
+  });
+
+  test('a discipline without a penalty shows the flag alone', () {
+    final text = ScoreComponentsText.describe(const {
+      'time_flown': 540,
+      'late_landing': true,
+    });
+    expect(text, contains('Late landing'));
+    expect(text, isNot(contains('penalty')));
+  });
+
+  test('a penalty the flight did not take is not shown', () {
+    final text = ScoreComponentsText.describe(const {
+      'time_flown': 540,
+    }, latePenaltyPoints: 30);
+    expect(text, isNot(contains('penalty')));
+  });
 }

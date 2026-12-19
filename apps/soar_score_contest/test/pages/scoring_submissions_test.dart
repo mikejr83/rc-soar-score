@@ -132,6 +132,24 @@ void main() {
     expect(find.textContaining('Entered by Sam Lee · '), findsOneWidget);
   });
 
+  testWidgets('a late landing names the F3J penalty in both sides', (
+    tester,
+  ) async {
+    final first = scoringAssignmentId(1, 1);
+    const lateYours = {'time_flown': 540, 'late_landing': true};
+    const lateTheirs = {'time_flown': 500, 'late_landing': true};
+    final server =
+        ScoringServer(disciplineProfileId: SystemDisciplineProfiles.f3jId)
+          ..submissionReview = true
+          ..seedScore(first, lateYours)
+          ..submissionConflicts.add(
+            _conflict(1, yours: lateYours, theirs: lateTheirs),
+          );
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+
+    expect(find.textContaining('Late landing penalty 30'), findsNWidgets(2));
+  });
+
   testWidgets('acknowledging removes the conflict, badge and panel', (
     tester,
   ) async {

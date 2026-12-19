@@ -14,17 +14,15 @@ ScoreRowDraft _thermal([Map<String, Object?> saved = const {}]) =>
       saved: saved,
     );
 
-ScoreRowDraft _ales([Map<String, Object?> saved = const {}]) =>
-    ScoreRowDraft(
-      settings: const ScoreEntrySettings(disciplineType: DisciplineType.ales),
-      saved: saved,
-    );
+ScoreRowDraft _ales([Map<String, Object?> saved = const {}]) => ScoreRowDraft(
+  settings: const ScoreEntrySettings(disciplineType: DisciplineType.ales),
+  saved: saved,
+);
 
-ScoreRowDraft _f3j([Map<String, Object?> saved = const {}]) =>
-    ScoreRowDraft(
-      settings: const ScoreEntrySettings(disciplineType: DisciplineType.f3j),
-      saved: saved,
-    );
+ScoreRowDraft _f3j([Map<String, Object?> saved = const {}]) => ScoreRowDraft(
+  settings: const ScoreEntrySettings(disciplineType: DisciplineType.f3j),
+  saved: saved,
+);
 
 void main() {
   test('builds the request components from typed values', () {
@@ -265,14 +263,27 @@ void main() {
       expect(f3j.overflightAvailable, isFalse);
     });
 
+    test('only F3J deducts a fixed late-landing penalty', () {
+      expect(const ScoreEntrySettings().latePenaltyPoints, 0);
+      const f3j = ScoreEntrySettings(disciplineType: DisciplineType.f3j);
+      expect(f3j.latePenaltyPoints, 30);
+      const ales = ScoreEntrySettings(disciplineType: DisciplineType.ales);
+      expect(ales.latePenaltyPoints, 0);
+      const thermal = ScoreEntrySettings(
+        disciplineType: DisciplineType.thermalDuration,
+      );
+      expect(thermal.latePenaltyPoints, 0);
+    });
+
     test('ALES and Thermal score against a target time', () {
       const ales = ScoreEntrySettings(disciplineType: DisciplineType.ales);
       expect(ales.capsWorkingTime, isFalse);
       expect(ales.lateLandingAvailable, isFalse);
       expect(ales.motorRestartAvailable, isTrue);
       expect(ales.overflightAvailable, isTrue);
-      const thermal =
-          ScoreEntrySettings(disciplineType: DisciplineType.thermalDuration);
+      const thermal = ScoreEntrySettings(
+        disciplineType: DisciplineType.thermalDuration,
+      );
       expect(thermal.capsWorkingTime, isFalse);
       expect(thermal.lateLandingAvailable, isFalse);
       expect(thermal.motorRestartAvailable, isFalse);

@@ -566,6 +566,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
         ].where((h) => h.entries.isNotEmpty).toList(),
         landings: c.data!.landings,
         zoneId: c.data!.contest.timezone,
+        latePenaltyPoints: c.data!.settings.latePenaltyPoints,
       ),
     );
   }
@@ -621,6 +622,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
       landings: data.landings,
       locked: row.isLocked,
       retired: row.retired,
+      latePenaltyPoints: data.settings.latePenaltyPoints,
     );
     if (outcome == null || !mounted) return;
     // The official score and the standings moved; the list too.
@@ -830,6 +832,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
         load: c.groupHistory,
         landings: c.data!.landings,
         zoneId: c.data!.contest.timezone,
+        latePenaltyPoints: c.data!.settings.latePenaltyPoints,
       ),
     );
   }
@@ -961,6 +964,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
                     SubmissionConflictsPanel(
                       controller: submissions,
                       landings: c.data!.landings,
+                      latePenaltyPoints: c.data!.settings.latePenaltyPoints,
                       groupName: (round, group) {
                         final target = c.data!.roundByOrdinal(round);
                         return target == null

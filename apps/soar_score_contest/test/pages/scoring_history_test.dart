@@ -200,6 +200,44 @@ void main() {
       expect(find.textContaining(otherDirector.value), findsNothing);
     },
   );
+  testWidgets('a late landing names the discipline penalty in the breakdown', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      UiAccountInherited(
+        account: FixedUiAccount(Id.create().value),
+        child: MaterialApp(
+          localizationsDelegates: appLocalizationDelegates,
+          supportedLocales: const [Locale('en')],
+          home: ScoreHistoryDialog(
+            title: 'History',
+            landings: const [],
+            zoneId: 'UTC',
+            latePenaltyPoints: 30,
+            load: () async => [
+              PilotHistory(
+                pilot: 'Pilot',
+                entries: [
+                  ScoreHistoryEntry(
+                    attemptId: Id.create(),
+                    outcome: ScoreHistoryOutcome.current,
+                    components: const {'time_flown': 540, 'late_landing': true},
+                    actorId: Id.create(),
+                    authority: Authority.director,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.text('9:00 · Late landing · Late landing penalty 30'),
+      findsOneWidget,
+    );
+  });
   testWidgets(
     'discard asks for confirmation and identifies an official score',
     (tester) async {

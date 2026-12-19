@@ -49,23 +49,29 @@ class ScoringServer {
     Map<String, Object?> discipline = const {},
     Map<String, Object?> core = const {},
     this.noLandingTable = false,
+    Id? disciplineProfileId,
   }) : matrixServer = MatrixServer(
          contest: contest ?? matrixContest(state: LifecycleState.running),
-         configuration: _configuration(discipline, core),
+         configuration: _configuration(
+           discipline,
+           core,
+           disciplineProfileId: disciplineProfileId,
+         ),
          matrix: matrix ?? drawnMatrix(),
        ),
        _score = {};
 
   static ContestConfigurationRevision _configuration(
     Map<String, Object?> discipline,
-    Map<String, Object?> core,
-  ) {
+    Map<String, Object?> core, {
+    Id? disciplineProfileId,
+  }) {
     final base = matrixConfiguration();
     return ContestConfigurationRevision(
       id: base.id,
       contestId: base.contestId,
       revisionNumber: base.revisionNumber,
-      disciplineProfileId: base.disciplineProfileId,
+      disciplineProfileId: disciplineProfileId ?? base.disciplineProfileId,
       config: ContestConfig(core: core, discipline: discipline),
       landingTableId: _landingTableId,
       createdBy: base.createdBy,
