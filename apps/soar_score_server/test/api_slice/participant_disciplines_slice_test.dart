@@ -21,9 +21,23 @@ String _pad(int n) => n.toString().padLeft(2, '0');
 /// One duration discipline under test: its stored profile, the rules
 /// version the entry context reports and the components that score.
 class _Discipline {
-  const _Discipline(this.name, this.profileId, this.rulesVersion, this.config);
+  const _Discipline(
+    this.name,
+    this.profileId,
+    this.rulesVersion,
+    this.config, {
+    required this.fields,
+    required this.landingPresent,
+    required this.landingAbsent,
+  });
 
   final String name;
+  final Set<String> fields;
+
+  /// Landing entries the profile's own table must offer, and ones it must
+  /// not (they belong to another discipline's table).
+  final Set<String> landingPresent;
+  final Set<String> landingAbsent;
   final core.Id profileId;
   final String rulesVersion;
   final Map<String, Object?> config;
@@ -37,16 +51,54 @@ class _Discipline {
 }
 
 final _disciplines = [
-  _Discipline('F3J', core.SystemDisciplineProfiles.f3jId, 'f3j-1', {
-    'working_time': 600,
-  }),
+  _Discipline(
+    'F3J',
+    core.SystemDisciplineProfiles.f3jId,
+    'f3j-1',
+    {'working_time': 600},
+    fields: {
+      'time_flown',
+      'landing',
+      'late_landing',
+      'out_of_bounds',
+      'flight_penalty',
+    },
+    landingPresent: {'points_100', 'points_50', 'points_0'},
+    landingAbsent: {'points_25'},
+  ),
   _Discipline(
     'Thermal Duration',
     core.SystemDisciplineProfiles.thermalId,
     'thermalDuration-1',
     const {},
+    fields: {
+      'time_flown',
+      'landing',
+      'out_of_bounds',
+      'overflight_gt_one_min',
+      'flight_penalty',
+    },
+    // One-point steps up to 100.
+    landingPresent: {'points_100', 'points_99', 'points_1', 'points_0'},
+    landingAbsent: const {},
   ),
-  _Discipline('ALES', core.SystemDisciplineProfiles.alesId, 'ales-1', const {}),
+  _Discipline(
+    'ALES',
+    core.SystemDisciplineProfiles.alesId,
+    'ales-1',
+    const {},
+    fields: {
+      'time_flown',
+      'landing',
+      'motor_restart',
+      'out_of_bounds',
+      'overflight_gt_one_min',
+      'flight_penalty',
+    },
+    // Five-point steps up to 50.
+    landingPresent: {'points_50', 'points_45', 'points_0'},
+    landingAbsent: {'points_100', 'points_47'},
+  ),
 ];
 
 /// The participant routes for every duration discipline through the deployed
@@ -242,14 +294,22 @@ void _tests(SliceBackend backend, _Discipline discipline) {
     expect(context['rules_version'], discipline.rulesVersion);
     expect(context['state'], 'not_entered');
     final keys = {
-      for (final f in (context['fields']! as List).cast<Map>()) f['key'],
+      for (final f in (context['fields']! as List).cast<Map>())
+        f['key'] as String,
     };
-    expect(keys, containsAll(['time_flown', 'landing']));
-    // The derived raw score and the director's cumulative penalty never
-    // reach the pilot's form.
-    expect(keys, isNot(contains('raw_score')));
-    expect(keys, isNot(contains('cumulative_penalty')));
-    expect(context['landing_table'], isNotEmpty);
+    // Exactly this profile's pilot-facing fields: the derived raw score and
+    // the director's cumulative penalty never reach the pilot's form.
+    expect(keys, discipline.fields);
+    expect(
+      context['allows_motor_restart'],
+      keys.contains('motor_restart') ? isNotNull : isFalse,
+    );
+    final landing = {
+      for (final l in (context['landing_table']! as List).cast<Map>())
+        l['id'] as String,
+    };
+    expect(landing, containsAll(discipline.landingPresent));
+    expect(landing.intersection(discipline.landingAbsent), isEmpty);
   });
 
   test('a submission reads back as preliminary in both results', () async {
@@ -274,8 +334,16 @@ void _tests(SliceBackend backend, _Discipline discipline) {
     final rows = (group['rows']! as List).cast<Map<String, Object?>>();
     expect(rows, hasLength(_pilots));
     expect(
-      {for (final r in rows) r['is_you'] == true: r['state']},
-      {true: 'submitted', false: 'official'},
+      {for (final r in rows) r['pilot_name']: r['state']},
+      {
+        'P1 Pilot1': 'official',
+        'P2 Pilot2': 'official',
+        'P3 Pilot3': 'submitted',
+      },
+    );
+    expect(
+      {for (final r in rows) r['pilot_name']: r['is_you']},
+      {'P1 Pilot1': false, 'P2 Pilot2': false, 'P3 Pilot3': true},
     );
     // Every row carries a calculated raw score, the submitted one included.
     expect(rows.every((r) => r['raw_score'] != null), isTrue);
@@ -304,15 +372,20 @@ void _tests(SliceBackend backend, _Discipline discipline) {
     expect(status, 200, reason: '$overall');
     expect(overall['preliminary'], isFalse);
     final mine = (overall['standings']! as List).cast<Map<String, Object?>>();
-    // The same calculator ranks the same pilots in the same order with the
-    // same scores.
+    // The same calculator gives each pilot the same place and score: the
+    // director's rows name the participation, the pilot's rows the name.
+    expect(mine, hasLength(_pilots));
+    for (var n = 1; n <= _pilots; n++) {
+      final theirs = standings.singleWhere(
+        (s) => s['contest_participation_id'] == _participationId(n),
+      );
+      final row = mine.singleWhere((s) => s['pilot_name'] == 'P$n Pilot$n');
+      expect(row['place'], theirs['place'], reason: 'place of pilot $n');
+      expect(row['score'], theirs['overall_score'], reason: 'score of $n');
+    }
     expect(
-      [for (final s in mine) s['place']],
-      [for (final s in standings) s['place']],
-    );
-    expect(
-      [for (final s in mine) s['score']],
-      [for (final s in standings) s['overall_score']],
+      overall['your_place'],
+      mine.singleWhere((s) => s['pilot_name'] == 'P1 Pilot1')['place'],
     );
 
     final (groupStatus, group) = await call(
