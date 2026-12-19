@@ -1,3 +1,4 @@
+import 'package:soar_score_core/soar_score_core.dart';
 import 'package:soar_score_sync/soar_score_sync.dart';
 import 'package:test/test.dart';
 
@@ -39,4 +40,35 @@ void main() {
       SyncSkipReason.accountless,
     );
   });
+
+  test(
+    'dismissing refusals updates the counts and keeps the records',
+    () async {
+      final rig = Rig();
+      final locked = mutation(1);
+      final unauthorized = mutation(2);
+      rig.store.mutations.addAll([locked, unauthorized]);
+      for (final (m, code) in [
+        (locked, 'locked'),
+        (unauthorized, 'unauthorized'),
+      ]) {
+        await rig.store.recordOutcome(
+          mutationId: m.id,
+          outcome: MutationOutcome.rejected,
+          reasonCode: code,
+        );
+      }
+      await rig.engine.refresh(scope);
+      var state = rig.engine.state.scopes[scope]!;
+      expect(state.rejectedMutations, 1);
+      expect(state.refusedFinalMutations, 1);
+
+      await rig.engine.acknowledgeRefusals(scope, {locked.id, unauthorized.id});
+
+      state = rig.engine.state.scopes[scope]!;
+      expect(state.rejectedMutations, 0);
+      expect(state.refusedFinalMutations, 0);
+      expect(await rig.engine.refusals(scope), hasLength(2));
+    },
+  );
 }

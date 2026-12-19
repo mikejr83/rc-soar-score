@@ -8,6 +8,57 @@
   "@appearanceDescription": {
     "description": "Explains the Appearance card on the Settings page."
   },
+  "syncRefusedDismiss": "Ausblenden",
+  "@syncRefusedDismiss": {
+    "description": "Button: dismiss one refused change so it no longer counts as needing attention."
+  },
+  "syncRefusedDismissAll": "Alle ausblenden",
+  "@syncRefusedDismissAll": {
+    "description": "Button: dismiss every open refused change."
+  },
+  "syncRefusedDismissedAt": "Ausgeblendet {time}",
+  "@syncRefusedDismissedAt": {
+    "description": "When a refused change was dismissed.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncRefusedDismissedTitle": "Ausgeblendet ({count})",
+  "@syncRefusedDismissedTitle": {
+    "description": "Title of the collapsed list of dismissed refused changes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncRefusedFinalExplain": "Der Dienst wird diese nie akzeptieren. Sie werden nicht als erforderliche Aufmerksamkeit gezählt.",
+  "@syncRefusedFinalExplain": {
+    "description": "Explains that final refusals are not counted."
+  },
+  "syncRefusedFinalHeading": "Nicht behebbar",
+  "@syncRefusedFinalHeading": {
+    "description": "Heading of refused changes the service will never accept."
+  },
+  "syncRefusedFinalRow": "Abgelehnt, nicht behebbar",
+  "@syncRefusedFinalRow": {
+    "description": "Row label on the sync details card: refused changes that cannot be fixed."
+  },
+  "syncRefusedReplaced": "Durch eine spätere akzeptierte Änderung ersetzt",
+  "@syncRefusedReplaced": {
+    "description": "Note on a refused change that a later accepted change made moot."
+  },
+  "syncTooltipRefusedFinal": "{count, plural, =1{1 abgelehnte Änderung ist nicht behebbar} other{{count} abgelehnte Änderungen sind nicht behebbar}}",
+  "@syncTooltipRefusedFinal": {
+    "description": "Tooltip line of the sync status: refused changes that cannot be fixed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "themeSystem": "System",
   "@themeSystem": {
     "description": "Theme choice that follows the device's light or dark setting."

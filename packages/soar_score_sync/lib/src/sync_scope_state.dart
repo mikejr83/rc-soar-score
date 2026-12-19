@@ -8,6 +8,7 @@ class SyncScopeState {
     required this.conflictsNeedingAction,
     required this.lastSyncedSequence,
     this.rejectedMutations = 0,
+    this.refusedFinalMutations = 0,
     this.waitingForNewerService = 0,
     this.lastSyncedAt,
     this.remoteSequence,
@@ -22,8 +23,13 @@ class SyncScopeState {
   /// Conflicts the director has to decide.
   final int conflictsNeedingAction;
 
-  /// Mutations the service rejected, kept so the director can see them.
+  /// Mutations the service rejected for a reason the director can act on,
+  /// neither dismissed nor superseded: what counts as needing attention.
   final int rejectedMutations;
+
+  /// Mutations rejected for a final reason, neither dismissed nor superseded.
+  /// Visible, but not counted as needing attention.
+  final int refusedFinalMutations;
 
   /// `promote_score` intents held back because the service does not list the
   /// capability. They are pending and unsent until the service is updated.

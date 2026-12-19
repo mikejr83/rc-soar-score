@@ -79,7 +79,12 @@ Future<Set<String>> _shape(GeneratedDatabase db) async {
             'WHERE schemaname = current_schema()';
   return {
     for (final sql in [columns, indexes])
-      for (final row in await db.customSelect(sql).get()) row.read<String>('s'),
+      for (final row in await db.customSelect(sql).get())
+        // Version 7 added this column; the version 6 snapshot rightly lacks it.
+        if (!row
+            .read<String>('s')
+            .startsWith('mutation_records.acknowledged_at'))
+          row.read<String>('s'),
   };
 }
 

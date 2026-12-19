@@ -8555,11 +8555,41 @@ class AppLocalizationsDe extends AppLocalizations {
   String get syncRefusedByService => 'Vom Dienst abgelehnt';
 
   @override
+  String get syncRefusedDismiss => 'Ausblenden';
+
+  @override
+  String get syncRefusedDismissAll => 'Alle ausblenden';
+
+  @override
+  String syncRefusedDismissedAt(String time) {
+    return 'Ausgeblendet $time';
+  }
+
+  @override
+  String syncRefusedDismissedTitle(int count) {
+    return 'Ausgeblendet ($count)';
+  }
+
+  @override
+  String get syncRefusedFinalExplain =>
+      'Der Dienst wird diese nie akzeptieren. Sie werden nicht als erforderliche Aufmerksamkeit gezählt.';
+
+  @override
+  String get syncRefusedFinalHeading => 'Nicht behebbar';
+
+  @override
+  String get syncRefusedFinalRow => 'Abgelehnt, nicht behebbar';
+
+  @override
   String get syncRefusedLoading => 'Wird geladen…';
 
   @override
   String get syncRefusedNone =>
       'Keine. Der Dienst hat jede Änderung akzeptiert, auf die er geantwortet hat.';
+
+  @override
+  String get syncRefusedReplaced =>
+      'Durch eine spätere akzeptierte Änderung ersetzt';
 
   @override
   String get syncRefusedScorePromotion => 'Als offiziell markieren';
@@ -8643,6 +8673,17 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$count Änderungen warten auf den Versand',
       one: '1 Änderung wartet auf den Versand',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncTooltipRefusedFinal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count abgelehnte Änderungen sind nicht behebbar',
+      one: '1 abgelehnte Änderung ist nicht behebbar',
     );
     return '$_temp0';
   }

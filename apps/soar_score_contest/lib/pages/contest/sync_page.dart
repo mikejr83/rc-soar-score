@@ -57,7 +57,10 @@ class ContestSyncPage extends StatelessWidget {
                 sync: sync,
                 scope: scope,
                 // A new count means the list changed.
-                version: summary?.rejectedChanges ?? 0,
+                version: Object.hash(
+                  summary?.rejectedChanges ?? 0,
+                  summary?.refusedFinal ?? 0,
+                ),
               ),
               const SizedBox(height: 16),
               const Align(
@@ -120,7 +123,10 @@ class AccountSyncPage extends StatelessWidget {
                   _Refused(
                     sync: sync,
                     scope: scope,
-                    version: summary?.rejectedChanges ?? 0,
+                    version: Object.hash(
+                      summary?.rejectedChanges ?? 0,
+                      summary?.refusedFinal ?? 0,
+                    ),
                   ),
                 ],
               ),
@@ -139,7 +145,7 @@ class _Refused extends StatefulWidget {
 
   final AppSync sync;
   final SyncScopeKey scope;
-  final int version;
+  final Object version;
 
   @override
   State<_Refused> createState() => _RefusedState();
@@ -165,8 +171,16 @@ class _RefusedState extends State<_Refused> {
     if (mounted) setState(() => _changes = changes);
   }
 
+  Future<void> _dismiss(Set<Id> ids) async {
+    await widget.sync.dismissRefusals(widget.scope, ids);
+    await _load();
+  }
+
   @override
-  Widget build(BuildContext context) => RefusedChangesCard(changes: _changes);
+  Widget build(BuildContext context) => RefusedChangesCard(
+    changes: _changes,
+    onDismiss: (ids) => unawaited(_dismiss(ids)),
+  );
 }
 
 /// Loads the open conflicts, reloads them when [version] changes and opens the

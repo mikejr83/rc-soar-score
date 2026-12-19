@@ -1221,7 +1221,7 @@ void main() {
     test('a different schema version is refused naming both', () async {
       final file = await source.exportNamed(_autumn);
       final json = file.toJson();
-      (json['header'] as Map)['schema_version'] = 7;
+      (json['header'] as Map)['schema_version'] = 8;
       final changed = ExchangeFile.decode(utf8.encode(jsonEncode(json)));
       final preview = await target.importer.preview(
         changed,
@@ -1231,11 +1231,24 @@ void main() {
       expect(refusal.code, 'schema_mismatch');
       expect(
         refusal.message,
-        allOf(contains('7'), contains('${target.db.schemaVersion}')),
+        allOf(contains('8'), contains('${target.db.schemaVersion}')),
       );
     });
 
-    test('a version 5 contest export imports into version 6', () async {
+    test('a version 6 contest export imports into version 7', () async {
+      final file = await source.exportNamed(_autumn);
+      final json = file.toJson();
+      (json['header'] as Map)['schema_version'] = 6;
+      // A version 6 file has no dismissal column on its mutation records.
+      for (final row in ((json['tables'] as Map)['mutation_records'] as List)) {
+        (row as Map).remove('acknowledged_at');
+      }
+      final previous = ExchangeFile.decode(utf8.encode(jsonEncode(json)));
+      final result = await importInspection(previous);
+      expect(result.contestId.value, file.header.contestId);
+    });
+
+    test('a version 5 contest export imports into version 7', () async {
       final file = await source.exportNamed(_autumn);
       final json = file.toJson();
       (json['header'] as Map)['schema_version'] = 5;

@@ -28,6 +28,27 @@ class FakeSyncStore implements SyncStore {
       if (m.outcome == MutationOutcome.rejected) m,
   ];
 
+  /// When each refusal was dismissed.
+  final acknowledged = <Id, DateTime>{};
+
+  @override
+  Future<List<RefusedMutation>> refusals(SyncScopeKey scope) async => [
+    for (final m in mutations)
+      if (m.outcome == MutationOutcome.rejected)
+        RefusedMutation(mutation: m, acknowledgedAt: acknowledged[m.id]),
+  ];
+
+  @override
+  Future<void> acknowledgeRefusals(
+    SyncScopeKey scope,
+    Set<Id> mutationIds, {
+    required DateTime at,
+  }) async {
+    for (final id in mutationIds) {
+      acknowledged.putIfAbsent(id, () => at);
+    }
+  }
+
   @override
   Future<Set<Id>> refusedMutationIds(SyncScopeKey scope) async => {
     for (final m in mutations)
@@ -123,7 +144,14 @@ class FakeSyncStore implements SyncStore {
   Future<SyncStatus> status(SyncScopeKey scope) async => SyncStatus(
     pendingMutations: (await pendingMutations(scope)).length,
     conflictsNeedingAction: conflicts,
-    rejectedMutations: (await rejectedMutations(scope)).length,
+    rejectedMutations: [
+      for (final r in await refusals(scope))
+        if (r.open && r.actionable) r,
+    ].length,
+    refusedFinalMutations: [
+      for (final r in await refusals(scope))
+        if (r.open && !r.actionable) r,
+    ].length,
     lastSyncedSequence: cursors[scope] ?? 0,
     lastSyncedAt: syncedAt[scope],
   );

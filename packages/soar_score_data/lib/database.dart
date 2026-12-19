@@ -167,7 +167,7 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       tablesFor(profile, allTables);
 
   /// The schema version this build creates and upgrades to.
-  static const int currentSchemaVersion = 6;
+  static const int currentSchemaVersion = 7;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -185,7 +185,7 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       }
     },
     onUpgrade: (m, from, to) async {
-      if (from < 1 || to != 6 || from >= to) {
+      if (from < 1 || to != 7 || from >= to) {
         throw UnsupportedError(
           'Schema upgrade from $from to $to is not supported.',
         );
@@ -194,7 +194,8 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       if (from <= 2) await _upgradeVersion2To3();
       if (from <= 3) await _upgradeVersion3To4();
       if (from <= 4) await _upgradeVersion4To5();
-      await _upgradeVersion5To6(m);
+      if (from <= 5) await _upgradeVersion5To6(m);
+      await _upgradeVersion6To7();
     },
   );
 
@@ -316,6 +317,28 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
         await customStatement(sql);
       }
     }
+  });
+
+  /// Version 6 to 7 (dismissed sync refusals, #499): adds
+  /// `mutation_records.acknowledged_at`, null for every existing record. One
+  /// transaction; idempotent.
+  Future<void> _upgradeVersion6To7() => transaction(() async {
+    final sqlite = executor.dialect == SqlDialect.sqlite;
+    final has = sqlite
+        ? await customSelect(
+            "SELECT 1 AS x FROM pragma_table_info('mutation_records') WHERE name = 'acknowledged_at'",
+          ).get()
+        : await customSelect(
+            "SELECT 1 AS x FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'mutation_records' AND column_name = 'acknowledged_at'",
+          ).get();
+    if (has.isNotEmpty) return;
+    final table = sqlite
+        ? "SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'mutation_records'"
+        : "SELECT 1 AS x FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'mutation_records'";
+    if ((await customSelect(table).get()).isEmpty) return;
+    await customStatement(
+      'ALTER TABLE mutation_records ADD COLUMN acknowledged_at TEXT NULL',
+    );
   });
 
   /// Version 2 to 3 (participant accounts, #545): `accounts.profile_refreshed_at`

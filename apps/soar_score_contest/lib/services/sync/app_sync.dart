@@ -39,6 +39,10 @@ abstract interface class AppSync {
   /// The changes the service refused in [scope], oldest first.
   Future<List<RefusedChange>> refusedChanges(SyncScopeKey scope);
 
+  /// Dismisses the refused changes [mutationIds] of [scope]: they leave the
+  /// attention counts and move to the dismissed list. Nothing is deleted.
+  Future<void> dismissRefusals(SyncScopeKey scope, Set<Id> mutationIds);
+
   /// The conflicts in [scope] that wait for a decision, oldest first.
   Future<List<OpenConflict>> openConflicts(SyncScopeKey scope);
 

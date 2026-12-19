@@ -141,6 +141,19 @@ class ProfileBoundSyncStore implements core.SyncStore {
   ) => _inner.rejectedMutations(scope);
 
   @override
+  Future<List<core.RefusedMutation>> refusals(core.SyncScopeKey scope) =>
+      _inner.refusals(scope);
+
+  @override
+  Future<void> acknowledgeRefusals(
+    core.SyncScopeKey scope,
+    Set<core.Id> mutationIds, {
+    required DateTime at,
+  }) => _binding.write(
+    () => _inner.acknowledgeRefusals(scope, mutationIds, at: at),
+  );
+
+  @override
   Future<Set<core.Id>> refusedMutationIds(core.SyncScopeKey scope) =>
       _inner.refusedMutationIds(scope);
 

@@ -68,6 +68,12 @@ class SyncDetailsCard extends StatelessWidget {
                 l10n.syncRefusedByService,
                 '${summary.rejectedChanges}',
               ),
+              if (summary.refusedFinal > 0)
+                _row(
+                  theme,
+                  l10n.syncRefusedFinalRow,
+                  '${summary.refusedFinal}',
+                ),
               _row(theme, l10n.syncConflictsToDecide, '${summary.conflicts}'),
               if (summary.waitingForNewerService > 0)
                 _row(

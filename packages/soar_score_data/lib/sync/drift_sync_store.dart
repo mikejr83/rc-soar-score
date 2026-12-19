@@ -3,6 +3,7 @@ import 'package:soar_score_core/soar_score_core.dart' as core;
 
 import '../database.dart';
 import '../schema/tables/conflict_records_table.dart';
+import 'sql_placeholders.dart';
 import 'table_mapper.dart';
 
 /// The client's synchronization state: its outbox, conflicts and position.
@@ -47,6 +48,74 @@ class DriftSyncStore implements core.SyncStore {
       orderBy: 'client_time, id',
     );
     return [for (final row in rows) core.MutationRecord.fromJson(row)];
+  }
+
+  // A rejected mutation is moot once a later accepted change to the same
+  // entity exists: the refusal can no longer matter.
+  static const _supersededBy =
+      'EXISTS (SELECT 1 FROM mutation_records n '
+      'WHERE n.entity_type = mutation_records.entity_type '
+      'AND n.entity_id = mutation_records.entity_id '
+      "AND n.outcome = 'Accepted' "
+      'AND (n.client_time > mutation_records.client_time '
+      'OR (n.client_time = mutation_records.client_time '
+      'AND n.id > mutation_records.id)))';
+
+  @override
+  Future<List<core.RefusedMutation>> refusals(core.SyncScopeKey scope) async {
+    if (scope is core.SystemScopeKey) return const [];
+    final (column, id) = _scopeColumn(scope);
+    final rows = await _mutations.where(
+      "outcome = 'Rejected' AND $column = ?",
+      [Variable<String>(id)],
+      orderBy: 'client_time, id',
+    );
+    final moot = {
+      for (final row in await _mutations.where(
+        "outcome = 'Rejected' AND $column = ? AND $_supersededBy",
+        [Variable<String>(id)],
+      ))
+        row['id']! as String,
+    };
+    return [
+      for (final row in rows)
+        core.RefusedMutation(
+          mutation: core.MutationRecord.fromJson(row),
+          acknowledgedAt: row['acknowledged_at'] == null
+              ? null
+              : DateTime.parse(row['acknowledged_at']! as String).toUtc(),
+          moot: moot.contains(row['id']),
+        ),
+    ];
+  }
+
+  @override
+  Future<void> acknowledgeRefusals(
+    core.SyncScopeKey scope,
+    Set<core.Id> mutationIds, {
+    required DateTime at,
+  }) async {
+    if (scope is core.SystemScopeKey || mutationIds.isEmpty) return;
+    final (column, id) = _scopeColumn(scope);
+    final stamp = at.toUtc().toIso8601String();
+    await _db.transaction(() async {
+      for (final mutationId in mutationIds) {
+        await _db.customUpdate(
+          portableSql(
+            _db,
+            'UPDATE mutation_records SET acknowledged_at = ? '
+            "WHERE id = ? AND outcome = 'Rejected' AND $column = ? "
+            'AND acknowledged_at IS NULL',
+          ),
+          variables: [
+            Variable<String>(stamp),
+            Variable<String>(mutationId.value),
+            Variable<String>(id),
+          ],
+          updates: {_db.mutationRecords},
+        );
+      }
+    });
   }
 
   @override
@@ -199,9 +268,14 @@ class DriftSyncStore implements core.SyncStore {
   @override
   Future<core.SyncStatus> status(core.SyncScopeKey scope) async {
     final position = await _position(scope);
+    final open = [
+      for (final refusal in await refusals(scope))
+        if (refusal.open) refusal,
+    ];
     return core.SyncStatus(
       pendingMutations: (await pendingMutations(scope)).length,
-      rejectedMutations: (await rejectedMutations(scope)).length,
+      rejectedMutations: open.where((r) => r.actionable).length,
+      refusedFinalMutations: open.where((r) => !r.actionable).length,
       conflictsNeedingAction: (await conflictsNeedingAction(scope)).length,
       lastSyncedSequence: position?.lastSyncedSequence ?? 0,
       lastSyncedAt: position?.lastSyncedAt == null

@@ -3,6 +3,7 @@ import '../models/id.dart';
 import '../models/sync/conflict_record.dart';
 import '../models/sync/mutation_record.dart';
 import 'sync_scope_key.dart';
+import 'refused_mutation.dart';
 import 'sync_status.dart';
 
 /// The client's view of synchronization state for one scope at a time.
@@ -13,6 +14,20 @@ abstract interface class SyncStore {
   /// Mutations the service `Rejected`, oldest first. They stay in the history
   /// so the director can see what was refused and why.
   Future<List<MutationRecord>> rejectedMutations(SyncScopeKey scope);
+
+  /// Every mutation of [scope] the service `Rejected`, oldest first, with
+  /// whether the director dismissed it and whether a later accepted change
+  /// to the same entity made it moot.
+  Future<List<RefusedMutation>> refusals(SyncScopeKey scope);
+
+  /// Marks the refusals [mutationIds] of [scope] dismissed at [at]. Ids that
+  /// are not rejected mutations of [scope], or already dismissed, are left
+  /// alone. The mutation itself is untouched.
+  Future<void> acknowledgeRefusals(
+    SyncScopeKey scope,
+    Set<Id> mutationIds, {
+    required DateTime at,
+  });
 
   /// The ids of the mutations of [scope] the service refused (`Rejected` or
   /// `Conflict`). A mutation that depends on one of them must not be sent.

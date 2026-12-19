@@ -70,6 +70,28 @@ class FakeAppSync implements AppSync {
   Future<List<RefusedChange>> refusedChanges(SyncScopeKey scope) async =>
       refused;
 
+  /// The mutation ids [dismissRefusals] was asked to dismiss, in order.
+  final dismissed = <Set<Id>>[];
+
+  @override
+  Future<void> dismissRefusals(SyncScopeKey scope, Set<Id> mutationIds) async {
+    dismissed.add(mutationIds);
+    refused = [
+      for (final change in refused)
+        mutationIds.contains(change.mutationId)
+            ? RefusedChange(
+                mutationId: change.mutationId,
+                entityType: change.entityType,
+                entityId: change.entityId,
+                madeAt: change.madeAt,
+                reasonCode: change.reasonCode,
+                message: change.message,
+                acknowledgedAt: DateTime.utc(2026, 12, 19),
+              )
+            : change,
+    ];
+  }
+
   @override
   Future<List<OpenConflict>> openConflicts(SyncScopeKey scope) async =>
       conflicts;

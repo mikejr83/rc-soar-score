@@ -12454,6 +12454,48 @@ abstract class AppLocalizations {
   /// **'Refused by the service'**
   String get syncRefusedByService;
 
+  /// Button: dismiss one refused change so it no longer counts as needing attention.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get syncRefusedDismiss;
+
+  /// Button: dismiss every open refused change.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss all'**
+  String get syncRefusedDismissAll;
+
+  /// When a refused change was dismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissed {time}'**
+  String syncRefusedDismissedAt(String time);
+
+  /// Title of the collapsed list of dismissed refused changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissed ({count})'**
+  String syncRefusedDismissedTitle(int count);
+
+  /// Explains that final refusals are not counted.
+  ///
+  /// In en, this message translates to:
+  /// **'The service will never accept these. They do not count as needing attention.'**
+  String get syncRefusedFinalExplain;
+
+  /// Heading of refused changes the service will never accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be fixed'**
+  String get syncRefusedFinalHeading;
+
+  /// Row label on the sync details card: refused changes that cannot be fixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused, cannot be fixed'**
+  String get syncRefusedFinalRow;
+
   /// Loading text in the refused changes card.
   ///
   /// In en, this message translates to:
@@ -12465,6 +12507,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'None. The service accepted every change it has answered.'**
   String get syncRefusedNone;
+
+  /// Note on a refused change that a later accepted change made moot.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced by a later accepted change'**
+  String get syncRefusedReplaced;
 
   /// Name of a refused Mark official change on the sync page.
   ///
@@ -12591,6 +12639,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 change waiting to be sent} other{{count} changes waiting to be sent}}'**
   String syncTooltipPending(int count);
+
+  /// Tooltip line of the sync status: refused changes that cannot be fixed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 refused change cannot be fixed} other{{count} refused changes cannot be fixed}}'**
+  String syncTooltipRefusedFinal(int count);
 
   /// Always-shown warning in the sync details card.
   ///
