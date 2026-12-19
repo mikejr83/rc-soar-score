@@ -28,9 +28,25 @@ class ScoreEntrySettings extends Equatable {
       motorRestartMode: mode is String ? mode : 'allowed',
       timeDecimals: decimals is int && decimals >= 0 && decimals <= 3
           ? decimals
-          : 0,
+          : _profileTimeDecimals(disciplineType),
       disciplineType: disciplineType,
     );
+  }
+
+  /// The discipline profile's official default for the `fractional_seconds`
+  /// option, used when the contest's stored options omit it: F3J scores one
+  /// decimal place, the other disciplines whole seconds. F3L and F3K ship no
+  /// scoring profile yet and resolve to 0.
+  static int _profileTimeDecimals(DisciplineType disciplineType) {
+    final defaults = switch (disciplineType) {
+      DisciplineType.f3j => F3jProfile().defaultOptions,
+      DisciplineType.f5j => F5jProfile().defaultOptions,
+      DisciplineType.ales => AlesProfile().defaultOptions,
+      DisciplineType.thermalDuration => ThermalProfile().defaultOptions,
+      DisciplineType.f3l || DisciplineType.f3k => const <String, Object?>{},
+    };
+    final decimals = defaults['fractional_seconds'];
+    return decimals is int && decimals >= 0 && decimals <= 3 ? decimals : 0;
   }
 
   final int workingTimeSeconds;
@@ -39,7 +55,8 @@ class ScoreEntrySettings extends Equatable {
   final String motorRestartMode;
 
   /// The most decimal places a typed time may have, from the contest's
-  /// `fractional_seconds` option. Every discipline checks it; the working-time
+  /// `fractional_seconds` option or, when the stored options omit it, the
+  /// discipline profile's default. Every discipline checks it; the working-time
   /// disciplines cap the time at the working time on top of that.
   final int timeDecimals;
 

@@ -309,6 +309,65 @@ void main() {
       );
     });
 
+    test('an F3J contest without the key scores one decimal place', () {
+      expect(
+        ScoreEntrySettings.fromDiscipline(
+          {},
+          disciplineType: DisciplineType.f3j,
+        ).timeDecimals,
+        1,
+      );
+      expect(
+        ScoreEntrySettings.fromDiscipline(
+          null,
+          disciplineType: DisciplineType.f3j,
+        ).timeDecimals,
+        1,
+      );
+      final settings = ScoreEntrySettings.fromDiscipline(
+        {},
+        disciplineType: DisciplineType.f3j,
+      );
+      final accepted = ScoreRowDraft(settings: settings)..setTime('630.4');
+      expect(
+        accepted.problems.map((p) => p.field),
+        isNot(contains('time_flown')),
+      );
+      expect(accepted.time.seconds, 390.4);
+      final rejected = ScoreRowDraft(settings: settings)..setTime('630.44');
+      expect(rejected.problems.map((p) => p.field), contains('time_flown'));
+      final reopened = ScoreRowDraft(
+        settings: settings,
+        saved: const {'time_flown': 390.4},
+      );
+      expect(reopened.timeText, '6:30.4');
+      expect(reopened.problems, isEmpty);
+      expect(reopened.isDirty, isFalse);
+    });
+
+    test('F5J still defaults to whole seconds', () {
+      expect(ScoreEntrySettings.fromDiscipline(null).timeDecimals, 0);
+      expect(
+        ScoreEntrySettings.fromDiscipline({'fractional_seconds': 2})
+            .timeDecimals,
+        2,
+      );
+      expect(
+        ScoreEntrySettings.fromDiscipline({'fractional_seconds': 9})
+            .timeDecimals,
+        0,
+      );
+    });
+
+    test('an explicit F3J override of zero rejects tenths', () {
+      final settings = ScoreEntrySettings.fromDiscipline({
+        'fractional_seconds': 0,
+      }, disciplineType: DisciplineType.f3j);
+      expect(settings.timeDecimals, 0);
+      final d = ScoreRowDraft(settings: settings)..setTime('630.4');
+      expect(d.problems.map((p) => p.field), contains('time_flown'));
+    });
+
     test('the working-time disciplines also check the contest decimals', () {
       final f3j = ScoreRowDraft(
         settings: const ScoreEntrySettings(

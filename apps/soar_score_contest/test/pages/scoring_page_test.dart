@@ -254,6 +254,46 @@ void main() {
     expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNull);
   });
 
+  testWidgets(
+    'an F3J contest without the key accepts 630.4 and refuses 630.44',
+    (tester) async {
+      final server = ScoringServer(
+        disciplineProfileId: SystemDisciplineProfiles.f3jId,
+      );
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _activate(tester, 1, 1);
+      await tester.enterText(_time(1, 1), '630.4');
+      await tester.pump();
+      expect(find.byKey(const ValueKey('score-time-error')), findsNothing);
+      expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNotNull);
+      await tester.enterText(_time(1, 1), '630.44');
+      await tester.pump();
+      expect(find.byKey(const ValueKey('score-time-error')), findsOneWidget);
+      expect(
+        find.textContaining('Time allows at most 1 decimal places'),
+        findsOneWidget,
+      );
+      expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNull);
+    },
+  );
+
+  testWidgets('an explicit F3J zero override rejects tenths', (tester) async {
+    final server = ScoringServer(
+      disciplineProfileId: SystemDisciplineProfiles.f3jId,
+      discipline: {'fractional_seconds': 0},
+    );
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _activate(tester, 1, 1);
+    await tester.enterText(_time(1, 1), '630.4');
+    await tester.pump();
+    expect(find.byKey(const ValueKey('score-time-error')), findsOneWidget);
+    expect(
+      find.textContaining('Time allows at most 0 decimal places'),
+      findsOneWidget,
+    );
+    expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNull);
+  });
+
   testWidgets('saves one row with the typed components', (tester) async {
     final server = ScoringServer();
     await pumpScoringPage(tester, server, round: 1, group: 1);
