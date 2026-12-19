@@ -45,6 +45,7 @@ DirectorReviewDto _$DirectorReviewDtoFromJson(Map<String, dynamic> json) =>
             (v) => (v as num).toInt(),
           ),
           stale: $checkedConvert('stale', (v) => v as bool),
+          locked: $checkedConvert('locked', (v) => v as bool? ?? false),
           pilotNumber: $checkedConvert(
             'pilot_number',
             (v) => (v as num?)?.toInt(),
@@ -82,6 +83,7 @@ Map<String, dynamic> _$DirectorReviewDtoToJson(
   'score_revision': instance.scoreRevision,
   'base_score_revision': instance.baseScoreRevision,
   'stale': instance.stale,
+  'locked': instance.locked,
 };
 
 DirectorReviewsDto _$DirectorReviewsDtoFromJson(Map<String, dynamic> json) =>

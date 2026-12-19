@@ -369,6 +369,25 @@ void _tests(SliceBackend backend) {
       expect(first['stale'], isFalse);
     });
 
+    test('say when the score, its group or its round is locked', () async {
+      await submit(1, 1);
+      await review(1);
+      Future<Object?> locked() async {
+        final body = await api.expectOk('GET', '/contests/$_contestId/reviews');
+        return (body['reviews']! as List)
+            .cast<Map<String, Object?>>()
+            .single['locked'];
+      }
+
+      expect(await locked(), isFalse);
+      for (final scope in ['score', 'group', 'round']) {
+        await setLock('lock', scope, 1, 1);
+        expect(await locked(), isTrue, reason: scope);
+        await setLock('unlock', scope, 1, 1);
+        expect(await locked(), isFalse, reason: 'after unlocking the $scope');
+      }
+    });
+
     test('leave out a decided review', () async {
       await submit(1, 1);
       await review(1);

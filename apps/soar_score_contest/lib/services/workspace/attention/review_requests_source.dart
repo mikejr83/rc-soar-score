@@ -28,7 +28,8 @@ class ReviewRequestsSource implements AttentionSource {
     }
     final named = [
       for (final review in open.take(namedPilots))
-        '${review.pilot}, round ${review.round}',
+        '${review.pilot}, round ${review.round}'
+            '${review.locked ? ' (locked)' : ''}',
     ];
     final more = open.length - named.length;
     return AttentionResult(
