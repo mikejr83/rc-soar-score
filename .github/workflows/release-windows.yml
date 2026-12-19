@@ -273,6 +273,9 @@ jobs:
           $draftJson = (msstore submission get $env:STORE_PRODUCT_ID 2>$null | Out-String)
           if ($LASTEXITCODE -ne 0) { throw 'msstore submission get failed' }
           $draft = $draftJson | ConvertFrom-Json
+          $stagedId = $draft.id
+          if (-not $stagedId) { throw 'The staged submission has no id' }
+          "Staged submission: $stagedId"
           foreach ($listing in $draft.listings.PSObject.Properties) {
             $listing.Value.baseListing | Add-Member -NotePropertyName releaseNotes -NotePropertyValue $whatsNew -Force
           }
@@ -295,12 +298,16 @@ jobs:
           $after = (msstore submission get $env:STORE_PRODUCT_ID 2>$null | Out-String)
           if ($LASTEXITCODE -ne 0) { throw 'msstore submission get failed' }
           $sub = $after | ConvertFrom-Json
-          "Submission status: $($sub.status)"
-          if ($sub.status -in 'CommitStarted', 'CommitFailed') {
-            throw "The Store commit did not succeed (status $($sub.status))"
+          "Submission $($sub.id) status: $($sub.status)"
+          if ($sub.id -ne $stagedId) {
+            throw "The read-back is submission $($sub.id), not the staged $stagedId"
           }
+          if ($sub.status -notin 'PreProcessing', 'Certification', 'Release', 'Publishing', 'Published') {
+            throw "The Store commit has not succeeded (status $($sub.status))"
+          }
+          $expected = '${{ needs.windows-zip.outputs.msix }}'
           $pkg = @($sub.applicationPackages | Where-Object { $_.fileName -eq $name })
-          if ($pkg.Count -ne 1 -or $pkg[0].fileStatus -eq 'PendingUpload' -or $pkg[0].fileStatus -eq 'PendingDelete') {
-            throw "The Store submission does not list $name as uploaded"
+          if ($pkg.Count -ne 1 -or $pkg[0].fileStatus -ne 'Uploaded' -or $pkg[0].version -ne $expected) {
+            throw "The Store submission does not list $name version $expected as Uploaded"
           }
-          "The Store submission lists $name ($($pkg[0].fileStatus))"
+          "The Store submission lists $name $expected (Uploaded)"
