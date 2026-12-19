@@ -17,6 +17,10 @@ on:
         description: "Version to build as, without the leading v (for example 0.1.0-alpha.1)"
         required: true
         default: "0.0.0-dryrun"
+      upload_to_store:
+        description: "Also SUBMIT the package to the Store for certification (and it may publish automatically, per the last submission). Version must be an existing release, for example 0.2.1; its tag is what gets built."
+        type: boolean
+        default: false
 
 env:
   FLUTTER_VERSION: 3.50.x
@@ -34,6 +38,10 @@ jobs:
       msix: ${{ steps.version.outputs.msix }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          # A manual Store upload builds the release's own tag, not whatever
+          # the branch the run was started from has become.
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.upload_to_store && format('v{0}', inputs.version) || '' }}
 
       - name: Work out the version
         id: version
@@ -191,15 +199,17 @@ jobs:
           path: msix-out/*.msix
           if-no-files-found: error
 
-  # Uploads the Store package to Partner Center as a draft submission (#225).
-  # Only full releases: a release ticked as Pre-release (alpha, beta, rc) stays
-  # on the zip. The draft is not committed, so nothing reaches users until it
-  # is submitted in Partner Center. The credentials and the product ID are in
-  # the Production environment (docs/releasing.md).
+  # Uploads the Store package to Partner Center and submits it for
+  # certification (#225). Only full releases: a release ticked as Pre-release
+  # (alpha, beta, rc) stays on the zip. The submission is committed because
+  # Partner Center only attaches the package on commit. Publishing the app
+  # after certification is set on the submission copied from the last one. The
+  # credentials and the product ID are in the Production environment
+  # (docs/releasing.md).
   store-draft:
     name: Upload Store draft
     needs: windows-zip
-    if: github.event_name == 'release' && !github.event.release.prerelease
+    if: (github.event_name == 'release' && !github.event.release.prerelease) || (github.event_name == 'workflow_dispatch' && inputs.upload_to_store)
     runs-on: windows-latest
     environment: Production
     # Two releases close together would otherwise race: the second publish
@@ -207,10 +217,16 @@ jobs:
     concurrency:
       group: store-draft
     # Listing and downloading the artifact needs actions: read, and declaring
-    # permissions resets every other scope to none. This job checks out nothing.
+    # permissions resets every other scope to none. The checkout is scripts only.
     permissions:
       actions: read
+      # The notes helper calls releases/generate-notes, which needs write.
+      contents: write
     steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+
       - name: Download the Store package
         uses: actions/download-artifact@v8
         with:
@@ -223,6 +239,9 @@ jobs:
       - name: Upload the package as a draft submission
         shell: pwsh
         env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           STORE_TENANT_ID: ${{ vars.AZURE_AD_TENANT_ID }}
           STORE_SELLER_ID: ${{ vars.SELLER_ID }}
           STORE_CLIENT_ID: ${{ vars.AZURE_AD_APPLICATION_CLIENT_ID }}
@@ -238,5 +257,57 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'msstore reconfigure failed' }
           $msix = (Get-ChildItem msix-out -Filter *.msix | Select-Object -First 1).FullName
           if (-not $msix) { throw 'The Store package was not downloaded' }
+          # --noCommit only stages the zip in blob storage: Partner Center
+          # attaches the package to the submission when it is committed, so the
+          # commit below is what makes it appear (see docs/releasing.md).
           msstore publish $msix --appId $env:STORE_PRODUCT_ID --noCommit
           if ($LASTEXITCODE -ne 0) { throw 'msstore publish failed' }
+
+          # "What's new": a short paragraph written like the release notes.
+          # `submission update` replaces the whole submission, so read the draft
+          # back, change only the notes, and send all of it again.
+          $tag = if ('${{ github.event_name }}' -eq 'release') { '${{ github.event.release.tag_name }}' } else { 'v${{ inputs.version }}' }
+          $whatsNew = (python scripts/store_whats_new.py $tag | Out-String).Trim()
+          if (-not $whatsNew) { $whatsNew = 'Bug fixes and improvements.' }
+          "What's new: $whatsNew"
+          $draftJson = (msstore submission get $env:STORE_PRODUCT_ID 2>$null | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'msstore submission get failed' }
+          $draft = $draftJson | ConvertFrom-Json
+          $stagedId = $draft.id
+          if (-not $stagedId) { throw 'The staged submission has no id' }
+          "Staged submission: $stagedId"
+          foreach ($listing in $draft.listings.PSObject.Properties) {
+            $listing.Value.baseListing | Add-Member -NotePropertyName releaseNotes -NotePropertyValue $whatsNew -Force
+          }
+          $payload = Join-Path $env:RUNNER_TEMP 'store-submission.json'
+          $draft | ConvertTo-Json -Depth 30 | Set-Content -Path $payload -Encoding utf8
+          # The response includes the writable blob upload URL: keep it out of the log.
+          msstore submission update $env:STORE_PRODUCT_ID --payload $payload | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'msstore submission update failed' }
+
+          # Commit: this sends the submission to certification. The command can
+          # return at CommitStarted, so wait for the outcome before trusting it.
+          msstore submission publish $env:STORE_PRODUCT_ID | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'msstore submission publish failed' }
+          msstore submission poll $env:STORE_PRODUCT_ID
+          if ($LASTEXITCODE -ne 0) { throw 'msstore submission poll failed' }
+
+          # Read the submission back: it must have left the commit states and
+          # list this package as no longer pending upload.
+          $name = [System.IO.Path]::GetFileName($msix)
+          $after = (msstore submission get $env:STORE_PRODUCT_ID 2>$null | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'msstore submission get failed' }
+          $sub = $after | ConvertFrom-Json
+          "Submission $($sub.id) status: $($sub.status)"
+          if ($sub.id -ne $stagedId) {
+            throw "The read-back is submission $($sub.id), not the staged $stagedId"
+          }
+          if ($sub.status -notin 'PreProcessing', 'Certification', 'Release', 'Publishing', 'Published') {
+            throw "The Store commit has not succeeded (status $($sub.status))"
+          }
+          $expected = '${{ needs.windows-zip.outputs.msix }}'
+          $pkg = @($sub.applicationPackages | Where-Object { $_.fileName -eq $name })
+          if ($pkg.Count -ne 1 -or $pkg[0].fileStatus -ne 'Uploaded' -or $pkg[0].version -ne $expected) {
+            throw "The Store submission does not list $name version $expected as Uploaded"
+          }
+          "The Store submission lists $name $expected (Uploaded)"
