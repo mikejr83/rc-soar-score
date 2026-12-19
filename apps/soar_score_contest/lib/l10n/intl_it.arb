@@ -14703,5 +14703,9 @@
   "scoreFlagOverflight": "Overshoot",
   "@scoreFlagOverflight": {
     "description": "Status chip of an over-flight of more than one minute."
-  }
+  },
+  "@scoreZeroWhyLateNoTime": {
+    "description": "Zero-confirmation note when Late landing is checked and the flight time is blank."
+  },
+  "scoreZeroWhyLateNoTime": "L'atterraggio in ritardo punteggio 0 senza un tempo di volo. Inserisci il tempo o conferma lo zero."
 }

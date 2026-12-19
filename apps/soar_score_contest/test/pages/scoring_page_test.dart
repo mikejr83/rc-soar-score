@@ -391,6 +391,59 @@ void main() {
     expect(server.entries.single['components'], {'out_of_bounds': true});
   });
 
+  testWidgets('a late landing with no time prompts before saving a zero', (
+    tester,
+  ) async {
+    final server = ScoringServer(
+      disciplineProfileId: SystemDisciplineProfiles.f3jId,
+    );
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _activate(tester, 1, 1);
+    final id = scoringAssignmentId(1, 1).value;
+    await tester.tap(find.byKey(ValueKey('score-late-$id')));
+    await tester.pump();
+    expect(find.text(_l10n.scoreZeroWhyLateNoTime), findsOneWidget);
+    expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNull);
+    expect(find.text(_l10n.scoreSaveNeedsZeroConfirm), findsOneWidget);
+    // Cancel: the row reverts and nothing is saved.
+    await tester.tap(find.byKey(ValueKey('score-revert-$id')));
+    await tester.pumpAndSettle();
+    expect(server.entries, isEmpty);
+    // Confirm the zero explicitly, then save it.
+    await tester.tap(find.byKey(ValueKey('score-late-$id')));
+    await tester.pump();
+    await tester.tap(find.byKey(ValueKey('score-confirm-zero-$id')));
+    await tester.pump();
+    await tester.tap(_save(1, 1));
+    await tester.pumpAndSettle();
+    expect(server.entries.single['components'], {'late_landing': true});
+  });
+
+  testWidgets(
+    'entering a time clears the late-landing prompt and clearing it brings it back',
+    (tester) async {
+      await pumpScoringPage(
+        tester,
+        ScoringServer(disciplineProfileId: SystemDisciplineProfiles.f3jId),
+        round: 1,
+        group: 1,
+      );
+      await _activate(tester, 1, 1);
+      final id = scoringAssignmentId(1, 1).value;
+      await tester.tap(find.byKey(ValueKey('score-late-$id')));
+      await tester.pump();
+      expect(find.text(_l10n.scoreZeroWhyLateNoTime), findsOneWidget);
+      await tester.enterText(_time(1, 1), '630');
+      await tester.pump();
+      expect(find.text(_l10n.scoreZeroWhyLateNoTime), findsNothing);
+      expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNotNull);
+      await tester.enterText(_time(1, 1), '');
+      await tester.pump();
+      expect(find.text(_l10n.scoreZeroWhyLateNoTime), findsOneWidget);
+      expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNull);
+    },
+  );
+
   testWidgets('a saved zero leaves no Required hint on the row', (
     tester,
   ) async {

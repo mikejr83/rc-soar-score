@@ -14703,5 +14703,8 @@
   "scoreFlagOverflight": "Survol",
   "@scoreFlagOverflight": {
     "description": "Status chip of an over-flight of more than one minute."
-  }
-}
+  },
+  "scoreZeroWhyLateNoTime": "Un atterrissage tardif obtient un score de 0 sans heure de vol. Saisissez l'heure, ou confirmez le zéro.",
+  "@scoreZeroWhyLateNoTime": {
+    "description": "Zero-confirmation note when Late landing is checked and the flight time is blank."
+  }}

@@ -10811,4 +10811,8 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get scoreFlagOverflight => 'Overshoot';
+
+  @override
+  String get scoreZeroWhyLateNoTime =>
+      'L\'atterraggio in ritardo punteggio 0 senza un tempo di volo. Inserisci il tempo o conferma lo zero.';
 }

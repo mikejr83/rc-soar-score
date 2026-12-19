@@ -14703,5 +14703,9 @@
   "scoreFlagOverflight": "Überflug",
   "@scoreFlagOverflight": {
     "description": "Status chip of an over-flight of more than one minute."
-  }
+  },
+  "@scoreZeroWhyLateNoTime": {
+    "description": "Zero-confirmation note when Late landing is checked and the flight time is blank."
+  },
+  "scoreZeroWhyLateNoTime": "Späte Landung ergibt ohne Flugzeit 0 Punkte. Gib die Zeit ein oder bestätige die Null."
 }

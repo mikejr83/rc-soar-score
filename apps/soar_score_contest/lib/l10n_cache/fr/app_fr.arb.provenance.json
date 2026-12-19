@@ -33275,5 +33275,16 @@
     "placeholderMetadata": {},
     "glossary": {},
     "algorithmVersion": "structured-resource-v1"
-  }
-}
+  },
+  "scoreZeroWhyLateNoTime": {
+    "sourceFingerprint": "7d4b4a454a65e259",
+    "contextFingerprint": "55282591552fbc56",
+    "provider": "local_llm",
+    "endpointClass": "http://127.0.0.1",
+    "model": "qwen3.8-27b-ista-translate:latest",
+    "promptVersion": "structured-resource-v1",
+    "sourceTopic": "arb_en_scoring_2.arb",
+    "placeholderMetadata": {},
+    "glossary": {},
+    "algorithmVersion": "structured-resource-v1"
+  }}

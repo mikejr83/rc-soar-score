@@ -138,6 +138,21 @@ void main() {
     expect(d.zeroConfirmed, isFalse);
   });
 
+  test('a late landing with a blank time needs zero confirmation', () {
+    for (final d in [_f3j(), _draft()]) {
+      d.setLateLanding(true);
+      expect(d.needsZeroConfirmation, isTrue);
+      expect(d.components, {'late_landing': true});
+      d.confirmZero();
+      expect(d.zeroConfirmed, isTrue);
+      d.setTime('630');
+      expect(d.needsZeroConfirmation, isFalse);
+      d.setTime('');
+      expect(d.needsZeroConfirmation, isTrue);
+      expect(d.zeroConfirmed, isFalse);
+    }
+  });
+
   group('cumulative penalty', () {
     test('is absent, applied or removed by the text', () {
       final draft = _draft({'time_flown': 390, 'launch_height': 180});

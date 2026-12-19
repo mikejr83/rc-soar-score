@@ -423,7 +423,12 @@ class ScoreEntryPanel extends StatelessWidget {
 
   Widget _zeroConfirm(BuildContext context, bool enabled) {
     final words = AppLocalizations.of(context);
-    final why = draft.isBlank ? words.scoreZeroWhyBlank : words.scoreZeroWhy;
+    final why =
+        draft.lateLanding && !draft.zeroing && draft.timeText.trim().isEmpty
+        ? words.scoreZeroWhyLateNoTime
+        : draft.isBlank
+        ? words.scoreZeroWhyBlank
+        : words.scoreZeroWhy;
     if (draft.zeroConfirmed) {
       return ScoreInlineNote(
         icon: Icons.check_circle_outline,

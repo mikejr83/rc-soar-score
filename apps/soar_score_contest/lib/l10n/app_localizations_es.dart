@@ -10818,4 +10818,8 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scoreFlagOverflight => 'Sobrevuelo';
+
+  @override
+  String get scoreZeroWhyLateNoTime =>
+      'El aterrizaje tardío puntúa 0 sin un tiempo de vuelo. Introduce el tiempo o confirma el cero.';
 }

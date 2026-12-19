@@ -16100,6 +16100,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Over-flight'**
   String get scoreFlagOverflight;
+
+  /// Zero-confirmation note when Late landing is checked and the flight time is blank.
+  ///
+  /// In en, this message translates to:
+  /// **'Late landing scores 0 without a flight time. Enter the time, or confirm the zero.'**
+  String get scoreZeroWhyLateNoTime;
 }
 
 class _AppLocalizationsDelegate

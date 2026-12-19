@@ -10704,4 +10704,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scoreFlagOverflight => 'Over-flight';
+
+  @override
+  String get scoreZeroWhyLateNoTime =>
+      'Late landing scores 0 without a flight time. Enter the time, or confirm the zero.';
 }

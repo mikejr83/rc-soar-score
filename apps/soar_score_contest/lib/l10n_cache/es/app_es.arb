@@ -14703,5 +14703,8 @@
   "scoreFlagOverflight": "Sobrevuelo",
   "@scoreFlagOverflight": {
     "description": "Status chip of an over-flight of more than one minute."
-  }
-}
+  },
+  "scoreZeroWhyLateNoTime": "El aterrizaje tardío puntúa 0 sin un tiempo de vuelo. Introduce el tiempo o confirma el cero.",
+  "@scoreZeroWhyLateNoTime": {
+    "description": "Zero-confirmation note when Late landing is checked and the flight time is blank."
+  }}

@@ -10847,4 +10847,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scoreFlagOverflight => 'Survol';
+
+  @override
+  String get scoreZeroWhyLateNoTime =>
+      'Un atterrissage tardif obtient un score de 0 sans heure de vol. Saisissez l\'heure, ou confirmez le zéro.';
 }
