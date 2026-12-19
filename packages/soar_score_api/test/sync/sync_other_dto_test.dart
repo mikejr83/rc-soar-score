@@ -29,6 +29,82 @@ void main() {
     });
   });
 
+  group('SyncInfoDto.updateStatus', () {
+    SyncInfoDto info({String? min, String? latest}) => SyncInfoDto(
+      protocolVersion: 1,
+      minProtocolVersion: 1,
+      minSchemaVersion: 3,
+      maxSchemaVersion: 3,
+      serverTime: DateTime.utc(2026, 12, 19),
+      minClientVersion: min,
+      latestClientVersion: latest,
+    );
+
+    ClientUpdateStatus status(
+      SyncInfoDto info, {
+      int protocol = 1,
+      int schema = 3,
+      String version = '0.2.0',
+    }) => info.updateStatus(
+      protocol: protocol,
+      schema: schema,
+      clientVersion: version,
+    );
+
+    test('round-trips the client versions and reads an older service', () {
+      final dto = info(min: '0.2.0', latest: '0.3.0');
+      expect(SyncInfoDto.fromJson(dto.toJson()).minClientVersion, '0.2.0');
+      final old = Map<String, dynamic>.of(info().toJson())
+        ..remove('min_client_version')
+        ..remove('latest_client_version');
+      expect(SyncInfoDto.fromJson(old).latestClientVersion, isNull);
+    });
+
+    test('is current when nothing is behind', () {
+      expect(status(info()), ClientUpdateStatus.current);
+      expect(
+        status(info(min: '0.2.0', latest: '0.2.0')),
+        ClientUpdateStatus.current,
+      );
+    });
+
+    test('requires an update for an old protocol or schema', () {
+      expect(status(info(), schema: 2), ClientUpdateStatus.required);
+      expect(status(info(), protocol: 0), ClientUpdateStatus.required);
+    });
+
+    test('requires an update below the minimum client version', () {
+      expect(
+        status(info(min: '0.3.0'), version: '0.2.9'),
+        ClientUpdateStatus.required,
+      );
+    });
+
+    test('offers an update below the latest version', () {
+      expect(
+        status(info(latest: '0.3.0'), version: '0.2.0'),
+        ClientUpdateStatus.available,
+      );
+    });
+
+    test(
+      'does not ask an app to update when the service is the older side',
+      () {
+        expect(status(info(), schema: 4), ClientUpdateStatus.current);
+      },
+    );
+
+    test('ignores an unreadable client version', () {
+      expect(
+        status(
+          info(min: '0.3.0', latest: '0.4.0'),
+          version: 'dev',
+        ),
+        ClientUpdateStatus.current,
+      );
+    });
+  });
+
   test('RegisterInstallationRequest encodes the platform text', () {
     final request = RegisterInstallationRequest(
       id: installationId,

@@ -281,9 +281,15 @@ class NativeBootstrap extends AppBootstrap {
     // not sent (see AuthEpoch).
     final epoch = AuthEpoch(auth);
     final acting = ActingAccount(server, epoch);
+    // Every request to the hosted service names this release, so the service
+    // can tell an app that must update (`426 client_too_old`).
     final remote = ApiClient(
       baseUrl: baseUrl,
       tokenProvider: epoch.boundToken(auth.accessToken),
+      defaultHeaders: {
+        core.ClientVersion.headerName:
+            (await PackageInfo.fromPlatform()).version,
+      },
     );
     final sync = await NativeSync.start(
       database: server.database,
@@ -348,6 +354,32 @@ class NativeBootstrap extends AppBootstrap {
       preferences,
       appLog,
     );
+  }
+
+  /// How long startup waits for the service's answer before opening the app
+  /// as if it were current.
+  static const _clientUpdateTimeout = Duration(seconds: 3);
+
+  @override
+  Future<ClientUpdateStatus> checkClientUpdate() async {
+    try {
+      final version = (await PackageInfo.fromPlatform()).version;
+      final info = await _remoteClient.syncInfo().timeout(_clientUpdateTimeout);
+      final status = info.updateStatus(
+        protocol: core.SyncProtocol.protocolVersion,
+        schema: _server.database.schemaVersion,
+        clientVersion: version,
+      );
+      _logger.info('Client update check: $status (app $version)');
+      return status;
+    } on SyncRefusedError catch (error) {
+      // An old service answers sync/info only to its own range.
+      if (error.requiresUpdate) return ClientUpdateStatus.required;
+      return ClientUpdateStatus.current;
+    } on Object catch (error) {
+      _logger.info('Client update check skipped: $error');
+      return ClientUpdateStatus.current;
+    }
   }
 
   /// Deletes the SQLite file at [path] and its journal files, if present.

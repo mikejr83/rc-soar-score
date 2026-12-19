@@ -123,6 +123,7 @@ export 'preferences/country_locale.dart';
 export 'preferences/locale_number.dart';
 export 'preferences/supported_locales.dart';
 export 'time/time.dart';
+export 'sync/client_version.dart';
 export 'sync/sync_protocol.dart';
 
 export 'models/imports/pilot_import_link.dart';

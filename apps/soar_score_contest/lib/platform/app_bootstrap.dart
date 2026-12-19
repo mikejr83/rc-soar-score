@@ -89,6 +89,13 @@ abstract class AppBootstrap {
   /// when the bootstrap has no sign-in (tests).
   AuthSession? get authSession => null;
 
+  /// Whether the online service needs this app updated, or offers a newer
+  /// one, asked once at startup. Only a native app can fall behind the service
+  /// (the web app is deployed with it), so the default is current. A service
+  /// that cannot be reached never counts as "too old".
+  Future<ClientUpdateStatus> checkClientUpdate() async =>
+      ClientUpdateStatus.current;
+
   /// Releases everything the bootstrap started. Idempotent — safe to call
   /// more than once (e.g. from both an app dispose and a process exit
   /// hook).

@@ -42,15 +42,18 @@ import 'package:soar_score_api_handlers/handlers/import_handlers.dart';
 ({
   Handler healthHandler,
   Handler apiHandler,
+  Handler syncInfoHandler,
   Handler publicHandler,
   Handler participantHandler,
 })
 /// Assembles the handler set the API serves.
 ///
 /// Wires every domain's route function (the `add*Routes` functions in this
-/// folder) onto one [Router] and returns the four handlers the server uses:
+/// folder) onto one [Router] and returns the handlers the server uses:
 /// - `healthHandler` — the public `GET /health` payload (see
 ///   `health_handler.dart`);
+/// - `syncInfoHandler` — `GET /sync/info` on its own, for serving it without
+///   a sign-in.
 /// - `apiHandler` — the `/api/v1` routes; the caller applies the common
 ///   request-id, logging and error middleware around it;
 /// - `publicHandler` — the sign-in-free reads and publications at `/public`;
@@ -152,7 +155,7 @@ createHandlers(
   addReportDataRoutes(router, repository);
   addPublicationRoutes(router, repository, enabled: publishingEnabled);
   addImportRoutes(router, gliderScoreImport);
-  addSyncRoutes(
+  final syncInfoHandler = addSyncRoutes(
     router,
     repository,
     versions: syncVersions ?? const SyncVersions.exactly(1),
@@ -169,6 +172,7 @@ createHandlers(
       schemaRevision: schemaRevision,
     ),
     apiHandler: router.call,
+    syncInfoHandler: syncInfoHandler,
     publicHandler: buildPublicHandler(repository, enabled: publishingEnabled),
     participantHandler: buildParticipantHandler(
       repository,

@@ -20,6 +20,7 @@ enum SyncReasonCode {
   dependencyFailed('dependency_failed'),
   unsupportedProtocolVersion('unsupported_protocol_version'),
   schemaTooOld('schema_too_old'),
+  clientTooOld('client_too_old'),
   reclaimRequiresSync('reclaim_requires_sync'),
   contestExists('contest_exists'),
   invalidPayload('invalid_payload'),

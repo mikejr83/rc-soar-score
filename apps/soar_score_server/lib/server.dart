@@ -124,6 +124,8 @@ Future<RunningServer> startServer(
         invitationSecret: config.invitationSecret,
         selfScoringBaseUrl: config.selfScoringBaseUrl,
         trustedProxySecret: config.trustedProxySecret,
+        minClientVersion: config.minClientVersion,
+        latestClientVersion: config.latestClientVersion,
         invitationMailer: config.mail == null
             ? null
             : SesInvitationMailer(

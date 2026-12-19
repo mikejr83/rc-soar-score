@@ -5,6 +5,7 @@ import 'package:soar_score_core/soar_score_core.dart';
 
 import 'app.dart';
 import 'pages/bootstrap_failure_page.dart';
+import 'pages/client_update_page.dart';
 import 'pages/startup_splash_page.dart';
 import 'services/startup/startup_runner.dart';
 import 'platform/app_bootstrap.dart';
@@ -76,7 +77,13 @@ Future<Widget> _startWithSplash() => startWithSplash(
 Future<Widget> _startApp() async {
   final appBootstrap = await bootstrap.start();
   try {
-    return await _prepareContestApp(appBootstrap);
+    // Asked in the same breath as the rest of startup, so a too-old app says
+    // so before it is shown rather than failing on its first sync.
+    final update = await appBootstrap.checkClientUpdate();
+    return ClientUpdateGate(
+      status: update,
+      child: await _prepareContestApp(appBootstrap),
+    );
   } catch (_) {
     await appBootstrap.close();
     rethrow;
