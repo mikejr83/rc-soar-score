@@ -14,6 +14,16 @@ ScoreRowDraft _thermal([Map<String, Object?> saved = const {}]) =>
       saved: saved,
     );
 
+ScoreRowDraft _ales([Map<String, Object?> saved = const {}]) => ScoreRowDraft(
+  settings: const ScoreEntrySettings(disciplineType: DisciplineType.ales),
+  saved: saved,
+);
+
+ScoreRowDraft _f3j([Map<String, Object?> saved = const {}]) => ScoreRowDraft(
+  settings: const ScoreEntrySettings(disciplineType: DisciplineType.f3j),
+  saved: saved,
+);
+
 void main() {
   test('builds the request components from typed values', () {
     final d = _draft()
@@ -31,7 +41,12 @@ void main() {
   });
 
   test('a saved row reads back as the same text and is not dirty', () {
-    final d = _draft({'time_flown': 390.4, 'launch_height': 180});
+    // The saved precision is one the contest allows: a 0-decimal contest
+    // never stored 390.4, the server validates with the same option.
+    final d = ScoreRowDraft(
+      settings: const ScoreEntrySettings(timeDecimals: 1),
+      saved: {'time_flown': 390.4, 'launch_height': 180},
+    );
     expect(d.timeText, '6:30.4');
     expect(d.heightText, '180');
     expect(d.isDirty, isFalse);
@@ -121,6 +136,36 @@ void main() {
     expect(d.zeroConfirmed, isTrue);
     d.setPenalty('5');
     expect(d.zeroConfirmed, isFalse);
+  });
+
+  test('a late landing with a blank time needs zero confirmation', () {
+    for (final d in [_f3j(), _draft()]) {
+      d.setLateLanding(true);
+      expect(d.needsZeroConfirmation, isTrue);
+      expect(d.components, {'late_landing': true});
+      d.confirmZero();
+      expect(d.zeroConfirmed, isTrue);
+      d.setTime('630');
+      expect(d.needsZeroConfirmation, isFalse);
+      d.setTime('');
+      expect(d.needsZeroConfirmation, isTrue);
+      expect(d.zeroConfirmed, isFalse);
+    }
+  });
+
+  test('a landing without a flight time needs zero confirmation', () {
+    for (final d in [_f3j(), _draft()]) {
+      d.setLanding('points_50');
+      expect(d.needsZeroConfirmation, isTrue);
+      expect(d.components, {'landing': 'points_50'});
+      d.confirmZero();
+      expect(d.zeroConfirmed, isTrue);
+      d.setTime('630');
+      expect(d.needsZeroConfirmation, isFalse);
+      d.setTime('');
+      expect(d.needsZeroConfirmation, isTrue);
+      expect(d.zeroConfirmed, isFalse);
+    }
   });
 
   group('cumulative penalty', () {
@@ -242,10 +287,236 @@ void main() {
     });
   });
 
+  group('discipline gating', () {
+    test('F5J and F3J cap the working time and offer a late landing', () {
+      expect(const ScoreEntrySettings().capsWorkingTime, isTrue);
+      expect(const ScoreEntrySettings().lateLandingAvailable, isTrue);
+      const f3j = ScoreEntrySettings(disciplineType: DisciplineType.f3j);
+      expect(f3j.capsWorkingTime, isTrue);
+      expect(f3j.lateLandingAvailable, isTrue);
+      expect(f3j.motorRestartAvailable, isFalse);
+      expect(f3j.overflightAvailable, isFalse);
+    });
+
+    test('only F3J deducts a fixed late-landing penalty', () {
+      expect(const ScoreEntrySettings().latePenaltyPoints, 0);
+      const f3j = ScoreEntrySettings(disciplineType: DisciplineType.f3j);
+      expect(f3j.latePenaltyPoints, 30);
+      const ales = ScoreEntrySettings(disciplineType: DisciplineType.ales);
+      expect(ales.latePenaltyPoints, 0);
+      const thermal = ScoreEntrySettings(
+        disciplineType: DisciplineType.thermalDuration,
+      );
+      expect(thermal.latePenaltyPoints, 0);
+    });
+
+    test('ALES and Thermal score against a target time', () {
+      const ales = ScoreEntrySettings(disciplineType: DisciplineType.ales);
+      expect(ales.capsWorkingTime, isFalse);
+      expect(ales.lateLandingAvailable, isFalse);
+      expect(ales.motorRestartAvailable, isTrue);
+      expect(ales.overflightAvailable, isTrue);
+      const thermal = ScoreEntrySettings(
+        disciplineType: DisciplineType.thermalDuration,
+      );
+      expect(thermal.capsWorkingTime, isFalse);
+      expect(thermal.lateLandingAvailable, isFalse);
+      expect(thermal.motorRestartAvailable, isFalse);
+      expect(thermal.overflightAvailable, isTrue);
+    });
+
+    test('fractional_seconds sets the decimal places, defaulting to none', () {
+      expect(
+        ScoreEntrySettings.fromDiscipline({'fractional_seconds': 2})
+            .timeDecimals,
+        2,
+      );
+      expect(ScoreEntrySettings.fromDiscipline(null).timeDecimals, 0);
+      expect(
+        ScoreEntrySettings.fromDiscipline({'fractional_seconds': 9})
+            .timeDecimals,
+        0,
+      );
+    });
+
+    test('an F3J contest without the key scores one decimal place', () {
+      expect(
+        ScoreEntrySettings.fromDiscipline(
+          {},
+          disciplineType: DisciplineType.f3j,
+        ).timeDecimals,
+        1,
+      );
+      expect(
+        ScoreEntrySettings.fromDiscipline(
+          null,
+          disciplineType: DisciplineType.f3j,
+        ).timeDecimals,
+        1,
+      );
+      final settings = ScoreEntrySettings.fromDiscipline(
+        {},
+        disciplineType: DisciplineType.f3j,
+      );
+      final accepted = ScoreRowDraft(settings: settings)..setTime('630.4');
+      expect(
+        accepted.problems.map((p) => p.field),
+        isNot(contains('time_flown')),
+      );
+      expect(accepted.time.seconds, 390.4);
+      final rejected = ScoreRowDraft(settings: settings)..setTime('630.44');
+      expect(rejected.problems.map((p) => p.field), contains('time_flown'));
+      final reopened = ScoreRowDraft(
+        settings: settings,
+        saved: const {'time_flown': 390.4},
+      );
+      expect(reopened.timeText, '6:30.4');
+      expect(reopened.problems, isEmpty);
+      expect(reopened.isDirty, isFalse);
+    });
+
+    test('F5J still defaults to whole seconds', () {
+      expect(ScoreEntrySettings.fromDiscipline(null).timeDecimals, 0);
+      expect(
+        ScoreEntrySettings.fromDiscipline({'fractional_seconds': 2})
+            .timeDecimals,
+        2,
+      );
+      expect(
+        ScoreEntrySettings.fromDiscipline({'fractional_seconds': 9})
+            .timeDecimals,
+        0,
+      );
+    });
+
+    test('an explicit F3J override of zero rejects tenths', () {
+      final settings = ScoreEntrySettings.fromDiscipline({
+        'fractional_seconds': 0,
+      }, disciplineType: DisciplineType.f3j);
+      expect(settings.timeDecimals, 0);
+      final d = ScoreRowDraft(settings: settings)..setTime('630.4');
+      expect(d.problems.map((p) => p.field), contains('time_flown'));
+    });
+
+    test('the working-time disciplines also check the contest decimals', () {
+      final f3j = ScoreRowDraft(
+        settings: const ScoreEntrySettings(
+          disciplineType: DisciplineType.f3j,
+          timeDecimals: 1,
+        ),
+      )..setTime('630.444');
+      expect(f3j.time.error, contains('at most 1 decimal places'));
+      expect(f3j.problems.map((p) => p.field), contains('time_flown'));
+      final allowed = ScoreRowDraft(
+        settings: const ScoreEntrySettings(
+          disciplineType: DisciplineType.f3j,
+          timeDecimals: 1,
+        ),
+      )..setTime('630.4');
+      expect(allowed.time.seconds, 390.4);
+      expect(allowed.problems, isEmpty);
+      // The default F5J setting allows no decimals.
+      final strict = ScoreRowDraft(settings: const ScoreEntrySettings())
+        ..setTime('630.4');
+      expect(strict.problems.map((p) => p.field), contains('time_flown'));
+      // The working-time cap still refuses a whole time above it.
+      final capped = ScoreRowDraft(
+        settings: const ScoreEntrySettings(
+          disciplineType: DisciplineType.f3j,
+          timeDecimals: 1,
+        ),
+      )..setTime('1000');
+      expect(capped.time.error, contains('longest possible time'));
+    });
+  });
+
+  group('target-time disciplines', () {
+    test('ALES accepts a time past the old working-time cap', () {
+      final d = _ales()..setTime('1000');
+      expect(d.time.seconds, 600);
+      expect(d.problems, isEmpty);
+      expect(d.components, {'time_flown': 600});
+    });
+
+    test('the decimal places the contest allows are checked', () {
+      final strict = ScoreRowDraft(
+        settings: const ScoreEntrySettings(
+          disciplineType: DisciplineType.ales,
+          timeDecimals: 1,
+        ),
+      )..setTime('630.44');
+      expect(strict.problems.map((p) => p.field), contains('time_flown'));
+      final loose = ScoreRowDraft(
+        settings: const ScoreEntrySettings(
+          disciplineType: DisciplineType.ales,
+          timeDecimals: 1,
+        ),
+      )..setTime('630.4');
+      expect(loose.problems, isEmpty);
+    });
+  });
+
+  group('over-flight (ALES and Thermal)', () {
+    test('zeroes time and landing and blocks the other statuses', () {
+      final d = _ales()
+        ..setTime('630')
+        ..setLanding('within_1m')
+        ..setOverflight(true);
+      expect(d.timeText, isEmpty);
+      expect(d.landing, isNull);
+      expect(
+        d.measurementsOffReason,
+        'Scores 0: over-flight of more than one minute',
+      );
+      expect(d.motorRestartOffReason, contains('over-flight'));
+      expect(d.outOfBoundsOffReason, contains('over-flight'));
+      expect(d.components, {'overflight_gt_one_min': true});
+      expect(d.needsZeroConfirmation, isTrue);
+    });
+
+    test('the other zeroing statuses block it', () {
+      final d = _ales()..setOverflight(true);
+      expect(d.overflightOffReason, isNull);
+      d.setMotorRestart(true);
+      expect(d.overflightOffReason, contains('motor restart'));
+      final o = _ales()
+        ..setOverflight(true)
+        ..setOutOfBounds(true);
+      expect(o.overflightOffReason, contains('out of bounds'));
+      expect(o.components, {'out_of_bounds': true});
+    });
+
+    test('a saved over-flight that also holds measurements is not dirty', () {
+      final d = _ales({
+        'time_flown': 500,
+        'landing': 'points_30',
+        'overflight_gt_one_min': true,
+      });
+      expect(d.components, {'overflight_gt_one_min': true});
+      expect(d.isDirty, isFalse);
+      d.setOverflight(false);
+      expect(d.isDirty, isTrue);
+    });
+  });
+
+  group('F3J', () {
+    test('scores time and landing without a height', () {
+      final d = _f3j()..setTime('630');
+      expect(d.problems, isEmpty);
+      expect(d.components, {'time_flown': 390});
+    });
+
+    test('still caps the time at the working time', () {
+      final d = _f3j()..setTime('1000');
+      expect(d.problems.map((p) => p.field), contains('time_flown'));
+    });
+  });
+
   for (final flag in [
     'motor_restart',
     'out_of_bounds',
     'no_altitude_recorded',
+    'overflight_gt_one_min',
   ]) {
     test('a saved $flag score that also holds measurements is not dirty', () {
       final d = _draft({
@@ -259,7 +530,8 @@ void main() {
       d.setMotorRestart(false);
       d
         ..setOutOfBounds(false)
-        ..setNoAltitude(false);
+        ..setNoAltitude(false)
+        ..setOverflight(false);
       expect(d.isDirty, isTrue);
     });
   }

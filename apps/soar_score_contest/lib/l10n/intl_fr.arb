@@ -14750,5 +14750,25 @@
   "@workspaceSuggestionDismissed": {
     "description": "Snackbar after dismissing a completion suggestion."
   },
-  "workspaceSuggestionDismissed": "Suggestion ignorée. Elle réapparaîtra si 48 heures supplémentaires passent sans scores."
+  "workspaceSuggestionDismissed": "Suggestion ignorée. Elle réapparaîtra si 48 heures supplémentaires passent sans scores.",
+  "scoreOverflight": "Survol > 1 min",
+  "@scoreOverflight": {
+    "description": "Toggle label for an over-flight of more than one minute past the target time, which scores 0."
+  },
+  "scoreOverflightNote": "Plus d'une minute après l'heure cible. Score : 0.",
+  "@scoreOverflightNote": {
+    "description": "Note under the Over-flight toggle."
+  },
+  "scoreFlagOverflight": "Survol",
+  "@scoreFlagOverflight": {
+    "description": "Status chip of an over-flight of more than one minute."
+  },
+  "@scoreZeroWhyLateNoTime": {
+    "description": "Zero-confirmation note when Late landing is checked and the flight time is blank."
+  },
+  "scoreZeroWhyLateNoTime": "Un atterrissage tardif obtient un score de 0 sans heure de vol. Saisissez l'heure, ou confirmez le zéro.",
+  "@scoreZeroWhyLandingNoTime": {
+    "description": "Zero-confirmation note when landing points are selected and the flight time is blank."
+  },
+  "scoreZeroWhyLandingNoTime": "L'atterrissage obtient un score de 0 sans temps de vol. Saisissez l'heure, ou confirmez le zéro."
 }

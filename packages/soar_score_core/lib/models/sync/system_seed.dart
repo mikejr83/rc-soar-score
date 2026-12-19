@@ -7,5 +7,5 @@
 /// server's system-data stream holds the shipped set at or below
 /// [sequence], so the first synchronization starts after it.
 abstract final class SystemSeed {
-  static const int sequence = 3;
+  static const int sequence = 4;
 }

@@ -14750,5 +14750,25 @@
   "@workspaceSuggestionDismissed": {
     "description": "Snackbar after dismissing a completion suggestion."
   },
-  "workspaceSuggestionDismissed": "Suggerimento ignorato. Tornerà se altre 48 ore passano senza punteggi."
+  "workspaceSuggestionDismissed": "Suggerimento ignorato. Tornerà se altre 48 ore passano senza punteggi.",
+  "scoreOverflight": "Overshoot > 1 min",
+  "@scoreOverflight": {
+    "description": "Toggle label for an over-flight of more than one minute past the target time, which scores 0."
+  },
+  "scoreOverflightNote": "Più di un minuto oltre il tempo target. Punteggio 0.",
+  "@scoreOverflightNote": {
+    "description": "Note under the Over-flight toggle."
+  },
+  "scoreFlagOverflight": "Overshoot",
+  "@scoreFlagOverflight": {
+    "description": "Status chip of an over-flight of more than one minute."
+  },
+  "@scoreZeroWhyLateNoTime": {
+    "description": "Zero-confirmation note when Late landing is checked and the flight time is blank."
+  },
+  "scoreZeroWhyLateNoTime": "L'atterraggio in ritardo punteggio 0 senza un tempo di volo. Inserisci il tempo o conferma lo zero.",
+  "@scoreZeroWhyLandingNoTime": {
+    "description": "Zero-confirmation note when landing points are selected and the flight time is blank."
+  },
+  "scoreZeroWhyLandingNoTime": "L'atterraggio ottiene 0 senza un tempo di volo. Inserisci il tempo oppure conferma lo zero."
 }

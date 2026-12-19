@@ -44,6 +44,7 @@ Future<ReviewDialogResult?> showReviewDecisionDialog(
   required bool scoreLocked,
   required bool groupLocked,
   required bool retired,
+  double latePenaltyPoints = 0,
 }) => showDialog<ReviewDialogResult>(
   context: context,
   builder: (context) => ReviewDecisionDialog(
@@ -55,6 +56,7 @@ Future<ReviewDialogResult?> showReviewDecisionDialog(
     scoreLocked: scoreLocked,
     groupLocked: groupLocked,
     retired: retired,
+    latePenaltyPoints: latePenaltyPoints,
   ),
 );
 
@@ -69,6 +71,7 @@ class ReviewDecisionDialog extends StatefulWidget {
     required this.scoreLocked,
     required this.groupLocked,
     required this.retired,
+    this.latePenaltyPoints = 0,
   });
 
   final DirectorReviewController controller;
@@ -85,6 +88,10 @@ class ReviewDecisionDialog extends StatefulWidget {
   /// A group or round lock covers the score (cleared from the group menu).
   final bool groupLocked;
   final bool retired;
+
+  /// The discipline's fixed late-landing penalty, shown in a late landing's
+  /// breakdown; 0 for the disciplines that deduct none.
+  final double latePenaltyPoints;
 
   bool get locked => scoreLocked || groupLocked;
 
@@ -224,12 +231,14 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
     final proposed = ScoreComponentsText.describe(
       review.proposedComponents,
       landings: widget.landings,
+      latePenaltyPoints: widget.latePenaltyPoints,
     );
     final current = review.currentComponents.isEmpty
         ? words.reviewNoCurrentScore
         : ScoreComponentsText.describe(
             review.currentComponents,
             landings: widget.landings,
+            latePenaltyPoints: widget.latePenaltyPoints,
           );
     final message = review.message?.trim();
     final canDecide = !_busy;

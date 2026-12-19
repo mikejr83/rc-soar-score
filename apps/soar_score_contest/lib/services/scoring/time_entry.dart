@@ -12,9 +12,16 @@ class TimeEntry {
     this.error,
   });
 
-  /// Reads [text] against [workingTimeSeconds]. A time equal to or above the
-  /// working time is rejected, so 10:00 working time allows up to 9:59.
-  factory TimeEntry.parse(String text, {required int workingTimeSeconds}) {
+  /// Reads [text]. A time equal to or above [workingTimeSeconds] is rejected,
+  /// so 10:00 working time allows up to 9:59; pass null for a discipline with
+  /// no working-time cap (ALES and Thermal score against a target time and
+  /// allow any length). [timeDecimals] is the most decimal places the time may
+  /// have, as the contest's `fractional_seconds` option allows.
+  factory TimeEntry.parse(
+    String text, {
+    int? workingTimeSeconds,
+    int timeDecimals = 3,
+  }) {
     final raw = text.trim().replaceAll(',', '.');
     if (raw.isEmpty) {
       return TimeEntry._(text: text);
@@ -52,10 +59,19 @@ class TimeEntry {
             'kept until you correct it.',
       );
     }
+    if ((fraction?.length ?? 0) > timeDecimals) {
+      return TimeEntry._(
+        text: text,
+        display: shown,
+        error:
+            'Time allows at most $timeDecimals decimal places. $raw reads '
+            'as $shown.',
+      );
+    }
     final double total =
         (minutes * 60 + secs) +
         (fraction == null ? 0.0 : double.parse('0.$fraction'));
-    if (total >= workingTimeSeconds) {
+    if (workingTimeSeconds != null && total >= workingTimeSeconds) {
       return TimeEntry._(
         text: text,
         display: shown,

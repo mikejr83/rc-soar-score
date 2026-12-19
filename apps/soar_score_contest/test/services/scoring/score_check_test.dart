@@ -35,6 +35,7 @@ void main() {
   test('a zeroed flight is not range checked', () {
     final r = runScoreCheck([
       _in('1', {'out_of_bounds': true}),
+      _in('2', {'overflight_gt_one_min': true}),
     ]);
     expect(r.isClean, isTrue);
   });

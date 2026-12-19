@@ -18,6 +18,7 @@ class SubmissionConflictsPanel extends StatelessWidget {
     required this.controller,
     required this.groupName,
     this.landings = const [],
+    this.latePenaltyPoints = 0,
   });
 
   final SubmissionReviewController controller;
@@ -27,6 +28,10 @@ class SubmissionConflictsPanel extends StatelessWidget {
 
   /// What follows "group" for a conflict's group of a round.
   final String Function(int round, int group) groupName;
+
+  /// The discipline's fixed late-landing penalty, shown in a late landing's
+  /// breakdown; 0 for the disciplines that deduct none.
+  final double latePenaltyPoints;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -104,6 +109,7 @@ class SubmissionConflictsPanel extends StatelessWidget {
     final values = ScoreComponentsText.describe(
       theirs.components ?? const {},
       landings: landings,
+      latePenaltyPoints: latePenaltyPoints,
     );
     final at = theirs.at ?? conflict.createdAt;
     final who = theirs.actorName;
@@ -133,7 +139,11 @@ class SubmissionConflictsPanel extends StatelessWidget {
                 if (yours != null)
                   Text(
                     words.submissionConflictYours(
-                      ScoreComponentsText.describe(yours, landings: landings),
+                      ScoreComponentsText.describe(
+                        yours,
+                        landings: landings,
+                        latePenaltyPoints: latePenaltyPoints,
+                      ),
                     ),
                   ),
                 Text(

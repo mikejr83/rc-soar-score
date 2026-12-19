@@ -10885,4 +10885,22 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Suggestion ignorée. Elle réapparaîtra si 48 heures supplémentaires passent sans scores.';
+
+  @override
+  String get scoreOverflight => 'Survol > 1 min';
+
+  @override
+  String get scoreOverflightNote =>
+      'Plus d\'une minute après l\'heure cible. Score : 0.';
+
+  @override
+  String get scoreFlagOverflight => 'Survol';
+
+  @override
+  String get scoreZeroWhyLateNoTime =>
+      'Un atterrissage tardif obtient un score de 0 sans heure de vol. Saisissez l\'heure, ou confirmez le zéro.';
+
+  @override
+  String get scoreZeroWhyLandingNoTime =>
+      'L\'atterrissage obtient un score de 0 sans temps de vol. Saisissez l\'heure, ou confirmez le zéro.';
 }

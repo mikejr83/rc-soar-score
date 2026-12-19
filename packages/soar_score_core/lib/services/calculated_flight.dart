@@ -14,6 +14,7 @@ class CalculatedFlight extends Equatable {
     this.flightPoints = 0,
     this.landingBonus = 0,
     this.heightPenalty = 0,
+    this.latePenalty = 0,
     this.flightPenalty = 0,
     this.lateLanding = false,
     this.zeroReasons = const [],
@@ -28,6 +29,7 @@ class CalculatedFlight extends Equatable {
         flightPoints: result.flightPoints,
         landingBonus: result.landingBonus,
         heightPenalty: result.heightPenalty,
+        latePenalty: result.latePenalty,
         flightPenalty: result.flightPenalty,
         lateLanding: result.lateLanding,
         zeroReasons: [for (final reason in result.zeroReasons) reason.code],
@@ -42,6 +44,7 @@ class CalculatedFlight extends Equatable {
         flightPoints: (json['flight_points']! as num).toDouble(),
         landingBonus: (json['landing_bonus']! as num).toDouble(),
         heightPenalty: (json['height_penalty']! as num).toDouble(),
+        latePenalty: (json['late_penalty'] as num?)?.toDouble() ?? 0,
         flightPenalty: (json['flight_penalty']! as num).toDouble(),
         lateLanding: json['late_landing']! as bool,
         zeroReasons: [
@@ -62,6 +65,9 @@ class CalculatedFlight extends Equatable {
   final double flightPoints;
   final double landingBonus;
   final double heightPenalty;
+
+  /// The fixed late landing penalty; 0 for the disciplines that have none.
+  final double latePenalty;
   final double flightPenalty;
   final bool lateLanding;
 
@@ -74,6 +80,7 @@ class CalculatedFlight extends Equatable {
     'flight_points': flightPoints,
     'landing_bonus': landingBonus,
     'height_penalty': heightPenalty,
+    'late_penalty': latePenalty,
     'flight_penalty': flightPenalty,
     'late_landing': lateLanding,
     'zero_reasons': zeroReasons,
@@ -86,6 +93,7 @@ class CalculatedFlight extends Equatable {
     flightPoints,
     landingBonus,
     heightPenalty,
+    latePenalty,
     flightPenalty,
     lateLanding,
     zeroReasons,

@@ -10849,4 +10849,22 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Suggerimento ignorato. Tornerà se altre 48 ore passano senza punteggi.';
+
+  @override
+  String get scoreOverflight => 'Overshoot > 1 min';
+
+  @override
+  String get scoreOverflightNote =>
+      'Più di un minuto oltre il tempo target. Punteggio 0.';
+
+  @override
+  String get scoreFlagOverflight => 'Overshoot';
+
+  @override
+  String get scoreZeroWhyLateNoTime =>
+      'L\'atterraggio in ritardo punteggio 0 senza un tempo di volo. Inserisci il tempo o conferma lo zero.';
+
+  @override
+  String get scoreZeroWhyLandingNoTime =>
+      'L\'atterraggio ottiene 0 senza un tempo di volo. Inserisci il tempo oppure conferma lo zero.';
 }

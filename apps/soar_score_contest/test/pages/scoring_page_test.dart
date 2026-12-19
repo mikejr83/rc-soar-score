@@ -197,7 +197,13 @@ void main() {
   testWidgets('the time field shows what it parsed and rejects 6:75', (
     tester,
   ) async {
-    await pumpScoringPage(tester, ScoringServer(), round: 1, group: 1);
+    // The contest allows one decimal place, so the typed 630.4 is legal.
+    await pumpScoringPage(
+      tester,
+      ScoringServer(discipline: {'fractional_seconds': 1}),
+      round: 1,
+      group: 1,
+    );
     await _activate(tester, 1, 1);
     await tester.enterText(_time(1, 1), '630.4');
     await tester.pump();
@@ -225,6 +231,67 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  testWidgets('an over-precise time is refused under the contest decimals', (
+    tester,
+  ) async {
+    final server = ScoringServer(
+      disciplineProfileId: SystemDisciplineProfiles.f3jId,
+      discipline: {'fractional_seconds': 1},
+    );
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _activate(tester, 1, 1);
+    await tester.enterText(_time(1, 1), '630.444');
+    await tester.pump();
+    expect(find.byKey(const ValueKey('score-time-error')), findsOneWidget);
+    expect(
+      find.textContaining('Time allows at most 1 decimal places'),
+      findsOneWidget,
+    );
+    // The refused value stays in the field and the row cannot be saved.
+    expect(tester.widget<TextField>(_time(1, 1)).controller!.text, '630.444');
+    expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNull);
+  });
+
+  testWidgets(
+    'an F3J contest without the key accepts 630.4 and refuses 630.44',
+    (tester) async {
+      final server = ScoringServer(
+        disciplineProfileId: SystemDisciplineProfiles.f3jId,
+      );
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _activate(tester, 1, 1);
+      await tester.enterText(_time(1, 1), '630.4');
+      await tester.pump();
+      expect(find.byKey(const ValueKey('score-time-error')), findsNothing);
+      expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNotNull);
+      await tester.enterText(_time(1, 1), '630.44');
+      await tester.pump();
+      expect(find.byKey(const ValueKey('score-time-error')), findsOneWidget);
+      expect(
+        find.textContaining('Time allows at most 1 decimal places'),
+        findsOneWidget,
+      );
+      expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNull);
+    },
+  );
+
+  testWidgets('an explicit F3J zero override rejects tenths', (tester) async {
+    final server = ScoringServer(
+      disciplineProfileId: SystemDisciplineProfiles.f3jId,
+      discipline: {'fractional_seconds': 0},
+    );
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _activate(tester, 1, 1);
+    await tester.enterText(_time(1, 1), '630.4');
+    await tester.pump();
+    expect(find.byKey(const ValueKey('score-time-error')), findsOneWidget);
+    expect(
+      find.textContaining('Time allows at most 0 decimal places'),
+      findsOneWidget,
+    );
+    expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNull);
   });
 
   testWidgets('saves one row with the typed components', (tester) async {
@@ -323,6 +390,128 @@ void main() {
     await tester.pumpAndSettle();
     expect(server.entries.single['components'], {'out_of_bounds': true});
   });
+
+  testWidgets('a late landing with no time prompts before saving a zero', (
+    tester,
+  ) async {
+    final server = ScoringServer(
+      disciplineProfileId: SystemDisciplineProfiles.f3jId,
+    );
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _activate(tester, 1, 1);
+    final id = scoringAssignmentId(1, 1).value;
+    await tester.tap(find.byKey(ValueKey('score-late-$id')));
+    await tester.pump();
+    expect(find.text(_l10n.scoreZeroWhyLateNoTime), findsOneWidget);
+    expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNull);
+    expect(find.text(_l10n.scoreSaveNeedsZeroConfirm), findsOneWidget);
+    // Cancel: the row reverts and nothing is saved.
+    await tester.tap(find.byKey(ValueKey('score-revert-$id')));
+    await tester.pumpAndSettle();
+    expect(server.entries, isEmpty);
+    // Confirm the zero explicitly, then save it.
+    await tester.tap(find.byKey(ValueKey('score-late-$id')));
+    await tester.pump();
+    await tester.tap(find.byKey(ValueKey('score-confirm-zero-$id')));
+    await tester.pump();
+    await tester.tap(_save(1, 1));
+    await tester.pumpAndSettle();
+    expect(server.entries.single['components'], {'late_landing': true});
+  });
+
+  testWidgets(
+    'entering a time clears the late-landing prompt and clearing it brings it back',
+    (tester) async {
+      await pumpScoringPage(
+        tester,
+        ScoringServer(disciplineProfileId: SystemDisciplineProfiles.f3jId),
+        round: 1,
+        group: 1,
+      );
+      await _activate(tester, 1, 1);
+      final id = scoringAssignmentId(1, 1).value;
+      await tester.tap(find.byKey(ValueKey('score-late-$id')));
+      await tester.pump();
+      expect(find.text(_l10n.scoreZeroWhyLateNoTime), findsOneWidget);
+      await tester.enterText(_time(1, 1), '630');
+      await tester.pump();
+      expect(find.text(_l10n.scoreZeroWhyLateNoTime), findsNothing);
+      expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNotNull);
+      await tester.enterText(_time(1, 1), '');
+      await tester.pump();
+      expect(find.text(_l10n.scoreZeroWhyLateNoTime), findsOneWidget);
+      expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNull);
+    },
+  );
+
+  testWidgets('a landing without a flight time prompts before saving a zero', (
+    tester,
+  ) async {
+    final server = ScoringServer(
+      disciplineProfileId: SystemDisciplineProfiles.f3jId,
+    );
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _activate(tester, 1, 1);
+    final id = scoringAssignmentId(1, 1).value;
+    await tester.enterText(_time(1, 1), '630');
+    await tester.pump();
+    await tester.tap(find.byKey(ValueKey('score-landing-$id-within_1m')));
+    await tester.pump();
+    // Clearing the time keeps the landing selected, but the flight would
+    // score zero without it.
+    await tester.enterText(_time(1, 1), '');
+    await tester.pump();
+    expect(find.text(_l10n.scoreZeroWhyLandingNoTime), findsOneWidget);
+    expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNull);
+    expect(find.text(_l10n.scoreSaveNeedsZeroConfirm), findsOneWidget);
+    // Cancel: the landing stays selected and nothing is saved.
+    expect(server.entries, isEmpty);
+    expect(
+      tester
+          .widget<ScoreLandingChip>(
+            find.byKey(ValueKey('score-landing-$id-within_1m')),
+          )
+          .selected,
+      isTrue,
+    );
+    // Confirm the zero explicitly, then save it.
+    await tester.tap(find.byKey(ValueKey('score-confirm-zero-$id')));
+    await tester.pump();
+    await tester.tap(_save(1, 1));
+    await tester.pumpAndSettle();
+    expect(server.entries.single['components'], {'landing': 'within_1m'});
+  });
+
+  testWidgets(
+    'a flight time entered after the landing prompt credits the landing',
+    (tester) async {
+      final server = ScoringServer(
+        disciplineProfileId: SystemDisciplineProfiles.f3jId,
+      );
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _activate(tester, 1, 1);
+      final id = scoringAssignmentId(1, 1).value;
+      await tester.enterText(_time(1, 1), '630');
+      await tester.pump();
+      await tester.tap(find.byKey(ValueKey('score-landing-$id-within_1m')));
+      await tester.pump();
+      await tester.enterText(_time(1, 1), '');
+      await tester.pump();
+      expect(find.text(_l10n.scoreZeroWhyLandingNoTime), findsOneWidget);
+      // Re-entering a valid time clears the prompt and saves the landing
+      // with the flight.
+      await tester.enterText(_time(1, 1), '630');
+      await tester.pump();
+      expect(find.text(_l10n.scoreZeroWhyLandingNoTime), findsNothing);
+      expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNotNull);
+      await tester.tap(_save(1, 1));
+      await tester.pumpAndSettle();
+      expect(server.entries.single['components'], {
+        'time_flown': 390,
+        'landing': 'within_1m',
+      });
+    },
+  );
 
   testWidgets('a saved zero leaves no Required hint on the row', (
     tester,
@@ -948,7 +1137,12 @@ void main() {
     testWidgets('the time reads as m:ss once the field is left', (
       tester,
     ) async {
-      await pumpScoringPage(tester, ScoringServer(), round: 1, group: 1);
+      await pumpScoringPage(
+        tester,
+        ScoringServer(discipline: {'fractional_seconds': 1}),
+        round: 1,
+        group: 1,
+      );
       await tester.tap(_row(1, 1));
       await tester.pumpAndSettle();
       await tester.tap(_time(1, 1));

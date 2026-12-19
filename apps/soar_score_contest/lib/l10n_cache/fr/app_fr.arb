@@ -14750,5 +14750,25 @@
   "cardsScoresNotPrintedText": "Un re-vol compte dans cette manche et il n'a pas été possible de confirmer quel vol compte (les résultats sont en cours de recalcul ou n'ont pas pu être lus). Rouvrez le rapport dans un instant ; les cartes vierges ne sont pas concernées.",
   "@cardsScoresNotPrintedText": {
     "description": "Text of the banner above Pre-fill cards when the score of a re-flown round is left blank."
+  },
+  "scoreOverflight": "Survol > 1 min",
+  "@scoreOverflight": {
+    "description": "Toggle label for an over-flight of more than one minute past the target time, which scores 0."
+  },
+  "scoreOverflightNote": "Plus d'une minute après l'heure cible. Score : 0.",
+  "@scoreOverflightNote": {
+    "description": "Note under the Over-flight toggle."
+  },
+  "scoreFlagOverflight": "Survol",
+  "@scoreFlagOverflight": {
+    "description": "Status chip of an over-flight of more than one minute."
+  },
+  "scoreZeroWhyLateNoTime": "Un atterrissage tardif obtient un score de 0 sans heure de vol. Saisissez l'heure, ou confirmez le zéro.",
+  "@scoreZeroWhyLateNoTime": {
+    "description": "Zero-confirmation note when Late landing is checked and the flight time is blank."
+  },
+  "scoreZeroWhyLandingNoTime": "L'atterrissage obtient un score de 0 sans temps de vol. Saisissez l'heure, ou confirmez le zéro.",
+  "@scoreZeroWhyLandingNoTime": {
+    "description": "Zero-confirmation note when landing points are selected and the flight time is blank."
   }
 }

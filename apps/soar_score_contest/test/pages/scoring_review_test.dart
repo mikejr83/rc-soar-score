@@ -94,6 +94,95 @@ void main() {
     expect(_key('review-reject'), findsOneWidget);
   });
 
+  testWidgets('a late landing shows the F3J penalty in both scores', (
+    tester,
+  ) async {
+    final first = scoringAssignmentId(1, 1);
+    const late = {'time_flown': 540, 'late_landing': true};
+    final server =
+        ScoringServer(disciplineProfileId: SystemDisciplineProfiles.f3jId)
+          ..seedScore(first, late)
+          ..seedReviewOverScore(first)
+          ..openReviews = [
+            DirectorReviewDto(
+              id: _id(1),
+              assignmentId: first,
+              round: 1,
+              group: 1,
+              flight: 1,
+              pilotNumber: 1,
+              requestedBy: 'pilot',
+              requestedAt: DateTime.utc(2026, 10, 17, 15, 30),
+              message: 'My timer read longer.',
+              proposedComponents: const {
+                'time_flown': 600,
+                'late_landing': true,
+              },
+              currentComponents: late,
+              scoreRevision: 1,
+              baseScoreRevision: 1,
+              stale: false,
+            ),
+          ];
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    expect(
+      tester.widget<Text>(_key('review-current')).data,
+      contains('Late landing penalty 30'),
+    );
+    expect(
+      tester.widget<Text>(_key('review-proposed')).data,
+      contains('Late landing penalty 30'),
+    );
+  });
+
+  testWidgets(
+    'a late landing the scorer zeroed shows no penalty in either score',
+    (tester) async {
+      final first = scoringAssignmentId(1, 1);
+      const noTime = {'late_landing': true};
+      const oob = {
+        'out_of_bounds': true,
+        'late_landing': true,
+        'time_flown': 599,
+      };
+      final server =
+          ScoringServer(disciplineProfileId: SystemDisciplineProfiles.f3jId)
+            ..seedScore(first, noTime)
+            ..seedReviewOverScore(first)
+            ..openReviews = [
+              DirectorReviewDto(
+                id: _id(1),
+                assignmentId: first,
+                round: 1,
+                group: 1,
+                flight: 1,
+                pilotNumber: 1,
+                requestedBy: 'pilot',
+                requestedAt: DateTime.utc(2026, 10, 17, 15, 30),
+                message: 'My timer read longer.',
+                proposedComponents: oob,
+                currentComponents: noTime,
+                scoreRevision: 1,
+                baseScoreRevision: 1,
+                stale: false,
+              ),
+            ];
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _openDialog(tester);
+
+      expect(
+        tester.widget<Text>(_key('review-current')).data,
+        isNot(contains('Late landing penalty')),
+      );
+      expect(
+        tester.widget<Text>(_key('review-proposed')).data,
+        isNot(contains('Late landing penalty')),
+      );
+    },
+  );
+
   testWidgets('approving sends the decision and says so', (tester) async {
     final server = _server();
     await pumpScoringPage(tester, server, round: 1, group: 1);

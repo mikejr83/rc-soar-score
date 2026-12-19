@@ -49,6 +49,7 @@ class ScoreRowDraft extends ChangeNotifier {
   bool motorRestart = false;
   bool outOfBounds = false;
   bool noAltitude = false;
+  bool overflight = false;
   String penaltyText = '';
   String cumulativePenaltyText = '';
 
@@ -66,6 +67,7 @@ class ScoreRowDraft extends ChangeNotifier {
     motorRestart = saved['motor_restart'] == true;
     outOfBounds = saved['out_of_bounds'] == true;
     noAltitude = saved['no_altitude_recorded'] == true;
+    overflight = saved['overflight_gt_one_min'] == true;
     final penalty = saved['flight_penalty'];
     penaltyText = penalty is num && penalty > 0 ? '${penalty.toInt()}' : '';
     final cumulative = saved['cumulative_penalty'];
@@ -84,6 +86,7 @@ class ScoreRowDraft extends ChangeNotifier {
     motorRestart,
     outOfBounds,
     noAltitude,
+    overflight,
     penaltyText,
     cumulativePenaltyText,
   ].join('\u0000');
@@ -153,10 +156,16 @@ class ScoreRowDraft extends ChangeNotifier {
 
   // Parsed values.
 
-  TimeEntry get time => TimeEntry.parse(
-    timeText,
-    workingTimeSeconds: settings.workingTimeSeconds,
-  );
+  /// The typed time. Every discipline checks the decimal places the contest
+  /// allows; F5J and F3J cap the time at the working time as well, ALES and
+  /// Thermal cap nothing.
+  TimeEntry get time => settings.capsWorkingTime
+      ? TimeEntry.parse(
+          timeText,
+          workingTimeSeconds: settings.workingTimeSeconds,
+          timeDecimals: settings.timeDecimals,
+        )
+      : TimeEntry.parse(timeText, timeDecimals: settings.timeDecimals);
 
   /// The launch height in metres, or null when empty or not a whole number.
   int? get height => int.tryParse(heightText.trim());
@@ -181,15 +190,17 @@ class ScoreRowDraft extends ChangeNotifier {
 
   // Rules.
 
-  /// Motor restart, out of bounds or no altitude recorded: the flight scores
-  /// zero and time, height and landing are not entered.
-  bool get zeroing => motorRestart || outOfBounds || noAltitude;
+  /// Motor restart, out of bounds, no altitude recorded or an over-flight of
+  /// more than a minute: the flight scores zero and time, height and landing
+  /// are not entered.
+  bool get zeroing => motorRestart || outOfBounds || noAltitude || overflight;
 
   /// Why time and height are off, or null when they can be typed.
   String? get measurementsOffReason {
     if (noAltitude) return 'Scores 0: no altitude recorded';
     if (motorRestart) return 'Scores 0: motor restart';
     if (outOfBounds) return 'Scores 0: out of bounds';
+    if (overflight) return 'Scores 0: over-flight of more than one minute';
     return null;
   }
 
@@ -208,6 +219,15 @@ class ScoreRowDraft extends ChangeNotifier {
   String? get motorRestartOffReason {
     if (noAltitude) return 'Off while no altitude is recorded';
     if (outOfBounds) return 'Off while out of bounds is on';
+    if (overflight) return 'Off while over-flight is on';
+    return null;
+  }
+
+  /// Why the over-flight status is off, or null when it can be turned on.
+  String? get overflightOffReason {
+    if (noAltitude) return 'Off while no altitude is recorded';
+    if (motorRestart) return 'Off while motor restart is on';
+    if (outOfBounds) return 'Off while out of bounds is on';
     return null;
   }
 
@@ -215,6 +235,7 @@ class ScoreRowDraft extends ChangeNotifier {
     if (noAltitude) return 'Off while no altitude is recorded';
     if (motorRestart) return 'Off while motor restart is on';
     if (lateLanding) return 'Off while late landing is on';
+    if (overflight) return 'Off while over-flight is on';
     return null;
   }
 
@@ -292,6 +313,12 @@ class ScoreRowDraft extends ChangeNotifier {
     _changed();
   }
 
+  void setOverflight(bool on) {
+    overflight = on;
+    if (on) _zeroMeasurements();
+    _changed();
+  }
+
   void confirmZero() {
     zeroConfirmed = true;
     notifyListeners();
@@ -317,8 +344,15 @@ class ScoreRowDraft extends ChangeNotifier {
       penaltyText.trim().isEmpty &&
       cumulativePenaltyText.trim().isEmpty;
 
-  /// Whether saving would record a zero that the director must acknowledge.
-  bool get needsZeroConfirmation => isBlank || zeroing;
+  /// Whether saving would record a zero that the director must acknowledge:
+  /// nothing entered, a zeroing status, a Late landing or selected landing
+  /// points without a flight time. Every duration profile scores such a
+  /// flight zero before the landing counts.
+  bool get needsZeroConfirmation =>
+      isBlank ||
+      zeroing ||
+      (lateLanding && timeText.trim().isEmpty) ||
+      (landing != null && timeText.trim().isEmpty);
 
   /// Whether time, height and landing hold something; a partly entered row.
   bool get isPartial =>
@@ -335,6 +369,8 @@ class ScoreRowDraft extends ChangeNotifier {
       out['motor_restart'] = true;
     } else if (outOfBounds) {
       out['out_of_bounds'] = true;
+    } else if (overflight) {
+      out['overflight_gt_one_min'] = true;
     } else {
       final seconds = time.seconds;
       if (seconds != null) {
@@ -368,7 +404,12 @@ class ScoreRowDraft extends ChangeNotifier {
   /// leaves those off. A score saved with both (seed data, an import) then
   /// compares equal to the untouched form instead of showing as unsaved.
   static Map<String, Object?> _asEntered(Map<String, Object?> saved) {
-    const flags = ['no_altitude_recorded', 'motor_restart', 'out_of_bounds'];
+    const flags = [
+      'no_altitude_recorded',
+      'motor_restart',
+      'out_of_bounds',
+      'overflight_gt_one_min',
+    ];
     const measured = ['time_flown', 'launch_height', 'landing', 'late_landing'];
     final zeroFlag = flags.where((f) => saved[f] == true).firstOrNull;
     final out = Map.of(saved);
@@ -495,6 +536,7 @@ class _TypedFields {
       motorRestart = d.motorRestart,
       outOfBounds = d.outOfBounds,
       noAltitude = d.noAltitude,
+      overflight = d.overflight,
       penaltyText = d.penaltyText,
       cumulativePenaltyText = d.cumulativePenaltyText,
       zeroConfirmed = d.zeroConfirmed;
@@ -507,6 +549,7 @@ class _TypedFields {
   final bool motorRestart;
   final bool outOfBounds;
   final bool noAltitude;
+  final bool overflight;
   final String penaltyText;
   final String cumulativePenaltyText;
   final bool zeroConfirmed;
@@ -520,6 +563,7 @@ class _TypedFields {
     d.motorRestart = motorRestart;
     d.outOfBounds = outOfBounds;
     d.noAltitude = noAltitude;
+    d.overflight = overflight;
     d.penaltyText = penaltyText;
     d.cumulativePenaltyText = cumulativePenaltyText;
     d.zeroConfirmed = zeroConfirmed;

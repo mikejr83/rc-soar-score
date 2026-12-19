@@ -132,6 +132,45 @@ void main() {
     expect(find.textContaining('Entered by Sam Lee · '), findsOneWidget);
   });
 
+  testWidgets('a late landing names the F3J penalty in both sides', (
+    tester,
+  ) async {
+    final first = scoringAssignmentId(1, 1);
+    const lateYours = {'time_flown': 540, 'late_landing': true};
+    const lateTheirs = {'time_flown': 500, 'late_landing': true};
+    final server =
+        ScoringServer(disciplineProfileId: SystemDisciplineProfiles.f3jId)
+          ..submissionReview = true
+          ..seedScore(first, lateYours)
+          ..submissionConflicts.add(
+            _conflict(1, yours: lateYours, theirs: lateTheirs),
+          );
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+
+    expect(find.textContaining('Late landing penalty 30'), findsNWidgets(2));
+  });
+
+  testWidgets(
+    'a late landing the scorer zeroed shows no penalty on either side',
+    (tester) async {
+      final first = scoringAssignmentId(1, 1);
+      const noTime = {'late_landing': true};
+      const oob = {
+        'out_of_bounds': true,
+        'late_landing': true,
+        'time_flown': 599,
+      };
+      final server =
+          ScoringServer(disciplineProfileId: SystemDisciplineProfiles.f3jId)
+            ..submissionReview = true
+            ..seedScore(first, noTime)
+            ..submissionConflicts.add(_conflict(1, yours: noTime, theirs: oob));
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+
+      expect(find.textContaining('Late landing penalty'), findsNothing);
+    },
+  );
+
   testWidgets('acknowledging removes the conflict, badge and panel', (
     tester,
   ) async {

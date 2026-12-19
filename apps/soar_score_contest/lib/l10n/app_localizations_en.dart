@@ -10741,4 +10741,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Suggestion dismissed. It returns if another 48 hours pass without scores.';
+
+  @override
+  String get scoreOverflight => 'Over-flight > 1 min';
+
+  @override
+  String get scoreOverflightNote =>
+      'More than a minute past the target time. Scores 0.';
+
+  @override
+  String get scoreFlagOverflight => 'Over-flight';
+
+  @override
+  String get scoreZeroWhyLateNoTime =>
+      'Late landing scores 0 without a flight time. Enter the time, or confirm the zero.';
+
+  @override
+  String get scoreZeroWhyLandingNoTime =>
+      'Landing scores 0 without a flight time. Enter the time, or confirm the zero.';
 }

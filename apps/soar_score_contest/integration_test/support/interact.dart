@@ -80,6 +80,11 @@ Future<void> scrollListTo(WidgetTester tester, Finder row) async {
         matching: find.byType(Scrollable),
       )
       .first;
+  // scrollUntilVisible only swipes toward the end of the list, so a row an
+  // earlier search left above the viewport would never come back into view.
+  // Jump to the top first; a downward scroll then reaches every row.
+  tester.state<ScrollableState>(list).position.jumpTo(0.0);
+  await tester.pump();
   await tester.scrollUntilVisible(row, 200, scrollable: list, maxScrolls: 60);
 }
 

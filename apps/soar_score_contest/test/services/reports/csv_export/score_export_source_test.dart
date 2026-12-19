@@ -382,4 +382,70 @@ void main() {
       );
     });
   });
+
+  group('server order', () {
+    test('standings and flights returned in a different order still match '
+        'each pilot by participation id', () {
+      final shuffled = StandingsFixture();
+      // The service answers with the standings in the reverse of the stored
+      // rank order, each round's flights reversed, and the rounds themselves
+      // the other way round.
+      final asOf2 = shuffled.standings[2]!;
+      shuffled.standings[2] = ContestResults(
+        asOfRound: asOf2.asOfRound,
+        isStale: asOf2.isStale,
+        standings: asOf2.standings.reversed.toList(),
+        teams: asOf2.teams,
+      );
+      final rounds = [
+        for (final round in shuffled.roundResults.values)
+          RoundResults(
+            ordinal: round.ordinal,
+            flights: round.flights.reversed.toList(),
+          ),
+      ];
+      final source = ScoreExportSource.of(
+        ReportData(
+          contest: matrixContest(),
+          configuration: matrixConfiguration(),
+          participations: matrixParticipations(numbered: true),
+          participants: matrixProfiles(),
+          teams: matrixTeams(),
+          teamMemberships: matrixMemberships(),
+          scores: shuffled.scores,
+          results: shuffled.standings[2],
+          roundResults: rounds.reversed.toList(),
+        ),
+        allOptions(),
+      );
+      final natural = ScoreExportSource.of(
+        reportOf(StandingsFixture()),
+        allOptions(),
+      );
+      // Every pilot's row carries its own standing and round cells however
+      // the server ordered them: identity is matched by participation id,
+      // never by list position.
+      expect(source.standings, hasLength(natural.standings.length));
+      for (final row in source.standings) {
+        final twin = natural.standings.singleWhere(
+          (r) => r.pilot.participationId == row.pilot.participationId,
+        );
+        expect(row.place, twin.place);
+        expect(row.total, twin.total);
+        expect(row.raw, twin.raw);
+        expect(row.penalty, twin.penalty);
+        for (final round in [1, 2]) {
+          expect(row.cells[round]!.score, twin.cells[round]!.score);
+          expect(row.cells[round]!.dropped, twin.cells[round]!.dropped);
+          expect(row.cells[round]!.retired, twin.cells[round]!.retired);
+        }
+      }
+      // The flight view is ordered by the export itself, not by the order
+      // the server returned the flights in.
+      expect(
+        [for (final f in source.flights) '${f.pilot.listName}${f.round}'],
+        [for (final f in natural.flights) '${f.pilot.listName}${f.round}'],
+      );
+    });
+  });
 }

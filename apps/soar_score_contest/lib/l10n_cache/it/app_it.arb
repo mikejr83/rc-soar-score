@@ -14750,5 +14750,25 @@
   "cardsScoresNotPrintedText": "Lì conta un re-volo e non è stato possibile confermare quale volo conta (i risultati sono in corso di ricalcolo o non è stato possibile leggerli). Riapri il report tra poco; le schede vuote non sono interessate.",
   "@cardsScoresNotPrintedText": {
     "description": "Text of the banner above Pre-fill cards when the score of a re-flown round is left blank."
+  },
+  "scoreOverflight": "Overshoot > 1 min",
+  "@scoreOverflight": {
+    "description": "Toggle label for an over-flight of more than one minute past the target time, which scores 0."
+  },
+  "scoreOverflightNote": "Più di un minuto oltre il tempo target. Punteggio 0.",
+  "@scoreOverflightNote": {
+    "description": "Note under the Over-flight toggle."
+  },
+  "scoreFlagOverflight": "Overshoot",
+  "@scoreFlagOverflight": {
+    "description": "Status chip of an over-flight of more than one minute."
+  },
+  "scoreZeroWhyLateNoTime": "L'atterraggio in ritardo punteggio 0 senza un tempo di volo. Inserisci il tempo o conferma lo zero.",
+  "@scoreZeroWhyLateNoTime": {
+    "description": "Zero-confirmation note when Late landing is checked and the flight time is blank."
+  },
+  "scoreZeroWhyLandingNoTime": "L'atterraggio ottiene 0 senza un tempo di volo. Inserisci il tempo oppure conferma lo zero.",
+  "@scoreZeroWhyLandingNoTime": {
+    "description": "Zero-confirmation note when landing points are selected and the flight time is blank."
   }
 }

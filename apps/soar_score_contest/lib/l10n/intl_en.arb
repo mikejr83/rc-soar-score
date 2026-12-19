@@ -15843,5 +15843,25 @@
   "workspaceSectionNextStep": "Next step",
   "workspaceSectionProgress": "Round progress",
   "workspaceStatusTitle": "Status",
-  "workspaceSuggestionDismissed": "Suggestion dismissed. It returns if another 48 hours pass without scores."
+  "workspaceSuggestionDismissed": "Suggestion dismissed. It returns if another 48 hours pass without scores.",
+  "scoreOverflight": "Over-flight > 1 min",
+  "@scoreOverflight": {
+    "description": "Toggle label for an over-flight of more than one minute past the target time, which scores 0."
+  },
+  "scoreOverflightNote": "More than a minute past the target time. Scores 0.",
+  "@scoreOverflightNote": {
+    "description": "Note under the Over-flight toggle."
+  },
+  "scoreFlagOverflight": "Over-flight",
+  "@scoreFlagOverflight": {
+    "description": "Status chip of an over-flight of more than one minute."
+  },
+  "@scoreZeroWhyLateNoTime": {
+    "description": "Zero-confirmation note when Late landing is checked and the flight time is blank."
+  },
+  "scoreZeroWhyLateNoTime": "Late landing scores 0 without a flight time. Enter the time, or confirm the zero.",
+  "@scoreZeroWhyLandingNoTime": {
+    "description": "Zero-confirmation note when landing points are selected and the flight time is blank."
+  },
+  "scoreZeroWhyLandingNoTime": "Landing scores 0 without a flight time. Enter the time, or confirm the zero."
 }

@@ -63,6 +63,36 @@ void main() {
     });
   });
 
+  group('decimal places', () {
+    test('the default allows three', () {
+      expect(TimeEntry.parse('630.444').isValid, isTrue);
+      expect(TimeEntry.parse('630.4444').error, isNotNull);
+    });
+
+    test('a contest allowing fewer rejects the extra places', () {
+      final t = TimeEntry.parse('630.44', timeDecimals: 1);
+      expect(t.seconds, isNull);
+      expect(t.display, '6:30.44');
+      expect(t.error, contains('at most 1 decimal places'));
+    });
+
+    test('whole numbers pass any limit', () {
+      expect(TimeEntry.parse('630', timeDecimals: 0).seconds, 390);
+    });
+  });
+
+  group('target time without a working-time cap', () {
+    test('any length is allowed', () {
+      final t = TimeEntry.parse('1000', workingTimeSeconds: null);
+      expect(t.seconds, 600);
+      expect(t.error, isNull);
+    });
+
+    test('the cap still applies when a working time is given', () {
+      expect(TimeEntry.parse('1000', workingTimeSeconds: 600).error, isNotNull);
+    });
+  });
+
   test('clock formats seconds', () {
     expect(TimeEntry.clock(540), '9:00');
     expect(TimeEntry.clock(395.4), '6:35.4');

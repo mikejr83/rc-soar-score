@@ -2,8 +2,11 @@ import '../../enums/discipline_type.dart';
 import '../../enums/flight_outcome.dart';
 import '../../enums/score_field_kind.dart';
 import '../../enums/score_field_type.dart';
+import '../group/group_score_options.dart';
+import '../group/pilot_round.dart';
+import '../profile/duration_scoring_profile.dart';
 import '../profile/scoring_field_definition.dart';
-import '../profile/scoring_profile.dart';
+import '../recalculation/calculation_version.dart';
 import 'f3j_flight_result.dart';
 import 'f3j_options.dart';
 import 'f3j_zero_reason.dart';
@@ -12,7 +15,7 @@ import 'f3j_zero_reason.dart';
 ///
 /// Field keys and option keys follow
 /// `plan/data-model/examples/disciplines/f3j.md`.
-class F3jProfile extends ScoringProfile {
+class F3jProfile extends DurationScoringProfile {
   /// Creates the official F3J profile.
   F3jProfile();
 
@@ -39,8 +42,8 @@ class F3jProfile extends ScoringProfile {
     'decimal_places': 1,
   };
 
-  /// The score fields for an F3J flight: time flown in seconds and a whole-point
-  /// flight penalty.
+  /// The score fields for an F3J flight: time flown in seconds and
+  /// whole-point flight and cumulative penalties.
   @override
   final List<ScoringFieldDefinition> fields = List.unmodifiable([
     ScoringFieldDefinition(
@@ -77,12 +80,26 @@ class F3jProfile extends ScoringProfile {
       min: 0,
     ),
     ScoringFieldDefinition(
+      id: 'cumulative_penalty',
+      label: 'Cumulative Penalty',
+      type: ScoreFieldType.int,
+      min: 0,
+    ),
+    ScoringFieldDefinition(
       id: 'raw_score',
       label: 'Raw Score',
       type: ScoreFieldType.float,
       kind: ScoreFieldKind.derived,
     ),
   ]);
+
+  /// Whether a late landing takes the [latePenaltyPoints] deduction: the
+  /// scorer returns zero before applying it for an out-of-bounds flight or a
+  /// missing time, so breakdowns must skip the deduction for those too.
+  static bool appliesLatePenalty(Map<String, Object?> components) =>
+      components['late_landing'] == true &&
+      components['out_of_bounds'] != true &&
+      components['time_flown'] is num;
 
   /// Calculates one flight.
   ///
@@ -95,6 +112,7 @@ class F3jProfile extends ScoringProfile {
   /// bonus and takes the fixed 30 point penalty. A blank score is an ordinary
   /// zero with no reason. Anything invalid throws `ScoringValidationError`
   /// and nothing is repaired.
+  @override
   F3jFlightResult calculate(
     Map<String, Object?> components, {
     Map<String, Object?>? overrides,
@@ -124,7 +142,7 @@ class F3jProfile extends ScoringProfile {
       );
     }
 
-    final late = components['late_landing'] == true;
+    final late = appliesLatePenalty(components);
     return F3jFlightResult(
       outcome: FlightOutcome.scored,
       lateLanding: late,
@@ -138,4 +156,28 @@ class F3jProfile extends ScoringProfile {
   /// The parsed options of a contest's [overrides] over the defaults.
   F3jOptions options([Map<String, Object?>? overrides]) =>
       F3jOptions.fromMap(resolveOptions(overrides));
+
+  @override
+  PilotRound toPilotRound(
+    DurationFlightResult result,
+    String pilotId, {
+    bool retired = false,
+  }) => (result as F3jFlightResult).toPilotRound(pilotId, retired: retired);
+
+  @override
+  GroupScoreOptions groupScoreOptions(Map<String, Object?> options) =>
+      this.options(options).groupScore;
+
+  @override
+  String get calculationVersion => f3jCalculationVersion;
+
+  @override
+  EntryFormHints entryFormHints(Map<String, Object?> overrides) {
+    final options = this.options(overrides);
+    return EntryFormHints(
+      // F3J has no motor-restart concept, so the form never offers it.
+      motorRestartAllowed: false,
+      timeDecimals: options.duration.timeDecimals,
+    );
+  }
 }

@@ -21,6 +21,7 @@ class ScoreHistoryDialog extends StatelessWidget {
     required this.landings,
     required this.zoneId,
     this.byPilot = false,
+    this.latePenaltyPoints = 0,
   });
 
   final String title;
@@ -30,6 +31,10 @@ class ScoreHistoryDialog extends StatelessWidget {
 
   /// Names the pilot over each list: the group view.
   final bool byPilot;
+
+  /// The discipline's fixed late-landing penalty, shown in a late landing's
+  /// breakdown; 0 for the disciplines that deduct none.
+  final double latePenaltyPoints;
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +82,7 @@ class ScoreHistoryDialog extends StatelessWidget {
                       entry: entry,
                       landings: landings,
                       zoneId: zoneId,
+                      latePenaltyPoints: latePenaltyPoints,
                     ),
                 ],
                 Padding(
@@ -107,11 +113,13 @@ class _EntryTile extends StatelessWidget {
     required this.entry,
     required this.landings,
     required this.zoneId,
+    this.latePenaltyPoints = 0,
   });
 
   final ScoreHistoryEntry entry;
   final List<LandingResult> landings;
   final String zoneId;
+  final double latePenaltyPoints;
 
   @override
   Widget build(BuildContext context) {
@@ -196,6 +204,7 @@ class _EntryTile extends StatelessWidget {
               ScoreComponentsText.describe(
                 entry.components,
                 landings: landings,
+                latePenaltyPoints: latePenaltyPoints,
               ),
             ),
             if (entry.reason != null)

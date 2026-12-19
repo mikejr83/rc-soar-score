@@ -62,6 +62,19 @@ void main() {
       expect(round.deductions, 30);
       expect(round.rawScore, 470);
     });
+
+    test(
+      'a late landing without a time is an ordinary zero with no penalty',
+      () {
+        final result = flight({'late_landing': true});
+
+        expect(result.outcome, FlightOutcome.zero);
+        expect(result.zeroReasons, isEmpty);
+        expect(result.latePenalty, 0);
+        expect(result.lateLanding, isFalse);
+        expect(result.rawScore, 0);
+      },
+    );
   });
 
   group('forced zeros', () {
