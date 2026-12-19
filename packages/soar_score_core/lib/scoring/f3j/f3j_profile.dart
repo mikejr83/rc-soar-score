@@ -93,6 +93,14 @@ class F3jProfile extends DurationScoringProfile {
     ),
   ]);
 
+  /// Whether a late landing takes the [latePenaltyPoints] deduction: the
+  /// scorer returns zero before applying it for an out-of-bounds flight or a
+  /// missing time, so breakdowns must skip the deduction for those too.
+  static bool appliesLatePenalty(Map<String, Object?> components) =>
+      components['late_landing'] == true &&
+      components['out_of_bounds'] != true &&
+      components['time_flown'] is num;
+
   /// Calculates one flight.
   ///
   /// [overrides] are the contest's option overrides over the official
@@ -134,7 +142,7 @@ class F3jProfile extends DurationScoringProfile {
       );
     }
 
-    final late = components['late_landing'] == true;
+    final late = appliesLatePenalty(components);
     return F3jFlightResult(
       outcome: FlightOutcome.scored,
       lateLanding: late,
