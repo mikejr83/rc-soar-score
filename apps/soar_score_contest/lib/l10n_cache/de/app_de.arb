@@ -14370,11 +14370,11 @@
   "@reviewLockedNote": {
     "description": "Note in the review dialog when the score has its own lock and the request is current: Approve is off until the score is unlocked from its row menu; Reject still works."
   },
-  "reviewLockedNoteBoth": "Diese Wertung und ihre Gruppe oder Runde sind gesperrt. Um den Antrag zu genehmigen, wähle im Zeilenmenü „Punktwert entsperren“ und im Menü „Weitere Gruppenaktionen“ „Gruppe entsperren“ oder „Runde entsperren“, genehmige und sperre sie danach wieder. Den Antrag ablehnen kannst du weiterhin.",
+  "reviewLockedNoteBoth": "Diese Wertung und ihre Gruppe oder Runde sind gesperrt. Um den Antrag zu genehmigen, hebe jede geltende Sperre auf: „Punktwert entsperren“ im Zeilenmenü sowie „Gruppe entsperren“ und „Runde entsperren“ im Menü „Weitere Gruppenaktionen“. Genehmige dann und stelle jede Sperre wieder her. Den Antrag ablehnen kannst du weiterhin.",
   "@reviewLockedNoteBoth": {
     "description": "Note in the review dialog when the score has its own lock and a group or round lock covers it, and the request is current: Approve is off until both are cleared; Reject still works."
   },
-  "reviewLockedNoteGroup": "Diese Wertung liegt in einer gesperrten Gruppe oder Runde. Um den Antrag zu genehmigen, wähle im Menü „Weitere Gruppenaktionen“ „Gruppe entsperren“ oder „Runde entsperren“, genehmige und sperre sie danach wieder. Den Antrag ablehnen kannst du weiterhin.",
+  "reviewLockedNoteGroup": "Diese Wertung liegt in einer gesperrten Gruppe oder Runde. Um den Antrag zu genehmigen, hebe im Menü „Weitere Gruppenaktionen“ mit „Gruppe entsperren“ und „Runde entsperren“ jede geltende Sperre auf, genehmige und stelle danach jede Sperre wieder her. Den Antrag ablehnen kannst du weiterhin.",
   "@reviewLockedNoteGroup": {
     "description": "Note in the review dialog when only a group or round lock covers the score and the request is current: Approve is off until that lock is cleared from the More group actions menu; Reject still works."
   },

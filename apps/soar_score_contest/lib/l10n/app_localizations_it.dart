@@ -6483,11 +6483,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reviewLockedNoteBoth =>
-      'Questo punteggio e il suo gruppo o la manche sono bloccati. Per approvare la richiesta, scegli «Sblocca punteggio» nel menu della sua riga e «Sblocca gruppo» o «Sblocca manche» nel menu «Altre azioni gruppo», approva e poi bloccali di nuovo. Puoi comunque respingere la richiesta.';
+      'Questo punteggio e il suo gruppo o la manche sono bloccati. Per approvare la richiesta, rimuovi ogni blocco applicabile: «Sblocca punteggio» nel menu della sua riga, e «Sblocca gruppo» e «Sblocca manche» nel menu «Altre azioni gruppo». Approva e ripristina ogni blocco. Puoi comunque respingere la richiesta.';
 
   @override
   String get reviewLockedNoteGroup =>
-      'Questo punteggio si trova in un gruppo o in una manche bloccati. Per approvare la richiesta, scegli «Sblocca gruppo» o «Sblocca manche» nel menu «Altre azioni gruppo», approva e poi bloccalo di nuovo. Puoi comunque respingere la richiesta.';
+      'Questo punteggio si trova in un gruppo o in una manche bloccati. Per approvare la richiesta, rimuovi ogni blocco applicabile con «Sblocca gruppo» e «Sblocca manche» nel menu «Altre azioni gruppo», approva e ripristina ogni blocco. Puoi comunque respingere la richiesta.';
 
   @override
   String get reviewLockedNoteStale =>

@@ -6504,11 +6504,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reviewLockedNoteBoth =>
-      'Diese Wertung und ihre Gruppe oder Runde sind gesperrt. Um den Antrag zu genehmigen, wähle im Zeilenmenü „Punktwert entsperren“ und im Menü „Weitere Gruppenaktionen“ „Gruppe entsperren“ oder „Runde entsperren“, genehmige und sperre sie danach wieder. Den Antrag ablehnen kannst du weiterhin.';
+      'Diese Wertung und ihre Gruppe oder Runde sind gesperrt. Um den Antrag zu genehmigen, hebe jede geltende Sperre auf: „Punktwert entsperren“ im Zeilenmenü sowie „Gruppe entsperren“ und „Runde entsperren“ im Menü „Weitere Gruppenaktionen“. Genehmige dann und stelle jede Sperre wieder her. Den Antrag ablehnen kannst du weiterhin.';
 
   @override
   String get reviewLockedNoteGroup =>
-      'Diese Wertung liegt in einer gesperrten Gruppe oder Runde. Um den Antrag zu genehmigen, wähle im Menü „Weitere Gruppenaktionen“ „Gruppe entsperren“ oder „Runde entsperren“, genehmige und sperre sie danach wieder. Den Antrag ablehnen kannst du weiterhin.';
+      'Diese Wertung liegt in einer gesperrten Gruppe oder Runde. Um den Antrag zu genehmigen, hebe im Menü „Weitere Gruppenaktionen“ mit „Gruppe entsperren“ und „Runde entsperren“ jede geltende Sperre auf, genehmige und stelle danach jede Sperre wieder her. Den Antrag ablehnen kannst du weiterhin.';
 
   @override
   String get reviewLockedNoteStale =>

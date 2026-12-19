@@ -6503,11 +6503,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reviewLockedNoteBoth =>
-      'Ce score et son groupe ou sa manche sont verrouillés. Pour approuver cette demande, choisissez « Déverrouiller le score » dans le menu de sa ligne et « Déverrouiller le groupe » ou « Déverrouiller la manche » dans le menu « Plus d\'actions de groupe », approuvez-la, puis verrouillez-les de nouveau. Vous pouvez toujours rejeter la demande.';
+      'Ce score et son groupe ou sa manche sont verrouillés. Pour approuver cette demande, levez tous les verrous applicables : « Déverrouiller le score » dans le menu de sa ligne, et « Déverrouiller le groupe » et « Déverrouiller la manche » dans le menu « Plus d\'actions de groupe ». Approuvez, puis rétablissez chaque verrou. Vous pouvez toujours rejeter la demande.';
 
   @override
   String get reviewLockedNoteGroup =>
-      'Ce score se trouve dans un groupe ou une manche verrouillés. Pour approuver cette demande, choisissez « Déverrouiller le groupe » ou « Déverrouiller la manche » dans le menu « Plus d\'actions de groupe », approuvez-la, puis verrouillez-le de nouveau. Vous pouvez toujours rejeter la demande.';
+      'Ce score se trouve dans un groupe ou une manche verrouillés. Pour approuver cette demande, levez tous les verrous applicables avec « Déverrouiller le groupe » et « Déverrouiller la manche » dans le menu « Plus d\'actions de groupe », approuvez-la, puis rétablissez chaque verrou. Vous pouvez toujours rejeter la demande.';
 
   @override
   String get reviewLockedNoteStale =>

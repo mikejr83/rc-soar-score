@@ -14370,11 +14370,11 @@
   "@reviewLockedNote": {
     "description": "Note in the review dialog when the score has its own lock and the request is current: Approve is off until the score is unlocked from its row menu; Reject still works."
   },
-  "reviewLockedNoteBoth": "Questo punteggio e il suo gruppo o la manche sono bloccati. Per approvare la richiesta, scegli «Sblocca punteggio» nel menu della sua riga e «Sblocca gruppo» o «Sblocca manche» nel menu «Altre azioni gruppo», approva e poi bloccali di nuovo. Puoi comunque respingere la richiesta.",
+  "reviewLockedNoteBoth": "Questo punteggio e il suo gruppo o la manche sono bloccati. Per approvare la richiesta, rimuovi ogni blocco applicabile: «Sblocca punteggio» nel menu della sua riga, e «Sblocca gruppo» e «Sblocca manche» nel menu «Altre azioni gruppo». Approva e ripristina ogni blocco. Puoi comunque respingere la richiesta.",
   "@reviewLockedNoteBoth": {
     "description": "Note in the review dialog when the score has its own lock and a group or round lock covers it, and the request is current: Approve is off until both are cleared; Reject still works."
   },
-  "reviewLockedNoteGroup": "Questo punteggio si trova in un gruppo o in una manche bloccati. Per approvare la richiesta, scegli «Sblocca gruppo» o «Sblocca manche» nel menu «Altre azioni gruppo», approva e poi bloccalo di nuovo. Puoi comunque respingere la richiesta.",
+  "reviewLockedNoteGroup": "Questo punteggio si trova in un gruppo o in una manche bloccati. Per approvare la richiesta, rimuovi ogni blocco applicabile con «Sblocca gruppo» e «Sblocca manche» nel menu «Altre azioni gruppo», approva e ripristina ogni blocco. Puoi comunque respingere la richiesta.",
   "@reviewLockedNoteGroup": {
     "description": "Note in the review dialog when only a group or round lock covers the score and the request is current: Approve is off until that lock is cleared from the More group actions menu; Reject still works."
   },

@@ -9367,13 +9367,13 @@ abstract class AppLocalizations {
   /// Note in the review dialog when the score has its own lock and a group or round lock covers it, and the request is current: Approve is off until both are cleared; Reject still works.
   ///
   /// In en, this message translates to:
-  /// **'This score and its group or round are locked. To approve this request, choose Unlock score in its row menu and Unlock group or Unlock round in the More group actions menu, approve, then lock them again. You can still reject the request.'**
+  /// **'This score and its group or round are locked. To approve this request, clear every lock that applies: Unlock score in its row menu, and Unlock group and Unlock round in the More group actions menu. Approve, then restore each lock. You can still reject the request.'**
   String get reviewLockedNoteBoth;
 
   /// Note in the review dialog when only a group or round lock covers the score and the request is current: Approve is off until that lock is cleared from the More group actions menu; Reject still works.
   ///
   /// In en, this message translates to:
-  /// **'This score is in a locked group or round. To approve this request, choose Unlock group or Unlock round in the More group actions menu, approve, then lock it again. You can still reject the request.'**
+  /// **'This score is in a locked group or round. To approve this request, clear every lock that applies with Unlock group and Unlock round in the More group actions menu, approve, then restore each lock. You can still reject the request.'**
   String get reviewLockedNoteGroup;
 
   /// Note in the review dialog when the score is locked and the request is stale: only Close request is offered, and it works while locked.
