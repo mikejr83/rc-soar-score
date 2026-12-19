@@ -1272,9 +1272,17 @@ class $LandingTablesTable extends LandingTables
 class LandingTableData extends DataClass
     implements Insertable<LandingTableData> {
   final String id;
+
+  /// The account that owns the table, or null for a built-in one.
   final String? ownerAccountId;
+
+  /// The table's name.
   final String name;
+
+  /// The unit the table's inputs are in, e.g. meters.
   final String inputUnit;
+
+  /// The UTC instant the table was created.
   final String createdAt;
   const LandingTableData({
     required this.id,
@@ -1685,9 +1693,17 @@ class LandingResultData extends DataClass
     implements Insertable<LandingResultData> {
   final String id;
   final String landingTableId;
+
+  /// The landing key, e.g. the distance band or landing type.
   final String entryKey;
+
+  /// The text shown for the entry.
   final String displayValue;
+
+  /// The points the landing is worth.
   final int pointValue;
+
+  /// The entry's position in the table, from 1.
   final int ordinalPosition;
   const LandingResultData({
     required this.id,
@@ -2308,18 +2324,44 @@ class $DisciplineProfilesTable extends DisciplineProfiles
 class DisciplineProfileData extends DataClass
     implements Insertable<DisciplineProfileData> {
   final String id;
+
+  /// The discipline, e.g. `F5J`, `F3J`, `ALES`, or `ThermalDuration`.
   final String type;
+
+  /// The profile version, from 1.
   final int version;
+
+  /// The profile's display name.
   final String name;
+
+  /// The profile's description, when set.
   final String? description;
+
+  /// The profile's category.
   final String category;
+
+  /// The landing table used by default, or null.
   final String? defaultLandingTableId;
+
+  /// The default contest options as JSON, when set.
   final String? defaultOptions;
+
+  /// The profile's status, e.g. active or superseded.
   final String status;
+
+  /// The profile that replaced this one, or null.
   final String? supersededBy;
+
+  /// The account that created the profile.
   final String createdBy;
+
+  /// The UTC instant the profile was created.
   final String createdAt;
+
+  /// The account that last updated the profile, or null.
   final String? updatedBy;
+
+  /// The UTC instant the profile was last updated, or null.
   final String? updatedAt;
   const DisciplineProfileData({
     required this.id,
@@ -3138,16 +3180,38 @@ class DisciplineConfigFieldData extends DataClass
     implements Insertable<DisciplineConfigFieldData> {
   final String id;
   final String disciplineProfileId;
+
+  /// The field's stable key within the profile.
   final String fieldKey;
+
+  /// The kind of configuration field.
   final String fieldType;
+
+  /// The field's display name.
   final String name;
+
+  /// The field's description, when set.
   final String? description;
+
+  /// The field's unit, e.g. meters or seconds.
   final String? unit;
+
+  /// Whether the field must be provided.
   final bool required;
+
+  /// The field's default value as JSON, when set.
   final String? defaultValue;
+
+  /// The choices the field offers, as JSON.
   final String? options;
+
+  /// The field's validation rules as JSON, when set.
   final String? validation;
+
+  /// The field's order in the list.
   final int displayOrder;
+
+  /// The UTC instant the field was created.
   final String createdAt;
   const DisciplineConfigFieldData({
     required this.id,
@@ -4038,20 +4102,50 @@ class DisciplineScoreFieldData extends DataClass
     implements Insertable<DisciplineScoreFieldData> {
   final String id;
   final String disciplineProfileId;
+
+  /// The field's stable key within the profile.
   final String fieldKey;
+
+  /// The kind of score field.
   final String fieldType;
+
+  /// The field's display name.
   final String name;
+
+  /// The field's description, when set.
   final String? description;
+
+  /// The field's kind, e.g. a measured value or a choice.
   final String fieldKind;
+
+  /// The field's unit, e.g. meters or seconds.
   final String? unit;
+
+  /// The field's decimal places, when it has some.
   final int? precision;
+
+  /// Whether the field must be provided.
   final bool required;
+
+  /// The field's default value as JSON, when set.
   final String? defaultValue;
+
+  /// The choices the field offers, as JSON.
   final String? options;
+
+  /// The field's validation rules as JSON, when set.
   final String? validation;
+
+  /// The field's order in the list.
   final int displayOrder;
+
+  /// Whether the field records a zero reason.
   final bool isZeroReason;
+
+  /// The zero reason the field maps to, when it is one.
   final String? zeroReasonCode;
+
+  /// The UTC instant the field was created.
   final String createdAt;
   const DisciplineScoreFieldData({
     required this.id,
@@ -4850,12 +4944,26 @@ class DisciplineValidationData extends DataClass
     implements Insertable<DisciplineValidationData> {
   final String id;
   final String disciplineProfileId;
+
+  /// The fields the validation spans, as JSON.
   final String fieldKeys;
+
+  /// The kind of constraint.
   final String constraintType;
+
+  /// The validation's description, when set.
   final String? description;
+
+  /// The rounds or states the validation applies to, as JSON.
   final String? appliesTo;
+
+  /// The message shown when it fails, when set.
   final String? message;
+
+  /// The validation's order in the list.
   final int displayOrder;
+
+  /// The UTC instant the validation was created.
   final String createdAt;
   const DisciplineValidationData({
     required this.id,
@@ -5529,15 +5637,35 @@ class DisciplineFormulaData extends DataClass
     implements Insertable<DisciplineFormulaData> {
   final String id;
   final String disciplineProfileId;
+
+  /// The formula's stable key within the profile.
   final String formulaKey;
+
+  /// The formula's description, when set.
   final String? description;
+
+  /// The human-readable formula.
   final String formulaText;
+
+  /// The kind of formula.
   final String formulaType;
+
+  /// The fields the formula reads, as JSON.
   final String inputs;
+
+  /// The fields the formula writes, as JSON.
   final String? outputs;
+
+  /// The formulas this one depends on, as JSON.
   final String dependsOn;
+
+  /// Whether the formula is the discipline's main score.
   final bool isPrimary;
+
+  /// The formula's order in the list.
   final int displayOrder;
+
+  /// The UTC instant the formula was created.
   final String createdAt;
   const DisciplineFormulaData({
     required this.id,
@@ -6324,17 +6452,41 @@ class DisciplineRuleData extends DataClass
     implements Insertable<DisciplineRuleData> {
   final String id;
   final String disciplineProfileId;
+
+  /// The rule's stable key within the profile.
   final String ruleKey;
+
+  /// The kind of rule.
   final String ruleType;
+
+  /// When the rule applies, as JSON.
   final String? condition;
+
+  /// What the rule does, as JSON.
   final String? effect;
+
+  /// The fields the rule applies to, as JSON.
   final String? appliesTo;
+
+  /// The rules this one depends on, as JSON.
   final String dependsOn;
+
+  /// The rule's display name, when set.
   final String? displayName;
+
+  /// The rule's description, when set.
   final String? description;
+
+  /// Whether the rule automatically zeroes the score.
   final bool autoScoreZero;
+
+  /// The fields the rule affects, as JSON.
   final String affectsOtherFields;
+
+  /// The rule's order in the list.
   final int displayOrder;
+
+  /// The UTC instant the rule was created.
   final String createdAt;
   const DisciplineRuleData({
     required this.id,
@@ -7079,13 +7231,29 @@ class $ContestConfigurationPresetsTable extends ContestConfigurationPresets
 class ContestConfigurationPresetData extends DataClass
     implements Insertable<ContestConfigurationPresetData> {
   final String id;
+
+  /// The account that owns the preset.
   final String ownerAccountId;
+
+  /// The discipline profile the preset uses.
   final String disciplineProfileId;
+
+  /// The preset's name.
   final String name;
+
+  /// The preset's description, when set.
   final String? description;
+
+  /// The preset's settings as JSON.
   final String config;
+
+  /// The landing table the preset uses, or null.
   final String? landingTableId;
+
+  /// The UTC instant the preset was created.
   final String createdAt;
+
+  /// The UTC instant the preset was last updated.
   final String updatedAt;
   final int revision;
   const ContestConfigurationPresetData({
@@ -7737,13 +7905,29 @@ class ContestConfigurationRevisionData extends DataClass
     implements Insertable<ContestConfigurationRevisionData> {
   final String id;
   final String contestId;
+
+  /// The configuration revision number, from 1.
   final int revisionNumber;
+
+  /// The discipline profile the configuration uses.
   final String disciplineProfileId;
+
+  /// The preset the configuration came from, or null.
   final String? sourcePresetId;
+
+  /// The configuration settings as JSON.
   final String config;
+
+  /// The landing table the configuration uses, or null.
   final String? landingTableId;
+
+  /// The account that created the revision.
   final String createdBy;
+
+  /// Notes on the change, when set.
   final String? notes;
+
+  /// The UTC instant the revision was created.
   final String createdAt;
   const ContestConfigurationRevisionData({
     required this.id,
@@ -8453,17 +8637,41 @@ class $ParticipantProfilesTable extends ParticipantProfiles
 class ParticipantProfileData extends DataClass
     implements Insertable<ParticipantProfileData> {
   final String id;
+
+  /// The account that owns the profile.
   final String ownerAccountId;
+
+  /// The pilot's first name.
   final String firstName;
+
+  /// The pilot's last name.
   final String lastName;
+
+  /// The pilot's club, when set.
   final String? club;
+
+  /// The pilot's FAI number, when set.
   final String? faiNumber;
+
+  /// The pilot's national organization id, when set.
   final String? nationalOrgId;
+
+  /// The pilot's city, when set.
   final String? city;
+
+  /// The pilot's state or region, when set.
   final String? state;
+
+  /// The pilot's country, when set.
   final String? country;
+
+  /// The pilot's email, when set.
   final String? email;
+
+  /// The UTC instant the profile was created.
   final String createdAt;
+
+  /// The UTC instant the profile was last updated.
   final String updatedAt;
   final int revision;
   const ParticipantProfileData({
@@ -9083,9 +9291,17 @@ class $RolesTable extends Roles with TableInfo<$RolesTable, RoleData> {
 
 class RoleData extends DataClass implements Insertable<RoleData> {
   final String id;
+
+  /// The account that owns the role, or null for a built-in one.
   final String? ownerAccountId;
+
+  /// The role's display name.
   final String displayName;
+
+  /// The role's type.
   final String type;
+
+  /// The UTC instant the role was archived, or null.
   final String? archivedAt;
   final int revision;
   const RoleData({
@@ -9653,13 +9869,29 @@ class ContestParticipationData extends DataClass
     implements Insertable<ContestParticipationData> {
   final String id;
   final String contestId;
+
+  /// The pilot profile this participation is for.
   final String participantProfileId;
+
+  /// The pilot's class, when set.
   final String? classification;
+
+  /// The role the pilot has in the contest.
   final String roleId;
+
+  /// The name of the role.
   final String roleName;
+
+  /// The type of the role.
   final String roleType;
+
+  /// The pilot's number in the contest, from 1.
   final int? participantNumber;
+
+  /// The stable identifier scoring tools use for the pilot.
   final String scoringUuid;
+
+  /// The round the pilot retired in, or null.
   final int? retiredAtRound;
   final int revision;
   const ContestParticipationData({
@@ -10171,6 +10403,8 @@ class $TeamsTable extends Teams with TableInfo<$TeamsTable, TeamData> {
 class TeamData extends DataClass implements Insertable<TeamData> {
   final String id;
   final String contestId;
+
+  /// The team's name.
   final String name;
   final int revision;
   const TeamData({
@@ -10522,7 +10756,11 @@ class $TeamMembershipsTable extends TeamMemberships
 class TeamMembershipData extends DataClass
     implements Insertable<TeamMembershipData> {
   final String id;
+
+  /// The team the membership is for.
   final String teamId;
+
+  /// The participation the membership is for.
   final String contestParticipationId;
   final String contestId;
   final int revision;
@@ -10946,10 +11184,20 @@ class $ModelCatalogsTable extends ModelCatalogs
 class ModelCatalogData extends DataClass
     implements Insertable<ModelCatalogData> {
   final String id;
+
+  /// The account the catalog belongs to.
   final String ownerAccountId;
+
+  /// The participant profile the catalog is for.
   final String participantProfileId;
+
+  /// The model's name.
   final String name;
+
+  /// The model's manufacturer, when set.
   final String? manufacturer;
+
+  /// The model's identifying id, when set.
   final String? modelId;
   final int revision;
   const ModelCatalogData({
@@ -11488,11 +11736,23 @@ class ContestModelLinkData extends DataClass
     implements Insertable<ContestModelLinkData> {
   final String id;
   final String contestId;
+
+  /// The participation the model link is for.
   final String contestParticipationId;
+
+  /// The model catalog the link points to, or null.
   final String? modelCatalogId;
+
+  /// The model's name in the contest.
   final String modelName;
+
+  /// The model's manufacturer, when set.
   final String? manufacturer;
+
+  /// The model's identifying id, when set.
   final String? modelId;
+
+  /// The model's contest-specific id, when set.
   final String? contestSpecificIdentifier;
   final int revision;
   const ContestModelLinkData({
@@ -12234,17 +12494,41 @@ class $ImportProvenancesTable extends ImportProvenances
 class ImportProvenanceData extends DataClass
     implements Insertable<ImportProvenanceData> {
   final String id;
+
+  /// The account the stamp belongs to.
   final String ownerAccountId;
+
+  /// The contest the stamp is in, when it is one.
   final String? contestId;
+
+  /// The kind of entity the stamp describes.
   final String stampedEntityType;
+
+  /// The entity the stamp describes.
   final String stampedEntityId;
+
+  /// The source system the stamp is from.
   final String sourceSystem;
+
+  /// The source keys of the imported row as JSON.
   final String sourceKeys;
+
+  /// The source values of the imported row as JSON, or null.
   final String? sourceValues;
+
+  /// The fingerprint of the imported file.
   final String fileFingerprint;
+
+  /// The key used to dedupe the stamp, when one applies.
   final String? dedupeKey;
+
+  /// The import operation that created the stamp.
   final String importOperationId;
+
+  /// The version of the tool that made the stamp.
   final String toolVersion;
+
+  /// The UTC instant the stamp was imported.
   final String importedAt;
   final int revision;
   const ImportProvenanceData({
@@ -12961,12 +13245,26 @@ class $PilotImportLinksTable extends PilotImportLinks
 class PilotImportLinkData extends DataClass
     implements Insertable<PilotImportLinkData> {
   final String id;
+
+  /// The account the import link belongs to.
   final String ownerAccountId;
+
+  /// The source system the link is from.
   final String sourceSystem;
+
+  /// The pilot's number in the source system.
   final int sourcePilotNo;
+
+  /// The participant profile the link maps to.
   final String participantProfileId;
+
+  /// The values from the source system as JSON.
   final String sourceValues;
+
+  /// The UTC instant the link was created.
   final String createdAt;
+
+  /// The UTC instant the link was last updated.
   final String updatedAt;
   final int revision;
   const PilotImportLinkData({
@@ -13669,18 +13967,44 @@ class $AccountsTable extends Accounts
 
 class AccountData extends DataClass implements Insertable<AccountData> {
   final String id;
+
+  /// The account's first name.
   final String firstName;
+
+  /// The account's last name.
   final String lastName;
+
+  /// The account's email, when set.
   final String? email;
+
+  /// Whether the account's email has been verified.
   final bool emailVerified;
+
+  /// The account's kind, for example pilot or director.
   final String kind;
+
+  /// The account's status, for example active or suspended.
   final String status;
+
+  /// The UTC instant the account was archived, or null.
   final String? archivedAt;
+
+  /// Whether the account is a system administrator.
   final bool isSystemAdmin;
+
+  /// The account's preferred time zone, when set.
   final String? preferredTimeZone;
+
+  /// The account's preferred locale, when set.
   final String? preferredLocale;
+
+  /// The UTC instant the account's profile was last refreshed, or null.
   final String? profileRefreshedAt;
+
+  /// The UTC instant the account was created.
   final String createdAt;
+
+  /// The UTC instant the account was last updated.
   final String updatedAt;
   const AccountData({
     required this.id,
@@ -14243,7 +14567,11 @@ class $AccountAliasesTable extends AccountAliases
 class AccountAliasData extends DataClass
     implements Insertable<AccountAliasData> {
   final String id;
+
+  /// The registered account the alias stands for.
   final String accountId;
+
+  /// The UTC instant the alias was claimed.
   final String claimedAt;
   const AccountAliasData({
     required this.id,
@@ -14565,9 +14893,17 @@ class $AccountIdentitiesTable extends AccountIdentities
 class AccountIdentityData extends DataClass
     implements Insertable<AccountIdentityData> {
   final String id;
+
+  /// The account the identity belongs to.
   final String accountId;
+
+  /// The identity provider the identity comes from.
   final String issuer;
+
+  /// The provider's stable id for the account.
   final String subject;
+
+  /// The UTC instant the identity was created.
   final String createdAt;
   const AccountIdentityData({
     required this.id,
@@ -14910,8 +15246,14 @@ class $AccountPublicProfilesTable extends AccountPublicProfiles
 class AccountPublicProfileData extends DataClass
     implements Insertable<AccountPublicProfileData> {
   final String id;
+
+  /// The account the profile belongs to, or null.
   final String? accountId;
+
+  /// The profile's display name.
   final String displayName;
+
+  /// The UTC instant the profile was created.
   final String createdAt;
   const AccountPublicProfileData({
     required this.id,
@@ -15363,12 +15705,26 @@ class $ParticipantAccountLinksTable extends ParticipantAccountLinks
 class ParticipantAccountLinkData extends DataClass
     implements Insertable<ParticipantAccountLinkData> {
   final String id;
+
+  /// The participant profile the link is for.
   final String participantProfileId;
+
+  /// The account the link is for.
   final String accountId;
+
+  /// The link's status, for example pending or confirmed.
   final String status;
+
+  /// How the link was created.
   final String origin;
+
+  /// The UTC instant the link was created.
   final String createdAt;
+
+  /// The UTC instant the link was confirmed, or null.
   final String? confirmedAt;
+
+  /// The UTC instant the link ended, or null.
   final String? endedAt;
   final int revision;
   const ParticipantAccountLinkData({
@@ -16071,18 +16427,44 @@ class $ParticipantDirectoryEntriesTable extends ParticipantDirectoryEntries
 class ParticipantDirectoryEntryData extends DataClass
     implements Insertable<ParticipantDirectoryEntryData> {
   final String id;
+
+  /// The account the entry is for.
   final String accountId;
+
+  /// The pilot's first name.
   final String firstName;
+
+  /// The pilot's last name.
   final String lastName;
+
+  /// The pilot's club, when set.
   final String? club;
+
+  /// The pilot's FAI number, when set.
   final String? faiNumber;
+
+  /// The pilot's national organization id, when set.
   final String? nationalOrgId;
+
+  /// The pilot's city, when set.
   final String? city;
+
+  /// The pilot's state or region, when set.
   final String? state;
+
+  /// The pilot's country, when set.
   final String? country;
+
+  /// Whether the pilot is listed in the public directory.
   final bool isListed;
+
+  /// Whether the pilot's email is visible to directors.
   final bool emailVisibleToDirectors;
+
+  /// The UTC instant the entry was created.
   final String createdAt;
+
+  /// The UTC instant the entry was last updated.
   final String updatedAt;
   const ParticipantDirectoryEntryData({
     required this.id,
@@ -16792,13 +17174,29 @@ class $InstallationsTable extends Installations
 class InstallationData extends DataClass
     implements Insertable<InstallationData> {
   final String id;
+
+  /// The account that owns the installation.
   final String ownerAccountId;
+
+  /// The installation's label.
   final String label;
+
+  /// The installation's platform.
   final String platform;
+
+  /// The UTC instant the installation was created.
   final String createdAt;
+
+  /// The UTC instant the installation was last seen, or null.
   final String? lastSeenAt;
+
+  /// The UTC instant the installation last synced, or null.
   final String? lastSyncAt;
+
+  /// The installation's system-data sequence position.
   final int systemDataSeq;
+
+  /// The UTC instant the installation was revoked, or null.
   final String? revokedAt;
   const InstallationData({
     required this.id,
@@ -17364,12 +17762,26 @@ class $InstallationActivationsTable extends InstallationActivations
 class InstallationActivationData extends DataClass
     implements Insertable<InstallationActivationData> {
   final String id;
+
+  /// The contest the activation is for.
   final String contestId;
+
+  /// The installation the activation is for.
   final String installationId;
+
+  /// The account that activated the installation.
   final String activatedBy;
+
+  /// The kind of activation.
   final String kind;
+
+  /// The UTC instant the installation was activated.
   final String activatedAt;
+
+  /// The UTC instant the activation ended, or null.
   final String? endedAt;
+
+  /// Whether score uploads are open for the activation.
   final bool uploadOpen;
   const InstallationActivationData({
     required this.id,
@@ -17881,11 +18293,23 @@ class $SyncCursorsTable extends SyncCursors
 
 class SyncCursorData extends DataClass implements Insertable<SyncCursorData> {
   final String id;
+
+  /// The installation the cursor is for.
   final String installationId;
+
+  /// The contest the cursor is for, when it is one.
   final String? contestId;
+
+  /// The account the cursor is for, when it is one.
   final String? ownerAccountId;
+
+  /// The sequence position the installation last synced to.
   final int lastSyncedSequence;
+
+  /// The UTC instant the cursor last synced, or null.
   final String? lastSyncedAt;
+
+  /// The UTC instant the cursor was last updated.
   final String updatedAt;
   const SyncCursorData({
     required this.id,
@@ -18575,18 +18999,44 @@ class $PublicationIdentitiesTable extends PublicationIdentities
 class PublicationIdentityData extends DataClass
     implements Insertable<PublicationIdentityData> {
   final String id;
+
+  /// The contest the identity is for, or null.
   final String? contestId;
+
+  /// The owner's public profile, or null.
   final String? ownerPublicProfileId;
+
+  /// The identity's claim status.
   final String claimStatus;
+
+  /// The email used to verify the identity, when set.
   final String? verificationEmail;
+
+  /// How visible the identity is.
   final String visibility;
+
+  /// The UTC instant the identity was published, or null.
   final String? publishedAt;
+
+  /// The identity's current projection, or null.
   final String? currentProjectionId;
+
+  /// The round results are hidden through, when hidden.
   final int? resultsHiddenThroughRound;
+
+  /// The UTC instant results were hidden, when hidden.
   final String? resultsHiddenAt;
+
+  /// The contest's name, when set.
   final String? contestName;
+
+  /// The contest's start instant, when set.
   final String? contestStartsAt;
+
+  /// The contest's end instant, when set.
   final String? contestEndsAt;
+
+  /// The contest's venue, when set.
   final String? venue;
   final int revision;
   const PublicationIdentityData({
@@ -19651,23 +20101,59 @@ class $PublicationProjectionsTable extends PublicationProjections
 class PublicationProjectionData extends DataClass
     implements Insertable<PublicationProjectionData> {
   final String id;
+
+  /// The publication the projection is for.
   final String publicationId;
+
+  /// The projection's revision, from 1.
   final int projectionRevision;
+
+  /// The contest revision the projection used.
   final int contestRevision;
+
+  /// The configuration revision the projection used.
   final int configRevision;
+
+  /// The matrix revision the projection used.
   final int matrixRevision;
+
+  /// The discipline type of the projection.
   final String disciplineType;
+
+  /// The discipline rules version the projection used.
   final int disciplineRulesVersion;
+
+  /// The calculation version the projection used.
   final String calculationVersion;
+
+  /// The contest's identity details as JSON.
   final String contestIdentity;
+
+  /// The published participants as JSON, or null.
   final String? participants;
+
+  /// The published teams as JSON, or null.
   final String? teams;
+
+  /// The published matrix details as JSON, or null.
   final String? matrixInfo;
+
+  /// The published scores as JSON, or null.
   final String? scores;
+
+  /// The published standings as JSON, or null.
   final String? standings;
+
+  /// The calculation metadata as JSON, or null.
   final String? calculationMetadata;
+
+  /// The UTC instant the projection was published.
   final String publishedAt;
+
+  /// The account that published the projection, or null.
   final String? publishedBy;
+
+  /// The idempotency key of the request that created the projection.
   final String clientMutationId;
   const PublicationProjectionData({
     required this.id,
@@ -20534,13 +21020,29 @@ class $PublicationParticipantsTable extends PublicationParticipants
 class PublicationParticipantData extends DataClass
     implements Insertable<PublicationParticipantData> {
   final String id;
+
+  /// The publication the participant is in.
   final String publicationId;
+
+  /// The pilot's public key in the publication.
   final String pilotKey;
+
+  /// The participation the participant came from, or null.
   final String? sourceParticipationId;
+
+  /// The pilot's published details as JSON, or null.
   final String? details;
+
+  /// The pilot's public profile, or null.
   final String? publicProfileId;
+
+  /// The UTC instant the participant was redacted, or null.
   final String? redactedAt;
+
+  /// The UTC instant the participant was created.
   final String createdAt;
+
+  /// The UTC instant the participant was last updated.
   final String updatedAt;
   const PublicationParticipantData({
     required this.id,
@@ -21165,14 +21667,32 @@ class $DelistRequestsTable extends DelistRequests
 class DelistRequestData extends DataClass
     implements Insertable<DelistRequestData> {
   final String id;
+
+  /// The publication the request is for.
   final String publicationId;
+
+  /// The account that requested the delisting.
   final String requestedBy;
+
+  /// What triggered the delisting request.
   final String trigger;
+
+  /// The reason for the delisting request, when set.
   final String? reason;
+
+  /// The UTC instant the request was made.
   final String requestedAt;
+
+  /// The request's state, for example pending or decided.
   final String state;
+
+  /// The account that decided the request, or null.
   final String? decidedBy;
+
+  /// The UTC instant the decision was made, or null.
   final String? decidedAt;
+
+  /// The note on the decision, when set.
   final String? decisionNote;
   const DelistRequestData({
     required this.id,
@@ -22918,21 +23438,53 @@ class $InvitationsTable extends Invitations
 class InvitationData extends DataClass implements Insertable<InvitationData> {
   final String id;
   final String contestId;
+
+  /// The participation the invitation is for.
   final String contestParticipationId;
+
+  /// The kind of invitation.
   final String type;
+
+  /// The secret credential in the invitation link.
   final String protectedCredential;
+
+  /// The invitation's revision, from 1.
   final int invitationRevision;
+
+  /// The invitation's state, for example active or revoked.
   final String state;
+
+  /// Who the invitation is for.
   final String audience;
+
+  /// The account that issued the invitation.
   final String issuedBy;
+
+  /// The UTC instant the invitation was issued.
   final String issuedAt;
+
+  /// The UTC instant the invitation expires, or null.
   final String? expiresAt;
+
+  /// The UTC instant the invitation was first used, or null.
   final String? firstUsedAt;
+
+  /// The UTC instant the invitation was last used, or null.
   final String? lastUsedAt;
+
+  /// The UTC instant the invitation was revoked, or null.
   final String? revokedAt;
+
+  /// The invitation this one replaces, or null.
   final String? replacesInvitationId;
+
+  /// The account that redeemed the invitation, or null.
   final String? redeemedByAccountId;
+
+  /// The invitation's delivery outcomes as JSON.
   final String deliveryOutcomes;
+
+  /// The idempotency key of the request that created the invitation.
   final String clientMutationId;
   const InvitationData({
     required this.id,
@@ -23969,20 +24521,50 @@ class MatrixRevisionData extends DataClass
     implements Insertable<MatrixRevisionData> {
   final String id;
   final String contestId;
+
+  /// The matrix revision number, from 1.
   final int revisionNumber;
+
+  /// The earlier revision this one replaced, or null.
   final String? previousRevisionId;
+
+  /// The first round the matrix covers.
   final int firstRound;
+
+  /// The last round the matrix covers.
   final int lastRound;
+
+  /// How the matrix was drawn.
   final String drawMode;
+
+  /// The seed the draw used.
   final int randomSeed;
+
+  /// The draw algorithm version used.
   final String algorithmVersion;
+
+  /// The draw settings as JSON.
   final String drawConfig;
+
+  /// The seeding snapshot as JSON.
   final String seedingSnapshot;
+
+  /// A summary of the draw's fairness, as JSON.
   final String? fairnessSummary;
+
+  /// Why this revision was created, or null.
   final String? reason;
+
+  /// The account that created the revision.
   final String createdBy;
+
+  /// The UTC instant the revision was created.
   final String createdAt;
+
+  /// The account that finalized the revision, or null.
   final String? finalizedBy;
+
+  /// The UTC instant the revision was finalized, or null.
   final String? finalizedAt;
   const MatrixRevisionData({
     required this.id,
@@ -24753,8 +25335,14 @@ class RoundData extends DataClass implements Insertable<RoundData> {
   final String id;
   final String contestId;
   final String matrixRevisionId;
+
+  /// The round ordinal, starting at 1.
   final int ordinal;
+
+  /// The number of groups flown for the round.
   final int groupCount;
+
+  /// The round's status, e.g. scheduled, running, or complete.
   final String status;
   final String? supersededByRoundId;
   final int revision;
@@ -25287,9 +25875,17 @@ class RoundGroupData extends DataClass implements Insertable<RoundGroupData> {
   final String id;
   final String contestId;
   final String roundId;
+
+  /// The group's number within the round, from 1.
   final int groupNumber;
+
+  /// The group's status, e.g. open or locked.
   final String status;
+
+  /// The account holding the group lock, or null.
   final String? lockedBy;
+
+  /// The UTC instant the lock was taken, or null.
   final String? lockedAt;
   final int revision;
   const RoundGroupData({
@@ -26365,29 +26961,75 @@ class ReFlightData extends DataClass implements Insertable<ReFlightData> {
   final String contestId;
   final String creditedRoundId;
   final String sourceRoundId;
+
+  /// The group the original flights came from.
   final int sourceGroup;
+
+  /// Whether the re-flight is a group re-flight, a move, or a draw.
   final String type;
+
+  /// The re-flight's sequence within its source round and group.
   final int sequence;
+
+  /// The earlier re-flight this one supersedes, or null.
   final String? previousReflightId;
+
+  /// The re-flight's status, e.g. created, flown, or cancelled.
   final String status;
+
+  /// Why the re-flight was made.
   final String reason;
+
+  /// The round the re-flight is scheduled to fly in.
   final String scheduledRoundId;
+
+  /// The group the re-flight was actually flown in.
   final int flownGroup;
+
+  /// Whether the director acknowledged a deviation from the plan.
   final bool deviationAcknowledged;
+
+  /// The group size requested for a draw, or null.
   final int? requestedGroupSize;
+
+  /// The largest group the round can take, or null.
   final int? achievableMaxSize;
+
+  /// Whether an out-of-band group size was confirmed.
   final bool sizeExceptionConfirmed;
+
+  /// The seed a drawn re-flight used, or null.
   final int? randomSeed;
+
+  /// The draw algorithm version used, or null.
   final String? algorithmVersion;
   final String configRevisionId;
+
+  /// The account that created the re-flight.
   final String createdBy;
+
+  /// The UTC instant the re-flight was created.
   final String createdAt;
+
+  /// The account that finalized the flown group, or null.
   final String? groupFinalizedBy;
+
+  /// The UTC instant the flown group was finalized, or null.
   final String? groupFinalizedAt;
+
+  /// The account that finalized the re-flight, or null.
   final String? finalizedBy;
+
+  /// The UTC instant the re-flight was finalized, or null.
   final String? finalizedAt;
+
+  /// The account that cancelled the re-flight, or null.
   final String? cancelledBy;
+
+  /// The UTC instant the re-flight was cancelled, or null.
   final String? cancelledAt;
+
+  /// Why the re-flight was cancelled, or null.
   final String? cancelReason;
   final int revision;
   const ReFlightData({
@@ -27767,17 +28409,39 @@ class MatrixAssignmentData extends DataClass
   final String contestParticipationId;
   final String scheduledRoundId;
   final String creditedRoundId;
+
+  /// The group the pilot flies in.
   final int group;
+
+  /// The lane within the group, or null when lanes do not apply.
   final int? lane;
+
+  /// The order the flight takes in its group, from 1.
   final int flightSequence;
+
+  /// Whether the assignment is `Original`, `Moved`, or `Reflight`.
   final String assignmentType;
+
+  /// The assignment this one moved from, for a move or re-flight.
   final String? sourceAssignmentId;
+
+  /// The re-flight this assignment belongs to, for a re-flight.
   final String? reFlightId;
   final String? supersededByAssignmentId;
+
+  /// The account that made the change.
   final String actorId;
+
+  /// Why the assignment was made, required unless it is the original.
   final String? reason;
+
+  /// How an existing score is handled, e.g. kept or reset.
   final String existingScoreHandling;
+
+  /// The revision a reset returned the score to, or null.
   final int? resetScoreRevision;
+
+  /// The UTC instant the assignment was created.
   final String createdAt;
   const MatrixAssignmentData({
     required this.id,
@@ -28794,15 +29458,35 @@ class ReFlightParticipantData extends DataClass
   final String contestId;
   final String reFlightId;
   final String contestParticipationId;
+
+  /// The participant's role, e.g. a flier or excluded.
   final String role;
+
+  /// Why the participant is excluded, when they are.
   final String? excludedReason;
+
+  /// The participant's position in a drawn group, or null.
   final int? drawPosition;
+
+  /// The participant's response to the re-flight.
   final String response;
+
+  /// Who recorded the response, or null.
   final String? respondedBy;
+
+  /// The UTC instant the response was recorded, or null.
   final String? respondedAt;
+
+  /// Whether the participant has been notified.
   final String notificationState;
+
+  /// The UTC instant the participant was notified, or null.
   final String? notifiedAt;
+
+  /// The UTC instant the participant acknowledged, or null.
   final String? acknowledgedAt;
+
+  /// The assignment the participant's re-flight flight is, or null.
   final String? assignmentId;
   final int revision;
   const ReFlightParticipantData({
@@ -29621,11 +30305,23 @@ class ScorePlaceholderData extends DataClass
   final String contestId;
   final String contestParticipationId;
   final String assignmentId;
+
+  /// The placeholder's state, e.g. not entered, entered, or official.
   final String state;
+
+  /// The official score revision currently held, starting at 0.
   final int scoreRevision;
+
+  /// The attempt awaiting officialization, or null.
   final String? currentAttemptId;
+
+  /// The account holding the score lock, or null.
   final String? lockedBy;
+
+  /// The UTC instant the lock was taken, or null.
   final String? lockedAt;
+
+  /// The revision the automatic review closed at, or null.
   final int? reviewClosedScoreRevision;
   final int revision;
   const ScorePlaceholderData({
@@ -30409,13 +31105,29 @@ class ScoreAttemptData extends DataClass
   final String scorePlaceholderId;
   final String configRevisionId;
   final String matrixRevisionId;
+
+  /// The raw score components as JSON, keyed like the discipline profile.
   final String rawComponents;
+
+  /// The account that made the attempt.
   final String actorId;
+
+  /// The authority the attempt was made under.
   final String authority;
+
+  /// The invitation the attempt came through, for a guest, or null.
   final String? invitationId;
+
+  /// The device the attempt came from, when known.
   final String? sourceDevice;
+
+  /// The idempotency key of the request that stored the attempt.
   final String clientMutationId;
+
+  /// The score revision the attempt was based on.
   final int baseScoreRevision;
+
+  /// The UTC instant the attempt was accepted.
   final String acceptedAt;
   const ScoreAttemptData({
     required this.id,
@@ -31133,11 +31845,24 @@ class OfficialScoreData extends DataClass
   final String contestId;
   final String scorePlaceholderId;
   final String scoreAttemptId;
+
+  /// The official-score revision number, starting at 1.
   final int scoreRevision;
+
+  /// The JSON of the official score components, keyed like the discipline
+  /// profile.
   final String components;
+
+  /// The UTC instant the official score was set.
   final String setAt;
+
+  /// The account that set the score, or null when set automatically.
   final String? setBy;
+
+  /// The reason the official score was set.
   final String reason;
+
+  /// Whether the score was selected `Manual`ly or `Automatic`ally.
   final String selectionOrigin;
   const OfficialScoreData({
     required this.id,
@@ -31958,9 +32683,17 @@ class ReviewRequestData extends DataClass
     implements Insertable<ReviewRequestData> {
   final String id;
   final String contestId;
+
+  /// The score placeholder the request is for.
   final String scorePlaceholderId;
+
+  /// The proposed score components as JSON.
   final String proposedComponents;
+
+  /// The message the participant included, when set.
   final String? participantMessage;
+
+  /// The account that requested the review.
   final String requesterId;
 
   /// `Account`, `GuestPilot` or `GuestHelper` (v6).
@@ -31971,12 +32704,26 @@ class ReviewRequestData extends DataClass
 
   /// The caller's retry key, unique per contest (v6); null before v6.
   final String? clientMutationId;
+
+  /// The score revision the request was based on.
   final int baseScoreRevision;
+
+  /// The UTC instant the request was made.
   final String requestedAt;
+
+  /// The request's state, for example submitted or decided.
   final String state;
+
+  /// The account that decided the request, or null.
   final String? decisionActorId;
+
+  /// The UTC instant the decision was made, or null.
   final String? decisionTime;
+
+  /// The message on the decision, when set.
   final String? decisionMessage;
+
+  /// The attempt the request produced, when one does.
   final String? resultingAttemptId;
   final int revision;
   const ReviewRequestData({
@@ -33063,17 +33810,38 @@ class FlightResultData extends DataClass
   final String officialScoreId;
   final String contestParticipationId;
   final String creditedRoundId;
+
+  /// The flight outcome: `scored` or `zero`.
   final String outcome;
+
+  /// The discipline raw score in points; never negative.
   final double rawPoints;
+
+  /// The landing bonus in points, or null when none was awarded.
   final double? landingPoints;
+
+  /// The flight penalty in points, or null when none was applied.
   final double? flightPenaltyPoints;
+
+  /// Cumulative whole-point penalties on the pilot's flights in the round, or
+  /// null.
   final int? cumulativePenalty;
+
+  /// The selected flight's group score in points.
   final double groupScore;
+
+  /// True when this flight counts for the pilot's round.
   final bool isSelected;
+
+  /// True while the round's result is still preliminary.
   final bool isPreliminary;
   final String configRevisionId;
   final String matrixRevisionId;
+
+  /// The calculation logic version this result was computed with.
   final String calculationVersion;
+
+  /// The UTC instant this row was computed.
   final String computedAt;
   const FlightResultData({
     required this.id,
@@ -34090,17 +34858,41 @@ class ParticipationStandingData extends DataClass
   final String id;
   final String contestId;
   final String contestParticipationId;
+
+  /// The round the standing is as of.
   final int asOfRound;
+
+  /// The pilot's place in the round's standings.
   final int place;
+
+  /// Whether the pilot is tied with the place above or below.
   final bool isTied;
+
+  /// The pilot's raw total points, before penalties.
   final double rawTotal;
+
+  /// The rounds dropped from the total, as JSON.
   final String droppedRounds;
+
+  /// The pilot's total penalty points.
   final double penaltyTotal;
+
+  /// The pilot's overall score in points.
   final double overallScore;
+
+  /// Whether the standing is still preliminary.
   final bool isPreliminary;
+
+  /// The configuration revision the standing used.
   final String configRevisionId;
+
+  /// The matrix revision the standing used.
   final String matrixRevisionId;
+
+  /// The calculation version the standing used.
   final String calculationVersion;
+
+  /// The UTC instant the standing was computed.
   final String computedAt;
   const ParticipationStandingData({
     required this.id,
@@ -34956,15 +35748,35 @@ class TeamStandingData extends DataClass
   final String id;
   final String contestId;
   final String teamId;
+
+  /// The round the standing is as of.
   final int asOfRound;
+
+  /// The team's place in the round's standings.
   final int place;
+
+  /// Whether the team is tied with the place above or below.
   final bool isTied;
+
+  /// The team's total score in points.
   final double teamScore;
+
+  /// The participations counted for the team, as JSON.
   final String countedParticipations;
+
+  /// Whether the standing is still preliminary.
   final bool isPreliminary;
+
+  /// The configuration revision the standing used.
   final String configRevisionId;
+
+  /// The matrix revision the standing used.
   final String matrixRevisionId;
+
+  /// The calculation version the standing used.
   final String calculationVersion;
+
+  /// The UTC instant the standing was computed.
   final String computedAt;
   const TeamStandingData({
     required this.id,
@@ -35548,6 +36360,17 @@ class $MutationRecordsTable extends MutationRecords
         type: DriftSqlType.string,
         requiredDuringInsert: false,
       );
+  static const VerificationMeta _acknowledgedAtMeta = const VerificationMeta(
+    'acknowledgedAt',
+  );
+  @override
+  late final GeneratedColumn<String> acknowledgedAt = GeneratedColumn<String>(
+    'acknowledged_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _payloadMeta = const VerificationMeta(
     'payload',
   );
@@ -35632,6 +36455,7 @@ class $MutationRecordsTable extends MutationRecords
     clientTime,
     serverAcceptanceTime,
     serverRejectionTime,
+    acknowledgedAt,
     payload,
     outcome,
     reasonCode,
@@ -35771,6 +36595,15 @@ class $MutationRecordsTable extends MutationRecords
         ),
       );
     }
+    if (data.containsKey('acknowledged_at')) {
+      context.handle(
+        _acknowledgedAtMeta,
+        acknowledgedAt.isAcceptableOrUnknown(
+          data['acknowledged_at']!,
+          _acknowledgedAtMeta,
+        ),
+      );
+    }
     if (data.containsKey('payload')) {
       context.handle(
         _payloadMeta,
@@ -35896,6 +36729,10 @@ class $MutationRecordsTable extends MutationRecords
         DriftSqlType.string,
         data['${effectivePrefix}server_rejection_time'],
       ),
+      acknowledgedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}acknowledged_at'],
+      ),
       payload: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}payload'],
@@ -35932,26 +36769,67 @@ class $MutationRecordsTable extends MutationRecords
 class MutationRecordData extends DataClass
     implements Insertable<MutationRecordData> {
   final String id;
+
+  /// The contest the mutation is in, when it is one.
   final String? contestId;
+
+  /// The account the mutation belongs to, when it is one.
   final String? ownerAccountId;
+
+  /// The mutation's position in its scope's log, when it has one.
   final int? sequence;
+
+  /// The kind of entity the mutation changes.
   final String entityType;
+
+  /// The entity the mutation changes.
   final String entityId;
+
+  /// The revision the mutation was based on, when it has one.
   final int? baseRevision;
+
+  /// The client's idempotency key for the request.
   final String clientMutationId;
+
+  /// The account that made the mutation, when one did.
   final String? actorId;
+
+  /// The authority the mutation was made under.
   final String authority;
+
+  /// The installation the mutation came from, when it was one.
   final String? sourceInstallationId;
+
+  /// The device the mutation came from, when known.
   final String? sourceDevice;
+
+  /// The client's UTC instant the mutation was made.
   final String clientTime;
+
+  /// The server's UTC instant the mutation was accepted, or null.
   final String? serverAcceptanceTime;
+
+  /// The server's UTC instant the mutation was rejected, or null.
   final String? serverRejectionTime;
+
+  /// The UTC instant the director dismissed a refusal of this mutation on the
+  /// sync page, or null. Local-only: it never changes the outcome, and the
+  /// service ignores it (version 7, #499).
+  final String? acknowledgedAt;
 
   /// A `VersionedPayload` as JSON text.
   final String payload;
+
+  /// Whether the mutation was accepted or rejected.
   final String outcome;
+
+  /// The code of the outcome, when set.
   final String? reasonCode;
+
+  /// The message on the outcome, when set.
   final String? errorMessage;
+
+  /// The mutation this one depends on, when it has one.
   final String? dependsOnMutationId;
 
   /// Groups the records one operation wrote (a score promotion); pages of
@@ -35973,6 +36851,7 @@ class MutationRecordData extends DataClass
     required this.clientTime,
     this.serverAcceptanceTime,
     this.serverRejectionTime,
+    this.acknowledgedAt,
     required this.payload,
     required this.outcome,
     this.reasonCode,
@@ -36015,6 +36894,9 @@ class MutationRecordData extends DataClass
     }
     if (!nullToAbsent || serverRejectionTime != null) {
       map['server_rejection_time'] = Variable<String>(serverRejectionTime);
+    }
+    if (!nullToAbsent || acknowledgedAt != null) {
+      map['acknowledged_at'] = Variable<String>(acknowledgedAt);
     }
     map['payload'] = Variable<String>(payload);
     map['outcome'] = Variable<String>(outcome);
@@ -36068,6 +36950,9 @@ class MutationRecordData extends DataClass
       serverRejectionTime: serverRejectionTime == null && nullToAbsent
           ? const Value.absent()
           : Value(serverRejectionTime),
+      acknowledgedAt: acknowledgedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(acknowledgedAt),
       payload: Value(payload),
       outcome: Value(outcome),
       reasonCode: reasonCode == null && nullToAbsent
@@ -36112,6 +36997,7 @@ class MutationRecordData extends DataClass
       serverRejectionTime: serializer.fromJson<String?>(
         json['serverRejectionTime'],
       ),
+      acknowledgedAt: serializer.fromJson<String?>(json['acknowledgedAt']),
       payload: serializer.fromJson<String>(json['payload']),
       outcome: serializer.fromJson<String>(json['outcome']),
       reasonCode: serializer.fromJson<String?>(json['reasonCode']),
@@ -36141,6 +37027,7 @@ class MutationRecordData extends DataClass
       'clientTime': serializer.toJson<String>(clientTime),
       'serverAcceptanceTime': serializer.toJson<String?>(serverAcceptanceTime),
       'serverRejectionTime': serializer.toJson<String?>(serverRejectionTime),
+      'acknowledgedAt': serializer.toJson<String?>(acknowledgedAt),
       'payload': serializer.toJson<String>(payload),
       'outcome': serializer.toJson<String>(outcome),
       'reasonCode': serializer.toJson<String?>(reasonCode),
@@ -36166,6 +37053,7 @@ class MutationRecordData extends DataClass
     String? clientTime,
     Value<String?> serverAcceptanceTime = const Value.absent(),
     Value<String?> serverRejectionTime = const Value.absent(),
+    Value<String?> acknowledgedAt = const Value.absent(),
     String? payload,
     String? outcome,
     Value<String?> reasonCode = const Value.absent(),
@@ -36196,6 +37084,9 @@ class MutationRecordData extends DataClass
     serverRejectionTime: serverRejectionTime.present
         ? serverRejectionTime.value
         : this.serverRejectionTime,
+    acknowledgedAt: acknowledgedAt.present
+        ? acknowledgedAt.value
+        : this.acknowledgedAt,
     payload: payload ?? this.payload,
     outcome: outcome ?? this.outcome,
     reasonCode: reasonCode.present ? reasonCode.value : this.reasonCode,
@@ -36240,6 +37131,9 @@ class MutationRecordData extends DataClass
       serverRejectionTime: data.serverRejectionTime.present
           ? data.serverRejectionTime.value
           : this.serverRejectionTime,
+      acknowledgedAt: data.acknowledgedAt.present
+          ? data.acknowledgedAt.value
+          : this.acknowledgedAt,
       payload: data.payload.present ? data.payload.value : this.payload,
       outcome: data.outcome.present ? data.outcome.value : this.outcome,
       reasonCode: data.reasonCode.present
@@ -36275,6 +37169,7 @@ class MutationRecordData extends DataClass
           ..write('clientTime: $clientTime, ')
           ..write('serverAcceptanceTime: $serverAcceptanceTime, ')
           ..write('serverRejectionTime: $serverRejectionTime, ')
+          ..write('acknowledgedAt: $acknowledgedAt, ')
           ..write('payload: $payload, ')
           ..write('outcome: $outcome, ')
           ..write('reasonCode: $reasonCode, ')
@@ -36302,6 +37197,7 @@ class MutationRecordData extends DataClass
     clientTime,
     serverAcceptanceTime,
     serverRejectionTime,
+    acknowledgedAt,
     payload,
     outcome,
     reasonCode,
@@ -36328,6 +37224,7 @@ class MutationRecordData extends DataClass
           other.clientTime == this.clientTime &&
           other.serverAcceptanceTime == this.serverAcceptanceTime &&
           other.serverRejectionTime == this.serverRejectionTime &&
+          other.acknowledgedAt == this.acknowledgedAt &&
           other.payload == this.payload &&
           other.outcome == this.outcome &&
           other.reasonCode == this.reasonCode &&
@@ -36352,6 +37249,7 @@ class MutationRecordsCompanion extends UpdateCompanion<MutationRecordData> {
   final Value<String> clientTime;
   final Value<String?> serverAcceptanceTime;
   final Value<String?> serverRejectionTime;
+  final Value<String?> acknowledgedAt;
   final Value<String> payload;
   final Value<String> outcome;
   final Value<String?> reasonCode;
@@ -36375,6 +37273,7 @@ class MutationRecordsCompanion extends UpdateCompanion<MutationRecordData> {
     this.clientTime = const Value.absent(),
     this.serverAcceptanceTime = const Value.absent(),
     this.serverRejectionTime = const Value.absent(),
+    this.acknowledgedAt = const Value.absent(),
     this.payload = const Value.absent(),
     this.outcome = const Value.absent(),
     this.reasonCode = const Value.absent(),
@@ -36399,6 +37298,7 @@ class MutationRecordsCompanion extends UpdateCompanion<MutationRecordData> {
     required String clientTime,
     this.serverAcceptanceTime = const Value.absent(),
     this.serverRejectionTime = const Value.absent(),
+    this.acknowledgedAt = const Value.absent(),
     required String payload,
     required String outcome,
     this.reasonCode = const Value.absent(),
@@ -36430,6 +37330,7 @@ class MutationRecordsCompanion extends UpdateCompanion<MutationRecordData> {
     Expression<String>? clientTime,
     Expression<String>? serverAcceptanceTime,
     Expression<String>? serverRejectionTime,
+    Expression<String>? acknowledgedAt,
     Expression<String>? payload,
     Expression<String>? outcome,
     Expression<String>? reasonCode,
@@ -36457,6 +37358,7 @@ class MutationRecordsCompanion extends UpdateCompanion<MutationRecordData> {
         'server_acceptance_time': serverAcceptanceTime,
       if (serverRejectionTime != null)
         'server_rejection_time': serverRejectionTime,
+      if (acknowledgedAt != null) 'acknowledged_at': acknowledgedAt,
       if (payload != null) 'payload': payload,
       if (outcome != null) 'outcome': outcome,
       if (reasonCode != null) 'reason_code': reasonCode,
@@ -36484,6 +37386,7 @@ class MutationRecordsCompanion extends UpdateCompanion<MutationRecordData> {
     Value<String>? clientTime,
     Value<String?>? serverAcceptanceTime,
     Value<String?>? serverRejectionTime,
+    Value<String?>? acknowledgedAt,
     Value<String>? payload,
     Value<String>? outcome,
     Value<String?>? reasonCode,
@@ -36508,6 +37411,7 @@ class MutationRecordsCompanion extends UpdateCompanion<MutationRecordData> {
       clientTime: clientTime ?? this.clientTime,
       serverAcceptanceTime: serverAcceptanceTime ?? this.serverAcceptanceTime,
       serverRejectionTime: serverRejectionTime ?? this.serverRejectionTime,
+      acknowledgedAt: acknowledgedAt ?? this.acknowledgedAt,
       payload: payload ?? this.payload,
       outcome: outcome ?? this.outcome,
       reasonCode: reasonCode ?? this.reasonCode,
@@ -36572,6 +37476,9 @@ class MutationRecordsCompanion extends UpdateCompanion<MutationRecordData> {
         serverRejectionTime.value,
       );
     }
+    if (acknowledgedAt.present) {
+      map['acknowledged_at'] = Variable<String>(acknowledgedAt.value);
+    }
     if (payload.present) {
       map['payload'] = Variable<String>(payload.value);
     }
@@ -36616,6 +37523,7 @@ class MutationRecordsCompanion extends UpdateCompanion<MutationRecordData> {
           ..write('clientTime: $clientTime, ')
           ..write('serverAcceptanceTime: $serverAcceptanceTime, ')
           ..write('serverRejectionTime: $serverRejectionTime, ')
+          ..write('acknowledgedAt: $acknowledgedAt, ')
           ..write('payload: $payload, ')
           ..write('outcome: $outcome, ')
           ..write('reasonCode: $reasonCode, ')
@@ -37154,19 +38062,47 @@ class $ConflictRecordsTable extends ConflictRecords
 class ConflictRecordData extends DataClass
     implements Insertable<ConflictRecordData> {
   final String id;
+
+  /// The contest the conflict is in, when it is one.
   final String? contestId;
+
+  /// The account the conflict belongs to, when it is one.
   final String? ownerAccountId;
+
+  /// The kind of entity the conflict is about.
   final String entityType;
+
+  /// The entity the conflict is about.
   final String entityId;
+
+  /// The mutation that won, when one did.
   final String? acceptedMutationId;
+
+  /// The mutation that lost.
   final String competingMutationId;
+
+  /// The code of the conflict.
   final String reasonCode;
+
+  /// The human reason for the conflict, when set.
   final String? reason;
+
+  /// Whether the conflict needs a decision.
   final bool requiresAction;
+
+  /// How the conflict was resolved.
   final String resolution;
+
+  /// The choice made in the resolution, when one was made.
   final String? resolutionChoice;
+
+  /// The UTC instant the conflict was recorded.
   final String createdAt;
+
+  /// The UTC instant the conflict was resolved, or null.
   final String? resolvedAt;
+
+  /// The account that resolved the conflict, or null.
   final String? resolvedBy;
 
   /// When and by whom the director marked a silent record reviewed (v5).
@@ -37176,6 +38112,8 @@ class ConflictRecordData extends DataClass
   /// JSON: the entity state the service applied, and the colliding mutation's.
   final String? acceptedPayload;
   final String? competingPayload;
+
+  /// The revision of the entity the conflict is about, when recorded.
   final int? entityRevision;
   const ConflictRecordData({
     required this.id,
@@ -38097,14 +39035,32 @@ class $TombstonesTable extends Tombstones
 
 class TombstoneData extends DataClass implements Insertable<TombstoneData> {
   final String id;
+
+  /// The contest the deleted entity was in, when it was one.
   final String? contestId;
+
+  /// The account the deleted entity belonged to, when it was one.
   final String? ownerAccountId;
+
+  /// The kind of entity that was deleted.
   final String entityType;
+
+  /// The entity that was deleted.
   final String entityId;
+
+  /// The tombstone's status.
   final String status;
+
+  /// The UTC instant the entity was deleted.
   final String deletedAt;
+
+  /// The UTC instant the last installation acknowledged the deletion, or null.
   final String? acknowledgedAt;
+
+  /// The UTC instant after which the tombstone may be purged, or null.
   final String? purgeAfter;
+
+  /// The reason the entity was deleted, when set.
   final String? deletionReason;
   const TombstoneData({
     required this.id,
@@ -38902,21 +39858,53 @@ class $AuditEventsTable extends AuditEvents
 
 class AuditEventData extends DataClass implements Insertable<AuditEventData> {
   final String id;
+
+  /// The kind of entity the event is about.
   final String entityType;
+
+  /// The entity the event is about.
   final String entityId;
+
+  /// The contest the event is in, when it is one.
   final String? contestId;
+
+  /// The account the event belongs to, when it is one.
   final String? ownerAccountId;
+
+  /// The publication the event is about, when it is one.
   final String? publicationId;
+
+  /// What happened.
   final String action;
+
+  /// The account that acted, when one did.
   final String? actorId;
+
+  /// The authority the action was made under.
   final String authority;
+
+  /// The installation that acted, when it was one.
   final String? installationId;
+
+  /// The device that acted, when known.
   final String? device;
+
+  /// The revision the action was based on, when one applies.
   final int? baseRevision;
+
+  /// The revision the action produced, when one applies.
   final int? resultingRevision;
+
+  /// The server's UTC instant the event was recorded.
   final String serverTimestamp;
+
+  /// The client's UTC instant the action happened, when recorded.
   final String? clientTimestamp;
+
+  /// The reason for the action, when given.
   final String? reason;
+
+  /// Whether the action succeeded or was refused.
   final String outcome;
   const AuditEventData({
     required this.id,
@@ -39604,7 +40592,11 @@ class LocalSyncPositionData extends DataClass
   /// The contest id, the director's account id, or `system` for the one
   /// system-data stream.
   final String scopeId;
+
+  /// The sequence position the installation last synced to.
   final int lastSyncedSequence;
+
+  /// The UTC instant the position last synced, or null.
   final String? lastSyncedAt;
   const LocalSyncPositionData({
     required this.scopeKind,
@@ -40028,6 +41020,8 @@ class LocalAccountData extends DataClass
   /// signed-in user before serving the linked account's data, so a different
   /// sign-in cannot reach it, even offline.
   final String? linkedSubject;
+
+  /// The UTC instant the Local account was created.
   final String createdAt;
   const LocalAccountData({
     required this.slot,
@@ -76417,6 +77411,7 @@ typedef $$MutationRecordsTableCreateCompanionBuilder =
       required String clientTime,
       Value<String?> serverAcceptanceTime,
       Value<String?> serverRejectionTime,
+      Value<String?> acknowledgedAt,
       required String payload,
       required String outcome,
       Value<String?> reasonCode,
@@ -76442,6 +77437,7 @@ typedef $$MutationRecordsTableUpdateCompanionBuilder =
       Value<String> clientTime,
       Value<String?> serverAcceptanceTime,
       Value<String?> serverRejectionTime,
+      Value<String?> acknowledgedAt,
       Value<String> payload,
       Value<String> outcome,
       Value<String?> reasonCode,
@@ -76532,6 +77528,11 @@ class $$MutationRecordsTableFilterComposer
 
   ColumnFilters<String> get serverRejectionTime => $composableBuilder(
     column: $table.serverRejectionTime,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get acknowledgedAt => $composableBuilder(
+    column: $table.acknowledgedAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -76650,6 +77651,11 @@ class $$MutationRecordsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get acknowledgedAt => $composableBuilder(
+    column: $table.acknowledgedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get payload => $composableBuilder(
     column: $table.payload,
     builder: (column) => ColumnOrderings(column),
@@ -76753,6 +77759,11 @@ class $$MutationRecordsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get acknowledgedAt => $composableBuilder(
+    column: $table.acknowledgedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get payload =>
       $composableBuilder(column: $table.payload, builder: (column) => column);
 
@@ -76832,6 +77843,7 @@ class $$MutationRecordsTableTableManager
                 Value<String> clientTime = const Value.absent(),
                 Value<String?> serverAcceptanceTime = const Value.absent(),
                 Value<String?> serverRejectionTime = const Value.absent(),
+                Value<String?> acknowledgedAt = const Value.absent(),
                 Value<String> payload = const Value.absent(),
                 Value<String> outcome = const Value.absent(),
                 Value<String?> reasonCode = const Value.absent(),
@@ -76855,6 +77867,7 @@ class $$MutationRecordsTableTableManager
                 clientTime: clientTime,
                 serverAcceptanceTime: serverAcceptanceTime,
                 serverRejectionTime: serverRejectionTime,
+                acknowledgedAt: acknowledgedAt,
                 payload: payload,
                 outcome: outcome,
                 reasonCode: reasonCode,
@@ -76880,6 +77893,7 @@ class $$MutationRecordsTableTableManager
                 required String clientTime,
                 Value<String?> serverAcceptanceTime = const Value.absent(),
                 Value<String?> serverRejectionTime = const Value.absent(),
+                Value<String?> acknowledgedAt = const Value.absent(),
                 required String payload,
                 required String outcome,
                 Value<String?> reasonCode = const Value.absent(),
@@ -76903,6 +77917,7 @@ class $$MutationRecordsTableTableManager
                 clientTime: clientTime,
                 serverAcceptanceTime: serverAcceptanceTime,
                 serverRejectionTime: serverRejectionTime,
+                acknowledgedAt: acknowledgedAt,
                 payload: payload,
                 outcome: outcome,
                 reasonCode: reasonCode,

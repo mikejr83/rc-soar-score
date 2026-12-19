@@ -93,6 +93,16 @@ void main() {
     expect(text.tooltip, contains('Not synced yet'));
   });
 
+  test('final refusals are mentioned but do not change the label', () {
+    final text = _text(
+      SyncScopeSummary(refusedFinal: 2, lastSyncedAt: synced),
+      syncing: false,
+    );
+    expect(text.label, isNot('Changes refused'));
+    expect(text.tooltip, contains('2 refused changes cannot be fixed'));
+    expect(text.tooltip, isNot(contains('needs your attention')));
+  });
+
   test('conflicts and refused changes have their own words', () {
     final conflicts = _text(
       SyncScopeSummary(rejectedChanges: 1, conflicts: 1, lastSyncedAt: synced),

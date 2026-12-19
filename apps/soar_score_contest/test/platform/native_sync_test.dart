@@ -260,6 +260,52 @@ void main() {
       expect(refused.single.reason, 'Locked.');
     });
 
+    test('a final refusal is listed but does not need attention', () async {
+      final contest = await saveContest(core.Id.create());
+      final scope = core.ContestScopeKey(contest.id);
+      final store = DriftSyncStore(server.database);
+      final pending = (await store.pendingMutations(scope)).single;
+      await store.recordOutcome(
+        mutationId: pending.id,
+        outcome: core.MutationOutcome.rejected,
+        serverRejectionTime: DateTime.utc(2026, 4, 2),
+        reasonCode: 'unauthorized',
+      );
+
+      await sync.appSync.refresh(scope);
+
+      final summary = sync.appSync.state.of(scope)!;
+      expect(summary.rejectedChanges, 0);
+      expect(summary.refusedFinal, 1);
+      expect(summary.needsAttention, 0);
+      final refused = await sync.appSync.refusedChanges(scope);
+      expect(refused.single.actionable, isFalse);
+      expect(refused.single.isOpen, isTrue);
+    });
+
+    test('a dismissed refusal leaves the counts and stays listed', () async {
+      final contest = await saveContest(core.Id.create());
+      final scope = core.ContestScopeKey(contest.id);
+      final store = DriftSyncStore(server.database);
+      final pending = (await store.pendingMutations(scope)).single;
+      await store.recordOutcome(
+        mutationId: pending.id,
+        outcome: core.MutationOutcome.rejected,
+        serverRejectionTime: DateTime.utc(2026, 4, 2),
+        reasonCode: 'locked',
+      );
+      await sync.appSync.refresh(scope);
+      expect(sync.appSync.state.of(scope)!.needsAttention, 1);
+
+      final refused = await sync.appSync.refusedChanges(scope);
+      await sync.appSync.dismissRefusals(scope, {refused.single.mutationId!});
+
+      expect(sync.appSync.state.of(scope)!.needsAttention, 0);
+      final after = await sync.appSync.refusedChanges(scope);
+      expect(after.single.isOpen, isFalse);
+      expect(after.single.acknowledgedAt, isNotNull);
+    });
+
     test('refused changes are listed newest first', () async {
       final contest = await saveContest(core.Id.create());
       final scope = core.ContestScopeKey(contest.id);

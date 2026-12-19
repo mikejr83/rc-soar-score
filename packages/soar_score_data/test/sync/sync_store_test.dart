@@ -261,6 +261,126 @@ void _tests(Backend backend) {
     });
   });
 
+  group('refusals (#499)', () {
+    late core.Contest latest;
+    // Two refused changes: one the director can act on, one that is final.
+    Future<(core.ContestScopeKey, core.Id, core.Id)> twoRefused() async {
+      final scope = core.ContestScopeKey(a.id);
+      latest = await inst.unitOfWork.run(
+        (c) => c.save(a, metadata: metadata()),
+      );
+      final pending = await inst.syncStore.pendingMutations(scope);
+      expect(pending, hasLength(2));
+      await inst.syncStore.recordOutcome(
+        mutationId: pending.first.id,
+        outcome: core.MutationOutcome.rejected,
+        reasonCode: 'locked',
+      );
+      await inst.syncStore.recordOutcome(
+        mutationId: pending.last.id,
+        outcome: core.MutationOutcome.rejected,
+        reasonCode: 'unauthorized',
+      );
+      return (scope, pending.first.id, pending.last.id);
+    }
+
+    test('counts final refusals apart from actionable ones', () async {
+      final (scope, _, _) = await twoRefused();
+      final status = await inst.syncStore.status(scope);
+      expect(status.rejectedMutations, 1);
+      expect(status.refusedFinalMutations, 1);
+      final refusals = await inst.syncStore.refusals(scope);
+      expect(refusals.map((r) => r.actionable), [true, false]);
+      expect(refusals.every((r) => r.open), isTrue);
+    });
+
+    test('a dismissed refusal leaves the counts and stays listed', () async {
+      final (scope, actionable, _) = await twoRefused();
+      final at = DateTime.utc(2026, 5, 2, 9);
+
+      await inst.syncStore.acknowledgeRefusals(scope, {actionable}, at: at);
+
+      final status = await inst.syncStore.status(scope);
+      expect(status.rejectedMutations, 0);
+      expect(status.refusedFinalMutations, 1);
+      final refusals = await inst.syncStore.refusals(scope);
+      expect(refusals, hasLength(2));
+      expect(
+        refusals.firstWhere((r) => r.mutation.id == actionable).acknowledgedAt,
+        at,
+      );
+      // The mutation itself still counts as refused for dependents.
+      expect(await inst.syncStore.rejectedMutations(scope), hasLength(2));
+    });
+
+    test('dismissing again keeps the first time; dismiss all clears', () async {
+      final (scope, actionable, finalOne) = await twoRefused();
+      await inst.syncStore.acknowledgeRefusals(scope, {
+        actionable,
+      }, at: DateTime.utc(2026, 5, 2, 9));
+      await inst.syncStore.acknowledgeRefusals(scope, {
+        actionable,
+        finalOne,
+      }, at: DateTime.utc(2026, 5, 3, 9));
+      final refusals = await inst.syncStore.refusals(scope);
+      expect(refusals.map((r) => r.acknowledgedAt), [
+        DateTime.utc(2026, 5, 2, 9),
+        DateTime.utc(2026, 5, 3, 9),
+      ]);
+      final status = await inst.syncStore.status(scope);
+      expect(status.rejectedMutations, 0);
+      expect(status.refusedFinalMutations, 0);
+    });
+
+    test('ignores ids of another scope and of accepted mutations', () async {
+      final (scope, actionable, _) = await twoRefused();
+      await inst.syncStore.acknowledgeRefusals(core.ContestScopeKey(b.id), {
+        actionable,
+      }, at: DateTime.utc(2026, 5, 2));
+      expect(
+        (await inst.syncStore.refusals(scope)).every((r) => r.open),
+        isTrue,
+      );
+    });
+
+    test(
+      'a later accepted change to the entity makes a refusal moot',
+      () async {
+        final (scope, _, _) = await twoRefused();
+        await inst.unitOfWork.run((c) => c.save(latest, metadata: metadata()));
+        final fresh = (await inst.syncStore.pendingMutations(scope)).single;
+        await inst.syncStore.recordOutcome(
+          mutationId: fresh.id,
+          outcome: core.MutationOutcome.accepted,
+          sequence: 5,
+          serverAcceptanceTime: DateTime.utc(2026, 5, 1, 13),
+        );
+
+        final refusals = await inst.syncStore.refusals(scope);
+        expect(refusals.every((r) => r.moot && !r.open), isTrue);
+        final status = await inst.syncStore.status(scope);
+        expect(status.rejectedMutations, 0);
+        expect(status.refusedFinalMutations, 0);
+      },
+    );
+
+    test('a new refusal after a dismissal counts as new', () async {
+      final (scope, actionable, finalOne) = await twoRefused();
+      await inst.syncStore.acknowledgeRefusals(scope, {
+        actionable,
+        finalOne,
+      }, at: DateTime.utc(2026, 5, 2));
+      await inst.unitOfWork.run((c) => c.save(latest, metadata: metadata()));
+      final fresh = (await inst.syncStore.pendingMutations(scope)).single;
+      await inst.syncStore.recordOutcome(
+        mutationId: fresh.id,
+        outcome: core.MutationOutcome.rejected,
+        reasonCode: 'locked',
+      );
+      expect((await inst.syncStore.status(scope)).rejectedMutations, 1);
+    });
+  });
+
   group('status', skip: _clientOnly(backend), () {
     test('counts the outbox, conflicts and the position', () async {
       final scope = core.ContestScopeKey(a.id);

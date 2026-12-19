@@ -8442,11 +8442,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncRefusedByService => 'Refused by the service';
 
   @override
+  String get syncRefusedDismiss => 'Dismiss';
+
+  @override
+  String get syncRefusedDismissAll => 'Dismiss all';
+
+  @override
+  String syncRefusedDismissedAt(String time) {
+    return 'Dismissed $time';
+  }
+
+  @override
+  String syncRefusedDismissedTitle(int count) {
+    return 'Dismissed ($count)';
+  }
+
+  @override
+  String get syncRefusedFinalExplain =>
+      'The service will never accept these. They do not count as needing attention.';
+
+  @override
+  String get syncRefusedFinalHeading => 'Cannot be fixed';
+
+  @override
+  String get syncRefusedFinalRow => 'Refused, cannot be fixed';
+
+  @override
   String get syncRefusedLoading => 'Loading…';
 
   @override
   String get syncRefusedNone =>
       'None. The service accepted every change it has answered.';
+
+  @override
+  String get syncRefusedReplaced => 'Replaced by a later accepted change';
 
   @override
   String get syncRefusedScorePromotion => 'Mark official';
@@ -8530,6 +8559,17 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$count changes waiting to be sent',
       one: '1 change waiting to be sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncTooltipRefusedFinal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count refused changes cannot be fixed',
+      one: '1 refused change cannot be fixed',
     );
     return '$_temp0';
   }

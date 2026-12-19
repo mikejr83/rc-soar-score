@@ -41,9 +41,20 @@ class SyncProfileBinding {
 
   int get generation => _acting.profileGeneration;
 
+  /// A pin for work the director starts now, not part of an exchange: what
+  /// the profile and the sign-in are at this moment. Read [generation] before
+  /// any await and pass it in.
+  SyncPin pinNow({required int generation, required core.Id? owner}) => SyncPin(
+    generation: generation,
+    owner: owner,
+    lease: owner == null ? _acting.lease() : _acting.leaseFor(owner),
+  );
+
   /// Runs [write] pinned to the exchange in progress.
-  Future<T> write<T>(Future<T> Function() write) async {
-    final pin = _pin;
+  Future<T> write<T>(Future<T> Function() write) => writeUnder(_pin, write);
+
+  /// Runs [write] pinned to [pin]; unpinned when there is none.
+  Future<T> writeUnder<T>(SyncPin? pin, Future<T> Function() write) async {
     if (pin == null) return write();
     try {
       return await _acting.runPinned(pin, write);
@@ -126,10 +137,13 @@ class ProfileBoundChangeApplier implements core.ReplicatedChangeApplier {
 
 /// A [core.SyncStore] whose writes are pinned; reads are not.
 class ProfileBoundSyncStore implements core.SyncStore {
-  ProfileBoundSyncStore(this._inner, this._binding);
+  ProfileBoundSyncStore(this._inner, this._binding, {this.ownerOf});
 
   final core.SyncStore _inner;
   final SyncProfileBinding _binding;
+
+  /// Tells whose data a contest scope holds, for pinning a dismissal.
+  final Future<core.Id?> Function(core.SyncScopeKey scope)? ownerOf;
 
   @override
   Future<List<core.MutationRecord>> pendingMutations(core.SyncScopeKey scope) =>
@@ -139,6 +153,32 @@ class ProfileBoundSyncStore implements core.SyncStore {
   Future<List<core.MutationRecord>> rejectedMutations(
     core.SyncScopeKey scope,
   ) => _inner.rejectedMutations(scope);
+
+  @override
+  Future<List<core.RefusedMutation>> refusals(core.SyncScopeKey scope) =>
+      _inner.refusals(scope);
+
+  @override
+  Future<void> acknowledgeRefusals(
+    core.SyncScopeKey scope,
+    Set<core.Id> mutationIds, {
+    required DateTime at,
+  }) async {
+    // The director's own action, not part of an exchange: it is pinned to the
+    // profile and sign-in at the moment it was requested, never to the pin
+    // an earlier sync left behind. The generation is read before any await,
+    // so a change while the owner is looked up counts.
+    final generation = _binding.generation;
+    final owner = switch (scope) {
+      core.DirectorScopeKey(:final ownerAccountId) => ownerAccountId,
+      _ => await ownerOf?.call(scope),
+    };
+    final pin = _binding.pinNow(generation: generation, owner: owner);
+    return _binding.writeUnder(
+      pin,
+      () => _inner.acknowledgeRefusals(scope, mutationIds, at: at),
+    );
+  }
 
   @override
   Future<Set<core.Id>> refusedMutationIds(core.SyncScopeKey scope) =>

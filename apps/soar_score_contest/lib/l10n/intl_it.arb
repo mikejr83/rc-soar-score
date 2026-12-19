@@ -11599,6 +11599,44 @@
   "@syncRefusedByService": {
     "description": "Row label: rejected changes."
   },
+  "syncRefusedDismiss": "Ignora",
+  "@syncRefusedDismiss": {
+    "description": "Button: dismiss one refused change so it no longer counts as needing attention."
+  },
+  "syncRefusedDismissAll": "Ignora tutto",
+  "@syncRefusedDismissAll": {
+    "description": "Button: dismiss every open refused change."
+  },
+  "syncRefusedDismissedAt": "Ignorato {time}",
+  "@syncRefusedDismissedAt": {
+    "description": "When a refused change was dismissed.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncRefusedDismissedTitle": "Ignorati ({count})",
+  "@syncRefusedDismissedTitle": {
+    "description": "Title of the collapsed list of dismissed refused changes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncRefusedFinalExplain": "Il servizio non le accetterà mai. Non contano tra le cose che richiedono attenzione.",
+  "@syncRefusedFinalExplain": {
+    "description": "Explains that final refusals are not counted."
+  },
+  "syncRefusedFinalHeading": "Non correggibile",
+  "@syncRefusedFinalHeading": {
+    "description": "Heading of refused changes the service will never accept."
+  },
+  "syncRefusedFinalRow": "Rifiutate, non correggibili",
+  "@syncRefusedFinalRow": {
+    "description": "Row label on the sync details card: refused changes that cannot be fixed."
+  },
   "@syncRefusedLoading": {
     "description": "Loading text in the refused changes card."
   },
@@ -11607,6 +11645,10 @@
     "description": "Empty state in the refused changes card."
   },
   "syncRefusedNone": "Nessuna. Il servizio ha accettato tutte le modifiche a cui ha risposto.",
+  "syncRefusedReplaced": "Sostituito da una modifica successiva accettata",
+  "@syncRefusedReplaced": {
+    "description": "Note on a refused change that a later accepted change made moot."
+  },
   "syncRefusedScorePromotion": "Segna come ufficiale",
   "@syncRefusedScorePromotion": {
     "description": "Name of a refused Mark official change on the sync page."
@@ -11710,6 +11752,15 @@
   "syncTooltipPending": "{count, plural, =1{1 modifica in attesa di invio} other{{count} modifiche in attesa di invio}}",
   "@syncTooltipPending": {
     "description": "Tooltip line of the status bar sync entry: changes not yet sent.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncTooltipRefusedFinal": "{count, plural, =1{1 modifica rifiutata non è correggibile} other{{count} modifiche rifiutate non sono correggibili}}",
+  "@syncTooltipRefusedFinal": {
+    "description": "Tooltip line of the sync status: refused changes that cannot be fixed.",
     "placeholders": {
       "count": {
         "type": "int"

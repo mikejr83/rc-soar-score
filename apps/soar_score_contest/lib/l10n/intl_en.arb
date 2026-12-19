@@ -10396,11 +10396,93 @@
   "@syncRefusedByService": {
     "description": "Row label: rejected changes."
   },
+  "@syncRefusedDismiss": {
+    "description": "Button: dismiss one refused change so it no longer counts as needing attention.",
+    "x-translations": {
+      "de": "Ausblenden",
+      "es": "Descartar",
+      "fr": "Ignorer",
+      "it": "Ignora"
+    }
+  },
+  "@syncRefusedDismissAll": {
+    "description": "Button: dismiss every open refused change.",
+    "x-translations": {
+      "de": "Alle ausblenden",
+      "es": "Descartar todo",
+      "fr": "Tout ignorer",
+      "it": "Ignora tutto"
+    }
+  },
+  "@syncRefusedDismissedAt": {
+    "description": "When a refused change was dismissed.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-translations": {
+      "de": "Ausgeblendet {time}",
+      "es": "Descartado {time}",
+      "fr": "Ignoré {time}",
+      "it": "Ignorato {time}"
+    }
+  },
+  "@syncRefusedDismissedTitle": {
+    "description": "Title of the collapsed list of dismissed refused changes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "Ausgeblendet ({count})",
+      "es": "Descartados ({count})",
+      "fr": "Ignorés ({count})",
+      "it": "Ignorati ({count})"
+    }
+  },
+  "@syncRefusedFinalExplain": {
+    "description": "Explains that final refusals are not counted.",
+    "x-translations": {
+      "de": "Der Dienst wird diese nie akzeptieren. Sie werden nicht als erforderliche Aufmerksamkeit gezählt.",
+      "es": "El servicio nunca las aceptará. No cuentan como que requieren su atención.",
+      "fr": "Le service ne les acceptera jamais. Elles ne comptent pas parmi les éléments à traiter.",
+      "it": "Il servizio non le accetterà mai. Non contano tra le cose che richiedono attenzione."
+    }
+  },
+  "@syncRefusedFinalHeading": {
+    "description": "Heading of refused changes the service will never accept.",
+    "x-translations": {
+      "de": "Nicht behebbar",
+      "es": "No se puede corregir",
+      "fr": "Impossible à corriger",
+      "it": "Non correggibile"
+    }
+  },
+  "@syncRefusedFinalRow": {
+    "description": "Row label on the sync details card: refused changes that cannot be fixed.",
+    "x-translations": {
+      "de": "Abgelehnt, nicht behebbar",
+      "es": "Rechazados, sin solución",
+      "fr": "Refusées, non corrigibles",
+      "it": "Rifiutate, non correggibili"
+    }
+  },
   "@syncRefusedLoading": {
     "description": "Loading text in the refused changes card."
   },
   "@syncRefusedNone": {
     "description": "Empty state in the refused changes card."
+  },
+  "@syncRefusedReplaced": {
+    "description": "Note on a refused change that a later accepted change made moot.",
+    "x-translations": {
+      "de": "Durch eine spätere akzeptierte Änderung ersetzt",
+      "es": "Sustituido por un cambio posterior aceptado",
+      "fr": "Remplacé par une modification ultérieure acceptée",
+      "it": "Sostituito da una modifica successiva accettata"
+    }
   },
   "@syncRefusedScorePromotion": {
     "description": "Name of a refused Mark official change on the sync page."
@@ -10488,6 +10570,20 @@
       "count": {
         "type": "int"
       }
+    }
+  },
+  "@syncTooltipRefusedFinal": {
+    "description": "Tooltip line of the sync status: refused changes that cannot be fixed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-translations": {
+      "de": "{count, plural, =1{1 abgelehnte Änderung ist nicht behebbar} other{{count} abgelehnte Änderungen sind nicht behebbar}}",
+      "es": "{count, plural, =1{1 cambio rechazado no se puede corregir} other{{count} cambios rechazados no se pueden corregir}}",
+      "fr": "{count, plural, =1{1 modification refusée est impossible à corriger} other{{count} modifications refusées sont impossibles à corriger}}",
+      "it": "{count, plural, =1{1 modifica rifiutata non è correggibile} other{{count} modifiche rifiutate non sono correggibili}}"
     }
   },
   "@syncUnrecoverableWarning": {
@@ -15131,8 +15227,16 @@
   "syncNotSyncedYet": "Not synced yet",
   "syncNow": "Sync now",
   "syncRefusedByService": "Refused by the service",
+  "syncRefusedDismiss": "Dismiss",
+  "syncRefusedDismissAll": "Dismiss all",
+  "syncRefusedDismissedAt": "Dismissed {time}",
+  "syncRefusedDismissedTitle": "Dismissed ({count})",
+  "syncRefusedFinalExplain": "The service will never accept these. They do not count as needing attention.",
+  "syncRefusedFinalHeading": "Cannot be fixed",
+  "syncRefusedFinalRow": "Refused, cannot be fixed",
   "syncRefusedLoading": "Loading…",
   "syncRefusedNone": "None. The service accepted every change it has answered.",
+  "syncRefusedReplaced": "Replaced by a later accepted change",
   "syncRefusedScorePromotion": "Mark official",
   "syncRefusedTitle": "Changes the service refused",
   "syncResolveTitle": "Resolve {entityType} conflict",
@@ -15154,6 +15258,7 @@
   "syncTooltipLastSynced": "Last synced {time}",
   "syncTooltipLocalOnly": "This data is only on this device and is not backed up.",
   "syncTooltipPending": "{count, plural, =1{1 change waiting to be sent} other{{count} changes waiting to be sent}}",
+  "syncTooltipRefusedFinal": "{count, plural, =1{1 refused change cannot be fixed} other{{count} refused changes cannot be fixed}}",
   "syncUnrecoverableWarning": "Changes made after the last successful sync cannot be recovered if this installation is lost.",
   "syncUseCompeting": "Use competing change",
   "syncWaitingForNewerService": "Waiting for a newer service",

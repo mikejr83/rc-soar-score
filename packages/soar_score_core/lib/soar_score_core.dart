@@ -108,6 +108,7 @@ export 'repositories/contest_busy_error.dart';
 export 'repositories/stale_revision_error.dart';
 export 'repositories/sync_acceptor_store.dart';
 export 'repositories/sync_scope_key.dart';
+export 'repositories/refused_mutation.dart';
 export 'repositories/sync_status.dart';
 export 'repositories/sync_store.dart';
 export 'repositories/sync_cursor_repository.dart';

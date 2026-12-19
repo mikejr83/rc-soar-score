@@ -196,7 +196,7 @@ class NativeSync {
     final engine = SyncEngine(
       store: binding == null
           ? driftStore
-          : ProfileBoundSyncStore(driftStore, binding),
+          : ProfileBoundSyncStore(driftStore, binding, ownerOf: ownerOf),
       applier: binding == null
           ? applier
           : ProfileBoundChangeApplier(applier, binding),

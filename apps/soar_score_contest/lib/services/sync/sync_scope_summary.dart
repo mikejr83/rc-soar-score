@@ -8,6 +8,7 @@ class SyncScopeSummary extends Equatable {
   const SyncScopeSummary({
     this.pendingChanges = 0,
     this.rejectedChanges = 0,
+    this.refusedFinal = 0,
     this.conflicts = 0,
     this.waitingForNewerService = 0,
     this.lastSyncedAt,
@@ -19,8 +20,13 @@ class SyncScopeSummary extends Equatable {
   /// Changes made here that the service has not yet answered.
   final int pendingChanges;
 
-  /// Changes the service refused.
+  /// Changes the service refused for a reason the director can act on, that
+  /// were neither dismissed nor replaced by a later accepted change.
   final int rejectedChanges;
+
+  /// Changes refused for a final reason (they can never succeed), not
+  /// dismissed. Shown calmly; they do not count as needing attention.
+  final int refusedFinal;
 
   /// Conflicts that need the director's decision.
   final int conflicts;
@@ -43,13 +49,14 @@ class SyncScopeSummary extends Equatable {
   /// True for data with no account behind it: it is not backed up.
   final bool localOnly;
 
-  /// Rejected changes and conflicts: what the director has to look at.
+  /// Actionable refusals and conflicts: what the director has to look at.
   int get needsAttention => rejectedChanges + conflicts;
 
   @override
   List<Object?> get props => [
     pendingChanges,
     rejectedChanges,
+    refusedFinal,
     conflicts,
     waitingForNewerService,
     lastSyncedAt,

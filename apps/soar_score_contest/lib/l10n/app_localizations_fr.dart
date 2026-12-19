@@ -8554,11 +8554,41 @@ class AppLocalizationsFr extends AppLocalizations {
   String get syncRefusedByService => 'Refusé par le service';
 
   @override
+  String get syncRefusedDismiss => 'Ignorer';
+
+  @override
+  String get syncRefusedDismissAll => 'Tout ignorer';
+
+  @override
+  String syncRefusedDismissedAt(String time) {
+    return 'Ignoré $time';
+  }
+
+  @override
+  String syncRefusedDismissedTitle(int count) {
+    return 'Ignorés ($count)';
+  }
+
+  @override
+  String get syncRefusedFinalExplain =>
+      'Le service ne les acceptera jamais. Elles ne comptent pas parmi les éléments à traiter.';
+
+  @override
+  String get syncRefusedFinalHeading => 'Impossible à corriger';
+
+  @override
+  String get syncRefusedFinalRow => 'Refusées, non corrigibles';
+
+  @override
   String get syncRefusedLoading => 'Chargement…';
 
   @override
   String get syncRefusedNone =>
       'Aucun. Le service a accepté toutes les modifications auxquelles il a répondu.';
+
+  @override
+  String get syncRefusedReplaced =>
+      'Remplacé par une modification ultérieure acceptée';
 
   @override
   String get syncRefusedScorePromotion => 'Marquer officiel';
@@ -8642,6 +8672,17 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count modifications en attente d\'envoi',
       one: '1 modification en attente d\'envoi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncTooltipRefusedFinal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modifications refusées sont impossibles à corriger',
+      one: '1 modification refusée est impossible à corriger',
     );
     return '$_temp0';
   }
