@@ -83,7 +83,11 @@ void _tests(Backend backend) {
     final scores = await services.ScoresService(repository).list(contest.id);
 
     final pending = scores.slots
-        .where((slot) => slot.pendingAttempt != null)
+        // The locked score under review also has an attempt: it is official.
+        .where(
+          (slot) =>
+              slot.pendingAttempt != null && slot.placeholder.lockedAt == null,
+        )
         .toList();
     expect(pending, hasLength(4));
     expect(pending.every((slot) => slot.officialScore == null), isTrue);
@@ -106,11 +110,15 @@ void _tests(Backend backend) {
     final reviews = await repository.reviewRequestRepository.listOpenForContest(
       contest.id,
     );
-    expect(reviews, hasLength(1));
+    // The other open review is on a locked score (see the test below).
     final inReview = pending.singleWhere(
       (slot) => slot.placeholder.state == core.ScorePlaceholderState.inReview,
     );
-    expect(reviews.single.scorePlaceholderId, inReview.placeholder.id);
+    expect(
+      reviews.map((r) => r.scorePlaceholderId),
+      contains(inReview.placeholder.id),
+    );
+    expect(reviews, hasLength(2));
 
     // Pending scores are not official, so results and publication ignore them.
     final results = await services.ResultsService(repository).read(contest.id);
@@ -154,7 +162,7 @@ void _tests(Backend backend) {
       final reasons = events.map((e) => e.reason ?? '').toList();
       expect(
         reasons.where((r) => r.startsWith('review requested:')),
-        hasLength(2),
+        hasLength(3),
       );
       expect(
         reasons.where((r) => r.startsWith('review approved:')),
@@ -176,6 +184,29 @@ void _tests(Backend backend) {
       );
     },
   );
+
+  test('the running contest holds an open review on a locked score', () async {
+    final contest = contests['Mountain States Team F5J']!;
+    final scores = await services.ScoresService(repository).list(contest.id);
+
+    final locked = scores.slots
+        .where(
+          (slot) =>
+              slot.placeholder.lockedAt != null &&
+              slot.placeholder.state == core.ScorePlaceholderState.inReview,
+        )
+        .toList();
+    expect(locked, hasLength(1));
+    final reviews = await repository.reviewRequestRepository
+        .listForScorePlaceholder(locked.single.placeholder.id);
+    expect(reviews.single.isOpen, isTrue);
+    expect(reviews.single.participantMessage, isNotEmpty);
+    // Only that score is locked: the request did not lock the group or round.
+    expect(
+      scores.slots.where((s) => s.placeholder.lockedAt != null),
+      hasLength(1),
+    );
+  });
 
   test('only the running contests have pending submissions', () async {
     for (final contest in contests.values) {
