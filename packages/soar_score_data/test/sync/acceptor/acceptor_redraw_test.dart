@@ -140,23 +140,77 @@ void _tests(Backend backend) {
     await expectReplicated();
   });
 
-  test('a redraw larger than a page replicates whole', () async {
-    // 100 pilots over 8 rounds: more records than one page and than the
-    // 1000 the page may grow by.
-    await harness.close();
-    harness = await AcceptorHarness.open(backend);
-    contestId = await harness.drawContestOnClient(
-      pilots: 100,
-      groupsPerRound: 10,
-    );
-    scope = core.ContestScopeKey(contestId);
-    await harness.uploadAll(contestId);
-    await redrawOnClient(firstRound: 1, rounds: 8, groupsPerRound: 10);
-    final sent = await harness.outbox(scope, storedOrder: true);
-    expect(sent.length, greaterThan(1500));
-    expectAllAccepted(sent, await harness.exchange(scope, mutations: sent));
-    await expectReplicated();
-  });
+  test(
+    'a redraw larger than a page is pulled whole, with what follows',
+    () async {
+      // 60 pilots, 6 groups, 12 rounds: 1500+ records in one operation, more
+      // than a page of 500 plus one read to finish it.
+      await harness.close();
+      harness = await AcceptorHarness.open(backend);
+      contestId = await harness.drawContestOnClient(
+        pilots: 60,
+        groupsPerRound: 6,
+      );
+      scope = core.ContestScopeKey(contestId);
+      await harness.uploadAll(contestId);
+      await harness.register(harness.installationB, 'B');
+      // The receiver has the original draw.
+      String? token;
+      var cursor = 0;
+      do {
+        final page = await harness.exchange(
+          scope,
+          installation: harness.installationB,
+          pageToken: token,
+        );
+        cursor = page.serverSequence;
+        token = page.nextPageToken;
+      } while (token != null);
+
+      await redrawOnClient(firstRound: 1, rounds: 12, groupsPerRound: 6);
+      final sent = await harness.outbox(scope, storedOrder: true);
+      expect(sent.length, greaterThan(1500));
+      expectAllAccepted(sent, await harness.exchange(scope, mutations: sent));
+      // An unrelated change after the redraw.
+      final contest = (await harness.stored('Contest', contestId))!;
+      final rename = [
+        harness.save('Contest', {
+          ...contest,
+          'name': 'Renamed after redraw',
+        }, base: contest['revision']! as int),
+      ];
+      expectAllAccepted(
+        rename,
+        await harness.exchange(scope, mutations: rename),
+      );
+
+      final pulled = <AcceptedChange>[];
+      int highest;
+      token = null;
+      do {
+        final page = await harness.exchange(
+          scope,
+          installation: harness.installationB,
+          after: cursor,
+          pageToken: token,
+        );
+        pulled.addAll(page.changes);
+        highest = page.serverSequence;
+        token = page.nextPageToken;
+      } while (token != null);
+
+      expect(pulled.last.sequence, highest);
+      expect(pulled.last.entityType, 'Contest');
+      expect(
+        [for (final c in pulled) c.sequence],
+        [for (var i = cursor + 1; i <= highest; i++) i],
+      );
+      expect(
+        pulled.where((c) => c.entityType == 'ScorePlaceholder').length,
+        greaterThanOrEqualTo(720),
+      );
+    },
+  );
 
   test('an extension uploads as accepted and replicates', () async {
     await redrawOnClient(firstRound: await lastRound() + 1, rounds: 1);
