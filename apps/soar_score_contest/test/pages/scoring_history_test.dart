@@ -239,6 +239,53 @@ void main() {
     );
   });
   testWidgets(
+    'a late landing the scorer zeroed shows no penalty in the breakdown',
+    (tester) async {
+      await tester.pumpWidget(
+        UiAccountInherited(
+          account: FixedUiAccount(Id.create().value),
+          child: MaterialApp(
+            localizationsDelegates: appLocalizationDelegates,
+            supportedLocales: const [Locale('en')],
+            home: ScoreHistoryDialog(
+              title: 'History',
+              landings: const [],
+              zoneId: 'UTC',
+              latePenaltyPoints: 30,
+              load: () async => [
+                PilotHistory(
+                  pilot: 'Pilot',
+                  entries: [
+                    ScoreHistoryEntry(
+                      attemptId: Id.create(),
+                      outcome: ScoreHistoryOutcome.current,
+                      components: const {'late_landing': true},
+                      actorId: Id.create(),
+                      authority: Authority.director,
+                    ),
+                    ScoreHistoryEntry(
+                      attemptId: Id.create(),
+                      outcome: ScoreHistoryOutcome.current,
+                      components: const {
+                        'out_of_bounds': true,
+                        'late_landing': true,
+                        'time_flown': 599,
+                      },
+                      actorId: Id.create(),
+                      authority: Authority.director,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Late landing penalty'), findsNothing);
+    },
+  );
+  testWidgets(
     'discard asks for confirmation and identifies an official score',
     (tester) async {
       final server = ScoringServer();

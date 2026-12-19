@@ -32,7 +32,7 @@ abstract final class ScoreComponentsText {
     ]) {
       if (components[key] == true) parts.add(label);
     }
-    if (components['late_landing'] == true && latePenaltyPoints > 0) {
+    if (latePenaltyPoints > 0 && F3jProfile.appliesLatePenalty(components)) {
       parts.add('Late landing penalty ${latePenaltyPoints.toInt()}');
     }
     final penalty = components['flight_penalty'];

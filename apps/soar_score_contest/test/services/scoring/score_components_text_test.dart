@@ -51,4 +51,30 @@ void main() {
     }, latePenaltyPoints: 30);
     expect(text, isNot(contains('penalty')));
   });
+
+  test('a late landing without a time shows no penalty', () {
+    final text = ScoreComponentsText.describe(const {
+      'late_landing': true,
+    }, latePenaltyPoints: 30);
+    expect(text, contains('Late landing'));
+    expect(text, isNot(contains('penalty')));
+  });
+
+  test('an out-of-bounds score with a stale late flag shows no penalty', () {
+    final text = ScoreComponentsText.describe(const {
+      'out_of_bounds': true,
+      'late_landing': true,
+      'time_flown': 599,
+    }, latePenaltyPoints: 30);
+    expect(text, contains('Out of bounds'));
+    expect(text, isNot(contains('penalty')));
+  });
+
+  test('a low late flight still names the penalty the scorer applied', () {
+    final text = ScoreComponentsText.describe(const {
+      'time_flown': 10,
+      'late_landing': true,
+    }, latePenaltyPoints: 30);
+    expect(text, contains('Late landing penalty 30'));
+  });
 }

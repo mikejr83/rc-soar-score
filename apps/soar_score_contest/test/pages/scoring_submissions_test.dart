@@ -150,6 +150,27 @@ void main() {
     expect(find.textContaining('Late landing penalty 30'), findsNWidgets(2));
   });
 
+  testWidgets(
+    'a late landing the scorer zeroed shows no penalty on either side',
+    (tester) async {
+      final first = scoringAssignmentId(1, 1);
+      const noTime = {'late_landing': true};
+      const oob = {
+        'out_of_bounds': true,
+        'late_landing': true,
+        'time_flown': 599,
+      };
+      final server =
+          ScoringServer(disciplineProfileId: SystemDisciplineProfiles.f3jId)
+            ..submissionReview = true
+            ..seedScore(first, noTime)
+            ..submissionConflicts.add(_conflict(1, yours: noTime, theirs: oob));
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+
+      expect(find.textContaining('Late landing penalty'), findsNothing);
+    },
+  );
+
   testWidgets('acknowledging removes the conflict, badge and panel', (
     tester,
   ) async {
