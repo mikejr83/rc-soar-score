@@ -16,6 +16,8 @@ import '../support/fake_auth_session.dart';
 /// A sync's local writes belong to the exchange that brought them: once the
 /// profile changed or the sign-in ended after the request was sent, the
 /// response is not stored and the cursor does not move.
+final _rowId = core.Id.parse('019c0000-0000-7000-8000-000000000001');
+
 void main() {
   late Directory dir;
   late EmbeddedServer server;
@@ -93,6 +95,59 @@ void main() {
     await auth.signIn();
     expect(acting.actAs(accountA, epoch: epoch.value), isTrue);
     await expectRefusedAndUnmoved();
+  });
+
+  group('dismissing a refusal', () {
+    Future<void> insertRejected() => server.database.customStatement(
+      'INSERT INTO mutation_records (id, owner_account_id, entity_type, '
+      'entity_id, client_mutation_id, authority, client_time, payload, '
+      "outcome, reason_code) VALUES ('${_rowId.value}', '${accountA.value}', 'Account', "
+      "'e1', 'cm-1', 'Director', '2026-01-01T00:00:00Z', '{}', 'Rejected', "
+      "'locked')",
+    );
+
+    Future<String?> acknowledgedAt() async =>
+        (await server.database
+                .customSelect(
+                  "SELECT acknowledged_at FROM mutation_records WHERE id = '${_rowId.value}'",
+                )
+                .getSingle())
+            .readNullable<String>('acknowledged_at');
+
+    final at = DateTime.utc(2026, 2, 1);
+
+    test('ignores the pin an old exchange left behind', () async {
+      await insertRejected();
+      sendExchange();
+      // The sign-in ended and began again since that exchange: its pin is
+      // stale, but the director's request is made under the new sign-in.
+      acting.actAsLocal();
+      await auth.signOut();
+      await auth.signIn();
+      expect(acting.actAs(accountA, epoch: epoch.value), isTrue);
+
+      await bound.acknowledgeRefusals(scope, {_rowId}, at: at);
+
+      expect(await acknowledgedAt(), at.toIso8601String());
+    });
+
+    test('a sign-out while it is queued applies nothing', () async {
+      await insertRejected();
+      final pending = bound.acknowledgeRefusals(scope, {_rowId}, at: at);
+      acting.actAsLocal(); // signed out before the write finished
+
+      await expectLater(pending, throwsA(isA<ApiNetworkError>()));
+      expect(await acknowledgedAt(), isNull);
+    });
+
+    test('another account signing in applies nothing to its profile', () async {
+      await insertRejected();
+      final pending = bound.acknowledgeRefusals(scope, {_rowId}, at: at);
+      acting.signedIn('auth0|b');
+
+      await expectLater(pending, throwsA(isA<ApiNetworkError>()));
+      expect(await acknowledgedAt(), isNull);
+    });
   });
 
   test('an applied change that crosses a transition is refused', () async {

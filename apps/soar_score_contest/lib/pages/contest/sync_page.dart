@@ -179,8 +179,12 @@ class _RefusedState extends State<_Refused> {
   }
 
   Future<void> _dismiss(Set<Id> ids) async {
-    await widget.sync.dismissRefusals(widget.scope, ids);
-    // The dismissal may have waited behind a sync, and the page may be gone.
+    try {
+      await widget.sync.dismissRefusals(widget.scope, ids);
+    } on ApiNetworkError {
+      // The sign-in or profile changed since the request, so nothing was
+      // dismissed; the list below shows what is still refused.
+    }
     if (!mounted) return;
     await _load();
   }

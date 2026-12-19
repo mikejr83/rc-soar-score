@@ -315,6 +315,35 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a dismissal refused because the session changed is quiet', (
+    tester,
+  ) async {
+    final id = Id.create();
+    final sync =
+        FakeAppSync(state: _state(const SyncScopeSummary(rejectedChanges: 1)))
+          ..dismissError = ApiNetworkError(
+            'session changed',
+            requestUri: Uri.parse('http://localhost'),
+          )
+          ..refused = [
+            RefusedChange(
+              mutationId: id,
+              entityType: 'OfficialScore',
+              entityId: Id.create(),
+              madeAt: DateTime.utc(2026, 10, 13, 17),
+              reasonCode: 'locked',
+            ),
+          ];
+    await _pump(tester, sync);
+
+    await tester.tap(find.byKey(ValueKey('refused-dismiss-${id.value}')));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    // Nothing was dismissed, so the refusal is still listed.
+    expect(find.byKey(ValueKey('refused-dismiss-${id.value}')), findsOneWidget);
+  });
+
   testWidgets('a refused discard shows the service reason', (tester) async {
     final sync =
         FakeAppSync(state: _state(const SyncScopeSummary(rejectedChanges: 1)))

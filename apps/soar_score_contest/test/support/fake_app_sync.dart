@@ -77,10 +77,15 @@ class FakeAppSync implements AppSync {
   /// behind a running sync.
   Future<void>? dismissGate;
 
+  /// When set, [dismissRefusals] throws it, like a session that ended.
+  Object? dismissError;
+
   @override
   Future<void> dismissRefusals(SyncScopeKey scope, Set<Id> mutationIds) async {
     dismissed.add(mutationIds);
     await dismissGate;
+    final error = dismissError;
+    if (error != null) throw error;
     refused = [
       for (final change in refused)
         mutationIds.contains(change.mutationId)
