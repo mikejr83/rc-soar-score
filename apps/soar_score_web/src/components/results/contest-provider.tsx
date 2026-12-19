@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 
-import { loadContest, type ContestLoadResult } from "@/lib/results/contest-load";
+import { loadCurrentContest, type ContestLoadResult } from "@/lib/results/contest-load";
 
 interface ContestContextValue {
   contestId: string;
@@ -28,8 +28,8 @@ export function ContestProvider({ contestId, children }: { contestId: string; ch
 
   useEffect(() => {
     const controller = new AbortController();
-    loadContest(contestId, controller.signal).then((r) => {
-      if (!controller.signal.aborted) setLoaded({ key, result: r });
+    void loadCurrentContest(contestId, controller.signal, (result) => {
+      setLoaded({ key, result });
     });
     return () => controller.abort();
   }, [contestId, key]);

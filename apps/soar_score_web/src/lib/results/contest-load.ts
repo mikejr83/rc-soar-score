@@ -12,6 +12,16 @@ export type ContestLoadResult =
 
 const idShape = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+/** Delivers the result only while the caller still wants this request. */
+export async function loadCurrentContest(
+  contestId: string,
+  signal: AbortSignal,
+  onResult: (result: ContestLoadResult) => void,
+): Promise<void> {
+  const result = await loadContest(contestId, signal);
+  if (!signal.aborted) onResult(result);
+}
+
 export async function loadContest(
   contestId: string,
   signal?: AbortSignal,

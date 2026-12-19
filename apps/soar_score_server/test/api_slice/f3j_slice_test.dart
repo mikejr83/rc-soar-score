@@ -16,7 +16,6 @@ const _pilots = 6;
 String _profileId(int n) => '019c0000-0000-7000-8000-0000000001${_pad(n)}';
 String _participationId(int n) =>
     '019c0000-0000-7000-8000-0000000002${_pad(n)}';
-int _participationNumber(String id) => int.parse(id.substring(id.length - 2));
 String _pad(int n) => n.toString().padLeft(2, '0');
 
 /// The F3J slice through the deployed server's handler: create a contest,
@@ -87,7 +86,11 @@ void _tests(SliceBackend backend) {
         'POST',
         '/participants',
         status: 201,
-        body: {'id': _profileId(n), 'first_name': 'P$n', 'last_name': 'X'},
+        body: {
+          'id': _profileId(n),
+          'first_name': n <= 2 ? 'Sam' : 'P$n',
+          'last_name': 'Pilot$n',
+        },
       );
       await api.expectOk(
         'POST',
@@ -162,7 +165,7 @@ void _tests(SliceBackend backend) {
   test('create, draw, score, publish and read it publicly', () async {
     var mutations = 0;
     for (final round in rounds.take(2)) {
-      for (var n = 1; n <= _pilots; n++) {
+      for (var n = _pilots; n >= 1; n--) {
         final slot = assignments.singleWhere(
           (a) =>
               a['scheduled_round_id'] == round['id'] &&
@@ -230,25 +233,44 @@ void _tests(SliceBackend backend) {
     expect(projection['participants'], hasLength(_pilots));
     expect(projection['scores'], hasLength(2 * _pilots));
 
-    // The public standings are the director's standings, pilot for pilot.
-    final nameOf = {
-      for (final p in (projection['participants']! as List).cast<Map>())
-        p['pilot_key']: (p['details'] as Map)['first_name'],
+    final publicPilots = await repository.publicationParticipantRepository
+        .listForPublication(core.Id.parse(publicationId));
+    final keyOf = {
+      for (final p in publicPilots) p.sourceParticipationId!.value: p.pilotKey,
     };
+    final participants = (projection['participants']! as List).cast<Map>();
+    expect(
+      participants
+          .where((p) => (p['details'] as Map)['first_name'] == 'Sam')
+          .map((p) => p['pilot_key']),
+      unorderedEquals([keyOf[_participationId(1)], keyOf[_participationId(2)]]),
+    );
     final publicRound = ((projection['standings']! as Map)['rounds']! as List)
         .cast<Map>()
         .singleWhere((r) => r['as_of_round'] == 2);
-    final publicByName = {
-      for (final p in (publicRound['pilots']! as List).cast<Map>())
-        nameOf[p['pilot_key']]: (p['place'], p['overall_score']),
-    };
-    expect(publicByName, {
-      for (final s in standings)
-        'P${_participationNumber(s['contest_participation_id']! as String)}': (
-          s['place'],
-          s['overall_score'],
-        ),
-    });
+    expect(
+      (publicRound['pilots']! as List).cast<Map>().map(
+        (p) => (p['pilot_key'], p['place'], p['overall_score']),
+      ),
+      unorderedEquals([
+        for (final s in standings)
+          (
+            keyOf[s['contest_participation_id']],
+            s['place'],
+            s['overall_score'],
+          ),
+      ]),
+    );
+    expect(
+      (projection['scores']! as List).cast<Map>().map(
+        (s) => (s['round'], s['pilot_key'], s['raw_points']),
+      ),
+      unorderedEquals([
+        for (final round in [1, 2])
+          for (var n = 1; n <= _pilots; n++)
+            (round, keyOf[_participationId(n)], 650 - n * 10),
+      ]),
+    );
 
     await api.expectOk(
       'PATCH',
