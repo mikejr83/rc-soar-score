@@ -17,6 +17,10 @@ on:
         description: "Version to build as, without the leading v (for example 0.1.0-alpha.1)"
         required: true
         default: "0.0.0-dryrun"
+      upload_to_store:
+        description: "Also upload the Store package to Partner Center as a draft (use the real version, for example 0.2.1)"
+        type: boolean
+        default: false
 
 env:
   FLUTTER_VERSION: 3.50.x
@@ -199,7 +203,7 @@ jobs:
   store-draft:
     name: Upload Store draft
     needs: windows-zip
-    if: github.event_name == 'release' && !github.event.release.prerelease
+    if: (github.event_name == 'release' && !github.event.release.prerelease) || (github.event_name == 'workflow_dispatch' && inputs.upload_to_store)
     runs-on: windows-latest
     environment: Production
     # Two releases close together would otherwise race: the second publish
@@ -240,3 +244,15 @@ jobs:
           if (-not $msix) { throw 'The Store package was not downloaded' }
           msstore publish $msix --appId $env:STORE_PRODUCT_ID --noCommit
           if ($LASTEXITCODE -ne 0) { throw 'msstore publish failed' }
+
+          # msstore says "uploaded" even when the draft did not take the package
+          # (v0.2.0, v0.2.1). Read the draft back and fail unless it lists it.
+          $name = [System.IO.Path]::GetFileName($msix)
+          $draft = (msstore submission get $env:STORE_PRODUCT_ID | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'msstore submission get failed' }
+          $files = [regex]::Matches($draft, '"fileName":\s*"([^"]+)"[^}]*?"fileStatus":\s*"([^"]+)"') |
+            ForEach-Object { "$($_.Groups[1].Value) ($($_.Groups[2].Value))" }
+          "Packages in the draft: $($files -join ', ')"
+          if ($draft -notmatch [regex]::Escape($name)) {
+            throw "The Store draft does not list $name"
+          }
