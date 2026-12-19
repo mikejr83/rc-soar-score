@@ -1076,12 +1076,43 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
       final row = (await rowOf(tester, reviewed))!;
       final chip = _key('score-indicator-review-${row.id.value}');
       await pumpUntilFound(tester, chip);
+      final id = row.id.value;
+      final openRequest = _key('score-indicator-review-open-$id');
 
-      await tapVisible(
-        tester,
-        _key('score-indicator-review-open-${row.id.value}'),
-      );
+      // #1213: the director locks the score; the request stays, and the
+      // dialog allows Reject and Close request but not Approve.
+      Future<void> toggleLock() async {
+        await tapVisible(tester, _key('row-menu-$id'));
+        await tapVisible(tester, _key('menu-lock-score'));
+        await pumpUntilFound(tester, _key('score-lock-dialog'));
+        await tapVisible(tester, _key('score-lock-confirm'));
+        await pumpUntilGone(tester, _key('score-lock-dialog'));
+      }
+
+      await toggleLock();
+      await pumpUntilFound(tester, find.text('1 score locked'));
+      expect(find.text(AppLocalizationsEn().scoreReviewChipLocked), findsOne);
+      await tapVisible(tester, openRequest);
       await pumpUntilFound(tester, _key('review-dialog'));
+      expect(_key('review-locked-note'), findsOneWidget);
+      expect(
+        tester.widget<FilledButton>(_key('review-approve')).onPressed,
+        isNull,
+      );
+      expect(
+        tester.widget<OutlinedButton>(_key('review-reject')).onPressed,
+        isNotNull,
+      );
+      await tapVisible(tester, _key('review-cancel'));
+      await pumpUntilGone(tester, _key('review-dialog'));
+
+      // Unlock, approve below, then lock it again.
+      await toggleLock();
+      await pumpUntilGone(tester, find.text('1 score locked'));
+
+      await tapVisible(tester, openRequest);
+      await pumpUntilFound(tester, _key('review-dialog'));
+      expect(_key('review-locked-note'), findsNothing);
       // The request names what the pilot asked for (8:15) and its message.
       expect(
         tester.widget<Text>(_key('review-proposed')).data,
@@ -1107,6 +1138,10 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
       expect(saved.slot!.officialScore!.components['time_flown'], 495);
       expect(saved.hasOpenReview, isFalse);
       expect(chip, findsNothing);
+      await toggleLock();
+      await pumpUntilFound(tester, find.text('1 score locked'));
+      await toggleLock();
+      await pumpUntilGone(tester, find.text('1 score locked'));
       await leaveGroupDiscardingPending(tester);
     }),
     webOnly: true,

@@ -306,6 +306,28 @@ void _tests(SliceBackend backend) {
     body: {'decision': decision, 'message': ?message},
   );
 
+  /// Locks or unlocks through the lock route, as the contest app does.
+  Future<void> setLock(
+    String action,
+    String scope,
+    int round,
+    int pilot,
+  ) async {
+    final assignment = assignmentOf(round, pilot);
+    final answer = await api.send(
+      'POST',
+      '/contests/$_contestId/locks',
+      body: {
+        'action': action,
+        'scope': scope,
+        if (scope == 'score') 'assignment_id': assignment['id'],
+        if (scope != 'score') 'round_id': rounds[round - 1]['id'],
+        if (scope == 'group') 'group': assignment['group'],
+      },
+    );
+    expect(answer.status, 200, reason: '${answer.body}');
+  }
+
   Future<core.ReviewRequest> onlyReview(int round, int pilot) async =>
       (await reviewsOf(round, pilot)).single;
 
@@ -455,30 +477,41 @@ void _tests(SliceBackend backend) {
       expect(code(again), 'review_closed');
     });
 
-    test('is refused on a locked score', () async {
+    test('is refused on a locked score, group or round', () async {
       await submit(1, 1);
       await review(1);
       final stored = await onlyReview(1, 1);
-      final placeholder = await placeholderOf(1, 1);
-      await repository.scorePlaceholderRepository.save(
-        core.ScorePlaceholder(
-          id: placeholder.id,
-          contestId: placeholder.contestId,
-          contestParticipationId: placeholder.contestParticipationId,
-          assignmentId: placeholder.assignmentId,
-          state: placeholder.state,
-          scoreRevision: placeholder.scoreRevision,
-          currentAttemptId: placeholder.currentAttemptId,
-          lockedBy: api.director,
-          lockedAt: DateTime.utc(2026, 10, 17, 17),
-          revision: placeholder.revision,
-        ),
-        metadata: director('lock-1'),
-      );
-      final answer = await decide(stored, 'approve');
-      expect(answer.status, 409);
-      expect(errorCode(answer), 'score_locked');
-      expect((await onlyReview(1, 1)).isOpen, isTrue);
+      for (final (scope, expected) in [
+        ('score', 'score_locked'),
+        ('group', 'group_locked'),
+        ('round', 'round_locked'),
+      ]) {
+        await setLock('lock', scope, 1, 1);
+        final answer = await decide(stored, 'approve');
+        expect(answer.status, 409, reason: scope);
+        expect(errorCode(answer), expected, reason: scope);
+        expect((await onlyReview(1, 1)).isOpen, isTrue, reason: scope);
+        await setLock('unlock', scope, 1, 1);
+      }
+    });
+
+    test('works after lock, request, unlock and lock again', () async {
+      await submit(1, 1);
+      await setLock('lock', 'score', 1, 1);
+      // The pilot can still ask; the lock stays as it is.
+      final asked = await review(1);
+      expect(asked.$1, 201, reason: '${asked.$2}');
+      expect((await placeholderOf(1, 1)).isLocked, isTrue);
+      final stored = await onlyReview(1, 1);
+
+      expect(errorCode(await decide(stored, 'approve')), 'score_locked');
+      await setLock('unlock', 'score', 1, 1);
+      expect((await decide(stored, 'approve')).status, 201);
+      await setLock('lock', 'score', 1, 1);
+
+      final official = (await officialOf(1, 1))!;
+      expect(official.components, _proposal);
+      expect((await placeholderOf(1, 1)).isLocked, isTrue);
     });
 
     test('is refused in a completed contest', () async {
@@ -495,6 +528,21 @@ void _tests(SliceBackend backend) {
 
   group('rejecting', () {
     setUp(() => open());
+
+    test('works on a locked score and leaves the lock', () async {
+      await submit(1, 1);
+      await review(1);
+      final stored = await onlyReview(1, 1);
+      await setLock('lock', 'score', 1, 1);
+      await setLock('lock', 'round', 1, 1);
+
+      final answer = await decide(stored, 'reject', message: 'Log shows 540.');
+      expect(answer.status, 201, reason: '${answer.body}');
+      expect(answer.body['state'], 'Rejected');
+      final placeholder = await placeholderOf(1, 1);
+      expect(placeholder.isLocked, isTrue);
+      expect((await officialOf(1, 1))!.components, _score);
+    });
 
     test('makes a waiting submission official as it is', () async {
       await submit(1, 1);
@@ -645,6 +693,19 @@ void _tests(SliceBackend backend) {
 
   group('superseding', () {
     setUp(() => open());
+
+    test('works on a locked score and leaves the lock', () async {
+      await submit(1, 1);
+      await review(1);
+      final stored = await onlyReview(1, 1);
+      await setLock('lock', 'score', 1, 1);
+      await setLock('lock', 'group', 1, 1);
+
+      final answer = await decide(stored, 'supersede');
+      expect(answer.status, 201, reason: '${answer.body}');
+      expect((await placeholderOf(1, 1)).isLocked, isTrue);
+      expect(await officialOf(1, 1), isNull);
+    });
 
     test('closes a current review without a score change', () async {
       await submit(1, 1);

@@ -32,9 +32,12 @@ class ReviewService {
   /// first answer ([ReviewRequestResult.replayed]); with another it is a
   /// `mutation_conflict`.
   ///
+  /// A locked score, group or round does not stop a request: the request is
+  /// stored and no lock changes. The director unlocks the score to approve it.
+  ///
   /// Throws a [ContestStateError] with `review_requests_disabled` (the
-  /// contest does not take reviews), `score_locked`, `group_locked`,
-  /// `round_locked` or `contest_locked`, `review_closed` (a director decided
+  /// contest does not take reviews), `scoring_closed` (the contest is locked
+  /// or completed), `review_closed` (a director decided
   /// the score), `review_not_available` (the flight has no score yet) or
   /// `review_already_open`; and a [ParticipantSubmissionRefusal] for a proposal
   /// with a rejected or invalid field (the cumulative penalty is never
@@ -81,6 +84,7 @@ class ReviewService {
       scoreRevision: found.placeholder?.scoreRevision ?? 0,
       components: found.current ?? const {},
       unavailableCode: found.refusal?.code,
+      locked: found.locked,
       review: found.latest,
     );
   }
@@ -305,8 +309,9 @@ class ReviewService {
   /// The flight's slot with what a review of it starts from, the latest
   /// request on it and the reason a new one is refused, if any.
   ///
-  /// A refusal never hides the score and review: a locked or closed flight
-  /// still answers what stands on it.
+  /// A refusal never hides the score and review: a closed flight still
+  /// answers what stands on it. A lock is no refusal; it is reported in
+  /// [_ReviewTarget.locked].
   Future<_ReviewTarget> _find(
     ParticipantAccess access,
     Contest contest,
@@ -324,9 +329,10 @@ class ReviewService {
     }
     var placeholder = found.placeholder!;
     ContestStateError? refusal;
-    // The slot guard (locked round or group, moved or retired pilot, ...).
-    // It also takes the slot for update; when it refuses, the flight's own
-    // read of the slot stands in.
+    // The slot guard (moved or retired pilot, ...). Locks are looked at but
+    // do not refuse a review. It also takes the slot for update; when it
+    // refuses, the flight's own read of the slot stands in.
+    var lockedAbove = false;
     if (flight != null && !found.canBeSubmitted && !found.hasScore) {
       refusal = ContestStateError(
         'flight_replaced',
@@ -334,10 +340,13 @@ class ReviewService {
       );
     } else {
       try {
-        placeholder = (await _scores._requireSlot(
+        final slot = await _scores._requireSlot(
           access.contestId,
           found.assignment.id,
-        )).placeholder;
+          ignoreLocks: true,
+        );
+        placeholder = slot.placeholder;
+        lockedAbove = slot.lockedAbove;
       } on ContestStateError catch (error) {
         refusal = error;
       }
@@ -399,12 +408,7 @@ class ReviewService {
         placeholder.state == ScorePlaceholderState.inReview) {
       refusal = _alreadyOpen();
     } else if (refusal != null) {
-      // A locked or moved slot, kept from above.
-    } else if (placeholder.isLocked) {
-      refusal = ContestStateError(
-        'score_locked',
-        'this score is locked; ask the director',
-      );
+      // A moved or replaced slot, kept from above.
     } else if (placeholder.isReviewClosed(official)) {
       refusal = ContestStateError(
         'review_closed',
@@ -422,6 +426,7 @@ class ReviewService {
       current: current,
       latest: latest,
       refusal: refusal,
+      locked: placeholder.isLocked || lockedAbove,
     );
   }
 
@@ -461,6 +466,7 @@ class _ReviewTarget {
     this.current,
     this.latest,
     this.refusal,
+    this.locked = false,
   });
 
   final ScorePlaceholder? placeholder;
@@ -469,4 +475,7 @@ class _ReviewTarget {
   final Map<String, Object?>? current;
   final ReviewRequest? latest;
   final ContestStateError? refusal;
+
+  /// True when the score, its group or its round is locked.
+  final bool locked;
 }

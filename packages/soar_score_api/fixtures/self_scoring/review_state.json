@@ -8,5 +8,6 @@
   },
   "available": true,
   "unavailable_code": null,
+  "locked": false,
   "review": null
 }

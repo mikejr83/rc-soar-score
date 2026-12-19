@@ -446,6 +446,10 @@ class _ReviewFormState extends State<ReviewForm> {
           ReviewNoticeCard(text: _unavailableText(l10n)),
         if (request != null || !widget.review.available)
           const SizedBox(height: 16),
+        if (widget.review.locked && widget.review.available) ...[
+          ReviewNoticeCard(text: l10n.reviewLockedNote),
+          const SizedBox(height: 16),
+        ],
         if (_editable) ...[
           Text(l10n.reviewFormIntro, style: theme.textTheme.bodyMedium),
           const SizedBox(height: 16),

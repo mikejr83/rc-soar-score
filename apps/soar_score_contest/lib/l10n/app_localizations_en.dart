@@ -6352,6 +6352,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A review request is pending. Select to decide it.';
 
   @override
+  String get reviewChipTooltipLocked =>
+      'This score is locked. Select to open the review request.';
+
+  @override
   String get reviewClose => 'Close request';
 
   @override
@@ -6387,7 +6391,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewLockedNote =>
-      'This score is locked. Unlock it to decide the request.';
+      'This score is locked. To approve this request, choose Unlock score in its row menu, approve, then lock it again. You can still reject the request.';
+
+  @override
+  String get reviewLockedNoteBoth =>
+      'This score and its group or round are locked. To approve this request, clear every lock that applies: Unlock score in its row menu, and Unlock group and Unlock round in the More group actions menu. Approve, then restore each lock. You can still reject the request.';
+
+  @override
+  String get reviewLockedNoteGroup =>
+      'This score is in a locked group or round. To approve this request, clear every lock that applies with Unlock group and Unlock round in the More group actions menu, approve, then restore each lock. You can still reject the request.';
+
+  @override
+  String get reviewLockedNoteStale =>
+      'This score is locked. You can still close the request.';
 
   @override
   String get reviewMessageHeading => 'Message from the requester';
@@ -7334,6 +7350,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scoreReviewChip => 'Review';
+
+  @override
+  String get scoreReviewChipLocked => 'Review · locked';
 
   @override
   String get scoreRoundInProgress => 'Round in progress';

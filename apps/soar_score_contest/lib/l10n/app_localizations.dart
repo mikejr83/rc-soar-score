@@ -9250,6 +9250,12 @@ abstract class AppLocalizations {
   /// **'A review request is pending. Select to decide it.'**
   String get reviewChipTooltip;
 
+  /// Tooltip of the Review chip on a locked score row.
+  ///
+  /// In en, this message translates to:
+  /// **'This score is locked. Select to open the review request.'**
+  String get reviewChipTooltipLocked;
+
   /// Button that closes a review request whose score has changed since.
   ///
   /// In en, this message translates to:
@@ -9304,11 +9310,29 @@ abstract class AppLocalizations {
   /// **'The review requests could not be read.'**
   String get reviewLoadFailed;
 
-  /// Note in the review dialog when the score is locked.
+  /// Note in the review dialog when the score has its own lock and the request is current: Approve is off until the score is unlocked from its row menu; Reject still works.
   ///
   /// In en, this message translates to:
-  /// **'This score is locked. Unlock it to decide the request.'**
+  /// **'This score is locked. To approve this request, choose Unlock score in its row menu, approve, then lock it again. You can still reject the request.'**
   String get reviewLockedNote;
+
+  /// Note in the review dialog when the score has its own lock and a group or round lock covers it, and the request is current: Approve is off until both are cleared; Reject still works.
+  ///
+  /// In en, this message translates to:
+  /// **'This score and its group or round are locked. To approve this request, clear every lock that applies: Unlock score in its row menu, and Unlock group and Unlock round in the More group actions menu. Approve, then restore each lock. You can still reject the request.'**
+  String get reviewLockedNoteBoth;
+
+  /// Note in the review dialog when only a group or round lock covers the score and the request is current: Approve is off until that lock is cleared from the More group actions menu; Reject still works.
+  ///
+  /// In en, this message translates to:
+  /// **'This score is in a locked group or round. To approve this request, clear every lock that applies with Unlock group and Unlock round in the More group actions menu, approve, then restore each lock. You can still reject the request.'**
+  String get reviewLockedNoteGroup;
+
+  /// Note in the review dialog when the score is locked and the request is stale: only Close request is offered, and it works while locked.
+  ///
+  /// In en, this message translates to:
+  /// **'This score is locked. You can still close the request.'**
+  String get reviewLockedNoteStale;
 
   /// Heading above the requester's message in the review dialog.
   ///
@@ -10695,6 +10719,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Review'**
   String get scoreReviewChip;
+
+  /// Label of the Review chip on a score row that is locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Review · locked'**
+  String get scoreReviewChipLocked;
 
   /// Context strip chip: some, not all, scores of the round are in.
   ///

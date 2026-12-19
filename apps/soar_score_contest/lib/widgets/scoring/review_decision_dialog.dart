@@ -28,7 +28,8 @@ const reviewMessageLimit = 500;
 /// Opens the dialog in which the director decides [review]: the score now
 /// beside the proposed one, the requester's message, and Approve / Reject with
 /// a message back. A request whose score moved since can only be closed.
-/// A locked score cannot be decided until it is unlocked.
+/// On a locked score Approve is off until the director unlocks it; Reject and
+/// Close request change no score and keep working.
 ///
 /// The dialog sends the decision itself through [controller], so a refusal is
 /// shown in it and the director can try again. It returns once the decision
@@ -40,7 +41,8 @@ Future<ReviewDialogResult?> showReviewDecisionDialog(
   required String pilotName,
   required String groupName,
   required List<LandingResult> landings,
-  required bool locked,
+  required bool scoreLocked,
+  required bool groupLocked,
   required bool retired,
 }) => showDialog<ReviewDialogResult>(
   context: context,
@@ -50,7 +52,8 @@ Future<ReviewDialogResult?> showReviewDecisionDialog(
     pilotName: pilotName,
     groupName: groupName,
     landings: landings,
-    locked: locked,
+    scoreLocked: scoreLocked,
+    groupLocked: groupLocked,
     retired: retired,
   ),
 );
@@ -63,7 +66,8 @@ class ReviewDecisionDialog extends StatefulWidget {
     required this.pilotName,
     required this.groupName,
     required this.landings,
-    required this.locked,
+    required this.scoreLocked,
+    required this.groupLocked,
     required this.retired,
   });
 
@@ -74,8 +78,15 @@ class ReviewDecisionDialog extends StatefulWidget {
   /// What follows "Round N," for the flight: "group A".
   final String groupName;
   final List<LandingResult> landings;
-  final bool locked;
+
+  /// The score has its own lock (cleared from the row menu).
+  final bool scoreLocked;
+
+  /// A group or round lock covers the score (cleared from the group menu).
+  final bool groupLocked;
   final bool retired;
+
+  bool get locked => scoreLocked || groupLocked;
 
   @override
   State<ReviewDecisionDialog> createState() => _ReviewDecisionDialogState();
@@ -221,7 +232,8 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
             landings: widget.landings,
           );
     final message = review.message?.trim();
-    final canDecide = !_busy && !widget.locked;
+    final canDecide = !_busy;
+    final canApprove = canDecide && !widget.locked;
     // The decision is out while busy: closing then would skip the refresh
     // that follows it, whatever the service decides.
     return AlertDialog(
@@ -293,9 +305,8 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
               if (widget.locked) ...[
                 const SizedBox(height: 12),
                 Text(
-                  words.reviewLockedNote,
+                  _lockedNote(words),
                   key: const ValueKey('review-locked-note'),
-                  style: TextStyle(color: theme.colorScheme.error),
                 ),
               ],
               if (widget.retired) ...[
@@ -386,7 +397,7 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
             message: words.reviewApproveTooltip,
             child: FilledButton(
               key: const ValueKey('review-approve'),
-              onPressed: canDecide
+              onPressed: canApprove
                   ? () => _decide(ReviewDecisionOutcome.approve)
                   : null,
               child: Text(words.reviewApprove),
@@ -395,6 +406,18 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
         ],
       ],
     );
+  }
+
+  /// What the director does about the lock: only the actions that exist. A
+  /// stale request can only be closed, so it says nothing about approving.
+  String _lockedNote(AppLocalizations words) {
+    if (_stale) return words.reviewLockedNoteStale;
+    if (widget.scoreLocked && widget.groupLocked) {
+      return words.reviewLockedNoteBoth;
+    }
+    return widget.groupLocked
+        ? words.reviewLockedNoteGroup
+        : words.reviewLockedNote;
   }
 
   Widget _labelled(ThemeData theme, String label, String value, Key key) =>

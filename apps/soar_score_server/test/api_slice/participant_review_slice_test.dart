@@ -264,6 +264,24 @@ void _tests(SliceBackend backend) {
             a['contest_participation_id'] == _participationId(pilot),
       );
 
+  /// Locks or unlocks the score, group or round of pilot 1's round 1 flight
+  /// through the lock route, as the contest app does.
+  Future<void> lockRoute(String action, String scope) async {
+    final assignment = assignmentOf(1, 1);
+    final answer = await api.send(
+      'POST',
+      '/contests/$_contestId/locks',
+      body: {
+        'action': action,
+        'scope': scope,
+        if (scope == 'score') 'assignment_id': assignment['id'],
+        if (scope != 'score') 'round_id': rounds[0]['id'],
+        if (scope == 'group') 'group': assignment['group'],
+      },
+    );
+    expect(answer.status, 200, reason: '${answer.body}');
+  }
+
   Future<core.ScorePlaceholder> placeholderOf(int round, int pilot) async =>
       (await repository.scorePlaceholderRepository.findForAssignment(
         core.Id.parse(assignmentOf(round, pilot)['id']! as String),
@@ -500,29 +518,42 @@ void _tests(SliceBackend backend) {
       expect(state.$2['unavailable_code'], 'review_requests_disabled');
     });
 
-    test('a locked score is refused', () async {
+    test('a locked score takes the request and stays locked', () async {
       await open();
       await submit(1, 1);
-      final slot = await placeholderOf(1, 1);
-      await repository.scorePlaceholderRepository.save(
-        core.ScorePlaceholder(
-          id: slot.id,
-          contestId: slot.contestId,
-          contestParticipationId: slot.contestParticipationId,
-          assignmentId: slot.assignmentId,
-          state: slot.state,
-          scoreRevision: slot.scoreRevision,
-          currentAttemptId: slot.currentAttemptId,
-          lockedBy: api.director,
-          lockedAt: DateTime.now().toUtc(),
-          revision: slot.revision,
-        ),
-        metadata: director('lock-1'),
-      );
+      await lockRoute('lock', 'score');
+      final state = await call('GET', '/rounds/1/review', 1);
+      expect(state.$2['available'], isTrue);
+      expect(state.$2['locked'], isTrue);
+      expect(state.$2['unavailable_code'], isNull);
+
       final answer = await review(1);
-      expect(answer.$1, 409);
-      expect(code(answer), 'score_locked');
-      expect(await reviewsOf(1, 1), isEmpty);
+      expect(answer.$1, 201, reason: '${answer.$2}');
+      expect((await reviewsOf(1, 1)).single.isOpen, isTrue);
+      expect((await placeholderOf(1, 1)).isLocked, isTrue);
+      final after = await call('GET', '/rounds/1/review', 1);
+      expect(after.$2['locked'], isTrue);
+    });
+
+    test('a locked group or round takes the request too', () async {
+      await open();
+      await submit(1, 1);
+      await submit(2, 1);
+      await lockRoute('lock', 'group');
+      expect((await review(1)).$1, 201);
+      await lockRoute('unlock', 'group');
+      await lockRoute('lock', 'round');
+      final state = await call('GET', '/rounds/1/review', 2);
+      expect(state.$2['available'], isTrue);
+      expect(state.$2['locked'], isTrue);
+      expect((await review(1, session: 2, mutation: 'r-2')).$1, 201);
+    });
+
+    test('an unlocked score reads as not locked', () async {
+      await open();
+      await submit(1, 1);
+      final state = await call('GET', '/rounds/1/review', 1);
+      expect(state.$2['locked'], isFalse);
     });
 
     test('a score the director made official is closed', () async {
@@ -822,33 +853,7 @@ void _tests(SliceBackend backend) {
       expect(state.$2['components'], _score);
       expect((state.$2['review']! as Map)['status'], 'submitted');
       expect(state.$2['unavailable_code'], 'review_already_open');
-    });
-
-    test('a locked group with no request says it is locked', () async {
-      await open();
-      await submit(1, 1);
-      final group = (await repository.roundGroupRepository.listForRound(
-        core.Id.parse(rounds[0]['id']! as String),
-      )).single;
-      await repository.roundGroupRepository.save(
-        core.RoundGroup(
-          id: group.id,
-          contestId: group.contestId,
-          roundId: group.roundId,
-          groupNumber: group.groupNumber,
-          status: core.GroupStatus.locked,
-          lockedBy: api.director,
-          lockedAt: DateTime.now().toUtc(),
-          revision: group.revision,
-        ),
-        metadata: director('lock-group'),
-      );
-      final state = await call('GET', '/rounds/1/review', 1);
-      expect(state.$2['available'], isFalse);
-      expect(state.$2['unavailable_code'], 'group_locked');
-      expect(state.$2['score_revision'], 1);
-      expect(state.$2['components'], _score);
-      expect(code(await review(1)), 'group_locked');
+      expect(state.$2['locked'], isTrue);
     });
 
     test('a director correction closes the open review', () async {

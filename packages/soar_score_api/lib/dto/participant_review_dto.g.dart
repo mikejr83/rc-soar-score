@@ -147,6 +147,7 @@ ParticipantReviewDto _$ParticipantReviewDtoFromJson(
       ),
       available: $checkedConvert('available', (v) => v as bool),
       unavailableCode: $checkedConvert('unavailable_code', (v) => v as String?),
+      locked: $checkedConvert('locked', (v) => v as bool? ?? false),
       review: $checkedConvert(
         'review',
         (v) => v == null
@@ -170,5 +171,6 @@ Map<String, dynamic> _$ParticipantReviewDtoToJson(
   'components': instance.components,
   'available': instance.available,
   'unavailable_code': instance.unavailableCode,
+  'locked': instance.locked,
   'review': instance.review,
 };

@@ -42,6 +42,7 @@ void main() {
   _roundTrips('review_response', RequestParticipantReviewResponse.fromJson);
   _roundTrips('review_state', ParticipantReviewDto.fromJson);
   _roundTrips('review_state_rejected', ParticipantReviewDto.fromJson);
+  _roundTrips('review_state_locked', ParticipantReviewDto.fromJson);
   _roundTrips('error_review_already_open', ParticipantErrorDto.fromJson);
   _roundTrips('error_score_already_submitted', ParticipantErrorDto.fromJson);
   _roundTrips('error_validation_failed', ParticipantErrorDto.fromJson);

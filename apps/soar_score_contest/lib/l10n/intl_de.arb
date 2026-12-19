@@ -5952,6 +5952,10 @@
   "@reviewChipTooltip": {
     "description": "Tooltip of the Review chip on a score row."
   },
+  "reviewChipTooltipLocked": "Diese Wertung ist gesperrt. Auswählen, um den Prüfungsantrag zu öffnen.",
+  "@reviewChipTooltipLocked": {
+    "description": "Tooltip of the Review chip on a locked score row."
+  },
   "reviewClose": "Antrag schließen",
   "@reviewClose": {
     "description": "Button that closes a review request whose score has changed since."
@@ -6001,9 +6005,21 @@
   "@reviewLoadFailed": {
     "description": "Message when the list of review requests could not be loaded."
   },
-  "reviewLockedNote": "Diese Wertung ist gesperrt. Entsperre sie, um über den Antrag zu entscheiden.",
+  "reviewLockedNote": "Diese Wertung ist gesperrt. Um den Antrag zu genehmigen, wähle im Zeilenmenü „Punktwert entsperren“, genehmige und sperre sie danach wieder. Den Antrag ablehnen kannst du weiterhin.",
   "@reviewLockedNote": {
-    "description": "Note in the review dialog when the score is locked."
+    "description": "Note in the review dialog when the score has its own lock and the request is current: Approve is off until the score is unlocked from its row menu; Reject still works."
+  },
+  "reviewLockedNoteBoth": "Diese Wertung und ihre Gruppe oder Runde sind gesperrt. Um den Antrag zu genehmigen, hebe jede geltende Sperre auf: „Punktwert entsperren“ im Zeilenmenü sowie „Gruppe entsperren“ und „Runde entsperren“ im Menü „Weitere Gruppenaktionen“. Genehmige dann und stelle jede Sperre wieder her. Den Antrag ablehnen kannst du weiterhin.",
+  "@reviewLockedNoteBoth": {
+    "description": "Note in the review dialog when the score has its own lock and a group or round lock covers it, and the request is current: Approve is off until both are cleared; Reject still works."
+  },
+  "reviewLockedNoteGroup": "Diese Wertung liegt in einer gesperrten Gruppe oder Runde. Um den Antrag zu genehmigen, hebe im Menü „Weitere Gruppenaktionen“ mit „Gruppe entsperren“ und „Runde entsperren“ jede geltende Sperre auf, genehmige und stelle danach jede Sperre wieder her. Den Antrag ablehnen kannst du weiterhin.",
+  "@reviewLockedNoteGroup": {
+    "description": "Note in the review dialog when only a group or round lock covers the score and the request is current: Approve is off until that lock is cleared from the More group actions menu; Reject still works."
+  },
+  "reviewLockedNoteStale": "Diese Wertung ist gesperrt. Den Antrag schließen kannst du weiterhin.",
+  "@reviewLockedNoteStale": {
+    "description": "Note in the review dialog when the score is locked and the request is stale: only Close request is offered, and it works while locked."
   },
   "reviewMessageHeading": "Nachricht des Antragstellers",
   "@reviewMessageHeading": {
@@ -10039,6 +10055,10 @@
   "scoreReviewChip": "Überprüfung",
   "@scoreReviewChip": {
     "description": "Indicator chip on a score row whose review request waits for the director. Hidden until review decisions exist."
+  },
+  "scoreReviewChipLocked": "Überprüfung · gesperrt",
+  "@scoreReviewChipLocked": {
+    "description": "Label of the Review chip on a score row that is locked."
   },
   "scoreRoundInProgress": "Runde in Bearbeitung",
   "@scoreRoundInProgress": {

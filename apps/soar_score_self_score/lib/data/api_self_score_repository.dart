@@ -263,6 +263,7 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
       unavailable: dto.available
           ? null
           : _reviewUnavailable(dto.unavailableCode),
+      locked: dto.locked,
       request: dto.review == null ? null : _reviewRequest(dto.review!),
     );
   });

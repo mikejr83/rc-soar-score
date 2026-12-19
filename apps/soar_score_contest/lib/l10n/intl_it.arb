@@ -5951,6 +5951,10 @@
   "@reviewChipTooltip": {
     "description": "Tooltip of the Review chip on a score row."
   },
+  "reviewChipTooltipLocked": "Questo punteggio è bloccato. Seleziona per aprire la richiesta di revisione.",
+  "@reviewChipTooltipLocked": {
+    "description": "Tooltip of the Review chip on a locked score row."
+  },
   "reviewClose": "Chiudi la richiesta",
   "@reviewClose": {
     "description": "Button that closes a review request whose score has changed since."
@@ -6000,9 +6004,21 @@
   "@reviewLoadFailed": {
     "description": "Message when the list of review requests could not be loaded."
   },
-  "reviewLockedNote": "Questo punteggio è bloccato. Sbloccalo per decidere la richiesta.",
+  "reviewLockedNote": "Questo punteggio è bloccato. Per approvare la richiesta, scegli «Sblocca punteggio» nel menu della sua riga, approva e poi bloccalo di nuovo. Puoi comunque respingere la richiesta.",
   "@reviewLockedNote": {
-    "description": "Note in the review dialog when the score is locked."
+    "description": "Note in the review dialog when the score has its own lock and the request is current: Approve is off until the score is unlocked from its row menu; Reject still works."
+  },
+  "reviewLockedNoteBoth": "Questo punteggio e il suo gruppo o la manche sono bloccati. Per approvare la richiesta, rimuovi ogni blocco applicabile: «Sblocca punteggio» nel menu della sua riga, e «Sblocca gruppo» e «Sblocca manche» nel menu «Altre azioni gruppo». Approva e ripristina ogni blocco. Puoi comunque respingere la richiesta.",
+  "@reviewLockedNoteBoth": {
+    "description": "Note in the review dialog when the score has its own lock and a group or round lock covers it, and the request is current: Approve is off until both are cleared; Reject still works."
+  },
+  "reviewLockedNoteGroup": "Questo punteggio si trova in un gruppo o in una manche bloccati. Per approvare la richiesta, rimuovi ogni blocco applicabile con «Sblocca gruppo» e «Sblocca manche» nel menu «Altre azioni gruppo», approva e ripristina ogni blocco. Puoi comunque respingere la richiesta.",
+  "@reviewLockedNoteGroup": {
+    "description": "Note in the review dialog when only a group or round lock covers the score and the request is current: Approve is off until that lock is cleared from the More group actions menu; Reject still works."
+  },
+  "reviewLockedNoteStale": "Questo punteggio è bloccato. Puoi comunque chiudere la richiesta.",
+  "@reviewLockedNoteStale": {
+    "description": "Note in the review dialog when the score is locked and the request is stale: only Close request is offered, and it works while locked."
   },
   "reviewMessageHeading": "Messaggio del richiedente",
   "@reviewMessageHeading": {
@@ -10038,6 +10054,10 @@
   "scoreRevert": "Annulla",
   "@scoreReviewChip": {
     "description": "Indicator chip on a score row whose review request waits for the director. Hidden until review decisions exist."
+  },
+  "scoreReviewChipLocked": "Revisione · bloccato",
+  "@scoreReviewChipLocked": {
+    "description": "Label of the Review chip on a score row that is locked."
   },
   "scoreReviewChip": "Revisione",
   "scoreRoundInProgress": "Manche in corso",

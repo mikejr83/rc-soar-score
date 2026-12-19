@@ -28,8 +28,8 @@ final _logger = Logger('DirectorReviews');
 /// a failed public update is retried by the next write or a repeat of the
 /// decision. Refusals: 404 for an unknown review, 409 `review_decided` (decided
 /// another way), `review_stale` (the score moved since the request: only
-/// `supersede`), `score_locked`, `group_locked`, `round_locked`,
-/// `contest_locked`, `scoring_not_available`, `promotion_pending`.
+/// `supersede`), `score_locked`, `group_locked`, `round_locked` (approve only;
+/// reject and supersede work on a locked score), `contest_locked`, `scoring_not_available`, `promotion_pending`.
 ///
 /// Decisions are made on the hosted service only: the decision route answers
 /// 409 `backend_only` on an installation.
