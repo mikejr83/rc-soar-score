@@ -193,6 +193,7 @@ void main() {
   for (final (code, status) in [
     ('unsupported_protocol_version', 426),
     ('schema_too_old', 426),
+    ('client_too_old', 426),
   ]) {
     test('exchange throws a forced-update error for $code', () async {
       final client = clientFor((_) => refusal(code, status));

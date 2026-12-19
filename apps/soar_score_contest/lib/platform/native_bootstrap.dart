@@ -6,6 +6,9 @@ import 'package:path/path.dart' as p;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:soar_score_api/soar_score_api.dart';
+
+import '../services/client_update/client_version_source.dart';
+
 import 'package:soar_score_api_handlers/soar_score_api_handlers.dart'
     show DelayedDrawRunner, IsolateDrawRunner;
 import 'package:soar_score_core/soar_score_core.dart' as core;
@@ -64,6 +67,7 @@ class NativeBootstrap extends AppBootstrap {
     this._acting,
     this._preferences,
     this._appLog,
+    this._clientVersion,
   ) : _client = ApiClient(
         baseUrl: _server.baseUrl,
         tokenProvider: () async => _server.secret,
@@ -72,6 +76,9 @@ class NativeBootstrap extends AppBootstrap {
   final EmbeddedServer _server;
   final ApiClient _client;
   final ApiClient _remoteClient;
+
+  /// This app's release, or null when the platform could not say.
+  final String? _clientVersion;
   final AuthSession _auth;
 
   /// The sync engine, wired to the local database.
@@ -281,9 +288,13 @@ class NativeBootstrap extends AppBootstrap {
     // not sent (see AuthEpoch).
     final epoch = AuthEpoch(auth);
     final acting = ActingAccount(server, epoch);
+    // Every request to the hosted service names this release, so the service
+    // can tell an app that must update (`426 client_too_old`).
+    final clientVersion = await readClientVersion();
     final remote = ApiClient(
       baseUrl: baseUrl,
       tokenProvider: epoch.boundToken(auth.accessToken),
+      defaultHeaders: clientVersionHeaders(clientVersion),
     );
     final sync = await NativeSync.start(
       database: server.database,
@@ -347,7 +358,35 @@ class NativeBootstrap extends AppBootstrap {
       acting,
       preferences,
       appLog,
+      clientVersion,
     );
+  }
+
+  /// How long startup waits for the service's answer before opening the app
+  /// as if it were current.
+  static const _clientUpdateTimeout = Duration(seconds: 3);
+
+  @override
+  Future<ClientUpdateStatus> checkClientUpdate() async {
+    try {
+      final version = _clientVersion;
+      if (version == null) return ClientUpdateStatus.current;
+      final info = await _remoteClient.syncInfo().timeout(_clientUpdateTimeout);
+      final status = info.updateStatus(
+        protocol: core.SyncProtocol.protocolVersion,
+        schema: _server.database.schemaVersion,
+        clientVersion: version,
+      );
+      _logger.info('Client update check: $status (app $version)');
+      return status;
+    } on SyncRefusedError catch (error) {
+      // An old service answers sync/info only to its own range.
+      if (error.requiresUpdate) return ClientUpdateStatus.required;
+      return ClientUpdateStatus.current;
+    } on Object catch (error) {
+      _logger.info('Client update check skipped: $error');
+      return ClientUpdateStatus.current;
+    }
   }
 
   /// Deletes the SQLite file at [path] and its journal files, if present.

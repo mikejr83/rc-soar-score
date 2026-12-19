@@ -23,5 +23,6 @@ class SyncRefusedError extends ApiHttpError {
   /// Whether the installation must be updated before it can sync again.
   bool get requiresUpdate =>
       reason == SyncReasonCode.unsupportedProtocolVersion ||
-      reason == SyncReasonCode.schemaTooOld;
+      reason == SyncReasonCode.schemaTooOld ||
+      reason == SyncReasonCode.clientTooOld;
 }

@@ -1,4 +1,5 @@
 import '../../errors/sync_refusal.dart';
+import '../../sync/client_version.dart';
 import '../../sync/sync_protocol.dart';
 
 /// The protocol and schema ranges the service accepts, and the check that
@@ -7,17 +8,31 @@ class SyncVersions {
   const SyncVersions({
     required this.minSchemaVersion,
     required this.maxSchemaVersion,
+    this.minClientVersion,
+    this.latestClientVersion,
   });
 
   /// A service whose database is at one [schemaVersion] accepts that version
   /// only, since an installation on a different schema stores different
   /// payloads.
-  const SyncVersions.exactly(int schemaVersion)
-    : minSchemaVersion = schemaVersion,
-      maxSchemaVersion = schemaVersion;
+  const SyncVersions.exactly(
+    int schemaVersion, {
+    this.minClientVersion,
+    this.latestClientVersion,
+  }) : minSchemaVersion = schemaVersion,
+       maxSchemaVersion = schemaVersion;
 
   final int minSchemaVersion;
   final int maxSchemaVersion;
+
+  /// The oldest app release (`major.minor.patch`) that may use the service,
+  /// or null for no limit. Lets an operator force an update without a schema
+  /// change; set from the server's `MIN_CLIENT_VERSION`.
+  final String? minClientVersion;
+
+  /// The newest app release, reported so a compatible client can offer the
+  /// update. Informational only; set from `LATEST_CLIENT_VERSION`.
+  final String? latestClientVersion;
 
   int get protocolVersion => SyncProtocol.protocolVersion;
   int get minProtocolVersion => SyncProtocol.minProtocolVersion;
@@ -55,5 +70,22 @@ class SyncVersions {
             '($maxSchemaVersion). Try again after the service is updated.',
       );
     }
+  }
+
+  /// Refuses a request from an app older than [minClientVersion].
+  ///
+  /// [clientVersion] is the `X-Client-Version` header. A client that sends
+  /// none (the web apps, which are deployed with the service) or one that
+  /// cannot be read is never refused.
+  void requireClient(String? clientVersion) {
+    final minimum = ClientVersion.tryParse(minClientVersion);
+    final client = ClientVersion.tryParse(clientVersion);
+    if (minimum == null || client == null || !(client < minimum)) return;
+    throw SyncRefusal(
+      'client_too_old',
+      426,
+      'App version $client is too old; the minimum is $minimum. Update the '
+          'app.',
+    );
   }
 }

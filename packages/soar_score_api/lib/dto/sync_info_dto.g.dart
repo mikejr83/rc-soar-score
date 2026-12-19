@@ -35,6 +35,14 @@ SyncInfoDto _$SyncInfoDtoFromJson(Map<String, dynamic> json) => $checkedCreate(
         'capabilities',
         (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
       ),
+      minClientVersion: $checkedConvert(
+        'min_client_version',
+        (v) => v as String?,
+      ),
+      latestClientVersion: $checkedConvert(
+        'latest_client_version',
+        (v) => v as String?,
+      ),
     );
     return val;
   },
@@ -44,6 +52,8 @@ SyncInfoDto _$SyncInfoDtoFromJson(Map<String, dynamic> json) => $checkedCreate(
     'minSchemaVersion': 'min_schema_version',
     'maxSchemaVersion': 'max_schema_version',
     'serverTime': 'server_time',
+    'minClientVersion': 'min_client_version',
+    'latestClientVersion': 'latest_client_version',
   },
 );
 
@@ -55,4 +65,6 @@ Map<String, dynamic> _$SyncInfoDtoToJson(SyncInfoDto instance) =>
       'max_schema_version': instance.maxSchemaVersion,
       'server_time': instance.serverTime.toIso8601String(),
       'capabilities': instance.capabilities,
+      'min_client_version': instance.minClientVersion,
+      'latest_client_version': instance.latestClientVersion,
     };

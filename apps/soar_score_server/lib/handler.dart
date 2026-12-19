@@ -34,6 +34,8 @@ const String serverVersion = '0.1.0';
 /// allowed to call the API cross-origin. [invitationSecret] turns on the
 /// participant routes (invitation links and guest sessions).
 /// [selfScoringBaseUrl] is the site those links point at.
+/// [minClientVersion] and [latestClientVersion] are the app releases the API
+/// requires and offers (see `buildApiHandler`).
 /// [trustedProxySecret] is what the site's `/api` proxy sends with the
 /// visitor's address (see `clientAddressOf`).
 ///
@@ -66,6 +68,8 @@ Handler createServerHandler(
   String? invitationSecret,
   String? selfScoringBaseUrl,
   String? trustedProxySecret,
+  String? minClientVersion,
+  String? latestClientVersion,
   InvitationThrottle? invitationThrottle,
   PromotionIntentPolicy? promotionIntents,
   Handler? supportHandler,
@@ -92,6 +96,8 @@ Handler createServerHandler(
     displayName: serverDisplayName,
     version: serverVersion,
     schemaRevision: database.schemaVersion,
+    minClientVersion: minClientVersion,
+    latestClientVersion: latestClientVersion,
     repository: repository,
     authMiddleware: authMiddleware,
     publishingEnabled: true,

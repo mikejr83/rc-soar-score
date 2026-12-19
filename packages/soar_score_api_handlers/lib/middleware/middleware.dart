@@ -6,6 +6,7 @@ import 'request_id.dart';
 import 'request_logging.dart';
 import 'security_headers.dart';
 
+export 'client_version.dart';
 export 'cors.dart';
 export 'error_mapping.dart';
 export 'in_flight_requests.dart';

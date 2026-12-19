@@ -105,6 +105,32 @@ void main() {
       );
     });
 
+    test(
+      'MIN_CLIENT_VERSION and LATEST_CLIENT_VERSION are optional versions',
+      () {
+        final none = ServerConfig.parse(minimal);
+        expect(none.minClientVersion, isNull);
+        expect(none.latestClientVersion, isNull);
+        final set = ServerConfig.parse({
+          ...minimal,
+          'MIN_CLIENT_VERSION': '0.2.0',
+          'LATEST_CLIENT_VERSION': 'v0.3.1-alpha.1',
+        });
+        expect(set.minClientVersion, '0.2.0');
+        expect(set.latestClientVersion, '0.3.1');
+        expect(
+          () => ServerConfig.parse({...minimal, 'MIN_CLIENT_VERSION': '2'}),
+          throwsA(
+            isA<ConfigException>().having(
+              (e) => e.toString(),
+              'message',
+              contains('MIN_CLIENT_VERSION'),
+            ),
+          ),
+        );
+      },
+    );
+
     test('LOG_DB_STATEMENT_DURATIONS is a boolean and off by default', () {
       expect(ServerConfig.parse(minimal).logStatementDurations, isFalse);
       expect(

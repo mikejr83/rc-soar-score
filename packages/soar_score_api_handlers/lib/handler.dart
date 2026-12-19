@@ -49,6 +49,10 @@ final _logger = Logger('Handler');
 /// the caller so the deployed server and the embedded instance report
 /// themselves distinctly while sharing the same routing code.
 ///
+/// [minClientVersion] refuses an app older than it on every `/api/v1` route
+/// (`426 client_too_old`), judged by its `X-Client-Version` header;
+/// [latestClientVersion] is only reported by `GET /api/v1/sync/info`.
+///
 /// [authMiddleware], when provided, wraps only the `/api/v1` subtree;
 /// `GET /health` always stays public (ticket 010 carve-out).
 ///
@@ -97,6 +101,8 @@ Handler buildApiHandler({
   required String displayName,
   required String version,
   int? schemaRevision,
+  String? minClientVersion,
+  String? latestClientVersion,
   required Repository repository,
   AuthMiddleware? authMiddleware,
   bool publishingEnabled = false,
@@ -115,6 +121,11 @@ Handler buildApiHandler({
   Handler? supportHandler,
   Handler? sesFeedbackHandler,
 }) {
+  final syncVersions = SyncVersions.exactly(
+    schemaRevision ?? 1,
+    minClientVersion: minClientVersion,
+    latestClientVersion: latestClientVersion,
+  );
   final handlers = createHandlers(
     name,
     displayName,
@@ -124,7 +135,7 @@ Handler buildApiHandler({
     publishingEnabled: publishingEnabled,
     recalculation: recalculation,
     publicUpdates: publicUpdates,
-    syncVersions: SyncVersions.exactly(schemaRevision ?? 1),
+    syncVersions: syncVersions,
     gliderScoreImport: gliderScoreImport,
     drawRunner: drawRunner,
     invitations: invitations,
@@ -144,10 +155,17 @@ Handler buildApiHandler({
   } else {
     _logger.fine('No auth middleware applied to /api/v1 subtree.');
   }
+  // Outside the auth layer, so an app below the minimum learns it must update
+  // even when its credentials have expired and auth would answer 401.
+  api = clientVersionMiddleware(syncVersions)(api);
 
   final app = Router()
     ..get('/robots.txt', robotsTxtHandler)
     ..mount('/', handlers.healthHandler)
+    // What the service requires of an app, readable before anyone signs in so
+    // an app that is too old can say so at startup. Registered ahead of the
+    // authenticated copy under `/api/v1`.
+    ..get('/api/v1/sync/info', handlers.syncInfoHandler)
     // Before `/api/v1`, so these routes keep the DTO paths but answer to
     // their own guest session instead of the account sign-in.
     ..mount('/api/v1/self-scoring', handlers.participantHandler);

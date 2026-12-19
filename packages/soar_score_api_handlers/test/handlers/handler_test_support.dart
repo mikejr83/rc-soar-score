@@ -20,6 +20,8 @@ class HandlerHarness {
     PromotionIntentPolicy? promotionIntents,
     Set<Id> alsoVisibleOwners = const {},
     StubContestRepository? contests,
+    String? minClientVersion,
+    String? latestClientVersion,
   }) : contests = contests ?? StubContestRepository() {
     repository = StubRepository(this.contests);
     handler = buildApiHandler(
@@ -35,6 +37,8 @@ class HandlerHarness {
       gliderScoreImport: gliderScoreImport,
       drawRunner: drawRunner,
       promotionIntents: promotionIntents,
+      minClientVersion: minClientVersion,
+      latestClientVersion: latestClientVersion,
     );
   }
 
@@ -44,14 +48,19 @@ class HandlerHarness {
   late final Handler handler;
 
   /// Sends [method] to `/api/v1[path]` with [body] as JSON.
-  Future<Response> send(String method, String path, {Object? body}) async =>
-      handler(
-        Request(
-          method,
-          Uri.parse('http://localhost/api/v1$path'),
-          body: body == null ? null : jsonEncode(body),
-        ),
-      );
+  Future<Response> send(
+    String method,
+    String path, {
+    Object? body,
+    Map<String, String>? headers,
+  }) async => handler(
+    Request(
+      method,
+      Uri.parse('http://localhost/api/v1$path'),
+      body: body == null ? null : jsonEncode(body),
+      headers: headers,
+    ),
+  );
 
   /// The JSON object in the body of [response].
   Future<Map<String, Object?>> json(Response response) async =>

@@ -34,7 +34,10 @@ final _logger = Logger('Sync');
 /// the exchange response, never HTTP errors; the whole request is refused
 /// only for a version outside the range (426 or 409), a revoked installation
 /// (403) or an expired page token (410).
-void addSyncRoutes(
+///
+/// Returns the `GET /sync/info` handler, so the caller can also serve it
+/// without a sign-in: an app learns it must update before anyone signs in.
+Handler addSyncRoutes(
   Router router,
   Repository repository, {
   required SyncVersions versions,
@@ -54,19 +57,19 @@ void addSyncRoutes(
 
   addSubmissionReviewRoutes(router, repository, acceptor);
 
-  router.get(
-    '/sync/info',
-    (Request request) => jsonResponse(
-      SyncInfoDto(
-        protocolVersion: versions.protocolVersion,
-        minProtocolVersion: versions.minProtocolVersion,
-        minSchemaVersion: versions.minSchemaVersion,
-        maxSchemaVersion: versions.maxSchemaVersion,
-        serverTime: acceptor.serverTime,
-        capabilities: acceptor.capabilities,
-      ).toJson(),
-    ),
+  Response info(Request request) => jsonResponse(
+    SyncInfoDto(
+      protocolVersion: versions.protocolVersion,
+      minProtocolVersion: versions.minProtocolVersion,
+      minSchemaVersion: versions.minSchemaVersion,
+      maxSchemaVersion: versions.maxSchemaVersion,
+      serverTime: acceptor.serverTime,
+      capabilities: acceptor.capabilities,
+      minClientVersion: versions.minClientVersion,
+      latestClientVersion: versions.latestClientVersion,
+    ).toJson(),
   );
+  router.get('/sync/info', info);
 
   router.post('/installations', (Request request) async {
     final principal = requirePrincipal(request);
@@ -269,6 +272,8 @@ void addSyncRoutes(
     );
     return jsonResponse(_resultOf(result).toJson());
   });
+
+  return info;
 }
 
 SyncScopeKey _scopeOf(SyncScopeDto scope) => scope.contestId != null
