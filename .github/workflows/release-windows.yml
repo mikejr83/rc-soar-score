@@ -18,7 +18,7 @@ on:
         required: true
         default: "0.0.0-dryrun"
       upload_to_store:
-        description: "Also upload the Store package to Partner Center as a draft (use the real version, for example 0.2.1)"
+        description: "Also SUBMIT the package to the Store for certification (and it may publish automatically, per the last submission). Version must be an existing release, for example 0.2.1; its tag is what gets built."
         type: boolean
         default: false
 
@@ -38,6 +38,10 @@ jobs:
       msix: ${{ steps.version.outputs.msix }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          # A manual Store upload builds the release's own tag, not whatever
+          # the branch the run was started from has become.
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.upload_to_store && format('v{0}', inputs.version) || '' }}
 
       - name: Work out the version
         id: version
