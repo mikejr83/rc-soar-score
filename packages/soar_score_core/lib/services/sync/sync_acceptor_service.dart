@@ -49,8 +49,8 @@ import 'sync_versions.dart';
 
 final _logger = Logger('SyncAcceptor');
 
-/// The most records of one aggregate a page may add past its size.
-const _aggregateLimit = 1000;
+/// The records read at a time to finish an aggregate a page ends in.
+const _aggregateBatch = 1000;
 
 /// The server side of the sync protocol: takes an installation's unsent
 /// mutations, decides each, and answers with what changed since its cursor.
@@ -602,15 +602,32 @@ class SyncAcceptorService {
     final tail = page.isEmpty ? null : page.last.aggregateId;
     if (more && tail != null) {
       // Never split an aggregate: its records all belong to this page, which
-      // may then run past the page size.
-      final rest = await tx.acceptedAfter(
-        ctx.scope,
-        page.last.sequence!,
-        limit: _aggregateLimit + 1,
-      );
-      final same = rest.takeWhile((r) => r.aggregateId == tail).toList();
-      page = [...page, ...same];
-      more = rest.length > same.length;
+      // may then run past the page size. Read on in batches until the
+      // aggregate ends, and report more only when a record follows it.
+      var last = page.last.sequence!;
+      var reading = true;
+      while (reading) {
+        final rest = await tx.acceptedAfter(
+          ctx.scope,
+          last,
+          limit: _aggregateBatch + 1,
+        );
+        final same = rest.takeWhile((r) => r.aggregateId == tail).toList();
+        page = [...page, ...same];
+        if (same.length < rest.length) {
+          // A record of another operation follows.
+          more = true;
+          reading = false;
+        } else if (rest.length > _aggregateBatch) {
+          // Every record read belongs to the aggregate and the read was
+          // full: the last one is not known to be its end.
+          last = same[_aggregateBatch - 1].sequence!;
+          page = page.sublist(0, page.length - 1);
+        } else {
+          more = false;
+          reading = false;
+        }
+      }
     }
     final changes = [for (final record in page) _change(record)];
 

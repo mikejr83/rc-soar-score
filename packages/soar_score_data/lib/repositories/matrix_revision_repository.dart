@@ -94,6 +94,13 @@ class MatrixRevisionRepository extends DriftRepository
     core.AuditEvent? audit,
   }) async {
     final contestId = finalized.draw.revision.contestId;
+    // One operation: the server decides a redraw's records together, because
+    // no order of separate decisions works (the replaced round must be marked
+    // superseded by a round that is not stored yet, and the new round cannot
+    // enter before the old one leaves the live-ordinal index) (#919).
+    metadata = metadata.aggregateId == null
+        ? metadata.inAggregate(core.Id.create())
+        : metadata;
     try {
       return await unitOfWork.run((context) async {
         // Re-checked in the transaction: a matrix that moved on since the
