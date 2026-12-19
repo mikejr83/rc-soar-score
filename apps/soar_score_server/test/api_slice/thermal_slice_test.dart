@@ -643,6 +643,22 @@ void _tests(SliceBackend backend) {
       },
     );
 
+    /// Enters a score that must be accepted.
+    Future<void> enterOk(
+      int pilot,
+      Map<String, Object?> components, {
+      int base = 0,
+      String? reason,
+    }) async {
+      final response = await enter(
+        pilot,
+        components,
+        base: base,
+        reason: reason,
+      );
+      expect(response.status, 201, reason: '${response.body}');
+    }
+
     Future<Map<String, Object?>> contestNow() =>
         api.expectOk('GET', '/contests/$_contestId');
 
@@ -741,17 +757,17 @@ void _tests(SliceBackend backend) {
 
     test('the flight penalty is part of the round and the cumulative penalty '
         'comes off the total', () async {
-      await enter(1, {
+      await enterOk(1, {
         'time_flown': 500,
         'landing': 'points_50',
         'flight_penalty': 100,
       });
-      await enter(2, {
+      await enterOk(2, {
         'time_flown': 500,
         'landing': 'points_50',
         'cumulative_penalty': 30,
       });
-      await enter(3, {'time_flown': 500, 'landing': 'points_50'});
+      await enterOk(3, {'time_flown': 500, 'landing': 'points_50'});
       final byPilot = await standings();
       // Raw 450 against a group best of 550 normalizes to 818.
       final penalized = byPilot[_participationId(1)]!;
@@ -767,9 +783,9 @@ void _tests(SliceBackend backend) {
     });
     test('the landing is added before the group is normalized', () async {
       // Raw 320 against a group best of 640: normalized, 500 of 1000.
-      await enter(1, {'time_flown': 300, 'landing': 'points_20'});
-      await enter(2, {'time_flown': 540, 'landing': 'points_100'});
-      await enter(3, {'time_flown': 600, 'landing': 'points_0'});
+      await enterOk(1, {'time_flown': 300, 'landing': 'points_20'});
+      await enterOk(2, {'time_flown': 540, 'landing': 'points_100'});
+      await enterOk(3, {'time_flown': 600, 'landing': 'points_0'});
       final byPilot = await standings();
       expect(byPilot[_participationId(2)]!['place'], 1);
       expect(byPilot[_participationId(2)]!['overall_score'], 1000);
@@ -780,9 +796,9 @@ void _tests(SliceBackend backend) {
     test(
       'a group of zeros scores zero for everyone, without a division',
       () async {
-        await enter(1, {'out_of_bounds': true});
-        await enter(2, {'overflight_gt_one_min': true});
-        await enter(3, <String, Object?>{});
+        await enterOk(1, {'out_of_bounds': true});
+        await enterOk(2, {'overflight_gt_one_min': true});
+        await enterOk(3, <String, Object?>{});
         final byPilot = await standings();
         expect(byPilot, hasLength(3));
         for (final standing in byPilot.values) {
@@ -796,9 +812,9 @@ void _tests(SliceBackend backend) {
     test(
       'a correction is the next revision, read back and recalculated',
       () async {
-        await enter(1, {'time_flown': 400, 'landing': 'points_50'});
-        await enter(2, {'time_flown': 500, 'landing': 'points_50'});
-        await enter(3, {'time_flown': 450, 'landing': 'points_50'});
+        await enterOk(1, {'time_flown': 400, 'landing': 'points_50'});
+        await enterOk(2, {'time_flown': 500, 'landing': 'points_50'});
+        await enterOk(3, {'time_flown': 450, 'landing': 'points_50'});
         var byPilot = await standings();
         expect(byPilot[_participationId(1)]!['place'], 3);
 
@@ -843,15 +859,15 @@ void _tests(SliceBackend backend) {
 
     test('results with a missing score read as preliminary until it is '
         'entered', () async {
-      await enter(1, {'time_flown': 500, 'landing': 'points_50'});
-      await enter(2, {'time_flown': 400, 'landing': 'points_50'});
+      await enterOk(1, {'time_flown': 500, 'landing': 'points_50'});
+      await enterOk(2, {'time_flown': 400, 'landing': 'points_50'});
       final first = await standings();
       expect(
         first.values.every((s) => s['is_preliminary'] == true),
         isTrue,
         reason: 'pilot 3 has not flown',
       );
-      await enter(3, {'time_flown': 450, 'landing': 'points_50'});
+      await enterOk(3, {'time_flown': 450, 'landing': 'points_50'});
       final done = await standings();
       expect(done.values.every((s) => s['is_preliminary'] == false), isTrue);
       final read = await api.expectOk('GET', '/contests/$_contestId/results');
