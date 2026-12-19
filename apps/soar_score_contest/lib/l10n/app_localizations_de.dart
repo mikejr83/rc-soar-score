@@ -10840,4 +10840,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get scoreZeroWhyLateNoTime =>
       'Späte Landung ergibt ohne Flugzeit 0 Punkte. Gib die Zeit ein oder bestätige die Null.';
+
+  @override
+  String get scoreZeroWhyLandingNoTime =>
+      'Landung ergibt ohne Flugzeit 0 Punkte. Gib die Zeit ein oder bestätige die Null.';
 }

@@ -16106,6 +16106,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Late landing scores 0 without a flight time. Enter the time, or confirm the zero.'**
   String get scoreZeroWhyLateNoTime;
+
+  /// Zero-confirmation note when landing points are selected and the flight time is blank.
+  ///
+  /// In en, this message translates to:
+  /// **'Landing scores 0 without a flight time. Enter the time, or confirm the zero.'**
+  String get scoreZeroWhyLandingNoTime;
 }
 
 class _AppLocalizationsDelegate

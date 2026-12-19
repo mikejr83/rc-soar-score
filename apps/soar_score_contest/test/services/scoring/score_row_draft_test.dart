@@ -153,6 +153,21 @@ void main() {
     }
   });
 
+  test('a landing without a flight time needs zero confirmation', () {
+    for (final d in [_f3j(), _draft()]) {
+      d.setLanding('points_50');
+      expect(d.needsZeroConfirmation, isTrue);
+      expect(d.components, {'landing': 'points_50'});
+      d.confirmZero();
+      expect(d.zeroConfirmed, isTrue);
+      d.setTime('630');
+      expect(d.needsZeroConfirmation, isFalse);
+      d.setTime('');
+      expect(d.needsZeroConfirmation, isTrue);
+      expect(d.zeroConfirmed, isFalse);
+    }
+  });
+
   group('cumulative penalty', () {
     test('is absent, applied or removed by the text', () {
       final draft = _draft({'time_flown': 390, 'launch_height': 180});

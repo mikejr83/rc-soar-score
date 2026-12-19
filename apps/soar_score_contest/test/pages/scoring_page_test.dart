@@ -444,6 +444,75 @@ void main() {
     },
   );
 
+  testWidgets('a landing without a flight time prompts before saving a zero', (
+    tester,
+  ) async {
+    final server = ScoringServer(
+      disciplineProfileId: SystemDisciplineProfiles.f3jId,
+    );
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _activate(tester, 1, 1);
+    final id = scoringAssignmentId(1, 1).value;
+    await tester.enterText(_time(1, 1), '630');
+    await tester.pump();
+    await tester.tap(find.byKey(ValueKey('score-landing-$id-within_1m')));
+    await tester.pump();
+    // Clearing the time keeps the landing selected, but the flight would
+    // score zero without it.
+    await tester.enterText(_time(1, 1), '');
+    await tester.pump();
+    expect(find.text(_l10n.scoreZeroWhyLandingNoTime), findsOneWidget);
+    expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNull);
+    expect(find.text(_l10n.scoreSaveNeedsZeroConfirm), findsOneWidget);
+    // Cancel: the landing stays selected and nothing is saved.
+    expect(server.entries, isEmpty);
+    expect(
+      tester
+          .widget<ScoreLandingChip>(
+            find.byKey(ValueKey('score-landing-$id-within_1m')),
+          )
+          .selected,
+      isTrue,
+    );
+    // Confirm the zero explicitly, then save it.
+    await tester.tap(find.byKey(ValueKey('score-confirm-zero-$id')));
+    await tester.pump();
+    await tester.tap(_save(1, 1));
+    await tester.pumpAndSettle();
+    expect(server.entries.single['components'], {'landing': 'within_1m'});
+  });
+
+  testWidgets(
+    'a flight time entered after the landing prompt credits the landing',
+    (tester) async {
+      final server = ScoringServer(
+        disciplineProfileId: SystemDisciplineProfiles.f3jId,
+      );
+      await pumpScoringPage(tester, server, round: 1, group: 1);
+      await _activate(tester, 1, 1);
+      final id = scoringAssignmentId(1, 1).value;
+      await tester.enterText(_time(1, 1), '630');
+      await tester.pump();
+      await tester.tap(find.byKey(ValueKey('score-landing-$id-within_1m')));
+      await tester.pump();
+      await tester.enterText(_time(1, 1), '');
+      await tester.pump();
+      expect(find.text(_l10n.scoreZeroWhyLandingNoTime), findsOneWidget);
+      // Re-entering a valid time clears the prompt and saves the landing
+      // with the flight.
+      await tester.enterText(_time(1, 1), '630');
+      await tester.pump();
+      expect(find.text(_l10n.scoreZeroWhyLandingNoTime), findsNothing);
+      expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNotNull);
+      await tester.tap(_save(1, 1));
+      await tester.pumpAndSettle();
+      expect(server.entries.single['components'], {
+        'time_flown': 390,
+        'landing': 'within_1m',
+      });
+    },
+  );
+
   testWidgets('a saved zero leaves no Required hint on the row', (
     tester,
   ) async {

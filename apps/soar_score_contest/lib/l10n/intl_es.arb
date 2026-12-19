@@ -14707,5 +14707,9 @@
   "@scoreZeroWhyLateNoTime": {
     "description": "Zero-confirmation note when Late landing is checked and the flight time is blank."
   },
-  "scoreZeroWhyLateNoTime": "El aterrizaje tardío puntúa 0 sin un tiempo de vuelo. Introduce el tiempo o confirma el cero."
+  "scoreZeroWhyLateNoTime": "El aterrizaje tardío puntúa 0 sin un tiempo de vuelo. Introduce el tiempo o confirma el cero.",
+  "@scoreZeroWhyLandingNoTime": {
+    "description": "Zero-confirmation note when landing points are selected and the flight time is blank."
+  },
+  "scoreZeroWhyLandingNoTime": "El aterrizaje puntúa 0 sin un tiempo de vuelo. Introduce el tiempo o confirma el cero."
 }

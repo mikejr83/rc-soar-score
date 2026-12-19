@@ -426,6 +426,10 @@ class ScoreEntryPanel extends StatelessWidget {
     final why =
         draft.lateLanding && !draft.zeroing && draft.timeText.trim().isEmpty
         ? words.scoreZeroWhyLateNoTime
+        : draft.landing != null &&
+              !draft.zeroing &&
+              draft.timeText.trim().isEmpty
+        ? words.scoreZeroWhyLandingNoTime
         : draft.isBlank
         ? words.scoreZeroWhyBlank
         : words.scoreZeroWhy;

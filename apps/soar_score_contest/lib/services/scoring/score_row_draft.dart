@@ -345,10 +345,14 @@ class ScoreRowDraft extends ChangeNotifier {
       cumulativePenaltyText.trim().isEmpty;
 
   /// Whether saving would record a zero that the director must acknowledge:
-  /// nothing entered, a zeroing status, or a Late landing without a flight
-  /// time.
+  /// nothing entered, a zeroing status, a Late landing or selected landing
+  /// points without a flight time. Every duration profile scores such a
+  /// flight zero before the landing counts.
   bool get needsZeroConfirmation =>
-      isBlank || zeroing || (lateLanding && timeText.trim().isEmpty);
+      isBlank ||
+      zeroing ||
+      (lateLanding && timeText.trim().isEmpty) ||
+      (landing != null && timeText.trim().isEmpty);
 
   /// Whether time, height and landing hold something; a partly entered row.
   bool get isPartial =>

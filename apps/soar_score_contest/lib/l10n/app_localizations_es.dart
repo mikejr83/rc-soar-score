@@ -10822,4 +10822,8 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get scoreZeroWhyLateNoTime =>
       'El aterrizaje tardío puntúa 0 sin un tiempo de vuelo. Introduce el tiempo o confirma el cero.';
+
+  @override
+  String get scoreZeroWhyLandingNoTime =>
+      'El aterrizaje puntúa 0 sin un tiempo de vuelo. Introduce el tiempo o confirma el cero.';
 }
