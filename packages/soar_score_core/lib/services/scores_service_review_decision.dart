@@ -64,9 +64,19 @@ class DirectorReviewService {
           : (await repository.scoreAttemptRepository.findByIds([
               placeholder.currentAttemptId!,
             ])).values.firstOrNull;
+      final groups = round == null
+          ? null
+          : await repository.roundGroupRepository.listForRound(round.id);
       result.add(
         DirectorReview(
           review: review,
+          locked:
+              placeholder.isLocked ||
+              round?.status == RoundStatus.locked ||
+              (groups?.any(
+                    (g) => g.groupNumber == assignment.group && g.isLocked,
+                  ) ??
+                  false),
           assignmentId: assignment.id,
           round: round?.ordinal ?? 0,
           group: assignment.group,
