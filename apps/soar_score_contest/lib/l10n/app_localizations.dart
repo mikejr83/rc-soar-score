@@ -648,54 +648,6 @@ abstract class AppLocalizations {
   /// **'View all'**
   String get activityViewAll;
 
-  /// Label of the checkbox that must be ticked to continue past the alpha warning.
-  ///
-  /// In en, this message translates to:
-  /// **'I understand this, and I will not hold the application developers responsible.'**
-  String get alphaNoticeAcknowledge;
-
-  /// Button that closes the alpha warning once the checkbox is ticked.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue'**
-  String get alphaNoticeContinue;
-
-  /// Opening line of the alpha release warning.
-  ///
-  /// In en, this message translates to:
-  /// **'RC Soar Score is an early release. Please read this before you continue.'**
-  String get alphaNoticeIntro;
-
-  /// Alpha warning: features that are not finished.
-  ///
-  /// In en, this message translates to:
-  /// **'Major functionality such as pilot self-scoring and contest results sharing has not been completed.'**
-  String get alphaNoticeMissing;
-
-  /// Alpha warning: do not rely on the app alone.
-  ///
-  /// In en, this message translates to:
-  /// **'The software is still in an early release and should not be your primary method for tracking a contest and scoring.'**
-  String get alphaNoticePrimary;
-
-  /// Alpha warning: results need manual checking.
-  ///
-  /// In en, this message translates to:
-  /// **'The scoring system should be correct, but manual checks should be performed.'**
-  String get alphaNoticeScoring;
-
-  /// Alpha warning: contest data may be lost.
-  ///
-  /// In en, this message translates to:
-  /// **'Contest directors should not expect this application to store contest data for the long term. The next release may require the database to be reset.'**
-  String get alphaNoticeStorage;
-
-  /// Heading of the warning shown each time the app opens in an alpha build.
-  ///
-  /// In en, this message translates to:
-  /// **'Alpha release'**
-  String get alphaNoticeTitle;
-
   /// Explains the Appearance card on the Settings page.
   ///
   /// In en, this message translates to:
@@ -13287,6 +13239,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Zoom out'**
   String get viewerZoomOut;
+
+  /// Label of the checkbox that must be ticked to continue past the welcome message.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand that there is no warranty and that the developers are not responsible for contest issues.'**
+  String get welcomeNoticeAcknowledge;
+
+  /// Button that closes the welcome message once the checkbox is ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get welcomeNoticeContinue;
+
+  /// Welcome message: no warranty and no responsibility for contest issues.
+  ///
+  /// In en, this message translates to:
+  /// **'RC Soar Score is provided as is, without warranty of any kind. The developers cannot be held responsible for any issues with a contest, including lost data or incorrect scores.'**
+  String get welcomeNoticeDisclaimer;
+
+  /// Welcome message: the app is new and feedback is wanted.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for trying RC Soar Score. The application is still very new, and your feedback is appreciated: please let us know what works well and what does not.'**
+  String get welcomeNoticeIntro;
+
+  /// Heading of the welcome message shown when the app opens.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to RC Soar Score'**
+  String get welcomeNoticeTitle;
 
   /// Window or browser tab title while a contest is selected; app is the application name.
   ///

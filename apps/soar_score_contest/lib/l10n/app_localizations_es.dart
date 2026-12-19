@@ -467,36 +467,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get activityViewAll => 'Ver todo';
 
   @override
-  String get alphaNoticeAcknowledge =>
-      'Lo entiendo y no haré responsables a los desarrolladores de la aplicación.';
-
-  @override
-  String get alphaNoticeContinue => 'Continuar';
-
-  @override
-  String get alphaNoticeIntro =>
-      'RC Soar Score es una versión inicial. Lea esto antes de continuar.';
-
-  @override
-  String get alphaNoticeMissing =>
-      'Funcionalidades principales como la autocalificación del piloto y el intercambio de resultados de la competición no se han completado.';
-
-  @override
-  String get alphaNoticePrimary =>
-      'El software aún está en una versión inicial y no debe ser su método principal para seguir una competición y puntuar.';
-
-  @override
-  String get alphaNoticeScoring =>
-      'El sistema de puntuación debería ser correcto, pero se deben realizar comprobaciones manuales.';
-
-  @override
-  String get alphaNoticeStorage =>
-      'Los directores de la competición no deben esperar que esta aplicación almacene datos de la competición a largo plazo. La próxima versión puede requerir que se restablezca la base de datos.';
-
-  @override
-  String get alphaNoticeTitle => 'Versión alfa';
-
-  @override
   String get appearanceDescription =>
       'Elige un aspecto claro u oscuro, o sigue a tu dispositivo. Esto se guarda en este dispositivo para tu cuenta y no se comparte con otros dispositivos.';
 
@@ -9063,6 +9033,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get viewerZoomOut => 'Alejar';
+
+  @override
+  String get welcomeNoticeAcknowledge =>
+      'Entiendo que no hay garantía y que los desarrolladores no son responsables de los problemas en los concursos.';
+
+  @override
+  String get welcomeNoticeContinue => 'Empezar';
+
+  @override
+  String get welcomeNoticeDisclaimer =>
+      'RC Soar Score se ofrece «tal cual», sin garantía de ningún tipo. No se puede responsabilizar a los desarrolladores de ningún problema en un concurso, incluida la pérdida de datos o las puntuaciones incorrectas.';
+
+  @override
+  String get welcomeNoticeIntro =>
+      'Gracias por probar RC Soar Score. La aplicación todavía es muy nueva y agradecemos tus comentarios: cuéntanos qué funciona bien y qué no.';
+
+  @override
+  String get welcomeNoticeTitle => 'Te damos la bienvenida a RC Soar Score';
 
   @override
   String windowTitleContest(String app, String contest) {

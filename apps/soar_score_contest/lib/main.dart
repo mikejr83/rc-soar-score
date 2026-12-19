@@ -15,7 +15,7 @@ import 'platform/app_bootstrap.dart';
 // web bootstrap. Both branches expose the same `start()` entry point.
 // Ticket 018.
 import 'platform/bootstrap.dart' as bootstrap;
-import 'services/alpha_notice/alpha_notice_mode.dart';
+import 'services/welcome_notice/welcome_notice_mode.dart';
 import 'services/bundled_licences.dart';
 import 'services/connectivity/app_connectivity.dart';
 import 'services/connectivity/reachability_forwarder.dart';
@@ -133,7 +133,7 @@ Future<Widget> _prepareContestApp(AppBootstrap appBootstrap) async {
       themeController: theme,
       textSizeController: textSize,
       collapsibleAreas: areas,
-      alphaNotice: showAlphaNotice,
+      welcomeNotice: showWelcomeNotice,
     );
   } catch (_) {
     connectivity.dispose();

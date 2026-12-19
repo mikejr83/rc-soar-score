@@ -465,36 +465,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activityViewAll => 'View all';
 
   @override
-  String get alphaNoticeAcknowledge =>
-      'I understand this, and I will not hold the application developers responsible.';
-
-  @override
-  String get alphaNoticeContinue => 'Continue';
-
-  @override
-  String get alphaNoticeIntro =>
-      'RC Soar Score is an early release. Please read this before you continue.';
-
-  @override
-  String get alphaNoticeMissing =>
-      'Major functionality such as pilot self-scoring and contest results sharing has not been completed.';
-
-  @override
-  String get alphaNoticePrimary =>
-      'The software is still in an early release and should not be your primary method for tracking a contest and scoring.';
-
-  @override
-  String get alphaNoticeScoring =>
-      'The scoring system should be correct, but manual checks should be performed.';
-
-  @override
-  String get alphaNoticeStorage =>
-      'Contest directors should not expect this application to store contest data for the long term. The next release may require the database to be reset.';
-
-  @override
-  String get alphaNoticeTitle => 'Alpha release';
-
-  @override
   String get appearanceDescription =>
       'Choose a light or dark look, or follow your device. This is saved on this device for your account and is not shared with other devices.';
 
@@ -8972,6 +8942,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewerZoomOut => 'Zoom out';
+
+  @override
+  String get welcomeNoticeAcknowledge =>
+      'I understand that there is no warranty and that the developers are not responsible for contest issues.';
+
+  @override
+  String get welcomeNoticeContinue => 'Get started';
+
+  @override
+  String get welcomeNoticeDisclaimer =>
+      'RC Soar Score is provided as is, without warranty of any kind. The developers cannot be held responsible for any issues with a contest, including lost data or incorrect scores.';
+
+  @override
+  String get welcomeNoticeIntro =>
+      'Thank you for trying RC Soar Score. The application is still very new, and your feedback is appreciated: please let us know what works well and what does not.';
+
+  @override
+  String get welcomeNoticeTitle => 'Welcome to RC Soar Score';
 
   @override
   String windowTitleContest(String app, String contest) {

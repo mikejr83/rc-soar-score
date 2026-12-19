@@ -19,9 +19,9 @@ import 'local_ui_store_provider.dart';
 import 'platform/app_bootstrap.dart';
 import 'router.dart';
 import 'services/collapsible_areas/collapsible_areas_controller.dart';
-import 'services/alpha_notice/alpha_notice_mode.dart';
+import 'services/welcome_notice/welcome_notice_mode.dart';
 import 'services/text_size/preferred_text_scaler.dart';
-import 'widgets/alpha_notice_gate.dart';
+import 'widgets/welcome_notice_gate.dart';
 import 'services/text_size/text_size_controller.dart';
 import 'services/theme/theme_controller.dart';
 import 'collapsible_areas_provider.dart';
@@ -50,7 +50,7 @@ class SoarScoreContestApp extends StatefulWidget {
     this.textSizeController,
     this.collapsibleAreas,
     this.preferences,
-    this.alphaNotice = false,
+    this.welcomeNotice = false,
     this.extraLocalizationDelegates = const [],
     this.extraSupportedLocales = const [],
   });
@@ -97,9 +97,9 @@ class SoarScoreContestApp extends StatefulWidget {
   /// the bootstrap's account preferences and loads it after the first frame.
   final PreferencesController? preferences;
 
-  /// Whether to cover the app with the alpha release warning until it is
-  /// acknowledged. `main` passes [showAlphaNotice]; tests opt in.
-  final bool alphaNotice;
+  /// Whether to cover the app with the welcome message until it is
+  /// acknowledged. `main` passes [showWelcomeNotice]; tests opt in.
+  final bool welcomeNotice;
 
   /// Delegates tried before the app's own, so a test can add a locale the app
   /// does not ship and watch Flutter resolve to it.
@@ -281,8 +281,8 @@ class _SoarScoreContestAppState extends State<SoarScoreContestApp>
                 _textSize.size,
               ),
             ),
-            child: AlphaNoticeGate(
-              enabled: widget.alphaNotice,
+            child: WelcomeNoticeGate(
+              enabled: widget.welcomeNotice,
               store: widget.bootstrap?.localUiStore,
               child: child ?? const SizedBox.shrink(),
             ),
