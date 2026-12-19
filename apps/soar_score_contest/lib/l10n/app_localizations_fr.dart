@@ -6499,7 +6499,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reviewLockedNote =>
-      'Ce score est verrouillé. Pour approuver cette demande, déverrouillez le score depuis son menu, approuvez-la, puis verrouillez-le de nouveau. Vous pouvez toujours rejeter ou fermer la demande.';
+      'Ce score est verrouillé. Pour approuver cette demande, choisissez « Déverrouiller le score » dans le menu de sa ligne, approuvez-la, puis verrouillez-le de nouveau. Vous pouvez toujours rejeter la demande.';
+
+  @override
+  String get reviewLockedNoteBoth =>
+      'Ce score et son groupe ou sa manche sont verrouillés. Pour approuver cette demande, choisissez « Déverrouiller le score » dans le menu de sa ligne et « Déverrouiller le groupe » ou « Déverrouiller la manche » dans le menu « Plus d\'actions de groupe », approuvez-la, puis verrouillez-les de nouveau. Vous pouvez toujours rejeter la demande.';
+
+  @override
+  String get reviewLockedNoteGroup =>
+      'Ce score se trouve dans un groupe ou une manche verrouillés. Pour approuver cette demande, choisissez « Déverrouiller le groupe » ou « Déverrouiller la manche » dans le menu « Plus d\'actions de groupe », approuvez-la, puis verrouillez-le de nouveau. Vous pouvez toujours rejeter la demande.';
+
+  @override
+  String get reviewLockedNoteStale =>
+      'Ce score est verrouillé. Vous pouvez toujours fermer la demande.';
 
   @override
   String get reviewMessageHeading => 'Message du demandeur';

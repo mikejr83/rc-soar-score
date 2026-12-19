@@ -8,6 +8,7 @@ import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
+import '../support/matrix_test_support.dart' show drawnMatrix;
 import '../support/scoring_test_support.dart';
 
 final _l10n = AppLocalizationsEn();
@@ -44,9 +45,12 @@ DirectorReviewDto _review(
 );
 
 /// A server with pilot 1's score official and a review open on it.
-ScoringServer _server({DirectorReviewDto? review}) {
+ScoringServer _server({
+  DirectorReviewDto? review,
+  Set<(int, int)> lockedGroups = const {},
+}) {
   final first = scoringAssignmentId(1, 1);
-  return ScoringServer()
+  return ScoringServer(matrix: drawnMatrix(lockedGroups: lockedGroups))
     ..seedScore(first, _current)
     ..seedReviewOverScore(first)
     ..openReviews = [review ?? _review(1)];
@@ -546,6 +550,50 @@ void main() {
       tester.widget<OutlinedButton>(_key('review-reject')).onPressed,
       isNotNull,
     );
+  });
+
+  testWidgets('a locked group points to the group menu, not the row menu', (
+    tester,
+  ) async {
+    final server = _server(lockedGroups: {(1, 1)});
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    expect(find.text(_l10n.scoreReviewChipLocked), findsOneWidget);
+    await _openDialog(tester);
+
+    expect(find.text(_l10n.reviewLockedNoteGroup), findsOneWidget);
+    expect(find.textContaining('Unlock score'), findsNothing);
+    expect(
+      tester.widget<FilledButton>(_key('review-approve')).onPressed,
+      isNull,
+    );
+    expect(
+      tester.widget<OutlinedButton>(_key('review-reject')).onPressed,
+      isNotNull,
+    );
+  });
+
+  testWidgets('a score and its group both locked name both menus', (
+    tester,
+  ) async {
+    final server = _server(lockedGroups: {(1, 1)});
+    server.lockedScores.add(scoringAssignmentId(1, 1));
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    expect(find.text(_l10n.reviewLockedNoteBoth), findsOneWidget);
+  });
+
+  testWidgets('a locked stale request only mentions closing it', (
+    tester,
+  ) async {
+    final server = _server(review: _review(1, stale: true));
+    server.lockedScores.add(scoringAssignmentId(1, 1));
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    expect(find.text(_l10n.reviewLockedNoteStale), findsOneWidget);
+    expect(_l10n.reviewLockedNoteStale, isNot(contains('reject')));
+    expect(_key('review-reject'), findsNothing);
   });
 
   testWidgets('a locked score can still be rejected', (tester) async {

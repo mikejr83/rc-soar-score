@@ -6486,7 +6486,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reviewLockedNote =>
-      'Esta puntuación está bloqueada. Para aprobar la solicitud, desbloquea la puntuación desde su menú, apruébala y vuelve a bloquearla. Aún puedes rechazar o cerrar la solicitud.';
+      'Esta puntuación está bloqueada. Para aprobar la solicitud, elige «Desbloquear puntuación» en el menú de su fila, apruébala y vuelve a bloquearla. Aún puedes rechazar la solicitud.';
+
+  @override
+  String get reviewLockedNoteBoth =>
+      'Esta puntuación y su grupo o ronda están bloqueados. Para aprobar la solicitud, elige «Desbloquear puntuación» en el menú de su fila y «Desbloquear grupo» o «Desbloquear ronda» en el menú «Más acciones del grupo», apruébala y vuelve a bloquearlos. Aún puedes rechazar la solicitud.';
+
+  @override
+  String get reviewLockedNoteGroup =>
+      'Esta puntuación está en un grupo o una ronda bloqueados. Para aprobar la solicitud, elige «Desbloquear grupo» o «Desbloquear ronda» en el menú «Más acciones del grupo», apruébala y vuelve a bloquearlo. Aún puedes rechazar la solicitud.';
+
+  @override
+  String get reviewLockedNoteStale =>
+      'Esta puntuación está bloqueada. Aún puedes cerrar la solicitud.';
 
   @override
   String get reviewMessageHeading => 'Mensaje del solicitante';

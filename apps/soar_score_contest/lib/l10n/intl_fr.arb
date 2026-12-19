@@ -6036,9 +6036,21 @@
   "@reviewLoadFailed": {
     "description": "Message when the list of review requests could not be loaded."
   },
-  "reviewLockedNote": "Ce score est verrouillé. Pour approuver cette demande, déverrouillez le score depuis son menu, approuvez-la, puis verrouillez-le de nouveau. Vous pouvez toujours rejeter ou fermer la demande.",
+  "reviewLockedNote": "Ce score est verrouillé. Pour approuver cette demande, choisissez « Déverrouiller le score » dans le menu de sa ligne, approuvez-la, puis verrouillez-le de nouveau. Vous pouvez toujours rejeter la demande.",
   "@reviewLockedNote": {
-    "description": "Note in the review dialog when the score is locked: Approve is off until the director unlocks the score; Reject and Close request still work."
+    "description": "Note in the review dialog when the score has its own lock and the request is current: Approve is off until the score is unlocked from its row menu; Reject still works."
+  },
+  "reviewLockedNoteBoth": "Ce score et son groupe ou sa manche sont verrouillés. Pour approuver cette demande, choisissez « Déverrouiller le score » dans le menu de sa ligne et « Déverrouiller le groupe » ou « Déverrouiller la manche » dans le menu « Plus d'actions de groupe », approuvez-la, puis verrouillez-les de nouveau. Vous pouvez toujours rejeter la demande.",
+  "@reviewLockedNoteBoth": {
+    "description": "Note in the review dialog when the score has its own lock and a group or round lock covers it, and the request is current: Approve is off until both are cleared; Reject still works."
+  },
+  "reviewLockedNoteGroup": "Ce score se trouve dans un groupe ou une manche verrouillés. Pour approuver cette demande, choisissez « Déverrouiller le groupe » ou « Déverrouiller la manche » dans le menu « Plus d'actions de groupe », approuvez-la, puis verrouillez-le de nouveau. Vous pouvez toujours rejeter la demande.",
+  "@reviewLockedNoteGroup": {
+    "description": "Note in the review dialog when only a group or round lock covers the score and the request is current: Approve is off until that lock is cleared from the More group actions menu; Reject still works."
+  },
+  "reviewLockedNoteStale": "Ce score est verrouillé. Vous pouvez toujours fermer la demande.",
+  "@reviewLockedNoteStale": {
+    "description": "Note in the review dialog when the score is locked and the request is stale: only Close request is offered, and it works while locked."
   },
   "reviewMessageHeading": "Message du demandeur",
   "@reviewMessageHeading": {

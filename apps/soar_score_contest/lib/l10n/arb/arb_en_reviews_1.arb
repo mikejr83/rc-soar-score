@@ -131,14 +131,44 @@
       "it": "Il punteggio è cambiato dopo questa richiesta, quindi non può più essere approvata o respinta. Chiudi la richiesta per mantenere il punteggio attuale."
     }
   },
-  "reviewLockedNote": "This score is locked. To approve this request, unlock the score from its menu, approve, then lock it again. You can still reject or close the request.",
+  "reviewLockedNote": "This score is locked. To approve this request, choose Unlock score in its row menu, approve, then lock it again. You can still reject the request.",
   "@reviewLockedNote": {
-    "description": "Note in the review dialog when the score is locked: Approve is off until the director unlocks the score; Reject and Close request still work.",
+    "description": "Note in the review dialog when the score has its own lock and the request is current: Approve is off until the score is unlocked from its row menu; Reject still works.",
     "x-translations": {
-      "de": "Diese Wertung ist gesperrt. Um den Antrag zu genehmigen, entsperre die Wertung über ihr Menü, genehmige sie und sperre sie danach wieder. Den Antrag ablehnen oder schließen kannst du weiterhin.",
-      "es": "Esta puntuación está bloqueada. Para aprobar la solicitud, desbloquea la puntuación desde su menú, apruébala y vuelve a bloquearla. Aún puedes rechazar o cerrar la solicitud.",
-      "fr": "Ce score est verrouillé. Pour approuver cette demande, déverrouillez le score depuis son menu, approuvez-la, puis verrouillez-le de nouveau. Vous pouvez toujours rejeter ou fermer la demande.",
-      "it": "Questo punteggio è bloccato. Per approvare la richiesta, sbloccalo dal suo menu, approva e poi bloccalo di nuovo. Puoi comunque respingere o chiudere la richiesta."
+      "de": "Diese Wertung ist gesperrt. Um den Antrag zu genehmigen, wähle im Zeilenmenü „Punktwert entsperren“, genehmige und sperre sie danach wieder. Den Antrag ablehnen kannst du weiterhin.",
+      "es": "Esta puntuación está bloqueada. Para aprobar la solicitud, elige «Desbloquear puntuación» en el menú de su fila, apruébala y vuelve a bloquearla. Aún puedes rechazar la solicitud.",
+      "fr": "Ce score est verrouillé. Pour approuver cette demande, choisissez « Déverrouiller le score » dans le menu de sa ligne, approuvez-la, puis verrouillez-le de nouveau. Vous pouvez toujours rejeter la demande.",
+      "it": "Questo punteggio è bloccato. Per approvare la richiesta, scegli «Sblocca punteggio» nel menu della sua riga, approva e poi bloccalo di nuovo. Puoi comunque respingere la richiesta."
+    }
+  },
+  "reviewLockedNoteGroup": "This score is in a locked group or round. To approve this request, choose Unlock group or Unlock round in the More group actions menu, approve, then lock it again. You can still reject the request.",
+  "@reviewLockedNoteGroup": {
+    "description": "Note in the review dialog when only a group or round lock covers the score and the request is current: Approve is off until that lock is cleared from the More group actions menu; Reject still works.",
+    "x-translations": {
+      "de": "Diese Wertung liegt in einer gesperrten Gruppe oder Runde. Um den Antrag zu genehmigen, wähle im Menü „Weitere Gruppenaktionen“ „Gruppe entsperren“ oder „Runde entsperren“, genehmige und sperre sie danach wieder. Den Antrag ablehnen kannst du weiterhin.",
+      "es": "Esta puntuación está en un grupo o una ronda bloqueados. Para aprobar la solicitud, elige «Desbloquear grupo» o «Desbloquear ronda» en el menú «Más acciones del grupo», apruébala y vuelve a bloquearlo. Aún puedes rechazar la solicitud.",
+      "fr": "Ce score se trouve dans un groupe ou une manche verrouillés. Pour approuver cette demande, choisissez « Déverrouiller le groupe » ou « Déverrouiller la manche » dans le menu « Plus d'actions de groupe », approuvez-la, puis verrouillez-le de nouveau. Vous pouvez toujours rejeter la demande.",
+      "it": "Questo punteggio si trova in un gruppo o in una manche bloccati. Per approvare la richiesta, scegli «Sblocca gruppo» o «Sblocca manche» nel menu «Altre azioni gruppo», approva e poi bloccalo di nuovo. Puoi comunque respingere la richiesta."
+    }
+  },
+  "reviewLockedNoteBoth": "This score and its group or round are locked. To approve this request, choose Unlock score in its row menu and Unlock group or Unlock round in the More group actions menu, approve, then lock them again. You can still reject the request.",
+  "@reviewLockedNoteBoth": {
+    "description": "Note in the review dialog when the score has its own lock and a group or round lock covers it, and the request is current: Approve is off until both are cleared; Reject still works.",
+    "x-translations": {
+      "de": "Diese Wertung und ihre Gruppe oder Runde sind gesperrt. Um den Antrag zu genehmigen, wähle im Zeilenmenü „Punktwert entsperren“ und im Menü „Weitere Gruppenaktionen“ „Gruppe entsperren“ oder „Runde entsperren“, genehmige und sperre sie danach wieder. Den Antrag ablehnen kannst du weiterhin.",
+      "es": "Esta puntuación y su grupo o ronda están bloqueados. Para aprobar la solicitud, elige «Desbloquear puntuación» en el menú de su fila y «Desbloquear grupo» o «Desbloquear ronda» en el menú «Más acciones del grupo», apruébala y vuelve a bloquearlos. Aún puedes rechazar la solicitud.",
+      "fr": "Ce score et son groupe ou sa manche sont verrouillés. Pour approuver cette demande, choisissez « Déverrouiller le score » dans le menu de sa ligne et « Déverrouiller le groupe » ou « Déverrouiller la manche » dans le menu « Plus d'actions de groupe », approuvez-la, puis verrouillez-les de nouveau. Vous pouvez toujours rejeter la demande.",
+      "it": "Questo punteggio e il suo gruppo o la manche sono bloccati. Per approvare la richiesta, scegli «Sblocca punteggio» nel menu della sua riga e «Sblocca gruppo» o «Sblocca manche» nel menu «Altre azioni gruppo», approva e poi bloccali di nuovo. Puoi comunque respingere la richiesta."
+    }
+  },
+  "reviewLockedNoteStale": "This score is locked. You can still close the request.",
+  "@reviewLockedNoteStale": {
+    "description": "Note in the review dialog when the score is locked and the request is stale: only Close request is offered, and it works while locked.",
+    "x-translations": {
+      "de": "Diese Wertung ist gesperrt. Den Antrag schließen kannst du weiterhin.",
+      "es": "Esta puntuación está bloqueada. Aún puedes cerrar la solicitud.",
+      "fr": "Ce score est verrouillé. Vous pouvez toujours fermer la demande.",
+      "it": "Questo punteggio è bloccato. Puoi comunque chiudere la richiesta."
     }
   },
   "reviewRetiredNote": "This pilot has retired. The decision still applies to this flight.",

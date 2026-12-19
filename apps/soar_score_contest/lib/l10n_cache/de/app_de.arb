@@ -14366,9 +14366,21 @@
   "@reviewLoadFailed": {
     "description": "Message when the list of review requests could not be loaded."
   },
-  "reviewLockedNote": "Diese Wertung ist gesperrt. Um den Antrag zu genehmigen, entsperre die Wertung über ihr Menü, genehmige sie und sperre sie danach wieder. Den Antrag ablehnen oder schließen kannst du weiterhin.",
+  "reviewLockedNote": "Diese Wertung ist gesperrt. Um den Antrag zu genehmigen, wähle im Zeilenmenü „Punktwert entsperren“, genehmige und sperre sie danach wieder. Den Antrag ablehnen kannst du weiterhin.",
   "@reviewLockedNote": {
-    "description": "Note in the review dialog when the score is locked: Approve is off until the director unlocks the score; Reject and Close request still work."
+    "description": "Note in the review dialog when the score has its own lock and the request is current: Approve is off until the score is unlocked from its row menu; Reject still works."
+  },
+  "reviewLockedNoteBoth": "Diese Wertung und ihre Gruppe oder Runde sind gesperrt. Um den Antrag zu genehmigen, wähle im Zeilenmenü „Punktwert entsperren“ und im Menü „Weitere Gruppenaktionen“ „Gruppe entsperren“ oder „Runde entsperren“, genehmige und sperre sie danach wieder. Den Antrag ablehnen kannst du weiterhin.",
+  "@reviewLockedNoteBoth": {
+    "description": "Note in the review dialog when the score has its own lock and a group or round lock covers it, and the request is current: Approve is off until both are cleared; Reject still works."
+  },
+  "reviewLockedNoteGroup": "Diese Wertung liegt in einer gesperrten Gruppe oder Runde. Um den Antrag zu genehmigen, wähle im Menü „Weitere Gruppenaktionen“ „Gruppe entsperren“ oder „Runde entsperren“, genehmige und sperre sie danach wieder. Den Antrag ablehnen kannst du weiterhin.",
+  "@reviewLockedNoteGroup": {
+    "description": "Note in the review dialog when only a group or round lock covers the score and the request is current: Approve is off until that lock is cleared from the More group actions menu; Reject still works."
+  },
+  "reviewLockedNoteStale": "Diese Wertung ist gesperrt. Den Antrag schließen kannst du weiterhin.",
+  "@reviewLockedNoteStale": {
+    "description": "Note in the review dialog when the score is locked and the request is stale: only Close request is offered, and it works while locked."
   },
   "reviewMessageHeading": "Nachricht des Antragstellers",
   "@reviewMessageHeading": {

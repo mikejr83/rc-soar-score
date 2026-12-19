@@ -6421,7 +6421,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewLockedNote =>
-      'This score is locked. To approve this request, unlock the score from its menu, approve, then lock it again. You can still reject or close the request.';
+      'This score is locked. To approve this request, choose Unlock score in its row menu, approve, then lock it again. You can still reject the request.';
+
+  @override
+  String get reviewLockedNoteBoth =>
+      'This score and its group or round are locked. To approve this request, choose Unlock score in its row menu and Unlock group or Unlock round in the More group actions menu, approve, then lock them again. You can still reject the request.';
+
+  @override
+  String get reviewLockedNoteGroup =>
+      'This score is in a locked group or round. To approve this request, choose Unlock group or Unlock round in the More group actions menu, approve, then lock it again. You can still reject the request.';
+
+  @override
+  String get reviewLockedNoteStale =>
+      'This score is locked. You can still close the request.';
 
   @override
   String get reviewMessageHeading => 'Message from the requester';
