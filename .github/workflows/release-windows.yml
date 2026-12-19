@@ -216,7 +216,8 @@ jobs:
     # permissions resets every other scope to none. The checkout is scripts only.
     permissions:
       actions: read
-      contents: read
+      # The notes helper calls releases/generate-notes, which needs write.
+      contents: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -273,18 +274,29 @@ jobs:
           }
           $payload = Join-Path $env:RUNNER_TEMP 'store-submission.json'
           $draft | ConvertTo-Json -Depth 30 | Set-Content -Path $payload -Encoding utf8
-          msstore submission update $env:STORE_PRODUCT_ID --payload $payload
+          # The response includes the writable blob upload URL: keep it out of the log.
+          msstore submission update $env:STORE_PRODUCT_ID --payload $payload | Out-Null
           if ($LASTEXITCODE -ne 0) { throw 'msstore submission update failed' }
 
-          # Commit: this sends the submission to certification.
-          msstore submission publish $env:STORE_PRODUCT_ID
+          # Commit: this sends the submission to certification. The command can
+          # return at CommitStarted, so wait for the outcome before trusting it.
+          msstore submission publish $env:STORE_PRODUCT_ID | Out-Null
           if ($LASTEXITCODE -ne 0) { throw 'msstore submission publish failed' }
+          msstore submission poll $env:STORE_PRODUCT_ID
+          if ($LASTEXITCODE -ne 0) { throw 'msstore submission poll failed' }
 
-          # Read the submission back and fail unless it lists the package.
+          # Read the submission back: it must have left the commit states and
+          # list this package as no longer pending upload.
           $name = [System.IO.Path]::GetFileName($msix)
           $after = (msstore submission get $env:STORE_PRODUCT_ID 2>$null | Out-String)
           if ($LASTEXITCODE -ne 0) { throw 'msstore submission get failed' }
-          if ($after -notmatch [regex]::Escape($name)) {
-            throw "The Store submission does not list $name"
+          $sub = $after | ConvertFrom-Json
+          "Submission status: $($sub.status)"
+          if ($sub.status -in 'CommitStarted', 'CommitFailed') {
+            throw "The Store commit did not succeed (status $($sub.status))"
           }
-          "The Store submission lists $name"
+          $pkg = @($sub.applicationPackages | Where-Object { $_.fileName -eq $name })
+          if ($pkg.Count -ne 1 -or $pkg[0].fileStatus -eq 'PendingUpload' -or $pkg[0].fileStatus -eq 'PendingDelete') {
+            throw "The Store submission does not list $name as uploaded"
+          }
+          "The Store submission lists $name ($($pkg[0].fileStatus))"
