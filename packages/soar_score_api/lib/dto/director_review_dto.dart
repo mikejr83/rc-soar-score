@@ -34,6 +34,7 @@ class DirectorReviewDto {
     required this.scoreRevision,
     required this.baseScoreRevision,
     required this.stale,
+    this.locked = false,
     this.pilotNumber,
     this.message,
   });
@@ -53,6 +54,7 @@ class DirectorReviewDto {
     scoreRevision: review.scoreRevision,
     baseScoreRevision: review.review.baseScoreRevision,
     stale: review.isStale,
+    locked: review.locked,
   );
 
   factory DirectorReviewDto.fromJson(Map<String, dynamic> json) =>
@@ -84,6 +86,10 @@ class DirectorReviewDto {
   final int scoreRevision;
   final int baseScoreRevision;
   final bool stale;
+
+  /// True when the score, its group or its round is locked: the request is
+  /// open, but approving it needs the locks cleared first.
+  final bool locked;
 
   Map<String, dynamic> toJson() => _$DirectorReviewDtoToJson(this);
 }

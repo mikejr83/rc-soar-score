@@ -468,36 +468,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get activityViewAll => 'Visualizza tutto';
 
   @override
-  String get alphaNoticeAcknowledge =>
-      'Comprendo questo e non terrò gli sviluppatori dell\'applicazione responsabili.';
-
-  @override
-  String get alphaNoticeContinue => 'Continua';
-
-  @override
-  String get alphaNoticeIntro =>
-      'RC Soar Score è un rilascio iniziale. Ti preghiamo di leggere questo messaggio prima di continuare.';
-
-  @override
-  String get alphaNoticeMissing =>
-      'Funzionalità principali come l\'autovalutazione dei piloti e la condivisione dei risultati della gara non sono ancora state completate.';
-
-  @override
-  String get alphaNoticePrimary =>
-      'Il software è ancora in una fase di rilascio iniziale e non dovrebbe essere il tuo metodo principale per il tracciamento di una gara e la valutazione.';
-
-  @override
-  String get alphaNoticeScoring =>
-      'Il sistema di punteggio dovrebbe essere corretto, ma è necessario effettuare controlli manuali.';
-
-  @override
-  String get alphaNoticeStorage =>
-      'I direttori di gara non dovrebbero aspettarsi che questa applicazione conservi i dati della gara a lungo termine. Il prossimo rilascio potrebbe richiedere il reimpostamento del database.';
-
-  @override
-  String get alphaNoticeTitle => 'Rilascio alfa';
-
-  @override
   String get appearanceDescription =>
       'Scegli un aspetto chiaro o scuro, oppure segui il tuo dispositivo. Questo viene salvato su questo dispositivo per il tuo account e non viene condiviso con altri dispositivi.';
 
@@ -6439,6 +6409,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'C\'è una richiesta di revisione in sospeso. Seleziona per deciderla.';
 
   @override
+  String get reviewChipTooltipLocked =>
+      'Questo punteggio è bloccato. Seleziona per aprire la richiesta di revisione.';
+
+  @override
   String get reviewClose => 'Chiudi la richiesta';
 
   @override
@@ -6475,7 +6449,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reviewLockedNote =>
-      'Questo punteggio è bloccato. Sbloccalo per decidere la richiesta.';
+      'Questo punteggio è bloccato. Per approvare la richiesta, scegli «Sblocca punteggio» nel menu della sua riga, approva e poi bloccalo di nuovo. Puoi comunque respingere la richiesta.';
+
+  @override
+  String get reviewLockedNoteBoth =>
+      'Questo punteggio e il suo gruppo o la manche sono bloccati. Per approvare la richiesta, rimuovi ogni blocco applicabile: «Sblocca punteggio» nel menu della sua riga, e «Sblocca gruppo» e «Sblocca manche» nel menu «Altre azioni gruppo». Approva e ripristina ogni blocco. Puoi comunque respingere la richiesta.';
+
+  @override
+  String get reviewLockedNoteGroup =>
+      'Questo punteggio si trova in un gruppo o in una manche bloccati. Per approvare la richiesta, rimuovi ogni blocco applicabile con «Sblocca gruppo» e «Sblocca manche» nel menu «Altre azioni gruppo», approva e ripristina ogni blocco. Puoi comunque respingere la richiesta.';
+
+  @override
+  String get reviewLockedNoteStale =>
+      'Questo punteggio è bloccato. Puoi comunque chiudere la richiesta.';
 
   @override
   String get reviewMessageHeading => 'Messaggio del richiedente';
@@ -7433,6 +7419,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get scoreReviewChip => 'Revisione';
+
+  @override
+  String get scoreReviewChipLocked => 'Revisione · bloccato';
 
   @override
   String get scoreRoundInProgress => 'Manche in corso';
@@ -8529,11 +8518,41 @@ class AppLocalizationsIt extends AppLocalizations {
   String get syncRefusedByService => 'Rifiutate dal servizio';
 
   @override
+  String get syncRefusedDismiss => 'Ignora';
+
+  @override
+  String get syncRefusedDismissAll => 'Ignora tutto';
+
+  @override
+  String syncRefusedDismissedAt(String time) {
+    return 'Ignorato $time';
+  }
+
+  @override
+  String syncRefusedDismissedTitle(int count) {
+    return 'Ignorati ($count)';
+  }
+
+  @override
+  String get syncRefusedFinalExplain =>
+      'Il servizio non le accetterà mai. Non contano tra le cose che richiedono attenzione.';
+
+  @override
+  String get syncRefusedFinalHeading => 'Non correggibile';
+
+  @override
+  String get syncRefusedFinalRow => 'Rifiutate, non correggibili';
+
+  @override
   String get syncRefusedLoading => 'Caricamento…';
 
   @override
   String get syncRefusedNone =>
       'Nessuna. Il servizio ha accettato tutte le modifiche a cui ha risposto.';
+
+  @override
+  String get syncRefusedReplaced =>
+      'Sostituito da una modifica successiva accettata';
 
   @override
   String get syncRefusedScorePromotion => 'Segna come ufficiale';
@@ -8617,6 +8636,17 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: '$count modifiche in attesa di invio',
       one: '1 modifica in attesa di invio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncTooltipRefusedFinal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modifiche rifiutate non sono correggibili',
+      one: '1 modifica rifiutata non è correggibile',
     );
     return '$_temp0';
   }
@@ -9058,6 +9088,24 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get viewerZoomOut => 'Riduci zoom';
+
+  @override
+  String get welcomeNoticeAcknowledge =>
+      'Capisco che non c’è alcuna garanzia e che gli sviluppatori non sono responsabili di eventuali problemi nelle gare.';
+
+  @override
+  String get welcomeNoticeContinue => 'Inizia';
+
+  @override
+  String get welcomeNoticeDisclaimer =>
+      'RC Soar Score è fornito «così com’è», senza garanzie di alcun tipo. Gli sviluppatori non possono essere ritenuti responsabili di eventuali problemi in una gara, inclusa la perdita di dati o punteggi errati.';
+
+  @override
+  String get welcomeNoticeIntro =>
+      'Grazie per aver provato RC Soar Score. L’applicazione è ancora molto nuova e il tuo feedback è apprezzato: facci sapere cosa funziona bene e cosa no.';
+
+  @override
+  String get welcomeNoticeTitle => 'Benvenuto in RC Soar Score';
 
   @override
   String windowTitleContest(String app, String contest) {

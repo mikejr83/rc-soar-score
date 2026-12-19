@@ -195,6 +195,8 @@ class ContestImporter {
       'invitation_id': null,
       'client_mutation_id': null,
     },
+    // Version 7: no refusal of an older file was dismissed here.
+    'mutation_records': {'acknowledged_at': null},
   };
 
   static final _tableSpecs = {
@@ -315,8 +317,8 @@ class ContestImporter {
         'This file format (${header.formatVersion}) is not supported.',
       ),
     if (header.schemaVersion != _db.schemaVersion &&
-        !((_db.schemaVersion == 6 &&
-            header.schemaVersion <= 5 &&
+        !((_db.schemaVersion == 7 &&
+            header.schemaVersion <= 6 &&
             header.schemaVersion >= 1)))
       ImportRefusal(
         'schema_mismatch',

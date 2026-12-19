@@ -42,14 +42,18 @@ class DemoReviewSeeder {
   static bool reserves(DemoContestPlan plan, int round, int index) =>
       round == 1 &&
       index >= firstSlot &&
-      index < firstSlot + plan.decidedReviews;
+      index < firstSlot + plan.decidedReviews + plan.lockedReviews;
 
   /// Scores [DemoContestPlan.decidedReviews] slots of the first round as
   /// pilot submissions accepted automatically, asks for a review of each and
-  /// decides it, alternating approve and reject, then recalculates the
+  /// decides it, alternating approve and reject. Then the same for
+  /// [DemoContestPlan.lockedReviews] slots, each locked by the director
+  /// and left undecided: the pilot asked for a review of a locked score, so
+  /// the director must unlock it to approve. Finally recalculates the
   /// results.
   Future<void> add(DemoContestPlan plan) async {
-    if (plan.decidedReviews == 0) {
+    final total = plan.decidedReviews + plan.lockedReviews;
+    if (total == 0) {
       return;
     }
     final contestId = DemoIds.contest(plan.number);
@@ -64,7 +68,8 @@ class DemoReviewSeeder {
     final revision = await _repository.contestConfigurationRevisionRepository
         .latestForContest(contestId);
     final director = services.DirectorReviewService(_repository, clock: _clock);
-    for (var n = 0; n < plan.decidedReviews; n++) {
+    for (var n = 0; n < total; n++) {
+      final decided = n < plan.decidedReviews;
       final index = firstSlot + n;
       final assignment = slots[index];
       final approve = n.isEven;
@@ -149,6 +154,17 @@ class DemoReviewSeeder {
         metadata: _metadata(),
       );
 
+      if (!decided) {
+        await services.ScoreLockService(_repository, clock: _clock).apply(
+          contestId,
+          lock: true,
+          scope: services.LockScope.score,
+          assignmentId: assignment.id,
+          reason: 'Round results checked',
+          actorId: _actorId,
+          metadata: _metadata(),
+        );
+      }
       final held = (await _repository.scorePlaceholderRepository
           .findForAssignment(assignment.id))!;
       final review = core.ReviewRequest(
@@ -156,7 +172,9 @@ class DemoReviewSeeder {
         contestId: contestId,
         scorePlaceholderId: placeholder.id,
         proposedComponents: proposed,
-        participantMessage: approve
+        participantMessage: !decided
+            ? 'The timer stopped early. I would like the score checked.'
+            : approve
             ? 'My timer was stopped 15 seconds early.'
             : 'I think my flight was 40 seconds shorter.',
         requesterId: guest,
@@ -199,6 +217,9 @@ class DemoReviewSeeder {
         ),
         metadata: _metadata(),
       );
+      if (!decided) {
+        continue;
+      }
       await director.decide(
         contestId,
         review.id,

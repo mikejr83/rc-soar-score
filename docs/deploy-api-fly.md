@@ -148,15 +148,17 @@ public in this repository: never set it on the deployed app.
 
 ### Settings in `fly.toml`
 
-| Variable                | Value                                                                                                                                                                    |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `AUTH0_DOMAIN`          | `login.rcsoarscore.com`, the custom domain that issues the tokens, with no scheme or path. Required                                                                      |
-| `API_AUDIENCE`          | `https://soar-score.com/server`, the API identifier tokens must be issued for. Required                                                                                  |
-| `CORS_ALLOWED_ORIGINS`  | Exact browser origins, comma separated, no trailing slash: the app, score and public site origins. The score origin must be here for the guest session cookie to be sent |
-| `SELF_SCORING_BASE_URL` | Optional. The `https://` origin invitation links point at, no path. Defaults to `https://score.rcsoarscore.com`                                                          |
-| `PORT`                  | `8080`, matching `internal_port`                                                                                                                                         |
-| `LOG_LEVEL`             | `INFO`; any `package:logging` level name                                                                                                                                 |
-| `LOG_FORMAT`            | `json` (or `text` for reading logs locally)                                                                                                                              |
+| Variable                | Value                                                                                                                                                                                                                 |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AUTH0_DOMAIN`          | `login.rcsoarscore.com`, the custom domain that issues the tokens, with no scheme or path. Required                                                                                                                   |
+| `API_AUDIENCE`          | `https://soar-score.com/server`, the API identifier tokens must be issued for. Required                                                                                                                               |
+| `CORS_ALLOWED_ORIGINS`  | Exact browser origins, comma separated, no trailing slash: the app, score and public site origins. The score origin must be here for the guest session cookie to be sent                                              |
+| `SELF_SCORING_BASE_URL` | Optional. The `https://` origin invitation links point at, no path. Defaults to `https://score.rcsoarscore.com`                                                                                                       |
+| `MIN_CLIENT_VERSION`    | Optional, `major.minor.patch`. The oldest app release allowed to use the API; an older native app is told to update (`426 client_too_old`). Set it only once the Store version is live ([releasing.md](releasing.md)) |
+| `LATEST_CLIENT_VERSION` | Optional, `major.minor.patch`. The newest app release; a compatible native app then offers the update                                                                                                                 |
+| `PORT`                  | `8080`, matching `internal_port`                                                                                                                                                                                      |
+| `LOG_LEVEL`             | `INFO`; any `package:logging` level name                                                                                                                                                                              |
+| `LOG_FORMAT`            | `json` (or `text` for reading logs locally)                                                                                                                                                                           |
 
 The `POSTGRES_*` variables are the alternative to `DATABASE_URL` for local
 databases and are not used on Fly.

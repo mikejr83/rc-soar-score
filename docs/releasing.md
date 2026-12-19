@@ -31,6 +31,28 @@ this page is the checklist around it.
   release that changes the schema is at least a `MINOR` from 1.0 on. The
   checklist for the change itself is in `packages/soar_score_data/AGENTS.md`.
 
+- **Native app lag.** The web apps update the moment a release deploys; the
+  Windows app reaches users only after Store certification (up to 3 days).
+  The app checks `GET /api/v1/sync/info` at startup (no sign-in needed) and
+  shows an "Update required" page with a Store link when the service no longer
+  supports it: its sync protocol or schema is outside the accepted range, or
+  its version is below `MIN_CLIENT_VERSION`. It then still works offline but
+  cannot sync, publish or sign in. Every request from the app carries
+  `X-Client-Version`, and any `/api/v1` route answers `426 client_too_old`
+  below the minimum. Rules of thumb:
+  - Keep API changes additive where you can; an old app then keeps working
+    during the lag and nothing needs setting.
+  - For a breaking change, submit the Store version first. Set the Fly secret
+    `MIN_CLIENT_VERSION` (for example `0.3.0`) only once the Store version is
+    live, or every Windows user sees "Update required" until it is. A schema
+    bump is a breaking change in this sense without any setting: the old app
+    is refused from the moment the server deploys.
+  - `LATEST_CLIENT_VERSION` (optional) makes a compatible app offer the update
+    ("Update available", dismissible). Set it when the Store version is live.
+  - Neither setting is needed by the web apps, which never send the header.
+  - The Store link comes from the `STORE_PRODUCT_ID` repository variable,
+    baked in by the Windows build (`--dart-define`).
+
 ## Cutting a release
 
 1. **Check master.** CI is green on the latest commit. Look at the merged PRs
@@ -71,7 +93,7 @@ into the release body: what's new, new features, fixes, and a "Before you
 update" section.
 
 - The text is placed between `<!-- release-notes:start -->` and
-  `<!-- release-notes:end -->`. Anything you wrote above the marker is kept.
+  `<!-- release-notes:end -->`. The notes are inserted above GitHub's "What's Changed" list and below any text you typed ahead of it. A re-run replaces only the marked block.
   Edit the result freely in the GitHub UI afterwards; do not remove the markers
   if you want a re-run to replace only the generated part.
 - It needs the `ANTHROPIC_API_KEY` secret in the `Production` environment

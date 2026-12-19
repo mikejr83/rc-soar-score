@@ -40,6 +40,37 @@ void main() {
     });
   });
 
+  group('isActionable (#499)', () {
+    test('final refusals can never be fixed by the director', () {
+      for (final code in [
+        SyncReasonCode.unauthorized,
+        SyncReasonCode.entityDeleted,
+        SyncReasonCode.invalidPayload,
+        SyncReasonCode.uniqueViolation,
+      ]) {
+        expect(code.isActionable, isFalse, reason: code.code);
+      }
+    });
+
+    test('refusals the director can act on count', () {
+      for (final code in [
+        SyncReasonCode.inactiveInstallation,
+        SyncReasonCode.locked,
+        SyncReasonCode.unknownMatrixRevision,
+        SyncReasonCode.unknownFlightGroup,
+        SyncReasonCode.clientTooOld,
+      ]) {
+        expect(code.isActionable, isTrue, reason: code.code);
+      }
+    });
+
+    test('a missing or unknown code counts, so nothing is hidden', () {
+      expect(SyncReasonCode.isActionableCode(null), isTrue);
+      expect(SyncReasonCode.isActionableCode('from_the_future'), isTrue);
+      expect(SyncReasonCode.isActionableCode('unauthorized'), isFalse);
+    });
+  });
+
   test('the build speaks a protocol it accepts', () {
     expect(
       SyncProtocol.protocolVersion,

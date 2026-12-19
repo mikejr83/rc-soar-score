@@ -19,7 +19,9 @@ abstract final class ParticipantReviewCodes {
   /// The flight has no score to review yet.
   static const reviewNotAvailable = 'review_not_available';
 
-  /// The score, the group, the round or the contest is locked.
+  /// The score, the group, the round or the contest is locked. Only
+  /// [contestLocked] refuses a review request now; a locked score, group or
+  /// round takes the request and the director unlocks it to approve.
   static const scoreLocked = 'score_locked';
   static const groupLocked = 'group_locked';
   static const roundLocked = 'round_locked';
@@ -169,6 +171,7 @@ class ParticipantReviewDto {
     required this.components,
     required this.available,
     this.unavailableCode,
+    this.locked = false,
     this.review,
   });
 
@@ -190,6 +193,11 @@ class ParticipantReviewDto {
   /// With [available] false, the reason, a [ParticipantReviewCodes] value or a
   /// shared code such as `scoring_closed`.
   final String? unavailableCode;
+
+  /// True when the score, its group or its round is locked. A review can
+  /// still be requested (the director sees it and unlocks the score to
+  /// approve it), so [available] stays true.
+  final bool locked;
 
   /// The latest review request on the flight, whatever its state, or null.
   final ParticipantReviewRequestDto? review;

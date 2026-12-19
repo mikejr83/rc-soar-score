@@ -91,6 +91,27 @@ void main() {
     expect(source.read(facts).items.single.title, '1 review request is open');
   });
 
+  test('a request on a locked score says so in the detail', () {
+    final matrix = drawnMatrix();
+    final locked = DirectorReviewDto.fromJson({
+      ..._on(matrix, 0, round: 1).toJson(),
+      'locked': true,
+    });
+    final facts = WorkspaceFacts.derive(
+      data: workspaceData(matrix: matrix),
+      reviews: [locked, _on(matrix, 1, round: 1)],
+    );
+
+    final detail = source.read(facts).items.single.detail;
+
+    expect(detail.split('; '), hasLength(2));
+    expect(
+      detail.split('; ').where((p) => p.endsWith('(locked)')),
+      hasLength(1),
+    );
+    expect(detail.split('; ').first, endsWith('round 1 (locked)'));
+  });
+
   test('the detail names three pilots and counts the rest', () {
     final matrix = drawnMatrix();
     final facts = WorkspaceFacts.derive(

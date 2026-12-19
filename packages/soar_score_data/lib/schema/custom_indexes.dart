@@ -73,6 +73,13 @@ const customIndexes = <String, List<String>>{
     // actor_id).
     'CREATE INDEX IF NOT EXISTS mutation_records_actor ON '
         'mutation_records (actor_id)',
+    // "Was this entity changed again, and accepted, after a refused change?"
+    // answers a refusal's status on the sync page (#499): one probe per
+    // refusal instead of a scan of the whole history. Only accepted records
+    // are indexed, which keeps it small beside the refused and pending ones.
+    'CREATE INDEX IF NOT EXISTS mutation_records_entity_accepted ON '
+        'mutation_records (entity_type, entity_id, client_time, id) '
+        "WHERE outcome = 'Accepted'",
   ],
   'matrix_revisions': [
     // At most one finalized revision extends any given revision; the first

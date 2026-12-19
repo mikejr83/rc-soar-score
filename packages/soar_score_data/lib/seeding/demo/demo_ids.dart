@@ -7,6 +7,9 @@ import 'package:soar_score_core/soar_score_core.dart' as core;
 abstract final class DemoIds {
   static core.Id profile(int pilot) => _id('e000', 0, pilot);
 
+  /// The [n]th saved contest configuration of the local director.
+  static core.Id preset(int n) => _id('a300', 0, n);
+
   static core.Id contest(int contest) => _id('d000', 0, contest);
 
   static core.Id participation(int contest, int pilot) =>

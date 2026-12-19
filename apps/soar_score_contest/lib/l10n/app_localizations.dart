@@ -648,54 +648,6 @@ abstract class AppLocalizations {
   /// **'View all'**
   String get activityViewAll;
 
-  /// Label of the checkbox that must be ticked to continue past the alpha warning.
-  ///
-  /// In en, this message translates to:
-  /// **'I understand this, and I will not hold the application developers responsible.'**
-  String get alphaNoticeAcknowledge;
-
-  /// Button that closes the alpha warning once the checkbox is ticked.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue'**
-  String get alphaNoticeContinue;
-
-  /// Opening line of the alpha release warning.
-  ///
-  /// In en, this message translates to:
-  /// **'RC Soar Score is an early release. Please read this before you continue.'**
-  String get alphaNoticeIntro;
-
-  /// Alpha warning: features that are not finished.
-  ///
-  /// In en, this message translates to:
-  /// **'Major functionality such as pilot self-scoring and contest results sharing has not been completed.'**
-  String get alphaNoticeMissing;
-
-  /// Alpha warning: do not rely on the app alone.
-  ///
-  /// In en, this message translates to:
-  /// **'The software is still in an early release and should not be your primary method for tracking a contest and scoring.'**
-  String get alphaNoticePrimary;
-
-  /// Alpha warning: results need manual checking.
-  ///
-  /// In en, this message translates to:
-  /// **'The scoring system should be correct, but manual checks should be performed.'**
-  String get alphaNoticeScoring;
-
-  /// Alpha warning: contest data may be lost.
-  ///
-  /// In en, this message translates to:
-  /// **'Contest directors should not expect this application to store contest data for the long term. The next release may require the database to be reset.'**
-  String get alphaNoticeStorage;
-
-  /// Heading of the warning shown each time the app opens in an alpha build.
-  ///
-  /// In en, this message translates to:
-  /// **'Alpha release'**
-  String get alphaNoticeTitle;
-
   /// Explains the Appearance card on the Settings page.
   ///
   /// In en, this message translates to:
@@ -9298,6 +9250,12 @@ abstract class AppLocalizations {
   /// **'A review request is pending. Select to decide it.'**
   String get reviewChipTooltip;
 
+  /// Tooltip of the Review chip on a locked score row.
+  ///
+  /// In en, this message translates to:
+  /// **'This score is locked. Select to open the review request.'**
+  String get reviewChipTooltipLocked;
+
   /// Button that closes a review request whose score has changed since.
   ///
   /// In en, this message translates to:
@@ -9352,11 +9310,29 @@ abstract class AppLocalizations {
   /// **'The review requests could not be read.'**
   String get reviewLoadFailed;
 
-  /// Note in the review dialog when the score is locked.
+  /// Note in the review dialog when the score has its own lock and the request is current: Approve is off until the score is unlocked from its row menu; Reject still works.
   ///
   /// In en, this message translates to:
-  /// **'This score is locked. Unlock it to decide the request.'**
+  /// **'This score is locked. To approve this request, choose Unlock score in its row menu, approve, then lock it again. You can still reject the request.'**
   String get reviewLockedNote;
+
+  /// Note in the review dialog when the score has its own lock and a group or round lock covers it, and the request is current: Approve is off until both are cleared; Reject still works.
+  ///
+  /// In en, this message translates to:
+  /// **'This score and its group or round are locked. To approve this request, clear every lock that applies: Unlock score in its row menu, and Unlock group and Unlock round in the More group actions menu. Approve, then restore each lock. You can still reject the request.'**
+  String get reviewLockedNoteBoth;
+
+  /// Note in the review dialog when only a group or round lock covers the score and the request is current: Approve is off until that lock is cleared from the More group actions menu; Reject still works.
+  ///
+  /// In en, this message translates to:
+  /// **'This score is in a locked group or round. To approve this request, clear every lock that applies with Unlock group and Unlock round in the More group actions menu, approve, then restore each lock. You can still reject the request.'**
+  String get reviewLockedNoteGroup;
+
+  /// Note in the review dialog when the score is locked and the request is stale: only Close request is offered, and it works while locked.
+  ///
+  /// In en, this message translates to:
+  /// **'This score is locked. You can still close the request.'**
+  String get reviewLockedNoteStale;
 
   /// Heading above the requester's message in the review dialog.
   ///
@@ -10743,6 +10719,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Review'**
   String get scoreReviewChip;
+
+  /// Label of the Review chip on a score row that is locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Review · locked'**
+  String get scoreReviewChipLocked;
 
   /// Context strip chip: some, not all, scores of the round are in.
   ///
@@ -12454,6 +12436,48 @@ abstract class AppLocalizations {
   /// **'Refused by the service'**
   String get syncRefusedByService;
 
+  /// Button: dismiss one refused change so it no longer counts as needing attention.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get syncRefusedDismiss;
+
+  /// Button: dismiss every open refused change.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss all'**
+  String get syncRefusedDismissAll;
+
+  /// When a refused change was dismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissed {time}'**
+  String syncRefusedDismissedAt(String time);
+
+  /// Title of the collapsed list of dismissed refused changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissed ({count})'**
+  String syncRefusedDismissedTitle(int count);
+
+  /// Explains that final refusals are not counted.
+  ///
+  /// In en, this message translates to:
+  /// **'The service will never accept these. They do not count as needing attention.'**
+  String get syncRefusedFinalExplain;
+
+  /// Heading of refused changes the service will never accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be fixed'**
+  String get syncRefusedFinalHeading;
+
+  /// Row label on the sync details card: refused changes that cannot be fixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused, cannot be fixed'**
+  String get syncRefusedFinalRow;
+
   /// Loading text in the refused changes card.
   ///
   /// In en, this message translates to:
@@ -12465,6 +12489,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'None. The service accepted every change it has answered.'**
   String get syncRefusedNone;
+
+  /// Note on a refused change that a later accepted change made moot.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced by a later accepted change'**
+  String get syncRefusedReplaced;
 
   /// Name of a refused Mark official change on the sync page.
   ///
@@ -12591,6 +12621,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 change waiting to be sent} other{{count} changes waiting to be sent}}'**
   String syncTooltipPending(int count);
+
+  /// Tooltip line of the sync status: refused changes that cannot be fixed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 refused change cannot be fixed} other{{count} refused changes cannot be fixed}}'**
+  String syncTooltipRefusedFinal(int count);
 
   /// Always-shown warning in the sync details card.
   ///
@@ -13287,6 +13323,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Zoom out'**
   String get viewerZoomOut;
+
+  /// Label of the checkbox that must be ticked to continue past the welcome message.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand that there is no warranty and that the developers are not responsible for contest issues.'**
+  String get welcomeNoticeAcknowledge;
+
+  /// Button that closes the welcome message once the checkbox is ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get welcomeNoticeContinue;
+
+  /// Welcome message: no warranty and no responsibility for contest issues.
+  ///
+  /// In en, this message translates to:
+  /// **'RC Soar Score is provided as is, without warranty of any kind. The developers cannot be held responsible for any issues with a contest, including lost data or incorrect scores.'**
+  String get welcomeNoticeDisclaimer;
+
+  /// Welcome message: the app is new and feedback is wanted.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for trying RC Soar Score. The application is still very new, and your feedback is appreciated: please let us know what works well and what does not.'**
+  String get welcomeNoticeIntro;
+
+  /// Heading of the welcome message shown when the app opens.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to RC Soar Score'**
+  String get welcomeNoticeTitle;
 
   /// Window or browser tab title while a contest is selected; app is the application name.
   ///

@@ -54,6 +54,11 @@ class MutationRecords extends Table {
   /// The server's UTC instant the mutation was rejected, or null.
   TextColumn get serverRejectionTime => text().nullable()();
 
+  /// The UTC instant the director dismissed a refusal of this mutation on the
+  /// sync page, or null. Local-only: it never changes the outcome, and the
+  /// service ignores it (version 7, #499).
+  TextColumn get acknowledgedAt => text().nullable()();
+
   /// A `VersionedPayload` as JSON text.
   TextColumn get payload => text()();
 

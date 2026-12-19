@@ -64,9 +64,19 @@ class DirectorReviewService {
           : (await repository.scoreAttemptRepository.findByIds([
               placeholder.currentAttemptId!,
             ])).values.firstOrNull;
+      final groups = round == null
+          ? null
+          : await repository.roundGroupRepository.listForRound(round.id);
       result.add(
         DirectorReview(
           review: review,
+          locked:
+              placeholder.isLocked ||
+              round?.status == RoundStatus.locked ||
+              (groups?.any(
+                    (g) => g.groupNumber == assignment.group && g.isLocked,
+                  ) ??
+                  false),
           assignmentId: assignment.id,
           round: round?.ordinal ?? 0,
           group: assignment.group,
@@ -96,8 +106,9 @@ class DirectorReviewService {
   /// Throws an [EntityNotFoundError] for an unknown review, a
   /// [ContestStateError] with `review_decided` (already decided another way),
   /// `review_stale` (the score moved since the request; only supersede is
-  /// allowed), `score_locked`, `group_locked`, `round_locked`,
-  /// `contest_locked`, `scoring_not_available` or `promotion_pending`, and an
+  /// allowed), `score_locked`, `group_locked` or `round_locked` (approve
+  /// only: a reject or a supersede changes no score and works on a locked
+  /// one), `contest_locked`, `scoring_not_available` or `promotion_pending`, and an
   /// [ArgumentError] for a [message] over [reviewMessageMaxLength].
   Future<ReviewDecisionResult> decide(
     Id contestId,
@@ -155,10 +166,15 @@ class DirectorReviewService {
         entityId: placeholderId,
       );
     }
-    final slot = await _scores._requireSlot(contestId, found.assignmentId);
+    final approving = outcome == ReviewDecisionOutcome.approve;
+    final slot = await _scores._requireSlot(
+      contestId,
+      found.assignmentId,
+      ignoreLocks: !approving,
+    );
     await _scores._requireNoPendingPromotion(contestId, found.assignmentId);
     final placeholder = slot.placeholder;
-    if (placeholder.isLocked) {
+    if (approving && placeholder.isLocked) {
       throw ContestStateError(
         'score_locked',
         'this score is locked; unlock it to decide the review',

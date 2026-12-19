@@ -68,19 +68,28 @@ class EngineAppSync implements AppSync {
   @override
   Future<List<RefusedChange>> refusedChanges(core.SyncScopeKey scope) async {
     final changes = [
-      for (final mutation in await _engine.rejectedMutations(scope))
+      for (final refusal in await _engine.refusals(scope))
         RefusedChange(
-          entityType: mutation.entityType,
-          entityId: mutation.entityId,
-          madeAt: mutation.clientTime,
-          reasonCode: mutation.reasonCode,
-          message: mutation.errorMessage,
+          mutationId: refusal.mutation.id,
+          entityType: refusal.mutation.entityType,
+          entityId: refusal.mutation.entityId,
+          madeAt: refusal.mutation.clientTime,
+          reasonCode: refusal.mutation.reasonCode,
+          message: refusal.mutation.errorMessage,
+          acknowledgedAt: refusal.acknowledgedAt,
+          moot: refusal.moot,
         ),
     ];
     // Newest first.
     changes.sort((a, b) => b.madeAt.compareTo(a.madeAt));
     return changes;
   }
+
+  @override
+  Future<void> dismissRefusals(
+    core.SyncScopeKey scope,
+    Set<core.Id> mutationIds,
+  ) => _engine.acknowledgeRefusals(scope, mutationIds);
 
   @override
   Future<List<OpenConflict>> openConflicts(core.SyncScopeKey scope) async => [
@@ -139,6 +148,7 @@ class EngineAppSync implements AppSync {
         entry.key: SyncScopeSummary(
           pendingChanges: entry.value.pendingMutations,
           rejectedChanges: entry.value.rejectedMutations,
+          refusedFinal: entry.value.refusedFinalMutations,
           conflicts: entry.value.conflictsNeedingAction,
           waitingForNewerService: entry.value.waitingForNewerService,
           lastSyncedAt: entry.value.lastSyncedAt,

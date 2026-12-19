@@ -465,36 +465,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activityViewAll => 'View all';
 
   @override
-  String get alphaNoticeAcknowledge =>
-      'I understand this, and I will not hold the application developers responsible.';
-
-  @override
-  String get alphaNoticeContinue => 'Continue';
-
-  @override
-  String get alphaNoticeIntro =>
-      'RC Soar Score is an early release. Please read this before you continue.';
-
-  @override
-  String get alphaNoticeMissing =>
-      'Major functionality such as pilot self-scoring and contest results sharing has not been completed.';
-
-  @override
-  String get alphaNoticePrimary =>
-      'The software is still in an early release and should not be your primary method for tracking a contest and scoring.';
-
-  @override
-  String get alphaNoticeScoring =>
-      'The scoring system should be correct, but manual checks should be performed.';
-
-  @override
-  String get alphaNoticeStorage =>
-      'Contest directors should not expect this application to store contest data for the long term. The next release may require the database to be reset.';
-
-  @override
-  String get alphaNoticeTitle => 'Alpha release';
-
-  @override
   String get appearanceDescription =>
       'Choose a light or dark look, or follow your device. This is saved on this device for your account and is not shared with other devices.';
 
@@ -6382,6 +6352,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A review request is pending. Select to decide it.';
 
   @override
+  String get reviewChipTooltipLocked =>
+      'This score is locked. Select to open the review request.';
+
+  @override
   String get reviewClose => 'Close request';
 
   @override
@@ -6417,7 +6391,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewLockedNote =>
-      'This score is locked. Unlock it to decide the request.';
+      'This score is locked. To approve this request, choose Unlock score in its row menu, approve, then lock it again. You can still reject the request.';
+
+  @override
+  String get reviewLockedNoteBoth =>
+      'This score and its group or round are locked. To approve this request, clear every lock that applies: Unlock score in its row menu, and Unlock group and Unlock round in the More group actions menu. Approve, then restore each lock. You can still reject the request.';
+
+  @override
+  String get reviewLockedNoteGroup =>
+      'This score is in a locked group or round. To approve this request, clear every lock that applies with Unlock group and Unlock round in the More group actions menu, approve, then restore each lock. You can still reject the request.';
+
+  @override
+  String get reviewLockedNoteStale =>
+      'This score is locked. You can still close the request.';
 
   @override
   String get reviewMessageHeading => 'Message from the requester';
@@ -7364,6 +7350,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scoreReviewChip => 'Review';
+
+  @override
+  String get scoreReviewChipLocked => 'Review · locked';
 
   @override
   String get scoreRoundInProgress => 'Round in progress';
@@ -8453,11 +8442,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncRefusedByService => 'Refused by the service';
 
   @override
+  String get syncRefusedDismiss => 'Dismiss';
+
+  @override
+  String get syncRefusedDismissAll => 'Dismiss all';
+
+  @override
+  String syncRefusedDismissedAt(String time) {
+    return 'Dismissed $time';
+  }
+
+  @override
+  String syncRefusedDismissedTitle(int count) {
+    return 'Dismissed ($count)';
+  }
+
+  @override
+  String get syncRefusedFinalExplain =>
+      'The service will never accept these. They do not count as needing attention.';
+
+  @override
+  String get syncRefusedFinalHeading => 'Cannot be fixed';
+
+  @override
+  String get syncRefusedFinalRow => 'Refused, cannot be fixed';
+
+  @override
   String get syncRefusedLoading => 'Loading…';
 
   @override
   String get syncRefusedNone =>
       'None. The service accepted every change it has answered.';
+
+  @override
+  String get syncRefusedReplaced => 'Replaced by a later accepted change';
 
   @override
   String get syncRefusedScorePromotion => 'Mark official';
@@ -8541,6 +8559,17 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$count changes waiting to be sent',
       one: '1 change waiting to be sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncTooltipRefusedFinal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count refused changes cannot be fixed',
+      one: '1 refused change cannot be fixed',
     );
     return '$_temp0';
   }
@@ -8972,6 +9001,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewerZoomOut => 'Zoom out';
+
+  @override
+  String get welcomeNoticeAcknowledge =>
+      'I understand that there is no warranty and that the developers are not responsible for contest issues.';
+
+  @override
+  String get welcomeNoticeContinue => 'Get started';
+
+  @override
+  String get welcomeNoticeDisclaimer =>
+      'RC Soar Score is provided as is, without warranty of any kind. The developers cannot be held responsible for any issues with a contest, including lost data or incorrect scores.';
+
+  @override
+  String get welcomeNoticeIntro =>
+      'Thank you for trying RC Soar Score. The application is still very new, and your feedback is appreciated: please let us know what works well and what does not.';
+
+  @override
+  String get welcomeNoticeTitle => 'Welcome to RC Soar Score';
 
   @override
   String windowTitleContest(String app, String contest) {

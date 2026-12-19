@@ -1523,6 +1523,12 @@ abstract class AppLocalizations {
   /// **'Enter score for {flight}'**
   String teamEnterScoreFor(String flight);
 
+  /// Note on the review card and page when the score, its group or its round is locked, but a review can still be requested.
+  ///
+  /// In en, this message translates to:
+  /// **'This score is locked. You can still ask for a review. The director will see your request and can unlock the score to approve it.'**
+  String get reviewLockedNote;
+
   /// Button that opens the review request form for a submitted score.
   ///
   /// In en, this message translates to:

@@ -9,6 +9,7 @@ import 'mail_config.dart';
 import 'support_config.dart';
 
 import 'package:soar_score_core/config/log_format.dart';
+import 'package:soar_score_core/sync/client_version.dart';
 
 /// Everything the server reads from its environment.
 ///
@@ -22,6 +23,8 @@ import 'package:soar_score_core/config/log_format.dart';
 /// | `CORS_ALLOWED_ORIGINS` | comma-separated browser origins allowed to call the API, such as `http://127.0.0.1:8091` | none |
 /// | `INVITATION_SECRET` | at least 32 characters; signs invitation links and guest sessions. Without it the participant routes answer 409 `invitations_not_available`. Changing it ends every link and session | none |
 /// | `TRUSTED_PROXY_SECRET` | at least 32 characters; the secret the web site's `/api` proxy sends with the visitor's address, so rate limits count visitors and not the proxy. Without it the proxy's own address is counted (docs/deploy-api-fly.md) | none |
+/// | `MIN_CLIENT_VERSION` | the oldest app release (`0.2.0`) allowed to use the API; an older native app is told to update (`426 client_too_old`) and the same value is reported by `GET /api/v1/sync/info`. Raise it only after the Store version is live | none |
+/// | `LATEST_CLIENT_VERSION` | the newest app release (`0.2.0`), reported so a compatible app can offer the update | none |
 /// | `SELF_SCORING_BASE_URL` | the self-scoring site invitation links point at, an `https://` URL (or `http://` for local use) with no path | `https://score.rcsoarscore.com` |
 /// | `SES_FEEDBACK_TOPIC_ARN` | the SNS topic (`arn:aws:sns:us-east-2:123456789012:name`) that carries SES bounce and complaint reports. Without it `POST /webhooks/ses-feedback` answers 503 and bounces are not recorded | none |
 /// | `LOG_DB_STATEMENT_DURATIONS` | `true` logs one line per database statement with its duration, SQL text and argument count (never values); `false` or unset is off | off |
@@ -40,6 +43,8 @@ class ServerConfig {
     this.invitationSecret,
     this.selfScoringBaseUrl,
     this.trustedProxySecret,
+    this.minClientVersion,
+    this.latestClientVersion,
     this.logStatementDurations = false,
     this.support,
     this.mail,
@@ -57,6 +62,8 @@ class ServerConfig {
     'INVITATION_SECRET',
     'SELF_SCORING_BASE_URL',
     'TRUSTED_PROXY_SECRET',
+    'MIN_CLIENT_VERSION',
+    'LATEST_CLIENT_VERSION',
     'LOG_DB_STATEMENT_DURATIONS',
     'SES_FEEDBACK_TOPIC_ARN',
     ...SupportConfig.environmentKeys,
@@ -93,6 +100,12 @@ class ServerConfig {
 
   /// The secret the site's `/api` proxy proves itself with, or null.
   final String? trustedProxySecret;
+
+  /// `MIN_CLIENT_VERSION`, as `major.minor.patch`.
+  final String? minClientVersion;
+
+  /// `LATEST_CLIENT_VERSION`, as `major.minor.patch`.
+  final String? latestClientVersion;
 
   /// Whether each database statement's duration is logged (off by default).
   final bool logStatementDurations;
@@ -209,6 +222,20 @@ class ServerConfig {
       problems.add('TRUSTED_PROXY_SECRET must be at least 32 characters.');
     }
 
+    String? clientVersion(String name) {
+      final raw = value(name);
+      if (raw == null) return null;
+      final parsed = ClientVersion.tryParse(raw);
+      if (parsed == null) {
+        problems.add('$name must look like 0.2.0, got "$raw".');
+        return null;
+      }
+      return parsed.toString();
+    }
+
+    final minClientVersion = clientVersion('MIN_CLIENT_VERSION');
+    final latestClientVersion = clientVersion('LATEST_CLIENT_VERSION');
+
     final selfScoring = value('SELF_SCORING_BASE_URL');
     if (selfScoring != null) {
       final uri = Uri.tryParse(selfScoring);
@@ -300,6 +327,8 @@ class ServerConfig {
       invitationSecret: secret,
       selfScoringBaseUrl: selfScoring,
       trustedProxySecret: proxySecret,
+      minClientVersion: minClientVersion,
+      latestClientVersion: latestClientVersion,
       logStatementDurations: logStatementDurations,
       support: SupportConfig.parse(environment),
       mail: MailConfig.parse(environment),

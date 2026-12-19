@@ -48,6 +48,9 @@ class _Version1Database extends SoarScoreDatabase {
       await m.database.customStatement(
         'ALTER TABLE mutation_records ADD COLUMN aggregate_id TEXT',
       );
+      await m.database.customStatement(
+        'ALTER TABLE mutation_records ADD COLUMN acknowledged_at TEXT',
+      );
       await _accountColumn(m.database, add: true);
     },
     beforeOpen: (_) async {
@@ -260,6 +263,9 @@ void main() => forEachBackend((backend) {
             await old.customStatement(
               'ALTER TABLE mutation_records DROP COLUMN aggregate_id',
             );
+            await old.customStatement(
+              'ALTER TABLE mutation_records DROP COLUMN acknowledged_at',
+            );
             await _accountColumn(old, add: false);
             // Version 1 had neither participant-link index (#545).
             await old.customStatement(
@@ -295,6 +301,9 @@ void main() => forEachBackend((backend) {
             openDatabase = stillOld;
             await stillOld.customStatement(
               'ALTER TABLE mutation_records ADD COLUMN aggregate_id TEXT',
+            );
+            await stillOld.customStatement(
+              'ALTER TABLE mutation_records ADD COLUMN acknowledged_at TEXT',
             );
             await _accountColumn(stillOld, add: true);
             expect(
@@ -345,6 +354,9 @@ void main() => forEachBackend((backend) {
             }
             await stillOld.customStatement(
               'ALTER TABLE mutation_records DROP COLUMN aggregate_id',
+            );
+            await stillOld.customStatement(
+              'ALTER TABLE mutation_records DROP COLUMN acknowledged_at',
             );
             await _accountColumn(stillOld, add: false);
             await stillOld.close();

@@ -135,6 +135,21 @@ class SeededContest {
     );
   }
 
+  /// The director locks ([lock] true) or unlocks the score of [name]'s flight
+  /// in [round].
+  Future<void> scoreLock(String name, int round, {required bool lock}) async {
+    await api.call(
+      'POST',
+      '/contests/$id/locks',
+      body: {
+        'action': lock ? 'lock' : 'unlock',
+        'scope': 'score',
+        'assignment_id': _slot(name, round)['id'],
+        'reason': 'E2E ${lock ? 'lock' : 'unlock'}',
+      },
+    );
+  }
+
   /// The director records a zero for [name]'s flight in [round] with the
   /// score component [flag] (`out_of_bounds`) set and no measurements.
   Future<void> zeroAsDirector(

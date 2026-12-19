@@ -27,14 +27,19 @@ const _stored = <String, Object?>{
 
 /// A stored score with a scripted review state.
 class _Repository extends SampleSelfScoreRepository {
-  _Repository({this.review, List<Object>? answers, this.unavailable})
-    : answers = answers ?? [];
+  _Repository({
+    this.review,
+    List<Object>? answers,
+    this.unavailable,
+    this.locked = false,
+  }) : answers = answers ?? [];
 
   ScoreReviewRequest? review;
   Map<String, Object?> stored = _stored;
   int revision = 7;
   final List<Object> answers;
   final ReviewUnavailable? unavailable;
+  final bool locked;
   int reads = 0;
   final sent = <ReviewSubmission>[];
 
@@ -77,6 +82,7 @@ class _Repository extends SampleSelfScoreRepository {
       components: stored,
       available: unavailable == null && !(review?.isOpen ?? false),
       unavailable: unavailable,
+      locked: locked,
       request: review,
     );
   }
@@ -284,6 +290,27 @@ void main() {
       );
       expect(find.text('Request review'), findsNothing);
       expect(find.text('Review'), findsNothing);
+    });
+
+    testWidgets('a locked score still offers Request review and says so', (
+      tester,
+    ) async {
+      await _openEntry(tester, _Repository(locked: true));
+      expect(find.text('Request review'), findsOneWidget);
+      expect(find.byKey(const ValueKey('review-locked-note')), findsOneWidget);
+      await tester.tap(find.text('Request review'));
+      await tester.pumpAndSettle();
+      expect(find.text('Request a review'), findsOneWidget);
+      expect(
+        find.textContaining('This score is locked. You can still ask'),
+        findsOneWidget,
+      );
+      expect(_sendButton(tester).onPressed, isNull);
+    });
+
+    testWidgets('an unlocked score has no locked note', (tester) async {
+      await _openEntry(tester, _Repository());
+      expect(find.byKey(const ValueKey('review-locked-note')), findsNothing);
     });
 
     testWidgets('shows a waiting request and links to it', (tester) async {

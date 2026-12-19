@@ -20,6 +20,7 @@ enum SyncReasonCode {
   dependencyFailed('dependency_failed'),
   unsupportedProtocolVersion('unsupported_protocol_version'),
   schemaTooOld('schema_too_old'),
+  clientTooOld('client_too_old'),
   reclaimRequiresSync('reclaim_requires_sync'),
   contestExists('contest_exists'),
   invalidPayload('invalid_payload'),
@@ -33,6 +34,44 @@ enum SyncReasonCode {
 
   /// The text sent on the wire and stored with a mutation.
   final String code;
+
+  /// Whether the director can do something about a refusal with this code
+  /// (reactivate the installation, unlock a score, wait for the data the
+  /// change depends on, update the app), so it counts as needing attention.
+  /// A final refusal can never succeed however often it is looked at; the
+  /// sync page keeps it visible but does not count it (#499).
+  bool get isActionable => switch (this) {
+    staleBase ||
+    configRevisionConflict ||
+    inactiveInstallation ||
+    unknownMatrixRevision ||
+    unknownFlightGroup ||
+    locked ||
+    reclaimRequiresSync ||
+    unsupportedProtocolVersion ||
+    schemaTooOld ||
+    clientTooOld ||
+    staleSource ||
+    pilotLimitReached => true,
+    entityDeleted ||
+    uniqueViolation ||
+    unauthorized ||
+    directorOverParticipant ||
+    notLinkManager ||
+    scoredAssignment ||
+    dependencyFailed ||
+    contestExists ||
+    invalidPayload ||
+    payloadTooLarge ||
+    unsupportedOperation ||
+    operationMismatch => false,
+  };
+
+  /// Whether a refusal with the wire [code] needs the director's attention.
+  /// A code this build does not know (from a newer service) does: hiding
+  /// something unclassified would be worse than showing it.
+  static bool isActionableCode(String? code) =>
+      tryParse(code)?.isActionable ?? true;
 
   /// The reason for [code], or null when it is not in the list (for example a
   /// code from a newer service).

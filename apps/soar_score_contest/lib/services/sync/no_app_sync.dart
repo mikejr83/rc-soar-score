@@ -36,6 +36,9 @@ class NoAppSync implements AppSync {
       const [];
 
   @override
+  Future<void> dismissRefusals(SyncScopeKey scope, Set<Id> mutationIds) async {}
+
+  @override
   Future<List<OpenConflict>> openConflicts(SyncScopeKey scope) async =>
       const [];
 

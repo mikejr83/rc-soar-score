@@ -90,6 +90,33 @@ void main() {
       expect(review.request!.message, 'Timer started late');
     });
 
+    test('maps a locked score that still takes a request', () async {
+      final review = await _repository(
+        (_) => _json({
+          'round': 2,
+          'score_revision': 7,
+          'components': {'time_flown': 540},
+          'available': true,
+          'locked': true,
+        }),
+      ).scoreReview('c', 'p', 2);
+      expect(review.available, isTrue);
+      expect(review.locked, isTrue);
+      expect(review.unavailable, isNull);
+    });
+
+    test('an answer with no locked flag is not locked', () async {
+      final review = await _repository(
+        (_) => _json({
+          'round': 2,
+          'score_revision': 7,
+          'components': {'time_flown': 540},
+          'available': true,
+        }),
+      ).scoreReview('c', 'p', 2);
+      expect(review.locked, isFalse);
+    });
+
     test('maps the unavailable codes', () async {
       Future<ReviewUnavailable?> reason(String code) async =>
           (await _repository(

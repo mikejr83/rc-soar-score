@@ -27,6 +27,7 @@ class ParticipantReviewState extends Equatable {
     required this.scoreRevision,
     required this.components,
     this.unavailableCode,
+    this.locked = false,
     this.review,
   });
 
@@ -44,6 +45,10 @@ class ParticipantReviewState extends Equatable {
   /// The code of the reason a review cannot be requested now, else null.
   final String? unavailableCode;
 
+  /// True when the score, its group or its round is locked. A review can
+  /// still be requested; the director unlocks the score to approve it.
+  final bool locked;
+
   /// The latest review request of the flight, whatever its state, or null.
   final ReviewRequest? review;
 
@@ -56,6 +61,7 @@ class ParticipantReviewState extends Equatable {
     scoreRevision,
     components,
     unavailableCode,
+    locked,
     review,
   ];
 }

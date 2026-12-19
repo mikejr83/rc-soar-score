@@ -53,4 +53,28 @@ void main() {
 
     expect(one.minSchemaVersion, one.maxSchemaVersion);
   });
+
+  group('requireClient', () {
+    const limited = SyncVersions.exactly(1, minClientVersion: '0.2.0');
+
+    test('refuses an app below the minimum with a 426', () {
+      expect(
+        () => limited.requireClient('0.1.0'),
+        refusal('client_too_old', 426),
+      );
+    });
+
+    test(
+      'lets through an app at the minimum, without a header or unreadable',
+      () {
+        limited.requireClient('0.2.0');
+        limited.requireClient(null);
+        limited.requireClient('banana');
+      },
+    );
+
+    test('refuses nothing when no minimum is set', () {
+      const SyncVersions.exactly(1).requireClient('0.0.1');
+    });
+  });
 }

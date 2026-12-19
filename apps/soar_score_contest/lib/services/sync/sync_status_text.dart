@@ -88,6 +88,8 @@ class SyncStatusText {
         l10n.syncTooltipPending(summary.pendingChanges),
       if (summary.needsAttention > 0)
         l10n.syncTooltipAttention(summary.needsAttention),
+      if (summary.refusedFinal > 0)
+        l10n.syncTooltipRefusedFinal(summary.refusedFinal),
       if (canSyncNow && !syncing && !summary.localOnly) l10n.syncTooltipAction,
     ];
     return SyncStatusText(label: label, tooltip: lines.join('\n'));

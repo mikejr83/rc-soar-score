@@ -1,0 +1,13 @@
+{
+  "round": 3,
+  "score_revision": 1,
+  "components": {
+    "time_flown": 540,
+    "launch_height": 45,
+    "landing": "good_50"
+  },
+  "available": true,
+  "unavailable_code": null,
+  "locked": true,
+  "review": null
+}

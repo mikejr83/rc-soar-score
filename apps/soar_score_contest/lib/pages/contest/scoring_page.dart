@@ -620,7 +620,8 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
           ? NextStepText.group(review.group)
           : scoringGroupName(words, data, round, review.group),
       landings: data.landings,
-      locked: row.isLocked,
+      scoreLocked: row.slot?.placeholder.isLocked ?? false,
+      groupLocked: row.locked,
       retired: row.retired,
       latePenaltyPoints: data.settings.latePenaltyPoints,
     );

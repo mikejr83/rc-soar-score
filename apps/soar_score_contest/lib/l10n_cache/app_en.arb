@@ -456,38 +456,6 @@
       }
     }
   },
-  "alphaNoticeTitle": "Alpha release",
-  "@alphaNoticeTitle": {
-    "description": "Heading of the warning shown each time the app opens in an alpha build."
-  },
-  "alphaNoticeIntro": "RC Soar Score is an early release. Please read this before you continue.",
-  "@alphaNoticeIntro": {
-    "description": "Opening line of the alpha release warning."
-  },
-  "alphaNoticeStorage": "Contest directors should not expect this application to store contest data for the long term. The next release may require the database to be reset.",
-  "@alphaNoticeStorage": {
-    "description": "Alpha warning: contest data may be lost."
-  },
-  "alphaNoticeScoring": "The scoring system should be correct, but manual checks should be performed.",
-  "@alphaNoticeScoring": {
-    "description": "Alpha warning: results need manual checking."
-  },
-  "alphaNoticeMissing": "Major functionality such as pilot self-scoring and contest results sharing has not been completed.",
-  "@alphaNoticeMissing": {
-    "description": "Alpha warning: features that are not finished."
-  },
-  "alphaNoticePrimary": "The software is still in an early release and should not be your primary method for tracking a contest and scoring.",
-  "@alphaNoticePrimary": {
-    "description": "Alpha warning: do not rely on the app alone."
-  },
-  "alphaNoticeAcknowledge": "I understand this, and I will not hold the application developers responsible.",
-  "@alphaNoticeAcknowledge": {
-    "description": "Label of the checkbox that must be ticked to continue past the alpha warning."
-  },
-  "alphaNoticeContinue": "Continue",
-  "@alphaNoticeContinue": {
-    "description": "Button that closes the alpha warning once the checkbox is ticked."
-  },
   "storageIndicatorName": "Local storage",
   "@storageIndicatorName": {
     "description": "Name of the status bar indicator for the storage on this device, and title of its detail dialog."
@@ -1481,7 +1449,57 @@
   "@lifecycleCompleted": {
     "description": "Contest lifecycle state \"completed\"."
   },
+  "welcomeNoticeAcknowledge": "I understand that there is no warranty and that the developers are not responsible for contest issues.",
+  "welcomeNoticeContinue": "Get started",
+  "welcomeNoticeDisclaimer": "RC Soar Score is provided as is, without warranty of any kind. The developers cannot be held responsible for any issues with a contest, including lost data or incorrect scores.",
+  "welcomeNoticeIntro": "Thank you for trying RC Soar Score. The application is still very new, and your feedback is appreciated: please let us know what works well and what does not.",
+  "welcomeNoticeTitle": "Welcome to RC Soar Score",
   "windowTitleContest": "{app}: {contest}",
+  "@welcomeNoticeAcknowledge": {
+    "description": "Label of the checkbox that must be ticked to continue past the welcome message.",
+    "x-translations": {
+      "de": "Ich verstehe, dass es keine Gewährleistung gibt und die Entwickler nicht für Probleme bei Wettbewerben verantwortlich sind.",
+      "es": "Entiendo que no hay garantía y que los desarrolladores no son responsables de los problemas en los concursos.",
+      "fr": "Je comprends qu’il n’y a aucune garantie et que les développeurs ne sont pas responsables des problèmes lors des concours.",
+      "it": "Capisco che non c’è alcuna garanzia e che gli sviluppatori non sono responsabili di eventuali problemi nelle gare."
+    }
+  },
+  "@welcomeNoticeContinue": {
+    "description": "Button that closes the welcome message once the checkbox is ticked.",
+    "x-translations": {
+      "de": "Los geht’s",
+      "es": "Empezar",
+      "fr": "Commencer",
+      "it": "Inizia"
+    }
+  },
+  "@welcomeNoticeDisclaimer": {
+    "description": "Welcome message: no warranty and no responsibility for contest issues.",
+    "x-translations": {
+      "de": "RC Soar Score wird ohne jegliche Gewährleistung „wie besehen“ bereitgestellt. Die Entwickler können nicht für Probleme bei einem Wettbewerb verantwortlich gemacht werden, einschließlich verlorener Daten oder falscher Ergebnisse.",
+      "es": "RC Soar Score se ofrece «tal cual», sin garantía de ningún tipo. No se puede responsabilizar a los desarrolladores de ningún problema en un concurso, incluida la pérdida de datos o las puntuaciones incorrectas.",
+      "fr": "RC Soar Score est fourni « en l’état », sans garantie d’aucune sorte. Les développeurs ne peuvent être tenus responsables des problèmes survenant lors d’un concours, y compris la perte de données ou des scores incorrects.",
+      "it": "RC Soar Score è fornito «così com’è», senza garanzie di alcun tipo. Gli sviluppatori non possono essere ritenuti responsabili di eventuali problemi in una gara, inclusa la perdita di dati o punteggi errati."
+    }
+  },
+  "@welcomeNoticeIntro": {
+    "description": "Welcome message: the app is new and feedback is wanted.",
+    "x-translations": {
+      "de": "Vielen Dank, dass Sie RC Soar Score ausprobieren. Die Anwendung ist noch sehr neu, und Ihr Feedback ist willkommen: Bitte teilen Sie uns mit, was gut funktioniert und was nicht.",
+      "es": "Gracias por probar RC Soar Score. La aplicación todavía es muy nueva y agradecemos tus comentarios: cuéntanos qué funciona bien y qué no.",
+      "fr": "Merci d’essayer RC Soar Score. L’application est encore très récente et vos retours sont les bienvenus : dites-nous ce qui fonctionne bien et ce qui ne fonctionne pas.",
+      "it": "Grazie per aver provato RC Soar Score. L’applicazione è ancora molto nuova e il tuo feedback è apprezzato: facci sapere cosa funziona bene e cosa no."
+    }
+  },
+  "@welcomeNoticeTitle": {
+    "description": "Heading of the welcome message shown when the app opens.",
+    "x-translations": {
+      "de": "Willkommen bei RC Soar Score",
+      "es": "Te damos la bienvenida a RC Soar Score",
+      "fr": "Bienvenue dans RC Soar Score",
+      "it": "Benvenuto in RC Soar Score"
+    }
+  },
   "@windowTitleContest": {
     "description": "Window or browser tab title while a contest is selected; app is the application name.",
     "placeholders": {
@@ -5127,8 +5145,18 @@
     "description": "Overall results card: snackbar when there is no server connection object."
   },
   "resultsCardWhat": "results hiding",
+  "reviewChipTooltipLocked": "This score is locked. Select to open the review request.",
   "@resultsCardWhat": {
     "description": "Names the change in the stale-page banner: Your change to results hiding was not applied."
+  },
+  "@reviewChipTooltipLocked": {
+    "description": "Tooltip of the Review chip on a locked score row.",
+    "x-translations": {
+      "de": "Diese Wertung ist gesperrt. Auswählen, um den Prüfungsantrag zu öffnen.",
+      "es": "Esta puntuación está bloqueada. Selecciona para abrir la solicitud de revisión.",
+      "fr": "Ce score est verrouillé. Sélectionnez pour ouvrir la demande de révision.",
+      "it": "Questo punteggio è bloccato. Seleziona per aprire la richiesta di revisione."
+    }
   },
   "scoreSaveNeedsZeroConfirm": "Confirm the zero above to enable Save row.",
   "@scoreSaveNeedsZeroConfirm": {
@@ -6148,8 +6176,18 @@
     "description": "Red line under the status chip of a row the director left with a mistake that blocks saving it."
   },
   "scoreReviewChip": "Review",
+  "scoreReviewChipLocked": "Review · locked",
   "@scoreReviewChip": {
     "description": "Indicator chip on a score row whose review request waits for the director. Hidden until review decisions exist."
+  },
+  "@scoreReviewChipLocked": {
+    "description": "Label of the Review chip on a score row that is locked.",
+    "x-translations": {
+      "de": "Überprüfung · gesperrt",
+      "es": "Revisión · bloqueada",
+      "fr": "Examen · verrouillé",
+      "it": "Revisione · bloccato"
+    }
   },
   "scoreReviewTooltip": "A review request is pending. The review panel comes in a later release.",
   "@scoreReviewTooltip": {
@@ -12950,5 +12988,45 @@
   "scoreLockCoverageChanged": "What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.",
   "@scoreLockCoverageChanged": {
     "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
+  },
+  "reviewLockedNote": "This score is locked. To approve this request, choose Unlock score in its row menu, approve, then lock it again. You can still reject the request.",
+  "reviewLockedNoteBoth": "This score and its group or round are locked. To approve this request, clear every lock that applies: Unlock score in its row menu, and Unlock group and Unlock round in the More group actions menu. Approve, then restore each lock. You can still reject the request.",
+  "reviewLockedNoteGroup": "This score is in a locked group or round. To approve this request, clear every lock that applies with Unlock group and Unlock round in the More group actions menu, approve, then restore each lock. You can still reject the request.",
+  "reviewLockedNoteStale": "This score is locked. You can still close the request.",
+  "@reviewLockedNote": {
+    "description": "Note in the review dialog when the score has its own lock and the request is current: Approve is off until the score is unlocked from its row menu; Reject still works.",
+    "x-translations": {
+      "de": "Diese Wertung ist gesperrt. Um den Antrag zu genehmigen, wähle im Zeilenmenü „Punktwert entsperren“, genehmige und sperre sie danach wieder. Den Antrag ablehnen kannst du weiterhin.",
+      "es": "Esta puntuación está bloqueada. Para aprobar la solicitud, elige «Desbloquear puntuación» en el menú de su fila, apruébala y vuelve a bloquearla. Aún puedes rechazar la solicitud.",
+      "fr": "Ce score est verrouillé. Pour approuver cette demande, choisissez « Déverrouiller le score » dans le menu de sa ligne, approuvez-la, puis verrouillez-le de nouveau. Vous pouvez toujours rejeter la demande.",
+      "it": "Questo punteggio è bloccato. Per approvare la richiesta, scegli «Sblocca punteggio» nel menu della sua riga, approva e poi bloccalo di nuovo. Puoi comunque respingere la richiesta."
+    }
+  },
+  "@reviewLockedNoteBoth": {
+    "description": "Note in the review dialog when the score has its own lock and a group or round lock covers it, and the request is current: Approve is off until both are cleared; Reject still works.",
+    "x-translations": {
+      "de": "Diese Wertung und ihre Gruppe oder Runde sind gesperrt. Um den Antrag zu genehmigen, hebe jede geltende Sperre auf: „Punktwert entsperren“ im Zeilenmenü sowie „Gruppe entsperren“ und „Runde entsperren“ im Menü „Weitere Gruppenaktionen“. Genehmige dann und stelle jede Sperre wieder her. Den Antrag ablehnen kannst du weiterhin.",
+      "es": "Esta puntuación y su grupo o ronda están bloqueados. Para aprobar la solicitud, quita todos los bloqueos que apliquen: «Desbloquear puntuación» en el menú de su fila, y «Desbloquear grupo» y «Desbloquear ronda» en el menú «Más acciones del grupo». Aprueba y restablece cada bloqueo. Aún puedes rechazar la solicitud.",
+      "fr": "Ce score et son groupe ou sa manche sont verrouillés. Pour approuver cette demande, levez tous les verrous applicables : « Déverrouiller le score » dans le menu de sa ligne, et « Déverrouiller le groupe » et « Déverrouiller la manche » dans le menu « Plus d'actions de groupe ». Approuvez, puis rétablissez chaque verrou. Vous pouvez toujours rejeter la demande.",
+      "it": "Questo punteggio e il suo gruppo o la manche sono bloccati. Per approvare la richiesta, rimuovi ogni blocco applicabile: «Sblocca punteggio» nel menu della sua riga, e «Sblocca gruppo» e «Sblocca manche» nel menu «Altre azioni gruppo». Approva e ripristina ogni blocco. Puoi comunque respingere la richiesta."
+    }
+  },
+  "@reviewLockedNoteGroup": {
+    "description": "Note in the review dialog when only a group or round lock covers the score and the request is current: Approve is off until that lock is cleared from the More group actions menu; Reject still works.",
+    "x-translations": {
+      "de": "Diese Wertung liegt in einer gesperrten Gruppe oder Runde. Um den Antrag zu genehmigen, hebe im Menü „Weitere Gruppenaktionen“ mit „Gruppe entsperren“ und „Runde entsperren“ jede geltende Sperre auf, genehmige und stelle danach jede Sperre wieder her. Den Antrag ablehnen kannst du weiterhin.",
+      "es": "Esta puntuación está en un grupo o una ronda bloqueados. Para aprobar la solicitud, quita todos los bloqueos que apliquen con «Desbloquear grupo» y «Desbloquear ronda» en el menú «Más acciones del grupo», apruébala y restablece cada bloqueo. Aún puedes rechazar la solicitud.",
+      "fr": "Ce score se trouve dans un groupe ou une manche verrouillés. Pour approuver cette demande, levez tous les verrous applicables avec « Déverrouiller le groupe » et « Déverrouiller la manche » dans le menu « Plus d'actions de groupe », approuvez-la, puis rétablissez chaque verrou. Vous pouvez toujours rejeter la demande.",
+      "it": "Questo punteggio si trova in un gruppo o in una manche bloccati. Per approvare la richiesta, rimuovi ogni blocco applicabile con «Sblocca gruppo» e «Sblocca manche» nel menu «Altre azioni gruppo», approva e ripristina ogni blocco. Puoi comunque respingere la richiesta."
+    }
+  },
+  "@reviewLockedNoteStale": {
+    "description": "Note in the review dialog when the score is locked and the request is stale: only Close request is offered, and it works while locked.",
+    "x-translations": {
+      "de": "Diese Wertung ist gesperrt. Den Antrag schließen kannst du weiterhin.",
+      "es": "Esta puntuación está bloqueada. Aún puedes cerrar la solicitud.",
+      "fr": "Ce score est verrouillé. Vous pouvez toujours fermer la demande.",
+      "it": "Questo punteggio è bloccato. Puoi comunque chiudere la richiesta."
+    }
   }
 }

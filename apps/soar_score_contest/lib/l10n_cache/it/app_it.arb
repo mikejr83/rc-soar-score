@@ -8,6 +8,57 @@
   "@appearanceDescription": {
     "description": "Explains the Appearance card on the Settings page."
   },
+  "syncRefusedDismiss": "Ignora",
+  "@syncRefusedDismiss": {
+    "description": "Button: dismiss one refused change so it no longer counts as needing attention."
+  },
+  "syncRefusedDismissAll": "Ignora tutto",
+  "@syncRefusedDismissAll": {
+    "description": "Button: dismiss every open refused change."
+  },
+  "syncRefusedDismissedAt": "Ignorato {time}",
+  "@syncRefusedDismissedAt": {
+    "description": "When a refused change was dismissed.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncRefusedDismissedTitle": "Ignorati ({count})",
+  "@syncRefusedDismissedTitle": {
+    "description": "Title of the collapsed list of dismissed refused changes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncRefusedFinalExplain": "Il servizio non le accetterà mai. Non contano tra le cose che richiedono attenzione.",
+  "@syncRefusedFinalExplain": {
+    "description": "Explains that final refusals are not counted."
+  },
+  "syncRefusedFinalHeading": "Non correggibile",
+  "@syncRefusedFinalHeading": {
+    "description": "Heading of refused changes the service will never accept."
+  },
+  "syncRefusedFinalRow": "Rifiutate, non correggibili",
+  "@syncRefusedFinalRow": {
+    "description": "Row label on the sync details card: refused changes that cannot be fixed."
+  },
+  "syncRefusedReplaced": "Sostituito da una modifica successiva accettata",
+  "@syncRefusedReplaced": {
+    "description": "Note on a refused change that a later accepted change made moot."
+  },
+  "syncTooltipRefusedFinal": "{count, plural, =1{1 modifica rifiutata non è correggibile} other{{count} modifiche rifiutate non sono correggibili}}",
+  "@syncTooltipRefusedFinal": {
+    "description": "Tooltip line of the sync status: refused changes that cannot be fixed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "themeSystem": "Sistema",
   "@themeSystem": {
     "description": "Theme choice that follows the device's light or dark setting."
@@ -455,38 +506,6 @@
         "type": "String"
       }
     }
-  },
-  "alphaNoticeTitle": "Rilascio alfa",
-  "@alphaNoticeTitle": {
-    "description": "Heading of the warning shown each time the app opens in an alpha build."
-  },
-  "alphaNoticeIntro": "RC Soar Score è un rilascio iniziale. Ti preghiamo di leggere questo messaggio prima di continuare.",
-  "@alphaNoticeIntro": {
-    "description": "Opening line of the alpha release warning."
-  },
-  "alphaNoticeStorage": "I direttori di gara non dovrebbero aspettarsi che questa applicazione conservi i dati della gara a lungo termine. Il prossimo rilascio potrebbe richiedere il reimpostamento del database.",
-  "@alphaNoticeStorage": {
-    "description": "Alpha warning: contest data may be lost."
-  },
-  "alphaNoticeScoring": "Il sistema di punteggio dovrebbe essere corretto, ma è necessario effettuare controlli manuali.",
-  "@alphaNoticeScoring": {
-    "description": "Alpha warning: results need manual checking."
-  },
-  "alphaNoticeMissing": "Funzionalità principali come l'autovalutazione dei piloti e la condivisione dei risultati della gara non sono ancora state completate.",
-  "@alphaNoticeMissing": {
-    "description": "Alpha warning: features that are not finished."
-  },
-  "alphaNoticePrimary": "Il software è ancora in una fase di rilascio iniziale e non dovrebbe essere il tuo metodo principale per il tracciamento di una gara e la valutazione.",
-  "@alphaNoticePrimary": {
-    "description": "Alpha warning: do not rely on the app alone."
-  },
-  "alphaNoticeAcknowledge": "Comprendo questo e non terrò gli sviluppatori dell'applicazione responsabili.",
-  "@alphaNoticeAcknowledge": {
-    "description": "Label of the checkbox that must be ticked to continue past the alpha warning."
-  },
-  "alphaNoticeContinue": "Continua",
-  "@alphaNoticeContinue": {
-    "description": "Button that closes the alpha warning once the checkbox is ticked."
   },
   "storageIndicatorName": "Archiviazione locale",
   "@storageIndicatorName": {
@@ -1481,7 +1500,27 @@
   "@lifecycleCompleted": {
     "description": "Contest lifecycle state \"completed\"."
   },
+  "welcomeNoticeAcknowledge": "Capisco che non c’è alcuna garanzia e che gli sviluppatori non sono responsabili di eventuali problemi nelle gare.",
+  "welcomeNoticeContinue": "Inizia",
+  "welcomeNoticeDisclaimer": "RC Soar Score è fornito «così com’è», senza garanzie di alcun tipo. Gli sviluppatori non possono essere ritenuti responsabili di eventuali problemi in una gara, inclusa la perdita di dati o punteggi errati.",
+  "welcomeNoticeIntro": "Grazie per aver provato RC Soar Score. L’applicazione è ancora molto nuova e il tuo feedback è apprezzato: facci sapere cosa funziona bene e cosa no.",
+  "welcomeNoticeTitle": "Benvenuto in RC Soar Score",
   "windowTitleContest": "{app}: {contest}",
+  "@welcomeNoticeAcknowledge": {
+    "description": "Label of the checkbox that must be ticked to continue past the welcome message."
+  },
+  "@welcomeNoticeContinue": {
+    "description": "Button that closes the welcome message once the checkbox is ticked."
+  },
+  "@welcomeNoticeDisclaimer": {
+    "description": "Welcome message: no warranty and no responsibility for contest issues."
+  },
+  "@welcomeNoticeIntro": {
+    "description": "Welcome message: the app is new and feedback is wanted."
+  },
+  "@welcomeNoticeTitle": {
+    "description": "Heading of the welcome message shown when the app opens."
+  },
   "@windowTitleContest": {
     "description": "Window or browser tab title while a contest is selected; app is the application name.",
     "placeholders": {
@@ -6036,6 +6075,10 @@
   "scoreReviewChip": "Revisione",
   "@scoreReviewChip": {
     "description": "Indicator chip on a score row whose review request waits for the director. Hidden until review decisions exist."
+  },
+  "scoreReviewChipLocked": "Revisione · bloccato",
+  "@scoreReviewChipLocked": {
+    "description": "Label of the Review chip on a score row that is locked."
   },
   "scoresBecomeOfficialLabel": "I punteggi diventano ufficiali",
   "@scoresBecomeOfficialLabel": {
@@ -14309,6 +14352,10 @@
   "@reviewChipTooltip": {
     "description": "Tooltip of the Review chip on a score row."
   },
+  "reviewChipTooltipLocked": "Questo punteggio è bloccato. Seleziona per aprire la richiesta di revisione.",
+  "@reviewChipTooltipLocked": {
+    "description": "Tooltip of the Review chip on a locked score row."
+  },
   "reviewClose": "Chiudi la richiesta",
   "@reviewClose": {
     "description": "Button that closes a review request whose score has changed since."
@@ -14358,9 +14405,21 @@
   "@reviewLoadFailed": {
     "description": "Message when the list of review requests could not be loaded."
   },
-  "reviewLockedNote": "Questo punteggio è bloccato. Sbloccalo per decidere la richiesta.",
+  "reviewLockedNote": "Questo punteggio è bloccato. Per approvare la richiesta, scegli «Sblocca punteggio» nel menu della sua riga, approva e poi bloccalo di nuovo. Puoi comunque respingere la richiesta.",
   "@reviewLockedNote": {
-    "description": "Note in the review dialog when the score is locked."
+    "description": "Note in the review dialog when the score has its own lock and the request is current: Approve is off until the score is unlocked from its row menu; Reject still works."
+  },
+  "reviewLockedNoteBoth": "Questo punteggio e il suo gruppo o la manche sono bloccati. Per approvare la richiesta, rimuovi ogni blocco applicabile: «Sblocca punteggio» nel menu della sua riga, e «Sblocca gruppo» e «Sblocca manche» nel menu «Altre azioni gruppo». Approva e ripristina ogni blocco. Puoi comunque respingere la richiesta.",
+  "@reviewLockedNoteBoth": {
+    "description": "Note in the review dialog when the score has its own lock and a group or round lock covers it, and the request is current: Approve is off until both are cleared; Reject still works."
+  },
+  "reviewLockedNoteGroup": "Questo punteggio si trova in un gruppo o in una manche bloccati. Per approvare la richiesta, rimuovi ogni blocco applicabile con «Sblocca gruppo» e «Sblocca manche» nel menu «Altre azioni gruppo», approva e ripristina ogni blocco. Puoi comunque respingere la richiesta.",
+  "@reviewLockedNoteGroup": {
+    "description": "Note in the review dialog when only a group or round lock covers the score and the request is current: Approve is off until that lock is cleared from the More group actions menu; Reject still works."
+  },
+  "reviewLockedNoteStale": "Questo punteggio è bloccato. Puoi comunque chiudere la richiesta.",
+  "@reviewLockedNoteStale": {
+    "description": "Note in the review dialog when the score is locked and the request is stale: only Close request is offered, and it works while locked."
   },
   "reviewMessageHeading": "Messaggio del richiedente",
   "@reviewMessageHeading": {
@@ -14711,4 +14770,5 @@
   "scoreZeroWhyLandingNoTime": "L'atterraggio ottiene 0 senza un tempo di volo. Inserisci il tempo oppure conferma lo zero.",
   "@scoreZeroWhyLandingNoTime": {
     "description": "Zero-confirmation note when landing points are selected and the flight time is blank."
-  }}
+  }
+}

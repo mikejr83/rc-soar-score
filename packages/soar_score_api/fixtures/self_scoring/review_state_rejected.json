@@ -8,6 +8,7 @@
   },
   "available": false,
   "unavailable_code": "review_closed",
+  "locked": false,
   "review": {
     "id": "0194f3a2-7b1c-7d0e-9a4b-5c6d7e8f9a0b",
     "status": "rejected",

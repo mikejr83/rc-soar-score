@@ -115,6 +115,40 @@ class SyncEngine {
   Future<List<MutationRecord>> rejectedMutations(SyncScopeKey scope) =>
       _store.rejectedMutations(scope);
 
+  /// Every mutation the service rejected in [scope], oldest first, with
+  /// whether it was dismissed or became moot.
+  Future<List<RefusedMutation>> refusals(SyncScopeKey scope) =>
+      _store.refusals(scope);
+
+  /// Dismisses the refusals [mutationIds] in [scope] and updates the scope's
+  /// counts. The mutations themselves stay in the store.
+  ///
+  /// The store write starts at once, not behind a running sync: a dismissal
+  /// touches only rejected records, and a store that binds writes to the
+  /// session (the native app) must see the session of the request, not one
+  /// that has changed while a sync ran. The whole operation (the write and
+  /// the refresh that follows it) is registered for [dispose] before the
+  /// first await, so shutdown never closes the store under it.
+  Future<void> acknowledgeRefusals(SyncScopeKey scope, Set<Id> mutationIds) {
+    final written = _store.acknowledgeRefusals(
+      scope,
+      mutationIds,
+      at: _config.now(),
+    );
+    // Its failure is reported through the returned future, below.
+    written.then<void>((_) {}, onError: (_) {});
+    final result = _tail.then((_) async {
+      await written;
+      await _refresh(
+        scope,
+        failure: _state.scopes[scope]?.failure,
+        skip: _state.scopes[scope]?.skipReason,
+      );
+    });
+    _tail = result.then((_) {}, onError: (_) {});
+    return result;
+  }
+
   /// The conflicts in [scope] that wait for the director's decision, with the
   /// payloads for the side-by-side view.
   Future<List<ConflictRecord>> openConflicts(SyncScopeKey scope) =>
@@ -892,6 +926,7 @@ class SyncEngine {
       conflictsNeedingAction: status.conflictsNeedingAction,
       lastSyncedSequence: status.lastSyncedSequence,
       rejectedMutations: status.rejectedMutations,
+      refusedFinalMutations: status.refusedFinalMutations,
       lastSyncedAt: status.lastSyncedAt,
       remoteSequence: _remoteSequence[scope],
       waitingForNewerService: _waitingForPeer[scope] ?? 0,

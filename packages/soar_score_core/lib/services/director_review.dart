@@ -44,6 +44,7 @@ class DirectorReview extends Equatable {
     required this.current,
     this.pilotNumber,
     this.flight = 1,
+    this.locked = false,
   });
 
   final ReviewRequest review;
@@ -62,6 +63,10 @@ class DirectorReview extends Equatable {
   /// The components of the score that stands now.
   final Map<String, Object?> current;
 
+  /// True when the score, its group or its round is locked. The request
+  /// stays open; approving it needs every lock cleared first.
+  final bool locked;
+
   bool get isStale => review.baseScoreRevision != scoreRevision;
 
   @override
@@ -74,6 +79,7 @@ class DirectorReview extends Equatable {
     pilotNumber,
     scoreRevision,
     current,
+    locked,
   ];
 }
 

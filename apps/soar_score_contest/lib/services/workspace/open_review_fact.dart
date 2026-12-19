@@ -11,6 +11,7 @@ class OpenReviewFact extends Equatable {
     required this.round,
     required this.group,
     required this.pilot,
+    this.locked = false,
   });
 
   /// The reviews of [reviews] as facts, ordered by round, group and pilot.
@@ -35,6 +36,7 @@ class OpenReviewFact extends Equatable {
               (review.pilotNumber == null
                   ? 'a pilot'
                   : 'pilot ${review.pilotNumber}'),
+          locked: review.locked,
         ),
     ];
     facts.sort((a, b) {
@@ -52,6 +54,10 @@ class OpenReviewFact extends Equatable {
   final int group;
   final String pilot;
 
+  /// The score, its group or its round is locked, so approving needs the
+  /// locks cleared first.
+  final bool locked;
+
   @override
-  List<Object?> get props => [round, group, pilot];
+  List<Object?> get props => [round, group, pilot, locked];
 }

@@ -279,38 +279,6 @@
   "@activityViewAll": {
     "description": "Button on the Recent activity card that opens the full activity page."
   },
-  "@alphaNoticeAcknowledge": {
-    "description": "Label of the checkbox that must be ticked to continue past the alpha warning."
-  },
-  "alphaNoticeAcknowledge": "Ich verstehe dies und mache die Entwickler der Anwendung nicht dafür verantwortlich.",
-  "@alphaNoticeContinue": {
-    "description": "Button that closes the alpha warning once the checkbox is ticked."
-  },
-  "alphaNoticeContinue": "Fortfahren",
-  "alphaNoticeIntro": "RC Soar Score ist eine frühe Version. Bitte lesen Sie dies, bevor Sie fortfahren.",
-  "@alphaNoticeIntro": {
-    "description": "Opening line of the alpha release warning."
-  },
-  "@alphaNoticeMissing": {
-    "description": "Alpha warning: features that are not finished."
-  },
-  "alphaNoticeMissing": "Wichtige Funktionen wie die Selbstbewertung der Piloten und das Teilen der Wettkampfergebnisse wurden noch nicht abgeschlossen.",
-  "@alphaNoticePrimary": {
-    "description": "Alpha warning: do not rely on the app alone."
-  },
-  "alphaNoticePrimary": "Die Software befindet sich noch in einer frühen Version und sollte nicht Ihre primäre Methode zur Verfolgung eines Wettkampfs und zur Bewertung sein.",
-  "alphaNoticeScoring": "Das Bewertungssystem sollte korrekt sein, aber manuelle Prüfungen sollten durchgeführt werden.",
-  "@alphaNoticeScoring": {
-    "description": "Alpha warning: results need manual checking."
-  },
-  "@alphaNoticeStorage": {
-    "description": "Alpha warning: contest data may be lost."
-  },
-  "alphaNoticeStorage": "Wettkampfleiter sollten nicht erwarten, dass diese Anwendung Wettkampfdaten langfristig speichert. Die nächste Version kann eine Zurücksetzung der Datenbank erfordern.",
-  "@alphaNoticeTitle": {
-    "description": "Heading of the warning shown each time the app opens in an alpha build."
-  },
-  "alphaNoticeTitle": "Alpha-Version",
   "appearanceDescription": "Wählen Sie ein helles oder dunkles Design oder folgen Sie Ihrem Gerät. Dies wird auf diesem Gerät für Ihr Konto gespeichert und nicht mit anderen Geräten geteilt.",
   "@appearanceDescription": {
     "description": "Explains the Appearance card on the Settings page."
@@ -5984,6 +5952,10 @@
   "@reviewChipTooltip": {
     "description": "Tooltip of the Review chip on a score row."
   },
+  "reviewChipTooltipLocked": "Diese Wertung ist gesperrt. Auswählen, um den Prüfungsantrag zu öffnen.",
+  "@reviewChipTooltipLocked": {
+    "description": "Tooltip of the Review chip on a locked score row."
+  },
   "reviewClose": "Antrag schließen",
   "@reviewClose": {
     "description": "Button that closes a review request whose score has changed since."
@@ -6033,9 +6005,21 @@
   "@reviewLoadFailed": {
     "description": "Message when the list of review requests could not be loaded."
   },
-  "reviewLockedNote": "Diese Wertung ist gesperrt. Entsperre sie, um über den Antrag zu entscheiden.",
+  "reviewLockedNote": "Diese Wertung ist gesperrt. Um den Antrag zu genehmigen, wähle im Zeilenmenü „Punktwert entsperren“, genehmige und sperre sie danach wieder. Den Antrag ablehnen kannst du weiterhin.",
   "@reviewLockedNote": {
-    "description": "Note in the review dialog when the score is locked."
+    "description": "Note in the review dialog when the score has its own lock and the request is current: Approve is off until the score is unlocked from its row menu; Reject still works."
+  },
+  "reviewLockedNoteBoth": "Diese Wertung und ihre Gruppe oder Runde sind gesperrt. Um den Antrag zu genehmigen, hebe jede geltende Sperre auf: „Punktwert entsperren“ im Zeilenmenü sowie „Gruppe entsperren“ und „Runde entsperren“ im Menü „Weitere Gruppenaktionen“. Genehmige dann und stelle jede Sperre wieder her. Den Antrag ablehnen kannst du weiterhin.",
+  "@reviewLockedNoteBoth": {
+    "description": "Note in the review dialog when the score has its own lock and a group or round lock covers it, and the request is current: Approve is off until both are cleared; Reject still works."
+  },
+  "reviewLockedNoteGroup": "Diese Wertung liegt in einer gesperrten Gruppe oder Runde. Um den Antrag zu genehmigen, hebe im Menü „Weitere Gruppenaktionen“ mit „Gruppe entsperren“ und „Runde entsperren“ jede geltende Sperre auf, genehmige und stelle danach jede Sperre wieder her. Den Antrag ablehnen kannst du weiterhin.",
+  "@reviewLockedNoteGroup": {
+    "description": "Note in the review dialog when only a group or round lock covers the score and the request is current: Approve is off until that lock is cleared from the More group actions menu; Reject still works."
+  },
+  "reviewLockedNoteStale": "Diese Wertung ist gesperrt. Den Antrag schließen kannst du weiterhin.",
+  "@reviewLockedNoteStale": {
+    "description": "Note in the review dialog when the score is locked and the request is stale: only Close request is offered, and it works while locked."
   },
   "reviewMessageHeading": "Nachricht des Antragstellers",
   "@reviewMessageHeading": {
@@ -10072,6 +10056,10 @@
   "@scoreReviewChip": {
     "description": "Indicator chip on a score row whose review request waits for the director. Hidden until review decisions exist."
   },
+  "scoreReviewChipLocked": "Überprüfung · gesperrt",
+  "@scoreReviewChipLocked": {
+    "description": "Label of the Review chip on a score row that is locked."
+  },
   "scoreRoundInProgress": "Runde in Bearbeitung",
   "@scoreRoundInProgress": {
     "description": "Context strip chip: some, not all, scores of the round are in."
@@ -11611,6 +11599,44 @@
   "@syncRefusedByService": {
     "description": "Row label: rejected changes."
   },
+  "syncRefusedDismiss": "Ausblenden",
+  "@syncRefusedDismiss": {
+    "description": "Button: dismiss one refused change so it no longer counts as needing attention."
+  },
+  "syncRefusedDismissAll": "Alle ausblenden",
+  "@syncRefusedDismissAll": {
+    "description": "Button: dismiss every open refused change."
+  },
+  "syncRefusedDismissedAt": "Ausgeblendet {time}",
+  "@syncRefusedDismissedAt": {
+    "description": "When a refused change was dismissed.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncRefusedDismissedTitle": "Ausgeblendet ({count})",
+  "@syncRefusedDismissedTitle": {
+    "description": "Title of the collapsed list of dismissed refused changes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncRefusedFinalExplain": "Der Dienst wird diese nie akzeptieren. Sie werden nicht als erforderliche Aufmerksamkeit gezählt.",
+  "@syncRefusedFinalExplain": {
+    "description": "Explains that final refusals are not counted."
+  },
+  "syncRefusedFinalHeading": "Nicht behebbar",
+  "@syncRefusedFinalHeading": {
+    "description": "Heading of refused changes the service will never accept."
+  },
+  "syncRefusedFinalRow": "Abgelehnt, nicht behebbar",
+  "@syncRefusedFinalRow": {
+    "description": "Row label on the sync details card: refused changes that cannot be fixed."
+  },
   "syncRefusedLoading": "Wird geladen…",
   "@syncRefusedLoading": {
     "description": "Loading text in the refused changes card."
@@ -11619,6 +11645,10 @@
     "description": "Empty state in the refused changes card."
   },
   "syncRefusedNone": "Keine. Der Dienst hat jede Änderung akzeptiert, auf die er geantwortet hat.",
+  "syncRefusedReplaced": "Durch eine spätere akzeptierte Änderung ersetzt",
+  "@syncRefusedReplaced": {
+    "description": "Note on a refused change that a later accepted change made moot."
+  },
   "syncRefusedScorePromotion": "Als offiziell markieren",
   "@syncRefusedScorePromotion": {
     "description": "Name of a refused Mark official change on the sync page."
@@ -11728,6 +11758,15 @@
     }
   },
   "syncTooltipPending": "{count, plural, =1{1 Änderung wartet auf den Versand} other{{count} Änderungen warten auf den Versand}}",
+  "syncTooltipRefusedFinal": "{count, plural, =1{1 abgelehnte Änderung ist nicht behebbar} other{{count} abgelehnte Änderungen sind nicht behebbar}}",
+  "@syncTooltipRefusedFinal": {
+    "description": "Tooltip line of the sync status: refused changes that cannot be fixed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "@syncUnrecoverableWarning": {
     "description": "Always-shown warning in the sync details card."
   },
@@ -12328,7 +12367,27 @@
   "@viewerZoomOut": {
     "description": "Tooltip of the zoom out button."
   },
+  "welcomeNoticeAcknowledge": "Ich verstehe, dass es keine Gewährleistung gibt und die Entwickler nicht für Probleme bei Wettbewerben verantwortlich sind.",
+  "welcomeNoticeContinue": "Los geht’s",
+  "welcomeNoticeDisclaimer": "RC Soar Score wird ohne jegliche Gewährleistung „wie besehen“ bereitgestellt. Die Entwickler können nicht für Probleme bei einem Wettbewerb verantwortlich gemacht werden, einschließlich verlorener Daten oder falscher Ergebnisse.",
+  "welcomeNoticeIntro": "Vielen Dank, dass Sie RC Soar Score ausprobieren. Die Anwendung ist noch sehr neu, und Ihr Feedback ist willkommen: Bitte teilen Sie uns mit, was gut funktioniert und was nicht.",
+  "welcomeNoticeTitle": "Willkommen bei RC Soar Score",
   "windowTitleContest": "{app}: {contest}",
+  "@welcomeNoticeAcknowledge": {
+    "description": "Label of the checkbox that must be ticked to continue past the welcome message."
+  },
+  "@welcomeNoticeContinue": {
+    "description": "Button that closes the welcome message once the checkbox is ticked."
+  },
+  "@welcomeNoticeDisclaimer": {
+    "description": "Welcome message: no warranty and no responsibility for contest issues."
+  },
+  "@welcomeNoticeIntro": {
+    "description": "Welcome message: the app is new and feedback is wanted."
+  },
+  "@welcomeNoticeTitle": {
+    "description": "Heading of the welcome message shown when the app opens."
+  },
   "@windowTitleContest": {
     "description": "Window or browser tab title while a contest is selected; app is the application name.",
     "placeholders": {

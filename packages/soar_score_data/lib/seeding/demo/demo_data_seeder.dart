@@ -41,6 +41,7 @@ class DemoDataSeeder {
       return 0;
     }
     await _saveProfiles();
+    await _savePresets();
     for (final plan in DemoContestPlan.all) {
       await _build(plan);
     }
@@ -56,6 +57,42 @@ class DemoDataSeeder {
     clientTime: _clock().toUtc(),
     actorId: _localAccountId,
   );
+
+  /// The director's saved contest settings: the settings of each distinct
+  /// discipline the demo contests use, under the discipline's name, so the
+  /// "start from a saved set" path has something to offer.
+  Future<void> _savePresets() async {
+    final now = _clock().toUtc();
+    final seen = <core.Id>{};
+    var n = 0;
+    for (final plan in DemoContestPlan.all) {
+      if (!plan.configured || !seen.add(plan.disciplineProfileId)) continue;
+      final profile = core.SystemDisciplineProfiles.all.firstWhere(
+        (p) => p.profile.id == plan.disciplineProfileId,
+      );
+      await _repository.contestConfigurationPresetRepository.save(
+        core.ContestConfigurationPreset(
+          id: DemoIds.preset(n++),
+          ownerAccountId: _localAccountId,
+          disciplineProfileId: plan.disciplineProfileId,
+          name: _presetNames[plan.disciplineProfileId] ?? 'Club settings',
+          description:
+              'Settings used for the demo ${profile.profile.name} contests.',
+          config: DemoConfiguration.of(plan),
+          createdAt: now,
+          updatedAt: now,
+        ),
+        metadata: _metadata(),
+      );
+    }
+  }
+
+  static final _presetNames = <core.Id, String>{
+    core.SystemDisciplineProfiles.f5jId: 'Club F5J',
+    core.SystemDisciplineProfiles.alesId: 'Club ALES',
+    core.SystemDisciplineProfiles.f3jId: 'Club F3J',
+    core.SystemDisciplineProfiles.thermalId: 'Club Thermal',
+  };
 
   Future<void> _saveProfiles() async {
     final now = _clock().toUtc();
