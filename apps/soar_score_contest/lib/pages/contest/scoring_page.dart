@@ -1070,6 +1070,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
             ScoreGridHeader(
               mode: mode,
               medium: medium,
+              showHeight: c.data!.settings.hasLaunchHeight,
               options: c.data!.gridOptions,
             ),
           Expanded(
@@ -1116,6 +1117,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
       landingTableName: data.landingTableName,
       mode: mode,
       medium: medium,
+      showHeight: data.settings.hasLaunchHeight,
       grid: data.gridOptions,
       focusOrder: c.showFocusOrder,
       heightPenalty: draft.height != null && draft.height! > 0

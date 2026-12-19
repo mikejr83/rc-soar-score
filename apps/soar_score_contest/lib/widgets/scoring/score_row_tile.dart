@@ -99,6 +99,7 @@ class ScoreRowTile extends StatefulWidget {
     required this.actions,
     required this.mode,
     this.medium = MediumColumns.design,
+    this.showHeight = true,
     required this.grid,
     this.focusOrder = false,
     this.theirs,
@@ -132,6 +133,10 @@ class ScoreRowTile extends StatefulWidget {
 
   /// The medium table's right block for the width the page has.
   final MediumColumns medium;
+
+  /// Whether the row shows the launch height field. Only F5J records a launch
+  /// height, so the other disciplines' rows leave it out.
+  final bool showHeight;
 
   /// Whether the grid shows a lane or number column and teams.
   final ScoreGridOptions grid;
@@ -1655,8 +1660,10 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
           gap,
           SizedBox(width: ScoreGridColumns.time, child: time),
           gap,
-          SizedBox(width: ScoreGridColumns.height, child: height),
-          gap,
+          if (widget.showHeight) ...[
+            SizedBox(width: ScoreGridColumns.height, child: height),
+            gap,
+          ],
           SizedBox(width: ScoreGridColumns.land, child: land),
           gap,
           SizedBox(width: ScoreGridColumns.raw, child: raw),
@@ -1690,8 +1697,10 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
               gap,
               SizedBox(width: widget.medium.time, child: time),
               gap,
-              SizedBox(width: widget.medium.height, child: height),
-              gap,
+              if (widget.showHeight) ...[
+                SizedBox(width: widget.medium.height, child: height),
+                gap,
+              ],
               SizedBox(width: widget.medium.land, child: land),
               gap,
               SizedBox(width: MediumColumns.menu, child: menu),
@@ -1719,10 +1728,11 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
               ),
               gap,
               SizedBox(
-                width:
-                    widget.medium.time +
-                    ScoreGridColumns.gap +
-                    widget.medium.height,
+                width: widget.showHeight
+                    ? widget.medium.time +
+                          ScoreGridColumns.gap +
+                          widget.medium.height
+                    : widget.medium.time,
                 child: ind,
               ),
               gap,
@@ -1757,8 +1767,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(child: time),
-              gap,
-              Expanded(child: height),
+              if (widget.showHeight) ...[gap, Expanded(child: height)],
             ],
           ),
           land,
