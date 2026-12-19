@@ -6447,7 +6447,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reviewChipTooltipLocked =>
-      'Hay una solicitud de revisión pendiente sobre una puntuación bloqueada. Selecciona para abrirla. Desbloquea la puntuación para aprobarla.';
+      'Esta puntuación está bloqueada. Selecciona para abrir la solicitud de revisión.';
 
   @override
   String get reviewClose => 'Cerrar solicitud';

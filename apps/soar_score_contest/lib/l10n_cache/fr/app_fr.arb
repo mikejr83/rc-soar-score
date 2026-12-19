@@ -14313,7 +14313,7 @@
   "@reviewChipTooltip": {
     "description": "Tooltip of the Review chip on a score row."
   },
-  "reviewChipTooltipLocked": "Une demande de révision est en attente sur un score verrouillé. Sélectionnez pour l'ouvrir. Déverrouillez le score pour l'approuver.",
+  "reviewChipTooltipLocked": "Ce score est verrouillé. Sélectionnez pour ouvrir la demande de révision.",
   "@reviewChipTooltipLocked": {
     "description": "Tooltip of the Review chip on a locked score row."
   },

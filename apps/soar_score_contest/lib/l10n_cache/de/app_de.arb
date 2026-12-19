@@ -14313,7 +14313,7 @@
   "@reviewChipTooltip": {
     "description": "Tooltip of the Review chip on a score row."
   },
-  "reviewChipTooltipLocked": "Für eine gesperrte Wertung liegt ein Prüfungsantrag vor. Auswählen, um ihn zu öffnen. Entsperre die Wertung, um ihn zu genehmigen.",
+  "reviewChipTooltipLocked": "Diese Wertung ist gesperrt. Auswählen, um den Prüfungsantrag zu öffnen.",
   "@reviewChipTooltipLocked": {
     "description": "Tooltip of the Review chip on a locked score row."
   },

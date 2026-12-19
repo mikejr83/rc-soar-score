@@ -6440,7 +6440,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reviewChipTooltipLocked =>
-      'C\'è una richiesta di revisione in sospeso su un punteggio bloccato. Seleziona per aprirla. Sblocca il punteggio per approvarla.';
+      'Questo punteggio è bloccato. Seleziona per aprire la richiesta di revisione.';
 
   @override
   String get reviewClose => 'Chiudi la richiesta';

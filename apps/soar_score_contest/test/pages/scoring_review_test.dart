@@ -537,6 +537,9 @@ void main() {
     await pumpScoringPage(tester, server, round: 1, group: 1);
     // The chip says the score is locked.
     expect(find.text(_l10n.scoreReviewChipLocked), findsOneWidget);
+    // The tooltip stays neutral: the dialog says what can be done.
+    expect(find.byTooltip(_l10n.reviewChipTooltipLocked), findsOneWidget);
+    expect(_l10n.reviewChipTooltipLocked, isNot(contains('Unlock')));
     expect(find.text(_l10n.scoreReviewChip), findsNothing);
     await _openDialog(tester);
 

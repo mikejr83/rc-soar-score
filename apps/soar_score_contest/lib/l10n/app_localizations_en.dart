@@ -6383,7 +6383,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewChipTooltipLocked =>
-      'A review request is pending on a locked score. Select to open it. Unlock the score to approve it.';
+      'This score is locked. Select to open the review request.';
 
   @override
   String get reviewClose => 'Close request';

@@ -6461,7 +6461,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reviewChipTooltipLocked =>
-      'Une demande de révision est en attente sur un score verrouillé. Sélectionnez pour l\'ouvrir. Déverrouillez le score pour l\'approuver.';
+      'Ce score est verrouillé. Sélectionnez pour ouvrir la demande de révision.';
 
   @override
   String get reviewClose => 'Fermer la demande';

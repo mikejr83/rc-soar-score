@@ -5983,7 +5983,7 @@
   "@reviewChipTooltip": {
     "description": "Tooltip of the Review chip on a score row."
   },
-  "reviewChipTooltipLocked": "Hay una solicitud de revisión pendiente sobre una puntuación bloqueada. Selecciona para abrirla. Desbloquea la puntuación para aprobarla.",
+  "reviewChipTooltipLocked": "Esta puntuación está bloqueada. Selecciona para abrir la solicitud de revisión.",
   "@reviewChipTooltipLocked": {
     "description": "Tooltip of the Review chip on a locked score row."
   },

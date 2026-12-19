@@ -9301,7 +9301,7 @@ abstract class AppLocalizations {
   /// Tooltip of the Review chip on a locked score row.
   ///
   /// In en, this message translates to:
-  /// **'A review request is pending on a locked score. Select to open it. Unlock the score to approve it.'**
+  /// **'This score is locked. Select to open the review request.'**
   String get reviewChipTooltipLocked;
 
   /// Button that closes a review request whose score has changed since.

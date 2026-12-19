@@ -6461,7 +6461,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reviewChipTooltipLocked =>
-      'Für eine gesperrte Wertung liegt ein Prüfungsantrag vor. Auswählen, um ihn zu öffnen. Entsperre die Wertung, um ihn zu genehmigen.';
+      'Diese Wertung ist gesperrt. Auswählen, um den Prüfungsantrag zu öffnen.';
 
   @override
   String get reviewClose => 'Antrag schließen';
