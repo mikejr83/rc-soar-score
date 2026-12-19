@@ -83,59 +83,70 @@ class ClientUpdatePage extends StatelessWidget {
   Widget _page(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.system_update_alt,
-                  size: 40,
-                  color: required
-                      ? theme.colorScheme.error
-                      : theme.colorScheme.primary,
+      // Scrolls, so a short window or a large text size never pushes the
+      // buttons out of reach (Continue offline is the way to local contests).
+      body: LayoutBuilder(
+        builder: (context, viewport) => SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: viewport.maxHeight),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.system_update_alt,
+                        size: 40,
+                        color: required
+                            ? theme.colorScheme.error
+                            : theme.colorScheme.primary,
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        required ? 'Update required' : 'Update available',
+                        style: theme.textTheme.headlineSmall,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        required
+                            ? 'This version of RC Soar Score can no longer work with '
+                                  'the online service. Update the app from the '
+                                  'Microsoft Store to sync, publish and sign in. '
+                                  'Your contests stay on this computer, and you can '
+                                  'keep working offline until you update.'
+                            : 'A newer version of RC Soar Score is available in the '
+                                  'Microsoft Store.',
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 24),
+                      Wrap(
+                        spacing: 12,
+                        runSpacing: 12,
+                        alignment: WrapAlignment.center,
+                        children: [
+                          FilledButton.icon(
+                            key: const ValueKey('client-update-store'),
+                            onPressed: () => _openStore(context),
+                            icon: const Icon(Icons.open_in_new),
+                            label: const Text('Open Microsoft Store'),
+                          ),
+                          OutlinedButton(
+                            key: const ValueKey('client-update-continue'),
+                            onPressed: onContinue,
+                            child: Text(
+                              required ? 'Continue offline' : 'Not now',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 16),
-                Text(
-                  required ? 'Update required' : 'Update available',
-                  style: theme.textTheme.headlineSmall,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  required
-                      ? 'This version of RC Soar Score can no longer work with '
-                            'the online service. Update the app from the '
-                            'Microsoft Store to sync, publish and sign in. '
-                            'Your contests stay on this computer, and you can '
-                            'keep working offline until you update.'
-                      : 'A newer version of RC Soar Score is available in the '
-                            'Microsoft Store.',
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 24),
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  alignment: WrapAlignment.center,
-                  children: [
-                    FilledButton.icon(
-                      key: const ValueKey('client-update-store'),
-                      onPressed: () => _openStore(context),
-                      icon: const Icon(Icons.open_in_new),
-                      label: const Text('Open Microsoft Store'),
-                    ),
-                    OutlinedButton(
-                      key: const ValueKey('client-update-continue'),
-                      onPressed: onContinue,
-                      child: Text(required ? 'Continue offline' : 'Not now'),
-                    ),
-                  ],
-                ),
-              ],
+              ),
             ),
           ),
         ),

@@ -90,4 +90,32 @@ void main() {
     );
     expect(storeUri(productId: '').toString(), 'ms-windows-store://home');
   });
+
+  testWidgets('the buttons stay reachable in a short window at a large text '
+      'size', (tester) async {
+    tester.view.physicalSize = const Size(420, 180);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+        child: ClientUpdateGate(
+          status: ClientUpdateStatus.required,
+          store: store,
+          child: const MaterialApp(home: Text('the app', key: appKey)),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    final continueOffline = find.byKey(
+      const ValueKey('client-update-continue'),
+    );
+    await tester.ensureVisible(continueOffline);
+    await tester.pumpAndSettle();
+    await tester.tap(continueOffline);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(appKey), findsOneWidget);
+  });
 }

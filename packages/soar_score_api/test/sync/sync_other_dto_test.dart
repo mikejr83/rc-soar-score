@@ -94,6 +94,12 @@ void main() {
       },
     );
 
+    test('does not ask an app to update when its protocol is newer than the '
+        "service's", () {
+      // A Store-first rollout: protocol 2 app, protocol 1 service.
+      expect(status(info(), protocol: 2), ClientUpdateStatus.current);
+    });
+
     test('ignores an unreadable client version', () {
       expect(
         status(

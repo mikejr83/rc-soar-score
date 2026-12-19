@@ -56,8 +56,9 @@ class SyncInfoDto {
   /// update ([ClientUpdateStatus.available]) when a newer release exists, and
   /// is otherwise [ClientUpdateStatus.current].
   ///
-  /// A schema above the service's maximum is not "update the app": the
-  /// service is the older side and the app waits for it.
+  /// A protocol or schema above the service's own is not "update the app": the
+  /// service is the older side (a Store-first rollout) and the app waits for
+  /// it.
   ClientUpdateStatus updateStatus({
     required int protocol,
     required int schema,
@@ -67,7 +68,6 @@ class SyncInfoDto {
     final minimum = ClientVersion.tryParse(minClientVersion);
     final latest = ClientVersion.tryParse(latestClientVersion);
     if (protocol < minProtocolVersion ||
-        protocol > protocolVersion ||
         schema < minSchemaVersion ||
         (client != null && minimum != null && client < minimum)) {
       return ClientUpdateStatus.required;

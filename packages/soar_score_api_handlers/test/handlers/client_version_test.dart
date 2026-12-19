@@ -122,4 +122,37 @@ void main() {
     expect(info.statusCode, 200);
     expect(other.statusCode, 401);
   });
+
+  test(
+    'an app below the minimum is told to update before authentication runs',
+    () async {
+      var authCalls = 0;
+      final handler = buildApiHandler(
+        name: 'soar_score_server',
+        displayName: 'Soar Score API Server',
+        version: '0.1.0',
+        repository: StubRepository(StubContestRepository()),
+        minClientVersion: '0.2.0',
+        authMiddleware: (_) => (request) {
+          authCalls++;
+          return Response(401, body: 'sign in');
+        },
+      );
+      Future<Response> ask(String version) async => handler(
+        Request(
+          'GET',
+          Uri.parse('http://localhost/api/v1/ping'),
+          headers: {'x-client-version': version},
+        ),
+      );
+
+      final old = await ask('0.1.0');
+      expect(old.statusCode, 426);
+      expect(authCalls, 0);
+
+      final supported = await ask('0.2.0');
+      expect(supported.statusCode, 401);
+      expect(authCalls, 1);
+    },
+  );
 }

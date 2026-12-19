@@ -147,9 +147,7 @@ Handler buildApiHandler({
     publicSiteBaseUrl: publicSiteBaseUrl,
     promotionIntents: promotionIntents,
   );
-  // Before the auth layer, so an app below the minimum learns it must update
-  // whatever it asks for.
-  Handler api = clientVersionMiddleware(syncVersions)(handlers.apiHandler);
+  Handler api = handlers.apiHandler;
 
   if (authMiddleware != null) {
     api = authMiddleware(api);
@@ -157,6 +155,9 @@ Handler buildApiHandler({
   } else {
     _logger.fine('No auth middleware applied to /api/v1 subtree.');
   }
+  // Outside the auth layer, so an app below the minimum learns it must update
+  // even when its credentials have expired and auth would answer 401.
+  api = clientVersionMiddleware(syncVersions)(api);
 
   final app = Router()
     ..get('/robots.txt', robotsTxtHandler)
