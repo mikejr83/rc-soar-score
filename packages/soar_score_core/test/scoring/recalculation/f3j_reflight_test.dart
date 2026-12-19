@@ -22,10 +22,7 @@ FlightEntry fly(
   bool lateLanding = false,
 }) => FlightEntry(
   pilotId: id,
-  components: {
-    'time_flown': time,
-    if (lateLanding) 'late_landing': true,
-  },
+  components: {'time_flown': time, if (lateLanding) 'late_landing': true},
   landingBonus: bonus,
   flightSequence: sequence,
   claimed: claimed,
@@ -403,7 +400,10 @@ void main() {
       final result = run([
         [
           [fly('a', 500, bonus: 50, lateLanding: true), fly('b', 500)],
-          [fly('a', 550, sequence: 2, claimed: true), fly('c', 500, sequence: 2)],
+          [
+            fly('a', 550, sequence: 2, claimed: true),
+            fly('c', 500, sequence: 2),
+          ],
         ],
       ]);
 

@@ -187,11 +187,7 @@ void main() {
     expect(scores(last(long, completedRounds: 1)), [1000]);
     // A 580 s working time rejects it...
     expect(
-      () => last(
-        long,
-        completedRounds: 1,
-        options: {'working_time': 580},
-      ),
+      () => last(long, completedRounds: 1, options: {'working_time': 580}),
       throwsA(isA<ScoringValidationError>()),
     );
     // ...and still accepts a 570 s flight.
@@ -207,13 +203,7 @@ void main() {
       ],
     );
     expect(
-      scores(
-        last(
-          shorter,
-          completedRounds: 1,
-          options: {'working_time': 580},
-        ),
-      ),
+      scores(last(shorter, completedRounds: 1, options: {'working_time': 580})),
       [1000],
     );
   });

@@ -267,10 +267,10 @@ void main() {
 
     test('a late landing keeps the flight points, loses the bonus and '
         'takes the 30 point penalty', () {
-      final result = singleFlight(
-        {'time_flown': 500, 'late_landing': true},
-        landingBonus: 50,
-      );
+      final result = singleFlight({
+        'time_flown': 500,
+        'late_landing': true,
+      }, landingBonus: 50);
       final flight = result.flights.single.flight as F3jFlightResult;
       expect(flight.outcome, FlightOutcome.scored);
       expect(flight.lateLanding, isTrue);
@@ -285,10 +285,10 @@ void main() {
     });
 
     test('the late penalty floors the raw score at zero', () {
-      final result = singleFlight(
-        {'time_flown': 10, 'late_landing': true},
-        landingBonus: 5,
-      );
+      final result = singleFlight({
+        'time_flown': 10,
+        'late_landing': true,
+      }, landingBonus: 5);
       final flight = result.flights.single.flight as F3jFlightResult;
       // 10 flight points less the 30 point penalty is -20, which the rules
       // floor at zero; a lone zero-raw group scores zero with no division.
@@ -298,10 +298,10 @@ void main() {
     });
 
     test('out of bounds is a forced zero with the reason kept', () {
-      final result = singleFlight(
-        {'time_flown': 500, 'out_of_bounds': true},
-        landingBonus: 50,
-      );
+      final result = singleFlight({
+        'time_flown': 500,
+        'out_of_bounds': true,
+      }, landingBonus: 50);
       final flight = result.flights.single.flight as F3jFlightResult;
       expect(flight.outcome, FlightOutcome.zero);
       expect(flight.zeroReasons, [F3jZeroReason.outOfBounds]);

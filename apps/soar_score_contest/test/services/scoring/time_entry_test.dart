@@ -89,10 +89,7 @@ void main() {
     });
 
     test('the cap still applies when a working time is given', () {
-      expect(
-        TimeEntry.parse('1000', workingTimeSeconds: 600).error,
-        isNotNull,
-      );
+      expect(TimeEntry.parse('1000', workingTimeSeconds: 600).error, isNotNull);
     });
   });
 
