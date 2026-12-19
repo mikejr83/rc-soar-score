@@ -6446,6 +6446,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Hay una solicitud de revisión pendiente. Selecciona para decidirla.';
 
   @override
+  String get reviewChipTooltipLocked =>
+      'Hay una solicitud de revisión pendiente sobre una puntuación bloqueada. Selecciona para abrirla. Desbloquea la puntuación para aprobarla.';
+
+  @override
   String get reviewClose => 'Cerrar solicitud';
 
   @override
@@ -6482,7 +6486,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reviewLockedNote =>
-      'Esta puntuación está bloqueada. Desbloquéala para decidir la solicitud.';
+      'Esta puntuación está bloqueada. Para aprobar la solicitud, desbloquea la puntuación desde su menú, apruébala y vuelve a bloquearla. Aún puedes rechazar o cerrar la solicitud.';
 
   @override
   String get reviewMessageHeading => 'Mensaje del solicitante';
@@ -7438,6 +7442,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scoreReviewChip => 'Revisión';
+
+  @override
+  String get scoreReviewChipLocked => 'Revisión · bloqueada';
 
   @override
   String get scoreRoundInProgress => 'Ronda en curso';

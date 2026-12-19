@@ -6037,6 +6037,10 @@
   "@scoreReviewChip": {
     "description": "Indicator chip on a score row whose review request waits for the director. Hidden until review decisions exist."
   },
+  "scoreReviewChipLocked": "Revisión · bloqueada",
+  "@scoreReviewChipLocked": {
+    "description": "Label of the Review chip on a score row that is locked."
+  },
   "scoresBecomeOfficialLabel": "Las puntuaciones se vuelven oficiales",
   "@scoresBecomeOfficialLabel": {
     "description": "Name of the contest setting that chooses when submitted scores become official: the wizard option, its summary line and the Configuration page row."
@@ -14309,6 +14313,10 @@
   "@reviewChipTooltip": {
     "description": "Tooltip of the Review chip on a score row."
   },
+  "reviewChipTooltipLocked": "Hay una solicitud de revisión pendiente sobre una puntuación bloqueada. Selecciona para abrirla. Desbloquea la puntuación para aprobarla.",
+  "@reviewChipTooltipLocked": {
+    "description": "Tooltip of the Review chip on a locked score row."
+  },
   "reviewClose": "Cerrar solicitud",
   "@reviewClose": {
     "description": "Button that closes a review request whose score has changed since."
@@ -14358,9 +14366,9 @@
   "@reviewLoadFailed": {
     "description": "Message when the list of review requests could not be loaded."
   },
-  "reviewLockedNote": "Esta puntuación está bloqueada. Desbloquéala para decidir la solicitud.",
+  "reviewLockedNote": "Esta puntuación está bloqueada. Para aprobar la solicitud, desbloquea la puntuación desde su menú, apruébala y vuelve a bloquearla. Aún puedes rechazar o cerrar la solicitud.",
   "@reviewLockedNote": {
-    "description": "Note in the review dialog when the score is locked."
+    "description": "Note in the review dialog when the score is locked: Approve is off until the director unlocks the score; Reject and Close request still work."
   },
   "reviewMessageHeading": "Mensaje del solicitante",
   "@reviewMessageHeading": {

@@ -6460,6 +6460,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Prüfungsantrag liegt vor. Auswählen, um zu entscheiden.';
 
   @override
+  String get reviewChipTooltipLocked =>
+      'Für eine gesperrte Wertung liegt ein Prüfungsantrag vor. Auswählen, um ihn zu öffnen. Entsperre die Wertung, um ihn zu genehmigen.';
+
+  @override
   String get reviewClose => 'Antrag schließen';
 
   @override
@@ -6496,7 +6500,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reviewLockedNote =>
-      'Diese Wertung ist gesperrt. Entsperre sie, um über den Antrag zu entscheiden.';
+      'Diese Wertung ist gesperrt. Um den Antrag zu genehmigen, entsperre die Wertung über ihr Menü, genehmige sie und sperre sie danach wieder. Den Antrag ablehnen oder schließen kannst du weiterhin.';
 
   @override
   String get reviewMessageHeading => 'Nachricht des Antragstellers';
@@ -7454,6 +7458,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreReviewChip => 'Überprüfung';
+
+  @override
+  String get scoreReviewChipLocked => 'Überprüfung · gesperrt';
 
   @override
   String get scoreRoundInProgress => 'Runde in Bearbeitung';

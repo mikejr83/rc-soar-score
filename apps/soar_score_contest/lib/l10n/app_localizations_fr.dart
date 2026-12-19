@@ -6460,6 +6460,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une demande de révision est en attente. Sélectionnez pour statuer.';
 
   @override
+  String get reviewChipTooltipLocked =>
+      'Une demande de révision est en attente sur un score verrouillé. Sélectionnez pour l\'ouvrir. Déverrouillez le score pour l\'approuver.';
+
+  @override
   String get reviewClose => 'Fermer la demande';
 
   @override
@@ -6495,7 +6499,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reviewLockedNote =>
-      'Ce score est verrouillé. Déverrouillez-le pour statuer sur la demande.';
+      'Ce score est verrouillé. Pour approuver cette demande, déverrouillez le score depuis son menu, approuvez-la, puis verrouillez-le de nouveau. Vous pouvez toujours rejeter ou fermer la demande.';
 
   @override
   String get reviewMessageHeading => 'Message du demandeur';
@@ -7455,6 +7459,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scoreReviewChip => 'Examen';
+
+  @override
+  String get scoreReviewChipLocked => 'Examen · verrouillé';
 
   @override
   String get scoreRoundInProgress => 'Manche en cours';

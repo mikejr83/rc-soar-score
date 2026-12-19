@@ -140,6 +140,14 @@ class _ReviewSectionState extends State<ReviewSection> {
                     l10n.reviewSectionIntro,
                     style: theme.textTheme.bodyMedium,
                   ),
+                if (review.locked && review.available) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    l10n.reviewLockedNote,
+                    key: const ValueKey('review-locked-note'),
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ],
                 const SizedBox(height: 12),
                 if (canRequest)
                   FilledButton.icon(

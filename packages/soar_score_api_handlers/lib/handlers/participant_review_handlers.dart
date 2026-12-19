@@ -27,8 +27,8 @@ final _logger = Logger('ParticipantReviews');
 ///   with the fields), `no_change` (400), `score_changed` (409) and
 ///   `mutation_conflict` (409), or a 409 state error from
 ///   [ParticipantReviewCodes]: `review_requests_disabled`, `review_closed`,
-///   `review_already_open`, `review_not_available`, `score_locked`,
-///   `group_locked`, `round_locked`, `contest_locked`.
+///   `review_already_open`, `review_not_available`, `contest_locked`.
+///   A locked score, group or round does not refuse a request.
 ///
 /// A request changes no score and publishes nothing: it only holds the slot
 /// (`InReview`), so automatic acceptance skips that one score until the
@@ -121,6 +121,7 @@ ParticipantReviewDto _stateDto(ParticipantReviewState state) =>
       components: state.components,
       available: state.available,
       unavailableCode: state.unavailableCode,
+      locked: state.locked,
       review: state.review == null ? null : _reviewDto(state.review!),
     );
 

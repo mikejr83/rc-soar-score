@@ -9298,6 +9298,12 @@ abstract class AppLocalizations {
   /// **'A review request is pending. Select to decide it.'**
   String get reviewChipTooltip;
 
+  /// Tooltip of the Review chip on a locked score row.
+  ///
+  /// In en, this message translates to:
+  /// **'A review request is pending on a locked score. Select to open it. Unlock the score to approve it.'**
+  String get reviewChipTooltipLocked;
+
   /// Button that closes a review request whose score has changed since.
   ///
   /// In en, this message translates to:
@@ -9352,10 +9358,10 @@ abstract class AppLocalizations {
   /// **'The review requests could not be read.'**
   String get reviewLoadFailed;
 
-  /// Note in the review dialog when the score is locked.
+  /// Note in the review dialog when the score is locked: Approve is off until the director unlocks the score; Reject and Close request still work.
   ///
   /// In en, this message translates to:
-  /// **'This score is locked. Unlock it to decide the request.'**
+  /// **'This score is locked. To approve this request, unlock the score from its menu, approve, then lock it again. You can still reject or close the request.'**
   String get reviewLockedNote;
 
   /// Heading above the requester's message in the review dialog.
@@ -10743,6 +10749,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Review'**
   String get scoreReviewChip;
+
+  /// Label of the Review chip on a score row that is locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Review · locked'**
+  String get scoreReviewChipLocked;
 
   /// Context strip chip: some, not all, scores of the round are in.
   ///

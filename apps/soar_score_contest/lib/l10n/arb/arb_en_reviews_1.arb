@@ -131,14 +131,14 @@
       "it": "Il punteggio è cambiato dopo questa richiesta, quindi non può più essere approvata o respinta. Chiudi la richiesta per mantenere il punteggio attuale."
     }
   },
-  "reviewLockedNote": "This score is locked. Unlock it to decide the request.",
+  "reviewLockedNote": "This score is locked. To approve this request, unlock the score from its menu, approve, then lock it again. You can still reject or close the request.",
   "@reviewLockedNote": {
-    "description": "Note in the review dialog when the score is locked.",
+    "description": "Note in the review dialog when the score is locked: Approve is off until the director unlocks the score; Reject and Close request still work.",
     "x-translations": {
-      "de": "Diese Wertung ist gesperrt. Entsperre sie, um über den Antrag zu entscheiden.",
-      "es": "Esta puntuación está bloqueada. Desbloquéala para decidir la solicitud.",
-      "fr": "Ce score est verrouillé. Déverrouillez-le pour statuer sur la demande.",
-      "it": "Questo punteggio è bloccato. Sbloccalo per decidere la richiesta."
+      "de": "Diese Wertung ist gesperrt. Um den Antrag zu genehmigen, entsperre die Wertung über ihr Menü, genehmige sie und sperre sie danach wieder. Den Antrag ablehnen oder schließen kannst du weiterhin.",
+      "es": "Esta puntuación está bloqueada. Para aprobar la solicitud, desbloquea la puntuación desde su menú, apruébala y vuelve a bloquearla. Aún puedes rechazar o cerrar la solicitud.",
+      "fr": "Ce score est verrouillé. Pour approuver cette demande, déverrouillez le score depuis son menu, approuvez-la, puis verrouillez-le de nouveau. Vous pouvez toujours rejeter ou fermer la demande.",
+      "it": "Questo punteggio è bloccato. Per approvare la richiesta, sbloccalo dal suo menu, approva e poi bloccalo di nuovo. Puoi comunque respingere o chiudere la richiesta."
     }
   },
   "reviewRetiredNote": "This pilot has retired. The decision still applies to this flight.",
@@ -319,6 +319,26 @@
       "es": "Hay una solicitud de revisión pendiente. Selecciona para decidirla.",
       "fr": "Une demande de révision est en attente. Sélectionnez pour statuer.",
       "it": "C'è una richiesta di revisione in sospeso. Seleziona per deciderla."
+    }
+  },
+  "reviewChipTooltipLocked": "A review request is pending on a locked score. Select to open it. Unlock the score to approve it.",
+  "@reviewChipTooltipLocked": {
+    "description": "Tooltip of the Review chip on a locked score row.",
+    "x-translations": {
+      "de": "Für eine gesperrte Wertung liegt ein Prüfungsantrag vor. Auswählen, um ihn zu öffnen. Entsperre die Wertung, um ihn zu genehmigen.",
+      "es": "Hay una solicitud de revisión pendiente sobre una puntuación bloqueada. Selecciona para abrirla. Desbloquea la puntuación para aprobarla.",
+      "fr": "Une demande de révision est en attente sur un score verrouillé. Sélectionnez pour l'ouvrir. Déverrouillez le score pour l'approuver.",
+      "it": "C'è una richiesta di revisione in sospeso su un punteggio bloccato. Seleziona per aprirla. Sblocca il punteggio per approvarla."
+    }
+  },
+  "scoreReviewChipLocked": "Review · locked",
+  "@scoreReviewChipLocked": {
+    "description": "Label of the Review chip on a score row that is locked.",
+    "x-translations": {
+      "de": "Überprüfung · gesperrt",
+      "es": "Revisión · bloqueada",
+      "fr": "Examen · verrouillé",
+      "it": "Revisione · bloccato"
     }
   },
   "reviewPublicUpdatePending": "The public update failed and will be retried; public results may lag for a while.",

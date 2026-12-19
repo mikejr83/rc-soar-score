@@ -56,13 +56,24 @@ Future<String> phase5Director(
     });
     await journey.step('A pilot asks the director to review a score', () async {
       firstPilotId = await signInAs(tester, contest, first);
+      // The director locks the score first (#1213): the pilot can still ask,
+      // and the page says the director will see the request.
+      await contest.scoreLock(first, 1, lock: true);
       await openPath(tester, scoreEntryPath(contest.id, firstPilotId, '1'));
       await pumpUntilFound(tester, find.text('Time flown'));
       // The form builds its rows lazily, so the review card below the score
       // exists only once it is scrolled to.
       await _scrollToCard(tester, find.text('Request review'));
+      expect(
+        find.textContaining('This score is locked. You can still ask'),
+        findsOneWidget,
+      );
       await tapVisible(tester, find.text('Request review'));
       await pumpUntilFound(tester, find.text('Request a review'));
+      expect(
+        find.textContaining('This score is locked. You can still ask'),
+        findsOneWidget,
+      );
       // The form starts from the stored 9:00, and sending waits for a change.
       expect(
         tester
@@ -120,6 +131,8 @@ Future<String> phase5Director(
       },
     );
     await journey.step('An official score replaces a submitted one', () async {
+      // The director unlocks the score to enter over it.
+      await contest.scoreLock(first, 1, lock: false);
       await contest.scoreAsDirector(
         first,
         1,

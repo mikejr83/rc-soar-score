@@ -873,6 +873,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get reviewLockedNote =>
+      'This score is locked. You can still ask for a review. The director will see your request and can unlock the score to approve it.';
+
+  @override
   String get reviewRequestAction => 'Request review';
 
   @override

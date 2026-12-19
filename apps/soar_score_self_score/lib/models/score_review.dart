@@ -48,7 +48,8 @@ enum ReviewUnavailable {
   /// The director does not take review requests in this contest.
   disabled,
 
-  /// The score is locked (score, group, round or contest).
+  /// The contest is locked. A locked score, group or round does not stop a
+  /// request.
   locked,
 
   /// The director already decided the score, so it can no longer be reviewed.
@@ -69,6 +70,7 @@ class ScoreReview {
     required this.components,
     required this.available,
     this.unavailable,
+    this.locked = false,
     this.request,
   });
 
@@ -79,6 +81,10 @@ class ScoreReview {
   final Map<String, Object?> components;
   final bool available;
   final ReviewUnavailable? unavailable;
+
+  /// The score, its group or its round is locked. A review can still be
+  /// requested: the director sees it and unlocks the score to approve it.
+  final bool locked;
 
   /// The latest request on the flight, whatever its state.
   final ScoreReviewRequest? request;

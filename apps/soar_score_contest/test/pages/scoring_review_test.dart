@@ -525,21 +525,57 @@ void main() {
     expect(_key('review-supersede'), findsOneWidget);
   });
 
-  testWidgets('a locked score cannot be decided', (tester) async {
+  testWidgets('a locked score cannot be approved, only rejected or closed', (
+    tester,
+  ) async {
     final server = _server();
     server.lockedScores.add(scoringAssignmentId(1, 1));
     await pumpScoringPage(tester, server, round: 1, group: 1);
+    // The chip says the score is locked.
+    expect(find.text(_l10n.scoreReviewChipLocked), findsOneWidget);
+    expect(find.text(_l10n.scoreReviewChip), findsNothing);
     await _openDialog(tester);
 
     expect(_key('review-locked-note'), findsOneWidget);
+    expect(find.text(_l10n.reviewLockedNote), findsOneWidget);
     expect(
       tester.widget<FilledButton>(_key('review-approve')).onPressed,
       isNull,
     );
     expect(
       tester.widget<OutlinedButton>(_key('review-reject')).onPressed,
-      isNull,
+      isNotNull,
     );
+  });
+
+  testWidgets('a locked score can still be rejected', (tester) async {
+    final server = _server();
+    server.lockedScores.add(scoringAssignmentId(1, 1));
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    await tester.tap(_key('review-reject'));
+    await tester.pumpAndSettle();
+
+    expect(server.reviewDecisions.single['decision'], 'reject');
+    expect(_key('review-dialog'), findsNothing);
+  });
+
+  testWidgets('a locked score can still have its request closed', (
+    tester,
+  ) async {
+    final server = _server(review: _review(1, stale: true));
+    server.lockedScores.add(scoringAssignmentId(1, 1));
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _openDialog(tester);
+
+    expect(
+      tester.widget<FilledButton>(_key('review-supersede')).onPressed,
+      isNotNull,
+    );
+    await tester.tap(_key('review-supersede'));
+    await tester.pumpAndSettle();
+    expect(server.reviewDecisions.single['decision'], 'supersede');
   });
 
   testWidgets('a refusal is shown and the dialog stays open', (tester) async {

@@ -5983,6 +5983,10 @@
   "@reviewChipTooltip": {
     "description": "Tooltip of the Review chip on a score row."
   },
+  "reviewChipTooltipLocked": "Une demande de révision est en attente sur un score verrouillé. Sélectionnez pour l'ouvrir. Déverrouillez le score pour l'approuver.",
+  "@reviewChipTooltipLocked": {
+    "description": "Tooltip of the Review chip on a locked score row."
+  },
   "reviewClose": "Fermer la demande",
   "@reviewClose": {
     "description": "Button that closes a review request whose score has changed since."
@@ -6032,9 +6036,9 @@
   "@reviewLoadFailed": {
     "description": "Message when the list of review requests could not be loaded."
   },
-  "reviewLockedNote": "Ce score est verrouillé. Déverrouillez-le pour statuer sur la demande.",
+  "reviewLockedNote": "Ce score est verrouillé. Pour approuver cette demande, déverrouillez le score depuis son menu, approuvez-la, puis verrouillez-le de nouveau. Vous pouvez toujours rejeter ou fermer la demande.",
   "@reviewLockedNote": {
-    "description": "Note in the review dialog when the score is locked."
+    "description": "Note in the review dialog when the score is locked: Approve is off until the director unlocks the score; Reject and Close request still work."
   },
   "reviewMessageHeading": "Message du demandeur",
   "@reviewMessageHeading": {
@@ -10070,6 +10074,10 @@
   "scoreRevert": "Annuler",
   "@scoreReviewChip": {
     "description": "Indicator chip on a score row whose review request waits for the director. Hidden until review decisions exist."
+  },
+  "scoreReviewChipLocked": "Examen · verrouillé",
+  "@scoreReviewChipLocked": {
+    "description": "Label of the Review chip on a score row that is locked."
   },
   "scoreReviewChip": "Examen",
   "scoreRoundInProgress": "Manche en cours",

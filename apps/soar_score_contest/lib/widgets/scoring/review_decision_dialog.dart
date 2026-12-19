@@ -28,7 +28,8 @@ const reviewMessageLimit = 500;
 /// Opens the dialog in which the director decides [review]: the score now
 /// beside the proposed one, the requester's message, and Approve / Reject with
 /// a message back. A request whose score moved since can only be closed.
-/// A locked score cannot be decided until it is unlocked.
+/// On a locked score Approve is off until the director unlocks it; Reject and
+/// Close request change no score and keep working.
 ///
 /// The dialog sends the decision itself through [controller], so a refusal is
 /// shown in it and the director can try again. It returns once the decision
@@ -221,7 +222,8 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
             landings: widget.landings,
           );
     final message = review.message?.trim();
-    final canDecide = !_busy && !widget.locked;
+    final canDecide = !_busy;
+    final canApprove = canDecide && !widget.locked;
     // The decision is out while busy: closing then would skip the refresh
     // that follows it, whatever the service decides.
     return AlertDialog(
@@ -295,7 +297,6 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
                 Text(
                   words.reviewLockedNote,
                   key: const ValueKey('review-locked-note'),
-                  style: TextStyle(color: theme.colorScheme.error),
                 ),
               ],
               if (widget.retired) ...[
@@ -386,7 +387,7 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
             message: words.reviewApproveTooltip,
             child: FilledButton(
               key: const ValueKey('review-approve'),
-              onPressed: canDecide
+              onPressed: canApprove
                   ? () => _decide(ReviewDecisionOutcome.approve)
                   : null,
               child: Text(words.reviewApprove),

@@ -6037,6 +6037,10 @@
   "@scoreReviewChip": {
     "description": "Indicator chip on a score row whose review request waits for the director. Hidden until review decisions exist."
   },
+  "scoreReviewChipLocked": "Überprüfung · gesperrt",
+  "@scoreReviewChipLocked": {
+    "description": "Label of the Review chip on a score row that is locked."
+  },
   "scoresBecomeOfficialLabel": "Punkte werden offiziell",
   "@scoresBecomeOfficialLabel": {
     "description": "Name of the contest setting that chooses when submitted scores become official: the wizard option, its summary line and the Configuration page row."
@@ -14309,6 +14313,10 @@
   "@reviewChipTooltip": {
     "description": "Tooltip of the Review chip on a score row."
   },
+  "reviewChipTooltipLocked": "Für eine gesperrte Wertung liegt ein Prüfungsantrag vor. Auswählen, um ihn zu öffnen. Entsperre die Wertung, um ihn zu genehmigen.",
+  "@reviewChipTooltipLocked": {
+    "description": "Tooltip of the Review chip on a locked score row."
+  },
   "reviewClose": "Antrag schließen",
   "@reviewClose": {
     "description": "Button that closes a review request whose score has changed since."
@@ -14358,9 +14366,9 @@
   "@reviewLoadFailed": {
     "description": "Message when the list of review requests could not be loaded."
   },
-  "reviewLockedNote": "Diese Wertung ist gesperrt. Entsperre sie, um über den Antrag zu entscheiden.",
+  "reviewLockedNote": "Diese Wertung ist gesperrt. Um den Antrag zu genehmigen, entsperre die Wertung über ihr Menü, genehmige sie und sperre sie danach wieder. Den Antrag ablehnen oder schließen kannst du weiterhin.",
   "@reviewLockedNote": {
-    "description": "Note in the review dialog when the score is locked."
+    "description": "Note in the review dialog when the score is locked: Approve is off until the director unlocks the score; Reject and Close request still work."
   },
   "reviewMessageHeading": "Nachricht des Antragstellers",
   "@reviewMessageHeading": {

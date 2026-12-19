@@ -26,6 +26,31 @@ void _tests(Backend backend) {
     for (final c in await repository.contestRepository.getAll()) c.name: c,
   };
 
+  test(
+    'saves one contest configuration per discipline for the director',
+    () async {
+      await seeder.seed();
+
+      final presets = await repository.contestConfigurationPresetRepository
+          .listForOwner(owner);
+      expect(presets, isNotEmpty);
+      expect(
+        presets.map((p) => p.disciplineProfileId).toSet().length,
+        presets.length,
+        reason: 'one preset per discipline',
+      );
+      expect(presets.map((p) => p.name), contains('Club F5J'));
+      // Loading the demo again leaves them alone.
+      expect(await seeder.seed(), 0);
+      expect(
+        await repository.contestConfigurationPresetRepository.listForOwner(
+          owner,
+        ),
+        hasLength(presets.length),
+      );
+    },
+  );
+
   test('builds a contest in every lifecycle state', () async {
     expect(await seeder.seed(), 10);
 

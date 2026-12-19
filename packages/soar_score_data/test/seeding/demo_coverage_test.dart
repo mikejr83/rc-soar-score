@@ -13,39 +13,39 @@ void main() {
   /// Repositories the demo does not fill, with why, and the issue that
   /// brings them in.
   const exempt = <String, String>{
-    'publicationPublisher': 'backend-only; needs a server demo (#291)',
-    'publicationIdentityRepository': 'backend-only; needs a server demo (#291)',
+    'publicationPublisher': 'backend-only; needs a server demo (#291, #592)',
+    'publicationIdentityRepository':
+        'backend-only; needs a server demo (#291, #592)',
     'publicationProjectionRepository':
-        'backend-only; needs a server demo (#291)',
+        'backend-only; needs a server demo (#291, #592)',
     'publicationParticipantRepository':
-        'backend-only; needs a server demo (#291)',
-    'delistRequestRepository': 'backend-only; needs a server demo (#291)',
+        'backend-only; needs a server demo (#291, #592)',
+    'delistRequestRepository': 'backend-only; needs a server demo (#291, #592)',
     'publicationPendingRepository':
         'backend-only operational marker of a failed public update (#1187)',
-    'installationRepository': 'backend-only; needs a server demo (#305)',
+    'installationRepository': 'backend-only; needs a server demo (#305, #592)',
     'installationActivationRepository':
-        'backend-only; needs a server demo (#305)',
-    'syncCursorRepository': 'backend-only; needs a server demo (#305)',
+        'backend-only; needs a server demo (#305, #592)',
+    'syncCursorRepository': 'backend-only; needs a server demo (#305, #592)',
     'promotionIntentRepository':
         'an outbox of a syncing contest; the demo never syncs (#305)',
-    'contestConfigurationPresetRepository':
-        'not used by a screen yet; needs demo data (#288)',
-    'accountRepository': 'backend-only; needs a server demo (#305)',
-    'accountAliasRepository': 'backend-only; needs a server demo (#305)',
-    'accountIdentityRepository': 'backend-only; needs a server demo (#305)',
+    'accountRepository': 'backend-only; needs a server demo (#305, #592)',
+    'accountAliasRepository': 'backend-only; needs a server demo (#305, #592)',
+    'accountIdentityRepository':
+        'backend-only; needs a server demo (#305, #592)',
     'accountPublicProfileRepository':
-        'backend-only; needs a server demo (#305)',
+        'backend-only; needs a server demo (#305, #592)',
     'participantAccountLinkRepository':
-        'backend-only; needs a server demo (#305)',
+        'backend-only; needs a server demo (#305, #592)',
     'participantDirectoryEntryRepository':
-        'backend-only; needs a server demo (#305)',
+        'backend-only; needs a server demo (#305, #592)',
     'contestImportRepository':
         'written only by the GliderScore import (#746); the demo is hand-made',
     'pilotImportLinkRepository':
         'written by GliderScore imports; demo is hand-made (#885)',
     'importProvenanceRepository':
         'written only by the GliderScore import (#746); the demo is hand-made',
-    'invitationRepository': 'backend-only; needs a server demo (#305)',
+    'invitationRepository': 'backend-only; needs a server demo (#305, #592)',
   };
 
   /// Repositories the demo fills through a service rather than by name.
