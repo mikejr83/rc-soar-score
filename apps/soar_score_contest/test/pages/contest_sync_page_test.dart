@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
@@ -241,6 +243,76 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(l10n.syncRefusedReplaced), findsOneWidget);
     expect(find.byKey(const ValueKey('refused-dismiss-all')), findsNothing);
+  });
+
+  testWidgets('reloads the list when one refusal replaces another', (
+    tester,
+  ) async {
+    RefusedChange change(Id id) => RefusedChange(
+      mutationId: id,
+      entityType: 'OfficialScore',
+      entityId: Id.create(),
+      madeAt: DateTime.utc(2026, 10, 13, 17),
+      reasonCode: 'locked',
+    );
+    final a = Id.create();
+    final b = Id.create();
+    final sync = FakeAppSync(
+      state: _state(
+        SyncScopeSummary(
+          rejectedChanges: 1,
+          lastSyncedAt: DateTime.utc(2026, 10, 13, 18),
+        ),
+      ),
+    )..refused = [change(a)];
+    await _pump(tester, sync);
+    expect(find.byKey(ValueKey('refused-dismiss-${a.value}')), findsOneWidget);
+
+    // One push accepted a correction for A and refused B: same counts.
+    sync.refused = [change(b)];
+    sync.state = _state(
+      SyncScopeSummary(
+        rejectedChanges: 1,
+        lastSyncedAt: DateTime.utc(2026, 10, 13, 19),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(ValueKey('refused-dismiss-${a.value}')), findsNothing);
+    expect(find.byKey(ValueKey('refused-dismiss-${b.value}')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('refused-dismiss-all')));
+    await tester.pumpAndSettle();
+    expect(sync.dismissed, [
+      {b},
+    ]);
+  });
+
+  testWidgets('a dismissal that finishes after leaving the page is harmless', (
+    tester,
+  ) async {
+    final id = Id.create();
+    final gate = Completer<void>();
+    final sync =
+        FakeAppSync(state: _state(const SyncScopeSummary(rejectedChanges: 1)))
+          ..dismissGate = gate.future
+          ..refused = [
+            RefusedChange(
+              mutationId: id,
+              entityType: 'OfficialScore',
+              entityId: Id.create(),
+              madeAt: DateTime.utc(2026, 10, 13, 17),
+              reasonCode: 'locked',
+            ),
+          ];
+    await _pump(tester, sync);
+
+    await tester.tap(find.byKey(ValueKey('refused-dismiss-${id.value}')));
+    await tester.pump();
+    await tester.pumpWidget(const SizedBox());
+    gate.complete();
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('a refused discard shows the service reason', (tester) async {

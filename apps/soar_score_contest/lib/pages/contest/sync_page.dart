@@ -11,12 +11,26 @@ import '../../services/sync/app_sync.dart';
 import '../../services/sync/conflict_answer.dart';
 import '../../services/sync/open_conflict.dart';
 import '../../services/sync/refused_change.dart';
+import '../../services/sync/sync_scope_summary.dart';
 import '../../widgets/app_version_label.dart';
 import '../../widgets/sync/conflict_resolve_dialog.dart';
 import '../../widgets/sync/conflicts_card.dart';
 import '../../widgets/sync/refused_changes_card.dart';
 import '../../widgets/sync/sync_details_card.dart';
 import '../../widgets/sync/sync_summary_builder.dart';
+
+/// Changes whenever the list of refused changes may have changed. The counts
+/// alone are not enough: one sync can accept a correction for one change and
+/// refuse another in the same category, leaving every count as it was. Each
+/// sync that finished moves [SyncScopeSummary.lastSyncedAt], and a local
+/// change or an accepted push moves the pending count or the data revision.
+Object _refusedVersion(SyncScopeSummary? summary) => Object.hash(
+  summary?.rejectedChanges ?? 0,
+  summary?.refusedFinal ?? 0,
+  summary?.pendingChanges ?? 0,
+  summary?.lastSyncedAt,
+  summary?.dataRevision ?? 0,
+);
 
 /// The sync details of one contest: what is waiting, what was refused, why a
 /// sync failed, and a button to sync now.
@@ -56,11 +70,7 @@ class ContestSyncPage extends StatelessWidget {
               _Refused(
                 sync: sync,
                 scope: scope,
-                // A new count means the list changed.
-                version: Object.hash(
-                  summary?.rejectedChanges ?? 0,
-                  summary?.refusedFinal ?? 0,
-                ),
+                version: _refusedVersion(summary),
               ),
               const SizedBox(height: 16),
               const Align(
@@ -123,10 +133,7 @@ class AccountSyncPage extends StatelessWidget {
                   _Refused(
                     sync: sync,
                     scope: scope,
-                    version: Object.hash(
-                      summary?.rejectedChanges ?? 0,
-                      summary?.refusedFinal ?? 0,
-                    ),
+                    version: _refusedVersion(summary),
                   ),
                 ],
               ),
@@ -173,6 +180,8 @@ class _RefusedState extends State<_Refused> {
 
   Future<void> _dismiss(Set<Id> ids) async {
     await widget.sync.dismissRefusals(widget.scope, ids);
+    // The dismissal may have waited behind a sync, and the page may be gone.
+    if (!mounted) return;
     await _load();
   }
 

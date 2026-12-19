@@ -73,9 +73,14 @@ class FakeAppSync implements AppSync {
   /// The mutation ids [dismissRefusals] was asked to dismiss, in order.
   final dismissed = <Set<Id>>[];
 
+  /// When set, [dismissRefusals] waits for it, like a dismissal queued
+  /// behind a running sync.
+  Future<void>? dismissGate;
+
   @override
   Future<void> dismissRefusals(SyncScopeKey scope, Set<Id> mutationIds) async {
     dismissed.add(mutationIds);
+    await dismissGate;
     refused = [
       for (final change in refused)
         mutationIds.contains(change.mutationId)
