@@ -320,10 +320,15 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
   });
 
   /// Version 6 to 7 (dismissed sync refusals, #499): adds
-  /// `mutation_records.acknowledged_at`, null for every existing record. One
-  /// transaction; idempotent.
+  /// `mutation_records.acknowledged_at`, null for every existing record, and
+  /// the partial index `mutation_records_entity_accepted` that the refusal
+  /// status query probes. One transaction; idempotent.
   Future<void> _upgradeVersion6To7() => transaction(() async {
     final sqlite = executor.dialect == SqlDialect.sqlite;
+    final table = sqlite
+        ? "SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'mutation_records'"
+        : "SELECT 1 AS x FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'mutation_records'";
+    if ((await customSelect(table).get()).isEmpty) return;
     final has = sqlite
         ? await customSelect(
             "SELECT 1 AS x FROM pragma_table_info('mutation_records') WHERE name = 'acknowledged_at'",
@@ -331,14 +336,16 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
         : await customSelect(
             "SELECT 1 AS x FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'mutation_records' AND column_name = 'acknowledged_at'",
           ).get();
-    if (has.isNotEmpty) return;
-    final table = sqlite
-        ? "SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'mutation_records'"
-        : "SELECT 1 AS x FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = 'mutation_records'";
-    if ((await customSelect(table).get()).isEmpty) return;
-    await customStatement(
-      'ALTER TABLE mutation_records ADD COLUMN acknowledged_at TEXT NULL',
-    );
+    if (has.isEmpty) {
+      await customStatement(
+        'ALTER TABLE mutation_records ADD COLUMN acknowledged_at TEXT NULL',
+      );
+    }
+    for (final sql in customIndexes['mutation_records']!) {
+      if (sql.contains('mutation_records_entity_accepted')) {
+        await customStatement(sql);
+      }
+    }
   });
 
   /// Version 2 to 3 (participant accounts, #545): `accounts.profile_refreshed_at`

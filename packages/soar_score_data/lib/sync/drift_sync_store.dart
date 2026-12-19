@@ -52,7 +52,9 @@ class DriftSyncStore implements core.SyncStore {
 
   // A rejected mutation is moot once a later accepted change to the same
   // entity exists: the refusal can no longer matter.
-  static const _supersededBy =
+  /// The SQL condition of [refusals]' superseded probe; public so a test can
+  /// read its query plan.
+  static const supersededBySql =
       'EXISTS (SELECT 1 FROM mutation_records n '
       'WHERE n.entity_type = mutation_records.entity_type '
       'AND n.entity_id = mutation_records.entity_id '
@@ -72,7 +74,9 @@ class DriftSyncStore implements core.SyncStore {
     );
     final moot = {
       for (final row in await _mutations.where(
-        "outcome = 'Rejected' AND $column = ? AND $_supersededBy",
+        // A dismissed refusal needs no answer, so it is not probed.
+        "outcome = 'Rejected' AND $column = ? AND acknowledged_at IS NULL "
+        'AND $supersededBySql',
         [Variable<String>(id)],
       ))
         row['id']! as String,

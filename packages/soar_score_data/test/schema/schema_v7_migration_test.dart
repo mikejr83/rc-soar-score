@@ -65,6 +65,13 @@ Future<Set<String>> _columns(GeneratedDatabase db) async {
   };
 }
 
+Future<bool> _hasAcceptedIndex(GeneratedDatabase db) async {
+  final sql = db.executor.dialect == SqlDialect.sqlite
+      ? "SELECT name AS n FROM sqlite_master WHERE type = 'index' AND name = 'mutation_records_entity_accepted'"
+      : "SELECT indexname AS n FROM pg_indexes WHERE schemaname = current_schema() AND indexname = 'mutation_records_entity_accepted'";
+  return (await db.customSelect(sql).get()).isNotEmpty;
+}
+
 const _insert =
     'INSERT INTO mutation_records (id, contest_id, entity_type, entity_id, '
     'client_mutation_id, authority, client_time, payload, outcome, '
@@ -203,6 +210,7 @@ void main() {
               await upgraded.doWhenOpened((_) {});
               if (hasTable) {
                 expect(await _columns(upgraded), contains('acknowledged_at'));
+                expect(await _hasAcceptedIndex(upgraded), isTrue);
                 if (!keepsRow) {
                   await upgraded.close();
                   current = null;

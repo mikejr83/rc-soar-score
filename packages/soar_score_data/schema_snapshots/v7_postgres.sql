@@ -67,6 +67,7 @@ CREATE INDEX IF NOT EXISTS participant_directory_entries_fai_number ON participa
 CREATE INDEX IF NOT EXISTS participant_directory_entries_national_org_id ON participant_directory_entries (national_org_id);
 CREATE INDEX IF NOT EXISTS audit_events_actor ON audit_events (actor_id);
 CREATE INDEX IF NOT EXISTS mutation_records_actor ON mutation_records (actor_id);
+CREATE INDEX IF NOT EXISTS mutation_records_entity_accepted ON mutation_records (entity_type, entity_id, client_time, id) WHERE outcome = 'Accepted';
 CREATE UNIQUE INDEX matrix_revisions_one_finalized_successor ON matrix_revisions (contest_id, COALESCE(previous_revision_id, '')) WHERE finalized_at IS NOT NULL;
 CREATE UNIQUE INDEX rounds_live_ordinal ON rounds (contest_id, ordinal) WHERE superseded_by_round_id IS NULL AND status <> 'Cancelled';
 CREATE INDEX IF NOT EXISTS rounds_contest ON rounds (contest_id);
