@@ -123,16 +123,22 @@ class SyncEngine {
   /// Dismisses the refusals [mutationIds] in [scope] and updates the scope's
   /// counts. The mutations themselves stay in the store.
   ///
-  /// The store is written at once, not behind a running sync: a dismissal
+  /// The store write starts at once, not behind a running sync: a dismissal
   /// touches only rejected records, and a store that binds writes to the
   /// session (the native app) must see the session of the request, not one
-  /// that has changed while a sync ran. Only the refresh waits its turn.
-  Future<void> acknowledgeRefusals(
-    SyncScopeKey scope,
-    Set<Id> mutationIds,
-  ) async {
-    await _store.acknowledgeRefusals(scope, mutationIds, at: _config.now());
+  /// that has changed while a sync ran. The whole operation (the write and
+  /// the refresh that follows it) is registered for [dispose] before the
+  /// first await, so shutdown never closes the store under it.
+  Future<void> acknowledgeRefusals(SyncScopeKey scope, Set<Id> mutationIds) {
+    final written = _store.acknowledgeRefusals(
+      scope,
+      mutationIds,
+      at: _config.now(),
+    );
+    // Its failure is reported through the returned future, below.
+    written.then<void>((_) {}, onError: (_) {});
     final result = _tail.then((_) async {
+      await written;
       await _refresh(
         scope,
         failure: _state.scopes[scope]?.failure,

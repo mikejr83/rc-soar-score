@@ -28,6 +28,9 @@ class FakeSyncStore implements SyncStore {
       if (m.outcome == MutationOutcome.rejected) m,
   ];
 
+  /// When set, [acknowledgeRefusals] waits for it.
+  Future<void>? acknowledgeGate;
+
   /// When each refusal was dismissed.
   final acknowledged = <Id, DateTime>{};
 
@@ -44,6 +47,7 @@ class FakeSyncStore implements SyncStore {
     Set<Id> mutationIds, {
     required DateTime at,
   }) async {
+    await acknowledgeGate;
     for (final id in mutationIds) {
       acknowledged.putIfAbsent(id, () => at);
     }
