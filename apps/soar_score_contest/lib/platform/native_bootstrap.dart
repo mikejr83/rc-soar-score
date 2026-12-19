@@ -290,7 +290,12 @@ class NativeBootstrap extends AppBootstrap {
     final acting = ActingAccount(server, epoch);
     // Every request to the hosted service names this release, so the service
     // can tell an app that must update (`426 client_too_old`).
-    final clientVersion = await readClientVersion();
+    // None for a local development API, or the version the developer asks to
+    // act as (SOAR_SCORE_ACT_AS_VERSION); see resolveClientVersion.
+    final clientVersion = await resolveClientVersion(
+      baseUrl: baseUrl,
+      environment: Platform.environment[actAsVersionVariable],
+    );
     final remote = ApiClient(
       baseUrl: baseUrl,
       tokenProvider: epoch.boundToken(auth.accessToken),
