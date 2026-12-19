@@ -137,15 +137,13 @@ class ProfileBoundChangeApplier implements core.ReplicatedChangeApplier {
 
 /// A [core.SyncStore] whose writes are pinned; reads are not.
 class ProfileBoundSyncStore implements core.SyncStore {
-  ProfileBoundSyncStore(
-    this._inner,
-    this._binding, {
-    Future<core.Id?> Function(core.SyncScopeKey scope)? ownerOf,
-  }) : _ownerOf = ownerOf;
+  ProfileBoundSyncStore(this._inner, this._binding, {this.ownerOf});
 
   final core.SyncStore _inner;
   final SyncProfileBinding _binding;
-  final Future<core.Id?> Function(core.SyncScopeKey scope)? _ownerOf;
+
+  /// Tells whose data a contest scope holds, for pinning a dismissal.
+  final Future<core.Id?> Function(core.SyncScopeKey scope)? ownerOf;
 
   @override
   Future<List<core.MutationRecord>> pendingMutations(core.SyncScopeKey scope) =>
@@ -173,7 +171,7 @@ class ProfileBoundSyncStore implements core.SyncStore {
     final generation = _binding.generation;
     final owner = switch (scope) {
       core.DirectorScopeKey(:final ownerAccountId) => ownerAccountId,
-      _ => await _ownerOf?.call(scope),
+      _ => await ownerOf?.call(scope),
     };
     final pin = _binding.pinNow(generation: generation, owner: owner);
     return _binding.writeUnder(
