@@ -41,7 +41,12 @@ void main() {
   });
 
   test('a saved row reads back as the same text and is not dirty', () {
-    final d = _draft({'time_flown': 390.4, 'launch_height': 180});
+    // The saved precision is one the contest allows: a 0-decimal contest
+    // never stored 390.4, the server validates with the same option.
+    final d = ScoreRowDraft(
+      settings: const ScoreEntrySettings(timeDecimals: 1),
+      saved: {'time_flown': 390.4, 'launch_height': 180},
+    );
     expect(d.timeText, '6:30.4');
     expect(d.heightText, '180');
     expect(d.isDirty, isFalse);
@@ -302,6 +307,37 @@ void main() {
             .timeDecimals,
         0,
       );
+    });
+
+    test('the working-time disciplines also check the contest decimals', () {
+      final f3j = ScoreRowDraft(
+        settings: const ScoreEntrySettings(
+          disciplineType: DisciplineType.f3j,
+          timeDecimals: 1,
+        ),
+      )..setTime('630.444');
+      expect(f3j.time.error, contains('at most 1 decimal places'));
+      expect(f3j.problems.map((p) => p.field), contains('time_flown'));
+      final allowed = ScoreRowDraft(
+        settings: const ScoreEntrySettings(
+          disciplineType: DisciplineType.f3j,
+          timeDecimals: 1,
+        ),
+      )..setTime('630.4');
+      expect(allowed.time.seconds, 390.4);
+      expect(allowed.problems, isEmpty);
+      // The default F5J setting allows no decimals.
+      final strict = ScoreRowDraft(settings: const ScoreEntrySettings())
+        ..setTime('630.4');
+      expect(strict.problems.map((p) => p.field), contains('time_flown'));
+      // The working-time cap still refuses a whole time above it.
+      final capped = ScoreRowDraft(
+        settings: const ScoreEntrySettings(
+          disciplineType: DisciplineType.f3j,
+          timeDecimals: 1,
+        ),
+      )..setTime('1000');
+      expect(capped.time.error, contains('longest possible time'));
     });
   });
 

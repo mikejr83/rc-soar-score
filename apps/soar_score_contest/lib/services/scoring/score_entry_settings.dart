@@ -39,8 +39,8 @@ class ScoreEntrySettings extends Equatable {
   final String motorRestartMode;
 
   /// The most decimal places a typed time may have, from the contest's
-  /// `fractional_seconds` option. Only the target-time disciplines check it;
-  /// the working-time disciplines cap the time instead.
+  /// `fractional_seconds` option. Every discipline checks it; the working-time
+  /// disciplines cap the time at the working time on top of that.
   final int timeDecimals;
 
   /// The discipline the score fields follow.

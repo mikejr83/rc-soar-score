@@ -205,6 +205,45 @@ Future<void> _runJourney(Journey journey) async {
     );
 
     await journey.step(
+      'A time with too many decimals is refused',
+      () => inContest(() async {
+        await openRoundGroup(tester, 1, 1);
+        final row = await _row(tester, _winningPilot);
+        final id = row.id.value;
+        // Opening the row shows its entry form.
+        await tapVisible(tester, _key('score-row-$id'));
+        await pumpUntilFound(tester, fieldWithKey('score-time-$id'));
+        // The F3J contest counts one decimal place: 630.444 has three, so
+        // the field refuses it, keeps the typed value, and the row cannot be
+        // saved until the value is corrected or reverted.
+        await enterIn(tester, fieldWithKey('score-time-$id'), '630.444');
+        expect(find.text('Out of range'), findsOneWidget);
+        expect(
+          find.textContaining('Time allows at most 1 decimal places'),
+          findsOneWidget,
+        );
+        expect(
+          tester
+              .widget<TextField>(fieldWithKey('score-time-$id'))
+              .controller!
+              .text,
+          '630.444',
+        );
+        expect(
+          tester.widget<FilledButton>(_key('score-save-$id')).onPressed,
+          isNull,
+        );
+        // Revert clears the refused value, so the row is clean when the
+        // step ends.
+        await tapVisible(tester, _key('score-revert-$id'));
+        await pumpUntilGone(
+          tester,
+          find.textContaining('Time allows at most 1 decimal places'),
+        );
+      }),
+    );
+
+    await journey.step(
       'Enter the three flights',
       () => inContest(() async {
         await openRoundGroup(tester, 1, 1);

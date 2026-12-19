@@ -197,7 +197,13 @@ void main() {
   testWidgets('the time field shows what it parsed and rejects 6:75', (
     tester,
   ) async {
-    await pumpScoringPage(tester, ScoringServer(), round: 1, group: 1);
+    // The contest allows one decimal place, so the typed 630.4 is legal.
+    await pumpScoringPage(
+      tester,
+      ScoringServer(discipline: {'fractional_seconds': 1}),
+      round: 1,
+      group: 1,
+    );
     await _activate(tester, 1, 1);
     await tester.enterText(_time(1, 1), '630.4');
     await tester.pump();
@@ -225,6 +231,27 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  testWidgets('an over-precise time is refused under the contest decimals', (
+    tester,
+  ) async {
+    final server = ScoringServer(
+      disciplineProfileId: SystemDisciplineProfiles.f3jId,
+      discipline: {'fractional_seconds': 1},
+    );
+    await pumpScoringPage(tester, server, round: 1, group: 1);
+    await _activate(tester, 1, 1);
+    await tester.enterText(_time(1, 1), '630.444');
+    await tester.pump();
+    expect(find.byKey(const ValueKey('score-time-error')), findsOneWidget);
+    expect(
+      find.textContaining('Time allows at most 1 decimal places'),
+      findsOneWidget,
+    );
+    // The refused value stays in the field and the row cannot be saved.
+    expect(tester.widget<TextField>(_time(1, 1)).controller!.text, '630.444');
+    expect(tester.widget<FilledButton>(_save(1, 1)).onPressed, isNull);
   });
 
   testWidgets('saves one row with the typed components', (tester) async {
@@ -948,7 +975,12 @@ void main() {
     testWidgets('the time reads as m:ss once the field is left', (
       tester,
     ) async {
-      await pumpScoringPage(tester, ScoringServer(), round: 1, group: 1);
+      await pumpScoringPage(
+        tester,
+        ScoringServer(discipline: {'fractional_seconds': 1}),
+        round: 1,
+        group: 1,
+      );
       await tester.tap(_row(1, 1));
       await tester.pumpAndSettle();
       await tester.tap(_time(1, 1));

@@ -156,12 +156,14 @@ class ScoreRowDraft extends ChangeNotifier {
 
   // Parsed values.
 
-  /// The typed time. F5J and F3J cap it at the working time; ALES and Thermal
-  /// cap nothing and check the decimal places the contest allows instead.
+  /// The typed time. Every discipline checks the decimal places the contest
+  /// allows; F5J and F3J cap the time at the working time as well, ALES and
+  /// Thermal cap nothing.
   TimeEntry get time => settings.capsWorkingTime
       ? TimeEntry.parse(
           timeText,
           workingTimeSeconds: settings.workingTimeSeconds,
+          timeDecimals: settings.timeDecimals,
         )
       : TimeEntry.parse(timeText, timeDecimals: settings.timeDecimals);
 
