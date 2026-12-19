@@ -195,11 +195,13 @@ jobs:
           path: msix-out/*.msix
           if-no-files-found: error
 
-  # Uploads the Store package to Partner Center as a draft submission (#225).
-  # Only full releases: a release ticked as Pre-release (alpha, beta, rc) stays
-  # on the zip. The draft is not committed, so nothing reaches users until it
-  # is submitted in Partner Center. The credentials and the product ID are in
-  # the Production environment (docs/releasing.md).
+  # Uploads the Store package to Partner Center and submits it for
+  # certification (#225). Only full releases: a release ticked as Pre-release
+  # (alpha, beta, rc) stays on the zip. The submission is committed because
+  # Partner Center only attaches the package on commit. Publishing the app
+  # after certification is set on the submission copied from the last one. The
+  # credentials and the product ID are in the Production environment
+  # (docs/releasing.md).
   store-draft:
     name: Upload Store draft
     needs: windows-zip
@@ -211,10 +213,15 @@ jobs:
     concurrency:
       group: store-draft
     # Listing and downloading the artifact needs actions: read, and declaring
-    # permissions resets every other scope to none. This job checks out nothing.
+    # permissions resets every other scope to none. The checkout is scripts only.
     permissions:
       actions: read
+      contents: read
     steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+
       - name: Download the Store package
         uses: actions/download-artifact@v8
         with:
@@ -227,6 +234,9 @@ jobs:
       - name: Upload the package as a draft submission
         shell: pwsh
         env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           STORE_TENANT_ID: ${{ vars.AZURE_AD_TENANT_ID }}
           STORE_SELLER_ID: ${{ vars.SELLER_ID }}
           STORE_CLIENT_ID: ${{ vars.AZURE_AD_APPLICATION_CLIENT_ID }}
@@ -242,17 +252,39 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'msstore reconfigure failed' }
           $msix = (Get-ChildItem msix-out -Filter *.msix | Select-Object -First 1).FullName
           if (-not $msix) { throw 'The Store package was not downloaded' }
+          # --noCommit only stages the zip in blob storage: Partner Center
+          # attaches the package to the submission when it is committed, so the
+          # commit below is what makes it appear (see docs/releasing.md).
           msstore publish $msix --appId $env:STORE_PRODUCT_ID --noCommit
           if ($LASTEXITCODE -ne 0) { throw 'msstore publish failed' }
 
-          # msstore says "uploaded" even when the draft did not take the package
-          # (v0.2.0, v0.2.1). Read the draft back and fail unless it lists it.
-          $name = [System.IO.Path]::GetFileName($msix)
-          $draft = (msstore submission get $env:STORE_PRODUCT_ID | Out-String)
+          # "What's new": a short paragraph written like the release notes.
+          # `submission update` replaces the whole submission, so read the draft
+          # back, change only the notes, and send all of it again.
+          $tag = if ('${{ github.event_name }}' -eq 'release') { '${{ github.event.release.tag_name }}' } else { 'v${{ inputs.version }}' }
+          $whatsNew = (python scripts/store_whats_new.py $tag | Out-String).Trim()
+          if (-not $whatsNew) { $whatsNew = 'Bug fixes and improvements.' }
+          "What's new: $whatsNew"
+          $draftJson = (msstore submission get $env:STORE_PRODUCT_ID 2>$null | Out-String)
           if ($LASTEXITCODE -ne 0) { throw 'msstore submission get failed' }
-          $files = [regex]::Matches($draft, '"fileName":\s*"([^"]+)"[^}]*?"fileStatus":\s*"([^"]+)"') |
-            ForEach-Object { "$($_.Groups[1].Value) ($($_.Groups[2].Value))" }
-          "Packages in the draft: $($files -join ', ')"
-          if ($draft -notmatch [regex]::Escape($name)) {
-            throw "The Store draft does not list $name"
+          $draft = $draftJson | ConvertFrom-Json
+          foreach ($listing in $draft.listings.PSObject.Properties) {
+            $listing.Value.baseListing | Add-Member -NotePropertyName releaseNotes -NotePropertyValue $whatsNew -Force
           }
+          $payload = Join-Path $env:RUNNER_TEMP 'store-submission.json'
+          $draft | ConvertTo-Json -Depth 30 | Set-Content -Path $payload -Encoding utf8
+          msstore submission update $env:STORE_PRODUCT_ID --payload $payload
+          if ($LASTEXITCODE -ne 0) { throw 'msstore submission update failed' }
+
+          # Commit: this sends the submission to certification.
+          msstore submission publish $env:STORE_PRODUCT_ID
+          if ($LASTEXITCODE -ne 0) { throw 'msstore submission publish failed' }
+
+          # Read the submission back and fail unless it lists the package.
+          $name = [System.IO.Path]::GetFileName($msix)
+          $after = (msstore submission get $env:STORE_PRODUCT_ID 2>$null | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'msstore submission get failed' }
+          if ($after -notmatch [regex]::Escape($name)) {
+            throw "The Store submission does not list $name"
+          }
+          "The Store submission lists $name"
