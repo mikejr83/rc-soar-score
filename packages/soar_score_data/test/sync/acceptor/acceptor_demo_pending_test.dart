@@ -47,15 +47,17 @@ void _tests(Backend backend) {
         placeholders.where(
           (p) => p.state == core.ScorePlaceholderState.inReview,
         ),
-        hasLength(1),
+        // The pending slot under review and the locked score under review.
+        hasLength(2),
       );
-      // The pending ones, the open review's slot and the two reviewed slots.
+      // The pending ones, the open review's slot, the two reviewed slots and
+      // the locked score's slot.
       final attempts = (await harness.server.stores.of('ScoreAttempt').all())
           .cast<core.ScoreAttempt>()
           .where((a) => a.authority == core.Authority.participant);
-      expect(attempts, hasLength(6));
-      // The open request and the two decided ones.
-      expect(await harness.server.count('review_requests'), 3);
+      expect(attempts, hasLength(7));
+      // The two open requests (one on a locked score) and the two decided.
+      expect(await harness.server.count('review_requests'), 4);
 
       final reviews = (await harness.server.stores.of('ReviewRequest').all())
           .cast<core.ReviewRequest>()
