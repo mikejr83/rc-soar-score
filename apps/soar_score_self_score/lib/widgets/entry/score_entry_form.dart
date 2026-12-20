@@ -275,6 +275,14 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     if (_overflight) 'over-flight of more than one minute',
   ].join(', ');
 
+  /// Takes the over-flight refusal away, the banner that carries its
+  /// instruction too: the pilot has acted on it. Other refusals stay.
+  void _clearOverflightRefusal() {
+    if (!_rejectedFields.contains('overflight_gt_one_min')) return;
+    _rejectedFields = {..._rejectedFields}..remove('overflight_gt_one_min');
+    _rejection = null;
+  }
+
   void _setZeroing({
     bool? outOfBounds,
     bool? motorRestart,
@@ -295,7 +303,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
       _motorRestart = motorRestart ?? _motorRestart;
       _noAltitude = noAltitude ?? _noAltitude;
       _overflight = overflight ?? _overflight;
-      _rejectedFields = {..._rejectedFields}..remove('overflight_gt_one_min');
+      _clearOverflightRefusal();
       if (_zeroed) {
         _time.clear();
         _height.clear();
@@ -654,11 +662,10 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
           controller: _time,
           enabled: editable && !_zeroed,
           allowDecimal: true,
-          onChanged: (_) => _update(
-            () => _rejectedFields = {..._rejectedFields}
-              ..remove('time_flown')
-              ..remove('overflight_gt_one_min'),
-          ),
+          onChanged: (_) => _update(() {
+            _rejectedFields = {..._rejectedFields}..remove('time_flown');
+            _clearOverflightRefusal();
+          }),
           errorText:
               timeError ??
               (_rejectedFields.contains('time_flown')

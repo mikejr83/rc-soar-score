@@ -482,11 +482,35 @@ void main() {
         expect(find.text('Submit score'), findsOneWidget);
         await tester.tap(_toggle(_overflight));
         await tester.pumpAndSettle();
-        // The switch message goes; the banner stays until the next send, as for
-        // every refusal.
-        expect(find.text(refused), findsOneWidget);
+        // The instruction is acted on: the switch message and banner go.
+        expect(find.text(refused), findsNothing);
       },
     );
+
+    testWidgets('correcting the time takes the instruction away', (
+      tester,
+    ) async {
+      final repository = _Repository(
+        _thermal,
+        decimals: 0,
+        answers: [
+          const ScoreRejected(
+            code: 'validation_failed',
+            message: 'no',
+            fields: ['overflight_gt_one_min'],
+          ),
+        ],
+      );
+      await _entry(tester, repository);
+      await tester.enterText(find.byType(TextField).at(0), '1101');
+      await _chooseGood(tester);
+      await tester.tap(find.text('Submit score'));
+      await tester.pumpAndSettle();
+      expect(find.text(refused), findsNWidgets(2));
+      await tester.enterText(find.byType(TextField).at(0), '1000');
+      await tester.pumpAndSettle();
+      expect(find.text(refused), findsNothing);
+    });
 
     testWidgets('a review request refusal says the same', (tester) async {
       final repository = _Repository(
