@@ -259,4 +259,79 @@ void _tests(Backend backend) {
       expect(out.results.map((r) => r.reasonCode), contains('locked'));
     });
   });
+
+  test(
+    'a first upload carries a scored move without a recorded reset as '
+    'history',
+    () async {
+      harness = await AcceptorHarness.open(backend);
+      contestId = await harness.drawContestOnClient();
+      scope = core.ContestScopeKey(contestId);
+      final matrix = await MatrixService(harness.clientRepository).current(
+        contestId,
+      );
+      final round = matrix.rounds.firstWhere((r) => r.ordinal == 1);
+      final scored = matrix.assignments.firstWhere(
+        (a) => a.scheduledRoundId == round.id,
+      );
+      await ScoresService(harness.clientRepository).enterOfficialScore(
+        contestId,
+        scored.id,
+        clientMutationId: 'entry-1',
+        baseScoreRevision: 0,
+        components: const {
+          'time_flown': 540,
+          'launch_height': 200,
+        },
+        actorId: harness.account,
+        metadata: core.MutationMetadata(
+          clientMutationId: 'entry-1',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 14),
+          actorId: harness.account,
+        ),
+      );
+
+      // A move of the scored assignment without reset metadata, as an older
+      // installation would have queued it: history the service carries.
+      final sourceRow =
+          (await harness.clientRepository.matrixAssignmentRepository
+                  .findById(scored.id))!
+              .toJson();
+      final replacementId = core.Id.create();
+      final move = harness.save(
+        'MatrixAssignment',
+        {
+          ...sourceRow,
+          'id': replacementId.value,
+          'assignment_type': 'Moved',
+          'source_assignment_id': scored.id.value,
+          'reason': 'Moved to the later round',
+          'created_at': '2026-10-14T16:00:00Z',
+        },
+        supersedes: scored.id.value,
+      );
+
+      final director = core.DirectorScopeKey(harness.account);
+      final owned = await harness.outbox(director);
+      final acceptedDirector = await harness.exchange(
+        director,
+        mutations: owned,
+      );
+      await harness.acknowledge(owned, acceptedDirector.results);
+
+      final sent = await harness.outbox(scope);
+      final out = await harness.exchange(scope, mutations: [...sent, move]);
+
+      expect(
+        out.results.map((r) => r.outcome).toSet(),
+        {core.MutationOutcome.accepted},
+      );
+      expect(
+        (await harness.stored('MatrixAssignment', scored.id))!
+            ['superseded_by_assignment_id'],
+        replacementId.value,
+      );
+    },
+  );
 }

@@ -1552,4 +1552,73 @@ void _tests(Backend backend) {
       );
     },
   );
+
+  test(
+    'a move of a scored assignment without a recorded reset is refused',
+    () async {
+      await scoreOnClient(source, 'score-1');
+      final moved = moveOf(source);
+
+      final out = await harness.exchange(
+        scope,
+        mutations: [
+          harness.save('MatrixAssignment', moved, supersedes: source.id.value),
+        ],
+      );
+
+      expect(out.results.single.outcome, core.MutationOutcome.rejected);
+      expect(
+        out.results.single.reasonCode,
+        core.SyncReasonCode.scoredAssignment.code,
+      );
+      expect(out.conflicts, isEmpty);
+      expect(
+        (await harness.stored(
+          'MatrixAssignment',
+          source.id,
+        ))!['superseded_by_assignment_id'],
+        isNull,
+      );
+      expect(
+        await harness.stored(
+          'MatrixAssignment',
+          core.Id.parse(moved['id']! as String),
+        ),
+        isNull,
+      );
+    },
+  );
+
+  test(
+    'the same move with the reset it cleared records is accepted',
+    () async {
+      await scoreOnClient(source, 'score-1');
+      final slot =
+          (await harness
+                  .serverRepository
+                  .scorePlaceholderRepository
+                  .findForAssignment(source.id))!;
+      final moved = {
+        ...moveOf(source),
+        'existing_score_handling': 'Reset',
+        'reset_score_revision': slot.scoreRevision,
+      };
+
+      final out = await harness.exchange(
+        scope,
+        mutations: [
+          harness.save('MatrixAssignment', moved, supersedes: source.id.value),
+        ],
+      );
+
+      expect(out.results.single.outcome, core.MutationOutcome.accepted);
+      expect(
+        (await harness.stored(
+          'MatrixAssignment',
+          source.id,
+        ))!['superseded_by_assignment_id'],
+        moved['id'],
+      );
+    },
+  );
 }
