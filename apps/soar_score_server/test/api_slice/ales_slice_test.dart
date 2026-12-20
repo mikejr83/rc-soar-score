@@ -386,6 +386,15 @@ void _tests(SliceBackend backend) {
         final bad = await enter(1, {'time_flown': 400, 'landing': 'points_7'});
         expect(bad.status, 400, reason: '${bad.body}');
         expect(await officialScores(), isEmpty);
+        final placeholder = await Repository(api.database)
+            .scorePlaceholderRepository
+            .findForAssignment(
+              core.Id.parse((await slotOf(1))['id']! as String),
+            );
+        expect(placeholder!.state, isNot(core.ScorePlaceholderState.official));
+        final attempts = await Repository(api.database).scoreAttemptRepository
+            .listForPlaceholder(placeholder.id);
+        expect(attempts, isEmpty);
       },
     );
 
@@ -498,14 +507,27 @@ void _tests(SliceBackend backend) {
       await enterOk(1, {'time_flown': 500, 'landing': 'points_50'});
       await enterOk(2, {'time_flown': 400, 'landing': 'points_50'});
       final first = await standings();
-      expect(
-        first.values.every((s) => s['is_preliminary'] == true),
-        isTrue,
-        reason: 'pilot 3 has not flown',
-      );
+      expect(first, hasLength(3));
+      // Time scores 500 and 400 against a best of 500, plus the landing;
+      // pilot 3 has not flown.
+      expect(first[_participationId(1)]!['overall_score'], 1050);
+      expect(first[_participationId(2)]!['overall_score'], 850);
+      expect(first[_participationId(3)]!['overall_score'], 0);
+      for (final s in first.values) {
+        expect(s['is_preliminary'], isTrue, reason: 'pilot 3 has not flown');
+      }
+      final before = await api.expectOk('GET', '/contests/$_contestId/results');
+      expect(before['stale'], isFalse);
+      expect(before['preliminary'], isTrue);
+      expect(before['standings'], hasLength(3));
+
       await enterOk(3, {'time_flown': 450, 'landing': 'points_50'});
       final done = await standings();
-      expect(done.values.every((s) => s['is_preliminary'] == false), isTrue);
+      expect(done, hasLength(3));
+      expect(done[_participationId(3)]!['overall_score'], 950);
+      for (final s in done.values) {
+        expect(s['is_preliminary'], isFalse);
+      }
       final read = await api.expectOk('GET', '/contests/$_contestId/results');
       expect(read['stale'], isFalse);
       expect(read['preliminary'], isFalse);
