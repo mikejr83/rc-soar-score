@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soar_score_contest/l10n/app_localizations.dart';
+import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_contest/services/workspace/attention/attention_item.dart';
 import 'package:soar_score_contest/services/workspace/attention/needs_attention.dart';
 import 'package:soar_score_contest/widgets/workspace/attention/needs_attention_card.dart';
@@ -84,9 +85,27 @@ void main() {
     await _pump(tester, const NeedsAttention());
 
     expect(find.text('Nothing needs attention'), findsOneWidget);
-    expect(find.text(NeedsAttention.emptyText), findsOneWidget);
+    expect(
+      find.text(AppLocalizationsEn().workspaceAttentionEmptyText),
+      findsOneWidget,
+    );
     expect(find.textContaining('review requests are open'), findsOneWidget);
     expect(find.textContaining('synced'), findsNothing);
+  });
+
+  testWidgets('a known clean sync widens the empty state', (tester) async {
+    await _pump(tester, const NeedsAttention(syncClaimed: true));
+
+    expect(find.text('Nothing needs attention'), findsOneWidget);
+    expect(
+      find.text(AppLocalizationsEn().workspaceAttentionEmptySynced),
+      findsOneWidget,
+    );
+    expect(
+      find.text(AppLocalizationsEn().workspaceAttentionEmptyText),
+      findsNothing,
+    );
+    expect(find.textContaining('everything has synced'), findsOneWidget);
   });
 
   testWidgets('an unreadable source is not an all-clear', (tester) async {

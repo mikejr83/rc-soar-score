@@ -31,7 +31,21 @@ void main() {
     expect(row.count, 2);
     expect(row.title, '2 changes were refused by the service');
     expect(row.detail, '2 refused by the service');
+    expect(row.linkLabel, 'Open sync details');
     expect(row.opensSync, isTrue);
+  });
+
+  test('final refusals alone add no row', () {
+    expect(_row(const SyncScopeSummary(refusedFinal: 3)), isNull);
+  });
+
+  test('final refusals do not count toward the row', () {
+    final row = _row(
+      const SyncScopeSummary(rejectedChanges: 1, refusedFinal: 5),
+    )!;
+
+    expect(row.count, 1);
+    expect(row.title, '1 change was refused by the service');
   });
 
   test('one refused change reads in the singular', () {

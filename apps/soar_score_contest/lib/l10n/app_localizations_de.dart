@@ -12,6 +12,14 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get workspaceAttentionEmptyText =>
+      'Jede abgeschlossene Runde enthält alle ihre Bewertungen und es sind keine Prüfungsanfragen offen.';
+
+  @override
+  String get workspaceAttentionEmptySynced =>
+      'Jede abgeschlossene Runde enthält alle ihre Bewertungen, es sind keine Prüfungsanfragen offen und alles wurde synchronisiert.';
+
+  @override
   String get scoreLockMenuScore => 'Punktwert sperren';
 
   @override

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soar_score_api/soar_score_api.dart';
+import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_contest/services/workspace/attention/attention_item.dart';
 import 'package:soar_score_contest/services/workspace/attention/needs_attention.dart';
 import 'package:soar_score_contest/services/workspace/attention/review_requests_source.dart';
@@ -180,6 +181,9 @@ void main() {
   });
 
   test('the empty sentence covers the review requests', () {
-    expect(NeedsAttention.emptyText, contains('no review requests are open'));
+    expect(
+      AppLocalizationsEn().workspaceAttentionEmptyText,
+      contains('no review requests are open'),
+    );
   });
 }

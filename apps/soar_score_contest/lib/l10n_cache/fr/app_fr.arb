@@ -1,5 +1,7 @@
 {
   "@@locale": "fr",
+  "workspaceAttentionEmptyText": "Chaque manche terminée a tous ses scores, aucune demande de révision n'est en attente.",
+  "workspaceAttentionEmptySynced": "Chaque manche terminée a tous ses scores, aucune demande de révision n'est en attente, et tout est synchronisé.",
   "appearanceHeading": "Apparence",
   "@appearanceHeading": {
     "description": "Heading of the Settings card that picks the light or dark look."

@@ -73,7 +73,9 @@ class NeedsAttentionCard extends StatelessWidget {
                 icon: Icons.check_circle,
                 color: AppStatusColors.getSuccess(dark),
                 title: NeedsAttention.emptyTitle,
-                body: NeedsAttention.emptyText,
+                body: attention.syncClaimed
+                    ? l10n.workspaceAttentionEmptySynced
+                    : l10n.workspaceAttentionEmptyText,
               )
             else if (!attention.complete)
               _note(

@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:soar_score_contest/services/sync/sync_problem.dart';
+import 'package:soar_score_contest/services/sync/sync_scope_summary.dart';
 import 'package:soar_score_contest/services/workspace/attention/attention_item.dart';
 import 'package:soar_score_contest/services/workspace/attention/attention_source.dart';
 import 'package:soar_score_contest/services/workspace/attention/needs_attention.dart';
@@ -149,6 +151,83 @@ void main() {
       );
       expect(attention.hasItems, isTrue);
       expect(attention.complete, isFalse);
+    });
+  });
+
+  group('the empty state claims the sync only when it is known and clean', () {
+    final syncedAt = DateTime.utc(2026, 10, 17, 15);
+
+    bool claimed(SyncScopeSummary? summary) =>
+        NeedsAttention.of(_facts({(1, 1): at(0)}), syncSummary: summary)
+            .syncClaimed;
+
+    test('a null summary does not claim it', () {
+      expect(claimed(null), isFalse);
+    });
+
+    test('a clean, synced summary claims it', () {
+      expect(claimed(SyncScopeSummary(lastSyncedAt: syncedAt)), isTrue);
+    });
+
+    test('final refusals do not block the claim', () {
+      expect(
+        claimed(
+          SyncScopeSummary(lastSyncedAt: syncedAt, refusedFinal: 2),
+        ),
+        isTrue,
+      );
+    });
+
+    test('pending changes do not claim it', () {
+      expect(
+        claimed(
+          SyncScopeSummary(lastSyncedAt: syncedAt, pendingChanges: 2),
+        ),
+        isFalse,
+      );
+    });
+
+    test('a refused change does not claim it', () {
+      expect(
+        claimed(
+          SyncScopeSummary(lastSyncedAt: syncedAt, rejectedChanges: 1),
+        ),
+        isFalse,
+      );
+    });
+
+    test('a conflict does not claim it', () {
+      expect(
+        claimed(
+          SyncScopeSummary(lastSyncedAt: syncedAt, conflicts: 1),
+        ),
+        isFalse,
+      );
+    });
+
+    test('a problem does not claim it', () {
+      expect(
+        claimed(
+          SyncScopeSummary(
+            lastSyncedAt: syncedAt,
+            problem: SyncProblem.offline,
+          ),
+        ),
+        isFalse,
+      );
+    });
+
+    test('a local-only contest does not claim it', () {
+      expect(
+        claimed(
+          SyncScopeSummary(lastSyncedAt: syncedAt, localOnly: true),
+        ),
+        isFalse,
+      );
+    });
+
+    test('a scope that never synced does not claim it', () {
+      expect(claimed(const SyncScopeSummary()), isFalse);
     });
   });
 }

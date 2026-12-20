@@ -1,5 +1,7 @@
 {
   "@@locale": "fr",
+  "workspaceAttentionEmptyText": "Chaque manche terminée a tous ses scores, aucune demande de révision n'est en attente.",
+  "workspaceAttentionEmptySynced": "Chaque manche terminée a tous ses scores, aucune demande de révision n'est en attente, et tout est synchronisé.",
   "aboutHeading": "À propos",
   "@aboutHeading": {
     "description": "Heading of the Settings card with the version, licences and legal links."

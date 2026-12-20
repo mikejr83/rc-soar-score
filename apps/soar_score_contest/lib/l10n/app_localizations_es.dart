@@ -12,6 +12,14 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get workspaceAttentionEmptyText =>
+      'Todas las rondas finalizadas tienen todas sus puntuaciones, no hay solicitudes de revisión abiertas.';
+
+  @override
+  String get workspaceAttentionEmptySynced =>
+      'Todas las rondas finalizadas tienen todas sus puntuaciones, no hay solicitudes de revisión abiertas y todo se ha sincronizado.';
+
+  @override
   String get scoreLockMenuScore => 'Bloquear puntuación';
 
   @override

@@ -65,6 +65,14 @@
   "@workspaceAttentionTitle": {
     "description": "Title of the needs-attention card."
   },
+  "workspaceAttentionEmptyText": "Every finished round has all its scores and no review requests are open.",
+  "@workspaceAttentionEmptyText": {
+    "description": "Confirmation line of the needs-attention empty state when the sync status is not known or not clean."
+  },
+  "workspaceAttentionEmptySynced": "Every finished round has all its scores, no review requests are open, and everything has synced.",
+  "@workspaceAttentionEmptySynced": {
+    "description": "Confirmation line of the needs-attention empty state when the sync status is known and everything has synced."
+  },
   "workspaceFactsLocation": "Location",
   "@workspaceFactsLocation": {
     "description": "Label of the location fact."
