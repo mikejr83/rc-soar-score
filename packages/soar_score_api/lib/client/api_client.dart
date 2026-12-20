@@ -2182,8 +2182,25 @@ class ApiClient {
 
   /// `GET /api/v1/contests/{id}/download` — the complete contest, for
   /// initializing a replacement installation.
-  Future<ContestArchiveDto> downloadContest(Id contestId) async {
-    final uri = _resolve('/api/v1/contests/${contestId.value}/download');
+  ///
+  /// The archive is paged: pass the previous response's `nextPageToken` as
+  /// [pageToken] to continue. The versions travel as query parameters, since
+  /// a GET has no body to carry them in.
+  Future<ContestArchiveDto> downloadContest(
+    Id contestId, {
+    required int protocolVersion,
+    required int schemaVersion,
+    String? pageToken,
+  }) async {
+    final uri = _resolve(
+      '/api/v1/contests/${contestId.value}/download',
+    ).replace(
+      queryParameters: {
+        'protocol_version': '$protocolVersion',
+        'schema_version': '$schemaVersion',
+        'page_token': ?pageToken,
+      },
+    );
     final response = await _sendSync('GET', uri);
     return _decode<ContestArchiveDto>(
       response,
@@ -2194,8 +2211,24 @@ class ApiClient {
 
   /// `GET /api/v1/contests/{id}/export` — everything in the download plus
   /// audit history, conflicts, tombstones and pending mutations.
-  Future<ContestArchiveDto> exportContest(Id contestId) async {
-    final uri = _resolve('/api/v1/contests/${contestId.value}/export');
+  ///
+  /// Paged like [downloadContest]: pass the previous response's
+  /// `nextPageToken` as [pageToken] to continue.
+  Future<ContestArchiveDto> exportContest(
+    Id contestId, {
+    required int protocolVersion,
+    required int schemaVersion,
+    String? pageToken,
+  }) async {
+    final uri = _resolve(
+      '/api/v1/contests/${contestId.value}/export',
+    ).replace(
+      queryParameters: {
+        'protocol_version': '$protocolVersion',
+        'schema_version': '$schemaVersion',
+        'page_token': ?pageToken,
+      },
+    );
     final response = await _sendSync('GET', uri);
     return _decode<ContestArchiveDto>(
       response,

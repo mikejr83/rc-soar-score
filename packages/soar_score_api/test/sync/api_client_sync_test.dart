@@ -295,19 +295,56 @@ void main() {
       data: const {'contests': <Object?>[]},
     );
 
-    test('downloadContest GETs the download route', () async {
+    test('downloadContest GETs the download route with its versions', () async {
       final client = clientFor((_) => body(archive.toJson()));
 
-      expect((await client.downloadContest(contestId)).serverSequence, 57);
+      final page = await client.downloadContest(
+        contestId,
+        protocolVersion: 1,
+        schemaVersion: 1,
+      );
+
+      expect(page.serverSequence, 57);
+      expect(seen.method, 'GET');
       expect(seen.url.path, '/api/v1/contests/${contestId.value}/download');
+      expect(seen.url.queryParameters, {
+        'protocol_version': '1',
+        'schema_version': '1',
+      });
     });
 
-    test('exportContest GETs the export route', () async {
+    test('downloadContest continues a page', () async {
       final client = clientFor((_) => body(archive.toJson()));
 
-      await client.exportContest(contestId);
+      await client.downloadContest(
+        contestId,
+        protocolVersion: 1,
+        schemaVersion: 1,
+        pageToken: 'next',
+      );
 
+      expect(seen.url.queryParameters, {
+        'protocol_version': '1',
+        'schema_version': '1',
+        'page_token': 'next',
+      });
+    });
+
+    test('exportContest GETs the export route with its versions', () async {
+      final client = clientFor((_) => body(archive.toJson()));
+
+      await client.exportContest(
+        contestId,
+        protocolVersion: 1,
+        schemaVersion: 1,
+      );
+
+      expect(seen.method, 'GET');
       expect(seen.url.path, '/api/v1/contests/${contestId.value}/export');
+      expect(seen.url.queryParameters, {
+        'protocol_version': '1',
+        'schema_version': '1',
+      });
     });
 
     test('importContest POSTs the archive', () async {
