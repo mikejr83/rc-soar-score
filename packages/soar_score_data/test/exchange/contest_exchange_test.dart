@@ -938,6 +938,108 @@ void main() {
       );
       expect(preview.availableModes, [ImportMode.inspection]);
     });
+
+    test('preserves every identifier of the contest (#89)', () async {
+      final file = await source.exportNamed(_autumn);
+      await target.importer.import(
+        file,
+        mode: ImportMode.editable,
+        target: target.target,
+      );
+
+      Set<String> idsOf(Iterable<Map<String, Object?>> rows) => {
+        for (final row in rows) row['id']! as String,
+      };
+      // The copy holds the contest's own rows; a file's mutation table also
+      // carries pending director changes with no contest, and the import adds
+      // its own provenance event beside the copied audit ones.
+      Set<String> sentIdsFor(String table) {
+        final rows = file.rows(table);
+        if (table == 'mutation_records') {
+          return {
+            for (final row in rows)
+              if (row['contest_id'] == file.header.contestId) row['id']! as String,
+          };
+        }
+        return idsOf(rows);
+      }
+
+      for (final spec in contestExchangeTables) {
+        final imported = idsOf(
+          await rowsOf(target.db, spec, file.header.contestId),
+        );
+        final sent = sentIdsFor(spec.table);
+        if (spec.table == 'audit_events') {
+          expect(sent.every(imported.contains), isTrue, reason: spec.table);
+        } else {
+          expect(imported, sent, reason: spec.table);
+        }
+      }
+
+      // The imported rows point at the director rows the file named, by the
+      // same ids, so those kept their identifiers too.
+      final participations = contestExchangeTables.firstWhere(
+        (s) => s.table == 'contest_participations',
+      );
+      final sent = {
+        for (final row in file.rows('contest_participations'))
+          row['id']! as String: row,
+      };
+      for (final row
+          in await rowsOf(target.db, participations, file.header.contestId)) {
+        final was = sent[row['id']! as String]!;
+        expect(row['participant_profile_id'], was['participant_profile_id']);
+        expect(row['role_id'], was['role_id']);
+      }
+
+      // A second export from the copy carries the same identifiers again.
+      final again = await target.exportNamed(_autumn);
+      for (final spec in contestExchangeTables) {
+        final sent = idsOf(file.rows(spec.table));
+        final now = idsOf(again.rows(spec.table));
+        if (spec.table == 'audit_events') {
+          expect(sent.every(now.contains), isTrue, reason: spec.table);
+        } else {
+          expect(now, sent, reason: spec.table);
+        }
+      }
+    });
+
+    test('an import leaves the contests already there alone (#89)', () async {
+      final first = await source.exportNamed(_autumn);
+      await target.importer.import(
+        first,
+        mode: ImportMode.editable,
+        target: target.target,
+      );
+
+      Future<Map<String, Set<String>>> snapshot() async => {
+        for (final spec in contestExchangeTables)
+          spec.table: {
+            for (final row
+                in await rowsOf(target.db, spec, first.header.contestId))
+              row['id']! as String,
+          },
+      };
+      final before = await snapshot();
+
+      final second = await source.exportNamed(_mountain);
+      await target.importer.import(
+        second,
+        mode: ImportMode.editable,
+        target: target.target,
+      );
+
+      expect(await snapshot(), before);
+      expect(
+        (await target.contestNamed(_autumn)).id.value,
+        first.header.contestId,
+      );
+      expect(
+        (await target.contestNamed(_mountain)).id.value,
+        second.header.contestId,
+      );
+    });
   });
 
   group('score states and selection origin', () {
