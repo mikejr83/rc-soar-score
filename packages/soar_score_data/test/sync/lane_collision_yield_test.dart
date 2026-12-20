@@ -142,6 +142,43 @@ void _tests(Backend backend) {
     );
   });
 
+  test('a failed apply leaves no partial yield', () async {
+    // The laptop's pending move of another pilot's source into the lane, and
+    // a second local move of the incoming change's own source into another
+    // lane. The change's upsert then breaks the live-participation index —
+    // the local move already flies that pilot's credited round — after the
+    // yield has already removed the colliding row, so the whole apply fails.
+    final other = core.MatrixAssignment.fromJson(
+      exampleRows('matrix_assignment')[1],
+    );
+    final pending = await pendingMove(other, lane: 1);
+    final otherMove = await pendingMove(source, lane: 2);
+
+    // The office's accepted move of the drawn pilot's source into lane 1.
+    final incoming = movedRow(source, lane: 1);
+    await expectLater(
+      inst.applier.apply(changeFor(incoming, supersedes: source.id.value)),
+      throwsA(anything),
+    );
+
+    // The failed apply left no partial yield: the colliding row and its
+    // companion placeholder are still stored, its source is still superseded
+    // by it, the other local move is untouched, and the incoming change is
+    // absent.
+    expect(await storedAssignment(pending.moved.id), isNotNull);
+    expect(await placeholderFor(pending.moved.id), isTrue);
+    expect(
+      (await storedAssignment(other.id))!.supersededByAssignmentId,
+      pending.moved.id,
+    );
+    expect(await storedAssignment(otherMove.moved.id), isNotNull);
+    expect(
+      (await storedAssignment(source.id))!.supersededByAssignmentId,
+      otherMove.moved.id,
+    );
+    expect(await storedAssignment(incoming.id), isNull);
+  });
+
   test('re-applying the change after the yield is a no-op', () async {
     final other = core.MatrixAssignment.fromJson(
       exampleRows('matrix_assignment')[1],
