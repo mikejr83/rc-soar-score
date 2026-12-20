@@ -102,6 +102,9 @@ class DemoFlight {
       (2, 1) => DemoFlight({'time_flown': 685, 'overflight_gt_one_min': true}),
       // A zeroing flight records no time or landing, as the entry form would.
       (3, 2) => DemoFlight({'motor_restart': true}),
+      // An out-of-bounds landing is a forced zero and records no time or
+      // landing, as the entry form would.
+      (3, 0) => DemoFlight({'out_of_bounds': true}),
       _ => DemoFlight(ordinary),
     };
   }
