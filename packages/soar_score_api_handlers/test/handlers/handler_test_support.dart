@@ -20,6 +20,7 @@ class HandlerHarness {
     PromotionIntentPolicy? promotionIntents,
     Set<Id> alsoVisibleOwners = const {},
     StubContestRepository? contests,
+    int? schemaRevision,
     String? minClientVersion,
     String? latestClientVersion,
   }) : contests = contests ?? StubContestRepository() {
@@ -29,6 +30,7 @@ class HandlerHarness {
       displayName: 'Soar Score API Server',
       version: '0.1.0',
       repository: repository,
+      schemaRevision: schemaRevision,
       authMiddleware: fixedPrincipal(
         Principal(accountId: principal, alsoVisibleOwners: alsoVisibleOwners),
       ),
