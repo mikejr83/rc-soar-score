@@ -144,7 +144,7 @@ The same workflow run also builds the Microsoft Store package (#225) and keeps i
 
 ### Store submission
 
-Publishing a **full release** (Pre-release not ticked) also runs the **Upload Store draft** job, which uploads that package to Partner Center as a draft submission. It is deliberately not submitted for certification: open the app's submission in Partner Center, check it, write the "What's new" text from the release notes, and click **Submit**. Pre-releases are not uploaded; take their package from the run and upload it by hand if you ever need to.
+Publishing a **full release** (Pre-release not ticked) also runs the **Upload Store draft** job, which uploads that package to Partner Center, sets a short AI-written "What's new" (`scripts/store_whats_new.py`, same API key as the release notes) and **submits it for certification**. `msstore publish --noCommit` cannot be used: it uploads the zip but Partner Center attaches the package only on commit, so the draft never showed it (v0.2.0, v0.2.1). Check the submission in Partner Center afterwards. Pre-releases are not uploaded; take their package from the run and upload it by hand if you ever need to.
 
 - **The first publication is by hand.** `msstore` can only update an app that is already published and live in the Store, so the app's first submission is created, submitted and certified in Partner Center. That is done for RC Soar Score; this job handles every release after it.
 - **Free apps only.** Microsoft supports updating through the CLI for free products only. If the app ever becomes paid, this job needs revisiting.
@@ -152,7 +152,8 @@ Publishing a **full release** (Pre-release not ticked) also runs the **Upload St
   - Secret: `AZURE_AD_APPLICATION_SECRET`.
   - Variables: `AZURE_AD_TENANT_ID`, `AZURE_AD_APPLICATION_CLIENT_ID`, `SELLER_ID`, and `STORE_PRODUCT_ID` (the Store ID on the app's product identity page in Partner Center).
   - The tenant ID, client ID and secret come from an app registration in Microsoft Entra ID that has been added under Partner Center > Account settings > User management > Microsoft Entra applications with the **Manager** role. The secret expires; set a reminder to renew it.
-- `msstore publish` deletes any draft that is already open for the app and starts a new one from the last published submission, so finish or submit a draft before publishing the next release. Changes staged in the discarded draft are lost.
+- **Running the upload by hand.** Actions > Release Windows Package > Run workflow, enter the real version (for example `0.2.1`) and tick **upload_to_store**. It builds a fresh package and submits it the same way. It builds the code at tag `v<version>` and uses that release's notes, so the release must exist. **It submits for certification, and may publish automatically** depending on the publish mode inherited from the last submission. The job reads the submission back and fails unless the package is listed.
+- `msstore publish` deletes any submission that is still open for the app and starts a new one from the last published submission, so finish or submit a draft before publishing the next release. Changes staged in the discarded draft are lost.
 - **Pricing stop.** If the Store returns a price of `Base`, an empty price ID or no pricing, `msstore publish` stops rather than risk resetting the app's pricing. For a free app, add `--priceId Free` to the `msstore publish` line in `release-windows.yml`.
 - To retry a failed upload, re-run the failed job from the workflow run. For a pre-release, or when the job did not run, upload the package by hand.
 
