@@ -19,6 +19,11 @@ final _logger = Logger('Sync');
 ///   installations
 /// - `POST /contests/{contestId}/activations` makes an installation the
 ///   contest's administration installation
+/// - `GET /contests/{contestId}/download` and `.../export` a complete
+///   contest — the export adds the raw score revisions, audit history,
+///   conflicts, tombstones, pending mutations and publication references —
+///   paged like an exchange; `POST /contests/import` restores one, keeping
+///   every identifier and refusing a contest that is already stored
 /// - `GET /sync/revision` where a scope's log stands, to learn cheaply
 ///   whether anything changed (`contest_id` picks a contest, else the
 ///   caller's own data)
@@ -46,13 +51,22 @@ Handler addSyncRoutes(
 }) {
   final installations = InstallationSyncService(repository);
   // Results never sync, so the service rebuilds a contest's after it accepts
-  // changes to it.
+  // changes to it. An import rebuilds them too, so pending scores stay
+  // pending as they came.
+  final results = recalculation ?? RecalculationService.automatic(repository);
   final acceptor = SyncAcceptorService(
     repository,
     versions: versions,
-    recalculation: recalculation ?? RecalculationService.automatic(repository),
+    recalculation: results,
     // A synced change republishes as the contest's update mode calls for.
     publicUpdates: publishingEnabled ? PublicUpdateService(repository) : null,
+  );
+  // The contest's own archive: a paged download, an export that adds the
+  // history, and an import that restores one keeping every identifier.
+  final archives = ContestArchiveService(
+    repository,
+    versions: versions,
+    recalculation: results,
   );
 
   addSubmissionReviewRoutes(router, repository, acceptor);
@@ -131,6 +145,104 @@ Handler addSyncRoutes(
       kind: body.kind,
     );
     return jsonResponse(activation.toJson());
+  });
+
+  // One page of a download or an export. A GET carries the versions as
+  // required query parameters, since a GET has no body to carry them in.
+  Future<Response> archivePage(
+    Request request,
+    Id id, {
+    required bool full,
+    required String kind,
+  }) async {
+    final principal = requirePrincipal(request);
+    // The contest's director, before anything is read or built: an unknown
+    // contest is a 404 and a foreign one a 403.
+    await requireContestDirector(request, repository, id);
+    final params = request.url.queryParameters;
+    final protocol = int.tryParse(params['protocol_version'] ?? '');
+    final schema = int.tryParse(params['schema_version'] ?? '');
+    if (protocol == null || schema == null) {
+      throw ArgumentError(
+        'protocol_version and schema_version are required query parameters.',
+      );
+    }
+    final page = await archives.archive(
+      accountId: principal.accountId,
+      contestId: id,
+      full: full,
+      protocolVersion: protocol,
+      schemaVersion: schema,
+      pageToken: params['page_token'],
+    );
+    // Counts only: no account, contest content or payload.
+    _logger.info(
+      'Contest ${id.value} $kind by account ${principal.accountId}: '
+      'rows=${page.data.values.fold<int>(0, (n, rows) => n + rows.length)} '
+      'more=${page.nextPageToken != null}',
+    );
+    return jsonResponse(
+      ContestArchiveDto(
+        protocolVersion: versions.protocolVersion,
+        schemaVersion: versions.maxSchemaVersion,
+        contestId: id,
+        serverSequence: page.serverSequence,
+        data: page.data,
+        nextPageToken: page.nextPageToken,
+      ).toJson(),
+    );
+  }
+
+  router.get('/contests/<contestId>/download', (
+    Request request,
+    String contestId,
+  ) async => archivePage(
+    request,
+    Id.parse(contestId),
+    full: false,
+    kind: 'downloaded',
+  ));
+
+  router.get('/contests/<contestId>/export', (
+    Request request,
+    String contestId,
+  ) async => archivePage(
+    request,
+    Id.parse(contestId),
+    full: true,
+    kind: 'exported',
+  ));
+
+  router.post('/contests/import', (Request request) async {
+    final principal = requirePrincipal(request);
+    final body = await readJsonBody(
+      request,
+      ContestArchiveDto.fromJson,
+      maxBytes: contestImportMaxBodyBytes,
+    );
+    // No contest-director check: the contest does not exist yet. The service
+    // checks the archive's own contest and owner, and refuses a contest that
+    // is already stored without changing anything.
+    final receipt = await archives.importContest(
+      accountId: principal.accountId,
+      contestId: body.contestId,
+      tables: body.data,
+      protocolVersion: body.protocolVersion,
+      schemaVersion: body.schemaVersion,
+    );
+    _logger.info(
+      'Contest ${receipt.contestId.value} imported by account '
+      '${principal.accountId}: rows=${receipt.rowCount}',
+    );
+    return jsonResponse(
+      ContestArchiveDto(
+        protocolVersion: versions.protocolVersion,
+        schemaVersion: versions.maxSchemaVersion,
+        contestId: receipt.contestId,
+        serverSequence: receipt.serverSequence,
+        data: body.data,
+      ).toJson(),
+    );
   });
 
   router.get('/sync/revision', (Request request) async {
