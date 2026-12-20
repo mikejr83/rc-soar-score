@@ -18,6 +18,17 @@ class _ReceiptFailureStore implements core.SyncAcceptorStore {
   Future<T> transaction<T>(
     Future<T> Function(core.SyncAcceptorTransaction tx) body,
   ) => inner.transaction((tx) => body(_ReceiptFailureTransaction(tx)));
+
+  @override
+  Future<core.ContestArchiveBuild> buildContestArchive(
+    core.Id contestId, {
+    required bool full,
+  }) => inner.buildContestArchive(contestId, full: full);
+
+  @override
+  Future<core.ContestImportReceipt> importContestArchive(
+    core.ContestArchiveImport archive,
+  ) => inner.importContestArchive(archive);
 }
 
 class _ReceiptFailureTransaction implements core.SyncAcceptorTransaction {

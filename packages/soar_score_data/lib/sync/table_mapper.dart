@@ -22,6 +22,9 @@ class TableMapper {
 
   String get _name => _table.actualTableName;
 
+  /// The table's column names, as the JSON keys they hold.
+  Set<String> get columns => {for (final c in _table.$columns) c.$name};
+
   /// The row with [id], or null.
   Future<Map<String, Object?>?> find(core.Id id) async {
     final rows = await where('id = ?', [Variable<String>(id.value)]);
@@ -100,6 +103,24 @@ class TableMapper {
         'INSERT INTO $_name (${columns.map((c) => '"$c"').join(', ')}) '
         'VALUES (${List.filled(columns.length, '?').join(', ')}) '
         'ON CONFLICT (${keys.map((k) => '"$k"').join(', ')}) $conflict',
+      ),
+      variables: _toVariables(json, columns),
+      updates: {_table},
+    );
+  }
+
+  /// Inserts [json], failing when a row with the same key is stored.
+  ///
+  /// A plain INSERT without `ON CONFLICT`: the write an import needs, which
+  /// never replaces a stored row, on either backend. A broken key surfaces
+  /// as the database's own error.
+  Future<void> insert(Map<String, Object?> json) async {
+    final columns = [for (final c in _table.$columns) c.$name];
+    await _db.customInsert(
+      portableSql(
+        _db,
+        'INSERT INTO $_name (${columns.map((c) => '"$c"').join(', ')}) '
+        'VALUES (${List.filled(columns.length, '?').join(', ')})',
       ),
       variables: _toVariables(json, columns),
       updates: {_table},

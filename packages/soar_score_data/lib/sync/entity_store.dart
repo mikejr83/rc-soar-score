@@ -162,7 +162,14 @@ class EntityStore<T extends Object> {
     core.Id value,
   ) => _mapper.where('$column = ?', [Variable<String>(value.value)]);
 
+  /// The stored columns' names, as JSON keys.
+  Set<String> get columns => _mapper.columns;
+
   Future<void> upsertJson(Map<String, Object?> json) => _mapper.upsert(json);
+
+  /// Inserts [json], failing when a row with the same key is stored. See
+  /// [TableMapper.insert].
+  Future<void> insertJson(Map<String, Object?> json) => _mapper.insert(json);
 
   /// Inserts the rows not stored yet and leaves stored ones alone; returns how
   /// many were inserted. See [TableMapper.insertMissing].

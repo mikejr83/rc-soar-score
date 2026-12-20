@@ -7,6 +7,7 @@ import '../repositories/unique_violation.dart';
 import '../schema/table_group.dart';
 import '../schema/tables/conflict_records_table.dart';
 import 'assignment_markers.dart';
+import 'contest_archiver.dart';
 import 'contest_gate.dart';
 import 'entity_stores.dart';
 import 'participant_owner_lock.dart' as participant_lock;
@@ -38,6 +39,21 @@ class DriftSyncAcceptorStore implements core.SyncAcceptorStore {
       throw asConstraintError(error) ?? error;
     }
   }
+
+  @override
+  Future<core.ContestArchiveBuild> buildContestArchive(
+    core.Id contestId, {
+    required bool full,
+  }) => transaction(
+    (_) => ContestArchiver(_db, _stores).build(contestId, full: full),
+  );
+
+  @override
+  Future<core.ContestImportReceipt> importContestArchive(
+    core.ContestArchiveImport archive,
+  ) => transaction(
+    (_) => ContestArchiver(_db, _stores).import(archive),
+  );
 }
 
 /// [error] as a [core.SyncConstraintError] when it is a broken unique or

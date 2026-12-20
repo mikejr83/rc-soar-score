@@ -6,6 +6,7 @@ import '../models/sync/installation_activation.dart';
 import '../models/sync/mutation_record.dart';
 import '../models/sync/sync_cursor.dart';
 import '../models/sync/tombstone.dart';
+import 'contest_archive.dart';
 import 'sync_scope_key.dart';
 
 /// Storage the server-side sync acceptor works through.
@@ -22,6 +23,33 @@ abstract interface class SyncAcceptorStore {
   /// `SyncConstraintError`, whether it fails inside [body] or when the
   /// transaction commits.
   Future<T> transaction<T>(Future<T> Function(SyncAcceptorTransaction tx) body);
+
+  /// Reads the contest [contestId] as an archive: its current state, and its
+  /// history as well when [full].
+  ///
+  /// Runs in one transaction, so the rows are one consistent snapshot. The
+  /// tables arrive in a fixed order with each table's rows in id order.
+  ///
+  /// Throws an [EntityNotFoundError] for a contest that is not stored.
+  Future<ContestArchiveBuild> buildContestArchive(
+    Id contestId, {
+    required bool full,
+  });
+
+  /// Stores the rows of [ContestArchiveImport.tables] as the one contest, in
+  /// one transaction, keeping every identifier.
+  ///
+  /// Nothing is written unless every row is: a contest that is already
+  /// stored, a row that collides with different content, or a malformed row
+  /// refuses the whole import.
+  ///
+  /// Throws a [SyncRefusal] (`contest_exists`) when the contest is already
+  /// stored, a [ForbiddenError] when the rows belong to another account, an
+  /// [AlreadyStoredError] when a director row collides with other content,
+  /// and an [ArgumentError] when the rows are malformed.
+  Future<ContestImportReceipt> importContestArchive(
+    ContestArchiveImport archive,
+  );
 }
 
 /// The reads and writes of one acceptor transaction.
