@@ -72,11 +72,27 @@ class ContestArchiver {
   /// The archive of [contestId]: its current state, and its history as well
   /// when [full].
   ///
+  /// The scope's lock is taken and its sequence read before the first
+  /// row, so the rows and the sequence come from one side of any
+  /// concurrent write: the archive never reports a sequence ahead of
+  /// its contents.
+  ///
   /// Throws a [core.EntityNotFoundError] when the contest is not stored.
   Future<core.ContestArchiveBuild> build(
     core.Id contestId, {
     required bool full,
   }) async {
+    // Take the scope's lock and its sequence before the first row: every
+    // writer joins the log with the next sequence only after it holds
+    // this lock, so the rows and the sequence below come from one side of
+    // any concurrent commit. Reading the rows first would let a change
+    // that commits in between leave the archive with the old rows and the
+    // new sequence, and the next sync would skip that change.
+    final sequence = await highestScopeSequence(
+      _db,
+      column: 'contest_id',
+      scopeId: contestId.value,
+    );
     final contest = await _stores.of('Contest').findJson(contestId);
     if (contest == null) {
       throw core.EntityNotFoundError(
@@ -103,11 +119,7 @@ class ContestArchiver {
     }
     return core.ContestArchiveBuild(
       contestId: contestId,
-      serverSequence: await highestScopeSequence(
-        _db,
-        column: 'contest_id',
-        scopeId: contestId.value,
-      ),
+      serverSequence: sequence,
       tables: tables,
     );
   }
