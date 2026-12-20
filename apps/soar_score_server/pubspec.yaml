@@ -28,4 +28,8 @@ dev_dependencies:
   drift: ^2.35.0
   lints: ^6.1.0
   postgres: ^3.5.16
+  soar_score_api:
+    path: ../../packages/soar_score_api
+  soar_score_sync:
+    path: ../../packages/soar_score_sync
   test: ^1.31.1
