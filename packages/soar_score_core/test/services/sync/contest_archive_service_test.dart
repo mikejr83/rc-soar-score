@@ -308,6 +308,75 @@ void main() {
         throwsA(isA<SyncRefusal>()),
       );
     });
+
+    test(
+      'a continuation is refused when the archive changed between the pages',
+      () async {
+        final store = _FakeStore(build: build());
+        final service = makeService(store: store, pageSize: 2);
+        final first = await service.archive(
+          accountId: account,
+          contestId: contest,
+          full: false,
+          protocolVersion: 1,
+          schemaVersion: 1,
+        );
+        expect(first.nextPageToken, isNotNull);
+        // Stands in for a page-one score updated between the requests: the
+        // write joined the contest's log, so the snapshot sequence moved and
+        // the row page one carried is stale.
+        store.build = ContestArchiveBuild(
+          contestId: contest,
+          serverSequence: 8,
+          tables: {
+            'contests': [_row('c1')],
+            'rounds': [
+              {'id': 'r2', 'contest_id': fx.id(0x10), 'score': 600},
+              _row('r3'),
+            ],
+          },
+        );
+
+        // The client cannot advance past the unseen update.
+        expect(
+          () => service.archive(
+            accountId: account,
+            contestId: contest,
+            full: false,
+            protocolVersion: 1,
+            schemaVersion: 1,
+            pageToken: first.nextPageToken,
+          ),
+          throwsA(
+            isA<SyncRefusal>()
+                .having((e) => e.statusCode, 'status', 410)
+                .having((e) => e.code, 'code', 'page_token_expired'),
+          ),
+        );
+
+        // The restart works on the new snapshot.
+        final restarted = await service.archive(
+          accountId: account,
+          contestId: contest,
+          full: false,
+          protocolVersion: 1,
+          schemaVersion: 1,
+        );
+        expect(restarted.serverSequence, 8);
+        expect(restarted.nextPageToken, isNotNull);
+        final finalPage = await service.archive(
+          accountId: account,
+          contestId: contest,
+          full: false,
+          protocolVersion: 1,
+          schemaVersion: 1,
+          pageToken: restarted.nextPageToken,
+        );
+        expect(finalPage.data['rounds'], hasLength(1));
+        expect(finalPage.data['rounds']!.single['id'], 'r3');
+        expect(finalPage.nextPageToken, isNull);
+      },
+    );
   });
 
   group('import', () {

@@ -78,7 +78,9 @@ class ContestArchiveService {
   /// false.
   ///
   /// [pageToken] continues a paged read; a token of another contest,
-  /// account or kind is refused.
+  /// account or kind is refused. Every write to the contest joins its log
+  /// with a new sequence, so a continuation whose snapshot sequence differs
+  /// from the token's is refused and the download restarts.
   ///
   /// Throws a [SyncRefusal] for a version outside the range and for an
   /// expired page token, and an [EntityNotFoundError] for a contest that is
@@ -95,10 +97,22 @@ class ContestArchiveService {
       protocolVersion: protocolVersion,
       schemaVersion: schemaVersion,
     );
-    final offset = pageToken == null
-        ? 0
+    final (offset, snapshotSequence) = pageToken == null
+        ? (0, 0)
         : _readToken(pageToken, contestId, accountId, full);
     final build = await _store.buildContestArchive(contestId, full: full);
+
+    // Every write to the contest joins its log with a new sequence, so a
+    // differing sequence means the archive changed between the pages and the
+    // client must restart the download rather than advance past a change it
+    // has not seen.
+    if (pageToken != null && build.serverSequence != snapshotSequence) {
+      throw SyncRefusal(
+        'page_token_expired',
+        410,
+        'The page token is no longer valid. Restart the download.',
+      );
+    }
 
     final flat = <(String, Map<String, Object?>)>[];
     for (final entry in build.tables.entries) {
@@ -124,7 +138,7 @@ class ContestArchiveService {
       serverSequence: build.serverSequence,
       data: data,
       nextPageToken: end < flat.length
-          ? _token(contestId, accountId, full, end)
+          ? _token(contestId, accountId, full, end, build.serverSequence)
           : null,
     );
   }
@@ -231,20 +245,27 @@ class ContestArchiveService {
   }
 
   /// An opaque token for the next page: the contest, the account, the kind
-  /// of archive and where to continue.
-  String _token(Id contestId, Id accountId, bool full, int offset) =>
-      base64Url.encode(
-        utf8.encode(
-          jsonEncode({
-            'contest': contestId.value,
-            'account': accountId.value,
-            'full': full,
-            'offset': offset,
-          }),
-        ),
-      );
+  /// of archive, where to continue and the sequence the snapshot was taken
+  /// at.
+  String _token(
+    Id contestId,
+    Id accountId,
+    bool full,
+    int offset,
+    int serverSequence,
+  ) => base64Url.encode(
+    utf8.encode(
+      jsonEncode({
+        'contest': contestId.value,
+        'account': accountId.value,
+        'full': full,
+        'offset': offset,
+        'seq': serverSequence,
+      }),
+    ),
+  );
 
-  int _readToken(String token, Id contestId, Id accountId, bool full) {
+  (int, int) _readToken(String token, Id contestId, Id accountId, bool full) {
     try {
       final data = jsonDecode(
         utf8.decode(base64Url.decode(token)),
@@ -252,8 +273,9 @@ class ContestArchiveService {
       if (data['contest'] == contestId.value &&
           data['account'] == accountId.value &&
           data['full'] == full &&
-          data['offset'] is int) {
-        return data['offset']! as int;
+          data['offset'] is int &&
+          data['seq'] is int) {
+        return (data['offset']! as int, data['seq']! as int);
       }
     } on Object {
       // Falls through to the refusal below.

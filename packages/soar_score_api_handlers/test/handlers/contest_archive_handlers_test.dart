@@ -208,5 +208,24 @@ void main() {
       expect(response.statusCode, 409);
       expect((await two.ownerApi.errorOf(response))['code'], 'contest_exists');
     });
+
+    test('a partial page is refused before anything is written', () async {
+      // Every export page repeats every table key, so this body would pass
+      // validation with only the first page's rows, and
+      // StubRepository.syncAcceptorStore is not stubbed — a 400 rather than
+      // a 500 proves the refusal happens before the service and the store,
+      // i.e. nothing is written.
+      final response = await api.send(
+        'POST',
+        '/contests/import',
+        body: {
+          ...archiveBody(ownerId: api.principal.value),
+          'next_page_token': 'continues-with-more-pages',
+        },
+      );
+
+      expect(response.statusCode, 400);
+      expect((await api.errorOf(response))['code'], 'invalid_request');
+    });
   });
 }

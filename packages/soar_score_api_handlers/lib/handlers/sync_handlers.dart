@@ -23,7 +23,8 @@ final _logger = Logger('Sync');
 ///   contest — the export adds the raw score revisions, audit history,
 ///   conflicts, tombstones, pending mutations and publication references —
 ///   paged like an exchange; `POST /contests/import` restores one, keeping
-///   every identifier and refusing a contest that is already stored
+///   every identifier, refusing a partial page and refusing a contest that
+///   is already stored
 /// - `GET /sync/revision` where a scope's log stands, to learn cheaply
 ///   whether anything changed (`contest_id` picks a contest, else the
 ///   caller's own data)
@@ -216,6 +217,18 @@ Handler addSyncRoutes(
       ContestArchiveDto.fromJson,
       maxBytes: contestImportMaxBodyBytes,
     );
+    // Every export page carries every table key, so a first page containing
+    // the contest and its dependencies can pass validation even when later
+    // pages still hold history; persisting that partial archive would make
+    // the complete retry fail `contest_exists`, so the request is refused
+    // before anything is written.
+    if (body.nextPageToken != null) {
+      throw ArgumentError(
+        'An import stores a complete archive; a body that carries a '
+        'next_page_token is one page of several. Download every page and '
+        'import the merged archive.',
+      );
+    }
     // No contest-director check: the contest does not exist yet. The service
     // checks the archive's own contest and owner, and refuses a contest that
     // is already stored without changing anything.

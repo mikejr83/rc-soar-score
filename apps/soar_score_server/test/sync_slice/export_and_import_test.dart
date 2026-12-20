@@ -148,6 +148,49 @@ void main() {
         );
         expect(await foreign.count('contests'), 0);
       });
+
+      test('importing a single page leaves no contest behind and a complete retry succeeds', () async {
+        final second = await SyncSliceServer.open(
+          backend,
+          director: source.director,
+        );
+        addTearDown(second.close);
+        final client = second.bridge.clientFor(second.director);
+
+        final sourceClient = source.bridge.clientFor(source.director);
+        final page = await sourceClient.exportContest(
+          contestId,
+          protocolVersion: core.SyncProtocol.protocolVersion,
+          schemaVersion: source.database.schemaVersion,
+        );
+        // The drawn contest fits one page, so the token falls back to a
+        // stand-in for the continuation a multi-page first page would
+        // carry; the handler must refuse any non-null token.
+        final partial = ContestArchiveDto(
+          protocolVersion: core.SyncProtocol.protocolVersion,
+          schemaVersion: source.database.schemaVersion,
+          contestId: contestId,
+          serverSequence: page.serverSequence,
+          data: page.data,
+          nextPageToken: page.nextPageToken ?? 'more-pages-follow',
+        );
+
+        await expectLater(
+          client.importContest(partial),
+          throwsA(
+            isA<ApiHttpError>()
+                .having((e) => e.statusCode, 'statusCode', 400)
+                .having((e) => e.error?.code, 'code', 'invalid_request'),
+          ),
+        );
+        // The archive carries the decided mutation log, so any persisted
+        // partial import would show rows here.
+        expect(await second.count('contests'), 0);
+        expect(await second.count('mutation_records'), 0);
+
+        await client.importContest(exported);
+        expect(await second.count('contests'), 1);
+      });
     });
   });
 }
