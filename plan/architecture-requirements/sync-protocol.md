@@ -265,24 +265,24 @@ Both are recovery operations, not the normal conflict mechanism. Large responses
 
 One list, shared by server and client, defined in `soar_score_core`:
 
-| Code                        | Used with          | Meaning                                                                             |
-| --------------------------- | ------------------ | ----------------------------------------------------------------------------------- |
-| `stale_base`                | Conflict, Rejected | `base_revision` is not current and the change cannot be merged automatically        |
-| `config_revision_conflict`  | Conflict           | Configuration changed on a stale revision; side-by-side resolution is required      |
-| `inactive_installation`     | Rejected           | No open activation for the contest, or the installation is revoked                  |
-| `unknown_matrix_revision`   | Rejected           | A score references a matrix revision the service does not have yet                  |
-| `unknown_flight_group`      | Rejected           | A score references a group the service does not have yet                            |
-| `entity_deleted`            | Rejected           | The entity has a tombstone                                                          |
-| `unique_violation`          | Conflict           | For example two moves into the same lane                                            |
-| `invalid_payload`           | Rejected           | The payload is malformed, names a derived value, or is not a stored entity          |
-| `locked`                    | Rejected           | The score or contest state does not allow modification                              |
-| `unauthorized`              | Rejected           | The account lacks authority for the scope or the entity                             |
-| `director_over_participant` | Conflict (silent)  | A director's official value beat a participant submission                           |
-| `stale_source`              | Rejected           | The promotion's source is no longer the slot's current submission or official score |
-| `unsupported_operation`     | Rejected           | The service does not know the operation or its version                              |
-| `operation_mismatch`        | Rejected           | The operation id was used before with a different payload                           |
+| Code                        | Used with          | Meaning                                                                                            |
+| --------------------------- | ------------------ | -------------------------------------------------------------------------------------------------- |
+| `stale_base`                | Conflict, Rejected | `base_revision` is not current and the change cannot be merged automatically                       |
+| `config_revision_conflict`  | Conflict           | Configuration changed on a stale revision; side-by-side resolution is required                     |
+| `inactive_installation`     | Rejected           | No open activation for the contest, or the installation is revoked                                 |
+| `unknown_matrix_revision`   | Rejected           | A score references a matrix revision the service does not have yet                                 |
+| `unknown_flight_group`      | Rejected           | A score references a group the service does not have yet                                           |
+| `entity_deleted`            | Rejected           | The entity has a tombstone                                                                         |
+| `unique_violation`          | Conflict           | For example two moves into the same lane                                                           |
+| `invalid_payload`           | Rejected           | The payload is malformed, names a derived value, or is not a stored entity                         |
+| `locked`                    | Rejected           | The score or contest state does not allow modification                                             |
+| `unauthorized`              | Rejected           | The account lacks authority for the scope or the entity                                            |
+| `director_over_participant` | Conflict (silent)  | A director's official value beat a participant submission                                          |
+| `stale_source`              | Rejected           | The promotion's source is no longer the slot's current submission or official score                |
+| `unsupported_operation`     | Rejected           | The service does not know the operation or its version                                             |
+| `operation_mismatch`        | Rejected           | The operation id was used before with a different payload                                          |
 | `pilot_limit_reached`       | Rejected           | A new pilot would take the director's list past 300 pilots (updates and deletes are never refused) |
-| `not_link_manager`          | Rejected           | Another installation manages the director's remembered GliderScore pilot links      |
+| `not_link_manager`          | Rejected           | Another installation manages the director's remembered GliderScore pilot links                     |
 
 **Remembered pilot links.** The first installation to write a `PilotImportLink` of a director manages the links. The service rejects link saves and deletes from any other installation with `not_link_manager`, whether live or queued, except the deletion of links that went with a deleted participant. Decisions and the service's own changes are never refused. A director's choice on an existing disagreement (`unique_violation`) may name another participant (`merged` with `participant_profile_id`), which is checked when the decision is saved.
 

@@ -20,16 +20,16 @@ Start from the [template](pilots-template.csv).
   before the review; split it and import the parts.
 - Blank rows are ignored. Rows in the review and its warnings are numbered by the line of the file they start on, as a text editor shows it (the header is usually line 1).
 
-| Column        | Required | Participant field | Notes                                                                    |
-| ------------- | -------- | ----------------- | ------------------------------------------------------------------------ |
-| `first_name`  | yes      | First name        | A row without a first and last name is skipped, and the review says which |
-| `last_name`   | yes      | Last name         |                                                                          |
-| `email`       | no       | Email             | An address that is not valid is left blank, with a warning               |
-| `fai_number`  | no       | FAI number        | `0` means none                                                           |
-| `national_id` | no       | National ID       | `0` means none                                                           |
-| `club`        | no       | Club              |                                                                          |
-| `city`        | no       | City              |                                                                          |
-| `state`       | no       | State             |                                                                          |
+| Column        | Required | Participant field | Notes                                                                                                 |
+| ------------- | -------- | ----------------- | ----------------------------------------------------------------------------------------------------- |
+| `first_name`  | yes      | First name        | A row without a first and last name is skipped, and the review says which                             |
+| `last_name`   | yes      | Last name         |                                                                                                       |
+| `email`       | no       | Email             | An address that is not valid is left blank, with a warning                                            |
+| `fai_number`  | no       | FAI number        | `0` means none                                                                                        |
+| `national_id` | no       | National ID       | `0` means none                                                                                        |
+| `club`        | no       | Club              |                                                                                                       |
+| `city`        | no       | City              |                                                                                                       |
+| `state`       | no       | State             |                                                                                                       |
 | `country`     | no       | Country           | The English name, or a three-letter code such as `USA`; unknown values are left blank, with a warning |
 
 Put a value that contains a comma in double quotes, and write a double quote

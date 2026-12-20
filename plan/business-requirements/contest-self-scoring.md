@@ -155,11 +155,11 @@ A pilot who has entered a score and then retires expects to fly no round that ha
 
 The two kinds of empty round differ in how they are shown, not in the score:
 
-| Round                                                        | Score | Preliminary | Shown as                                              |
-| ------------------------------------------------------------ | ----- | ----------- | ----------------------------------------------------- |
-| **Retired**: at or after the pilot's retirement round        | 0     | No          | Retired, never missing                                |
-| **Missed**: before the retirement round, with no entry       | 0     | Yes         | Missing; the director sees a score is missing         |
-| Flown zero (a score of 0 was entered)                        | 0     | No          | A plain 0, with the reason where the view shows one   |
+| Round                                                  | Score | Preliminary | Shown as                                            |
+| ------------------------------------------------------ | ----- | ----------- | --------------------------------------------------- |
+| **Retired**: at or after the pilot's retirement round  | 0     | No          | Retired, never missing                              |
+| **Missed**: before the retirement round, with no entry | 0     | Yes         | Missing; the director sees a score is missing       |
+| Flown zero (a score of 0 was entered)                  | 0     | No          | A plain 0, with the reason where the view shows one |
 
 A retired round counts as 0 in the total, can be the round a drop removes, ranks like any other 0, and does not make the standing preliminary. The retirement round gap case follows from rule R: when a pilot has entries in rounds 1 and 3 and retires, R is 4, round 2 is missed (and keeps results preliminary until the director scores or excuses it) and rounds 4 on are retired.
 
