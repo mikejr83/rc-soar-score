@@ -85,8 +85,9 @@ class BridgedExchange {
 /// The in-process bridge between an [ApiClient] and the shelf handler.
 ///
 /// It records every exchange it carries, can drop every request as an
-/// unreachable service does, and can lose the answer of one mutation-carrying
-/// exchange after the handler has committed it.
+/// unreachable service does, can lose the answer of one mutation-carrying
+/// exchange after the handler has committed it, and can answer every request
+/// with the expired-token 401 the auth layer sends.
 class SyncSliceBridge {
   SyncSliceBridge(this._handler);
 
@@ -99,6 +100,7 @@ class SyncSliceBridge {
 
   bool _offline = false;
   bool _failNextMutationExchange = false;
+  bool _tokenExpired = false;
 
   /// An [ApiClient] whose requests go through the bridge, acting as
   /// [director].
@@ -121,9 +123,32 @@ class SyncSliceBridge {
   void failNextMutationExchangeAfterCommit() =>
       _failNextMutationExchange = true;
 
+  /// Every request is answered with the expired-token 401 the auth layer
+  /// sends (`unauthorized`, `www-authenticate: Bearer`) until [renewToken]:
+  /// nothing reaches the handler, so nothing is recorded or committed. This
+  /// is the shape `bearerAuth` answers a bad token with, not a plainer one,
+  /// so the client sees exactly what a real expired token produces.
+  void expireToken() => _tokenExpired = true;
+
+  /// The token works again; requests reach the handler once more.
+  void renewToken() => _tokenExpired = false;
+
+  static http.Response _expiredTokenResponse() => http.Response(
+    '{"error":{"code":"unauthorized","message":"The token is not valid.",'
+        '"requestId":null}}',
+    401,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'www-authenticate': 'Bearer',
+    },
+  );
+
   Future<http.Response> _serve(http.Request request) async {
     if (_offline) {
       throw http.ClientException('the bridge is offline');
+    }
+    if (_tokenExpired) {
+      return _expiredTokenResponse();
     }
     final response = await _handler(
       shelf.Request(
@@ -246,9 +271,18 @@ class SyncSliceServer {
 
   final Future<void> Function()? _drop;
 
-  /// Another installation, connecting through the same bridge.
-  Future<SyncSliceInstallation> openInstallation({String? label}) =>
-      SyncSliceInstallation._connect(this, label: label);
+  /// Another installation, connecting through the same bridge. [schemaVersion]
+  /// is the schema the engine reports in its exchanges; it defaults to the
+  /// installation database's own, and a test lowers it to stand in for an
+  /// installation from an older app build.
+  Future<SyncSliceInstallation> openInstallation({
+    String? label,
+    int? schemaVersion,
+  }) => SyncSliceInstallation._connect(
+    this,
+    label: label,
+    schemaVersion: schemaVersion,
+  );
 
   /// The number of rows in [table].
   Future<int> count(String table) async =>
@@ -269,6 +303,7 @@ class SyncSliceInstallation {
     this.database,
     this.installationId,
     String label,
+    int schemaVersion,
   ) {
     syncStore = DriftSyncStore(database);
     applier = DriftReplicatedChangeApplier(
@@ -283,7 +318,7 @@ class SyncSliceInstallation {
         installationId: installationId,
         label: label,
         platform: core.Platform.windows,
-        schemaVersion: database.schemaVersion,
+        schemaVersion: schemaVersion,
       ),
     );
   }
@@ -291,6 +326,7 @@ class SyncSliceInstallation {
   static Future<SyncSliceInstallation> _connect(
     SyncSliceServer server, {
     String? label,
+    int? schemaVersion,
   }) async {
     final database = SoarScoreDatabase(
       NativeDatabase.memory(),
@@ -302,6 +338,7 @@ class SyncSliceInstallation {
       database,
       core.Id.create(),
       label ?? 'Slice laptop',
+      schemaVersion ?? database.schemaVersion,
     );
   }
 
@@ -463,11 +500,13 @@ Future<core.ScoreEntryResult> enterOfficial(
   core.Id assignmentId, {
   required String clientMutationId,
   int baseScoreRevision = 0,
+  String? reason,
 }) => ScoresService(installation.repository).enterOfficialScore(
   contestId,
   assignmentId,
   clientMutationId: clientMutationId,
   baseScoreRevision: baseScoreRevision,
+  reason: reason,
   components: const {
     'time_flown': 540,
     'launch_height': 200,
