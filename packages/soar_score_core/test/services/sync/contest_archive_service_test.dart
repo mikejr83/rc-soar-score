@@ -193,6 +193,46 @@ void main() {
       expect(second.nextPageToken, isNull);
     });
 
+    test('a table the page holds no rows of is still a key', () async {
+      final service = makeService(
+        store: _FakeStore(
+          build: ContestArchiveBuild(
+            contestId: contest,
+            serverSequence: 7,
+            tables: {
+              'contests': [_row('c1')],
+              'rounds': [_row('r2')],
+              'tombstones': <Map<String, Object?>>[],
+            },
+          ),
+        ),
+        pageSize: 1,
+      );
+
+      final first = await service.archive(
+        accountId: account,
+        contestId: contest,
+        full: false,
+        protocolVersion: 1,
+        schemaVersion: 1,
+      );
+      expect(first.data.keys, ['contests', 'rounds', 'tombstones']);
+      expect(first.data['tombstones'], isEmpty);
+
+      final second = await service.archive(
+        accountId: account,
+        contestId: contest,
+        full: false,
+        protocolVersion: 1,
+        schemaVersion: 1,
+        pageToken: first.nextPageToken!,
+      );
+      expect(second.data.keys, ['contests', 'rounds', 'tombstones']);
+      expect(second.data['rounds'], hasLength(1));
+      expect(second.data['tombstones'], isEmpty);
+      expect(second.nextPageToken, isNull);
+    });
+
     test('a token of another kind or contest is refused', () async {
       final service = makeService(store: _FakeStore(build: build()), pageSize: 2);
       final first = await service.archive(

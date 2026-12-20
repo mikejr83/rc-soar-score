@@ -29,7 +29,9 @@ class ContestArchivePage {
   /// The contest scope's highest log sequence in the archive's snapshot.
   final int serverSequence;
 
-  /// The rows of this page, by table.
+  /// The rows of this page, by table. Every archive table is a key: a table
+  /// the page holds no rows of is an empty list, so the pages of a download
+  /// merge into the full table set the import requires.
   final ContestArchiveTables data;
 
   /// The token that continues past this page, or null at the end.
@@ -112,9 +114,11 @@ class ContestArchiveService {
       );
     }
     final end = (offset + pageSize).clamp(0, flat.length);
-    final data = <String, List<Map<String, Object?>>>{};
+    final data = <String, List<Map<String, Object?>>>{
+      for (final table in build.tables.keys) table: <Map<String, Object?>>[],
+    };
     for (final (table, row) in flat.sublist(offset, end)) {
-      (data[table] ??= <Map<String, Object?>>[]).add(row);
+      data[table]!.add(row);
     }
     return ContestArchivePage(
       serverSequence: build.serverSequence,

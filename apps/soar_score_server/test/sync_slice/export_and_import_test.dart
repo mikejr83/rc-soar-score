@@ -23,12 +23,10 @@ import 'sync_slice_support.dart';
 /// `contest_exists` and changes nothing, and an account that does not own the
 /// contest is refused with `not_director`.
 ///
-/// The export is paged, and the service's paging leaves out the exchange
-/// tables a contest holds no rows of, while the import requires every exchange
-/// table to be present. The test re-adds those tables as empty lists before
-/// importing, so the round trip exercises the import path; the export-side gap
-/// is recorded as a defect in the issue #91 report rather than papered over
-/// here.
+/// The export is paged, and every page carries every exchange table as a
+/// key — empty lists where the page holds no rows of a table — so the merged
+/// download carries the full table set the import requires and the round trip
+/// runs the way a real client runs it.
 void main() {
   forEachSyncSliceBackend((backend) {
     group('scenario 13 — export and import', () {
@@ -61,7 +59,7 @@ void main() {
             actorId: source.director,
           ),
         );
-        exported = await _exportDensified(source, contestId);
+        exported = await _exportAllPages(source, contestId);
         exportedMutationCount =
             (exported.data['mutation_records'] as List?)?.length ?? 0;
       });
@@ -155,10 +153,11 @@ void main() {
   });
 }
 
-/// Exports [contestId] from [source], following every page, and returns the
-/// archive with the exchange tables the paging left out re-added as empty
-/// lists, so the import's "every table present" rule holds.
-Future<ContestArchiveDto> _exportDensified(
+/// Exports [contestId] from [source], following every page and merging the
+/// rows, and returns the archive. Every exchange table is a key on every
+/// page, so the merged archive carries the full table set the import's
+/// "every table present" rule requires.
+Future<ContestArchiveDto> _exportAllPages(
   SyncSliceServer source,
   core.Id contestId,
 ) async {
@@ -186,15 +185,17 @@ Future<ContestArchiveDto> _exportDensified(
     for (final t in contestExchangeTables) t.table,
     for (final t in directorExchangeTables) t.table,
   };
+  expect(
+    merged.keys,
+    containsAll(expected),
+    reason: 'the merged export carries every exchange table',
+  );
   return ContestArchiveDto(
     protocolVersion: core.SyncProtocol.protocolVersion,
     schemaVersion: source.database.schemaVersion,
     contestId: contestId,
     serverSequence: serverSequence,
-    data: <String, Object?>{
-      for (final table in expected) table: <Map<String, Object?>>[],
-      ...merged,
-    },
+    data: merged,
   );
 }
 
