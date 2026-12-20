@@ -25,16 +25,19 @@ void main() {
     'mutations': <Object?>[],
   };
 
-  test('info publishes the database schema version as its only range', () async {
-    final response = await api.send('GET', '/sync/info');
+  test(
+    'info publishes the database schema version as its only range',
+    () async {
+      final response = await api.send('GET', '/sync/info');
 
-    expect(response.statusCode, 200);
-    final json = await api.json(response);
-    expect(json['protocol_version'], 1);
-    expect(json['min_protocol_version'], 1);
-    expect(json['min_schema_version'], 7);
-    expect(json['max_schema_version'], 7);
-  });
+      expect(response.statusCode, 200);
+      final json = await api.json(response);
+      expect(json['protocol_version'], 1);
+      expect(json['min_protocol_version'], 1);
+      expect(json['min_schema_version'], 7);
+      expect(json['max_schema_version'], 7);
+    },
+  );
 
   test('an older schema is told to update before syncing (426)', () async {
     // The installation is unknown, which would answer 403 once the versions
@@ -46,10 +49,7 @@ void main() {
     );
 
     expect(response.statusCode, 426);
-    expect(
-      (await api.errorOf(response))['code'],
-      'schema_too_old',
-    );
+    expect((await api.errorOf(response))['code'], 'schema_too_old');
   });
 
   test('a newer schema is told to wait (409)', () async {
@@ -83,11 +83,7 @@ void main() {
   test('versions inside the range pass the negotiation gate', () async {
     // The stub repository has no sync acceptor store, so processing stops
     // after the gate; the point is that no version refusal comes back.
-    final response = await api.send(
-      'POST',
-      '/sync/exchange',
-      body: exchange(),
-    );
+    final response = await api.send('POST', '/sync/exchange', body: exchange());
 
     expect(response.statusCode, isNot(426));
     expect(response.statusCode, isNot(409));

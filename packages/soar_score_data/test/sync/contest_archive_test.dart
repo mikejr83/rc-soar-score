@@ -79,27 +79,30 @@ void _tests(Backend backend) {
     expect(ids, orderedEquals([...ids]..sort()));
   });
 
-  test('the export carries the history and the publication references', () async {
-    final (harness, contestId) = await uploadedContest(backend);
-    final store = harness.serverRepository.syncAcceptorStore;
+  test(
+    'the export carries the history and the publication references',
+    () async {
+      final (harness, contestId) = await uploadedContest(backend);
+      final store = harness.serverRepository.syncAcceptorStore;
 
-    final build = await store.buildContestArchive(contestId, full: true);
+      final build = await store.buildContestArchive(contestId, full: true);
 
-    for (final table in [
-      'score_attempts',
-      'mutation_records',
-      'conflict_records',
-      'audit_events',
-      'tombstones',
-    ]) {
-      expect(build.tables.containsKey(table), isTrue, reason: table);
-    }
-    expect(build.tables['mutation_records'], isNotEmpty);
-    expect(build.tables.containsKey('publication_references'), isTrue);
-    for (final row in build.tables['publication_references']!) {
-      expect(row.containsKey('verification_email'), isFalse);
-    }
-  });
+      for (final table in [
+        'score_attempts',
+        'mutation_records',
+        'conflict_records',
+        'audit_events',
+        'tombstones',
+      ]) {
+        expect(build.tables.containsKey(table), isTrue, reason: table);
+      }
+      expect(build.tables['mutation_records'], isNotEmpty);
+      expect(build.tables.containsKey('publication_references'), isTrue);
+      for (final row in build.tables['publication_references']!) {
+        expect(row.containsKey('verification_email'), isFalse);
+      }
+    },
+  );
 
   test('the build refuses a contest that is not stored', () async {
     final harness = await AcceptorHarness.open(backend);
@@ -128,11 +131,7 @@ void _tests(Backend backend) {
     };
 
     final receipt = await store.importContestArchive(
-      archiveOf(
-        export.tables,
-        contestId: contestId,
-        owner: harness.account,
-      ),
+      archiveOf(export.tables, contestId: contestId, owner: harness.account),
     );
 
     expect(receipt.contestId, contestId);
@@ -157,16 +156,15 @@ void _tests(Backend backend) {
       'score_placeholders',
     ]) {
       final stored = [
-        for (final row in await target.stores
-            .of(_entityTypeOf(table))
-            .whereIdJson(_contestColumnOf(table), contestId))
+        for (final row
+            in await target.stores
+                .of(_entityTypeOf(table))
+                .whereIdJson(_contestColumnOf(table), contestId))
           row['id'],
       ];
       expect(
         stored,
-        orderedEquals([
-          for (final row in export.tables[table]!) row['id'],
-        ]),
+        orderedEquals([for (final row in export.tables[table]!) row['id']]),
         reason: table,
       );
     }
@@ -178,28 +176,35 @@ void _tests(Backend backend) {
     expect(audit.single['actor_id'], harness.account.value);
   });
 
-  test('an import of a stored contest is refused and changes nothing', () async {
-    final (harness, contestId) = await uploadedContest(backend);
-    final export = await harness.serverRepository.syncAcceptorStore
-        .buildContestArchive(contestId, full: true);
-    final target = await targetServer(backend);
-    final store = Repository(target.db).syncAcceptorStore;
-    final archive = archiveOf(
-      export.tables,
-      contestId: contestId,
-      owner: harness.account,
-    );
-    await store.importContestArchive(archive);
-    final contests = await target.count('contests');
+  test(
+    'an import of a stored contest is refused and changes nothing',
+    () async {
+      final (harness, contestId) = await uploadedContest(backend);
+      final export = await harness.serverRepository.syncAcceptorStore
+          .buildContestArchive(contestId, full: true);
+      final target = await targetServer(backend);
+      final store = Repository(target.db).syncAcceptorStore;
+      final archive = archiveOf(
+        export.tables,
+        contestId: contestId,
+        owner: harness.account,
+      );
+      await store.importContestArchive(archive);
+      final contests = await target.count('contests');
 
-    expect(
-      () => store.importContestArchive(archive),
-      throwsA(
-        isA<core.SyncRefusal>().having((e) => e.code, 'code', 'contest_exists'),
-      ),
-    );
-    expect(await target.count('contests'), contests);
-  });
+      expect(
+        () => store.importContestArchive(archive),
+        throwsA(
+          isA<core.SyncRefusal>().having(
+            (e) => e.code,
+            'code',
+            'contest_exists',
+          ),
+        ),
+      );
+      expect(await target.count('contests'), contests);
+    },
+  );
 
   test('an import of another account\'s archive is refused', () async {
     final (harness, contestId) = await uploadedContest(backend);
@@ -210,11 +215,7 @@ void _tests(Backend backend) {
 
     expect(
       () => store.importContestArchive(
-        archiveOf(
-          export.tables,
-          contestId: contestId,
-          owner: core.Id.create(),
-        ),
+        archiveOf(export.tables, contestId: contestId, owner: core.Id.create()),
       ),
       throwsA(isA<core.ForbiddenError>()),
     );
@@ -276,10 +277,7 @@ void _tests(Backend backend) {
     // The same profile, edited elsewhere since the export.
     final changed = {
       for (final row in export.tables['participant_profiles']!)
-        row['id']: {
-          ...row,
-          'first_name': '${row['first_name']} edited',
-        },
+        row['id']: {...row, 'first_name': '${row['first_name']} edited'},
     };
     export.tables['participant_profiles'] = changed.values.toList();
 
@@ -309,11 +307,7 @@ void _tests(Backend backend) {
     final store = Repository(target.db).syncAcceptorStore;
 
     final receipt = await store.importContestArchive(
-      archiveOf(
-        export.tables,
-        contestId: contestId,
-        owner: harness.account,
-      ),
+      archiveOf(export.tables, contestId: contestId, owner: harness.account),
     );
 
     expect(receipt.rowCount, greaterThan(0));
@@ -335,11 +329,7 @@ void _tests(Backend backend) {
 
     expect(
       () => store.importContestArchive(
-        archiveOf(
-          export.tables,
-          contestId: contestId,
-          owner: harness.account,
-        ),
+        archiveOf(export.tables, contestId: contestId, owner: harness.account),
       ),
       throwsA(isA<ArgumentError>()),
     );
@@ -365,10 +355,7 @@ void _tests(Backend backend) {
       expect(error, isA<ArgumentError>(), reason: 'the archive was accepted');
     }
 
-    await refuses({
-      ...export.tables,
-      'bogus_table': <Map<String, Object?>>[],
-    });
+    await refuses({...export.tables, 'bogus_table': <Map<String, Object?>>[]});
     final missing = {...export.tables}..remove('rounds');
     await refuses(missing);
     await refuses({

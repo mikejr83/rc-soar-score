@@ -135,7 +135,7 @@ class SyncSliceBridge {
 
   static http.Response _expiredTokenResponse() => http.Response(
     '{"error":{"code":"unauthorized","message":"The token is not valid.",'
-        '"requestId":null}}',
+    '"requestId":null}}',
     401,
     headers: {
       'content-type': 'application/json; charset=utf-8',
@@ -172,7 +172,8 @@ class SyncSliceBridge {
           mutationCount: mutations.length,
           clientMutationIds: [
             for (final mutation in mutations)
-              (mutation as Map<String, Object?>)['client_mutation_id'] as String,
+              (mutation as Map<String, Object?>)['client_mutation_id']
+                  as String,
           ],
           firstUpload: body['first_upload'] as String?,
         ),
@@ -291,7 +292,9 @@ class SyncSliceServer {
 
   /// The number of rows in [table].
   Future<int> count(String table) async =>
-      (await database.customSelect('SELECT COUNT(*) AS n FROM $table').getSingle())
+      (await database
+              .customSelect('SELECT COUNT(*) AS n FROM $table')
+              .getSingle())
           .read<int>('n');
 
   Future<void> close() async {
@@ -382,7 +385,9 @@ class SyncSliceInstallation {
 
   /// The number of rows in [table] of this installation's database.
   Future<int> count(String table) async =>
-      (await database.customSelect('SELECT COUNT(*) AS n FROM $table').getSingle())
+      (await database
+              .customSelect('SELECT COUNT(*) AS n FROM $table')
+              .getSingle())
           .read<int>('n');
 
   Future<void> close() => database.close();

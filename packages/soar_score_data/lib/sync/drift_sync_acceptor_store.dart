@@ -51,9 +51,7 @@ class DriftSyncAcceptorStore implements core.SyncAcceptorStore {
   @override
   Future<core.ContestImportReceipt> importContestArchive(
     core.ContestArchiveImport archive,
-  ) => transaction(
-    (_) => ContestArchiver(_db, _stores).import(archive),
-  );
+  ) => transaction((_) => ContestArchiver(_db, _stores).import(archive));
 }
 
 /// [error] as a [core.SyncConstraintError] when it is a broken unique or

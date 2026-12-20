@@ -43,148 +43,135 @@ void main() {
       await server.close();
     });
 
-    test(
-      'two revisions of the same number conflict side by side and the decision renumbers',
-      () async {
-        final contestId = await drawContest(office.repository, server.director);
-        final scope = core.ContestScopeKey(contestId);
-        expect(
-          await office.sync(core.DirectorScopeKey(server.director)),
-          isNull,
-        );
-        expect(await office.sync(scope), isNull);
-        expect(
-          await laptop.sync(core.DirectorScopeKey(server.director)),
-          isNull,
-        );
-        expect(await laptop.sync(scope), isNull);
+    test('two revisions of the same number conflict side by side and the decision renumbers', () async {
+      final contestId = await drawContest(office.repository, server.director);
+      final scope = core.ContestScopeKey(contestId);
+      expect(await office.sync(core.DirectorScopeKey(server.director)), isNull);
+      expect(await office.sync(scope), isNull);
+      expect(await laptop.sync(core.DirectorScopeKey(server.director)), isNull);
+      expect(await laptop.sync(scope), isNull);
 
-        core.MutationMetadata meta(String id) => core.MutationMetadata(
-          clientMutationId: id,
-          authority: core.Authority.director,
-          clientTime: DateTime.utc(2026, 10, 14),
-          actorId: server.director,
-        );
+      core.MutationMetadata meta(String id) => core.MutationMetadata(
+        clientMutationId: id,
+        authority: core.Authority.director,
+        clientTime: DateTime.utc(2026, 10, 14),
+        actorId: server.director,
+      );
 
-        // The office saves the next revision (700 seconds) and syncs it.
-        final officeLatest = await ContestConfigurationService(
-          office.repository,
-        ).latest(contestId);
-        await ContestConfigurationService(office.repository).save(
-          contestId,
-          ConfigurationInput(
-            baseRevisionNumber: officeLatest.revisionNumber,
-            disciplineProfileId: officeLatest.disciplineProfileId,
-            config: core.ContestConfig(
-              core: officeLatest.config.core,
-              discipline: const {'working_time': 700},
-            ),
+      // The office saves the next revision (700 seconds) and syncs it.
+      final officeLatest = await ContestConfigurationService(office.repository)
+          .latest(contestId);
+      await ContestConfigurationService(office.repository).save(
+        contestId,
+        ConfigurationInput(
+          baseRevisionNumber: officeLatest.revisionNumber,
+          disciplineProfileId: officeLatest.disciplineProfileId,
+          config: core.ContestConfig(
+            core: officeLatest.config.core,
+            discipline: const {'working_time': 700},
           ),
-          createdBy: server.director,
-          metadata: meta('cfg-office-2'),
-        );
-        expect(await office.sync(scope), isNull);
-        final officeCfg = await ContestConfigurationService(
-          office.repository,
-        ).latest(contestId);
-        expect(officeCfg.revisionNumber, 2);
+        ),
+        createdBy: server.director,
+        metadata: meta('cfg-office-2'),
+      );
+      expect(await office.sync(scope), isNull);
+      final officeCfg = await ContestConfigurationService(office.repository)
+          .latest(contestId);
+      expect(officeCfg.revisionNumber, 2);
 
-        // The laptop takes over the contest's administration: a contest has
-        // one open activation, held by the installation that writes to it,
-        // and the laptop's competing revision has to reach the service.
-        await InstallationSyncService(server.repository).activate(
-          accountId: server.director,
-          contestId: contestId,
-          installationId: laptop.installationId,
-          kind: core.ActivationKind.replacement,
-        );
+      // The laptop takes over the contest's administration: a contest has
+      // one open activation, held by the installation that writes to it,
+      // and the laptop's competing revision has to reach the service.
+      await InstallationSyncService(server.repository).activate(
+        accountId: server.director,
+        contestId: contestId,
+        installationId: laptop.installationId,
+        kind: core.ActivationKind.replacement,
+      );
 
-        // The laptop holds a revision of the same number (650 seconds). It
-        // never saw the office's, and the service numbers revisions, so the
-        // laptop's reaches the service only through its outbox: the office's
-        // shape with a fresh id, claiming the number 2 the office took. No
-        // entity row is written locally, so the laptop's pull applies the
-        // office's revision cleanly and the push carries the laptop's.
-        final competingId = core.Id.create();
-        final competing = {
-          ...officeCfg.toJson(),
-          'id': competingId.value,
-          'config': {
-            ...officeCfg.config.toJson(),
-            'discipline': const {'working_time': 650},
-          },
-        };
-        await laptop.database.customStatement(
-          'INSERT INTO mutation_records (id, contest_id, owner_account_id, '
-          'sequence, entity_type, entity_id, base_revision, client_mutation_id, '
-          'actor_id, authority, source_installation_id, source_device, '
-          'client_time, server_acceptance_time, server_rejection_time, '
-          'acknowledged_at, payload, outcome, reason_code, error_message, '
-          'depends_on_mutation_id, aggregate_id) '
-          'VALUES (?, ?, NULL, NULL, ?, ?, NULL, ?, ?, ?, NULL, NULL, ?, '
-          'NULL, NULL, NULL, ?, ?, NULL, NULL, NULL, NULL)',
-          [
-            core.Id.create().value,
-            contestId.value,
-            'ContestConfigurationRevision',
-            competingId.value,
-            'cfg-laptop-2',
-            server.director.value,
-            // The exact text of Authority.director in
-            // plan/data-model/enumerations.md; the enum exposes no getter.
-            'Director',
-            DateTime.utc(2026, 10, 14).toIso8601String(),
-            jsonEncode(MutationPayload.save(competing).toJson()),
-            'Pending',
-          ],
-        );
+      // The laptop holds a revision of the same number (650 seconds). It
+      // never saw the office's, and the service numbers revisions, so the
+      // laptop's reaches the service only through its outbox: the office's
+      // shape with a fresh id, claiming the number 2 the office took. No
+      // entity row is written locally, so the laptop's pull applies the
+      // office's revision cleanly and the push carries the laptop's.
+      final competingId = core.Id.create();
+      final competing = {
+        ...officeCfg.toJson(),
+        'id': competingId.value,
+        'config': {
+          ...officeCfg.config.toJson(),
+          'discipline': const {'working_time': 650},
+        },
+      };
+      await laptop.database.customStatement(
+        'INSERT INTO mutation_records (id, contest_id, owner_account_id, '
+        'sequence, entity_type, entity_id, base_revision, client_mutation_id, '
+        'actor_id, authority, source_installation_id, source_device, '
+        'client_time, server_acceptance_time, server_rejection_time, '
+        'acknowledged_at, payload, outcome, reason_code, error_message, '
+        'depends_on_mutation_id, aggregate_id) '
+        'VALUES (?, ?, NULL, NULL, ?, ?, NULL, ?, ?, ?, NULL, NULL, ?, '
+        'NULL, NULL, NULL, ?, ?, NULL, NULL, NULL, NULL)',
+        [
+          core.Id.create().value,
+          contestId.value,
+          'ContestConfigurationRevision',
+          competingId.value,
+          'cfg-laptop-2',
+          server.director.value,
+          // The exact text of Authority.director in
+          // plan/data-model/enumerations.md; the enum exposes no getter.
+          'Director',
+          DateTime.utc(2026, 10, 14).toIso8601String(),
+          jsonEncode(MutationPayload.save(competing).toJson()),
+          'Pending',
+        ],
+      );
 
-        // The laptop reconnects: the service keeps the office's revision and
-        // records the laptop's as a conflict.
-        expect(await laptop.sync(scope), isNull);
-        expect(await office.sync(scope), isNull);
+      // The laptop reconnects: the service keeps the office's revision and
+      // records the laptop's as a conflict.
+      expect(await laptop.sync(scope), isNull);
+      expect(await office.sync(scope), isNull);
 
-        final conflicts = await office.syncStore.conflictsNeedingAction(scope);
-        expect(conflicts, hasLength(1));
-        final conflict = conflicts.single;
-        expect(conflict.reasonCode, 'config_revision_conflict');
-        expect(conflict.requiresAction, isTrue);
-        expect(conflict.entityId, competingId);
-        // Both revisions are held side by side: the accepted office one and
-        // the competing laptop one.
-        expect(conflict.acceptedPayload?['id'], officeCfg.id.value);
-        expect(conflict.competingPayload?['id'], competingId.value);
+      final conflicts = await office.syncStore.conflictsNeedingAction(scope);
+      expect(conflicts, hasLength(1));
+      final conflict = conflicts.single;
+      expect(conflict.reasonCode, 'config_revision_conflict');
+      expect(conflict.requiresAction, isTrue);
+      expect(conflict.entityId, competingId);
+      // Both revisions are held side by side: the accepted office one and
+      // the competing laptop one.
+      expect(conflict.acceptedPayload?['id'], officeCfg.id.value);
+      expect(conflict.competingPayload?['id'], competingId.value);
 
-        // The director takes the laptop's revision.
-        final outcome = await office.engine.resolveConflict(
-          scope,
-          conflict.id,
-          clientMutationId: 'resolve-cfg-1',
-          choice: core.ConflictResolutionChoice.tookCompeting,
-        );
-        expect(outcome.failure, isNull);
-        expect(outcome.result?.outcome, core.MutationOutcome.accepted);
+      // The director takes the laptop's revision.
+      final outcome = await office.engine.resolveConflict(
+        scope,
+        conflict.id,
+        clientMutationId: 'resolve-cfg-1',
+        choice: core.ConflictResolutionChoice.tookCompeting,
+      );
+      expect(outcome.failure, isNull);
+      expect(outcome.result?.outcome, core.MutationOutcome.accepted);
 
-        // No conflict waits for a decision any more.
-        expect(await office.syncStore.conflictsNeedingAction(scope), isEmpty);
+      // No conflict waits for a decision any more.
+      expect(await office.syncStore.conflictsNeedingAction(scope), isEmpty);
 
-        // The service renumbered the laptop's revision to the next free one.
-        final revisions = await ContestConfigurationService(
-          server.repository,
-        ).revisions(contestId);
-        expect([for (final r in revisions) r.revisionNumber], [1, 2, 3]);
-        expect(revisions.last.id, competingId);
-        expect(revisions.last.config.discipline['working_time'], 650);
+      // The service renumbered the laptop's revision to the next free one.
+      final revisions = await ContestConfigurationService(server.repository)
+          .revisions(contestId);
+      expect([for (final r in revisions) r.revisionNumber], [1, 2, 3]);
+      expect(revisions.last.id, competingId);
+      expect(revisions.last.config.discipline['working_time'], 650);
 
-        // The laptop ends on the renumbered series, with nothing pending.
-        expect(await laptop.sync(scope), isNull);
-        final laptopFinal = await ContestConfigurationService(
-          laptop.repository,
-        ).latest(contestId);
-        expect(laptopFinal.revisionNumber, 3);
-        expect(laptopFinal.config.discipline['working_time'], 650);
-        expect(await laptop.pendingCount(scope), 0);
-      },
-    );
+      // The laptop ends on the renumbered series, with nothing pending.
+      expect(await laptop.sync(scope), isNull);
+      final laptopFinal = await ContestConfigurationService(laptop.repository)
+          .latest(contestId);
+      expect(laptopFinal.revisionNumber, 3);
+      expect(laptopFinal.config.discipline['working_time'], 650);
+      expect(await laptop.pendingCount(scope), 0);
+    });
   });
 }

@@ -26,70 +26,69 @@ void main() {
       await server.close();
     });
 
-    test('a retry after a lost answer commits the score exactly once', () async {
-      final contestId = await drawContest(laptop.repository, server.director);
-      final scope = core.ContestScopeKey(contestId);
-      expect(await laptop.sync(core.DirectorScopeKey(server.director)), isNull);
-      expect(await laptop.sync(scope), isNull);
+    test(
+      'a retry after a lost answer commits the score exactly once',
+      () async {
+        final contestId = await drawContest(laptop.repository, server.director);
+        final scope = core.ContestScopeKey(contestId);
+        expect(
+          await laptop.sync(core.DirectorScopeKey(server.director)),
+          isNull,
+        );
+        expect(await laptop.sync(scope), isNull);
 
-      final slots = await firstRoundSlots(laptop.repository, contestId);
-      await enterOfficial(
-        laptop,
-        contestId,
-        slots.first,
-        clientMutationId: 'entry-timeout',
-      );
-      expect(await laptop.pendingCount(scope), greaterThan(0));
+        final slots = await firstRoundSlots(laptop.repository, contestId);
+        await enterOfficial(
+          laptop,
+          contestId,
+          slots.first,
+          clientMutationId: 'entry-timeout',
+        );
+        expect(await laptop.pendingCount(scope), greaterThan(0));
 
-      // The next mutation-carrying exchange commits on the service and then
-      // loses its answer, as a timeout after the commit would.
-      server.bridge.failNextMutationExchangeAfterCommit();
-      expect(
-        await laptop.sync(scope),
-        SyncFailureKind.offline,
-      );
+        // The next mutation-carrying exchange commits on the service and then
+        // loses its answer, as a timeout after the commit would.
+        server.bridge.failNextMutationExchangeAfterCommit();
+        expect(await laptop.sync(scope), SyncFailureKind.offline);
 
-      // The service committed the score although the laptop never saw it.
-      expect(await server.count('official_scores'), 1);
-      expect(await server.count('score_attempts'), 1);
-      final committedRecords = (await server.database
-              .customSelect(
-                'SELECT COUNT(*) AS n FROM mutation_records',
-              )
-              .getSingle())
-          .read<int>('n');
+        // The service committed the score although the laptop never saw it.
+        expect(await server.count('official_scores'), 1);
+        expect(await server.count('score_attempts'), 1);
+        final committedRecords =
+            (await server.database
+                    .customSelect('SELECT COUNT(*) AS n FROM mutation_records')
+                    .getSingle())
+                .read<int>('n');
 
-      // The lost exchange carried the score's mutations...
-      final lost = server.bridge.exchanges.last;
-      expect(lost.mutationCount, greaterThan(0));
+        // The lost exchange carried the score's mutations...
+        final lost = server.bridge.exchanges.last;
+        expect(lost.mutationCount, greaterThan(0));
 
-      // ...and the retry sends them again under the same client mutation ids.
-      expect(await laptop.sync(scope), isNull);
-      final retry = server.bridge.exchanges.last;
-      expect(retry.mutationCount, greaterThan(0));
-      expect(retry.clientMutationIds, lost.clientMutationIds);
+        // ...and the retry sends them again under the same client mutation ids.
+        expect(await laptop.sync(scope), isNull);
+        final retry = server.bridge.exchanges.last;
+        expect(retry.mutationCount, greaterThan(0));
+        expect(retry.clientMutationIds, lost.clientMutationIds);
 
-      // The retry answered with the original outcome and created nothing new:
-      // the score is stored once and the mutation log grew by no row.
-      expect(await server.count('official_scores'), 1);
-      expect(await server.count('score_attempts'), 1);
-      final recordsAfterRetry = (await server.database
-              .customSelect(
-                'SELECT COUNT(*) AS n FROM mutation_records',
-              )
-              .getSingle())
-          .read<int>('n');
-      expect(recordsAfterRetry, committedRecords);
+        // The retry answered with the original outcome and created nothing new:
+        // the score is stored once and the mutation log grew by no row.
+        expect(await server.count('official_scores'), 1);
+        expect(await server.count('score_attempts'), 1);
+        final recordsAfterRetry =
+            (await server.database
+                    .customSelect('SELECT COUNT(*) AS n FROM mutation_records')
+                    .getSingle())
+                .read<int>('n');
+        expect(recordsAfterRetry, committedRecords);
 
-      // The laptop holds the outcome: nothing pending, nothing rejected.
-      expect(await laptop.pendingCount(scope), 0);
-      expect(await laptop.rejectedMutations(scope), isEmpty);
-      final placeholder = (await server.stores
-              .of('ScorePlaceholder')
-              .all())
-          .cast<core.ScorePlaceholder>()
-          .firstWhere((p) => p.assignmentId == slots.first);
-      expect(placeholder.state, core.ScorePlaceholderState.official);
-    });
+        // The laptop holds the outcome: nothing pending, nothing rejected.
+        expect(await laptop.pendingCount(scope), 0);
+        expect(await laptop.rejectedMutations(scope), isEmpty);
+        final placeholder = (await server.stores.of('ScorePlaceholder').all())
+            .cast<core.ScorePlaceholder>()
+            .firstWhere((p) => p.assignmentId == slots.first);
+        expect(placeholder.state, core.ScorePlaceholderState.official);
+      },
+    );
   });
 }

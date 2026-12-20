@@ -2192,15 +2192,14 @@ class ApiClient {
     required int schemaVersion,
     String? pageToken,
   }) async {
-    final uri = _resolve(
-      '/api/v1/contests/${contestId.value}/download',
-    ).replace(
-      queryParameters: {
-        'protocol_version': '$protocolVersion',
-        'schema_version': '$schemaVersion',
-        'page_token': ?pageToken,
-      },
-    );
+    final uri = _resolve('/api/v1/contests/${contestId.value}/download')
+        .replace(
+          queryParameters: {
+            'protocol_version': '$protocolVersion',
+            'schema_version': '$schemaVersion',
+            'page_token': ?pageToken,
+          },
+        );
     final response = await _sendSync('GET', uri);
     return _decode<ContestArchiveDto>(
       response,
@@ -2220,9 +2219,7 @@ class ApiClient {
     required int schemaVersion,
     String? pageToken,
   }) async {
-    final uri = _resolve(
-      '/api/v1/contests/${contestId.value}/export',
-    ).replace(
+    final uri = _resolve('/api/v1/contests/${contestId.value}/export').replace(
       queryParameters: {
         'protocol_version': '$protocolVersion',
         'schema_version': '$schemaVersion',

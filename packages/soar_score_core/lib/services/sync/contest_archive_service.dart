@@ -178,7 +178,7 @@ class ContestArchiveService {
         SyncReasonCode.contestExists.code,
         409,
         'A contest with the identifier ${contestId.value} is already '
-            'stored; the import changes nothing.',
+        'stored; the import changes nothing.',
       );
     }
     final ContestImportReceipt receipt;
@@ -246,9 +246,9 @@ class ContestArchiveService {
 
   int _readToken(String token, Id contestId, Id accountId, bool full) {
     try {
-      final data =
-          jsonDecode(utf8.decode(base64Url.decode(token)))
-              as Map<String, Object?>;
+      final data = jsonDecode(
+        utf8.decode(base64Url.decode(token)),
+      ) as Map<String, Object?>;
       if (data['contest'] == contestId.value &&
           data['account'] == accountId.value &&
           data['full'] == full &&

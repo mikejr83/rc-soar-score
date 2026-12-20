@@ -68,9 +68,7 @@ void main() {
       ];
     }
 
-    Future<core.MutationRecord> serverRecordOf(
-      String clientMutationId,
-    ) async {
+    Future<core.MutationRecord> serverRecordOf(String clientMutationId) async {
       final record = await server.repository.syncAcceptorStore.transaction(
         (tx) async => await tx.findMutation(scope, clientMutationId),
       );
@@ -83,8 +81,9 @@ void main() {
       core.Id? roundId,
       int? group,
       core.Id? slot,
-    }) =>
-        server.bridge.clientFor(server.director).changeLock(
+    }) => server.bridge
+        .clientFor(server.director)
+        .changeLock(
           contestId,
           LockRequest(
             action: 'lock',
@@ -127,60 +126,66 @@ void main() {
       return (client: client, server: record, siblings: siblings);
     }
 
-    test('a locked score refuses its entry with an actionable reason', () async {
-      final lockedSlot = (await slotsIn(1, 1)).first;
-      final freeSlot = (await slotsIn(1, 2)).first;
-      await enterOfficial(
-        laptop,
-        contestId,
-        lockedSlot,
-        clientMutationId: 'entry-locked',
-      );
-      await enterOfficial(
-        laptop,
-        contestId,
-        freeSlot,
-        clientMutationId: 'entry-free',
-      );
+    test(
+      'a locked score refuses its entry with an actionable reason',
+      () async {
+        final lockedSlot = (await slotsIn(1, 1)).first;
+        final freeSlot = (await slotsIn(1, 2)).first;
+        await enterOfficial(
+          laptop,
+          contestId,
+          lockedSlot,
+          clientMutationId: 'entry-locked',
+        );
+        await enterOfficial(
+          laptop,
+          contestId,
+          freeSlot,
+          clientMutationId: 'entry-free',
+        );
 
-      // The director locks the slot through the product's own route.
-      final outcome = await lock('score', slot: lockedSlot);
-      expect(outcome.changed, isTrue);
+        // The director locks the slot through the product's own route.
+        final outcome = await lock('score', slot: lockedSlot);
+        expect(outcome.changed, isTrue);
 
-      expect(await laptop.sync(scope), isNull);
+        expect(await laptop.sync(scope), isNull);
 
-      // The free slot's entry committed; the locked slot's was refused.
-      expect(await server.count('official_scores'), 1);
-      await refusedEntry();
-      expect(await laptop.pendingCount(scope), 0);
+        // The free slot's entry committed; the locked slot's was refused.
+        expect(await server.count('official_scores'), 1);
+        await refusedEntry();
+        expect(await laptop.pendingCount(scope), 0);
 
-      // The reason is actionable: the director unlocks the slot and the
-      // entry goes through. The local placeholder survived the refused entry
-      // at its recorded revision, so the new entry bases on it.
-      await server.bridge.clientFor(server.director).changeLock(
-        contestId,
-        LockRequest(
-          action: 'unlock',
-          scope: 'score',
-          assignmentId: lockedSlot.value,
-        ),
-      );
-      final lockedPlaceholder =
-          (await laptop.repository.scorePlaceholderRepository
-              .findForAssignment(lockedSlot))!;
-      await enterOfficial(
-        laptop,
-        contestId,
-        lockedSlot,
-        clientMutationId: 'entry-after-unlock',
-        baseScoreRevision: lockedPlaceholder.scoreRevision,
-        reason: 're-entered after the lock was cleared',
-      );
-      expect(await laptop.sync(scope), isNull);
-      expect(await server.count('official_scores'), 2);
-      final accepted = await serverRecordOf('entry-after-unlock');
-      expect(accepted.outcome, core.MutationOutcome.accepted);
-    });
+        // The reason is actionable: the director unlocks the slot and the
+        // entry goes through. The local placeholder survived the refused entry
+        // at its recorded revision, so the new entry bases on it.
+        await server.bridge
+            .clientFor(server.director)
+            .changeLock(
+              contestId,
+              LockRequest(
+                action: 'unlock',
+                scope: 'score',
+                assignmentId: lockedSlot.value,
+              ),
+            );
+        final lockedPlaceholder = (await laptop
+            .repository
+            .scorePlaceholderRepository
+            .findForAssignment(lockedSlot))!;
+        await enterOfficial(
+          laptop,
+          contestId,
+          lockedSlot,
+          clientMutationId: 'entry-after-unlock',
+          baseScoreRevision: lockedPlaceholder.scoreRevision,
+          reason: 're-entered after the lock was cleared',
+        );
+        expect(await laptop.sync(scope), isNull);
+        expect(await server.count('official_scores'), 2);
+        final accepted = await serverRecordOf('entry-after-unlock');
+        expect(accepted.outcome, core.MutationOutcome.accepted);
+      },
+    );
 
     test('a locked round refuses every score in it', () async {
       final matrix = await MatrixService(laptop.repository).current(contestId);
@@ -224,7 +229,8 @@ void main() {
           clientMutationId: 'entry-group2',
         );
 
-        final matrix = await MatrixService(laptop.repository).current(contestId);
+        final matrix = await MatrixService(laptop.repository)
+            .current(contestId);
         final round1 = matrix.rounds.firstWhere((r) => r.ordinal == 1);
         final outcome = await lock('group', roundId: round1.id, group: 1);
         expect(outcome.changed, isTrue);
@@ -248,15 +254,18 @@ void main() {
       );
 
       // The director locks the whole contest through its action route.
-      final stored =
-          await server.repository.contestRepository.findById(contestId);
-      await server.bridge.clientFor(server.director).applyContestAction(
+      final stored = await server.repository.contestRepository.findById(
         contestId,
-        ContestActionRequest(
-          action: core.ContestAction.lock,
-          baseRevision: stored!.revision,
-        ),
       );
+      await server.bridge
+          .clientFor(server.director)
+          .applyContestAction(
+            contestId,
+            ContestActionRequest(
+              action: core.ContestAction.lock,
+              baseRevision: stored!.revision,
+            ),
+          );
 
       expect(await laptop.sync(scope), isNull);
 

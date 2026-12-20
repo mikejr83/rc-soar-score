@@ -193,25 +193,21 @@ Handler addSyncRoutes(
     );
   }
 
-  router.get('/contests/<contestId>/download', (
-    Request request,
-    String contestId,
-  ) async => archivePage(
-    request,
-    Id.parse(contestId),
-    full: false,
-    kind: 'downloaded',
-  ));
+  router.get(
+    '/contests/<contestId>/download',
+    (Request request, String contestId) async => archivePage(
+      request,
+      Id.parse(contestId),
+      full: false,
+      kind: 'downloaded',
+    ),
+  );
 
-  router.get('/contests/<contestId>/export', (
-    Request request,
-    String contestId,
-  ) async => archivePage(
-    request,
-    Id.parse(contestId),
-    full: true,
-    kind: 'exported',
-  ));
+  router.get(
+    '/contests/<contestId>/export',
+    (Request request, String contestId) async =>
+        archivePage(request, Id.parse(contestId), full: true, kind: 'exported'),
+  );
 
   router.post('/contests/import', (Request request) async {
     final principal = requirePrincipal(request);

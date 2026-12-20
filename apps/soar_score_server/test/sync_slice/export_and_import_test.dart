@@ -101,39 +101,38 @@ void main() {
         // The decided mutation log arrives whole: the import stores as many
         // mutation records as the export carried.
         expect(exportedMutationCount, greaterThan(0));
-        expect(
-          await second.count('mutation_records'),
-          exportedMutationCount,
-        );
+        expect(await second.count('mutation_records'), exportedMutationCount);
       });
 
-      test('importing over an existing contest is refused and changes nothing',
-          () async {
-        final second = await SyncSliceServer.open(
-          backend,
-          director: source.director,
-        );
-        addTearDown(second.close);
-        final client = second.bridge.clientFor(second.director);
-        await client.importContest(exported);
-        final contestsAfterFirst = await second.count('contests');
-        final mutationsAfterFirst = await second.count('mutation_records');
+      test(
+        'importing over an existing contest is refused and changes nothing',
+        () async {
+          final second = await SyncSliceServer.open(
+            backend,
+            director: source.director,
+          );
+          addTearDown(second.close);
+          final client = second.bridge.clientFor(second.director);
+          await client.importContest(exported);
+          final contestsAfterFirst = await second.count('contests');
+          final mutationsAfterFirst = await second.count('mutation_records');
 
-        await expectLater(
-          client.importContest(exported),
-          throwsA(
-            isA<SyncRefusedError>()
-                .having(
-                  (e) => e.reason,
-                  'reason',
-                  core.SyncReasonCode.contestExists,
-                )
-                .having((e) => e.statusCode, 'statusCode', 409),
-          ),
-        );
-        expect(await second.count('contests'), contestsAfterFirst);
-        expect(await second.count('mutation_records'), mutationsAfterFirst);
-      });
+          await expectLater(
+            client.importContest(exported),
+            throwsA(
+              isA<SyncRefusedError>()
+                  .having(
+                    (e) => e.reason,
+                    'reason',
+                    core.SyncReasonCode.contestExists,
+                  )
+                  .having((e) => e.statusCode, 'statusCode', 409),
+            ),
+          );
+          expect(await second.count('contests'), contestsAfterFirst);
+          expect(await second.count('mutation_records'), mutationsAfterFirst);
+        },
+      );
 
       test("importing another account's contest is refused", () async {
         final foreign = await SyncSliceServer.open(backend);

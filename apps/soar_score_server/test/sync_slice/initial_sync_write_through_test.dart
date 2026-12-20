@@ -35,12 +35,18 @@ void main() {
         final office = await server.openInstallation(label: 'Office');
         addTearDown(office.close);
         final contestId = await drawContest(office.repository, server.director);
-        expect(await office.sync(core.DirectorScopeKey(server.director)), isNull);
+        expect(
+          await office.sync(core.DirectorScopeKey(server.director)),
+          isNull,
+        );
         expect(await office.sync(core.ContestScopeKey(contestId)), isNull);
 
         // This installation's first syncs receive the contest scope and the
         // director's profiles.
-        expect(await laptop.sync(core.DirectorScopeKey(server.director)), isNull);
+        expect(
+          await laptop.sync(core.DirectorScopeKey(server.director)),
+          isNull,
+        );
         final scope = core.ContestScopeKey(contestId);
         expect(await laptop.sync(scope), isNull);
 
@@ -51,12 +57,10 @@ void main() {
         );
         final stored = await laptop.stores.of('Contest').findJson(contestId);
         expect(stored!['lifecycle_state'], 'Ready');
-        final officeMatrix = await MatrixService(
-          office.repository,
-        ).current(contestId);
-        final laptopMatrix = await MatrixService(
-          laptop.repository,
-        ).current(contestId);
+        final officeMatrix = await MatrixService(office.repository)
+            .current(contestId);
+        final laptopMatrix = await MatrixService(laptop.repository)
+            .current(contestId);
         expect(
           laptopMatrix.assignments.map((a) => a.id),
           officeMatrix.assignments.map((a) => a.id),
@@ -98,9 +102,7 @@ void main() {
       // pending or rejected.
       expect(await server.count('official_scores'), 1);
       expect(await server.count('score_attempts'), 1);
-      final placeholder = (await server.stores
-              .of('ScorePlaceholder')
-              .all())
+      final placeholder = (await server.stores.of('ScorePlaceholder').all())
           .cast<core.ScorePlaceholder>()
           .firstWhere((p) => p.assignmentId == slots.first);
       expect(placeholder.state, core.ScorePlaceholderState.official);

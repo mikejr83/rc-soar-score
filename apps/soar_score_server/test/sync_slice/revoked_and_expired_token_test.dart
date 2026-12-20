@@ -53,51 +53,54 @@ void main() {
       actorId: server.director,
     );
 
-    test('a revoked installation is refused and keeps its local data', () async {
-      final scope = core.DirectorScopeKey(server.director);
-      expect(await laptop.sync(scope), isNull);
-      expect(await desktop.sync(scope), isNull);
+    test(
+      'a revoked installation is refused and keeps its local data',
+      () async {
+        final scope = core.DirectorScopeKey(server.director);
+        expect(await laptop.sync(scope), isNull);
+        expect(await desktop.sync(scope), isNull);
 
-      // The director revokes the laptop from another installation, through
-      // the real route.
-      await server.bridge
-          .clientFor(server.director)
-          .revokeInstallation(laptop.installationId);
+        // The director revokes the laptop from another installation, through
+        // the real route.
+        await server.bridge
+            .clientFor(server.director)
+            .revokeInstallation(laptop.installationId);
 
-      // The laptop's next change waits, and its sync is refused as a whole.
-      final roleId = core.Id.create();
-      await RolesService(laptop.repository).create(
-        server.director,
-        roleId,
-        'Spotter',
-        metadata: roleMeta('create-role'),
-      );
-      final failure = await laptop.sync(scope);
+        // The laptop's next change waits, and its sync is refused as a whole.
+        final roleId = core.Id.create();
+        await RolesService(laptop.repository).create(
+          server.director,
+          roleId,
+          'Spotter',
+          metadata: roleMeta('create-role'),
+        );
+        final failure = await laptop.sync(scope);
 
-      expect(failure, SyncFailureKind.inactiveInstallation);
-      // Nothing was lost: the change still waits, and no per-mutation
-      // rejection was recorded — the request itself was refused.
-      expect(await laptop.pendingCount(scope), 1);
-      expect(await laptop.rejectedMutations(scope), isEmpty);
-      final revoked = await server.repository.syncAcceptorStore.transaction(
-        (tx) async => await tx.findInstallation(laptop.installationId),
-      );
-      expect(revoked!.revokedAt, isNotNull);
+        expect(failure, SyncFailureKind.inactiveInstallation);
+        // Nothing was lost: the change still waits, and no per-mutation
+        // rejection was recorded — the request itself was refused.
+        expect(await laptop.pendingCount(scope), 1);
+        expect(await laptop.rejectedMutations(scope), isEmpty);
+        final revoked = await server.repository.syncAcceptorStore.transaction(
+          (tx) async => await tx.findInstallation(laptop.installationId),
+        );
+        expect(revoked!.revokedAt, isNotNull);
 
-      // Another installation of the same account is unaffected.
-      final otherRole = core.Id.create();
-      await RolesService(desktop.repository).create(
-        server.director,
-        otherRole,
-        'Timer',
-        metadata: roleMeta('create-other'),
-      );
-      expect(await desktop.sync(scope), isNull);
-      expect(
-        await server.repository.roleRepository.findById(otherRole),
-        isNotNull,
-      );
-    });
+        // Another installation of the same account is unaffected.
+        final otherRole = core.Id.create();
+        await RolesService(desktop.repository).create(
+          server.director,
+          otherRole,
+          'Timer',
+          metadata: roleMeta('create-other'),
+        );
+        expect(await desktop.sync(scope), isNull);
+        expect(
+          await server.repository.roleRepository.findById(otherRole),
+          isNotNull,
+        );
+      },
+    );
 
     test(
       'an expired token is a refusal, not offline, and the data survives',

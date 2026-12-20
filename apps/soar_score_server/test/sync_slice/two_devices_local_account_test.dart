@@ -1,6 +1,8 @@
-import 'package:soar_score_api/soar_score_api.dart' show ClaimLocalAccountRequest;
+import 'package:soar_score_api/soar_score_api.dart'
+    show ClaimLocalAccountRequest;
 import 'package:soar_score_core/soar_score_core.dart' as core;
-import 'package:soar_score_data/soar_score_data.dart' show LocalAccountRepository;
+import 'package:soar_score_data/soar_score_data.dart'
+    show LocalAccountRepository;
 import 'package:test/test.dart';
 
 import 'sync_slice_support.dart';
@@ -49,10 +51,7 @@ void main() {
         'A receives the contest B made offline under its Local account',
         () async {
           // Device A signs in and syncs first, before B goes offline.
-          expect(
-            await a.sync(core.DirectorScopeKey(server.director)),
-            isNull,
-          );
+          expect(await a.sync(core.DirectorScopeKey(server.director)), isNull);
 
           // B works offline under its own Local account and makes a contest.
           final local = await LocalAccountRepository(b.database).ensure();
@@ -78,16 +77,15 @@ void main() {
 
           // B signs in: the Local account is claimed into the director and the
           // installation's rows move to it.
-          await server.bridge.clientFor(server.director).claimLocalAccount(
-            ClaimLocalAccountRequest(localAccountId: local),
-          );
+          await server.bridge
+              .clientFor(server.director)
+              .claimLocalAccount(
+                ClaimLocalAccountRequest(localAccountId: local),
+              );
           await LocalAccountRepository(b.database).reassignTo(server.director);
 
           // B syncs what the claim made syncable.
-          expect(
-            await b.sync(core.DirectorScopeKey(server.director)),
-            isNull,
-          );
+          expect(await b.sync(core.DirectorScopeKey(server.director)), isNull);
           expect(await b.sync(core.ContestScopeKey(contestId)), isNull);
 
           // The server holds B's contest under the director now.
@@ -102,10 +100,7 @@ void main() {
           // changes ride the contest's own scope. A finds B's contest through
           // the account's contest listing, the call NativeSync._discover
           // makes, and syncs the one it does not hold.
-          expect(
-            await a.sync(core.DirectorScopeKey(server.director)),
-            isNull,
-          );
+          expect(await a.sync(core.DirectorScopeKey(server.director)), isNull);
           final listed = await server.bridge
               .clientFor(server.director)
               .contests();

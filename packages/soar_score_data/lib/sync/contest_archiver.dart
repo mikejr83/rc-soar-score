@@ -173,7 +173,10 @@ class ContestArchiver {
   }
 
   /// The rows [type] with the ids in [ids] that an account owns.
-  Future<List<Map<String, Object?>>> _owned(String type, Set<String> ids) async {
+  Future<List<Map<String, Object?>>> _owned(
+    String type,
+    Set<String> ids,
+  ) async {
     final rows = <Map<String, Object?>>[];
     for (final id in ids) {
       final row = await _stores.of(type).findJson(core.Id.parse(id));
@@ -269,7 +272,10 @@ class ContestArchiver {
         // import checked: reuse it. Different content would replace what is
         // stored here, so it is refused.
         if (!_same(local, row)) {
-          throw core.AlreadyStoredError(entityType: spec.entityType, entityId: id);
+          throw core.AlreadyStoredError(
+            entityType: spec.entityType,
+            entityId: id,
+          );
         }
         continue;
       }
@@ -354,10 +360,7 @@ class ContestArchiver {
   /// pointers at commit, so it needs no pass here.
   Future<void> _checkForeignKeys() async {
     if (_db.executor.dialect != SqlDialect.sqlite) return;
-    for (final spec in [
-      ...directorExchangeTables,
-      ...contestExchangeTables,
-    ]) {
+    for (final spec in [...directorExchangeTables, ...contestExchangeTables]) {
       final broken = await _db
           .customSelect('PRAGMA foreign_key_check(${spec.table})')
           .get();
@@ -463,10 +466,17 @@ class ContestArchiver {
             id,
             'archive',
             'A row of "${entry.key}" does not have the columns of this '
-            'service.',
+                'service.',
           );
         }
-        if (!_inArchive(spec, entry.key, row, columns, archive.contestId, ownerValue)) {
+        if (!_inArchive(
+          spec,
+          entry.key,
+          row,
+          columns,
+          archive.contestId,
+          ownerValue,
+        )) {
           throw ArgumentError.value(
             id,
             'archive',
@@ -503,7 +513,9 @@ class ContestArchiver {
 
   /// Refuses director rows the contest does not point at: an archive holds
   /// only what its contest uses, as a file does.
-  void _checkDirectorReferences(Map<String, List<Map<String, Object?>>> tables) {
+  void _checkDirectorReferences(
+    Map<String, List<Map<String, Object?>>> tables,
+  ) {
     Set<String> column(String table, String name) => {
       for (final row in tables[table]!)
         if (row[name] case final String id) id,
@@ -597,7 +609,7 @@ class ContestArchiver {
         parentColumn,
         'archive',
         'The archive has a broken or circular chain of $parentColumn '
-        'references.',
+            'references.',
       );
     }
     return ordered;

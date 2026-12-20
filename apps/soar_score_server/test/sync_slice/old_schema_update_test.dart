@@ -42,47 +42,46 @@ void main() {
       await server.close();
     });
 
-    test('an installation on an old schema is told to update before syncing',
-        () async {
-      final old = await server.openInstallation(
-        label: 'Old app build',
-        schemaVersion: 6,
-      );
-      addTearDown(old.close);
-      final scope = core.DirectorScopeKey(server.director);
+    test(
+      'an installation on an old schema is told to update before syncing',
+      () async {
+        final old = await server.openInstallation(
+          label: 'Old app build',
+          schemaVersion: 6,
+        );
+        addTearDown(old.close);
+        final scope = core.DirectorScopeKey(server.director);
 
-      // A change waits in the old installation's outbox, as any offline edit
-      // would.
-      final roleId = core.Id.create();
-      await RolesService(old.repository).create(
-        server.director,
-        roleId,
-        'Spotter',
-        metadata: core.MutationMetadata(
-          clientMutationId: 'create-role',
-          authority: core.Authority.director,
-          clientTime: DateTime.utc(2026, 10, 14),
-          actorId: server.director,
-        ),
-      );
+        // A change waits in the old installation's outbox, as any offline edit
+        // would.
+        final roleId = core.Id.create();
+        await RolesService(old.repository).create(
+          server.director,
+          roleId,
+          'Spotter',
+          metadata: core.MutationMetadata(
+            clientMutationId: 'create-role',
+            authority: core.Authority.director,
+            clientTime: DateTime.utc(2026, 10, 14),
+            actorId: server.director,
+          ),
+        );
 
-      final exchangesBefore = server.bridge.exchanges.length;
-      final failure = await old.sync(scope);
+        final exchangesBefore = server.bridge.exchanges.length;
+        final failure = await old.sync(scope);
 
-      // Told to update: the engine stopped at the version check.
-      expect(failure, SyncFailureKind.updateRequired);
-      // No exchange was sent and the installation was never registered —
-      // the refusal happens before any sync traffic.
-      expect(server.bridge.exchanges, hasLength(exchangesBefore));
-      expect(await server.count('installations'), 0);
-      // The local data is intact, and the refusal repeats on every sync.
-      expect(await old.pendingCount(scope), 1);
-      expect(
-        await old.repository.roleRepository.findById(roleId),
-        isNotNull,
-      );
-      expect(await old.sync(scope), SyncFailureKind.updateRequired);
-    });
+        // Told to update: the engine stopped at the version check.
+        expect(failure, SyncFailureKind.updateRequired);
+        // No exchange was sent and the installation was never registered —
+        // the refusal happens before any sync traffic.
+        expect(server.bridge.exchanges, hasLength(exchangesBefore));
+        expect(await server.count('installations'), 0);
+        // The local data is intact, and the refusal repeats on every sync.
+        expect(await old.pendingCount(scope), 1);
+        expect(await old.repository.roleRepository.findById(roleId), isNotNull);
+        expect(await old.sync(scope), SyncFailureKind.updateRequired);
+      },
+    );
 
     test('an exchange carrying an old schema is refused before the '
         'installation is looked up', () async {
@@ -102,7 +101,11 @@ void main() {
         client.exchange(exchangeWith(6, core.Id.create())),
         throwsA(
           isA<SyncRefusedError>()
-              .having((e) => e.reason, 'reason', core.SyncReasonCode.schemaTooOld)
+              .having(
+                (e) => e.reason,
+                'reason',
+                core.SyncReasonCode.schemaTooOld,
+              )
               .having((e) => e.statusCode, 'statusCode', 426)
               .having((e) => e.requiresUpdate, 'requiresUpdate', isTrue),
         ),
@@ -120,11 +123,13 @@ void main() {
       );
       await expectLater(
         client.exchange(exchangeWith(6, registered)),
-        throwsA(isA<SyncRefusedError>().having(
-          (e) => e.reason,
-          'reason',
-          core.SyncReasonCode.schemaTooOld,
-        )),
+        throwsA(
+          isA<SyncRefusedError>().having(
+            (e) => e.reason,
+            'reason',
+            core.SyncReasonCode.schemaTooOld,
+          ),
+        ),
       );
     });
   });

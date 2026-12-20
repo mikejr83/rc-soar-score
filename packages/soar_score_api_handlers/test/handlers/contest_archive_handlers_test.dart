@@ -12,9 +12,10 @@ void main() {
 
   late HandlerHarness api;
 
-  setUp(() => api = HandlerHarness(
-    Id.parse('019c0000-0000-7000-8000-000000000001'),
-  ));
+  setUp(
+    () =>
+        api = HandlerHarness(Id.parse('019c0000-0000-7000-8000-000000000001')),
+  );
 
   String query({int? protocol = 1, int? schema = 1, String? pageToken}) {
     final parts = <String>[];
@@ -144,10 +145,7 @@ void main() {
       final response = await api.send(
         'POST',
         '/contests/import',
-        body: archiveBody(
-          ownerId: api.principal.value,
-          protocol: 2,
-        ),
+        body: archiveBody(ownerId: api.principal.value, protocol: 2),
       );
 
       expect(response.statusCode, 426);
@@ -158,12 +156,16 @@ void main() {
     });
 
     test('a body that is not an archive is a 400', () async {
-      final response = await api.send('POST', '/contests/import', body: {
-        'protocol_version': 1,
-        'schema_version': 1,
-        'contest_id': contestId.value,
-        'server_sequence': 0,
-      });
+      final response = await api.send(
+        'POST',
+        '/contests/import',
+        body: {
+          'protocol_version': 1,
+          'schema_version': 1,
+          'contest_id': contestId.value,
+          'server_sequence': 0,
+        },
+      );
 
       expect(response.statusCode, 400);
     });
@@ -174,9 +176,7 @@ void main() {
         '/contests/import',
         body: archiveBody(
           ownerId: api.principal.value,
-          data: {
-            'rounds': <Object?>[],
-          },
+          data: {'rounds': <Object?>[]},
         ),
       );
 
@@ -206,10 +206,7 @@ void main() {
       );
 
       expect(response.statusCode, 409);
-      expect(
-        (await two.ownerApi.errorOf(response))['code'],
-        'contest_exists',
-      );
+      expect((await two.ownerApi.errorOf(response))['code'], 'contest_exists');
     });
   });
 }

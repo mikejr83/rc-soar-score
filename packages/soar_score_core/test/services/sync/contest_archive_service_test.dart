@@ -165,7 +165,10 @@ void main() {
     );
 
     test('a page carries its rows and a token that continues', () async {
-      final service = makeService(store: _FakeStore(build: build()), pageSize: 2);
+      final service = makeService(
+        store: _FakeStore(build: build()),
+        pageSize: 2,
+      );
 
       final first = await service.archive(
         accountId: account,
@@ -234,7 +237,10 @@ void main() {
     });
 
     test('a token of another kind or contest is refused', () async {
-      final service = makeService(store: _FakeStore(build: build()), pageSize: 2);
+      final service = makeService(
+        store: _FakeStore(build: build()),
+        pageSize: 2,
+      );
       final first = await service.archive(
         accountId: account,
         contestId: contest,
@@ -379,10 +385,7 @@ void main() {
       final recalculation = _RecordingRecalculation(
         ResultsService(_EmptyRepository()),
       );
-      final service = makeService(
-        store: store,
-        recalculation: recalculation,
-      );
+      final service = makeService(store: store, recalculation: recalculation);
 
       final result = await service.importContest(
         accountId: account,

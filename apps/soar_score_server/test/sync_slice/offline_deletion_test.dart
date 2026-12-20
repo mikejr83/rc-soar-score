@@ -62,11 +62,8 @@ void main() {
         );
 
         // The laptop deletes the same role offline and syncs first.
-        await RolesService(laptop.repository).delete(
-          server.director,
-          roleId,
-          metadata: meta('delete-role'),
-        );
+        await RolesService(laptop.repository)
+            .delete(server.director, roleId, metadata: meta('delete-role'));
         expect(await laptop.sync(scope), isNull);
 
         // The deletion landed: the role is gone and its tombstone is stored.

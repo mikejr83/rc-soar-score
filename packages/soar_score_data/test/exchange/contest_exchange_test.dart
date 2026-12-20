@@ -958,7 +958,8 @@ void main() {
         if (table == 'mutation_records') {
           return {
             for (final row in rows)
-              if (row['contest_id'] == file.header.contestId) row['id']! as String,
+              if (row['contest_id'] == file.header.contestId)
+                row['id']! as String,
           };
         }
         return idsOf(rows);
@@ -985,8 +986,11 @@ void main() {
         for (final row in file.rows('contest_participations'))
           row['id']! as String: row,
       };
-      for (final row
-          in await rowsOf(target.db, participations, file.header.contestId)) {
+      for (final row in await rowsOf(
+        target.db,
+        participations,
+        file.header.contestId,
+      )) {
         final was = sent[row['id']! as String]!;
         expect(row['participant_profile_id'], was['participant_profile_id']);
         expect(row['role_id'], was['role_id']);
@@ -1016,8 +1020,11 @@ void main() {
       Future<Map<String, Set<String>>> snapshot() async => {
         for (final spec in contestExchangeTables)
           spec.table: {
-            for (final row
-                in await rowsOf(target.db, spec, first.header.contestId))
+            for (final row in await rowsOf(
+              target.db,
+              spec,
+              first.header.contestId,
+            ))
               row['id']! as String,
           },
       };

@@ -79,7 +79,10 @@ void main() {
     );
 
     expect(find.text('Last synced'), findsOneWidget);
-    expect(find.textContaining(DirectorTime.format(lastSynced)), findsOneWidget);
+    expect(
+      find.textContaining(DirectorTime.format(lastSynced)),
+      findsOneWidget,
+    );
     expect(find.text('Waiting to be sent'), findsOneWidget);
     expect(find.text('3'), findsOneWidget);
   });

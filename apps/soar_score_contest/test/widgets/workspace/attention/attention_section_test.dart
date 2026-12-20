@@ -144,7 +144,9 @@ void main() {
   testWidgets('pending changes do not claim the sync', (tester) async {
     final sync = FakeAppSync(
       state: AppSyncState(
-        scopes: {_scope: SyncScopeSummary(lastSyncedAt: _syncedAt, pendingChanges: 2)},
+        scopes: {
+          _scope: SyncScopeSummary(lastSyncedAt: _syncedAt, pendingChanges: 2),
+        },
       ),
     );
     await pumpWorkspace(tester, _server({(1, 1): at(0)}), sync: sync);
@@ -162,7 +164,12 @@ void main() {
   testWidgets('an offline sync does not claim the sync', (tester) async {
     final sync = FakeAppSync(
       state: AppSyncState(
-        scopes: {_scope: SyncScopeSummary(lastSyncedAt: _syncedAt, problem: SyncProblem.offline)},
+        scopes: {
+          _scope: SyncScopeSummary(
+            lastSyncedAt: _syncedAt,
+            problem: SyncProblem.offline,
+          ),
+        },
       ),
     );
     await pumpWorkspace(tester, _server({(1, 1): at(0)}), sync: sync);
@@ -182,7 +189,9 @@ void main() {
   ) async {
     final sync = FakeAppSync(
       state: AppSyncState(
-        scopes: {_scope: SyncScopeSummary(lastSyncedAt: _syncedAt, rejectedChanges: 1)},
+        scopes: {
+          _scope: SyncScopeSummary(lastSyncedAt: _syncedAt, rejectedChanges: 1),
+        },
       ),
     );
     await pumpWorkspace(tester, _server({(1, 1): at(0)}), sync: sync);
@@ -190,9 +199,7 @@ void main() {
     expect(find.text('1 change was refused by the service'), findsOneWidget);
     expect(find.text('Nothing needs attention'), findsNothing);
 
-    await tester.tap(
-      find.byKey(const ValueKey('attention-link-rejectedSync')),
-    );
+    await tester.tap(find.byKey(const ValueKey('attention-link-rejectedSync')));
     await tester.pumpAndSettle();
 
     expect(find.text('Sync stub'), findsOneWidget);

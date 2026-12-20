@@ -49,9 +49,7 @@ void main() {
       // The service locks the first slot's placeholder before the batch
       // arrives: its mutations are refused, the other slot's are not.
       await server.stores.of('ScorePlaceholder').upsertJson({
-        ...(await server.stores
-                .of('ScorePlaceholder')
-                .all())
+        ...(await server.stores.of('ScorePlaceholder').all())
             .cast<core.ScorePlaceholder>()
             .firstWhere((p) => p.assignmentId == slots[0])
             .toJson(),
@@ -65,15 +63,11 @@ void main() {
       // locked slot's is not.
       expect(await server.count('official_scores'), 1);
       expect(await server.count('score_attempts'), 1);
-      final storedFree = (await server.stores
-              .of('ScorePlaceholder')
-              .all())
+      final storedFree = (await server.stores.of('ScorePlaceholder').all())
           .cast<core.ScorePlaceholder>()
           .firstWhere((p) => p.assignmentId == slots[1]);
       expect(storedFree.state, core.ScorePlaceholderState.official);
-      final storedLocked = (await server.stores
-              .of('ScorePlaceholder')
-              .all())
+      final storedLocked = (await server.stores.of('ScorePlaceholder').all())
           .cast<core.ScorePlaceholder>()
           .firstWhere((p) => p.assignmentId == slots[0]);
       expect(storedLocked.state, isNot(core.ScorePlaceholderState.official));
@@ -81,18 +75,24 @@ void main() {
       // Only the failed score's mutations remain in the outbox, as rejected;
       // the siblings left the outbox as accepted. The failed entry's contest
       // transition to Running failed with it (dependency_failed).
-      final lockedPlaceholder =
-          (await laptop.repository.scorePlaceholderRepository
-              .findForAssignment(slots[0]))!;
-      final lockedAttempt = (await laptop.repository.scoreAttemptRepository
-          .listForPlaceholder(lockedPlaceholder.id)).single;
+      final lockedPlaceholder = (await laptop
+          .repository
+          .scorePlaceholderRepository
+          .findForAssignment(slots[0]))!;
+      final lockedAttempt =
+          (await laptop.repository.scoreAttemptRepository.listForPlaceholder(
+            lockedPlaceholder.id,
+          )).single;
       final lockedOfficials = await laptop.repository.officialScoreRepository
           .listForPlaceholder(lockedPlaceholder.id);
-      final freePlaceholder =
-          (await laptop.repository.scorePlaceholderRepository
-              .findForAssignment(slots[1]))!;
-      final freeAttempt = (await laptop.repository.scoreAttemptRepository
-          .listForPlaceholder(freePlaceholder.id)).single;
+      final freePlaceholder = (await laptop
+          .repository
+          .scorePlaceholderRepository
+          .findForAssignment(slots[1]))!;
+      final freeAttempt =
+          (await laptop.repository.scoreAttemptRepository.listForPlaceholder(
+            freePlaceholder.id,
+          )).single;
       final freeOfficials = await laptop.repository.officialScoreRepository
           .listForPlaceholder(freePlaceholder.id);
       final failedChain = {
