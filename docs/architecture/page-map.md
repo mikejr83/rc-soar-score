@@ -51,16 +51,16 @@ The contest views share `results/contests/[contestId]/layout.tsx`, a client prov
 
 Documentation, help and support (spec: [`docs-help.md`](../../plan/ui/public-site/docs-help.md), [`support.md`](../../plan/ui/public-site/support.md)) share `src/app/[locale]/docs/layout.tsx` (sidebar navigation from `apps/soar_score_web/src/components/docs/topics.ts`). Content is draft copy pending #165 and carries a note saying so.
 
-| Name people use                                    | Route                                       | Source (`apps/soar_score_web/src/app/[locale]/`)       |
-| -------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------ |
-| Docs landing, help landing                         | `/docs` (`/help` redirects here)            | `src/app/[locale]/docs/page.tsx`                       |
-| Contest Director Getting Started, competition help | `/docs/getting-started-contests`            | `src/app/[locale]/docs/getting-started-contests/page.tsx` |
-| Help Me Enter My Score, participant scoring help   | `/docs/participant-scoring`                 | `src/app/[locale]/docs/participant-scoring/page.tsx`   |
-| F5J score entry quick reference                    | `/docs/participant-scoring/disciplines/f5j` | `src/app/[locale]/docs/participant-scoring/disciplines/f5j/page.tsx` |
-| I Need An Account?, user account help              | `/docs/user-accounts`                       | `src/app/[locale]/docs/user-accounts/page.tsx`         |
-| Finding Contests and Results, public contests help | `/docs/contests-and-scores`                 | `src/app/[locale]/docs/contests-and-scores/page.tsx`   |
+| Name people use                                    | Route                                       | Source (`apps/soar_score_web/src/app/[locale]/`)                        |
+| -------------------------------------------------- | ------------------------------------------- | ----------------------------------------------------------------------- |
+| Docs landing, help landing                         | `/docs` (`/help` redirects here)            | `src/app/[locale]/docs/page.tsx`                                        |
+| Contest Director Getting Started, competition help | `/docs/getting-started-contests`            | `src/app/[locale]/docs/getting-started-contests/page.tsx`               |
+| Help Me Enter My Score, participant scoring help   | `/docs/participant-scoring`                 | `src/app/[locale]/docs/participant-scoring/page.tsx`                    |
+| F5J score entry quick reference                    | `/docs/participant-scoring/disciplines/f5j` | `src/app/[locale]/docs/participant-scoring/disciplines/f5j/page.tsx`    |
+| I Need An Account?, user account help              | `/docs/user-accounts`                       | `src/app/[locale]/docs/user-accounts/page.tsx`                          |
+| Finding Contests and Results, public contests help | `/docs/contests-and-scores`                 | `src/app/[locale]/docs/contests-and-scores/page.tsx`                    |
 | Docs not found (any unknown route under `/docs`)   | `/docs/not-found`                           | `src/app/[locale]/docs/not-found/page.tsx` (`docs/[...rest]` redirects) |
-| Support, request support                           | `/support`                                  | `src/app/[locale]/support/page.tsx`, `src/components/support/` |
+| Support, request support                           | `/support`                                  | `src/app/[locale]/support/page.tsx`, `src/components/support/`          |
 
 ## Self-scoring app (`soar_score_self_score`)
 
