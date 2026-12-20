@@ -617,4 +617,263 @@ void _tests(SliceBackend backend) {
     expect(scores.single['raw_components'], {'time_flown': 510});
     expect(scores.single['landing_points'], 50);
   });
+
+  group('director entry', () {
+    late List<Map<String, Object?>> assignments;
+    var mutation = 0;
+
+    Future<Map<String, Object?>> slotOf(int pilot) async =>
+        assignments.singleWhere(
+          (a) => a['contest_participation_id'] == _participationId(pilot),
+        );
+
+    Future<SliceResponse> enter(
+      int pilot,
+      Map<String, Object?> components, {
+      int base = 0,
+      String? reason,
+    }) async => api.send(
+      'POST',
+      '/contests/$_contestId/assignments/${(await slotOf(pilot))['id']}/scores',
+      body: {
+        'client_mutation_id': 'direct-${mutation++}',
+        'base_score_revision': base,
+        'components': components,
+        'reason': ?reason,
+      },
+    );
+
+    /// Enters a score that must be accepted.
+    Future<void> enterOk(
+      int pilot,
+      Map<String, Object?> components, {
+      int base = 0,
+      String? reason,
+    }) async {
+      final response = await enter(
+        pilot,
+        components,
+        base: base,
+        reason: reason,
+      );
+      expect(response.status, 201, reason: '${response.body}');
+    }
+
+    Future<Map<String, Object?>> contestNow() =>
+        api.expectOk('GET', '/contests/$_contestId');
+
+    Future<List<Map<String, Object?>>> officialScores() async {
+      final listed = await api.expectOk('GET', '/contests/$_contestId/scores');
+      return (listed['scores']! as List)
+          .cast<Map<String, Object?>>()
+          .where((s) => s['official_score'] != null)
+          .toList();
+    }
+
+    Future<Map<String, Map<String, Object?>>> standings() async {
+      final results = await api.expectOk(
+        'POST',
+        '/contests/$_contestId/results/recalculation',
+      );
+      return {
+        for (final s
+            in (results['standings']! as List).cast<Map<String, Object?>>())
+          s['contest_participation_id']! as String: s,
+      };
+    }
+
+    setUp(() async {
+      assignments = (await drawAndOpen(3)).assignments;
+      mutation = 0;
+    });
+
+    test('the one-minute over-flight boundary: at, below and above', () async {
+      // 660 s is exactly a minute past the 600 s target: scored, no flag.
+      final at = await enter(1, {'time_flown': 660, 'landing': 'points_50'});
+      expect(at.status, 201, reason: '${at.body}');
+      final calculated = at.body['calculated']! as Map;
+      expect(calculated['outcome'], 'Scored');
+      // 600 points less twice the 60 s over (the loss is taken off the
+      // 600 s that count), plus the landing.
+      expect(calculated['flight_points'], 540);
+      expect(calculated['raw_score'], 590);
+
+      // Just below: 659 s scores, and may not carry the flag.
+      expect(
+        (await enter(2, {'time_flown': 659, 'landing': 'points_50'})).status,
+        201,
+      );
+      final belowFlagged = await enter(3, {
+        'time_flown': 659,
+        'overflight_gt_one_min': true,
+      });
+      expect(belowFlagged.status, 400, reason: '${belowFlagged.body}');
+
+      // Above: 661 s is refused without the flag and leaves nothing behind.
+      expect(await officialScores(), hasLength(2));
+      final above = await enter(3, {'time_flown': 661, 'landing': 'points_50'});
+      expect(above.status, 400, reason: '${above.body}');
+      expect(await officialScores(), hasLength(2));
+      final placeholder = await Repository(api.database)
+          .scorePlaceholderRepository
+          .findForAssignment(core.Id.parse((await slotOf(3))['id']! as String));
+      expect(placeholder!.state, isNot(core.ScorePlaceholderState.official));
+      final attempts = await Repository(api.database).scoreAttemptRepository
+          .listForPlaceholder(placeholder.id);
+      expect(attempts, isEmpty);
+
+      // With the flag it is the over-flight zero, landing ignored.
+      final flagged = await enter(3, {
+        'time_flown': 661,
+        'landing': 'points_50',
+        'overflight_gt_one_min': true,
+      });
+      expect(flagged.status, 201, reason: '${flagged.body}');
+      final zero = flagged.body['calculated']! as Map;
+      expect(zero['outcome'], 'Zero');
+      expect(zero['zero_reasons'], ['overflight_gt_one_min']);
+      expect(zero['landing_bonus'], 0);
+      expect(zero['raw_score'], 0);
+    });
+
+    test(
+      'out of bounds is a zero with its reason; both flags are refused',
+      () async {
+        final oob = await enter(1, {'out_of_bounds': true});
+        expect(oob.status, 201, reason: '${oob.body}');
+        final calculated = oob.body['calculated']! as Map;
+        expect(calculated['outcome'], 'Zero');
+        expect(calculated['zero_reasons'], ['out_of_bounds']);
+        expect(calculated['raw_score'], 0);
+
+        final both = await enter(2, {
+          'out_of_bounds': true,
+          'overflight_gt_one_min': true,
+        });
+        expect(both.status, 400, reason: '${both.body}');
+        expect(await officialScores(), hasLength(1));
+      },
+    );
+
+    test('the flight penalty is part of the round and the cumulative penalty '
+        'comes off the total', () async {
+      await enterOk(1, {
+        'time_flown': 500,
+        'landing': 'points_50',
+        'flight_penalty': 100,
+      });
+      await enterOk(2, {
+        'time_flown': 500,
+        'landing': 'points_50',
+        'cumulative_penalty': 30,
+      });
+      await enterOk(3, {'time_flown': 500, 'landing': 'points_50'});
+      final byPilot = await standings();
+      // Raw 450 against a group best of 550 normalizes to 818.
+      final penalized = byPilot[_participationId(1)]!;
+      expect(penalized['raw_total'], 818);
+      expect(penalized['penalty_total'], 0);
+      expect(penalized['overall_score'], 818);
+      // The cumulative penalty leaves the round score and takes 30 off.
+      final cumulative = byPilot[_participationId(2)]!;
+      expect(cumulative['raw_total'], 1000);
+      expect(cumulative['penalty_total'], 30);
+      expect(cumulative['overall_score'], 970);
+      expect(byPilot[_participationId(3)]!['overall_score'], 1000);
+    });
+    test('the landing is added before the group is normalized', () async {
+      // Raw 320 against a group best of 640: normalized, 500 of 1000.
+      await enterOk(1, {'time_flown': 300, 'landing': 'points_20'});
+      await enterOk(2, {'time_flown': 540, 'landing': 'points_100'});
+      await enterOk(3, {'time_flown': 600, 'landing': 'points_0'});
+      final byPilot = await standings();
+      expect(byPilot[_participationId(2)]!['place'], 1);
+      expect(byPilot[_participationId(2)]!['overall_score'], 1000);
+      expect(byPilot[_participationId(3)]!['overall_score'], 938);
+      expect(byPilot[_participationId(1)]!['overall_score'], 500);
+    });
+
+    test(
+      'a group of zeros scores zero for everyone, without a division',
+      () async {
+        await enterOk(1, {'out_of_bounds': true});
+        await enterOk(2, {'overflight_gt_one_min': true});
+        await enterOk(3, <String, Object?>{});
+        final byPilot = await standings();
+        expect(byPilot, hasLength(3));
+        for (final standing in byPilot.values) {
+          expect(standing['raw_total'], 0);
+          expect(standing['overall_score'], 0);
+          expect(standing['calculation_version'], 'thermal-1');
+        }
+      },
+    );
+
+    test(
+      'a correction is the next revision, read back and recalculated',
+      () async {
+        await enterOk(1, {'time_flown': 400, 'landing': 'points_50'});
+        await enterOk(2, {'time_flown': 500, 'landing': 'points_50'});
+        await enterOk(3, {'time_flown': 450, 'landing': 'points_50'});
+        var byPilot = await standings();
+        expect(byPilot[_participationId(1)]!['place'], 3);
+
+        // A correction without a reason and one on a stale revision are
+        // refused and change nothing.
+        final noReason = await enter(1, {
+          'time_flown': 590,
+          'landing': 'points_50',
+        }, base: 1);
+        expect(noReason.status, 400, reason: '${noReason.body}');
+        final stale = await enter(
+          1,
+          {'time_flown': 590, 'landing': 'points_50'},
+          base: 0,
+          reason: 'Timer misread',
+        );
+        expect(stale.status, 409, reason: '${stale.body}');
+
+        final corrected = await enter(
+          1,
+          {'time_flown': 590, 'landing': 'points_50'},
+          base: 1,
+          reason: 'Timer misread',
+        );
+        expect(corrected.status, 201, reason: '${corrected.body}');
+        final official = corrected.body['official_score']! as Map;
+        expect(official['score_revision'], 2);
+        expect(official['reason'], 'Timer misread');
+        expect((corrected.body['calculated']! as Map)['raw_score'], 640);
+
+        final readBack = (await officialScores()).singleWhere(
+          (s) =>
+              (s['official_score']! as Map)['components'].toString() ==
+              {'time_flown': 590, 'landing': 'points_50'}.toString(),
+        );
+        expect((readBack['official_score']! as Map)['score_revision'], 2);
+
+        byPilot = await standings();
+        expect(byPilot[_participationId(1)]!['place'], 1);
+      },
+    );
+
+    test('results with a missing score read as preliminary until it is '
+        'entered', () async {
+      await enterOk(1, {'time_flown': 500, 'landing': 'points_50'});
+      await enterOk(2, {'time_flown': 400, 'landing': 'points_50'});
+      final first = await standings();
+      expect(
+        first.values.every((s) => s['is_preliminary'] == true),
+        isTrue,
+        reason: 'pilot 3 has not flown',
+      );
+      await enterOk(3, {'time_flown': 450, 'landing': 'points_50'});
+      final done = await standings();
+      expect(done.values.every((s) => s['is_preliminary'] == false), isTrue);
+      final read = await api.expectOk('GET', '/contests/$_contestId/results');
+      expect(read['stale'], isFalse);
+      expect(read['preliminary'], isFalse);
+      expect((await contestNow())['lifecycle_state'], 'Running');
+    });
+  });
 }

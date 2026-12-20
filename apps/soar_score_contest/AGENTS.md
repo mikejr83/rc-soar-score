@@ -55,6 +55,7 @@ Contest management application for directors, pilots, and helpers. Runs on web a
     - `matrix_draw_cancel_test.dart`: the slow-draw hook (`SOAR_SCORE_E2E_SLOW_DRAW`).
     - `offline_frame_status_test.dart`: native storage and sync indicator.
     - `f3j_contest_journey_test.dart`: the F3J flow end to end; the lifecycle journey is F5J-specific, because its scoring steps type a launch height, which F3J does not score.
+    - `thermal_contest_journey_test.dart`: the Thermal Duration flow end to end (wizard, draw, scoring with over-flight and out-of-bounds zeros, a correction, completion and the standings); the lifecycle journey is F5J-specific for the same reason.
     - `ales_contest_journey_test.dart`: the ALES flow end to end, for the same reason: the lifecycle journey types a launch height, which ALES does not score.
       Adding to this list needs the reason in the PR and Mike's agreement.
   - One `flutter test` run per file: the Windows app allows a single instance, so a second file cannot launch while the previous app is alive. The scripts handle this; do not run `flutter test integration_test` as a whole.
