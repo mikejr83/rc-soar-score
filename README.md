@@ -45,7 +45,7 @@ The system is designed for both connected and disconnected field operations, all
 
 ## Supported Soaring Disciplines
 
-RC Soar Score includes a domain scoring engine capable of handling standard soaring disciplines with their unique landing tapes, target windows, flight time truncation/rounding, penalties, and flight normalization:
+RC Soar Score includes a domain scoring engine for standard soaring disciplines, with their unique landing tapes, target windows, flight time truncation/rounding, penalties, and flight normalization. ALES, F5J, F3J and Thermal can be scored end to end today: contest setup, draw, director entry, participant self-scoring and public results. F3K and F3L have rule specifications only, and the New Contest wizard lists them as "Not supported yet".
 
 | Discipline  | Description                                     | Rules & Specification                                                                                    |
 | ----------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------- |

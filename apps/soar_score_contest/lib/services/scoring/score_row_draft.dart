@@ -223,6 +223,18 @@ class ScoreRowDraft extends ChangeNotifier {
     return null;
   }
 
+  /// Whether the typed time is more than a minute past the target time while
+  /// the over-flight status is off, so the editor suggests turning it on.
+  /// Only ALES and Thermal have the status; the time is still scored as a
+  /// plain over-the-target flight until the director turns it on.
+  bool get overflightSuggested {
+    if (!settings.overflightAvailable || overflight || zeroing) return false;
+    final seconds = time.seconds;
+    return time.isValid &&
+        seconds != null &&
+        seconds > settings.targetTimeSeconds + 60;
+  }
+
   /// Why the over-flight status is off, or null when it can be turned on.
   String? get overflightOffReason {
     if (noAltitude) return 'Off while no altitude is recorded';

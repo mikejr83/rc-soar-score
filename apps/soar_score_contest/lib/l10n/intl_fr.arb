@@ -10375,8 +10375,12 @@
     "description": "Group menu item that toggles the keyboard path numbers."
   },
   "scoreTurnOnNoAltitude": "Activer Pas d'altitude enregistrée",
+  "scoreTurnOnOverflight": "Activer « Survol > 1 min »",
   "@scoreTurnOnNoAltitude": {
     "description": "Action of the zero-height note."
+  },
+  "@scoreTurnOnOverflight": {
+    "description": "Action of the over-flight suggestion note."
   },
   "scoreUnsavedActionClose": "fermer l'application",
   "@scoreUnsavedActionClose": {
@@ -14752,8 +14756,12 @@
   },
   "workspaceSuggestionDismissed": "Suggestion ignorée. Elle réapparaîtra si 48 heures supplémentaires passent sans scores.",
   "scoreOverflight": "Survol > 1 min",
+  "scoreOverflightHint": "Le temps dépasse l'heure cible de plus d'une minute. Si le vol a dépassé de tant, marquez-le comme survol, ce qui vaut 0.",
   "@scoreOverflight": {
     "description": "Toggle label for an over-flight of more than one minute past the target time, which scores 0."
+  },
+  "@scoreOverflightHint": {
+    "description": "Note under the time field when it is more than a minute past the target time and Over-flight is off."
   },
   "scoreOverflightNote": "Plus d'une minute après l'heure cible. Score : 0.",
   "@scoreOverflightNote": {

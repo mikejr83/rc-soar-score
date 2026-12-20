@@ -9347,6 +9347,15 @@
   "@scoreTurnOnNoAltitude": {
     "description": "Action of the zero-height note."
   },
+  "@scoreTurnOnOverflight": {
+    "description": "Action of the over-flight suggestion note.",
+    "x-translations": {
+      "de": "„Überflug > 1 Min“ aktivieren",
+      "es": "Activar «Sobrevuelo > 1 min»",
+      "fr": "Activer « Survol > 1 min »",
+      "it": "Attiva «Overshoot > 1 min»"
+    }
+  },
   "@scoreUnsavedActionClose": {
     "description": "Action word in the unsaved-edits dialog when closing the app."
   },
@@ -15001,6 +15010,7 @@
   "scoreToolbarScoreCheck": "Score check",
   "scoreToolbarShowFocusOrder": "Show keyboard order",
   "scoreTurnOnNoAltitude": "Turn on No altitude recorded",
+  "scoreTurnOnOverflight": "Turn on Over-flight > 1 min",
   "scoreUnsavedActionClose": "close the app",
   "scoreUnsavedActionLeave": "leave this group",
   "scoreUnsavedBody": "{count, plural, =1{1 row has scores that are not saved. Save them before you {action}?} other{{count} rows have scores that are not saved. Save them before you {action}?}}",
@@ -15845,8 +15855,18 @@
   "workspaceStatusTitle": "Status",
   "workspaceSuggestionDismissed": "Suggestion dismissed. It returns if another 48 hours pass without scores.",
   "scoreOverflight": "Over-flight > 1 min",
+  "scoreOverflightHint": "The time is more than a minute past the target. If this flight was over by that much, mark it as an over-flight, which scores 0.",
   "@scoreOverflight": {
     "description": "Toggle label for an over-flight of more than one minute past the target time, which scores 0."
+  },
+  "@scoreOverflightHint": {
+    "description": "Note under the time field when it is more than a minute past the target time and Over-flight is off.",
+    "x-translations": {
+      "de": "Die Zeit liegt mehr als eine Minute über der Zielzeit. War der Flug so weit darüber, markieren Sie ihn als Überflug, der 0 Punkte ergibt.",
+      "es": "El tiempo supera el tiempo objetivo en más de un minuto. Si el vuelo se pasó tanto, márquelo como sobrevuelo, que puntúa 0.",
+      "fr": "Le temps dépasse l'heure cible de plus d'une minute. Si le vol a dépassé de tant, marquez-le comme survol, ce qui vaut 0.",
+      "it": "Il tempo supera il tempo target di oltre un minuto. Se il volo ha superato di tanto, segnalo come overshoot, che vale 0."
+    }
   },
   "scoreOverflightNote": "More than a minute past the target time. Scores 0.",
   "@scoreOverflightNote": {

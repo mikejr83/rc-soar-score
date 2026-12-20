@@ -55,7 +55,7 @@
     "facts": {
       "disciplines": {
         "label": "Disciplinas",
-        "value": "F5J primero, otras en camino"
+        "value": "F5J, F3J, ALES, Térmica"
       },
       "runsOn": {
         "label": "Disponible en",
@@ -629,7 +629,7 @@
       "title": "2. Disciplina",
       "intro": "Elige una de ALES, F3J, F5J o Thermal Duration. La disciplina define la tarea predeterminada, el tiempo de trabajo, la bonificación por aterrizaje y las reglas de puntuación. Tomando F5J como ejemplo: un tiempo de trabajo de 600 segundos, un punto por segundo, puntuaciones de grupo normalizadas redondeadas a un decimal y la penalización por altura de lanzamiento.",
       "defaults": "Estos son valores predeterminados iniciales; puedes modificarlos en la página de configuración de la competición. Si cambias la disciplina más adelante, se te avisará de que se restablecen los ajustes de puntuación.",
-      "note": "La versión actual del software de competición solo admite F5J por el momento.",
+      "note": "El software de competición puntúa hoy F5J, F3J, ALES y Duración térmica. F3B, F3K y F3L aparecen en la lista, pero todavía no se pueden seleccionar.",
       "figure": {
         "caption": "Paso 2, selecciona la disciplina de la competición",
         "alt": "La página de selección de la disciplina de la competición."
@@ -1322,7 +1322,7 @@
       },
       "callout": {
         "label": "Disciplinas de la competición",
-        "text": "La versión inicial de RC Soar Score solo admite la disciplina de planeo F5J. A medida que avanza el desarrollo se añadirán más disciplinas. La documentación siguiente se centra en la disciplina F5J, pero debe ser aplicable a la mayoría de las disciplinas."
+        "text": "RC Soar Score puntúa F5J, F3J, ALES y Duración térmica. Los campos del panel de entrada siguen la disciplina de la competición; por ejemplo, la altura de lanzamiento solo se pide en F5J. La documentación siguiente usa F5J como ejemplo y vale para las demás disciplinas con los campos que piden sus reglas. F3B, F3K y F3L todavía no están disponibles."
       },
       "timeFlown": {
         "title": "Tiempo volado",

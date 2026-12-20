@@ -474,6 +474,34 @@ void main() {
       expect(d.needsZeroConfirmation, isTrue);
     });
 
+    test('suggests it once the time is over a minute past the target', () {
+      // Target 10:00 by default. 1100 is 11:00, exactly a minute over.
+      expect((_ales()..setTime('1100')).overflightSuggested, isFalse);
+      expect((_ales()..setTime('1101')).overflightSuggested, isTrue);
+      expect((_thermal()..setTime('1105')).overflightSuggested, isTrue);
+      expect((_ales()..setTime('955')).overflightSuggested, isFalse);
+      expect(_ales().overflightSuggested, isFalse);
+    });
+
+    test('follows the contest target time and stops once it is on', () {
+      final d = ScoreRowDraft(
+        settings: ScoreEntrySettings.fromDiscipline(const {
+          'target_time': 720,
+        }, disciplineType: DisciplineType.ales),
+        saved: const {},
+      )..setTime('1300');
+      expect(d.overflightSuggested, isFalse);
+      d.setTime('1301');
+      expect(d.overflightSuggested, isTrue);
+      d.setOverflight(true);
+      expect(d.overflightSuggested, isFalse);
+    });
+
+    test('is never suggested for F5J or F3J', () {
+      expect((_draft()..setTime('1105')).overflightSuggested, isFalse);
+      expect((_f3j()..setTime('1105')).overflightSuggested, isFalse);
+    });
+
     test('the other zeroing statuses block it', () {
       final d = _ales()..setOverflight(true);
       expect(d.overflightOffReason, isNull);

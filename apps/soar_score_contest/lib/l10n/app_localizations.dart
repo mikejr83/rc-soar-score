@@ -11080,6 +11080,12 @@ abstract class AppLocalizations {
   /// **'Turn on No altitude recorded'**
   String get scoreTurnOnNoAltitude;
 
+  /// Action of the over-flight suggestion note.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Over-flight > 1 min'**
+  String get scoreTurnOnOverflight;
+
   /// Action word in the unsaved-edits dialog when closing the app.
   ///
   /// In en, this message translates to:
@@ -16154,6 +16160,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Over-flight > 1 min'**
   String get scoreOverflight;
+
+  /// Note under the time field when it is more than a minute past the target time and Over-flight is off.
+  ///
+  /// In en, this message translates to:
+  /// **'The time is more than a minute past the target. If this flight was over by that much, mark it as an over-flight, which scores 0.'**
+  String get scoreOverflightHint;
 
   /// Note under the Over-flight toggle.
   ///

@@ -55,7 +55,7 @@
     "facts": {
       "disciplines": {
         "label": "Disciplines",
-        "value": "F5J first, more to follow"
+        "value": "F5J, F3J, ALES, Thermal"
       },
       "runsOn": {
         "label": "Runs on",
@@ -629,7 +629,7 @@
       "title": "2. Discipline",
       "intro": "Choose one of ALES, F3J, F5J or Thermal Duration. The discipline sets the default task, working time, landing bonus and scoring rules. Taking F5J as the example: a 600 second working time, one point per second, normalised group scores rounded to one decimal, and the launch-height penalty.",
       "defaults": "These are starting defaults; you can override them on the contest configuration page. Changing the discipline later warns you that the scoring settings are reset.",
-      "note": "The current version of the contest software only supports F5J at this time.",
+      "note": "The contest software scores F5J, F3J, ALES and Thermal Duration today. F3B, F3K and F3L are listed but cannot be selected yet.",
       "figure": {
         "caption": "Step 2, select the contest discipline",
         "alt": "The contest discipline selection page."
@@ -1322,7 +1322,7 @@
       },
       "callout": {
         "label": "Contest Disciplines",
-        "text": "The initial release of RC Soar Score only supports the F5J soaring discipline. As development progresses more disciplines will be added. The following documentation focuses on the F5J discipline but should be applicable to most disciplines."
+        "text": "RC Soar Score scores F5J, F3J, ALES and Thermal Duration. The fields in the entry band follow the contest's discipline, for example launch height is only asked for in F5J. The following documentation uses F5J as its example and applies to the other disciplines with the fields their rules call for. F3B, F3K and F3L are not available yet."
       },
       "timeFlown": {
         "title": "Time flown",

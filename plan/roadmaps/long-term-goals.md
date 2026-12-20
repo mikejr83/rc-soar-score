@@ -69,7 +69,7 @@ The USA F5J tour is the first target and the harder one. The FSS series then sho
 
 ### 4. Add disciplines in order of effort
 
-The ordering follows how much of the existing engine each one reuses. F5J is the only official discipline today. Thermal duration (TD) is the same as the "Thermal" discipline in the repository.
+The ordering follows how much of the existing engine each one reuses. F5J, F3J, ALES and Thermal Duration (TD, the "Thermal" discipline in the repository) can be scored today.
 
 | Wave | Disciplines                      | Why this order                                                                                                                                                                                     |
 | ---- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -55,7 +55,7 @@
     "facts": {
       "disciplines": {
         "label": "Disziplinen",
-        "value": "Erst F5J, mehr folgt"
+        "value": "F5J, F3J, ALES, Thermik"
       },
       "runsOn": {
         "label": "Läuft auf",
@@ -629,7 +629,7 @@
       "title": "2. Disziplin",
       "intro": "Wähle eine von ALES, F3J, F5J oder Thermal Duration. Die Disziplin legt die Standardaufgabe, die Arbeitszeit, den Landebonus und die Wertungsregeln fest. Am Beispiel F5J: eine Arbeitszeit von 600 Sekunden, ein Punkt pro Sekunde, normalisierte Gruppenwerte gerundet auf eine Dezimalstelle und der Starthöhenabzug.",
       "defaults": "Das sind Startwerte; du kannst sie auf der Wettkampf-Konfigurationsseite überschreiben. Wenn du die Disziplin später änderst, wird gewarnt, dass die Wertungseinstellungen zurückgesetzt werden.",
-      "note": "Die aktuelle Version des Wettkampfprogramms unterstützt derzeit nur F5J.",
+      "note": "Das Wettkampfprogramm wertet heute F5J, F3J, ALES und Thermikdauerflug. F3B, F3K und F3L werden angezeigt, lassen sich aber noch nicht auswählen.",
       "figure": {
         "caption": "Schritt 2, Disziplin auswählen",
         "alt": "Die Seite zur Auswahl der Wettkampf-Disziplin."
@@ -1322,7 +1322,7 @@
       },
       "callout": {
         "label": "Wettkampfdisziplinen",
-        "text": "Die erste Veröffentlichung von RC Soar Score unterstützt nur die F5J-Gleitsportdisziplin. Mit dem weiteren Ausbau werden weitere Disziplinen hinzukommen. Die folgende Dokumentation konzentriert sich auf die F5J-Disziplin, sollte aber auf die meisten Disziplinen übertragbar sein."
+        "text": "RC Soar Score wertet F5J, F3J, ALES und Thermikdauerflug. Die Felder im Eingabebereich richten sich nach der Disziplin des Wettkampfs; die Starthöhe wird zum Beispiel nur bei F5J abgefragt. Die folgende Dokumentation verwendet F5J als Beispiel und gilt für die anderen Disziplinen mit den Feldern, die deren Regeln verlangen. F3B, F3K und F3L sind noch nicht verfügbar."
       },
       "timeFlown": {
         "title": "Flugzeit",

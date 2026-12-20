@@ -7586,6 +7586,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scoreTurnOnNoAltitude => 'Turn on No altitude recorded';
 
   @override
+  String get scoreTurnOnOverflight => 'Turn on Over-flight > 1 min';
+
+  @override
   String get scoreUnsavedActionClose => 'close the app';
 
   @override
@@ -10744,6 +10747,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scoreOverflight => 'Over-flight > 1 min';
+
+  @override
+  String get scoreOverflightHint =>
+      'The time is more than a minute past the target. If this flight was over by that much, mark it as an over-flight, which scores 0.';
 
   @override
   String get scoreOverflightNote =>

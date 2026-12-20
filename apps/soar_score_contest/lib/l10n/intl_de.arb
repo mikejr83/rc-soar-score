@@ -10377,7 +10377,11 @@
   "@scoreTurnOnNoAltitude": {
     "description": "Action of the zero-height note."
   },
+  "@scoreTurnOnOverflight": {
+    "description": "Action of the over-flight suggestion note."
+  },
   "scoreTurnOnNoAltitude": "„Keine Höhe aufgezeichnet“ aktivieren",
+  "scoreTurnOnOverflight": "„Überflug > 1 Min“ aktivieren",
   "@scoreUnsavedActionClose": {
     "description": "Action word in the unsaved-edits dialog when closing the app."
   },
@@ -14752,8 +14756,12 @@
   },
   "workspaceSuggestionDismissed": "Vorschlag abgelehnt. Er erscheint wieder, wenn weitere 48 Stunden ohne Wertungen vergehen.",
   "scoreOverflight": "Überflug > 1 Min",
+  "scoreOverflightHint": "Die Zeit liegt mehr als eine Minute über der Zielzeit. War der Flug so weit darüber, markieren Sie ihn als Überflug, der 0 Punkte ergibt.",
   "@scoreOverflight": {
     "description": "Toggle label for an over-flight of more than one minute past the target time, which scores 0."
+  },
+  "@scoreOverflightHint": {
+    "description": "Note under the time field when it is more than a minute past the target time and Over-flight is off."
   },
   "scoreOverflightNote": "Mehr als eine Minute über der Zielzeit. Ergibt 0 Punkte.",
   "@scoreOverflightNote": {

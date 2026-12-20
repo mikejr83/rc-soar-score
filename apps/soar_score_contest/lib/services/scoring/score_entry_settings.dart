@@ -8,6 +8,7 @@ class ScoreEntrySettings extends Equatable {
     this.workingTimeSeconds = 600,
     this.motorRestartMode = 'allowed',
     this.timeDecimals = 0,
+    this.targetTimeSeconds = 600,
     this.disciplineType = DisciplineType.f5j,
   });
 
@@ -23,12 +24,14 @@ class ScoreEntrySettings extends Equatable {
     final time = discipline?['working_time'];
     final mode = discipline?['motor_restart_mode'];
     final decimals = discipline?['fractional_seconds'];
+    final target = discipline?['target_time'];
     return ScoreEntrySettings(
       workingTimeSeconds: time is num && time > 0 ? time.toInt() : 600,
       motorRestartMode: mode is String ? mode : 'allowed',
       timeDecimals: decimals is int && decimals >= 0 && decimals <= 3
           ? decimals
           : _profileTimeDecimals(disciplineType),
+      targetTimeSeconds: target is num && target > 0 ? target.toInt() : 600,
       disciplineType: disciplineType,
     );
   }
@@ -59,6 +62,10 @@ class ScoreEntrySettings extends Equatable {
   /// discipline profile's default. Every discipline checks it; the working-time
   /// disciplines cap the time at the working time on top of that.
   final int timeDecimals;
+
+  /// The target time ALES and Thermal score against, from the contest's
+  /// `target_time` option. The other disciplines ignore it.
+  final int targetTimeSeconds;
 
   /// The discipline the score fields follow.
   final DisciplineType disciplineType;
@@ -111,6 +118,7 @@ class ScoreEntrySettings extends Equatable {
     workingTimeSeconds,
     motorRestartMode,
     timeDecimals,
+    targetTimeSeconds,
     disciplineType,
   ];
 }
