@@ -1063,4 +1063,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewStatusRetry => 'Try again';
+
+  @override
+  String get entryTimeHintWhole =>
+      'Type 630 for 6:30. This contest times whole seconds.';
+
+  @override
+  String entryTimeHintDecimals(String typed, String read) {
+    return 'Type 630 for 6:30. Type $typed for $read.';
+  }
+
+  @override
+  String entryTimeReadsAs(String time) {
+    return 'Reads as $time.';
+  }
+
+  @override
+  String get entryOverflightLabel => 'Over-flight of more than one minute';
+
+  @override
+  String get entryOverflightHint =>
+      'Flew more than a minute past the target time. The flight scores zero.';
+
+  @override
+  String get entryOverflightRefused =>
+      'The time is more than a minute past the target. Switch on over-flight of more than one minute; the flight then scores zero.';
 }

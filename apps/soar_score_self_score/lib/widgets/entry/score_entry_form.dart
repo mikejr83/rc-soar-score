@@ -23,8 +23,10 @@ import '../review/review_section.dart';
 import '../status_chip.dart';
 import 'entry_number_field.dart';
 import 'entry_toggle_row.dart';
+import 'time_hint.dart';
 
-/// The F5J score entry form for one flight. Submit is final: the form then
+/// The score entry form for one flight of F5J, F3J, ALES or Thermal Duration;
+/// the fields shown follow what the server asks for. Submit is final: the form then
 /// becomes read-only and the button goes away.
 class ScoreEntryForm extends StatefulWidget {
   const ScoreEntryForm({
@@ -67,6 +69,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
   bool _motorRestart = false;
   bool _outOfBounds = false;
   bool _noAltitude = false;
+  bool _overflight = false;
   _Phase _phase = _Phase.editing;
   PendingSubmission? _pending;
 
@@ -118,9 +121,10 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     _height.text = draft.height;
     _penalty.text = draft.penalty;
     _lateLanding = draft.lateLanding;
-    _motorRestart = draft.motorRestart && widget.data.allowsMotorRestart;
+    _motorRestart = draft.motorRestart && widget.data.hasMotorRestart;
     _outOfBounds = draft.outOfBounds;
     _noAltitude = draft.noAltitude;
+    _overflight = draft.overflight;
     _landing = [
       for (final option in widget.data.landingTable)
         if (option.id == draft.landingId) option,
@@ -139,13 +143,19 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     final seconds = c['time_flown'];
     final height = c['launch_height'];
     final penalty = c['flight_penalty'];
-    if (seconds is num) _time.text = FlightTimeInput.typed(seconds.toDouble());
+    if (seconds is num) {
+      _time.text = FlightTimeInput.typed(
+        seconds.toDouble(),
+        decimals: _decimalsFor(seconds.toDouble()),
+      );
+    }
     if (height is num) _height.text = '${height.round()}';
     if (penalty is num) _penalty.text = '${penalty.round()}';
     _lateLanding = c['late_landing'] == true;
     _motorRestart = c['motor_restart'] == true;
     _outOfBounds = c['out_of_bounds'] == true;
     _noAltitude = c['no_altitude_recorded'] == true;
+    _overflight = c['overflight_gt_one_min'] == true;
     _landing = [
       for (final option in widget.data.landingTable)
         if (option.id == c['landing']) option,
@@ -176,6 +186,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
         motorRestart: _motorRestart,
         outOfBounds: _outOfBounds,
         noAltitude: _noAltitude,
+        overflight: _overflight,
         pending: _pending,
       ),
     );
@@ -191,11 +202,24 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     super.dispose();
   }
 
-  /// Out of bounds, motor restart and no altitude recorded each score the
-  /// flight as zero, so time, height and landing are cleared and disabled.
-  bool get _zeroed => _outOfBounds || _motorRestart || _noAltitude;
+  /// Out of bounds, motor restart, over-flight and no altitude recorded each
+  /// score the flight as zero, so time, height and landing are cleared and
+  /// disabled.
+  bool get _zeroed =>
+      _outOfBounds || _motorRestart || _noAltitude || _overflight;
 
-  FlightTimeInput get _timeInput => FlightTimeInput.parse(_time.text);
+  int get _decimals => widget.data.timeDecimalPlaces;
+
+  /// The places to show a stored time with: the contest's, or more when the
+  /// stored value has more, so the read-only form never rounds it.
+  int _decimalsFor(double seconds) {
+    final fraction = seconds.toStringAsFixed(3).split('.').last;
+    final stored = fraction.replaceFirst(RegExp(r'0+$'), '').length;
+    return stored > _decimals ? stored : _decimals;
+  }
+
+  FlightTimeInput get _timeInput =>
+      FlightTimeInput.parse(_time.text, decimals: _decimals);
   int? get _heightValue => int.tryParse(_height.text.trim());
   int? get _penaltyValue => int.tryParse(_penalty.text.trim());
 
@@ -220,7 +244,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     }
     if (_zeroed) return true;
     if (!_timeInput.isValid) return false;
-    if ((_heightValue ?? 0) <= 0) return false;
+    if (widget.data.hasLaunchHeight && (_heightValue ?? 0) <= 0) return false;
     return _lateLanding || _landing != null;
   }
 
@@ -232,8 +256,9 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     }
     final parts = <String>[
       if (_timeInput.seconds case final seconds?)
-        FlightTimeInput.format(seconds),
-      if (_heightValue != null) '$_heightValue m',
+        FlightTimeInput.format(seconds, decimals: _decimals),
+      if (widget.data.hasLaunchHeight && _heightValue != null)
+        '$_heightValue m',
       if (_lateLanding)
         'late landing'
       else if (_landing != null)
@@ -247,17 +272,43 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     if (_outOfBounds) 'out of bounds',
     if (_motorRestart) 'motor restart',
     if (_noAltitude) 'no altitude recorded',
+    if (_overflight) 'over-flight of more than one minute',
   ].join(', ');
 
-  void _setZeroing({bool? outOfBounds, bool? motorRestart, bool? noAltitude}) {
+  /// Takes the over-flight refusal away, the banner that carries its
+  /// instruction too: the pilot has acted on it. Other refusals stay.
+  void _clearOverflightRefusal() {
+    if (!_rejectedFields.contains('overflight_gt_one_min')) return;
+    _rejectedFields = {..._rejectedFields}..remove('overflight_gt_one_min');
+    _rejection = null;
+  }
+
+  void _setZeroing({
+    bool? outOfBounds,
+    bool? motorRestart,
+    bool? noAltitude,
+    bool? overflight,
+  }) {
     _update(() {
+      // One zero reason at a time: only one status is sent, so turning one
+      // on replaces the previous one instead of leaving a switch on that
+      // the score would not record.
+      if (outOfBounds ?? motorRestart ?? noAltitude ?? overflight ?? false) {
+        _outOfBounds = false;
+        _motorRestart = false;
+        _noAltitude = false;
+        _overflight = false;
+      }
       _outOfBounds = outOfBounds ?? _outOfBounds;
       _motorRestart = motorRestart ?? _motorRestart;
       _noAltitude = noAltitude ?? _noAltitude;
+      _overflight = overflight ?? _overflight;
+      _clearOverflightRefusal();
       if (_zeroed) {
         _time.clear();
         _height.clear();
         _landing = null;
+        _lateLanding = false;
       }
     });
   }
@@ -279,7 +330,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     _send();
   }
 
-  Map<String, Object?> get _components => buildF5jComponents(
+  Map<String, Object?> get _components => buildScoreComponents(
     seconds: _timeInput.seconds,
     height: _heightValue,
     landingId: _landing?.id,
@@ -287,6 +338,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     motorRestart: _motorRestart,
     outOfBounds: _outOfBounds,
     noAltitude: _noAltitude,
+    overflight: _overflight,
     penalty: _penaltyValue,
   );
 
@@ -448,7 +500,10 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
   String _rejectionText(ScoreRejected rejected) {
     final l10n = AppLocalizations.of(context);
     return switch (rejected.code) {
-      'validation_failed' => l10n.scoreRejectedValidation,
+      'validation_failed' =>
+        rejected.fields.contains('overflight_gt_one_min')
+            ? l10n.entryOverflightRefused
+            : l10n.scoreRejectedValidation,
       'scoring_closed' => l10n.scoreRejectedClosed,
       'score_locked' => l10n.scoreRejectedLocked,
       'out_of_order' => l10n.scoreRejectedOutOfOrder,
@@ -607,37 +662,39 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
           controller: _time,
           enabled: editable && !_zeroed,
           allowDecimal: true,
-          onChanged: (_) => _update(
-            () => _rejectedFields = {..._rejectedFields}..remove('time_flown'),
-          ),
+          onChanged: (_) => _update(() {
+            _rejectedFields = {..._rejectedFields}..remove('time_flown');
+            _clearOverflightRefusal();
+          }),
           errorText:
               timeError ??
               (_rejectedFields.contains('time_flown')
                   ? l10n.scoreFieldRefused
                   : null),
-          hint: timeSeconds == null
-              ? 'Type 630 for 6:30. Type 630.4 for 6:30.4.'
-              : 'Reads as ${FlightTimeInput.format(timeSeconds)}.',
+          hint: timeFlownHint(l10n, decimals: _decimals, seconds: timeSeconds),
         ),
         const SizedBox(height: 18),
-        EntryNumberField(
-          label: 'Launch height (m)',
-          controller: _height,
-          enabled: editable && !_zeroed,
-          onChanged: (_) => _update(
-            () =>
-                _rejectedFields = {..._rejectedFields}..remove('launch_height'),
+        if (widget.data.hasLaunchHeight) ...[
+          EntryNumberField(
+            label: 'Launch height (m)',
+            controller: _height,
+            enabled: editable && !_zeroed,
+            onChanged: (_) => _update(
+              () =>
+                  _rejectedFields = {..._rejectedFields}
+                    ..remove('launch_height'),
+            ),
+            errorText:
+                _heightError ??
+                (_rejectedFields.contains('launch_height')
+                    ? l10n.scoreFieldRefused
+                    : null),
+            hint: _zeroed
+                ? 'The flight scores zero, so no height is needed.'
+                : 'Whole metres. Zero is not valid.',
           ),
-          errorText:
-              _heightError ??
-              (_rejectedFields.contains('launch_height')
-                  ? l10n.scoreFieldRefused
-                  : null),
-          hint: _zeroed
-              ? 'The flight scores zero, so no height is needed.'
-              : 'Whole metres. Zero is not valid.',
-        ),
-        const SizedBox(height: 18),
+          const SizedBox(height: 18),
+        ],
         Text(
           'Landing',
           style: theme.textTheme.titleMedium?.copyWith(
@@ -654,17 +711,18 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
           onChanged: (value) => _update(() => _landing = value),
         ),
         const SizedBox(height: 18),
-        EntryToggleRow(
-          label: 'Late landing',
-          value: _lateLanding,
-          onChanged: editable && !_zeroed
-              ? (value) => _update(() {
-                  _lateLanding = value;
-                  if (value) _landing = null;
-                })
-              : null,
-        ),
-        if (widget.data.allowsMotorRestart)
+        if (widget.data.hasLateLanding)
+          EntryToggleRow(
+            label: 'Late landing',
+            value: _lateLanding,
+            onChanged: editable && !_zeroed
+                ? (value) => _update(() {
+                    _lateLanding = value;
+                    if (value) _landing = null;
+                  })
+                : null,
+          ),
+        if (widget.data.hasMotorRestart)
           EntryToggleRow(
             label: 'Motor restart',
             hint: 'Time, height and landing are zeroed.',
@@ -673,22 +731,36 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
                 ? (value) => _setZeroing(motorRestart: value)
                 : null,
           ),
-        EntryToggleRow(
-          label: 'Out of bounds',
-          hint: 'Landed more than 75 m from the marker.',
-          value: _outOfBounds,
-          onChanged: editable
-              ? (value) => _setZeroing(outOfBounds: value)
-              : null,
-        ),
-        EntryToggleRow(
-          label: 'No altitude recorded',
-          hint: 'Time, height and landing are zeroed.',
-          value: _noAltitude,
-          onChanged: editable
-              ? (value) => _setZeroing(noAltitude: value)
-              : null,
-        ),
+        if (widget.data.hasOutOfBounds)
+          EntryToggleRow(
+            label: 'Out of bounds',
+            hint: 'Landed more than 75 m from the marker.',
+            value: _outOfBounds,
+            onChanged: editable
+                ? (value) => _setZeroing(outOfBounds: value)
+                : null,
+          ),
+        if (widget.data.hasOverflight)
+          EntryToggleRow(
+            label: l10n.entryOverflightLabel,
+            hint: l10n.entryOverflightHint,
+            errorText: _rejectedFields.contains('overflight_gt_one_min')
+                ? l10n.entryOverflightRefused
+                : null,
+            value: _overflight,
+            onChanged: editable
+                ? (value) => _setZeroing(overflight: value)
+                : null,
+          ),
+        if (widget.data.hasNoAltitude)
+          EntryToggleRow(
+            label: 'No altitude recorded',
+            hint: 'Time, height and landing are zeroed.',
+            value: _noAltitude,
+            onChanged: editable
+                ? (value) => _setZeroing(noAltitude: value)
+                : null,
+          ),
         const SizedBox(height: 18),
         EntryNumberField(
           label: 'Flight penalty (points)',

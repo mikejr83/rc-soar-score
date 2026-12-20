@@ -11,6 +11,7 @@ import 'journey/phase_6_results.dart';
 import 'journey/phase_7_retirement.dart';
 import 'journey/phase_8_helper.dart';
 import 'journey/phase_9_completion.dart';
+import 'journey/phase_10_disciplines.dart';
 
 /// The self-scoring app from the pilot's side, from invitation link to
 /// entered score, against the E2E server (`scripts/e2e-score.sh`). One launch,
@@ -30,6 +31,7 @@ void main() {
     await phase7Retirement(tester, journey, contest);
     await phase8Helper(tester, journey, contest);
     await phase9Completion(tester, journey, contest, firstId);
+    await phase10Disciplines(tester, journey);
     journey.finish();
   }, timeout: const Timeout(Duration(minutes: 15)));
 }

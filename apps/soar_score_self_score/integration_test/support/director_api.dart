@@ -7,6 +7,11 @@ const String _apiBase = String.fromEnvironment('SOAR_SCORE_API_BASE_URL');
 /// The F5J discipline profile and the pilot role: system data ids, the same
 /// ones the server's own slice tests use.
 const _f5jProfileId = '019a3c4a-8f2a-7b1c-9d4e-6f5a3b2c2b01';
+
+/// The other duration profiles the self-scoring form enters.
+const f3jProfileId = '019a3c4f-8f2a-7b1c-9d4e-6f5a3b2c1a01';
+const alesProfileId = '019a3c4e-8f2a-7b1c-9d4e-6f5a3b2c1d01';
+const thermalProfileId = '019a3c4b-8f2a-7b1c-9d4e-6f5a3b2c3c01';
 const _pilotRoleId = '019c0000-0000-7000-8000-000000000030';
 const _helperRoleId = '019c0000-0000-7000-8000-000000000032';
 
@@ -302,9 +307,14 @@ class SeededContest {
 String _uuid(int n) =>
     '019c0000-0000-7000-8000-${n.toRadixString(16).padLeft(12, '0')}';
 
-/// Creates an F5J contest with [pilots] pilots, a draw, scoring open, and one
-/// invitation per pilot.
+/// Creates a contest of [disciplineProfileId] (F5J unless given) with
+/// [pilots] pilots, a draw, scoring open, and one invitation per pilot.
+/// [idOffset] moves every id the seed makes, so a second contest can be made
+/// beside the first.
 Future<SeededContest> seedContest({
+  String disciplineProfileId = _f5jProfileId,
+  Map<String, Object?> discipline = const {'working_time': 600},
+  int idOffset = 0,
   String name = 'E2E Self-Scoring Open',
   List<String> pilots = const [
     'Zoe Whitfield',
@@ -319,7 +329,7 @@ Future<SeededContest> seedContest({
   // A contest under way now: a link expires with the contest's end.
   final start = DateTime.now().toUtc().subtract(const Duration(hours: 2));
   final end = start.add(const Duration(days: 1));
-  final contestId = _uuid(0x7000);
+  final contestId = _uuid(idOffset + 0x7000);
   await api.call(
     'POST',
     '/contests',
@@ -338,19 +348,19 @@ Future<SeededContest> seedContest({
     status: 201,
     body: {
       'base_revision_number': 0,
-      'discipline_profile_id': _f5jProfileId,
+      'discipline_profile_id': disciplineProfileId,
       'config': {
         // Two pilots count per team (#1123).
         'core': <String, Object?>{'teams_enabled': true, 'team_pilot_count': 2},
-        'discipline': {'working_time': 600},
+        'discipline': discipline,
       },
     },
   );
   final participations = <String, String>{};
   for (var i = 0; i < pilots.length; i++) {
     final parts = pilots[i].split(' ');
-    final profileId = _uuid(0x7100 + i);
-    final participationId = _uuid(0x7200 + i);
+    final profileId = _uuid(idOffset + 0x7100 + i);
+    final participationId = _uuid(idOffset + 0x7200 + i);
     await api.call(
       'POST',
       '/participants',
@@ -375,7 +385,7 @@ Future<SeededContest> seedContest({
   }
   // Teams of two, in seeding order: the first two pilots are team A.
   for (var t = 0; t * 2 < pilots.length; t++) {
-    final teamId = _uuid(0x7400 + t);
+    final teamId = _uuid(idOffset + 0x7400 + t);
     await api.call(
       'POST',
       '/contests/$contestId/teams',
@@ -388,7 +398,7 @@ Future<SeededContest> seedContest({
         '/contests/$contestId/team-memberships',
         status: 201,
         body: {
-          'id': _uuid(0x7500 + m),
+          'id': _uuid(idOffset + 0x7500 + m),
           'team_id': teamId,
           'contest_participation_id': participations[pilots[m]],
         },
@@ -400,7 +410,7 @@ Future<SeededContest> seedContest({
     '/contests/$contestId/matrix/draws',
     status: 201,
     body: {
-      'id': _uuid(0x7300),
+      'id': _uuid(idOffset + 0x7300),
       'rounds': rounds,
       'groups_per_round': groups,
       'random_seed': 7,
@@ -408,8 +418,8 @@ Future<SeededContest> seedContest({
   );
   // A helper on the last team, added after the draw so the draw is the
   // pilots' alone.
-  final helperProfileId = _uuid(0x7150);
-  final helperParticipationId = _uuid(0x7250);
+  final helperProfileId = _uuid(idOffset + 0x7150);
+  final helperParticipationId = _uuid(idOffset + 0x7250);
   await api.call(
     'POST',
     '/participants',
@@ -431,8 +441,8 @@ Future<SeededContest> seedContest({
     '/contests/$contestId/team-memberships',
     status: 201,
     body: {
-      'id': _uuid(0x7550),
-      'team_id': _uuid(0x7400 + (pilots.length - 1) ~/ 2),
+      'id': _uuid(idOffset + 0x7550),
+      'team_id': _uuid(idOffset + 0x7400 + (pilots.length - 1) ~/ 2),
       'contest_participation_id': helperParticipationId,
     },
   );
