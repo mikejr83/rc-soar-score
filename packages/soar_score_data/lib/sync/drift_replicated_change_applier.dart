@@ -141,6 +141,58 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
       // change. Without revisions an identical payload (a replayed page) is
       // written again and must be told apart by what the rows hold.
       var changed = store.hasRevision && !refreshesSupersession;
+      if (change.entityType == 'MatrixAssignment' &&
+          !change.isDelete &&
+          json['lane'] != null &&
+          json['superseded_by_assignment_id'] == null) {
+        // The change already carries the service's answer, and a local live
+        // row holding the same (round, group, lane) — this installation's own
+        // pending move — would break the live-lane unique index when the
+        // change is upserted, so the local row yields: its companion score
+        // placeholder goes first (the assignment row is its foreign key), the
+        // row goes, and the source it superseded comes back live. The yielded
+        // row's mutations stay in the outbox; the push in the same sync lets
+        // the server settle them, as the PilotImportLink case above does.
+        // Known limitation: a placeholder the director already scored cannot
+        // be deleted without cascading those scores, so the collision fails
+        // as before; the participation-index variant (same pilot, different
+        // lane) is out of scope too.
+        final round = json['scheduled_round_id'];
+        final group = json['group'];
+        final lane = json['lane'];
+        if (round is String && group is int && lane is int) {
+          final excludeSupersedes = supersedes is String;
+          final colliding = await _db
+              .customSelect(
+                portableSql(
+                  _db,
+                  'SELECT id FROM matrix_assignments '
+                  'WHERE scheduled_round_id = ? AND "group" = ? AND lane = ? '
+                  'AND superseded_by_assignment_id IS NULL '
+                  "AND assignment_type <> 'Reflight' "
+                  'AND id <> ?'
+                  '${excludeSupersedes ? ' AND id <> ?' : ''}',
+                ),
+                variables: [
+                  Variable<String>(round),
+                  Variable<int>(group),
+                  Variable<int>(lane),
+                  Variable<String>(change.entityId.value),
+                  if (supersedes is String) Variable<String>(supersedes),
+                ],
+              )
+              .get();
+          for (final row in colliding) {
+            final id = core.Id.parse(row.read<String>('id'));
+            await _stores
+                .of('ScorePlaceholder')
+                .removeWhereId('assignment_id', id);
+            await store.remove(id);
+            await clearSupersededMarkers(_db, id);
+            changed = true;
+          }
+        }
+      }
       if (change.entityType == 'MatrixAssignment' && supersedes is String) {
         // A move marks the old row first, so it leaves the unique index on
         // live assignments before the new row enters it.

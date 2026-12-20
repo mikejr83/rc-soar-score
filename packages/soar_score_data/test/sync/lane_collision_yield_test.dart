@@ -1,0 +1,297 @@
+import 'package:soar_score_core/soar_score_core.dart' as core;
+import 'package:test/test.dart';
+
+import 'package:soar_score_data/soar_score_data.dart';
+
+import '../support/backends.dart';
+import '../support/example_entities.dart';
+import '../support/example_rows.dart';
+import '../support/fixtures.dart';
+
+void main() => forEachBackend(_tests);
+
+/// The lane-collision yield of a pulled `MatrixAssignment` change (#1239):
+/// when an already-accepted change would enter the live-lane unique index and
+/// a local live row holds the slot, the local row yields so the change lands.
+void _tests(Backend backend) {
+  late Installation inst;
+  late core.MatrixAssignment source;
+
+  setUp(() async {
+    inst = await Installation.open(backend, profile: DatabaseProfile.server);
+    await loadExamples(inst);
+    source = core.MatrixAssignment.fromJson(
+      exampleRows('matrix_assignment').first,
+    );
+  });
+  tearDown(() => inst.close());
+
+  Future<core.MatrixAssignment?> storedAssignment(core.Id id) async {
+    final json = await inst.stores.of('MatrixAssignment').findJson(id);
+    return json == null ? null : core.MatrixAssignment.fromJson(json);
+  }
+
+  Future<bool> placeholderFor(core.Id assignmentId) async =>
+      (await inst.stores
+              .of('ScorePlaceholder')
+              .whereId('assignment_id', assignmentId))
+          .isNotEmpty;
+
+  /// A `Moved` row of [from] at [lane], as a move writes it.
+  core.MatrixAssignment movedRow(core.MatrixAssignment from, {int lane = 1}) =>
+      core.MatrixAssignment.fromJson({
+        ...from.toJson(),
+        'id': core.Id.create().value,
+        'assignment_type': 'Moved',
+        'source_assignment_id': from.id.value,
+        'reason': 'Moved by the laptop',
+        'lane': lane,
+        'created_at': '2026-10-17T16:00:00Z',
+      });
+
+  /// The local pending move of [from]: the moved row superseding it, its
+  /// companion score placeholder, and the two outbox mutations a move writes.
+  Future<({core.MatrixAssignment moved, core.Id placeholderId})> pendingMove(
+    core.MatrixAssignment from, {
+    int lane = 1,
+  }) async {
+    final moved = movedRow(from, lane: lane);
+    final placeholderId = core.Id.create();
+    await inst.db.transaction(() async {
+      // The write-side discipline: the source leaves the live indexes first,
+      // and the deferred self-reference is checked when the transaction ends.
+      await inst.stores.of('MatrixAssignment').upsertJson({
+        ...from.toJson(),
+        'superseded_by_assignment_id': moved.id.value,
+      });
+      await inst.stores.of('MatrixAssignment').upsertJson(moved.toJson());
+      await inst.stores.of('ScorePlaceholder').upsertJson({
+        'id': placeholderId.value,
+        'contest_id': from.contestId.value,
+        'contest_participation_id': from.contestParticipationId.value,
+        'assignment_id': moved.id.value,
+        'state': 'NotEntered',
+        'score_revision': 0,
+        'revision': 1,
+      });
+    });
+    for (final (entityType, entityId) in [
+      ('MatrixAssignment', moved.id),
+      ('ScorePlaceholder', placeholderId),
+    ]) {
+      await inst.stores
+          .of('MutationRecord')
+          .upsertJson(
+            core.MutationRecord(
+              id: core.Id.create(),
+              contestId: from.contestId,
+              entityType: entityType,
+              entityId: entityId,
+              clientMutationId: 'pending-$entityType-${entityId.value}',
+              authority: core.Authority.director,
+              clientTime: DateTime.utc(2026, 10, 17),
+              serverAcceptanceTime: DateTime.utc(2026, 10, 17),
+              payload: const {'entity': <String, Object?>{}},
+            ).toJson(),
+          );
+    }
+    return (moved: moved, placeholderId: placeholderId);
+  }
+
+  /// The service's accepted move of [from] into [lane], as a pulled change.
+  core.ReplicatedChange changeFor(
+    core.MatrixAssignment moved, {
+    required String supersedes,
+  }) => core.ReplicatedChange(
+    scope: core.ContestScopeKey(moved.contestId),
+    sequence: 1,
+    entityType: 'MatrixAssignment',
+    entityId: moved.id,
+    revision: 1,
+    payload: {...moved.toJson(), 'supersedes': supersedes},
+  );
+
+  test('a colliding local move yields to the incoming change', () async {
+    // The laptop's pending move of another pilot's source into the lane.
+    final other = core.MatrixAssignment.fromJson(
+      exampleRows('matrix_assignment')[1],
+    );
+    final pending = await pendingMove(other);
+
+    // The office's accepted move of the drawn pilot's source into the same
+    // lane, pulled into the laptop.
+    final incoming = movedRow(source);
+    final changed = await inst.applier.apply(
+      changeFor(incoming, supersedes: source.id.value),
+    );
+
+    expect(changed, isTrue);
+    // The yielded row and its companion placeholder are gone.
+    expect(await storedAssignment(pending.moved.id), isNull);
+    expect(await placeholderFor(pending.moved.id), isFalse);
+    // The source the yielded row had superseded is live again.
+    expect(
+      (await storedAssignment(other.id))!.supersededByAssignmentId,
+      isNull,
+    );
+    // The incoming change applied and marked its own source.
+    expect(await storedAssignment(incoming.id), isNotNull);
+    expect(
+      (await storedAssignment(source.id))!.supersededByAssignmentId,
+      incoming.id,
+    );
+  });
+
+  test('re-applying the change after the yield is a no-op', () async {
+    final other = core.MatrixAssignment.fromJson(
+      exampleRows('matrix_assignment')[1],
+    );
+    final pending = await pendingMove(other);
+    final incoming = movedRow(source);
+    final change = changeFor(incoming, supersedes: source.id.value);
+
+    expect(await inst.applier.apply(change), isTrue);
+    expect(await inst.applier.apply(change), isFalse);
+
+    // Nothing was yielded twice: the incoming row is still stored, its source
+    // still superseded by it, and the yielded row is still gone.
+    expect(await storedAssignment(incoming.id), isNotNull);
+    expect(
+      (await storedAssignment(source.id))!.supersededByAssignmentId,
+      incoming.id,
+    );
+    expect(await storedAssignment(pending.moved.id), isNull);
+  });
+
+  test(
+    'a change with no colliding local row applies without a yield',
+    () async {
+      // A local move at another lane does not collide with the incoming one.
+      final other = core.MatrixAssignment.fromJson(
+        exampleRows('matrix_assignment')[1],
+      );
+      final elsewhere = await pendingMove(other, lane: 2);
+
+      final incoming = movedRow(source);
+      final changed = await inst.applier.apply(
+        changeFor(incoming, supersedes: source.id.value),
+      );
+
+      expect(changed, isTrue);
+      expect(await storedAssignment(incoming.id), isNotNull);
+      // The local row at the other lane is untouched.
+      expect(await storedAssignment(elsewhere.moved.id), isNotNull);
+      expect(
+        (await storedAssignment(other.id))!.supersededByAssignmentId,
+        elsewhere.moved.id,
+      );
+    },
+  );
+
+  test('a same-slot reset does not yield its supersedes target', () async {
+    // The source still holds the contested lane until the marking marks it.
+    await inst.stores.of('MatrixAssignment').upsertJson({
+      ...source.toJson(),
+      'lane': 1,
+    });
+
+    final incoming = movedRow(source);
+    final changed = await inst.applier.apply(
+      changeFor(incoming, supersedes: source.id.value),
+    );
+
+    expect(changed, isTrue);
+    // The source was not yielded: it is superseded by the incoming row, and
+    // it and its placeholder are still stored.
+    expect(await storedAssignment(source.id), isNotNull);
+    expect(
+      (await storedAssignment(source.id))!.supersededByAssignmentId,
+      incoming.id,
+    );
+    expect(await placeholderFor(source.id), isTrue);
+    expect(await storedAssignment(incoming.id), isNotNull);
+  });
+
+  test('a change never yields the row of its own id', () async {
+    // The row the change is about is already stored at the slot.
+    final own = movedRow(source);
+    await inst.db.transaction(() async {
+      await inst.stores.of('MatrixAssignment').upsertJson({
+        ...source.toJson(),
+        'superseded_by_assignment_id': own.id.value,
+      });
+      await inst.stores.of('MatrixAssignment').upsertJson(own.toJson());
+    });
+    final placeholderId = core.Id.create();
+    await inst.stores.of('ScorePlaceholder').upsertJson({
+      'id': placeholderId.value,
+      'contest_id': source.contestId.value,
+      'contest_participation_id': source.contestParticipationId.value,
+      'assignment_id': own.id.value,
+      'state': 'NotEntered',
+      'score_revision': 0,
+      'revision': 1,
+    });
+
+    final changed = await inst.applier.apply(
+      changeFor(own, supersedes: source.id.value),
+    );
+
+    expect(changed, isFalse);
+    // The row of the change's own id was not yielded: it and its placeholder
+    // are still stored, and the source is still superseded by it.
+    expect(await storedAssignment(own.id), isNotNull);
+    expect(await placeholderFor(own.id), isTrue);
+    expect(
+      (await storedAssignment(source.id))!.supersededByAssignmentId,
+      own.id,
+    );
+  });
+
+  test('the same pilot moved on both installations converges', () async {
+    // The laptop's pending move of the office pilot's own source into the
+    // lane, and the office's accepted move of the same source into it.
+    final pending = await pendingMove(source);
+    final incoming = movedRow(source);
+
+    final changed = await inst.applier.apply(
+      changeFor(incoming, supersedes: source.id.value),
+    );
+
+    expect(changed, isTrue);
+    // The yielded row is gone and its source is live again ...
+    expect(await storedAssignment(pending.moved.id), isNull);
+    expect(await placeholderFor(pending.moved.id), isFalse);
+    // ... and the marking then supersedes the source by the incoming row, so
+    // the participation index stays clean (one live row per participation).
+    expect(
+      (await storedAssignment(source.id))!.supersededByAssignmentId,
+      incoming.id,
+    );
+    expect(await storedAssignment(incoming.id), isNotNull);
+  });
+
+  test('the yielded row keeps its outbox mutations pending', () async {
+    final other = core.MatrixAssignment.fromJson(
+      exampleRows('matrix_assignment')[1],
+    );
+    final pending = await pendingMove(other);
+    final incoming = movedRow(source);
+
+    await inst.applier.apply(changeFor(incoming, supersedes: source.id.value));
+
+    final records = (await inst.stores.of('MutationRecord').all())
+        .cast<core.MutationRecord>()
+        .where(
+          (r) =>
+              r.entityId == pending.moved.id ||
+              r.entityId == pending.placeholderId,
+        )
+        .toList();
+    expect(records, hasLength(2));
+    expect(
+      records.every((r) => r.outcome == core.MutationOutcome.pending),
+      isTrue,
+    );
+  });
+}
