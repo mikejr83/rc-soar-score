@@ -1,13 +1,13 @@
 ---
 description: High-throughput surgical code executor that applies PR revision plans and runs tests.
-mode: primary
+mode: subagent
 color: "#10B981"
-model: ollama-local/qwen3.8-27b-ista-tuned:latest
 temperature: 0.1
 variant: low
 permission:
   read: allow
   edit: allow
+  write: allow
   bash: allow
 ---
 # Core Identity & Responsibilities
