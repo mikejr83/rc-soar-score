@@ -55,7 +55,7 @@
     "facts": {
       "disciplines": {
         "label": "Discipline",
-        "value": "Prima F5J, poi altre in arrivo"
+        "value": "F5J, F3J, ALES, Termica"
       },
       "runsOn": {
         "label": "Dove gira",
@@ -629,7 +629,7 @@
       "title": "2. Specialità",
       "intro": "Scegli tra ALES, F3J, F5J e Thermal Duration. La specialità imposta l'attività di default, il tempo di lavoro, il bonus di atterraggio e le regole di punteggio. A titolo di esempio, F5J: tempo di lavoro di 600 secondi, un punto per secondo, punteggi di gruppo normalizzati arrotondati a una decimale e la penalità per altezza di lancio.",
       "defaults": "Sono valori di partenza: puoi sovrascriverli nella pagina di configurazione della gara. Se più avanti cambi specialità, ti verrà avvisato che le impostazioni di punteggio verranno azzerate.",
-      "note": "L'attuale versione del software di gara supporta al momento solo F5J.",
+      "note": "Il software di gara oggi calcola F5J, F3J, ALES e Durata termica. F3B, F3K e F3L sono elencate ma non si possono ancora selezionare.",
       "figure": {
         "caption": "Passo 2, seleziona la specialità della gara",
         "alt": "La pagina di selezione della specialità della gara."
@@ -1322,7 +1322,7 @@
       },
       "callout": {
         "label": "Discipline del contest",
-        "text": "La release iniziale di RC Soar Score supporta solo la disciplina di volo a vela F5J. Man mano che lo sviluppo prosegue verranno aggiunte altre discipline. La documentazione seguente si concentra sulla disciplina F5J, ma dovrebbe essere applicabile alla maggior parte delle discipline."
+        "text": "RC Soar Score calcola F5J, F3J, ALES e Durata termica. I campi del pannello di inserimento seguono la disciplina della gara; per esempio l'altezza di lancio viene richiesta solo in F5J. La documentazione seguente usa F5J come esempio e vale per le altre discipline con i campi richiesti dalle loro regole. F3B, F3K e F3L non sono ancora disponibili."
       },
       "timeFlown": {
         "title": "Tempo di volo",

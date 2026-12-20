@@ -7660,6 +7660,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get scoreTurnOnNoAltitude => 'Activar Sin altitud registrada';
 
   @override
+  String get scoreTurnOnOverflight => 'Activar «Sobrevuelo > 1 min»';
+
+  @override
   String get scoreUnsavedActionClose => 'cerrar la aplicación';
 
   @override
@@ -10859,6 +10862,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scoreOverflight => 'Sobrevuelo > 1 min';
+
+  @override
+  String get scoreOverflightHint =>
+      'El tiempo supera el tiempo objetivo en más de un minuto. Si el vuelo se pasó tanto, márquelo como sobrevuelo, que puntúa 0.';
 
   @override
   String get scoreOverflightNote =>

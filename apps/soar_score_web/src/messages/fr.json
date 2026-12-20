@@ -55,7 +55,7 @@
     "facts": {
       "disciplines": {
         "label": "Disciplines",
-        "value": "F5J en premier, d'autres à venir"
+        "value": "F5J, F3J, ALES, Thermique"
       },
       "runsOn": {
         "label": "S'exécute sur",
@@ -629,7 +629,7 @@
       "title": "2. Discipline",
       "intro": "Choisissez l'une des disciplines ALES, F3J, F5J ou Thermal Duration. La discipline définit la tâche par défaut, le temps de travail, le bonus d'atterrissage et les règles de score. Prenons F5J comme exemple : un temps de travail de 600 secondes, un point par seconde, des scores de groupe normalisés arrondis à une décimale, et la pénalité d'altitude de lancement.",
       "defaults": "Il s'agit de valeurs de départ ; vous pouvez les modifier sur la page de configuration de la compétition. Changer de discipline plus tard vous avertit que les paramètres de score sont réinitialisés.",
-      "note": "La version actuelle du logiciel de compétition ne prend en charge que F5J pour le moment.",
+      "note": "Le logiciel de compétition note aujourd'hui F5J, F3J, ALES et Durée thermique. F3B, F3K et F3L sont listées mais ne peuvent pas encore être choisies.",
       "figure": {
         "caption": "Étape 2, sélection de la discipline de la compétition",
         "alt": "La page de sélection de la discipline de la compétition."
@@ -1322,7 +1322,7 @@
       },
       "callout": {
         "label": "Disciplines du concours",
-        "text": "La première version de RC Soar Score ne prend en charge que la discipline planante F5J. D'autres disciplines seront ajoutées au fur et à mesure du développement. La documentation suivante porte sur la discipline F5J, mais elle devrait s'appliquer à la plupart des disciplines."
+        "text": "RC Soar Score note F5J, F3J, ALES et Durée thermique. Les champs du panneau de saisie suivent la discipline du concours ; par exemple, la hauteur de lancement n'est demandée qu'en F5J. La documentation suivante prend F5J comme exemple et s'applique aux autres disciplines avec les champs que leurs règles demandent. F3B, F3K et F3L ne sont pas encore disponibles."
       },
       "timeFlown": {
         "title": "Temps de vol",

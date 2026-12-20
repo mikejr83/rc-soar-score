@@ -10375,8 +10375,12 @@
     "description": "Group menu item that toggles the keyboard path numbers."
   },
   "scoreTurnOnNoAltitude": "Attiva Nessuna altitudine registrata",
+  "scoreTurnOnOverflight": "Attiva «Overshoot > 1 min»",
   "@scoreTurnOnNoAltitude": {
     "description": "Action of the zero-height note."
+  },
+  "@scoreTurnOnOverflight": {
+    "description": "Action of the over-flight suggestion note."
   },
   "scoreUnsavedActionClose": "chiudi l'app",
   "@scoreUnsavedActionClose": {
@@ -14752,8 +14756,12 @@
   },
   "workspaceSuggestionDismissed": "Suggerimento ignorato. Tornerà se altre 48 ore passano senza punteggi.",
   "scoreOverflight": "Overshoot > 1 min",
+  "scoreOverflightHint": "Il tempo supera il tempo target di oltre un minuto. Se il volo ha superato di tanto, segnalo come overshoot, che vale 0.",
   "@scoreOverflight": {
     "description": "Toggle label for an over-flight of more than one minute past the target time, which scores 0."
+  },
+  "@scoreOverflightHint": {
+    "description": "Note under the time field when it is more than a minute past the target time and Over-flight is off."
   },
   "scoreOverflightNote": "Più di un minuto oltre il tempo target. Punteggio 0.",
   "@scoreOverflightNote": {

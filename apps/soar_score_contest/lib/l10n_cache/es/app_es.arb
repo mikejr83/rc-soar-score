@@ -6997,8 +6997,12 @@
     "description": "Note when the launch height is 0."
   },
   "scoreTurnOnNoAltitude": "Activar Sin altitud registrada",
+  "scoreTurnOnOverflight": "Activar «Sobrevuelo > 1 min»",
   "@scoreTurnOnNoAltitude": {
     "description": "Action of the zero-height note."
+  },
+  "@scoreTurnOnOverflight": {
+    "description": "Action of the over-flight suggestion note."
   },
   "scoreLandingHeading": "Aterrizaje",
   "@scoreLandingHeading": {
@@ -14752,8 +14756,12 @@
     "description": "Text of the banner above Pre-fill cards when the score of a re-flown round is left blank."
   },
   "scoreOverflight": "Sobrevuelo > 1 min",
+  "scoreOverflightHint": "El tiempo supera el tiempo objetivo en más de un minuto. Si el vuelo se pasó tanto, márquelo como sobrevuelo, que puntúa 0.",
   "@scoreOverflight": {
     "description": "Toggle label for an over-flight of more than one minute past the target time, which scores 0."
+  },
+  "@scoreOverflightHint": {
+    "description": "Note under the time field when it is more than a minute past the target time and Over-flight is off."
   },
   "scoreOverflightNote": "Más de un minuto después del tiempo objetivo. Puntúa 0.",
   "@scoreOverflightNote": {

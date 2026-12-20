@@ -323,7 +323,14 @@ Future<void> _enterAlesFlight(
   }
   await pumpUntilFound(tester, timeField());
   if (overflight) {
-    await tapVisible(tester, _key('score-overflight-$id'));
+    // A time over the target by more than a minute suggests the status; the
+    // suggestion's action turns it on.
+    await tapVisible(tester, timeField());
+    await enterIn(tester, timeField(), '1105');
+    final suggestion = find.text('Turn on Over-flight > 1 min');
+    await pumpUntilFound(tester, suggestion);
+    await tapVisible(tester, suggestion);
+    expect(suggestion, findsNothing);
     // A zero is confirmed before it can be saved.
     final confirm = _key('score-confirm-zero-$id');
     if (confirm.evaluate().isNotEmpty) {

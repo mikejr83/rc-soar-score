@@ -160,6 +160,14 @@ class ScoreEntryPanel extends StatelessWidget {
               actionLabel: words.scoreTurnOnNoAltitude,
               onAction: enabled ? () => draft.setNoAltitude(true) : null,
             ),
+          if (draft.overflightSuggested)
+            ScoreInlineNote(
+              icon: Icons.help_outline,
+              kind: PageBannerKind.status,
+              text: words.scoreOverflightHint,
+              actionLabel: words.scoreTurnOnOverflight,
+              onAction: enabled ? () => draft.setOverflight(true) : null,
+            ),
           for (final finding in findings)
             ScoreInlineNote(
               icon: Icons.fact_check_outlined,
