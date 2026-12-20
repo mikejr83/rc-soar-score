@@ -427,7 +427,7 @@ void main() {
     expect(drafts.read(SampleData.contestId, '12', 4), isNull);
   });
 
-  group('buildF5jComponents', () {
+  group('buildScoreComponents', () {
     Map<String, Object?> build({
       double? seconds = 540,
       int? height = 45,
@@ -437,7 +437,7 @@ void main() {
       bool oob = false,
       bool noAlt = false,
       int? penalty = 0,
-    }) => buildF5jComponents(
+    }) => buildScoreComponents(
       seconds: seconds,
       height: height,
       landingId: landing,

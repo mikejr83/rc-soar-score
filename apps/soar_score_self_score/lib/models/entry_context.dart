@@ -14,6 +14,7 @@ class EntryContext {
     this.lane,
     this.taskType,
     this.fieldKeys = const [],
+    this.timeDecimals,
     required this.landingTable,
     this.allowsMotorRestart = true,
     this.matrixRevision = 0,
@@ -40,12 +41,30 @@ class EntryContext {
   /// only flights without a named task.
   final String? taskType;
 
-  /// The score fields the server asks for. The form is the F5J one; see
-  /// [formSupported].
+  /// The score fields the server asks for. Empty means the F5J set, which is
+  /// what a flight read without field information is scored as.
   final List<String> fieldKeys;
 
-  /// The fields the F5J form knows how to show and submit.
+  /// The fractional digits the contest times a flight to, from the time
+  /// field. Null when the server did not say; the form then allows one.
+  final int? timeDecimals;
+
+  /// The fields the form knows how to show and submit, across the duration
+  /// disciplines it scores (F5J, F3J, ALES and Thermal Duration).
   static const knownFieldKeys = {
+    'time_flown',
+    'launch_height',
+    'landing',
+    'late_landing',
+    'motor_restart',
+    'out_of_bounds',
+    'no_altitude_recorded',
+    'overflight_gt_one_min',
+    'flight_penalty',
+  };
+
+  /// The F5J fields, used when the server names none.
+  static const _f5jFieldKeys = {
     'time_flown',
     'launch_height',
     'landing',
@@ -56,10 +75,38 @@ class EntryContext {
     'flight_penalty',
   };
 
-  /// Whether the F5J form can score this flight. A flight asking for any other
-  /// field would be scored wrongly, so the page says so instead.
+  Set<String> get _asked =>
+      fieldKeys.isEmpty ? _f5jFieldKeys : fieldKeys.toSet();
+
+  /// Whether the form can score this flight. A flight asking for a field it
+  /// does not know, or one with a named task, would be scored wrongly, so the
+  /// page says so instead.
   bool get formSupported =>
-      taskType == null && fieldKeys.every(knownFieldKeys.contains);
+      taskType == null && _asked.every(knownFieldKeys.contains);
+
+  /// Whether the pilot records a launch height (F5J).
+  bool get hasLaunchHeight => _asked.contains('launch_height');
+
+  /// Whether a late landing can be recorded (F5J, F3J).
+  bool get hasLateLanding => _asked.contains('late_landing');
+
+  /// Whether a motor restart can be recorded: the discipline has one and the
+  /// contest allows it.
+  bool get hasMotorRestart =>
+      _asked.contains('motor_restart') && allowsMotorRestart;
+
+  /// Whether the flight can be marked out of bounds.
+  bool get hasOutOfBounds => _asked.contains('out_of_bounds');
+
+  /// Whether "no altitude recorded" exists (F5J).
+  bool get hasNoAltitude => _asked.contains('no_altitude_recorded');
+
+  /// Whether an over-flight of more than a minute can be marked (ALES,
+  /// Thermal Duration).
+  bool get hasOverflight => _asked.contains('overflight_gt_one_min');
+
+  /// The decimals a typed time may have.
+  int get timeDecimalPlaces => timeDecimals ?? 1;
 
   /// The contest's landing table; its size picks the landing control.
   final List<LandingResult> landingTable;

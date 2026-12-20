@@ -1410,5 +1410,38 @@
   "reviewStatusRetry": "Try again",
   "@reviewStatusRetry": {
     "description": "Button in the review card that loads the review status again."
+  },
+  "entryTimeHintWhole": "Type 630 for 6:30. This contest times whole seconds.",
+  "@entryTimeHintWhole": {
+    "description": "Hint under the time-flown field when the contest times whole seconds only."
+  },
+  "entryTimeHintDecimals": "Type 630 for 6:30. Type {typed} for {read}.",
+  "@entryTimeHintDecimals": {
+    "description": "Hint under the time-flown field when the contest times fractions of a second. The placeholders are an example of the digits typed and how the form reads them.",
+    "placeholders": {
+      "typed": {
+        "type": "String"
+      },
+      "read": {
+        "type": "String"
+      }
+    }
+  },
+  "entryTimeReadsAs": "Reads as {time}.",
+  "@entryTimeReadsAs": {
+    "description": "Hint under the time-flown field once a valid time is typed. The placeholder is the time as minutes and seconds.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "entryOverflightLabel": "Over-flight of more than one minute",
+  "@entryOverflightLabel": {
+    "description": "Switch on the score entry and review forms of ALES and Thermal Duration: the flight ended more than a minute past the target time."
+  },
+  "entryOverflightHint": "Flew more than a minute past the target time. The flight scores zero.",
+  "@entryOverflightHint": {
+    "description": "Explanation under the over-flight switch."
   }
 }

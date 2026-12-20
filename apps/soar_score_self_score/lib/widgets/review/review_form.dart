@@ -16,12 +16,13 @@ import '../../models/entry_context.dart';
 import '../../models/landing_result.dart';
 import '../../models/score_review.dart';
 import '../../router.dart';
-import '../../services/f5j_values.dart';
+import '../../services/score_values.dart';
 import '../../services/flight_time_input.dart';
 import '../../session/guest_session_scope.dart';
 import '../entry/changed_label.dart';
 import '../entry/entry_number_field.dart';
 import '../entry/entry_toggle_row.dart';
+import '../entry/time_hint.dart';
 import '../landing_control.dart';
 import 'review_status_card.dart';
 
@@ -71,6 +72,7 @@ class _ReviewFormState extends State<ReviewForm> {
   bool _motorRestart = false;
   bool _outOfBounds = false;
   bool _noAltitude = false;
+  bool _overflight = false;
 
   _Phase _phase = _Phase.editing;
 
@@ -88,7 +90,7 @@ class _ReviewFormState extends State<ReviewForm> {
   bool _refusalNeedsReload = false;
 
   /// The score as entered, in the form's terms.
-  late final F5jValues _baseline;
+  late final ScoreValues _baseline;
 
   /// The time the field was filled with, and the exact seconds behind it. The
   /// field types tenths only, but a stored time can have more places, so an
@@ -117,13 +119,13 @@ class _ReviewFormState extends State<ReviewForm> {
   @override
   void initState() {
     super.initState();
-    _baseline = F5jValues.fromComponents(widget.review.components);
+    _baseline = ScoreValues.fromComponents(widget.review.components);
     _request = widget.review.request;
     final onView = _request;
     // The form starts from the score as entered; a request on view shows its
     // own values and note instead.
     if (onView != null && !_editable) {
-      _load(F5jValues.fromComponents(onView.components));
+      _load(ScoreValues.fromComponents(onView.components));
       _message.text = onView.message ?? '';
     } else {
       _load(_baseline);
@@ -137,17 +139,21 @@ class _ReviewFormState extends State<ReviewForm> {
       !(_request?.isOpen ?? false) &&
       _phase != _Phase.sent;
 
-  void _load(F5jValues values) {
+  void _load(ScoreValues values) {
     final seconds = values.seconds;
-    _time.text = seconds == null ? '' : FlightTimeInput.typed(seconds);
+    _time.text = seconds == null
+        ? ''
+        : FlightTimeInput.typed(seconds, decimals: _decimalsFor(seconds));
     _loadedTimeText = _time.text;
+    _loadedDecimals = seconds == null ? _decimals : _decimalsFor(seconds);
     _loadedSeconds = seconds;
     _height.text = values.height == null ? '' : '${values.height}';
     _penalty.text = '${values.penalty}';
     _lateLanding = values.lateLanding;
-    _motorRestart = values.motorRestart && widget.data.allowsMotorRestart;
+    _motorRestart = values.motorRestart && widget.data.hasMotorRestart;
     _outOfBounds = values.outOfBounds;
     _noAltitude = values.noAltitude;
+    _overflight = values.overflight;
     _landing = [
       for (final option in widget.data.landingTable)
         if (option.id == values.landingId) option,
@@ -165,8 +171,27 @@ class _ReviewFormState extends State<ReviewForm> {
     super.dispose();
   }
 
-  bool get _zeroed => _outOfBounds || _motorRestart || _noAltitude;
-  FlightTimeInput get _timeInput => FlightTimeInput.parse(_time.text);
+  bool get _zeroed =>
+      _outOfBounds || _motorRestart || _noAltitude || _overflight;
+
+  int get _decimals => widget.data.timeDecimalPlaces;
+
+  /// The places to show a stored time with: the contest's, or more when the
+  /// stored value has more, so the form never rounds the score as entered.
+  int _decimalsFor(double seconds) {
+    final fraction = seconds.toStringAsFixed(3).split('.').last;
+    final stored = fraction.replaceFirst(RegExp(r'0+$'), '').length;
+    return stored > _decimals ? stored : _decimals;
+  }
+
+  /// The places the field was filled with, which an untouched field keeps
+  /// even when the stored time has more than the contest times to.
+  int _loadedDecimals = 1;
+
+  FlightTimeInput get _timeInput => FlightTimeInput.parse(
+    _time.text,
+    decimals: _time.text == _loadedTimeText ? _loadedDecimals : _decimals,
+  );
 
   /// The time the form holds: the stored seconds while the field is as it was
   /// filled, else what was typed.
@@ -185,7 +210,7 @@ class _ReviewFormState extends State<ReviewForm> {
       _penalty.text.trim().isNotEmpty && (_penaltyValue ?? -1) < 0;
 
   /// What the form holds now.
-  F5jValues get _values => F5jValues(
+  ScoreValues get _values => ScoreValues(
     seconds: _seconds,
     height: _heightValue,
     landingId: _landing?.id,
@@ -193,14 +218,15 @@ class _ReviewFormState extends State<ReviewForm> {
     motorRestart: _motorRestart,
     outOfBounds: _outOfBounds,
     noAltitude: _noAltitude,
+    overflight: _overflight,
     penalty: _penaltyValue ?? 0,
   );
 
   /// The values the markers compare with the score as entered: the form's
   /// while editing, the request's when read-only.
-  F5jValues get _shown => _editable
+  ScoreValues get _shown => _editable
       ? _values
-      : F5jValues.fromComponents(
+      : ScoreValues.fromComponents(
           _request?.components ?? widget.review.components,
         );
 
@@ -213,7 +239,7 @@ class _ReviewFormState extends State<ReviewForm> {
     if (_penaltyValue == null || _penaltyInvalid) return false;
     if (_zeroed) return true;
     if (!_timeInput.isValid) return false;
-    if ((_heightValue ?? 0) <= 0) return false;
+    if (widget.data.hasLaunchHeight && (_heightValue ?? 0) <= 0) return false;
     return _lateLanding || _landing != null;
   }
 
@@ -237,19 +263,26 @@ class _ReviewFormState extends State<ReviewForm> {
     change();
   });
 
-  void _setZeroing({bool? outOfBounds, bool? motorRestart, bool? noAltitude}) {
+  void _setZeroing({
+    bool? outOfBounds,
+    bool? motorRestart,
+    bool? noAltitude,
+    bool? overflight,
+  }) {
     _update(() {
       // One zero reason at a time: the request carries a single reason, so
       // turning one on replaces the previous one instead of leaving a flag
       // on that the proposal would drop.
-      if (outOfBounds ?? motorRestart ?? noAltitude ?? false) {
+      if (outOfBounds ?? motorRestart ?? noAltitude ?? overflight ?? false) {
         _outOfBounds = false;
         _motorRestart = false;
         _noAltitude = false;
+        _overflight = false;
       }
       _outOfBounds = outOfBounds ?? _outOfBounds;
       _motorRestart = motorRestart ?? _motorRestart;
       _noAltitude = noAltitude ?? _noAltitude;
+      _overflight = overflight ?? _overflight;
       if (_zeroed) {
         _time.clear();
         _height.clear();
@@ -308,7 +341,7 @@ class _ReviewFormState extends State<ReviewForm> {
             _sending = null;
             _sendingMessage = null;
             // Read-only now: show what the server holds, not what was typed.
-            _load(F5jValues.fromComponents(request.components));
+            _load(ScoreValues.fromComponents(request.components));
             _message.text = request.message ?? '';
           });
           _scrollTo(_statusKey);
@@ -432,7 +465,7 @@ class _ReviewFormState extends State<ReviewForm> {
     final editable = _editable && _phase == _Phase.editing;
     final shown = _shown;
     final baseline = _baseline;
-    bool changed(bool Function(F5jValues a, F5jValues b) differs) =>
+    bool changed(bool Function(ScoreValues a, ScoreValues b) differs) =>
         _showMarkers && differs(shown, baseline);
     final timeSeconds = _timeInput.seconds;
     final request = _request;
@@ -544,25 +577,25 @@ class _ReviewFormState extends State<ReviewForm> {
           changed: changed((a, b) => a.seconds != b.seconds),
           onChanged: (_) => _update(() {}),
           errorText: editable ? _timeInput.error : null,
-          hint: timeSeconds == null
-              ? 'Type 630 for 6:30. Type 630.4 for 6:30.4.'
-              : 'Reads as ${FlightTimeInput.format(timeSeconds)}.',
+          hint: timeFlownHint(l10n, decimals: _decimals, seconds: timeSeconds),
         ),
         const SizedBox(height: 18),
-        EntryNumberField(
-          label: 'Launch height (m)',
-          controller: _height,
-          enabled: editable && !_zeroed,
-          changed: changed((a, b) => a.height != b.height),
-          onChanged: (_) => _update(() {}),
-          errorText: editable && _heightInvalid
-              ? l10n.reviewHeightInvalid
-              : null,
-          hint: _zeroed
-              ? 'The flight scores zero, so no height is needed.'
-              : 'Whole metres. Zero is not valid.',
-        ),
-        const SizedBox(height: 18),
+        if (widget.data.hasLaunchHeight) ...[
+          EntryNumberField(
+            label: 'Launch height (m)',
+            controller: _height,
+            enabled: editable && !_zeroed,
+            changed: changed((a, b) => a.height != b.height),
+            onChanged: (_) => _update(() {}),
+            errorText: editable && _heightInvalid
+                ? l10n.reviewHeightInvalid
+                : null,
+            hint: _zeroed
+                ? 'The flight scores zero, so no height is needed.'
+                : 'Whole metres. Zero is not valid.',
+          ),
+          const SizedBox(height: 18),
+        ],
         ChangedLabel(
           label: 'Landing',
           changed: changed((a, b) => a.landingId != b.landingId),
@@ -584,18 +617,19 @@ class _ReviewFormState extends State<ReviewForm> {
           onChanged: (value) => _update(() => _landing = value),
         ),
         const SizedBox(height: 18),
-        EntryToggleRow(
-          label: 'Late landing',
-          changed: changed((a, b) => a.lateLanding != b.lateLanding),
-          value: _lateLanding,
-          onChanged: editable && !_zeroed
-              ? (value) => _update(() {
-                  _lateLanding = value;
-                  if (value) _landing = null;
-                })
-              : null,
-        ),
-        if (widget.data.allowsMotorRestart)
+        if (widget.data.hasLateLanding)
+          EntryToggleRow(
+            label: 'Late landing',
+            changed: changed((a, b) => a.lateLanding != b.lateLanding),
+            value: _lateLanding,
+            onChanged: editable && !_zeroed
+                ? (value) => _update(() {
+                    _lateLanding = value;
+                    if (value) _landing = null;
+                  })
+                : null,
+          ),
+        if (widget.data.hasMotorRestart)
           EntryToggleRow(
             label: 'Motor restart',
             hint: 'Time, height and landing are zeroed.',
@@ -605,24 +639,36 @@ class _ReviewFormState extends State<ReviewForm> {
                 ? (value) => _setZeroing(motorRestart: value)
                 : null,
           ),
-        EntryToggleRow(
-          label: 'Out of bounds',
-          hint: 'Landed more than 75 m from the marker.',
-          changed: changed((a, b) => a.outOfBounds != b.outOfBounds),
-          value: _outOfBounds,
-          onChanged: editable
-              ? (value) => _setZeroing(outOfBounds: value)
-              : null,
-        ),
-        EntryToggleRow(
-          label: 'No altitude recorded',
-          hint: 'Time, height and landing are zeroed.',
-          changed: changed((a, b) => a.noAltitude != b.noAltitude),
-          value: _noAltitude,
-          onChanged: editable
-              ? (value) => _setZeroing(noAltitude: value)
-              : null,
-        ),
+        if (widget.data.hasOutOfBounds)
+          EntryToggleRow(
+            label: 'Out of bounds',
+            hint: 'Landed more than 75 m from the marker.',
+            changed: changed((a, b) => a.outOfBounds != b.outOfBounds),
+            value: _outOfBounds,
+            onChanged: editable
+                ? (value) => _setZeroing(outOfBounds: value)
+                : null,
+          ),
+        if (widget.data.hasOverflight)
+          EntryToggleRow(
+            label: l10n.entryOverflightLabel,
+            hint: l10n.entryOverflightHint,
+            changed: changed((a, b) => a.overflight != b.overflight),
+            value: _overflight,
+            onChanged: editable
+                ? (value) => _setZeroing(overflight: value)
+                : null,
+          ),
+        if (widget.data.hasNoAltitude)
+          EntryToggleRow(
+            label: 'No altitude recorded',
+            hint: 'Time, height and landing are zeroed.',
+            changed: changed((a, b) => a.noAltitude != b.noAltitude),
+            value: _noAltitude,
+            onChanged: editable
+                ? (value) => _setZeroing(noAltitude: value)
+                : null,
+          ),
         const SizedBox(height: 18),
         EntryNumberField(
           label: 'Flight penalty (points)',

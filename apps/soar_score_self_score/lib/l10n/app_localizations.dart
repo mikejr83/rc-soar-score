@@ -1828,6 +1828,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get reviewStatusRetry;
+
+  /// Hint under the time-flown field when the contest times whole seconds only.
+  ///
+  /// In en, this message translates to:
+  /// **'Type 630 for 6:30. This contest times whole seconds.'**
+  String get entryTimeHintWhole;
+
+  /// Hint under the time-flown field when the contest times fractions of a second. The placeholders are an example of the digits typed and how the form reads them.
+  ///
+  /// In en, this message translates to:
+  /// **'Type 630 for 6:30. Type {typed} for {read}.'**
+  String entryTimeHintDecimals(String typed, String read);
+
+  /// Hint under the time-flown field once a valid time is typed. The placeholder is the time as minutes and seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Reads as {time}.'**
+  String entryTimeReadsAs(String time);
+
+  /// Switch on the score entry and review forms of ALES and Thermal Duration: the flight ended more than a minute past the target time.
+  ///
+  /// In en, this message translates to:
+  /// **'Over-flight of more than one minute'**
+  String get entryOverflightLabel;
+
+  /// Explanation under the over-flight switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Flew more than a minute past the target time. The flight scores zero.'**
+  String get entryOverflightHint;
 }
 
 class _AppLocalizationsDelegate

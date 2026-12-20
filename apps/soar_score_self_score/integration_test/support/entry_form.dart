@@ -34,10 +34,11 @@ Future<void> chooseLanding(WidgetTester tester) async {
     await tester.pump(const Duration(milliseconds: 300));
     return;
   }
-  // A long table is a search field: the third text field, after time and
-  // height. Typing shows matches as tiles.
-  await scrollTo(tester, find.byType(TextField).at(2));
-  await tester.enterText(find.byType(TextField).at(2), '50');
+  // A long table is a search field (hint "Type a label or number"), wherever
+  // the discipline puts it. Typing shows matches as tiles.
+  final search = find.widgetWithText(TextField, 'Type a label or number');
+  await scrollTo(tester, search);
+  await tester.enterText(search, '50');
   await tester.pump(const Duration(milliseconds: 300));
   await tester.tap(find.byType(ListTile).first);
   await tester.pump(const Duration(milliseconds: 300));

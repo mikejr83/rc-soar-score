@@ -1,7 +1,9 @@
-/// Turns what the pilot typed into the F5J score components the API takes.
+/// Turns what the pilot typed into the score components the API takes, for
+/// F5J, F3J, ALES and Thermal Duration (a flag a discipline does not have is
+/// simply never set).
 /// The keys and the zeroing rules match the director's score entry in the
 /// contest app, so both screens store the same thing.
-Map<String, Object?> buildF5jComponents({
+Map<String, Object?> buildScoreComponents({
   required double? seconds,
   required int? height,
   required String? landingId,
@@ -9,6 +11,7 @@ Map<String, Object?> buildF5jComponents({
   required bool motorRestart,
   required bool outOfBounds,
   required bool noAltitude,
+  bool overflight = false,
   required int? penalty,
 }) {
   final out = <String, Object?>{};
@@ -18,6 +21,8 @@ Map<String, Object?> buildF5jComponents({
     out['motor_restart'] = true;
   } else if (outOfBounds) {
     out['out_of_bounds'] = true;
+  } else if (overflight) {
+    out['overflight_gt_one_min'] = true;
   } else {
     if (seconds != null) {
       out['time_flown'] = seconds == seconds.roundToDouble()

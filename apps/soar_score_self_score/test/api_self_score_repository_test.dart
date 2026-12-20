@@ -604,7 +604,14 @@ void main() {
     expect(entry.formSupported, isTrue);
     // The fixture carries every field the server sends for F5J, so a renamed
     // key makes the form refuse the flight.
-    expect(entry.fieldKeys, containsAll(EntryContext.knownFieldKeys));
+    // F5J asks for every known field except the over-flight status, which
+    // only ALES and Thermal Duration have.
+    expect(
+      entry.fieldKeys,
+      containsAll(
+        EntryContext.knownFieldKeys.difference({'overflight_gt_one_min'}),
+      ),
+    );
     expect(entry.pilotName, 'Alex Rivera');
     expect(entry.group, 'B');
     expect(entry.lane, isNull);

@@ -902,6 +902,10 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
       lane: entry.lane,
       taskType: entry.taskType,
       fieldKeys: [for (final field in entry.fields) field.key],
+      timeDecimals: [
+        for (final field in entry.fields)
+          if (field.key == 'time_flown') field.precision,
+      ].firstOrNull,
       landingTable: [
         for (final option in entry.landingTable)
           LandingResult(

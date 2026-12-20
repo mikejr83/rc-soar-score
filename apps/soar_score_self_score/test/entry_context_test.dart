@@ -32,6 +32,28 @@ void main() {
       );
     });
 
+    test('the F3J, ALES and Thermal Duration fields are supported', () {
+      for (final keys in [
+        ['time_flown', 'landing', 'late_landing', 'out_of_bounds'],
+        ['time_flown', 'landing', 'motor_restart', 'overflight_gt_one_min'],
+        ['time_flown', 'landing', 'out_of_bounds', 'overflight_gt_one_min'],
+      ]) {
+        expect(
+          _context(fieldKeys: keys).formSupported,
+          isTrue,
+          reason: '$keys',
+        );
+      }
+    });
+
+    test('no field list means the F5J form', () {
+      final context = _context();
+      expect(context.formSupported, isTrue);
+      expect(context.hasLaunchHeight, isTrue);
+      expect(context.hasNoAltitude, isTrue);
+      expect(context.hasOverflight, isFalse);
+    });
+
     test('an unknown field is not supported', () {
       expect(
         _context(fieldKeys: ['time_flown', 'no_altitude']).formSupported,
