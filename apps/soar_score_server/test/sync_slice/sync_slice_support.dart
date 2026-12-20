@@ -501,6 +501,42 @@ Future<List<core.Id>> firstRoundSlots(
   ];
 }
 
+/// A lane slot no live assignment of [contestId] holds: the first free
+/// (round, group, lane) across the current rounds. A round's lanes run 1 to
+/// the largest group the draw made, so a round whose groups are uneven leaves
+/// the smaller groups' top lanes free. Throws [StateError] when every lane is
+/// filled, so a scenario that needs a free lane to move into fails loudly
+/// instead of quietly drawing a contested slot.
+Future<({core.Id roundId, int group, int lane})> findFreeLaneSlot(
+  Repository repository,
+  core.Id contestId,
+) async {
+  final matrix = await MatrixService(repository).current(contestId);
+  for (final round in matrix.rounds) {
+    final inRound = [
+      for (final assignment in matrix.assignments)
+        if (assignment.scheduledRoundId == round.id) assignment,
+    ];
+    final groupSizes = <int, int>{};
+    for (final assignment in inRound) {
+      groupSizes.update(assignment.group, (n) => n + 1, ifAbsent: () => 1);
+    }
+    final capacity = groupSizes.values.fold<int>(1, max);
+    for (var group = 1; group <= round.groupCount; group++) {
+      for (var lane = 1; lane <= capacity; lane++) {
+        final taken = inRound.any(
+          (assignment) =>
+              assignment.group == group && assignment.lane == lane,
+        );
+        if (!taken) {
+          return (roundId: round.id, group: group, lane: lane);
+        }
+      }
+    }
+  }
+  throw StateError('contest $contestId has no free lane slot to move into');
+}
+
 /// Enters the official score of one slot as the director, with the F5J
 /// components the drawn contest's discipline accepts, the way the contest app
 /// does before a sync carries it.
