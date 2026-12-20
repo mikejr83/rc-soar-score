@@ -48,12 +48,16 @@ class _Repository extends SampleSelfScoreRepository {
     this.decimals,
     this.answers = const [],
     this.stored,
+    this.reviewRefusal,
   });
 
   final List<String> fields;
   final int? decimals;
   final List<Object> answers;
   final Map<String, Object?>? stored;
+
+  /// When set, a review request is refused with this answer.
+  final ReviewRefused? reviewRefusal;
   final sent = <ScoreSubmission>[];
   final reviews = <ReviewSubmission>[];
 
@@ -109,6 +113,7 @@ class _Repository extends SampleSelfScoreRepository {
   @override
   Future<ReviewResult> requestReview(ReviewSubmission submission) async {
     reviews.add(submission);
+    if (reviewRefusal != null) return reviewRefusal!;
     return ReviewAccepted(
       ScoreReviewRequest(
         id: 'r1',
@@ -177,6 +182,8 @@ Future<void> _chooseGood(WidgetTester tester) async {
 }
 
 Finder _toggle(String label) => find.widgetWithText(SwitchListTile, label);
+
+const _overflight = 'Over-flight of more than one minute';
 
 void main() {
   group('the fields follow the discipline', () {
@@ -396,6 +403,111 @@ void main() {
         expect(find.text('Submit score'), findsOneWidget);
       });
     }
+  });
+
+  group('the over-flight rule', () {
+    const refused =
+        'The time is more than a minute past the target. '
+        'Switch on over-flight of more than one minute; the flight then '
+        'scores zero.';
+
+    for (final (name, fields) in [('ALES', _ales), ('Thermal', _thermal)]) {
+      testWidgets('$name: turning one zero reason on turns the other off', (
+        tester,
+      ) async {
+        final repository = _Repository(
+          fields,
+          decimals: 0,
+          answers: [const ScoreAccepted(flightScore: '0')],
+        );
+        await _entry(tester, repository);
+        await tester.tap(_toggle('Out of bounds'));
+        await tester.pumpAndSettle();
+        await tester.tap(_toggle(_overflight));
+        await tester.pumpAndSettle();
+        expect(
+          tester.widget<SwitchListTile>(_toggle('Out of bounds')).value,
+          isFalse,
+        );
+        expect(
+          tester.widget<SwitchListTile>(_toggle(_overflight)).value,
+          isTrue,
+        );
+        await tester.tap(find.text('Submit score'));
+        await tester.pumpAndSettle();
+        expect(repository.sent.single.components, {
+          'overflight_gt_one_min': true,
+        });
+      });
+    }
+
+    testWidgets('ALES: motor restart gives way to over-flight', (tester) async {
+      final repository = _Repository(
+        _ales,
+        decimals: 0,
+        answers: [const ScoreAccepted(flightScore: '0')],
+      );
+      await _entry(tester, repository);
+      await tester.tap(_toggle('Motor restart'));
+      await tester.pumpAndSettle();
+      await tester.tap(_toggle(_overflight));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<SwitchListTile>(_toggle('Motor restart')).value,
+        isFalse,
+      );
+    });
+
+    testWidgets(
+      'a refusal names the switch to turn on, and editing clears it',
+      (tester) async {
+        final repository = _Repository(
+          _ales,
+          decimals: 0,
+          answers: [
+            const ScoreRejected(
+              code: 'validation_failed',
+              message: 'no',
+              fields: ['overflight_gt_one_min'],
+            ),
+          ],
+        );
+        await _entry(tester, repository);
+        await tester.enterText(find.byType(TextField).at(0), '1101');
+        await _chooseGood(tester);
+        await tester.tap(find.text('Submit score'));
+        await tester.pumpAndSettle();
+        // The banner and the switch both say what to do.
+        expect(find.text(refused), findsNWidgets(2));
+        expect(find.text('Submit score'), findsOneWidget);
+        await tester.tap(_toggle(_overflight));
+        await tester.pumpAndSettle();
+        // The switch message goes; the banner stays until the next send, as for
+        // every refusal.
+        expect(find.text(refused), findsOneWidget);
+      },
+    );
+
+    testWidgets('a review request refusal says the same', (tester) async {
+      final repository = _Repository(
+        _thermal,
+        decimals: 0,
+        stored: {'time_flown': 540, 'landing': 'good'},
+        reviewRefusal: const ReviewRefused(
+          code: 'validation_failed',
+          fields: {'overflight_gt_one_min'},
+        ),
+      );
+      await _review(tester, repository);
+      await tester.enterText(find.byType(TextField).at(0), '1101');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Send review request'));
+      await tester.pumpAndSettle();
+      expect(find.text(refused), findsNWidgets(2));
+      await tester.enterText(find.byType(TextField).at(0), '1000');
+      await tester.pumpAndSettle();
+      expect(find.text(refused), findsNothing);
+    });
   });
 
   group('reading a submitted score back', () {

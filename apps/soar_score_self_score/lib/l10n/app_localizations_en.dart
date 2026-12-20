@@ -1084,4 +1084,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get entryOverflightHint =>
       'Flew more than a minute past the target time. The flight scores zero.';
+
+  @override
+  String get entryOverflightRefused =>
+      'The time is more than a minute past the target. Switch on over-flight of more than one minute; the flight then scores zero.';
 }

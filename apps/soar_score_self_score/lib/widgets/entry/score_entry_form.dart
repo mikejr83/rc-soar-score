@@ -282,10 +282,20 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     bool? overflight,
   }) {
     _update(() {
+      // One zero reason at a time: only one status is sent, so turning one
+      // on replaces the previous one instead of leaving a switch on that
+      // the score would not record.
+      if (outOfBounds ?? motorRestart ?? noAltitude ?? overflight ?? false) {
+        _outOfBounds = false;
+        _motorRestart = false;
+        _noAltitude = false;
+        _overflight = false;
+      }
       _outOfBounds = outOfBounds ?? _outOfBounds;
       _motorRestart = motorRestart ?? _motorRestart;
       _noAltitude = noAltitude ?? _noAltitude;
       _overflight = overflight ?? _overflight;
+      _rejectedFields = {..._rejectedFields}..remove('overflight_gt_one_min');
       if (_zeroed) {
         _time.clear();
         _height.clear();
@@ -482,7 +492,10 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
   String _rejectionText(ScoreRejected rejected) {
     final l10n = AppLocalizations.of(context);
     return switch (rejected.code) {
-      'validation_failed' => l10n.scoreRejectedValidation,
+      'validation_failed' =>
+        rejected.fields.contains('overflight_gt_one_min')
+            ? l10n.entryOverflightRefused
+            : l10n.scoreRejectedValidation,
       'scoring_closed' => l10n.scoreRejectedClosed,
       'score_locked' => l10n.scoreRejectedLocked,
       'out_of_order' => l10n.scoreRejectedOutOfOrder,
@@ -642,7 +655,9 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
           enabled: editable && !_zeroed,
           allowDecimal: true,
           onChanged: (_) => _update(
-            () => _rejectedFields = {..._rejectedFields}..remove('time_flown'),
+            () => _rejectedFields = {..._rejectedFields}
+              ..remove('time_flown')
+              ..remove('overflight_gt_one_min'),
           ),
           errorText:
               timeError ??
@@ -722,6 +737,9 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
           EntryToggleRow(
             label: l10n.entryOverflightLabel,
             hint: l10n.entryOverflightHint,
+            errorText: _rejectedFields.contains('overflight_gt_one_min')
+                ? l10n.entryOverflightRefused
+                : null,
             value: _overflight,
             onChanged: editable
                 ? (value) => _setZeroing(overflight: value)

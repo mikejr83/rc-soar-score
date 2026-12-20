@@ -260,6 +260,9 @@ class _ReviewFormState extends State<ReviewForm> {
 
   void _update(VoidCallback change) => setState(() {
     _refusal = null;
+    // The over-flight refusal is about the time and the switch: editing
+    // either takes it away.
+    _refusedFields = {..._refusedFields}..remove('overflight_gt_one_min');
     change();
   });
 
@@ -363,7 +366,12 @@ class _ReviewFormState extends State<ReviewForm> {
                 code == 'validation_failed' &&
                 fields.length == 1 &&
                 fields.contains('message');
-            _refusal = onlyNote ? null : _refusalText(code);
+            _refusal = onlyNote
+                ? null
+                : code == 'validation_failed' &&
+                      fields.contains('overflight_gt_one_min')
+                ? AppLocalizations.of(context).entryOverflightRefused
+                : _refusalText(code);
             _refusalNeedsReload = _reloadHelps(code);
           });
           if (_refusal == null) {
@@ -653,6 +661,9 @@ class _ReviewFormState extends State<ReviewForm> {
           EntryToggleRow(
             label: l10n.entryOverflightLabel,
             hint: l10n.entryOverflightHint,
+            errorText: _refusedFields.contains('overflight_gt_one_min')
+                ? l10n.entryOverflightRefused
+                : null,
             changed: changed((a, b) => a.overflight != b.overflight),
             value: _overflight,
             onChanged: editable

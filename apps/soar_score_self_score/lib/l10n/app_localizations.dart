@@ -1858,6 +1858,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Flew more than a minute past the target time. The flight scores zero.'**
   String get entryOverflightHint;
+
+  /// Shown under the over-flight switch, and in the refusal banner, when the server refused a score because its time is over the target by more than a minute and over-flight is off.
+  ///
+  /// In en, this message translates to:
+  /// **'The time is more than a minute past the target. Switch on over-flight of more than one minute; the flight then scores zero.'**
+  String get entryOverflightRefused;
 }
 
 class _AppLocalizationsDelegate
