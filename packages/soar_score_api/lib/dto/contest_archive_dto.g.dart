@@ -29,6 +29,10 @@ ContestArchiveDto _$ContestArchiveDtoFromJson(Map<String, dynamic> json) =>
             (v) => (v as num).toInt(),
           ),
           data: $checkedConvert('data', (v) => v as Map<String, dynamic>),
+          nextPageToken: $checkedConvert(
+            'next_page_token',
+            (v) => v as String?,
+          ),
         );
         return val;
       },
@@ -37,6 +41,7 @@ ContestArchiveDto _$ContestArchiveDtoFromJson(Map<String, dynamic> json) =>
         'schemaVersion': 'schema_version',
         'contestId': 'contest_id',
         'serverSequence': 'server_sequence',
+        'nextPageToken': 'next_page_token',
       },
     );
 
@@ -47,4 +52,5 @@ Map<String, dynamic> _$ContestArchiveDtoToJson(ContestArchiveDto instance) =>
       'contest_id': const IdConverter().toJson(instance.contestId),
       'server_sequence': instance.serverSequence,
       'data': instance.data,
+      'next_page_token': instance.nextPageToken,
     };

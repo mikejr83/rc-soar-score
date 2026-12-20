@@ -12,6 +12,14 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get workspaceAttentionEmptyText =>
+      'Every finished round has all its scores and no review requests are open.';
+
+  @override
+  String get workspaceAttentionEmptySynced =>
+      'Every finished round has all its scores, no review requests are open, and everything has synced.';
+
+  @override
   String get scoreLockMenuScore => 'Lock score';
 
   @override

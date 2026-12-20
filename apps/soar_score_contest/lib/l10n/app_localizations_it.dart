@@ -12,6 +12,14 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
+  String get workspaceAttentionEmptyText =>
+      'Ogni round completato ha tutte le valutazioni, non ci sono richieste di revisione aperte.';
+
+  @override
+  String get workspaceAttentionEmptySynced =>
+      'Ogni round completato ha tutte le valutazioni, non ci sono richieste di revisione aperte e tutto è sincronizzato.';
+
+  @override
   String get scoreLockMenuScore => 'Blocca punteggio';
 
   @override

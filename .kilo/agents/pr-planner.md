@@ -1,8 +1,7 @@
 ---
 description: Read-only PR review auditor that analyzes feedback and creates surgical revision plans.
-mode: primary
+mode: subagent
 color: "#8B5CF6"
-model: ollama-local/qwen3.8-27b-ista-tuned:latest
 temperature: 0.2
 variant: xhigh
 permission:
@@ -10,6 +9,9 @@ permission:
   grep: allow
   glob: allow
   edit:
+    "*": deny
+    ".kilo/PR_REVISION_PLAN.md": allow
+  write:
     "*": deny
     ".kilo/PR_REVISION_PLAN.md": allow
   bash: deny

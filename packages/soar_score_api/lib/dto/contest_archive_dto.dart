@@ -22,6 +22,7 @@ class ContestArchiveDto {
     required this.contestId,
     required this.serverSequence,
     required this.data,
+    this.nextPageToken,
   });
 
   factory ContestArchiveDto.fromJson(Map<String, dynamic> json) =>
@@ -36,6 +37,10 @@ class ContestArchiveDto {
   final int serverSequence;
 
   final Map<String, Object?> data;
+
+  /// Continues a paged download or export; null when the archive is
+  /// complete. An import never sets it.
+  final String? nextPageToken;
 
   Map<String, dynamic> toJson() => _$ContestArchiveDtoToJson(this);
 }

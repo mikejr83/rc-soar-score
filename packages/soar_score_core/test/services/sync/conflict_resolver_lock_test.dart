@@ -43,6 +43,17 @@ class _Store implements SyncAcceptorStore {
   Future<T> transaction<T>(
     Future<T> Function(SyncAcceptorTransaction tx) body,
   ) => body(tx);
+
+  @override
+  Future<ContestArchiveBuild> buildContestArchive(
+    Id contestId, {
+    required bool full,
+  }) => throw UnimplementedError('buildContestArchive');
+
+  @override
+  Future<ContestImportReceipt> importContestArchive(
+    ContestArchiveImport archive,
+  ) => throw UnimplementedError('importContestArchive');
 }
 
 void main() {

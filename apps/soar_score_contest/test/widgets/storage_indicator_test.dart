@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soar_score_contest/l10n/app_localization_delegates.dart';
@@ -53,5 +55,48 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Status: Available'), findsOneWidget);
     expect(find.byKey(const ValueKey('storage-error')), findsNothing);
+  });
+
+  testWidgets('says Checking before the first answer, and the detail view '
+      'says the storage was never observed', (tester) async {
+    final gate = Completer<void>();
+    await _pump(tester, () => gate.future);
+
+    expect(find.text('Local storage · Checking'), findsOneWidget);
+    expect(find.byIcon(Icons.sync), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('storage-chip')));
+    await tester.pumpAndSettle();
+    expect(find.text('Status: Checking'), findsOneWidget);
+    expect(find.text('Last observed: Never'), findsOneWidget);
+
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Local storage · Available'), findsOneWidget);
+    expect(find.text('Status: Available'), findsOneWidget);
+    expect(find.text('Last observed: Never'), findsNothing);
+  });
+
+  testWidgets('the detail view of available storage shows when it last '
+      'answered, offers a retry, and closes', (tester) async {
+    await _pump(tester, () async {});
+
+    await tester.tap(find.byKey(const ValueKey('storage-chip')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Status: Available'), findsOneWidget);
+    expect(find.textContaining('Last observed: '), findsOneWidget);
+    expect(find.text('Last observed: Never'), findsNothing);
+    expect(find.byKey(const ValueKey('storage-error')), findsNothing);
+
+    // Retry now re-checks and leaves the dialog open showing the state.
+    await tester.tap(find.byKey(const ValueKey('storage-retry')));
+    await tester.pumpAndSettle();
+    expect(find.text('Status: Available'), findsOneWidget);
+    expect(find.byType(AlertDialog), findsOneWidget);
+
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('storage-dialog')), findsNothing);
   });
 }

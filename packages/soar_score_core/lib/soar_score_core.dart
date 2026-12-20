@@ -53,6 +53,7 @@ export 'repositories/account_public_profile_repository.dart';
 export 'repositories/account_repository.dart';
 export 'repositories/already_stored_error.dart';
 export 'repositories/already_superseded_error.dart';
+export 'repositories/contest_archive.dart';
 export 'repositories/contest_configuration_revision_repository.dart';
 export 'repositories/contest_participation_repository.dart';
 export 'repositories/contest_repository.dart';

@@ -7,11 +7,13 @@ import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:soar_score_api/soar_score_api.dart';
+import 'package:soar_score_contest/app_sync_provider.dart';
 import 'package:soar_score_contest/l10n/app_localization_delegates.dart';
 import 'package:soar_score_contest/l10n/app_localizations.dart';
 import 'package:soar_score_contest/api_client_provider.dart';
 import 'package:soar_score_contest/connectivity_provider.dart';
 import 'package:soar_score_contest/services/connectivity/app_connectivity.dart';
+import 'package:soar_score_contest/services/sync/app_sync.dart';
 import 'package:soar_score_contest/pages/contest/workspace_page.dart';
 import 'package:soar_score_contest/router.dart';
 import 'package:soar_score_contest/services/workspace/workspace_control_target.dart';
@@ -482,7 +484,8 @@ class WorkspaceServer {
 }
 
 /// Pumps the workspace page for [server] inside a router that also has stubs
-/// for the pages the card navigates to.
+/// for the pages the card navigates to. [sync] replaces the app's sync state;
+/// without it the page reads [NoAppSync], so no scope has a summary.
 Future<void> pumpWorkspace(
   WidgetTester tester,
   WorkspaceServer server, {
@@ -490,6 +493,7 @@ Future<void> pumpWorkspace(
   double textScale = 1,
   DateTime Function()? clock,
   AppConnectivity? monitor,
+  AppSync? sync,
   String contestId = matrixContestId,
   bool settle = true,
 }) async {
@@ -512,6 +516,7 @@ Future<void> pumpWorkspace(
         contestScoringPath(matrixContestId): 'Scoring stub',
         contestParticipantsPath(matrixContestId): 'Participants stub',
         contestPublicationPath(matrixContestId): 'Publication stub',
+        contestSyncPath(matrixContestId): 'Sync stub',
       }.entries)
         GoRoute(
           path: entry.key,
@@ -520,27 +525,29 @@ Future<void> pumpWorkspace(
     ],
   );
   addTearDown(router.dispose);
-  await tester.pumpWidget(
-    _withMonitor(
-      monitor,
-      ApiClientInherited(
-        client: ApiClient(
-          baseUrl: Uri.parse('http://localhost'),
-          httpClient: MockClient(server.handle),
-        ),
-        child: MaterialApp.router(
-          localizationsDelegates: appLocalizationDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          routerConfig: router,
-          builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(textScaler: TextScaler.linear(textScale)),
-            child: child!,
-          ),
+  Widget tree = _withMonitor(
+    monitor,
+    ApiClientInherited(
+      client: ApiClient(
+        baseUrl: Uri.parse('http://localhost'),
+        httpClient: MockClient(server.handle),
+      ),
+      child: MaterialApp.router(
+        localizationsDelegates: appLocalizationDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: router,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
+          child: child!,
         ),
       ),
     ),
   );
+  if (sync != null) {
+    tree = AppSyncInherited(sync: sync, child: tree);
+  }
+  await tester.pumpWidget(tree);
   if (settle) {
     await tester.pumpAndSettle();
   }

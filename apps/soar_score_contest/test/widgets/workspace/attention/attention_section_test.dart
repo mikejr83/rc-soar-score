@@ -1,11 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_contest/router.dart';
 import 'package:soar_score_contest/services/exchange/contest_exchange.dart';
+import 'package:soar_score_contest/services/sync/app_sync_state.dart';
+import 'package:soar_score_contest/services/sync/sync_problem.dart';
+import 'package:soar_score_contest/services/sync/sync_scope_summary.dart';
 import 'package:soar_score_contest/services/workspace/attention/needs_attention.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
+import '../../../support/fake_app_sync.dart';
 import '../../../support/matrix_test_support.dart';
 import '../../../support/next_step_widget_support.dart';
 import '../../../support/workspace_facts_support.dart';
@@ -61,6 +66,9 @@ class _InspectionExchange implements ContestExchange {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+final _scope = ContestScopeKey(contestId);
+final _syncedAt = DateTime.utc(2026, 10, 17, 15);
+
 void main() {
   testWidgets('a running contest lists the missing scores', (tester) async {
     await pumpWorkspace(
@@ -100,6 +108,103 @@ void main() {
     await pumpWorkspace(tester, _server({(1, 1): at(0)}));
 
     expect(find.text('Nothing needs attention'), findsOneWidget);
+  });
+
+  testWidgets('a known clean sync widens the empty state', (tester) async {
+    final sync = FakeAppSync(
+      state: AppSyncState(
+        scopes: {_scope: SyncScopeSummary(lastSyncedAt: _syncedAt)},
+      ),
+    );
+    await pumpWorkspace(tester, _server({(1, 1): at(0)}), sync: sync);
+
+    expect(
+      find.text(AppLocalizationsEn().workspaceAttentionEmptySynced),
+      findsOneWidget,
+    );
+    expect(
+      find.text(AppLocalizationsEn().workspaceAttentionEmptyText),
+      findsNothing,
+    );
+  });
+
+  testWidgets('an unknown sync does not claim the sync', (tester) async {
+    await pumpWorkspace(tester, _server({(1, 1): at(0)}));
+
+    expect(
+      find.text(AppLocalizationsEn().workspaceAttentionEmptyText),
+      findsOneWidget,
+    );
+    expect(
+      find.text(AppLocalizationsEn().workspaceAttentionEmptySynced),
+      findsNothing,
+    );
+  });
+
+  testWidgets('pending changes do not claim the sync', (tester) async {
+    final sync = FakeAppSync(
+      state: AppSyncState(
+        scopes: {
+          _scope: SyncScopeSummary(lastSyncedAt: _syncedAt, pendingChanges: 2),
+        },
+      ),
+    );
+    await pumpWorkspace(tester, _server({(1, 1): at(0)}), sync: sync);
+
+    expect(
+      find.text(AppLocalizationsEn().workspaceAttentionEmptyText),
+      findsOneWidget,
+    );
+    expect(
+      find.text(AppLocalizationsEn().workspaceAttentionEmptySynced),
+      findsNothing,
+    );
+  });
+
+  testWidgets('an offline sync does not claim the sync', (tester) async {
+    final sync = FakeAppSync(
+      state: AppSyncState(
+        scopes: {
+          _scope: SyncScopeSummary(
+            lastSyncedAt: _syncedAt,
+            problem: SyncProblem.offline,
+          ),
+        },
+      ),
+    );
+    await pumpWorkspace(tester, _server({(1, 1): at(0)}), sync: sync);
+
+    expect(
+      find.text(AppLocalizationsEn().workspaceAttentionEmptyText),
+      findsOneWidget,
+    );
+    expect(
+      find.text(AppLocalizationsEn().workspaceAttentionEmptySynced),
+      findsNothing,
+    );
+  });
+
+  testWidgets('a refused change shows as a row that opens the sync details', (
+    tester,
+  ) async {
+    final sync = FakeAppSync(
+      state: AppSyncState(
+        scopes: {
+          _scope: SyncScopeSummary(lastSyncedAt: _syncedAt, rejectedChanges: 1),
+        },
+      ),
+    );
+    await pumpWorkspace(tester, _server({(1, 1): at(0)}), sync: sync);
+
+    expect(find.text('1 change was refused by the service'), findsOneWidget);
+    expect(find.text('Nothing needs attention'), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('attention-link-rejectedSync')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sync stub'), findsOneWidget);
+    final router = GoRouter.of(tester.element(find.text('Sync stub')));
+    expect(router.state.uri.toString(), contestSyncPath(matrixContestId));
   });
 
   testWidgets('an open review request is listed and the link opens Scoring', (

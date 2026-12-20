@@ -69,6 +69,13 @@ void main() {
     );
   });
 
+  test('client_too_old needs an update', () async {
+    await expectFailure(
+      refused(SyncReasonCode.clientTooOld, 426),
+      SyncFailureKind.updateRequired,
+    );
+  });
+
   test('inactive_installation is reported as such', () async {
     await expectFailure(
       refused(SyncReasonCode.inactiveInstallation, 403),
@@ -87,6 +94,22 @@ void main() {
         maxSchemaVersion: 3,
         serverTime: DateTime.utc(2026, 10, 13),
       );
+
+      expect(await rig.engine.syncScope(scope), SyncFailureKind.updateRequired);
+
+      expect(rig.gateway.exchanges, isEmpty);
+      expect(rig.gateway.registrations, isEmpty);
+    },
+  );
+
+  test(
+    'a schema newer than the service also stops before any exchange',
+    () async {
+      // Characterization: the engine treats "the service is the older side"
+      // (a Store-first rollout) as update-required today. sync-protocol.md
+      // §Versioning asks the client to wait instead; #90 tracks the change.
+      final rig = Rig(schemaVersion: 4);
+      rig.store.mutations.add(mutation(1));
 
       expect(await rig.engine.syncScope(scope), SyncFailureKind.updateRequired);
 

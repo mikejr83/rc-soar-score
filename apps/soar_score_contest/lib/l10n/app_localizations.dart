@@ -102,6 +102,18 @@ abstract class AppLocalizations {
     Locale('it'),
   ];
 
+  /// Confirmation line of the needs-attention empty state when the sync status is not known or not clean.
+  ///
+  /// In en, this message translates to:
+  /// **'Every finished round has all its scores and no review requests are open.'**
+  String get workspaceAttentionEmptyText;
+
+  /// Confirmation line of the needs-attention empty state when the sync status is known and everything has synced.
+  ///
+  /// In en, this message translates to:
+  /// **'Every finished round has all its scores, no review requests are open, and everything has synced.'**
+  String get workspaceAttentionEmptySynced;
+
   /// Row menu action that locks one score.
   ///
   /// In en, this message translates to:

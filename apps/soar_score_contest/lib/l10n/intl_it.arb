@@ -1,5 +1,7 @@
 {
   "@@locale": "it",
+  "workspaceAttentionEmptyText": "Ogni round completato ha tutte le valutazioni, non ci sono richieste di revisione aperte.",
+  "workspaceAttentionEmptySynced": "Ogni round completato ha tutte le valutazioni, non ci sono richieste di revisione aperte e tutto è sincronizzato.",
   "aboutHeading": "Informazioni",
   "@aboutHeading": {
     "description": "Heading of the Settings card with the version, licences and legal links."

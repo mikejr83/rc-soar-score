@@ -1,5 +1,7 @@
 {
   "@@locale": "de",
+  "workspaceAttentionEmptyText": "Jede abgeschlossene Runde enthält alle ihre Bewertungen und es sind keine Prüfungsanfragen offen.",
+  "workspaceAttentionEmptySynced": "Jede abgeschlossene Runde enthält alle ihre Bewertungen, es sind keine Prüfungsanfragen offen und alles wurde synchronisiert.",
   "appearanceHeading": "Darstellung",
   "@appearanceHeading": {
     "description": "Heading of the Settings card that picks the light or dark look."

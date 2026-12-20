@@ -53,6 +53,7 @@ SyncMutationResult accepted(String clientId, int sequence) =>
 class Rig {
   Rig({
     bool Function(SyncScopeKey)? syncable,
+    int schemaVersion = 1,
     int maxBytes = syncExchangeMaxBodyBytes,
     int maxMutations = syncExchangeMaxMutations,
     Duration slowExchange = const Duration(seconds: 10),
@@ -69,7 +70,7 @@ class Rig {
         installationId: installationId,
         label: 'Field laptop',
         platform: Platform.windows,
-        schemaVersion: 1,
+        schemaVersion: schemaVersion,
         maxExchangeBytes: maxBytes,
         maxExchangeMutations: maxMutations,
         slowExchange: slowExchange,

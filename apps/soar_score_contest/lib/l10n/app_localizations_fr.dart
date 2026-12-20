@@ -12,6 +12,14 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get workspaceAttentionEmptyText =>
+      'Chaque manche terminée a tous ses scores, aucune demande de révision n\'est en attente.';
+
+  @override
+  String get workspaceAttentionEmptySynced =>
+      'Chaque manche terminée a tous ses scores, aucune demande de révision n\'est en attente, et tout est synchronisé.';
+
+  @override
   String get scoreLockMenuScore => 'Verrouiller le score';
 
   @override

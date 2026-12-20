@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soar_score_contest/l10n/app_localization_delegates.dart';
 import 'package:soar_score_contest/l10n/app_localizations.dart';
+import 'package:soar_score_contest/services/preferences/director_time.dart';
 import 'package:soar_score_contest/services/sync/sync_problem.dart';
 import 'package:soar_score_contest/services/sync/sync_scope_summary.dart';
 import 'package:soar_score_contest/widgets/sync/sync_details_card.dart';
@@ -66,5 +67,23 @@ void main() {
   testWidgets('no held changes, no such row', (tester) async {
     await _pump(tester, const SyncScopeSummary(pendingChanges: 1));
     expect(find.text('Waiting for a newer service'), findsNothing);
+  });
+
+  testWidgets('the pending state shows the count and when it last synced', (
+    tester,
+  ) async {
+    final lastSynced = DateTime.utc(2026, 4, 15, 18, 2);
+    await _pump(
+      tester,
+      SyncScopeSummary(pendingChanges: 3, lastSyncedAt: lastSynced),
+    );
+
+    expect(find.text('Last synced'), findsOneWidget);
+    expect(
+      find.textContaining(DirectorTime.format(lastSynced)),
+      findsOneWidget,
+    );
+    expect(find.text('Waiting to be sent'), findsOneWidget);
+    expect(find.text('3'), findsOneWidget);
   });
 }

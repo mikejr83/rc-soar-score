@@ -6,6 +6,7 @@ import 'package:soar_score_contest/app_sync_provider.dart';
 import 'package:soar_score_contest/l10n/app_localization_delegates.dart';
 import 'package:soar_score_contest/l10n/app_localizations.dart';
 import 'package:soar_score_contest/router.dart';
+import 'package:soar_score_contest/services/preferences/director_time.dart';
 import 'package:soar_score_contest/services/sync/app_sync_state.dart';
 import 'package:soar_score_contest/services/sync/sync_problem.dart';
 import 'package:soar_score_contest/services/sync/sync_scope_summary.dart';
@@ -56,6 +57,17 @@ Future<GoRouter> _pump(
   );
   await tester.pumpAndSettle();
   return router;
+}
+
+/// Hovers the sync entry so its tooltip shows.
+Future<void> _hover(WidgetTester tester) async {
+  final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+  await gesture.addPointer(location: Offset.zero);
+  addTearDown(gesture.removePointer);
+  await gesture.moveTo(
+    tester.getCenter(find.byKey(const ValueKey('shell-sync-status'))),
+  );
+  await tester.pump(const Duration(seconds: 2));
 }
 
 void main() {
@@ -147,6 +159,92 @@ void main() {
 
     expect(find.textContaining('Last synced'), findsOneWidget);
     expect(find.textContaining('Click to sync now'), findsOneWidget);
+  });
+
+  testWidgets('the pending count and the last sync time are in the details', (
+    tester,
+  ) async {
+    final contest = _contest();
+    final lastSynced = DateTime.utc(2026, 4, 15, 18, 2);
+    final sync = FakeAppSync(
+      state: AppSyncState(
+        scopes: {
+          ContestScopeKey(contest.id): SyncScopeSummary(
+            pendingChanges: 3,
+            lastSyncedAt: lastSynced,
+          ),
+        },
+      ),
+    );
+    await _pump(tester, sync);
+
+    expect(find.text('Changes pending'), findsOneWidget);
+    expect(find.textContaining('Last synced'), findsNothing);
+
+    await _hover(tester);
+
+    expect(find.textContaining('3 changes waiting to be sent'), findsOneWidget);
+    expect(
+      find.textContaining('Last synced ${DirectorTime.format(lastSynced)}'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a local-only contest explains that nothing is backed up and '
+      'claims no sync', (tester) async {
+    final contest = _contest();
+    final sync = FakeAppSync(
+      state: AppSyncState(
+        scopes: {
+          ContestScopeKey(contest.id): const SyncScopeSummary(localOnly: true),
+        },
+      ),
+    );
+    await _pump(tester, sync);
+
+    expect(find.text('Local only'), findsOneWidget);
+    expect(find.textContaining('not backed up'), findsNothing);
+
+    await _hover(tester);
+
+    expect(
+      find.textContaining(
+        'This data is only on this device and is not backed up.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Last synced'), findsNothing);
+    expect(find.textContaining('Click to sync now'), findsNothing);
+  });
+
+  testWidgets('an offline contest says the sync failed and why, with no '
+      'success claim', (tester) async {
+    final contest = _contest();
+    final sync = FakeAppSync(
+      state: AppSyncState(
+        scopes: {
+          ContestScopeKey(contest.id): const SyncScopeSummary(
+            problem: SyncProblem.offline,
+            pendingChanges: 2,
+          ),
+        },
+      ),
+    );
+    await _pump(tester, sync);
+
+    expect(find.text('Sync failed'), findsOneWidget);
+    expect(find.text('Sync successful'), findsNothing);
+    expect(find.byIcon(Icons.sync_problem), findsOneWidget);
+
+    await _hover(tester);
+
+    expect(
+      find.textContaining(SyncProblem.offline.explanation),
+      findsOneWidget,
+    );
+    expect(find.textContaining('2 changes waiting to be sent'), findsOneWidget);
+    expect(find.textContaining('Not synced yet'), findsOneWidget);
+    expect(find.textContaining('Last synced'), findsNothing);
   });
 
   testWidgets('a tap does not start a second sync while one runs', (

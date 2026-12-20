@@ -54,6 +54,35 @@ void main() {
     expect(one.minSchemaVersion, one.maxSchemaVersion);
   });
 
+  group('exactly (the production wiring)', () {
+    const service = SyncVersions.exactly(7);
+
+    test('a schema below it is told to update with a 426', () {
+      expect(
+        () => service.require(protocolVersion: 1, schemaVersion: 6),
+        refusal('schema_too_old', 426),
+      );
+    });
+
+    test('a schema above it is told to wait with a 409', () {
+      expect(
+        () => service.require(protocolVersion: 1, schemaVersion: 8),
+        refusal('unsupported_protocol_version', 409),
+      );
+    });
+
+    test('its own schema passes', () {
+      service.require(protocolVersion: 1, schemaVersion: 7);
+    });
+  });
+
+  test('a protocol below the minimum is a 426', () {
+    expect(
+      () => versions.require(protocolVersion: 0, schemaVersion: 2),
+      refusal('unsupported_protocol_version', 426),
+    );
+  });
+
   group('requireClient', () {
     const limited = SyncVersions.exactly(1, minClientVersion: '0.2.0');
 

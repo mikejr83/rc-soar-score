@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_contest/services/matrix/matrix_rounds_plan.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../support/matrix_test_support.dart';
+
+final _l10n = AppLocalizationsEn();
 
 /// Adding rounds and redrawing the unscored rounds (#264).
 MatrixServer _server({
@@ -231,6 +234,8 @@ void main() {
       await _tap(tester, _redraw);
       await _tap(tester, _submit);
       await _tap(tester, _confirm);
+      expect(find.text(_l10n.matrixConflictTitle), findsOneWidget);
+      expect(find.text(_l10n.matrixRoundsConflict), findsOneWidget);
       expect(find.byKey(const ValueKey('reload')), findsOneWidget);
       expect(_text(tester, 'draw-rounds'), '2');
     });
@@ -246,6 +251,8 @@ void main() {
       await _tap(tester, _redraw);
       await _tap(tester, _submit);
       await _tap(tester, _confirm);
+      expect(find.text(_l10n.matrixConflictTitle), findsOneWidget);
+      expect(find.text(_l10n.matrixRoundsConflict), findsOneWidget);
       expect(find.byKey(const ValueKey('reload')), findsOneWidget);
       expect(_text(tester, 'draw-rounds'), '2');
     });

@@ -957,23 +957,42 @@ class MutationProcessor {
             }
           }
           final expectedScoreRevision = entity['reset_score_revision'] as int?;
-          if (expectedScoreRevision != null && !s.initialUploadHistory) {
+          if (!s.initialUploadHistory) {
             final placeholders = await s.tx.findEntitiesWhere(
               'ScorePlaceholder',
               'assignment_id',
               sourceId,
             );
-            final current = placeholders.isEmpty
-                ? null
-                : placeholders.single['score_revision'] as int?;
-            if (current != expectedScoreRevision) {
-              return _conflict(
-                s,
-                SyncReasonCode.staleBase,
-                'The score changed after this reset was confirmed. Refresh '
-                'and discard it again if it is still needed.',
-                current,
+            // A scored assignment is replaced only by an explicit reset that
+            // records the revision it clears; any other move of it would
+            // silently reinterpret its scores.
+            final scored =
+                placeholders.isNotEmpty &&
+                placeholders.single['state'] != 'NotEntered';
+            if (scored && expectedScoreRevision == null) {
+              return _log.reject(
+                s.tx,
+                s.ctx,
+                s.m,
+                SyncReasonCode.scoredAssignment.code,
+                'The assignment already has scores. A move can clear them '
+                'only as an explicit reset that records the score revision '
+                'it clears.',
               );
+            }
+            if (expectedScoreRevision != null) {
+              final current = placeholders.isEmpty
+                  ? null
+                  : placeholders.single['score_revision'] as int?;
+              if (current != expectedScoreRevision) {
+                return _conflict(
+                  s,
+                  SyncReasonCode.staleBase,
+                  'The score changed after this reset was confirmed. Refresh '
+                  'and discard it again if it is still needed.',
+                  current,
+                );
+              }
             }
           }
           await s.tx.markSuperseded(

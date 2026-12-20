@@ -1,5 +1,7 @@
 {
   "@@locale": "es",
+  "workspaceAttentionEmptyText": "Todas las rondas finalizadas tienen todas sus puntuaciones, no hay solicitudes de revisión abiertas.",
+  "workspaceAttentionEmptySynced": "Todas las rondas finalizadas tienen todas sus puntuaciones, no hay solicitudes de revisión abiertas y todo se ha sincronizado.",
   "appearanceHeading": "Apariencia",
   "@appearanceHeading": {
     "description": "Heading of the Settings card that picks the light or dark look."
