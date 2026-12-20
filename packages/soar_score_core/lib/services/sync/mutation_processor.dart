@@ -224,10 +224,10 @@ class MutationProcessor {
     return result;
   }
 
-  /// Why the lane of the assignment [entity] is not free, or null. Rows
-  /// superseded by a move (including the one [supersedes] names) and rows of a
-  /// cancelled re-flight hold no lane.
-  Future<String?> _laneProblem(
+  /// The live assignment holding the lane [entity] would take, or null when
+  /// its lane is free. Rows superseded by a move (including the one
+  /// [supersedes] names) and rows of a cancelled re-flight hold no lane.
+  Future<Map<String, Object?>?> _laneProblem(
     SyncAcceptorTransaction tx,
     Id id,
     Map<String, Object?> entity, {
@@ -255,8 +255,7 @@ class MutationProcessor {
           await cancelled(other['re_flight_id'])) {
         continue;
       }
-      return 'Lane ${entity['lane']} of group ${entity['group']} is taken by '
-          'another pilot.';
+      return other;
     }
     return null;
   }
@@ -452,7 +451,27 @@ class MutationProcessor {
         supersedes: payload.supersedes,
       );
       if (taken != null) {
-        return reject(SyncReasonCode.uniqueViolation, taken);
+        final message =
+            'Lane ${payload.entity['lane']} of group '
+            '${payload.entity['group']} is taken by another pilot.';
+        if (payload.entity['assignment_type'] == 'Reflight' ||
+            taken['assignment_type'] == 'Reflight') {
+          return reject(SyncReasonCode.uniqueViolation, message);
+        }
+        // An ordinary move into a taken lane is a conflict, not a reject: the
+        // accepted side keeps the lane, and the director decides which move
+        // the service keeps, so the losing move stays visible instead of
+        // vanishing as refused.
+        return _log.conflict(
+          tx,
+          ctx,
+          m,
+          reasonCode: SyncReasonCode.uniqueViolation.code,
+          message: message,
+          competing: payload,
+          accepted: taken,
+          currentRevision: taken['revision'] as int?,
+        );
       }
     }
 
