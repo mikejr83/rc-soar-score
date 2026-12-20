@@ -203,10 +203,15 @@ class SyncSliceServer {
   SyncSliceServer._(this.backend, this.database, this.director, this._drop);
 
   /// Opens a fresh server database on [backend] with the system data and the
-  /// director account seeded.
-  static Future<SyncSliceServer> open(SyncSliceBackend backend) async {
+  /// director account seeded. [director] names the seeded account: pass
+  /// another slice's director to open a service that knows the same account,
+  /// as a second machine's service would.
+  static Future<SyncSliceServer> open(
+    SyncSliceBackend backend, {
+    core.Id? director,
+  }) async {
     driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
-    final director = core.Id.create();
+    final directorId = director ?? core.Id.create();
     final SoarScoreDatabase database;
     Future<void> Function()? drop;
     switch (backend) {
@@ -238,7 +243,7 @@ class SyncSliceServer {
     final now = DateTime.utc(2026, 10, 17, 15);
     await Repository(database).accountRepository.save(
       core.Account(
-        id: director,
+        id: directorId,
         firstName: 'Dana',
         lastName: 'Director',
         kind: core.AccountKind.registered,
@@ -246,7 +251,7 @@ class SyncSliceServer {
         updatedAt: now,
       ),
     );
-    return SyncSliceServer._(backend, database, director, drop);
+    return SyncSliceServer._(backend, database, directorId, drop);
   }
 
   final SyncSliceBackend backend;
