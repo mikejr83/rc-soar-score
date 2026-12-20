@@ -194,6 +194,7 @@ Future<void> _runJourney(Journey journey) async {
         expect(_key('score-restart-$id'), findsNothing);
         expect(_key('score-overflight-$id'), findsNothing);
         expect(_key('score-noalt-$id'), findsNothing);
+        expect(_key('score-height-$id'), findsNothing);
         // The working time caps the flight: 10:00 with a 10:00 working time
         // is out of range, and the field says so. Revert clears the refused
         // value, so the row is clean when the step ends.
