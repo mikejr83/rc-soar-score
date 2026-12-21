@@ -159,12 +159,14 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
         // back, any local live row that took the source lane in the meantime
         // yields first — its own companion placeholder and its own dependent
         // chain included — so the source restore cannot break the live-lane
-        // index. When a yielded row's source is itself a pending `Moved` row
-        // — a link in a pending multi-hop chain — the intermediate is unwound
-        // instead of parked: the intermediate row and its companion
-        // placeholder go, and the chain's original predecessor comes back
-        // live (its supersession marker cleared) while accepted occupants of
-        // other lanes are untouched. The yielded row's mutations stay in the
+        // index. When a yielded row's source is itself an unwoundable
+        // `Moved` row — a link in this installation's own move chain that is
+        // still `Pending` or was settled by the push as a `Conflict` or
+        // `Rejected` — the intermediate is unwound instead of parked: the
+        // intermediate row and its companion placeholder go, and the chain's
+        // original predecessor comes back live (its supersession marker
+        // cleared) while accepted occupants of other lanes are untouched.
+        // The yielded row's mutations stay in the
         // outbox; the push in the same sync lets the server settle them, as
         // the PilotImportLink case above does.
         // Known limitation: a placeholder the director already scored cannot
@@ -248,8 +250,8 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
     });
   }
 
-  /// Yields [id], unwinds any pending `Moved` sources it supersedes, and
-  /// restores the surviving predecessor.
+  /// Yields [id], unwinds any unwoundable `Moved` sources it supersedes,
+  /// and restores the surviving predecessor.
   Future<void> _yieldCollidingAssignment(
     core.Id id,
     core.Id incomingId,
@@ -285,9 +287,10 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
       final group = slot.read<int?>('group');
       final lane = slot.read<int?>('lane');
       final sourceType = slot.read<String>('assignment_type');
-      if (sourceType == 'Moved' && await _isPendingLocalMove(sourceId)) {
-        // A pending intermediate move — a link in a pending multi-hop chain —
-        // is unwound, not parked under an accepted occupant: the recursion
+      if (sourceType == 'Moved' && await _isUnwindableLocalMove(sourceId)) {
+        // An unwoundable intermediate move — a link in this installation's
+        // own move chain, still `Pending` or settled as a failure — is
+        // unwound, not parked under an accepted occupant: the recursion
         // removes the intermediate row and its companion placeholder and
         // restores the chain's original predecessor live. Root rows
         // (`Original`, `LateAdd`, `Reflight`) are what a chain restores and
@@ -325,7 +328,7 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
               (supersedes is String && occupantId == supersedes)) {
             continue;
           }
-          if (await _isPendingLocalMove(occupantId)) {
+          if (await _isUnwindableLocalMove(occupantId)) {
             await _yieldCollidingAssignment(
               core.Id.parse(occupantId),
               incomingId,
@@ -333,8 +336,9 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
               yielded,
             );
           } else {
-            // The occupant is server-confirmed and must not be yielded: it
-            // holds the source's lane, so the source cannot be restored
+            // The occupant is server-confirmed (an `Accepted` record, or a
+            // replicated row with no local record) and must not be yielded:
+            // it holds the source's lane, so the source cannot be restored
             // there. Redirecting the marker keeps the source out of the
             // live-lane index and satisfies the deferred foreign key when
             // `id` is removed; the blanket `clearSupersededMarkers(id)`
@@ -361,18 +365,21 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
     await clearSupersededMarkers(_db, id);
   }
 
-  /// Whether [assignmentId] is this installation's own pending move: the
-  /// outbox holds a `Pending` `MatrixAssignment` mutation record for it.
-  /// An accepted (server-confirmed) move has no such record — its record is
-  /// `Accepted`, or it arrived by replication and has no local record at
-  /// all — so this returns `false` for it.
-  Future<bool> _isPendingLocalMove(String assignmentId) async {
-    final pending = await _mutations.count(
+  /// Whether [assignmentId] is this installation's own move that recovery
+  /// may unwind: the outbox holds a `MatrixAssignment` mutation record for
+  /// it that is still `Pending` (not pushed yet) or was settled by the push
+  /// as a failure (`Conflict`/`Rejected`). The record is kept with its
+  /// settled outcome and settles exactly once. An accepted move — an
+  /// `Accepted` record, or a replicated row with no local record at all —
+  /// is never unwoundable, so this returns `false` for it; `Skipped` is
+  /// excluded because the engine never persists it.
+  Future<bool> _isUnwindableLocalMove(String assignmentId) async {
+    final unwindable = await _mutations.count(
       "entity_type = 'MatrixAssignment' AND entity_id = ? "
-      "AND outcome = 'Pending'",
+      "AND outcome IN ('Pending', 'Conflict', 'Rejected')",
       [Variable<String>(assignmentId)],
     );
-    return pending > 0;
+    return unwindable > 0;
   }
 
   /// A receipt: the service decided this installation's `promote_score`
