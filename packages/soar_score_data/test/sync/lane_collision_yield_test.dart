@@ -331,4 +331,92 @@ void _tests(Backend backend) {
       isTrue,
     );
   });
+
+  test('a scored companion placeholder is not yielded: the collision fails as before', () async {
+    // The laptop's pending move of another pilot's source into the lane,
+    // and a score the director already entered on the move's flight: the
+    // yielded row's companion placeholder is the attempt's foreign key.
+    final other = core.MatrixAssignment.fromJson(
+      exampleRows('matrix_assignment')[1],
+    );
+    final pending = await pendingMove(other);
+    final attemptId = core.Id.create();
+    await inst.stores.of('ScoreAttempt').upsertJson({
+      ...exampleRows('score_attempt').first,
+      'id': attemptId.value,
+      // The example row's client mutation id is taken by the loaded
+      // attempt; the unique index is on (contest, client mutation).
+      'client_mutation_id': 'scored-companion-attempt',
+      'score_placeholder_id': pending.placeholderId.value,
+    });
+
+    // The office's accepted move of the drawn pilot's source into the same
+    // lane, pulled into the laptop.
+    final incoming = movedRow(source);
+    await expectLater(
+      inst.applier.apply(changeFor(incoming, supersedes: source.id.value)),
+      throwsA(anything),
+    );
+
+    // The failed apply left everything: the colliding row, its scored
+    // companion placeholder and the attempt on it are still stored, the
+    // source is still superseded by the colliding row, and the incoming
+    // change is absent.
+    expect(await storedAssignment(pending.moved.id), isNotNull);
+    expect(await placeholderFor(pending.moved.id), isTrue);
+    expect(await inst.stores.of('ScoreAttempt').findJson(attemptId), isNotNull);
+    expect(
+      (await storedAssignment(other.id))!.supersededByAssignmentId,
+      pending.moved.id,
+    );
+    expect(await storedAssignment(incoming.id), isNull);
+  });
+
+  test(
+    'an incoming ordinary change does not yield a local re-flight row',
+    () async {
+      // A local re-flight flight at the contested slot: round 3, group 3,
+      // lane 1.
+      final reflight = core.MatrixAssignment.fromJson(
+        exampleRows('matrix_assignment')[10],
+      );
+      await inst.stores.of('MatrixAssignment').upsertJson({
+        ...reflight.toJson(),
+        'lane': 1,
+      });
+
+      // The service's accepted ordinary move into the same slot, as a pulled
+      // change. A re-flight row leaves the live-lane index out — and the
+      // yield excludes it — so the move lands beside the re-flight row
+      // instead of yielding it; the service's gated check answers
+      // re-flight-involving collisions as rejects.
+      final incoming = core.MatrixAssignment.fromJson({
+        ...reflight.toJson(),
+        'id': core.Id.create().value,
+        'assignment_type': 'Moved',
+        're_flight_id': null,
+        'lane': 1,
+      });
+      final changed = await inst.applier.apply(
+        core.ReplicatedChange(
+          scope: core.ContestScopeKey(reflight.contestId),
+          sequence: 1,
+          entityType: 'MatrixAssignment',
+          entityId: incoming.id,
+          revision: 1,
+          payload: incoming.toJson(),
+        ),
+      );
+
+      expect(changed, isTrue);
+      // The incoming move is stored beside the untouched re-flight row: both
+      // hold the slot, which the live-lane index allows because it leaves
+      // re-flight flights out.
+      expect(await storedAssignment(incoming.id), isNotNull);
+      final kept = (await storedAssignment(reflight.id))!;
+      expect(kept.lane, 1);
+      expect(kept.supersededByAssignmentId, isNull);
+      expect(kept.assignmentType, core.AssignmentType.reflight);
+    },
+  );
 }
