@@ -111,6 +111,28 @@ void _tests(Backend backend) {
     payload: {...moved.toJson(), 'supersedes': supersedes},
   );
 
+  /// The companion score placeholder of a move, as the service replicates it
+  /// in the same aggregate as the move.
+  core.ReplicatedChange placeholderChangeFor(
+    core.MatrixAssignment moved, {
+    required core.Id placeholderId,
+  }) => core.ReplicatedChange(
+    scope: core.ContestScopeKey(moved.contestId),
+    sequence: 2,
+    entityType: 'ScorePlaceholder',
+    entityId: placeholderId,
+    revision: 1,
+    payload: {
+      'id': placeholderId.value,
+      'contest_id': moved.contestId.value,
+      'contest_participation_id': moved.contestParticipationId.value,
+      'assignment_id': moved.id.value,
+      'state': 'NotEntered',
+      'score_revision': 0,
+      'revision': 1,
+    },
+  );
+
   test('a colliding local move yields to the incoming change', () async {
     // The laptop's pending move of another pilot's source into the lane.
     final other = core.MatrixAssignment.fromJson(
@@ -417,6 +439,88 @@ void _tests(Backend backend) {
       expect(kept.lane, 1);
       expect(kept.supersededByAssignmentId, isNull);
       expect(kept.assignmentType, core.AssignmentType.reflight);
+    },
+  );
+
+  test('a colliding local move yields inside a pulled aggregate, which applies whole', () async {
+    // The laptop's pending move of another pilot's source into the lane.
+    final other = core.MatrixAssignment.fromJson(
+      exampleRows('matrix_assignment')[1],
+    );
+    final pending = await pendingMove(other);
+
+    // The office's accepted move of the drawn pilot's source, as the service
+    // replicates it: the move row and its companion placeholder, grouped as
+    // one aggregate and applied in a single transaction.
+    final incoming = movedRow(source);
+    final placeholderId = core.Id.create();
+
+    final changed = await inst.applier.applyAggregate([
+      changeFor(incoming, supersedes: source.id.value),
+      placeholderChangeFor(incoming, placeholderId: placeholderId),
+    ]);
+
+    expect(changed, isTrue);
+    // The colliding local row and its companion placeholder yielded.
+    expect(await storedAssignment(pending.moved.id), isNull);
+    expect(await placeholderFor(pending.moved.id), isFalse);
+    // The source the yielded row had superseded is live again.
+    expect(
+      (await storedAssignment(other.id))!.supersededByAssignmentId,
+      isNull,
+    );
+    // The whole aggregate applied: the incoming move is stored and marked
+    // its own source, and the incoming companion placeholder is stored.
+    expect(await storedAssignment(incoming.id), isNotNull);
+    expect(
+      (await storedAssignment(source.id))!.supersededByAssignmentId,
+      incoming.id,
+    );
+    expect(await placeholderFor(incoming.id), isTrue);
+  });
+
+  test(
+    'a failing aggregate member rolls back a prior member\'s yield',
+    () async {
+      // The laptop's pending move of another pilot's source into the lane.
+      final other = core.MatrixAssignment.fromJson(
+        exampleRows('matrix_assignment')[1],
+      );
+      final pending = await pendingMove(other);
+
+      // The first member is the office's accepted move, which yields the
+      // colliding local row. The second is a derived entity the service never
+      // replicates; the applier refuses it, and — because the members share
+      // one transaction — the whole aggregate, the first member's yield
+      // included, rolls back.
+      final incoming = movedRow(source);
+      final derived = core.ReplicatedChange(
+        scope: core.ContestScopeKey(source.contestId),
+        sequence: 2,
+        entityType: 'FlightResult',
+        entityId: core.Id.create(),
+        revision: 1,
+        payload: const {'id': 'x'},
+      );
+
+      await expectLater(
+        inst.applier.applyAggregate([
+          changeFor(incoming, supersedes: source.id.value),
+          derived,
+        ]),
+        throwsA(isA<core.UnsupportedEntityTypeError>()),
+      );
+
+      // Nothing partial: the colliding row and its placeholder are still
+      // stored, its source is still superseded by it, and the incoming change
+      // is absent.
+      expect(await storedAssignment(pending.moved.id), isNotNull);
+      expect(await placeholderFor(pending.moved.id), isTrue);
+      expect(
+        (await storedAssignment(other.id))!.supersededByAssignmentId,
+        pending.moved.id,
+      );
+      expect(await storedAssignment(incoming.id), isNull);
     },
   );
 }

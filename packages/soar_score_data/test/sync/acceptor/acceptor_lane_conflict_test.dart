@@ -197,4 +197,103 @@ void _tests(Backend backend) {
       expect(second.results.single.reasonCode, 'unique_violation');
     },
   );
+
+  test('a colliding move inside an aggregate refuses the whole operation: its '
+      'placeholder is rejected with it and no conflict is recorded', () async {
+    final matrix = await MatrixService(harness.clientRepository)
+        .current(contestId);
+    final round = matrix.rounds.firstWhere((r) => r.ordinal == 1);
+    final held = matrix.assignments.firstWhere(
+      (a) => a.scheduledRoundId == round.id,
+    );
+
+    // An ordinary move into a free lane, accepted first, so the lane is held.
+    final firstJson = held.toJson()
+      ..['id'] = core.Id.create().value
+      ..['revision'] = 0
+      ..['lane'] = 1
+      ..['assignment_type'] = 'Moved'
+      ..['source_assignment_id'] = held.id.value
+      ..['reason'] = 'Moved by the director'
+      ..['flight_sequence'] = 20;
+    final firstId = core.Id.parse(firstJson['id']! as String);
+    final first = await harness.exchange(
+      scope,
+      mutations: [send(firstJson, 'lane-a')],
+    );
+    expect(first.results.single.outcome, core.MutationOutcome.accepted);
+
+    // The second move into the same lane, sent as one operation with its
+    // companion placeholder: both carry the same aggregate id, so the
+    // acceptor decides them together.
+    final secondId = core.Id.create();
+    final placeholderId = core.Id.create();
+    final aggregateId = core.Id.create();
+    final secondJson = held.toJson()
+      ..['id'] = secondId.value
+      ..['revision'] = 0
+      ..['lane'] = 1
+      ..['assignment_type'] = 'Moved'
+      ..['source_assignment_id'] = held.id.value
+      ..['reason'] = 'Moved by the director'
+      ..['flight_sequence'] = 21;
+    final moveMutation = SyncMutation(
+      id: core.Id.create(),
+      clientMutationId: 'lane-b',
+      entityType: 'MatrixAssignment',
+      entityId: secondId,
+      authority: core.Authority.director,
+      clientTime: DateTime.utc(2026, 10, 15),
+      payload: MutationPayload.save(secondJson).toJson(),
+      aggregateId: aggregateId,
+    );
+    final placeholderMutation = SyncMutation(
+      id: core.Id.create(),
+      clientMutationId: 'lane-b/$placeholderId',
+      entityType: 'ScorePlaceholder',
+      entityId: placeholderId,
+      authority: core.Authority.director,
+      clientTime: DateTime.utc(2026, 10, 15),
+      payload: MutationPayload.save({
+        'id': placeholderId.value,
+        'contest_id': contestId.value,
+        'contest_participation_id': held.contestParticipationId.value,
+        'assignment_id': secondId.value,
+        'state': 'NotEntered',
+        'score_revision': 0,
+        'revision': 1,
+      }).toJson(),
+      aggregateId: aggregateId,
+    );
+
+    final out = await harness.exchange(
+      scope,
+      mutations: [moveMutation, placeholderMutation],
+    );
+
+    // The whole operation is refused, not conflicted: the colliding move
+    // keeps its own reason and the placeholder is rejected with it. This is
+    // the aggregate whole-op rejection — an aggregate never enters the
+    // conflict flow, so a collision inside one is a reject of all of it.
+    expect(out.results, hasLength(2));
+    final moveResult = out.results.firstWhere(
+      (r) => r.clientMutationId == 'lane-b',
+    );
+    final placeholderResult = out.results.firstWhere(
+      (r) => r.clientMutationId == 'lane-b/$placeholderId',
+    );
+    expect(moveResult.outcome, core.MutationOutcome.rejected);
+    expect(moveResult.reasonCode, 'unique_violation');
+    expect(placeholderResult.outcome, core.MutationOutcome.rejected);
+    expect(placeholderResult.reasonCode, 'dependency_failed');
+
+    // No conflict is recorded for the refused operation, and nothing of it
+    // is written: the colliding move and its placeholder are absent, and
+    // the accepted side stays as it was.
+    expect(out.conflicts, isEmpty);
+    expect(await harness.server.count('conflict_records'), 0);
+    expect(await harness.stored('MatrixAssignment', secondId), isNull);
+    expect(await harness.stored('ScorePlaceholder', placeholderId), isNull);
+    expect(await harness.stored('MatrixAssignment', firstId), isNotNull);
+  });
 }
