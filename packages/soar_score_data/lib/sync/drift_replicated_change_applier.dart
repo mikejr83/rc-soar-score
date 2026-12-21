@@ -159,9 +159,14 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
         // back, any local live row that took the source lane in the meantime
         // yields first — its own companion placeholder and its own dependent
         // chain included — so the source restore cannot break the live-lane
-        // index. The yielded row's mutations stay in the outbox; the push in
-        // the same sync lets the server settle them, as the PilotImportLink
-        // case above does.
+        // index. When a yielded row's source is itself a pending `Moved` row
+        // — a link in a pending multi-hop chain — the intermediate is unwound
+        // instead of parked: the intermediate row and its companion
+        // placeholder go, and the chain's original predecessor comes back
+        // live (its supersession marker cleared) while accepted occupants of
+        // other lanes are untouched. The yielded row's mutations stay in the
+        // outbox; the push in the same sync lets the server settle them, as
+        // the PilotImportLink case above does.
         // Known limitation: a placeholder the director already scored cannot
         // be deleted without cascading those scores, so the collision fails
         // as before; the participation-index variant (same pilot, different
@@ -243,6 +248,8 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
     });
   }
 
+  /// Yields [id], unwinds any pending `Moved` sources it supersedes, and
+  /// restores the surviving predecessor.
   Future<void> _yieldCollidingAssignment(
     core.Id id,
     core.Id incomingId,
@@ -251,6 +258,7 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
   ) async {
     if (!yielded.add(id.value)) return;
     await _stores.of('ScorePlaceholder').removeWhereId('assignment_id', id);
+    await _stores.of('MatrixAssignment').remove(id);
     final sources = await _db
         .customSelect(
           portableSql(
@@ -267,7 +275,7 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
           .customSelect(
             portableSql(
               _db,
-              'SELECT scheduled_round_id, "group", lane '
+              'SELECT scheduled_round_id, "group", lane, assignment_type '
               'FROM matrix_assignments WHERE id = ?',
             ),
             variables: [Variable<String>(sourceId)],
@@ -276,6 +284,22 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
       final round = slot.read<String?>('scheduled_round_id');
       final group = slot.read<int?>('group');
       final lane = slot.read<int?>('lane');
+      final sourceType = slot.read<String>('assignment_type');
+      if (sourceType == 'Moved' && await _isPendingLocalMove(sourceId)) {
+        // A pending intermediate move — a link in a pending multi-hop chain —
+        // is unwound, not parked under an accepted occupant: the recursion
+        // removes the intermediate row and its companion placeholder and
+        // restores the chain's original predecessor live. Root rows
+        // (`Original`, `LateAdd`, `Reflight`) are what a chain restores and
+        // are never yielded, even if one carried a stale pending record.
+        await _yieldCollidingAssignment(
+          core.Id.parse(sourceId),
+          incomingId,
+          supersedes,
+          yielded,
+        );
+        continue;
+      }
       if (round is String && group is int && lane is int) {
         final occupants = await _db
             .customSelect(
@@ -334,7 +358,6 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
         }
       }
     }
-    await _stores.of('MatrixAssignment').remove(id);
     await clearSupersededMarkers(_db, id);
   }
 
