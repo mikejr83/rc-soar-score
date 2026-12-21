@@ -108,7 +108,9 @@ export async function Stations() {
                         key={l.href}
                         href={l.href}
                         className="btn btn--ghost btn--sm"
+                        target="_blank"
                         destination={msg(l.destination)}
+                        rel="noopener noreferrer"
                       >
                         {msg(l.label)}
                       </ExternalLink>

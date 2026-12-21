@@ -159,7 +159,7 @@
     "lede": "Each person at a contest gets the screen for their job. They all read and write the same contest, so nobody copies numbers twice.",
     "director": {
       "role": "Contest director",
-      "copy": "Create the contest, set the rules, register pilots and teams, draw the matrix, enter official scores and publish. In the browser, or on a Windows laptop with no signal at the field. The Windows build is an alpha.",
+      "copy": "Create and configure the contest, add pilots and make teams, draw the matrix, enter scores and publish results. In the browser, or on a Windows laptop with no signal at the field. The Windows app is in the Microsoft Store.",
       "links": {
         "windowsAlpha": {
           "label": "Windows alpha download",

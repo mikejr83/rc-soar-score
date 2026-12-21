@@ -1,9 +1,10 @@
-# Privacy Policy (DRAFT for review, not legal advice)
+# Privacy Policy
 
 **Effective date:** December, 2026
-**Operator:** Laminar Stack, Mike Gardner ("we", "us"). Contact: support@rcsoarscore.com
 
-RC Soar Score helps radio controlled sailplane contest directors and pilots set up, run, score and publish contests. This policy covers the public website (rcsoarscore.com), the contest administration app (web and Windows), the participant scoring app, and our servers. The software is open source (AGPL-3.0); this policy covers the hosted service we run, not copies run by others.
+**Operator:** Laminar Stack, Mike Gardner ("we", "us"). Contact: [support@rcsoarscore.com](mailto:support@rcsoarscore.com)
+
+RC Soar Score helps radio controlled sailplane contest directors and pilots set up, run, score and publish contests. This policy covers the public website ([rcsoarscore.com](https://rcsoarscore.com)), the contest administration app ([web](https://app.rcsoarscore.com) and [Windows](https://apps.microsoft.com/detail/9P78ZPRQJQLM)), the participant scoring app, and our servers. The software is open source (AGPL-3.0); this policy covers the hosted service we run, not copies run by others.
 
 ## 1. The short version
 
@@ -58,10 +59,10 @@ Service providers who process data for us, under their own terms:
 - Cloudflare (website hosting, network protection)
 - Fly.io (API server hosting)
 - Neon (PostgreSQL database)
-- Amazon SES (invitations and codes; sends from notifications@rcsoarscore.com)
+- Amazon SES (invitations and codes; sends from [notifications@rcsoarscore.com](mailto:notifications@rcsoarscore.com))
 - Cloudflare Turnstile (support form)
 - Vercel (privacy-friendly page-view analytics on the public website; aggregated, anonymized data, no cookies)
-- Cloudflare (mail forwarding; support@rcsoarscore.com is forwarded to the operator's mailbox)
+- Cloudflare (mail forwarding; [support@rcsoarscore.com](mailto:support@rcsoarscore.com) is forwarded to the operator's mailbox)
 
 Our hosts keep their own server logs under their own policies (method, path, status, IP address; we keep query strings and credentials out of our logs). Some of these are in the United States, so your data may be processed outside your country. We may disclose data when the law requires it or to protect the service and its users.
 
@@ -78,17 +79,17 @@ Our hosts keep their own server logs under their own policies (method, path, sta
 - Server logs at our hosts: 30 days or the host's shortest setting.
 - Sync debugging records of rejected changes: 30 days. Delist request reasons: cleared 1 year after the decision.
 - Verification email of an anonymous publisher: deleted 30 days after the publication is claimed, delisted or removed.
-- Backups: [TBD with hosting; verify Neon's retention]; deleted data can persist in backups until they age out.
+- Backups: Neon has a history of 6hrs for their free tier; deleted data can persist in backups until they age out.
 - Inactive accounts: closed after 3 years without sign-in, with prior notice (may follow after the first release).
 
 ## 8. Your choices and rights
 
 - **Visibility of your details.** With an account you choose whether you are listed in the pilot directory, whether directors see your email, and the public name shown in results (for example first name only).
-- **How to exercise these rights (first release).** Access, correction, erasure, restriction, portability, objection, account closure, redaction of published results, and delisting are handled by email request to support@rcsoarscore.com and carried out manually by an administrator; self-service tools are planned. We will confirm your identity first and answer within one month.
+- **How to exercise these rights (first release).** Access, correction, erasure, restriction, portability, objection, account closure, redaction of published results, and delisting are handled by email request to [support@rcsoarscore.com](mailto:support@rcsoarscore.com) and carried out manually by an administrator; self-service tools are planned. We will confirm your identity first and answer within one month.
 - **Close your account.** You can: (a) close the account only, keeping all data; (b) remove the data of contests you ran, which also asks an administrator to review removing your published contests from public view; or (c) remove your participation records, which automatically removes your details from published results. Your scores and placings remain, shown as private.
 - **Pilots without an account.** Ask us (or the contest director) and an administrator will redact your details from published results.
 - **Removing a published contest.** Published results are public record, so the director cannot remove them directly. An administrator reviews each request and may delist the contest.
-- **Access, correction, deletion, and similar rights** under laws that apply to you (for example GDPR or CCPA): contact support@rcsoarscore.com. We answer within one month. Corrections to scores are made by the contest director.
+- **Access, correction, deletion, and similar rights** under laws that apply to you (for example GDPR or CCPA): contact [support@rcsoarscore.com](mailto:support@rcsoarscore.com). We answer within one month. Corrections to scores are made by the contest director.
 - **Offline use.** Data in the Windows app is stored on your computer, in your user profile, and is only sent to us if you sign in and sync or publish.
 
 ## 8a. Where the law applies to you (GDPR and similar)
@@ -97,9 +98,8 @@ If you are in the European Economic Area, the UK or a similar jurisdiction:
 
 - **Roles.** For the pilot details a contest director enters, the director is the controller and we are their processor. For accounts, sign-in, logs, the pilot directory and the public website, we are the controller.
 - **Legal bases.** Running your account and syncing your contests: contract. Publishing results the director chooses to publish, security logs, support, and site statistics: our and the public's legitimate interest in an accurate, public sporting record and a secure service. You may object; where you object to being named in published results we will redact your details.
-- **Transfers.** Some providers (for example Auth0) process data in the United States. We rely on [EU-US Data Privacy Framework certification / standard contractual clauses; verify per vendor]. [If the database region can be in the EU, state it.]
+- **Transfers.** Some providers (for example Auth0) process data in the United States. We rely on Auth0 for authentication.
 - **Complaints.** You can complain to your local data protection authority.
-- **Representative.** [EU/UK representative, if required, TBD with the legal entity.]
 
 ## 9. Security
 
@@ -115,4 +115,4 @@ We will post changes here and update the effective date. For material changes we
 
 ## 12. Contact
 
-support@rcsoarscore.com · Laminar Stack, Michael Gardner
+[support@rcsoarscore.com](mailto:support@rcsoarscore.com) · Laminar Stack, Michael Gardner

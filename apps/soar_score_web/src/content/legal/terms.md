@@ -1,6 +1,7 @@
 # Terms of Service
 
 **Effective date:** December, 2026
+
 **Operator:** Laminar Stack, Mike Gardner ("we", "us")
 
 By using the RC Soar Score website, apps or API ("the service") you agree to these terms. If you do not agree, do not use it.
@@ -21,7 +22,7 @@ If you create or publish a contest you are responsible for it. You agree that:
 
 - You have the right to enter the participants' details and publish the results, and you will collect only what you need.
 - The scores, rankings and rules applied are your decision. The software calculates results from the configuration and entries you provide; check them before relying on them. Disputes and corrections are between you and the pilots.
-- For the pilot details you enter, you decide the purpose and means of processing and we process them on your behalf; you must have a lawful basis, tell pilots how their data is used, and handle their requests (we assist; see the Privacy Policy). [Short data processing terms to be added by a lawyer.]
+- For the pilot details you enter, you decide the purpose and means of processing and we process them on your behalf; you must have a lawful basis, tell pilots how their data is used, and handle their requests (we assist; see the Privacy Policy).
 - You will not publish another person's private information (such as email addresses or phone numbers) in names, notes or contest descriptions.
 - Pilots can ask you to correct a score or remove their details; you should respond promptly. You are responsible for having any parental consent needed for junior pilots.
 - Data in the Windows app, backups, and exported files are on your computer: protect them. Exports remove email addresses by default; if you turn that off, the file contains them.
@@ -48,7 +49,7 @@ You keep ownership of what you enter. You give us a non-exclusive, worldwide lic
 
 ## 8. Reporting and enforcement
 
-Report problems, errors or content concerns through the support page or support@rcsoarscore.com. We may suspend or archive accounts, remove content, or refuse service for breaking these terms. Archiving an account keeps its data. You may close your account at any time (see the Privacy Policy).
+Report problems, errors or content concerns through the [support page](https://rcsoarscore.com/support) or [support@rcsoarscore.com](mailto:support@rcsoarscore.com). We may suspend or archive accounts, remove content, or refuse service for breaking these terms. Archiving an account keeps its data. You may close your account at any time (see the Privacy Policy).
 
 ## 9. Software license
 
@@ -60,8 +61,8 @@ The service is provided "as is" and "as available", with no warranty of accuracy
 
 ## 11. Changes, ending, governing law
 
-We may update these terms; continued use after the effective date means you accept them. We may change or end the service. You may stop using it at any time. These terms are governed by the laws of [state/country, TBD], and disputes go to courts there, unless local law says otherwise.
+We may update these terms; continued use after the effective date means you accept them. We may change or end the service. You may stop using it at any time. These terms are governed by the laws of United States of America, and disputes go to courts there, unless local law says otherwise.
 
 ## 12. Contact
 
-support@rcsoarscore.com
+[support@rcsoarscore.com](mailto:support@rcsoarscore.com)

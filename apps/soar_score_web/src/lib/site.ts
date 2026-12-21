@@ -31,10 +31,10 @@ export const selfScoreAppUrl = env(
   "https://score.rcsoarscore.com/",
 );
 
-/** The offline (Windows) application download. TODO(#222): the release page. */
+/** The offline (Windows) application download. */
 export const downloadUrl = env(
   "NEXT_PUBLIC_DOWNLOAD_URL",
-  "https://github.com/mikejr83/rc-soar-score/releases",
+  "https://apps.microsoft.com/detail/9P78ZPRQJQLM",
 );
 
 export const repositoryUrl = "https://github.com/mikejr83/rc-soar-score";
