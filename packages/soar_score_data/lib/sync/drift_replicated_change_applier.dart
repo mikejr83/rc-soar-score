@@ -172,7 +172,12 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
         // Known limitation: a placeholder the director already scored cannot
         // be deleted without cascading those scores, so the collision fails
         // as before; the participation-index variant (same pilot, different
-        // lane) is out of scope too.
+        // lane) is out of scope too. A move chain the push settled as a
+        // failure is removed only when a later pulled change targets the
+        // slot its final row holds: a refusal records nothing server-side,
+        // so no change ever arrives to collide with it, and deterministic
+        // cleanup belongs to the push settlement — an engine and store hook
+        // beyond this applier, tracked as a follow-up.
         final round = json['scheduled_round_id'];
         final group = json['group'];
         final lane = json['lane'];
