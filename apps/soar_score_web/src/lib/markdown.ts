@@ -17,7 +17,10 @@ function inline(raw: string): string {
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/\*([^*\s][^*]*)\*/g, "<em>$1</em>")
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+    .replace(
+      /\[([^\[\]]+)\]\((https?:\/\/[^)\s]+|mailto:[^)\s]+|\/[^)\s]*)\)/gi,
+      '<a href="$2">$1</a>',
+    );
 }
 
 const isTableRow = (line: string) => /^\|.*\|\s*$/.test(line);
