@@ -16,7 +16,13 @@ describe("renderMarkdown", () => {
     expect(html).toContain("<td>2</td>");
   });
 
-  it("escapes HTML and only links http or site paths", () => {
+  it("renders an email link alongside bracketed draft text", () => {
+    expect(renderMarkdown("[Contact pending]\nContact [Privacy](mailto:privacy@example.com).")).toBe(
+      '<p>[Contact pending] Contact <a href="mailto:privacy@example.com">Privacy</a>.</p>',
+    );
+  });
+
+  it("escapes HTML and rejects unsupported link schemes", () => {
     const html = renderMarkdown('<script>x</script> [ok](https://a.b) [bad](javascript:alert(1))');
     expect(html).not.toContain("<script>");
     expect(html).toContain('<a href="https://a.b">ok</a>');
