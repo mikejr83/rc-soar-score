@@ -262,6 +262,7 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
         )
         .get();
     for (final source in sources) {
+      final sourceId = source.read<String>('id');
       final slot = await _db
           .customSelect(
             portableSql(
@@ -269,7 +270,7 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
               'SELECT scheduled_round_id, "group", lane '
               'FROM matrix_assignments WHERE id = ?',
             ),
-            variables: [Variable<String>(source.read<String>('id'))],
+            variables: [Variable<String>(sourceId)],
           )
           .getSingle();
       final round = slot.read<String?>('scheduled_round_id');
@@ -300,17 +301,55 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
               (supersedes is String && occupantId == supersedes)) {
             continue;
           }
-          await _yieldCollidingAssignment(
-            core.Id.parse(occupantId),
-            incomingId,
-            supersedes,
-            yielded,
-          );
+          if (await _isPendingLocalMove(occupantId)) {
+            await _yieldCollidingAssignment(
+              core.Id.parse(occupantId),
+              incomingId,
+              supersedes,
+              yielded,
+            );
+          } else {
+            // The occupant is server-confirmed and must not be yielded: it
+            // holds the source's lane, so the source cannot be restored
+            // there. Redirecting the marker keeps the source out of the
+            // live-lane index and satisfies the deferred foreign key when
+            // `id` is removed; the blanket `clearSupersededMarkers(id)`
+            // below will not touch this source because its marker no longer
+            // names `id`.
+            await _db.customUpdate(
+              portableSql(
+                _db,
+                'UPDATE matrix_assignments '
+                'SET superseded_by_assignment_id = ? '
+                'WHERE id = ? AND superseded_by_assignment_id = ?',
+              ),
+              variables: [
+                Variable<String>(occupantId),
+                Variable<String>(sourceId),
+                Variable<String>(id.value),
+              ],
+              updates: {_db.matrixAssignments},
+            );
+          }
         }
       }
     }
     await _stores.of('MatrixAssignment').remove(id);
     await clearSupersededMarkers(_db, id);
+  }
+
+  /// Whether [assignmentId] is this installation's own pending move: the
+  /// outbox holds a `Pending` `MatrixAssignment` mutation record for it.
+  /// An accepted (server-confirmed) move has no such record — its record is
+  /// `Accepted`, or it arrived by replication and has no local record at
+  /// all — so this returns `false` for it.
+  Future<bool> _isPendingLocalMove(String assignmentId) async {
+    final pending = await _mutations.count(
+      "entity_type = 'MatrixAssignment' AND entity_id = ? "
+      "AND outcome = 'Pending'",
+      [Variable<String>(assignmentId)],
+    );
+    return pending > 0;
   }
 
   /// A receipt: the service decided this installation's `promote_score`

@@ -212,6 +212,87 @@ void _tests(Backend backend) {
     },
   );
 
+  test(
+    'a pulled winning move preserves an accepted occupant of the source lane',
+    () async {
+      // Sx (lane 1) is superseded by this installation's own pending move X
+      // into lane 3, and an accepted occupant B — server-confirmed, with no
+      // outbox record — holds Sx's old lane 1. Pulling the service's move C
+      // into lane 3 collides with X and triggers the recursive recovery,
+      // which must yield the pending X but preserve the accepted B.
+      source = core.MatrixAssignment.fromJson({...source.toJson(), 'lane': 1});
+      final moveX = await pendingMove(source, lane: 3);
+      final other = core.MatrixAssignment.fromJson({
+        ...exampleRows('matrix_assignment')[1],
+        'lane': 2,
+      });
+      final acceptedB = movedRow(other, lane: 1);
+      await inst.db.transaction(() async {
+        // The write-side discipline: the source leaves the live indexes
+        // first, and the deferred self-reference is checked when the
+        // transaction ends. B and its placeholder carry no MutationRecord,
+        // so B reads as accepted (server-confirmed), never pending.
+        await inst.stores.of('MatrixAssignment').upsertJson({
+          ...other.toJson(),
+          'superseded_by_assignment_id': acceptedB.id.value,
+        });
+        await inst.stores.of('MatrixAssignment').upsertJson(
+          acceptedB.toJson(),
+        );
+        await inst.stores.of('ScorePlaceholder').upsertJson({
+          'id': core.Id.create().value,
+          'contest_id': acceptedB.contestId.value,
+          'contest_participation_id':
+              acceptedB.contestParticipationId.value,
+          'assignment_id': acceptedB.id.value,
+          'state': 'NotEntered',
+          'score_revision': 0,
+          'revision': 1,
+        });
+      });
+
+      // The office's accepted move of Sx into lane 3 — X's lane.
+      final incoming = movedRow(source, lane: 3);
+      final changed = await inst.applier.apply(
+        changeFor(incoming, supersedes: source.id.value),
+      );
+
+      expect(changed, isTrue);
+      // X yielded: its row and companion placeholder are gone.
+      expect(await storedAssignment(moveX.moved.id), isNull);
+      expect(await placeholderFor(moveX.moved.id), isFalse);
+      // B survived (the core regression): row, lane, and placeholder intact.
+      final keptB = (await storedAssignment(acceptedB.id))!;
+      expect(keptB.lane, 1);
+      expect(keptB.supersededByAssignmentId, isNull);
+      expect(await placeholderFor(acceptedB.id), isTrue);
+      // B's source stays superseded by B: the recovery did not restore it.
+      expect(
+        (await storedAssignment(other.id))!.supersededByAssignmentId,
+        acceptedB.id,
+      );
+      // Sx is not restored live: its supersession is redirected to the
+      // accepted occupant holding its lane.
+      expect(
+        (await storedAssignment(source.id))!.supersededByAssignmentId,
+        acceptedB.id,
+      );
+      // C applied into lane 3.
+      expect(await storedAssignment(incoming.id), isNotNull);
+      expect((await storedAssignment(incoming.id))!.lane, 3);
+
+      // Re-applying the same change is a no-op and B still survives.
+      expect(
+        await inst.applier.apply(
+          changeFor(incoming, supersedes: source.id.value),
+        ),
+        isFalse,
+      );
+      expect(await storedAssignment(acceptedB.id), isNotNull);
+      expect((await storedAssignment(acceptedB.id))!.lane, 1);
+    },
+  );
+
   test('a failed apply leaves no partial yield', () async {
     // The laptop's pending move of another pilot's source into the lane, and
     // a second local move of the incoming change's own source into another
