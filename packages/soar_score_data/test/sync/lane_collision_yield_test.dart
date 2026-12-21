@@ -164,6 +164,54 @@ void _tests(Backend backend) {
     );
   });
 
+  test(
+    'a pulled winning move yields the dependent move holding the source lane',
+    () async {
+      source = core.MatrixAssignment.fromJson({...source.toJson(), 'lane': 1});
+      final moveA = await pendingMove(source, lane: 3);
+      final other = core.MatrixAssignment.fromJson({
+        ...exampleRows('matrix_assignment')[1],
+        'lane': 2,
+      });
+      final moveB = await pendingMove(other, lane: 1);
+
+      final incoming = movedRow(source, lane: 3);
+      final changed = await inst.applier.apply(
+        changeFor(incoming, supersedes: source.id.value),
+      );
+
+      expect(changed, isTrue);
+      expect(await storedAssignment(moveA.moved.id), isNull);
+      expect(await placeholderFor(moveA.moved.id), isFalse);
+      expect(await storedAssignment(moveB.moved.id), isNull);
+      expect(await placeholderFor(moveB.moved.id), isFalse);
+      final restoredB = (await storedAssignment(other.id))!;
+      expect(restoredB.supersededByAssignmentId, isNull);
+      expect(restoredB.lane, 2);
+      expect(
+        (await storedAssignment(source.id))!.supersededByAssignmentId,
+        incoming.id,
+      );
+      expect(await storedAssignment(incoming.id), isNotNull);
+
+      final records = (await inst.stores.of('MutationRecord').all())
+          .cast<core.MutationRecord>()
+          .where(
+            (r) =>
+                r.entityId == moveA.moved.id ||
+                r.entityId == moveA.placeholderId ||
+                r.entityId == moveB.moved.id ||
+                r.entityId == moveB.placeholderId,
+          )
+          .toList();
+      expect(records, hasLength(4));
+      expect(
+        records.every((r) => r.outcome == core.MutationOutcome.pending),
+        isTrue,
+      );
+    },
+  );
+
   test('a failed apply leaves no partial yield', () async {
     // The laptop's pending move of another pilot's source into the lane, and
     // a second local move of the incoming change's own source into another
@@ -439,6 +487,57 @@ void _tests(Backend backend) {
       expect(kept.lane, 1);
       expect(kept.supersededByAssignmentId, isNull);
       expect(kept.assignmentType, core.AssignmentType.reflight);
+    },
+  );
+
+  test(
+    'an incoming re-flight does not yield a local ordinary move',
+    () async {
+      final pending = await pendingMove(source);
+      final reflight = core.MatrixAssignment.fromJson(
+        exampleRows('matrix_assignment')[10],
+      );
+      final incoming = core.MatrixAssignment.fromJson({
+        ...reflight.toJson(),
+        'id': core.Id.create().value,
+        'scheduled_round_id': source.scheduledRoundId.value,
+        'group': source.group,
+        'lane': 1,
+      });
+
+      final changed = await inst.applier.apply(
+        core.ReplicatedChange(
+          scope: core.ContestScopeKey(reflight.contestId),
+          sequence: 1,
+          entityType: 'MatrixAssignment',
+          entityId: incoming.id,
+          revision: 1,
+          payload: incoming.toJson(),
+        ),
+      );
+
+      expect(changed, isTrue);
+      expect(await storedAssignment(incoming.id), isNotNull);
+      expect(await storedAssignment(pending.moved.id), isNotNull);
+      expect(await placeholderFor(pending.moved.id), isTrue);
+      expect(
+        (await storedAssignment(source.id))!.supersededByAssignmentId,
+        pending.moved.id,
+      );
+
+      final records = (await inst.stores.of('MutationRecord').all())
+          .cast<core.MutationRecord>()
+          .where(
+            (r) =>
+                r.entityId == pending.moved.id ||
+                r.entityId == pending.placeholderId,
+          )
+          .toList();
+      expect(records, hasLength(2));
+      expect(
+        records.every((r) => r.outcome == core.MutationOutcome.pending),
+        isTrue,
+      );
     },
   );
 

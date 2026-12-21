@@ -143,6 +143,7 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
       var changed = store.hasRevision && !refreshesSupersession;
       if (change.entityType == 'MatrixAssignment' &&
           !change.isDelete &&
+          json['assignment_type'] != 'Reflight' &&
           json['lane'] != null &&
           json['superseded_by_assignment_id'] == null) {
         // The change already carries the service's answer, and a local live
@@ -150,9 +151,17 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
         // pending move — would break the live-lane unique index when the
         // change is upserted, so the local row yields: its companion score
         // placeholder goes first (the assignment row is its foreign key), the
-        // row goes, and the source it superseded comes back live. The yielded
-        // row's mutations stay in the outbox; the push in the same sync lets
-        // the server settle them, as the PilotImportLink case above does.
+        // row goes, and the source it superseded comes back live. An incoming
+        // re-flight never triggers the yield: re-flight rows leave the
+        // live-lane index out, and the service answers re-flight-involving
+        // collisions as rejects, so the pulled re-flight lands beside any
+        // local row instead of yielding it. When a yielded row's source comes
+        // back, any local live row that took the source lane in the meantime
+        // yields first — its own companion placeholder and its own dependent
+        // chain included — so the source restore cannot break the live-lane
+        // index. The yielded row's mutations stay in the outbox; the push in
+        // the same sync lets the server settle them, as the PilotImportLink
+        // case above does.
         // Known limitation: a placeholder the director already scored cannot
         // be deleted without cascading those scores, so the collision fails
         // as before; the participation-index variant (same pilot, different
@@ -182,13 +191,15 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
                 ],
               )
               .get();
+          final yielded = <String>{};
           for (final row in colliding) {
             final id = core.Id.parse(row.read<String>('id'));
-            await _stores
-                .of('ScorePlaceholder')
-                .removeWhereId('assignment_id', id);
-            await store.remove(id);
-            await clearSupersededMarkers(_db, id);
+            await _yieldCollidingAssignment(
+              id,
+              change.entityId,
+              supersedes,
+              yielded,
+            );
             changed = true;
           }
         }
@@ -230,6 +241,76 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
       await _reconcileCurrentAttempt(change.entityType, json);
       return changed;
     });
+  }
+
+  Future<void> _yieldCollidingAssignment(
+    core.Id id,
+    core.Id incomingId,
+    Object? supersedes,
+    Set<String> yielded,
+  ) async {
+    if (!yielded.add(id.value)) return;
+    await _stores.of('ScorePlaceholder').removeWhereId('assignment_id', id);
+    final sources = await _db
+        .customSelect(
+          portableSql(
+            _db,
+            'SELECT id FROM matrix_assignments '
+            'WHERE superseded_by_assignment_id = ?',
+          ),
+          variables: [Variable<String>(id.value)],
+        )
+        .get();
+    for (final source in sources) {
+      final slot = await _db
+          .customSelect(
+            portableSql(
+              _db,
+              'SELECT scheduled_round_id, "group", lane '
+              'FROM matrix_assignments WHERE id = ?',
+            ),
+            variables: [Variable<String>(source.read<String>('id'))],
+          )
+          .getSingle();
+      final round = slot.read<String?>('scheduled_round_id');
+      final group = slot.read<int?>('group');
+      final lane = slot.read<int?>('lane');
+      if (round is String && group is int && lane is int) {
+        final occupants = await _db
+            .customSelect(
+              portableSql(
+                _db,
+                'SELECT id FROM matrix_assignments '
+                'WHERE scheduled_round_id = ? AND "group" = ? AND lane = ? '
+                'AND superseded_by_assignment_id IS NULL '
+                "AND assignment_type <> 'Reflight'",
+              ),
+              variables: [
+                Variable<String>(round),
+                Variable<int>(group),
+                Variable<int>(lane),
+              ],
+            )
+            .get();
+        for (final row in occupants) {
+          final occupantId = row.read<String>('id');
+          if (occupantId == id.value ||
+              occupantId == incomingId.value ||
+              yielded.contains(occupantId) ||
+              (supersedes is String && occupantId == supersedes)) {
+            continue;
+          }
+          await _yieldCollidingAssignment(
+            core.Id.parse(occupantId),
+            incomingId,
+            supersedes,
+            yielded,
+          );
+        }
+      }
+    }
+    await _stores.of('MatrixAssignment').remove(id);
+    await clearSupersededMarkers(_db, id);
   }
 
   /// A receipt: the service decided this installation's `promote_score`
