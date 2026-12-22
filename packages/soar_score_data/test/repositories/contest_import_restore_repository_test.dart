@@ -663,4 +663,76 @@ void _tests(Backend backend) {
       expect(other.kind, core.RestoreTargetKind.numberMatch);
     });
   });
+
+  group('stored flight scores against GliderScore NormalisedScore', () {
+    // Per pilot and round, the selected flight's stored group score must be
+    // GliderScore's NormalisedScore for the same flight. Re-flights with no
+    // score (RawScore 0, declared but not flown) are not candidates.
+    Future<Map<String, double>> soarScores(core.Id contestId) async {
+      final rows = await inst.db
+          .customSelect(
+            'SELECT p.last_name AS pn, ro.ordinal AS rn, f.group_score AS gs '
+            'FROM flight_results f '
+            'JOIN contest_participations cp ON cp.id = f.contest_participation_id '
+            'JOIN participant_profiles p ON p.id = cp.participant_profile_id '
+            'JOIN rounds ro ON ro.id = f.credited_round_id '
+            "WHERE f.contest_id = '${contestId.value}' AND f.is_selected",
+          )
+          .get();
+      return {
+        for (final r in rows)
+          '${r.read<String>('pn')}|${r.read<int>('rn')}': r.read<double>('gs'),
+      };
+    }
+
+    Map<String, double> gsScores(String file, int comp) {
+      final rows = _snapshot(file).tables
+          .firstWhere((t) => t.name == 'Scores')
+          .rows
+          .where((r) => r['CompNo'] == comp)
+          .where((r) => '${r['Updated']}'.toLowerCase() == 'true')
+          .where((r) => (r['RawScore'] as num) != 0 || r['ReFlightNo'] == 0);
+      final latest = <String, int>{};
+      final out = <String, double>{};
+      for (final r in rows) {
+        final key =
+            'Pilot${r['PilotNo']}|${r['OriginalRoundNo'] ?? r['RoundNo']}';
+        final reflight = (r['ReFlightNo'] as num).toInt();
+        if ((latest[key] ?? -1) <= reflight) {
+          latest[key] = reflight;
+          out[key] = (r['NormalisedScore'] as num).toDouble();
+        }
+      }
+      return out;
+    }
+
+    for (final comp in [16, 19, 29, 35]) {
+      test('comp $comp matches on every selected flight', () async {
+        final plan = _mapped('scores_reference.json', comp);
+        final done = await restore(plan) as core.CompetitionRestored;
+        final soar = await soarScores(done.contestId);
+        final gs = gsScores('scores_reference.json', comp);
+        expect(soar, isNotEmpty);
+        for (final e in soar.entries) {
+          expect(e.value, closeTo(gs[e.key]!, 0.51), reason: e.key);
+        }
+      });
+    }
+
+    test('comp 21: only the re-flight selection rule differs', () async {
+      // Soar Score keeps the higher normalised flight of a re-flown pilot
+      // (one rule for all disciplines, docs/reflights); GliderScore's own
+      // normalised score is for the latest re-flight. Pilots 75 and 121 in
+      // round 8 are the known cases; any other difference is a regression.
+      final plan = _mapped('draws_reference.json', 21);
+      final done = await restore(plan) as core.CompetitionRestored;
+      final soar = await soarScores(done.contestId);
+      final gs = gsScores('draws_reference.json', 21);
+      final differing = {
+        for (final e in soar.entries)
+          if ((e.value - gs[e.key]!).abs() > 0.51) e.key,
+      };
+      expect(differing, {'Pilot75|8', 'Pilot121|8'});
+    });
+  });
 }
