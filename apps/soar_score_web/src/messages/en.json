@@ -65,9 +65,9 @@
         "label": "Results",
         "value": "Public, round by round"
       },
-      "copy": {
-        "label": "Copy",
-        "value": "Draft, pending review (#165)"
+      "scoring": {
+        "label": "Scoring",
+        "value": "Pilot or helper entered"
       }
     }
   },

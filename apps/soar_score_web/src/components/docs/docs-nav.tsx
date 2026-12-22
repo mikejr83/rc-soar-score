@@ -38,10 +38,6 @@ export function DocsNav() {
             {guidesTopics.map((topic) =>
               item(topic.href, tc(`docsTopics.${topic.key}`)),
             )}
-            {item(
-              '/docs/participant-scoring/disciplines/f5j',
-              t('f5jQuickReference'),
-            )}
           </ul>
         </div>
         <div className={styles.navGroup}>
