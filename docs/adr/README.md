@@ -13,6 +13,7 @@ An architecture decision record (ADR) captures one significant technical decisio
 | [0005](0005-public-site-nextjs.md)             | The public site is a Next.js app                         | accepted                               | 2026-10-23 |
 | [0006](0006-gliderscore-import-persistence.md) | Persistence of imported GliderScore contests             | proposed (amended)                     | 2026-11-03 |
 | [0007](0007-transactional-email.md)            | Transactional email delivery                             | accepted for provider and environments | 2026-11-19 |
+| [0008](0008-res-scoring-profiles.md)           | Shared scoring for F3L and F5L                           | proposed                               | 2026-12-22 |
 
 ## Adding an ADR
 

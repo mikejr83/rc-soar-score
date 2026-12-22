@@ -49,6 +49,7 @@ The [`disciplines/README.md`](business-requirements/disciplines/README.md) docum
 - [`f3k.md`](business-requirements/disciplines/f3k.md) - F3K scoring rules.
 - [`f3l.md`](business-requirements/disciplines/f3l.md) - F3L scoring rules.
 - [`f5j.md`](business-requirements/disciplines/f5j.md) - F5J scoring rules.
+- [`f5l.md`](business-requirements/disciplines/f5l.md) - F5L scoring rules.
 - [`thermal.md`](business-requirements/disciplines/thermal.md) - Thermal duration scoring rules.
 
 ## User Interface
@@ -90,6 +91,7 @@ The overall flow of a contest from its description, to its creation and configur
 - [`research/gliderscore-mdb-import/findings.md`](research/gliderscore-mdb-import/findings.md) - Empirical findings from analysing reference GliderScore `.mdb` data.
 - [`research/gliderscore-mdb-import/mapping-plan.md`](research/gliderscore-mdb-import/mapping-plan.md) - GliderScore-to-Soar Score data mapping specification.
 - [`research/gliderscore-mdb-import/backend-plan.md`](research/gliderscore-mdb-import/backend-plan.md) - Backend import architecture and persistence plan.
+- [`research/f3l-f5l/findings.md`](research/f3l-f5l/findings.md) - F3L and F5L rules, GliderScore comparison and gaps.
 
 ## Work Tracking
 

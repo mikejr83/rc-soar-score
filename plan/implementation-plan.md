@@ -59,7 +59,7 @@ The goal for the initial release is the contest administration application for w
 
 - All defined participant options should be implemented
 - All scoring options should be implemented
-- ALES, Thermal Duration, F3J, and F5J disciplines should be implemented. F3K and F3L follow after the initial launch.
+- ALES, Thermal Duration, F3J, and F5J disciplines should be implemented. F3K, F3L, and F5L follow after the initial launch.
 - Offline sync
 - Participant registration and syncing to local contest director data.
 - Contest results view

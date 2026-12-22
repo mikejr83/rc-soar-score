@@ -20,7 +20,10 @@ Contest disciplines using a simple duration only:
 - [`f3j.md`](./f3j.md)
 - [`f3l.md`](./f3l.md)
 - [`f5j.md`](./f5j.md)
+- [`f5l.md`](./f5l.md)
 - [`thermal.md`](./thermal.md)
+
+_F3L and F5L have defined rules but are not implemented yet._
 
 Contest disciplines using multiple types of a duration task:
 

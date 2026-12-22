@@ -71,11 +71,11 @@ The USA F5J tour is the first target and the harder one. The FSS series then sho
 
 The ordering follows how much of the existing engine each one reuses. F5J, F3J, ALES and Thermal Duration (TD, the "Thermal" discipline in the repository) can be scored today.
 
-| Wave | Disciplines                      | Why this order                                                                                                                                                                                     |
-| ---- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | ALES, F3J, F3L, Thermal duration | Strictly thermal duration. Expected to be relatively easy additions to what exists.                                                                                                                |
-| 2    | F3K                              | Adds task types for duration, so score entry and display change.                                                                                                                                   |
-| 3    | F3F, F5L, F3B, F3Q               | Lower priority because the product owner does not fly them regularly. F3F is a different type of task. F5L has a different scoring method. F3B combines distance, speed and duration in one round. |
+| Wave | Disciplines                           | Why this order                                                                                                                                                                                       |
+| ---- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | ALES, F3J, F3L, F5L, Thermal duration | Strictly thermal duration. Expected to be relatively easy additions to what exists. F3L and F5L share one scoring model and ship together ([ADR 0008](../../docs/adr/0008-res-scoring-profiles.md)). |
+| 2    | F3K                                   | Adds task types for duration, so score entry and display change.                                                                                                                                     |
+| 3    | F3F, F3B, F3Q                         | Lower priority because the product owner does not fly them regularly. F3F is a different type of task. F3B combines distance, speed and duration in one round.                                       |
 
 Waves 2 and 3 depend on people who fly the discipline. For each one, the product owner needs dedicated pilots or directors to help design what it needs. Until they exist, the only reference is what GliderScore does today. Wave 3 work is not started without such a partner.
 
