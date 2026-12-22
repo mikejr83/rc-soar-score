@@ -376,8 +376,8 @@ To do it all in one step (needs Docker), run the script. It starts a throwaway c
 ./scripts/test-postgres.ps1 -- -n "unit of work"
 ```
 
-CI runs the PostgreSQL test group against a `postgres:17` service container
-in the `Test (data-and-server)` job.
+CI runs the PostgreSQL test group against the runner's preinstalled PostgreSQL
+in the `Test (data)` and `Test (server)` jobs.
 
 To manage the server yourself instead:
 
