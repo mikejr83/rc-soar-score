@@ -38,6 +38,18 @@ Checked against `plan/business-requirements/disciplines/`, using the engine test
 
 Thermal and F3J have no worked numeric example in their documents, so a real scored contest of each, compared by hand, is still worth doing.
 
+## Real GliderScore contests (2026-12-22)
+
+Six real scored contests from the sample GliderScore file were run through Soar Score's scoring and compared with what GliderScore stored (`packages/soar_score_core/test/scoring/gliderscore_parity_test.dart`, numbers-only fixture). F3J: contests 1 and 20. Thermal Duration (DurGeneral): contests 2, 4 and 12. ALES: contest 23. About 1,600 flights.
+
+- Raw scores, group scores and the totals of every pilot who flew all rounds match, including drops, the F3J late landing (30 points), the over-target penalty, the "Time" group score mode of the ALES contest and the cumulative penalty.
+- GliderScore rounds the raw score to the group score decimals before normalising. Soar keeps the unrounded raw score, as the rules document says. Decided (Mike, 2026-12-22): Soar's rule stays. It only shows when times have more decimals than group scores (contest 20, two against one): up to 0.2 points on a group score.
+- Contest 1, round 1 was scored with a 9:00 working time and later changed to 10:00. F3J flights over the working time lose points twice over in that round. Soar refuses such a time, so round 1 is out of the comparison. Decided (Mike, 2026-12-22): one working or target time per contest stays; a time that changes between rounds is not supported unless directors ask for it.
+- Contest 12 has one flight with no landing that GliderScore scored 10 points lower than its time. Nothing in the file explains it; the group score is unaffected.
+- Contest 4 has a flight moved into a later round and credited to an earlier one. Soar's move works differently, so that pilot's total is not compared.
+
+GliderScore stores no totals or places, so those are compared with the sum of its stored group scores.
+
 ## Hosted checks (needs a person with network access)
 
 Cloud sessions cannot reach `api.rcsoarscore.com`, so run these once after the release deploy:
