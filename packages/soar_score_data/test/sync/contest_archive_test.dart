@@ -59,6 +59,34 @@ void _tests(Backend backend) {
     restoredAt: DateTime.utc(2026, 12, 1),
   );
 
+  test('the download leaves out a director row another account owns', () async {
+    final (harness, contestId) = await uploadedContest(backend);
+    final store = harness.serverRepository.syncAcceptorStore;
+    final own = await store.buildContestArchive(contestId, full: false);
+    final participation = own.tables['contest_participations']!.first;
+    final profile = own.tables['participant_profiles']!.firstWhere(
+      (row) => row['id'] == participation['participant_profile_id'],
+    );
+    // Stored behind the guard's back, as an old row might be.
+    await harness.server.stores.of('ParticipantProfile').upsertJson({
+      ...profile,
+      'owner_account_id': core.Id.create().value,
+    });
+
+    final build = await store.buildContestArchive(contestId, full: false);
+
+    expect(
+      build.tables['participant_profiles']!.map((row) => row['id']),
+      isNot(contains(profile['id'])),
+    );
+    expect(
+      build.tables['participant_profiles']!.map(
+        (row) => row['owner_account_id'],
+      ),
+      everyElement(harness.account.value),
+    );
+  });
+
   test('the download carries the state and not the history', () async {
     final (harness, contestId) = await uploadedContest(backend);
     final store = harness.serverRepository.syncAcceptorStore;

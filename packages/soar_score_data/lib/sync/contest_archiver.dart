@@ -126,9 +126,13 @@ class ContestArchiver {
 
   /// Adds the director's rows the contest points at, and nothing else: a
   /// system row ships with the service, so the contest only points at it.
+  ///
+  /// Only rows the contest's owner owns ship: a reference to another
+  /// account's row is left out, however it came to be stored.
   Future<void> _addDirectorRows(
     Map<String, List<Map<String, Object?>>> tables,
   ) async {
+    final owner = tables['contests']!.single['owner_account_id'];
     final landing = <String>{};
     final presets = <String>{};
     final profiles = <String>{};
@@ -156,6 +160,7 @@ class ContestArchiver {
           .of('ContestConfigurationPreset')
           .findJson(core.Id.parse(id));
       if (row == null) continue;
+      if (row['owner_account_id'] != owner) continue;
       presetRows.add(row);
       add(landing, row['landing_table_id']);
     }
@@ -165,7 +170,7 @@ class ContestArchiver {
     for (final id in landing) {
       final row = await _stores.of('LandingTable').findJson(core.Id.parse(id));
       if (row == null) continue;
-      if (row['owner_account_id'] == null) continue;
+      if (row['owner_account_id'] != owner) continue;
       landingRows.add(row);
       landingResults.addAll(
         await _stores
@@ -178,22 +183,25 @@ class ContestArchiver {
     tables['landing_results'] = _sorted(landingResults);
     tables['contest_configuration_presets'] = _sorted(presetRows);
     tables['participant_profiles'] = _sorted(
-      await _owned('ParticipantProfile', profiles),
+      await _owned('ParticipantProfile', profiles, owner),
     );
-    tables['roles'] = _sorted(await _owned('Role', roles));
-    tables['model_catalogs'] = _sorted(await _owned('ModelCatalog', models));
+    tables['roles'] = _sorted(await _owned('Role', roles, owner));
+    tables['model_catalogs'] = _sorted(
+      await _owned('ModelCatalog', models, owner),
+    );
   }
 
-  /// The rows [type] with the ids in [ids] that an account owns.
+  /// The rows [type] with the ids in [ids] that the account [owner] owns.
   Future<List<Map<String, Object?>>> _owned(
     String type,
     Set<String> ids,
+    Object? owner,
   ) async {
     final rows = <Map<String, Object?>>[];
     for (final id in ids) {
       final row = await _stores.of(type).findJson(core.Id.parse(id));
       if (row == null) continue;
-      if (row['owner_account_id'] == null) continue;
+      if (row['owner_account_id'] != owner) continue;
       rows.add(row);
     }
     return rows;
