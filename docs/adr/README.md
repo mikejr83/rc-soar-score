@@ -14,6 +14,7 @@ An architecture decision record (ADR) captures one significant technical decisio
 | [0006](0006-gliderscore-import-persistence.md) | Persistence of imported GliderScore contests             | proposed (amended)                     | 2026-11-03 |
 | [0007](0007-transactional-email.md)            | Transactional email delivery                             | accepted for provider and environments | 2026-11-19 |
 | [0008](0008-res-scoring-profiles.md)           | Shared scoring for F3L and F5L                           | proposed                               | 2026-12-22 |
+| [0009](0009-f3k-tasks-and-attempts.md)         | F3K round tasks and attempts                             | proposed                               | 2026-12-22 |
 
 ## Adding an ADR
 
