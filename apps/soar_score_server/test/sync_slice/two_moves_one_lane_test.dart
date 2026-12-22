@@ -176,6 +176,113 @@ void main() {
         expect(await liveAssignmentIds(laptop.stores, contestId), serviceLive);
       },
     );
+
+    test('a refused two-hop move chain is unwound by the real push, with no '
+        'later change into its final lane', () async {
+      final contestId = await drawContest(
+        office.repository,
+        server.director,
+        rounds: 1,
+        pilots: 5,
+        groupsPerRound: 2,
+        coreOptions: const {'lane_mode': 'Random'},
+      );
+      final scope = core.ContestScopeKey(contestId);
+      core.MutationMetadata meta(String id) => core.MutationMetadata(
+        clientMutationId: id,
+        authority: core.Authority.director,
+        clientTime: DateTime.utc(2026, 10, 14),
+        actorId: server.director,
+      );
+      expect(await office.sync(core.DirectorScopeKey(server.director)), isNull);
+      expect(await office.sync(scope), isNull);
+      expect(await laptop.sync(core.DirectorScopeKey(server.director)), isNull);
+      expect(await laptop.sync(scope), isNull);
+
+      final free = await findFreeLaneSlot(office.repository, contestId);
+      final drawn = await MatrixService(office.repository).current(contestId);
+      final movable = [
+        for (final assignment in drawn.assignments)
+          if (assignment.scheduledRoundId == free.roundId &&
+              assignment.group != free.group)
+            assignment,
+      ];
+      final a = movable[0];
+      final b = movable[1];
+
+      // The office moves B into the free lane and syncs: accepted.
+      final moveB = core.Id.create();
+      await AssignmentMoveService(office.repository).move(
+        contestId,
+        b.id,
+        id: moveB,
+        group: free.group,
+        lane: free.lane,
+        reason: 'The office moves B into the free lane.',
+        actorId: server.director,
+        metadata: meta('chain-office-1'),
+      );
+      expect(await office.sync(scope), isNull);
+      await InstallationSyncService(server.repository).activate(
+        accountId: server.director,
+        contestId: contestId,
+        installationId: laptop.installationId,
+        kind: core.ActivationKind.replacement,
+      );
+
+      // The laptop, unaware, moves A into the free lane and then back to
+      // the lane A left: a two-hop chain whose first hop the service
+      // refuses and whose second hop therefore cannot apply.
+      final hop1 = core.Id.create();
+      await AssignmentMoveService(laptop.repository).move(
+        contestId,
+        a.id,
+        id: hop1,
+        group: free.group,
+        lane: free.lane,
+        reason: 'The laptop moves A into the free lane.',
+        actorId: server.director,
+        metadata: meta('chain-laptop-1'),
+      );
+      final hop2 = core.Id.create();
+      await AssignmentMoveService(laptop.repository).move(
+        contestId,
+        hop1,
+        id: hop2,
+        group: a.group,
+        lane: a.lane,
+        reason: 'The laptop moves A back.',
+        actorId: server.director,
+        metadata: meta('chain-laptop-2'),
+      );
+
+      // The real push and pull. Nothing moves into hop2's lane afterwards.
+      expect(await laptop.sync(scope), isNull);
+      expect(await laptop.sync(scope), isNull);
+      expect(await outboxOutcome(laptop, 'MatrixAssignment', hop1), 'Conflict');
+
+      // A is live in its drawn lane, B holds the free lane, and the
+      // refused chain and its placeholders are gone.
+      final serviceLive = await liveAssignmentIds(server.stores, contestId);
+      expect(serviceLive, contains(a.id));
+      expect(serviceLive, contains(moveB));
+      expect(await liveAssignmentIds(laptop.stores, contestId), serviceLive);
+      for (final id in [hop1, hop2]) {
+        expect(await laptop.stores.of('MatrixAssignment').findJson(id), isNull);
+        expect(
+          await laptop.stores
+              .of('ScorePlaceholder')
+              .whereId('assignment_id', id),
+          isEmpty,
+        );
+      }
+      expect(
+        await laptop.stores
+            .of('ScorePlaceholder')
+            .whereId('assignment_id', a.id),
+        isNotEmpty,
+      );
+    });
   });
 }
 
