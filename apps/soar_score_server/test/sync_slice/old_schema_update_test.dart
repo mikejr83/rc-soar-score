@@ -21,15 +21,13 @@ import 'sync_slice_support.dart';
 /// exchange that carries an old schema is refused with `schema_too_old`
 /// (426) before the installation is even looked up.
 ///
-/// These expectations are today's exact-match behaviour: the hosted server
-/// wires `SyncVersions.exactly(schemaRevision)` (handler.dart:124-128), so
-/// the accepted schema range is the database's single version (7). They
-/// shift if issue #90's range-widening core lands (a client within a widened
-/// range would sync instead of being told to update); the characterization
-/// tests of the current contract are in soar_score_core's
+/// The hosted server accepts every schema from `SyncProtocol.minSchemaVersion`
+/// (6) up to the database's (7), so "old" here means below that floor (5), and
+/// a client on schema 6 (v0.2.0) syncs instead of being told to update (issue
+/// #90). The unit-level contract is in soar_score_core's
 /// `sync_versions_test.dart`, soar_score_api_handlers'
 /// `sync_version_negotiation_test.dart` and soar_score_sync's
-/// `failures_test.dart` (task 05).
+/// `failures_test.dart`.
 void main() {
   forEachSyncSliceBackend((backend) {
     late SyncSliceServer server;
@@ -47,7 +45,7 @@ void main() {
       () async {
         final old = await server.openInstallation(
           label: 'Old app build',
-          schemaVersion: 6,
+          schemaVersion: 5,
         );
         addTearDown(old.close);
         final scope = core.DirectorScopeKey(server.director);
@@ -83,6 +81,33 @@ void main() {
       },
     );
 
+    test('an installation on the previous schema within the range still '
+        'syncs', () async {
+      final previous = await server.openInstallation(
+        label: 'v0.2.0 app build',
+        schemaVersion: core.SyncProtocol.minSchemaVersion,
+      );
+      addTearDown(previous.close);
+      final scope = core.DirectorScopeKey(server.director);
+
+      final roleId = core.Id.create();
+      await RolesService(previous.repository).create(
+        server.director,
+        roleId,
+        'Spotter',
+        metadata: core.MutationMetadata(
+          clientMutationId: 'create-role',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 14),
+          actorId: server.director,
+        ),
+      );
+
+      expect(await previous.sync(scope), isNull);
+      expect(await previous.pendingCount(scope), 0);
+      expect(await server.count('installations'), 1);
+    });
+
     test('an exchange carrying an old schema is refused before the '
         'installation is looked up', () async {
       final client = server.bridge.clientFor(server.director);
@@ -98,7 +123,7 @@ void main() {
       // From an installation the service has never seen: still the version
       // refusal, not `unknown_installation` — the version check comes first.
       await expectLater(
-        client.exchange(exchangeWith(6, core.Id.create())),
+        client.exchange(exchangeWith(5, core.Id.create())),
         throwsA(
           isA<SyncRefusedError>()
               .having(
@@ -122,7 +147,7 @@ void main() {
         ),
       );
       await expectLater(
-        client.exchange(exchangeWith(6, registered)),
+        client.exchange(exchangeWith(5, registered)),
         throwsA(
           isA<SyncRefusedError>().having(
             (e) => e.reason,

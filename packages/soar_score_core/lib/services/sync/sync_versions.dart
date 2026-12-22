@@ -12,14 +12,26 @@ class SyncVersions {
     this.latestClientVersion,
   });
 
-  /// A service whose database is at one [schemaVersion] accepts that version
-  /// only, since an installation on a different schema stores different
-  /// payloads.
+  /// A service that accepts one [schemaVersion] only (tests; production uses
+  /// [SyncVersions.supported]).
   const SyncVersions.exactly(
     int schemaVersion, {
     this.minClientVersion,
     this.latestClientVersion,
   }) : minSchemaVersion = schemaVersion,
+       maxSchemaVersion = schemaVersion;
+
+  /// A service whose database is at [schemaVersion] accepts every schema from
+  /// [SyncProtocol.minSchemaVersion] up to it. This is the production wiring;
+  /// a schema below the floor is told to update, one above [schemaVersion] to
+  /// wait.
+  SyncVersions.supported(
+    int schemaVersion, {
+    this.minClientVersion,
+    this.latestClientVersion,
+  }) : minSchemaVersion = schemaVersion < SyncProtocol.minSchemaVersion
+           ? schemaVersion
+           : SyncProtocol.minSchemaVersion,
        maxSchemaVersion = schemaVersion;
 
   final int minSchemaVersion;
