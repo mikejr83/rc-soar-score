@@ -607,7 +607,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     final words = AppLocalizations.of(context);
     if (review == null) {
       // Decided or closed meanwhile: the rows catch up with the service.
-      unawaited(c.refreshAfterSync());
+      unawaited(_syncThenRefresh(c));
       _snack(
         reviews.loadFailure == null
             ? words.reviewNoLongerOpen
@@ -637,7 +637,7 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     // Not a plain refresh: a row whose edits were typed over the score
     // that was just replaced is marked stale for the director to resolve,
     // instead of Save writing the old values back.
-    await c.refreshAfterSync();
+    await _syncThenRefresh(c);
     if (!mounted) return;
     final done = AppLocalizations.of(context);
     final said = switch ((outcome.result, outcome.decision)) {
@@ -651,6 +651,20 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
           ? '$said ${done.reviewPublicUpdatePending}'
           : said,
     );
+  }
+
+  /// Pulls the decision into the local store before the rows reload: on native
+  /// the decision is made on the hosted service while the rows read the
+  /// embedded server, so a plain reload would still show the old score. A
+  /// failed sync shows in the sync status; the reload then shows what the
+  /// local store has.
+  Future<void> _syncThenRefresh(ScoringController c) async {
+    final sync = _sync;
+    if (sync != null && sync.available) {
+      await sync.syncNow(ContestScopeKey(c.contestId));
+    }
+    if (!mounted) return;
+    await c.refreshAfterSync();
   }
 
   void _snack(String text) {

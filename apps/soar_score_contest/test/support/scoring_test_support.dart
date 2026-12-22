@@ -814,6 +814,16 @@ class ScoringServer {
     _reviewOverScore.add(assignmentId);
   }
 
+  /// What a sync pulls after the hosted service approved the review of
+  /// [assignmentId]: the proposed [components] become the official score and
+  /// the review closes.
+  void pullApprovedReview(Id assignmentId, Map<String, dynamic> components) {
+    _inReview.remove(assignmentId);
+    _reviewOverScore.remove(assignmentId);
+    _submitted.remove(assignmentId);
+    seedCorrection(assignmentId, components, 'review approved');
+  }
+
   /// The newest waiting submission of the slot, as the service lists it.
   ScoreAttempt? _pendingAttempt(Id assignmentId) {
     // Kept even after an official score, so a test can prove the row's own
