@@ -105,6 +105,7 @@ Sizes are relative: S is a few files, M is a pull request of its own.
 | 4   | `F5L` is not a `DisciplineType`, and is not allowed by the database checks on `discipline_profiles.type` and `publication_projections.discipline_type` | `discipline_type.dart`, `enum_values.dart`                                          | M    |
 | 5   | No system profiles or RES-named landing tables. The system seed sequence (4) must rise or existing installations never receive them                    | `system_discipline_profiles.dart`, `system_landing_tables.dart`, `system_seed.dart` | S    |
 | 6   | The contest import accepts files by schema version and must accept version 7 files after the upgrade                                                   | `contest_importer.dart`                                                             | S    |
+| 6a  | Apps older than schema version 8 reject the `F5L` value, so the accepted schema floor must rise to 8. This is a breaking synchronization release       | `sync_protocol.dart`, `docs/releasing.md`                                           | S    |
 
 ### Apps
 
@@ -142,7 +143,7 @@ It is not exact. A flight more than one minute over the target scores zero inste
 | #   | Question                                                                               | Recommendation                                                                                                                     |
 | --- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Release F3L first, or both together?                                                   | **Decided 2026-12-22: together**, with schema version 8. See [ADR 0008](../../../docs/adr/0008-res-scoring-profiles.md)            |
-| 2   | Rounding of the group score, 0 or 1 decimal?                                           | 0, to match GliderScore                                                                                                            |
+| 2   | Rounding of the group score, 0 or 1 decimal?                                           | **Decided 2026-12-22: 0**, to match GliderScore                                                                                    |
 | 3   | Is the roadmap still right to place F5L in wave 3, for its "different scoring method"? | **Decided 2026-12-22: moved to wave 1.** It shares F3L's scoring, and the F5 volume itself says only the launch differs (5.5.12.1) |
 | 4   | Should the timing check (over 3 seconds) have its own flag?                            | No, until a director asks for it                                                                                                   |
 | 5   | Who can review this as an F3L or F5L pilot or director, and share a scored contest?    | Needed before release                                                                                                              |
