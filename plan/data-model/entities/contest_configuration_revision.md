@@ -40,7 +40,7 @@
 - `config` holds every setting, not only the director's changes, so a revision never changes meaning when a platform default changes. A discipline field is an override when its value differs from the field's default, which is found by comparison and not stored
 - `config.core` contains the options in the options document, and `config.discipline` contains the profile's configuration fields. Both are validated against their definitions and dependencies
 - The first revision is built from the platform defaults, the profile's `default_options`, and the field defaults, or copied from a preset or a previous contest
-- What can change, and when, follows the rules in the options document. The discipline field values and the landing table are fixed once the contest is running. The landing table also locks at the first landing score
+- What can change, and when, follows the rules in the options document. The discipline field values and the landing table are fixed once the contest is running. Round tasks (planned, F3K) are fixed round by round, at the first score of each round. The landing table also locks at the first landing score
 - A change to a recalculating setting makes every stored result stale until it is recomputed from the raw data
 - Changes are rejected while the administration lock is on, and none are made after the contest is completed
 

@@ -92,6 +92,7 @@ The overall flow of a contest from its description, to its creation and configur
 - [`research/gliderscore-mdb-import/mapping-plan.md`](research/gliderscore-mdb-import/mapping-plan.md) - GliderScore-to-Soar Score data mapping specification.
 - [`research/gliderscore-mdb-import/backend-plan.md`](research/gliderscore-mdb-import/backend-plan.md) - Backend import architecture and persistence plan.
 - [`research/f3l-f5l/findings.md`](research/f3l-f5l/findings.md) - F3L and F5L rules, GliderScore comparison and gaps.
+- [`research/f3k/findings.md`](research/f3k/findings.md) - F3K rules, GliderScore comparison and gaps.
 
 ## Work Tracking
 

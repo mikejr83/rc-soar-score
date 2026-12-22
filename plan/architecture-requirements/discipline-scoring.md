@@ -4,7 +4,7 @@
 
 Discipline scoring converts accepted raw score components into a pilot's raw flight score, group score, contest total, and any team result that depends on those scores. The calculation service is the authority for validation and derived values. Clients may present the scoring schema and calculate previews, but a client-calculated value is never accepted as authoritative input.
 
-The initial implementation supports the shared duration-scoring model for ALES, Thermal Duration, F3J, and F5J. F3L and F5L are defined below and planned. F3K and disciplines with multiple task types must be representable by the same extension boundary but are not implemented by these requirements until their business rules are defined.
+The initial implementation supports the shared duration-scoring model for ALES, Thermal Duration, F3J, and F5J. F3L, F5L and F3K are defined below and planned. Other disciplines with multiple task types must be representable by the same extension boundary but are not implemented by these requirements until their business rules are defined.
 
 ## Discipline profile contract
 
@@ -18,7 +18,7 @@ The initial implementation supports the shared duration-scoring model for ALES, 
 ## Stored scoring data
 
 1. A group-score record must retain the immutable submitted raw components, the actor and authority that submitted them, the source device, client mutation identifier, score revision, contest configuration revision, matrix revision, discipline rules version, calculation version, and server acceptance time.
-2. A score's component set may carry two contest-level penalty components, distinct from each other and from the discipline-specific penalties the profile computes, such as the late-landing and launch-height penalties. The `Flight Penalty` is a nullable non-negative integer entered with the score by the pilot, a helper, or the director. The `Cumulative Penalty` is a nullable non-negative integer applied only by the contest director (see scores-and-results.md).
+2. A score's component set may carry two contest-level penalty components, distinct from each other and from the discipline-specific penalties the profile computes, such as the late-landing and launch-height penalties. A profile may leave out the `Flight Penalty`, as F3K does. The `Flight Penalty` is a nullable non-negative integer entered with the score by the pilot, a helper, or the director. The `Cumulative Penalty` is a nullable non-negative integer applied only by the contest director (see scores-and-results.md).
 3. The record must retain the current official component set separately from the original participant submission and every accepted review proposal. Recalculation must never overwrite the original raw submission or erase superseded values.
 4. A raw component must be stored in its canonical unit and precision. Display values such as `MM:ss`, landing distance, or a landing-table label must not be the source of calculation.
 5. A landing selection must be stored as the identifier of the selected landing-table entry. Landing tables are immutable, so the entry identifies the selected key, the resolved point value, and the table the calculation used, and a later table choice cannot alter a historical calculation. A contest's landing table cannot be changed once a landing score has been entered.
@@ -93,6 +93,21 @@ Rules: [f3l.md](../business-requirements/disciplines/f3l.md) and [f5l.md](../bus
 6. Out of bounds means outside the landing zone set by the director, not the 75 meters of the initial profiles.
 7. F5L records no launch height and no motor restart.
 
+### F3K (planned)
+
+Rules: [f3k.md](../business-requirements/disciplines/f3k.md). Design: [ADR 0009](../../docs/adr/0009-f3k-tasks-and-attempts.md).
+
+1. F3K is not a duration profile. It implements the part of the profile contract the recalculation needs, and the engine, services and clients must not require a duration profile where that part is enough.
+2. Each round has a task from the profile's fixed catalogue, stored in the contest configuration by round number. The calculation of a flight receives the task of its **credited** round. A flight in a round without a task is refused.
+3. A round's task cannot change once the round has an accepted score. The service enforces this, whatever the contest's lifecycle state allows for other settings.
+4. A score holds up to five flight attempts, only those that count for the task. An attempt has a time, has a zero reason, or is absent (not flown). These three must stay distinguishable in storage, review and results.
+5. The raw score is the sum of the attempts in seconds, each capped by the task, then limited to the working time less one second for each attempt with a time. Task C has no limit. Task H sorts the attempts before the caps apply. Sums are exact to 0.1 s.
+6. A capped time is stored as entered. Results expose both the entered and the counted time of each attempt.
+7. The three round zero conditions are mutually exclusive reason flags, and all are droppable.
+8. The default group-score mode is `Normalized`, rounded to 1 decimal place. There is no landing bonus and no `Flight Penalty`. F3K penalties use the `Cumulative Penalty`.
+9. The only automatic tie-breaker is the dropped score. The total of raw scores must not be used.
+10. Score-entry schemas sent to clients contain only the fields of the round's task, with the task's name, working time and the maximum of each attempt, so that a client needs no task rules of its own.
+
 ## Validation and authority
 
 1. The service must validate field types, ranges, precision, required fields, mutually exclusive statuses, dependent fields, contest configuration, and profile-specific formulas before accepting a score.
@@ -115,8 +130,9 @@ Rules: [f3l.md](../business-requirements/disciplines/f3l.md) and [f5l.md](../bus
 3. ALES and Thermal tests must cover target-time over-flight, the one-minute over-flight boundary, `Time` versus `Normalized` group scoring, and landing-bonus ordering.
 4. F3J tests must cover working-time limits, fractional seconds, late landing without a landing bonus, and the fixed late-landing penalty.
 5. F3L and F5L tests must cover the target and working time boundaries, a time more than one minute over the target that still scores, late landing, each zero condition, the dropped round boundary (4 and 5 rounds for F3L, 5 and 6 for F5L), and the worked examples in their rules documents.
-6. Golden calculation fixtures must record raw inputs, profile and configuration versions, intermediate values where needed for audit, and final values. The service and any offline calculation library must pass the same fixtures.
-7. Property-based or equivalent invariant tests should verify that scores never become negative where the profile forbids it, normalization never divides by zero, rejected inputs do not mutate official data, and recalculation is deterministic.
+6. F3K tests must cover every task code, each cap and the limit on the total, a zero attempt between scored ones in an ordered task, fewer attempts than the task allows, Task H with fewer than four attempts, sums of tenths, a task change before and after a round's first score, a re-flight, and the worked examples in the rules document.
+7. Golden calculation fixtures must record raw inputs, profile and configuration versions, intermediate values where needed for audit, and final values. The service and any offline calculation library must pass the same fixtures.
+8. Property-based or equivalent invariant tests should verify that scores never become negative where the profile forbids it, normalization never divides by zero, rejected inputs do not mutate official data, and recalculation is deterministic.
 
 ## Implementation & Tests
 

@@ -29,7 +29,7 @@ Contest disciplines using multiple types of a duration task:
 
 - [`f3k.md`](./f3k.md)
 
-_These are not initially implemented by RC Soar Score. They're included for informational purposes for design considerations._
+_F3K has defined rules but is not implemented yet._
 
 Contest disciplines using multiple tasks or tasks other than duration
 
