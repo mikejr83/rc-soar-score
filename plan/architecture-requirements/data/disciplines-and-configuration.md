@@ -4,7 +4,7 @@
 
 A discipline has a stable identifier and a versioned official scoring profile. A profile defines configuration fields, score-entry fields, validation, formulas, and rules. Field identifiers and meanings are immutable within a rules version.
 
-The initial duration profiles are ALES, Thermal Duration, F3J, and F5J. F3L and F3K remain representable but are not implemented until their rules are defined.
+The initial duration profiles are ALES, Thermal Duration, F3J, and F5J. F3L and F5L are defined and planned; see [discipline scoring](../discipline-scoring.md#f3l-and-f5l-planned). F3K remains representable but is not implemented.
 
 ## Contest configuration
 

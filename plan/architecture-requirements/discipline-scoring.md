@@ -4,7 +4,7 @@
 
 Discipline scoring converts accepted raw score components into a pilot's raw flight score, group score, contest total, and any team result that depends on those scores. The calculation service is the authority for validation and derived values. Clients may present the scoring schema and calculate previews, but a client-calculated value is never accepted as authoritative input.
 
-The initial implementation supports the shared duration-scoring model for ALES, Thermal Duration, F3J, and F5J. F3K, F3L, and disciplines with multiple task types must be representable by the same extension boundary but are not implemented by these requirements until their business rules are defined.
+The initial implementation supports the shared duration-scoring model for ALES, Thermal Duration, F3J, and F5J. F3L and F5L are defined below and planned. F3K and disciplines with multiple task types must be representable by the same extension boundary but are not implemented by these requirements until their business rules are defined.
 
 ## Discipline profile contract
 
@@ -81,6 +81,18 @@ The service must calculate scores in the following logical order. Each stage mus
 5. A late landing preserves flight-time points, removes the landing bonus, and records the late-landing status. Flight time is capped by the working time and uses the configured time precision.
 6. The `Not Allowed` motor-restart option controls the entry schema and must not be treated as automatic enforcement of the physical contest rule. The `Allowed` and `Non-Droppable 0` options must remain distinguishable in calculation metadata.
 
+### F3L and F5L (planned)
+
+Rules: [f3l.md](../business-requirements/disciplines/f3l.md) and [f5l.md](../business-requirements/disciplines/f5l.md). Design: [ADR 0008](../../docs/adr/0008-res-scoring-profiles.md).
+
+1. Both profiles share one calculation and keep separate rules and calculation versions. The default group-score mode is `Normalized`, rounded to 0 decimal places.
+2. A profile has both a target time (360 s for F3L, 390 s for F5L) and a working time (540 s). The target time must not exceed the working time. A submitted time must be below the working time.
+3. The score is `points per second * counted time`, where a time over the target counts as `2 * target time - time`, never below zero. A time over the target is never a zero condition by itself.
+4. A late landing, up to 30 seconds after the working time, keeps the flight points and removes the landing bonus. There is no fixed penalty.
+5. An out-of-bounds landing, or a landing more than 30 seconds after the working time, produces zero. F5L adds an invalid launch limiter. These are mutually exclusive reason flags, and all are droppable.
+6. Out of bounds means outside the landing zone set by the director, not the 75 meters of the initial profiles.
+7. F5L records no launch height and no motor restart.
+
 ## Validation and authority
 
 1. The service must validate field types, ranges, precision, required fields, mutually exclusive statuses, dependent fields, contest configuration, and profile-specific formulas before accepting a score.
@@ -102,8 +114,9 @@ The service must calculate scores in the following logical order. Each stage mus
 2. F5J tests must cover both sides of the reference altitude, motor-restart droppable and non-droppable behavior, missing altitude, late landing, and a height penalty that would otherwise make the raw score negative.
 3. ALES and Thermal tests must cover target-time over-flight, the one-minute over-flight boundary, `Time` versus `Normalized` group scoring, and landing-bonus ordering.
 4. F3J tests must cover working-time limits, fractional seconds, late landing without a landing bonus, and the fixed late-landing penalty.
-5. Golden calculation fixtures must record raw inputs, profile and configuration versions, intermediate values where needed for audit, and final values. The service and any offline calculation library must pass the same fixtures.
-6. Property-based or equivalent invariant tests should verify that scores never become negative where the profile forbids it, normalization never divides by zero, rejected inputs do not mutate official data, and recalculation is deterministic.
+5. F3L and F5L tests must cover the target and working time boundaries, a time more than one minute over the target that still scores, late landing, each zero condition, the dropped round boundary (4 and 5 rounds for F3L, 5 and 6 for F5L), and the worked examples in their rules documents.
+6. Golden calculation fixtures must record raw inputs, profile and configuration versions, intermediate values where needed for audit, and final values. The service and any offline calculation library must pass the same fixtures.
+7. Property-based or equivalent invariant tests should verify that scores never become negative where the profile forbids it, normalization never divides by zero, rejected inputs do not mutate official data, and recalculation is deterministic.
 
 ## Implementation & Tests
 

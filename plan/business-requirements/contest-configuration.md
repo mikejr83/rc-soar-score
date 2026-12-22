@@ -23,7 +23,7 @@ Initial supported disciplines:
 - F5J
 - Thermal Duration
 
-F3L has a placeholder document but is not initially implementable until its scoring rules are defined. The following disciplines are to be considered during design but will not be immediately implemented:
+F3L and F5L have defined scoring rules ([f3l.md](disciplines/f3l.md), [f5l.md](disciplines/f5l.md)) and are planned but not implemented. Selecting either one also sets the default dropped round: after round 5 for F3L and after round 6 for F5L. The following disciplines are to be considered during design but will not be immediately implemented:
 
 - F3B
 - F3K
