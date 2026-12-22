@@ -7,6 +7,19 @@ abstract final class SyncProtocol {
   /// The oldest protocol version this build still accepts.
   static const int minProtocolVersion = 1;
 
+  /// The oldest database schema version a client may report and still sync.
+  ///
+  /// The service accepts every schema from here up to its own, so a schema
+  /// bump that changes no synced payload (a local-only column, an index) locks
+  /// nobody out. Raise this, together with a release note, only when a release
+  /// changes what is synced in a way an older client cannot read or write:
+  /// new required fields, entity types or enum values it would reject, or a
+  /// changed rule it relies on. `sync_payload_contract_test.dart` fails when
+  /// the synced payloads change without this being looked at. Schema 6 added
+  /// review requests; 7 changed no synced payload, so 6 is the floor. See
+  /// docs/releasing.md.
+  static const int minSchemaVersion = 6;
+
   /// The change count of one page of a pulled stream, unless the service
   /// lowers it.
   static const int defaultPageSize = 500;

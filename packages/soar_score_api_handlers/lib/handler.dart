@@ -121,7 +121,7 @@ Handler buildApiHandler({
   Handler? supportHandler,
   Handler? sesFeedbackHandler,
 }) {
-  final syncVersions = SyncVersions.exactly(
+  final syncVersions = SyncVersions.supported(
     schemaRevision ?? 1,
     minClientVersion: minClientVersion,
     latestClientVersion: latestClientVersion,

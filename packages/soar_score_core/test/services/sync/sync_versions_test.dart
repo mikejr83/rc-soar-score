@@ -1,5 +1,6 @@
 import 'package:soar_score_core/errors/sync_refusal.dart';
 import 'package:soar_score_core/services/sync/sync_versions.dart';
+import 'package:soar_score_core/sync/sync_protocol.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -54,25 +55,42 @@ void main() {
     expect(one.minSchemaVersion, one.maxSchemaVersion);
   });
 
-  group('exactly (the production wiring)', () {
-    const service = SyncVersions.exactly(7);
+  group('supported (the production wiring)', () {
+    final service = SyncVersions.supported(8);
 
-    test('a schema below it is told to update with a 426', () {
+    test('the floor is the protocol contract minimum', () {
+      expect(service.minSchemaVersion, SyncProtocol.minSchemaVersion);
+      expect(service.maxSchemaVersion, 8);
+    });
+
+    test('a schema below the floor is told to update with a 426', () {
       expect(
-        () => service.require(protocolVersion: 1, schemaVersion: 6),
+        () => service.require(
+          protocolVersion: 1,
+          schemaVersion: SyncProtocol.minSchemaVersion - 1,
+        ),
         refusal('schema_too_old', 426),
       );
     });
 
+    test('every schema from the floor to its own passes', () {
+      for (var schema = SyncProtocol.minSchemaVersion; schema <= 8; schema++) {
+        service.require(protocolVersion: 1, schemaVersion: schema);
+      }
+    });
+
     test('a schema above it is told to wait with a 409', () {
       expect(
-        () => service.require(protocolVersion: 1, schemaVersion: 8),
+        () => service.require(protocolVersion: 1, schemaVersion: 9),
         refusal('unsupported_protocol_version', 409),
       );
     });
 
-    test('its own schema passes', () {
-      service.require(protocolVersion: 1, schemaVersion: 7);
+    test('a database below the floor accepts its own schema only', () {
+      final young = SyncVersions.supported(1);
+
+      expect(young.minSchemaVersion, 1);
+      young.require(protocolVersion: 1, schemaVersion: 1);
     });
   });
 
