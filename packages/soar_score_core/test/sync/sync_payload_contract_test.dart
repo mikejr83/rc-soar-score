@@ -30,8 +30,10 @@ import 'package:test/test.dart';
 /// so raising the floor without looking at it fails too. See
 /// docs/releasing.md.
 void main() {
-  final core = Directory.current.path;
-  final api = '$core/../soar_score_api';
+  final coreDir = Directory.current.absolute;
+  final packagesDir = coreDir.parent;
+  final core = coreDir.path;
+  final api = '${packagesDir.path}${Platform.pathSeparator}soar_score_api';
   final fingerprintFile = File('$core/test/sync/sync_payload_contract.txt');
 
   /// The files that define synced payloads, as repository-relative paths.
@@ -57,15 +59,14 @@ void main() {
     return files;
   }
 
+  /// The repository-relative path with forward slashes, whatever the host
+  /// platform, so the committed fingerprint is the same everywhere.
+  String posix(String path) => path.replaceAll(r'\', '/');
+  final repoRoot = '${posix(packagesDir.parent.path)}/';
+
   String relative(File f) {
-    final path = Directory(f.parent.path).absolute.uri
-        .resolve(f.uri.pathSegments.last)
-        .toFilePath();
-    final root = Directory('$core/../..').absolute.uri.normalizePath().path;
-    return path.replaceFirst(
-      RegExp('^${RegExp.escape(File(root).path)}/?'),
-      '',
-    );
+    final path = posix(f.path);
+    return path.startsWith(repoRoot) ? path.substring(repoRoot.length) : path;
   }
 
   String normalized(String source) => source
