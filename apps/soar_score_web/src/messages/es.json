@@ -65,9 +65,9 @@
         "label": "Resultados",
         "value": "Públicos, ronda a ronda"
       },
-      "copy": {
-        "label": "Redacción",
-        "value": "Borrador, pendiente de revisión (#165)"
+      "scoring": {
+        "label": "Puntuación",
+        "value": "Introducida por piloto o ayudante"
       }
     }
   },

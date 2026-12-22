@@ -65,9 +65,9 @@
         "label": "Risultati",
         "value": "Pubblici, round per round"
       },
-      "copy": {
-        "label": "Testo",
-        "value": "Bozza, in attesa di revisione (#165)"
+      "scoring": {
+        "label": "Punteggio",
+        "value": "Inserito dal pilota o dall'assistente"
       }
     }
   },

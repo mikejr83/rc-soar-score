@@ -65,9 +65,9 @@
         "label": "Ergebnisse",
         "value": "Öffentlich, Runde für Runde"
       },
-      "copy": {
-        "label": "Text",
-        "value": "Entwurf, Freigabe ausstehend (#165)"
+      "scoring": {
+        "label": "Wertung",
+        "value": "Pilot oder Helfer eingetragen"
       }
     }
   },

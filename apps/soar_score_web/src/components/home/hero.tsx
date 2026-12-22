@@ -44,12 +44,12 @@ export async function Hero() {
               <dd>{t('facts.runsOn.value')}</dd>
             </div>
             <div>
-              <dt>{t('facts.results.label')}</dt>
-              <dd>{t('facts.results.value')}</dd>
+              <dt>{t('facts.scoring.label')}</dt>
+              <dd>{t('facts.scoring.value')}</dd>
             </div>
             <div>
-              <dt>{t('facts.copy.label')}</dt>
-              <dd>{t('facts.copy.value')}</dd>
+              <dt>{t('facts.results.label')}</dt>
+              <dd>{t('facts.results.value')}</dd>
             </div>
           </dl>
         </div>

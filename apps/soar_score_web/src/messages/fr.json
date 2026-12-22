@@ -65,9 +65,9 @@
         "label": "Résultats",
         "value": "Publics, manche après manche"
       },
-      "copy": {
-        "label": "Texte",
-        "value": "Brouillon, en attente de relecture (#165)"
+      "scoring": {
+        "label": "Notation",
+        "value": "Saisi par le pilote ou l'assistant"
       }
     }
   },
