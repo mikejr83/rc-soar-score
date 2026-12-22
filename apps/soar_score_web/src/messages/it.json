@@ -1324,6 +1324,15 @@
         "label": "Discipline del contest",
         "text": "RC Soar Score calcola F5J, F3J, ALES e Durata termica. I campi del pannello di inserimento seguono la disciplina della gara; per esempio l'altezza di lancio viene richiesta solo in F5J. La documentazione seguente usa F5J come esempio e vale per le altre discipline con i campi richiesti dalle loro regole. F3B, F3K e F3L non sono ancora disponibili."
       },
+      "byDiscipline": {
+        "title": "Campi per disciplina",
+        "intro": "Il pannello di inserimento mostra solo i campi che la disciplina della gara calcola.",
+        "f5j": "F5J: tempo (sotto il tempo di lavoro), altezza di lancio, atterraggio e gli interruttori Atterraggio in ritardo, Riavvio del motore (quando la gara lo consente), Fuori limiti e Nessuna altitudine registrata.",
+        "f3j": "F3J: tempo (al decimo di secondo di default, mai oltre il tempo di lavoro) e atterraggio. Un atterraggio in ritardo non dà bonus di atterraggio e una penalità fissa di 30 punti. Non c'è altezza di lancio. Fuori limiti vale zero.",
+        "ales": "ALES: tempo rispetto al tempo target e atterraggio. Un volo oltre il target perde un punto per ogni secondo in più. Riavvio del motore, Fuori limiti e Overshoot di oltre un minuto valgono zero. Non c'è altezza di lancio.",
+        "thermal": "Durata termica: tempo rispetto al tempo target e atterraggio (il nastro da 100 pollici, un punto per pollice). Un volo oltre il target perde un punto per ogni secondo in più. Fuori limiti e Overshoot di oltre un minuto valgono zero. Non ci sono altezza di lancio, atterraggio in ritardo né riavvio del motore.",
+        "outro": "In ALES e Durata termica, il pannello di inserimento suggerisce Overshoot quando un tempo supera il target di oltre un minuto. Le penalità di volo e cumulative funzionano allo stesso modo in ogni disciplina."
+      },
       "timeFlown": {
         "title": "Tempo di volo",
         "p": "Inserisci il tempo in minuti e secondi compatti: <strong>630</strong> significa 6:30 e <strong>630.4</strong> significa 6:30.4. Il campo mostra il tempo parse mentre digiti e rifiuta un valore impossibile, come un tempo uguale o superiore al tempo di lavoro."

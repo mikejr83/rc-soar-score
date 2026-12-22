@@ -68,6 +68,16 @@ export default async function ScoringPage() {
         {t('entering.callout.text')}
       </Callout>
 
+      <h3>{t('entering.byDiscipline.title')}</h3>
+      <p>{t('entering.byDiscipline.intro')}</p>
+      <ul>
+        <li>{t('entering.byDiscipline.f5j')}</li>
+        <li>{t('entering.byDiscipline.f3j')}</li>
+        <li>{t('entering.byDiscipline.ales')}</li>
+        <li>{t('entering.byDiscipline.thermal')}</li>
+      </ul>
+      <p>{t('entering.byDiscipline.outro')}</p>
+
       <h3>{t('entering.timeFlown.title')}</h3>
       <p>
         {t.rich('entering.timeFlown.p', {

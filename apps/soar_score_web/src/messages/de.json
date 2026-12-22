@@ -1324,6 +1324,15 @@
         "label": "Wettkampfdisziplinen",
         "text": "RC Soar Score wertet F5J, F3J, ALES und Thermikdauerflug. Die Felder im Eingabebereich richten sich nach der Disziplin des Wettkampfs; die Starthöhe wird zum Beispiel nur bei F5J abgefragt. Die folgende Dokumentation verwendet F5J als Beispiel und gilt für die anderen Disziplinen mit den Feldern, die deren Regeln verlangen. F3B, F3K und F3L sind noch nicht verfügbar."
       },
+      "byDiscipline": {
+        "title": "Felder je Disziplin",
+        "intro": "Der Eingabebereich zeigt nur die Felder, die die Disziplin des Wettkampfs wertet.",
+        "f5j": "F5J: Zeit (unter der Arbeitszeit), Starthöhe, Landung und die Schalter Verspätete Landung, Motorneustart (wenn der Wettkampf ihn erlaubt), Außerhalb der Grenzen und Keine Höhe aufgezeichnet.",
+        "f3j": "F3J: Zeit (standardmäßig auf Zehntelsekunden, nie über der Arbeitszeit) und Landung. Eine verspätete Landung gibt keinen Landebonus und eine feste Strafe von 30 Punkten. Es gibt keine Starthöhe. Außerhalb der Grenzen ergibt null Punkte.",
+        "ales": "ALES: Zeit gegen die Zielzeit und Landung. Ein Flug über der Zielzeit verliert für jede Sekunde darüber einen Punkt. Motorneustart, Außerhalb der Grenzen und Überflug von mehr als einer Minute ergeben null Punkte. Es gibt keine Starthöhe.",
+        "thermal": "Thermikdauerflug: Zeit gegen die Zielzeit und Landung (das 100-Zoll-Band, ein Punkt je Zoll). Ein Flug über der Zielzeit verliert für jede Sekunde darüber einen Punkt. Außerhalb der Grenzen und Überflug von mehr als einer Minute ergeben null Punkte. Es gibt weder Starthöhe noch verspätete Landung noch Motorneustart.",
+        "outro": "Bei ALES und Thermikdauerflug schlägt der Eingabebereich den Überflug vor, wenn eine Zeit mehr als eine Minute über der Zielzeit liegt. Flug- und kumulative Strafen funktionieren in jeder Disziplin gleich."
+      },
       "timeFlown": {
         "title": "Flugzeit",
         "p": "Gib die Zeit als kompakte Minuten und Sekunden ein: <strong>630</strong> bedeutet 6:30 und <strong>630.4</strong> bedeutet 6:30,4. Das Feld zeigt die geparste Zeit beim Tippen und lehnt unmögliche Werte ab, etwa eine Zeit, die der Arbeitszeit entspricht oder sie überschreitet."
