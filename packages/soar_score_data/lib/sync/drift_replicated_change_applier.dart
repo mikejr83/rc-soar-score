@@ -141,6 +141,80 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
       // change. Without revisions an identical payload (a replayed page) is
       // written again and must be told apart by what the rows hold.
       var changed = store.hasRevision && !refreshesSupersession;
+      if (change.entityType == 'MatrixAssignment' &&
+          !change.isDelete &&
+          json['assignment_type'] != 'Reflight' &&
+          json['lane'] != null &&
+          json['superseded_by_assignment_id'] == null) {
+        // The change already carries the service's answer, and a local live
+        // row holding the same (round, group, lane) — this installation's own
+        // pending move — would break the live-lane unique index when the
+        // change is upserted, so the local row yields: its companion score
+        // placeholder goes first (the assignment row is its foreign key), the
+        // row goes, and the source it superseded comes back live. An incoming
+        // re-flight never triggers the yield: re-flight rows leave the
+        // live-lane index out, and the service answers re-flight-involving
+        // collisions as rejects, so the pulled re-flight lands beside any
+        // local row instead of yielding it. When a yielded row's source comes
+        // back, any local live row that took the source lane in the meantime
+        // yields first — its own companion placeholder and its own dependent
+        // chain included — so the source restore cannot break the live-lane
+        // index. When a yielded row's source is itself an unwoundable
+        // `Moved` row — a link in this installation's own move chain that is
+        // still `Pending` or was settled by the push as a `Conflict` or
+        // `Rejected` — the intermediate is unwound instead of parked: the
+        // intermediate row and its companion placeholder go, and the chain's
+        // original predecessor comes back live (its supersession marker
+        // cleared) while accepted occupants of other lanes are untouched.
+        // The yielded row's mutations stay in the
+        // outbox; the push in the same sync lets the server settle them, as
+        // the PilotImportLink case above does.
+        // Known limitation: a placeholder the director already scored cannot
+        // be deleted without cascading those scores, so the collision fails
+        // as before; the participation-index variant (same pilot, different
+        // lane) is out of scope too. A move chain the push settles as a
+        // failure is reconciled when the outcome is recorded
+        // ([unwindFailedMoveChain], called by the sync store), since a
+        // refusal records nothing server-side and no pulled change would
+        // ever collide with it.
+        final round = json['scheduled_round_id'];
+        final group = json['group'];
+        final lane = json['lane'];
+        if (round is String && group is int && lane is int) {
+          final excludeSupersedes = supersedes is String;
+          final colliding = await _db
+              .customSelect(
+                portableSql(
+                  _db,
+                  'SELECT id FROM matrix_assignments '
+                  'WHERE scheduled_round_id = ? AND "group" = ? AND lane = ? '
+                  'AND superseded_by_assignment_id IS NULL '
+                  "AND assignment_type <> 'Reflight' "
+                  'AND id <> ?'
+                  '${excludeSupersedes ? ' AND id <> ?' : ''}',
+                ),
+                variables: [
+                  Variable<String>(round),
+                  Variable<int>(group),
+                  Variable<int>(lane),
+                  Variable<String>(change.entityId.value),
+                  if (supersedes is String) Variable<String>(supersedes),
+                ],
+              )
+              .get();
+          final yielded = <String>{};
+          for (final row in colliding) {
+            final id = core.Id.parse(row.read<String>('id'));
+            await _yieldCollidingAssignment(
+              id,
+              change.entityId,
+              supersedes,
+              yielded,
+            );
+            changed = true;
+          }
+        }
+      }
       if (change.entityType == 'MatrixAssignment' && supersedes is String) {
         // A move marks the old row first, so it leaves the unique index on
         // live assignments before the new row enters it.
@@ -178,6 +252,280 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
       await _reconcileCurrentAttempt(change.entityType, json);
       return changed;
     });
+  }
+
+  /// Reconciles a move chain after the push settled [failedId] — a
+  /// `MatrixAssignment` mutation of this installation — as a `Conflict` or
+  /// `Rejected`.
+  ///
+  /// A refusal records nothing on the service, so no pulled change ever
+  /// collides with the chain's last row. When [failedId] is a `Moved` row
+  /// that a later local move of the same pilot superseded, every move after
+  /// it depends on a move the service does not hold, so the whole chain from
+  /// [failedId] to its live head is removed (companion placeholders first) and
+  /// the predecessor of [failedId] comes back live, with whatever sits in its
+  /// lane unwound by the same recovery a pulled collision uses. The unwound
+  /// rows' own mutations stay in the outbox, as they do for a yield.
+  ///
+  /// A failed move with no later move is left alone unless the move it
+  /// replaced also failed (the operator moved again between syncs); then it is
+  /// the end of a dead chain and goes too. Otherwise it stays live for the
+  /// director to see and decide, as before. Nothing is removed when a later
+  /// link is accepted, a link below [failedId] is a move that is still
+  /// `Pending`, or a placeholder in the chain already holds a score.
+  /// Returns whether the chain was unwound.
+  Future<bool> unwindFailedMoveChain(core.Id failedId) =>
+      _db.transaction<bool>(() async {
+        Future<({String type, String? next})?> row(String id) async {
+          final rows = await _db
+              .customSelect(
+                portableSql(
+                  _db,
+                  'SELECT assignment_type, superseded_by_assignment_id '
+                  'FROM matrix_assignments WHERE id = ?',
+                ),
+                variables: [Variable<String>(id)],
+              )
+              .get();
+          if (rows.isEmpty) return null;
+          return (
+            type: rows.single.read<String>('assignment_type'),
+            next: rows.single.read<String?>('superseded_by_assignment_id'),
+          );
+        }
+
+        final first = await row(failedId.value);
+        if (first == null || first.type != 'Moved') return false;
+        if (first.next == null && !await _predecessorMoveFailed(failedId)) {
+          // A lone failed move stays live; a failed move made after its
+          // own predecessor failed is the end of a dead chain.
+          return false;
+        }
+        // Forward: every later link must be this installation's own move
+        // that is not accepted.
+        final chain = <String>[failedId.value];
+        var next = first.next;
+        while (next != null) {
+          final link = await row(next);
+          if (link == null ||
+              link.type != 'Moved' ||
+              chain.contains(next) ||
+              !await _isUnwindableLocalMove(next)) {
+            return false;
+          }
+          chain.add(next);
+          next = link.next;
+        }
+        // Backward: a move below the failed one that is still pending is a
+        // live request the service may yet accept; it is not this chain's to
+        // undo.
+        var below = failedId.value;
+        while (true) {
+          final sources = await _db
+              .customSelect(
+                portableSql(
+                  _db,
+                  'SELECT id, assignment_type FROM matrix_assignments '
+                  'WHERE superseded_by_assignment_id = ?',
+                ),
+                variables: [Variable<String>(below)],
+              )
+              .get();
+          if (sources.isEmpty) break;
+          final id = sources.first.read<String>('id');
+          if (sources.first.read<String>('assignment_type') != 'Moved' ||
+              !await _isUnwindableLocalMove(id)) {
+            break;
+          }
+          if (await _mutations.count(
+                "entity_type = 'MatrixAssignment' AND entity_id = ? "
+                "AND outcome = 'Pending'",
+                [Variable<String>(id)],
+              ) >
+              0) {
+            return false;
+          }
+          below = id;
+        }
+        final marks = List.filled(chain.length, '?').join(', ');
+        final scored = await _db
+            .customSelect(
+              portableSql(
+                _db,
+                'SELECT '
+                '(SELECT COUNT(*) FROM score_attempts a '
+                'JOIN score_placeholders p ON a.score_placeholder_id = p.id '
+                'WHERE p.assignment_id IN ($marks)) + '
+                '(SELECT COUNT(*) FROM official_scores o '
+                'JOIN score_placeholders p ON o.score_placeholder_id = p.id '
+                'WHERE p.assignment_id IN ($marks)) AS n',
+              ),
+              variables: [
+                for (final id in [...chain, ...chain]) Variable<String>(id),
+              ],
+            )
+            .getSingle();
+        if (scored.read<int>('n') > 0) return false;
+        final head = core.Id.parse(chain.last);
+        await _yieldCollidingAssignment(head, head, null, <String>{});
+        return true;
+      });
+
+  /// Yields [id], unwinds any unwoundable `Moved` sources it supersedes,
+  /// and restores the surviving predecessor.
+  Future<void> _yieldCollidingAssignment(
+    core.Id id,
+    core.Id incomingId,
+    Object? supersedes,
+    Set<String> yielded,
+  ) async {
+    if (!yielded.add(id.value)) return;
+    await _stores.of('ScorePlaceholder').removeWhereId('assignment_id', id);
+    await _stores.of('MatrixAssignment').remove(id);
+    final sources = await _db
+        .customSelect(
+          portableSql(
+            _db,
+            'SELECT id FROM matrix_assignments '
+            'WHERE superseded_by_assignment_id = ?',
+          ),
+          variables: [Variable<String>(id.value)],
+        )
+        .get();
+    for (final source in sources) {
+      final sourceId = source.read<String>('id');
+      final slot = await _db
+          .customSelect(
+            portableSql(
+              _db,
+              'SELECT scheduled_round_id, "group", lane, assignment_type '
+              'FROM matrix_assignments WHERE id = ?',
+            ),
+            variables: [Variable<String>(sourceId)],
+          )
+          .getSingle();
+      final round = slot.read<String?>('scheduled_round_id');
+      final group = slot.read<int?>('group');
+      final lane = slot.read<int?>('lane');
+      final sourceType = slot.read<String>('assignment_type');
+      if (sourceType == 'Moved' && await _isUnwindableLocalMove(sourceId)) {
+        // An unwoundable intermediate move — a link in this installation's
+        // own move chain, still `Pending` or settled as a failure — is
+        // unwound, not parked under an accepted occupant: the recursion
+        // removes the intermediate row and its companion placeholder and
+        // restores the chain's original predecessor live. Root rows
+        // (`Original`, `LateAdd`, `Reflight`) are what a chain restores and
+        // are never yielded, even if one carried a stale pending record.
+        await _yieldCollidingAssignment(
+          core.Id.parse(sourceId),
+          incomingId,
+          supersedes,
+          yielded,
+        );
+        continue;
+      }
+      if (round is String && group is int && lane is int) {
+        final occupants = await _db
+            .customSelect(
+              portableSql(
+                _db,
+                'SELECT id FROM matrix_assignments '
+                'WHERE scheduled_round_id = ? AND "group" = ? AND lane = ? '
+                'AND superseded_by_assignment_id IS NULL '
+                "AND assignment_type <> 'Reflight'",
+              ),
+              variables: [
+                Variable<String>(round),
+                Variable<int>(group),
+                Variable<int>(lane),
+              ],
+            )
+            .get();
+        for (final row in occupants) {
+          final occupantId = row.read<String>('id');
+          if (occupantId == id.value ||
+              occupantId == incomingId.value ||
+              yielded.contains(occupantId) ||
+              (supersedes is String && occupantId == supersedes)) {
+            continue;
+          }
+          if (await _isUnwindableLocalMove(occupantId)) {
+            await _yieldCollidingAssignment(
+              core.Id.parse(occupantId),
+              incomingId,
+              supersedes,
+              yielded,
+            );
+          } else {
+            // The occupant is server-confirmed (an `Accepted` record, or a
+            // replicated row with no local record) and must not be yielded:
+            // it holds the source's lane, so the source cannot be restored
+            // there. Redirecting the marker keeps the source out of the
+            // live-lane index and satisfies the deferred foreign key when
+            // `id` is removed; the blanket `clearSupersededMarkers(id)`
+            // below will not touch this source because its marker no longer
+            // names `id`.
+            await _db.customUpdate(
+              portableSql(
+                _db,
+                'UPDATE matrix_assignments '
+                'SET superseded_by_assignment_id = ? '
+                'WHERE id = ? AND superseded_by_assignment_id = ?',
+              ),
+              variables: [
+                Variable<String>(occupantId),
+                Variable<String>(sourceId),
+                Variable<String>(id.value),
+              ],
+              updates: {_db.matrixAssignments},
+            );
+          }
+        }
+      }
+    }
+    await clearSupersededMarkers(_db, id);
+  }
+
+  /// Whether the row [moveId] supersedes is a `Moved` row whose own move the
+  /// service refused (`Conflict` or `Rejected`): [moveId] was made on top of a
+  /// move the service does not hold.
+  Future<bool> _predecessorMoveFailed(core.Id moveId) async {
+    final sources = await _db
+        .customSelect(
+          portableSql(
+            _db,
+            'SELECT id FROM matrix_assignments '
+            "WHERE superseded_by_assignment_id = ? AND assignment_type = 'Moved'",
+          ),
+          variables: [Variable<String>(moveId.value)],
+        )
+        .get();
+    for (final source in sources) {
+      final failed = await _mutations.count(
+        "entity_type = 'MatrixAssignment' AND entity_id = ? "
+        "AND outcome IN ('Conflict', 'Rejected')",
+        [Variable<String>(source.read<String>('id'))],
+      );
+      if (failed > 0) return true;
+    }
+    return false;
+  }
+
+  /// Whether [assignmentId] is this installation's own move that recovery
+  /// may unwind: the outbox holds a `MatrixAssignment` mutation record for
+  /// it that is still `Pending` (not pushed yet) or was settled by the push
+  /// as a failure (`Conflict`/`Rejected`). The record is kept with its
+  /// settled outcome and settles exactly once. An accepted move — an
+  /// `Accepted` record, or a replicated row with no local record at all —
+  /// is never unwoundable, so this returns `false` for it; `Skipped` is
+  /// excluded because the engine never persists it.
+  Future<bool> _isUnwindableLocalMove(String assignmentId) async {
+    final unwindable = await _mutations.count(
+      "entity_type = 'MatrixAssignment' AND entity_id = ? "
+      "AND outcome IN ('Pending', 'Conflict', 'Rejected')",
+      [Variable<String>(assignmentId)],
+    );
+    return unwindable > 0;
   }
 
   /// A receipt: the service decided this installation's `promote_score`

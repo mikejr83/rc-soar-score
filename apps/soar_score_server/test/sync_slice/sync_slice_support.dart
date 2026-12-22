@@ -12,6 +12,7 @@
 library;
 
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:drift/drift.dart' show driftRuntimeOptions;
@@ -280,14 +281,18 @@ class SyncSliceServer {
   /// Another installation, connecting through the same bridge. [schemaVersion]
   /// is the schema the engine reports in its exchanges; it defaults to the
   /// installation database's own, and a test lowers it to stand in for an
-  /// installation from an older app build.
+  /// installation from an older app build. [databaseFile] backs the
+  /// installation with that SQLite file instead of memory, so
+  /// [SyncSliceInstallation.restart] can reopen it.
   Future<SyncSliceInstallation> openInstallation({
     String? label,
     int? schemaVersion,
+    File? databaseFile,
   }) => SyncSliceInstallation._connect(
     this,
     label: label,
     schemaVersion: schemaVersion,
+    databaseFile: databaseFile,
   );
 
   /// The number of rows in [table].
@@ -312,7 +317,8 @@ class SyncSliceInstallation {
     this.installationId,
     String label,
     int schemaVersion,
-  ) {
+    this._databaseFile,
+  ) : _label = label {
     syncStore = DriftSyncStore(database);
     applier = DriftReplicatedChangeApplier(
       database,
@@ -335,18 +341,23 @@ class SyncSliceInstallation {
     SyncSliceServer server, {
     String? label,
     int? schemaVersion,
+    core.Id? installationId,
+    File? databaseFile,
   }) async {
     final database = SoarScoreDatabase(
-      NativeDatabase.memory(),
+      databaseFile == null
+          ? NativeDatabase.memory()
+          : NativeDatabase(databaseFile),
       profile: DatabaseProfile.native,
     );
     await SystemDataSeeder(database).seed();
     return SyncSliceInstallation._(
       server,
       database,
-      core.Id.create(),
+      installationId ?? core.Id.create(),
       label ?? 'Slice laptop',
       schemaVersion ?? database.schemaVersion,
+      databaseFile,
     );
   }
 
@@ -358,6 +369,36 @@ class SyncSliceInstallation {
 
   /// The installation's id, sent with every exchange.
   final core.Id installationId;
+
+  final String _label;
+  final File? _databaseFile;
+
+  /// The database file this installation was opened from, when it is
+  /// file-backed.
+  File? get databaseFile => _databaseFile;
+
+  /// Restarts this installation the way an app relaunch does: this engine
+  /// and database close, and a fresh one opens over the same persisted file
+  /// and the same installation id. Use the returned installation from here
+  /// on; this one is closed. Only a file-backed installation (opened with
+  /// [SyncSliceServer.openInstallation]'s `databaseFile`) can restart — an
+  /// in-memory database keeps nothing to reopen.
+  Future<SyncSliceInstallation> restart() async {
+    final file = _databaseFile;
+    if (file == null) {
+      throw UnsupportedError(
+        'restart is available only for a file-backed installation',
+      );
+    }
+    await engine.dispose();
+    await database.close();
+    return _connect(
+      server,
+      label: _label,
+      installationId: installationId,
+      databaseFile: file,
+    );
+  }
 
   late final DriftSyncStore syncStore;
 
@@ -499,6 +540,41 @@ Future<List<core.Id>> firstRoundSlots(
     for (final assignment in matrix.assignments)
       if (assignment.scheduledRoundId == first.id) assignment.id,
   ];
+}
+
+/// A lane slot no live assignment of [contestId] holds: the first free
+/// (round, group, lane) across the current rounds. A round's lanes run 1 to
+/// the largest group the draw made, so a round whose groups are uneven leaves
+/// the smaller groups' top lanes free. Throws [StateError] when every lane is
+/// filled, so a scenario that needs a free lane to move into fails loudly
+/// instead of quietly drawing a contested slot.
+Future<({core.Id roundId, int group, int lane})> findFreeLaneSlot(
+  Repository repository,
+  core.Id contestId,
+) async {
+  final matrix = await MatrixService(repository).current(contestId);
+  for (final round in matrix.rounds) {
+    final inRound = [
+      for (final assignment in matrix.assignments)
+        if (assignment.scheduledRoundId == round.id) assignment,
+    ];
+    final groupSizes = <int, int>{};
+    for (final assignment in inRound) {
+      groupSizes.update(assignment.group, (n) => n + 1, ifAbsent: () => 1);
+    }
+    final capacity = groupSizes.values.fold<int>(1, max);
+    for (var group = 1; group <= round.groupCount; group++) {
+      for (var lane = 1; lane <= capacity; lane++) {
+        final taken = inRound.any(
+          (assignment) => assignment.group == group && assignment.lane == lane,
+        );
+        if (!taken) {
+          return (roundId: round.id, group: group, lane: lane);
+        }
+      }
+    }
+  }
+  throw StateError('contest $contestId has no free lane slot to move into');
 }
 
 /// Enters the official score of one slot as the director, with the F5J
