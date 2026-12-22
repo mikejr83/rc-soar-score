@@ -71,6 +71,17 @@ abstract final class SyncScopeGuard {
     },
   };
 
+  /// The director-owned rows each contest entity type refers to: JSON key to
+  /// the type of the row it names. These belong to the signed-in account, not
+  /// to the contest; only a role may also be a system row (no owner).
+  static const _directorReferences = <String, Map<String, String>>{
+    'ContestParticipation': {
+      'participant_profile_id': 'ParticipantProfile',
+      'role_id': 'Role',
+    },
+    'ContestModelLink': {'model_catalog_id': 'ModelCatalog'},
+  };
+
   static String scopeId(ExchangeContext ctx) =>
       ctx.scope.contestIdOrNull?.value ?? ctx.scope.ownerAccountIdOrNull!.value;
 
@@ -125,7 +136,8 @@ abstract final class SyncScopeGuard {
   }
 
   /// Why a row that [entityType] [entity] refers to (or [supersedes], the
-  /// assignment a move replaces) belongs to another contest, or null.
+  /// assignment a move replaces) belongs to another contest, or to another
+  /// account for a director-owned row, or null.
   ///
   /// A referenced row that is not stored is not this check's concern: the
   /// ordinary missing-reference rules apply. One that is stored must belong
@@ -139,8 +151,9 @@ abstract final class SyncScopeGuard {
   }) async {
     final contestId = ctx.scope.contestIdOrNull;
     if (contestId == null) return null;
-    final refs = {
+    final refs = <String, String>{
       ...?_references[entityType],
+      ...?_directorReferences[entityType],
       if (supersedes != null && entityType == 'MatrixAssignment')
         '__supersedes': 'MatrixAssignment',
     };
@@ -157,7 +170,19 @@ abstract final class SyncScopeGuard {
         );
       }
       final row = await tx.findEntity(ref.value, id);
-      if (row != null && row['contest_id'] != contestId.value) {
+      if (row == null) continue;
+      if (_directorReferences[entityType]?.containsKey(ref.key) ?? false) {
+        final owner = row['owner_account_id'];
+        final system = owner == null && ref.value == 'Role';
+        if (!system && owner != ctx.accountId.value) {
+          return (
+            SyncReasonCode.unauthorized,
+            'The ${ref.value} it refers to belongs to another account.',
+          );
+        }
+        continue;
+      }
+      if (row['contest_id'] != contestId.value) {
         return (
           SyncReasonCode.unauthorized,
           'The ${ref.value} it refers to belongs to another scope.',
