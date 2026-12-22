@@ -236,6 +236,7 @@ class _HomePageState extends State<HomePage> {
           contests: contests,
           selectedId: selected.id,
           highlight: wide,
+          inspectionIds: _inspection,
           onSelect: (contest) => setState(() {
             _selectedId = contest.id;
             _showDetail = true;

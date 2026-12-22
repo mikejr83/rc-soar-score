@@ -18,6 +18,7 @@ class ContestList extends StatefulWidget {
     required this.highlight,
     required this.onSelect,
     this.onOpen,
+    this.inspectionIds = const {},
     super.key,
   });
 
@@ -25,6 +26,10 @@ class ContestList extends StatefulWidget {
   final Id? selectedId;
   final bool highlight;
   final ValueChanged<Contest> onSelect;
+
+  /// The ids of the contests imported for inspection. Their rows carry a
+  /// compact badge beside the status, like the detail pane's label.
+  final Set<Id> inspectionIds;
 
   /// Opens a contest: a double-click or Enter on its row. Rows only select
   /// when this is null.
@@ -114,6 +119,7 @@ class _ContestListState extends State<ContestList> {
             itemCount: widget.contests.length,
             itemBuilder: (context, index) {
               final contest = widget.contests[index];
+              final inspection = widget.inspectionIds.contains(contest.id);
               final tile = ListTile(
                 key: ValueKey('contest-${contest.id.value}'),
                 shape: RoundedRectangleBorder(
@@ -124,7 +130,16 @@ class _ContestListState extends State<ContestList> {
                 leading: _DateBadge(contest.startDateTime.toLocal()),
                 title: Text(contest.name),
                 subtitle: Text(ContestList.contestDates(l10n, contest)),
-                trailing: ContestStatusChip(state: contest.lifecycleState),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ContestStatusChip(state: contest.lifecycleState),
+                    if (inspection) ...[
+                      const SizedBox(width: 8),
+                      _InspectionBadge(message: l10n.inspectionChipLabel),
+                    ],
+                  ],
+                ),
                 onTap: () => _tap(contest),
               );
               final open = widget.onOpen;
@@ -178,6 +193,37 @@ class _DateBadge extends StatelessWidget {
             ),
             Text('${date.day}', style: theme.textTheme.titleMedium),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The compact mark of an inspection copy in a [ContestList] row: the
+/// detail pane's cloud-off icon, with the label as its tooltip so the row
+/// stays narrow beside the status chip.
+class _InspectionBadge extends StatelessWidget {
+  const _InspectionBadge({required this.message});
+
+  /// The label's words, shown on hover and to a screen reader.
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Tooltip(
+      message: message,
+      child: Container(
+        key: const ValueKey('inspection-list-badge'),
+        padding: const EdgeInsets.all(6),
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surfaceContainer,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Icon(
+          Icons.cloud_off,
+          size: 16,
+          color: theme.colorScheme.onSurfaceVariant,
         ),
       ),
     );

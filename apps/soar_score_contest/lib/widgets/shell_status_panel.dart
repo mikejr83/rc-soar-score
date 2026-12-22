@@ -21,9 +21,15 @@ class ShellStatusPanel extends StatelessWidget {
     this.round,
     this.onOpenRound,
     this.trailing,
+    this.inspection = false,
   });
 
   final Contest contest;
+
+  /// Whether the contest is a local copy imported for inspection, which is
+  /// never synced. The panel then marks it with the label and a short notice,
+  /// as the contest detail pane does.
+  final bool inspection;
 
   /// The round being scored, when known; the panel shows no round entry when
   /// `null`.
@@ -101,6 +107,21 @@ class ShellStatusPanel extends StatelessWidget {
                   _roundValue(l10n, round),
                 ),
               ),
+            if (inspection) ...[
+              Chip(
+                key: const ValueKey('inspection-label'),
+                avatar: const Icon(Icons.cloud_off, size: 16),
+                label: Text(l10n.inspectionChipLabel),
+                visualDensity: VisualDensity.compact,
+              ),
+              Text(
+                l10n.inspectionNotice,
+                key: const ValueKey('inspection-notice'),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
             ?trailing,
           ],
         ),

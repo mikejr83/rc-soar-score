@@ -155,6 +155,40 @@ void main() {
       expect(opened, [item]);
     });
   });
+
+  group('an inspection copy', () {
+    Future<void> pump(WidgetTester tester, {bool inspection = false}) =>
+        tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: appLocalizationDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: ShellStatusPanel(
+                contest: _contest(),
+                inspection: inspection,
+              ),
+            ),
+          ),
+        );
+
+    testWidgets('is labelled and explained', (tester) async {
+      await pump(tester, inspection: true);
+
+      expect(find.text(l10n.inspectionChipLabel), findsOneWidget);
+      expect(find.text(l10n.inspectionNotice), findsOneWidget);
+      expect(find.byKey(const ValueKey('inspection-label')), findsOneWidget);
+      expect(find.byKey(const ValueKey('inspection-notice')), findsOneWidget);
+    });
+
+    testWidgets('an ordinary contest carries no label', (tester) async {
+      await pump(tester);
+
+      expect(find.text(l10n.inspectionChipLabel), findsNothing);
+      expect(find.text(l10n.inspectionNotice), findsNothing);
+      expect(find.byKey(const ValueKey('inspection-label')), findsNothing);
+      expect(find.byKey(const ValueKey('inspection-notice')), findsNothing);
+    });
+  });
 }
 
 ShellRoundItem _inProgress() {

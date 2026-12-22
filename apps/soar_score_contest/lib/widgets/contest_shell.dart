@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:logging/logging.dart';
+import 'package:soar_score_core/soar_score_core.dart';
 
 import '../l10n/app_localizations.dart';
 import '../router.dart';
+import '../services/exchange/contest_exchange.dart';
 import '../services/workspace/workspace_control_target.dart';
 import 'app_window_title.dart';
 import 'contest_name_loader.dart';
@@ -12,6 +15,8 @@ import 'shell_round_loader.dart';
 import 'shell_rail.dart';
 import 'shell_status_panel.dart';
 import 'workspace/workspace_focus_link.dart';
+
+final _logger = Logger('ContestShell');
 
 /// The persistent contest-administration shell (Material 3 rail-first
 /// layout):
@@ -42,6 +47,51 @@ class ContestShell extends StatefulWidget {
 class _ContestShellState extends State<ContestShell> {
   // Lets the status panel reach the workspace page when it is the page shown.
   final WorkspaceFocusLink _focusLink = WorkspaceFocusLink();
+
+  // The contests imported for inspection, so the status panel can mark them.
+  // Loaded for the contest scope on show; a failed or missing read leaves it
+  // empty, and no contest is marked.
+  Set<Id> _inspection = const {};
+  String? _inspectionFor;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _loadInspection(contestIdFor(widget.state.uri.path));
+  }
+
+  @override
+  void didUpdateWidget(ContestShell oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _loadInspection(contestIdFor(widget.state.uri.path));
+  }
+
+  /// Loads the inspection contests for the contest scope [contestId]. Reading
+  /// them is a courtesy: with no exchange, or a read that fails, no contest is
+  /// marked (the workspace still works). See `WorkspaceFactsLoader._reviews`.
+  void _loadInspection(String? contestId) {
+    if (contestId == _inspectionFor) return;
+    _inspectionFor = contestId;
+    _inspection = const {};
+    if (contestId == null) return;
+    final exchange = ContestExchange.current;
+    if (exchange == null) return;
+    _readInspection(exchange, contestId);
+  }
+
+  Future<void> _readInspection(
+    ContestExchange exchange,
+    String? contestId,
+  ) async {
+    try {
+      final ids = await exchange.inspectionContests();
+      if (mounted && _inspectionFor == contestId) {
+        setState(() => _inspection = ids);
+      }
+    } on Object catch (error) {
+      _logger.warning('Could not read the inspection contests', error);
+    }
+  }
 
   // On the workspace the panel focuses the control directly; from any other
   // contest page it opens the workspace on that control, and the workspace
@@ -93,6 +143,9 @@ class _ContestShellState extends State<ContestShell> {
                               builder: (context, round, refreshing) =>
                                   ShellStatusPanel(
                                     contest: contest,
+                                    inspection: _inspection.contains(
+                                      contest.id,
+                                    ),
                                     onOpen: (target) =>
                                         _openControl(contest.id.value, target),
                                     round: round,
