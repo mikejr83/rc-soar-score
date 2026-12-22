@@ -8,6 +8,7 @@ import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
+import '../support/fake_app_sync.dart';
 import '../support/matrix_test_support.dart' show drawnMatrix;
 import '../support/scoring_test_support.dart';
 
@@ -766,6 +767,42 @@ void main() {
 
       expect(find.text(_l10n.reviewNeedsHostedService), findsOneWidget);
       expect(_key('review-dialog'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'the native app decides on the hosted service, then syncs the result',
+    (tester) async {
+      final first = scoringAssignmentId(1, 1);
+      // The embedded server holds the local rows and has no reviews; the
+      // hosted one lists and decides them.
+      final embedded = ScoringServer(matrix: drawnMatrix())
+        ..seedScore(first, _current)
+        ..seedReviewOverScore(first);
+      final hosted = _server();
+      final sync = FakeAppSync()
+        ..onSyncNow = (_) => embedded.pullApprovedReview(first, _proposed);
+      await pumpScoringPage(
+        tester,
+        embedded,
+        hostedServer: hosted,
+        sync: sync,
+        round: 1,
+        group: 1,
+      );
+      await _openDialog(tester);
+
+      await tester.tap(_key('review-approve'));
+      await tester.pumpAndSettle();
+
+      expect(find.text(_l10n.reviewNeedsHostedService), findsNothing);
+      expect(_key('review-dialog'), findsNothing);
+      expect(hosted.reviewDecisions, hasLength(1));
+      // The decision reached the local rows: the chip is gone and the row
+      // shows the approved time.
+      expect(sync.synced, hasLength(1));
+      expect(_key('score-indicator-review-open-${first.value}'), findsNothing);
+      expect(find.text('10:00'), findsWidgets);
     },
   );
 

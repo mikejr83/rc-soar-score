@@ -28,6 +28,9 @@ class FakeAppSync implements AppSync {
   final refreshed = <SyncScopeKey>[];
   final synced = <SyncScopeKey>[];
 
+  /// Runs when [syncNow] is asked, like a pull that changes the local store.
+  FutureOr<void> Function(SyncScopeKey scope)? onSyncNow;
+
   /// What [refusedChanges] answers.
   List<RefusedChange> refused = const [];
 
@@ -64,7 +67,10 @@ class FakeAppSync implements AppSync {
   Future<void> refresh(SyncScopeKey scope) async => refreshed.add(scope);
 
   @override
-  Future<void> syncNow(SyncScopeKey scope) async => synced.add(scope);
+  Future<void> syncNow(SyncScopeKey scope) async {
+    synced.add(scope);
+    await onSyncNow?.call(scope);
+  }
 
   @override
   Future<List<RefusedChange>> refusedChanges(SyncScopeKey scope) async =>
