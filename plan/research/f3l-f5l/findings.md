@@ -105,6 +105,7 @@ Sizes are relative: S is a few files, M is a pull request of its own.
 | 4   | `F5L` is not a `DisciplineType`, and is not allowed by the database checks on `discipline_profiles.type` and `publication_projections.discipline_type` | `discipline_type.dart`, `enum_values.dart`                                          | M    |
 | 5   | No system profiles or RES-named landing tables. The system seed sequence (4) must rise or existing installations never receive them                    | `system_discipline_profiles.dart`, `system_landing_tables.dart`, `system_seed.dart` | S    |
 | 6   | The contest import accepts files by schema version and must accept version 7 files after the upgrade                                                   | `contest_importer.dart`                                                             | S    |
+| 6a  | Apps older than schema version 8 reject the `F5L` value, so the accepted schema floor must rise to 8. This is a breaking synchronization release       | `sync_protocol.dart`, `docs/releasing.md`                                           | S    |
 
 ### Apps
 
