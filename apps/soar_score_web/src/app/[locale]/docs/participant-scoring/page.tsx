@@ -33,6 +33,17 @@ export default function ParticipantScoringPage() {
         page tells them who is up now, who is up next, and who has just flown
         and still owes a score.
       </p>
+      <p>
+        Each discipline has its own quick reference for the fields on its form
+        and how the score is worked out:{' '}
+        <Link href="/docs/participant-scoring/disciplines/f5j">F5J</Link>,{' '}
+        <Link href="/docs/participant-scoring/disciplines/ales">ALES</Link>,{' '}
+        <Link href="/docs/participant-scoring/disciplines/f3j">F3J</Link> and{' '}
+        <Link href="/docs/participant-scoring/disciplines/td">
+          Thermal duration
+        </Link>
+        .
+      </p>
 
       <h2>Getting in</h2>
       <ol>
@@ -123,10 +134,10 @@ export default function ParticipantScoringPage() {
         <li>
           <strong>Enter the time flown</strong> as digits: type 942 for 9:42.
           The contest sets the precision; F5J by default times whole seconds. A
-          time past the working time is only accepted with{' '}
-          <strong>Late landing</strong> ticked — you landed after the horn but
-          within a minute of it. You keep the flight time; the landing bonus is
-          forfeited.
+          time at or past the working time is refused. If you landed after the
+          horn but within a minute of it, enter the largest time under the
+          working time and tick <strong>Late landing</strong>: you keep the
+          flight time and the landing bonus is forfeited.
         </li>
         <li>
           <strong>Enter the launch height</strong> in whole metres from your
