@@ -46,7 +46,7 @@ The following is data is requested to be entered for a score to be computed:
 - Out of bounds landing - An indicator that the pilot landed more than 75m from their landing marker.
 - Over-Flight of Greater Than One Minute - An indicator that the pilot's model had not landed after one minute had elapsed from the target time.
 
-The screen should allow the user to enter a time greater than a target time. Times greater than a minute past the target time should be met with an error and to select the "Over-Flight of Greater Than One Minute" selection.
+The screen should allow the user to enter a time greater than a target time. A time more than a minute past the target time is still accepted, because it may be the real time. The screen suggests selecting the "Over-Flight of Greater Than One Minute" indicator and offers to turn it on, but it does not block saving (decided 2026-12-22, #1246).
 
 The screen should disable and 0 all fields if the pilot selects an out of bounds landing.
 

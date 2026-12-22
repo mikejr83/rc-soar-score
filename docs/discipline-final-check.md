@@ -34,7 +34,7 @@ Checked against `plan/business-requirements/disciplines/`, using the engine test
 - ALES: the worked example (target 480 s: 1030, 1025, 1035 in Time mode; 975, 965, 1000 in Normalized mode) and the 602 s on a 600 s target gives 598 example are encoded in `ales_scoring_test.dart` and `recalculate_ales_contest_test.dart`.
 - F3J: the system landing tables equal the documented distance table (100 to 0.2 m, one point per further 0.2 m to 91 at 2 m, 90, 85, then 5 per metre to 30 at 15 m), and the late landing rule (no bonus, 30 point penalty) is in `f3j_scoring_test.dart`.
 - Thermal Duration: the 100 inch tape table, the over-target penalty and the zero statuses follow the document.
-- Mismatches filed: #1245 (a time equal to the F3J working time: decided it stays refused, rules document corrected) and #1246 (the spec asks for an error on a time over a minute past the target; the app shows a suggestion).
+- Mismatches filed: #1245 (a time equal to the F3J working time: decided it stays refused, rules document corrected) and #1246 (the spec asked for an error on a time over a minute past the target; decided to keep the app's suggestion and correct the rules documents).
 
 Thermal and F3J have no worked numeric example in their documents, so a real scored contest of each, compared by hand, is still worth doing.
 
