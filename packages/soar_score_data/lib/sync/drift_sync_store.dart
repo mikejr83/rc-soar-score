@@ -205,10 +205,19 @@ class DriftSyncStore implements core.SyncStore {
             outcome == core.MutationOutcome.conflict)) {
       // A failed move whose later moves can no longer be accepted must not
       // leave them live: reconcile the chain now, in the same transaction.
-      await DriftReplicatedChangeApplier(
-        _db,
-        EntityStores.forDatabase(_db),
-      ).unwindFailedMoveChain(current.entityId);
+      // Cleanup is best effort and runs in its own savepoint: a score that
+      // blocks removing a placeholder (a foreign key) undoes the cleanup
+      // alone, so the refusal is still recorded and the score is kept.
+      try {
+        await _db.transaction(
+          () => DriftReplicatedChangeApplier(
+            _db,
+            EntityStores.forDatabase(_db),
+          ).unwindFailedMoveChain(current.entityId),
+        );
+      } on Exception catch (_) {
+        // The chain stays as it was; the director sees the refusal.
+      }
     }
   });
 

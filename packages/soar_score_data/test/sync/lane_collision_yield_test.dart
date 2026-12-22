@@ -623,6 +623,53 @@ void _tests(Backend backend) {
     }
   });
 
+  test('a score on a dependent move blocks the cleanup but not the recorded '
+      'refusal', () async {
+    source = core.MatrixAssignment.fromJson({...source.toJson(), 'lane': 1});
+    final hop1 = await pendingMove(source, lane: 3);
+    final hop2 = await pendingMove(hop1.moved, lane: 4);
+    // B moves into the lane A's chain left, and the director scores it.
+    final d = core.MatrixAssignment.fromJson({
+      ...exampleRows('matrix_assignment')[2],
+      'lane': 2,
+    });
+    await inst.stores.of('MatrixAssignment').upsertJson(d.toJson());
+    final b = await pendingMove(d, lane: 1);
+    final attemptId = core.Id.create();
+    await inst.stores.of('ScoreAttempt').upsertJson({
+      ...exampleRows('score_attempt').first,
+      'id': attemptId.value,
+      'client_mutation_id': 'scored-dependent-move',
+      'score_placeholder_id': b.placeholderId.value,
+    });
+
+    await settleOutcome(
+      hop1.moved.id,
+      outcome: core.MutationOutcome.conflict,
+      reasonCode: 'unique_violation',
+    );
+    await settleOutcome(
+      hop2.moved.id,
+      outcome: core.MutationOutcome.rejected,
+      reasonCode: 'invalid_payload',
+    );
+
+    // Both refusals are recorded and B's score survives; the chain is left
+    // as it was.
+    final records = (await inst.stores.of('MutationRecord').all())
+        .cast<core.MutationRecord>();
+    Iterable<core.MutationOutcome> outcomes(core.Id id) => [
+      for (final r in records)
+        if (r.entityType == 'MatrixAssignment' && r.entityId == id) r.outcome,
+    ];
+    expect(outcomes(hop1.moved.id), [core.MutationOutcome.conflict]);
+    expect(outcomes(hop2.moved.id), [core.MutationOutcome.rejected]);
+    expect(await inst.stores.of('ScoreAttempt').findJson(attemptId), isNotNull);
+    expect(await storedAssignment(b.moved.id), isNotNull);
+    expect(await placeholderFor(b.moved.id), isTrue);
+    expect(await storedAssignment(hop2.moved.id), isNotNull);
+  });
+
   test('a single failed move with no later move stays live', () async {
     source = core.MatrixAssignment.fromJson({...source.toJson(), 'lane': 1});
     final hop = await pendingMove(source, lane: 3);
