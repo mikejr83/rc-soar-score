@@ -128,8 +128,14 @@ class _ContestScoringPageState extends State<ContestScoringPage> {
     unawaited(_submissions!.load());
     // The open score review requests the director decides (#1173). Its own
     // controller too: a failed read leaves the rows as they are.
-    _reviews = DirectorReviewController(client: client, contestId: id)
-      ..addListener(_changed);
+    // Decisions are made on the hosted service, which the embedded native
+    // server refuses (409 backend_only), so reads and decisions go through
+    // the publication client: the remote client on native, the one client
+    // on web.
+    _reviews = DirectorReviewController(
+      client: publicationClientOf(context) ?? client,
+      contestId: id,
+    )..addListener(_changed);
     unawaited(_reviews!.load());
     widget.guard?.attach(
       _confirmLeave,

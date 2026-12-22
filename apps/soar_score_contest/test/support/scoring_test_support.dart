@@ -1543,6 +1543,10 @@ Future<void> pumpScoringPage(
 
   /// Observers on the router's navigator, to count route pops.
   List<NavigatorObserver> observers = const [],
+
+  /// The hosted service, when the app has one apart from [server] (native:
+  /// the embedded server is [server]); publication-style calls go there.
+  ScoringServer? hostedServer,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -1621,7 +1625,7 @@ Future<void> pumpScoringPage(
     ],
   );
   addTearDown(router.dispose);
-  final app = ApiClientInherited(
+  final local = ApiClientInherited(
     client: ApiClient(
       baseUrl: Uri.parse('http://localhost'),
       httpClient: MockClient(server.handle),
@@ -1637,6 +1641,15 @@ Future<void> pumpScoringPage(
       supportedLocales: AppLocalizations.supportedLocales,
     ),
   );
+  final app = hostedServer == null
+      ? local
+      : PublicationClientInherited(
+          client: ApiClient(
+            baseUrl: Uri.parse('http://hosted.localhost'),
+            httpClient: MockClient(hostedServer.handle),
+          ),
+          child: local,
+        );
   await tester.pumpWidget(
     sync == null ? app : AppSyncInherited(sync: sync, child: app),
   );

@@ -769,6 +769,33 @@ void main() {
     },
   );
 
+  testWidgets(
+    'the native app reads and decides reviews on the hosted service',
+    (tester) async {
+      // The embedded server refuses decisions; the hosted one answers them.
+      final embedded = _server()
+        ..reviewDecisionStatus = 409
+        ..reviewDecisionCode = 'backend_only';
+      final hosted = _server();
+      await pumpScoringPage(
+        tester,
+        embedded,
+        hostedServer: hosted,
+        round: 1,
+        group: 1,
+      );
+      await _openDialog(tester);
+
+      await tester.tap(_key('review-approve'));
+      await tester.pumpAndSettle();
+
+      expect(find.text(_l10n.reviewNeedsHostedService), findsNothing);
+      expect(_key('review-dialog'), findsNothing);
+      expect(hosted.reviewDecisions, hasLength(1));
+      expect(embedded.reviewDecisions, isEmpty);
+    },
+  );
+
   testWidgets('a helper request says so', (tester) async {
     final server = _server(review: _review(1, requestedBy: 'helper'));
     await pumpScoringPage(tester, server, round: 1, group: 1);
