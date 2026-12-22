@@ -135,8 +135,8 @@ export default function ParticipantScoringPage() {
           <strong>Enter the time flown</strong> as digits: type 942 for 9:42.
           The contest sets the precision; F5J by default times whole seconds. A
           time at or past the working time is refused. If you landed after the
-          horn but within a minute of it, enter the largest time under the
-          working time and tick <strong>Late landing</strong>: you keep the
+          horn but within a minute of it, enter the time your timer recorded,
+          subject to the configured maximum, and tick <strong>Late landing</strong>: you keep the
           flight time and the landing bonus is forfeited.
         </li>
         <li>
@@ -286,7 +286,7 @@ export default function ParticipantScoringPage() {
         reach the server the score is not lost: the page says{' '}
         <strong>Not sent yet</strong>, keeps it on your phone, and sends it
         again when the connection is back — or tap{' '}
-        <strong>Try again now</strong>. Review requests behave the same way.
+        <strong>Try again now</strong>. Review requests are not kept on your phone: they retry only while the page stays open, and closing or refreshing while offline loses an unsent request.
       </p>
       <p>
         If the app says your session has ended — it expired, or the director
