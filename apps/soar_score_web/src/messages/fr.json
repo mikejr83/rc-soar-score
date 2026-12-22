@@ -1324,6 +1324,15 @@
         "label": "Disciplines du concours",
         "text": "RC Soar Score note F5J, F3J, ALES et Durée thermique. Les champs du panneau de saisie suivent la discipline du concours ; par exemple, la hauteur de lancement n'est demandée qu'en F5J. La documentation suivante prend F5J comme exemple et s'applique aux autres disciplines avec les champs que leurs règles demandent. F3B, F3K et F3L ne sont pas encore disponibles."
       },
+      "byDiscipline": {
+        "title": "Champs par discipline",
+        "intro": "Le panneau de saisie n'affiche que les champs que la discipline du concours note.",
+        "f5j": "F5J : temps (sous le temps de travail), hauteur de lancement, atterrissage et les interrupteurs Atterrissage tardif, Redémarrage du moteur (quand le concours l'autorise), Hors limites et Aucune altitude enregistrée.",
+        "f3j": "F3J : temps (au dixième de seconde par défaut, jamais au-dessus du temps de travail) et atterrissage. Un atterrissage tardif ne donne aucun bonus d'atterrissage et une pénalité fixe de 30 points. Il n'y a pas de hauteur de lancement. Hors limites vaut zéro.",
+        "ales": "ALES : temps par rapport au temps cible et atterrissage. Un vol au-delà de la cible perd un point par seconde de dépassement. Redémarrage du moteur, Hors limites et Survol de plus d'une minute valent zéro. Il n'y a pas de hauteur de lancement.",
+        "thermal": "Durée thermique : temps par rapport au temps cible et atterrissage (le ruban de 100 pouces, un point par pouce). Un vol au-delà de la cible perd un point par seconde de dépassement. Hors limites et Survol de plus d'une minute valent zéro. Il n'y a ni hauteur de lancement, ni atterrissage tardif, ni redémarrage du moteur.",
+        "outro": "En ALES et Durée thermique, le panneau de saisie suggère Survol quand un temps dépasse la cible de plus d'une minute. Les pénalités de vol et cumulées fonctionnent de la même façon dans chaque discipline."
+      },
       "timeFlown": {
         "title": "Temps de vol",
         "p": "Saisissez le temps en minutes et secondes compactes : <strong>630</strong> signifie 6:30 et <strong>630.4</strong> signifie 6:30.4. Le champ affiche le temps interprété pendant la saisie et rejette une valeur impossible, comme un temps égal ou supérieur au temps de travail."

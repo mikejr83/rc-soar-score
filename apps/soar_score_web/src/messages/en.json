@@ -1324,6 +1324,15 @@
         "label": "Contest Disciplines",
         "text": "RC Soar Score scores F5J, F3J, ALES and Thermal Duration. The fields in the entry band follow the contest's discipline, for example launch height is only asked for in F5J. The following documentation uses F5J as its example and applies to the other disciplines with the fields their rules call for. F3B, F3K and F3L are not available yet."
       },
+      "byDiscipline": {
+        "title": "Fields by discipline",
+        "intro": "The entry band shows only the fields the contest's discipline scores.",
+        "f5j": "F5J: time (below the working time), launch height, landing, and the toggles Late landing, Motor restart (when the contest allows it), Out of bounds and No altitude recorded.",
+        "f3j": "F3J: time (to a tenth of a second by default, never over the working time) and landing. Late landing gives no landing bonus and a fixed 30 point penalty. There is no launch height. Out of bounds scores zero.",
+        "ales": "ALES: time against the target time and landing. A flight over the target loses a point for every second over. Motor restart, Out of bounds and Over-flight of more than one minute score zero. There is no launch height.",
+        "thermal": "Thermal Duration: time against the target time and landing (the 100 inch tape, one point per inch). A flight over the target loses a point for every second over. Out of bounds and Over-flight of more than one minute score zero. There is no launch height, late landing or motor restart.",
+        "outro": "For ALES and Thermal Duration, the entry band suggests Over-flight when a time is more than a minute past the target. Flight and cumulative penalties work the same in every discipline."
+      },
       "timeFlown": {
         "title": "Time flown",
         "p": "Enter the time as compact minutes and seconds: <strong>630</strong> means 6:30 and <strong>630.4</strong> means 6:30.4. The field shows the parsed time as you type and rejects an impossible value, such as a time at or over the working time."

@@ -27,8 +27,27 @@ Slice tests are in `apps/soar_score_server/test/api_slice/` and run on SQLite an
 - A submitted attempt reads as preliminary and never as official until it is accepted; public standings equal the director's standings pilot for pilot.
 - A profile with no scoring support (F3B, F3K, F3L) is listed in the New Contest wizard as "Not supported yet" and cannot be selected, so no apparently working scoring path exists for it.
 
+## Compared with the rules documents (2026-12-22)
+
+Checked against `plan/business-requirements/disciplines/`, using the engine tests and seeded data (no real scored contest was available):
+
+- ALES: the worked example (target 480 s: 1030, 1025, 1035 in Time mode; 975, 965, 1000 in Normalized mode) and the 602 s on a 600 s target gives 598 example are encoded in `ales_scoring_test.dart` and `recalculate_ales_contest_test.dart`.
+- F3J: the system landing tables equal the documented distance table (100 to 0.2 m, one point per further 0.2 m to 91 at 2 m, 90, 85, then 5 per metre to 30 at 15 m), and the late landing rule (no bonus, 30 point penalty) is in `f3j_scoring_test.dart`.
+- Thermal Duration: the 100 inch tape table, the over-target penalty and the zero statuses follow the document.
+- Mismatches filed: #1245 (a time equal to the F3J working time is rejected by the contest app) and #1246 (the spec asks for an error on a time over a minute past the target; the app shows a suggestion).
+
+Thermal and F3J have no worked numeric example in their documents, so a real scored contest of each, compared by hand, is still worth doing.
+
+## Hosted checks (needs a person with network access)
+
+Cloud sessions cannot reach `api.rcsoarscore.com`, so run these once after the release deploy:
+
+1. In the contest app, create an F3J, an ALES and a Thermal Duration contest from the wizard, draw one round and enter three flights each (include an over-flight in ALES and a late landing in F3J). Mark them official.
+2. Publish each contest and open its public link on `rcsoarscore.com`. Check the discipline name, the score parts and that the standings match the contest app.
+3. Invite a pilot to each contest, open the link on `score.rcsoarscore.com`, submit a flight and check it reads as preliminary until the director accepts it.
+4. Open the F5J demo contest and repeat steps 2 and 3 to confirm F5J still works.
+
 ## Left for a person
 
 - Compare a real scored contest of each discipline with the numbers in the discipline fixtures when a pilot reports a mismatch; record any rule or display difference as its own issue.
-- Hosted checks (deployed server, real sign-in, QR scan) cannot run in cloud sessions: see `docs/deploying.md`.
-- Deeper per-discipline quick references for the public help are tracked in #165. Until then the help documents F5J in full and says how the other disciplines differ.
+- Deeper per-discipline quick references for the public help are tracked in #165. Until then the help documents F5J in full and lists the fields of each discipline under Scoring, Entering a score, Fields by discipline.

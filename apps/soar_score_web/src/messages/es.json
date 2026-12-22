@@ -1324,6 +1324,15 @@
         "label": "Disciplinas de la competición",
         "text": "RC Soar Score puntúa F5J, F3J, ALES y Duración térmica. Los campos del panel de entrada siguen la disciplina de la competición; por ejemplo, la altura de lanzamiento solo se pide en F5J. La documentación siguiente usa F5J como ejemplo y vale para las demás disciplinas con los campos que piden sus reglas. F3B, F3K y F3L todavía no están disponibles."
       },
+      "byDiscipline": {
+        "title": "Campos por disciplina",
+        "intro": "El panel de entrada muestra solo los campos que puntúa la disciplina de la competición.",
+        "f5j": "F5J: tiempo (por debajo del tiempo de trabajo), altura de lanzamiento, aterrizaje y los interruptores Aterrizaje tardío, Reinicio del motor (cuando la competición lo permite), Fuera de límites y Sin altitud registrada.",
+        "f3j": "F3J: tiempo (a décimas de segundo por defecto, nunca por encima del tiempo de trabajo) y aterrizaje. Un aterrizaje tardío no da bonificación de aterrizaje y supone una penalización fija de 30 puntos. No hay altura de lanzamiento. Fuera de límites puntúa cero.",
+        "ales": "ALES: tiempo frente al tiempo objetivo y aterrizaje. Un vuelo que pasa del objetivo pierde un punto por cada segundo de más. Reinicio del motor, Fuera de límites y Sobrevuelo de más de un minuto puntúan cero. No hay altura de lanzamiento.",
+        "thermal": "Duración térmica: tiempo frente al tiempo objetivo y aterrizaje (la cinta de 100 pulgadas, un punto por pulgada). Un vuelo que pasa del objetivo pierde un punto por cada segundo de más. Fuera de límites y Sobrevuelo de más de un minuto puntúan cero. No hay altura de lanzamiento, aterrizaje tardío ni reinicio del motor.",
+        "outro": "En ALES y Duración térmica, el panel de entrada sugiere Sobrevuelo cuando un tiempo pasa más de un minuto del objetivo. Las penalizaciones de vuelo y acumuladas funcionan igual en todas las disciplinas."
+      },
       "timeFlown": {
         "title": "Tiempo volado",
         "p": "Introduce el tiempo como minutos y segundos compactos: <strong>630</strong> significa 6:30 y <strong>630.4</strong> significa 6:30.4. El campo muestra el tiempo analizado mientras escribes y rechaza un valor imposible, como un tiempo igual o superior al tiempo de trabajo."
