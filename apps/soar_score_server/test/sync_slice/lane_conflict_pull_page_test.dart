@@ -71,15 +71,9 @@ void main() {
         coreOptions: const {'lane_mode': 'Random'},
       );
       final scope = core.ContestScopeKey(contestId);
-      expect(
-        await office.sync(core.DirectorScopeKey(server.director)),
-        isNull,
-      );
+      expect(await office.sync(core.DirectorScopeKey(server.director)), isNull);
       expect(await office.sync(scope), isNull);
-      expect(
-        await laptop.sync(core.DirectorScopeKey(server.director)),
-        isNull,
-      );
+      expect(await laptop.sync(core.DirectorScopeKey(server.director)), isNull);
       expect(await laptop.sync(scope), isNull);
 
       final slots = await freeLaneSlots(office.repository, contestId, need);
@@ -149,103 +143,104 @@ void main() {
       expect(await liveAssignmentIds(laptop.stores, contestId), serviceLive);
     }
 
-    test(
-      'a collision at the first change of a multi-move page still applies '
-      'the whole page',
-      () async {
-        final d = await drawnContestWithFreeSlots(3);
-        final used = <core.Id>{};
-        final officeMoves = <
-          ({({core.Id roundId, int group, int lane}) slot, core.Id source})
-        >[];
-        for (final slot in d.slots) {
-          officeMoves.add((slot: slot, source: pilotForSlot(d.drawn, slot, used).id));
-        }
+    test('a collision at the first change of a multi-move page still applies '
+        'the whole page', () async {
+      final d = await drawnContestWithFreeSlots(3);
+      final used = <core.Id>{};
+      final officeMoves =
+          <({({core.Id roundId, int group, int lane}) slot, core.Id source})>[];
+      for (final slot in d.slots) {
+        officeMoves.add((
+          slot: slot,
+          source: pilotForSlot(d.drawn, slot, used).id,
+        ));
+      }
 
-        for (var i = 0; i < officeMoves.length; i++) {
-          final m = officeMoves[i];
-          await moveInto(
-            office,
-            d.contestId,
-            m.source,
-            m.slot,
-            'The office moves a pilot into a free lane.',
-            'move-office-$i',
-          );
-        }
-        expect(await office.sync(d.scope), isNull);
-
-        await laptopTakesOver(d.contestId);
-
-        // The laptop moves into the FIRST free slot — the slot the office's
-        // first move took — so the collision lands on the first assignment of
-        // the page.
-        final firstSlot = d.slots.first;
-        final laptopSource = pilotForSlot(d.drawn, firstSlot, used);
-        final moveLaptop = await moveInto(
-          laptop,
+      for (var i = 0; i < officeMoves.length; i++) {
+        final m = officeMoves[i];
+        await moveInto(
+          office,
           d.contestId,
+          m.source,
+          m.slot,
+          'The office moves a pilot into a free lane.',
+          'move-office-$i',
+        );
+      }
+      expect(await office.sync(d.scope), isNull);
+
+      await laptopTakesOver(d.contestId);
+
+      // The laptop moves into the FIRST free slot — the slot the office's
+      // first move took — so the collision lands on the first assignment of
+      // the page.
+      final firstSlot = d.slots.first;
+      final laptopSource = pilotForSlot(d.drawn, firstSlot, used);
+      final moveLaptop = await moveInto(
+        laptop,
+        d.contestId,
+        laptopSource.id,
+        firstSlot,
+        'The laptop moves a pilot into the first free lane.',
+        'move-laptop-1',
+      );
+      expect(await laptop.pendingCount(d.scope), 2);
+
+      final cursorBefore = await laptop.syncStore.readCursor(d.scope);
+
+      // The defect moment. The laptop's single sync pulls the whole page of
+      // three office moves; the first collides with the laptop's pending
+      // move. On the unfixed applier the violation escapes here and aborts
+      // the page; the yield removes the laptop's colliding row instead.
+      expect(await laptop.sync(d.scope), isNull);
+
+      // Every office move of the page applied, including the two that come
+      // after the colliding one.
+      final laptopLive = await liveAssignments(laptop.stores, d.contestId);
+      for (final m in officeMoves) {
+        expect(
+          laptopLive.values.any(
+            (a) =>
+                a.group == m.slot.group &&
+                a.lane == m.slot.lane &&
+                a.scheduledRoundId == m.slot.roundId,
+          ),
+          isTrue,
+          reason:
+              'the office move into group ${m.slot.group} '
+              'lane ${m.slot.lane} must apply despite the collision '
+              'elsewhere on the page',
+        );
+      }
+
+      // The cursor advanced once, past the whole page.
+      final cursorAfter = await laptop.syncStore.readCursor(d.scope);
+      expect(cursorAfter, greaterThan(cursorBefore));
+
+      // The laptop's competing move lost the lane: its row yielded and the
+      // push settled it as a conflict, its placeholder as a rejection.
+      expect(
+        await outboxOutcome(laptop, 'MatrixAssignment', moveLaptop),
+        'Conflict',
+      );
+      expect(await placeholderOutcomes(laptop), ['Rejected']);
+      expect(await laptop.pendingCount(d.scope), 0);
+      expect(
+        await storedAssignment(laptop, moveLaptop),
+        isNull,
+        reason: 'the laptop yielded row must be gone',
+      );
+      expect(
+        (await storedAssignment(
+          laptop,
           laptopSource.id,
-          firstSlot,
-          'The laptop moves a pilot into the first free lane.',
-          'move-laptop-1',
-        );
-        expect(await laptop.pendingCount(d.scope), 2);
+        ))!.supersededByAssignmentId,
+        isNull,
+        reason: 'the yielded move source must be un-superseded',
+      );
 
-        final cursorBefore = await laptop.syncStore.readCursor(d.scope);
-
-        // The defect moment. The laptop's single sync pulls the whole page of
-        // three office moves; the first collides with the laptop's pending
-        // move. On the unfixed applier the violation escapes here and aborts
-        // the page; the yield removes the laptop's colliding row instead.
-        expect(await laptop.sync(d.scope), isNull);
-
-        // Every office move of the page applied, including the two that come
-        // after the colliding one.
-        final laptopLive = await liveAssignments(laptop.stores, d.contestId);
-        for (final m in officeMoves) {
-          expect(
-            laptopLive.values.any(
-              (a) =>
-                  a.group == m.slot.group &&
-                  a.lane == m.slot.lane &&
-              a.scheduledRoundId == m.slot.roundId,
-            ),
-            isTrue,
-            reason:
-                'the office move into group ${m.slot.group} '
-                'lane ${m.slot.lane} must apply despite the collision '
-                'elsewhere on the page',
-          );
-        }
-
-        // The cursor advanced once, past the whole page.
-        final cursorAfter = await laptop.syncStore.readCursor(d.scope);
-        expect(cursorAfter, greaterThan(cursorBefore));
-
-        // The laptop's competing move lost the lane: its row yielded and the
-        // push settled it as a conflict, its placeholder as a rejection.
-        expect(
-          await outboxOutcome(laptop, 'MatrixAssignment', moveLaptop),
-          'Conflict',
-        );
-        expect(await placeholderOutcomes(laptop), ['Rejected']);
-        expect(await laptop.pendingCount(d.scope), 0);
-        expect(
-          await storedAssignment(laptop, moveLaptop),
-          isNull,
-          reason: 'the laptop yielded row must be gone',
-        );
-        expect(
-          (await storedAssignment(laptop, laptopSource.id))!
-              .supersededByAssignmentId,
-          isNull,
-          reason: 'the yielded move source must be un-superseded',
-        );
-
-        await resolveAndConverge(d.scope, d.contestId, 'resolve-page-first');
-      },
-    );
+      await resolveAndConverge(d.scope, d.contestId, 'resolve-page-first');
+    });
 
     test(
       'a collision at the last change of a multi-move page keeps the changes '
@@ -253,11 +248,15 @@ void main() {
       () async {
         final d = await drawnContestWithFreeSlots(3);
         final used = <core.Id>{};
-        final officeMoves = <
-          ({({core.Id roundId, int group, int lane}) slot, core.Id source})
-        >[];
+        final officeMoves =
+            <
+              ({({core.Id roundId, int group, int lane}) slot, core.Id source})
+            >[];
         for (final slot in d.slots) {
-          officeMoves.add((slot: slot, source: pilotForSlot(d.drawn, slot, used).id));
+          officeMoves.add((
+            slot: slot,
+            source: pilotForSlot(d.drawn, slot, used).id,
+          ));
         }
 
         for (var i = 0; i < officeMoves.length; i++) {
@@ -300,7 +299,7 @@ void main() {
               (a) =>
                   a.group == m.slot.group &&
                   a.lane == m.slot.lane &&
-              a.scheduledRoundId == m.slot.roundId,
+                  a.scheduledRoundId == m.slot.roundId,
             ),
             isTrue,
             reason:
@@ -384,13 +383,17 @@ void main() {
         // superseded by its own accepted move (untouched by the yield).
         expect(await storedAssignment(laptop, moveColliding), isNull);
         expect(
-          (await storedAssignment(laptop, collidingSource.id))!
-              .supersededByAssignmentId,
+          (await storedAssignment(
+            laptop,
+            collidingSource.id,
+          ))!.supersededByAssignmentId,
           isNull,
         );
         expect(
-          (await storedAssignment(laptop, otherSource.id))!
-              .supersededByAssignmentId,
+          (await storedAssignment(
+            laptop,
+            otherSource.id,
+          ))!.supersededByAssignmentId,
           moveOther,
         );
         expect(await laptop.pendingCount(d.scope), 0);
@@ -428,18 +431,13 @@ Future<List<({core.Id roundId, int group, int lane})>> freeLaneSlots(
     ];
     final groupSizes = <int, int>{};
     for (final assignment in inRound) {
-      groupSizes.update(
-        assignment.group,
-        (n) => n + 1,
-        ifAbsent: () => 1,
-      );
+      groupSizes.update(assignment.group, (n) => n + 1, ifAbsent: () => 1);
     }
     final capacity = groupSizes.values.fold<int>(1, max);
     for (var group = 1; group <= round.groupCount; group++) {
       for (var lane = 1; lane <= capacity; lane++) {
         final taken = inRound.any(
-          (assignment) =>
-              assignment.group == group && assignment.lane == lane,
+          (assignment) => assignment.group == group && assignment.lane == lane,
         );
         if (!taken) {
           slots.add((roundId: round.id, group: group, lane: lane));
@@ -477,9 +475,7 @@ Future<core.MatrixAssignment?> storedAssignment(
   SyncSliceInstallation installation,
   core.Id id,
 ) async {
-  final json = await installation.stores
-      .of('MatrixAssignment')
-      .findJson(id);
+  final json = await installation.stores.of('MatrixAssignment').findJson(id);
   return json == null ? null : core.MatrixAssignment.fromJson(json);
 }
 
@@ -500,14 +496,16 @@ Future<String> outboxOutcome(
   String entityType,
   core.Id entityId,
 ) async {
-  final rows = await installation.database.customSelect(
-    'SELECT outcome FROM mutation_records '
-    'WHERE entity_type = ? AND entity_id = ?',
-    variables: [
-      Variable<String>(entityType),
-      Variable<String>(entityId.value),
-    ],
-  ).get();
+  final rows = await installation.database
+      .customSelect(
+        'SELECT outcome FROM mutation_records '
+        'WHERE entity_type = ? AND entity_id = ?',
+        variables: [
+          Variable<String>(entityType),
+          Variable<String>(entityId.value),
+        ],
+      )
+      .get();
   expect(rows, hasLength(1), reason: 'one outbox record for $entityType');
   return rows.single.read<String>('outcome');
 }
@@ -515,10 +513,12 @@ Future<String> outboxOutcome(
 Future<List<String>> placeholderOutcomes(
   SyncSliceInstallation installation,
 ) async {
-  final rows = await installation.database.customSelect(
-    "SELECT outcome FROM mutation_records "
-    "WHERE entity_type = 'ScorePlaceholder'",
-  ).get();
+  final rows = await installation.database
+      .customSelect(
+        "SELECT outcome FROM mutation_records "
+        "WHERE entity_type = 'ScorePlaceholder'",
+      )
+      .get();
   return [for (final row in rows) row.read<String>('outcome')];
 }
 

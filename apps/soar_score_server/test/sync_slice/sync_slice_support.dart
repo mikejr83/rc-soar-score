@@ -566,8 +566,7 @@ Future<({core.Id roundId, int group, int lane})> findFreeLaneSlot(
     for (var group = 1; group <= round.groupCount; group++) {
       for (var lane = 1; lane <= capacity; lane++) {
         final taken = inRound.any(
-          (assignment) =>
-              assignment.group == group && assignment.lane == lane,
+          (assignment) => assignment.group == group && assignment.lane == lane,
         );
         if (!taken) {
           return (roundId: round.id, group: group, lane: lane);

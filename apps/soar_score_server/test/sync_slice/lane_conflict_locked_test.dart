@@ -79,10 +79,7 @@ void main() {
       final scope = core.ContestScopeKey(contestId);
       expect(await office.sync(core.DirectorScopeKey(server.director)), isNull);
       expect(await office.sync(scope), isNull);
-      expect(
-        await laptop.sync(core.DirectorScopeKey(server.director)),
-        isNull,
-      );
+      expect(await laptop.sync(core.DirectorScopeKey(server.director)), isNull);
       expect(await laptop.sync(scope), isNull);
 
       final free = await findFreeLaneSlot(office.repository, contestId);
@@ -139,13 +136,15 @@ void main() {
       final stored = await server.repository.contestRepository.findById(
         contestId,
       );
-      await server.bridge.clientFor(server.director).applyContestAction(
-        contestId,
-        ContestActionRequest(
-          action: core.ContestAction.lock,
-          baseRevision: stored!.revision,
-        ),
-      );
+      await server.bridge
+          .clientFor(server.director)
+          .applyContestAction(
+            contestId,
+            ContestActionRequest(
+              action: core.ContestAction.lock,
+              baseRevision: stored!.revision,
+            ),
+          );
     }
 
     Future<core.MutationRecord> recordOf(
@@ -153,137 +152,127 @@ void main() {
       String entityType,
       core.Id entityId,
     ) async {
-      final records = (await installation.stores
-              .of('MutationRecord')
-              .all())
+      final records = (await installation.stores.of('MutationRecord').all())
           .cast<core.MutationRecord>()
-          .where(
-            (r) => r.entityType == entityType && r.entityId == entityId,
-          )
+          .where((r) => r.entityType == entityType && r.entityId == entityId)
           .toList();
       expect(records, hasLength(1), reason: 'one record for $entityType');
       return records.single;
     }
 
-    test(
-      'a locked contest refuses tookCompeting and merged decisions but answers '
-      'keptAccepted',
-      () async {
-        final s = await pendingCollision();
+    test('a locked contest refuses tookCompeting and merged decisions but answers '
+        'keptAccepted', () async {
+      final s = await pendingCollision();
 
-        // The laptop syncs its colliding move: it yields its row to the office's
-        // accepted move on the pull, and the service answers the move with a
-        // unique_violation conflict (the contest is still open here).
-        expect(await laptop.sync(s.scope), isNull);
-        expect(await office.sync(s.scope), isNull);
-        final conflicts = await office.syncStore.conflictsNeedingAction(s.scope);
-        expect(conflicts, hasLength(1));
-        final conflict = conflicts.single;
-        expect(conflict.reasonCode, 'unique_violation');
-        expect(conflict.resolution, core.ConflictResolution.pending);
+      // The laptop syncs its colliding move: it yields its row to the office's
+      // accepted move on the pull, and the service answers the move with a
+      // unique_violation conflict (the contest is still open here).
+      expect(await laptop.sync(s.scope), isNull);
+      expect(await office.sync(s.scope), isNull);
+      final conflicts = await office.syncStore.conflictsNeedingAction(s.scope);
+      expect(conflicts, hasLength(1));
+      final conflict = conflicts.single;
+      expect(conflict.reasonCode, 'unique_violation');
+      expect(conflict.resolution, core.ConflictResolution.pending);
 
-        // The director locks the contest while the conflict waits.
-        await lockContest(s.contestId);
+      // The director locks the contest while the conflict waits.
+      await lockContest(s.contestId);
 
-        // tookCompeting would write the losing move into a closed contest: the
-        // resolver refuses it with the locked reason and the conflict stays open.
-        final took = await office.engine.resolveConflict(
-          s.scope,
-          conflict.id,
-          clientMutationId: 'resolve-locked-took',
-          choice: core.ConflictResolutionChoice.tookCompeting,
-        );
-        expect(took.failure, isNull);
-        expect(took.result?.outcome, core.MutationOutcome.rejected);
-        expect(took.result?.reasonCode, 'locked');
-        expect(await office.syncStore.conflictsNeedingAction(s.scope),
-            hasLength(1));
+      // tookCompeting would write the losing move into a closed contest: the
+      // resolver refuses it with the locked reason and the conflict stays open.
+      final took = await office.engine.resolveConflict(
+        s.scope,
+        conflict.id,
+        clientMutationId: 'resolve-locked-took',
+        choice: core.ConflictResolutionChoice.tookCompeting,
+      );
+      expect(took.failure, isNull);
+      expect(took.result?.outcome, core.MutationOutcome.rejected);
+      expect(took.result?.reasonCode, 'locked');
+      expect(
+        await office.syncStore.conflictsNeedingAction(s.scope),
+        hasLength(1),
+      );
 
-        // merged is refused the same way. The payload only stands in for the
-        // resolver's non-null merged check; the lock gate answers before the
-        // payload is ever applied.
-        final merged = await office.engine.resolveConflict(
-          s.scope,
-          conflict.id,
-          clientMutationId: 'resolve-locked-merged',
-          choice: core.ConflictResolutionChoice.merged,
-          payload: conflict.competingPayload,
-        );
-        expect(merged.failure, isNull);
-        expect(merged.result?.outcome, core.MutationOutcome.rejected);
-        expect(merged.result?.reasonCode, 'locked');
-        expect(await office.syncStore.conflictsNeedingAction(s.scope),
-            hasLength(1));
+      // merged is refused the same way. The payload only stands in for the
+      // resolver's non-null merged check; the lock gate answers before the
+      // payload is ever applied.
+      final merged = await office.engine.resolveConflict(
+        s.scope,
+        conflict.id,
+        clientMutationId: 'resolve-locked-merged',
+        choice: core.ConflictResolutionChoice.merged,
+        payload: conflict.competingPayload,
+      );
+      expect(merged.failure, isNull);
+      expect(merged.result?.outcome, core.MutationOutcome.rejected);
+      expect(merged.result?.reasonCode, 'locked');
+      expect(
+        await office.syncStore.conflictsNeedingAction(s.scope),
+        hasLength(1),
+      );
 
-        // keptAccepted is answered even against a locked contest: the resolver
-        // saves that decision before it reads the contest's lock.
-        final kept = await office.engine.resolveConflict(
-          s.scope,
-          conflict.id,
-          clientMutationId: 'resolve-locked-kept',
-          choice: core.ConflictResolutionChoice.keptAccepted,
-        );
-        expect(kept.failure, isNull);
-        expect(kept.result?.outcome, core.MutationOutcome.accepted);
-        expect(await office.syncStore.conflictsNeedingAction(s.scope), isEmpty);
+      // keptAccepted is answered even against a locked contest: the resolver
+      // saves that decision before it reads the contest's lock.
+      final kept = await office.engine.resolveConflict(
+        s.scope,
+        conflict.id,
+        clientMutationId: 'resolve-locked-kept',
+        choice: core.ConflictResolutionChoice.keptAccepted,
+      );
+      expect(kept.failure, isNull);
+      expect(kept.result?.outcome, core.MutationOutcome.accepted);
+      expect(await office.syncStore.conflictsNeedingAction(s.scope), isEmpty);
 
-        // Both devices converge on the service's matrix: the accepted move kept,
-        // the competing one gone.
-        expect(await office.sync(s.scope), isNull);
-        expect(await laptop.sync(s.scope), isNull);
-        final serviceLive = await liveAssignmentIds(server.stores, s.contestId);
-        expect(serviceLive, contains(s.moveOffice));
-        expect(serviceLive, isNot(contains(s.moveLaptop)));
-        expect(
-          await liveAssignmentIds(office.stores, s.contestId),
-          serviceLive,
-        );
-        expect(
-          await liveAssignmentIds(laptop.stores, s.contestId),
-          serviceLive,
-        );
-      },
-    );
+      // Both devices converge on the service's matrix: the accepted move kept,
+      // the competing one gone.
+      expect(await office.sync(s.scope), isNull);
+      expect(await laptop.sync(s.scope), isNull);
+      final serviceLive = await liveAssignmentIds(server.stores, s.contestId);
+      expect(serviceLive, contains(s.moveOffice));
+      expect(serviceLive, isNot(contains(s.moveLaptop)));
+      expect(await liveAssignmentIds(office.stores, s.contestId), serviceLive);
+      expect(await liveAssignmentIds(laptop.stores, s.contestId), serviceLive);
+    });
 
-    test(
-      'a move pushed into a locked contest is refused locked before the lane '
-      'check can turn it into a conflict',
-      () async {
-        final s = await pendingCollision();
+    test('a move pushed into a locked contest is refused locked before the lane '
+        'check can turn it into a conflict', () async {
+      final s = await pendingCollision();
 
-        // The director locks the contest before the laptop syncs its colliding
-        // move.
-        await lockContest(s.contestId);
+      // The director locks the contest before the laptop syncs its colliding
+      // move.
+      await lockContest(s.contestId);
 
-        // The laptop syncs. On the pull it yields its pending row to the office's
-        // accepted move so that move lands without the #1239 crash. On the push
-        // the service's contest lock check runs before the lane pre-check, so the
-        // collision is refused `locked` — it never becomes a conflict.
-        expect(await laptop.sync(s.scope), isNull);
+      // The laptop syncs. On the pull it yields its pending row to the office's
+      // accepted move so that move lands without the #1239 crash. On the push
+      // the service's contest lock check runs before the lane pre-check, so the
+      // collision is refused `locked` — it never becomes a conflict.
+      expect(await laptop.sync(s.scope), isNull);
 
-        final moveRecord = await recordOf(
-          laptop,
-          'MatrixAssignment',
-          s.moveLaptop,
-        );
-        expect(moveRecord.outcome, core.MutationOutcome.rejected);
-        expect(moveRecord.reasonCode, 'locked');
-        expect(core.SyncReasonCode.isActionableCode(moveRecord.reasonCode),
-            isTrue);
+      final moveRecord = await recordOf(
+        laptop,
+        'MatrixAssignment',
+        s.moveLaptop,
+      );
+      expect(moveRecord.outcome, core.MutationOutcome.rejected);
+      expect(moveRecord.reasonCode, 'locked');
+      expect(
+        core.SyncReasonCode.isActionableCode(moveRecord.reasonCode),
+        isTrue,
+      );
 
-        // No conflict was recorded for the locked refusal.
-        expect(await office.sync(s.scope), isNull);
-        expect(await office.syncStore.conflictsNeedingAction(s.scope), isEmpty);
-        expect(await server.count('conflict_records'), 0);
+      // No conflict was recorded for the locked refusal.
+      expect(await office.sync(s.scope), isNull);
+      expect(await office.syncStore.conflictsNeedingAction(s.scope), isEmpty);
+      expect(await server.count('conflict_records'), 0);
 
-        // The office's accepted move landed on the laptop (the yield made room
-        // for it), and the refused move is not on the service.
-        expect(await storedAssignment(laptop, s.moveOffice), isNotNull);
-        final serviceLive = await liveAssignmentIds(server.stores, s.contestId);
-        expect(serviceLive, contains(s.moveOffice));
-        expect(serviceLive, isNot(contains(s.moveLaptop)));
-      },
-    );
+      // The office's accepted move landed on the laptop (the yield made room
+      // for it), and the refused move is not on the service.
+      expect(await storedAssignment(laptop, s.moveOffice), isNotNull);
+      final serviceLive = await liveAssignmentIds(server.stores, s.contestId);
+      expect(serviceLive, contains(s.moveOffice));
+      expect(serviceLive, isNot(contains(s.moveLaptop)));
+    });
   });
 }
 
