@@ -47,7 +47,7 @@ The following is data is requested to be entered for a score to be computed:
 - Late landing - The pilot did not land the model before the working time expired.
 - Out of bounds landing - An indicator that the pilot landed more than 75m from their landing marker.
 
-The screen should **not** allow the user to enter a time greater than a working time. Indicating a late landing should zero the landing bonus option and make it unavailable for selection.
+The screen should **not** allow the user to enter a time greater than or equal to the working time. The recorded time is always below the working time, by at least the smallest representable time unit (as configured for the number of decimals stored for the flight time), as in F5J; the contest app and server refuse a time equal to the working time. Indicating a late landing should zero the landing bonus option and make it unavailable for selection.
 
 ## Scoring Formula
 

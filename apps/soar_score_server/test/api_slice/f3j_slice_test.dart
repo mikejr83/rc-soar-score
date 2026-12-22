@@ -392,6 +392,31 @@ void _tests(SliceBackend backend) {
     expect(contest['lifecycle_state'], 'Running');
   });
 
+  test('a time equal to the working time is refused; just under it is '
+      'accepted', () async {
+    final slot1 = await slotIn(3, 1);
+    final slot2 = await slotIn(3, 2);
+    Map<String, Object?> body(String id, num time) => {
+      'client_mutation_id': id,
+      'base_score_revision': 0,
+      'components': {'time_flown': time, 'landing': 'points_50'},
+    };
+
+    final refused = await api.send(
+      'POST',
+      '/contests/$_contestId/assignments/${slot1['id']}/scores',
+      body: body('f3-at-working-time', 600),
+    );
+    expect(refused.status, anyOf(400, 422), reason: '${refused.body}');
+
+    await api.expectOk(
+      'POST',
+      '/contests/$_contestId/assignments/${slot2['id']}/scores',
+      status: 201,
+      body: body('f3-just-under', 599.9),
+    );
+  });
+
   test('an official entry accepts the cumulative penalty and applies it to '
       'the standing', () async {
     final slot1 = await slotIn(3, 1);
