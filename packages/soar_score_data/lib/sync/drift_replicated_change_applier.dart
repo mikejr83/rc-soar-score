@@ -267,7 +267,9 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
   /// lane unwound by the same recovery a pulled collision uses. The unwound
   /// rows' own mutations stay in the outbox, as they do for a yield.
   ///
-  /// A failed move with no later move is left alone: it stays live for the
+  /// A failed move with no later move is left alone unless the move it
+  /// replaced also failed (the operator moved again between syncs); then it is
+  /// the end of a dead chain and goes too. Otherwise it stays live for the
   /// director to see and decide, as before. Nothing is removed when a later
   /// link is accepted, a link below [failedId] is a move that is still
   /// `Pending`, or a placeholder in the chain already holds a score.
@@ -293,7 +295,10 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
         }
 
         final first = await row(failedId.value);
-        if (first == null || first.type != 'Moved' || first.next == null) {
+        if (first == null || first.type != 'Moved') return false;
+        if (first.next == null && !await _predecessorMoveFailed(failedId)) {
+          // A lone failed move stays live; a failed move made after its
+          // own predecessor failed is the end of a dead chain.
           return false;
         }
         // Forward: every later link must be this installation's own move
@@ -479,6 +484,31 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
       }
     }
     await clearSupersededMarkers(_db, id);
+  }
+
+  /// Whether the row [moveId] supersedes is a `Moved` row whose own move the
+  /// service refused (`Conflict` or `Rejected`): [moveId] was made on top of a
+  /// move the service does not hold.
+  Future<bool> _predecessorMoveFailed(core.Id moveId) async {
+    final sources = await _db
+        .customSelect(
+          portableSql(
+            _db,
+            'SELECT id FROM matrix_assignments '
+            "WHERE superseded_by_assignment_id = ? AND assignment_type = 'Moved'",
+          ),
+          variables: [Variable<String>(moveId.value)],
+        )
+        .get();
+    for (final source in sources) {
+      final failed = await _mutations.count(
+        "entity_type = 'MatrixAssignment' AND entity_id = ? "
+        "AND outcome IN ('Conflict', 'Rejected')",
+        [Variable<String>(source.read<String>('id'))],
+      );
+      if (failed > 0) return true;
+    }
+    return false;
   }
 
   /// Whether [assignmentId] is this installation's own move that recovery

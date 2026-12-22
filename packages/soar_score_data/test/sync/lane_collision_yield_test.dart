@@ -593,6 +593,36 @@ void _tests(Backend backend) {
     () => failedChainScenario(firstHopFirst: false),
   );
 
+  test('a move made after its predecessor was rejected is unwound when it is '
+      'rejected too', () async {
+    source = core.MatrixAssignment.fromJson({...source.toJson(), 'lane': 1});
+    final hop1 = await pendingMove(source, lane: 3);
+    // The first move is refused alone: it stays live for the director.
+    await settleOutcome(
+      hop1.moved.id,
+      outcome: core.MutationOutcome.rejected,
+      reasonCode: 'inactive_installation',
+    );
+    expect(await storedAssignment(hop1.moved.id), isNotNull);
+
+    // Between sync cycles the operator moves A again, from the live row.
+    final hop2 = await pendingMove(hop1.moved, lane: 4);
+    await settleOutcome(
+      hop2.moved.id,
+      outcome: core.MutationOutcome.rejected,
+      reasonCode: 'invalid_payload',
+    );
+
+    final keptA = (await storedAssignment(source.id))!;
+    expect(keptA.lane, 1);
+    expect(keptA.supersededByAssignmentId, isNull);
+    expect(await placeholderFor(source.id), isTrue);
+    for (final id in [hop1.moved.id, hop2.moved.id]) {
+      expect(await storedAssignment(id), isNull);
+      expect(await placeholderFor(id), isFalse);
+    }
+  });
+
   test('a single failed move with no later move stays live', () async {
     source = core.MatrixAssignment.fromJson({...source.toJson(), 'lane': 1});
     final hop = await pendingMove(source, lane: 3);
