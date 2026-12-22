@@ -111,8 +111,10 @@ jobs:
         include:
           - name: contest-app
             flags: --scope="soar_score_contest"
-          - name: data-and-server
-            flags: --scope="soar_score_data" --scope="soar_score_server"
+          - name: data
+            flags: --scope="soar_score_data"
+          - name: server
+            flags: --scope="soar_score_server"
           - name: packages
             flags: --ignore="soar_score_contest" --ignore="soar_score_data" --ignore="soar_score_server"
     env:
