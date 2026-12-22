@@ -26,8 +26,10 @@ this page is the checklist around it.
   upgrade step and snapshots are never edited. Nobody resets a database to
   take an upgrade. The server migrates on start, and sync's supported schema
   range (`min_schema_version` / `max_schema_version`) decides whether an older
-  app can still sync (today: the same version only, so deploy the server
-  first and clients follow). The release notes name the new schema version. A
+  app can still sync: the server accepts every schema from
+  `SyncProtocol.minSchemaVersion` up to its own (see "Sync compatibility"
+  below), so deploy the server first and clients follow. The release notes
+  name the new schema version. A
   release that changes the schema is at least a `MINOR` from 1.0 on. The
   checklist for the change itself is in `packages/soar_score_data/AGENTS.md`.
 
@@ -45,13 +47,45 @@ this page is the checklist around it.
   - For a breaking change, submit the Store version first. Set the Fly secret
     `MIN_CLIENT_VERSION` (for example `0.3.0`) only once the Store version is
     live, or every Windows user sees "Update required" until it is. A schema
-    bump is a breaking change in this sense without any setting: the old app
-    is refused from the moment the server deploys.
+    bump is breaking in this sense only when it raises
+    `SyncProtocol.minSchemaVersion`; any other bump leaves older apps syncing.
   - `LATEST_CLIENT_VERSION` (optional) makes a compatible app offer the update
     ("Update available", dismissible). Set it when the Store version is live.
   - Neither setting is needed by the web apps, which never send the header.
   - The Store link comes from the `STORE_PRODUCT_ID` repository variable,
     baked in by the Windows build (`--dart-define`).
+
+## Sync compatibility
+
+The service accepts a client whose schema version is between
+`SyncProtocol.minSchemaVersion` (the floor, `packages/soar_score_core/lib/sync/sync_protocol.dart`)
+and the server's own. Below the floor the app is told to update (426
+`schema_too_old`); above the server's schema it is told to wait (409). Bumping
+the schema alone therefore locks nobody out. Only a change to what is synced
+does.
+
+- **Additive change** (a new optional field, a new row of system data, a new
+  enum value an older app never receives or ignores): leave the floor alone.
+  Keep it additive: an older app may omit the new field in a push and the
+  acceptor must default it, and it must ignore what it does not know on pull.
+- **Breaking change** (a required field older apps do not send, a changed rule
+  or meaning, a new enum value or entity type they would reject): submit the
+  Store build first, then raise `SyncProtocol.minSchemaVersion` to the schema
+  that introduces the change in the same release as the server deploy. Apps
+  below it see "Update required" and keep working offline. Name the new floor
+  in the release notes.
+- **Guard.** `packages/soar_score_core/test/sync/sync_payload_contract_test.dart`
+  fingerprints the files that define synced payloads. When it fails, decide
+  which of the two kinds of change you made, raise the floor if it is
+  breaking, and refresh the fingerprint with
+  `UPDATE_SYNC_CONTRACT=1 dart test test/sync/sync_payload_contract_test.dart`
+  (in `packages/soar_score_core`). A fingerprint refresh is a review decision,
+  not a formality.
+- `MIN_CLIENT_VERSION` stays the operator's override for forcing an update
+  without any payload change.
+
+Floor history: schema 6 (v0.2.0) added review requests, so the floor is 6;
+schema 7 (v0.2.1) changed nothing that is synced.
 
 ## Cutting a release
 

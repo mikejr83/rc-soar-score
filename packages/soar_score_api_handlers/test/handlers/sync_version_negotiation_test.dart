@@ -6,11 +6,11 @@ import 'handler_test_support.dart';
 final _account = Id.parse('019c0000-0000-7000-8000-000000000001');
 final _installation = Id.parse('019c0000-0000-7000-8000-00000000b001');
 
-/// Characterization of how the handler stack negotiates versions today:
-/// the service is wired to its database's schema version exactly, so any
-/// other schema (older or newer) is refused before anything is processed.
-/// Issue #90 tracks the change this locks; see
-/// `reports/sync-83-investigation/agents/05-issue-90-compatibility.md`.
+/// How the handler stack negotiates versions: the service accepts every
+/// schema from `SyncProtocol.minSchemaVersion` (6) up to its database's, so a
+/// schema bump that changes no synced payload locks nobody out. A schema below
+/// the floor is told to update and one above the database's to wait, before
+/// anything is processed (issue #90).
 void main() {
   late HandlerHarness api;
 
@@ -26,7 +26,7 @@ void main() {
   };
 
   test(
-    'info publishes the database schema version as its only range',
+    'info publishes the supported schema range, floor to the database',
     () async {
       final response = await api.send('GET', '/sync/info');
 
@@ -34,18 +34,18 @@ void main() {
       final json = await api.json(response);
       expect(json['protocol_version'], 1);
       expect(json['min_protocol_version'], 1);
-      expect(json['min_schema_version'], 7);
+      expect(json['min_schema_version'], 6);
       expect(json['max_schema_version'], 7);
     },
   );
 
-  test('an older schema is told to update before syncing (426)', () async {
+  test('a schema below the floor is told to update (426)', () async {
     // The installation is unknown, which would answer 403 once the versions
     // passed; the refusal must come first, before anything is processed.
     final response = await api.send(
       'POST',
       '/sync/exchange',
-      body: exchange(schema: 6),
+      body: exchange(schema: 5),
     );
 
     expect(response.statusCode, 426);

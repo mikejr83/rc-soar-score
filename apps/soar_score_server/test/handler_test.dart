@@ -19,7 +19,7 @@ import 'package:test/test.dart';
 void main() {
   final config = PostgresConfig.fromEnvironment();
 
-  test('reports and enforces the actual database schema version', () async {
+  test('reports and enforces the supported schema range', () async {
     final database = createInMemoryDatabase();
     addTearDown(database.close);
     final account = Id.create();
@@ -39,7 +39,7 @@ void main() {
     );
     expect(versions.statusCode, 200);
     final body = jsonDecode(await versions.readAsString()) as Map;
-    expect(body['min_schema_version'], database.schemaVersion);
+    expect(body['min_schema_version'], SyncProtocol.minSchemaVersion);
     expect(body['max_schema_version'], database.schemaVersion);
     final oldClient = await handler(
       Request(
