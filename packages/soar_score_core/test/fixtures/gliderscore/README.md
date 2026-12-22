@@ -66,3 +66,7 @@ last name or email would appear in the output. No real personal data is
 committed; the source database stays out of the repository.
 
 For competitions, export `Comps`, `CompPilots`, `Roles`, `Dur` and `DBParams` with `mdb-json` into one directory and pass it as the third argument. For the draw snapshots add `mdb-json GliderScoreData.mdb Scores > comps/Scores.jsonl` to the same directory. Regenerate with the steps at the top of the script. The output is deterministic.
+
+### Scoring parity
+
+`scoring_parity.json` (`gs-scoring-parity/v1`) holds the flights of six real scored contests from a GliderScore 6.78 file, numbers only: pilots renumbered per contest, times in seconds, landing as table points, and GliderScore's stored raw and group score. Contests 1 and 20 are F3J, 2, 4 and 12 Thermal Duration (GliderScore "DurGeneral") and 23 ALES. `test/scoring/gliderscore_parity_test.dart` runs them through Soar Score's scoring and compares. Contest 1 leaves out round 1 (scored with a 9:00 working time that has since been changed to 10:00) and its drops. Stale zero rows of pilots drawn into two groups of one round are removed.
