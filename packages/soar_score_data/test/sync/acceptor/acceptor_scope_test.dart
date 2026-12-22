@@ -236,6 +236,148 @@ void _tests(Backend backend) {
     });
   });
 
+  group('director-owned references', () {
+    late Map<String, Object?> participation;
+    late core.Id strangerAccount;
+
+    /// A copy of one of this director's rows, owned by another account.
+    Future<String> foreignCopy(String type, String id) async {
+      final row = (await harness.stored(type, core.Id.parse(id)))!;
+      final copy = {
+        ...row,
+        'id': core.Id.create().value,
+        'owner_account_id': strangerAccount.value,
+      };
+      await harness.server.stores.of(type).upsertJson(copy);
+      return copy['id']! as String;
+    }
+
+    setUp(() async {
+      strangerAccount = core.Id.create();
+      participation = await first('ContestParticipation', contestId);
+    });
+
+    Future<core.MutationResult> edit(Map<String, Object?> changes) async {
+      final out = await harness.exchange(
+        scope,
+        mutations: [
+          harness.save('ContestParticipation', {
+            ...participation,
+            ...changes,
+          }, base: participation['revision']! as int),
+        ],
+      );
+      return out.results.single;
+    }
+
+    test('a participation cannot name another account\'s profile', () async {
+      final profile = await foreignCopy(
+        'ParticipantProfile',
+        participation['participant_profile_id']! as String,
+      );
+      final before = await footprint();
+
+      final result = await edit({'participant_profile_id': profile});
+
+      expect(result.outcome, core.MutationOutcome.rejected);
+      expect(result.reasonCode, 'unauthorized');
+      expect((await footprint())[3], before[3]);
+      final kept = await harness.stored(
+        'ContestParticipation',
+        core.Id.parse(participation['id']! as String),
+      );
+      expect(
+        kept!['participant_profile_id'],
+        participation['participant_profile_id'],
+      );
+    });
+
+    test('a participation cannot name another account\'s role', () async {
+      final systemRole = participation['role_id']! as String;
+      final stored = (await harness.stored('Role', core.Id.parse(systemRole)))!;
+      // The seeded role is a system row; the copy is a director's role.
+      final role = {
+        ...stored,
+        'id': core.Id.create().value,
+        'owner_account_id': strangerAccount.value,
+        'type': 'NonFlier',
+      };
+      await harness.server.stores.of('Role').upsertJson(role);
+
+      final result = await edit({'role_id': role['id']});
+
+      expect(result.outcome, core.MutationOutcome.rejected);
+      expect(result.reasonCode, 'unauthorized');
+    });
+
+    test(
+      'a participation may keep its own profile and a system role',
+      () async {
+        final result = await edit({'classification': 'Open'});
+
+        expect(result.outcome, core.MutationOutcome.accepted);
+      },
+    );
+
+    test(
+      'a participation may name another profile of the same director',
+      () async {
+        final row = (await harness.stored(
+          'ParticipantProfile',
+          core.Id.parse(participation['participant_profile_id']! as String),
+        ))!;
+        final profile = {...row, 'id': core.Id.create().value};
+        await harness.server.stores
+            .of('ParticipantProfile')
+            .upsertJson(profile);
+
+        final result = await edit({'participant_profile_id': profile['id']});
+
+        expect(result.outcome, core.MutationOutcome.accepted);
+      },
+    );
+
+    test(
+      'a decision that takes another account\'s profile is refused',
+      () async {
+        final base = participation['revision']! as int;
+        await harness.exchange(
+          scope,
+          mutations: [
+            harness.save('ContestParticipation', {
+              ...participation,
+              'classification': 'First',
+            }, base: base),
+          ],
+        );
+        final out = await harness.exchange(
+          scope,
+          mutations: [
+            harness.save('ContestParticipation', {
+              ...participation,
+              'classification': 'Second',
+            }, base: base),
+          ],
+        );
+        final profile = await foreignCopy(
+          'ParticipantProfile',
+          participation['participant_profile_id']! as String,
+        );
+
+        final result = await harness.service.resolveConflict(
+          accountId: harness.account,
+          conflictId: out.conflicts.single.id,
+          clientMutationId: 'decide-foreign-profile',
+          choice: core.ConflictResolutionChoice.merged,
+          payload: {...participation, 'participant_profile_id': profile},
+        );
+
+        expect(result.outcome, core.MutationOutcome.rejected);
+        expect(result.reasonCode, 'unauthorized');
+      },
+    );
+  });
+
   group('supersession markers', () {
     late Map<String, Object?> round;
     late Map<String, Object?> assignment;

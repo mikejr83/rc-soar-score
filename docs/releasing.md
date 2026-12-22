@@ -44,11 +44,14 @@ this page is the checklist around it.
   below the minimum. Rules of thumb:
   - Keep API changes additive where you can; an old app then keeps working
     during the lag and nothing needs setting.
-  - For a breaking change, submit the Store version first. Set the Fly secret
-    `MIN_CLIENT_VERSION` (for example `0.3.0`) only once the Store version is
-    live, or every Windows user sees "Update required" until it is. A schema
-    bump is breaking in this sense only when it raises
-    `SyncProtocol.minSchemaVersion`; any other bump leaves older apps syncing.
+  - For a breaking change, follow the order in "Sync compatibility" below:
+    certified Store build held back, then the server with the raised minimum,
+    then release the Store build at once. Setting `MIN_CLIENT_VERSION` (for
+    example `0.3.0`) has the same effect as raising the floor: do it only as
+    that second step, or every Windows user sees "Update required" until the
+    Store version is live. A schema bump is breaking in this sense only when
+    it raises `SyncProtocol.minSchemaVersion`; any other bump leaves older
+    apps syncing.
   - `LATEST_CLIENT_VERSION` (optional) makes a compatible app offer the update
     ("Update available", dismissible). Set it when the Store version is live.
   - Neither setting is needed by the web apps, which never send the header.
@@ -69,11 +72,27 @@ does.
   Keep it additive: an older app may omit the new field in a push and the
   acceptor must default it, and it must ignore what it does not know on pull.
 - **Breaking change** (a required field older apps do not send, a changed rule
-  or meaning, a new enum value or entity type they would reject): submit the
-  Store build first, then raise `SyncProtocol.minSchemaVersion` to the schema
-  that introduces the change in the same release as the server deploy. Apps
-  below it see "Update required" and keep working offline. Name the new floor
-  in the release notes.
+  or meaning, a new enum value or entity type they would reject): the server
+  goes out before the native app, because the Store lags, so order the steps to
+  keep the gap short. A server refuses a newer app (409 "try again after the
+  service is updated") until the server is updated, and refuses an older one
+  below the floor (426), so neither build may reach users first:
+  1. Get the Store build certified but **not released** to users.
+  2. Deploy the server with `SyncProtocol.minSchemaVersion` raised to the schema
+     that introduces the change.
+  3. Release the Store build straight away.
+  Apps below the floor see "Update required" between steps 2 and 3 and keep
+  working offline. Name the new floor in the release notes.
+
+  **What today's tooling does not do:** the Upload Store draft job submits
+  for certification, and Partner Center then publishes by the mode inherited
+  from the last submission, so a certified build may reach users without a
+  manual release (see "Store submission" below; check the mode in Partner
+  Center before a breaking release). The Deploy workflow starts on the same
+  release event as the Store submission, so the server cannot wait for
+  certification either: publishing the release deploys the raised floor at
+  once. Until that is changed, a breaking release locks out installed apps for
+  the certification time (up to 3 days).
 - **Guard.** `packages/soar_score_core/test/sync/sync_payload_contract_test.dart`
   fingerprints the files that define synced payloads. When it fails, decide
   which of the two kinds of change you made, raise the floor if it is
