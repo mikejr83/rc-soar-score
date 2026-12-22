@@ -238,319 +238,376 @@ void _tests(Backend backend) {
     },
   );
 
-  test(
-    'a pulled winning move unwinds a pending multi-hop chain and restores the original assignment',
-    () async {
-      // A moves lane 1 -> 3 -> 4 as two pending hops (A0 -> A1 -> A2), then
-      // the service's accepted moves pull in: B into lane 3 — A1 is superseded
-      // by A2, so it is not live and B lands without a yield — then C into
-      // lane 4, which collides with the live A2 and triggers the recursive
-      // recovery. The recovery must unwind the pending chain — A0 back live in
-      // lane 1 — and preserve the accepted B and C. C's source is a separate
-      // row D, not A's original assignment.
-      source = core.MatrixAssignment.fromJson({...source.toJson(), 'lane': 1});
-      final hop1 = await pendingMove(source, lane: 3);
-      final hop2 = await pendingMove(hop1.moved, lane: 4);
+  test('a pulled winning move unwinds a pending multi-hop chain and restores the original assignment', () async {
+    // A moves lane 1 -> 3 -> 4 as two pending hops (A0 -> A1 -> A2), then
+    // the service's accepted moves pull in: B into lane 3 — A1 is superseded
+    // by A2, so it is not live and B lands without a yield — then C into
+    // lane 4, which collides with the live A2 and triggers the recursive
+    // recovery. The recovery must unwind the pending chain — A0 back live in
+    // lane 1 — and preserve the accepted B and C. C's source is a separate
+    // row D, not A's original assignment.
+    source = core.MatrixAssignment.fromJson({...source.toJson(), 'lane': 1});
+    final hop1 = await pendingMove(source, lane: 3);
+    final hop2 = await pendingMove(hop1.moved, lane: 4);
 
-      // B's source: a different pilot, left at its loaded (null) lane.
-      final other = core.MatrixAssignment.fromJson(
-        exampleRows('matrix_assignment')[1],
-      );
-      // C's separate source D, stored live in lane 2: a third pilot, same
-      // round and group as A, so C's move into lane 4 collides with A2.
-      final d = core.MatrixAssignment.fromJson({
-        ...exampleRows('matrix_assignment')[2],
-        'lane': 2,
-      });
-      await inst.stores.of('MatrixAssignment').upsertJson(d.toJson());
+    // B's source: a different pilot, left at its loaded (null) lane.
+    final other = core.MatrixAssignment.fromJson(
+      exampleRows('matrix_assignment')[1],
+    );
+    // C's separate source D, stored live in lane 2: a third pilot, same
+    // round and group as A, so C's move into lane 4 collides with A2.
+    final d = core.MatrixAssignment.fromJson({
+      ...exampleRows('matrix_assignment')[2],
+      'lane': 2,
+    });
+    await inst.stores.of('MatrixAssignment').upsertJson(d.toJson());
 
-      // The pulled moves and their companion placeholder ids.
-      final b = movedRow(other, lane: 3);
-      final c = movedRow(d, lane: 4);
-      final phB = core.Id.create();
-      final phC = core.Id.create();
+    // The pulled moves and their companion placeholder ids.
+    final b = movedRow(other, lane: 3);
+    final c = movedRow(d, lane: 4);
+    final phB = core.Id.create();
+    final phC = core.Id.create();
 
-      // Sync 1 — pull B: A1 is superseded by A2, so B lands in lane 3 and
-      // marks its own source; the A chain is untouched.
-      final pulledB = await inst.applier.applyAggregate([
+    // Sync 1 — pull B: A1 is superseded by A2, so B lands in lane 3 and
+    // marks its own source; the A chain is untouched.
+    final pulledB = await inst.applier.applyAggregate([
+      changeFor(b, supersedes: other.id.value),
+      placeholderChangeFor(b, placeholderId: phB),
+    ]);
+    expect(pulledB, isTrue);
+    expect((await storedAssignment(b.id))!.lane, 3);
+    expect((await storedAssignment(b.id))!.supersededByAssignmentId, isNull);
+    expect(await placeholderFor(b.id), isTrue);
+    expect((await storedAssignment(other.id))!.supersededByAssignmentId, b.id);
+    expect(
+      (await storedAssignment(source.id))!.supersededByAssignmentId,
+      hop1.moved.id,
+    );
+    expect(
+      (await storedAssignment(hop1.moved.id))!.supersededByAssignmentId,
+      hop2.moved.id,
+    );
+    expect((await storedAssignment(hop2.moved.id))!.lane, 4);
+    expect(
+      (await storedAssignment(hop2.moved.id))!.supersededByAssignmentId,
+      isNull,
+    );
+    expect(await placeholderFor(hop1.moved.id), isTrue);
+    expect(await placeholderFor(hop2.moved.id), isTrue);
+
+    // Sync 2 — pull C into lane 4 with its separate source D: the collision
+    // with the live A2 unwinds the pending chain and restores A0.
+    final pulledC = await inst.applier.applyAggregate([
+      changeFor(c, supersedes: d.id.value),
+      placeholderChangeFor(c, placeholderId: phC),
+    ]);
+    expect(pulledC, isTrue);
+    // The full live matrix: A in 1, B in 3, C in 4.
+    final keptA = (await storedAssignment(source.id))!;
+    expect(keptA.lane, 1);
+    expect(keptA.supersededByAssignmentId, isNull);
+    expect(await placeholderFor(source.id), isTrue);
+    // The intermediate hops and their companion placeholders are gone.
+    expect(await storedAssignment(hop1.moved.id), isNull);
+    expect(await placeholderFor(hop1.moved.id), isFalse);
+    expect(await storedAssignment(hop2.moved.id), isNull);
+    expect(await placeholderFor(hop2.moved.id), isFalse);
+    // B and C are preserved in their lanes, with their placeholders.
+    final keptB = (await storedAssignment(b.id))!;
+    expect(keptB.lane, 3);
+    expect(keptB.supersededByAssignmentId, isNull);
+    expect(await placeholderFor(b.id), isTrue);
+    final keptC = (await storedAssignment(c.id))!;
+    expect(keptC.lane, 4);
+    expect(keptC.supersededByAssignmentId, isNull);
+    expect(await placeholderFor(c.id), isTrue);
+    // The sources are marked by the moves that supersede them.
+    expect((await storedAssignment(other.id))!.supersededByAssignmentId, b.id);
+    expect((await storedAssignment(d.id))!.supersededByAssignmentId, c.id);
+
+    // The replay: both aggregates are no-ops and the matrix stays put —
+    // no later sync is needed to restore A.
+    expect(
+      await inst.applier.applyAggregate([
         changeFor(b, supersedes: other.id.value),
         placeholderChangeFor(b, placeholderId: phB),
-      ]);
-      expect(pulledB, isTrue);
-      expect((await storedAssignment(b.id))!.lane, 3);
-      expect((await storedAssignment(b.id))!.supersededByAssignmentId, isNull);
-      expect(await placeholderFor(b.id), isTrue);
-      expect(
-        (await storedAssignment(other.id))!.supersededByAssignmentId,
-        b.id,
-      );
-      expect(
-        (await storedAssignment(source.id))!.supersededByAssignmentId,
-        hop1.moved.id,
-      );
-      expect(
-        (await storedAssignment(hop1.moved.id))!.supersededByAssignmentId,
-        hop2.moved.id,
-      );
-      expect((await storedAssignment(hop2.moved.id))!.lane, 4);
-      expect(
-        (await storedAssignment(hop2.moved.id))!.supersededByAssignmentId,
-        isNull,
-      );
-      expect(await placeholderFor(hop1.moved.id), isTrue);
-      expect(await placeholderFor(hop2.moved.id), isTrue);
-
-      // Sync 2 — pull C into lane 4 with its separate source D: the collision
-      // with the live A2 unwinds the pending chain and restores A0.
-      final pulledC = await inst.applier.applyAggregate([
+      ]),
+      isFalse,
+    );
+    expect(
+      await inst.applier.applyAggregate([
         changeFor(c, supersedes: d.id.value),
         placeholderChangeFor(c, placeholderId: phC),
-      ]);
-      expect(pulledC, isTrue);
-      // The full live matrix: A in 1, B in 3, C in 4.
-      final keptA = (await storedAssignment(source.id))!;
-      expect(keptA.lane, 1);
-      expect(keptA.supersededByAssignmentId, isNull);
-      expect(await placeholderFor(source.id), isTrue);
-      // The intermediate hops and their companion placeholders are gone.
-      expect(await storedAssignment(hop1.moved.id), isNull);
-      expect(await placeholderFor(hop1.moved.id), isFalse);
-      expect(await storedAssignment(hop2.moved.id), isNull);
-      expect(await placeholderFor(hop2.moved.id), isFalse);
-      // B and C are preserved in their lanes, with their placeholders.
-      final keptB = (await storedAssignment(b.id))!;
-      expect(keptB.lane, 3);
-      expect(keptB.supersededByAssignmentId, isNull);
-      expect(await placeholderFor(b.id), isTrue);
-      final keptC = (await storedAssignment(c.id))!;
-      expect(keptC.lane, 4);
-      expect(keptC.supersededByAssignmentId, isNull);
-      expect(await placeholderFor(c.id), isTrue);
-      // The sources are marked by the moves that supersede them.
-      expect(
-        (await storedAssignment(other.id))!.supersededByAssignmentId,
-        b.id,
-      );
-      expect(
-        (await storedAssignment(d.id))!.supersededByAssignmentId,
-        c.id,
-      );
+      ]),
+      isFalse,
+    );
+    final stableA = (await storedAssignment(source.id))!;
+    expect(stableA.lane, 1);
+    expect(stableA.supersededByAssignmentId, isNull);
+    expect((await storedAssignment(b.id))!.lane, 3);
+    expect((await storedAssignment(c.id))!.lane, 4);
+    expect(await storedAssignment(hop1.moved.id), isNull);
+    expect(await storedAssignment(hop2.moved.id), isNull);
+    expect(await placeholderFor(b.id), isTrue);
+    expect(await placeholderFor(c.id), isTrue);
+  });
 
-      // The replay: both aggregates are no-ops and the matrix stays put —
-      // no later sync is needed to restore A.
-      expect(
-        await inst.applier.applyAggregate([
-          changeFor(b, supersedes: other.id.value),
-          placeholderChangeFor(b, placeholderId: phB),
-        ]),
-        isFalse,
-      );
-      expect(
-        await inst.applier.applyAggregate([
-          changeFor(c, supersedes: d.id.value),
-          placeholderChangeFor(c, placeholderId: phC),
-        ]),
-        isFalse,
-      );
-      final stableA = (await storedAssignment(source.id))!;
-      expect(stableA.lane, 1);
-      expect(stableA.supersededByAssignmentId, isNull);
-      expect((await storedAssignment(b.id))!.lane, 3);
-      expect((await storedAssignment(c.id))!.lane, 4);
-      expect(await storedAssignment(hop1.moved.id), isNull);
-      expect(await storedAssignment(hop2.moved.id), isNull);
-      expect(await placeholderFor(b.id), isTrue);
-      expect(await placeholderFor(c.id), isTrue);
-    },
+  test('a later sync cycle unwinds through a hop the push settled as failed and restores the original assignment', () async {
+    // Same two-hop setup as the pending-chain test — A moves lane 1 -> 3 ->
+    // 4 as two hops (A0 -> A1 -> A2) — but the intervening sync's push
+    // settles hop1 as Conflict and hop2 as Rejected before C is pulled in a
+    // later cycle. The settled-but-failed hops are this installation's own
+    // moves the server never accepted, so the pull of C must still unwind
+    // through them and restore A0 live in lane 1.
+    source = core.MatrixAssignment.fromJson({...source.toJson(), 'lane': 1});
+    final hop1 = await pendingMove(source, lane: 3);
+    final hop2 = await pendingMove(hop1.moved, lane: 4);
+
+    // B's source: a different pilot, left at its loaded (null) lane.
+    final other = core.MatrixAssignment.fromJson(
+      exampleRows('matrix_assignment')[1],
+    );
+    // C's separate source D, stored live in lane 2: a third pilot, same
+    // round and group as A, so C's move into lane 4 collides with A2.
+    final d = core.MatrixAssignment.fromJson({
+      ...exampleRows('matrix_assignment')[2],
+      'lane': 2,
+    });
+    await inst.stores.of('MatrixAssignment').upsertJson(d.toJson());
+
+    // The pulled moves and their companion placeholder ids.
+    final b = movedRow(other, lane: 3);
+    final c = movedRow(d, lane: 4);
+    final phB = core.Id.create();
+    final phC = core.Id.create();
+
+    // Sync cycle 1 — pull B: A1 is superseded by A2, so B lands in lane 3
+    // and marks its own source; the A chain is untouched.
+    final pulledB = await inst.applier.applyAggregate([
+      changeFor(b, supersedes: other.id.value),
+      placeholderChangeFor(b, placeholderId: phB),
+    ]);
+    expect(pulledB, isTrue);
+    expect((await storedAssignment(b.id))!.lane, 3);
+    expect((await storedAssignment(b.id))!.supersededByAssignmentId, isNull);
+    expect(await placeholderFor(b.id), isTrue);
+    expect((await storedAssignment(other.id))!.supersededByAssignmentId, b.id);
+    expect(
+      (await storedAssignment(source.id))!.supersededByAssignmentId,
+      hop1.moved.id,
+    );
+    expect(
+      (await storedAssignment(hop1.moved.id))!.supersededByAssignmentId,
+      hop2.moved.id,
+    );
+    expect((await storedAssignment(hop2.moved.id))!.lane, 4);
+    expect(
+      (await storedAssignment(hop2.moved.id))!.supersededByAssignmentId,
+      isNull,
+    );
+    expect(await placeholderFor(hop1.moved.id), isTrue);
+    expect(await placeholderFor(hop2.moved.id), isTrue);
+
+    // The intervening push settles the hops. The engine persists the
+    // service's decision per mutation (`sync_engine.dart` `_recordResults`
+    // -> `mutation_processor.dart`): a losing ordinary move into a taken
+    // lane is a `unique_violation` conflict (the accepted side is the
+    // occupant), and the second hop is rejected because its supersede
+    // source was never stored server-side.
+    await settleOutcome(
+      hop1.moved.id,
+      outcome: core.MutationOutcome.conflict,
+      reasonCode: 'unique_violation',
+    );
+    await settleOutcome(
+      hop2.moved.id,
+      outcome: core.MutationOutcome.rejected,
+      reasonCode: 'invalid_payload',
+    );
+
+    // The first move's status after the push: Conflict/unique_violation,
+    // with the second hop Rejected — the records are kept settled.
+    final settledRecords = (await inst.stores.of('MutationRecord').all())
+        .cast<core.MutationRecord>()
+        .where(
+          (r) =>
+              r.entityType == 'MatrixAssignment' &&
+              (r.entityId == hop1.moved.id || r.entityId == hop2.moved.id),
+        )
+        .toList();
+    expect(settledRecords, hasLength(2));
+    final settledHop1 = settledRecords.singleWhere(
+      (r) => r.entityId == hop1.moved.id,
+    );
+    expect(settledHop1.outcome, core.MutationOutcome.conflict);
+    expect(settledHop1.reasonCode, 'unique_violation');
+    final settledHop2 = settledRecords.singleWhere(
+      (r) => r.entityId == hop2.moved.id,
+    );
+    expect(settledHop2.outcome, core.MutationOutcome.rejected);
+    expect(settledHop2.reasonCode, 'invalid_payload');
+
+    // Sync cycle 2 — pull C into lane 4 with its separate source D: the
+    // collision with the live A2 unwinds through the settled-failed hops
+    // and restores A0. Under the old predicate this is where A vanished
+    // (A1 parked under B, A0 left superseded).
+    final pulledC = await inst.applier.applyAggregate([
+      changeFor(c, supersedes: d.id.value),
+      placeholderChangeFor(c, placeholderId: phC),
+    ]);
+    expect(pulledC, isTrue);
+    // The full live matrix: A in 1, B in 3, C in 4.
+    final keptA = (await storedAssignment(source.id))!;
+    expect(keptA.lane, 1);
+    expect(keptA.supersededByAssignmentId, isNull);
+    expect(await placeholderFor(source.id), isTrue);
+    // The intermediate hops and their companion placeholders are gone.
+    expect(await storedAssignment(hop1.moved.id), isNull);
+    expect(await placeholderFor(hop1.moved.id), isFalse);
+    expect(await storedAssignment(hop2.moved.id), isNull);
+    expect(await placeholderFor(hop2.moved.id), isFalse);
+    // B and C are preserved in their lanes, with their placeholders.
+    final keptB = (await storedAssignment(b.id))!;
+    expect(keptB.lane, 3);
+    expect(keptB.supersededByAssignmentId, isNull);
+    expect(await placeholderFor(b.id), isTrue);
+    final keptC = (await storedAssignment(c.id))!;
+    expect(keptC.lane, 4);
+    expect(keptC.supersededByAssignmentId, isNull);
+    expect(await placeholderFor(c.id), isTrue);
+    // The sources are marked by the moves that supersede them.
+    expect((await storedAssignment(other.id))!.supersededByAssignmentId, b.id);
+    expect((await storedAssignment(d.id))!.supersededByAssignmentId, c.id);
+
+    // The settled hop records survive the unwind: the yield removes rows
+    // and placeholders, never outbox records, and settled records are
+    // terminal — the engine only re-sends `Pending` — so nothing is
+    // re-pushed.
+    final survivingRecords = (await inst.stores.of('MutationRecord').all())
+        .cast<core.MutationRecord>()
+        .where(
+          (r) =>
+              r.entityType == 'MatrixAssignment' &&
+              (r.entityId == hop1.moved.id || r.entityId == hop2.moved.id),
+        )
+        .toList();
+    expect(survivingRecords, hasLength(2));
+    final survivingHop1 = survivingRecords.singleWhere(
+      (r) => r.entityId == hop1.moved.id,
+    );
+    expect(survivingHop1.outcome, core.MutationOutcome.conflict);
+    final survivingHop2 = survivingRecords.singleWhere(
+      (r) => r.entityId == hop2.moved.id,
+    );
+    expect(survivingHop2.outcome, core.MutationOutcome.rejected);
+
+    // The replay: both aggregates are no-ops and the matrix stays put —
+    // no later sync is needed to restore A.
+    expect(
+      await inst.applier.applyAggregate([
+        changeFor(b, supersedes: other.id.value),
+        placeholderChangeFor(b, placeholderId: phB),
+      ]),
+      isFalse,
+    );
+    expect(
+      await inst.applier.applyAggregate([
+        changeFor(c, supersedes: d.id.value),
+        placeholderChangeFor(c, placeholderId: phC),
+      ]),
+      isFalse,
+    );
+    final stableA = (await storedAssignment(source.id))!;
+    expect(stableA.lane, 1);
+    expect(stableA.supersededByAssignmentId, isNull);
+    expect((await storedAssignment(b.id))!.lane, 3);
+    expect((await storedAssignment(c.id))!.lane, 4);
+    expect(await storedAssignment(hop1.moved.id), isNull);
+    expect(await storedAssignment(hop2.moved.id), isNull);
+    expect(await placeholderFor(b.id), isTrue);
+    expect(await placeholderFor(c.id), isTrue);
+  });
+
+  /// Pulls B into lane 3 (A's first hop's lane) and settles both hops as the
+  /// service would, in [order]; no change targets lane 4.
+  Future<void> failedChainScenario({required bool firstHopFirst}) async {
+    source = core.MatrixAssignment.fromJson({...source.toJson(), 'lane': 1});
+    final hop1 = await pendingMove(source, lane: 3);
+    final hop2 = await pendingMove(hop1.moved, lane: 4);
+    final other = core.MatrixAssignment.fromJson(
+      exampleRows('matrix_assignment')[1],
+    );
+    final b = movedRow(other, lane: 3);
+    final phB = core.Id.create();
+    await inst.applier.applyAggregate([
+      changeFor(b, supersedes: other.id.value),
+      placeholderChangeFor(b, placeholderId: phB),
+    ]);
+    // Nothing collides, so the pull leaves A's chain as it is.
+    expect(await storedAssignment(hop2.moved.id), isNotNull);
+
+    final settlements = [
+      (hop1.moved.id, core.MutationOutcome.conflict, 'unique_violation'),
+      (hop2.moved.id, core.MutationOutcome.rejected, 'invalid_payload'),
+    ];
+    for (final (id, outcome, reason)
+        in firstHopFirst ? settlements : settlements.reversed) {
+      await settleOutcome(id, outcome: outcome, reasonCode: reason);
+    }
+
+    // Settling is enough: no later pulled change is needed. A is live in
+    // lane 1 and the refused chain and its placeholders are gone.
+    final keptA = (await storedAssignment(source.id))!;
+    expect(keptA.lane, 1);
+    expect(keptA.supersededByAssignmentId, isNull);
+    expect(await placeholderFor(source.id), isTrue);
+    expect(await storedAssignment(hop1.moved.id), isNull);
+    expect(await storedAssignment(hop2.moved.id), isNull);
+    expect(await placeholderFor(hop1.moved.id), isFalse);
+    expect(await placeholderFor(hop2.moved.id), isFalse);
+    // B stays in lane 3.
+    expect((await storedAssignment(b.id))!.lane, 3);
+    expect((await storedAssignment(b.id))!.supersededByAssignmentId, isNull);
+    expect(await placeholderFor(b.id), isTrue);
+
+    // Repeated syncs change nothing.
+    expect(
+      await inst.applier.applyAggregate([
+        changeFor(b, supersedes: other.id.value),
+        placeholderChangeFor(b, placeholderId: phB),
+      ]),
+      isFalse,
+    );
+    expect((await storedAssignment(source.id))!.lane, 1);
+    expect(await storedAssignment(hop2.moved.id), isNull);
+  }
+
+  test(
+    'a rejected move chain is unwound when the push settles, with no later '
+    'change to the final lane',
+    () => failedChainScenario(firstHopFirst: true),
   );
 
   test(
-    'a later sync cycle unwinds through a hop the push settled as failed and restores the original assignment',
-    () async {
-      // Same two-hop setup as the pending-chain test — A moves lane 1 -> 3 ->
-      // 4 as two hops (A0 -> A1 -> A2) — but the intervening sync's push
-      // settles hop1 as Conflict and hop2 as Rejected before C is pulled in a
-      // later cycle. The settled-but-failed hops are this installation's own
-      // moves the server never accepted, so the pull of C must still unwind
-      // through them and restore A0 live in lane 1.
-      source = core.MatrixAssignment.fromJson({...source.toJson(), 'lane': 1});
-      final hop1 = await pendingMove(source, lane: 3);
-      final hop2 = await pendingMove(hop1.moved, lane: 4);
-
-      // B's source: a different pilot, left at its loaded (null) lane.
-      final other = core.MatrixAssignment.fromJson(
-        exampleRows('matrix_assignment')[1],
-      );
-      // C's separate source D, stored live in lane 2: a third pilot, same
-      // round and group as A, so C's move into lane 4 collides with A2.
-      final d = core.MatrixAssignment.fromJson({
-        ...exampleRows('matrix_assignment')[2],
-        'lane': 2,
-      });
-      await inst.stores.of('MatrixAssignment').upsertJson(d.toJson());
-
-      // The pulled moves and their companion placeholder ids.
-      final b = movedRow(other, lane: 3);
-      final c = movedRow(d, lane: 4);
-      final phB = core.Id.create();
-      final phC = core.Id.create();
-
-      // Sync cycle 1 — pull B: A1 is superseded by A2, so B lands in lane 3
-      // and marks its own source; the A chain is untouched.
-      final pulledB = await inst.applier.applyAggregate([
-        changeFor(b, supersedes: other.id.value),
-        placeholderChangeFor(b, placeholderId: phB),
-      ]);
-      expect(pulledB, isTrue);
-      expect((await storedAssignment(b.id))!.lane, 3);
-      expect((await storedAssignment(b.id))!.supersededByAssignmentId, isNull);
-      expect(await placeholderFor(b.id), isTrue);
-      expect(
-        (await storedAssignment(other.id))!.supersededByAssignmentId,
-        b.id,
-      );
-      expect(
-        (await storedAssignment(source.id))!.supersededByAssignmentId,
-        hop1.moved.id,
-      );
-      expect(
-        (await storedAssignment(hop1.moved.id))!.supersededByAssignmentId,
-        hop2.moved.id,
-      );
-      expect((await storedAssignment(hop2.moved.id))!.lane, 4);
-      expect(
-        (await storedAssignment(hop2.moved.id))!.supersededByAssignmentId,
-        isNull,
-      );
-      expect(await placeholderFor(hop1.moved.id), isTrue);
-      expect(await placeholderFor(hop2.moved.id), isTrue);
-
-      // The intervening push settles the hops. The engine persists the
-      // service's decision per mutation (`sync_engine.dart` `_recordResults`
-      // -> `mutation_processor.dart`): a losing ordinary move into a taken
-      // lane is a `unique_violation` conflict (the accepted side is the
-      // occupant), and the second hop is rejected because its supersede
-      // source was never stored server-side.
-      await settleOutcome(
-        hop1.moved.id,
-        outcome: core.MutationOutcome.conflict,
-        reasonCode: 'unique_violation',
-      );
-      await settleOutcome(
-        hop2.moved.id,
-        outcome: core.MutationOutcome.rejected,
-        reasonCode: 'invalid_payload',
-      );
-
-      // The first move's status after the push: Conflict/unique_violation,
-      // with the second hop Rejected — the records are kept settled.
-      final settledRecords = (await inst.stores.of('MutationRecord').all())
-          .cast<core.MutationRecord>()
-          .where(
-            (r) =>
-                r.entityType == 'MatrixAssignment' &&
-                (r.entityId == hop1.moved.id || r.entityId == hop2.moved.id),
-          )
-          .toList();
-      expect(settledRecords, hasLength(2));
-      final settledHop1 = settledRecords.singleWhere(
-        (r) => r.entityId == hop1.moved.id,
-      );
-      expect(settledHop1.outcome, core.MutationOutcome.conflict);
-      expect(settledHop1.reasonCode, 'unique_violation');
-      final settledHop2 = settledRecords.singleWhere(
-        (r) => r.entityId == hop2.moved.id,
-      );
-      expect(settledHop2.outcome, core.MutationOutcome.rejected);
-      expect(settledHop2.reasonCode, 'invalid_payload');
-
-      // Sync cycle 2 — pull C into lane 4 with its separate source D: the
-      // collision with the live A2 unwinds through the settled-failed hops
-      // and restores A0. Under the old predicate this is where A vanished
-      // (A1 parked under B, A0 left superseded).
-      final pulledC = await inst.applier.applyAggregate([
-        changeFor(c, supersedes: d.id.value),
-        placeholderChangeFor(c, placeholderId: phC),
-      ]);
-      expect(pulledC, isTrue);
-      // The full live matrix: A in 1, B in 3, C in 4.
-      final keptA = (await storedAssignment(source.id))!;
-      expect(keptA.lane, 1);
-      expect(keptA.supersededByAssignmentId, isNull);
-      expect(await placeholderFor(source.id), isTrue);
-      // The intermediate hops and their companion placeholders are gone.
-      expect(await storedAssignment(hop1.moved.id), isNull);
-      expect(await placeholderFor(hop1.moved.id), isFalse);
-      expect(await storedAssignment(hop2.moved.id), isNull);
-      expect(await placeholderFor(hop2.moved.id), isFalse);
-      // B and C are preserved in their lanes, with their placeholders.
-      final keptB = (await storedAssignment(b.id))!;
-      expect(keptB.lane, 3);
-      expect(keptB.supersededByAssignmentId, isNull);
-      expect(await placeholderFor(b.id), isTrue);
-      final keptC = (await storedAssignment(c.id))!;
-      expect(keptC.lane, 4);
-      expect(keptC.supersededByAssignmentId, isNull);
-      expect(await placeholderFor(c.id), isTrue);
-      // The sources are marked by the moves that supersede them.
-      expect(
-        (await storedAssignment(other.id))!.supersededByAssignmentId,
-        b.id,
-      );
-      expect(
-        (await storedAssignment(d.id))!.supersededByAssignmentId,
-        c.id,
-      );
-
-      // The settled hop records survive the unwind: the yield removes rows
-      // and placeholders, never outbox records, and settled records are
-      // terminal — the engine only re-sends `Pending` — so nothing is
-      // re-pushed.
-      final survivingRecords = (await inst.stores.of('MutationRecord').all())
-          .cast<core.MutationRecord>()
-          .where(
-            (r) =>
-                r.entityType == 'MatrixAssignment' &&
-                (r.entityId == hop1.moved.id || r.entityId == hop2.moved.id),
-          )
-          .toList();
-      expect(survivingRecords, hasLength(2));
-      final survivingHop1 = survivingRecords.singleWhere(
-        (r) => r.entityId == hop1.moved.id,
-      );
-      expect(survivingHop1.outcome, core.MutationOutcome.conflict);
-      final survivingHop2 = survivingRecords.singleWhere(
-        (r) => r.entityId == hop2.moved.id,
-      );
-      expect(survivingHop2.outcome, core.MutationOutcome.rejected);
-
-      // The replay: both aggregates are no-ops and the matrix stays put —
-      // no later sync is needed to restore A.
-      expect(
-        await inst.applier.applyAggregate([
-          changeFor(b, supersedes: other.id.value),
-          placeholderChangeFor(b, placeholderId: phB),
-        ]),
-        isFalse,
-      );
-      expect(
-        await inst.applier.applyAggregate([
-          changeFor(c, supersedes: d.id.value),
-          placeholderChangeFor(c, placeholderId: phC),
-        ]),
-        isFalse,
-      );
-      final stableA = (await storedAssignment(source.id))!;
-      expect(stableA.lane, 1);
-      expect(stableA.supersededByAssignmentId, isNull);
-      expect((await storedAssignment(b.id))!.lane, 3);
-      expect((await storedAssignment(c.id))!.lane, 4);
-      expect(await storedAssignment(hop1.moved.id), isNull);
-      expect(await storedAssignment(hop2.moved.id), isNull);
-      expect(await placeholderFor(b.id), isTrue);
-      expect(await placeholderFor(c.id), isTrue);
-    },
+    'a rejected move chain is unwound whichever hop the push settles first',
+    () => failedChainScenario(firstHopFirst: false),
   );
+
+  test('a single failed move with no later move stays live', () async {
+    source = core.MatrixAssignment.fromJson({...source.toJson(), 'lane': 1});
+    final hop = await pendingMove(source, lane: 3);
+    await settleOutcome(
+      hop.moved.id,
+      outcome: core.MutationOutcome.rejected,
+      reasonCode: 'invalid_payload',
+    );
+    expect(await storedAssignment(hop.moved.id), isNotNull);
+    expect(await placeholderFor(hop.moved.id), isTrue);
+    expect(
+      (await storedAssignment(source.id))!.supersededByAssignmentId,
+      hop.moved.id,
+    );
+  });
 
   test('a failed apply leaves no partial yield', () async {
     // The laptop's pending move of another pilot's source into the lane, and
@@ -830,56 +887,53 @@ void _tests(Backend backend) {
     },
   );
 
-  test(
-    'an incoming re-flight does not yield a local ordinary move',
-    () async {
-      final pending = await pendingMove(source);
-      final reflight = core.MatrixAssignment.fromJson(
-        exampleRows('matrix_assignment')[10],
-      );
-      final incoming = core.MatrixAssignment.fromJson({
-        ...reflight.toJson(),
-        'id': core.Id.create().value,
-        'scheduled_round_id': source.scheduledRoundId.value,
-        'group': source.group,
-        'lane': 1,
-      });
+  test('an incoming re-flight does not yield a local ordinary move', () async {
+    final pending = await pendingMove(source);
+    final reflight = core.MatrixAssignment.fromJson(
+      exampleRows('matrix_assignment')[10],
+    );
+    final incoming = core.MatrixAssignment.fromJson({
+      ...reflight.toJson(),
+      'id': core.Id.create().value,
+      'scheduled_round_id': source.scheduledRoundId.value,
+      'group': source.group,
+      'lane': 1,
+    });
 
-      final changed = await inst.applier.apply(
-        core.ReplicatedChange(
-          scope: core.ContestScopeKey(reflight.contestId),
-          sequence: 1,
-          entityType: 'MatrixAssignment',
-          entityId: incoming.id,
-          revision: 1,
-          payload: incoming.toJson(),
-        ),
-      );
+    final changed = await inst.applier.apply(
+      core.ReplicatedChange(
+        scope: core.ContestScopeKey(reflight.contestId),
+        sequence: 1,
+        entityType: 'MatrixAssignment',
+        entityId: incoming.id,
+        revision: 1,
+        payload: incoming.toJson(),
+      ),
+    );
 
-      expect(changed, isTrue);
-      expect(await storedAssignment(incoming.id), isNotNull);
-      expect(await storedAssignment(pending.moved.id), isNotNull);
-      expect(await placeholderFor(pending.moved.id), isTrue);
-      expect(
-        (await storedAssignment(source.id))!.supersededByAssignmentId,
-        pending.moved.id,
-      );
+    expect(changed, isTrue);
+    expect(await storedAssignment(incoming.id), isNotNull);
+    expect(await storedAssignment(pending.moved.id), isNotNull);
+    expect(await placeholderFor(pending.moved.id), isTrue);
+    expect(
+      (await storedAssignment(source.id))!.supersededByAssignmentId,
+      pending.moved.id,
+    );
 
-      final records = (await inst.stores.of('MutationRecord').all())
-          .cast<core.MutationRecord>()
-          .where(
-            (r) =>
-                r.entityId == pending.moved.id ||
-                r.entityId == pending.placeholderId,
-          )
-          .toList();
-      expect(records, hasLength(2));
-      expect(
-        records.every((r) => r.outcome == core.MutationOutcome.pending),
-        isTrue,
-      );
-    },
-  );
+    final records = (await inst.stores.of('MutationRecord').all())
+        .cast<core.MutationRecord>()
+        .where(
+          (r) =>
+              r.entityId == pending.moved.id ||
+              r.entityId == pending.placeholderId,
+        )
+        .toList();
+    expect(records, hasLength(2));
+    expect(
+      records.every((r) => r.outcome == core.MutationOutcome.pending),
+      isTrue,
+    );
+  });
 
   test('a colliding local move yields inside a pulled aggregate, which applies whole', () async {
     // The laptop's pending move of another pilot's source into the lane.

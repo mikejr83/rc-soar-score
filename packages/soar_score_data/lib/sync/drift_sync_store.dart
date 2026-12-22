@@ -3,6 +3,8 @@ import 'package:soar_score_core/soar_score_core.dart' as core;
 
 import '../database.dart';
 import '../schema/tables/conflict_records_table.dart';
+import 'drift_replicated_change_applier.dart';
+import 'entity_stores.dart';
 import 'sql_placeholders.dart';
 import 'table_mapper.dart';
 
@@ -198,6 +200,16 @@ class DriftSyncStore implements core.SyncStore {
       );
     }
     await _mutations.upsert(updated.toJson());
+    if (current.entityType == 'MatrixAssignment' &&
+        (outcome == core.MutationOutcome.rejected ||
+            outcome == core.MutationOutcome.conflict)) {
+      // A failed move whose later moves can no longer be accepted must not
+      // leave them live: reconcile the chain now, in the same transaction.
+      await DriftReplicatedChangeApplier(
+        _db,
+        EntityStores.forDatabase(_db),
+      ).unwindFailedMoveChain(current.entityId);
+    }
   });
 
   @override

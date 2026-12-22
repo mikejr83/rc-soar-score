@@ -172,12 +172,11 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
         // Known limitation: a placeholder the director already scored cannot
         // be deleted without cascading those scores, so the collision fails
         // as before; the participation-index variant (same pilot, different
-        // lane) is out of scope too. A move chain the push settled as a
-        // failure is removed only when a later pulled change targets the
-        // slot its final row holds: a refusal records nothing server-side,
-        // so no change ever arrives to collide with it, and deterministic
-        // cleanup belongs to the push settlement — an engine and store hook
-        // beyond this applier, tracked as a follow-up.
+        // lane) is out of scope too. A move chain the push settles as a
+        // failure is reconciled when the outcome is recorded
+        // ([unwindFailedMoveChain], called by the sync store), since a
+        // refusal records nothing server-side and no pulled change would
+        // ever collide with it.
         final round = json['scheduled_round_id'];
         final group = json['group'];
         final lane = json['lane'];
@@ -254,6 +253,118 @@ class DriftReplicatedChangeApplier implements core.ReplicatedChangeApplier {
       return changed;
     });
   }
+
+  /// Reconciles a move chain after the push settled [failedId] — a
+  /// `MatrixAssignment` mutation of this installation — as a `Conflict` or
+  /// `Rejected`.
+  ///
+  /// A refusal records nothing on the service, so no pulled change ever
+  /// collides with the chain's last row. When [failedId] is a `Moved` row
+  /// that a later local move of the same pilot superseded, every move after
+  /// it depends on a move the service does not hold, so the whole chain from
+  /// [failedId] to its live head is removed (companion placeholders first) and
+  /// the predecessor of [failedId] comes back live, with whatever sits in its
+  /// lane unwound by the same recovery a pulled collision uses. The unwound
+  /// rows' own mutations stay in the outbox, as they do for a yield.
+  ///
+  /// A failed move with no later move is left alone: it stays live for the
+  /// director to see and decide, as before. Nothing is removed when a later
+  /// link is accepted, a link below [failedId] is a move that is still
+  /// `Pending`, or a placeholder in the chain already holds a score.
+  /// Returns whether the chain was unwound.
+  Future<bool> unwindFailedMoveChain(core.Id failedId) =>
+      _db.transaction<bool>(() async {
+        Future<({String type, String? next})?> row(String id) async {
+          final rows = await _db
+              .customSelect(
+                portableSql(
+                  _db,
+                  'SELECT assignment_type, superseded_by_assignment_id '
+                  'FROM matrix_assignments WHERE id = ?',
+                ),
+                variables: [Variable<String>(id)],
+              )
+              .get();
+          if (rows.isEmpty) return null;
+          return (
+            type: rows.single.read<String>('assignment_type'),
+            next: rows.single.read<String?>('superseded_by_assignment_id'),
+          );
+        }
+
+        final first = await row(failedId.value);
+        if (first == null || first.type != 'Moved' || first.next == null) {
+          return false;
+        }
+        // Forward: every later link must be this installation's own move
+        // that is not accepted.
+        final chain = <String>[failedId.value];
+        var next = first.next;
+        while (next != null) {
+          final link = await row(next);
+          if (link == null ||
+              link.type != 'Moved' ||
+              chain.contains(next) ||
+              !await _isUnwindableLocalMove(next)) {
+            return false;
+          }
+          chain.add(next);
+          next = link.next;
+        }
+        // Backward: a move below the failed one that is still pending is a
+        // live request the service may yet accept; it is not this chain's to
+        // undo.
+        var below = failedId.value;
+        while (true) {
+          final sources = await _db
+              .customSelect(
+                portableSql(
+                  _db,
+                  'SELECT id, assignment_type FROM matrix_assignments '
+                  'WHERE superseded_by_assignment_id = ?',
+                ),
+                variables: [Variable<String>(below)],
+              )
+              .get();
+          if (sources.isEmpty) break;
+          final id = sources.first.read<String>('id');
+          if (sources.first.read<String>('assignment_type') != 'Moved' ||
+              !await _isUnwindableLocalMove(id)) {
+            break;
+          }
+          if (await _mutations.count(
+                "entity_type = 'MatrixAssignment' AND entity_id = ? "
+                "AND outcome = 'Pending'",
+                [Variable<String>(id)],
+              ) >
+              0) {
+            return false;
+          }
+          below = id;
+        }
+        final marks = List.filled(chain.length, '?').join(', ');
+        final scored = await _db
+            .customSelect(
+              portableSql(
+                _db,
+                'SELECT '
+                '(SELECT COUNT(*) FROM score_attempts a '
+                'JOIN score_placeholders p ON a.score_placeholder_id = p.id '
+                'WHERE p.assignment_id IN ($marks)) + '
+                '(SELECT COUNT(*) FROM official_scores o '
+                'JOIN score_placeholders p ON o.score_placeholder_id = p.id '
+                'WHERE p.assignment_id IN ($marks)) AS n',
+              ),
+              variables: [
+                for (final id in [...chain, ...chain]) Variable<String>(id),
+              ],
+            )
+            .getSingle();
+        if (scored.read<int>('n') > 0) return false;
+        final head = core.Id.parse(chain.last);
+        await _yieldCollidingAssignment(head, head, null, <String>{});
+        return true;
+      });
 
   /// Yields [id], unwinds any unwoundable `Moved` sources it supersedes,
   /// and restores the surviving predecessor.
