@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
-import { Link } from "@/i18n/navigation";
+import type { Metadata } from 'next';
+import { Link } from '@/i18n/navigation';
 
-import { Callout, DraftNote } from "@/components/docs/bits";
-import { Figure } from "@/components/docs/figure";
-import { pageMetadata } from "@/lib/page-metadata";
+import { Callout } from '@/components/docs/bits';
+import { Figure } from '@/components/docs/figure';
+import { pageMetadata } from '@/lib/page-metadata';
 
-export const metadata: Metadata = pageMetadata("F5J score entry quick reference");
+export const metadata: Metadata = pageMetadata(
+  'F5J score entry quick reference',
+);
 
 /** F5J quick reference (`/docs/participant-scoring/disciplines/f5j`).
  *  Source: plan/business-requirements/disciplines/f5j.md. */
@@ -16,11 +18,8 @@ export default function F5jScoringPage() {
         <b>F5J</b> · Quick reference
       </p>
       <h1>F5J score entry</h1>
-      <p className="lede">
-        The fields on the F5J form with the default configuration, and how
-        they turn into points.
-      </p>
-      <DraftNote />
+      <p className="lede">Quickly and easily enter your F5J flight scores.</p>
+
       <Figure
         caption="F5J score entry, default configuration"
         alt="The empty F5J score entry form."
@@ -39,15 +38,16 @@ export default function F5jScoringPage() {
           <tr>
             <td>Time flown</td>
             <td>
-              From launch to landing, truncated to the second, for example
-              9:42. Must be under the working time (600 s by default).
+              From launch to landing. Type digits, not a colon: 942 for 9:42.
+              The contest sets the precision — whole seconds by default. It must
+              stay under the working time (10 minutes by default).
             </td>
           </tr>
           <tr>
             <td>Launch height</td>
             <td>
               The altimeter reading at motor cut, in whole metres. Zero is not
-              possible; over 300 m asks for confirmation.
+              possible.
             </td>
           </tr>
           <tr>
@@ -61,15 +61,16 @@ export default function F5jScoringPage() {
             <td>Late landing</td>
             <td>
               You landed after the working time ended but within the one-minute
-              overfly. You keep the time; the landing bonus is forfeited and
-              greyed out.
+              overfly. Enter the time your timer recorded — max of 959 for a 10
+              minute window — and tick this; the landing bonus is forfeited and
+              the landing field is cleared.
             </td>
           </tr>
           <tr>
             <td>Motor restart</td>
             <td>
-              The motor ran again after launch. Scores zero. Shown only when the
-              contest allows restarts to be recorded.
+              You saved yourself a walk or the model. Scores zero. Shown only
+              when the contest allows restarts to be recorded.
             </td>
           </tr>
           <tr>
@@ -93,15 +94,17 @@ export default function F5jScoringPage() {
         </tbody>
       </table>
       <p>
-        Submitting an empty form is how an overflight past one minute is
-        recorded: the form warns that it is a zero and keeps it if you agree.
+        The form will not submit empty: it needs a time and a landing (or Late
+        landing), or one of the zero flags. If the model was still flying more
+        than a minute after the working time ended, the flight is a zero; the
+        F5J form has no switch for that case, so tell your director.
       </p>
 
       <h2>How the score is worked out</h2>
       <ol>
         <li>
-          <strong>Flight points</strong> = seconds flown × points per second
-          (1 by default).
+          <strong>Flight points</strong> = seconds flown &times; points per
+          second (1 by default).
         </li>
         <li>
           <strong>Height penalty</strong> = 0.5 points per metre up to the
@@ -109,8 +112,9 @@ export default function F5jScoringPage() {
           director can change them).
         </li>
         <li>
-          <strong>Raw score</strong> = flight points − height penalty + landing
-          bonus (none on a late landing), never below zero.
+          <strong>Raw score</strong> = flight points &minus; height penalty
+          &minus; flight penalty + landing bonus (none on a late landing), never
+          below zero.
         </li>
         <li>
           <strong>Group score</strong>: the best raw score in the group becomes
@@ -120,16 +124,19 @@ export default function F5jScoringPage() {
       <Callout label="Worked example">
         <p>
           Reference height 200 m. A pilot flies 9:30 (570 s), launched to 13 m
-          and lands for 45: 570 − 6.5 + 45 = 608.5 raw. A group-mate flies
-          9:55 to 46 m with a 50 landing: 595 − 23 + 50 = 622, the best in the
-          group, so 1000 points; the first pilot scores 608.5 ÷ 622 × 1000 =
-          978.3.
+          and lands for 45: 570 &minus; 6.5 + 45 = 608.5 raw. A group-mate
+          flies 9:55 to 46 m with a 50 landing: 595 &minus; 23 + 50 = 622,
+          the best in the group, so 1000 points; the first pilot scores 608.5
+          &divide; 622 &times; 1000 = 978.3.
         </p>
       </Callout>
       <p>
         Re-flights, drop rules and ties are the director&apos;s side of the
-        rules; results pages show them as described in{" "}
-        <Link href="/docs/contests-and-scores">Finding Contests and Results</Link>.
+        rules; results pages show them as described in{' '}
+        <Link href="/docs/contests-and-scores">
+          Finding Contests and Results
+        </Link>
+        .
       </p>
     </>
   );
