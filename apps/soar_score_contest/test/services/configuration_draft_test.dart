@@ -13,10 +13,16 @@ ConfigurationDraft _draft({
   Map<String, Object?> discipline = const {},
   ConfigPhase phase = ConfigPhase.before,
   int? lastDrawnRound,
+  DisciplineProfileWithRules? profile,
 }) => ConfigurationDraft.fromSaved(
   contest: configContest(),
-  revision: configRevision(1, core: core, discipline: discipline),
-  catalog: SettingCatalog.forProfile(SystemDisciplineProfiles.f5j),
+  revision: configRevision(
+    1,
+    core: core,
+    discipline: discipline,
+    profile: profile,
+  ),
+  catalog: SettingCatalog.forProfile(profile ?? SystemDisciplineProfiles.f5j),
   phase: phase,
   lastDrawnRound: lastDrawnRound,
 );
@@ -57,6 +63,59 @@ void main() {
   test('a time with more than 59 seconds is an error', () {
     final draft = _draft()..set('d_working_time', '10:75');
     expect(draft.errors['d_working_time'], contains('Seconds go up to 59'));
+  });
+
+  for (final (profile, maximum) in [
+    (SystemDisciplineProfiles.f3l, 360),
+    (SystemDisciplineProfiles.f5l, 390),
+  ]) {
+    group('${profile.profile.name}: the maximum flight time', () {
+      test('is a setting of its own beside the working time', () {
+        final draft = _draft(profile: profile);
+        expect(draft['d_target_time'], maximum);
+        expect(draft['d_working_time'], 540);
+        expect(
+          draft.catalog.byKey['d_target_time']!.label,
+          'Maximum Flight Time',
+        );
+        expect(draft.catalog.byKey['d_working_time']!.label, 'Working Time');
+        expect(draft.errors, isEmpty);
+      });
+
+      test('above the working time is refused, equal is allowed', () {
+        final draft = _draft(profile: profile)..set('d_target_time', '9:01');
+        expect(draft.errors, {
+          'd_target_time': 'Can’t be longer than the working time (9:00).',
+        });
+        draft.set('d_target_time', '9:00');
+        expect(draft.errors, isEmpty);
+      });
+
+      test('is checked when the working time is shortened', () {
+        final draft = _draft(profile: profile)..set('d_working_time', '5:00');
+        expect(draft.errors, {
+          'd_target_time': 'Can’t be longer than the working time (5:00).',
+        });
+        draft.set('d_target_time', '5:00');
+        expect(draft.errors, isEmpty);
+      });
+
+      test('a time that is not valid keeps its own message', () {
+        final draft = _draft(profile: profile)
+          ..setAll({'d_target_time': '9:75', 'd_working_time': '5:00'});
+        expect(draft.errors['d_target_time'], contains('Seconds go up to 59'));
+        draft.setAll({'d_target_time': '9:30', 'd_working_time': ''});
+        expect(draft.errors.keys, ['d_working_time']);
+      });
+    });
+  }
+
+  test('a discipline with only one of the two times is not checked', () {
+    final ales = _draft(profile: SystemDisciplineProfiles.ales)
+      ..set('d_target_time', '50:00');
+    expect(ales.errors, isEmpty);
+    final f5j = _draft()..set('d_working_time', '1:00');
+    expect(f5j.errors, isEmpty);
   });
 
   test('a bare number counts as minutes', () {

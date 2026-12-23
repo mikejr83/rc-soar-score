@@ -23,6 +23,7 @@ class ConfigurationValidation {
         _number(def);
       }
     }
+    _maximumFlightTime();
     _landingTable();
     _drops();
     _seeded();
@@ -113,6 +114,26 @@ class ConfigurationValidation {
 
   static String _plain(num value) =>
       value == value.roundToDouble() ? '${value.toInt()}' : '$value';
+
+  /// A discipline with both a maximum flight time and a working time (F3L and
+  /// F5L) needs the maximum to fit in the working time. The two may be equal.
+  void _maximumFlightTime() {
+    const target = '${SettingKeys.disciplinePrefix}target_time';
+    const working = '${SettingKeys.disciplinePrefix}working_time';
+    if (!draft.catalog.byKey.containsKey(target) ||
+        !draft.catalog.byKey.containsKey(working) ||
+        _errors.containsKey(target) ||
+        _errors.containsKey(working)) {
+      return;
+    }
+    final maximum = SettingValues.parseDuration(draft[target]);
+    final limit = SettingValues.parseDuration(draft[working]);
+    if (maximum != null && limit != null && maximum > limit) {
+      _errors[target] =
+          'Can’t be longer than the working time '
+          '(${SettingValues.formatDuration(limit)}).';
+    }
+  }
 
   void _landingTable() {
     final profile = draft.catalog.profile;

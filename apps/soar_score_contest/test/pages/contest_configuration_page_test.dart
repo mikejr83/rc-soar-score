@@ -330,6 +330,41 @@ void main() {
     expect(find.textContaining('Seconds go up to 59'), findsWidgets);
   });
 
+  testWidgets('F3L: a maximum flight time over the working time blocks Save', (
+    tester,
+  ) async {
+    final server = ConfigServer(
+      revision: configRevision(1, profile: SystemDisciplineProfiles.f3l),
+    );
+    await _pump(tester, server);
+    Finder input(String key) => find.descendant(
+      of: find.byKey(ValueKey('field-$key')),
+      matching: find.byType(TextField),
+    );
+    String text(String key) =>
+        tester.widget<TextField>(input(key)).controller!.text;
+
+    await _scrollTo(tester, input('d_target_time'));
+    expect(text('d_target_time'), '6:00');
+    expect(text('d_working_time'), '9:00');
+
+    await tester.enterText(input('d_target_time'), '9:30');
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Can’t be longer than the working time (9:00).'),
+      findsOneWidget,
+    );
+    expect(tester.widget<FilledButton>(_saveButton).onPressed, isNull);
+
+    await tester.enterText(input('d_target_time'), '7:00');
+    await tester.pumpAndSettle();
+    await tester.tap(_saveButton);
+    await tester.pumpAndSettle();
+    final discipline = (server.saved!['config'] as Map)['discipline'] as Map;
+    expect(discipline['target_time'], 420);
+    expect(discipline['working_time'], 540);
+  });
+
   testWidgets('a house rule shows the official value and resets to it', (
     tester,
   ) async {

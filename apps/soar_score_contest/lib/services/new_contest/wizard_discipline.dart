@@ -54,9 +54,34 @@ enum WizardDiscipline {
       'Out of bounds: >75 m from the landing marker',
     ],
   ),
+  f3l(
+    name: 'F3L',
+    task:
+        '2 m wooden (RES) gliders with a hi-start launch. Fly a set maximum '
+        'time within the working time, then land on the spot.',
+    time: '6:00 Maximum flight time · 9:00 Working time',
+    landing: 'RES landing circle: 100 - 30 pts within 15 m',
+    rules: [
+      'Flying past the maximum flight time loses 2 pts per second over',
+      'Late landing forfeits the landing bonus; over 30 s late scores 0',
+      'Out of bounds: outside the landing zone set by the contest director',
+    ],
+  ),
+  f5l(
+    name: 'F5L',
+    task:
+        '2 m wooden (RES) gliders with a limited electric launch. Fly a set '
+        'maximum time within the working time, then land on the spot.',
+    time: '6:30 Maximum flight time · 9:00 Working time',
+    landing: 'RES landing circle: 100 - 30 pts within 15 m',
+    rules: [
+      'Flying past the maximum flight time loses 2 pts per second over',
+      'Late landing forfeits the landing bonus; over 30 s late scores 0',
+      'Invalid launch limiter settings score 0; no launch height penalty',
+    ],
+  ),
   f3b(name: 'F3B', task: 'Multi-task: duration, distance and speed'),
-  f3k(name: 'F3K', task: 'Hand launch, a different task each round'),
-  f3l(name: 'F3L', task: 'Rules not defined yet');
+  f3k(name: 'F3K', task: 'Hand launch, a different task each round');
 
   const WizardDiscipline({
     required this.name,
@@ -88,7 +113,9 @@ enum WizardDiscipline {
     f3j => SystemDisciplineProfiles.f3jId,
     f5j => SystemDisciplineProfiles.f5jId,
     thermalDuration => SystemDisciplineProfiles.thermalId,
-    f3b || f3k || f3l => null,
+    f3l => SystemDisciplineProfiles.f3lId,
+    f5l => SystemDisciplineProfiles.f5lId,
+    f3b || f3k => null,
   };
 
   /// The card for the system profile [id], if it is one of the supported
