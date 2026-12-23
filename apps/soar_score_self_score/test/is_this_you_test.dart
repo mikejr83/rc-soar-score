@@ -380,6 +380,41 @@ void main() {
     expect(find.text('Is this you?'), findsOneWidget);
   });
 
+  testWidgets('two rapid taps on Try again only start one retry', (
+    tester,
+  ) async {
+    await _tall(tester);
+    final gate = Completer<List<LinkCandidate>>();
+    final repository = _GatedCandidates(gate);
+    await tester.pumpWidget(
+      _app(repository, const Scaffold(body: LinkCandidatesSection())),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Could not check for matching pilots.'), findsOneWidget);
+
+    // Tap twice rapidly without pumping between taps. The guard must block
+    // the second tap so only one retry request is started.
+    await tester.tap(find.text('Try again'));
+    await tester.tap(find.text('Try again'), warnIfMissed: false);
+    await tester.pump();
+
+    // Only the initial failed load plus one retry: the guard blocked the
+    // second tap.
+    expect(repository.candidateLoads, 2);
+
+    // The button is off while the retry is in flight.
+    expect(
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, 'Try again'))
+          .onPressed,
+      isNull,
+    );
+
+    gate.complete(repository.candidates);
+    await tester.pumpAndSettle();
+    expect(find.text('Is this you?'), findsOneWidget);
+  });
+
   testWidgets('the Try again button works again after a failed retry', (
     tester,
   ) async {

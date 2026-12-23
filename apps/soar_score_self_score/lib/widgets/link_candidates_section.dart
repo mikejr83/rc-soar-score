@@ -25,6 +25,7 @@ class _LinkCandidatesSectionState extends State<LinkCandidatesSection>
   Future<List<LinkCandidate>>? _future;
   Object? _repository;
   final _answered = <String>{};
+  bool _retrying = false;
 
   @override
   void didChangeDependencies() {
@@ -37,8 +38,12 @@ class _LinkCandidatesSectionState extends State<LinkCandidatesSection>
   }
 
   void _retry() {
+    if (_retrying) return;
+    _retrying = true;
     setState(() {
-      _future = context.repository.linkCandidates();
+      _future = context.repository.linkCandidates().whenComplete(() {
+        _retrying = false;
+      });
     });
   }
 
