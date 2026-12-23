@@ -99,6 +99,40 @@ final _disciplines = [
     landingPresent: {'points_50', 'points_45', 'points_0'},
     landingAbsent: {'points_100', 'points_47'},
   ),
+  _Discipline(
+    'F3L',
+    core.SystemDisciplineProfiles.f3lId,
+    'f3l-1',
+    const {},
+    fields: {
+      'time_flown',
+      'landing',
+      'late_landing',
+      'out_of_bounds',
+      'overflight_gt_30s',
+      'flight_penalty',
+    },
+    // The RES table equals the F3J table.
+    landingPresent: {'points_100', 'points_99', 'points_50', 'points_0'},
+    landingAbsent: {'points_25'},
+  ),
+  _Discipline(
+    'F5L',
+    core.SystemDisciplineProfiles.f5lId,
+    'f5l-1',
+    const {},
+    fields: {
+      'time_flown',
+      'landing',
+      'late_landing',
+      'out_of_bounds',
+      'overflight_gt_30s',
+      'limiter_invalid',
+      'flight_penalty',
+    },
+    landingPresent: {'points_100', 'points_99', 'points_50', 'points_0'},
+    landingAbsent: {'points_25'},
+  ),
 ];
 
 /// The participant routes for every duration discipline through the deployed
