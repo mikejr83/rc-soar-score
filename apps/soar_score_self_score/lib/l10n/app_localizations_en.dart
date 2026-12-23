@@ -403,6 +403,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get zeroReasonOverflight => 'overflight over one minute';
 
   @override
+  String get zeroReasonOver30Late => 'over 30 seconds late';
+
+  @override
+  String get zeroReasonLimiterInvalid => 'launch limiter invalid';
+
+  @override
   String get homeHeadline => 'Score your flights at the field';
 
   @override
@@ -1088,4 +1094,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get entryOverflightRefused =>
       'The time is more than a minute past the target. Switch on over-flight of more than one minute; the flight then scores zero.';
+
+  @override
+  String entryTimeMaximum(String maximum) {
+    return 'Maximum flight time $maximum: each second over it is taken off.';
+  }
+
+  @override
+  String entryTimePastMaximum(String maximum, String counted) {
+    return 'Past the maximum flight time of $maximum, so it counts as $counted.';
+  }
+
+  @override
+  String entryTimeNotUnderWorkingTime(String time) {
+    return 'The time must be under the working time of $time.';
+  }
+
+  @override
+  String get entryLateLandingHint =>
+      'Landed up to 30 seconds after the working time ended. The flight time counts; the landing scores zero.';
+
+  @override
+  String get entryOutOfBoundsZoneHint =>
+      'Landed outside the landing zone set by the contest director. The flight scores zero.';
+
+  @override
+  String get entryOver30LateLabel => 'Over 30 seconds late';
+
+  @override
+  String get entryOver30LateHint =>
+      'Landed more than 30 seconds after the working time ended. The flight scores zero.';
+
+  @override
+  String get entryLimiterInvalidLabel => 'Launch limiter invalid';
+
+  @override
+  String get entryLimiterInvalidHint =>
+      'The launch limiter was not set as the rules require. The flight scores zero.';
 }

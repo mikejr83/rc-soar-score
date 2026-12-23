@@ -38,6 +38,8 @@ class ScoreDraft {
     this.outOfBounds = false,
     this.noAltitude = false,
     this.overflight = false,
+    this.over30Late = false,
+    this.limiterInvalid = false,
     this.pending,
   });
 
@@ -51,6 +53,8 @@ class ScoreDraft {
     outOfBounds: json['outOfBounds'] as bool? ?? false,
     noAltitude: json['noAltitude'] as bool? ?? false,
     overflight: json['overflight'] as bool? ?? false,
+    over30Late: json['over30Late'] as bool? ?? false,
+    limiterInvalid: json['limiterInvalid'] as bool? ?? false,
     pending: json['pending'] == null
         ? null
         : PendingSubmission.fromJson(
@@ -67,6 +71,8 @@ class ScoreDraft {
   final bool outOfBounds;
   final bool noAltitude;
   final bool overflight;
+  final bool over30Late;
+  final bool limiterInvalid;
 
   /// Set once the pilot has pressed Submit and until the server answers.
   final PendingSubmission? pending;
@@ -81,6 +87,8 @@ class ScoreDraft {
     'outOfBounds': outOfBounds,
     'noAltitude': noAltitude,
     'overflight': overflight,
+    'over30Late': over30Late,
+    'limiterInvalid': limiterInvalid,
     'pending': pending?.toJson(),
   };
 }

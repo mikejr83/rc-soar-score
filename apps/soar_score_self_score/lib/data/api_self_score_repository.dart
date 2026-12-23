@@ -906,6 +906,8 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
         for (final field in entry.fields)
           if (field.key == 'time_flown') field.precision,
       ].firstOrNull,
+      targetTime: entry.targetTime,
+      workingTime: entry.workingTime,
       landingTable: [
         for (final option in entry.landingTable)
           LandingResult(
