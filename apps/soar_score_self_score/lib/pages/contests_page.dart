@@ -146,13 +146,20 @@ class _SignedOut extends StatefulWidget {
 
 class _SignedOutState extends State<_SignedOut> {
   bool _failed = false;
+  bool _busy = false;
 
   Future<void> _signIn() async {
-    setState(() => _failed = false);
+    if (_busy) return;
+    setState(() {
+      _failed = false;
+      _busy = true;
+    });
     try {
       await widget.auth.signIn();
     } on AuthException {
       if (mounted) setState(() => _failed = true);
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
@@ -162,6 +169,9 @@ class _SignedOutState extends State<_SignedOut> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final available = widget.auth.isAvailable;
+    // Off while Auth0 starts or a sign-in is out: both start the same
+    // callback handling, which must run once.
+    final enabled = available && !widget.auth.isInitializing && !_busy;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -178,7 +188,7 @@ class _SignedOutState extends State<_SignedOut> {
               hint: available ? null : l10n.homeAccountsUnavailableHint,
               child: FilledButton(
                 style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
-                onPressed: available ? _signIn : null,
+                onPressed: enabled ? _signIn : null,
                 child: Text(l10n.signInButton),
               ),
             ),
