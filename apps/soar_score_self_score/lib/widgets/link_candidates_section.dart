@@ -58,6 +58,9 @@ class _LinkCandidatesSectionState extends State<LinkCandidatesSection>
         if (snapshot.hasError) {
           // A refused token is the sign-in ending: trying again cannot help.
           final signedOut = snapshot.error is SignedOutException;
+          // A retry is out: the new future waits with the old error still
+          // shown, so the button is off until it answers.
+          final retrying = snapshot.connectionState == ConnectionState.waiting;
           return Padding(
             padding: const EdgeInsets.only(bottom: 16),
             child: Row(
@@ -79,7 +82,7 @@ class _LinkCandidatesSectionState extends State<LinkCandidatesSection>
                   )
                 else
                   TextButton(
-                    onPressed: _retry,
+                    onPressed: retrying ? null : _retry,
                     child: Text(l10n.isThisYouRetry),
                   ),
               ],

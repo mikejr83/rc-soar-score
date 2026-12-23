@@ -422,6 +422,62 @@ void main() {
       expect(store.read(), isNotNull);
     },
   );
+
+  testWidgets('a second sign-in tap while one is out is ignored', (
+    tester,
+  ) async {
+    final auth = _GatedAuth()..signInGate = Completer<void>();
+    await _pump(
+      tester,
+      _Repository(const ContestsView(contests: [])),
+      auth: auth,
+    );
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
+    await tester.pump();
+    // The sign-in is out: the button is off, so no second call can start.
+    expect(
+      tester
+          .widget<FilledButton>(find.widgetWithText(FilledButton, 'Sign in'))
+          .onPressed,
+      isNull,
+    );
+    expect(auth.calls, ['sign-in']);
+
+    auth.signInGate!.complete();
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('the sign-in button works again after a failure', (
+    tester,
+  ) async {
+    final auth = _FailsOnceAuth();
+    await _pump(
+      tester,
+      _Repository(const ContestsView(contests: [])),
+      auth: auth,
+    );
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Sign-in could not be started. Try again.'),
+      findsOneWidget,
+    );
+    expect(auth.isSignedIn, isFalse);
+    // The failure settled: the button is on again, so a retry can start.
+    expect(
+      tester
+          .widget<FilledButton>(find.widgetWithText(FilledButton, 'Sign in'))
+          .onPressed,
+      isNotNull,
+    );
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
+    await tester.pumpAndSettle();
+    expect(auth.isSignedIn, isTrue);
+    expect(auth.signInCalls, 2);
+  });
 }
 
 class _FakeSignIn extends E2eAuthSession {
@@ -460,4 +516,29 @@ class _GatedRepository extends _Repository {
 class _SignedOutRepository extends SampleSelfScoreRepository {
   @override
   Future<ContestsView> contests() async => throw const SignedOutException();
+}
+
+/// Holds a sign-in with [signInGate], so a test can tap while one is out.
+class _GatedAuth extends E2eAuthSession {
+  Completer<void>? signInGate;
+  final calls = <String>[];
+
+  @override
+  Future<void> signIn({bool createAccount = false, String? returnTo}) async {
+    calls.add('sign-in');
+    await signInGate?.future;
+    await super.signIn(createAccount: createAccount, returnTo: returnTo);
+  }
+}
+
+/// Fails the first sign-in, then succeeds.
+class _FailsOnceAuth extends E2eAuthSession {
+  int signInCalls = 0;
+
+  @override
+  Future<void> signIn({bool createAccount = false, String? returnTo}) async {
+    signInCalls++;
+    if (signInCalls == 1) throw const AuthException('no');
+    await super.signIn(createAccount: createAccount, returnTo: returnTo);
+  }
 }
