@@ -23,7 +23,7 @@ Slice tests are in `apps/soar_score_server/test/api_slice/` and run on SQLite an
 ## What the checks assert
 
 - The score breakdown carries the discipline's own components: F5J launch height, F3J late landing and its fixed 30 point penalty, ALES motor restart and over-flight, Thermal over-flight and the landing tape.
-- The entry form offers only the fields the profile has (no launch height outside F5J, no late landing in ALES or Thermal, no motor restart in F3J or Thermal). The contest app suggests the over-flight status when a time is more than a minute past the target time.
+- The entry form offers only the fields the profile has (no launch height outside F5J, no late landing in ALES or Thermal, no motor restart in F3J, Thermal, F3L or F5L). F3L and F5L are not in the table above yet; their director entry is checked by `scoring_res_test.dart` and, against the real service, `res_scoring_embedded_test.dart`. The contest app suggests the over-flight status when a time is more than a minute past the target time.
 - A submitted attempt reads as preliminary and never as official until it is accepted; public standings equal the director's standings pilot for pilot.
 - A profile with no scoring support (F3B, F3K) is listed in the New Contest wizard as "Not supported yet" and cannot be selected, so no apparently working scoring path exists for it.
 

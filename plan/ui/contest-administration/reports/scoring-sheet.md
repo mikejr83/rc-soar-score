@@ -31,6 +31,8 @@ F5J Example:
 - Over 75m
 - Motor Restart\*
 
+F3L and F5L have Time, Landing and Out of bounds. The heading is not "Over 75m", because the contest director sets their landing zone.
+
 \* If the contest has this enabled.
 
 These columns then follow:

@@ -58,7 +58,7 @@ F5J example:
 - Landing (the points, not display value)
 - Launch Height
 
-F3J example
+F3J, ALES, Thermal Duration, F3L and F5L record no launch height, so they have two lines:
 
 - Time
 - Landing
