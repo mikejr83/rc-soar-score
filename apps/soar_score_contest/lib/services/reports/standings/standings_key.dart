@@ -29,9 +29,9 @@ abstract final class StandingsKey {
         if (partialRounds[round] case final partial?)
           l10n.standingsKeyPartial(round, partial),
       if (options.details)
-        table.isF3j
-            ? l10n.standingsKeyFlightDetails
-            : l10n.standingsKeyFlightDetailsHeight,
+        table.hasHeight
+            ? l10n.standingsKeyFlightDetailsHeight
+            : l10n.standingsKeyFlightDetails,
       if (page.isFirstSet && options.percentage) l10n.standingsKeyPct,
       if (page.isFirstSet && options.raw) l10n.standingsKeyRaw,
       if (page.penalty) l10n.standingsKeyPenalty,
