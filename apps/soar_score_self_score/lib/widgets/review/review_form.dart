@@ -73,6 +73,8 @@ class _ReviewFormState extends State<ReviewForm> {
   bool _outOfBounds = false;
   bool _noAltitude = false;
   bool _overflight = false;
+  bool _over30Late = false;
+  bool _limiterInvalid = false;
 
   _Phase _phase = _Phase.editing;
 
@@ -154,6 +156,8 @@ class _ReviewFormState extends State<ReviewForm> {
     _outOfBounds = values.outOfBounds;
     _noAltitude = values.noAltitude;
     _overflight = values.overflight;
+    _over30Late = values.over30Late;
+    _limiterInvalid = values.limiterInvalid;
     _landing = [
       for (final option in widget.data.landingTable)
         if (option.id == values.landingId) option,
@@ -172,9 +176,19 @@ class _ReviewFormState extends State<ReviewForm> {
   }
 
   bool get _zeroed =>
-      _outOfBounds || _motorRestart || _noAltitude || _overflight;
+      _outOfBounds ||
+      _motorRestart ||
+      _noAltitude ||
+      _overflight ||
+      _over30Late ||
+      _limiterInvalid;
 
   int get _decimals => widget.data.timeDecimalPlaces;
+
+  /// Whether the typed time is under the working time, when the server names
+  /// one; a time of the working time or more is refused.
+  bool get _underWorkingTime =>
+      (_timeInput.seconds ?? 0) < (widget.data.workingTime ?? double.infinity);
 
   /// The places to show a stored time with: the contest's, or more when the
   /// stored value has more, so the form never rounds the score as entered.
@@ -219,6 +233,8 @@ class _ReviewFormState extends State<ReviewForm> {
     outOfBounds: _outOfBounds,
     noAltitude: _noAltitude,
     overflight: _overflight,
+    over30Late: _over30Late,
+    limiterInvalid: _limiterInvalid,
     penalty: _penaltyValue ?? 0,
   );
 
@@ -238,7 +254,7 @@ class _ReviewFormState extends State<ReviewForm> {
     if (_noteTooLong) return false;
     if (_penaltyValue == null || _penaltyInvalid) return false;
     if (_zeroed) return true;
-    if (!_timeInput.isValid) return false;
+    if (!_timeInput.isValid || !_underWorkingTime) return false;
     if (widget.data.hasLaunchHeight && (_heightValue ?? 0) <= 0) return false;
     return _lateLanding || _landing != null;
   }
@@ -271,21 +287,33 @@ class _ReviewFormState extends State<ReviewForm> {
     bool? motorRestart,
     bool? noAltitude,
     bool? overflight,
+    bool? over30Late,
+    bool? limiterInvalid,
   }) {
     _update(() {
       // One zero reason at a time: the request carries a single reason, so
       // turning one on replaces the previous one instead of leaving a flag
       // on that the proposal would drop.
-      if (outOfBounds ?? motorRestart ?? noAltitude ?? overflight ?? false) {
+      if (outOfBounds ??
+          motorRestart ??
+          noAltitude ??
+          overflight ??
+          over30Late ??
+          limiterInvalid ??
+          false) {
         _outOfBounds = false;
         _motorRestart = false;
         _noAltitude = false;
         _overflight = false;
+        _over30Late = false;
+        _limiterInvalid = false;
       }
       _outOfBounds = outOfBounds ?? _outOfBounds;
       _motorRestart = motorRestart ?? _motorRestart;
       _noAltitude = noAltitude ?? _noAltitude;
       _overflight = overflight ?? _overflight;
+      _over30Late = over30Late ?? _over30Late;
+      _limiterInvalid = limiterInvalid ?? _limiterInvalid;
       if (_zeroed) {
         _time.clear();
         _height.clear();
@@ -584,8 +612,20 @@ class _ReviewFormState extends State<ReviewForm> {
           allowDecimal: true,
           changed: changed((a, b) => a.seconds != b.seconds),
           onChanged: (_) => _update(() {}),
-          errorText: editable ? _timeInput.error : null,
-          hint: timeFlownHint(l10n, decimals: _decimals, seconds: timeSeconds),
+          errorText: editable
+              ? _timeInput.error ??
+                    workingTimeError(
+                      l10n,
+                      seconds: timeSeconds,
+                      workingTime: widget.data.workingTime,
+                    )
+              : null,
+          hint: timeFlownHint(
+            l10n,
+            decimals: _decimals,
+            seconds: timeSeconds,
+            maximum: widget.data.targetTime,
+          ),
         ),
         const SizedBox(height: 18),
         if (widget.data.hasLaunchHeight) ...[
@@ -628,6 +668,9 @@ class _ReviewFormState extends State<ReviewForm> {
         if (widget.data.hasLateLanding)
           EntryToggleRow(
             label: 'Late landing',
+            hint: widget.data.usesLandingZone
+                ? l10n.entryLateLandingHint
+                : null,
             changed: changed((a, b) => a.lateLanding != b.lateLanding),
             value: _lateLanding,
             onChanged: editable && !_zeroed
@@ -650,7 +693,9 @@ class _ReviewFormState extends State<ReviewForm> {
         if (widget.data.hasOutOfBounds)
           EntryToggleRow(
             label: 'Out of bounds',
-            hint: 'Landed more than 75 m from the marker.',
+            hint: widget.data.usesLandingZone
+                ? l10n.entryOutOfBoundsZoneHint
+                : 'Landed more than 75 m from the marker.',
             changed: changed((a, b) => a.outOfBounds != b.outOfBounds),
             value: _outOfBounds,
             onChanged: editable
@@ -668,6 +713,26 @@ class _ReviewFormState extends State<ReviewForm> {
             value: _overflight,
             onChanged: editable
                 ? (value) => _setZeroing(overflight: value)
+                : null,
+          ),
+        if (widget.data.hasOver30Late)
+          EntryToggleRow(
+            label: l10n.entryOver30LateLabel,
+            hint: l10n.entryOver30LateHint,
+            changed: changed((a, b) => a.over30Late != b.over30Late),
+            value: _over30Late,
+            onChanged: editable
+                ? (value) => _setZeroing(over30Late: value)
+                : null,
+          ),
+        if (widget.data.hasLimiterInvalid)
+          EntryToggleRow(
+            label: l10n.entryLimiterInvalidLabel,
+            hint: l10n.entryLimiterInvalidHint,
+            changed: changed((a, b) => a.limiterInvalid != b.limiterInvalid),
+            value: _limiterInvalid,
+            onChanged: editable
+                ? (value) => _setZeroing(limiterInvalid: value)
                 : null,
           ),
         if (widget.data.hasNoAltitude)

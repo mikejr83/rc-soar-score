@@ -15,6 +15,8 @@ class EntryContext {
     this.taskType,
     this.fieldKeys = const [],
     this.timeDecimals,
+    this.targetTime,
+    this.workingTime,
     required this.landingTable,
     this.allowsMotorRestart = true,
     this.matrixRevision = 0,
@@ -49,8 +51,16 @@ class EntryContext {
   /// field. Null when the server did not say; the form then allows one.
   final int? timeDecimals;
 
+  /// The maximum flight time in seconds, past which each second loses points.
+  /// Null when the discipline has none, or the server does not name it.
+  final double? targetTime;
+
+  /// The working time in seconds, which a flown time must stay below. Null
+  /// when the server does not name it.
+  final double? workingTime;
+
   /// The fields the form knows how to show and submit, across the duration
-  /// disciplines it scores (F5J, F3J, ALES and Thermal Duration).
+  /// disciplines it scores (F5J, F3J, ALES, Thermal Duration, F3L and F5L).
   static const knownFieldKeys = {
     'time_flown',
     'launch_height',
@@ -60,6 +70,8 @@ class EntryContext {
     'out_of_bounds',
     'no_altitude_recorded',
     'overflight_gt_one_min',
+    'overflight_gt_30s',
+    'limiter_invalid',
     'flight_penalty',
   };
 
@@ -87,7 +99,7 @@ class EntryContext {
   /// Whether the pilot records a launch height (F5J).
   bool get hasLaunchHeight => _asked.contains('launch_height');
 
-  /// Whether a late landing can be recorded (F5J, F3J).
+  /// Whether a late landing can be recorded (F5J, F3J, F3L, F5L).
   bool get hasLateLanding => _asked.contains('late_landing');
 
   /// Whether a motor restart can be recorded: the discipline has one and the
@@ -104,6 +116,18 @@ class EntryContext {
   /// Whether an over-flight of more than a minute can be marked (ALES,
   /// Thermal Duration).
   bool get hasOverflight => _asked.contains('overflight_gt_one_min');
+
+  /// Whether a landing more than 30 seconds after the working time can be
+  /// marked (F3L, F5L).
+  bool get hasOver30Late => _asked.contains('overflight_gt_30s');
+
+  /// Whether an invalid launch limiter can be marked (F5L).
+  bool get hasLimiterInvalid => _asked.contains('limiter_invalid');
+
+  /// Whether out of bounds means outside a landing zone the contest director
+  /// sets, instead of 75 m from the marker. These are the classes that allow
+  /// a landing up to 30 seconds late (F3L, F5L).
+  bool get usesLandingZone => hasOver30Late;
 
   /// The decimals a typed time may have.
   int get timeDecimalPlaces => timeDecimals ?? 1;
