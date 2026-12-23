@@ -133,6 +133,74 @@ void main() {
     expect(controller.chosen, isEmpty);
   });
 
+  testWidgets('an F3L competition says what was assumed', (tester) async {
+    GliderScoreTable table(String name, List<Map<String, Object?>> rows) =>
+        GliderScoreTable(
+          name: name,
+          rows: rows,
+          rowCount: rows.length,
+          rowCapExceeded: false,
+        );
+    await open(
+      tester,
+      read: (_) async => GliderScoreImportResult(
+        id: Id.create(),
+        sourceDbFile: 'Contest.mdb',
+        tables: [
+          table('Comps', [
+            {
+              'CompNo': 1,
+              'CompName': 'Hi-start Open',
+              'GSCompClass': 'F3L',
+              'CompDate': '06/14/26 00:00:00',
+              'Drop1AtRound': 99,
+            },
+          ]),
+          table('CompPilots', [
+            {'CompNo': 1, 'PilotNo': 1},
+          ]),
+          table('Pilots', [
+            {'PilotNo': 1, 'FirstName': 'Ada', 'LastName': 'Lovelace'},
+          ]),
+          table('Dur', [
+            {'CompNo': 1, 'durTargetTime': 360, 'DurPointsPerSecond': 2},
+          ]),
+          table('Scores', [
+            {
+              'CompNo': 1,
+              'TaskNo': 1,
+              'RoundNo': 1,
+              'GroupNo': 1,
+              'ReFlightNo': 0,
+              'PilotNo': 1,
+              'SeqNo': 1,
+              'OriginalRoundNo': 1,
+              'Updated': 'True',
+              'Time1Mins': 555,
+              'Landing': 96,
+              'RawScore': 806,
+            },
+          ]),
+        ],
+      ),
+    );
+    expect(
+      find.textContaining(l10n.competitionImportWarningWorkingTime),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining(l10n.competitionImportWarningDrops),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining(l10n.competitionImportWarningOther(1)),
+      findsNothing,
+    );
+    await tester.tap(key('competition-import-row-1'));
+    await tester.pump();
+    expect(controller.chosen, {1});
+  });
+
   Future<void> toConfirm(WidgetTester tester) async {
     await tester.tap(key('competition-import-continue'));
     await tester.pumpAndSettle();

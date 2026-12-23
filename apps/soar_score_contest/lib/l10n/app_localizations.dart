@@ -1162,6 +1162,12 @@ abstract class AppLocalizations {
   /// **'Import GliderScore competitions'**
   String get competitionImportTitle;
 
+  /// Note on an F3L or F5L competition whose dropped rounds are not those of the FAI rules.
+  ///
+  /// In en, this message translates to:
+  /// **'The dropped rounds of this competition differ from the FAI rule for the class. The contest keeps GliderScore\'s setting.'**
+  String get competitionImportWarningDrops;
+
   /// Note on landing values that match no table entry.
   ///
   /// In en, this message translates to:
@@ -1203,6 +1209,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 round has flights without a score.} other{{count} rounds have flights without a score.}}'**
   String competitionImportWarningUnflown(int count);
+
+  /// Note on an F3L or F5L competition: the working time is assumed.
+  ///
+  /// In en, this message translates to:
+  /// **'GliderScore records no working time for this class. The contest uses the FAI working time of 9:00.'**
+  String get competitionImportWarningWorkingTime;
 
   /// Note on flights with nothing recorded.
   ///

@@ -14824,5 +14824,13 @@
   "scoreOffLimiterInvalid": "Desactivado mientras «Limitador de lanzamiento no válido» está activo",
   "@scoreOffLimiterInvalid": {
     "description": "Why another toggle cannot be turned on while Launch limiter invalid is on."
+  },
+  "competitionImportWarningWorkingTime": "GliderScore no registra un tiempo de trabajo para esta clase. El concurso usa el tiempo de trabajo FAI de 9:00.",
+  "@competitionImportWarningWorkingTime": {
+    "description": "Note on an F3L or F5L competition: the working time is assumed."
+  },
+  "competitionImportWarningDrops": "Las rondas descartadas de esta competición difieren de la regla FAI para la clase. El concurso conserva el ajuste de GliderScore.",
+  "@competitionImportWarningDrops": {
+    "description": "Note on an F3L or F5L competition whose dropped rounds are not those of the FAI rules."
   }
 }
