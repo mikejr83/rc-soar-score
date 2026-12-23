@@ -79,7 +79,9 @@ ScoreCheckResult runScoreCheck(
         c['motor_restart'] == true ||
         c['out_of_bounds'] == true ||
         c['no_altitude_recorded'] == true ||
-        c['overflight_gt_one_min'] == true;
+        c['overflight_gt_one_min'] == true ||
+        c['overflight_gt_30s'] == true ||
+        c['limiter_invalid'] == true;
     if (zeroed) continue;
     final time = c['time_flown'];
     if (time is num && time < minSeconds) {

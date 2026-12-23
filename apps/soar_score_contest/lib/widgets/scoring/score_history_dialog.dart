@@ -205,6 +205,7 @@ class _EntryTile extends StatelessWidget {
                 entry.components,
                 landings: landings,
                 latePenaltyPoints: latePenaltyPoints,
+                words: words,
               ),
             ),
             if (entry.reason != null)
