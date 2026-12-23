@@ -6,7 +6,8 @@ Ticket: [#1260](https://github.com/mikejr83/rc-soar-score/issues/1260), part of 
 
 - The scoring engine scores F3L and F5L flights through a shared `ResProfile`.
 - The app ships the two discipline profiles and the two RES landing tables, and an existing installation receives them at its next start.
-- Results of the existing disciplines do not change.
+- The server refuses to save an F3L or F5L configuration whose maximum flight time is above the working time.
+- Results of the existing disciplines do not change, and neither do the settings they accept.
 
 |                 |                                                                      |
 | --------------- | -------------------------------------------------------------------- |
@@ -21,6 +22,7 @@ Ticket: [#1260](https://github.com/mikejr83/rc-soar-score/issues/1260), part of 
 Do not do any of this here, even where it looks unfinished:
 
 - The New Contest wizard, its default for dropped rounds and the configuration page (#1261). `WizardDiscipline`, `ScoringSettings` and `ContestCreator` stay as they are.
+- A check on the configuration page of the app (#1261). This ticket adds the one on the server.
 - Score entry pages (#1262 and later), except the one `switch` in step 5.
 - The public site, `README.md` and `PRODUCT.md`. They must not say that F3L or F5L is supported before the release.
 - Demo contests (#1266) and the release (#1267).
@@ -326,8 +328,8 @@ class ResOptions extends Equatable {
       (v) => v > 0 && v < 3600,
       'above 0 and below 3600',
     );
-    if (target != null && workingTime != null && target > workingTime) {
-      bad('target_time', '"target_time" must not be above "working_time".');
+    if (target != null && workingTime != null) {
+      issues.addAll(timeIssues(target: target, workingTime: workingTime));
     }
     final pointsPerSecond = number(
       'points_per_second',
@@ -366,6 +368,20 @@ class ResOptions extends Equatable {
       ),
     );
   }
+
+  /// The problem with a [target] time above the [workingTime], both in
+  /// seconds; empty when they fit. They may be equal.
+  static List<ScoringIssue> timeIssues({
+    required num target,
+    required num workingTime,
+  }) => [
+    if (target > workingTime)
+      const ScoringIssue(
+        code: 'invalid_option',
+        fieldId: 'target_time',
+        message: '"target_time" must not be above "working_time".',
+      ),
+  ];
 
   /// Target-time scoring: points per second, the target time in seconds, and
   /// the fractional-second digits.
@@ -501,6 +517,15 @@ abstract class ResProfile extends DurationScoringProfile {
         ),
     ];
   }
+
+  /// The target time must not be above the working time. A contest that breaks
+  /// this is refused when it is configured, not first when it is scored.
+  @override
+  List<ScoringIssue> validateOptionCombination(Map<String, Object?> options) =>
+      ResOptions.timeIssues(
+        target: options['target_time']! as num,
+        workingTime: options['working_time']! as num,
+      );
 
   /// Calculates one flight.
   ///
@@ -798,6 +823,119 @@ Replace with:
 /// [ScoringProfile] stays the generic contract; a multi-task profile (F3K)
 /// extends it directly and never reaches this level.
 ```
+
+Next, the check of the two times when a contest is configured. The rule is in `ResOptions.timeIssues`, and the engine and the configuration check both use it. The configuration check gets it from the scoring profile, so it never names a discipline.
+
+#### Edit `packages/soar_score_core/lib/scoring/profile/scoring_profile.dart`
+
+Find:
+
+```dart
+  /// The definition of the field with [id], or null if none matches.
+```
+
+Replace with:
+
+```dart
+  /// Checks rules that span several contest options, after each option passed
+  /// its own checks. [options] are resolved: the defaults with the contest's
+  /// overrides over them. The default has none.
+  List<ScoringIssue> validateOptionCombination(Map<String, Object?> options) =>
+      const [];
+
+  /// The definition of the field with [id], or null if none matches.
+```
+
+#### Edit `packages/soar_score_core/lib/services/discipline_config_validator.dart`
+
+Every place that saves a new configuration calls `DisciplineConfigValidator.validate`, so no other file changes.
+
+Find:
+
+```dart
+import '../errors/scoring_validation_error.dart';
+```
+
+Replace with:
+
+```dart
+import '../errors/scoring_validation_error.dart';
+import '../errors/unknown_scoring_profile_error.dart';
+```
+
+Find:
+
+```dart
+import '../scoring/profile/scoring_issue.dart';
+```
+
+Replace with:
+
+```dart
+import '../scoring/profile/scoring_issue.dart';
+import '../scoring/profile/scoring_profile.dart';
+import '../scoring/profile/scoring_profile_registry.dart';
+```
+
+Find:
+
+```dart
+/// configuration fields of its discipline profile.
+```
+
+Replace with:
+
+```dart
+/// configuration fields of its discipline profile, and then against the rules
+/// of the scoring profile that span several settings.
+```
+
+Find:
+
+```dart
+    if (issues.isNotEmpty) throw ScoringValidationError(issues);
+  }
+```
+
+Replace with:
+
+```dart
+    if (issues.isEmpty) issues.addAll(_checkCombination(profile, discipline));
+    if (issues.isNotEmpty) throw ScoringValidationError(issues);
+  }
+
+  /// The problems between settings that are valid by themselves, by the rules
+  /// of the scoring profile. A discipline that has none yet has no such rules.
+  static List<ScoringIssue> _checkCombination(
+    DisciplineProfileWithRules profile,
+    Map<String, Object?> discipline,
+  ) {
+    final ScoringProfile scoring;
+    try {
+      scoring = ScoringProfileRegistry.standard().resolve(
+        profile.profile.type,
+        profile.profile.version,
+      );
+    } on UnknownScoringProfileError {
+      return const [];
+    }
+    return scoring.validateOptionCombination({
+      ...scoring.defaultOptions,
+      for (final MapEntry(:key, :value) in discipline.entries) key: ?value,
+    });
+  }
+```
+
+| Way to store a configuration                                                           | Checked                                                                                                                                                                                                |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `POST /contests/{id}/configuration`, on the hosted service and in the app's own server | Yes, through `ContestConfigurationService.save`. The answer is 400 `invalid_request`, and nothing is stored                                                                                            |
+| New Contest wizard, demo data                                                          | Yes, through the same service                                                                                                                                                                          |
+| GliderScore import, contest and restore                                                | Yes, in `contest_import_repository.dart`                                                                                                                                                               |
+| A change of only one of the two times                                                  | Yes. A save always holds all settings. One that is left out is the default, never the value of the revision before                                                                                     |
+| A different time for one round                                                         | Does not exist. A contest has one set of discipline settings for all rounds                                                                                                                            |
+| Synchronization from an installation, `.rcsoar` import and restoring an archive        | No, on purpose. They copy a revision that another installation has already saved and checked, and they check no setting of any discipline. Refusing one here would block the contest and not repair it |
+
+Do not add a check to the last row.
 
 Check:
 
@@ -2156,6 +2294,206 @@ void main() {
 }
 ```
 
+Now add tests for the configuration check to three existing files. Change nothing else in them.
+
+#### Edit `packages/soar_score_core/test/services/discipline_config_validator_test.dart`
+
+Find:
+
+```dart
+  group('a required setting with no default', () {
+```
+
+Replace with:
+
+```dart
+  for (final (shipped, scoring, target) in [
+    (SystemDisciplineProfiles.f3l, F3lProfile(), 360),
+    (SystemDisciplineProfiles.f5l, F5lProfile(), 390),
+  ]) {
+    group('${shipped.profile.name}: the maximum flight time', () {
+      const tooLong = ['target_time:invalid_option'];
+
+      test('may be the working time and never more', () {
+        expect(
+          problems({'target_time': 541, 'working_time': 540}, profile: shipped),
+          tooLong,
+        );
+        expect(
+          problems({'target_time': 540, 'working_time': 540}, profile: shipped),
+          isEmpty,
+        );
+      });
+
+      test('is checked against the default working time', () {
+        expect(problems({'target_time': 541}, profile: shipped), tooLong);
+        expect(problems({'target_time': 540}, profile: shipped), isEmpty);
+      });
+
+      test('is checked by its default against a shorter working time', () {
+        expect(
+          problems({'working_time': target - 1}, profile: shipped),
+          tooLong,
+        );
+        expect(problems({'working_time': target}, profile: shipped), isEmpty);
+        // An empty setting reads as its default too.
+        expect(
+          problems({
+            'target_time': null,
+            'working_time': target - 1,
+          }, profile: shipped),
+          tooLong,
+        );
+      });
+
+      test('is only compared when both times are valid', () {
+        expect(
+          problems({'target_time': 541, 'working_time': 0}, profile: shipped),
+          ['working_time:out_of_range'],
+        );
+      });
+
+      test('is refused with the words of the scoring engine', () {
+        const settings = {'target_time': 541, 'working_time': 540};
+        List<ScoringIssue> issuesOf(void Function() check) {
+          try {
+            check();
+          } on ScoringValidationError catch (e) {
+            return e.issues;
+          }
+          return const [];
+        }
+
+        final refused = issuesOf(
+          () => DisciplineConfigValidator.validate(shipped, settings),
+        );
+        expect(refused, hasLength(1));
+        expect(refused, issuesOf(() => scoring.options(settings)));
+      });
+    });
+  }
+
+  test('the other disciplines have no rule between their settings', () {
+    expect(problems({'working_time': 1}), isEmpty);
+    expect(
+      problems({'working_time': 1}, profile: SystemDisciplineProfiles.f3j),
+      isEmpty,
+    );
+    for (final profile in [
+      SystemDisciplineProfiles.ales,
+      SystemDisciplineProfiles.thermal,
+    ]) {
+      expect(problems({'target_time': 3599}, profile: profile), isEmpty);
+    }
+  });
+
+  group('a required setting with no default', () {
+```
+
+#### Edit `packages/soar_score_core/test/services/contest_configuration_service_test.dart`
+
+Find:
+
+```dart
+    test(
+      'rejects a landing table that does not exist or is not usable',
+```
+
+Replace with:
+
+```dart
+    test('rejects an F3L flight time above the working time', () async {
+      final f3lId = SystemDisciplineProfiles.f3lId;
+      final refused = throwsA(
+        isA<ScoringValidationError>().having(
+          (e) => [
+            for (final issue in e.issues) '${issue.fieldId}:${issue.code}',
+          ],
+          'issues',
+          ['target_time:invalid_option'],
+        ),
+      );
+
+      await expectLater(
+        save(
+          input(
+            profileId: f3lId,
+            discipline: {'target_time': 541, 'working_time': 540},
+          ),
+        ),
+        refused,
+      );
+      expect(revisions.stored, isEmpty);
+
+      await save(
+        input(
+          profileId: f3lId,
+          discipline: {'target_time': 500, 'working_time': 540},
+        ),
+      );
+      // Shortening the working time alone breaks the rule as well.
+      await expectLater(
+        save(
+          input(
+            base: 1,
+            profileId: f3lId,
+            discipline: {'target_time': 500, 'working_time': 480},
+          ),
+          key: 'm2',
+        ),
+        refused,
+      );
+      expect(revisions.stored, hasLength(1));
+
+      // A save holds every setting: one that is left out is the default of
+      // 360, not the 500 of the revision before.
+      final saved = await save(
+        input(base: 1, profileId: f3lId, discipline: {'working_time': 480}),
+        key: 'm3',
+      );
+      expect(saved.revision.revisionNumber, 2);
+    });
+
+    test(
+      'rejects a landing table that does not exist or is not usable',
+```
+
+#### Edit `packages/soar_score_api_handlers/test/handlers/configuration_handlers_test.dart`
+
+Find:
+
+```dart
+    test('a different discipline after the first revision is 409', () async {
+```
+
+Replace with:
+
+```dart
+    test('an F5L flight time above the working time is 400', () async {
+      final f5l = SystemDisciplineProfiles.f5lId.value;
+
+      // The default maximum flight time is 390 seconds.
+      final refused = await save(
+        _body(profile: f5l, discipline: {'working_time': 389}),
+      );
+      expect(refused.statusCode, 400);
+      final error = errorOf(await json(refused));
+      expect(error['code'], 'invalid_request');
+      expect(
+        error['message'],
+        contains('"target_time" must not be above "working_time".'),
+      );
+      expect(repository.configurations.stored, isEmpty);
+
+      final equal = await save(
+        _body(profile: f5l, discipline: {'working_time': 390}),
+      );
+      expect(equal.statusCode, 201);
+    });
+
+    test('a different discipline after the first revision is 409', () async {
+```
+
 The values that matter, worked out from the rules documents:
 
 | Case                         | F3L                                                     | F5L                                           |
@@ -2171,12 +2509,28 @@ The values that matter, worked out from the rules documents:
 | Before the dropped round     | 4 rounds: 500 + 700 + 800 + 900 = 2900, nothing dropped | 5 rounds: 2900 + 1000 = 3900, nothing dropped |
 | At the dropped round         | 5 rounds: 3900 - 500 = 3400, round 1 dropped            | 6 rounds: 4900 - 500 = 4400, round 1 dropped  |
 
-Check. The first two can run at the same time:
+The two times in a configuration. "Default" means that the setting is left out:
+
+| Maximum flight time | Working time | F3L                               | F5L                         |
+| ------------------- | ------------ | --------------------------------- | --------------------------- |
+| 541                 | 540          | refused                           | refused                     |
+| 540                 | 540          | saved                             | saved                       |
+| 541                 | default 540  | refused                           | refused                     |
+| default             | 359          | refused, the default is 360       | refused, the default is 390 |
+| default             | 360          | saved                             | refused                     |
+| default             | 389          | saved                             | refused                     |
+| default             | 390          | saved                             | saved                       |
+| 500, saved with 540 | then 480     | refused, the first revision stays | refused                     |
+
+Refused means one issue, `invalid_option` on `target_time`. An F5J or F3J contest with a working time of 1 s and an ALES or Thermal Duration contest with a target of 3599 s are still saved.
+
+Check. The commands after `dart format` can run at the same time:
 
 ```bash
 dart format packages apps
 (cd packages/soar_score_core && dart analyze --fatal-infos && dart test test/models test/scoring test/services test/sync)
-(cd packages/soar_score_data && dart analyze --fatal-infos . && dart test test/seeding test/repositories)
+(cd packages/soar_score_api_handlers && dart analyze --fatal-infos && dart test test/handlers/configuration_handlers_test.dart)
+(cd packages/soar_score_data && dart analyze --fatal-infos . && dart test test/seeding test/repositories test/services/contest_configuration_service_test.dart)
 (cd apps/soar_score_contest && flutter analyze --fatal-infos && flutter test test/server/embedded_server_test.dart test/services)
 ```
 
@@ -2352,6 +2706,18 @@ Replace with:
 The engine also scores F3L and F5L; their use in the apps is planned. F3K is defined below and planned.
 ```
 
+Find:
+
+```markdown
+The target time must not exceed the working time. A submitted
+```
+
+Replace with:
+
+```markdown
+The target time must not exceed the working time; a configuration that breaks this is refused when it is saved. A submitted
+```
+
 #### Edit `docs/shared-discipline-scoring-pipeline-plan.md`
 
 Find:
@@ -2439,6 +2805,7 @@ Expected: these files and no others.
 apps/soar_score_contest/lib/services/scoring/score_entry_settings.dart
 apps/soar_score_contest/test/server/embedded_server_test.dart
 docs/shared-discipline-scoring-pipeline-plan.md
+packages/soar_score_api_handlers/test/handlers/configuration_handlers_test.dart
 packages/soar_score_core/lib/models/discipline/system/system_f3l_profile.dart
 packages/soar_score_core/lib/models/discipline/system/system_f5l_profile.dart
 packages/soar_score_core/lib/models/discipline/system_discipline_profiles.dart
@@ -2446,15 +2813,19 @@ packages/soar_score_core/lib/models/landing/system_landing_tables.dart
 packages/soar_score_core/lib/models/sync/system_seed.dart
 packages/soar_score_core/lib/scoring/README.md
 packages/soar_score_core/lib/scoring/profile/duration_scoring_profile.dart
+packages/soar_score_core/lib/scoring/profile/scoring_profile.dart
 packages/soar_score_core/lib/scoring/profile/scoring_profile_registry.dart
 packages/soar_score_core/lib/scoring/recalculation/calculation_version.dart
 packages/soar_score_core/lib/scoring/res/ (7 files)
 packages/soar_score_core/lib/scoring/scoring.dart
+packages/soar_score_core/lib/services/discipline_config_validator.dart
 packages/soar_score_core/test/models/discipline/system_discipline_profiles_test.dart
 packages/soar_score_core/test/models/discipline/system_profiles_engine_test.dart
 packages/soar_score_core/test/models/landing/landing_table_with_results_test.dart
 packages/soar_score_core/test/scoring/recalculation/recalculate_res_contest_test.dart
 packages/soar_score_core/test/scoring/res/ (3 files)
+packages/soar_score_core/test/services/contest_configuration_service_test.dart
+packages/soar_score_core/test/services/discipline_config_validator_test.dart
 packages/soar_score_core/test/sync/sync_payload_contract.txt
 packages/soar_score_data/test/repositories/discipline_profile_repository_test.dart
 packages/soar_score_data/test/repositories/landing_table_repository_test.dart
@@ -2478,16 +2849,17 @@ Do not commit anything under `graphify-out/`. `AGENTS.md` says generated graph d
 
 ## Step 10: commit and pull request
 
-Make three commits. End each message with the attribution lines your own session gives you.
+Make four commits. End each message with the attribution lines your own session gives you.
 
 1. `feat(core): add the F3L and F5L scoring profiles`: `lib/scoring/` without its `README.md`, and `test/scoring/`.
 2. `feat(core): ship the F3L and F5L system data`: `lib/models/`, `test/models/`, the fingerprint, `packages/soar_score_data/` and `apps/`.
-3. `docs: record the F3L and F5L scoring profiles`: every `.md` file.
+3. `feat(core): refuse a flight time above the working time`: `discipline_config_validator.dart`, `test/services/` and `packages/soar_score_api_handlers/`.
+4. `docs: record the F3L and F5L scoring profiles`: every `.md` file.
 
 Open the pull request against `feature/f3l-f5l`, not `master`:
 
 - **Title:** `feat(core): add F3L and F5L scoring profiles and system data`
-- **Body:** what changed (shared `ResProfile`, two profiles, two landing tables, seed sequence 5); that the apps cannot select the classes yet; that the statement budget rose from 50 to 64 and why; "Implements #1260, part of #1258"; whether PostgreSQL ran locally; the checks you ran.
+- **Body:** what changed (shared `ResProfile`, two profiles, two landing tables, seed sequence 5); that a configuration with a maximum flight time above the working time is now refused with 400, and that synchronized and imported `.rcsoar` contests are not checked again; that the apps cannot select the classes yet; that the statement budget rose from 50 to 64 and why; "Implements #1260, part of #1258"; whether PostgreSQL ran locally; the checks you ran.
 
 CI runs on pull requests to `feature/**`. Wait for it and report the result.
 
@@ -2499,7 +2871,7 @@ Stop, change nothing more and report when:
 - a new test of step 7 fails. The code and the tests were run together before this plan was written, so a failure means that a copy or an edit went wrong. Compare first; never change an expected number;
 - `system_discipline_profiles_test.dart` says that a profile does not match its document;
 - the statement count is above 64;
-- a test of ALES, Thermal Duration, F3J or F5J fails.
+- a test of ALES, Thermal Duration, F3J or F5J fails, or one of them refuses a setting that it accepted before.
 
 ## Mistakes to avoid
 
@@ -2509,20 +2881,23 @@ Stop, change nothing more and report when:
 - Giving the late landing the 30 point penalty of F3J.
 - Editing the F3J tables or their dates. A shipped table never changes.
 - Renaming "Maximum Flight Time" to "Target Time". The key is `target_time`; the name is what the rules call it.
+- Comparing the two times in `ContestConfigurationService`, in a handler or by discipline name. `DisciplineConfigValidator` asks the scoring profile, and the GliderScore import uses that check too.
+- Refusing a maximum flight time that is equal to the working time.
 - Putting `f3l` and `f5l` in the middle of a list in `SystemDisciplineProfiles.all` or `SystemLandingTables.all`. They go last.
 
 ## Acceptance criteria
 
-| Criterion                                                              | Where                                                                                     |
-| ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Every worked example in both rules documents passes as a test          | `recalculate_res_contest_test.dart`: "the F3L worked examples", "the F5L worked examples" |
-| A flight more than one minute over the target still scores             | `res_scoring_test.dart`: "a flight more than a minute over the target still scores"       |
-| Each zero condition, late landing, a group of zeros                    | `res_scoring_test.dart`, and "a group of zeros scores zero in every mode"                 |
-| Dropped round: 4 and 5 rounds for F3L, 5 and 6 for F5L                 | `recalculate_res_contest_test.dart`: "the lowest score drops after round 5" and "... 6"   |
-| A time of the working time or more, and a target above it, are refused | `res_validation_test.dart`                                                                |
-| An existing installation receives the new profiles and tables          | `system_data_seeder_test.dart`: "an installation from before F3L and F5L gains them"      |
-| Results of the existing disciplines do not change                      | Their tests and `gliderscore_parity_test.dart` pass without edits                         |
-| No comment calls F3L a multi-task discipline                           | Steps 2 and 8                                                                             |
+| Criterion                                                                  | Where                                                                                                                  |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Every worked example in both rules documents passes as a test              | `recalculate_res_contest_test.dart`: "the F3L worked examples", "the F5L worked examples"                              |
+| A flight more than one minute over the target still scores                 | `res_scoring_test.dart`: "a flight more than a minute over the target still scores"                                    |
+| Each zero condition, late landing, a group of zeros                        | `res_scoring_test.dart`, and "a group of zeros scores zero in every mode"                                              |
+| Dropped round: 4 and 5 rounds for F3L, 5 and 6 for F5L                     | `recalculate_res_contest_test.dart`: "the lowest score drops after round 5" and "... 6"                                |
+| A time of the working time or more, and a target above it, are refused     | `res_validation_test.dart`                                                                                             |
+| A configuration with a target above the working time is refused when saved | `discipline_config_validator_test.dart`, `contest_configuration_service_test.dart`, `configuration_handlers_test.dart` |
+| An existing installation receives the new profiles and tables              | `system_data_seeder_test.dart`: "an installation from before F3L and F5L gains them"                                   |
+| Results of the existing disciplines do not change                          | Their tests and `gliderscore_parity_test.dart` pass without edits                                                      |
+| No comment calls F3L a multi-task discipline                               | Steps 2 and 8                                                                                                          |
 
 ## Contract for the later tickets
 
@@ -2543,9 +2918,11 @@ Later tickets can rely on these names. Changing one after a release needs a new 
 | Landing tables             | `SystemLandingTables.resStandard` (default, points) and `.resDistance` (meters), with `resStandardId` and `resDistanceId`                                                                                                      |
 | Seed sequence              | `SystemSeed.sequence` = 5                                                                                                                                                                                                      |
 
+| Configuration check | `ScoringProfile.validateOptionCombination(options)`, empty by default; `ResOptions.timeIssues`. A save with a target above the working time gives 400 `invalid_request` with the text `"target_time" must not be above "working_time".` |
+
 Two things the later tickets must handle:
 
-- **#1261:** the service that stores a configuration checks each field by itself, not the target against the working time. The engine refuses such a contest only when it calculates. The configuration page has to refuse it first.
+- **#1261:** the server refuses a maximum flight time above the working time, with a text that names the setting keys. The configuration page has to refuse it first, with its own text next to the field.
 - **#1262:** late landing together with a zero condition is refused. F3J accepts and ignores that combination, so a form copied from F3J must clear the late landing when a zero condition is chosen.
 
 ## Difficulty and model
@@ -2558,7 +2935,8 @@ Two things the later tickets must handle:
 
 ### What was tried before this plan was written
 
-All edits and new files were applied to a copy of the repository at `1e2f7cd5`, after the changes of #1259.
+All edits and new files were applied to a copy of `feature/f3l-f5l` at `ce0a5e72`, with #1259 merged, and to an earlier copy.
 
-- **Analyzed and passed on SQLite:** every Dart snippet; the tests of `soar_score_core` in `test/models`, `test/scoring`, `test/services`; all tests of the API, API handlers and sync packages; in the data package `test/seeding`, the two repository tests above and every test that uses system or demo data; the server's `test/api_slice`; the contest app's `test/server/embedded_server_test.dart` and its configuration, new-contest and scoring service tests.
+- **Analyzed and passed on SQLite:** every Dart snippet; the core, API handler and data package tests that step 7 names; the contest app's `test/server/embedded_server_test.dart` and its configuration, new-contest and scoring service tests; the import tests of the data package; the server's configuration synchronization tests.
+- **Passed in the earlier copy, before the configuration check was added:** all tests of the API, API handlers and sync packages, the server's `test/api_slice`, and the rest of the contest app's `test/services`.
 - **Not run:** anything on PostgreSQL, the complete `melos test` of step 9, and the end-to-end tests. No page changes, so the end-to-end tests are not part of this ticket.

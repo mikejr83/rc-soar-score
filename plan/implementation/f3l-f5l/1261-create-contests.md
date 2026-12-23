@@ -1050,7 +1050,7 @@ Stop, change nothing more and report when:
 
 - Adding `drop_after_rounds` to the F3J or F5J profile, or to the `discipline` options of a contest.
 - Refusing a maximum flight time that is equal to the working time.
-- Putting the check in the service or the engine. The engine already refuses such a contest when it calculates; the page has to refuse it first.
+- Changing the check on the server. #1260 already refuses such a configuration when it is saved; this ticket adds only the check on the page, so that the director sees the problem next to the field.
 - Removing the F3B and F3K cards. They stay, as "Not supported yet".
 - Writing that F3L or F5L is supported in `README.md`, `PRODUCT.md` or on the site.
 
