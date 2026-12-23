@@ -13,6 +13,9 @@ COPY packages/soar_score_api/pubspec.yaml ./packages/soar_score_api/
 COPY packages/soar_score_api_handlers/pubspec.yaml ./packages/soar_score_api_handlers/
 COPY packages/soar_score_core/pubspec.yaml ./packages/soar_score_core/
 COPY packages/soar_score_data/pubspec.yaml ./packages/soar_score_data/
+# Only the server's tests use soar_score_sync, but pub resolves dev dependencies
+# too, so its pubspec has to be here. Its source is not needed to compile.
+COPY packages/soar_score_sync/pubspec.yaml ./packages/soar_score_sync/
 
 RUN printf '%s\n' \
   'name: soar_score' \
@@ -25,6 +28,7 @@ RUN printf '%s\n' \
   '  - packages/soar_score_api_handlers' \
   '  - packages/soar_score_core' \
   '  - packages/soar_score_data' \
+  '  - packages/soar_score_sync' \
   > pubspec.yaml
 
 RUN dart pub get
