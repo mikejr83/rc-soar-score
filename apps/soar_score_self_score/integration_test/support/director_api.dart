@@ -12,6 +12,8 @@ const _f5jProfileId = '019a3c4a-8f2a-7b1c-9d4e-6f5a3b2c2b01';
 const f3jProfileId = '019a3c4f-8f2a-7b1c-9d4e-6f5a3b2c1a01';
 const alesProfileId = '019a3c4e-8f2a-7b1c-9d4e-6f5a3b2c1d01';
 const thermalProfileId = '019a3c4b-8f2a-7b1c-9d4e-6f5a3b2c3c01';
+const f3lProfileId = '019a3c50-8f2a-7b1c-9d4e-6f5a3b2c1a01';
+const f5lProfileId = '019a3c51-8f2a-7b1c-9d4e-6f5a3b2c1a01';
 const _pilotRoleId = '019c0000-0000-7000-8000-000000000030';
 const _helperRoleId = '019c0000-0000-7000-8000-000000000032';
 
