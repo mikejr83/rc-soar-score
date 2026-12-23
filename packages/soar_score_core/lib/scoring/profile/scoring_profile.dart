@@ -97,7 +97,8 @@ abstract class ScoringProfile {
 
   /// Contest options: profile defaults with [overrides] laid over them.
   ///
-  /// An override of an option the profile does not define is rejected.
+  /// A null override reads as the default, like one that is left out. An
+  /// override of an option the profile does not define is rejected.
   Map<String, Object?> resolveOptions([Map<String, Object?>? overrides]) {
     final unknown = (overrides?.keys ?? const <String>[]).where(
       (k) => !defaultOptions.containsKey(k),
@@ -112,7 +113,11 @@ abstract class ScoringProfile {
           ),
       ]);
     }
-    return Map.unmodifiable({...defaultOptions, ...?overrides});
+    return Map.unmodifiable({
+      ...defaultOptions,
+      if (overrides != null)
+        for (final MapEntry(:key, :value) in overrides.entries) key: ?value,
+    });
   }
 
   static List<ScoringIssue> _validateValue(
