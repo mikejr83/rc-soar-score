@@ -850,6 +850,15 @@
   "@competitionImportTitle": {
     "description": "Title of the dialog that imports competitions from a GliderScore database."
   },
+  "@competitionImportWarningDrops": {
+    "description": "Note on an F3L or F5L competition whose dropped rounds are not those of the FAI rules.",
+    "x-translations": {
+      "de": "Die gestrichenen Runden dieses Wettbewerbs weichen von der FAI-Regel für die Klasse ab. Der Wettbewerb behält die Einstellung von GliderScore.",
+      "es": "Las rondas descartadas de esta competición difieren de la regla FAI para la clase. El concurso conserva el ajuste de GliderScore.",
+      "fr": "Les manches éliminées de cette compétition diffèrent de la règle FAI pour la classe. Le concours conserve le réglage de GliderScore.",
+      "it": "Le manche scartate di questa competizione differiscono dalla regola FAI per la classe. La gara mantiene l'impostazione di GliderScore."
+    }
+  },
   "@competitionImportWarningLanding": {
     "description": "Note on landing values that match no table entry.",
     "placeholders": {
@@ -899,6 +908,15 @@
       "count": {
         "type": "int"
       }
+    }
+  },
+  "@competitionImportWarningWorkingTime": {
+    "description": "Note on an F3L or F5L competition: the working time is assumed.",
+    "x-translations": {
+      "de": "GliderScore erfasst für diese Klasse keine Arbeitszeit. Der Wettbewerb verwendet die FAI-Arbeitszeit von 9:00.",
+      "es": "GliderScore no registra un tiempo de trabajo para esta clase. El concurso usa el tiempo de trabajo FAI de 9:00.",
+      "fr": "GliderScore n'enregistre pas de temps de travail pour cette classe. Le concours utilise le temps de travail FAI de 9:00.",
+      "it": "GliderScore non registra un tempo di lavoro per questa classe. La gara usa il tempo di lavoro FAI di 9:00."
     }
   },
   "@competitionImportWarningZero": {
@@ -13497,6 +13515,7 @@
   "competitionImportTargetSynced": "This contest has been sent to the server and cannot be replaced yet. Delete it to import the competition again.",
   "competitionImportTargetUnchanged": "Imported before, and the file has not changed. Nothing will be written.",
   "competitionImportTitle": "Import GliderScore competitions",
+  "competitionImportWarningDrops": "The dropped rounds of this competition differ from the FAI rule for the class. The contest keeps GliderScore's setting.",
   "competitionImportWarningLanding": "{count, plural, =1{1 landing value is not in the landing table and is left out.} other{{count} landing values are not in the landing table and are left out.}}",
   "competitionImportWarningOther": "{count, plural, =1{1 more note: a setting was adjusted} other{{count} more notes: settings were adjusted}}",
   "competitionImportWarningReflights": "{count, plural, =1{1 re-flight is imported as an extra group after the regular groups of its round.} other{{count} re-flights are imported as extra groups after the regular groups of their rounds.}}",
@@ -13504,6 +13523,7 @@
   "competitionImportWarningRetirement": "{count, plural, =1{1 pilot is marked retired. The round they retired from is taken from their last score.} other{{count} pilots are marked retired. The round they retired from is taken from their last score.}}",
   "competitionImportWarningTeamNames": "Teams are named Team 1, Team 2 and so on, because GliderScore has no team names. You can rename them afterwards.",
   "competitionImportWarningUnflown": "{count, plural, =1{1 round has flights without a score.} other{{count} rounds have flights without a score.}}",
+  "competitionImportWarningWorkingTime": "GliderScore records no working time for this class. The contest uses the FAI working time of 9:00.",
   "competitionImportWarningZero": "{count, plural, =1{1 flight has no time, landing or penalty and is imported as a zero.} other{{count} flights have no time, landing or penalty and are imported as zeros.}}",
   "configActionClosing": "Closing the app",
   "configActionLeaving": "Leaving",

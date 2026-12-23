@@ -1,8 +1,7 @@
-import '../enums/landing_input_unit.dart';
 import '../models/imports/draw_import_draft.dart';
 import '../models/imports/restore_plan.dart';
-import '../models/landing/landing_table_with_results.dart';
 import '../models/landing/system_landing_tables.dart';
+import 'glider_score_landing.dart';
 
 /// The class-specific part of the score mapping, behind the [ClassMapper]
 /// registry. The restore mapper knows nothing about F5J: it asks the score
@@ -17,11 +16,15 @@ abstract class ClassScoreMapper {
   /// [tableRows] are the `LndgPoints` rows of the competition's table
   /// (`Distance` is the value a scorer picks, `Points` what it awards);
   /// [observed] are the non-zero landing values found in its scored flights.
+  /// A value can have a fraction (0.2 m); both use [landingValue]'s form.
+  /// [openFlights] says that drawn flights have no score yet, so the contest
+  /// can still need the values nobody has landed on.
   LandingSelection selectLanding({
     required int? sourceTableNo,
     required String? sourceTableName,
-    required List<({int value, num points})> tableRows,
-    required Set<int> observed,
+    required List<LandingRow> tableRows,
+    required Set<num> observed,
+    required bool openFlights,
   });
 
   /// One scored flight's values, or the reason it cannot be represented.
@@ -66,6 +69,49 @@ class FlightValues {
   bool get isRefused => refusal != null;
 }
 
+/// GliderScore's values of [flight] as they are kept in the raw components of
+/// the restored attempt; a value the file does not have is left out.
+Map<String, Object?> rawComponentsOf(FlightDraft flight) => {
+  'time_1_mins': flight.time1Mins,
+  'time_1_secs': flight.time1Secs,
+  'time_2_mins': flight.time2Mins,
+  'time_2_secs': flight.time2Secs,
+  'flight_score_deduction': flight.flightScoreDeduction,
+  'landing': flight.landing,
+  'penalty': flight.penalty,
+  'motor_restarted': flight.motorRestarted,
+  'helper': flight.helper,
+  'laps': flight.laps,
+  'landing_over_75m': flight.landingOver75m,
+  'draw_frequency': flight.drawFrequency,
+  'scores_checked': flight.scoresChecked,
+  'original_round_no': flight.originalRoundNo,
+  'raw_score': flight.rawScore,
+  'normalised_score': flight.normalisedScore,
+}..removeWhere((_, v) => v == null);
+
+/// The whole seconds of a packed `M:SS` time: 1458 is 14 minutes 58 seconds.
+/// No time is 0. Null when [packed] is negative, has a fraction or has more
+/// than 59 seconds.
+int? unpackSeconds(num? packed) {
+  final value = packed ?? 0;
+  if (value < 0 || value != value.truncate() || value % 100 >= 60) return null;
+  return (value ~/ 100) * 60 + (value % 100).toInt();
+}
+
+/// The seconds of a packed `M:SS` time that can have a fraction: 555.4 is
+/// 5 minutes 55.4 seconds. GliderScore writes one when the competition times
+/// with decimals. Three decimals are kept, the most it offers; a whole value
+/// stays an `int`. Null when [packed] is negative or has 60 seconds or more.
+num? unpackFractionalSeconds(num? packed) {
+  // Whole thousandths, so 555.4 does not become 355.39999999999998.
+  final thousandths = ((packed ?? 0) * 1000).round();
+  final rest = thousandths % 100000;
+  if (thousandths < 0 || rest >= 60000) return null;
+  final total = (thousandths ~/ 100000) * 60000 + rest;
+  return total % 1000 == 0 ? total ~/ 1000 : total / 1000;
+}
+
 /// F5J: duration, launch height, landing, penalty and motor restart.
 ///
 /// Mapping rules: ADR 0006 amendment 2 and mapping plan 5.5.4.
@@ -76,96 +122,23 @@ class F5jScoreMapper extends ClassScoreMapper {
   LandingSelection selectLanding({
     required int? sourceTableNo,
     required String? sourceTableName,
-    required List<({int value, num points})> tableRows,
-    required Set<int> observed,
-  }) {
-    if (observed.isEmpty) {
-      return LandingSelection(
-        match: LandingMatch.none,
-        systemTable: _standard,
-        sourceTableNo: sourceTableNo,
-      );
-    }
-    // What GliderScore awarded for each landing value. A file without the
-    // table is read as GliderScore's default "F5J Enter Points": the value is
-    // the points.
-    final pointsOf = <int, num>{for (final r in tableRows) r.value: r.points};
-    num? awarded(int value) => tableRows.isEmpty ? value : pointsOf[value];
-
-    final candidates = <_Candidate>[
-      _Candidate.system(_standard, SystemLandingTables.f5jStandard),
-      _Candidate.system(_distance, SystemLandingTables.f5jDistance),
-      if (tableRows.isNotEmpty) _Candidate.rebuilt(tableRows),
-    ];
-
-    _Candidate? best;
-    var bestResolved = -1;
-    Map<int, String> bestKeys = const {};
-    for (final c in candidates) {
-      final keys = <int, String>{};
-      for (final value in observed) {
-        final points = awarded(value);
-        final key = points == null ? null : c.keyFor(value, points);
-        if (key != null) {
-          keys[value] = key;
-        }
-      }
-      if (keys.length > bestResolved) {
-        best = c;
-        bestResolved = keys.length;
-        bestKeys = keys;
-      }
-      if (keys.length == observed.length) {
-        break;
-      }
-    }
-    final chosen = best!;
-    final unresolved = {
-      for (final v in observed)
-        if (!bestKeys.containsKey(v)) v,
-    };
-    final complete = unresolved.isEmpty;
-    return LandingSelection(
-      match: !complete
-          ? LandingMatch.partial
-          : chosen.rebuilt
-          ? LandingMatch.reconstructed
-          : LandingMatch.system,
-      systemTable: chosen.rebuilt ? null : chosen.name,
-      reconstructedName: chosen.rebuilt
-          ? (sourceTableName ?? 'GliderScore landing table $sourceTableNo')
-          : null,
-      entries: chosen.rebuilt ? chosen.entries : const [],
-      entryKeys: bestKeys,
-      unresolved: unresolved,
-      sourceTableNo: sourceTableNo,
-      inputUnit: chosen.inputUnit,
-    );
-  }
-
-  static const _standard = 'f5jStandard';
-  static const _distance = 'f5jDistance';
+    required List<LandingRow> tableRows,
+    required Set<num> observed,
+    required bool openFlights,
+  }) => selectLandingTable(
+    shipped: {
+      'f5jStandard': SystemLandingTables.f5jStandard,
+      'f5jDistance': SystemLandingTables.f5jDistance,
+    },
+    sourceTableNo: sourceTableNo,
+    sourceTableName: sourceTableName,
+    tableRows: tableRows,
+    observed: observed,
+  );
 
   @override
   FlightValues mapFlight(FlightDraft flight, ScoreMappingContext context) {
-    final raw = <String, Object?>{
-      'time_1_mins': flight.time1Mins,
-      'time_1_secs': flight.time1Secs,
-      'time_2_mins': flight.time2Mins,
-      'time_2_secs': flight.time2Secs,
-      'flight_score_deduction': flight.flightScoreDeduction,
-      'landing': flight.landing,
-      'penalty': flight.penalty,
-      'motor_restarted': flight.motorRestarted,
-      'helper': flight.helper,
-      'laps': flight.laps,
-      'landing_over_75m': flight.landingOver75m,
-      'draw_frequency': flight.drawFrequency,
-      'scores_checked': flight.scoresChecked,
-      'original_round_no': flight.originalRoundNo,
-      'raw_score': flight.rawScore,
-      'normalised_score': flight.normalisedScore,
-    }..removeWhere((_, v) => v == null);
+    final raw = rawComponentsOf(flight);
 
     FlightValues refused(String code, [String? detail]) => FlightValues(
       kind: RestoredFlightKind.entered,
@@ -175,12 +148,10 @@ class F5jScoreMapper extends ClassScoreMapper {
       refusalDetail: detail,
     );
 
-    // The packed M:SS value: 1458 is 14 minutes 58 seconds.
-    final packed = flight.time1Mins ?? 0;
-    if (packed < 0 || packed != packed.truncate() || packed % 100 >= 60) {
-      return refused(FlightRefusal.timeInvalid, '$packed');
+    final seconds = unpackSeconds(flight.time1Mins);
+    if (seconds == null) {
+      return refused(FlightRefusal.timeInvalid, '${flight.time1Mins}');
     }
-    final seconds = (packed ~/ 100) * 60 + (packed % 100).toInt();
     final height = flight.flightScoreDeduction ?? 0;
     if (height < 0 || height != height.truncate()) {
       return refused(FlightRefusal.heightNotWhole, '$height');
@@ -189,7 +160,7 @@ class F5jScoreMapper extends ClassScoreMapper {
     if (penalty < 0 || penalty != penalty.truncate()) {
       return refused(FlightRefusal.penaltyNotWhole, '$penalty');
     }
-    final landing = (flight.landing ?? 0).toInt();
+    final landing = landingValue(flight.landing ?? 0);
     final restartFlag = (flight.motorRestarted ?? 0) != 0;
     final restartZero =
         restartFlag &&
@@ -273,72 +244,5 @@ class F5jScoreMapper extends ClassScoreMapper {
       rawComponents: raw,
       warnings: warnings,
     );
-  }
-}
-
-/// A landing table the observed values are tried against.
-class _Candidate {
-  _Candidate._(
-    this.name,
-    this.rebuilt,
-    this.entries,
-    this._table, [
-    this.inputUnit = LandingInputUnit.points,
-  ]);
-
-  /// A table the system ships.
-  factory _Candidate.system(String name, LandingTableWithResults table) =>
-      _Candidate._(name, false, const [], table);
-
-  /// The competition's own table, rebuilt from the file: one entry per
-  /// landing value.
-  factory _Candidate.rebuilt(List<({int value, num points})> rows) {
-    // A table whose values are the points it awards is picked in points;
-    // any other is a table of distances, picked in metres.
-    final inPoints = rows.every((r) => r.value == r.points);
-    final entries = [
-      for (final r in rows)
-        LandingEntryDraft(
-          entryKey: 'gs_${r.value}',
-          label: inPoints ? '${r.value}' : '${r.value}m',
-          points: r.points.round(),
-        ),
-    ];
-    return _Candidate._(
-      'rebuilt',
-      true,
-      entries,
-      null,
-      inPoints ? LandingInputUnit.points : LandingInputUnit.meters,
-    );
-  }
-
-  final String name;
-  final bool rebuilt;
-  final List<LandingEntryDraft> entries;
-  final LandingTableWithResults? _table;
-  final LandingInputUnit inputUnit;
-
-  /// The entry that stands for the landing [value] awarding [points].
-  ///
-  /// A table the scorer picks points from (`LandingInputUnit.points`) fits a
-  /// GliderScore table whose values are the points; a table the scorer picks
-  /// a distance from (`meters`) fits one whose values are metres. Either way
-  /// the entry must award the points GliderScore awarded, and be the only one
-  /// that does. The rebuilt table has an entry for every value.
-  String? keyFor(int value, num points) {
-    final table = _table;
-    if (table == null) {
-      return 'gs_$value';
-    }
-    final keys = <String>[
-      for (final r in table.results)
-        if (r.pointValue == points &&
-            (table.table.inputUnit == LandingInputUnit.points
-                ? points == value
-                : r.displayValue == '${value}m'))
-          r.entryKey,
-    ];
-    return keys.length == 1 ? keys.single : null;
   }
 }

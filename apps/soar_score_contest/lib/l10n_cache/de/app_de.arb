@@ -14824,5 +14824,13 @@
   "scoreOffLimiterInvalid": "Aus, solange „Startbegrenzer ungültig“ aktiv ist",
   "@scoreOffLimiterInvalid": {
     "description": "Why another toggle cannot be turned on while Launch limiter invalid is on."
+  },
+  "competitionImportWarningWorkingTime": "GliderScore erfasst für diese Klasse keine Arbeitszeit. Der Wettbewerb verwendet die FAI-Arbeitszeit von 9:00.",
+  "@competitionImportWarningWorkingTime": {
+    "description": "Note on an F3L or F5L competition: the working time is assumed."
+  },
+  "competitionImportWarningDrops": "Die gestrichenen Runden dieses Wettbewerbs weichen von der FAI-Regel für die Klasse ab. Der Wettbewerb behält die Einstellung von GliderScore.",
+  "@competitionImportWarningDrops": {
+    "description": "Note on an F3L or F5L competition whose dropped rounds are not those of the FAI rules."
   }
 }

@@ -205,6 +205,21 @@ Inside the transaction, after everything is written, Soar's calculator is run ov
 
 Reading the file, parsing, mapping and the database writes run off the UI isolate (#774); the wizard shows a progress state and the main thread never waits for a whole competition.
 
+## Amendment 3: F3L and F5L (#1268)
+
+Both classes use the restore of amendment 2 with their own `ClassMapper` and `ClassScoreMapper` (`glider_score_res_mapping.dart`). What differs from F5J:
+
+- **Working time.** GliderScore scores both classes as a general duration contest, with a target time and no working time. The mapper writes the FAI working time of 540 s and always warns (`working_time_assumed`). A target time above it blocks the competition (`config_invalid`), checked on the file's own value before any default; the import does not guess a longer working time.
+- **Dropped rounds.** The contest keeps GliderScore's setting. When it differs from the system profile's (`[5]` for F3L, `[6]` for F5L), including no drop at all, the list says so (`drops_differ_from_rules`).
+- **Landing.** Values can have a fraction (0.2 m), so landing values are `num`; a whole value stays an `int`, and the content hash of an F5J competition does not change. The candidates are `resStandard`, `resDistance`, then `resStandard` chosen by the points awarded (a scorer who typed centimetres), then the competition's own table. While drawn flights have no score, or no flight has a landing, the competition's whole table counts and not only the values landed on: a shipped table is used only when it has the same awards, otherwise the competition's own table is rebuilt. Only a file without the table falls back to the default. A landing of 0 is no landing, also when the table has an entry for 0 m.
+- **Known limit: rounds added after the import.** A completely scored competition is matched by its recorded landings only. If its own table differs from a shipped one only in values nobody landed on, and the director leaves the contest Running and adds rounds, those rounds use the shipped awards. This needs all of these at once, so it is documented and not handled. If a user reports it, set `keepWholeTable` for every import; the cost is that a completed competition with a centimetre table gets labels in metres.
+- **Fractional times.** `Time1Mins` can have a fraction (`555.4` is 5:55.4). Up to three decimals are kept; F5J still refuses one.
+- **Penalty.** For classes other than F5J, GliderScore's `Penalty` does not lower `RawScore`. It is `cumulative_penalty`, taken off the total.
+- **Zero reasons.** GliderScore has no late landing, out of bounds or limiter flag. The recorded values are imported and no reason is made up.
+- **`FlightScoreDeduction`** has no known meaning in these classes. A value other than 0 refuses the competition (`deduction_not_supported`).
+
+No scored F3L or F5L competition from GliderScore was available. The mapping is tested with a competition built by hand (`res_synthetic.json`); the comparison gate protects a real one, and #1268 stays open until one of each class has been compared.
+
 ## Rejected options
 
 - **Provenance columns on every entity:** a schema change per entity and per later phase.

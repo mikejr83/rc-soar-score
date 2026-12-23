@@ -868,6 +868,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get competitionImportTitle => 'Importar competiciones de GliderScore';
 
   @override
+  String get competitionImportWarningDrops =>
+      'Las rondas descartadas de esta competición difieren de la regla FAI para la clase. El concurso conserva el ajuste de GliderScore.';
+
+  @override
   String competitionImportWarningLanding(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -940,6 +944,10 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get competitionImportWarningWorkingTime =>
+      'GliderScore no registra un tiempo de trabajo para esta clase. El concurso usa el tiempo de trabajo FAI de 9:00.';
 
   @override
   String competitionImportWarningZero(int count) {

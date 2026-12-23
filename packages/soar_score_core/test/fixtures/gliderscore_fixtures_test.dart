@@ -109,6 +109,7 @@ void main() {
       'reimport_v2.json',
       'reimport_v1_copy.json',
       'reimport_no_compid.json',
+      'res_synthetic.json',
     ];
 
     // Every column a competition snapshot may carry, with the pattern every
@@ -301,6 +302,7 @@ void main() {
       'reimport_v2.json',
       'reimport_v1_copy.json',
       'reimport_no_compid.json',
+      'res_synthetic.json',
     ]) {
       test('$file refers only to pilots it carries', () {
         final t = tables(file);
@@ -605,6 +607,10 @@ void main() {
         t['CompPilots']!.where((r) => !pilots.contains(r['PilotNo'])),
         hasLength(1),
       );
+    });
+
+    test('the F3L and F5L snapshot says that it is synthetic', () {
+      expect(_load('res_synthetic.json')['synthetic'], startsWith('Built by'));
     });
 
     test('the reference snapshot has the F5J, F3J and F5L competitions', () {
