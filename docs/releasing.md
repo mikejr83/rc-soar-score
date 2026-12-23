@@ -81,8 +81,8 @@ does.
   2. Deploy the server with `SyncProtocol.minSchemaVersion` raised to the schema
      that introduces the change.
   3. Release the Store build straight away.
-  Apps below the floor see "Update required" between steps 2 and 3 and keep
-  working offline. Name the new floor in the release notes.
+     Apps below the floor see "Update required" between steps 2 and 3 and keep
+     working offline. Name the new floor in the release notes.
 
   **What today's tooling does not do:** the Upload Store draft job submits
   for certification, and Partner Center then publishes by the mode inherited
@@ -93,6 +93,7 @@ does.
   certification either: publishing the release deploys the raised floor at
   once. Until that is changed, a breaking release locks out installed apps for
   the certification time (up to 3 days).
+
 - **Guard.** `packages/soar_score_core/test/sync/sync_payload_contract_test.dart`
   fingerprints the files that define synced payloads. When it fails, decide
   which of the two kinds of change you made, raise the floor if it is
