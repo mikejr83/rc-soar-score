@@ -132,6 +132,35 @@ void main() {
     expect(await client.teamMemberships(again.id), hasLength(3));
   });
 
+  for (final (discipline, profileId, maximum, drop) in [
+    (WizardDiscipline.f3l, SystemDisciplineProfiles.f3lId, 360, 5),
+    (WizardDiscipline.f5l, SystemDisciplineProfiles.f5lId, 390, 6),
+  ]) {
+    test(
+      'a new ${discipline.name} contest has the official defaults',
+      () async {
+        final contest = await ContestCreator(client)
+            .create(draft(discipline: discipline), CreationIds('test'));
+
+        expect(contest.lifecycleState, LifecycleState.configuring);
+        final configuration = await client.configuration(contest.id);
+        expect(configuration.disciplineProfileId, profileId);
+        expect(configuration.landingTableId, SystemLandingTables.resStandardId);
+        expect(configuration.config.discipline, {
+          'target_time': maximum,
+          'working_time': 540,
+          'fractional_seconds': 0,
+          'points_per_second': 2.0,
+        });
+        final core = configuration.config.coreOptions;
+        expect(core.dropAfterRounds, [drop]);
+        expect(core.groupScoreMode, GroupScoreMode.normalized);
+        expect(core.roundingMode, RoundingMode.round);
+        expect(core.decimalPlaces, 0);
+      },
+    );
+  }
+
   test('a seeded ALES draw keeps its seeded and planned rounds', () async {
     final contest = await ContestCreator(client).create(
       draft(

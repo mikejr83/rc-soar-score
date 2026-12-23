@@ -47,7 +47,7 @@ Decide whether the wizard takes over the content area inside the shell (rail sti
 
 ### 2. Discipline
 
-- Pick exactly one: **ALES, F3J, F5J, Thermal Duration**. Unsupported or placeholder disciplines appear but can't be selected.
+- Pick exactly one: **F5J, F3J, ALES, Thermal Duration, F3L, F5L**. Unsupported or placeholder disciplines appear but can't be selected.
 - Each **selection card** shows: name, task type, default target or working time, landing-bonus summary, and discipline-specific rules.
 - Changing discipline after values exist clears incompatible values, so ask for **confirmation first**.
 - Overrides happen after creation, so note that the defaults can be adjusted later.

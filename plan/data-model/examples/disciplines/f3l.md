@@ -2,7 +2,7 @@
 
 F3L is a provisional FAI class: 2 m RES gliders launched by hi-start, flying for 6 minutes within a 9 minute working time, then landing on a spot. Rules: [f3l.md](../../../business-requirements/disciplines/f3l.md).
 
-The app ships these rows. A test compares this document with `system_f3l_profile.dart`, so change both together. The apps cannot create an F3L contest yet ([#1258](https://github.com/mikejr83/rc-soar-score/issues/1258)).
+The app ships these rows. A test compares this document with `system_f3l_profile.dart`, so change both together.
 
 ## DisciplineProfile
 

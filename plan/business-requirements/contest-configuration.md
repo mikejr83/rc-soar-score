@@ -22,8 +22,10 @@ Initial supported disciplines:
 - F3J
 - F5J
 - Thermal Duration
+- F3L
+- F5L
 
-F3L and F5L have defined scoring rules ([f3l.md](disciplines/f3l.md), [f5l.md](disciplines/f5l.md)) and the engine scores them, but the apps cannot select them yet. Selecting either one also sets the default dropped round: after round 5 for F3L and after round 6 for F5L. F3K also has defined scoring rules ([f3k.md](disciplines/f3k.md)) and is planned but not implemented. Selecting it sets the default dropped round after round 6, turns on the tie-breaker, and adds a task for each round. The following discipline is to be considered during design but will not be immediately implemented:
+F3L and F5L follow [f3l.md](disciplines/f3l.md) and [f5l.md](disciplines/f5l.md). A new contest can select them in the contest app; score entry, self-scoring and public results are still being built ([#1258](https://github.com/mikejr83/rc-soar-score/issues/1258)). Their maximum flight time and working time are separate settings, and a maximum flight time longer than the working time is refused. Selecting either one also sets the default dropped round: after round 5 for F3L and after round 6 for F5L. F3K also has defined scoring rules ([f3k.md](disciplines/f3k.md)) and is planned but not implemented. Selecting it sets the default dropped round after round 6, turns on the tie-breaker, and adds a task for each round. The following discipline is to be considered during design but will not be immediately implemented:
 
 - F3B
 

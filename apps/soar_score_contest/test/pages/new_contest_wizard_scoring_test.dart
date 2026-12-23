@@ -170,6 +170,34 @@ void main() {
     }
   });
 
+  test('the dropped round comes from the discipline profile', () {
+    List<int>? drops(WizardDiscipline? discipline) =>
+        ScoringSettings.defaultsFor(discipline).dropAfterRounds;
+    expect(drops(WizardDiscipline.f3l), [5]);
+    expect(drops(WizardDiscipline.f5l), [6]);
+    // The disciplines that shipped before keep their defaults.
+    expect(drops(WizardDiscipline.f3j), [6]);
+    expect(drops(WizardDiscipline.f5j), [6]);
+    expect(drops(WizardDiscipline.ales), isEmpty);
+    expect(drops(WizardDiscipline.thermalDuration), isEmpty);
+    expect(drops(null), isEmpty);
+    for (final discipline in WizardDiscipline.values) {
+      final settings = ScoringSettings.defaultsFor(discipline);
+      expect(settings.secondDrop, '12');
+      if (discipline != WizardDiscipline.f3l) expect(settings.firstDrop, '6');
+    }
+  });
+
+  test('F3L and F5L start normalized, rounded to whole points', () {
+    for (final discipline in [WizardDiscipline.f3l, WizardDiscipline.f5l]) {
+      final settings = ScoringSettings.defaultsFor(discipline);
+      expect(settings.groupScoreMode, GroupScoreMode.normalized);
+      expect(settings.roundingMode, RoundingMode.round);
+      expect(settings.decimalPlaces, 0);
+      expect(settings.dropPolicy, DropPolicy.one);
+    }
+  });
+
   test('a copied contest keeps its mode, and none stored reads Manually', () {
     final stored = ScoringSettings.fromOptions(
       CoreOptions(scoresBecomeOfficial: OfficializationMode.endOfGroup),

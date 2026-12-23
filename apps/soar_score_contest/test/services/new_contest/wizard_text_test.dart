@@ -48,10 +48,20 @@ void main() {
       WizardDiscipline.f3j,
       WizardDiscipline.f5j,
       WizardDiscipline.thermalDuration,
+      WizardDiscipline.f3l,
+      WizardDiscipline.f5l,
     ]);
     expect(
       WizardDiscipline.forProfile(SystemDisciplineProfiles.thermalId),
       WizardDiscipline.thermalDuration,
+    );
+    expect(
+      WizardDiscipline.forProfile(SystemDisciplineProfiles.f3lId),
+      WizardDiscipline.f3l,
+    );
+    expect(
+      WizardDiscipline.forProfile(SystemDisciplineProfiles.f5lId),
+      WizardDiscipline.f5l,
     );
   });
 }

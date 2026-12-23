@@ -59,7 +59,8 @@ class ConfigurationDraft {
   /// The values as saved.
   final Map<String, Object?> saved;
 
-  /// The last round the drawn matrix covers; drops cannot come after it.
+  /// The last round the drawn matrix covers; a changed drop
+  /// cannot come after it.
   final int? lastDrawnRound;
 
   final Map<String, Object?> _values;
