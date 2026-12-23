@@ -32,6 +32,25 @@ ILSpy inspection of the locally installed GliderScoreDigitalTimer.exe (file vers
 
 The executable uses a stopwatch, a background worker and Windows multimedia playback. Inspection found no direct calls to SetThreadExecutionState or PowerSetRequest. This does not establish why any particular laptop slept or experienced audio interruption. Test slow or disconnected serial equipment while independently measuring horn timing.
 
+## What the Access databases add
+
+Read-only table exports using the repository's bundled mdbtools show 11 named timers and 402 events in the 2019 development database, compared with 19 timers and 751 events in the installed GliderScoreData.mdb snapshot. Observed counts describe those files only. No MDB, roster or proprietary audio is included.
+
+| Evidence                                                                                                                                                                                                                                   | Product implication                                                                                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TimerNames identifies reusable definitions. TimerSettings links sparse event rows to each definition by TimerNo.                                                                                                                           | Let a CD copy and edit a named profile. Generate the running countdown from phase durations instead of asking for every displayed second.                                                                        |
+| Events store TimerTime relative to opening, DisplayTime, TimerState, announcement description and file, tone frequency and duration, and OnRoundChange.                                                                                    | Expose phase-relative anchors and a round-only condition. None of the 751 installed events enabled that condition, although the historical editor supports it.                                                   |
+| Of those rows, 300 represent preparation, 320 working and 131 landing. Twenty-nine have a positive tone frequency.                                                                                                                         | Share one scheduler across disciplines. Keep tone and speech choices separate from the window length.                                                                                                            |
+| AudioSettings holds media references for pilots, groups, rounds, reflights, tasks and announcements. Comps references digital timer, player and Big Timer profiles through fields named AudioProfileDT, AudioProfileAP and AudioProfileBT. | These are references, not three additional MDB tables. The older source stores selection and presentation preferences separately. Its Big Timer export also distinguishes round, group and repeated-flight gaps. |
+
+### Examples that should drive the design
+
+- The common F3J/F5J definition has 33 rows. Speech begins 303 seconds before opening, a tone follows at five minutes before opening and the working window lasts 600 seconds. A call at 480 seconds means two minutes remain. A separate variant adds just one turn horn three seconds after opening. Allow a lead-in without extending preparation or moving the official opening.
+- The same task family has a two-minute preparation variant. F3K examples use different first and subsequent preparation times and separate landing phases. F5K examples include a 15-second landing interval. A task name alone cannot determine the whole schedule.
+- In the installed fly-off example the opening row shows nine minutes and a landing state despite a closing event at 900 seconds. This is an inconsistency in stored values. The actual display was not tested. Derive digits from the phase and validate exceptions before arming.
+
+See the [reconciliation](reconciliation.md) for decisions following the independent review.
+
 ## Reliability review of the Windows timer
 
 **Evidence.** Static ILSpy 11.3 inspection of the supplied executable, SHA-256 AD202A9B7BA3BD6C74E0ACE0FC7D8DF121EF7869B50D746640ADBBA21FDDBB7B. Method names below identify the evidence. The failure scenarios are predictions to test, not incidents reproduced on hardware.
@@ -70,12 +89,12 @@ Use the [equipment review](equipment-review.md) to distinguish a passive display
 
 Prioritize equipment by the number of clubs using it, availability of documented interfaces and access to a test unit. Keep a record of model, firmware, adapter, signal owner, supported operations, known limitations, evidence date and remaining tests. Validate disconnection before testing at a live event.
 
-## Ideas for later trials
+## Additional ideas
 
 - Compare the prepared sequence with the current draw and show the director which names and announcements changed.
 - Run a sped-up rehearsal with the PA muted to expose conflicting cues and pronunciation problems before traveling.
 - Give a relief operator a handover record with the last completed group, reason for interruption and next approved action.
-- Explore an optional personal next-flight reminder separately from the field clock. Any estimate must be marked stale if updates stop. Assignment of a person to time an individual flight remains a separate workflow.
+- See the proposed [personal reminders](../../business-requirements/live-contest-timing.md). Any estimate must be marked stale if updates stop. Assignment of a person to time an individual flight remains a separate workflow.
 
 ## Evidence boundaries
 

@@ -13,6 +13,8 @@ The online and offline versions of RC Soar Score should effectively be the same.
 - **Web application.** The web application stores no contest data in the browser. All contest data is read and written through the API. The browser may use IndexedDB (or similar browser storage) for user preferences and specific front-end client functionality, but never for the data defined in the [data model](data.md).
 - **Native application.** The native application hosts the same API layer in-process and stores all contest data locally. The application's UI talks to that local API exactly as the web application talks to the remote one.
 
+Field clock operation, PA and local equipment access are proposed Windows-only exceptions. Web users can follow authorized [live timing](../business-requirements/live-contest-timing.md). These short-lived observations expire and are replaced on reconnect. They do not enter the durable mutation queue described below.
+
 ### Connected Operation
 
 The native application is not designed to operate solely offline. When it has an internet connection and can reach the remote API, it behaves as follows:

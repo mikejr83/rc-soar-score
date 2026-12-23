@@ -2,19 +2,20 @@
 
 We want clubs to keep using equipment they already own. We are planning an offline Windows timing system. We would like to learn which parts your current equipment can handle, which require changes and which should remain under the control of an official.
 
-**For club directors.** Please give the make, model and firmware of each timer or display, the cables and adapters you use, where the horns come from and what you do today if the laptop stops. Which device or signal settles a disagreement about when working time ended?
+**For club directors.** Skip the protocol details. Focus on E1, E2, E5 and E7. Please give the make, model and firmware of each timer or display, the cables and adapters you use, where the horns come from and what you do today if the laptop stops. Which device or signal settles a disagreement about when working time ended?
 
 **For equipment designers.** Identify the model and firmware for each reply. For each question, mark **supported**, **supported with limits**, **requires a change**, **unsupported** or **unknown**. Describe the limit or workaround. A link to a public manual or a sample exchange with fictitious data is welcome. Partial answers are useful. No source code or private contest data is needed.
 
 ## Who keeps time?
 
-| Mode                    | Soar Score's role                                  | Equipment's role                                                  | Key question                                                                    |
-| ----------------------- | -------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Following display       | Keeps time and sounds the official signals         | Shows updates received from the laptop                            | If updates stop, does the display freeze, blank, flag a fault or count locally? |
-| Independent timer       | Prepares a plan and hands it over before the start | Keeps time and sounds signals after the operator confirms control | Can the timer finish a group if the laptop is disconnected?                     |
-| Equipment with feedback | Sends commands and checks responses                | Reports what it received or did                                   | Can we distinguish a received command from an executed command?                 |
+| Mode                    | Soar Score's role                                      | Equipment's role                                                  | Key question                                                                    |
+| ----------------------- | ------------------------------------------------------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Following display       | Keeps time and sounds the official signals             | Shows updates received from the laptop                            | If updates stop, does the display freeze, blank, flag a fault or count locally? |
+| Independent timer       | Prepares a plan and hands it over before the start     | Keeps time and sounds signals after the operator confirms control | Can the timer finish a group if the laptop is disconnected?                     |
+| External clock          | Follows the unit for optional calls and online updates | Owns timing and horns                                             | Can the unit report starts, holds, stops and remaining time?                    |
+| Equipment with feedback | Sends commands and checks responses                    | Reports what it received or did                                   | Can we distinguish a received command from an executed command?                 |
 
-Feedback can accompany either mode. A one-way display can still be useful. In the first laptop trial, any automatic horn on a following display must be disabled. If that is impossible, tell us whether your unit could instead be the sole signal source. No automatic switch of control is planned when communication fails.
+Feedback can accompany any timing mode. A one-way display can still be useful. In the first laptop trial, any automatic horn on a following display must be disabled. If that is impossible, tell us whether your unit could instead be the sole signal source. No automatic switch of control is planned when communication fails.
 
 ## Walk through one flight group
 
@@ -22,10 +23,12 @@ Imagine round 2, group A, with group B next. A group is a set of pilots flying t
 
 | Relative to opening                  | What the operator intends                                                    | What a connected unit might receive                                                               |
 | ------------------------------------ | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Two minutes before                   | Begin preparation. Pilots may not launch.                                    | Group A, preparation, 02:00 remaining                                                             |
+| Five minutes before                  | Begin preparation. Pilots may not launch.                                    | Group A, preparation, 05:00 remaining                                                             |
 | Thirty seconds before                | Hold for an obstruction. Release only on the director's instruction.         | Held at 00:30, then resume from 00:30. The opening moves later by the hold duration.              |
 | At the revised opening               | Sound one opening horn.                                                      | Group A, working time, 10:00 remaining                                                            |
 | Seven minutes after                  | Call group B if the assignment is confirmed.                                 | Group A still flying, 03:00 remaining                                                             |
+| Eight minutes after                  | Sound the two-minute warning.                                                | Working time, 02:00 remaining                                                                     |
+| Final ten seconds                    | Count down audibly.                                                          | Working time, 00:10 through 00:01                                                                 |
 | Ten minutes after                    | Sound one closing horn. Working time has ended.                              | Group A, ended, 00:00                                                                             |
 | Immediately afterward, if configured | Give up to one minute of overflight guidance without extending working time. | Separate advisory phase, 01:00 remaining. Omit this countdown if it would look like working time. |
 | Before the next start                | The director authorizes a repeat flight for A instead of advancing to B.     | Round 2, group A, reflight 1, waiting for approval                                                |
@@ -48,6 +51,13 @@ A digits-only device may need the announcer to identify the phase. Tell us what 
 | E10 | Which protocols are documented for third-party use? Are there licensing, firmware or test-equipment constraints? What would you change about this proposed workflow?                                                     |
 
 **Example reply** — E7, supported with limits. The display blanks after two missed updates. It has no horn. Send current time after reconnecting. No earlier messages are needed.
+
+### Optional follow-up for designers
+
+- Can a contact closure start the clock? Can the unit send timing to the laptop without accepting control? Tell us which automatic sounds can be disabled individually.
+- Can a hold increase remaining time or replay a warning? Can you represent next-group preparation during a current window where a discipline allows it?
+- If battery powered or wireless, what happens at low charge or out of range? What delays occur when reconnecting or waking the audio output?
+- Can firmware updates change the protocol? Is a simulator or loan unit available?
 
 ## How we will use replies
 
