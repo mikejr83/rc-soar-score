@@ -38,16 +38,16 @@ class ScoreEntrySettings extends Equatable {
 
   /// The discipline profile's official default for the `fractional_seconds`
   /// option, used when the contest's stored options omit it: F3J scores one
-  /// decimal place, the other disciplines whole seconds. F3L, F5L and F3K ship
-  /// no scoring profile yet and resolve to 0.
+  /// decimal place, the other disciplines whole seconds. F3K ships no scoring
+  /// profile yet and resolves to 0.
   static int _profileTimeDecimals(DisciplineType disciplineType) {
     final defaults = switch (disciplineType) {
       DisciplineType.f3j => F3jProfile().defaultOptions,
       DisciplineType.f5j => F5jProfile().defaultOptions,
       DisciplineType.ales => AlesProfile().defaultOptions,
       DisciplineType.thermalDuration => ThermalProfile().defaultOptions,
-      DisciplineType.f3l ||
-      DisciplineType.f5l ||
+      DisciplineType.f3l => F3lProfile().defaultOptions,
+      DisciplineType.f5l => F5lProfile().defaultOptions,
       DisciplineType.f3k => const <String, Object?>{},
     };
     final decimals = defaults['fractional_seconds'];

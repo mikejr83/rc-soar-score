@@ -33,6 +33,12 @@ abstract final class SystemLandingTables {
     '019a3c4b-8f2a-7b1c-9d4e-6f5a3b2c3c02',
   );
 
+  /// The F3L and F5L default: the scorer selects the points directly.
+  static final resStandardId = Id.parse('019a3c52-8f2a-7b1c-9d4e-6f5a3b2c1a01');
+
+  /// The official F3L and F5L table: the scorer selects a distance in meters.
+  static final resDistanceId = Id.parse('019a3c52-8f2a-7b1c-9d4e-6f5a3b2c1a02');
+
   /// Every table the system ships, for the seeder.
   static List<LandingTableWithResults> get all => [
     f5jStandard,
@@ -41,6 +47,8 @@ abstract final class SystemLandingTables {
     f3jDistance,
     alesStandard,
     thermalStandard,
+    resStandard,
+    resDistance,
   ];
 
   static final f5jStandard = _table(
@@ -72,11 +80,7 @@ abstract final class SystemLandingTables {
     name: 'F3J Standard Landing Table',
     inputUnit: LandingInputUnit.points,
     idPrefix: '019a3c4f-8f2a-7b1c-9d4e-6f5a3b2c1b',
-    entries: [
-      for (final (_, points) in _f3jDistances)
-        (key: 'points_$points', label: '$points pts', points: points),
-      (key: 'points_0', label: '0 pts', points: 0),
-    ],
+    entries: _f3jPointEntries,
   );
 
   static final f3jDistance = _table(
@@ -84,16 +88,46 @@ abstract final class SystemLandingTables {
     name: 'F3J Landing Distance Table',
     inputUnit: LandingInputUnit.meters,
     idPrefix: '019a3c4f-8f2a-7b1c-9d4e-6f5a3b2c1d',
-    entries: [
-      for (final (meters, points) in _f3jDistances)
-        (
-          key: 'within_${meters.replaceAll('.', '_')}m',
-          label: '${meters}m',
-          points: points,
-        ),
-      (key: 'over_15m', label: 'Over 15m', points: 0),
-    ],
+    entries: _f3jDistanceEntries,
   );
+
+  /// The RES tables have the values of the F3J tables under their own ids, so
+  /// a rule change to one class does not touch the other.
+  static final resStandard = _table(
+    id: resStandardId,
+    name: 'RES Standard Landing Table',
+    inputUnit: LandingInputUnit.points,
+    idPrefix: '019a3c52-8f2a-7b1c-9d4e-6f5a3b2c1b',
+    entries: _f3jPointEntries,
+    createdAt: DateTime.utc(2026, 12, 22),
+  );
+
+  static final resDistance = _table(
+    id: resDistanceId,
+    name: 'RES Landing Distance Table',
+    inputUnit: LandingInputUnit.meters,
+    idPrefix: '019a3c52-8f2a-7b1c-9d4e-6f5a3b2c1d',
+    entries: _f3jDistanceEntries,
+    createdAt: DateTime.utc(2026, 12, 22),
+  );
+
+  static List<({String key, String label, int points})> get _f3jPointEntries =>
+      [
+        for (final (_, points) in _f3jDistances)
+          (key: 'points_$points', label: '$points pts', points: points),
+        (key: 'points_0', label: '0 pts', points: 0),
+      ];
+
+  static List<({String key, String label, int points})>
+  get _f3jDistanceEntries => [
+    for (final (meters, points) in _f3jDistances)
+      (
+        key: 'within_${meters.replaceAll('.', '_')}m',
+        label: '${meters}m',
+        points: points,
+      ),
+    (key: 'over_15m', label: 'Over 15m', points: 0),
+  ];
 
   /// The official F3J landing table: the distance from the spot, up to which
   /// the points are awarded. Farther than 15 m earns 0.
@@ -157,12 +191,13 @@ abstract final class SystemLandingTables {
     required String idPrefix,
     required List<({String key, String label, int points})> entries,
     int firstEntry = 1,
+    DateTime? createdAt,
   }) => LandingTableWithResults(
     table: LandingTable(
       id: id,
       name: name,
       inputUnit: inputUnit,
-      createdAt: DateTime.utc(2026, 9, 15),
+      createdAt: createdAt ?? DateTime.utc(2026, 9, 15),
     ),
     results: [
       for (var i = 0; i < entries.length; i++)
