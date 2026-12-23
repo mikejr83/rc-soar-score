@@ -448,9 +448,7 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('the sign-in button works again after a failure', (
-    tester,
-  ) async {
+  testWidgets('the sign-in button works again after a failure', (tester) async {
     final auth = _FailsOnceAuth();
     await _pump(
       tester,
