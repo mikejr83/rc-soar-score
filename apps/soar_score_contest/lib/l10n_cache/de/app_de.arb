@@ -1503,26 +1503,26 @@
     "description": "Contest lifecycle state \"completed\"."
   },
   "welcomeNoticeAcknowledge": "Ich verstehe, dass es keine Gewährleistung gibt und die Entwickler nicht für Probleme bei Wettbewerben verantwortlich sind.",
-  "welcomeNoticeContinue": "Los geht’s",
-  "welcomeNoticeDisclaimer": "RC Soar Score wird ohne jegliche Gewährleistung „wie besehen“ bereitgestellt. Die Entwickler können nicht für Probleme bei einem Wettbewerb verantwortlich gemacht werden, einschließlich verlorener Daten oder falscher Ergebnisse.",
-  "welcomeNoticeIntro": "Vielen Dank, dass Sie RC Soar Score ausprobieren. Die Anwendung ist noch sehr neu, und Ihr Feedback ist willkommen: Bitte teilen Sie uns mit, was gut funktioniert und was nicht.",
-  "welcomeNoticeTitle": "Willkommen bei RC Soar Score",
-  "windowTitleContest": "{app}: {contest}",
   "@welcomeNoticeAcknowledge": {
     "description": "Label of the checkbox that must be ticked to continue past the welcome message."
   },
+  "welcomeNoticeContinue": "Los geht’s",
   "@welcomeNoticeContinue": {
     "description": "Button that closes the welcome message once the checkbox is ticked."
   },
+  "welcomeNoticeDisclaimer": "RC Soar Score wird ohne jegliche Gewährleistung „wie besehen“ bereitgestellt. Die Entwickler können nicht für Probleme bei einem Wettbewerb verantwortlich gemacht werden, einschließlich verlorener Daten oder falscher Ergebnisse.",
   "@welcomeNoticeDisclaimer": {
     "description": "Welcome message: no warranty and no responsibility for contest issues."
   },
+  "welcomeNoticeIntro": "Vielen Dank, dass Sie RC Soar Score ausprobieren. Die Anwendung ist noch sehr neu, und Ihr Feedback ist willkommen: Bitte teilen Sie uns mit, was gut funktioniert und was nicht.",
   "@welcomeNoticeIntro": {
     "description": "Welcome message: the app is new and feedback is wanted."
   },
+  "welcomeNoticeTitle": "Willkommen bei RC Soar Score",
   "@welcomeNoticeTitle": {
     "description": "Heading of the welcome message shown when the app opens."
   },
+  "windowTitleContest": "{app}: {contest}",
   "@windowTitleContest": {
     "description": "Window or browser tab title while a contest is selected; app is the application name.",
     "placeholders": {
@@ -6999,10 +6999,10 @@
     "description": "Note when the launch height is 0."
   },
   "scoreTurnOnNoAltitude": "„Keine Höhe aufgezeichnet“ aktivieren",
-  "scoreTurnOnOverflight": "„Überflug > 1 Min“ aktivieren",
   "@scoreTurnOnNoAltitude": {
     "description": "Action of the zero-height note."
   },
+  "scoreTurnOnOverflight": "„Überflug > 1 Min“ aktivieren",
   "@scoreTurnOnOverflight": {
     "description": "Action of the over-flight suggestion note."
   },
@@ -14758,10 +14758,10 @@
     "description": "Text of the banner above Pre-fill cards when the score of a re-flown round is left blank."
   },
   "scoreOverflight": "Überflug > 1 Min",
-  "scoreOverflightHint": "Die Zeit liegt mehr als eine Minute über der Zielzeit. War der Flug so weit darüber, markieren Sie ihn als Überflug, der 0 Punkte ergibt.",
   "@scoreOverflight": {
     "description": "Toggle label for an over-flight of more than one minute past the target time, which scores 0."
   },
+  "scoreOverflightHint": "Die Zeit liegt mehr als eine Minute über der Zielzeit. War der Flug so weit darüber, markieren Sie ihn als Überflug, der 0 Punkte ergibt.",
   "@scoreOverflightHint": {
     "description": "Note under the time field when it is more than a minute past the target time and Over-flight is off."
   },
@@ -14780,5 +14780,49 @@
   "scoreZeroWhyLandingNoTime": "Landung ergibt ohne Flugzeit 0 Punkte. Gib die Zeit ein oder bestätige die Null.",
   "@scoreZeroWhyLandingNoTime": {
     "description": "Zero-confirmation note when landing points are selected and the flight time is blank."
+  },
+  "scoreOutOfBoundsZoneNote": "Außerhalb der vom Wettbewerbsleiter festgelegten Landezone gelandet. Ergibt 0 Punkte.",
+  "@scoreOutOfBoundsZoneNote": {
+    "description": "Note under the Out of bounds toggle in an F3L or F5L contest, where the contest director sets the landing zone."
+  },
+  "scoreOverThirty": "Mehr als 30 Sekunden zu spät",
+  "@scoreOverThirty": {
+    "description": "Toggle label of an F3L or F5L flight that landed more than 30 seconds after the working time ended, which scores 0."
+  },
+  "scoreOverThirtyNote": "Mehr als 30 Sekunden nach dem Ende der Arbeitszeit gelandet. Ergibt 0 Punkte.",
+  "@scoreOverThirtyNote": {
+    "description": "Note under the Over 30 seconds late toggle."
+  },
+  "scoreLimiterInvalid": "Startbegrenzer ungültig",
+  "@scoreLimiterInvalid": {
+    "description": "Toggle label of an F5L flight whose launch limiter (the logger that stops the motor) was not set as required, which scores 0."
+  },
+  "scoreLimiterInvalidNote": "Die Einstellungen des Loggers wichen von den vorgeschriebenen ab. Ergibt 0 Punkte.",
+  "@scoreLimiterInvalidNote": {
+    "description": "Note under the Launch limiter invalid toggle."
+  },
+  "scoreFlagOverThirty": "Über 30 s zu spät",
+  "@scoreFlagOverThirty": {
+    "description": "Status chip of an F3L or F5L flight that landed more than 30 seconds after the working time ended."
+  },
+  "scoreFlagLimiterInvalid": "Begrenzer ungültig",
+  "@scoreFlagLimiterInvalid": {
+    "description": "Status chip of an F5L flight with an invalid launch limiter."
+  },
+  "scoreZeroOverThirty": "Ergibt 0: mehr als 30 Sekunden zu spät",
+  "@scoreZeroOverThirty": {
+    "description": "Why time and landing cannot be entered while Over 30 seconds late is on."
+  },
+  "scoreZeroLimiterInvalid": "Ergibt 0: Startbegrenzer ungültig",
+  "@scoreZeroLimiterInvalid": {
+    "description": "Why time and landing cannot be entered while Launch limiter invalid is on."
+  },
+  "scoreOffOverThirty": "Aus, solange „Mehr als 30 Sekunden zu spät“ aktiv ist",
+  "@scoreOffOverThirty": {
+    "description": "Why another toggle cannot be turned on while Over 30 seconds late is on."
+  },
+  "scoreOffLimiterInvalid": "Aus, solange „Startbegrenzer ungültig“ aktiv ist",
+  "@scoreOffLimiterInvalid": {
+    "description": "Why another toggle cannot be turned on while Launch limiter invalid is on."
   }
 }

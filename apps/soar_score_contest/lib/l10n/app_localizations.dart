@@ -102,258 +102,6 @@ abstract class AppLocalizations {
     Locale('it'),
   ];
 
-  /// Confirmation line of the needs-attention empty state when the sync status is not known or not clean.
-  ///
-  /// In en, this message translates to:
-  /// **'Every finished round has all its scores and no review requests are open.'**
-  String get workspaceAttentionEmptyText;
-
-  /// Confirmation line of the needs-attention empty state when the sync status is known and everything has synced.
-  ///
-  /// In en, this message translates to:
-  /// **'Every finished round has all its scores, no review requests are open, and everything has synced.'**
-  String get workspaceAttentionEmptySynced;
-
-  /// Row menu action that locks one score.
-  ///
-  /// In en, this message translates to:
-  /// **'Lock score'**
-  String get scoreLockMenuScore;
-
-  /// Row menu action that unlocks one locked score.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlock score'**
-  String get scoreUnlockMenuScore;
-
-  /// Group menu action that locks the group in view.
-  ///
-  /// In en, this message translates to:
-  /// **'Lock group'**
-  String get scoreLockMenuGroup;
-
-  /// Group menu action and button that unlock the locked group in view.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlock group'**
-  String get scoreUnlockMenuGroup;
-
-  /// Group menu action that locks the round in view.
-  ///
-  /// In en, this message translates to:
-  /// **'Lock round'**
-  String get scoreLockMenuRound;
-
-  /// Group menu action and button that unlock the locked round in view.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlock round'**
-  String get scoreUnlockMenuRound;
-
-  /// Reason under a disabled lock action while the contest administration lock is on.
-  ///
-  /// In en, this message translates to:
-  /// **'Administration locked: unlock it first'**
-  String get scoreLockNoteAdmin;
-
-  /// Reason under a disabled group or round lock action while rows have unsaved input.
-  ///
-  /// In en, this message translates to:
-  /// **'Save or discard the unsaved rows first'**
-  String get scoreLockNoteUnsavedRows;
-
-  /// Reason under a disabled score lock action while the row has unsaved input.
-  ///
-  /// In en, this message translates to:
-  /// **'Save or discard this row\'s edits first'**
-  String get scoreLockNoteUnsavedRow;
-
-  /// Tooltip of the Lock button of the scoring toolbar.
-  ///
-  /// In en, this message translates to:
-  /// **'Locks this group so nothing in it can change.'**
-  String get scoreLockToolbarHint;
-
-  /// Chip of the scoring context strip counting the scores locked on their own in the group.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 score locked} other{{count} scores locked}}'**
-  String scoreLockedScoresChip(int count);
-
-  /// Title of the dialog that locks one score.
-  ///
-  /// In en, this message translates to:
-  /// **'Lock {pilot}\'s score?'**
-  String scoreLockTitleScore(String pilot);
-
-  /// Title of the dialog that unlocks one score.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlock {pilot}\'s score?'**
-  String scoreUnlockTitleScore(String pilot);
-
-  /// Title of the dialog that locks a group.
-  ///
-  /// In en, this message translates to:
-  /// **'Lock group {group} of round {round}?'**
-  String scoreLockTitleGroup(String group, int round);
-
-  /// Title of the dialog that unlocks a group.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlock group {group} of round {round}?'**
-  String scoreUnlockTitleGroup(String group, int round);
-
-  /// Title of the dialog that locks a round.
-  ///
-  /// In en, this message translates to:
-  /// **'Lock round {round}?'**
-  String scoreLockTitleRound(int round);
-
-  /// Title of the dialog that unlocks a round.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlock round {round}?'**
-  String scoreUnlockTitleRound(int round);
-
-  /// Body of the dialog that locks one score.
-  ///
-  /// In en, this message translates to:
-  /// **'Until it is unlocked, nobody can enter, correct, move or review this score in round {round}, group {group}.'**
-  String scoreLockBodyScore(int round, String group);
-
-  /// Body of the dialog that unlocks one score.
-  ///
-  /// In en, this message translates to:
-  /// **'Clears this score\'s own lock in round {round}, group {group}. Entry also depends on the group, the round and the contest: if one of them is locked or the contest is completed, entry stays closed.'**
-  String scoreUnlockBodyScore(int round, String group);
-
-  /// Body of the dialog that locks a group, with the number of scores it covers.
-  ///
-  /// In en, this message translates to:
-  /// **'{scores, plural, =1{Locks the 1 score in this group.} other{Locks the {scores} scores in this group.}} Until it is unlocked, nobody can enter, correct, move or review them.'**
-  String scoreLockBodyGroup(int scores);
-
-  /// Body of the dialog that unlocks a group, with the number of scores it covers.
-  ///
-  /// In en, this message translates to:
-  /// **'{scores, plural, =1{Clears this group\'s own lock on its 1 score.} other{Clears this group\'s own lock on its {scores} scores.}} Scores locked on their own stay locked, and entry still depends on the round and the contest.'**
-  String scoreUnlockBodyGroup(int scores);
-
-  /// Body of the dialog that locks a round, with the numbers of groups and scores it covers.
-  ///
-  /// In en, this message translates to:
-  /// **'Locks {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}} of this round. Until it is unlocked, nobody can enter, correct, move or review them.'**
-  String scoreLockBodyRound(int groups, int scores);
-
-  /// Body of the dialog that unlocks a round, with the numbers of groups and scores it covers.
-  ///
-  /// In en, this message translates to:
-  /// **'Clears this round\'s lock on {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}}. Groups and scores locked on their own stay locked, and entry still depends on the contest.'**
-  String scoreUnlockBodyRound(int groups, int scores);
-
-  /// Text of the lock dialog when the target already has the asked state; lock is "lock" or "unlock".
-  ///
-  /// In en, this message translates to:
-  /// **'{lock, select, lock{It is already locked.} other{It is already unlocked.}} Nothing changes.'**
-  String scoreLockAlready(String lock);
-
-  /// Label of the optional note field of the lock dialog.
-  ///
-  /// In en, this message translates to:
-  /// **'Note (optional)'**
-  String get scoreLockNoteLabel;
-
-  /// Help text under the note field of the lock dialog.
-  ///
-  /// In en, this message translates to:
-  /// **'Only directors can see this note.'**
-  String get scoreLockNoteHelp;
-
-  /// Confirm button of the dialog that locks.
-  ///
-  /// In en, this message translates to:
-  /// **'Lock'**
-  String get scoreLockConfirm;
-
-  /// Confirm button of the dialog that unlocks.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlock'**
-  String get scoreUnlockConfirm;
-
-  /// Button that closes the lock dialog after an unlock whose follow-up failed.
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get scoreLockClose;
-
-  /// Button of the lock dialog that sends the request again after a failure.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again'**
-  String get scoreLockRetry;
-
-  /// Error in the lock dialog when the target was changed by someone else meanwhile.
-  ///
-  /// In en, this message translates to:
-  /// **'This changed while the dialog was open. The page now shows what is stored; try again.'**
-  String get scoreLockStale;
-
-  /// Error in the lock dialog when the server gave no reason.
-  ///
-  /// In en, this message translates to:
-  /// **'The lock could not be changed.'**
-  String get scoreLockFailed;
-
-  /// Warning in the lock dialog when an unlock is stored but its follow-up failed.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlocked, but the results could not be brought up to date. Try again to finish.'**
-  String get scoreLockFollowUpFailed;
-
-  /// Message after a score was locked.
-  ///
-  /// In en, this message translates to:
-  /// **'Score locked.'**
-  String get scoreLockDoneScore;
-
-  /// Message after a score was unlocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Score unlocked.'**
-  String get scoreUnlockDoneScore;
-
-  /// Message after a group was locked.
-  ///
-  /// In en, this message translates to:
-  /// **'Group locked.'**
-  String get scoreLockDoneGroup;
-
-  /// Message after a group was unlocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Group unlocked.'**
-  String get scoreUnlockDoneGroup;
-
-  /// Message after a round was locked.
-  ///
-  /// In en, this message translates to:
-  /// **'Round locked.'**
-  String get scoreLockDoneRound;
-
-  /// Message after a round was unlocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Round unlocked.'**
-  String get scoreUnlockDoneRound;
-
-  /// Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown.
-  ///
-  /// In en, this message translates to:
-  /// **'What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.'**
-  String get scoreLockCoverageChanged;
-
   /// Heading of the Settings card with the version, licences and legal links.
   ///
   /// In en, this message translates to:
@@ -9850,6 +9598,12 @@ abstract class AppLocalizations {
   /// **'Late landing'**
   String get scoreFlagLateLanding;
 
+  /// Status chip of an F5L flight with an invalid launch limiter.
+  ///
+  /// In en, this message translates to:
+  /// **'Limiter invalid'**
+  String get scoreFlagLimiterInvalid;
+
   /// Status chip of a motor restart.
   ///
   /// In en, this message translates to:
@@ -9867,6 +9621,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Out of bounds'**
   String get scoreFlagOutOfBounds;
+
+  /// Status chip of an F3L or F5L flight that landed more than 30 seconds after the working time ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Over 30 s late'**
+  String get scoreFlagOverThirty;
+
+  /// Status chip of an over-flight of more than one minute.
+  ///
+  /// In en, this message translates to:
+  /// **'Over-flight'**
+  String get scoreFlagOverflight;
 
   /// Penalty cell value for a flight penalty.
   ///
@@ -10114,6 +9880,18 @@ abstract class AppLocalizations {
   /// **'Landing bonus is not given.'**
   String get scoreLateLandingNote;
 
+  /// Toggle label of an F5L flight whose launch limiter (the logger that stops the motor) was not set as required, which scores 0.
+  ///
+  /// In en, this message translates to:
+  /// **'Launch limiter invalid'**
+  String get scoreLimiterInvalid;
+
+  /// Note under the Launch limiter invalid toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'The logger settings differed from the required ones. Scores 0.'**
+  String get scoreLimiterInvalidNote;
+
   /// Title of the load-failed view on the scoring page.
   ///
   /// In en, this message translates to:
@@ -10126,11 +9904,173 @@ abstract class AppLocalizations {
   /// **'Loading the scores'**
   String get scoreLoading;
 
+  /// Text of the lock dialog when the target already has the asked state; lock is "lock" or "unlock".
+  ///
+  /// In en, this message translates to:
+  /// **'{lock, select, lock{It is already locked.} other{It is already unlocked.}} Nothing changes.'**
+  String scoreLockAlready(String lock);
+
+  /// Body of the dialog that locks a group, with the number of scores it covers.
+  ///
+  /// In en, this message translates to:
+  /// **'{scores, plural, =1{Locks the 1 score in this group.} other{Locks the {scores} scores in this group.}} Until it is unlocked, nobody can enter, correct, move or review them.'**
+  String scoreLockBodyGroup(int scores);
+
+  /// Body of the dialog that locks a round, with the numbers of groups and scores it covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Locks {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}} of this round. Until it is unlocked, nobody can enter, correct, move or review them.'**
+  String scoreLockBodyRound(int groups, int scores);
+
+  /// Body of the dialog that locks one score.
+  ///
+  /// In en, this message translates to:
+  /// **'Until it is unlocked, nobody can enter, correct, move or review this score in round {round}, group {group}.'**
+  String scoreLockBodyScore(int round, String group);
+
+  /// Button that closes the lock dialog after an unlock whose follow-up failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get scoreLockClose;
+
+  /// Confirm button of the dialog that locks.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock'**
+  String get scoreLockConfirm;
+
+  /// Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown.
+  ///
+  /// In en, this message translates to:
+  /// **'What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.'**
+  String get scoreLockCoverageChanged;
+
+  /// Message after a group was locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Group locked.'**
+  String get scoreLockDoneGroup;
+
+  /// Message after a round was locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Round locked.'**
+  String get scoreLockDoneRound;
+
+  /// Message after a score was locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Score locked.'**
+  String get scoreLockDoneScore;
+
+  /// Error in the lock dialog when the server gave no reason.
+  ///
+  /// In en, this message translates to:
+  /// **'The lock could not be changed.'**
+  String get scoreLockFailed;
+
+  /// Warning in the lock dialog when an unlock is stored but its follow-up failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked, but the results could not be brought up to date. Try again to finish.'**
+  String get scoreLockFollowUpFailed;
+
+  /// Group menu action that locks the group in view.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock group'**
+  String get scoreLockMenuGroup;
+
+  /// Group menu action that locks the round in view.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock round'**
+  String get scoreLockMenuRound;
+
+  /// Row menu action that locks one score.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock score'**
+  String get scoreLockMenuScore;
+
+  /// Reason under a disabled lock action while the contest administration lock is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Administration locked: unlock it first'**
+  String get scoreLockNoteAdmin;
+
+  /// Help text under the note field of the lock dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Only directors can see this note.'**
+  String get scoreLockNoteHelp;
+
+  /// Label of the optional note field of the lock dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get scoreLockNoteLabel;
+
+  /// Reason under a disabled score lock action while the row has unsaved input.
+  ///
+  /// In en, this message translates to:
+  /// **'Save or discard this row\'s edits first'**
+  String get scoreLockNoteUnsavedRow;
+
+  /// Reason under a disabled group or round lock action while rows have unsaved input.
+  ///
+  /// In en, this message translates to:
+  /// **'Save or discard the unsaved rows first'**
+  String get scoreLockNoteUnsavedRows;
+
+  /// Button of the lock dialog that sends the request again after a failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get scoreLockRetry;
+
+  /// Error in the lock dialog when the target was changed by someone else meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'This changed while the dialog was open. The page now shows what is stored; try again.'**
+  String get scoreLockStale;
+
+  /// Title of the dialog that locks a group.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock group {group} of round {round}?'**
+  String scoreLockTitleGroup(String group, int round);
+
+  /// Title of the dialog that locks a round.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock round {round}?'**
+  String scoreLockTitleRound(int round);
+
+  /// Title of the dialog that locks one score.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock {pilot}\'s score?'**
+  String scoreLockTitleScore(String pilot);
+
+  /// Tooltip of the Lock button of the scoring toolbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Locks this group so nothing in it can change.'**
+  String get scoreLockToolbarHint;
+
   /// Disabled row menu action for correcting a locked score.
   ///
   /// In en, this message translates to:
   /// **'Correct a locked score · Later release'**
   String get scoreLockedLater;
+
+  /// Chip of the scoring context strip counting the scores locked on their own in the group.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 score locked} other{{count} scores locked}}'**
+  String scoreLockedScoresChip(int count);
 
   /// Part of the Mark all result.
   ///
@@ -10390,6 +10330,18 @@ abstract class AppLocalizations {
   /// **'{score}, does not count for the round'**
   String scoreNotCountedSemantic(String score);
 
+  /// Why another toggle cannot be turned on while Launch limiter invalid is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Off while launch limiter invalid is on'**
+  String get scoreOffLimiterInvalid;
+
+  /// Why another toggle cannot be turned on while Over 30 seconds late is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Off while over 30 seconds late is on'**
+  String get scoreOffOverThirty;
+
   /// Context strip chip when the group is not locked.
   ///
   /// In en, this message translates to:
@@ -10413,6 +10365,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Landed more than 75 m from the marker. Scores 0.'**
   String get scoreOutOfBoundsNote;
+
+  /// Note under the Out of bounds toggle in an F3L or F5L contest, where the contest director sets the landing zone.
+  ///
+  /// In en, this message translates to:
+  /// **'Landed outside the landing zone set by the contest director. Scores 0.'**
+  String get scoreOutOfBoundsZoneNote;
+
+  /// Toggle label of an F3L or F5L flight that landed more than 30 seconds after the working time ended, which scores 0.
+  ///
+  /// In en, this message translates to:
+  /// **'Over 30 seconds late'**
+  String get scoreOverThirty;
+
+  /// Note under the Over 30 seconds late toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Landed more than 30 seconds after the working time ended. Scores 0.'**
+  String get scoreOverThirtyNote;
+
+  /// Toggle label for an over-flight of more than one minute past the target time, which scores 0.
+  ///
+  /// In en, this message translates to:
+  /// **'Over-flight > 1 min'**
+  String get scoreOverflight;
+
+  /// Note under the time field when it is more than a minute past the target time and Over-flight is off.
+  ///
+  /// In en, this message translates to:
+  /// **'The time is more than a minute past the target. If this flight was over by that much, mark it as an over-flight, which scores 0.'**
+  String get scoreOverflightHint;
+
+  /// Note under the Over-flight toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'More than a minute past the target time. Scores 0.'**
+  String get scoreOverflightNote;
 
   /// Label of the penalties column.
   ///
@@ -11098,6 +11086,84 @@ abstract class AppLocalizations {
   /// **'Turn on Over-flight > 1 min'**
   String get scoreTurnOnOverflight;
 
+  /// Body of the dialog that unlocks a group, with the number of scores it covers.
+  ///
+  /// In en, this message translates to:
+  /// **'{scores, plural, =1{Clears this group\'s own lock on its 1 score.} other{Clears this group\'s own lock on its {scores} scores.}} Scores locked on their own stay locked, and entry still depends on the round and the contest.'**
+  String scoreUnlockBodyGroup(int scores);
+
+  /// Body of the dialog that unlocks a round, with the numbers of groups and scores it covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Clears this round\'s lock on {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}}. Groups and scores locked on their own stay locked, and entry still depends on the contest.'**
+  String scoreUnlockBodyRound(int groups, int scores);
+
+  /// Body of the dialog that unlocks one score.
+  ///
+  /// In en, this message translates to:
+  /// **'Clears this score\'s own lock in round {round}, group {group}. Entry also depends on the group, the round and the contest: if one of them is locked or the contest is completed, entry stays closed.'**
+  String scoreUnlockBodyScore(int round, String group);
+
+  /// Confirm button of the dialog that unlocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get scoreUnlockConfirm;
+
+  /// Message after a group was unlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Group unlocked.'**
+  String get scoreUnlockDoneGroup;
+
+  /// Message after a round was unlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Round unlocked.'**
+  String get scoreUnlockDoneRound;
+
+  /// Message after a score was unlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Score unlocked.'**
+  String get scoreUnlockDoneScore;
+
+  /// Group menu action and button that unlock the locked group in view.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock group'**
+  String get scoreUnlockMenuGroup;
+
+  /// Group menu action and button that unlock the locked round in view.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock round'**
+  String get scoreUnlockMenuRound;
+
+  /// Row menu action that unlocks one locked score.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock score'**
+  String get scoreUnlockMenuScore;
+
+  /// Title of the dialog that unlocks a group.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock group {group} of round {round}?'**
+  String scoreUnlockTitleGroup(String group, int round);
+
+  /// Title of the dialog that unlocks a round.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock round {round}?'**
+  String scoreUnlockTitleRound(int round);
+
+  /// Title of the dialog that unlocks one score.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock {pilot}\'s score?'**
+  String scoreUnlockTitleScore(String pilot);
+
   /// Action word in the unsaved-edits dialog when closing the app.
   ///
   /// In en, this message translates to:
@@ -11158,6 +11224,18 @@ abstract class AppLocalizations {
   /// **'0 m is not a launch height. Saving it as No altitude recorded scores 0.'**
   String get scoreZeroHeight;
 
+  /// Why time and landing cannot be entered while Launch limiter invalid is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Scores 0: launch limiter invalid'**
+  String get scoreZeroLimiterInvalid;
+
+  /// Why time and landing cannot be entered while Over 30 seconds late is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Scores 0: over 30 seconds late'**
+  String get scoreZeroOverThirty;
+
   /// Zero-confirmation note when the row scores 0.
   ///
   /// In en, this message translates to:
@@ -11169,6 +11247,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing is entered. Saving records No flight, a zero.'**
   String get scoreZeroWhyBlank;
+
+  /// Zero-confirmation note when landing points are selected and the flight time is blank.
+  ///
+  /// In en, this message translates to:
+  /// **'Landing scores 0 without a flight time. Enter the time, or confirm the zero.'**
+  String get scoreZeroWhyLandingNoTime;
+
+  /// Zero-confirmation note when Late landing is checked and the flight time is blank.
+  ///
+  /// In en, this message translates to:
+  /// **'Late landing scores 0 without a flight time. Enter the time, or confirm the zero.'**
+  String get scoreZeroWhyLateNoTime;
 
   /// Option of the Scores become official setting: the contest accepts a flight group's submitted scores once every required score of the group is submitted.
   ///
@@ -15723,6 +15813,18 @@ abstract class AppLocalizations {
   /// **'Archiving is not available yet: the server has no archive action.'**
   String get workspaceArchiveUnavailable;
 
+  /// Confirmation line of the needs-attention empty state when the sync status is known and everything has synced.
+  ///
+  /// In en, this message translates to:
+  /// **'Every finished round has all its scores, no review requests are open, and everything has synced.'**
+  String get workspaceAttentionEmptySynced;
+
+  /// Confirmation line of the needs-attention empty state when the sync status is not known or not clean.
+  ///
+  /// In en, this message translates to:
+  /// **'Every finished round has all its scores and no review requests are open.'**
+  String get workspaceAttentionEmptyText;
+
   /// Note when a needs-attention source could not be read and there are items.
   ///
   /// In en, this message translates to:
@@ -16166,42 +16268,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Suggestion dismissed. It returns if another 48 hours pass without scores.'**
   String get workspaceSuggestionDismissed;
-
-  /// Toggle label for an over-flight of more than one minute past the target time, which scores 0.
-  ///
-  /// In en, this message translates to:
-  /// **'Over-flight > 1 min'**
-  String get scoreOverflight;
-
-  /// Note under the time field when it is more than a minute past the target time and Over-flight is off.
-  ///
-  /// In en, this message translates to:
-  /// **'The time is more than a minute past the target. If this flight was over by that much, mark it as an over-flight, which scores 0.'**
-  String get scoreOverflightHint;
-
-  /// Note under the Over-flight toggle.
-  ///
-  /// In en, this message translates to:
-  /// **'More than a minute past the target time. Scores 0.'**
-  String get scoreOverflightNote;
-
-  /// Status chip of an over-flight of more than one minute.
-  ///
-  /// In en, this message translates to:
-  /// **'Over-flight'**
-  String get scoreFlagOverflight;
-
-  /// Zero-confirmation note when Late landing is checked and the flight time is blank.
-  ///
-  /// In en, this message translates to:
-  /// **'Late landing scores 0 without a flight time. Enter the time, or confirm the zero.'**
-  String get scoreZeroWhyLateNoTime;
-
-  /// Zero-confirmation note when landing points are selected and the flight time is blank.
-  ///
-  /// In en, this message translates to:
-  /// **'Landing scores 0 without a flight time. Enter the time, or confirm the zero.'**
-  String get scoreZeroWhyLandingNoTime;
 }
 
 class _AppLocalizationsDelegate

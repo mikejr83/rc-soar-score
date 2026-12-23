@@ -12,216 +12,6 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get workspaceAttentionEmptyText =>
-      'Todas las rondas finalizadas tienen todas sus puntuaciones, no hay solicitudes de revisión abiertas.';
-
-  @override
-  String get workspaceAttentionEmptySynced =>
-      'Todas las rondas finalizadas tienen todas sus puntuaciones, no hay solicitudes de revisión abiertas y todo se ha sincronizado.';
-
-  @override
-  String get scoreLockMenuScore => 'Bloquear puntuación';
-
-  @override
-  String get scoreUnlockMenuScore => 'Desbloquear puntuación';
-
-  @override
-  String get scoreLockMenuGroup => 'Bloquear grupo';
-
-  @override
-  String get scoreUnlockMenuGroup => 'Desbloquear grupo';
-
-  @override
-  String get scoreLockMenuRound => 'Bloquear ronda';
-
-  @override
-  String get scoreUnlockMenuRound => 'Desbloquear ronda';
-
-  @override
-  String get scoreLockNoteAdmin =>
-      'Administración bloqueada: desbloquéala primero';
-
-  @override
-  String get scoreLockNoteUnsavedRows =>
-      'Guarda o descarta primero las filas sin guardar';
-
-  @override
-  String get scoreLockNoteUnsavedRow =>
-      'Guarda o descarta primero los cambios de esta fila';
-
-  @override
-  String get scoreLockToolbarHint =>
-      'Bloquea este grupo para que nada en él pueda cambiar.';
-
-  @override
-  String scoreLockedScoresChip(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count puntuaciones bloqueadas',
-      one: '1 puntuación bloqueada',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String scoreLockTitleScore(String pilot) {
-    return '¿Bloquear la puntuación de $pilot?';
-  }
-
-  @override
-  String scoreUnlockTitleScore(String pilot) {
-    return '¿Desbloquear la puntuación de $pilot?';
-  }
-
-  @override
-  String scoreLockTitleGroup(String group, int round) {
-    return '¿Bloquear el grupo $group de la ronda $round?';
-  }
-
-  @override
-  String scoreUnlockTitleGroup(String group, int round) {
-    return '¿Desbloquear el grupo $group de la ronda $round?';
-  }
-
-  @override
-  String scoreLockTitleRound(int round) {
-    return '¿Bloquear la ronda $round?';
-  }
-
-  @override
-  String scoreUnlockTitleRound(int round) {
-    return '¿Desbloquear la ronda $round?';
-  }
-
-  @override
-  String scoreLockBodyScore(int round, String group) {
-    return 'Hasta que se desbloquee, nadie puede introducir, corregir, mover ni revisar esta puntuación en la ronda $round, grupo $group.';
-  }
-
-  @override
-  String scoreUnlockBodyScore(int round, String group) {
-    return 'Quita el bloqueo propio de esta puntuación en la ronda $round, grupo $group. La entrada también depende del grupo, la ronda y el concurso: si alguno está bloqueado o el concurso está completado, la entrada sigue cerrada.';
-  }
-
-  @override
-  String scoreLockBodyGroup(int scores) {
-    String _temp0 = intl.Intl.pluralLogic(
-      scores,
-      locale: localeName,
-      other: 'Bloquea las $scores puntuaciones de este grupo.',
-      one: 'Bloquea la 1 puntuación de este grupo.',
-    );
-    return '$_temp0 Hasta que se desbloquee, nadie puede introducirlas, corregirlas, moverlas ni revisarlas.';
-  }
-
-  @override
-  String scoreUnlockBodyGroup(int scores) {
-    String _temp0 = intl.Intl.pluralLogic(
-      scores,
-      locale: localeName,
-      other:
-          'Quita el bloqueo propio de este grupo sobre sus $scores puntuaciones.',
-      one: 'Quita el bloqueo propio de este grupo sobre su 1 puntuación.',
-    );
-    return '$_temp0 Las puntuaciones bloqueadas por separado siguen bloqueadas, y la entrada sigue dependiendo de la ronda y del concurso.';
-  }
-
-  @override
-  String scoreLockBodyRound(int groups, int scores) {
-    String _temp0 = intl.Intl.pluralLogic(
-      groups,
-      locale: localeName,
-      other: '$groups grupos',
-      one: '1 grupo',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      scores,
-      locale: localeName,
-      other: '$scores puntuaciones',
-      one: '1 puntuación',
-    );
-    return 'Bloquea $_temp0 y $_temp1 de esta ronda. Hasta que se desbloquee, nadie puede introducirlos, corregirlos, moverlos ni revisarlos.';
-  }
-
-  @override
-  String scoreUnlockBodyRound(int groups, int scores) {
-    String _temp0 = intl.Intl.pluralLogic(
-      groups,
-      locale: localeName,
-      other: '$groups grupos',
-      one: '1 grupo',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      scores,
-      locale: localeName,
-      other: '$scores puntuaciones',
-      one: '1 puntuación',
-    );
-    return 'Quita el bloqueo de esta ronda sobre $_temp0 y $_temp1. Los grupos y las puntuaciones bloqueados por separado siguen bloqueados, y la entrada sigue dependiendo del concurso.';
-  }
-
-  @override
-  String scoreLockAlready(String lock) {
-    String _temp0 = intl.Intl.selectLogic(lock, {
-      'lock': 'Ya está bloqueado.',
-      'other': 'Ya está desbloqueado.',
-    });
-    return '$_temp0 No cambia nada.';
-  }
-
-  @override
-  String get scoreLockNoteLabel => 'Nota (opcional)';
-
-  @override
-  String get scoreLockNoteHelp => 'Solo los directores pueden ver esta nota.';
-
-  @override
-  String get scoreLockConfirm => 'Bloquear';
-
-  @override
-  String get scoreUnlockConfirm => 'Desbloquear';
-
-  @override
-  String get scoreLockClose => 'Cerrar';
-
-  @override
-  String get scoreLockRetry => 'Intentar de nuevo';
-
-  @override
-  String get scoreLockStale =>
-      'Esto cambió mientras el diálogo estaba abierto. La página muestra ahora lo guardado; inténtalo de nuevo.';
-
-  @override
-  String get scoreLockFailed => 'No se pudo cambiar el bloqueo.';
-
-  @override
-  String get scoreLockFollowUpFailed =>
-      'Desbloqueado, pero no se pudieron actualizar los resultados. Inténtalo de nuevo para terminar.';
-
-  @override
-  String get scoreLockDoneScore => 'Puntuación bloqueada.';
-
-  @override
-  String get scoreUnlockDoneScore => 'Puntuación desbloqueada.';
-
-  @override
-  String get scoreLockDoneGroup => 'Grupo bloqueada.';
-
-  @override
-  String get scoreUnlockDoneGroup => 'Grupo desbloqueada.';
-
-  @override
-  String get scoreLockDoneRound => 'Ronda bloqueada.';
-
-  @override
-  String get scoreUnlockDoneRound => 'Ronda desbloqueada.';
-
-  @override
-  String get scoreLockCoverageChanged =>
-      'Lo que abarca ha cambiado mientras el diálogo estaba abierto. Las cifras de arriba están actualizadas; compruébalas y confirma de nuevo.';
-
-  @override
   String get aboutHeading => 'Acerca de';
 
   @override
@@ -6801,6 +6591,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get scoreFlagLateLanding => 'Aterrizaje tardío';
 
   @override
+  String get scoreFlagLimiterInvalid => 'Limitador no válido';
+
+  @override
   String get scoreFlagMotorRestart => 'Reinicio del motor';
 
   @override
@@ -6808,6 +6601,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scoreFlagOutOfBounds => 'Fuera de límites';
+
+  @override
+  String get scoreFlagOverThirty => 'Más de 30 s tarde';
+
+  @override
+  String get scoreFlagOverflight => 'Sobrevuelo';
 
   @override
   String scoreFlightPenalty(int count) {
@@ -6961,14 +6760,153 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se otorga la bonificación de aterrizaje.';
 
   @override
+  String get scoreLimiterInvalid => 'Limitador de lanzamiento no válido';
+
+  @override
+  String get scoreLimiterInvalidNote =>
+      'Los ajustes del registrador no eran los exigidos. Puntúa 0.';
+
+  @override
   String get scoreLoadFailed => 'No se pudieron cargar las puntuaciones.';
 
   @override
   String get scoreLoading => 'Cargando las puntuaciones';
 
   @override
+  String scoreLockAlready(String lock) {
+    String _temp0 = intl.Intl.selectLogic(lock, {
+      'lock': 'Ya está bloqueado.',
+      'other': 'Ya está desbloqueado.',
+    });
+    return '$_temp0 No cambia nada.';
+  }
+
+  @override
+  String scoreLockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: 'Bloquea las $scores puntuaciones de este grupo.',
+      one: 'Bloquea la 1 puntuación de este grupo.',
+    );
+    return '$_temp0 Hasta que se desbloquee, nadie puede introducirlas, corregirlas, moverlas ni revisarlas.';
+  }
+
+  @override
+  String scoreLockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups grupos',
+      one: '1 grupo',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores puntuaciones',
+      one: '1 puntuación',
+    );
+    return 'Bloquea $_temp0 y $_temp1 de esta ronda. Hasta que se desbloquee, nadie puede introducirlos, corregirlos, moverlos ni revisarlos.';
+  }
+
+  @override
+  String scoreLockBodyScore(int round, String group) {
+    return 'Hasta que se desbloquee, nadie puede introducir, corregir, mover ni revisar esta puntuación en la ronda $round, grupo $group.';
+  }
+
+  @override
+  String get scoreLockClose => 'Cerrar';
+
+  @override
+  String get scoreLockConfirm => 'Bloquear';
+
+  @override
+  String get scoreLockCoverageChanged =>
+      'Lo que abarca ha cambiado mientras el diálogo estaba abierto. Las cifras de arriba están actualizadas; compruébalas y confirma de nuevo.';
+
+  @override
+  String get scoreLockDoneGroup => 'Grupo bloqueada.';
+
+  @override
+  String get scoreLockDoneRound => 'Ronda bloqueada.';
+
+  @override
+  String get scoreLockDoneScore => 'Puntuación bloqueada.';
+
+  @override
+  String get scoreLockFailed => 'No se pudo cambiar el bloqueo.';
+
+  @override
+  String get scoreLockFollowUpFailed =>
+      'Desbloqueado, pero no se pudieron actualizar los resultados. Inténtalo de nuevo para terminar.';
+
+  @override
+  String get scoreLockMenuGroup => 'Bloquear grupo';
+
+  @override
+  String get scoreLockMenuRound => 'Bloquear ronda';
+
+  @override
+  String get scoreLockMenuScore => 'Bloquear puntuación';
+
+  @override
+  String get scoreLockNoteAdmin =>
+      'Administración bloqueada: desbloquéala primero';
+
+  @override
+  String get scoreLockNoteHelp => 'Solo los directores pueden ver esta nota.';
+
+  @override
+  String get scoreLockNoteLabel => 'Nota (opcional)';
+
+  @override
+  String get scoreLockNoteUnsavedRow =>
+      'Guarda o descarta primero los cambios de esta fila';
+
+  @override
+  String get scoreLockNoteUnsavedRows =>
+      'Guarda o descarta primero las filas sin guardar';
+
+  @override
+  String get scoreLockRetry => 'Intentar de nuevo';
+
+  @override
+  String get scoreLockStale =>
+      'Esto cambió mientras el diálogo estaba abierto. La página muestra ahora lo guardado; inténtalo de nuevo.';
+
+  @override
+  String scoreLockTitleGroup(String group, int round) {
+    return '¿Bloquear el grupo $group de la ronda $round?';
+  }
+
+  @override
+  String scoreLockTitleRound(int round) {
+    return '¿Bloquear la ronda $round?';
+  }
+
+  @override
+  String scoreLockTitleScore(String pilot) {
+    return '¿Bloquear la puntuación de $pilot?';
+  }
+
+  @override
+  String get scoreLockToolbarHint =>
+      'Bloquea este grupo para que nada en él pueda cambiar.';
+
+  @override
   String get scoreLockedLater =>
       'Corregir puntuación bloqueada · Versión posterior';
+
+  @override
+  String scoreLockedScoresChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count puntuaciones bloqueadas',
+      one: '1 puntuación bloqueada',
+    );
+    return '$_temp0';
+  }
 
   @override
   String scoreMarkAllChanged(int count) {
@@ -7205,6 +7143,14 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get scoreOffLimiterInvalid =>
+      'Desactivado mientras «Limitador de lanzamiento no válido» está activo';
+
+  @override
+  String get scoreOffOverThirty =>
+      'Desactivado mientras «Más de 30 segundos tarde» está activo';
+
+  @override
   String get scoreOpenForEntry => 'Abierto para entrada';
 
   @override
@@ -7216,6 +7162,28 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get scoreOutOfBoundsNote =>
       'Aterrizó a más de 75 m del marcador. Puntúa 0.';
+
+  @override
+  String get scoreOutOfBoundsZoneNote =>
+      'Aterrizó fuera de la zona de aterrizaje fijada por el director del concurso. Puntúa 0.';
+
+  @override
+  String get scoreOverThirty => 'Más de 30 segundos tarde';
+
+  @override
+  String get scoreOverThirtyNote =>
+      'Aterrizó más de 30 segundos después del final del tiempo de trabajo. Puntúa 0.';
+
+  @override
+  String get scoreOverflight => 'Sobrevuelo > 1 min';
+
+  @override
+  String get scoreOverflightHint =>
+      'El tiempo supera el tiempo objetivo en más de un minuto. Si el vuelo se pasó tanto, márquelo como sobrevuelo, que puntúa 0.';
+
+  @override
+  String get scoreOverflightNote =>
+      'Más de un minuto después del tiempo objetivo. Puntúa 0.';
 
   @override
   String get scorePenaltiesLabel => 'Penalizaciones';
@@ -7671,6 +7639,76 @@ class AppLocalizationsEs extends AppLocalizations {
   String get scoreTurnOnOverflight => 'Activar «Sobrevuelo > 1 min»';
 
   @override
+  String scoreUnlockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other:
+          'Quita el bloqueo propio de este grupo sobre sus $scores puntuaciones.',
+      one: 'Quita el bloqueo propio de este grupo sobre su 1 puntuación.',
+    );
+    return '$_temp0 Las puntuaciones bloqueadas por separado siguen bloqueadas, y la entrada sigue dependiendo de la ronda y del concurso.';
+  }
+
+  @override
+  String scoreUnlockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups grupos',
+      one: '1 grupo',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores puntuaciones',
+      one: '1 puntuación',
+    );
+    return 'Quita el bloqueo de esta ronda sobre $_temp0 y $_temp1. Los grupos y las puntuaciones bloqueados por separado siguen bloqueados, y la entrada sigue dependiendo del concurso.';
+  }
+
+  @override
+  String scoreUnlockBodyScore(int round, String group) {
+    return 'Quita el bloqueo propio de esta puntuación en la ronda $round, grupo $group. La entrada también depende del grupo, la ronda y el concurso: si alguno está bloqueado o el concurso está completado, la entrada sigue cerrada.';
+  }
+
+  @override
+  String get scoreUnlockConfirm => 'Desbloquear';
+
+  @override
+  String get scoreUnlockDoneGroup => 'Grupo desbloqueada.';
+
+  @override
+  String get scoreUnlockDoneRound => 'Ronda desbloqueada.';
+
+  @override
+  String get scoreUnlockDoneScore => 'Puntuación desbloqueada.';
+
+  @override
+  String get scoreUnlockMenuGroup => 'Desbloquear grupo';
+
+  @override
+  String get scoreUnlockMenuRound => 'Desbloquear ronda';
+
+  @override
+  String get scoreUnlockMenuScore => 'Desbloquear puntuación';
+
+  @override
+  String scoreUnlockTitleGroup(String group, int round) {
+    return '¿Desbloquear el grupo $group de la ronda $round?';
+  }
+
+  @override
+  String scoreUnlockTitleRound(int round) {
+    return '¿Desbloquear la ronda $round?';
+  }
+
+  @override
+  String scoreUnlockTitleScore(String pilot) {
+    return '¿Desbloquear la puntuación de $pilot?';
+  }
+
+  @override
   String get scoreUnsavedActionClose => 'cerrar la aplicación';
 
   @override
@@ -7721,11 +7759,26 @@ class AppLocalizationsEs extends AppLocalizations {
       '0 m no es una altura de lanzamiento. Al guardarlo como Sin altitud registrada puntúa 0.';
 
   @override
+  String get scoreZeroLimiterInvalid =>
+      'Puntúa 0: limitador de lanzamiento no válido';
+
+  @override
+  String get scoreZeroOverThirty => 'Puntúa 0: más de 30 segundos tarde';
+
+  @override
   String get scoreZeroWhy => 'Al guardar puntúa 0 para este piloto.';
 
   @override
   String get scoreZeroWhyBlank =>
       'No se ha introducido nada. Al guardar se registra Sin vuelo, un cero.';
+
+  @override
+  String get scoreZeroWhyLandingNoTime =>
+      'El aterrizaje puntúa 0 sin un tiempo de vuelo. Introduce el tiempo o confirma el cero.';
+
+  @override
+  String get scoreZeroWhyLateNoTime =>
+      'El aterrizaje tardío puntúa 0 sin un tiempo de vuelo. Introduce el tiempo o confirma el cero.';
 
   @override
   String get scoresBecomeOfficialEndOfGroup => 'Al final del grupo de vuelo';
@@ -10610,6 +10663,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'El archivado aún no está disponible: el servidor no tiene una acción de archivado.';
 
   @override
+  String get workspaceAttentionEmptySynced =>
+      'Todas las rondas finalizadas tienen todas sus puntuaciones, no hay solicitudes de revisión abiertas y todo se ha sincronizado.';
+
+  @override
+  String get workspaceAttentionEmptyText =>
+      'Todas las rondas finalizadas tienen todas sus puntuaciones, no hay solicitudes de revisión abiertas.';
+
+  @override
   String get workspaceAttentionIncomplete =>
       'Esta lista puede estar incompleta';
 
@@ -10867,26 +10928,4 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Sugerencia descartada. Volverá si pasan otras 48 horas sin puntuaciones.';
-
-  @override
-  String get scoreOverflight => 'Sobrevuelo > 1 min';
-
-  @override
-  String get scoreOverflightHint =>
-      'El tiempo supera el tiempo objetivo en más de un minuto. Si el vuelo se pasó tanto, márquelo como sobrevuelo, que puntúa 0.';
-
-  @override
-  String get scoreOverflightNote =>
-      'Más de un minuto después del tiempo objetivo. Puntúa 0.';
-
-  @override
-  String get scoreFlagOverflight => 'Sobrevuelo';
-
-  @override
-  String get scoreZeroWhyLateNoTime =>
-      'El aterrizaje tardío puntúa 0 sin un tiempo de vuelo. Introduce el tiempo o confirma el cero.';
-
-  @override
-  String get scoreZeroWhyLandingNoTime =>
-      'El aterrizaje puntúa 0 sin un tiempo de vuelo. Introduce el tiempo o confirma el cero.';
 }

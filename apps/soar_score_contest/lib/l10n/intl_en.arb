@@ -1,13 +1,5 @@
 {
   "@@locale": "en",
-  "workspaceAttentionEmptyText": "Every finished round has all its scores and no review requests are open.",
-  "@workspaceAttentionEmptyText": {
-    "description": "Confirmation line of the needs-attention empty state when the sync status is not known or not clean."
-  },
-  "workspaceAttentionEmptySynced": "Every finished round has all its scores, no review requests are open, and everything has synced.",
-  "@workspaceAttentionEmptySynced": {
-    "description": "Confirmation line of the needs-attention empty state when the sync status is known and everything has synced."
-  },
   "@aboutHeading": {
     "description": "Heading of the Settings card with the version, licences and legal links."
   },
@@ -5095,46 +5087,6 @@
       "it": "Impossibile raggiungere l’elenco dei piloti. Riprova più tardi."
     }
   },
-  "scoreLockMenuScore": "Lock score",
-  "scoreUnlockMenuScore": "Unlock score",
-  "scoreLockMenuGroup": "Lock group",
-  "scoreUnlockMenuGroup": "Unlock group",
-  "scoreLockMenuRound": "Lock round",
-  "scoreUnlockMenuRound": "Unlock round",
-  "scoreLockNoteAdmin": "Administration locked: unlock it first",
-  "scoreLockNoteUnsavedRows": "Save or discard the unsaved rows first",
-  "scoreLockNoteUnsavedRow": "Save or discard this row's edits first",
-  "scoreLockToolbarHint": "Locks this group so nothing in it can change.",
-  "scoreLockedScoresChip": "{count, plural, =1{1 score locked} other{{count} scores locked}}",
-  "scoreLockTitleScore": "Lock {pilot}'s score?",
-  "scoreUnlockTitleScore": "Unlock {pilot}'s score?",
-  "scoreLockTitleGroup": "Lock group {group} of round {round}?",
-  "scoreUnlockTitleGroup": "Unlock group {group} of round {round}?",
-  "scoreLockTitleRound": "Lock round {round}?",
-  "scoreUnlockTitleRound": "Unlock round {round}?",
-  "scoreLockBodyScore": "Until it is unlocked, nobody can enter, correct, move or review this score in round {round}, group {group}.",
-  "scoreUnlockBodyScore": "Clears this score's own lock in round {round}, group {group}. Entry also depends on the group, the round and the contest: if one of them is locked or the contest is completed, entry stays closed.",
-  "scoreLockBodyGroup": "{scores, plural, =1{Locks the 1 score in this group.} other{Locks the {scores} scores in this group.}} Until it is unlocked, nobody can enter, correct, move or review them.",
-  "scoreUnlockBodyGroup": "{scores, plural, =1{Clears this group's own lock on its 1 score.} other{Clears this group's own lock on its {scores} scores.}} Scores locked on their own stay locked, and entry still depends on the round and the contest.",
-  "scoreLockBodyRound": "Locks {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}} of this round. Until it is unlocked, nobody can enter, correct, move or review them.",
-  "scoreUnlockBodyRound": "Clears this round's lock on {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}}. Groups and scores locked on their own stay locked, and entry still depends on the contest.",
-  "scoreLockAlready": "{lock, select, lock{It is already locked.} other{It is already unlocked.}} Nothing changes.",
-  "scoreLockNoteLabel": "Note (optional)",
-  "scoreLockNoteHelp": "Only directors can see this note.",
-  "scoreLockConfirm": "Lock",
-  "scoreUnlockConfirm": "Unlock",
-  "scoreLockClose": "Close",
-  "scoreLockRetry": "Try again",
-  "scoreLockStale": "This changed while the dialog was open. The page now shows what is stored; try again.",
-  "scoreLockFailed": "The lock could not be changed.",
-  "scoreLockFollowUpFailed": "Unlocked, but the results could not be brought up to date. Try again to finish.",
-  "scoreLockDoneScore": "Score locked.",
-  "scoreUnlockDoneScore": "Score unlocked.",
-  "scoreLockDoneGroup": "Group locked.",
-  "scoreUnlockDoneGroup": "Group unlocked.",
-  "scoreLockDoneRound": "Round locked.",
-  "scoreUnlockDoneRound": "Round unlocked.",
-  "scoreLockCoverageChanged": "What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.",
   "@pilotCardsCancel": {
     "description": "Cancel button of the pilot cards dialogs."
   },
@@ -8332,6 +8284,15 @@
   "@scoreFlagLateLanding": {
     "description": "Status chip of a late landing."
   },
+  "@scoreFlagLimiterInvalid": {
+    "description": "Status chip of an F5L flight with an invalid launch limiter.",
+    "x-translations": {
+      "de": "Begrenzer ungültig",
+      "es": "Limitador no válido",
+      "fr": "Limiteur non valide",
+      "it": "Limitatore non valido"
+    }
+  },
   "@scoreFlagMotorRestart": {
     "description": "Status chip of a motor restart."
   },
@@ -8340,6 +8301,18 @@
   },
   "@scoreFlagOutOfBounds": {
     "description": "Status chip of an out-of-bounds flight."
+  },
+  "@scoreFlagOverThirty": {
+    "description": "Status chip of an F3L or F5L flight that landed more than 30 seconds after the working time ended.",
+    "x-translations": {
+      "de": "Über 30 s zu spät",
+      "es": "Más de 30 s tarde",
+      "fr": "Plus de 30 s de retard",
+      "it": "Oltre 30 s di ritardo"
+    }
+  },
+  "@scoreFlagOverflight": {
+    "description": "Status chip of an over-flight of more than one minute."
   },
   "@scoreFlightPenalty": {
     "description": "Penalty cell value for a flight penalty.",
@@ -8541,14 +8514,162 @@
   "@scoreLateLandingNote": {
     "description": "Note under the Late landing toggle."
   },
+  "@scoreLimiterInvalid": {
+    "description": "Toggle label of an F5L flight whose launch limiter (the logger that stops the motor) was not set as required, which scores 0.",
+    "x-translations": {
+      "de": "Startbegrenzer ungültig",
+      "es": "Limitador de lanzamiento no válido",
+      "fr": "Limiteur de lancement non valide",
+      "it": "Limitatore di lancio non valido"
+    }
+  },
+  "@scoreLimiterInvalidNote": {
+    "description": "Note under the Launch limiter invalid toggle.",
+    "x-translations": {
+      "de": "Die Einstellungen des Loggers wichen von den vorgeschriebenen ab. Ergibt 0 Punkte.",
+      "es": "Los ajustes del registrador no eran los exigidos. Puntúa 0.",
+      "fr": "Les réglages de l'enregistreur différaient de ceux exigés. Score : 0.",
+      "it": "Le impostazioni del logger erano diverse da quelle richieste. Punteggio 0."
+    }
+  },
   "@scoreLoadFailed": {
     "description": "Title of the load-failed view on the scoring page."
   },
   "@scoreLoading": {
     "description": "Loading label while the scoring page reads its data."
   },
+  "@scoreLockAlready": {
+    "description": "Text of the lock dialog when the target already has the asked state; lock is \"lock\" or \"unlock\".",
+    "placeholders": {
+      "lock": {
+        "type": "String"
+      }
+    }
+  },
+  "@scoreLockBodyGroup": {
+    "description": "Body of the dialog that locks a group, with the number of scores it covers.",
+    "placeholders": {
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreLockBodyRound": {
+    "description": "Body of the dialog that locks a round, with the numbers of groups and scores it covers.",
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreLockBodyScore": {
+    "description": "Body of the dialog that locks one score.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "@scoreLockClose": {
+    "description": "Button that closes the lock dialog after an unlock whose follow-up failed."
+  },
+  "@scoreLockConfirm": {
+    "description": "Confirm button of the dialog that locks."
+  },
+  "@scoreLockCoverageChanged": {
+    "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
+  },
+  "@scoreLockDoneGroup": {
+    "description": "Message after a group was locked."
+  },
+  "@scoreLockDoneRound": {
+    "description": "Message after a round was locked."
+  },
+  "@scoreLockDoneScore": {
+    "description": "Message after a score was locked."
+  },
+  "@scoreLockFailed": {
+    "description": "Error in the lock dialog when the server gave no reason."
+  },
+  "@scoreLockFollowUpFailed": {
+    "description": "Warning in the lock dialog when an unlock is stored but its follow-up failed."
+  },
+  "@scoreLockMenuGroup": {
+    "description": "Group menu action that locks the group in view."
+  },
+  "@scoreLockMenuRound": {
+    "description": "Group menu action that locks the round in view."
+  },
+  "@scoreLockMenuScore": {
+    "description": "Row menu action that locks one score."
+  },
+  "@scoreLockNoteAdmin": {
+    "description": "Reason under a disabled lock action while the contest administration lock is on."
+  },
+  "@scoreLockNoteHelp": {
+    "description": "Help text under the note field of the lock dialog."
+  },
+  "@scoreLockNoteLabel": {
+    "description": "Label of the optional note field of the lock dialog."
+  },
+  "@scoreLockNoteUnsavedRow": {
+    "description": "Reason under a disabled score lock action while the row has unsaved input."
+  },
+  "@scoreLockNoteUnsavedRows": {
+    "description": "Reason under a disabled group or round lock action while rows have unsaved input."
+  },
+  "@scoreLockRetry": {
+    "description": "Button of the lock dialog that sends the request again after a failure."
+  },
+  "@scoreLockStale": {
+    "description": "Error in the lock dialog when the target was changed by someone else meanwhile."
+  },
+  "@scoreLockTitleGroup": {
+    "description": "Title of the dialog that locks a group.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreLockTitleRound": {
+    "description": "Title of the dialog that locks a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreLockTitleScore": {
+    "description": "Title of the dialog that locks one score.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
+  "@scoreLockToolbarHint": {
+    "description": "Tooltip of the Lock button of the scoring toolbar."
+  },
   "@scoreLockedLater": {
     "description": "Disabled row menu action for correcting a locked score."
+  },
+  "@scoreLockedScoresChip": {
+    "description": "Chip of the scoring context strip counting the scores locked on their own in the group.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "@scoreMarkAllChanged": {
     "description": "Part of the Mark all result.",
@@ -8759,6 +8880,24 @@
       }
     }
   },
+  "@scoreOffLimiterInvalid": {
+    "description": "Why another toggle cannot be turned on while Launch limiter invalid is on.",
+    "x-translations": {
+      "de": "Aus, solange „Startbegrenzer ungültig“ aktiv ist",
+      "es": "Desactivado mientras «Limitador de lanzamiento no válido» está activo",
+      "fr": "Désactivé tant que « Limiteur de lancement non valide » est actif",
+      "it": "Disattivato mentre «Limitatore di lancio non valido» è attivo"
+    }
+  },
+  "@scoreOffOverThirty": {
+    "description": "Why another toggle cannot be turned on while Over 30 seconds late is on.",
+    "x-translations": {
+      "de": "Aus, solange „Mehr als 30 Sekunden zu spät“ aktiv ist",
+      "es": "Desactivado mientras «Más de 30 segundos tarde» está activo",
+      "fr": "Désactivé tant que « Plus de 30 secondes de retard » est actif",
+      "it": "Disattivato mentre «Oltre 30 secondi di ritardo» è attivo"
+    }
+  },
   "@scoreOpenForEntry": {
     "description": "Context strip chip when the group is not locked."
   },
@@ -8770,6 +8909,48 @@
   },
   "@scoreOutOfBoundsNote": {
     "description": "Note under the Out of bounds toggle."
+  },
+  "@scoreOutOfBoundsZoneNote": {
+    "description": "Note under the Out of bounds toggle in an F3L or F5L contest, where the contest director sets the landing zone.",
+    "x-translations": {
+      "de": "Außerhalb der vom Wettbewerbsleiter festgelegten Landezone gelandet. Ergibt 0 Punkte.",
+      "es": "Aterrizó fuera de la zona de aterrizaje fijada por el director del concurso. Puntúa 0.",
+      "fr": "Atterri hors de la zone d'atterrissage fixée par le directeur du concours. Score : 0.",
+      "it": "Atterrato fuori dalla zona di atterraggio stabilita dal direttore di gara. Punteggio 0."
+    }
+  },
+  "@scoreOverThirty": {
+    "description": "Toggle label of an F3L or F5L flight that landed more than 30 seconds after the working time ended, which scores 0.",
+    "x-translations": {
+      "de": "Mehr als 30 Sekunden zu spät",
+      "es": "Más de 30 segundos tarde",
+      "fr": "Plus de 30 secondes de retard",
+      "it": "Oltre 30 secondi di ritardo"
+    }
+  },
+  "@scoreOverThirtyNote": {
+    "description": "Note under the Over 30 seconds late toggle.",
+    "x-translations": {
+      "de": "Mehr als 30 Sekunden nach dem Ende der Arbeitszeit gelandet. Ergibt 0 Punkte.",
+      "es": "Aterrizó más de 30 segundos después del final del tiempo de trabajo. Puntúa 0.",
+      "fr": "Atterri plus de 30 secondes après la fin du temps de travail. Score : 0.",
+      "it": "Atterrato oltre 30 secondi dopo la fine del tempo di lavoro. Punteggio 0."
+    }
+  },
+  "@scoreOverflight": {
+    "description": "Toggle label for an over-flight of more than one minute past the target time, which scores 0."
+  },
+  "@scoreOverflightHint": {
+    "description": "Note under the time field when it is more than a minute past the target time and Over-flight is off.",
+    "x-translations": {
+      "de": "Die Zeit liegt mehr als eine Minute über der Zielzeit. War der Flug so weit darüber, markieren Sie ihn als Überflug, der 0 Punkte ergibt.",
+      "es": "El tiempo supera el tiempo objetivo en más de un minuto. Si el vuelo se pasó tanto, márquelo como sobrevuelo, que puntúa 0.",
+      "fr": "Le temps dépasse l'heure cible de plus d'une minute. Si le vol a dépassé de tant, marquez-le comme survol, ce qui vaut 0.",
+      "it": "Il tempo supera il tempo target di oltre un minuto. Se il volo ha superato di tanto, segnalo come overshoot, che vale 0."
+    }
+  },
+  "@scoreOverflightNote": {
+    "description": "Note under the Over-flight toggle."
   },
   "@scorePenaltiesLabel": {
     "description": "Label of the penalties column."
@@ -9364,6 +9545,84 @@
       "it": "Attiva «Overshoot > 1 min»"
     }
   },
+  "@scoreUnlockBodyGroup": {
+    "description": "Body of the dialog that unlocks a group, with the number of scores it covers.",
+    "placeholders": {
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreUnlockBodyRound": {
+    "description": "Body of the dialog that unlocks a round, with the numbers of groups and scores it covers.",
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "scores": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreUnlockBodyScore": {
+    "description": "Body of the dialog that unlocks one score.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "@scoreUnlockConfirm": {
+    "description": "Confirm button of the dialog that unlocks."
+  },
+  "@scoreUnlockDoneGroup": {
+    "description": "Message after a group was unlocked."
+  },
+  "@scoreUnlockDoneRound": {
+    "description": "Message after a round was unlocked."
+  },
+  "@scoreUnlockDoneScore": {
+    "description": "Message after a score was unlocked."
+  },
+  "@scoreUnlockMenuGroup": {
+    "description": "Group menu action and button that unlock the locked group in view."
+  },
+  "@scoreUnlockMenuRound": {
+    "description": "Group menu action and button that unlock the locked round in view."
+  },
+  "@scoreUnlockMenuScore": {
+    "description": "Row menu action that unlocks one locked score."
+  },
+  "@scoreUnlockTitleGroup": {
+    "description": "Title of the dialog that unlocks a group.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreUnlockTitleRound": {
+    "description": "Title of the dialog that unlocks a round.",
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "@scoreUnlockTitleScore": {
+    "description": "Title of the dialog that unlocks one score.",
+    "placeholders": {
+      "pilot": {
+        "type": "String"
+      }
+    }
+  },
   "@scoreUnsavedActionClose": {
     "description": "Action word in the unsaved-edits dialog when closing the app."
   },
@@ -9407,11 +9666,35 @@
   "@scoreZeroHeight": {
     "description": "Note when the launch height is 0."
   },
+  "@scoreZeroLimiterInvalid": {
+    "description": "Why time and landing cannot be entered while Launch limiter invalid is on.",
+    "x-translations": {
+      "de": "Ergibt 0: Startbegrenzer ungültig",
+      "es": "Puntúa 0: limitador de lanzamiento no válido",
+      "fr": "Score 0 : limiteur de lancement non valide",
+      "it": "Punteggio 0: limitatore di lancio non valido"
+    }
+  },
+  "@scoreZeroOverThirty": {
+    "description": "Why time and landing cannot be entered while Over 30 seconds late is on.",
+    "x-translations": {
+      "de": "Ergibt 0: mehr als 30 Sekunden zu spät",
+      "es": "Puntúa 0: más de 30 segundos tarde",
+      "fr": "Score 0 : plus de 30 secondes de retard",
+      "it": "Punteggio 0: oltre 30 secondi di ritardo"
+    }
+  },
   "@scoreZeroWhy": {
     "description": "Zero-confirmation note when the row scores 0."
   },
   "@scoreZeroWhyBlank": {
     "description": "Zero-confirmation note when the row is blank."
+  },
+  "@scoreZeroWhyLandingNoTime": {
+    "description": "Zero-confirmation note when landing points are selected and the flight time is blank."
+  },
+  "@scoreZeroWhyLateNoTime": {
+    "description": "Zero-confirmation note when Late landing is checked and the flight time is blank."
   },
   "@scoresBecomeOfficialEndOfGroup": {
     "description": "Option of the Scores become official setting: the contest accepts a flight group's submitted scores once every required score of the group is submitted."
@@ -12769,6 +13052,12 @@
   "@workspaceArchiveUnavailable": {
     "description": "Why the archive button is disabled."
   },
+  "@workspaceAttentionEmptySynced": {
+    "description": "Confirmation line of the needs-attention empty state when the sync status is known and everything has synced."
+  },
+  "@workspaceAttentionEmptyText": {
+    "description": "Confirmation line of the needs-attention empty state when the sync status is not known or not clean."
+  },
   "@workspaceAttentionIncomplete": {
     "description": "Note when a needs-attention source could not be read and there are items."
   },
@@ -13031,214 +13320,6 @@
   },
   "@workspaceSuggestionDismissed": {
     "description": "Snackbar after dismissing a completion suggestion."
-  },
-  "@scoreLockMenuScore": {
-    "description": "Row menu action that locks one score."
-  },
-  "@scoreUnlockMenuScore": {
-    "description": "Row menu action that unlocks one locked score."
-  },
-  "@scoreLockMenuGroup": {
-    "description": "Group menu action that locks the group in view."
-  },
-  "@scoreUnlockMenuGroup": {
-    "description": "Group menu action and button that unlock the locked group in view."
-  },
-  "@scoreLockMenuRound": {
-    "description": "Group menu action that locks the round in view."
-  },
-  "@scoreUnlockMenuRound": {
-    "description": "Group menu action and button that unlock the locked round in view."
-  },
-  "@scoreLockNoteAdmin": {
-    "description": "Reason under a disabled lock action while the contest administration lock is on."
-  },
-  "@scoreLockNoteUnsavedRows": {
-    "description": "Reason under a disabled group or round lock action while rows have unsaved input."
-  },
-  "@scoreLockNoteUnsavedRow": {
-    "description": "Reason under a disabled score lock action while the row has unsaved input."
-  },
-  "@scoreLockToolbarHint": {
-    "description": "Tooltip of the Lock button of the scoring toolbar."
-  },
-  "@scoreLockedScoresChip": {
-    "description": "Chip of the scoring context strip counting the scores locked on their own in the group.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@scoreLockTitleScore": {
-    "description": "Title of the dialog that locks one score.",
-    "placeholders": {
-      "pilot": {
-        "type": "String"
-      }
-    }
-  },
-  "@scoreUnlockTitleScore": {
-    "description": "Title of the dialog that unlocks one score.",
-    "placeholders": {
-      "pilot": {
-        "type": "String"
-      }
-    }
-  },
-  "@scoreLockTitleGroup": {
-    "description": "Title of the dialog that locks a group.",
-    "placeholders": {
-      "group": {
-        "type": "String"
-      },
-      "round": {
-        "type": "int"
-      }
-    }
-  },
-  "@scoreUnlockTitleGroup": {
-    "description": "Title of the dialog that unlocks a group.",
-    "placeholders": {
-      "group": {
-        "type": "String"
-      },
-      "round": {
-        "type": "int"
-      }
-    }
-  },
-  "@scoreLockTitleRound": {
-    "description": "Title of the dialog that locks a round.",
-    "placeholders": {
-      "round": {
-        "type": "int"
-      }
-    }
-  },
-  "@scoreUnlockTitleRound": {
-    "description": "Title of the dialog that unlocks a round.",
-    "placeholders": {
-      "round": {
-        "type": "int"
-      }
-    }
-  },
-  "@scoreLockBodyScore": {
-    "description": "Body of the dialog that locks one score.",
-    "placeholders": {
-      "round": {
-        "type": "int"
-      },
-      "group": {
-        "type": "String"
-      }
-    }
-  },
-  "@scoreUnlockBodyScore": {
-    "description": "Body of the dialog that unlocks one score.",
-    "placeholders": {
-      "round": {
-        "type": "int"
-      },
-      "group": {
-        "type": "String"
-      }
-    }
-  },
-  "@scoreLockBodyGroup": {
-    "description": "Body of the dialog that locks a group, with the number of scores it covers.",
-    "placeholders": {
-      "scores": {
-        "type": "int"
-      }
-    }
-  },
-  "@scoreUnlockBodyGroup": {
-    "description": "Body of the dialog that unlocks a group, with the number of scores it covers.",
-    "placeholders": {
-      "scores": {
-        "type": "int"
-      }
-    }
-  },
-  "@scoreLockBodyRound": {
-    "description": "Body of the dialog that locks a round, with the numbers of groups and scores it covers.",
-    "placeholders": {
-      "groups": {
-        "type": "int"
-      },
-      "scores": {
-        "type": "int"
-      }
-    }
-  },
-  "@scoreUnlockBodyRound": {
-    "description": "Body of the dialog that unlocks a round, with the numbers of groups and scores it covers.",
-    "placeholders": {
-      "groups": {
-        "type": "int"
-      },
-      "scores": {
-        "type": "int"
-      }
-    }
-  },
-  "@scoreLockAlready": {
-    "description": "Text of the lock dialog when the target already has the asked state; lock is \"lock\" or \"unlock\".",
-    "placeholders": {
-      "lock": {
-        "type": "String"
-      }
-    }
-  },
-  "@scoreLockNoteLabel": {
-    "description": "Label of the optional note field of the lock dialog."
-  },
-  "@scoreLockNoteHelp": {
-    "description": "Help text under the note field of the lock dialog."
-  },
-  "@scoreLockConfirm": {
-    "description": "Confirm button of the dialog that locks."
-  },
-  "@scoreUnlockConfirm": {
-    "description": "Confirm button of the dialog that unlocks."
-  },
-  "@scoreLockClose": {
-    "description": "Button that closes the lock dialog after an unlock whose follow-up failed."
-  },
-  "@scoreLockRetry": {
-    "description": "Button of the lock dialog that sends the request again after a failure."
-  },
-  "@scoreLockStale": {
-    "description": "Error in the lock dialog when the target was changed by someone else meanwhile."
-  },
-  "@scoreLockFailed": {
-    "description": "Error in the lock dialog when the server gave no reason."
-  },
-  "@scoreLockFollowUpFailed": {
-    "description": "Warning in the lock dialog when an unlock is stored but its follow-up failed."
-  },
-  "@scoreLockDoneScore": {
-    "description": "Message after a score was locked."
-  },
-  "@scoreUnlockDoneScore": {
-    "description": "Message after a score was unlocked."
-  },
-  "@scoreLockDoneGroup": {
-    "description": "Message after a group was locked."
-  },
-  "@scoreUnlockDoneGroup": {
-    "description": "Message after a group was unlocked."
-  },
-  "@scoreLockDoneRound": {
-    "description": "Message after a round was locked."
-  },
-  "@scoreUnlockDoneRound": {
-    "description": "Message after a round was unlocked."
-  },
-  "@scoreLockCoverageChanged": {
-    "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
   },
   "aboutHeading": "About",
   "aboutLicencesOnThisDevice": "Licences on this device",
@@ -14811,9 +14892,12 @@
   "scoreEnteredBy": "Entered by {name} · {time}",
   "scoreFixToSave": "Fix to save",
   "scoreFlagLateLanding": "Late landing",
+  "scoreFlagLimiterInvalid": "Limiter invalid",
   "scoreFlagMotorRestart": "Motor restart",
   "scoreFlagNoAltitude": "No altitude",
   "scoreFlagOutOfBounds": "Out of bounds",
+  "scoreFlagOverThirty": "Over 30 s late",
+  "scoreFlagOverflight": "Over-flight",
   "scoreFlightPenalty": "{count} flight",
   "scoreFlightPenaltyTitle": "Flight penalty",
   "scoreGroupLabel": "Group score",
@@ -14855,9 +14939,38 @@
   "scoreLandingTypeHint": "Type table points: {hint}",
   "scoreLateLanding": "Late landing",
   "scoreLateLandingNote": "Landing bonus is not given.",
+  "scoreLimiterInvalid": "Launch limiter invalid",
+  "scoreLimiterInvalidNote": "The logger settings differed from the required ones. Scores 0.",
   "scoreLoadFailed": "The scores could not be loaded.",
   "scoreLoading": "Loading the scores",
+  "scoreLockAlready": "{lock, select, lock{It is already locked.} other{It is already unlocked.}} Nothing changes.",
+  "scoreLockBodyGroup": "{scores, plural, =1{Locks the 1 score in this group.} other{Locks the {scores} scores in this group.}} Until it is unlocked, nobody can enter, correct, move or review them.",
+  "scoreLockBodyRound": "Locks {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}} of this round. Until it is unlocked, nobody can enter, correct, move or review them.",
+  "scoreLockBodyScore": "Until it is unlocked, nobody can enter, correct, move or review this score in round {round}, group {group}.",
+  "scoreLockClose": "Close",
+  "scoreLockConfirm": "Lock",
+  "scoreLockCoverageChanged": "What this covers changed while the dialog was open. The counts above are updated; check them and confirm again.",
+  "scoreLockDoneGroup": "Group locked.",
+  "scoreLockDoneRound": "Round locked.",
+  "scoreLockDoneScore": "Score locked.",
+  "scoreLockFailed": "The lock could not be changed.",
+  "scoreLockFollowUpFailed": "Unlocked, but the results could not be brought up to date. Try again to finish.",
+  "scoreLockMenuGroup": "Lock group",
+  "scoreLockMenuRound": "Lock round",
+  "scoreLockMenuScore": "Lock score",
+  "scoreLockNoteAdmin": "Administration locked: unlock it first",
+  "scoreLockNoteHelp": "Only directors can see this note.",
+  "scoreLockNoteLabel": "Note (optional)",
+  "scoreLockNoteUnsavedRow": "Save or discard this row's edits first",
+  "scoreLockNoteUnsavedRows": "Save or discard the unsaved rows first",
+  "scoreLockRetry": "Try again",
+  "scoreLockStale": "This changed while the dialog was open. The page now shows what is stored; try again.",
+  "scoreLockTitleGroup": "Lock group {group} of round {round}?",
+  "scoreLockTitleRound": "Lock round {round}?",
+  "scoreLockTitleScore": "Lock {pilot}'s score?",
+  "scoreLockToolbarHint": "Locks this group so nothing in it can change.",
   "scoreLockedLater": "Correct a locked score · Later release",
+  "scoreLockedScoresChip": "{count, plural, =1{1 score locked} other{{count} scores locked}}",
   "scoreMarkAllChanged": "{count, plural, one{1 row changed since you opened it.} other{{count} rows changed since you opened them.}}",
   "scoreMarkAllDone": "{count, plural, one{Marked 1 row official.} other{Marked {count} rows official.}}",
   "scoreMarkAllNoneValid": "No row is ready to mark official. Save or revert edited rows, wait for a save in progress, or open a review first.",
@@ -14901,10 +15014,18 @@
   "scoreNoPilotsTitle": "No pilots in this group.",
   "scoreNoTeam": "No team",
   "scoreNotCountedSemantic": "{score}, does not count for the round",
+  "scoreOffLimiterInvalid": "Off while launch limiter invalid is on",
+  "scoreOffOverThirty": "Off while over 30 seconds late is on",
   "scoreOpenForEntry": "Open for entry",
   "scoreOpenMatrix": "Open the matrix",
   "scoreOutOfBounds": "Out of bounds",
   "scoreOutOfBoundsNote": "Landed more than 75 m from the marker. Scores 0.",
+  "scoreOutOfBoundsZoneNote": "Landed outside the landing zone set by the contest director. Scores 0.",
+  "scoreOverThirty": "Over 30 seconds late",
+  "scoreOverThirtyNote": "Landed more than 30 seconds after the working time ended. Scores 0.",
+  "scoreOverflight": "Over-flight > 1 min",
+  "scoreOverflightHint": "The time is more than a minute past the target. If this flight was over by that much, mark it as an over-flight, which scores 0.",
+  "scoreOverflightNote": "More than a minute past the target time. Scores 0.",
   "scorePenaltiesLabel": "Penalties",
   "scorePenaltyCumulativeApplied": "Applied: {count} points from the contest total.",
   "scorePenaltyCumulativeContestTotal": "contest total",
@@ -15019,6 +15140,19 @@
   "scoreToolbarShowFocusOrder": "Show keyboard order",
   "scoreTurnOnNoAltitude": "Turn on No altitude recorded",
   "scoreTurnOnOverflight": "Turn on Over-flight > 1 min",
+  "scoreUnlockBodyGroup": "{scores, plural, =1{Clears this group's own lock on its 1 score.} other{Clears this group's own lock on its {scores} scores.}} Scores locked on their own stay locked, and entry still depends on the round and the contest.",
+  "scoreUnlockBodyRound": "Clears this round's lock on {groups, plural, =1{1 group} other{{groups} groups}} and {scores, plural, =1{1 score} other{{scores} scores}}. Groups and scores locked on their own stay locked, and entry still depends on the contest.",
+  "scoreUnlockBodyScore": "Clears this score's own lock in round {round}, group {group}. Entry also depends on the group, the round and the contest: if one of them is locked or the contest is completed, entry stays closed.",
+  "scoreUnlockConfirm": "Unlock",
+  "scoreUnlockDoneGroup": "Group unlocked.",
+  "scoreUnlockDoneRound": "Round unlocked.",
+  "scoreUnlockDoneScore": "Score unlocked.",
+  "scoreUnlockMenuGroup": "Unlock group",
+  "scoreUnlockMenuRound": "Unlock round",
+  "scoreUnlockMenuScore": "Unlock score",
+  "scoreUnlockTitleGroup": "Unlock group {group} of round {round}?",
+  "scoreUnlockTitleRound": "Unlock round {round}?",
+  "scoreUnlockTitleScore": "Unlock {pilot}'s score?",
   "scoreUnsavedActionClose": "close the app",
   "scoreUnsavedActionLeave": "leave this group",
   "scoreUnsavedBody": "{count, plural, =1{1 row has scores that are not saved. Save them before you {action}?} other{{count} rows have scores that are not saved. Save them before you {action}?}}",
@@ -15029,8 +15163,12 @@
   "scoreUnsavedTitle": "Unsaved scores",
   "scoreZeroConfirmed": "Zero confirmed. Save the row to record it.",
   "scoreZeroHeight": "0 m is not a launch height. Saving it as No altitude recorded scores 0.",
+  "scoreZeroLimiterInvalid": "Scores 0: launch limiter invalid",
+  "scoreZeroOverThirty": "Scores 0: over 30 seconds late",
   "scoreZeroWhy": "Saving scores 0 for this pilot.",
   "scoreZeroWhyBlank": "Nothing is entered. Saving records No flight, a zero.",
+  "scoreZeroWhyLandingNoTime": "Landing scores 0 without a flight time. Enter the time, or confirm the zero.",
+  "scoreZeroWhyLateNoTime": "Late landing scores 0 without a flight time. Enter the time, or confirm the zero.",
   "scoresBecomeOfficialEndOfGroup": "At end of flight group",
   "scoresBecomeOfficialEndOfGroupHelp": "When every score of a flight group has been submitted, the contest accepts them.",
   "scoresBecomeOfficialEndOfRound": "At end of round",
@@ -15788,6 +15926,8 @@
   "workspaceArchiveNotArchived": "Not archived",
   "workspaceArchiveScope": "Archiving moves a contest out of the way on this installation.",
   "workspaceArchiveUnavailable": "Archiving is not available yet: the server has no archive action.",
+  "workspaceAttentionEmptySynced": "Every finished round has all its scores, no review requests are open, and everything has synced.",
+  "workspaceAttentionEmptyText": "Every finished round has all its scores and no review requests are open.",
   "workspaceAttentionIncomplete": "This list may be incomplete",
   "workspaceAttentionLoading": "Checking what needs attention…",
   "workspaceAttentionTitle": "Needs attention",
@@ -15861,35 +16001,5 @@
   "workspaceSectionNextStep": "Next step",
   "workspaceSectionProgress": "Round progress",
   "workspaceStatusTitle": "Status",
-  "workspaceSuggestionDismissed": "Suggestion dismissed. It returns if another 48 hours pass without scores.",
-  "scoreOverflight": "Over-flight > 1 min",
-  "scoreOverflightHint": "The time is more than a minute past the target. If this flight was over by that much, mark it as an over-flight, which scores 0.",
-  "@scoreOverflight": {
-    "description": "Toggle label for an over-flight of more than one minute past the target time, which scores 0."
-  },
-  "@scoreOverflightHint": {
-    "description": "Note under the time field when it is more than a minute past the target time and Over-flight is off.",
-    "x-translations": {
-      "de": "Die Zeit liegt mehr als eine Minute über der Zielzeit. War der Flug so weit darüber, markieren Sie ihn als Überflug, der 0 Punkte ergibt.",
-      "es": "El tiempo supera el tiempo objetivo en más de un minuto. Si el vuelo se pasó tanto, márquelo como sobrevuelo, que puntúa 0.",
-      "fr": "Le temps dépasse l'heure cible de plus d'une minute. Si le vol a dépassé de tant, marquez-le comme survol, ce qui vaut 0.",
-      "it": "Il tempo supera il tempo target di oltre un minuto. Se il volo ha superato di tanto, segnalo come overshoot, che vale 0."
-    }
-  },
-  "scoreOverflightNote": "More than a minute past the target time. Scores 0.",
-  "@scoreOverflightNote": {
-    "description": "Note under the Over-flight toggle."
-  },
-  "scoreFlagOverflight": "Over-flight",
-  "@scoreFlagOverflight": {
-    "description": "Status chip of an over-flight of more than one minute."
-  },
-  "@scoreZeroWhyLateNoTime": {
-    "description": "Zero-confirmation note when Late landing is checked and the flight time is blank."
-  },
-  "scoreZeroWhyLateNoTime": "Late landing scores 0 without a flight time. Enter the time, or confirm the zero.",
-  "@scoreZeroWhyLandingNoTime": {
-    "description": "Zero-confirmation note when landing points are selected and the flight time is blank."
-  },
-  "scoreZeroWhyLandingNoTime": "Landing scores 0 without a flight time. Enter the time, or confirm the zero."
+  "workspaceSuggestionDismissed": "Suggestion dismissed. It returns if another 48 hours pass without scores."
 }
