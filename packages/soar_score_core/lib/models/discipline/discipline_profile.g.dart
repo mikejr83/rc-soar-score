@@ -77,6 +77,7 @@ const _$DisciplineTypeEnumMap = {
   DisciplineType.f5j: 'F5J',
   DisciplineType.f3l: 'F3L',
   DisciplineType.f3k: 'F3K',
+  DisciplineType.f5l: 'F5L',
 };
 
 const _$DisciplineCategoryEnumMap = {

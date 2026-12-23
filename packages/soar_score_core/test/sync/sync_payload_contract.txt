@@ -1,4 +1,4 @@
-minSchemaVersion 6
+minSchemaVersion 8
 protocolVersion 1
 packages/soar_score_api/lib/dto/account_participation_dto.dart 0a5ac00518f6511e
 packages/soar_score_api/lib/dto/activate_installation_request.dart 5ed0cc3bcbb793aa
@@ -94,7 +94,7 @@ packages/soar_score_core/lib/enums/contest_action.dart ec625f33f6f644e6
 packages/soar_score_core/lib/enums/delist_state.dart 56c8af7c2d796c16
 packages/soar_score_core/lib/enums/delist_trigger.dart 51f9a61f659d4a2f
 packages/soar_score_core/lib/enums/discipline_category.dart 1bdc79e4ab53c154
-packages/soar_score_core/lib/enums/discipline_type.dart 2574fe5a4e1fdc4a
+packages/soar_score_core/lib/enums/discipline_type.dart 5b2b50a8ae55fc56
 packages/soar_score_core/lib/enums/draw_mode.dart f1f82347d07ffdf3
 packages/soar_score_core/lib/enums/enums.dart 9274067d01db5f89
 packages/soar_score_core/lib/enums/excluded_reason.dart 68f41a5be0bb4bbe
@@ -243,4 +243,4 @@ packages/soar_score_core/lib/models/teams/team_membership.dart 58b5b6f0ae15c1e5
 packages/soar_score_core/lib/models/teams/teams.dart a0e34c3bdfaefa3c
 packages/soar_score_core/lib/services/sync/sync_entity_catalog.dart 4da6d420fd1c0134
 packages/soar_score_core/lib/sync/client_version.dart f74e7a3616e9c71d
-packages/soar_score_core/lib/sync/sync_protocol.dart 1141cd993eddcca2
+packages/soar_score_core/lib/sync/sync_protocol.dart e25673e38958193c

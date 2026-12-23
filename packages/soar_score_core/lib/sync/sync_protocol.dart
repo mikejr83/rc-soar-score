@@ -15,10 +15,10 @@ abstract final class SyncProtocol {
   /// changes what is synced in a way an older client cannot read or write:
   /// new required fields, entity types or enum values it would reject, or a
   /// changed rule it relies on. `sync_payload_contract_test.dart` fails when
-  /// the synced payloads change without this being looked at. Schema 6 added
-  /// review requests; 7 changed no synced payload, so 6 is the floor. See
-  /// docs/releasing.md.
-  static const int minSchemaVersion = 6;
+  /// the synced payloads change without this being looked at. Schema 8 added
+  /// the discipline type `F5L`, which an older client cannot read, so 8 is the
+  /// floor. See docs/releasing.md.
+  static const int minSchemaVersion = 8;
 
   /// The change count of one page of a pulled stream, unless the service
   /// lowers it.

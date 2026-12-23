@@ -2,7 +2,7 @@
 
 F5L is a provisional FAI class: 2 m RES gliders launched by a limited electric motor, flying for 6 minutes 30 seconds within a 9 minute working time, then landing on a spot. Rules: [f5l.md](../../../business-requirements/disciplines/f5l.md).
 
-**Planned, not shipped.** These rows define the data to add. When the profile is implemented, this document and the shipped profile must match. `F5L` needs schema version 8.
+**Planned, not shipped.** These rows define the data to add. When the profile is implemented, this document and the shipped profile must match.
 
 ## DisciplineProfile
 

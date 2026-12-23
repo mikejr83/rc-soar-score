@@ -13,6 +13,7 @@ import 'sync/table_mapper.dart' show sortableTimestamp;
 import 'schema/custom_indexes.dart';
 import 'schema/database_profile.dart';
 import 'schema/enum_values.dart';
+import 'schema/schema_v8_upgrade.dart';
 import 'schema/tables/audit_events_table.dart';
 import 'schema/tables/conflict_records_table.dart';
 import 'schema/tables/contest_configuration_presets_table.dart';
@@ -167,7 +168,7 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       tablesFor(profile, allTables);
 
   /// The schema version this build creates and upgrades to.
-  static const int currentSchemaVersion = 7;
+  static const int currentSchemaVersion = 8;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -185,7 +186,7 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       }
     },
     onUpgrade: (m, from, to) async {
-      if (from < 1 || to != 7 || from >= to) {
+      if (from < 1 || to != 8 || from >= to) {
         throw UnsupportedError(
           'Schema upgrade from $from to $to is not supported.',
         );
@@ -195,7 +196,8 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       if (from <= 3) await _upgradeVersion3To4();
       if (from <= 4) await _upgradeVersion4To5();
       if (from <= 5) await _upgradeVersion5To6(m);
-      await _upgradeVersion6To7();
+      if (from <= 6) await _upgradeVersion6To7();
+      await upgradeVersion7To8(this);
     },
   );
 
