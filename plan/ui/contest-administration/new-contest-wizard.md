@@ -25,9 +25,9 @@ Copying never copies scores, matrix assignments, publication history, invitation
 
 ## Step 2: Discipline
 
-The user selects one supported discipline. The selection card shows the discipline name, task type, default target or working time, landing-bonus summary, and discipline-specific rules. The initial supported choices are ALES, F3J, F5J, and Thermal Duration. Unsupported or placeholder disciplines are not selectable.
+The user selects one supported discipline. The selection card shows the discipline name, task type, default target or working time, landing-bonus summary, and discipline-specific rules. The supported choices are F5J, F3J, ALES, Thermal Duration, F3L, and F5L. F3L and F5L show both of their times: the maximum flight time and the working time. Unsupported or placeholder disciplines are not selectable.
 
-Changing discipline clears incompatible discipline-specific values and requires confirmation. The selected discipline supplies defaults; contest-specific overrides are configured after creation.
+Changing discipline clears incompatible discipline-specific values and requires confirmation. The selected discipline supplies defaults, including the default dropped round (after round 5 for F3L, after round 6 for F3J, F5J and F5L); contest-specific overrides are configured after creation.
 
 ## Step 3: Participant options
 

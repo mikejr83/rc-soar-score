@@ -43,11 +43,12 @@ Name (required), start and end date (required), timezone, host/venue (required),
 
 ### 2. Discipline and rules
 
-- **Discipline** (ALES, F3J, F5J, or Thermal Duration) and its rules version: **read-only**. The discipline never changes once set. Explain that in one line.
+- **Discipline** (ALES, F3J, F5J, Thermal Duration, F3L, or F5L) and its rules version: **read-only**. The discipline never changes once set. Explain that in one line.
 - **Discipline options**: the discipline's own settings, which differ by discipline. They come from the discipline profile, each with a type, unit, default, and validation. Design for any set of number, decimal, on/off, and choice fields rendered from that definition, and show these real examples:
   - **F3J:** Working time (seconds, default 600), Points per second (1.0), Fractional seconds.
   - **F5J:** Working time (600 s), Points per second (1.0), Fractional seconds, Motor restart mode (choice, default "allowed"), Reference launch height (200 m), Minor penalty per metre, and the other height penalties.
   - **ALES:** Target time, Points per second, Fractional seconds.
+  - **F3L and F5L:** Maximum flight time (6:00 or 6:30), Working time (9:00), Points per second (2.0), Fractional seconds. A maximum flight time longer than the working time is refused on the page.
 - **House rules (overrides):** a discipline option whose value differs from the official profile's default is an **override**. Mark it clearly (for example an "Official: 600 s" note and a "House rule" marker with an icon), offer **Reset to official** per option, and show a section summary such as "2 house rules". Overrides are legitimate and must not look like errors. Deviations never change the discipline itself.
 - Time values: decide whether durations are entered as seconds or mm:ss and say why; the stored unit is seconds.
 
