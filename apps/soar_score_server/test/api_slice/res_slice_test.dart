@@ -435,6 +435,87 @@ void _tests(SliceBackend backend, _ResClass resClass) {
     }
   });
 
+  test('a published contest shows landings and zero reasons', () async {
+    await open();
+    for (var n = 1; n <= examples.length; n++) {
+      await directorEnters(1, n, examples[n - 1].components);
+    }
+    await directorEnters(2, 1, {'overflight_gt_30s': true});
+    final contest = await api.expectOk('GET', '/contests/$_contestId');
+    final published = await api.expectOk(
+      'POST',
+      '/contests/$_contestId/publication',
+      status: 201,
+      body: {
+        'client_mutation_id': 'publish-1',
+        'source_contest_revision': contest['revision'],
+      },
+    );
+    final publicationId = published['publication_id']! as String;
+    final answer = await api.publicGet('/publications/$publicationId');
+    expect(answer.status, 200);
+    final projection = answer.body;
+    expect(projection['discipline_type'], resClass.name);
+    expect((projection['contest']! as Map)['discipline'], resClass.name);
+
+    // The names the public site shows for the flags.
+    final fields =
+        ((projection['calculation']! as Map)['score_fields']! as List)
+            .cast<Map<String, Object?>>();
+    final names = {for (final f in fields) f['key']: f['name']};
+    expect(names, containsPair('late_landing', 'Late Landing'));
+    expect(names, containsPair('out_of_bounds', 'Out of Bounds'));
+    expect(names, containsPair('overflight_gt_30s', 'Over 30 Seconds Late'));
+    if (resClass.name == 'F5L') {
+      expect(names, containsPair('limiter_invalid', 'Launch Limiter Invalid'));
+    } else {
+      expect(names.keys, isNot(contains('limiter_invalid')));
+    }
+    expect(names.keys, isNot(contains('launch_height')));
+    expect(names.keys, isNot(contains('motor_restart')));
+
+    final pilots = await repository.publicationParticipantRepository
+        .listForPublication(core.Id.parse(publicationId));
+    final keyOf = {
+      for (final p in pilots) p.sourceParticipationId!.value: p.pilotKey,
+    };
+    final scores = (projection['scores']! as List).cast<Map<String, Object?>>();
+    Map<String, Object?> scoreOf(int round, int pilot) => scores.singleWhere(
+      (s) =>
+          s['round'] == round &&
+          s['pilot_key'] == keyOf[_participationId(pilot)],
+    );
+    for (var n = 1; n <= examples.length; n++) {
+      final (:components, :raw, :group, :zero) = examples[n - 1];
+      final score = scoreOf(1, n);
+      expect(score['raw_points'], raw, reason: 'pilot $n');
+      expect(score['group_score'], group, reason: 'pilot $n');
+      final landing = components['landing'] as String?;
+      expect(
+        score['landing_points'],
+        // A zero flight has no landing score, a late landing scores 0.
+        landing != null
+            ? int.parse(landing.split('_').last)
+            : (zero == null ? 0 : isNull),
+        reason: 'pilot $n',
+      );
+      final shown = score['raw_components']! as Map<String, Object?>;
+      expect(shown.keys, isNot(contains('launch_height')));
+      if (zero != null) expect(shown[zero], isTrue, reason: 'pilot $n');
+      if (components['late_landing'] == true) {
+        expect(shown['late_landing'], isTrue);
+      }
+    }
+    final late = scoreOf(2, 1)['raw_components']! as Map<String, Object?>;
+    expect(late['overflight_gt_30s'], isTrue);
+
+    final standings =
+        (((projection['standings']! as Map)['rounds']! as List).first
+                as Map)['pilots']!
+            as List;
+    expect(standings, hasLength(examples.length));
+  });
+
   test('a correction recalculates the stored results of the group', () async {
     await open();
     await submitExamples();
