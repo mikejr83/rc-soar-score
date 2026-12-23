@@ -344,6 +344,105 @@ void main() {
     expect(find.text('Could not check for matching pilots.'), findsNothing);
   });
 
+  testWidgets('the Try again button is off while a retry is pending', (
+    tester,
+  ) async {
+    await _tall(tester);
+    final gate = Completer<List<LinkCandidate>>();
+    final repository = _GatedCandidates(gate);
+    await tester.pumpWidget(
+      _app(repository, const Scaffold(body: LinkCandidatesSection())),
+    );
+    await tester.pumpAndSettle();
+    // The first load failed: the message and the Try again button are shown.
+    expect(find.text('Could not check for matching pilots.'), findsOneWidget);
+    expect(
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, 'Try again'))
+          .onPressed,
+      isNotNull,
+    );
+
+    await tester.tap(find.text('Try again'));
+    await tester.pump();
+    // The retry is out: the button is off while the new future waits, and the
+    // message stays visible.
+    expect(
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, 'Try again'))
+          .onPressed,
+      isNull,
+    );
+    expect(find.text('Could not check for matching pilots.'), findsOneWidget);
+
+    gate.complete(repository.candidates);
+    await tester.pumpAndSettle();
+    expect(find.text('Is this you?'), findsOneWidget);
+  });
+
+  testWidgets('two rapid taps on Try again only start one retry', (
+    tester,
+  ) async {
+    await _tall(tester);
+    final gate = Completer<List<LinkCandidate>>();
+    final repository = _GatedCandidates(gate);
+    await tester.pumpWidget(
+      _app(repository, const Scaffold(body: LinkCandidatesSection())),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Could not check for matching pilots.'), findsOneWidget);
+
+    // Tap twice rapidly without pumping between taps. The guard must block
+    // the second tap so only one retry request is started.
+    await tester.tap(find.text('Try again'));
+    await tester.tap(find.text('Try again'), warnIfMissed: false);
+    await tester.pump();
+
+    // Only the initial failed load plus one retry: the guard blocked the
+    // second tap.
+    expect(repository.candidateLoads, 2);
+
+    // The button is off while the retry is in flight.
+    expect(
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, 'Try again'))
+          .onPressed,
+      isNull,
+    );
+
+    gate.complete(repository.candidates);
+    await tester.pumpAndSettle();
+    expect(find.text('Is this you?'), findsOneWidget);
+  });
+
+  testWidgets('the Try again button works again after a failed retry', (
+    tester,
+  ) async {
+    await _tall(tester);
+    final gate = Completer<List<LinkCandidate>>();
+    final repository = _GatedCandidates(gate);
+    await tester.pumpWidget(
+      _app(repository, const Scaffold(body: LinkCandidatesSection())),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Could not check for matching pilots.'), findsOneWidget);
+
+    // The retry is out; once it fails the button is on again, so the pilot
+    // can send it once more.
+    await tester.tap(find.text('Try again'));
+    await tester.pump();
+    gate.completeError(const SelfScoreOfflineException('down'));
+    await tester.pumpAndSettle();
+    expect(find.text('Could not check for matching pilots.'), findsOneWidget);
+    expect(
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, 'Try again'))
+          .onPressed,
+      isNotNull,
+    );
+    expect(repository.candidateLoads, 2);
+  });
+
   testWidgets('the contests page loads its list again after a link', (
     tester,
   ) async {
@@ -633,6 +732,19 @@ class _FlakyCandidates extends _Repository {
   Future<List<LinkCandidate>> linkCandidates() async {
     if (candidateLoads++ == 0) throw const SelfScoreOfflineException('down');
     return candidates;
+  }
+}
+
+/// The first load fails; later loads wait on [gate].
+class _GatedCandidates extends _Repository {
+  _GatedCandidates(this.gate);
+
+  final Completer<List<LinkCandidate>> gate;
+
+  @override
+  Future<List<LinkCandidate>> linkCandidates() async {
+    if (candidateLoads++ == 0) throw const SelfScoreOfflineException('down');
+    return gate.future;
   }
 }
 
