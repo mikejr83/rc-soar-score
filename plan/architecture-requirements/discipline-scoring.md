@@ -92,6 +92,7 @@ Rules: [f3l.md](../business-requirements/disciplines/f3l.md) and [f5l.md](../bus
 5. An out-of-bounds landing, or a landing more than 30 seconds after the working time, produces zero. F5L adds an invalid launch limiter. These are mutually exclusive reason flags, and all are droppable.
 6. Out of bounds means outside the landing zone set by the director, not the 75 meters of the initial profiles.
 7. F5L records no launch height and no motor restart.
+8. The participant entry context names the target time and the working time of the contest, in seconds, so the pilot's form can explain the deduction and refuse a time the engine would refuse. Both are null for the other disciplines.
 
 ### F3K (planned)
 

@@ -223,10 +223,14 @@ abstract class ResProfile extends DurationScoringProfile {
       this.options(options).groupScore;
 
   @override
-  EntryFormHints entryFormHints(Map<String, Object?> overrides) =>
-      EntryFormHints(
-        // Neither class records a motor restart, so the form never offers it.
-        motorRestartAllowed: false,
-        timeDecimals: options(overrides).targetTime.timeDecimals,
-      );
+  EntryFormHints entryFormHints(Map<String, Object?> overrides) {
+    final options = this.options(overrides);
+    return EntryFormHints(
+      // Neither class records a motor restart, so the form never offers it.
+      motorRestartAllowed: false,
+      timeDecimals: options.targetTime.timeDecimals,
+      targetTimeSeconds: options.targetTime.targetTimeSeconds,
+      workingTimeSeconds: options.workingTimeSeconds,
+    );
+  }
 }

@@ -131,6 +131,14 @@ ParticipantEntryContextDto _$ParticipantEntryContextDtoFromJson(
         'allows_motor_restart',
         (v) => v as bool? ?? true,
       ),
+      targetTime: $checkedConvert(
+        'target_time',
+        (v) => (v as num?)?.toDouble(),
+      ),
+      workingTime: $checkedConvert(
+        'working_time',
+        (v) => (v as num?)?.toDouble(),
+      ),
       submittedScore: $checkedConvert(
         'submitted_score',
         (v) => v == null
@@ -159,6 +167,8 @@ ParticipantEntryContextDto _$ParticipantEntryContextDtoFromJson(
     'rulesVersion': 'rules_version',
     'landingTable': 'landing_table',
     'allowsMotorRestart': 'allows_motor_restart',
+    'targetTime': 'target_time',
+    'workingTime': 'working_time',
     'submittedScore': 'submitted_score',
     'reFlight': 're_flight',
     'pilotName': 'pilot_name',
@@ -183,6 +193,8 @@ Map<String, dynamic> _$ParticipantEntryContextDtoToJson(
   'fields': instance.fields,
   'landing_table': instance.landingTable,
   'allows_motor_restart': instance.allowsMotorRestart,
+  'target_time': instance.targetTime,
+  'working_time': instance.workingTime,
   'submitted_score': instance.submittedScore,
   'flight': instance.flight,
   're_flight': instance.reFlight,
