@@ -728,11 +728,15 @@ class ContestImportRepository extends DriftRepository
     if (landing == null || landing.match == core.LandingMatch.none) {
       return null;
     }
-    if (landing.systemTable == 'f5jDistance') {
-      return core.SystemLandingTables.f5jDistanceId;
-    }
-    if (landing.systemTable != null) {
-      return core.SystemLandingTables.f5jStandardId;
+    final systemTable = landing.systemTable;
+    if (systemTable != null) {
+      return switch (systemTable) {
+        'f5jStandard' => core.SystemLandingTables.f5jStandardId,
+        'f5jDistance' => core.SystemLandingTables.f5jDistanceId,
+        'resStandard' => core.SystemLandingTables.resStandardId,
+        'resDistance' => core.SystemLandingTables.resDistanceId,
+        _ => throw StateError('unknown landing table $systemTable'),
+      };
     }
     final name = landing.reconstructedName ?? 'GliderScore landing table';
     final wanted = {for (final e in landing.entries) e.entryKey: e.points};

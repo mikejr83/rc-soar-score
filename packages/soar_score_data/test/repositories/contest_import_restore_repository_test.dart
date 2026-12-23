@@ -719,6 +719,71 @@ void _tests(Backend backend) {
       });
     }
 
+    // Built by hand from the FAI rules, not scored by GliderScore. The group
+    // scores of 9401 are whole numbers, those of 9402 have one decimal.
+    for (final (comp, type, table, tolerance) in [
+      (9401, 'F3L', core.SystemLandingTables.resDistanceId, 0.51),
+      (9402, 'F5L', core.SystemLandingTables.resStandardId, 0.051),
+    ]) {
+      test('synthetic $type comp $comp is restored and matches', () async {
+        final plan = _mapped('res_synthetic.json', comp);
+        final done = await restore(plan) as core.CompetitionRestored;
+        final setup = await inst.db
+            .customSelect(
+              'SELECT p.type AS type, r.landing_table_id AS lt '
+              'FROM contest_configuration_revisions r '
+              'JOIN discipline_profiles p ON p.id = r.discipline_profile_id '
+              "WHERE r.contest_id = '${done.contestId.value}'",
+            )
+            .getSingle();
+        expect(setup.read<String>('type'), type);
+        expect(setup.read<String>('lt'), table.value);
+        final soar = await soarScores(done.contestId);
+        final gs = gsScores('res_synthetic.json', comp);
+        expect(soar, hasLength(plan.flights.length));
+        for (final e in soar.entries) {
+          expect(e.value, closeTo(gs[e.key]!, tolerance), reason: e.key);
+        }
+      });
+    }
+
+    test('an F3L penalty comes off the total of the pilot', () async {
+      final done = await restore(
+        _mapped('res_synthetic.json', 9401),
+      ) as core.CompetitionRestored;
+      final rows = await inst.db
+          .customSelect(
+            'SELECT p.last_name AS pn, s.penalty_total AS pt '
+            'FROM participation_standings s '
+            'JOIN contest_participations cp '
+            'ON cp.id = s.contest_participation_id '
+            'JOIN participant_profiles p ON p.id = cp.participant_profile_id '
+            "WHERE s.contest_id = '${done.contestId.value}'",
+          )
+          .get();
+      expect(
+        {
+          for (final r in rows)
+            if (r.read<double>('pt') != 0)
+              r.read<String>('pn'): r.read<double>('pt'),
+        },
+        {'Pilot2403': 100},
+      );
+    });
+
+    test('a wrong F3L raw score refuses the whole competition', () async {
+      final snapshot = _snapshot('res_synthetic.json');
+      final scores = snapshot.tables.firstWhere((t) => t.name == 'Scores');
+      scores.rows.first['RawScore'] = 807;
+      final plan = const core.GliderScoreRestoreMapper()
+          .map(snapshot)
+          .firstWhere((p) => p.sourceCompNo == 9401);
+      final failed = await restore(plan) as core.CompetitionRestoreFailed;
+      expect(failed.code, core.RestoreFailure.comparisonFailed);
+      expect(await count('contests'), 0);
+      expect(await count('official_scores'), 0);
+    });
+
     test('comp 21: only the re-flight selection rule differs', () async {
       // Soar Score keeps the higher normalised flight of a re-flown pilot
       // (one rule for all disciplines, docs/reflights); GliderScore's own

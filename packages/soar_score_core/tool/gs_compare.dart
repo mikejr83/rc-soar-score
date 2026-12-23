@@ -34,6 +34,8 @@ Map<String, double> _landingPoints(LandingSelection? landing) {
   final table = switch (landing.systemTable) {
     'f5jDistance' => SystemLandingTables.f5jDistance,
     'f5jStandard' => SystemLandingTables.f5jStandard,
+    'resDistance' => SystemLandingTables.resDistance,
+    'resStandard' => SystemLandingTables.resStandard,
     _ => null,
   };
   return {
@@ -79,7 +81,11 @@ void main(List<String> args) {
       }
       final result = const GliderScoreRestoreComparison().check(
         plan.flights,
-        profile: F5jProfile(),
+        profile: switch (plan.contest.disciplineType) {
+          'F3L' => F3lProfile(),
+          'F5L' => F5lProfile(),
+          _ => F5jProfile(),
+        },
         overrides: plan.contest.config?.discipline ?? const {},
         landingPoints: _landingPoints(plan.landing),
       );

@@ -7,6 +7,7 @@ import '../models/imports/contest_import_draft.dart';
 import '../models/imports/glider_score_import_result.dart';
 import '../models/imports/pilot_import_draft.dart';
 import 'glider_score_pilot_mapper.dart';
+import 'glider_score_res_mapping.dart';
 import 'glider_score_score_mapping.dart';
 
 /// The class-specific part of the competition mapping.
@@ -31,6 +32,10 @@ abstract class ClassMapper {
   /// The restore of the class's scores, or null when only the contest and
   /// the draw can be imported.
   ClassScoreMapper? get scoreMapper => null;
+
+  /// The rounds after which the rules of the class drop a score, or null when
+  /// the import does not compare them with the competition's setting.
+  List<int>? get officialDropAfterRounds => null;
 }
 
 /// What a [ClassMapper] read from a class configuration row.
@@ -40,6 +45,7 @@ class DisciplineMapping {
     this.defaulted = const [],
     this.warnings = const [],
     this.sourceLandingTableNo,
+    this.invalid,
   });
 
   /// The `discipline` part of the configuration, with the profile's field
@@ -53,6 +59,10 @@ class DisciplineMapping {
 
   /// The source landing table number when it is not the default.
   final int? sourceLandingTableNo;
+
+  /// Why the settings do not fit together, or null when they do. The
+  /// competition is blocked then.
+  final String? invalid;
 }
 
 /// F5J: the `Dur` row. Mapping plan section 5.2.
@@ -176,7 +186,11 @@ class F5jClassMapper extends ClassMapper {
 /// 5.1, 5.2 and 5.4. Draw, flights and scores are not mapped.
 class GliderScoreContestMapper {
   const GliderScoreContestMapper({
-    this.classMappers = const {'F5J': F5jClassMapper()},
+    this.classMappers = const {
+      'F5J': F5jClassMapper(),
+      'F3L': F3lClassMapper(),
+      'F5L': F5lClassMapper(),
+    },
     this.pilotMapper = const GliderScorePilotMapper(),
   });
 
@@ -198,9 +212,7 @@ class GliderScoreContestMapper {
     'DurALES': ContestImportReason.classNotSupportedYet,
     'F3B': ContestImportReason.classOutOfScope,
     'F3K': ContestImportReason.classOutOfScope,
-    'F3L': ContestImportReason.classOutOfScope,
     'F5B': ContestImportReason.classOutOfScope,
-    'F5L': ContestImportReason.classOutOfScope,
     'Spd': ContestImportReason.classOutOfScope,
     'Elec': ContestImportReason.classOutOfScope,
   };
@@ -463,6 +475,16 @@ class GliderScoreContestMapper {
     } else {
       core['drop_after_rounds'] = drops;
     }
+    final officialDrops = classMapper.officialDropAfterRounds;
+    if (officialDrops != null &&
+        officialDrops.join(',') != (drops ?? const []).join(',')) {
+      warnings.add(
+        ContestImportWarning(
+          ContestImportWarning.dropsDifferFromRules,
+          detail: 'file ${drops ?? const []}; rules $officialDrops',
+        ),
+      );
+    }
 
     final teamsEnabled = flag(row['UseTeams']);
     core['teams_enabled'] = teamsEnabled;
@@ -491,6 +513,13 @@ class GliderScoreContestMapper {
 
     final discipline = classMapper.mapDiscipline(configRow);
     warnings.addAll(discipline.warnings);
+    if (discipline.invalid != null) {
+      return refused(
+        'blocked',
+        ContestImportReason.configInvalid,
+        discipline.invalid,
+      );
+    }
     for (final k in discipline.defaulted) {
       defaulted.add('discipline.$k');
     }
