@@ -47,6 +47,8 @@ There are other reasons to have an offline version of the RC Soar Score applicat
 
 ### External Timer Integration
 
+See the proposed [field timing requirements](../business-requirements/field-timing.md) and [equipment review](../research/field-timing/equipment-review.md) for the first offline trial.
+
 Other scoring applications present the ability to manage external timers. External timers are hardware devices that convey audio and visual information about the contest.
 
 This feature would enable the application to configure and interface with various timer implementations.

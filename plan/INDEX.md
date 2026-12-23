@@ -29,6 +29,7 @@ Documents in the sub-folder `architecture-requirements` define the application a
 Documents in the sub-folder `business-requirements` define the operations and functions of the applications from a use case perspective. They describe how personas use the applications to perform the tasks necessary to achieve the intended functionality.
 
 - [`accounts.md`](business-requirements/accounts.md) - Details how user accounts are used within the system.
+- [Field timing and external equipment](business-requirements/field-timing.md) - Proposed offline timing, PA and equipment requirements.
 - [`contest-configuration.md`](business-requirements/contest-configuration.md) - This contains the business requirements around configuring a soaring contest.
 - [`contest-documents.md`](business-requirements/contest-documents.md) - Requirements for contest documents and printable reports.
 - [`contest-phases.md`](business-requirements/contest-phases.md) - A document containing the conceptual phases of a contest.
@@ -88,6 +89,7 @@ The overall flow of a contest from its description, to its creation and configur
 
 ## Research
 
+- Field timing - [Equipment review](research/field-timing/equipment-review.md), [findings](research/field-timing/findings.md) and [proof of concept](research/field-timing/proof-of-concept.md).
 - [`research/gliderscore-mdb-import/findings.md`](research/gliderscore-mdb-import/findings.md) - Empirical findings from analysing reference GliderScore `.mdb` data.
 - [`research/gliderscore-mdb-import/mapping-plan.md`](research/gliderscore-mdb-import/mapping-plan.md) - GliderScore-to-Soar Score data mapping specification.
 - [`research/gliderscore-mdb-import/backend-plan.md`](research/gliderscore-mdb-import/backend-plan.md) - Backend import architecture and persistence plan.
