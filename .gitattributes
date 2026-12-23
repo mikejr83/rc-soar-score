@@ -7,3 +7,7 @@ apps/*/web/auth0-spa-js-* text eol=lf
 # Golden test fixtures are compared against generated text; keep them LF on
 # every platform so a Windows checkout (core.autocrlf) cannot break the tests.
 packages/soar_score_core/test/fixtures/gliderscore/expected/** text eol=lf
+
+# The sync payload fingerprint is compared line by line. With CRLF every line
+# differs, which hides a real change.
+packages/soar_score_core/test/sync/sync_payload_contract.txt text eol=lf
