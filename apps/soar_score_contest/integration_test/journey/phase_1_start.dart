@@ -39,6 +39,8 @@ Future<void> runStartPhase(Journey journey, JourneyContext data) async {
       'Autumn F5J Classic',
       'Club Thermal Fun Fly',
       'Winter ALES Classic',
+      'Rocky Mountain F3L Classic',
+      'High Plains F5L Sprint',
     ]) {
       final row = find.descendant(
         of: find.byType(ListTile),

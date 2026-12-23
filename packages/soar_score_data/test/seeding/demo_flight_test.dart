@@ -9,8 +9,10 @@ void main() {
       core.DisciplineType.f3j,
       core.DisciplineType.ales,
       core.DisciplineType.thermalDuration,
+      core.DisciplineType.f3l,
+      core.DisciplineType.f5l,
     ]) {
-      for (var contest = 1; contest <= 13; contest++) {
+      for (var contest = 1; contest <= 15; contest++) {
         for (var round = 1; round <= 8; round++) {
           for (var index = 0; index < 20; index++) {
             final flight = DemoFlight.of(
@@ -24,11 +26,14 @@ void main() {
               final zeroing =
                   components['motor_restart'] == true ||
                   components['out_of_bounds'] == true ||
-                  components['no_altitude_recorded'] == true;
+                  components['no_altitude_recorded'] == true ||
+                  components['overflight_gt_30s'] == true ||
+                  components['limiter_invalid'] == true;
               if (!zeroing) continue;
               expect(components.keys, isNot(contains('time_flown')));
               expect(components.keys, isNot(contains('launch_height')));
               expect(components.keys, isNot(contains('landing')));
+              expect(components.keys, isNot(contains('late_landing')));
             }
           }
         }

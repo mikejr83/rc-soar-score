@@ -8,6 +8,10 @@ enum Backend { sqlite, postgres }
 /// neither `DATABASE_URL` nor `POSTGRES_PASSWORD` is set.
 PostgresConfig? get postgresConfig => PostgresConfig.fromEnvironment();
 
+/// Seeding every demo contest over a connection can take half a minute on a
+/// busy computer, which is the default limit of a test.
+const _postgresTimeout = Timeout(Duration(minutes: 2));
+
 /// Runs [body] once for every backend, each in its own group.
 ///
 /// The PostgreSQL group is reported as skipped when no server is configured.
@@ -19,6 +23,7 @@ void forEachBackend(void Function(Backend backend) body) {
     group(
       backend.name,
       () => body(backend),
+      timeout: backend == Backend.postgres ? _postgresTimeout : null,
       skip: backend == Backend.postgres && postgresMissing
           ? 'no PostgreSQL instance configured (set DATABASE_URL or POSTGRES_PASSWORD; see the README for a local server)'
           : false,

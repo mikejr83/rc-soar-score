@@ -21,6 +21,7 @@ class _Discipline {
     required this.reviewTime,
     required this.present,
     required this.absent,
+    this.zero,
   });
 
   final String name;
@@ -37,9 +38,15 @@ class _Discipline {
   /// Labels the form must show, and must not.
   final List<String> present;
   final List<String> absent;
+
+  /// For F3L and F5L: the switch of a zero condition the pilot enters in
+  /// round 2, after a time of the 9:00 working time was refused.
+  final String? zero;
 }
 
 const _overflight = 'Over-flight of more than one minute';
+const _over30 = 'Over 30 seconds late';
+const _limiter = 'Launch limiter invalid';
 
 const _disciplines = [
   _Discipline(
@@ -78,11 +85,46 @@ const _disciplines = [
       'No altitude recorded',
     ],
   ),
+  _Discipline(
+    name: 'F3L',
+    profileId: f3lProfileId,
+    options: {'target_time': 360, 'working_time': 540},
+    offset: 0x40000,
+    // Four seconds over the 6:00 maximum still scores.
+    time: '604',
+    reviewTime: '555',
+    present: ['Time flown', 'Late landing', 'Out of bounds', _over30],
+    absent: [
+      'Launch height (m)',
+      'Motor restart',
+      'No altitude recorded',
+      _overflight,
+      _limiter,
+    ],
+    zero: _over30,
+  ),
+  _Discipline(
+    name: 'F5L',
+    profileId: f5lProfileId,
+    options: {'target_time': 390, 'working_time': 540},
+    offset: 0x50000,
+    // Seven seconds over the 6:30 maximum still scores.
+    time: '637',
+    reviewTime: '630',
+    present: ['Time flown', 'Late landing', 'Out of bounds', _over30, _limiter],
+    absent: [
+      'Launch height (m)',
+      'Motor restart',
+      'No altitude recorded',
+      _overflight,
+    ],
+    zero: _limiter,
+  ),
 ];
 
 /// Phase 10: the pilot enters a score and asks for a review in each of the
-/// other duration disciplines (F3J, ALES, Thermal Duration). Each has its own
-/// contest, set up through the API, and the form follows the contest's
+/// other duration disciplines (F3J, ALES, Thermal Duration, F3L, F5L). Each has
+/// its own contest, set up through the API, and the form follows the contest's
 /// profile.
 Future<void> phase10Disciplines(WidgetTester tester, Journey journey) async {
   await journey.phase(10, 'Other duration disciplines', () async {
@@ -183,6 +225,42 @@ Future<void> phase10Disciplines(WidgetTester tester, Journey journey) async {
             await tapVisible(tester, find.text('Submit score'));
             await pumpUntilFound(tester, find.textContaining('Score: '));
             expect(find.textContaining('over-flight'), findsWidgets);
+          },
+        );
+      }
+      if (discipline.zero case final zero?) {
+        await journey.step(
+          '${discipline.name}: a zero condition replaces the time',
+          () async {
+            await openPath(tester, scoreEntryPath(contest.id, pilotId, '2'));
+            await pumpUntilFound(tester, find.text('Time flown'));
+            await tester.enterText(await fieldFor(tester, 'Time flown'), '900');
+            await tester.pump(const Duration(milliseconds: 300));
+            expect(
+              find.text('The time must be under the working time of 9:00.'),
+              findsOneWidget,
+            );
+            await tapVisible(tester, find.text(zero));
+            await tester.pump(const Duration(milliseconds: 300));
+            expect(
+              tester
+                  .widget<TextField>(await fieldFor(tester, 'Time flown'))
+                  .controller!
+                  .text,
+              isEmpty,
+            );
+            await tapVisible(tester, find.text('Submit score'));
+            await pumpUntilFound(tester, find.textContaining('Score: '));
+          },
+        );
+        await journey.step(
+          '${discipline.name}: the group results name the zero',
+          () async {
+            await tapVisible(tester, find.text('See group results'));
+            await pumpUntilFound(
+              tester,
+              find.textContaining('Zero: ${zero.toLowerCase()}'),
+            );
           },
         );
       }
