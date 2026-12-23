@@ -128,6 +128,7 @@ class GliderScoreRestoreMapper {
         for (final f in scored)
           if ((f.landing ?? 0) != 0) landingValue(f.landing!),
       },
+      openFlights: scored.length < draw.flights.length,
     );
     if (landing.match == LandingMatch.partial) {
       warnings.add(

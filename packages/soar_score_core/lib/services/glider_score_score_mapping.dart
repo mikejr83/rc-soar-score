@@ -17,11 +17,14 @@ abstract class ClassScoreMapper {
   /// (`Distance` is the value a scorer picks, `Points` what it awards);
   /// [observed] are the non-zero landing values found in its scored flights.
   /// A value can have a fraction (0.2 m); both use [landingValue]'s form.
+  /// [openFlights] says that drawn flights have no score yet, so the contest
+  /// can still need the values nobody has landed on.
   LandingSelection selectLanding({
     required int? sourceTableNo,
     required String? sourceTableName,
     required List<LandingRow> tableRows,
     required Set<num> observed,
+    required bool openFlights,
   });
 
   /// One scored flight's values, or the reason it cannot be represented.
@@ -96,6 +99,19 @@ int? unpackSeconds(num? packed) {
   return (value ~/ 100) * 60 + (value % 100).toInt();
 }
 
+/// The seconds of a packed `M:SS` time that can have a fraction: 555.4 is
+/// 5 minutes 55.4 seconds. GliderScore writes one when the competition times
+/// with decimals. Three decimals are kept, the most it offers; a whole value
+/// stays an `int`. Null when [packed] is negative or has 60 seconds or more.
+num? unpackFractionalSeconds(num? packed) {
+  // Whole thousandths, so 555.4 does not become 355.39999999999998.
+  final thousandths = ((packed ?? 0) * 1000).round();
+  final rest = thousandths % 100000;
+  if (thousandths < 0 || rest >= 60000) return null;
+  final total = (thousandths ~/ 100000) * 60000 + rest;
+  return total % 1000 == 0 ? total ~/ 1000 : total / 1000;
+}
+
 /// F5J: duration, launch height, landing, penalty and motor restart.
 ///
 /// Mapping rules: ADR 0006 amendment 2 and mapping plan 5.5.4.
@@ -108,6 +124,7 @@ class F5jScoreMapper extends ClassScoreMapper {
     required String? sourceTableName,
     required List<LandingRow> tableRows,
     required Set<num> observed,
+    required bool openFlights,
   }) => selectLandingTable(
     shipped: {
       'f5jStandard': SystemLandingTables.f5jStandard,

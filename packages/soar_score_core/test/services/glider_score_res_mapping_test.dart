@@ -39,6 +39,33 @@ RestorePlan _plan(int comp) => const GliderScoreRestoreMapper()
     .map(_synthetic())
     .singleWhere((p) => p.sourceCompNo == comp);
 
+/// Competition 9401 (F3L, landing table 2) after [change] on its rows.
+RestorePlan _changed(
+  void Function(List<Map<String, Object?>> Function(String table) rows) change,
+) {
+  final result = _synthetic();
+  change((name) => result.tables.firstWhere((t) => t.name == name).rows);
+  return const GliderScoreRestoreMapper()
+      .map(result)
+      .singleWhere((p) => p.sourceCompNo == 9401);
+}
+
+/// Takes the scores off the flights of competition 9401 from [fromRound] on:
+/// GliderScore keeps a drawn flight as a row that was not updated.
+void _unfly(List<Map<String, Object?>> scores, {int fromRound = 1}) {
+  for (final row in scores) {
+    if (row['CompNo'] != 9401 || (row['RoundNo']! as int) < fromRound) continue;
+    row.addAll({
+      'Updated': 'False',
+      'Time1Mins': 0,
+      'Landing': 0,
+      'Penalty': 0,
+      'RawScore': 0,
+      'NormalisedScore': 0,
+    });
+  }
+}
+
 /// One competition with one pilot, for the settings.
 ContestImportDraft _settings({
   String cls = 'F3L',
@@ -77,11 +104,13 @@ LandingSelection _landing(
   List<LandingRow> rows,
   Set<num> observed, {
   String? name,
+  bool openFlights = false,
 }) => const ResScoreMapper().selectLanding(
   sourceTableNo: 11,
   sourceTableName: name,
   tableRows: rows,
   observed: observed,
+  openFlights: openFlights,
 );
 
 FlightValues _flight({
@@ -174,6 +203,15 @@ void main() {
       expect(c.reasonDetail, 'target_time=541 is above working_time=540');
     });
 
+    test('a target too large for the setting is blocked, not defaulted', () {
+      for (final target in [3600, 540.5]) {
+        final c = _settings(dur: {'durTargetTime': target});
+        expect(c.status, ContestImportStatus.blocked, reason: '$target');
+        expect(c.reason, ContestImportReason.configInvalid);
+        expect(c.reasonDetail, 'target_time=$target is above working_time=540');
+      }
+    });
+
     test('drops that differ from the rules are kept and reported', () {
       const code = ContestImportWarning.dropsDifferFromRules;
       final none = _settings(comp: {'Drop1AtRound': 99});
@@ -259,6 +297,73 @@ void main() {
       expect(s.systemTable, 'resStandard');
     });
 
+    test('an unflown draw keeps a table with the FAI values', () {
+      final l = _changed((rows) => _unfly(rows('Scores'))).landing!;
+      expect(l.match, LandingMatch.system);
+      expect(l.systemTable, 'resDistance');
+    });
+
+    test('an unflown draw keeps a table with other points', () {
+      final l = _changed((rows) {
+        _unfly(rows('Scores'));
+        rows('LndgPoints').firstWhere(
+          (r) => r['LndgNo'] == 2 && r['Distance'] == 5,
+        )['Points'] = 10;
+      }).landing!;
+      expect(l.match, LandingMatch.reconstructed);
+      expect(l.inputUnit, LandingInputUnit.meters);
+      expect(l.entries, hasLength(23));
+      expect(l.entries.singleWhere((e) => e.entryKey == 'gs_5').points, 10);
+    });
+
+    test('a shorter table is not taken for the FAI one', () {
+      final l = _changed((rows) {
+        _unfly(rows('Scores'));
+        rows(
+          'LndgPoints',
+        ).removeWhere((r) => r['LndgNo'] == 2 && (r['Distance']! as num) > 10);
+      }).landing!;
+      expect(l.match, LandingMatch.reconstructed);
+      expect(l.entries, hasLength(18));
+    });
+
+    test('a partly flown draw keeps the values not landed on yet', () {
+      final p = _changed((rows) {
+        _unfly(rows('Scores'), fromRound: 2);
+        // No flight of round 1 landed at 5 m.
+        rows('LndgPoints').firstWhere(
+          (r) => r['LndgNo'] == 2 && r['Distance'] == 5,
+        )['Points'] = 10;
+      });
+      expect(p.landing!.match, LandingMatch.reconstructed);
+      expect(p.landing!.unresolved, isEmpty);
+      expect(p.flights.first.components['landing'], 'gs_1');
+    });
+
+    test('open flights keep a centimetre table with the FAI points', () {
+      final s = _landing(
+        [
+          for (final r in SystemLandingTables.resStandard.results)
+            if (r.pointValue != 0)
+              (value: 1000 - r.pointValue, points: r.pointValue),
+        ],
+        {900},
+        openFlights: true,
+      );
+      expect(s.match, LandingMatch.system);
+      expect(s.systemTable, 'resStandard');
+      expect(s.entryKeys[900], 'points_100');
+    });
+
+    test('an unflown draw without its table uses the standard one', () {
+      final l = _changed((rows) {
+        _unfly(rows('Scores'));
+        rows('LndgPoints').clear();
+      }).landing!;
+      expect(l.match, LandingMatch.none);
+      expect(l.systemTable, 'resStandard');
+    });
+
     test('landingValue has one form per value', () {
       expect(landingValue(20.0), 20);
       expect(landingValue(20.0), isA<int>());
@@ -271,6 +376,26 @@ void main() {
       final f = _flight(time: 555, landing: 96);
       expect(f.isRefused, isFalse);
       expect(f.components, {'time_flown': 355, 'landing': 'points_96'});
+    });
+
+    test('a time with a fraction', () {
+      for (final (packed, seconds) in [
+        (555.4, 355.4),
+        (555.04, 355.04),
+        (604.125, 364.125),
+        (859.9, 539.9),
+        (0.5, 0.5),
+        // A file that stores the number in single precision.
+        (555.4000244140625, 355.4),
+      ]) {
+        final f = _flight(time: packed);
+        expect(f.isRefused, isFalse, reason: '$packed');
+        expect(f.components['time_flown'], seconds, reason: '$packed');
+      }
+      expect(_flight(time: 555.0).components['time_flown'], isA<int>());
+      expect(_flight(time: 560.4).refusal, FlightRefusal.timeInvalid);
+      expect(_flight(time: -0.5).refusal, FlightRefusal.timeInvalid);
+      expect(_flight(time: 900.1).refusal, FlightRefusal.timeOverWorkingTime);
     });
 
     test('a penalty comes off the total', () {

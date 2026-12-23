@@ -21,6 +21,12 @@ num landingValue(num value) {
 /// [tableRows]. The first one that resolves every [observed] value wins;
 /// otherwise the one that resolves most.
 ///
+/// With [keepWholeTable] the contest can still get flights, so every value of
+/// the competition's table counts and not only the [observed] ones. A shipped
+/// table stands for it only when both award the same points for the same
+/// values; otherwise the competition's own table is rebuilt. Values that award
+/// nothing are not compared: a shipped table has no entry for them.
+///
 /// The names in [shipped] are the names of the `SystemLandingTables` fields.
 LandingSelection selectLandingTable({
   required Map<String, LandingTableWithResults> shipped,
@@ -29,8 +35,15 @@ LandingSelection selectLandingTable({
   required List<LandingRow> tableRows,
   required Set<num> observed,
   String? pointsFallback,
+  bool keepWholeTable = false,
 }) {
-  if (observed.isEmpty) {
+  final whole = keepWholeTable && tableRows.isNotEmpty;
+  final awarding = {
+    for (final r in tableRows)
+      if (r.points != 0) r.value,
+  };
+  final wanted = whole ? {...observed, ...awarding} : observed;
+  if (wanted.isEmpty) {
     return LandingSelection(
       match: LandingMatch.none,
       systemTable: shipped.keys.first,
@@ -42,9 +55,16 @@ LandingSelection selectLandingTable({
   final pointsOf = <num, num>{for (final r in tableRows) r.value: r.points};
   num? awarded(num value) => tableRows.isEmpty ? value : pointsOf[value];
 
+  // A shipped table with more or fewer awards than the competition's own is
+  // another table, even when it resolves every value.
+  bool sameSize(LandingTableWithResults table) =>
+      !whole ||
+      table.results.where((r) => r.pointValue != 0).length == awarding.length;
+
   final candidates = <_Candidate>[
-    for (final e in shipped.entries) _Candidate.system(e.key, e.value),
-    if (pointsFallback != null)
+    for (final e in shipped.entries)
+      if (sameSize(e.value)) _Candidate.system(e.key, e.value),
+    if (pointsFallback != null && sameSize(shipped[pointsFallback]!))
       _Candidate.byPoints(pointsFallback, shipped[pointsFallback]!),
     if (tableRows.isNotEmpty) _Candidate.rebuilt(tableRows),
   ];
@@ -54,7 +74,7 @@ LandingSelection selectLandingTable({
   Map<num, String> bestKeys = const {};
   for (final c in candidates) {
     final keys = <num, String>{};
-    for (final value in observed) {
+    for (final value in wanted) {
       final points = awarded(value);
       final key = points == null ? null : c.keyFor(value, points);
       if (key != null) {
@@ -66,13 +86,13 @@ LandingSelection selectLandingTable({
       bestResolved = keys.length;
       bestKeys = keys;
     }
-    if (keys.length == observed.length) {
+    if (keys.length == wanted.length) {
       break;
     }
   }
   final chosen = best!;
   final unresolved = {
-    for (final v in observed)
+    for (final v in wanted)
       if (!bestKeys.containsKey(v)) v,
   };
   return LandingSelection(

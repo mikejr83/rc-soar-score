@@ -91,7 +91,9 @@ abstract class ResClassMapper extends ClassMapper {
     }
     defaulted.add('landing_table');
 
-    final target = settings['target_time'] as int?;
+    // The file's own value, before a value the setting cannot hold becomes a
+    // default: a target of 3600 must not turn into 360.
+    final target = GliderScoreContestMapper.number(row['durTargetTime']);
     return DisciplineMapping(
       settings: settings,
       defaulted: defaulted,
@@ -140,6 +142,7 @@ class ResScoreMapper extends ClassScoreMapper {
     required String? sourceTableName,
     required List<LandingRow> tableRows,
     required Set<num> observed,
+    required bool openFlights,
   }) => selectLandingTable(
     shipped: {
       'resStandard': SystemLandingTables.resStandard,
@@ -152,6 +155,8 @@ class ResScoreMapper extends ClassScoreMapper {
     sourceTableName: sourceTableName,
     tableRows: tableRows,
     observed: observed,
+    // Later flights use the rest of the table too.
+    keepWholeTable: openFlights || observed.isEmpty,
   );
 
   @override
@@ -165,7 +170,7 @@ class ResScoreMapper extends ClassScoreMapper {
       refusalDetail: detail,
     );
 
-    final seconds = unpackSeconds(flight.time1Mins);
+    final seconds = unpackFractionalSeconds(flight.time1Mins);
     if (seconds == null) {
       return refused(FlightRefusal.timeInvalid, '${flight.time1Mins}');
     }

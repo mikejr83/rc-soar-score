@@ -771,6 +771,64 @@ void _tests(Backend backend) {
       );
     });
 
+    test('an F3L time with a fraction is restored', () async {
+      final snapshot = _snapshot('res_synthetic.json');
+      List<Map<String, Object?>> rows(String name) =>
+          snapshot.tables.firstWhere((t) => t.name == name).rows;
+      rows('Dur')
+              .firstWhere((r) => r['CompNo'] == 9401)['durDecimalsForTiming'] =
+          1;
+      // 5:55.4 and a landing of 96: 355.4 * 2 + 96.
+      rows('Scores').first.addAll({'Time1Mins': 555.4, 'RawScore': 806.8});
+      final plan = const core.GliderScoreRestoreMapper()
+          .map(snapshot)
+          .firstWhere((p) => p.sourceCompNo == 9401);
+      final done = await restore(plan);
+      expect(done, isA<core.CompetitionRestored>());
+      final stored = await inst.db
+          .customSelect('SELECT components AS c FROM official_scores')
+          .get();
+      expect([
+        for (final r in stored)
+          (jsonDecode(r.read<String>('c')) as Map)['time_flown'],
+      ], contains(355.4));
+    });
+
+    test('an unflown F3L draw is pinned to the table of its file', () async {
+      final snapshot = _snapshot('res_synthetic.json');
+      List<Map<String, Object?>> rows(String name) =>
+          snapshot.tables.firstWhere((t) => t.name == name).rows;
+      for (final row in rows('Scores')) {
+        row.addAll({
+          'Updated': 'False',
+          'Time1Mins': 0,
+          'Landing': 0,
+          'Penalty': 0,
+          'RawScore': 0,
+          'NormalisedScore': 0,
+        });
+      }
+      rows('LndgPoints').firstWhere(
+        (r) => r['LndgNo'] == 2 && r['Distance'] == 5,
+      )['Points'] = 10;
+      final plan = const core.GliderScoreRestoreMapper()
+          .map(snapshot)
+          .firstWhere((p) => p.sourceCompNo == 9401);
+      final done = await restore(plan) as core.CompetitionRestored;
+      final entry = await inst.db
+          .customSelect(
+            'SELECT t.name AS name, l.point_value AS points '
+            'FROM contest_configuration_revisions r '
+            'JOIN landing_tables t ON t.id = r.landing_table_id '
+            'JOIN landing_results l ON l.landing_table_id = t.id '
+            "WHERE r.contest_id = '${done.contestId.value}' "
+            "AND l.entry_key = 'gs_5'",
+          )
+          .getSingle();
+      expect(entry.read<String>('name'), 'F3J Enter Dist');
+      expect(entry.read<int>('points'), 10);
+    });
+
     test('a wrong F3L raw score refuses the whole competition', () async {
       final snapshot = _snapshot('res_synthetic.json');
       final scores = snapshot.tables.firstWhere((t) => t.name == 'Scores');
