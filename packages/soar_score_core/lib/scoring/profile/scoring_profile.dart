@@ -32,6 +32,12 @@ abstract class ScoringProfile {
   List<ScoringIssue> validateCombination(Map<String, Object?> components) =>
       const [];
 
+  /// Checks rules that span several contest options, after each option passed
+  /// its own checks. [options] are resolved: the defaults with the contest's
+  /// overrides over them. The default has none.
+  List<ScoringIssue> validateOptionCombination(Map<String, Object?> options) =>
+      const [];
+
   /// The definition of the field with [id], or null if none matches.
   ScoringFieldDefinition? field(String id) {
     for (final f in fields) {

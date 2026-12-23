@@ -34,8 +34,8 @@ abstract interface class DurationFlightResult implements RecalcFlightResult {
 /// calculation, its pre-group round, its group-score policy, and the
 /// calculation version its results are stamped with.
 ///
-/// [ScoringProfile] stays the generic contract; multi-task profiles
-/// (F3K/F3L) extend it directly and never reach this level.
+/// [ScoringProfile] stays the generic contract; a multi-task profile (F3K)
+/// extends it directly and never reaches this level.
 abstract class DurationScoringProfile extends ScoringProfile {
   /// One flight, computed under this profile's rules and [overrides].
   ///
