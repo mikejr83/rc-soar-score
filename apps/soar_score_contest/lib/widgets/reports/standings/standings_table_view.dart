@@ -131,9 +131,9 @@ class StandingsTableView extends StatelessWidget {
     final rows = table.rows.sublist(page.pilotStart, page.pilotEnd);
     final details = table.options.details;
     final rowHeight = details
-        ? (table.isF3j
-              ? StandingsLayout.detailRowF3j
-              : StandingsLayout.detailRowF5j)
+        ? (table.hasHeight
+              ? StandingsLayout.detailRowF5j
+              : StandingsLayout.detailRowF3j)
         : StandingsLayout.plainRow;
     final width = columns.fold<double>(0, (sum, c) => sum + c.width);
     final tall = partialRounds.keys.any(page.rounds.contains) || page.penalty;

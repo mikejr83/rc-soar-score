@@ -441,19 +441,22 @@ class StandingsServer extends WorkspaceServer {
 }
 
 /// The reports facts of [fixture]'s contest. [core] sets contest options
-/// (teams, numbers, decimals); [participations] replaces the pilots.
+/// (teams, numbers, decimals); [participations] replaces the pilots;
+/// [disciplineProfileId] makes it a contest of that system profile.
 ReportsFacts factsOf(
   StandingsFixture fixture, {
   Map<String, Object?> core = const {},
   List<ContestParticipation>? participations,
   ContestScores? scores,
   LifecycleState state = LifecycleState.running,
+  Id? disciplineProfileId,
 }) {
   final data = workspaceData(
     state: state,
     matrix: fixture.matrix,
     core: core,
     participations: participations,
+    disciplineProfileId: disciplineProfileId,
   );
   final read = scores ?? fixture.scores;
   final latest = fixture.standings.keys.fold<int?>(

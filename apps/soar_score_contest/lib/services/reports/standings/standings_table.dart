@@ -2,6 +2,7 @@ import 'package:intl/intl.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../pilot_cards/card_columns.dart';
 import '../report_pilot.dart';
 import '../reports_facts.dart';
 import 'standings_options.dart';
@@ -83,7 +84,7 @@ class StandingsTable {
     required this.rounds,
     required this.hasPenalty,
     required this.hasTie,
-    required this.isF3j,
+    required this.hasHeight,
   });
 
   /// Builds the table for [options] from the stored [data].
@@ -145,7 +146,7 @@ class StandingsTable {
       rounds: rounds,
       hasPenalty: rows.any((row) => row.penalty > 0),
       hasTie: rows.any((row) => row.isTied),
-      isF3j: facts.disciplineLabel == 'F3J',
+      hasHeight: hasLaunchHeight(facts.disciplineLabel),
     );
   }
 
@@ -171,17 +172,23 @@ class StandingsTable {
     (row) => rounds.any((round) => row.cells[round]?.retired ?? false),
   );
 
-  /// F3J records no launch height, so its detail lines are two.
-  final bool isF3j;
+  /// Whether the discipline records a launch height, the third detail line.
+  /// Only F5J does, so the others have two lines.
+  final bool hasHeight;
+
+  /// Whether a contest of [disciplineLabel] records a launch height. A contest
+  /// whose discipline is not known (null) counts as F5J, so a recorded height
+  /// is never hidden.
+  static bool hasLaunchHeight(String? disciplineLabel) =>
+      disciplineLabel == null ||
+      CardColumns.withHeight.contains(disciplineLabel.toUpperCase());
 
   /// The Flight details labels, in line order.
-  List<String> detailLabels(AppLocalizations l10n) => isF3j
-      ? [l10n.standingsDetailTime, l10n.standingsDetailLanding]
-      : [
-          l10n.standingsDetailTime,
-          l10n.standingsDetailLanding,
-          l10n.standingsDetailHeight,
-        ];
+  List<String> detailLabels(AppLocalizations l10n) => [
+    l10n.standingsDetailTime,
+    l10n.standingsDetailLanding,
+    if (hasHeight) l10n.standingsDetailHeight,
+  ];
 
   /// The lines under a round score: time, landing points, launch height. A
   /// part that was not recorded is `—`, which is not 0.
@@ -199,7 +206,7 @@ class StandingsTable {
         '—',
       if (detail?.height case final height?) '${height}m' else '—',
     ];
-    return lines.take(isF3j ? 2 : 3).toList();
+    return lines.take(hasHeight ? 3 : 2).toList();
   }
 }
 

@@ -32,7 +32,7 @@ void main() {
     bool penalty = false,
     bool partial = false,
     Size? body,
-    bool f3j = false,
+    bool hasHeight = true,
   }) => StandingsLayout.plan(
     options: options,
     rounds: rounds(roundCount),
@@ -40,7 +40,7 @@ void main() {
     hasPenalty: penalty,
     hasPartial: partial,
     body: body ?? letter,
-    isF3j: f3j,
+    hasHeight: hasHeight,
   );
 
   group('column sets', () {
@@ -140,14 +140,17 @@ void main() {
       expect(detailed, lessThan(plain));
     });
 
-    test('F3J detail rows are shorter than F5J', () {
-      final f5j = plan(options({'det': '1'}), rows: 40).pages.first.pilotEnd;
-      final f3j = plan(
+    test('detail rows without a height are shorter', () {
+      final withHeight = plan(
         options({'det': '1'}),
         rows: 40,
-        f3j: true,
       ).pages.first.pilotEnd;
-      expect(f3j, greaterThan(f5j));
+      final without = plan(
+        options({'det': '1'}),
+        rows: 40,
+        hasHeight: false,
+      ).pages.first.pilotEnd;
+      expect(without, greaterThan(withHeight));
     });
 
     test('no pilots still makes one page', () {

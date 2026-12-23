@@ -154,5 +154,115 @@
   "scoreZeroWhyLandingNoTime": "Landing scores 0 without a flight time. Enter the time, or confirm the zero.",
   "@scoreZeroWhyLandingNoTime": {
     "description": "Zero-confirmation note when landing points are selected and the flight time is blank."
+  },
+  "scoreOutOfBoundsZoneNote": "Landed outside the landing zone set by the contest director. Scores 0.",
+  "@scoreOutOfBoundsZoneNote": {
+    "description": "Note under the Out of bounds toggle in an F3L or F5L contest, where the contest director sets the landing zone.",
+    "x-translations": {
+      "de": "Außerhalb der vom Wettbewerbsleiter festgelegten Landezone gelandet. Ergibt 0 Punkte.",
+      "es": "Aterrizó fuera de la zona de aterrizaje fijada por el director del concurso. Puntúa 0.",
+      "fr": "Atterri hors de la zone d'atterrissage fixée par le directeur du concours. Score : 0.",
+      "it": "Atterrato fuori dalla zona di atterraggio stabilita dal direttore di gara. Punteggio 0."
+    }
+  },
+  "scoreOverThirty": "Over 30 seconds late",
+  "@scoreOverThirty": {
+    "description": "Toggle label of an F3L or F5L flight that landed more than 30 seconds after the working time ended, which scores 0.",
+    "x-translations": {
+      "de": "Mehr als 30 Sekunden zu spät",
+      "es": "Más de 30 segundos tarde",
+      "fr": "Plus de 30 secondes de retard",
+      "it": "Oltre 30 secondi di ritardo"
+    }
+  },
+  "scoreOverThirtyNote": "Landed more than 30 seconds after the working time ended. Scores 0.",
+  "@scoreOverThirtyNote": {
+    "description": "Note under the Over 30 seconds late toggle.",
+    "x-translations": {
+      "de": "Mehr als 30 Sekunden nach dem Ende der Arbeitszeit gelandet. Ergibt 0 Punkte.",
+      "es": "Aterrizó más de 30 segundos después del final del tiempo de trabajo. Puntúa 0.",
+      "fr": "Atterri plus de 30 secondes après la fin du temps de travail. Score : 0.",
+      "it": "Atterrato oltre 30 secondi dopo la fine del tempo di lavoro. Punteggio 0."
+    }
+  },
+  "scoreLimiterInvalid": "Launch limiter invalid",
+  "@scoreLimiterInvalid": {
+    "description": "Toggle label of an F5L flight whose launch limiter (the logger that stops the motor) was not set as required, which scores 0.",
+    "x-translations": {
+      "de": "Startbegrenzer ungültig",
+      "es": "Limitador de lanzamiento no válido",
+      "fr": "Limiteur de lancement non valide",
+      "it": "Limitatore di lancio non valido"
+    }
+  },
+  "scoreLimiterInvalidNote": "The logger settings differed from the required ones. Scores 0.",
+  "@scoreLimiterInvalidNote": {
+    "description": "Note under the Launch limiter invalid toggle.",
+    "x-translations": {
+      "de": "Die Einstellungen des Loggers wichen von den vorgeschriebenen ab. Ergibt 0 Punkte.",
+      "es": "Los ajustes del registrador no eran los exigidos. Puntúa 0.",
+      "fr": "Les réglages de l'enregistreur différaient de ceux exigés. Score : 0.",
+      "it": "Le impostazioni del logger erano diverse da quelle richieste. Punteggio 0."
+    }
+  },
+  "scoreFlagOverThirty": "Over 30 s late",
+  "@scoreFlagOverThirty": {
+    "description": "Status chip of an F3L or F5L flight that landed more than 30 seconds after the working time ended.",
+    "x-translations": {
+      "de": "Über 30 s zu spät",
+      "es": "Más de 30 s tarde",
+      "fr": "Plus de 30 s de retard",
+      "it": "Oltre 30 s di ritardo"
+    }
+  },
+  "scoreFlagLimiterInvalid": "Limiter invalid",
+  "@scoreFlagLimiterInvalid": {
+    "description": "Status chip of an F5L flight with an invalid launch limiter.",
+    "x-translations": {
+      "de": "Begrenzer ungültig",
+      "es": "Limitador no válido",
+      "fr": "Limiteur non valide",
+      "it": "Limitatore non valido"
+    }
+  },
+  "scoreZeroOverThirty": "Scores 0: over 30 seconds late",
+  "@scoreZeroOverThirty": {
+    "description": "Why time and landing cannot be entered while Over 30 seconds late is on.",
+    "x-translations": {
+      "de": "Ergibt 0: mehr als 30 Sekunden zu spät",
+      "es": "Puntúa 0: más de 30 segundos tarde",
+      "fr": "Score 0 : plus de 30 secondes de retard",
+      "it": "Punteggio 0: oltre 30 secondi di ritardo"
+    }
+  },
+  "scoreZeroLimiterInvalid": "Scores 0: launch limiter invalid",
+  "@scoreZeroLimiterInvalid": {
+    "description": "Why time and landing cannot be entered while Launch limiter invalid is on.",
+    "x-translations": {
+      "de": "Ergibt 0: Startbegrenzer ungültig",
+      "es": "Puntúa 0: limitador de lanzamiento no válido",
+      "fr": "Score 0 : limiteur de lancement non valide",
+      "it": "Punteggio 0: limitatore di lancio non valido"
+    }
+  },
+  "scoreOffOverThirty": "Off while over 30 seconds late is on",
+  "@scoreOffOverThirty": {
+    "description": "Why another toggle cannot be turned on while Over 30 seconds late is on.",
+    "x-translations": {
+      "de": "Aus, solange „Mehr als 30 Sekunden zu spät“ aktiv ist",
+      "es": "Desactivado mientras «Más de 30 segundos tarde» está activo",
+      "fr": "Désactivé tant que « Plus de 30 secondes de retard » est actif",
+      "it": "Disattivato mentre «Oltre 30 secondi di ritardo» è attivo"
+    }
+  },
+  "scoreOffLimiterInvalid": "Off while launch limiter invalid is on",
+  "@scoreOffLimiterInvalid": {
+    "description": "Why another toggle cannot be turned on while Launch limiter invalid is on.",
+    "x-translations": {
+      "de": "Aus, solange „Startbegrenzer ungültig“ aktiv ist",
+      "es": "Desactivado mientras «Limitador de lanzamiento no válido» está activo",
+      "fr": "Désactivé tant que « Limiteur de lancement non valide » est actif",
+      "it": "Disattivato mentre «Limitatore di lancio non valido» è attivo"
+    }
   }
 }

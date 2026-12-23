@@ -1,15 +1,23 @@
 import 'package:soar_score_core/soar_score_core.dart';
 
+import '../../l10n/app_localizations.dart';
+import '../../l10n/app_localizations_en.dart';
 import 'time_entry.dart';
 
 /// One line that says what an official score holds, for the history view:
 /// `9:00 · 200 m · Within 1 m · Late landing`.
 abstract final class ScoreComponentsText {
+  static final AppLocalizations _english = AppLocalizationsEn();
+
+  /// The F3L and F5L zero conditions are named in the language of [words],
+  /// English when it is left out.
   static String describe(
     Map<String, Object?> components, {
     List<LandingResult> landings = const [],
     double latePenaltyPoints = 0,
+    AppLocalizations? words,
   }) {
+    final texts = words ?? _english;
     final parts = <String>[];
     final time = components['time_flown'];
     if (time is num) parts.add(TimeEntry.clock(time));
@@ -20,7 +28,7 @@ abstract final class ScoreComponentsText {
       final match = landings.where((l) => l.entryKey == landing).firstOrNull;
       parts.add(match?.displayValue ?? landing);
     }
-    for (final (key, label) in const [
+    for (final (key, label) in [
       ('late_landing', 'Late landing'),
       ('motor_restart', 'Motor restart'),
       ('out_of_bounds', 'Out of bounds'),
@@ -29,6 +37,8 @@ abstract final class ScoreComponentsText {
         'overflight_gt_one_min',
         'Overflight by more than one minute (zero score)',
       ),
+      ('overflight_gt_30s', texts.scoreOverThirty),
+      ('limiter_invalid', texts.scoreLimiterInvalid),
     ]) {
       if (components[key] == true) parts.add(label);
     }

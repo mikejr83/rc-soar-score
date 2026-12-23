@@ -57,6 +57,20 @@ void main() {
       expect(ids, contains(ScoringSheetColumnId.over75));
     });
 
+    test('F3L and F5L name out of bounds, not 75 m', () {
+      List<String> title(String discipline) =>
+          _columns(discipline)
+              .firstWhere((c) => c.id == ScoringSheetColumnId.over75)
+              .title;
+      expect(title('F3J'), ['Over', '75 m']);
+      for (final discipline in ['F3L', 'F5L']) {
+        expect(title(discipline), ['Out of', 'bounds']);
+        final ids = _ids(discipline);
+        expect(ids, isNot(contains(ScoringSheetColumnId.height)));
+        expect(ids, isNot(contains(ScoringSheetColumnId.restart)));
+      }
+    });
+
     test(
       'a restart column needs the discipline and the contest to allow it',
       () {
