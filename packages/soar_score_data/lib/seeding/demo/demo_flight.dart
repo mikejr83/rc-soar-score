@@ -33,7 +33,11 @@ class DemoFlight {
   /// penalty, an over-flight deduction just past the target, an over-flight
   /// of more than a minute and an out-of-bounds landing, both scoring zero,
   /// plus a cumulative penalty applied in one slot and removed (with a
-  /// recorded reason) in another.
+  /// recorded reason) in another. In F3L and F5L: a corrected timer, a flight
+  /// penalty, a flight far over the maximum flight time that still scores, a
+  /// late landing, and each zero condition of the class (out of bounds, over
+  /// 30 seconds late and, in F5L, an invalid launch limiter), plus the same
+  /// two cumulative penalties.
   static DemoFlight of({
     required core.DisciplineType discipline,
     required int contest,
@@ -49,6 +53,12 @@ class DemoFlight {
     }
     if (discipline == core.DisciplineType.thermalDuration) {
       return _thermal(random, round, index);
+    }
+    if (discipline == core.DisciplineType.f3l) {
+      return _res(random, round, index, maximum: 360, limiter: false);
+    }
+    if (discipline == core.DisciplineType.f5l) {
+      return _res(random, round, index, maximum: 390, limiter: true);
     }
     final landing = 50 - 5 * random.nextInt(6);
     final ordinary = <String, Object?>{
@@ -137,6 +147,50 @@ class DemoFlight {
       // recorded reason. Both in round 3, slots the other cases do not take.
       (3, 1) => DemoFlight({...ordinary, 'cumulative_penalty': 30}),
       (3, 2) => DemoFlight(
+        {...ordinary, 'cumulative_penalty': 0},
+        mistaken: {...ordinary, 'cumulative_penalty': 50},
+        mistakenReason: 'Penalty removed: the timer slip was a misread',
+      ),
+      _ => DemoFlight(ordinary),
+    };
+  }
+
+  /// The F3L or F5L flight for a slot. [maximum] is the class's maximum
+  /// flight time in seconds and [limiter] whether it checks a launch limiter
+  /// (F5L). The time stays around the maximum, and the landing selects its
+  /// points straight off the standard table.
+  static DemoFlight _res(
+    Random random,
+    int round,
+    int index, {
+    required int maximum,
+    required bool limiter,
+  }) {
+    final landing = 100 - 5 * random.nextInt(6);
+    final ordinary = <String, Object?>{
+      'time_flown': maximum - 60 + random.nextInt(71),
+      'landing': 'points_$landing',
+    };
+    return switch ((round, index)) {
+      (1, 0) => DemoFlight(
+        {...ordinary, 'time_flown': maximum - 5},
+        mistaken: {...ordinary, 'time_flown': maximum - 105},
+      ),
+      (1, 1) => DemoFlight({...ordinary, 'flight_penalty': 20}),
+      // More than a minute over the maximum: the excess is taken off, and the
+      // flight still scores. ALES and Thermal Duration make this a zero.
+      (2, 0) => DemoFlight({...ordinary, 'time_flown': maximum + 75}),
+      // A late landing keeps the flight points and drops the landing bonus;
+      // the entry form leaves the landing unselected for it.
+      (2, 1) => DemoFlight({'time_flown': maximum - 5, 'late_landing': true}),
+      // A zero condition records no time or landing, as the entry form would.
+      (3, 0) => DemoFlight({'out_of_bounds': true}),
+      (3, 1) => DemoFlight({'overflight_gt_30s': true}),
+      (3, 2) when limiter => DemoFlight({'limiter_invalid': true}),
+      // A cumulative penalty applied to one slot, removed from another with a
+      // recorded reason. Both in round 4, slots the other cases do not take.
+      (4, 0) => DemoFlight({...ordinary, 'cumulative_penalty': 30}),
+      (4, 1) => DemoFlight(
         {...ordinary, 'cumulative_penalty': 0},
         mistaken: {...ordinary, 'cumulative_penalty': 50},
         mistakenReason: 'Penalty removed: the timer slip was a misread',
