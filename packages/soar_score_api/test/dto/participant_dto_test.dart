@@ -119,6 +119,26 @@ void main() {
     );
   });
 
+  test('the entry context carries the target and the working time', () {
+    final plain = _fixture('entry_context');
+    final f5l = ParticipantEntryContextDto.fromJson(
+      Map<String, dynamic>.of(plain)
+        ..['target_time'] = 390
+        ..['working_time'] = 540,
+    );
+    expect(f5l.targetTime, 390);
+    expect(f5l.workingTime, 540);
+
+    // A server from before F3L and F5L sends neither.
+    final older = ParticipantEntryContextDto.fromJson(
+      Map<String, dynamic>.of(plain)
+        ..remove('target_time')
+        ..remove('working_time'),
+    );
+    expect(older.targetTime, isNull);
+    expect(older.workingTime, isNull);
+  });
+
   test('a missing credential fails to decode', () {
     expect(() => ResolveInvitationRequest.fromJson({}), throwsA(anything));
   });

@@ -200,6 +200,22 @@ void main() {
           2,
         );
       });
+
+      test('the entry form is told the target and the working time', () {
+        final official = profile.entryFormHints(const {});
+        expect(
+          official.targetTimeSeconds,
+          profile.discipline == DisciplineType.f3l ? 360 : 390,
+        );
+        expect(official.workingTimeSeconds, 540);
+
+        final shortened = profile.entryFormHints(const {
+          'target_time': 300,
+          'working_time': 480,
+        });
+        expect(shortened.targetTimeSeconds, 300);
+        expect(shortened.workingTimeSeconds, 480);
+      });
     });
   }
 }

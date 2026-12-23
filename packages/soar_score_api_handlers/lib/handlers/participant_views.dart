@@ -265,6 +265,8 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
     rulesVersion: '${profile.discipline.name}-${profile.rulesVersion}',
     state: flight.state,
     allowsMotorRestart: allowsRestart,
+    targetTime: hints.targetTimeSeconds,
+    workingTime: hints.workingTimeSeconds,
     fields: [
       for (final field in profile.fields)
         // Derived values are the server's to work out, and the cumulative

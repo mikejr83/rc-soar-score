@@ -35,7 +35,7 @@ packages/soar_score_api/lib/dto/lock_request.dart 0b64e3d38f32bc48
 packages/soar_score_api/lib/dto/matrix_revision_summary.dart 14d7f97f4d362263
 packages/soar_score_api/lib/dto/move_assignment_request.dart e11b9f12eeea8443
 packages/soar_score_api/lib/dto/move_re_flight_request.dart b31c7f953dcd6bf6
-packages/soar_score_api/lib/dto/participant_entry_dto.dart 06a62f2aaea509f0
+packages/soar_score_api/lib/dto/participant_entry_dto.dart e27c06006c7bf2e0
 packages/soar_score_api/lib/dto/participant_invitation_dto.dart 948b92d1dbcbf833
 packages/soar_score_api/lib/dto/participant_overview_dto.dart bd309ee8e967d9cc
 packages/soar_score_api/lib/dto/participant_results_dto.dart 66c5dfcc45edda57

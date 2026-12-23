@@ -149,7 +149,7 @@ class ReviewService {
       throw ParticipantSubmissionRefusal(
         400,
         'validation_failed',
-        'the proposal has fields that are missing or not allowed',
+        _scores._issueMessage(error.issues),
         fieldErrors: _scores._issueFieldErrors(error.issues),
       );
     }
