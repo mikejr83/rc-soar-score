@@ -201,6 +201,45 @@ void _tests(Backend backend) {
       },
     );
 
+    test('an installation from before F3L and F5L gains them', () async {
+      // Sequence 4 shipped four profiles and six landing tables.
+      final added = {
+        core.SystemDisciplineProfiles.f3lId,
+        core.SystemDisciplineProfiles.f5lId,
+        core.SystemLandingTables.resStandardId,
+        core.SystemLandingTables.resDistanceId,
+      };
+      await SystemDataSeeder(
+        inst.db,
+        landingTables: [
+          for (final table in core.SystemLandingTables.all)
+            if (!added.contains(table.table.id)) table,
+        ],
+        profiles: [
+          for (final profile in core.SystemDisciplineProfiles.all)
+            if (!added.contains(profile.profile.id)) profile,
+        ],
+        sequence: 4,
+      ).seed();
+      expect(await count('discipline_profiles'), 4);
+      expect(await count('landing_tables'), 6);
+
+      expect(
+        await SystemDataSeeder(inst.db).seed(),
+        SystemSeedOutcome.installed,
+      );
+
+      expect(
+        await repository.disciplineProfileRepository.listPublished(),
+        unorderedEquals(core.SystemDisciplineProfiles.all),
+      );
+      expect(
+        await repository.landingTableRepository.listVisibleTo(),
+        unorderedEquals(core.SystemLandingTables.all),
+      );
+      expect(await count('mutation_records'), 0);
+    });
+
     test('a failure partway leaves no partial data', () async {
       // The profile names a default table that is not in the data, so the
       // landing table is installed before the profile fails.

@@ -2,7 +2,7 @@
 
 F5L is a provisional FAI class: 2 m RES gliders launched by a limited electric motor, flying for 6 minutes 30 seconds within a 9 minute working time, then landing on a spot. Rules: [f5l.md](../../../business-requirements/disciplines/f5l.md).
 
-**Planned, not shipped.** These rows define the data to add. When the profile is implemented, this document and the shipped profile must match.
+The app ships these rows. A test compares this document with `system_f5l_profile.dart`, so change both together. The apps cannot create an F5L contest yet ([#1258](https://github.com/mikejr83/rc-soar-score/issues/1258)).
 
 ## DisciplineProfile
 

@@ -2,7 +2,7 @@
 
 This document describes the FAI class F3L, also known as F3 RES: thermal duration for 2 m wooden gliders controlled by rudder, elevator and spoilers, launched by a hi-start (bungee). It is the official profile when F3L is selected as a contest discipline. Local deviations are allowed by the contest director but are treated as overrides.
 
-**Status: requirements ready, not implemented.** F3L is a **provisional** FAI class, so its rules can change from year to year. Source: FAI Sporting Code Section 4, Volume F3, June 2026 edition (effective 1 June 2026), section F3L. See the [research findings](../../research/f3l-f5l/findings.md) for sources, open questions and the comparison with GliderScore. Paragraph numbers below refer to that volume.
+**Status: scoring implemented, not selectable in the apps yet.** F3L is a **provisional** FAI class, so its rules can change from year to year. Source: FAI Sporting Code Section 4, Volume F3, June 2026 edition (effective 1 June 2026), section F3L. See the [research findings](../../research/f3l-f5l/findings.md) for sources, open questions and the comparison with GliderScore. Paragraph numbers below refer to that volume.
 
 F3L and [F5L](./f5l.md) share one scoring model. They differ in the launch method, the maximum flight time, the dropped round and one zero condition.
 

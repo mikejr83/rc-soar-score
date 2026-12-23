@@ -2,7 +2,7 @@
 
 This document describes the FAI class F5L: the [F3L](./f3l.md) task flown with an electric motor instead of a hi-start. It is the official profile when F5L is selected as a contest discipline. Local deviations are allowed by the contest director but are treated as overrides.
 
-**Status: requirements ready, not implemented.** F5L is a **provisional** FAI class. Source: FAI Sporting Code Section 4, Volume F5, 2026 edition 2 (effective 1 June 2026), section 5.5.12. See the [research findings](../../research/f3l-f5l/findings.md).
+**Status: scoring implemented, not selectable in the apps yet.** F5L is a **provisional** FAI class. Source: FAI Sporting Code Section 4, Volume F5, 2026 edition 2 (effective 1 June 2026), section 5.5.12. See the [research findings](../../research/f3l-f5l/findings.md).
 
 **F5L uses the F3L scoring model.** Everything in [f3l.md](./f3l.md) applies except what is listed here.
 

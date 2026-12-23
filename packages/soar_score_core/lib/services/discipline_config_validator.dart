@@ -2,12 +2,16 @@ import 'dart:convert';
 
 import '../enums/config_field_type.dart';
 import '../errors/scoring_validation_error.dart';
+import '../errors/unknown_scoring_profile_error.dart';
 import '../models/discipline/discipline_config_field.dart';
 import '../models/discipline/discipline_profile_with_rules.dart';
 import '../scoring/profile/scoring_issue.dart';
+import '../scoring/profile/scoring_profile.dart';
+import '../scoring/profile/scoring_profile_registry.dart';
 
 /// Checks the `discipline` part of a contest configuration against the
-/// configuration fields of its discipline profile.
+/// configuration fields of its discipline profile, and then against the rules
+/// of the scoring profile that span several settings.
 ///
 /// Invalid input is rejected, never repaired: every problem is reported, and
 /// nothing is filled in. A field that is left out reads as its default.
@@ -66,7 +70,29 @@ abstract final class DisciplineConfigValidator {
       if (issue != null) issues.add(issue);
     }
 
+    if (issues.isEmpty) issues.addAll(_checkCombination(profile, discipline));
     if (issues.isNotEmpty) throw ScoringValidationError(issues);
+  }
+
+  /// The problems between settings that are valid by themselves, by the rules
+  /// of the scoring profile. A discipline that has none yet has no such rules.
+  static List<ScoringIssue> _checkCombination(
+    DisciplineProfileWithRules profile,
+    Map<String, Object?> discipline,
+  ) {
+    final ScoringProfile scoring;
+    try {
+      scoring = ScoringProfileRegistry.standard().resolve(
+        profile.profile.type,
+        profile.profile.version,
+      );
+    } on UnknownScoringProfileError {
+      return const [];
+    }
+    return scoring.validateOptionCombination({
+      ...scoring.defaultOptions,
+      for (final MapEntry(:key, :value) in discipline.entries) key: ?value,
+    });
   }
 
   static ScoringIssue? _check(DisciplineConfigField field, Object value) {

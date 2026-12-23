@@ -161,9 +161,11 @@ packages/soar_score_core/lib/models/discipline/discipline_score_field.dart ef080
 packages/soar_score_core/lib/models/discipline/discipline_validation.dart 47ef278870147e47
 packages/soar_score_core/lib/models/discipline/system/system_ales_profile.dart e4824ca1b05c7a9d
 packages/soar_score_core/lib/models/discipline/system/system_f3j_profile.dart ee73b30082c0650e
+packages/soar_score_core/lib/models/discipline/system/system_f3l_profile.dart 357326c82b2bf9e8
 packages/soar_score_core/lib/models/discipline/system/system_f5j_profile.dart fe84e62e579a8535
+packages/soar_score_core/lib/models/discipline/system/system_f5l_profile.dart 63bf1757df4d9622
 packages/soar_score_core/lib/models/discipline/system/system_thermal_profile.dart 52b8eb1937080de3
-packages/soar_score_core/lib/models/discipline/system_discipline_profiles.dart 9bbcd358be25248d
+packages/soar_score_core/lib/models/discipline/system_discipline_profiles.dart 2f8d78b48196f6e6
 packages/soar_score_core/lib/models/id.dart 8f6dbc6c20e2b5dc
 packages/soar_score_core/lib/models/imports/contest_import_draft.dart 9b93184ad037172d
 packages/soar_score_core/lib/models/imports/contest_import_plan.dart e3b42830023fd723
@@ -180,7 +182,7 @@ packages/soar_score_core/lib/models/landing/landing.dart 76f67bc0c29b6c7d
 packages/soar_score_core/lib/models/landing/landing_result.dart 8aa232a727d18d9e
 packages/soar_score_core/lib/models/landing/landing_table.dart cf21a445b83b9933
 packages/soar_score_core/lib/models/landing/landing_table_with_results.dart a3680334398a5314
-packages/soar_score_core/lib/models/landing/system_landing_tables.dart 3d6215beda64313d
+packages/soar_score_core/lib/models/landing/system_landing_tables.dart e5104c8f650c3fc4
 packages/soar_score_core/lib/models/matrix/current_matrix.dart 76749d844c8e2910
 packages/soar_score_core/lib/models/matrix/matrix.dart db623f5e9362220e
 packages/soar_score_core/lib/models/matrix/matrix_assignment.dart 6601c076097395eb
@@ -234,7 +236,7 @@ packages/soar_score_core/lib/models/sync/installation_activation.dart 318d102dce
 packages/soar_score_core/lib/models/sync/mutation_record.dart ff3d0bd61ccdea52
 packages/soar_score_core/lib/models/sync/sync.dart 167405022d091aeb
 packages/soar_score_core/lib/models/sync/sync_cursor.dart f59316b76c81c93c
-packages/soar_score_core/lib/models/sync/system_seed.dart 61221387a0ff3f6c
+packages/soar_score_core/lib/models/sync/system_seed.dart 2877df909ebc63b1
 packages/soar_score_core/lib/models/sync/tombstone.dart 777044801a5701bb
 packages/soar_score_core/lib/models/teams/contest_model_link.dart c76c8da1c0ebb553
 packages/soar_score_core/lib/models/teams/model_catalog.dart a7fb722432fdd738

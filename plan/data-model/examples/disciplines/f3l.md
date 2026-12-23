@@ -2,7 +2,7 @@
 
 F3L is a provisional FAI class: 2 m RES gliders launched by hi-start, flying for 6 minutes within a 9 minute working time, then landing on a spot. Rules: [f3l.md](../../../business-requirements/disciplines/f3l.md).
 
-**Planned, not shipped.** These rows define the data to add. When the profile is implemented, this document and the shipped profile must match. `F3L` is already an allowed discipline type.
+The app ships these rows. A test compares this document with `system_f3l_profile.dart`, so change both together. The apps cannot create an F3L contest yet ([#1258](https://github.com/mikejr83/rc-soar-score/issues/1258)).
 
 ## DisciplineProfile
 
@@ -53,7 +53,7 @@ Two system tables, shared by F3L and F5L. The first is the default, where the sc
 
 ## LandingResult
 
-The entries of each table have the same keys, labels, points and order as the matching F3J table in [f3j.md](f3j.md#landingresult), under new ids. They are separate tables so that a director sees a name that fits the class, and so that a later FAI change to one class does not involve the other.
+The entries of each table have the same keys, labels, points and order as the matching F3J table in [f3j.md](f3j.md#landingresult), under new ids: `019a3c52-8f2a-7b1c-9d4e-6f5a3b2c1b` (standard) or `019a3c52-8f2a-7b1c-9d4e-6f5a3b2c1d` (distance) and a two-digit hexadecimal counter from `01`. They are separate tables so that a director sees a name that fits the class, and so that a later FAI change to one class does not involve the other.
 
 ## DisciplineConfigField
 

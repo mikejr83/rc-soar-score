@@ -94,6 +94,86 @@ void main() {
     );
   });
 
+  for (final (shipped, scoring, target) in [
+    (SystemDisciplineProfiles.f3l, F3lProfile(), 360),
+    (SystemDisciplineProfiles.f5l, F5lProfile(), 390),
+  ]) {
+    group('${shipped.profile.name}: the maximum flight time', () {
+      const tooLong = ['target_time:invalid_option'];
+
+      test('may be the working time and never more', () {
+        expect(
+          problems({'target_time': 541, 'working_time': 540}, profile: shipped),
+          tooLong,
+        );
+        expect(
+          problems({'target_time': 540, 'working_time': 540}, profile: shipped),
+          isEmpty,
+        );
+      });
+
+      test('is checked against the default working time', () {
+        expect(problems({'target_time': 541}, profile: shipped), tooLong);
+        expect(problems({'target_time': 540}, profile: shipped), isEmpty);
+      });
+
+      test('is checked by its default against a shorter working time', () {
+        expect(
+          problems({'working_time': target - 1}, profile: shipped),
+          tooLong,
+        );
+        expect(problems({'working_time': target}, profile: shipped), isEmpty);
+        // An empty setting reads as its default too.
+        expect(
+          problems({
+            'target_time': null,
+            'working_time': target - 1,
+          }, profile: shipped),
+          tooLong,
+        );
+      });
+
+      test('is only compared when both times are valid', () {
+        expect(
+          problems({'target_time': 541, 'working_time': 0}, profile: shipped),
+          ['working_time:out_of_range'],
+        );
+      });
+
+      test('is refused with the words of the scoring engine', () {
+        const settings = {'target_time': 541, 'working_time': 540};
+        List<ScoringIssue> issuesOf(void Function() check) {
+          try {
+            check();
+          } on ScoringValidationError catch (e) {
+            return e.issues;
+          }
+          return const [];
+        }
+
+        final refused = issuesOf(
+          () => DisciplineConfigValidator.validate(shipped, settings),
+        );
+        expect(refused, hasLength(1));
+        expect(refused, issuesOf(() => scoring.options(settings)));
+      });
+    });
+  }
+
+  test('the other disciplines have no rule between their settings', () {
+    expect(problems({'working_time': 1}), isEmpty);
+    expect(
+      problems({'working_time': 1}, profile: SystemDisciplineProfiles.f3j),
+      isEmpty,
+    );
+    for (final profile in [
+      SystemDisciplineProfiles.ales,
+      SystemDisciplineProfiles.thermal,
+    ]) {
+      expect(problems({'target_time': 3599}, profile: profile), isEmpty);
+    }
+  });
+
   group('a required setting with no default', () {
     final profile = DisciplineProfileWithRules(
       profile: f5j.profile,

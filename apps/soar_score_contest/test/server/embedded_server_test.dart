@@ -380,7 +380,7 @@ void main() {
   });
 
   test(
-    'lists the four discipline profiles straight after first start',
+    'lists the shipped discipline profiles straight after first start',
     () async {
       final server = await startEmbeddedServer(databasePath);
       try {
@@ -390,7 +390,9 @@ void main() {
         expect(profiles.map((p) => p.profile.type), [
           DisciplineType.ales,
           DisciplineType.f3j,
+          DisciplineType.f3l,
           DisciplineType.f5j,
+          DisciplineType.f5l,
           DisciplineType.thermalDuration,
         ]);
         expect(profiles, unorderedEquals(SystemDisciplineProfiles.all));
@@ -416,7 +418,7 @@ void main() {
       );
       expect(
         await second.repository.disciplineProfileRepository.listPublished(),
-        hasLength(4),
+        hasLength(SystemDisciplineProfiles.all.length),
       );
     } finally {
       await second.close();

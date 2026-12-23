@@ -278,8 +278,13 @@ void _tests(Backend backend) {
         'F5J Landing Distance Table',
         'F5J Standard Landing Table',
       ];
-      expect(names, [...shipped, 'Mine', 'Thermal Standard Landing Table']);
-      expect(anonymous, [...shipped, 'Thermal Standard Landing Table']);
+      const shippedAfterMine = [
+        'RES Landing Distance Table',
+        'RES Standard Landing Table',
+        'Thermal Standard Landing Table',
+      ];
+      expect(names, [...shipped, 'Mine', ...shippedAfterMine]);
+      expect(anonymous, [...shipped, ...shippedAfterMine]);
     });
   });
 }

@@ -14,6 +14,9 @@ Pure-Dart scoring engine. It depends on no data layer.
   target-time rules in `duration/`.
 - `f3j/` holds the official F3J profile: field definitions, option parsing, zero
   reasons and the flight calculation with the fixed late landing penalty.
+- `res/` holds the scoring F3L and F5L share (`ResProfile`): a target time
+  inside a longer working time. `F3lProfile` and `F5lProfile` supply the
+  defaults, versions and zero conditions.
 - `totals/` holds the contest total: dropped rounds (never a non-droppable
   zero), cumulative penalties applied after drops, and the preliminary flag.
 - `standings/` holds the pilot places (shared places, optional tie-breaker) and
