@@ -145,10 +145,15 @@ class ConfigurationValidation {
     }
   }
 
+  /// A drop the director changes can't come after the last round drawn. A
+  /// saved one may: the wizard sets it before the draw, and it has no effect
+  /// until its round is complete. It must not block other edits.
   void _drops() {
     final cap = draft.lastDrawnRound;
     for (final key in [SettingKeys.drop1, SettingKeys.drop2]) {
-      if (_errors.containsKey(key) || !draft.isVisible(key)) {
+      if (_errors.containsKey(key) ||
+          !draft.isVisible(key) ||
+          draft.changeOf(key) == null) {
         continue;
       }
       final value = SettingValues.parseNumber(draft[key]);

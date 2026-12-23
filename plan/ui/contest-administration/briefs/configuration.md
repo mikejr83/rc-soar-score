@@ -63,7 +63,7 @@ Name (required), start and end date (required), timezone, host/venue (required),
 
 - **Group score:** Raw (raw points), Normalized (the group winner gets 1000 and others are scaled), or Time (normalized on time, then landing bonuses are added). Each option with its one-line meaning. Default comes from the discipline (Normalized; ALES is Time).
 - **Rounding:** Round or Truncate, plus **Decimal places** 0 to 3. Show a live example ("987.654 → 987.7") so the effect is concrete.
-- **Drop worst rounds:** up to two drops, each "after round N" (ascending; the second must be later than the first). Show it as "Drop the worst round after round 4, and a second after round 8". Explain that zero scores that can't be dropped never are.
+- **Drop worst rounds:** up to two drops, each "after round N" (ascending; the second must be later than the first). Show it as "Drop the worst round after round 4, and a second after round 8". Explain that zero scores that can't be dropped never are. Once a matrix is drawn, a drop the director changes can’t come after the last round drawn. A saved drop may, for example the F3L default of round 5 after a four-round draw: it stays as it is, has no effect until its round is complete, and never blocks other edits.
 - **Tie-breakers:** on/off.
 - **Team score:** "Count the best N pilot scores" (shown when teams are on; required, 1 or more). A team with fewer pilots counts them all.
 

@@ -178,6 +178,47 @@ void main() {
     expect(draft.errors[SettingKeys.drop1], contains('round 4'));
   });
 
+  for (final (profile, round, drawn) in [
+    (SystemDisciplineProfiles.f3l, 5, 4),
+    (SystemDisciplineProfiles.f5l, 6, 5),
+    (SystemDisciplineProfiles.f5j, 6, 4),
+  ]) {
+    test('${profile.profile.name}: a saved drop after the last drawn round '
+        'does not block other edits', () {
+      final draft = _draft(
+        phase: ConfigPhase.drawn,
+        lastDrawnRound: drawn,
+        profile: profile,
+        core: {
+          'drop_after_rounds': [round],
+        },
+      )..set(SettingKeys.host, 'Another club');
+      expect(draft.errors, isEmpty);
+      final core = ConfigurationValues.toSave(
+        draft,
+        configRevision(1, profile: profile),
+      ).config.core;
+      expect(core['drop_after_rounds'], [round]);
+
+      draft.set(SettingKeys.drop1, '${round + 1}');
+      expect(draft.errors[SettingKeys.drop1], contains('round $drawn'));
+      draft.set(SettingKeys.drop1, '$round');
+      expect(draft.errors, isEmpty);
+    });
+  }
+
+  test('a second drop added to a saved one is still held to the last drawn '
+      'round', () {
+    final draft = _draft(
+      phase: ConfigPhase.drawn,
+      lastDrawnRound: 4,
+      core: {
+        'drop_after_rounds': [6],
+      },
+    )..setAll({SettingKeys.drops: 2, SettingKeys.drop2: '8'});
+    expect(draft.errors.keys, [SettingKeys.drop2]);
+  });
+
   test('intended total rounds must exceed the preliminary rounds', () {
     final draft = _draft()
       ..setAll({
