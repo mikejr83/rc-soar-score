@@ -129,7 +129,7 @@ An existing graph (`graphify-out/graph.json`) was used for initial orientation. 
 
 ### 3.1 Profile contract
 
-Introduce a duration-family extension of the profile base. `ScoringProfile` stays the generic contract (multi-task F3K/F3L profiles extend it later); the duration pipeline hooks live one level down:
+Introduce a duration-family extension of the profile base. `ScoringProfile` stays the generic contract (a multi-task F3K profile extends it later); the duration pipeline hooks live one level down:
 
 ```dart
 abstract class DurationScoringProfile extends ScoringProfile {
@@ -265,7 +265,7 @@ Each step keeps the suite green; all in `packages/soar_score_core` except step 6
 
 ## 6. Open design decisions (recommended answers)
 
-1. **Where `calculate` lives:** new `DurationScoringProfile` subclass rather than the base `ScoringProfile` — keeps the duration-specific hooks (time rules, zero-raw group rule, non-droppable) out of the multi-task contract F3K/F3L will use. (Recommended)
+1. **Where `calculate` lives:** new `DurationScoringProfile` subclass rather than the base `ScoringProfile` — keeps the duration-specific hooks (time rules, zero-raw group rule, non-droppable) out of the multi-task contract F3K will use. (Recommended)
 2. **Keep or delete old types:** delete them in one PR and re-point all consumers in-repo; no public package consumers exist outside this repo. (Recommended)
 3. **Keep `f5jCalculationVersion`/`alesCalculationVersion` constants:** keep them (tests and result-stamp tests reference them) and have the profiles reference them from `calculationVersion`. (Recommended)
 4. **Wire Thermal/F3J in the same PR:** no — separate follow-up issue; the pipeline design (§3.10) makes it registration + result-contract + demo data. (Recommended)

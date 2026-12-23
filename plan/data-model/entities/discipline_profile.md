@@ -31,7 +31,7 @@
 - `default_landing_table_id` must be set when the profile has a score field of type `landing`, and must be a system table (no owner). It is the suggested default, not a restriction: the contest configuration may select any other table
 - `version` increments monotonically for each discipline type; earlier versions remain immutable.
 - Field identifiers and meanings are immutable within a given rules version.
-- F3L, F5L and F3K are defined but not implemented; see the planned rows in [f3l.md](../examples/disciplines/f3l.md), [f5l.md](../examples/disciplines/f5l.md) and [f3k.md](../examples/disciplines/f3k.md).
+- F3K is defined but not implemented; see the planned rows in [f3k.md](../examples/disciplines/f3k.md).
 - A profile whose rounds have different tasks (F3K) has a task catalogue. It is defined in code with the profile, not stored in these tables.
 - At least one formula must be specified for the primary score.
 

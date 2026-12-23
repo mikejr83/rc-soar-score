@@ -23,7 +23,7 @@ Initial supported disciplines:
 - F5J
 - Thermal Duration
 
-F3L and F5L have defined scoring rules ([f3l.md](disciplines/f3l.md), [f5l.md](disciplines/f5l.md)) and are planned but not implemented. Selecting either one also sets the default dropped round: after round 5 for F3L and after round 6 for F5L. F3K also has defined scoring rules ([f3k.md](disciplines/f3k.md)) and is planned but not implemented. Selecting it sets the default dropped round after round 6, turns on the tie-breaker, and adds a task for each round. The following discipline is to be considered during design but will not be immediately implemented:
+F3L and F5L have defined scoring rules ([f3l.md](disciplines/f3l.md), [f5l.md](disciplines/f5l.md)) and the engine scores them, but the apps cannot select them yet. Selecting either one also sets the default dropped round: after round 5 for F3L and after round 6 for F5L. F3K also has defined scoring rules ([f3k.md](disciplines/f3k.md)) and is planned but not implemented. Selecting it sets the default dropped round after round 6, turns on the tie-breaker, and adds a task for each round. The following discipline is to be considered during design but will not be immediately implemented:
 
 - F3B
 
