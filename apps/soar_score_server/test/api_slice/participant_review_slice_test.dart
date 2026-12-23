@@ -480,6 +480,14 @@ void _tests(SliceBackend backend) {
       );
     });
 
+    test('an unsupported time key is named as it was sent', () async {
+      final answer = await review(1, components: {..._proposal, 'time': 540});
+      await expectRefused(answer, 400, 'validation_failed');
+      expect(answer.$2['field_errors'], [
+        {'field': 'time', 'code': 'not_allowed'},
+      ]);
+    });
+
     test('a proposal that changes nothing is refused', () async {
       await expectRefused(
         await review(1, components: _score),

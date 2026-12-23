@@ -456,13 +456,14 @@ extension ParticipantScoresService on ScoresService {
       {for (final issue in issues) issue.message}.join(' ');
 
   /// The refused fields by the key the client sent. The shared time rules name
-  /// the flight time `time`; the component is `time_flown`.
+  /// the flight time `time`; the component is `time_flown`. An unknown field
+  /// keeps its key, even when that is `time`.
   List<SubmissionFieldError> _issueFieldErrors(List<ScoringIssue> issues) => [
     for (final issue in issues)
       SubmissionFieldError(
         switch (issue.fieldId) {
           null => 'score',
-          'time' => 'time_flown',
+          'time' when issue.code != 'unknown_field' => 'time_flown',
           final field => field,
         },
         switch (issue.code) {
