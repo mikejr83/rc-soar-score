@@ -107,7 +107,9 @@ does.
 Floor history: schema 6 (v0.2.0) added review requests, so the floor was 6;
 schema 7 (v0.2.1) changed nothing that is synced. Schema 8 added the discipline
 type `F5L`, which older apps cannot read, so the floor is 8. The first release
-with schema 8 is a breaking release: follow the order above.
+with schema 8 is a breaking release. It does not follow the order above: it
+accepts the gap and announces it, as described in
+[its runbook](../plan/implementation/f3l-f5l/1267-breaking-release.md).
 
 ## Cutting a release
 
