@@ -187,7 +187,8 @@ class ResScoreMapper extends ClassScoreMapper {
     }
 
     final landing = landingValue(flight.landing ?? 0);
-    final landingKey = context.landing.entryKeys[landing];
+    // 0 is "no landing", also when the table has an entry for 0 m.
+    final landingKey = landing == 0 ? null : context.landing.entryKeys[landing];
     final allZero = seconds == 0 && landing == 0 && penalty == 0;
     RestoreWarning warning(String code, [String? detail]) => RestoreWarning(
       code,

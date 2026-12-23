@@ -53,7 +53,9 @@ half-imported contest.
   which were worked out this way.
 - The landing table the competition used. A table Soar Score ships is used
   as it is; a table of your own is brought in as a landing table of the same
-  name.
+  name. If you use a table of your own and want to fly more rounds, add those
+  rounds to the draw in GliderScore before you import. The landing table cannot
+  be changed once scoring has started, so check it before you go on scoring.
 - The pilots themselves, as participants in your list.
 
 ## The final state

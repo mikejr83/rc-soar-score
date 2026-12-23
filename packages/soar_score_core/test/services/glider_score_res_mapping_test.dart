@@ -412,6 +412,14 @@ void main() {
       expect(f.warnings.single.code, RestoreWarning.allZeroFlight);
     });
 
+    test('no landing is no bonus, even when the table has a zero distance', () {
+      for (final landing in [null, 0]) {
+        final f = _flight(time: 500, landing: landing, keys: {0: 'gs_0'});
+        expect(f.components, {'time_flown': 300});
+        expect(f.warnings, isEmpty);
+      }
+    });
+
     test('a landing without a time keeps the landing', () {
       expect(_flight(time: 0, landing: 96).components, {
         'time_flown': 0,
