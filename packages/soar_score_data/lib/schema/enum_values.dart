@@ -89,6 +89,7 @@ const disciplineTypeValues = [
   'F5J',
   'F3L',
   'F3K',
+  'F5L',
 ];
 
 /// `DisciplineCategory`.

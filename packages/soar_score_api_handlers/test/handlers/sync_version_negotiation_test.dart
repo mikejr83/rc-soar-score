@@ -7,16 +7,16 @@ final _account = Id.parse('019c0000-0000-7000-8000-000000000001');
 final _installation = Id.parse('019c0000-0000-7000-8000-00000000b001');
 
 /// How the handler stack negotiates versions: the service accepts every
-/// schema from `SyncProtocol.minSchemaVersion` (6) up to its database's, so a
+/// schema from `SyncProtocol.minSchemaVersion` (8) up to its database's, so a
 /// schema bump that changes no synced payload locks nobody out. A schema below
 /// the floor is told to update and one above the database's to wait, before
 /// anything is processed (issue #90).
 void main() {
   late HandlerHarness api;
 
-  setUp(() => api = HandlerHarness(_account, schemaRevision: 7));
+  setUp(() => api = HandlerHarness(_account, schemaRevision: 8));
 
-  Map<String, Object?> exchange({int protocol = 1, int schema = 7}) => {
+  Map<String, Object?> exchange({int protocol = 1, int schema = 8}) => {
     'protocol_version': protocol,
     'schema_version': schema,
     'installation_id': _installation.value,
@@ -34,8 +34,8 @@ void main() {
       final json = await api.json(response);
       expect(json['protocol_version'], 1);
       expect(json['min_protocol_version'], 1);
-      expect(json['min_schema_version'], 6);
-      expect(json['max_schema_version'], 7);
+      expect(json['min_schema_version'], 8);
+      expect(json['max_schema_version'], 8);
     },
   );
 
@@ -45,7 +45,7 @@ void main() {
     final response = await api.send(
       'POST',
       '/sync/exchange',
-      body: exchange(schema: 5),
+      body: exchange(schema: 7),
     );
 
     expect(response.statusCode, 426);
@@ -56,7 +56,7 @@ void main() {
     final response = await api.send(
       'POST',
       '/sync/exchange',
-      body: exchange(schema: 8),
+      body: exchange(schema: 9),
     );
 
     expect(response.statusCode, 409);

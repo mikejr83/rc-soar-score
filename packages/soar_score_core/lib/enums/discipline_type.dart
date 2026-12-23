@@ -16,4 +16,6 @@ enum DisciplineType {
   f3l,
   @JsonValue('F3K')
   f3k,
+  @JsonValue('F5L')
+  f5l,
 }

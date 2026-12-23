@@ -1330,7 +1330,7 @@ void main() {
     test('a different schema version is refused naming both', () async {
       final file = await source.exportNamed(_autumn);
       final json = file.toJson();
-      (json['header'] as Map)['schema_version'] = 8;
+      (json['header'] as Map)['schema_version'] = 9;
       final changed = ExchangeFile.decode(utf8.encode(jsonEncode(json)));
       final preview = await target.importer.preview(
         changed,
@@ -1340,11 +1340,20 @@ void main() {
       expect(refusal.code, 'schema_mismatch');
       expect(
         refusal.message,
-        allOf(contains('8'), contains('${target.db.schemaVersion}')),
+        allOf(contains('9'), contains('${target.db.schemaVersion}')),
       );
     });
 
-    test('a version 6 contest export imports into version 7', () async {
+    test('a version 7 contest export imports into version 8', () async {
+      final file = await source.exportNamed(_autumn);
+      final json = file.toJson();
+      (json['header'] as Map)['schema_version'] = 7;
+      final previous = ExchangeFile.decode(utf8.encode(jsonEncode(json)));
+      final result = await importInspection(previous);
+      expect(result.contestId.value, file.header.contestId);
+    });
+
+    test('a version 6 contest export imports into version 8', () async {
       final file = await source.exportNamed(_autumn);
       final json = file.toJson();
       (json['header'] as Map)['schema_version'] = 6;
@@ -1357,7 +1366,7 @@ void main() {
       expect(result.contestId.value, file.header.contestId);
     });
 
-    test('a version 5 contest export imports into version 7', () async {
+    test('a version 5 contest export imports into version 8', () async {
       final file = await source.exportNamed(_autumn);
       final json = file.toJson();
       (json['header'] as Map)['schema_version'] = 5;
