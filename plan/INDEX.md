@@ -91,6 +91,7 @@ The overall flow of a contest from its description, to its creation and configur
 - [`research/gliderscore-mdb-import/findings.md`](research/gliderscore-mdb-import/findings.md) - Empirical findings from analysing reference GliderScore `.mdb` data.
 - [`research/gliderscore-mdb-import/mapping-plan.md`](research/gliderscore-mdb-import/mapping-plan.md) - GliderScore-to-Soar Score data mapping specification.
 - [`research/gliderscore-mdb-import/backend-plan.md`](research/gliderscore-mdb-import/backend-plan.md) - Backend import architecture and persistence plan.
+- [`research/gliderscore-mdb-import/other-disciplines.md`](research/gliderscore-mdb-import/other-disciplines.md) - How GliderScore scores F3J, Thermal Duration and ALES, and what imports from the reference file.
 - [`research/f3l-f5l/findings.md`](research/f3l-f5l/findings.md) - F3L and F5L rules, GliderScore comparison and gaps.
 - [`research/f3k/findings.md`](research/f3k/findings.md) - F3K rules, GliderScore comparison and gaps.
 
