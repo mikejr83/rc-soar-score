@@ -27,7 +27,13 @@ function render(discipline: "F3L" | "F5L"): string {
   );
 }
 
-const text = (html: string) => html.replace(/<[^>]+>/g, "").trim();
+/** The text between the tags: every second piece of the markup split at its angle brackets. */
+const text = (html: string) =>
+  html
+    .split(/[<>]/)
+    .filter((_, i) => i % 2 === 0)
+    .join("")
+    .trim();
 const headings = (html: string) => [...html.matchAll(/<th [^>]*>(.*?)<\/th>/g)].map((m) => text(m[1]));
 
 /** The cells of the row of [name], by column heading. */
