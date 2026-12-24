@@ -1111,6 +1111,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get entryNoLandingBonusLabel => 'No landing bonus';
+
+  @override
+  String get entryNoLandingBonusHintF3l =>
+      'The nose stuck in with the tail off the ground, a part came off, or the model was touched before it was measured. The flight time counts.';
+
+  @override
+  String get entryNoLandingBonusHintF5l =>
+      'A part came off, or the model was touched before it was measured. The flight time counts.';
+
+  @override
+  String get landingClearedNoBonus =>
+      'No landing bonus is on, so landing is cleared.';
+
+  @override
   String get entryLateLandingHint =>
       'Landed up to 30 seconds after the working time ended. The flight time counts; the landing scores zero.';
 

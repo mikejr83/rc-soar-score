@@ -81,6 +81,8 @@ Launch height and motor restart do not exist in F3L and must not be shown.
 
 Only the late landing has its own flag. For the others the scorer leaves the landing empty.
 
+A participant's forms ask for a landing, so that a forgotten one is noticed. They have a "No landing bonus" switch that stores the score without a landing. It does not depend on the landing table, which may have no result worth 0, or only one for a distance. A stored score without a landing shows the switch on.
+
 **The whole flight is zero** when:
 
 - the model came to rest outside the landing zone and was not relaunched;
@@ -115,6 +117,7 @@ Pilot D launched with 5:00 of working time left and was still flying at the end,
 ## Contest format
 
 - At least 4 qualifying rounds. With exactly 4, nothing is dropped.
+- While round 5 is being flown, the preliminary standings already apply the drop, as in every duration discipline. A pilot who still has to fly counts a 0 for the round, and that 0 is dropped, so pilots who have flown and pilots who have not stay comparable. The final totals are the same.
 - The rules require a fly-off of at least 2 rounds. The final ranking puts fly-off pilots first by fly-off result, then everyone else by qualifying result (F3L.12). The number of fly-off pilots is not stated, other than that the group size equals the qualifying group size.
 - The rules define no tie-breaker and no team classification. The platform options apply.
 

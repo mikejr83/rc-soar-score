@@ -1892,6 +1892,30 @@ abstract class AppLocalizations {
   /// **'The time must be under the working time of {time}.'**
   String entryTimeNotUnderWorkingTime(String time);
 
+  /// Switch on the score entry and review forms of F3L and F5L: the rules give the landing no bonus, so the score has no landing.
+  ///
+  /// In en, this message translates to:
+  /// **'No landing bonus'**
+  String get entryNoLandingBonusLabel;
+
+  /// Explanation under the no landing bonus switch of F3L.
+  ///
+  /// In en, this message translates to:
+  /// **'The nose stuck in with the tail off the ground, a part came off, or the model was touched before it was measured. The flight time counts.'**
+  String get entryNoLandingBonusHintF3l;
+
+  /// Explanation under the no landing bonus switch of F5L, whose rules do not name a nose stuck in the ground.
+  ///
+  /// In en, this message translates to:
+  /// **'A part came off, or the model was touched before it was measured. The flight time counts.'**
+  String get entryNoLandingBonusHintF5l;
+
+  /// Why the landing field is disabled while the no landing bonus switch is on.
+  ///
+  /// In en, this message translates to:
+  /// **'No landing bonus is on, so landing is cleared.'**
+  String get landingClearedNoBonus;
+
   /// Explanation under the late landing switch of F3L and F5L.
   ///
   /// In en, this message translates to:

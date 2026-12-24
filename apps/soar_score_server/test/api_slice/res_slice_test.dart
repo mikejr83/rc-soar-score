@@ -609,6 +609,25 @@ void _tests(SliceBackend backend, _ResClass resClass) {
     }
   });
 
+  test('a landing without a bonus is sent and asked for without one', () async {
+    await open();
+    final (sent, score) = await submit(1, {'time_flown': 355});
+    expect(sent, 201, reason: '$score');
+
+    await submit(2, {'time_flown': 355, 'landing': 'points_50'});
+    final (asked, body) = await call(
+      '/rounds/1/review',
+      2,
+      body: {
+        'client_mutation_id': 'review-2',
+        'base_score_revision': 1,
+        'components': {'time_flown': 355},
+      },
+    );
+    expect(asked, 201, reason: '$body');
+    expect((body['review']! as Map)['components'], {'time_flown': 355});
+  });
+
   test('a review request takes every zero condition', () async {
     await open();
     final zeros = resClass.zeroKeys.toList();

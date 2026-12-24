@@ -33,6 +33,7 @@ class ScoreDraft {
     this.height = '',
     this.penalty = '0',
     this.landingId,
+    this.noLandingBonus = false,
     this.lateLanding = false,
     this.motorRestart = false,
     this.outOfBounds = false,
@@ -48,6 +49,7 @@ class ScoreDraft {
     height: json['height'] as String? ?? '',
     penalty: json['penalty'] as String? ?? '0',
     landingId: json['landingId'] as String?,
+    noLandingBonus: json['noLandingBonus'] as bool? ?? false,
     lateLanding: json['lateLanding'] as bool? ?? false,
     motorRestart: json['motorRestart'] as bool? ?? false,
     outOfBounds: json['outOfBounds'] as bool? ?? false,
@@ -66,6 +68,9 @@ class ScoreDraft {
   final String height;
   final String penalty;
   final String? landingId;
+
+  /// The pilot said the landing earns no bonus, so no [landingId] is missing.
+  final bool noLandingBonus;
   final bool lateLanding;
   final bool motorRestart;
   final bool outOfBounds;
@@ -82,6 +87,7 @@ class ScoreDraft {
     'height': height,
     'penalty': penalty,
     'landingId': landingId,
+    'noLandingBonus': noLandingBonus,
     'lateLanding': lateLanding,
     'motorRestart': motorRestart,
     'outOfBounds': outOfBounds,

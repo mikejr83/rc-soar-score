@@ -16,6 +16,7 @@ import '../../router.dart';
 import '../../services/entered_by_label.dart';
 import '../../services/flight_time_input.dart';
 import '../../services/score_components.dart';
+import '../../services/score_values.dart';
 import '../../session/guest_session_scope.dart';
 import '../../session/score_draft_store.dart';
 import '../landing_control.dart';
@@ -70,6 +71,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
   bool _outOfBounds = false;
   bool _noAltitude = false;
   bool _overflight = false;
+  bool _noLandingBonus = false;
   bool _over30Late = false;
   bool _limiterInvalid = false;
   _Phase _phase = _Phase.editing;
@@ -122,6 +124,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     _time.text = draft.time;
     _height.text = draft.height;
     _penalty.text = draft.penalty;
+    _noLandingBonus = draft.noLandingBonus && widget.data.allowsNoLandingBonus;
     _lateLanding = draft.lateLanding;
     _motorRestart = draft.motorRestart && widget.data.hasMotorRestart;
     _outOfBounds = draft.outOfBounds;
@@ -155,6 +158,9 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     }
     if (height is num) _height.text = '${height.round()}';
     if (penalty is num) _penalty.text = '${penalty.round()}';
+    _noLandingBonus =
+        widget.data.allowsNoLandingBonus &&
+        ScoreValues.fromComponents(c).noLandingBonus;
     _lateLanding = c['late_landing'] == true;
     _motorRestart = c['motor_restart'] == true;
     _outOfBounds = c['out_of_bounds'] == true;
@@ -188,6 +194,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
         height: _height.text,
         penalty: _penalty.text,
         landingId: _landing?.id,
+        noLandingBonus: _noLandingBonus,
         lateLanding: _lateLanding,
         motorRestart: _motorRestart,
         outOfBounds: _outOfBounds,
@@ -263,7 +270,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     if (_zeroed) return true;
     if (!_timeInput.isValid || !_underWorkingTime) return false;
     if (widget.data.hasLaunchHeight && (_heightValue ?? 0) <= 0) return false;
-    return _lateLanding || _landing != null;
+    return _lateLanding || _noLandingBonus || _landing != null;
   }
 
   String get _summary {
@@ -279,6 +286,8 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
         '$_heightValue m',
       if (_lateLanding)
         'late landing'
+      else if (_noLandingBonus)
+        'no landing bonus'
       else if (_landing != null)
         'landing ${_landing!.points}',
       ?penalty,
@@ -340,6 +349,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
         _time.clear();
         _height.clear();
         _landing = null;
+        _noLandingBonus = false;
         _lateLanding = false;
       }
     });
@@ -553,6 +563,9 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
           'scored.';
     }
     if (_lateLanding) return 'Late landing is on, so landing is cleared.';
+    if (_noLandingBonus) {
+      return AppLocalizations.of(context).landingClearedNoBonus;
+    }
     return null;
   }
 
@@ -759,6 +772,20 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
           onChanged: (value) => _update(() => _landing = value),
         ),
         const SizedBox(height: 18),
+        if (widget.data.allowsNoLandingBonus)
+          EntryToggleRow(
+            label: l10n.entryNoLandingBonusLabel,
+            hint: widget.data.hasLimiterInvalid
+                ? l10n.entryNoLandingBonusHintF5l
+                : l10n.entryNoLandingBonusHintF3l,
+            value: _noLandingBonus,
+            onChanged: editable && !_zeroed && !_lateLanding
+                ? (value) => _update(() {
+                    _noLandingBonus = value;
+                    if (value) _landing = null;
+                  })
+                : null,
+          ),
         if (widget.data.hasLateLanding)
           EntryToggleRow(
             label: 'Late landing',
@@ -769,7 +796,10 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
             onChanged: editable && !_zeroed
                 ? (value) => _update(() {
                     _lateLanding = value;
-                    if (value) _landing = null;
+                    if (value) {
+                      _landing = null;
+                      _noLandingBonus = false;
+                    }
                   })
                 : null,
           ),

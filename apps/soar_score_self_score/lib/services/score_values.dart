@@ -52,6 +52,20 @@ class ScoreValues {
   final bool limiterInvalid;
   final int penalty;
 
+  /// Whether these are the values of a flight that was timed but stored
+  /// without a landing, although neither a late landing nor a zero reason took
+  /// it away: the landing earned no bonus.
+  bool get noLandingBonus =>
+      seconds != null &&
+      landingId == null &&
+      !lateLanding &&
+      !motorRestart &&
+      !outOfBounds &&
+      !noAltitude &&
+      !overflight &&
+      !over30Late &&
+      !limiterInvalid;
+
   /// The component map the API takes, with the zeroing rules applied.
   Map<String, Object?> get components => buildScoreComponents(
     seconds: seconds,

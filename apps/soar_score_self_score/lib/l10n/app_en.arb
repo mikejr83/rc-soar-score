@@ -1486,6 +1486,22 @@
       }
     }
   },
+  "entryNoLandingBonusLabel": "No landing bonus",
+  "@entryNoLandingBonusLabel": {
+    "description": "Switch on the score entry and review forms of F3L and F5L: the rules give the landing no bonus, so the score has no landing."
+  },
+  "entryNoLandingBonusHintF3l": "The nose stuck in with the tail off the ground, a part came off, or the model was touched before it was measured. The flight time counts.",
+  "@entryNoLandingBonusHintF3l": {
+    "description": "Explanation under the no landing bonus switch of F3L."
+  },
+  "entryNoLandingBonusHintF5l": "A part came off, or the model was touched before it was measured. The flight time counts.",
+  "@entryNoLandingBonusHintF5l": {
+    "description": "Explanation under the no landing bonus switch of F5L, whose rules do not name a nose stuck in the ground."
+  },
+  "landingClearedNoBonus": "No landing bonus is on, so landing is cleared.",
+  "@landingClearedNoBonus": {
+    "description": "Why the landing field is disabled while the no landing bonus switch is on."
+  },
   "entryLateLandingHint": "Landed up to 30 seconds after the working time ended. The flight time counts; the landing scores zero.",
   "@entryLateLandingHint": {
     "description": "Explanation under the late landing switch of F3L and F5L."
