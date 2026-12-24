@@ -16,7 +16,6 @@ import '../../router.dart';
 import '../../services/entered_by_label.dart';
 import '../../services/flight_time_input.dart';
 import '../../services/score_components.dart';
-import '../../services/score_values.dart';
 import '../../session/guest_session_scope.dart';
 import '../../session/score_draft_store.dart';
 import '../landing_control.dart';
@@ -124,7 +123,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     _time.text = draft.time;
     _height.text = draft.height;
     _penalty.text = draft.penalty;
-    _noLandingBonus = draft.noLandingBonus && widget.data.allowsNoLandingBonus;
+    _noLandingBonus = draft.noLandingBonus && widget.data.hasNoLandingBonus;
     _lateLanding = draft.lateLanding;
     _motorRestart = draft.motorRestart && widget.data.hasMotorRestart;
     _outOfBounds = draft.outOfBounds;
@@ -158,9 +157,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     }
     if (height is num) _height.text = '${height.round()}';
     if (penalty is num) _penalty.text = '${penalty.round()}';
-    _noLandingBonus =
-        widget.data.allowsNoLandingBonus &&
-        ScoreValues.fromComponents(c).noLandingBonus;
+    _noLandingBonus = c['no_landing_bonus'] == true;
     _lateLanding = c['late_landing'] == true;
     _motorRestart = c['motor_restart'] == true;
     _outOfBounds = c['out_of_bounds'] == true;
@@ -383,6 +380,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     overflight: _overflight,
     over30Late: _over30Late,
     limiterInvalid: _limiterInvalid,
+    noLandingBonus: _noLandingBonus,
     penalty: _penaltyValue,
   );
 
@@ -772,7 +770,7 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
           onChanged: (value) => _update(() => _landing = value),
         ),
         const SizedBox(height: 18),
-        if (widget.data.allowsNoLandingBonus)
+        if (widget.data.hasNoLandingBonus)
           EntryToggleRow(
             label: l10n.entryNoLandingBonusLabel,
             hint: widget.data.hasLimiterInvalid

@@ -152,7 +152,7 @@ class _ReviewFormState extends State<ReviewForm> {
     _loadedSeconds = seconds;
     _height.text = values.height == null ? '' : '${values.height}';
     _penalty.text = '${values.penalty}';
-    _noLandingBonus = widget.data.allowsNoLandingBonus && values.noLandingBonus;
+    _noLandingBonus = values.noLandingBonus;
     _lateLanding = values.lateLanding;
     _motorRestart = values.motorRestart && widget.data.hasMotorRestart;
     _outOfBounds = values.outOfBounds;
@@ -237,6 +237,7 @@ class _ReviewFormState extends State<ReviewForm> {
     overflight: _overflight,
     over30Late: _over30Late,
     limiterInvalid: _limiterInvalid,
+    noLandingBonus: _noLandingBonus,
     penalty: _penaltyValue ?? 0,
   );
 
@@ -670,17 +671,13 @@ class _ReviewFormState extends State<ReviewForm> {
           onChanged: (value) => _update(() => _landing = value),
         ),
         const SizedBox(height: 18),
-        if (widget.data.allowsNoLandingBonus)
+        if (widget.data.hasNoLandingBonus)
           EntryToggleRow(
             label: l10n.entryNoLandingBonusLabel,
             hint: widget.data.hasLimiterInvalid
                 ? l10n.entryNoLandingBonusHintF5l
                 : l10n.entryNoLandingBonusHintF3l,
-            changed:
-                _showMarkers &&
-                _noLandingBonus !=
-                    (widget.data.allowsNoLandingBonus &&
-                        _baseline.noLandingBonus),
+            changed: changed((a, b) => a.noLandingBonus != b.noLandingBonus),
             value: _noLandingBonus,
             onChanged: editable && !_zeroed && !_lateLanding
                 ? (value) => _update(() {

@@ -775,7 +775,7 @@ Find:
 Replace with:
 
 ```text
-        "f3l": "F3L: time in whole seconds (below the working time) and landing. A flight over the maximum flight time loses two points for every second over. Late landing keeps the flight points and gives no landing bonus. Out of bounds (outside the landing zone set by the contest director) and Over 30 seconds late score zero. There is no launch height or motor restart.",
+        "f3l": "F3L: time in whole seconds (below the working time) and landing. A flight over the maximum flight time loses two points for every second over. Late landing and No landing bonus keep the flight points and give no landing bonus. Out of bounds (outside the landing zone set by the contest director) and Over 30 seconds late score zero. There is no launch height or motor restart.",
         "f5l": "F5L: the same fields as F3L, and Launch limiter invalid, which scores zero. The launch height is not recorded and does not change the score.",
         "outro": "For ALES and Thermal Duration, the entry b
 ```
@@ -851,7 +851,7 @@ Find:
 Replace with:
 
 ```text
-        "f3l": "F3L: Zeit in ganzen Sekunden (unter der Arbeitszeit) und Landung. Ein Flug über der maximalen Flugzeit verliert für jede Sekunde darüber zwei Punkte. Eine verspätete Landung behält die Flugpunkte und gibt keinen Landebonus. Außerhalb der Grenzen (außerhalb der vom Wettkampfleiter festgelegten Landezone) und Mehr als 30 Sekunden zu spät ergeben null Punkte. Es gibt weder Starthöhe noch Motorneustart.",
+        "f3l": "F3L: Zeit in ganzen Sekunden (unter der Arbeitszeit) und Landung. Ein Flug über der maximalen Flugzeit verliert für jede Sekunde darüber zwei Punkte. Bei einer verspäteten Landung und bei Kein Landebonus bleiben die Flugpunkte erhalten, und es gibt keinen Landebonus. Außerhalb der Grenzen (außerhalb der vom Wettkampfleiter festgelegten Landezone) und Mehr als 30 Sekunden zu spät ergeben null Punkte. Es gibt weder Starthöhe noch Motorneustart.",
         "f5l": "F5L: dieselben Felder wie F3L und zusätzlich Startbegrenzer ungültig, was null Punkte ergibt. Die Starthöhe wird nicht erfasst und ändert die Wertung nicht.",
         "outro": "Bei ALES und Thermikdauerflug schlägt der
 ```
@@ -927,7 +927,7 @@ Find:
 Replace with:
 
 ```text
-        "f3l": "F3L: tiempo en segundos enteros (por debajo del tiempo de trabajo) y aterrizaje. Un vuelo que pasa del tiempo máximo de vuelo pierde dos puntos por cada segundo de más. Un aterrizaje tardío conserva los puntos de vuelo y no da bonificación de aterrizaje. Fuera de límites (fuera de la zona de aterrizaje fijada por el director de la competición) y Más de 30 segundos tarde puntúan cero. No hay altura de lanzamiento ni reinicio del motor.",
+        "f3l": "F3L: tiempo en segundos enteros (por debajo del tiempo de trabajo) y aterrizaje. Un vuelo que pasa del tiempo máximo de vuelo pierde dos puntos por cada segundo de más. Un aterrizaje tardío y Sin bonificación de aterrizaje conservan los puntos de vuelo y no dan bonificación de aterrizaje. Fuera de límites (fuera de la zona de aterrizaje fijada por el director de la competición) y Más de 30 segundos tarde puntúan cero. No hay altura de lanzamiento ni reinicio del motor.",
         "f5l": "F5L: los mismos campos que F3L y, además, Limitador de lanzamiento no válido, que puntúa cero. La altura de lanzamiento no se registra y no cambia la puntuación.",
         "outro": "En ALES y Duración térmica, el panel de en
 ```
@@ -1003,7 +1003,7 @@ Find:
 Replace with:
 
 ```text
-        "f3l": "F3L : temps en secondes entières (sous le temps de travail) et atterrissage. Un vol au-delà du temps de vol maximal perd deux points par seconde de dépassement. Un atterrissage tardif garde les points de vol et ne donne aucun bonus d'atterrissage. Hors limites (hors de la zone d'atterrissage fixée par le directeur du concours) et Plus de 30 secondes de retard valent zéro. Il n'y a ni hauteur de lancement ni redémarrage du moteur.",
+        "f3l": "F3L : temps en secondes entières (sous le temps de travail) et atterrissage. Un vol au-delà du temps de vol maximal perd deux points par seconde de dépassement. Un atterrissage tardif et Pas de bonus d'atterrissage gardent les points de vol et ne donnent aucun bonus d'atterrissage. Hors limites (hors de la zone d'atterrissage fixée par le directeur du concours) et Plus de 30 secondes de retard valent zéro. Il n'y a ni hauteur de lancement ni redémarrage du moteur.",
         "f5l": "F5L : les mêmes champs que F3L, plus Limiteur de lancement non valide, qui vaut zéro. La hauteur de lancement n'est pas enregistrée et ne change pas le score.",
         "outro": "En ALES et Durée thermique, le panneau de
 ```
@@ -1079,7 +1079,7 @@ Find:
 Replace with:
 
 ```text
-        "f3l": "F3L: tempo in secondi interi (sotto il tempo di lavoro) e atterraggio. Un volo oltre il tempo di volo massimo perde due punti per ogni secondo in più. Un atterraggio in ritardo mantiene i punti di volo e non dà bonus di atterraggio. Fuori limiti (fuori dalla zona di atterraggio stabilita dal direttore di gara) e Oltre 30 secondi di ritardo valgono zero. Non ci sono altezza di lancio né riavvio del motore.",
+        "f3l": "F3L: tempo in secondi interi (sotto il tempo di lavoro) e atterraggio. Un volo oltre il tempo di volo massimo perde due punti per ogni secondo in più. Un atterraggio in ritardo e Nessun bonus di atterraggio mantengono i punti di volo e non danno bonus di atterraggio. Fuori limiti (fuori dalla zona di atterraggio stabilita dal direttore di gara) e Oltre 30 secondi di ritardo valgono zero. Non ci sono altezza di lancio né riavvio del motore.",
         "f5l": "F5L: gli stessi campi di F3L, più Limitatore di lancio non valido, che vale zero. L'altezza di lancio non viene registrata e non cambia il punteggio.",
         "outro": "In ALES e Durata termica, il pannello di i
 ```

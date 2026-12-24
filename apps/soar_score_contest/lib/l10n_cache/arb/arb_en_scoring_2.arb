@@ -264,5 +264,75 @@
       "fr": "Désactivé tant que « Limiteur de lancement non valide » est actif",
       "it": "Disattivato mentre «Limitatore di lancio non valido» è attivo"
     }
+  },
+  "scoreNoLandingBonus": "No landing bonus",
+  "@scoreNoLandingBonus": {
+    "description": "Toggle label of an F3L or F5L flight whose landing earns no bonus under the rules, for a reason other than distance. The flight time still counts.",
+    "x-translations": {
+      "de": "Kein Landebonus",
+      "es": "Sin bonificación de aterrizaje",
+      "fr": "Pas de bonus d'atterrissage",
+      "it": "Nessun bonus di atterraggio"
+    }
+  },
+  "scoreNoLandingBonusNote": "The rules give this landing no bonus. The flight time counts.",
+  "@scoreNoLandingBonusNote": {
+    "description": "Note under the No landing bonus toggle.",
+    "x-translations": {
+      "de": "Laut Regeln gibt es für diese Landung keinen Bonus. Die Flugzeit zählt.",
+      "es": "El reglamento no da bonificación a este aterrizaje. El tiempo de vuelo cuenta.",
+      "fr": "Le règlement n'accorde pas de bonus à cet atterrissage. Le temps de vol compte.",
+      "it": "Il regolamento non assegna un bonus a questo atterraggio. Il tempo di volo conta."
+    }
+  },
+  "scoreFlagNoLandingBonus": "No landing bonus",
+  "@scoreFlagNoLandingBonus": {
+    "description": "Status chip of an F3L or F5L flight whose landing earns no bonus under the rules.",
+    "x-translations": {
+      "de": "Kein Landebonus",
+      "es": "Sin bonificación de aterrizaje",
+      "fr": "Pas de bonus d'atterrissage",
+      "it": "Nessun bonus di atterraggio"
+    }
+  },
+  "scoreLandingNoBonus": "0 · no bonus",
+  "@scoreLandingNoBonus": {
+    "description": "Landing cell of a flight whose landing earns no bonus: 0 points.",
+    "x-translations": {
+      "de": "0 · kein Bonus",
+      "es": "0 · sin bonificación",
+      "fr": "0 · pas de bonus",
+      "it": "0 · nessun bonus"
+    }
+  },
+  "scoreLandingOffNoBonus": "No landing bonus: a landing is not entered",
+  "@scoreLandingOffNoBonus": {
+    "description": "Why the landing cannot be entered while No landing bonus is on.",
+    "x-translations": {
+      "de": "Kein Landebonus: Es wird keine Landung eingegeben",
+      "es": "Sin bonificación de aterrizaje: no se introduce ningún aterrizaje",
+      "fr": "Pas de bonus d'atterrissage : aucun atterrissage n'est saisi",
+      "it": "Nessun bonus di atterraggio: non si inserisce alcun atterraggio"
+    }
+  },
+  "scoreOffLateLanding": "Off while late landing is on",
+  "@scoreOffLateLanding": {
+    "description": "Why the No landing bonus toggle cannot be turned on while Late landing is on.",
+    "x-translations": {
+      "de": "Aus, solange „Späte Landung“ aktiv ist",
+      "es": "Desactivado mientras «Aterrizaje tardío» está activo",
+      "fr": "Désactivé tant que « Atterrissage tardif » est actif",
+      "it": "Disattivato mentre «Atterraggio tardivo» è attivo"
+    }
+  },
+  "scoreZeroWhyNoBonusNoTime": "No landing bonus scores 0 without a flight time. Enter the time, or confirm the zero.",
+  "@scoreZeroWhyNoBonusNoTime": {
+    "description": "Why a zero must be confirmed: No landing bonus is on and no flight time was entered.",
+    "x-translations": {
+      "de": "„Kein Landebonus“ ergibt ohne Flugzeit 0 Punkte. Gib die Zeit ein oder bestätige die Null.",
+      "es": "«Sin bonificación de aterrizaje» puntúa 0 sin un tiempo de vuelo. Introduce el tiempo o confirma el cero.",
+      "fr": "« Pas de bonus d'atterrissage » donne un score de 0 sans temps de vol. Saisissez le temps ou confirmez le zéro.",
+      "it": "«Nessun bonus di atterraggio» dà punteggio 0 senza un tempo di volo. Inserisci il tempo o conferma lo zero."
+    }
   }
 }

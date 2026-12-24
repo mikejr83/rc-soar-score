@@ -1122,6 +1122,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'A part came off, or the model was touched before it was measured. The flight time counts.';
 
   @override
+  String get groupNoBonusColumn => 'No bonus';
+
+  @override
   String get landingClearedNoBonus =>
       'No landing bonus is on, so landing is cleared.';
 

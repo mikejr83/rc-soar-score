@@ -1488,7 +1488,7 @@
   },
   "entryNoLandingBonusLabel": "No landing bonus",
   "@entryNoLandingBonusLabel": {
-    "description": "Switch on the score entry and review forms of F3L and F5L: the rules give the landing no bonus, so the score has no landing."
+    "description": "Switch on the score entry and review forms of F3L and F5L: the rules give the landing no bonus. Also read out for the tick in the group results."
   },
   "entryNoLandingBonusHintF3l": "The nose stuck in with the tail off the ground, a part came off, or the model was touched before it was measured. The flight time counts.",
   "@entryNoLandingBonusHintF3l": {
@@ -1497,6 +1497,10 @@
   "entryNoLandingBonusHintF5l": "A part came off, or the model was touched before it was measured. The flight time counts.",
   "@entryNoLandingBonusHintF5l": {
     "description": "Explanation under the no landing bonus switch of F5L, whose rules do not name a nose stuck in the ground."
+  },
+  "groupNoBonusColumn": "No bonus",
+  "@groupNoBonusColumn": {
+    "description": "Column of the F3L and F5L group results with a tick for a flight whose landing the rules gave no bonus. Very narrow; it may take two lines."
   },
   "landingClearedNoBonus": "No landing bonus is on, so landing is cleared.",
   "@landingClearedNoBonus": {

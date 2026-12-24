@@ -151,12 +151,22 @@ class GroupResultsPage extends StatelessWidget {
                     _heading('Time', GroupResultColumns.time, labelStyle),
                     _heading('Height', GroupResultColumns.height, labelStyle),
                     _heading('Landing', GroupResultColumns.landing, labelStyle),
+                    if (data.hasNoLandingBonus)
+                      _heading(
+                        AppLocalizations.of(context).groupNoBonusColumn,
+                        GroupResultColumns.noBonus,
+                        labelStyle,
+                      ),
                     _heading('Raw', GroupResultColumns.raw, labelStyle),
                     _heading('Score', GroupResultColumns.score, labelStyle),
                   ],
                 ),
                 const SizedBox(height: 6),
-                for (final row in data.rows) GroupResultTile(row: row),
+                for (final row in data.rows)
+                  GroupResultTile(
+                    row: row,
+                    noBonusColumn: data.hasNoLandingBonus,
+                  ),
               ],
             ),
           ),

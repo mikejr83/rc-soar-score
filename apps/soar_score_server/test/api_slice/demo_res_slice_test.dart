@@ -84,7 +84,7 @@ void _tests(SliceBackend backend) {
               in (score['raw_components']! as Map<String, Object?>).entries)
             if (value == true) key,
       };
-      expect(shown, {...zeros, 'late_landing'});
+      expect(shown, {...zeros, 'late_landing', 'no_landing_bonus'});
       final standings =
           (((answer.body['standings']! as Map)['rounds']! as List).first
                   as Map)['pilots']!

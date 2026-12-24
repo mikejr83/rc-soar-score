@@ -286,6 +286,15 @@ class ScoreEntryPanel extends StatelessWidget {
                   words.scoreLateLandingNote,
                   draft.setLateLanding,
                 ),
+              if (settings.noLandingBonusAvailable)
+                toggle(
+                  'nobonus',
+                  words.scoreNoLandingBonus,
+                  draft.noLandingBonus,
+                  draft.noLandingBonusOffReasonIn(words),
+                  words.scoreNoLandingBonusNote,
+                  draft.setNoLandingBonus,
+                ),
               if (settings.motorRestartAvailable && settings.restartsAllowed)
                 toggle(
                   'restart',
@@ -454,6 +463,10 @@ class ScoreEntryPanel extends StatelessWidget {
     final why =
         draft.lateLanding && !draft.zeroing && draft.timeText.trim().isEmpty
         ? words.scoreZeroWhyLateNoTime
+        : draft.noLandingBonus &&
+              !draft.zeroing &&
+              draft.timeText.trim().isEmpty
+        ? words.scoreZeroWhyNoBonusNoTime
         : draft.landing != null &&
               !draft.zeroing &&
               draft.timeText.trim().isEmpty

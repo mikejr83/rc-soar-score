@@ -46,6 +46,7 @@ const _f3l = [
   'time_flown',
   'landing',
   'late_landing',
+  'no_landing_bonus',
   'out_of_bounds',
   'overflight_gt_30s',
   'flight_penalty',
@@ -54,6 +55,7 @@ const _f5l = [
   'time_flown',
   'landing',
   'late_landing',
+  'no_landing_bonus',
   'out_of_bounds',
   'overflight_gt_30s',
   'limiter_invalid',
@@ -881,7 +883,10 @@ void main() {
           expect(find.text('5:55 · no landing bonus'), findsOneWidget);
           await tester.tap(find.text('Submit score'));
           await tester.pumpAndSettle();
-          expect(repository.sent.single.components, {'time_flown': 355});
+          expect(repository.sent.single.components, {
+            'time_flown': 355,
+            'no_landing_bonus': true,
+          });
           expect(_isOn(tester, _noBonus), isTrue);
         });
 
@@ -898,16 +903,19 @@ void main() {
           await tester.pumpAndSettle();
           await tester.tap(find.text('Send review request'));
           await tester.pumpAndSettle();
-          expect(repository.reviews.single.components, {'time_flown': 355});
+          expect(repository.reviews.single.components, {
+            'time_flown': 355,
+            'no_landing_bonus': true,
+          });
           expect(_isOn(tester, _noBonus), isTrue);
         });
 
-        testWidgets('$name: a score without a landing can have its time '
-            'reviewed ($table table)', (tester) async {
+        testWidgets('$name: a score without a landing bonus can have its '
+            'time reviewed ($table table)', (tester) async {
           final repository = _Repository.res(
             fields,
             landingTable: results,
-            stored: {'time_flown': 300},
+            stored: {'time_flown': 300, 'no_landing_bonus': true},
           );
           await _review(tester, repository);
           expect(_isOn(tester, _noBonus), isTrue);
@@ -916,19 +924,34 @@ void main() {
           await tester.pumpAndSettle();
           await tester.tap(find.text('Send review request'));
           await tester.pumpAndSettle();
-          expect(repository.reviews.single.components, {'time_flown': 355});
+          expect(repository.reviews.single.components, {
+            'time_flown': 355,
+            'no_landing_bonus': true,
+          });
         });
       }
 
-      testWidgets('$name: a stored score without a landing reads back', (
+      testWidgets('$name: a stored no landing bonus reads back', (
         tester,
       ) async {
         await _entry(
           tester,
-          _Repository.res(fields, stored: {'time_flown': 355}),
+          _Repository.res(
+            fields,
+            stored: {'time_flown': 355, 'no_landing_bonus': true},
+          ),
         );
         expect(_isOn(tester, _noBonus), isTrue);
         expect(find.text('5:55 · no landing bonus'), findsOneWidget);
+      });
+
+      testWidgets('$name: a stored score that only has no landing does not '
+          'turn the switch on', (tester) async {
+        await _entry(
+          tester,
+          _Repository.res(fields, stored: {'time_flown': 355}),
+        );
+        expect(_isOn(tester, _noBonus), isFalse);
       });
 
       testWidgets('$name: a landing, a late landing and a zero each replace '

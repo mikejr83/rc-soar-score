@@ -6542,6 +6542,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scoreFlagNoAltitude => 'No altitude';
 
   @override
+  String get scoreFlagNoLandingBonus => 'No landing bonus';
+
+  @override
   String get scoreFlagOutOfBounds => 'Out of bounds';
 
   @override
@@ -6683,6 +6686,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scoreLandingLate => '0 · late';
+
+  @override
+  String get scoreLandingNoBonus => '0 · no bonus';
+
+  @override
+  String get scoreLandingOffNoBonus =>
+      'No landing bonus: a landing is not entered';
 
   @override
   String scoreLandingSelected(String display, int points) {
@@ -7050,6 +7060,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scoreNoApiClient => 'No API client is available.';
 
   @override
+  String get scoreNoLandingBonus => 'No landing bonus';
+
+  @override
+  String get scoreNoLandingBonusNote =>
+      'The rules give this landing no bonus. The flight time counts.';
+
+  @override
   String get scoreNoLandingTable => 'No landing table';
 
   @override
@@ -7077,6 +7094,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String scoreNotCountedSemantic(String score) {
     return '$score, does not count for the round';
   }
+
+  @override
+  String get scoreOffLateLanding => 'Off while late landing is on';
 
   @override
   String get scoreOffLimiterInvalid => 'Off while launch limiter invalid is on';
@@ -7708,6 +7728,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scoreZeroWhyLateNoTime =>
       'Late landing scores 0 without a flight time. Enter the time, or confirm the zero.';
+
+  @override
+  String get scoreZeroWhyNoBonusNoTime =>
+      'No landing bonus scores 0 without a flight time. Enter the time, or confirm the zero.';
 
   @override
   String get scoresBecomeOfficialEndOfGroup => 'At end of flight group';

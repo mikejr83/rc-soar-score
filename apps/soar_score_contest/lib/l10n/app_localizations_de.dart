@@ -6624,6 +6624,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreFlagNoAltitude => 'Keine Höhe';
 
   @override
+  String get scoreFlagNoLandingBonus => 'Kein Landebonus';
+
+  @override
   String get scoreFlagOutOfBounds => 'Außerhalb der Grenzen';
 
   @override
@@ -6765,6 +6768,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scoreLandingLate => '0 · spät';
+
+  @override
+  String get scoreLandingNoBonus => '0 · kein Bonus';
+
+  @override
+  String get scoreLandingOffNoBonus =>
+      'Kein Landebonus: Es wird keine Landung eingegeben';
 
   @override
   String scoreLandingSelected(String display, int points) {
@@ -7137,6 +7147,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreNoApiClient => 'Kein API-Client verfügbar.';
 
   @override
+  String get scoreNoLandingBonus => 'Kein Landebonus';
+
+  @override
+  String get scoreNoLandingBonusNote =>
+      'Laut Regeln gibt es für diese Landung keinen Bonus. Die Flugzeit zählt.';
+
+  @override
   String get scoreNoLandingTable => 'Keine Landungstabelle';
 
   @override
@@ -7164,6 +7181,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String scoreNotCountedSemantic(String score) {
     return '$score, zählt nicht für die Runde';
   }
+
+  @override
+  String get scoreOffLateLanding => 'Aus, solange „Späte Landung“ aktiv ist';
 
   @override
   String get scoreOffLimiterInvalid =>
@@ -7803,6 +7823,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get scoreZeroWhyLateNoTime =>
       'Späte Landung ergibt ohne Flugzeit 0 Punkte. Gib die Zeit ein oder bestätige die Null.';
+
+  @override
+  String get scoreZeroWhyNoBonusNoTime =>
+      '„Kein Landebonus“ ergibt ohne Flugzeit 0 Punkte. Gib die Zeit ein oder bestätige die Null.';
 
   @override
   String get scoresBecomeOfficialEndOfGroup => 'Am Ende der Fluggruppe';

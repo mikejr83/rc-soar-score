@@ -6621,6 +6621,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scoreFlagNoAltitude => 'Pas d\'altitude';
 
   @override
+  String get scoreFlagNoLandingBonus => 'Pas de bonus d\'atterrissage';
+
+  @override
   String get scoreFlagOutOfBounds => 'Hors limites';
 
   @override
@@ -6762,6 +6765,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scoreLandingLate => '0 · tardif';
+
+  @override
+  String get scoreLandingNoBonus => '0 · pas de bonus';
+
+  @override
+  String get scoreLandingOffNoBonus =>
+      'Pas de bonus d\'atterrissage : aucun atterrissage n\'est saisi';
 
   @override
   String scoreLandingSelected(String display, int points) {
@@ -7138,6 +7148,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scoreNoApiClient => 'Aucun client API n\'est disponible.';
 
   @override
+  String get scoreNoLandingBonus => 'Pas de bonus d\'atterrissage';
+
+  @override
+  String get scoreNoLandingBonusNote =>
+      'Le règlement n\'accorde pas de bonus à cet atterrissage. Le temps de vol compte.';
+
+  @override
   String get scoreNoLandingTable => 'Aucun tableau d\'atterrissage';
 
   @override
@@ -7166,6 +7183,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String scoreNotCountedSemantic(String score) {
     return '$score, ne compte pas pour le tour';
   }
+
+  @override
+  String get scoreOffLateLanding =>
+      'Désactivé tant que « Atterrissage tardif » est actif';
 
   @override
   String get scoreOffLimiterInvalid =>
@@ -7805,6 +7826,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get scoreZeroWhyLateNoTime =>
       'Un atterrissage tardif obtient un score de 0 sans heure de vol. Saisissez l\'heure, ou confirmez le zéro.';
+
+  @override
+  String get scoreZeroWhyNoBonusNoTime =>
+      '« Pas de bonus d\'atterrissage » donne un score de 0 sans temps de vol. Saisissez le temps ou confirmez le zéro.';
 
   @override
   String get scoresBecomeOfficialEndOfGroup => 'À la fin du groupe de vols';

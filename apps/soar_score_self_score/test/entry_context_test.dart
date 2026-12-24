@@ -51,6 +51,7 @@ void main() {
         'time_flown',
         'landing',
         'late_landing',
+        'no_landing_bonus',
         'out_of_bounds',
         'overflight_gt_30s',
         'flight_penalty',
@@ -65,6 +66,7 @@ void main() {
       expect(f5lContext.formSupported, isTrue);
       expect(f5lContext.hasLimiterInvalid, isTrue);
       for (final context in [f3lContext, f5lContext]) {
+        expect(context.hasNoLandingBonus, isTrue);
         expect(context.hasLaunchHeight, isFalse);
         expect(context.hasMotorRestart, isFalse);
         expect(context.hasNoAltitude, isFalse);
@@ -76,6 +78,7 @@ void main() {
       final context = _context();
       expect(context.formSupported, isTrue);
       expect(context.hasLaunchHeight, isTrue);
+      expect(context.hasNoLandingBonus, isFalse);
       expect(context.hasNoAltitude, isTrue);
       expect(context.hasOverflight, isFalse);
       expect(context.usesLandingZone, isFalse);

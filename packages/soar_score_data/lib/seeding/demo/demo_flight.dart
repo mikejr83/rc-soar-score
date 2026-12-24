@@ -183,6 +183,11 @@ class DemoFlight {
       // A late landing keeps the flight points and drops the landing bonus;
       // the entry form leaves the landing unselected for it.
       (2, 1) => DemoFlight({'time_flown': maximum - 5, 'late_landing': true}),
+      // The rules took the landing bonus away; the flight points stay.
+      (2, 2) => DemoFlight({
+        'time_flown': maximum - 10,
+        'no_landing_bonus': true,
+      }),
       // A zero condition records no time or landing, as the entry form would.
       (3, 0) => DemoFlight({'out_of_bounds': true}),
       (3, 1) => DemoFlight({'overflight_gt_30s': true}),

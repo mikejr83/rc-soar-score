@@ -9,7 +9,7 @@ import 'time_entry.dart';
 abstract final class ScoreComponentsText {
   static final AppLocalizations _english = AppLocalizationsEn();
 
-  /// The F3L and F5L zero conditions are named in the language of [words],
+  /// The F3L and F5L statuses are named in the language of [words],
   /// English when it is left out.
   static String describe(
     Map<String, Object?> components, {
@@ -30,6 +30,7 @@ abstract final class ScoreComponentsText {
     }
     for (final (key, label) in [
       ('late_landing', 'Late landing'),
+      ('no_landing_bonus', texts.scoreNoLandingBonus),
       ('motor_restart', 'Motor restart'),
       ('out_of_bounds', 'Out of bounds'),
       ('no_altitude_recorded', 'No altitude recorded'),

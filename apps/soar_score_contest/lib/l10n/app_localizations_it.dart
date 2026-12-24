@@ -6601,6 +6601,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get scoreFlagNoAltitude => 'Nessuna altitudine';
 
   @override
+  String get scoreFlagNoLandingBonus => 'Nessun bonus di atterraggio';
+
+  @override
   String get scoreFlagOutOfBounds => 'Fuori dai limiti';
 
   @override
@@ -6742,6 +6745,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get scoreLandingLate => '0 · tardivo';
+
+  @override
+  String get scoreLandingNoBonus => '0 · nessun bonus';
+
+  @override
+  String get scoreLandingOffNoBonus =>
+      'Nessun bonus di atterraggio: non si inserisce alcun atterraggio';
 
   @override
   String scoreLandingSelected(String display, int points) {
@@ -7116,6 +7126,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get scoreNoApiClient => 'Nessun client API disponibile.';
 
   @override
+  String get scoreNoLandingBonus => 'Nessun bonus di atterraggio';
+
+  @override
+  String get scoreNoLandingBonusNote =>
+      'Il regolamento non assegna un bonus a questo atterraggio. Il tempo di volo conta.';
+
+  @override
   String get scoreNoLandingTable => 'Nessuna tabella di atterraggio';
 
   @override
@@ -7143,6 +7160,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String scoreNotCountedSemantic(String score) {
     return '$score, non conta per la manche';
   }
+
+  @override
+  String get scoreOffLateLanding =>
+      'Disattivato mentre «Atterraggio tardivo» è attivo';
 
   @override
   String get scoreOffLimiterInvalid =>
@@ -7781,6 +7802,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get scoreZeroWhyLateNoTime =>
       'L\'atterraggio in ritardo punteggio 0 senza un tempo di volo. Inserisci il tempo o conferma lo zero.';
+
+  @override
+  String get scoreZeroWhyNoBonusNoTime =>
+      '«Nessun bonus di atterraggio» dà punteggio 0 senza un tempo di volo. Inserisci il tempo o conferma lo zero.';
 
   @override
   String get scoresBecomeOfficialEndOfGroup => 'A fine gruppo di volo';

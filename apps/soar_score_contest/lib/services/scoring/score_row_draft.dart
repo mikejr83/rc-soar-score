@@ -48,6 +48,9 @@ class ScoreRowDraft extends ChangeNotifier {
   /// shows the points of [landing].
   String landingText = '';
   bool lateLanding = false;
+
+  /// The rules give the landing no bonus (F3L and F5L).
+  bool noLandingBonus = false;
   bool motorRestart = false;
   bool outOfBounds = false;
   bool noAltitude = false;
@@ -72,6 +75,7 @@ class ScoreRowDraft extends ChangeNotifier {
     landing = saved['landing'] as String?;
     landingText = '';
     lateLanding = saved['late_landing'] == true;
+    noLandingBonus = saved['no_landing_bonus'] == true;
     motorRestart = saved['motor_restart'] == true;
     outOfBounds = saved['out_of_bounds'] == true;
     noAltitude = saved['no_altitude_recorded'] == true;
@@ -93,6 +97,7 @@ class ScoreRowDraft extends ChangeNotifier {
     landing,
     landingText,
     lateLanding,
+    noLandingBonus,
     motorRestart,
     outOfBounds,
     noAltitude,
@@ -236,6 +241,7 @@ class ScoreRowDraft extends ChangeNotifier {
   String? landingOffReasonIn(AppLocalizations words) {
     if (zeroing) return measurementsOffReasonIn(words);
     if (lateLanding) return 'Late landing: the landing bonus is not given';
+    if (noLandingBonus) return words.scoreLandingOffNoBonus;
     return null;
   }
 
@@ -249,6 +255,12 @@ class ScoreRowDraft extends ChangeNotifier {
     if (limiterInvalid) return words.scoreOffLimiterInvalid;
     return null;
   }
+
+  /// Why "no landing bonus" is off, or null when it can be turned on. A late
+  /// landing has no bonus already.
+  String? noLandingBonusOffReasonIn(AppLocalizations words) =>
+      lateLandingOffReasonIn(words) ??
+      (lateLanding ? words.scoreOffLateLanding : null);
 
   /// Why "over 30 seconds late" is off, or null when it can be turned on. A
   /// late landing does not block it: choosing a zero condition clears it.
@@ -357,6 +369,16 @@ class ScoreRowDraft extends ChangeNotifier {
     if (on) {
       landing = null;
       landingText = '';
+      noLandingBonus = false;
+    }
+    _changed();
+  }
+
+  void setNoLandingBonus(bool on) {
+    noLandingBonus = on;
+    if (on) {
+      landing = null;
+      landingText = '';
     }
     _changed();
   }
@@ -408,6 +430,7 @@ class ScoreRowDraft extends ChangeNotifier {
     landing = null;
     landingText = '';
     lateLanding = false;
+    noLandingBonus = false;
   }
 
   // State.
@@ -418,18 +441,19 @@ class ScoreRowDraft extends ChangeNotifier {
       heightText.trim().isEmpty &&
       landing == null &&
       !lateLanding &&
+      !noLandingBonus &&
       !zeroing &&
       penaltyText.trim().isEmpty &&
       cumulativePenaltyText.trim().isEmpty;
 
   /// Whether saving would record a zero that the director must acknowledge:
-  /// nothing entered, a zeroing status, a Late landing or selected landing
-  /// points without a flight time. Every duration profile scores such a
-  /// flight zero before the landing counts.
+  /// nothing entered, a zeroing status, or a Late landing, No landing bonus or
+  /// selected landing points without a flight time. Every duration profile
+  /// scores such a flight zero before the landing counts.
   bool get needsZeroConfirmation =>
       isBlank ||
       zeroing ||
-      (lateLanding && timeText.trim().isEmpty) ||
+      ((lateLanding || noLandingBonus) && timeText.trim().isEmpty) ||
       (landing != null && timeText.trim().isEmpty);
 
   /// Whether time, height and landing hold something; a partly entered row.
@@ -464,8 +488,13 @@ class ScoreRowDraft extends ChangeNotifier {
       if (settings.hasLaunchHeight && metres != null) {
         out['launch_height'] = metres;
       }
-      if (landing != null && !lateLanding) out['landing'] = landing;
-      if (lateLanding) out['late_landing'] = true;
+      if (lateLanding) {
+        out['late_landing'] = true;
+      } else if (noLandingBonus) {
+        out['no_landing_bonus'] = true;
+      } else if (landing != null) {
+        out['landing'] = landing;
+      }
     }
     final points = penalty;
     if (points != null && points > 0) out['flight_penalty'] = points;
@@ -482,9 +511,10 @@ class ScoreRowDraft extends ChangeNotifier {
   bool get isDirty => !_same(components, _asEntered(_baseline));
 
   /// [saved] as this form would send it: a zeroing flight keeps no time,
-  /// height or landing, and a late landing keeps no landing, because the form
-  /// leaves those off. A score saved with both (seed data, an import) then
-  /// compares equal to the untouched form instead of showing as unsaved.
+  /// height or landing, and a late landing or one without a bonus keeps no
+  /// landing, because the form leaves those off. A score saved with both (seed
+  /// data, an import) then compares equal to the untouched form instead of
+  /// showing as unsaved.
   static Map<String, Object?> _asEntered(Map<String, Object?> saved) {
     const flags = [
       'no_altitude_recorded',
@@ -494,13 +524,20 @@ class ScoreRowDraft extends ChangeNotifier {
       'overflight_gt_30s',
       'limiter_invalid',
     ];
-    const measured = ['time_flown', 'launch_height', 'landing', 'late_landing'];
+    const measured = [
+      'time_flown',
+      'launch_height',
+      'landing',
+      'late_landing',
+      'no_landing_bonus',
+    ];
     final zeroFlag = flags.where((f) => saved[f] == true).firstOrNull;
     final out = Map.of(saved);
     if (zeroFlag != null) {
       out.removeWhere((k, _) => flags.contains(k) || measured.contains(k));
       out[zeroFlag] = true;
-    } else if (saved['late_landing'] == true) {
+    } else if (saved['late_landing'] == true ||
+        saved['no_landing_bonus'] == true) {
       out.remove('landing');
     }
     return out;
@@ -527,6 +564,7 @@ class ScoreRowDraft extends ChangeNotifier {
   bool get landingBad =>
       !zeroing &&
       !lateLanding &&
+      !noLandingBonus &&
       landingText.trim().isNotEmpty &&
       landing == null;
 
@@ -617,6 +655,7 @@ class _TypedFields {
       landing = d.landing,
       landingText = d.landingText,
       lateLanding = d.lateLanding,
+      noLandingBonus = d.noLandingBonus,
       motorRestart = d.motorRestart,
       outOfBounds = d.outOfBounds,
       noAltitude = d.noAltitude,
@@ -632,6 +671,7 @@ class _TypedFields {
   final String? landing;
   final String landingText;
   final bool lateLanding;
+  final bool noLandingBonus;
   final bool motorRestart;
   final bool outOfBounds;
   final bool noAltitude;
@@ -648,6 +688,7 @@ class _TypedFields {
     d.landing = landing;
     d.landingText = landingText;
     d.lateLanding = lateLanding;
+    d.noLandingBonus = noLandingBonus;
     d.motorRestart = motorRestart;
     d.outOfBounds = outOfBounds;
     d.noAltitude = noAltitude;

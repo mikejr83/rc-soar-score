@@ -36,7 +36,8 @@ class ResFlightResult extends Equatable implements DurationFlightResult {
   @override
   final double flightPoints;
 
-  /// The landing bonus awarded; zero after a late landing or a forced zero.
+  /// The landing bonus awarded; zero after a late landing, a landing marked as
+  /// earning no bonus, or a forced zero.
   @override
   final double landingBonus;
 

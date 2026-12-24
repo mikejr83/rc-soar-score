@@ -1892,7 +1892,7 @@ abstract class AppLocalizations {
   /// **'The time must be under the working time of {time}.'**
   String entryTimeNotUnderWorkingTime(String time);
 
-  /// Switch on the score entry and review forms of F3L and F5L: the rules give the landing no bonus, so the score has no landing.
+  /// Switch on the score entry and review forms of F3L and F5L: the rules give the landing no bonus. Also read out for the tick in the group results.
   ///
   /// In en, this message translates to:
   /// **'No landing bonus'**
@@ -1909,6 +1909,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A part came off, or the model was touched before it was measured. The flight time counts.'**
   String get entryNoLandingBonusHintF5l;
+
+  /// Column of the F3L and F5L group results with a tick for a flight whose landing the rules gave no bonus. Very narrow; it may take two lines.
+  ///
+  /// In en, this message translates to:
+  /// **'No bonus'**
+  String get groupNoBonusColumn;
 
   /// Why the landing field is disabled while the no landing bonus switch is on.
   ///

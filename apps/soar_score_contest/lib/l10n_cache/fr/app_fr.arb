@@ -14832,5 +14832,33 @@
   "competitionImportWarningDrops": "Les manches éliminées de cette compétition diffèrent de la règle FAI pour la classe. Le concours conserve le réglage de GliderScore.",
   "@competitionImportWarningDrops": {
     "description": "Note on an F3L or F5L competition whose dropped rounds are not those of the FAI rules."
+  },
+  "scoreNoLandingBonus": "Pas de bonus d'atterrissage",
+  "@scoreNoLandingBonus": {
+    "description": "Toggle label of an F3L or F5L flight whose landing earns no bonus under the rules, for a reason other than distance. The flight time still counts."
+  },
+  "scoreNoLandingBonusNote": "Le règlement n'accorde pas de bonus à cet atterrissage. Le temps de vol compte.",
+  "@scoreNoLandingBonusNote": {
+    "description": "Note under the No landing bonus toggle."
+  },
+  "scoreFlagNoLandingBonus": "Pas de bonus d'atterrissage",
+  "@scoreFlagNoLandingBonus": {
+    "description": "Status chip of an F3L or F5L flight whose landing earns no bonus under the rules."
+  },
+  "scoreLandingNoBonus": "0 · pas de bonus",
+  "@scoreLandingNoBonus": {
+    "description": "Landing cell of a flight whose landing earns no bonus: 0 points."
+  },
+  "scoreLandingOffNoBonus": "Pas de bonus d'atterrissage : aucun atterrissage n'est saisi",
+  "@scoreLandingOffNoBonus": {
+    "description": "Why the landing cannot be entered while No landing bonus is on."
+  },
+  "scoreOffLateLanding": "Désactivé tant que « Atterrissage tardif » est actif",
+  "@scoreOffLateLanding": {
+    "description": "Why the No landing bonus toggle cannot be turned on while Late landing is on."
+  },
+  "scoreZeroWhyNoBonusNoTime": "« Pas de bonus d'atterrissage » donne un score de 0 sans temps de vol. Saisissez le temps ou confirmez le zéro.",
+  "@scoreZeroWhyNoBonusNoTime": {
+    "description": "Why a zero must be confirmed: No landing bonus is on and no flight time was entered."
   }
 }
