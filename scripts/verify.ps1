@@ -38,8 +38,10 @@ Run-Step "gen-l10n is current" {
     } finally { Pop-Location }
 }
 
-# 4. Tests across every package (unit + widget tests via flutter test / dart test)
-Run-Step "test" { melos test -c 3}
+# 4. Tests across every package via the scenario runner (fast mode: unit +
+#    widget tests, timing report, PostgreSQL groups skip). See
+#    scripts/test_scenarios.dart --help for the scenarios and --pg modes.
+Run-Step "test" { & "$PSScriptRoot/test-scenarios.ps1" --jobs 3 }
 
 # 5. Build check for buildable targets (adjust package names to yours)
 Run-Step "build" { melos run build }

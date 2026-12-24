@@ -6,11 +6,30 @@ Run these commands from the repository root. **PowerShell + Bash** marks scripts
 
 ### [verify.ps1](./verify.ps1) — PowerShell
 
-Runs Melos bootstrap, a format check, static analysis, unit and widget tests, and the configured build tasks. Requires Melos and the repo's Flutter/Dart toolchain. Takes no options.
+Runs Melos bootstrap, a format check, static analysis, unit and widget tests (through the scenario runner, below), and the configured build tasks. Requires Melos and the repo's Flutter/Dart toolchain. Takes no options.
 
 ```powershell
 ./scripts/verify.ps1
 ```
+
+### [test-scenarios.ps1](./test-scenarios.ps1) / [test-scenarios.sh](./test-scenarios.sh) — PowerShell + Bash
+
+Runs the monorepo's Dart and Flutter tests through the scenarios defined in [test_scenarios.dart](./test_scenarios.dart): named scopes (everything, one project, the CI `packages` set, `server-ci`, `full`), PostgreSQL backend modes (`--pg off|sensitive|full|env`), a per-run timing report with the slowest files, a skip guard for PostgreSQL runs, best-effort stale-test-database cleanup, and file sharding. Thin wrappers: every argument goes to the Dart script. Requires `melos bootstrap`.
+
+```powershell
+./scripts/test-scenarios.ps1                  # everything, fast
+./scripts/test-scenarios.ps1 server           # one project
+./scripts/test-scenarios.ps1 server --pg sensitive
+./scripts/test-scenarios.ps1 list             # scenarios and registries
+```
+
+```bash
+bash scripts/test-scenarios.sh full           # both backends everywhere
+```
+
+- `--jobs N` runs N projects in parallel (default 2). `--shards N --shard I` (0-based) splits a project's test files. Everything after `--` is passed to the test runner, e.g. `-- -n "unit of work"`.
+- `--pg off` strips the `POSTGRES_*`/`DATABASE_URL` environment, so PostgreSQL test groups skip; `sensitive` and `full` require a configured server and fail the run when a PostgreSQL group skips ("a skip is not a pass"). The `data` scenario passes the environment through, so its suite is dual when a server is configured.
+- `--pg sensitive` runs the server's backend-sensitive slice files (registry in `test_scenarios.dart`); unclassified slice files produce a warning until they are classified. The reaper needs `psql` on PATH and skips with a warning without it.
 
 ### [draw-bench.ps1](./draw-bench.ps1) / [draw-bench.sh](./draw-bench.sh) — PowerShell + Bash
 
