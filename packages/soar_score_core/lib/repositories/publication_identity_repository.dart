@@ -49,9 +49,7 @@ abstract interface class PublicationIdentityRepository {
   /// A contest with several publications maps to the same row
   /// [findForContest] returns. An empty [contestIds] reads nothing and
   /// returns an empty map.
-  Future<Map<Id, PublicationIdentity>> findForContests(
-    Iterable<Id> contestIds,
-  );
+  Future<Map<Id, PublicationIdentity>> findForContests(Iterable<Id> contestIds);
 
   /// Every publication owned by [ownerPublicProfileId], oldest first.
   Future<List<PublicationIdentity>> listForOwner(Id ownerPublicProfileId);

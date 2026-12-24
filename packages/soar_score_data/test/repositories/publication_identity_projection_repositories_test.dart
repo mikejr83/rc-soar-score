@@ -85,41 +85,45 @@ void _tests(Backend backend) {
       expect(found, {identity.contestId!: identity, otherContest: other});
     });
 
-    test('has no entry for a contest without a publication or an unknown id',
-        () async {
-      final unpublishedContest = core.Id.create();
-      await inst.stores.of('Contest').upsertJson({
-        ...exampleRows('contest').single,
-        'id': unpublishedContest.value,
-        'name': 'Unpublished Contest',
-      });
+    test(
+      'has no entry for a contest without a publication or an unknown id',
+      () async {
+        final unpublishedContest = core.Id.create();
+        await inst.stores.of('Contest').upsertJson({
+          ...exampleRows('contest').single,
+          'id': unpublishedContest.value,
+          'name': 'Unpublished Contest',
+        });
 
-      final found = await repo.findForContests([
-        unpublishedContest,
-        core.Id.create(),
-      ]);
+        final found = await repo.findForContests([
+          unpublishedContest,
+          core.Id.create(),
+        ]);
 
-      expect(found, isEmpty);
-    });
+        expect(found, isEmpty);
+      },
+    );
 
     test('an empty contest list reads nothing', () async {
       expect(await repo.findForContests(const <core.Id>[]), isEmpty);
     });
 
-    test('picks the same row as findForContest when a contest has several',
-        () async {
-      final earlier = core.PublicationIdentity(
-        id: core.Id.parse('019c0000-0000-7000-8000-0000000000a0'),
-        contestId: identity.contestId,
-        verificationEmail: 'earlier@example.com',
-      );
-      await repo.save(earlier);
+    test(
+      'picks the same row as findForContest when a contest has several',
+      () async {
+        final earlier = core.PublicationIdentity(
+          id: core.Id.parse('019c0000-0000-7000-8000-0000000000a0'),
+          contestId: identity.contestId,
+          verificationEmail: 'earlier@example.com',
+        );
+        await repo.save(earlier);
 
-      expect(await repo.findForContest(identity.contestId!), earlier);
-      expect(await repo.findForContests([identity.contestId!]), {
-        identity.contestId!: earlier,
-      });
-    });
+        expect(await repo.findForContest(identity.contestId!), earlier);
+        expect(await repo.findForContests([identity.contestId!]), {
+          identity.contestId!: earlier,
+        });
+      },
+    );
 
     test('save bumps the revision and records no mutation', () async {
       final before = await inst.count('mutation_records');
