@@ -21,6 +21,7 @@ import '../../enums/sync_reason_code.dart';
 import '../../repositories/recorded_score.dart';
 import '../../repositories/sync_acceptor_store.dart';
 import '../../repositories/sync_scope_key.dart';
+import '../../time/contest_time_zones.dart';
 import '../review_supersession.dart';
 import '../scores_service.dart' show supersededByOfficialSelectionReason;
 import 'exchange_context.dart';
@@ -378,6 +379,25 @@ class MutationProcessor {
         SyncReasonCode.entityDeleted,
         'The ${m.entityType} was deleted.',
       );
+    }
+
+    // A synced contest carries the zone rule of a created one: its timezone
+    // must name a zone the service knows. A contest stored before zones were
+    // validated keeps its old zone while a change leaves it as it is, so such
+    // a contest never stops synchronizing, and a change to any other field of
+    // it is still accepted.
+    if (m.entityType == 'Contest' && !payload.isDelete) {
+      final zone = payload.entity['timezone'];
+      if ((zone is! String || !ContestTimeZones.isValid(zone)) &&
+          (stored == null || stored['timezone'] != zone)) {
+        return reject(
+          SyncReasonCode.invalidPayload,
+          zone is String
+              ? 'The timezone "$zone" is not a known IANA time zone.'
+              : 'The contest carries no timezone; send a known IANA time '
+                    'zone id such as "UTC".',
+        );
+      }
     }
 
     Map<String, Object?>? contest;
