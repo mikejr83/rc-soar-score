@@ -28,6 +28,11 @@ class _EmptyIdentities implements core.PublicationIdentityRepository {
   ) async => [];
 
   @override
+  Future<Map<core.Id, core.PublicationIdentity>> findForContests(
+    Iterable<core.Id> contestIds,
+  ) async => {};
+
+  @override
   Future<int> countPublicActive({
     DateTime? startsOnOrAfter,
     DateTime? endsOnOrAfter,
@@ -82,6 +87,18 @@ class _IdentitiesById implements core.PublicationIdentityRepository {
   @override
   Future<core.PublicationIdentity?> findById(core.Id id) async =>
       identities[id];
+
+  @override
+  Future<Map<core.Id, core.PublicationIdentity>> findForContests(
+    Iterable<core.Id> contestIds,
+  ) async {
+    final wanted = contestIds.toSet();
+    return {
+      for (final identity in identities.values)
+        if (identity.contestId != null && wanted.contains(identity.contestId))
+          identity.contestId!: identity,
+    };
+  }
 
   @override
   dynamic noSuchMethod(Invocation invocation) =>

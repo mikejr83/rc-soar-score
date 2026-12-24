@@ -43,6 +43,16 @@ abstract interface class PublicationIdentityRepository {
   /// contest's working data is deleted), so a deleted contest has none.
   Future<PublicationIdentity?> findForContest(Id contestId);
 
+  /// The publication of each contest in [contestIds], keyed by contest id;
+  /// a contest with no publication has no entry.
+  ///
+  /// A contest with several publications maps to the same row
+  /// [findForContest] returns. An empty [contestIds] reads nothing and
+  /// returns an empty map.
+  Future<Map<Id, PublicationIdentity>> findForContests(
+    Iterable<Id> contestIds,
+  );
+
   /// Every publication owned by [ownerPublicProfileId], oldest first.
   Future<List<PublicationIdentity>> listForOwner(Id ownerPublicProfileId);
 
