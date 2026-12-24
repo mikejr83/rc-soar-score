@@ -41,6 +41,10 @@ class GroupResults {
   /// True when the group is headed with its re-flight number.
   bool get isReFlightGroup => reFlightNumber != null && sourceGroup != null;
 
+  /// Whether a flight here has a landing the rules gave no bonus (F3L, F5L),
+  /// so the table shows the column for it.
+  bool get hasNoLandingBonus => rows.any((row) => row.noLandingBonus);
+
   /// True when a round score in the group is an indicator's.
   bool get hasIndicators => rows.any((row) => row.indicator != null);
 

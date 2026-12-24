@@ -178,6 +178,19 @@ The entries of each table have the same keys, labels, points and order as the ma
     "created_at": "2026-12-22T00:00:00Z"
   },
   {
+    "id": "019a3c50-8f2a-7b1c-9d4e-6f5a3b2c1a17",
+    "discipline_profile_id": "019a3c50-8f2a-7b1c-9d4e-6f5a3b2c1a01",
+    "field_key": "no_landing_bonus",
+    "field_type": "bool",
+    "name": "No Landing Bonus",
+    "description": "The rules give the landing no bonus: a stuck nose, a lost part, or the model touched before measuring",
+    "required": false,
+    "default_value": false,
+    "display_order": 4,
+    "is_zero_reason": false,
+    "created_at": "2026-12-22T00:00:00Z"
+  },
+  {
     "id": "019a3c50-8f2a-7b1c-9d4e-6f5a3b2c1a0a",
     "discipline_profile_id": "019a3c50-8f2a-7b1c-9d4e-6f5a3b2c1a01",
     "field_key": "out_of_bounds",
@@ -186,7 +199,7 @@ The entries of each table have the same keys, labels, points and order as the ma
     "description": "The model came to rest outside the landing zone set by the contest director",
     "required": false,
     "default_value": false,
-    "display_order": 4,
+    "display_order": 5,
     "is_zero_reason": true,
     "zero_reason_code": "out_of_bounds",
     "created_at": "2026-12-22T00:00:00Z"
@@ -200,7 +213,7 @@ The entries of each table have the same keys, labels, points and order as the ma
     "description": "The model landed more than 30 seconds after the working time ended",
     "required": false,
     "default_value": false,
-    "display_order": 5,
+    "display_order": 6,
     "is_zero_reason": true,
     "zero_reason_code": "overflight_gt_30s",
     "created_at": "2026-12-22T00:00:00Z"
@@ -217,7 +230,7 @@ The entries of each table have the same keys, labels, points and order as the ma
     "validation": {
       "gte": 0
     },
-    "display_order": 6,
+    "display_order": 7,
     "is_zero_reason": false,
     "created_at": "2026-12-22T00:00:00Z"
   },
@@ -232,7 +245,7 @@ The entries of each table have the same keys, labels, points and order as the ma
     "validation": {
       "gte": 0
     },
-    "display_order": 7,
+    "display_order": 8,
     "is_zero_reason": false,
     "created_at": "2026-12-22T00:00:00Z"
   }
@@ -261,6 +274,21 @@ The entries of each table have the same keys, labels, points and order as the ma
     "description": "A late landing cannot be combined with a zero condition",
     "message": "Late Landing cannot be combined with a zero condition",
     "display_order": 2,
+    "created_at": "2026-12-22T00:00:00Z"
+  },
+  {
+    "id": "019a3c50-8f2a-7b1c-9d4e-6f5a3b2c1a18",
+    "discipline_profile_id": "019a3c50-8f2a-7b1c-9d4e-6f5a3b2c1a01",
+    "field_keys": [
+      "no_landing_bonus",
+      "late_landing",
+      "out_of_bounds",
+      "overflight_gt_30s"
+    ],
+    "constraint_type": "mutually_exclusive",
+    "description": "No landing bonus cannot be combined with a late landing or a zero condition",
+    "message": "No Landing Bonus cannot be combined with a late landing or a zero condition",
+    "display_order": 3,
     "created_at": "2026-12-22T00:00:00Z"
   }
 ]
@@ -313,11 +341,12 @@ The entries of each table have the same keys, labels, points and order as the ma
     "discipline_profile_id": "019a3c50-8f2a-7b1c-9d4e-6f5a3b2c1a01",
     "formula_key": "raw_score",
     "formula_type": "intermediate",
-    "description": "Flight score + landing bonus (if not late) - entered flight penalty, never below zero",
-    "formula_text": "max(0, flight_score + (late_landing ? 0 : landing_bonus) - flight_penalty)",
+    "description": "Flight score + landing bonus (if not late or lost) - entered flight penalty, never below zero",
+    "formula_text": "max(0, flight_score + (late_landing || no_landing_bonus ? 0 : landing_bonus) - flight_penalty)",
     "inputs": {
       "flight_score": "calc:flight_score",
       "late_landing": "score:late_landing",
+      "no_landing_bonus": "score:no_landing_bonus",
       "landing_bonus": "lookup:landing_table(landing)",
       "flight_penalty": "score:flight_penalty"
     },
@@ -367,7 +396,12 @@ The entries of each table have the same keys, labels, points and order as the ma
     "display_name": "Out of Bounds",
     "description": "The model came to rest outside the landing zone set by the contest director.",
     "auto_score_zero": true,
-    "affects_other_fields": ["time_flown", "landing", "late_landing"],
+    "affects_other_fields": [
+      "time_flown",
+      "landing",
+      "late_landing",
+      "no_landing_bonus"
+    ],
     "display_order": 1,
     "created_at": "2026-12-22T00:00:00Z"
   },
@@ -383,7 +417,12 @@ The entries of each table have the same keys, labels, points and order as the ma
     "display_name": "Over 30 Seconds Late",
     "description": "The model landed more than 30 seconds after the working time ended.",
     "auto_score_zero": true,
-    "affects_other_fields": ["time_flown", "landing", "late_landing"],
+    "affects_other_fields": [
+      "time_flown",
+      "landing",
+      "late_landing",
+      "no_landing_bonus"
+    ],
     "display_order": 2,
     "created_at": "2026-12-22T00:00:00Z"
   },
@@ -399,8 +438,24 @@ The entries of each table have the same keys, labels, points and order as the ma
     "display_name": "Late landing",
     "description": "Flight points are kept and the landing bonus is lost.",
     "auto_score_zero": false,
-    "affects_other_fields": ["landing"],
+    "affects_other_fields": ["landing", "no_landing_bonus"],
     "display_order": 3,
+    "created_at": "2026-12-22T00:00:00Z"
+  },
+  {
+    "id": "019a3c50-8f2a-7b1c-9d4e-6f5a3b2c1a19",
+    "discipline_profile_id": "019a3c50-8f2a-7b1c-9d4e-6f5a3b2c1a01",
+    "rule_key": "no_landing_bonus",
+    "rule_type": "interaction",
+    "condition": "no_landing_bonus == true",
+    "effect": "landing_bonus = 0",
+    "applies_to": ["no_landing_bonus"],
+    "depends_on": [],
+    "display_name": "No landing bonus",
+    "description": "Flight points are kept and the landing bonus is lost.",
+    "auto_score_zero": false,
+    "affects_other_fields": ["landing"],
+    "display_order": 4,
     "created_at": "2026-12-22T00:00:00Z"
   }
 ]

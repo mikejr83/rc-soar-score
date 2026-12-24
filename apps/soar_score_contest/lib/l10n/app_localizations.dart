@@ -9628,6 +9628,12 @@ abstract class AppLocalizations {
   /// **'No altitude'**
   String get scoreFlagNoAltitude;
 
+  /// Status chip of an F3L or F5L flight whose landing earns no bonus under the rules.
+  ///
+  /// In en, this message translates to:
+  /// **'No landing bonus'**
+  String get scoreFlagNoLandingBonus;
+
   /// Status chip of an out-of-bounds flight.
   ///
   /// In en, this message translates to:
@@ -9867,6 +9873,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'0 · late'**
   String get scoreLandingLate;
+
+  /// Landing cell of a flight whose landing earns no bonus: 0 points.
+  ///
+  /// In en, this message translates to:
+  /// **'0 · no bonus'**
+  String get scoreLandingNoBonus;
+
+  /// Why the landing cannot be entered while No landing bonus is on.
+  ///
+  /// In en, this message translates to:
+  /// **'No landing bonus: a landing is not entered'**
+  String get scoreLandingOffNoBonus;
 
   /// Caption of a focused landing field whose band is chosen.
   ///
@@ -10294,6 +10312,18 @@ abstract class AppLocalizations {
   /// **'No API client is available.'**
   String get scoreNoApiClient;
 
+  /// Toggle label of an F3L or F5L flight whose landing earns no bonus under the rules, for a reason other than distance. The flight time still counts.
+  ///
+  /// In en, this message translates to:
+  /// **'No landing bonus'**
+  String get scoreNoLandingBonus;
+
+  /// Note under the No landing bonus toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'The rules give this landing no bonus. The flight time counts.'**
+  String get scoreNoLandingBonusNote;
+
   /// Caption of the landing field when the contest has no landing table.
   ///
   /// In en, this message translates to:
@@ -10341,6 +10371,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{score}, does not count for the round'**
   String scoreNotCountedSemantic(String score);
+
+  /// Why the No landing bonus toggle cannot be turned on while Late landing is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Off while late landing is on'**
+  String get scoreOffLateLanding;
 
   /// Why another toggle cannot be turned on while Launch limiter invalid is on.
   ///
@@ -11271,6 +11307,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Late landing scores 0 without a flight time. Enter the time, or confirm the zero.'**
   String get scoreZeroWhyLateNoTime;
+
+  /// Why a zero must be confirmed: No landing bonus is on and no flight time was entered.
+  ///
+  /// In en, this message translates to:
+  /// **'No landing bonus scores 0 without a flight time. Enter the time, or confirm the zero.'**
+  String get scoreZeroWhyNoBonusNoTime;
 
   /// Option of the Scores become official setting: the contest accepts a flight group's submitted scores once every required score of the group is submitted.
   ///

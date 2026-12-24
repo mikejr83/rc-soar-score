@@ -73,6 +73,7 @@ class _ReviewFormState extends State<ReviewForm> {
   bool _outOfBounds = false;
   bool _noAltitude = false;
   bool _overflight = false;
+  bool _noLandingBonus = false;
   bool _over30Late = false;
   bool _limiterInvalid = false;
 
@@ -151,6 +152,7 @@ class _ReviewFormState extends State<ReviewForm> {
     _loadedSeconds = seconds;
     _height.text = values.height == null ? '' : '${values.height}';
     _penalty.text = '${values.penalty}';
+    _noLandingBonus = values.noLandingBonus;
     _lateLanding = values.lateLanding;
     _motorRestart = values.motorRestart && widget.data.hasMotorRestart;
     _outOfBounds = values.outOfBounds;
@@ -235,6 +237,7 @@ class _ReviewFormState extends State<ReviewForm> {
     overflight: _overflight,
     over30Late: _over30Late,
     limiterInvalid: _limiterInvalid,
+    noLandingBonus: _noLandingBonus,
     penalty: _penaltyValue ?? 0,
   );
 
@@ -256,7 +259,7 @@ class _ReviewFormState extends State<ReviewForm> {
     if (_zeroed) return true;
     if (!_timeInput.isValid || !_underWorkingTime) return false;
     if (widget.data.hasLaunchHeight && (_heightValue ?? 0) <= 0) return false;
-    return _lateLanding || _landing != null;
+    return _lateLanding || _noLandingBonus || _landing != null;
   }
 
   bool get _canSend =>
@@ -318,6 +321,7 @@ class _ReviewFormState extends State<ReviewForm> {
         _time.clear();
         _height.clear();
         _landing = null;
+        _noLandingBonus = false;
         _lateLanding = false;
       }
     });
@@ -661,10 +665,27 @@ class _ReviewFormState extends State<ReviewForm> {
               ? 'The flight scores zero, so landing is not scored.'
               : _lateLanding
               ? 'Late landing is on, so landing is cleared.'
+              : _noLandingBonus
+              ? l10n.landingClearedNoBonus
               : null,
           onChanged: (value) => _update(() => _landing = value),
         ),
         const SizedBox(height: 18),
+        if (widget.data.hasNoLandingBonus)
+          EntryToggleRow(
+            label: l10n.entryNoLandingBonusLabel,
+            hint: widget.data.hasLimiterInvalid
+                ? l10n.entryNoLandingBonusHintF5l
+                : l10n.entryNoLandingBonusHintF3l,
+            changed: changed((a, b) => a.noLandingBonus != b.noLandingBonus),
+            value: _noLandingBonus,
+            onChanged: editable && !_zeroed && !_lateLanding
+                ? (value) => _update(() {
+                    _noLandingBonus = value;
+                    if (value) _landing = null;
+                  })
+                : null,
+          ),
         if (widget.data.hasLateLanding)
           EntryToggleRow(
             label: 'Late landing',
@@ -676,7 +697,10 @@ class _ReviewFormState extends State<ReviewForm> {
             onChanged: editable && !_zeroed
                 ? (value) => _update(() {
                     _lateLanding = value;
-                    if (value) _landing = null;
+                    if (value) {
+                      _landing = null;
+                      _noLandingBonus = false;
+                    }
                   })
                 : null,
           ),

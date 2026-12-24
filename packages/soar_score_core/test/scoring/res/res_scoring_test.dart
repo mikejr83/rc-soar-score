@@ -77,6 +77,19 @@ void main() {
         expect(flight.rawScore, 600);
       });
 
+      test('no landing bonus keeps the flight points and loses the bonus', () {
+        final flight = profile.calculate({
+          'time_flown': 300,
+          'no_landing_bonus': true,
+        }, landingBonus: 100);
+
+        expect(flight.outcome, FlightOutcome.scored);
+        expect(flight.lateLanding, isFalse);
+        expect(flight.flightPoints, 600);
+        expect(flight.landingBonus, 0);
+        expect(flight.rawScore, 600);
+      });
+
       test('each zero condition is a forced zero with its reason', () {
         for (final condition in profile.zeroConditions) {
           final flight = profile.calculate({

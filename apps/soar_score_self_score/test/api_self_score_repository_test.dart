@@ -605,7 +605,7 @@ void main() {
     // The fixture carries every field the server sends for F5J, so a renamed
     // key makes the form refuse the flight.
     // F5J asks for every known field except the over-flight status, which
-    // only ALES and Thermal Duration have, and the two of F3L and F5L.
+    // only ALES and Thermal Duration have, and those of F3L and F5L.
     expect(
       entry.fieldKeys,
       containsAll(
@@ -613,6 +613,7 @@ void main() {
           'overflight_gt_one_min',
           'overflight_gt_30s',
           'limiter_invalid',
+          'no_landing_bonus',
         }),
       ),
     );

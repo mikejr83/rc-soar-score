@@ -27,7 +27,13 @@ function render(discipline: "F3L" | "F5L"): string {
   );
 }
 
-const text = (html: string) => html.replace(/<[^>]+>/g, "").trim();
+/** The text between the tags: every second piece of the markup split at its angle brackets. */
+const text = (html: string) =>
+  html
+    .split(/[<>]/)
+    .filter((_, i) => i % 2 === 0)
+    .join("")
+    .trim();
 const headings = (html: string) => [...html.matchAll(/<th [^>]*>(.*?)<\/th>/g)].map((m) => text(m[1]));
 
 /** The cells of the row of [name], by column heading. */
@@ -46,6 +52,7 @@ describe("the flight groups of F3L and F5L", () => {
       "Time",
       "Landing",
       "Late Landing",
+      "No Landing Bonus",
       "Out of Bounds",
       "Over 30 Seconds Late",
       "Points",
@@ -74,6 +81,17 @@ describe("the flight groups of F3L and F5L", () => {
     expect(adams.Landing).toBe("0");
     expect(adams.Points).toBe("600");
     expect(adams["Late Landing"]).toBe("✓Late Landing: yes");
+  });
+
+  test("no landing bonus has its own column and scores no landing", () => {
+    for (const html of [render("F3L"), render("F5L")]) {
+      const cooper = row(html, "Cooper");
+      expect(cooper.Landing).toBe("0");
+      expect(cooper.Points).toBe("590");
+      expect(cooper["No Landing Bonus"]).toBe("✓No Landing Bonus: yes");
+      expect(cooper["Late Landing"]).toBe("-");
+      expect(row(html, "Adams")["No Landing Bonus"]).toBe("-");
+    }
   });
 
   test("each zero condition reads as words", () => {

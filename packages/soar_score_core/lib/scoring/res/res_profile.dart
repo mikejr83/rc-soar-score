@@ -49,14 +49,24 @@ abstract class ResProfile extends DurationScoringProfile {
       id: 'landing',
       label: 'Landing',
       type: ScoreFieldType.landing,
-      dependsOn: ['late_landing'],
+      dependsOn: ['late_landing', 'no_landing_bonus'],
     ),
     ScoringFieldDefinition(
       id: 'late_landing',
       label: 'Late Landing',
       type: ScoreFieldType.bool,
       kind: ScoreFieldKind.statusFlag,
-      dependsOn: [for (final zero in zeroConditions) zero.code],
+      dependsOn: [
+        'no_landing_bonus',
+        for (final zero in zeroConditions) zero.code,
+      ],
+    ),
+    ScoringFieldDefinition(
+      id: 'no_landing_bonus',
+      label: 'No Landing Bonus',
+      type: ScoreFieldType.bool,
+      kind: ScoreFieldKind.statusFlag,
+      dependsOn: ['late_landing', for (final zero in zeroConditions) zero.code],
     ),
     for (final condition in zeroConditions)
       ScoringFieldDefinition(
@@ -66,6 +76,7 @@ abstract class ResProfile extends DurationScoringProfile {
         kind: ScoreFieldKind.statusFlag,
         dependsOn: [
           'late_landing',
+          'no_landing_bonus',
           for (final other in zeroConditions)
             if (other != condition) other.code,
         ],
@@ -96,7 +107,8 @@ abstract class ResProfile extends DurationScoringProfile {
   ];
 
   /// The zero conditions are mutually exclusive, and none of them can be
-  /// combined with a late landing.
+  /// combined with a late landing or a landing without a bonus. A landing is
+  /// late or has no bonus, not both.
   @override
   List<ScoringIssue> validateCombination(Map<String, Object?> components) {
     final zeros = _selectedZeros(components);
@@ -110,6 +122,14 @@ abstract class ResProfile extends DurationScoringProfile {
         const ScoringIssue(
           code: 'exclusive_status',
           message: 'Late landing cannot be combined with a zero condition.',
+        ),
+      if (components['no_landing_bonus'] == true &&
+          (zeros.isNotEmpty || components['late_landing'] == true))
+        const ScoringIssue(
+          code: 'exclusive_status',
+          message:
+              'No landing bonus cannot be combined with a late landing or a '
+              'zero condition.',
         ),
     ];
   }
@@ -131,10 +151,10 @@ abstract class ResProfile extends DurationScoringProfile {
   ///
   /// A zero condition is a forced zero with the reason kept: time and landing
   /// are ignored. A time over the target loses the excess and is never a zero
-  /// condition by itself, however long it is. A late landing keeps the flight
-  /// points and loses the landing bonus. A blank score is an ordinary zero
-  /// with no reason. Anything invalid throws [ScoringValidationError] and
-  /// nothing is repaired.
+  /// condition by itself, however long it is. A late landing, or one marked as
+  /// earning no bonus, keeps the flight points and loses the landing bonus. A
+  /// blank score is an ordinary zero with no reason. Anything invalid throws
+  /// [ScoringValidationError] and nothing is repaired.
   @override
   ResFlightResult calculate(
     Map<String, Object?> components, {
@@ -176,11 +196,12 @@ abstract class ResProfile extends DurationScoringProfile {
     }
 
     final late = components['late_landing'] == true;
+    final noBonus = late || components['no_landing_bonus'] == true;
     return ResFlightResult(
       outcome: FlightOutcome.scored,
       lateLanding: late,
       flightPoints: options.targetTime.flightPoints(time),
-      landingBonus: late ? 0 : landingBonus,
+      landingBonus: noBonus ? 0 : landingBonus,
       overflightSeconds: options.targetTime.overflightSeconds(time),
       flightPenalty: flightPenalty,
     );

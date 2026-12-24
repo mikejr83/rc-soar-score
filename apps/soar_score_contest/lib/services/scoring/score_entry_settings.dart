@@ -107,6 +107,10 @@ class ScoreEntrySettings extends Equatable {
   /// concept.
   bool get lateLandingAvailable => _hasField('late_landing');
 
+  /// Whether the form offers "no landing bonus", a landing the rules give no
+  /// bonus for a reason other than distance (F3L and F5L).
+  bool get noLandingBonusAvailable => _hasField('no_landing_bonus');
+
   /// The fixed points a late landing deducts under this discipline: F3J
   /// takes 30; an F5J late landing costs the landing bonus only, and ALES
   /// and Thermal have no late-landing concept, so they deduct nothing.

@@ -582,6 +582,7 @@ void main() {
         s.hasLaunchHeight,
         s.capsWorkingTime,
         s.lateLandingAvailable,
+        s.noLandingBonusAvailable,
         s.motorRestartAvailable,
         s.overflightAvailable,
         s.overThirtyAvailable,
@@ -592,12 +593,22 @@ void main() {
 
     const t = true;
     const f = false;
-    expect(offered(DisciplineType.f5j), [t, t, t, t, f, f, f, f]);
-    expect(offered(DisciplineType.f3j), [f, t, t, f, f, f, f, f]);
-    expect(offered(DisciplineType.ales), [f, f, f, t, t, f, f, f]);
-    expect(offered(DisciplineType.thermalDuration), [f, f, f, f, t, f, f, f]);
-    expect(offered(DisciplineType.f3l), [f, t, t, f, f, t, f, t]);
-    expect(offered(DisciplineType.f5l), [f, t, t, f, f, t, t, t]);
+    expect(offered(DisciplineType.f5j), [t, t, t, f, t, f, f, f, f]);
+    expect(offered(DisciplineType.f3j), [f, t, t, f, f, f, f, f, f]);
+    expect(offered(DisciplineType.ales), [f, f, f, f, t, t, f, f, f]);
+    expect(offered(DisciplineType.thermalDuration), [
+      f,
+      f,
+      f,
+      f,
+      f,
+      t,
+      f,
+      f,
+      f,
+    ]);
+    expect(offered(DisciplineType.f3l), [f, t, t, t, f, f, t, f, t]);
+    expect(offered(DisciplineType.f5l), [f, t, t, t, f, f, t, t, t]);
   });
 
   for (final type in [DisciplineType.f3l, DisciplineType.f5l]) {
@@ -640,6 +651,54 @@ void main() {
           ..setLateLanding(true);
         expect(d.components, {'time_flown': 300, 'late_landing': true});
         expect(d.needsZeroConfirmation, isFalse);
+      });
+
+      test('no landing bonus keeps the time and clears the landing', () {
+        final d = _res(type)
+          ..setTime('555')
+          ..setLanding('points_96')
+          ..setNoLandingBonus(true);
+        const stored = {'time_flown': 355, 'no_landing_bonus': true};
+        expect(d.landing, isNull);
+        expect(d.landingOffReason, _en.scoreLandingOffNoBonus);
+        expect(d.components, stored);
+        expect(d.needsZeroConfirmation, isFalse);
+
+        // It reads back, survives a rebase and can be corrected.
+        final saved = _res(type, stored);
+        expect(saved.noLandingBonus, isTrue);
+        expect(saved.isDirty, isFalse);
+        d.rebase({'time_flown': 300});
+        expect(d.components, stored);
+        saved
+          ..setNoLandingBonus(false)
+          ..setLanding('points_96');
+        expect(saved.components, {'time_flown': 355, 'landing': 'points_96'});
+      });
+
+      test('no landing bonus without a time needs a confirmed zero', () {
+        final d = _res(type)..setNoLandingBonus(true);
+        expect(d.isBlank, isFalse);
+        expect(d.needsZeroConfirmation, isTrue);
+      });
+
+      test('a late landing or a zero condition replaces no landing bonus', () {
+        final late = _res(type)
+          ..setTime('555')
+          ..setNoLandingBonus(true)
+          ..setLateLanding(true);
+        expect(late.components, {'time_flown': 355, 'late_landing': true});
+        expect(late.noLandingBonusOffReasonIn(_en), _en.scoreOffLateLanding);
+        for (final MapEntry(key: flag, value: set) in zeros.entries) {
+          final d = _res(type)..setNoLandingBonus(true);
+          set(d, true);
+          expect(d.components, {flag: true});
+          expect(
+            d.noLandingBonusOffReasonIn(_en),
+            startsWith('Off while '),
+            reason: flag,
+          );
+        }
       });
 
       for (final MapEntry(key: flag, value: set) in zeros.entries) {

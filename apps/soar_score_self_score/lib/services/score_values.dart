@@ -16,6 +16,7 @@ class ScoreValues {
     this.overflight = false,
     this.over30Late = false,
     this.limiterInvalid = false,
+    this.noLandingBonus = false,
     this.penalty = 0,
   });
 
@@ -36,6 +37,7 @@ class ScoreValues {
       overflight: components['overflight_gt_one_min'] == true,
       over30Late: components['overflight_gt_30s'] == true,
       limiterInvalid: components['limiter_invalid'] == true,
+      noLandingBonus: components['no_landing_bonus'] == true,
       penalty: penalty is num ? penalty.round() : 0,
     );
   }
@@ -50,6 +52,9 @@ class ScoreValues {
   final bool overflight;
   final bool over30Late;
   final bool limiterInvalid;
+
+  /// The rules give the landing no bonus (F3L and F5L).
+  final bool noLandingBonus;
   final int penalty;
 
   /// The component map the API takes, with the zeroing rules applied.
@@ -64,6 +69,7 @@ class ScoreValues {
     overflight: overflight,
     over30Late: over30Late,
     limiterInvalid: limiterInvalid,
+    noLandingBonus: noLandingBonus,
     penalty: penalty,
   );
 
@@ -80,6 +86,7 @@ class ScoreValues {
       other.overflight == overflight &&
       other.over30Late == over30Late &&
       other.limiterInvalid == limiterInvalid &&
+      other.noLandingBonus == noLandingBonus &&
       other.penalty == penalty;
 
   @override
@@ -94,6 +101,7 @@ class ScoreValues {
     overflight,
     over30Late,
     limiterInvalid,
+    noLandingBonus,
     penalty,
   );
 }

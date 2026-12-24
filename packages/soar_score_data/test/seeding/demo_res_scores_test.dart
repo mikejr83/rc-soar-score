@@ -88,8 +88,10 @@ void _tests(Backend backend) {
         }
         final flown = components['time_flown']! as int;
         final counted = flown <= maximum ? flown : 2 * maximum - flown;
-        final late = components['late_landing'] == true;
-        final landing = late
+        final noBonus =
+            components['late_landing'] == true ||
+            components['no_landing_bonus'] == true;
+        final landing = noBonus
             ? 0
             : int.parse((components['landing']! as String).split('_').last);
         final penalty = components['flight_penalty'] as int? ?? 0;
@@ -110,6 +112,10 @@ void _tests(Backend backend) {
       final late = only((c) => c['late_landing'] == true);
       expect(late.result.rawPoints, 2 * (maximum - 5));
       expect(late.result.landingPoints, 0);
+
+      final noBonus = only((c) => c['no_landing_bonus'] == true);
+      expect(noBonus.result.rawPoints, 2 * (maximum - 10));
+      expect(noBonus.result.landingPoints, 0);
 
       // 75 seconds over the maximum still scores.
       final over = only((c) => c['time_flown'] == maximum + 75);

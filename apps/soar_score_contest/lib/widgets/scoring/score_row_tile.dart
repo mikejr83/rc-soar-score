@@ -275,10 +275,11 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
   }
 
   /// What the Landing field shows: the points typed, else the points of the
-  /// chosen band; 0 when the flight scores 0, and nothing for a late landing.
+  /// chosen band; 0 when the flight scores 0, and nothing for a late landing
+  /// or one without a bonus.
   String _landingDisplay(ScoreRowDraft d) {
     if (d.measurementsOffReason != null) return '0';
-    if (d.lateLanding) return '';
+    if (d.lateLanding || d.noLandingBonus) return '';
     if (d.landingText.isNotEmpty) return d.landingText;
     for (final l in widget.landings) {
       if (l.entryKey == d.landing) return '${l.pointValue}';
@@ -682,6 +683,9 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     } else if (d.lateLanding) {
       text = words.scoreLandingLate;
       icon = Icons.timer_off;
+    } else if (d.noLandingBonus) {
+      text = words.scoreLandingNoBonus;
+      icon = Icons.block;
     } else if (widget.landings.isEmpty) {
       text = words.scoreNoLandingTable;
       icon = Icons.block;
@@ -704,6 +708,7 @@ class _ScoreRowTileState extends State<ScoreRowTile> {
     }
     final flags = <(IconData, String)>[
       if (d.lateLanding) (Icons.timer_off, words.scoreFlagLateLanding),
+      if (d.noLandingBonus) (Icons.block, words.scoreFlagNoLandingBonus),
       if (d.motorRestart) (Icons.settings, words.scoreFlagMotorRestart),
       if (d.outOfBounds) (Icons.wrong_location, words.scoreFlagOutOfBounds),
       if (d.noAltitude) (Icons.height, words.scoreFlagNoAltitude),

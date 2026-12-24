@@ -356,6 +356,7 @@ void _tests(SliceBackend backend, _ResClass resClass) {
         'time_flown',
         'landing',
         'late_landing',
+        'no_landing_bonus',
         ...resClass.zeroKeys,
         'flight_penalty',
       ],
@@ -464,6 +465,7 @@ void _tests(SliceBackend backend, _ResClass resClass) {
             .cast<Map<String, Object?>>();
     final names = {for (final f in fields) f['key']: f['name']};
     expect(names, containsPair('late_landing', 'Late Landing'));
+    expect(names, containsPair('no_landing_bonus', 'No Landing Bonus'));
     expect(names, containsPair('out_of_bounds', 'Out of Bounds'));
     expect(names, containsPair('overflight_gt_30s', 'Over 30 Seconds Late'));
     if (resClass.name == 'F5L') {
@@ -582,6 +584,11 @@ void _tests(SliceBackend backend, _ResClass resClass) {
         {zeros.last: true, 'late_landing': true},
         'Late landing cannot be combined with a zero condition.',
       ),
+      (
+        {'time_flown': 300, 'late_landing': true, 'no_landing_bonus': true},
+        'No landing bonus cannot be combined with a late landing or a zero '
+            'condition.',
+      ),
     ].indexed) {
       final (status, body) = await submit(1, components, mutation: 'both-$i');
       expect(status, 400, reason: '$body');
@@ -607,6 +614,34 @@ void _tests(SliceBackend backend, _ResClass resClass) {
         {'field': key, 'code': 'not_allowed'},
       ]);
     }
+  });
+
+  test('no landing bonus is stored, scored, asked for and shown', () async {
+    await open();
+    const noBonus = {'time_flown': 355, 'no_landing_bonus': true};
+    final (sent, score) = await submit(1, noBonus);
+    expect(sent, 201, reason: '$score');
+
+    await submit(2, {'time_flown': 355, 'landing': 'points_50'});
+    final (asked, body) = await call(
+      '/rounds/1/review',
+      2,
+      body: {
+        'client_mutation_id': 'review-2',
+        'base_score_revision': 1,
+        'components': noBonus,
+      },
+    );
+    expect(asked, 201, reason: '$body');
+    expect((body['review']! as Map)['components'], noBonus);
+
+    final (read, results) = await call('/rounds/1/group-results', 1);
+    expect(read, 200, reason: '$results');
+    final rows = (results['rows']! as List).cast<Map<String, Object?>>();
+    final mine = rows.singleWhere((row) => row['is_you'] == true);
+    expect(mine['no_landing_bonus'], isTrue);
+    expect(mine['raw_score'], 710);
+    expect(rows.where((row) => row['no_landing_bonus'] == true), hasLength(1));
   });
 
   test('a review request takes every zero condition', () async {

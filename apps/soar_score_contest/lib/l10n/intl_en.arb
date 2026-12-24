@@ -8317,6 +8317,15 @@
   "@scoreFlagNoAltitude": {
     "description": "Status chip of a flight with no recorded altitude."
   },
+  "@scoreFlagNoLandingBonus": {
+    "description": "Status chip of an F3L or F5L flight whose landing earns no bonus under the rules.",
+    "x-translations": {
+      "de": "Kein Landebonus",
+      "es": "Sin bonificación de aterrizaje",
+      "fr": "Pas de bonus d'atterrissage",
+      "it": "Nessun bonus di atterraggio"
+    }
+  },
   "@scoreFlagOutOfBounds": {
     "description": "Status chip of an out-of-bounds flight."
   },
@@ -8506,6 +8515,24 @@
   },
   "@scoreLandingLate": {
     "description": "Caption of the landing field on a late landing."
+  },
+  "@scoreLandingNoBonus": {
+    "description": "Landing cell of a flight whose landing earns no bonus: 0 points.",
+    "x-translations": {
+      "de": "0 · kein Bonus",
+      "es": "0 · sin bonificación",
+      "fr": "0 · pas de bonus",
+      "it": "0 · nessun bonus"
+    }
+  },
+  "@scoreLandingOffNoBonus": {
+    "description": "Why the landing cannot be entered while No landing bonus is on.",
+    "x-translations": {
+      "de": "Kein Landebonus: Es wird keine Landung eingegeben",
+      "es": "Sin bonificación de aterrizaje: no se introduce ningún aterrizaje",
+      "fr": "Pas de bonus d'atterrissage : aucun atterrissage n'est saisi",
+      "it": "Nessun bonus di atterraggio: non si inserisce alcun atterraggio"
+    }
   },
   "@scoreLandingSelected": {
     "description": "Caption of a focused landing field whose band is chosen.",
@@ -8869,6 +8896,24 @@
   "@scoreNoApiClient": {
     "description": "Page state when there is no API client."
   },
+  "@scoreNoLandingBonus": {
+    "description": "Toggle label of an F3L or F5L flight whose landing earns no bonus under the rules, for a reason other than distance. The flight time still counts.",
+    "x-translations": {
+      "de": "Kein Landebonus",
+      "es": "Sin bonificación de aterrizaje",
+      "fr": "Pas de bonus d'atterrissage",
+      "it": "Nessun bonus di atterraggio"
+    }
+  },
+  "@scoreNoLandingBonusNote": {
+    "description": "Note under the No landing bonus toggle.",
+    "x-translations": {
+      "de": "Laut Regeln gibt es für diese Landung keinen Bonus. Die Flugzeit zählt.",
+      "es": "El reglamento no da bonificación a este aterrizaje. El tiempo de vuelo cuenta.",
+      "fr": "Le règlement n'accorde pas de bonus à cet atterrissage. Le temps de vol compte.",
+      "it": "Il regolamento non assegna un bonus a questo atterraggio. Il tempo di volo conta."
+    }
+  },
   "@scoreNoLandingTable": {
     "description": "Caption of the landing field when the contest has no landing table."
   },
@@ -8896,6 +8941,15 @@
       "score": {
         "type": "String"
       }
+    }
+  },
+  "@scoreOffLateLanding": {
+    "description": "Why the No landing bonus toggle cannot be turned on while Late landing is on.",
+    "x-translations": {
+      "de": "Aus, solange „Späte Landung“ aktiv ist",
+      "es": "Desactivado mientras «Aterrizaje tardío» está activo",
+      "fr": "Désactivé tant que « Atterrissage tardif » est actif",
+      "it": "Disattivato mentre «Atterraggio tardivo» è attivo"
     }
   },
   "@scoreOffLimiterInvalid": {
@@ -9713,6 +9767,15 @@
   },
   "@scoreZeroWhyLateNoTime": {
     "description": "Zero-confirmation note when Late landing is checked and the flight time is blank."
+  },
+  "@scoreZeroWhyNoBonusNoTime": {
+    "description": "Why a zero must be confirmed: No landing bonus is on and no flight time was entered.",
+    "x-translations": {
+      "de": "„Kein Landebonus“ ergibt ohne Flugzeit 0 Punkte. Gib die Zeit ein oder bestätige die Null.",
+      "es": "«Sin bonificación de aterrizaje» puntúa 0 sin un tiempo de vuelo. Introduce el tiempo o confirma el cero.",
+      "fr": "« Pas de bonus d'atterrissage » donne un score de 0 sans temps de vol. Saisissez le temps ou confirmez le zéro.",
+      "it": "«Nessun bonus di atterraggio» dà punteggio 0 senza un tempo di volo. Inserisci il tempo o conferma lo zero."
+    }
   },
   "@scoresBecomeOfficialEndOfGroup": {
     "description": "Option of the Scores become official setting: the contest accepts a flight group's submitted scores once every required score of the group is submitted."
@@ -14915,6 +14978,7 @@
   "scoreFlagLimiterInvalid": "Limiter invalid",
   "scoreFlagMotorRestart": "Motor restart",
   "scoreFlagNoAltitude": "No altitude",
+  "scoreFlagNoLandingBonus": "No landing bonus",
   "scoreFlagOutOfBounds": "Out of bounds",
   "scoreFlagOverThirty": "Over 30 s late",
   "scoreFlagOverflight": "Over-flight",
@@ -14955,6 +15019,8 @@
   "scoreLandingHeading": "Landing",
   "scoreLandingLabel": "Landing (pts)",
   "scoreLandingLate": "0 · late",
+  "scoreLandingNoBonus": "0 · no bonus",
+  "scoreLandingOffNoBonus": "No landing bonus: a landing is not entered",
   "scoreLandingSelected": "{display} · {points} pts",
   "scoreLandingTypeHint": "Type table points: {hint}",
   "scoreLateLanding": "Late landing",
@@ -15026,6 +15092,8 @@
   "scoreNoAltitude": "No altitude recorded",
   "scoreNoAltitudeNote": "Scores 0.",
   "scoreNoApiClient": "No API client is available.",
+  "scoreNoLandingBonus": "No landing bonus",
+  "scoreNoLandingBonusNote": "The rules give this landing no bonus. The flight time counts.",
   "scoreNoLandingTable": "No landing table",
   "scoreNoLandingTableBand": "The contest has no landing table. Choose one on the Configuration page.",
   "scoreNoMatrixBody": "Draw the matrix first. Then scores can be entered here.",
@@ -15034,6 +15102,7 @@
   "scoreNoPilotsTitle": "No pilots in this group.",
   "scoreNoTeam": "No team",
   "scoreNotCountedSemantic": "{score}, does not count for the round",
+  "scoreOffLateLanding": "Off while late landing is on",
   "scoreOffLimiterInvalid": "Off while launch limiter invalid is on",
   "scoreOffOverThirty": "Off while over 30 seconds late is on",
   "scoreOpenForEntry": "Open for entry",
@@ -15189,6 +15258,7 @@
   "scoreZeroWhyBlank": "Nothing is entered. Saving records No flight, a zero.",
   "scoreZeroWhyLandingNoTime": "Landing scores 0 without a flight time. Enter the time, or confirm the zero.",
   "scoreZeroWhyLateNoTime": "Late landing scores 0 without a flight time. Enter the time, or confirm the zero.",
+  "scoreZeroWhyNoBonusNoTime": "No landing bonus scores 0 without a flight time. Enter the time, or confirm the zero.",
   "scoresBecomeOfficialEndOfGroup": "At end of flight group",
   "scoresBecomeOfficialEndOfGroupHelp": "When every score of a flight group has been submitted, the contest accepts them.",
   "scoresBecomeOfficialEndOfRound": "At end of round",

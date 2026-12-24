@@ -31,6 +31,8 @@ Future<void> _type(WidgetTester tester, String field, String text) async {
 }
 
 Future<void> _land(WidgetTester tester) async {
+  await tester.ensureVisible(_key('score-landing-$_id-within_1m'));
+  await tester.pumpAndSettle();
   await tester.tap(_key('score-landing-$_id-within_1m'));
   await tester.pump();
 }
@@ -71,7 +73,7 @@ void main() {
       ) async {
         await _open(tester, profile);
 
-        for (final toggle in ['late', ...zeros.keys]) {
+        for (final toggle in ['late', 'nobonus', ...zeros.keys]) {
           expect(_field(toggle), findsOneWidget, reason: toggle);
         }
         for (final toggle in ['height', 'restart', 'noalt', 'overflight']) {
@@ -118,6 +120,39 @@ void main() {
         });
       });
 
+      testWidgets('no landing bonus saves the time without a landing', (
+        tester,
+      ) async {
+        final server = await _open(tester, profile);
+        await _type(tester, 'time', '555');
+        await _land(tester);
+        await _tap(tester, 'nobonus');
+        expect(find.text(_l10n.scoreLandingNoBonus), findsOneWidget);
+        expect(find.text(_l10n.scoreLandingOffNoBonus), findsOneWidget);
+        await _tap(tester, 'save');
+        expect(server.entries.single['components'], {
+          'time_flown': 355,
+          'no_landing_bonus': true,
+        });
+      });
+
+      testWidgets('a saved no landing bonus is corrected to a landing', (
+        tester,
+      ) async {
+        final server = await _open(
+          tester,
+          profile,
+          saved: {'time_flown': 355, 'no_landing_bonus': true},
+        );
+        await _tap(tester, 'nobonus');
+        await _land(tester);
+        await _tap(tester, 'save');
+        expect(server.entries.single['components'], {
+          'time_flown': 355,
+          'landing': 'within_1m',
+        });
+      });
+
       for (final MapEntry(key: toggle, value: flag) in zeros.entries) {
         testWidgets('$flag replaces time and a late landing, and saves', (
           tester,
@@ -161,8 +196,9 @@ void main() {
         await _tap(tester, 'over30');
         expect(
           find.text(_l10n.scoreOffOverThirty),
-          // Late landing and out of bounds, and the limiter in F5L.
-          findsNWidgets(name == 'F5L' ? 3 : 2),
+          // Late landing, no landing bonus and out of bounds, and the limiter
+          // in F5L.
+          findsNWidgets(name == 'F5L' ? 4 : 3),
         );
         expect(find.text(_l10n.scoreZeroOverThirty), findsOneWidget);
         expect(find.text(_l10n.scoreFlagOverThirty), findsOneWidget);
@@ -173,7 +209,7 @@ void main() {
   testWidgets('the F5L limiter shows its own reasons and chip', (tester) async {
     await _open(tester, SystemDisciplineProfiles.f5lId);
     await _tap(tester, 'limiter');
-    expect(find.text(_l10n.scoreOffLimiterInvalid), findsNWidgets(3));
+    expect(find.text(_l10n.scoreOffLimiterInvalid), findsNWidgets(4));
     expect(find.text(_l10n.scoreZeroLimiterInvalid), findsOneWidget);
     expect(find.text(_l10n.scoreFlagLimiterInvalid), findsOneWidget);
   });
@@ -182,5 +218,6 @@ void main() {
     await _open(tester, SystemDisciplineProfiles.f3jId);
     expect(find.text(_l10n.scoreOutOfBoundsNote), findsOneWidget);
     expect(find.text(_l10n.scoreOutOfBoundsZoneNote), findsNothing);
+    expect(_field('nobonus'), findsNothing);
   });
 }

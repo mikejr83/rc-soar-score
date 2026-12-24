@@ -71,7 +71,14 @@ void main() {
     expect(text, isNot(contains('penalty')));
   });
 
-  test('the F3L and F5L zero conditions are named', () {
+  test('the F3L and F5L statuses are named', () {
+    expect(
+      ScoreComponentsText.describe(const {
+        'time_flown': 355,
+        'no_landing_bonus': true,
+      }),
+      '5:55 · No landing bonus',
+    );
     expect(
       ScoreComponentsText.describe(const {'overflight_gt_30s': true}),
       'Over 30 seconds late',

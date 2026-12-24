@@ -14,6 +14,7 @@ Map<String, Object?> buildScoreComponents({
   bool overflight = false,
   bool over30Late = false,
   bool limiterInvalid = false,
+  bool noLandingBonus = false,
   required int? penalty,
 }) {
   final out = <String, Object?>{};
@@ -36,8 +37,13 @@ Map<String, Object?> buildScoreComponents({
           : seconds;
     }
     if (height != null) out['launch_height'] = height;
-    if (landingId != null && !lateLanding) out['landing'] = landingId;
-    if (lateLanding) out['late_landing'] = true;
+    if (lateLanding) {
+      out['late_landing'] = true;
+    } else if (noLandingBonus) {
+      out['no_landing_bonus'] = true;
+    } else if (landingId != null) {
+      out['landing'] = landingId;
+    }
   }
   if (penalty != null && penalty > 0) out['flight_penalty'] = penalty;
   return out;

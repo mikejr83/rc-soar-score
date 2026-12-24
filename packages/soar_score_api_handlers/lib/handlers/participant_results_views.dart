@@ -139,6 +139,7 @@ Future<ParticipantGroupResultsDto?> participantGroupResults(
         launchHeight: height is num ? height : null,
         landing: landingResult?.displayValue ?? landingKey?.toString(),
         landingPoints: landingResult?.pointValue,
+        noLandingBonus: components?['no_landing_bonus'] == true,
         flightScore: flight?.group.groupScore,
         rawScore: flight?.flight.rawScore,
         // The pilot's round score: the flight that counts, whichever group

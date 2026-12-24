@@ -15,7 +15,7 @@ This document describes the FAI class F5L: the [F3L](./f3l.md) task flown with a
 | Working time         | 9:00                              | 9:00                                                              |
 | Dropped round        | More than 4 rounds: after round 5 | **More than 5 rounds: after round 6**                             |
 | Extra zero           | None                              | **Logger settings differ from the required ones** (5.5.12.7)      |
-| Nose stuck in ground | Landing bonus is zero             | Not in the F5L rules                                              |
+| Nose stuck in ground | Landing bonus is zero             | Not in the F5L rules, so not a reason for "No landing bonus"      |
 | Blocked by a towline | Grounds for a re-flight           | Does not apply                                                    |
 
 ## No launch height penalty
@@ -32,7 +32,7 @@ The rules say the motor serves only for the launch, but name no penalty for rest
 
 The F3L components, plus:
 
-- Launch limiter invalid: the logger settings differed from the required ones. The whole flight is zero. It excludes the other zero conditions and clears time, landing and late landing.
+- Launch limiter invalid: the logger settings differed from the required ones. The whole flight is zero. It excludes the other zero conditions and clears time, landing, late landing and no landing bonus.
 
 The director normally sets this after an inspection. It is available on self-scoring too, as motor restart is for F5J.
 

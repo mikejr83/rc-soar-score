@@ -66,6 +66,7 @@ class EntryContext {
     'launch_height',
     'landing',
     'late_landing',
+    'no_landing_bonus',
     'motor_restart',
     'out_of_bounds',
     'no_altitude_recorded',
@@ -128,6 +129,10 @@ class EntryContext {
   /// sets, instead of 75 m from the marker. These are the classes that allow
   /// a landing up to 30 seconds late (F3L, F5L).
   bool get usesLandingZone => hasOver30Late;
+
+  /// Whether a landing can be marked as earning no bonus, for the reasons of
+  /// the rules other than distance (F3L, F5L).
+  bool get hasNoLandingBonus => _asked.contains('no_landing_bonus');
 
   /// The decimals a typed time may have.
   int get timeDecimalPlaces => timeDecimals ?? 1;

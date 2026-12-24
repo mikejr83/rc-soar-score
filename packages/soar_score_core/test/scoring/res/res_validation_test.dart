@@ -48,6 +48,7 @@ void main() {
         'time_flown',
         'landing',
         'late_landing',
+        'no_landing_bonus',
         'out_of_bounds',
         'overflight_gt_30s',
         'flight_penalty',
@@ -61,6 +62,7 @@ void main() {
         'time_flown',
         'landing',
         'late_landing',
+        'no_landing_bonus',
         'out_of_bounds',
         'overflight_gt_30s',
         'limiter_invalid',
@@ -135,6 +137,18 @@ void main() {
           ),
           ['unknown_option'],
         );
+      });
+
+      test('no landing bonus excludes a late landing and every zero', () {
+        const noBonus = {'time_flown': 300, 'no_landing_bonus': true};
+        expect(codes(noBonus), isEmpty);
+        expect(codes({...noBonus, 'late_landing': false}), isEmpty);
+        expect(codes({...noBonus, 'late_landing': true}), ['exclusive_status']);
+        for (final zero in profile.zeroConditions) {
+          expect(codes({...noBonus, zero.code: true}), [
+            'exclusive_status',
+          ], reason: zero.code);
+        }
       });
 
       test('two zero conditions are refused', () {
