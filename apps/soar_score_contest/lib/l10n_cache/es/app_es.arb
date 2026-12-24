@@ -14529,7 +14529,7 @@
   "@scoreLockNoteUnsavedRow": {
     "description": "Reason under a disabled score lock action while the row has unsaved input."
   },
-  "scoreLockToolbarHint": "Bloquea este grupo para que nada en él pueda cambiar.",
+  "scoreLockToolbarHint": "Bloquea este grupo para que nada de él pueda cambiar.",
   "@scoreLockToolbarHint": {
     "description": "Tooltip of the Lock button of the scoring toolbar."
   },
@@ -14602,7 +14602,7 @@
       }
     }
   },
-  "scoreLockBodyScore": "Hasta que se desbloquee, nadie puede introducir, corregir, mover ni revisar esta puntuación en la ronda {round}, grupo {group}.",
+  "scoreLockBodyScore": "Hasta que se desbloquee, nadie podrá introducir, corregir, mover ni revisar esta puntuación en la ronda {round}, grupo {group}.",
   "@scoreLockBodyScore": {
     "description": "Body of the dialog that locks one score.",
     "placeholders": {
@@ -14614,7 +14614,7 @@
       }
     }
   },
-  "scoreUnlockBodyScore": "Quita el bloqueo propio de esta puntuación en la ronda {round}, grupo {group}. La entrada también depende del grupo, la ronda y el concurso: si alguno está bloqueado o el concurso está completado, la entrada sigue cerrada.",
+  "scoreUnlockBodyScore": "Elimina el bloqueo propio de esta puntuación en la ronda {round}, grupo {group}. La entrada también depende del grupo, la ronda y el concurso: si alguno de ellos está bloqueado o el concurso está completado, la entrada seguirá cerrada.",
   "@scoreUnlockBodyScore": {
     "description": "Body of the dialog that unlocks one score.",
     "placeholders": {
@@ -14626,7 +14626,7 @@
       }
     }
   },
-  "scoreLockBodyGroup": "{scores, plural, =1{Bloquea la 1 puntuación de este grupo.} other{Bloquea las {scores} puntuaciones de este grupo.}} Hasta que se desbloquee, nadie puede introducirlas, corregirlas, moverlas ni revisarlas.",
+  "scoreLockBodyGroup": "{scores, plural, =1{Bloquea la 1 puntuación de este grupo.} other{Bloquea las {scores} puntuaciones de este grupo.}} Hasta que se desbloquee, nadie podrá introducirlas, corregirlas, moverlas ni revisarlas.",
   "@scoreLockBodyGroup": {
     "description": "Body of the dialog that locks a group, with the number of scores it covers.",
     "placeholders": {
@@ -14635,7 +14635,7 @@
       }
     }
   },
-  "scoreUnlockBodyGroup": "{scores, plural, =1{Quita el bloqueo propio de este grupo sobre su 1 puntuación.} other{Quita el bloqueo propio de este grupo sobre sus {scores} puntuaciones.}} Las puntuaciones bloqueadas por separado siguen bloqueadas, y la entrada sigue dependiendo de la ronda y del concurso.",
+  "scoreUnlockBodyGroup": "{scores, plural, =1{Elimina el bloqueo propio de este grupo sobre su 1 puntuación.} other{Elimina el bloqueo propio de este grupo sobre sus {scores} puntuaciones.}} Las puntuaciones bloqueadas por sí mismas seguirán bloqueadas, y la entrada seguirá dependiendo de la ronda y del concurso.",
   "@scoreUnlockBodyGroup": {
     "description": "Body of the dialog that unlocks a group, with the number of scores it covers.",
     "placeholders": {
@@ -14644,7 +14644,7 @@
       }
     }
   },
-  "scoreLockBodyRound": "Bloquea {groups, plural, =1{1 grupo} other{{groups} grupos}} y {scores, plural, =1{1 puntuación} other{{scores} puntuaciones}} de esta ronda. Hasta que se desbloquee, nadie puede introducirlos, corregirlos, moverlos ni revisarlos.",
+  "scoreLockBodyRound": "Bloquea {groups, plural, =1{1 grupo} other{{groups} grupos}} y {scores, plural, =1{1 puntuación} other{{scores} puntuaciones}} de esta ronda. Hasta que se desbloquee, nadie podrá introducirlos, corregirlos, moverlos ni revisarlos.",
   "@scoreLockBodyRound": {
     "description": "Body of the dialog that locks a round, with the numbers of groups and scores it covers.",
     "placeholders": {
@@ -14656,7 +14656,7 @@
       }
     }
   },
-  "scoreUnlockBodyRound": "Quita el bloqueo de esta ronda sobre {groups, plural, =1{1 grupo} other{{groups} grupos}} y {scores, plural, =1{1 puntuación} other{{scores} puntuaciones}}. Los grupos y las puntuaciones bloqueados por separado siguen bloqueados, y la entrada sigue dependiendo del concurso.",
+  "scoreUnlockBodyRound": "Elimina el bloqueo de esta ronda sobre {groups, plural, =1{1 grupo} other{{groups} grupos}} y {scores, plural, =1{1 puntuación} other{{scores} puntuaciones}}. Los grupos y las puntuaciones bloqueados por sí mismos seguirán bloqueados, y la entrada seguirá dependiendo del concurso.",
   "@scoreUnlockBodyRound": {
     "description": "Body of the dialog that unlocks a round, with the numbers of groups and scores it covers.",
     "placeholders": {
@@ -14701,7 +14701,7 @@
   "@scoreLockRetry": {
     "description": "Button of the lock dialog that sends the request again after a failure."
   },
-  "scoreLockStale": "Esto cambió mientras el diálogo estaba abierto. La página muestra ahora lo guardado; inténtalo de nuevo.",
+  "scoreLockStale": "Esto cambió mientras el cuadro de diálogo estaba abierto. La página ahora muestra lo que está guardado; inténtalo de nuevo.",
   "@scoreLockStale": {
     "description": "Error in the lock dialog when the target was changed by someone else meanwhile."
   },
@@ -14721,11 +14721,11 @@
   "@scoreUnlockDoneScore": {
     "description": "Message after a score was unlocked."
   },
-  "scoreLockDoneGroup": "Grupo bloqueada.",
+  "scoreLockDoneGroup": "Grupo bloqueado.",
   "@scoreLockDoneGroup": {
     "description": "Message after a group was locked."
   },
-  "scoreUnlockDoneGroup": "Grupo desbloqueada.",
+  "scoreUnlockDoneGroup": "Grupo desbloqueado.",
   "@scoreUnlockDoneGroup": {
     "description": "Message after a group was unlocked."
   },
@@ -14737,11 +14737,11 @@
   "@scoreUnlockDoneRound": {
     "description": "Message after a round was unlocked."
   },
-  "scoreLockCoverageChanged": "Lo que abarca ha cambiado mientras el diálogo estaba abierto. Las cifras de arriba están actualizadas; compruébalas y confirma de nuevo.",
+  "scoreLockCoverageChanged": "Cambió lo que esto cubre mientras el cuadro de diálogo estaba abierto. Los recuentos de arriba están actualizados; revísalos y confirma de nuevo.",
   "@scoreLockCoverageChanged": {
     "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
   },
-  "cardsScoresNotPrintedLead": "{count, plural, =1{Puntuaciones no impresas para la ronda {rounds}.} other{Puntuaciones no impresas para las rondas {rounds}.}}",
+  "cardsScoresNotPrintedLead": "{count, plural, =1{No se imprimieron las puntuaciones de la ronda {rounds}.} other{No se imprimieron las puntuaciones de las rondas {rounds}.}}",
   "@cardsScoresNotPrintedLead": {
     "description": "Lead of the banner above Pre-fill cards when the score of a re-flown round is left blank. rounds is the list of round numbers, for example 1, 3.",
     "placeholders": {
@@ -14753,7 +14753,7 @@
       }
     }
   },
-  "cardsScoresNotPrintedText": "Allí cuenta un re-vuelo y no se pudo confirmar qué vuelo cuenta (los resultados se están recalculando o no se pudieron leer). Vuelva a abrir el informe en un momento; las tarjetas en blanco no se ven afectadas.",
+  "cardsScoresNotPrintedText": "Se contó una repetición y no se pudieron confirmar los vuelos que cuentan (los resultados se están recalculando o no se pudieron leer). Vuelve a abrir el informe en un momento; las tarjetas en blanco no se ven afectadas.",
   "@cardsScoresNotPrintedText": {
     "description": "Text of the banner above Pre-fill cards when the score of a re-flown round is left blank."
   },

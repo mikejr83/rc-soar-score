@@ -14978,7 +14978,7 @@
   "scoreFlagLimiterInvalid": "Limiter invalid",
   "scoreFlagMotorRestart": "Motor restart",
   "scoreFlagNoAltitude": "No altitude",
-  "scoreFlagNoLandingBonus": "No landing bonus",
+  "scoreFlagNoLandingBonus": "No bonus",
   "scoreFlagOutOfBounds": "Out of bounds",
   "scoreFlagOverThirty": "Over 30 s late",
   "scoreFlagOverflight": "Over-flight",

@@ -6542,7 +6542,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scoreFlagNoAltitude => 'No altitude';
 
   @override
-  String get scoreFlagNoLandingBonus => 'No landing bonus';
+  String get scoreFlagNoLandingBonus => 'No bonus';
 
   @override
   String get scoreFlagOutOfBounds => 'Out of bounds';

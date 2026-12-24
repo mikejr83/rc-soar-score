@@ -285,7 +285,7 @@
       "it": "Il regolamento non assegna un bonus a questo atterraggio. Il tempo di volo conta."
     }
   },
-  "scoreFlagNoLandingBonus": "No landing bonus",
+  "scoreFlagNoLandingBonus": "No bonus",
   "@scoreFlagNoLandingBonus": {
     "description": "Status chip of an F3L or F5L flight whose landing earns no bonus under the rules.",
     "x-translations": {

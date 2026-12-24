@@ -9631,7 +9631,7 @@ abstract class AppLocalizations {
   /// Status chip of an F3L or F5L flight whose landing earns no bonus under the rules.
   ///
   /// In en, this message translates to:
-  /// **'No landing bonus'**
+  /// **'No bonus'**
   String get scoreFlagNoLandingBonus;
 
   /// Status chip of an out-of-bounds flight.

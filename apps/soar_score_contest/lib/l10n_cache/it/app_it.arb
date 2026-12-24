@@ -14509,11 +14509,11 @@
   "@scoreUnlockMenuGroup": {
     "description": "Group menu action and button that unlock the locked group in view."
   },
-  "scoreLockMenuRound": "Blocca manche",
+  "scoreLockMenuRound": "Blocca round",
   "@scoreLockMenuRound": {
     "description": "Group menu action that locks the round in view."
   },
-  "scoreUnlockMenuRound": "Sblocca manche",
+  "scoreUnlockMenuRound": "Sblocca round",
   "@scoreUnlockMenuRound": {
     "description": "Group menu action and button that unlock the locked round in view."
   },
@@ -14525,11 +14525,11 @@
   "@scoreLockNoteUnsavedRows": {
     "description": "Reason under a disabled group or round lock action while rows have unsaved input."
   },
-  "scoreLockNoteUnsavedRow": "Salva o scarta prima le modifiche di questa riga",
+  "scoreLockNoteUnsavedRow": "Salva o scarta prima le modifiche a questa riga",
   "@scoreLockNoteUnsavedRow": {
     "description": "Reason under a disabled score lock action while the row has unsaved input."
   },
-  "scoreLockToolbarHint": "Blocca questo gruppo in modo che nulla possa cambiare.",
+  "scoreLockToolbarHint": "Blocca questo gruppo, così nulla al suo interno potrà essere modificato.",
   "@scoreLockToolbarHint": {
     "description": "Tooltip of the Lock button of the scoring toolbar."
   },
@@ -14560,7 +14560,7 @@
       }
     }
   },
-  "scoreLockTitleGroup": "Bloccare il gruppo {group} della manche {round}?",
+  "scoreLockTitleGroup": "Bloccare il gruppo {group} del round {round}?",
   "@scoreLockTitleGroup": {
     "description": "Title of the dialog that locks a group.",
     "placeholders": {
@@ -14572,7 +14572,7 @@
       }
     }
   },
-  "scoreUnlockTitleGroup": "Sbloccare il gruppo {group} della manche {round}?",
+  "scoreUnlockTitleGroup": "Sbloccare il gruppo {group} del round {round}?",
   "@scoreUnlockTitleGroup": {
     "description": "Title of the dialog that unlocks a group.",
     "placeholders": {
@@ -14584,7 +14584,7 @@
       }
     }
   },
-  "scoreLockTitleRound": "Bloccare la manche {round}?",
+  "scoreLockTitleRound": "Bloccare il round {round}?",
   "@scoreLockTitleRound": {
     "description": "Title of the dialog that locks a round.",
     "placeholders": {
@@ -14593,7 +14593,7 @@
       }
     }
   },
-  "scoreUnlockTitleRound": "Sbloccare la manche {round}?",
+  "scoreUnlockTitleRound": "Sbloccare il round {round}?",
   "@scoreUnlockTitleRound": {
     "description": "Title of the dialog that unlocks a round.",
     "placeholders": {
@@ -14602,7 +14602,7 @@
       }
     }
   },
-  "scoreLockBodyScore": "Finché non viene sbloccato, nessuno può inserire, correggere, spostare o rivedere questo punteggio nella manche {round}, gruppo {group}.",
+  "scoreLockBodyScore": "Fino a quando non viene sbloccato, nessuno potrà inserire, correggere, spostare o rivedere questo punteggio nel round {round}, gruppo {group}.",
   "@scoreLockBodyScore": {
     "description": "Body of the dialog that locks one score.",
     "placeholders": {
@@ -14614,7 +14614,7 @@
       }
     }
   },
-  "scoreUnlockBodyScore": "Rimuove il blocco proprio di questo punteggio nella manche {round}, gruppo {group}. L’inserimento dipende anche da gruppo, manche e gara: se uno di essi è bloccato o la gara è completata, l’inserimento resta chiuso.",
+  "scoreUnlockBodyScore": "Rimuove il blocco proprio di questo punteggio nel round {round}, gruppo {group}. L'inserimento dipende anche dal gruppo, dal round e dalla competizione: se uno di questi è bloccato o la competizione è completata, l'inserimento resta chiuso.",
   "@scoreUnlockBodyScore": {
     "description": "Body of the dialog that unlocks one score.",
     "placeholders": {
@@ -14626,7 +14626,7 @@
       }
     }
   },
-  "scoreLockBodyGroup": "{scores, plural, =1{Blocca il 1 punteggio di questo gruppo.} other{Blocca i {scores} punteggi di questo gruppo.}} Finché non viene sbloccato, nessuno può inserirli, correggerli, spostarli o rivederli.",
+  "scoreLockBodyGroup": "{scores, plural, =1{Blocca 1 punteggio in questo gruppo.} other{Blocca i {scores} punteggi in questo gruppo.}} Fino a quando non viene sbloccato, nessuno potrà inserirli, correggerli, spostarli o rivederli.",
   "@scoreLockBodyGroup": {
     "description": "Body of the dialog that locks a group, with the number of scores it covers.",
     "placeholders": {
@@ -14635,7 +14635,7 @@
       }
     }
   },
-  "scoreUnlockBodyGroup": "{scores, plural, =1{Rimuove il blocco proprio di questo gruppo sul suo 1 punteggio.} other{Rimuove il blocco proprio di questo gruppo sui suoi {scores} punteggi.}} I punteggi bloccati singolarmente restano bloccati e l’inserimento dipende ancora da manche e gara.",
+  "scoreUnlockBodyGroup": "{scores, plural, =1{Rimuove il blocco proprio di questo gruppo sul suo 1 punteggio.} other{Rimuove il blocco proprio di questo gruppo sui suoi {scores} punteggi.}} I punteggi bloccati singolarmente restano bloccati e l'inserimento dipende ancora dal round e dalla competizione.",
   "@scoreUnlockBodyGroup": {
     "description": "Body of the dialog that unlocks a group, with the number of scores it covers.",
     "placeholders": {
@@ -14644,7 +14644,7 @@
       }
     }
   },
-  "scoreLockBodyRound": "Blocca {groups, plural, =1{1 gruppo} other{{groups} gruppi}} e {scores, plural, =1{1 punteggio} other{{scores} punteggi}} di questa manche. Finché non viene sbloccata, nessuno può inserirli, correggerli, spostarli o rivederli.",
+  "scoreLockBodyRound": "Blocca {groups, plural, =1{1 gruppo} other{{groups} gruppi}} e {scores, plural, =1{1 punteggio} other{{scores} punteggi}} di questo round. Fino a quando non viene sbloccato, nessuno potrà inserirli, correggerli, spostarli o rivederli.",
   "@scoreLockBodyRound": {
     "description": "Body of the dialog that locks a round, with the numbers of groups and scores it covers.",
     "placeholders": {
@@ -14656,7 +14656,7 @@
       }
     }
   },
-  "scoreUnlockBodyRound": "Rimuove il blocco di questa manche su {groups, plural, =1{1 gruppo} other{{groups} gruppi}} e {scores, plural, =1{1 punteggio} other{{scores} punteggi}}. I gruppi e i punteggi bloccati singolarmente restano bloccati e l’inserimento dipende ancora dalla gara.",
+  "scoreUnlockBodyRound": "Rimuove il blocco di questo round su {groups, plural, =1{1 gruppo} other{{groups} gruppi}} e {scores, plural, =1{1 punteggio} other{{scores} punteggi}}. I gruppi e i punteggi bloccati singolarmente restano bloccate e l'inserimento dipende ancora dalla competizione.",
   "@scoreUnlockBodyRound": {
     "description": "Body of the dialog that unlocks a round, with the numbers of groups and scores it covers.",
     "placeholders": {
@@ -14701,23 +14701,23 @@
   "@scoreLockRetry": {
     "description": "Button of the lock dialog that sends the request again after a failure."
   },
-  "scoreLockStale": "Questo è cambiato mentre la finestra era aperta. La pagina mostra ora ciò che è salvato; riprova.",
+  "scoreLockStale": "Questo elemento è cambiato mentre la finestra era aperta. La pagina ora mostra quanto è memorizzato; riprova.",
   "@scoreLockStale": {
     "description": "Error in the lock dialog when the target was changed by someone else meanwhile."
   },
-  "scoreLockFailed": "Non è stato possibile cambiare il blocco.",
+  "scoreLockFailed": "Non è stato possibile modificare il blocco.",
   "@scoreLockFailed": {
     "description": "Error in the lock dialog when the server gave no reason."
   },
-  "scoreLockFollowUpFailed": "Sbloccato, ma i risultati non si sono potuti aggiornare. Riprova per completare.",
+  "scoreLockFollowUpFailed": "Sbloccato, ma non è stato possibile aggiornare i risultati. Riprova per completare.",
   "@scoreLockFollowUpFailed": {
     "description": "Warning in the lock dialog when an unlock is stored but its follow-up failed."
   },
-  "scoreLockDoneScore": "Punteggio bloccata.",
+  "scoreLockDoneScore": "Punteggio bloccato.",
   "@scoreLockDoneScore": {
     "description": "Message after a score was locked."
   },
-  "scoreUnlockDoneScore": "Punteggio sbloccata.",
+  "scoreUnlockDoneScore": "Punteggio sbloccato.",
   "@scoreUnlockDoneScore": {
     "description": "Message after a score was unlocked."
   },
@@ -14729,19 +14729,19 @@
   "@scoreUnlockDoneGroup": {
     "description": "Message after a group was unlocked."
   },
-  "scoreLockDoneRound": "Manche bloccata.",
+  "scoreLockDoneRound": "Round bloccato.",
   "@scoreLockDoneRound": {
     "description": "Message after a round was locked."
   },
-  "scoreUnlockDoneRound": "Manche sbloccata.",
+  "scoreUnlockDoneRound": "Round sbloccato.",
   "@scoreUnlockDoneRound": {
     "description": "Message after a round was unlocked."
   },
-  "scoreLockCoverageChanged": "Ciò che copre è cambiato mentre la finestra era aperta. I numeri sopra sono aggiornati; controllali e conferma di nuovo.",
+  "scoreLockCoverageChanged": "Ciò che questa azione copre è cambiato mentre la finestra era aperta. I conteggi sopra sono aggiornati; controllali e conferma di nuovo.",
   "@scoreLockCoverageChanged": {
     "description": "Error in the lock dialog when a re-flight or move changed what the group or round lock reaches since it was shown."
   },
-  "cardsScoresNotPrintedLead": "{count, plural, =1{Punteggi non stampati per il turno {rounds}.} other{Punteggi non stampati per i turni {rounds}.}}",
+  "cardsScoresNotPrintedLead": "{count, plural, =1{Punteggio non stampato per il round {rounds}.} other{Punteggi non stampati per i round {rounds}.}}",
   "@cardsScoresNotPrintedLead": {
     "description": "Lead of the banner above Pre-fill cards when the score of a re-flown round is left blank. rounds is the list of round numbers, for example 1, 3.",
     "placeholders": {
@@ -14753,7 +14753,7 @@
       }
     }
   },
-  "cardsScoresNotPrintedText": "Lì conta un re-volo e non è stato possibile confermare quale volo conta (i risultati sono in corso di ricalcolo o non è stato possibile leggerli). Riapri il report tra poco; le schede vuote non sono interessate.",
+  "cardsScoresNotPrintedText": "Un re-flight conta lì e non è stato possibile confermare quali flight potrebbero contare (i risultati stanno being being ricalcolati o non è stato possibile leggerli). Apri di nuovo il report tra un momento; le schede vuote non sono interessate.",
   "@cardsScoresNotPrintedText": {
     "description": "Text of the banner above Pre-fill cards when the score of a re-flown round is left blank."
   },
