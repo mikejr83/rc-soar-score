@@ -297,14 +297,12 @@ Future<Map<Id, String>> _publicResultsUrls(
   Set<Id> contestIds,
 ) async {
   final base = baseUrl.replaceAll(RegExp(r'/+$'), '');
-  final found = await Future.wait([
-    for (final id in contestIds)
-      repository.publicationIdentityRepository.findForContest(id),
-  ]);
+  final found = await repository.publicationIdentityRepository.findForContests(
+    contestIds,
+  );
   return {
-    for (final publication in found)
-      if (publication != null &&
-          publication.contestId != null &&
+    for (final publication in found.values)
+      if (publication.contestId != null &&
           publication.visibility == PublicationVisibility.public &&
           publication.publishedAt != null)
         publication.contestId!:

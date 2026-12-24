@@ -21,6 +21,28 @@ class PublicationIdentityRepository extends DriftRepository
   }
 
   @override
+  Future<Map<core.Id, core.PublicationIdentity>> findForContests(
+    Iterable<core.Id> contestIds,
+  ) async {
+    final ids = contestIds.toSet();
+    if (ids.isEmpty) return {};
+    final found = await _store.whereIdIn('contest_id', ids);
+    // whereIdIn reads in 400-id chunks; UUIDv7 id order is the creation
+    // order, so sort here to keep it across chunk boundaries. A contest with
+    // several publications maps to the lowest id, the row findForContest
+    // returns.
+    found.sort((a, b) => a.id.compareTo(b.id));
+    final byContest = <core.Id, core.PublicationIdentity>{};
+    for (final publication in found) {
+      final contestId = publication.contestId;
+      if (contestId != null) {
+        byContest.putIfAbsent(contestId, () => publication);
+      }
+    }
+    return byContest;
+  }
+
+  @override
   Future<List<core.PublicationIdentity>> listForOwner(
     core.Id ownerPublicProfileId,
   ) => _store.whereId(
