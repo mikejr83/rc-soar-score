@@ -33,5 +33,5 @@ Drift database schema and the repository implementations for both SQLite (native
 
 ## Testing
 
-- Run: `dart test`
+- Run: `dart test` for a targeted run, or `scripts/test-scenarios.ps1 data` — the scenario runner passes the PostgreSQL environment through, so the suite is dual when a server is configured and SQLite-only otherwise.
 - Repository and schema tests run on SQLite and PostgreSQL. PostgreSQL runs through `scripts/test-postgres.ps1` (or `scripts/test-postgres.sh`), which starts a local server.

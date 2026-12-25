@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:math';
 
+import 'package:postgres/postgres.dart' as pg;
 import 'package:shelf/shelf.dart';
 import 'package:soar_score_api_handlers/soar_score_api_handlers.dart';
 import 'package:soar_score_core/soar_score_core.dart';
@@ -65,9 +67,24 @@ void main() {
     () {
       late Handler handler;
 
-      setUp(() {
+      setUp(() async {
+        // A fresh database per test, like the slice harnesses: the wiring
+        // must not depend on whatever the configured server's default
+        // database happens to hold.
+        final name =
+            'soar_handler_${DateTime.now().microsecondsSinceEpoch}_'
+            '${Random().nextInt(1 << 30)}';
+        final admin = await pg.Connection.open(
+          config!.named('postgres').toEndpoint(),
+          settings: config.toSettings(),
+        );
+        addTearDown(() async {
+          await admin.execute('DROP DATABASE IF EXISTS "$name" WITH (FORCE)');
+          await admin.close();
+        });
+        await admin.execute('CREATE DATABASE "$name"');
         handler = createServerHandler(
-          createPostgresDatabase(config!),
+          createPostgresDatabase(config.named(name)),
           authMiddleware: (inner) => inner,
         );
       });

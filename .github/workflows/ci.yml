@@ -110,13 +110,13 @@ jobs:
       matrix:
         include:
           - name: contest-app
-            flags: --scope="soar_score_contest"
+            scenario: contest
           - name: data
-            flags: --scope="soar_score_data"
+            scenario: data
           - name: server
-            flags: --scope="soar_score_server"
+            scenario: server
           - name: packages
-            flags: --ignore="soar_score_contest" --ignore="soar_score_data" --ignore="soar_score_server"
+            scenario: packages
     env:
       POSTGRES_PASSWORD: dev
       POSTGRES_HOST: localhost
@@ -126,7 +126,10 @@ jobs:
 
       - name: Start runner PostgreSQL
         # Uses the PostgreSQL preinstalled on the runner image: no image pull,
-        # so no Docker Hub rate limit.
+        # so no Docker Hub rate limit. Only the data and server jobs need it:
+        # the fast scenarios strip the PostgreSQL environment, and the
+        # contest-app and packages suites have no PostgreSQL tests.
+        if: matrix.name == 'data' || matrix.name == 'server'
         run: |
           sudo systemctl start postgresql.service
           until pg_isready -h localhost -p 5432; do sleep 1; done
@@ -148,10 +151,20 @@ jobs:
         run: melos bootstrap
 
       - name: Test
-        # Runs test/ in scoped projects. The contest app's integration_test/
-        # E2E journeys are not run here (they need the Windows desktop app);
-        # run them locally with scripts/e2e-contest.ps1.
-        run: melos test ${{ matrix.flags }} -c 2
+        # Runs the scenario's projects through scripts/test_scenarios.dart
+        # (timing report, skip guard, stale-database reaper). The contest
+        # app's integration_test/ E2E journeys are not run here (they need
+        # the Windows desktop app); run them locally with
+        # scripts/e2e-contest.ps1.
+        run: bash scripts/test-scenarios.sh ${{ matrix.scenario }}
+
+      - name: Test (PostgreSQL, sensitive slice files)
+        # The server's backend-sensitive slice tests against the runner
+        # PostgreSQL. The rest of the server suite already ran in fast mode
+        # above; the `full` scenario (every file, both backends) runs in the
+        # nightly sweep (.github/workflows/test-nightly.yml).
+        if: matrix.name == 'server'
+        run: bash scripts/test-scenarios.sh server --pg sensitive
 
       - name: Cancel the rest of the run
         # Fail fast: stop sibling jobs instead of letting them run to the end.

@@ -86,13 +86,14 @@ For non-trivial tasks, briefly communicate the relevant relationships found, the
 
 - Tests live in `test/` directories within each app and package.
 - Flutter apps use `flutter_test`; Dart CLI/API projects use `package:test`.
-- Run `melos test` for the monorepo or the targeted `dart test` / `flutter test` command for the affected project.
+- Run tests with the scenario runner: `scripts/test-scenarios.ps1` (or `.sh`) for everything fast, or `scripts/test-scenarios.ps1 <project>` for one project (`contest`, `self-score`, `server`, `data`, `core`, `api`, `handlers`, `sync`, `ui`, `ui-storage`, or `packages` for the shared-package set). Use the narrowest scenario that covers the change.
+- After changing backend-sensitive behavior, also run `scripts/test-scenarios.ps1 server --pg sensitive` (requires a configured PostgreSQL; `scripts/test_scenarios.dart --help` and `list` document the scenarios and the sensitive-file registry). `melos test` remains as the full-fidelity escape hatch; per-test debugging through the Dart-Code code lenses is unchanged.
 - Run `melos analyze` for Dart/Flutter static analysis.
 - The public website (`apps/soar_score_web`) is not managed by Melos; use its own npm scripts as documented in its `AGENTS.md`.
 
 ### End-to-end tests
 
-- Contest-app E2E tests live in `apps/soar_score_contest/integration_test/` and run locally through `scripts/e2e-contest.ps1` or `scripts/e2e-contest.sh`. The `-d web` / `-Device web` option runs them in headless Chrome against a token-free test server. CI does not run these tests; `melos test` covers `test/` only.
+- Contest-app E2E tests live in `apps/soar_score_contest/integration_test/` and run locally through `scripts/e2e-contest.ps1` or `scripts/e2e-contest.sh`. The `-d web` / `-Device web` option runs them in headless Chrome against a token-free test server. CI does not run these tests; the unit-test scenarios cover `test/` only.
 - Keep contest-app E2E coverage current. After changing contest-app pages, routes, widget keys, visible labels, flows, or demo data, run the E2E suite and update the affected journeys in the same PR. Extend the matching phase of `contest_lifecycle_journey_test.dart` for lifecycle changes. Add a standalone `*_test.dart` only for a feature outside the lifecycle, and explain why in the PR. See `apps/soar_score_contest/AGENTS.md` for the allowed standalone files.
 - Self-scoring E2E tests live in `apps/soar_score_self_score/integration_test/` and run through `scripts/e2e-score.sh` or `scripts/e2e-score.ps1`. Changes to its pages, flows, or widget labels must extend the matching journey phase in the same PR. See `apps/soar_score_self_score/AGENTS.md`.
 
