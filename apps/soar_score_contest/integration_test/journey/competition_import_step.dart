@@ -26,9 +26,9 @@ GliderScoreImportResult _snapshot({int scoredRounds = 2}) {
   final tables = <String, List<Map<String, Object?>>>{
     'Comps': [
       comp(1, _spring, 'F5J', '06/14/26 00:00:00'),
-      comp(2, 'E2E GS Old F3J', 'F3J', '05/01/25 00:00:00'),
+      comp(2, 'E2E GS Old F3B', 'F3B', '05/01/25 00:00:00'),
       comp(3, 'E2E GS Empty Cup', 'F5J', '08/09/26 00:00:00'),
-      comp(4, _autumn, 'F5J', '04/09/24 00:00:00'),
+      comp(4, _autumn, 'DurALES', '04/09/24 00:00:00'),
     ],
     'CompPilots': [
       {'CompNo': 1, 'PilotNo': 101},
@@ -54,10 +54,11 @@ GliderScoreImportResult _snapshot({int scoredRounds = 2}) {
     'Dur': [
       for (final no in [1, 3, 4]) {'CompNo': no, 'durTargetTime': 600},
     ],
-    // The Spring Open: two rounds, one group of two. The scores are what the
-    // F5J calculator gives for these flights, so the check against
-    // GliderScore's own score passes: 9:00 and 100 m high with a 50 point
-    // landing is 540, 8:50 and 60 m with a 30 point landing is 510.
+    // Two rounds, one group of two, in an F5J competition (Spring) and an
+    // ALES one (Autumn). The scores are what each calculator gives for these
+    // flights, so the check against GliderScore's own score passes. 9:00
+    // with a 50 point landing is 540 in F5J from 100 m and 590 in ALES;
+    // 8:30 with a 30 point landing is 510 in F5J from 60 m and 540 in ALES.
     'Scores': [
       for (final compNo in [1, 4])
         for (var round = 1; round <= 2; round++)
@@ -74,9 +75,12 @@ GliderScoreImportResult _snapshot({int scoredRounds = 2}) {
               if (round <= scoredRounds) ...{
                 'Updated': 'True',
                 'Time1Mins': pilot == 1 ? 900 : 830,
-                'FlightScoreDeduction': pilot == 1 ? 100 : 60,
+                // The F5J launch height; ALES has none.
+                if (compNo == 1) 'FlightScoreDeduction': pilot == 1 ? 100 : 60,
                 'Landing': pilot == 1 ? 50 : 30,
-                'RawScore': pilot == 1 ? 540 : 510,
+                'RawScore': compNo == 1
+                    ? (pilot == 1 ? 540 : 510)
+                    : (pilot == 1 ? 590 : 540),
               } else
                 'Updated': 'False',
             },
@@ -139,13 +143,13 @@ Future<void> importCompetitionsFromGliderScore(
   await tapVisible(tester, _key('import-competitions'));
   await pumpUntilFound(tester, _key('competition-import-row-1'));
   expect(find.text(l10n.competitionImportChosenCount(0)), findsOneWidget);
-  // Newest start first: Empty Cup (Aug 2026), Spring Open (Jun 2026), Old F3J.
+  // Newest start first: Empty Cup (Aug 2026), Spring Open (Jun 2026), Old F3B.
   double top(int no) =>
       tester.getTopLeft(_key('competition-import-row-$no')).dy;
   expect(top(3), lessThan(top(1)));
   expect(top(1), lessThan(top(2)));
   expect(
-    find.textContaining(l10n.competitionImportReasonClassNotSupportedYet),
+    find.textContaining(l10n.competitionImportReasonClassOutOfScope),
     findsOneWidget,
   );
   expect(

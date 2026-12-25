@@ -27,6 +27,10 @@ abstract class ClassScoreMapper {
     required bool openFlights,
   });
 
+  /// Whether GliderScore's `RawScore` of this class is rounded to the group
+  /// score decimals, so the check against it rounds Soar Score's the same way.
+  bool get sourceRoundsRawScore => false;
+
   /// One scored flight's values, or the reason it cannot be represented.
   FlightValues mapFlight(FlightDraft flight, ScoreMappingContext context);
 }
@@ -42,6 +46,9 @@ class ScoreMappingContext {
   /// `F5JMotorRestartOption`: 0 not allowed, 1 and 2 allowed (the flag zeroes
   /// the flight); null in files that predate it.
   final int? restartOption;
+
+  /// The working time of the class, or the target time of a class that has
+  /// only that (Thermal Duration and ALES).
   final num workingTimeSeconds;
   final LandingSelection landing;
 }

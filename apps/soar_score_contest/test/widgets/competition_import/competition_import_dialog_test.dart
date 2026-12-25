@@ -120,7 +120,7 @@ void main() {
       isNull,
     );
     expect(
-      find.textContaining(l10n.competitionImportReasonClassNotSupportedYet),
+      find.textContaining(l10n.competitionImportReasonClassOutOfScope),
       findsOneWidget,
     );
     expect(

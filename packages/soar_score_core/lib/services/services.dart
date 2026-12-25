@@ -30,6 +30,7 @@ export 'glider_score_landing.dart';
 export 'glider_score_contest_mapper.dart';
 export 'glider_score_draw_builder.dart';
 export 'glider_score_draw_mapper.dart';
+export 'glider_score_duration_mapping.dart';
 export 'csv_pilot_reader.dart';
 export 'glider_score_pilot_mapper.dart';
 export 'pilot_import_matcher.dart';

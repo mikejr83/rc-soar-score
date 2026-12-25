@@ -164,7 +164,7 @@ void main() {
   });
 
   group('classes', () {
-    test('the reference file: F5J and F5L importable, F3J skipped', () {
+    test('the reference file: F5J, F3J and F5L importable', () {
       final d = _map('comps_reference.json');
       expect(
         [for (final c in d.contests) c.sourceCompNo],
@@ -174,8 +174,8 @@ void main() {
         expect(_comp(d, no).status, ContestImportStatus.importable);
         expect(_comp(d, no).disciplineType, 'F5J');
       }
-      expect(_comp(d, 20).status, ContestImportStatus.skipped);
-      expect(_comp(d, 20).reason, ContestImportReason.classNotSupportedYet);
+      expect(_comp(d, 20).status, ContestImportStatus.importable);
+      expect(_comp(d, 20).disciplineType, 'F3J');
       final f5l = _comp(d, 40);
       expect(f5l.status, ContestImportStatus.importable);
       expect(f5l.disciplineType, 'F5L');
@@ -191,7 +191,7 @@ void main() {
         ContestImportWarning.workingTimeAssumed,
         ContestImportWarning.landingTableNotImported,
       });
-      expect(_comp(d, 20).participants, isEmpty);
+      expect(_comp(d, 20).participants, isNotEmpty);
     });
 
     test('an unknown class is skipped with its own reason', () {
@@ -1029,7 +1029,7 @@ void main() {
       final d = _map('comps_reference.json');
       final used = d.pilotsUsedBy({22});
       expect(used.length, _comp(d, 22).participants.length);
-      expect(d.pilotsUsedBy({20}), isEmpty, reason: 'skipped comp');
+      expect(d.pilotsUsedBy({999}), isEmpty, reason: 'no such comp');
       expect(d.pilotsUsedBy({}), isEmpty);
       final both = d.pilotsUsedBy({21, 22});
       expect([

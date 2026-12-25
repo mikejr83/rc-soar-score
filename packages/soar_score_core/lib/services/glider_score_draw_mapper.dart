@@ -21,7 +21,14 @@ import 'glider_score_contest_mapper.dart';
 /// with a reason code and the others proceed.
 class GliderScoreDrawMapper {
   const GliderScoreDrawMapper({
-    this.supportedClasses = const {'F5J', 'F3L', 'F5L'},
+    this.supportedClasses = const {
+      'F5J',
+      'F3L',
+      'F5L',
+      'F3J',
+      'DurGeneral',
+      'DurALES',
+    },
   });
 
   /// The `GSCompClass` values a draw is imported for.

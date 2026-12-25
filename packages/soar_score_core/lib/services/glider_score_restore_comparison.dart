@@ -1,5 +1,7 @@
+import '../enums/rounding_mode.dart';
 import '../models/imports/contest_import_plan.dart';
 import '../models/imports/restore_plan.dart';
+import '../scoring/group/final_rounding.dart';
 import '../scoring/profile/duration_scoring_profile.dart';
 
 /// The outcome of recalculating every restored flight.
@@ -42,11 +44,14 @@ class GliderScoreRestoreComparison {
   ///
   /// The caller resolves the profile from the contest's stored discipline
   /// and rules version; a discipline with no scoring profile fails there.
+  /// With [rawScoreDecimals], Soar Score's score is rounded half up to them
+  /// first, as GliderScore stored its own; the stored score stays unrounded.
   RestoreComparisonResult check(
     List<RestoredFlight> flights, {
     required DurationScoringProfile profile,
     required Map<String, Object?> overrides,
     required Map<String, double> landingPoints,
+    int? rawScoreDecimals,
   }) {
     // One profile for the gate; a flight's raw score is read through it.
     double rawScore(Map<String, Object?> components, double bonus) => profile
@@ -68,6 +73,13 @@ class GliderScoreRestoreComparison {
           error = 'landing "$entry" is not in the landing table';
         } else {
           actual = rawScore(flight.components, bonus);
+          if (rawScoreDecimals != null) {
+            actual = applyFinalRounding(
+              actual,
+              RoundingMode.round,
+              rawScoreDecimals,
+            );
+          }
         }
       } on Object catch (e) {
         error = '$e';

@@ -503,8 +503,8 @@ void main() {
             rows: const [
               {
                 'CompNo': 3,
-                'CompName': 'F3J only',
-                'GSCompClass': 'F3J',
+                'CompName': 'F3B only',
+                'GSCompClass': 'F3B',
                 'CompDate': '06/14/26 00:00:00',
               },
             ],

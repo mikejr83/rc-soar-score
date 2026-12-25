@@ -112,6 +112,7 @@ class GliderScoreRestoreMapper {
     )?.toInt();
     final workingTime =
         contest.config?.discipline['working_time'] as num? ??
+        contest.config?.discipline['target_time'] as num? ??
         GliderScoreContestMapper.number(durRow?['durTargetTime']) ??
         600;
 
@@ -354,6 +355,9 @@ class GliderScoreRestoreMapper {
       trailingUnflownRounds: draw.probablyUnflownRounds,
       completedByDefault: scored.isNotEmpty && partlyFlown.isEmpty,
       warnings: warnings,
+      rawScoreDecimals: scoreMapper.sourceRoundsRawScore
+          ? contest.config?.core['decimal_places'] as int?
+          : null,
     );
     return RestorePlan(
       sourceCompNo: plan.sourceCompNo,
@@ -369,6 +373,7 @@ class GliderScoreRestoreMapper {
       trailingUnflownRounds: plan.trailingUnflownRounds,
       completedByDefault: plan.completedByDefault,
       warnings: plan.warnings,
+      rawScoreDecimals: plan.rawScoreDecimals,
       contentHash: contentHashOf(plan),
     );
   }

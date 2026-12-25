@@ -177,7 +177,7 @@ packages/soar_score_core/lib/models/imports/pilot_import_draft.dart a7a2238e8fb9
 packages/soar_score_core/lib/models/imports/pilot_import_link.dart 0bb70ce0c7e7da1f
 packages/soar_score_core/lib/models/imports/pilot_import_match.dart 512ba94fdb5b5b54
 packages/soar_score_core/lib/models/imports/pilot_import_outcome.dart 911cdb212bb291cc
-packages/soar_score_core/lib/models/imports/restore_plan.dart 03e17bcd005ac18c
+packages/soar_score_core/lib/models/imports/restore_plan.dart 0ea8732ae26b3ebf
 packages/soar_score_core/lib/models/landing/landing.dart 76f67bc0c29b6c7d
 packages/soar_score_core/lib/models/landing/landing_result.dart 8aa232a727d18d9e
 packages/soar_score_core/lib/models/landing/landing_table.dart cf21a445b83b9933

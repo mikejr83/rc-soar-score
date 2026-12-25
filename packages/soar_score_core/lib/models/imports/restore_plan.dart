@@ -411,6 +411,7 @@ class RestorePlan {
     this.completedByDefault = false,
     this.warnings = const [],
     this.contentHash = '',
+    this.rawScoreDecimals,
   });
 
   final int sourceCompNo;
@@ -450,6 +451,10 @@ class RestorePlan {
   /// Hash of what this plan restores, not of the file: equal for the same
   /// content however many times and from whichever copy of the file.
   final String contentHash;
+
+  /// The decimals GliderScore rounded its `RawScore` to, or null when it is
+  /// compared as it is.
+  final int? rawScoreDecimals;
 
   bool get isImportable => status == RestoreStatus.importable;
 

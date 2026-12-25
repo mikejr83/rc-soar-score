@@ -747,6 +747,48 @@ void _tests(Backend backend) {
       });
     }
 
+    // Real competitions. Comp 20 records times to two decimals and scores to
+    // one, and GliderScore normalises the rounded raw score.
+    for (final (comp, type, table, tolerance) in [
+      (20, 'F3J', core.SystemLandingTables.f3jStandardId, 0.25),
+      (2, 'ThermalDuration', null, 0.51),
+      (23, 'ALES', core.SystemLandingTables.alesStandardId, 0.51),
+    ]) {
+      test('$type comp $comp is restored and matches', () async {
+        final plan = _mapped('duration_reference.json', comp);
+        final done = await restore(plan) as core.CompetitionRestored;
+        expect(done.flightCount, plan.flights.length);
+        final setup = await inst.db
+            .customSelect(
+              'SELECT p.type AS type, r.landing_table_id AS lt '
+              'FROM contest_configuration_revisions r '
+              'JOIN discipline_profiles p ON p.id = r.discipline_profile_id '
+              "WHERE r.contest_id = '${done.contestId.value}'",
+            )
+            .getSingle();
+        expect(setup.read<String>('type'), type);
+        final pinned = setup.read<String>('lt');
+        if (table != null) {
+          expect(pinned, table.value);
+        } else {
+          // A table of metres no Thermal table has: the file's own.
+          final entry = await inst.db
+              .customSelect(
+                'SELECT name FROM landing_tables '
+                "WHERE id = '$pinned' AND owner_account_id IS NOT NULL",
+              )
+              .getSingle();
+          expect(entry.read<String>('name'), 'F3J Enter Dist');
+        }
+        final soar = await soarScores(done.contestId);
+        final gs = gsScores('duration_reference.json', comp);
+        expect(soar, hasLength(plan.flights.length));
+        for (final e in soar.entries) {
+          expect(e.value, closeTo(gs[e.key]!, tolerance), reason: e.key);
+        }
+      });
+    }
+
     test('an F3L penalty comes off the total of the pilot', () async {
       final done = await restore(
         _mapped('res_synthetic.json', 9401),

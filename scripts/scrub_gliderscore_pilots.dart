@@ -58,6 +58,9 @@
 //                             1, 2 and NULL, restart zeros, a floored zero,
 //                             all-zero flights, partly flown rounds, a retired
 //                             pilot and unflown trailing rounds)
+//   duration_reference.json   real comps 20 (F3J), 2 (DurGeneral) and 23
+//                             (DurALES) with their Scores rows and landing
+//                             tables (#575)
 //   scores_edge_cases.json    hand-built comps: a partial landing match, a
 //                             reconstructed landing table, a retired pilot
 //                             with no scores, a subset re-flight and
@@ -534,6 +537,7 @@ Map<String, String> _competitionFixtures(
     String sourceDbFile = 'GliderScoreData.mdb',
     List<Map<String, Object?>> extraCompPilots = const [],
     bool dropCompId = false,
+    bool unmarkTestPilots = false,
   }) {
     final nos = compNos.toSet();
     bool inScope(Map<String, Object?> r) => nos.contains(r['CompNo']);
@@ -553,7 +557,15 @@ Map<String, String> _competitionFixtures(
         'CompPilots': cp,
         'Pilots': [
           for (final no in pilotNos.toList()..sort())
-            if (pilotsByNo[no] != null) pilotsByNo[no]!,
+            if (pilotsByNo[no] != null)
+              if (unmarkTestPilots)
+                {
+                  ...pilotsByNo[no]!,
+                  'LastName': (pilotsByNo[no]!['LastName']! as String)
+                      .replaceFirst(RegExp('^ZZ'), ''),
+                }
+              else
+                pilotsByNo[no]!,
         ],
         if (withRoles) 'Roles': roles,
         'Dur': [
@@ -694,6 +706,17 @@ Map<String, String> _competitionFixtures(
         extraTables: {...landing(refNos), 'Scores': scoresOf(refNos)},
       ),
       'scores_edge_cases.json': _scoreEdgeCases(),
+      // One competition each of F3J, DurGeneral and DurALES (#575). Every
+      // pilot of the DurGeneral one is a GliderScore test user, which an
+      // import leaves out, so the mark is taken off their fake names.
+      'duration_reference.json': snapshot(
+        const [20, 2, 23],
+        extraTables: {
+          ...landing(const [20, 2, 23]),
+          'Scores': scoresOf(const [20, 2, 23]),
+        },
+        unmarkTestPilots: true,
+      ),
       'reimport_v1.json': snapshot(
         const [19],
         extraTables: {...extra19, 'Scores': early},

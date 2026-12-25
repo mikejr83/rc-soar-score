@@ -521,9 +521,9 @@ void main() {
         DrawImportReason.noDraw,
       );
       refuses(
-        mapper.mapCompetition(_file(_simple(), compClass: 'F3J'), _target()),
+        mapper.mapCompetition(_file(_simple(), compClass: 'F3B'), _target()),
         DrawImportReason.classNotSupported,
-        detail: 'F3J',
+        detail: 'F3B',
       );
       refuses(
         mapper.mapCompetition(
