@@ -239,3 +239,14 @@ No scored F3L or F5L competition from GliderScore was available. The mapping is 
 - The persistence ticket (#746) implements the table and the one-transaction-per-competition importer; the wizard (#747) shows the "draw and scores not imported" note and the already-imported refusal.
 - Phases C and D build on the same table and must check the empty-draw rule before filling.
 - B3 tests (#746) must cover: the unique index on both databases; two concurrent imports of one competition leave exactly one contest and report `already_imported` for the other; a different fingerprint is allowed; delete then re-import works; signed-in, local-only and missing-account (`import_no_account`, nothing written) targets; audit events present after success and absent after a rolled-back competition; one profile shared by two competitions gets one stamp per operation and survives deleting one contest.
+
+## Amendment 4: F3J, Thermal Duration and ALES (#575)
+
+The import restores `F3J`, `DurGeneral` (Thermal Duration) and `DurALES` (ALES). The rules of amendment 2 apply. What GliderScore does is in [`other-disciplines.md`](../../plan/research/gliderscore-mdb-import/other-disciplines.md).
+
+- `durTargetTime` is `working_time` in F3J and `target_time` in the other two. There is one for the whole contest.
+- An F3J `FlightScoreDeduction` of 30 with no landing is `late_landing`. Any other deduction refuses the competition.
+- A Thermal Duration or ALES time more than 60 seconds past the target sets `overflight_gt_one_min`. `LandingOver75m` sets `out_of_bounds`, and the motor restart flag sets `motor_restart` in ALES. Only one of the three is set.
+- `Penalty` is `cumulative_penalty`.
+- The landing table is a shipped table of the class (F3J Standard or Distance, Thermal Standard, ALES Standard) when it awards the same, and otherwise the competition's own table rebuilt.
+- GliderScore rounds `RawScore` half up to `GroupScoreDecimals`. The gate rounds Soar Score's raw score the same way for these three classes. Stored scores are not rounded. The other classes compare as before.

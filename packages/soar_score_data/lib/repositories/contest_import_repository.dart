@@ -690,6 +690,7 @@ class ContestImportRepository extends DriftRepository
       landingPoints: {
         for (final r in results) r.entryKey: r.pointValue.toDouble(),
       },
+      rawScoreDecimals: restore.rawScoreDecimals,
     );
     if (!comparison.passed) {
       throw _GateFailed(
@@ -735,6 +736,10 @@ class ContestImportRepository extends DriftRepository
         'f5jDistance' => core.SystemLandingTables.f5jDistanceId,
         'resStandard' => core.SystemLandingTables.resStandardId,
         'resDistance' => core.SystemLandingTables.resDistanceId,
+        'f3jStandard' => core.SystemLandingTables.f3jStandardId,
+        'f3jDistance' => core.SystemLandingTables.f3jDistanceId,
+        'thermalStandard' => core.SystemLandingTables.thermalStandardId,
+        'alesStandard' => core.SystemLandingTables.alesStandardId,
         _ => throw StateError('unknown landing table $systemTable'),
       };
     }

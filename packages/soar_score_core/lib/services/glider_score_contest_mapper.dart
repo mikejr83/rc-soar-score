@@ -6,6 +6,7 @@ import '../models/contest/contest_config.dart';
 import '../models/imports/contest_import_draft.dart';
 import '../models/imports/glider_score_import_result.dart';
 import '../models/imports/pilot_import_draft.dart';
+import 'glider_score_duration_mapping.dart';
 import 'glider_score_pilot_mapper.dart';
 import 'glider_score_res_mapping.dart';
 import 'glider_score_score_mapping.dart';
@@ -190,6 +191,9 @@ class GliderScoreContestMapper {
       'F5J': F5jClassMapper(),
       'F3L': F3lClassMapper(),
       'F5L': F5lClassMapper(),
+      'F3J': F3jClassMapper(),
+      'DurGeneral': ThermalClassMapper(),
+      'DurALES': AlesClassMapper(),
     },
     this.pilotMapper = const GliderScorePilotMapper(),
   });
@@ -207,9 +211,6 @@ class GliderScoreContestMapper {
   /// Why each class that is not registered is not imported. A class missing
   /// from this table is [ContestImportReason.classUnknown].
   static const skippedClasses = <String, String>{
-    'F3J': ContestImportReason.classNotSupportedYet,
-    'DurGeneral': ContestImportReason.classNotSupportedYet,
-    'DurALES': ContestImportReason.classNotSupportedYet,
     'F3B': ContestImportReason.classOutOfScope,
     'F3K': ContestImportReason.classOutOfScope,
     'F5B': ContestImportReason.classOutOfScope,

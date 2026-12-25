@@ -4,7 +4,7 @@ import 'package:soar_score_core/soar_score_core.dart';
 import 'pilot_import_fakes.dart';
 
 /// A GliderScore snapshot with two importable F5J competitions that share a
-/// pilot (each with two rounds of scores), one F3J (skipped) and one F5J
+/// pilot (each with two rounds of scores), one F3B (skipped) and one F5J
 /// nobody flies in (blocked).
 GliderScoreImportResult competitionsSnapshot() {
   Map<String, Object?> comp(int no, String name, String cls) => {
@@ -17,7 +17,7 @@ GliderScoreImportResult competitionsSnapshot() {
     'Comps': [
       comp(1, 'Spring Open', 'F5J'),
       comp(2, 'Autumn Open', 'F5J'),
-      comp(3, 'Old F3J', 'F3J'),
+      comp(3, 'Old F3B', 'F3B'),
       comp(4, 'Empty Cup', 'F5J'),
     ],
     'CompPilots': [

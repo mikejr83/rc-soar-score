@@ -37,19 +37,19 @@ With `t` the flight time in seconds, `T` the competition's `durTargetTime` and `
 
 The Thermal Standard table is points 0 to 100 in steps of 1, so it covers the points table too.
 
-## What each competition would do today
+## What each competition does
 
-Raw scores were checked against the Soar Score profiles by `gliderscore_parity_test.dart` (#1077). Draws were checked by running the current draw mapper with the three classes allowed.
+Every pilot of competitions 1, 2, 4, 11 and 12 is a GliderScore test user (last name starting with `ZZ`). The import leaves those out, so it blocks all five with no participants, whatever their scores. Only competitions 20 and 23 import from this file. The other columns below are what was found with the test users kept, so the rules could be checked.
 
-| Competition    | Flights | Result                                                                                                                                                  |
-| -------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1, F3J         | 485     | Refused: one pilot is in two groups of round 1. Round 1 was also scored with a 9:00 working time, so 22 flights differ under the 10:00 the file records |
-| 11, F3J        | 0       | Refused: no draw                                                                                                                                        |
-| 20, F3J        | 60      | Imports, if the raw score comparison allows GliderScore's rounding. 26 flights differ by up to 0.05 without that                                        |
-| 2, DurGeneral  | 28      | Imports                                                                                                                                                 |
-| 4, DurGeneral  | 882     | Refused: a flight is credited to another round (`credit_moved`)                                                                                         |
-| 12, DurGeneral | 70      | Draw imports, but one flight's raw score is 10 points below its time with nothing in the file to explain it, so the raw score comparison fails          |
-| 23, DurALES    | 126     | Imports                                                                                                                                                 |
+| Competition    | Flights | With the file as it is   | With the test users kept                                                                                               |
+| -------------- | ------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| 1, F3J         | 485     | Blocked: no participants | Refused: one pilot is in two groups of round 1. Round 1 was also scored with a 9:00 working time, so 22 flights differ |
+| 11, F3J        | 0       | Blocked: no participants | Refused: no draw                                                                                                       |
+| 20, F3J        | 60      | Imports                  | 26 raw scores differ by up to 0.05 unless the comparison allows GliderScore's rounding                                 |
+| 2, DurGeneral  | 28      | Blocked: no participants | Imports                                                                                                                |
+| 4, DurGeneral  | 882     | Blocked: no participants | Refused: a flight is credited to another round (`credit_moved`)                                                        |
+| 12, DurGeneral | 70      | Blocked: no participants | Refused: one raw score is 10 points below its time, with nothing in the file to explain it                             |
+| 23, DurALES    | 126     | Imports                  | The same                                                                                                               |
 
 ## Open questions
 

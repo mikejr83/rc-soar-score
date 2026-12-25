@@ -36,6 +36,10 @@ Map<String, double> _landingPoints(LandingSelection? landing) {
     'f5jStandard' => SystemLandingTables.f5jStandard,
     'resDistance' => SystemLandingTables.resDistance,
     'resStandard' => SystemLandingTables.resStandard,
+    'f3jDistance' => SystemLandingTables.f3jDistance,
+    'f3jStandard' => SystemLandingTables.f3jStandard,
+    'thermalStandard' => SystemLandingTables.thermalStandard,
+    'alesStandard' => SystemLandingTables.alesStandard,
     _ => null,
   };
   return {
@@ -84,10 +88,14 @@ void main(List<String> args) {
         profile: switch (plan.contest.disciplineType) {
           'F3L' => F3lProfile(),
           'F5L' => F5lProfile(),
+          'F3J' => F3jProfile(),
+          'ThermalDuration' => ThermalProfile(),
+          'ALES' => AlesProfile(),
           _ => F5jProfile(),
         },
         overrides: plan.contest.config?.discipline ?? const {},
         landingPoints: _landingPoints(plan.landing),
+        rawScoreDecimals: plan.rawScoreDecimals,
       );
       io.stdout.writeln(
         '${file.path} comp ${plan.sourceCompNo}: ${result.checked} flights, '

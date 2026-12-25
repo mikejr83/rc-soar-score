@@ -44,7 +44,7 @@ half-imported contest.
 - The draw: rounds, groups and every pilot's place as GliderScore drew it. The
   draw is a copy; it cannot be reproduced from a seed.
 - Every scored flight: time, launch height, landing, penalty and motor restart
-  (F3L and F5L have no launch height or motor restart). Each becomes an official score, with a record that says it was restored from
+  (only F5J has a launch height, and only F5J and ALES have a motor restart). Each becomes an official score, with a record that says it was restored from
   GliderScore.
 - Re-flights of whole groups. Soar Score shows each as an extra group after the
   regular groups of its round, so the group number differs from GliderScore's.
@@ -91,6 +91,17 @@ in GliderScore, so compare the results with your own before you rely on them.
 - A penalty is taken off the pilot's total, as in GliderScore, not off the
   flight.
 
+## F3J, Thermal Duration and ALES
+
+GliderScore's `DurGeneral` class is imported as Thermal Duration and `DurALES` as ALES.
+
+- GliderScore's target time is the working time in F3J and the target time in the other two.
+- A deduction of 30 points in F3J is a late landing. Any other deduction, or a deduction on a flight with a landing, is not imported.
+- A Thermal Duration or ALES time more than a minute past the target is imported as an over-flight, which scores zero in Soar Score. No competition with such a flight has been checked: if GliderScore scored it, the check below stops the import.
+- A penalty is taken off the pilot's total, as in GliderScore.
+- GliderScore stores the score rounded to the decimals of the group score. The check compares Soar Score's score rounded the same way, and the contest keeps the unrounded score. Group scores can differ by a little when times have more decimals than group scores.
+- One working or target time applies to the whole contest. A competition in which it changed between rounds is not imported.
+
 ## What the warnings mean
 
 - _GliderScore records no working time for this class_: see _F3L and F5L_ above.
@@ -124,8 +135,7 @@ in GliderScore, so compare the results with your own before you rely on them.
 
 ## Which competitions can be imported
 
-- **F5J**, **F3L** and **F5L** competitions can be imported.
-- **F3J**, **DurGeneral** and **DurALES** are planned but not imported yet.
+- **F5J**, **F3J**, **F3L**, **F5L**, **DurGeneral** (Thermal Duration) and **DurALES** (ALES) competitions can be imported.
 - **F3B**, **F3K**, **F5B**, speed and electric classes are not supported by Soar
   Score.
 - A competition is also blocked when its settings or date are missing from the

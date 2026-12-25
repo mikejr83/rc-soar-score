@@ -667,10 +667,10 @@ void main() {
     });
 
     test('a class without a restore is refused with the contest reason', () {
-      final plans = _mapper.map(_snapshot('comps_reference.json'));
-      final f3j = plans.firstWhere((p) => p.contest.sourceClass == 'F3J');
-      expect(f3j.status, RestoreStatus.refused);
-      expect(f3j.reason, ContestImportReason.classNotSupportedYet);
+      final plans = _mapper.map(_snapshot('comps_edge_cases.json'));
+      final unknown = plans.firstWhere((p) => p.sourceCompNo == 9004);
+      expect(unknown.status, RestoreStatus.refused);
+      expect(unknown.reason, ContestImportReason.classUnknown);
     });
 
     test('a file without Scores is refused, not thrown at', () {
