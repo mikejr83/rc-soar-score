@@ -12,215 +12,6 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
-  String get workspaceAttentionEmptyText =>
-      'Jede abgeschlossene Runde enthält alle ihre Bewertungen und es sind keine Prüfungsanfragen offen.';
-
-  @override
-  String get workspaceAttentionEmptySynced =>
-      'Jede abgeschlossene Runde enthält alle ihre Bewertungen, es sind keine Prüfungsanfragen offen und alles wurde synchronisiert.';
-
-  @override
-  String get scoreLockMenuScore => 'Punktwert sperren';
-
-  @override
-  String get scoreUnlockMenuScore => 'Punktwert entsperren';
-
-  @override
-  String get scoreLockMenuGroup => 'Gruppe sperren';
-
-  @override
-  String get scoreUnlockMenuGroup => 'Gruppe entsperren';
-
-  @override
-  String get scoreLockMenuRound => 'Runde sperren';
-
-  @override
-  String get scoreUnlockMenuRound => 'Runde entsperren';
-
-  @override
-  String get scoreLockNoteAdmin => 'Verwaltung gesperrt: Zuerst entsperren';
-
-  @override
-  String get scoreLockNoteUnsavedRows =>
-      'Zuerst die nicht gespeicherten Zeilen speichern oder verwerfen';
-
-  @override
-  String get scoreLockNoteUnsavedRow =>
-      'Zuerst die Änderungen dieser Zeile speichern oder verwerfen';
-
-  @override
-  String get scoreLockToolbarHint =>
-      'Sperrt diese Gruppe, sodass nichts darin geändert werden kann.';
-
-  @override
-  String scoreLockedScoresChip(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Punktwerte gesperrt',
-      one: '1 Punktwert gesperrt',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String scoreLockTitleScore(String pilot) {
-    return 'Punktwert von $pilot sperren?';
-  }
-
-  @override
-  String scoreUnlockTitleScore(String pilot) {
-    return 'Punktwert von $pilot entsperren?';
-  }
-
-  @override
-  String scoreLockTitleGroup(String group, int round) {
-    return 'Gruppe $group von Runde $round sperren?';
-  }
-
-  @override
-  String scoreUnlockTitleGroup(String group, int round) {
-    return 'Gruppe $group von Runde $round entsperren?';
-  }
-
-  @override
-  String scoreLockTitleRound(int round) {
-    return 'Runde $round sperren?';
-  }
-
-  @override
-  String scoreUnlockTitleRound(int round) {
-    return 'Runde $round entsperren?';
-  }
-
-  @override
-  String scoreLockBodyScore(int round, String group) {
-    return 'Bis zur Entsperrung kann niemand diesen Punktwert in Runde $round, Gruppe $group eingeben, korrigieren, verschieben oder prüfen.';
-  }
-
-  @override
-  String scoreUnlockBodyScore(int round, String group) {
-    return 'Hebt die eigene Sperre dieses Punktwerts in Runde $round, Gruppe $group auf. Die Eingabe hängt auch von Gruppe, Runde und Wettbewerb ab: Ist eines davon gesperrt oder der Wettbewerb abgeschlossen, bleibt die Eingabe geschlossen.';
-  }
-
-  @override
-  String scoreLockBodyGroup(int scores) {
-    String _temp0 = intl.Intl.pluralLogic(
-      scores,
-      locale: localeName,
-      other: 'Sperrt die $scores Punktwerte dieser Gruppe.',
-      one: 'Sperrt den 1 Punktwert dieser Gruppe.',
-    );
-    return '$_temp0 Bis zur Entsperrung kann niemand sie eingeben, korrigieren, verschieben oder prüfen.';
-  }
-
-  @override
-  String scoreUnlockBodyGroup(int scores) {
-    String _temp0 = intl.Intl.pluralLogic(
-      scores,
-      locale: localeName,
-      other:
-          'Hebt die eigene Sperre dieser Gruppe für ihre $scores Punktwerte auf.',
-      one: 'Hebt die eigene Sperre dieser Gruppe für ihren 1 Punktwert auf.',
-    );
-    return '$_temp0 Einzeln gesperrte Punktwerte bleiben gesperrt, und die Eingabe hängt weiterhin von Runde und Wettbewerb ab.';
-  }
-
-  @override
-  String scoreLockBodyRound(int groups, int scores) {
-    String _temp0 = intl.Intl.pluralLogic(
-      groups,
-      locale: localeName,
-      other: '$groups Gruppen',
-      one: '1 Gruppe',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      scores,
-      locale: localeName,
-      other: '$scores Punktwerte',
-      one: '1 Punktwert',
-    );
-    return 'Sperrt $_temp0 und $_temp1 dieser Runde. Bis zur Entsperrung kann niemand sie eingeben, korrigieren, verschieben oder prüfen.';
-  }
-
-  @override
-  String scoreUnlockBodyRound(int groups, int scores) {
-    String _temp0 = intl.Intl.pluralLogic(
-      groups,
-      locale: localeName,
-      other: '$groups Gruppen',
-      one: '1 Gruppe',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      scores,
-      locale: localeName,
-      other: '$scores Punktwerte',
-      one: '1 Punktwert',
-    );
-    return 'Hebt die Sperre dieser Runde für $_temp0 und $_temp1 auf. Einzeln gesperrte Gruppen und Punktwerte bleiben gesperrt, und die Eingabe hängt weiterhin vom Wettbewerb ab.';
-  }
-
-  @override
-  String scoreLockAlready(String lock) {
-    String _temp0 = intl.Intl.selectLogic(lock, {
-      'lock': 'Es ist bereits gesperrt.',
-      'other': 'Es ist bereits entsperrt.',
-    });
-    return '$_temp0 Es ändert sich nichts.';
-  }
-
-  @override
-  String get scoreLockNoteLabel => 'Notiz (optional)';
-
-  @override
-  String get scoreLockNoteHelp => 'Nur Wettbewerbsleiter sehen diese Notiz.';
-
-  @override
-  String get scoreLockConfirm => 'Sperren';
-
-  @override
-  String get scoreUnlockConfirm => 'Entsperren';
-
-  @override
-  String get scoreLockClose => 'Schließen';
-
-  @override
-  String get scoreLockRetry => 'Erneut versuchen';
-
-  @override
-  String get scoreLockStale =>
-      'Dies wurde geändert, während der Dialog offen war. Die Seite zeigt jetzt den gespeicherten Stand; versuchen Sie es erneut.';
-
-  @override
-  String get scoreLockFailed => 'Die Sperre konnte nicht geändert werden.';
-
-  @override
-  String get scoreLockFollowUpFailed =>
-      'Entsperrt, aber die Ergebnisse konnten nicht aktualisiert werden. Versuchen Sie es erneut, um abzuschließen.';
-
-  @override
-  String get scoreLockDoneScore => 'Punktwert gesperrt.';
-
-  @override
-  String get scoreUnlockDoneScore => 'Punktwert entsperrt.';
-
-  @override
-  String get scoreLockDoneGroup => 'Gruppe gesperrt.';
-
-  @override
-  String get scoreUnlockDoneGroup => 'Gruppe entsperrt.';
-
-  @override
-  String get scoreLockDoneRound => 'Runde gesperrt.';
-
-  @override
-  String get scoreUnlockDoneRound => 'Runde entsperrt.';
-
-  @override
-  String get scoreLockCoverageChanged =>
-      'Was gesperrt wird, hat sich geändert, während der Dialog offen war. Die Zahlen oben sind aktualisiert; prüfen Sie sie und bestätigen Sie erneut.';
-
-  @override
   String get aboutHeading => 'Über';
 
   @override
@@ -1077,6 +868,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get competitionImportTitle => 'GliderScore-Wettbewerbe importieren';
 
   @override
+  String get competitionImportWarningDrops =>
+      'Die gestrichenen Runden dieses Wettbewerbs weichen von der FAI-Regel für die Klasse ab. Der Wettbewerb behält die Einstellung von GliderScore.';
+
+  @override
   String competitionImportWarningLanding(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1149,6 +944,10 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get competitionImportWarningWorkingTime =>
+      'GliderScore erfasst für diese Klasse keine Arbeitszeit. Der Wettbewerb verwendet die FAI-Arbeitszeit von 9:00.';
 
   @override
   String competitionImportWarningZero(int count) {
@@ -6816,13 +6615,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreFlagLateLanding => 'Späte Landung';
 
   @override
+  String get scoreFlagLimiterInvalid => 'Begrenzer ungültig';
+
+  @override
   String get scoreFlagMotorRestart => 'Motorneustart';
 
   @override
   String get scoreFlagNoAltitude => 'Keine Höhe';
 
   @override
+  String get scoreFlagNoLandingBonus => 'Kein Landebonus';
+
+  @override
   String get scoreFlagOutOfBounds => 'Außerhalb der Grenzen';
+
+  @override
+  String get scoreFlagOverThirty => 'Über 30 s zu spät';
+
+  @override
+  String get scoreFlagOverflight => 'Überflug';
 
   @override
   String scoreFlightPenalty(int count) {
@@ -6959,6 +6770,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreLandingLate => '0 · spät';
 
   @override
+  String get scoreLandingNoBonus => '0 · kein Bonus';
+
+  @override
+  String get scoreLandingOffNoBonus =>
+      'Kein Landebonus: Es wird keine Landung eingegeben';
+
+  @override
   String scoreLandingSelected(String display, int points) {
     return '$display · $points Pkt';
   }
@@ -6975,14 +6793,152 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreLateLandingNote => 'Landungsbonus wird nicht vergeben.';
 
   @override
+  String get scoreLimiterInvalid => 'Startbegrenzer ungültig';
+
+  @override
+  String get scoreLimiterInvalidNote =>
+      'Die Einstellungen des Loggers wichen von den vorgeschriebenen ab. Ergibt 0 Punkte.';
+
+  @override
   String get scoreLoadFailed => 'Die Punkte konnten nicht geladen werden.';
 
   @override
   String get scoreLoading => 'Punkte werden geladen';
 
   @override
+  String scoreLockAlready(String lock) {
+    String _temp0 = intl.Intl.selectLogic(lock, {
+      'lock': 'Es ist bereits gesperrt.',
+      'other': 'Es ist bereits entsperrt.',
+    });
+    return '$_temp0 Es ändert sich nichts.';
+  }
+
+  @override
+  String scoreLockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: 'Sperrt die $scores Punktwerte dieser Gruppe.',
+      one: 'Sperrt den 1 Punktwert dieser Gruppe.',
+    );
+    return '$_temp0 Bis zur Entsperrung kann niemand sie eingeben, korrigieren, verschieben oder prüfen.';
+  }
+
+  @override
+  String scoreLockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups Gruppen',
+      one: '1 Gruppe',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores Punktwerte',
+      one: '1 Punktwert',
+    );
+    return 'Sperrt $_temp0 und $_temp1 dieser Runde. Bis zur Entsperrung kann niemand sie eingeben, korrigieren, verschieben oder prüfen.';
+  }
+
+  @override
+  String scoreLockBodyScore(int round, String group) {
+    return 'Bis zur Entsperrung kann niemand diesen Punktwert in Runde $round, Gruppe $group eingeben, korrigieren, verschieben oder prüfen.';
+  }
+
+  @override
+  String get scoreLockClose => 'Schließen';
+
+  @override
+  String get scoreLockConfirm => 'Sperren';
+
+  @override
+  String get scoreLockCoverageChanged =>
+      'Was gesperrt wird, hat sich geändert, während der Dialog offen war. Die Zahlen oben sind aktualisiert; prüfen Sie sie und bestätigen Sie erneut.';
+
+  @override
+  String get scoreLockDoneGroup => 'Gruppe gesperrt.';
+
+  @override
+  String get scoreLockDoneRound => 'Runde gesperrt.';
+
+  @override
+  String get scoreLockDoneScore => 'Punktwert gesperrt.';
+
+  @override
+  String get scoreLockFailed => 'Die Sperre konnte nicht geändert werden.';
+
+  @override
+  String get scoreLockFollowUpFailed =>
+      'Entsperrt, aber die Ergebnisse konnten nicht aktualisiert werden. Versuchen Sie es erneut, um abzuschließen.';
+
+  @override
+  String get scoreLockMenuGroup => 'Gruppe sperren';
+
+  @override
+  String get scoreLockMenuRound => 'Runde sperren';
+
+  @override
+  String get scoreLockMenuScore => 'Punktwert sperren';
+
+  @override
+  String get scoreLockNoteAdmin => 'Verwaltung gesperrt: Zuerst entsperren';
+
+  @override
+  String get scoreLockNoteHelp => 'Nur Wettbewerbsleiter sehen diese Notiz.';
+
+  @override
+  String get scoreLockNoteLabel => 'Notiz (optional)';
+
+  @override
+  String get scoreLockNoteUnsavedRow =>
+      'Zuerst die Änderungen dieser Zeile speichern oder verwerfen';
+
+  @override
+  String get scoreLockNoteUnsavedRows =>
+      'Zuerst die nicht gespeicherten Zeilen speichern oder verwerfen';
+
+  @override
+  String get scoreLockRetry => 'Erneut versuchen';
+
+  @override
+  String get scoreLockStale =>
+      'Dies wurde geändert, während der Dialog offen war. Die Seite zeigt jetzt den gespeicherten Stand; versuchen Sie es erneut.';
+
+  @override
+  String scoreLockTitleGroup(String group, int round) {
+    return 'Gruppe $group von Runde $round sperren?';
+  }
+
+  @override
+  String scoreLockTitleRound(int round) {
+    return 'Runde $round sperren?';
+  }
+
+  @override
+  String scoreLockTitleScore(String pilot) {
+    return 'Punktwert von $pilot sperren?';
+  }
+
+  @override
+  String get scoreLockToolbarHint =>
+      'Sperrt diese Gruppe, sodass nichts darin geändert werden kann.';
+
+  @override
   String get scoreLockedLater =>
       'Gesperrten Punktwert korrigieren · Spätere Version';
+
+  @override
+  String scoreLockedScoresChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Punktwerte gesperrt',
+      one: '1 Punktwert gesperrt',
+    );
+    return '$_temp0';
+  }
 
   @override
   String scoreMarkAllChanged(int count) {
@@ -7191,6 +7147,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreNoApiClient => 'Kein API-Client verfügbar.';
 
   @override
+  String get scoreNoLandingBonus => 'Kein Landebonus';
+
+  @override
+  String get scoreNoLandingBonusNote =>
+      'Laut Regeln gibt es für diese Landung keinen Bonus. Die Flugzeit zählt.';
+
+  @override
   String get scoreNoLandingTable => 'Keine Landungstabelle';
 
   @override
@@ -7220,6 +7183,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get scoreOffLateLanding => 'Aus, solange „Späte Landung“ aktiv ist';
+
+  @override
+  String get scoreOffLimiterInvalid =>
+      'Aus, solange „Startbegrenzer ungültig“ aktiv ist';
+
+  @override
+  String get scoreOffOverThirty =>
+      'Aus, solange „Mehr als 30 Sekunden zu spät“ aktiv ist';
+
+  @override
   String get scoreOpenForEntry => 'Offen für Eingabe';
 
   @override
@@ -7231,6 +7205,28 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get scoreOutOfBoundsNote =>
       'Mehr als 75 m vom Marker gelandet. Bewertet mit 0.';
+
+  @override
+  String get scoreOutOfBoundsZoneNote =>
+      'Außerhalb der vom Wettbewerbsleiter festgelegten Landezone gelandet. Ergibt 0 Punkte.';
+
+  @override
+  String get scoreOverThirty => 'Mehr als 30 Sekunden zu spät';
+
+  @override
+  String get scoreOverThirtyNote =>
+      'Mehr als 30 Sekunden nach dem Ende der Arbeitszeit gelandet. Ergibt 0 Punkte.';
+
+  @override
+  String get scoreOverflight => 'Überflug > 1 Min';
+
+  @override
+  String get scoreOverflightHint =>
+      'Die Zeit liegt mehr als eine Minute über der Zielzeit. War der Flug so weit darüber, markieren Sie ihn als Überflug, der 0 Punkte ergibt.';
+
+  @override
+  String get scoreOverflightNote =>
+      'Mehr als eine Minute über der Zielzeit. Ergibt 0 Punkte.';
 
   @override
   String get scorePenaltiesLabel => 'Strafen';
@@ -7687,6 +7683,76 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scoreTurnOnOverflight => '„Überflug > 1 Min“ aktivieren';
 
   @override
+  String scoreUnlockBodyGroup(int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other:
+          'Hebt die eigene Sperre dieser Gruppe für ihre $scores Punktwerte auf.',
+      one: 'Hebt die eigene Sperre dieser Gruppe für ihren 1 Punktwert auf.',
+    );
+    return '$_temp0 Einzeln gesperrte Punktwerte bleiben gesperrt, und die Eingabe hängt weiterhin von Runde und Wettbewerb ab.';
+  }
+
+  @override
+  String scoreUnlockBodyRound(int groups, int scores) {
+    String _temp0 = intl.Intl.pluralLogic(
+      groups,
+      locale: localeName,
+      other: '$groups Gruppen',
+      one: '1 Gruppe',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scores,
+      locale: localeName,
+      other: '$scores Punktwerte',
+      one: '1 Punktwert',
+    );
+    return 'Hebt die Sperre dieser Runde für $_temp0 und $_temp1 auf. Einzeln gesperrte Gruppen und Punktwerte bleiben gesperrt, und die Eingabe hängt weiterhin vom Wettbewerb ab.';
+  }
+
+  @override
+  String scoreUnlockBodyScore(int round, String group) {
+    return 'Hebt die eigene Sperre dieses Punktwerts in Runde $round, Gruppe $group auf. Die Eingabe hängt auch von Gruppe, Runde und Wettbewerb ab: Ist eines davon gesperrt oder der Wettbewerb abgeschlossen, bleibt die Eingabe geschlossen.';
+  }
+
+  @override
+  String get scoreUnlockConfirm => 'Entsperren';
+
+  @override
+  String get scoreUnlockDoneGroup => 'Gruppe entsperrt.';
+
+  @override
+  String get scoreUnlockDoneRound => 'Runde entsperrt.';
+
+  @override
+  String get scoreUnlockDoneScore => 'Punktwert entsperrt.';
+
+  @override
+  String get scoreUnlockMenuGroup => 'Gruppe entsperren';
+
+  @override
+  String get scoreUnlockMenuRound => 'Runde entsperren';
+
+  @override
+  String get scoreUnlockMenuScore => 'Punktwert entsperren';
+
+  @override
+  String scoreUnlockTitleGroup(String group, int round) {
+    return 'Gruppe $group von Runde $round entsperren?';
+  }
+
+  @override
+  String scoreUnlockTitleRound(int round) {
+    return 'Runde $round entsperren?';
+  }
+
+  @override
+  String scoreUnlockTitleScore(String pilot) {
+    return 'Punktwert von $pilot entsperren?';
+  }
+
+  @override
   String get scoreUnsavedActionClose => 'App schließen';
 
   @override
@@ -7737,12 +7803,30 @@ class AppLocalizationsDe extends AppLocalizations {
       '0 m ist keine Starthöhe. Beim Speichern als „Keine Höhe aufgezeichnet“ wird mit 0 bewertet.';
 
   @override
+  String get scoreZeroLimiterInvalid => 'Ergibt 0: Startbegrenzer ungültig';
+
+  @override
+  String get scoreZeroOverThirty => 'Ergibt 0: mehr als 30 Sekunden zu spät';
+
+  @override
   String get scoreZeroWhy =>
       'Beim Speichern wird für diesen Piloten mit 0 bewertet.';
 
   @override
   String get scoreZeroWhyBlank =>
       'Nichts ist eingegeben. Beim Speichern wird „Kein Flug“, eine Null, aufgezeichnet.';
+
+  @override
+  String get scoreZeroWhyLandingNoTime =>
+      'Landung ergibt ohne Flugzeit 0 Punkte. Gib die Zeit ein oder bestätige die Null.';
+
+  @override
+  String get scoreZeroWhyLateNoTime =>
+      'Späte Landung ergibt ohne Flugzeit 0 Punkte. Gib die Zeit ein oder bestätige die Null.';
+
+  @override
+  String get scoreZeroWhyNoBonusNoTime =>
+      '„Kein Landebonus“ ergibt ohne Flugzeit 0 Punkte. Gib die Zeit ein oder bestätige die Null.';
 
   @override
   String get scoresBecomeOfficialEndOfGroup => 'Am Ende der Fluggruppe';
@@ -10629,6 +10713,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Archivierung ist noch nicht verfügbar: Der Server bietet keine Archivierungsaktion an.';
 
   @override
+  String get workspaceAttentionEmptySynced =>
+      'Jede abgeschlossene Runde enthält alle ihre Bewertungen, es sind keine Prüfungsanfragen offen und alles wurde synchronisiert.';
+
+  @override
+  String get workspaceAttentionEmptyText =>
+      'Jede abgeschlossene Runde enthält alle ihre Bewertungen und es sind keine Prüfungsanfragen offen.';
+
+  @override
   String get workspaceAttentionIncomplete =>
       'Diese Liste kann unvollständig sein';
 
@@ -10885,26 +10977,4 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get workspaceSuggestionDismissed =>
       'Vorschlag abgelehnt. Er erscheint wieder, wenn weitere 48 Stunden ohne Wertungen vergehen.';
-
-  @override
-  String get scoreOverflight => 'Überflug > 1 Min';
-
-  @override
-  String get scoreOverflightHint =>
-      'Die Zeit liegt mehr als eine Minute über der Zielzeit. War der Flug so weit darüber, markieren Sie ihn als Überflug, der 0 Punkte ergibt.';
-
-  @override
-  String get scoreOverflightNote =>
-      'Mehr als eine Minute über der Zielzeit. Ergibt 0 Punkte.';
-
-  @override
-  String get scoreFlagOverflight => 'Überflug';
-
-  @override
-  String get scoreZeroWhyLateNoTime =>
-      'Späte Landung ergibt ohne Flugzeit 0 Punkte. Gib die Zeit ein oder bestätige die Null.';
-
-  @override
-  String get scoreZeroWhyLandingNoTime =>
-      'Landung ergibt ohne Flugzeit 0 Punkte. Gib die Zeit ein oder bestätige die Null.';
 }

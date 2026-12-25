@@ -232,6 +232,7 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
       review.proposedComponents,
       landings: widget.landings,
       latePenaltyPoints: widget.latePenaltyPoints,
+      words: words,
     );
     final current = review.currentComponents.isEmpty
         ? words.reviewNoCurrentScore
@@ -239,6 +240,7 @@ class _ReviewDecisionDialogState extends State<ReviewDecisionDialog> {
             review.currentComponents,
             landings: widget.landings,
             latePenaltyPoints: widget.latePenaltyPoints,
+            words: words,
           );
     final message = review.message?.trim();
     final canDecide = !_busy;

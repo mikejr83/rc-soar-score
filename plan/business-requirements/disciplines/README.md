@@ -23,7 +23,7 @@ Contest disciplines using a simple duration only:
 - [`f5l.md`](./f5l.md)
 - [`thermal.md`](./thermal.md)
 
-_F3L and F5L have defined rules but are not implemented yet._
+_The contest app can create and score an F3L or F5L contest. Self-scoring and public results for them are not finished yet._
 
 Contest disciplines using multiple types of a duration task:
 

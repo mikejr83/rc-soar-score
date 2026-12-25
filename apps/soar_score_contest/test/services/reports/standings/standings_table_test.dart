@@ -273,6 +273,33 @@ void main() {
       );
       expect(table.detailLines(null), ['—', '—', '—']);
     });
+
+    test('only F5J has a launch height line', () {
+      for (final (id, height) in [
+        (SystemDisciplineProfiles.f5jId, true),
+        (SystemDisciplineProfiles.f3jId, false),
+        (SystemDisciplineProfiles.alesId, false),
+        (SystemDisciplineProfiles.thermalId, false),
+        (SystemDisciplineProfiles.f3lId, false),
+        (SystemDisciplineProfiles.f5lId, false),
+      ]) {
+        final table = StandingsTable.build(
+          facts: factsOf(fixture, disciplineProfileId: id),
+          options: options({'det': '1'}),
+          data: _data(fixture, details: true),
+        );
+        expect(table.hasHeight, height, reason: '$id');
+        expect(table.detailLabels(l10n), [
+          'Time',
+          'Landing',
+          if (height) 'Height',
+        ]);
+        expect(
+          table.detailLines(const FlightDetail(seconds: 355, landing: 96)),
+          ['5:55', '96', if (height) '—'],
+        );
+      }
+    });
   });
 
   group('status', () {

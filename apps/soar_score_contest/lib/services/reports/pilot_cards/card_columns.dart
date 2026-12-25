@@ -9,7 +9,7 @@ enum CardColumnKind {
   /// A number the pilot writes: landing points, height, penalty.
   number,
 
-  /// A real tick box: Over 75 m, motor restart.
+  /// A real tick box: Over 75 m or Out of bounds, motor restart.
   tick,
 
   /// Blank space for initials or a short name: Timer, Validated.
@@ -64,6 +64,10 @@ abstract final class CardColumns {
   /// The disciplines that allow a motor restart.
   static const withRestart = {'F5J', 'ALES'};
 
+  /// The disciplines where out of bounds is outside the landing zone the
+  /// contest director set, so "Over 75 m" would be wrong.
+  static const withLandingZone = {'F3L', 'F5L'};
+
   /// The columns for [discipline] (`F5J`, `F3J`, ...; an unknown one counts as
   /// a duration task without height or restart), with lane and motor restart
   /// only when the contest uses them.
@@ -103,9 +107,9 @@ abstract final class CardColumns {
           CardColumnKind.number,
           weight: 1,
         ),
-      const CardColumn(
+      CardColumn(
         CardField.over75,
-        'Over 75 m',
+        withLandingZone.contains(label) ? 'Out of bounds' : 'Over 75 m',
         '',
         12,
         CardColumnKind.tick,

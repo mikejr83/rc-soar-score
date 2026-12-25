@@ -14,9 +14,12 @@ MatrixPageData workspaceData({
   List<ContestParticipation>? participations,
   Map<String, Object?> core = const {},
   List<ReFlight> reFlights = const [],
+  Id? disciplineProfileId,
 }) => MatrixPageData(
   contest: matrixContest(state: state),
-  configuration: withConfiguration ? matrixConfiguration(core) : null,
+  configuration: withConfiguration
+      ? _configuration(core, disciplineProfileId)
+      : null,
   participations: participations ?? matrixParticipations(),
   profiles: matrixProfiles(),
   teams: const [],
@@ -24,6 +27,23 @@ MatrixPageData workspaceData({
   matrix: matrix ?? CurrentMatrix(),
   reFlights: reFlights,
 );
+
+/// The fixture configuration, for [disciplineProfileId] when it is given.
+ContestConfigurationRevision _configuration(
+  Map<String, Object?> core,
+  Id? disciplineProfileId,
+) {
+  final base = matrixConfiguration(core);
+  return ContestConfigurationRevision(
+    id: base.id,
+    contestId: base.contestId,
+    revisionNumber: base.revisionNumber,
+    disciplineProfileId: disciplineProfileId ?? base.disciplineProfileId,
+    config: base.config,
+    createdBy: base.createdBy,
+    createdAt: base.createdAt,
+  );
+}
 
 /// A score slot for [assignment]; official when [setAt] is given.
 ScoreSlot scoreSlot(MatrixAssignment assignment, {DateTime? setAt}) {

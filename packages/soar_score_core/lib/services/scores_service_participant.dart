@@ -166,7 +166,7 @@ extension ParticipantScoresService on ScoresService {
       throw ParticipantSubmissionRefusal(
         400,
         'validation_failed',
-        'the score has fields that are missing or not allowed',
+        _issueMessage(error.issues),
         fieldErrors: _issueFieldErrors(error.issues),
       );
     }
@@ -451,15 +451,29 @@ extension ParticipantScoresService on ScoresService {
       const SubmissionFieldError('cumulative_penalty', 'not_allowed'),
   ];
 
+  /// What is wrong with a refused score, in the engine's own words.
+  String _issueMessage(List<ScoringIssue> issues) =>
+      {for (final issue in issues) issue.message}.join(' ');
+
+  /// The refused fields by the key the client sent. The shared time rules name
+  /// the flight time `time`; the component is `time_flown`. An unknown field
+  /// keeps its key, even when that is `time`.
   List<SubmissionFieldError> _issueFieldErrors(List<ScoringIssue> issues) => [
     for (final issue in issues)
-      SubmissionFieldError(issue.fieldId ?? 'score', switch (issue.code) {
-        'required' => 'required',
-        'unknown_field' || 'derived_field' => 'not_allowed',
-        'wrong_type' || 'invalid_type' => 'wrong_type',
-        'not_allowed' => 'not_allowed',
-        _ => 'out_of_range',
-      }),
+      SubmissionFieldError(
+        switch (issue.fieldId) {
+          null => 'score',
+          'time' when issue.code != 'unknown_field' => 'time_flown',
+          final field => field,
+        },
+        switch (issue.code) {
+          'required' => 'required',
+          'unknown_field' || 'derived_field' => 'not_allowed',
+          'wrong_type' || 'invalid_type' => 'wrong_type',
+          'not_allowed' => 'not_allowed',
+          _ => 'out_of_range',
+        },
+      ),
   ];
 
   bool _sameComponents(Map<String, Object?> a, Map<String, Object?> b) {

@@ -52,7 +52,7 @@ void _tests(Backend backend) {
   );
 
   test('builds a contest in every lifecycle state', () async {
-    expect(await seeder.seed(), 13);
+    expect(await seeder.seed(), 15);
 
     final contests = await contestsByName();
     expect(contests.values.map((c) => c.lifecycleState).toSet(), {

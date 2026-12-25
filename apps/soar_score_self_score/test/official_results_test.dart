@@ -211,6 +211,8 @@ void main() {
       ('motor_restart', 'Zero: motor restart'),
       ('no_altitude_recorded', 'Zero: no altitude recorded'),
       ('overflight_gt_one_min', 'Zero: overflight over one minute'),
+      ('overflight_gt_30s', 'Zero: over 30 seconds late'),
+      ('limiter_invalid', 'Zero: launch limiter invalid'),
       ('new_server_code', 'Zero: new server code'),
     ]) {
       await pump(

@@ -20,7 +20,9 @@ import 'glider_score_contest_mapper.dart';
 /// Pure: no I/O, never throws on odd input. A refused competition comes back
 /// with a reason code and the others proceed.
 class GliderScoreDrawMapper {
-  const GliderScoreDrawMapper({this.supportedClasses = const {'F5J'}});
+  const GliderScoreDrawMapper({
+    this.supportedClasses = const {'F5J', 'F3L', 'F5L'},
+  });
 
   /// The `GSCompClass` values a draw is imported for.
   final Set<String> supportedClasses;

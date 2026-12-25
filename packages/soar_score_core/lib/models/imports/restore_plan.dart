@@ -76,6 +76,10 @@ abstract final class FlightRefusal {
 
   /// The penalty is not a whole number of points.
   static const penaltyNotWhole = 'penalty_not_whole';
+
+  /// `FlightScoreDeduction` is set in a class where the import does not know
+  /// its meaning (F3L and F5L).
+  static const deductionNotSupported = 'deduction_not_supported';
 }
 
 /// A warning about a restore (stable codes).
@@ -317,7 +321,7 @@ class LandingSelection extends Equatable {
   final LandingMatch match;
 
   /// The shipped table, by the name of its `SystemLandingTables` field:
-  /// `f5jStandard` or `f5jDistance`.
+  /// `f5jStandard`, `f5jDistance`, `resStandard` or `resDistance`.
   final String? systemTable;
 
   /// The name for a rebuilt table.
@@ -327,10 +331,10 @@ class LandingSelection extends Equatable {
   final List<LandingEntryDraft> entries;
 
   /// GliderScore's landing value to the entry key it is stored as.
-  final Map<int, String> entryKeys;
+  final Map<num, String> entryKeys;
 
   /// Landing values found in the flights that resolve nowhere.
-  final Set<int> unresolved;
+  final Set<num> unresolved;
 
   /// GliderScore's table number (`durLndg`).
   final int? sourceTableNo;

@@ -48,6 +48,19 @@ void main() {
       });
     });
 
+    test('reads a null override as the default', () {
+      expect(profile.resolveOptions({'group_score_mode': null}), {
+        'group_score_mode': 'Normalized',
+      });
+    });
+
+    test('rejects an unknown option even when it is null', () {
+      expect(
+        () => profile.resolveOptions({'nope': null}),
+        throwsA(isA<ScoringValidationError>()),
+      );
+    });
+
     test('rejects an override of an unknown option', () {
       expect(
         () => profile.resolveOptions({'nope': 1}),

@@ -37,9 +37,9 @@ class _Counter extends QueryInterceptor {
 }
 
 // First launch used to take 291 statements (one upsert per row). Rows now go
-// in multi-row inserts (48 now), so the count follows the number of tables and shipped
+// in multi-row inserts (62 now), so the count follows the number of tables and shipped
 // entities, not rows. A count, never a time. Raise it only with a reason.
-const _firstRunBudget = 50;
+const _firstRunBudget = 64;
 
 void main() {
   test('first-run system seed stays within its statement budget', () async {

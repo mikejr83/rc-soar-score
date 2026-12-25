@@ -81,8 +81,8 @@ does.
   2. Deploy the server with `SyncProtocol.minSchemaVersion` raised to the schema
      that introduces the change.
   3. Release the Store build straight away.
-  Apps below the floor see "Update required" between steps 2 and 3 and keep
-  working offline. Name the new floor in the release notes.
+     Apps below the floor see "Update required" between steps 2 and 3 and keep
+     working offline. Name the new floor in the release notes.
 
   **What today's tooling does not do:** the Upload Store draft job submits
   for certification, and Partner Center then publishes by the mode inherited
@@ -93,6 +93,7 @@ does.
   certification either: publishing the release deploys the raised floor at
   once. Until that is changed, a breaking release locks out installed apps for
   the certification time (up to 3 days).
+
 - **Guard.** `packages/soar_score_core/test/sync/sync_payload_contract_test.dart`
   fingerprints the files that define synced payloads. When it fails, decide
   which of the two kinds of change you made, raise the floor if it is
@@ -103,8 +104,12 @@ does.
 - `MIN_CLIENT_VERSION` stays the operator's override for forcing an update
   without any payload change.
 
-Floor history: schema 6 (v0.2.0) added review requests, so the floor is 6;
-schema 7 (v0.2.1) changed nothing that is synced.
+Floor history: schema 6 (v0.2.0) added review requests, so the floor was 6;
+schema 7 (v0.2.1) changed nothing that is synced. Schema 8 added the discipline
+type `F5L`, which older apps cannot read, so the floor is 8. The first release
+with schema 8 is a breaking release. It does not follow the order above: it
+accepts the gap and announces it, as described in
+[its runbook](../plan/implementation/f3l-f5l/1267-breaking-release.md).
 
 ## Cutting a release
 

@@ -33,11 +33,14 @@ class ScoreDraft {
     this.height = '',
     this.penalty = '0',
     this.landingId,
+    this.noLandingBonus = false,
     this.lateLanding = false,
     this.motorRestart = false,
     this.outOfBounds = false,
     this.noAltitude = false,
     this.overflight = false,
+    this.over30Late = false,
+    this.limiterInvalid = false,
     this.pending,
   });
 
@@ -46,11 +49,14 @@ class ScoreDraft {
     height: json['height'] as String? ?? '',
     penalty: json['penalty'] as String? ?? '0',
     landingId: json['landingId'] as String?,
+    noLandingBonus: json['noLandingBonus'] as bool? ?? false,
     lateLanding: json['lateLanding'] as bool? ?? false,
     motorRestart: json['motorRestart'] as bool? ?? false,
     outOfBounds: json['outOfBounds'] as bool? ?? false,
     noAltitude: json['noAltitude'] as bool? ?? false,
     overflight: json['overflight'] as bool? ?? false,
+    over30Late: json['over30Late'] as bool? ?? false,
+    limiterInvalid: json['limiterInvalid'] as bool? ?? false,
     pending: json['pending'] == null
         ? null
         : PendingSubmission.fromJson(
@@ -62,11 +68,16 @@ class ScoreDraft {
   final String height;
   final String penalty;
   final String? landingId;
+
+  /// The pilot said the landing earns no bonus, so no [landingId] is missing.
+  final bool noLandingBonus;
   final bool lateLanding;
   final bool motorRestart;
   final bool outOfBounds;
   final bool noAltitude;
   final bool overflight;
+  final bool over30Late;
+  final bool limiterInvalid;
 
   /// Set once the pilot has pressed Submit and until the server answers.
   final PendingSubmission? pending;
@@ -76,11 +87,14 @@ class ScoreDraft {
     'height': height,
     'penalty': penalty,
     'landingId': landingId,
+    'noLandingBonus': noLandingBonus,
     'lateLanding': lateLanding,
     'motorRestart': motorRestart,
     'outOfBounds': outOfBounds,
     'noAltitude': noAltitude,
     'overflight': overflight,
+    'over30Late': over30Late,
+    'limiterInvalid': limiterInvalid,
     'pending': pending?.toJson(),
   };
 }

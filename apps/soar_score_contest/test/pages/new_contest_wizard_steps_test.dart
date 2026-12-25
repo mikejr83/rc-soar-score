@@ -153,6 +153,29 @@ void main() {
     expect(wizard.store.draft.visitedThrough, 3);
   });
 
+  testWidgets('F3L and F5L can be chosen and show their two times', (
+    tester,
+  ) async {
+    final wizard = await pumpWizard(tester, respond: emptyApi);
+    await fillDetails(tester);
+    await next(tester);
+
+    for (final (name, time) in [
+      ('F3L', '6:00 Maximum flight time · 9:00 Working time'),
+      ('F5L', '6:30 Maximum flight time · 9:00 Working time'),
+    ]) {
+      final card = find.byKey(ValueKey('discipline-$name'));
+      expect(
+        find.descendant(of: card, matching: find.text(time)),
+        findsOneWidget,
+      );
+      await wizard.store.update(wizard.store.draft.copyWith(discipline: null));
+      await tester.pumpAndSettle();
+      await _pick(tester, name);
+      expect(wizard.store.draft.discipline?.name, name);
+    }
+  });
+
   testWidgets('changing the discipline asks first and can be kept', (
     tester,
   ) async {

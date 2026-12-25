@@ -164,7 +164,7 @@ void main() {
   });
 
   group('classes', () {
-    test('the reference file: F5J importable, F3J and F5L skipped', () {
+    test('the reference file: F5J and F5L importable, F3J skipped', () {
       final d = _map('comps_reference.json');
       expect(
         [for (final c in d.contests) c.sourceCompNo],
@@ -176,8 +176,21 @@ void main() {
       }
       expect(_comp(d, 20).status, ContestImportStatus.skipped);
       expect(_comp(d, 20).reason, ContestImportReason.classNotSupportedYet);
-      expect(_comp(d, 40).status, ContestImportStatus.skipped);
-      expect(_comp(d, 40).reason, ContestImportReason.classOutOfScope);
+      final f5l = _comp(d, 40);
+      expect(f5l.status, ContestImportStatus.importable);
+      expect(f5l.disciplineType, 'F5L');
+      expect(f5l.participants, hasLength(31));
+      expect(f5l.config!.discipline, {
+        'working_time': 540,
+        'target_time': 390,
+        'points_per_second': 2.0,
+        'fractional_seconds': 0,
+      });
+      expect(f5l.config!.core['drop_after_rounds'], [6]);
+      expect(_codes(f5l), {
+        ContestImportWarning.workingTimeAssumed,
+        ContestImportWarning.landingTableNotImported,
+      });
       expect(_comp(d, 20).participants, isEmpty);
     });
 

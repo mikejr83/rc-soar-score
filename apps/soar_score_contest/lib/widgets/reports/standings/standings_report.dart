@@ -129,7 +129,7 @@ class StandingsReport extends DataReportDefinition<StandingsReportData> {
       hasPenalty: table.hasPenalty,
       hasPartial: partial.isNotEmpty,
       body: context.bodySize,
-      isF3j: table.isF3j,
+      hasHeight: table.hasHeight,
     );
     final format = StandingsFormat(facts.decimalPlaces);
     final status = StandingsStatus.of(context.l10n, facts, options, data);

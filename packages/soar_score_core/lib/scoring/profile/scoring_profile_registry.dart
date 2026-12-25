@@ -3,6 +3,8 @@ import '../../errors/unknown_scoring_profile_error.dart';
 import '../ales/ales_profile.dart';
 import '../f3j/f3j_profile.dart';
 import '../f5j/f5j_profile.dart';
+import '../res/f3l_profile.dart';
+import '../res/f5l_profile.dart';
 import '../thermal/thermal_profile.dart';
 import 'scoring_profile.dart';
 
@@ -25,6 +27,8 @@ class ScoringProfileRegistry {
     F3jProfile(),
     AlesProfile(),
     ThermalProfile(),
+    F3lProfile(),
+    F5lProfile(),
   ]);
 
   final Map<(DisciplineType, int), ScoringProfile> _profiles = {};

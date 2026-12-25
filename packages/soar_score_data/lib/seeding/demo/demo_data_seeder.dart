@@ -92,6 +92,8 @@ class DemoDataSeeder {
     core.SystemDisciplineProfiles.alesId: 'Club ALES',
     core.SystemDisciplineProfiles.f3jId: 'Club F3J',
     core.SystemDisciplineProfiles.thermalId: 'Club Thermal',
+    core.SystemDisciplineProfiles.f3lId: 'Club F3L',
+    core.SystemDisciplineProfiles.f5lId: 'Club F5L',
   };
 
   Future<void> _saveProfiles() async {

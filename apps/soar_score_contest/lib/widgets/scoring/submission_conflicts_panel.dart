@@ -110,6 +110,7 @@ class SubmissionConflictsPanel extends StatelessWidget {
       theirs.components ?? const {},
       landings: landings,
       latePenaltyPoints: latePenaltyPoints,
+      words: words,
     );
     final at = theirs.at ?? conflict.createdAt;
     final who = theirs.actorName;
@@ -143,6 +144,7 @@ class SubmissionConflictsPanel extends StatelessWidget {
                         yours,
                         landings: landings,
                         latePenaltyPoints: latePenaltyPoints,
+                        words: words,
                       ),
                     ),
                   ),

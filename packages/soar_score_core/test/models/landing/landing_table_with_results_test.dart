@@ -175,6 +175,48 @@ void main() {
       expect(distance.results.last.entryKey, 'over_15m');
     });
 
+    test('the RES tables have the F3J values under their own ids', () {
+      final pairs = [
+        (SystemLandingTables.resStandard, SystemLandingTables.f3jStandard),
+        (SystemLandingTables.resDistance, SystemLandingTables.f3jDistance),
+      ];
+      for (final (res, f3j) in pairs) {
+        expect(res.table.inputUnit, f3j.table.inputUnit);
+        expect(res.table.createdAt, DateTime.utc(2026, 12, 22));
+        expect(
+          [
+            for (final r in res.results)
+              (r.entryKey, r.displayValue, r.pointValue, r.ordinalPosition),
+          ],
+          [
+            for (final r in f3j.results)
+              (r.entryKey, r.displayValue, r.pointValue, r.ordinalPosition),
+          ],
+        );
+      }
+      final standard = SystemLandingTables.resStandard;
+      expect(standard.table.id, SystemLandingTables.resStandardId);
+      expect(standard.table.name, 'RES Standard Landing Table');
+      expect(standard.table.inputUnit, LandingInputUnit.points);
+      expect(
+        standard.results.first.id.value,
+        '019a3c52-8f2a-7b1c-9d4e-6f5a3b2c1b01',
+      );
+      final distance = SystemLandingTables.resDistance;
+      expect(distance.table.id, SystemLandingTables.resDistanceId);
+      expect(distance.table.name, 'RES Landing Distance Table');
+      expect(distance.table.inputUnit, LandingInputUnit.meters);
+      expect(
+        distance.results.first.id.value,
+        '019a3c52-8f2a-7b1c-9d4e-6f5a3b2c1d01',
+      );
+      // The F3J tables keep their own date.
+      expect(
+        SystemLandingTables.f3jStandard.table.createdAt,
+        DateTime.utc(2026, 9, 15),
+      );
+    });
+
     test('the shipped entry keys, ids and positions are unique per table', () {
       for (final shipped in SystemLandingTables.all) {
         final results = shipped.results;
@@ -206,6 +248,8 @@ void main() {
         '019a3c4f-8f2a-7b1c-9d4e-6f5a3b2c1c00',
         '019a3c4e-8f2a-7b1c-9d4e-6f5a3b2c1d02',
         '019a3c4b-8f2a-7b1c-9d4e-6f5a3b2c3c02',
+        '019a3c52-8f2a-7b1c-9d4e-6f5a3b2c1a01',
+        '019a3c52-8f2a-7b1c-9d4e-6f5a3b2c1a02',
       ]);
     });
 

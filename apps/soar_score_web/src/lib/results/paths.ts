@@ -20,4 +20,4 @@ export const contestFlightGroupsPath = (contestId: string, round: number, pilotK
 
 /** Disciplines whose flights carry a landing score; F3K has none. */
 export const disciplineHasLanding = (disciplineType: string) =>
-  ["F5J", "F3J", "ALES", "ThermalDuration"].includes(disciplineType);
+  ["F5J", "F3J", "ALES", "ThermalDuration", "F3L", "F5L"].includes(disciplineType);

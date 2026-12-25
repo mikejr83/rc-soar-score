@@ -2,7 +2,7 @@
 
 This document describes the FAI class F3L, also known as F3 RES: thermal duration for 2 m wooden gliders controlled by rudder, elevator and spoilers, launched by a hi-start (bungee). It is the official profile when F3L is selected as a contest discipline. Local deviations are allowed by the contest director but are treated as overrides.
 
-**Status: requirements ready, not implemented.** F3L is a **provisional** FAI class, so its rules can change from year to year. Source: FAI Sporting Code Section 4, Volume F3, June 2026 edition (effective 1 June 2026), section F3L. See the [research findings](../../research/f3l-f5l/findings.md) for sources, open questions and the comparison with GliderScore. Paragraph numbers below refer to that volume.
+**Status: implemented in the contest app; self-scoring and public results are not finished yet.** F3L is a **provisional** FAI class, so its rules can change from year to year. Source: FAI Sporting Code Section 4, Volume F3, June 2026 edition (effective 1 June 2026), section F3L. See the [research findings](../../research/f3l-f5l/findings.md) for sources, open questions and the comparison with GliderScore. Paragraph numbers below refer to that volume.
 
 F3L and [F5L](./f5l.md) share one scoring model. They differ in the launch method, the maximum flight time, the dropped round and one zero condition.
 
@@ -57,8 +57,9 @@ The values equal the official F3J table. As with F3J, the default table selects 
 ## Scoring components
 
 - Time flown, in whole seconds, from release to first touching the ground or to the end of the working time, whichever is first.
-- Landing, from the landing table. Left empty when the landing scores zero.
+- Landing, from the landing table. Left empty when the landing gets no bonus.
 - Late landing: the model was still flying when the working time ended, and landed within 30 seconds.
+- No landing bonus: the rules take the bonus away for a reason other than distance or a late landing.
 - Over 30 seconds late: the model landed more than 30 seconds after the working time ended.
 - Out of bounds landing: the model came to rest outside the **landing zone set by the contest director**. This is not the fixed 75 m used by other disciplines, so the text on screen must differ.
 - Flight penalty and cumulative penalty, as for every discipline.
@@ -79,7 +80,9 @@ Launch height and motor restart do not exist in F3L and must not be shown.
 - the model shed any part on landing;
 - the pilot or a helper touched the model during landing, or before it was measured.
 
-Only the late landing has its own flag. For the others the scorer leaves the landing empty.
+The late landing has its own flag. The other three share the flag **No landing bonus** (`no_landing_bonus`). Participants and the director both have it, and it works like the late landing: the time counts, the landing is cleared, and the score keeps the reason. It does not depend on the landing table, which may have no result worth 0, or only one for a distance.
+
+Published flight groups and a participant's group results show the flag in its own column when a flight in the group has it. A landing left empty without a flag also scores zero, but a participant's forms do not accept it, so that a forgotten landing is noticed.
 
 **The whole flight is zero** when:
 
@@ -92,8 +95,9 @@ A flight **far past the maximum flight time is not a zero**. The Thermal Duratio
 ## Validation
 
 - Time flown must be zero or more, in whole seconds, and less than the working time. This follows the existing F3J and F5J rule that refuses a time equal to the working time.
-- Late landing clears the landing and makes it unavailable.
-- Out of bounds and "over 30 seconds late" exclude each other. Either clears time, landing and late landing.
+- Late landing clears the landing and makes it unavailable. So does no landing bonus.
+- Late landing and no landing bonus exclude each other.
+- Out of bounds and "over 30 seconds late" exclude each other. Either clears time, landing, late landing and no landing bonus.
 - If every pilot in a group has a zero raw score, every group score is zero.
 - A configuration with a maximum flight time above the working time is refused.
 
@@ -115,6 +119,7 @@ Pilot D launched with 5:00 of working time left and was still flying at the end,
 ## Contest format
 
 - At least 4 qualifying rounds. With exactly 4, nothing is dropped.
+- While round 5 is being flown, the preliminary standings already apply the drop, as in every duration discipline. A pilot who still has to fly counts a 0 for the round, and that 0 is dropped, so pilots who have flown and pilots who have not stay comparable. The final totals are the same.
 - The rules require a fly-off of at least 2 rounds. The final ranking puts fly-off pilots first by fly-off result, then everyone else by qualifying result (F3L.12). The number of fly-off pilots is not stated, other than that the group size equals the qualifying group size.
 - The rules define no tie-breaker and no team classification. The platform options apply.
 

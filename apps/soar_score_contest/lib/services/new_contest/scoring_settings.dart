@@ -9,6 +9,13 @@ enum DropPolicy {
   one,
   two;
 
+  /// The policy that drops after the rounds [drops].
+  static DropPolicy of(List<int> drops) => switch (drops.length) {
+    0 => disabled,
+    1 => one,
+    _ => two,
+  };
+
   /// The user-visible label for this policy.
   String label(AppLocalizations l10n) => switch (this) {
     disabled => l10n.wizardDropDisabled,
@@ -34,8 +41,9 @@ class ScoringSettings {
   });
 
   /// The defaults for [discipline]: the platform defaults, then the
-  /// profile's `default_options`, then the dropped-round defaults agreed for
-  /// the wizard (F3J and F5J drop one round after round 6).
+  /// profile's `default_options`. The published F3J and F5J profiles name no
+  /// dropped round, so the default agreed for the wizard applies to them: one
+  /// round after round 6.
   factory ScoringSettings.defaultsFor(WizardDiscipline? discipline) {
     final platform = CoreOptions();
     final profile = switch (discipline) {
@@ -43,19 +51,24 @@ class ScoringSettings {
       WizardDiscipline.f3j => SystemDisciplineProfiles.f3j,
       WizardDiscipline.f5j => SystemDisciplineProfiles.f5j,
       WizardDiscipline.thermalDuration => SystemDisciplineProfiles.thermal,
-      _ => null,
+      WizardDiscipline.f3l => SystemDisciplineProfiles.f3l,
+      WizardDiscipline.f5l => SystemDisciplineProfiles.f5l,
+      WizardDiscipline.f3b || WizardDiscipline.f3k || null => null,
     };
-    final resolved = CoreOptions.fromMap({...?profile?.profile.defaultOptions});
-    final dropsOne =
-        discipline == WizardDiscipline.f3j ||
-        discipline == WizardDiscipline.f5j;
+    final resolved = CoreOptions.fromMap({
+      if (discipline == WizardDiscipline.f3j ||
+          discipline == WizardDiscipline.f5j)
+        'drop_after_rounds': const [6],
+      ...?profile?.profile.defaultOptions,
+    });
+    final drops = resolved.dropAfterRounds;
     return ScoringSettings(
       groupScoreMode: resolved.groupScoreMode,
       roundingMode: resolved.roundingMode,
       decimalPlaces: resolved.decimalPlaces,
-      dropPolicy: dropsOne ? DropPolicy.one : DropPolicy.disabled,
-      firstDrop: '6',
-      secondDrop: '12',
+      dropPolicy: DropPolicy.of(drops),
+      firstDrop: drops.isNotEmpty ? '${drops[0]}' : '6',
+      secondDrop: drops.length > 1 ? '${drops[1]}' : '12',
       reviewRequests: platform.reviewRequestsEnabled,
       publicUpdateMode: platform.publicUpdateMode,
       // A new contest accepts submitted scores at the end of each round; a
@@ -71,11 +84,7 @@ class ScoringSettings {
       groupScoreMode: options.groupScoreMode,
       roundingMode: options.roundingMode,
       decimalPlaces: options.decimalPlaces,
-      dropPolicy: switch (drops.length) {
-        0 => DropPolicy.disabled,
-        1 => DropPolicy.one,
-        _ => DropPolicy.two,
-      },
+      dropPolicy: DropPolicy.of(drops),
       firstDrop: drops.isNotEmpty ? '${drops[0]}' : '6',
       secondDrop: drops.length > 1 ? '${drops[1]}' : '12',
       reviewRequests: options.reviewRequestsEnabled,

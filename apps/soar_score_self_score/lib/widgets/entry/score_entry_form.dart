@@ -25,9 +25,9 @@ import 'entry_number_field.dart';
 import 'entry_toggle_row.dart';
 import 'time_hint.dart';
 
-/// The score entry form for one flight of F5J, F3J, ALES or Thermal Duration;
-/// the fields shown follow what the server asks for. Submit is final: the form then
-/// becomes read-only and the button goes away.
+/// The score entry form for one flight of F5J, F3J, ALES, Thermal Duration, F3L
+/// or F5L; the fields shown follow what the server asks for. Submit is final: the
+/// form then becomes read-only and the button goes away.
 class ScoreEntryForm extends StatefulWidget {
   const ScoreEntryForm({
     required this.contestId,
@@ -70,6 +70,9 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
   bool _outOfBounds = false;
   bool _noAltitude = false;
   bool _overflight = false;
+  bool _noLandingBonus = false;
+  bool _over30Late = false;
+  bool _limiterInvalid = false;
   _Phase _phase = _Phase.editing;
   PendingSubmission? _pending;
 
@@ -120,11 +123,14 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     _time.text = draft.time;
     _height.text = draft.height;
     _penalty.text = draft.penalty;
+    _noLandingBonus = draft.noLandingBonus && widget.data.hasNoLandingBonus;
     _lateLanding = draft.lateLanding;
     _motorRestart = draft.motorRestart && widget.data.hasMotorRestart;
     _outOfBounds = draft.outOfBounds;
     _noAltitude = draft.noAltitude;
     _overflight = draft.overflight;
+    _over30Late = draft.over30Late;
+    _limiterInvalid = draft.limiterInvalid;
     _landing = [
       for (final option in widget.data.landingTable)
         if (option.id == draft.landingId) option,
@@ -151,11 +157,14 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     }
     if (height is num) _height.text = '${height.round()}';
     if (penalty is num) _penalty.text = '${penalty.round()}';
+    _noLandingBonus = c['no_landing_bonus'] == true;
     _lateLanding = c['late_landing'] == true;
     _motorRestart = c['motor_restart'] == true;
     _outOfBounds = c['out_of_bounds'] == true;
     _noAltitude = c['no_altitude_recorded'] == true;
     _overflight = c['overflight_gt_one_min'] == true;
+    _over30Late = c['overflight_gt_30s'] == true;
+    _limiterInvalid = c['limiter_invalid'] == true;
     _landing = [
       for (final option in widget.data.landingTable)
         if (option.id == c['landing']) option,
@@ -182,11 +191,14 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
         height: _height.text,
         penalty: _penalty.text,
         landingId: _landing?.id,
+        noLandingBonus: _noLandingBonus,
         lateLanding: _lateLanding,
         motorRestart: _motorRestart,
         outOfBounds: _outOfBounds,
         noAltitude: _noAltitude,
         overflight: _overflight,
+        over30Late: _over30Late,
+        limiterInvalid: _limiterInvalid,
         pending: _pending,
       ),
     );
@@ -202,13 +214,23 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     super.dispose();
   }
 
-  /// Out of bounds, motor restart, over-flight and no altitude recorded each
-  /// score the flight as zero, so time, height and landing are cleared and
-  /// disabled.
+  /// Out of bounds, motor restart, over-flight, a landing over 30 seconds late,
+  /// an invalid launch limiter and no altitude recorded each score the flight as
+  /// zero, so time, height and landing are cleared and disabled.
   bool get _zeroed =>
-      _outOfBounds || _motorRestart || _noAltitude || _overflight;
+      _outOfBounds ||
+      _motorRestart ||
+      _noAltitude ||
+      _overflight ||
+      _over30Late ||
+      _limiterInvalid;
 
   int get _decimals => widget.data.timeDecimalPlaces;
+
+  /// Whether the typed time is under the working time, when the server names
+  /// one; a time of the working time or more is refused.
+  bool get _underWorkingTime =>
+      (_timeInput.seconds ?? 0) < (widget.data.workingTime ?? double.infinity);
 
   /// The places to show a stored time with: the contest's, or more when the
   /// stored value has more, so the read-only form never rounds it.
@@ -243,9 +265,9 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
       return false;
     }
     if (_zeroed) return true;
-    if (!_timeInput.isValid) return false;
+    if (!_timeInput.isValid || !_underWorkingTime) return false;
     if (widget.data.hasLaunchHeight && (_heightValue ?? 0) <= 0) return false;
-    return _lateLanding || _landing != null;
+    return _lateLanding || _noLandingBonus || _landing != null;
   }
 
   String get _summary {
@@ -261,6 +283,8 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
         '$_heightValue m',
       if (_lateLanding)
         'late landing'
+      else if (_noLandingBonus)
+        'no landing bonus'
       else if (_landing != null)
         'landing ${_landing!.points}',
       ?penalty,
@@ -273,6 +297,8 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     if (_motorRestart) 'motor restart',
     if (_noAltitude) 'no altitude recorded',
     if (_overflight) 'over-flight of more than one minute',
+    if (_over30Late) AppLocalizations.of(context).zeroReasonOver30Late,
+    if (_limiterInvalid) AppLocalizations.of(context).zeroReasonLimiterInvalid,
   ].join(', ');
 
   /// Takes the over-flight refusal away, the banner that carries its
@@ -288,26 +314,39 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     bool? motorRestart,
     bool? noAltitude,
     bool? overflight,
+    bool? over30Late,
+    bool? limiterInvalid,
   }) {
     _update(() {
       // One zero reason at a time: only one status is sent, so turning one
       // on replaces the previous one instead of leaving a switch on that
       // the score would not record.
-      if (outOfBounds ?? motorRestart ?? noAltitude ?? overflight ?? false) {
+      if (outOfBounds ??
+          motorRestart ??
+          noAltitude ??
+          overflight ??
+          over30Late ??
+          limiterInvalid ??
+          false) {
         _outOfBounds = false;
         _motorRestart = false;
         _noAltitude = false;
         _overflight = false;
+        _over30Late = false;
+        _limiterInvalid = false;
       }
       _outOfBounds = outOfBounds ?? _outOfBounds;
       _motorRestart = motorRestart ?? _motorRestart;
       _noAltitude = noAltitude ?? _noAltitude;
       _overflight = overflight ?? _overflight;
+      _over30Late = over30Late ?? _over30Late;
+      _limiterInvalid = limiterInvalid ?? _limiterInvalid;
       _clearOverflightRefusal();
       if (_zeroed) {
         _time.clear();
         _height.clear();
         _landing = null;
+        _noLandingBonus = false;
         _lateLanding = false;
       }
     });
@@ -339,6 +378,9 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
     outOfBounds: _outOfBounds,
     noAltitude: _noAltitude,
     overflight: _overflight,
+    over30Late: _over30Late,
+    limiterInvalid: _limiterInvalid,
+    noLandingBonus: _noLandingBonus,
     penalty: _penaltyValue,
   );
 
@@ -519,6 +561,9 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
           'scored.';
     }
     if (_lateLanding) return 'Late landing is on, so landing is cleared.';
+    if (_noLandingBonus) {
+      return AppLocalizations.of(context).landingClearedNoBonus;
+    }
     return null;
   }
 
@@ -526,9 +571,18 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final timeError = _timeInput.error;
     final timeSeconds = _timeInput.seconds;
     final l10n = AppLocalizations.of(context);
+    // A stored score is only shown, so it is never called wrong.
+    final timeError =
+        _timeInput.error ??
+        (_submitted
+            ? null
+            : workingTimeError(
+                l10n,
+                seconds: timeSeconds,
+                workingTime: widget.data.workingTime,
+              ));
     final editable = _phase == _Phase.editing;
     return ListView(
       controller: _scroll,
@@ -671,7 +725,12 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
               (_rejectedFields.contains('time_flown')
                   ? l10n.scoreFieldRefused
                   : null),
-          hint: timeFlownHint(l10n, decimals: _decimals, seconds: timeSeconds),
+          hint: timeFlownHint(
+            l10n,
+            decimals: _decimals,
+            seconds: timeSeconds,
+            maximum: widget.data.targetTime,
+          ),
         ),
         const SizedBox(height: 18),
         if (widget.data.hasLaunchHeight) ...[
@@ -711,14 +770,34 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
           onChanged: (value) => _update(() => _landing = value),
         ),
         const SizedBox(height: 18),
+        if (widget.data.hasNoLandingBonus)
+          EntryToggleRow(
+            label: l10n.entryNoLandingBonusLabel,
+            hint: widget.data.hasLimiterInvalid
+                ? l10n.entryNoLandingBonusHintF5l
+                : l10n.entryNoLandingBonusHintF3l,
+            value: _noLandingBonus,
+            onChanged: editable && !_zeroed && !_lateLanding
+                ? (value) => _update(() {
+                    _noLandingBonus = value;
+                    if (value) _landing = null;
+                  })
+                : null,
+          ),
         if (widget.data.hasLateLanding)
           EntryToggleRow(
             label: 'Late landing',
+            hint: widget.data.usesLandingZone
+                ? l10n.entryLateLandingHint
+                : null,
             value: _lateLanding,
             onChanged: editable && !_zeroed
                 ? (value) => _update(() {
                     _lateLanding = value;
-                    if (value) _landing = null;
+                    if (value) {
+                      _landing = null;
+                      _noLandingBonus = false;
+                    }
                   })
                 : null,
           ),
@@ -734,7 +813,9 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
         if (widget.data.hasOutOfBounds)
           EntryToggleRow(
             label: 'Out of bounds',
-            hint: 'Landed more than 75 m from the marker.',
+            hint: widget.data.usesLandingZone
+                ? l10n.entryOutOfBoundsZoneHint
+                : 'Landed more than 75 m from the marker.',
             value: _outOfBounds,
             onChanged: editable
                 ? (value) => _setZeroing(outOfBounds: value)
@@ -750,6 +831,24 @@ class _ScoreEntryFormState extends State<ScoreEntryForm> {
             value: _overflight,
             onChanged: editable
                 ? (value) => _setZeroing(overflight: value)
+                : null,
+          ),
+        if (widget.data.hasOver30Late)
+          EntryToggleRow(
+            label: l10n.entryOver30LateLabel,
+            hint: l10n.entryOver30LateHint,
+            value: _over30Late,
+            onChanged: editable
+                ? (value) => _setZeroing(over30Late: value)
+                : null,
+          ),
+        if (widget.data.hasLimiterInvalid)
+          EntryToggleRow(
+            label: l10n.entryLimiterInvalidLabel,
+            hint: l10n.entryLimiterInvalidHint,
+            value: _limiterInvalid,
+            onChanged: editable
+                ? (value) => _setZeroing(limiterInvalid: value)
                 : null,
           ),
         if (widget.data.hasNoAltitude)

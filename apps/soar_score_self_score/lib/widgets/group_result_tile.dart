@@ -17,6 +17,9 @@ abstract final class GroupResultColumns {
 
   /// The landing points: at most three digits, e.g. `100`.
   static const double landing = 40;
+
+  /// "No bonus" on two lines, shown when a pilot in the group has it.
+  static const double noBonus = 48;
   static const double raw = 56;
 
   /// Room for the score and a re-flight indicator (`863 †`).
@@ -25,8 +28,16 @@ abstract final class GroupResultColumns {
   /// Space between the name and the first column.
   static const double gap = 8;
 
-  /// The full table width, for tests.
-  static double get all => name + gap + time + height + landing + raw + score;
+  /// The full table width.
+  static double all({bool noBonusColumn = false}) =>
+      name +
+      gap +
+      time +
+      height +
+      landing +
+      (noBonusColumn ? noBonus : 0) +
+      raw +
+      score;
 }
 
 /// One pilot's flight in the group results: name and number, a reason chip
@@ -34,9 +45,16 @@ abstract final class GroupResultColumns {
 /// make up the score. The viewer's row carries a star, "(you)" and a leading
 /// bar.
 class GroupResultTile extends StatelessWidget {
-  const GroupResultTile({required this.row, super.key});
+  const GroupResultTile({
+    required this.row,
+    this.noBonusColumn = false,
+    super.key,
+  });
 
   final GroupResultRow row;
+
+  /// Whether the table has the "No bonus" column.
+  final bool noBonusColumn;
 
   static String _zeroLabel(AppLocalizations l10n, String? code) {
     final reason = zeroReasonLabel(l10n, code);
@@ -168,7 +186,7 @@ class GroupResultTile extends StatelessWidget {
             // the score pieces.
             SizedBox(
               width:
-                  GroupResultColumns.all -
+                  GroupResultColumns.all(noBonusColumn: noBonusColumn) -
                   GroupResultColumns.name -
                   GroupResultColumns.gap,
               child: Text(
@@ -191,6 +209,21 @@ class GroupResultTile extends StatelessWidget {
               row.landing == null ? null : '${row.landing}',
               numbers,
             ),
+            if (noBonusColumn)
+              SizedBox(
+                width: GroupResultColumns.noBonus,
+                child: row.noLandingBonus
+                    ? Align(
+                        alignment: Alignment.centerRight,
+                        child: Icon(
+                          Icons.check,
+                          size: 18,
+                          semanticLabel: AppLocalizations.of(context)
+                              .entryNoLandingBonusLabel,
+                        ),
+                      )
+                    : null,
+              ),
             _Cell(GroupResultColumns.raw, row.rawScore, numbers),
             _Cell(
               GroupResultColumns.score,

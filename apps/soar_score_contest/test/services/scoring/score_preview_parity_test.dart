@@ -55,6 +55,7 @@ void main() {
   final ales = SystemLandingTables.alesStandard;
   final thermal = SystemLandingTables.thermalStandard;
   final f3j = SystemLandingTables.f3jStandard;
+  final res = SystemLandingTables.resStandard;
 
   final cases = <_Case>[
     _Case('Thermal within target', DisciplineType.thermalDuration, thermal, {
@@ -118,6 +119,74 @@ void main() {
       'time_flown': 390,
       'out_of_bounds': true,
     }, expected: 0),
+    // The worked examples of plan/business-requirements/disciplines/f3l.md
+    // and f5l.md.
+    for (final (type, pilot, components, raw)
+        in <(DisciplineType, String, Map<String, Object?>, double)>[
+          (
+            DisciplineType.f3l,
+            'A',
+            {'time_flown': 355, 'landing': 'points_96'},
+            806,
+          ),
+          (
+            DisciplineType.f3l,
+            'B',
+            {'time_flown': 364, 'landing': 'points_100'},
+            812,
+          ),
+          (
+            DisciplineType.f3l,
+            'C',
+            {'time_flown': 360, 'landing': 'points_85'},
+            805,
+          ),
+          (
+            DisciplineType.f3l,
+            'D',
+            {'time_flown': 300, 'late_landing': true},
+            600,
+          ),
+          (
+            DisciplineType.f3l,
+            'E',
+            {'time_flown': 450, 'landing': 'points_90'},
+            630,
+          ),
+          (DisciplineType.f3l, 'F', {'out_of_bounds': true}, 0),
+          (
+            DisciplineType.f3l,
+            'over 30 s late',
+            {'overflight_gt_30s': true},
+            0,
+          ),
+          (
+            DisciplineType.f5l,
+            'A',
+            {'time_flown': 390, 'landing': 'points_99'},
+            879,
+          ),
+          (
+            DisciplineType.f5l,
+            'B',
+            {'time_flown': 397, 'landing': 'points_91'},
+            857,
+          ),
+          (
+            DisciplineType.f5l,
+            'C',
+            {'time_flown': 372, 'landing': 'points_100'},
+            844,
+          ),
+          (DisciplineType.f5l, 'D', {'limiter_invalid': true}, 0),
+        ])
+      _Case(
+        '${type.name.toUpperCase()} example $pilot',
+        type,
+        res,
+        components,
+        expected: raw,
+      ),
   ];
 
   for (final c in cases) {

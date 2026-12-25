@@ -26,18 +26,20 @@ Contest configContest({
 final f5jLandingTableId = Id.parse('019a3c4a-8f2a-7b1c-9d4e-6f5a3b2c2b02');
 final clubLandingTableId = Id.parse('019c0000-0000-7000-8000-0000000000f2');
 
-/// An F5J configuration revision with the official discipline options.
+/// A configuration revision with the official discipline options, for F5J
+/// unless [profile] names another discipline.
 ContestConfigurationRevision configRevision(
   int number, {
   Map<String, Object?> core = const {},
   Map<String, Object?> discipline = const {},
+  DisciplineProfileWithRules? profile,
 }) => ContestConfigurationRevision(
   id: Id.parse('019c0000-0000-7000-8000-0000000000a$number'),
   contestId: Id.parse(configContestId),
   revisionNumber: number,
-  disciplineProfileId: SystemDisciplineProfiles.f5jId,
+  disciplineProfileId: profile?.profile.id ?? SystemDisciplineProfiles.f5jId,
   config: ContestConfig(core: core, discipline: discipline),
-  landingTableId: f5jLandingTableId,
+  landingTableId: profile?.profile.defaultLandingTableId ?? f5jLandingTableId,
   createdBy: Id.parse('019c0000-0000-7000-8000-0000000000b1'),
   createdAt: _created,
 );
@@ -155,6 +157,9 @@ class ConfigServer {
               ...?revision?.config.core,
               ...(saved!['config'] as Map)['core'] as Map<String, Object?>,
             },
+            profile: SystemDisciplineProfiles.all
+                .where((p) => p.profile.id == revision?.disciplineProfileId)
+                .firstOrNull,
           ),
           contest: contest,
           recalculationWarning: recalculationWarning,

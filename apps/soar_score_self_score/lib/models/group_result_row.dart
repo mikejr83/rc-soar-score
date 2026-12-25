@@ -26,6 +26,7 @@ class GroupResultRow {
     this.time,
     this.height,
     this.landing,
+    this.noLandingBonus = false,
     this.rawScore,
     this.score,
     this.zeroReason,
@@ -48,6 +49,9 @@ class GroupResultRow {
 
   /// The points the landing table awarded; null when there is none.
   final int? landing;
+
+  /// The rules gave the landing no bonus (F3L and F5L).
+  final bool noLandingBonus;
 
   /// The flight score before normalising, formatted; null when there is none.
   final String? rawScore;

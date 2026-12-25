@@ -36,6 +36,8 @@ void main() {
     final r = runScoreCheck([
       _in('1', {'out_of_bounds': true}),
       _in('2', {'overflight_gt_one_min': true}),
+      _in('3', {'overflight_gt_30s': true, 'time_flown': 90}),
+      _in('4', {'limiter_invalid': true, 'time_flown': 90}),
     ]);
     expect(r.isClean, isTrue);
   });

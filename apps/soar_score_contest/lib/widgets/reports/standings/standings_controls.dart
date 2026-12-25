@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../services/reports/reports_facts.dart';
 import '../../../services/reports/standings/standings_options.dart';
+import '../../../services/reports/standings/standings_table.dart';
 import '../../../services/reports/viewer/report_spec.dart';
 import '../viewer/report_controls.dart';
 import '../viewer/report_definition.dart';
@@ -94,9 +95,9 @@ List<ReportControlGroup> standingsControls(
       children: [
         ReportCheckOption(
           label: l10n.standingsFlightDetails,
-          help: facts.disciplineLabel == 'F3J'
-              ? l10n.standingsFlightDetailsF3J
-              : l10n.standingsFlightDetailsF5J,
+          help: StandingsTable.hasLaunchHeight(facts.disciplineLabel)
+              ? l10n.standingsFlightDetailsF5J
+              : l10n.standingsFlightDetailsF3J,
           value: options.details,
           onChanged: (v) => toggle('det', v),
         ),

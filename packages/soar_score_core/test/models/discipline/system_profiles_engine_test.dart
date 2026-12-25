@@ -5,6 +5,10 @@ import 'package:test/test.dart';
 /// defaults, so they are not discipline config fields.
 const _coreOptions = {'group_score_mode', 'rounding_mode', 'decimal_places'};
 
+/// Core options a profile can suggest that the engine never reads: the
+/// contest passes them to the totals.
+const _contestOnlyOptions = {'drop_after_rounds'};
+
 /// The data rows in `SystemDisciplineProfiles` against the scoring engine
 /// profiles in `ScoringProfileRegistry`.
 void main() {
@@ -13,6 +17,8 @@ void main() {
     F3jProfile(),
     AlesProfile(),
     ThermalProfile(),
+    F3lProfile(),
+    F5lProfile(),
   ]);
 
   for (final shipped in SystemDisciplineProfiles.all) {
@@ -60,6 +66,7 @@ void main() {
       test('the profile default options are the engine defaults', () {
         for (final MapEntry(:key, :value)
             in (data.defaultOptions ?? const <String, Object?>{}).entries) {
+          if (_contestOnlyOptions.contains(key)) continue;
           expect(engine.defaultOptions[key], value, reason: key);
         }
       });

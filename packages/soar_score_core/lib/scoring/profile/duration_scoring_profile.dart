@@ -34,8 +34,8 @@ abstract interface class DurationFlightResult implements RecalcFlightResult {
 /// calculation, its pre-group round, its group-score policy, and the
 /// calculation version its results are stamped with.
 ///
-/// [ScoringProfile] stays the generic contract; multi-task profiles
-/// (F3K/F3L) extend it directly and never reach this level.
+/// [ScoringProfile] stays the generic contract; a multi-task profile (F3K)
+/// extends it directly and never reaches this level.
 abstract class DurationScoringProfile extends ScoringProfile {
   /// One flight, computed under this profile's rules and [overrides].
   ///
@@ -81,6 +81,8 @@ class EntryFormHints {
   const EntryFormHints({
     required this.motorRestartAllowed,
     required this.timeDecimals,
+    this.targetTimeSeconds,
+    this.workingTimeSeconds,
   });
 
   /// Whether a motor restart may be recorded; null when the discipline
@@ -89,4 +91,12 @@ class EntryFormHints {
 
   /// The number of fractional digits the flight-time field accepts.
   final int timeDecimals;
+
+  /// The time a flight aims for, past which each second loses points. Only a
+  /// discipline whose form explains that deduction names it (F3L, F5L).
+  final double? targetTimeSeconds;
+
+  /// The working time, which a flown time must stay below. Only a discipline
+  /// whose form names it to the pilot sets it (F3L, F5L).
+  final double? workingTimeSeconds;
 }

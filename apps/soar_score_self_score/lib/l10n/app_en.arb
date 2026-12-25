@@ -519,6 +519,14 @@
   "@zeroReasonOverflight": {
     "description": "Zero reason: the flight overran the window by more than a minute. Follows 'Zero: '."
   },
+  "zeroReasonOver30Late": "over 30 seconds late",
+  "@zeroReasonOver30Late": {
+    "description": "Zero reason of F3L and F5L: the model landed more than 30 seconds after the working time ended. Follows 'Zero: '."
+  },
+  "zeroReasonLimiterInvalid": "launch limiter invalid",
+  "@zeroReasonLimiterInvalid": {
+    "description": "Zero reason of F5L: the launch limiter was not set as the rules require. Follows 'Zero: '."
+  },
   "homeHeadline": "Score your flights at the field",
   "@homeHeadline": {
     "description": "Headline of the landing page."
@@ -1447,5 +1455,79 @@
   "entryOverflightRefused": "The time is more than a minute past the target. Switch on over-flight of more than one minute; the flight then scores zero.",
   "@entryOverflightRefused": {
     "description": "Shown under the over-flight switch, and in the refusal banner, when the server refused a score because its time is over the target by more than a minute and over-flight is off."
+  },
+  "entryTimeMaximum": "Maximum flight time {maximum}: each second over it is taken off.",
+  "@entryTimeMaximum": {
+    "description": "Follows the hint on how to type a time on the entry and review forms of F3L and F5L, while no time is typed. The placeholder is the maximum flight time as minutes and seconds.",
+    "placeholders": {
+      "maximum": {
+        "type": "String"
+      }
+    }
+  },
+  "entryTimePastMaximum": "Past the maximum flight time of {maximum}, so it counts as {counted}.",
+  "@entryTimePastMaximum": {
+    "description": "Follows \"Reads as 6:05.\" on the entry and review forms of F3L and F5L when the typed time is over the maximum flight time: each second over is taken off the maximum. The placeholders are times as minutes and seconds.",
+    "placeholders": {
+      "maximum": {
+        "type": "String"
+      },
+      "counted": {
+        "type": "String"
+      }
+    }
+  },
+  "entryTimeNotUnderWorkingTime": "The time must be under the working time of {time}.",
+  "@entryTimeNotUnderWorkingTime": {
+    "description": "Error under the time-flown field of F3L and F5L when the typed time is the working time or more. The placeholder is the working time as minutes and seconds.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "entryNoLandingBonusLabel": "No landing bonus",
+  "@entryNoLandingBonusLabel": {
+    "description": "Switch on the score entry and review forms of F3L and F5L: the rules give the landing no bonus. Also read out for the tick in the group results."
+  },
+  "entryNoLandingBonusHintF3l": "The nose stuck in with the tail off the ground, a part came off, or the model was touched before it was measured. The flight time counts.",
+  "@entryNoLandingBonusHintF3l": {
+    "description": "Explanation under the no landing bonus switch of F3L."
+  },
+  "entryNoLandingBonusHintF5l": "A part came off, or the model was touched before it was measured. The flight time counts.",
+  "@entryNoLandingBonusHintF5l": {
+    "description": "Explanation under the no landing bonus switch of F5L, whose rules do not name a nose stuck in the ground."
+  },
+  "groupNoBonusColumn": "No bonus",
+  "@groupNoBonusColumn": {
+    "description": "Column of the F3L and F5L group results with a tick for a flight whose landing the rules gave no bonus. Very narrow; it may take two lines."
+  },
+  "landingClearedNoBonus": "No landing bonus is on, so landing is cleared.",
+  "@landingClearedNoBonus": {
+    "description": "Why the landing field is disabled while the no landing bonus switch is on."
+  },
+  "entryLateLandingHint": "Landed up to 30 seconds after the working time ended. The flight time counts; the landing scores zero.",
+  "@entryLateLandingHint": {
+    "description": "Explanation under the late landing switch of F3L and F5L."
+  },
+  "entryOutOfBoundsZoneHint": "Landed outside the landing zone set by the contest director. The flight scores zero.",
+  "@entryOutOfBoundsZoneHint": {
+    "description": "Explanation under the out of bounds switch of F3L and F5L, where the director sets the landing zone."
+  },
+  "entryOver30LateLabel": "Over 30 seconds late",
+  "@entryOver30LateLabel": {
+    "description": "Switch on the score entry and review forms of F3L and F5L: the model landed more than 30 seconds after the working time ended."
+  },
+  "entryOver30LateHint": "Landed more than 30 seconds after the working time ended. The flight scores zero.",
+  "@entryOver30LateHint": {
+    "description": "Explanation under the over 30 seconds late switch."
+  },
+  "entryLimiterInvalidLabel": "Launch limiter invalid",
+  "@entryLimiterInvalidLabel": {
+    "description": "Switch on the score entry and review forms of F5L: the launch limiter (the logger that stops the motor) was not set as the rules require."
+  },
+  "entryLimiterInvalidHint": "The launch limiter was not set as the rules require. The flight scores zero.",
+  "@entryLimiterInvalidHint": {
+    "description": "Explanation under the launch limiter invalid switch."
   }
 }

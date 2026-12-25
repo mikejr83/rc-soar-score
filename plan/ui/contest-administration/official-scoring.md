@@ -12,6 +12,27 @@ The grid includes configured pilot or lane number, team, pilot name, discipline-
 
 Time inputs accept compact locale-aware values: `630` means 6:30 and `630.4` means 6:30.4. The field displays the parsed time and rejects impossible values without losing the original input until corrected. Time and whole-number fields request a numeric keypad.
 
+### Fields by discipline
+
+The form offers the fields of the discipline's scoring profile and no others:
+
+| Field                   | F5J | F3J | ALES | Thermal | F3L | F5L |
+| ----------------------- | --- | --- | ---- | ------- | --- | --- |
+| Time flown, landing     | Yes | Yes | Yes  | Yes     | Yes | Yes |
+| Launch height           | Yes | No  | No   | No      | No  | No  |
+| Late landing            | Yes | Yes | No   | No      | Yes | Yes |
+| Motor restart           | Yes | No  | Yes  | No      | No  | No  |
+| Over-flight > 1 min     | No  | No  | Yes  | Yes     | No  | No  |
+| Out of bounds           | Yes | Yes | Yes  | Yes     | Yes | Yes |
+| Over 30 seconds late    | No  | No  | No   | No      | Yes | Yes |
+| Launch limiter invalid  | No  | No  | No   | No      | No  | Yes |
+| No altitude recorded    | Yes | No  | No   | No      | No  | No  |
+| Time is below the limit | Yes | Yes | No   | No      | Yes | Yes |
+
+The limit is the working time. In F3L and F5L a time over the maximum flight time is an ordinary time: it loses points and gets no warning.
+
+In F3L and F5L, out of bounds, over 30 seconds late and launch limiter invalid exclude each other. Turning one on clears time, landing and late landing, and the zero must be confirmed before the row can be saved. Out of bounds is described as "outside the landing zone set by the contest director", not as 75 m.
+
 ## Score actions
 
 The director or local operator can enter or correct raw components only when lifecycle, administration lock, score lock, and assignment rules permit it. Save creates an auditable official revision; it does not overwrite the original participant submission. Derived scores recalculate from the stored raw values.

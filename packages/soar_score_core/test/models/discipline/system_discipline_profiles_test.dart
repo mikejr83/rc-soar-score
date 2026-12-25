@@ -9,24 +9,30 @@ void main() {
     'f3j': SystemDisciplineProfiles.f3j,
     'ales': SystemDisciplineProfiles.ales,
     'thermal': SystemDisciplineProfiles.thermal,
+    'f3l': SystemDisciplineProfiles.f3l,
+    'f5l': SystemDisciplineProfiles.f5l,
   };
   final tableIds = {
     for (final table in SystemLandingTables.all) table.table.id,
   };
 
   group('SystemDisciplineProfiles', () {
-    test('ships F5J, F3J, ALES and Thermal with the example ids', () {
+    test('ships every implemented discipline with the example ids', () {
       expect(SystemDisciplineProfiles.all.map((p) => p.profile.id.value), [
         '019a3c4a-8f2a-7b1c-9d4e-6f5a3b2c2b01',
         '019a3c4f-8f2a-7b1c-9d4e-6f5a3b2c1a01',
         '019a3c4e-8f2a-7b1c-9d4e-6f5a3b2c1d01',
         '019a3c4b-8f2a-7b1c-9d4e-6f5a3b2c3c01',
+        '019a3c50-8f2a-7b1c-9d4e-6f5a3b2c1a01',
+        '019a3c51-8f2a-7b1c-9d4e-6f5a3b2c1a01',
       ]);
       expect(SystemDisciplineProfiles.all.map((p) => p.profile.type), [
         DisciplineType.f5j,
         DisciplineType.f3j,
         DisciplineType.ales,
         DisciplineType.thermalDuration,
+        DisciplineType.f3l,
+        DisciplineType.f5l,
       ]);
     });
 
@@ -83,6 +89,14 @@ void main() {
       expect(SystemDisciplineProfiles.f5j.profile.defaultOptions, isNull);
       expect(SystemDisciplineProfiles.thermal.profile.defaultOptions, {
         'decimal_places': 0,
+      });
+      expect(SystemDisciplineProfiles.f3l.profile.defaultOptions, {
+        'decimal_places': 0,
+        'drop_after_rounds': [5],
+      });
+      expect(SystemDisciplineProfiles.f5l.profile.defaultOptions, {
+        'decimal_places': 0,
+        'drop_after_rounds': [6],
       });
     });
 

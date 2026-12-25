@@ -4,7 +4,7 @@
 
 Discipline scoring converts accepted raw score components into a pilot's raw flight score, group score, contest total, and any team result that depends on those scores. The calculation service is the authority for validation and derived values. Clients may present the scoring schema and calculate previews, but a client-calculated value is never accepted as authoritative input.
 
-The initial implementation supports the shared duration-scoring model for ALES, Thermal Duration, F3J, and F5J. F3L, F5L and F3K are defined below and planned. Other disciplines with multiple task types must be representable by the same extension boundary but are not implemented by these requirements until their business rules are defined.
+The initial implementation supports the shared duration-scoring model for ALES, Thermal Duration, F3J, and F5J. The engine also scores F3L and F5L; their use in the apps is planned. F3K is defined below and planned. Other disciplines with multiple task types must be representable by the same extension boundary but are not implemented by these requirements until their business rules are defined.
 
 ## Discipline profile contract
 
@@ -86,12 +86,13 @@ The service must calculate scores in the following logical order. Each stage mus
 Rules: [f3l.md](../business-requirements/disciplines/f3l.md) and [f5l.md](../business-requirements/disciplines/f5l.md). Design: [ADR 0008](../../docs/adr/0008-res-scoring-profiles.md).
 
 1. Both profiles share one calculation and keep separate rules and calculation versions. The default group-score mode is `Normalized`, rounded to 0 decimal places.
-2. A profile has both a target time (360 s for F3L, 390 s for F5L) and a working time (540 s). The target time must not exceed the working time. A submitted time must be below the working time.
+2. A profile has both a target time (360 s for F3L, 390 s for F5L) and a working time (540 s). The target time must not exceed the working time; a configuration that breaks this is refused when it is saved. A submitted time must be below the working time.
 3. The score is `points per second * counted time`, where a time over the target counts as `2 * target time - time`, never below zero. A time over the target is never a zero condition by itself.
 4. A late landing, up to 30 seconds after the working time, keeps the flight points and removes the landing bonus. There is no fixed penalty.
 5. An out-of-bounds landing, or a landing more than 30 seconds after the working time, produces zero. F5L adds an invalid launch limiter. These are mutually exclusive reason flags, and all are droppable.
 6. Out of bounds means outside the landing zone set by the director, not the 75 meters of the initial profiles.
 7. F5L records no launch height and no motor restart.
+8. The participant entry context names the target time and the working time of the contest, in seconds, so the pilot's form can explain the deduction and refuse a time the engine would refuse. Both are null for the other disciplines.
 
 ### F3K (planned)
 

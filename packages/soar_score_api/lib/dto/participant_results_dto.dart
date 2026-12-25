@@ -22,6 +22,7 @@ class ParticipantGroupRowDto {
     this.launchHeight,
     this.landing,
     this.landingPoints,
+    this.noLandingBonus = false,
     this.flightScore,
     this.rawScore,
     this.roundScore,
@@ -49,6 +50,9 @@ class ParticipantGroupRowDto {
   /// The points the landing table awards for [landing]; null when there is no
   /// landing or the contest has no landing table.
   final int? landingPoints;
+
+  /// True when the score says the rules give the landing no bonus (F3L, F5L).
+  final bool noLandingBonus;
 
   /// The calculated normalised flight score.
   final num? flightScore;

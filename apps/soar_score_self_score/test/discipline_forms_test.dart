@@ -7,6 +7,7 @@ import 'package:soar_score_self_score/data/self_score_repository.dart';
 import 'package:soar_score_self_score/data/self_score_scope.dart';
 import 'package:soar_score_self_score/l10n/app_localization_delegates.dart';
 import 'package:soar_score_self_score/models/entry_context.dart';
+import 'package:soar_score_self_score/models/landing_result.dart';
 import 'package:soar_score_self_score/models/score_review.dart';
 import 'package:soar_score_self_score/models/score_submission.dart';
 import 'package:soar_score_self_score/pages/review_page.dart';
@@ -41,6 +42,26 @@ const _thermal = [
   'flight_penalty',
 ];
 
+const _f3l = [
+  'time_flown',
+  'landing',
+  'late_landing',
+  'no_landing_bonus',
+  'out_of_bounds',
+  'overflight_gt_30s',
+  'flight_penalty',
+];
+const _f5l = [
+  'time_flown',
+  'landing',
+  'late_landing',
+  'no_landing_bonus',
+  'out_of_bounds',
+  'overflight_gt_30s',
+  'limiter_invalid',
+  'flight_penalty',
+];
+
 /// A flight of a chosen discipline, with scripted answers for the send.
 class _Repository extends SampleSelfScoreRepository {
   _Repository(
@@ -49,10 +70,34 @@ class _Repository extends SampleSelfScoreRepository {
     this.answers = const [],
     this.stored,
     this.reviewRefusal,
+    this.targetTime,
+    this.workingTime,
+    this.table,
   });
+
+  /// An F3L or F5L flight with the times of its rules document.
+  _Repository.res(
+    List<String> fields, {
+    List<Object> answers = const [],
+    Map<String, Object?>? stored,
+    List<LandingResult>? landingTable,
+  }) : this(
+         fields,
+         decimals: 0,
+         answers: answers,
+         stored: stored,
+         targetTime: fields == _f3l ? 360 : 390,
+         workingTime: 540,
+         table: landingTable,
+       );
 
   final List<String> fields;
   final int? decimals;
+  final double? targetTime;
+  final double? workingTime;
+
+  /// The contest's landing table; the sample one when null.
+  final List<LandingResult>? table;
   final List<Object> answers;
   final Map<String, Object?>? stored;
 
@@ -83,8 +128,10 @@ class _Repository extends SampleSelfScoreRepository {
       lane: base.lane,
       fieldKeys: fields,
       timeDecimals: decimals,
+      targetTime: targetTime,
+      workingTime: workingTime,
       allowsMotorRestart: fields.contains('motor_restart'),
-      landingTable: base.landingTable,
+      landingTable: table ?? base.landingTable,
       matrixRevision: 3,
       alreadySubmitted: stored != null,
       submittedScore: stored == null
@@ -184,6 +231,33 @@ Future<void> _chooseGood(WidgetTester tester) async {
 Finder _toggle(String label) => find.widgetWithText(SwitchListTile, label);
 
 const _overflight = 'Over-flight of more than one minute';
+const _over30 = 'Over 30 seconds late';
+const _limiter = 'Launch limiter invalid';
+const _noBonus = 'No landing bonus';
+
+/// A table whose every result earns points, and one whose only zero is a
+/// distance: neither can say that a close landing earned nothing.
+final _tables = {
+  'positive-only': const [
+    LandingResult(id: 'near', label: 'Near', points: 50),
+    LandingResult(id: 'far', label: 'Far', points: 10),
+  ],
+  // Past the size of the bottom sheet, so it uses the autocomplete.
+  'distance': [
+    for (var i = 1; i <= 23; i++)
+      LandingResult(id: 'within_${i}m', label: '${i}m', points: 101 - i),
+    const LandingResult(id: 'over_23m', label: 'Over 23m', points: 0),
+  ],
+};
+
+bool _isOn(WidgetTester tester, String label) =>
+    tester.widget<SwitchListTile>(_toggle(label)).value;
+
+bool _canSubmit(WidgetTester tester, {String label = 'Submit score'}) =>
+    tester
+        .widget<FilledButton>(find.widgetWithText(FilledButton, label))
+        .onPressed !=
+    null;
 
 void main() {
   group('the fields follow the discipline', () {
@@ -626,6 +700,411 @@ void main() {
         'time_flown': 570.5,
         'landing': 'good',
       });
+    });
+  });
+
+  group('F3L and F5L', () {
+    const zone =
+        'Landed outside the landing zone set by the contest director. '
+        'The flight scores zero.';
+    const late =
+        'Landed up to 30 seconds after the working time ended. '
+        'The flight time counts; the landing scores zero.';
+
+    /// The class, its fields, and each zero switch with the component it sends.
+    final classes = [
+      (
+        'F3L',
+        _f3l,
+        {'Out of bounds': 'out_of_bounds', _over30: 'overflight_gt_30s'},
+      ),
+      (
+        'F5L',
+        _f5l,
+        {
+          'Out of bounds': 'out_of_bounds',
+          _over30: 'overflight_gt_30s',
+          _limiter: 'limiter_invalid',
+        },
+      ),
+    ];
+
+    for (final (name, fields, zeros) in classes) {
+      testWidgets('$name: the entry form shows its own fields', (tester) async {
+        await _entry(tester, _Repository.res(fields));
+        expect(find.text('Time flown'), findsOneWidget);
+        expect(_toggle('Late landing'), findsOneWidget);
+        expect(_toggle('Out of bounds'), findsOneWidget);
+        expect(_toggle(_over30), findsOneWidget);
+        expect(
+          _toggle(_limiter),
+          name == 'F5L' ? findsOneWidget : findsNothing,
+        );
+        expect(find.text('Launch height (m)'), findsNothing);
+        expect(_toggle('Motor restart'), findsNothing);
+        expect(_toggle('No altitude recorded'), findsNothing);
+        expect(_toggle(_overflight), findsNothing);
+        expect(find.text(zone), findsOneWidget);
+        expect(find.text(late), findsOneWidget);
+        expect(find.textContaining('75 m'), findsNothing);
+      });
+
+      testWidgets('$name: the review form shows the same fields', (
+        tester,
+      ) async {
+        await _review(
+          tester,
+          _Repository.res(
+            fields,
+            stored: {'time_flown': 300, 'landing': 'good'},
+          ),
+        );
+        expect(_toggle('Late landing'), findsOneWidget);
+        expect(_toggle(_over30), findsOneWidget);
+        expect(
+          _toggle(_limiter),
+          name == 'F5L' ? findsOneWidget : findsNothing,
+        );
+        expect(find.text('Launch height (m)'), findsNothing);
+        expect(_toggle('Motor restart'), findsNothing);
+        expect(find.text(zone), findsOneWidget);
+        expect(find.text(late), findsOneWidget);
+        expect(find.textContaining('75 m'), findsNothing);
+      });
+
+      for (final MapEntry(key: label, value: component) in zeros.entries) {
+        testWidgets('$name: $label clears the rest and is sent alone', (
+          tester,
+        ) async {
+          final repository = _Repository.res(
+            fields,
+            answers: [const ScoreAccepted(flightScore: '0')],
+          );
+          await _entry(tester, repository);
+          await tester.enterText(find.byType(TextField).at(0), '500');
+          await tester.tap(_toggle('Late landing'));
+          await tester.pumpAndSettle();
+          // Another zero condition first: only the last one stays on.
+          final other = zeros.keys.firstWhere((k) => k != label);
+          await tester.tap(_toggle(other));
+          await tester.pumpAndSettle();
+          await tester.tap(_toggle(label));
+          await tester.pumpAndSettle();
+          expect(_isOn(tester, label), isTrue);
+          expect(_isOn(tester, other), isFalse);
+          expect(_isOn(tester, 'Late landing'), isFalse);
+          expect(
+            tester
+                .widget<TextField>(find.byType(TextField).at(0))
+                .controller!
+                .text,
+            isEmpty,
+          );
+          expect(
+            find.text('Zero for the flight: ${label.toLowerCase()}'),
+            findsOneWidget,
+          );
+          await tester.tap(find.text('Submit score'));
+          await tester.pumpAndSettle();
+          expect(repository.sent.single.components, {component: true});
+          // The read-only form still names the reason.
+          expect(find.text('Submitted'), findsOneWidget);
+          expect(_isOn(tester, label), isTrue);
+        });
+
+        testWidgets('$name: $label can be asked for in a review', (
+          tester,
+        ) async {
+          final repository = _Repository.res(
+            fields,
+            stored: {'time_flown': 300, 'landing': 'good'},
+          );
+          await _review(tester, repository);
+          await tester.tap(_toggle(label));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('Send review request'));
+          await tester.pumpAndSettle();
+          expect(repository.reviews.single.components, {component: true});
+        });
+
+        testWidgets('$name: a stored $label reads back', (tester) async {
+          await _entry(
+            tester,
+            _Repository.res(fields, stored: {component: true}),
+          );
+          expect(find.text('Submitted'), findsOneWidget);
+          expect(_isOn(tester, label), isTrue);
+          expect(
+            find.text('Zero for the flight: ${label.toLowerCase()}'),
+            findsOneWidget,
+          );
+        });
+      }
+
+      testWidgets('$name: a late landing keeps the time', (tester) async {
+        final repository = _Repository.res(
+          fields,
+          answers: [const ScoreAccepted(flightScore: '739')],
+        );
+        await _entry(tester, repository);
+        await tester.enterText(find.byType(TextField).at(0), '500');
+        await tester.tap(_toggle('Late landing'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Submit score'));
+        await tester.pumpAndSettle();
+        expect(repository.sent.single.components, {
+          'time_flown': 300,
+          'late_landing': true,
+        });
+        expect(find.text('Score: 739'), findsOneWidget);
+      });
+    }
+
+    for (final (name, fields, zeros) in classes) {
+      for (final MapEntry(key: table, value: results) in _tables.entries) {
+        testWidgets('$name: no landing bonus is sent without a landing '
+            '($table table)', (tester) async {
+          final repository = _Repository.res(
+            fields,
+            landingTable: results,
+            answers: [const ScoreAccepted(flightScore: '710')],
+          );
+          await _entry(tester, repository);
+          await tester.enterText(find.byType(TextField).at(0), '555');
+          await tester.pumpAndSettle();
+          // A forgotten landing still holds the score back.
+          expect(_canSubmit(tester), isFalse);
+          await tester.tap(_toggle(_noBonus));
+          await tester.pumpAndSettle();
+          expect(
+            find.text('No landing bonus is on, so landing is cleared.'),
+            findsOneWidget,
+          );
+          expect(find.text('5:55 · no landing bonus'), findsOneWidget);
+          await tester.tap(find.text('Submit score'));
+          await tester.pumpAndSettle();
+          expect(repository.sent.single.components, {
+            'time_flown': 355,
+            'no_landing_bonus': true,
+          });
+          expect(_isOn(tester, _noBonus), isTrue);
+        });
+
+        testWidgets('$name: a review can take the landing away ($table '
+            'table)', (tester) async {
+          final repository = _Repository.res(
+            fields,
+            landingTable: results,
+            stored: {'time_flown': 355, 'landing': results.first.id},
+          );
+          await _review(tester, repository);
+          expect(_isOn(tester, _noBonus), isFalse);
+          await tester.tap(_toggle(_noBonus));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('Send review request'));
+          await tester.pumpAndSettle();
+          expect(repository.reviews.single.components, {
+            'time_flown': 355,
+            'no_landing_bonus': true,
+          });
+          expect(_isOn(tester, _noBonus), isTrue);
+        });
+
+        testWidgets('$name: a score without a landing bonus can have its '
+            'time reviewed ($table table)', (tester) async {
+          final repository = _Repository.res(
+            fields,
+            landingTable: results,
+            stored: {'time_flown': 300, 'no_landing_bonus': true},
+          );
+          await _review(tester, repository);
+          expect(_isOn(tester, _noBonus), isTrue);
+          expect(_canSubmit(tester, label: 'Send review request'), isFalse);
+          await tester.enterText(find.byType(TextField).at(0), '555');
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('Send review request'));
+          await tester.pumpAndSettle();
+          expect(repository.reviews.single.components, {
+            'time_flown': 355,
+            'no_landing_bonus': true,
+          });
+        });
+      }
+
+      testWidgets('$name: a stored no landing bonus reads back', (
+        tester,
+      ) async {
+        await _entry(
+          tester,
+          _Repository.res(
+            fields,
+            stored: {'time_flown': 355, 'no_landing_bonus': true},
+          ),
+        );
+        expect(_isOn(tester, _noBonus), isTrue);
+        expect(find.text('5:55 · no landing bonus'), findsOneWidget);
+      });
+
+      testWidgets('$name: a stored score that only has no landing does not '
+          'turn the switch on', (tester) async {
+        await _entry(
+          tester,
+          _Repository.res(fields, stored: {'time_flown': 355}),
+        );
+        expect(_isOn(tester, _noBonus), isFalse);
+      });
+
+      testWidgets('$name: a landing, a late landing and a zero each replace '
+          'no landing bonus', (tester) async {
+        await _entry(tester, _Repository.res(fields));
+        await tester.enterText(find.byType(TextField).at(0), '555');
+        await _chooseGood(tester);
+        await tester.tap(_toggle(_noBonus));
+        await tester.pumpAndSettle();
+        expect(find.text('Choose landing'), findsOneWidget);
+        // Off again: a landing is needed once more.
+        await tester.tap(_toggle(_noBonus));
+        await tester.pumpAndSettle();
+        expect(_canSubmit(tester), isFalse);
+        for (final other in ['Late landing', ...zeros.keys]) {
+          await tester.tap(_toggle(_noBonus));
+          await tester.pumpAndSettle();
+          expect(_isOn(tester, _noBonus), isTrue, reason: other);
+          await tester.tap(_toggle(other));
+          await tester.pumpAndSettle();
+          expect(_isOn(tester, _noBonus), isFalse, reason: other);
+          expect(
+            tester.widget<SwitchListTile>(_toggle(_noBonus)).onChanged,
+            isNull,
+            reason: other,
+          );
+          await tester.tap(_toggle(other));
+          await tester.pumpAndSettle();
+        }
+      });
+    }
+
+    testWidgets('only F3L names the stuck nose', (tester) async {
+      await _entry(tester, _Repository.res(_f3l));
+      expect(find.textContaining('nose'), findsOneWidget);
+    });
+
+    testWidgets('F5L does not name the stuck nose', (tester) async {
+      await _entry(tester, _Repository.res(_f5l));
+      expect(find.textContaining('nose'), findsNothing);
+      expect(find.textContaining('A part came off'), findsOneWidget);
+    });
+
+    testWidgets('the other classes have no such switch', (tester) async {
+      await _entry(tester, _Repository(_f3j, decimals: 1));
+      expect(_toggle(_noBonus), findsNothing);
+    });
+
+    testWidgets('F3L: the time hint explains the deduction', (tester) async {
+      await _entry(tester, _Repository.res(_f3l));
+      final time = find.byType(TextField).at(0);
+      expect(
+        find.text(
+          'Type 630 for 6:30. This contest times whole seconds. '
+          'Maximum flight time 6:00: each second over it is taken off.',
+        ),
+        findsOneWidget,
+      );
+      for (final (typed, hint) in [
+        ('555', 'Reads as 5:55.'),
+        ('600', 'Reads as 6:00.'),
+        (
+          '604',
+          'Reads as 6:04. Past the maximum flight time of 6:00, '
+              'so it counts as 5:56.',
+        ),
+        (
+          '730',
+          'Reads as 7:30. Past the maximum flight time of 6:00, '
+              'so it counts as 4:30.',
+        ),
+      ]) {
+        await tester.enterText(time, typed);
+        await tester.pumpAndSettle();
+        expect(find.text(hint), findsOneWidget, reason: typed);
+      }
+    });
+
+    testWidgets('F5L: the time hint uses the maximum of the class', (
+      tester,
+    ) async {
+      await _entry(tester, _Repository.res(_f5l));
+      await tester.enterText(find.byType(TextField).at(0), '637');
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'Reads as 6:37. Past the maximum flight time of 6:30, '
+          'so it counts as 6:23.',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a time of the working time or more cannot be submitted', (
+      tester,
+    ) async {
+      const error = 'The time must be under the working time of 9:00.';
+      await _entry(tester, _Repository.res(_f3l));
+      await tester.enterText(find.byType(TextField).at(0), '900');
+      await _chooseGood(tester);
+      expect(find.text(error), findsOneWidget);
+      expect(_canSubmit(tester), isFalse);
+      await tester.enterText(find.byType(TextField).at(0), '859');
+      await tester.pumpAndSettle();
+      expect(find.text(error), findsNothing);
+      expect(_canSubmit(tester), isTrue);
+    });
+
+    testWidgets('a review cannot ask for the working time or more', (
+      tester,
+    ) async {
+      await _review(
+        tester,
+        _Repository.res(_f5l, stored: {'time_flown': 300, 'landing': 'good'}),
+      );
+      await tester.enterText(find.byType(TextField).at(0), '900');
+      await tester.pumpAndSettle();
+      expect(
+        find.text('The time must be under the working time of 9:00.'),
+        findsOneWidget,
+      );
+      expect(_canSubmit(tester, label: 'Send review request'), isFalse);
+    });
+
+    testWidgets('F5L fits a small phone', (tester) async {
+      await _entry(tester, _Repository.res(_f5l));
+      tester.view.physicalSize = const Size(320, 3200);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(_toggle(_limiter), findsOneWidget);
+    });
+  });
+
+  group('score drafts', () {
+    test('the F3L and F5L conditions survive a reload', () {
+      final store = ScoreDraftStore(MemoryKeyValueStore());
+      store.write('c', 'p', 1, const ScoreDraft(over30Late: true));
+      expect(store.read('c', 'p', 1)!.over30Late, isTrue);
+      expect(store.read('c', 'p', 1)!.limiterInvalid, isFalse);
+      store.write('c', 'p', 1, const ScoreDraft(limiterInvalid: true));
+      expect(store.read('c', 'p', 1)!.over30Late, isFalse);
+      expect(store.read('c', 'p', 1)!.limiterInvalid, isTrue);
+      expect(store.read('c', 'p', 1)!.noLandingBonus, isFalse);
+      store.write('c', 'p', 1, const ScoreDraft(noLandingBonus: true));
+      expect(store.read('c', 'p', 1)!.noLandingBonus, isTrue);
+    });
+
+    test('a draft from before F3L and F5L still reads', () {
+      final draft = ScoreDraft.fromJson(const {'time': '630'});
+      expect(draft.time, '630');
+      expect(draft.over30Late, isFalse);
+      expect(draft.limiterInvalid, isFalse);
+      expect(draft.noLandingBonus, isFalse);
     });
   });
 

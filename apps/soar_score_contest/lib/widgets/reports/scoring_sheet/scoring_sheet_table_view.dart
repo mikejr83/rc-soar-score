@@ -110,35 +110,38 @@ class ScoringSheetTableView extends StatelessWidget {
     );
   }
 
+  /// The heading lines and the unit. In a column too narrow for its longest
+  /// word the whole heading shrinks to fit, so no word is cut off on paper.
   Widget _heading(ScoringSheetColumn column) {
-    final align = column.centered || column.isWritten
-        ? TextAlign.center
-        : TextAlign.left;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: column.centered || column.isWritten
-          ? CrossAxisAlignment.center
-          : CrossAxisAlignment.start,
-      children: [
-        for (final line in column.title)
-          Text(
-            line,
-            maxLines: 1,
-            softWrap: false,
-            overflow: TextOverflow.clip,
-            textAlign: align,
-            style: _text(13.33, 15, weight: FontWeight.w700),
-          ),
-        if (column.hint.isNotEmpty)
-          Text(
-            column.hint,
-            maxLines: 1,
-            softWrap: false,
-            overflow: TextOverflow.clip,
-            textAlign: align,
-            style: _text(12, 14),
-          ),
-      ],
+    final centered = column.centered || column.isWritten;
+    final align = centered ? TextAlign.center : TextAlign.left;
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: centered ? Alignment.center : Alignment.centerLeft,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: centered
+            ? CrossAxisAlignment.center
+            : CrossAxisAlignment.start,
+        children: [
+          for (final line in column.title)
+            Text(
+              line,
+              maxLines: 1,
+              softWrap: false,
+              textAlign: align,
+              style: _text(13.33, 15, weight: FontWeight.w700),
+            ),
+          if (column.hint.isNotEmpty)
+            Text(
+              column.hint,
+              maxLines: 1,
+              softWrap: false,
+              textAlign: align,
+              style: _text(12, 14),
+            ),
+        ],
+      ),
     );
   }
 

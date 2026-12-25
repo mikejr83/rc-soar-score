@@ -124,11 +124,11 @@ F3L, F3K.
 | `DurGeneral`  | ThermalDuration          | `Dur`              | Generic duration event                                                                                                   |
 | `DurALES`     | ALES                     | `Dur`              | Mapped to ALES (resolved, §7 Q2)                                                                                         |
 | `F3K`         | — (no table data needed) | `F3K`              | F3K data not needed by the current app (profile representable but not implemented); comp listed in warnings, not created |
-| `F3L`         | — (no table data needed) | (none, uses `Dur`) | F3L data not needed by the current app (profile representable but not implemented); comp listed in warnings, not created |
+| `F3L`         | F3L                      | (none, uses `Dur`) | Imported since #1268 (ADR 0006, amendment 3); working time assumed                                                       |
 | `F5B`         | — (no equivalent)        | `F5B`              | Out of scope; comp listed in warnings, not created                                                                       |
 | `Spd`         | — (no equivalent)        | `Spd`              | Speed competition; out of scope                                                                                          |
 | `Elec`        | — (no equivalent)        | (none)             | Out of scope                                                                                                             |
-| `F5L`         | — (no equivalent)        | `Dur`              | New in the analysed file (one comp, no scored rows); no Soar profile; comp listed in warnings, not created               |
+| `F5L`         | F5L                      | `Dur`              | Imported since #1268 (ADR 0006, amendment 3); working time assumed                                                       |
 
 Reference-DB split (analysed file): 38 comps = 30 mappable (23 F5J, 3 F3J,
 3 DurGeneral, 1 DurALES), 8 not imported (2 F3B, 1 F3K, 1 F3L, 1 F5B, 1 F5L,

@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import '../../l10n/app_localizations.dart';
+import '../../l10n/app_localizations_en.dart';
 import 'score_entry_settings.dart';
 import 'time_entry.dart';
 
@@ -46,10 +48,19 @@ class ScoreRowDraft extends ChangeNotifier {
   /// shows the points of [landing].
   String landingText = '';
   bool lateLanding = false;
+
+  /// The rules give the landing no bonus (F3L and F5L).
+  bool noLandingBonus = false;
   bool motorRestart = false;
   bool outOfBounds = false;
   bool noAltitude = false;
   bool overflight = false;
+
+  /// Over 30 seconds late (F3L and F5L).
+  bool overThirty = false;
+
+  /// Launch limiter invalid (F5L).
+  bool limiterInvalid = false;
   String penaltyText = '';
   String cumulativePenaltyText = '';
 
@@ -64,10 +75,13 @@ class ScoreRowDraft extends ChangeNotifier {
     landing = saved['landing'] as String?;
     landingText = '';
     lateLanding = saved['late_landing'] == true;
+    noLandingBonus = saved['no_landing_bonus'] == true;
     motorRestart = saved['motor_restart'] == true;
     outOfBounds = saved['out_of_bounds'] == true;
     noAltitude = saved['no_altitude_recorded'] == true;
     overflight = saved['overflight_gt_one_min'] == true;
+    overThirty = saved['overflight_gt_30s'] == true;
+    limiterInvalid = saved['limiter_invalid'] == true;
     final penalty = saved['flight_penalty'];
     penaltyText = penalty is num && penalty > 0 ? '${penalty.toInt()}' : '';
     final cumulative = saved['cumulative_penalty'];
@@ -83,10 +97,13 @@ class ScoreRowDraft extends ChangeNotifier {
     landing,
     landingText,
     lateLanding,
+    noLandingBonus,
     motorRestart,
     outOfBounds,
     noAltitude,
     overflight,
+    overThirty,
+    limiterInvalid,
     penaltyText,
     cumulativePenaltyText,
   ].join('\u0000');
@@ -190,29 +207,73 @@ class ScoreRowDraft extends ChangeNotifier {
 
   // Rules.
 
-  /// Motor restart, out of bounds, no altitude recorded or an over-flight of
-  /// more than a minute: the flight scores zero and time, height and landing
-  /// are not entered.
-  bool get zeroing => motorRestart || outOfBounds || noAltitude || overflight;
+  /// Motor restart, out of bounds, no altitude recorded, an over-flight of
+  /// more than a minute, over 30 seconds late or an invalid launch limiter:
+  /// the flight scores zero and time, height and landing are not entered.
+  bool get zeroing =>
+      motorRestart ||
+      outOfBounds ||
+      noAltitude ||
+      overflight ||
+      overThirty ||
+      limiterInvalid;
 
-  /// Why time and height are off, or null when they can be typed.
-  String? get measurementsOffReason {
+  static final AppLocalizations _english = AppLocalizationsEn();
+
+  /// Why time and height are off, or null when they can be typed. In English;
+  /// a widget asks [measurementsOffReasonIn] for the app's language.
+  String? get measurementsOffReason => measurementsOffReasonIn(_english);
+
+  /// [measurementsOffReason], with the F3L and F5L reasons from [words].
+  String? measurementsOffReasonIn(AppLocalizations words) {
     if (noAltitude) return 'Scores 0: no altitude recorded';
     if (motorRestart) return 'Scores 0: motor restart';
     if (outOfBounds) return 'Scores 0: out of bounds';
     if (overflight) return 'Scores 0: over-flight of more than one minute';
+    if (overThirty) return words.scoreZeroOverThirty;
+    if (limiterInvalid) return words.scoreZeroLimiterInvalid;
     return null;
   }
 
-  String? get landingOffReason {
-    if (measurementsOffReason != null) return measurementsOffReason;
+  String? get landingOffReason => landingOffReasonIn(_english);
+
+  /// [landingOffReason], with the F3L and F5L reasons from [words].
+  String? landingOffReasonIn(AppLocalizations words) {
+    if (zeroing) return measurementsOffReasonIn(words);
     if (lateLanding) return 'Late landing: the landing bonus is not given';
+    if (noLandingBonus) return words.scoreLandingOffNoBonus;
     return null;
   }
 
-  String? get lateLandingOffReason {
+  String? get lateLandingOffReason => lateLandingOffReasonIn(_english);
+
+  /// [lateLandingOffReason], with the F3L and F5L reasons from [words].
+  String? lateLandingOffReasonIn(AppLocalizations words) {
     if (noAltitude) return 'Off while no altitude is recorded';
     if (outOfBounds) return 'Off while out of bounds is on';
+    if (overThirty) return words.scoreOffOverThirty;
+    if (limiterInvalid) return words.scoreOffLimiterInvalid;
+    return null;
+  }
+
+  /// Why "no landing bonus" is off, or null when it can be turned on. A late
+  /// landing has no bonus already.
+  String? noLandingBonusOffReasonIn(AppLocalizations words) =>
+      lateLandingOffReasonIn(words) ??
+      (lateLanding ? words.scoreOffLateLanding : null);
+
+  /// Why "over 30 seconds late" is off, or null when it can be turned on. A
+  /// late landing does not block it: choosing a zero condition clears it.
+  String? overThirtyOffReasonIn(AppLocalizations words) {
+    if (outOfBounds) return 'Off while out of bounds is on';
+    if (limiterInvalid) return words.scoreOffLimiterInvalid;
+    return null;
+  }
+
+  /// Why "launch limiter invalid" is off, or null when it can be turned on.
+  String? limiterInvalidOffReasonIn(AppLocalizations words) {
+    if (outOfBounds) return 'Off while out of bounds is on';
+    if (overThirty) return words.scoreOffOverThirty;
     return null;
   }
 
@@ -243,11 +304,16 @@ class ScoreRowDraft extends ChangeNotifier {
     return null;
   }
 
-  String? get outOfBoundsOffReason {
+  String? get outOfBoundsOffReason => outOfBoundsOffReasonIn(_english);
+
+  /// [outOfBoundsOffReason], with the F3L and F5L reasons from [words].
+  String? outOfBoundsOffReasonIn(AppLocalizations words) {
     if (noAltitude) return 'Off while no altitude is recorded';
     if (motorRestart) return 'Off while motor restart is on';
-    if (lateLanding) return 'Off while late landing is on';
+    if (lateLanding && !settings.isRes) return 'Off while late landing is on';
     if (overflight) return 'Off while over-flight is on';
+    if (overThirty) return words.scoreOffOverThirty;
+    if (limiterInvalid) return words.scoreOffLimiterInvalid;
     return null;
   }
 
@@ -303,6 +369,16 @@ class ScoreRowDraft extends ChangeNotifier {
     if (on) {
       landing = null;
       landingText = '';
+      noLandingBonus = false;
+    }
+    _changed();
+  }
+
+  void setNoLandingBonus(bool on) {
+    noLandingBonus = on;
+    if (on) {
+      landing = null;
+      landingText = '';
     }
     _changed();
   }
@@ -331,6 +407,18 @@ class ScoreRowDraft extends ChangeNotifier {
     _changed();
   }
 
+  void setOverThirty(bool on) {
+    overThirty = on;
+    if (on) _zeroMeasurements();
+    _changed();
+  }
+
+  void setLimiterInvalid(bool on) {
+    limiterInvalid = on;
+    if (on) _zeroMeasurements();
+    _changed();
+  }
+
   void confirmZero() {
     zeroConfirmed = true;
     notifyListeners();
@@ -342,6 +430,7 @@ class ScoreRowDraft extends ChangeNotifier {
     landing = null;
     landingText = '';
     lateLanding = false;
+    noLandingBonus = false;
   }
 
   // State.
@@ -352,18 +441,19 @@ class ScoreRowDraft extends ChangeNotifier {
       heightText.trim().isEmpty &&
       landing == null &&
       !lateLanding &&
+      !noLandingBonus &&
       !zeroing &&
       penaltyText.trim().isEmpty &&
       cumulativePenaltyText.trim().isEmpty;
 
   /// Whether saving would record a zero that the director must acknowledge:
-  /// nothing entered, a zeroing status, a Late landing or selected landing
-  /// points without a flight time. Every duration profile scores such a
-  /// flight zero before the landing counts.
+  /// nothing entered, a zeroing status, or a Late landing, No landing bonus or
+  /// selected landing points without a flight time. Every duration profile
+  /// scores such a flight zero before the landing counts.
   bool get needsZeroConfirmation =>
       isBlank ||
       zeroing ||
-      (lateLanding && timeText.trim().isEmpty) ||
+      ((lateLanding || noLandingBonus) && timeText.trim().isEmpty) ||
       (landing != null && timeText.trim().isEmpty);
 
   /// Whether time, height and landing hold something; a partly entered row.
@@ -383,6 +473,10 @@ class ScoreRowDraft extends ChangeNotifier {
       out['out_of_bounds'] = true;
     } else if (overflight) {
       out['overflight_gt_one_min'] = true;
+    } else if (overThirty) {
+      out['overflight_gt_30s'] = true;
+    } else if (limiterInvalid) {
+      out['limiter_invalid'] = true;
     } else {
       final seconds = time.seconds;
       if (seconds != null) {
@@ -394,8 +488,13 @@ class ScoreRowDraft extends ChangeNotifier {
       if (settings.hasLaunchHeight && metres != null) {
         out['launch_height'] = metres;
       }
-      if (landing != null && !lateLanding) out['landing'] = landing;
-      if (lateLanding) out['late_landing'] = true;
+      if (lateLanding) {
+        out['late_landing'] = true;
+      } else if (noLandingBonus) {
+        out['no_landing_bonus'] = true;
+      } else if (landing != null) {
+        out['landing'] = landing;
+      }
     }
     final points = penalty;
     if (points != null && points > 0) out['flight_penalty'] = points;
@@ -412,23 +511,33 @@ class ScoreRowDraft extends ChangeNotifier {
   bool get isDirty => !_same(components, _asEntered(_baseline));
 
   /// [saved] as this form would send it: a zeroing flight keeps no time,
-  /// height or landing, and a late landing keeps no landing, because the form
-  /// leaves those off. A score saved with both (seed data, an import) then
-  /// compares equal to the untouched form instead of showing as unsaved.
+  /// height or landing, and a late landing or one without a bonus keeps no
+  /// landing, because the form leaves those off. A score saved with both (seed
+  /// data, an import) then compares equal to the untouched form instead of
+  /// showing as unsaved.
   static Map<String, Object?> _asEntered(Map<String, Object?> saved) {
     const flags = [
       'no_altitude_recorded',
       'motor_restart',
       'out_of_bounds',
       'overflight_gt_one_min',
+      'overflight_gt_30s',
+      'limiter_invalid',
     ];
-    const measured = ['time_flown', 'launch_height', 'landing', 'late_landing'];
+    const measured = [
+      'time_flown',
+      'launch_height',
+      'landing',
+      'late_landing',
+      'no_landing_bonus',
+    ];
     final zeroFlag = flags.where((f) => saved[f] == true).firstOrNull;
     final out = Map.of(saved);
     if (zeroFlag != null) {
       out.removeWhere((k, _) => flags.contains(k) || measured.contains(k));
       out[zeroFlag] = true;
-    } else if (saved['late_landing'] == true) {
+    } else if (saved['late_landing'] == true ||
+        saved['no_landing_bonus'] == true) {
       out.remove('landing');
     }
     return out;
@@ -455,6 +564,7 @@ class ScoreRowDraft extends ChangeNotifier {
   bool get landingBad =>
       !zeroing &&
       !lateLanding &&
+      !noLandingBonus &&
       landingText.trim().isNotEmpty &&
       landing == null;
 
@@ -545,10 +655,13 @@ class _TypedFields {
       landing = d.landing,
       landingText = d.landingText,
       lateLanding = d.lateLanding,
+      noLandingBonus = d.noLandingBonus,
       motorRestart = d.motorRestart,
       outOfBounds = d.outOfBounds,
       noAltitude = d.noAltitude,
       overflight = d.overflight,
+      overThirty = d.overThirty,
+      limiterInvalid = d.limiterInvalid,
       penaltyText = d.penaltyText,
       cumulativePenaltyText = d.cumulativePenaltyText,
       zeroConfirmed = d.zeroConfirmed;
@@ -558,10 +671,13 @@ class _TypedFields {
   final String? landing;
   final String landingText;
   final bool lateLanding;
+  final bool noLandingBonus;
   final bool motorRestart;
   final bool outOfBounds;
   final bool noAltitude;
   final bool overflight;
+  final bool overThirty;
+  final bool limiterInvalid;
   final String penaltyText;
   final String cumulativePenaltyText;
   final bool zeroConfirmed;
@@ -572,10 +688,13 @@ class _TypedFields {
     d.landing = landing;
     d.landingText = landingText;
     d.lateLanding = lateLanding;
+    d.noLandingBonus = noLandingBonus;
     d.motorRestart = motorRestart;
     d.outOfBounds = outOfBounds;
     d.noAltitude = noAltitude;
     d.overflight = overflight;
+    d.overThirty = overThirty;
+    d.limiterInvalid = limiterInvalid;
     d.penaltyText = penaltyText;
     d.cumulativePenaltyText = cumulativePenaltyText;
     d.zeroConfirmed = zeroConfirmed;

@@ -88,7 +88,7 @@ class StandingsLayout {
     required bool hasPenalty,
     required bool hasPartial,
     required Size body,
-    required bool isF3j,
+    required bool hasHeight,
   }) {
     final label = options.details ? labelWidth : 0.0;
     final firstFixed =
@@ -123,7 +123,7 @@ class StandingsLayout {
     }
 
     final rowHeight = options.details
-        ? (isF3j ? detailRowF3j : detailRowF5j)
+        ? (hasHeight ? detailRowF5j : detailRowF3j)
         : plainRow;
     final head = hasPartial || hasPenalty ? headRowTall : headRow;
     final perPage = math.max(
