@@ -43,8 +43,8 @@ half-imported contest.
   names, so teams are named Team 1, Team 2 and so on. Rename them afterwards.
 - The draw: rounds, groups and every pilot's place as GliderScore drew it. The
   draw is a copy; it cannot be reproduced from a seed.
-- Every scored flight: time, launch height, landing, penalty and motor restart.
-  Each becomes an official score, with a record that says it was restored from
+- Every scored flight: time, launch height, landing, penalty and motor restart
+  (F3L and F5L have no launch height or motor restart). Each becomes an official score, with a record that says it was restored from
   GliderScore.
 - Re-flights of whole groups. Soar Score shows each as an extra group after the
   regular groups of its round, so the group number differs from GliderScore's.
@@ -53,7 +53,9 @@ half-imported contest.
   which were worked out this way.
 - The landing table the competition used. A table Soar Score ships is used
   as it is; a table of your own is brought in as a landing table of the same
-  name.
+  name. If you use a table of your own and want to fly more rounds, add those
+  rounds to the draw in GliderScore before you import. The landing table cannot
+  be changed once scoring has started, so check it before you go on scoring.
 - The pilots themselves, as participants in your list.
 
 ## The final state
@@ -73,8 +75,28 @@ competition is kept** and the last step names the first few flights (round,
 group and pilot) so you can look at them. Other competitions in the same run are
 not affected.
 
+## F3L and F5L
+
+These two classes were added from the FAI rules and a competition built by hand.
+They have not been checked yet against a competition that was flown and scored
+in GliderScore, so compare the results with your own before you rely on them.
+
+- GliderScore records no working time for them. The contest uses the FAI working
+  time of 9:00. A competition with a target time above 9:00 is not imported,
+  because its settings do not fit together, and neither is one with a flight of
+  9:00 or longer.
+- GliderScore does not record why a flight scored zero. A late landing, a landing
+  out of bounds or a failed launch limiter check is imported as the time and
+  landing GliderScore holds, without the reason.
+- A penalty is taken off the pilot's total, as in GliderScore, not off the
+  flight.
+
 ## What the warnings mean
 
+- _GliderScore records no working time for this class_: see _F3L and F5L_ above.
+- _The dropped rounds of this competition differ from the FAI rule_: the rules
+  drop the lowest round once five rounds are complete in F3L, or six in F5L. The
+  contest keeps what GliderScore was set to.
 - _Teams are named Team 1, Team 2…_: GliderScore has no team names.
 - _N pilots are marked retired_: the retirement round was worked out from the
   last score.
@@ -102,10 +124,10 @@ not affected.
 
 ## Which competitions can be imported
 
-- **F5J** competitions can be imported.
+- **F5J**, **F3L** and **F5L** competitions can be imported.
 - **F3J**, **DurGeneral** and **DurALES** are planned but not imported yet.
-- **F3B**, **F3K**, **F3L**, **F5B**, **F5L**, speed and electric classes are
-  not supported by Soar Score.
+- **F3B**, **F3K**, **F5B**, speed and electric classes are not supported by Soar
+  Score.
 - A competition is also blocked when its settings or date are missing from the
   file, its settings are not valid, nobody in it can be imported, or its scores
   are missing from the file.

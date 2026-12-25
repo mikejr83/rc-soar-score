@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:soar_score_contest/l10n/app_localizations_de.dart';
 import 'package:soar_score_contest/services/scoring/score_components_text.dart';
 
 void main() {
@@ -68,6 +69,30 @@ void main() {
     }, latePenaltyPoints: 30);
     expect(text, contains('Out of bounds'));
     expect(text, isNot(contains('penalty')));
+  });
+
+  test('the F3L and F5L statuses are named', () {
+    expect(
+      ScoreComponentsText.describe(const {
+        'time_flown': 355,
+        'no_landing_bonus': true,
+      }),
+      '5:55 · No landing bonus',
+    );
+    expect(
+      ScoreComponentsText.describe(const {'overflight_gt_30s': true}),
+      'Over 30 seconds late',
+    );
+    expect(
+      ScoreComponentsText.describe(const {'limiter_invalid': true}),
+      'Launch limiter invalid',
+    );
+    expect(
+      ScoreComponentsText.describe(const {
+        'limiter_invalid': true,
+      }, words: AppLocalizationsDe()),
+      'Startbegrenzer ungültig',
+    );
   });
 
   test('a low late flight still names the penalty the scorer applied', () {

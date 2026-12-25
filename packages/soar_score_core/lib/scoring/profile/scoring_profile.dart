@@ -32,6 +32,12 @@ abstract class ScoringProfile {
   List<ScoringIssue> validateCombination(Map<String, Object?> components) =>
       const [];
 
+  /// Checks rules that span several contest options, after each option passed
+  /// its own checks. [options] are resolved: the defaults with the contest's
+  /// overrides over them. The default has none.
+  List<ScoringIssue> validateOptionCombination(Map<String, Object?> options) =>
+      const [];
+
   /// The definition of the field with [id], or null if none matches.
   ScoringFieldDefinition? field(String id) {
     for (final f in fields) {
@@ -91,7 +97,8 @@ abstract class ScoringProfile {
 
   /// Contest options: profile defaults with [overrides] laid over them.
   ///
-  /// An override of an option the profile does not define is rejected.
+  /// A null override reads as the default, like one that is left out. An
+  /// override of an option the profile does not define is rejected.
   Map<String, Object?> resolveOptions([Map<String, Object?>? overrides]) {
     final unknown = (overrides?.keys ?? const <String>[]).where(
       (k) => !defaultOptions.containsKey(k),
@@ -106,7 +113,11 @@ abstract class ScoringProfile {
           ),
       ]);
     }
-    return Map.unmodifiable({...defaultOptions, ...?overrides});
+    return Map.unmodifiable({
+      ...defaultOptions,
+      if (overrides != null)
+        for (final MapEntry(:key, :value) in overrides.entries) key: ?value,
+    });
   }
 
   static List<ScoringIssue> _validateValue(

@@ -440,6 +440,9 @@ void main() {
     test('the entry form hints forbid a motor restart and carry the '
         'time precision', () {
       final hints = F3jProfile().entryFormHints(const {});
+      // The F3J form does not name its times.
+      expect(hints.targetTimeSeconds, isNull);
+      expect(hints.workingTimeSeconds, isNull);
       expect(hints.motorRestartAllowed, isFalse);
       expect(hints.timeDecimals, 1);
 

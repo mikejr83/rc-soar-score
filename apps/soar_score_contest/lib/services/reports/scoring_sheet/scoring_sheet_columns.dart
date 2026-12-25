@@ -182,9 +182,11 @@ abstract final class ScoringSheetColumns {
           20,
           hint: 'm',
         ),
-      const ScoringSheetColumn(
+      ScoringSheetColumn(
         ScoringSheetColumnId.over75,
-        ['Over', '75 m'],
+        CardColumns.withLandingZone.contains(label)
+            ? const ['Out of', 'bounds']
+            : const ['Over', '75 m'],
         ScoringSheetColumnKind.tick,
         13,
         16,

@@ -238,6 +238,22 @@ void main() {
       ]);
     });
 
+    test('F3L and F5L name out of bounds, not 75 m', () {
+      for (final discipline in ['F3L', 'F5L']) {
+        expect(titles(discipline: discipline), [
+          'Round',
+          'Group',
+          'Lane',
+          'Time',
+          'Landing',
+          'Out of bounds',
+          'Penalty',
+          'Timer',
+          'Validated',
+        ]);
+      }
+    });
+
     test('lanes and motor restart appear only when the contest uses them', () {
       final t = titles(lanes: false, restart: false);
       expect(t, isNot(contains('Lane')));

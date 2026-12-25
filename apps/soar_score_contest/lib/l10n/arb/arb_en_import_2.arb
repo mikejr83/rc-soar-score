@@ -1,5 +1,25 @@
 {
   "@@locale": "en",
+  "competitionImportWarningWorkingTime": "GliderScore records no working time for this class. The contest uses the FAI working time of 9:00.",
+  "@competitionImportWarningWorkingTime": {
+    "description": "Note on an F3L or F5L competition: the working time is assumed.",
+    "x-translations": {
+      "de": "GliderScore erfasst für diese Klasse keine Arbeitszeit. Der Wettbewerb verwendet die FAI-Arbeitszeit von 9:00.",
+      "es": "GliderScore no registra un tiempo de trabajo para esta clase. El concurso usa el tiempo de trabajo FAI de 9:00.",
+      "fr": "GliderScore n'enregistre pas de temps de travail pour cette classe. Le concours utilise le temps de travail FAI de 9:00.",
+      "it": "GliderScore non registra un tempo di lavoro per questa classe. La gara usa il tempo di lavoro FAI di 9:00."
+    }
+  },
+  "competitionImportWarningDrops": "The dropped rounds of this competition differ from the FAI rule for the class. The contest keeps GliderScore's setting.",
+  "@competitionImportWarningDrops": {
+    "description": "Note on an F3L or F5L competition whose dropped rounds are not those of the FAI rules.",
+    "x-translations": {
+      "de": "Die gestrichenen Runden dieses Wettbewerbs weichen von der FAI-Regel für die Klasse ab. Der Wettbewerb behält die Einstellung von GliderScore.",
+      "es": "Las rondas descartadas de esta competición difieren de la regla FAI para la clase. El concurso conserva el ajuste de GliderScore.",
+      "fr": "Les manches éliminées de cette compétition diffèrent de la règle FAI pour la classe. Le concours conserve le réglage de GliderScore.",
+      "it": "Le manche scartate di questa competizione differiscono dalla regola FAI per la classe. La gara mantiene l'impostazione di GliderScore."
+    }
+  },
   "invitationsResultNoAddress": "No email address on file",
   "@invitationsResultNoAddress": {
     "description": "Heading above the pilots who have no email address in the send result."

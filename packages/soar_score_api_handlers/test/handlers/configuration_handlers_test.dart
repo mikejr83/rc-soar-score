@@ -156,6 +156,28 @@ void main() {
       expect(repository.configurations.stored, isEmpty);
     });
 
+    test('an F5L flight time above the working time is 400', () async {
+      final f5l = SystemDisciplineProfiles.f5lId.value;
+
+      // The default maximum flight time is 390 seconds.
+      final refused = await save(
+        _body(profile: f5l, discipline: {'working_time': 389}),
+      );
+      expect(refused.statusCode, 400);
+      final error = errorOf(await json(refused));
+      expect(error['code'], 'invalid_request');
+      expect(
+        error['message'],
+        contains('"target_time" must not be above "working_time".'),
+      );
+      expect(repository.configurations.stored, isEmpty);
+
+      final equal = await save(
+        _body(profile: f5l, discipline: {'working_time': 390}),
+      );
+      expect(equal.statusCode, 201);
+    });
+
     test('a different discipline after the first revision is 409', () async {
       await save(_body());
 

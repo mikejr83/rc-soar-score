@@ -85,7 +85,7 @@ class ScoreEntryPanel extends StatelessWidget {
         problems.isEmpty &&
         (draft.isDirty || !row.isOfficial) &&
         (!draft.needsZeroConfirmation || draft.zeroConfirmed);
-    final landingReason = draft.landingOffReason;
+    final landingReason = draft.landingOffReasonIn(words);
     final awaitingZeroConfirm =
         enabled &&
         problems.isEmpty &&
@@ -282,9 +282,18 @@ class ScoreEntryPanel extends StatelessWidget {
                   'late',
                   words.scoreLateLanding,
                   draft.lateLanding,
-                  draft.lateLandingOffReason,
+                  draft.lateLandingOffReasonIn(words),
                   words.scoreLateLandingNote,
                   draft.setLateLanding,
+                ),
+              if (settings.noLandingBonusAvailable)
+                toggle(
+                  'nobonus',
+                  words.scoreNoLandingBonus,
+                  draft.noLandingBonus,
+                  draft.noLandingBonusOffReasonIn(words),
+                  words.scoreNoLandingBonusNote,
+                  draft.setNoLandingBonus,
                 ),
               if (settings.motorRestartAvailable && settings.restartsAllowed)
                 toggle(
@@ -310,10 +319,30 @@ class ScoreEntryPanel extends StatelessWidget {
                 'oob',
                 words.scoreOutOfBounds,
                 draft.outOfBounds,
-                draft.outOfBoundsOffReason,
-                words.scoreOutOfBoundsNote,
+                draft.outOfBoundsOffReasonIn(words),
+                settings.isRes
+                    ? words.scoreOutOfBoundsZoneNote
+                    : words.scoreOutOfBoundsNote,
                 draft.setOutOfBounds,
               ),
+              if (settings.overThirtyAvailable)
+                toggle(
+                  'over30',
+                  words.scoreOverThirty,
+                  draft.overThirty,
+                  draft.overThirtyOffReasonIn(words),
+                  words.scoreOverThirtyNote,
+                  draft.setOverThirty,
+                ),
+              if (settings.limiterAvailable)
+                toggle(
+                  'limiter',
+                  words.scoreLimiterInvalid,
+                  draft.limiterInvalid,
+                  draft.limiterInvalidOffReasonIn(words),
+                  words.scoreLimiterInvalidNote,
+                  draft.setLimiterInvalid,
+                ),
               // Only F5J records a launch height, so only F5J can record its
               // absence.
               if (settings.hasLaunchHeight)
@@ -434,6 +463,10 @@ class ScoreEntryPanel extends StatelessWidget {
     final why =
         draft.lateLanding && !draft.zeroing && draft.timeText.trim().isEmpty
         ? words.scoreZeroWhyLateNoTime
+        : draft.noLandingBonus &&
+              !draft.zeroing &&
+              draft.timeText.trim().isEmpty
+        ? words.scoreZeroWhyNoBonusNoTime
         : draft.landing != null &&
               !draft.zeroing &&
               draft.timeText.trim().isEmpty

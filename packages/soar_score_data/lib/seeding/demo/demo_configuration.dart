@@ -17,15 +17,17 @@ abstract final class DemoConfiguration {
         'draw_mode': core.DrawMode.standardManOnMan.json,
         'lane_mode': core.LaneMode.none.json,
         // The profile can carry the discipline's own default for an option,
-        // as ALES does with the Time group score and Thermal with whole
-        // points; the wizard's own defaults are Normalized and one decimal.
+        // as ALES does with the Time group score, Thermal with whole points
+        // and F3L and F5L with their dropped round; the wizard's own defaults
+        // are Normalized, one decimal and no dropped round.
         'group_score_mode':
             profile.profile.defaultOptions?['group_score_mode'] ??
             core.GroupScoreMode.normalized.json,
         'rounding_mode': core.RoundingMode.round.json,
         'decimal_places':
             profile.profile.defaultOptions?['decimal_places'] ?? 1,
-        'drop_after_rounds': <int>[],
+        'drop_after_rounds':
+            profile.profile.defaultOptions?['drop_after_rounds'] ?? <int>[],
         'tiebreaker_enabled': false,
         'classes_enabled': plan.classes,
         'models_enabled': plan.models,

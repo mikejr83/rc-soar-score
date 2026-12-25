@@ -35,10 +35,10 @@ void _tests(Backend backend) {
       clientTime: m.clientTime,
       dependsOnMutationId: m.dependsOnMutationId,
       aggregateId: m.aggregateId,
-      payload: MutationPayload.save(
-        {...payload.entity, 'timezone': zone},
-        supersedes: payload.supersedes,
-      ).toJson(),
+      payload: MutationPayload.save({
+        ...payload.entity,
+        'timezone': zone,
+      }, supersedes: payload.supersedes).toJson(),
     );
   }
 
@@ -66,9 +66,7 @@ void _tests(Backend backend) {
 
       final out = await harness.exchange(scope, mutations: sent);
 
-      final contestIndex = sent.indexWhere(
-        (m) => m.entityType == 'Contest',
-      );
+      final contestIndex = sent.indexWhere((m) => m.entityType == 'Contest');
       final contest = out.results[contestIndex];
       expect(contest.outcome, core.MutationOutcome.rejected);
       expect(contest.reasonCode, 'invalid_payload');
@@ -117,13 +115,15 @@ void _tests(Backend backend) {
     await harness.uploadAll(contestId);
     final contest = (await harness.stored('Contest', contestId))!;
 
-    final out = await harness.exchange(scope, mutations: [
-      harness.save(
-        'Contest',
-        {...contest, 'timezone': 'Mars/Olympus_Mons'},
-        base: contest['revision'] as int,
-      ),
-    ]);
+    final out = await harness.exchange(
+      scope,
+      mutations: [
+        harness.save('Contest', {
+          ...contest,
+          'timezone': 'Mars/Olympus_Mons',
+        }, base: contest['revision'] as int),
+      ],
+    );
 
     final result = out.results.single;
     expect(result.outcome, core.MutationOutcome.rejected);
@@ -141,13 +141,15 @@ void _tests(Backend backend) {
       final legacy = {...contest, 'timezone': 'Mars/Olympus_Mons'};
       await harness.server.stores.of('Contest').upsertJson(legacy);
 
-      final out = await harness.exchange(scope, mutations: [
-        harness.save(
-          'Contest',
-          {...legacy, 'name': 'Autumn Open'},
-          base: legacy['revision'] as int,
-        ),
-      ]);
+      final out = await harness.exchange(
+        scope,
+        mutations: [
+          harness.save('Contest', {
+            ...legacy,
+            'name': 'Autumn Open',
+          }, base: legacy['revision'] as int),
+        ],
+      );
 
       final result = out.results.single;
       expect(result.outcome, core.MutationOutcome.accepted);

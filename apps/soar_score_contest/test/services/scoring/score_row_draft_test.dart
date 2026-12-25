@@ -1,7 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 import 'package:soar_score_contest/services/scoring/score_entry_settings.dart';
 import 'package:soar_score_contest/services/scoring/score_row_draft.dart';
+
+final _en = AppLocalizationsEn();
 
 ScoreRowDraft _draft([Map<String, Object?> saved = const {}]) =>
     ScoreRowDraft(settings: const ScoreEntrySettings(), saved: saved);
@@ -21,6 +24,14 @@ ScoreRowDraft _ales([Map<String, Object?> saved = const {}]) => ScoreRowDraft(
 
 ScoreRowDraft _f3j([Map<String, Object?> saved = const {}]) => ScoreRowDraft(
   settings: const ScoreEntrySettings(disciplineType: DisciplineType.f3j),
+  saved: saved,
+);
+
+ScoreRowDraft _res(
+  DisciplineType type, [
+  Map<String, Object?> saved = const {},
+]) => ScoreRowDraft(
+  settings: ScoreEntrySettings.fromDiscipline(null, disciplineType: type),
   saved: saved,
 );
 
@@ -561,6 +572,200 @@ void main() {
         ..setNoAltitude(false)
         ..setOverflight(false);
       expect(d.isDirty, isTrue);
+    });
+  }
+
+  test('the fields each discipline offers come from its profile', () {
+    List<bool> offered(DisciplineType type) {
+      final s = ScoreEntrySettings.fromDiscipline(null, disciplineType: type);
+      return [
+        s.hasLaunchHeight,
+        s.capsWorkingTime,
+        s.lateLandingAvailable,
+        s.noLandingBonusAvailable,
+        s.motorRestartAvailable,
+        s.overflightAvailable,
+        s.overThirtyAvailable,
+        s.limiterAvailable,
+        s.isRes,
+      ];
+    }
+
+    const t = true;
+    const f = false;
+    expect(offered(DisciplineType.f5j), [t, t, t, f, t, f, f, f, f]);
+    expect(offered(DisciplineType.f3j), [f, t, t, f, f, f, f, f, f]);
+    expect(offered(DisciplineType.ales), [f, f, f, f, t, t, f, f, f]);
+    expect(offered(DisciplineType.thermalDuration), [
+      f,
+      f,
+      f,
+      f,
+      f,
+      t,
+      f,
+      f,
+      f,
+    ]);
+    expect(offered(DisciplineType.f3l), [f, t, t, t, f, f, t, f, t]);
+    expect(offered(DisciplineType.f5l), [f, t, t, t, f, f, t, t, t]);
+  });
+
+  for (final type in [DisciplineType.f3l, DisciplineType.f5l]) {
+    group('${type.name} (RES)', () {
+      final zeros = <String, void Function(ScoreRowDraft, bool)>{
+        'out_of_bounds': (d, on) => d.setOutOfBounds(on),
+        'overflight_gt_30s': (d, on) => d.setOverThirty(on),
+        if (type == DisciplineType.f5l)
+          'limiter_invalid': (d, on) => d.setLimiterInvalid(on),
+      };
+
+      test('the working time defaults to 9:00 and is the only cap', () {
+        expect(_res(type).settings.workingTimeSeconds, 540);
+        // Past the maximum flight time (6:00 or 6:30) is an ordinary time.
+        final over = _res(type)..setTime('730');
+        expect(over.problems, isEmpty);
+        expect(over.components, {'time_flown': 450});
+        expect(over.overflightSuggested, isFalse);
+        expect((_res(type)..setTime('859')).problems, isEmpty);
+        expect(
+          (_res(type)..setTime('900')).problems.single.message,
+          startsWith('The longest possible time is 8:59 with a 9:00 working'),
+        );
+      });
+
+      test('a contest with a shorter working time is capped at that', () {
+        final settings = ScoreEntrySettings.fromDiscipline(const {
+          'working_time': 420,
+        }, disciplineType: type);
+        ScoreRowDraft typed(String time) =>
+            ScoreRowDraft(settings: settings)..setTime(time);
+        expect(typed('659').problems, isEmpty);
+        expect(typed('700').problems, hasLength(1));
+      });
+
+      test('a late landing keeps the time and clears the landing', () {
+        final d = _res(type)
+          ..setTime('500')
+          ..setLanding('points_96')
+          ..setLateLanding(true);
+        expect(d.components, {'time_flown': 300, 'late_landing': true});
+        expect(d.needsZeroConfirmation, isFalse);
+      });
+
+      test('no landing bonus keeps the time and clears the landing', () {
+        final d = _res(type)
+          ..setTime('555')
+          ..setLanding('points_96')
+          ..setNoLandingBonus(true);
+        const stored = {'time_flown': 355, 'no_landing_bonus': true};
+        expect(d.landing, isNull);
+        expect(d.landingOffReason, _en.scoreLandingOffNoBonus);
+        expect(d.components, stored);
+        expect(d.needsZeroConfirmation, isFalse);
+
+        // It reads back, survives a rebase and can be corrected.
+        final saved = _res(type, stored);
+        expect(saved.noLandingBonus, isTrue);
+        expect(saved.isDirty, isFalse);
+        d.rebase({'time_flown': 300});
+        expect(d.components, stored);
+        saved
+          ..setNoLandingBonus(false)
+          ..setLanding('points_96');
+        expect(saved.components, {'time_flown': 355, 'landing': 'points_96'});
+      });
+
+      test('no landing bonus without a time needs a confirmed zero', () {
+        final d = _res(type)..setNoLandingBonus(true);
+        expect(d.isBlank, isFalse);
+        expect(d.needsZeroConfirmation, isTrue);
+      });
+
+      test('a late landing or a zero condition replaces no landing bonus', () {
+        final late = _res(type)
+          ..setTime('555')
+          ..setNoLandingBonus(true)
+          ..setLateLanding(true);
+        expect(late.components, {'time_flown': 355, 'late_landing': true});
+        expect(late.noLandingBonusOffReasonIn(_en), _en.scoreOffLateLanding);
+        for (final MapEntry(key: flag, value: set) in zeros.entries) {
+          final d = _res(type)..setNoLandingBonus(true);
+          set(d, true);
+          expect(d.components, {flag: true});
+          expect(
+            d.noLandingBonusOffReasonIn(_en),
+            startsWith('Off while '),
+            reason: flag,
+          );
+        }
+      });
+
+      for (final MapEntry(key: flag, value: set) in zeros.entries) {
+        test('$flag clears time, landing and late landing', () {
+          final landed = _res(type)
+            ..setTime('555')
+            ..setLanding('points_96')
+            ..setPenalty('10');
+          set(landed, true);
+          expect(landed.timeText, isEmpty);
+          expect(landed.landing, isNull);
+          expect(landed.components, {flag: true, 'flight_penalty': 10});
+          expect(landed.needsZeroConfirmation, isTrue);
+
+          // It can be chosen while a late landing is on, and clears it.
+          final late = _res(type)
+            ..setTime('500')
+            ..setLateLanding(true);
+          expect(late.outOfBoundsOffReason, isNull);
+          expect(late.overThirtyOffReasonIn(_en), isNull);
+          expect(late.limiterInvalidOffReasonIn(_en), isNull);
+          set(late, true);
+          expect(late.lateLanding, isFalse);
+          expect(late.components, {flag: true});
+        });
+
+        test('$flag turns the other conditions off until it is cleared', () {
+          final d = _res(type);
+          set(d, true);
+          expect(d.measurementsOffReason, startsWith('Scores 0: '));
+          expect(d.landingOffReason, d.measurementsOffReason);
+          expect(d.lateLandingOffReason, startsWith('Off while '));
+          final others = {
+            'out_of_bounds': d.outOfBoundsOffReason,
+            'overflight_gt_30s': d.overThirtyOffReasonIn(_en),
+            'limiter_invalid': d.limiterInvalidOffReasonIn(_en),
+          };
+          expect(others.remove(flag), isNull);
+          expect(others.values, everyElement(startsWith('Off while ')));
+          set(d, false);
+          expect(d.measurementsOffReason, isNull);
+          expect(d.lateLandingOffReason, isNull);
+          expect(d.isBlank, isTrue);
+        });
+
+        test('a saved $flag reads back, and can be corrected', () {
+          final d = _res(type, {flag: true});
+          expect(d.isDirty, isFalse);
+          expect(d.zeroing, isTrue);
+          set(d, false);
+          d
+            ..setTime('555')
+            ..setLanding('points_96');
+          expect(d.isDirty, isTrue);
+          expect(d.components, {'time_flown': 355, 'landing': 'points_96'});
+          d.resetTo({flag: true});
+          expect(d.components, {flag: true});
+        });
+
+        test('rebasing keeps a typed $flag', () {
+          final d = _res(type);
+          set(d, true);
+          d.rebase({'time_flown': 300});
+          expect(d.components, {flag: true});
+          expect(d.isDirty, isTrue);
+        });
+      }
     });
   }
 

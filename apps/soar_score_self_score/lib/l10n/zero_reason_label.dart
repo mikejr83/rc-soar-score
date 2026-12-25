@@ -10,6 +10,8 @@ String? zeroReasonLabel(AppLocalizations l10n, String? code) {
     'motor_restart' => l10n.zeroReasonMotorRestart,
     'no_altitude_recorded' => l10n.zeroReasonNoAltitudeRecorded,
     'overflight_gt_one_min' => l10n.zeroReasonOverflight,
+    'overflight_gt_30s' => l10n.zeroReasonOver30Late,
+    'limiter_invalid' => l10n.zeroReasonLimiterInvalid,
     final other => other.replaceAll('_', ' '),
   };
 }

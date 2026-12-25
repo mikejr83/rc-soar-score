@@ -56,6 +56,7 @@ void main() {
         DisciplineType.f5j: 'F5J',
         DisciplineType.f3l: 'F3L',
         DisciplineType.f3k: 'F3K',
+        DisciplineType.f5l: 'F5L',
       };
       for (final entry in text.entries) {
         final json = make().toJson()..['type'] = entry.value;

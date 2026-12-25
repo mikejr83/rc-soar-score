@@ -605,18 +605,35 @@ void main() {
     // The fixture carries every field the server sends for F5J, so a renamed
     // key makes the form refuse the flight.
     // F5J asks for every known field except the over-flight status, which
-    // only ALES and Thermal Duration have.
+    // only ALES and Thermal Duration have, and those of F3L and F5L.
     expect(
       entry.fieldKeys,
       containsAll(
-        EntryContext.knownFieldKeys.difference({'overflight_gt_one_min'}),
+        EntryContext.knownFieldKeys.difference({
+          'overflight_gt_one_min',
+          'overflight_gt_30s',
+          'limiter_invalid',
+          'no_landing_bonus',
+        }),
       ),
     );
+    expect(entry.targetTime, isNull);
+    expect(entry.workingTime, isNull);
     expect(entry.pilotName, 'Alex Rivera');
     expect(entry.group, 'B');
     expect(entry.lane, isNull);
     expect(entry.roundCount, 5);
     expect(entry.landingTable.map((l) => l.label), ['Good', 'Fair', 'Off']);
+  });
+
+  test('the entry context carries the maximum and the working time', () async {
+    final body = jsonDecode(_fixture('entry_context')) as Map<String, dynamic>;
+    body['target_time'] = 390;
+    body['working_time'] = 540;
+    final entry = await _repository((_) => _json(jsonEncode(body)))
+        .entryContext('c', 'p', 2);
+    expect(entry.targetTime, 390);
+    expect(entry.workingTime, 540);
   });
 
   test('a stored score comes back with the entry context', () async {

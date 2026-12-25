@@ -3,7 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -730,6 +727,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'overflight over one minute'**
   String get zeroReasonOverflight;
+
+  /// Zero reason of F3L and F5L: the model landed more than 30 seconds after the working time ended. Follows 'Zero: '.
+  ///
+  /// In en, this message translates to:
+  /// **'over 30 seconds late'**
+  String get zeroReasonOver30Late;
+
+  /// Zero reason of F5L: the launch limiter was not set as the rules require. Follows 'Zero: '.
+  ///
+  /// In en, this message translates to:
+  /// **'launch limiter invalid'**
+  String get zeroReasonLimiterInvalid;
 
   /// Headline of the landing page.
   ///
@@ -1864,6 +1873,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The time is more than a minute past the target. Switch on over-flight of more than one minute; the flight then scores zero.'**
   String get entryOverflightRefused;
+
+  /// Follows the hint on how to type a time on the entry and review forms of F3L and F5L, while no time is typed. The placeholder is the maximum flight time as minutes and seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum flight time {maximum}: each second over it is taken off.'**
+  String entryTimeMaximum(String maximum);
+
+  /// Follows "Reads as 6:05." on the entry and review forms of F3L and F5L when the typed time is over the maximum flight time: each second over is taken off the maximum. The placeholders are times as minutes and seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Past the maximum flight time of {maximum}, so it counts as {counted}.'**
+  String entryTimePastMaximum(String maximum, String counted);
+
+  /// Error under the time-flown field of F3L and F5L when the typed time is the working time or more. The placeholder is the working time as minutes and seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'The time must be under the working time of {time}.'**
+  String entryTimeNotUnderWorkingTime(String time);
+
+  /// Switch on the score entry and review forms of F3L and F5L: the rules give the landing no bonus. Also read out for the tick in the group results.
+  ///
+  /// In en, this message translates to:
+  /// **'No landing bonus'**
+  String get entryNoLandingBonusLabel;
+
+  /// Explanation under the no landing bonus switch of F3L.
+  ///
+  /// In en, this message translates to:
+  /// **'The nose stuck in with the tail off the ground, a part came off, or the model was touched before it was measured. The flight time counts.'**
+  String get entryNoLandingBonusHintF3l;
+
+  /// Explanation under the no landing bonus switch of F5L, whose rules do not name a nose stuck in the ground.
+  ///
+  /// In en, this message translates to:
+  /// **'A part came off, or the model was touched before it was measured. The flight time counts.'**
+  String get entryNoLandingBonusHintF5l;
+
+  /// Column of the F3L and F5L group results with a tick for a flight whose landing the rules gave no bonus. Very narrow; it may take two lines.
+  ///
+  /// In en, this message translates to:
+  /// **'No bonus'**
+  String get groupNoBonusColumn;
+
+  /// Why the landing field is disabled while the no landing bonus switch is on.
+  ///
+  /// In en, this message translates to:
+  /// **'No landing bonus is on, so landing is cleared.'**
+  String get landingClearedNoBonus;
+
+  /// Explanation under the late landing switch of F3L and F5L.
+  ///
+  /// In en, this message translates to:
+  /// **'Landed up to 30 seconds after the working time ended. The flight time counts; the landing scores zero.'**
+  String get entryLateLandingHint;
+
+  /// Explanation under the out of bounds switch of F3L and F5L, where the director sets the landing zone.
+  ///
+  /// In en, this message translates to:
+  /// **'Landed outside the landing zone set by the contest director. The flight scores zero.'**
+  String get entryOutOfBoundsZoneHint;
+
+  /// Switch on the score entry and review forms of F3L and F5L: the model landed more than 30 seconds after the working time ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Over 30 seconds late'**
+  String get entryOver30LateLabel;
+
+  /// Explanation under the over 30 seconds late switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Landed more than 30 seconds after the working time ended. The flight scores zero.'**
+  String get entryOver30LateHint;
+
+  /// Switch on the score entry and review forms of F5L: the launch limiter (the logger that stops the motor) was not set as the rules require.
+  ///
+  /// In en, this message translates to:
+  /// **'Launch limiter invalid'**
+  String get entryLimiterInvalidLabel;
+
+  /// Explanation under the launch limiter invalid switch.
+  ///
+  /// In en, this message translates to:
+  /// **'The launch limiter was not set as the rules require. The flight scores zero.'**
+  String get entryLimiterInvalidHint;
 }
 
 class _AppLocalizationsDelegate

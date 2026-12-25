@@ -1,0 +1,149 @@
+{
+  "schema": "gs-import/v1",
+  "synthetic": "Built by hand from the FAI rules. GliderScore did not make or score this file.",
+  "id": "00000000-0000-7000-8000-000000000001",
+  "sourceDbFile": "GliderScoreData.mdb",
+  "tables": [
+    {
+      "name": "Comps",
+      "rowCount": 3,
+      "rowCapExceeded": false,
+      "rows": [
+        {"CompNo": 9401, "CompDate": "06/14/26 00:00:00", "CompID": "FIXTURE9401", "CompName": "Fixture Open 9401", "CompVenue": "Example Field", "GSCompClass": "F3L", "GroupScoreDecimals": 0, "GroupScoreOption": 1, "Drop1AtRound": 99, "Drop2AtRound": 99, "Drop3AtRound": 99, "Drop4AtRound": 99, "Drop5AtRound": 99},
+        {"CompNo": 9402, "CompDate": "06/14/26 00:00:00", "CompID": "FIXTURE9402", "CompName": "Fixture Open 9402", "CompVenue": "Example Field", "GSCompClass": "F5L", "GroupScoreDecimals": 1, "GroupScoreOption": 1, "Drop1AtRound": 6, "Drop2AtRound": 99, "Drop3AtRound": 99, "Drop4AtRound": 99, "Drop5AtRound": 99},
+        {"CompNo": 9403, "CompDate": "06/14/26 00:00:00", "CompID": "FIXTURE9403", "CompName": "Fixture Open 9403", "CompVenue": "Example Field", "GSCompClass": "F3L", "GroupScoreDecimals": 0, "GroupScoreOption": 1, "Drop1AtRound": 5, "Drop2AtRound": 99, "Drop3AtRound": 99, "Drop4AtRound": 99, "Drop5AtRound": 99}
+      ]
+    },
+    {
+      "name": "CompPilots",
+      "rowCount": 12,
+      "rowCapExceeded": false,
+      "rows": [
+        {"CompNo": 9401, "PilotNo": 2401, "Role": "Plt", "IsPilot": 1},
+        {"CompNo": 9401, "PilotNo": 2402, "Role": "Plt", "IsPilot": 1},
+        {"CompNo": 9401, "PilotNo": 2403, "Role": "Plt", "IsPilot": 1},
+        {"CompNo": 9401, "PilotNo": 2404, "Role": "Plt", "IsPilot": 1},
+        {"CompNo": 9401, "PilotNo": 2405, "Role": "Plt", "IsPilot": 1},
+        {"CompNo": 9401, "PilotNo": 2406, "Role": "Plt", "IsPilot": 1},
+        {"CompNo": 9402, "PilotNo": 2401, "Role": "Plt", "IsPilot": 1},
+        {"CompNo": 9402, "PilotNo": 2402, "Role": "Plt", "IsPilot": 1},
+        {"CompNo": 9402, "PilotNo": 2403, "Role": "Plt", "IsPilot": 1},
+        {"CompNo": 9402, "PilotNo": 2404, "Role": "Plt", "IsPilot": 1},
+        {"CompNo": 9403, "PilotNo": 2401, "Role": "Plt", "IsPilot": 1},
+        {"CompNo": 9403, "PilotNo": 2402, "Role": "Plt", "IsPilot": 1}
+      ]
+    },
+    {
+      "name": "Pilots",
+      "rowCount": 6,
+      "rowCapExceeded": false,
+      "rows": [
+        {"PilotNo": 2401, "FirstName": "Res", "LastName": "Pilotone"},
+        {"PilotNo": 2402, "FirstName": "Res", "LastName": "Pilottwo"},
+        {"PilotNo": 2403, "FirstName": "Res", "LastName": "Pilotthree"},
+        {"PilotNo": 2404, "FirstName": "Res", "LastName": "Pilotfour"},
+        {"PilotNo": 2405, "FirstName": "Res", "LastName": "Pilotfive"},
+        {"PilotNo": 2406, "FirstName": "Res", "LastName": "Pilotsix"}
+      ]
+    },
+    {
+      "name": "Dur",
+      "rowCount": 3,
+      "rowCapExceeded": false,
+      "rows": [
+        {"CompNo": 9401, "durTargetTime": 360, "durDecimalsForTiming": 0, "durGroupsPerRound": 1, "durLndg": 2, "DurPointsPerSecond": 2, "durRefHeight": 200, "durPenaltyUpToRefHeight": 0.5, "durPenaltyOverRefHeight": 3},
+        {"CompNo": 9402, "durTargetTime": 390, "durDecimalsForTiming": 0, "durGroupsPerRound": 1, "durLndg": 3, "DurPointsPerSecond": 2, "durRefHeight": 200, "durPenaltyUpToRefHeight": 0.5, "durPenaltyOverRefHeight": 3},
+        {"CompNo": 9403, "durTargetTime": 600, "durDecimalsForTiming": 0, "durGroupsPerRound": 1, "durLndg": 2, "DurPointsPerSecond": 2, "durRefHeight": 200, "durPenaltyUpToRefHeight": 0.5, "durPenaltyOverRefHeight": 3}
+      ]
+    },
+    {
+      "name": "LndgNames",
+      "rowCount": 2,
+      "rowCapExceeded": false,
+      "rows": [
+        {"LndgNo": 2, "Name": "F3J Enter Dist"},
+        {"LndgNo": 3, "Name": "F3J Enter Points"}
+      ]
+    },
+    {
+      "name": "LndgPoints",
+      "rowCount": 46,
+      "rowCapExceeded": false,
+      "rows": [
+        {"LndgNo": 2, "Distance": 0.2, "Points": 100},
+        {"LndgNo": 2, "Distance": 0.4, "Points": 99},
+        {"LndgNo": 2, "Distance": 0.6, "Points": 98},
+        {"LndgNo": 2, "Distance": 0.8, "Points": 97},
+        {"LndgNo": 2, "Distance": 1, "Points": 96},
+        {"LndgNo": 2, "Distance": 1.2, "Points": 95},
+        {"LndgNo": 2, "Distance": 1.4, "Points": 94},
+        {"LndgNo": 2, "Distance": 1.6, "Points": 93},
+        {"LndgNo": 2, "Distance": 1.8, "Points": 92},
+        {"LndgNo": 2, "Distance": 2, "Points": 91},
+        {"LndgNo": 2, "Distance": 3, "Points": 90},
+        {"LndgNo": 2, "Distance": 4, "Points": 85},
+        {"LndgNo": 2, "Distance": 5, "Points": 80},
+        {"LndgNo": 2, "Distance": 6, "Points": 75},
+        {"LndgNo": 2, "Distance": 7, "Points": 70},
+        {"LndgNo": 2, "Distance": 8, "Points": 65},
+        {"LndgNo": 2, "Distance": 9, "Points": 60},
+        {"LndgNo": 2, "Distance": 10, "Points": 55},
+        {"LndgNo": 2, "Distance": 11, "Points": 50},
+        {"LndgNo": 2, "Distance": 12, "Points": 45},
+        {"LndgNo": 2, "Distance": 13, "Points": 40},
+        {"LndgNo": 2, "Distance": 14, "Points": 35},
+        {"LndgNo": 2, "Distance": 15, "Points": 30},
+        {"LndgNo": 3, "Distance": 30, "Points": 30},
+        {"LndgNo": 3, "Distance": 35, "Points": 35},
+        {"LndgNo": 3, "Distance": 40, "Points": 40},
+        {"LndgNo": 3, "Distance": 45, "Points": 45},
+        {"LndgNo": 3, "Distance": 50, "Points": 50},
+        {"LndgNo": 3, "Distance": 55, "Points": 55},
+        {"LndgNo": 3, "Distance": 60, "Points": 60},
+        {"LndgNo": 3, "Distance": 65, "Points": 65},
+        {"LndgNo": 3, "Distance": 70, "Points": 70},
+        {"LndgNo": 3, "Distance": 75, "Points": 75},
+        {"LndgNo": 3, "Distance": 80, "Points": 80},
+        {"LndgNo": 3, "Distance": 85, "Points": 85},
+        {"LndgNo": 3, "Distance": 90, "Points": 90},
+        {"LndgNo": 3, "Distance": 91, "Points": 91},
+        {"LndgNo": 3, "Distance": 92, "Points": 92},
+        {"LndgNo": 3, "Distance": 93, "Points": 93},
+        {"LndgNo": 3, "Distance": 94, "Points": 94},
+        {"LndgNo": 3, "Distance": 95, "Points": 95},
+        {"LndgNo": 3, "Distance": 96, "Points": 96},
+        {"LndgNo": 3, "Distance": 97, "Points": 97},
+        {"LndgNo": 3, "Distance": 98, "Points": 98},
+        {"LndgNo": 3, "Distance": 99, "Points": 99},
+        {"LndgNo": 3, "Distance": 100, "Points": 100}
+      ]
+    },
+    {
+      "name": "Scores",
+      "rowCount": 20,
+      "rowCapExceeded": false,
+      "rows": [
+        {"CompNo": 9401, "TaskNo": 1, "RoundNo": 1, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2401, "SeqNo": 1, "Time1Mins": 555, "FlightScoreDeduction": 0, "Landing": 1, "Penalty": 0, "RawScore": 806, "NormalisedScore": 993, "OriginalRoundNo": 1, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9401, "TaskNo": 1, "RoundNo": 1, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2402, "SeqNo": 2, "Time1Mins": 604, "FlightScoreDeduction": 0, "Landing": 0.2, "Penalty": 0, "RawScore": 812, "NormalisedScore": 1000, "OriginalRoundNo": 1, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9401, "TaskNo": 1, "RoundNo": 1, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2403, "SeqNo": 3, "Time1Mins": 600, "FlightScoreDeduction": 0, "Landing": 4, "Penalty": 0, "RawScore": 805, "NormalisedScore": 991, "OriginalRoundNo": 1, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9401, "TaskNo": 1, "RoundNo": 1, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2404, "SeqNo": 4, "Time1Mins": 500, "FlightScoreDeduction": 0, "Landing": 0, "Penalty": 0, "RawScore": 600, "NormalisedScore": 739, "OriginalRoundNo": 1, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9401, "TaskNo": 1, "RoundNo": 1, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2405, "SeqNo": 5, "Time1Mins": 730, "FlightScoreDeduction": 0, "Landing": 3, "Penalty": 0, "RawScore": 630, "NormalisedScore": 776, "OriginalRoundNo": 1, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9401, "TaskNo": 1, "RoundNo": 1, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2406, "SeqNo": 6, "Time1Mins": 0, "FlightScoreDeduction": 0, "Landing": 0, "Penalty": 0, "RawScore": 0, "NormalisedScore": 0, "OriginalRoundNo": 1, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9401, "TaskNo": 1, "RoundNo": 2, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2401, "SeqNo": 1, "Time1Mins": 600, "FlightScoreDeduction": 0, "Landing": 0.2, "Penalty": 0, "RawScore": 820, "NormalisedScore": 1000, "OriginalRoundNo": 2, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9401, "TaskNo": 1, "RoundNo": 2, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2402, "SeqNo": 2, "Time1Mins": 610, "FlightScoreDeduction": 0, "Landing": 0, "Penalty": 0, "RawScore": 700, "NormalisedScore": 854, "OriginalRoundNo": 2, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9401, "TaskNo": 1, "RoundNo": 2, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2403, "SeqNo": 3, "Time1Mins": 500, "FlightScoreDeduction": 0, "Landing": 10, "Penalty": 100, "RawScore": 655, "NormalisedScore": 799, "OriginalRoundNo": 2, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9401, "TaskNo": 1, "RoundNo": 2, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2404, "SeqNo": 4, "Time1Mins": 430, "FlightScoreDeduction": 0, "Landing": 15, "Penalty": 0, "RawScore": 570, "NormalisedScore": 695, "OriginalRoundNo": 2, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9401, "TaskNo": 1, "RoundNo": 2, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2405, "SeqNo": 5, "Time1Mins": 345, "FlightScoreDeduction": 0, "Landing": 0.8, "Penalty": 0, "RawScore": 547, "NormalisedScore": 667, "OriginalRoundNo": 2, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9401, "TaskNo": 1, "RoundNo": 2, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2406, "SeqNo": 6, "Time1Mins": 100, "FlightScoreDeduction": 0, "Landing": 0, "Penalty": 0, "RawScore": 120, "NormalisedScore": 146, "OriginalRoundNo": 2, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9402, "TaskNo": 1, "RoundNo": 1, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2401, "SeqNo": 1, "Time1Mins": 630, "FlightScoreDeduction": 0, "Landing": 99, "Penalty": 0, "RawScore": 879, "NormalisedScore": 1000, "OriginalRoundNo": 1, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9402, "TaskNo": 1, "RoundNo": 1, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2402, "SeqNo": 2, "Time1Mins": 637, "FlightScoreDeduction": 0, "Landing": 91, "Penalty": 0, "RawScore": 857, "NormalisedScore": 975, "OriginalRoundNo": 1, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9402, "TaskNo": 1, "RoundNo": 1, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2403, "SeqNo": 3, "Time1Mins": 612, "FlightScoreDeduction": 0, "Landing": 100, "Penalty": 0, "RawScore": 844, "NormalisedScore": 960.2, "OriginalRoundNo": 1, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9402, "TaskNo": 1, "RoundNo": 1, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2404, "SeqNo": 4, "Time1Mins": 0, "FlightScoreDeduction": 0, "Landing": 0, "Penalty": 0, "RawScore": 0, "NormalisedScore": 0, "OriginalRoundNo": 1, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9402, "TaskNo": 1, "RoundNo": 2, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2401, "SeqNo": 1, "Time1Mins": 630, "FlightScoreDeduction": 0, "Landing": 100, "Penalty": 0, "RawScore": 880, "NormalisedScore": 1000, "OriginalRoundNo": 2, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9402, "TaskNo": 1, "RoundNo": 2, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2402, "SeqNo": 2, "Time1Mins": 635, "FlightScoreDeduction": 0, "Landing": 30, "Penalty": 0, "RawScore": 800, "NormalisedScore": 909.1, "OriginalRoundNo": 2, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9402, "TaskNo": 1, "RoundNo": 2, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2403, "SeqNo": 3, "Time1Mins": 45, "FlightScoreDeduction": 0, "Landing": 0, "Penalty": 0, "RawScore": 90, "NormalisedScore": 102.3, "OriginalRoundNo": 2, "Updated": "True", "F5JMotorReStarted": 0},
+        {"CompNo": 9402, "TaskNo": 1, "RoundNo": 2, "GroupNo": 1, "ReFlightNo": 0, "PilotNo": 2404, "SeqNo": 4, "Time1Mins": 500, "FlightScoreDeduction": 0, "Landing": 85, "Penalty": 30, "RawScore": 685, "NormalisedScore": 778.4, "OriginalRoundNo": 2, "Updated": "True", "F5JMotorReStarted": 0}
+      ]
+    }
+  ]
+}

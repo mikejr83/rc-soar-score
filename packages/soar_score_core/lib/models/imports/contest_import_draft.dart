@@ -313,6 +313,14 @@ class ContestImportWarning {
   /// detail names the setting.
   static const settingRounded = 'setting_rounded';
 
+  /// GliderScore records no working time for the class; the one of the FAI
+  /// rules is used. The detail is that time in seconds.
+  static const workingTimeAssumed = 'working_time_assumed';
+
+  /// The dropped rounds of the competition are not those of the FAI rules;
+  /// the competition's own are kept.
+  static const dropsDifferFromRules = 'drops_differ_from_rules';
+
   final String code;
   final int? sourcePilotNo;
 

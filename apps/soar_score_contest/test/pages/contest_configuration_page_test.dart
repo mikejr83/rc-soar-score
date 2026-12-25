@@ -8,6 +8,7 @@ import 'package:soar_score_contest/l10n/app_localization_delegates.dart';
 import 'package:soar_score_contest/l10n/app_localizations.dart';
 import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_contest/pages/contest/configuration_page.dart';
+import 'package:soar_score_contest/services/configuration/setting_keys.dart';
 import 'package:soar_score_contest/services/new_contest/wizard_discipline.dart';
 import 'package:soar_score_contest/widgets/configuration/fixed_chip.dart';
 import 'package:soar_score_core/soar_score_core.dart';
@@ -328,6 +329,67 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Seconds go up to 59'), findsWidgets);
+  });
+
+  testWidgets('F3L: a maximum flight time over the working time blocks Save', (
+    tester,
+  ) async {
+    final server = ConfigServer(
+      revision: configRevision(1, profile: SystemDisciplineProfiles.f3l),
+    );
+    await _pump(tester, server);
+    Finder input(String key) => find.descendant(
+      of: find.byKey(ValueKey('field-$key')),
+      matching: find.byType(TextField),
+    );
+    String text(String key) =>
+        tester.widget<TextField>(input(key)).controller!.text;
+
+    await _scrollTo(tester, input('d_target_time'));
+    expect(text('d_target_time'), '6:00');
+    expect(text('d_working_time'), '9:00');
+
+    await tester.enterText(input('d_target_time'), '9:30');
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Can’t be longer than the working time (9:00).'),
+      findsOneWidget,
+    );
+    expect(tester.widget<FilledButton>(_saveButton).onPressed, isNull);
+
+    await tester.enterText(input('d_target_time'), '7:00');
+    await tester.pumpAndSettle();
+    await tester.tap(_saveButton);
+    await tester.pumpAndSettle();
+    final discipline = (server.saved!['config'] as Map)['discipline'] as Map;
+    expect(discipline['target_time'], 420);
+    expect(discipline['working_time'], 540);
+  });
+
+  testWidgets('F3L: the default drop after a four-round draw does not block '
+      'other edits', (tester) async {
+    final server = ConfigServer(
+      revision: configRevision(
+        1,
+        profile: SystemDisciplineProfiles.f3l,
+        core: {
+          'drop_after_rounds': [5],
+        },
+      ),
+      matrix: configDrawnMatrix(),
+    );
+    await _pump(tester, server);
+    final host = find.descendant(
+      of: find.byKey(const ValueKey('field-${SettingKeys.host}')),
+      matching: find.byType(TextField),
+    );
+    await _scrollTo(tester, host);
+    await tester.enterText(host, 'Another club');
+    await tester.pumpAndSettle();
+    expect(tester.widget<FilledButton>(_saveButton).onPressed, isNotNull);
+    await tester.tap(_saveButton);
+    await tester.pumpAndSettle();
+    expect(server.updatedContest!['host'], 'Another club');
   });
 
   testWidgets('a house rule shows the official value and resets to it', (

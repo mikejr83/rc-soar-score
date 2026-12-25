@@ -22,8 +22,9 @@ import 'sync_slice_support.dart';
 /// (426) before the installation is even looked up.
 ///
 /// The hosted server accepts every schema from `SyncProtocol.minSchemaVersion`
-/// (6) up to the database's (7), so "old" here means below that floor (5), and
-/// a client on schema 6 (v0.2.0) syncs instead of being told to update (issue
+/// (8) up to the database's (8), so "old" here means below that floor: schema 7
+/// (v0.2.1), which cannot read the discipline type `F5L` (#1259). A client on
+/// the oldest accepted schema syncs instead of being told to update (issue
 /// #90). The unit-level contract is in soar_score_core's
 /// `sync_versions_test.dart`, soar_score_api_handlers'
 /// `sync_version_negotiation_test.dart` and soar_score_sync's
@@ -45,7 +46,7 @@ void main() {
       () async {
         final old = await server.openInstallation(
           label: 'Old app build',
-          schemaVersion: 5,
+          schemaVersion: 7,
         );
         addTearDown(old.close);
         final scope = core.DirectorScopeKey(server.director);
@@ -81,17 +82,16 @@ void main() {
       },
     );
 
-    test('an installation on the previous schema within the range still '
-        'syncs', () async {
-      final previous = await server.openInstallation(
-        label: 'v0.2.0 app build',
+    test('an installation on the oldest accepted schema still syncs', () async {
+      final oldest = await server.openInstallation(
+        label: 'Oldest accepted app build',
         schemaVersion: core.SyncProtocol.minSchemaVersion,
       );
-      addTearDown(previous.close);
+      addTearDown(oldest.close);
       final scope = core.DirectorScopeKey(server.director);
 
       final roleId = core.Id.create();
-      await RolesService(previous.repository).create(
+      await RolesService(oldest.repository).create(
         server.director,
         roleId,
         'Spotter',
@@ -103,8 +103,8 @@ void main() {
         ),
       );
 
-      expect(await previous.sync(scope), isNull);
-      expect(await previous.pendingCount(scope), 0);
+      expect(await oldest.sync(scope), isNull);
+      expect(await oldest.pendingCount(scope), 0);
       expect(await server.count('installations'), 1);
     });
 
@@ -123,7 +123,7 @@ void main() {
       // From an installation the service has never seen: still the version
       // refusal, not `unknown_installation` — the version check comes first.
       await expectLater(
-        client.exchange(exchangeWith(5, core.Id.create())),
+        client.exchange(exchangeWith(7, core.Id.create())),
         throwsA(
           isA<SyncRefusedError>()
               .having(
@@ -147,7 +147,7 @@ void main() {
         ),
       );
       await expectLater(
-        client.exchange(exchangeWith(5, registered)),
+        client.exchange(exchangeWith(7, registered)),
         throwsA(
           isA<SyncRefusedError>().having(
             (e) => e.reason,

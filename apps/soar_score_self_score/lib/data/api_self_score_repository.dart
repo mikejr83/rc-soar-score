@@ -906,6 +906,8 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
         for (final field in entry.fields)
           if (field.key == 'time_flown') field.precision,
       ].firstOrNull,
+      targetTime: entry.targetTime,
+      workingTime: entry.workingTime,
       landingTable: [
         for (final option in entry.landingTable)
           LandingResult(
@@ -1003,6 +1005,7 @@ class ApiSelfScoreRepository implements SelfScoreRepository {
       time: seconds == null ? null : FlightTimeInput.format(seconds.toDouble()),
       height: height?.round(),
       landing: row.landingPoints,
+      noLandingBonus: row.noLandingBonus,
       rawScore: row.rawScore == null ? null : ScoreFormat.score(row.rawScore!),
       // A missing score is not in the standings yet, so it gets no value even
       // when the server carries an estimate.

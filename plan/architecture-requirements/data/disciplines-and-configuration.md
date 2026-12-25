@@ -4,7 +4,7 @@
 
 A discipline has a stable identifier and a versioned official scoring profile. A profile defines configuration fields, score-entry fields, validation, formulas, and rules. Field identifiers and meanings are immutable within a rules version.
 
-The initial duration profiles are ALES, Thermal Duration, F3J, and F5J. F3L, F5L and F3K are defined and planned; see [F3L and F5L](../discipline-scoring.md#f3l-and-f5l-planned) and [F3K](../discipline-scoring.md#f3k-planned).
+The initial duration profiles are ALES, Thermal Duration, F3J, and F5J. The scoring of [F3L and F5L](../discipline-scoring.md#f3l-and-f5l-planned) is implemented and their use in the apps is planned. [F3K](../discipline-scoring.md#f3k-planned) is defined and planned.
 
 A multi-task profile also defines a **task catalogue**: a fixed list of task codes with the numbers each task is scored by. Codes are immutable within a rules version, like field identifiers. The contest configuration assigns a code to each round number.
 

@@ -26,7 +26,9 @@ class ScoreEntrySettings extends Equatable {
     final decimals = discipline?['fractional_seconds'];
     final target = discipline?['target_time'];
     return ScoreEntrySettings(
-      workingTimeSeconds: time is num && time > 0 ? time.toInt() : 600,
+      workingTimeSeconds: time is num && time > 0
+          ? time.toInt()
+          : _profileWorkingTime(disciplineType),
       motorRestartMode: mode is String ? mode : 'allowed',
       timeDecimals: decimals is int && decimals >= 0 && decimals <= 3
           ? decimals
@@ -36,21 +38,38 @@ class ScoreEntrySettings extends Equatable {
     );
   }
 
+  /// The scoring profile of each duration discipline. F3K ships none yet.
+  static final Map<DisciplineType, DurationScoringProfile> _profiles = {
+    for (final profile in ScoringProfileRegistry.standard().profiles)
+      if (profile is DurationScoringProfile) profile.discipline: profile,
+  };
+
+  /// The keys of the score fields each discipline's profile has.
+  static final Map<DisciplineType, Set<String>> _scoreFields = {
+    for (final MapEntry(key: type, value: profile) in _profiles.entries)
+      type: {for (final field in profile.fields) field.id},
+  };
+
   /// The discipline profile's official default for the `fractional_seconds`
   /// option, used when the contest's stored options omit it: F3J scores one
-  /// decimal place, the other disciplines whole seconds. F3L and F3K ship no
-  /// scoring profile yet and resolve to 0.
+  /// decimal place, the other disciplines whole seconds. F3K ships no scoring
+  /// profile yet and resolves to 0.
   static int _profileTimeDecimals(DisciplineType disciplineType) {
-    final defaults = switch (disciplineType) {
-      DisciplineType.f3j => F3jProfile().defaultOptions,
-      DisciplineType.f5j => F5jProfile().defaultOptions,
-      DisciplineType.ales => AlesProfile().defaultOptions,
-      DisciplineType.thermalDuration => ThermalProfile().defaultOptions,
-      DisciplineType.f3l || DisciplineType.f3k => const <String, Object?>{},
-    };
-    final decimals = defaults['fractional_seconds'];
+    final decimals =
+        _profiles[disciplineType]?.defaultOptions['fractional_seconds'];
     return decimals is int && decimals >= 0 && decimals <= 3 ? decimals : 0;
   }
+
+  /// The discipline profile's default working time in seconds, used when the
+  /// contest's stored options omit it. ALES and Thermal have no working time
+  /// and never read it.
+  static int _profileWorkingTime(DisciplineType disciplineType) {
+    final time = _profiles[disciplineType]?.defaultOptions['working_time'];
+    return time is num ? time.toInt() : 600;
+  }
+
+  bool _hasField(String key) =>
+      _scoreFields[disciplineType]?.contains(key) ?? false;
 
   final int workingTimeSeconds;
 
@@ -73,21 +92,24 @@ class ScoreEntrySettings extends Equatable {
   /// Whether the profile records a launch height. Only F5J does; the other
   /// duration disciplines score from time and landing alone, so the editor
   /// must not ask for or submit a height for them.
-  bool get hasLaunchHeight => disciplineType == DisciplineType.f5j;
+  bool get hasLaunchHeight => _hasField('launch_height');
 
-  /// Whether the time field is capped at the working time. F5J and F3J score
-  /// against a working time a flight may not reach; ALES and Thermal score
-  /// against a target time and allow any length, an over-flight being its own
-  /// status.
+  /// Whether the time field is capped at the working time, which is when the
+  /// profile has one. F5J, F3J, F3L and F5L flights may not reach it; for F3L
+  /// and F5L the maximum flight time is no cap, a longer flight only loses
+  /// points. ALES and Thermal score against a target time and allow any
+  /// length, an over-flight being its own status.
   bool get capsWorkingTime =>
-      disciplineType == DisciplineType.f5j ||
-      disciplineType == DisciplineType.f3j;
+      _profiles[disciplineType]?.defaultOptions.containsKey('working_time') ??
+      false;
 
-  /// Whether the form offers a late landing. F5J and F3J score one; ALES and
-  /// Thermal have no such concept.
-  bool get lateLandingAvailable =>
-      disciplineType == DisciplineType.f5j ||
-      disciplineType == DisciplineType.f3j;
+  /// Whether the form offers a late landing. ALES and Thermal have no such
+  /// concept.
+  bool get lateLandingAvailable => _hasField('late_landing');
+
+  /// Whether the form offers "no landing bonus", a landing the rules give no
+  /// bonus for a reason other than distance (F3L and F5L).
+  bool get noLandingBonusAvailable => _hasField('no_landing_bonus');
 
   /// The fixed points a late landing deducts under this discipline: F3J
   /// takes 30; an F5J late landing costs the landing bonus only, and ALES
@@ -95,17 +117,27 @@ class ScoreEntrySettings extends Equatable {
   double get latePenaltyPoints =>
       disciplineType == DisciplineType.f3j ? F3jProfile.latePenaltyPoints : 0;
 
-  /// Whether the form offers a motor restart. F5J and ALES have one; F3J is
-  /// glide-only and Thermal has no engine.
-  bool get motorRestartAvailable =>
-      disciplineType == DisciplineType.f5j ||
-      disciplineType == DisciplineType.ales;
+  /// Whether the form offers a motor restart. F5J and ALES have one.
+  bool get motorRestartAvailable => _hasField('motor_restart');
 
   /// Whether the form offers the over-flight status. ALES and Thermal score
   /// a flight of more than a minute past the target with it.
-  bool get overflightAvailable =>
-      disciplineType == DisciplineType.ales ||
-      disciplineType == DisciplineType.thermalDuration;
+  bool get overflightAvailable => _hasField('overflight_gt_one_min');
+
+  /// Whether the form offers "over 30 seconds late", the zero of a flight
+  /// that landed more than 30 seconds after the working time ended (F3L and
+  /// F5L).
+  bool get overThirtyAvailable => _hasField('overflight_gt_30s');
+
+  /// Whether the form offers "launch limiter invalid" (F5L).
+  bool get limiterAvailable => _hasField('limiter_invalid');
+
+  /// Whether the contest is F3L or F5L. There out of bounds is outside the
+  /// landing zone the contest director set, not a fixed 75 m, and a zero
+  /// condition replaces a late landing instead of being blocked by it.
+  bool get isRes =>
+      disciplineType == DisciplineType.f3l ||
+      disciplineType == DisciplineType.f5l;
 
   bool get restartsAllowed => motorRestartMode != 'not_allowed';
   bool get restartsNonDroppable => motorRestartMode == 'non_droppable';

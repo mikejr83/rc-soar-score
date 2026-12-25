@@ -112,6 +112,12 @@ class DemoContestPlan {
     if (disciplineProfileId == core.SystemDisciplineProfiles.thermalId) {
       return core.DisciplineType.thermalDuration;
     }
+    if (disciplineProfileId == core.SystemDisciplineProfiles.f3lId) {
+      return core.DisciplineType.f3l;
+    }
+    if (disciplineProfileId == core.SystemDisciplineProfiles.f5lId) {
+      return core.DisciplineType.f5l;
+    }
     throw StateError('No shipped discipline for $disciplineProfileId');
   }
 
@@ -350,6 +356,38 @@ class DemoContestPlan {
       disciplineProfileId: core.SystemDisciplineProfiles.f3jId,
       finalState: core.LifecycleState.configuring,
       pilots: 6,
+    ),
+    // Five rounds, so the class's dropped round (after round 5) shows.
+    DemoContestPlan(
+      number: 14,
+      name: 'Rocky Mountain F3L Classic',
+      start: DateTime.utc(2026, 8, 29, 15),
+      end: DateTime.utc(2026, 8, 30, 22),
+      city: 'Golden',
+      state: 'CO',
+      disciplineProfileId: core.SystemDisciplineProfiles.f3lId,
+      finalState: core.LifecycleState.completed,
+      pilots: 8,
+      rounds: 5,
+      groupsPerRound: 2,
+      scoredRounds: 5,
+    ),
+    DemoContestPlan(
+      number: 15,
+      name: 'High Plains F5L Sprint',
+      start: DateTime.utc(2026, 10, 24, 15),
+      end: DateTime.utc(2026, 10, 25, 22),
+      city: 'Denver',
+      state: 'CO',
+      disciplineProfileId: core.SystemDisciplineProfiles.f5lId,
+      finalState: core.LifecycleState.running,
+      pilots: 10,
+      rounds: 6,
+      groupsPerRound: 2,
+      scoredRounds: 4,
+      partialSlots: 4,
+      pendingSlots: 3,
+      reviewedSlots: 1,
     ),
   ];
 }

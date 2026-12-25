@@ -459,6 +459,19 @@ void _tests(SliceBackend backend) {
     expect(unknownBody['field_errors'], [
       {'field': 'invented', 'code': 'not_allowed'},
     ]);
+
+    // The engine calls the flight time `time`; an unsupported key of that
+    // name must not be blamed on the valid `time_flown`.
+    final (alias, aliasBody) = await submit(
+      1,
+      mutation: 'm-5',
+      components: {..._goodScore, 'time': 540},
+    );
+    expect(alias, 400);
+    expect(aliasBody['message'], 'Unknown field "time".');
+    expect(aliasBody['field_errors'], [
+      {'field': 'time', 'code': 'not_allowed'},
+    ]);
     expect((await placeholderOf(1, 1)).scoreRevision, 0);
   });
 

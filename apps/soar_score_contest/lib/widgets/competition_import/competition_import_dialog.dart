@@ -506,6 +506,8 @@ class _CompetitionRow extends StatelessWidget {
           (w) =>
               w.code != ContestImportWarning.teamNamesGenerated &&
               w.code != ContestImportWarning.retiredKeptActive &&
+              w.code != ContestImportWarning.workingTimeAssumed &&
+              w.code != ContestImportWarning.dropsDifferFromRules &&
               w.code != ContestImportWarning.landingTableNotImported,
         )
         .length;
@@ -517,6 +519,14 @@ class _CompetitionRow extends StatelessWidget {
       else ...[
         '${l10n.competitionImportRowDetails(date, draft.sourceClass, draft.participants.length)}'
             ' · ${l10n.competitionImportRowFlights(plan.flights.length)}',
+        if (draft.warnings.any(
+          (w) => w.code == ContestImportWarning.workingTimeAssumed,
+        ))
+          l10n.competitionImportWarningWorkingTime,
+        if (draft.warnings.any(
+          (w) => w.code == ContestImportWarning.dropsDifferFromRules,
+        ))
+          l10n.competitionImportWarningDrops,
         if (teamNames) l10n.competitionImportWarningTeamNames,
         if (count(RestoreWarning.retirementInferred) > 0)
           l10n.competitionImportWarningRetirement(

@@ -235,6 +235,58 @@ void main() {
       },
     );
 
+    test('rejects an F3L flight time above the working time', () async {
+      final f3lId = SystemDisciplineProfiles.f3lId;
+      final refused = throwsA(
+        isA<ScoringValidationError>().having(
+          (e) => [
+            for (final issue in e.issues) '${issue.fieldId}:${issue.code}',
+          ],
+          'issues',
+          ['target_time:invalid_option'],
+        ),
+      );
+
+      await expectLater(
+        save(
+          input(
+            profileId: f3lId,
+            discipline: {'target_time': 541, 'working_time': 540},
+          ),
+        ),
+        refused,
+      );
+      expect(revisions.stored, isEmpty);
+
+      await save(
+        input(
+          profileId: f3lId,
+          discipline: {'target_time': 500, 'working_time': 540},
+        ),
+      );
+      // Shortening the working time alone breaks the rule as well.
+      await expectLater(
+        save(
+          input(
+            base: 1,
+            profileId: f3lId,
+            discipline: {'target_time': 500, 'working_time': 480},
+          ),
+          key: 'm2',
+        ),
+        refused,
+      );
+      expect(revisions.stored, hasLength(1));
+
+      // A save holds every setting: one that is left out is the default of
+      // 360, not the 500 of the revision before.
+      final saved = await save(
+        input(base: 1, profileId: f3lId, discipline: {'working_time': 480}),
+        key: 'm3',
+      );
+      expect(saved.revision.revisionNumber, 2);
+    });
+
     test(
       'rejects a landing table that does not exist or is not usable',
       () async {

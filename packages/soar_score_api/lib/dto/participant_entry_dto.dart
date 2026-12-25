@@ -120,6 +120,8 @@ class ParticipantEntryContextDto {
     required this.fields,
     required this.landingTable,
     this.allowsMotorRestart = true,
+    this.targetTime,
+    this.workingTime,
     this.submittedScore,
     this.flight = 1,
     this.reFlight,
@@ -153,6 +155,15 @@ class ParticipantEntryContextDto {
   final List<ScoreFieldDto> fields;
   final List<LandingOptionDto> landingTable;
   final bool allowsMotorRestart;
+
+  /// The time to aim for in seconds, past which each second loses points
+  /// (F3L, F5L: the maximum flight time). Null when the discipline has none,
+  /// or its form does not name it.
+  final double? targetTime;
+
+  /// The working time in seconds, which a flown time must stay below. Null
+  /// when the discipline's form does not name it.
+  final double? workingTime;
 
   /// The score the flight already has, so the form can show what was
   /// entered. Null while the flight has no score.

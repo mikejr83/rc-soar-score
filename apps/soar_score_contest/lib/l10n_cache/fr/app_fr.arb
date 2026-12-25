@@ -1503,26 +1503,26 @@
     "description": "Contest lifecycle state \"completed\"."
   },
   "welcomeNoticeAcknowledge": "Je comprends qu’il n’y a aucune garantie et que les développeurs ne sont pas responsables des problèmes lors des concours.",
-  "welcomeNoticeContinue": "Commencer",
-  "welcomeNoticeDisclaimer": "RC Soar Score est fourni « en l’état », sans garantie d’aucune sorte. Les développeurs ne peuvent être tenus responsables des problèmes survenant lors d’un concours, y compris la perte de données ou des scores incorrects.",
-  "welcomeNoticeIntro": "Merci d’essayer RC Soar Score. L’application est encore très récente et vos retours sont les bienvenus : dites-nous ce qui fonctionne bien et ce qui ne fonctionne pas.",
-  "welcomeNoticeTitle": "Bienvenue dans RC Soar Score",
-  "windowTitleContest": "{app} : {contest}",
   "@welcomeNoticeAcknowledge": {
     "description": "Label of the checkbox that must be ticked to continue past the welcome message."
   },
+  "welcomeNoticeContinue": "Commencer",
   "@welcomeNoticeContinue": {
     "description": "Button that closes the welcome message once the checkbox is ticked."
   },
+  "welcomeNoticeDisclaimer": "RC Soar Score est fourni « en l’état », sans garantie d’aucune sorte. Les développeurs ne peuvent être tenus responsables des problèmes survenant lors d’un concours, y compris la perte de données ou des scores incorrects.",
   "@welcomeNoticeDisclaimer": {
     "description": "Welcome message: no warranty and no responsibility for contest issues."
   },
+  "welcomeNoticeIntro": "Merci d’essayer RC Soar Score. L’application est encore très récente et vos retours sont les bienvenus : dites-nous ce qui fonctionne bien et ce qui ne fonctionne pas.",
   "@welcomeNoticeIntro": {
     "description": "Welcome message: the app is new and feedback is wanted."
   },
+  "welcomeNoticeTitle": "Bienvenue dans RC Soar Score",
   "@welcomeNoticeTitle": {
     "description": "Heading of the welcome message shown when the app opens."
   },
+  "windowTitleContest": "{app} : {contest}",
   "@windowTitleContest": {
     "description": "Window or browser tab title while a contest is selected; app is the application name.",
     "placeholders": {
@@ -6999,10 +6999,10 @@
     "description": "Note when the launch height is 0."
   },
   "scoreTurnOnNoAltitude": "Activer Pas d'altitude enregistrée",
-  "scoreTurnOnOverflight": "Activer « Survol > 1 min »",
   "@scoreTurnOnNoAltitude": {
     "description": "Action of the zero-height note."
   },
+  "scoreTurnOnOverflight": "Activer « Survol > 1 min »",
   "@scoreTurnOnOverflight": {
     "description": "Action of the over-flight suggestion note."
   },
@@ -14758,10 +14758,10 @@
     "description": "Text of the banner above Pre-fill cards when the score of a re-flown round is left blank."
   },
   "scoreOverflight": "Survol > 1 min",
-  "scoreOverflightHint": "Le temps dépasse l'heure cible de plus d'une minute. Si le vol a dépassé de tant, marquez-le comme survol, ce qui vaut 0.",
   "@scoreOverflight": {
     "description": "Toggle label for an over-flight of more than one minute past the target time, which scores 0."
   },
+  "scoreOverflightHint": "Le temps dépasse l'heure cible de plus d'une minute. Si le vol a dépassé de tant, marquez-le comme survol, ce qui vaut 0.",
   "@scoreOverflightHint": {
     "description": "Note under the time field when it is more than a minute past the target time and Over-flight is off."
   },
@@ -14780,5 +14780,85 @@
   "scoreZeroWhyLandingNoTime": "L'atterrissage obtient un score de 0 sans temps de vol. Saisissez l'heure, ou confirmez le zéro.",
   "@scoreZeroWhyLandingNoTime": {
     "description": "Zero-confirmation note when landing points are selected and the flight time is blank."
+  },
+  "scoreOutOfBoundsZoneNote": "Atterri hors de la zone d'atterrissage fixée par le directeur du concours. Score : 0.",
+  "@scoreOutOfBoundsZoneNote": {
+    "description": "Note under the Out of bounds toggle in an F3L or F5L contest, where the contest director sets the landing zone."
+  },
+  "scoreOverThirty": "Plus de 30 secondes de retard",
+  "@scoreOverThirty": {
+    "description": "Toggle label of an F3L or F5L flight that landed more than 30 seconds after the working time ended, which scores 0."
+  },
+  "scoreOverThirtyNote": "Atterri plus de 30 secondes après la fin du temps de travail. Score : 0.",
+  "@scoreOverThirtyNote": {
+    "description": "Note under the Over 30 seconds late toggle."
+  },
+  "scoreLimiterInvalid": "Limiteur de lancement non valide",
+  "@scoreLimiterInvalid": {
+    "description": "Toggle label of an F5L flight whose launch limiter (the logger that stops the motor) was not set as required, which scores 0."
+  },
+  "scoreLimiterInvalidNote": "Les réglages de l'enregistreur différaient de ceux exigés. Score : 0.",
+  "@scoreLimiterInvalidNote": {
+    "description": "Note under the Launch limiter invalid toggle."
+  },
+  "scoreFlagOverThirty": "Plus de 30 s de retard",
+  "@scoreFlagOverThirty": {
+    "description": "Status chip of an F3L or F5L flight that landed more than 30 seconds after the working time ended."
+  },
+  "scoreFlagLimiterInvalid": "Limiteur non valide",
+  "@scoreFlagLimiterInvalid": {
+    "description": "Status chip of an F5L flight with an invalid launch limiter."
+  },
+  "scoreZeroOverThirty": "Score 0 : plus de 30 secondes de retard",
+  "@scoreZeroOverThirty": {
+    "description": "Why time and landing cannot be entered while Over 30 seconds late is on."
+  },
+  "scoreZeroLimiterInvalid": "Score 0 : limiteur de lancement non valide",
+  "@scoreZeroLimiterInvalid": {
+    "description": "Why time and landing cannot be entered while Launch limiter invalid is on."
+  },
+  "scoreOffOverThirty": "Désactivé tant que « Plus de 30 secondes de retard » est actif",
+  "@scoreOffOverThirty": {
+    "description": "Why another toggle cannot be turned on while Over 30 seconds late is on."
+  },
+  "scoreOffLimiterInvalid": "Désactivé tant que « Limiteur de lancement non valide » est actif",
+  "@scoreOffLimiterInvalid": {
+    "description": "Why another toggle cannot be turned on while Launch limiter invalid is on."
+  },
+  "competitionImportWarningWorkingTime": "GliderScore n'enregistre pas de temps de travail pour cette classe. Le concours utilise le temps de travail FAI de 9:00.",
+  "@competitionImportWarningWorkingTime": {
+    "description": "Note on an F3L or F5L competition: the working time is assumed."
+  },
+  "competitionImportWarningDrops": "Les manches éliminées de cette compétition diffèrent de la règle FAI pour la classe. Le concours conserve le réglage de GliderScore.",
+  "@competitionImportWarningDrops": {
+    "description": "Note on an F3L or F5L competition whose dropped rounds are not those of the FAI rules."
+  },
+  "scoreNoLandingBonus": "Pas de bonus d'atterrissage",
+  "@scoreNoLandingBonus": {
+    "description": "Toggle label of an F3L or F5L flight whose landing earns no bonus under the rules, for a reason other than distance. The flight time still counts."
+  },
+  "scoreNoLandingBonusNote": "Le règlement n'accorde pas de bonus à cet atterrissage. Le temps de vol compte.",
+  "@scoreNoLandingBonusNote": {
+    "description": "Note under the No landing bonus toggle."
+  },
+  "scoreFlagNoLandingBonus": "Pas de bonus d'atterrissage",
+  "@scoreFlagNoLandingBonus": {
+    "description": "Status chip of an F3L or F5L flight whose landing earns no bonus under the rules."
+  },
+  "scoreLandingNoBonus": "0 · pas de bonus",
+  "@scoreLandingNoBonus": {
+    "description": "Landing cell of a flight whose landing earns no bonus: 0 points."
+  },
+  "scoreLandingOffNoBonus": "Pas de bonus d'atterrissage : aucun atterrissage n'est saisi",
+  "@scoreLandingOffNoBonus": {
+    "description": "Why the landing cannot be entered while No landing bonus is on."
+  },
+  "scoreOffLateLanding": "Désactivé tant que « Atterrissage tardif » est actif",
+  "@scoreOffLateLanding": {
+    "description": "Why the No landing bonus toggle cannot be turned on while Late landing is on."
+  },
+  "scoreZeroWhyNoBonusNoTime": "« Pas de bonus d'atterrissage » donne un score de 0 sans temps de vol. Saisissez le temps ou confirmez le zéro.",
+  "@scoreZeroWhyNoBonusNoTime": {
+    "description": "Why a zero must be confirmed: No landing bonus is on and no flight time was entered."
   }
 }

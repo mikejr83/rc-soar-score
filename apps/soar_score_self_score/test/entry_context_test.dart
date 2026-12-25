@@ -46,12 +46,42 @@ void main() {
       }
     });
 
+    test('the F3L and F5L fields are supported', () {
+      const f3l = [
+        'time_flown',
+        'landing',
+        'late_landing',
+        'no_landing_bonus',
+        'out_of_bounds',
+        'overflight_gt_30s',
+        'flight_penalty',
+      ];
+      final f3lContext = _context(fieldKeys: f3l);
+      expect(f3lContext.formSupported, isTrue);
+      expect(f3lContext.hasOver30Late, isTrue);
+      expect(f3lContext.usesLandingZone, isTrue);
+      expect(f3lContext.hasLimiterInvalid, isFalse);
+
+      final f5lContext = _context(fieldKeys: [...f3l, 'limiter_invalid']);
+      expect(f5lContext.formSupported, isTrue);
+      expect(f5lContext.hasLimiterInvalid, isTrue);
+      for (final context in [f3lContext, f5lContext]) {
+        expect(context.hasNoLandingBonus, isTrue);
+        expect(context.hasLaunchHeight, isFalse);
+        expect(context.hasMotorRestart, isFalse);
+        expect(context.hasNoAltitude, isFalse);
+        expect(context.hasOverflight, isFalse);
+      }
+    });
+
     test('no field list means the F5J form', () {
       final context = _context();
       expect(context.formSupported, isTrue);
       expect(context.hasLaunchHeight, isTrue);
+      expect(context.hasNoLandingBonus, isFalse);
       expect(context.hasNoAltitude, isTrue);
       expect(context.hasOverflight, isFalse);
+      expect(context.usesLandingZone, isFalse);
     });
 
     test('an unknown field is not supported', () {

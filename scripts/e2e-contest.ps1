@@ -19,7 +19,8 @@
 # data. Each test file gets a fresh server, hence fresh demo data.
 # A test file that runs longer than $env:E2E_TEST_TIMEOUT seconds (default 300)
 # is stopped and counted as failed, so a hung browser cannot stall a run. The
-# long contest_lifecycle_journey_test.dart gets 1800 seconds by default;
+# long contest_lifecycle_journey_test.dart gets 1800 seconds by default, and
+# res_contest_journey_test.dart (two contests) 600;
 # setting $env:E2E_TEST_TIMEOUT overrides the limit for every file. These
 # limits apply to web runs only; a Windows (native) run has no timeout.
 # Set E2E_LOCAL_DATA_DIRECTORY to an absolute directory to isolate the native
@@ -112,6 +113,7 @@ if ($Device -in 'web', 'chrome') {
                 if ($env:E2E_STOP_AFTER) { $flutterArgs += "--dart-define=E2E_STOP_AFTER=$($env:E2E_STOP_AFTER)" }
                 $testTimeout = 300
                 if ($file.Name -eq 'contest_lifecycle_journey_test.dart') { $testTimeout = 1800 }
+                if ($file.Name -eq 'res_contest_journey_test.dart') { $testTimeout = 600 }
                 if ($env:E2E_TEST_TIMEOUT) { $testTimeout = [int]$env:E2E_TEST_TIMEOUT }
                 $flutter = Start-Process (Get-Command flutter).Source `
                     -ArgumentList $flutterArgs -NoNewWindow -PassThru

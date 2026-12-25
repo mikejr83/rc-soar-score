@@ -9,6 +9,7 @@ import '../models/imports/glider_score_import_result.dart';
 import '../models/imports/restore_plan.dart';
 import 'glider_score_contest_mapper.dart';
 import 'glider_score_draw_mapper.dart';
+import 'glider_score_landing.dart';
 import 'glider_score_score_mapping.dart';
 
 /// Turns a GliderScore database into one [RestorePlan] per competition: the
@@ -110,8 +111,8 @@ class GliderScoreRestoreMapper {
       durRow?['F5JMotorRestartOption'],
     )?.toInt();
     final workingTime =
-        GliderScoreContestMapper.number(durRow?['durTargetTime']) ??
         contest.config?.discipline['working_time'] as num? ??
+        GliderScoreContestMapper.number(durRow?['durTargetTime']) ??
         600;
 
     final scored = draw.flights.where((f) => f.scored).toList();
@@ -125,8 +126,9 @@ class GliderScoreRestoreMapper {
       tableRows: _landingRows(result, tableNo),
       observed: {
         for (final f in scored)
-          if ((f.landing ?? 0) != 0) f.landing!.toInt(),
+          if ((f.landing ?? 0) != 0) landingValue(f.landing!),
       },
+      openFlights: scored.length < draw.flights.length,
     );
     if (landing.match == LandingMatch.partial) {
       warnings.add(
@@ -520,14 +522,14 @@ class GliderScoreRestoreMapper {
     return null;
   }
 
-  static List<({int value, num points})> _landingRows(
+  static List<LandingRow> _landingRows(
     GliderScoreImportResult r,
     int? tableNo,
   ) {
     if (tableNo == null) {
       return const [];
     }
-    final out = <({int value, num points})>[];
+    final out = <LandingRow>[];
     for (final row in _table(r, 'LndgPoints')?.rows ?? const []) {
       if (GliderScoreContestMapper.number(row['LndgNo'])?.toInt() != tableNo) {
         continue;
@@ -535,7 +537,7 @@ class GliderScoreRestoreMapper {
       final value = GliderScoreContestMapper.number(row['Distance']);
       final points = GliderScoreContestMapper.number(row['Points']);
       if (value != null && points != null) {
-        out.add((value: value.toInt(), points: points));
+        out.add((value: landingValue(value), points: points));
       }
     }
     out.sort((a, b) => a.value.compareTo(b.value));

@@ -22,7 +22,8 @@
 # page would stay blank until the test timed out).
 # A test file that runs longer than E2E_TEST_TIMEOUT seconds (default 300) is
 # stopped and counted as failed, so a hung browser cannot stall a run. The
-# long contest_lifecycle_journey_test.dart gets 1800 seconds by default;
+# long contest_lifecycle_journey_test.dart gets 1800 seconds by default, and
+# res_contest_journey_test.dart (two contests) 600;
 # setting E2E_TEST_TIMEOUT overrides the limit for every file. These limits
 # apply to web runs only; a Windows (native) run has no timeout.
 set -eu
@@ -118,10 +119,12 @@ if [ "$device" = web ] || [ "$device" = chrome ]; then
     exit 1
   }
   # Seconds a file may run: E2E_TEST_TIMEOUT for all files, else 1800 for the
-  # lifecycle journey and 300 for the rest.
+  # lifecycle journey, 600 for the two contests of the F3L and F5L journey and
+  # 300 for the rest.
   timeout_for() {
     if [ -n "${E2E_TEST_TIMEOUT:-}" ]; then echo "$E2E_TEST_TIMEOUT"
     elif [ "$(basename "$1")" = contest_lifecycle_journey_test.dart ]; then echo 1800
+    elif [ "$(basename "$1")" = res_contest_journey_test.dart ]; then echo 600
     else echo 300; fi
   }
   if ! command -v "$chromedriver" >/dev/null 2>&1; then
