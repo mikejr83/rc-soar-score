@@ -187,7 +187,7 @@ A contest restored from GliderScore arrives with its whole history: a contest of
 
 - Only an imported contest uses it, and only while its creation is pending, none of its mutations is decided and nothing of it was pulled.
 - It syncs the director's scope first, in the same run, and stops when that fails: the contest refers to participants, models and roles by id.
-- It then marks the upload as started and reads the pending mutations, in one local transaction. The mark is the contest's row in `local_sync_positions`, at position 0. The upload runs before the first pull, so a retry after a lost answer does not download the contest.
+- It then marks the upload as started and reads the pending mutations, in one local transaction. The mark is the contest's row in `local_sync_positions`, at position 0. A contest over the limits is not marked, because it goes up in exchanges. The upload runs before the first pull, so a retry after a lost answer does not download the contest.
 - On success, one local transaction marks exactly the listed mutations accepted and moves the cursor. The usual pull and push follow and send what changed since.
 - Without an answer, or after 401 or 5xx, the mark and the mutations stay and the next sync sends the upload again. While the mark stands the contest counts as synced, so an import does not replace it.
 - After `first_upload_refused` the mark is taken back, every mutation stays pending and the sync page reports the problem. The same mutations are sent again only when the director asks for a sync or the app restarts.

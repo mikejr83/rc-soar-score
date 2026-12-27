@@ -108,6 +108,9 @@ class SyncSliceBridge {
   /// Whether the service hides `first_upload`, as an older one does.
   bool withoutFirstUpload = false;
 
+  /// Whether exchanges of a contest fail to connect; the director's pass.
+  bool contestUnreachable = false;
+
   bool _failNextFirstUpload = false;
 
   /// The next first upload commits on the server and then loses its answer.
@@ -164,6 +167,16 @@ class SyncSliceBridge {
     }
     if (_tokenExpired) {
       return _expiredTokenResponse();
+    }
+    if (contestUnreachable &&
+        request.url.path.endsWith('/sync/exchange') &&
+        _scopeLabel(
+              (jsonDecode(utf8.decode(request.bodyBytes))
+                      as Map<String, Object?>)['scope']
+                  as Map<String, Object?>?,
+            ) ==
+            'contest') {
+      throw http.ClientException('the connection was lost');
     }
     final isFirstUpload = request.url.path.endsWith('/sync/first-upload');
     if (isFirstUpload) {

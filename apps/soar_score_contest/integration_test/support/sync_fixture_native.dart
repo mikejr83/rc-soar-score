@@ -80,7 +80,7 @@ Future<void> setFirstUploadInDoubt(
     ).contestRepository.getAll()).singleWhere((c) => c.name == contestName);
     final store = DriftSyncStore(db);
     if (inDoubt) {
-      if (await store.beginFirstUpload(contest.id) == null) {
+      if (await store.beginFirstUpload(contest.id, fits: (_) => true) == null) {
         throw StateError('$contestName does not qualify for a first upload');
       }
     } else {

@@ -309,14 +309,18 @@ class DriftSyncStore implements core.SyncStore {
   }
 
   @override
-  Future<List<core.MutationRecord>?> beginFirstUpload(core.Id contestId) =>
-      _db.transaction(() async {
-        if (await firstUploadOwner(contestId) == null) return null;
-        final scope = core.ContestScopeKey(contestId);
-        // The position's row, still at 0, is the mark.
-        if (await _position(scope) == null) await writeCursor(scope, 0);
-        return pendingMutations(scope);
-      });
+  Future<List<core.MutationRecord>?> beginFirstUpload(
+    core.Id contestId, {
+    required bool Function(List<core.MutationRecord> pending) fits,
+  }) => _db.transaction(() async {
+    if (await firstUploadOwner(contestId) == null) return null;
+    final scope = core.ContestScopeKey(contestId);
+    final pending = await pendingMutations(scope);
+    if (!fits(pending)) return null;
+    // The position's row, still at 0, is the mark.
+    if (await _position(scope) == null) await writeCursor(scope, 0);
+    return pending;
+  });
 
   @override
   Future<void> completeFirstUpload(

@@ -246,8 +246,10 @@ class ProfileBoundSyncStore implements core.SyncStore {
   /// Pinned to the sync of the owner's director data, which the engine runs
   /// right before it.
   @override
-  Future<List<core.MutationRecord>?> beginFirstUpload(core.Id contestId) =>
-      _binding.write(() => _inner.beginFirstUpload(contestId));
+  Future<List<core.MutationRecord>?> beginFirstUpload(
+    core.Id contestId, {
+    required bool Function(List<core.MutationRecord> pending) fits,
+  }) => _binding.write(() => _inner.beginFirstUpload(contestId, fits: fits));
 
   @override
   Future<void> completeFirstUpload(

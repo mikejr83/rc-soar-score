@@ -157,6 +157,35 @@ void main() {
       expect(rig.gateway.firstUploads, hasLength(1));
     });
 
+    for (final (limit, build) in [
+      ('mutations', () => importRig(maxMutations: 1)),
+      ('bytes', () => importRig(maxBytes: 600)),
+    ]) {
+      for (final marked in [false, true]) {
+        test('over the limit of $limit, a lost connection leaves the mark '
+            '${marked ? 'of an earlier upload' : 'unset'}', () async {
+          rig = build();
+          rig.store.uploadMarked = marked;
+          rig.gateway.onExchange = (request) async =>
+              request.scope.contestId == null
+              ? FakeGateway.response()
+              : throw ApiNetworkError(
+                  'lost',
+                  requestUri: Uri.parse('http://localhost/x'),
+                );
+
+          expect(await rig.engine.syncScope(scope), SyncFailureKind.offline);
+
+          expect(rig.gateway.firstUploads, isEmpty);
+          expect(
+            rig.gateway.exchanges.where((e) => e.mutations.isNotEmpty),
+            isEmpty,
+          );
+          expect(rig.store.uploadMarked, marked);
+        });
+      }
+    }
+
     test('when it has too many changes for one request', () async {
       rig = importRig(maxMutations: 1);
       await expectExchange();

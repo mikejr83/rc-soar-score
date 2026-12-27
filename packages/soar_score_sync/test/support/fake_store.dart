@@ -155,11 +155,16 @@ class FakeSyncStore implements SyncStore {
       : null;
 
   @override
-  Future<List<MutationRecord>?> beginFirstUpload(Id contestId) async {
+  Future<List<MutationRecord>?> beginFirstUpload(
+    Id contestId, {
+    required bool Function(List<MutationRecord> pending) fits,
+  }) async {
     if (await firstUploadOwner(contestId) == null) return null;
+    final pending = await pendingMutations(ContestScopeKey(contestId));
+    if (!fits(pending)) return null;
     log.add('begin');
     uploadMarked = true;
-    return pendingMutations(ContestScopeKey(contestId));
+    return pending;
   }
 
   @override

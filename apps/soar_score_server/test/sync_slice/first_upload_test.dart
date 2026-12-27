@@ -214,6 +214,45 @@ void _tests(SyncSliceBackend backend) {
     expect(await countsAsSynced(identity), isFalse);
   });
 
+  for (final (limit, maxMutations, maxBytes) in [
+    ('mutations', 10, 1 << 24),
+    ('bytes', 10000, 20000),
+  ]) {
+    test('an import over the limit of $limit stays replaceable until it is '
+        'sent', () async {
+      final (:contestId, flights: _, :identity) = await restoreCompetition(
+        laptop,
+      );
+      final scope = core.ContestScopeKey(contestId);
+      final engine = SyncEngine(
+        store: laptop.syncStore,
+        applier: laptop.applier,
+        gateway: ApiClientSyncGateway(server.bridge.clientFor(server.director)),
+        config: SyncEngineConfig(
+          installationId: laptop.installationId,
+          label: 'Small requests',
+          platform: core.Platform.windows,
+          schemaVersion: laptop.database.schemaVersion,
+          maxExchangeMutations: maxMutations,
+          maxExchangeBytes: maxBytes,
+        ),
+      );
+      addTearDown(engine.dispose);
+      server.bridge.contestUnreachable = true;
+
+      expect(await engine.syncScope(scope), SyncFailureKind.offline);
+
+      expect(server.bridge.firstUploads, isEmpty);
+      expect(contestPushes(), isEmpty);
+      expect(await countsAsSynced(identity), isFalse);
+
+      // A mark an earlier unanswered upload left is kept.
+      await laptop.syncStore.beginFirstUpload(contestId, fits: (_) => true);
+      expect(await engine.syncScope(scope), SyncFailureKind.offline);
+      expect(await countsAsSynced(identity), isTrue);
+    });
+  }
+
   test('an older service gets the contest in exchanges', () async {
     server.bridge.withoutFirstUpload = true;
     final (:contestId, :flights, identity: _) = await restoreCompetition(

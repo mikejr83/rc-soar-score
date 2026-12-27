@@ -79,7 +79,7 @@ void main() {
       throwsA(isA<ApiNetworkError>()),
     );
     await expectLater(
-      bound.beginFirstUpload(contest.contestId),
+      bound.beginFirstUpload(contest.contestId, fits: (_) => true),
       throwsA(isA<ApiNetworkError>()),
     );
     expect(await store.readCursor(contest), 0);

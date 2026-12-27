@@ -329,25 +329,33 @@ class SyncEngine {
         throw const _FirstUploadHeld();
       }
     }
-    final started = await _store.beginFirstUpload(contestId);
-    if (started == null) return;
-    final pending = inDependencyOrder(started);
-    final request = SyncFirstUploadRequest(
-      protocolVersion: _config.protocolVersion,
-      schemaVersion: _config.schemaVersion,
-      installationId: _config.installationId,
-      contestId: contestId,
-      mutations: pending.map(mutationToDto).toList(),
-    );
-    if (pending.length > _config.maxExchangeMutations ||
-        utf8.encode(jsonEncode(request.toJson())).length >
-            _config.maxExchangeBytes) {
-      _logger.info(
-        'First upload too large for one request: '
-        'scope=${syncScopeLabel(scope)} pending=${pending.length}',
-      );
-      return;
+    SyncFirstUploadRequest requestOf(List<MutationRecord> pending) =>
+        SyncFirstUploadRequest(
+          protocolVersion: _config.protocolVersion,
+          schemaVersion: _config.schemaVersion,
+          installationId: _config.installationId,
+          contestId: contestId,
+          mutations: inDependencyOrder(pending).map(mutationToDto).toList(),
+        );
+    // Asked before the upload is marked: a contest that goes up in exchanges
+    // instead has not left this device yet.
+    bool fits(List<MutationRecord> pending) {
+      final fits =
+          pending.length <= _config.maxExchangeMutations &&
+          utf8.encode(jsonEncode(requestOf(pending).toJson())).length <=
+              _config.maxExchangeBytes;
+      if (!fits) {
+        _logger.info(
+          'First upload too large for one request: '
+          'scope=${syncScopeLabel(scope)} pending=${pending.length}',
+        );
+      }
+      return fits;
     }
+
+    final pending = await _store.beginFirstUpload(contestId, fits: fits);
+    if (pending == null) return;
+    final request = requestOf(pending);
     final watch = Stopwatch()..start();
     final SyncFirstUploadResponse response;
     try {

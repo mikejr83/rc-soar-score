@@ -83,11 +83,16 @@ abstract interface class SyncStore {
   /// Starts the first upload of [contestId]: marks that it may have reached
   /// the service and returns the pending mutations to send, oldest first, both
   /// in one transaction. Returns null, writing nothing, when the contest no
-  /// longer qualifies (see [firstUploadOwner]).
+  /// longer qualifies (see [firstUploadOwner]) or [fits] refuses the
+  /// mutations, which it is asked before anything is marked. A mark an earlier
+  /// upload left stays either way.
   ///
   /// While the mark stands, the contest counts as synced: an import does not
   /// replace it.
-  Future<List<MutationRecord>?> beginFirstUpload(Id contestId);
+  Future<List<MutationRecord>?> beginFirstUpload(
+    Id contestId, {
+    required bool Function(List<MutationRecord> pending) fits,
+  });
 
   /// Records that the service stored the first upload of [contestId], in one
   /// transaction: exactly the mutations in [accepted] (their ids with their
