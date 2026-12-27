@@ -649,10 +649,15 @@ class ScoringController extends ChangeNotifier {
     return false;
   }
 
+  /// Whether the score of [row] is locked as last read. A caller can hold a
+  /// row from before a refresh, and locking leaves the score revision as it
+  /// was, so nothing else would refuse its change.
+  bool _isLockedNow(ScoringRow row) => (_rowOf(row.id) ?? row).isLocked;
+
   /// Marks [row] refused and returns true when entry is closed for it: a
   /// lock that arrived after the director typed.
   bool _refuseLocked(ScoringRow row) {
-    if (block == null && !row.isLocked) return false;
+    if (block == null && !_isLockedNow(row)) return false;
     _saves[row.id] = RowSave(
       RowSaveKind.refused,
       message: block?.message ?? 'This score is locked.',
@@ -944,7 +949,7 @@ class ScoringController extends ChangeNotifier {
     }
     if (row.retired) return MarkOfficialSkip.retired;
     if (row.isAdoptionPending) return MarkOfficialSkip.waitingToSync;
-    if (block != null || row.isLocked) return MarkOfficialSkip.closed;
+    if (block != null || _isLockedNow(row)) return MarkOfficialSkip.closed;
     if (_promotionBlocked(row)) {
       return MarkOfficialSkip.busy;
     }
@@ -1069,7 +1074,7 @@ class ScoringController extends ChangeNotifier {
     // historical score stays visible.
     if (row.retired) return MarkOfficialSkip.retired;
     if (row.isAdoptionPending) return MarkOfficialSkip.waitingToSync;
-    if (block != null || row.isLocked) return MarkOfficialSkip.closed;
+    if (block != null || _isLockedNow(row)) return MarkOfficialSkip.closed;
     if (_promotionBlocked(row)) {
       return MarkOfficialSkip.busy;
     }

@@ -50,4 +50,39 @@ void main() {
       expect(c.saveOf(first).kind, RowSaveKind.refused);
     });
   }
+
+  test('saving a row held from before the lock sends nothing', () async {
+    final server = ScoringServer();
+    final c = await open(server);
+    final held = c.rows.firstWhere((r) => r.id == first);
+    c.draftOf(held)
+      ..setTime('900')
+      ..setHeight('120');
+    server.lockedScores.add(first);
+    await c.refresh();
+
+    expect(await c.save(held), isFalse);
+
+    expect(server.entries, isEmpty);
+    expect(c.saveOf(first).kind, RowSaveKind.refused);
+  });
+
+  test(
+    'marking a row held from before the lock official sends nothing',
+    () async {
+      final server = ScoringServer()
+        ..seedPendingSubmission(first, const {
+          'time_flown': 540,
+          'launch_height': 120,
+        });
+      final c = await open(server);
+      final held = c.rows.firstWhere((r) => r.id == first);
+      server.lockedScores.add(first);
+      await c.refresh();
+
+      expect(await c.markOfficial(held), isFalse);
+
+      expect(server.promoteRequests, 0);
+    },
+  );
 }
