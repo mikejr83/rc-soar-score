@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:soar_score_api/soar_score_api.dart';
@@ -12,7 +14,10 @@ import '../../support/scoring_test_support.dart';
 void main() {
   final first = scoringAssignmentId(1, 1);
 
-  Future<ScoringController> open(ScoringServer server) async {
+  Future<ScoringController> open(
+    ScoringServer server, {
+    int? batchLimit,
+  }) async {
     final c = ScoringController(
       client: ApiClient(
         baseUrl: Uri.parse('http://localhost'),
@@ -21,6 +26,7 @@ void main() {
       contestId: contestId,
       round: 1,
       group: 1,
+      batchLimit: batchLimit,
     );
     addTearDown(c.dispose);
     await c.load();
@@ -85,4 +91,50 @@ void main() {
       expect(server.promoteRequests, 0);
     },
   );
+
+  final second = scoringAssignmentId(1, 2);
+  const flight = {'time_flown': 540, 'launch_height': 120};
+
+  test('Save all leaves out a score locked while a batch was out', () async {
+    final server = ScoringServer()..holdBulk = Completer<void>();
+    final c = await open(server, batchLimit: 1);
+    for (final id in [first, second]) {
+      c.draftOf(c.rows.firstWhere((r) => r.id == id))
+        ..setTime('900')
+        ..setHeight('120');
+    }
+
+    final saving = c.saveAll();
+    await pumpEventQueue();
+    expect(server.entryRequests, 1);
+    server.lockedScores.add(second);
+    await c.refresh();
+    server.holdBulk!.complete();
+
+    expect(await saving, 1);
+    expect(server.entryRequests, 1);
+    expect(c.saveOf(second).kind, RowSaveKind.refused);
+  });
+
+  test('Mark all leaves out a score locked while a batch was out', () async {
+    final held = Completer<void>();
+    final server = ScoringServer()
+      ..seedPendingSubmission(first, flight)
+      ..seedPendingSubmission(second, flight)
+      ..holdNextPromote = held;
+    final c = await open(server, batchLimit: 1);
+
+    final marking = c.markAllOfficial();
+    await pumpEventQueue();
+    expect(server.promoteRequests, 1);
+    server.lockedScores.add(second);
+    await c.refresh();
+    held.complete();
+
+    final summary = await marking;
+    expect(server.promoteRequests, 1);
+    expect(summary.adopted, 1);
+    expect(summary.skipped[MarkOfficialSkip.closed], 1);
+    expect(c.saveOf(second).kind, RowSaveKind.idle);
+  });
 }

@@ -25,6 +25,7 @@ class ScoringController extends ChangeNotifier {
     required this.contestId,
     int? round,
     int? group,
+    @visibleForTesting this.batchLimit,
   }) : _wantedRound = round,
        _wantedGroup = group;
 
@@ -32,6 +33,9 @@ class ScoringController extends ChangeNotifier {
   final Id contestId;
   final int? _wantedRound;
   final int? _wantedGroup;
+
+  /// Makes Save all and Mark all send smaller batches than a request allows.
+  final int? batchLimit;
 
   ScoringPageData? data;
   Object? loadError;
@@ -713,16 +717,14 @@ class ScoringController extends ChangeNotifier {
     if (batch.isEmpty) return 0;
     if (batch.length == 1) return await save(batch.single) ? 1 : 0;
     var saved = 0;
-    for (
-      var from = 0;
-      from < batch.length;
-      from += EnterScoresRequest.maxEntries
-    ) {
-      final chunk = batch.sublist(
-        from,
-        min(from + EnterScoresRequest.maxEntries, batch.length),
-      );
-      saved += await _saveBatch(chunk);
+    final size = batchLimit ?? EnterScoresRequest.maxEntries;
+    for (var from = 0; from < batch.length; from += size) {
+      // A lock can be read while an earlier batch is out.
+      final chunk = [
+        for (final row in batch.sublist(from, min(from + size, batch.length)))
+          if (!_refuseLocked(row)) row,
+      ];
+      if (chunk.isNotEmpty) saved += await _saveBatch(chunk);
     }
     if (saved > 0) {
       await _loadResults();
@@ -1278,15 +1280,23 @@ class ScoringController extends ChangeNotifier {
     // Rows counted as retry (true) or refused (false) until a sync that ran
     // during the request shows another device decided them.
     final failedRows = <ScoringRow, bool>{};
-    for (
-      var from = 0;
-      from < batch.length;
-      from += PromoteGroupRequest.maxItems
-    ) {
-      final chunk = batch.sublist(
-        from,
-        min(from + PromoteGroupRequest.maxItems, batch.length),
-      );
+    final size = batchLimit ?? PromoteGroupRequest.maxItems;
+    for (var from = 0; from < batch.length; from += size) {
+      // A lock can be read while an earlier batch is out.
+      final chunk = <ScoringRow>[];
+      for (final row in batch.sublist(from, min(from + size, batch.length))) {
+        if (block == null && !_isLockedNow(row)) {
+          chunk.add(row);
+        } else {
+          _saves.remove(row.id);
+          skipped.update(
+            MarkOfficialSkip.closed,
+            (n) => n + 1,
+            ifAbsent: () => 1,
+          );
+        }
+      }
+      if (chunk.isEmpty) continue;
       try {
         final ticket = _beginWrite();
         final answer = await _tracked(
