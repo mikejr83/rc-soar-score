@@ -77,7 +77,7 @@ The service must evaluate a mutation against its base revision. If the base revi
 2. Calculated values must identify the matrix revision, contest-configuration revision, discipline rules version, and calculation version used to produce them.
 3. A configuration change that affects calculation must invalidate and recompute derived values without changing raw components or audit history.
 4. A participant submission received while the director is offline must appear as a pending remote input after synchronization. It must not replace an offline official score automatically. If it loses to that score, it becomes a silent review record and follows the contest's configured review policy only if the director separately opens a review.
-5. Scores that are locked, or belong to a contest state that disallows modification, must be rejected with an actionable explanation. A review request cannot modify a locked score.
+5. A change to a score in a contest state that disallows modification, and a participant's or helper's change to a locked score, group or round, must be rejected with an actionable explanation. A director's change is not refused for a score, group or round lock. A review request cannot modify a locked score.
 
 ## Deletion and Publication
 

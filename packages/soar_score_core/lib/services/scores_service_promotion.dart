@@ -104,7 +104,7 @@ extension PromoteSubmissionService on ScoresService {
   /// [ContestStateError] `promotion_pending`.
   ///
   /// The same errors as [promoteSubmission] are thrown for a slot the
-  /// installation already knows to be stale, locked or unknown.
+  /// installation already knows to be stale or unknown.
   Future<PromotionDecision> promoteOrQueue(
     Id contestId,
     Id assignmentId, {
@@ -174,14 +174,8 @@ extension PromoteSubmissionService on ScoresService {
       throw _promotionPending();
     }
     _requireScoringAllowed(contest);
-    final slot = await _requireSlot(contestId, assignmentId);
+    final slot = await _requireSlot(contestId, assignmentId, ignoreLocks: true);
     final placeholder = slot.placeholder;
-    if (placeholder.isLocked) {
-      throw ContestStateError(
-        'score_locked',
-        'this score is locked; unlock it to change it',
-      );
-    }
     if (placeholder.currentAttemptId != sourceAttemptId ||
         (placeholder.scoreRevision != expectedScoreRevision &&
             !await _namesAutomaticAcceptance(
@@ -233,8 +227,9 @@ extension PromoteSubmissionService on ScoresService {
   /// A retry of an adoption that already happened returns it with
   /// [ScorePromotionResult.replayed]. Any other mismatch of source or revision
   /// is a [StaleRevisionError]; a newer official score is never overwritten.
-  /// Throws a [ContestStateError] for a locked contest, round, group or score,
-  /// a [ScoringValidationError] for stored values the discipline now refuses,
+  /// Throws a [ContestStateError] for a locked contest (score, group and round
+  /// locks guard the contest app's screens only), a [ScoringValidationError]
+  /// for stored values the discipline now refuses,
   /// and an [EntityNotFoundError] for an unknown contest, slot or source.
   ///
   /// The reads, checks and write run inside the contest's score gate, so a
@@ -327,7 +322,7 @@ extension PromoteSubmissionService on ScoresService {
   /// and open reviews are superseded; no second official version is written,
   /// and the result is not a replay. Returns null when the request is not
   /// such a confirmation (another score, a manual or review-decision
-  /// version, an already confirmed or locked score), so the caller handles
+  /// version, an already confirmed score), so the caller handles
   /// it as an adoption or a replay.
   ///
   /// The request may carry the score revision the director saw before the
@@ -351,15 +346,14 @@ extension PromoteSubmissionService on ScoresService {
         official.scoreAttemptId != sourceAttemptId ||
         current.currentAttemptId != sourceAttemptId ||
         current.hasReviewClosure ||
-        current.isLocked ||
         (expectedScoreRevision != official.scoreRevision - 1 &&
             expectedScoreRevision != official.scoreRevision)) {
       return null;
     }
     _requireScoringAllowed(contest);
-    // The same slot rules as an adoption: a locked round or group, a moved
-    // assignment or a round no longer current refuse a fresh confirmation.
-    await _requireSlot(contest.id, current.assignmentId);
+    // The same slot rules as an adoption: a moved assignment or a round no
+    // longer current refuse a fresh confirmation.
+    await _requireSlot(contest.id, current.assignmentId, ignoreLocks: true);
     if (intent == null) {
       await _requireNoPendingPromotion(contest.id, current.assignmentId);
     }
@@ -519,18 +513,12 @@ extension PromoteSubmissionService on ScoresService {
     if (earlier != null) return earlier;
 
     _requireScoringAllowed(contest);
-    final slot = await _requireSlot(contestId, assignmentId);
+    final slot = await _requireSlot(contestId, assignmentId, ignoreLocks: true);
     final placeholder = slot.placeholder;
     if (intent == null) {
       await _requireNoPendingPromotion(contestId, assignmentId);
     }
     if (placeholder.revision != current.revision) throw _SlotMoved();
-    if (placeholder.isLocked) {
-      throw ContestStateError(
-        'score_locked',
-        'this score is locked; unlock it to change it',
-      );
-    }
     if (placeholder.currentAttemptId != sourceAttemptId ||
         placeholder.scoreRevision != expectedScoreRevision) {
       throw StaleRevisionError(
@@ -817,7 +805,7 @@ extension PromoteGroupService on ScoresService {
   /// Adopts each of [items], the submissions the director saw in the group
   /// [group] of round [roundId], with the rules of [promoteSubmission].
   ///
-  /// A slot that is stale, locked or invalid is refused alone and the others
+  /// A slot that is stale or invalid is refused alone and the others
   /// go on, each stored on its own. Live slots of the group that are not in
   /// [items] are never promoted and are listed in
   /// [GroupPromotionResult.notRequested]. Throws an [ArgumentError] for an

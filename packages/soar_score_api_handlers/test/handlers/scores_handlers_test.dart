@@ -286,7 +286,7 @@ void main() {
       expect((await api.errorOf(response))['code'], 'scoring_not_available');
     });
 
-    test('a locked group is 409', () async {
+    test('a locked group does not refuse the director', () async {
       await drawnContest(api);
       final slot = await assignmentOf(1);
       final groupNumber = slot['group'] as int;
@@ -308,11 +308,10 @@ void main() {
 
       final response = await enter(slot);
 
-      expect(response.statusCode, 409);
-      expect((await api.errorOf(response))['code'], 'group_locked');
+      expect(response.statusCode, 201);
     });
 
-    test('a locked round is 409 round_locked', () async {
+    test('a locked round does not refuse the director', () async {
       await drawnContest(api);
       final slot = await assignmentOf(1);
       final index = api.repository.rounds.rounds.indexWhere(
@@ -330,8 +329,7 @@ void main() {
 
       final response = await enter(slot);
 
-      expect(response.statusCode, 409);
-      expect((await api.errorOf(response))['code'], 'round_locked');
+      expect(response.statusCode, 201);
     });
 
     test('an unknown slot is 404', () async {

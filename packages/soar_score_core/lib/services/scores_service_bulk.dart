@@ -6,8 +6,8 @@ extension BulkScoresService on ScoresService {
   /// Enters many scores at once, for the slots of one contest.
   ///
   /// Every entry is checked first, exactly as a single entry is (stale
-  /// revision, locks, retired pilot, invalid components, a missing reason for
-  /// a correction); an entry that fails is refused alone and the others go
+  /// revision, retired pilot, invalid components, a missing reason for a
+  /// correction); an entry that fails is refused alone and the others go
   /// on. The accepted entries are stored together in ONE transaction. When
   /// that transaction is refused because a revision moved underneath it,
   /// nothing of it is kept and the entries are stored one by one instead, so

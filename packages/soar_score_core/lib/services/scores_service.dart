@@ -436,11 +436,9 @@ class ScoresService {
     }
 
     _requireScoringAllowed(contest, allowCompleted: correctLocked);
-    final slot = await _requireSlot(
-      contestId,
-      assignmentId,
-      ignoreLocks: correctLocked,
-    );
+    // Score, group and round locks guard the director against accidents in
+    // the contest app's screens only; participant entry enforces them.
+    final slot = await _requireSlot(contestId, assignmentId, ignoreLocks: true);
     final placeholder = slot.placeholder;
     if (authority == Authority.director) {
       await _requireNoPendingPromotion(contestId, assignmentId);
@@ -459,20 +457,13 @@ class ScoresService {
         'a completed contest takes corrections of official scores only',
       );
     }
-    // An authorised correction goes through a lock (or a completed contest)
-    // and leaves every lock in place. It only counts as one when something
-    // was in the way.
+    // An authorised correction of a locked score (or a completed contest) is
+    // recorded as one. Every lock stays in place.
     final overridesLock =
         correctLocked &&
         (placeholder.isLocked ||
             slot.lockedAbove ||
             contest.lifecycleState == LifecycleState.completed);
-    if (placeholder.isLocked && !correctLocked) {
-      throw ContestStateError(
-        'score_locked',
-        'this score is locked; unlock it to change it',
-      );
-    }
     if (placeholder.scoreRevision != baseScoreRevision) {
       throw StaleRevisionError(
         entityType: 'ScorePlaceholder',

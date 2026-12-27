@@ -180,6 +180,32 @@ void _tests(SliceBackend backend) {
   String? code(SliceResponse r) =>
       (r.body['error'] as Map?)?['code'] as String?;
 
+  /// The pilot who flies [assignment] submits it in self-scoring.
+  Future<SliceResponse> pilotSubmits(Map<String, Object?> assignment) async {
+    final pilot = [1, 2, 3, 4].singleWhere(
+      (n) => _participationId(n) == assignment['contest_participation_id'],
+    );
+    final round =
+        rounds.indexWhere((r) => r['id'] == assignment['scheduled_round_id']) +
+        1;
+    final response = await handler(
+      Request(
+        'POST',
+        Uri.parse('http://localhost/api/v1/self-scoring/rounds/$round/scores'),
+        body: jsonEncode({
+          'client_mutation_id': 'pilot-$pilot-$round',
+          'matrix_revision': matrixRevision,
+          'components': _score,
+        }),
+        headers: {'authorization': 'Bearer ${tokens[pilot]}'},
+      ),
+    );
+    return SliceResponse(
+      response.statusCode,
+      jsonDecode(await response.readAsString()) as Map<String, Object?>,
+    );
+  }
+
   Future<core.ScorePlaceholder> placeholder(Map<String, Object?> a) async =>
       (await repository.scorePlaceholderRepository.findForAssignment(
         core.Id.parse(idOf(a)),
@@ -195,7 +221,7 @@ void _tests(SliceBackend backend) {
   group('a score lock', () {
     setUp(open);
 
-    test('refuses entry, and unlocking lets entry through', () async {
+    test('refuses the pilot, and unlocking lets the pilot through', () async {
       final target = slot(1, 0);
       final locked = await lock({
         'action': 'lock',
@@ -208,11 +234,11 @@ void _tests(SliceBackend backend) {
       expect(locked.body['scores'], 1);
       expect((await placeholder(target)).isLocked, isTrue);
 
-      final refused = await enter(target);
+      final refused = await pilotSubmits(target);
       expect(refused.status, 409);
       expect(code(refused), 'score_locked');
       // Other slots are untouched.
-      expect((await enter(slot(1, 1), mutation: 'other')).status, 201);
+      expect((await pilotSubmits(slot(1, 1))).status, 201);
 
       final again = await lock({
         'action': 'lock',
@@ -229,7 +255,7 @@ void _tests(SliceBackend backend) {
       });
       expect(unlocked.body['changed'], isTrue);
       expect((await placeholder(target)).isLocked, isFalse);
-      expect((await enter(target, mutation: 'again')).status, 201);
+      expect((await pilotSubmits(target)).status, 201);
 
       // The contest's activity list reads a `lock:` or `unlock:` reason as a
       // contest action: these must not be mistaken for one.
@@ -471,7 +497,7 @@ void _tests(SliceBackend backend) {
       expect((await enter(slot(1, 0))).status, 201);
     });
 
-    test('a locked group blocks its scores only', () async {
+    test('a locked group blocks its pilots only', () async {
       final inside = slot(1, 0);
       final result = await lock({
         'action': 'lock',
@@ -481,16 +507,18 @@ void _tests(SliceBackend backend) {
       });
       expect(result.status, 200, reason: '${result.body}');
       expect(result.body['groups'], 1);
-      expect(code(await enter(inside)), 'group_locked');
+      expect(code(await pilotSubmits(inside)), 'group_locked');
       final outside = assignments.firstWhere(
         (a) =>
             a['scheduled_round_id'] == rounds[0]['id'] &&
             a['group'] != inside['group'],
       );
-      expect((await enter(outside, mutation: 'out')).status, 201);
+      expect((await pilotSubmits(outside)).status, 201);
+      // The director's screens hold them back; the service does not.
+      expect((await enter(inside)).status, 201);
     });
 
-    test('a locked round blocks every group in it', () async {
+    test('a locked round blocks every pilot in it', () async {
       final result = await lock({
         'action': 'lock',
         'scope': 'round',
@@ -499,16 +527,15 @@ void _tests(SliceBackend backend) {
       });
       expect(result.body['groups'], 2);
       expect(result.body['scores'], 4);
-      expect(code(await enter(slot(1, 0))), 'round_locked');
-      expect(code(await enter(slot(1, 3), mutation: 'b')), 'round_locked');
-      expect((await enter(slot(2, 0), mutation: 'r2')).status, 201);
+      expect(code(await pilotSubmits(slot(1, 0))), 'round_locked');
+      expect(code(await pilotSubmits(slot(1, 3))), 'round_locked');
 
       await lock({
         'action': 'unlock',
         'scope': 'round',
         'round_id': rounds[0]['id'],
       });
-      expect((await enter(slot(1, 0), mutation: 'c')).status, 201);
+      expect((await pilotSubmits(slot(1, 0))).status, 201);
     });
 
     test('a round that is no longer current is refused', () async {
@@ -552,7 +579,6 @@ void _tests(SliceBackend backend) {
         'round_id': rounds[0]['id'],
       });
 
-      expect(code(await enter(target, base: 1, mutation: 'x')), 'round_locked');
       final noReason = await enter(
         target,
         base: 1,

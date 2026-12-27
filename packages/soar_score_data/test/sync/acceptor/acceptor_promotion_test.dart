@@ -379,7 +379,7 @@ void _tests(Backend backend) {
     },
   );
 
-  test('a locked score is refused with locked', () async {
+  test('a locked score still takes the director\'s promotion', () async {
     final locked = core.ScorePlaceholder(
       id: slot.id,
       contestId: slot.contestId,
@@ -400,9 +400,8 @@ void _tests(Backend backend) {
 
     final result = (await send(intent())).results.single;
 
-    expect(result.outcome, core.MutationOutcome.rejected);
-    expect(result.reasonCode, 'locked');
-    expect(await officials(), isEmpty);
+    expect(result.outcome, core.MutationOutcome.accepted);
+    expect(await officials(), hasLength(1));
   });
 
   Future<SyncExchangeOutput> sendVia(

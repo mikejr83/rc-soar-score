@@ -25,6 +25,7 @@ class ScoringController extends ChangeNotifier {
     required this.contestId,
     int? round,
     int? group,
+    @visibleForTesting this.batchLimit,
   }) : _wantedRound = round,
        _wantedGroup = group;
 
@@ -32,6 +33,9 @@ class ScoringController extends ChangeNotifier {
   final Id contestId;
   final int? _wantedRound;
   final int? _wantedGroup;
+
+  /// Makes Save all and Mark all send smaller batches than a request allows.
+  final int? batchLimit;
 
   ScoringPageData? data;
   Object? loadError;
@@ -247,10 +251,17 @@ class ScoringController extends ChangeNotifier {
     // A slot another reader applied while this read was out is newer.
     final kept = <Id>{};
     var next = _keepNewer(loaded, versions, kept);
-    // A save in flight answers with its own copy of the slot.
+    // A save in flight answers with its own copy of the slot. A lock set
+    // meanwhile is taken at once: rows still waiting to be sent honour it.
+    final read = {
+      for (final slot in next.scores.slots)
+        slot.placeholder.assignmentId: slot.placeholder,
+    };
     for (final row in before.values) {
       final slot = row.slot;
-      if (saveOf(row.id).isBusy && slot != null) next = next.withSlot(slot);
+      if (saveOf(row.id).isBusy && slot != null) {
+        next = next.withSlot(_withLockOf(slot, read[row.id]));
+      }
     }
     data = next;
     _clampGroup();
@@ -290,6 +301,31 @@ class ScoringController extends ChangeNotifier {
     _syncReads++;
     await _loadResults();
     notifyListeners();
+  }
+
+  /// [slot] with the score lock of [read], the same slot as just read.
+  static ScoreSlot _withLockOf(ScoreSlot slot, ScorePlaceholder? read) {
+    final held = slot.placeholder;
+    if (read == null || read.lockedAt == held.lockedAt) return slot;
+    return ScoreSlot(
+      placeholder: ScorePlaceholder(
+        id: held.id,
+        contestId: held.contestId,
+        contestParticipationId: held.contestParticipationId,
+        assignmentId: held.assignmentId,
+        state: held.state,
+        scoreRevision: held.scoreRevision,
+        currentAttemptId: held.currentAttemptId,
+        lockedBy: read.lockedBy,
+        lockedAt: read.lockedAt,
+        reviewClosedScoreRevision: held.reviewClosedScoreRevision,
+        revision: held.revision,
+      ),
+      officialScore: slot.officialScore,
+      pendingAttempt: slot.pendingAttempt,
+      pendingPromotion: slot.pendingPromotion,
+      officialAttemptAuthority: slot.officialAttemptAuthority,
+    );
   }
 
   /// How many sync refreshes have been applied; a mark that was out while one
@@ -580,6 +616,9 @@ class ScoringController extends ChangeNotifier {
   Future<bool> save(ScoringRow row, {String? reason}) async {
     final draft = draftOf(row);
     if (saveOf(row.id).isBusy || draft.problems.isNotEmpty) return false;
+    // The server takes a director's change through score, group and round
+    // locks, so the app has to hold it back.
+    if (_refuseLocked(row)) return false;
     if (draft.needsZeroConfirmation && !draft.zeroConfirmed) return false;
     _saves[row.id] = RowSave.saving;
     notifyListeners();
@@ -646,6 +685,23 @@ class ScoringController extends ChangeNotifier {
     return false;
   }
 
+  /// Whether the score of [row] is locked as last read. A caller can hold a
+  /// row from before a refresh, and locking leaves the score revision as it
+  /// was, so nothing else would refuse its change.
+  bool _isLockedNow(ScoringRow row) => (_rowOf(row.id) ?? row).isLocked;
+
+  /// Marks [row] refused and returns true when entry is closed for it: a
+  /// lock that arrived after the director typed.
+  bool _refuseLocked(ScoringRow row) {
+    if (block == null && !_isLockedNow(row)) return false;
+    _saves[row.id] = RowSave(
+      RowSaveKind.refused,
+      message: block?.message ?? 'This score is locked.',
+    );
+    notifyListeners();
+    return true;
+  }
+
   /// Dirty rows that [saveAll] would save as a zero the director has not
   /// confirmed yet (a motor restart, out of bounds or no altitude).
   List<ScoringRow> unconfirmedZeroRows({bool editedOnly = false}) => [
@@ -685,6 +741,7 @@ class ScoringController extends ChangeNotifier {
     }
     for (final row in saveCandidates(editedOnly: editedOnly)) {
       if (isPenaltyRemoval(row) && removalReason(row.id) == null) continue;
+      if (_refuseLocked(row)) continue;
       final draft = draftOf(row);
       if (draft.needsZeroConfirmation) draft.confirmZero();
       batch.add(row);
@@ -692,16 +749,14 @@ class ScoringController extends ChangeNotifier {
     if (batch.isEmpty) return 0;
     if (batch.length == 1) return await save(batch.single) ? 1 : 0;
     var saved = 0;
-    for (
-      var from = 0;
-      from < batch.length;
-      from += EnterScoresRequest.maxEntries
-    ) {
-      final chunk = batch.sublist(
-        from,
-        min(from + EnterScoresRequest.maxEntries, batch.length),
-      );
-      saved += await _saveBatch(chunk);
+    final size = batchLimit ?? EnterScoresRequest.maxEntries;
+    for (var from = 0; from < batch.length; from += size) {
+      // A lock can be read while an earlier batch is out.
+      final chunk = [
+        for (final row in batch.sublist(from, min(from + size, batch.length)))
+          if (!_refuseLocked(row)) row,
+      ];
+      if (chunk.isNotEmpty) saved += await _saveBatch(chunk);
     }
     if (saved > 0) {
       await _loadResults();
@@ -928,7 +983,7 @@ class ScoringController extends ChangeNotifier {
     }
     if (row.retired) return MarkOfficialSkip.retired;
     if (row.isAdoptionPending) return MarkOfficialSkip.waitingToSync;
-    if (block != null || row.isLocked) return MarkOfficialSkip.closed;
+    if (block != null || _isLockedNow(row)) return MarkOfficialSkip.closed;
     if (_promotionBlocked(row)) {
       return MarkOfficialSkip.busy;
     }
@@ -1053,7 +1108,7 @@ class ScoringController extends ChangeNotifier {
     // historical score stays visible.
     if (row.retired) return MarkOfficialSkip.retired;
     if (row.isAdoptionPending) return MarkOfficialSkip.waitingToSync;
-    if (block != null || row.isLocked) return MarkOfficialSkip.closed;
+    if (block != null || _isLockedNow(row)) return MarkOfficialSkip.closed;
     if (_promotionBlocked(row)) {
       return MarkOfficialSkip.busy;
     }
@@ -1254,18 +1309,28 @@ class ScoringController extends ChangeNotifier {
     var retry = 0;
     final moved = <ScoringRow>[];
     final waiting = <ScoringRow>[];
+    final closed = <ScoringRow>[];
     // Rows counted as retry (true) or refused (false) until a sync that ran
     // during the request shows another device decided them.
     final failedRows = <ScoringRow, bool>{};
-    for (
-      var from = 0;
-      from < batch.length;
-      from += PromoteGroupRequest.maxItems
-    ) {
-      final chunk = batch.sublist(
-        from,
-        min(from + PromoteGroupRequest.maxItems, batch.length),
-      );
+    final size = batchLimit ?? PromoteGroupRequest.maxItems;
+    for (var from = 0; from < batch.length; from += size) {
+      // A lock can be read while an earlier batch is out.
+      final chunk = <ScoringRow>[];
+      for (final row in batch.sublist(from, min(from + size, batch.length))) {
+        if (block == null && !_isLockedNow(row)) {
+          chunk.add(row);
+        } else {
+          _saves.remove(row.id);
+          closed.add(row);
+          skipped.update(
+            MarkOfficialSkip.closed,
+            (n) => n + 1,
+            ifAbsent: () => 1,
+          );
+        }
+      }
+      if (chunk.isEmpty) continue;
       try {
         final ticket = _beginWrite();
         final answer = await _tracked(
@@ -1364,11 +1429,15 @@ class ScoringController extends ChangeNotifier {
       // each is read again none of them may be promoted on what it shows, so
       // all are marked before the first read is awaited.
       _markUnread([
-        for (final row in [...moved, ...waiting, ...failedRows.keys]) row.id,
+        for (final row in [...moved, ...waiting, ...closed, ...failedRows.keys])
+          row.id,
       ]);
     }
     if (moved.isNotEmpty) {
       changed -= _settleChanged(moved, await _refreshSlots(moved));
+    }
+    if (closed.isNotEmpty && _syncReads != readsBefore) {
+      await _refreshSlots(closed);
     }
     if (waiting.isNotEmpty && _syncReads != readsBefore) {
       await _reconcile(waiting);

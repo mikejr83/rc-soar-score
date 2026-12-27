@@ -294,44 +294,40 @@ void _tests(SliceBackend backend) {
       });
     }
 
-    test(
-      'a locked round refuses a fresh confirmation, writing nothing',
-      () async {
-        await acceptRound();
-        final held = await placeholderOf(1, 1);
-        final assignment = (await repository.matrixAssignmentRepository
-            .findById(core.Id.parse(assignmentOf(1, 1)['id']! as String)))!;
-        final round = (await repository.roundRepository.findById(
-          assignment.scheduledRoundId,
-        ))!;
-        await repository.roundRepository.save(
-          core.Round(
-            id: round.id,
-            contestId: round.contestId,
-            matrixRevisionId: round.matrixRevisionId,
-            ordinal: round.ordinal,
-            groupCount: round.groupCount,
-            status: core.RoundStatus.locked,
-            revision: round.revision,
-          ),
-          metadata: core.MutationMetadata(
-            clientMutationId: 'lock-round',
-            authority: core.Authority.director,
-            clientTime: DateTime.utc(2026, 10, 17, 16),
-            actorId: api.director,
-          ),
-        );
-        final events = await auditCount();
+    test('a locked round still takes the director\'s confirmation', () async {
+      await acceptRound();
+      final held = await placeholderOf(1, 1);
+      final assignment = (await repository.matrixAssignmentRepository.findById(
+        core.Id.parse(assignmentOf(1, 1)['id']! as String),
+      ))!;
+      final round = (await repository.roundRepository.findById(
+        assignment.scheduledRoundId,
+      ))!;
+      await repository.roundRepository.save(
+        core.Round(
+          id: round.id,
+          contestId: round.contestId,
+          matrixRevisionId: round.matrixRevisionId,
+          ordinal: round.ordinal,
+          groupCount: round.groupCount,
+          status: core.RoundStatus.locked,
+          revision: round.revision,
+        ),
+        metadata: core.MutationMetadata(
+          clientMutationId: 'lock-round',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 17, 16),
+          actorId: api.director,
+        ),
+      );
+      final response = await confirmRaw(1, 1, 1);
 
-        final response = await confirmRaw(1, 1, 1);
-
-        expect(response.status, 409, reason: '${response.body}');
-        expect((response.body['error']! as Map)['code'], 'round_locked');
-        expect((await placeholderOf(1, 1)).reviewClosedScoreRevision, isNull);
-        expect((await placeholderOf(1, 1)).revision, held.revision);
-        expect(await auditCount(), events);
-      },
-    );
+      expect(response.status, 201, reason: '${response.body}');
+      expect(
+        (await placeholderOf(1, 1)).reviewClosedScoreRevision,
+        held.scoreRevision,
+      );
+    });
 
     test('another revision is stale and stores nothing', () async {
       await acceptRound();
@@ -340,35 +336,39 @@ void _tests(SliceBackend backend) {
       expect((await placeholderOf(1, 1)).reviewClosedScoreRevision, isNull);
     });
 
-    test('a locked score is only replayed, nothing is written', () async {
-      await acceptRound();
-      final held = await placeholderOf(1, 1);
-      await repository.scorePlaceholderRepository.save(
-        core.ScorePlaceholder(
-          id: held.id,
-          contestId: held.contestId,
-          contestParticipationId: held.contestParticipationId,
-          assignmentId: held.assignmentId,
-          state: held.state,
-          scoreRevision: held.scoreRevision,
-          currentAttemptId: held.currentAttemptId,
-          lockedBy: api.director,
-          lockedAt: DateTime.utc(2026, 10, 17, 16),
-          revision: held.revision,
-        ),
-        metadata: core.MutationMetadata(
-          clientMutationId: 'lock-1',
-          authority: core.Authority.director,
-          clientTime: DateTime.utc(2026, 10, 17, 16),
-          actorId: api.director,
-        ),
-      );
-      final response = await confirmRaw(1, 1, 1);
-      // Locking already closes review; the repeat reads state only.
-      expect(response.status, 200, reason: '${response.body}');
-      expect(response.body['replayed'], isTrue);
-      expect((await placeholderOf(1, 1)).reviewClosedScoreRevision, isNull);
-    });
+    test(
+      'a locked score still takes the confirmation and stays locked',
+      () async {
+        await acceptRound();
+        final held = await placeholderOf(1, 1);
+        await repository.scorePlaceholderRepository.save(
+          core.ScorePlaceholder(
+            id: held.id,
+            contestId: held.contestId,
+            contestParticipationId: held.contestParticipationId,
+            assignmentId: held.assignmentId,
+            state: held.state,
+            scoreRevision: held.scoreRevision,
+            currentAttemptId: held.currentAttemptId,
+            lockedBy: api.director,
+            lockedAt: DateTime.utc(2026, 10, 17, 16),
+            revision: held.revision,
+          ),
+          metadata: core.MutationMetadata(
+            clientMutationId: 'lock-1',
+            authority: core.Authority.director,
+            clientTime: DateTime.utc(2026, 10, 17, 16),
+            actorId: api.director,
+          ),
+        );
+        final response = await confirmRaw(1, 1, 1);
+        expect(response.status, 201, reason: '${response.body}');
+        expect(response.body['replayed'], isFalse);
+        final stored = await placeholderOf(1, 1);
+        expect(stored.reviewClosedScoreRevision, held.scoreRevision);
+        expect(stored.isLocked, isTrue);
+      },
+    );
 
     test('an open review is superseded and the confirmation audited', () async {
       await acceptRound();

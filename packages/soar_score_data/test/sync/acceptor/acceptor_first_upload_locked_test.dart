@@ -20,6 +20,7 @@ void _tests(Backend backend) {
   Future<void> prepare(
     core.AdminLock lock, {
     DateTime Function()? clock,
+    bool lockRound = false,
   }) async {
     harness = await AcceptorHarness.open(
       backend,
@@ -53,6 +54,28 @@ void _tests(Backend backend) {
       actorId: harness.account,
       metadata: metadata,
     );
+    if (lockRound) {
+      final rounds = harness.clientRepository.roundRepository;
+      final round = (await rounds.findById(first.id))!;
+      // Dated before the entry, so it goes up first, as a restore writes it.
+      await rounds.save(
+        core.Round(
+          id: round.id,
+          contestId: round.contestId,
+          matrixRevisionId: round.matrixRevisionId,
+          ordinal: round.ordinal,
+          groupCount: round.groupCount,
+          status: core.RoundStatus.locked,
+          revision: round.revision,
+        ),
+        metadata: core.MutationMetadata(
+          clientMutationId: 'lock-round-1',
+          authority: core.Authority.director,
+          clientTime: DateTime.utc(2026, 10, 13),
+          actorId: harness.account,
+        ),
+      );
+    }
     final contest = (await harness.clientRepository.contestRepository.findById(
       contestId,
     ))!;
@@ -87,6 +110,14 @@ void _tests(Backend backend) {
         .read(contestId);
     expect(results.isStale, isFalse);
     expect(results.standings, isNotEmpty);
+  });
+
+  test('scores of a round that arrives locked are stored', () async {
+    await prepare(core.AdminLock.locked, lockRound: true);
+    await harness.uploadAll(contestId);
+
+    expect(await harness.server.count('score_attempts'), 1);
+    expect(await harness.server.count('official_scores'), 1);
   });
 
   test('a later exchange is still refused for a locked contest', () async {

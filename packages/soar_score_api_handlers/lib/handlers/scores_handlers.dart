@@ -38,9 +38,8 @@ final _logger = Logger('Scores');
 ///   (201, or 200 with `replayed: true` for an exact repeat). No components
 ///   are taken from the request. A source or revision that is no longer
 ///   current, or a newer official score, is 409 `stale_revision`; a locked
-///   contest, round, group or score is 409 (`contest_locked`,
-///   `score_locked`) as in an entry; another request while the slot has a
-///   queued intent is 409 `promotion_pending`. Open reviews of the slot are
+///   contest is 409 `contest_locked` as in an entry; another request while
+///   the slot has a queued intent is 409 `promotion_pending`. Open reviews of the slot are
 ///   superseded. The recalculation and public update then follow as for an
 ///   entry. Naming a submission the contest already accepted automatically
 ///   (selection origin `Automatic`, review not yet closed) is the director's
@@ -82,15 +81,18 @@ final _logger = Logger('Scores');
 ///   the target's `target_id` and `revision`; with `dry_run` nothing is
 ///   stored. A committed unlock (a repeat too) then runs the automatic
 ///   acceptance, recalculation and, when a held-back score was accepted, the
-///   public update, so a held-back submission is accepted when due. A lock on a level blocks every score
-///   below it; asking for the state a target already has changes nothing.
+///   public update, so a held-back submission is accepted when due. A lock on
+///   a level blocks participant entry and automatic acceptance for every
+///   score below it, not the director's own routes (the contest app's screens
+///   hold those back); asking for the state a target already has changes
+///   nothing.
 ///   409 `contest_locked` while the contest's administration lock is on,
 ///   `round_not_current`, `assignment_superseded`, `stale_revision`,
 ///   `lock_coverage_changed` (the group or round now reaches other score
 ///   slots than the `expected_coverage` the caller confirmed). An
 ///   entry (`POST .../scores`) with `correct_locked` and a reason goes
-///   through a locked score, group or round or a completed contest, adds a
-///   revision, audits it and leaves the locks in place;
+///   through a completed contest, adds a revision and audits it; on a locked
+///   score, group or round it is recorded as a correction of a locked score;
 /// - `GET /contests/{id}/assignments/{assignmentId}/scores/history` is every
 ///   submission to a slot, oldest first: the official revisions with their
 ///   reasons, and the attempts that never became official.
