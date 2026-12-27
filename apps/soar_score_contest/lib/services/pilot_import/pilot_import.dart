@@ -74,6 +74,26 @@ abstract interface class PilotImportLinkStore {
   Future<bool> linksManagedElsewhere();
 }
 
+/// What the wizard shows about a chosen file.
+class GliderScoreFileFacts {
+  const GliderScoreFileFacts({required this.bytes, required this.folder});
+
+  final int bytes;
+
+  /// The folder that holds the file.
+  final String folder;
+}
+
+/// Optional capability of a store on the computer that holds the GliderScore
+/// file. Kept off the stores so that `dart:io` stays out of the web build.
+abstract interface class GliderScoreFileAccess {
+  /// Whether GliderScore databases can be read on this computer.
+  Future<bool> readerAvailable();
+
+  /// The size and folder of the file at [path], or `null` when it is gone.
+  Future<GliderScoreFileFacts?> factsOf(String path);
+}
+
 /// The system file dialog the import uses. A journey cannot drive it, so it
 /// swaps in a recorder.
 class GliderScoreFiles {
@@ -92,6 +112,27 @@ class GliderScoreFiles {
   static GliderScoreFiles current = const GliderScoreFiles(
     choose: _systemChoose,
   );
+
+  /// Whether a GliderScore file can be read here through [store]. A stand-in
+  /// [read] needs no reader, and a store that cannot tell is taken at its word.
+  Future<bool> readerAvailable(PilotImportStore store) async {
+    if (read != null || store is! GliderScoreFileAccess) return true;
+    return (store as GliderScoreFileAccess).readerAvailable();
+  }
+
+  /// The facts of the file at [path], or `null` when they are not known. They
+  /// are only shown, so a failure is not an error.
+  static Future<GliderScoreFileFacts?> factsOf(
+    PilotImportStore store,
+    String path,
+  ) async {
+    if (store is! GliderScoreFileAccess) return null;
+    try {
+      return await (store as GliderScoreFileAccess).factsOf(path);
+    } on Object {
+      return null;
+    }
+  }
 }
 
 Future<String?> _systemChoose() async {
@@ -244,6 +285,20 @@ class PilotImportController extends ChangeNotifier {
   String? _fileName;
   String? get fileName => _fileName;
 
+  GliderScoreFileFacts? _fileFacts;
+
+  /// The size and folder of the file, when the store knows them.
+  GliderScoreFileFacts? get fileFacts => _fileFacts;
+
+  DateTime? _readAt;
+
+  /// When the file was read, or `null` before that.
+  DateTime? get readAt => _readAt;
+
+  /// The read in progress: a read that is not this one any more was cancelled
+  /// or replaced, and its result is dropped.
+  int _reading = 0;
+
   GliderScoreImportResult? _result;
   PilotImportDraft? _csvDraft;
   PilotImportReview? _review;
@@ -251,6 +306,18 @@ class PilotImportController extends ChangeNotifier {
 
   List<PilotImportSelection> _selections = const [];
   List<PilotImportSelection> get selections => _selections;
+
+  /// The pilots the director answered for, so their answers can be kept when
+  /// the same file is reviewed again and are worth asking about on leaving.
+  final Set<int> _answered = {};
+
+  /// Whether the director changed what happens to any pilot.
+  bool get answersChanged => _answered.isNotEmpty;
+
+  List<PilotImportSelection> _applied = const [];
+
+  /// The choices the last [apply] saved, with the pilots it left out skipped.
+  List<PilotImportSelection> get applied => _applied;
 
   PilotImportOutcome? _outcome;
   PilotImportOutcome? get outcome => _outcome;
@@ -317,8 +384,16 @@ class PilotImportController extends ChangeNotifier {
       return false;
     }
     _fileName = path.split(RegExp(r'[\\/]')).last;
+    _fileFacts = await GliderScoreFiles.factsOf(store, path);
     await _read(path);
     return true;
+  }
+
+  /// Drops the read in progress. A result that arrives later is ignored.
+  void cancelReading() {
+    if (_step != PilotImportStep.reading) return;
+    _reading++;
+    _set(PilotImportStep.idle);
   }
 
   Future<bool> _chooseAndReadCsv() async {
@@ -336,32 +411,41 @@ class PilotImportController extends ChangeNotifier {
   }
 
   Future<void> _read(String path) async {
+    final reading = ++_reading;
+    _result = null;
+    _review = null;
+    _answered.clear();
     _set(PilotImportStep.reading);
     try {
-      _result = await readFile!(path);
-      await _prepare();
+      final result = await readFile!(path);
+      if (reading != _reading) return;
+      _result = result;
+      _readAt = DateTime.now();
+      await _prepare(reading: reading);
     } on Object catch (e) {
-      _fail(e);
+      if (reading == _reading) _fail(e);
     }
   }
 
   /// Reviews the pilots of a [result] already read, as if [fileName] had been
-  /// chosen. The competition import reads the file once for both.
+  /// chosen. The competition import reads the file once for both. The answers
+  /// given for the same result are kept where they still make sense.
   Future<void> loadResult(
     GliderScoreImportResult result, {
     String? fileName,
   }) async {
+    final same = identical(_result, result);
     _result = result;
     _fileName = fileName ?? result.sourceDbFile;
     _set(PilotImportStep.reading);
     try {
-      await _prepare();
+      await _prepare(keepAnswers: same);
     } on Object catch (e) {
       _fail(e);
     }
   }
 
-  Future<void> _prepare() async {
+  Future<void> _prepare({bool keepAnswers = false, int? reading}) async {
     final csv = source == PilotImportSource.csv;
     final draft = csv ? _csvDraft! : _mapper.map(_result!);
     final existing = await store.existing();
@@ -384,6 +468,16 @@ class PilotImportController extends ChangeNotifier {
       links: links,
       pilotsUnderReview: held,
     );
+    // Cancelled while the participants were read.
+    if (reading != null && reading != _reading) return;
+    final earlier = keepAnswers
+        ? {
+            for (final s in _selections)
+              if (_answered.contains(s.match.draft.sourcePilotNo))
+                s.match.draft.sourcePilotNo!: s,
+          }
+        : const <int, PilotImportSelection>{};
+    if (!keepAnswers) _answered.clear();
     _review = PilotImportReview(
       draft: draft,
       matches: matches,
@@ -401,6 +495,26 @@ class PilotImportController extends ChangeNotifier {
               )
             : PilotImportSelection.defaultFor(match),
     ];
+    for (var i = 0; i < _selections.length; i++) {
+      final match = _selections[i].match;
+      final answer = earlier[match.draft.sourcePilotNo];
+      if (answer == null || match.linkReview) continue;
+      final target = answer.targetProfileId;
+      final stands =
+          answer.choice != PilotImportChoice.update ||
+          match.candidateIds.contains(target) ||
+          (match.remembered && existing.any((p) => p.id == target));
+      if (!stands) {
+        _answered.remove(match.draft.sourcePilotNo);
+        continue;
+      }
+      _selections[i] = PilotImportSelection(
+        match: match,
+        choice: answer.choice,
+        targetProfileId: target,
+        newProfileId: answer.newProfileId,
+      );
+    }
     _set(PilotImportStep.review);
   }
 
@@ -427,6 +541,8 @@ class PilotImportController extends ChangeNotifier {
     final old = _selections[index];
     // A pilot whose link is under review stays out until it is decided.
     if (old.match.linkReview) return;
+    final number = old.match.draft.sourcePilotNo;
+    if (number != null) _answered.add(number);
     _selections = [..._selections]
       ..[index] = PilotImportSelection(
         match: old.match,
@@ -444,9 +560,14 @@ class PilotImportController extends ChangeNotifier {
 
   /// How many pilots will be added, updated (with something to change) and
   /// left out if the import is applied now.
-  ({int added, int updated, int unchanged, int skipped}) get plan {
+  ({int added, int updated, int unchanged, int skipped}) get plan => planFor();
+
+  /// The [plan] when only the pilots [include] accepts are saved.
+  ({int added, int updated, int unchanged, int skipped}) planFor({
+    bool Function(PilotImportSelection selection)? include,
+  }) {
     var added = 0, updated = 0, unchanged = 0, skipped = 0;
-    for (final s in _selections) {
+    for (final s in _only(include)) {
       switch (s.choice) {
         case PilotImportChoice.add:
           added++;
@@ -468,8 +589,48 @@ class PilotImportController extends ChangeNotifier {
     );
   }
 
-  /// Saves the review's choices.
-  Future<void> apply() async {
+  /// Whether saving would change anything: a participant, or what is
+  /// remembered about a GliderScore pilot. With [include], only for the
+  /// pilots it accepts.
+  bool savesAnything({
+    bool Function(PilotImportSelection selection)? include,
+  }) => _only(include).any((s) {
+    final match = s.match;
+    return switch (s.choice) {
+      PilotImportChoice.skip => false,
+      PilotImportChoice.add => true,
+      // A corrected link or approved source details change no participant,
+      // but are asked for again when they are not saved.
+      PilotImportChoice.update =>
+        !match.isUnchanged ||
+            match.remembered &&
+                (match.sourceChanged ||
+                    s.targetProfileId != null &&
+                        !match.candidateIds.contains(s.targetProfileId)),
+    };
+  });
+
+  /// The review's choices, with every pilot [include] refuses skipped.
+  List<PilotImportSelection> _only(
+    bool Function(PilotImportSelection selection)? include,
+  ) => include == null
+      ? _selections
+      : [
+          for (final s in _selections)
+            include(s)
+                ? s
+                : PilotImportSelection(
+                    match: s.match,
+                    choice: PilotImportChoice.skip,
+                    newProfileId: s.newProfileId,
+                  ),
+        ];
+
+  /// Saves the review's choices. With [include], the pilots it refuses are
+  /// left as they are.
+  Future<void> apply({
+    bool Function(PilotImportSelection selection)? include,
+  }) async {
     _set(PilotImportStep.applying);
     try {
       // Management can change while the review is open: check it again
@@ -483,8 +644,9 @@ class PilotImportController extends ChangeNotifier {
         _managedElsewhere = true;
         throw const PilotImportLinksManagedElsewhere();
       }
+      _applied = _only(include);
       _outcome = await store.apply(
-        _selections,
+        _applied,
         reviewedRevisions: {
           for (final p in _review!.existing) p.id: p.revision,
         },

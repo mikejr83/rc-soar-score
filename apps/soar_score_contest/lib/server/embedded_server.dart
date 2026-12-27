@@ -336,7 +336,7 @@ class EmbeddedServer {
         database: _database,
         guard: inspectionOwners,
       ),
-      gliderScoreImport: GliderScoreImportProcessRunner(),
+      gliderScoreImport: _gliderScoreImport,
       drawRunner: drawRunner,
       promotionIntents: promotionIntents,
     );
@@ -353,6 +353,14 @@ class EmbeddedServer {
         .addHandler(handler);
     _server = await shelf_io.serve(guarded, InternetAddress.loopbackIPv4, 0);
   }
+
+  final core.GliderScoreImportRunner _gliderScoreImport =
+      GliderScoreImportProcessRunner();
+
+  /// Whether this installation can read a GliderScore database: its reader is
+  /// a helper program that comes with the app.
+  Future<core.ImportAvailability> gliderScoreReader() =>
+      _gliderScoreImport.availability();
 
   final _inFlight = InFlightRequests();
 

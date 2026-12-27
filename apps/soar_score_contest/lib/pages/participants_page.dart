@@ -96,8 +96,8 @@ class _ParticipantsPageState extends State<ParticipantsPage> {
     });
   }
 
-  Future<void> _importPilots(PilotImportSource source) async {
-    final changed = await importPilots(context, source: source);
+  Future<void> _importCsv() async {
+    final changed = await importPilotsFromCsv(context);
     if (changed && mounted) {
       _reload();
     }
@@ -114,14 +114,14 @@ class _ParticipantsPageState extends State<ParticipantsPage> {
       if (_importSources.contains(PilotImportSource.gliderScore))
         TextButton.icon(
           key: const ValueKey('import-pilots'),
-          onPressed: () => _importPilots(PilotImportSource.gliderScore),
-          icon: const Icon(Icons.file_upload_outlined, size: 18),
+          onPressed: () => context.go(pilotImportPath),
+          icon: const Icon(Icons.file_open_outlined, size: 18),
           label: Text(l10n.pilotImportButton),
         ),
       if (_importSources.contains(PilotImportSource.csv))
         TextButton.icon(
           key: const ValueKey('import-pilots-csv'),
-          onPressed: () => _importPilots(PilotImportSource.csv),
+          onPressed: _importCsv,
           icon: const Icon(Icons.table_chart_outlined, size: 18),
           label: Text(l10n.pilotImportCsvButton),
         ),

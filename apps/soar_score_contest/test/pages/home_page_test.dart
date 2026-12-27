@@ -273,6 +273,41 @@ void main() {
     expect(find.byKey(const ValueKey('empty-create-contest')), findsOneWidget);
   });
 
+  group('the GliderScore import', () {
+    tearDown(() => CompetitionImportStore.current = null);
+    final button = find.byKey(const ValueKey('import-competitions'));
+
+    testWidgets('is offered with contests, and explained without', (
+      tester,
+    ) async {
+      CompetitionImportStore.current = FakeCompetitionImportStore(const []);
+      for (final contests in [
+        [_contest('Front Range ALES Open').toJson()],
+        <Object>[],
+      ]) {
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpWidget(
+          _app(_client((_) async => _json({'contests': contests}))),
+        );
+        await tester.pumpAndSettle();
+        expect(button, findsOneWidget);
+        expect(
+          find.text(l10n.importWizardEmptyHint),
+          contests.isEmpty ? findsOneWidget : findsNothing,
+        );
+      }
+    });
+
+    testWidgets('is not offered by a build that cannot import', (tester) async {
+      await tester.pumpWidget(
+        _app(_client((_) async => _json({'contests': <Object>[]}))),
+      );
+      await tester.pumpAndSettle();
+      expect(button, findsNothing);
+      expect(find.text(l10n.importWizardEmptyHint), findsNothing);
+    });
+  });
+
   group('the imported chip', () {
     late FakeCompetitionImportStore store;
     setUp(() {

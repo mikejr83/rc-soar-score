@@ -18,6 +18,7 @@ class ContestList extends StatefulWidget {
     required this.highlight,
     required this.onSelect,
     this.onOpen,
+    this.actions = const [],
     super.key,
   });
 
@@ -29,6 +30,9 @@ class ContestList extends StatefulWidget {
   /// Opens a contest: a double-click or Enter on its row. Rows only select
   /// when this is null.
   final ValueChanged<Contest>? onOpen;
+
+  /// Buttons at the end of the heading, such as the imports of this build.
+  final List<Widget> actions;
 
   @override
   State<ContestList> createState() => _ContestListState();
@@ -90,21 +94,36 @@ class _ContestListState extends State<ContestList> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(24, 20, 24, 12),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
+          // The buttons go under the heading where they do not fit beside it.
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 12,
+            runSpacing: 8,
             children: [
-              Text(l10n.contestListHeading, style: theme.textTheme.titleLarge),
-              const SizedBox(width: 12),
-              Flexible(
-                child: Text(
-                  l10n.contestListCount(widget.contests.length),
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Text(
+                    l10n.contestListHeading,
+                    style: theme.textTheme.titleLarge,
                   ),
-                ),
+                  const SizedBox(width: 12),
+                  Flexible(
+                    child: Text(
+                      l10n.contestListCount(widget.contests.length),
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                ],
               ),
+              if (widget.actions.isNotEmpty)
+                Wrap(spacing: 8, runSpacing: 8, children: widget.actions),
             ],
           ),
         ),

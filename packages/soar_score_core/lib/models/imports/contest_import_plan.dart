@@ -393,7 +393,7 @@ class CompetitionRestoreFailed extends RestoreImportResult {
   final String code;
   final String? detail;
 
-  /// The first flights that differ (round, group, pilot number).
+  /// Every flight that differs (round, group, pilot number).
   final List<RestoreMismatch> mismatches;
 
   /// How many flights differ in all.

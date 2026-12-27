@@ -118,16 +118,6 @@
       "it": "Impossibile aprire il link."
     }
   },
-  "pilotImportCsvMaybeHint": "Link adds missing details from the file to the participant you pick. Names and registration numbers are never overwritten.",
-  "@pilotImportCsvMaybeHint": {
-    "description": "Explains the Link choice for pilots who might already be participants, in a CSV import.",
-    "x-translations": {
-      "de": "Verknüpfen ergänzt fehlende Angaben aus der Datei beim gewählten Teilnehmer. Namen und Registrierungsnummern werden nie überschrieben.",
-      "es": "Vincular añade al participante elegido los datos que faltan del archivo. Los nombres y los números de registro nunca se sobrescriben.",
-      "fr": "Lier ajoute au participant choisi les informations manquantes du fichier. Les noms et les numéros d’enregistrement ne sont jamais écrasés.",
-      "it": "Collega aggiunge al partecipante scelto i dettagli mancanti del file. Nomi e numeri di registrazione non vengono mai sovrascritti."
-    }
-  },
   "pilotImportCsvDuplicateOfRow": "Looks like the pilot in row {row}.",
   "@pilotImportCsvDuplicateOfRow": {
     "description": "Marks a CSV pilot who looks like another pilot earlier in the same file.",

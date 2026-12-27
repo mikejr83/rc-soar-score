@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soar_score_contest/services/pilot_import/pilot_import.dart';
 import 'package:soar_score_core/soar_score_core.dart';
@@ -293,6 +295,50 @@ void main() {
     expect(c.outcome!.updated, hasLength(1));
     expect(c.outcome!.skipped, 1);
     expect(store.applied, hasLength(1));
+  });
+
+  test('a pilot the filter refuses is saved as skipped', () async {
+    final c = controller();
+    await c.chooseAndRead();
+    bool onlyNina(PilotImportSelection s) => s.match.draft.sourcePilotNo == 1;
+    expect(c.planFor(include: onlyNina), (
+      added: 1,
+      updated: 0,
+      unchanged: 0,
+      skipped: 2,
+    ));
+    await c.apply(include: onlyNina);
+    expect(c.outcome!.updated, isEmpty);
+    expect(c.applied.map((s) => s.choice), [
+      PilotImportChoice.add,
+      PilotImportChoice.skip,
+      PilotImportChoice.skip,
+    ]);
+    // The answers themselves stay.
+    expect(c.selections[1].choice, PilotImportChoice.update);
+  });
+
+  test('cancelling the read drops its result', () async {
+    final release = Completer<GliderScoreImportResult>();
+    final c = controller(read: (_) => release.future);
+    final reading = c.chooseAndRead();
+    await Future<void>.delayed(Duration.zero);
+    expect(c.step, PilotImportStep.reading);
+    c.cancelReading();
+    release.complete(pilotsSnapshot(rows));
+    await reading;
+    expect(c.step, PilotImportStep.idle);
+    expect(c.review, isNull);
+  });
+
+  test('only an answer of the director counts as changed', () async {
+    final c = controller();
+    await c.chooseAndRead();
+    expect(c.answersChanged, isFalse);
+    c.choose(2, PilotImportChoice.add);
+    expect(c.answersChanged, isTrue);
+    await c.reviewAgain();
+    expect(c.answersChanged, isFalse);
   });
 
   test('a read failure is reported', () async {

@@ -16,6 +16,7 @@ import 'app_mode_provider.dart';
 import 'auth/auth_session.dart';
 import 'auth/auth_session_inherited.dart';
 import 'auth/identity_provider_check.dart';
+import 'pages/competition_import_page.dart';
 import 'pages/contest/configuration_page.dart';
 import 'pages/contest/activity_page.dart';
 import 'pages/contest/publication_page.dart';
@@ -26,9 +27,12 @@ import 'pages/landings_page.dart';
 import 'pages/landing_page.dart';
 import 'pages/contest/matrix_page.dart';
 import 'services/matrix/matrix_rounds_plan.dart';
+import 'services/competition_import/competition_import.dart';
+import 'services/pilot_import/pilot_import.dart';
 import 'pages/new_contest_wizard_page.dart';
 import 'pages/participant_editor_page.dart';
 import 'pages/participants_page.dart';
+import 'pages/pilot_import_page.dart';
 import 'pages/roles_page.dart';
 import 'services/reports/report_kind.dart';
 import 'services/reports/viewer/report_view_params.dart';
@@ -52,6 +56,9 @@ const String contestsPath = '$landingPath/contests';
 /// The New Contest wizard. It sits below [contestsPath] but creates a
 /// contest rather than belonging to one, so it stays in the system scope.
 const String newContestPath = '$contestsPath/new';
+
+/// The wizard that imports GliderScore competitions as contests.
+const String competitionImportPath = '$contestsPath/import';
 
 /// The director's participant list (system scope).
 const String participantsPath = '$landingPath/participants';
@@ -82,6 +89,9 @@ const String newLandingPath = '$landingsPath/new';
 
 /// The participant editor in create mode.
 const String newParticipantPath = '$participantsPath/new';
+
+/// The wizard that imports the pilots of a GliderScore file.
+const String pilotImportPath = '$participantsPath/import';
 
 /// The participant editor for the profile with [participantId].
 String participantPath(String participantId) =>
@@ -160,11 +170,13 @@ String contestMatrixPath(String contestId, {MatrixIntent? intent}) =>
     '${intent == null ? '' : '?action=${intent.query}'}';
 
 /// The selected contest's id when [path] is a contest-scoped route, else
-/// `null`. The New Contest wizard ([newContestPath]) is not a contest.
+/// `null`. The New Contest wizard ([newContestPath]) and the GliderScore
+/// import ([competitionImportPath]) are not contests.
 String? contestIdFor(String path) {
   if (!path.startsWith('$contestsPath/') ||
       path == newContestPath ||
-      path.startsWith('$newContestPath/')) {
+      path.startsWith('$newContestPath/') ||
+      path == competitionImportPath) {
     return null;
   }
   final segments = path
@@ -185,6 +197,7 @@ GoRouter buildAppRouter({
   // One editor is open at a time, so one guard serves both editor routes.
   final editorGuard = UnsavedChangesGuard();
   final wizardGuard = UnsavedChangesGuard();
+  final importGuard = UnsavedChangesGuard();
   final configurationGuard = UnsavedChangesGuard();
   final scoringGuard = UnsavedChangesGuard();
   final reFlightGuard = UnsavedChangesGuard();
@@ -306,6 +319,33 @@ GoRouter buildAppRouter({
             builder: (context, state) =>
                 ParticipantEditorPage(guard: editorGuard),
             onExit: (context, state) => editorGuard.confirmLeave(),
+          ),
+          // A build without a GliderScore reader (the web) has no import.
+          _shellRoute(
+            path: pilotImportPath,
+            name: 'pilotImport',
+            redirect: (context, state) =>
+                _gliderScorePilots == null ? participantsPath : null,
+            builder: (context, state) => switch (_gliderScorePilots) {
+              null => const SizedBox.shrink(),
+              final store => PilotImportPage(store: store, guard: importGuard),
+            },
+            onExit: (context, state) => importGuard.confirmLeave(),
+          ),
+          _shellRoute(
+            path: competitionImportPath,
+            name: 'competitionImport',
+            redirect: (context, state) =>
+                CompetitionImportStore.current == null ? homePath : null,
+            builder: (context, state) =>
+                switch (CompetitionImportStore.current) {
+                  null => const SizedBox.shrink(),
+                  final store => CompetitionImportPage(
+                    store: store,
+                    guard: importGuard,
+                  ),
+                },
+            onExit: (context, state) => importGuard.confirmLeave(),
           ),
           _shellRoute(
             path: '$participantsPath/:participantId',
@@ -436,12 +476,21 @@ GoRoute _shellRoute({
   required String name,
   required GoRouterWidgetBuilder builder,
   ExitCallback? onExit,
+  GoRouterRedirect? redirect,
 }) => GoRoute(
   path: path,
   name: name,
+  redirect: redirect,
   builder: (context, state) => PageSurface(child: builder(context, state)),
   onExit: onExit,
 );
+
+/// The pilot import store when this build reads GliderScore files.
+PilotImportStore? get _gliderScorePilots => switch (PilotImportStore.current) {
+  final store? when store.sources.contains(PilotImportSource.gliderScore) =>
+    store,
+  _ => null,
+};
 
 /// Navigation-guard seam (ticket 020).
 ///

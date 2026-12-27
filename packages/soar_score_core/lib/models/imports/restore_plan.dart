@@ -460,6 +460,16 @@ class RestorePlan {
 
   bool get hasScoredFlights => flights.isNotEmpty;
 
+  /// The GliderScore numbers of everyone the draw, a score or a re-flight
+  /// names. A restore needs a profile for each of them: without one the
+  /// contest would be half drawn, so it is refused.
+  Set<int> get neededPilots => {
+    for (final f in draw?.flights ?? const <FlightDraft>[]) f.sourcePilotNo,
+    for (final r in reflights)
+      for (final m in r.members) m.sourcePilotNo,
+    for (final f in flights) f.sourcePilotNo,
+  };
+
   /// The state the restore ends in for the director's checkbox.
   RestoreFinalState finalState({required bool completed}) {
     if (!hasScoredFlights) {

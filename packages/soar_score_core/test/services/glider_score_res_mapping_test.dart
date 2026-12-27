@@ -474,6 +474,19 @@ void main() {
       });
     }
 
+    test('every flight that differs is listed, not only the first few', () {
+      final plan = _plan(9401);
+      final result = const GliderScoreRestoreComparison().check(
+        plan.flights,
+        profile: F3lProfile(),
+        overrides: plan.contest.config!.discipline,
+        // No landing table: every flight with a landing differs.
+        landingPoints: const {},
+      );
+      expect(result.mismatchCount, greaterThan(5));
+      expect(result.mismatches, hasLength(result.mismatchCount));
+    });
+
     test('the target above the working time is not imported', () {
       final plan = _plan(9403);
       expect(plan.isImportable, isFalse);

@@ -12,15 +12,21 @@ class WizardDotStepper extends StatelessWidget {
     super.key,
     required this.steps,
     required this.onSelect,
+    this.caption,
   });
 
   final List<WizardStepEntry> steps;
   final ValueChanged<int> onSelect;
 
+  /// Words under the markers, naming the current step.
+  final String? caption;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final scheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final caption = this.caption;
     return Semantics(
       container: true,
       label: l10n.wizardStepListLabel,
@@ -29,20 +35,38 @@ class WizardDotStepper extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
         ),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            for (final step in steps) ...[
-              _Dot(step: step, total: steps.length, onSelect: onSelect),
-              if (step.number < steps.length)
-                Expanded(
-                  child: Container(
-                    height: 2,
-                    constraints: const BoxConstraints(minWidth: 6),
-                    color: step.status == WizardStepStatus.complete
-                        ? scheme.primary
-                        : scheme.outlineVariant,
+            Row(
+              children: [
+                for (final step in steps) ...[
+                  _Dot(step: step, total: steps.length, onSelect: onSelect),
+                  if (step.number < steps.length)
+                    Expanded(
+                      child: Container(
+                        height: 2,
+                        constraints: const BoxConstraints(minWidth: 6),
+                        color: step.status == WizardStepStatus.complete
+                            ? scheme.primary
+                            : scheme.outlineVariant,
+                      ),
+                    ),
+                ],
+              ],
+            ),
+            if (caption != null) ...[
+              const SizedBox(height: 6),
+              // Each marker already says this.
+              ExcludeSemantics(
+                child: Text(
+                  caption,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
                   ),
                 ),
+              ),
             ],
           ],
         ),
@@ -63,11 +87,11 @@ class _Dot extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     final status = step.status;
-    final enabled = !status.locked && !status.isCurrent;
+    final enabled = !step.isLocked && !status.isCurrent;
     final label = step.semanticLabel(l10n, total);
     return Semantics(
       button: true,
-      enabled: !status.locked,
+      enabled: !step.isLocked,
       selected: status.isCurrent,
       label: label,
       excludeSemantics: true,

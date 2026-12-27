@@ -115,10 +115,14 @@ void main() {
     await choose(tester);
 
     // Erin matches by email, Sam by name only, the repeat Nina by row.
-    expect(find.text(l10n.pilotImportUpdateHeading(1)), findsOneWidget);
-    expect(find.text(l10n.pilotImportMaybeHeading(2)), findsOneWidget);
-    expect(find.text(l10n.pilotImportNewHeading(2)), findsOneWidget);
-    expect(find.text(l10n.pilotImportCsvMaybeHint), findsOneWidget);
+    Finder total(String text) => find.descendant(
+      of: find.byKey(const ValueKey('pilot-import-plan')),
+      matching: find.text(text),
+    );
+    expect(total(l10n.importWizardTotalUpdated(1)), findsOneWidget);
+    expect(find.text(l10n.importWizardMaybeHint), findsOneWidget);
+    expect(total(l10n.importWizardTotalNew(2)), findsOneWidget);
+    expect(find.byKey(const ValueKey('pilot-import-maybe')), findsOneWidget);
     expect(
       find.textContaining(l10n.pilotImportCsvDuplicateOfRow(2)),
       findsOneWidget,

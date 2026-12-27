@@ -1,7 +1,13 @@
 {
   "@@locale": "fr",
   "workspaceAttentionEmptyText": "Chaque manche terminée a tous ses scores, aucune demande de révision n'est en attente.",
+  "@workspaceAttentionEmptyText": {
+    "description": "Confirmation line of the needs-attention empty state when the sync status is not known or not clean."
+  },
   "workspaceAttentionEmptySynced": "Chaque manche terminée a tous ses scores, aucune demande de révision n'est en attente, et tout est synchronisé.",
+  "@workspaceAttentionEmptySynced": {
+    "description": "Confirmation line of the needs-attention empty state when the sync status is known and everything has synced."
+  },
   "appearanceHeading": "Apparence",
   "@appearanceHeading": {
     "description": "Heading of the Settings card that picks the light or dark look."
@@ -4233,10 +4239,6 @@
   "@pilotImportTitle": {
     "description": "Title of the pilot import dialog."
   },
-  "pilotImportChoosing": "Choisissez une base de données GliderScore (.mdb) pour lire les pilotes.",
-  "@pilotImportChoosing": {
-    "description": "Shown in the pilot import dialog before a file is chosen."
-  },
   "pilotImportChooseButton": "Choisir le fichier…",
   "@pilotImportChooseButton": {
     "description": "Button that opens the file chooser in the pilot import dialog."
@@ -4250,59 +4252,11 @@
       }
     }
   },
-  "pilotImportReviewIntro": "Choisissez les pilotes à ajouter à vos participants. Les pilotes déjà dans votre liste reçoivent les nouveaux détails ; leurs noms ne sont jamais modifiés.",
-  "@pilotImportReviewIntro": {
-    "description": "Introduction above the list of pilots found in a GliderScore file."
-  },
-  "pilotImportNewHeading": "Nouveaux ({count})",
-  "@pilotImportNewHeading": {
-    "description": "Heading of the pilots that are not in the participants yet.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "pilotImportUpdateHeading": "Déjà dans votre liste ({count})",
-  "@pilotImportUpdateHeading": {
-    "description": "Heading of the pilots that match a participant.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "pilotImportMaybeHeading": "Peut-être la même personne ({count})",
-  "@pilotImportMaybeHeading": {
-    "description": "Heading of the pilots that might be a participant already in the list.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "pilotImportMaybeHint": "Le lien ajoute les détails manquants de GliderScore au participant que vous choisissez. Les noms et les numéros d'enregistrement ne sont jamais écrasés.",
-  "@pilotImportMaybeHint": {
-    "description": "Hint under the heading of pilots that might be a participant already, explaining the Link choice."
-  },
   "pilotImportWillUpdate": "Mise à jour : {fields}",
   "@pilotImportWillUpdate": {
     "description": "Row text naming the details an import adds to an existing participant.",
     "placeholders": {
       "fields": {
-        "type": "String"
-      }
-    }
-  },
-  "pilotImportNothingNew": "Rien de nouveau à ajouter",
-  "@pilotImportNothingNew": {
-    "description": "Row text when an existing participant already has everything the file holds."
-  },
-  "pilotImportLinkedTo": "Lié à {name}",
-  "@pilotImportLinkedTo": {
-    "description": "A previously confirmed GliderScore pilot link.",
-    "placeholders": {
-      "name": {
         "type": "String"
       }
     }
@@ -4350,9 +4304,9 @@
   "@pilotImportChoiceAdd": {
     "description": "Choice for a pilot that might be an existing participant: add a new one."
   },
-  "pilotImportChoiceUpdate": "Lier à {name}",
+  "pilotImportChoiceUpdate": "Mettre à jour {name}",
   "@pilotImportChoiceUpdate": {
-    "description": "Choice for a pilot that might be an existing participant: link the GliderScore pilot to that participant and fill in details it lacks.",
+    "description": "Choice for a pilot that might be an existing participant: update that participant with details they lack.",
     "placeholders": {
       "name": {
         "type": "String"
@@ -4430,24 +4384,6 @@
   "pilotImportNoPilots": "Aucun pilote n'a été trouvé dans ce fichier.",
   "@pilotImportNoPilots": {
     "description": "Shown when the GliderScore file holds no pilots to import."
-  },
-  "pilotImportPlan": "{added} à ajouter, {updated} à mettre à jour, {unchanged} inchangés, {skipped} exclus",
-  "@pilotImportPlan": {
-    "description": "Summary line above the import button of the pilot import.",
-    "placeholders": {
-      "added": {
-        "type": "int"
-      },
-      "updated": {
-        "type": "int"
-      },
-      "unchanged": {
-        "type": "int"
-      },
-      "skipped": {
-        "type": "int"
-      }
-    }
   },
   "pilotImportConfirm": "Importer",
   "@pilotImportConfirm": {
@@ -5094,18 +5030,6 @@
       }
     }
   },
-  "competitionImportButton": "Importer depuis GliderScore…",
-  "@competitionImportButton": {
-    "description": "Button on the Contests page that imports competitions from a GliderScore database as contests."
-  },
-  "competitionImportTitle": "Importer les compétitions GliderScore",
-  "@competitionImportTitle": {
-    "description": "Title of the dialog that imports competitions from a GliderScore database."
-  },
-  "competitionImportChoosing": "Choisissez un fichier GliderScore…",
-  "@competitionImportChoosing": {
-    "description": "Shown while the file chooser is open."
-  },
   "competitionImportReading": "Lecture de {file}…",
   "@competitionImportReading": {
     "description": "Shown while the GliderScore file is read.",
@@ -5119,49 +5043,17 @@
   "@competitionImportCancelReading": {
     "description": "Button that stops reading the GliderScore file."
   },
-  "competitionImportIntro": "Choisissez les compétitions à importer. Chacune devient une compétition avec ses réglages, ses participants, son tirage et ses scores, tels que GliderScore les a conservés. Importer la même compétition à nouveau remplace ce qui a été importé précédemment.",
-  "@competitionImportIntro": {
-    "description": "Introduction above the list of competitions found in a GliderScore file."
-  },
   "competitionImportNothingImportable": "Ce fichier ne contient aucune compétition qui peut être importée.",
   "@competitionImportNothingImportable": {
     "description": "Shown when none of the competitions in the file can be imported."
-  },
-  "competitionImportSelectAll": "Tout sélectionner",
-  "@competitionImportSelectAll": {
-    "description": "Chooses every competition that can be imported."
   },
   "competitionImportSelectNone": "Tout désélectionner",
   "@competitionImportSelectNone": {
     "description": "Drops the choice of every competition."
   },
-  "competitionImportRowDetails": "{date} · {className} · {count, plural, =1{1 participant} other{{count} participants}}",
-  "@competitionImportRowDetails": {
-    "description": "Details under a competition name: date, GliderScore class and number of participants.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      },
-      "className": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "competitionImportWarningTeamNames": "Les équipes sont nommées Équipe 1, Équipe 2, etc., car GliderScore n'a pas de noms d'équipes. Vous pouvez les renommer ensuite.",
   "@competitionImportWarningTeamNames": {
     "description": "Note on a competition whose teams get generated names."
-  },
-  "competitionImportWarningOther": "{count, plural, =1{1 note supplémentaire : un réglage a été ajusté} other{{count} notes supplémentaires : des réglages ont été ajustés}}",
-  "@competitionImportWarningOther": {
-    "description": "Note on a competition that has other import warnings.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "competitionImportReasonClassNotSupportedYet": "Cette classe n'est pas encore importée.",
   "@competitionImportReasonClassNotSupportedYet": {
@@ -5199,10 +5091,6 @@
   "@competitionImportContinue": {
     "description": "Button that moves to the next step of the competition import."
   },
-  "competitionImportBack": "Retour",
-  "@competitionImportBack": {
-    "description": "Button that returns to the previous step of the competition import."
-  },
   "competitionImportChosenCount": "{count} choisis",
   "@competitionImportChosenCount": {
     "description": "Number of competitions chosen so far.",
@@ -5212,67 +5100,9 @@
       }
     }
   },
-  "competitionImportConfirmIntro": "Vérifiez ce qui sera écrit, puis importez.",
-  "@competitionImportConfirmIntro": {
-    "description": "Introduction on the last step before the competitions are written."
-  },
-  "competitionImportSummaryContests": "{count, plural, =1{1 compétition sera créée.} other{{count} compétitions seront créées.}}",
-  "@competitionImportSummaryContests": {
-    "description": "Summary line: number of contests the import creates.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "competitionImportSummaryPilots": "{added} participants seront ajoutés et {updated} mis à jour.",
-  "@competitionImportSummaryPilots": {
-    "description": "Summary line: participants the import adds and updates.",
-    "placeholders": {
-      "added": {
-        "type": "int"
-      },
-      "updated": {
-        "type": "int"
-      }
-    }
-  },
   "competitionImportConfirm": "Importer",
   "@competitionImportConfirm": {
     "description": "Button that writes the chosen competitions."
-  },
-  "competitionImportSaving": "Importation…",
-  "@competitionImportSaving": {
-    "description": "Shown while the competitions are written."
-  },
-  "competitionImportResultSkippedPilots": "{count, plural, =1{1 participant a été exclu car aucun pilote n'a été choisi pour lui.} other{{count} participants ont été exclus car aucun pilote n'a été choisi pour eux.}}",
-  "@competitionImportResultSkippedPilots": {
-    "description": "Note under an imported competition about participants that were left out.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "competitionImportResultFailed": "{name} : non importé. {reason}",
-  "@competitionImportResultFailed": {
-    "description": "Result line for a competition that could not be imported.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "competitionImportOpen": "Ouvrir",
-  "@competitionImportOpen": {
-    "description": "Button that opens an imported contest."
-  },
-  "competitionImportDoneButton": "Terminé",
-  "@competitionImportDoneButton": {
-    "description": "Button that closes the competition import after it finished."
   },
   "competitionImportFailNoAccount": "Il n'y a pas de compte pour posséder la compétition.",
   "@competitionImportFailNoAccount": {
@@ -5307,15 +5137,6 @@
   "@competitionImportFailOther": {
     "description": "Why a competition could not be imported: any other reason."
   },
-  "competitionImportFailed": "L'importation a échoué : {error}",
-  "@competitionImportFailed": {
-    "description": "Shown when reading the file or saving the pilots failed.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "competitionImportRowFlights": "{count, plural, =0{aucun vol noté} =1{1 vol noté} other{{count} vols notés}}",
   "@competitionImportRowFlights": {
     "description": "Number of scored flights a competition has.",
@@ -5328,10 +5149,6 @@
   "competitionImportCompleted": "Marquer la compétition comme terminée",
   "@competitionImportCompleted": {
     "description": "Checkbox on a chosen competition: finish the contest."
-  },
-  "competitionImportCompletedHint": "Clôt la compétition : les manches sont verrouillées et les manches qui n'ont pas été volées sont annulées. Laissez cette option désactivée pour continuer à noter dans Soar Score.",
-  "@competitionImportCompletedHint": {
-    "description": "Explains the Completed checkbox."
   },
   "competitionImportWarningRetirement": "{count, plural, =1{1 pilote est marqué comme retraité. La manche dont il s'est retiré est prise de son dernier score.} other{{count} pilotes sont marqués comme retraités. La manche dont ils se sont retirés est prise de leur dernier score.}}",
   "@competitionImportWarningRetirement": {
@@ -5387,175 +5204,9 @@
       }
     }
   },
-  "competitionImportTargetReplaces": "Importé précédemment en tant que \"{name}\". L'importation remplace cette compétition et conserve sa place dans votre liste.",
-  "@competitionImportTargetReplaces": {
-    "description": "Shown on a competition that was imported before.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "competitionImportTargetUnchanged": "Importé précédemment, et le fichier n'a pas changé. Rien ne sera écrit.",
-  "@competitionImportTargetUnchanged": {
-    "description": "Shown on a competition already up to date."
-  },
-  "competitionImportTargetChanges": "Modifié dans Soar Score depuis : {scores, plural, =0{aucun score saisi} =1{1 score saisi} other{{scores} scores saisis}}. L'importation les remplace.",
-  "@competitionImportTargetChanges": {
-    "description": "Shown when the contest was changed after the import.",
-    "placeholders": {
-      "scores": {
-        "type": "int"
-      }
-    }
-  },
-  "competitionImportTargetSynced": "Cette compétition a été envoyée au serveur et ne peut pas encore être remplacée. Supprimez-la pour importer la compétition à nouveau.",
-  "@competitionImportTargetSynced": {
-    "description": "Shown when a replace is refused because the contest synced."
-  },
-  "competitionImportTargetPublished": "Ses résultats sont publiés. Dépubliez-les avant d'importer à nouveau.",
-  "@competitionImportTargetPublished": {
-    "description": "Shown when a replace is refused because the results are published."
-  },
-  "competitionImportTargetNumberMatch": "Une compétition importée du numéro de compétition {number} existe : \"{name}\", {date}. Cette compétition n'a pas d'identifiant pour dire si c'est la même.",
-  "@competitionImportTargetNumberMatch": {
-    "description": "Shown on a competition without an id whose number matches an earlier import.",
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "name": {
-        "type": "String"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "competitionImportTargetSame": "C'est la même compétition : remplacer \"{name}\"",
-  "@competitionImportTargetSame": {
-    "description": "Switch on the number-match note.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "competitionImportSummaryReplaced": "{count, plural, =1{1 compétition sera remplacée.} other{{count} compétitions seront remplacées.}}",
-  "@competitionImportSummaryReplaced": {
-    "description": "Summary: contests replaced.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "competitionImportSummaryUnchanged": "{count, plural, =1{1 compétition est déjà à jour.} other{{count} compétitions sont déjà à jour.}}",
-  "@competitionImportSummaryUnchanged": {
-    "description": "Summary: contests with nothing to write.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "competitionImportSummaryFlights": "{count, plural, =0{Aucun vol noté ne sera importé.} =1{1 vol noté sera importé.} other{{count} vols notés seront importés.}}",
-  "@competitionImportSummaryFlights": {
-    "description": "Summary: scored flights.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "competitionImportSummaryCompleted": "{count, plural, =1{1 compétition sera marquée comme terminée.} other{{count} compétitions seront marquées comme terminées.}}",
-  "@competitionImportSummaryCompleted": {
-    "description": "Summary: contests completed.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "competitionImportSummaryCheck": "Soar Score recalcule chaque vol et le compare au score de GliderScore. Si l'un diffère, rien de cette compétition n'est conservé.",
   "@competitionImportSummaryCheck": {
     "description": "Summary: explains the check."
-  },
-  "competitionImportConfirmReplace": "Je comprends que ce que j'ai modifié dans ces compétitions après la dernière importation sera remplacé.",
-  "@competitionImportConfirmReplace": {
-    "description": "Checkbox before replacing changed contests."
-  },
-  "competitionImportResultRestored": "{name} : importé. {flights, plural, =0{Aucun vol noté.} =1{1 vol noté.} other{{flights} vols notés.}}",
-  "@competitionImportResultRestored": {
-    "description": "Result line for a competition imported.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "flights": {
-        "type": "int"
-      }
-    }
-  },
-  "competitionImportResultReplaced": "{name} : remplacé par le contenu du fichier. {flights, plural, =0{Aucun vol noté.} =1{1 vol noté.} other{{flights} vols notés.}}",
-  "@competitionImportResultReplaced": {
-    "description": "Result line for a competition that replaced an earlier import.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "flights": {
-        "type": "int"
-      }
-    }
-  },
-  "competitionImportResultUnchanged": "{name} : déjà à jour. Rien n'a été modifié.",
-  "@competitionImportResultUnchanged": {
-    "description": "Result line for a competition with nothing to write.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "competitionImportResultRefused": "{name} : non importé. {reason}",
-  "@competitionImportResultRefused": {
-    "description": "Result line for a refused competition.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "competitionImportFailComparison": "Soar Score n'a pas pu reproduire les scores de GliderScore pour {count, plural, =1{1 vol} other{{count} vols}}, donc rien de cette compétition n'a été conservé. Premier : {flights}.",
-  "@competitionImportFailComparison": {
-    "description": "Result: the check against GliderScore failed.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "flights": {
-        "type": "String"
-      }
-    }
-  },
-  "competitionImportMismatchFlight": "manche {round}, groupe {group}, pilote {pilot}",
-  "@competitionImportMismatchFlight": {
-    "description": "One flight named in a failed check.",
-    "placeholders": {
-      "round": {
-        "type": "int"
-      },
-      "group": {
-        "type": "int"
-      },
-      "pilot": {
-        "type": "int"
-      }
-    }
   },
   "competitionImportReasonReflights": "Cette compétition a un re-vol qui ne couvre pas un groupe entier. Ceux-ci ne peuvent pas être importés.",
   "@competitionImportReasonReflights": {
@@ -5581,14 +5232,6 @@
   "competitionImportReasonRounds": "Les manches ou les vols de cette compétition ne sont pas dans un format qui peut être importé.",
   "@competitionImportReasonRounds": {
     "description": "Reason: draw not importable."
-  },
-  "competitionImportRefuseSynced": "Cette compétition a été envoyée au serveur et ne peut pas encore être remplacée.",
-  "@competitionImportRefuseSynced": {
-    "description": "Refusal: synced."
-  },
-  "competitionImportRefusePublished": "Ses résultats sont publiés. Dépubliez-les d'abord.",
-  "@competitionImportRefusePublished": {
-    "description": "Refusal: published."
   },
   "competitionImportRefuseConfirm": "La compétition a été modifiée dans Soar Score. Confirmez le remplacement et réessayez.",
   "@competitionImportRefuseConfirm": {
@@ -14143,10 +13786,6 @@
   "@pilotImportCsvLinkFailed": {
     "description": "Shown when the browser could not open a link in the CSV import dialog."
   },
-  "pilotImportCsvMaybeHint": "Lier ajoute au participant choisi les informations manquantes du fichier. Les noms et les numéros d’enregistrement ne sont jamais écrasés.",
-  "@pilotImportCsvMaybeHint": {
-    "description": "Explains the Link choice for pilots who might already be participants, in a CSV import."
-  },
   "pilotImportCsvDuplicateOfRow": "Ressemble au pilote de la ligne {row}.",
   "@pilotImportCsvDuplicateOfRow": {
     "description": "Marks a CSV pilot who looks like another pilot earlier in the same file.",
@@ -14860,5 +14499,1712 @@
   "scoreZeroWhyNoBonusNoTime": "« Pas de bonus d'atterrissage » donne un score de 0 sans temps de vol. Saisissez le temps ou confirmez le zéro.",
   "@scoreZeroWhyNoBonusNoTime": {
     "description": "Why a zero must be confirmed: No landing bonus is on and no flight time was entered."
+  },
+  "importWizardTitle": "Importer depuis GliderScore",
+  "@importWizardTitle": {
+    "description": "Button, breadcrumb and title of the page that imports GliderScore competitions."
+  },
+  "importWizardPilotsTitle": "Importer des pilotes",
+  "@importWizardPilotsTitle": {
+    "description": "Title of the page that imports only pilots, and its import button."
+  },
+  "importWizardEmptyBody": "Créez un concours, ou importez des compétitions terminées depuis GliderScore pour comparer Soar Score aux résultats que vous connaissez déjà.",
+  "@importWizardEmptyBody": {
+    "description": "Text of the Contests page when there are no contests."
+  },
+  "importWizardEmptyHint": "Lit un fichier GliderScore .mdb sur cet ordinateur. Le fichier n'est jamais modifié.",
+  "@importWizardEmptyHint": {
+    "description": "Line under the buttons of the empty Contests page."
+  },
+  "importWizardTrust": "Le fichier est en lecture seule · rien n'a encore été écrit",
+  "@importWizardTrust": {
+    "description": "Header status while an import is being prepared."
+  },
+  "importWizardTrustShort": "Rien n'a encore été écrit",
+  "@importWizardTrustShort": {
+    "description": "Short header status on narrow windows."
+  },
+  "importWizardTrustWriting": "Écriture sur cet ordinateur…",
+  "@importWizardTrustWriting": {
+    "description": "Header status while the import writes."
+  },
+  "importWizardTrustDone": "Importation terminée · {time}",
+  "@importWizardTrustDone": {
+    "description": "Header status after the import, with the time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardNoFile": "Aucun fichier choisi pour l'instant",
+  "@importWizardNoFile": {
+    "description": "Line under the title of the step list before a file is chosen."
+  },
+  "importWizardRailNote": "Rien n'est écrit tant que vous ne choisissez pas Importer. Votre fichier GliderScore n'est que lu.",
+  "@importWizardRailNote": {
+    "description": "Note under the step list."
+  },
+  "importWizardRailNoteDone": "Cette importation est terminée. Pour importer à nouveau, lancez une nouvelle importation depuis Compétitions.",
+  "@importWizardRailNoteDone": {
+    "description": "Note under the step list once competitions were imported."
+  },
+  "importWizardRailNoteDonePilots": "Cette importation est terminée. Pour importer à nouveau, lancez une nouvelle importation depuis Participants.",
+  "@importWizardRailNoteDonePilots": {
+    "description": "Note under the step list once pilots were imported."
+  },
+  "importWizardDotCaption": "Étape {step} sur {total} · {title} · {status}",
+  "@importWizardDotCaption": {
+    "description": "Line under the step markers on narrow windows.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardStatusApplied": "Appliqué",
+  "@importWizardStatusApplied": {
+    "description": "State of an earlier step once the import is finished."
+  },
+  "importWizardStatusReading": "Lecture…",
+  "@importWizardStatusReading": {
+    "description": "State of the file step while the file is read."
+  },
+  "importWizardStatusImporting": "Importation…",
+  "@importWizardStatusImporting": {
+    "description": "State of the review step while the import writes."
+  },
+  "importWizardStatusFinished": "Terminé",
+  "@importWizardStatusFinished": {
+    "description": "State of the last step."
+  },
+  "importWizardStepFile": "Choisir le fichier",
+  "@importWizardStepFile": {
+    "description": "Title of the first import step."
+  },
+  "importWizardStepCompetitions": "Compétitions",
+  "@importWizardStepCompetitions": {
+    "description": "Title of the step that chooses competitions."
+  },
+  "importWizardStepPilots": "Pilotes",
+  "@importWizardStepPilots": {
+    "description": "Title of the step that reviews pilots."
+  },
+  "importWizardStepReview": "Vérifier et importer",
+  "@importWizardStepReview": {
+    "description": "Title of the step that shows what the import will do."
+  },
+  "importWizardStepSummary": "Résumé de l'importation",
+  "@importWizardStepSummary": {
+    "description": "Title of the last import step."
+  },
+  "importWizardIntroFile": "Choisissez la base de données GliderScore qui contient vos compétitions. Soar Score la lit et vous montre tout avant que quoi que ce soit ne soit écrit.",
+  "@importWizardIntroFile": {
+    "description": "Under the title of the file step."
+  },
+  "importWizardIntroFilePilots": "Choisissez la base de données GliderScore qui contient vos pilotes. Soar Score la lit et vous montre tout avant que quoi que ce soit ne soit écrit.",
+  "@importWizardIntroFilePilots": {
+    "description": "Under the title of the file step of the pilot import."
+  },
+  "importWizardIntroCompetitions": "Choisissez les compétitions à importer. Chacune de celles que vous choisissez devient un concours dans Soar Score. Rien n'est choisi tant que vous ne l'avez pas choisi.",
+  "@importWizardIntroCompetitions": {
+    "description": "Under the title of the competitions step."
+  },
+  "importWizardIntroPilots": "Voici les pilotes utilisés par les compétitions choisies. Repérez qui est nouveau, qui figure déjà dans votre liste, et répondez pour toute personne qui pourrait être la même.",
+  "@importWizardIntroPilots": {
+    "description": "Under the title of the pilots step."
+  },
+  "importWizardIntroPilotsOnly": "Voici les pilotes du fichier. Repérez qui est nouveau, qui figure déjà dans votre liste, et répondez pour toute personne qui pourrait être la même.",
+  "@importWizardIntroPilotsOnly": {
+    "description": "Under the title of the pilots step of the pilot import."
+  },
+  "importWizardIntroReview": "Voici tout ce que l'importation fera. Rien n'a encore été écrit.",
+  "@importWizardIntroReview": {
+    "description": "Under the title of the review step."
+  },
+  "importWizardIntroSummary": "Ce que l'importation a fait, compétition par compétition.",
+  "@importWizardIntroSummary": {
+    "description": "Under the title of the summary step."
+  },
+  "importWizardIntroSummaryPilots": "Ce que l'importation a modifié dans votre liste de participants.",
+  "@importWizardIntroSummaryPilots": {
+    "description": "Under the title of the summary step of the pilot import."
+  },
+  "importWizardChooseDifferent": "Choisir un autre fichier…",
+  "@importWizardChooseDifferent": {
+    "description": "Button that opens the file chooser again."
+  },
+  "importWizardReaderMissingTitle": "Les fichiers GliderScore ne peuvent pas être lus sur cet ordinateur",
+  "@importWizardReaderMissingTitle": {
+    "description": "Banner title when the GliderScore reader is not installed."
+  },
+  "importWizardReaderMissingBody": "Soar Score lit les bases de données GliderScore au moyen d'un programme auxiliaire qui n'est pas disponible ici. Réinstallez Soar Score pour Windows pour l'ajouter, puis réessayez. Rien n'a été lu ni modifié.",
+  "@importWizardReaderMissingBody": {
+    "description": "Banner text when the GliderScore reader is not installed."
+  },
+  "importWizardReaderMissingCard": "Aucun lecteur GliderScore sur cet ordinateur",
+  "@importWizardReaderMissingCard": {
+    "description": "File card title when the GliderScore reader is not installed."
+  },
+  "importWizardReaderMissingHint": "Le choix d'un fichier est désactivé tant que le lecteur n'est pas disponible.",
+  "@importWizardReaderMissingHint": {
+    "description": "File card text when the GliderScore reader is not installed."
+  },
+  "importWizardReaderMissingReason": "Les fichiers GliderScore ne peuvent pas être lus ici.",
+  "@importWizardReaderMissingReason": {
+    "description": "Why the Choose file button is off."
+  },
+  "importWizardFileErrorTitle": "Impossible de lire « {file} »",
+  "@importWizardFileErrorTitle": {
+    "description": "Banner title when the chosen file could not be read.",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardFileErrorNoName": "Impossible d'ouvrir un fichier",
+  "@importWizardFileErrorNoName": {
+    "description": "Banner title when no file could be opened."
+  },
+  "importWizardFileErrorBody": "Il ne s'agit peut-être pas d'une base de données GliderScore, ou elle est peut-être endommagée ou ouverte dans GliderScore. GliderScore conserve les compétitions dans un fichier se terminant par .mdb. Fermez GliderScore et réessayez. Rien n'a été écrit.",
+  "@importWizardFileErrorBody": {
+    "description": "Banner text when the chosen file could not be read."
+  },
+  "importWizardErrorDetail": "Détails : {error}",
+  "@importWizardErrorDetail": {
+    "description": "The technical reason after an error text.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardFileErrorCard": "{file} n'a pas pu être lu",
+  "@importWizardFileErrorCard": {
+    "description": "File card title when the chosen file could not be read.",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardNoFileCard": "Aucun fichier choisi",
+  "@importWizardNoFileCard": {
+    "description": "File card title before a file is chosen."
+  },
+  "importWizardNoFileHint": "GliderScore conserve toutes vos compétitions dans un seul fichier de base de données se terminant par .mdb.",
+  "@importWizardNoFileHint": {
+    "description": "File card text before a file is chosen."
+  },
+  "importWizardFileReadAt": "lu à {time}",
+  "@importWizardFileReadAt": {
+    "description": "Part of the file card, after the size and folder.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardFileCompetitions": "{count, plural, =1{1 compétition} other{{count} compétitions}}",
+  "@importWizardFileCompetitions": {
+    "description": "Part of the file card: how many competitions the file has.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardFilePilots": "{count, plural, =1{1 pilote} other{{count} pilotes}}",
+  "@importWizardFilePilots": {
+    "description": "A number of pilots.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardFileSizeMb": "{size} Mo",
+  "@importWizardFileSizeMb": {
+    "description": "The size of a file in megabytes.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardFileSizeKb": "{size} Ko",
+  "@importWizardFileSizeKb": {
+    "description": "The size of a file in kilobytes.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardFactsTitle": "Ce qui arrive à votre fichier",
+  "@importWizardFactsTitle": {
+    "description": "Title of the card that explains the import."
+  },
+  "importWizardFactReadTitle": "Lecture seule",
+  "@importWizardFactReadTitle": {
+    "description": "First fact about the file."
+  },
+  "importWizardFactReadBody": "Soar Score ne modifie jamais votre fichier GliderScore.",
+  "@importWizardFactReadBody": {
+    "description": "First fact about the file."
+  },
+  "importWizardFactLocalTitle": "Le fichier reste ici",
+  "@importWizardFactLocalTitle": {
+    "description": "Second fact about the file."
+  },
+  "importWizardFactLocalBody": "Le fichier est lu sur cet ordinateur et n'est jamais envoyé ailleurs. Ce que vous importez est synchronisé avec votre compte lorsque vous êtes connecté.",
+  "@importWizardFactLocalBody": {
+    "description": "Second fact about the file."
+  },
+  "importWizardFactWholeTitle": "Tout ou rien",
+  "@importWizardFactWholeTitle": {
+    "description": "Third fact about the import."
+  },
+  "importWizardFactWholeBody": "Chaque compétition est importée entièrement, ou pas du tout.",
+  "@importWizardFactWholeBody": {
+    "description": "Third fact about the import."
+  },
+  "importWizardFactPilotsTitle": "Vous décidez",
+  "@importWizardFactPilotsTitle": {
+    "description": "Third fact about the pilot import."
+  },
+  "importWizardFactPilotsBody": "Vous vérifiez chaque pilote avant que votre liste ne change. Les noms ne sont jamais modifiés.",
+  "@importWizardFactPilotsBody": {
+    "description": "Third fact about the pilot import."
+  },
+  "importWizardWordCompetition": "Compétition",
+  "@importWizardWordCompetition": {
+    "description": "The word for what GliderScore holds, shown in bold in importWizardGlossary."
+  },
+  "importWizardWordContest": "Concours",
+  "@importWizardWordContest": {
+    "description": "The word for what Soar Score holds, shown in bold in importWizardGlossary."
+  },
+  "importWizardGlossary": "{competition} désigne ce qui se trouve dans GliderScore. {contest} désigne ce que Soar Score en crée. Chaque compétition que vous choisissez devient un concours.",
+  "@importWizardGlossary": {
+    "description": "Explains two words, which are shown in bold.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      },
+      "contest": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardReadOpening": "Ouverture de la base de données…",
+  "@importWizardReadOpening": {
+    "description": "What the reading of the file is doing."
+  },
+  "importWizardReadMapping": "Identification des compétitions…",
+  "@importWizardReadMapping": {
+    "description": "What the reading of the file is doing."
+  },
+  "importWizardReadChecking": "Vérification de ce que vous avez déjà importé…",
+  "@importWizardReadChecking": {
+    "description": "What the reading of the file is doing."
+  },
+  "importWizardReadPilots": "Lecture des pilotes…",
+  "@importWizardReadPilots": {
+    "description": "What the reading of the file is doing."
+  },
+  "importWizardReadNote": "Les gros fichiers peuvent prendre une minute. Rien n'est écrit pendant la lecture. Annuler abandonne ce qui a été lu jusqu'ici.",
+  "@importWizardReadNote": {
+    "description": "Note while the file is read."
+  },
+  "importWizardReadWait": "Lecture du fichier…",
+  "@importWizardReadWait": {
+    "description": "Why Continue is off."
+  },
+  "importWizardReadStopped": "Lecture interrompue. Rien n'a été écrit.",
+  "@importWizardReadStopped": {
+    "description": "Message after the reading was cancelled."
+  },
+  "importWizardCompetitionTotal": "{count, plural, =1{1 compétition dans {file}} other{{count} compétitions dans {file}}}",
+  "@importWizardCompetitionTotal": {
+    "description": "Above the list of competitions.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardNoneChosen": "Aucune choisie",
+  "@importWizardNoneChosen": {
+    "description": "Shown when no competition is chosen."
+  },
+  "importWizardSelectAll": "Tout sélectionner ({count})",
+  "@importWizardSelectAll": {
+    "description": "Button that chooses every competition that can be imported.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardFilterLabel": "Afficher les compétitions",
+  "@importWizardFilterLabel": {
+    "description": "Names the filter of the competition list for screen readers."
+  },
+  "importWizardFilterAll": "Toutes ({count})",
+  "@importWizardFilterAll": {
+    "description": "Filter of the competition list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardFilterReady": "Prêtes ({count})",
+  "@importWizardFilterReady": {
+    "description": "Filter of the competition list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardFilterBefore": "Déjà importées ({count})",
+  "@importWizardFilterBefore": {
+    "description": "Filter of the competition list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardFilterCant": "Ne peuvent pas être importées ({count})",
+  "@importWizardFilterCant": {
+    "description": "Filter of the competition list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardGroupReady": "Prêtes à importer",
+  "@importWizardGroupReady": {
+    "description": "Heading of a group of competitions."
+  },
+  "importWizardGroupReadyHint": "Chacune de celles que vous choisissez devient un nouveau concours dans votre liste.",
+  "@importWizardGroupReadyHint": {
+    "description": "Under the heading of a group of competitions."
+  },
+  "importWizardGroupBefore": "Déjà importées",
+  "@importWizardGroupBefore": {
+    "description": "Heading of a group of competitions."
+  },
+  "importWizardGroupBeforeHint": "Importer à nouveau remplace ce concours sur place. Il garde sa place dans votre liste.",
+  "@importWizardGroupBeforeHint": {
+    "description": "Under the heading of a group of competitions."
+  },
+  "importWizardGroupCant": "Ne peuvent pas être importées",
+  "@importWizardGroupCant": {
+    "description": "Heading of a group of competitions."
+  },
+  "importWizardGroupCantHint": "Elles restent dans GliderScore. La raison est indiquée pour chacune.",
+  "@importWizardGroupCantHint": {
+    "description": "Under the heading of a group of competitions."
+  },
+  "importWizardColumnCompetition": "Compétition",
+  "@importWizardColumnCompetition": {
+    "description": "Column heading."
+  },
+  "importWizardColumnPilots": "Pilotes",
+  "@importWizardColumnPilots": {
+    "description": "Column heading."
+  },
+  "importWizardColumnFlights": "Vols notés",
+  "@importWizardColumnFlights": {
+    "description": "Column heading, tile and label for flights with a score."
+  },
+  "importWizardColumnResult": "Résultat",
+  "@importWizardColumnResult": {
+    "description": "Column heading for what importing a competition does."
+  },
+  "importWizardResultNew": "Nouveau concours",
+  "@importWizardResultNew": {
+    "description": "What importing a competition does."
+  },
+  "importWizardResultReplaces": "Remplace un concours",
+  "@importWizardResultReplaces": {
+    "description": "What importing a competition does."
+  },
+  "importWizardResultUnchanged": "Inchangé",
+  "@importWizardResultUnchanged": {
+    "description": "What importing a competition does or did: nothing."
+  },
+  "importWizardResultSkipped": "Ignoré",
+  "@importWizardResultSkipped": {
+    "description": "State of a competition that cannot be imported, or of a pilot left out."
+  },
+  "importWizardResultRefused": "Refusé",
+  "@importWizardResultRefused": {
+    "description": "State of a competition whose earlier contest cannot be replaced."
+  },
+  "importWizardChooseCompetition": "Importer {name}",
+  "@importWizardChooseCompetition": {
+    "description": "Spoken name of the checkbox of a competition or pilot.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardNoDate": "Aucune date",
+  "@importWizardNoDate": {
+    "description": "Shown for a competition without a date."
+  },
+  "importWizardRefusedSynced": "Impossible de remplacer « {name} » : il a déjà été synchronisé avec le serveur, et un concours synchronisé ne peut pas encore être remplacé. Une version future vous permettra de supprimer le concours, afin qu'il puisse être importé à nouveau.",
+  "@importWizardRefusedSynced": {
+    "description": "Why a competition cannot be imported again.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardRefusedPublished": "Impossible de remplacer « {name} » : ses résultats sont publiés. Dépubliez-les sur la page Publication du concours, puis choisissez à nouveau ce fichier.",
+  "@importWizardRefusedPublished": {
+    "description": "Why a competition cannot be imported again.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardUnchangedReason": "Inchangé depuis que vous l'avez importé en tant que « {name} ». Rien ne sera écrit.",
+  "@importWizardUnchangedReason": {
+    "description": "Note on a competition that is up to date.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardNumberMatch": "Un concours importé depuis la compétition numéro {number} existe déjà : « {name} », {date}. S'agit-il de la même compétition ?",
+  "@importWizardNumberMatch": {
+    "description": "Question on a competition without an id.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardSame": "C'est la même compétition : remplacer « {name} »",
+  "@importWizardSame": {
+    "description": "Switch that answers the question.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardSameOn": "Il est remplacé sur place et garde sa place dans votre liste.",
+  "@importWizardSameOn": {
+    "description": "Under the switch when it is on."
+  },
+  "importWizardSameOff": "Désactivé : importé comme un nouveau concours à côté.",
+  "@importWizardSameOff": {
+    "description": "Under the switch when it is off."
+  },
+  "importWizardWillReplace": "Remplacera « {name} », en gardant sa place dans votre liste.",
+  "@importWizardWillReplace": {
+    "description": "Note on a competition imported before.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardNothingSince": "Rien n'y a été modifié depuis la dernière importation.",
+  "@importWizardNothingSince": {
+    "description": "After the note on a competition imported before."
+  },
+  "importWizardChangedSince": "Modifié dans Soar Score depuis : {changes}. L'importation les remplace.",
+  "@importWizardChangedSince": {
+    "description": "Note on a competition imported before; the changes are a list.",
+    "placeholders": {
+      "changes": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardChangeScores": "{count, plural, =1{1 score saisi} other{{count} scores saisis}}",
+  "@importWizardChangeScores": {
+    "description": "One change in a list of changes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardChangeParticipants": "participants modifiés",
+  "@importWizardChangeParticipants": {
+    "description": "One change in a list of changes."
+  },
+  "importWizardChangeDraw": "tirage au sort modifié",
+  "@importWizardChangeDraw": {
+    "description": "One change in a list of changes."
+  },
+  "importWizardChangeSettings": "paramètres modifiés",
+  "@importWizardChangeSettings": {
+    "description": "One change in a list of changes."
+  },
+  "importWizardMarkCompleted": "Marquer {name} comme terminé",
+  "@importWizardMarkCompleted": {
+    "description": "Spoken name of the Completed checkbox of a competition.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardAllScored": "Chaque manche volée est notée dans GliderScore.",
+  "@importWizardAllScored": {
+    "description": "First sentence under the Completed checkbox."
+  },
+  "importWizardNotAllScored": "Certaines manches volées comportent des vols sans score dans GliderScore.",
+  "@importWizardNotAllScored": {
+    "description": "First sentence under the Completed checkbox."
+  },
+  "importWizardCompletedOn": "Terminé verrouille les manches et annule celles qui n'ont pas été volées.",
+  "@importWizardCompletedOn": {
+    "description": "Second sentence under the Completed checkbox when it is ticked."
+  },
+  "importWizardCompletedOff": "Laissé décoché, il reste En cours afin que vous puissiez continuer à noter.",
+  "@importWizardCompletedOff": {
+    "description": "Second sentence under the Completed checkbox when it is not ticked."
+  },
+  "importWizardNotes": "{count, plural, =1{1 note à propos de cette importation} other{{count} notes à propos de cette importation}}",
+  "@importWizardNotes": {
+    "description": "Button that shows the notes of a competition.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardNotesHide": "{count, plural, =1{Masquer 1 note à propos de cette importation} other{Masquer {count} notes à propos de cette importation}}",
+  "@importWizardNotesHide": {
+    "description": "Button that hides the notes of a competition.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardNoteWorkingTime": "Temps de travail supposé",
+  "@importWizardNoteWorkingTime": {
+    "description": "Title of a note about a competition."
+  },
+  "importWizardNoteDrops": "Les manches éliminées diffèrent des règles",
+  "@importWizardNoteDrops": {
+    "description": "Title of a note about a competition."
+  },
+  "importWizardNoteTeams": "Noms d'équipe générés",
+  "@importWizardNoteTeams": {
+    "description": "Title of a note about a competition."
+  },
+  "importWizardNoteRetired": "Pilotes retirés",
+  "@importWizardNoteRetired": {
+    "description": "Title of a note about a competition."
+  },
+  "importWizardNoteReflights": "Les re-vols deviennent des groupes supplémentaires",
+  "@importWizardNoteReflights": {
+    "description": "Title of a note about a competition."
+  },
+  "importWizardNoteRestarts": "Redémarrages moteur conservés",
+  "@importWizardNoteRestarts": {
+    "description": "Title of a note about a competition."
+  },
+  "importWizardNotePartly": "Manches partiellement volées",
+  "@importWizardNotePartly": {
+    "description": "Title of a note about a competition."
+  },
+  "importWizardNoteZeros": "Vols importés comme des zéros",
+  "@importWizardNoteZeros": {
+    "description": "Title of a note about a competition."
+  },
+  "importWizardNoteLanding": "Valeurs d'atterrissage absentes du tableau",
+  "@importWizardNoteLanding": {
+    "description": "Title of a note about a competition."
+  },
+  "importWizardNoteOther": "Autres paramètres ajustés",
+  "@importWizardNoteOther": {
+    "description": "Title of a note about a competition."
+  },
+  "importWizardNoteOtherBody": "{count, plural, =1{1 paramètre a été ajusté pour convenir à Soar Score. Le résumé l'indique.} other{{count} paramètres ont été ajustés pour convenir à Soar Score. Le résumé énumère chaque modification.}}",
+  "@importWizardNoteOtherBody": {
+    "description": "Text of a note about a competition.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardAdjustName": "La compétition n'a pas de nom, donc un substitut est utilisé.",
+  "@importWizardAdjustName": {
+    "description": "An adjustment listed in the summary."
+  },
+  "importWizardAdjustPrelim": "Son lien vers une compétition préliminaire n'est pas importé.",
+  "@importWizardAdjustPrelim": {
+    "description": "An adjustment listed in the summary."
+  },
+  "importWizardAdjustLock": "Le verrouillage des scores de GliderScore n'est pas importé.",
+  "@importWizardAdjustLock": {
+    "description": "An adjustment listed in the summary."
+  },
+  "importWizardAdjustDrops": "Seuls les deux premiers paramètres de manches éliminées sont conservés.",
+  "@importWizardAdjustDrops": {
+    "description": "An adjustment listed in the summary."
+  },
+  "importWizardAdjustDropInvalid": "Un paramètre de manche éliminée n'est pas un numéro de manche utilisable et est ignoré.",
+  "@importWizardAdjustDropInvalid": {
+    "description": "An adjustment listed in the summary."
+  },
+  "importWizardAdjustTeamCount": "Le nombre de pilotes comptés pour une équipe n'était pas défini, donc 1 est utilisé.",
+  "@importWizardAdjustTeamCount": {
+    "description": "An adjustment listed in the summary."
+  },
+  "importWizardAdjustTeamIgnored": "Les numéros d'équipe sont ignorés, car les équipes sont désactivées dans la compétition.",
+  "@importWizardAdjustTeamIgnored": {
+    "description": "An adjustment listed in the summary."
+  },
+  "importWizardAdjustOmitTeam": "Exclure les pilotes isolés du score d'équipe n'est pas pris en charge et n'est pas importé.",
+  "@importWizardAdjustOmitTeam": {
+    "description": "An adjustment listed in the summary."
+  },
+  "importWizardAdjustRolesOff": "Des rôles sont définis alors que la compétition les a désactivés.",
+  "@importWizardAdjustRolesOff": {
+    "description": "An adjustment listed in the summary."
+  },
+  "importWizardAdjustRoleComposite": "Les participants avec un rôle combiné sont importés comme pilotes.",
+  "@importWizardAdjustRoleComposite": {
+    "description": "An adjustment listed in the summary."
+  },
+  "importWizardAdjustRoleUnknown": "Un rôle inconnu a été remplacé.",
+  "@importWizardAdjustRoleUnknown": {
+    "description": "An adjustment listed in the summary."
+  },
+  "importWizardAdjustRoleConflict": "Un rôle et le paramètre pilote étaient en désaccord, donc le paramètre pilote est utilisé.",
+  "@importWizardAdjustRoleConflict": {
+    "description": "An adjustment listed in the summary."
+  },
+  "importWizardAdjustStartNumber": "Un numéro de départ a été utilisé deux fois, donc le participant le plus tardif en reçoit un nouveau.",
+  "@importWizardAdjustStartNumber": {
+    "description": "An adjustment listed in the summary."
+  },
+  "importWizardAdjustModels": "Les noms de modèles ne sont pas importés, car les modèles sont désactivés dans la compétition.",
+  "@importWizardAdjustModels": {
+    "description": "An adjustment listed in the summary."
+  },
+  "importWizardAdjustClasses": "Les classes de pilotes ne sont pas importées, car les classes sont désactivées dans la compétition.",
+  "@importWizardAdjustClasses": {
+    "description": "An adjustment listed in the summary."
+  },
+  "importWizardAdjustLanes": "Les voies sont attribuées au hasard, car Soar Score n'a pas de nombre de voies.",
+  "@importWizardAdjustLanes": {
+    "description": "An adjustment listed in the summary."
+  },
+  "importWizardAdjustMotorRestart": "La règle de redémarrage moteur n'est pas définie dans le fichier, donc la valeur par défaut est utilisée.",
+  "@importWizardAdjustMotorRestart": {
+    "description": "An adjustment listed in the summary."
+  },
+  "importWizardAdjustOutOfRange": "Un paramètre est en dehors de ce que Soar Score autorise, donc la valeur par défaut est utilisée ({setting}).",
+  "@importWizardAdjustOutOfRange": {
+    "description": "An adjustment listed in the summary; names the GliderScore setting.",
+    "placeholders": {
+      "setting": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardAdjustRounded": "Un paramètre a été arrondi à un nombre entier ({setting}).",
+  "@importWizardAdjustRounded": {
+    "description": "An adjustment listed in the summary; names the GliderScore setting.",
+    "placeholders": {
+      "setting": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardAdjustOther": "Un autre paramètre a été ajusté ({setting}).",
+  "@importWizardAdjustOther": {
+    "description": "An adjustment listed in the summary; names an internal code.",
+    "placeholders": {
+      "setting": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardFooterNew": "{count, plural, =1{1 nouveau concours} other{{count} nouveaux concours}}",
+  "@importWizardFooterNew": {
+    "description": "Footer: what the chosen competitions do.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardFooterReplace": "{count, plural, =1{1 remplace un concours} other{{count} remplacent des concours}}",
+  "@importWizardFooterReplace": {
+    "description": "Footer: what the chosen competitions do.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardFooterUnchanged": "{count} inchangé",
+  "@importWizardFooterUnchanged": {
+    "description": "Footer: how many chosen competitions are up to date.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardChooseOne": "Choisissez au moins une compétition.",
+  "@importWizardChooseOne": {
+    "description": "Why Continue is off."
+  },
+  "importWizardNothingTitle": "Rien dans ce fichier ne peut être importé",
+  "@importWizardNothingTitle": {
+    "description": "Title when no competition can be imported."
+  },
+  "importWizardNothingBody": "{count, plural, =0{Il n'y a aucune compétition dans {file}. Rien n'a été écrit.} =1{La seule compétition de {file} est ignorée ou refusée. La raison est indiquée ci-dessous. Rien n'a été écrit.} other{Les {count} compétitions de {file} sont toutes ignorées ou refusées. La raison de chacune est énumérée ci-dessous. Rien n'a été écrit.}}",
+  "@importWizardNothingBody": {
+    "description": "Text when no competition can be imported.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardPilotsFailedTitle": "Impossible de vérifier les pilotes",
+  "@importWizardPilotsFailedTitle": {
+    "description": "Banner title when the pilots of the chosen competitions could not be matched."
+  },
+  "importWizardPilotsFailedBody": "Votre liste de participants n'a pas pu être lue. Réessayez Continuer. Rien n'a été écrit.",
+  "@importWizardPilotsFailedBody": {
+    "description": "Banner text when the pilots of the chosen competitions could not be matched."
+  },
+  "importWizardPilotTotals": "Totaux des pilotes",
+  "@importWizardPilotTotals": {
+    "description": "Names the row of pilot totals for screen readers."
+  },
+  "importWizardTotalNew": "{count} nouveau",
+  "@importWizardTotalNew": {
+    "description": "Total of pilots to add.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardTotalUpdated": "{count} mis à jour",
+  "@importWizardTotalUpdated": {
+    "description": "Total of participants to update.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardTotalSame": "{count, plural, =1{1 sans modification} other{{count} sans modification}}",
+  "@importWizardTotalSame": {
+    "description": "Total of participants that stay as they are.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardTotalSkipped": "{count} ignoré",
+  "@importWizardTotalSkipped": {
+    "description": "Total of pilots the director skips.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardTotalLeftOut": "{count} exclu",
+  "@importWizardTotalLeftOut": {
+    "description": "Total of test pilots and unusable rows.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardMaybeTitle": "Peut-être la même personne",
+  "@importWizardMaybeTitle": {
+    "description": "Heading of a group of pilots."
+  },
+  "importWizardMaybeHint": "Ceux-ci ressemblent à des personnes déjà dans votre liste. Pour chacun, ignorez-le, ajoutez-le comme une nouvelle personne, ou mettez à jour la personne que vous avez déjà. La mise à jour ajoute les informations manquantes ; les noms et les numéros d'enregistrement ne sont jamais écrasés.",
+  "@importWizardMaybeHint": {
+    "description": "Under the heading of a group of pilots."
+  },
+  "importWizardNewTitle": "Nouveaux",
+  "@importWizardNewTitle": {
+    "description": "Heading of a group of pilots."
+  },
+  "importWizardNewHint": "Ajouté à votre liste de participants. Décochez toute personne que vous souhaitez exclure.",
+  "@importWizardNewHint": {
+    "description": "Under the heading of a group of pilots."
+  },
+  "importWizardKnownTitle": "Déjà dans votre liste",
+  "@importWizardKnownTitle": {
+    "description": "Heading of a group of pilots."
+  },
+  "importWizardKnownHint": "Mis à jour avec les nouvelles informations du fichier. Les noms ne changent jamais.",
+  "@importWizardKnownHint": {
+    "description": "Under the heading of a group of pilots."
+  },
+  "importWizardPilotNumber": "Pilote GliderScore {number}",
+  "@importWizardPilotNumber": {
+    "description": "Under a pilot’s name.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardPilotRow": "Ligne {row}",
+  "@importWizardPilotRow": {
+    "description": "Under a pilot’s name: the row of the CSV file.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardFlewIn": "A volé dans {competitions}",
+  "@importWizardFlewIn": {
+    "description": "Under a pilot’s name; a list of competition names.",
+    "placeholders": {
+      "competitions": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardDrawnIn": "Tiré au sort dans {competitions}",
+  "@importWizardDrawnIn": {
+    "description": "Under a pilot’s name; a list of competition names.",
+    "placeholders": {
+      "competitions": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardMaybeSame": "Peut-être la même personne que",
+  "@importWizardMaybeSame": {
+    "description": "Label above the participants a pilot may be."
+  },
+  "importWizardMatchesDifferent": "Correspond à des personnes différentes",
+  "@importWizardMatchesDifferent": {
+    "description": "Label above the participants a pilot may be."
+  },
+  "importWizardRepeat": "Listé plusieurs fois",
+  "@importWizardRepeat": {
+    "description": "Label of a pilot who is in the file twice."
+  },
+  "importWizardLinked": "Lié à",
+  "@importWizardLinked": {
+    "description": "Label above the participant a pilot is linked to."
+  },
+  "importWizardNoNewDetails": "Aucune nouvelle information",
+  "@importWizardNoNewDetails": {
+    "description": "Shown for a pilot whose details are all known."
+  },
+  "importWizardCountryBlank": "Le pays n'est pas reconnu, il est donc laissé vide. Vous pouvez le définir plus tard.",
+  "@importWizardCountryBlank": {
+    "description": "Note on a pilot."
+  },
+  "importWizardPilotAdded": "Ajouté",
+  "@importWizardPilotAdded": {
+    "description": "What the import does with a pilot."
+  },
+  "importWizardPilotUpdated": "Mis à jour",
+  "@importWizardPilotUpdated": {
+    "description": "What the import does with a pilot."
+  },
+  "importWizardPilotSame": "Aucune modification",
+  "@importWizardPilotSame": {
+    "description": "What the import does with a pilot."
+  },
+  "importWizardPilotUpdates": "Met {name} à jour",
+  "@importWizardPilotUpdates": {
+    "description": "What the import does with a pilot.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardPilotResult": "Résultat",
+  "@importWizardPilotResult": {
+    "description": "Names the state of a pilot for screen readers."
+  },
+  "importWizardChoiceLabel": "Que faire de {name}",
+  "@importWizardChoiceLabel": {
+    "description": "Names the choices of a pilot for screen readers.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardChoiceOther": "Une autre personne…",
+  "@importWizardChoiceOther": {
+    "description": "Choice that picks another participant for a pilot."
+  },
+  "importWizardPickerTitle": "Qui est {name} ?",
+  "@importWizardPickerTitle": {
+    "description": "Title of the dialog that picks a participant.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardPickerSearch": "Recherchez dans vos participants",
+  "@importWizardPickerSearch": {
+    "description": "Field of the dialog that picks a participant."
+  },
+  "importWizardPickerNone": "Aucun participant de votre liste ne correspond.",
+  "@importWizardPickerNone": {
+    "description": "Shown when the search finds no participant."
+  },
+  "importWizardRowDrops": "Tant que {name} est ignoré, ceci ne peut pas être importé : {competitions}. Le pilote GliderScore {number} y a volé ou a été tiré au sort. Ajoutez ou mettez à jour ce pilote pour le conserver.",
+  "@importWizardRowDrops": {
+    "description": "Error on a pilot; a list of competition names.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "competitions": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardNeedPilotsTitle": "Les pilotes qui ont volé ou ont été tirés au sort doivent être ajoutés ou associés",
+  "@importWizardNeedPilotsTitle": {
+    "description": "Banner title on the pilots step."
+  },
+  "importWizardNeedPilotsBody": "Si vous en ignorez un, la compétition dans laquelle il a volé ne peut pas être importée. Chaque ligne indique la compétition concernée.",
+  "@importWizardNeedPilotsBody": {
+    "description": "Banner text on the pilots step."
+  },
+  "importWizardDroppedTitle": "{count, plural, =1{1 compétition ne sera pas importée} other{{count} compétitions ne seront pas importées}}",
+  "@importWizardDroppedTitle": {
+    "description": "Banner title when skipped pilots keep competitions out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardDroppedLine": "{competition} : {pilots} ignoré.",
+  "@importWizardDroppedLine": {
+    "description": "Banner line: a competition and the names of its skipped pilots.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      },
+      "pilots": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardShowName": "Afficher {name}",
+  "@importWizardShowName": {
+    "description": "Button that moves to a pilot.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardShow": "Afficher",
+  "@importWizardShow": {
+    "description": "Button that moves to what keeps the import from going on."
+  },
+  "importWizardAllDropped": "Chaque compétition que vous avez choisie nécessite un pilote ignoré.",
+  "@importWizardAllDropped": {
+    "description": "Why Continue is off."
+  },
+  "importWizardChangedTitle": "Votre liste de participants a changé pendant la vérification",
+  "@importWizardChangedTitle": {
+    "description": "Banner title when the participants changed."
+  },
+  "importWizardChangedBody": "Vérifiez à nouveau les pilotes afin que l'importation utilise votre liste actuelle. Rien n'a été écrit.",
+  "@importWizardChangedBody": {
+    "description": "Banner text when the participants changed."
+  },
+  "importWizardChangedReason": "Vérifiez d'abord à nouveau les pilotes.",
+  "@importWizardChangedReason": {
+    "description": "Why Continue is off."
+  },
+  "importWizardLinksTitle": "Un autre ordinateur gère les liens mémorisés",
+  "@importWizardLinksTitle": {
+    "description": "Banner title on the pilots step."
+  },
+  "importWizardLinksReason": "Choisissez d'abord comment importer sans les liens mémorisés.",
+  "@importWizardLinksReason": {
+    "description": "Why Continue is off."
+  },
+  "importWizardWithoutLinksTitle": "Importation sans les liens mémorisés",
+  "@importWizardWithoutLinksTitle": {
+    "description": "Banner title on the pilots step."
+  },
+  "importWizardTruncatedTitle": "Seule une partie du tableau des pilotes a pu être lue",
+  "@importWizardTruncatedTitle": {
+    "description": "Banner title on the pilots step."
+  },
+  "importWizardNothingNewBody": "Votre liste de participants contient déjà tout le monde, avec les mêmes informations.",
+  "@importWizardNothingNewBody": {
+    "description": "Banner text on the pilots step."
+  },
+  "importWizardPilotNotes": "Notes de la liste des pilotes",
+  "@importWizardPilotNotes": {
+    "description": "Title of the card with notes about the pilots of the file."
+  },
+  "importWizardNoPilotChosen": "Choisissez au moins un pilote.",
+  "@importWizardNoPilotChosen": {
+    "description": "Why Continue is off."
+  },
+  "importWizardTileCreated": "Concours créés",
+  "@importWizardTileCreated": {
+    "description": "Tile of the review."
+  },
+  "importWizardTileCreatedSub": "Nouveaux dans votre liste",
+  "@importWizardTileCreatedSub": {
+    "description": "Under a tile of the review."
+  },
+  "importWizardTileReplaced": "Concours remplacés",
+  "@importWizardTileReplaced": {
+    "description": "Tile of the review."
+  },
+  "importWizardTileReplacedSub": "Conservés en place",
+  "@importWizardTileReplacedSub": {
+    "description": "Under a tile of the review."
+  },
+  "importWizardTileUnchangedSub": "Rien n'a été écrit",
+  "@importWizardTileUnchangedSub": {
+    "description": "Under a tile of the review."
+  },
+  "importWizardTileAdded": "Participants ajoutés",
+  "@importWizardTileAdded": {
+    "description": "Tile of the review and the summary."
+  },
+  "importWizardTileAddedSub": "Nouveaux dans votre liste",
+  "@importWizardTileAddedSub": {
+    "description": "Under a tile of the review."
+  },
+  "importWizardTileUpdated": "Participants mis à jour",
+  "@importWizardTileUpdated": {
+    "description": "Tile of the review and the summary."
+  },
+  "importWizardTileUpdatedSub": "Les noms ne changent jamais",
+  "@importWizardTileUpdatedSub": {
+    "description": "Under a tile of the review."
+  },
+  "importWizardTileLeftOut": "Exclu",
+  "@importWizardTileLeftOut": {
+    "description": "Tile of the pilot review, and a label in the summary."
+  },
+  "importWizardTileLeftOutSub": "Ignorés, pilotes test et lignes inutilisables",
+  "@importWizardTileLeftOutSub": {
+    "description": "Under a tile of the pilot review."
+  },
+  "importWizardTileFlightsSub": "Restaurés depuis GliderScore",
+  "@importWizardTileFlightsSub": {
+    "description": "Under a tile of the review."
+  },
+  "importWizardTileCompleted": "Marqué comme terminé",
+  "@importWizardTileCompleted": {
+    "description": "Tile of the review and the summary."
+  },
+  "importWizardTileCompletedSub": "Manches verrouillées",
+  "@importWizardTileCompletedSub": {
+    "description": "Under a tile of the review."
+  },
+  "importWizardWillCreate": "Seront créés",
+  "@importWizardWillCreate": {
+    "description": "Heading of a section of the review."
+  },
+  "importWizardWillReplaceTitle": "Seront remplacés",
+  "@importWizardWillReplaceTitle": {
+    "description": "Heading of a section of the review."
+  },
+  "importWizardWontImport": "Ne seront pas importés",
+  "@importWizardWontImport": {
+    "description": "Heading of a section of the review."
+  },
+  "importWizardParticipants": "{count, plural, =1{1 participant} other{{count} participants}}",
+  "@importWizardParticipants": {
+    "description": "A number of participants.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardReplacesLine": "Remplace « {name} » sur place, en conservant sa place dans votre liste · {state}",
+  "@importWizardReplacesLine": {
+    "description": "Line of the review; the state is the contest’s lifecycle state.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardDiscards": "Annule les modifications apportées dans Soar Score depuis la dernière importation : {changes}.",
+  "@importWizardDiscards": {
+    "description": "Line of the review; a list of changes.",
+    "placeholders": {
+      "changes": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardSameAs": "Identique à « {name} ». Rien n’est écrit.",
+  "@importWizardSameAs": {
+    "description": "Line of the review for a competition that is up to date.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardWontPilot": "Non importée, en raison des pilotes ignorés à l’étape Pilotes : {pilots}.",
+  "@importWizardWontPilot": {
+    "description": "Line of the review; a list of pilot names.",
+    "placeholders": {
+      "pilots": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardOthersTitle": "Non sélectionnées ou non importables",
+  "@importWizardOthersTitle": {
+    "description": "Name of the other competitions in the review."
+  },
+  "importWizardOthers": "{count, plural, =1{1 autre compétition dans le fichier. Elle reste dans GliderScore.} other{{count} autres compétitions dans le fichier. Elles restent dans GliderScore.}}",
+  "@importWizardOthers": {
+    "description": "Line of the review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardStaysTitle": "Reste dans GliderScore",
+  "@importWizardStaysTitle": {
+    "description": "Heading of what is never imported."
+  },
+  "importWizardStaysHint": "Soar Score ne conserve pas ces éléments, ils ne sont donc pas importés :",
+  "@importWizardStaysHint": {
+    "description": "Above the list of what is never imported."
+  },
+  "importWizardStaysSeeds": "Graines du tirage",
+  "@importWizardStaysSeeds": {
+    "description": "Item of the list of what is never imported."
+  },
+  "importWizardStaysTeams": "Noms d’équipes (les équipes s’appellent Équipe 1, Équipe 2, etc.)",
+  "@importWizardStaysTeams": {
+    "description": "Item of the list of what is never imported."
+  },
+  "importWizardStaysColumns": "Détails des pilotes que Soar Score ne peut pas accueillir : {columns}",
+  "@importWizardStaysColumns": {
+    "description": "Item of the list of what is never imported; GliderScore column names.",
+    "placeholders": {
+      "columns": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardStaysTest": "Pilotes de test (nom de famille commençant par ZZ)",
+  "@importWizardStaysTest": {
+    "description": "Item of the list of what is never imported."
+  },
+  "importWizardRestoreNote": "Une importation est une restauration à un instant donné. Chaque compétition est importée exactement telle que le fichier la contient actuellement, en entier ou pas du tout. Lorsque vous êtes connecté, les compétitions sont ensuite synchronisées avec votre compte, et une compétition synchronisée ne peut pas être remplacée en l’important de nouveau.",
+  "@importWizardRestoreNote": {
+    "description": "Note on the review."
+  },
+  "importWizardConfirmTitle": "Les modifications apportées dans Soar Score seront perdues",
+  "@importWizardConfirmTitle": {
+    "description": "Title of the confirmation."
+  },
+  "importWizardConfirmText": "Je comprends que cela remplace {contests} et annule les modifications apportées depuis : {changes}.",
+  "@importWizardConfirmText": {
+    "description": "Checkbox of the confirmation; lists of contest names and changes.",
+    "placeholders": {
+      "contests": {
+        "type": "String"
+      },
+      "changes": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardRequired": "(obligatoire)",
+  "@importWizardRequired": {
+    "description": "After the checkbox of the confirmation."
+  },
+  "importWizardConfirmReason": "Cochez la confirmation pour importer.",
+  "@importWizardConfirmReason": {
+    "description": "Why Import is off."
+  },
+  "importWizardNothingToDoTitle": "Rien à importer",
+  "@importWizardNothingToDoTitle": {
+    "description": "Title when an import would write nothing."
+  },
+  "importWizardNothingToDoBody": "Chaque compétition que vous avez choisie est inchangée depuis votre dernière importation, et aucun détail de pilote n’est nouveau, donc rien ne serait écrit. Revenez en arrière pour choisir d’autres compétitions, ou fermez l’importation.",
+  "@importWizardNothingToDoBody": {
+    "description": "Text when an import would write nothing."
+  },
+  "importWizardNothingToDoPilots": "Aucun pilote n’est nouveau et aucun détail n’a changé, donc rien ne serait écrit. Revenez en arrière pour modifier vos choix, ou fermez l’importation.",
+  "@importWizardNothingToDoPilots": {
+    "description": "Text when a pilot import would write nothing."
+  },
+  "importWizardClose": "Fermer",
+  "@importWizardClose": {
+    "description": "Button that leaves an import with nothing to write."
+  },
+  "importWizardSaveFailedTitle": "L’importation n’a pas abouti",
+  "@importWizardSaveFailedTitle": {
+    "description": "Banner title when the pilots could not be saved."
+  },
+  "importWizardSaveFailedBody": "Vos participants n’ont pas pu être enregistrés, donc rien n’a été écrit. Vous pouvez réessayer.",
+  "@importWizardSaveFailedBody": {
+    "description": "Banner text when the pilots could not be saved."
+  },
+  "importWizardSaveFailedAfter": "Vos participants ont été enregistrés, mais aucune compétition n’a été importée. Vous pouvez réessayer.",
+  "@importWizardSaveFailedAfter": {
+    "description": "Banner text when the import stopped after the pilots."
+  },
+  "importWizardProgress": "Importation de {index} sur {total}",
+  "@importWizardProgress": {
+    "description": "Title while the import writes.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardProgressNote": "Cette opération ne peut pas être annulée une fois qu’elle a commencé. Chaque compétition est écrite en entier ou pas du tout, donc si l’une échoue, les autres restent importées.",
+  "@importWizardProgressNote": {
+    "description": "Text while the import writes."
+  },
+  "importWizardProgressNotePilots": "Cette opération ne peut pas être annulée une fois qu’elle a commencé. Les pilotes sont enregistrés ensemble ou pas du tout.",
+  "@importWizardProgressNotePilots": {
+    "description": "Text while the pilot import writes."
+  },
+  "importWizardWaiting": "En attente",
+  "@importWizardWaiting": {
+    "description": "State of a competition while the import writes."
+  },
+  "importWizardWriting": "{count, plural, =0{Écriture…} =1{Écriture de 1 vol…} other{Écriture de {count} vols…}}",
+  "@importWizardWriting": {
+    "description": "State of a competition while the import writes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardWritten": "Écrit",
+  "@importWizardWritten": {
+    "description": "State of a competition while the import writes."
+  },
+  "importWizardNotWritten": "Non importée",
+  "@importWizardNotWritten": {
+    "description": "State of a competition while the import writes."
+  },
+  "importWizardBusy": "Importation en cours. Vous pouvez partir une fois qu’elle est terminée.",
+  "@importWizardBusy": {
+    "description": "Message when the director tries to leave while the import writes."
+  },
+  "importWizardDoneTitle": "Importation terminée",
+  "@importWizardDoneTitle": {
+    "description": "Headline of the summary."
+  },
+  "importWizardDoneAll": "Tout ce que vous avez choisi a été importé et enregistré sur cet ordinateur. Cela se synchronise avec votre compte lorsque vous êtes connecté.",
+  "@importWizardDoneAll": {
+    "description": "Under the headline of the summary."
+  },
+  "importWizardDoneSome": "Ce qui a été importé est enregistré sur cet ordinateur et se synchronise avec votre compte lorsque vous êtes connecté. Le reste est expliqué ci-dessous.",
+  "@importWizardDoneSome": {
+    "description": "Under the headline of the summary."
+  },
+  "importWizardDoneFailed": "{count, plural, =1{Importation terminée avec 1 échec} other{Importation terminée avec {count} échecs}}",
+  "@importWizardDoneFailed": {
+    "description": "Headline of the summary.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardDoneFailedBody": "{count, plural, =1{{names} n’a pas été importée, et rien de celle-ci n’a été conservé.} other{Ceux-ci n’ont pas été importés, et rien d’eux n’a été conservé : {names}.}}",
+  "@importWizardDoneFailedBody": {
+    "description": "Under the headline of the summary.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardDoneOthers": "{count, plural, =1{L’autre compétition a été importée et reste importée.} other{Les {count} autres compétitions ont été importées et restent importées.}}",
+  "@importWizardDoneOthers": {
+    "description": "After the failures under the headline of the summary.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardDonePilots": "Pilotes importés",
+  "@importWizardDonePilots": {
+    "description": "Headline of the summary of a pilot import."
+  },
+  "importWizardDonePilotsBody": "{added} ajoutés et {updated} mis à jour dans votre liste de participants. La liste se synchronise avec votre compte lorsque vous êtes connecté.",
+  "@importWizardDonePilotsBody": {
+    "description": "Under the headline of the summary of a pilot import.",
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "updated": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardTilesContests": "Concours",
+  "@importWizardTilesContests": {
+    "description": "Heading of a group of tiles."
+  },
+  "importWizardTilesPeople": "Participants et scores",
+  "@importWizardTilesPeople": {
+    "description": "Heading of a group of tiles."
+  },
+  "importWizardTilesPilots": "Participants",
+  "@importWizardTilesPilots": {
+    "description": "Heading of a group of tiles."
+  },
+  "importWizardTileCreatedShort": "Créée",
+  "@importWizardTileCreatedShort": {
+    "description": "Tile of the summary."
+  },
+  "importWizardTileReplacedShort": "Remplacée",
+  "@importWizardTileReplacedShort": {
+    "description": "Tile and outcome in the summary."
+  },
+  "importWizardTileFailed": "Échec",
+  "@importWizardTileFailed": {
+    "description": "Tile and outcome in the summary."
+  },
+  "importWizardTileLeftOutLong": "Participants exclus",
+  "@importWizardTileLeftOutLong": {
+    "description": "Tile of the summary."
+  },
+  "importWizardTileFlightsLong": "Vols notés restaurés",
+  "@importWizardTileFlightsLong": {
+    "description": "Tile of the summary."
+  },
+  "importWizardEach": "Compétition par compétition",
+  "@importWizardEach": {
+    "description": "Heading of the detailed part of the summary."
+  },
+  "importWizardOutcome": "Résultat",
+  "@importWizardOutcome": {
+    "description": "Names the outcome of a competition for screen readers."
+  },
+  "importWizardOutcomeImported": "Importée",
+  "@importWizardOutcomeImported": {
+    "description": "Outcome of a competition."
+  },
+  "importWizardLeadImported": "Importée comme nouveau concours, « {name} ».",
+  "@importWizardLeadImported": {
+    "description": "First line of a competition in the summary.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardLeadReplaced": "A remplacé « {name} » sur place. Le concours conserve sa place dans votre liste.",
+  "@importWizardLeadReplaced": {
+    "description": "First line of a competition in the summary.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardLeadDiscarded": "A annulé les modifications apportées depuis la dernière importation : {changes}.",
+  "@importWizardLeadDiscarded": {
+    "description": "After the first line of a replaced competition; a list of changes.",
+    "placeholders": {
+      "changes": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardLeadUnchanged": "Déjà à jour en tant que « {name} ». Rien n’a été écrit.",
+  "@importWizardLeadUnchanged": {
+    "description": "First line of a competition in the summary.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardLeadComparison": "{count, plural, =1{Les scores ne correspondaient pas à GliderScore pour 1 vol, donc rien de cette compétition n’a été conservé. Vérifiez-la dans GliderScore, puis importez à nouveau la compétition.} other{Les scores ne correspondaient pas à GliderScore pour {count} vols, donc rien de cette compétition n’a été conservé. Vérifiez ces vols dans GliderScore, puis importez à nouveau la compétition.}}",
+  "@importWizardLeadComparison": {
+    "description": "First line of a failed competition in the summary.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardNothingKept": "Rien de cette compétition n’a été conservé.",
+  "@importWizardNothingKept": {
+    "description": "After the reason a competition failed."
+  },
+  "importWizardOthersFine": "Les autres compétitions ne sont pas touchées.",
+  "@importWizardOthersFine": {
+    "description": "After the reason a competition failed."
+  },
+  "importWizardFactContest": "Concours",
+  "@importWizardFactContest": {
+    "description": "Label in the summary: the contest’s name."
+  },
+  "importWizardFactDate": "Date",
+  "@importWizardFactDate": {
+    "description": "Label in the summary."
+  },
+  "importWizardFactClass": "Classe",
+  "@importWizardFactClass": {
+    "description": "Label in the summary: the competition’s class."
+  },
+  "importWizardFactParticipants": "Participants",
+  "@importWizardFactParticipants": {
+    "description": "Label in the summary."
+  },
+  "importWizardFactStatus": "Statut",
+  "@importWizardFactStatus": {
+    "description": "Label in the summary: the contest’s lifecycle state."
+  },
+  "importWizardFactAdded": "Pilotes ajoutés",
+  "@importWizardFactAdded": {
+    "description": "Label in the summary."
+  },
+  "importWizardFactUpdated": "Pilotes mis à jour",
+  "@importWizardFactUpdated": {
+    "description": "Label in the summary."
+  },
+  "importWizardFactInFile": "Dans le fichier",
+  "@importWizardFactInFile": {
+    "description": "Label in the summary: what the file holds of a failed competition."
+  },
+  "importWizardNone": "Aucun",
+  "@importWizardNone": {
+    "description": "Value in the summary when there is nobody."
+  },
+  "importWizardNamesMore": "{names} et {count} de plus",
+  "@importWizardNamesMore": {
+    "description": "A list of names that is cut short.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardUnusable": "{count, plural, =1{1 pilote de test ou ligne inutilisable} other{{count} pilotes de test ou lignes inutilisables}}",
+  "@importWizardUnusable": {
+    "description": "Value in the summary: participants the file gives no usable pilot for.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardAdjustments": "Ajustements appliqués",
+  "@importWizardAdjustments": {
+    "description": "Heading of the notes of a competition in the summary."
+  },
+  "importWizardMismatchTitle": "Vols qui ne correspondaient pas à GliderScore",
+  "@importWizardMismatchTitle": {
+    "description": "Title of the table of differing flights."
+  },
+  "importWizardMismatchRound": "Manche",
+  "@importWizardMismatchRound": {
+    "description": "Column of the table of differing flights."
+  },
+  "importWizardMismatchGroup": "Groupe",
+  "@importWizardMismatchGroup": {
+    "description": "Column of the table of differing flights."
+  },
+  "importWizardMismatchPilot": "Pilote (n° GliderScore)",
+  "@importWizardMismatchPilot": {
+    "description": "Column of the table of differing flights."
+  },
+  "importWizardMismatchReflight": "{group} (re-vol {reflight})",
+  "@importWizardMismatchReflight": {
+    "description": "Group of a differing flight that is a re-flight.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "reflight": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardMismatchNone": "Aucun score",
+  "@importWizardMismatchNone": {
+    "description": "Shown when one of the two programs gives no score."
+  },
+  "importWizardCompared": "{count, plural, =0{Rien à comparer : elle n’a aucun vol noté.} =1{Vérifié par rapport à GliderScore : son 1 vol noté correspond.} other{Vérifié par rapport à GliderScore : les {count} vols notés correspondent.}}",
+  "@importWizardCompared": {
+    "description": "Result of the comparison in the summary.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardComparedDiffer": "Comparé à GliderScore : {count} vols notés sur {total} sont différents.",
+  "@importWizardComparedDiffer": {
+    "description": "Result of the comparison in the summary.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardNotComparedStopped": "Non comparée : l’importation de la compétition s’est arrêtée avant la vérification de ses scores.",
+  "@importWizardNotComparedStopped": {
+    "description": "Result of the comparison in the summary."
+  },
+  "importWizardNotComparedNothing": "Non comparée : rien n’a été écrit.",
+  "@importWizardNotComparedNothing": {
+    "description": "Result of the comparison in the summary."
+  },
+  "importWizardNotImportedTitle": "Ce qui n’a pas été importé",
+  "@importWizardNotImportedTitle": {
+    "description": "Heading at the end of the summary."
+  },
+  "importWizardSummaryDropped": "{competition}, en raison de pilotes ignorés dans la revue : {pilots}",
+  "@importWizardSummaryDropped": {
+    "description": "Item at the end of the summary; a list of pilot names.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      },
+      "pilots": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardSummarySkipped": "{count, plural, =1{1 compétition qui ne peut pas être importée : {names}} other{{count} compétitions qui ne peuvent pas être importées : {names}}}",
+  "@importWizardSummarySkipped": {
+    "description": "Item at the end of the summary.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "importWizardFinish": "Terminer",
+  "@importWizardFinish": {
+    "description": "Button that ends the import."
+  },
+  "importWizardFinished": "Importation terminée. Vos concours sont répertoriés ici.",
+  "@importWizardFinished": {
+    "description": "Message on the Contests page after an import."
+  },
+  "importWizardFinishedPilots": "Importation terminée. Vos participants sont répertoriés ici.",
+  "@importWizardFinishedPilots": {
+    "description": "Message on the Participants page after a pilot import."
+  },
+  "importWizardLeaveTitle": "Quitter l’importation ?",
+  "@importWizardLeaveTitle": {
+    "description": "Title of the dialog when leaving."
+  },
+  "importWizardLeaveBody": "Rien n’a été écrit, et votre fichier GliderScore n’est pas modifié.",
+  "@importWizardLeaveBody": {
+    "description": "Text of the dialog when leaving."
+  },
+  "importWizardLeaveCompetitions": "{count, plural, =1{Votre choix de 1 compétition sera perdu.} other{Votre choix de {count} compétitions sera perdu.}}",
+  "@importWizardLeaveCompetitions": {
+    "description": "What is lost when leaving.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importWizardLeaveAnswers": "Vos réponses sur les pilotes seront perdues.",
+  "@importWizardLeaveAnswers": {
+    "description": "What is lost when leaving."
+  },
+  "importWizardKeepReviewing": "Poursuivre la revue",
+  "@importWizardKeepReviewing": {
+    "description": "Button that stays in the import."
   }
 }

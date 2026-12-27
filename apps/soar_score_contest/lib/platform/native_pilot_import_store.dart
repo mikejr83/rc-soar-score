@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:soar_score_api_handlers/soar_score_api_handlers.dart'
     show Principal;
 import 'package:soar_score_core/soar_score_core.dart' as core;
@@ -7,7 +9,8 @@ import '../services/pilot_import/pilot_import.dart';
 
 /// Reads and saves the participants of the embedded server's database for a
 /// GliderScore pilot import.
-class NativePilotImportStore implements PilotImportStore, PilotImportLinkStore {
+class NativePilotImportStore
+    implements PilotImportStore, PilotImportLinkStore, GliderScoreFileAccess {
   NativePilotImportStore(this._server, {DateTime Function()? clock})
     : clock = clock ?? DateTime.now;
 
@@ -15,6 +18,18 @@ class NativePilotImportStore implements PilotImportStore, PilotImportLinkStore {
 
   @override
   Set<PilotImportSource> get sources => PilotImportSource.values.toSet();
+
+  @override
+  Future<bool> readerAvailable() async =>
+      (await _server.gliderScoreReader()).available;
+
+  @override
+  Future<GliderScoreFileFacts?> factsOf(String path) async {
+    final file = File(path);
+    final stat = await file.stat();
+    if (stat.type == FileSystemEntityType.notFound) return null;
+    return GliderScoreFileFacts(bytes: stat.size, folder: file.parent.path);
+  }
 
   Map<core.Id, int>? _reviewedLinks;
 

@@ -11,7 +11,6 @@ import '../services/competition_import/competition_import.dart';
 import '../services/contest_open_action.dart';
 import '../services/exchange/contest_exchange.dart';
 import '../ui_account_provider.dart';
-import '../widgets/competition_import/competition_import_dialog.dart';
 import '../widgets/contest_detail_pane.dart';
 import '../widgets/contest_list.dart';
 import '../widgets/exchange/contest_exchange_dialogs.dart';
@@ -137,40 +136,18 @@ class _HomePageState extends State<HomePage> {
     label: Text(AppLocalizations.of(context).importButton),
   );
 
-  /// Imports competitions of a GliderScore file as contests; opens one when
-  /// the director asks, else shows the first imported, selected.
-  Future<void> _importCompetitions() async {
-    final outcome = await importCompetitions(context);
-    if (outcome == null || !mounted) return;
-    final future = _load();
-    setState(() {
-      _contests = future;
-      _selectedId = outcome.open ?? outcome.imported.first;
-      _showDetail = true;
-    });
-    final open = outcome.open;
-    if (open == null) return;
-    final contests = await future;
-    if (!mounted) return;
-    for (final contest in contests) {
-      if (contest.id == open) {
-        _open(contest);
-        return;
-      }
-    }
-  }
-
-  Widget _importCompetitionsButton() => TextButton.icon(
+  /// Opens the wizard that imports competitions of a GliderScore file.
+  Widget _importCompetitionsButton() => OutlinedButton.icon(
     key: const ValueKey('import-competitions'),
-    onPressed: _importCompetitions,
-    icon: const Icon(Icons.library_add_outlined, size: 18),
-    label: Text(AppLocalizations.of(context).competitionImportButton),
+    onPressed: () => context.go(competitionImportPath),
+    icon: const Icon(Icons.file_open_outlined, size: 18),
+    label: Text(AppLocalizations.of(context).importWizardTitle),
   );
 
-  /// The import buttons of this build: files of contests, GliderScore files.
+  /// The import buttons of this build: GliderScore files, files of contests.
   List<Widget> _importButtons() => [
-    if (ContestExchange.current != null) _importButton(),
     if (CompetitionImportStore.current != null) _importCompetitionsButton(),
+    if (ContestExchange.current != null) _importButton(),
   ];
 
   void _retry() {
@@ -203,8 +180,10 @@ class _HomePageState extends State<HomePage> {
       }
       if (contests.isEmpty) {
         final store = contestDraftStoreOf(context);
+        final gliderScore = CompetitionImportStore.current != null;
         return PageStateView.empty(
           title: l10n.contestsEmpty,
+          body: gliderScore ? l10n.importWizardEmptyBody : null,
           action: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -220,7 +199,25 @@ class _HomePageState extends State<HomePage> {
                   );
                 },
               ),
-              ..._importButtons(),
+              if (_importButtons().isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: _importButtons(),
+                ),
+              ],
+              if (gliderScore) ...[
+                const SizedBox(height: 16),
+                Text(
+                  l10n.importWizardEmptyHint,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
             ],
           ),
         );
@@ -230,7 +227,7 @@ class _HomePageState extends State<HomePage> {
         orElse: () => contests.first,
       );
       final exchange = ContestExchange.current;
-      final master = MasterDetail(
+      return MasterDetail(
         showDetail: _showDetail,
         list: (context, wide) => ContestList(
           contests: contests,
@@ -241,6 +238,7 @@ class _HomePageState extends State<HomePage> {
             _showDetail = true;
           }),
           onOpen: _open,
+          actions: _importButtons(),
         ),
         detail: (context, wide) => FutureBuilder<DateTime?>(
           future: _importedAt(selected.id),
@@ -255,19 +253,6 @@ class _HomePageState extends State<HomePage> {
                 : () => exportContest(context, selected),
           ),
         ),
-      );
-      if (_importButtons().isEmpty) return master;
-      return Column(
-        children: [
-          Align(
-            alignment: Alignment.centerRight,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-              child: Wrap(spacing: 8, children: _importButtons()),
-            ),
-          ),
-          Expanded(child: master),
-        ],
       );
     },
   );

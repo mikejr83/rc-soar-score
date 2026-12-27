@@ -3,8 +3,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:soar_score_contest/l10n/app_localization_delegates.dart';
 import 'package:soar_score_contest/app_mode_provider.dart';
 import 'package:soar_score_contest/pages/contest/workspace_page.dart';
+import 'package:soar_score_contest/pages/competition_import_page.dart';
+import 'package:soar_score_contest/pages/pilot_import_page.dart';
 import 'package:soar_score_contest/router.dart';
+import 'package:soar_score_contest/services/competition_import/competition_import.dart';
+import 'package:soar_score_contest/services/pilot_import/pilot_import.dart';
 import 'package:soar_score_contest/widgets/contest_shell.dart';
+
+import 'support/competition_import_fakes.dart';
+import 'support/pilot_import_fakes.dart';
 
 void main() {
   group('AppModeNotifier', () {
@@ -44,6 +51,54 @@ void main() {
       // Calling again when already false does not notify
       notifier.exitOfflineMode();
       expect(notificationCount, 1);
+    });
+  });
+
+  group('GliderScore import routes', () {
+    tearDown(() {
+      CompetitionImportStore.current = null;
+      PilotImportStore.current = null;
+    });
+
+    Future<String> open(WidgetTester tester, String location) async {
+      final router = buildAppRouter(
+        initialLocation: location,
+        appMode: AppModeNotifier(isOfflineMode: true),
+      );
+      addTearDown(router.dispose);
+      await tester.pumpWidget(
+        MaterialApp.router(
+          localizationsDelegates: appLocalizationDelegates,
+          routerConfig: router,
+        ),
+      );
+      await tester.pumpAndSettle();
+      return router.state.uri.path;
+    }
+
+    testWidgets('open in the shell where the build can import', (tester) async {
+      final store = FakeCompetitionImportStore([]);
+      CompetitionImportStore.current = store;
+      PilotImportStore.current = store;
+      expect(await open(tester, competitionImportPath), competitionImportPath);
+      expect(find.byType(CompetitionImportPage), findsOneWidget);
+      expect(find.byType(ContestShell), findsOneWidget);
+      // Not the editor of a participant called "import".
+      expect(await open(tester, pilotImportPath), pilotImportPath);
+      expect(find.byType(PilotImportPage), findsOneWidget);
+    });
+
+    testWidgets('lead to their parent pages where it cannot', (tester) async {
+      expect(await open(tester, competitionImportPath), homePath);
+      expect(await open(tester, pilotImportPath), participantsPath);
+      // A store that reads only CSV files has no GliderScore import.
+      PilotImportStore.current = FakePilotImportStore(const [])
+        ..sources = {PilotImportSource.csv};
+      expect(await open(tester, pilotImportPath), participantsPath);
+    });
+
+    test('are not contests', () {
+      expect(contestIdFor(competitionImportPath), isNull);
     });
   });
 

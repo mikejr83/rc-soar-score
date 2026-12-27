@@ -6,6 +6,7 @@ import 'package:soar_score_core/soar_score_core.dart';
 
 import '../support/interact.dart';
 import '../support/launch_app.dart';
+import '../support/open_demo_contest.dart';
 import '../support/pump_until_gone.dart';
 import 'gs_fixture_file_native.dart'
     if (dart.library.js_interop) 'gs_fixture_file_web.dart';
@@ -102,7 +103,7 @@ GliderScoreImportResult _snapshot({int scoredRounds = 2}) {
 }
 
 /// Restores a GliderScore competition as a contest with its draw and scores,
-/// restores the same file again (nothing changes), then a later copy of it in
+/// goes through the same file again (nothing to import), then a later copy of it in
 /// which the last round is not scored yet, which replaces the contest in
 /// place. Native only: the web build holds no local data.
 ///
@@ -125,29 +126,62 @@ Future<void> importCompetitionsFromGliderScore(
     read: (client, _) async => _snapshot(scoredRounds: scoredRounds),
   );
 
-  Future<void> toResults() async {
-    await tapVisible(tester, _key('competition-import-continue'));
-    await pumpUntilFound(tester, _key('pilot-import-row-101'));
-    await tapVisible(tester, _key('competition-import-continue'));
-    await pumpUntilFound(tester, _key('competition-import-confirm'));
-    await tapVisible(tester, _key('competition-import-confirm'));
-    await pumpUntilFound(tester, _key('competition-import-result'));
+  final next = _key('wizard-primary');
+
+  /// Opens the wizard, reads the file and waits for its competitions.
+  Future<void> openFile() async {
+    await tapVisible(tester, _key('import-competitions'));
+    await pumpUntilFound(tester, _key('import-choose-file'));
+    await tapVisible(tester, next);
+    await pumpUntilFound(tester, _key('competition-import-chosen'));
   }
+
+  Future<void> toReview() async {
+    await tapVisible(tester, next);
+    await pumpUntilFound(tester, _key('pilot-import-pilot-101'));
+    await tapVisible(tester, next);
+    await pumpUntilFound(tester, _key('competition-import-review'));
+  }
+
+  Future<void> import() async {
+    await tapVisible(tester, next);
+    await pumpUntilFound(tester, _key('competition-import-summary'));
+  }
+
+  Future<void> finish() async {
+    await tapVisible(tester, next);
+    await pumpUntilGone(tester, _key('competition-import-summary'));
+    await pumpUntilFound(tester, _key('import-competitions'));
+  }
+
+  Finder within(String key, String text) =>
+      find.descendant(of: _key(key), matching: find.textContaining(text));
 
   String status(String id) =>
       tester.widget<Text>(_key('status-$id-value')).data!;
 
+  // The list builds only the rows in view, so scroll to the contest.
+  final row = find.descendant(
+    of: find.byType(ListTile),
+    matching: find.text(_spring),
+  );
+  Future<void> openWorkspace() async {
+    await openContest(tester, _spring);
+    await tapRail(tester, 'Workspace');
+    await pumpUntilFound(tester, _key('status-lifecycle-value'));
+  }
+
   await goToMainPage(tester);
 
-  // First run: the list, one competition chosen, a blocked and a skipped one.
-  await tapVisible(tester, _key('import-competitions'));
-  await pumpUntilFound(tester, _key('competition-import-row-1'));
-  expect(find.text(l10n.competitionImportChosenCount(0)), findsOneWidget);
-  // Newest start first: Empty Cup (Aug 2026), Spring Open (Jun 2026), Old F3B.
+  // First run: the list, one competition chosen, and two that cannot be.
+  await openFile();
+  expect(find.text(l10n.importWizardNoneChosen), findsOneWidget);
+  // The importable ones come first, newest start first.
   double top(int no) =>
-      tester.getTopLeft(_key('competition-import-row-$no')).dy;
-  expect(top(3), lessThan(top(1)));
-  expect(top(1), lessThan(top(2)));
+      tester.getTopLeft(_key('competition-import-comp-$no')).dy;
+  expect(top(1), lessThan(top(4)));
+  expect(top(4), lessThan(top(3)));
+  expect(top(3), lessThan(top(2)));
   expect(
     find.textContaining(l10n.competitionImportReasonClassOutOfScope),
     findsOneWidget,
@@ -156,53 +190,23 @@ Future<void> importCompetitionsFromGliderScore(
     find.textContaining(l10n.competitionImportReasonNoParticipants),
     findsOneWidget,
   );
-  // A blocked competition cannot be chosen.
-  await tapVisible(tester, _key('competition-import-row-3'));
-  expect(find.text(l10n.competitionImportChosenCount(0)), findsOneWidget);
+  expect(_key('competition-import-row-3'), findsNothing);
   await tapVisible(tester, _key('competition-import-row-1'));
   expect(find.text(l10n.competitionImportChosenCount(1)), findsOneWidget);
-  // Every flown round is scored, so the contest ends Completed unless the
-  // director says otherwise.
-  expect(
-    tester
-        .widget<CheckboxListTile>(_key('competition-import-completed-1'))
-        .value,
-    isTrue,
-  );
-  await tapVisible(tester, _key('competition-import-continue'));
-  await pumpUntilFound(tester, _key('pilot-import-row-101'));
-  await tapVisible(tester, _key('competition-import-continue'));
-  await pumpUntilFound(tester, _key('competition-import-confirm'));
-  // The summary names the scores and the check against GliderScore.
-  expect(find.text(l10n.competitionImportSummaryFlights(4)), findsOneWidget);
-  expect(find.text(l10n.competitionImportSummaryCompleted(1)), findsOneWidget);
-  expect(find.text(l10n.competitionImportSummaryCheck), findsOneWidget);
-  await tapVisible(tester, _key('competition-import-confirm'));
-  await pumpUntilFound(tester, _key('competition-import-result'));
-  expect(
-    find.text(l10n.competitionImportResultRestored(_spring, 4)),
-    findsOneWidget,
-  );
-  await tapVisible(tester, _key('competition-import-open-1'));
-  await pumpUntilGone(tester, _key('competition-import-dialog'));
-  await pumpUntilFound(tester, find.text('Workspace'));
-  // Open lands on Configuration; the status is on the Workspace page.
-  await tapRail(tester, 'Workspace');
-  await pumpUntilFound(tester, _key('workspace-banner-imported'));
-  expect(find.textContaining(l10n.importedContestNoteBody), findsOneWidget);
-  // The scores came with it and the contest is closed.
-  await pumpUntilFound(tester, _key('status-lifecycle-value'));
-  expect(status('lifecycle'), 'Completed');
-  expect(status('scoring'), 'Closed');
-  await goToMainPage(tester);
-  // The list builds only the rows in view, so scroll to the new contest.
-  final row = find.descendant(
-    of: find.byType(ListTile),
-    matching: find.text(_spring),
-  );
+  await toReview();
+  // What will happen: one contest with its scores, ending Completed because
+  // every flown round is scored.
+  expect(within('competition-import-review-create', _spring), findsOneWidget);
+  expect(within('import-tile-flights', '4'), findsOneWidget);
+  expect(within('import-tile-completed', '1'), findsOneWidget);
+  await import();
+  expect(find.text(l10n.importWizardLeadImported(_spring)), findsOneWidget);
+  expect(find.text(l10n.importWizardCompared(4)), findsOneWidget);
+  await finish();
+
+  // The detail pane marks the contest as imported.
   await scrollListTo(tester, row);
   await pumpUntilFound(tester, row);
-  // The detail pane marks the contest as imported.
   await tapVisible(tester, row);
   await pumpUntilFound(tester, _key('imported-label'));
   expect(find.text(l10n.importedChipLabel), findsOneWidget);
@@ -211,91 +215,75 @@ Future<void> importCompetitionsFromGliderScore(
     await tapVisible(tester, _key('contest-detail-back'));
     await pumpUntilFound(tester, row);
   }
+  await openWorkspace();
+  await pumpUntilFound(tester, _key('workspace-banner-imported'));
+  expect(find.textContaining(l10n.importedContestNoteBody), findsOneWidget);
+  // The scores came with it and the contest is closed.
+  expect(status('lifecycle'), 'Completed');
+  expect(status('scoring'), 'Closed');
+  await goToMainPage(tester);
 
   // A second competition shares the same pilots. Their earlier selections
   // are remembered even though the director chose a different competition.
-  await tapVisible(tester, _key('import-competitions'));
-  await pumpUntilFound(tester, _key('competition-import-row-4'));
+  await openFile();
   await tapVisible(tester, _key('competition-import-row-4'));
-  await tapVisible(tester, _key('competition-import-continue'));
-  await pumpUntilFound(tester, _key('pilot-import-row-101'));
-  expect(
-    find.textContaining(l10n.pilotImportLinkedTo('Hal Hangtime')),
-    findsOneWidget,
-  );
-  expect(
-    find.textContaining(l10n.pilotImportLinkedTo('Ida Ironwing')),
-    findsOneWidget,
-  );
-  await tapVisible(tester, _key('competition-import-continue'));
-  await pumpUntilFound(tester, _key('competition-import-confirm'));
-  await tapVisible(tester, _key('competition-import-confirm'));
-  await pumpUntilFound(tester, _key('competition-import-result'));
-  expect(
-    find.text(l10n.competitionImportResultRestored(_autumn, 4)),
-    findsOneWidget,
-  );
-  await tapVisible(tester, _key('competition-import-done'));
-  await pumpUntilGone(tester, _key('competition-import-dialog'));
+  await tapVisible(tester, next);
+  await pumpUntilFound(tester, _key('pilot-import-pilot-101'));
+  for (final (no, name) in [(101, 'Hal Hangtime'), (102, 'Ida Ironwing')]) {
+    expect(
+      within('pilot-import-pilot-$no', l10n.importWizardLinked),
+      findsOneWidget,
+    );
+    expect(within('pilot-import-pilot-$no', name), findsWidgets);
+  }
+  await tapVisible(tester, next);
+  await pumpUntilFound(tester, _key('competition-import-review'));
+  await import();
+  expect(find.text(l10n.importWizardLeadImported(_autumn)), findsOneWidget);
+  await finish();
 
-  // Second run of the same file: the contest is up to date, nothing is
-  // written again.
-  await tapVisible(tester, _key('import-competitions'));
-  await pumpUntilFound(tester, _key('competition-import-row-1'));
+  // Second run of the same file: the contest is up to date, and there is
+  // nothing to import.
+  await openFile();
   expect(
-    find.descendant(
-      of: _key('competition-import-row-1'),
-      matching: find.textContaining(l10n.competitionImportTargetUnchanged),
-    ),
+    within('competition-import-state-1', l10n.importWizardResultUnchanged),
     findsOneWidget,
   );
   await tapVisible(tester, _key('competition-import-row-1'));
-  await toResults();
-  expect(
-    find.text(l10n.competitionImportResultUnchanged(_spring)),
-    findsOneWidget,
-  );
-  await tapVisible(tester, _key('competition-import-done'));
-  await pumpUntilGone(tester, _key('competition-import-dialog'));
+  await tapVisible(tester, next);
+  await pumpUntilFound(tester, _key('pilot-import-pilot-101'));
+  await tapVisible(tester, next);
+  await pumpUntilFound(tester, _key('competition-import-nothing'));
+  await tapVisible(tester, next);
+  await pumpUntilFound(tester, _key('import-competitions'));
   await scrollListTo(tester, row);
   expect(row, findsOneWidget);
 
   // Third run: a later copy of the file in which the last round is not
   // scored yet. The contest it made is replaced in place, and left open.
   scoredRounds = 1;
-  await tapVisible(tester, _key('import-competitions'));
-  await pumpUntilFound(tester, _key('competition-import-row-1'));
-  expect(
-    find.textContaining(l10n.competitionImportTargetReplaces(_spring)),
-    findsOneWidget,
-  );
+  await openFile();
   await tapVisible(tester, _key('competition-import-row-1'));
+  await pumpUntilFound(
+    tester,
+    find.textContaining(l10n.importWizardWillReplace(_spring)),
+  );
   // The unscored round is a trailing unflown one, not a partly flown one, so
   // every flown round is scored and Completed starts on. Untick it so the
   // contest stays open.
-  expect(
-    tester
-        .widget<CheckboxListTile>(_key('competition-import-completed-1'))
-        .value,
-    isTrue,
-  );
   await tapVisible(tester, _key('competition-import-completed-1'));
+  await toReview();
+  expect(within('competition-import-review-replace', _spring), findsWidgets);
+  expect(_key('import-tile-completed'), findsNothing);
+  await import();
   expect(
-    tester
-        .widget<CheckboxListTile>(_key('competition-import-completed-1'))
-        .value,
-    isFalse,
-  );
-  await toResults();
-  expect(
-    find.text(l10n.competitionImportResultReplaced(_spring, 2)),
+    find.textContaining(l10n.importWizardLeadReplaced(_spring)),
     findsOneWidget,
   );
-  await tapVisible(tester, _key('competition-import-open-1'));
-  await pumpUntilGone(tester, _key('competition-import-dialog'));
-  await pumpUntilFound(tester, find.text('Workspace'));
-  await tapRail(tester, 'Workspace');
-  await pumpUntilFound(tester, _key('status-lifecycle-value'));
+  await finish();
+  await scrollListTo(tester, row);
+  expect(row, findsOneWidget);
+  await openWorkspace();
   expect(status('lifecycle'), 'Running');
   await goToMainPage(tester);
 }

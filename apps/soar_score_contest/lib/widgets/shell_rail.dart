@@ -22,8 +22,9 @@ import 'shell_destinations.dart';
 /// system scope, a context-aware FAB: `Add participant` on the participant
 /// pages, `Create contest` on the main page (`Continue configuration` while a
 /// draft is underway), and a stub for the other pages.
-/// The New Contest wizard hides the FAB (its footer holds the one primary
-/// action) and keeps `Contests` selected.
+/// The New Contest wizard and the GliderScore imports hide the FAB (their
+/// footer holds the one primary action) and keep the page they belong to
+/// selected.
 /// The destinations come from [shellDestinationsFor], so contest-only tasks
 /// (matrix, scoring, reports) appear only while a contest is selected.
 class ShellRail extends StatefulWidget {
@@ -116,9 +117,11 @@ class _ShellRailState extends State<ShellRail> {
       widget.path,
       showSync: appSyncOf(context).available,
     );
-    final wizard = _isUnder(newContestPath);
+    final contestWizard =
+        _isUnder(newContestPath) || widget.path == competitionImportPath;
+    final wizard = contestWizard || widget.path == pilotImportPath;
     final selected = destinations.indexWhere(
-      (destination) => wizard
+      (destination) => contestWizard
           ? destination.location == homePath
           : destination.matches(widget.path),
     );

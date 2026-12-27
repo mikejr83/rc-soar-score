@@ -1982,6 +1982,8 @@ Replace with:
 
 #### Edit `apps/soar_score_contest/lib/widgets/competition_import/competition_import_dialog.dart`
 
+> Later replaced: the import is now a routed wizard. The notes are built in `widgets/competition_import/competition_import_texts.dart`, and the test is in `test/pages/competition_import_page_test.dart`.
+
 Find:
 
 ```dart
