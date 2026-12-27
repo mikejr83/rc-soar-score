@@ -277,6 +277,96 @@ class DriftSyncStore implements core.SyncStore {
   });
 
   @override
+  Future<core.Id?> firstUploadOwner(core.Id contestId) async {
+    final id = contestId.value;
+    final rows = await _db
+        .customSelect(
+          portableSql(
+            _db,
+            'SELECT c.owner_account_id AS owner FROM contests c '
+            'WHERE c.id = ? '
+            'AND EXISTS (SELECT 1 FROM import_provenance p '
+            'WHERE p.contest_id = c.id AND p.stamped_entity_type = ?) '
+            'AND EXISTS (SELECT 1 FROM mutation_records m '
+            "WHERE m.contest_id = c.id AND m.entity_type = 'Contest' "
+            'AND m.entity_id = c.id AND m.base_revision IS NULL '
+            "AND m.outcome = 'Pending') "
+            'AND NOT EXISTS (SELECT 1 FROM mutation_records m '
+            "WHERE m.contest_id = c.id AND (m.outcome <> 'Pending' "
+            'OR m.entity_type IN (?, ?)))',
+          ),
+          variables: [
+            Variable<String>(id),
+            const Variable<String>(core.ImportProvenance.contestEntityType),
+            const Variable<String>(core.promotionReceiptEntityType),
+            const Variable<String>(core.discardReceiptEntityType),
+          ],
+        )
+        .get();
+    if (rows.isEmpty) return null;
+    if (await readCursor(core.ContestScopeKey(contestId)) > 0) return null;
+    return core.Id.parse(rows.single.read<String>('owner'));
+  }
+
+  @override
+  Future<List<core.MutationRecord>?> beginFirstUpload(core.Id contestId) =>
+      _db.transaction(() async {
+        if (await firstUploadOwner(contestId) == null) return null;
+        final scope = core.ContestScopeKey(contestId);
+        // The position's row, still at 0, is the mark.
+        if (await _position(scope) == null) await writeCursor(scope, 0);
+        return pendingMutations(scope);
+      });
+
+  @override
+  Future<void> completeFirstUpload(
+    core.Id contestId, {
+    required Map<core.Id, int> accepted,
+    required int acknowledgedSequence,
+    required DateTime at,
+  }) => _db.transaction(() async {
+    final sql = portableSql(
+      _db,
+      "UPDATE mutation_records SET outcome = 'Accepted', sequence = ?, "
+      'server_acceptance_time = ? '
+      "WHERE id = ? AND contest_id = ? AND outcome = 'Pending'",
+    );
+    final stamp = sortableTimestamp(at.toUtc().toIso8601String());
+    for (final MapEntry(key: id, value: sequence) in accepted.entries) {
+      final updated = await _db.customUpdate(
+        sql,
+        variables: [
+          Variable<int>(sequence),
+          Variable<String>(stamp),
+          Variable<String>(id.value),
+          Variable<String>(contestId.value),
+        ],
+        updates: {_db.mutationRecords},
+      );
+      if (updated != 1) {
+        throw StateError('mutation ${id.value} is not pending');
+      }
+    }
+    await writeCursor(
+      core.ContestScopeKey(contestId),
+      acknowledgedSequence,
+      syncedAt: at,
+    );
+  });
+
+  @override
+  Future<void> abandonFirstUpload(core.Id contestId) async {
+    final (kind, id) = _scopeKey(core.ContestScopeKey(contestId));
+    await (_db.delete(_db.localSyncPositions)..where(
+          (p) =>
+              p.scopeKind.equals(kind) &
+              p.scopeId.equals(id) &
+              p.lastSyncedSequence.equals(0),
+        ))
+        .go();
+  }
+
+  @override
   Future<List<core.ConflictRecord>> conflictsNeedingAction(
     core.SyncScopeKey scope,
   ) async {

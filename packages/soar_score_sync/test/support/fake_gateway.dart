@@ -73,6 +73,31 @@ class FakeGateway implements SyncGateway {
     return onExchange(request);
   }
 
+  final firstUploads = <SyncFirstUploadRequest>[];
+
+  /// Answers a first upload; throw to simulate a failure. By default
+  /// everything is accepted.
+  Future<SyncFirstUploadResponse> Function(SyncFirstUploadRequest request)
+  onFirstUpload = (request) async => SyncFirstUploadResponse(
+    protocolVersion: 1,
+    results: [
+      for (final (i, m) in request.mutations.indexed)
+        SyncMutationResult(
+          clientMutationId: m.clientMutationId,
+          outcome: MutationOutcome.accepted,
+          sequence: i + 1,
+        ),
+    ],
+    acknowledgedSequence: request.mutations.length,
+  );
+
+  @override
+  Future<SyncFirstUploadResponse> firstUpload(SyncFirstUploadRequest request) {
+    firstUploads.add(request);
+    log.add('first-upload:${request.mutations.length}');
+    return onFirstUpload(request);
+  }
+
   @override
   Future<SystemDataResponse> systemData({
     required int afterSequence,

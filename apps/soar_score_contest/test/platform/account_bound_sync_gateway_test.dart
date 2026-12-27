@@ -29,6 +29,7 @@ void main() {
   final accountA = core.Id.create();
   final accountB = core.Id.create();
   final scopeA = core.DirectorScopeKey(accountA);
+  final contestOfA = core.Id.create();
 
   setUp(() async {
     dir = Directory.systemTemp.createTempSync('account_bound_gateway');
@@ -52,7 +53,12 @@ void main() {
       acting: acting,
       ownerOf: (scope) async {
         await ownerGate?.future;
-        return scope is core.DirectorScopeKey ? scope.ownerAccountId : null;
+        return switch (scope) {
+          core.DirectorScopeKey(:final ownerAccountId) => ownerAccountId,
+          core.ContestScopeKey(:final contestId) when contestId == contestOfA =>
+            accountA,
+          _ => null,
+        };
       },
     );
   });
@@ -80,6 +86,15 @@ void main() {
         installationId: core.Id.create(),
         scope: SyncScopeDto.owner(accountA),
         lastAcknowledgedSequence: 0,
+      ),
+    ),
+    'first upload': () => gateway.firstUpload(
+      SyncFirstUploadRequest(
+        protocolVersion: 1,
+        schemaVersion: 1,
+        installationId: core.Id.create(),
+        contestId: contestOfA,
+        mutations: const [],
       ),
     ),
     'system data': () => gateway.systemData(afterSequence: 0),

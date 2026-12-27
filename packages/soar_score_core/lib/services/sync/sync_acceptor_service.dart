@@ -12,6 +12,7 @@ import '../../errors/entity_not_found_error.dart';
 import '../submission_review.dart';
 import '../../enums/mutation_outcome.dart';
 import '../../errors/forbidden_error.dart';
+import '../../errors/sync_constraint_error.dart';
 import '../../errors/sync_refusal.dart';
 import '../../models/id.dart';
 import '../../models/shared/versioned_payload.dart';
@@ -29,6 +30,7 @@ import '../../sync/sync_protocol.dart';
 import 'accepted_change.dart';
 import 'conflict_resolver.dart';
 import 'exchange_context.dart';
+import 'first_upload.dart';
 import 'keyed_lock.dart';
 import 'mutation_payloads.dart';
 import 'mutation_processor.dart';
@@ -118,6 +120,7 @@ class SyncAcceptorService {
   List<String> get capabilities => const [
     SyncCapabilities.promoteScore,
     SyncCapabilities.discardScore,
+    SyncCapabilities.firstUpload,
   ];
 
   /// The service's clock, for `GET /sync/info`.
@@ -218,6 +221,60 @@ class SyncAcceptorService {
       }
       final after = position ?? input.lastAcknowledgedSequence;
       return _store.transaction((tx) => _pull(tx, ctx, input, results, after));
+    });
+  }
+
+  /// Handles `POST /sync/first-upload`: stores a contest the service has never
+  /// seen, with its whole history, or nothing at all (see [FirstUpload]).
+  ///
+  /// A repeat after a lost answer returns the first one. Results are
+  /// recalculated afterwards as after a first upload by exchanges: no score
+  /// becomes official and nothing is published.
+  ///
+  /// Throws what [exchange] throws for a version, an installation or a scope,
+  /// and a [SyncRefusal] when the upload cannot be stored.
+  Future<FirstUploadOutput> firstUpload({
+    required Id accountId,
+    required FirstUploadInput input,
+  }) {
+    versions.require(
+      protocolVersion: input.protocolVersion,
+      schemaVersion: input.schemaVersion,
+    );
+    final scope = ContestScopeKey(input.contestId);
+    return _locks.run(scope, () async {
+      final ctx = ExchangeContext(
+        scope: scope,
+        accountId: accountId,
+        installationId: input.installationId,
+        clock: _clock,
+        newId: _newId,
+      );
+      final FirstUploadOutput output;
+      try {
+        output = await _store.transaction((tx) async {
+          await _requireInstallation(tx, accountId, input.installationId);
+          // The gate, then the log, as every writer of the contest; only then
+          // is it known whether the contest is stored.
+          await tx.lockContestScores(input.contestId);
+          await tx.highestSequence(scope);
+          await _requireScopeAccess(tx, scope, accountId);
+          return FirstUpload(_store, _log).run(tx, ctx, input.mutations);
+        });
+      } on SyncConstraintError catch (error) {
+        _logger.warning(
+          'First upload of contest ${input.contestId.value} refused by a '
+          '${error.kind.name} rule: ${error.message}',
+        );
+        throw SyncRefusal(
+          SyncReasonCode.firstUploadRefused.code,
+          422,
+          'Nothing of the contest was stored: '
+          '${error.kind == SyncConstraintKind.unique ? 'two records collide' : 'a record refers to something the service does not have'}.',
+        );
+      }
+      await _recalculateAfter(scope, output.results, true);
+      return output;
     });
   }
 

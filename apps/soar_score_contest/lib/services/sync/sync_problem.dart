@@ -55,6 +55,12 @@ enum SyncProblem {
     'Update required',
     'The service sent a change this version cannot store. Update the app to '
         'continue. Nothing on this device was lost.',
+  ),
+  firstUploadRefused(
+    'Contest not uploaded',
+    'The remote service refused this imported contest and stored none of it. '
+        'The contest is complete on this device, and you can keep working on '
+        'it. Sync again to retry, or correct the source and import it again.',
   );
 
   const SyncProblem(this.label, this.explanation);

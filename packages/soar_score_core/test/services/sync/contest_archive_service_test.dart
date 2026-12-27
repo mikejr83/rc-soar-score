@@ -38,6 +38,12 @@ class _FakeStore implements SyncAcceptorStore {
   final imported = <ContestArchiveImport>[];
 
   @override
+  Future<T> bufferedTransaction<T>(
+    Map<String, Set<Id>> rows,
+    Future<T> Function(SyncAcceptorTransaction tx) body,
+  ) => throw UnimplementedError();
+
+  @override
   Future<T> transaction<T>(
     Future<T> Function(SyncAcceptorTransaction tx) body,
   ) => throw UnimplementedError('transaction');

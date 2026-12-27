@@ -40,6 +40,12 @@ class _Store implements SyncAcceptorStore {
   final _Tx tx;
 
   @override
+  Future<T> bufferedTransaction<T>(
+    Map<String, Set<Id>> rows,
+    Future<T> Function(SyncAcceptorTransaction tx) body,
+  ) => throw UnimplementedError();
+
+  @override
   Future<T> transaction<T>(
     Future<T> Function(SyncAcceptorTransaction tx) body,
   ) => body(tx);

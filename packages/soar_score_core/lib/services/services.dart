@@ -96,6 +96,7 @@ export 'team_overview_calculator.dart';
 export 'teams_service.dart';
 export 'sync/accepted_change.dart';
 export 'sync/contest_archive_service.dart';
+export 'sync/first_upload.dart';
 export 'sync/installation_sync_service.dart';
 export 'sync/mutation_payloads.dart';
 export 'sync/mutation_result.dart';

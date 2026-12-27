@@ -64,6 +64,27 @@ void main() {
     expect(await store.readCursor(scope), 5);
   });
 
+  test('a first upload is not recorded after signing out', () async {
+    final contest = core.ContestScopeKey(core.Id.create());
+    sendExchange();
+    acting.actAsLocal();
+
+    await expectLater(
+      bound.completeFirstUpload(
+        contest.contestId,
+        accepted: const {},
+        acknowledgedSequence: 5,
+        at: DateTime.utc(2026),
+      ),
+      throwsA(isA<ApiNetworkError>()),
+    );
+    await expectLater(
+      bound.beginFirstUpload(contest.contestId),
+      throwsA(isA<ApiNetworkError>()),
+    );
+    expect(await store.readCursor(contest), 0);
+  });
+
   test('signing out after the request is sent stores nothing', () async {
     sendExchange();
     acting.actAsLocal();

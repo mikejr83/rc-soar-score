@@ -24,8 +24,9 @@ class SyncProfileBinding {
   final ActingAccount _acting;
 
   /// The pin of the exchange in progress. Only the gateway calls that the
-  /// engine queues one after another (exchanges and system data, which are
-  /// followed by local writes) set it; see [ProfileBoundSyncGateway].
+  /// engine queues one after another (exchanges, first uploads and system
+  /// data, which are followed by local writes) set it; see
+  /// [ProfileBoundSyncGateway].
   SyncPin? _pin;
 
   /// Pins the exchange about to be sent for the data of [owner]. [generation]
@@ -94,6 +95,14 @@ class ProfileBoundSyncGateway implements SyncGateway {
           : core.DirectorScopeKey(scope.ownerAccountId!),
     );
     return _inner.exchange(request);
+  }
+
+  @override
+  Future<SyncFirstUploadResponse> firstUpload(
+    SyncFirstUploadRequest request,
+  ) async {
+    await _pinScope(core.ContestScopeKey(request.contestId));
+    return _inner.firstUpload(request);
   }
 
   @override
@@ -229,6 +238,35 @@ class ProfileBoundSyncStore implements core.SyncStore {
   }) => _binding.write(
     () => _inner.writeCursor(scope, lastSyncedSequence, syncedAt: syncedAt),
   );
+
+  @override
+  Future<core.Id?> firstUploadOwner(core.Id contestId) =>
+      _inner.firstUploadOwner(contestId);
+
+  /// Pinned to the sync of the owner's director data, which the engine runs
+  /// right before it.
+  @override
+  Future<List<core.MutationRecord>?> beginFirstUpload(core.Id contestId) =>
+      _binding.write(() => _inner.beginFirstUpload(contestId));
+
+  @override
+  Future<void> completeFirstUpload(
+    core.Id contestId, {
+    required Map<core.Id, int> accepted,
+    required int acknowledgedSequence,
+    required DateTime at,
+  }) => _binding.write(
+    () => _inner.completeFirstUpload(
+      contestId,
+      accepted: accepted,
+      acknowledgedSequence: acknowledgedSequence,
+      at: at,
+    ),
+  );
+
+  @override
+  Future<void> abandonFirstUpload(core.Id contestId) =>
+      _binding.write(() => _inner.abandonFirstUpload(contestId));
 
   @override
   Future<List<core.ConflictRecord>> conflictsNeedingAction(

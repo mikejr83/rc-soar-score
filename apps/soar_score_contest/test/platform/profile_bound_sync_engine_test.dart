@@ -181,6 +181,10 @@ class _Service implements SyncGateway {
   );
 
   @override
+  Future<SyncFirstUploadResponse> firstUpload(SyncFirstUploadRequest request) =>
+      throw UnimplementedError();
+
+  @override
   Future<SyncExchangeResponse> exchange(SyncExchangeRequest request) async {
     final gate = _exchangeGate;
     if (gate != null) {

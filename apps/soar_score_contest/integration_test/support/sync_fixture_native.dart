@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:soar_score_contest/platform/native_bootstrap.dart';
-import 'package:soar_score_core/soar_score_core.dart';
+import 'package:soar_score_core/soar_score_core.dart' hide Repository;
 import 'package:soar_score_data/soar_score_data.dart';
 
 /// Inserts service outcomes into the disposable native E2E database.
@@ -59,6 +59,33 @@ Future<({String conflictId, String mutationId})> createDiscardSyncFixture({
           ).toJson(),
         );
     return (conflictId: conflictId.value, mutationId: mutationId.value);
+  } finally {
+    await db.close();
+  }
+}
+
+/// Leaves the contest [contestName] as after a first upload whose answer never
+/// came, or, with [inDoubt] false, takes that back.
+Future<void> setFirstUploadInDoubt(
+  String contestName, {
+  required bool inDoubt,
+}) async {
+  final db = SoarScoreDatabase(
+    NativeDatabase(File(await NativeBootstrap.databasePath(demo: true))),
+    profile: DatabaseProfile.native,
+  );
+  try {
+    final contest = (await Repository(
+      db,
+    ).contestRepository.getAll()).singleWhere((c) => c.name == contestName);
+    final store = DriftSyncStore(db);
+    if (inDoubt) {
+      if (await store.beginFirstUpload(contest.id) == null) {
+        throw StateError('$contestName does not qualify for a first upload');
+      }
+    } else {
+      await store.abandonFirstUpload(contest.id);
+    }
   } finally {
     await db.close();
   }

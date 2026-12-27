@@ -13,6 +13,9 @@ abstract interface class SyncGateway {
 
   Future<SyncExchangeResponse> exchange(SyncExchangeRequest request);
 
+  /// Stores a contest the service has never seen, all of it or nothing.
+  Future<SyncFirstUploadResponse> firstUpload(SyncFirstUploadRequest request);
+
   Future<SystemDataResponse> systemData({
     required int afterSequence,
     String? pageToken,

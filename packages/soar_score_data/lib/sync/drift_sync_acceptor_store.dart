@@ -7,6 +7,7 @@ import '../repositories/unique_violation.dart';
 import '../schema/table_group.dart';
 import '../schema/tables/conflict_records_table.dart';
 import 'assignment_markers.dart';
+import 'buffered_acceptor_transaction.dart';
 import 'contest_archiver.dart';
 import 'contest_gate.dart';
 import 'entity_stores.dart';
@@ -39,6 +40,24 @@ class DriftSyncAcceptorStore implements core.SyncAcceptorStore {
       throw asConstraintError(error) ?? error;
     }
   }
+
+  @override
+  Future<T> bufferedTransaction<T>(
+    Map<String, Set<core.Id>> rows,
+    Future<T> Function(core.SyncAcceptorTransaction tx) body,
+  ) => transaction((tx) async {
+    final direct = tx as _DriftSyncAcceptorTransaction;
+    final buffer = BufferedAcceptorTransaction(
+      _stores,
+      direct,
+      mutations: direct._mutations,
+      tombstones: direct._tombstones,
+    );
+    await buffer.preload(rows);
+    final result = await body(buffer);
+    await buffer.flush();
+    return result;
+  });
 
   @override
   Future<core.ContestArchiveBuild> buildContestArchive(

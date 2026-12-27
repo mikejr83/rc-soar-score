@@ -19,7 +19,10 @@ class FakeSyncStore implements SyncStore {
   @override
   Future<List<MutationRecord>> pendingMutations(SyncScopeKey scope) async => [
     for (final m in mutations)
-      if (m.outcome == MutationOutcome.pending) m,
+      if (m.outcome == MutationOutcome.pending &&
+          (importOwner == null ||
+              (scope is ContestScopeKey) == (m.contestId != null)))
+        m,
   ];
 
   @override
@@ -137,6 +140,51 @@ class FakeSyncStore implements SyncStore {
     log.add('cursor:$lastSyncedSequence');
     cursors[scope] = lastSyncedSequence;
     if (syncedAt != null) this.syncedAt[scope] = syncedAt;
+  }
+
+  /// Who owns the contest while it can go up in one first upload.
+  Id? importOwner;
+
+  /// Whether a first upload may have reached the service.
+  var uploadMarked = false;
+
+  @override
+  Future<Id?> firstUploadOwner(Id contestId) async =>
+      mutations.every((m) => m.outcome == MutationOutcome.pending)
+      ? importOwner
+      : null;
+
+  @override
+  Future<List<MutationRecord>?> beginFirstUpload(Id contestId) async {
+    if (await firstUploadOwner(contestId) == null) return null;
+    log.add('begin');
+    uploadMarked = true;
+    return pendingMutations(ContestScopeKey(contestId));
+  }
+
+  @override
+  Future<void> completeFirstUpload(
+    Id contestId, {
+    required Map<Id, int> accepted,
+    required int acknowledgedSequence,
+    required DateTime at,
+  }) async {
+    log.add('complete:${accepted.length}');
+    for (final MapEntry(key: id, value: sequence) in accepted.entries) {
+      final index = mutations.indexWhere((m) => m.id == id);
+      mutations[index] = MutationRecord.fromJson({
+        ...mutations[index].toJson(),
+        'outcome': 'Accepted',
+        'sequence': sequence,
+      });
+    }
+    cursors[ContestScopeKey(contestId)] = acknowledgedSequence;
+  }
+
+  @override
+  Future<void> abandonFirstUpload(Id contestId) async {
+    log.add('abandon');
+    uploadMarked = false;
   }
 
   @override

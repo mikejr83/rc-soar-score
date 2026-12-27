@@ -35,4 +35,8 @@ abstract final class SyncCapabilities {
   /// resets the assignment in place, retaining attempts and official versions,
   /// guarded by its score revision (version 1).
   static const String discardScore = 'discard_score';
+
+  /// Stores a contest the service has never seen, with its whole history, in
+  /// one transaction: `POST /sync/first-upload` (version 1).
+  static const String firstUpload = 'first_upload';
 }

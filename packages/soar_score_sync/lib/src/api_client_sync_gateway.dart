@@ -22,6 +22,10 @@ class ApiClientSyncGateway implements SyncGateway {
       _client.exchange(request);
 
   @override
+  Future<SyncFirstUploadResponse> firstUpload(SyncFirstUploadRequest request) =>
+      _client.firstUpload(request);
+
+  @override
   Future<SystemDataResponse> systemData({
     required int afterSequence,
     String? pageToken,

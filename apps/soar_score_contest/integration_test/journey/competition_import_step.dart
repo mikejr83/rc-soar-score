@@ -7,6 +7,7 @@ import 'package:soar_score_core/soar_score_core.dart';
 import '../support/interact.dart';
 import '../support/launch_app.dart';
 import '../support/pump_until_gone.dart';
+import '../support/sync_fixture.dart';
 import 'gs_fixture_file_native.dart'
     if (dart.library.js_interop) 'gs_fixture_file_web.dart';
 import 'journey.dart';
@@ -104,7 +105,7 @@ GliderScoreImportResult _snapshot({int scoredRounds = 2}) {
 /// Restores a GliderScore competition as a contest with its draw and scores,
 /// restores the same file again (nothing changes), then a later copy of it in
 /// which the last round is not scored yet, which replaces the contest in
-/// place. Native only: the web build holds no local data.
+/// place. In between, a first upload without an answer blocks replacing it. Native only: the web build holds no local data.
 ///
 /// The file chooser and the GliderScore reader are replaced, as for the pilot
 /// import; the file itself is a stand-in that only gives the import something
@@ -259,6 +260,23 @@ Future<void> importCompetitionsFromGliderScore(
   await pumpUntilGone(tester, _key('competition-import-dialog'));
   await scrollListTo(tester, row);
   expect(row, findsOneWidget);
+
+  // An upload whose answer never came: the service may hold the contest, so
+  // the import does not replace it. The upload itself needs a service; the
+  // sync slices of soar_score_server cover it.
+  await setFirstUploadInDoubt(_spring, inDoubt: true);
+  await tapVisible(tester, _key('import-competitions'));
+  await pumpUntilFound(tester, _key('competition-import-row-1'));
+  expect(
+    find.descendant(
+      of: _key('competition-import-row-1'),
+      matching: find.textContaining(l10n.competitionImportTargetSynced),
+    ),
+    findsOneWidget,
+  );
+  await tapVisible(tester, find.text(l10n.cancelButton));
+  await pumpUntilGone(tester, _key('competition-import-dialog'));
+  await setFirstUploadInDoubt(_spring, inDoubt: false);
 
   // Third run: a later copy of the file in which the last round is not
   // scored yet. The contest it made is replaced in place, and left open.

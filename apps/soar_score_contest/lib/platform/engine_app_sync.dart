@@ -62,7 +62,7 @@ class EngineAppSync implements AppSync {
 
   @override
   Future<void> syncNow(core.SyncScopeKey scope) async {
-    await _engine.syncScope(scope);
+    await _engine.syncScope(scope, manual: true);
   }
 
   @override
@@ -171,5 +171,6 @@ class EngineAppSync implements AppSync {
     SyncFailureKind.updateRequired => SyncProblem.updateRequired,
     SyncFailureKind.inactiveInstallation => SyncProblem.inactiveInstallation,
     SyncFailureKind.unsupportedChange => SyncProblem.unsupportedChange,
+    SyncFailureKind.firstUploadRefused => SyncProblem.firstUploadRefused,
   };
 }

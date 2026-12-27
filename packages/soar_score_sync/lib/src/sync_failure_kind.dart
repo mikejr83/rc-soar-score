@@ -21,4 +21,9 @@ enum SyncFailureKind {
   /// it does not know). The cursor stays before it so nothing is lost; the
   /// installation needs an update.
   unsupportedChange,
+
+  /// The service refused the first upload of an imported contest because of
+  /// one of its records. It stored nothing, and every change stays pending.
+  /// The upload is not repeated by itself until the contest changes.
+  firstUploadRefused,
 }

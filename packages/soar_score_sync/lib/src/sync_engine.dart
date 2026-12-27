@@ -24,7 +24,9 @@ const _finishUpload = 'finish';
 
 /// Keeps the local store in step with the service, one scope at a time.
 ///
-/// A sync pulls first and only then pushes the outbox. Changes are stored
+/// A sync pulls first and only then pushes the outbox. Only an imported
+/// contest the service has never seen is sent before the pull, in one request
+/// (see [SyncGateway.firstUpload]). Changes are stored
 /// through the [ReplicatedChangeApplier], which never creates pending
 /// mutations, and the cursor moves only after the changes it covers are
 /// stored, so repeating a sync after a timeout is safe.
@@ -63,6 +65,13 @@ class SyncEngine {
   // read again when the service refuses the operation as unknown.
   bool _promoteScore = false;
   bool _discardScore = false;
+
+  // Whether the service lists `first_upload`.
+  bool _firstUpload = false;
+
+  // The mutations of each contest whose first upload the service refused.
+  // The same set is not sent again unless the director asks for a sync.
+  final _refusedUploads = <Id, Set<Id>>{};
   DateTime? _capabilitiesReadAt;
 
   // Per scope, the `promote_score` intents held back because the service does
@@ -86,8 +95,14 @@ class SyncEngine {
   /// Syncs run one after another; asking again while one runs queues behind
   /// it. Returns why the sync failed, or null when it completed (or the scope
   /// is not synced at all, see [SyncScopeState.skipReason]).
-  Future<SyncFailureKind?> syncScope(SyncScopeKey scope) {
-    final result = _tail.then((_) => _syncScope(scope));
+  ///
+  /// [manual] says the director asked for it. Only then is a first upload the
+  /// service refused sent again unchanged.
+  Future<SyncFailureKind?> syncScope(
+    SyncScopeKey scope, {
+    bool manual = false,
+  }) {
+    final result = _tail.then((_) => _syncScope(scope, manual: manual));
     _tail = result.then((_) {}, onError: (_) {});
     return result;
   }
@@ -200,7 +215,10 @@ class SyncEngine {
     await _outcomes.close();
   }
 
-  Future<SyncFailureKind?> _syncScope(SyncScopeKey scope) async {
+  Future<SyncFailureKind?> _syncScope(
+    SyncScopeKey scope, {
+    required bool manual,
+  }) async {
     final syncable = await _config.isSyncable?.call(scope) ?? true;
     if (!syncable) {
       _logger.info(
@@ -218,7 +236,7 @@ class SyncEngine {
     try {
       final SyncFailureKind? failure;
       try {
-        failure = await _runScope(scope);
+        failure = await _runScope(scope, manual: manual);
         await _refresh(scope, failure: failure);
       } on Object catch (error) {
         // Local finalization can throw too (for example a store that rejects
@@ -237,7 +255,14 @@ class SyncEngine {
 
   /// The exchanges of one sync and the recording of its time. Returns why it
   /// failed, or null.
-  Future<SyncFailureKind?> _runScope(SyncScopeKey scope) async {
+  Future<SyncFailureKind?> _runScope(
+    SyncScopeKey scope, {
+    bool manual = false,
+  }) async {
+    if (scope is ContestScopeKey) {
+      final failure = await _uploadImported(scope, manual: manual);
+      if (failure != null) return failure;
+    }
     final failure = await _guard(() async {
       await _prepare();
       final cursor = await _store.readCursor(scope);
@@ -262,6 +287,110 @@ class SyncEngine {
       );
     }
     return failure;
+  }
+
+  /// Sends an imported contest the service has never seen in one request, when
+  /// the service takes that. Returns why the sync cannot go on, or null when it
+  /// goes on with a pull and a push: after the upload, for what changed since,
+  /// or instead of it.
+  ///
+  /// This runs before the first pull: after a lost answer the service holds
+  /// the contest, and a pull would bring all of it back.
+  Future<SyncFailureKind?> _uploadImported(
+    ContestScopeKey scope, {
+    required bool manual,
+  }) async {
+    final owner = await _store.firstUploadOwner(scope.contestId);
+    if (owner == null) return null;
+    final unprepared = await _guard(_prepare);
+    if (unprepared != null) return unprepared;
+    if (!_firstUpload) return null;
+    // The contest refers to participants, models and roles by id, so the
+    // service needs them first. This also finds a lost connection before the
+    // upload is marked as started.
+    final director = DirectorScopeKey(owner);
+    if (await _config.isSyncable?.call(director) ?? true) {
+      final failure = await _runScope(director);
+      await _refresh(director, failure: failure);
+      if (failure != null) return failure;
+    }
+    return _guard(() => _sendFirstUpload(scope, manual: manual));
+  }
+
+  Future<void> _sendFirstUpload(
+    ContestScopeKey scope, {
+    required bool manual,
+  }) async {
+    final contestId = scope.contestId;
+    final refused = _refusedUploads[contestId];
+    if (refused != null && !manual) {
+      final ids = {for (final m in await _store.pendingMutations(scope)) m.id};
+      if (ids.length == refused.length && ids.containsAll(refused)) {
+        throw const _FirstUploadHeld();
+      }
+    }
+    final started = await _store.beginFirstUpload(contestId);
+    if (started == null) return;
+    final pending = inDependencyOrder(started);
+    final request = SyncFirstUploadRequest(
+      protocolVersion: _config.protocolVersion,
+      schemaVersion: _config.schemaVersion,
+      installationId: _config.installationId,
+      contestId: contestId,
+      mutations: pending.map(mutationToDto).toList(),
+    );
+    if (pending.length > _config.maxExchangeMutations ||
+        utf8.encode(jsonEncode(request.toJson())).length >
+            _config.maxExchangeBytes) {
+      _logger.info(
+        'First upload too large for one request: '
+        'scope=${syncScopeLabel(scope)} pending=${pending.length}',
+      );
+      return;
+    }
+    final watch = Stopwatch()..start();
+    final SyncFirstUploadResponse response;
+    try {
+      response = await _gateway.firstUpload(request);
+    } on Object catch (error) {
+      _logger.warning(
+        'First upload failed: scope=${syncScopeLabel(scope)} '
+        'sent=${pending.length} error=${_describeError(error)} '
+        'duration=${watch.elapsedMilliseconds} ms',
+      );
+      if (error is SyncRefusedError) {
+        if (error.reason == SyncReasonCode.firstUploadNotApplicable) return;
+        if (error.reason == SyncReasonCode.firstUploadRefused) {
+          _refusedUploads[contestId] = {for (final m in pending) m.id};
+          await _store.abandonFirstUpload(contestId);
+        }
+      }
+      if (error is ApiHttpError && error.statusCode == 404) {
+        // The service was replaced by one without the operation.
+        _firstUpload = false;
+        return;
+      }
+      rethrow;
+    }
+    final ids = {for (final m in pending) m.clientMutationId: m.id};
+    await _store.completeFirstUpload(
+      contestId,
+      accepted: {
+        for (final r in response.results)
+          if (r.outcome == MutationOutcome.accepted)
+            ?ids[r.clientMutationId]: r.sequence!,
+      },
+      acknowledgedSequence: response.acknowledgedSequence,
+      at: _config.now(),
+    );
+    _refusedUploads.remove(contestId);
+    _bumpRevision(scope);
+    _logger.info(
+      'First upload stored: scope=${syncScopeLabel(scope)} '
+      'sent=${pending.length} accepted=${response.results.length} '
+      'cursor=${response.acknowledgedSequence} '
+      'duration=${watch.elapsedMilliseconds} ms',
+    );
   }
 
   /// [pending] without the `promote_score` intents the service cannot take.
@@ -546,6 +675,7 @@ class SyncEngine {
       }
       _promoteScore = info.supports(SyncCapabilities.promoteScore);
       _discardScore = info.supports(SyncCapabilities.discardScore);
+      _firstUpload = info.supports(SyncCapabilities.firstUpload);
       _capabilitiesReadAt = _config.now();
       _versionsChecked = true;
     }
@@ -860,6 +990,8 @@ class SyncEngine {
       return null;
     } on _UpdateRequired {
       return SyncFailureKind.updateRequired;
+    } on _FirstUploadHeld {
+      return SyncFailureKind.firstUploadRefused;
     } on _UnsupportedChange catch (error) {
       _logger.warning(
         'Unsupported change from the service: sequence=${error.sequence} '
@@ -870,6 +1002,9 @@ class SyncEngine {
       if (error.requiresUpdate) return SyncFailureKind.updateRequired;
       if (error.reason == SyncReasonCode.inactiveInstallation) {
         return SyncFailureKind.inactiveInstallation;
+      }
+      if (error.reason == SyncReasonCode.firstUploadRefused) {
+        return SyncFailureKind.firstUploadRefused;
       }
       return SyncFailureKind.serverError;
     } on ApiNetworkError {
@@ -946,6 +1081,11 @@ class SyncEngine {
 /// The service's version range excludes this installation.
 class _UpdateRequired implements Exception {
   const _UpdateRequired();
+}
+
+/// The service refused this first upload before, and it has not changed.
+class _FirstUploadHeld implements Exception {
+  const _FirstUploadHeld();
 }
 
 /// The applier cannot store a change the service sent.

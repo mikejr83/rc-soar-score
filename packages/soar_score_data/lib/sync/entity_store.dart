@@ -85,6 +85,26 @@ class EntityStore<T extends Object> {
     return found;
   }
 
+  /// The rows whose [column] is one of [values], as stored JSON; see
+  /// [whereIdIn].
+  Future<List<Map<String, Object?>>> whereIdInJson(
+    String column,
+    Iterable<core.Id> values,
+  ) async {
+    final ids = values.toSet().toList();
+    return [
+      for (var start = 0; start < ids.length; start += 400)
+        ...await _mapper.where(
+          '$column IN '
+          '(${List.filled((ids.length - start).clamp(0, 400), '?').join(', ')})',
+          [
+            for (final id in ids.skip(start).take(400))
+              Variable<String>(id.value),
+          ],
+        ),
+    ];
+  }
+
   /// The entities whose text [column] equals [value], in [orderBy] order.
   ///
   /// [column] is a column name from the schema, never user input.
@@ -170,6 +190,15 @@ class EntityStore<T extends Object> {
   /// Inserts [json], failing when a row with the same key is stored. See
   /// [TableMapper.insert].
   Future<void> insertJson(Map<String, Object?> json) => _mapper.insert(json);
+
+  /// Inserts every row in order, many to a statement. See
+  /// [TableMapper.insertAll].
+  Future<void> insertAllJson(List<Map<String, Object?>> rows) =>
+      _mapper.insertAll(rows);
+
+  /// See [TableMapper.normalize].
+  Map<String, Object?> normalize(Map<String, Object?> json) =>
+      _mapper.normalize(json);
 
   /// Inserts the rows not stored yet and leaves stored ones alone; returns how
   /// many were inserted. See [TableMapper.insertMissing].
