@@ -1488,16 +1488,21 @@ class MutationProcessor {
         'The score refers to a flight group the service does not have yet.',
       );
     }
-    if (placeholder['locked_by'] != null) {
-      return (
-        SyncReasonCode.locked,
-        'The score is locked. Unlock it to change it.',
-      );
+    // Score, group and round locks (#151) do not refuse a director's change:
+    // the contest app's screens block it, and a restored or offline contest
+    // uploads its locked rounds before their scores.
+    if (m.authority != Authority.director) {
+      if (placeholder['locked_by'] != null) {
+        return (
+          SyncReasonCode.locked,
+          'The score is locked. Unlock it to change it.',
+        );
+      }
+      // A locked round or group blocks every score in it, whatever the slot's
+      // own flag says.
+      final containerLock = await _containerLockProblem(tx, placeholder);
+      if (containerLock != null) return containerLock;
     }
-    // A locked round or group blocks every score in it (#151), whatever the
-    // slot's own flag says.
-    final containerLock = await _containerLockProblem(tx, placeholder);
-    if (containerLock != null) return containerLock;
     if (m.entityType == 'OfficialScore') {
       final attemptId = entity['score_attempt_id'];
       if (attemptId is! String ||

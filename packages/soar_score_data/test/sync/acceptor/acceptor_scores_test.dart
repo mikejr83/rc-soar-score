@@ -138,7 +138,7 @@ void _tests(Backend backend) {
     ]);
   });
 
-  test('a locked score rejects further attempts', () async {
+  test('a locked score rejects a helper\'s further attempts', () async {
     await enterScore();
     await harness.exchange(scope, mutations: await harness.outbox(scope));
     final attempt =
@@ -160,7 +160,7 @@ void _tests(Backend backend) {
         harness.save('ScoreAttempt', {
           ...attempt.toJson(),
           'id': core.Id.create().value,
-        }),
+        }, authority: core.Authority.helper),
       ],
     );
 

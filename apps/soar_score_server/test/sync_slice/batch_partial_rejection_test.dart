@@ -6,9 +6,9 @@ import 'sync_slice_support.dart';
 /// Scenario 4 (ticket 037, issue #91): "Batch with one rejected mutation:
 /// siblings commit and only the failed one remains in the outbox."
 ///
-/// Two score entries go up in one batch while the first slot's placeholder is
-/// locked on the service in the meantime. The free slot's mutations commit;
-/// the locked slot's are rejected and stay in the outbox as rejected, and
+/// Two score entries go up in one batch while the first slot's assignment is
+/// replaced on the service in the meantime. The other slot's mutations commit;
+/// the replaced slot's are rejected and stay in the outbox as rejected, and
 /// nothing of the free slot is rejected.
 void main() {
   forEachSyncSliceBackend((backend) {
@@ -37,7 +37,7 @@ void main() {
         laptop,
         contestId,
         slots[0],
-        clientMutationId: 'entry-locked',
+        clientMutationId: 'entry-replaced',
       );
       await enterOfficial(
         laptop,
@@ -46,15 +46,14 @@ void main() {
         clientMutationId: 'entry-free',
       );
 
-      // The service locks the first slot's placeholder before the batch
+      // The service replaces the first slot's assignment before the batch
       // arrives: its mutations are refused, the other slot's are not.
-      await server.stores.of('ScorePlaceholder').upsertJson({
-        ...(await server.stores.of('ScorePlaceholder').all())
-            .cast<core.ScorePlaceholder>()
-            .firstWhere((p) => p.assignmentId == slots[0])
-            .toJson(),
-        'locked_by': server.director.value,
-        'locked_at': '2026-10-14T00:00:00Z',
+      final first = (await server.stores.of('MatrixAssignment').all())
+          .cast<core.MatrixAssignment>()
+          .firstWhere((a) => a.id == slots[0]);
+      await server.stores.of('MatrixAssignment').upsertJson({
+        ...first.toJson(),
+        'superseded_by_assignment_id': slots[1].value,
       });
 
       expect(await laptop.sync(scope), isNull);
@@ -67,24 +66,24 @@ void main() {
           .cast<core.ScorePlaceholder>()
           .firstWhere((p) => p.assignmentId == slots[1]);
       expect(storedFree.state, core.ScorePlaceholderState.official);
-      final storedLocked = (await server.stores.of('ScorePlaceholder').all())
+      final storedReplaced = (await server.stores.of('ScorePlaceholder').all())
           .cast<core.ScorePlaceholder>()
           .firstWhere((p) => p.assignmentId == slots[0]);
-      expect(storedLocked.state, isNot(core.ScorePlaceholderState.official));
+      expect(storedReplaced.state, isNot(core.ScorePlaceholderState.official));
 
       // Only the failed score's mutations remain in the outbox, as rejected;
       // the siblings left the outbox as accepted. The failed entry's contest
       // transition to Running failed with it (dependency_failed).
-      final lockedPlaceholder = (await laptop
+      final replacedPlaceholder = (await laptop
           .repository
           .scorePlaceholderRepository
           .findForAssignment(slots[0]))!;
-      final lockedAttempt =
+      final replacedAttempt =
           (await laptop.repository.scoreAttemptRepository.listForPlaceholder(
-            lockedPlaceholder.id,
+            replacedPlaceholder.id,
           )).single;
-      final lockedOfficials = await laptop.repository.officialScoreRepository
-          .listForPlaceholder(lockedPlaceholder.id);
+      final replacedOfficials = await laptop.repository.officialScoreRepository
+          .listForPlaceholder(replacedPlaceholder.id);
       final freePlaceholder = (await laptop
           .repository
           .scorePlaceholderRepository
@@ -96,9 +95,9 @@ void main() {
       final freeOfficials = await laptop.repository.officialScoreRepository
           .listForPlaceholder(freePlaceholder.id);
       final failedChain = {
-        lockedPlaceholder.id.value,
-        lockedAttempt.id.value,
-        for (final official in lockedOfficials) official.id.value,
+        replacedPlaceholder.id.value,
+        replacedAttempt.id.value,
+        for (final official in replacedOfficials) official.id.value,
         contestId.value,
       };
       final freeChain = {
@@ -119,8 +118,8 @@ void main() {
       final refusedAttempt = rejected.firstWhere(
         (m) => m.entityType == 'ScoreAttempt',
       );
-      expect(refusedAttempt.entityId, lockedAttempt.id);
-      expect(refusedAttempt.reasonCode, 'locked');
+      expect(refusedAttempt.entityId, replacedAttempt.id);
+      expect(refusedAttempt.reasonCode, 'stale_source');
 
       // Every mutation reached an outcome: nothing waits to be sent again.
       expect(await laptop.pendingCount(scope), 0);

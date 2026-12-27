@@ -580,6 +580,9 @@ class ScoringController extends ChangeNotifier {
   Future<bool> save(ScoringRow row, {String? reason}) async {
     final draft = draftOf(row);
     if (saveOf(row.id).isBusy || draft.problems.isNotEmpty) return false;
+    // The server takes a director's change through score, group and round
+    // locks, so the app has to hold it back.
+    if (_refuseLocked(row)) return false;
     if (draft.needsZeroConfirmation && !draft.zeroConfirmed) return false;
     _saves[row.id] = RowSave.saving;
     notifyListeners();
@@ -646,6 +649,18 @@ class ScoringController extends ChangeNotifier {
     return false;
   }
 
+  /// Marks [row] refused and returns true when entry is closed for it: a
+  /// lock that arrived after the director typed.
+  bool _refuseLocked(ScoringRow row) {
+    if (block == null && !row.isLocked) return false;
+    _saves[row.id] = RowSave(
+      RowSaveKind.refused,
+      message: block?.message ?? 'This score is locked.',
+    );
+    notifyListeners();
+    return true;
+  }
+
   /// Dirty rows that [saveAll] would save as a zero the director has not
   /// confirmed yet (a motor restart, out of bounds or no altitude).
   List<ScoringRow> unconfirmedZeroRows({bool editedOnly = false}) => [
@@ -685,6 +700,7 @@ class ScoringController extends ChangeNotifier {
     }
     for (final row in saveCandidates(editedOnly: editedOnly)) {
       if (isPenaltyRemoval(row) && removalReason(row.id) == null) continue;
+      if (_refuseLocked(row)) continue;
       final draft = draftOf(row);
       if (draft.needsZeroConfirmation) draft.confirmZero();
       batch.add(row);

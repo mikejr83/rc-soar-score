@@ -216,9 +216,9 @@ class _GatedRepository extends Repository {
       gated ??= _GatedStore(super.syncAcceptorStore);
 }
 
-/// A locked round or group refuses synced scores like a locked score does
-/// (#151), whether the lock is there before the contest gate or lands behind
-/// it.
+/// A locked round or group refuses a helper's synced scores (#151), whether
+/// the lock is there before the contest gate or lands behind it. A director's
+/// are taken: the contest app's screens are what hold those back.
 void _tests(Backend backend) {
   late AcceptorHarness harness;
   late core.Id contestId;
@@ -309,13 +309,16 @@ void _tests(Backend backend) {
     }
   }
 
-  Future<SyncMutation> changeTo(String type) async {
+  Future<SyncMutation> changeTo(
+    String type, {
+    core.Authority authority = core.Authority.helper,
+  }) async {
     final stored =
         (await harness.server.stores.of(type).all()).single as dynamic;
     return harness.save(type, {
       ...(stored.toJson() as Map<String, Object?>),
       'id': core.Id.create().value,
-    });
+    }, authority: authority);
   }
 
   Future<SyncExchangeOutput> send(SyncMutation mutation) => service.exchange(
@@ -352,6 +355,16 @@ void _tests(Backend backend) {
         expect(out.results.single.reasonCode, 'locked');
         expect(out.results.single.outcome, core.MutationOutcome.rejected);
         expect(out.results.single.reasonCode, 'locked');
+      });
+
+      test('a $name lock does not refuse a director\'s $type', () async {
+        await lock(null);
+
+        final out = await send(
+          await changeTo(type, authority: core.Authority.director),
+        );
+
+        expect(out.results.single.reasonCode, isNot('locked'));
       });
     }
   }

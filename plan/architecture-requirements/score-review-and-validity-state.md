@@ -77,7 +77,7 @@ There is no timed window. The pilot who submits the last score in a scope has th
 
 ### Locked
 
-The contest director can lock scores. Locking scores prevents the scores from being modified. Score review requests cannot be submitted for locked scores. Locks can be enacted at the score, group, round, or contest level. Once scores for a group or round become official, the director may lock them so that they are not inadvertently modified or subject to further review requests.
+The contest director can lock scores. Locking scores prevents the scores from being modified. Score review requests cannot be submitted for locked scores. Locks can be enacted at the score, group, round, or contest level. A score, group or round lock exists to stop accidental changes. The service refuses participant and helper score entry under it; for the director the contest app blocks the change in its screens, and the service does not refuse it. The contest lock is refused by the service for everyone. Once scores for a group or round become official, the director may lock them so that they are not inadvertently modified or subject to further review requests.
 
 ## Score Review States
 

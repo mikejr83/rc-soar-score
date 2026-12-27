@@ -200,13 +200,13 @@ The same operation id with a different payload is refused (`operation_mismatch`)
 
 ### Decision on the service
 
-The service decides the intent inside the contest's score gate, in one transaction, with the checks of the hosted route: contest and slot exist, `current_attempt_id` is the source, the placeholder's score revision is the expected one, the contest, round, group and score are not locked, and the stored values pass the discipline's validation. If all hold, the service stores the official version (selection origin `Manual`, `set_by` the session's account), updates the placeholder, supersedes the slot's open reviews and writes the audit events, then records the intent as `Accepted` with a sequence. No generic merge, no renumbering of the official revision.
+The service decides the intent inside the contest's score gate, in one transaction, with the checks of the hosted route: contest and slot exist, `current_attempt_id` is the source, the placeholder's score revision is the expected one, the contest is not locked, and the stored values pass the discipline's validation. If all hold, the service stores the official version (selection origin `Manual`, `set_by` the session's account), updates the placeholder, supersedes the slot's open reviews and writes the audit events, then records the intent as `Accepted` with a sequence. No generic merge, no renumbering of the official revision.
 
 | Situation                                                   | Result                                                                                                  |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | All checks hold                                             | `Accepted` with the new `revision` and `sequence`                                                       |
 | Another submission B (or a newer official score) is current | `Rejected`, `stale_source`. Nothing is written: B and all reviews stay, no placeholder counter advances |
-| Contest, round, group or score locked                       | `Rejected`, `locked`                                                                                    |
+| Contest locked                                              | `Rejected`, `locked`                                                                                    |
 | Slot or source unknown, or stored values invalid            | `Rejected`, `invalid_payload`                                                                           |
 | Installation without an open activation                     | `Rejected`, `inactive_installation`                                                                     |
 | Operation or version unknown                                | `Rejected`, `unsupported_operation`                                                                     |
@@ -297,7 +297,7 @@ One list, shared by server and client, defined in `soar_score_core`:
 
 ## Authority and Resolution
 
-The acceptor applies the authority table in [offline-synchronization.md](offline-synchronization.md#authority-and-conflict-resolution). Last-write-wins is never used for authoritative data. Original score attempts are immutable; official scores follow the director's latest authorized decision; locked scores and states that disallow modification are rejected with `locked`. Derived values are never accepted as input.
+The acceptor applies the authority table in [offline-synchronization.md](offline-synchronization.md#authority-and-conflict-resolution). Last-write-wins is never used for authoritative data. Original score attempts are immutable; official scores follow the director's latest authorized decision; states that disallow modification are rejected with `locked`. Score, group and round locks refuse a helper's change, not a director's: the contest app blocks those in its screens (see [score-review-and-validity-state.md](score-review-and-validity-state.md#locked)). Derived values are never accepted as input.
 
 ## Current implementation notes
 

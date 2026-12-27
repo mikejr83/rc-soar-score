@@ -352,7 +352,7 @@ void _tests(SliceBackend backend) {
     expect(current!.components['time_flown'], 500);
   });
 
-  test('a locked round, group or score refuses the adoption', () async {
+  test('a locked round does not refuse the director\'s adoption', () async {
     await submitFirst();
     final slot = await repository.matrixAssignmentRepository.findById(slotId);
     final round = await repository.roundRepository.findById(
@@ -370,19 +370,10 @@ void _tests(SliceBackend backend) {
       ),
       metadata: meta('lock-round'),
     );
-    await expectLater(
-      promote(),
-      throwsA(
-        isA<core.ContestStateError>().having(
-          (e) => e.code,
-          'code',
-          'round_locked',
-        ),
-      ),
-    );
+    await promote();
     expect(
       (await placeholderOf(1, 1)).state,
-      core.ScorePlaceholderState.submitted,
+      core.ScorePlaceholderState.official,
     );
   });
 
