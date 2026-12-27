@@ -162,10 +162,7 @@ void main() {
         scored: _all(2)..remove((1, 1)),
       );
       expect(facts.resultStatus, ResultStatus.official);
-      expect(
-        ReportAvailability.of(ReportKind.standings, facts).notes,
-        isEmpty,
-      );
+      expect(ReportAvailability.of(ReportKind.standings, facts).notes, isEmpty);
     });
   });
 
