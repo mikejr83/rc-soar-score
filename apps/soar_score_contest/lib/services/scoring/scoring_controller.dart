@@ -251,10 +251,17 @@ class ScoringController extends ChangeNotifier {
     // A slot another reader applied while this read was out is newer.
     final kept = <Id>{};
     var next = _keepNewer(loaded, versions, kept);
-    // A save in flight answers with its own copy of the slot.
+    // A save in flight answers with its own copy of the slot. A lock set
+    // meanwhile is taken at once: rows still waiting to be sent honour it.
+    final read = {
+      for (final slot in next.scores.slots)
+        slot.placeholder.assignmentId: slot.placeholder,
+    };
     for (final row in before.values) {
       final slot = row.slot;
-      if (saveOf(row.id).isBusy && slot != null) next = next.withSlot(slot);
+      if (saveOf(row.id).isBusy && slot != null) {
+        next = next.withSlot(_withLockOf(slot, read[row.id]));
+      }
     }
     data = next;
     _clampGroup();
@@ -294,6 +301,31 @@ class ScoringController extends ChangeNotifier {
     _syncReads++;
     await _loadResults();
     notifyListeners();
+  }
+
+  /// [slot] with the score lock of [read], the same slot as just read.
+  static ScoreSlot _withLockOf(ScoreSlot slot, ScorePlaceholder? read) {
+    final held = slot.placeholder;
+    if (read == null || read.lockedAt == held.lockedAt) return slot;
+    return ScoreSlot(
+      placeholder: ScorePlaceholder(
+        id: held.id,
+        contestId: held.contestId,
+        contestParticipationId: held.contestParticipationId,
+        assignmentId: held.assignmentId,
+        state: held.state,
+        scoreRevision: held.scoreRevision,
+        currentAttemptId: held.currentAttemptId,
+        lockedBy: read.lockedBy,
+        lockedAt: read.lockedAt,
+        reviewClosedScoreRevision: held.reviewClosedScoreRevision,
+        revision: held.revision,
+      ),
+      officialScore: slot.officialScore,
+      pendingAttempt: slot.pendingAttempt,
+      pendingPromotion: slot.pendingPromotion,
+      officialAttemptAuthority: slot.officialAttemptAuthority,
+    );
   }
 
   /// How many sync refreshes have been applied; a mark that was out while one
@@ -1277,6 +1309,7 @@ class ScoringController extends ChangeNotifier {
     var retry = 0;
     final moved = <ScoringRow>[];
     final waiting = <ScoringRow>[];
+    final closed = <ScoringRow>[];
     // Rows counted as retry (true) or refused (false) until a sync that ran
     // during the request shows another device decided them.
     final failedRows = <ScoringRow, bool>{};
@@ -1289,6 +1322,7 @@ class ScoringController extends ChangeNotifier {
           chunk.add(row);
         } else {
           _saves.remove(row.id);
+          closed.add(row);
           skipped.update(
             MarkOfficialSkip.closed,
             (n) => n + 1,
@@ -1395,11 +1429,15 @@ class ScoringController extends ChangeNotifier {
       // each is read again none of them may be promoted on what it shows, so
       // all are marked before the first read is awaited.
       _markUnread([
-        for (final row in [...moved, ...waiting, ...failedRows.keys]) row.id,
+        for (final row in [...moved, ...waiting, ...closed, ...failedRows.keys])
+          row.id,
       ]);
     }
     if (moved.isNotEmpty) {
       changed -= _settleChanged(moved, await _refreshSlots(moved));
+    }
+    if (closed.isNotEmpty && _syncReads != readsBefore) {
+      await _refreshSlots(closed);
     }
     if (waiting.isNotEmpty && _syncReads != readsBefore) {
       await _reconcile(waiting);

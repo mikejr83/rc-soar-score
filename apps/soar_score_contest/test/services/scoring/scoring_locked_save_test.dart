@@ -108,7 +108,7 @@ void main() {
     await pumpEventQueue();
     expect(server.entryRequests, 1);
     server.lockedScores.add(second);
-    await c.refresh();
+    await c.refreshAfterSync();
     server.holdBulk!.complete();
 
     expect(await saving, 1);
@@ -128,7 +128,8 @@ void main() {
     await pumpEventQueue();
     expect(server.promoteRequests, 1);
     server.lockedScores.add(second);
-    await c.refresh();
+    await c.refreshAfterSync();
+    expect(c.rows.firstWhere((r) => r.id == second).isLocked, isTrue);
     held.complete();
 
     final summary = await marking;
