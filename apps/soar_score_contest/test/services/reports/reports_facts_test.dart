@@ -34,7 +34,7 @@ void main() {
     expect(facts.lastScoredRound, 2);
     expect(facts.lastStoredStandingsRound, 1);
     expect(facts.resultStatus, ResultStatus.preliminary);
-    expect(facts.standing.missingByRound, {2: 3});
+    expect(facts.standing.missingByRound, isEmpty);
     expect(facts.standing.unofficialByRound, {2: 1});
     expect(StandingsOptions.of(const {}, facts).requestedTo, 1);
     expect(ScoreExportOptions.of(const {}, facts).requestedTo, 1);

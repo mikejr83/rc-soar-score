@@ -245,10 +245,7 @@ void main() {
       find.textContaining('The stored standings are out of date.'),
       findsOneWidget,
     );
-    expect(
-      find.textContaining('3 pilots have no score in round 2.'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('no score in round'), findsNothing);
 
     fixture.setStandingsStale(2, false);
     sync.state = AppSyncState(
@@ -263,10 +260,7 @@ void main() {
       find.textContaining('The stored standings are out of date.'),
       findsNothing,
     );
-    expect(
-      find.textContaining('3 pilots have no score in round 2.'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('no score in round'), findsNothing);
   });
 
   testWidgets('completed Reports needs a snapshot to open standings', (

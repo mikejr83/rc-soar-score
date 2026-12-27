@@ -322,7 +322,7 @@ void main() {
     expect(find.byKey(const ValueKey('progress-card')), findsOneWidget);
   });
 
-  testWidgets('a completed contest shows the card when scores are missing', (
+  testWidgets('a completed contest with blank flights hides the card', (
     tester,
   ) async {
     await pumpWorkspace(
@@ -336,8 +336,8 @@ void main() {
       }, state: LifecycleState.completed),
     );
 
-    expect(find.byKey(const ValueKey('attention-card')), findsOneWidget);
-    expect(find.text('3 scores missing in finished round'), findsOneWidget);
+    expect(find.byKey(const ValueKey('attention-card')), findsNothing);
+    expect(find.text('3 missing'), findsNothing);
   });
 
   testWidgets('before running the list is not on the page', (tester) async {
