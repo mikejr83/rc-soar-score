@@ -102,7 +102,7 @@ void main() {
     expect(attention.summary, 'Not available');
   });
 
-  test('a completed contest keeps its gaps in the last scored round', () {
+  test('a completed contest has no missing scores', () {
     final attention = NeedsAttention.of(
       _facts({
         (1, 1): at(0),
@@ -113,7 +113,7 @@ void main() {
       }, state: LifecycleState.completed),
     );
 
-    expect(attention.items.single.detail, 'Round 2: 3');
+    expect(attention.items, isEmpty);
   });
 
   group('more sources', () {

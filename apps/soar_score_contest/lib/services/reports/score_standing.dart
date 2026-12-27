@@ -7,7 +7,8 @@ import 'result_status.dart';
 ///
 /// The standings run up to the last round that has a score. Within those
 /// rounds a submission or review makes the result preliminary. A blank
-/// flight also does while the contest is open.
+/// flight also does while the contest is open. Once it is completed, a blank
+/// flight was not flown and is not reported as missing.
 class ScoreStanding {
   const ScoreStanding._({
     required this.status,
@@ -42,7 +43,7 @@ class ScoreStanding {
     }
     final missing = <int, int>{};
     for (final round in rounds) {
-      if (round.ordinal <= last && round.total > round.scored) {
+      if (!completed && round.ordinal <= last && round.total > round.scored) {
         missing[round.ordinal] = round.total - round.scored;
       }
     }
@@ -59,7 +60,7 @@ class ScoreStanding {
       }
     }
     return ScoreStanding._(
-      status: (completed || missing.isEmpty) && unofficial.isEmpty
+      status: missing.isEmpty && unofficial.isEmpty
           ? ResultStatus.official
           : ResultStatus.preliminary,
       lastScoredRound: last,
@@ -73,7 +74,8 @@ class ScoreStanding {
   /// The last round with a score; `null` when nothing is scored.
   final int? lastScoredRound;
 
-  /// Missing scores by round ordinal, for rounds up to [lastScoredRound].
+  /// Missing scores by round ordinal, for rounds up to [lastScoredRound];
+  /// empty once the contest is completed.
   final Map<int, int> missingByRound;
 
   /// Scores that are submitted or in review.

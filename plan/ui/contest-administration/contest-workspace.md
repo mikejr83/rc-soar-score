@@ -52,7 +52,7 @@ Actions are explicit and state-driven:
 
 - Open or close participant scoring access independently of lifecycle.
 - Lock or unlock administration with a confirmation that identifies blocked mutations.
-- Complete a running contest after showing missing scores and unflown rounds; completion closes participant scoring.
+- Complete a running contest after showing missing scores and unflown rounds; completion closes participant scoring. A completed contest reports no missing scores: the Progress card, Needs attention and report notes treat a blank flight as not flown.
 - Publish or update the public projection through the publication flow.
 - Archive or unarchive local contest data without deleting it.
 

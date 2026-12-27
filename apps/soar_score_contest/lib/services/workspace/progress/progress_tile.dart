@@ -2,17 +2,19 @@ import 'package:equatable/equatable.dart';
 
 /// How a round tile of the progress card reads.
 enum ProgressTileState {
-  /// Every slot has a score.
+  /// Every slot has a score, or the contest is completed and the round has
+  /// at least one.
   scored,
 
-  /// A round behind the latest scored round that still lacks scores,
-  /// including one that was never flown.
+  /// A round behind the latest scored round of an open contest that still
+  /// lacks scores, including one that was never flown.
   missing,
 
   /// The latest scored round, not yet fully scored.
   inProgress,
 
-  /// A round ahead of the latest scored round, with no scores.
+  /// A round with no scores that is not missing any: ahead of the latest
+  /// scored round, or in a completed contest.
   notFlown,
 
   /// A round of a seeded contest that is planned but not drawn yet.

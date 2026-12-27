@@ -206,7 +206,7 @@ void main() {
   });
 
   for (final stale in [false, true]) {
-    testWidgets('completed standings show missing flights with stale=$stale', (
+    testWidgets('completed standings leave blank flights with stale=$stale', (
       tester,
     ) async {
       fixture = StandingsFixture(preliminary: true);
@@ -252,10 +252,7 @@ void main() {
       } else {
         expect(_text('PRELIMINARY'), findsNothing);
         expect(find.textContaining('Official.'), findsOneWidget);
-        expect(
-          find.textContaining('1 flight has no recorded score through round 2'),
-          findsOneWidget,
-        );
+        expect(find.textContaining('no recorded score'), findsNothing);
       }
     });
   }
@@ -301,10 +298,7 @@ void main() {
     expect(_text('R2 partial'), findsOneWidget);
     expect(_text('PRELIMINARY'), findsNothing);
     expect(find.textContaining('Official.'), findsOneWidget);
-    expect(
-      find.textContaining('3 flights have no recorded score'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('no recorded score'), findsNothing);
   });
 
   group('retired pilots', () {

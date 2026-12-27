@@ -204,21 +204,24 @@ void main() {
       expect((headline.roundsFlown, headline.scoreCount), (8, 192));
     });
 
-    test(
-      'gaps in the last scored round are missing, later rounds are not flown',
-      () {
-        final summary = deriveProgress(
-          progressRounds([24, 24, 22, 0]),
-          completed: true,
-          scoreCount: 70,
-        );
-        expect(summary.headline.allRoundsFlown, isFalse);
-        expect(summary.headline.roundsFlown, 3);
-        expect(summary.missingRounds, const [
-          MissingRound(ordinal: 3, missing: 2),
-        ]);
-      },
-    );
+    test('nothing is missing: gaps and skipped rounds were not flown', () {
+      final summary = deriveProgress(
+        progressRounds([22, 0, 24, 22, 0]),
+        completed: true,
+        scoreCount: 68,
+      );
+      expect(summary.headline.allRoundsFlown, isFalse);
+      expect(summary.headline.roundsFlown, 3);
+      expect(_states(summary), const [
+        ProgressTileState.scored,
+        ProgressTileState.notFlown,
+        ProgressTileState.scored,
+        ProgressTileState.scored,
+        ProgressTileState.notFlown,
+      ]);
+      expect((summary.tiles.first.scored, summary.tiles.first.total), (22, 24));
+      expect(summary.missingRounds, isEmpty);
+    });
 
     test('a completed contest without scores reads as no scores', () {
       final summary = deriveProgress(progressRounds([0, 0]), completed: true);

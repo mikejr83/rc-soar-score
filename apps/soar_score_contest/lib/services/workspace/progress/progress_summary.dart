@@ -18,11 +18,14 @@ import 'progress_tile.dart';
 ///
 /// - The *frontier* is the latest round, by ordinal, that has a score. A later
 ///   correction of an earlier round does not move it.
-/// - A round is *finished* once a later round has a score, or once the contest
-///   is completed. A finished round that lacks scores (including one never
-///   flown) is `missing`; the frontier round of a running contest that lacks
-///   scores is `inProgress`, and its pending group is only a [lag] note.
-///   Rounds after the frontier are `notFlown`, never missing.
+/// - While the contest is open, a round is *finished* once a later round has a
+///   score. A finished round that lacks scores (including one never flown) is
+///   `missing`; the frontier round that lacks scores is `inProgress`, and its
+///   pending group is only a [lag] note. Rounds after the frontier are
+///   `notFlown`, never missing.
+/// - A completed contest has nothing missing: scoring is closed, so a flight
+///   without a score was not flown. A round with any score is `scored`, one
+///   without is `notFlown`.
 class ProgressSummary extends Equatable {
   const ProgressSummary({
     required this.headline,
@@ -163,11 +166,7 @@ class ProgressSummary extends Equatable {
     int? frontier,
     bool completed,
   ) {
-    // Nothing will be flown after completion, so the latest round with a
-    // score is finished too and its gaps are missing for good.
-    final behind =
-        frontier != null &&
-        (round.ordinal < frontier || (completed && round.ordinal == frontier));
+    final behind = frontier != null && round.ordinal < frontier;
     final base = RoundProgressView.of(
       RoundStatus.open,
       scored: round.scored,
@@ -176,6 +175,10 @@ class ProgressSummary extends Equatable {
     final state = switch (base) {
       RoundProgressState.scored => ProgressTileState.scored,
       _ when round.total == 0 => ProgressTileState.notFlown,
+      _ when completed =>
+        round.scored > 0
+            ? ProgressTileState.scored
+            : ProgressTileState.notFlown,
       _ when behind => ProgressTileState.missing,
       RoundProgressState.inProgress => ProgressTileState.inProgress,
       _ => ProgressTileState.notFlown,
@@ -194,9 +197,9 @@ class ProgressSummary extends Equatable {
   /// Set only while the current group is still being entered.
   final ProgressLag? lag;
 
-  /// Finished rounds that lack scores, in round order. This is the one
-  /// missing-scores rule: the needs-attention row and the completion dialog
-  /// read it too.
+  /// Finished rounds that lack scores, in round order; empty for a completed
+  /// contest. This is the one missing-scores rule: the needs-attention row and
+  /// the completion dialog read it too.
   List<MissingRound> get missingRounds => [
     for (final tile in tiles)
       if (tile.state == ProgressTileState.missing)

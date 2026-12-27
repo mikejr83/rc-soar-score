@@ -155,24 +155,18 @@ void main() {
       }
     });
 
-    test(
-      'a completed contest keeps its official label and missing score note',
-      () {
-        final facts = _facts(
-          state: LifecycleState.completed,
-          matrix: drawnMatrix(),
-          scored: _all(2)..remove((1, 1)),
-        );
-        expect(facts.resultStatus, ResultStatus.official);
-        final note = ReportAvailability.of(
-          ReportKind.standings,
-          facts,
-        ).notes.single;
-        expect(note.lead, 'Missing scores:');
-        expect(note.text, '1 pilot has no score in round 1.');
-        expect(note.action!.round, 1);
-      },
-    );
+    test('a completed contest is official with no missing score note', () {
+      final facts = _facts(
+        state: LifecycleState.completed,
+        matrix: drawnMatrix(),
+        scored: _all(2)..remove((1, 1)),
+      );
+      expect(facts.resultStatus, ResultStatus.official);
+      expect(
+        ReportAvailability.of(ReportKind.standings, facts).notes,
+        isEmpty,
+      );
+    });
   });
 
   group('warnings on the documents', () {
