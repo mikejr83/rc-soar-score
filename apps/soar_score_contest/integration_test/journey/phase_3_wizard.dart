@@ -135,7 +135,7 @@ Future<void> runWizardPhase(Journey journey, JourneyContext data) async {
   );
 
   await journey.step('Wizard: create the contest', () async {
-    await wizardPrimary(tester);
+    await wizardCreateOnly(tester);
     // The wizard's summary has the label too: wait until Create has left it.
     await pumpUntilGone(tester, find.byKey(const ValueKey('summary-Details')));
     await pumpUntilFound(tester, find.text('Scoring pilots'));
@@ -201,7 +201,7 @@ Future<void> runWizardPhase(Journey journey, JourneyContext data) async {
     await wizardPrimary(tester);
     await pumpUntilFound(tester, find.byKey(const ValueKey('summary-Details')));
     expect(find.textContaining('1 entered'), findsOneWidget);
-    await wizardPrimary(tester);
+    await wizardCreateOnly(tester);
     // The wizard's summary has the label too: wait until Create has left it.
     await pumpUntilGone(tester, find.byKey(const ValueKey('summary-Details')));
     await pumpUntilFound(tester, find.text('Scoring pilots'));
@@ -304,7 +304,7 @@ Future<void> runWizardPhase(Journey journey, JourneyContext data) async {
     await wizardPrimary(tester);
 
     await pumpUntilFound(tester, find.byKey(const ValueKey('summary-Details')));
-    await wizardPrimary(tester);
+    await wizardCreateOnly(tester);
 
     // The wizard's summary has the label too: wait until Create has left it.
     await pumpUntilGone(tester, find.byKey(const ValueKey('summary-Details')));
@@ -373,12 +373,18 @@ Future<void> runWizardPhase(Journey journey, JourneyContext data) async {
       find.textContaining('Teams (3 count for team score)'),
       findsOneWidget,
     );
+    // Create contest and draw matrix: the draw runs on the matrix page
+    // without asking, then the workspace opens.
     await wizardPrimary(tester);
-
-    // The wizard's summary has the label too: wait until Create has left it.
     await pumpUntilGone(tester, find.byKey(const ValueKey('summary-Details')));
-    await pumpUntilFound(tester, find.text('Scoring pilots'));
+    await pumpUntilFound(tester, find.byKey(const ValueKey('next-step-card')));
     expect(find.text('E2E Copied Teams'), findsWidgets);
+
+    await tapRail(tester, 'Matrix');
+    await pumpUntilFound(tester, find.byKey(const ValueKey('fairness-score')));
+    expect(find.text('Round 6'), findsOneWidget);
+    expect(find.byKey(const ValueKey('draw-button')), findsNothing);
+    await openConfiguration(tester);
     expect(configurationCount(tester, 'Scoring pilots'), sourcePilots);
   });
 }

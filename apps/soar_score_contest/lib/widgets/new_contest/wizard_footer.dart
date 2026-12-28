@@ -39,7 +39,14 @@ class WizardFooter extends StatelessWidget {
     this.note,
     this.leadingIcon,
     this.sidePadding = 32,
+    this.secondaryLabel,
+    this.onSecondary,
   });
+
+  /// An outlined button before the primary one, shown when both are given.
+  /// It is off while the primary action is blocked or running.
+  final String? secondaryLabel;
+  final VoidCallback? onSecondary;
 
   final String primaryLabel;
   final VoidCallback onPrimary;
@@ -136,6 +143,12 @@ class WizardFooter extends StatelessWidget {
                     child: Text(blocked.fixLabel!),
                   ),
               ],
+              if (secondaryLabel != null && onSecondary != null)
+                OutlinedButton(
+                  key: const ValueKey('wizard-secondary'),
+                  onPressed: blocked == null && !busy ? onSecondary : null,
+                  child: Text(secondaryLabel!),
+                ),
               Semantics(
                 enabled: blocked == null && !busy,
                 hint: blocked?.text,

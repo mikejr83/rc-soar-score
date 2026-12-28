@@ -20,6 +20,7 @@ import '../../widgets/api_error_text.dart';
 import '../../widgets/contest_scope.dart';
 import '../../widgets/matrix/draw_confirm_dialog.dart';
 import '../../widgets/matrix/draw_form_panel.dart';
+import '../../widgets/matrix/matrix_banner.dart';
 import '../../widgets/matrix/matrix_drawn_view.dart';
 import '../../widgets/matrix/move_pilot_dialog.dart';
 import '../../widgets/page_states/page_states.dart';
@@ -54,6 +55,14 @@ class _MatrixPageState extends State<MatrixPage> {
   /// The add rounds or redraw form being shown, or `null` for the matrix.
   MatrixIntent? _intent;
   bool _initialApplied = false;
+
+  /// Set when the New Contest wizard sent the director here to draw: a
+  /// successful draw then goes on to the workspace.
+  bool _fromWizard = false;
+
+  /// Whether the wizard's draw ended without a matrix, so the page says the
+  /// contest is already saved.
+  bool _wizardDrawFailed = false;
 
   /// The id of the draw request being sent. Repeating a request with the same
   /// id and numbers returns the matrix it drew, so a retry cannot draw twice.
@@ -130,13 +139,29 @@ class _MatrixPageState extends State<MatrixPage> {
     } on ArgumentError {
       throw StateError('"${widget.contestId}" is not an id.');
     }
+    // Taken before the first await and used by this load only, so leaving the
+    // page or a failed load drops the request: neither Retry nor a later
+    // visit draws by itself.
+    final drawRequested =
+        contestDraftStoreOf(context)?.pendingDraws.remove(id) ?? false;
     final data = await MatrixPageData.load(client, id);
+    if (!mounted) {
+      return data;
+    }
     _show(data);
     if (!_initialApplied) {
       _initialApplied = true;
       final intent = widget.initialIntent;
       if (intent != null && mounted) {
         _openForm(intent, data);
+      }
+      if (mounted && drawRequested && data.matrix.isEmpty) {
+        _fromWizard = true;
+        // After this load has finished, so the page is built and can show
+        // the progress.
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => unawaited(_drawForWizard(data)),
+        );
       }
     }
     return data;
@@ -301,7 +326,21 @@ class _MatrixPageState extends State<MatrixPage> {
     forRounds: _intent != null,
   ).first;
 
-  Future<void> _draw() async {
+  /// The draw of `Create contest and draw matrix`: the wizard's button was
+  /// the confirmation, so no dialog is shown.
+  Future<void> _drawForWizard(MatrixPageData data) async {
+    if (!mounted) {
+      return;
+    }
+    if (_blocker(data) == null) {
+      await _draw(confirmed: true);
+    }
+    if (mounted && (_data?.matrix.isEmpty ?? false)) {
+      setState(() => _wizardDrawFailed = true);
+    }
+  }
+
+  Future<void> _draw({bool confirmed = false}) async {
     final data = _data!;
     final form = _form!;
     if (_busy) {
@@ -325,9 +364,13 @@ class _MatrixPageState extends State<MatrixPage> {
     if (!check.valid) {
       return;
     }
-    final bool confirmed;
+    if (confirmed) {
+      await _send(data, check);
+      return;
+    }
+    final bool accepted;
     if (intent == null) {
-      confirmed = await confirmDraw(
+      accepted = await confirmDraw(
         context,
         data: data,
         rounds: check.rounds!,
@@ -345,7 +388,7 @@ class _MatrixPageState extends State<MatrixPage> {
         // The form shows why.
         return;
       }
-      confirmed = await confirmRounds(
+      accepted = await confirmRounds(
         context,
         data: data,
         intent: intent,
@@ -354,7 +397,7 @@ class _MatrixPageState extends State<MatrixPage> {
         sizes: check.sizes,
       );
     }
-    if (!confirmed || !mounted) {
+    if (!accepted || !mounted) {
       return;
     }
     await _send(data, check);
@@ -448,6 +491,9 @@ class _MatrixPageState extends State<MatrixPage> {
           }),
         ),
       );
+      if (_fromWizard && intent == null) {
+        context.go(contestWorkspacePath(widget.contestId));
+      }
     } on ApiNetworkError {
       _unwatch();
       if (mounted) {
@@ -665,6 +711,27 @@ class _MatrixPageState extends State<MatrixPage> {
     child: _content(context),
   );
 
+  Widget _withSavedNotice(MatrixPageData data, Widget form) {
+    if (!_wizardDrawFailed || _busy || !data.matrix.isEmpty) {
+      return form;
+    }
+    final l10n = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 16,
+      children: [
+        MatrixBanner(
+          key: const ValueKey('banner-contest-saved'),
+          kind: MatrixBannerKind.warning,
+          icon: Icons.check_circle_outline,
+          title: l10n.matrixContestSavedTitle,
+          body: l10n.matrixContestSavedBody,
+        ),
+        form,
+      ],
+    );
+  }
+
   Widget _content(BuildContext context) => FutureBuilder<MatrixPageData>(
     future: _loading,
     builder: (context, snapshot) {
@@ -698,25 +765,28 @@ class _MatrixPageState extends State<MatrixPage> {
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 880),
-            child: DrawFormPanel(
-              data: data,
-              controller: form,
-              busy: _busy,
-              progress: _progress,
-              cancelling: _cancelRequested,
-              cancelFailed: _cancelFailed,
-              onCancel: _cancel,
-              blocker: _blocker(data),
-              rejection: _rejection,
-              networkFailure: _networkFailure,
-              conflict: _conflict,
-              onDraw: _draw,
-              onOpenConfiguration: _openConfiguration,
-              onFix: _fix,
-              onReload: _reload,
-              intent: _intent,
-              plan: _intent == null ? null : MatrixRoundsPlan.of(data.matrix),
-              onBack: _intent == null ? null : _closeForm,
+            child: _withSavedNotice(
+              data,
+              DrawFormPanel(
+                data: data,
+                controller: form,
+                busy: _busy,
+                progress: _progress,
+                cancelling: _cancelRequested,
+                cancelFailed: _cancelFailed,
+                onCancel: _cancel,
+                blocker: _blocker(data),
+                rejection: _rejection,
+                networkFailure: _networkFailure,
+                conflict: _conflict,
+                onDraw: _draw,
+                onOpenConfiguration: _openConfiguration,
+                onFix: _fix,
+                onReload: _reload,
+                intent: _intent,
+                plan: _intent == null ? null : MatrixRoundsPlan.of(data.matrix),
+                onBack: _intent == null ? null : _closeForm,
+              ),
             ),
           ),
         ),

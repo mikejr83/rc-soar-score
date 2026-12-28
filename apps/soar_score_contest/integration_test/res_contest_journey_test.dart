@@ -202,7 +202,7 @@ Future<void> _runContest(
 
       await pumpUntilStep(tester, 'Summary & create');
       expect(_key('wizard-blocked-reason'), findsNothing);
-      await wizardPrimary(tester);
+      await wizardCreateOnly(tester);
       // The wizard's summary has the label too: wait until Create has left it.
       await pumpUntilGone(tester, _key('summary-Details'));
       await pumpUntilFound(tester, find.text('Scoring pilots'));

@@ -3951,6 +3951,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get matrixConflictTitle => 'Questa gara è cambiata sul server';
 
   @override
+  String get matrixContestSavedBody =>
+      'La matrice non è ancora sorteggiata. Controlla i valori qui sotto e sorteggiala qui.';
+
+  @override
+  String get matrixContestSavedTitle => 'La gara è salvata';
+
+  @override
   String get matrixContinued => ' (continuato)';
 
   @override
@@ -10307,12 +10314,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get wizardAfterCreate => 'Dopo la creazione';
 
   @override
-  String get wizardAfterCreateConfig =>
-      'La pagina di configurazione della gara viene aperta.';
+  String get wizardAfterCreateDraw =>
+      '«Crea gara e sorteggia matrice» sorteggia anche la matrice di volo, poi apre l’area di lavoro.';
 
   @override
-  String get wizardAfterCreateMatrix =>
-      'La matrice di volo non è stata ancora disegnata. Il sorteggio può essere creato dalla schermata successiva.';
+  String get wizardAfterCreatePage =>
+      '«Crea gara» apre la pagina di configurazione della gara.';
 
   @override
   String get wizardAfterCreatePrivate =>
@@ -10623,6 +10630,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get wizardCreateContest => 'Crea concorso';
+
+  @override
+  String get wizardCreateContestAndDraw => 'Crea gara e sorteggia matrice';
 
   @override
   String get wizardCreatedAnnouncement => 'Concorso creato.';

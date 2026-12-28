@@ -121,7 +121,7 @@ Future<void> _runJourney(Journey journey) async {
       await wizardPrimary(tester);
       await pumpUntilStep(tester, 'Summary & create');
       expect(find.byKey(const ValueKey('wizard-blocked-reason')), findsNothing);
-      await wizardPrimary(tester);
+      await wizardCreateOnly(tester);
       // The wizard's summary has the label too: wait until Create has left it.
       await pumpUntilGone(
         tester,

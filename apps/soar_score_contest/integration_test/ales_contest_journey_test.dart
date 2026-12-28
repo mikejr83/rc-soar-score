@@ -113,7 +113,7 @@ Future<void> _runJourney(Journey journey) async {
       expect(find.byKey(const ValueKey('wizard-blocked-reason')), findsNothing);
       expect(find.text('Scores become official'), findsOneWidget);
       expect(find.text('At end of round'), findsOneWidget);
-      await wizardPrimary(tester);
+      await wizardCreateOnly(tester);
       // The wizard's summary has the label too: wait until Create has left it.
       await pumpUntilGone(
         tester,

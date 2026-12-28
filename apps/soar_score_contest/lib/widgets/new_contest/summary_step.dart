@@ -260,9 +260,9 @@ class SummaryStep extends StatelessWidget {
     final scheme = theme.colorScheme;
     final discipline = draft.discipline?.name ?? 'discipline';
     final after = [
-      (Icons.tune, l10n.wizardAfterCreateConfig),
+      (Icons.tune, l10n.wizardAfterCreatePage),
       (Icons.lock, l10n.wizardAfterCreatePrivate),
-      (Icons.grid_view, l10n.wizardAfterCreateMatrix),
+      (Icons.grid_view, l10n.wizardAfterCreateDraw),
       (Icons.rule, l10n.wizardAfterCreateReview(discipline)),
     ];
     return Column(

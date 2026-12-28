@@ -21701,32 +21701,8 @@
     "glossary": {},
     "algorithmVersion": "structured-resource-v1"
   },
-  "wizardAfterCreateConfig": {
-    "sourceFingerprint": "615533f80c28335d",
-    "contextFingerprint": "0df7c07f15ea78fe",
-    "provider": "local_llm",
-    "endpointClass": "http://127.0.0.1",
-    "model": "qwen3.8-27b-ista-translate:latest",
-    "promptVersion": "structured-resource-v1",
-    "sourceTopic": "arb_en_wizard_2.arb",
-    "placeholderMetadata": {},
-    "glossary": {},
-    "algorithmVersion": "structured-resource-v1"
-  },
   "wizardAfterCreatePrivate": {
     "sourceFingerprint": "044a334b9690df34",
-    "contextFingerprint": "0df7c07f15ea78fe",
-    "provider": "local_llm",
-    "endpointClass": "http://127.0.0.1",
-    "model": "qwen3.8-27b-ista-translate:latest",
-    "promptVersion": "structured-resource-v1",
-    "sourceTopic": "arb_en_wizard_2.arb",
-    "placeholderMetadata": {},
-    "glossary": {},
-    "algorithmVersion": "structured-resource-v1"
-  },
-  "wizardAfterCreateMatrix": {
-    "sourceFingerprint": "7baaff137c7ad850",
     "contextFingerprint": "0df7c07f15ea78fe",
     "provider": "local_llm",
     "endpointClass": "http://127.0.0.1",

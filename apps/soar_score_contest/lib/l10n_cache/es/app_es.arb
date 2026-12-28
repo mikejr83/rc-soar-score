@@ -8929,16 +8929,8 @@
   "@wizardAfterCreate": {
     "description": "Section title after create."
   },
-  "wizardAfterCreateConfig": "Se abre la página de configuración del concurso.",
-  "@wizardAfterCreateConfig": {
-    "description": "After-create note."
-  },
   "wizardAfterCreatePrivate": "Permanece sin publicar y privado hasta que lo publiques.",
   "@wizardAfterCreatePrivate": {
-    "description": "After-create note."
-  },
-  "wizardAfterCreateMatrix": "No se ha dibujado una matriz de vuelo. El sorteo se puede crear desde la siguiente pantalla.",
-  "@wizardAfterCreateMatrix": {
     "description": "After-create note."
   },
   "wizardAfterCreateReview": "Revisa las anulaciones de disciplina de {discipline} y los ajustes restantes allí.",
@@ -16226,5 +16218,25 @@
   "importWizardLinksOnly": "No cambia ningún dato de los participantes. La importación guarda qué participante es cada piloto de GliderScore, para que la próxima importación los reconozca.",
   "@importWizardLinksOnly": {
     "description": "Note on the review step when only the links between GliderScore pilots and participants are saved."
+  },
+  "wizardCreateContestAndDraw": "Crear concurso y sortear matriz",
+  "@wizardCreateContestAndDraw": {
+    "description": "Primary button on the last step: saves the contest, then draws its flight matrix."
+  },
+  "wizardAfterCreatePage": "«Crear concurso» abre la página de configuración del concurso.",
+  "@wizardAfterCreatePage": {
+    "description": "After-create note about the plain create button."
+  },
+  "wizardAfterCreateDraw": "«Crear concurso y sortear matriz» además sortea la matriz de vuelo y luego abre el área de trabajo.",
+  "@wizardAfterCreateDraw": {
+    "description": "After-create note about the create and draw button."
+  },
+  "matrixContestSavedTitle": "Su concurso está guardado",
+  "@matrixContestSavedTitle": {
+    "description": "Banner title on the matrix page when the draw started by the wizard did not finish."
+  },
+  "matrixContestSavedBody": "La matriz aún no está sorteada. Revise los valores de abajo y sortéela aquí.",
+  "@matrixContestSavedBody": {
+    "description": "Banner text under matrixContestSavedTitle."
   }
 }

@@ -13897,14 +13897,6 @@
     "description": "Section title after create."
   },
   "wizardAfterCreate": "Nach der Erstellung",
-  "wizardAfterCreateConfig": "Die Wettbewerbskonfigurationsseite wird geöffnet.",
-  "@wizardAfterCreateConfig": {
-    "description": "After-create note."
-  },
-  "wizardAfterCreateMatrix": "Eine Flugmatrix wurde noch nicht gezeichnet. Die Auslosung kann vom nächsten Bildschirm aus erstellt werden.",
-  "@wizardAfterCreateMatrix": {
-    "description": "After-create note."
-  },
   "wizardAfterCreatePrivate": "Es bleibt unveröffentlicht und privat, bis Sie es veröffentlichen.",
   "@wizardAfterCreatePrivate": {
     "description": "After-create note."
@@ -16226,5 +16218,25 @@
   "importWizardLinksOnly": "Es ändern sich keine Teilnehmerdaten. Der Import speichert, welcher Teilnehmer welchem GliderScore-Piloten entspricht, damit der nächste Import sie erkennt.",
   "@importWizardLinksOnly": {
     "description": "Note on the review step when only the links between GliderScore pilots and participants are saved."
+  },
+  "wizardCreateContestAndDraw": "Wettbewerb erstellen und Matrix auslosen",
+  "@wizardCreateContestAndDraw": {
+    "description": "Primary button on the last step: saves the contest, then draws its flight matrix."
+  },
+  "wizardAfterCreatePage": "„Wettbewerb erstellen“ öffnet die Konfigurationsseite des Wettbewerbs.",
+  "@wizardAfterCreatePage": {
+    "description": "After-create note about the plain create button."
+  },
+  "wizardAfterCreateDraw": "„Wettbewerb erstellen und Matrix auslosen“ lost zusätzlich die Flugmatrix aus und öffnet dann den Arbeitsbereich.",
+  "@wizardAfterCreateDraw": {
+    "description": "After-create note about the create and draw button."
+  },
+  "matrixContestSavedTitle": "Ihr Wettbewerb ist gespeichert",
+  "@matrixContestSavedTitle": {
+    "description": "Banner title on the matrix page when the draw started by the wizard did not finish."
+  },
+  "matrixContestSavedBody": "Die Matrix ist noch nicht ausgelost. Prüfen Sie die Werte unten und losen Sie sie hier aus.",
+  "@matrixContestSavedBody": {
+    "description": "Banner text under matrixContestSavedTitle."
   }
 }

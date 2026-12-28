@@ -4419,6 +4419,12 @@
   "@matrixConflictTitle": {
     "description": "Title of the conflict banner."
   },
+  "@matrixContestSavedBody": {
+    "description": "Banner text under matrixContestSavedTitle."
+  },
+  "@matrixContestSavedTitle": {
+    "description": "Banner title on the matrix page when the draw started by the wizard did not finish."
+  },
   "@matrixContinued": {
     "description": "Suffix of a round or group row that continues on this page."
   },
@@ -12811,11 +12817,11 @@
   "@wizardAfterCreate": {
     "description": "Section title after create."
   },
-  "@wizardAfterCreateConfig": {
-    "description": "After-create note."
+  "@wizardAfterCreateDraw": {
+    "description": "After-create note about the create and draw button."
   },
-  "@wizardAfterCreateMatrix": {
-    "description": "After-create note."
+  "@wizardAfterCreatePage": {
+    "description": "After-create note about the plain create button."
   },
   "@wizardAfterCreatePrivate": {
     "description": "After-create note."
@@ -13179,6 +13185,9 @@
   },
   "@wizardCreateContest": {
     "description": "Primary button label on the last step."
+  },
+  "@wizardCreateContestAndDraw": {
+    "description": "Primary button on the last step: saves the contest, then draws its flight matrix."
   },
   "@wizardCreatedAnnouncement": {
     "description": "Accessibility announcement after creating."
@@ -15569,6 +15578,8 @@
   "matrixConfirmRevision": "Current matrix revision {revision}",
   "matrixConflictFirstBody": "A matrix has already been drawn for this contest, or the contest can no longer be drawn. Reload to see the current state. Your values stay until you reload.",
   "matrixConflictTitle": "This contest changed on the server",
+  "matrixContestSavedBody": "The matrix isn’t drawn yet. Check the values below and draw it here.",
+  "matrixContestSavedTitle": "Your contest is saved",
   "matrixContinued": " (continued)",
   "matrixCopySeedTooltip": "Copy random seed",
   "matrixDetailAlgorithm": "Algorithm",
@@ -17213,8 +17224,8 @@
   "wizardAddedAsPilot": "{name} is added as Pilot.",
   "wizardAddedAsPilotShort": "{name} added as Pilot.",
   "wizardAfterCreate": "After you create",
-  "wizardAfterCreateConfig": "The contest configuration page is opened.",
-  "wizardAfterCreateMatrix": "A flight matrix hasn’t been drawn. The draw can be created from the next screen.",
+  "wizardAfterCreateDraw": "Create contest and draw matrix also draws the flight matrix, then opens the workspace.",
+  "wizardAfterCreatePage": "Create contest opens the contest configuration page.",
   "wizardAfterCreatePrivate": "It stays unpublished and private until you publish it.",
   "wizardAfterCreateReview": "Review {discipline} discipline overrides and the remaining settings there.",
   "wizardAllPilots": "All pilots",
@@ -17301,6 +17312,7 @@
   "wizardCopySummaryTitle": "COPY SUMMARY",
   "wizardCountryLabel": "Country",
   "wizardCreateContest": "Create contest",
+  "wizardCreateContestAndDraw": "Create contest and draw matrix",
   "wizardCreatedAnnouncement": "Contest created.",
   "wizardCreatedUnpublished": "Created unpublished and private",
   "wizardCreatedUnpublishedBody": "Nobody outside the contest team can see it. You publish it later from the contest configuration page.",

@@ -3963,6 +3963,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get matrixConflictTitle => 'Cette compétition a changé sur le serveur';
 
   @override
+  String get matrixContestSavedBody =>
+      'La matrice n’est pas encore tirée. Vérifiez les valeurs ci-dessous et tirez-la ici.';
+
+  @override
+  String get matrixContestSavedTitle => 'Votre concours est enregistré';
+
+  @override
   String get matrixContinued => ' (suite)';
 
   @override
@@ -10348,12 +10355,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wizardAfterCreate => 'Après la création';
 
   @override
-  String get wizardAfterCreateConfig =>
-      'La page de configuration du concours est ouverte.';
+  String get wizardAfterCreateDraw =>
+      '« Créer le concours et tirer la matrice » tire aussi la matrice de vol, puis ouvre l’espace de travail.';
 
   @override
-  String get wizardAfterCreateMatrix =>
-      'Une matrice de vol n\'a pas été dessinée. Le tirage peut être créé depuis l\'écran suivant.';
+  String get wizardAfterCreatePage =>
+      '« Créer le concours » ouvre la page de configuration du concours.';
 
   @override
   String get wizardAfterCreatePrivate =>
@@ -10663,6 +10670,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wizardCreateContest => 'Créer le concours';
+
+  @override
+  String get wizardCreateContestAndDraw =>
+      'Créer le concours et tirer la matrice';
 
   @override
   String get wizardCreatedAnnouncement => 'Concours créé.';

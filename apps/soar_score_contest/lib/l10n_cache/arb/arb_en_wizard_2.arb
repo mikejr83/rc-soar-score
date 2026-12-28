@@ -543,17 +543,9 @@
   "@wizardNoneAssigned": {
     "description": "Summary value."
   },
-  "wizardAfterCreateConfig": "The contest configuration page is opened.",
-  "@wizardAfterCreateConfig": {
-    "description": "After-create note."
-  },
   "wizardScoringPilots": "Scoring pilots",
   "@wizardScoringPilots": {
     "description": "Summary row label."
-  },
-  "wizardAfterCreateMatrix": "A flight matrix hasn’t been drawn. The draw can be created from the next screen.",
-  "@wizardAfterCreateMatrix": {
-    "description": "After-create note."
   },
   "wizardGroupSettingsBlocked": "Group settings are blocked",
   "@wizardGroupSettingsBlocked": {
@@ -710,5 +702,17 @@
   "wizardBulkEditLabel": "Bulk edit selected participants",
   "@wizardBulkEditLabel": {
     "description": "Semantics label for the bulk edit bar."
+  },
+  "wizardCreateContestAndDraw": "Create contest and draw matrix",
+  "@wizardCreateContestAndDraw": {
+    "description": "Primary button on the last step: saves the contest, then draws its flight matrix."
+  },
+  "wizardAfterCreatePage": "Create contest opens the contest configuration page.",
+  "@wizardAfterCreatePage": {
+    "description": "After-create note about the plain create button."
+  },
+  "wizardAfterCreateDraw": "Create contest and draw matrix also draws the flight matrix, then opens the workspace.",
+  "@wizardAfterCreateDraw": {
+    "description": "After-create note about the create and draw button."
   }
 }

@@ -181,5 +181,13 @@
         "type": "int"
       }
     }
+  },
+  "matrixContestSavedTitle": "Your contest is saved",
+  "@matrixContestSavedTitle": {
+    "description": "Banner title on the matrix page when the draw started by the wizard did not finish."
+  },
+  "matrixContestSavedBody": "The matrix isn’t drawn yet. Check the values below and draw it here.",
+  "@matrixContestSavedBody": {
+    "description": "Banner text under matrixContestSavedTitle."
   }
 }
