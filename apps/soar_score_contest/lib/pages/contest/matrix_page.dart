@@ -59,9 +59,6 @@ class _MatrixPageState extends State<MatrixPage> {
   /// successful draw then goes on to the workspace.
   bool _fromWizard = false;
 
-  /// Whether the wizard's draw still has to start on this visit.
-  bool _drawPending = false;
-
   /// Whether the wizard's draw ended without a matrix, so the page says the
   /// contest is already saved.
   bool _wizardDrawFailed = false;
@@ -141,11 +138,11 @@ class _MatrixPageState extends State<MatrixPage> {
     } on ArgumentError {
       throw StateError('"${widget.contestId}" is not an id.');
     }
-    // Taken before the first await, so leaving the page or a failed load
-    // drops the request: a later visit never draws by itself.
-    if (contestDraftStoreOf(context)?.pendingDraws.remove(id) ?? false) {
-      _fromWizard = _drawPending = true;
-    }
+    // Taken before the first await and used by this load only, so leaving the
+    // page or a failed load drops the request: neither Retry nor a later
+    // visit draws by itself.
+    final drawRequested =
+        contestDraftStoreOf(context)?.pendingDraws.remove(id) ?? false;
     final data = await MatrixPageData.load(client, id);
     if (!mounted) {
       return data;
@@ -157,9 +154,8 @@ class _MatrixPageState extends State<MatrixPage> {
       if (intent != null && mounted) {
         _openForm(intent, data);
       }
-      final drawPending = _drawPending;
-      _drawPending = false;
-      if (mounted && drawPending && data.matrix.isEmpty) {
+      if (mounted && drawRequested && data.matrix.isEmpty) {
+        _fromWizard = true;
         // After this load has finished, so the page is built and can show
         // the progress.
         WidgetsBinding.instance.addPostFrameCallback(

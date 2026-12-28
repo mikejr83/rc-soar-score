@@ -142,4 +142,24 @@ void main() {
     expect(api.draws, isEmpty);
     expect(find.byKey(const ValueKey('draw-button')), findsOneWidget);
   });
+
+  testWidgets('Retry after a failed load does not draw', (tester) async {
+    final api = server();
+    await pumpWizard(
+      tester,
+      respond: firstMatrixRead(
+        api,
+        (request) async => throw http.ClientException('offline', request.url),
+      ),
+      store: store(),
+      initial: contestMatrixPath(matrixContestId),
+    );
+
+    await tester.tap(find.text(l10n.matrixTryAgain));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('draw-button')), findsOneWidget);
+    expect(api.draws, isEmpty);
+    expect(find.byKey(banner), findsNothing);
+  });
 }
