@@ -1,7 +1,7 @@
 # ADR 0009: F3K round tasks and attempts
 
 - Status: proposed; decisions 1, 2, 3 and 5 were chosen by the product owner on 2026-12-22
-- Date: 2026-12-22
+- Date: 2026-12-22; decision 4 changed on 2026-12-28 to store no zero reasons
 - Decision issue: none yet
 
 ## Context
@@ -20,7 +20,7 @@ F3K flies a different task in each round, and one score can hold up to five atte
 1. **Tasks are stored in the contest configuration,** as the core option `round_tasks`: a list of `{ "round": 1, "task": "A10" }`. It is valid only for a profile that defines tasks. Each change is a new configuration revision, as for every option.
 2. **A round's task locks at its first score,** not when the contest starts running. `round_tasks` forms its own option group, compared round by round: a change is refused only for rounds that have an accepted score. The service enforces this.
 3. **All 14 tasks, A to N, are one profile.** The profile owns a fixed catalogue of 20 task codes, because five tasks have variants. A code sets the number of attempts, the most each can score, their order, and the working time. Codes and their meaning are immutable within a rules version, like field keys.
-4. **Attempts are numbered fields,** `attempt_1_time` to `attempt_5_time` with `attempt_1_zero_reason` to `attempt_5_zero_reason`, in the existing `raw_components` JSON. The round's task decides which of them a score may contain.
+4. **Attempts are numbered fields,** `attempt_1_time` to `attempt_5_time`, in the existing `raw_components` JSON. A missing field was not flown, and 0 is an attempt that scored zero. The round's task decides which of them a score may contain.
 5. **Only counting attempts are stored.** User-facing text says "Attempt". Code and the data model say `FlightAttempt`, because `ScoreAttempt` and "flight" already mean something else.
 6. **The engine stops depending on duration profiles.** What the recalculation needs (calculate one flight, turn it into a `PilotRound`, group options, calculation version) moves to a contract that `DurationScoringProfile` and `F3kProfile` both implement. The engine passes each round's task to the flight calculation and to the group score, and the profile decides how a group is scored. For F3K the shared group score, re-flight selection, drops, totals and rankings are reused unchanged.
 7. **The profile says which generic features apply.** F3K has no `flight_penalty` field, and uses only the dropped score as a tie-breaker. A profile may have no tie-breaker.

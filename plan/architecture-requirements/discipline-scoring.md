@@ -101,10 +101,10 @@ Rules: [f3k.md](../business-requirements/disciplines/f3k.md). Design: [ADR 0009]
 1. F3K is not a duration profile. It implements the part of the profile contract the recalculation needs, and the engine, services and clients must not require a duration profile where that part is enough.
 2. Each round has a task from the profile's fixed catalogue, stored in the contest configuration by round number. The calculation of a flight receives the task of its **credited** round. A flight in a round without a task is refused.
 3. A round's task cannot change once the round has an accepted score. The service enforces this, whatever the contest's lifecycle state allows for other settings.
-4. A score holds up to five flight attempts, only those that count for the task. An attempt has a time, has a zero reason, or is absent (not flown). These three must stay distinguishable in storage, review and results.
-5. The raw score is the sum of the attempts in seconds, each capped by the task, then limited to the working time less one second for each attempt with a time. Task C has no limit. Task H sorts the attempts before the caps apply. Sums are exact to 0.1 s.
+4. A score holds up to five flight attempts, only those that count for the task. An attempt has a time, is a zero (a stored time of 0), or is absent (not flown). These three must stay distinguishable in storage, review and results.
+5. The counted time is the sum of the attempts in seconds, each capped by the task, then limited to the working time less one second for each attempt with a time above 0. The raw score is in points, always one for each counted second. F3K has no `points_per_second` option. Task C has no limit. Task H sorts the attempts before the caps apply. Sums are exact to 0.1 s.
 6. A capped time is stored as entered. Results expose both the entered and the counted time of each attempt.
-7. The three round zero conditions are mutually exclusive reason flags, and all are droppable.
+7. F3K has no zero reasons, for an attempt or for the round. A round scored zero by the director is a score with no attempts, confirmed as zero, and is droppable.
 8. The default group-score mode is `Normalized`, rounded to 1 decimal place. There is no landing bonus and no `Flight Penalty`. F3K penalties use the `Cumulative Penalty`.
 9. The only automatic tie-breaker is the dropped score. The total of raw scores must not be used.
 10. Score-entry schemas sent to clients contain only the fields of the round's task, with the task's name, working time and the maximum of each attempt, so that a client needs no task rules of its own.

@@ -87,7 +87,7 @@ The tasks are part of the profile in code and are not stored as rows. A code and
 
 ## DisciplineScoreField
 
-`attempt_N_*` fields hold the flight attempts. A score may only contain those up to the `attempt_count` of its round's task. There is no `flight_penalty`.
+`attempt_N_*` fields hold the flight attempts. A score may only contain those up to the `attempt_count` of its round's task. A time of 0 is an attempt that scored zero, and an absent field was not flown. No zero reason is stored. There is no `flight_penalty`.
 
 ```json
 [
@@ -97,54 +97,15 @@ The tasks are part of the profile in code and are not stored as rows. A code and
     "field_key": "attempt_1_time",
     "field_type": "time",
     "name": "Attempt 1",
-    "description": "Time of counting attempt 1. In poker, the credited time of target 1",
+    "description": "Time of counting attempt 1. In poker, the credited time of target 1. 0 is an attempt that scored zero; empty was not flown",
     "field_kind": "input",
     "unit": "seconds",
     "precision": 1,
     "required": false,
     "validation": {
-      "gt": 0
+      "gte": 0
     },
     "display_order": 1,
-    "is_zero_reason": false,
-    "created_at": "2026-12-22T00:00:00Z"
-  },
-  {
-    "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a04",
-    "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
-    "field_key": "attempt_1_zero_reason",
-    "field_type": "enum",
-    "name": "Attempt 1 Zero Reason",
-    "description": "Why counting attempt 1 scores zero. Empty when it has a time or was not flown",
-    "field_kind": "input",
-    "required": false,
-    "options": [
-      {
-        "value": "landed_outside",
-        "label": "Landed outside"
-      },
-      {
-        "value": "invalid_launch",
-        "label": "Launch not valid"
-      },
-      {
-        "value": "landed_too_late",
-        "label": "Landed too late"
-      },
-      {
-        "value": "lost_part",
-        "label": "Lost a part"
-      },
-      {
-        "value": "forbidden_airspace",
-        "label": "Forbidden airspace"
-      },
-      {
-        "value": "other",
-        "label": "Other"
-      }
-    ],
-    "display_order": 2,
     "is_zero_reason": false,
     "created_at": "2026-12-22T00:00:00Z"
   },
@@ -154,54 +115,15 @@ The tasks are part of the profile in code and are not stored as rows. A code and
     "field_key": "attempt_2_time",
     "field_type": "time",
     "name": "Attempt 2",
-    "description": "Time of counting attempt 2. In poker, the credited time of target 2",
+    "description": "Time of counting attempt 2. In poker, the credited time of target 2. 0 is an attempt that scored zero; empty was not flown",
     "field_kind": "input",
     "unit": "seconds",
     "precision": 1,
     "required": false,
     "validation": {
-      "gt": 0
+      "gte": 0
     },
-    "display_order": 3,
-    "is_zero_reason": false,
-    "created_at": "2026-12-22T00:00:00Z"
-  },
-  {
-    "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a06",
-    "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
-    "field_key": "attempt_2_zero_reason",
-    "field_type": "enum",
-    "name": "Attempt 2 Zero Reason",
-    "description": "Why counting attempt 2 scores zero. Empty when it has a time or was not flown",
-    "field_kind": "input",
-    "required": false,
-    "options": [
-      {
-        "value": "landed_outside",
-        "label": "Landed outside"
-      },
-      {
-        "value": "invalid_launch",
-        "label": "Launch not valid"
-      },
-      {
-        "value": "landed_too_late",
-        "label": "Landed too late"
-      },
-      {
-        "value": "lost_part",
-        "label": "Lost a part"
-      },
-      {
-        "value": "forbidden_airspace",
-        "label": "Forbidden airspace"
-      },
-      {
-        "value": "other",
-        "label": "Other"
-      }
-    ],
-    "display_order": 4,
+    "display_order": 2,
     "is_zero_reason": false,
     "created_at": "2026-12-22T00:00:00Z"
   },
@@ -211,54 +133,15 @@ The tasks are part of the profile in code and are not stored as rows. A code and
     "field_key": "attempt_3_time",
     "field_type": "time",
     "name": "Attempt 3",
-    "description": "Time of counting attempt 3. In poker, the credited time of target 3",
+    "description": "Time of counting attempt 3. In poker, the credited time of target 3. 0 is an attempt that scored zero; empty was not flown",
     "field_kind": "input",
     "unit": "seconds",
     "precision": 1,
     "required": false,
     "validation": {
-      "gt": 0
+      "gte": 0
     },
-    "display_order": 5,
-    "is_zero_reason": false,
-    "created_at": "2026-12-22T00:00:00Z"
-  },
-  {
-    "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a08",
-    "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
-    "field_key": "attempt_3_zero_reason",
-    "field_type": "enum",
-    "name": "Attempt 3 Zero Reason",
-    "description": "Why counting attempt 3 scores zero. Empty when it has a time or was not flown",
-    "field_kind": "input",
-    "required": false,
-    "options": [
-      {
-        "value": "landed_outside",
-        "label": "Landed outside"
-      },
-      {
-        "value": "invalid_launch",
-        "label": "Launch not valid"
-      },
-      {
-        "value": "landed_too_late",
-        "label": "Landed too late"
-      },
-      {
-        "value": "lost_part",
-        "label": "Lost a part"
-      },
-      {
-        "value": "forbidden_airspace",
-        "label": "Forbidden airspace"
-      },
-      {
-        "value": "other",
-        "label": "Other"
-      }
-    ],
-    "display_order": 6,
+    "display_order": 3,
     "is_zero_reason": false,
     "created_at": "2026-12-22T00:00:00Z"
   },
@@ -268,54 +151,15 @@ The tasks are part of the profile in code and are not stored as rows. A code and
     "field_key": "attempt_4_time",
     "field_type": "time",
     "name": "Attempt 4",
-    "description": "Time of counting attempt 4. In poker, the credited time of target 4",
+    "description": "Time of counting attempt 4. In poker, the credited time of target 4. 0 is an attempt that scored zero; empty was not flown",
     "field_kind": "input",
     "unit": "seconds",
     "precision": 1,
     "required": false,
     "validation": {
-      "gt": 0
+      "gte": 0
     },
-    "display_order": 7,
-    "is_zero_reason": false,
-    "created_at": "2026-12-22T00:00:00Z"
-  },
-  {
-    "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a0a",
-    "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
-    "field_key": "attempt_4_zero_reason",
-    "field_type": "enum",
-    "name": "Attempt 4 Zero Reason",
-    "description": "Why counting attempt 4 scores zero. Empty when it has a time or was not flown",
-    "field_kind": "input",
-    "required": false,
-    "options": [
-      {
-        "value": "landed_outside",
-        "label": "Landed outside"
-      },
-      {
-        "value": "invalid_launch",
-        "label": "Launch not valid"
-      },
-      {
-        "value": "landed_too_late",
-        "label": "Landed too late"
-      },
-      {
-        "value": "lost_part",
-        "label": "Lost a part"
-      },
-      {
-        "value": "forbidden_airspace",
-        "label": "Forbidden airspace"
-      },
-      {
-        "value": "other",
-        "label": "Other"
-      }
-    ],
-    "display_order": 8,
+    "display_order": 4,
     "is_zero_reason": false,
     "created_at": "2026-12-22T00:00:00Z"
   },
@@ -325,100 +169,16 @@ The tasks are part of the profile in code and are not stored as rows. A code and
     "field_key": "attempt_5_time",
     "field_type": "time",
     "name": "Attempt 5",
-    "description": "Time of counting attempt 5. In poker, the credited time of target 5",
+    "description": "Time of counting attempt 5. In poker, the credited time of target 5. 0 is an attempt that scored zero; empty was not flown",
     "field_kind": "input",
     "unit": "seconds",
     "precision": 1,
     "required": false,
     "validation": {
-      "gt": 0
+      "gte": 0
     },
-    "display_order": 9,
+    "display_order": 5,
     "is_zero_reason": false,
-    "created_at": "2026-12-22T00:00:00Z"
-  },
-  {
-    "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a0c",
-    "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
-    "field_key": "attempt_5_zero_reason",
-    "field_type": "enum",
-    "name": "Attempt 5 Zero Reason",
-    "description": "Why counting attempt 5 scores zero. Empty when it has a time or was not flown",
-    "field_kind": "input",
-    "required": false,
-    "options": [
-      {
-        "value": "landed_outside",
-        "label": "Landed outside"
-      },
-      {
-        "value": "invalid_launch",
-        "label": "Launch not valid"
-      },
-      {
-        "value": "landed_too_late",
-        "label": "Landed too late"
-      },
-      {
-        "value": "lost_part",
-        "label": "Lost a part"
-      },
-      {
-        "value": "forbidden_airspace",
-        "label": "Forbidden airspace"
-      },
-      {
-        "value": "other",
-        "label": "Other"
-      }
-    ],
-    "display_order": 10,
-    "is_zero_reason": false,
-    "created_at": "2026-12-22T00:00:00Z"
-  },
-  {
-    "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a0d",
-    "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
-    "field_key": "person_contact_at_launch",
-    "field_type": "bool",
-    "name": "Contact With a Person at Launch",
-    "description": "The model touched a person at launch during the preparation or working time",
-    "field_kind": "status_flag",
-    "required": false,
-    "default_value": false,
-    "display_order": 11,
-    "is_zero_reason": true,
-    "zero_reason_code": "person_contact_at_launch",
-    "created_at": "2026-12-22T00:00:00Z"
-  },
-  {
-    "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a0e",
-    "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
-    "field_key": "result_not_signed",
-    "field_type": "bool",
-    "name": "Result Not Signed",
-    "description": "The pilot did not sign the result of the round",
-    "field_kind": "status_flag",
-    "required": false,
-    "default_value": false,
-    "display_order": 12,
-    "is_zero_reason": true,
-    "zero_reason_code": "result_not_signed",
-    "created_at": "2026-12-22T00:00:00Z"
-  },
-  {
-    "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a0f",
-    "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
-    "field_key": "round_disqualified",
-    "field_type": "bool",
-    "name": "Disqualified in the Round",
-    "description": "The pilot was disqualified in the round, for example for an illegal retrieval",
-    "field_kind": "status_flag",
-    "required": false,
-    "default_value": false,
-    "display_order": 13,
-    "is_zero_reason": true,
-    "zero_reason_code": "round_disqualified",
     "created_at": "2026-12-22T00:00:00Z"
   },
   {
@@ -433,7 +193,7 @@ The tasks are part of the profile in code and are not stored as rows. A code and
     "validation": {
       "gte": 0
     },
-    "display_order": 14,
+    "display_order": 6,
     "is_zero_reason": false,
     "created_at": "2026-12-22T00:00:00Z"
   },
@@ -443,12 +203,12 @@ The tasks are part of the profile in code and are not stored as rows. A code and
     "field_key": "raw_score",
     "field_type": "float",
     "name": "Raw Score",
-    "description": "Counted seconds of the round, after the limit on the total",
+    "description": "Points for the counted seconds of the round, after the limit on the total",
     "field_kind": "derived",
-    "unit": "seconds",
+    "unit": "points",
     "precision": 1,
     "required": false,
-    "display_order": 15,
+    "display_order": 7,
     "is_zero_reason": false,
     "created_at": "2026-12-22T00:00:00Z"
   }
@@ -457,76 +217,7 @@ The tasks are part of the profile in code and are not stored as rows. A code and
 
 ## DisciplineValidation
 
-These rows cover what the existing constraint types can express. The profile checks the rest in code, because it depends on the round's task: the number of attempts, no gap before a filled attempt, no zero reasons in poker, and the time limits.
-
-```json
-[
-  {
-    "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a12",
-    "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
-    "field_keys": [
-      "person_contact_at_launch",
-      "result_not_signed",
-      "round_disqualified"
-    ],
-    "constraint_type": "mutually_exclusive",
-    "description": "Only one round zero can be selected",
-    "message": "Select only one reason for a zero round",
-    "display_order": 1,
-    "created_at": "2026-12-22T00:00:00Z"
-  },
-  {
-    "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a13",
-    "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
-    "field_keys": ["attempt_1_time", "attempt_1_zero_reason"],
-    "constraint_type": "mutually_exclusive",
-    "description": "An attempt has a time or a zero reason, not both",
-    "message": "Attempt 1 has both a time and a zero reason",
-    "display_order": 2,
-    "created_at": "2026-12-22T00:00:00Z"
-  },
-  {
-    "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a14",
-    "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
-    "field_keys": ["attempt_2_time", "attempt_2_zero_reason"],
-    "constraint_type": "mutually_exclusive",
-    "description": "An attempt has a time or a zero reason, not both",
-    "message": "Attempt 2 has both a time and a zero reason",
-    "display_order": 3,
-    "created_at": "2026-12-22T00:00:00Z"
-  },
-  {
-    "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a15",
-    "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
-    "field_keys": ["attempt_3_time", "attempt_3_zero_reason"],
-    "constraint_type": "mutually_exclusive",
-    "description": "An attempt has a time or a zero reason, not both",
-    "message": "Attempt 3 has both a time and a zero reason",
-    "display_order": 4,
-    "created_at": "2026-12-22T00:00:00Z"
-  },
-  {
-    "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a16",
-    "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
-    "field_keys": ["attempt_4_time", "attempt_4_zero_reason"],
-    "constraint_type": "mutually_exclusive",
-    "description": "An attempt has a time or a zero reason, not both",
-    "message": "Attempt 4 has both a time and a zero reason",
-    "display_order": 5,
-    "created_at": "2026-12-22T00:00:00Z"
-  },
-  {
-    "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a17",
-    "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
-    "field_keys": ["attempt_5_time", "attempt_5_zero_reason"],
-    "constraint_type": "mutually_exclusive",
-    "description": "An attempt has a time or a zero reason, not both",
-    "message": "Attempt 5 has both a time and a zero reason",
-    "display_order": 6,
-    "created_at": "2026-12-22T00:00:00Z"
-  }
-]
-```
+None. The profile checks its rules in code, because they depend on the round's task: the number of attempts, no gap before a filled attempt, no 0 in poker, and the time limits.
 
 ## DisciplineFormula
 
@@ -558,7 +249,7 @@ These rows cover what the existing constraint types can express. The profile che
     "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
     "formula_key": "raw_score",
     "formula_type": "raw",
-    "description": "The sum, limited to the working time less one second for each attempt with a time. Task C has no limit",
+    "description": "The sum, limited to the working time less one second for each attempt with a time above 0. One second is one point. Task C has no limit",
     "formula_text": "task.working_time == null ? attempt_sum : min(attempt_sum, task.working_time - scored_attempts)",
     "inputs": {
       "attempt_sum": "calc:attempt_sum",
@@ -600,112 +291,25 @@ These rows cover what the existing constraint types can express. The profile che
 ```json
 [
   {
-    "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a1b",
-    "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
-    "rule_key": "person_contact_at_launch",
-    "rule_type": "zero",
-    "condition": "person_contact_at_launch == true",
-    "effect": "score = 0",
-    "applies_to": ["person_contact_at_launch"],
-    "depends_on": [],
-    "display_name": "Contact With a Person at Launch",
-    "description": "The model touched a person at launch during the preparation or working time.",
-    "auto_score_zero": true,
-    "affects_other_fields": [
-      "attempt_1_time",
-      "attempt_1_zero_reason",
-      "attempt_2_time",
-      "attempt_2_zero_reason",
-      "attempt_3_time",
-      "attempt_3_zero_reason",
-      "attempt_4_time",
-      "attempt_4_zero_reason",
-      "attempt_5_time",
-      "attempt_5_zero_reason"
-    ],
-    "display_order": 1,
-    "created_at": "2026-12-22T00:00:00Z"
-  },
-  {
-    "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a1c",
-    "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
-    "rule_key": "result_not_signed",
-    "rule_type": "zero",
-    "condition": "result_not_signed == true",
-    "effect": "score = 0",
-    "applies_to": ["result_not_signed"],
-    "depends_on": [],
-    "display_name": "Result Not Signed",
-    "description": "The pilot did not sign the result of the round.",
-    "auto_score_zero": true,
-    "affects_other_fields": [
-      "attempt_1_time",
-      "attempt_1_zero_reason",
-      "attempt_2_time",
-      "attempt_2_zero_reason",
-      "attempt_3_time",
-      "attempt_3_zero_reason",
-      "attempt_4_time",
-      "attempt_4_zero_reason",
-      "attempt_5_time",
-      "attempt_5_zero_reason"
-    ],
-    "display_order": 2,
-    "created_at": "2026-12-22T00:00:00Z"
-  },
-  {
-    "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a1d",
-    "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
-    "rule_key": "round_disqualified",
-    "rule_type": "zero",
-    "condition": "round_disqualified == true",
-    "effect": "score = 0",
-    "applies_to": ["round_disqualified"],
-    "depends_on": [],
-    "display_name": "Disqualified in the Round",
-    "description": "The pilot was disqualified in the round, for example for an illegal retrieval.",
-    "auto_score_zero": true,
-    "affects_other_fields": [
-      "attempt_1_time",
-      "attempt_1_zero_reason",
-      "attempt_2_time",
-      "attempt_2_zero_reason",
-      "attempt_3_time",
-      "attempt_3_zero_reason",
-      "attempt_4_time",
-      "attempt_4_zero_reason",
-      "attempt_5_time",
-      "attempt_5_zero_reason"
-    ],
-    "display_order": 3,
-    "created_at": "2026-12-22T00:00:00Z"
-  },
-  {
     "id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a1e",
     "discipline_profile_id": "019a3c53-8f2a-7b1c-9d4e-6f5a3b2c1a01",
     "rule_key": "attempt_zero",
     "rule_type": "interaction",
-    "condition": "attempt_*_zero_reason != null",
+    "condition": "attempt_*_time == 0",
     "effect": "attempt counts as 0 and keeps its place",
     "applies_to": [
-      "attempt_1_zero_reason",
-      "attempt_2_zero_reason",
-      "attempt_3_zero_reason",
-      "attempt_4_zero_reason",
-      "attempt_5_zero_reason"
-    ],
-    "depends_on": [],
-    "display_name": "Zero attempt",
-    "description": "Only the attempt scores zero. Later attempts keep their own targets.",
-    "auto_score_zero": false,
-    "affects_other_fields": [
       "attempt_1_time",
       "attempt_2_time",
       "attempt_3_time",
       "attempt_4_time",
       "attempt_5_time"
     ],
-    "display_order": 4,
+    "depends_on": [],
+    "display_name": "Zero attempt",
+    "description": "Only the attempt scores zero. Later attempts keep their own targets.",
+    "auto_score_zero": false,
+    "affects_other_fields": [],
+    "display_order": 1,
     "created_at": "2026-12-22T00:00:00Z"
   }
 ]
@@ -719,7 +323,7 @@ Task K, attempt 3 landed outside the field. The raw score is 60 + 88.5 + 0 + 140
 {
   "attempt_1_time": 61.0,
   "attempt_2_time": 88.5,
-  "attempt_3_zero_reason": "landed_outside",
+  "attempt_3_time": 0,
   "attempt_4_time": 140.0,
   "attempt_5_time": 185.0
 }
