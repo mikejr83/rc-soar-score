@@ -45,7 +45,7 @@ enum WizardDiscipline {
   ),
   thermalDuration(
     name: 'Thermal Duration',
-    task: 'Traditional thermal duration.Fly a set target time, then land on the spot.',
+    task: 'Traditional thermal duration. Fly a set target time, perform a precision landing for a bonus.',
     time: 'Target time with overflight allowance',
     landing: '100 inch landing tape: 1 pt per inch, 100 to 0',
     rules: [
@@ -57,12 +57,12 @@ enum WizardDiscipline {
   f3l(
     name: 'F3L',
     task:
-        '2 m wooden (RES) gliders with a hi-start launch. Fly a set maximum '
-        'time within the working time, then land on the spot.',
-    time: '6:00 Maximum flight time · 9:00 Working time',
+        '2m rudder-elevator-spoiler (RES) gliders with a hi-start launch. Fly a set '
+        'time within the working time and precision landing for bonus.',
+    time: '6:00 target flight time · 9:00 Working time',
     landing: 'RES landing circle: 100 - 30 pts within 15 m',
     rules: [
-      'Flying past the maximum flight time loses 2 pts per second over',
+      'Each second of flight is 2 pts; flying over the target loses 2 pts per second',
       'Late landing forfeits the landing bonus; over 30 s late scores 0',
       'Out of bounds: outside the landing zone set by the contest director',
     ],
@@ -70,18 +70,20 @@ enum WizardDiscipline {
   f5l(
     name: 'F5L',
     task:
-        '2 m wooden (RES) gliders with a limited electric launch. Fly a set '
-        'maximum time within the working time, then land on the spot.',
-    time: '6:30 Maximum flight time · 9:00 Working time',
+        '2m rudder-elevator-spoiler (RES) gliders with a limited electric launch. Fly a set '
+        'time within the working time and precision landing for bonus.',
+    time: '6:30 target flight time · 9:00 Working time',
     landing: 'RES landing circle: 100 - 30 pts within 15 m',
     rules: [
-      'Flying past the maximum flight time loses 2 pts per second over',
+      'Each second of flight is 2 pts; flying over the target loses 2 pts per second',
       'Late landing forfeits the landing bonus; over 30 s late scores 0',
-      'Invalid launch limiter settings score 0; no launch height penalty',
+      'Maximum motor run time of 30s and start height of 90m',
     ],
   ),
   f3b(name: 'F3B', task: 'Multi-task: duration, distance and speed'),
   f3k(name: 'F3K', task: 'Hand launch, a different task each round');
+
+  
 
   const WizardDiscipline({
     required this.name,
