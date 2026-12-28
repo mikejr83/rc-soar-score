@@ -12,12 +12,26 @@ class WizardStepList extends StatelessWidget {
     super.key,
     required this.steps,
     required this.onSelect,
+    this.title,
+    this.subtitle,
+    this.subtitleIcon,
+    this.note,
   });
 
   final List<WizardStepEntry> steps;
 
   /// Called with the step number when a reachable step is chosen.
   final ValueChanged<int> onSelect;
+
+  /// The wizard's name; New contest when not given.
+  final String? title;
+
+  /// The line under the title; how many steps are complete when not given.
+  final String? subtitle;
+  final IconData? subtitleIcon;
+
+  /// The note under the steps; about the saved draft when not given.
+  final String? note;
 
   static const double width = 264;
 
@@ -26,9 +40,7 @@ class WizardStepList extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final complete = steps
-        .where((step) => step.status == WizardStepStatus.complete)
-        .length;
+    final complete = steps.where((step) => step.isComplete).length;
     final progressText = l10n.wizardStepsComplete(complete, steps.length);
     return Semantics(
       container: true,
@@ -46,7 +58,7 @@ class WizardStepList extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Text(
-                l10n.wizardNewContest,
+                title ?? l10n.wizardNewContest,
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w500,
                 ),
@@ -54,11 +66,25 @@ class WizardStepList extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
-              child: Text(
-                progressText,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                ),
+              child: Row(
+                children: [
+                  if (subtitleIcon != null) ...[
+                    Icon(
+                      subtitleIcon,
+                      size: 16,
+                      color: scheme.onSurfaceVariant,
+                    ),
+                    const SizedBox(width: 6),
+                  ],
+                  Expanded(
+                    child: Text(
+                      subtitle ?? progressText,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
             Padding(
@@ -96,7 +122,7 @@ class WizardStepList extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      l10n.wizardDraftKeptNote,
+                      note ?? l10n.wizardDraftKeptNote,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
@@ -130,10 +156,10 @@ class _StepRow extends StatelessWidget {
     final scheme = theme.colorScheme;
     final status = step.status;
     final current = status.isCurrent;
-    final enabled = !status.locked && !current;
+    final enabled = !step.isLocked && !current;
     return Semantics(
       button: true,
-      enabled: !status.locked,
+      enabled: !step.isLocked,
       selected: current,
       label: step.semanticLabel(l10n, total),
       excludeSemantics: true,
@@ -169,7 +195,7 @@ class _StepRow extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          status.label(l10n),
+                          step.statusLabel(l10n),
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: status.hasError
                                 ? scheme.error

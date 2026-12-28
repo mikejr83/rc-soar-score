@@ -4,11 +4,19 @@ import '../../l10n/app_localizations.dart';
 
 /// Why the primary action can't run yet, with a way to fix it.
 class WizardBlockedReason {
-  const WizardBlockedReason({required this.text, this.fixLabel, this.onFix});
+  const WizardBlockedReason({
+    required this.text,
+    this.fixLabel,
+    this.onFix,
+    this.waiting = false,
+  });
 
   final String text;
   final String? fixLabel;
   final VoidCallback? onFix;
+
+  /// True when nothing is wrong and the action only has to wait.
+  final bool waiting;
 }
 
 /// The bar under the wizard content: Back, and the step's one primary
@@ -28,6 +36,9 @@ class WizardFooter extends StatelessWidget {
     this.busy = false,
     this.backLabel,
     this.backIcon = Icons.arrow_back,
+    this.note,
+    this.leadingIcon,
+    this.sidePadding = 32,
   });
 
   final String primaryLabel;
@@ -43,7 +54,15 @@ class WizardFooter extends StatelessWidget {
 
   /// The words and icon of the back action; Back when not given.
   final String? backLabel;
-  final IconData backIcon;
+  final IconData? backIcon;
+
+  /// Words before the primary action, such as what it will act on.
+  final String? note;
+
+  /// An icon before the primary label.
+  final IconData? leadingIcon;
+
+  final double sidePadding;
 
   /// While the primary action runs: a spinner, and neither button reacts
   /// (a second press can't submit twice).
@@ -56,7 +75,7 @@ class WizardFooter extends StatelessWidget {
     final scheme = theme.colorScheme;
     final blocked = this.blocked;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
+      padding: EdgeInsets.symmetric(horizontal: sidePadding, vertical: 12),
       decoration: BoxDecoration(
         color: scheme.surface,
         border: Border(top: BorderSide(color: scheme.outlineVariant)),
@@ -71,7 +90,7 @@ class WizardFooter extends StatelessWidget {
             TextButton.icon(
               key: const ValueKey('wizard-back'),
               onPressed: busy ? null : onBack,
-              icon: Icon(backIcon, size: 18),
+              icon: backIcon == null ? null : Icon(backIcon, size: 18),
               label: Text(backLabel ?? l10n.wizardBack),
             )
           else
@@ -81,11 +100,25 @@ class WizardFooter extends StatelessWidget {
             spacing: 8,
             runSpacing: 8,
             children: [
+              if (note != null)
+                Text(
+                  note!,
+                  key: const ValueKey('wizard-note'),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
               if (blocked != null) ...[
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.error, size: 20, color: scheme.error),
+                    Icon(
+                      blocked.waiting ? Icons.hourglass_top : Icons.error,
+                      size: 20,
+                      color: blocked.waiting
+                          ? scheme.onSurfaceVariant
+                          : scheme.error,
+                    ),
                     const SizedBox(width: 6),
                     Flexible(
                       child: Text(
@@ -98,6 +131,7 @@ class WizardFooter extends StatelessWidget {
                 ),
                 if (blocked.fixLabel != null && blocked.onFix != null)
                   TextButton(
+                    key: const ValueKey('wizard-fix'),
                     onPressed: blocked.onFix,
                     child: Text(blocked.fixLabel!),
                   ),
@@ -132,6 +166,9 @@ class WizardFooter extends StatelessWidget {
                             color: scheme.onPrimary,
                           ),
                         ),
+                        const SizedBox(width: 8),
+                      ] else if (leadingIcon != null) ...[
+                        Icon(leadingIcon, size: 18),
                         const SizedBox(width: 8),
                       ],
                       Text(primaryLabel),

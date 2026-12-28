@@ -494,16 +494,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonUndo => 'Undo';
 
   @override
-  String get competitionImportBack => 'Back';
-
-  @override
-  String get competitionImportButton => 'Import from GliderScore…';
-
-  @override
   String get competitionImportCancelReading => 'Cancel';
-
-  @override
-  String get competitionImportChoosing => 'Choose a GliderScore file…';
 
   @override
   String competitionImportChosenCount(int count) {
@@ -514,36 +505,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get competitionImportCompleted => 'Mark the contest Completed';
 
   @override
-  String get competitionImportCompletedHint =>
-      'Closes the contest: rounds are locked and rounds that were not flown are cancelled. Leave it off to carry on scoring in Soar Score.';
-
-  @override
   String get competitionImportConfirm => 'Import';
 
   @override
-  String get competitionImportConfirmIntro =>
-      'Check what will be written, then import.';
-
-  @override
-  String get competitionImportConfirmReplace =>
-      'I understand that what I changed in these contests after the last import is replaced.';
-
-  @override
   String get competitionImportContinue => 'Continue';
-
-  @override
-  String get competitionImportDoneButton => 'Done';
-
-  @override
-  String competitionImportFailComparison(int count, String flights) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count flights',
-      one: '1 flight',
-    );
-    return 'Soar Score could not reproduce GliderScore\'s scores for $_temp0, so nothing of this competition was kept. First: $flights.';
-  }
 
   @override
   String get competitionImportFailConfigInvalid =>
@@ -575,25 +540,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'No scoring rules are available for this class.';
 
   @override
-  String competitionImportFailed(String error) {
-    return 'The import failed: $error';
-  }
-
-  @override
-  String get competitionImportIntro =>
-      'Choose the competitions to import. Each becomes a contest with its settings, participants, draw and scores, as GliderScore last held them. Importing the same competition again replaces what was imported before.';
-
-  @override
-  String competitionImportMismatchFlight(int round, int group, int pilot) {
-    return 'round $round, group $group, pilot $pilot';
-  }
-
-  @override
   String get competitionImportNothingImportable =>
       'This file has no competition that can be imported.';
-
-  @override
-  String get competitionImportOpen => 'Open';
 
   @override
   String competitionImportReading(String file) {
@@ -661,76 +609,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The contest to replace is not one made by an import.';
 
   @override
-  String get competitionImportRefusePublished =>
-      'Its results are published. Unpublish them first.';
-
-  @override
-  String get competitionImportRefuseSynced =>
-      'This contest has been sent to the server and cannot be replaced yet.';
-
-  @override
-  String competitionImportResultFailed(String name, String reason) {
-    return '$name: not imported. $reason';
-  }
-
-  @override
-  String competitionImportResultRefused(String name, String reason) {
-    return '$name: not imported. $reason';
-  }
-
-  @override
-  String competitionImportResultReplaced(String name, int flights) {
-    String _temp0 = intl.Intl.pluralLogic(
-      flights,
-      locale: localeName,
-      other: '$flights scored flights.',
-      one: '1 scored flight.',
-      zero: 'No scored flights.',
-    );
-    return '$name: replaced with the file\'s content. $_temp0';
-  }
-
-  @override
-  String competitionImportResultRestored(String name, int flights) {
-    String _temp0 = intl.Intl.pluralLogic(
-      flights,
-      locale: localeName,
-      other: '$flights scored flights.',
-      one: '1 scored flight.',
-      zero: 'No scored flights.',
-    );
-    return '$name: imported. $_temp0';
-  }
-
-  @override
-  String competitionImportResultSkippedPilots(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count participants were left out because no pilot was chosen for them.',
-      one: '1 participant was left out because no pilot was chosen for them.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String competitionImportResultUnchanged(String name) {
-    return '$name: already up to date. Nothing was changed.';
-  }
-
-  @override
-  String competitionImportRowDetails(String date, String className, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count participants',
-      one: '1 participant',
-    );
-    return '$date · $className · $_temp0';
-  }
-
-  @override
   String competitionImportRowFlights(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -743,124 +621,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get competitionImportSaving => 'Importing…';
-
-  @override
-  String get competitionImportSelectAll => 'Select all';
-
-  @override
   String get competitionImportSelectNone => 'Select none';
 
   @override
   String get competitionImportSummaryCheck =>
       'Soar Score recalculates every flight and compares it with GliderScore\'s score. If one differs, nothing of that competition is kept.';
-
-  @override
-  String competitionImportSummaryCompleted(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count contests will be marked Completed.',
-      one: '1 contest will be marked Completed.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String competitionImportSummaryContests(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count contests will be created.',
-      one: '1 contest will be created.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String competitionImportSummaryFlights(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count scored flights will be imported.',
-      one: '1 scored flight will be imported.',
-      zero: 'No scored flights will be imported.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String competitionImportSummaryPilots(int added, int updated) {
-    return '$added participants will be added and $updated updated.';
-  }
-
-  @override
-  String competitionImportSummaryReplaced(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count contests will be replaced.',
-      one: '1 contest will be replaced.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String competitionImportSummaryUnchanged(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count contests are already up to date.',
-      one: '1 contest is already up to date.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String competitionImportTargetChanges(int scores) {
-    String _temp0 = intl.Intl.pluralLogic(
-      scores,
-      locale: localeName,
-      other: '$scores scores entered',
-      one: '1 score entered',
-      zero: 'no scores entered',
-    );
-    return 'Changed in Soar Score since: $_temp0. Importing replaces them.';
-  }
-
-  @override
-  String competitionImportTargetNumberMatch(
-    int number,
-    String name,
-    String date,
-  ) {
-    return 'A contest imported from competition number $number exists: \"$name\", $date. This competition has no id to tell whether it is the same one.';
-  }
-
-  @override
-  String get competitionImportTargetPublished =>
-      'Its results are published. Unpublish them before importing again.';
-
-  @override
-  String competitionImportTargetReplaces(String name) {
-    return 'Imported before as \"$name\". Importing replaces that contest and keeps its place in your list.';
-  }
-
-  @override
-  String competitionImportTargetSame(String name) {
-    return 'It is the same competition: replace \"$name\"';
-  }
-
-  @override
-  String get competitionImportTargetSynced =>
-      'This contest has been sent to the server and cannot be replaced yet. Delete it to import the competition again.';
-
-  @override
-  String get competitionImportTargetUnchanged =>
-      'Imported before, and the file has not changed. Nothing will be written.';
-
-  @override
-  String get competitionImportTitle => 'Import GliderScore competitions';
 
   @override
   String get competitionImportWarningDrops =>
@@ -874,17 +639,6 @@ class AppLocalizationsEn extends AppLocalizations {
       other:
           '$count landing values are not in the landing table and are left out.',
       one: '1 landing value is not in the landing table and is left out.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String competitionImportWarningOther(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count more notes: settings were adjusted',
-      one: '1 more note: a setting was adjusted',
     );
     return '$_temp0';
   }
@@ -2112,6 +1866,1340 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return 'Exported $exportedAt from $source. $_temp0, $_temp1, $_temp2. Email addresses were removed.';
   }
+
+  @override
+  String get importWizardAdjustClasses =>
+      'Pilot classes are not imported, because classes are turned off in the competition.';
+
+  @override
+  String get importWizardAdjustDropInvalid =>
+      'A dropped-round setting is not a usable round number and is ignored.';
+
+  @override
+  String get importWizardAdjustDrops =>
+      'Only the first two dropped-round settings are kept.';
+
+  @override
+  String get importWizardAdjustLanes =>
+      'Lanes are assigned at random, because Soar Score has no lane count.';
+
+  @override
+  String get importWizardAdjustLock =>
+      'GliderScore’s score lock is not imported.';
+
+  @override
+  String get importWizardAdjustModels =>
+      'Model names are not imported, because models are turned off in the competition.';
+
+  @override
+  String get importWizardAdjustMotorRestart =>
+      'The motor restart rule is not set in the file, so the default is used.';
+
+  @override
+  String get importWizardAdjustName =>
+      'The competition has no name, so a placeholder is used.';
+
+  @override
+  String get importWizardAdjustOmitTeam =>
+      'Leaving single pilots out of the team score is not supported and is not imported.';
+
+  @override
+  String importWizardAdjustOther(String setting) {
+    return 'Another setting was adjusted ($setting).';
+  }
+
+  @override
+  String importWizardAdjustOutOfRange(String setting) {
+    return 'A setting is outside what Soar Score allows, so the default is used ($setting).';
+  }
+
+  @override
+  String get importWizardAdjustPrelim =>
+      'Its link to a preliminary competition is not imported.';
+
+  @override
+  String get importWizardAdjustRoleComposite =>
+      'Participants with a combined role are imported as pilots.';
+
+  @override
+  String get importWizardAdjustRoleConflict =>
+      'A role and the pilot setting disagreed, so the pilot setting is used.';
+
+  @override
+  String get importWizardAdjustRoleUnknown =>
+      'A role that isn’t known was replaced.';
+
+  @override
+  String get importWizardAdjustRolesOff =>
+      'Roles are set although the competition has them turned off.';
+
+  @override
+  String importWizardAdjustRounded(String setting) {
+    return 'A setting was rounded to a whole number ($setting).';
+  }
+
+  @override
+  String get importWizardAdjustStartNumber =>
+      'A start number was used twice, so the later participant has a new one.';
+
+  @override
+  String get importWizardAdjustTeamCount =>
+      'The number of pilots counted for a team was not set, so 1 is used.';
+
+  @override
+  String get importWizardAdjustTeamIgnored =>
+      'Team numbers are ignored, because teams are turned off in the competition.';
+
+  @override
+  String get importWizardAdjustments => 'Adjustments that applied';
+
+  @override
+  String get importWizardAllDropped =>
+      'Every competition you chose needs a skipped pilot.';
+
+  @override
+  String get importWizardAllScored =>
+      'Every flown round is scored in GliderScore.';
+
+  @override
+  String get importWizardBusy => 'Importing. You can leave when it’s done.';
+
+  @override
+  String get importWizardChangeDraw => 'draw changed';
+
+  @override
+  String get importWizardChangeParticipants => 'participants changed';
+
+  @override
+  String importWizardChangeScores(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scores entered',
+      one: '1 score entered',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importWizardChangeSettings => 'settings changed';
+
+  @override
+  String get importWizardChangedBody =>
+      'Review the pilots again so the import uses your current list. Nothing has been written.';
+
+  @override
+  String get importWizardChangedReason => 'Review the pilots again first.';
+
+  @override
+  String importWizardChangedSince(String changes) {
+    return 'Changed in Soar Score since: $changes. Importing replaces them.';
+  }
+
+  @override
+  String get importWizardChangedTitle =>
+      'Your participant list changed while you were reviewing';
+
+  @override
+  String importWizardChoiceLabel(String name) {
+    return 'What to do with $name';
+  }
+
+  @override
+  String get importWizardChoiceOther => 'Someone else…';
+
+  @override
+  String importWizardChooseCompetition(String name) {
+    return 'Import $name';
+  }
+
+  @override
+  String get importWizardChooseDifferent => 'Choose a different file…';
+
+  @override
+  String get importWizardChooseOne => 'Choose at least one competition.';
+
+  @override
+  String get importWizardClose => 'Close';
+
+  @override
+  String get importWizardColumnCompetition => 'Competition';
+
+  @override
+  String get importWizardColumnFlights => 'Scored flights';
+
+  @override
+  String get importWizardColumnPilots => 'Pilots';
+
+  @override
+  String get importWizardColumnResult => 'Result';
+
+  @override
+  String importWizardCompared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Checked against GliderScore: all $count scored flights match.',
+      one: 'Checked against GliderScore: its 1 scored flight matches.',
+      zero: 'Nothing to compare: it has no scored flights.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importWizardComparedDiffer(int count, int total) {
+    return 'Compared with GliderScore: $count of $total scored flights differ.';
+  }
+
+  @override
+  String importWizardCompetitionTotal(int count, String file) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count competitions in $file',
+      one: '1 competition in $file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importWizardCompletedOff =>
+      'Left unticked, it stays Running so you can keep scoring.';
+
+  @override
+  String get importWizardCompletedOn =>
+      'Completed locks the rounds and cancels any that weren’t flown.';
+
+  @override
+  String get importWizardConfirmReason => 'Tick the confirmation to import.';
+
+  @override
+  String importWizardConfirmText(String contests, String changes) {
+    return 'I understand this replaces $contests and discards what changed since: $changes.';
+  }
+
+  @override
+  String get importWizardConfirmTitle =>
+      'Changes made in Soar Score will be lost';
+
+  @override
+  String get importWizardCountryBlank =>
+      'The country isn’t recognised, so it’s left blank. You can set it later.';
+
+  @override
+  String importWizardDiscards(String changes) {
+    return 'Discards what changed in Soar Score since the last import: $changes.';
+  }
+
+  @override
+  String get importWizardDoneAll =>
+      'Everything you chose was imported and saved on this computer. It syncs to your account when you’re signed in.';
+
+  @override
+  String importWizardDoneFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import finished with $count failures',
+      one: 'Import finished with 1 failure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importWizardDoneFailedBody(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'These weren’t imported, and nothing of them was kept: $names.',
+      one: '$names wasn’t imported, and nothing of it was kept.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importWizardDoneOthers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The other $count competitions were imported and stay imported.',
+      one: 'The other competition was imported and stays imported.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importWizardDonePilots => 'Pilots imported';
+
+  @override
+  String importWizardDonePilotsBody(int added, int updated) {
+    return '$added added and $updated updated in your participant list. The list syncs to your account when you’re signed in.';
+  }
+
+  @override
+  String get importWizardDoneSome =>
+      'What was imported is saved on this computer, and syncs to your account when you’re signed in. The rest is explained below.';
+
+  @override
+  String get importWizardDoneTitle => 'Import finished';
+
+  @override
+  String importWizardDotCaption(
+    int step,
+    int total,
+    String title,
+    String status,
+  ) {
+    return 'Step $step of $total · $title · $status';
+  }
+
+  @override
+  String importWizardDrawnIn(String competitions) {
+    return 'Drawn in $competitions';
+  }
+
+  @override
+  String importWizardDroppedLine(String competition, String pilots) {
+    return '$competition: $pilots skipped.';
+  }
+
+  @override
+  String importWizardDroppedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count competitions won’t be imported',
+      one: '1 competition won’t be imported',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importWizardEach => 'Competition by competition';
+
+  @override
+  String get importWizardEmptyBody =>
+      'Create a contest, or bring finished competitions over from GliderScore to check Soar Score against results you already know.';
+
+  @override
+  String get importWizardEmptyHint =>
+      'Reads a GliderScore .mdb file on this computer. The file is never changed.';
+
+  @override
+  String importWizardErrorDetail(String error) {
+    return 'Details: $error';
+  }
+
+  @override
+  String get importWizardFactAdded => 'Pilots added';
+
+  @override
+  String get importWizardFactClass => 'Class';
+
+  @override
+  String get importWizardFactContest => 'Contest';
+
+  @override
+  String get importWizardFactDate => 'Date';
+
+  @override
+  String get importWizardFactInFile => 'In the file';
+
+  @override
+  String get importWizardFactLocalBody =>
+      'The file is read on this computer and is never sent anywhere. What you import syncs to your account when you’re signed in.';
+
+  @override
+  String get importWizardFactLocalTitle => 'The file stays here';
+
+  @override
+  String get importWizardFactParticipants => 'Participants';
+
+  @override
+  String get importWizardFactPilotsBody =>
+      'You check every pilot before your list changes. Names are never changed.';
+
+  @override
+  String get importWizardFactPilotsTitle => 'You decide';
+
+  @override
+  String get importWizardFactReadBody =>
+      'Soar Score never changes your GliderScore file.';
+
+  @override
+  String get importWizardFactReadTitle => 'Only read';
+
+  @override
+  String get importWizardFactStatus => 'Status';
+
+  @override
+  String get importWizardFactUpdated => 'Pilots updated';
+
+  @override
+  String get importWizardFactWholeBody =>
+      'Each competition is imported completely, or not at all.';
+
+  @override
+  String get importWizardFactWholeTitle => 'Whole or nothing';
+
+  @override
+  String get importWizardFactsTitle => 'What happens to your file';
+
+  @override
+  String importWizardFileCompetitions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count competitions',
+      one: '1 competition',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importWizardFileErrorBody =>
+      'It may not be a GliderScore database, or it may be damaged or open in GliderScore. GliderScore keeps competitions in a file ending in .mdb. Close GliderScore and try again. Nothing has been written.';
+
+  @override
+  String importWizardFileErrorCard(String file) {
+    return '$file couldn’t be read';
+  }
+
+  @override
+  String get importWizardFileErrorNoName => 'Couldn’t open a file';
+
+  @override
+  String importWizardFileErrorTitle(String file) {
+    return 'Couldn’t read “$file”';
+  }
+
+  @override
+  String importWizardFilePilots(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pilots',
+      one: '1 pilot',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importWizardFileReadAt(String time) {
+    return 'read at $time';
+  }
+
+  @override
+  String importWizardFileSizeKb(String size) {
+    return '$size KB';
+  }
+
+  @override
+  String importWizardFileSizeMb(String size) {
+    return '$size MB';
+  }
+
+  @override
+  String importWizardFilterAll(int count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String importWizardFilterBefore(int count) {
+    return 'Imported before ($count)';
+  }
+
+  @override
+  String importWizardFilterCant(int count) {
+    return 'Can’t import ($count)';
+  }
+
+  @override
+  String get importWizardFilterLabel => 'Show competitions';
+
+  @override
+  String importWizardFilterReady(int count) {
+    return 'Ready ($count)';
+  }
+
+  @override
+  String get importWizardFinish => 'Finish';
+
+  @override
+  String get importWizardFinished =>
+      'Import finished. Your contests are listed here.';
+
+  @override
+  String get importWizardFinishedPilots =>
+      'Import finished. Your participants are listed here.';
+
+  @override
+  String importWizardFlewIn(String competitions) {
+    return 'Flew in $competitions';
+  }
+
+  @override
+  String importWizardFooterNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new contests',
+      one: '1 new contest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importWizardFooterReplace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count replace contests',
+      one: '1 replaces a contest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importWizardFooterUnchanged(int count) {
+    return '$count unchanged';
+  }
+
+  @override
+  String importWizardGlossary(String competition, String contest) {
+    return '$competition means what is in GliderScore. $contest means what Soar Score creates from it. Each competition you choose becomes one contest.';
+  }
+
+  @override
+  String get importWizardGroupBefore => 'Imported before';
+
+  @override
+  String get importWizardGroupBeforeHint =>
+      'Importing again replaces that contest in place. It keeps its place in your list.';
+
+  @override
+  String get importWizardGroupCant => 'Can’t import';
+
+  @override
+  String get importWizardGroupCantHint =>
+      'These stay in GliderScore. The reason is given for each.';
+
+  @override
+  String get importWizardGroupReady => 'Ready to import';
+
+  @override
+  String get importWizardGroupReadyHint =>
+      'Each one you choose becomes a new contest in your list.';
+
+  @override
+  String get importWizardIntroCompetitions =>
+      'Choose which competitions to bring in. Each one you choose becomes a contest in Soar Score. Nothing is chosen until you choose it.';
+
+  @override
+  String get importWizardIntroFile =>
+      'Pick the GliderScore database that holds your competitions. Soar Score reads it and shows you everything before anything is written.';
+
+  @override
+  String get importWizardIntroFilePilots =>
+      'Pick the GliderScore database that holds your pilots. Soar Score reads it and shows you everything before anything is written.';
+
+  @override
+  String get importWizardIntroPilots =>
+      'These are the pilots the chosen competitions use. Check who is new, who is already in your list, and answer for anyone who might be the same person.';
+
+  @override
+  String get importWizardIntroPilotsOnly =>
+      'These are the pilots in the file. Check who is new, who is already in your list, and answer for anyone who might be the same person.';
+
+  @override
+  String get importWizardIntroReview =>
+      'This is everything the import will do. Nothing has been written yet.';
+
+  @override
+  String get importWizardIntroSummary =>
+      'What the import did, competition by competition.';
+
+  @override
+  String get importWizardIntroSummaryPilots =>
+      'What the import changed in your participant list.';
+
+  @override
+  String get importWizardKeepReviewing => 'Keep reviewing';
+
+  @override
+  String get importWizardKnownHint =>
+      'Updated with new details from the file. Names never change.';
+
+  @override
+  String get importWizardKnownTitle => 'Already in your list';
+
+  @override
+  String importWizardLeadComparison(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Scores didn’t match GliderScore for $count flights, so nothing of this competition was kept. Check these flights in GliderScore, then import the competition again.',
+      one: 'Scores didn’t match GliderScore for 1 flight, so nothing of this competition was kept. Check it in GliderScore, then import the competition again.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importWizardLeadDiscarded(String changes) {
+    return 'Discarded what changed since the last import: $changes.';
+  }
+
+  @override
+  String importWizardLeadImported(String name) {
+    return 'Imported as a new contest, “$name”.';
+  }
+
+  @override
+  String importWizardLeadReplaced(String name) {
+    return 'Replaced “$name” in place. It keeps its place in your list.';
+  }
+
+  @override
+  String importWizardLeadUnchanged(String name) {
+    return 'Already up to date as “$name”. Nothing was written.';
+  }
+
+  @override
+  String get importWizardLeaveAnswers => 'Your pilot answers will be lost.';
+
+  @override
+  String get importWizardLeaveBody =>
+      'Nothing has been written, and your GliderScore file isn’t changed.';
+
+  @override
+  String importWizardLeaveCompetitions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Your choice of $count competitions will be lost.',
+      one: 'Your choice of 1 competition will be lost.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importWizardLeaveTitle => 'Leave the import?';
+
+  @override
+  String get importWizardLinked => 'Linked to';
+
+  @override
+  String get importWizardLinksOnly =>
+      'No participant details change. The import saves which participant each GliderScore pilot is, so the next import recognises them.';
+
+  @override
+  String get importWizardLinksReason =>
+      'Choose how to import without the remembered links first.';
+
+  @override
+  String get importWizardLinksTitle =>
+      'Another computer manages the remembered links';
+
+  @override
+  String importWizardMarkCompleted(String name) {
+    return 'Mark $name Completed';
+  }
+
+  @override
+  String get importWizardMatchesDifferent => 'Matches different people';
+
+  @override
+  String get importWizardMaybeHint =>
+      'These look like people already in your list. For each one, skip them, add them as someone new, or update the person you already have. Updating adds missing details; names and registration numbers are never overwritten.';
+
+  @override
+  String get importWizardMaybeSame => 'Maybe the same person as';
+
+  @override
+  String get importWizardMaybeTitle => 'Maybe the same person';
+
+  @override
+  String get importWizardMismatchGroup => 'Group';
+
+  @override
+  String get importWizardMismatchNone => 'No score';
+
+  @override
+  String get importWizardMismatchPilot => 'Pilot (GliderScore no.)';
+
+  @override
+  String importWizardMismatchReflight(String group, int reflight) {
+    return '$group (re-flight $reflight)';
+  }
+
+  @override
+  String get importWizardMismatchRound => 'Round';
+
+  @override
+  String get importWizardMismatchTitle =>
+      'Flights that didn’t match GliderScore';
+
+  @override
+  String importWizardNamesMore(String names, int count) {
+    return '$names and $count more';
+  }
+
+  @override
+  String get importWizardNeedPilotsBody =>
+      'If you skip one, the competition they flew in can’t be imported. Each row says which competition it affects.';
+
+  @override
+  String get importWizardNeedPilotsTitle =>
+      'Pilots who flew or were drawn must be added or matched';
+
+  @override
+  String get importWizardNewHint =>
+      'Added to your participant list. Untick anyone you want to leave out.';
+
+  @override
+  String get importWizardNewTitle => 'New';
+
+  @override
+  String get importWizardNoDate => 'No date';
+
+  @override
+  String get importWizardNoFile => 'No file chosen yet';
+
+  @override
+  String get importWizardNoFileCard => 'No file chosen';
+
+  @override
+  String get importWizardNoFileHint =>
+      'GliderScore keeps all your competitions in one database file ending in .mdb.';
+
+  @override
+  String get importWizardNoNewDetails => 'No new details';
+
+  @override
+  String get importWizardNoPilotChosen => 'Choose at least one pilot.';
+
+  @override
+  String get importWizardNone => 'None';
+
+  @override
+  String get importWizardNoneChosen => 'None chosen';
+
+  @override
+  String get importWizardNotAllScored =>
+      'Some flown rounds have flights without a score in GliderScore.';
+
+  @override
+  String get importWizardNotComparedNothing =>
+      'Not compared: nothing was written.';
+
+  @override
+  String get importWizardNotComparedStopped =>
+      'Not compared: the competition stopped before its scores were checked.';
+
+  @override
+  String get importWizardNotImportedTitle => 'What wasn’t imported';
+
+  @override
+  String get importWizardNotWritten => 'Not imported';
+
+  @override
+  String get importWizardNoteDrops => 'Dropped rounds differ from the rules';
+
+  @override
+  String get importWizardNoteLanding => 'Landing values not in the table';
+
+  @override
+  String get importWizardNoteOther => 'Other settings adjusted';
+
+  @override
+  String importWizardNoteOtherBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count settings were adjusted to fit Soar Score. The summary lists each change.',
+      one: '1 setting was adjusted to fit Soar Score. The summary names it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importWizardNotePartly => 'Partly flown rounds';
+
+  @override
+  String get importWizardNoteReflights => 'Re-flights become extra groups';
+
+  @override
+  String get importWizardNoteRestarts => 'Motor restarts kept';
+
+  @override
+  String get importWizardNoteRetired => 'Retired pilots';
+
+  @override
+  String get importWizardNoteTeams => 'Team names generated';
+
+  @override
+  String get importWizardNoteWorkingTime => 'Working time assumed';
+
+  @override
+  String get importWizardNoteZeros => 'Flights imported as zeros';
+
+  @override
+  String importWizardNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes about this import',
+      one: '1 note about this import',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importWizardNotesHide(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hide $count notes about this import',
+      one: 'Hide 1 note about this import',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importWizardNothingBody(int count, String file) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'All $count competitions in $file are skipped or refused. The reason for each is listed below. Nothing has been written.',
+      one:
+          'The only competition in $file is skipped or refused. The reason is given below. Nothing has been written.',
+      zero: 'There are no competitions in $file. Nothing has been written.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importWizardNothingKept => 'Nothing of this competition was kept.';
+
+  @override
+  String get importWizardNothingNewBody =>
+      'Your participant list already has everyone, with the same details.';
+
+  @override
+  String get importWizardNothingSince =>
+      'Nothing has been changed in it since the last import.';
+
+  @override
+  String get importWizardNothingTitle => 'Nothing in this file can be imported';
+
+  @override
+  String get importWizardNothingToDoBody =>
+      'Every competition you chose is unchanged since you last imported it, and no pilot details are new, so nothing would be written. Go back to choose other competitions, or close the import.';
+
+  @override
+  String get importWizardNothingToDoPilots =>
+      'No pilot is new and no details have changed, so nothing would be written. Go back to change your choices, or close the import.';
+
+  @override
+  String get importWizardNothingToDoTitle => 'Nothing to import';
+
+  @override
+  String importWizardNumberMatch(int number, String name, String date) {
+    return 'A contest imported from competition number $number already exists: “$name”, $date. Is it the same competition?';
+  }
+
+  @override
+  String importWizardOthers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count other competitions in the file. They stay in GliderScore.',
+      one: '1 other competition in the file. It stays in GliderScore.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importWizardOthersFine =>
+      'The other competitions aren’t affected.';
+
+  @override
+  String get importWizardOthersTitle => 'Not chosen or can’t be imported';
+
+  @override
+  String get importWizardOutcome => 'Outcome';
+
+  @override
+  String get importWizardOutcomeImported => 'Imported';
+
+  @override
+  String importWizardParticipants(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count participants',
+      one: '1 participant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importWizardPickerNone => 'Nobody in your list matches.';
+
+  @override
+  String get importWizardPickerSearch => 'Search your participants';
+
+  @override
+  String importWizardPickerTitle(String name) {
+    return 'Who is $name?';
+  }
+
+  @override
+  String get importWizardPilotAdded => 'Added';
+
+  @override
+  String get importWizardPilotNotes => 'Notes from the pilot list';
+
+  @override
+  String importWizardPilotNumber(int number) {
+    return 'GliderScore pilot $number';
+  }
+
+  @override
+  String get importWizardPilotResult => 'Result';
+
+  @override
+  String importWizardPilotRow(int row) {
+    return 'Row $row';
+  }
+
+  @override
+  String get importWizardPilotSame => 'No change';
+
+  @override
+  String get importWizardPilotTotals => 'Pilot totals';
+
+  @override
+  String get importWizardPilotUpdated => 'Updated';
+
+  @override
+  String importWizardPilotUpdates(String name) {
+    return 'Updates $name';
+  }
+
+  @override
+  String get importWizardPilotsFailedBody =>
+      'Your participant list couldn’t be read. Try Continue again. Nothing has been written.';
+
+  @override
+  String get importWizardPilotsFailedTitle => 'Couldn’t check the pilots';
+
+  @override
+  String get importWizardPilotsTitle => 'Import pilots';
+
+  @override
+  String importWizardProgress(int index, int total) {
+    return 'Importing $index of $total';
+  }
+
+  @override
+  String get importWizardProgressNote =>
+      'This can’t be cancelled once it has started. Each competition is written whole or not at all, so if one fails the others stay imported.';
+
+  @override
+  String get importWizardProgressNotePilots =>
+      'This can’t be cancelled once it has started. The pilots are saved together or not at all.';
+
+  @override
+  String get importWizardRailNote =>
+      'Nothing is written until you choose Import. Your GliderScore file is only read.';
+
+  @override
+  String get importWizardRailNoteDone =>
+      'This import is finished. To import again, start a new import from Contests.';
+
+  @override
+  String get importWizardRailNoteDonePilots =>
+      'This import is finished. To import again, start a new import from Participants.';
+
+  @override
+  String get importWizardReadChecking => 'Checking what you imported before…';
+
+  @override
+  String get importWizardReadMapping => 'Working out the competitions…';
+
+  @override
+  String get importWizardReadNote =>
+      'Large files can take a minute. Nothing is written while reading. Cancel drops what has been read so far.';
+
+  @override
+  String get importWizardReadOpening => 'Opening the database…';
+
+  @override
+  String get importWizardReadPilots => 'Reading the pilots…';
+
+  @override
+  String get importWizardReadStopped => 'Reading stopped. Nothing was written.';
+
+  @override
+  String get importWizardReadWait => 'Reading the file…';
+
+  @override
+  String get importWizardReaderMissingBody =>
+      'Soar Score reads GliderScore databases with a helper program that isn’t available here. Reinstall Soar Score for Windows to add it, then try again. Nothing has been read or changed.';
+
+  @override
+  String get importWizardReaderMissingCard =>
+      'No GliderScore reader on this computer';
+
+  @override
+  String get importWizardReaderMissingHint =>
+      'Choosing a file is turned off until the reader is available.';
+
+  @override
+  String get importWizardReaderMissingReason =>
+      'GliderScore files can’t be read here.';
+
+  @override
+  String get importWizardReaderMissingTitle =>
+      'GliderScore files can’t be read on this computer';
+
+  @override
+  String importWizardRefusedPublished(String name) {
+    return 'Can’t replace “$name”: its results are published. Unpublish them on the contest’s Publication page, then choose this file again.';
+  }
+
+  @override
+  String importWizardRefusedSynced(String name) {
+    return 'Can’t replace “$name”: it has already been synced to the server, and a synced contest can’t be replaced yet. A future release will let you delete the contest, so it can be imported again.';
+  }
+
+  @override
+  String get importWizardRepeat => 'Listed more than once';
+
+  @override
+  String importWizardReplacesLine(String name, String state) {
+    return 'Replaces “$name” in place, keeping its place in your list · $state';
+  }
+
+  @override
+  String get importWizardRequired => '(required)';
+
+  @override
+  String get importWizardRestoreNote =>
+      'An import is a point-in-time restore. Each competition is brought in exactly as the file holds it now, whole or not at all. When you’re signed in, the contests then sync to your account, and a synced contest can’t be replaced by importing it again.';
+
+  @override
+  String get importWizardResultNew => 'New contest';
+
+  @override
+  String get importWizardResultRefused => 'Refused';
+
+  @override
+  String get importWizardResultReplaces => 'Replaces a contest';
+
+  @override
+  String get importWizardResultSkipped => 'Skipped';
+
+  @override
+  String get importWizardResultUnchanged => 'Unchanged';
+
+  @override
+  String importWizardRowDrops(String name, String competitions, int number) {
+    return 'While $name is skipped, this can’t be imported: $competitions. GliderScore pilot $number flew or was drawn there. Add or update this pilot to keep it.';
+  }
+
+  @override
+  String importWizardSame(String name) {
+    return 'It is the same competition: replace “$name”';
+  }
+
+  @override
+  String importWizardSameAs(String name) {
+    return 'Same as “$name”. Nothing is written.';
+  }
+
+  @override
+  String get importWizardSameOff =>
+      'Off: imported as a new contest next to it.';
+
+  @override
+  String get importWizardSameOn =>
+      'It is replaced in place and keeps its place in your list.';
+
+  @override
+  String get importWizardSaveFailedAfter =>
+      'Your participants were saved, but no competition was imported. You can try again.';
+
+  @override
+  String get importWizardSaveFailedBody =>
+      'Your participants couldn’t be saved, so nothing has been written. You can try again.';
+
+  @override
+  String get importWizardSaveFailedTitle => 'The import didn’t go through';
+
+  @override
+  String importWizardSelectAll(int count) {
+    return 'Select all ($count)';
+  }
+
+  @override
+  String get importWizardShow => 'Show';
+
+  @override
+  String importWizardShowName(String name) {
+    return 'Show $name';
+  }
+
+  @override
+  String get importWizardStatusApplied => 'Applied';
+
+  @override
+  String get importWizardStatusFinished => 'Finished';
+
+  @override
+  String get importWizardStatusImporting => 'Importing…';
+
+  @override
+  String get importWizardStatusReading => 'Reading…';
+
+  @override
+  String importWizardStaysColumns(String columns) {
+    return 'Pilot details Soar Score has no place for: $columns';
+  }
+
+  @override
+  String get importWizardStaysHint =>
+      'Soar Score doesn’t keep these, so they aren’t imported:';
+
+  @override
+  String get importWizardStaysSeeds => 'Draw seeds';
+
+  @override
+  String get importWizardStaysTeams =>
+      'Team names (teams are named Team 1, Team 2 and so on)';
+
+  @override
+  String get importWizardStaysTest => 'Test pilots (last name starting ZZ)';
+
+  @override
+  String get importWizardStaysTitle => 'Stays in GliderScore';
+
+  @override
+  String get importWizardStepCompetitions => 'Competitions';
+
+  @override
+  String get importWizardStepFile => 'Choose file';
+
+  @override
+  String get importWizardStepPilots => 'Pilots';
+
+  @override
+  String get importWizardStepReview => 'Review and import';
+
+  @override
+  String get importWizardStepSummary => 'Import summary';
+
+  @override
+  String importWizardSummaryDropped(String competition, String pilots) {
+    return '$competition, because of pilots skipped in the review: $pilots';
+  }
+
+  @override
+  String importWizardSummarySkipped(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count competitions that can’t be imported: $names',
+      one: '1 competition that can’t be imported: $names',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importWizardTileAdded => 'Participants added';
+
+  @override
+  String get importWizardTileAddedSub => 'New to your list';
+
+  @override
+  String get importWizardTileCompleted => 'Marked Completed';
+
+  @override
+  String get importWizardTileCompletedSub => 'Rounds locked';
+
+  @override
+  String get importWizardTileCreated => 'Contests created';
+
+  @override
+  String get importWizardTileCreatedShort => 'Created';
+
+  @override
+  String get importWizardTileCreatedSub => 'New in your list';
+
+  @override
+  String get importWizardTileFailed => 'Failed';
+
+  @override
+  String get importWizardTileFlightsLong => 'Scored flights restored';
+
+  @override
+  String get importWizardTileFlightsSub => 'Restored from GliderScore';
+
+  @override
+  String get importWizardTileLeftOut => 'Left out';
+
+  @override
+  String get importWizardTileLeftOutLong => 'Participants left out';
+
+  @override
+  String get importWizardTileLeftOutSub =>
+      'Skipped, test pilots and unusable rows';
+
+  @override
+  String get importWizardTileReplaced => 'Contests replaced';
+
+  @override
+  String get importWizardTileReplacedShort => 'Replaced';
+
+  @override
+  String get importWizardTileReplacedSub => 'Kept in place';
+
+  @override
+  String get importWizardTileUnchangedSub => 'Nothing written';
+
+  @override
+  String get importWizardTileUpdated => 'Participants updated';
+
+  @override
+  String get importWizardTileUpdatedSub => 'Names never change';
+
+  @override
+  String get importWizardTilesContests => 'Contests';
+
+  @override
+  String get importWizardTilesPeople => 'Participants and scores';
+
+  @override
+  String get importWizardTilesPilots => 'Participants';
+
+  @override
+  String get importWizardTitle => 'Import from GliderScore';
+
+  @override
+  String importWizardTotalLeftOut(int count) {
+    return '$count left out';
+  }
+
+  @override
+  String importWizardTotalNew(int count) {
+    return '$count new';
+  }
+
+  @override
+  String importWizardTotalSame(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count with no changes',
+      one: '1 with no changes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importWizardTotalSkipped(int count) {
+    return '$count skipped';
+  }
+
+  @override
+  String importWizardTotalUpdated(int count) {
+    return '$count updated';
+  }
+
+  @override
+  String get importWizardTruncatedTitle =>
+      'Only part of the pilot table could be read';
+
+  @override
+  String get importWizardTrust => 'File is read-only · nothing written yet';
+
+  @override
+  String importWizardTrustDone(String time) {
+    return 'Import finished · $time';
+  }
+
+  @override
+  String get importWizardTrustShort => 'Nothing written yet';
+
+  @override
+  String get importWizardTrustWriting => 'Writing to this computer…';
+
+  @override
+  String importWizardUnchangedReason(String name) {
+    return 'Unchanged since you imported it as “$name”. Nothing will be written.';
+  }
+
+  @override
+  String importWizardUnusable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count test pilots or unusable rows',
+      one: '1 test pilot or unusable row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importWizardWaiting => 'Waiting';
+
+  @override
+  String get importWizardWillCreate => 'Will be created';
+
+  @override
+  String importWizardWillReplace(String name) {
+    return 'Will replace “$name”, keeping its place in your list.';
+  }
+
+  @override
+  String get importWizardWillReplaceTitle => 'Will replace';
+
+  @override
+  String get importWizardWithoutLinksTitle =>
+      'Importing without remembered links';
+
+  @override
+  String get importWizardWontImport => 'Won’t be imported';
+
+  @override
+  String importWizardWontPilot(String pilots) {
+    return 'Not imported, because of pilots skipped on the Pilots step: $pilots.';
+  }
+
+  @override
+  String get importWizardWordCompetition => 'Competition';
+
+  @override
+  String get importWizardWordContest => 'Contest';
+
+  @override
+  String importWizardWriting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Writing $count flights…',
+      one: 'Writing 1 flight…',
+      zero: 'Writing…',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importWizardWritten => 'Written';
 
   @override
   String get importedChipLabel => 'Imported from GliderScore';
@@ -4578,7 +5666,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String pilotImportChoiceUpdate(String name) {
-    return 'Link to $name';
+    return 'Update $name';
   }
 
   @override
@@ -4586,10 +5674,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pilotImportChooseButton => 'Choose file…';
-
-  @override
-  String get pilotImportChoosing =>
-      'Choose a GliderScore database (.mdb) to read the pilots from.';
 
   @override
   String get pilotImportConfirm => 'Import';
@@ -4639,10 +5723,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pilotImportCsvLinkFailed => 'The link could not be opened.';
-
-  @override
-  String get pilotImportCsvMaybeHint =>
-      'Link adds missing details from the file to the participant you pick. Names and registration numbers are never overwritten.';
 
   @override
   String pilotImportCsvMissingColumn(String columns) {
@@ -4746,11 +5826,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'A pilot in this import was linked to different participants on two devices. Decide the link in Account sync, then review again.';
 
   @override
-  String pilotImportLinkedTo(String name) {
-    return 'Linked to $name';
-  }
-
-  @override
   String get pilotImportManagedElsewhere =>
       'Another computer manages the remembered GliderScore pilot links for this account, so this import cannot reuse or change them. You can import without remembered links: you confirm each match yourself and the saved links stay as they are.';
 
@@ -4759,29 +5834,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Another computer now manages the remembered pilot links, so nothing was saved. Review again, then import without remembered links.';
 
   @override
-  String pilotImportMaybeHeading(int count) {
-    return 'Maybe the same person ($count)';
-  }
-
-  @override
-  String get pilotImportMaybeHint =>
-      'Link adds missing details from GliderScore to the participant you pick. Names and registration numbers are never overwritten.';
-
-  @override
-  String pilotImportNewHeading(int count) {
-    return 'New ($count)';
-  }
-
-  @override
   String get pilotImportNoPilots => 'No pilots were found in this file.';
-
-  @override
-  String get pilotImportNothingNew => 'Nothing new to add';
-
-  @override
-  String pilotImportPlan(int added, int updated, int unchanged, int skipped) {
-    return '$added to add, $updated to update, $unchanged unchanged, $skipped left out';
-  }
 
   @override
   String pilotImportReading(String file) {
@@ -4790,10 +5843,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pilotImportReviewAgain => 'Review again';
-
-  @override
-  String get pilotImportReviewIntro =>
-      'Choose which pilots to add to your participants. Pilots already in your list get any new details; their names are never changed.';
 
   @override
   String get pilotImportSaving => 'Saving pilots…';
@@ -4844,11 +5893,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pilotImportUnavailable =>
       'Importing from GliderScore is not available on this computer.';
-
-  @override
-  String pilotImportUpdateHeading(int count) {
-    return 'Already in your list ($count)';
-  }
 
   @override
   String pilotImportWillUpdate(String fields) {

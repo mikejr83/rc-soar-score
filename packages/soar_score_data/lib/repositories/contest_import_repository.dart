@@ -397,12 +397,7 @@ class ContestImportRepository extends DriftRepository
     // Everyone the draw, the scores or a re-flight names must be restored with
     // a participation; a half-drawn contest is refused before anything is
     // written.
-    final needed = <int>{
-      for (final f in drawDraft.flights) f.sourcePilotNo,
-      for (final r in restore.reflights)
-        for (final m in r.members) m.sourcePilotNo,
-      for (final f in restore.flights) f.sourcePilotNo,
-    };
+    final needed = restore.neededPilots;
     final missing = [
       for (final number in skipped)
         if (needed.contains(number)) number,
@@ -469,7 +464,7 @@ class ContestImportRepository extends DriftRepository
           for (final k in error.missing) at(k, 'score missing'),
           for (final k in error.extra) at(k, 'score not in the file'),
           for (final k in error.inconsistent) at(k, 'scored state differs'),
-        ].take(5).toList(),
+        ],
         mismatchCount: error.count,
       );
     } on Object catch (error) {

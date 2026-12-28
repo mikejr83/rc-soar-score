@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:soar_score_contest/services/competition_import/competition_import.dart';
+import 'package:soar_score_contest/services/competition_import/competition_import_report.dart';
 import 'package:soar_score_contest/services/pilot_import/pilot_import.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
@@ -286,22 +287,158 @@ void main() {
     expect(store.restored[0].profiles[1], store.restored[1].profiles[1]);
     expect(controller.results, everyElement(isA<CompetitionRestored>()));
     expect(controller.anyImported, isTrue);
-    expect(controller.importedContestIds, hasLength(2));
   });
 
-  test('a pilot the director leaves out is reported, not written', () async {
+  group('skipping a pilot who flew', () {
+    int indexOf(String lastName) => controller.pilots.review!.matches
+        .indexWhere((m) => m.draft.lastName == lastName);
+
+    test('drops the competition, and answering brings it back', () async {
+      await controller.chooseAndRead();
+      controller.setAll(true);
+      await controller.continueToPilots();
+      expect(controller.droppedPlans, isEmpty);
+
+      final bo = indexOf('Nilsson');
+      controller.pilots.choose(bo, PilotImportChoice.skip);
+      expect(controller.droppedPlans.map((p) => p.sourceCompNo), [1]);
+      expect(controller.effectivePlans.map((p) => p.sourceCompNo), [2]);
+      expect(controller.skippedNeeded(controller.planOf(1)!), [2]);
+      expect(controller.summary.created, 1);
+      expect(controller.canConfirm, isTrue);
+
+      controller.pilots.choose(bo, PilotImportChoice.add);
+      expect(controller.droppedPlans, isEmpty);
+    });
+
+    test('nothing can go on when every competition is dropped', () async {
+      await controller.chooseAndRead();
+      controller.toggle(1);
+      await controller.continueToPilots();
+      controller.pilots.choose(indexOf('Nilsson'), PilotImportChoice.skip);
+
+      expect(controller.effectivePlans, isEmpty);
+      expect(controller.canConfirm, isFalse);
+      controller.continueToConfirm();
+      expect(controller.step, CompetitionImportStep.pilots);
+    });
+
+    test('a pilot only a dropped competition uses is not saved', () async {
+      await controller.chooseAndRead();
+      controller.setAll(true);
+      await controller.continueToPilots();
+      // Ada flies in both, Bo only in 1. Another reason to drop 1: Bo.
+      controller.pilots.choose(indexOf('Nilsson'), PilotImportChoice.skip);
+      await controller.apply();
+
+      expect(store.restored.map((r) => r.compNo), [2]);
+      expect(store.stamped.single.map((e) => e.sourcePilotNo), [1]);
+      final report = CompetitionImportReport.of(controller);
+      expect(report.dropped.map((p) => p.sourceCompNo), [1]);
+      expect(report.participantsAdded, 1);
+    });
+
+    test('a new pilot of a dropped competition stays out', () async {
+      // Bo matches someone by name only, so he starts on Skip and drops 1.
+      store.profiles.add(
+        ParticipantProfile(
+          id: Id.create(),
+          ownerAccountId: Id.create(),
+          firstName: 'Ada',
+          lastName: 'Lovelace',
+          createdAt: DateTime.utc(2026),
+          updatedAt: DateTime.utc(2026),
+        ),
+      );
+      await controller.chooseAndRead();
+      controller.toggle(1);
+      await controller.continueToPilots();
+      // Ada is uncertain, so competition 1 is dropped as Pilots opens and Bo,
+      // who is new, is not counted.
+      expect(controller.droppedPlans, hasLength(1));
+      expect(controller.summary.newPilots, 0);
+    });
+  });
+
+  test('progress runs from waiting to written, one at a time', () async {
+    await controller.chooseAndRead();
+    controller.setAll(true);
+    await controller.continueToPilots();
+    controller.continueToConfirm();
+    store.answers[2] = const CompetitionRestoreFailed(2, RestoreFailure.failed);
+    final seen = <(CompetitionProgress, CompetitionProgress)>{};
+    controller.addListener(() {
+      if (controller.step == CompetitionImportStep.applying) {
+        seen.add((controller.progressOf(1), controller.progressOf(2)));
+      }
+    });
+    await controller.apply();
+    expect(seen.toList(), [
+      (CompetitionProgress.waiting, CompetitionProgress.waiting),
+      (CompetitionProgress.writing, CompetitionProgress.waiting),
+      (CompetitionProgress.written, CompetitionProgress.waiting),
+      (CompetitionProgress.written, CompetitionProgress.writing),
+      (CompetitionProgress.written, CompetitionProgress.failed),
+    ]);
+    expect(controller.finishedAt, isNotNull);
+  });
+
+  test('the reading stage is told in order', () async {
+    final stages = <CompetitionReadStage>[];
+    controller.addListener(() {
+      if (controller.step == CompetitionImportStep.reading) {
+        stages.add(controller.readStage);
+      }
+    });
+    await controller.chooseAndRead();
+    expect(stages, CompetitionReadStage.values);
+    expect(controller.pilotTotal, 3);
+    expect(controller.readAt, isNotNull);
+  });
+
+  test('choosing other competitions puts the pilots out of date', () async {
     await controller.chooseAndRead();
     controller.toggle(1);
     await controller.continueToPilots();
-    final bo = controller.pilots.review!.matches.indexWhere(
-      (m) => m.draft.lastName == 'Nilsson',
+    controller.continueToConfirm();
+    controller.backToPilots();
+    controller.pilots.choose(0, PilotImportChoice.skip);
+    controller.backToCompetitions();
+    expect(controller.visited(CompetitionImportStep.confirm), isTrue);
+
+    controller.toggle(2);
+    expect(controller.visited(CompetitionImportStep.pilots), isFalse);
+    expect(controller.visited(CompetitionImportStep.competitions), isTrue);
+    expect(controller.droppedPlans, isEmpty);
+
+    // Going on again keeps the answer given before.
+    await controller.continueToPilots();
+    expect(controller.pilots.answersChanged, isTrue);
+    expect(
+      controller.pilots.selections
+          .singleWhere((s) => s.match.draft.sourcePilotNo == 1)
+          .choice,
+      PilotImportChoice.skip,
     );
-    controller.pilots.choose(bo, PilotImportChoice.skip);
+  });
+
+  test('the report counts every refused competition of the file', () async {
+    store.targets[2] = earlierImport(synced: true, name: 'Autumn Open');
+    await controller.chooseAndRead();
+    controller.toggle(1);
+    await controller.continueToPilots();
     await controller.apply();
 
-    final result = controller.results.single as CompetitionRestored;
-    expect(result.skippedParticipants, [2]);
-    expect(store.stamped.single.map((e) => e.sourcePilotNo), [1]);
+    final report = CompetitionImportReport.of(controller);
+    expect(report.count(CompetitionOutcome.imported), 1);
+    expect(report.count(CompetitionOutcome.refused), 1);
+    expect(report.flights, 4);
+    expect(report.completed, 1);
+    expect(report.participantsAdded, 2);
+    expect(report.skipped.map((p) => p.sourceCompNo), [4, 3]);
+    final imported = report.competitions.first;
+    expect(imported.added, ['Ada Lovelace', 'Bo Nilsson']);
+    expect(report.competitions.last.refusalCode, RestoreRefusal.contestSynced);
   });
 
   test('one competition failing leaves the others', () async {
@@ -346,8 +483,11 @@ void main() {
       expect(controller.needsReplaceConfirmation, isTrue);
       expect(controller.summary.replaced, 1);
 
-      controller.setReplaceConfirmed(true);
+      expect(controller.replaceConfirmed, isFalse);
+
       await controller.continueToPilots();
+      controller.setReplaceConfirmed(true);
+      expect(controller.replaceConfirmed, isTrue);
       await controller.apply();
 
       final call = store.restored.single;
@@ -357,6 +497,22 @@ void main() {
         (controller.results.single as CompetitionRestored).updated,
         isTrue,
       );
+    });
+
+    test('confirming covers only the contests that were shown', () async {
+      store.targets[1] = earlierImport(
+        changes: const ContestChanges(scoresEntered: 3),
+      );
+      store.targets[2] = earlierImport(name: 'Autumn Open');
+      await controller.chooseAndRead();
+      controller.setAll(true);
+      await controller.continueToPilots();
+      controller.setReplaceConfirmed(true);
+      await controller.apply();
+
+      // The second had no changes to lose when the director confirmed, so a
+      // change made since is still refused by the store.
+      expect(store.restored.map((r) => r.confirmedReplace), [true, false]);
     });
 
     test('with nothing changed since, no confirmation is asked', () async {
@@ -425,7 +581,7 @@ void main() {
 
     expect(controller.step, CompetitionImportStep.failed);
     expect(controller.error, isA<StateError>());
-    expect(controller.canReviewAgain, isFalse);
+    expect(controller.fileRead, isFalse);
   });
 
   test('a failure while mapping reaches the wizard as an error', () async {
@@ -470,7 +626,7 @@ void main() {
     expect(store.restored, isEmpty);
   });
 
-  test('a participant edited during the review fails the apply', () async {
+  test('a participant edited during the review asks to review again', () async {
     store.applyError = StaleRevisionError(
       entityType: 'ParticipantProfile',
       entityId: Id.create(),
@@ -482,13 +638,51 @@ void main() {
     await controller.continueToPilots();
     await controller.apply();
 
-    expect(controller.step, CompetitionImportStep.failed);
+    expect(controller.step, CompetitionImportStep.pilots);
     expect(controller.changedDuringReview, isTrue);
+    expect(controller.canConfirm, isFalse);
     expect(store.restored, isEmpty);
 
     store.applyError = null;
     await controller.reviewAgain();
     expect(controller.step, CompetitionImportStep.pilots);
+    expect(controller.changedDuringReview, isFalse);
+    expect(controller.canConfirm, isTrue);
+  });
+
+  test('pilots that cannot be saved leave the summary to try again', () async {
+    store.applyError = StateError('disk full');
+    await controller.chooseAndRead();
+    controller.toggle(1);
+    await controller.continueToPilots();
+    controller.continueToConfirm();
+    await controller.apply();
+    expect(controller.step, CompetitionImportStep.confirm);
+    expect(controller.error, isA<StateError>());
+    expect(store.restored, isEmpty);
+
+    store.applyError = null;
+    await controller.apply();
+    expect(controller.step, CompetitionImportStep.done);
+  });
+
+  test('a read that was cancelled cannot end a later one', () async {
+    controller.dispose();
+    final first = Completer<GliderScoreImportResult>();
+    var calls = 0;
+    controller = build(
+      read: (_) =>
+          ++calls == 1 ? first.future : Future.value(competitionsSnapshot()),
+    );
+    final cancelled = controller.chooseAndRead();
+    await Future<void>.delayed(Duration.zero);
+    controller.cancelReading();
+    await controller.chooseAndRead();
+    controller.toggle(1);
+    first.completeError(StateError('too late'));
+    await cancelled;
+    expect(controller.step, CompetitionImportStep.competitions);
+    expect(controller.chosen, {1});
   });
 
   test('a file with nothing importable cannot go on', () async {

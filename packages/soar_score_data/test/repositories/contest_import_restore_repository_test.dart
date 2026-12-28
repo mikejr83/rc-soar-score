@@ -647,6 +647,40 @@ void _tests(Backend backend) {
       expect(await count('import_provenance'), 0);
     });
 
+    test('every flight that differs is listed', () async {
+      final good = _mapped('scores_reference.json', 35);
+      final bad = core.RestorePlan(
+        sourceCompNo: good.sourceCompNo,
+        identity: good.identity,
+        status: good.status,
+        contest: good.contest,
+        draw: good.draw,
+        flights: [
+          for (final f in good.flights)
+            core.RestoredFlight(
+              taskNo: f.taskNo,
+              roundNo: f.roundNo,
+              sourceGroupNo: f.sourceGroupNo,
+              groupNo: f.groupNo,
+              reflightNo: f.reflightNo,
+              sourcePilotNo: f.sourcePilotNo,
+              kind: f.kind,
+              components: f.components,
+              rawComponents: f.rawComponents,
+              sourceRawScore: (f.sourceRawScore ?? 0) + 1,
+            ),
+        ],
+        reflights: good.reflights,
+        retirements: good.retirements,
+        landing: good.landing,
+        trailingUnflownRounds: good.trailingUnflownRounds,
+        contentHash: 'other',
+      );
+      final failed = await restore(bad) as core.CompetitionRestoreFailed;
+      expect(failed.mismatchCount, greaterThan(5));
+      expect(failed.mismatches, hasLength(failed.mismatchCount));
+    });
+
     test('finds an earlier restore without a CompID by number', () async {
       final plan = _mapped('reimport_no_compid.json', 19);
       await restore(plan, completed: false);

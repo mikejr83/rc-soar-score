@@ -744,29 +744,11 @@ abstract class AppLocalizations {
   /// **'Undo'**
   String get commonUndo;
 
-  /// Button that returns to the previous step of the competition import.
-  ///
-  /// In en, this message translates to:
-  /// **'Back'**
-  String get competitionImportBack;
-
-  /// Button on the Contests page that imports competitions from a GliderScore database as contests.
-  ///
-  /// In en, this message translates to:
-  /// **'Import from GliderScore…'**
-  String get competitionImportButton;
-
   /// Button that stops reading the GliderScore file.
   ///
   /// In en, this message translates to:
   /// **'Cancel'**
   String get competitionImportCancelReading;
-
-  /// Shown while the file chooser is open.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a GliderScore file…'**
-  String get competitionImportChoosing;
 
   /// Number of competitions chosen so far.
   ///
@@ -780,47 +762,17 @@ abstract class AppLocalizations {
   /// **'Mark the contest Completed'**
   String get competitionImportCompleted;
 
-  /// Explains the Completed checkbox.
-  ///
-  /// In en, this message translates to:
-  /// **'Closes the contest: rounds are locked and rounds that were not flown are cancelled. Leave it off to carry on scoring in Soar Score.'**
-  String get competitionImportCompletedHint;
-
   /// Button that writes the chosen competitions.
   ///
   /// In en, this message translates to:
   /// **'Import'**
   String get competitionImportConfirm;
 
-  /// Introduction on the last step before the competitions are written.
-  ///
-  /// In en, this message translates to:
-  /// **'Check what will be written, then import.'**
-  String get competitionImportConfirmIntro;
-
-  /// Checkbox before replacing changed contests.
-  ///
-  /// In en, this message translates to:
-  /// **'I understand that what I changed in these contests after the last import is replaced.'**
-  String get competitionImportConfirmReplace;
-
   /// Button that moves to the next step of the competition import.
   ///
   /// In en, this message translates to:
   /// **'Continue'**
   String get competitionImportContinue;
-
-  /// Button that closes the competition import after it finished.
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get competitionImportDoneButton;
-
-  /// Result: the check against GliderScore failed.
-  ///
-  /// In en, this message translates to:
-  /// **'Soar Score could not reproduce GliderScore\'s scores for {count, plural, =1{1 flight} other{{count} flights}}, so nothing of this competition was kept. First: {flights}.'**
-  String competitionImportFailComparison(int count, String flights);
 
   /// Why a competition could not be imported: invalid settings.
   ///
@@ -864,35 +816,11 @@ abstract class AppLocalizations {
   /// **'No scoring rules are available for this class.'**
   String get competitionImportFailProfileUnavailable;
 
-  /// Shown when reading the file or saving the pilots failed.
-  ///
-  /// In en, this message translates to:
-  /// **'The import failed: {error}'**
-  String competitionImportFailed(String error);
-
-  /// Introduction above the list of competitions found in a GliderScore file.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose the competitions to import. Each becomes a contest with its settings, participants, draw and scores, as GliderScore last held them. Importing the same competition again replaces what was imported before.'**
-  String get competitionImportIntro;
-
-  /// One flight named in a failed check.
-  ///
-  /// In en, this message translates to:
-  /// **'round {round}, group {group}, pilot {pilot}'**
-  String competitionImportMismatchFlight(int round, int group, int pilot);
-
   /// Shown when none of the competitions in the file can be imported.
   ///
   /// In en, this message translates to:
   /// **'This file has no competition that can be imported.'**
   String get competitionImportNothingImportable;
-
-  /// Button that opens an imported contest.
-  ///
-  /// In en, this message translates to:
-  /// **'Open'**
-  String get competitionImportOpen;
 
   /// Shown while the GliderScore file is read.
   ///
@@ -990,77 +918,11 @@ abstract class AppLocalizations {
   /// **'The contest to replace is not one made by an import.'**
   String get competitionImportRefuseNotRestorable;
 
-  /// Refusal: published.
-  ///
-  /// In en, this message translates to:
-  /// **'Its results are published. Unpublish them first.'**
-  String get competitionImportRefusePublished;
-
-  /// Refusal: synced.
-  ///
-  /// In en, this message translates to:
-  /// **'This contest has been sent to the server and cannot be replaced yet.'**
-  String get competitionImportRefuseSynced;
-
-  /// Result line for a competition that could not be imported.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}: not imported. {reason}'**
-  String competitionImportResultFailed(String name, String reason);
-
-  /// Result line for a refused competition.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}: not imported. {reason}'**
-  String competitionImportResultRefused(String name, String reason);
-
-  /// Result line for a competition that replaced an earlier import.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}: replaced with the file\'s content. {flights, plural, =0{No scored flights.} =1{1 scored flight.} other{{flights} scored flights.}}'**
-  String competitionImportResultReplaced(String name, int flights);
-
-  /// Result line for a competition imported.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}: imported. {flights, plural, =0{No scored flights.} =1{1 scored flight.} other{{flights} scored flights.}}'**
-  String competitionImportResultRestored(String name, int flights);
-
-  /// Note under an imported competition about participants that were left out.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 participant was left out because no pilot was chosen for them.} other{{count} participants were left out because no pilot was chosen for them.}}'**
-  String competitionImportResultSkippedPilots(int count);
-
-  /// Result line for a competition with nothing to write.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}: already up to date. Nothing was changed.'**
-  String competitionImportResultUnchanged(String name);
-
-  /// Details under a competition name: date, GliderScore class and number of participants.
-  ///
-  /// In en, this message translates to:
-  /// **'{date} · {className} · {count, plural, =1{1 participant} other{{count} participants}}'**
-  String competitionImportRowDetails(String date, String className, int count);
-
   /// Number of scored flights a competition has.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =0{no scored flights} =1{1 scored flight} other{{count} scored flights}}'**
   String competitionImportRowFlights(int count);
-
-  /// Shown while the competitions are written.
-  ///
-  /// In en, this message translates to:
-  /// **'Importing…'**
-  String get competitionImportSaving;
-
-  /// Chooses every competition that can be imported.
-  ///
-  /// In en, this message translates to:
-  /// **'Select all'**
-  String get competitionImportSelectAll;
 
   /// Drops the choice of every competition.
   ///
@@ -1074,94 +936,6 @@ abstract class AppLocalizations {
   /// **'Soar Score recalculates every flight and compares it with GliderScore\'s score. If one differs, nothing of that competition is kept.'**
   String get competitionImportSummaryCheck;
 
-  /// Summary: contests completed.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 contest will be marked Completed.} other{{count} contests will be marked Completed.}}'**
-  String competitionImportSummaryCompleted(int count);
-
-  /// Summary line: number of contests the import creates.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 contest will be created.} other{{count} contests will be created.}}'**
-  String competitionImportSummaryContests(int count);
-
-  /// Summary: scored flights.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No scored flights will be imported.} =1{1 scored flight will be imported.} other{{count} scored flights will be imported.}}'**
-  String competitionImportSummaryFlights(int count);
-
-  /// Summary line: participants the import adds and updates.
-  ///
-  /// In en, this message translates to:
-  /// **'{added} participants will be added and {updated} updated.'**
-  String competitionImportSummaryPilots(int added, int updated);
-
-  /// Summary: contests replaced.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 contest will be replaced.} other{{count} contests will be replaced.}}'**
-  String competitionImportSummaryReplaced(int count);
-
-  /// Summary: contests with nothing to write.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 contest is already up to date.} other{{count} contests are already up to date.}}'**
-  String competitionImportSummaryUnchanged(int count);
-
-  /// Shown when the contest was changed after the import.
-  ///
-  /// In en, this message translates to:
-  /// **'Changed in Soar Score since: {scores, plural, =0{no scores entered} =1{1 score entered} other{{scores} scores entered}}. Importing replaces them.'**
-  String competitionImportTargetChanges(int scores);
-
-  /// Shown on a competition without an id whose number matches an earlier import.
-  ///
-  /// In en, this message translates to:
-  /// **'A contest imported from competition number {number} exists: \"{name}\", {date}. This competition has no id to tell whether it is the same one.'**
-  String competitionImportTargetNumberMatch(
-    int number,
-    String name,
-    String date,
-  );
-
-  /// Shown when a replace is refused because the results are published.
-  ///
-  /// In en, this message translates to:
-  /// **'Its results are published. Unpublish them before importing again.'**
-  String get competitionImportTargetPublished;
-
-  /// Shown on a competition that was imported before.
-  ///
-  /// In en, this message translates to:
-  /// **'Imported before as \"{name}\". Importing replaces that contest and keeps its place in your list.'**
-  String competitionImportTargetReplaces(String name);
-
-  /// Switch on the number-match note.
-  ///
-  /// In en, this message translates to:
-  /// **'It is the same competition: replace \"{name}\"'**
-  String competitionImportTargetSame(String name);
-
-  /// Shown when a replace is refused because the contest synced.
-  ///
-  /// In en, this message translates to:
-  /// **'This contest has been sent to the server and cannot be replaced yet. Delete it to import the competition again.'**
-  String get competitionImportTargetSynced;
-
-  /// Shown on a competition already up to date.
-  ///
-  /// In en, this message translates to:
-  /// **'Imported before, and the file has not changed. Nothing will be written.'**
-  String get competitionImportTargetUnchanged;
-
-  /// Title of the dialog that imports competitions from a GliderScore database.
-  ///
-  /// In en, this message translates to:
-  /// **'Import GliderScore competitions'**
-  String get competitionImportTitle;
-
   /// Note on an F3L or F5L competition whose dropped rounds are not those of the FAI rules.
   ///
   /// In en, this message translates to:
@@ -1173,12 +947,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 landing value is not in the landing table and is left out.} other{{count} landing values are not in the landing table and are left out.}}'**
   String competitionImportWarningLanding(int count);
-
-  /// Note on a competition that has other import warnings.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 more note: a setting was adjusted} other{{count} more notes: settings were adjusted}}'**
-  String competitionImportWarningOther(int count);
 
   /// Note on a competition with re-flights.
   ///
@@ -2777,6 +2545,1883 @@ abstract class AppLocalizations {
     num rounds,
     num scores,
   );
+
+  /// An adjustment listed in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot classes are not imported, because classes are turned off in the competition.'**
+  String get importWizardAdjustClasses;
+
+  /// An adjustment listed in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'A dropped-round setting is not a usable round number and is ignored.'**
+  String get importWizardAdjustDropInvalid;
+
+  /// An adjustment listed in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first two dropped-round settings are kept.'**
+  String get importWizardAdjustDrops;
+
+  /// An adjustment listed in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Lanes are assigned at random, because Soar Score has no lane count.'**
+  String get importWizardAdjustLanes;
+
+  /// An adjustment listed in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'GliderScore’s score lock is not imported.'**
+  String get importWizardAdjustLock;
+
+  /// An adjustment listed in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Model names are not imported, because models are turned off in the competition.'**
+  String get importWizardAdjustModels;
+
+  /// An adjustment listed in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'The motor restart rule is not set in the file, so the default is used.'**
+  String get importWizardAdjustMotorRestart;
+
+  /// An adjustment listed in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'The competition has no name, so a placeholder is used.'**
+  String get importWizardAdjustName;
+
+  /// An adjustment listed in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving single pilots out of the team score is not supported and is not imported.'**
+  String get importWizardAdjustOmitTeam;
+
+  /// An adjustment listed in the summary; names an internal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Another setting was adjusted ({setting}).'**
+  String importWizardAdjustOther(String setting);
+
+  /// An adjustment listed in the summary; names the GliderScore setting.
+  ///
+  /// In en, this message translates to:
+  /// **'A setting is outside what Soar Score allows, so the default is used ({setting}).'**
+  String importWizardAdjustOutOfRange(String setting);
+
+  /// An adjustment listed in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Its link to a preliminary competition is not imported.'**
+  String get importWizardAdjustPrelim;
+
+  /// An adjustment listed in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants with a combined role are imported as pilots.'**
+  String get importWizardAdjustRoleComposite;
+
+  /// An adjustment listed in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'A role and the pilot setting disagreed, so the pilot setting is used.'**
+  String get importWizardAdjustRoleConflict;
+
+  /// An adjustment listed in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'A role that isn’t known was replaced.'**
+  String get importWizardAdjustRoleUnknown;
+
+  /// An adjustment listed in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Roles are set although the competition has them turned off.'**
+  String get importWizardAdjustRolesOff;
+
+  /// An adjustment listed in the summary; names the GliderScore setting.
+  ///
+  /// In en, this message translates to:
+  /// **'A setting was rounded to a whole number ({setting}).'**
+  String importWizardAdjustRounded(String setting);
+
+  /// An adjustment listed in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'A start number was used twice, so the later participant has a new one.'**
+  String get importWizardAdjustStartNumber;
+
+  /// An adjustment listed in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'The number of pilots counted for a team was not set, so 1 is used.'**
+  String get importWizardAdjustTeamCount;
+
+  /// An adjustment listed in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Team numbers are ignored, because teams are turned off in the competition.'**
+  String get importWizardAdjustTeamIgnored;
+
+  /// Heading of the notes of a competition in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustments that applied'**
+  String get importWizardAdjustments;
+
+  /// Why Continue is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Every competition you chose needs a skipped pilot.'**
+  String get importWizardAllDropped;
+
+  /// First sentence under the Completed checkbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Every flown round is scored in GliderScore.'**
+  String get importWizardAllScored;
+
+  /// Message when the director tries to leave while the import writes.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing. You can leave when it’s done.'**
+  String get importWizardBusy;
+
+  /// One change in a list of changes.
+  ///
+  /// In en, this message translates to:
+  /// **'draw changed'**
+  String get importWizardChangeDraw;
+
+  /// One change in a list of changes.
+  ///
+  /// In en, this message translates to:
+  /// **'participants changed'**
+  String get importWizardChangeParticipants;
+
+  /// One change in a list of changes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 score entered} other{{count} scores entered}}'**
+  String importWizardChangeScores(int count);
+
+  /// One change in a list of changes.
+  ///
+  /// In en, this message translates to:
+  /// **'settings changed'**
+  String get importWizardChangeSettings;
+
+  /// Banner text when the participants changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the pilots again so the import uses your current list. Nothing has been written.'**
+  String get importWizardChangedBody;
+
+  /// Why Continue is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the pilots again first.'**
+  String get importWizardChangedReason;
+
+  /// Note on a competition imported before; the changes are a list.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed in Soar Score since: {changes}. Importing replaces them.'**
+  String importWizardChangedSince(String changes);
+
+  /// Banner title when the participants changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your participant list changed while you were reviewing'**
+  String get importWizardChangedTitle;
+
+  /// Names the choices of a pilot for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'What to do with {name}'**
+  String importWizardChoiceLabel(String name);
+
+  /// Choice that picks another participant for a pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else…'**
+  String get importWizardChoiceOther;
+
+  /// Spoken name of the checkbox of a competition or pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {name}'**
+  String importWizardChooseCompetition(String name);
+
+  /// Button that opens the file chooser again.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a different file…'**
+  String get importWizardChooseDifferent;
+
+  /// Why Continue is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one competition.'**
+  String get importWizardChooseOne;
+
+  /// Button that leaves an import with nothing to write.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get importWizardClose;
+
+  /// Column heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Competition'**
+  String get importWizardColumnCompetition;
+
+  /// Column heading, tile and label for flights with a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Scored flights'**
+  String get importWizardColumnFlights;
+
+  /// Column heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilots'**
+  String get importWizardColumnPilots;
+
+  /// Column heading for what importing a competition does.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get importWizardColumnResult;
+
+  /// Result of the comparison in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing to compare: it has no scored flights.} =1{Checked against GliderScore: its 1 scored flight matches.} other{Checked against GliderScore: all {count} scored flights match.}}'**
+  String importWizardCompared(int count);
+
+  /// Result of the comparison in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Compared with GliderScore: {count} of {total} scored flights differ.'**
+  String importWizardComparedDiffer(int count, int total);
+
+  /// Above the list of competitions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 competition in {file}} other{{count} competitions in {file}}}'**
+  String importWizardCompetitionTotal(int count, String file);
+
+  /// Second sentence under the Completed checkbox when it is not ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Left unticked, it stays Running so you can keep scoring.'**
+  String get importWizardCompletedOff;
+
+  /// Second sentence under the Completed checkbox when it is ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed locks the rounds and cancels any that weren’t flown.'**
+  String get importWizardCompletedOn;
+
+  /// Why Import is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the confirmation to import.'**
+  String get importWizardConfirmReason;
+
+  /// Checkbox of the confirmation; lists of contest names and changes.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand this replaces {contests} and discards what changed since: {changes}.'**
+  String importWizardConfirmText(String contests, String changes);
+
+  /// Title of the confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes made in Soar Score will be lost'**
+  String get importWizardConfirmTitle;
+
+  /// Note on a pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'The country isn’t recognised, so it’s left blank. You can set it later.'**
+  String get importWizardCountryBlank;
+
+  /// Line of the review; a list of changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Discards what changed in Soar Score since the last import: {changes}.'**
+  String importWizardDiscards(String changes);
+
+  /// Under the headline of the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you chose was imported and saved on this computer. It syncs to your account when you’re signed in.'**
+  String get importWizardDoneAll;
+
+  /// Headline of the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Import finished with 1 failure} other{Import finished with {count} failures}}'**
+  String importWizardDoneFailed(int count);
+
+  /// Under the headline of the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{names} wasn’t imported, and nothing of it was kept.} other{These weren’t imported, and nothing of them was kept: {names}.}}'**
+  String importWizardDoneFailedBody(int count, String names);
+
+  /// After the failures under the headline of the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The other competition was imported and stays imported.} other{The other {count} competitions were imported and stay imported.}}'**
+  String importWizardDoneOthers(int count);
+
+  /// Headline of the summary of a pilot import.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilots imported'**
+  String get importWizardDonePilots;
+
+  /// Under the headline of the summary of a pilot import.
+  ///
+  /// In en, this message translates to:
+  /// **'{added} added and {updated} updated in your participant list. The list syncs to your account when you’re signed in.'**
+  String importWizardDonePilotsBody(int added, int updated);
+
+  /// Under the headline of the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'What was imported is saved on this computer, and syncs to your account when you’re signed in. The rest is explained below.'**
+  String get importWizardDoneSome;
+
+  /// Headline of the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Import finished'**
+  String get importWizardDoneTitle;
+
+  /// Line under the step markers on narrow windows.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total} · {title} · {status}'**
+  String importWizardDotCaption(
+    int step,
+    int total,
+    String title,
+    String status,
+  );
+
+  /// Under a pilot’s name; a list of competition names.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawn in {competitions}'**
+  String importWizardDrawnIn(String competitions);
+
+  /// Banner line: a competition and the names of its skipped pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'{competition}: {pilots} skipped.'**
+  String importWizardDroppedLine(String competition, String pilots);
+
+  /// Banner title when skipped pilots keep competitions out.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 competition won’t be imported} other{{count} competitions won’t be imported}}'**
+  String importWizardDroppedTitle(int count);
+
+  /// Heading of the detailed part of the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Competition by competition'**
+  String get importWizardEach;
+
+  /// Text of the Contests page when there are no contests.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a contest, or bring finished competitions over from GliderScore to check Soar Score against results you already know.'**
+  String get importWizardEmptyBody;
+
+  /// Line under the buttons of the empty Contests page.
+  ///
+  /// In en, this message translates to:
+  /// **'Reads a GliderScore .mdb file on this computer. The file is never changed.'**
+  String get importWizardEmptyHint;
+
+  /// The technical reason after an error text.
+  ///
+  /// In en, this message translates to:
+  /// **'Details: {error}'**
+  String importWizardErrorDetail(String error);
+
+  /// Label in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilots added'**
+  String get importWizardFactAdded;
+
+  /// Label in the summary: the competition’s class.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get importWizardFactClass;
+
+  /// Label in the summary: the contest’s name.
+  ///
+  /// In en, this message translates to:
+  /// **'Contest'**
+  String get importWizardFactContest;
+
+  /// Label in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get importWizardFactDate;
+
+  /// Label in the summary: what the file holds of a failed competition.
+  ///
+  /// In en, this message translates to:
+  /// **'In the file'**
+  String get importWizardFactInFile;
+
+  /// Second fact about the file.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is read on this computer and is never sent anywhere. What you import syncs to your account when you’re signed in.'**
+  String get importWizardFactLocalBody;
+
+  /// Second fact about the file.
+  ///
+  /// In en, this message translates to:
+  /// **'The file stays here'**
+  String get importWizardFactLocalTitle;
+
+  /// Label in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get importWizardFactParticipants;
+
+  /// Third fact about the pilot import.
+  ///
+  /// In en, this message translates to:
+  /// **'You check every pilot before your list changes. Names are never changed.'**
+  String get importWizardFactPilotsBody;
+
+  /// Third fact about the pilot import.
+  ///
+  /// In en, this message translates to:
+  /// **'You decide'**
+  String get importWizardFactPilotsTitle;
+
+  /// First fact about the file.
+  ///
+  /// In en, this message translates to:
+  /// **'Soar Score never changes your GliderScore file.'**
+  String get importWizardFactReadBody;
+
+  /// First fact about the file.
+  ///
+  /// In en, this message translates to:
+  /// **'Only read'**
+  String get importWizardFactReadTitle;
+
+  /// Label in the summary: the contest’s lifecycle state.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get importWizardFactStatus;
+
+  /// Label in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilots updated'**
+  String get importWizardFactUpdated;
+
+  /// Third fact about the import.
+  ///
+  /// In en, this message translates to:
+  /// **'Each competition is imported completely, or not at all.'**
+  String get importWizardFactWholeBody;
+
+  /// Third fact about the import.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole or nothing'**
+  String get importWizardFactWholeTitle;
+
+  /// Title of the card that explains the import.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens to your file'**
+  String get importWizardFactsTitle;
+
+  /// Part of the file card: how many competitions the file has.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 competition} other{{count} competitions}}'**
+  String importWizardFileCompetitions(int count);
+
+  /// Banner text when the chosen file could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'It may not be a GliderScore database, or it may be damaged or open in GliderScore. GliderScore keeps competitions in a file ending in .mdb. Close GliderScore and try again. Nothing has been written.'**
+  String get importWizardFileErrorBody;
+
+  /// File card title when the chosen file could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'{file} couldn’t be read'**
+  String importWizardFileErrorCard(String file);
+
+  /// Banner title when no file could be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open a file'**
+  String get importWizardFileErrorNoName;
+
+  /// Banner title when the chosen file could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t read “{file}”'**
+  String importWizardFileErrorTitle(String file);
+
+  /// A number of pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 pilot} other{{count} pilots}}'**
+  String importWizardFilePilots(int count);
+
+  /// Part of the file card, after the size and folder.
+  ///
+  /// In en, this message translates to:
+  /// **'read at {time}'**
+  String importWizardFileReadAt(String time);
+
+  /// The size of a file in kilobytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} KB'**
+  String importWizardFileSizeKb(String size);
+
+  /// The size of a file in megabytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} MB'**
+  String importWizardFileSizeMb(String size);
+
+  /// Filter of the competition list.
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String importWizardFilterAll(int count);
+
+  /// Filter of the competition list.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported before ({count})'**
+  String importWizardFilterBefore(int count);
+
+  /// Filter of the competition list.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t import ({count})'**
+  String importWizardFilterCant(int count);
+
+  /// Names the filter of the competition list for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Show competitions'**
+  String get importWizardFilterLabel;
+
+  /// Filter of the competition list.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready ({count})'**
+  String importWizardFilterReady(int count);
+
+  /// Button that ends the import.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get importWizardFinish;
+
+  /// Message on the Contests page after an import.
+  ///
+  /// In en, this message translates to:
+  /// **'Import finished. Your contests are listed here.'**
+  String get importWizardFinished;
+
+  /// Message on the Participants page after a pilot import.
+  ///
+  /// In en, this message translates to:
+  /// **'Import finished. Your participants are listed here.'**
+  String get importWizardFinishedPilots;
+
+  /// Under a pilot’s name; a list of competition names.
+  ///
+  /// In en, this message translates to:
+  /// **'Flew in {competitions}'**
+  String importWizardFlewIn(String competitions);
+
+  /// Footer: what the chosen competitions do.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new contest} other{{count} new contests}}'**
+  String importWizardFooterNew(int count);
+
+  /// Footer: what the chosen competitions do.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 replaces a contest} other{{count} replace contests}}'**
+  String importWizardFooterReplace(int count);
+
+  /// Footer: how many chosen competitions are up to date.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unchanged'**
+  String importWizardFooterUnchanged(int count);
+
+  /// Explains two words, which are shown in bold.
+  ///
+  /// In en, this message translates to:
+  /// **'{competition} means what is in GliderScore. {contest} means what Soar Score creates from it. Each competition you choose becomes one contest.'**
+  String importWizardGlossary(String competition, String contest);
+
+  /// Heading of a group of competitions.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported before'**
+  String get importWizardGroupBefore;
+
+  /// Under the heading of a group of competitions.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing again replaces that contest in place. It keeps its place in your list.'**
+  String get importWizardGroupBeforeHint;
+
+  /// Heading of a group of competitions.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t import'**
+  String get importWizardGroupCant;
+
+  /// Under the heading of a group of competitions.
+  ///
+  /// In en, this message translates to:
+  /// **'These stay in GliderScore. The reason is given for each.'**
+  String get importWizardGroupCantHint;
+
+  /// Heading of a group of competitions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to import'**
+  String get importWizardGroupReady;
+
+  /// Under the heading of a group of competitions.
+  ///
+  /// In en, this message translates to:
+  /// **'Each one you choose becomes a new contest in your list.'**
+  String get importWizardGroupReadyHint;
+
+  /// Under the title of the competitions step.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which competitions to bring in. Each one you choose becomes a contest in Soar Score. Nothing is chosen until you choose it.'**
+  String get importWizardIntroCompetitions;
+
+  /// Under the title of the file step.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the GliderScore database that holds your competitions. Soar Score reads it and shows you everything before anything is written.'**
+  String get importWizardIntroFile;
+
+  /// Under the title of the file step of the pilot import.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the GliderScore database that holds your pilots. Soar Score reads it and shows you everything before anything is written.'**
+  String get importWizardIntroFilePilots;
+
+  /// Under the title of the pilots step.
+  ///
+  /// In en, this message translates to:
+  /// **'These are the pilots the chosen competitions use. Check who is new, who is already in your list, and answer for anyone who might be the same person.'**
+  String get importWizardIntroPilots;
+
+  /// Under the title of the pilots step of the pilot import.
+  ///
+  /// In en, this message translates to:
+  /// **'These are the pilots in the file. Check who is new, who is already in your list, and answer for anyone who might be the same person.'**
+  String get importWizardIntroPilotsOnly;
+
+  /// Under the title of the review step.
+  ///
+  /// In en, this message translates to:
+  /// **'This is everything the import will do. Nothing has been written yet.'**
+  String get importWizardIntroReview;
+
+  /// Under the title of the summary step.
+  ///
+  /// In en, this message translates to:
+  /// **'What the import did, competition by competition.'**
+  String get importWizardIntroSummary;
+
+  /// Under the title of the summary step of the pilot import.
+  ///
+  /// In en, this message translates to:
+  /// **'What the import changed in your participant list.'**
+  String get importWizardIntroSummaryPilots;
+
+  /// Button that stays in the import.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep reviewing'**
+  String get importWizardKeepReviewing;
+
+  /// Under the heading of a group of pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated with new details from the file. Names never change.'**
+  String get importWizardKnownHint;
+
+  /// Heading of a group of pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in your list'**
+  String get importWizardKnownTitle;
+
+  /// First line of a failed competition in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Scores didn’t match GliderScore for 1 flight, so nothing of this competition was kept. Check it in GliderScore, then import the competition again.} other{Scores didn’t match GliderScore for {count} flights, so nothing of this competition was kept. Check these flights in GliderScore, then import the competition again.}}'**
+  String importWizardLeadComparison(int count);
+
+  /// After the first line of a replaced competition; a list of changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Discarded what changed since the last import: {changes}.'**
+  String importWizardLeadDiscarded(String changes);
+
+  /// First line of a competition in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported as a new contest, “{name}”.'**
+  String importWizardLeadImported(String name);
+
+  /// First line of a competition in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced “{name}” in place. It keeps its place in your list.'**
+  String importWizardLeadReplaced(String name);
+
+  /// First line of a competition in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Already up to date as “{name}”. Nothing was written.'**
+  String importWizardLeadUnchanged(String name);
+
+  /// What is lost when leaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pilot answers will be lost.'**
+  String get importWizardLeaveAnswers;
+
+  /// Text of the dialog when leaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been written, and your GliderScore file isn’t changed.'**
+  String get importWizardLeaveBody;
+
+  /// What is lost when leaving.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Your choice of 1 competition will be lost.} other{Your choice of {count} competitions will be lost.}}'**
+  String importWizardLeaveCompetitions(int count);
+
+  /// Title of the dialog when leaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the import?'**
+  String get importWizardLeaveTitle;
+
+  /// Label above the participant a pilot is linked to.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to'**
+  String get importWizardLinked;
+
+  /// Note on the review step when only the links between GliderScore pilots and participants are saved.
+  ///
+  /// In en, this message translates to:
+  /// **'No participant details change. The import saves which participant each GliderScore pilot is, so the next import recognises them.'**
+  String get importWizardLinksOnly;
+
+  /// Why Continue is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how to import without the remembered links first.'**
+  String get importWizardLinksReason;
+
+  /// Banner title on the pilots step.
+  ///
+  /// In en, this message translates to:
+  /// **'Another computer manages the remembered links'**
+  String get importWizardLinksTitle;
+
+  /// Spoken name of the Completed checkbox of a competition.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {name} Completed'**
+  String importWizardMarkCompleted(String name);
+
+  /// Label above the participants a pilot may be.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches different people'**
+  String get importWizardMatchesDifferent;
+
+  /// Under the heading of a group of pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'These look like people already in your list. For each one, skip them, add them as someone new, or update the person you already have. Updating adds missing details; names and registration numbers are never overwritten.'**
+  String get importWizardMaybeHint;
+
+  /// Label above the participants a pilot may be.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe the same person as'**
+  String get importWizardMaybeSame;
+
+  /// Heading of a group of pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe the same person'**
+  String get importWizardMaybeTitle;
+
+  /// Column of the table of differing flights.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get importWizardMismatchGroup;
+
+  /// Shown when one of the two programs gives no score.
+  ///
+  /// In en, this message translates to:
+  /// **'No score'**
+  String get importWizardMismatchNone;
+
+  /// Column of the table of differing flights.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot (GliderScore no.)'**
+  String get importWizardMismatchPilot;
+
+  /// Group of a differing flight that is a re-flight.
+  ///
+  /// In en, this message translates to:
+  /// **'{group} (re-flight {reflight})'**
+  String importWizardMismatchReflight(String group, int reflight);
+
+  /// Column of the table of differing flights.
+  ///
+  /// In en, this message translates to:
+  /// **'Round'**
+  String get importWizardMismatchRound;
+
+  /// Title of the table of differing flights.
+  ///
+  /// In en, this message translates to:
+  /// **'Flights that didn’t match GliderScore'**
+  String get importWizardMismatchTitle;
+
+  /// A list of names that is cut short.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} and {count} more'**
+  String importWizardNamesMore(String names, int count);
+
+  /// Banner text on the pilots step.
+  ///
+  /// In en, this message translates to:
+  /// **'If you skip one, the competition they flew in can’t be imported. Each row says which competition it affects.'**
+  String get importWizardNeedPilotsBody;
+
+  /// Banner title on the pilots step.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilots who flew or were drawn must be added or matched'**
+  String get importWizardNeedPilotsTitle;
+
+  /// Under the heading of a group of pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your participant list. Untick anyone you want to leave out.'**
+  String get importWizardNewHint;
+
+  /// Heading of a group of pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get importWizardNewTitle;
+
+  /// Shown for a competition without a date.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get importWizardNoDate;
+
+  /// Line under the title of the step list before a file is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'No file chosen yet'**
+  String get importWizardNoFile;
+
+  /// File card title before a file is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'No file chosen'**
+  String get importWizardNoFileCard;
+
+  /// File card text before a file is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'GliderScore keeps all your competitions in one database file ending in .mdb.'**
+  String get importWizardNoFileHint;
+
+  /// Shown for a pilot whose details are all known.
+  ///
+  /// In en, this message translates to:
+  /// **'No new details'**
+  String get importWizardNoNewDetails;
+
+  /// Why Continue is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one pilot.'**
+  String get importWizardNoPilotChosen;
+
+  /// Value in the summary when there is nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get importWizardNone;
+
+  /// Shown when no competition is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'None chosen'**
+  String get importWizardNoneChosen;
+
+  /// First sentence under the Completed checkbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Some flown rounds have flights without a score in GliderScore.'**
+  String get importWizardNotAllScored;
+
+  /// Result of the comparison in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Not compared: nothing was written.'**
+  String get importWizardNotComparedNothing;
+
+  /// Result of the comparison in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Not compared: the competition stopped before its scores were checked.'**
+  String get importWizardNotComparedStopped;
+
+  /// Heading at the end of the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'What wasn’t imported'**
+  String get importWizardNotImportedTitle;
+
+  /// State of a competition while the import writes.
+  ///
+  /// In en, this message translates to:
+  /// **'Not imported'**
+  String get importWizardNotWritten;
+
+  /// Title of a note about a competition.
+  ///
+  /// In en, this message translates to:
+  /// **'Dropped rounds differ from the rules'**
+  String get importWizardNoteDrops;
+
+  /// Title of a note about a competition.
+  ///
+  /// In en, this message translates to:
+  /// **'Landing values not in the table'**
+  String get importWizardNoteLanding;
+
+  /// Title of a note about a competition.
+  ///
+  /// In en, this message translates to:
+  /// **'Other settings adjusted'**
+  String get importWizardNoteOther;
+
+  /// Text of a note about a competition.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 setting was adjusted to fit Soar Score. The summary names it.} other{{count} settings were adjusted to fit Soar Score. The summary lists each change.}}'**
+  String importWizardNoteOtherBody(int count);
+
+  /// Title of a note about a competition.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly flown rounds'**
+  String get importWizardNotePartly;
+
+  /// Title of a note about a competition.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-flights become extra groups'**
+  String get importWizardNoteReflights;
+
+  /// Title of a note about a competition.
+  ///
+  /// In en, this message translates to:
+  /// **'Motor restarts kept'**
+  String get importWizardNoteRestarts;
+
+  /// Title of a note about a competition.
+  ///
+  /// In en, this message translates to:
+  /// **'Retired pilots'**
+  String get importWizardNoteRetired;
+
+  /// Title of a note about a competition.
+  ///
+  /// In en, this message translates to:
+  /// **'Team names generated'**
+  String get importWizardNoteTeams;
+
+  /// Title of a note about a competition.
+  ///
+  /// In en, this message translates to:
+  /// **'Working time assumed'**
+  String get importWizardNoteWorkingTime;
+
+  /// Title of a note about a competition.
+  ///
+  /// In en, this message translates to:
+  /// **'Flights imported as zeros'**
+  String get importWizardNoteZeros;
+
+  /// Button that shows the notes of a competition.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 note about this import} other{{count} notes about this import}}'**
+  String importWizardNotes(int count);
+
+  /// Button that hides the notes of a competition.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Hide 1 note about this import} other{Hide {count} notes about this import}}'**
+  String importWizardNotesHide(int count);
+
+  /// Text when no competition can be imported.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{There are no competitions in {file}. Nothing has been written.} =1{The only competition in {file} is skipped or refused. The reason is given below. Nothing has been written.} other{All {count} competitions in {file} are skipped or refused. The reason for each is listed below. Nothing has been written.}}'**
+  String importWizardNothingBody(int count, String file);
+
+  /// After the reason a competition failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing of this competition was kept.'**
+  String get importWizardNothingKept;
+
+  /// Banner text on the pilots step.
+  ///
+  /// In en, this message translates to:
+  /// **'Your participant list already has everyone, with the same details.'**
+  String get importWizardNothingNewBody;
+
+  /// After the note on a competition imported before.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been changed in it since the last import.'**
+  String get importWizardNothingSince;
+
+  /// Title when no competition can be imported.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in this file can be imported'**
+  String get importWizardNothingTitle;
+
+  /// Text when an import would write nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Every competition you chose is unchanged since you last imported it, and no pilot details are new, so nothing would be written. Go back to choose other competitions, or close the import.'**
+  String get importWizardNothingToDoBody;
+
+  /// Text when a pilot import would write nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No pilot is new and no details have changed, so nothing would be written. Go back to change your choices, or close the import.'**
+  String get importWizardNothingToDoPilots;
+
+  /// Title when an import would write nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to import'**
+  String get importWizardNothingToDoTitle;
+
+  /// Question on a competition without an id.
+  ///
+  /// In en, this message translates to:
+  /// **'A contest imported from competition number {number} already exists: “{name}”, {date}. Is it the same competition?'**
+  String importWizardNumberMatch(int number, String name, String date);
+
+  /// Line of the review.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 other competition in the file. It stays in GliderScore.} other{{count} other competitions in the file. They stay in GliderScore.}}'**
+  String importWizardOthers(int count);
+
+  /// After the reason a competition failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The other competitions aren’t affected.'**
+  String get importWizardOthersFine;
+
+  /// Name of the other competitions in the review.
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen or can’t be imported'**
+  String get importWizardOthersTitle;
+
+  /// Names the outcome of a competition for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Outcome'**
+  String get importWizardOutcome;
+
+  /// Outcome of a competition.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported'**
+  String get importWizardOutcomeImported;
+
+  /// A number of participants.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 participant} other{{count} participants}}'**
+  String importWizardParticipants(int count);
+
+  /// Shown when the search finds no participant.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody in your list matches.'**
+  String get importWizardPickerNone;
+
+  /// Field of the dialog that picks a participant.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your participants'**
+  String get importWizardPickerSearch;
+
+  /// Title of the dialog that picks a participant.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is {name}?'**
+  String importWizardPickerTitle(String name);
+
+  /// What the import does with a pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get importWizardPilotAdded;
+
+  /// Title of the card with notes about the pilots of the file.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes from the pilot list'**
+  String get importWizardPilotNotes;
+
+  /// Under a pilot’s name.
+  ///
+  /// In en, this message translates to:
+  /// **'GliderScore pilot {number}'**
+  String importWizardPilotNumber(int number);
+
+  /// Names the state of a pilot for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get importWizardPilotResult;
+
+  /// Under a pilot’s name: the row of the CSV file.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}'**
+  String importWizardPilotRow(int row);
+
+  /// What the import does with a pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'No change'**
+  String get importWizardPilotSame;
+
+  /// Names the row of pilot totals for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot totals'**
+  String get importWizardPilotTotals;
+
+  /// What the import does with a pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get importWizardPilotUpdated;
+
+  /// What the import does with a pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates {name}'**
+  String importWizardPilotUpdates(String name);
+
+  /// Banner text when the pilots of the chosen competitions could not be matched.
+  ///
+  /// In en, this message translates to:
+  /// **'Your participant list couldn’t be read. Try Continue again. Nothing has been written.'**
+  String get importWizardPilotsFailedBody;
+
+  /// Banner title when the pilots of the chosen competitions could not be matched.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t check the pilots'**
+  String get importWizardPilotsFailedTitle;
+
+  /// Title of the page that imports only pilots, and its import button.
+  ///
+  /// In en, this message translates to:
+  /// **'Import pilots'**
+  String get importWizardPilotsTitle;
+
+  /// Title while the import writes.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing {index} of {total}'**
+  String importWizardProgress(int index, int total);
+
+  /// Text while the import writes.
+  ///
+  /// In en, this message translates to:
+  /// **'This can’t be cancelled once it has started. Each competition is written whole or not at all, so if one fails the others stay imported.'**
+  String get importWizardProgressNote;
+
+  /// Text while the pilot import writes.
+  ///
+  /// In en, this message translates to:
+  /// **'This can’t be cancelled once it has started. The pilots are saved together or not at all.'**
+  String get importWizardProgressNotePilots;
+
+  /// Note under the step list.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is written until you choose Import. Your GliderScore file is only read.'**
+  String get importWizardRailNote;
+
+  /// Note under the step list once competitions were imported.
+  ///
+  /// In en, this message translates to:
+  /// **'This import is finished. To import again, start a new import from Contests.'**
+  String get importWizardRailNoteDone;
+
+  /// Note under the step list once pilots were imported.
+  ///
+  /// In en, this message translates to:
+  /// **'This import is finished. To import again, start a new import from Participants.'**
+  String get importWizardRailNoteDonePilots;
+
+  /// What the reading of the file is doing.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking what you imported before…'**
+  String get importWizardReadChecking;
+
+  /// What the reading of the file is doing.
+  ///
+  /// In en, this message translates to:
+  /// **'Working out the competitions…'**
+  String get importWizardReadMapping;
+
+  /// Note while the file is read.
+  ///
+  /// In en, this message translates to:
+  /// **'Large files can take a minute. Nothing is written while reading. Cancel drops what has been read so far.'**
+  String get importWizardReadNote;
+
+  /// What the reading of the file is doing.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the database…'**
+  String get importWizardReadOpening;
+
+  /// What the reading of the file is doing.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the pilots…'**
+  String get importWizardReadPilots;
+
+  /// Message after the reading was cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading stopped. Nothing was written.'**
+  String get importWizardReadStopped;
+
+  /// Why Continue is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the file…'**
+  String get importWizardReadWait;
+
+  /// Banner text when the GliderScore reader is not installed.
+  ///
+  /// In en, this message translates to:
+  /// **'Soar Score reads GliderScore databases with a helper program that isn’t available here. Reinstall Soar Score for Windows to add it, then try again. Nothing has been read or changed.'**
+  String get importWizardReaderMissingBody;
+
+  /// File card title when the GliderScore reader is not installed.
+  ///
+  /// In en, this message translates to:
+  /// **'No GliderScore reader on this computer'**
+  String get importWizardReaderMissingCard;
+
+  /// File card text when the GliderScore reader is not installed.
+  ///
+  /// In en, this message translates to:
+  /// **'Choosing a file is turned off until the reader is available.'**
+  String get importWizardReaderMissingHint;
+
+  /// Why the Choose file button is off.
+  ///
+  /// In en, this message translates to:
+  /// **'GliderScore files can’t be read here.'**
+  String get importWizardReaderMissingReason;
+
+  /// Banner title when the GliderScore reader is not installed.
+  ///
+  /// In en, this message translates to:
+  /// **'GliderScore files can’t be read on this computer'**
+  String get importWizardReaderMissingTitle;
+
+  /// Why a competition cannot be imported again.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t replace “{name}”: its results are published. Unpublish them on the contest’s Publication page, then choose this file again.'**
+  String importWizardRefusedPublished(String name);
+
+  /// Why a competition cannot be imported again.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t replace “{name}”: it has already been synced to the server, and a synced contest can’t be replaced yet. A future release will let you delete the contest, so it can be imported again.'**
+  String importWizardRefusedSynced(String name);
+
+  /// Label of a pilot who is in the file twice.
+  ///
+  /// In en, this message translates to:
+  /// **'Listed more than once'**
+  String get importWizardRepeat;
+
+  /// Line of the review; the state is the contest’s lifecycle state.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces “{name}” in place, keeping its place in your list · {state}'**
+  String importWizardReplacesLine(String name, String state);
+
+  /// After the checkbox of the confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'(required)'**
+  String get importWizardRequired;
+
+  /// Note on the review.
+  ///
+  /// In en, this message translates to:
+  /// **'An import is a point-in-time restore. Each competition is brought in exactly as the file holds it now, whole or not at all. When you’re signed in, the contests then sync to your account, and a synced contest can’t be replaced by importing it again.'**
+  String get importWizardRestoreNote;
+
+  /// What importing a competition does.
+  ///
+  /// In en, this message translates to:
+  /// **'New contest'**
+  String get importWizardResultNew;
+
+  /// State of a competition whose earlier contest cannot be replaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get importWizardResultRefused;
+
+  /// What importing a competition does.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces a contest'**
+  String get importWizardResultReplaces;
+
+  /// State of a competition that cannot be imported, or of a pilot left out.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get importWizardResultSkipped;
+
+  /// What importing a competition does or did: nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Unchanged'**
+  String get importWizardResultUnchanged;
+
+  /// Error on a pilot; a list of competition names.
+  ///
+  /// In en, this message translates to:
+  /// **'While {name} is skipped, this can’t be imported: {competitions}. GliderScore pilot {number} flew or was drawn there. Add or update this pilot to keep it.'**
+  String importWizardRowDrops(String name, String competitions, int number);
+
+  /// Switch that answers the question.
+  ///
+  /// In en, this message translates to:
+  /// **'It is the same competition: replace “{name}”'**
+  String importWizardSame(String name);
+
+  /// Line of the review for a competition that is up to date.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as “{name}”. Nothing is written.'**
+  String importWizardSameAs(String name);
+
+  /// Under the switch when it is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: imported as a new contest next to it.'**
+  String get importWizardSameOff;
+
+  /// Under the switch when it is on.
+  ///
+  /// In en, this message translates to:
+  /// **'It is replaced in place and keeps its place in your list.'**
+  String get importWizardSameOn;
+
+  /// Banner text when the import stopped after the pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'Your participants were saved, but no competition was imported. You can try again.'**
+  String get importWizardSaveFailedAfter;
+
+  /// Banner text when the pilots could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your participants couldn’t be saved, so nothing has been written. You can try again.'**
+  String get importWizardSaveFailedBody;
+
+  /// Banner title when the pilots could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'The import didn’t go through'**
+  String get importWizardSaveFailedTitle;
+
+  /// Button that chooses every competition that can be imported.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all ({count})'**
+  String importWizardSelectAll(int count);
+
+  /// Button that moves to what keeps the import from going on.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get importWizardShow;
+
+  /// Button that moves to a pilot.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {name}'**
+  String importWizardShowName(String name);
+
+  /// State of an earlier step once the import is finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied'**
+  String get importWizardStatusApplied;
+
+  /// State of the last step.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get importWizardStatusFinished;
+
+  /// State of the review step while the import writes.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing…'**
+  String get importWizardStatusImporting;
+
+  /// State of the file step while the file is read.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading…'**
+  String get importWizardStatusReading;
+
+  /// Item of the list of what is never imported; GliderScore column names.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot details Soar Score has no place for: {columns}'**
+  String importWizardStaysColumns(String columns);
+
+  /// Above the list of what is never imported.
+  ///
+  /// In en, this message translates to:
+  /// **'Soar Score doesn’t keep these, so they aren’t imported:'**
+  String get importWizardStaysHint;
+
+  /// Item of the list of what is never imported.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw seeds'**
+  String get importWizardStaysSeeds;
+
+  /// Item of the list of what is never imported.
+  ///
+  /// In en, this message translates to:
+  /// **'Team names (teams are named Team 1, Team 2 and so on)'**
+  String get importWizardStaysTeams;
+
+  /// Item of the list of what is never imported.
+  ///
+  /// In en, this message translates to:
+  /// **'Test pilots (last name starting ZZ)'**
+  String get importWizardStaysTest;
+
+  /// Heading of what is never imported.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays in GliderScore'**
+  String get importWizardStaysTitle;
+
+  /// Title of the step that chooses competitions.
+  ///
+  /// In en, this message translates to:
+  /// **'Competitions'**
+  String get importWizardStepCompetitions;
+
+  /// Title of the first import step.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get importWizardStepFile;
+
+  /// Title of the step that reviews pilots.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilots'**
+  String get importWizardStepPilots;
+
+  /// Title of the step that shows what the import will do.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and import'**
+  String get importWizardStepReview;
+
+  /// Title of the last import step.
+  ///
+  /// In en, this message translates to:
+  /// **'Import summary'**
+  String get importWizardStepSummary;
+
+  /// Item at the end of the summary; a list of pilot names.
+  ///
+  /// In en, this message translates to:
+  /// **'{competition}, because of pilots skipped in the review: {pilots}'**
+  String importWizardSummaryDropped(String competition, String pilots);
+
+  /// Item at the end of the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 competition that can’t be imported: {names}} other{{count} competitions that can’t be imported: {names}}}'**
+  String importWizardSummarySkipped(int count, String names);
+
+  /// Tile of the review and the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants added'**
+  String get importWizardTileAdded;
+
+  /// Under a tile of the review.
+  ///
+  /// In en, this message translates to:
+  /// **'New to your list'**
+  String get importWizardTileAddedSub;
+
+  /// Tile of the review and the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked Completed'**
+  String get importWizardTileCompleted;
+
+  /// Under a tile of the review.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds locked'**
+  String get importWizardTileCompletedSub;
+
+  /// Tile of the review.
+  ///
+  /// In en, this message translates to:
+  /// **'Contests created'**
+  String get importWizardTileCreated;
+
+  /// Tile of the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get importWizardTileCreatedShort;
+
+  /// Under a tile of the review.
+  ///
+  /// In en, this message translates to:
+  /// **'New in your list'**
+  String get importWizardTileCreatedSub;
+
+  /// Tile and outcome in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get importWizardTileFailed;
+
+  /// Tile of the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Scored flights restored'**
+  String get importWizardTileFlightsLong;
+
+  /// Under a tile of the review.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored from GliderScore'**
+  String get importWizardTileFlightsSub;
+
+  /// Tile of the pilot review, and a label in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out'**
+  String get importWizardTileLeftOut;
+
+  /// Tile of the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants left out'**
+  String get importWizardTileLeftOutLong;
+
+  /// Under a tile of the pilot review.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped, test pilots and unusable rows'**
+  String get importWizardTileLeftOutSub;
+
+  /// Tile of the review.
+  ///
+  /// In en, this message translates to:
+  /// **'Contests replaced'**
+  String get importWizardTileReplaced;
+
+  /// Tile and outcome in the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced'**
+  String get importWizardTileReplacedShort;
+
+  /// Under a tile of the review.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept in place'**
+  String get importWizardTileReplacedSub;
+
+  /// Under a tile of the review.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing written'**
+  String get importWizardTileUnchangedSub;
+
+  /// Tile of the review and the summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants updated'**
+  String get importWizardTileUpdated;
+
+  /// Under a tile of the review.
+  ///
+  /// In en, this message translates to:
+  /// **'Names never change'**
+  String get importWizardTileUpdatedSub;
+
+  /// Heading of a group of tiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Contests'**
+  String get importWizardTilesContests;
+
+  /// Heading of a group of tiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants and scores'**
+  String get importWizardTilesPeople;
+
+  /// Heading of a group of tiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get importWizardTilesPilots;
+
+  /// Button, breadcrumb and title of the page that imports GliderScore competitions.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from GliderScore'**
+  String get importWizardTitle;
+
+  /// Total of test pilots and unusable rows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} left out'**
+  String importWizardTotalLeftOut(int count);
+
+  /// Total of pilots to add.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new'**
+  String importWizardTotalNew(int count);
+
+  /// Total of participants that stay as they are.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 with no changes} other{{count} with no changes}}'**
+  String importWizardTotalSame(int count);
+
+  /// Total of pilots the director skips.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} skipped'**
+  String importWizardTotalSkipped(int count);
+
+  /// Total of participants to update.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} updated'**
+  String importWizardTotalUpdated(int count);
+
+  /// Banner title on the pilots step.
+  ///
+  /// In en, this message translates to:
+  /// **'Only part of the pilot table could be read'**
+  String get importWizardTruncatedTitle;
+
+  /// Header status while an import is being prepared.
+  ///
+  /// In en, this message translates to:
+  /// **'File is read-only · nothing written yet'**
+  String get importWizardTrust;
+
+  /// Header status after the import, with the time.
+  ///
+  /// In en, this message translates to:
+  /// **'Import finished · {time}'**
+  String importWizardTrustDone(String time);
+
+  /// Short header status on narrow windows.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing written yet'**
+  String get importWizardTrustShort;
+
+  /// Header status while the import writes.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing to this computer…'**
+  String get importWizardTrustWriting;
+
+  /// Note on a competition that is up to date.
+  ///
+  /// In en, this message translates to:
+  /// **'Unchanged since you imported it as “{name}”. Nothing will be written.'**
+  String importWizardUnchangedReason(String name);
+
+  /// Value in the summary: participants the file gives no usable pilot for.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 test pilot or unusable row} other{{count} test pilots or unusable rows}}'**
+  String importWizardUnusable(int count);
+
+  /// State of a competition while the import writes.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get importWizardWaiting;
+
+  /// Heading of a section of the review.
+  ///
+  /// In en, this message translates to:
+  /// **'Will be created'**
+  String get importWizardWillCreate;
+
+  /// Note on a competition imported before.
+  ///
+  /// In en, this message translates to:
+  /// **'Will replace “{name}”, keeping its place in your list.'**
+  String importWizardWillReplace(String name);
+
+  /// Heading of a section of the review.
+  ///
+  /// In en, this message translates to:
+  /// **'Will replace'**
+  String get importWizardWillReplaceTitle;
+
+  /// Banner title on the pilots step.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing without remembered links'**
+  String get importWizardWithoutLinksTitle;
+
+  /// Heading of a section of the review.
+  ///
+  /// In en, this message translates to:
+  /// **'Won’t be imported'**
+  String get importWizardWontImport;
+
+  /// Line of the review; a list of pilot names.
+  ///
+  /// In en, this message translates to:
+  /// **'Not imported, because of pilots skipped on the Pilots step: {pilots}.'**
+  String importWizardWontPilot(String pilots);
+
+  /// The word for what GliderScore holds, shown in bold in importWizardGlossary.
+  ///
+  /// In en, this message translates to:
+  /// **'Competition'**
+  String get importWizardWordCompetition;
+
+  /// The word for what Soar Score holds, shown in bold in importWizardGlossary.
+  ///
+  /// In en, this message translates to:
+  /// **'Contest'**
+  String get importWizardWordContest;
+
+  /// State of a competition while the import writes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Writing…} =1{Writing 1 flight…} other{Writing {count} flights…}}'**
+  String importWizardWriting(int count);
+
+  /// State of a competition while the import writes.
+  ///
+  /// In en, this message translates to:
+  /// **'Written'**
+  String get importWizardWritten;
 
   /// Chip on the detail of a contest that was imported from GliderScore.
   ///
@@ -6591,10 +8236,10 @@ abstract class AppLocalizations {
   /// **'Skip'**
   String get pilotImportChoiceSkip;
 
-  /// Choice for a pilot that might be an existing participant: link the GliderScore pilot to that participant and fill in details it lacks.
+  /// Choice for a pilot that might be an existing participant: update that participant with details they lack.
   ///
   /// In en, this message translates to:
-  /// **'Link to {name}'**
+  /// **'Update {name}'**
   String pilotImportChoiceUpdate(String name);
 
   /// Button that opens the file chooser again after it failed.
@@ -6608,12 +8253,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose file…'**
   String get pilotImportChooseButton;
-
-  /// Shown in the pilot import dialog before a file is chosen.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a GliderScore database (.mdb) to read the pilots from.'**
-  String get pilotImportChoosing;
 
   /// Button that saves the pilot import.
   ///
@@ -6668,12 +8307,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The link could not be opened.'**
   String get pilotImportCsvLinkFailed;
-
-  /// Explains the Link choice for pilots who might already be participants, in a CSV import.
-  ///
-  /// In en, this message translates to:
-  /// **'Link adds missing details from the file to the participant you pick. Names and registration numbers are never overwritten.'**
-  String get pilotImportCsvMaybeHint;
 
   /// Shown when the CSV file lacks a required column; the placeholder names the columns.
   ///
@@ -6825,12 +8458,6 @@ abstract class AppLocalizations {
   /// **'A pilot in this import was linked to different participants on two devices. Decide the link in Account sync, then review again.'**
   String get pilotImportLinkReviewPending;
 
-  /// A previously confirmed GliderScore pilot link.
-  ///
-  /// In en, this message translates to:
-  /// **'Linked to {name}'**
-  String pilotImportLinkedTo(String name);
-
   /// Shown above the pilot review when another installation manages the remembered pilot links.
   ///
   /// In en, this message translates to:
@@ -6843,41 +8470,11 @@ abstract class AppLocalizations {
   /// **'Another computer now manages the remembered pilot links, so nothing was saved. Review again, then import without remembered links.'**
   String get pilotImportManagedElsewhereNow;
 
-  /// Heading of the pilots that might be a participant already in the list.
-  ///
-  /// In en, this message translates to:
-  /// **'Maybe the same person ({count})'**
-  String pilotImportMaybeHeading(int count);
-
-  /// Hint under the heading of pilots that might be a participant already, explaining the Link choice.
-  ///
-  /// In en, this message translates to:
-  /// **'Link adds missing details from GliderScore to the participant you pick. Names and registration numbers are never overwritten.'**
-  String get pilotImportMaybeHint;
-
-  /// Heading of the pilots that are not in the participants yet.
-  ///
-  /// In en, this message translates to:
-  /// **'New ({count})'**
-  String pilotImportNewHeading(int count);
-
   /// Shown when the GliderScore file holds no pilots to import.
   ///
   /// In en, this message translates to:
   /// **'No pilots were found in this file.'**
   String get pilotImportNoPilots;
-
-  /// Row text when an existing participant already has everything the file holds.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing new to add'**
-  String get pilotImportNothingNew;
-
-  /// Summary line above the import button of the pilot import.
-  ///
-  /// In en, this message translates to:
-  /// **'{added} to add, {updated} to update, {unchanged} unchanged, {skipped} left out'**
-  String pilotImportPlan(int added, int updated, int unchanged, int skipped);
 
   /// Shown while the GliderScore file is read.
   ///
@@ -6890,12 +8487,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Review again'**
   String get pilotImportReviewAgain;
-
-  /// Introduction above the list of pilots found in a GliderScore file.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose which pilots to add to your participants. Pilots already in your list get any new details; their names are never changed.'**
-  String get pilotImportReviewIntro;
 
   /// Shown while the pilots are saved.
   ///
@@ -6948,12 +8539,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Importing from GliderScore is not available on this computer.'**
   String get pilotImportUnavailable;
-
-  /// Heading of the pilots that match a participant.
-  ///
-  /// In en, this message translates to:
-  /// **'Already in your list ({count})'**
-  String pilotImportUpdateHeading(int count);
 
   /// Row text naming the details an import adds to an existing participant.
   ///

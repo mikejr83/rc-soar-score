@@ -101,12 +101,18 @@ void main(List<String> args) {
         '${file.path} comp ${plan.sourceCompNo}: ${result.checked} flights, '
         '${result.mismatchCount} differ',
       );
-      for (final m in result.mismatches) {
+      // The first few are enough to start looking; a wrong rule differs for
+      // every flight.
+      const listed = 5;
+      for (final m in result.mismatches.take(listed)) {
         io.stdout.writeln(
           '  round ${m.roundNo} group ${m.groupNo} pilot ${m.sourcePilotNo}'
           '${m.reflightNo > 0 ? ' re-flight ${m.reflightNo}' : ''}: '
           'GliderScore ${m.expected}, Soar Score ${m.actual ?? m.error}',
         );
+      }
+      if (result.mismatchCount > listed) {
+        io.stdout.writeln('  and ${result.mismatchCount - listed} more');
       }
       if (!result.passed) failed++;
     }

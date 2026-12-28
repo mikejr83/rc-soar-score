@@ -33,9 +33,8 @@ import '../widgets/new_contest/resume_draft_dialog.dart';
 import '../widgets/new_contest/summary_step.dart';
 import '../widgets/new_contest/wizard_banner.dart';
 import '../widgets/new_contest/wizard_confirm_dialog.dart';
-import '../widgets/new_contest/wizard_dot_stepper.dart';
 import '../widgets/new_contest/wizard_footer.dart';
-import '../widgets/new_contest/wizard_step_list.dart';
+import '../widgets/new_contest/wizard_scaffold.dart';
 import '../widgets/new_contest/wizard_step_status.dart';
 import '../widgets/unsaved_changes_guard.dart';
 
@@ -715,113 +714,35 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
     listenable: _store,
     builder: (context, _) {
       final l10n = AppLocalizations.of(context);
-      final theme = Theme.of(context);
-      final scheme = theme.colorScheme;
       final wide =
           MediaQuery.sizeOf(context).width >= NewContestWizardPage.wideWidth;
-      final entries = _entries;
+      if (_restoring || _created != null) {
+        return const SizedBox.shrink();
+      }
       final titles = NewContestWizardPage.stepTitles(l10n);
       final last = _step == titles.length;
-      if (_restoring) {
-        return const SizedBox.shrink();
-      }
-      if (_created != null) {
-        return const SizedBox.shrink();
-      }
-
-      final content = Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: Scrollbar(
-              controller: _scroll,
-              child: SingleChildScrollView(
-                controller: _scroll,
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 900),
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(32, 24, 32, 40),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            l10n.wizardStepHeader(_step, titles.length),
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              color: scheme.primary,
-                              fontWeight: FontWeight.w500,
-                              letterSpacing: 0.5,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Semantics(
-                            header: true,
-                            child: Text(
-                              titles[_step - 1],
-                              key: const ValueKey('wizard-step-title'),
-                              style: theme.textTheme.headlineMedium,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 640),
-                            child: Text(
-                              NewContestWizardPage.stepIntros(l10n)[_step - 1],
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: scheme.onSurfaceVariant,
-                              ),
-                            ),
-                          ),
-                          for (final banner in _banners()) ...[
-                            const SizedBox(height: 20),
-                            banner,
-                          ],
-                          const SizedBox(height: 20),
-                          _stepContent(!wide),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          WizardFooter(
-            onBack: _step > 1 ? () => _go(_step - 1) : null,
-            primaryLabel: !last
-                ? l10n.wizardNext(titles[_step])
-                : _creating
-                ? l10n.wizardCreating
-                : l10n.wizardCreateContest,
-            showArrow: !last,
-            busy: _creating,
-            onPrimary: last ? () => unawaited(_create()) : _next,
-            blocked: last ? _createBlocked : null,
-          ),
-        ],
-      );
-
-      if (wide) {
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AbsorbPointer(
-              absorbing: _creating,
-              child: WizardStepList(steps: entries, onSelect: _go),
-            ),
-            Expanded(child: content),
-          ],
-        );
-      }
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AbsorbPointer(
-            absorbing: _creating,
-            child: WizardDotStepper(steps: entries, onSelect: _go),
-          ),
-          Expanded(child: content),
-        ],
+      return WizardScaffold(
+        steps: _entries,
+        step: _step,
+        onSelect: _go,
+        wide: wide,
+        intro: NewContestWizardPage.stepIntros(l10n)[_step - 1],
+        banners: _banners(),
+        scroll: _scroll,
+        navigationLocked: _creating,
+        footer: WizardFooter(
+          onBack: _step > 1 ? () => _go(_step - 1) : null,
+          primaryLabel: !last
+              ? l10n.wizardNext(titles[_step])
+              : _creating
+              ? l10n.wizardCreating
+              : l10n.wizardCreateContest,
+          showArrow: !last,
+          busy: _creating,
+          onPrimary: last ? () => unawaited(_create()) : _next,
+          blocked: last ? _createBlocked : null,
+        ),
+        child: _stepContent(!wide),
       );
     },
   );

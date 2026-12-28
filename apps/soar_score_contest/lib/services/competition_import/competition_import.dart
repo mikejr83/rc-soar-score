@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:soar_score_api/soar_score_api.dart' show ApiClient;
 import 'package:soar_score_core/soar_score_core.dart';
@@ -64,9 +66,33 @@ Future<MappedGliderScoreFile> mapGliderScoreFileInBackground(
   GliderScoreImportResult result,
 ) => compute(mapGliderScoreFile, result);
 
+/// What the reading of a file is doing, in order.
+enum CompetitionReadStage {
+  /// The reader opens the database and reads its tables.
+  opening,
+
+  /// The competitions are mapped.
+  mapping,
+
+  /// Earlier imports of the competitions are looked up.
+  checking,
+}
+
+/// Where the writing of one competition is.
+enum CompetitionProgress {
+  waiting,
+  writing,
+
+  /// Imported, replaced, or already up to date.
+  written,
+
+  /// Refused or failed; nothing of it was kept.
+  failed,
+}
+
 /// Where the competition import is.
 enum CompetitionImportStep {
-  /// Waiting for the first file.
+  /// On the file: none chosen yet, or back from the competitions.
   idle,
 
   /// Reading and mapping the file, off the UI thread.
@@ -87,7 +113,8 @@ enum CompetitionImportStep {
   /// Finished; see [CompetitionImportController.results].
   done,
 
-  /// Reading or the pilot step failed; see [CompetitionImportController.error].
+  /// The file could not be read; see [CompetitionImportController.error]. A
+  /// failure after that stays on its step, with the error to show there.
   failed,
 }
 
@@ -172,6 +199,27 @@ class CompetitionImportController extends ChangeNotifier {
   String? _fileName;
   String? get fileName => _fileName;
 
+  GliderScoreFileFacts? _fileFacts;
+
+  /// The size and folder of the file, when the store knows them.
+  GliderScoreFileFacts? get fileFacts => _fileFacts;
+
+  DateTime? _readAt;
+
+  /// When the file was read, or null before that.
+  DateTime? get readAt => _readAt;
+
+  CompetitionReadStage _readStage = CompetitionReadStage.opening;
+  CompetitionReadStage get readStage => _readStage;
+
+  /// The read in progress: a read that is not this one any more was cancelled
+  /// or replaced, and its result is dropped.
+  int _reading = 0;
+
+  /// How many pilots the file holds, test pilots left out.
+  int _pilotTotal = 0;
+  int get pilotTotal => _pilotTotal;
+
   GliderScoreImportResult? _result;
   List<RestorePlan> _plans = const [];
   String? _fingerprint;
@@ -188,12 +236,46 @@ class CompetitionImportController extends ChangeNotifier {
   /// of an earlier import with the same number.
   final Set<int> _sameAs = {};
 
-  bool _replaceConfirmed = false;
+  /// The competitions whose replacing the director confirmed.
+  final Set<int> _confirmed = {};
 
-  Set<int> get _usedPilots => {
-    for (final plan in chosenPlans)
+  Set<int> get _usedPilots => _pilotsOf(chosenPlans);
+
+  static Set<int> _pilotsOf(Iterable<RestorePlan> plans) => {
+    for (final plan in plans)
       for (final p in plan.contest.participants) p.sourcePilotNo,
   };
+
+  /// The furthest step the director has been on.
+  CompetitionImportStep _furthest = CompetitionImportStep.idle;
+
+  bool _loadingPilots = false;
+
+  /// True while the pilots of the chosen competitions are matched.
+  bool get loadingPilots => _loadingPilots;
+
+  /// The competitions the pilot review was made for.
+  Set<int>? _reviewedFor;
+
+  /// Whether the pilot review is of the competitions chosen now.
+  bool get pilotsReviewed =>
+      pilots.review != null && setEquals(_reviewedFor, _chosen);
+
+  bool _savingPilots = false;
+
+  /// True while the pilots are written, before the first competition.
+  bool get savingPilots => _savingPilots;
+
+  Map<int, CompetitionProgress> _progress = const {};
+
+  /// Where the writing of [compNo] is.
+  CompetitionProgress progressOf(int compNo) =>
+      _progress[compNo] ?? CompetitionProgress.waiting;
+
+  DateTime? _finishedAt;
+
+  /// When the import finished, or null before that.
+  DateTime? get finishedAt => _finishedAt;
 
   List<RestoreImportResult> _results = const [];
 
@@ -202,15 +284,16 @@ class CompetitionImportController extends ChangeNotifier {
 
   Object? _error;
 
-  /// What went wrong when [step] is [CompetitionImportStep.failed].
+  /// What went wrong: with the file when [step] is
+  /// [CompetitionImportStep.failed], otherwise with what the director asked
+  /// for on the current step.
   Object? get error => _error;
 
   /// True when the failure is that a participant changed during the review.
   bool get changedDuringReview => pilots.changedDuringReview;
 
-  /// True when the failure came after the file was read, so the review can
-  /// be rebuilt without choosing the file again.
-  bool get canReviewAgain => _result != null;
+  /// Whether a file was read, so its competitions can be shown.
+  bool get fileRead => _result != null;
 
   /// Asks for a file and reads it. Returns false when the director cancelled
   /// the chooser.
@@ -219,34 +302,63 @@ class CompetitionImportController extends ChangeNotifier {
     try {
       path = await _files.choose();
     } on Object catch (e) {
-      _fail(e);
+      _error = e;
+      _step = CompetitionImportStep.failed;
+      notifyListeners();
       return true;
     }
     if (path == null) return false;
     _fileName = path.split(RegExp(r'[\\/]')).last;
+    final reading = ++_reading;
+    // A director who cancelled while the file was read wants none of it.
+    bool cancelled() => reading != _reading;
+    _forgetFile();
+    _readStage = CompetitionReadStage.opening;
     _set(CompetitionImportStep.reading);
     try {
+      _fileFacts = await GliderScoreFiles.factsOf(store, path);
       final result = await readFile(path);
       final fingerprint = await store.fingerprint(path);
-      // A director who cancelled while the file was read wants none of it.
-      if (_step != CompetitionImportStep.reading) return true;
+      if (cancelled()) return true;
+      _readStage = CompetitionReadStage.mapping;
+      notifyListeners();
       final mapped = await _mapFile(result);
-      if (_step != CompetitionImportStep.reading) return true;
+      if (cancelled()) return true;
+      _readStage = CompetitionReadStage.checking;
+      notifyListeners();
       final targets = await _findTargets(mapped.plans);
-      if (_step != CompetitionImportStep.reading) return true;
+      if (cancelled()) return true;
       _result = result;
       _fingerprint = fingerprint;
       _plans = mapped.plans;
       _targets = targets;
-      _chosen.clear();
-      _completed.clear();
-      _sameAs.clear();
-      _replaceConfirmed = false;
+      _pilotTotal = const GliderScorePilotMapper().map(result).pilots.length;
+      _readAt = DateTime.now();
       _set(CompetitionImportStep.competitions);
     } on Object catch (e) {
-      if (_step == CompetitionImportStep.reading) _fail(e);
+      if (!cancelled()) {
+        _error = e;
+        _step = CompetitionImportStep.failed;
+        notifyListeners();
+      }
     }
     return true;
+  }
+
+  /// Drops the file read before and every choice made for it.
+  void _forgetFile() {
+    _result = null;
+    _fileFacts = null;
+    _readAt = null;
+    _plans = const [];
+    _targets = const {};
+    _pilotTotal = 0;
+    _chosen.clear();
+    _completed.clear();
+    _sameAs.clear();
+    _confirmed.clear();
+    _reviewedFor = null;
+    _furthest = CompetitionImportStep.idle;
   }
 
   /// What an earlier import of each importable competition left. A
@@ -268,6 +380,7 @@ class CompetitionImportController extends ChangeNotifier {
   /// Drops the read in progress. A result that arrives later is ignored.
   void cancelReading() {
     if (_step == CompetitionImportStep.reading) {
+      _reading++;
       _set(CompetitionImportStep.idle);
     }
   }
@@ -337,7 +450,6 @@ class CompetitionImportController extends ChangeNotifier {
       _chosen.add(compNo);
       _completed.putIfAbsent(compNo, () => planOf(compNo)!.completedByDefault);
     }
-    _replaceConfirmed = false;
     notifyListeners();
   }
 
@@ -353,7 +465,6 @@ class CompetitionImportController extends ChangeNotifier {
         );
       }
     }
-    _replaceConfirmed = false;
     notifyListeners();
   }
 
@@ -377,7 +488,6 @@ class CompetitionImportController extends ChangeNotifier {
     if (!importable.any((p) => p.sourceCompNo == compNo)) {
       _chosen.remove(compNo);
     }
-    _replaceConfirmed = false;
     notifyListeners();
   }
 
@@ -390,58 +500,146 @@ class CompetitionImportController extends ChangeNotifier {
   /// Competitions chosen so far.
   int get chosenTotal => _chosen.length;
 
+  /// The refused competitions of the file: importable, but the contest an
+  /// earlier import made of them cannot be replaced.
+  List<RestorePlan> get refusedInFile => [
+    for (final plan in listed)
+      if (plan.isImportable && refusalOf(plan.sourceCompNo) != null) plan,
+  ];
+
+  /// The pilots [plan] cannot do without that the review leaves out, by
+  /// GliderScore number: everyone drawn, scored or in a re-flight needs a
+  /// participant. Empty until the pilots of the chosen competitions are
+  /// reviewed.
+  List<int> skippedNeeded(RestorePlan plan) {
+    if (!pilotsReviewed) return const [];
+    final saved = {
+      for (final s in pilots.selections)
+        if (s.choice != PilotImportChoice.skip) s.match.draft.sourcePilotNo,
+    };
+    final needed = plan.neededPilots;
+    return [
+      for (final p in plan.contest.participants)
+        if (needed.contains(p.sourcePilotNo) &&
+            !saved.contains(p.sourcePilotNo))
+          p.sourcePilotNo,
+    ]..sort();
+  }
+
+  /// The chosen competitions that will not be imported because a pilot they
+  /// need is skipped.
+  List<RestorePlan> get droppedPlans => [
+    for (final plan in chosenPlans)
+      if (skippedNeeded(plan).isNotEmpty) plan,
+  ];
+
+  /// The chosen competitions the import writes: those not dropped.
+  List<RestorePlan> get effectivePlans => [
+    for (final plan in chosenPlans)
+      if (skippedNeeded(plan).isEmpty) plan,
+  ];
+
+  /// Whether importing [plan] would change nothing.
+  bool isUnchanged(RestorePlan plan) =>
+      replacedBy(plan.sourceCompNo)
+          ?.isUnchanged(plan.contentHash, completed(plan.sourceCompNo)) ??
+      false;
+
   /// What the director is asked to confirm: contests replaced that were
   /// changed in Soar Score after the import.
-  List<RestoreTarget> get changedTargets => [
-    for (final plan in chosenPlans)
+  List<RestorePlan> get changedPlans => [
+    for (final plan in effectivePlans)
       if (replacedBy(plan.sourceCompNo) case final target?)
-        if (target.changes.any &&
-            !target.isUnchanged(plan.contentHash, completed(plan.sourceCompNo)))
-          target,
+        if (target.changes.any && !isUnchanged(plan)) plan,
   ];
 
   /// Whether the director must tick "replace" before importing.
-  bool get needsReplaceConfirmation => changedTargets.isNotEmpty;
+  bool get needsReplaceConfirmation => changedPlans.isNotEmpty;
 
-  bool get replaceConfirmed => _replaceConfirmed;
+  /// Whether every contest the import replaces after changes was confirmed.
+  bool get replaceConfirmed =>
+      changedPlans.every((p) => _confirmed.contains(p.sourceCompNo));
 
   void setReplaceConfirmed(bool value) {
-    _replaceConfirmed = value;
+    _confirmed.clear();
+    if (value) _confirmed.addAll(changedPlans.map((p) => p.sourceCompNo));
     notifyListeners();
   }
 
   /// From the competitions to the pilots of the chosen ones.
   Future<void> continueToPilots() async {
-    if (_chosen.isEmpty) return;
-    _set(CompetitionImportStep.reading);
-    await pilots.loadResult(_result!, fileName: _fileName);
+    if (_chosen.isEmpty || _loadingPilots) return;
+    await _loadPilots(() => pilots.loadResult(_result!, fileName: _fileName));
+  }
+
+  Future<void> _loadPilots(Future<void> Function() load) async {
+    final chosen = {..._chosen};
+    _loadingPilots = true;
+    _error = null;
+    notifyListeners();
+    await load();
+    _loadingPilots = false;
     if (pilots.step == PilotImportStep.review) {
+      _reviewedFor = chosen;
       _set(CompetitionImportStep.pilots);
     } else {
-      _fail(pilots.error ?? StateError('the pilot review did not open'));
+      _error = pilots.error ?? StateError('the pilot review did not open');
+      notifyListeners();
     }
   }
 
-  /// Back from the pilots to the competitions.
-  void backToCompetitions() => _set(CompetitionImportStep.competitions);
+  /// Back to the file; what was read and chosen stays.
+  void backToFile() => _set(CompetitionImportStep.idle);
+
+  /// To the competitions of the file already read.
+  void backToCompetitions() {
+    if (fileRead) _set(CompetitionImportStep.competitions);
+  }
+
+  /// Whether the pilots are settled, so the director can go on to look over
+  /// the import.
+  bool get canConfirm =>
+      pilotsReviewed &&
+      !pilots.changedDuringReview &&
+      !pilots.needsOneTimeChoice &&
+      effectivePlans.isNotEmpty;
 
   /// From the pilots to the summary.
-  void continueToConfirm() => _set(CompetitionImportStep.confirm);
+  void continueToConfirm() {
+    if (canConfirm) _set(CompetitionImportStep.confirm);
+  }
 
   /// Back from the summary to the pilots.
   void backToPilots() => _set(CompetitionImportStep.pilots);
 
   /// Reads the participants again and rebuilds the pilot review after a
   /// participant changed under it.
-  Future<void> reviewAgain() async {
-    if (_result == null) {
-      await chooseAndRead();
-      return;
-    }
-    await continueToPilots();
+  Future<void> reviewAgain() => _loadPilots(pilots.reviewAgain);
+
+  /// Whether the director has been on [step] and it still belongs to what is
+  /// chosen now, so it can be opened from the step list. The pilots and what
+  /// follows are out of date once other competitions are chosen.
+  bool visited(CompetitionImportStep step) {
+    if (step.index > _furthest.index) return false;
+    return step.index < CompetitionImportStep.pilots.index || pilotsReviewed;
   }
 
-  /// What the import will do.
+  /// Accepts the pilots the import saves: those of a competition it writes. A
+  /// pilot only a dropped competition uses is neither added nor updated.
+  bool Function(PilotImportSelection) _usedByEffective() {
+    final used = _pilotsOf(effectivePlans);
+    return (s) => used.contains(s.match.draft.sourcePilotNo);
+  }
+
+  /// Whether importing would write nothing at all.
+  bool get nothingToWrite {
+    final s = summary;
+    return s.created + s.replaced == 0 &&
+        !pilots.savesAnything(include: _usedByEffective());
+  }
+
+  /// What the import will do. Competitions already up to date are only
+  /// counted as unchanged.
   ({
     int created,
     int replaced,
@@ -458,20 +656,20 @@ class CompetitionImportController extends ChangeNotifier {
     var unchanged = 0;
     var flights = 0;
     var closed = 0;
-    for (final plan in chosenPlans) {
-      final target = replacedBy(plan.sourceCompNo);
-      final done = completed(plan.sourceCompNo);
-      if (target == null) {
-        created++;
-      } else if (target.isUnchanged(plan.contentHash, done)) {
+    for (final plan in effectivePlans) {
+      if (isUnchanged(plan)) {
         unchanged++;
+        continue;
+      }
+      if (replacedBy(plan.sourceCompNo) == null) {
+        created++;
       } else {
         replaced++;
       }
       flights += plan.flights.length;
-      if (done && plan.hasScoredFlights) closed++;
+      if (completed(plan.sourceCompNo) && plan.hasScoredFlights) closed++;
     }
-    final p = pilots.plan;
+    final p = pilots.planFor(include: _usedByEffective());
     return (
       created: created,
       replaced: replaced,
@@ -486,33 +684,61 @@ class CompetitionImportController extends ChangeNotifier {
 
   /// Saves the pilots, stamps them, then restores each chosen competition.
   /// One competition failing does not undo the others.
+  ///
+  /// When the pilots cannot be saved nothing is written: the import goes back
+  /// to the pilots if the participants changed during the review, and
+  /// otherwise stays on the summary with the [error].
   Future<void> apply() async {
+    final plans = effectivePlans;
+    _progress = {
+      for (final p in plans) p.sourceCompNo: CompetitionProgress.waiting,
+    };
+    _savingPilots = true;
     _set(CompetitionImportStep.applying);
     final operation = _newId();
     try {
-      final results = await _applyContests(operation);
-      if (results == null) return;
-      _results = results;
-      _set(CompetitionImportStep.done);
+      final results = await _applyContests(operation, plans);
+      if (results != null) {
+        _results = results;
+        _finishedAt = DateTime.now();
+        _set(CompetitionImportStep.done);
+        return;
+      }
+      _error = pilots.error ?? StateError('the pilots were not saved');
     } on Object catch (e) {
-      _fail(e);
+      _error = e;
     }
+    _savingPilots = false;
+    _step = pilots.changedDuringReview
+        ? CompetitionImportStep.pilots
+        : CompetitionImportStep.confirm;
+    notifyListeners();
+  }
+
+  void _setProgress(int compNo, CompetitionProgress progress) {
+    _progress = {..._progress, compNo: progress};
+    notifyListeners();
   }
 
   /// Saves and stamps the pilots, then restores the chosen competitions.
-  /// Null when the pilots were not saved (the step has failed).
-  Future<List<RestoreImportResult>?> _applyContests(Id operation) async {
-    await pilots.apply();
-    if (pilots.step != PilotImportStep.done) {
-      _fail(pilots.error ?? StateError('the pilots were not saved'));
-      return null;
-    }
+  /// Null when the pilots were not saved.
+  Future<List<RestoreImportResult>?> _applyContests(
+    Id operation,
+    List<RestorePlan> plans,
+  ) async {
+    // What was confirmed, fixed before the pilots are saved.
+    final confirmed = {
+      for (final p in changedPlans)
+        if (_confirmed.contains(p.sourceCompNo)) p.sourceCompNo,
+    };
+    await pilots.apply(include: _usedByEffective());
+    if (pilots.step != PilotImportStep.done) return null;
     final profileIds = <int, Id>{};
     final entries = <ProfileStampEntry>[];
     final outcome = pilots.outcome!;
     final created = {for (final p in outcome.added) p.id};
     final updated = {for (final p in outcome.updated) p.id};
-    for (final selection in pilots.selections) {
+    for (final selection in pilots.applied) {
       final number = selection.match.draft.sourcePilotNo;
       if (number == null) continue;
       final Id? id = switch (selection.choice) {
@@ -541,9 +767,11 @@ class CompetitionImportController extends ChangeNotifier {
       fingerprint: _fingerprint!,
       entries: entries,
     );
+    _savingPilots = false;
     final results = <RestoreImportResult>[];
-    for (final plan in chosenPlans) {
+    for (final plan in plans) {
       final replaced = replacedBy(plan.sourceCompNo);
+      _setProgress(plan.sourceCompNo, CompetitionProgress.writing);
       try {
         results.add(
           await store.importRestore(
@@ -552,7 +780,7 @@ class CompetitionImportController extends ChangeNotifier {
             operationId: operation,
             fingerprint: _fingerprint!,
             completed: completed(plan.sourceCompNo),
-            confirmedReplace: _replaceConfirmed,
+            confirmedReplace: confirmed.contains(plan.sourceCompNo),
             updateContestId: replaced?.kind == RestoreTargetKind.numberMatch
                 ? replaced!.contestId
                 : null,
@@ -567,6 +795,12 @@ class CompetitionImportController extends ChangeNotifier {
           ),
         );
       }
+      _setProgress(plan.sourceCompNo, switch (results.last) {
+        CompetitionRestored() ||
+        CompetitionUnchanged() => CompetitionProgress.written,
+        CompetitionRefused() ||
+        CompetitionRestoreFailed() => CompetitionProgress.failed,
+      });
     }
     return results;
   }
@@ -574,20 +808,14 @@ class CompetitionImportController extends ChangeNotifier {
   /// True when at least one contest was written.
   bool get anyImported => _results.any((r) => r is CompetitionRestored);
 
-  /// The contests written, for the caller to show.
-  List<Id> get importedContestIds => [
-    for (final r in _results)
-      if (r is CompetitionRestored) r.contestId,
-  ];
-
-  void _fail(Object error) {
-    _error = error;
-    _set(CompetitionImportStep.failed);
-  }
-
   void _set(CompetitionImportStep step) {
     _step = step;
-    if (step != CompetitionImportStep.failed) _error = null;
+    _error = null;
+    if (step != CompetitionImportStep.reading &&
+        step != CompetitionImportStep.applying) {
+      _furthest =
+          CompetitionImportStep.values[math.max(_furthest.index, step.index)];
+    }
     notifyListeners();
   }
 

@@ -1,9 +1,13 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../contest_draft_provider.dart';
 import '../l10n/app_localizations.dart';
 import '../router.dart';
+import '../services/gliderscore_import/import_wizard_status.dart';
+import 'gliderscore_import/import_status_label.dart';
 import 'new_contest/draft_status_label.dart';
 
 /// The slim header at the top of the shell's content pane: a back arrow
@@ -14,7 +18,10 @@ import 'new_contest/draft_status_label.dart';
 /// for deeper segments (go_router provides browser-history back on web).
 ///
 /// In the New Contest wizard the crumbs read `Contests > New contest` and
-/// the trailing end shows whether the draft is saved.
+/// the trailing end shows whether the draft is saved. The GliderScore import
+/// wizards read `Contests > Import from GliderScore` (or `Participants >
+/// Import pilots from GliderScore`), and the trailing end says that nothing is
+/// written yet, that the import writes, or when it finished.
 ///
 /// A centred page title names the selected page (with the contest's name
 /// beneath it in the contest scope).
@@ -38,8 +45,15 @@ class ShellHeader extends StatelessWidget {
   /// Trailing segment standing for the `Edit` crumb.
   static const String _editSegment = 'edit';
 
+  /// The least room each side of the title keeps.
+  static const double _minSide = 72;
+
   /// Trailing segment standing for the `New contest` crumb.
   static const String _newContestSegment = 'new-contest';
+
+  /// Trailing segments standing for the two GliderScore import crumbs.
+  static const String _importSegment = 'import-competitions';
+  static const String _pilotImportSegment = 'import-pilots';
 
   /// The text of a trailing [segment]: a page the rail names, one of the
   /// editor crumbs, else the segment capitalized.
@@ -48,6 +62,8 @@ class ShellHeader extends StatelessWidget {
         _newSegment => l10n.shellCrumbNew,
         _editSegment => l10n.shellCrumbEdit,
         _newContestSegment => l10n.shellCrumbNewContest,
+        _importSegment => l10n.importWizardTitle,
+        _pilotImportSegment => l10n.pilotImportTitle,
         'workspace' => l10n.shellNavWorkspace,
         'configuration' => l10n.shellNavConfiguration,
         'participants' => l10n.shellNavParticipants,
@@ -101,11 +117,19 @@ class ShellHeader extends StatelessWidget {
       if (path == participantsPath) {
         return const [];
       }
-      return [path == newParticipantPath ? _newSegment : _editSegment];
+      return [
+        path == newParticipantPath
+            ? _newSegment
+            : path == pilotImportPath
+            ? _pilotImportSegment
+            : _editSegment,
+      ];
     } else if (_stubRoot(path) != null) {
       return path == newLandingPath ? const [_newSegment] : const [];
     } else if (path == newContestPath) {
       return const [_newContestSegment];
+    } else if (path == competitionImportPath) {
+      return const [_importSegment];
     } else if (contestId != null) {
       rest = path.substring('$contestsPath/$contestId'.length);
     } else if (path.startsWith('$homePath/')) {
@@ -117,7 +141,25 @@ class ShellHeader extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      path == competitionImportPath || path == pilotImportPath
+      ? ListenableBuilder(
+          listenable: ImportWizardStatus.current,
+          builder: (context, _) => _header(
+            context,
+            trailingStatus: const ImportStatusLabel(),
+            // A finished import is left with Finish.
+            rootIsLink:
+                ImportWizardStatus.current.phase != ImportWizardPhase.finished,
+          ),
+        )
+      : _header(context);
+
+  Widget _header(
+    BuildContext context, {
+    Widget? trailingStatus,
+    bool rootIsLink = true,
+  }) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
     final contestFallback = l10n.shellContestFallback;
@@ -162,77 +204,104 @@ class ShellHeader extends StatelessWidget {
       height: height,
       child: Padding(
         padding: const EdgeInsetsDirectional.only(start: 8, end: 16),
-        child: Row(
-          children: [
-            Expanded(
-              child: Row(
-                children: [
-                  Flexible(
-                    child: TextButton(
-                      key: ValueKey(rootKey),
-                      onPressed: isRoot
-                          ? null
-                          : () => GoRouter.of(context).go(rootPath),
-                      child: Text(rootLabel, overflow: TextOverflow.ellipsis),
-                    ),
-                  ),
-                  if (contestId != null) ...[
-                    separator,
+        child: LayoutBuilder(
+          builder: (context, constraints) => Row(
+            children: [
+              Expanded(
+                child: Row(
+                  children: [
                     Flexible(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        child: Text(
-                          contestName ?? contestFallback,
-                          key: const ValueKey('contest-title'),
-                          style: crumbStyle,
-                          overflow: TextOverflow.ellipsis,
+                      child: !rootIsLink
+                          ? Padding(
+                              key: ValueKey(rootKey),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
+                              child: Text(
+                                rootLabel,
+                                style: crumbStyle,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            )
+                          : TextButton(
+                              key: ValueKey(rootKey),
+                              onPressed: isRoot
+                                  ? null
+                                  : () => GoRouter.of(context).go(rootPath),
+                              child: Text(
+                                rootLabel,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                    ),
+                    if (contestId != null) ...[
+                      separator,
+                      Flexible(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: Text(
+                            contestName ?? contestFallback,
+                            key: const ValueKey('contest-title'),
+                            style: crumbStyle,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                  for (final segment in crumbs) ...[
-                    separator,
-                    Flexible(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        child: Text(
-                          _label(l10n, segment),
-                          style: crumbStyle,
-                          overflow: TextOverflow.ellipsis,
+                    ],
+                    for (final segment in crumbs) ...[
+                      separator,
+                      Flexible(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: Text(
+                            _label(l10n, segment),
+                            style: crumbStyle,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                       ),
-                    ),
+                    ],
                   ],
-                ],
-              ),
-            ),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  title,
-                  key: const ValueKey('page-title'),
-                  style: theme.textTheme.titleLarge,
                 ),
-                if (contestId != null)
-                  Text(
-                    contestName ?? contestFallback,
-                    key: const ValueKey('page-subtitle'),
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-              ],
-            ),
-            Expanded(
-              child: Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: draftStore == null
-                    ? null
-                    : DraftStatusLabel(store: draftStore),
               ),
-            ),
-          ],
+              // A long title gives way before the way back does.
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: math.max(0, constraints.maxWidth - 2 * _minSide),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      title,
+                      key: const ValueKey('page-title'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleLarge,
+                    ),
+                    if (contestId != null)
+                      Text(
+                        contestName ?? contestFallback,
+                        key: const ValueKey('page-subtitle'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: draftStore == null
+                      ? trailingStatus
+                      : DraftStatusLabel(store: draftStore),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

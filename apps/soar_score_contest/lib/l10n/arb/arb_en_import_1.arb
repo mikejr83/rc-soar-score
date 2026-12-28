@@ -229,14 +229,6 @@
   "@importConfirmButton": {
     "description": "Button that imports the contest in the chosen mode."
   },
-  "pilotImportChoosing": "Choose a GliderScore database (.mdb) to read the pilots from.",
-  "@pilotImportChoosing": {
-    "description": "Shown in the pilot import dialog before a file is chosen."
-  },
-  "pilotImportReviewIntro": "Choose which pilots to add to your participants. Pilots already in your list get any new details; their names are never changed.",
-  "@pilotImportReviewIntro": {
-    "description": "Introduction above the list of pilots found in a GliderScore file."
-  },
   "pilotImportButton": "Import pilots from GliderScore…",
   "@pilotImportButton": {
     "description": "Button on the participants page that imports pilots from a GliderScore database file."
@@ -245,40 +237,9 @@
   "@pilotImportChooseButton": {
     "description": "Button that opens the file chooser in the pilot import dialog."
   },
-  "pilotImportMaybeHeading": "Maybe the same person ({count})",
-  "@pilotImportMaybeHeading": {
-    "description": "Heading of the pilots that might be a participant already in the list.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "pilotImportTitle": "Import pilots from GliderScore",
   "@pilotImportTitle": {
     "description": "Title of the pilot import dialog."
-  },
-  "pilotImportMaybeHint": "Link adds missing details from GliderScore to the participant you pick. Names and registration numbers are never overwritten.",
-  "@pilotImportMaybeHint": {
-    "description": "Hint under the heading of pilots that might be a participant already, explaining the Link choice."
-  },
-  "pilotImportUpdateHeading": "Already in your list ({count})",
-  "@pilotImportUpdateHeading": {
-    "description": "Heading of the pilots that match a participant.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "pilotImportNewHeading": "New ({count})",
-  "@pilotImportNewHeading": {
-    "description": "Heading of the pilots that are not in the participants yet.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "pilotImportWillUpdate": "Will update: {fields}",
   "@pilotImportWillUpdate": {
@@ -288,10 +249,6 @@
         "type": "String"
       }
     }
-  },
-  "pilotImportNothingNew": "Nothing new to add",
-  "@pilotImportNothingNew": {
-    "description": "Row text when an existing participant already has everything the file holds."
   },
   "pilotImportReading": "Reading {file}…",
   "@pilotImportReading": {
@@ -326,24 +283,6 @@
   "pilotImportTruncated": "The file has more pilots than could be read. Some are missing.",
   "@pilotImportTruncated": {
     "description": "Warning on the pilot import review when the file was too large to read fully."
-  },
-  "pilotImportPlan": "{added} to add, {updated} to update, {unchanged} unchanged, {skipped} left out",
-  "@pilotImportPlan": {
-    "description": "Summary line above the import button of the pilot import.",
-    "placeholders": {
-      "added": {
-        "type": "int"
-      },
-      "updated": {
-        "type": "int"
-      },
-      "unchanged": {
-        "type": "int"
-      },
-      "skipped": {
-        "type": "int"
-      }
-    }
   },
   "pilotImportDroppedDetails": "Not imported, because participants have no place for them: {columns}.",
   "@pilotImportDroppedDetails": {
@@ -416,9 +355,9 @@
   "@pilotImportFieldCountry": {
     "description": "Name of a participant detail in the list of details an import updates."
   },
-  "pilotImportChoiceUpdate": "Link to {name}",
+  "pilotImportChoiceUpdate": "Update {name}",
   "@pilotImportChoiceUpdate": {
-    "description": "Choice for a pilot that might be an existing participant: link the GliderScore pilot to that participant and fill in details it lacks.",
+    "description": "Choice for a pilot that might be an existing participant: update that participant with details they lack.",
     "placeholders": {
       "name": {
         "type": "String"
@@ -459,15 +398,6 @@
   "pilotLinkReviewPickRefused": "That participant is no longer available. Pick another participant.",
   "@pilotLinkReviewPickRefused": {
     "description": "Shown when the participant picked for a pilot link was deleted before the choice was saved."
-  },
-  "pilotImportLinkedTo": "Linked to {name}",
-  "@pilotImportLinkedTo": {
-    "description": "A previously confirmed GliderScore pilot link.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
   },
   "pilotImportDone": "Added {added}, updated {updated}, unchanged {unchanged}, left out {skipped}.",
   "@pilotImportDone": {
@@ -601,10 +531,6 @@
   "@pilotImportChooseAgain": {
     "description": "Button that opens the file chooser again after it failed."
   },
-  "competitionImportButton": "Import from GliderScore…",
-  "@competitionImportButton": {
-    "description": "Button on the Contests page that imports competitions from a GliderScore database as contests."
-  },
   "competitionImportSelectNone": "Select none",
   "@competitionImportSelectNone": {
     "description": "Drops the choice of every competition."
@@ -612,18 +538,6 @@
   "competitionImportNothingImportable": "This file has no competition that can be imported.",
   "@competitionImportNothingImportable": {
     "description": "Shown when none of the competitions in the file can be imported."
-  },
-  "competitionImportTitle": "Import GliderScore competitions",
-  "@competitionImportTitle": {
-    "description": "Title of the dialog that imports competitions from a GliderScore database."
-  },
-  "competitionImportChoosing": "Choose a GliderScore file…",
-  "@competitionImportChoosing": {
-    "description": "Shown while the file chooser is open."
-  },
-  "competitionImportSelectAll": "Select all",
-  "@competitionImportSelectAll": {
-    "description": "Chooses every competition that can be imported."
   },
   "competitionImportReading": "Reading {file}…",
   "@competitionImportReading": {
@@ -638,42 +552,6 @@
   "@competitionImportCancelReading": {
     "description": "Button that stops reading the GliderScore file."
   },
-  "competitionImportRowDetails": "{date} · {className} · {count, plural, =1{1 participant} other{{count} participants}}",
-  "@competitionImportRowDetails": {
-    "description": "Details under a competition name: date, GliderScore class and number of participants.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      },
-      "className": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "competitionImportIntro": "Choose the competitions to import. Each becomes a contest with its settings, participants, draw and scores, as GliderScore last held them. Importing the same competition again replaces what was imported before.",
-  "@competitionImportIntro": {
-    "description": "Introduction above the list of competitions found in a GliderScore file."
-  },
-  "competitionImportResultSkippedPilots": "{count, plural, =1{1 participant was left out because no pilot was chosen for them.} other{{count} participants were left out because no pilot was chosen for them.}}",
-  "@competitionImportResultSkippedPilots": {
-    "description": "Note under an imported competition about participants that were left out.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "competitionImportBack": "Back",
-  "@competitionImportBack": {
-    "description": "Button that returns to the previous step of the competition import."
-  },
-  "competitionImportCompletedHint": "Closes the contest: rounds are locked and rounds that were not flown are cancelled. Leave it off to carry on scoring in Soar Score.",
-  "@competitionImportCompletedHint": {
-    "description": "Explains the Completed checkbox."
-  },
   "competitionImportFailOther": "Something went wrong and nothing of this competition was kept.",
   "@competitionImportFailOther": {
     "description": "Why a competition could not be imported: any other reason."
@@ -685,18 +563,6 @@
   "competitionImportContinue": "Continue",
   "@competitionImportContinue": {
     "description": "Button that moves to the next step of the competition import."
-  },
-  "competitionImportSummaryPilots": "{added} participants will be added and {updated} updated.",
-  "@competitionImportSummaryPilots": {
-    "description": "Summary line: participants the import adds and updates.",
-    "placeholders": {
-      "added": {
-        "type": "int"
-      },
-      "updated": {
-        "type": "int"
-      }
-    }
   },
   "competitionImportWarningLanding": "{count, plural, =1{1 landing value is not in the landing table and is left out.} other{{count} landing values are not in the landing table and are left out.}}",
   "@competitionImportWarningLanding": {
@@ -724,17 +590,9 @@
       }
     }
   },
-  "competitionImportDoneButton": "Done",
-  "@competitionImportDoneButton": {
-    "description": "Button that closes the competition import after it finished."
-  },
   "competitionImportReasonDateMissing": "This competition has no date.",
   "@competitionImportReasonDateMissing": {
     "description": "Why a competition without a date cannot be chosen."
-  },
-  "competitionImportSaving": "Importing…",
-  "@competitionImportSaving": {
-    "description": "Shown while the competitions are written."
   },
   "competitionImportWarningUnflown": "{count, plural, =1{1 round has flights without a score.} other{{count} rounds have flights without a score.}}",
   "@competitionImportWarningUnflown": {
@@ -748,15 +606,6 @@
   "competitionImportWarningTeamNames": "Teams are named Team 1, Team 2 and so on, because GliderScore has no team names. You can rename them afterwards.",
   "@competitionImportWarningTeamNames": {
     "description": "Note on a competition whose teams get generated names."
-  },
-  "competitionImportSummaryContests": "{count, plural, =1{1 contest will be created.} other{{count} contests will be created.}}",
-  "@competitionImportSummaryContests": {
-    "description": "Summary line: number of contests the import creates.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "competitionImportReasonConfigMissing": "The settings of this competition are missing from the file.",
   "@competitionImportReasonConfigMissing": {
@@ -783,15 +632,6 @@
   "@competitionImportReasonClassNotSupportedYet": {
     "description": "Why a competition of a class that will be supported later cannot be chosen."
   },
-  "competitionImportFailed": "The import failed: {error}",
-  "@competitionImportFailed": {
-    "description": "Shown when reading the file or saving the pilots failed.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "competitionImportReasonOther": "This competition cannot be imported.",
   "@competitionImportReasonOther": {
     "description": "Why a competition for an unlisted reason cannot be chosen."
@@ -804,10 +644,6 @@
         "type": "int"
       }
     }
-  },
-  "competitionImportOpen": "Open",
-  "@competitionImportOpen": {
-    "description": "Button that opens an imported contest."
   },
   "competitionImportChosenCount": "{count} chosen",
   "@competitionImportChosenCount": {
@@ -822,30 +658,9 @@
   "@competitionImportFailConfigInvalid": {
     "description": "Why a competition could not be imported: invalid settings."
   },
-  "competitionImportResultFailed": "{name}: not imported. {reason}",
-  "@competitionImportResultFailed": {
-    "description": "Result line for a competition that could not be imported.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "competitionImportReasonClassOutOfScope": "Soar Score does not support this class.",
   "@competitionImportReasonClassOutOfScope": {
     "description": "Why a competition of an unsupported class cannot be chosen."
-  },
-  "competitionImportWarningOther": "{count, plural, =1{1 more note: a setting was adjusted} other{{count} more notes: settings were adjusted}}",
-  "@competitionImportWarningOther": {
-    "description": "Note on a competition that has other import warnings.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "competitionImportReasonClassUnknown": "This class is not known.",
   "@competitionImportReasonClassUnknown": {
@@ -871,19 +686,6 @@
   "competitionImportFailNoAccount": "There is no account to own the contest.",
   "@competitionImportFailNoAccount": {
     "description": "Why a competition could not be imported: no account."
-  },
-  "competitionImportTargetReplaces": "Imported before as \"{name}\". Importing replaces that contest and keeps its place in your list.",
-  "@competitionImportTargetReplaces": {
-    "description": "Shown on a competition that was imported before.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "competitionImportConfirmIntro": "Check what will be written, then import.",
-  "@competitionImportConfirmIntro": {
-    "description": "Introduction on the last step before the competitions are written."
   },
   "competitionImportWarningReflights": "{count, plural, =1{1 re-flight is imported as an extra group after the regular groups of its round.} other{{count} re-flights are imported as extra groups after the regular groups of their rounds.}}",
   "@competitionImportWarningReflights": {
@@ -911,39 +713,6 @@
   "@pilotCardsSendBody": {
     "description": "Body of the confirmation before invitations are sent: links and QR codes are created, and pilots with an address are emailed."
   },
-  "competitionImportSummaryCompleted": "{count, plural, =1{1 contest will be marked Completed.} other{{count} contests will be marked Completed.}}",
-  "@competitionImportSummaryCompleted": {
-    "description": "Summary: contests completed.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "competitionImportTargetSame": "It is the same competition: replace \"{name}\"",
-  "@competitionImportTargetSame": {
-    "description": "Switch on the number-match note.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "competitionImportMismatchFlight": "round {round}, group {group}, pilot {pilot}",
-  "@competitionImportMismatchFlight": {
-    "description": "One flight named in a failed check.",
-    "placeholders": {
-      "round": {
-        "type": "int"
-      },
-      "group": {
-        "type": "int"
-      },
-      "pilot": {
-        "type": "int"
-      }
-    }
-  },
   "importedChipLabel": "Imported from GliderScore",
   "@importedChipLabel": {
     "description": "Chip on the detail of a contest that was imported from GliderScore."
@@ -957,38 +726,12 @@
       }
     }
   },
-  "competitionImportRefuseSynced": "This contest has been sent to the server and cannot be replaced yet.",
-  "@competitionImportRefuseSynced": {
-    "description": "Refusal: synced."
-  },
-  "competitionImportRefusePublished": "Its results are published. Unpublish them first.",
-  "@competitionImportRefusePublished": {
-    "description": "Refusal: published."
-  },
   "pilotCardsQrCount": "{count, plural, =1{1 QR code} other{{count} QR codes}}",
   "@pilotCardsQrCount": {
     "description": "How many QR codes will be created.",
     "placeholders": {
       "count": {
         "type": "int"
-      }
-    }
-  },
-  "competitionImportSummaryReplaced": "{count, plural, =1{1 contest will be replaced.} other{{count} contests will be replaced.}}",
-  "@competitionImportSummaryReplaced": {
-    "description": "Summary: contests replaced.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "competitionImportResultUnchanged": "{name}: already up to date. Nothing was changed.",
-  "@competitionImportResultUnchanged": {
-    "description": "Result line for a competition with nothing to write.",
-    "placeholders": {
-      "name": {
-        "type": "String"
       }
     }
   },
@@ -999,43 +742,6 @@
   "competitionImportReasonNoScores": "The scores of this competition are not in the file.",
   "@competitionImportReasonNoScores": {
     "description": "Reason: scores table missing."
-  },
-  "competitionImportFailComparison": "Soar Score could not reproduce GliderScore's scores for {count, plural, =1{1 flight} other{{count} flights}}, so nothing of this competition was kept. First: {flights}.",
-  "@competitionImportFailComparison": {
-    "description": "Result: the check against GliderScore failed.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "flights": {
-        "type": "String"
-      }
-    }
-  },
-  "competitionImportTargetChanges": "Changed in Soar Score since: {scores, plural, =0{no scores entered} =1{1 score entered} other{{scores} scores entered}}. Importing replaces them.",
-  "@competitionImportTargetChanges": {
-    "description": "Shown when the contest was changed after the import.",
-    "placeholders": {
-      "scores": {
-        "type": "int"
-      }
-    }
-  },
-  "competitionImportTargetSynced": "This contest has been sent to the server and cannot be replaced yet. Delete it to import the competition again.",
-  "@competitionImportTargetSynced": {
-    "description": "Shown when a replace is refused because the contest synced."
-  },
-  "competitionImportResultRefused": "{name}: not imported. {reason}",
-  "@competitionImportResultRefused": {
-    "description": "Result line for a refused competition.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "reason": {
-        "type": "String"
-      }
-    }
   },
   "importedContestNoteBody": "The draw, scores, re-flights and retirements are as GliderScore held them when the file was made. Importing the competition again replaces them.",
   "@importedContestNoteBody": {
@@ -1063,78 +769,13 @@
       }
     }
   },
-  "competitionImportTargetUnchanged": "Imported before, and the file has not changed. Nothing will be written.",
-  "@competitionImportTargetUnchanged": {
-    "description": "Shown on a competition already up to date."
-  },
   "competitionImportSummaryCheck": "Soar Score recalculates every flight and compares it with GliderScore's score. If one differs, nothing of that competition is kept.",
   "@competitionImportSummaryCheck": {
     "description": "Summary: explains the check."
   },
-  "competitionImportTargetNumberMatch": "A contest imported from competition number {number} exists: \"{name}\", {date}. This competition has no id to tell whether it is the same one.",
-  "@competitionImportTargetNumberMatch": {
-    "description": "Shown on a competition without an id whose number matches an earlier import.",
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "name": {
-        "type": "String"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "competitionImportTargetPublished": "Its results are published. Unpublish them before importing again.",
-  "@competitionImportTargetPublished": {
-    "description": "Shown when a replace is refused because the results are published."
-  },
-  "competitionImportSummaryFlights": "{count, plural, =0{No scored flights will be imported.} =1{1 scored flight will be imported.} other{{count} scored flights will be imported.}}",
-  "@competitionImportSummaryFlights": {
-    "description": "Summary: scored flights.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "competitionImportReasonReflights": "This competition has a re-flight that does not cover a whole group. Those cannot be imported.",
   "@competitionImportReasonReflights": {
     "description": "Reason: a partial re-flight."
-  },
-  "competitionImportResultRestored": "{name}: imported. {flights, plural, =0{No scored flights.} =1{1 scored flight.} other{{flights} scored flights.}}",
-  "@competitionImportResultRestored": {
-    "description": "Result line for a competition imported.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "flights": {
-        "type": "int"
-      }
-    }
-  },
-  "competitionImportResultReplaced": "{name}: replaced with the file's content. {flights, plural, =0{No scored flights.} =1{1 scored flight.} other{{flights} scored flights.}}",
-  "@competitionImportResultReplaced": {
-    "description": "Result line for a competition that replaced an earlier import.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "flights": {
-        "type": "int"
-      }
-    }
-  },
-  "competitionImportSummaryUnchanged": "{count, plural, =1{1 contest is already up to date.} other{{count} contests are already up to date.}}",
-  "@competitionImportSummaryUnchanged": {
-    "description": "Summary: contests with nothing to write.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "competitionImportReasonMoved": "A flight was moved to another round in GliderScore. Moved flights cannot be imported.",
   "@competitionImportReasonMoved": {
@@ -1159,10 +800,6 @@
   "pilotCardsCancel": "Cancel",
   "@pilotCardsCancel": {
     "description": "Cancel button of the pilot cards dialogs."
-  },
-  "competitionImportConfirmReplace": "I understand that what I changed in these contests after the last import is replaced.",
-  "@competitionImportConfirmReplace": {
-    "description": "Checkbox before replacing changed contests."
   },
   "competitionImportRefuseNotRestorable": "The contest to replace is not one made by an import.",
   "@competitionImportRefuseNotRestorable": {

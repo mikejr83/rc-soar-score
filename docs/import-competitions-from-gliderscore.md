@@ -2,8 +2,9 @@
 
 The Windows contest app can turn competitions in a GliderScore database into
 contests, complete with their draw and scores. It reads the file on your
-computer; nothing is sent anywhere. The file is not changed, and GliderScore
-does not need to be running.
+computer and never sends the file anywhere. The contests and pilots you import
+sync to your account when you are signed in, like everything else you make. The
+file is not changed, and GliderScore does not need to be running.
 
 An import is a **restore**: the contest is what GliderScore held when the file
 was made. Each competition you choose becomes one contest with its settings,
@@ -13,23 +14,30 @@ half-imported contest.
 
 ## How to use it
 
-1. On the **Contests** page, choose **Import from GliderScore…**.
-2. Choose the GliderScore database (`.mdb`). The app shows **Reading…** while
-   it reads and maps the file, and you can cancel it.
-3. Tick the competitions to import. None are ticked to begin with. A competition
-   that cannot be imported has no checkbox and says why. Each row says how
-   many participants and scored flights the competition has and warns about
-   anything adjusted (see _What the warnings mean_).
-4. For each ticked competition with scores, decide **Mark the contest
-   Completed**. It starts ticked when the file shows a finished competition
-   (every flown round fully scored) and unticked otherwise.
-5. Review the pilots of the competitions you chose. This is the same review as
-   [importing pilots](import-pilots-from-gliderscore.md): new pilots are added,
-   pilots you already have are updated, and a pilot who might be someone you
-   already have waits for your choice.
-6. Check the summary and choose **Import**.
-7. The last step shows what happened to each competition. **Open** goes
-   straight to the contest.
+On the **Contests** page, choose **Import from GliderScore**. The import opens as
+a page with five steps. You can go back to an earlier step until you choose
+**Import**, and nothing is written before that.
+
+1. **Choose file.** Choose the GliderScore database (`.mdb`). The app says what
+   it is doing while it reads the file, and you can cancel it.
+2. **Competitions.** Tick the competitions to import. None are ticked to begin
+   with. A competition that cannot be imported has no checkbox and says why.
+   Each row says how many pilots and scored flights the competition has, and
+   has notes about anything adjusted (see _What the notes mean_). For each
+   ticked competition with scores, decide **Mark the contest Completed**. It
+   starts ticked when the file shows a finished competition (every flown round
+   fully scored) and unticked otherwise.
+3. **Pilots.** Review the pilots of the competitions you chose. This is the same
+   review as [importing pilots](import-pilots-from-gliderscore.md): new pilots
+   are added, pilots you already have are updated, and a pilot who might be
+   someone you already have is skipped until you choose. A competition needs
+   every pilot who flew or was drawn in it, so **skipping one leaves that
+   competition out**. The step says which competitions that affects.
+4. **Review and import.** Check what will be created, replaced and left out, then
+   choose **Import**. The page shows each competition while it is written. This
+   cannot be cancelled.
+5. **Import summary.** Read what happened to each competition, then choose
+   **Finish** to go back to Contests, where the new contests are listed.
 
 ## What is imported
 
@@ -71,8 +79,8 @@ half-imported contest.
 
 Before the import is kept, Soar Score recalculates every flight and compares
 it with the score GliderScore recorded. If any score differs, **nothing of that
-competition is kept** and the last step names the first few flights (round,
-group and pilot) so you can look at them. Other competitions in the same run are
+competition is kept** and the summary lists every flight that differs (round,
+group, pilot and both scores) so you can look at them. Other competitions in the same run are
 not affected.
 
 ## F3L and F5L
@@ -102,7 +110,7 @@ GliderScore's `DurGeneral` class is imported as Thermal Duration and `DurALES` a
 - GliderScore stores the score rounded to the decimals of the group score. The check compares Soar Score's score rounded the same way, and the contest keeps the unrounded score. Group scores can differ by a little when times have more decimals than group scores.
 - One working or target time applies to the whole contest. A competition in which it changed between rounds is not imported.
 
-## What the warnings mean
+## What the notes mean
 
 - _GliderScore records no working time for this class_: see _F3L and F5L_ above.
 - _The dropped rounds of this competition differ from the FAI rule_: the rules
@@ -155,29 +163,31 @@ keeps its place in your list.
   and, if the number matches an earlier import with another name or date, asks
   whether it is the same competition.
 - If the file holds the same content as the last import, nothing is written and
-  the last step says the contest is **already up to date**.
+  the summary says the contest is **already up to date**.
 - If you changed the contest in Soar Score after the import (entered scores,
-  moved pilots, changed settings), the summary says so and you must tick that
-  you understand those changes are replaced before the import can run.
-- A contest whose results are published, or that has been sent to the server,
-  cannot be replaced yet, and the list says so. (Soar Score has no way to delete
-  a contest yet.)
+  moved pilots, changed settings), the **Review and import** step says so and you
+  must tick that you understand those changes are lost before the import can run.
+- A contest whose results are published cannot be replaced. Unpublish them on its
+  **Publication** page first.
+- A contest that has synced to the server cannot be replaced. This is a limit of
+  the current version: a future release will let you delete the contest, so it can
+  be imported again.
 
 If one competition fails, the others are still imported, and the failed one
-leaves nothing behind. Pilots saved in step 5 stay in your participants list.
+leaves nothing behind. The pilots it saved stay in your participants list.
 
 ## If something goes wrong
 
-- _Importing from GliderScore is not available on this computer_: the reader
+- _GliderScore files can't be read on this computer_: the reader
   that ships with the app could not be started. Reinstall the alpha zip and try
   again.
-- _Soar Score could not reproduce GliderScore's scores for N flights_: nothing
+- _Scores didn't match GliderScore for N flights_: nothing
   of that competition was kept. Send the file and the message so it can be
   looked at, after checking the file holds nothing you cannot share. Mention
   the GliderScore version. A developer can run
   `dart run packages/soar_score_core/tool/gs_compare.dart <snapshot.json>` on a
-  snapshot of the file to see every flight that differs.
-- _The import failed_ or a competition says why it was not imported: send the
+  snapshot of the file to look into the flights that differ.
+- _The import didn't go through_ or a competition says why it was not imported: send the
   file and the message, as above.
 - _A participant you chose is no longer in your list_: you changed your list
   while the import ran. Import again.

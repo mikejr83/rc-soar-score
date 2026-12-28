@@ -16,6 +16,10 @@ import 'journey.dart';
 
 Finder _key(String key) => find.byKey(ValueKey(key));
 
+/// One of the totals above the pilots of an import.
+Finder _total(String text) =>
+    find.descendant(of: _key('pilot-import-plan'), matching: find.text(text));
+
 /// Imports pilots from a GliderScore file into the participants manager,
 /// repeatedly, including a changed pilot. Native only: the web build holds no local participants.
 ///
@@ -75,40 +79,44 @@ Future<void> importPilotsFromGliderScore(
   await goToMainPage(tester);
   await openParticipantsManager(tester);
 
-  // First import: one new, one updated, one left for a decision (skipped).
-  await tapVisible(tester, _key('import-pilots'));
-  await pumpUntilFound(tester, _key('pilot-import-confirm'));
-  expect(find.text(l10n.pilotImportNewHeading(1)), findsOneWidget);
-  expect(find.text(l10n.pilotImportUpdateHeading(1)), findsOneWidget);
-  expect(find.text(l10n.pilotImportMaybeHeading(1)), findsOneWidget);
-  expect(find.textContaining('1 GliderScore test pilot'), findsOneWidget);
-  // The maybe pilot's dropdown shows each choice once picked, and ends back
-  // on Skip so the counts below hold.
-  expect(find.text(l10n.pilotImportMaybeHint), findsOneWidget);
-  Future<void> pickChoice(int pilotNo, String label) async {
-    await tapVisible(tester, _key('pilot-import-choice-$pilotNo'));
-    await pumpUntilFound(tester, find.text(label).last);
-    await tester.tap(find.text(label).last);
-    await tester.pumpAndSettle();
-    expect(
-      find.descendant(
-        of: _key('pilot-import-choice-$pilotNo'),
-        matching: find.text(label),
-      ),
-      findsOneWidget,
-    );
+  final next = _key('wizard-primary');
+
+  /// Opens the wizard and reads the file, up to the review of its pilots.
+  Future<void> openFile() async {
+    await tapVisible(tester, _key('import-pilots'));
+    await pumpUntilFound(tester, _key('import-choose-file'));
+    await tapVisible(tester, next);
+    await pumpUntilFound(tester, _key('pilot-import-plan'));
   }
 
-  await pickChoice(3, l10n.pilotImportChoiceAdd);
-  await pickChoice(
-    3,
-    l10n.pilotImportChoiceUpdate('${milo.first} ${milo.last}'),
-  );
-  await tapVisible(tester, _key('pilot-import-confirm'));
-  await pumpUntilFound(tester, _key('pilot-import-result'));
-  expect(find.text(l10n.pilotImportDone(1, 1, 1, 0)), findsOneWidget);
-  await tapVisible(tester, _key('pilot-import-done'));
-  await pumpUntilGone(tester, _key('pilot-import-dialog'));
+  /// From the review of the pilots to the list, through the import.
+  Future<void> import() async {
+    await tapVisible(tester, next);
+    await pumpUntilFound(tester, _key('pilot-import-review'));
+    await tapVisible(tester, next);
+    await pumpUntilFound(tester, _key('pilot-import-summary'));
+    await tapVisible(tester, next);
+    await pumpUntilGone(tester, _key('pilot-import-summary'));
+    await pumpUntilFound(tester, _key('import-pilots'));
+  }
+
+  bool chosen(String key) => tester.widget<ChoiceChip>(_key(key)).selected;
+
+  // First import: one new, one updated, one to decide about (skipped until
+  // the director answers).
+  await openFile();
+  expect(_total(l10n.importWizardTotalNew(1)), findsOneWidget);
+  expect(_total(l10n.importWizardTotalUpdated(1)), findsOneWidget);
+  expect(_total(l10n.importWizardTotalSkipped(1)), findsOneWidget);
+  expect(find.textContaining('1 GliderScore test pilot'), findsOneWidget);
+  expect(find.text(l10n.importWizardMaybeHint), findsOneWidget);
+  expect(chosen('pilot-import-choice-3-skip'), isTrue);
+  await tapVisible(tester, _key('pilot-import-choice-3-add'));
+  expect(chosen('pilot-import-choice-3-add'), isTrue);
+  final updateMilo = l10n.pilotImportChoiceUpdate('${milo.first} ${milo.last}');
+  await tapVisible(tester, find.text(updateMilo));
+  expect(chosen('pilot-import-choice-3-add'), isFalse);
+  await import();
 
   final name = '${newPilot.first} ${newPilot.last}';
   await searchParticipants(tester, name);
@@ -118,40 +126,30 @@ Future<void> importPilotsFromGliderScore(
   await pumpUntilFound(tester, find.text(gsEmail));
   expect(find.text('E2E GS Club'), findsWidgets);
 
-  // Second import of the same file: nobody is added twice.
-  await tapVisible(tester, _key('import-pilots'));
-  await pumpUntilFound(tester, _key('pilot-import-confirm'));
-  expect(find.text(l10n.pilotImportNewHeading(1)), findsNothing);
-  expect(find.text(l10n.pilotImportUpdateHeading(3)), findsOneWidget);
-  expect(
-    find.textContaining(l10n.pilotImportLinkedTo('${milo.first} ${milo.last}')),
-    findsOneWidget,
-  );
-  await tapVisible(tester, _key('pilot-import-confirm'));
-  await pumpUntilFound(tester, _key('pilot-import-result'));
-  expect(find.text(l10n.pilotImportDone(0, 0, 3, 0)), findsOneWidget);
-  await tapVisible(tester, _key('pilot-import-done'));
-  await pumpUntilGone(tester, _key('pilot-import-dialog'));
-
-  // A source change is shown and requires an explicit choice before saving.
-  // The pilot is a remembered link, so its row is a dropdown (as for any
-  // remembered pilot), and it waits on Skip until the director picks.
-  sourceClub = 'Updated GS Club';
-  await tapVisible(tester, _key('import-pilots'));
-  await pumpUntilFound(tester, _key('pilot-import-row-1'));
-  expect(find.textContaining(l10n.pilotImportSourceChanged), findsOneWidget);
+  // Second time with the same file: everyone is known, so there is nothing to
+  // import, and Milo's answer is remembered.
+  await openFile();
+  expect(_key('pilot-import-nothing-new'), findsOneWidget);
   expect(
     find.descendant(
-      of: _key('pilot-import-choice-1'),
-      matching: find.text(l10n.pilotImportChoiceSkip),
+      of: _key('pilot-import-pilot-3'),
+      matching: find.text(l10n.importWizardLinked),
     ),
     findsOneWidget,
   );
-  await pickChoice(1, l10n.pilotImportChoiceUpdate(name));
-  await tapVisible(tester, _key('pilot-import-confirm'));
-  await pumpUntilFound(tester, _key('pilot-import-result'));
-  await tapVisible(tester, _key('pilot-import-done'));
-  await pumpUntilGone(tester, _key('pilot-import-dialog'));
+  await tapVisible(tester, next);
+  await pumpUntilFound(tester, _key('pilot-import-nothing'));
+  await tapVisible(tester, next);
+  await pumpUntilFound(tester, _key('import-pilots'));
+
+  // A source change is shown and requires an explicit choice before saving.
+  sourceClub = 'Updated GS Club';
+  await openFile();
+  expect(find.textContaining(l10n.pilotImportSourceChanged), findsOneWidget);
+  expect(chosen('pilot-import-choice-1-skip'), isTrue);
+  await tapVisible(tester, find.text(l10n.pilotImportChoiceUpdate(name)));
+  expect(chosen('pilot-import-choice-1-skip'), isFalse);
+  await import();
 }
 
 /// Imports pilots from a CSV file into the participants manager, twice.
@@ -193,8 +191,8 @@ Future<void> importPilotsFromCsv(
   expect(find.text(l10n.pilotImportCsvIntro), findsOneWidget);
   await tapVisible(tester, _key('pilot-import-choose-file'));
   await pumpUntilFound(tester, _key('pilot-import-confirm'));
-  expect(find.text(l10n.pilotImportNewHeading(1)), findsOneWidget);
-  expect(find.text(l10n.pilotImportUpdateHeading(1)), findsOneWidget);
+  expect(_total(l10n.importWizardTotalNew(1)), findsOneWidget);
+  expect(_total(l10n.importWizardTotalSame(1)), findsOneWidget);
   expect(find.text(l10n.pilotImportCsvSkippedRows(1, '4')), findsOneWidget);
   await tapVisible(tester, _key('pilot-import-confirm'));
   await pumpUntilFound(tester, _key('pilot-import-result'));
@@ -215,8 +213,8 @@ Future<void> importPilotsFromCsv(
   await pumpUntilFound(tester, _key('pilot-import-choose-file'));
   await tapVisible(tester, _key('pilot-import-choose-file'));
   await pumpUntilFound(tester, _key('pilot-import-confirm'));
-  expect(find.text(l10n.pilotImportNewHeading(1)), findsNothing);
-  expect(find.text(l10n.pilotImportUpdateHeading(2)), findsOneWidget);
+  expect(_total(l10n.importWizardTotalNew(0)), findsOneWidget);
+  expect(_total(l10n.importWizardTotalSame(2)), findsOneWidget);
   await tapVisible(tester, _key('pilot-import-confirm'));
   await pumpUntilFound(tester, _key('pilot-import-result'));
   expect(find.text(l10n.pilotImportDone(0, 0, 2, 0)), findsOneWidget);
