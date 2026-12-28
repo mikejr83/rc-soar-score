@@ -264,17 +264,16 @@ Future<void> importCompetitionsFromGliderScore(
   // the import does not replace it. The upload itself needs a service; the
   // sync slices of soar_score_server cover it.
   await setFirstUploadInDoubt(_spring, inDoubt: true);
-  await tapVisible(tester, _key('import-competitions'));
-  await pumpUntilFound(tester, _key('competition-import-row-1'));
+  await openFile();
   expect(
-    find.descendant(
-      of: _key('competition-import-row-1'),
-      matching: find.textContaining(l10n.competitionImportTargetSynced),
-    ),
+    find.textContaining(l10n.importWizardRefusedSynced(_spring)),
     findsOneWidget,
   );
-  await tapVisible(tester, find.text(l10n.cancelButton));
-  await pumpUntilGone(tester, _key('competition-import-dialog'));
+  // What is refused has no box to tick.
+  expect(_key('competition-import-row-1'), findsNothing);
+  await tapVisible(tester, _key('wizard-back'));
+  await tapVisible(tester, _key('wizard-back'));
+  await pumpUntilFound(tester, _key('import-competitions'));
   await setFirstUploadInDoubt(_spring, inDoubt: false);
 
   // Third run: a later copy of the file in which the last round is not
