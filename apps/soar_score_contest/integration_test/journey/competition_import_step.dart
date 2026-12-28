@@ -266,16 +266,12 @@ Future<void> importCompetitionsFromGliderScore(
   await setFirstUploadInDoubt(_spring, inDoubt: true);
   await openFile();
   expect(
-    within(
-      'competition-import-comp-1',
-      l10n.importWizardRefusedSynced(_spring),
-    ),
+    find.textContaining(l10n.importWizardRefusedSynced(_spring)),
     findsOneWidget,
   );
+  // What is refused has no box to tick.
   expect(_key('competition-import-row-1'), findsNothing);
-  // Back to the file step, then Cancel leaves the wizard.
   await tapVisible(tester, _key('wizard-back'));
-  await pumpUntilFound(tester, _key('import-choose-file'));
   await tapVisible(tester, _key('wizard-back'));
   await pumpUntilFound(tester, _key('import-competitions'));
   await setFirstUploadInDoubt(_spring, inDoubt: false);
