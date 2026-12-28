@@ -161,8 +161,8 @@ void main() {
     await next(tester);
 
     for (final (name, time) in [
-      ('F3L', '6:00 Maximum flight time · 9:00 Working time'),
-      ('F5L', '6:30 Maximum flight time · 9:00 Working time'),
+      ('F3L', '6:00 target flight time · 9:00 Working time'),
+      ('F5L', '6:30 target flight time · 9:00 Working time'),
     ]) {
       final card = find.byKey(ValueKey('discipline-$name'));
       expect(
@@ -328,10 +328,17 @@ void main() {
       find.text(l10n.wizardDisciplineAdditionalInfoTitle('F5J')),
       findsOneWidget,
     );
+    final dialog = find.byKey(const ValueKey('discipline-additional-info-dialog'));
     for (final section in discipline.additionalInfo) {
-      expect(find.text(section.header), findsOneWidget);
+      expect(
+        find.descendant(of: dialog, matching: find.text(section.header)),
+        findsOneWidget,
+      );
       for (final item in section.items) {
-        expect(find.text(item), findsOneWidget);
+        expect(
+          find.descendant(of: dialog, matching: find.text(item)),
+          findsOneWidget,
+        );
       }
     }
 
