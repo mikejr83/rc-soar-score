@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_contest/l10n/app_localizations_en.dart';
 import 'package:soar_score_contest/router.dart';
@@ -72,5 +75,71 @@ void main() {
 
     expect(api.draws, isEmpty);
     expect(find.byKey(banner), findsNothing);
+  });
+
+  /// Answers like [api], but the first read of the matrix goes through [first].
+  Future<http.Response> Function(http.Request) firstMatrixRead(
+    MatrixServer api,
+    Future<http.Response> Function(http.Request) first,
+  ) {
+    var reads = 0;
+    return (request) =>
+        request.method == 'GET' &&
+            request.url.path.endsWith('/matrix') &&
+            reads++ == 0
+        ? first(request)
+        : api.handle(request);
+  }
+
+  testWidgets('leaving before the page has loaded drops the draw', (
+    tester,
+  ) async {
+    final api = server();
+    final release = Completer<void>();
+    final drafts = store();
+    final pumped = await pumpWizard(
+      tester,
+      respond: firstMatrixRead(api, (request) async {
+        await release.future;
+        return api.handle(request);
+      }),
+      store: drafts,
+      initial: contestsPath,
+    );
+
+    pumped.router.go(contestMatrixPath(matrixContestId));
+    // The loading bar never settles, so pump by hand.
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    pumped.router.go(contestsPath);
+    await tester.pumpAndSettle();
+    release.complete();
+    await tester.pumpAndSettle();
+    pumped.router.go(contestMatrixPath(matrixContestId));
+    await tester.pumpAndSettle();
+
+    expect(api.draws, isEmpty);
+    expect(find.byKey(banner), findsNothing);
+  });
+
+  testWidgets('a failed load then reopening the page does not draw', (
+    tester,
+  ) async {
+    final api = server();
+    final pumped = await pumpWizard(
+      tester,
+      respond: firstMatrixRead(api, (_) async => http.Response('', 500)),
+      store: store(),
+      initial: contestMatrixPath(matrixContestId),
+    );
+    expect(api.draws, isEmpty);
+
+    pumped.router.go(contestsPath);
+    await tester.pumpAndSettle();
+    pumped.router.go(contestMatrixPath(matrixContestId));
+    await tester.pumpAndSettle();
+
+    expect(api.draws, isEmpty);
+    expect(find.byKey(const ValueKey('draw-button')), findsOneWidget);
   });
 }

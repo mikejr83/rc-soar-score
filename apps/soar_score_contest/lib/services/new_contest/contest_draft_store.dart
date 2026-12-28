@@ -47,8 +47,9 @@ class ContestDraftStore extends ChangeNotifier {
   final Map<Id, DrawSettings> drawSuggestions = {};
 
   /// Contests the wizard created with `Create contest and draw matrix` whose
-  /// draw the matrix page has not started yet. Taken once and kept only in
-  /// memory, so a reload never draws by itself.
+  /// draw the matrix page has not started yet. Taken as the page starts
+  /// loading and kept only in memory, so neither a later visit nor a reload
+  /// draws by itself.
   final Set<Id> pendingDraws = {};
 
   /// The ids for creating the contest from this draft, kept across retries
