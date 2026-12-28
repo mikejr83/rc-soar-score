@@ -57,6 +57,46 @@ void main() {
     expect(text, isNot(contains('line-1 ')));
   });
 
+  test('keeps every line logged while the file rolls', () async {
+    log = AppLog(
+      dir,
+      maxBytes: 200,
+      keptFiles: 50,
+      checkInterval: Duration.zero,
+    )..attach();
+    final logger = Logger('Test');
+    for (var i = 1; i <= 40; i++) {
+      logger.info('line-$i ${'x' * 100}');
+      // Short enough that lines also arrive while a roll is under way.
+      if (i.isEven) await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+
+    final text = await log.readAll();
+    final lines = [
+      for (final match in RegExp(r'line-(\d+) ').allMatches(text))
+        int.parse(match[1]!),
+    ];
+    expect(lines, [for (var i = 1; i <= 40; i++) i]);
+    expect(await names(), hasLength(greaterThan(1)));
+  });
+
+  test('keeps logging when the file cannot be renamed', () async {
+    // A directory with a file in it where the roll moves the log aside.
+    File('${dir.path}/soar-score.log.rolling/held').createSync(recursive: true);
+    log = AppLog(dir, maxBytes: 100, checkInterval: Duration.zero)..attach();
+    final logger = Logger('Test');
+    for (var i = 1; i <= 5; i++) {
+      logger.info('line-$i ${'x' * 100}');
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+
+    expect(await names(), ['soar-score.log']);
+    final text = await log.readAll();
+    expect(text, contains('line-1 '));
+    expect(text, contains('line-5 '));
+  });
+
   test('summaries name each file with its size', () async {
     log = AppLog(dir)..attach();
     Logger('Test').info('one line');

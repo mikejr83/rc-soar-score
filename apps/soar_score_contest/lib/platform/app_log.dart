@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:logging/logging.dart';
 import 'package:logging_appenders/logging_appenders.dart';
 import 'package:path/path.dart' as p;
@@ -9,24 +10,26 @@ import 'package:soar_score_core/soar_score_core.dart';
 /// The app log as a file that rolls at [maxBytes] and keeps [keptFiles]
 /// files in all: `<name>.log` and the older `<name>.log.1`, `.2`, ...
 ///
-/// Writing and rolling are done by `logging_appenders`' rotating file
-/// appender, which buffers lines and writes them without blocking the caller.
-/// The size is checked every [checkInterval], so a file can pass [maxBytes]
-/// a little before it rolls.
+/// `logging_appenders`' file appender buffers lines and writes them without
+/// blocking the caller. The rolling is done here: the appender rolls while
+/// lines are still arriving, which reopens the file in the middle of the
+/// rename, and Windows cannot rename an open file. Here lines are held back
+/// until the file is closed and renamed. The size is checked every
+/// [checkInterval], so a file can pass [maxBytes] a little before it rolls.
 class AppLog {
   AppLog(
     this.directory, {
     this.name = 'soar-score.log',
     this.maxBytes = defaultMaxBytes,
     this.keptFiles = defaultKeptFiles,
-    Duration checkInterval = const Duration(seconds: 5),
+    this.checkInterval = const Duration(seconds: 5),
   }) {
     directory.createSync(recursive: true);
     _appender = RotatingFileAppender(
       baseFilePath: p.join(directory.path, name),
-      rotateAtSizeBytes: maxBytes,
+      // Never reached, so the appender itself never rolls the file.
+      rotateAtSizeBytes: 1 << 62,
       keepRotateCount: keptFiles,
-      rotateCheckInterval: checkInterval,
       formatter: BlockFormatter.formatRecord(formatTextRecord),
     );
   }
@@ -39,17 +42,93 @@ class AppLog {
   final int maxBytes;
   final int keptFiles;
 
+  final Duration checkInterval;
+
   late final RotatingFileAppender _appender;
+  StreamSubscription<LogRecord>? _subscription;
+  DateTime _nextCheck = DateTime.now();
+
+  /// The roll in progress, if any, and the lines logged during it.
+  Future<void>? _rolling;
+  final _held = <LogRecord>[];
 
   /// Writes every record of [Logger.root] to the file.
-  void attach() => _appender.attachToLogger(Logger.root);
+  void attach() => _subscription = Logger.root.onRecord.listen(_write);
 
   /// Stops logging and writes what is buffered.
-  Future<void> close() => _appender.dispose();
+  Future<void> close() async {
+    await _subscription?.cancel();
+    _subscription = null;
+    while (_rolling != null) {
+      await _rolling;
+    }
+    await _appender.dispose();
+  }
+
+  void _write(LogRecord record) {
+    if (_rolling != null) {
+      _held.add(record);
+      return;
+    }
+    _appender(record);
+    final now = DateTime.now();
+    if (now.isBefore(_nextCheck)) {
+      return;
+    }
+    _nextCheck = now.add(checkInterval);
+    // Lines still in the buffer are counted at the next check.
+    final current = File(p.join(directory.path, name));
+    if (current.existsSync() && current.lengthSync() >= maxBytes) {
+      _rolling = _roll(current).whenComplete(() {
+        _rolling = null;
+        final held = [..._held];
+        _held.clear();
+        held.forEach(_write);
+      });
+    }
+  }
+
+  /// Closes the file and renames it to `.1`, moving the older files up.
+  ///
+  /// A rename can still fail when another program holds a log file. Logging
+  /// then carries on in the same file and the next check tries again.
+  Future<void> _roll(File current) async {
+    // Closes the file. The next line written opens a new one.
+    await _appender.dispose();
+    String numbered(int i) => '${current.path}.$i';
+    final File aside;
+    try {
+      aside = current.renameSync('${current.path}.rolling');
+    } on FileSystemException catch (error) {
+      debugPrint('The log file could not be rolled: $error');
+      return;
+    }
+    try {
+      for (var i = keptFiles - 2; i >= 1; i--) {
+        final older = File(numbered(i));
+        if (older.existsSync()) {
+          older.renameSync(numbered(i + 1));
+        }
+      }
+      aside.renameSync(numbered(1));
+      // files() lists nothing when the newest file is missing.
+      current.createSync();
+    } on FileSystemException catch (error) {
+      debugPrint('The log file could not be rolled: $error');
+      try {
+        aside.renameSync(current.path);
+      } on FileSystemException catch (error) {
+        debugPrint('The log file could not be restored: $error');
+      }
+    }
+  }
 
   /// The existing log files, oldest first, after what was logged so far has
   /// had the chance to reach the disk.
   Future<List<File>> files() async {
+    while (_rolling != null) {
+      await _rolling;
+    }
     // Lines are written through a buffered sink a moment after they are
     // logged; the appender has no public flush.
     await Future<void>.delayed(const Duration(milliseconds: 100));
