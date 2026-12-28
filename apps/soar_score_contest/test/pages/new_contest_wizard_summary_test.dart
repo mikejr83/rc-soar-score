@@ -154,8 +154,8 @@ void main() {
     expect(find.text(l10n.wizardPilots), findsOneWidget);
     expect(find.text(l10n.wizardNonFlying), findsNothing);
     expect(find.text(l10n.wizardNoLaneAssignment), findsOneWidget);
-    expect(find.text(l10n.wizardAfterCreateConfig), findsOne);
-    expect(find.text(l10n.wizardAfterCreateMatrix), findsOneWidget);
+    expect(find.text(l10n.wizardAfterCreatePage), findsOne);
+    expect(find.text(l10n.wizardAfterCreateDraw), findsOneWidget);
     expect(find.text(l10n.wizardDraftKeptNote), findsOneWidget);
   });
 
@@ -193,7 +193,7 @@ void main() {
     final api = _FakeApi(failCreates: 1);
     final wizard = await pumpWizard(tester, respond: api.call, store: store);
 
-    await next(tester);
+    await _createOnly(tester);
     expect(find.byKey(const ValueKey('banner-create-failed')), findsOneWidget);
     expect(find.text(l10n.wizardNotCreated), findsOneWidget);
     expect(store.draft.name, 'Gator Cup');
@@ -222,8 +222,8 @@ void main() {
     final api = _FakeApi(delay: const Duration(seconds: 1));
     final wizard = await pumpWizard(tester, respond: api.call, store: store);
 
-    await tester.tap(find.byKey(const ValueKey('wizard-primary')));
-    await tester.tap(find.byKey(const ValueKey('wizard-primary')));
+    await tester.tap(find.byKey(const ValueKey('wizard-secondary')));
+    await tester.tap(find.byKey(const ValueKey('wizard-secondary')));
     await tester.pump();
     expect(find.text(l10n.wizardCreating), findsOneWidget);
     await tester.pumpAndSettle();
@@ -234,4 +234,27 @@ void main() {
       contestConfigurationPath(api.contest!.id.value),
     );
   });
+
+  testWidgets('Create contest and draw matrix opens the matrix page', (
+    tester,
+  ) async {
+    final store = await _ready();
+    final api = _FakeApi();
+    final wizard = await pumpWizard(tester, respond: api.call, store: store);
+
+    await next(tester);
+
+    expect(api.contestPosts, 1);
+    expect(
+      wizard.router.state.uri.path,
+      contestMatrixPath(api.contest!.id.value),
+    );
+  });
+}
+
+/// Presses the plain Create contest button.
+Future<void> _createOnly(WidgetTester tester) async {
+  await tester.ensureVisible(find.byKey(const ValueKey('wizard-secondary')));
+  await tester.tap(find.byKey(const ValueKey('wizard-secondary')));
+  await tester.pumpAndSettle();
 }

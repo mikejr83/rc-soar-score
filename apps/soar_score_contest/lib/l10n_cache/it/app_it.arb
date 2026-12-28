@@ -8913,16 +8913,8 @@
   "@wizardAfterCreate": {
     "description": "Section title after create."
   },
-  "wizardAfterCreateConfig": "La pagina di configurazione della gara viene aperta.",
-  "@wizardAfterCreateConfig": {
-    "description": "After-create note."
-  },
   "wizardAfterCreatePrivate": "Resta non pubblicata e privata finché non la pubblichi.",
   "@wizardAfterCreatePrivate": {
-    "description": "After-create note."
-  },
-  "wizardAfterCreateMatrix": "La matrice di volo non è stata ancora disegnata. Il sorteggio può essere creato dalla schermata successiva.",
-  "@wizardAfterCreateMatrix": {
     "description": "After-create note."
   },
   "wizardAfterCreateReview": "Rivedi le sovrascritture della disciplina {discipline} e le impostazioni rimanenti lì.",
@@ -16210,5 +16202,25 @@
   "importWizardLinksOnly": "Nessun dato dei partecipanti cambia. L'importazione salva a quale partecipante corrisponde ogni pilota GliderScore, così la prossima importazione li riconosce.",
   "@importWizardLinksOnly": {
     "description": "Note on the review step when only the links between GliderScore pilots and participants are saved."
+  },
+  "wizardCreateContestAndDraw": "Crea gara e sorteggia matrice",
+  "@wizardCreateContestAndDraw": {
+    "description": "Primary button on the last step: saves the contest, then draws its flight matrix."
+  },
+  "wizardAfterCreatePage": "«Crea gara» apre la pagina di configurazione della gara.",
+  "@wizardAfterCreatePage": {
+    "description": "After-create note about the plain create button."
+  },
+  "wizardAfterCreateDraw": "«Crea gara e sorteggia matrice» sorteggia anche la matrice di volo, poi apre l’area di lavoro.",
+  "@wizardAfterCreateDraw": {
+    "description": "After-create note about the create and draw button."
+  },
+  "matrixContestSavedTitle": "La gara è salvata",
+  "@matrixContestSavedTitle": {
+    "description": "Banner title on the matrix page when the draw started by the wizard did not finish."
+  },
+  "matrixContestSavedBody": "La matrice non è ancora sorteggiata. Controlla i valori qui sotto e sorteggiala qui.",
+  "@matrixContestSavedBody": {
+    "description": "Banner text under matrixContestSavedTitle."
   }
 }

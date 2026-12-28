@@ -25,9 +25,14 @@ Future<void> openWizard(WidgetTester tester) async {
   await pumpUntilFound(tester, find.byType(NewContestWizardPage));
 }
 
-/// Presses the footer's primary action (Next, or Create on the last step).
+/// Presses the footer's primary action (Next, or `Create contest and draw
+/// matrix` on the last step).
 Future<void> wizardPrimary(WidgetTester tester) =>
     tapVisible(tester, find.byKey(const ValueKey('wizard-primary')));
+
+/// Presses the last step's plain `Create contest`, which draws nothing.
+Future<void> wizardCreateOnly(WidgetTester tester) =>
+    tapVisible(tester, find.byKey(const ValueKey('wizard-secondary')));
 
 /// The title of the step on screen.
 String wizardStepTitle(WidgetTester tester) =>

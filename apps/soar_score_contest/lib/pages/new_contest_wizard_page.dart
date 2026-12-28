@@ -47,8 +47,8 @@ import '../widgets/unsaved_changes_guard.dart';
 /// to a visited step or leaving loses nothing; leaving only warns when
 /// something is actually unsaved.
 ///
-/// `Create contest` creates the contest through the API (guarded against a
-/// second press and safe to retry), then shows the created contest.
+/// `Create contest and draw matrix` and `Create contest` create it through
+/// the API (guarded against a second press and safe to retry).
 class NewContestWizardPage extends StatefulWidget {
   const NewContestWizardPage({super.key, this.guard});
 
@@ -100,6 +100,7 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
   final FocusNode _teamCountFocus = FocusNode();
   bool _creating = false;
   Object? _createError;
+  bool _createAndDraw = false;
   Contest? _created;
   final ScrollController _scroll = ScrollController();
 
@@ -485,7 +486,7 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
             WizardBannerAction(
               key: const ValueKey('create-retry'),
               label: l10n.wizardRetry,
-              onPressed: () => unawaited(_create()),
+              onPressed: () => unawaited(_create(draw: _createAndDraw)),
             ),
             WizardBannerAction(
               label: l10n.wizardCancel,
@@ -650,13 +651,15 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
     );
   }
 
-  Future<void> _create() async {
+  Future<void> _create({required bool draw}) async {
     if (_creating || _firstInvalidStep != null) {
       return;
     }
     final l10n = AppLocalizations.of(context);
     final client = apiClientOf(context);
     final draft = _draft;
+    // Retry repeats the button the director pressed.
+    _createAndDraw = draw;
     setState(() {
       _creating = true;
       _createError = null;
@@ -680,6 +683,9 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
         groups: '${GroupPlan.of(draft).groups}',
         rounds: draft.roundsText,
       );
+      if (draw) {
+        _store.pendingDraws.add(contest.id);
+      }
       await _store.discard();
       if (!mounted) {
         return;
@@ -698,7 +704,11 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
           direction,
         ),
       );
-      context.go(contestConfigurationPath(contest.id.value));
+      context.go(
+        draw
+            ? contestMatrixPath(contest.id.value)
+            : contestConfigurationPath(contest.id.value),
+      );
     } on Object catch (error) {
       if (mounted) {
         setState(() {
@@ -736,10 +746,12 @@ class _NewContestWizardPageState extends State<NewContestWizardPage> {
               ? l10n.wizardNext(titles[_step])
               : _creating
               ? l10n.wizardCreating
-              : l10n.wizardCreateContest,
+              : l10n.wizardCreateContestAndDraw,
           showArrow: !last,
           busy: _creating,
-          onPrimary: last ? () => unawaited(_create()) : _next,
+          onPrimary: last ? () => unawaited(_create(draw: true)) : _next,
+          secondaryLabel: last ? l10n.wizardCreateContest : null,
+          onSecondary: () => unawaited(_create(draw: false)),
           blocked: last ? _createBlocked : null,
         ),
         child: _stepContent(!wide),

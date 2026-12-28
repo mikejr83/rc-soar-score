@@ -3915,6 +3915,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get matrixConflictTitle => 'This contest changed on the server';
 
   @override
+  String get matrixContestSavedBody =>
+      'The matrix isn’t drawn yet. Check the values below and draw it here.';
+
+  @override
+  String get matrixContestSavedTitle => 'Your contest is saved';
+
+  @override
   String get matrixContinued => ' (continued)';
 
   @override
@@ -10185,12 +10192,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardAfterCreate => 'After you create';
 
   @override
-  String get wizardAfterCreateConfig =>
-      'The contest configuration page is opened.';
+  String get wizardAfterCreateDraw =>
+      'Create contest and draw matrix also draws the flight matrix, then opens the workspace.';
 
   @override
-  String get wizardAfterCreateMatrix =>
-      'A flight matrix hasn’t been drawn. The draw can be created from the next screen.';
+  String get wizardAfterCreatePage =>
+      'Create contest opens the contest configuration page.';
 
   @override
   String get wizardAfterCreatePrivate =>
@@ -10497,6 +10504,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wizardCreateContest => 'Create contest';
+
+  @override
+  String get wizardCreateContestAndDraw => 'Create contest and draw matrix';
 
   @override
   String get wizardCreatedAnnouncement => 'Contest created.';

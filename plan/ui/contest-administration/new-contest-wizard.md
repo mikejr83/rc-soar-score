@@ -102,12 +102,14 @@ The preliminary number of rounds is a planning value. In seeded mode, the prelim
 
 Draw mode, team protection, lane mode and the preliminary seeded rounds are stored in the contest configuration. Groups per round, the back-to-back constraint and the preliminary number of rounds (outside seeded mode) are set when the matrix is drawn (see `plan/data-model/contest-options.md`), so the wizard keeps them as suggestions that prefill the draw.
 
-The wizard does not draw a matrix. Matrix creation is an explicit action on contest configuration after the contest exists and all configuration is valid.
+The wizard itself does not draw a matrix. Matrix creation is an explicit director action after the contest exists and all configuration is valid: either `Create contest and draw matrix` on the last step, or `Draw matrix` afterwards.
 
 ## Step 7: Summary and creation
 
 The summary shows contest details, copy source, discipline, participant count, enabled participant options, teams and classes when enabled, scoring defaults, draw options, and the preliminary round/group calculations. Each section has an edit action that returns to its step.
 
-The primary action is `Create contest`. It is disabled while required validation fails. Creation produces a contest in `Configuring` with unpublished/private visibility, closed participant scoring, and an unlocked administration state. No matrix or score is created.
+The primary action is `Create contest and draw matrix`, with `Create contest` as the secondary action. Both are disabled while required validation fails. Creation produces a contest in `Configuring` with unpublished/private visibility, closed participant scoring, and an unlocked administration state. No matrix or score is created.
 
-After successful creation, navigate to contest configuration and show a confirmation that the contest exists, the matrix has not been drawn, and discipline overrides and remaining configuration can now be reviewed. If creation fails, retain the wizard values and show a retry action. A duplicate submission must not create duplicate contests.
+After `Create contest and draw matrix`, create the contest, then draw on the matrix page with the wizard's rounds (the preliminary seeded rounds for a seeded draw) and groups, without a confirmation dialog and with the usual progress and cancel; a successful draw opens the contest workspace. If the draw fails or is cancelled, stay on the matrix page with the values filled in and say that the contest is saved. The draw never restarts by itself after a reload.
+
+After `Create contest`, navigate to contest configuration and show a confirmation that the contest exists, the matrix has not been drawn, and discipline overrides and remaining configuration can now be reviewed. If creation fails, retain the wizard values and show a retry action. A duplicate submission must not create duplicate contests.

@@ -3953,6 +3953,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta competición ha cambiado en el servidor';
 
   @override
+  String get matrixContestSavedBody =>
+      'La matriz aún no está sorteada. Revise los valores de abajo y sortéela aquí.';
+
+  @override
+  String get matrixContestSavedTitle => 'Su concurso está guardado';
+
+  @override
   String get matrixContinued => ' (continuación)';
 
   @override
@@ -10298,12 +10305,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get wizardAfterCreate => 'Después de crear';
 
   @override
-  String get wizardAfterCreateConfig =>
-      'Se abre la página de configuración del concurso.';
+  String get wizardAfterCreateDraw =>
+      '«Crear concurso y sortear matriz» además sortea la matriz de vuelo y luego abre el área de trabajo.';
 
   @override
-  String get wizardAfterCreateMatrix =>
-      'No se ha dibujado una matriz de vuelo. El sorteo se puede crear desde la siguiente pantalla.';
+  String get wizardAfterCreatePage =>
+      '«Crear concurso» abre la página de configuración del concurso.';
 
   @override
   String get wizardAfterCreatePrivate =>
@@ -10612,6 +10619,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get wizardCreateContest => 'Crear concurso';
+
+  @override
+  String get wizardCreateContestAndDraw => 'Crear concurso y sortear matriz';
 
   @override
   String get wizardCreatedAnnouncement => 'Concurso creado.';

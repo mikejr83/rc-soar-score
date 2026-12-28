@@ -9421,16 +9421,8 @@
   "@wizardAfterCreate": {
     "description": "Section title after create."
   },
-  "wizardAfterCreateConfig": "The contest configuration page is opened.",
-  "@wizardAfterCreateConfig": {
-    "description": "After-create note."
-  },
   "wizardAfterCreatePrivate": "It stays unpublished and private until you publish it.",
   "@wizardAfterCreatePrivate": {
-    "description": "After-create note."
-  },
-  "wizardAfterCreateMatrix": "A flight matrix hasn’t been drawn. The draw can be created from the next screen.",
-  "@wizardAfterCreateMatrix": {
     "description": "After-create note."
   },
   "wizardAfterCreateReview": "Review {discipline} discipline overrides and the remaining settings there.",
@@ -13028,5 +13020,25 @@
       "fr": "Ce score est verrouillé. Vous pouvez toujours fermer la demande.",
       "it": "Questo punteggio è bloccato. Puoi comunque chiudere la richiesta."
     }
+  },
+  "wizardCreateContestAndDraw": "Create contest and draw matrix",
+  "@wizardCreateContestAndDraw": {
+    "description": "Primary button on the last step: saves the contest, then draws its flight matrix."
+  },
+  "wizardAfterCreatePage": "Create contest opens the contest configuration page.",
+  "@wizardAfterCreatePage": {
+    "description": "After-create note about the plain create button."
+  },
+  "wizardAfterCreateDraw": "Create contest and draw matrix also draws the flight matrix, then opens the workspace.",
+  "@wizardAfterCreateDraw": {
+    "description": "After-create note about the create and draw button."
+  },
+  "matrixContestSavedTitle": "Your contest is saved",
+  "@matrixContestSavedTitle": {
+    "description": "Banner title on the matrix page when the draw started by the wizard did not finish."
+  },
+  "matrixContestSavedBody": "The matrix isn’t drawn yet. Check the values below and draw it here.",
+  "@matrixContestSavedBody": {
+    "description": "Banner text under matrixContestSavedTitle."
   }
 }

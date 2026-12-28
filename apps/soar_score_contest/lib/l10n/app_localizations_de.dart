@@ -3963,6 +3963,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Wettbewerb wurde auf dem Server geändert';
 
   @override
+  String get matrixContestSavedBody =>
+      'Die Matrix ist noch nicht ausgelost. Prüfen Sie die Werte unten und losen Sie sie hier aus.';
+
+  @override
+  String get matrixContestSavedTitle => 'Ihr Wettbewerb ist gespeichert';
+
+  @override
   String get matrixContinued => ' (Fortsetzung)';
 
   @override
@@ -10323,12 +10330,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wizardAfterCreate => 'Nach der Erstellung';
 
   @override
-  String get wizardAfterCreateConfig =>
-      'Die Wettbewerbskonfigurationsseite wird geöffnet.';
+  String get wizardAfterCreateDraw =>
+      '„Wettbewerb erstellen und Matrix auslosen“ lost zusätzlich die Flugmatrix aus und öffnet dann den Arbeitsbereich.';
 
   @override
-  String get wizardAfterCreateMatrix =>
-      'Eine Flugmatrix wurde noch nicht gezeichnet. Die Auslosung kann vom nächsten Bildschirm aus erstellt werden.';
+  String get wizardAfterCreatePage =>
+      '„Wettbewerb erstellen“ öffnet die Konfigurationsseite des Wettbewerbs.';
 
   @override
   String get wizardAfterCreatePrivate =>
@@ -10638,6 +10645,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardCreateContest => 'Wettbewerb erstellen';
+
+  @override
+  String get wizardCreateContestAndDraw =>
+      'Wettbewerb erstellen und Matrix auslosen';
 
   @override
   String get wizardCreatedAnnouncement => 'Wettbewerb erstellt.';

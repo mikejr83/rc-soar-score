@@ -3,7 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
@@ -82,7 +82,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -90,7 +91,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -5496,6 +5499,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This contest changed on the server'**
   String get matrixConflictTitle;
+
+  /// Banner text under matrixContestSavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The matrix isn’t drawn yet. Check the values below and draw it here.'**
+  String get matrixContestSavedBody;
+
+  /// Banner title on the matrix page when the draw started by the wizard did not finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Your contest is saved'**
+  String get matrixContestSavedTitle;
 
   /// Suffix of a round or group row that continues on this page.
   ///
@@ -15143,17 +15158,17 @@ abstract class AppLocalizations {
   /// **'After you create'**
   String get wizardAfterCreate;
 
-  /// After-create note.
+  /// After-create note about the create and draw button.
   ///
   /// In en, this message translates to:
-  /// **'The contest configuration page is opened.'**
-  String get wizardAfterCreateConfig;
+  /// **'Create contest and draw matrix also draws the flight matrix, then opens the workspace.'**
+  String get wizardAfterCreateDraw;
 
-  /// After-create note.
+  /// After-create note about the plain create button.
   ///
   /// In en, this message translates to:
-  /// **'A flight matrix hasn’t been drawn. The draw can be created from the next screen.'**
-  String get wizardAfterCreateMatrix;
+  /// **'Create contest opens the contest configuration page.'**
+  String get wizardAfterCreatePage;
 
   /// After-create note.
   ///
@@ -15670,6 +15685,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create contest'**
   String get wizardCreateContest;
+
+  /// Primary button on the last step: saves the contest, then draws its flight matrix.
+  ///
+  /// In en, this message translates to:
+  /// **'Create contest and draw matrix'**
+  String get wizardCreateContestAndDraw;
 
   /// Accessibility announcement after creating.
   ///
