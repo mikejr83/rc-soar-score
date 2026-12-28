@@ -65,6 +65,7 @@ class _ContestShellState extends State<ContestShell> {
     // its place (and state) when entering or leaving a contest.
     return ContestNameLoader(
       contestId: contestIdFor(path),
+      location: path,
       builder: (context, contest) => AppWindowTitle(
         title: windowTitleFor(
           AppLocalizations.of(context),
