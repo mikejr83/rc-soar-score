@@ -16238,5 +16238,18 @@
   "matrixContestSavedBody": "La matrice non è ancora sorteggiata. Controlla i valori qui sotto e sorteggiala qui.",
   "@matrixContestSavedBody": {
     "description": "Banner text under matrixContestSavedTitle."
+  },
+  "wizardDisciplineAdditionalInfo": "Informazioni aggiuntive",
+  "@wizardDisciplineAdditionalInfo": {
+    "description": "Tooltip of the button that opens a discipline's additional info."
+  },
+  "wizardDisciplineAdditionalInfoTitle": "{discipline} informazioni aggiuntive",
+  "@wizardDisciplineAdditionalInfoTitle": {
+    "description": "Title of the dialog with a discipline's additional info.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
   }
 }

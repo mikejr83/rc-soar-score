@@ -15809,6 +15809,18 @@ abstract class AppLocalizations {
   /// **'Discard draft'**
   String get wizardDiscardDraftButton;
 
+  /// Tooltip of the button that opens a discipline's additional info.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional info'**
+  String get wizardDisciplineAdditionalInfo;
+
+  /// Title of the dialog with a discipline's additional info.
+  ///
+  /// In en, this message translates to:
+  /// **'{discipline} additional info'**
+  String wizardDisciplineAdditionalInfoTitle(String discipline);
+
   /// Message after changing the discipline.
   ///
   /// In en, this message translates to:

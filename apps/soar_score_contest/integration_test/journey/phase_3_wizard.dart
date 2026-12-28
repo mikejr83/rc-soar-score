@@ -32,6 +32,24 @@ Future<void> runWizardPhase(Journey journey, JourneyContext data) async {
     await wizardPrimary(tester);
 
     await pumpUntilStep(tester, 'Discipline');
+    // The card's additional info opens over the step and closes again.
+    final info = find.byKey(const ValueKey('discipline-info-F5J'));
+    await pumpUntilFound(tester, info);
+    await tapVisible(tester, info);
+    await pumpUntilFound(
+      tester,
+      find.text(
+        AppLocalizationsEn().wizardDisciplineAdditionalInfoTitle('F5J'),
+      ),
+    );
+    await tapVisible(tester, find.text(AppLocalizationsEn().commonClose));
+    await pumpUntilGone(
+      tester,
+      find.text(
+        AppLocalizationsEn().wizardDisciplineAdditionalInfoTitle('F5J'),
+      ),
+    );
+
     await tapVisible(tester, find.byKey(const ValueKey('discipline-F5J')));
     await wizardPrimary(tester);
 

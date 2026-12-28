@@ -10728,6 +10728,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wizardDiscardDraftButton => 'Abandonner le brouillon';
 
   @override
+  String get wizardDisciplineAdditionalInfo => 'Informations supplémentaires';
+
+  @override
+  String wizardDisciplineAdditionalInfoTitle(String discipline) {
+    return 'Informations supplémentaires sur $discipline';
+  }
+
+  @override
   String wizardDisciplineChanged(String discipline) {
     return 'Discipline modifiée en $discipline. Les valeurs incompatibles ont été effacées.';
   }

@@ -299,6 +299,47 @@ void main() {
     expect(find.text(l10n.wizardMinPilotsBanner), findsOneWidget);
   });
 
+  testWidgets('a discipline card opens its additional info', (tester) async {
+    final l10n = AppLocalizationsEn();
+    await pumpWizard(tester, respond: emptyApi);
+    await fillDetails(tester);
+    await next(tester);
+
+    // Only the supported disciplines carry additional info.
+    final without = WizardDiscipline.values
+        .where((d) => d.additionalInfo.isEmpty)
+        .map((d) => d.name);
+    for (final name in without) {
+      expect(
+        find.byKey(ValueKey('discipline-info-$name')),
+        findsNothing,
+        reason: '$name has no additional info',
+      );
+    }
+
+    final discipline = WizardDiscipline.f5j;
+    final info = find.byKey(ValueKey('discipline-info-F5J'));
+    await tester.ensureVisible(info);
+    await tester.pumpAndSettle();
+    await tester.tap(info);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(l10n.wizardDisciplineAdditionalInfoTitle('F5J')),
+      findsOneWidget,
+    );
+    for (final section in discipline.additionalInfo) {
+      expect(find.text(section.header), findsOneWidget);
+      for (final item in section.items) {
+        expect(find.text(item), findsOneWidget);
+      }
+    }
+
+    await tester.tap(find.text(l10n.commonClose));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
   testWidgets('narrow windows show the dot stepper and reflow the fields', (
     tester,
   ) async {

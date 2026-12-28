@@ -16238,5 +16238,18 @@
   "matrixContestSavedBody": "Die Matrix ist noch nicht ausgelost. Prüfen Sie die Werte unten und losen Sie sie hier aus.",
   "@matrixContestSavedBody": {
     "description": "Banner text under matrixContestSavedTitle."
+  },
+  "wizardDisciplineAdditionalInfo": "Zusätzliche Informationen",
+  "@wizardDisciplineAdditionalInfo": {
+    "description": "Tooltip of the button that opens a discipline's additional info."
+  },
+  "wizardDisciplineAdditionalInfoTitle": "{discipline} – zusätzliche Informationen",
+  "@wizardDisciplineAdditionalInfoTitle": {
+    "description": "Title of the dialog with a discipline's additional info.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -41,7 +41,7 @@ class DisciplineStep extends StatelessWidget {
                 spacing: _gap,
                 runSpacing: _gap,
                 children: [
-                  for (final discipline in WizardDiscipline.values)
+                  for (final discipline in [...WizardDiscipline.values]..sort((a, b) => a.position.compareTo(b.position)))
                     SizedBox(
                       width: width,
                       child: DisciplineCardSlot(

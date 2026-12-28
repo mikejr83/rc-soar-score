@@ -714,5 +714,18 @@
   "wizardAfterCreateDraw": "Create contest and draw matrix also draws the flight matrix, then opens the workspace.",
   "@wizardAfterCreateDraw": {
     "description": "After-create note about the create and draw button."
+  },
+  "wizardDisciplineAdditionalInfo": "Additional info",
+  "@wizardDisciplineAdditionalInfo": {
+    "description": "Tooltip of the button that opens a discipline's additional info."
+  },
+  "wizardDisciplineAdditionalInfoTitle": "{discipline} additional info",
+  "@wizardDisciplineAdditionalInfoTitle": {
+    "description": "Title of the dialog with a discipline's additional info.",
+    "placeholders": {
+      "discipline": {
+        "type": "String"
+      }
+    }
   }
 }
