@@ -28,7 +28,9 @@ enum SyncReasonCode {
   staleSource('stale_source'),
   unsupportedOperation('unsupported_operation'),
   operationMismatch('operation_mismatch'),
-  pilotLimitReached('pilot_limit_reached');
+  pilotLimitReached('pilot_limit_reached'),
+  firstUploadRefused('first_upload_refused'),
+  firstUploadNotApplicable('first_upload_not_applicable');
 
   const SyncReasonCode(this.code);
 
@@ -52,7 +54,8 @@ enum SyncReasonCode {
     schemaTooOld ||
     clientTooOld ||
     staleSource ||
-    pilotLimitReached => true,
+    pilotLimitReached ||
+    firstUploadRefused => true,
     entityDeleted ||
     uniqueViolation ||
     unauthorized ||
@@ -64,7 +67,8 @@ enum SyncReasonCode {
     invalidPayload ||
     payloadTooLarge ||
     unsupportedOperation ||
-    operationMismatch => false,
+    operationMismatch ||
+    firstUploadNotApplicable => false,
   };
 
   /// Whether a refusal with the wire [code] needs the director's attention.

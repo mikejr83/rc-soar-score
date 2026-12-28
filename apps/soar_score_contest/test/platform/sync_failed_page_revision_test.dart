@@ -96,6 +96,10 @@ class _Gateway implements SyncGateway {
   );
 
   @override
+  Future<SyncFirstUploadResponse> firstUpload(SyncFirstUploadRequest request) =>
+      throw UnimplementedError();
+
+  @override
   Future<SyncExchangeResponse> exchange(SyncExchangeRequest request) async =>
       SyncExchangeResponse(
         protocolVersion: core.SyncProtocol.protocolVersion,

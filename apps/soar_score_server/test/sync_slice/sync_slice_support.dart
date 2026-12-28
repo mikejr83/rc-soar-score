@@ -99,6 +99,23 @@ class SyncSliceBridge {
 
   late final MockClient httpClient = MockClient(_serve);
 
+  /// The `client_mutation_id`s of every first upload the bridge carried.
+  final List<List<String>> firstUploads = [];
+
+  /// Runs while the next first upload is on its way, before the handler.
+  Future<void> Function()? duringFirstUpload;
+
+  /// Whether the service hides `first_upload`, as an older one does.
+  bool withoutFirstUpload = false;
+
+  /// Whether exchanges of a contest fail to connect; the director's pass.
+  bool contestUnreachable = false;
+
+  bool _failNextFirstUpload = false;
+
+  /// The next first upload commits on the server and then loses its answer.
+  void failNextFirstUploadAfterCommit() => _failNextFirstUpload = true;
+
   bool _offline = false;
   bool _failNextMutationExchange = false;
   bool _tokenExpired = false;
@@ -151,6 +168,28 @@ class SyncSliceBridge {
     if (_tokenExpired) {
       return _expiredTokenResponse();
     }
+    if (contestUnreachable &&
+        request.url.path.endsWith('/sync/exchange') &&
+        _scopeLabel(
+              (jsonDecode(utf8.decode(request.bodyBytes))
+                      as Map<String, Object?>)['scope']
+                  as Map<String, Object?>?,
+            ) ==
+            'contest') {
+      throw http.ClientException('the connection was lost');
+    }
+    final isFirstUpload = request.url.path.endsWith('/sync/first-upload');
+    if (isFirstUpload) {
+      final body =
+          jsonDecode(utf8.decode(request.bodyBytes)) as Map<String, Object?>;
+      firstUploads.add([
+        for (final m in body['mutations']! as List<Object?>)
+          (m! as Map<String, Object?>)['client_mutation_id']! as String,
+      ]);
+      final during = duringFirstUpload;
+      duringFirstUpload = null;
+      await during?.call();
+    }
     final response = await _handler(
       shelf.Request(
         request.method,
@@ -160,6 +199,19 @@ class SyncSliceBridge {
       ),
     );
     final bytes = await response.read().expand((chunk) => chunk).toList();
+    if (isFirstUpload && _failNextFirstUpload) {
+      _failNextFirstUpload = false;
+      throw http.ClientException('the answer was lost after the commit');
+    }
+    if (withoutFirstUpload && request.url.path.endsWith('/sync/info')) {
+      final info = jsonDecode(utf8.decode(bytes)) as Map<String, Object?>;
+      (info['capabilities']! as List<Object?>).remove('first_upload');
+      return http.Response(
+        jsonEncode(info),
+        response.statusCode,
+        headers: {'content-type': 'application/json; charset=utf-8'},
+      );
+    }
     if (request.method == 'POST' &&
         request.url.path.endsWith('/sync/exchange')) {
       final body =

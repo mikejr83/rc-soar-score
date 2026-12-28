@@ -30,6 +30,8 @@ final _logger = Logger('Sync');
 ///   caller's own data)
 /// - `POST /sync/exchange` pushes unsent mutations and pulls the changes
 ///   after the cursor for one scope
+/// - `POST /sync/first-upload` stores a contest the service has never seen,
+///   with its whole history, in one transaction or not at all
 /// - `GET /sync/system-data` the pull-only system data stream
 /// - `POST /sync/conflicts/{conflictId}/resolve` the director's decision for
 ///   a conflict
@@ -307,21 +309,7 @@ Handler addSyncRoutes(
         scope: _scopeOf(body.scope),
         lastAcknowledgedSequence: body.lastAcknowledgedSequence,
         pageToken: body.pageToken,
-        mutations: [
-          for (final m in body.mutations)
-            SyncMutation(
-              id: m.id,
-              clientMutationId: m.clientMutationId,
-              entityType: m.entityType,
-              entityId: m.entityId,
-              baseRevision: m.baseRevision,
-              authority: m.authority,
-              clientTime: m.clientTime,
-              dependsOnMutationId: m.dependsOnMutationId,
-              aggregateId: m.aggregateId,
-              payload: m.payload,
-            ),
-        ],
+        mutations: [for (final m in body.mutations) _mutationOf(m)],
       ),
     );
     final results = <MutationOutcome, int>{};
@@ -348,6 +336,46 @@ Handler addSyncRoutes(
         ],
         nextPageToken: output.nextPageToken,
         serverSequence: output.serverSequence,
+      ).toJson(),
+    );
+  });
+
+  router.post('/sync/first-upload', (Request request) async {
+    final principal = requirePrincipal(request);
+    final body = await readJsonBody(
+      request,
+      SyncFirstUploadRequest.fromJson,
+      maxBytes: syncExchangeMaxBodyBytes,
+    );
+    if (body.mutations.length > syncExchangeMaxMutations) {
+      throw ArgumentError(
+        'a first upload takes at most $syncExchangeMaxMutations mutations',
+      );
+    }
+    final watch = Stopwatch()..start();
+    final output = await acceptor.firstUpload(
+      accountId: principal.accountId,
+      input: FirstUploadInput(
+        protocolVersion: body.protocolVersion,
+        schemaVersion: body.schemaVersion,
+        installationId: body.installationId,
+        contestId: body.contestId,
+        mutations: [for (final m in body.mutations) _mutationOf(m)],
+      ),
+    );
+    // Counts and timing only: no account, installation or payload.
+    _logger.info(
+      'First upload handled: contest=${body.contestId.value} '
+      'mutationsIn=${body.mutations.length} '
+      'accepted=${output.results.length} '
+      'repeat=${output.results.any((r) => r.replayed)} '
+      'acceptorMs=${watch.elapsedMilliseconds}',
+    );
+    return jsonResponse(
+      SyncFirstUploadResponse(
+        protocolVersion: versions.protocolVersion,
+        results: [for (final r in output.results) _resultOf(r)],
+        acknowledgedSequence: output.acknowledgedSequence,
       ).toJson(),
     );
   });
@@ -400,6 +428,19 @@ Handler addSyncRoutes(
 SyncScopeKey _scopeOf(SyncScopeDto scope) => scope.contestId != null
     ? ContestScopeKey(scope.contestId!)
     : DirectorScopeKey(scope.ownerAccountId!);
+
+SyncMutation _mutationOf(SyncMutationDto m) => SyncMutation(
+  id: m.id,
+  clientMutationId: m.clientMutationId,
+  entityType: m.entityType,
+  entityId: m.entityId,
+  baseRevision: m.baseRevision,
+  authority: m.authority,
+  clientTime: m.clientTime,
+  dependsOnMutationId: m.dependsOnMutationId,
+  aggregateId: m.aggregateId,
+  payload: m.payload,
+);
 
 SyncMutationResult _resultOf(MutationResult r) => SyncMutationResult(
   clientMutationId: r.clientMutationId,

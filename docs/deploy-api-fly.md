@@ -297,7 +297,8 @@ client cannot use up the 512 MB machine. The limits live in
 | -------------------------------- | ------------------------------- | ------------------------------------- |
 | JSON body, most routes           | 1 MiB                           | 413 `payload_too_large`               |
 | `POST /sync/exchange` body       | 16 MiB                          | 413 `payload_too_large`               |
-| Mutations in one exchange        | 10,000                          | 400                                   |
+| `POST /sync/first-upload` body   | 16 MiB                          | 413 `payload_too_large`               |
+| Mutations in one of these        | 10,000                          | 400                                   |
 | Entries in one bulk score save   | 100                             | 400                                   |
 | Draws and redraws (previews too) | 20 per minute per account       | 429 `rate_limited` with `retry-after` |
 | Results recalculation            | 10 per minute per account       | 429 `rate_limited` with `retry-after` |

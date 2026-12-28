@@ -28,7 +28,11 @@ void main() {
     expect(json['protocol_version'], 1);
     expect(json['min_schema_version'], 1);
     expect(json['max_schema_version'], 1);
-    expect(json['capabilities'], ['promote_score', 'discard_score']);
+    expect(json['capabilities'], [
+      'promote_score',
+      'discard_score',
+      'first_upload',
+    ]);
   });
 
   test('a protocol outside the range is a 426 with its code', () async {
@@ -66,6 +70,43 @@ void main() {
 
     expect(response.statusCode, 400);
   });
+
+  test(
+    'a first upload checks the versions and the number of changes',
+    () async {
+      Map<String, Object?> upload({int schema = 1, int mutations = 0}) => {
+        'protocol_version': 1,
+        'schema_version': schema,
+        'installation_id': _installation.value,
+        'contest_id': _installation.value,
+        'mutations': [
+          for (var i = 0; i < mutations; i++)
+            {
+              'id': _installation.value,
+              'client_mutation_id': 'm-$i',
+              'entity_type': 'Round',
+              'entity_id': _installation.value,
+              'authority': 'Director',
+              'client_time': '2026-10-13T12:00:00.000Z',
+              'payload': <String, Object?>{},
+            },
+        ],
+      };
+
+      final newer = await api.send(
+        'POST',
+        '/sync/first-upload',
+        body: upload(schema: 2),
+      );
+      expect(newer.statusCode, 409);
+      final tooMany = await api.send(
+        'POST',
+        '/sync/first-upload',
+        body: upload(mutations: 10001),
+      );
+      expect(tooMany.statusCode, 400);
+    },
+  );
 
   test('revision refuses a contest id that is not an id', () async {
     final response = await api.send('GET', '/sync/revision?contest_id=nope');

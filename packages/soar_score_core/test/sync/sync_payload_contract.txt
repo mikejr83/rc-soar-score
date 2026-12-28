@@ -65,6 +65,8 @@ packages/soar_score_api/lib/dto/sync_change_dto.dart 9e6507d2ab4dd1e5
 packages/soar_score_api/lib/dto/sync_conflict_ref.dart f1b02a6e8233d40a
 packages/soar_score_api/lib/dto/sync_exchange_request.dart 014353644132b683
 packages/soar_score_api/lib/dto/sync_exchange_response.dart 292edffb27addc58
+packages/soar_score_api/lib/dto/sync_first_upload_request.dart b6eab787f5b0353e
+packages/soar_score_api/lib/dto/sync_first_upload_response.dart 7fc47288aa3e90b6
 packages/soar_score_api/lib/dto/sync_info_dto.dart 549f54b5b732aeb1
 packages/soar_score_api/lib/dto/sync_mutation_dto.dart a871b7dfa53e52b7
 packages/soar_score_api/lib/dto/sync_mutation_result.dart 04f20471dc8ad441
@@ -134,7 +136,7 @@ packages/soar_score_core/lib/enums/score_field_type.dart 8d521b8e7181f2f4
 packages/soar_score_core/lib/enums/score_placeholder_state.dart 8352eeeb8132109e
 packages/soar_score_core/lib/enums/scoring_access.dart 6228995a0fb77305
 packages/soar_score_core/lib/enums/selection_origin.dart 31104a4c624cc58a
-packages/soar_score_core/lib/enums/sync_reason_code.dart f53d3a07bda3ae72
+packages/soar_score_core/lib/enums/sync_reason_code.dart dc1bc6c855ea705f
 packages/soar_score_core/lib/enums/tombstone_status.dart d647713ea34cc5ef
 packages/soar_score_core/lib/models/accounts/account.dart 4deaf53110135aec
 packages/soar_score_core/lib/models/accounts/account_alias.dart d3e2c80afe1db5bb
@@ -245,4 +247,4 @@ packages/soar_score_core/lib/models/teams/team_membership.dart 58b5b6f0ae15c1e5
 packages/soar_score_core/lib/models/teams/teams.dart a0e34c3bdfaefa3c
 packages/soar_score_core/lib/services/sync/sync_entity_catalog.dart 4da6d420fd1c0134
 packages/soar_score_core/lib/sync/client_version.dart f74e7a3616e9c71d
-packages/soar_score_core/lib/sync/sync_protocol.dart e25673e38958193c
+packages/soar_score_core/lib/sync/sync_protocol.dart f73b6b7b7a024c57

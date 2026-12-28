@@ -122,6 +122,7 @@ void _tests(Backend backend) {
     expect(harness.service.capabilities, [
       core.SyncCapabilities.promoteScore,
       core.SyncCapabilities.discardScore,
+      core.SyncCapabilities.firstUpload,
     ]);
   });
 

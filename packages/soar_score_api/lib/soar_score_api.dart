@@ -73,6 +73,8 @@ export 'dto/sync_change_dto.dart';
 export 'dto/sync_conflict_ref.dart';
 export 'dto/sync_exchange_request.dart';
 export 'dto/sync_exchange_response.dart';
+export 'dto/sync_first_upload_request.dart';
+export 'dto/sync_first_upload_response.dart';
 export 'dto/sync_info_dto.dart';
 export 'dto/sync_mutation_dto.dart';
 export 'dto/sync_mutation_result.dart';

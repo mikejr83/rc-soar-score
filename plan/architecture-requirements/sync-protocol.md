@@ -30,7 +30,7 @@ The service publishes the supported range of each in the response to `GET /sync/
 | `schema_version` above the maximum   | `409`, reason `unsupported_protocol_version` | Stop syncing, tell the director to update later |
 | Both within the range                | Request is processed                         | None                                            |
 
-`GET /sync/info` also lists `capabilities`, the optional operations the service implements (today `promote_score`). A client sends an operation only when the service lists it; a service that lacks it never receives it (see [Promote score operation](#promote-score-operation)). Adding a capability does not change `protocol_version`.
+`GET /sync/info` also lists `capabilities`, the optional operations the service implements (today `promote_score`, `discard_score` and `first_upload`). A client sends an operation only when the service lists it; a service that lacks it never receives it (see [Promote score operation](#promote-score-operation)). Adding a capability does not change `protocol_version`.
 
 Adding an optional field does not change `protocol_version`. Removing or changing the meaning of a field does. The service supports the current version and at least the one before it.
 
@@ -44,6 +44,7 @@ Adding an optional field does not change `protocol_version`. Removing or changin
 | `POST /installations/{id}/revoke`           | Revoke an installation                                                           |
 | `POST /contests/{contestId}/activations`    | Activate an installation as the contest's administration installation            |
 | `POST /sync/exchange`                       | Push unsent mutations and pull changes for one scope                             |
+| `POST /sync/first-upload`                   | Store a contest the service has never seen, all of it or nothing                 |
 | `GET /sync/system-data`                     | Pull-only system data stream                                                     |
 | `POST /sync/conflicts/{conflictId}/resolve` | Submit a director's decision for a conflict                                      |
 | `GET /contests/{contestId}/download`        | Complete contest download for initializing a replacement installation            |
@@ -162,9 +163,34 @@ Pulls are idempotent by nature. Re-requesting from the same `last_acknowledged_s
 6. Store any returned `changes` and advance the cursor as in step 4.
 7. For a conflict that needs action, wait for the director's choice and call the conflict-resolution route, then sync the scope again.
 
-A client that reconnects after being offline always starts with step 4. It never pushes before it has pulled.
+A client that reconnects after being offline always starts with step 4. It never pushes before it has pulled, with one exception: the [first upload of an imported contest](#first-upload-operation).
 
 A deactivated installation (no open `InstallationActivation` for the contest) can pull and export but its administrative mutations are rejected with `inactive_installation`.
+
+## First upload operation
+
+A contest restored from GliderScore arrives with its whole history: a contest of 244 flights is 1,331 mutations. An exchange decides each in its own transaction. `POST /sync/first-upload` stores all of them, the sync log and the `Initial` activation in one transaction, or nothing. The capability name is `first_upload`; a client uses exchanges with a service that does not list it.
+
+**Request.** `protocol_version`, `schema_version`, `installation_id`, `contest_id` and `mutations`: every pending mutation of the contest, in dependency order, in the shape of an exchange. The limits are those of an exchange (16 MiB, 10,000 mutations). A larger contest goes up in exchanges.
+
+**Answer.** `results` holds the accepted mutations with their sequences, and `acknowledged_sequence` is the position the client's next pull starts from. The service recalculates the results after the commit and accepts no submission automatically, as after any first upload.
+
+**Decision on the service** (`FirstUpload` in `soar_score_core`):
+
+- The mutations pass the same `MutationProcessor` as an exchange's, against a buffer in memory that is written at the end in multi-row statements. No rule exists twice. The lock and completed rules do not apply, because the mutations are the contest's history.
+- The first mutation that is not accepted, one without director authority, or a reference to a row the service does not have refuses the upload with 422 `first_upload_refused`. The message names the entity type, id and reason. Nothing is stored and nothing remembers the refusal.
+- A repeat by the installation that uploaded the contest answers with the first sequences and stores nothing. It leaves out mutations that the stored upload did not carry: they are still unsent.
+- 409 `first_upload_not_applicable` says the changes belong in an exchange: the contest is stored but not by such an upload, its creation is missing, or the history holds a deletion of the contest or a `promote_score` or `discard_score` intent.
+- A contest of another account is refused as in an exchange (403).
+
+**Client behavior** (`SyncEngine`, `DriftSyncStore`):
+
+- Only an imported contest uses it, and only while its creation is pending, none of its mutations is decided and nothing of it was pulled.
+- It syncs the director's scope first, in the same run, and stops when that fails: the contest refers to participants, models and roles by id.
+- It then marks the upload as started and reads the pending mutations, in one local transaction. The mark is the contest's row in `local_sync_positions`, at position 0. A contest over the limits is not marked, because it goes up in exchanges. The upload runs before the first pull, so a retry after a lost answer does not download the contest.
+- On success, one local transaction marks exactly the listed mutations accepted and moves the cursor. The usual pull and push follow and send what changed since.
+- Without an answer, or after 401 or 5xx, the mark and the mutations stay and the next sync sends the upload again. While the mark stands the contest counts as synced, so an import does not replace it.
+- After `first_upload_refused` the mark is taken back, every mutation stays pending and the sync page reports the problem. The same mutations are sent again only when the director asks for a sync or the app restarts.
 
 ## Promote score operation
 
@@ -292,6 +318,8 @@ One list, shared by server and client, defined in `soar_score_core`:
 | `schema_too_old` | Version error | Client schema below the minimum |
 | `reclaim_requires_sync` | Activation error | `Reclaim` attempted before pulling and reconciling |
 | `contest_exists` | Import error | A contest with that identifier already exists |
+| `first_upload_refused` | First upload error | A mutation is not acceptable; nothing of the contest was stored |
+| `first_upload_not_applicable` | First upload error | Not the first upload of a new contest; the client sends an exchange |
 
 `Rejected` means the mutation is invalid and stays in the outbox with its reason until the director retries or discards it. `Conflict` means a decision is needed (or a silent record was stored). `Skipped` is retried automatically.
 

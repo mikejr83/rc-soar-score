@@ -24,6 +24,20 @@ abstract interface class SyncAcceptorStore {
   /// transaction commits.
   Future<T> transaction<T>(Future<T> Function(SyncAcceptorTransaction tx) body);
 
+  /// Runs [body] on a transaction that keeps its reads and writes in memory
+  /// and stores everything [body] wrote at the end, in few statements.
+  ///
+  /// Only for the first upload of a contest that is not stored: rows and log
+  /// records of a contest are taken to exist in memory alone. [rows] names
+  /// the rows [body] may ask for, by entity type; they are read up front.
+  /// Call it inside [transaction], with the contest's gate and log locked.
+  /// Nothing is stored when [body] or a write throws, and a broken unique or
+  /// foreign-key rule surfaces as a `SyncConstraintError` only at the end.
+  Future<T> bufferedTransaction<T>(
+    Map<String, Set<Id>> rows,
+    Future<T> Function(SyncAcceptorTransaction tx) body,
+  );
+
   /// Reads the contest [contestId] as an archive: its current state, and its
   /// history as well when [full].
   ///

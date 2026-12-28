@@ -17,6 +17,12 @@ class _GatedStore implements core.SyncAcceptorStore {
   Future<void> Function(core.SyncAcceptorTransaction tx)? onGate;
 
   @override
+  Future<T> bufferedTransaction<T>(
+    Map<String, Set<core.Id>> rows,
+    Future<T> Function(core.SyncAcceptorTransaction tx) body,
+  ) => inner.bufferedTransaction(rows, body);
+
+  @override
   Future<T> transaction<T>(
     Future<T> Function(core.SyncAcceptorTransaction tx) body,
   ) => inner.transaction((tx) => body(_GatedTransaction(tx, this)));

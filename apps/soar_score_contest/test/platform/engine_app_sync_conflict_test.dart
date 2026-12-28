@@ -19,6 +19,9 @@ final _conflict = OpenConflict(
 /// Only what a conflict decision and the sync after it touch.
 class _Store implements core.SyncStore {
   @override
+  Future<core.Id?> firstUploadOwner(core.Id contestId) async => null;
+
+  @override
   Future<List<core.MutationRecord>> pendingMutations(
     core.SyncScopeKey scope,
   ) async => const [];

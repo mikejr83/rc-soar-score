@@ -65,6 +65,8 @@ import '../dto/save_configuration_request.dart';
 import '../dto/set_visibility_request.dart';
 import '../dto/sync_exchange_request.dart';
 import '../dto/sync_exchange_response.dart';
+import '../dto/sync_first_upload_request.dart';
+import '../dto/sync_first_upload_response.dart';
 import '../dto/sync_info_dto.dart';
 import '../dto/sync_mutation_result.dart';
 import '../dto/sync_revision_dto.dart';
@@ -2141,6 +2143,25 @@ class ApiClient {
       response,
       uri,
       SyncExchangeResponse.fromJson,
+    );
+  }
+
+  /// `POST /api/v1/sync/first-upload` — stores a contest the service has
+  /// never seen, in one transaction. A repeat answers as the first did.
+  ///
+  /// Only for a service that lists `first_upload`. Throws [SyncRefusedError]
+  /// with `first_upload_refused` when nothing was stored because a change is
+  /// not acceptable, and with `first_upload_not_applicable` when the changes
+  /// belong in an [exchange].
+  Future<SyncFirstUploadResponse> firstUpload(
+    SyncFirstUploadRequest request,
+  ) async {
+    final uri = _resolve('/api/v1/sync/first-upload');
+    final response = await _sendSync('POST', uri, body: request.toJson());
+    return _decode<SyncFirstUploadResponse>(
+      response,
+      uri,
+      SyncFirstUploadResponse.fromJson,
     );
   }
 

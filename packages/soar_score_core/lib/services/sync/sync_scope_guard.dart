@@ -82,6 +82,28 @@ abstract final class SyncScopeGuard {
     'ContestModelLink': {'model_catalog_id': 'ModelCatalog'},
   };
 
+  /// The rows [entity] refers to, each as its JSON key, the type of the row
+  /// and its id. A key that is absent, null or not an id is left out.
+  static Iterable<(String key, String type, Id id)> references(
+    String entityType,
+    Map<String, Object?> entity,
+  ) sync* {
+    for (final MapEntry(:key, value: type) in {
+      ...?_references[entityType],
+      ...?_directorReferences[entityType],
+    }.entries) {
+      final raw = entity[key];
+      if (raw is! String) continue;
+      final Id id;
+      try {
+        id = Id.parse(raw);
+      } on ArgumentError {
+        continue;
+      }
+      yield (key, type, id);
+    }
+  }
+
   static String scopeId(ExchangeContext ctx) =>
       ctx.scope.contestIdOrNull?.value ?? ctx.scope.ownerAccountIdOrNull!.value;
 

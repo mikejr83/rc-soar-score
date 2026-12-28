@@ -76,6 +76,14 @@ class AccountBoundSyncGateway implements SyncGateway {
   }
 
   @override
+  Future<SyncFirstUploadResponse> firstUpload(SyncFirstUploadRequest request) =>
+      _forScope(
+        'first upload',
+        core.ContestScopeKey(request.contestId),
+        () => _inner.firstUpload(request),
+      );
+
+  @override
   Future<SystemDataResponse> systemData({
     required int afterSequence,
     String? pageToken,
@@ -137,6 +145,14 @@ class InspectionGuardedSyncGateway implements SyncGateway {
           : core.DirectorScopeKey(scope.ownerAccountId!),
     );
     return _inner.exchange(request);
+  }
+
+  @override
+  Future<SyncFirstUploadResponse> firstUpload(
+    SyncFirstUploadRequest request,
+  ) async {
+    await _check('first upload', core.ContestScopeKey(request.contestId));
+    return _inner.firstUpload(request);
   }
 
   @override

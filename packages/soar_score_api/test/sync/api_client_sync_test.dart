@@ -372,4 +372,54 @@ void main() {
       );
     });
   });
+
+  group('firstUpload', () {
+    final request = SyncFirstUploadRequest(
+      protocolVersion: 1,
+      schemaVersion: 2,
+      installationId: installationId,
+      contestId: Id.parse('019c0000-0000-7000-8000-00000000c001'),
+      mutations: const [],
+    );
+
+    test('POSTs the contest and reads the sequences', () async {
+      final client = clientFor(
+        (_) => body({
+          'protocol_version': 1,
+          'results': [
+            {'client_mutation_id': 'm-1', 'outcome': 'Accepted', 'sequence': 1},
+          ],
+          'acknowledged_sequence': 1,
+        }),
+      );
+
+      final response = await client.firstUpload(request);
+
+      expect(seen.method, 'POST');
+      expect(seen.url.path, '/api/v1/sync/first-upload');
+      final sent = SyncFirstUploadRequest.fromJson(
+        jsonDecode(seen.body) as Map<String, dynamic>,
+      );
+      expect(sent.contestId, request.contestId);
+      expect(sent.schemaVersion, 2);
+      expect(response.results.single.sequence, 1);
+      expect(response.acknowledgedSequence, 1);
+    });
+
+    for (final (reason, status) in [
+      (SyncReasonCode.firstUploadRefused, 422),
+      (SyncReasonCode.firstUploadNotApplicable, 409),
+    ]) {
+      test('${reason.code} is a refusal', () async {
+        final client = clientFor((_) => refusal(reason.code, status));
+
+        await expectLater(
+          client.firstUpload(request),
+          throwsA(
+            isA<SyncRefusedError>().having((e) => e.reason, 'reason', reason),
+          ),
+        );
+      });
+    }
+  });
 }

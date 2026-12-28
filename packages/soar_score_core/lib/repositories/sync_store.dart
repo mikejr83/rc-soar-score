@@ -72,6 +72,43 @@ abstract interface class SyncStore {
     DateTime? syncedAt,
   });
 
+  /// The account that owns the contest [contestId] when the contest can go up
+  /// in one first upload, else null.
+  ///
+  /// It can when it was imported from another program, its creation is still
+  /// pending, the service has decided none of its mutations, nothing of it was
+  /// pulled, and no `promote_score` or `discard_score` intent waits.
+  Future<Id?> firstUploadOwner(Id contestId);
+
+  /// Starts the first upload of [contestId]: marks that it may have reached
+  /// the service and returns the pending mutations to send, oldest first, both
+  /// in one transaction. Returns null, writing nothing, when the contest no
+  /// longer qualifies (see [firstUploadOwner]) or [fits] refuses the
+  /// mutations, which it is asked before anything is marked. A mark an earlier
+  /// upload left stays either way.
+  ///
+  /// While the mark stands, the contest counts as synced: an import does not
+  /// replace it.
+  Future<List<MutationRecord>?> beginFirstUpload(
+    Id contestId, {
+    required bool Function(List<MutationRecord> pending) fits,
+  });
+
+  /// Records that the service stored the first upload of [contestId], in one
+  /// transaction: exactly the mutations in [accepted] (their ids with their
+  /// sequences) become `Accepted`, and the cursor moves to
+  /// [acknowledgedSequence]. Mutations made since stay pending.
+  Future<void> completeFirstUpload(
+    Id contestId, {
+    required Map<Id, int> accepted,
+    required int acknowledgedSequence,
+    required DateTime at,
+  });
+
+  /// Takes back the mark of [beginFirstUpload] after the service answered that
+  /// it stored nothing. The mutations stay pending.
+  Future<void> abandonFirstUpload(Id contestId);
+
   /// Conflicts in [scope] that the director has to decide.
   Future<List<ConflictRecord>> conflictsNeedingAction(SyncScopeKey scope);
 

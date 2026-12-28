@@ -273,6 +273,18 @@ class ContestImportRepository extends DriftRepository
           variables: contestVar,
         )
         .getSingle();
+    // A position without a decided mutation is a first upload whose answer
+    // never came: the service may hold the contest (see
+    // SyncStore.beginFirstUpload). Only a native installation has positions.
+    final uploading =
+        db.profileTables.any(
+          (t) => t.actualTableName == db.localSyncPositions.actualTableName,
+        ) &&
+        await (db.select(db.localSyncPositions)
+                  ..where((p) => p.scopeKind.equals('Contest'))
+                  ..where((p) => p.scopeId.equals(contestId.value)))
+                .getSingleOrNull() !=
+            null;
     return core.RestoreTarget(
       kind: kind,
       contestId: contestId,
@@ -283,7 +295,7 @@ class ContestImportRepository extends DriftRepository
       storedHash: scoresStamp?.sourceValues?['content_hash'] as String?,
       storedCompleted: scoresStamp?.sourceValues?['completed'] as bool?,
       published: published > 0,
-      synced: (synced.read<int>('c')) > 0,
+      synced: uploading || synced.read<int>('c') > 0,
       changes: await _changesSince(contestId),
     );
   }
