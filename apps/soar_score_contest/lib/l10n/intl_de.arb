@@ -8180,6 +8180,14 @@
     "description": "Snackbar after a successful publish."
   },
   "publicationPublishedDone": "Ergebnisse veröffentlicht.",
+  "publicationPublishedListingUnconfirmed": "Ergebnisse veröffentlicht, aber die öffentliche Listung konnte nicht bestätigt werden. Prüfen Sie die Sichtbarkeit und verwenden Sie „Öffentlich machen“, falls sie noch „Nicht gelistet“ ist.",
+  "@publicationPublishedListingUnconfirmed": {
+    "description": "Snackbar when publishing worked but the request to make the publication Public got no success answer; it may or may not have taken effect. Make public is the button's label, Unlisted the visibility name."
+  },
+  "publicationPublishedPublicDone": "Ergebnisse veröffentlicht und öffentlich gelistet.",
+  "@publicationPublishedPublicDone": {
+    "description": "Snackbar after publishing and making the publication Public."
+  },
   "publicationScopePublished": "Zuletzt veröffentlicht {time}.",
   "@publicationScopePublished": {
     "description": "Publication card: when the results were last published.",
@@ -8192,7 +8200,7 @@
   "@publicationScopeUnpublished": {
     "description": "What publishing does, shown on the publication card before the first publish."
   },
-  "publicationScopeUnpublished": "Beim Veröffentlichen wird eine Kopie der Ergebnisse auf der öffentlichen Website abgelegt. Es beginnt als Nicht gelistet: Nur Personen mit dem Link können es sehen.",
+  "publicationScopeUnpublished": "Beim Veröffentlichen wird eine Kopie der Ergebnisse auf der öffentlichen Website abgelegt. Sie entscheiden, ob sie öffentlich gelistet oder nur per Link geteilt wird.",
   "publicationSignInReason": "Melden Sie sich an, um zu veröffentlichen. Die Veröffentlichung erfolgt über den gehosteten Server.",
   "@publicationSignInReason": {
     "description": "Reason publishing is disabled while nobody is signed in."
@@ -8267,6 +8275,14 @@
   "publishDialogConfirm": "Veröffentlichen",
   "@publishDialogConfirm": {
     "description": "Confirm button of the publish dialog."
+  },
+  "publishDialogListPublicly": "Auf der öffentlichen Website listen",
+  "@publishDialogListPublicly": {
+    "description": "Publish dialog: checkbox that also makes the publication Public."
+  },
+  "publishDialogListPubliclyHint": "Jeder kann die Ergebnisse finden.",
+  "@publishDialogListPubliclyHint": {
+    "description": "Publish dialog: what the list publicly checkbox does."
   },
   "@publishDialogRevision": {
     "description": "Publish dialog: the contest revision that will be published.",

@@ -6222,13 +6222,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get publicationPublishedDone => 'Ergebnisse veröffentlicht.';
 
   @override
+  String get publicationPublishedListingUnconfirmed =>
+      'Ergebnisse veröffentlicht, aber die öffentliche Listung konnte nicht bestätigt werden. Prüfen Sie die Sichtbarkeit und verwenden Sie „Öffentlich machen“, falls sie noch „Nicht gelistet“ ist.';
+
+  @override
+  String get publicationPublishedPublicDone =>
+      'Ergebnisse veröffentlicht und öffentlich gelistet.';
+
+  @override
   String publicationScopePublished(String time) {
     return 'Zuletzt veröffentlicht $time.';
   }
 
   @override
   String get publicationScopeUnpublished =>
-      'Beim Veröffentlichen wird eine Kopie der Ergebnisse auf der öffentlichen Website abgelegt. Es beginnt als Nicht gelistet: Nur Personen mit dem Link können es sehen.';
+      'Beim Veröffentlichen wird eine Kopie der Ergebnisse auf der öffentlichen Website abgelegt. Sie entscheiden, ob sie öffentlich gelistet oder nur per Link geteilt wird.';
 
   @override
   String get publicationSignInReason =>
@@ -6284,6 +6292,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get publishDialogConfirm => 'Veröffentlichen';
+
+  @override
+  String get publishDialogListPublicly => 'Auf der öffentlichen Website listen';
+
+  @override
+  String get publishDialogListPubliclyHint =>
+      'Jeder kann die Ergebnisse finden.';
 
   @override
   String publishDialogRevision(String revision) {

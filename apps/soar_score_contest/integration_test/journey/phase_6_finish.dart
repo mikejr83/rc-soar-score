@@ -125,7 +125,8 @@ Future<void> runFinishPhase(Journey journey, JourneyContext data) async {
       await tapVisible(tester, _key('publication-publish'));
       await pumpUntilFound(tester, _key('publish-dialog'));
       await tester.tap(_key('publish-dialog-confirm'));
-      await pumpUntilFound(tester, _key('publication-visibility'));
+      // The dialog lists publicly by default, so one confirmation does both.
+      await pumpUntilFound(tester, _key('publication-request-delisting'));
 
       final director = await http.get(
         Uri.parse('$_apiBase/api/v1/contests/$contestId/publication'),
@@ -133,10 +134,10 @@ Future<void> runFinishPhase(Journey journey, JourneyContext data) async {
       expect(director.statusCode, 200);
       final publication = jsonDecode(director.body) as Map<String, dynamic>;
       final id = publication['publication_id'] as String;
-      final unlisted = await _publicCopy(id);
-      expect(unlisted.statusCode, 200);
-      final copy = jsonDecode(unlisted.body) as Map<String, dynamic>;
-      expect(copy['visibility'], 'Unlisted');
+      final first = await _publicCopy(id);
+      expect(first.statusCode, 200);
+      final copy = jsonDecode(first.body) as Map<String, dynamic>;
+      expect(copy['visibility'], 'Public');
       expect(copy['projection_revision'], 1);
       expect(
         (copy['contest'] as Map<String, dynamic>)['name'],
@@ -144,6 +145,14 @@ Future<void> runFinishPhase(Journey journey, JourneyContext data) async {
       );
       expect(copy['participants'], isNotEmpty);
       expect(copy['scores'], isNotEmpty);
+
+      await tapVisible(tester, _key('publication-visibility'));
+      await pumpUntilGone(tester, _key('publication-request-delisting'));
+      final unlisted = await _publicCopy(id);
+      expect(
+        (jsonDecode(unlisted.body) as Map<String, dynamic>)['visibility'],
+        'Unlisted',
+      );
 
       await tapVisible(tester, _key('publication-visibility'));
       await pumpUntilFound(tester, _key('public-dialog'));

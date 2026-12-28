@@ -6140,13 +6140,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publicationPublishedDone => 'Results published.';
 
   @override
+  String get publicationPublishedListingUnconfirmed =>
+      'Results published, but the app couldn\'t confirm the public listing. Check the visibility, and use Make public if it is still Unlisted.';
+
+  @override
+  String get publicationPublishedPublicDone =>
+      'Results published and listed publicly.';
+
+  @override
   String publicationScopePublished(String time) {
     return 'Last published $time.';
   }
 
   @override
   String get publicationScopeUnpublished =>
-      'Publishing puts a copy of the results on the public site. It starts Unlisted: only people with the link can see it.';
+      'Publishing puts a copy of the results on the public site. You choose whether to list it publicly or share it only by link.';
 
   @override
   String get publicationSignInReason =>
@@ -6202,6 +6210,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get publishDialogConfirm => 'Publish';
+
+  @override
+  String get publishDialogListPublicly => 'List publicly on the public site';
+
+  @override
+  String get publishDialogListPubliclyHint => 'Anyone can find the results.';
 
   @override
   String publishDialogRevision(String revision) {

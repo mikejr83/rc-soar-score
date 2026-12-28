@@ -8934,6 +8934,18 @@ abstract class AppLocalizations {
   /// **'Results published.'**
   String get publicationPublishedDone;
 
+  /// Snackbar when publishing worked but the request to make the publication Public got no success answer; it may or may not have taken effect. Make public is the button's label, Unlisted the visibility name.
+  ///
+  /// In en, this message translates to:
+  /// **'Results published, but the app couldn\'t confirm the public listing. Check the visibility, and use Make public if it is still Unlisted.'**
+  String get publicationPublishedListingUnconfirmed;
+
+  /// Snackbar after publishing and making the publication Public.
+  ///
+  /// In en, this message translates to:
+  /// **'Results published and listed publicly.'**
+  String get publicationPublishedPublicDone;
+
   /// Publication card: when the results were last published.
   ///
   /// In en, this message translates to:
@@ -8943,7 +8955,7 @@ abstract class AppLocalizations {
   /// What publishing does, shown on the publication card before the first publish.
   ///
   /// In en, this message translates to:
-  /// **'Publishing puts a copy of the results on the public site. It starts Unlisted: only people with the link can see it.'**
+  /// **'Publishing puts a copy of the results on the public site. You choose whether to list it publicly or share it only by link.'**
   String get publicationScopeUnpublished;
 
   /// Reason publishing is disabled while nobody is signed in.
@@ -9035,6 +9047,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Publish'**
   String get publishDialogConfirm;
+
+  /// Publish dialog: checkbox that also makes the publication Public.
+  ///
+  /// In en, this message translates to:
+  /// **'List publicly on the public site'**
+  String get publishDialogListPublicly;
+
+  /// Publish dialog: what the list publicly checkbox does.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone can find the results.'**
+  String get publishDialogListPubliclyHint;
 
   /// Publish dialog: the contest revision that will be published.
   ///

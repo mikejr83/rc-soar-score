@@ -6218,13 +6218,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get publicationPublishedDone => 'Résultats publiés.';
 
   @override
+  String get publicationPublishedListingUnconfirmed =>
+      'Résultats publiés, mais impossible de confirmer leur répertoriage public. Vérifiez la visibilité et utilisez « Rendre public » si elle est toujours Non répertorié.';
+
+  @override
+  String get publicationPublishedPublicDone =>
+      'Résultats publiés et répertoriés publiquement.';
+
+  @override
   String publicationScopePublished(String time) {
     return 'Dernière publication $time.';
   }
 
   @override
   String get publicationScopeUnpublished =>
-      'La publication place une copie des résultats sur le site public. Elle commence en mode Non répertorié : seules les personnes disposant du lien peuvent la voir.';
+      'La publication place une copie des résultats sur le site public. Vous choisissez de la répertorier publiquement ou de la partager uniquement par lien.';
 
   @override
   String get publicationSignInReason =>
@@ -6280,6 +6288,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get publishDialogConfirm => 'Publier';
+
+  @override
+  String get publishDialogListPublicly => 'Répertorier sur le site public';
+
+  @override
+  String get publishDialogListPubliclyHint =>
+      'Tout le monde peut trouver les résultats.';
 
   @override
   String publishDialogRevision(String revision) {

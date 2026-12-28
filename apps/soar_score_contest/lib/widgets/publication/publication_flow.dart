@@ -17,8 +17,13 @@ abstract final class PublicationFlow {
 
   /// Confirms and publishes [contest]; true when it was published.
   ///
-  /// The visibility shown in the dialog is the current one, or Unlisted for a
-  /// first publish.
+  /// The dialog also offers to list the publication publicly, checked for a
+  /// first publish and unchecked for an Unlisted publication, so an update
+  /// never relists by itself. It is not offered for a Public publication or
+  /// while a delisting request is pending. When publishing works but listing
+  /// reports a failure, the message only says it is unconfirmed (the change
+  /// may have been saved and its answer lost) and the result is still true,
+  /// so the caller reads the publication again.
   static Future<bool> publish(
     BuildContext context, {
     required Contest contest,
@@ -35,22 +40,42 @@ abstract final class PublicationFlow {
       );
       return false;
     }
-    final confirmed = await confirmPublish(
+    final offerPublic =
+        publication.visibility != PublicationVisibility.public &&
+        !publication.delistPending;
+    final choice = await confirmPublish(
       context,
       contest: contest,
       visibility: publication.visibility ?? PublicationVisibility.unlisted,
       policyText: policyText,
+      listPublicly: offerPublic ? !publication.isPublished : null,
     );
-    if (!confirmed) {
+    if (choice == null) {
       return false;
     }
-    final outcome = await PublicationActions(client, signedIn: signedIn)
-        .publish(
-          contest,
-          projectionRevision: publication.projection?.projectionRevision ?? 0,
-        );
-    _report(messenger, l10n, outcome, l10n.publicationPublishedDone);
-    return outcome.succeeded;
+    final actions = PublicationActions(client, signedIn: signedIn);
+    final outcome = await actions.publish(
+      contest,
+      projectionRevision: publication.projection?.projectionRevision ?? 0,
+    );
+    if (!outcome.succeeded || !choice.listPublicly) {
+      _report(messenger, l10n, outcome, l10n.publicationPublishedDone);
+      return outcome.succeeded;
+    }
+    final listed = await actions.setVisibility(
+      contest.id,
+      PublicationVisibility.public,
+    );
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          listed.succeeded
+              ? l10n.publicationPublishedPublicDone
+              : l10n.publicationPublishedListingUnconfirmed,
+        ),
+      ),
+    );
+    return true;
   }
 
   /// Switches the publication of [contestId] to [target]; asks first when it
