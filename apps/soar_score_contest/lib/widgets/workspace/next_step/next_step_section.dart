@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:logging/logging.dart';
 import 'package:soar_score_core/soar_score_core.dart';
@@ -10,6 +12,7 @@ import '../../../services/workspace/next_step/next_step_action.dart';
 import '../../../services/workspace/next_step/next_step_kind.dart';
 import '../../../services/workspace/next_step/next_step_resolver.dart';
 import '../../../services/workspace/next_step/next_step_target.dart';
+import '../invitations/workspace_invitations.dart';
 import '../workspace_scope.dart';
 import '../controls/contest_transition_runner.dart';
 import 'next_step_card.dart';
@@ -26,7 +29,11 @@ class NextStepSection extends StatefulWidget {
     required this.contest,
     required this.dismissals,
     required this.clock,
+    required this.invitations,
   });
+
+  /// Suggests sending invitations once participant scoring is open.
+  final WorkspaceInvitations invitations;
 
   final Contest contest;
 
@@ -78,13 +85,28 @@ class _NextStepSectionState extends State<NextStepSection> {
     _logger.finer(
       () => 'facts.nextStepFactsUnavailable: ${facts.nextStepFactsUnavailable}',
     );
-    return NextStepCard(
-      step: step,
-      busy: busy,
-      factsUnavailable: facts.nextStepFactsUnavailable,
-      onRetryFacts: scope.reloadFacts,
-      onPressed: (action) =>
-          _onPressed(scope, facts.latestScore?.setAt, action),
+    final invitations = widget.invitations;
+    return ListenableBuilder(
+      listenable: invitations,
+      builder: (context, _) {
+        // Read here so a send or a lost connection updates the card.
+        final suggest =
+            step.kind == NextStepKind.enterScores &&
+            invitations.suggestsSending(context);
+        return NextStepCard(
+          step: step,
+          busy: busy,
+          factsUnavailable: facts.nextStepFactsUnavailable,
+          onRetryFacts: scope.reloadFacts,
+          onPressed: (action) =>
+              _onPressed(scope, facts.latestScore?.setAt, action),
+          suggestInvitations: suggest,
+          onSendInvitations:
+              invitations.busy || (invitations.session?.sending ?? true)
+              ? null
+              : () => unawaited(invitations.send(context, missingOnly: true)),
+        );
+      },
     );
   }
 

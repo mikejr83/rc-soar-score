@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -23,17 +25,28 @@ class _Source implements PilotInvitationSource {
 
   bool synchronized = true;
 
+  /// While set, reads wait for it.
+  Completer<void>? hold;
+
   final bool failSend;
   final bool failReadAfterSend;
   final sent = <List<Id>>[];
   final links = <String, String>{};
 
+  /// Who has been emailed, by participation id.
+  final emailed = <String>{};
+
   @override
   Future<PilotInvitations> read(ApiClient client, Id contestId) async {
+    await hold?.future;
     if (failReadAfterSend && sent.isNotEmpty) {
       return const PilotInvitations(loadFailed: true);
     }
-    return PilotInvitations(links: Map.of(links), synchronized: synchronized);
+    return PilotInvitations(
+      links: Map.of(links),
+      emailStatus: {for (final id in emailed) id: 'accepted'},
+      synchronized: synchronized,
+    );
   }
 
   @override
@@ -352,5 +365,240 @@ void main() {
       find.text('You’re offline, so invitations can’t be sent now.'),
       findsWidgets,
     );
+  });
+
+  group('once participant scoring is open', () {
+    const optional = ValueKey('next-step-invitations');
+
+    MatrixServer openServer({
+      ScoringAccess access = ScoringAccess.open,
+      AdminLock lock = AdminLock.unlocked,
+    }) => MatrixServer(
+      contest: matrixContest(
+        state: LifecycleState.ready,
+        scoringAccess: access,
+        lock: lock,
+      ),
+      configuration: matrixConfiguration(),
+      matrix: drawnMatrix(),
+    );
+
+    testWidgets('the next step offers to send, and stops once sent', (
+      tester,
+    ) async {
+      final source = _Source();
+      PilotInvitationSources.current = source;
+      await _pump(tester, openServer());
+
+      expect(
+        find.textContaining('Sending invitations is optional.'),
+        findsOneWidget,
+      );
+      expect(tester.widget(find.byKey(optional)), isA<OutlinedButton>());
+
+      await tester.tap(find.byKey(optional));
+      await tester.pumpAndSettle();
+      expect(source.sent, isEmpty, reason: 'the director confirms first');
+      await tester.tap(find.byKey(const ValueKey('cards-send-confirm')));
+      await tester.pumpAndSettle();
+
+      expect(source.sent.single, hasLength(4));
+      expect(find.byKey(optional), findsNothing);
+      expect(
+        find.textContaining('Sending invitations is optional.'),
+        findsNothing,
+      );
+      // The invitations card reads the same state.
+      expect(
+        find.textContaining('All 4 pilots have a QR code'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('sending from the invitations card removes the offer', (
+      tester,
+    ) async {
+      PilotInvitationSources.current = _Source();
+      await _pump(tester, openServer());
+      expect(find.byKey(optional), findsOneWidget);
+
+      await sendAll(tester);
+
+      expect(find.byKey(optional), findsNothing);
+    });
+
+    for (final (name, server, synchronized) in [
+      (
+        'before scoring is open',
+        openServer(access: ScoringAccess.closed),
+        true,
+      ),
+      ('while locked', openServer(lock: AdminLock.locked), true),
+      ('before the contest has synchronized', openServer(), false),
+    ]) {
+      testWidgets('nothing is offered $name', (tester) async {
+        PilotInvitationSources.current = _Source()..synchronized = synchronized;
+        await _pump(tester, server);
+
+        expect(find.byKey(const ValueKey('next-step-card')), findsOneWidget);
+        expect(find.byKey(optional), findsNothing);
+      });
+    }
+
+    // Opens the next step's dialog, then lets a sync reload the invitations.
+    Future<void> syncWhileConfirming(
+      WidgetTester tester,
+      _Source source, {
+      void Function()? change,
+    }) async {
+      PilotInvitationSources.current = source;
+      final sync = FakeAppSync();
+      await _pump(tester, openServer(), sync: sync);
+      await tester.tap(find.byKey(optional));
+      await tester.pumpAndSettle();
+      change?.call();
+      sync.state = AppSyncState(
+        scopes: {ContestScopeKey(contestId): SyncScopeSummary(dataRevision: 1)},
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('cards-send-confirm')));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a sync during the confirmation still sends once', (
+      tester,
+    ) async {
+      final source = _Source();
+      await syncWhileConfirming(tester, source);
+
+      expect(tester.takeException(), isNull);
+      expect(source.sent.single, hasLength(4));
+      expect(find.byKey(optional), findsNothing);
+      expect(
+        find.textContaining('All 4 pilots have a QR code'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('nothing is sent if a sync brought everyone a link', (
+      tester,
+    ) async {
+      final source = _Source();
+      await syncWhileConfirming(
+        tester,
+        source,
+        change: () {
+          for (final p in matrixParticipations()) {
+            source.links[p.id.value] = 'https://x.test/${p.id.value}';
+          }
+        },
+      );
+
+      expect(source.sent, isEmpty);
+      expect(find.byKey(optional), findsNothing);
+    });
+
+    testWidgets('confirming waits for a reload still running', (tester) async {
+      final source = _Source();
+      PilotInvitationSources.current = source;
+      final sync = FakeAppSync();
+      await _pump(tester, openServer(), sync: sync);
+      await tester.tap(find.byKey(optional));
+      await tester.pumpAndSettle();
+      final hold = source.hold = Completer<void>();
+      sync.state = AppSyncState(
+        scopes: {ContestScopeKey(contestId): SyncScopeSummary(dataRevision: 1)},
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('cards-send-confirm')));
+      await tester.pumpAndSettle();
+
+      expect(source.sent, isEmpty);
+      expect(
+        tester.widget<OutlinedButton>(find.byKey(optional)).onPressed,
+        isNull,
+      );
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.byKey(const ValueKey('workspace-invitations-send')),
+            )
+            .onPressed,
+        isNull,
+      );
+
+      // The reload brings two pilots a link, so the director is asked again.
+      final ids = [for (final p in matrixParticipations()) p.id];
+      final covered = ids.take(2).toList();
+      for (final id in covered) {
+        source.links[id.value] = 'https://x.test/${id.value}';
+      }
+      source.hold = null;
+      hold.complete();
+      await tester.pumpAndSettle();
+      expect(source.sent, isEmpty);
+      await tester.tap(find.byKey(const ValueKey('cards-send-confirm')));
+      await tester.pumpAndSettle();
+
+      expect(source.sent.single, hasLength(2));
+      expect(source.sent.single.toSet().intersection(covered.toSet()), isEmpty);
+      expect(find.byKey(optional), findsNothing);
+      expect(
+        find.textContaining('All 4 pilots have a QR code'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a first send that became a resend is confirmed again', (
+      tester,
+    ) async {
+      final source = _Source();
+      PilotInvitationSources.current = source;
+      final sync = FakeAppSync();
+      await _pump(tester, openServer(), sync: sync);
+      const confirm = ValueKey('cards-send-confirm');
+      const resendNote = ValueKey('cards-send-again-note');
+      await tester.tap(
+        find.byKey(const ValueKey('workspace-invitations-send')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(resendNote), findsNothing);
+      final hold = source.hold = Completer<void>();
+      sync.state = AppSyncState(
+        scopes: {ContestScopeKey(contestId): SyncScopeSummary(dataRevision: 1)},
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(confirm));
+      await tester.pumpAndSettle();
+
+      // Everyone was emailed elsewhere: the same four, now a resend.
+      for (final p in matrixParticipations()) {
+        source.links[p.id.value] = 'https://x.test/${p.id.value}';
+        source.emailed.add(p.id.value);
+      }
+      source.hold = null;
+      hold.complete();
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(resendNote), findsOneWidget);
+      expect(source.sent, isEmpty);
+      await tester.tap(find.byKey(confirm));
+      await tester.pumpAndSettle();
+      expect(source.sent.single, hasLength(4));
+    });
+
+    testWidgets('losing the connection withdraws the offer', (tester) async {
+      PilotInvitationSources.current = _Source();
+      final connectivity = FakeAppConnectivity();
+      await _pump(tester, openServer(), connectivity: connectivity);
+      expect(find.byKey(optional), findsOneWidget);
+
+      connectivity
+        ..apiStatus = ConnectivityStatus.unavailable
+        ..notifyListeners();
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(optional), findsNothing);
+    });
   });
 }

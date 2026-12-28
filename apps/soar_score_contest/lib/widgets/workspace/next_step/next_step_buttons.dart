@@ -29,7 +29,11 @@ class NextStepButtons extends StatelessWidget {
     required this.step,
     required this.busy,
     required this.onPressed,
+    this.optional,
   });
+
+  /// A button for something the director may also do, after the step's own.
+  final Widget? optional;
 
   final NextStep step;
 
@@ -48,6 +52,7 @@ class NextStepButtons extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         _primary(primary),
+        ?optional,
         if (secondary != null) _secondary(secondary),
       ],
     );

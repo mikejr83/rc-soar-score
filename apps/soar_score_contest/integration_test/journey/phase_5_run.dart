@@ -119,6 +119,39 @@ Future<void> runRunPhase(Journey journey, JourneyContext data) async {
   );
 
   await journey.step(
+    'Workspace: once scoring is open the next step offers to send invitations',
+    () async {
+      // The stand-in goes in before the contest opens: the invitations are
+      // read when the workspace is built.
+      final original = PilotInvitationSources.current;
+      final stub = StubPilotInvitationSource();
+      PilotInvitationSources.current = stub;
+      try {
+        await inContest(() async {
+          await pumpUntilFound(tester, _key('control-openScoring'));
+          expect(_key('next-step-invitations'), findsNothing);
+          await tapVisible(tester, _key('control-openScoring'));
+
+          await pumpUntilFound(tester, _key('next-step-invitations'));
+          await tapVisible(tester, _key('next-step-invitations'));
+          await pumpUntilFound(tester, _key('cards-send-dialog'));
+          await tapVisible(tester, _key('cards-send-confirm'));
+          await pumpUntilFound(tester, _key('invitations-result-dialog'));
+          await tapVisible(tester, _key('invitations-result-close'));
+          await pumpUntilGone(tester, _key('next-step-invitations'));
+          expect(stub.issuingSends, 1);
+
+          // Closed again for the steps that follow.
+          await tapVisible(tester, _key('control-closeScoring'));
+          await pumpUntilFound(tester, _key('control-openScoring'));
+        });
+      } finally {
+        PilotInvitationSources.current = original;
+      }
+    },
+  );
+
+  await journey.step(
     'Round 1: the first saved score moves the workspace on',
     () => inContest(() async {
       await pumpUntilFound(tester, _key('next-step-card'));

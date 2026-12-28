@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../services/workspace/next_step/next_step.dart';
 import '../../../services/workspace/next_step/next_step_action.dart';
+import '../../../services/workspace/next_step/next_step_copy.dart';
 import 'next_step_buttons.dart';
 import 'next_step_reason_line.dart';
 
@@ -19,7 +20,15 @@ class NextStepCard extends StatelessWidget {
     required this.onPressed,
     this.factsUnavailable = false,
     this.onRetryFacts,
+    this.suggestInvitations = false,
+    this.onSendInvitations,
   });
+
+  /// True to offer sending invitations as an optional extra button.
+  final bool suggestInvitations;
+
+  /// `null` while a send is running.
+  final VoidCallback? onSendInvitations;
 
   final NextStep step;
 
@@ -83,7 +92,9 @@ class NextStepCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              step.body,
+              suggestInvitations
+                  ? '${step.body} ${NextStepCopy.optionalInvitations}'
+                  : step.body,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
@@ -93,7 +104,19 @@ class NextStepCard extends StatelessWidget {
               NextStepReasonLine(reason: reason),
             ],
             const SizedBox(height: 16),
-            NextStepButtons(step: step, busy: busy, onPressed: onPressed),
+            NextStepButtons(
+              step: step,
+              busy: busy,
+              onPressed: onPressed,
+              optional: suggestInvitations
+                  ? OutlinedButton.icon(
+                      key: const ValueKey('next-step-invitations'),
+                      onPressed: onSendInvitations,
+                      icon: const Icon(Icons.campaign),
+                      label: Text(l10n.pilotCardsSendAction),
+                    )
+                  : null,
+            ),
             if (disabledNote != null) ...[
               const SizedBox(height: 12),
               Text(
