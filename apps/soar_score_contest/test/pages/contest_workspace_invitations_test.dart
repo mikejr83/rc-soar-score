@@ -33,13 +33,20 @@ class _Source implements PilotInvitationSource {
   final sent = <List<Id>>[];
   final links = <String, String>{};
 
+  /// Who has been emailed, by participation id.
+  final emailed = <String>{};
+
   @override
   Future<PilotInvitations> read(ApiClient client, Id contestId) async {
     await hold?.future;
     if (failReadAfterSend && sent.isNotEmpty) {
       return const PilotInvitations(loadFailed: true);
     }
-    return PilotInvitations(links: Map.of(links), synchronized: synchronized);
+    return PilotInvitations(
+      links: Map.of(links),
+      emailStatus: {for (final id in emailed) id: 'accepted'},
+      synchronized: synchronized,
+    );
   }
 
   @override
@@ -540,6 +547,44 @@ void main() {
         find.textContaining('All 4 pilots have a QR code'),
         findsOneWidget,
       );
+    });
+
+    testWidgets('a first send that became a resend is confirmed again', (
+      tester,
+    ) async {
+      final source = _Source();
+      PilotInvitationSources.current = source;
+      final sync = FakeAppSync();
+      await _pump(tester, openServer(), sync: sync);
+      const confirm = ValueKey('cards-send-confirm');
+      const resendNote = ValueKey('cards-send-again-note');
+      await tester.tap(
+        find.byKey(const ValueKey('workspace-invitations-send')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(resendNote), findsNothing);
+      final hold = source.hold = Completer<void>();
+      sync.state = AppSyncState(
+        scopes: {ContestScopeKey(contestId): SyncScopeSummary(dataRevision: 1)},
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(confirm));
+      await tester.pumpAndSettle();
+
+      // Everyone was emailed elsewhere: the same four, now a resend.
+      for (final p in matrixParticipations()) {
+        source.links[p.id.value] = 'https://x.test/${p.id.value}';
+        source.emailed.add(p.id.value);
+      }
+      source.hold = null;
+      hold.complete();
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(resendNote), findsOneWidget);
+      expect(source.sent, isEmpty);
+      await tester.tap(find.byKey(confirm));
+      await tester.pumpAndSettle();
+      expect(source.sent.single, hasLength(4));
     });
 
     testWidgets('losing the connection withdraws the offer', (tester) async {

@@ -249,8 +249,9 @@ typedef InvitationSendPlan = ({
 /// A page that can reload its invitations while the dialog is open passes
 /// [current], read after each confirmation and after any reload still running
 /// then. The send then goes through the
-/// session it names; if who it is for has changed, the director is asked
-/// again, and if there is nobody left nothing is sent.
+/// session it names; if who it is for, or who of them was already emailed, has
+/// changed, the director is asked again, and if there is nobody left nothing
+/// is sent.
 Future<bool> sendInvitationsGuarded(
   BuildContext context,
   PilotInvitationSession session,
@@ -262,16 +263,12 @@ Future<bool> sendInvitationsGuarded(
   while (true) {
     if (participations.isEmpty) return false;
     if (!_reachable(context)) return false;
-    final emailedBefore = [
-      for (final id in participations)
-        if (session.invitations.emailKindOf(id) == InvitationEmailKind.emailed)
-          id,
-    ].length;
+    final emailedBefore = _emailed(session, participations);
     if (!await confirmSendInvitations(
       context,
       participations,
       names: names,
-      emailedBefore: emailedBefore,
+      emailedBefore: emailedBefore.length,
     )) {
       return false;
     }
@@ -287,10 +284,14 @@ Future<bool> sendInvitationsGuarded(
       _say(context, unavailable);
       return false;
     }
-    final unchanged = setEquals(
-      {for (final id in participations) id.value},
-      {for (final id in plan.participations) id.value},
-    );
+    // The same people, and none of them emailed since: a first send that has
+    // become a resend needs its own confirmation.
+    final unchanged =
+        setEquals(
+          {for (final id in participations) id.value},
+          {for (final id in plan.participations) id.value},
+        ) &&
+        setEquals(emailedBefore, _emailed(plan.session, plan.participations));
     session = plan.session;
     participations = plan.participations;
     names = plan.names;
@@ -398,6 +399,14 @@ Future<bool> regenerateInvitationGuarded(
   });
   return outcome == RegenerateOutcome.replaced;
 }
+
+/// Which of [participations] have been emailed their link.
+Set<String> _emailed(PilotInvitationSession session, List<Id> participations) =>
+    {
+      for (final id in participations)
+        if (session.invitations.emailKindOf(id) == InvitationEmailKind.emailed)
+          id.value,
+    };
 
 /// True when the server can be reached; otherwise says why in a snack bar.
 bool _reachable(BuildContext context) {
