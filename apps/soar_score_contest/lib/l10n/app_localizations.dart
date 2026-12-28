@@ -8934,11 +8934,11 @@ abstract class AppLocalizations {
   /// **'Results published.'**
   String get publicationPublishedDone;
 
-  /// Snackbar when publishing worked but making the publication Public failed. Make public is the button's label.
+  /// Snackbar when publishing worked but the request to make the publication Public got no success answer; it may or may not have taken effect. Make public is the button's label, Unlisted the visibility name.
   ///
   /// In en, this message translates to:
-  /// **'Results published, but not made public. Use Make public to try again.'**
-  String get publicationPublishedNotPublic;
+  /// **'Results published, but the app couldn\'t confirm the public listing. Check the visibility, and use Make public if it is still Unlisted.'**
+  String get publicationPublishedListingUnconfirmed;
 
   /// Snackbar after publishing and making the publication Public.
   ///

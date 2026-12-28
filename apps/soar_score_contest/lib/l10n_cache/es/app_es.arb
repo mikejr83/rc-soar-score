@@ -1,8 +1,8 @@
 {
   "@@locale": "es",
-  "publicationPublishedNotPublic": "Resultados publicados, pero no se hicieron públicos. Usa «Hacer público» para intentarlo de nuevo.",
-  "@publicationPublishedNotPublic": {
-    "description": "Snackbar when publishing worked but making the publication Public failed. Make public is the button's label."
+  "publicationPublishedListingUnconfirmed": "Resultados publicados, pero no se pudo confirmar que estén listados públicamente. Comprueba la visibilidad y usa «Hacer público» si sigue como No listado.",
+  "@publicationPublishedListingUnconfirmed": {
+    "description": "Snackbar when publishing worked but the request to make the publication Public got no success answer; it may or may not have taken effect. Make public is the button's label, Unlisted the visibility name."
   },
   "publicationPublishedPublicDone": "Resultados publicados y listados públicamente.",
   "@publicationPublishedPublicDone": {

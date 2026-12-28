@@ -71,6 +71,9 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    final unconfirmed =
+        AppLocalizationsEn().publicationPublishedListingUnconfirmed;
+
     bool? checked(WidgetTester tester) =>
         tester.widget<CheckboxListTile>(_key('publish-dialog-public')).value;
 
@@ -141,15 +144,20 @@ void main() {
       await openDialog(tester);
       await confirm(tester);
       expect(server.publishes, hasLength(1));
-      expect(
-        find.text(
-          'Results published, but not made public. '
-          'Use Make public to try again.',
-        ),
-        findsOneWidget,
-      );
+      expect(find.text(unconfirmed), findsOneWidget);
       expect(_current(tester), contains('Published, Unlisted'));
       expect(find.text('Make public'), findsOneWidget);
+    });
+
+    testWidgets('does not claim Unlisted when the listing answer is lost', (
+      tester,
+    ) async {
+      final server = _server()..dropVisibilityResponse = true;
+      await pumpWorkspace(tester, server);
+      await openDialog(tester);
+      await confirm(tester);
+      expect(find.text(unconfirmed), findsOneWidget);
+      expect(_current(tester), contains('Published, Public'));
     });
 
     testWidgets('cancelling the dialog publishes nothing', (tester) async {

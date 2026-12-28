@@ -8180,9 +8180,9 @@
     "description": "Snackbar after a successful publish."
   },
   "publicationPublishedDone": "Résultats publiés.",
-  "publicationPublishedNotPublic": "Résultats publiés, mais pas rendus publics. Utilisez « Rendre public » pour réessayer.",
-  "@publicationPublishedNotPublic": {
-    "description": "Snackbar when publishing worked but making the publication Public failed. Make public is the button's label."
+  "publicationPublishedListingUnconfirmed": "Résultats publiés, mais impossible de confirmer leur répertoriage public. Vérifiez la visibilité et utilisez « Rendre public » si elle est toujours Non répertorié.",
+  "@publicationPublishedListingUnconfirmed": {
+    "description": "Snackbar when publishing worked but the request to make the publication Public got no success answer; it may or may not have taken effect. Make public is the button's label, Unlisted the visibility name."
   },
   "publicationPublishedPublicDone": "Résultats publiés et répertoriés publiquement.",
   "@publicationPublishedPublicDone": {

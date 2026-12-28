@@ -6218,8 +6218,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get publicationPublishedDone => 'Résultats publiés.';
 
   @override
-  String get publicationPublishedNotPublic =>
-      'Résultats publiés, mais pas rendus publics. Utilisez « Rendre public » pour réessayer.';
+  String get publicationPublishedListingUnconfirmed =>
+      'Résultats publiés, mais impossible de confirmer leur répertoriage public. Vérifiez la visibilité et utilisez « Rendre public » si elle est toujours Non répertorié.';
 
   @override
   String get publicationPublishedPublicDone =>

@@ -6205,8 +6205,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get publicationPublishedDone => 'Resultados publicados.';
 
   @override
-  String get publicationPublishedNotPublic =>
-      'Resultados publicados, pero no se hicieron públicos. Usa «Hacer público» para intentarlo de nuevo.';
+  String get publicationPublishedListingUnconfirmed =>
+      'Resultados publicados, pero no se pudo confirmar que estén listados públicamente. Comprueba la visibilidad y usa «Hacer público» si sigue como No listado.';
 
   @override
   String get publicationPublishedPublicDone =>

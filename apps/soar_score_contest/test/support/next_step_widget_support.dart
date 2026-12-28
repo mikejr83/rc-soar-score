@@ -65,6 +65,9 @@ class WorkspaceServer {
   /// When set, only visibility changes are refused, with this status.
   int? visibilityRefusal;
 
+  /// When true, a visibility change is saved but its answer never arrives.
+  bool dropVisibilityResponse = false;
+
   /// The delisting request the server holds, as JSON (null: none). A request
   /// made through the API is stored here as pending.
   Map<String, Object?>? delistRequest;
@@ -271,6 +274,9 @@ class WorkspaceServer {
               as String;
       visibilities.add(visibility);
       publication = {...?publication, 'visibility': visibility};
+      if (dropVisibilityResponse) {
+        throw http.ClientException('Connection closed');
+      }
       return _json(publication!);
     }
     if (request.method == 'POST' && path.endsWith('/publication')) {

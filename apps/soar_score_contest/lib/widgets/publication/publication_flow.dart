@@ -21,7 +21,9 @@ abstract final class PublicationFlow {
   /// first publish and unchecked for an Unlisted publication, so an update
   /// never relists by itself. It is not offered for a Public publication or
   /// while a delisting request is pending. When publishing works but listing
-  /// does not, the results stay Unlisted and the result is still true.
+  /// reports a failure, the message only says it is unconfirmed (the change
+  /// may have been saved and its answer lost) and the result is still true,
+  /// so the caller reads the publication again.
   static Future<bool> publish(
     BuildContext context, {
     required Contest contest,
@@ -69,7 +71,7 @@ abstract final class PublicationFlow {
         content: Text(
           listed.succeeded
               ? l10n.publicationPublishedPublicDone
-              : l10n.publicationPublishedNotPublic,
+              : l10n.publicationPublishedListingUnconfirmed,
         ),
       ),
     );

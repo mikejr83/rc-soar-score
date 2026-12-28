@@ -16139,14 +16139,14 @@
   "publicationPolicyUnknown": "Public updates: not set yet.",
   "publicationPolicyUnreadable": "Public updates: the policy could not be read.",
   "publicationPublishedDone": "Results published.",
-  "publicationPublishedNotPublic": "Results published, but not made public. Use Make public to try again.",
-  "@publicationPublishedNotPublic": {
-    "description": "Snackbar when publishing worked but making the publication Public failed. Make public is the button's label.",
+  "publicationPublishedListingUnconfirmed": "Results published, but the app couldn't confirm the public listing. Check the visibility, and use Make public if it is still Unlisted.",
+  "@publicationPublishedListingUnconfirmed": {
+    "description": "Snackbar when publishing worked but the request to make the publication Public got no success answer; it may or may not have taken effect. Make public is the button's label, Unlisted the visibility name.",
     "@x-translations": {
-      "de": "Ergebnisse veröffentlicht, aber nicht öffentlich gemacht. Versuchen Sie es erneut mit „Öffentlich machen“.",
-      "es": "Resultados publicados, pero no se hicieron públicos. Usa «Hacer público» para intentarlo de nuevo.",
-      "fr": "Résultats publiés, mais pas rendus publics. Utilisez « Rendre public » pour réessayer.",
-      "it": "Risultati pubblicati, ma non resi pubblici. Usa «Rendi pubblico» per riprovare."
+      "de": "Ergebnisse veröffentlicht, aber die öffentliche Listung konnte nicht bestätigt werden. Prüfen Sie die Sichtbarkeit und verwenden Sie „Öffentlich machen“, falls sie noch „Nicht gelistet“ ist.",
+      "es": "Resultados publicados, pero no se pudo confirmar que estén listados públicamente. Comprueba la visibilidad y usa «Hacer público» si sigue como No listado.",
+      "fr": "Résultats publiés, mais impossible de confirmer leur répertoriage public. Vérifiez la visibilité et utilisez « Rendre public » si elle est toujours Non répertorié.",
+      "it": "Risultati pubblicati, ma non è stato possibile confermare l’elenco pubblico. Controlla la visibilità e usa «Rendi pubblico» se è ancora Non elencato."
     }
   },
   "publicationPublishedPublicDone": "Results published and listed publicly.",

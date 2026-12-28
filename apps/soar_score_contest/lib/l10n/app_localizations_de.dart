@@ -6222,8 +6222,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get publicationPublishedDone => 'Ergebnisse veröffentlicht.';
 
   @override
-  String get publicationPublishedNotPublic =>
-      'Ergebnisse veröffentlicht, aber nicht öffentlich gemacht. Versuchen Sie es erneut mit „Öffentlich machen“.';
+  String get publicationPublishedListingUnconfirmed =>
+      'Ergebnisse veröffentlicht, aber die öffentliche Listung konnte nicht bestätigt werden. Prüfen Sie die Sichtbarkeit und verwenden Sie „Öffentlich machen“, falls sie noch „Nicht gelistet“ ist.';
 
   @override
   String get publicationPublishedPublicDone =>
