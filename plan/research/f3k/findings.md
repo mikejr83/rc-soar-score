@@ -104,14 +104,15 @@ Normalization, rounding to 0.1, one dropped round, cumulative penalties that sur
 
 ## Decisions
 
-| #   | Question                                                                     | Outcome                                                                                                   |
-| --- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| 1   | Record every attempt, or only those that count?                              | **Decided 2026-12-22: only those that count**                                                             |
-| 2   | Where does a round's task live?                                              | **Decided 2026-12-22: the contest configuration**, locked per round at its first score                    |
-| 3   | Which tasks are in the first release?                                        | **Decided 2026-12-22: all 14**                                                                            |
-| 4   | What does "end of working time" score in poker?                              | **Decided 2026-12-22: the time flown**, if the model is still flying when the working time ends           |
-| 5   | What are the launches inside a score called?                                 | **Decided 2026-12-22: "Attempt"** for users, `FlightAttempt` in the data model                            |
-| 6   | Remove the Flight Penalty from F3K?                                          | Proposed: yes. A pilot or helper could otherwise deduct seconds by mistake                                |
-| 7   | Is the tie-breaker on by default, with only the dropped score?               | Proposed: yes, as in F3K.10.2                                                                             |
-| 8   | Is a total over the limit reduced, or refused?                               | Proposed: reduced, and refused only above the working time                                                |
-| 9   | Who can review this as an F3K pilot or director, and share a scored contest? | Needed before release. The [roadmap](../../roadmaps/long-term-goals.md) asks for a design partner for F3K |
+| #   | Question                                                                     | Outcome                                                                                                     |
+| --- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 1   | Record every attempt, or only those that count?                              | **Decided 2026-12-22: only those that count**                                                               |
+| 2   | Where does a round's task live?                                              | **Decided 2026-12-22: the contest configuration**, locked per round at its first score                      |
+| 3   | Which tasks are in the first release?                                        | **Decided 2026-12-22: all 14**                                                                              |
+| 4   | What does "end of working time" score in poker?                              | **Decided 2026-12-22: the time flown**, if the model is still flying when the working time ends             |
+| 5   | What are the launches inside a score called?                                 | **Decided 2026-12-22: "Attempt"** for users, `FlightAttempt` in the data model                              |
+| 6   | Remove the Flight Penalty from F3K?                                          | Proposed: yes. A pilot or helper could otherwise deduct seconds by mistake                                  |
+| 7   | Is the tie-breaker on by default, with only the dropped score?               | Proposed: yes, as in F3K.10.2                                                                               |
+| 8   | Is a total over the limit reduced, or refused?                               | Proposed: reduced, and refused only above the working time                                                  |
+| 9   | Who can review this as an F3K pilot or director, and share a scored contest? | Needed before release. The [roadmap](../../roadmaps/long-term-goals.md) asks for a design partner for F3K   |
+| 10  | Record why an attempt or a round scored zero?                                | **Decided 2026-12-28: no.** An attempt is entered as 0, and a round is zeroed by clearing it and confirming |

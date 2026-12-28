@@ -76,21 +76,19 @@ Defaults when F3K is selected:
 | ------------------ | ------- | ------------------------------------------------------------------------------------------ |
 | Fractional seconds | 1       | Times are recorded to 0.1 s and never rounded up (F3K.7). 0 is a local deviation for clubs |
 
-One second is one point. Target and maximum times are fixed by the task and cannot be edited. F3K has no landing bonus, landing table, launch height, motor restart or late landing. None of them may be shown.
+One second is always one point. F3K has no points per second setting (decided 2026-12-28): in the other disciplines it weights flight time against the landing bonus, and F3K has no landing bonus. Target and maximum times are fixed by the task and cannot be edited. F3K has no landing bonus, landing table, launch height, motor restart or late landing. None of them may be shown.
 
 ## Scoring components
 
 For each counting attempt, up to the number the task uses:
 
-- **Time**, from leaving the hand to landing, or to the end of the working time if that comes first.
-- **Zero reason**, when the attempt counts but scores zero (see below).
+- **Time**, from leaving the hand to landing, or to the end of the working time if that comes first. It is `0` when the attempt counts but scores zero (see below).
 
 For the round:
 
-- One of three **round zero** conditions (see below).
 - **Cumulative penalty**, applied by the director.
 
-The generic **Flight Penalty does not exist in F3K**. A raw score here is in seconds, so the penalty would deduct seconds, and every F3K penalty is a deduction from the final score. This is an exception to the rule that every discipline has one.
+The generic **Flight Penalty does not exist in F3K**. It would be deducted from the raw score before normalization, but every F3K penalty is a deduction from the final score. This is an exception to the rule that every discipline has one.
 
 ### Which attempts to record
 
@@ -105,7 +103,7 @@ The application cannot tell whether the right attempts were chosen, because it d
 
 ### Not flown and zero
 
-An empty attempt was **not flown**. An attempt that was flown but does not count for time is a **zero with a reason**. Both score 0, but the difference matters:
+An empty attempt was **not flown**. An attempt that was flown but does not count for time is a **zero**, entered as `0`. Both score 0, but the difference matters:
 
 - In a last-flight task, a zero is still the last flight. The earlier, better flight does not replace it.
 - In tasks C, K and M, a zero keeps its place, so the next attempt still gets its own target.
@@ -118,7 +116,7 @@ A pilot who flew fewer attempts than the task allows leaves the later ones empty
 2. **Task H** first sorts the attempts from longest to shortest, then applies 240, 180, 120 and 60 seconds in that order. A pilot with fewer than four attempts still starts at 240.
 3. **Tasks K and M** apply the targets in the order flown. A target does not have to be reached.
 4. **Poker (E)** has no fixed maximum. See below.
-5. **Raw score** = the sum of the counted times, but never more than the working time minus one second for each attempt that scored (F3K.7). Task C has no such limit.
+5. **Raw score**, always in points = the sum of the counted times, at one point per second, but never more than the working time minus one second for each attempt that scored (F3K.7). Task C has no such limit.
 6. **Group score** = raw score ÷ best raw score in the group × 1000, rounded to 0.1.
 7. **Final score** = the sum of the group scores, without the dropped round, minus all cumulative penalties.
 
@@ -133,24 +131,21 @@ The pilot calls a target before launching. A target that is reached or exceeded 
 
 ### An attempt scores zero
 
-| Reason             | When                                                                                                                  |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| Landed outside     | The landing was not valid: outside the start and landing field (F3K.6.2)                                              |
-| Launch not valid   | Launched outside the field or outside the working time; in Task C, launched early, over 3 seconds late, or not at all |
-| Landed too late    | Still flying when the 30 second landing window ended (F3K.9.3)                                                        |
-| Lost a part        | The model lost a part in flight, other than in a mid-air collision or on landing (F3K.2.2)                            |
-| Forbidden airspace | The pilot did not leave forbidden airspace at once (F3K.4.4)                                                          |
-| Other              | Any other reason the director accepts                                                                                 |
+The scorer enters `0`. The application does not ask for or store a reason (decided 2026-12-28): every reason scores the same, and the paper card has the detail. GliderScore works this way too. Under the rules an attempt scores zero when:
+
+- the landing was not valid: outside the start and landing field (F3K.6.2);
+- it was launched outside the field or outside the working time, or in Task C early, over 3 seconds late, or not at all;
+- the model was still flying when the 30 second landing window ended (F3K.9.3);
+- the model lost a part in flight, other than in a mid-air collision or on landing (F3K.2.2);
+- the pilot did not leave forbidden airspace at once (F3K.4.4).
 
 Landing within the 30 second window costs nothing. The time simply stops at the end of the working time.
 
 ### The whole round scores zero
 
-- **Contact with a person at launch,** during the preparation or working time (F3K.4.1). The director also applies the penalty.
-- **Result not signed** by the pilot (F3K.1.2).
-- **Disqualified in the round,** for example because someone other than the pilot or helper retrieved the model (F3K.2.4).
+Under the rules a round scores zero for contact with a person at launch, during the preparation or working time (F3K.4.1), for a result the pilot did not sign (F3K.1.2), and for a disqualification in the round, for example because someone other than the pilot or helper retrieved the model (F3K.2.4).
 
-These exclude each other and clear the attempts. The round can still be the dropped one, because the rules do not say otherwise.
+The application has no field or reason for these (decided 2026-12-28). The director clears the attempts and confirms the zero, like any other score with nothing entered. For contact with a person, the director also applies the penalty. The round can still be the dropped one, because the rules do not say otherwise.
 
 ### Penalties
 
@@ -171,19 +166,19 @@ Only the highest safety penalty counts for one attempt, and none applies when a 
 
 ## Ties
 
-Equal final scores are ranked by the higher dropped score. Pilots who are still level share the place and are marked tied; the rules settle it with a fly-off (F3K.10.2). The platform's second tie-breaker, the total of raw scores, must not be used for F3K: raw seconds from different tasks cannot be compared.
+Equal final scores are ranked by the higher dropped score. Pilots who are still level share the place and are marked tied; the rules settle it with a fly-off (F3K.10.2). The platform's second tie-breaker, the total of raw scores, must not be used for F3K: raw scores from different tasks cannot be compared.
 
 Team ties use the platform's existing rule, which matches F3K.10.4.
 
 ## Validation
 
-- A time must be more than zero, with no more decimals than the contest allows. A time with too many decimals is refused, not rounded.
+- A time has no more decimals than the contest allows. A time with too many decimals is refused, not rounded.
 - A time must not be longer than the working time, or longer than 3:33 in Task C (from the signal to the end of the landing window). In tasks other than C, the times entered must not add up to more than the working time. Such times are physically impossible, so the entry is refused.
 - A time over the most an attempt can score is accepted and capped. The scorer sees both values.
-- An attempt has a time or a zero reason, not both. An attempt worth zero is entered with a reason, never as a time of 0.
+- A time of 0 is a zero attempt. It is not the same as an empty one, which was not flown.
 - An attempt beyond the number the task uses is refused.
-- Task E accepts no zero reasons.
-- A score with no attempts and no round zero needs the usual confirmation that the pilot scores zero.
+- Task E does not accept 0. A target that was not met is left empty.
+- A score whose raw score is zero, with no attempts or only zeros, needs the usual confirmation that the pilot scores zero.
 - If every pilot in a group has a zero raw score, every group score is zero.
 
 ## Examples
@@ -194,7 +189,7 @@ Team ties use the platform's existing rule, which matches F3K.10.4.
 | ----- | --------------------------------- | ----------------------------- | ----- | ----- | ----------- |
 | A     | 121.4, 120.6, 119.2, 118.0, 117.5 | 120, 120, 119.2, 118.0, 117.5 | 594.7 | 594.7 | 1000.0      |
 | B     | 120.0, 98.3, 95.1, 88.8           | 120.0, 98.3, 95.1, 88.8       | 402.2 | 402.2 | 676.3       |
-| C     | Result not signed                 | —                             | —     | 0     | 0.0         |
+| C     | None, zero confirmed              | —                             | —     | 0     | 0.0         |
 
 ### Task H (`H`)
 
@@ -208,14 +203,14 @@ The first row is the example in the rules. In the last row the limit applies: 60
 
 ### Task B (`B10`)
 
-| Flown (s)                        | Recorded                   | Raw |
-| -------------------------------- | -------------------------- | --- |
-| 65, 45, 55, 85                   | 55, 85                     | 140 |
-| 65, 45, 200, then landed outside | 200, zero (landed outside) | 200 |
+| Flown (s)                        | Recorded                | Raw |
+| -------------------------------- | ----------------------- | --- |
+| 65, 45, 55, 85                   | 55, 85                  | 140 |
+| 65, 45, 200, then landed outside | 200, 0 (landed outside) | 200 |
 
 ### Task K (`K`)
 
-Attempts 61.0, 88.5, zero (landed outside), 140.0, 185.0 count as 60 + 88.5 + 0 + 140 + 180 = **468.5**.
+Attempts 61.0, 88.5, 0 (landed outside), 140.0, 185.0 count as 60 + 88.5 + 0 + 140 + 180 = **468.5**.
 
 ### Task C (`C3`), the example in the rules
 
