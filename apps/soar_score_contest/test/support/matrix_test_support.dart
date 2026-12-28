@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:soar_score_api/soar_score_api.dart';
+import 'package:soar_score_contest/widgets/contest_scope.dart';
 import 'package:soar_score_contest/api_client_provider.dart';
 import 'package:soar_score_contest/collapsible_areas_provider.dart';
 import 'package:soar_score_contest/contest_draft_provider.dart';
@@ -576,6 +577,9 @@ Future<void> pumpMatrixPage(
   ContestDraftStore? drafts,
   CollapsibleAreasController? areas,
   MatrixIntent? intent,
+
+  /// The shell's contest and reload, when the test watches them.
+  ContestScope? shell,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -587,6 +591,13 @@ Future<void> pumpMatrixPage(
       body: MatrixPage(contestId: matrixContestId, initialIntent: intent),
     ),
   );
+  if (shell != null) {
+    page = ContestScope(
+      contest: shell.contest,
+      reload: shell.reload,
+      child: page,
+    );
+  }
   if (areas != null) {
     page = CollapsibleAreasInherited(controller: areas, child: page);
   }

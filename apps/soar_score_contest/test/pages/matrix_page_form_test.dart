@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:soar_score_contest/widgets/contest_scope.dart';
 import 'package:soar_score_contest/services/new_contest/contest_draft_store.dart';
 import 'package:soar_score_contest/services/new_contest/draw_settings.dart';
 import 'package:soar_score_core/soar_score_core.dart';
@@ -220,5 +221,33 @@ void main() {
       );
       expect(find.text('Fix in Configuration'), findsOneWidget);
     });
+  });
+
+  testWidgets('a draw reloads the shell contest, which it made Ready', (
+    tester,
+  ) async {
+    var reloads = 0;
+    final server = _server();
+    await pumpMatrixPage(
+      tester,
+      server,
+      shell: ContestScope(
+        contest: matrixContest(),
+        reload: () async {
+          reloads++;
+          return true;
+        },
+        child: const SizedBox(),
+      ),
+    );
+    await _fill(tester);
+    await _confirm(tester);
+    expect(reloads, 0);
+
+    await tester.tap(find.byKey(const ValueKey('confirm-draw')));
+    await tester.pumpAndSettle();
+
+    expect(server.draws, hasLength(1));
+    expect(reloads, 1);
   });
 }

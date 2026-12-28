@@ -195,6 +195,10 @@ Future<void> runSetupPhase(Journey journey, JourneyContext data) async {
     () => inContest(() => _drawMatrix(tester, data)),
   );
   await journey.step(
+    'Workspace: online scoring opens straight after the draw',
+    () => inContest(() => _openScoringAfterDraw(tester)),
+  );
+  await journey.step(
     'Matrix: a pilot is moved to another group and the grid says so',
     () => inContest(() => _movePilot(tester)),
   );
@@ -788,6 +792,23 @@ Future<void> _drawMatrix(WidgetTester tester, JourneyContext data) async {
   expect(find.text('Group B'), findsWidgets);
   expect(find.text('No matrix drawn yet'), findsNothing);
   expect(_key('draw-button'), findsNothing);
+}
+
+/// The draw made the contest Ready, a new revision. A change made from the
+/// workspace right after it must be accepted, not refused as out of date.
+/// Undone again, so the later steps find scoring closed.
+Future<void> _openScoringAfterDraw(WidgetTester tester) async {
+  await tapRail(tester, 'Matrix');
+  await pumpUntilFound(tester, _key('fairness-score'));
+  await tapRail(tester, 'Workspace');
+  final open = find.text('Open online scoring');
+  await pumpUntilFound(tester, open);
+  await tapVisible(tester, open);
+  await pumpUntilFound(tester, find.text('Undo'));
+  expect(_key('workspace-banner-stale'), findsNothing);
+  await tapVisible(tester, find.text('Undo'));
+  await pumpUntilFound(tester, open);
+  expect(_key('workspace-banner-stale'), findsNothing);
 }
 
 /// Moves the first pilot of the grid to the first group that can take them

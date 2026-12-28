@@ -17,6 +17,7 @@ import '../../services/matrix/matrix_page_data.dart';
 import '../../services/matrix/matrix_rounds_plan.dart';
 import '../../services/matrix/move_plan.dart';
 import '../../widgets/api_error_text.dart';
+import '../../widgets/contest_scope.dart';
 import '../../widgets/matrix/draw_confirm_dialog.dart';
 import '../../widgets/matrix/draw_form_panel.dart';
 import '../../widgets/matrix/matrix_drawn_view.dart';
@@ -412,6 +413,9 @@ class _MatrixPageState extends State<MatrixPage> {
         return;
       }
       _unwatch();
+      // The draw changes the contest too (the first one makes it Ready), and
+      // the shell and the workspace act on the revision the shell holds.
+      ContestScope.maybeOf(context)?.reload().ignore();
       // The draw assigns pilot numbers, so reload to show them.
       MatrixPageData fresh;
       try {
