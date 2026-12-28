@@ -27,6 +27,7 @@ import '../../widgets/workspace/activity/recent_activity_section.dart';
 import '../../widgets/workspace/attention/attention_section.dart';
 import '../../widgets/workspace/checklist/setup_checklist_section.dart';
 import '../../widgets/workspace/invitations/invitations_section.dart';
+import '../../widgets/workspace/invitations/workspace_invitations.dart';
 import '../../widgets/workspace/controls/archive_control_card.dart';
 import '../../widgets/workspace/controls/publication_control_card.dart';
 import '../../widgets/workspace/controls/results_control_card.dart';
@@ -95,6 +96,12 @@ class _ContestWorkspacePageState extends State<ContestWorkspacePage> {
   bool _factsFailed = false;
   final CompletionDismissals _dismissals = CompletionDismissals();
 
+  // The invitations both cards that send them read, and the contest and
+  // lifecycle they were last asked for: a lifecycle change can change whether
+  // the server lets them be sent.
+  WorkspaceInvitations? _invitations;
+  (Id, LifecycleState)? _invitationsFor;
+
   // What a rejected change was about, while the stale-page banner shows.
   String? _staleWhat;
   ImportedContestNote? _importNote;
@@ -157,6 +164,7 @@ class _ContestWorkspacePageState extends State<ContestWorkspacePage> {
       ..removeListener(_onFocusChanged)
       ..dispose();
     _scroll.dispose();
+    _invitations?.dispose();
     super.dispose();
   }
 
@@ -325,6 +333,26 @@ class _ContestWorkspacePageState extends State<ContestWorkspacePage> {
     );
   }
 
+  WorkspaceInvitations _invitationsOf(Contest contest) {
+    final current = _invitations;
+    if (current != null && current.contestId == contest.id) {
+      return current;
+    }
+    current?.dispose();
+    return _invitations = WorkspaceInvitations(contest.id);
+  }
+
+  // A completed contest shows nothing that sends invitations.
+  void _ensureInvitations(Contest contest) {
+    final wanted = (contest.id, contest.lifecycleState);
+    if (contest.lifecycleState == LifecycleState.completed ||
+        _invitationsFor == wanted) {
+      return;
+    }
+    _invitationsFor = wanted;
+    unawaited(_invitationsOf(contest).load(context));
+  }
+
   // Runs the focus asked for by the route once the controls are on the page.
   // A control that is not there (a failure state, say) drops the request
   // without a message.
@@ -405,6 +433,7 @@ class _ContestWorkspacePageState extends State<ContestWorkspacePage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         _ensureFacts(contest);
+        _ensureInvitations(contest);
         _runPendingFocus();
       }
     });
@@ -491,9 +520,13 @@ class _ContestWorkspacePageState extends State<ContestWorkspacePage> {
       contest: contest,
       dismissals: _dismissals,
       clock: widget.clock,
+      invitations: _invitationsOf(contest),
     ),
     WorkspaceSection.checklist => SetupChecklistSection(contest: contest),
-    WorkspaceSection.invitations => InvitationsSection(contest: contest),
+    WorkspaceSection.invitations => InvitationsSection(
+      contest: contest,
+      invitations: _invitationsOf(contest),
+    ),
     WorkspaceSection.attention => AttentionSection(contest: contest),
     WorkspaceSection.progress => ProgressSection(contest: contest),
     WorkspaceSection.facts => WorkspaceFactsDetails(contest: contest),

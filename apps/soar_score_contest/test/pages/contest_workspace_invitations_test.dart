@@ -353,4 +353,97 @@ void main() {
       findsWidgets,
     );
   });
+
+  group('once participant scoring is open', () {
+    const optional = ValueKey('next-step-invitations');
+
+    MatrixServer openServer({
+      ScoringAccess access = ScoringAccess.open,
+      AdminLock lock = AdminLock.unlocked,
+    }) => MatrixServer(
+      contest: matrixContest(
+        state: LifecycleState.ready,
+        scoringAccess: access,
+        lock: lock,
+      ),
+      configuration: matrixConfiguration(),
+      matrix: drawnMatrix(),
+    );
+
+    testWidgets('the next step offers to send, and stops once sent', (
+      tester,
+    ) async {
+      final source = _Source();
+      PilotInvitationSources.current = source;
+      await _pump(tester, openServer());
+
+      expect(
+        find.textContaining('Sending invitations is optional.'),
+        findsOneWidget,
+      );
+      expect(tester.widget(find.byKey(optional)), isA<OutlinedButton>());
+
+      await tester.tap(find.byKey(optional));
+      await tester.pumpAndSettle();
+      expect(source.sent, isEmpty, reason: 'the director confirms first');
+      await tester.tap(find.byKey(const ValueKey('cards-send-confirm')));
+      await tester.pumpAndSettle();
+
+      expect(source.sent.single, hasLength(4));
+      expect(find.byKey(optional), findsNothing);
+      expect(
+        find.textContaining('Sending invitations is optional.'),
+        findsNothing,
+      );
+      // The invitations card reads the same state.
+      expect(
+        find.textContaining('All 4 pilots have a QR code'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('sending from the invitations card removes the offer', (
+      tester,
+    ) async {
+      PilotInvitationSources.current = _Source();
+      await _pump(tester, openServer());
+      expect(find.byKey(optional), findsOneWidget);
+
+      await sendAll(tester);
+
+      expect(find.byKey(optional), findsNothing);
+    });
+
+    for (final (name, server, synchronized) in [
+      (
+        'before scoring is open',
+        openServer(access: ScoringAccess.closed),
+        true,
+      ),
+      ('while locked', openServer(lock: AdminLock.locked), true),
+      ('before the contest has synchronized', openServer(), false),
+    ]) {
+      testWidgets('nothing is offered $name', (tester) async {
+        PilotInvitationSources.current = _Source()..synchronized = synchronized;
+        await _pump(tester, server);
+
+        expect(find.byKey(const ValueKey('next-step-card')), findsOneWidget);
+        expect(find.byKey(optional), findsNothing);
+      });
+    }
+
+    testWidgets('losing the connection withdraws the offer', (tester) async {
+      PilotInvitationSources.current = _Source();
+      final connectivity = FakeAppConnectivity();
+      await _pump(tester, openServer(), connectivity: connectivity);
+      expect(find.byKey(optional), findsOneWidget);
+
+      connectivity
+        ..apiStatus = ConnectivityStatus.unavailable
+        ..notifyListeners();
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(optional), findsNothing);
+    });
+  });
 }

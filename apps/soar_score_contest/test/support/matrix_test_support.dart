@@ -35,6 +35,7 @@ Id assignmentId(int round, int pilot) => _id('0004', round * 100 + pilot);
 Contest matrixContest({
   LifecycleState state = LifecycleState.configuring,
   AdminLock lock = AdminLock.unlocked,
+  ScoringAccess scoringAccess = ScoringAccess.closed,
 }) => Contest(
   id: contestId,
   name: 'Gator Cup F5J',
@@ -43,6 +44,7 @@ Contest matrixContest({
   timezone: 'America/Denver',
   lifecycleState: state,
   adminLock: lock,
+  scoringAccess: scoringAccess,
   createdAt: _created,
   updatedAt: _created,
 );

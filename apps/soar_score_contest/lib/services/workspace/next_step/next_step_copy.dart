@@ -70,6 +70,9 @@ abstract final class NextStepCopy {
       'Participant scoring is open. The contest moves to Running when the '
       'first score is accepted.';
 
+  /// Added to the step's text while it offers to send invitations.
+  static const optionalInvitations = 'Sending invitations is optional.';
+
   static String _groupProgress(WorkspaceFacts f) {
     final group = f.currentGroup;
     if (group == null) {
