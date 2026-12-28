@@ -145,7 +145,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(_key('publish-dialog-confirm'));
     await tester.pumpAndSettle();
-    expect(find.text('Published, Unlisted'), findsOneWidget);
+    expect(find.text('Published, Public'), findsOneWidget);
     expect(find.text('Copy 1'), findsOneWidget);
     expect(find.text('Made from contest revision 1'), findsOneWidget);
   });

@@ -1,5 +1,21 @@
 {
   "@@locale": "de",
+  "publicationPublishedNotPublic": "Ergebnisse veröffentlicht, aber nicht öffentlich gemacht. Versuchen Sie es erneut mit „Öffentlich machen“.",
+  "@publicationPublishedNotPublic": {
+    "description": "Snackbar when publishing worked but making the publication Public failed. Make public is the button's label."
+  },
+  "publicationPublishedPublicDone": "Ergebnisse veröffentlicht und öffentlich gelistet.",
+  "@publicationPublishedPublicDone": {
+    "description": "Snackbar after publishing and making the publication Public."
+  },
+  "publishDialogListPublicly": "Auf der öffentlichen Website listen",
+  "@publishDialogListPublicly": {
+    "description": "Publish dialog: checkbox that also makes the publication Public."
+  },
+  "publishDialogListPubliclyHint": "Jeder kann die Ergebnisse finden.",
+  "@publishDialogListPubliclyHint": {
+    "description": "Publish dialog: what the list publicly checkbox does."
+  },
   "workspaceAttentionEmptyText": "Jede abgeschlossene Runde enthält alle ihre Bewertungen und es sind keine Prüfungsanfragen offen.",
   "@workspaceAttentionEmptyText": {
     "description": "Confirmation line of the needs-attention empty state when the sync status is not known or not clean."
@@ -4602,7 +4618,7 @@
   "@publicationVisibilityDelisted": {
     "description": "Visibility of a publication removed from public view."
   },
-  "publicationScopeUnpublished": "Beim Veröffentlichen wird eine Kopie der Ergebnisse auf der öffentlichen Website abgelegt. Es beginnt als Nicht gelistet: Nur Personen mit dem Link können es sehen.",
+  "publicationScopeUnpublished": "Beim Veröffentlichen wird eine Kopie der Ergebnisse auf der öffentlichen Website abgelegt. Sie entscheiden, ob sie öffentlich gelistet oder nur per Link geteilt wird.",
   "@publicationScopeUnpublished": {
     "description": "What publishing does, shown on the publication card before the first publish."
   },

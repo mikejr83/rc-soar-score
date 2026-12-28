@@ -8180,6 +8180,14 @@
     "description": "Snackbar after a successful publish."
   },
   "publicationPublishedDone": "Risultati pubblicati.",
+  "publicationPublishedNotPublic": "Risultati pubblicati, ma non resi pubblici. Usa «Rendi pubblico» per riprovare.",
+  "@publicationPublishedNotPublic": {
+    "description": "Snackbar when publishing worked but making the publication Public failed. Make public is the button's label."
+  },
+  "publicationPublishedPublicDone": "Risultati pubblicati ed elencati pubblicamente.",
+  "@publicationPublishedPublicDone": {
+    "description": "Snackbar after publishing and making the publication Public."
+  },
   "publicationScopePublished": "Ultima pubblicazione {time}.",
   "@publicationScopePublished": {
     "description": "Publication card: when the results were last published.",
@@ -8189,7 +8197,7 @@
       }
     }
   },
-  "publicationScopeUnpublished": "La pubblicazione mette una copia dei risultati sul sito pubblico. Inizia come Non elencato: solo le persone con il link possono vederlo.",
+  "publicationScopeUnpublished": "La pubblicazione mette una copia dei risultati sul sito pubblico. Puoi scegliere se elencarla pubblicamente o condividerla solo tramite link.",
   "@publicationScopeUnpublished": {
     "description": "What publishing does, shown on the publication card before the first publish."
   },
@@ -8267,6 +8275,14 @@
   "publishDialogConfirm": "Pubblica",
   "@publishDialogConfirm": {
     "description": "Confirm button of the publish dialog."
+  },
+  "publishDialogListPublicly": "Elenca sul sito pubblico",
+  "@publishDialogListPublicly": {
+    "description": "Publish dialog: checkbox that also makes the publication Public."
+  },
+  "publishDialogListPubliclyHint": "Chiunque può trovare i risultati.",
+  "@publishDialogListPubliclyHint": {
+    "description": "Publish dialog: what the list publicly checkbox does."
   },
   "@publishDialogRevision": {
     "description": "Publish dialog: the contest revision that will be published.",

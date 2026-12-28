@@ -62,6 +62,9 @@ class WorkspaceServer {
   int? publicationRefusal;
   String publicationRefusalCode = 'stale_source_revision';
 
+  /// When set, only visibility changes are refused, with this status.
+  int? visibilityRefusal;
+
   /// The delisting request the server holds, as JSON (null: none). A request
   /// made through the API is stored here as pending.
   Map<String, Object?>? delistRequest;
@@ -259,7 +262,7 @@ class WorkspaceServer {
       return current == null ? _coded(404, 'not_found') : _json(current);
     }
     if (path.endsWith('/publication/visibility')) {
-      final refusal = publicationRefusal;
+      final refusal = visibilityRefusal ?? publicationRefusal;
       if (refusal != null) {
         return _coded(refusal, publicationRefusalCode);
       }

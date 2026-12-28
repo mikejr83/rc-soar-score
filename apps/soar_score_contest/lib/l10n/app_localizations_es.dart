@@ -6205,13 +6205,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get publicationPublishedDone => 'Resultados publicados.';
 
   @override
+  String get publicationPublishedNotPublic =>
+      'Resultados publicados, pero no se hicieron públicos. Usa «Hacer público» para intentarlo de nuevo.';
+
+  @override
+  String get publicationPublishedPublicDone =>
+      'Resultados publicados y listados públicamente.';
+
+  @override
   String publicationScopePublished(String time) {
     return 'Última publicación $time.';
   }
 
   @override
   String get publicationScopeUnpublished =>
-      'Publicar coloca una copia de los resultados en el sitio público. Comienza como No listado: solo las personas con el enlace pueden verlo.';
+      'Publicar coloca una copia de los resultados en el sitio público. Tú eliges si se lista públicamente o si solo se comparte mediante el enlace.';
 
   @override
   String get publicationSignInReason =>
@@ -6267,6 +6275,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get publishDialogConfirm => 'Publicar';
+
+  @override
+  String get publishDialogListPublicly => 'Listar en el sitio público';
+
+  @override
+  String get publishDialogListPubliclyHint =>
+      'Cualquiera puede encontrar los resultados.';
 
   @override
   String publishDialogRevision(String revision) {

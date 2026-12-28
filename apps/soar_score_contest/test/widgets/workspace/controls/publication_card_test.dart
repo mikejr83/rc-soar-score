@@ -45,15 +45,111 @@ void main() {
       await tester.pumpAndSettle();
       expect(_key('publish-dialog'), findsOneWidget);
       expect(find.text('Contest revision: 1'), findsOneWidget);
-      expect(find.text('Visibility: Unlisted'), findsOneWidget);
+      expect(find.text('Visibility: Public'), findsOneWidget);
       await tester.tap(_key('publish-dialog-confirm'));
       await tester.pumpAndSettle();
       expect(server.publishes, hasLength(1));
       expect(server.publishes.single['source_contest_revision'], 1);
       expect(server.publishes.single['client_mutation_id'], isNotEmpty);
+      expect(server.visibilities, ['Public']);
+      expect(
+        find.text('Results published and listed publicly.'),
+        findsOneWidget,
+      );
+      expect(_current(tester), contains('Published, Public'));
+      expect(find.text('Publish update'), findsOneWidget);
+    });
+
+    Future<void> openDialog(WidgetTester tester) async {
+      await tester.ensureVisible(_key('publication-publish'));
+      await tester.tap(_key('publication-publish'));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> confirm(WidgetTester tester) async {
+      await tester.tap(_key('publish-dialog-confirm'));
+      await tester.pumpAndSettle();
+    }
+
+    bool? checked(WidgetTester tester) =>
+        tester.widget<CheckboxListTile>(_key('publish-dialog-public')).value;
+
+    testWidgets('a first publish can stay Unlisted', (tester) async {
+      final server = _server();
+      await pumpWorkspace(tester, server);
+      await openDialog(tester);
+      expect(checked(tester), isTrue);
+      await tester.tap(_key('publish-dialog-public'));
+      await tester.pumpAndSettle();
+      expect(find.text('Visibility: Unlisted'), findsOneWidget);
+      await confirm(tester);
+      expect(server.publishes, hasLength(1));
+      expect(server.visibilities, isEmpty);
       expect(find.text('Results published.'), findsOneWidget);
       expect(_current(tester), contains('Published, Unlisted'));
-      expect(find.text('Publish update'), findsOneWidget);
+    });
+
+    testWidgets('an update of an Unlisted publication does not relist it', (
+      tester,
+    ) async {
+      final server = _server()..startPublished();
+      await pumpWorkspace(tester, server);
+      await openDialog(tester);
+      expect(checked(tester), isFalse);
+      await confirm(tester);
+      expect(server.visibilities, isEmpty);
+      expect(_current(tester), contains('Published, Unlisted'));
+    });
+
+    testWidgets('an update can list an Unlisted publication', (tester) async {
+      final server = _server()..startPublished();
+      await pumpWorkspace(tester, server);
+      await openDialog(tester);
+      await tester.tap(_key('publish-dialog-public'));
+      await tester.pumpAndSettle();
+      await confirm(tester);
+      expect(server.visibilities, ['Public']);
+      expect(_current(tester), contains('Published, Public'));
+    });
+
+    testWidgets('a Public publication has no checkbox', (tester) async {
+      final server = _server()..startPublished(visibility: 'Public');
+      await pumpWorkspace(tester, server);
+      await openDialog(tester);
+      expect(_key('publish-dialog-public'), findsNothing);
+      expect(find.text('Visibility: Public'), findsOneWidget);
+      await confirm(tester);
+      expect(server.visibilities, isEmpty);
+    });
+
+    testWidgets('a pending delisting request has no checkbox', (tester) async {
+      final server = _server()
+        ..startPublished()
+        ..startDelistPending();
+      await pumpWorkspace(tester, server);
+      await openDialog(tester);
+      expect(_key('publish-dialog-public'), findsNothing);
+      await confirm(tester);
+      expect(server.visibilities, isEmpty);
+    });
+
+    testWidgets('says so when publishing works but listing does not', (
+      tester,
+    ) async {
+      final server = _server()..visibilityRefusal = 500;
+      await pumpWorkspace(tester, server);
+      await openDialog(tester);
+      await confirm(tester);
+      expect(server.publishes, hasLength(1));
+      expect(
+        find.text(
+          'Results published, but not made public. '
+          'Use Make public to try again.',
+        ),
+        findsOneWidget,
+      );
+      expect(_current(tester), contains('Published, Unlisted'));
+      expect(find.text('Make public'), findsOneWidget);
     });
 
     testWidgets('cancelling the dialog publishes nothing', (tester) async {

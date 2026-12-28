@@ -8,6 +8,46 @@
   "@appearanceDescription": {
     "description": "Explains the Appearance card on the Settings page."
   },
+  "publicationPublishedNotPublic": "Results published, but not made public. Use Make public to try again.",
+  "@publicationPublishedNotPublic": {
+    "description": "Snackbar when publishing worked but making the publication Public failed. Make public is the button's label.",
+    "@x-translations": {
+      "de": "Ergebnisse veröffentlicht, aber nicht öffentlich gemacht. Versuchen Sie es erneut mit „Öffentlich machen“.",
+      "es": "Resultados publicados, pero no se hicieron públicos. Usa «Hacer público» para intentarlo de nuevo.",
+      "fr": "Résultats publiés, mais pas rendus publics. Utilisez « Rendre public » pour réessayer.",
+      "it": "Risultati pubblicati, ma non resi pubblici. Usa «Rendi pubblico» per riprovare."
+    }
+  },
+  "publicationPublishedPublicDone": "Results published and listed publicly.",
+  "@publicationPublishedPublicDone": {
+    "description": "Snackbar after publishing and making the publication Public.",
+    "@x-translations": {
+      "de": "Ergebnisse veröffentlicht und öffentlich gelistet.",
+      "es": "Resultados publicados y listados públicamente.",
+      "fr": "Résultats publiés et répertoriés publiquement.",
+      "it": "Risultati pubblicati ed elencati pubblicamente."
+    }
+  },
+  "publishDialogListPublicly": "List publicly on the public site",
+  "@publishDialogListPublicly": {
+    "description": "Publish dialog: checkbox that also makes the publication Public.",
+    "@x-translations": {
+      "de": "Auf der öffentlichen Website listen",
+      "es": "Listar en el sitio público",
+      "fr": "Répertorier sur le site public",
+      "it": "Elenca sul sito pubblico"
+    }
+  },
+  "publishDialogListPubliclyHint": "Anyone can find the results.",
+  "@publishDialogListPubliclyHint": {
+    "description": "Publish dialog: what the list publicly checkbox does.",
+    "@x-translations": {
+      "de": "Jeder kann die Ergebnisse finden.",
+      "es": "Cualquiera puede encontrar los resultados.",
+      "fr": "Tout le monde peut trouver les résultats.",
+      "it": "Chiunque può trovare i risultati."
+    }
+  },
   "themeSystem": "System",
   "@themeSystem": {
     "description": "Theme choice that follows the device's light or dark setting."
@@ -4757,9 +4797,15 @@
   "@publicationVisibilityDelisted": {
     "description": "Visibility of a publication removed from public view."
   },
-  "publicationScopeUnpublished": "Publishing puts a copy of the results on the public site. It starts Unlisted: only people with the link can see it.",
+  "publicationScopeUnpublished": "Publishing puts a copy of the results on the public site. You choose whether to list it publicly or share it only by link.",
   "@publicationScopeUnpublished": {
-    "description": "What publishing does, shown on the publication card before the first publish."
+    "description": "What publishing does, shown on the publication card before the first publish.",
+    "@x-translations": {
+      "de": "Beim Veröffentlichen wird eine Kopie der Ergebnisse auf der öffentlichen Website abgelegt. Sie entscheiden, ob sie öffentlich gelistet oder nur per Link geteilt wird.",
+      "es": "Publicar coloca una copia de los resultados en el sitio público. Tú eliges si se lista públicamente o si solo se comparte mediante el enlace.",
+      "fr": "La publication place une copie des résultats sur le site public. Vous choisissez de la répertorier publiquement ou de la partager uniquement par lien.",
+      "it": "La pubblicazione mette una copia dei risultati sul sito pubblico. Puoi scegliere se elencarla pubblicamente o condividerla solo tramite link."
+    }
   },
   "publicationScopePublished": "Last published {time}.",
   "@publicationScopePublished": {

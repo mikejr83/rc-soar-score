@@ -1,5 +1,21 @@
 {
   "@@locale": "fr",
+  "publicationPublishedNotPublic": "Résultats publiés, mais pas rendus publics. Utilisez « Rendre public » pour réessayer.",
+  "@publicationPublishedNotPublic": {
+    "description": "Snackbar when publishing worked but making the publication Public failed. Make public is the button's label."
+  },
+  "publicationPublishedPublicDone": "Résultats publiés et répertoriés publiquement.",
+  "@publicationPublishedPublicDone": {
+    "description": "Snackbar after publishing and making the publication Public."
+  },
+  "publishDialogListPublicly": "Répertorier sur le site public",
+  "@publishDialogListPublicly": {
+    "description": "Publish dialog: checkbox that also makes the publication Public."
+  },
+  "publishDialogListPubliclyHint": "Tout le monde peut trouver les résultats.",
+  "@publishDialogListPubliclyHint": {
+    "description": "Publish dialog: what the list publicly checkbox does."
+  },
   "workspaceAttentionEmptyText": "Chaque manche terminée a tous ses scores, aucune demande de révision n'est en attente.",
   "@workspaceAttentionEmptyText": {
     "description": "Confirmation line of the needs-attention empty state when the sync status is not known or not clean."
@@ -4602,7 +4618,7 @@
   "@publicationVisibilityDelisted": {
     "description": "Visibility of a publication removed from public view."
   },
-  "publicationScopeUnpublished": "La publication place une copie des résultats sur le site public. Elle commence en mode Non répertorié : seules les personnes disposant du lien peuvent la voir.",
+  "publicationScopeUnpublished": "La publication place une copie des résultats sur le site public. Vous choisissez de la répertorier publiquement ou de la partager uniquement par lien.",
   "@publicationScopeUnpublished": {
     "description": "What publishing does, shown on the publication card before the first publish."
   },

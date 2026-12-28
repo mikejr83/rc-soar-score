@@ -8180,6 +8180,14 @@
     "description": "Snackbar after a successful publish."
   },
   "publicationPublishedDone": "Résultats publiés.",
+  "publicationPublishedNotPublic": "Résultats publiés, mais pas rendus publics. Utilisez « Rendre public » pour réessayer.",
+  "@publicationPublishedNotPublic": {
+    "description": "Snackbar when publishing worked but making the publication Public failed. Make public is the button's label."
+  },
+  "publicationPublishedPublicDone": "Résultats publiés et répertoriés publiquement.",
+  "@publicationPublishedPublicDone": {
+    "description": "Snackbar after publishing and making the publication Public."
+  },
   "publicationScopePublished": "Dernière publication {time}.",
   "@publicationScopePublished": {
     "description": "Publication card: when the results were last published.",
@@ -8189,7 +8197,7 @@
       }
     }
   },
-  "publicationScopeUnpublished": "La publication place une copie des résultats sur le site public. Elle commence en mode Non répertorié : seules les personnes disposant du lien peuvent la voir.",
+  "publicationScopeUnpublished": "La publication place une copie des résultats sur le site public. Vous choisissez de la répertorier publiquement ou de la partager uniquement par lien.",
   "@publicationScopeUnpublished": {
     "description": "What publishing does, shown on the publication card before the first publish."
   },
@@ -8267,6 +8275,14 @@
   "publishDialogConfirm": "Publier",
   "@publishDialogConfirm": {
     "description": "Confirm button of the publish dialog."
+  },
+  "publishDialogListPublicly": "Répertorier sur le site public",
+  "@publishDialogListPublicly": {
+    "description": "Publish dialog: checkbox that also makes the publication Public."
+  },
+  "publishDialogListPubliclyHint": "Tout le monde peut trouver les résultats.",
+  "@publishDialogListPubliclyHint": {
+    "description": "Publish dialog: what the list publicly checkbox does."
   },
   "@publishDialogRevision": {
     "description": "Publish dialog: the contest revision that will be published.",

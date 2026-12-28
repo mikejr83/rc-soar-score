@@ -4,20 +4,61 @@ import 'package:soar_score_core/soar_score_core.dart';
 import '../../l10n/app_localizations.dart';
 import 'publication_text.dart';
 
+/// What the director confirmed in the publish dialog.
+typedef PublishChoice = ({bool listPublicly});
+
 /// Asks the director to confirm publishing [contest]: the contest revision
 /// that goes out, who can see it afterwards and the update policy. Resolves
-/// to true when confirmed.
-Future<bool> confirmPublish(
+/// to null when cancelled.
+///
+/// [listPublicly] is the starting value of the checkbox that also lists the
+/// publication on the public site; null leaves the checkbox out and the
+/// publication keeps its current [visibility].
+Future<PublishChoice?> confirmPublish(
   BuildContext context, {
   required Contest contest,
   required PublicationVisibility visibility,
   required String policyText,
-}) async {
-  final l10n = AppLocalizations.of(context);
-  final confirmed = await showDialog<bool>(
-    context: context,
-    builder: (context) => AlertDialog(
+  bool? listPublicly,
+}) => showDialog<PublishChoice>(
+  context: context,
+  builder: (context) => _PublishDialog(
+    contest: contest,
+    visibility: visibility,
+    policyText: policyText,
+    listPublicly: listPublicly,
+  ),
+);
+
+class _PublishDialog extends StatefulWidget {
+  const _PublishDialog({
+    required this.contest,
+    required this.visibility,
+    required this.policyText,
+    required this.listPublicly,
+  });
+
+  final Contest contest;
+  final PublicationVisibility visibility;
+  final String policyText;
+  final bool? listPublicly;
+
+  @override
+  State<_PublishDialog> createState() => _PublishDialogState();
+}
+
+class _PublishDialogState extends State<_PublishDialog> {
+  late bool _listPublicly = widget.listPublicly ?? false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final visibility = _listPublicly
+        ? PublicationVisibility.public
+        : widget.visibility;
+    return AlertDialog(
       key: const ValueKey('publish-dialog'),
+      scrollable: true,
       title: Text(l10n.publishDialogTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -27,30 +68,43 @@ Future<bool> confirmPublish(
           const SizedBox(height: 12),
           Text(
             key: const ValueKey('publish-dialog-revision'),
-            l10n.publishDialogRevision('${contest.revision}'),
+            l10n.publishDialogRevision('${widget.contest.revision}'),
           ),
           Text(
             key: const ValueKey('publish-dialog-visibility'),
             l10n.publishDialogVisibility(l10n.visibilityName(visibility)),
           ),
-          Text(key: const ValueKey('publish-dialog-policy'), policyText),
+          Text(key: const ValueKey('publish-dialog-policy'), widget.policyText),
+          if (widget.listPublicly != null) ...[
+            const SizedBox(height: 8),
+            CheckboxListTile(
+              key: const ValueKey('publish-dialog-public'),
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              title: Text(l10n.publishDialogListPublicly),
+              subtitle: Text(l10n.publishDialogListPubliclyHint),
+              value: _listPublicly,
+              onChanged: (value) =>
+                  setState(() => _listPublicly = value ?? false),
+            ),
+          ],
         ],
       ),
       actions: [
         TextButton(
           key: const ValueKey('publish-dialog-cancel'),
-          onPressed: () => Navigator.of(context).pop(false),
+          onPressed: () => Navigator.of(context).pop(),
           child: Text(l10n.publicationDialogCancel),
         ),
         FilledButton(
           key: const ValueKey('publish-dialog-confirm'),
-          onPressed: () => Navigator.of(context).pop(true),
+          onPressed: () =>
+              Navigator.of(context).pop((listPublicly: _listPublicly)),
           child: Text(l10n.publishDialogConfirm),
         ),
       ],
-    ),
-  );
-  return confirmed ?? false;
+    );
+  }
 }
 
 /// Asks the director to confirm listing the publication on the public site.

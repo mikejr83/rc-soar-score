@@ -3,7 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
@@ -82,7 +82,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -90,7 +91,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -8934,6 +8937,18 @@ abstract class AppLocalizations {
   /// **'Results published.'**
   String get publicationPublishedDone;
 
+  /// Snackbar when publishing worked but making the publication Public failed. Make public is the button's label.
+  ///
+  /// In en, this message translates to:
+  /// **'Results published, but not made public. Use Make public to try again.'**
+  String get publicationPublishedNotPublic;
+
+  /// Snackbar after publishing and making the publication Public.
+  ///
+  /// In en, this message translates to:
+  /// **'Results published and listed publicly.'**
+  String get publicationPublishedPublicDone;
+
   /// Publication card: when the results were last published.
   ///
   /// In en, this message translates to:
@@ -8943,7 +8958,7 @@ abstract class AppLocalizations {
   /// What publishing does, shown on the publication card before the first publish.
   ///
   /// In en, this message translates to:
-  /// **'Publishing puts a copy of the results on the public site. It starts Unlisted: only people with the link can see it.'**
+  /// **'Publishing puts a copy of the results on the public site. You choose whether to list it publicly or share it only by link.'**
   String get publicationScopeUnpublished;
 
   /// Reason publishing is disabled while nobody is signed in.
@@ -9035,6 +9050,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Publish'**
   String get publishDialogConfirm;
+
+  /// Publish dialog: checkbox that also makes the publication Public.
+  ///
+  /// In en, this message translates to:
+  /// **'List publicly on the public site'**
+  String get publishDialogListPublicly;
+
+  /// Publish dialog: what the list publicly checkbox does.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone can find the results.'**
+  String get publishDialogListPubliclyHint;
 
   /// Publish dialog: the contest revision that will be published.
   ///
