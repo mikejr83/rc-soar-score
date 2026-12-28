@@ -599,16 +599,29 @@ class PilotImportController extends ChangeNotifier {
     return switch (s.choice) {
       PilotImportChoice.skip => false,
       PilotImportChoice.add => true,
-      // A corrected link or approved source details change no participant,
-      // but are asked for again when they are not saved.
-      PilotImportChoice.update =>
-        !match.isUnchanged ||
-            match.remembered &&
-                (match.sourceChanged ||
-                    s.targetProfileId != null &&
-                        !match.candidateIds.contains(s.targetProfileId)),
+      PilotImportChoice.update => !match.isUnchanged || _savesLink(s),
     };
   });
+
+  /// Whether saving [s] changes only what is remembered about its GliderScore
+  /// pilot, with no participant detail to write: a first link, a corrected one
+  /// or approved source details.
+  bool _savesLink(PilotImportSelection s) {
+    final match = s.match;
+    if (!match.remembered) {
+      return _remembersLinks && match.draft.sourcePilotNo != null;
+    }
+    return match.sourceChanged ||
+        s.targetProfileId != null &&
+            !match.candidateIds.contains(s.targetProfileId);
+  }
+
+  /// Whether [apply] saves which participant each GliderScore pilot is.
+  bool get _remembersLinks =>
+      source == PilotImportSource.gliderScore &&
+      store is PilotImportLinkStore &&
+      !_oneTime &&
+      !_managedElsewhere;
 
   /// The review's choices, with every pilot [include] refuses skipped.
   List<PilotImportSelection> _only(

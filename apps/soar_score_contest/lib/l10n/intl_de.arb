@@ -16206,5 +16206,9 @@
   "@workspaceSuggestionDismissed": {
     "description": "Snackbar after dismissing a completion suggestion."
   },
-  "workspaceSuggestionDismissed": "Vorschlag abgelehnt. Er erscheint wieder, wenn weitere 48 Stunden ohne Wertungen vergehen."
+  "workspaceSuggestionDismissed": "Vorschlag abgelehnt. Er erscheint wieder, wenn weitere 48 Stunden ohne Wertungen vergehen.",
+  "importWizardLinksOnly": "Es ändern sich keine Teilnehmerdaten. Der Import speichert, welcher Teilnehmer welchem GliderScore-Piloten entspricht, damit der nächste Import sie erkennt.",
+  "@importWizardLinksOnly": {
+    "description": "Note on the review step when only the links between GliderScore pilots and participants are saved."
+  }
 }

@@ -283,7 +283,8 @@ class _PilotImportPageState extends State<PilotImportPage>
           ],
         ),
       if (_c.review!.matches.isNotEmpty &&
-          _c.review!.matches.every((m) => m.isUnchanged))
+          _c.review!.matches.every((m) => m.isUnchanged) &&
+          _nothingToWrite)
         WizardBanner(
           key: const ValueKey('pilot-import-nothing-new'),
           tone: WizardBannerTone.info,

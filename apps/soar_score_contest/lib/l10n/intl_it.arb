@@ -16206,5 +16206,9 @@
   "@workspaceSuggestionDismissed": {
     "description": "Snackbar after dismissing a completion suggestion."
   },
-  "workspaceSuggestionDismissed": "Suggerimento ignorato. Tornerà se altre 48 ore passano senza punteggi."
+  "workspaceSuggestionDismissed": "Suggerimento ignorato. Tornerà se altre 48 ore passano senza punteggi.",
+  "importWizardLinksOnly": "Nessun dato dei partecipanti cambia. L'importazione salva a quale partecipante corrisponde ogni pilota GliderScore, così la prossima importazione li riconosce.",
+  "@importWizardLinksOnly": {
+    "description": "Note on the review step when only the links between GliderScore pilots and participants are saved."
+  }
 }

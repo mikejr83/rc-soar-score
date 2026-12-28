@@ -588,6 +588,55 @@ void main() {
     expect(store.restored, isEmpty);
   });
 
+  testWidgets('only a corrected link to save is still saved, and said so', (
+    tester,
+  ) async {
+    final plan = const GliderScoreRestoreMapper()
+        .map(competitionsSnapshot())
+        .firstWhere((p) => p.sourceCompNo == 1);
+    store.targets[1] = earlierImport(
+      storedHash: plan.contentHash,
+      storedCompleted: true,
+    );
+    for (final (no, first, last) in [
+      (1, 'Ada', 'Lovelace'),
+      (2, 'Bo', 'Nilsson'),
+    ]) {
+      final known = profile(first: first, last: last);
+      store.profiles = [...store.profiles, known];
+      store.links.add(
+        PilotImportLink(
+          id: Id.create(),
+          ownerAccountId: known.ownerAccountId,
+          sourcePilotNo: no,
+          participantProfileId: known.id,
+          sourceValues: PilotImportMatcher.sourceValues(
+            PilotDraft(sourcePilotNo: no, firstName: first, lastName: last),
+          ),
+          createdAt: DateTime.utc(2026),
+          updatedAt: DateTime.utc(2026),
+        ),
+      );
+    }
+    final other = profile(first: 'Other', last: 'Person');
+    store.profiles = [...store.profiles, other];
+    final h = await open(tester);
+    await h.next();
+    await h.tap('competition-import-row-1');
+    await h.next();
+    await h.tap('pilot-import-choice-1-other');
+    await tester.tap(importKey('pilot-picker-${other.id.value}'));
+    await tester.pumpAndSettle();
+    await h.next();
+    expect(importKey('competition-import-nothing'), findsNothing);
+    expect(importKey('import-links-only'), findsOneWidget);
+    await h.next();
+    expect(
+      store.links.singleWhere((l) => l.sourcePilotNo == 1).participantProfileId,
+      other.id,
+    );
+  });
+
   group('leaving', () {
     testWidgets('asks only when there are choices to lose', (tester) async {
       final h = await open(tester);

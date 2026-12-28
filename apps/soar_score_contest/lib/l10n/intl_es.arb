@@ -16206,5 +16206,9 @@
   "@workspaceSuggestionDismissed": {
     "description": "Snackbar after dismissing a completion suggestion."
   },
-  "workspaceSuggestionDismissed": "Sugerencia descartada. Volverá si pasan otras 48 horas sin puntuaciones."
+  "workspaceSuggestionDismissed": "Sugerencia descartada. Volverá si pasan otras 48 horas sin puntuaciones.",
+  "importWizardLinksOnly": "No cambia ningún dato de los participantes. La importación guarda qué participante es cada piloto de GliderScore, para que la próxima importación los reconozca.",
+  "@importWizardLinksOnly": {
+    "description": "Note on the review step when only the links between GliderScore pilots and participants are saved."
+  }
 }

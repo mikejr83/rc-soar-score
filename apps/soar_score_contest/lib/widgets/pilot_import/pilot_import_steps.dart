@@ -79,6 +79,10 @@ class PilotReviewStep extends StatelessWidget {
             ),
           ],
         ),
+        if (plan.added + plan.updated == 0) ...[
+          const SizedBox(height: 20),
+          const ImportLinksOnlyNote(),
+        ],
         if (stays.isNotEmpty) ...[
           const SizedBox(height: 20),
           ImportCard(

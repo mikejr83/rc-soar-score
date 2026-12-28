@@ -50,6 +50,7 @@ class ImportReviewStep extends StatelessWidget {
           ]
         : [
             _tiles(l10n),
+            if (_linksOnly) const ImportLinksOnlyNote(),
             ..._sections(context, l10n),
             _stays(context, l10n),
             ImportHintBox(
@@ -71,6 +72,12 @@ class ImportReviewStep extends StatelessWidget {
         ],
       ],
     );
+  }
+
+  /// Whether all the import saves is who the GliderScore pilots are.
+  bool get _linksOnly {
+    final s = controller.summary;
+    return s.created + s.replaced + s.newPilots + s.updatedPilots == 0;
   }
 
   Widget _tiles(AppLocalizations l10n) {

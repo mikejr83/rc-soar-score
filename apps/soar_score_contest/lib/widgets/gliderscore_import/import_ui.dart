@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../page_states/status_label.dart';
 
 /// How much room the import wizard has. Text size counts as well as width, so
@@ -707,4 +708,17 @@ class ImportTileGroup extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Says that an import with no participant or contest to write still saves who
+/// the GliderScore pilots are.
+class ImportLinksOnlyNote extends StatelessWidget {
+  const ImportLinksOnlyNote({super.key});
+
+  @override
+  Widget build(BuildContext context) => ImportHintBox(
+    key: const ValueKey('import-links-only'),
+    icon: Icons.link,
+    child: Text(AppLocalizations.of(context).importWizardLinksOnly),
+  );
 }

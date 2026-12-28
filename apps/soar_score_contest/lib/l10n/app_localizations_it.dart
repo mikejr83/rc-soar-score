@@ -2508,6 +2508,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get importWizardLinked => 'Collegato a';
 
   @override
+  String get importWizardLinksOnly =>
+      'Nessun dato dei partecipanti cambia. L\'importazione salva a quale partecipante corrisponde ogni pilota GliderScore, così la prossima importazione li riconosce.';
+
+  @override
   String get importWizardLinksReason =>
       'Scegli prima come importare senza i collegamenti memorizzati.';
 

@@ -105,11 +105,35 @@ class FakePilotImportStore implements PilotImportStore, PilotImportLinkStore {
           }
       }
     }
+    if (rememberLinks) _remember(selections);
     return PilotImportOutcome(
       added: added,
       updated: updated,
       unchanged: unchanged,
       skipped: skipped,
     );
+  }
+
+  void _remember(List<PilotImportSelection> selections) {
+    final now = DateTime.utc(2026);
+    for (final s in selections) {
+      final no = s.match.draft.sourcePilotNo;
+      if (no == null || s.choice == PilotImportChoice.skip) continue;
+      links = [
+        for (final link in links)
+          if (link.sourcePilotNo != no) link,
+        PilotImportLink(
+          id: Id.create(),
+          ownerAccountId: Id.create(),
+          sourcePilotNo: no,
+          participantProfileId: s.choice == PilotImportChoice.add
+              ? s.newProfileId
+              : s.targetProfileId ?? s.match.candidateIds.single,
+          sourceValues: PilotImportMatcher.sourceValues(s.match.draft),
+          createdAt: now,
+          updatedAt: now,
+        ),
+      ];
+    }
   }
 }

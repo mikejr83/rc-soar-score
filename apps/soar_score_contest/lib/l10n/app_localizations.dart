@@ -3355,6 +3355,12 @@ abstract class AppLocalizations {
   /// **'Linked to'**
   String get importWizardLinked;
 
+  /// Note on the review step when only the links between GliderScore pilots and participants are saved.
+  ///
+  /// In en, this message translates to:
+  /// **'No participant details change. The import saves which participant each GliderScore pilot is, so the next import recognises them.'**
+  String get importWizardLinksOnly;
+
   /// Why Continue is off.
   ///
   /// In en, this message translates to:

@@ -16206,5 +16206,9 @@
   "importWizardKeepReviewing": "Seguir revisando",
   "@importWizardKeepReviewing": {
     "description": "Button that stays in the import."
+  },
+  "importWizardLinksOnly": "No cambia ningún dato de los participantes. La importación guarda qué participante es cada piloto de GliderScore, para que la próxima importación los reconozca.",
+  "@importWizardLinksOnly": {
+    "description": "Note on the review step when only the links between GliderScore pilots and participants are saved."
   }
 }

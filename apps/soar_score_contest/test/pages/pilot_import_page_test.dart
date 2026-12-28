@@ -206,18 +206,74 @@ void main() {
     expect(saved(3).targetProfileId, erin);
   });
 
+  const erinUnchanged = {
+    'PilotNo': 2,
+    'FirstName': 'Erin',
+    'LastName': 'Existing',
+    'Email': 'e@x.test',
+  };
+
+  testWidgets('first links are saved when no participant changes', (
+    tester,
+  ) async {
+    final before = store.profiles;
+    var h = await open(tester, pilots: [erinUnchanged]);
+    expect(importKey('pilot-import-nothing-new'), findsNothing);
+    await h.next();
+    expect(importKey('pilot-import-nothing'), findsNothing);
+    expect(importKey('import-links-only'), findsOneWidget);
+    await h.next();
+    expect(importKey('pilot-import-summary'), findsOneWidget);
+    expect(saved(2).choice, PilotImportChoice.update);
+    expect(store.rememberedLinks, [true]);
+    expect(store.links.single.sourcePilotNo, 2);
+    expect(store.links.single.participantProfileId, before[0].id);
+    expect(store.profiles, before);
+    await h.next();
+    expect(h.location, participantsPath);
+
+    // The same file again knows the pilot, so nothing is left to save.
+    await tester.pumpWidget(const SizedBox());
+    h = await open(tester, pilots: [erinUnchanged]);
+    expect(importKey('pilot-import-nothing-new'), findsOneWidget);
+    await h.next();
+    expect(importKey('pilot-import-nothing'), findsOneWidget);
+    expect(store.applied, hasLength(1));
+  });
+
+  testWidgets('without remembered links an unchanged pilot saves nothing', (
+    tester,
+  ) async {
+    store.managedElsewhere = true;
+    final h = await open(tester, pilots: [erinUnchanged]);
+    await h.tap('pilot-import-without-links');
+    await h.tap('pilot-import-row-2');
+    await h.next();
+    expect(importKey('pilot-import-nothing'), findsOneWidget);
+  });
+
   testWidgets('nothing new writes nothing, and closes', (tester) async {
-    final h = await open(
-      tester,
-      pilots: [
-        {
-          'PilotNo': 2,
-          'FirstName': 'Erin',
-          'LastName': 'Existing',
-          'Email': 'e@x.test',
-        },
-      ],
+    final erin = store.profiles[0];
+    final now = DateTime.utc(2026);
+    store.links.add(
+      PilotImportLink(
+        id: Id.create(),
+        ownerAccountId: erin.ownerAccountId,
+        sourcePilotNo: 2,
+        participantProfileId: erin.id,
+        sourceValues: PilotImportMatcher.sourceValues(
+          const PilotDraft(
+            sourcePilotNo: 2,
+            firstName: 'Erin',
+            lastName: 'Existing',
+            email: 'e@x.test',
+          ),
+        ),
+        createdAt: now,
+        updatedAt: now,
+      ),
     );
+    final h = await open(tester, pilots: [erinUnchanged]);
     expect(importKey('pilot-import-nothing-new'), findsOneWidget);
     await h.next();
     expect(importKey('pilot-import-nothing'), findsOneWidget);

@@ -2714,6 +2714,15 @@
   "@importWizardLinked": {
     "description": "Label above the participant a pilot is linked to."
   },
+  "@importWizardLinksOnly": {
+    "description": "Note on the review step when only the links between GliderScore pilots and participants are saved.",
+    "x-translations": {
+      "de": "Es ändern sich keine Teilnehmerdaten. Der Import speichert, welcher Teilnehmer welchem GliderScore-Piloten entspricht, damit der nächste Import sie erkennt.",
+      "es": "No cambia ningún dato de los participantes. La importación guarda qué participante es cada piloto de GliderScore, para que la próxima importación los reconozca.",
+      "fr": "Aucune information de participant ne change. L'importation enregistre à quel participant correspond chaque pilote GliderScore, afin que la prochaine importation les reconnaisse.",
+      "it": "Nessun dato dei partecipanti cambia. L'importazione salva a quale partecipante corrisponde ogni pilota GliderScore, così la prossima importazione li riconosce."
+    }
+  },
   "@importWizardLinksReason": {
     "description": "Why Continue is off."
   },
@@ -15197,6 +15206,7 @@
   "importWizardLeaveCompetitions": "{count, plural, =1{Your choice of 1 competition will be lost.} other{Your choice of {count} competitions will be lost.}}",
   "importWizardLeaveTitle": "Leave the import?",
   "importWizardLinked": "Linked to",
+  "importWizardLinksOnly": "No participant details change. The import saves which participant each GliderScore pilot is, so the next import recognises them.",
   "importWizardLinksReason": "Choose how to import without the remembered links first.",
   "importWizardLinksTitle": "Another computer manages the remembered links",
   "importWizardMarkCompleted": "Mark {name} Completed",
