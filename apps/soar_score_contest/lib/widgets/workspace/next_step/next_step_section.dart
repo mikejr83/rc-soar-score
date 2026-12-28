@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:logging/logging.dart';
 import 'package:soar_score_core/soar_score_core.dart';
@@ -10,7 +12,6 @@ import '../../../services/workspace/next_step/next_step_action.dart';
 import '../../../services/workspace/next_step/next_step_kind.dart';
 import '../../../services/workspace/next_step/next_step_resolver.dart';
 import '../../../services/workspace/next_step/next_step_target.dart';
-import '../../invitations/send_invitations_flow.dart';
 import '../invitations/workspace_invitations.dart';
 import '../workspace_scope.dart';
 import '../controls/contest_transition_runner.dart';
@@ -102,21 +103,9 @@ class _NextStepSectionState extends State<NextStepSection> {
           suggestInvitations: suggest,
           onSendInvitations: invitations.session?.sending ?? true
               ? null
-              : () => _sendInvitations(invitations),
+              : () => unawaited(invitations.send(context, missingOnly: true)),
         );
       },
-    );
-  }
-
-  // The same confirmation and send as the invitations card.
-  Future<void> _sendInvitations(WorkspaceInvitations invitations) async {
-    final session = invitations.session;
-    if (session == null) return;
-    await sendInvitationsGuarded(
-      context,
-      session,
-      invitations.targets,
-      names: invitations.names,
     );
   }
 

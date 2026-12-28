@@ -432,6 +432,59 @@ void main() {
       });
     }
 
+    // Opens the next step's dialog, then lets a sync reload the invitations.
+    Future<void> syncWhileConfirming(
+      WidgetTester tester,
+      _Source source, {
+      void Function()? change,
+    }) async {
+      PilotInvitationSources.current = source;
+      final sync = FakeAppSync();
+      await _pump(tester, openServer(), sync: sync);
+      await tester.tap(find.byKey(optional));
+      await tester.pumpAndSettle();
+      change?.call();
+      sync.state = AppSyncState(
+        scopes: {ContestScopeKey(contestId): SyncScopeSummary(dataRevision: 1)},
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('cards-send-confirm')));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a sync during the confirmation still sends once', (
+      tester,
+    ) async {
+      final source = _Source();
+      await syncWhileConfirming(tester, source);
+
+      expect(tester.takeException(), isNull);
+      expect(source.sent.single, hasLength(4));
+      expect(find.byKey(optional), findsNothing);
+      expect(
+        find.textContaining('All 4 pilots have a QR code'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('nothing is sent if a sync brought everyone a link', (
+      tester,
+    ) async {
+      final source = _Source();
+      await syncWhileConfirming(
+        tester,
+        source,
+        change: () {
+          for (final p in matrixParticipations()) {
+            source.links[p.id.value] = 'https://x.test/${p.id.value}';
+          }
+        },
+      );
+
+      expect(source.sent, isEmpty);
+      expect(find.byKey(optional), findsNothing);
+    });
+
     testWidgets('losing the connection withdraws the offer', (tester) async {
       PilotInvitationSources.current = _Source();
       final connectivity = FakeAppConnectivity();

@@ -8,7 +8,6 @@ import '../../../l10n/app_localizations.dart';
 import '../../../router.dart';
 import '../../../services/reports/report_kind.dart';
 import '../../../services/reports/report_launcher.dart';
-import '../../invitations/send_invitations_flow.dart';
 import '../../sync/reload_on_sync.dart';
 import 'workspace_invitations.dart';
 
@@ -119,14 +118,7 @@ class InvitationsSection extends StatelessWidget {
                   FilledButton.icon(
                     key: const ValueKey('workspace-invitations-send'),
                     onPressed: canSend
-                        ? () async {
-                            await sendInvitationsGuarded(
-                              context,
-                              session,
-                              targets,
-                              names: invitations.names,
-                            );
-                          }
+                        ? () => unawaited(invitations.send(context))
                         : null,
                     icon: const Icon(Icons.campaign),
                     label: Text(

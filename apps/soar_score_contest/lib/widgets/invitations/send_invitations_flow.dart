@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
@@ -224,6 +225,15 @@ Future<void> showInvitationEmailResult(
   );
 }
 
+/// What would be sent if the director confirmed now: the live session, who it
+/// is for and their names. [unavailable] says why nothing can be sent.
+typedef InvitationSendPlan = ({
+  PilotInvitationSession session,
+  List<Id> participations,
+  InvitationNames names,
+  String? unavailable,
+});
+
 /// Confirms, then sends invitations to [participations]: links for those
 /// without one, and an email with the link to every pilot who has an address.
 /// Every entry point (the cards, the workspace and the participants list)
@@ -235,31 +245,55 @@ Future<void> showInvitationEmailResult(
 /// instead of failing a request. With [announce] the result is said in a snack
 /// bar; the cards show it in their banners instead. Pilots whose email did not
 /// go out are always listed in a dialog, whatever [announce] says.
+///
+/// A page that can reload its invitations while the dialog is open passes
+/// [current], read after each confirmation. The send then goes through the
+/// session it names; if who it is for has changed, the director is asked
+/// again, and if there is nobody left nothing is sent.
 Future<bool> sendInvitationsGuarded(
   BuildContext context,
   PilotInvitationSession session,
   List<Id> participations, {
   bool announce = true,
   InvitationNames names = const {},
+  InvitationSendPlan? Function()? current,
 }) async {
-  if (participations.isEmpty) return false;
-  if (!_reachable(context)) return false;
-  final emailedBefore = [
-    for (final id in participations)
-      if (session.invitations.emailKindOf(id) == InvitationEmailKind.emailed)
-        id,
-  ].length;
-  if (!await confirmSendInvitations(
-    context,
-    participations,
-    names: names,
-    emailedBefore: emailedBefore,
-  )) {
-    return false;
+  while (true) {
+    if (participations.isEmpty) return false;
+    if (!_reachable(context)) return false;
+    final emailedBefore = [
+      for (final id in participations)
+        if (session.invitations.emailKindOf(id) == InvitationEmailKind.emailed)
+          id,
+    ].length;
+    if (!await confirmSendInvitations(
+      context,
+      participations,
+      names: names,
+      emailedBefore: emailedBefore,
+    )) {
+      return false;
+    }
+    // The page may have been left, or the connection lost, while the dialog
+    // was open.
+    if (!context.mounted || !_reachable(context)) return false;
+    if (current == null) break;
+    final plan = current();
+    if (plan == null) return false;
+    final unavailable = plan.unavailable;
+    if (unavailable != null) {
+      _say(context, unavailable);
+      return false;
+    }
+    final unchanged = setEquals(
+      {for (final id in participations) id.value},
+      {for (final id in plan.participations) id.value},
+    );
+    session = plan.session;
+    participations = plan.participations;
+    names = plan.names;
+    if (unchanged) break;
   }
-  // The page may have been left, or the connection lost, while the dialog
-  // was open.
-  if (!context.mounted || !_reachable(context)) return false;
   final ok = await session.send(participations);
   // The send itself is finished either way; only the message needs a page.
   if (!context.mounted) return ok;

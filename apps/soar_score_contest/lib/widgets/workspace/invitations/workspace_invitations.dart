@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
+import 'package:soar_score_api/soar_score_api.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import '../../../api_client_provider.dart';
@@ -25,6 +28,12 @@ class WorkspaceInvitations extends ChangeNotifier {
   bool _loading = true;
   bool _failed = false;
   bool _disposed = false;
+
+  // Where the last load read from, and whether one is owed because it was
+  // asked for, or answered, while a send was using the session.
+  ApiClient? _client;
+  ApiClient? _publication;
+  bool _reloadOwed = false;
 
   /// Counts the loads started; a result of an earlier one is dropped.
   int _generation = 0;
@@ -77,19 +86,65 @@ class WorkspaceInvitations extends ChangeNotifier {
         unavailableReason(context) == null;
   }
 
+  /// Confirms and sends, for either card. The invitations may be read again
+  /// while the dialog is open (a sync, say), so who it is for is read again
+  /// once confirmed. With [missingOnly] nothing is ever sent a second time.
+  Future<void> send(BuildContext context, {bool missingOnly = false}) async {
+    final session = _session;
+    if (session == null) return;
+    final l10n = AppLocalizations.of(context);
+    await sendInvitationsGuarded(
+      context,
+      session,
+      missingOnly ? missing : targets,
+      names: _names,
+      current: () {
+        final live = _session;
+        if (_disposed || live == null) return null;
+        return (
+          session: live,
+          participations: missingOnly ? missing : targets,
+          names: _names,
+          unavailable: _failed
+              ? l10n.invitationsLoadFailed
+              : unavailableReason(context),
+        );
+      },
+    );
+  }
+
+  // A send holds the session; the reload it put off runs when it ends.
+  void _sessionChanged() {
+    notifyListeners();
+    if (_reloadOwed && !(_session?.sending ?? false)) {
+      _reloadOwed = false;
+      unawaited(_read());
+    }
+  }
+
   @override
   void dispose() {
     _disposed = true;
-    _session?.removeListener(notifyListeners);
+    _session?.removeListener(_sessionChanged);
     _session?.dispose();
     super.dispose();
   }
 
   /// Reads the participants and their invitations, again when called again.
-  Future<void> load(BuildContext context) async {
+  Future<void> load(BuildContext context) {
+    _client = apiClientOf(context);
+    _publication = publicationClientOf(context);
+    return _read();
+  }
+
+  Future<void> _read() async {
+    if (_session?.sending ?? false) {
+      _reloadOwed = true;
+      return;
+    }
     final generation = ++_generation;
-    final client = apiClientOf(context);
-    final publication = publicationClientOf(context);
+    final client = _client;
+    final publication = _publication;
     if (client == null || publication == null) {
       _loading = false;
       _failed = true;
@@ -140,7 +195,13 @@ class WorkspaceInvitations extends ChangeNotifier {
         session.dispose();
         return;
       }
-      _session?.removeListener(notifyListeners);
+      // A send started while this was reading: keep its session.
+      if (_session?.sending ?? false) {
+        session.dispose();
+        _reloadOwed = true;
+        return;
+      }
+      _session?.removeListener(_sessionChanged);
       _session?.dispose();
       _pilots = [
         for (final p in participations)
@@ -155,7 +216,7 @@ class WorkspaceInvitations extends ChangeNotifier {
           if (invitable(p) && profiles[p.participantProfileId.value] != null)
             p.id.value: profiles[p.participantProfileId.value]!,
       };
-      _session = session..addListener(notifyListeners);
+      _session = session..addListener(_sessionChanged);
       _loading = false;
       _failed = session.phase == InvitationPhase.loadFailed;
       notifyListeners();
