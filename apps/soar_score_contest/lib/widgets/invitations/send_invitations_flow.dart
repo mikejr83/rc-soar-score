@@ -247,7 +247,8 @@ typedef InvitationSendPlan = ({
 /// go out are always listed in a dialog, whatever [announce] says.
 ///
 /// A page that can reload its invitations while the dialog is open passes
-/// [current], read after each confirmation. The send then goes through the
+/// [current], read after each confirmation and after any reload still running
+/// then. The send then goes through the
 /// session it names; if who it is for has changed, the director is asked
 /// again, and if there is nobody left nothing is sent.
 Future<bool> sendInvitationsGuarded(
@@ -256,7 +257,7 @@ Future<bool> sendInvitationsGuarded(
   List<Id> participations, {
   bool announce = true,
   InvitationNames names = const {},
-  InvitationSendPlan? Function()? current,
+  Future<InvitationSendPlan?> Function()? current,
 }) async {
   while (true) {
     if (participations.isEmpty) return false;
@@ -278,8 +279,9 @@ Future<bool> sendInvitationsGuarded(
     // was open.
     if (!context.mounted || !_reachable(context)) return false;
     if (current == null) break;
-    final plan = current();
-    if (plan == null) return false;
+    final plan = await current();
+    // Waiting for the plan can take as long as a read does.
+    if (plan == null || !context.mounted || !_reachable(context)) return false;
     final unavailable = plan.unavailable;
     if (unavailable != null) {
       _say(context, unavailable);

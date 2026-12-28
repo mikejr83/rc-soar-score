@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -23,6 +25,9 @@ class _Source implements PilotInvitationSource {
 
   bool synchronized = true;
 
+  /// While set, reads wait for it.
+  Completer<void>? hold;
+
   final bool failSend;
   final bool failReadAfterSend;
   final sent = <List<Id>>[];
@@ -30,6 +35,7 @@ class _Source implements PilotInvitationSource {
 
   @override
   Future<PilotInvitations> read(ApiClient client, Id contestId) async {
+    await hold?.future;
     if (failReadAfterSend && sent.isNotEmpty) {
       return const PilotInvitations(loadFailed: true);
     }
@@ -483,6 +489,57 @@ void main() {
 
       expect(source.sent, isEmpty);
       expect(find.byKey(optional), findsNothing);
+    });
+
+    testWidgets('confirming waits for a reload still running', (tester) async {
+      final source = _Source();
+      PilotInvitationSources.current = source;
+      final sync = FakeAppSync();
+      await _pump(tester, openServer(), sync: sync);
+      await tester.tap(find.byKey(optional));
+      await tester.pumpAndSettle();
+      final hold = source.hold = Completer<void>();
+      sync.state = AppSyncState(
+        scopes: {ContestScopeKey(contestId): SyncScopeSummary(dataRevision: 1)},
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('cards-send-confirm')));
+      await tester.pumpAndSettle();
+
+      expect(source.sent, isEmpty);
+      expect(
+        tester.widget<OutlinedButton>(find.byKey(optional)).onPressed,
+        isNull,
+      );
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.byKey(const ValueKey('workspace-invitations-send')),
+            )
+            .onPressed,
+        isNull,
+      );
+
+      // The reload brings two pilots a link, so the director is asked again.
+      final ids = [for (final p in matrixParticipations()) p.id];
+      final covered = ids.take(2).toList();
+      for (final id in covered) {
+        source.links[id.value] = 'https://x.test/${id.value}';
+      }
+      source.hold = null;
+      hold.complete();
+      await tester.pumpAndSettle();
+      expect(source.sent, isEmpty);
+      await tester.tap(find.byKey(const ValueKey('cards-send-confirm')));
+      await tester.pumpAndSettle();
+
+      expect(source.sent.single, hasLength(2));
+      expect(source.sent.single.toSet().intersection(covered.toSet()), isEmpty);
+      expect(find.byKey(optional), findsNothing);
+      expect(
+        find.textContaining('All 4 pilots have a QR code'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('losing the connection withdraws the offer', (tester) async {

@@ -101,7 +101,8 @@ class _NextStepSectionState extends State<NextStepSection> {
           onPressed: (action) =>
               _onPressed(scope, facts.latestScore?.setAt, action),
           suggestInvitations: suggest,
-          onSendInvitations: invitations.session?.sending ?? true
+          onSendInvitations:
+              invitations.busy || (invitations.session?.sending ?? true)
               ? null
               : () => unawaited(invitations.send(context, missingOnly: true)),
         );

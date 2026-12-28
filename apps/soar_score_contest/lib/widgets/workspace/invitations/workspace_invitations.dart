@@ -35,6 +35,11 @@ class WorkspaceInvitations extends ChangeNotifier {
   ApiClient? _publication;
   bool _reloadOwed = false;
 
+  // The newest read while it runs, and whether a send is under way from the
+  // first confirmation on.
+  Future<void>? _reading;
+  bool _busy = false;
+
   /// Counts the loads started; a result of an earlier one is dropped.
   int _generation = 0;
 
@@ -43,6 +48,10 @@ class WorkspaceInvitations extends ChangeNotifier {
   InvitationNames get names => _names;
   bool get loading => _loading;
   bool get failed => _failed;
+
+  /// True from a press of send until it ends, including while it waits for a
+  /// reload, so it cannot be started twice.
+  bool get busy => _busy;
 
   /// The pilots and helpers without a link.
   List<Id> get missing {
@@ -91,26 +100,40 @@ class WorkspaceInvitations extends ChangeNotifier {
   /// once confirmed. With [missingOnly] nothing is ever sent a second time.
   Future<void> send(BuildContext context, {bool missingOnly = false}) async {
     final session = _session;
-    if (session == null) return;
+    if (session == null || _busy) return;
     final l10n = AppLocalizations.of(context);
-    await sendInvitationsGuarded(
-      context,
-      session,
-      missingOnly ? missing : targets,
-      names: _names,
-      current: () {
-        final live = _session;
-        if (_disposed || live == null) return null;
-        return (
-          session: live,
-          participations: missingOnly ? missing : targets,
-          names: _names,
-          unavailable: _failed
-              ? l10n.invitationsLoadFailed
-              : unavailableReason(context),
-        );
-      },
-    );
+    _setBusy(true);
+    try {
+      await sendInvitationsGuarded(
+        context,
+        session,
+        missingOnly ? missing : targets,
+        names: _names,
+        current: () async {
+          // A reload still running may know of links this session does not.
+          while (_reading != null) {
+            await _reading;
+          }
+          final live = _session;
+          if (_disposed || live == null || !context.mounted) return null;
+          return (
+            session: live,
+            participations: missingOnly ? missing : targets,
+            names: _names,
+            unavailable: _failed
+                ? l10n.invitationsLoadFailed
+                : unavailableReason(context),
+          );
+        },
+      );
+    } finally {
+      _setBusy(false);
+    }
+  }
+
+  void _setBusy(bool value) {
+    _busy = value;
+    if (!_disposed) notifyListeners();
   }
 
   // A send holds the session; the reload it put off runs when it ends.
@@ -137,7 +160,15 @@ class WorkspaceInvitations extends ChangeNotifier {
     return _read();
   }
 
-  Future<void> _read() async {
+  Future<void> _read() {
+    late final Future<void> read;
+    read = _readNow().whenComplete(() {
+      if (identical(_reading, read)) _reading = null;
+    });
+    return _reading = read;
+  }
+
+  Future<void> _readNow() async {
     if (_session?.sending ?? false) {
       _reloadOwed = true;
       return;

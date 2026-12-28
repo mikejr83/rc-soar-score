@@ -71,6 +71,7 @@ class InvitationsSection extends StatelessWidget {
     final canSend =
         session != null &&
         !session.sending &&
+        !invitations.busy &&
         targets.isNotEmpty &&
         reason == null;
     return Card(
