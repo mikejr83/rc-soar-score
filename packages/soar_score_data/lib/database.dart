@@ -168,7 +168,7 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       tablesFor(profile, allTables);
 
   /// The schema version this build creates and upgrades to.
-  static const int currentSchemaVersion = 8;
+  static const int currentSchemaVersion = 9;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -186,7 +186,7 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       }
     },
     onUpgrade: (m, from, to) async {
-      if (from < 1 || to != 8 || from >= to) {
+      if (from < 1 || to != 9 || from >= to) {
         throw UnsupportedError(
           'Schema upgrade from $from to $to is not supported.',
         );
@@ -197,7 +197,11 @@ class SoarScoreDatabase extends _$SoarScoreDatabase {
       if (from <= 4) await _upgradeVersion4To5();
       if (from <= 5) await _upgradeVersion5To6(m);
       if (from <= 6) await _upgradeVersion6To7();
-      await upgradeVersion7To8(this);
+      if (from <= 7) await upgradeVersion7To8(this);
+      // Version 8 to 9 (F3K, #1275) changes no table: `F3K` was always an
+      // accepted discipline type. The version alone keeps an app that cannot
+      // score F3K from receiving or importing it, through the sync floor and
+      // the contest file check.
     },
   );
 

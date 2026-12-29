@@ -317,8 +317,8 @@ class ContestImporter {
         'This file format (${header.formatVersion}) is not supported.',
       ),
     if (header.schemaVersion != _db.schemaVersion &&
-        !((_db.schemaVersion == 8 &&
-            header.schemaVersion <= 7 &&
+        !((_db.schemaVersion == 9 &&
+            header.schemaVersion <= 8 &&
             header.schemaVersion >= 1)))
       ImportRefusal(
         'schema_mismatch',

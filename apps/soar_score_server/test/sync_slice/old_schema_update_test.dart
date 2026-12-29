@@ -22,8 +22,8 @@ import 'sync_slice_support.dart';
 /// (426) before the installation is even looked up.
 ///
 /// The hosted server accepts every schema from `SyncProtocol.minSchemaVersion`
-/// (8) up to the database's (8), so "old" here means below that floor: schema 7
-/// (v0.2.1), which cannot read the discipline type `F5L` (#1259). A client on
+/// (9) up to the database's (9), so "old" here means below that floor: schema 8,
+/// whose app can read an F3K contest but not score it (#1275). A client on
 /// the oldest accepted schema syncs instead of being told to update (issue
 /// #90). The unit-level contract is in soar_score_core's
 /// `sync_versions_test.dart`, soar_score_api_handlers'
@@ -46,7 +46,7 @@ void main() {
       () async {
         final old = await server.openInstallation(
           label: 'Old app build',
-          schemaVersion: 7,
+          schemaVersion: 8,
         );
         addTearDown(old.close);
         final scope = core.DirectorScopeKey(server.director);
@@ -123,7 +123,7 @@ void main() {
       // From an installation the service has never seen: still the version
       // refusal, not `unknown_installation` — the version check comes first.
       await expectLater(
-        client.exchange(exchangeWith(7, core.Id.create())),
+        client.exchange(exchangeWith(8, core.Id.create())),
         throwsA(
           isA<SyncRefusedError>()
               .having(
@@ -147,7 +147,7 @@ void main() {
         ),
       );
       await expectLater(
-        client.exchange(exchangeWith(7, registered)),
+        client.exchange(exchangeWith(8, registered)),
         throwsA(
           isA<SyncRefusedError>().having(
             (e) => e.reason,
