@@ -106,10 +106,12 @@ does.
 
 Floor history: schema 6 (v0.2.0) added review requests, so the floor was 6;
 schema 7 (v0.2.1) changed nothing that is synced. Schema 8 added the discipline
-type `F5L`, which older apps cannot read, so the floor is 8. The first release
+type `F5L`, which older apps cannot read, so the floor was 8. The first release
 with schema 8 is a breaking release. It does not follow the order above: it
 accepts the gap and announces it, as described in
-[its runbook](../plan/implementation/f3l-f5l/1267-breaking-release.md).
+[its runbook](../plan/implementation/f3l-f5l/1267-breaking-release.md). Schema 9
+(F3K) changes no table, but older apps cannot score an F3K contest, so the floor
+is 9. The first release with schema 9 is also a breaking release.
 
 ## Cutting a release
 
