@@ -75,7 +75,7 @@ Route: `/contests/{contest_id}/team`. Available to helpers when teams are enable
 The page shows:
 
 - The team name.
-- Every pilot on the helper's team, as a list. Each row shows the pilot's name and number, the round, group, and lane of the pilot's next flight, and one of these indicators when it applies: **Up now**, **Up next**, or **Just flown** (with a prompt to enter the score). Retired pilots are marked and carry no indicator.
+- Every pilot on the helper's team, as a list. Each row shows the pilot's name and number, the round, group, lane, and task (F3K) of the pilot's next flight, and one of these indicators when it applies: **Up now**, **Up next**, or **Just flown** (with a prompt to enter the score). Retired pilots are marked and carry no indicator.
 - A standings table of every team, with the helper's own team highlighted.
 - A line that explains that the indicators are based on entered scores.
 
@@ -112,6 +112,10 @@ When review requests are enabled and no review is open for the flight assignment
 After a score is submitted, show preliminary group results with pilot name, discipline values, raw score, and round score. Participant submissions update this view as received, independent of the public update policy. Pending reviews are indicated, and the displayed official values remain unchanged until the director resolves the review. A helper sees exactly the view the pilot would see.
 
 Show the participant's current placement with up to three pilots above and below. Estimated placements for missing scores are labeled as estimates. Pending reviews affecting the placement are indicated. While the director is hiding overall results, the placement is shown as of the recorded round.
+
+## Task descriptions
+
+In F3K, wherever a page names a round's task, the person can open a short description of what the task asks for: the round rows, the team overview, score entry, the review request, and the group results. It opens over the page, loses nothing that was typed, and works offline. The wording is in [f3k.md](../../business-requirements/disciplines/f3k.md#task-descriptions).
 
 ## Results
 
