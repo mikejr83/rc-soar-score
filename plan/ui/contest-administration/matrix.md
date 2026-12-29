@@ -8,6 +8,10 @@ The director can inspect the fairness summary, add future rounds, redraw permitt
 
 For seeded man-on-man, the view shows preliminary rounds, whether scores are complete and validated, and whether the next seeded round can be drawn. A draw operation shows the target rounds, configuration revision, matrix revision, and warning before confirmation. The result displays success, rejected constraints, or a recoverable failure without losing the prior matrix.
 
+## Round tasks (F3K only, planned)
+
+This page is where the director changes the task of a round after the wizard. The draw form and the Add rounds form list the rounds with their tasks, and drawing needs a task in every round. Each round heading shows its task, which can change until the round has a score. A task change saves at once, leaves the groups alone and does not mark the matrix as out of date. A redraw keeps the tasks. If a draw fails or is cancelled after the tasks were saved, the page says that the tasks are saved and the matrix was not drawn. The rules are in [f3k.md](../../business-requirements/disciplines/f3k.md#choosing-and-changing-tasks) and the design brief is [matrix-f3k.md](briefs/matrix-f3k.md).
+
 ## Moving a pilot (#263)
 
 The highlighted pilot's tile has a "Pilot actions" menu with **Move**. It is off, with the reason beside it, when administration is locked or the contest is not Ready or Running. A late add is not done from the matrix: a pilot added on the participants page is seated in every round by the late placement call.

@@ -47,7 +47,7 @@ Only show one of these again where F3K changes its content. The two that change 
 
 ## The round's task
 
-The director chooses a task for each round, in the contest configuration. Every group in the round flies it. There are 14 tasks, some with variants, giving 20 codes. The working time is the period in which the group may fly.
+The director chooses a task for each round, in the New Contest wizard or on the Matrix page. Every group in the round flies it. There are 14 tasks, some with variants, giving 20 codes. The working time is the period in which the group may fly.
 
 | Code         | Shown as                 | Attempts | Which to enter                 | Most each can score          | Working time     |
 | ------------ | ------------------------ | -------- | ------------------------------ | ---------------------------- | ---------------- |
@@ -78,7 +78,7 @@ Also show:
 
 - **The task in the round picker**, beside each round's completeness ("Round 4 · H: One, two, three, four"), and in the breadcrumb if there is room.
 - **A round with no task.** It cannot take scores. Say why and link to where the task is set. The rows stay visible but closed for entry.
-- **When the task can change.** It can change until the round has its first score, and is then fixed. Changing it happens in the configuration, not here. Show a quiet link while it can change, and "Fixed: this round has scores" afterwards.
+- **When the task can change.** It can change until the round has its first score, and is then fixed. Changing it happens on the Matrix page, not here. Show a quiet link while it can change, and "Fixed: this round has scores" afterwards.
 - **The task changed under you.** Another device changed the round's task while rows here had unsaved times. Those times must not be saved against the new task without a warning, and must not be lost silently.
 
 ## Entering a pilot's score
@@ -264,7 +264,7 @@ In the rationale, include a short table: each part of your F3K screen, whether i
 ## Out of scope
 
 - F3B and F3F screens.
-- Planning tasks in the contest setup. This page only shows the task and links there.
+- Choosing tasks, which has [its own brief](matrix-f3k.md). This page only shows the task and links to the Matrix page.
 - The participant self-scoring form for F3K. It is a separate, phone-first design, but should be able to reuse the wording and the attempt states from here.
 - Printed score cards and scoring sheets, standings, public results, and countdown or signal timing.
 - Phone layouts. In the rationale, say in a sentence or two how five attempts would stack in the app's card layout for narrow widths.
