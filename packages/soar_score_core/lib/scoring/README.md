@@ -14,6 +14,10 @@ Pure-Dart scoring engine. It depends on no data layer.
   target-time rules in `duration/`.
 - `f3j/` holds the official F3J profile: field definitions, option parsing, zero
   reasons and the flight calculation with the fixed late landing penalty.
+- `task/` holds the general part of a round's task (`TaskDefinition`), the only
+  part shared code uses.
+- `f3k/` holds the catalogue of the 20 F3K task codes. F3K has no scoring
+  profile yet.
 - `res/` holds the scoring F3L and F5L share (`ResProfile`): a target time
   inside a longer working time. `F3lProfile` and `F5lProfile` supply the
   defaults, versions and zero conditions.

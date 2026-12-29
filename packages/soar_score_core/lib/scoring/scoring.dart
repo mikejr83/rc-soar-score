@@ -1,11 +1,13 @@
 export 'ales/ales.dart';
 export 'duration/duration.dart';
 export 'f3j/f3j.dart';
+export 'f3k/f3k.dart';
 export 'f5j/f5j.dart';
 export 'group/group.dart';
 export 'profile/profile.dart';
 export 'recalculation/recalculation.dart';
 export 'res/res.dart';
 export 'standings/standings.dart';
+export 'task/task.dart';
 export 'thermal/thermal.dart';
 export 'totals/totals.dart';
