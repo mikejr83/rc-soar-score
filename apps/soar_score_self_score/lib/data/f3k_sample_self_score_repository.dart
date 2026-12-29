@@ -75,22 +75,30 @@ class F3kSampleSelfScoreRepository extends SampleSelfScoreRepository {
       RoundTask.attemptKey(i + 1): times[i],
   };
 
-  /// Each attempt as it counts: Task H matches its maximums to the attempts
-  /// from longest to shortest.
-  static List<AttemptResult> _attempts(RoundTask task, List<double> times) {
+  /// Times entered from attempt 1 with none left out, by attempt number.
+  static Map<int, double> _numbered(List<double> times) => {
+    for (var i = 0; i < times.length; i++) i + 1: times[i],
+  };
+
+  /// Each attempt as it counts, under its own number: an attempt keeps its
+  /// maximum when an earlier one is absent. Task H matches its maximums to
+  /// the attempts from longest to shortest.
+  static List<AttemptResult> _attempts(RoundTask task, Map<int, double> times) {
     final maxima = task.attemptMaxSeconds;
-    final longestFirst = [for (var i = 0; i < times.length; i++) i];
+    final longestFirst = times.keys.toList();
     if (task.letter == 'H') {
-      longestFirst.sort((a, b) => times[b].compareTo(times[a]));
+      longestFirst.sort((a, b) => times[b]!.compareTo(times[a]!));
     }
+    int position(int number) =>
+        task.letter == 'H' ? longestFirst.indexOf(number) : number - 1;
     return [
-      for (var i = 0; i < times.length; i++)
+      for (final MapEntry(key: number, value: time) in times.entries)
         AttemptResult(
-          number: i + 1,
-          enteredSeconds: times[i],
+          number: number,
+          enteredSeconds: time,
           countedSeconds: maxima == null
-              ? times[i]
-              : min(times[i], maxima[longestFirst.indexOf(i)]),
+              ? time
+              : min(time, maxima[position(number)]),
         ),
     ];
   }
@@ -107,7 +115,7 @@ class F3kSampleSelfScoreRepository extends SampleSelfScoreRepository {
     return (limited * 10).round() / 10;
   }
 
-  ScoreDetails _details(RoundTask task, List<double> times) {
+  ScoreDetails _details(RoundTask task, Map<int, double> times) {
     final attempts = _attempts(task, times);
     return ScoreDetails(
       rawScore: ScoreFormat.score(_rawScore(task, attempts)),
@@ -193,7 +201,7 @@ class F3kSampleSelfScoreRepository extends SampleSelfScoreRepository {
           ? null
           : SubmittedScore(
               components: _components(times),
-              details: _details(task!, times),
+              details: _details(task!, _numbered(times)),
             ),
     );
   }
@@ -223,11 +231,11 @@ class F3kSampleSelfScoreRepository extends SampleSelfScoreRepository {
         currentTask: task,
       );
     }
-    final times = [
+    final times = {
       for (var i = 1; i <= task.attemptCount; i++)
         if (submission.components[RoundTask.attemptKey(i)] case final num time)
-          time.toDouble(),
-    ];
+          i: time.toDouble(),
+    };
     return ScoreAccepted(flightScore: '1000', details: _details(task, times));
   }
 
@@ -330,7 +338,7 @@ class F3kSampleSelfScoreRepository extends SampleSelfScoreRepository {
     String score, {
     bool reviewPending = false,
   }) {
-    final attempts = _attempts(task, times);
+    final attempts = _attempts(task, _numbered(times));
     return GroupResultRow(
       name: name,
       pilotNumber: number,

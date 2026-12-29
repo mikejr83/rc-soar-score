@@ -81,4 +81,27 @@ void main() {
       );
     },
   );
+
+  test(
+    'an attempt keeps its number and maximum without the earlier ones',
+    () async {
+      // Task K, whose attempts can score 60, 90, 120, 150 and 180 seconds.
+      final result = await F3kSampleSelfScoreRepository(nextRound: 5)
+          .submitScore(
+            const ScoreSubmission(
+              contestId: _contest,
+              pilotId: '12',
+              round: 5,
+              matrixRevision: 0,
+              clientMutationId: 'm-gap',
+              taskCode: 'K',
+              components: {'attempt_2_time': 100.0},
+            ),
+          );
+      final details = (result as ScoreAccepted).details!;
+      expect(details.attempts!.single.number, 2);
+      expect(details.attempts!.single.countedSeconds, 90);
+      expect(details.rawScore, '90');
+    },
+  );
 }
