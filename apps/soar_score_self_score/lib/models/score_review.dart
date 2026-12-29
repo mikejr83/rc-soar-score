@@ -1,3 +1,5 @@
+import 'round_task.dart';
+
 /// Where a review request stands, as the pilot is told.
 enum ReviewStatus {
   /// Waiting for the director (submitted, or being looked at).
@@ -72,6 +74,7 @@ class ScoreReview {
     this.unavailable,
     this.locked = false,
     this.request,
+    this.task,
   });
 
   /// Sent back with a request, so the server can tell the score changed.
@@ -88,6 +91,9 @@ class ScoreReview {
 
   /// The latest request on the flight, whatever its state.
   final ScoreReviewRequest? request;
+
+  /// The round's task; null when it has none.
+  final RoundTask? task;
 }
 
 /// A review request the pilot sends.

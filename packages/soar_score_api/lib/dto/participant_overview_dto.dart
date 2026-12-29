@@ -2,6 +2,7 @@ import 'package:json_annotation/json_annotation.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import 'participant_invitation_dto.dart';
+import 'participant_task_dto.dart';
 
 part 'participant_overview_dto.g.dart';
 
@@ -151,6 +152,8 @@ class ParticipantRoundDto {
     required this.group,
     this.lane,
     this.taskType,
+    this.task,
+    this.taskNotSet,
     required this.assignmentId,
     required this.state,
     required this.isNextToScore,
@@ -170,7 +173,19 @@ class ParticipantRoundDto {
   final int round;
   final String group;
   final int? lane;
+
+  /// The code of [task], or null. Kept for builds that predate [task]: they
+  /// refuse to score a flight that names a task.
   final String? taskType;
+
+  /// The round's task; absent when it has none.
+  @JsonKey(includeIfNull: false)
+  final ParticipantTaskDto? task;
+
+  /// True when the discipline flies a task each round and this round has
+  /// none yet, so it cannot take scores. Absent otherwise.
+  @JsonKey(includeIfNull: false)
+  final bool? taskNotSet;
 
   /// The server derives the assignment from the session; the app sends
   /// this id back only to name the round it is entering.

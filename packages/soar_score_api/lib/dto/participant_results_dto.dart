@@ -2,6 +2,7 @@ import 'package:json_annotation/json_annotation.dart';
 import 'package:soar_score_core/soar_score_core.dart';
 
 import 'participant_overview_dto.dart';
+import 'participant_task_dto.dart';
 
 part 'participant_results_dto.g.dart';
 
@@ -31,6 +32,7 @@ class ParticipantGroupRowDto {
     this.counts = true,
     this.indicator,
     this.reFlightGranted = false,
+    this.attempts,
   });
 
   factory ParticipantGroupRowDto.fromJson(Map<String, dynamic> json) =>
@@ -72,6 +74,11 @@ class ParticipantGroupRowDto {
   /// granted to pilot" in place of the score pieces.
   final bool reFlightGranted;
 
+  /// The flown attempts of a score with a task, in the order entered; empty
+  /// for a zero with none. Absent without a score and for other disciplines.
+  @JsonKey(includeIfNull: false)
+  final List<ParticipantAttemptDto>? attempts;
+
   Map<String, dynamic> toJson() => _$ParticipantGroupRowDtoToJson(this);
 }
 
@@ -94,6 +101,7 @@ class ParticipantGroupResultsDto {
     this.flight = 1,
     this.reFlightNumber,
     this.sourceGroup,
+    this.task,
   });
 
   factory ParticipantGroupResultsDto.fromJson(Map<String, dynamic> json) =>
@@ -124,6 +132,10 @@ class ParticipantGroupResultsDto {
   /// re-flight: its heading reads "Group {sourceGroup} Re-Flight {number}".
   final int? reFlightNumber;
   final String? sourceGroup;
+
+  /// The round's task; absent when it has none.
+  @JsonKey(includeIfNull: false)
+  final ParticipantTaskDto? task;
 
   Map<String, dynamic> toJson() => _$ParticipantGroupResultsDtoToJson(this);
 }

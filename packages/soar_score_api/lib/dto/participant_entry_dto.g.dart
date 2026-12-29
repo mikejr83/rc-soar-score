@@ -102,6 +102,13 @@ ParticipantEntryContextDto _$ParticipantEntryContextDtoFromJson(
       group: $checkedConvert('group', (v) => v as String),
       lane: $checkedConvert('lane', (v) => (v as num?)?.toInt()),
       taskType: $checkedConvert('task_type', (v) => v as String?),
+      task: $checkedConvert(
+        'task',
+        (v) => v == null
+            ? null
+            : ParticipantTaskDto.fromJson(v as Map<String, dynamic>),
+      ),
+      taskNotSet: $checkedConvert('task_not_set', (v) => v as bool?),
       matrixRevision: $checkedConvert(
         'matrix_revision',
         (v) => (v as num).toInt(),
@@ -162,6 +169,7 @@ ParticipantEntryContextDto _$ParticipantEntryContextDtoFromJson(
     'roundCount': 'round_count',
     'lastOpenRound': 'last_open_round',
     'taskType': 'task_type',
+    'taskNotSet': 'task_not_set',
     'matrixRevision': 'matrix_revision',
     'scoreRevision': 'score_revision',
     'rulesVersion': 'rules_version',
@@ -186,6 +194,8 @@ Map<String, dynamic> _$ParticipantEntryContextDtoToJson(
   'group': instance.group,
   'lane': instance.lane,
   'task_type': instance.taskType,
+  'task': ?instance.task,
+  'task_not_set': ?instance.taskNotSet,
   'matrix_revision': instance.matrixRevision,
   'score_revision': instance.scoreRevision,
   'rules_version': instance.rulesVersion,

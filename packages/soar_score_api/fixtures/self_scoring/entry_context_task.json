@@ -1,0 +1,98 @@
+{
+  "assignment_id": "0192f6a0-0000-7000-8000-0000000000a2",
+  "round": 4,
+  "round_count": 8,
+  "last_open_round": 4,
+  "group": "B",
+  "lane": 1,
+  "task_type": "G",
+  "matrix_revision": 3,
+  "score_revision": 0,
+  "rules_version": "f3k-2026.1",
+  "state": "not_entered",
+  "allows_motor_restart": true,
+  "target_time": null,
+  "working_time": null,
+  "submitted_score": null,
+  "flight": 1,
+  "re_flight": null,
+  "fields": [
+    {
+      "key": "attempt_1_time",
+      "label": "Attempt 1",
+      "type": "seconds",
+      "required": false,
+      "unit": "seconds",
+      "precision": 1,
+      "min": 0,
+      "max": 600,
+      "options": [],
+      "depends_on": {}
+    },
+    {
+      "key": "attempt_2_time",
+      "label": "Attempt 2",
+      "type": "seconds",
+      "required": false,
+      "unit": "seconds",
+      "precision": 1,
+      "min": 0,
+      "max": 600,
+      "options": [],
+      "depends_on": {}
+    },
+    {
+      "key": "attempt_3_time",
+      "label": "Attempt 3",
+      "type": "seconds",
+      "required": false,
+      "unit": "seconds",
+      "precision": 1,
+      "min": 0,
+      "max": 600,
+      "options": [],
+      "depends_on": {}
+    },
+    {
+      "key": "attempt_4_time",
+      "label": "Attempt 4",
+      "type": "seconds",
+      "required": false,
+      "unit": "seconds",
+      "precision": 1,
+      "min": 0,
+      "max": 600,
+      "options": [],
+      "depends_on": {}
+    },
+    {
+      "key": "attempt_5_time",
+      "label": "Attempt 5",
+      "type": "seconds",
+      "required": false,
+      "unit": "seconds",
+      "precision": 1,
+      "min": 0,
+      "max": 600,
+      "options": [],
+      "depends_on": {}
+    }
+  ],
+  "landing_table": [],
+  "pilot_name": "Jane Smith",
+  "pilot_number": 12,
+  "task": {
+    "code": "G",
+    "name": "G: Five longest flights",
+    "working_time_seconds": 600,
+    "attempt_count": 5,
+    "attempt_max_seconds": [
+      120,
+      120,
+      120,
+      120,
+      120
+    ],
+    "selection": "longest"
+  }
+}

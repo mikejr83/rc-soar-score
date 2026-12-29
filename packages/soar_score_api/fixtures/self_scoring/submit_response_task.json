@@ -1,0 +1,51 @@
+{
+  "score": {
+    "assignment_id": "0192f6a0-0000-7000-8000-0000000000a2",
+    "round": 4,
+    "state": "submitted",
+    "revision": 1,
+    "components": {
+      "attempt_1_time": 119.8,
+      "attempt_2_time": 118.2,
+      "attempt_3_time": 117.0,
+      "attempt_4_time": 115.6,
+      "attempt_5_time": 109.3
+    },
+    "entered_by": "Jane Smith",
+    "entered_at": "2026-11-07T15:40:02.000Z",
+    "flight_score": 974.6,
+    "raw_score": 579.9,
+    "round_score": 974.6,
+    "cumulative_penalty": null,
+    "validation_messages": [],
+    "attempts": [
+      {
+        "number": 1,
+        "entered_seconds": 119.8,
+        "counted_seconds": 119.8
+      },
+      {
+        "number": 2,
+        "entered_seconds": 118.2,
+        "counted_seconds": 118.2
+      },
+      {
+        "number": 3,
+        "entered_seconds": 117.0,
+        "counted_seconds": 117.0
+      },
+      {
+        "number": 4,
+        "entered_seconds": 115.6,
+        "counted_seconds": 115.6
+      },
+      {
+        "number": 5,
+        "entered_seconds": 109.3,
+        "counted_seconds": 109.3
+      }
+    ]
+  },
+  "next_operation": "view_results",
+  "next_round": 5
+}

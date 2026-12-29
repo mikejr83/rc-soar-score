@@ -35,6 +35,20 @@ TeamOverviewPilotDto _$TeamOverviewPilotDtoFromJson(
       upRound: $checkedConvert('up_round', (v) => (v as num?)?.toInt()),
       upGroup: $checkedConvert('up_group', (v) => v as String?),
       upLane: $checkedConvert('up_lane', (v) => (v as num?)?.toInt()),
+      nextTask: $checkedConvert(
+        'next_task',
+        (v) => v == null
+            ? null
+            : ParticipantTaskDto.fromJson(v as Map<String, dynamic>),
+      ),
+      nextTaskNotSet: $checkedConvert('next_task_not_set', (v) => v as bool?),
+      upTask: $checkedConvert(
+        'up_task',
+        (v) => v == null
+            ? null
+            : ParticipantTaskDto.fromJson(v as Map<String, dynamic>),
+      ),
+      upTaskNotSet: $checkedConvert('up_task_not_set', (v) => v as bool?),
     );
     return val;
   },
@@ -50,6 +64,10 @@ TeamOverviewPilotDto _$TeamOverviewPilotDtoFromJson(
     'upRound': 'up_round',
     'upGroup': 'up_group',
     'upLane': 'up_lane',
+    'nextTask': 'next_task',
+    'nextTaskNotSet': 'next_task_not_set',
+    'upTask': 'up_task',
+    'upTaskNotSet': 'up_task_not_set',
   },
 );
 
@@ -68,6 +86,10 @@ Map<String, dynamic> _$TeamOverviewPilotDtoToJson(
   'up_round': instance.upRound,
   'up_group': instance.upGroup,
   'up_lane': instance.upLane,
+  'next_task': ?instance.nextTask,
+  'next_task_not_set': ?instance.nextTaskNotSet,
+  'up_task': ?instance.upTask,
+  'up_task_not_set': ?instance.upTaskNotSet,
 };
 
 const _$TeamPilotIndicatorEnumMap = {

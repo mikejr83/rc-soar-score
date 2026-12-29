@@ -154,6 +154,12 @@ ParticipantReviewDto _$ParticipantReviewDtoFromJson(
             ? null
             : ParticipantReviewRequestDto.fromJson(v as Map<String, dynamic>),
       ),
+      task: $checkedConvert(
+        'task',
+        (v) => v == null
+            ? null
+            : ParticipantTaskDto.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
@@ -173,4 +179,5 @@ Map<String, dynamic> _$ParticipantReviewDtoToJson(
   'unavailable_code': instance.unavailableCode,
   'locked': instance.locked,
   'review': instance.review,
+  'task': ?instance.task,
 };

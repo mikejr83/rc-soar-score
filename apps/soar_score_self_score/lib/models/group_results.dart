@@ -1,5 +1,6 @@
 import 'group_result_row.dart';
 import 'officialization_policy.dart';
+import 'round_task.dart';
 
 /// The preliminary results of the group a pilot flew in for one round.
 class GroupResults {
@@ -14,6 +15,7 @@ class GroupResults {
     this.flight = 1,
     this.reFlightNumber,
     this.sourceGroup,
+    this.task,
   });
 
   final String contestName;
@@ -37,6 +39,9 @@ class GroupResults {
   /// re-flight: it is headed "Group {sourceGroup} Re-Flight {number}".
   final int? reFlightNumber;
   final String? sourceGroup;
+
+  /// The round's task; null when it has none.
+  final RoundTask? task;
 
   /// True when the group is headed with its re-flight number.
   bool get isReFlightGroup => reFlightNumber != null && sourceGroup != null;

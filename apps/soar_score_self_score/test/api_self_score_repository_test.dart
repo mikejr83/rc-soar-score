@@ -110,6 +110,37 @@ http.Response _subjectFixtures(http.Request request) =>
     };
 
 void main() {
+  test('a round with a task carries it to the pages and the score', () async {
+    Map<String, Object?>? sent;
+    final repository = _repository((request) {
+      if (request.method == 'POST') {
+        sent = jsonDecode(request.body) as Map<String, Object?>;
+        return _json(_fixture('error_task_changed'), 409);
+      }
+      return _json(_fixture('entry_context_task'));
+    });
+
+    final entry = await repository.entryContext('c', 'p', 4);
+    expect(entry.task?.code, 'G');
+    expect(entry.maxAttemptSeconds, 600);
+    expect(entry.timeDecimals, 1);
+    expect(entry.formSupported, isFalse);
+
+    final result = await repository.submitScore(
+      const ScoreSubmission(
+        contestId: 'c',
+        pilotId: 'p',
+        round: 4,
+        matrixRevision: 3,
+        clientMutationId: 'entry-12-4-1',
+        components: {'attempt_1_time': 119.8},
+        taskCode: 'G',
+      ),
+    );
+    expect(sent?['task_code'], 'G');
+    expect((result as ScoreRejected).currentTask?.code, 'I');
+  });
+
   setUp(_requested.clear);
 
   group('a helper acting for a pilot', () {

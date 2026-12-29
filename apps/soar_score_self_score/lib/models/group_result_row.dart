@@ -1,4 +1,5 @@
 import 'pilot_round.dart';
+import 'round_task.dart';
 
 /// How a pilot's flight shows in the group results.
 enum GroupRowKind {
@@ -35,6 +36,7 @@ class GroupResultRow {
     this.counts = true,
     this.indicator,
     this.reFlightGranted = false,
+    this.attempts,
   });
 
   final String name;
@@ -76,4 +78,8 @@ class GroupResultRow {
   /// The pilot claimed a re-flight of this flight: the row reads "Re-Flight
   /// granted to pilot" in place of the score pieces.
   final bool reFlightGranted;
+
+  /// The flown attempts of a score with a task, empty for a zero with none;
+  /// null without a score and for other disciplines.
+  final List<AttemptResult>? attempts;
 }

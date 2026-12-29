@@ -1,5 +1,6 @@
 import 'landing_result.dart';
 import 'pilot_round.dart';
+import 'round_task.dart';
 import 'score_submission.dart';
 
 /// What the entry form needs to know about the flight it is scoring.
@@ -13,6 +14,9 @@ class EntryContext {
     required this.group,
     this.lane,
     this.taskType,
+    this.task,
+    this.taskNotSet = false,
+    this.maxAttemptSeconds,
     this.fieldKeys = const [],
     this.timeDecimals,
     this.targetTime,
@@ -42,6 +46,17 @@ class EntryContext {
   /// The task the server scores this flight as, when it says. The form scores
   /// only flights without a named task.
   final String? taskType;
+
+  /// The round's task; null when it has none. A score is sent with its code.
+  final RoundTask? task;
+
+  /// The discipline flies a task each round and this one has none yet, so no
+  /// score can be sent.
+  final bool taskNotSet;
+
+  /// The longest attempt time accepted, which is not the most that counts.
+  /// Null without attempts.
+  final double? maxAttemptSeconds;
 
   /// The score fields the server asks for. Empty means the F5J set, which is
   /// what a flight read without field information is scored as.
@@ -95,7 +110,10 @@ class EntryContext {
   /// does not know, or one with a named task, would be scored wrongly, so the
   /// page says so instead.
   bool get formSupported =>
-      taskType == null && _asked.every(knownFieldKeys.contains);
+      taskType == null &&
+      task == null &&
+      !taskNotSet &&
+      _asked.every(knownFieldKeys.contains);
 
   /// Whether the pilot records a launch height (F5J).
   bool get hasLaunchHeight => _asked.contains('launch_height');

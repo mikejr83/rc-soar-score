@@ -1,15 +1,29 @@
+import 'round_task.dart';
+
 /// Where a team pilot stands in the running order.
 enum TeamPilotState { upNow, upNext, retired, scheduled }
 
 /// A flight named by round, group letter and lane.
 class TeamFlight {
-  const TeamFlight({required this.round, required this.group, this.lane});
+  const TeamFlight({
+    required this.round,
+    required this.group,
+    this.lane,
+    this.task,
+    this.taskNotSet = false,
+  });
 
   final int round;
   final String group;
 
   /// Null when the group has no lanes.
   final int? lane;
+
+  /// The round's task; null when it has none.
+  final RoundTask? task;
+
+  /// The round still needs a task.
+  final bool taskNotSet;
 }
 
 /// One pilot on the team overview.

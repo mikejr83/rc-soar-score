@@ -1,5 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
+import 'participant_task_dto.dart';
+
 part 'participant_review_dto.g.dart';
 
 /// Error codes of the review routes, beside the shared ones of
@@ -173,6 +175,7 @@ class ParticipantReviewDto {
     this.unavailableCode,
     this.locked = false,
     this.review,
+    this.task,
   });
 
   factory ParticipantReviewDto.fromJson(Map<String, dynamic> json) =>
@@ -201,6 +204,11 @@ class ParticipantReviewDto {
 
   /// The latest review request on the flight, whatever its state, or null.
   final ParticipantReviewRequestDto? review;
+
+  /// The round's task; absent when it has none. A review proposes the same
+  /// attempt components as a submission.
+  @JsonKey(includeIfNull: false)
+  final ParticipantTaskDto? task;
 
   Map<String, dynamic> toJson() => _$ParticipantReviewDtoToJson(this);
 }

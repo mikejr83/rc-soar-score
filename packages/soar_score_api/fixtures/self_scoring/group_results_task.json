@@ -1,0 +1,209 @@
+{
+  "round": 4,
+  "group": "B",
+  "latest_round": 4,
+  "preliminary": true,
+  "pending_review_affects_placement": false,
+  "scores_become_official": "EndOfRound",
+  "flight": 1,
+  "re_flight_number": null,
+  "source_group": null,
+  "rows": [
+    {
+      "pilot_name": "Li Wei",
+      "pilot_number": 15,
+      "state": "submitted",
+      "is_you": false,
+      "is_estimate": false,
+      "time_flown_seconds": null,
+      "launch_height": null,
+      "landing": null,
+      "landing_points": null,
+      "no_landing_bonus": false,
+      "flight_score": 999.5,
+      "raw_score": 594.7,
+      "round_score": 999.5,
+      "zero_reason": null,
+      "review_pending": false,
+      "counts": true,
+      "indicator": null,
+      "re_flight_granted": false,
+      "attempts": [
+        {
+          "number": 1,
+          "entered_seconds": 121.4,
+          "counted_seconds": 120
+        },
+        {
+          "number": 2,
+          "entered_seconds": 120.6,
+          "counted_seconds": 120
+        },
+        {
+          "number": 3,
+          "entered_seconds": 119.2,
+          "counted_seconds": 119.2
+        },
+        {
+          "number": 4,
+          "entered_seconds": 118.0,
+          "counted_seconds": 118.0
+        },
+        {
+          "number": 5,
+          "entered_seconds": 117.5,
+          "counted_seconds": 117.5
+        }
+      ]
+    },
+    {
+      "pilot_name": "Jane Smith",
+      "pilot_number": 12,
+      "state": "submitted",
+      "is_you": true,
+      "is_estimate": false,
+      "time_flown_seconds": null,
+      "launch_height": null,
+      "landing": null,
+      "landing_points": null,
+      "no_landing_bonus": false,
+      "flight_score": 974.6,
+      "raw_score": 579.9,
+      "round_score": 974.6,
+      "zero_reason": null,
+      "review_pending": false,
+      "counts": true,
+      "indicator": null,
+      "re_flight_granted": false,
+      "attempts": [
+        {
+          "number": 1,
+          "entered_seconds": 119.8,
+          "counted_seconds": 119.8
+        },
+        {
+          "number": 2,
+          "entered_seconds": 118.2,
+          "counted_seconds": 118.2
+        },
+        {
+          "number": 3,
+          "entered_seconds": 117.0,
+          "counted_seconds": 117.0
+        },
+        {
+          "number": 4,
+          "entered_seconds": 115.6,
+          "counted_seconds": 115.6
+        },
+        {
+          "number": 5,
+          "entered_seconds": 109.3,
+          "counted_seconds": 109.3
+        }
+      ]
+    },
+    {
+      "pilot_name": "Sam Park",
+      "pilot_number": 21,
+      "state": "submitted",
+      "is_you": false,
+      "is_estimate": false,
+      "time_flown_seconds": null,
+      "launch_height": null,
+      "landing": null,
+      "landing_points": null,
+      "no_landing_bonus": false,
+      "flight_score": 674.5,
+      "raw_score": 401.3,
+      "round_score": 674.5,
+      "zero_reason": null,
+      "review_pending": true,
+      "counts": true,
+      "indicator": null,
+      "re_flight_granted": false,
+      "attempts": [
+        {
+          "number": 1,
+          "entered_seconds": 116.2,
+          "counted_seconds": 116.2
+        },
+        {
+          "number": 2,
+          "entered_seconds": 101.7,
+          "counted_seconds": 101.7
+        },
+        {
+          "number": 3,
+          "entered_seconds": 95.4,
+          "counted_seconds": 95.4
+        },
+        {
+          "number": 4,
+          "entered_seconds": 88.0,
+          "counted_seconds": 88.0
+        },
+        {
+          "number": 5,
+          "entered_seconds": 0,
+          "counted_seconds": 0
+        }
+      ]
+    },
+    {
+      "pilot_name": "Ana Lopez",
+      "pilot_number": 3,
+      "state": "zero",
+      "is_you": false,
+      "is_estimate": false,
+      "time_flown_seconds": null,
+      "launch_height": null,
+      "landing": null,
+      "landing_points": null,
+      "no_landing_bonus": false,
+      "flight_score": 0,
+      "raw_score": 0,
+      "round_score": 0,
+      "zero_reason": null,
+      "review_pending": false,
+      "counts": true,
+      "indicator": null,
+      "re_flight_granted": false,
+      "attempts": []
+    },
+    {
+      "pilot_name": "Kate Brooks",
+      "pilot_number": 9,
+      "state": "not_entered",
+      "is_you": false,
+      "is_estimate": false,
+      "time_flown_seconds": null,
+      "launch_height": null,
+      "landing": null,
+      "landing_points": null,
+      "no_landing_bonus": false,
+      "flight_score": null,
+      "raw_score": null,
+      "round_score": null,
+      "zero_reason": null,
+      "review_pending": false,
+      "counts": true,
+      "indicator": null,
+      "re_flight_granted": false
+    }
+  ],
+  "task": {
+    "code": "G",
+    "name": "G: Five longest flights",
+    "working_time_seconds": 600,
+    "attempt_count": 5,
+    "attempt_max_seconds": [
+      120,
+      120,
+      120,
+      120,
+      120
+    ],
+    "selection": "longest"
+  }
+}
