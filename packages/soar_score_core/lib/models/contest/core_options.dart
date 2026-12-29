@@ -6,6 +6,7 @@ import '../../enums/lane_mode.dart';
 import '../../enums/officialization_mode.dart';
 import '../../enums/public_update_mode.dart';
 import '../../enums/rounding_mode.dart';
+import 'round_task.dart';
 
 /// The core contest options, resolved against the platform defaults.
 ///
@@ -34,7 +35,21 @@ class CoreOptions extends Equatable {
     this.publicUpdateMode = PublicUpdateMode.roundCompletion,
     this.scoresBecomeOfficial = OfficializationMode.manual,
     this.intendedTotalRounds,
-  }) : dropAfterRounds = List.unmodifiable(dropAfterRounds) {
+    List<RoundTask> roundTasks = const [],
+  }) : dropAfterRounds = List.unmodifiable(dropAfterRounds),
+       roundTasks = List.unmodifiable(roundTasks) {
+    for (var i = 0; i < this.roundTasks.length; i++) {
+      final entry = this.roundTasks[i];
+      if (entry.round < 1 ||
+          entry.task.isEmpty ||
+          (i > 0 && entry.round <= this.roundTasks[i - 1].round)) {
+        throw ArgumentError.value(
+          [for (final e in roundTasks) e.toJson()],
+          'round_tasks',
+          'must name each round once, in ascending order',
+        );
+      }
+    }
     if (teamsEnabled) {
       if (teamPilotCount == null) {
         throw ArgumentError('team_pilot_count is required when teams_enabled');
@@ -186,6 +201,15 @@ class CoreOptions extends Equatable {
         OfficializationMode.manual,
       ),
       intendedTotalRounds: readOptional('intended_total_rounds', asInt),
+      roundTasks: read('round_tasks', (v) {
+        return [
+          for (final entry in v as List)
+            RoundTask(
+              round: (entry as Map)['round'] as int,
+              task: entry['task'] as String,
+            ),
+        ];
+      }, const <RoundTask>[]),
     );
   }
 
@@ -211,6 +235,7 @@ class CoreOptions extends Equatable {
     'public_update_mode',
     'scores_become_official',
     'intended_total_rounds',
+    'round_tasks',
   };
 
   final bool teamsEnabled;
@@ -255,6 +280,18 @@ class CoreOptions extends Equatable {
   /// Only for `SeededManOnMan`; shown to people, with no effect on the draw.
   final int? intendedTotalRounds;
 
+  /// The task of each round that has one, in round order. Only for a
+  /// discipline with a task catalogue.
+  final List<RoundTask> roundTasks;
+
+  /// The task code of round [round], or null when it has none.
+  String? taskForRound(int round) {
+    for (final entry in roundTasks) {
+      if (entry.round == round) return entry.task;
+    }
+    return null;
+  }
+
   @override
   List<Object?> get props => [
     teamsEnabled,
@@ -277,5 +314,6 @@ class CoreOptions extends Equatable {
     publicUpdateMode,
     scoresBecomeOfficial,
     intendedTotalRounds,
+    roundTasks,
   ];
 }
