@@ -2,8 +2,10 @@
 ///
 /// `630` is 6:30 and `630.4` is 6:30.4: the digits left of the point are
 /// minutes then two-digit seconds, and up to [maxDecimals] fractional digits
-/// may follow. The contest's time precision decides [maxDecimals]; one place
-/// is the default for a flight that does not say.
+/// may follow. A comma works as the decimal separator too, because a phone set
+/// to a comma locale may offer no full stop. The contest's time precision
+/// decides [maxDecimals]; one place is the default for a flight that does not
+/// say.
 class FlightTimeInput {
   const FlightTimeInput._(this.seconds, this.error);
 
@@ -21,7 +23,7 @@ class FlightTimeInput {
   static FlightTimeInput parse(String text, {int decimals = defaultDecimals}) {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return const FlightTimeInput._(null, null);
-    final match = RegExp(r'^(\d{1,4})(?:\.(\d+))?$').firstMatch(trimmed);
+    final match = RegExp(r'^(\d{1,4})(?:[.,](\d+))?$').firstMatch(trimmed);
     if (match == null) {
       return const FlightTimeInput._(
         null,
