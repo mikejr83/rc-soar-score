@@ -30,6 +30,7 @@ Prompts handed to a design tool to produce visual designs, kept in [`briefs/`](b
 - [`briefs/reports-draw-matrix.md`](briefs/reports-draw-matrix.md) - Design prompt for the Draw Matrix report.
 - [`briefs/reports-scoring-sheet.md`](briefs/reports-scoring-sheet.md) - Design prompt for the Scoring Sheet report.
 - [`briefs/reports-pilot-scoring-cards.md`](briefs/reports-pilot-scoring-cards.md) - Design prompt for the Pilot Scoring Cards report.
+- [`briefs/reports-pilot-scoring-cards-f3k.md`](briefs/reports-pilot-scoring-cards-f3k.md) - Design prompt for the F3K pilot scoring cards (one card per pilot and round, with room for every attempt).
 - [`briefs/scoring.md`](briefs/scoring.md) - Design prompt for the scoring screen (official score entry for one group).
 - [`briefs/scoring-f3k.md`](briefs/scoring-f3k.md) - Design prompt for the F3K version of the scoring screen (round tasks and several attempts per score).
 - [`briefs/workspace.md`](briefs/workspace.md) - Design prompt for the contest workspace (overview, next step, progress, and contest controls).
