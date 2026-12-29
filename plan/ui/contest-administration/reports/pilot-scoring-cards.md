@@ -70,3 +70,19 @@ These cards should be designed such that they can fit into quadrants of a standa
 ## Filtering
 
 The user should be able to select a range of rounds to print. The default is to show/print all rounds. The user should also be able to select which pilots they want to show/print. By default all pilots are shown.
+
+## F3K
+
+F3K does not use the card above (decided 2026-12-29). In a round the timer writes many attempts with little time between them, and settles which ones count after the group has flown.
+
+- **One card covers one pilot in one round.** The pilot signs it and it is handed in to the contest director after the group has flown.
+- The card shows the round, group, lane and the round's task, with its working time, the most each attempt can score, and which attempts count.
+- It has one numbered list of boxes to write every attempt during the flying: ten, or as many as the task allows when that is fewer. The attempts that count are marked in the list, not copied.
+- It has a Pilot and a Timer line to sign. The **pilot's signature** is needed because an unsigned result scores zero.
+- Six cards fit on a landscape Letter or A4 page, as on the GliderScore card that directors use today.
+- The QR code is on every card.
+- The cards can be arranged in **book mode** (the default), by pilot, or by round and group. By pilot never puts two pilots on one page; places left over stay blank. In book mode each position on the page belongs to one pilot and each page to one round, and the tops of the cards face the outside edges of the page. The director stacks the pages, staples each card at the centre of its top edge, and cuts, which gives every pilot a pad with one card per round.
+- Pre-fill works as on the other cards. Only the counting attempts are saved, so only those are printed.
+- Landing, launch height, over 75m, motor restart and Flight Penalty never appear.
+
+The rules are in [f3k.md](../../../business-requirements/disciplines/f3k.md) and the design brief is [reports-pilot-scoring-cards-f3k.md](../briefs/reports-pilot-scoring-cards-f3k.md).
