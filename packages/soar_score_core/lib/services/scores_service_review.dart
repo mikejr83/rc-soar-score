@@ -144,7 +144,7 @@ class ReviewService {
       );
     }
     try {
-      await _scores._calculate(context, components);
+      await _scores._calculate(context, components, placeholder.assignmentId);
     } on ScoringValidationError catch (error) {
       throw ParticipantSubmissionRefusal(
         400,

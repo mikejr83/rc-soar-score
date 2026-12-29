@@ -161,7 +161,7 @@ extension ParticipantScoresService on ScoresService {
     }
     final CalculatedFlight calculated;
     try {
-      calculated = await _calculate(context, components);
+      calculated = await _calculate(context, components, slot.assignment.id);
     } on ScoringValidationError catch (error) {
       throw ParticipantSubmissionRefusal(
         400,
@@ -393,7 +393,11 @@ extension ParticipantScoresService on ScoresService {
       components: earlier.rawComponents,
       revision: accepted ? official.scoreRevision : 1,
       enteredAt: earlier.acceptedAt,
-      calculated: await _calculate(context, earlier.rawComponents),
+      calculated: await _calculate(
+        context,
+        earlier.rawComponents,
+        assignment.id,
+      ),
       authority: earlier.authority,
       nextRound: (await _nextParticipantRound(access, assignment)).after,
       replayed: true,
@@ -417,7 +421,11 @@ extension ParticipantScoresService on ScoresService {
         components: official.components,
         revision: official.scoreRevision,
         enteredAt: official.setAt,
-        calculated: await _calculate(context, official.components),
+        calculated: await _calculate(
+          context,
+          official.components,
+          slot.assignment.id,
+        ),
         // An automatically accepted score is still its entrant's own, the
         // pilot's or the helper's.
         authority: official.selectionOrigin == SelectionOrigin.automatic
@@ -437,7 +445,11 @@ extension ParticipantScoresService on ScoresService {
       components: attempt.rawComponents,
       revision: slot.placeholder.scoreRevision,
       enteredAt: attempt.acceptedAt,
-      calculated: await _calculate(context, attempt.rawComponents),
+      calculated: await _calculate(
+        context,
+        attempt.rawComponents,
+        slot.assignment.id,
+      ),
       authority: attempt.authority,
     );
   }

@@ -3,20 +3,25 @@ import '../profile/scoring_issue.dart';
 import '../totals/contest_total.dart';
 import 'pilot_place.dart';
 import 'pilot_ranking.dart';
+import 'tie_breaker.dart';
 
 /// Ranks pilots by overall score, highest first.
 ///
 /// With [tieBreakerEnabled] (the director's option), equal scores are broken
-/// by the higher dropped-round score, then by the higher total of discipline
-/// raw scores. No discipline defines its own tie-breaker yet, so without the
-/// option, and for pilots still level after it, the tie stays unresolved:
-/// they share a place and are marked tied.
+/// by the discipline's [tieBreakers] in order: by default the higher
+/// dropped-round score, then the higher total of discipline raw scores.
+/// Without the option, and for pilots still level after it, the tie stays
+/// unresolved: they share a place and are marked tied.
 ///
 /// Pilots are compared on exact thousandths of the overall and dropped
 /// scores, and on millionths of the raw score total.
 PilotRanking rankPilots(
   List<ContestTotal> totals, {
   bool tieBreakerEnabled = false,
+  List<TieBreaker> tieBreakers = const [
+    TieBreaker.droppedScore,
+    TieBreaker.rawScore,
+  ],
 }) {
   final ids = totals.map((t) => t.pilotId).toSet();
   if (ids.length != totals.length) {
@@ -30,8 +35,12 @@ PilotRanking rankPilots(
 
   List<int> key(ContestTotal t) => [
     _scaled(t.overallScore, 1000),
-    if (tieBreakerEnabled) _scaled(t.droppedScoreTotal, 1000),
-    if (tieBreakerEnabled) _scaled(t.rawFlightPoints, 1000000),
+    if (tieBreakerEnabled)
+      for (final tieBreaker in tieBreakers)
+        switch (tieBreaker) {
+          TieBreaker.droppedScore => _scaled(t.droppedScoreTotal, 1000),
+          TieBreaker.rawScore => _scaled(t.rawFlightPoints, 1000000),
+        },
   ];
 
   final keys = {for (final t in totals) t.pilotId: key(t)};

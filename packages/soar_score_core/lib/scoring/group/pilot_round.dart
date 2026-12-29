@@ -11,6 +11,7 @@ class PilotRound extends Equatable {
     this.landingBonus = 0,
     this.deductions = 0,
     this.retired = false,
+    this.hasResult = true,
   }) {
     for (final (name, value) in [
       ('flightPoints', flightPoints),
@@ -38,6 +39,10 @@ class PilotRound extends Equatable {
   /// A retired pilot is left out of the normalization population.
   final bool retired;
 
+  /// False when the flight produced no valid result, which is not the same
+  /// as a result of 0: where the lowest result wins, it must not count.
+  final bool hasResult;
+
   /// Flight points less deductions, never below zero.
   double get timeScore => _floorAtZero(flightPoints - deductions);
 
@@ -54,5 +59,6 @@ class PilotRound extends Equatable {
     landingBonus,
     deductions,
     retired,
+    hasResult,
   ];
 }

@@ -436,7 +436,11 @@ extension PromoteSubmissionService on ScoresService {
         officialScore: official,
         placeholder: stored.placeholder,
         contest: contest,
-        calculated: await _calculate(context, official.components),
+        calculated: await _calculate(
+          context,
+          official.components,
+          stored.placeholder.assignmentId,
+        ),
       ),
       replayed: false,
     );
@@ -485,7 +489,11 @@ extension PromoteSubmissionService on ScoresService {
             officialScore: official,
             placeholder: slot,
             contest: contest,
-            calculated: await _calculate(context, official.components),
+            calculated: await _calculate(
+              context,
+              official.components,
+              slot.assignmentId,
+            ),
           ),
           replayed: true,
         );
@@ -540,7 +548,11 @@ extension PromoteSubmissionService on ScoresService {
       );
     }
 
-    final calculated = await _calculate(context, attempt.rawComponents);
+    final calculated = await _calculate(
+      context,
+      attempt.rawComponents,
+      placeholder.assignmentId,
+    );
     final now = _clock();
     final adopted = OfficialScore(
       id: _newId(),

@@ -7,10 +7,12 @@ import '../models/scores/official_score.dart';
 import '../models/scores/score_attempt.dart';
 import '../models/scores/score_placeholder.dart';
 import '../repositories/repository.dart';
+import '../scoring/profile/scoring_profile.dart';
 import '../scoring/recalculation/contest_input.dart';
 import '../scoring/standings/team_entry.dart';
 import 'landing_bonus.dart';
 import 'reflight_claims.dart';
+import 'round_task.dart';
 
 /// One scored flight of the current matrix, with the rows it came from.
 ///
@@ -53,7 +55,7 @@ class ScoredSlot {
   int get group => assignment.group;
 }
 
-/// The engine input for a duration-discipline contest, built from the stored
+/// The engine input for a contest, built from the stored
 /// official scores, with what the results need to flag themselves
 /// preliminary.
 ///
@@ -76,6 +78,10 @@ class ContestResultsInput {
 
   /// Reads the contest's current matrix and scores.
   ///
+  /// [profile] names the contest's tasks. Where it has tasks, a round without
+  /// one counts no flight and stays incomplete, so that one such round does
+  /// not stop the results of the others.
+  ///
   /// With [includePreliminaryAttempts] a flight without an official score is
   /// counted from its newest submitted attempt and flagged preliminary
   /// ([ScoredSlot.isPreliminary]). Nothing built that way may be stored: it
@@ -85,6 +91,7 @@ class ContestResultsInput {
     Repository repository, {
     required Id contestId,
     required ContestConfigurationRevision revision,
+    required ScoringProfile profile,
     required List<Round> rounds,
     required List<ContestParticipation> participations,
     required bool teamsEnabled,
@@ -133,6 +140,9 @@ class ContestResultsInput {
     for (final round in rounds) {
       final groups = <int, List<FlightEntry>>{};
       final pendingClaims = <String, int>{};
+      final task = roundTaskOf(profile, revision, round.ordinal);
+      // A score cannot be calculated without the task it was flown for.
+      final noTask = profile.tasks.isNotEmpty && task == null;
       final live = claims.standing(
         await repository.matrixAssignmentRepository.listLiveForRound(round.id),
       );
@@ -145,7 +155,9 @@ class ContestResultsInput {
         if (participation == null || !participation.isPilot) continue;
         final retired = participation.hasRetiredBy(round.ordinal);
         final placeholder = placeholders[assignment.id];
-        final score = placeholder == null ? null : await scoreOf(placeholder);
+        final score = placeholder == null || noTask
+            ? null
+            : await scoreOf(placeholder);
         if (score == null) {
           if (!retired && !excused.contains(assignment.id)) {
             incompleteRounds.add(round.ordinal);
@@ -196,6 +208,7 @@ class ContestResultsInput {
           round: round.ordinal,
           groups: [for (final number in numbers) groups[number]!],
           pendingClaims: pendingClaims,
+          task: task,
         ),
       );
     }

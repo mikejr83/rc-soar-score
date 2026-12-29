@@ -222,9 +222,14 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
         'self-scoring is not available for this '
         'discipline yet',
   );
-  final hints = (profile as DurationScoringProfile).entryFormHints(
-    revision.config.discipline,
-  );
+  if (profile is! ScoringEngineProfile) {
+    throw ContestStateError(
+      'discipline_not_supported',
+      'self-scoring is not available for this discipline yet',
+    );
+  }
+  final task = roundTaskOf(profile, revision, flight.ordinal);
+  final hints = profile.formHints(revision.config.discipline, task: task);
   final allowsRestart = hints.motorRestartAllowed ?? true;
   final fractionalSeconds = hints.timeDecimals;
   final table = revision.landingTableId == null
@@ -259,7 +264,7 @@ Future<ParticipantEntryContextDto?> participantEntryContext(
     reFlight: flight.reFlightCard(),
     group: flight.group,
     lane: flight.lane,
-    taskType: null,
+    taskType: task?.code,
     matrixRevision: flights.matrixRevision,
     scoreRevision: flight.scoreRevision,
     rulesVersion: '${profile.discipline.name}-${profile.rulesVersion}',

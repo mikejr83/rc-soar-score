@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../standings/team_entry.dart';
+import '../task/task_definition.dart';
 
 /// One pilot's entered flight in a round, as the official score holds it.
 class FlightEntry extends Equatable {
@@ -66,6 +67,7 @@ class RoundInput extends Equatable {
     required this.round,
     required List<List<FlightEntry>> groups,
     Map<String, int> pendingClaims = const {},
+    this.task,
   }) : pendingClaims = Map.unmodifiable(pendingClaims),
        groups = List<List<FlightEntry>>.unmodifiable([
          for (final g in groups) List<FlightEntry>.unmodifiable(g),
@@ -88,9 +90,13 @@ class RoundInput extends Equatable {
   /// none counts for the pilot's round score.
   final Map<String, int> pendingClaims;
 
+  /// What the round is flown for. A re-flight belongs to the round it is
+  /// credited to, so it uses this task too. Null for a profile without tasks.
+  final TaskDefinition? task;
+
   /// The values that participate in value equality.
   @override
-  List<Object?> get props => [round, groups, pendingClaims];
+  List<Object?> get props => [round, groups, pendingClaims, task];
 }
 
 /// Everything the duration recalculation reads: the immutable official data.

@@ -256,7 +256,11 @@ class DirectorReviewService {
     required DateTime now,
   }) async {
     final placeholder = slot.placeholder;
-    await _scores._calculate(context, review.proposedComponents);
+    await _scores._calculate(
+      context,
+      review.proposedComponents,
+      placeholder.assignmentId,
+    );
     final attempt = ScoreAttempt(
       id: _newId(),
       contestId: contest.id,
