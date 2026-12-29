@@ -58,11 +58,12 @@ class ConfigChange extends Equatable {
   /// True when the lifecycle state allows the whole change.
   bool get isAllowed => rejected.isEmpty;
 
-  /// Whether any stored result becomes stale. The scoring-rule groups and the
-  /// recalculating group do; structural and presentation changes do not.
+  /// Whether any stored result becomes stale. The scoring-rule, round task and
+  /// recalculating groups do; structural and presentation changes do not.
   bool get requiresRecalculation => changes.any(
     (c) =>
         c.group == OptionGroup.recalculating ||
+        c.group == OptionGroup.roundTask ||
         c.group == OptionGroup.scoringRules,
   );
 

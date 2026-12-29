@@ -103,12 +103,17 @@ class AcceptorHarness {
     int pilots = 4,
     int groupsPerRound = 1,
     Map<String, Object?> coreOptions = const {},
+    core.Id? disciplineProfileId,
   }) => drawnContest(
     clientRepository,
     account,
     pilots: pilots,
     groupsPerRound: groupsPerRound,
     coreOptions: coreOptions,
+    disciplineProfileId: disciplineProfileId,
+    disciplineOptions: disciplineProfileId == null
+        ? const {'working_time': 600}
+        : const {},
   );
 
   /// The client's pending mutations of [scope] in an order the server can

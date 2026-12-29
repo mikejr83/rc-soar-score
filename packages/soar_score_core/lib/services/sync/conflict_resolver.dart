@@ -21,6 +21,7 @@ import 'mutation_payloads.dart';
 import 'mutation_replay.dart';
 import 'mutation_result.dart';
 import 'pilot_link_collisions.dart';
+import 'round_task_sync_rules.dart';
 import 'sync_entity_catalog.dart';
 import 'sync_log.dart';
 import 'sync_mutation.dart';
@@ -318,6 +319,44 @@ class ConflictResolver {
         outcome: MutationOutcome.rejected,
         reasonCode: problem.$1.code,
       );
+    }
+
+    // A director's choice is held to the same task rules as a synced write.
+    if (type == 'ContestConfigurationRevision' && !taken.isDelete) {
+      final contestId = ctx.scope.contestIdOrNull!;
+      await tx.lockContestScores(contestId);
+      if (await RoundTaskSyncRules.configurationProblem(tx, entity) != null) {
+        return MutationResult(
+          clientMutationId: decision.clientMutationId,
+          outcome: MutationOutcome.rejected,
+          reasonCode: SyncReasonCode.invalidPayload.code,
+        );
+      }
+      Map<String, Object?>? latest;
+      for (final row in await tx.findEntitiesWhere(
+        type,
+        'contest_id',
+        contestId,
+      )) {
+        if (latest == null ||
+            (row['revision_number']! as int) >
+                (latest['revision_number']! as int)) {
+          latest = row;
+        }
+      }
+      if (latest != null &&
+          (await RoundTaskSyncRules.fixedRoundsChanged(
+            tx,
+            contestId,
+            latest,
+            entity,
+          )).isNotEmpty) {
+        return MutationResult(
+          clientMutationId: decision.clientMutationId,
+          outcome: MutationOutcome.rejected,
+          reasonCode: SyncReasonCode.locked.code,
+        );
+      }
     }
 
     if (taken.isDelete) {

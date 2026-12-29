@@ -150,8 +150,9 @@ packages/soar_score_core/lib/models/contest/contest.dart b24627abf6c92bd7
 packages/soar_score_core/lib/models/contest/contest_config.dart 63686d44693ae743
 packages/soar_score_core/lib/models/contest/contest_configuration_preset.dart 9648e2ecb59e1f72
 packages/soar_score_core/lib/models/contest/contest_configuration_revision.dart d8c6e45fbc8770ab
-packages/soar_score_core/lib/models/contest/contest_models.dart 29084d89e3b7c6ce
-packages/soar_score_core/lib/models/contest/core_options.dart 0b5fde2795157bc5
+packages/soar_score_core/lib/models/contest/contest_models.dart a18f6c74e9394dd2
+packages/soar_score_core/lib/models/contest/core_options.dart 13f03f0cf795dbd6
+packages/soar_score_core/lib/models/contest/round_task.dart 4af0b6c1db0ce4a5
 packages/soar_score_core/lib/models/contest/saved_configuration.dart ca733a5e0a85ea3f
 packages/soar_score_core/lib/models/discipline/discipline.dart e10957d5d1044465
 packages/soar_score_core/lib/models/discipline/discipline_config_field.dart fe0ef1da62a0b6c8

@@ -15,7 +15,8 @@ import 'option_group.dart';
 /// redraw offer (structural) after it, and fixed once running. The
 /// recalculating and presentation groups are free until the contest is
 /// completed, after which nothing changes. Presentation changes never need a
-/// recalculation.
+/// recalculation. The task of each round is compared round by round: it is
+/// free for a round with no score and fixed for a round in [scoredRounds].
 ConfigChange classifyConfigChange({
   required Map<String, Object?> beforeCore,
   required Map<String, Object?> afterCore,
@@ -24,6 +25,7 @@ ConfigChange classifyConfigChange({
   Object? beforeLandingTableId,
   Object? afterLandingTableId,
   required LifecycleState state,
+  Set<int> scoredRounds = const {},
 }) {
   final changes = <ChangedOption>[
     for (final key in _differingKeys(beforeCore, afterCore))
@@ -37,7 +39,15 @@ ConfigChange classifyConfigChange({
   final rejected = <RejectedChange>[];
   var offerRedraw = false;
   for (final change in changes) {
-    final reason = _rejection(change.group, state);
+    var reason = _rejection(change.group, state);
+    if (reason == null &&
+        change.group == OptionGroup.roundTask &&
+        _changedRounds(
+          beforeCore[change.key],
+          afterCore[change.key],
+        ).any(scoredRounds.contains)) {
+      reason = 'fixed for a round with a score';
+    }
     if (reason != null) rejected.add(RejectedChange(change, reason));
     if (change.group == OptionGroup.structural &&
         state == LifecycleState.ready) {
@@ -66,6 +76,20 @@ String? _rejection(OptionGroup group, LifecycleState state) {
     case LifecycleState.ready:
       return null;
   }
+}
+
+Set<Object?> _changedRounds(Object? before, Object? after) {
+  Map<Object?, Object?> tasks(Object? list) => {
+    if (list is List)
+      for (final entry in list)
+        if (entry is Map) entry['round']: entry['task'],
+  };
+  final a = tasks(before);
+  final b = tasks(after);
+  return {
+    for (final round in {...a.keys, ...b.keys})
+      if (a[round] != b[round]) round,
+  };
 }
 
 List<String> _differingKeys(Map<String, Object?> a, Map<String, Object?> b) {
