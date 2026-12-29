@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart' show debugPrint;
+import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
 import 'package:logging/logging.dart';
 import 'package:logging_appenders/logging_appenders.dart';
 import 'package:path/path.dart' as p;
@@ -23,7 +23,8 @@ class AppLog {
     this.maxBytes = defaultMaxBytes,
     this.keptFiles = defaultKeptFiles,
     this.checkInterval = const Duration(seconds: 5),
-  }) {
+    @visibleForTesting void Function(File file, String path)? rename,
+  }) : _rename = rename ?? _renameFile {
     directory.createSync(recursive: true);
     _appender = RotatingFileAppender(
       baseFilePath: p.join(directory.path, name),
@@ -43,6 +44,9 @@ class AppLog {
   final int keptFiles;
 
   final Duration checkInterval;
+  final void Function(File file, String path) _rename;
+
+  static void _renameFile(File file, String path) => file.renameSync(path);
 
   late final RotatingFileAppender _appender;
   StreamSubscription<LogRecord>? _subscription;
@@ -88,38 +92,51 @@ class AppLog {
     }
   }
 
-  /// Closes the file and renames it to `.1`, moving the older files up.
+  /// Closes the file and renames it to `.1`, moving the older files up and
+  /// dropping the oldest.
   ///
-  /// A rename can still fail when another program holds a log file. Logging
-  /// then carries on in the same file and the next check tries again.
+  /// A rename can fail when another program holds a log file. The renames
+  /// already made are then undone, so no file is lost or left out of
+  /// [files], logging carries on in the same file and the next check tries
+  /// again.
   Future<void> _roll(File current) async {
     // Closes the file. The next line written opens a new one.
     await _appender.dispose();
     String numbered(int i) => '${current.path}.$i';
-    final File aside;
-    try {
-      aside = current.renameSync('${current.path}.rolling');
-    } on FileSystemException catch (error) {
-      debugPrint('The log file could not be rolled: $error');
-      return;
-    }
-    try {
-      for (var i = keptFiles - 2; i >= 1; i--) {
-        final older = File(numbered(i));
-        if (older.existsSync()) {
-          older.renameSync(numbered(i + 1));
-        }
+    final dropped = File('${current.path}.dropped');
+    final moved = <({String from, String to})>[];
+    void move(String from, String to) {
+      if (File(from).existsSync()) {
+        _rename(File(from), to);
+        moved.add((from: from, to: to));
       }
-      aside.renameSync(numbered(1));
+    }
+
+    try {
+      move(numbered(keptFiles - 1), dropped.path);
+      for (var i = keptFiles - 2; i >= 1; i--) {
+        move(numbered(i), numbered(i + 1));
+      }
+      move(current.path, numbered(1));
       // files() lists nothing when the newest file is missing.
       current.createSync();
     } on FileSystemException catch (error) {
       debugPrint('The log file could not be rolled: $error');
-      try {
-        aside.renameSync(current.path);
-      } on FileSystemException catch (error) {
-        debugPrint('The log file could not be restored: $error');
+      for (final (:from, :to) in moved.reversed) {
+        try {
+          _rename(File(to), from);
+        } on FileSystemException catch (error) {
+          debugPrint('A log file could not be moved back: $error');
+        }
       }
+      return;
+    }
+    try {
+      if (dropped.existsSync()) {
+        dropped.deleteSync();
+      }
+    } on FileSystemException catch (error) {
+      debugPrint('The oldest log file could not be deleted: $error');
     }
   }
 

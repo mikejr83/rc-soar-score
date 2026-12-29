@@ -82,9 +82,12 @@ void main() {
   });
 
   test('keeps logging when the file cannot be renamed', () async {
-    // A directory with a file in it where the roll moves the log aside.
-    File('${dir.path}/soar-score.log.rolling/held').createSync(recursive: true);
-    log = AppLog(dir, maxBytes: 100, checkInterval: Duration.zero)..attach();
+    log = AppLog(
+      dir,
+      maxBytes: 100,
+      checkInterval: Duration.zero,
+      rename: (file, path) => throw FileSystemException('held', file.path),
+    )..attach();
     final logger = Logger('Test');
     for (var i = 1; i <= 5; i++) {
       logger.info('line-$i ${'x' * 100}');
@@ -95,6 +98,52 @@ void main() {
     final text = await log.readAll();
     expect(text, contains('line-1 '));
     expect(text, contains('line-5 '));
+  });
+
+  test('keeps the older files when a roll fails part way', () async {
+    final base = '${dir.path}/soar-score.log';
+    File(base).writeAsStringSync('current ${'x' * 100}\n');
+    File('$base.1').writeAsStringSync('one\n');
+    File('$base.2').writeAsStringSync('two\n');
+    File('$base.3').writeAsStringSync('three\n');
+    var held = true;
+    log = AppLog(
+      dir,
+      maxBytes: 100,
+      keptFiles: 4,
+      checkInterval: Duration.zero,
+      // `.3` and `.2` have already moved when `.1` turns out to be held.
+      rename: (file, path) {
+        if (held && file.path.endsWith('.1')) {
+          throw FileSystemException('held', file.path);
+        }
+        file.renameSync(path);
+      },
+    )..attach();
+    final logger = Logger('Test');
+    final everyName = [
+      'soar-score.log.3',
+      'soar-score.log.2',
+      'soar-score.log.1',
+      'soar-score.log',
+    ];
+
+    logger.info('first');
+    expect(await names(), everyName);
+    expect(
+      await log.readAll(),
+      stringContainsInOrder(['three', 'two', 'one', 'current', 'first']),
+    );
+
+    held = false;
+    logger.info('second');
+    expect(await names(), everyName);
+    final text = await log.readAll();
+    expect(
+      text,
+      stringContainsInOrder(['two', 'one', 'current', 'first', 'second']),
+    );
+    expect(text, isNot(contains('three')));
   });
 
   test('summaries name each file with its size', () async {
