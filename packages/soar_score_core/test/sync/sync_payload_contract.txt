@@ -1,4 +1,4 @@
-minSchemaVersion 8
+minSchemaVersion 9
 protocolVersion 1
 packages/soar_score_api/lib/dto/account_participation_dto.dart 0a5ac00518f6511e
 packages/soar_score_api/lib/dto/activate_installation_request.dart 5ed0cc3bcbb793aa
@@ -248,4 +248,4 @@ packages/soar_score_core/lib/models/teams/team_membership.dart 58b5b6f0ae15c1e5
 packages/soar_score_core/lib/models/teams/teams.dart a0e34c3bdfaefa3c
 packages/soar_score_core/lib/services/sync/sync_entity_catalog.dart 4da6d420fd1c0134
 packages/soar_score_core/lib/sync/client_version.dart f74e7a3616e9c71d
-packages/soar_score_core/lib/sync/sync_protocol.dart f73b6b7b7a024c57
+packages/soar_score_core/lib/sync/sync_protocol.dart ecd466c1d83dbbba
