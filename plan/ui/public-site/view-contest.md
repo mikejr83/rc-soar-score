@@ -125,6 +125,8 @@ A table will appear for the flight group showing the following information as co
 - Score - The total points given to the pilot after normalization.
 - Penalty - Any penalty incurred on the flight
 
+**Planned for F3K:** the top of this view names the round's task and shows its short description, above the first group. The wording is in [Task descriptions](../../business-requirements/disciplines/f3k.md#task-descriptions). The site keeps its own translated copy, because it does not share translation files with the self-scoring app.
+
 This view will use the route `/results/contests/:id/rounds/:roundNumber/flight-groups`. This page is always specific to a round.
 
 ## View Navigation
