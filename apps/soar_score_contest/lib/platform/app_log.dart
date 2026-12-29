@@ -81,9 +81,9 @@ class AppLog {
     }
     _nextCheck = now.add(checkInterval);
     // Lines still in the buffer are counted at the next check.
-    final current = File(p.join(directory.path, name));
+    final current = _file(0);
     if (current.existsSync() && current.lengthSync() >= maxBytes) {
-      _rolling = _roll(current).whenComplete(() {
+      _rolling = _roll().whenComplete(() {
         _rolling = null;
         final held = [..._held];
         _held.clear();
@@ -92,51 +92,31 @@ class AppLog {
     }
   }
 
-  /// Closes the file and renames it to `.1`, moving the older files up and
-  /// dropping the oldest.
+  /// The log file for rotation [i]; 0 is the one being written.
+  File _file(int i) => File(p.join(directory.path, i == 0 ? name : '$name.$i'));
+
+  /// Closes the file and renames it to `.1`, moving the older files up.
   ///
-  /// A rename can fail when another program holds a log file. The renames
-  /// already made are then undone, so no file is lost or left out of
-  /// [files], logging carries on in the same file and the next check tries
-  /// again.
-  Future<void> _roll(File current) async {
+  /// The files are moved into the lowest free number, or over the oldest file
+  /// when none is free, so a rename never replaces a newer file. A rename can
+  /// fail when another program holds a log file: the roll then stops where it
+  /// is, logging carries on in the same file, and the next check fills the
+  /// gap it left.
+  Future<void> _roll() async {
     // Closes the file. The next line written opens a new one.
     await _appender.dispose();
-    String numbered(int i) => '${current.path}.$i';
-    final dropped = File('${current.path}.dropped');
-    final moved = <({String from, String to})>[];
-    void move(String from, String to) {
-      if (File(from).existsSync()) {
-        _rename(File(from), to);
-        moved.add((from: from, to: to));
-      }
+    var slot = 1;
+    while (slot < keptFiles - 1 && _file(slot).existsSync()) {
+      slot++;
     }
-
     try {
-      move(numbered(keptFiles - 1), dropped.path);
-      for (var i = keptFiles - 2; i >= 1; i--) {
-        move(numbered(i), numbered(i + 1));
+      for (var i = slot - 1; i >= 0; i--) {
+        _rename(_file(i), _file(i + 1).path);
       }
-      move(current.path, numbered(1));
-      // files() lists nothing when the newest file is missing.
-      current.createSync();
+      // So the current file is there before the next line is written.
+      _file(0).createSync();
     } on FileSystemException catch (error) {
       debugPrint('The log file could not be rolled: $error');
-      for (final (:from, :to) in moved.reversed) {
-        try {
-          _rename(File(to), from);
-        } on FileSystemException catch (error) {
-          debugPrint('A log file could not be moved back: $error');
-        }
-      }
-      return;
-    }
-    try {
-      if (dropped.existsSync()) {
-        dropped.deleteSync();
-      }
-    } on FileSystemException catch (error) {
-      debugPrint('The oldest log file could not be deleted: $error');
     }
   }
 
@@ -149,10 +129,11 @@ class AppLog {
     // Lines are written through a buffered sink a moment after they are
     // logged; the appender has no public flush.
     await Future<void>.delayed(const Duration(milliseconds: 100));
-    // getAllLogFiles() walks the rotations from the newest and stops at the
-    // first gap, so an older file is only listed when every newer one is still
-    // present. The reversed list is oldest first.
-    return _appender.getAllLogFiles().reversed.toList();
+    // Not the appender's getAllLogFiles(), which stops at the first gap.
+    return [
+      for (var i = keptFiles - 1; i >= 0; i--)
+        if (_file(i).existsSync()) _file(i),
+    ];
   }
 
   /// The name and size of each existing log file, oldest first. A file that

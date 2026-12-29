@@ -112,7 +112,7 @@ void main() {
       maxBytes: 100,
       keptFiles: 4,
       checkInterval: Duration.zero,
-      // `.3` and `.2` have already moved when `.1` turns out to be held.
+      // `.2` has already moved over `.3` when `.1` turns out to be held.
       rename: (file, path) {
         if (held && file.path.endsWith('.1')) {
           throw FileSystemException('held', file.path);
@@ -121,23 +121,27 @@ void main() {
       },
     )..attach();
     final logger = Logger('Test');
-    final everyName = [
+    // `.2` is the gap left behind: the files past it are still listed.
+    logger.info('first');
+    expect(await names(), [
+      'soar-score.log.3',
+      'soar-score.log.1',
+      'soar-score.log',
+    ]);
+    expect(
+      await log.readAll(),
+      stringContainsInOrder(['two', 'one', 'current', 'first']),
+    );
+
+    // The next roll fills the gap and drops nothing more.
+    held = false;
+    logger.info('second');
+    expect(await names(), [
       'soar-score.log.3',
       'soar-score.log.2',
       'soar-score.log.1',
       'soar-score.log',
-    ];
-
-    logger.info('first');
-    expect(await names(), everyName);
-    expect(
-      await log.readAll(),
-      stringContainsInOrder(['three', 'two', 'one', 'current', 'first']),
-    );
-
-    held = false;
-    logger.info('second');
-    expect(await names(), everyName);
+    ]);
     final text = await log.readAll();
     expect(
       text,
