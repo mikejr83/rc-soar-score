@@ -12,6 +12,10 @@ Configuration is grouped into identity, discipline and scoring rules, participan
 
 After a successful draw, the configuration page shows the matrix revision, minimum and maximum group size, and which saved settings differ from those the matrix was drawn with. In seeded mode, the workspace shows whether the preliminary rounds are complete and whether another round can be drawn.
 
+## Round tasks (F3K only, planned)
+
+When an F3K contest has no tasks, or a round without one, the next step is `Choose tasks`, which comes before `Draw the matrix` and opens the Matrix page. The setup checklist has an item for tasks. The configuration page lists the tasks read-only and links to the Matrix page.
+
 ## Layout by lifecycle
 
 The workspace is one page that rearranges itself as the contest moves through its lifecycle. The rule lives in `WorkspaceLayoutPlan` (`lib/services/workspace/workspace_layout_plan.dart`); widgets read the plan and never decide visibility themselves. "Before Running" means `Created`, `Configuring` or `Ready`.

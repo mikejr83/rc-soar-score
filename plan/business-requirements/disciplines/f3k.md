@@ -44,9 +44,9 @@ In Task C every launch has its own window, so there is no single working time.
 
 ### Task descriptions
 
-Pilots often know a task's name but not what it asks for. Wherever the self-scoring app names a task, a pilot or helper can open a short description of it (decided 2026-12-29). The public site should show the same description at the top of a round's Flight Group Scores page; that is planned, not scheduled.
+Pilots often know a task's name but not what it asks for. Wherever the self-scoring app names a task, a pilot or helper can open a short description of it (decided 2026-12-29). The contest app shows it where the director chooses tasks. The public site should show the same description at the top of a round's Flight Group Scores page; that is planned, not scheduled.
 
-The wording below is the English source for both apps. They have separate translation files, so each keeps its own copy. It is written for pilots, helpers and spectators alike, so it says neither "you" nor "the pilot". Values in braces follow the variant. Sources: F3K.11.1 to F3K.11.14, and [Poker](#poker) for the "end of working time" call.
+The wording below is the English source for all of them. They have separate translation files, so each keeps its own copy. It is written for pilots, helpers and spectators alike, so it says neither "you" nor "the pilot". Values in braces follow the variant. Sources: F3K.11.1 to F3K.11.14, and [Poker](#poker) for the "end of working time" call.
 
 | Task | Description                                                                                                                                                                                                                                                                                                                                    |
 | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -67,16 +67,19 @@ The wording below is the English source for both apps. They have separate transl
 
 ### Choosing and changing tasks
 
-- The director can plan tasks at any time: in the contest setup, before the draw, after it, or between rounds. Tasks may also be planned for more rounds than are drawn.
-- A round without a task cannot take scores. Score entry says which round needs one.
+- The director chooses the tasks in the New Contest wizard, which has a Tasks step for F3K, and changes them on the Matrix page: before the draw, after it, or between rounds (decided 2026-12-29).
+- **The apps require a task for every round** before the wizard continues, before the matrix is drawn, and before rounds are added (decided 2026-12-29). This is a rule of the user interface. The data model keeps tasks and the draw separate, so a round without a task can still arrive from an import or another installation.
+- **Suggest tasks** fills the rounds at random. It keeps tasks already chosen, never gives two rounds in a row the same task, and never picks Task M. A task may come back later in the contest (decided 2026-12-29). With five or more rounds it uses at least five different tasks, so that the contest is valid (F3K.10). It has no filters: the director changes a suggestion they do not want.
+- A round without a task cannot take scores. Score entry says which round needs one, and the workspace asks the director to choose it.
 - A task can change until the round has its **first score**, including while the contest is running. The rules let the organiser shorten a task for weather or numbers (F3K.11). From the first score on, that round's task is fixed. Clearing every score of the round releases it.
-- A redraw keeps the planned tasks. They belong to the round number, not to the draw.
+- A redraw keeps the planned tasks. They belong to the round number, not to the draw. A redraw with fewer rounds removes the tasks of the rounds it removes.
 - A task list can be reused by copying a contest or saving a preset.
 - The task is shown wherever the round is: score entry, matrix, printed documents, self-scoring and public results.
 
 The application warns, and never blocks, when:
 
-- a task repeats, counting variants of one letter as the same task. A valid contest needs at least five rounds, each with a different task (F3K.10);
+- two rounds in a row have the same task, counting variants of one letter as the same task. A task that comes back later gives no warning;
+- a contest of five or more rounds has fewer than five different tasks. A valid contest needs at least five rounds, each with a different task (F3K.10);
 - the contest is completed with fewer than five rounds;
 - a drawn group has fewer than 5 pilots (F3K.9.1);
 - Task M is chosen. The rules define it for fly-offs.
@@ -264,6 +267,8 @@ The recommended size of a drawn re-flight group is 4. The re-flight stands for t
 An extra launch within the working time is not a re-flight.
 
 ## Contest format
+
+F3K is always drawn Man on Man. Seeded Man on Man is not offered (decided 2026-12-29).
 
 A fly-off is announced before the contest and should have 3 to 6 rounds. If fewer than three are completed, the preliminary rounds decide the ranking. Preliminary points and penalties do not carry over (F3K.10.3).
 

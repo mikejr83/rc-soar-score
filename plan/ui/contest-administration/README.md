@@ -22,6 +22,7 @@ Prompts handed to a design tool to produce visual designs, kept in [`briefs/`](b
 - [`briefs/gliderscore-import-wizard.md`](briefs/gliderscore-import-wizard.md) - Design prompt for the GliderScore import wizard.
 - [`briefs/landings.md`](briefs/landings.md) - Design prompt for the landing tables page and the new landing table form.
 - [`briefs/matrix.md`](briefs/matrix.md) - Design prompt for the matrix screen (first draw and matrix grid).
+- [`briefs/matrix-f3k.md`](briefs/matrix-f3k.md) - Design prompt for choosing F3K tasks in the wizard and on the Matrix page.
 - [`briefs/new-contest-wizard.md`](briefs/new-contest-wizard.md) - Design prompt for the new contest wizard.
 - [`briefs/participants.md`](briefs/participants.md) - Design prompt for the Participants page of an existing contest.
 - [`briefs/reports.md`](briefs/reports.md) - Design prompt for the reports page and the shared report viewer.

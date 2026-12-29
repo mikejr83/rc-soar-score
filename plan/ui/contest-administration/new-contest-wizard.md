@@ -104,6 +104,12 @@ Draw mode, team protection, lane mode and the preliminary seeded rounds are stor
 
 The wizard itself does not draw a matrix. Matrix creation is an explicit director action after the contest exists and all configuration is valid: either `Create contest and draw matrix` on the last step, or `Draw matrix` afterwards.
 
+## Tasks step (F3K only, planned)
+
+For F3K the wizard has a Tasks step after Draw options, so Summary and creation becomes step 8. Other disciplines do not have it. The step lists the rounds entered in Draw options. The director picks a task for each one, or uses `Suggest tasks` to fill them at random, and can change any of them. Each task shows a short description. Every round needs a task to continue. The tasks are stored in the contest configuration. Changing the discipline clears them, and a copied contest brings its own.
+
+For F3K, Draw options does not offer `Seeded Man on Man`, and warns without blocking when a group would have fewer than 5 pilots. The rules are in [f3k.md](../../business-requirements/disciplines/f3k.md#choosing-and-changing-tasks) and the design brief is [matrix-f3k.md](briefs/matrix-f3k.md).
+
 ## Step 7: Summary and creation
 
 The summary shows contest details, copy source, discipline, participant count, enabled participant options, teams and classes when enabled, scoring defaults, draw options, and the preliminary round/group calculations. Each section has an edit action that returns to its step.
